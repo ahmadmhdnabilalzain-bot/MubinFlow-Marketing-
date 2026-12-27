@@ -3,6 +3,7 @@
 // headings; the code checks only the floor facts and the honesty of
 // the turn, and refuses with the reason when it must. A refused turn
 // changes nothing.
+import type { MarketingDeclared } from "@payroll/contract";
 import { marketingSectorListShown } from "./intake-chat-shown";
 import {
   marketingArabicChatFaults,
@@ -11,6 +12,7 @@ import {
   MARKETING_INTAKE_FIELDS, MarketingBrandSource, marketingLogoSignProblems,
   MarketingSector,
   marketingSectorIsNew, type MarketingAssetsMissing,
+  type MarketingAskKind,
   type MarketingIntakeChatState,
 } from "@payroll/contract";
 import {
@@ -33,6 +35,7 @@ import { marketingWords } from "./chat-words";
 import {
   marketingNeedsTaken, type MarketingMaterialClaim,
 } from "./intake-needs";
+import type { MarketingClaimsChecked } from "./intake-material-door";
 /** What the chat record holds of one field (the contract's ceilings):
  * a longer one is sent back to the agent, never cut. */
 const HEADING_HELD = 60;
@@ -46,7 +49,10 @@ export type MarketingIntakeAgentTurn = {
   words?: string | undefined;
   /** Answers the client gave, each against its field in the service's
    * question set (contact, sector, site ...). */
-  floor?: { field: string; value: string }[] | undefined;
+  floor?: { field: string; value: string;
+    answer?: "yes" | "no" | "unclear" | undefined;
+    question?: string | undefined }[] |
+    undefined;
   /** What the client just said of their business, or what they will not
    * have, that no field holds: kept in their profile (4zq). */
   remember?: string[] | undefined;
@@ -78,6 +84,11 @@ export type MarketingIntakeAgentTurn = {
   needs?: unknown;
   /** Files that passed the look, each against the need it meets. */
   materials?: MarketingMaterialClaim[] | undefined;
+  /** What this message asks the client's consent for, if anything: a
+   * page by its address, a picture by its file name, the list. */
+  asks?: { kind: MarketingAskKind; of: string } | undefined;
+  /** What the client's message said of pictures or pages. */
+  consent?: MarketingDeclared | undefined;
   /** The agent saw a password or other secret in the client's words. */
   secretSeen?: boolean | undefined;
   /** The agent holds that the brief is enough to be reviewed. */
@@ -182,7 +193,8 @@ function brandOf(st: MarketingIntakeChatState,
  * words are not added to the transcript here. `site` is set when the
  * client gave an address the survey has not read. */
 export function marketingChatApply(st: MarketingIntakeChatState,
-  t: MarketingIntakeAgentTurn, at: string):
+  t: MarketingIntakeAgentTurn, at: string,
+  may: MarketingClaimsChecked = new Map()):
 { ok: true; state: MarketingIntakeChatState; site: string | null;
   wantsReview: boolean }
 | { ok: false; problems: string[] } {
@@ -195,7 +207,7 @@ export function marketingChatApply(st: MarketingIntakeChatState,
   const pos = marketingPositioningTaken({ ...st, floor: f.floor },
     t.positioning);
   const written = pos.value ?? st.positioning;
-  const needs = marketingNeedsTaken(st, t, at);
+  const needs = marketingNeedsTaken(st, t, at, may);
   const problems = [...(marketingWords(t.say) === ""
     ? ["say is empty"] : []), ...arabicFaults(t.say, st.arabicVariety),
   ...marketingSectorListShown(t.say),
@@ -218,6 +230,7 @@ export function marketingChatApply(st: MarketingIntakeChatState,
   const listed = marketingLogoListed(st.service, s.deliverables, f.floor,
     sec.sector ?? st.sector);
   const next: MarketingIntakeChatState = { ...st, floor: f.floor,
+    ...(f.declined ? { declined: f.declined } : {}),
     prefilled: left,
     brief: b.brief, scenario, ready: false,
     ...(sec.sector === undefined ? {} : { sector: sec.sector,

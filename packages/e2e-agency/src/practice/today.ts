@@ -3,7 +3,8 @@
 import { marketingChatKey, type MarketingIntakeService }
   from "@payroll/contract";
 import {
-  marketingIntakeChat, marketingIntakeRelease, marketingMemoryHost,
+  marketingIntakeChat, MARKETING_NO_LIST_SHOWN, marketingIntakeRelease,
+  marketingMemoryHost,
   type MarketingSocialAnswers, type MarketingWatchNotice,
 } from "@payroll/marketing/marketing";
 import {
@@ -66,7 +67,7 @@ export function todaysInterview(cfg: IntakeAgentsConfig,
       return said(files.length ? await chat.upload(ref, files, words)
         : await chat.reply(ref, words));
     },
-    approve: async () => said(await chat.approve(ref)),
+    approve: async () => said(await chat.approve(ref, MARKETING_NO_LIST_SHOWN)),
     safeRoad: async () => {
       const r = await chat.state(ref);
       return r.ok && r.record.safeRoad !== undefined;

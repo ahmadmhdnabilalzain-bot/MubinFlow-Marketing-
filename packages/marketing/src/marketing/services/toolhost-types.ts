@@ -19,6 +19,7 @@ import type { FinishHost } from "./finish-types";
 import type { MarketingLessonStore } from "./lesson-store";
 import type { MarketingWalkHost } from "./toolhost-walk";
 import type { MarketingStoreHost } from "./toolhost-store";
+import type { MarketingIntakeLooker } from "./intake-chat-types";
 import type { MarketingWebTools } from "./toolhost-web-types";
 import type { MarketingWorkspaceHost } from "./toolhost-workspace-types";
 
@@ -130,6 +131,8 @@ export type MarketingToolOptions = {
   madePictures?: (artifact: string) => string[];
   walk?: MarketingWalkHost;
   store?: MarketingStoreHost;
+  /** Who looks at a picture's bytes before any use of them. */
+  looker?: MarketingIntakeLooker;
   webReads?: number;
   webCaptures?: number;
   /** `site_workspace` and the previews the tools may open; none: the

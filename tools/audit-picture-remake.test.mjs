@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { afterChanges } from './lib/picture-remake.mjs';
+import { remake } from './lib/picture-remake.mjs';
 
 const STEP = 'website-visuals';
 const REVIEW = 'VERDICT: changes-asked\nVersion: v1\n- the sky is flat\n';
@@ -39,9 +39,10 @@ for (const [n, rounds] of [[1, [1]]]) {
     async () => {
       for (const make of refusals) {
         const { file, o } = order(rounds);
-        const r = await afterChanges({ file, step: STEP, order: o,
-          made: o.records.at(-1), review: REVIEW, flow, deps: { make },
-          sign: async () => { throw new Error('signed'); } });
+        const r = await remake({ file, step: STEP, order: o,
+          made: o.records.at(-1), flow, deps: { make },
+          sign: async () => { throw new Error('signed'); } },
+        [REVIEW]);
         assert.equal(r.ok, false);
         assert.equal(r.code, 'not-connected');
         assert.match(r.message, /usage refused/);

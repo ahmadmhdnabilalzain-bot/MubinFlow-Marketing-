@@ -11,7 +11,8 @@ import { idle } from "./idle";
 import { runJobs, type JobRan } from "./jobs";
 import type { ServiceRecords } from "./records";
 import {
-  marketingMakePosts, marketingPublishingLog, marketingSilenceSweep,
+  marketingConsentDue, marketingMakePosts, marketingPublishingLog,
+  marketingSilenceSweep, type MarketingSecondSeat,
 } from "@payroll/marketing/marketing";
 import {
   approveBySilence, rulesOf, type SilenceDone,
@@ -26,6 +27,8 @@ import {
 
 export type ServiceOptions = {
   host: ServiceHost; jobs?: JobPorts; records: ServiceRecords;
+  /** Reads a client's words for consent, when a read is due again. */
+  second?: MarketingSecondSeat | undefined;
   settings?: Partial<ServiceSettings>; owner?: string;
   log?: (line: string) => void;
   /** Runs the tick only while this host may (one host at a time); null
@@ -152,8 +155,20 @@ export function createService(o: ServiceOptions) {
     await Promise.all(slots.active);
   }
 
+  async function consentDue(client: string, at: string) {
+    try {
+      const win = (await rulesOf(records, client, host.ports)).silenceHours;
+      await marketingConsentDue({ ...host.ports, second: o.second },
+        client, at, typeof win === "number" ? win : 72);
+    } catch (x) {
+      log(`${client}: consent: ${String((x as Error)?.message ?? x)}`);
+    }
+  }
+
   async function perClient(client: string, period: string, now: {
     at: string; date: string }, report: TickReport, busy: Set<string>) {
+    // consent's clock runs first: nothing later may skip it
+    await consentDue(client, now.at);
     if (busy.has(client)) {
       // its runs are in the queue: nothing to take up or to place yet
       await keep.client(client, now.at, { state: "waiting", why:

@@ -6,6 +6,7 @@ import path from 'node:path';
 import { TAIL } from './social-pictures.mjs';
 import { characterOf, peoplePrompt } from './social-people.mjs';
 import { adultShot, wordsRead } from './adult-shot.mjs';
+import { atPlace } from './talk-piece.mjs';
 
 const KEEP = 'Keep the world of the reference picture: the same place, '
   + 'materials, colours, light and lens, and every object that appears '
@@ -86,7 +87,9 @@ export async function sceneSet({ w, cover, who, edit, keep, ratio = '4:5',
   if (!asked.length) return {};
   const base = personOf(w, who);
   const main = mainOf(w, base, doors);
-  const made = await Promise.all(asked.map(async ([i, scene]) => {
+  // each slide is its own piece for the talks of its judges
+  const made = await Promise.all(asked.map(([i, scene]) => atPlace(
+    `scene-${i + 2}`, async () => {
     const slide = w.design.slides[i];
     const shot = async (words, people) => {
       const p = await slidePrompt({ words, i, slide, people, base, main,
@@ -103,7 +106,7 @@ export async function sceneSet({ w, cover, who, edit, keep, ratio = '4:5',
     };
     return [i, await adultShot({ ...doors, scene, shot,
       people: !!base })];
-  }));
+    })));
   return Object.fromEntries(made);
 }
 

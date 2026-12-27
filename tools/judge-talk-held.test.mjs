@@ -1,5 +1,6 @@
 // The judge talk's seats and a ruling against the work: the ruler is told
 // the maker works once more; with no rework the talk is held, not acted.
+import { REFUSED } from './lib/ruled-order.mjs';
 import { atHome } from './lib/talk-home.mjs';
 import 'tsx';
 import { test } from 'node:test';
@@ -46,6 +47,8 @@ test('a rework passed as `act` is run on the ruling', async (t) => {
     given.push(order);
     return { event: 'Made again.' };
   });
-  assert.deepEqual(given, ['Cut it.']);
+  // the ruling, then the work it refused
+  assert.equal(given.length, 1);
+  assert.ok(given[0].startsWith(`Cut it.\n\n${REFUSED}\nthe take`));
   assert.ok(talk.acted);
 });

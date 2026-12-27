@@ -12,7 +12,7 @@ import { fileHeld, fileHeldIn, placeGone } from './held-file.mjs';
 import { openRows } from './held-rows.mjs';
 import { RULE_ASK, settle, talkProblems } from './talks.mjs';
 import { atHome } from './talk-home.mjs';
-import { onNewWork } from './talk-ruling.mjs';
+import { onNewWork, Refused } from './talk-ruling.mjs';
 import { holds } from './talk-say.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -77,7 +77,7 @@ async function readBy(run, t) {
   const got = parsed(await say(writer, 'read', `${kept.open.length
     ? CONFIRM : CHANGED}\n\n${JSON.stringify(due)}`, t));
   const bad = verdictFaults(got ?? {}, due.map((l) => l.id));
-  if (bad.length) throw new Error(`the writer's answer is not usable: ${
+  if (bad.length) throw new Refused(`the writer's answer is not usable: ${
     bad.map((b) => b.fault).join('; ')}`);
   kept.open = list(got.open);
   return { settled: got.settled, words: got.words };
@@ -93,7 +93,7 @@ async function mendBy(run, ruling, t) {
   const got = byId(parsed(await say(ARABIC_SEAT, 'mend',
     `${MEND}\n\n${JSON.stringify(task)}`, t))?.lines);
   const lost = task.filter((l) => !String(got.get(l.id) ?? '').trim());
-  if (lost.length) throw new Error(`the Arabic seat answered no line for ${
+  if (lost.length) throw new Refused(`the Arabic seat answered no line for ${
     lost.map((l) => l.id).join(', ')}`);
   const next = sent.map((l) => ({ ...l, ar: got.get(l.id) ?? now.get(l.id)
     ?? l.ar }));

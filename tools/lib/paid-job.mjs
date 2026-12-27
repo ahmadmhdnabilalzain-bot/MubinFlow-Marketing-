@@ -53,6 +53,15 @@ async function settle(at, had, look) {
     + 'nothing is bought again');
 }
 
+/** The slot of the paid call under way, or undefined. */
+export const slotNow = () => slots.getStore()?.slot;
+
+/** The slot with its order's folder: the same card of two orders is two. */
+export function slotPlace() {
+  const at = slots.getStore();
+  return at && `${path.basename(path.dirname(at.file))}/${at.slot}`;
+}
+
 /** `buy()` once. `look(entry)` asks the provider about an accepted job:
  * { png }, { gone } (ended, not charged) or { open: why }. Outside a
  * slot, `buy` alone. */

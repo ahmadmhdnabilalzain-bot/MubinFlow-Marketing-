@@ -22,7 +22,7 @@ export async function Versions({ post }: { post: PostView }) {
       {post.version > 1 && !back ? <Badge tone="accent">{t("isNew")}
       </Badge> : null}
       {back ? <span className="text-sm text-ink-2" data-testid="with-maker">
-        {t("withMaker")}</span> : null}
+        {t(post.withMaker ? "withMaker" : "withTeam")}</span> : null}
     </div>
     <ol className="grid gap-2">{post.returned.map((r, i) =>
       <li key={r.at} className="rounded-2xl border border-line bg-wash p-3"

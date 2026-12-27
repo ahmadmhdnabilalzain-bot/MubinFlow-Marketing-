@@ -13,7 +13,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ensureReferences } from './lib/ensure-references.mjs';
 import { meteredSay } from './lib/judge-talk.mjs';
-import { pairTalk, stopIfRuled, versionOf } from './lib/pair-talk.mjs';
+import { noNewPiece, pairTalk, stopIfRuled, versionOf }
+  from './lib/pair-talk.mjs';
 import { readHeld } from './lib/references.mjs';
 import { beatParse, beatTask, beatVerdict, fileVerdict, readVerdicts }
   from './lib/templates-beat.mjs';
@@ -40,12 +41,12 @@ export function parseArgs(argv) {
 const file = (name, bytes) => ({ name, bytes: new Uint8Array(bytes) });
 
 /** Files the verdict and runs its talk with the maker of the template. */
-export async function fileBeat(file, v, say) {
+export async function fileBeat(file, v, say, pictures, theirs = []) {
   const rec = readVerdicts(fs.existsSync(file)
     ? fs.readFileSync(file, 'utf8') : '');
   fs.writeFileSync(file, `${JSON.stringify(fileVerdict(rec, v), null, 1)}\n`);
-  return stopIfRuled(await pairTalk(file, v, {
-    maker: 'web-developer', say, job: JOB,
+  return stopIfRuled(await pairTalk(file, v, { job: JOB,
+    maker: 'web-developer', say, pictures, rival: { pictures: theirs },
     channel: 'templates-beat', piece: `${v.template}--${v.rival.slug}`,
     words: v.outcome === 'win' ? 'it beats the rival'
       : [v.reasons?.ours, v.reasons?.verdict].flat().filter(Boolean)
@@ -115,6 +116,13 @@ export async function main(argv) {
       p.rival.slug}--r${a.round}`;
     fs.mkdirSync(J(dir), { recursive: true });
     const by = { ours: await shootOurs(p, dir), rival: rivalFiles(p) };
+    const waits = noNewPiece(VERDICTS, { version: by.ours.version,
+      piece: `${p.template}--${p.rival.slug}`, pictures: by.ours });
+    if (waits) {
+      console.log(`${p.template}: ${waits}`);
+      process.exitCode = 1;
+      continue;
+    }
     const order = shuffle(['ours', 'rival']);
     const blind = (L, who) => by[who].map((f, n) => ({
       name: `${L}-${n + 1}.png`, bytes: f.bytes }));
@@ -127,7 +135,8 @@ export async function main(argv) {
       answer: beatParse(r.text), model: r.model, costUsd: r.costUsd,
       now: () => new Date().toISOString() });
     v.version = by.ours.version;
-    await fileBeat(VERDICTS, v, meteredSay({ job: JOB, step: 'beat-check' }));
+    await fileBeat(VERDICTS, v, meteredSay({ job: JOB, step: 'beat-check' }),
+      by.ours, by.rival);
     console.log(`${p.template} vs ${p.rival.slug} r${a.round}: `
       + `${v.outcome}; ours ${v.oursOverall} vs ${v.rivalOverall}; falls `
       + `${v.falls.map((f) => `${f.criterion} ${f.ours}<${f.rival}`)

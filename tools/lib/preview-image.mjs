@@ -6,13 +6,15 @@
 // from the supplied SVG, never redrawn) and the concept's screens, sent
 // as data addresses by the `/edit` function. Run under `node --import
 // tsx`; every part that reaches the network is replaceable (`d`).
+import { paidJobsDir } from './paid-jobs.mjs';
+import { placeNow } from './paid-place.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import { logoFiles } from './brand-source.mjs';
-import { paidImage } from './paid-job.mjs';
+import { paidImage, slotPlace } from './paid-job.mjs';
 import { MODELS } from './people-door.mjs';
 import { FIRST_MODEL } from './picture-models.mjs';
 import { screenFolders } from './preview-screens.mjs';
@@ -170,7 +172,10 @@ async function noteCheck(d) {
   return got;
 }
 
-/** One image: `{ prompt, refs: [{ label, bytes }] }` to `{ png, costUsd }`.
+/** One image: `{ prompt, refs: [{ label, bytes }], work }` to `{ png,
+ * costUsd, stored? }`. `work` names the take: the paid door then keeps
+ * it, and the same work is collected and never sent twice; `stored()` is
+ * called once the bytes are filed.
  * The plan is made first; a refusal (a field, a size, a note copied)
  * throws in the plan's words before any money moves. */
 export async function makeImage(i, d = {}) {
@@ -187,7 +192,13 @@ export async function makeImage(i, d = {}) {
     facts: { inputPictures: i.refs.length } });
   if (op.ok === false) throw new Error(`image plan refused: ${op.message}`);
   const seen = { refusal: null };
-  const ctx = { ...await contextOf(d, seen), planId: i.planId };
+  // the piece is the place and take, never the words; the paid key holds
+  // the order as well, so a worded place is enough
+  const piece = i.place ?? placeNow() ?? slotPlace();
+  const ctx = { ...await contextOf(d, seen), planId: i.planId,
+    jobs: paidJobsDir(), ...(piece ? { piece } : {}),
+    ...(i.work ? { work: i.work } : {}) };
+  let stored;
   // the caller's context stays whole: its job, step and service (4tz)
   const u = await import('./usage.mjs');
   const now = u.usageContext();
@@ -196,12 +207,18 @@ export async function makeImage(i, d = {}) {
   const answer = (got) => {
     if (got.ok === false) throw failed(got, seen, maker.edit, op.cost);
     if (!got.files?.[0]) throw new Error('no picture came back');
+    ({ stored } = got);
     return got;
   };
   // a purchase whose answer was lost is looked up, never made again
   const out = await paidImage({
-    buy: async () => ({ png: asPng(answer(await metered(() => (d.run
-      ?? m.runFalOp)(ctx, op))).files[0]), costUsd: op.cost / 1e6 }),
+    buy: async () => {
+      const got = answer(await metered(() => (d.run ?? m.runFalOp)(ctx, op)));
+      const png = asPng(got.files[0]);
+      // the preview roads file it: this ask may be made again after
+      got.stored?.();
+      return { png, costUsd: op.cost / 1e6 };
+    },
     look: async (had) => {
       const got = await metered(() => (d.resume ?? m.resumeFalJob)(ctx,
         { endpoint: had.endpoint, job: had.job }));
@@ -209,7 +226,7 @@ export async function makeImage(i, d = {}) {
       if (got.ok) return { png: asPng(got.files[0]) };
       return got.chargeUnknown ? { open: got.message } : { gone: true };
     } });
-  return { ...out, plan: op };
+  return { ...out, plan: op, ...(stored ? { stored } : {}) };
 }
 
 /** The error of a failed call; a lost answer carries its job. */
@@ -219,6 +236,7 @@ function failed(got, seen, endpoint, cost) {
       + 'nothing was sent');
   }
   return Object.assign(new Error(`image call failed: ${got.message}`),
+    got.state ? { state: got.state } : {},
     got.chargeUnknown ? { chargeUnknown: true, job: got.job ?? null,
       endpoint, costUsd: cost / 1e6 } : {});
 }

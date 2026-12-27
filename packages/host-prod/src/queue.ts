@@ -78,7 +78,7 @@ export type QueueDeps = { config: HostConfig; db: SqlRunner;
   /** The real parts the tools reach: brand kit, senders, finishing,
    * the speed test. */
   tools?: Pick<Parameters<typeof marketingToolHost>[2], "parts" | "finish"
-    | "speed" | "firstShot" | "workspace"> };
+    | "speed" | "firstShot" | "workspace" | "looker"> };
 
 /** What one agent run may take from the vendor, before it starts; the
  * cost ceiling is the configuration's (`queue.runCeilingMicros`). */
@@ -143,7 +143,7 @@ function agentOf(d: QueueDeps, inner: Inner): Handler {
       d.config.queue.runCeilingMicros }, clock: d.ports.clock, ids: d.ids,
     session: d.session, sink: { event: () => undefined },
     strictSearch: d.strictSearch === true,
-    services: storedServices(d.ports.store),
+    services: storedServices(d.ports.store), talks: d.ports.store,
     ...(jobsRoot ? { jobsRoot } : {}) });
   const real = jobsRoot ? withJobCap(made, d.ports.store, jobsRoot) : made;
   const tools = (u: { payload: unknown }) => {

@@ -8,7 +8,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { scriptHolds, settleScript } from '../lib/social-film-talk.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
-import { step } from './plant.mjs';
+import { step, makes, seesNew, walkingRuled, PASSED }
+  from './plant.mjs';
 import { onDisk } from './shelf.mjs';
 
 const BRIEF = { business: 'Kestrel Bakery', offer: 'Bread for cafes',
@@ -40,6 +41,11 @@ const run = ({ content, lost }, got = { script: SCRIPT, base: '',
     if (c.task.includes('you have this ruling')) {
       return { text: had('I have the ruling.') };
     }
+    // under the walk: the director takes only a script with the change
+    if (walkingRuled() && c.task.includes('Confirm or not')) {
+      return { text: seesNew(c.task) ? PASSED
+        : '{"settled":false,"words":"Not in the script."}' };
+    }
     // the director is asked every reading, in its own words
     if (c.task.includes('Confirm or not')) {
       return { text: '{"settled":true,"words":"I shoot it as written."}' };
@@ -58,7 +64,10 @@ const run = ({ content, lost }, got = { script: SCRIPT, base: '',
     if (lost && reads === 1) throw new Error('the reading run failed');
     return { text: JSON.stringify(reading(content)) };
   };
-  const write = async () => JSON.stringify(SCRIPT);
+  // under the walk: the script carries the change only where the writer was
+  // told the ruling
+  const write = async (task) => JSON.stringify(walkingRuled()
+    ? { ...SCRIPT, caption: `${SCRIPT.caption}${makes(task)}` } : SCRIPT);
   // the board's own call: it names the script's file
   return { got, done: settleScript({ ask: counted(ask),
     write: counted(write), brief: BRIEF, got, file }),

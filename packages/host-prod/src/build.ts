@@ -18,7 +18,7 @@ import { marketingPgTries } from "@payroll/marketing-host-pg/try-counter";
 import { chooseSession, pgBatchKeep } from "@payroll/marketing-queue";
 import {
   doorSession, sdkSession, type ModelSession,
-  newStats, runnerMailReader,
+  newStats, runnerMailReader, runnerIntakeLooker,
 } from "@payroll/marketing-runner";
 import {
   kvBook, webhookNotifier, scriptedNotifier, type AlertBook, type Notifier,
@@ -342,6 +342,10 @@ async function core(config: HostConfig, d: Ctx, db: SqlRunner,
   if (film) ports.film = film;
   const queue = buildQueue({ config, db, ports, cap: pg.capabilities,
     tools: { ...toolParts(d, ports, vendors),
+      // every picture is looked at before any use of it
+      looker: runnerIntakeLooker({ root: d.root ?? "",
+        session: model.session, limits: { maxTurns: 4, maxSeconds: 120,
+          maxCostMicros: 150_000 } }, newStats()),
       ...(ws ? { workspace: ws.host } : {}) },
     alerts, settings: operator.read, session: model.session,
     ...(d.strictSearch ? { strictSearch: true } : {}),

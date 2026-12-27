@@ -11,6 +11,8 @@ import { siteTalkProblems } from '../lib/site-talk.mjs';
 import { SAME, step } from './plant.mjs';
 import { onDisk } from './shelf.mjs';
 
+import { writerSays, writerStep } from './writer.mjs';
+
 const artifact = 'website-copy';
 const point = { id: 'g1', by: 'gulf-reader', kind: 'blocking',
   state: 'open', version: 1, text: 'The first line reads as translated.' };
@@ -24,6 +26,10 @@ const verdicts = (task, settled) => ({ verdicts: JSON.parse(task)
 
 /** A stand-in seat; `read` answers the reviewer's one call. */
 const seat = (read) => async ({ step, task }) => {
+  if (step.startsWith('ruled-')) return writerSays();
+  if (step === 'used-check') {
+    return '{"settled":true,"words":"It reads as written now."}';
+  }
   if (step === 'talk-returns') return JSON.stringify(read(task));
   if (step === 'talk-answer') {
     return JSON.stringify({ done: 'The line now reads as written.' });
@@ -55,6 +61,7 @@ export default async function probe() {
   const never = await answered((task) => verdicts(task, false));
   await step(() => closeReturns(never, {}, artifact, signed('recorded')),
     () => siteTalkProblems(never.order, artifact).join('; '), SAME);
+  await writerStep(never, artifact);
   return { block, confirmed: good.order.talks[0],
     third: never.order.talks[0] };
 }

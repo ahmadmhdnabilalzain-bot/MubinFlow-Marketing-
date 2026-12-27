@@ -140,7 +140,7 @@ export async function marketingHostingAnswered(env: Env, client: string,
  * chat both come here. */
 export async function marketingAdjustmentAsked(env: Env, client: string,
   job: string, by: MarketingJobBy, request: string, allowed?: number,
-  paidBy?: string): A<{ round: number }> {
+  paidBy?: string, said?: string): A<{ round: number }> {
   const no = await marketingAdjustmentRefusal(env.store, client, job,
     allowed);
   if (no) return marketingRefuse(no.code, no.message);
@@ -151,7 +151,7 @@ export async function marketingAdjustmentAsked(env: Env, client: string,
       "no-job", "this client has no such job");
     const asked = await marketingAskAdjustmentIn(tx, env.now, by,
       { client, jobNumber: job, request,
-        ...(paidBy ? { paidBy } : {}) });
+        ...(paidBy ? { paidBy } : {}), ...(said ? { said } : {}) });
     if (!asked.ok) return asked;
     const round = asked.round;
     const step = await marketingStartStepIn(tx, env.now, { client, job,

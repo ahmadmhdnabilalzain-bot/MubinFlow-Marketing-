@@ -50,7 +50,8 @@ async function media(text) {
   const take = path.join(dir, 'a.png');
   fs.writeFileSync(take, 'take one');
   const a = { out: path.join(dir, 'r.md'), job: 'INT-r', step: 's',
-    role: 'creative-director', maker: 'film-editor', media: [take] };
+    role: 'creative-director', maker: 'film-editor', piece: 'p1',
+    media: [take] };
   const rulings = [];
   const say = async (_agent, { task }) => {
     if (task.includes('"stands"')) {

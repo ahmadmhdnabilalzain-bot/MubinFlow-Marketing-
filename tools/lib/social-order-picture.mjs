@@ -6,6 +6,7 @@ import { writeAtomic } from './atomic-write.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
+import { writeAtomic } from './atomic-write.mjs';
 import { keptBytes } from './needed-file.mjs';
 import { monitored } from './social-monitors.mjs';
 

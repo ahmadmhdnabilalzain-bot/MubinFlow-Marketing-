@@ -7,7 +7,9 @@
 // the order's package names it); the service replies to no one and runs
 // no ad (4uo).
 import { standInArabic } from "../../tools/lib/social-arabic.mjs";
-import { marketingIntakeChat } from "../../packages/marketing/src/marketing";
+import {
+  marketingIntakeChat, MARKETING_NO_LIST_SHOWN,
+} from "../../packages/marketing/src/marketing";
 import { recordedSource } from "../../packages/ig-study/src";
 import { NOW, rig } from "../../packages/ig-study/tests/kit";
 import { pgRecords } from "../../packages/host-prod/src/kv";
@@ -24,7 +26,7 @@ import { socialStandIns, type Asked } from "./social-writer";
 import type { World } from "./world";
 import { wholeTurn } from
 "../../packages/marketing/tests/marketing/services/intake-positioning-fixture";
-import { allOf }
+import { allOf, holding }
   from "../../packages/marketing/tests/marketing/services/intake-chat-kit";
 
 const FLOOR = [{ field: "contact", value: "Noor, 0500000001" },
@@ -79,8 +81,9 @@ export async function briefByChat(w: World, client: string,
       sector: SECTOR, ready: true, social: { nothingElse: true } }];
   let n = 0;
   const chat = marketingIntakeChat({ ports: w.h.ports as never,
-    agent: async () => wholeTurn(
-      turns[Math.min(n++, turns.length - 1)] as never),
+    // consent lines stand as ones the client agreed earlier
+    agent: holding(async () => wholeTurn(
+      turns[Math.min(n++, turns.length - 1)] as never)),
     reviewer: async () => ({ enough: true, gaps: [] }),
     social: socialChatPort(rec) });
   const ref = `${client}/organic-social`;
@@ -91,7 +94,9 @@ export async function briefByChat(w: World, client: string,
     said.push(await chat.reply(ref, w2));
   }
   // the client's own yes to the list: the till waits for it (5dp)
-  const yes = await chat.confirm(ref, "yes");
+  // no page here: the test declares that it shows no list
+  const yes = await chat.confirm(ref, "yes", false,
+    MARKETING_NO_LIST_SHOWN);
   if (!yes.ok) throw new Error(yes.message);
   return { st, said, answers: (await readSocialForm(rec, client, order))
     ?.answers };

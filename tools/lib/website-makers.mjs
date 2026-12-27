@@ -153,8 +153,12 @@ function pictureMaker(step, deps) {
     // model renders it, Opus reviews the render, Sonnet adjusts the
     // prompt, the final is rendered from it
     let pics = 0;
+    // the picture's place in the order: the words of its task hold a
+    // model's notes, so they name nothing
+    const place = (id) => JSON.stringify([id, c.id,
+      ctx.order.orderVersion ?? 1, ctx.remake ?? null]);
     const made = (asked, id) => generateWith({ actions: ACTIONS,
-      id:
+      place: place(id), id:
       `${ctx.jobNumber}:${id}`, kind: 'picture', service: 'website',
     madeBy: 'gateway', premakeConfig: deps.premake, task: asked,
     // a re-run of the step takes what is filed for this picture

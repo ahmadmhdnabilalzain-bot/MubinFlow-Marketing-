@@ -5,12 +5,20 @@
 // each test, so the suite says the same whatever the owner's file
 // says; verdicts are stand-ins at function level.
 import './lib/gate-testkit.mjs';
+import { had, ruled } from './lib/had-testkit.mjs';
+import { reviewTalk } from './lib/picture-talk.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { judgingHeld } from './lib/judging-hold.mjs';
+import { withOutcome } from './lib/run-outcome.mjs';
+import { releaseRow } from './lib/talk-release.mjs';
+import { marketingMemoryStore }
+  from '../packages/marketing/src/marketing/memory/store.ts';
+import { carried, holdRun }
+  from '../packages/worker-service/src/order-held.ts';
 import {
   approvedFor, heldWhy, judgeStep, reviewOf, signRecord, versionOf,
   withApproval,
@@ -148,4 +156,224 @@ test('an order off the judged-run list is not judged (4wq)', async () => {
   const { file } = order();
   const r = await judgeStep({ file, step: STEP, flow: {}, deps: {} });
   assert.match(r.message, /judged-run list/);
+});
+
+test('the signer\'s model is the footer\'s, never a line of the body',
+  async () => {
+    const runs = process.env.MF_JUDGED_RUNS_FILE;
+    process.env.MF_JUDGING_HOLD_FILE = LIFTED;
+    delete process.env.MF_JUDGED_RUNS_FILE;
+    try {
+      const { file } = order();
+      fs.mkdirSync(path.join(path.dirname(file), 'docs'));
+      let rec;
+      const flow = { main: async ([, , recFile]) => {
+        rec = JSON.parse(fs.readFileSync(recFile, 'utf8'));
+      } };
+      const ask = async ({ task }) => ({ model: 'claude-opus-4-1',
+        costUsd: 0, units: {}, text: 'VERDICT: approved\n'
+          + `Version: ${/^Version: (\w+)$/m.exec(task)[1]}\n`
+          + 'Model: a-line-of-the-body\n' });
+      await judgeStep({ file, step: STEP, flow, jobNumber: 'J-1',
+        deps: { ask, loopCfg: { reviewHold: { held: false } } } });
+      assert.equal(rec?.model, 'claude-opus-4-1');
+    } finally {
+      process.env.MF_JUDGING_HOLD_FILE = HELD;
+      process.env.MF_JUDGED_RUNS_FILE = runs;
+    }
+  });
+
+const FOUND = 'Findings: {"findings": [{"finding": "the headline is cut", '
+  + '"kind": "composition"}]}';
+// a tools reader's answers, and long points in both languages
+const ANSWERS = [
+  '1. The headline is cut off at the right edge.\n2. The hand holds the cup '
+    + 'the wrong way.\n3. العنوان العربي مقطوع.\n- minor: warm the light',
+  '- The headline is cut off.\n\nالعنوان مقطوع من اليمين.',
+  'What works:\n- the light is good\n\nWhat fails: the headline is cut off '
+    + 'and the price is wrong.',
+  '## Points\n* headline cut off\n* wrong price\n- keep the light',
+  `- ${'Move the mark to the calm ground. '.repeat(8)}END-EN\n`
+    + `- ${'انقل العلامة إلى الأرضية الهادئة. '.repeat(8)}النهاية`,
+];
+const NOTHING = ['refused', 'I cannot see the picture.',
+  '**VERDICT: changes-asked**'];
+
+/** One judged step whose signer answers `said`, then `again` when it is
+ * asked for its findings; what the maker and the signer were sent. */
+async function judged(said, again = 'I have nothing to add.',
+  silent = false) {
+  const runs = process.env.MF_JUDGED_RUNS_FILE;
+  process.env.MF_JUDGING_HOLD_FILE = LIFTED;
+  delete process.env.MF_JUDGED_RUNS_FILE;
+  try {
+    const { file } = order();
+    fs.mkdirSync(path.join(path.dirname(file), 'docs'));
+    const made = [];
+    const asks = [];
+    const ask = async ({ task }) => {
+      asks.push(task);
+      const version = task.startsWith('Judge ')
+        ? /^Version: (\w+)$/m.exec(task)[1] : undefined;
+      if (!version && silent) throw new Error('the seat is silent');
+      return { model: 'claude-opus-4-1', costUsd: 0, units: {},
+        text: version ? `VERDICT: changes-asked\nVersion: ${version}\n${said}`
+          : again };
+    };
+    const make = async (x) => { made.push(x.remake.points);
+      return { ok: false, code: 'failed' }; };
+    const run = () => judgeStep({ file, step: STEP, flow: {},
+      jobNumber: 'J-1', deps: { ask, make,
+        loopCfg: { reviewHold: { held: false } } } });
+    await run();
+    const rows = () => (JSON.parse(fs.readFileSync(file)).approvals ?? [])
+      .filter((r) => r.kind === 'held');
+    const outcome = async () => {
+      const was = [process.env.MF_JUDGING_HOLD_FILE,
+        process.env.MF_JUDGED_RUNS_FILE];
+      process.env.MF_JUDGING_HOLD_FILE = LIFTED;
+      delete process.env.MF_JUDGED_RUNS_FILE;
+      try { return await withOutcome(file, run, 'J-1'); } finally {
+        process.env.MF_JUDGING_HOLD_FILE = was[0];
+        process.env.MF_JUDGED_RUNS_FILE = was[1];
+      }
+    };
+    return { made, asks, run, rows, file, outcome };
+  } finally {
+    process.env.MF_JUDGING_HOLD_FILE = HELD;
+    process.env.MF_JUDGED_RUNS_FILE = runs;
+  }
+}
+
+test('the paid remake is told the whole answer, word for word', async () => {
+  for (const said of ANSWERS) {
+    const { made } = await judged(`${said}\n${FOUND}`);
+    assert.equal(made.length, 1);
+    const [[told]] = made;
+    assert.ok(told.includes(`${said}\n${FOUND}`), told);
+    assert.doesNotMatch(told, /^(Model|Cost|Tokens):/m);
+  }
+});
+
+test('no declared finding: no make, the reviewer is asked again',
+  async () => {
+    for (const said of [...ANSWERS.slice(0, 4), ...NOTHING]) {
+      const got = await judged(said);
+      assert.equal(got.made.length, 0, said);
+      assert.equal(got.asks.length, 2, said);
+      assert.equal(got.rows().length, 1, said);
+    }
+  });
+
+test('findings given when asked again buy the remake', async () => {
+  const { made } = await judged('refused', FOUND);
+  assert.equal(made.length, 1);
+  assert.ok(made[0][0].includes('refused'));
+});
+
+test('faults listed, none declared, the reviewer silent for 40 hours: one '
+  + 'row on the host\'s clock, no make', async () => {
+  const start = Date.parse('2026-12-26T08:00:00Z');
+  const got = await judged(ANSWERS[0], '', true);
+  const store = marketingMemoryStore();
+  // the real store, its leases granted: there is no run context here
+  const env = { host: { ports: { store: Object.assign(Object.create(store), {
+    acquireRunLease: async () => ({ ok: true }),
+    renewRunLease: async () => ({ ok: true }),
+    releaseRunLease: async () => ({ ok: true }) }) } } };
+  const at = (min) => new Date(start + min * 60_000).toISOString();
+  const rec = {};
+  // what the host does with a run that ended held (order-held.ts)
+  const run = async (min) => {
+    const out = await got.outcome();
+    assert.equal(out.code, 'held', JSON.stringify(out));
+    await holdRun(env, 'demo-bakery', 'J-1', rec, out, at(min));
+  };
+  await run(0);
+  const woken = [];
+  for (const min of [5, 11, 30, 61, 300, 361, 721, 1081, 1441, 1801, 2161,
+    2400]) {
+    const due = await carried(env, 'demo-bakery', rec, at(min),
+      (said) => releaseRow(got.file, 'J-1', said), async () => {});
+    if (!due || !got.rows().length && woken.at(-1) === min) continue;
+    if (got.rows().length) continue;
+    woken.push(min);
+    await run(min);
+  }
+  assert.deepEqual(woken, [11, 61, 361, 721, 1081, 1441, 1801, 2161]);
+  assert.equal(got.asks.filter((t) => !t.startsWith('Judge ')).length, 9);
+  assert.equal(got.made.length, 0);
+  assert.equal(got.rows().length, 1);
+  const alarms = await store.list('demo-bakery', 'alarm');
+  assert.equal(alarms.records.length, 1, 'told once');
+});
+
+test('a picture file gone before or during the review: one row naming it, '
+  + 'no make, over when it is back', async () => {
+  const runs = process.env.MF_JUDGED_RUNS_FILE;
+  process.env.MF_JUDGING_HOLD_FILE = LIFTED;
+  delete process.env.MF_JUDGED_RUNS_FILE;
+  try {
+    for (const when of ['before', 'during']) {
+      const { file, png } = order();
+      fs.mkdirSync(path.join(path.dirname(file), 'docs'));
+      let makes = 0;
+      const ask = async ({ task }) => {
+        if (when === 'during') fs.rmSync(png, { force: true });
+        return { model: 'claude-opus-4-1', costUsd: 0, units: {},
+          text: 'VERDICT: changes-asked\nVersion: '
+            + `${/^Version: (\w+)$/m.exec(task)?.[1]}\n- flat\n${FOUND}` };
+      };
+      const run = () => judgeStep({ file, step: STEP, flow: {},
+        jobNumber: 'J-1', deps: { ask,
+          make: async () => { makes += 1; return { ok: false }; },
+          loopCfg: { reviewHold: { held: false } } } });
+      const rows = () => (JSON.parse(fs.readFileSync(file)).approvals ?? [])
+        .filter((r) => r.kind === 'held');
+      if (when === 'before') fs.rmSync(png);
+      for (let n = 0; n < 2; n += 1) {
+        const got = await run();
+        assert.equal(got.ok, false);
+      }
+      assert.equal(makes, 0, when);
+      assert.equal(rows().length, 1, when);
+      assert.match(rows()[0].why, /a\.png is missing/);
+      assert.ok(rows()[0].clock, 'the host asks again');
+      fs.writeFileSync(png, 'one');
+      if (when === 'before') await run();
+      if (when === 'before') {
+        assert.ok(!rows().some((r) => /is missing/.test(r.why)));
+      }
+    }
+  } finally {
+    process.env.MF_JUDGING_HOLD_FILE = HELD;
+    process.env.MF_JUDGED_RUNS_FILE = runs;
+  }
+});
+
+test('a picture removed after the ruling: the act buys nothing, one row '
+  + 'names the file', async () => {
+  const { file, made, png } = order();
+  fs.mkdirSync(path.join(path.dirname(file), 'docs'));
+  let makes = 0;
+  const ask = async ({ task, model }) => {
+    let text = had('I have it.');
+    if (task.startsWith('Rule on this talk')) {
+      fs.rmSync(png, { force: true });
+      text = ruled('Cut the light.', false);
+    }
+    return { text, model, costUsd: 0, units: {} };
+  };
+  const ctx = { file, step: STEP, made, flow: {}, jobNumber: 'J-1',
+    deps: { ask, make: async () => { makes += 1; return { ok: false }; },
+      loopCfg: { reviewHold: { held: false } } } };
+  for (const version of ['a', 'b', 'c', 'd']) {
+    await reviewTalk(ctx, { version, ok: false, points: ['It is flat.'] });
+  }
+  const got = JSON.parse(fs.readFileSync(file));
+  assert.equal(got.talks[0].stands, false);
+  assert.equal(makes, 0);
+  const rows = got.approvals.filter((r) => /a\.png is missing/.test(r.why));
+  assert.equal(rows.length, 1);
+  assert.ok(rows[0].clock);
 });
