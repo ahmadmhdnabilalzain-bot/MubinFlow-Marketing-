@@ -16,6 +16,7 @@ const MARKS = "pictures ";
 const BACK = "sent back ";
 
 const FILES = "export ";
+const MAKER = "maker ";
 
 async function made(store: MarketingStore, client: string, id: string) {
   const post = await store.get(client, "post", id);
@@ -29,6 +30,24 @@ async function remade(store: MarketingStore, client: string,
     subject.slice(BACK.length));
   if (!change.ok || change.record.about.type !== "piece") return false;
   return made(store, client, change.record.about.post);
+}
+
+/** The part a maker was asked for is no longer sent back. */
+async function handedIn(store: MarketingStore, client: string,
+  subject: string): Promise<boolean> {
+  const [id, artifact] = subject.slice(MAKER.length).split(" ");
+  const change = await store.get(client, "client-change", id!);
+  const of = change.ok && change.record.about.type === "piece"
+    ? change.record.about.returned?.find((r) => r.artifact === artifact)
+    : undefined;
+  if (!of) return false;
+  const docs = await store.list(client, "document", (d) =>
+    d.envelope.artifact === of.artifact && d.key === of.key);
+  if (!docs.ok) return false;
+  const newest = docs.records.map((r) => r.record.envelope)
+    .sort((a, b) => b.version - a.version)[0];
+  return !!newest && (newest.version > of.version
+    || newest.status !== "changes-requested");
 }
 
 type Cause = (subject: string) => Promise<boolean>;
@@ -68,7 +87,7 @@ export async function marketingConsentLift(store: MarketingStore,
   client: string, at: string): Promise<void> {
   const open = await store.list(client, "alarm", (a: MarketingAlarm) =>
     a.kind === "talk-held" && !a.closedAt
-    && [WORDS, ASKS, ORDER, PIECE, MARKS, BACK, FILES].some((s) =>
+    && [WORDS, ASKS, ORDER, PIECE, MARKS, BACK, FILES, MAKER].some((s) =>
       a.subject.startsWith(s)));
   if (!open.ok || !open.records.length) return;
   const all = await marketingConsentSettle(store, client);
@@ -78,6 +97,7 @@ export async function marketingConsentLift(store: MarketingStore,
     const s = record.subject;
     const lifted = [ORDER, PIECE, MARKS].some((x) => s.startsWith(x))
       ? none : s.startsWith(BACK) ? await remade(store, client, s)
+      : s.startsWith(MAKER) ? await handedIn(store, client, s)
       : s.startsWith(FILES)
         ? await made(store, client, s.slice(FILES.length))
       : s.startsWith(ASKS) ? await asksLifted(all)(s)

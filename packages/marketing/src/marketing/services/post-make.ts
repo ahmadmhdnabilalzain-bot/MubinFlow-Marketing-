@@ -67,7 +67,7 @@ function wordsOf(copy: Doc, language: string): string | undefined {
   return seen.size ? [...seen].join("\n\n") : undefined;
 }
 
-type Files = { media: string[];
+type Files = { media: string[]; unknown: boolean;
   classes: NonNullable<MarketingPost["rateClass"]>[];
   holds: NonNullable<MarketingPost["holds"]> };
 
@@ -79,19 +79,22 @@ async function filesFor(s: MarketingStoreOps, client: string,
   const acts = (await marketingActsOf(s, client, piece)).filter((a) =>
     (a.act === "export" || a.act === "export-picture")
     && a.outcome === "done" && a.file !== undefined
-    // an old version's file never goes with a new one
-    && (a.docVersion ?? 1) === version
     && a.profile?.startsWith(`${platform}.`)).sort((a, b) => a.n - b.n);
-  const files = [...new Set(acts.map((a) => a.file!))];
+  // only a file known to be made from this version goes with it
+  const unknown = acts.some((a) => a.docVersion === undefined);
+  const mine = acts.filter((a) => a.docVersion === version);
+  const files = [...new Set(mine.map((a) => a.file!))];
   const media = many ? files : files.slice(-1);
   const classes = media.flatMap((f) =>
-    acts.filter((a) => a.file === f).at(-1)?.rateClass ?? []);
+    mine.filter((a) => a.file === f).at(-1)?.rateClass ?? []);
   const holds = Object.fromEntries(media.flatMap((f) => {
-    const h = acts.filter((a) => a.file === f).at(-1)?.holds;
+    const h = mine.filter((a) => a.file === f).at(-1)?.holds;
     return h ? [[f, h]] : [];
   }));
-  return { media, classes: [...new Set(classes)], holds };
+  return { media, classes: [...new Set(classes)], holds, unknown };
 }
+
+const UNKNOWN = " from a version on record";
 
 type Made = { post: MarketingPost; action: MarketingAction };
 
@@ -144,19 +147,31 @@ async function one(s: MarketingStoreOps, client: string, cal: Doc,
     === slot.id)?.["language"] ?? "en";
   const piece = marketingPieceIdOf(client, key, "slot");
   const kind = KINDS[String(content?.["contentType"])] ?? "image";
-  const { media, classes, holds } = text
-    ? { media: [], classes: [], holds: {} }
+  const { media, classes, holds, unknown } = text
+    ? { media: [], classes: [], holds: {}, unknown: false }
     : await filesFor(s, client, piece, slot.platform,
       kind === "carousel" || kind === "story",
       made?.envelope.version ?? 1);
   if (!text && media.length === 0) return { ...out, why: "no file is "
-    + `exported for ${slot.platform}` };
+    + `exported for ${slot.platform}${unknown ? UNKNOWN : ""}` };
   if (classes.length > 1) return { ...out, why: "its films were exported "
     + `in two frame-rate classes: ${classes.join(" and ")}` };
   const words = copy ? wordsOf(copy, String(lang)) : undefined;
   const refs = [made, copy].filter((d): d is Doc => d !== undefined);
   return place(s, client, cal, slot,
     { words, media, kind, refs, rateClass: classes[0], holds });
+}
+
+/** The change on this post that both makers answered "unchanged". */
+async function keptBoth(s: MarketingStoreOps, client: string,
+  post: string) {
+  const l = await s.list(client, "client-change", (c) =>
+    c.about.type === "piece" && c.about.post === post);
+  const last = l.ok ? l.records.map((r) => r.record)
+    .sort((a, b) => a.at.localeCompare(b.at)).at(-1) : undefined;
+  if (!last) return undefined;
+  const answer = await s.get(client, "post-answer", last.id);
+  return answer.ok && answer.record.givenBack ? last.id : undefined;
 }
 
 async function place(s: MarketingStoreOps, client: string, cal: Doc,
@@ -166,13 +181,19 @@ async function place(s: MarketingStoreOps, client: string, cal: Doc,
   const have = await s.get(client, "post", id);
   const v = parts.refs.map((d) => `${d.envelope.artifact}${d.envelope.version}`)
     .join("-");
+  let again: string | undefined;
   if (have.ok) {
     const was = have.record.builtFrom.map((b) =>
       `${b.artifact}${b.version}`).join("-");
-    if (have.record.state !== "changes-requested"
-      || was.includes(v) && v !== "") return { ...out, post: id };
+    const back = have.record.state === "changes-requested";
+    // both makers kept their part: the answer is new, not the version
+    again = back ? await keptBoth(s, client, id) : undefined;
+    if (!back || !again && was.includes(v) && v !== "") {
+      return { ...out, post: id };
+    }
   }
-  const m = build(client, slot, cal, parts, id, v);
+  const m = build(client, slot, cal, parts, id,
+    again ? `${v}-${again.slice(0, 8)}` : v);
   const w = have.ok ? await s.replace(client, "post", m.post, have.version)
     : await s.create(client, "post", m.post);
   if (!w.ok) return { ...out, why: w.message };
@@ -189,9 +210,10 @@ slot: Slot, made: MarketingMadePost | undefined) {
   if (!made?.why?.startsWith("no file")) return;
   const id = marketingKeyedId("post", client, slot.id, slot.platform);
   const post = await store.get(client, "post", id);
-  if (!post.ok || post.record.state !== "changes-requested") return;
+  const back = post.ok && post.record.state === "changes-requested";
+  if (!back && !made.why.endsWith(UNKNOWN)) return;
   await marketingClientRow(store as never, client, `export ${id}`,
-    `A post the client sent back waits: ${made.why}.`,
+    `A post waits: ${made.why}.`,
     `${cal.envelope.date}T00:00:00Z`);
 }
 

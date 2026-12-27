@@ -24,7 +24,8 @@ async function world() {
     level: 1 } });
   await put("design-deliverable");
   await put("copy-deliverable", SIGNED);
-  const slide = (n: number, file: string) => marketingRecordAct(S, {
+  const slide = (n: number, file: string, of?: number) =>
+    marketingRecordAct(S, { ...of ? { docVersion: of } : {},
     client: r.client, piece: marketingPieceIdOf(r.client, KEY, "slot"),
     pass: "video-deliverable", n, act: "export", engine: "resolve",
     device: "test", machineMs: 1, file: `${r.client}/media/${file}.jpg`,
@@ -42,8 +43,8 @@ describe("a new version of a carousel", () => {
   it("waits for its own files, with a row, and takes only them",
     async () => {
       const w = await world();
-      await w.slide(1, "old-a");
-      await w.slide(2, "old-b");
+      await w.slide(1, "old-a", 1);
+      await w.slide(2, "old-b", 1);
       await w.make();
       const had = (await w.post())!;
       expect(had.record.media).toHaveLength(2);
@@ -55,9 +56,22 @@ describe("a new version of a carousel", () => {
       const rows = await w.S.list(w.r.client, "alarm",
         (a) => a.subject.startsWith("export "));
       expect(rows.ok && rows.records).toHaveLength(1);
-      await w.slide(3, "new-a");
+      await w.slide(3, "new-a", 2);
       await w.make();
       expect((await w.post())!.record.media)
         .toEqual([`${w.r.client}/media/new-a.jpg`]);
     });
+});
+
+describe("an export that names no version", () => {
+  it("is not used: the post waits, with a row", async () => {
+    const w = await world();
+    await w.slide(1, "whose");
+    const made = await w.make();
+    expect(made.map((m) => m.why).join()).toContain("version on record");
+    expect(await w.post()).toBeUndefined();
+    const rows = await w.S.list(w.r.client, "alarm",
+      (a) => a.subject.startsWith("export "));
+    expect(rows.ok && rows.records).toHaveLength(1);
+  });
 });

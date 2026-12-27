@@ -46,6 +46,7 @@ async function madePost() {
     piece: marketingPieceIdOf(r.client, KEY, "slot"),
     pass: "video-deliverable", n: 1, act: "export", engine: "resolve",
     device: "test", machineMs: 1, file: `${r.client}/media/a1.jpg`,
+    docVersion: 1,
     profile: "instagram.carousel-item", outcome: "done",
     at: "2026-12-06T09:00:00Z" });
   await marketingMakePosts(S as never, r.client);
@@ -58,14 +59,27 @@ async function madePost() {
   return { post, action };
 }
 
-export async function month() {
+/** What the makers of a returned post do: hand a new version in, say
+ * theirs stays, or (the copy's maker) end without handing anything in. */
+export type Makers = { does: "submit" | "unchanged" | "copy-silent" };
+
+export async function month(makers: Makers = { does: "submit" }) {
   const prompts: string[] = [];
   const inner = scripted();
   const session = (t: any) => {
     const s = inner(t);
     return { run: async (q: any) => {
       prompts.push(`${q.system}\n${q.first}`);
-      return s.run(q);
+      const part = String(t.todo).includes("`unchanged`");
+      if (!part || makers.does === "submit") return s.run(q);
+      if (makers.does === "copy-silent") {
+        if (t.artifact !== "copy-deliverable") return s.run(q);
+        return { reason: "finished", turns: 1, costMicros: 1000, usage: {
+          inputTokens: 1, outputTokens: 1, cachedTokens: 0 } };
+      }
+      return s.run({ ...q, dispatch: (n: string, i: unknown) =>
+        q.dispatch(n, n === "artifact_submit" ? { ...i as object,
+          unchanged: `${t.artifact} already reads right` } : i) });
     } };
   };
   const c = movingClock("2026-12-07T09:00:00.000Z");
@@ -134,7 +148,7 @@ export async function month() {
       await marketingRecordAct(store, { client: CLIENT,
         piece: marketingPieceIdOf(CLIENT, key, "slot"),
         pass: "video-deliverable", n, act: "export", engine: "resolve",
-        device: "test", machineMs: 1,
+        device: "test", machineMs: 1, docVersion: n,
         file: `${CLIENT}/media/${platform}-${n}.jpg`,
         profile: `${platform}.carousel-item`, outcome: "done",
         at: "2026-12-06T09:00:00Z" });

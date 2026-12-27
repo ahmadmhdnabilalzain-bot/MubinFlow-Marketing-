@@ -40,7 +40,7 @@ async function world() {
       (d) => /-deliverable$/.test(d.envelope.artifact));
     const got = await r.ports.store.get(CLIENT, "post-answer", CH);
     const rows = await r.ports.store.list(CLIENT, "alarm",
-      (a) => a.subject.startsWith("sent back "));
+      (a) => a.subject.startsWith("unchanged "));
     return { docs: docs.ok ? docs.records.map((d) =>
       `${d.record.envelope.version} ${d.record.envelope.status}`) : [],
     given: got.ok ? got.record.givenBack : undefined,
@@ -58,6 +58,14 @@ describe("unchanged is an answer", () => {
     expect(s.docs.sort()).toEqual(["1 changes-requested", "1 signed-off"]);
     expect(s.given).toBe(false);
     expect(s.rows).toEqual([]);
+  });
+
+  it("another maker's say-so is refused", async () => {
+    const w = await world();
+    const a = await w.answer(PARTS[1][0], PARTS[0][1]);
+    expect(a.ok).toBe(false);
+    expect((await w.state()).docs).toEqual(["1 changes-requested",
+      "1 changes-requested"]);
   });
 
   it("both say so: the round is given back and a person told", async () => {

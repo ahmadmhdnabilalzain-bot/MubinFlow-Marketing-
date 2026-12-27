@@ -159,6 +159,9 @@ async function unchanged(env: MarketingToolEnv, i: Submit,
   if (!at.ok) return refusal("store-failed", "no clock");
   const key = (identityOf(env) as { key?: string }).key;
   const r = await marketingFiling(env, async (tx: MarketingStoreOps) => {
+    // only the maker of this document, held to every check of a hand-in
+    const { faults, plan } = await marketingSubmitFaults(env, tx, i);
+    if (!plan) return marketingFaultsRefusal(faults);
     const u = await marketingUnchanged(tx, { client: run.client,
       artifact: e.artifact, version: e.version - 1, key, reason,
       at: at.instant });

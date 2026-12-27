@@ -19,6 +19,7 @@ import {
 import { marketingBriefLine } from "./orchestrator-brief";
 import { marketingFigureTodo } from "./orchestrator-figures";
 import type { MarketingView } from "./orchestrator-facts";
+import { marketingSentBackWait } from "./sent-back-wait";
 import {
   marketingTaskId, marketingTodoOf, type MarketingReturned,
 } from "./orchestrator-todo";
@@ -138,6 +139,13 @@ export async function marketingEnsureTask(store: MarketingStore,
           || x.kind === "ruling").length + (c.cancelled ? 1 : 0)
         // a hand-over's first answer is the version itself
         - (c.channel === "hand-over" ? 1 : 0), 0) : 0;
+      const asked = await marketingSentBackWait(tx, client, got.record,
+        runs.records.map((r) => r.record), now);
+      if (asked) {
+        return say(asked === "due" ? { kind: "run", task: got.record }
+          : { kind: "stopped", task: id, first: false,
+            why: "it waits to be asked again" });
+      }
       return decide(tx, client, got.record, got.version,
         Math.max(0, runs.records.length - given), retries, now);
     }

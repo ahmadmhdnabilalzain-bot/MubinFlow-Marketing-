@@ -2,8 +2,13 @@
 // version on file stands again and nothing is bought. Where both parts
 // answer so, the round is given back and a person is told.
 import type { MarketingClientChange } from "@payroll/contract";
-import { marketingSentBackRow } from "./sent-back";
-import { marketingRefuse, type MarketingStoreOps } from "../ports";
+import {
+  marketingClientQuote, marketingClientRow, marketingOneLine,
+  MARKETING_ROW_ROOM,
+} from "./consent-row";
+import {
+  marketingRefuse, type MarketingStore, type MarketingStoreOps,
+} from "../ports";
 
 type Of = { client: string; artifact: string; version: number;
   key?: string | undefined; reason: string; at: string };
@@ -14,6 +19,26 @@ async function sentBack(tx: MarketingStoreOps, a: Of) {
       r.artifact === a.artifact && r.version === a.version
       && r.key === a.key));
   return l.ok ? l.records.at(-1)?.record : undefined;
+}
+
+/** A maker's reason, as much of it as one row can share. */
+const shortly = (reason: string) => {
+  const line = marketingOneLine(reason).trim();
+  return line.length <= 80 ? line : `${line.slice(0, 79)}…`;
+};
+
+/** One row with what each maker said; the client is asked again. */
+async function toldBoth(tx: MarketingStoreOps, c: MarketingClientChange,
+  unchanged: readonly { artifact: string; reason: string }[], at: string) {
+  const why = unchanged.map((u) => `${u.artifact}: ${shortly(u.reason)}`)
+    .join("; ");
+  const head = `Both makers say their part stays (${why}). The client is `
+    + "asked again.";
+  const whole = `${head} ${marketingClientQuote(c.wordsData)}`;
+  const told = await marketingClientRow(tx as MarketingStore, c.client,
+    `unchanged ${c.id}`, whole.length <= MARKETING_ROW_ROOM ? whole
+      : `${head} Their words are on the client's change.`, at);
+  if (!told) throw new Error("the account manager could not be told");
 }
 
 /** Keeps this part's answer; once every part has said so, a person is
@@ -30,10 +55,7 @@ async function answered(tx: MarketingStoreOps, c: MarketingClientChange,
     : await tx.create(c.client, "post-answer", record);
   if (!w.ok) throw new Error(w.message);
   if (!givenBack) return;
-  const why = unchanged.map((u) => `${u.artifact}: ${u.reason}`).join("; ");
-  await marketingSentBackRow(tx, c.client, `sent back ${c.id}`,
-    "Both makers say the client's words do not change their part."
-    + (why.length <= 120 ? ` ${why}.` : ""), c.wordsData, a.at);
+  await toldBoth(tx, c, unchanged, a.at);
 }
 
 /** Restores the version the client sent back with the post, as the

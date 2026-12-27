@@ -39,7 +39,9 @@ const SETTLES = [["consent words ", "a new yes from the client on it"],
   ["picture ", BY_HAND],
   ["sent back ", "a new version of the post"],
   ["export ", "the new files being exported"],
-  ["past allowance ", BY_HAND]] as const;
+  ["past allowance ", BY_HAND],
+  ["unchanged ", BY_HAND],
+  ["maker ", "its maker handing it in"]] as const;
 
 const settled = (subject: string) => {
   const by = SETTLES.find(([start]) => subject.startsWith(start))?.[1];
