@@ -1,6 +1,8 @@
 // The bar checks, as one entry for the package and the CLI: the base
 // bar (run.mjs) plus the design gates (5bb, 4gv, 4jg) and the two
 // release gates (4el, 4iq).
+import { launchQuiet }
+  from '../../../site-look/src/quiet-build.mjs';
 import { createRequire } from 'node:module';
 import { runBar as baseBar, viewportOf } from './run.mjs';
 import { DESK, PHONE, someWidths }
@@ -100,7 +102,7 @@ export async function runBar(browser, opts) {
 /** The CLI's form: its own browser, the old two widths. */
 export async function runChecks(opts) {
   const { chromium } = createRequire(import.meta.url)('playwright-core');
-  const browser = await chromium.launch();
+  const browser = await launchQuiet(chromium);
   try {
     const widths = opts.widths || [...someWidths(390, 1440)];
     return (await runBar(browser, { ...opts, widths })).results;

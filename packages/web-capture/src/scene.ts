@@ -1,6 +1,8 @@
 // One guarded browser window on one page. It reuses the guard of
 // `site-look`: the door that resolves and judges every name, the
 // watcher that refuses every send, and the sign-in wall rule.
+import { launchQuiet, STEADY }
+  from "../../site-look/src/quiet-build.mjs";
 import { chromium, type Browser, type BrowserContext, type Page }
   from "playwright-core";
 import { DESK, isPhoneWidth, pageHeight, PHONE }
@@ -64,8 +66,9 @@ export async function lockedBrowser(o: CaptureOptions): Promise<Locked> {
   const exe = o.chromium ?? findChromium();
   if (!exe) { await door.close();
     throw new Failed("no Chromium was found on this machine"); }
-  const browser = await chromium.launch({ executablePath: exe,
-    args: browserArgs(door.address, o),
+  // one launch for every take; painted one way unless a GPU is asked for
+  const browser = await launchQuiet(chromium, { executablePath: exe,
+    args: [...browserArgs(door.address, o), ...(o.gpu ? [] : STEADY)],
   }).catch(async (e) => { await door.close();
     throw e; });
   return { browser, door, refused, close: async () => { door.stop();
