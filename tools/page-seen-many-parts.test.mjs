@@ -101,6 +101,39 @@ for (const [name, rule] of [['moves it away', 'margin-left:2000px'],
   });
 }
 
+test('a dark ground painted by a part behind: its own picture', async () => {
+  const got = await hovers('<style>a:hover{color:#111}.d{position:relative}'
+    + '.d::before{content:"";position:absolute;inset:0;background:#111;'
+    + 'z-index:-1}</style>' + links(11)
+    + '<div class="d"><a href="#d">Dark</a></div>');
+  assert.equal(got.length, 2, got.map((s) => s.name).join());
+});
+
+/** What the look says of a page with `body`. */
+async function looked(body) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'shadow-'));
+  fs.writeFileSync(path.join(dir, 'index.html'),
+    `<meta charset="utf-8"><h1>Cards</h1>${body}`);
+  return seenOf(dir);
+}
+const shadow = (mode, inside) => '<x-card></x-card><script>'
+  + 'customElements.define("x-card", class extends HTMLElement {'
+  + 'connectedCallback() { this.attachShadow({ mode: "' + mode + '" })'
+  + `.innerHTML = '${inside}'; } });</script>`;
+const LINK = '<style>a:hover{color:#fff}</style><a href="#x">Offer</a>';
+
+for (const mode of ['open', 'closed']) {
+  test(`a link inside a ${mode} shadow tree: cannot say`, async () => {
+    const got = await looked(shadow(mode, LINK));
+    assert.match(got.cannot ?? '', /shadow tree .*x-card/);
+  });
+}
+
+test('a shadow tree with nothing to click is looked at', async () => {
+  const got = await looked(shadow('open', '<p>Words only</p>'));
+  assert.equal(got.cannot, undefined);
+});
+
 test('two equal reveals, one off the screen: two pictures', async () => {
   const card = '<div class="c">Card<span>Call us</span></div>';
   const got = await hovers('<style>.c span{display:none;position:absolute}'

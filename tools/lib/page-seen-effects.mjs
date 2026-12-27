@@ -1,8 +1,9 @@
 // How a page's parts are painted, and when two parts do the same: every part
 // is tried, and each different effect is shown once (page-seen-states.mjs).
-// Two are one only where the tag, the looks at rest, what stands behind and
-// the whole difference are the same, what newly shows told by its words and
-// place as well, and what moved or grew by how much.
+// Two are one only where the tag, the looks at rest, the painted ground
+// (page-seen-ground.mjs) and the difference are all the same, what newly
+// shows told by its words and place as well, and what moved or grew by how
+// much.
 import crypto from 'node:crypto';
 
 export const sha = (v) => crypto.createHash('sha256').update(v).digest('hex');
@@ -38,33 +39,12 @@ export function painted() {
   return out;
 }
 
-/** In the page: the part's number, how many it holds, its tag and place,
- * and what stands behind it: the grounds of its parents and of whatever lies
- * under its middle. Over a picture or a shade its place is told too, so two
- * such parts are never one. */
+/** In the page: the part's number, how many it holds, its tag and place. */
 export const partOf = (el) => {
   const r = el.getBoundingClientRect();
-  const under = [];
-  for (let at = el; at; at = at.parentElement) under.push(at);
-  const stack = document.elementsFromPoint(r.x + r.width / 2,
-    r.y + r.height / 2);
-  under.push(...stack.slice(stack.indexOf(el) + 1)
-    .filter((x) => !under.includes(x) && !el.contains(x)));
-  let pictured = false;
-  const behind = under.flatMap((x) => {
-    const s = getComputedStyle(x);
-    const drawn = /^(IMG|VIDEO|CANVAS|PICTURE|svg)$/.test(x.tagName);
-    pictured ||= drawn || s.backgroundImage !== 'none';
-    const bare = !drawn && s.backgroundImage === 'none' && s.opacity === '1'
-      && s.filter === 'none' && /, 0\)$|^transparent$/.test(s.backgroundColor);
-    return bare ? [] : [[s.backgroundColor, s.backgroundImage, s.opacity,
-      s.filter]];
-  });
-  const x = Math.round(r.x + scrollX);
-  const y = Math.round(r.y + scrollY);
   return { n: [...document.querySelectorAll('body *')].indexOf(el),
-    size: el.querySelectorAll('*').length, tag: el.tagName, x, y,
-    behind: pictured ? [behind, x, y] : behind };
+    size: el.querySelectorAll('*').length, tag: el.tagName,
+    x: Math.round(r.x + scrollX), y: Math.round(r.y + scrollY) };
 };
 
 const id = (x) => `${x.n}|${x.drawn}`;
@@ -91,7 +71,7 @@ export function effectOf(how, part, rest, after) {
   const looks = rest.filter((x) => inside(x.n))
     .map((x) => [x.n - part.n, x.pseudo, x.looks]);
   return { changed,
-    key: sha(JSON.stringify([how, part.tag, looks, part.behind, told])),
+    key: sha(JSON.stringify([how, part.tag, looks, told])),
     // without each part's number: one added unseen moves them all
     hash: sha(JSON.stringify(changed.map((x) => [x.drawn, moved(x)]))) };
 }

@@ -6,6 +6,7 @@
 // (page-seen-effects.mjs); a view with more than EFFECTS different ones
 // cannot be told (page-seen.mjs).
 import { effectOf, painted, partOf, sha } from './page-seen-effects.mjs';
+import { groundOf, shadowed } from './page-seen-ground.mjs';
 
 /** Different effects shown on one view at most. */
 export const EFFECTS = 200;
@@ -154,6 +155,11 @@ export async function statesOf({ page, quiet }, shot) {
     ? ` (and ${n - 1} more parts, the same effect)` : '');
   const done = (over) => ({ over, found: shown().map(({ state, parts }) =>
     ({ ...state, name: `${state.name}${more(parts.size)}` })) });
+  const tag = await page.evaluate(shadowed);
+  if (tag) {
+    return { found: [], over: 'a shadow tree with something to click in it '
+      + `(${tag})` };
+  }
   const targets = [...await page.evaluate(targetsOf),
     { how: 'hover', selector: SCRIPTED }];
   for (const { how, selector } of targets) {
@@ -171,7 +177,11 @@ export async function statesOf({ page, quiet }, shot) {
       if (!await reached(how, page, h)) continue;
       await quiet();
       const got = effectOf(how, part, rest, await page.evaluate(painted));
-      const known = groups.get(got.key);
+      // a ground that cannot be pictured is nobody else's
+      const ground = got.changed.length
+        ? await groundOf(page, h) ?? `part ${part.n}` : '';
+      const key = sha(got.key + ground);
+      const known = groups.get(key);
       known?.parts.add(part.n);
       const fresh = !known && got.changed.length > 0;
       const file = shot(shown().length);
@@ -186,9 +196,11 @@ export async function statesOf({ page, quiet }, shot) {
       const state = seen !== sha(await picture()) || left.key === got.key
         ? { name: `${how} ${selector}`, shot: file, hash: got.hash }
         : undefined;
-      if (state && shown().length >= EFFECTS) return done(true);
-      groups.set(got.key, { state, parts: new Set([part.n]) });
+      if (state && shown().length >= EFFECTS) {
+        return done('more different effects than can be shown');
+      }
+      groups.set(key, { state, parts: new Set([part.n]) });
     }
   }
-  return done(false);
+  return done(undefined);
 }
