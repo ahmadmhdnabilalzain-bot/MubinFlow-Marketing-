@@ -88,7 +88,10 @@ async function fault(road, at, paid) {
       last = await run(road, root);
     }
     if (!last.ok) return `${where()}; stuck: ${last.why}`;
-    if (submits(log(root)) > paid + more) return `${where()}; twice`;
+    // a clean run's sends, and one more for a release: no other number
+    if (submits(log(root)) !== paid + more) {
+      return `${where()}; not ${paid + more} sends`;
+    }
     if (rows(root).length) return `${where()}; a row left standing`;
     const piece = fs.readFileSync(path.join(root, 'work', PIECE[road]));
     if (!/made-\d+$/.test(piece.toString('latin1'))) {

@@ -53,7 +53,7 @@ export function keepingDoors(k) {
     form: formOfWritten(w),
     ...(w.hashtags ? { hashtags: w.hashtags } : {}),
     files: film ? filesOf(id, film) : r.files ?? filesOf(id),
-    standIn: r.standIn,
+    standIn: r.standIn, ...(r.unsent ? { unsent: true } : {}),
     ...(designOf(w, r) ? { design: designOf(w, r) } : {}),
     ...(film ? { film } : {}),
     ...(w.left?.length ? { left: w.left } : {}) });

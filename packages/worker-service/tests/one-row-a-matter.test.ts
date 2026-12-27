@@ -35,11 +35,12 @@ function world() {
     await carried(e, C, rec, at(day), async () => undefined,
       async () => undefined);
   };
-  const holdOf = (day: number, matters: string[], why = "silent") =>
+  const holdOf = (day: number, matters: string[], step?: string) =>
     holdRun(e, C, "o1", rec, { ok: false, code: "held", message: "",
-      held: matters.map((matter) => ({ order: "o1", matter, why,
-        at: at(day) })) }, at(day));
-    const passed = (day: number) => closeAnswered(e, C, "o1", at(day));
+      held: matters.map((matter) => ({ order: "o1", matter, why: "silent",
+        at: at(day) })) }, at(day), step);
+    const passed = (day: number, step?: string) =>
+    closeAnswered(e, C, "o1", at(day), step);
   /** A row as it was stored before rows named their matter. */
   const old = (matter: string, day: number) => marketingHeldAlarm(store, C,
     `run o1 ${matter} ${at(day)}`, "job o1", "job o1: silent", at(day),
@@ -125,5 +126,15 @@ describe("a matter that keeps failing", () => {
     expect(await w.rows()).toHaveLength(2);
     expect(w.rec.held![0]!.alarm)
       .toBe("run o1 shot/a 2027-01-01T09:00:00.000Z");
+  });
+
+  it("closes a row as passed only when its own step passed", async () => {
+    const w = world();
+    await w.holdOf(1, ["shot/a"], "card-preview");
+    await w.goOn(2);
+    await w.passed(3, "build");
+    expect((await w.rows())[0]!.closedAt).toBeUndefined();
+    await w.passed(4, "card-preview");
+    expect((await w.rows())[0]!.closedAt).toBe(at(4));
   });
 });

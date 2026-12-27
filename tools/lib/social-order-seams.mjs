@@ -6,6 +6,7 @@
 // (pieces/<client>/<order>/), so the client's screen can show them.
 // The parts live beside this file: context, draw, keep, judge, vet,
 // making, changes, senior and client (social-order-*.mjs).
+import { isFilm } from './social-film.mjs';
 import { withUsage } from './usage.mjs';
 import { REAL } from './social-film.mjs';
 import { pictureOrStandIn } from './social-pictures.mjs';
@@ -85,7 +86,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   Object.assign(k, vettingDoors(k));
   Object.assign(k, makingDoors(k));
   Object.assign(k, changeDoors(k));
-  const { jobOf, script, writeMonth, next, forPiece } = k;
+  const { jobOf, script, writeMonth, next, forPiece, late } = k;
   // every seam runs as this order's job: a paid call anywhere inside
   // names the job's folder, service and order without being told
   const asJob = (seams) => Object.fromEntries(Object.entries(seams)
@@ -108,12 +109,17 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
           return { held: [e.held] };
         }), (held) => ({ held })) : run();
     }]));
+  const kept = clientSeams(k);
   return asJob(ofItsPiece({
     ...script,
     ...nextSeam(writeMonth, next, forPiece),
     // the order form's door for a client's own file (pu-file-door)
     attachFile: (c, o, file) => attachFile(base, c, o, file),
     ...seniorSeam(k),
-    ...clientSeams(k),
+    ...kept,
+    // one made again (4ra): a picture its maker never delivered has no
+    // art to draw over, so it is asked of the maker afresh
+    remake: (c, o, p) => (p.standIn && !isFilm(p) ? late(c, o, p)
+      : kept.remake(c, o, p)),
   }, forPiece));
 }

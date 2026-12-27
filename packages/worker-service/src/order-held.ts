@@ -6,6 +6,7 @@ import { logError } from "./error-log";
 import {
   marketingHeldAlarm, marketingHeldOver, marketingHeldToldUp,
   marketingRowByWords,
+  marketingRowStep,
 } from "@payroll/marketing/marketing";
 import type { MarketingAlarm } from "@payroll/contract";
 import type { JobEnv } from "./jobs";
@@ -40,11 +41,14 @@ const shown = (text: string, max: number) => text.length <= max ? text
   : `${text.slice(0, max - 30)}… (+${text.length - max + 30} characters)`;
 
 /** A row's words; one that comes back says how often it was answered
- * without success, and quotes the last answer. */
-function figures(why: string, answered?: string, times = 1): string {
+ * without success, quotes the last answer and when it was tried: each
+ * opening reads new, so an answered row opens again. */
+function figures(why: string, answered?: string, times = 1,
+  tried?: string): string {
   const quote = answered === undefined ? ""
     : ` Answered ${times > 1 ? `${times} times, last` : "before"}: "${
-      shown(answered, 90)}".`;
+      shown(answered, 90)}". Tried again ${
+      tried!.slice(0, 16).replace("T", " ")}.`;
   return shown(why, 400 - quote.length) + quote;
 }
 
@@ -67,8 +71,10 @@ const paid = (row: HeldResult["held"][number]) => {
 
 /** A row closed because its step passed, or was stopped, is over for
  * good: a later fault is a new row. */
+const PASSED = ["the step ran", "the step ran past it",
+  "the piece passed", "stopped", "delivered", "settled"];
 const over = (a: MarketingAlarm) => a.answer?.reply?.do === "stop"
-  || (a.closedWhy !== undefined && a.closedWhy !== "answered");
+  || PASSED.includes(a.closedWhy ?? "");
 
 /** The newest row still standing for this whole matter of this job. */
 async function rowOfMatter(e: JobEnv, client: string, job: string,
@@ -93,16 +99,18 @@ async function newRow(e: JobEnv, client: string, name: string,
 
 /** The answers a row had that did not end its matter, and the last. */
 export function answersOf(a: MarketingAlarm | undefined) {
+  // a row that passed is never taken up again: every answer on a row
+  // still standing was one without success
   const all = [...(a?.history ?? []).flatMap((h) =>
-    h.answer && !h.closedAt ? [h.answer] : []),
-  ...(a?.answer && !a.closedWhy ? [a.answer] : [])];
+    h.answer ? [h.answer] : []),
+  ...(a?.answer && !PASSED.includes(a.closedWhy ?? "") ? [a.answer] : [])];
   return { times: all.length, said: all.at(-1)?.words };
 }
 
 /** Raises one alarm a held row and notes them on the order's record. */
 export async function holdRun(e: JobEnv, client: string, order: string,
   rec: Pick<OrderRecord, "held">, r: HeldResult,
-  at: string): Promise<void> {
+  at: string, step?: string): Promise<void> {
   const before = rec.held ?? [];
   rec.held = [];
   for (const row of r.held) {
@@ -134,13 +142,16 @@ export async function holdRun(e: JobEnv, client: string, order: string,
     const { times, said } = answersOf(had);
     if (!await marketingHeldAlarm(e.host.ports.store, client, subject,
       `job ${job}`, figures(
-        `job ${job}: ${row.why}${paid(row) ? GO_ON : ""}`, said, times),
+        `job ${job}: ${row.why}${paid(row) ? GO_ON : ""}`, said, times, at),
       spent ? at : row.at, "run", row.to, undefined, undefined, undefined,
       order, row.matter)) {
       throw new Error(`no alarm could be raised on order ${order}`);
     }
     await marketingRowByWords(e.host.ports.store, client, subject,
       free(row));
+    if (step) {
+      await marketingRowStep(e.host.ports.store, client, subject, step);
+    }
     rec.held.push(note(subject, row, at, spent ? was : undefined));
     await toldUp(e, client, subject, row, at);
   }
@@ -226,15 +237,17 @@ export async function closeRows(e: JobEnv, client: string,
   }
 }
 
-/** A step of the order ran: a row of its runs that a person answered is
+/** A step of the order ran: an answered row that step held (or one that
+ * names no step) is
  * over, so none stays open on work done. A failure leaves it for the next
  * step that runs; the step itself stands. */
 export async function closeAnswered(e: JobEnv, client: string,
-  order: string, at: string): Promise<void> {
+  order: string, at: string, step?: string): Promise<void> {
   try {
     const l = await e.host.ports.store.list(client, "alarm", (a) =>
       a.order === order && a.subject.startsWith("run ")
-      && a.answer !== undefined && a.closedAt === undefined);
+      && a.answer !== undefined && a.closedAt === undefined
+      && (a.step === undefined || a.step === step));
     if (!l.ok) throw new Error(l.message);
     await closeRows(e, client, l.records.map((x) =>
       ({ alarm: x.record.subject }) as Noted), "the step ran", at);

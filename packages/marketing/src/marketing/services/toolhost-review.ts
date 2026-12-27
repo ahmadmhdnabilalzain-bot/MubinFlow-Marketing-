@@ -12,7 +12,8 @@ import {
 } from "@payroll/engine/marketing";
 import { marketingViewerFloorOf } from "./viewer-floor";
 import {
-  marketingFilmWatched, marketingIsFile,
+  marketingFilmRefused, marketingFilmWatched, marketingIsFile,
+  marketingSentWatched,
 } from "./film-watch-record";
 import { marketingPieceIdFor, marketingSlotKey } from "./piece-id";
 import { marketingRefuse, type MarketingStoreOps } from "../ports";
@@ -158,8 +159,24 @@ async function unpassed(r: Reads, client: string, piece: string,
   const floor = await marketingViewerFloorOf(r, client);
   const out: string[] = [];
   for (const file of films) {
-    if (!await marketingFilmWatched(r, client, piece, file)
+    if (await marketingFilmRefused(r, client, file)
+      || !await marketingFilmWatched(r, client, piece, file)
       && doubted(await answersOf(r, client, file), floor)) out.push(file);
+  }
+  return out;
+}
+
+/** Of the films sent from elsewhere, by SHA-256, those our team turned
+ * down, and those with no clean viewer report and no watch of exactly
+ * those bytes. `signed`: the client's own yes covers these bytes. */
+export async function marketingUnpassedSent(r: Reads, client: string,
+  shas: readonly string[], signed = false): Promise<string[]> {
+  const floor = await marketingViewerFloorOf(r, client);
+  const out: string[] = [];
+  for (const sha of shas) {
+    if (await marketingFilmRefused(r, client, sha)
+      || !signed && !await marketingSentWatched(r, client, sha)
+      && doubted(await answersOf(r, client, sha), floor)) out.push(sha);
   }
   return out;
 }
@@ -194,12 +211,13 @@ export async function marketingAttentionHoldOf(r: Reads, client: string,
     const left = await marketingUnpassedFilms(r, client, sent, slot);
     if (left !== null) return left === "unreadable" || left.length > 0;
   }
+  // the files sent are the test, never whether a render job exists
+  if (Array.isArray(sent) && sent.length > 0) {
+    return (await marketingUnpassedSent(r, client, sent)).length > 0;
+  }
   const seen = await seenOf(r, client, item);
   if (seen === null) return false;
   if (seen === "unreadable") return true;
-  if (Array.isArray(sent) && sent.length > 0 && slot !== undefined) {
-    return (await unpassed(r, client, slot, sent)).length > 0;
-  }
   if (slot !== undefined
     && await marketingFilmWatched(r, client, slot, seen.file)) {
     return false;
