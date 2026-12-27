@@ -55,8 +55,9 @@ test('never repaired: held after the repairs, not on the first look',
     assert.equal(r.ok, false);
     assert.ok(told.length >= REPAIRS, `${told.length} repairs`);
     assert.match(r.message, /Fresh bread at 7/);
-    assert.ok((read(w.file).buildMatch ?? [])
-      .every((m) => m.verdict === 'differs'));
+    const looks = read(w.file).buildMatch ?? [];
+    assert.ok(looks.length
+      && looks.every((m) => m.verdict === 'differs'));
   });
 
 test('a page that cannot be read: cannot say, no seat paid, then told',

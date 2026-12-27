@@ -118,8 +118,14 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     // a file of the order by its bytes, for the films door
     fileSha: async (c, o, name) => {
       const at = path.join(k.dir(c, o), path.basename(name));
-      return fs.existsSync(at) ? createHash('sha256')
-        .update(fs.readFileSync(at)).digest('hex') : undefined;
+      try {
+        return createHash('sha256')
+          .update(fs.readFileSync(at)).digest('hex');
+      } catch (e) {
+        // missing: nobody let it go, so it waits
+        if (e.code === 'ENOENT') return undefined;
+        throw e;
+      }
     },
     // the order form's door for a client's own file (pu-file-door)
     attachFile: (c, o, file) => attachFile(base, c, o, file),

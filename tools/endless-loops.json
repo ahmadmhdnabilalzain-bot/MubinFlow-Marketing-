@@ -1,4 +1,6 @@
 {
+  "tools/lib/file-lock.mjs":
+  ["if (got?.ok !== false || !box.lock || over()) return got;"],
   "tools/lib/change-picture.mjs": ["!makeLeft(order, step, deps)"],
   "packages/marketing/src/marketing/services/toolhost-misc.ts": [
     "if (!t.ok || t.record.state !== \"confirmed\""

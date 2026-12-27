@@ -21,6 +21,7 @@ describe.each([["by the month", false], ["one at a time", true]])(
       for (const m of keys(t, /\/waits$/)) {
         expect(m.en).toContain("waits for your yes");
       }
+      expect(t.pieces.length).toBeGreaterThan(0);
       expect(t.pieces.every((p: { moved?: number }) => !p.moved)).toBe(true);
     });
   });
