@@ -11,7 +11,7 @@ import { pgRecords } from "../src/kv";
 import { holdOrders } from "../src/outside-tools";
 import { serviceHost, serviceJobs } from "../src/service-host";
 import { socialActRecords } from "../src/social-ports";
-import { unitStopped, walkBlocked } from "../src/stopped";
+import { unitStopped, walkBlocked, walkEnded } from "../src/stopped";
 import { freshDb, hand, host } from "./kit";
 
 const C = "walk-bakery";
@@ -49,6 +49,9 @@ describe("a missing scope", () => {
     expect((await h.ports.store.create(C, "scope", scope as never)).ok)
       .toBe(true);
     await walkBlocked(h, C, PERIOD);
+    // the block is lifted, nothing has run: not yet said to move again
+    expect(await told(h)).toBe(1);
+    await walkEnded(h, C);
     await stuck("2027-01-06-30d");
     expect(await alerts(h)).toHaveLength(2);
     // two stops, and between them that the work moves again
@@ -105,6 +108,9 @@ describe("a client missing a record the walk needs", () => {
     await missing("a record of the client cannot be read");
     await missing(null);
     expect(await alerts(h)).toHaveLength(1);
+    // read again is not yet run: nothing says it moves
+    expect(await told(h)).toBe(1);
+    await walkEnded(h, C);
     await missing("the level or scope cannot be read");
     expect(await alerts(h)).toHaveLength(2);
     // two stops, and between them that the work moves again

@@ -69,14 +69,21 @@ const overdue = async (h: ProdHost, client: string, t: Tries) =>
   t.n >= STUCK_TRIES && h.time.ms() - t.since >= STUCK_AFTER_MS
   && await expectsWork(h, client);
 
+/** A walk has run to its end: a stop the client was told of is over. */
+export async function walkEnded(h: ProdHost, client: string) {
+  for (const job of ["stopped-scope", "stopped-read"]) {
+    await delayPassed(jobEnv(h), client, delayMatter(job, ""),
+      h.time.iso());
+  }
+}
+
 /** Why a walk must not place a run: no scope is stored for the period,
  * so every run would fail. Null when it may walk. */
 export async function walkBlocked(h: ProdHost, client: string,
   period: string): Promise<string | null> {
   if ((await h.ports.store.get(client, "scope", period)).ok) {
+    // the block is lifted; nothing has run yet, so nothing is said
     await pgRecords(h.db, h.time.iso).put("stuck-walk", client, { n: 0 });
-    await delayPassed(jobEnv(h), client,
-      delayMatter("stopped-scope", ""), h.time.iso());
     return null;
   }
   const why = `no scope stored for ${client} ${period}: the walk waits`;
@@ -107,8 +114,6 @@ export async function readBlocked(h: ProdHost, client: string,
   if (why === null) {
     if ((await r.get<Tries>("stuck-read", client))?.n) {
       await r.put("stuck-read", client, { n: 0 });
-      await delayPassed(jobEnv(h), client,
-        delayMatter("stopped-read", ""), h.time.iso());
     }
     return;
   }
