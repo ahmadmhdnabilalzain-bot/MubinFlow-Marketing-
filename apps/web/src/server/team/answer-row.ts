@@ -34,7 +34,10 @@ export type Answered = { is: "ok" | "noted" | "refused" | "moved"
 export async function answerRow(seat: Seat, p: RowPress):
   Promise<Answered> {
   if (!isTeamSeat(seat)) return { is: "refused" };
-  if (!p.words.trim()) return { is: "no-words" };
+  // a yes to the draft needs no words of its own
+  const typed = p.words.trim()
+    || (p.press === "send-draft" ? "Sent as the draft is." : "");
+  if (!typed) return { is: "no-words" };
   const theirs = p.forClient?.trim() ?? "";
   // a word of ours never reaches a client
   if (theirs && marketingReasonUnfit(theirs)) return { is: "unfit" };
@@ -63,26 +66,26 @@ export async function answerRow(seat: Seat, p: RowPress):
       if (missing) {
         said.is = missing;
         await marketingNoteAlarm(tx, p.client, row.kind, row.subject,
-          now.instant, "account-manager", p.words.trim());
+          now.instant, "account-manager", typed);
         return marketingOk({});
       }
       const arabic = p.arabic?.trim() ?? "";
-      const line = both ? `${p.words.trim()}\nArabic: ${arabic}`
-        : p.words.trim();
+      const line = both ? `${typed}\nArabic: ${arabic}`
+        : typed;
       if (press === "dealt") {
         const why = await marketingCauseStands(tx, row, now.instant);
         if (why === null) {
           const w = await tx.replace(p.client, "alarm", { ...row,
             closedAt: now.instant, closedWhy: "dealt with and checked",
             answer: { by: "account-manager", at: now.instant,
-              kind: "action", words: p.words.trim() } }, got.version);
+              kind: "action", words: typed } }, got.version);
           said.is = w.ok ? "ok" : "failed";
           return marketingOk({});
         }
         said.is = "refused";
         said.why = `It still stands: ${why}.`;
         await marketingNoteAlarm(tx, p.client, row.kind, row.subject,
-          now.instant, "account-manager", p.words.trim());
+          now.instant, "account-manager", typed);
         return marketingOk({});
       }
       const by = row.escalatedAt ? "operations-manager" as const
@@ -97,7 +100,7 @@ export async function answerRow(seat: Seat, p: RowPress):
       said.is = "refused";
       // a note survives a refusal: the person's words stay on the row
       const kept = w.ok ? w : await marketingNoteAlarm(tx, p.client,
-        row.kind, row.subject, now.instant, by, p.words.trim());
+        row.kind, row.subject, now.instant, by, typed);
       if (press === "words" && (kept.ok || "noted" in kept)) {
         said.is = "noted";
       }

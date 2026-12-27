@@ -95,15 +95,19 @@ export async function marketingSupportByPerson(env: Env,
   }
   // who passed it is who read it, whoever was first to be asked
   const read = { ...t, asker: said.by as MarketingTalk["asker"] };
-  const r = await how.record(env, e, prior, read, may.send);
-  if (!r?.passed || !await marketingSupportQueue(env, e, r.message!,
-    { en: r.passed.en, ar: r.passed.ar })) return false;
   const answered = read.state === "answered" ? read : { ...read,
     state: "answered" as const, answer: marketingSupportSay(may.send),
     answeredAt: env.now() };
+  // the confirmation is made before anything is queued: a yes that cannot
+  // confirm sends nothing, and the row is held for a person
   const done = marketingTalkConfirm(answered, said.by, said.words,
     env.now());
-  if (!done.ok) throw new Error(`support talk ${t.id}: ${done.why}`);
+  if (!done.ok) {
+    return marketingSupportHeld(env.store, e, t.to, env.now(), done.why);
+  }
+  const r = await how.record(env, e, prior, read, may.send);
+  if (!r?.passed || !await marketingSupportQueue(env, e, r.message!,
+    { en: r.passed.en, ar: r.passed.ar })) return false;
   const put = await env.store.replace(e.client, "consult", done.talk,
     version);
   if (!put.ok || !await how.closed(env, e.client, t.id)) return false;

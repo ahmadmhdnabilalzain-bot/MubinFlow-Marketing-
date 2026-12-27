@@ -357,8 +357,13 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     const no = marketingReplyRefusal(got.record, a);
     if (no) return { ok: false, why: no };
   }
-  if (got.record.shelf === "chat" && a.reply?.do === "own-reply") {
-    const unsaid = marketingAnswerUnsaid(a.words);
+  // nothing is sent, and no line shown to a client, on words that say
+  // nothing
+  const sends = ["send-draft", "own-reply", "change"]
+    .includes(a.reply?.do ?? "");
+  if (sends || a.forClient !== undefined) {
+    const unsaid = sends && marketingAnswerUnsaid(a.words)
+      || a.forClient !== undefined && marketingAnswerUnsaid(a.forClient);
     if (unsaid) return { ok: false, why: unsaid };
   }
   // a late line's row ends by the line reaching the client, or a declared

@@ -100,6 +100,34 @@ describe("a held reply on the team's page", () => {
     expect(await x.row()).toEqual([]);
   });
 
+  it.each(["...", "false", '{"error":"x"}'])(
+    "refuses words that say nothing (%s), and sends nothing", async (w) => {
+      const x = await held();
+      expect(await x.press("send-draft", { words: w })).toBe("refused");
+      expect(await x.press("own-reply", { words: w, arabic: w }))
+        .toBe("refused");
+      await x.tick();
+      expect(await x.sent()).toEqual([]);
+      // the row still takes a real yes
+      expect(await x.press("send-draft", { words: "" })).toBe("ok");
+      await x.tick();
+      expect(await x.sent()).toEqual([EN]);
+    });
+
+  it("an empty answer stored before never stops the pass", async () => {
+    const x = await held();
+    const [a] = await x.row();
+    const got = await state.ports.store.get(CLIENT, "alarm",
+      `talk-held/${a!.subject}`);
+    await state.ports.store.replace(CLIENT, "alarm", { ...got.record,
+      answer: { by: "account-manager", at: a!.raisedAt, kind: "action",
+        words: "...", reply: { do: "send-draft",
+          print: a!.draft!.print } } }, got.version);
+    await x.tick();
+    expect(await x.sent()).toEqual([]);
+    expect((await x.row()).length).toBeGreaterThan(0);
+  });
+
   it("sends the person's own reply in both languages", async () => {
     const x = await held();
     expect(await x.press("own-reply")).toBe("no-arabic");

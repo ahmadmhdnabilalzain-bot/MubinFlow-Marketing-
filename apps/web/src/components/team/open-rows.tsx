@@ -67,7 +67,7 @@ function RowAnswer({ row, lang, typed }:
     <input type="hidden" name="round" value={row.round} />
     <label className="app-t-label grid w-full gap-1">
       {say(WORDS.reasonLine, lang)}
-      <Input name="words" required maxLength={600} dir="auto"
+      <Input name="words" maxLength={600} dir="auto"
         defaultValue={typed} /></label>
     {row.presses.some((b) => b.press === "done")
       ? <label className="app-t-label grid w-full gap-1">
