@@ -15,7 +15,7 @@ import { locked } from "./gen-loop-lock.mjs";
 import { HELD_FOR, madeTalk, madeTalkId, NO_MAKE, stopped }
   from "./made-talk.mjs";
 import { shelfOf } from "./gen-loop-shelf.mjs";
-import { jobKey, letGo } from "./paid-jobs.mjs";
+import { alive, askedAt, jobKey, letGo } from "./paid-jobs.mjs";
 import { atPlace } from "./paid-place.mjs";
 import { askerOwes } from "./talk-asker.mjs";
 import { unsettled } from "./talk-state.mjs";
@@ -26,6 +26,10 @@ export const MOST_MAKES = 2;
 /** What the thing is made from, apart from any drafted words. */
 const tagOf = (job) => jobKey(job.task, job.model ?? null,
   (job.files ?? []).map((f) => jobKey(String(f.bytes ?? f))));
+/** The piece, place and take of make `n`: what its paid asks are named
+ * by. */
+const placeOf = (ctx, n) => `${ctx.ports.folder?.dir ?? ''}:${ctx.job.id}:${
+  ctx.job.place ?? ''}:${tagOf(ctx.job)}:${n}`;
 /** Calls in a row the vendor never accepted before the run stops. */
 export const MOST_TRIES = 3;
 const ASK = "Judge the made thing below against the same segments and its "
@@ -78,7 +82,7 @@ async function attempt(ctx, shelf, at, steps) {
   if (!shelf.take) {
     // `open`: under way. A run that finds it so asks this same take again
     ctx.part?.waiting?.put({ ...(prior || { plan: at.plan }), n: entry.n,
-      open: true });
+      open: process.pid });
   }
   ctx.record.makes.push(entry);
   ctx.ports.making?.(entry);
@@ -86,9 +90,8 @@ async function attempt(ctx, shelf, at, steps) {
   try {
     // the piece, place and take this make is: what its paid asks are
     // named by, whatever words were drafted for it
-    const made = await watch(sent, () => atPlace(`${ctx.ports.folder?.dir
-      ?? ''}:${ctx.job.id}:${ctx.job.place ?? ''}:${tagOf(ctx.job)}:${
-      entry.n}`, () => steps.render(at.plan)));
+    const made = await watch(sent, () => atPlace(placeOf(ctx, entry.n),
+      () => steps.render(at.plan)));
     at.n = entry.n;
     at.owed = undefined;
     if (owed && made.after) {
@@ -224,10 +227,14 @@ async function madeAndJudged(ctx, shelf, sheet, steps) {
     ?? await start(ctx, shelf, sheet, steps);
   // a take counted and still under way: its place is asked again, so the
   // paid door waits for it or collects it, and never buys it twice
+  // (a holder that died with nothing at the door has spent the take)
   if (at.open) {
+    if (alive(at.open) || askedAt(placeOf(ctx, at.n),
+      ctx.ports.folder?.dir)) {
+      at.owed = at.n;
+      at.n -= 1;
+    }
     delete at.open;
-    at.owed = at.n;
-    at.n -= 1;
   }
   // a release on the talk buys one more: the refusal no longer stands
   if (at.status === "refused" && at.n < allowed(ctx)) at.status = "faulty";
