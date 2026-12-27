@@ -80,7 +80,9 @@ export const released = (dir, job, matter) => !openRows(
 
 export const rowOff = (dir, matter) => rowGoneIn(dir, matter);
 
-/** The error that says the ask waits: the caller counts no try. */
-export const later = (c, matter) => heldError(heldRow({ order: c.job,
-  matter, seat: c.role, at: new Date().toISOString(),
-  why: 'this answer is held and is asked again later' }));
+/** The error that says the ask waits: the caller counts no try. `silent`:
+ * the last ask got no answer, and the error says so too. */
+export const later = (c, matter, silent) => Object.assign(heldError(heldRow({
+  order: c.job, matter, seat: c.role, at: new Date().toISOString(),
+  why: 'this answer is held and is asked again later' })),
+silent && { noAnswer: true });

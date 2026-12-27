@@ -243,8 +243,10 @@ test('two asks at once: what one refuses is its own, not the other\'s',
     assert.equal(n, 0);
   });
 
-test('a seat with no answer is no try: no row, asked again, then read',
-  async () => {
+test('a seat with no answer keeps its mark: asked twice, then its clock',
+  async (t) => {
+    t.mock.timers.enable({ apis: ['Date'],
+      now: Date.parse('2026-12-01T06:00:00Z') });
     const asks = ['SILENT bakery.', 'MUTE bakery.'].map((task) =>
       () => command(() => ask({ task })));
     for (const one of asks) {
@@ -253,5 +255,6 @@ test('a seat with no answer is no try: no row, asked again, then read',
       }
     }
     fs.writeFileSync(path.join(dir, 'back'), '');
+    t.mock.timers.setTime(Date.parse('2026-12-09T06:00:00Z'));
     for (const one of asks) assert.equal((await spent(one))[0], 1);
   });

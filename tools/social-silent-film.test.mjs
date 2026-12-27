@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { noAnswer } from './lib/claude-ask.mjs';
+import { noAnswer } from './lib/seat-silence.mjs';
 import { fakePorts, SPOKEN } from './lib/genfilm-fakes.mjs';
 import { makeGenFilm } from './lib/social-genfilm.mjs';
 

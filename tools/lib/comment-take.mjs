@@ -79,7 +79,8 @@ async function ruleOpenTalks(ask, talks, save, again) {
       opener: t.asker, answerer: t.to, save, act: null,
       material: () => `No reading of the comment was made: ${t.question}`,
       rule, have: seats.have, lift: seats.lift }).catch((e) => {
-      throw new Error(lost ? `${e.message} (${lost})` : e.message);
+      throw new Error(lost ? `${e.message} (${lost})` : e.message,
+        { cause: e });
     });
     ruled.push(...done.turns.filter((x) => x.kind === 'ruling')
       .map((x) => x.text));

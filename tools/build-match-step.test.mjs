@@ -1,6 +1,7 @@
 // The comparison with the approved picture as the runner's own step
 // (LEDGER 4qh, 4lc): it matches, repairs named differences a bounded
 // number of times, tells once, and waits where a person or a hold must.
+import { noAnswer } from './lib/seat-silence.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -132,7 +133,7 @@ test('a repair whose comparison then throws still reports the new build',
     const first = seat(['differs']);
     const r = await run(w, { ask: async (q) => {
       n += 1;
-      if (n > 1) throw new Error('seat down');
+      if (n > 1) throw noAnswer('seat down');
       return first(q);
     } });
     assert.equal(r.ok, false);
@@ -166,7 +167,7 @@ async function silentTenDays(t, done) {
   const match = seat(['match']);
   const deps = { ask: async (q) => {
     paid += 1;
-    if (silent) throw new Error('seat down');
+    if (silent) throw noAnswer('seat down');
     return match(q);
   } };
   const step = () => run(w, deps, builder(w, built));
@@ -201,7 +202,7 @@ test('a silent judge is asked at 10 minutes, 1 hour, then every 6',
     let paid = 0;
     const deps = { ask: async () => {
       paid += 1;
-      throw new Error('seat down');
+      throw noAnswer('seat down');
     } };
     const at = async (min) => {
       t.mock.timers.setTime(Date.parse('2027-01-01') + min * 60_000);

@@ -2,7 +2,7 @@
 // is thrown on for the order's clock, and the next asking is a fresh one.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { noAnswer } from './lib/claude-ask.mjs';
+import { noAnswer } from './lib/seat-silence.mjs';
 import { makeReader, makeRewriter } from './lib/people-read.mjs';
 
 const silent = async () => { throw noAnswer('the seat gave no answer'); };
