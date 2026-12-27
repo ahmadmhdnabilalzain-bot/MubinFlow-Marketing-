@@ -238,10 +238,12 @@ const walk = (lang: Lang, approved: boolean) => async () => {
         o.facts.answers.named}` : "not made"}`);
   t.did("report");
   mail = await queuedMessages(rec, client);
-  // the weekly notes that fell due with the month are not this walk's:
-  // their lines still wait for gated Arabic
-  for (const m of mail.filter((x) => !x.key.includes("/weekly/"))) {
-    t.line(m.key, m);
+  // the weekly notes that fell due with the month are English while their
+  // group has no gate record (org/client-arabic/gated.json); the day it
+  // passes, they are read like every other line
+  const weekly = marketingClientArabicShown("search-weekly");
+  for (const m of mail) {
+    if (weekly || !m.key.includes("/weekly/")) t.line(m.key, m);
   }
   say(`every one of ${mail.length} lines the client was sent reads in ${
     lang}`);
