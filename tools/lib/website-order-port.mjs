@@ -22,6 +22,7 @@ import { withOrderFile } from './sector-bar-door.mjs';
 import { allowance, BOUND, JUDGE, judgeStep, runBound }
   from './website-steps.mjs';
 import { takeClientActs, takeLockedPick } from './pick-lock.mjs';
+import { settleBuild } from './build-refusal.mjs';
 import { takeAdjustments } from './concept-adjust-bridge.mjs';
 import { isCardStep, runCardStep } from './card-steps.mjs';
 import { MATCH } from './build-match-key.mjs';
@@ -197,6 +198,10 @@ export function websiteOrderPort(client, files, flow, dry = false,
       await takeAdjusts(c, id);
       await takeWords(c, id);
       await takeActs(c, id);
+      // a refusal another build has answered in full is closed by any tick
+      if (readJson(files[id]).signed?.includes('website-build')) {
+        settleBuild(files[id], jobNumberOf(files[id], id));
+      }
       await watchLaunch({ file: files[id], deps: makers[LAUNCH],
         jobNumber: jobNumberOf(files[id], id) });
       await reportDomain(c, id);

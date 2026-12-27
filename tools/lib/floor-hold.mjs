@@ -5,6 +5,7 @@
 // (people/held.json). A person's words release it, by `talk-reopen.mjs`,
 // which puts the ruling to the maker once more; a silent maker's is also
 // asked again by the order's clock.
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { withFile } from './file-lock.mjs';
@@ -79,12 +80,39 @@ function fileRow(file, a, t) {
 export const liftFloor = (shelf, t, seats) => liftFiled(t, {
   lift: seats.lift, work: t.question, put: (x) => shelf.put(x) });
 
+/** What identifies the piece judged: the bytes of each file named. */
+export function piecePrint(ours) {
+  const one = (x) => (fs.existsSync(x) && fs.statSync(x).isFile()
+    ? fs.readFileSync(x) : String(x));
+  const hash = createHash('sha256');
+  for (const x of [ours].flat()) hash.update(one(x));
+  return hash.digest('hex');
+}
+
+/** A "stands" refuses its bytes for ever: another piece that passes closes
+ * the talk, and the refused bytes back open it again. */
+function refusedBytes(shelf, t, print, outcome) {
+  if (!print || (t.lifted !== false && t.back !== true)) return t;
+  const refused = t.refused ?? [print];
+  let now = { ...t, refused };
+  if (refused.includes(print)) {
+    const { acted: _a, answered: _b, ...open } = now;
+    if (t.answered) now = open;
+  } else if (outcome === 'pass' && !t.acted) {
+    now = { ...now, acted: new Date().toISOString(), answered: print };
+  }
+  shelf.put(now);
+  return now;
+}
+
 /** A verdict whose talk was let stand, once the seats have said what that
- * lifts. `deps`: the judging's own shelf and seats. */
-export async function askedIfStands(v, { talks, seats }) {
-  const t = v.talk && (talks.get(v.talk.id) ?? v.talk);
-  if (!t || !unasked(t) || !seats.lift) return v;
-  return { ...v, talk: plain(await liftFloor(talks, t, seats)) };
+ * lifts, and once the bytes judged are held against what was refused.
+ * `deps`: the judging's own shelf and seats. */
+export async function askedIfStands(v, { talks, seats }, print) {
+  let t = v.talk && (talks.get(v.talk.id) ?? v.talk);
+  if (!t) return v;
+  if (unasked(t) && seats.lift) t = await liftFloor(talks, t, seats);
+  return { ...v, talk: plain(refusedBytes(talks, t, print, v.outcome)) };
 }
 
 /** The ruled talk `talk` of the verdict `a`: the row where it is held,

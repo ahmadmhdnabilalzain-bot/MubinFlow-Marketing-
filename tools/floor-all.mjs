@@ -30,7 +30,8 @@ import 'tsx';
 import fs from 'node:fs';
 import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
 import { floorRow } from './lib/floor-row.mjs';
-import { askedIfStands, holdRuled, orderFileOf, underOrder }
+import { askedIfStands, holdRuled, orderFileOf, piecePrint,
+  underOrder }
   from './lib/floor-hold.mjs';
 import { held } from './lib/talk-ruling.mjs';
 import { passes, waits } from './lib/talk-state.mjs';
@@ -234,7 +235,8 @@ async function judged(a, ev, raw) {
       arabic: a.arabic === 'yes',
       ...(a.words ? { words: a.words } : {}),
       ...(cd ? { cd } : {}) } }));
-  const v = await underOrder(order, () => askedIfStands(judged, deps));
+  const v = await underOrder(order, () => askedIfStands(judged, deps,
+    piecePrint(a.ours)));
   v.notes = [sectorNote(a.sector, v.references.length), ...v.notes]
     .slice(0, 12);
   v.jobNumber = a.job;

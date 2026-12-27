@@ -24,8 +24,7 @@ import { buildAsked, buildRuled, buildTalks, matched, owedRuling,
   from './build-talk.mjs';
 import { loopConfig } from './gen-loop-config.mjs';
 import { fileHeld, rowGone } from './held-file.mjs';
-import { talksOn } from './order-talks.mjs';
-import { keepRefusal, refusedAgain } from './sent-back.mjs';
+import { settleBuild } from './build-refusal.mjs';
 import { unsettled } from './talk-state.mjs';
 import { ownerJudges } from './judge-by.mjs';
 import { unlisted } from './judged-runs.mjs';
@@ -334,27 +333,9 @@ export async function buildMatchStep(ctx) {
   }
 }
 
-/** What a "stands" still refuses of the build as it is now; closes, from
- * the stored comparison, what a build that matched has answered. */
-function refusal({ file, jobNumber }) {
-  const order = readOrder(file);
-  if (!buildRecordOf(order)) return undefined;
-  const sha = buildOf(order, file)?.sha256;
-  const differed = [...new Set(list(order.buildMatch)
-    .filter((m) => m.verdict !== 'match').map((m) => m.build?.sha256))];
-  const piece = { by: buildRecordOf(order).stamp,
-    passed: standing(order, file)?.verdict === 'match',
-    bytes: (t) => t.refused ?? differed,
-    refused: (t) => (t.refused ?? differed).includes(sha) };
-  const { talks, save } = talksOn(file);
-  const ofBuild = (t) => t.id.startsWith('build-match/');
-  if (keepRefusal(talks, ofBuild, piece, file, jobNumber)) save();
-  return refusedAgain(talks, ofBuild, piece, file, jobNumber);
-}
-
 async function stepped(ctx) {
   const { file, maker } = ctx;
-  const refused = refusal(ctx);
+  const refused = settleBuild(ctx.file, ctx.jobNumber);
   if (refused) return still(refused);
   const order = readOrder(file);
   if (!matchDue(order, file)) {
@@ -383,7 +364,7 @@ async function compared(ctx) {
   for (;;) {
     const { entry, out } = await comparedOf(ctx);
     if (out) return { ...out, ...built };
-    const held = refusal(ctx);
+    const held = settleBuild(file, ctx.jobNumber);
     if (held) return { ...still(held), ...built };
     // nothing is left to buy: a build that differs is held as it stands
     if (spent(file) && entry.verdict !== 'match' && !passed(file)) {

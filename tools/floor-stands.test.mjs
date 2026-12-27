@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import './lib/ts-load.mjs';
-import { holdRuled } from './lib/floor-hold.mjs';
+import { askedIfStands, holdRuled } from './lib/floor-hold.mjs';
 import { had, lifting, ruled } from './lib/had-testkit.mjs';
 import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
 import { passes } from './lib/talk-state.mjs';
@@ -17,7 +17,7 @@ const { marketingTalkJudged } = await import(
 // words the lists know nothing of: the two seats decide what they are
 const TIGHT = 'The space under the headline feels tight.';
 
-async function judged(kind, said = TIGHT) {
+async function judged(kind, said = TIGHT, print = 'A') {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fl-'));
   process.env.MF_JOBS_ROOT = root;
   const out = path.join(root, 'INT-x', 'verdicts', 'verdict.json');
@@ -42,13 +42,24 @@ async function judged(kind, said = TIGHT) {
       opener: 'creative-director', answerer: 'web-developer',
       at: new Date(Date.now() + n).toISOString(), open: said, words: said,
       ...(n > 1 ? { mended: 'I looked.' } : {}) }, seats);
-    talk = await holdRuled(a, talk, seats) ?? talk;
+    talk = (await askedIfStands({ outcome: 'fail', talk },
+      { talks: talkShelf(path.dirname(out)), seats }, print)).talk;
+    await holdRuled(a, talk);
   }
   const file = path.join(root, 'INT-x', 'people', 'held.json');
   const rows = fs.existsSync(file)
     ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
   talk = talkShelf(path.dirname(out)).get('floor:logo');
-  return { talk, rows, asked };
+  const shelf = talkShelf(path.dirname(out));
+  /** The verdict a later judging of the piece `print` comes to. */
+  const again = async (print, outcome = 'pass') => {
+    const v = await askedIfStands({ outcome,
+      talk: shelf.get('floor:logo') }, { talks: shelf, seats }, print);
+    await holdRuled(a, v.talk);
+    return { passes: passes(v), rows: fs.existsSync(file)
+      ? JSON.parse(fs.readFileSync(file, 'utf8')) : [] };
+  };
+  return { talk, rows, asked, again };
 }
 
 test('a hard finding let stand: the seats are asked, one row', async () => {
@@ -74,3 +85,20 @@ test('a finding the lists call hard: refused with one row', async () => {
   assert.equal(passes({ outcome: 'pass', talk }), false);
   assert.equal(rows.length, 1, JSON.stringify(rows));
 });
+
+test('a new piece that passes ends it; the refused one back stays out',
+  async () => {
+    const { again } = await judged('defect');
+    const same = await again('A');
+    assert.equal(same.passes, false);
+    assert.equal(same.rows.length, 1);
+    const next = await again('B');
+    assert.equal(next.passes, true);
+    assert.deepEqual(next.rows, []);
+    for (let n = 0; n < 2; n += 1) {
+      const back = await again('A');
+      assert.equal(back.passes, false);
+      assert.equal(back.rows.length, 1, JSON.stringify(back.rows));
+    }
+    assert.equal((await again('C')).passes, true);
+  });
