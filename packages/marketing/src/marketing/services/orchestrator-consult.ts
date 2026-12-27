@@ -6,6 +6,7 @@ import {
   type MarketingStep,
 } from "@payroll/engine/marketing";
 import type { MarketingStoreOps } from "../ports";
+import { marketingAskAnswered } from "./asked-row";
 import { marketingTalkTask } from "./talks-unclosed";
 import { marketingKept, marketingKeptAll } from "./talks-read";
 
@@ -42,6 +43,14 @@ export async function marketingConsultSteps(ops: MarketingStoreOps,
         ...(task.artifact === "escalation" ? { task: task.id } : {}) };
       steps.set(task.id, step);
     }
+  }
+  // a person has answered: the asking agent's work is due
+  for (const t of mine.values()) {
+    if (!marketingAskAnswered(t)) continue;
+    const step: MarketingStep & { task: string } = { kind: "start",
+      artifact: "escalation" as never, version: t.version, period,
+      key: t.key!, by: t.agent as never, task: t.id };
+    steps.set(t.id, step);
   }
   // with no plan to step them, an answered maker's own task goes on here
   if (noPlan) {

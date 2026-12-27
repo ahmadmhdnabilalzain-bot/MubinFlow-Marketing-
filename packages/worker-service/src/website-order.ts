@@ -7,6 +7,8 @@
 // stops a closed order's flow by marking its record `closed`. Every
 // change of stage queues one plain message. Paid steps ask the spend
 // rule first; a refusal holds the step and asks the client to pay.
+import { delayed, delayMatter, delayPromise } from "./delay-lines";
+import { loadTable, minutesFor } from "./step-times";
 import { readLeftOver } from "./social-order-comments";
 import { recordStops } from "./stops";
 import { jobFailed, runSlot, type JobEnv, type JobRan } from "./jobs";
@@ -62,9 +64,14 @@ async function announce(e: JobEnv, k: OrderKind, client: string,
 /** Said as the step's run begins, once: never while it only waits. */
 const begin = (e: JobEnv, k: OrderKind, client: string, order: string,
   st: OrderState, at: string) => async () => {
-  const time = await timeLeft(e, stretch([st.step, ...(st.ahead ?? [])]));
-  await tell(e, client, `order/${order}/${st.step}`, at, "stage",
-    (k.words ?? say).working(st.step, time));
+  const steps = stretch([st.step, ...(st.ahead ?? [])]);
+  const time = await timeLeft(e, steps);
+  const minutes = minutesFor(steps, await loadTable(e.records));
+  await delayPromise(e, client,
+    delayMatter(`${k.record}:${order}`, `${order}:${st.step}`),
+    new Date(Date.parse(at) + minutes * 60_000).toISOString(),
+    () => tell(e, client, `order/${order}/${st.step}`, at, "stage",
+      (k.words ?? say).working(st.step, time)));
 };
 
 /** Why a step did not start for a reason on our side. */
@@ -165,8 +172,11 @@ async function one(e: JobEnv, row: JobRow, k: OrderKind, client: string,
           await tellOwed(e, client, order, await p.state(client, order), at);
         }
         if (!r.ok && OUR_SIDE.test(r.message)) {
-          await tell(e, client, `order/${order}/waiting/${st.step}`, at,
-            "stage", say.waitingOnUs);
+          await delayed(e, client, {
+            matter: delayMatter(`website-order:${order}`,
+              `${order}:${st.step}`), at, promises: true, waits: true,
+            first: say.waitingOnUs,
+            key: `order/${order}/waiting/${st.step}` });
         }
         return r;
       }, !k.paid.includes(st.step));

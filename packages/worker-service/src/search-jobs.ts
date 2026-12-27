@@ -3,18 +3,17 @@
 // the real adapters of the host, keeps the order in the service's own
 // records, and queues one plain message when the order reaches a client
 // step, starts work, or is whole. No step waits on a person of ours.
+import { delayMatter, delayed, delayPassed } from "./delay-lines";
 import {
   marketingTalkReleased,
   marketingTalksHeldTold, marketingTalkWoken, marketingHeldOver,
 } from "@payroll/marketing/marketing";
 import {
-  changeMark, restMinutes, tellDelay, tellStillTrying, talkAnswered,
-  tellWithTeam, WEEK_AT,
+  changeMark, restMinutes, talkAnswered, WEEK_AT,
   unchanged,
 } from "./stops";
 import { clearMatter, FREES, spendMark, stoppedMatter }
   from "./team-matter";
-import { timePhrase } from "./step-times";
 import { marketingClientLine } from "@payroll/contract";
 import { queueClientMessage } from "./client-messages";
 import { deliveryHold } from "./talk-hold";
@@ -206,13 +205,18 @@ async function one(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
   const fix = (id: string) => id.startsWith("fix-");
   if (r.waitingFor && r.waitingFor !== "client-approval"
     && !fix(r.waitingFor)) {
-    await say(e, o, `msg.${r.waitingFor}`, at);
+    if (r.waitingFor !== "payment" || await unpaid(e, o)) {
+      await say(e, o, `msg.${r.waitingFor}`, at);
+    }
   }
   else if (o.done.slice(was).some((id) => !fix(id))) {
     await say(e, o, "msg.working", at);
   }
   if (!nextStep(o)) await say(e, o, "msg.done", at);
-  if (o.done.length > was) delete o.stops;
+  if (o.done.length > was) {
+    delete o.stops;
+    await delayPassed(e, o.client, delayMatter(delayJob(o), ""), at);
+  }
   if (o.stuck) {
     o.stuckAt = at;
     o.mark = await changeMark(e, o.client);
@@ -246,21 +250,26 @@ async function weekly(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
     slot: `weekly-${n}`, state: "done" });
 }
 
-/** The first stop says when we try again; a later one that we still
- * are. */
+/** Whether the order is still to be paid. A payment made at sign-up,
+ * before the order could take it, is taken onto the order here. */
+async function unpaid(e: JobEnv, o: SearchOrder): Promise<boolean> {
+  if (o.paid) return false;
+  const so = await e.host.ports.store.get(o.client, "signup-order", o.id);
+  if (!so.ok) return so.code === "not-found";
+  if (so.record.state !== "paid") return true;
+  clientStep(o, "payment", so.record.id);
+  return false;
+}
+
+const delayJob = (o: SearchOrder) => `search-order:${o.id}`;
+
+/** How a stopped order stands, for the one place of delay lines. */
 async function tellStop(e: JobEnv, o: SearchOrder, at: string) {
-  const key = `delay/search/${o.id}`;
-  // the same count as a job's: three failures, then one a rest
-  if ((o.stops ?? 0) + 3 >= WEEK_AT) {
-    return tellWithTeam(e, o.client, key, at);
-  }
-  if (o.stops) {
-    return tellStillTrying(e, o.client, `${key}/still`, at,
-      marketingClientLine("delay.work").en);
-  }
-  await tellDelay(e, o.client, key, at, "delay.message-time",
-    { what: marketingClientLine("delay.work").en,
-      time: timePhrase(restMinutes(0)) });
+  await delayed(e, o.client, { matter: delayMatter(delayJob(o), ""), at,
+    key: `delay/search/${o.id}`,
+    again: (o.stops ?? 0) > 0,
+    // the same count as a job's: three failures, then one a rest
+    ...((o.stops ?? 0) + 3 >= WEEK_AT ? { team: true } : {}) });
 }
 
 const matterKey = (o: SearchOrder) =>

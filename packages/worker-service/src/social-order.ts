@@ -26,7 +26,8 @@ import { resumeHeld, tellHold, carry, makeFirstSet, plain, releaseHeld, vetted }
 import { buyerSettled } from "./social-order-buyer";
 import { directionSettled } from "./social-direction";
 import { noted, readLeftOver } from "./social-order-comments";
-import { silenceMay, tellNewDay } from "./social-film-watch";
+import { clientSaidYes, silenceMay, tellNewDay, timedLine }
+  from "./social-film-watch";
 import { madeSoFar, unanswered } from "./social-turns";
 import { carryAndShow, checkMade, makeNextPiece, makeScripted }
   from "./social-one-by-one";
@@ -78,6 +79,7 @@ async function takeAct(c: Ctx, a: ClientAct) {
     && x.status === "waiting");
   if (!p) await busy(c, a);
   if (p && a.kind === "approve") {
+    await clientSaidYes(c, p);
     lateYes(c, p);
     p.status = "approved"; p.approvedBy = "client";
     p.approvedAt = c.at;
@@ -167,8 +169,9 @@ async function reviseOne(c: Ctx, p: PieceState) {
   if (ours) {
     // a film we changed ourselves goes on the client's yes alone
     p.awaitsYes = true;
+    // the one line that shows our new film, and it is true
     await tell(c, `${p.id}/${p.asked}`, "stage",
-      socialLine("ours-changed"));
+      socialLine("ours-changed"), previewOf(c, p));
   }
   keepStory(c.rec, p);
   // one at a time, a change released late waits its turn
@@ -176,7 +179,7 @@ async function reviseOne(c: Ctx, p: PieceState) {
     p.status = "held";
     return;
   }
-  await show(c, p);
+  await show(c, p, undefined, { quiet: ours === true });
 }
 
 /** A change is a paid job of its own: the comment is kept first, a
@@ -255,9 +258,9 @@ async function remindOne(c: Ctx, p: PieceState, since: string,
   hours: number | null) {
   const left = hours === null ? 0
     : Math.max(1, Math.round(hours - hoursSince(since, c.at)));
-  await tell(c, `${p.id}/reminder/${p.stage}`, "reminder", hours === null
-    ? lineFor(null, "reminder", slots(p))
-    : socialLine("reminder", { ...slots(p), left }), previewOf(c, p));
+  await tell(c, `${p.id}/reminder/${p.stage}`, "reminder",
+    await timedLine(c, "reminder", [p], { ...slots(p), left }, hours),
+    previewOf(c, p));
 }
 
 async function deliverAll(c: Ctx): Promise<JobResult> {

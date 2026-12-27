@@ -921,6 +921,12 @@
    ]
   },
   "logo": {
+   "ask.facts": [
+    "answer the question we asked about your business"
+   ],
+   "ask.brief-approval": [
+    "read your design brief and say yes, or tell us what to change"
+   ],
    "auto.kit": [
     "your logo, cards, signatures, stamp, letterhead and ",
     "presentation"
@@ -939,6 +945,21 @@
    ]
   },
   "social": {
+   "lines.month-ready-some": [
+    "Your month is ready: {count} posts, each with its caption, ",
+    "hashtags, date and time. Sign in to approve them or tell us what ",
+    "to change. Posts with no answer in {hours} hours are approved for ",
+    "you, except a video we have not yet looked at."
+   ],
+   "lines.month-reminder-some": [
+    "A reminder: some of your posts are still waiting for you. With no ",
+    "answer they are approved for you in {left} hours, except a video ",
+    "we have not yet looked at."
+   ],
+   "lines.video-late": [
+    "Your video for {day} on {platform} has not gone out: we have not ",
+    "finished our own last look. We will tell you its new day."
+   ],
    "lines.video-follows": [
     "Your video for {day} on {platform} follows after our own last ",
     "look. You do not need to do anything."
@@ -1079,10 +1100,17 @@
     "promised: {made} of {total} posts are ready. We are sorry. The ",
     "rest will follow as soon as they are made."
    ],
-   "lines.slot-moved": [
-    "Your post for {day} on {platform} was not ",
-    "approved in time, so it was not published. It moves to {to} at ",
-    "{time}."
+   "lines.month-reminder-one": [
+    "A reminder: one of your posts is still waiting for you. With no ",
+    "answer it is approved for you in {left} hours."
+   ],
+   "lines.month-silence-one": [
+    "You did not answer in {hours} hours, so one of your posts was ",
+    "approved as agreed."
+   ],
+   "lines.month-reminder-wait-one": [
+    "A reminder: one of your posts is still waiting for you. It stays ",
+    "waiting until you answer."
    ],
    "lines.first-day-moved": [
     "Your first publishing day is now {first}, so ",
@@ -1588,21 +1616,46 @@
     "Your order is waiting on our side, so work on this step is ",
     "not under way yet. We are working on it and you do not need ",
     "to do anything. We will tell you when work starts."
-   ],
-   "looking-into-it": [
-    "Something on our side is holding your work. We are working on ",
-    "it and you do not need to do anything. We will tell you when ",
-    "it carries on."
    ]
   },
   "delay": {
    "still-trying": [
-    "We have not been able to finish {what} yet. We try again on our ",
-    "own, next in {time}. You do not need to do anything."
+    "We have not been able to finish {what} yet. We are still on it ",
+    "and will write to you tomorrow at the latest. You do not need to ",
+    "do anything."
    ],
-   "message-time": [
-    "There is a short delay with {what}. We are on it and ",
-    "expect to be back on track in {time}."
+   "team": [
+    "Something on our side is holding {what}. We are working on it and ",
+    "you do not need to do anything. We will tell you when it moves."
+   ],
+   "team-last": [
+    "Something on our side is holding {what}. We are working on it and ",
+    "you do not need to do anything."
+   ],
+   "moving": [
+    "Good news: {what} is moving again."
+   ],
+   "logo": [
+    "your logo"
+   ],
+   "ads": [
+    "your ads"
+   ],
+   "search": [
+    "your search work"
+   ],
+   "posts": [
+    "your posts"
+   ],
+   "schedule": [
+    "your posting schedule"
+   ],
+   "post": [
+    "your post for {day} on {platform}"
+   ],
+   "short": [
+    "There is a short delay with {what}. We are on it and will write ",
+    "to you tomorrow at the latest."
    ]
   },
   "documents": {
@@ -2972,12 +3025,22 @@
    ]
   },
   "schedule-order": {
+   "postedOut": [
+    "Your post for {day} on {platform} is out."
+   ],
+   "partlyPost": [
+    "Only part of {post} went out. Published: {went}. Not published: ",
+    "{missed}. We are looking into it."
+   ],
+   "heldPost": [
+    "We did not send {post}: {why}. We are fixing it."
+   ],
    "postYourself": [
-    "The post \"{id}\" could not be published. Please post it ",
-    "yourself: the files and the caption are on your page."
+    "We could not publish {post}. Please post it yourself: the files ",
+    "and the caption are on your page."
    ],
    "slotMoved": [
-    "The post \"{id}\" has a new time: {when} (Gulf time)."
+    "We moved {post}: the new time is {when} (Gulf time)."
    ]
   },
   "platforms": {

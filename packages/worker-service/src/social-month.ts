@@ -3,9 +3,12 @@
 // at once (one email with the preview link) so every piece's 48-hour
 // review clock starts together, and a piece not approved by its slot
 // is not published but moves to the next free slot.
+import { pieceTurn } from "./social-turn";
+import { timedLine } from "./social-film-watch";
 import { faceAsked } from "./social-order-held";
 import {
-  answerOf, booked, heardAt, keepStory, lineFor, save, tell, type Ctx,
+  answerOf, booked, heardAt, keepStory, save, tell, tellPromise,
+  type Ctx,
 } from "./social-order-ctx";
 import { socialLine } from "./social-order-lines";
 import {
@@ -35,7 +38,7 @@ export async function startMaking(c: Ctx, f: SocialFacts) {
   const d = settleFirstDay(f.firstDay, paidAt);
   c.rec.firstDay = d.day;
   c.rec.mix = mix;
-  await tell(c, "month/making", "stage", socialLine(c.p.makePlan
+  await tellPromise(c, "month/making", socialLine(c.p.makePlan
     ? "month-making-plan" : "month-making", {
     count: f.count, by: stamp(c.rec.making.deadline), first: d.day }));
   if (d.moved) await tell(c, "month/first-day", "stage",
@@ -97,8 +100,9 @@ export async function watchWindow(c: Ctx) {
   }
   if (g.status === "late" && !m.lateTold) {
     m.lateTold = c.at;
+    // every post bought is counted, the videos with the rest
     await tell(c, "month/late", "stage", socialLine("month-late",
-      { made: m.made, total: m.total }));
+      { made: passed(c).length, total: c.rec.pieces.length || m.total }));
   }
 }
 
@@ -120,15 +124,15 @@ export async function showMonth(c: Ctx) {
     keepStory(c.rec, p);
   }
   m.shownAt = c.at; m.made = ready.length;
-  await tellMonth(c, ready.length);
+  await tellMonth(c, ready);
   await save(c);
 }
 
 /** The one mail that shows the month; queued once. */
-async function tellMonth(c: Ctx, count: number) {
+async function tellMonth(c: Ctx, shown: readonly PieceState[]) {
   if (c.unread) return;
-  if (!await tell(c, "month/preview", "preview",
-    lineFor(answerOf(c), "month-ready", { count }), monthLink(c))) return;
+  if (!await tell(c, "month/preview", "preview", await timedLine(c,
+    "month-ready", shown, { count: shown.length }), monthLink(c))) return;
   for (const p of c.rec.pieces) {
     if (p.shownAt === c.rec.making?.shownAt) p.told = answerOf(c);
   }
@@ -142,18 +146,17 @@ export async function monthSilence(c: Ctx, due: {
   const at = c.rec.making?.shownAt;
   if (!at) return;
   if (await heardAt(c, "month/preview") === null) {
-    const n = c.rec.pieces.filter((p) => p.status === "waiting"
-      && p.shownAt === at && p.stage === "first").length;
-    if (n > 0) await tellMonth(c, n);
+    const shown = c.rec.pieces.filter((p) => p.status === "waiting"
+      && p.shownAt === at && p.stage === "first");
+    if (shown.length > 0) await tellMonth(c, shown);
     return;
   }
   const hours = due.hours ?? answerOf(c);
   const r = due.remind.length;
-  if (r > 0) await tell(c, "month/reminder", "reminder", hours === null
-    ? lineFor(null, "month-reminder", { count: r })
-    : socialLine("month-reminder", { count: r, left: Math.max(1,
-      Math.round(hours - (Date.parse(c.at) - Date.parse(due.since))
-        / HOUR)) }), monthLink(c));
+  const left = hours === null ? 0 : Math.max(1, Math.round(hours
+    - (Date.parse(c.at) - Date.parse(due.since)) / HOUR));
+  if (r > 0) await tell(c, "month/reminder", "reminder", await timedLine(c,
+    "month-reminder", due.remind, { count: r, left }, hours), monthLink(c));
   const a = due.approved.length;
   if (a > 0) await tell(c, "month/silence", "stage",
     socialLine("month-silence", { count: a, hours: due.window }));
@@ -173,6 +176,12 @@ export function lateYes(c: Ctx, p: PieceState) {
 export async function tellWaiting(c: Ctx) {
   for (const p of c.rec.pieces) {
     const script = p.scripting?.status === "open";
+    // the date we showed is met, or the client is told that day
+    if (p.lookAwaited && p.status === "waiting" && p.publishAt
+      && Date.parse(p.publishAt) <= Date.parse(c.at)) {
+      await tell(c, `${p.id}/video-late`, "stage", socialLine("video-late",
+        { day: p.day, platform: p.platform }), monthLink(c));
+    }
     // a film waiting for our own look waits for no yes
     if (!(script || p.status === "waiting" && !p.lookAwaited)
       || !p.publishAt

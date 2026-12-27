@@ -73,8 +73,8 @@ describe("a post held on our side is stepped over", () => {
     expect(t.status).toEqual(["p1 held", "p2 held", "p3 held"]);
     expect(t.rec.pieces.map((p: PieceState) => p.talkHeld?.length))
       .toEqual([1, 1, 1]);
-    expect(t.delays).toHaveLength(3);
-    expect(new Set(t.delays.map((m) => m.key)).size).toBe(3);
+    // one delay line a day for the order: the others add no second one
+    expect(t.delays).toHaveLength(1);
     expect(t.most).toBe(0);
   }, 200_000);
 

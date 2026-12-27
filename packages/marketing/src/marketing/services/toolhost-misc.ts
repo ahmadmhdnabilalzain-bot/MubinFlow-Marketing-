@@ -3,7 +3,7 @@
 import { marketingFirstPart, marketingNextPart, type MarketingPart }
   from "@payroll/contract";
 import type {
-  MarketingEscalateInput, MarketingPlatformReadInput,
+  MarketingEscalateInput, MarketingPlatformReadInput, MarketingTask,
   MarketingTaskUpdateInput,
 } from "@payroll/contract";
 import { marketingTalkDue, marketingTalkOpen } from "@payroll/engine/marketing";
@@ -11,6 +11,7 @@ import { marketingBriefAsks } from "@payroll/engine/marketing";
 import {
   marketingOk, marketingRefuse, type MarketingStore,
 } from "../ports";
+import { marketingAskBlocked, marketingAskPerson } from "./asked-person";
 import { marketingAuditNow, marketingKeyedId } from "./common";
 import { marketingPlatformsOf } from "./toolhost-leaders";
 import { marketingEscalationTodo } from "./orchestrator-todo";
@@ -69,9 +70,24 @@ async function setOwn(env: MarketingToolEnv, tx: Tx,
   if (t.record.state === "cancelled") {
     return marketingRefuse("already-decided", GONE);
   }
-  const state = STATE[i.status as keyof typeof STATE];
-  const w = await tx.replace(run.client, "task",
-    { ...t.record, state }, t.version);
+  let state: MarketingTask["state"] =
+    STATE[i.status as keyof typeof STATE];
+  let next = t.record;
+  if (state === "waiting-for-person") {
+    const now = await env.ports.clock.now();
+    if (!now.ok) return marketingRefuse("store-failed", "no clock");
+    const b = await marketingAskBlocked(tx, t.record, i.note ?? "",
+      now.instant);
+    if (!b.ok) return b;
+    const said = (b as unknown as { goesOn: string | false }).goesOn;
+    if (said) {
+      const todo = `${t.record.todo} ${said}`;
+      next = todo.length > 2000 ? next : { ...next, todo };
+      state = "queued";
+    }
+  }
+  const w = await tx.replace(run.client, "task", { ...next, state },
+    t.version);
   return w.ok ? marketingOk({ state })
     : marketingRefuse("store-failed", w.message);
 }
@@ -123,24 +139,7 @@ async function tellOperator(env: MarketingToolEnv, ref: string) {
 }
 
 // engine: missing. Which agent a reason goes to, and which kind of
-// person, is the protocol's; no engine function says. A matter for a
-// person goes to the client owner when an input is missing, else to
-// the operator.
-async function toPerson(env: MarketingToolEnv, i: MarketingEscalateInput,
-  key: string) {
-  const { run, ports } = env;
-  const owner = await ports.store.get(run.client, "switch", run.client);
-  const client = i.reason === "missing-input" && owner.ok;
-  const to = client && owner.ok ? { kind: "user" as const,
-    userId: owner.record.changedBy.userId, role: "client-owner" as const }
-    : { kind: "operator" as const };
-  const r = await ports.notify.put(run.client, { to, kind: client
-    ? "to-read" : "operator-advice", refersTo: [key],
-  idempotencyKey: key });
-  return r.ok ? marketingOk({ output: { to: to.kind, item: r.item.id } })
-    : marketingToolNo("store-failed", r.message);
-}
-
+// person, is the protocol's; no engine function says.
 async function toAgent(env: MarketingToolEnv, i: MarketingEscalateInput,
   key: string) {
   const { run, ports } = env;
@@ -267,7 +266,7 @@ export async function marketingToolEscalate(env: MarketingToolEnv,
   }
   const key = await matterKey(env, [env.run.task.id, String(i.to), i.reason,
     i.ref ? `${i.ref.artifact}/${i.ref.version}` : "-"]);
-  return i.to === "person" ? toPerson(env, i, key)
+  return i.to === "person" ? marketingAskPerson(env, i)
     : toAgent(env, i, key);
 }
 

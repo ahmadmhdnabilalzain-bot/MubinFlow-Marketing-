@@ -132,9 +132,8 @@ describe("the jobs, run by the service", () => {
         `demo-bakery/trend-watch/${last?.slot}`);
       expect(t?.seat).toBe("operations-manager");
       const told = await queuedMessages(rec, "demo-bakery");
-      expect(told.length).toBe(1);
-      expect(told[0]!.en).toContain("in about 1 hour");
-      expect(told[0]!.en).not.toMatch(/\d{4}-\d{2}-\d{2}|\bdays?\b/);
+      // a study of ours: the client, waiting for nothing, hears nothing
+      expect(told).toEqual([]);
       expect((t as { expectedMinutes?: number } | undefined)
         ?.expectedMinutes).toBe(60);
       c.hours(5);

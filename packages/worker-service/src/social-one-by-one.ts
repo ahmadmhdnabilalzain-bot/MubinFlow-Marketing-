@@ -4,7 +4,7 @@
 // is shown as its script first and made only once that is approved
 // (4xa); no step waits on a clock.
 import { runSlot } from "./jobs";
-import { save, tell, type Ctx } from "./social-order-ctx";
+import { save, type Ctx, tellPromise } from "./social-order-ctx";
 import { makingLine, socialLine } from "./social-order-lines";
 import { closeRows } from "./order-held";
 import { heldAnswered, piecePassed, raiseHeld }
@@ -75,8 +75,7 @@ export async function makeNextPiece(c: Ctx, f: SocialFacts) {
   const { count } = f;
   if (n >= count || turnTaken(c.rec.pieces) || !c.p.makeNext) return;
   if (c.rec.talkHeld && !await heldAnswered(c, c.rec, () => save(c))) return;
-  if (n === 0) await tell(c, "making", "stage",
-    makingLine(f, count));
+  if (n === 0) await tellPromise(c, "making", makingLine(f, count));
   const ran = await runSlot(c.e, c.row, c.client,
     `${c.order}:make:${n}`, `social-order:${c.order}`, c.at, c.zone,
     () => makeOne(c, n, f));

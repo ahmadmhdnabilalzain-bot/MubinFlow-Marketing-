@@ -3,8 +3,9 @@
 // the team's page, and the client reads once that it follows.
 import { marketingUnpassedSent } from "@payroll/marketing/marketing";
 import { closeFilms, filmStands } from "./film-watch-job";
-import { tell, previewOf, type Ctx } from "./social-order-ctx";
-import { socialLine } from "./social-order-lines";
+import { answerOf, lineFor, previewOf, tell, type Ctx }
+  from "./social-order-ctx";
+import { socialLine, type Words } from "./social-order-lines";
 import { isVideo } from "./social-script";
 import type { PieceState } from "./social-order-types";
 
@@ -12,7 +13,7 @@ const itemsOf = (c: Ctx, p: PieceState) =>
   `${c.client}/film/order/${c.order}/${p.id}/`;
 
 /** Whether our team has let this piece's film go. */
-async function letGo(c: Ctx, p: PieceState): Promise<boolean> {
+export async function letGo(c: Ctx, p: PieceState): Promise<boolean> {
   const name = isVideo(p) ? p.film?.file : undefined;
   if (!name || !c.p.fileSha) return true;
   const sha = await c.p.fileSha(c.client, c.order, name);
@@ -30,6 +31,23 @@ async function letGo(c: Ctx, p: PieceState): Promise<boolean> {
     piece: p.id, order: c.order, film: { name, sha }, due: p.publishAt },
   c.at);
   return false;
+}
+
+/** The one maker of a line that names an approval by time: it asks
+ * the posting gate whether silence approves these pieces now. */
+export async function timedLine(c: Ctx, id: string,
+  pieces: readonly PieceState[], vars: Record<string, string | number> = {},
+  hours = answerOf(c)): Promise<Words> {
+  if (hours === null) return lineFor(null, id, vars);
+  let can = 0;
+  for (const p of pieces) {
+    if (!p.awaitsYes && await letGo(c, p)) can += 1;
+  }
+  if (can === 0) return lineFor(null, id, vars);
+  if (can < pieces.length) {
+    return socialLine(`${id}-some`, { ...vars, hours });
+  }
+  return lineFor(hours, id, vars);
 }
 
 /** Whether silence may approve the piece now. While its film is not let
@@ -50,4 +68,18 @@ export async function tellNewDay(c: Ctx, p: PieceState, was: string) {
   if (!p.lookAwaited || p.day === was) return;
   await tell(c, `${p.id}/video-day`, "stage", socialLine("video-day",
     { day: was, platform: p.platform, to: p.day }), previewOf(c, p));
+}
+
+/** The client watched it and said yes: their yes stands, and the team's
+ * item closes saying so. */
+export async function clientSaidYes(c: Ctx, p: PieceState) {
+  if (!isVideo(p)) return;
+  for (const { key, value } of await c.e.records.list<{ order?: string;
+    piece?: string; status: string }>("senior-queue",
+    `${c.client}/film/order/`)) {
+    if (value.order !== c.order || value.piece !== p.id
+      || value.status !== "open") continue;
+    await c.e.records.put("senior-queue", key, { ...value,
+      status: "released", why: "the client watched it and said yes" });
+  }
 }

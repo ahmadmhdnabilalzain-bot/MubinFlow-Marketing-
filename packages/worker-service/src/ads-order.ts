@@ -4,6 +4,7 @@
 // the client to approve the money, and only then starts. Silence may
 // approve wording (after a reminder), never money. Each tick takes the
 // order as far as it goes; every outside door is a port (`ads-ports`).
+import { delayMatter, delayed, delayPassed } from "./delay-lines";
 import { recordStops } from "./stops";
 import { deliveryHold } from "./talk-hold";
 import { fileMatter } from "./team-matter";
@@ -212,6 +213,10 @@ async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
         shut = went === "held";
         break;
       }
+      if (s.failures[name]) {
+        await delayPassed(e, client,
+          delayMatter(`ads-order:${order}`, name), at);
+      }
       delete s.held[name]; delete s.failures[name];
       markDone(s, began, name, at, had);
     }
@@ -239,9 +244,15 @@ async function failed(r: AdsRun, x: unknown): Promise<JobRan> {
   }
   s.failures[s.step] = n;
   s.held[s.step] = [String((x as Error).message)];
-  if (n === MAX_TRIES) await tell(r, `gave-up/${s.step}`, say.held());
   if (s.step === "launch" && n >= MAX_TRIES) await fileStuck(r);
   await r.e.records.put(COLL, `${r.client}/${r.order}`, s);
+  // another's account is the client's to mend, and is said above
+  if (n === MAX_TRIES && !(x instanceof StrangerAccount)) {
+    await delayed(r.e, r.client, {
+      matter: delayMatter(`ads-order:${r.order}`, s.step), at: r.at,
+      first: say.held(),
+      key: `ads/${r.order}/gave-up/${s.step}` });
+  }
   return { job: `ads-order:${r.order}`, slot: s.step,
     state: n >= MAX_TRIES ? "gave-up" : "retrying",
     why: s.held[s.step]![0]! };

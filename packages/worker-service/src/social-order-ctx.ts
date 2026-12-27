@@ -1,5 +1,6 @@
 // What the social order's steps share: the context of one order in one
 // tick, the mail to the client, the record's save, the preview.
+import { delayMatter, delayPromise } from "./delay-lines";
 import { roundsOf, type MarketingSilenceWindow }
   from "@payroll/engine/marketing";
 import { toldAt } from "./answer-window";
@@ -8,6 +9,7 @@ import type { JobEnv, JobRan } from "./jobs";
 import type { JobRow } from "./jobs-table";
 import { isSocialClosed, SOCIAL_ORDER } from "./social-order-close";
 import { nextFreeSlot, slotOn } from "./social-calendar";
+import { timedLine } from "./social-film-watch";
 import { socialLine, type Words } from "./social-order-lines";
 import type {
   PieceState, SocialOrderPorts, SocialPiece, SocialRecord,
@@ -90,7 +92,7 @@ export async function tellShown(c: Ctx, p: PieceState,
   line: Line = lineOf(p)) {
   if (c.unread) return;
   if (await tell(c, shownKey(p, line), "preview",
-    lineFor(answerOf(c), line, slots(p)), previewOf(c, p))) {
+    await timedLine(c, line, [p], slots(p)), previewOf(c, p))) {
     p.told = answerOf(c);
   }
 }
@@ -112,11 +114,23 @@ export function booked(c: Ctx, p: PieceState) {
 }
 
 /** Shows a piece to the client: the preview mail, at once (4ry). */
-export async function show(c: Ctx, p: PieceState, line?: Line) {
+export async function show(c: Ctx, p: PieceState, line?: Line,
+  /** `quiet`: another line shows it. */
+  how: { quiet?: boolean } = {}) {
   if (p.standIn) return;
   booked(c, p);
   p.status = "waiting"; p.shownAt = c.at; p.reminded = false;
   delete p.told;
   delete p.from;
-  await tellShown(c, p, line);
+  delete p.lookAwaited;
+  if (!how.quiet) await tellShown(c, p, line);
+}
+
+/** A line that says the month is being made, by when. */
+export async function tellPromise(c: Ctx, key: string, w: Words) {
+  const until = c.rec.making?.deadline
+    ?? new Date(Date.parse(c.at) + 24 * 3_600_000).toISOString();
+  await delayPromise(c.e, c.client,
+    delayMatter(`social-order:${c.order}`, "make"), until,
+    () => tell(c, key, "stage", w));
 }

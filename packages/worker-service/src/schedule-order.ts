@@ -7,6 +7,9 @@
 // the order as far as it goes: link, calendar, approve, post, campaign,
 // monitor, report. Everything outside is a port; tests and live runs on
 // fakes stand in for the real ones.
+import { heldLine, heldPost } from "./schedule-post-holds";
+import { postOf } from "./schedule-post-words";
+import { delayMatter, delayed, delayPassed } from "./delay-lines";
 import { deliveryHold } from "./talk-hold";
 import { withOrderLock } from "./order-lock";
 import { clearMatter, fileMatter } from "./team-matter";
@@ -112,7 +115,7 @@ async function calendar(r: Run): Promise<"next" | "wait"> {
       && (own || !r.s.held[x.id])) {
       delete r.s.was![x.id];
       await tell(r, `moved/${x.id}/${t.toISOString()}`,
-        say.slotMoved(x.id, gulf(t.toISOString())));
+        say.slotMoved(postOf(r.s, x.id), gulf(t.toISOString())));
     }
   }
   if (made > 0) {
@@ -165,8 +168,9 @@ async function post(r: Run): Promise<"next" | "wait"> {
     const piece = chosen.find((y) => y.id === x.piece)!;
     if (!x.clear) {
       r.s.held[piece.id] = x.findings.map((f) => f.code);
-      await tell(r, `held/${piece.id}/${r.s.held[piece.id]!.join("-")}`,
-        say.held(piece.id, "it did not pass our checks"));
+      await heldLine(r, piece.id, r.s.held[piece.id]!,
+        heldPost(r, piece.id,
+        [...r.s.held[piece.id]!, "check-refused"]));
       continue;
     }
     if (await heldBeforeQueue(r, piece)) continue;
@@ -227,6 +231,10 @@ async function one(e: JobEnv, p: SchedulePorts, client: string,
     for (const [name, fn] of STEPS) {
       s.step = name;
       const got = await fn(r);
+      if (s.failures[name]) {
+        await delayPassed(e, client,
+          delayMatter(`schedule-order:${order}`, name), at);
+      }
       delete s.failures[name];
       if (got === "wait") {
         waiting ||= name;
@@ -242,8 +250,9 @@ async function one(e: JobEnv, p: SchedulePorts, client: string,
     s.failures[s.step] = (s.failures[s.step] ?? 0) + 1;
     s.held[s.step] = [String((x as Error).message)];
     if (s.failures[s.step]! === MAX_TRIES) {
-      await tell(r, `gave-up/${s.step}`, say.held(order,
-        "we could not finish this step"));
+      await delayed(e, client, {
+        matter: delayMatter(job, s.step), at,
+        key: `schedule/${order}/gave-up/${s.step}` });
     }
     await e.records.put(COLL, key, s);
     return { job, slot: s.step, state: s.failures[s.step]! >= MAX_TRIES

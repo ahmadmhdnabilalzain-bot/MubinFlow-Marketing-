@@ -4,6 +4,9 @@
 // answer under an hour old, or a job running. A wait on the client is left
 // three days. In every other state, known or not, it has one row for the
 // account manager: the same row again, never a second, closed once cared for.
+import { CLIENT_STEPS, logoState } from "./logo-order";
+import { logoEvents } from "./logo-store";
+import { noticeLate } from "./delay-late";
 import {
   marketingHeldAlarm, marketingHeldOver, marketingShown,
 } from "@payroll/marketing/marketing";
@@ -16,6 +19,7 @@ import { isClientStep } from "./order-steps";
 import {
   COLL as SCHEDULE, type ScheduleState,
 } from "./schedule-core";
+import { pieceTurn } from "./social-turn";
 import { nextStep, type SearchOrder } from "./search-order";
 import type { SocialRecord } from "./social-order-types";
 
@@ -72,17 +76,25 @@ const social: Kind = { ...flow, held: (r, now) => {
     || p.status === "revising");
   for (const p of o.pieces ?? []) {
     if (p.status === "approved") continue;
+    // our remade film asks the client; a film waiting for our own look
+    // has its item on the team's page
+    if (p.status === "waiting" && p.awaitsYes) {
+      out.client = [out.client, p.shownAt ?? ""].filter(Boolean)
+        .sort()[0] ?? "";
+      continue;
+    }
+    if (p.status === "waiting" && p.lookAwaited) continue;
     if (asked && p.status === "held" && p.check === "passed") continue;
     const script = p.check === "script" && o.scripts
       && Date.parse(o.scripts.deadline) > now;
     if (script) continue;
-    if (p.check === "script" && p.scripting?.status === "open"
-      && !o.scripts) {
-      out.client = [out.client, p.scripting.openedAt].filter(Boolean)
+    // a script still open past its window is the client's, not stuck
+    if (pieceTurn(p) === "client-script") {
+      out.client = [out.client, p.scripting!.openedAt].filter(Boolean)
         .sort()[0]!;
       continue;
     }
-    const shown = p.status === "waiting"
+    const shown = pieceTurn(p) === "client-piece"
       ? shownFor(o, p.shownAt, now) : null;
     if (shown === "waits") continue;
     if (shown && typeof o.answerHours !== "number") {
@@ -107,7 +119,9 @@ const social: Kind = { ...flow, held: (r, now) => {
 /** A running campaign is watched to the end of the days its plan covers. */
 const ads: Kind = { ...flow, unpaid: () => false, held: (r, now) => {
   const o = r as unknown as AdsState;
-  if (["link", "creatives", "money"].includes(o.step)) return client(o.since);
+  // a step of the client's that failed on our side is ours until it passes
+  if (["link", "creatives", "money"].includes(o.step)
+    && !o.failures?.[o.step]) return client(o.since);
   return o.step === "running" && o.plan
     && Date.parse(o.plan.startDate) + PLAN_DAYS * DAY > now
     ? clear : stuck(o.step);
@@ -222,6 +236,12 @@ async function one(e: JobEnv, client: string, order: string,
   const got = await asked(e, client, order, now);
   // unread rows are not "no rows": the next tick looks again
   if (got === null) return;
+  // a monthly step waits for its date: the client is not kept waiting
+  await noticeLate(e, { client, kind: name, order, step: rec.step ?? "",
+    pieces: (rec as { pieces?: { id: string }[] }).pieces ?? [],
+    stuck: kind.ended(rec) || kind.unpaid(rec) ? []
+      : kind.held(rec, now).stuck.filter((x) => !x.startsWith("monthly")),
+  }, at);
   const [row] = got.own;
   const open = row && !row.closedAt && !row.answer;
   const cared = kind.ended(rec) || kind.unpaid(rec) || got.cared
@@ -252,7 +272,8 @@ async function one(e: JobEnv, client: string, order: string,
     "run", undefined, "step-stuck");
 }
 
-const RECORDS = [...Object.keys(ORDER_KINDS), "logo-order-file"];
+const FILE = "logo-order-file";
+const RECORDS = [...Object.keys(ORDER_KINDS), FILE];
 
 /** The one answer to "what is this order called": its sign-up id, and the
  * number of each job opened for it (a website's and a logo's records and
@@ -303,9 +324,26 @@ async function unbegun(e: JobEnv, client: string, at: string) {
   }
 }
 
+/** A logo order whose makers cannot serve is listed to no job, so it has
+ * no record of its own: its events say whose turn it is. */
+async function unmade(e: JobEnv, client: string, at: string) {
+  for (const { key } of await e.records.list(FILE, `${client}/`)) {
+    const order = key.slice(client.length + 1);
+    if (await e.records.get("logo-order", key)) continue;
+    const step = logoState(await logoEvents(e.records).list(client, order),
+      at).step;
+    const ours = step !== "done"
+      && !(CLIENT_STEPS as readonly string[]).includes(step);
+    await noticeLate(e, { client, kind: "logo-order", order, step,
+      pieces: [], stuck: ours ? [step] : [] }, at);
+  }
+}
+
 /** Run at every tick, after the order machines had their turn. */
 export async function orderNet(e: JobEnv, client: string, at: string) {
   await unbegun(e, client, at).catch((x: unknown) =>
+    logError(x, { client, job: "order-net", ts: at }));
+  await unmade(e, client, at).catch((x: unknown) =>
     logError(x, { client, job: "order-net", ts: at }));
   for (const collection of Object.keys(ORDER_KINDS)) {
     for (const { key, value } of await e.records.list<Rec>(collection,

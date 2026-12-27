@@ -1189,6 +1189,10 @@
  ],
  "noTalk": [
   {
+   "why": "an agent asks a person; the answer goes to its own work",
+   "files": ["packages/marketing/src/marketing/services/asked-person.ts"]
+  },
+  {
    "why": "one reading of a client's change against a closed list of pictures",
    "files": ["tools/lib/change-picture.mjs"]
   },

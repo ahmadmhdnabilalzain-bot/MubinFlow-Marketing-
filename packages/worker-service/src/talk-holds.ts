@@ -7,9 +7,11 @@ import {
 } from "@payroll/engine/marketing";
 import { marketingReleaseDocument }
   from "@payroll/marketing/marketing";
+import { askedRows } from "./asked-rows";
 import type { ServiceRecords } from "./records";
 import { talkHeldRows, type TalkHeld } from "./talk-held-rows";
 import type { ServiceHost, ServicePorts } from "./types";
+import { unapprovedRows } from "./unapproved-rows";
 
 type Row = { status: string };
 
@@ -75,5 +77,7 @@ export async function talkHoldsStep(ports: ServicePorts,
   await heldActions(ports, records, client, now);
   await talkHeldRows(ports, records, client, more.steps ?? [], failed,
     now);
+  await askedRows(ports, records, client, now);
+  await unapprovedRows(ports, records, client, now);
   return gone;
 }
