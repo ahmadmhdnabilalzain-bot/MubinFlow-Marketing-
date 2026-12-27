@@ -59,6 +59,13 @@ function handOverRoad() {
     await runHandOvers(file, { 'job-number': JOB }, { ask });
     return handOverProblems(read(file)).length === 0;
   };
+  // a new round of the copy with these words, signed
+  road.round = (words, n) => {
+    const order = read(file);
+    fs.writeFileSync(path.join(dir, 'copy.md'), words);
+    order.records.push({ ...made, round: n, kind: 'make' }, signed(n));
+    fs.writeFileSync(file, JSON.stringify(order));
+  };
   road.change = (n = 0) => {
     const order = read(file);
     fs.writeFileSync(path.join(dir, 'copy.md'), `Bread by six.${n || ''}`);
@@ -595,6 +602,35 @@ for (const [name, build, respace] of RESPACED.slice(1)) {
       assert.equal(await road.run(), true, 'a changed piece is judged');
       assert.equal(rows().length, 0, 'and no row is left');
     });
+}
+
+for (const [how, words] of [['identical', FINDING],
+  ['respaced', `${FINDING} `], ['in capitals', FINDING.toUpperCase()]]) {
+  for (const released of [false, true]) {
+    test(`hand-over, a new round ${how}${released ? ' after a release'
+      : ''}: held, one row, nobody asked`, async () => {
+      const road = handOverRoad();
+      assert.equal(await road.run(), false);
+      const rows = () => openRows(road.file, JOB);
+      if (released) {
+        await releaseRow(road.file, JOB, { matter: rows()[0].matter,
+          words: 'Write it again.', by: 'account-manager' });
+        await road.run();
+      }
+      road.round(words, 2);
+      road.clean = true;
+      const asked = road.asked.length;
+      assert.equal(await road.run(), false, 'never out');
+      assert.equal(await road.run(), false);
+      assert.equal(road.asked.length, asked, 'nobody is asked');
+      assert.equal(rows().length, 1,
+        JSON.stringify(rows().map((r) => r.matter)));
+      assert.match(rows()[0].why, /same words came back/i);
+      road.round('Bread by seven.', 3);
+      assert.equal(await road.run(), true, 'new words go out');
+      assert.equal(rows().length, 0, 'and no row is left');
+    });
+  }
 }
 
 test('a refusal with no listed finding, released: held, one row', async () => {

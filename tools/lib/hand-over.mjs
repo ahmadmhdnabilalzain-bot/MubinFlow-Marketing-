@@ -18,6 +18,8 @@ import { loadLifecycle } from './split.mjs';
 import { against } from './talk-ruling.mjs';
 import { keptRefused } from './lift-gate.mjs';
 import { closeSentBack } from './sent-back.mjs';
+import { saidPrint, sameRefused, sameRows }
+  from './hand-over-same.mjs';
 import { liftSeat } from './talk-seats.mjs';
 import { paid, spentOf } from './hand-over-paid.mjs';
 import { followRows, heldBy, heard, quietly, unanswered }
@@ -256,6 +258,10 @@ async function talkOf(c, talks, h, first, hold) {
     have: (who, x) => quietly(c, who, () => answered(seatCall(c, who,
       `${about(x)}\n\nThe ruling: ${x.answer}\n${HAVE_ASK}`))) });
   if (mute) await unanswered(c, talk, mute);
+  if (!talk.said) {
+    talk.said = saidPrint(c.dir, h);
+    await c.save();
+  }
   if (!PRODUCER[h.artifact]) {
     await fileRound(c, h, talk, { record: textOf(c.dir, h, Infinity),
       by: h.reader });
@@ -299,8 +305,12 @@ async function run(file, opts, deps) {
   atHome(order.talks, { on: order, job: c.job ?? order.jobNumber
     ?? order.orderId ?? path.basename(c.dir) });
   const had = hadOf(order);
-  const waiting = handOvers(order).filter((h) => !had(h, h.reader)
+  const open = handOvers(order).filter((h) => !had(h, h.reader)
     && (!deps.only || deps.only.has(idOf(h, h.reader))));
+  const repeats = open.map((h) => ({ h, old: sameRefused(order.talks, c.dir,
+    h, idOf(h, h.reader)) })).filter((x) => x.old);
+  const again = new Set(repeats.map((x) => x.h));
+  const waiting = open.filter((h) => !again.has(h));
   try {
     for (const reader of new Set(waiting.map((h) => h.reader))) {
       await handTo(c, reader, waiting.filter((h) => h.reader === reader));
@@ -310,7 +320,10 @@ async function run(file, opts, deps) {
     // however the run ends, a held talk has told
     const job = c.job ?? order.jobNumber ?? order.orderId
       ?? path.basename(c.dir);
-    if (followRows(order, job, handedOver(order)) || closed) c.save();
+    const before = [...order.approvals ?? []];
+    const moved = followRows(order, job, handedOver(order));
+    sameRows(order, job, repeats, before);
+    if (moved || closed || repeats.length) c.save();
   }
   // every save went through: the order holds what was paid for
   spentOf(c);

@@ -5,7 +5,7 @@
 // figures are the same numbers.
 import { replaced, stillHolds } from './talk-state.mjs';
 
-const END = new RegExp('(?<=[\\p{L}\\p{M}])\\s*[.,;:!?\\u2026\\u060C'
+const END = new RegExp('(?<=[\\p{L}\\p{M}\\p{N}])\\s*[.,;:!?\\u2026\\u060C'
   + '\\u061B\\u061F\\u06D4\'"\\u2019\\u201D)\\]]+(?=\\s|$)', 'gu');
 // a space between two figures separates them; any other says nothing
 const SPACE = /\p{Cf}|(?<!\p{N})\s+|\s+(?!\p{N})/gu;
