@@ -46,13 +46,13 @@ function sorting(answer) {
 }
 
 for (const [name, reply] of [['{}', '{}'], ['an error', ERROR]]) {
-  test(`the order's sorting answered ${name}: three calls, one row`,
+  test(`the order's sorting answered ${name}: two calls at once, one row`,
     async () => {
       const x = sorting(() => reply);
       for (let n = 0; n < 40; n += 1) {
         await assert.rejects(x.sort(), (e) => Boolean(e.held));
       }
-      assert.equal(x.calls(), 3);
+      assert.equal(x.calls(), 2);
       assert.equal(x.rows().length, 1);
       assert.match(x.rows()[0].matter, /^comment-sort\//);
     });

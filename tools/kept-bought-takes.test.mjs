@@ -62,6 +62,11 @@ test('a deleted card picture is held, then bought once', async () => {
   await w.release();
   await ask();
   assert.equal(buys, 2);
+  // one release, one buy: deleted again, it is held again
+  fs.rmSync(find(w.dir, '-0.json'));
+  await assert.rejects(ask, /it is gone/);
+  assert.equal(buys, 2);
+  assert.equal(w.rows().length, 1);
 });
 
 test('a deleted filed concept take is held; released, asked once', async () => {
@@ -75,4 +80,20 @@ test('a deleted filed concept take is held; released, asked once', async () => {
   assert.equal(pendingOf(paidOf(w.dir, 'c1'), 'a'), undefined);
   await w.release();
   assert.equal(pendingOf(paidOf(w.dir, 'c1'), 'a')?.to, 'make-1.png');
+});
+
+test('a concept take bought on a release is held when deleted', async () => {
+  const w = world();
+  const buy = () => bought(paidOf(w.dir, 'c2'), { drawn: 'a', prompt: 'x',
+    talks: [], name: (n) => `make-${n}.png` },
+  async () => ({ png: Buffer.from('p') }));
+  const file = path.join(w.dir, 'make-1.png');
+  await buy();
+  fs.rmSync(file);
+  assert.throws(() => takeBytes(w.dir, 'make-1.png'), /it is gone/);
+  await w.release();
+  await buy();
+  fs.rmSync(file);
+  assert.equal(pendingOf(paidOf(w.dir, 'c2'), 'a'), undefined);
+  assert.throws(() => takeBytes(w.dir, 'make-1.png'), /it is gone/);
 });

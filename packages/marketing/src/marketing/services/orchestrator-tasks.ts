@@ -101,8 +101,10 @@ async function withTheirs(tx: MarketingStoreOps, client: string,
   const sent = await tx.list(client, "client-change", (c) =>
     c.about.type === "document" ? match(c.about)
       : !!c.about.returned?.some(match));
-  const last = sent.ok ? sent.records.map((r) => r.record)
-    .sort((a, b) => a.at.localeCompare(b.at)).at(-1) : undefined;
+  // unread is never "they said nothing": the task waits
+  if (!sent.ok) return "unread" as const;
+  const last = sent.records.map((r) => r.record)
+    .sort((a, b) => a.at.localeCompare(b.at)).at(-1);
   return last ? { ...back, theirs: last.wordsData,
     ofPost: last.about.type === "piece" } : back;
 }
@@ -165,8 +167,15 @@ export async function marketingEnsureTask(store: MarketingStore,
     const figures = await marketingFigureTodo(tx, client, s);
     const sector = sectorOf(s, v);
     const built = builtFrom(s, v);
-    const todo = figures ?? marketingTodoOf(s, openItems(s, v),
-      await withTheirs(tx, client, s, returned(s, v)),
+    const back = await withTheirs(tx, client, s, returned(s, v));
+    if (back === "unread") {
+      const why = "the client's words could not be read: the task waits";
+      return await marketingClientRow(tx as MarketingStore, client,
+        `unread ${id}`, `The ${s.artifact} is held: ${why}.`, now)
+        ? say({ kind: "stopped", task: id, first: false, why })
+        : marketingRefuse("store-failed", "the row could not be filed");
+    }
+    const todo = figures ?? marketingTodoOf(s, openItems(s, v), back,
       marketingBriefLine(s, v) + (lessons?.() ?? ""));
     const named = marketingOneJob(v.docs.filter((d) => built.some((b) =>
       b.artifact === d.envelope.artifact
