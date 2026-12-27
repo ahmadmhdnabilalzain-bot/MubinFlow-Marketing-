@@ -14,7 +14,14 @@ import { handOverProblems, runHandOvers } from './lib/hand-over.mjs';
 import { openRows } from './lib/held-rows.mjs';
 import { confirmArabic } from './lib/site-arabic-confirm.mjs';
 import { confirmEdits } from './lib/site-legal-talk.mjs';
+import { atHome } from './lib/talk-home.mjs';
 import { releaseRow } from './lib/talk-release.mjs';
+import { copyReviewProblems } from './lib/copy-review-talk.mjs';
+import { reviewPages } from './lib/copy-review.mjs';
+import { mediaTalk, reviewTalkFault } from './lib/media-talk.mjs';
+import { judgeStep } from './lib/picture-judge.mjs';
+import { reading } from './talk-probes/plant.mjs';
+import { settleWishes, wishFaults } from './lib/wish-checks.mjs';
 import { directorSignOff } from './lib/visual-flow-records.mjs';
 
 const JOB = 'J-1';
@@ -162,7 +169,184 @@ function legalRoad() {
   return road;
 }
 
-for (const [name, build] of [['hand-over of the copy', handOverRoad],
+const orderAt = (more = {}) => {
+  const dir = temp();
+  const file = path.join(dir, 'order.json');
+  fs.writeFileSync(file, JSON.stringify({ jobNumber: JOB, ...more }));
+  return { dir, file };
+};
+const returned = `The review.\nFindings: ${JSON.stringify({ findings: [
+  { finding: FINDING, kind: 'claim' }] })}\nVERDICT: returned`;
+
+function mediaRoad() {
+  const { dir, file } = orderAt();
+  const take = path.join(dir, 'a.png');
+  fs.writeFileSync(take, 'take one');
+  const a = { out: path.join(dir, 'r.md'), job: JOB, step: 's', piece: 'p1',
+    role: 'creative-director', maker: 'film-editor', media: [take],
+    order: file };
+  const road = { file, asked: [], made: [], clean: false };
+  const say = async (agent, { task }) => {
+    road.asked.push(task);
+    if (task.includes('Write, in full')) road.made.push(task);
+    const lift = lifting(task, 'claim');
+    if (lift) return lift;
+    if (task.includes('"stands"')) return ruled('It stands.', true);
+    if (task.includes('"settled"')) {
+      return JSON.stringify({ settled: false, words: FINDING });
+    }
+    return agent === 'film-editor' && task.includes('Write, in full')
+      ? 'A new take.' : had('I have it.');
+  };
+  road.run = async () => {
+    let got;
+    for (let i = 0; i < 6; i += 1) {
+      got = await mediaTalk({ a, returned: !road.clean, say,
+        text: road.clean ? 'Fine now.' : returned });
+      if (got.talk?.state === 'confirmed') break;
+    }
+    return reviewTalkFault(`${road.clean ? 'Fine.' : returned}\n${got.line}`)
+      === '';
+  };
+  road.change = () => {
+    fs.writeFileSync(take, 'take two');
+    road.clean = true;
+  };
+  return road;
+}
+
+function pictureRoad() {
+  const STEP = 'website-visuals';
+  const { dir, file } = orderAt();
+  const png = (n) => {
+    const f = path.join(dir, `p${n}.png`);
+    fs.writeFileSync(f, `picture ${n}`);
+    return f;
+  };
+  const made = { artifact: STEP, role: 'generation-specialist', kind: 'make',
+    round: 1, files: [png(1)], findings: 0, points: [], returns: 0,
+    decidedBy: null, done: true, talks: [], orderFileVersion: 1 };
+  fs.mkdirSync(path.join(dir, 'docs'));
+  fs.writeFileSync(file, JSON.stringify({ jobNumber: JOB, client: 'c',
+    orderVersion: 1, records: [made], signed: ['website-concept'] }));
+  const hold = path.join(dir, 'hold.json');
+  fs.writeFileSync(hold, '{"held":false,"needs":[]}');
+  const road = { file, asked: [], made: [], clean: false };
+  let pictures = 1;
+  const ask = async ({ task, model }) => {
+    road.asked.push(task);
+    let text = lifting(task, 'claim') ?? had('I have it.');
+    if (task.startsWith('Judge the ')) {
+      const v = /^Version: (\w+)$/m.exec(task)[1];
+      text = road.clean ? `VERDICT: approved\nVersion: ${v}`
+        : `VERDICT: changes-asked\nVersion: ${v}\n- ${FINDING}\n`
+          + '{"taste":true}';
+    } else if (task.startsWith('Rule on this talk')) {
+      text = ruled('It stands.', true);
+    }
+    return { text, model, costUsd: 0, units: { tokensIn: 0, tokensOut: 0 } };
+  };
+  const make = async (...args) => {
+    road.made.push(JSON.stringify(args));
+    pictures += 1;
+    return { ok: true, records: [{ ...made, files: [png(pictures)] }] };
+  };
+  const flow = { main: async ([, f, recFile]) => {
+    const order = read(f);
+    const rec = read(recFile);
+    if (rec.kind === 'make') order.records.push(rec);
+    else order.signed.push(rec.artifact);
+    fs.writeFileSync(f, JSON.stringify(order));
+  } };
+  road.run = async () => {
+    process.env.MF_JUDGING_HOLD_FILE = hold;
+    for (let n = 0; n < 6 && !read(file).signed.includes(STEP); n += 1) {
+      await judgeStep({ file, step: STEP, flow, jobNumber: JOB, deps: {
+        ask: reading(ask), make, jobsRoot: dir,
+        loopCfg: { reviewHold: { held: false } } } }).catch(() => {});
+    }
+    return read(file).signed.includes(STEP);
+  };
+  road.change = () => {
+    const order = read(file);
+    order.records.push({ ...made, round: 2, files: [png(99)] });
+    fs.writeFileSync(file, JSON.stringify(order));
+    road.clean = true;
+  };
+  return road;
+}
+
+function wishRoad() {
+  const { dir, file } = orderAt();
+  const kept = path.join(dir, 'wish-talks.json');
+  const SEE = { say: 'Never use see.', ban: ['see'] };
+  const road = { file, asked: [], made: [], clean: false,
+    caption: 'Come and see it' };
+  const say = async (_seat, system, task = '') => {
+    road.asked.push(system);
+    const lift = lifting(task, 'client-no');
+    if (lift) return lift;
+    if (system.includes('did not agree')) return ruled('Drop the word.');
+    if (system.includes('you have this ruling')) return had('I have it.');
+    return JSON.stringify({ settled: true, words: 'I take this piece.' });
+  };
+  const mend = async (_piece, why) => {
+    road.made.push(why.join(' '));
+    return { caption: road.caption };
+  };
+  road.run = async () => {
+    const talks = fs.existsSync(kept) ? read(kept).talks : [];
+    const save = () => fs.writeFileSync(kept, JSON.stringify({ talks }));
+    atHome(talks, { rows: file, job: JOB });
+    const held = { talks, save };
+    const out = await settleWishes({ caption: road.caption }, { id: 'o1/wish',
+      held, say, mend, check: (w) => wishFaults([SEE], w) })
+      .then(() => true, () => false);
+    save();
+    return out;
+  };
+  road.change = () => { road.caption = 'Come and try it'; road.clean = true; };
+  return road;
+}
+
+function copyReviewRoad() {
+  const { dir, file } = orderAt();
+  fs.mkdirSync(path.join(dir, 'docs'));
+  const kept = path.join(dir, 'docs', 'website-copy-pages-review.json');
+  const road = { file, asked: [], made: [], clean: false, text: 'b' };
+  const page = () => ({ name: 'B', en: { english: road.text, heading: 'H' } });
+  const io = { home: { rows: file, job: JOB },
+    ask: async () => (road.clean ? '## B\nSCORE: 95/100\nfine'
+      : `## B\nSCORE: 71/100\n1. ${FINDING}`),
+    rewrite: async (_name, why) => {
+      road.made.push(why);
+      return page();
+    },
+    confirm: async (pages, open) => pages.map((p) => `## ${p.name}\n${
+      open[p.name].faults.map((_, i) => `${i + 1}: mended`).join('\n')}`)
+      .join('\n'),
+    rule: async (_who, task) => {
+      road.asked.push(task);
+      return lifting(task, 'claim') ?? ruled('Keep it plain.');
+    },
+    have: async () => had('I have the ruling.'),
+    save: (record) => fs.writeFileSync(kept, JSON.stringify(record)) };
+  road.run = async () => {
+    for (let i = 0; i < 3; i += 1) {
+      const had0 = fs.existsSync(kept) ? read(kept) : {};
+      const got = await reviewPages([page()], had0, io).catch(() => null);
+      if (got) io.save(got.record);
+    }
+    return copyReviewProblems(file).length === 0;
+  };
+  road.change = () => { road.text = 'new words'; road.clean = true; };
+  return road;
+}
+
+for (const [name, build] of [['the media review', mediaRoad],
+  ['the picture judge', pictureRoad], ['the client wish', wishRoad],
+  ['the copy review', copyReviewRoad],
+  ['hand-over of the copy', handOverRoad],
   ['the Arabic gate', gateRoad], ['the site copy', siteRoad],
   ['the legal edit', legalRoad]]) {
   test(`released for real: ${name}`, async () => {
