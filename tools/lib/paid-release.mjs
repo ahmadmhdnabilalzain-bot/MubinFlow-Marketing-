@@ -17,6 +17,16 @@ function holding(orderFile, job, matter) {
     .filter((d) => fs.existsSync(path.join(d, name)));
 }
 
+/** How many records of the send were found: none is nothing to release. */
 export function releaseSend(orderFile, job, matter) {
-  holding(orderFile, job, matter).forEach((d) => releasePaid(matter, d));
+  const found = holding(orderFile, job, matter);
+  found.forEach((d) => releasePaid(matter, d));
+  return found.length;
 }
+
+export const NOTHING = 'Nothing could be released.';
+
+/** A row whose release found nothing: kept, saying so, and handed up. */
+export const stands = (r) => ({ ...r, at: new Date().toISOString(),
+  handUp: (r.handUp ?? 0) + 1,
+  why: r.why.includes(NOTHING) ? r.why : `${r.why} ${NOTHING}` });

@@ -13,7 +13,7 @@ import { changeRows, heldDirs, openRows, teamRoot }
   from './held-rows.mjs';
 import { askNow } from './first-judging.mjs';
 import { grant } from './paid-pictures.mjs';
-import { releaseSend } from './paid-release.mjs';
+import { releaseSend, stands } from './paid-release.mjs';
 import { refreshTalks } from './talk-seat.mjs';
 import { talkShelf } from './talk-shelf.mjs';
 import { afterRelease } from './held-join.mjs';
@@ -247,7 +247,8 @@ export async function releaseRow(orderFile, job, said, seats) {
   refuseAnswered(orderFile, job, said);
   if (!said.clock) wakeMet(orderFile, matter);
   // a paid send with no answer: the release lets one more go
-  if (matter?.startsWith('paid:')) releaseSend(orderFile, job, matter);
+  const sent = matter?.startsWith('paid:')
+    && releaseSend(orderFile, job, matter);
   const mine = openRows(orderFile, job).filter((r) => r.matter === matter);
   const verdicts = mine.filter((r) => r.verdict).map((r) => r.verdict);
   // a person's release of spent makes gives one more (paid-pictures.mjs)
@@ -261,6 +262,7 @@ export async function releaseRow(orderFile, job, said, seats) {
   const shut = new Set(mine.filter((r) => r.talkFile
     && !openedAt(r, words, by, matter, said.clock)).map((r) => r.talkFile));
   let stillHeld = false;
+  let opened = 0;
   // the floor first: the walk below would reopen its talk unasked
   for (const file of new Set(verdicts)) {
     if (waiting(floorTalk(file)) === 'ask') {
@@ -271,7 +273,8 @@ export async function releaseRow(orderFile, job, said, seats) {
   }
   if (!stillHeld) {
     for (const d of heldDirs(orderFile, job)) {
-      releaseHeld(d, words, by, talkMatter(matter), said.clock);
+      opened += releaseHeld(d, words, by, talkMatter(matter), said.clock)
+        .length;
       // a chat talk has no step of its own to run again: it is run here
       stillHeld ||= await chatHeld(d, matter, seats?.chat);
     }
@@ -289,7 +292,11 @@ export async function releaseRow(orderFile, job, said, seats) {
     openRows(orderFile, job).filter((r) => r.matter === matter)
       .forEach((r) => releasePaidFile(r.gone));
   }
+  // a paid row's go-on that found nothing never ends in silence
+  const none = !said.clock && (matter?.startsWith('paid:') ? sent === 0
+    : /(^|\/)made-/.test(matter) && !opened && !spent.length);
   changeRows(orderFile, job, matter, (r) => {
+    if (none) return stands(r);
     // a gate's row goes when the gate passes, never by words; the clock's
     // look only notes its time
     if (r.gate) {
