@@ -32,7 +32,11 @@ function world() {
     await carried(e, C, rec, at(day), async () => undefined,
       async () => undefined);
   };
-  return { hold, rows, goOn, rec };
+  const holdOf = (day: number, matters: string[], why = "silent") =>
+    holdRun(e, C, "o1", rec, { ok: false, code: "held", message: "",
+      held: matters.map((matter) => ({ order: "o1", matter, why,
+        at: at(day) })) }, at(day));
+  return { hold, holdOf, rows, goOn, rec };
 }
 
 describe("a matter that keeps failing", () => {
@@ -59,4 +63,33 @@ describe("a matter that keeps failing", () => {
     }
     expect(await w.rows()).toHaveLength(1);
   });
+
+  it("counts from nothing once the step has passed", async () => {
+    const w = world();
+    await w.hold(1, "the maker is silent");
+    for (let n = 1; n <= 3; n++) {
+      await w.goOn(n * 3);
+      await w.hold(n * 3 + 1, "silent");
+    }
+    await w.goOn(14);
+    await w.holdOf(15, []);
+    await w.hold(25, "a new fault");
+    const open = (await w.rows()).filter((a) => !a.closedAt);
+    expect(open.map((a) => a.figures)).toEqual(["job o1: a new fault"]);
+    expect(await w.rows()).toHaveLength(2);
+  });
+
+  it("never shares a row between two matters that begin alike",
+    async () => {
+      const w = world();
+      await w.holdOf(1, ["picture/hero", "picture/hero big"]);
+      delete w.rec.held;
+      await w.holdOf(2, ["picture/hero big"]);
+      await w.holdOf(3, ["picture/hero", "picture/hero big"]);
+      expect(new Set(w.rec.held!.map((h) => h.alarm)).size).toBe(2);
+      for (const h of w.rec.held!) {
+        const row = (await w.rows()).find((a) => a.subject === h.alarm);
+        expect(row!.matter).toBe(h.matter);
+      }
+    });
 });
