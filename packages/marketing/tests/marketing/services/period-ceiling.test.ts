@@ -27,7 +27,8 @@ describe("the run ceiling of another period", () => {
         step: "start", version: 1, todo: "x", builtFrom: [],
         period: OTHER, state: "done",
         createdAt: "2026-12-06T09:00:00.000Z" } as never);
-      const b = await r.ports.store.create(CLIENT, "agent-run", { id: randomUUID(),
+      const b = await r.ports.store.create(CLIENT, "agent-run", {
+        id: randomUUID(),
         client: CLIENT, task: id, agent: "copywriter",
         model: "none", state: "done", usage: { inputTokens: 0,
           outputTokens: 0, cachedTokens: 0 }, actualCost: 0,
