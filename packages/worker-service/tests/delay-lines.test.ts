@@ -78,6 +78,7 @@ describe("the delay lines of one matter", () => {
 
   it("names no time in any line", async () => {
     const seen = await walk((h) => h === 0 ? trouble(0) : null);
+    expect(seen.length).toBeGreaterThan(0);
     for (const x of seen) {
       expect(x.text).not.toMatch(/ in (about )?(an|\d)/);
     }
