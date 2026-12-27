@@ -206,3 +206,40 @@ test('a talk its writer removed stays removed, one changed since stays', () => {
   writeOrderFile(file, mine);
   assert.deepEqual(onDisk(file).talks.map((t) => t.id), ['u']);
 });
+
+/** The other writer adds a turn and files; then `mine` changes fields only. */
+function fieldsOnly(filedAlso, change) {
+  const file = order({ talks: [talk('start')] });
+  const mine = readOrderFile(file);
+  const theirs = readOrderFile(file);
+  theirs.talks[0].turns.push({ by: 'b', kind: 'event', refusal: true,
+    text: 'theirs' });
+  Object.assign(theirs.talks[0], filedAlso);
+  writeOrderFile(file, theirs);
+  Object.assign(mine.talks[0], change);
+  writeOrderFile(file, mine);
+  const o = onDisk(file);
+  return { talk: o.talks[0], rows: (o.approvals ?? []).map((r) => r.why) };
+}
+
+test('a field the filed talk does not have is laid on it', () => {
+  const got = fieldsOnly({}, { answer: 'yes', print: 'p1' });
+  assert.equal(got.talk.answer, 'yes');
+  assert.equal(got.talk.print, 'p1');
+  assert.equal(got.talk.turns.length, 2);
+  assert.deepEqual(got.rows, []);
+});
+
+test('a field both wrote differently is told in a row', () => {
+  const got = fieldsOnly({ answer: 'no' }, { answer: 'yes' });
+  assert.equal(got.talk.answer, 'no');
+  assert.equal(got.rows.length, 1);
+  assert.match(got.rows[0], /answer: "yes"/);
+});
+
+test('the same field, or a time stamp alone, makes no row', () => {
+  const got = fieldsOnly({ answer: 'yes', answeredAt: 'one' },
+    { answer: 'yes', answeredAt: 'two' });
+  assert.deepEqual(got.rows, []);
+  assert.equal(got.talk.answeredAt, 'one');
+});
