@@ -159,7 +159,7 @@ export async function filmWorld(set = false) {
       userId: sw.record.changedBy.userId, role: "client-owner" });
     return l.items as { refersTo: string[] }[];
   };
-  return { fileOf, cleanReport, told, restart, rows, remake, h, host, client, s, records, clock,
-    post, pass, open, actions,
-    items, shown, answer, sent, film, final, spelt };
+  return { fileOf, cleanReport, told, restart, rows, remake, h, host,
+    client, s, records, clock, post, pass, open, actions, items, shown,
+    answer, sent, film, final, spelt };
 }
