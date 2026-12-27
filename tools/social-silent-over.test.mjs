@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { askedRowsOver } from './lib/social-held.mjs';
+import { askedRowsOver, heldMake } from './lib/social-held.mjs';
 
 test('at delivery the waiting asks of the job lose their rows', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'over-'));
@@ -20,3 +20,15 @@ test('at delivery the waiting asks of the job lose their rows', () => {
   askedRowsOver(path.join(dir, 'no-such-job'));
 });
 
+
+test('a make stopped by a silence is thrown on, not held', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'over-'));
+  fs.writeFileSync(path.join(dir, 'order.json'), '{"jobNumber":"INT-o"}');
+  fs.writeFileSync(path.join(dir, 'held.json'), JSON.stringify([{
+    kind: 'held', order: 'INT-o', matter: 'answer social-write 1a2b',
+    seat: 'copywriter', why: 'silent', at: '2027-01-01T00:00:00Z' }]));
+  await assert.rejects(heldMake(dir, 'INT-o', async () => {
+    throw Object.assign(new Error('waits'), { held: true,
+      noAnswer: true });
+  }), { noAnswer: true });
+});

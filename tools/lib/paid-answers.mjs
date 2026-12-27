@@ -21,6 +21,7 @@ import { randomUUID } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { printOf } from './ask-print.mjs';
+import { noTry } from './social-order-terms.mjs';
 import { isSilence } from './seat-silence.mjs';
 import { diedAsking, fileRow, later, refuse, released, rowOff, sentMark }
   from './paid-row.mjs';
@@ -209,6 +210,7 @@ async function asked(s, dir, print, pay, how, question, task) {
     // a held run sent nothing; a refused key or credit bought nothing
     if (e.held || e.account || question) entry.undo();
     else refuse(Object.assign(entry, { silent: isSilence(e) || undefined }));
+    if (isSilence(e)) noTry(path.join(dir, 'words'));
     throw e;
   }
   if (!how.good(got)) {

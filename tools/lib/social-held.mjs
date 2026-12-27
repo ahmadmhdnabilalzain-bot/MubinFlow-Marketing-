@@ -141,7 +141,8 @@ export async function heldMake(dir, job, run) {
   }
   const marked = sweepHeld(orderFile(dir), job, { key: keyed });
   const rows = marked(orderRows(orderFile(dir), job));
-  if (rows.length) {
+  // a silence is no hold: the order's clock runs the make again by itself
+  if (rows.length && !fault?.noAnswer) {
     return { ok: false, code: 'held', held: rows,
       message: rows.map((r) => r.why).join('; ') };
   }
