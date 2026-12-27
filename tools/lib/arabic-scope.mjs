@@ -364,6 +364,18 @@ export const RULES = [
   M(['tools/lib/social-genfilm-bed.mjs',
     'tools/lib/social-genfilm-finish.mjs'],
   'Ramadan words and "no music" matched in a client\'s words; never shown'),
+  M(['packages/marketing/src/marketing/services/consent-sentences.ts',
+    'tools/lib/media-withdrawal.mjs'],
+  'the Arabic question mark a text is split into sentences by; never '
+    + 'shown'),
+  M('packages/marketing/src/marketing/services/consent-words.ts',
+    'refusal and person words a client\'s message is read by; they only '
+    + 'hold a use for the second seat, never grant one; never shown'),
+  S(['tools/lib/page-seen-testkit.mjs', 'tools/lib/talk-returned-rows.mjs',
+    'tools/talk-probes/copy-pages-named.mjs',
+    'tools/talk-probes/ruled-brief-arabic.mjs',
+    'tools/talk-probes/site-legal.mjs'],
+  'made-up pages and stand-in seats of the tests; no client'),
 ];
 
 

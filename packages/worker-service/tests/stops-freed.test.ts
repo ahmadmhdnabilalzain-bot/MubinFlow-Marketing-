@@ -41,9 +41,10 @@ function rig() {
   };
   const open = async () => (await listQueue(records))
     .filter((i) => i.state === "open");
-  const done = async () => {
+  const done = async (ahead = 0) => {
     const [item] = await open();
-    await finishItem(records, item!.id, who, "The disk is back.", at());
+    await finishItem(records, item!.id, who, "The disk is back.",
+      new Date(t + ahead * HOUR).toISOString());
   };
   return { w, pass, open, done };
 }
@@ -86,5 +87,16 @@ describe("a resting job whose matter is marked done", () => {
     expect(r.w.ran).toBe(before + 1);
     const [second] = await r.open();
     expect(second!.at > first!.at).toBe(true);
+  });
+});
+
+describe("a matter marked done with a time ahead of the runner", () => {
+  it("frees the job once, not at every pass", async () => {
+    const r = await resting();
+    const before = r.w.ran;
+    await r.done(100_000);
+    for (let i = 0; i < 4; i++) await r.pass();
+    expect(r.w.ran).toBe(before + 1);
+    expect(await r.open()).toHaveLength(1);
   });
 });

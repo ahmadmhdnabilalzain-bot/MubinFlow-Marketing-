@@ -7,8 +7,8 @@
 // page in the client's language is what the client confirms; until then
 // the order's steps are held. The model call is `deps.ask` (stubbed in
 // tests); the order's record is `order.readBack`.
+import { printOf } from './ask-print.mjs';
 import fs from 'node:fs';
-import path from 'node:path';
 import crypto from 'node:crypto';
 import { languagesOf, launchDateOf } from './visual-flow-amend.mjs';
 import { answerIn, languagesIn } from './scope-languages.mjs';
@@ -22,7 +22,7 @@ import {
 } from './read-back-facts.mjs';
 import { owedState, pageTalk } from './read-back-talk.mjs';
 import { talkProblems } from './talks.mjs';
-import { mustRead } from './named-intake.mjs';
+import { intakeIn, mustRead } from './named-intake.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ['client-message'];
@@ -38,8 +38,7 @@ const list = (v) => [...new Set((v ?? []).map((x) => String(x).trim()))]
 
 const intakeOf = (order) => {
   try {
-    return JSON.parse(fs.readFileSync(path.resolve(order.intake.file),
-      'utf8'));
+    return intakeIn(order.intake.file);
   } catch (e) {
     mustRead(order, e);
     return undefined;
@@ -199,7 +198,7 @@ export async function readBack(order, deps) {
   }
   const { system, task } = taskOf(order);
   // the same brief already read, with no talk open: nothing is asked
-  const of = hashOf([system, task]);
+  const of = printOf(system, task, ACTIONS);
   if (order.readBack?.of === of && !order.readBackTalk
     && !talkProblems(order.readBack.talks).length) {
     return { order, readBack: order.readBack };

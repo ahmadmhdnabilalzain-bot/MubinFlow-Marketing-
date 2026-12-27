@@ -5,6 +5,7 @@
 // silent shot starts from the last frame of the one before), the
 // shots joined, its mouth and face measured, or it says it could not.
 // Every call is a port of `d` (the real ones: ./social-genfilm-ports).
+import { writeAtomic } from './atomic-write.mjs';
 import { keptJson } from './needed-file.mjs';
 import { cutToBar } from './film-assemble.mjs';
 import fs from 'node:fs';
@@ -104,7 +105,7 @@ async function voiceOf({ film, list, id, dir, d }) {
   const cast = await castOf({ film, list, id, dir, d });
   const voice = cast.voiceId;
   const v = await d.speech({ text, voice, language });
-  fs.writeFileSync(at(dir, `${id}-voice.mp3`), v.bytes);
+  writeAtomic(at(dir, `${id}-voice.mp3`), v.bytes);
   const seconds = await d.seconds(at(dir, `${id}-voice.mp3`));
   const check = d.voiceCheck ? await tried(() => d.voiceCheck({
     bytes: v.bytes, text, language, seconds })) : undefined;
@@ -149,7 +150,7 @@ async function shots({ plan, film, plate, speaker, voice, guest, id, dir,
     let got = await makeShot({ s: one, film, start, speaker, voice,
       guest, plate, prev, d });
     const file = at(dir, `${id}-${s.id}.mp4`);
-    fs.writeFileSync(file, got.bytes);
+    writeAtomic(file, got.bytes);
     const make = (extra) => makeShot({ s: { ...one, scene: `${one.scene} `
       + extra }, film, start, speaker, voice, guest, plate, prev, d });
     const ladder = film.retry ? await retake({ s: one, got, file, id,

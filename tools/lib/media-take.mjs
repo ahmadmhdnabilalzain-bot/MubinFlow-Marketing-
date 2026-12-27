@@ -13,12 +13,21 @@ import { agentSeat } from './talk-seats.mjs';
 import { keepJson, LATER, readKept } from './talks.mjs';
 import { changedSays, changedSince, fileSaid, heldOnFile, rulable }
   from './work-print.mjs';
+import { keptPaid } from './needed-file.mjs';
+
+/** The text kept at `file`, null where there is none. */
+const textAt = (file, what) => keptPaid(file, what,
+  { dir: path.dirname(file) })?.toString('utf8') ?? null;
 
 /** A talk's id as part of a file name: each ruling keeps its own files. */
 export const fileOf = (id) => id.replace(/[^\w#.-]+/g, '_');
 
 export const rulingsOf = (t) => t?.turns.filter((x) => x.kind === 'ruling')
   .length ?? 0;
+
+/** The rulings given on one piece, over all its talks. */
+export const pieceRulings = (talks, own) => talks
+  .filter((t) => t.id.startsWith(own)).reduce((n, t) => n + rulingsOf(t), 0);
 
 /** Each take is noted, as it is filed, with how many rulings stood then:
  * that order says whether it can answer one, whatever its file's time. */
@@ -33,8 +42,8 @@ export function noteTake(file, a, rulings) {
 
 /** A changed file is the maker's new take: it meets the ruling once the
  * one who asked says so in own words. The same file closes nothing. */
-export const newTake = (marks, a, say, review) => Object.assign(async (
-  order, t) => {
+export const newTake = (marks, a, say, review, rulings) => Object.assign(
+  async (order, t) => {
   const mark = `${marks}-${fileOf(t.id)}`;
   const now = takeOf(a.media);
   // only a take made after the ruling is a try on it; a take filed
@@ -42,8 +51,8 @@ export const newTake = (marks, a, say, review) => Object.assign(async (
   const noted = readKept(`${marks}-takes.json`, {})[now];
   const ruled = Date.parse(t.turns.findLast((x) => x.kind === 'ruling').at);
   const early = noted === undefined ? a.media.every((f) => fs.statSync(f, {
-    throwIfNoEntry: false })?.mtimeMs < ruled) : noted < rulingsOf(t);
-  const seen = fs.existsSync(mark) ? fs.readFileSync(mark, 'utf8') : '';
+    throwIfNoEntry: false })?.mtimeMs < ruled) : noted < rulings();
+  const seen = textAt(mark, 'take mark') ?? '';
   if (now === seen) return LATER;
   const keep = () => {
     fs.mkdirSync(path.dirname(mark), { recursive: true });
@@ -91,10 +100,9 @@ export function alreadyConfirmed(a) {
   const talk = latestTalk(talksAt(file).talks,
     baseOf(talksAt(file).talks, a));
   const met = talksAt(file).talks.findLast((t) => t.acted
-    && fs.existsSync(metFile(a, t))
-    && fs.readFileSync(metFile(a, t), 'utf8') === takeOf(a.media));
+    && textAt(metFile(a, t), 'met mark') === takeOf(a.media));
   if (!met || (talk && talk !== met && !talk.acted)) return '';
-  const out = fs.existsSync(a.out) ? fs.readFileSync(a.out, 'utf8') : '';
+  const out = textAt(path.resolve(a.out), 'review file') ?? '';
   return out.includes(`Talk: ${met.id} confirmed`) ? met.id : '';
 }
 
@@ -119,8 +127,7 @@ export function noNewTake(a) {
     return fileSaid(talk);
   }
   const mark = `${marks}.ruled-take-${fileOf(talk.id)}`;
-  const seen = fs.existsSync(mark) && fs.readFileSync(mark, 'utf8')
-    === takeOf(a.media);
+  const seen = textAt(mark, 'take mark') === takeOf(a.media);
   if (changed && !seen) return '';
   holdFor(a, talk);
   return 'no new take was handed in: the ruled piece waits';

@@ -20,6 +20,8 @@ import { marketingBriefLine } from "./orchestrator-brief";
 import { marketingFigureTodo } from "./orchestrator-figures";
 import type { MarketingView } from "./orchestrator-facts";
 import { marketingSentBackWait } from "./sent-back-wait";
+import { MARKETING_WORDS_UNREAD, marketingWordsRead }
+  from "./words-unread";
 import { marketingClientRow } from "./consent-row";
 import {
   marketingTaskId, marketingTodoOf, type MarketingReturned,
@@ -101,8 +103,10 @@ async function withTheirs(tx: MarketingStoreOps, client: string,
   const sent = await tx.list(client, "client-change", (c) =>
     c.about.type === "document" ? match(c.about)
       : !!c.about.returned?.some(match));
-  const last = sent.ok ? sent.records.map((r) => r.record)
-    .sort((a, b) => a.at.localeCompare(b.at)).at(-1) : undefined;
+  // unread is never "they said nothing": the task waits
+  if (!sent.ok) return "unread" as const;
+  const last = sent.records.map((r) => r.record)
+    .sort((a, b) => a.at.localeCompare(b.at)).at(-1);
   return last ? { ...back, theirs: last.wordsData,
     ofPost: last.about.type === "piece" } : back;
 }
@@ -165,8 +169,15 @@ export async function marketingEnsureTask(store: MarketingStore,
     const figures = await marketingFigureTodo(tx, client, s);
     const sector = sectorOf(s, v);
     const built = builtFrom(s, v);
-    const todo = figures ?? marketingTodoOf(s, openItems(s, v),
-      await withTheirs(tx, client, s, returned(s, v)),
+    const back = await withTheirs(tx, client, s, returned(s, v));
+    if (!await marketingWordsRead(tx, client, id, back !== "unread", now)) {
+      return marketingRefuse("store-failed", "the row could not be filed");
+    }
+    if (back === "unread") {
+      return say({ kind: "stopped", task: id, first: false,
+        why: MARKETING_WORDS_UNREAD });
+    }
+    const todo = figures ?? marketingTodoOf(s, openItems(s, v), back,
       marketingBriefLine(s, v) + (lessons?.() ?? ""));
     const named = marketingOneJob(v.docs.filter((d) => built.some((b) =>
       b.artifact === d.envelope.artifact

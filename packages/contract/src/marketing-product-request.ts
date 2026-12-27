@@ -1,6 +1,7 @@
 // What a client's own user asked of the agency, in their words.
 import { MarketingEnvelope } from "./marketing-envelope";
 import { z } from "zod";
+import { marketingClientLine } from "./marketing-client-arabic";
 import { Timestamp } from "./primitives";
 import { MarketingId } from "./marketing-id";
 import { MarketingPeriod } from "./marketing-fields";
@@ -80,10 +81,8 @@ export type MarketingPostAnswer = z.infer<typeof MarketingPostAnswer>;
 
 /** What a client reads when a change is past the allowance: the page
  * shows this line, and the account manager is told they read it. */
-export const MARKETING_PAST_ALLOWANCE_LINE = {
-  en: "Your changes are used up. Our team has your request.",
-  ar: "نفدت التعديلات المشمولة لكم. طلبكم لدى فريقنا.",
-} as const;
+export const MARKETING_PAST_ALLOWANCE_LINE =
+  marketingClientLine("request-routing.pastAllowance");
 
 /** A request past the allowance, kept as an order for the operator to
  * price (LEDGER 4ez, step 12). Key: its id, the change's id. */

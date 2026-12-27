@@ -40,10 +40,13 @@ function world(t, seat) {
     const version = task.startsWith('Judge ')
       ? /^Version: \w+$/m.exec(task)[0] : undefined;
     if (version) {
-      // a finding of taste is listed as one; unlisted, nothing is lifted
-      const found = seat.taste ? 'Findings: {"findings":[{"finding":'
-        + '"The light is flat.","kind":"light"}]}\n' : '';
-      return `${found}VERDICT: ${seat.verdict()}\n- The light is flat.\n${
+      // a returned picture lists its finding; unlisted, the reviewer is
+      // asked again and nothing is bought meanwhile
+      const verdict = seat.verdict();
+      const found = verdict === 'approved' ? '' : `${seat.taste
+        ? 'Findings: {"findings":[{"finding":"The light is flat.",'
+          + '"kind":"light"}]}' : FOUND}\n`;
+      return `${found}VERDICT: ${verdict}\n- The light is flat.\n${
         version}`;
     }
     if (task.includes('"confirmed"')) {
@@ -133,6 +136,12 @@ test('held, then the client\'s photo arrives: on it goes, no make',
     const w = world(t, { taste: false, stands: false,
       verdict: () => ((readings += 1) > 2 ? 'approved' : 'changes-asked') });
     await times(w, 4);
+    const [before] = w.order().talks;
+    assert.ok(!before.turns.some((x) => /ruled work.*begins/.test(x.text)),
+      'a free try was spent with nothing new to try');
+    await times(w, 2);
+    assert.equal(w.order().talks[0].turns.length, before.turns.length,
+      'a held talk grows with every run');
     assert.match(w.rows().find((r) => r.matter === REFUSED).why,
       /client's own photo, sent in the chat/);
     // the upload road: the looked-at photo is on the signed intake
@@ -141,8 +150,8 @@ test('held, then the client\'s photo arrives: on it goes, no make',
     fs.writeFileSync(photo, 'the shop');
     const intake = path.join(dir, 'intake.json');
     fs.writeFileSync(intake, JSON.stringify({ uploads: [{ name: 'shop.png',
-      ref: photo, look: { own: true, sharp: true, privateData: false,
-        shows: 'the shop' } }] }));
+      ref: photo, use: { allowed: true }, look: { own: true, sharp: true,
+        privateData: false, shows: 'the shop' } }] }));
     fs.writeFileSync(w.file, JSON.stringify({ ...w.order(),
       intake: { kind: 'chat', file: intake } }));
     await times(w, 2);

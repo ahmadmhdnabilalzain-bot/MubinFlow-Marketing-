@@ -1,5 +1,5 @@
 // A chat desk that cannot load is said aloud (LEDGER 5bz): the health
-// address answers red, never only a line in a log.
+// address names it, still answering 200, and the team is told once.
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -15,15 +15,16 @@ const { startChatDesk } = await import("../src/server/chat-desk-host");
 afterAll(() => { vi.unstubAllEnvs(); });
 
 describe("a chat desk that cannot load", () => {
-  it("turns the health address red", async () => {
+  it("is named by the health address, which stays 200", async () => {
     vi.stubEnv("MARKETING_RUN_FOLDER",
       fs.mkdtempSync(path.join(os.tmpdir(), "desk-down-")));
     expect(GET().status).toBe(200);
     vi.spyOn(console, "error").mockImplementation(() => {});
     startChatDesk();
-    await vi.waitFor(() => { expect(GET().status).toBe(503); },
-      { timeout: 20_000, interval: 500 });
-    expect(await GET().json())
-      .toMatchObject({ ok: false, stopped: ["chat desk"] });
+    await vi.waitFor(async () => {
+      expect(await GET().json())
+        .toMatchObject({ stopped: ["chat desk"] });
+    }, { timeout: 20_000, interval: 500 });
+    expect(GET().status).toBe(200);
   }, 30_000);
 });

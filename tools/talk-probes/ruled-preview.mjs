@@ -9,7 +9,7 @@ import { previewTalk } from '../lib/preview-talk.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 import { counted } from './calls.mjs';
 import { talkProblems } from '../lib/talks.mjs';
-import { step } from './plant.mjs';
+import { makes, seesNew, step, walking } from './plant.mjs';
 
 export default async function probe() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-preview-'));
@@ -38,8 +38,10 @@ export default async function probe() {
     return kept.get(task);
   };
   const FIRST = 'Write the prompt.';
+  // walking, the writer changes it only where it was handed the ruling
   const cold = counted(async (q) => ({ text: q.task === FIRST
-    ? 'A hand holding a cup.' : 'A cup alone on a table.' }));
+    || (walking() && !makes(q.task)) ? 'A hand holding a cup.'
+    : `A cup alone on a table.${makes(q.task)}` }));
   const first = await written(FIRST);
   for (let round = 1; round <= 4; round += 1) {
     // each run opens the folder anew, as a run of the command does
@@ -50,7 +52,7 @@ export default async function probe() {
         judged: 'The hand is cut off.', prompt: first });
       if (ruling) {
         const next = await written(`Ruling to follow: ${ruling}`);
-        const passed = next !== first;
+        const passed = walking() ? seesNew(next) : next !== first;
         await on.heard({ bytes: Buffer.from(next), round: round + 1, passed,
           plain: passed ? [] : ['cut off'], prompt: next, judged: passed
             ? 'The cup stands alone.' : 'The hand is cut off.' });

@@ -7,8 +7,8 @@ import { marketingClientWords } from "@payroll/marketing/marketing";
 import { createHash } from "node:crypto";
 import { marketingChatKey, marketingClientLine }
   from "@payroll/contract";
-import { clearMatter, fileMatter, ORDER_READ_BACK, queueClientMessage,
-  unconfirmed, type OrderReadBack, type PageDraft }
+import { clearMatter, FREES, spendMark, ORDER_READ_BACK, queueClientMessage,
+  stoppedMatter, unconfirmed, type OrderReadBack, type PageDraft }
   from "@payroll/marketing-worker-service";
 import type { MarketingTalk } from "@payroll/engine/marketing";
 import type { ProdHost } from "./build";
@@ -102,9 +102,11 @@ async function makePage(h: ProdHost, make: ReadBack, client: string,
   const open = unconfirmed(was?.talks) !== undefined;
   const same = was?.status === "held" && was.askedFor === now.print;
   const tries = same ? (was.tries ?? 0) + 1 : 0;
-  // asked and held: nothing is paid again until something changes, and a
-  // lost call of an open talk is taken up only so often
-  if (same && !(open && tries < TRIES)) return false;
+  // asked and held: nothing is paid again until something changes or its
+  // row is marked done, and a lost call of an open talk is taken up only
+  // so often
+  if (same && !(open && tries < TRIES)
+    && !await spendMark(env, matter, at)) return false;
   const talks = was?.talks ?? [];
   let draft = was?.draft;
   const kept = () => ({ order, version: version - 1, corrections,
@@ -114,8 +116,8 @@ async function makePage(h: ProdHost, make: ReadBack, client: string,
     `${client}/${order}`, { ...kept(), status: "held", tries,
       ...(askedFor ? { askedFor } : {}) });
   const held = (why: string, askedFor?: string) => Promise.all([
-    fileMatter(env, matter, { client, kind: "read-back-waiting", at,
-      reasons: [`no read-back page: ${why}`] }), put(askedFor)]);
+    stoppedMatter(env, matter, { client, kind: "read-back-waiting", at,
+      reasons: [`no read-back page: ${why}`, FREES] }), put(askedFor)]);
   // marked before the call, so a run that dies in it is counted too
   await put(now.print);
   let page;

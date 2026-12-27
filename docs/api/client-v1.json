@@ -2212,6 +2212,10 @@
                     "type": "string",
                     "minLength": 1,
                     "maxLength": 20000
+                  },
+                  "shown": {
+                    "type": "string",
+                    "maxLength": 64
                   }
                 },
                 "required": [
@@ -3624,6 +3628,9 @@
                         "string",
                         "null"
                       ]
+                    },
+                    "list": {
+                      "type": "string"
                     }
                   },
                   "required": [
@@ -3632,7 +3639,8 @@
                     "pages",
                     "languages",
                     "vision",
-                    "approvedAt"
+                    "approvedAt",
+                    "list"
                   ],
                   "additionalProperties": false
                 }
@@ -3729,6 +3737,24 @@
             }
           }
         ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "shown": {
+                    "type": "string",
+                    "maxLength": 64
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Done",
@@ -3745,6 +3771,39 @@
                   },
                   "required": [
                     "ok"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
                   ],
                   "additionalProperties": false
                 }

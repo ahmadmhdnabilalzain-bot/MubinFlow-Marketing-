@@ -2,11 +2,13 @@
 // written, held and read again, and the picture judged; each cost counted.
 import fs from 'node:fs';
 import path from 'node:path';
+import { objectOf, saidWords } from './strict-answer.mjs';
 import { conceptText, promptFaults, promptOf, targetOf, writerTask }
   from './preview-prompt.mjs';
 import { isLength, leftOut, trimPrompt } from './preview-trim.mjs';
 import { ENDPOINT } from './preview-image.mjs';
 import { guidesText, secondReading } from './prompt-write.mjs';
+import { keptPaid } from './needed-file.mjs';
 import { refusedWork, releaserSays, TRIES } from './paid-pictures.mjs';
 import { talkShelf } from './talk-shelf.mjs';
 
@@ -91,6 +93,19 @@ export async function judged(c, i, d, k, png, entry, seen) {
   return got;
 }
 
+/** The header the floor gate writes over each answer it files. */
+const HEADER = /^--- [^\n]*, USD [^\n]*$/m;
+
+/** The judge's own words from its answers file, each block read by itself
+ * by the one strict reading; '' where any block is torn or says none. */
+function wordsOf(text) {
+  // no header: the words as they stand (a gate that files words alone)
+  if (!HEADER.test(text)) return text;
+  const said = text.split(HEADER).slice(1)
+    .map((b) => saidWords(objectOf(b).value?.words));
+  return said.every(Boolean) ? said.map((w) => w.trim()).join('\n') : '';
+}
+
 /** The judge's verdict on the PNG, filed with each round's. */
 async function judge(c, i, d, k, png) {
   // kept with the concept: the floor talk and a held verdict live here
@@ -100,12 +115,13 @@ async function judge(c, i, d, k, png) {
     round: k.round, sector: i.sector, ours: [png], concept:
       conceptText(c), out });
   const said = `${out}.answers.txt`;
-  const text = fs.existsSync(said) ? fs.readFileSync(said, 'utf8') : '';
+  const text = keptPaid(said, 'judge\'s answers', { dir: k.dir })
+    ?.toString('utf8') ?? '';
   k.verdicts.push({ round: k.round, verdict });
   k.calls.judge += 1;
   if (text) fs.appendFileSync(path.join(k.dir, 'verdict.json.answers.txt'),
     `--- round ${k.round}\n${text}`);
-  return { verdict, said: text, cost: verdict.costUsd ?? 0 };
+  return { verdict, said: wordsOf(text), cost: verdict.costUsd ?? 0 };
 }
 
 /** Adds a cost to the concept and to the run's shared ledger. The

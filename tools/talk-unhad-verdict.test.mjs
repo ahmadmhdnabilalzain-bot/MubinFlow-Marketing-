@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { yesFault, unhadFault } from './lib/talk-unhad-verdict.mjs';
+import { madeAgain, unhadFault, yesFault }
+  from './lib/talk-unhad-verdict.mjs';
 
 const went = { refused: 0, step: '' };
 const held = { refused: 2, step: 'talk x is answered, not confirmed',
@@ -61,4 +62,15 @@ test('the late yes goes on and makes nothing', () => {
   assert.equal(at({ released: 1 }, 'late1'), '');
   assert.match(at({ released: 1, misnamed: ['film-bar/p1'] }, 'late1'),
     /row names no held talk: film-bar\/p1/);
+});
+
+// the one make a ruling owes on the late yes, for a listed row alone
+test('a listed row may make once on its ruling, no more', () => {
+  const run = (id, remade, ruledMade) => madeAgain({ id, remade, ruledMade });
+  assert.equal(run('wish-check', 1, 1), 0);
+  assert.equal(run('wish-check', 2, 1), 1);
+  assert.equal(run('wish-check', 2, 2), 2);
+  assert.equal(run('wish-check', 1, 0), 1);
+  assert.equal(run('ruled-preview', 1, 1), 1);
+  assert.equal(run('ruled-preview', 0, 0), 0);
 });

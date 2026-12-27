@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { keptPaid } from './needed-file.mjs';
 
 const KIT = fileURLToPath(new URL('../fixtures/preview-kill-run.mjs',
   import.meta.url));
@@ -26,8 +27,8 @@ export const out = (dir) => JSON.parse(fs.readFileSync(`${dir}.out`, 'utf8'));
 /** What the door's provider was sent, in a `door-` story. */
 export const sent = (dir) => {
   const log = path.join(dir, 'fal.log');
-  return fs.existsSync(log) ? fs.readFileSync(log, 'utf8').split('\n')
-    .filter(Boolean).length : undefined;
+  return keptPaid(log, 'call log', null)?.toString('utf8').split('\n')
+    .filter(Boolean).length;
 };
 export const count = (dir) => ({ ...counted(dir),
   ...(sent(dir) !== undefined && { image: sent(dir) }) });

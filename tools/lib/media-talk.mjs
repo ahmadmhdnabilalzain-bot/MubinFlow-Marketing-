@@ -11,7 +11,7 @@ import { judgeTalk, latestTalk, ruledStop, upSeats }
 import { baseOf, nameless, ownOf, pieceStore, takeOf, talksFile }
   from './media-piece.mjs';
 import { dropRows, fileRow, holdFor, owed } from './media-rows.mjs';
-import { fileOf, newTake, noteTake, rulingsOf }
+import { fileOf, newTake, noteTake, pieceRulings }
   from './media-take.mjs';
 import { accepted, returnedPrint, WITHDRAW_NOTE }
   from './media-withdrawal.mjs';
@@ -19,6 +19,7 @@ import { cannotLift, findingsOf, FINDINGS_NOTE } from './may-lift.mjs';
 import { orderText, workRead } from './ruled-order.mjs';
 import { agentSeat } from './talk-seats.mjs';
 import { atHome } from './talk-home.mjs';
+import { keptPaid } from './needed-file.mjs';
 
 export { keepJudgement, keptJudgement, sameAsLast }
   from './media-judged.mjs';
@@ -56,17 +57,22 @@ export const talkLine = (talk) => (talk ? `Talk: ${talk.id} ${
   !talk.acted && ruledStop(talk) ? 'stopped' : talk.state}\n`
   : `Talk: ${NO_TALK}\n`);
 
+/** The text kept at `file`, null where there is none. */
+const textAt = (file, what) => keptPaid(file, what,
+  { dir: path.dirname(file) })?.toString('utf8') ?? null;
+
 /** The maker's own work on a new ruling: it has the whole of it and writes
  * what the next take is to be made from. Asked once; kept in `file`. */
 async function nextAsk(talk, a, say, file, review) {
-  if (fs.existsSync(file)) return fs.readFileSync(file, 'utf8');
+  const had = textAt(file, 'maker ask');
+  if (had !== null) return had;
   const work = fileWork(review, ...a.media);
   const made = String(await say(a.maker, { ...await agentSeat(a.maker),
     channel: talk.channel, files: workRead(work).files,
     task: `The manager ruled that your work does not stand. The ruling, in `
       + `full:\n${orderText(talk, work)}\nWrite, in full, what the next take `
       + 'is to be made from so that it meets the ruling.' })).trim();
-  writeAtomic(file, made);
+  if (made) writeAtomic(file, made);
   return made;
 }
 
@@ -118,23 +124,25 @@ export async function mediaTalk({ a, text, returned, say }) {
       ? { ...bare, state: 'returned' } : bare;
     return { talk: held, line: talkLine(held) };
   }
-  noteTake(`${mark}-takes.json`, a, rulingsOf(talks.findLast((t) =>
-    t.id.split('#')[0] === base)));
+  const rulings = () => pieceRulings(talks, own);
+  noteTake(`${mark}-takes.json`, a, rulings());
   // a "stands" that lifted nothing is filed: the same take is not asked
   // about or bought again, however often it runs
   const spent = `${mark}-hard`;
   const before = latestTalk(talks, base);
   // only once that talk is closed: an unconfirmed one still asks for its yes
   const same = hard && before?.stands === true && before.state === 'confirmed'
-    && fs.existsSync(spent) && fs.readFileSync(spent, 'utf8') === shown;
+    && textAt(spent, 'lifted-nothing mark') === shown;
   const talk = same ? before : await judgeTalk(talks, {
     base, channel: 'media-review',
     opener: a.role, answerer: a.maker, event: 'opener',
+    // a returned judgement is a new finding, on whatever take
+    found: returned,
     material: () => fileWork(lines, ...a.media),
     about: `Handed over for the ${a.step} judgement: ${files}.`,
     // the judge's own words only: what code adds is shown, never said by it
     look: async () => ({ settled: !returned, words: text.trim() }),
-    up: upSeats(say, newTake(mark, a, say, lines)), save });
+    up: upSeats(say, newTake(mark, a, say, lines, rulings)), save });
   const unlifted = hard && talk?.stands === true ? hard : '';
   if (unlifted) {
     fs.mkdirSync(path.dirname(spent), { recursive: true });

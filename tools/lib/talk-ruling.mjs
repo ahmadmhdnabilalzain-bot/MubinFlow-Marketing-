@@ -1,5 +1,6 @@
 // The manager's ruling and what is done with it: the two moves of a talk
 // (lib/talks.mjs) that stop loud rather than go on or pay again.
+import { asTalk } from './paid-held.mjs';
 import { asRuling } from './ruling-model.mjs';
 import { ASKINGS, askUntil } from './talk-ask.mjs';
 import { laid } from './really-changed.mjs';
@@ -49,7 +50,7 @@ export async function ruling(r, t, spec, at) {
   const work = await workNow(spec);
   // taken before the manager is asked: what they are shown
   const prints = printsOf(await inHand(spec));
-  const reply = await asRuling(() => spec.rule(t), work);
+  const reply = await asTalk(() => asRuling(() => spec.rule(t), work), t);
   if (reply === LATER) return LATER;
   const v = ruleOf(reply);
   if (v) {
@@ -273,6 +274,14 @@ export async function carryOut(r, t, spec, at, file) {
   }
   // a make on file that nobody has read is read before any count
   const filed = act?.unread?.(t) === true;
+  // nothing new to try with: held with its row, and no try is spent
+  const idle = !filed && act?.idle?.(t);
+  const note = `${NOTHING_NEW} ${idle}`;
+  // said once: a talk that already says it waits without another turn
+  if (idle) {
+    return sinceRelease(t).some((x) => x.text === note) ? LATER
+      : holding(t, at, t.to, note);
+  }
   if (!filed && spent(t)) return LATER;
   // a `later` with a time: not asked before it
   if (t.notBefore && at() < t.notBefore) return LATER;

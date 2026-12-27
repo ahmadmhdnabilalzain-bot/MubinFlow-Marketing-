@@ -137,8 +137,11 @@ export async function marketingAboutPost(ops: Reads, client: string,
   const docs = await ops.list(client, "document", (d) =>
     post.builtFrom.some((r) => r.artifact === d.envelope.artifact
       && r.version === d.envelope.version));
-  const found = docs.ok ? docs.records.map((r) => r.record) : [];
-  return { piece: [...post.builtFrom.map((r) => r.artifact), post.id],
+  const piece = [...post.builtFrom.map((r) => r.artifact), post.id];
+  // unread is not "in no order": the matter holds every order
+  if (!docs.ok) return { piece, order: MARKETING_ORDER_UNKNOWN };
+  const found = docs.records.map((r) => r.record);
+  return { piece,
     order: { jobs: found.map((d) => d.jobNumber),
       periods: found.filter((d) => !d.jobNumber).map((d) => d.period) } };
 }

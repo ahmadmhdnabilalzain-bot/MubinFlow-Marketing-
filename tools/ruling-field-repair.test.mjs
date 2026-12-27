@@ -55,3 +55,30 @@ test('the same passage after a ruling is not filed', async () => {
   assert.equal(JSON.parse(fs.readFileSync(copy, 'utf8')).body.pages[0]
     .english, from.en);
 });
+
+test('a silent writer on the ruling leaves a row on the order', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-silent-'));
+  const file = path.join(dir, 'order.json');
+  const copy = path.join(dir, 'website-copy.json');
+  fs.writeFileSync(copy, JSON.stringify({ envelope: {}, body: { pages: [
+    { english: from.en, arabic: from.ar }] } }));
+  fs.writeFileSync(file, JSON.stringify({ records: [{
+    artifact: 'website-copy', files: [copy] }] }));
+  // the side asked to say it has the ruling says nothing at all
+  const seat = async ({ task, system = '' }) => {
+    const t = `${system}${task}`;
+    if (/"confirmed"/.test(t)) return '';
+    if (/"stands"/.test(t)) return ruled('Say what the buyer gets.', false);
+    return /"verdicts"/.test(t) ? notSettled(task)
+      : JSON.stringify({ ...good, words: 'I wrote the passage.' });
+  };
+  await assert.rejects(repairField(file, { name: 'x',
+    why: 'say what the buyer gets', from, never: ['screen'],
+    by: 'gulf-reader', said: 'mend it' },
+  { ctx: { order: {}, jobNumber: 'JOB-1',
+    cacheDir: path.join(dir, 'cache'), seat },
+  gate: async () => ({ approved: true, models: ['claude-x'] }) }));
+  const rows = JSON.parse(fs.readFileSync(file, 'utf8')).approvals ?? [];
+  assert.deepEqual(rows.map((r) => [r.kind, r.matter]),
+    [['held', 'website-copy:field:x']]);
+});

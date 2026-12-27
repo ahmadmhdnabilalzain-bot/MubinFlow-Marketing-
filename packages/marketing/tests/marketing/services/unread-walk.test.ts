@@ -8,7 +8,7 @@ const DIR = new URL("../../../src/marketing/services/", import.meta.url);
 const EMPTY = "(undefined|null|\\[\\]|\\{\\})";
 const READ = new RegExp("const (\\w+)(?: = |\\s*=\\s*\\n\\s*)"
   + "(?:[\\w.?]+\\s*\\?\\s*undefined\\s*:\\s*)?await [\\w.]*?\\."
-  + "(?:get|list)\\(\\s*[^;]*?\"(consult|task|document)\"", "g");
+  + "(?:get|list)\\(\\s*[^;]*?\"(consult|task|document|client-change)\"", "g");
 
 /** Each `name ok ? x : empty`, and `if (!name.ok) return empty`. */
 export function emptied(source: string): string[] {
@@ -49,6 +49,8 @@ const NAMED: Record<string, string> = {
   "toolhost-site-rivals.ts l:document": STRICTER,
   "toolhost-talk-view.ts l:consult": SHOWN,
   "toolhost-web-allow.ts l:document": STRICTER,
+  "which-order.ts got:task":
+    "only not-found reaches it: a failed read returns first, the row stays",
 };
 
 const found = () => [...new Set(readdirSync(DIR)

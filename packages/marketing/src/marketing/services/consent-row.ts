@@ -61,8 +61,8 @@ const SETTLES = [["consent words ", "a new yes from the client on it"],
   ["unchanged ", BY_HAND],
   ["maker ", "the maker handing in, or your answer goOn or settled"],
   ["not taken ", BY_HAND],
-  ["held ", BY_HAND],
-  ["unmade ", BY_HAND],
+  ["held ", BY_HAND], ["unmade ", BY_HAND],
+  ["unread ", "their words being read"],
   ["ceiling ", "your answer goOn or settled, or the next period"]] as const;
 
 const settled = (subject: string) => {
