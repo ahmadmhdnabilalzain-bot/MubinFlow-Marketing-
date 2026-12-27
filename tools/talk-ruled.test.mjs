@@ -41,9 +41,19 @@ test('no talk is acted without its maker being handed the ruling',
       && r.talk?.stands === false && r.talk.acted).map(where), []);
   });
 
+// a road whose takes are all spent has no maker to hand a ruling to until
+// a person releases it: it names the test that walks that release
+const RELEASED = JSON.parse(fs.readFileSync(path.join(ROOT,
+  'tools/talk-waits.json'), 'utf8')).filter((w) => w.release);
+
 test('every ruled channel shows its maker the ruling', async () => {
   assert.deepEqual((await changed).filter((r) => r.ruled && !r.reached
-    && !r.talk?.acted).map(where), []);
+    && !r.talk?.acted && !RELEASED.some((w) => w.id === r.id))
+    .map(where), []);
+  for (const w of RELEASED) {
+    assert.match(fs.readFileSync(path.join(ROOT, w.release), 'utf8'),
+      /the maker got the words of the ruling/, w.id);
+  }
 });
 
 test('no ruling asks a change that nothing starts', async () => {

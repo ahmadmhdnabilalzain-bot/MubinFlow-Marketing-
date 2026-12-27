@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { contactStep } from './contact-check.mjs';
 import { withOutcome } from './run-outcome.mjs';
+import { lifting } from './had-testkit.mjs';
 
 export const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'contact-kit-'));
@@ -38,6 +39,9 @@ export function site({ findings = [FAULT], said = {} } = {}) {
     'contact-confirm': { settled: false, words: 'still vague' },
     ruled: { settled: false, words: 'not yet' } };
   const ask = async (a) => {
+    // the two seats of a "stands": these judgements are matters of taste
+    const lift = lifting(a.task);
+    if (lift) return { costUsd: 0, model: 'fake', text: lift };
     const step = a.task.includes("--- the manager's ruling ---") ? 'ruled'
       : a.step;
     calls.push({ ...a, step });

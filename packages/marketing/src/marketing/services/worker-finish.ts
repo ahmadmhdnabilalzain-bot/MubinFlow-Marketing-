@@ -2,6 +2,7 @@
 // right person told. One path for every ending, so none is forgotten.
 // An ending that cannot be audited says the entry is owed.
 import type { MarketingAction } from "@payroll/contract";
+import { marketingHeldAlarm } from "./talks-held";
 import { marketingWorkerAnswer } from "./worker-answer";
 import {
   marketingWorkerSettle, type MarketingWorkerReserve,
@@ -47,6 +48,21 @@ const STATE = { done: "done", "awaiting-holder": "awaiting-holder", "put-back":
 } as const;
 const AUDITED = ["done", "awaiting-holder", "held", "refused", "expired"];
 
+/** A post's send that ends unmade: one row says why, so no post waits
+ * with nobody knowing. */
+const UNSENT = ["held", "refused", "expired"];
+
+export async function marketingUnsentRow(
+  store: MarketingWorkerDeps["store"], a: MarketingAction, code: string,
+  at: string) {
+  if (!await marketingHeldAlarm(store, a.client, `send ${a.id}`,
+    "a post of yours", `A post was not sent at its date (${code}). Take `
+    + "it up: put right what stopped it, or agree a new date with the "
+    + "client.", at, "run")) {
+    throw new Error(`action ${a.id}: not sent, and nobody was told`);
+  }
+}
+
 const codeOf = (a: MarketingAction) =>
   (a.answerData as { code?: unknown } | null)?.code;
 
@@ -78,6 +94,9 @@ export async function marketingWorkerFinish(
   if (!again && (e.outcome === "awaiting-holder" || e.tell)) {
     await marketingWorkerTell(c.deps, a.client, c.owner, a, code,
       marketingWorkerWhom(code, e.persons));
+  }
+  if (!again && UNSENT.includes(e.outcome) && a.payload.type === "post") {
+    await marketingUnsentRow(c.deps.store, a, code, c.now);
   }
   return { ...base, outcome: e.outcome, ...(e.code ? { code: e.code } : {}) };
 }

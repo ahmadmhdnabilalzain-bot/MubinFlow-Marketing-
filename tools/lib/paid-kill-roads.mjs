@@ -67,6 +67,7 @@ const picture = async ({ jobs }) => {
   const piece = path.join(dir, 'p1.png');
   const steps = pictureSteps({ dir: () => dir, standIns: false,
     make: (_c, _o, w) => pictureOrStandIn({ prompt: w.picture, job: JOB,
+      piece: 'p1',
       dir, ratio: '4:5', ask: seat, config: config(false),
       read: async () => ({ people: false, under21: false, why: '' }),
       look: async () => ({ ok: true }) }),
@@ -116,6 +117,39 @@ const first = async ({ jobs }) => {
   writeAtomic(path.join(dir, 'first.png'), got.bytes);
 };
 
+/** One picture of a named piece, asked in `words` (as above), filed as
+ * its caller files it; `young`: the age look refuses it. */
+export const piecePicture = async (dir, words, ask, loop, o) => {
+  const r = await pictureOrStandIn({ prompt: words, job: JOB, dir,
+    piece: o.piece, ask, config: loop, look: async () => ({ ok: !o.young }),
+    read: async () => ({ people: false, under21: false, why: '' }) });
+  if (r.standIn) throw new Error(r.why);
+  o.filing();
+  r.stored?.();
+};
+
+/** The cover as an order shoots it, asked in `words`. */
+export const coverShot = async (dir, words, ask, loop) => {
+  const steps = pictureSteps({ dir: () => dir, standIns: false,
+    make: (_c, _o, w) => pictureOrStandIn({ prompt: w.picture, job: JOB,
+      dir, piece: 'p1 cover', ask, config: loop,
+      look: async () => ({ ok: true }),
+      read: async () => ({ people: false, under21: false, why: '' }) }),
+    finish: async () => ({ files: [] }) });
+  await steps.pictured({}, {}, 'p1', { kind: 'post', picture: words });
+};
+
+/** One take of a named piece, asked in `words` (paid-piece.test.mjs). */
+export const pieceTake = async (dir, words, ask, loop, o) => {
+  const got = await takeOf({ job: JOB, dir, ratio: '4:5', piece: o.piece,
+    model: pictureModel('cast', { width: 1024, height: 1280 }),
+    d: { ask, config: loop,
+      read: async () => ({ people: true, under21: false, why: '' }) } },
+  { task: `Write the prompt of ${words}.`, uploads: [] });
+  o.filing();
+  got.stored();
+};
+
 /** Two candidates of a cast member: the same words, two takes. */
 const people = async ({ jobs }) => {
   const dir = jobDir(jobs, JOB);
@@ -144,7 +178,29 @@ const logo = async ({ jobs }) => {
   writeAtomic(path.join(dir, 'symbol.png'), drawn.at(-1).bytes);
 };
 
-export const ROADS = { people, first, logo, 'film-direct': shot('direct'),
+// the website's concept picture, made by the site's own maker on a made
+// order: what a run finds is the order as the run before left it
+const sitePicture = async ({ jobs, work, http }) => {
+  // loaded here: the website's makers bring the sector bar with them, and
+  // the other roads run with no order file
+  const [{ stepAsk }, { websiteOrder }, { makersFor }, { makeImage }] =
+    await Promise.all([import('./gen-loop-testkit.mjs'),
+      import('./paid-two-order.mjs'), import('./website-makers.mjs'),
+      import('./preview-image.mjs')]);
+  const dir = path.join(work, 'site');
+  const file = path.join(dir, 'order.json');
+  if (!fs.existsSync(file)) websiteOrder(dir);
+  const make = makersFor({ live: true, jobsRoot: jobs, loop: config(false),
+    wordmark: path.join(dir, 'wm.png'), premake: openGate(),
+    ask: stepAsk(seat), image: (a) => makeImage(a, { http,
+      check: { notes: [], sections: [] } }) })['website-concept-pictures'];
+  const got = await make({ file, jobNumber: JOB,
+    order: JSON.parse(fs.readFileSync(file, 'utf8')) });
+  if (got.ok === false) throw new Error(got.message);
+};
+
+export const ROADS = { 'site-picture': sitePicture, people, first, logo,
+  'film-direct': shot('direct'),
   'film-loop': shot('loop'), picture, model3d,
   restyle: door('restyle', { mode: 'restyle', prompt: 'At dusk',
     source: Buffer.from('\0\0\0\x18ftypisom-a-clip'), seconds: 5,
@@ -163,7 +219,8 @@ export const PIECE = { 'film-direct': 'film/piece.mp4',
   logo: `jobs/internal/${JOB}/symbol.png`,
   speech: 'film/piece.mp4', music: 'film/piece.mp4',
   words: 'film/piece.mp4',
-  picture: `jobs/internal/${JOB}/p1.png` };
+  picture: `jobs/internal/${JOB}/p1.png`,
+  'site-picture': 'site/pictures/website-concept-pictures-c1.png' };
 
 /** What a run finds before it starts: the order's own answered writer
  * call, which a film render names. */

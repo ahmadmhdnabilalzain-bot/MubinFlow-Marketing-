@@ -3,6 +3,7 @@
 // hours ...) tells the Account Manager, and each waking asks once more.
 // Nothing is passed or filed meanwhile.
 import { randomUUID } from 'node:crypto';
+import fs from 'node:fs';
 import path from 'node:path';
 import { heldError } from './held-row.mjs';
 import { rowGoneIn } from './held-file.mjs';
@@ -29,6 +30,11 @@ const alive = (pid) => {
     return e.code === 'EPERM';
   }
 };
+/** The askings this process has under way: a long-running worker stays
+ * alive past a run that died while asking, and nobody then asks. */
+const underWay = new Set();
+const asking = (p) => (p.pid === process.pid ? underWay.has(p.token)
+  : alive(p.pid));
 const pause = (ms) => new Promise((done) => setTimeout(done, ms));
 
 /** A judge that cannot be reached takes a turn on the same clock: the next
@@ -43,6 +49,10 @@ const pieceOf = (matter, order) => matter.replace(`${order}/`, '')
  * or the clock has come to it (10 minutes, 1, 6 hours ...). */
 const comeBack = (root, matter, t, now) => !heldFor(root, matter)
   || (Date.parse(now) - Date.parse(t.told)) / 60_000 >= dueAfter(t.wakes);
+
+const RUNTIME = new URL('../../org/runtime.json', import.meta.url);
+const modelOf = (seat) =>
+  JSON.parse(fs.readFileSync(RUNTIME, 'utf8')).models?.[seat] ?? '';
 
 /** `ask()`'s answer as `read(answer)` takes it (strict-answer.mjs), or a
  * held run. `ask(again)` may itself throw Unreadable; `again` is true where
@@ -64,13 +74,25 @@ export async function askRead({ root, order, matter, seat, ask, read, print,
     keepJson(file, { ...all, [matter]: t });
     return got;
   });
-  const kept = print && state()?.kept;
-  if (kept && kept.print === print) return readable(read(kept.answer));
+  // the key names the seat's model: another model has not answered
+  const key = print && `${modelOf(seat)}:${print}`;
+  const kept = key && state()?.kept;
+  // one filed before the key named a model counts as this model's, once
+  if (kept && kept.print === print) {
+    withFile(file, () => {
+      const all = readKept(file, {});
+      all[matter].kept.print = key;
+      keepJson(file, all);
+    });
+  }
+  if (kept && (kept.print === key || kept.print === print)) {
+    return readable(read(kept.answer));
+  }
   let woken = false;
   // the next move: wait for the asking under way, ask, or stop
   const claim = () => change((t) => {
     if (t.pending) {
-      if (alive(t.pending.pid)) return { wait: t.pending.token };
+      if (asking(t.pending)) return { wait: t.pending.token };
       // its process died with it: it ended without an answer
       t.asks += 1;
       delete t.pending;
@@ -115,7 +137,7 @@ export async function askRead({ root, order, matter, seat, ask, read, print,
     }
     if (next.wait) {
       while (state()?.pending?.token === next.wait
-        && alive(state().pending.pid)) await pause(50);
+        && asking(state().pending)) await pause(50);
       const last = state()?.last;
       if (last?.token === next.wait) return readable(read(last.answer));
       why = state()?.why ?? why;
@@ -123,6 +145,7 @@ export async function askRead({ root, order, matter, seat, ask, read, print,
     }
     let answer;
     let got;
+    underWay.add(next.token);
     try {
       answer = await ask(state().why !== undefined || Boolean(state().told));
       got = readable(read(answer));
@@ -146,16 +169,24 @@ export async function askRead({ root, order, matter, seat, ask, read, print,
       // the 10-minute try failed too: the Account Manager is told
       if (out.n >= 1 || out.row) throw heldError(downRow());
       throw e;
+    } finally {
+      underWay.delete(next.token);
     }
-    const told = ended(next.token, (t) => {
-      const was = t.told;
-      const down = t.out?.row;
-      delete t.out;
-      Object.assign(t, { asks: 0, told: undefined, why: undefined,
-        last: { token: next.token, answer } },
-      print && { kept: { print, answer } });
-      return was || down;
-    });
+    underWay.add(next.token);
+    let told;
+    try {
+      told = ended(next.token, (t) => {
+        const was = t.told;
+        const down = t.out?.row;
+        delete t.out;
+        Object.assign(t, { asks: 0, told: undefined, why: undefined,
+          last: { token: next.token, answer } },
+        key && { kept: { print: key, answer } });
+        return was || down;
+      });
+    } finally {
+      underWay.delete(next.token);
+    }
     if (told) {
       const people = path.join(root, 'people');
       withFile(path.join(people, 'held.json'),

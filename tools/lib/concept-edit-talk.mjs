@@ -2,6 +2,7 @@
 // rewrites the creative director's five and marks some narrow. The
 // director owns the concepts: they read the edit and take it, or say what
 // must go back, before the five go on. One short call reads all five.
+import { keptRefused } from './lift-gate.mjs';
 import crypto from 'node:crypto';
 import { jsonOf } from './gen-loop-record.mjs';
 import { TALK_FORM } from './gen-loop-talk.mjs';
@@ -89,6 +90,7 @@ export async function takeEdit(job, before, after, file, tools) {
       (task) => tools.say(OPENER, task),
       { work: dirs.map(shown), said }, file.save)),
     ...upSeats(tools.say, RULE) }));
+  if (keptRefused(talk, { dir: file.dir, job })) return before ?? dirs;
   return talk.acted || talk.stands !== false ? dirs : before ?? dirs;
 }
 

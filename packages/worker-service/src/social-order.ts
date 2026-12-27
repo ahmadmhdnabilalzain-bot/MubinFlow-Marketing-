@@ -9,6 +9,9 @@ import {
 import { rulesOf } from "./silence";
 import { isSocialClosed } from "./social-order-close";
 import { deliveryHold } from "./talk-hold";
+import { heldBack } from "./social-whole";
+import { watchUndelivered } from "./social-undelivered";
+import { lessNotMade } from "./social-mix-delivered";
 import {
   answerOf, heardAt, keepStory, lineFor, previewOf, save, show, shownKey,
   slots, storyOf, tell, tellShown, type Ctx, type Kept,
@@ -21,14 +24,15 @@ import { resumeHeld, tellHold, carry, makeFirstSet, plain, releaseHeld, vetted }
 import { buyerSettled } from "./social-order-buyer";
 import { directionSettled } from "./social-direction";
 import { noted, readLeftOver } from "./social-order-comments";
-import { checkMade, makeNextPiece, makeScripted } from "./social-one-by-one";
+import { carryAndShow, checkMade, makeNextPiece, makeScripted }
+  from "./social-one-by-one";
 import {
   makeApproved, reopenScript, takeScriptAct, takeScriptComment, watchScripts,
   watchVideos,
 } from "./social-script";
 import { freeChange, hoursSince, reminderDue, silenceApproves }
   from "./social-order-rules";
-import { socialLine } from "./social-order-lines";
+import { leftOutLine, socialLine } from "./social-order-lines";
 import { noteChange, promised } from "./social-promise";
 import {
   monthSilence, moveLate, showMonth, startMaking, watchWindow,
@@ -231,17 +235,27 @@ async function deliverAll(c: Ctx): Promise<JobResult> {
   // the even share the month is made by
   const sold = (await c.p.facts(c.client, c.order)).perPeriod;
   const other = sold && c.rec.mix
-    && deliveredFault(c.rec.pieces, c.rec.mix);
+    && deliveredFault(c.rec.pieces, lessNotMade(c.rec.mix, c.rec.notMade));
   if (other) return { ok: false, code: "failed",
     message: `the order is held for our team: ${other}` };
+  // the delivery door itself: a film never leaves without its video
+  const short = heldBack(c.rec.pieces);
+  if (short) return { ok: false, code: "failed",
+    message: `the order is held for our team: ${short}` };
   const r = await c.p.deliver(c.client, c.order,
-    [...c.rec.pieces, ...c.rec.stories ?? []], c.at);
+    [...c.rec.pieces, ...c.rec.stories ?? []], c.at, c.rec.notMade);
   if (!r.ok) return { ok: false, code: "failed", message: r.message };
   c.rec.delivered = true; c.rec.done = true; c.rec.step = "done";
   await c.e.records.put("social-delivery", `${c.client}/${c.order}`, {
     client: c.client, order: c.order, name: `${c.order}-content.zip`,
-    ref: r.ref, sha256: r.sha256, bytes: r.bytes ?? 0, at: c.at });
-  await tell(c, "delivery", "stage", socialLine("delivery"),
+    ref: r.ref, sha256: r.sha256, bytes: r.bytes ?? 0, at: c.at,
+    // what was left out, never the manager's words: pages read this
+    ...(c.rec.notMade && { notMade: c.rec.notMade.map(
+      ({ id, form, day, part }) =>
+        ({ id, form, day, ...(part && { part }) })) }) });
+  await tell(c, "delivery", "stage", c.rec.notMade
+    ? leftOutLine("delivery-missing", c.rec.notMade)
+    : socialLine("delivery"),
     `/client/messages/download/${encodeURIComponent(c.order)}/1`);
   await tell(c, "done", "stage", socialLine("done"));
   await save(c);
@@ -333,8 +347,8 @@ async function one(c: Ctx) {
 /** The owner's test order (4wr): one piece, then the owner's word.
  * No month window, no silence, no slot moves. */
 async function oneByOne(c: Ctx, f: SocialFacts, was: boolean) {
-  await releaseHeld(c,
-    { change: async (p) => { await reviseOne(c, p); } });
+  await releaseHeld(c, { carry: carryAndShow,
+    change: async (p) => { await reviseOne(c, p); } });
   await checkMade(c);
   for (const a of await c.p.acts(c.client, c.order)) await takeAct(c, a);
   await makeScripted(c);
@@ -359,6 +373,8 @@ async function finish(c: Ctx, was: boolean, complete: boolean) {
       `social-order:${c.order}`, c.at, c.zone, () => deliverAll(c), true);
     if (ran) c.out.push(ran);
   }
+  await watchUndelivered(c);
+  await save(c);
 }
 
 /** Takes each social order of a client forward as far as it goes. */

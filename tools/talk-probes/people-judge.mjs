@@ -10,7 +10,8 @@ import { peopleTalks, storeOf } from '../lib/people-talk.mjs';
 import { looksRealDoor, shotsLookMade }
   from '../lib/social-genfilm-people.mjs';
 import { FORM } from '../lib/talk-say.mjs';
-import { had, ruled } from '../lib/had-testkit.mjs';
+import { had, ruled, tasteCase }
+  from '../lib/had-testkit.mjs';
 import { makes, reading, seesNew, step, MARK, seen }
   from './plant.mjs';
 
@@ -31,8 +32,12 @@ async function run(real, takes, kept, from = 1) {
   // the viewer says what is in the file: the judge reads its words
   const watch = reading(counted(async (at) => ({ youngest: 40,
     seen: ['a baker at work', fs.readFileSync(at, 'utf8')] })));
-  const d = { looksReal: looksRealDoor({ watch, ask: reading(ask),
-    model: 'stand-in' }),
+  const look = looksRealDoor({ watch, ask: reading(ask), model: 'stand-in' });
+  // the film's look is for an unreal person only, which nothing lifts; the
+  // walk needs the picture judge's no of taste on the same road
+  const taste = async () => ({ believed: real(take), taste: true,
+    change: 'the light is flat', words: 'the light is flat' });
+  const d = { looksReal: tasteCase() ? taste : look,
     talk: peopleTalks({ job: 'J-1', dir, ask }) };
   const file = path.join(dir, 's1.mp4');
   const said = [];

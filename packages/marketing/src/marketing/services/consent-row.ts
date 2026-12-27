@@ -55,13 +55,16 @@ const SETTLES = [["consent words ", "a new yes from the client on it"],
   ["piece ", "a new version without it, or a new yes"],
   ["pictures ", "filing the intake again once they may be used"],
   ["picture ", BY_HAND],
+  ["film ", BY_HAND],
   ["sent back ", "a new version of the post"],
+  ["too late ", BY_HAND], ["send ", BY_HAND],
   ["export ", "the new files being exported"],
   ["past allowance ", BY_HAND],
   ["unchanged ", BY_HAND],
   ["maker ", "the maker handing in, or your answer goOn or settled"],
   ["not taken ", BY_HAND],
-  ["held ", BY_HAND], ["unread ", "their words being read"],
+  ["held ", BY_HAND], ["unmade ", BY_HAND],
+  ["unread ", "their words being read"],
   ["ceiling ", "your answer goOn or settled, or the next period"]] as const;
 
 const settled = (subject: string) => {

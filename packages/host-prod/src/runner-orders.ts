@@ -13,7 +13,7 @@ import type { SqlRunner } from "@payroll/marketing-host-pg";
 import { paymentRecord } from "@payroll/marketing-signup";
 import type { ProdHost } from "./build";
 import {
-  syncBuild, tellDiffers, tellWaits, type Doc,
+  buildsOn, syncBuild, tellDiffers, tellWaits, type Doc,
 } from "./build-record";
 import { fileCardDocs } from "./card-filing";
 import { fileOrder, orderProfile, profileHold } from "./client-profile";
@@ -130,6 +130,10 @@ WebsiteOrderPorts {
       return why ? { ok: false, reason: why }
         : of(c).maySpend(c, id, step);
     },
+    // the answer to a held row reaches the order's own tools
+    release: (c, id, said) => alone(c, async () => {
+      await of(c).release?.(c, id, said);
+    }),
     judge: (c, id, step) => alone(c, async () => {
       await jobFolder(c, id);
       return of(c).judge!(c, id, step);
@@ -140,7 +144,10 @@ WebsiteOrderPorts {
       await built(c, id, r.doc);
       const job = d.tools.jobNumberOf(d.files(c)[id]!, id);
       // what still differs after the repairs, or waits, is told once
-      if (r.told) await tellDiffers(h, c, job, r.message ?? "");
+      if (r.told) {
+        await tellDiffers(h, c, job, r.message ?? "",
+          buildsOn(d.files(c)[id]!));
+      }
       if (r.waits) {
         await tellWaits(h, c, job, r.waits, r.message ?? "");
       }

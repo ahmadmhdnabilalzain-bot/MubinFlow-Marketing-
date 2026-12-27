@@ -1,5 +1,6 @@
 // The task of a step: made once, run once, and never run again when
 // the step stayed open after its run.
+import { marketingFilmWords } from "./film-watch";
 import type { MarketingStoreOps } from "../ports";
 import {
   marketingVisualKindOf,
@@ -169,7 +170,8 @@ export async function marketingEnsureTask(store: MarketingStore,
     const figures = await marketingFigureTodo(tx, client, s);
     const sector = sectorOf(s, v);
     const built = builtFrom(s, v);
-    const back = await withTheirs(tx, client, s, returned(s, v));
+    const back = await withTheirs(tx, client, s,
+      await marketingFilmWords(tx, client, s, returned(s, v)));
     if (!await marketingWordsRead(tx, client, id, back !== "unread", now)) {
       return marketingRefuse("store-failed", "the row could not be filed");
     }
@@ -212,6 +214,7 @@ async function sentBackStill(tx: MarketingStoreOps, client: string,
     d.envelope.artifact === task.artifact
     && d.envelope.version === task.version && d.key === task.key
     && d.envelope.status === "changes-requested");
+  // unread, the walk's own row for a failing read tells the manager
   return l.ok && l.records.length > 0;
 }
 

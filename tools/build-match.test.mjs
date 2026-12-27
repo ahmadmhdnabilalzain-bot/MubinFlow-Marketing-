@@ -14,6 +14,7 @@ import { fileURLToPath } from 'node:url';
 import {
   approvedPictures, buildMatchProblems, fileSha, keptFrom, releaseProblems,
 } from './lib/build-match.mjs';
+import { buildRecordOf } from './lib/build-folder.mjs';
 import { compareBuild } from './lib/build-match-compare.mjs';
 import { buildMatchCommand } from './lib/build-match-command.mjs';
 import { pictureFingerprint } from './lib/card-pick.mjs';
@@ -230,7 +231,8 @@ test('4qh: a release is refused once the folder is not the approved one',
   async () => {
     const order = recorded();
     order.buildMatch = [await compare(order, ok)];
-    order.approved = { version: 2 };
+    // an approval names the build it was given for
+    order.approved = { version: 2, stamp: buildRecordOf(order).stamp };
     assert.deepEqual(releaseProblems(passed(order), orderFile), []);
     put('build/extra.css', 'x');
     assert.match(releaseProblems(passed(order), orderFile).join(),

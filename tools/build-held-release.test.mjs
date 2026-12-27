@@ -12,7 +12,7 @@ import { buildMatchStep } from './lib/build-match-step.mjs';
 import { buildTalks } from './lib/build-talk.mjs';
 import { buildRecordOf, fileSha } from './lib/build-folder.mjs';
 import { config } from './lib/gen-loop-testkit.mjs';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, ruled, lifting } from './lib/had-testkit.mjs';
 import { releaseRow } from './lib/talk-release.mjs';
 
 const put = (file, text) => {
@@ -42,6 +42,7 @@ const answer = (w, q) => {
     return JSON.stringify({ verdict: w.verdict ?? 'differs',
       note: 'the headline' });
   }
+  if (lifting(q.task)) return lifting(q.task);
   if (q.task.includes('Having seen the changed build')) {
     w.seen = (w.seen ?? 0) + 1;
     if (w.judge === 'throws') throw new Error('the line is down');

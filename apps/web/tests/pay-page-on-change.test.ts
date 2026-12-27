@@ -12,7 +12,7 @@ const s = vi.hoisted(() => ({ kit: undefined as unknown,
 vi.mock("../src/server/host", async (real) => ({
   ...await real<object>(), kit: async () => s.kit }));
 vi.mock("../src/server/signup", () => ({
-  signupWorld: async () => s.world }));
+  clientWorld: async () => s.world }));
 // the provider's stand-in, told to refuse a close
 vi.mock("../../../packages/signup/src/pay", async (real) => {
   const m = await real<typeof import("../../../packages/signup/src/pay")>();

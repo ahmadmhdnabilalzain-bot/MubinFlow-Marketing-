@@ -31,6 +31,8 @@ const idOf = (s) => `rule-read:${s.draft.id}`;
 
 /** The seats a ruling of this channel is made and confirmed by. */
 export const ruleSeats = (o) => ({
+  // a rule finding is taken back by its own reader alone (ruling 7)
+  lift: 'own',
   rule: async (t) => (await o.ask({ channel: 'rule-read', files: [],
     system: `Talk. You are the ${t.ruler} of a UAE marketing agency. ${
       RULE_ASK}`, task: 'Two agents under you have not agreed after three '

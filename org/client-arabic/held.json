@@ -904,6 +904,12 @@
    ]
   },
   "social": {
+   "lines.not-included": [
+    "Not included in your content: {list}."
+   ],
+   "lines.delivery-missing": [
+    "Your content is ready to download. Not included: {list}."
+   ],
    "lines.not-changed": [
     "We did not make this change. Your piece is as it was. ",
     "It goes out only when you approve it."
@@ -1441,6 +1447,9 @@
    ]
   },
   "order": {
+   "ask-in-chat": [
+    "You can ask us about it in your chat."
+   ],
    "read-back": [
     "Here is what we understood: {page} Tap conf",
     "irm if this is right, or tell us what is wro",
@@ -3188,6 +3197,26 @@
     "We received a second payment for this order. Our team will ",
     "write to you about it."
    ]
+  },
+  "team-film": {
+    "film": [
+      "The film to watch"
+    ],
+    "words": [
+      "What is wrong with it (the client never sees this)"
+    ],
+    "goesOn": [
+      "Watched, goes on"
+    ],
+    "notGood": [
+      "Not good: send it back"
+    ],
+    "watchIt": [
+      "Watch the film and answer it here."
+    ],
+    "noWords": [
+      "Write what is wrong with it first."
+    ]
   }
  }
 }

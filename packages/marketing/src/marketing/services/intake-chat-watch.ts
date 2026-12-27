@@ -8,6 +8,9 @@ import {
   type MarketingIntakeChatState, type MarketingIntakeService,
 } from "@payroll/contract";
 import { marketingIntakeSet } from "./intake-chat-sets";
+import { marketingHeldAlarm } from "./talks-held";
+import { marketingShown } from "./standing-row";
+import type { MarketingStore } from "../ports";
 import { marketingWordTurns } from "./chat-words";
 import { statedSums, theirNumbers } from "../owner-terms-figures";
 
@@ -102,4 +105,22 @@ export async function marketingSafeRoad(watch: MarketingWatch,
   const { notice: _n, ...rest } = st;
   return { ...rest, ready: false, safeRoad: { at, reason: why, turn, told },
     turns: [...st.turns, ...marketingWordTurns("agent" as const, line, at)] };
+}
+
+/** The one row of a chat handed to a person: every pass names it so. */
+export const marketingChatRowName = (st: { order: string;
+  service: string }) =>
+  `chat ${st.order}-${st.service}`.replace(/[^\w. -]/g, "-");
+
+/** The team's row for a conversation on the safe road: the client's
+ * message and why. One for the conversation; false where not filed. */
+export function marketingSafeRoadRow(store: MarketingStore,
+  st: MarketingIntakeChatState): Promise<boolean> {
+  const road = st.safeRoad!;
+  const said = st.turns.filter((t) => t.from === "client").at(-1)?.text;
+  const name = marketingChatRowName(st);
+  return marketingHeldAlarm(store, st.client, name, "your chat with us",
+    marketingShown(`${name}: a person has this chat. Why: ${road.reason}. `
+      + `The client wrote: ${said ?? ""}`, 400), road.at, "chat", undefined,
+    undefined, undefined, undefined, st.order);
 }

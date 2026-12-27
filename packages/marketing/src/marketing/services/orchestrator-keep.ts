@@ -9,8 +9,13 @@ import type {
   MarketingOrchestratorDeps, MarketingOrchestratorPorts,
 } from "./orchestrator";
 import { marketingSetTask } from "./orchestrator-tasks";
+import {
+  marketingFailuresOf, marketingOpening, marketingOpeningOver,
+} from "./orchestrator-opening";
 import { marketingAskAgain, marketingCloseRun } from "./talks-confirm-wait";
-import { marketingHeldOver } from "./talks-held";
+import {
+  marketingHeldOver, marketingTalkHeldAlarm, marketingTalkHeldSubject,
+} from "./talks-held";
 import {
   marketingKept, marketingKeptAll, marketingUnreadTell,
 } from "./talks-read";
@@ -33,12 +38,47 @@ export const marketingRunInstant = async (p: Ports) => {
   return now.ok ? now.instant : "1970-01-01T00:00:00.000Z";
 };
 
+/** `opening`: what tells this hit of the matter from the one before it
+ * (a run, a count, an instant): told once each. */
 export async function marketingTellOnce(p: Ports, client: string,
-  ref: string, key: string) {
+  ref: string, key: string, opening: string) {
   await p.notify.put(client, { to: { kind: "operator" },
     kind: "operator-advice", refersTo: [ref],
-    idempotencyKey: `${key}-${ref}` });
+    idempotencyKey: marketingKeyedId("tell", client, key, ref, opening) });
 }
+
+const UNKEPT = "Not kept", UNPAID = "Not paid";
+
+/** The one place for a talk whose run or start the store would not take:
+ * one row on it, filed at every failed keep until a write takes it, and
+ * closed by the first run that is kept. */
+async function talkKept(p: Ports, task: MarketingTask, kept: boolean,
+  unpaid?: string) {
+  if (!marketingTalkTask(task) || !task.key) return;
+  // unread: counted, and told by the walk's own row
+  const t = await marketingKept(p.store, task.client, "consult", task.key);
+  if (t.is !== "found") return;
+  const at = await marketingRunInstant(p);
+  const subject = marketingTalkHeldSubject(t.record);
+  if (!kept) {
+    await marketingTalkHeldAlarm(p.store, task.client, t.record,
+      unpaid ? `${UNPAID}: talk ${t.record.id} waits, ${unpaid}`
+        : `${UNKEPT}: the run on talk ${t.record.id} could not be written; `
+          + "it is tried again", at, undefined, "talk-open");
+    return;
+  }
+  const row = await p.store.get(task.client, "alarm",
+    `talk-held/${subject}`);
+  if (row.ok && [UNKEPT, UNPAID].some((x) =>
+    row.record.figures.startsWith(x))) {
+    await marketingHeldOver(p.store, task.client, subject,
+      "the run is kept", at);
+  }
+}
+
+/** A talk held because its work is not paid: its one row. */
+export const marketingTalkUnpaid = (p: Ports, task: MarketingTask,
+  why: string) => talkKept(p, task, false, why);
 
 /** Writes the start of a paid run; false where one already stands or it
  * cannot be written: then nothing is bought. */
@@ -51,7 +91,9 @@ export async function marketingRunStarted(p: Ports,
     client: task.client, id: task.id, before: had.records.length,
     at: await marketingRunInstant(p) });
   if (!w.ok && w.code !== "exists") {
-    await marketingTellOnce(p, task.client, task.id, "start-not-kept");
+    await marketingTellOnce(p, task.client, task.id, "start-not-kept",
+      String(had.records.length));
+    await talkKept(p, task, false);
   }
   return w.ok;
 }
@@ -85,9 +127,11 @@ export async function marketingBooked(p: Ports, d: Deps,
   const kept = await p.store.create(task.client, "agent-run", run);
   if (!kept.ok
     && !(kept.code === "exists" && await onFile(p, run))) {
-    await marketingTellOnce(p, task.client, run.id, "run-not-kept");
+    await marketingTellOnce(p, task.client, run.id, "run-not-kept", "");
+    await talkKept(p, task, false);
     return false;
   }
+  await talkKept(p, task, true);
   if (run.actualCost <= 0) return true;
   // the cost of a run is a cost entry linked to its task, agent and
   // document, made once for the run's id
@@ -96,7 +140,7 @@ export async function marketingBooked(p: Ports, d: Deps,
     source: { type: "run", id: run.id }, task: task.id, agent: task.agent,
     artifact: task.artifact, version: task.version });
   if (!c.ok) {
-    await marketingTellOnce(p, task.client, run.id, "cost-not-kept");
+    await marketingTellOnce(p, task.client, run.id, "cost-not-kept", "");
   }
   return c.ok;
 }
@@ -139,8 +183,13 @@ async function settle(p: Ports, task: MarketingTask,
       return false;
     }
   }
+  const failures = marketingFailuresOf(task.id);
   if (state === "failed") {
-    await marketingTellOnce(p, client, task.id, "failed");
+    await marketingTellOnce(p, client, task.id, "failed",
+      await marketingOpening(p.store, client, failures, run.id,
+        run.endedAt ?? run.startedAt));
+  } else {
+    await marketingOpeningOver(p.store, client, failures);
   }
   return true;
 }

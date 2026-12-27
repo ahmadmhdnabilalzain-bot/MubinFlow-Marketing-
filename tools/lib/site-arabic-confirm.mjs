@@ -3,6 +3,7 @@
 // meant goes back to the Arabic seat and through the Arabic gate, until
 // the copywriter confirms. No copy is delivered before that, first time
 // or on a return.
+import { liftSeat } from './talk-seats.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { keptJson } from './needed-file.mjs';
@@ -15,6 +16,9 @@ import { LEGAL } from './site-facts.mjs';
 import { gateGroups, splitPage } from './site-gate-lines.mjs';
 import { keyOf, seatRepaired } from './site-seat.mjs';
 import { atHome } from './talk-home.mjs';
+import { bare, holding } from './same-words.mjs';
+import { renewPlace } from './sent-back.mjs';
+import { stillHolds } from './talk-state.mjs';
 import { RULE_ASK, settle, talkProblems, unsettled }
   from './talks.mjs';
 import { onNewWork } from './talk-ruling.mjs';
@@ -145,7 +149,41 @@ function talkOf(run) {
     }, { free: true }),
     // a side that says nothing is filed so, and its row can be released
     have: (who, t) => quiet(() => answered(ctx, f, who, 'have',
-      `--- the ruling ---\n${t.answer}`)) };
+      `--- the ruling ---\n${t.answer}`)),
+    lift: liftSeat(async (role, task) => JSON.stringify(await seatRepaired(
+      ctx, { role, step: `arabic-talk-lift-${role}`, facts: f, task,
+        system: '' }, () => []))) };
+}
+
+/** Each other kept talk of this step, filed again where `close` changes
+ * it: a confirmed reading replaces the copy sent back before it, and a
+ * refused one takes over its row. */
+function others(ctx, mine, close) {
+  for (const name of fs.readdirSync(ctx.cacheDir)) {
+    if (!/^talk-arabic-.*\.json$/.test(name) || name === mine) continue;
+    const at = path.join(ctx.cacheDir, name);
+    const kept = keptJson(at, 'kept Arabic talk record',
+      { dir: ctx.cacheDir });
+    if (kept?.talks && close(kept.talks)) {
+      writeAtomic(at, `${JSON.stringify(kept, null, 2)}\n`);
+    }
+  }
+}
+
+/** The key of a kept talk of this step that still holds these very words
+ * but for spaces, case and punctuation. */
+function refusedKey(ctx, first) {
+  if (!fs.existsSync(ctx.cacheDir)) return null;
+  for (const name of fs.readdirSync(ctx.cacheDir)) {
+    const key = /^talk-arabic-(?!gate-)([\w-]+)\.json$/.exec(name)?.[1];
+    const kept = key && keptJson(path.join(ctx.cacheDir, name),
+      'kept Arabic talk record', { dir: ctx.cacheDir });
+    if (kept?.first && holding(kept.talks)
+      && bare(kept.first) === bare(first)) {
+      return key;
+    }
+  }
+  return null;
 }
 
 /** `body` with its Arabic confirmed by the writer; with `was`, the
@@ -155,14 +193,21 @@ function talkOf(run) {
 export async function confirmArabic(ctx, f, body, was) {
   const first = fresh(body, was);
   if (!wants(f, 'ar') || first.length === 0) return body;
-  const key = keyOf(JSON.stringify(first));
+  const own = keyOf(JSON.stringify(first));
+  const key = refusedKey(ctx, first) ?? own;
   const file = path.join(ctx.cacheDir, `talk-arabic-${key}.json`);
   const kept = keptJson(file, 'kept Arabic talk record',
     { dir: ctx.cacheDir }) ?? { open: [], mended: {} };
   kept.talks ??= [];
+  // what was first handed in, as it was read: a respaced copy of it is it
+  kept.first ??= first;
+  const read = key === own ? first : kept.first;
   atHome(kept.talks, { ...(ctx.file ? { rows: ctx.file }
     : { dir: ctx.cacheDir }), job: ctx.jobNumber });
   const next = structuredClone(body);
+  if (key !== own) {
+    for (const p of read) put(next, p.id, p.ar);
+  }
   for (const [id, ar] of Object.entries(kept.mended)) put(next, id, ar);
   const save = () => {
     fs.mkdirSync(ctx.cacheDir, { recursive: true });
@@ -170,9 +215,16 @@ export async function confirmArabic(ctx, f, body, was) {
   };
   try {
     const done = await settle(kept.talks, talkOf({ ctx, f, kept, save, key,
-      first, body: next }));
+      first: read, body: next }));
     if (unsettled(done)) throw new Error('the Arabic talk holds');
+    // a clean pass: no older talk of the step keeps a row
+    others(ctx, path.basename(file), (talks) => renewPlace(talks,
+      () => true, done.id, ctx.file, undefined, true));
   } catch (e) {
+    for (const t of stillHolds(kept.talks)) {
+      others(ctx, path.basename(file), (talks) => renewPlace(talks,
+        () => true, t.id, ctx.file));
+    }
     const held = talkProblems(kept.talks).join('; ');
     throw new Error(`${e.message}; ${held}`, { cause: e });
   }

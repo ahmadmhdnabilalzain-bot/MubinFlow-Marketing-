@@ -23,7 +23,7 @@ import {
 } from "./points";
 import {
   marketingClientApprove,
-  marketingClientReturn, marketingSourceCorrected,
+  marketingClientReturn, marketingPostReturn, marketingSourceCorrected,
   marketingRelease,
   marketingShow,
 } from "./status-release";
@@ -182,6 +182,7 @@ function dispatch(c: Ctx, move: MarketingMove): Out {
     case "approve": return approve(c, move);
     case "client-approve": return marketingClientApprove(c, move);
     case "client-return": return marketingClientReturn(c, move);
+    case "post-return": return marketingPostReturn(c, move);
     case "source-corrected": return marketingSourceCorrected(c, move);
     case "release": return marketingRelease(c, move);
     case "show": return marketingShow(c, move);

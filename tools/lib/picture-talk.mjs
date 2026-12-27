@@ -1,12 +1,14 @@
 // The picture-judge talk (org/talk-channels.json): the director refused a
 // made picture step, the maker makes it again, and only the director's own
 // reading of the new version confirms. The talk is kept on the order.
+import { closeSentBack, renewPlace }
+  from './sent-back.mjs';
+import { unlifted, sentBack } from './talk-state.mjs';
 import { fileWork } from './ruling-case.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { docsDir, readOrder } from './card-record.mjs';
 import { modelOf, readRecord } from '../media-review.mjs';
-import { cannotLift } from './may-lift.mjs';
 import { talksOn } from './order-talks.mjs';
 import { stampTalk } from './media-talk.mjs';
 import { fileGone, makeLeft, makeSpent, remake }
@@ -17,7 +19,8 @@ import { releaseRow } from './talk-release.mjs';
 import { TASTE_RULING } from './taste-class.mjs';
 import { atHome } from './talk-home.mjs';
 import { onNewWork } from './talk-ruling.mjs';
-import { doorSeats, filedAs, laterAnswer, settleSoFar, talkFor, talksUnder }
+import { doorSeats, filedAs, laterAnswer, settleSoFar, talkFor, talksUnder,
+  versionTag }
   from './talk-seats.mjs';
 import { LATER, talkProblems } from './talks.mjs';
 import { fileHeld } from './held-file.mjs';
@@ -90,9 +93,15 @@ const held = (step, why) => ({ ok: false, code: 'not-connected',
 /** After a reading of `version`: opens the talk on a refusal, and moves it
  * with the director's verdict once a new version has answered. Resolves
  * with the talk, or nothing where nothing was ever refused. */
-export async function reviewTalk(ctx, { version, ok, points, hard }) {
+export async function reviewTalk(ctx, { version, ok, points, taste }) {
   const { file, step, made } = ctx;
   const store = onOrder(file, ctx.jobNumber);
+  // handed back, and the director's yes to a picture it never saw: closed.
+  // The same picture stays held on it
+  const seen = versionTag(version);
+  if (ok && closeSentBack(store.talks, (t) => t.id.split('#')[0]
+    === talkId(step) && !t.turns.some((x) => x.text.startsWith(seen)),
+  `picture ${String(version).slice(0, 12)}`, file)) store.save();
   const { id, open } = talkFor(store.talks, talkId(step), version);
   if (ok && !open) return null;
   const said = points.join('; ');
@@ -100,7 +109,7 @@ export async function reviewTalk(ctx, { version, ok, points, hard }) {
   const ask = door(ctx, readOrder(file));
   // only a no of taste may be ruled through; the class stays on the talk
   const refusal = ok ? store.talks.find((t) => t.id === id)?.work?.refusal
-    : hard ? 'hard' : 'taste';
+    : taste ? 'taste' : 'hard';
   const seats = { ...doorSeats(ask, refusal === 'taste' ? TASTE_RULING
     : RULING), act: ruledAct(ctx), pinned: true };
   const spec = { id,
@@ -132,7 +141,8 @@ export async function freeByPhoto(ctx) {
   const talk = talksUnder(onOrder(file, jobNumber).talks, talkId(step)).at(-1);
   if (!(talk?.stands === false && !talk.acted)) return filePhoto(ctx);
   await releaseRow(file, jobNumber, { matter: talk.id,
-    words: 'The client sent their own photo.', by: 'account-manager' },
+    words: 'The client sent their own photo.', by: 'account-manager',
+    system: true },
   doorSeats(door(ctx, readOrder(file)), RULING));
   return null;
 }
@@ -152,9 +162,14 @@ export async function holdPicture(ctx, talk, said) {
     why = e.message;
   }
   const byTalk = why !== undefined;
+  // one row a place: an older picture's held talk gives way to this one's
+  const place = (x) => x.id.split('#')[0] === talk.id.split('#')[0];
+  if (renewPlace(store.talks, place, talk.id, file)) store.save();
   why ??= talkProblems([talk])[0] ?? said ?? `talk ${talk.id} is not confirmed`;
   // the talk's hold has its row; the step's own hold has another
-  if (!byTalk || makeSpent(readOrder(file), step)) {
+  // a "stands" that lifted nothing has its one row: the talk's
+  if (!byTalk || (makeSpent(readOrder(file), step) && !unlifted(talk)
+    && !sentBack(talk))) {
     fileHeld(file, heldRow({ order: jobNumber, matter: refusedMatter(step),
       seat: talk.to, why: `${step} is held: ${said ?? why}. ${FREES}`,
       at: new Date().toISOString() }));
@@ -163,16 +178,14 @@ export async function holdPicture(ctx, talk, said) {
 }
 
 /** The managing director's ruling on a picture no make is left for: used
- * and signed where the ruling says it stands and the findings are all of a
- * kind it may lift; else the step is held. */
+ * and signed where the no was of taste and the ruling says it stands; else
+ * the step is held. */
 export async function byRuling({ file, step, made, r, talk, sign,
   jobNumber, deps }) {
   const ruling = talk.turns.find((x) => x.kind === 'ruling');
-  // what a ruling cannot lift is said first, on the held row
-  const hard = talk.stands === true
-    ? cannotLift(readRecord(r.out)?.findings) : '';
-  if (hard) return holdPicture({ file, step, jobNumber, deps }, talk, hard);
-  if (talk.stands !== true || talk.work?.refusal !== 'taste') {
+  // two marks: the director's taste, and the shared lift (lift-ask.mjs)
+  if (talk.stands !== true || talk.work?.refusal !== 'taste'
+    || talk.lifted !== true) {
     return holdPicture({ file, step, jobNumber, deps }, talk,
       `the picture is refused and no new one is left to buy: ${ruling.text}`);
   }

@@ -5,6 +5,7 @@
 // (people/held.json). A person's words release it, by `talk-reopen.mjs`,
 // which puts the ruling to the maker once more; a silent maker's is also
 // asked again by the order's clock.
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { withFile } from './file-lock.mjs';
@@ -17,9 +18,20 @@ import { askAgain, judgeSeats, plain, talkShelf }
   from './talk-shelf.mjs';
 import { held, reopen, silentHeld } from './talk-ruling.mjs';
 import { rowGoneIn } from './held-file.mjs';
-import { goesOn, waits } from './talk-state.mjs';
+import { goesOn, unasked, unlifted, waits } from './talk-state.mjs';
+import { refusedWhy } from './lift-words.mjs';
+import { liftFiled } from './talks.mjs';
+import { jobDir } from './usage.mjs';
 
 const shelfOf = (out) => talkShelf(path.dirname(path.resolve(out)));
+
+/** The job's people folder: in the job's own folder, where its order's
+ * other rows are read, so that one talk never has two. */
+function peopleOf(root, job) {
+  const own = jobDir(root, job);
+  return path.join(own && fs.existsSync(own) ? own : path.join(root, job),
+    'people');
+}
 
 /** The held row of the job, filed once a talk. */
 export function standRow(a, t) {
@@ -28,7 +40,7 @@ export function standRow(a, t) {
     console.log('  no jobs folder: the held row is not filed');
     return;
   }
-  const file = path.join(root, a.job, 'people', 'held.json');
+  const file = path.join(peopleOf(root, a.job), 'held.json');
   fs.mkdirSync(path.dirname(file), { recursive: true });
   // read and written in one turn of the list's lock
   withFile(file, () => fileRow(file, a, t));
@@ -39,12 +51,16 @@ function fileRow(file, a, t) {
   const rows = heldList(file, a.job) ?? [];
   if (rows.some((r) => r.matter === t.id)) return;
   const ruling = t.turns.findLast((x) => x.kind === 'ruling')?.text;
-  const why = ruling ? `${t.ruler} ruled against it: ${ruling}`
-    : t.turns.at(-1).text;
+  const why = unlifted(t) ? refusedWhy(t)
+    : ruling ? `${t.ruler} ${t.stands ? 'let it stand'
+      : 'ruled against it'}: ${ruling}` : t.turns.at(-1).text;
   // a silent manager has nobody above: the operations manager is told
   const top = t.turns.findLast((x) => x.refusal)?.by === t.ruler;
   const row = heldRow({ order: a.job, matter: t.id, seat: t.ruler ?? t.to,
-    why: `${a.kind} ${a.subject} is held: ${why}`,
+    why: `${[a.kind, a.subject].filter(Boolean).join(' ')
+      || `the floor piece of ${t.id}`} is held: ${why}`,
+    // this is the talk's one row: the sweep rewrites it, adding no other
+    talk: t.id, owner: 'talk',
     at: new Date().toISOString() });
   // the release opens the talk by the verdict file (talk-release.mjs)
   // the order's clock asks a silent talk again (held-sweep.mjs)
@@ -59,16 +75,62 @@ function fileRow(file, a, t) {
   console.log(`  ${row.why}`);
 }
 
+/** The floor's "stands" is put to the two seats, as on every road, and
+ * what they said is filed on the talk. */
+export const liftFloor = (shelf, t, seats) => liftFiled(t, {
+  lift: seats.lift, work: t.question, put: (x) => shelf.put(x) });
+
+/** What identifies the piece judged: the bytes of each file named. */
+export function piecePrint(ours) {
+  const one = (x) => (fs.existsSync(x) && fs.statSync(x).isFile()
+    ? fs.readFileSync(x) : String(x));
+  const hash = createHash('sha256');
+  for (const x of [ours].flat()) hash.update(one(x));
+  return hash.digest('hex');
+}
+
+/** A "stands" refuses its bytes for ever: another piece that passes closes
+ * the talk, and the refused bytes back open it again. */
+function refusedBytes(shelf, t, print, outcome) {
+  if (!print || (t.lifted !== false && t.back !== true)) return t;
+  const refused = t.refused ?? [print];
+  let now = { ...t, refused };
+  if (refused.includes(print)) {
+    const { acted: _a, answered: _b, ...open } = now;
+    if (t.answered) now = open;
+  } else if (outcome === 'pass' && !t.acted) {
+    now = { ...now, acted: new Date().toISOString(), answered: print };
+  }
+  shelf.put(now);
+  return now;
+}
+
+/** A verdict whose talk was let stand, once the seats have said what that
+ * lifts, and once the bytes judged are held against what was refused.
+ * `deps`: the judging's own shelf and seats. */
+export async function askedIfStands(v, { talks, seats }, print) {
+  let t = v.talk && (talks.get(v.talk.id) ?? v.talk);
+  if (!t) return v;
+  if (unasked(t) && seats.lift) t = await liftFloor(talks, t, seats);
+  return { ...v, talk: plain(refusedBytes(talks, t, print, v.outcome)) };
+}
+
 /** The ruled talk `talk` of the verdict `a`: the row where it is held,
  * else the ruling for the maker of the next piece. A piece still waited
- * for keeps its row too: a floor job may have no clock to notice. */
-export function holdRuled(a, talk) {
+ * for keeps its row too: a floor job may have no clock to notice. Words
+ * close nothing: the row goes when the piece is handed in. */
+export function holdRuled(a, talk, seats) {
   const t = shelfOf(a.out).get(talk.id) ?? talk;
-  if (held(t)) return standRow(a, t);
+  // a "stands" nothing lifted, or nobody has looked at, holds with a row
+  if (unasked(t) && seats) {
+    return liftFloor(shelfOf(a.out), t, seats)
+      .then((now) => holdRuled(a, now));
+  }
+  if (held(t) || unlifted(t) || unasked(t)) return standRow(a, t);
   // no longer held, so its row goes; a stopped ruling keeps it
   const root = a.root ?? process.env.MF_JOBS_ROOT;
   if (t.stopped === undefined && root && a.job) {
-    rowGoneIn(path.join(root, a.job, 'people'), t.id.split('#')[0]);
+    rowGoneIn(peopleOf(root, a.job), t.id.split('#')[0]);
   }
   if (goesOn(t)) return undefined;
   // whoever tells of this talk says how the new piece is handed in

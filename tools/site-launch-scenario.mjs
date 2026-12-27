@@ -6,7 +6,7 @@ import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { folderSha } from './lib/build-folder.mjs';
+import { buildRecordOf, folderSha } from './lib/build-folder.mjs';
 import { launchPrint } from './lib/launch-print.mjs';
 import { websiteOrderPort } from './lib/website-order-port.mjs';
 import { askRollback, planStep } from './lib/site-launch-step.mjs';
@@ -53,6 +53,9 @@ function built(n, words, product) {
   const o = read();
   o.records.push({ artifact: 'website-build', kind: 'make',
     buildDir: `build-${n}`, finished: new Date().toISOString() });
+  // a build that may go out has passed its page review
+  (o.pageReviews ??= []).push({ record: buildRecordOf(o).stamp,
+    outcome: 'pass' });
   write(o);
 }
 

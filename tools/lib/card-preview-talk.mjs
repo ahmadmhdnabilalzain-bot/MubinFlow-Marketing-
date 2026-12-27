@@ -82,6 +82,19 @@ const checkOf = (ask, k, paid) => async (t) => {
   return yes;
 };
 
+/** The findings on the pictures read, and nothing else the reader wrote:
+ * no transcript, licence line or screen id. */
+export const findingsOf = (pictures, ids = []) => [...new Set(pictures
+  .flatMap((p) => p.faults ?? []))].map((f) => ids
+  .reduce((s, id) => s.split(id).join('the screen'), String(f))).join('. ');
+
+/** The pictures a ruling can put in use: one with a fault no ruling lifts
+ * is never used, so its findings are not asked about; all where none. */
+const usable = (pictures) => {
+  const free = pictures.filter((p) => p.faults && !p.held?.length);
+  return free.length ? free : pictures;
+};
+
 /** `first`: the picture the talk is about, one that arrived and was read.
  * `remake(more)` buys and reads a further one, or answers null once none
  * may be bought; `handed` reads one put in by hand. Ends with
@@ -153,6 +166,8 @@ export function talkCard(card, k, paid, first, ask, remake, handed) {
       return got || own === LATER ? own
         : { settled: false, words: own.words };
     }, have: seats.have,
+    lift: (t, o) => seats.lift(t, { ...o,
+      review: findingsOf(usable(mine()), k.ids) }),
     rule: async (t) => {
       const reply = await seats.rule(t);
       const ruled = ruleOf(reply);

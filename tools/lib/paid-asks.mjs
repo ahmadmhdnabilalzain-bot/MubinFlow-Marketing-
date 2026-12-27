@@ -7,8 +7,9 @@ import { UsageRefusal } from './usage.mjs';
 
 export const ASKS = 2;
 /** What a send with no id is called: lost, never refused. */
-export const LOST = 'sent, answer lost: look at the provider\'s list, then '
-  + 'release';
+// 'no answer came' is what the film and people rows read it by
+export const LOST = 'sent, answer lost (no answer came): look at the '
+  + 'provider\'s list, then release';
 
 /** A count kept in the one-file form (`<at>.json`), read once and moved
  * into the folder; the old file goes only when the new ones stand. */

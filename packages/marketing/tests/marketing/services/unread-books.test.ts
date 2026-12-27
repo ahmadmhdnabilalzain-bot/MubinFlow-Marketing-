@@ -106,7 +106,7 @@ describe("a result that never reaches the file", () => {
     const [row] = await rows(x);
     expect(await marketingAnswerAlarm(x.good, CLIENT, "talk-held",
       row.subject, "2026-12-06T10:00:00.000Z", "account-manager",
-      { kind: "action", words: "Make it again." })).toBeTruthy();
+      { kind: "action", words: "Make it again.", goOn: true })).toBeTruthy();
     for (let n = 0; n < 3; n += 1) await x.walk();
     const id = row.subject.slice(4);
     expect(x.state.runs.filter((t) => t === id)).toHaveLength(2);
@@ -127,7 +127,7 @@ describe("a released take that is lost again", () => {
     x.r.ports.clock = later(x.r.ports.clock) as never;
     await marketingAnswerAlarm(x.good, CLIENT, "talk-held", row.subject,
       "2026-12-06T10:00:00.000Z", "account-manager",
-      { kind: "action", words: "Make it again." });
+      { kind: "action", words: "Make it again.", goOn: true });
     x.state.cut = ["create agent-run", "replace run-start"];
     await x.walk();
     x.state.cut = [];
@@ -215,7 +215,7 @@ describe("the run list unread", () => {
 });
 
 describe("a lost take's row", () => {
-  it("is a person's to answer: no agent is asked or may", async () => {
+  it("is a person's to release: no agent is asked or may", async () => {
     const x = await rig();
     x.state.cut = ["create agent-run", "replace run-start"];
     x.state.idle = true;
@@ -227,9 +227,19 @@ describe("a lost take's row", () => {
       t.todo.includes(row.subject));
     expect(asked).toEqual([]);
     const h = await runFor(x.r, "account-manager", "start", "escalation");
-    const a = await h.host.call("alarm_answer", { client: CLIENT,
-      kind: "talk-held", subject: row.subject, answer: { kind: "action",
-        words: "Run it once more, please." } });
-    expect(a.ok).toBe(false);
+    const say = (more: object) => h.host.call("alarm_answer", {
+      client: CLIENT, kind: "talk-held", subject: row.subject,
+      answer: { kind: "action", words: "Run it once more, please.",
+        ...more } });
+    // a seat's words are noted on the row, which releases nothing
+    expect(await say({})).toMatchObject({ ok: true,
+      output: { answered: false } });
+    const [after] = await rows(x);
+    expect([after.subject, after.answer, after.closedAt])
+      .toEqual([row.subject, undefined, undefined]);
+    expect(after.noted?.map((n: any) => n.words))
+      .toEqual(["Run it once more, please."]);
+    // and a go on is a person's alone
+    expect((await say({ goOn: true })).ok).toBe(false);
   });
 });

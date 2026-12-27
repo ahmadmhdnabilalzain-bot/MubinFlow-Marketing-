@@ -43,6 +43,7 @@ function keep(file, got) {
   fs.rmSync(`${file}.json.released`, { force: true });
   // this record holds the bytes now: the provider's job is let go
   letGo(rest.paidRecords);
+  got.stored?.();
 }
 
 /** What was paid for at `file`, or null where nothing was. */
@@ -142,7 +143,9 @@ export function paidOnce(d, dir, id = 'film') {
       try {
         // the take: how often this shot of this film was bought before
         const got = await atPlace(`film/${id}/${slot}/${past.takes(slot)}`,
-          () => d[name](args));
+          () => d[name](args),
+        // a shot bought and not on file is collected, whatever its words
+          name === 'shot');
         keep(entry(key), got);
         past.add(slot, key, args);
         ask.done();

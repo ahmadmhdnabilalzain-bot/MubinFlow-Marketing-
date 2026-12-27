@@ -1,4 +1,5 @@
 // One step: its task, the budget rule, the run, the cost and the stop.
+import { marketingAlarmTask } from "./orchestrator-figures";
 import type { MarketingTask } from "@payroll/contract";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import { marketingCeilingStops } from "./run-ceiling";
@@ -20,8 +21,14 @@ import {
   marketingEnsureTask, marketingSetTask,
 } from "./orchestrator-tasks";
 import {
-  marketingKeepRun, marketingRunStarted, marketingTellOnce as tellOnce,
+  marketingKeepRun, marketingRunInstant, marketingRunStarted,
+  marketingTalkUnpaid,
+  marketingTellOnce as tellOnce,
 } from "./orchestrator-keep";
+import {
+  marketingBlockedSince, marketingOpening, marketingOpeningOver,
+  marketingTellBound, marketingTellStopped,
+} from "./orchestrator-opening";
 import { marketingFinishKept } from "./orchestrator-kept";
 import { marketingKeptAll, marketingUnreadTell } from "./talks-read";
 import { marketingTalksOwed, marketingTellUnclosed } from "./talks-unclosed";
@@ -56,14 +63,12 @@ async function budgetOk(p: Ports, d: Deps, client: string,
 
 /** The runs made for the tasks of a period: the bound counts these. */
 export async function countRuns(p: Ports, client: string, period: string):
-  Promise<number> {
+  Promise<number | "unread"> {
   const t = await marketingKeptAll(p.store, client, "task",
     (x) => x.period === period);
   const r = await marketingKeptAll(p.store, client, "agent-run");
   // unread: the bound cannot be judged, so nothing runs; the row tells
-  if (t.is === "unread" || r.is === "unread") {
-    return Number.MAX_SAFE_INTEGER;
-  }
+  if (t.is === "unread" || r.is === "unread") return "unread";
   const ids = new Set(t.records.map((x) => x.record.id));
   return r.records.filter((x) => ids.has(x.record.task)).length;
 }
@@ -113,7 +118,8 @@ export async function marketingTakeUp(p: Ports, d: Deps, client: string,
   if (p.runner.collect === undefined) return n;
   const l = await marketingKeptAll(p.store, client, "task",
     (x) => x.state === "running"
-      && (x.period === period || x.artifact === "consult"));
+      && (x.period === period || x.artifact === "consult"
+        || marketingAlarmTask(x)));
   // unread: counted here, told by the walk
   if (l.is === "unread") return n;
   for (const t of l.records) {
@@ -159,37 +165,45 @@ export async function marketingPrepareStep(p: Ports, d: Deps,
     // a task the store refuses is named, never swallowed
     const task = marketingTaskId(v.client, s);
     w.stopped.push({ task, why: t.message });
-    await tellOnce(p, v.client, task, "stopped");
+    await tellOnce(p, v.client, task, "stopped", await marketingOpening(
+      p.store, v.client, `the task ${task}`, now.instant, now.instant));
     return "stopped";
   }
+  await marketingOpeningOver(p.store, v.client,
+    `the task ${marketingTaskId(v.client, s)}`);
   const o = t.outcome;
   if (o.kind === "stopped") {
     await marketingTellUnclosed(p, v.client, o.task);
     w.stopped.push({ task: o.task, why: o.why });
-    if (o.first) await tellOnce(p, v.client, o.task, "stopped");
+    if (o.first) await marketingTellStopped(p, v.client, o.task, now.instant);
     return "stopped";
   }
   // a step on another period's document is held to that period too
   const own = o.task.period;
+  const inOwn = await countRuns(p, v.client, own!);
+  const inView = own === v.period ? inOwn
+    : await countRuns(p, v.client, v.period);
+  // uncountable is not full: nothing runs, and only the unread row tells
+  if (inOwn === "unread" || inView === "unread") return "stopped";
   if (ceiling !== undefined && await marketingCeilingStops(p.store,
-    v.client, own!, await countRuns(p, v.client, own!) + reserved,
-    ceiling, o.task.artifact, now.instant)) return "bound";
-  if (await countRuns(p, v.client, v.period) + reserved >= limit
+    v.client, own!, inOwn + reserved, ceiling, o.task.artifact,
+    now.instant)) return "bound";
+  if (inView + reserved >= limit
     || ceiling === undefined && own !== v.period
-      && await countRuns(p, v.client, own!) + reserved >= limit) {
-    if (!quiet) await p.notify.put(v.client, { to: { kind: "operator" },
-      kind: "operator-advice", refersTo: [marketingKeyedId("bound",
-        v.client, v.period)],
-      idempotencyKey: `bound-${v.client}-${v.period}` });
+      && inOwn + reserved >= limit) {
+    if (!quiet) {
+      await marketingTellBound(p, v.client, v.period, reserved
+        + Math.max(inView, own === v.period ? inView : inOwn));
+    }
     return "bound";
   }
   const money = await budgetOk(p, d, v.client, s);
   if (money === "no") {
-    await marketingSetTask(p.store, v.client, o.task.id, "blocked",
-      { reason: "budget", at: now.instant });
+    const since = await marketingBlockedSince(p, v.client, o.task.id, "budget",
+      now.instant);
     w.stopped.push({ task: o.task.id, why: "the piece is past its "
       + "ceiling or its attempts, or its facts cannot be read" });
-    await tellOnce(p, v.client, o.task.id, "budget");
+    await tellOnce(p, v.client, o.task.id, "budget", since);
     return "stopped";
   }
   if (!await marketingStepPaid(p, d, o.task, v.period, w, now.instant)) {
@@ -216,10 +230,11 @@ export async function marketingStepPaid(p: Ports, d: Deps,
   if (!gate) return true;
   const g = await gate(task.client, period);
   if (g.ok) return true;
-  await marketingSetTask(p.store, task.client, task.id, "blocked",
-    { reason: "payment", at });
+  const since = await marketingBlockedSince(p, task.client, task.id,
+    "payment", at);
   w.stopped.push({ task: task.id, why: g.reason });
-  await tellOnce(p, task.client, task.id, "unpaid");
+  await tellOnce(p, task.client, task.id, "unpaid", since);
+  await marketingTalkUnpaid(p, task, g.reason);
   return false;
 }
 
@@ -237,11 +252,10 @@ async function stopPiece(p: Ports, r: MarketingReady, w: MarketingWalk,
   const why = out.status === "held"
     ? `the judge sent it back ${out.rounds.length} times: held for the `
       + "operator" : out.why;
-  const now = await p.clock.now();
+  const at = await marketingRunInstant(p);
   await marketingSetTask(p.store, r.task.client, r.task.id, "blocked",
-    { reason: "no-progress", at: now.ok ? now.instant
-      : "1970-01-01T00:00:00.000Z", note: why });
-  await tellOnce(p, r.task.client, r.task.id, "judge-held");
+    { reason: "no-progress", at, note: why });
+  await tellOnce(p, r.task.client, r.task.id, "judge-held", at);
   w.held = [...(w.held ?? []), { artifact: s.artifact,
     version: s.version, ...(s.key === undefined ? {} : { key: s.key }),
     why, verdicts: out.rounds.map((x) => x.verdict) }];

@@ -9,62 +9,8 @@ import { pageReviewDue, pageReviewStep } from './lib/page-review.mjs';
 import { releaseRow } from './lib/talk-release.mjs';
 import { doorSeats } from './lib/talk-seats.mjs';
 import { order, run, seats } from './lib/page-review-testkit.mjs';
-
-const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
-const rows = (f) => (read(f).approvals ?? [])
-  .filter((x) => x.kind === 'held');
-
-/** A new build of the site, filed as the builder's next record. */
-function rebuild(file, n) {
-  const dir = path.join(path.dirname(file), `build${n}`);
-  fs.mkdirSync(dir);
-  fs.writeFileSync(path.join(dir, 'index.html'),
-    '<meta charset="utf-8"><h1>Run your brokerage from one place</h1>'
-    + `<p>Words${'.'.repeat(n)}</p>`);
-  const o = read(file);
-  o.records.push({ artifact: 'website-build', kind: 'make',
-    buildDir: `build${n}` });
-  fs.writeFileSync(file, JSON.stringify(o));
-}
-
-/** The files of record `from` filed again as a new build. */
-function copy(file, from, name) {
-  const root = path.dirname(file);
-  fs.cpSync(path.join(root, from), path.join(root, name),
-    { recursive: true });
-  const o = read(file);
-  o.records.push({ artifact: 'website-build', kind: 'make',
-    buildDir: name });
-  fs.writeFileSync(file, JSON.stringify(o));
-}
-
-/** Seats that rule "does not stand"; `met`: what the reviewer then says
- * of a new build. `asked` keeps what it was shown. */
-const refuses = (met, asked = []) => ({ door: async (q) => {
-  if (q.step === 'met') {
-    asked.push(q);
-    return { costUsd: 0, model: 'judge-test', text: JSON.stringify({ met,
-      words: met ? 'The heading now says it.' : 'The same weakness.' }) };
-  }
-  return { costUsd: 0, model: 'judge-test',
-    text: q.task.includes('--- the ruling')
-      ? '{"confirmed":true,"words":"I have it."}'
-      : '{"stands":false,"words":"It does not stand."}' };
-} });
-const NO = refuses(true);
-
-/** Ruled "does not stand", confirmed by both; its ruled build's folder. */
-async function against() {
-  const file = order();
-  for (let n = 1; n <= 4; n += 1) {
-    if (n > 1) rebuild(file, n);
-    await run(file, 3, NO);
-    if (read(file).talks.some((t) => t.ruler)) {
-      return { file, ruledDir: read(file).records.at(-1).buildDir };
-    }
-  }
-  return assert.fail('never ruled');
-}
+import { against, codeOnly, copy, NO, onPage, read, rebuild, refuses, rows }
+  from './lib/page-refused-testkit.mjs';
 
 /** Sent back as "nothing changed": still due, and nobody was asked. */
 async function held(file) {
@@ -102,11 +48,6 @@ const touched = (page) => [
   ['an added junk file',
     (d) => fs.writeFileSync(path.join(d, '.DS_Store'), 'x')],
 ];
-const onPage = (dir, change) => {
-  const f = path.join(dir, 'index.html');
-  fs.writeFileSync(f, change(fs.readFileSync(f, 'utf8')));
-};
-
 for (const [name, touch] of touched(onPage)) {
   test(`ruled against: ${name} is nothing changed`, async () => {
     const { file, ruledDir } = await against();
@@ -116,51 +57,92 @@ for (const [name, touch] of touched(onPage)) {
   });
 }
 
-/** The ruled build again, its code different and nothing to see. */
-async function codeOnly() {
-  const { file, ruledDir } = await against();
-  copy(file, ruledDir, 'again');
-  onPage(path.join(path.dirname(file), 'again'),
-    (h) => h.replace('one', 'o\u200bne'));
-  return file;
+/** A refused page that changed is reviewed whole; the repair's own
+ * question is asked besides, once. */
+for (const met of [true, false]) {
+  test(`code differs, nothing shows: the whole review (${met})`, async () => {
+    const file = await codeOnly();
+    const before = read(file).visualFloor.length;
+    const asked = [];
+    const { done, filed, order: o } = await run(file, 9, refuses(met, asked));
+    assert.equal(done.ok, met, JSON.stringify(done));
+    assert.equal(o.visualFloor.length, before + 1, 'no new verdict');
+    assert.equal(o.visualFloor.at(-1).outcome, met ? 'pass' : 'fail');
+    assert.equal(filed.length, 1);
+    assert.equal(asked.length, 1);
+    assert.equal(pageReviewDue(o), !met);
+  });
+}
+
+const SAYS = 'Guaranteed 40% returns every year';
+const UNSEEN = {
+  'on-click text': (d) => onPage(d, (h) => `${h}<button onclick=`
+    + `"alert('${SAYS}')">More</button>`),
+  'a page script': (d) => onPage(d, (h) => `${h}<script>`
+    + `document.body.title = "${SAYS}";</script>`),
+  'a script file': (d) => fs.writeFileSync(path.join(d, 'app.js'),
+    `const note = '${SAYS}';`),
+};
+
+for (const [name, change] of Object.entries(UNSEEN)) {
+  test(`refused, then a claim in ${name}: read and caught`, async () => {
+    const { file, ruledDir } = await against();
+    copy(file, ruledDir, 'again');
+    change(path.join(path.dirname(file), 'again'));
+    const { done, order: o } = await run(file, 9, refuses(true));
+    assert.equal(done.ok, false, JSON.stringify(done));
+    const got = o.visualFloor.at(-1);
+    assert.equal(got.outcome, 'fail');
+    assert.ok(got.cd.piece.copy.includes(SAYS), got.cd.piece.copy.join());
+    assert.deepEqual(got.cd.counts.invented, ['40']);
+    // the builder is told why, not only the judge's note
+    assert.match(done.returns.join(' | '),
+      /creative director: the number 40 is not in the brief/);
+    assert.equal(pageReviewDue(o), true);
+  });
+}
+
+/** The stored silences moved `min` minutes into the past. */
+function age(file, min) {
+  const o = read(file);
+  o.pageWaits.silent = o.pageWaits.silent.map((x) =>
+    new Date(Date.parse(x) - min * 60_000).toISOString());
+  fs.writeFileSync(file, JSON.stringify(o));
 }
 
 for (const met of [true, false]) {
-  test(`code differs, nothing shows: the reviewer is asked once (${met})`,
-    async () => {
-      const file = await codeOnly();
-      const asked = [];
-      const { done } = await run(file, 9, refuses(met, asked));
-      assert.equal(done.ok, met, JSON.stringify(done));
-      assert.equal(asked.length, 1);
-      assert.match(asked[0].task, /\+ .*o\u200bne/);
-      assert.ok(asked[0].files.length >= 1);
-      await run(file, 9, refuses(met, asked));
-      assert.equal(asked.length, 1, 'asked twice');
-    });
+  test(`a silent repair question: held and asked again (${met})`, async () => {
+    const file = await codeOnly();
+    const before = read(file).visualFloor.length;
+    let calls = 0;
+    const mute = { door: async (q) => {
+      if (q.step !== 'met') return NO.door(q);
+      calls += 1;
+      return { costUsd: 0, model: 'judge-test', text: '...' };
+    } };
+    const silent = async (asked) => {
+      const { done, filed } = await run(file, 9, mute);
+      assert.equal(done.code, 'not-connected', JSON.stringify(done));
+      assert.deepEqual([calls, filed.length], [asked, 0]);
+      assert.equal(read(file).visualFloor.length, before, 'a verdict');
+      assert.equal(rows(file).length, 1);
+    };
+    await silent(3);
+    await silent(3); // not yet its time
+    for (const [n, min] of [11, 50, 300].entries()) {
+      age(file, min);
+      await silent(6 + 3 * n);
+    }
+    const judged = read(file).pageWaits.verdict.at;
+    age(file, 360);
+    const { done, order: o } = await run(file, 9, refuses(met));
+    assert.equal(done.ok, met, JSON.stringify(done));
+    assert.equal(o.visualFloor.length, before + 1);
+    assert.equal(o.visualFloor.at(-1).at, judged, 'judged twice');
+    assert.equal(o.pageWaits, undefined);
+    assert.deepEqual(rows(file), []);
+  });
 }
-
-test('a silent reviewer: one row, asked again only at its time', async () => {
-  const file = await codeOnly();
-  let calls = 0;
-  const mute = { door: async (q) => {
-    if (q.step !== 'met') return NO.door(q);
-    calls += 1;
-    return { costUsd: 0, model: 'judge-test', text: '...' };
-  } };
-  for (let i = 0; i < 3; i += 1) {
-    assert.equal((await run(file, 9, mute)).done.ok, false);
-  }
-  assert.equal(calls, 1);
-  assert.equal(rows(file).filter((r) => r.matter.endsWith(':code')).length, 1);
-  const o = read(file);
-  for (const ask of Object.values(o.pageAsks)) {
-    ask.silent = ask.silent.map((x) => new Date(Date.parse(x) - 11 * 60_000)
-      .toISOString());
-  }
-  fs.writeFileSync(file, JSON.stringify(o));
-  assert.deepEqual((await run(file, 9, refuses(true))).done, { ok: true });
-});
 
 test('ruled against: a changed build the reviewer says does not meet '
   + 'it goes back', async () => {
@@ -222,7 +204,7 @@ async function ruled() {
 }
 
 test('ruled, not confirmed: a passing build does not go on', async () => {
-  seats.yes = false;
+  Object.assign(seats, { yes: false, kind: 'mood' });
   const file = await ruled();
   rebuild(file, 8);
   for (let i = 0; i < 2; i += 1) {
@@ -239,6 +221,20 @@ test('ruled, not confirmed: a passing build does not go on', async () => {
   assert.deepEqual(done, { ok: true });
   assert.equal(pageReviewDue(read(file)), false);
   assert.deepEqual(rows(file), []);
+  seats.kind = 'defect';
+});
+
+test('stands, confirmed, with a hard fault named: still held', async () => {
+  seats.yes = false;
+  const file = await ruled();
+  rebuild(file, 8);
+  await run(file, 9, seats);
+  seats.yes = true;
+  await releaseRow(file, 'C-1-J1', { matter: rows(file)[0].matter,
+    words: 'Ask again.', by: 'account-manager' }, doorSeats(seats.door));
+  const { done } = await run(file, 9, seats);
+  assert.equal(done.ok, false, JSON.stringify(done));
+  assert.equal(rows(file).length, 1);
 });
 
 test('a picture no view holds reaches the reviewer, old and new', async () => {

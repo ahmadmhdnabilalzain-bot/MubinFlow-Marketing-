@@ -10,6 +10,12 @@ import { marketingKeptAll } from "./talks-read";
  * released calendar, or a campaign of a released paid plan. */
 export type MarketingPieceOrigin = "request" | "slot" | "campaign";
 
+/** The one spelling of a calendar slot's key: with hyphens, as its
+ * documents and piece are filed. A calendar writes underscores, and so do
+ * actions already stored, so every reader passes through here too. */
+export const marketingSlotKey = (id: string): string =>
+  id.replace(/_/g, "-");
+
 /** The id of the piece's record: a request's own id; for a slot the id
  * made from the client and the slot's key; for a campaign the same with
  * the word campaign, so a campaign and a slot of one key are two pieces. */
@@ -18,7 +24,7 @@ export function marketingPieceIdOf(client: string, key: string,
   if (origin === "request") return key;
   return origin === "campaign"
     ? marketingKeyedId("piece", client, "campaign", key)
-    : marketingKeyedId("piece", client, key);
+    : marketingKeyedId("piece", client, marketingSlotKey(key));
 }
 
 /** The origin of the work on `artifact` for `key`: a request when the

@@ -36055,9 +36055,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:159",
+   "id": "org/option-sites.json:165",
    "file": "org/option-sites.json",
-   "line": 159,
+   "line": 165,
    "words": [
     "\"why\": \"says why the filed screen choices do not stand; no ",
     "option set\"},"
@@ -36069,9 +36069,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:226",
+   "id": "org/option-sites.json:232",
    "file": "org/option-sites.json",
-   "line": 226,
+   "line": 232,
    "words": [
     "\"why\": \"refuses a reply that lists sectors; no set is ",
     "shown to anyone\""
@@ -36083,9 +36083,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:259",
+   "id": "org/option-sites.json:265",
    "file": "org/option-sites.json",
-   "line": 259,
+   "line": 265,
    "words": [
     "\"why\": \"refuses a change that loses slides; writes ",
     "nothing, drops no option\""
@@ -36097,9 +36097,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:301",
+   "id": "org/option-sites.json:307",
    "file": "org/option-sites.json",
-   "line": 301,
+   "line": 307,
    "words": [
     "\"why\": \"refuses a second pick; shows no set\""
    ],
@@ -36110,9 +36110,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:340",
+   "id": "org/option-sites.json:346",
    "file": "org/option-sites.json",
-   "line": 340,
+   "line": 346,
    "words": [
     "\"why\": \"words library picks for a writer prompt; never ",
     "shown to a client\""
@@ -36124,9 +36124,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:352",
+   "id": "org/option-sites.json:358",
    "file": "org/option-sites.json",
-   "line": 352,
+   "line": 358,
    "words": [
     "\"why\": \"words the maker's picks for a writer prompt; never ",
     "shown to a client\""
@@ -36868,9 +36868,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1207",
+   "id": "org/talk-channels.json:1212",
    "file": "org/talk-channels.json",
-   "line": 1207,
+   "line": 1212,
    "words": [
     "\"why\": \"the walk's planted kind that never ends; the walk ",
     "goes red\","
@@ -36886,9 +36886,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1220",
+   "id": "org/talk-channels.json:1225",
    "file": "org/talk-channels.json",
-   "line": 1220,
+   "line": 1225,
    "words": [
     "\"why\": \"the walks' stand-in for the model: it refuses or ",
     "passes a call\","
@@ -36904,9 +36904,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1229",
+   "id": "org/talk-channels.json:1238",
    "file": "org/talk-channels.json",
-   "line": 1229,
+   "line": 1238,
    "words": [
     "\"why\": \"what a message must hold; its caller's channel ",
     "does the asking\","
@@ -36979,18 +36979,33 @@
    ]
   },
   {
-   "id": "org/talk-lifts.json:10",
+   "id": "org/talk-lifts.json:11",
    "file": "org/talk-lifts.json",
-   "line": 10,
+   "line": 11,
    "words": [
-    "\"the judge's no of taste on a take; code refusals never ",
-    "reach\","
+    "\"rule finding, which is hard and never cleared by ",
+    "\\\"stands\\\"; the brief's\","
    ],
    "kinds": "all",
    "check": "code",
    "evidence": [
     "tools/hand-over-stands.test.mjs",
-    "tools/talk-lifts.test.mjs"
+    "tools/lift-walk.test.mjs"
+   ]
+  },
+  {
+   "id": "org/talk-lifts.json:12",
+   "file": "org/talk-lifts.json",
+   "line": 12,
+   "words": [
+    "\"Arabic is never lifted over its writer's no; ",
+    "picture-judge.mjs leaves\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/hand-over-stands.test.mjs",
+    "tools/lift-walk.test.mjs"
    ]
   },
   {

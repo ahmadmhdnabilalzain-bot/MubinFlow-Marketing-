@@ -12,7 +12,6 @@
     "tools/lib/strict-answer.mjs: the shape of a reply, not its meaning.",
     "tools/lib/hard-words.mjs: a hit holds a finding from a ruling.",
     "It drops no work: the net may hold too much (the lead, LEDGER 5dp).",
-    "tools/lib/media-talk.mjs: reads the shape of the verdict line.",
     "tools/lib/build-release.mjs: picks files by their extension.",
     "tools/lib/unjudged.mjs: a judge's own words that it saw nothing; a",
     "hit makes its point no answer. It holds, and drops no work (5af).",
@@ -28,7 +27,11 @@
     "was said at all (marks, markup, a bare value), not what it means.",
     "figures-learning.ts counts a post's words to label its length;",
     "it and order-held.ts read a row's kind from its own name. No",
-    "word of a text drops or refuses anything."
+    "word of a text drops or refuses anything.",
+    "tools/lib/social-held.mjs: reads this code's own error lines (which",
+    "paid file or kept record is not whole); no word of a person's.",
+    "tools/lib/lift-seat.mjs: cuts whole lines of marks code asked a",
+    "review to carry (verdict, version, taste). No word drops a fault."
   ],
   "files": [
     "packages/marketing/src/marketing/services/figures-learning.ts",
@@ -37,6 +40,7 @@
     "tools/lib/page-seen-code.mjs",
     "tools/lib/page-seen-states.mjs",
     "tools/lib/social-film-kept.mjs",
+    "tools/lib/social-held.mjs",
     "tools/lib/work-read.mjs",
     "tools/lib/strict-answer.mjs",
     "tools/lib/hard-words.mjs",
@@ -178,6 +182,7 @@
     "tools/lib/guide-coverage.mjs",
     "tools/lib/intake-plain.mjs",
     "tools/lib/interaction-plan.mjs",
+  "tools/lib/lift-seat.mjs",
     "tools/lib/live-only.mjs",
     "tools/lib/logo-ban-colour.mjs",
     "tools/lib/logo-ban-svg.mjs",

@@ -14,8 +14,9 @@ import { locked } from "./gen-loop-lock.mjs";
 import { HELD_FOR, madeTalk, madeTalkId, NO_MAKE, stopped }
   from "./made-talk.mjs";
 import { shelfOf } from "./gen-loop-shelf.mjs";
-import { alive, askedAt, jobKey, letGo } from "./paid-jobs.mjs";
-import { atPlace } from "./paid-place.mjs";
+import { alive, askedAt, jobKey, letGo, openAtSlot } from "./paid-jobs.mjs";
+import { atPlace, placeUnder } from "./paid-place.mjs";
+import { unknownRow } from "./paid-call.mjs";
 import { askerOwes } from "./talk-asker.mjs";
 import { mostMakes } from "./make-count.mjs";
 import { unsettled } from "./talk-state.mjs";
@@ -30,6 +31,11 @@ const tagOf = (job) => jobKey(job.task, job.model ?? null,
  * by. */
 const placeOf = (ctx, n) => `${ctx.ports.folder?.dir ?? ''}:${ctx.job.id}:${
   ctx.job.place ?? ''}:${tagOf(ctx.job)}:${n}`;
+/** Whether the door holds anything of take `n`: bought or being bought,
+ * end unknown or refused. The door names it within whatever place this
+ * loop already runs in. */
+const underWay = (ctx, n) => askedAt([placeUnder(), placeOf(ctx, n)]
+  .filter(Boolean).join("/"), ctx.ports.folder?.dir);
 /** Calls in a row the vendor never accepted before the run stops. */
 export const MOST_TRIES = 3;
 const ASK = "Judge the made thing below against the same segments and its "
@@ -68,6 +74,15 @@ function refusal(ctx, message, made) {
 const allowed = (ctx) => mostMakes(ctx.record.talks.filter((t) =>
   `${t.id}#`.startsWith(`${madeTalkId(ctx.job)}#`)), MOST_MAKES);
 
+/** A send of this piece's slot that has no known end stops every other
+ * one of the slot: the task's words name a take, never a new purchase
+ * beside an unknown one. */
+function unknownBeside(ctx, n) {
+  const under = (place) => [placeUnder(), place].filter(Boolean).join("/");
+  return openAtSlot(under(`${ctx.ports.folder?.dir ?? ""}:${ctx.job.id}:${
+    ctx.job.place ?? ""}:`), under(placeOf(ctx, n)), ctx.ports.folder?.dir);
+}
+
 /** Counts make `at.n + 1`, then renders it. Null: the vendor never
  * accepted the call, so it is a try and the count is taken back. A make an
  * earlier run counted and never filed (`at.owed`) is not counted again:
@@ -76,6 +91,13 @@ async function attempt(ctx, shelf, at, steps) {
   const entry = { job: ctx.job.id, n: at.n + 1, of: allowed(ctx),
     at: new Date().toISOString() };
   const owed = at.owed === entry.n;
+  const open = unknownBeside(ctx, entry.n);
+  if (open) {
+    // however the work is now worded, the person who can release it is told
+    unknownRow(open);
+    throw refusal(ctx, "a send for this piece has no known end: nothing "
+      + "else is sent for it until it is released");
+  }
   if (!owed) shelf.count({ ...entry, plan: at.plan });
   // counted before the call: a run that dies in it has spent this make
   const prior = !shelf.take && ctx.part?.waiting?.get();
@@ -103,11 +125,14 @@ async function attempt(ctx, shelf, at, steps) {
     // held or unsent by the paid layer: nothing was bought, it is a try
     const unbought = ['refused', 'unsent'].includes(e.state);
     if (!unbought && !neverAccepted(e, sent)) {
-      // a failure with no paid job behind it: the make is used, not owed
-      if (!e.state) shelf.spent(entry);
-      // spent for good: the next run makes the take after it
-      if (!e.state && !shelf.take) {
-        ctx.part?.waiting?.put({ ...(prior || { plan: at.plan }), n: entry.n });
+      // spent only when its end is known: with something of it at the
+      // door the take is still under way, and is asked again
+      if (!e.state && !underWay(ctx, entry.n)) {
+        shelf.spent(entry);
+        if (!shelf.take) {
+          ctx.part?.waiting?.put({ ...(prior || { plan: at.plan }),
+            n: entry.n });
+        }
       }
       throw e;
     }
@@ -132,7 +157,10 @@ async function buy(ctx, shelf, at, steps) {
     let made;
     for (let tries = 1; !made?.made; tries += 1) {
       made = await attempt(ctx, shelf, at, steps);
-      if (made.error && tries >= MOST_TRIES) throw made.error;
+      // a render that gave nothing, and no error, is a try all the same
+      if (!made.made && tries >= MOST_TRIES) {
+        throw made.error ?? new Error('the render gave no make');
+      }
     }
     return made;
   });
@@ -227,10 +255,10 @@ async function madeAndJudged(ctx, shelf, sheet, steps) {
     ?? await start(ctx, shelf, sheet, steps);
   // a take counted and still under way: its place is asked again, so the
   // paid door waits for it or collects it, and never buys it twice
-  // (a holder that died with nothing at the door has spent the take)
   if (at.open) {
-    if (alive(at.open) || askedAt(placeOf(ctx, at.n),
-      ctx.ports.folder?.dir)) {
+    // (a maker alive elsewhere may not have reached the door yet)
+    if (underWay(ctx, at.n)
+      || (at.open !== process.pid && alive(at.open))) {
       at.owed = at.n;
       at.n -= 1;
     }

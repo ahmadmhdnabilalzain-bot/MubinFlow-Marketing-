@@ -9,11 +9,16 @@ import path from 'node:path';
 import { CONFIRM, verdictFaults } from './arabic-verdict.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { fileHeld, fileHeldIn, placeGone } from './held-file.mjs';
-import { openRows } from './held-rows.mjs';
+import { changeRows, openRows } from './held-rows.mjs';
+import { neverLifted } from './lift-ask.mjs';
 import { RULE_ASK, settle, talkProblems } from './talks.mjs';
 import { atHome } from './talk-home.mjs';
 import { onNewWork, Refused } from './talk-ruling.mjs';
 import { holds } from './talk-say.mjs';
+import { sentBack, unlifted, waits }
+  from './talk-state.mjs';
+import { bare, holding } from './same-words.mjs';
+import { superseded } from './talk-superseded.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const ARABIC_SEAT = 'arabic-editor';
@@ -41,6 +46,8 @@ const parsed = (text) => {
 export function arabicSpec({ id, writer, about, shown, save, read, mend,
   say, open, work }) {
   return { id, channel: 'arabic-pass', opener: writer,
+    lift: neverLifted('a fault about Arabic words is hard; new wording '
+      + 'that passes frees it, or the ruling "change it"'),
     answerer: ARABIC_SEAT, event: 'opener', about, handed: shown, save, read,
     material: work,
     again: (_w, t) => mend('', t),
@@ -121,6 +128,7 @@ async function talked(run, file) {
   // and the Account Manager is told
   const stop = (why, cause) => {
     run.tell(spec.id, why);
+    run.renew(spec.id);
     return new Error(why, cause && { cause });
   };
   let t;
@@ -131,6 +139,29 @@ async function talked(run, file) {
   if (open.length) throw stop(open.join('; '));
   run.passed();
   return kept.r;
+}
+
+/** New wording passed: an earlier talk held on these lines is replaced by
+ * it, and its row ends (no ruling ever lifted it). */
+function replace({ dir, file, piece, same, by }) {
+  for (const row of openRows(file)) {
+    const name = /^arabic-pass:gate:([\w-]+)/.exec(row.talk ?? '')?.[1];
+    const at = name && path.join(dir, `${name}.json`);
+    if (row.piece !== piece || !row.places?.some(same)
+      || row.talk === by || !fs.existsSync(at)) continue;
+    const kept = JSON.parse(fs.readFileSync(at, 'utf8'));
+    const i = kept.talks.findIndex((t) => t.id === row.talk);
+    const t = kept.talks[i];
+    if (i < 0 || !(unlifted(t) || sentBack(t) || (by && waits(t)))) continue;
+    kept.talks[i] = superseded(t, by ?? 'new wording that passed');
+    writeAtomic(at, `${JSON.stringify(kept, null, 2)}\n`);
+    changeRows(file, row.order, row.matter, () => null);
+    // the place's one row is the newer talk's, with how often renewed
+    if (by) {
+      changeRows(file, row.order, by, (r) => (
+        { ...r, again: (row.again ?? 0) + 1 }));
+    }
+  }
 }
 
 /** Where the gate's row lies, and what its lines are of: the words may
@@ -144,9 +175,10 @@ function placed({ dir, order, job = null, piece, places, whole }, sent) {
   const same = (p) => at.includes(p);
   const rows = order ? { rows: order } : { dir };
   const file = order ?? path.join(dir, 'order.json');
+  const home = { ...rows, job, piece, data: { places: at },
+    reason: `Lines: ${lines}` };
   return {
-    home: { ...rows, job, piece, data: { places: at },
-      reason: `Lines: ${lines}` },
+    home,
     /** Files the row, in the place of one for the same lines' place. */
     tell(matter, why) {
       placeGone(where, piece, same, matter);
@@ -156,9 +188,33 @@ function placed({ dir, order, job = null, piece, places, whole }, sent) {
         places: at, why: `${why}. Lines: ${lines}` };
       return order ? fileHeld(order, row) : fileHeldIn(dir, row);
     },
+    /** Refused again: this talk's row takes over the place's. */
+    renew: (by) => {
+      if (dir) replace({ dir, file, piece, same, by });
+    },
     /** The gate closed well here: a piece read whole holds nothing. */
-    passed: () => placeGone(where, piece, whole ? () => true : same),
+    passed: () => {
+      const over = whole ? () => true : same;
+      if (dir) replace({ dir, file, piece, same: over });
+      placeGone(where, piece, over);
+    },
   };
+}
+
+/** The kept talk of `writer` that still holds these very lines but for
+ * spaces, case and punctuation; its lines are the ones judged. */
+function refusedFile(dir, writer, sent) {
+  if (!fs.existsSync(dir)) return null;
+  for (const name of fs.readdirSync(dir)) {
+    if (!/^talk-arabic-gate-[0-9a-f]+\.json$/.test(name)) continue;
+    const file = path.join(dir, name);
+    const kept = keptJson(file, 'kept Arabic talk', { dir });
+    if (kept?.sent && kept.writer === writer && holding(kept.talks)
+      && bare(kept.sent) === bare(sent)) {
+      return file;
+    }
+  }
+  return null;
 }
 
 /** `gate(lines, ...rest)` with the writer's own word on whatever it
@@ -171,8 +227,8 @@ export const writerGate = (gate, opts) => async (sent, ...rest) => {
   const { writer = 'copywriter', dir, say = gate.say?.(...rest),
     changes = true } = where;
   const held = placed(where, sent);
-  const file = path.join(dir, `talk-arabic-gate-${shaOf([writer, sent])}`
-    + '.json');
+  const file = refusedFile(dir, writer, sent) ?? path.join(dir,
+    `talk-arabic-gate-${shaOf([writer, sent])}.json`);
   let kept = keptJson(file, 'kept Arabic talk', { dir });
   if (!kept) {
     const r = await gate(sent, ...rest);
@@ -180,13 +236,16 @@ export const writerGate = (gate, opts) => async (sent, ...rest) => {
       held.passed();
       return r;
     }
-    kept = { first: r, r, open: [] };
+    kept = { first: r, r, open: [], writer, sent };
   }
   kept.talks ??= [];
+  // the judged lines stand: a respaced copy of them is them
+  const judged = kept.sent ?? sent;
   if (!say) throw new Error('the Arabic gate changed or refused words and '
     + 'no writer seat is there to confirm it: nothing goes on');
-  const out = await talked({ gate, rest, sent, writer, say, kept,
-    tell: held.tell, passed: held.passed, home: held.home }, file);
+  const out = await talked({ gate, rest, sent: judged, writer, say, kept,
+    tell: held.tell, renew: held.renew, passed: held.passed,
+      home: held.home }, file);
   // a refusal the writer accepted stays on record, and is not replayed:
   // a later run asks the gate again
   if (!out.approved) fs.renameSync(file, file.replace(/json$/, 'refused.json'));

@@ -96,6 +96,21 @@ describe("youtube figures", () => {
     expect(p.posts.map((x: any) => x.id)).toEqual(["v1"]);
     expect(p.complete).toBe(false);
   });
+  it("stops with an error when a page token comes back again", async () => {
+    let pages = 0;
+    const s = scripted(
+      (r) => r.url.includes("/channels?") ? channel() : undefined,
+      // counted, so a loop fails here and never hangs
+      (r) => r.url.includes("/playlistItems?")
+        ? items([], (pages += 1) > 20 ? undefined : "SAME") : undefined,
+      (r) => r.url.includes("/videos?") ? vids : undefined);
+    const { f } = await ready(s as any);
+    const p: any = await f.posts("c", { platform: "youtube",
+      handle: "madeup", since: "2026-11-15T00:00:00Z", max: 2 });
+    expect(p).toMatchObject({ ok: false, code: "provider-error" });
+    expect(p.message).toContain("page token");
+    expect(pages).toBe(2);
+  });
   it("can read YouTube only with the header known and a key", async () => {
     const s = route();
     const { f } = await ready(s);

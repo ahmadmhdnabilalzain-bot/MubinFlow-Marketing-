@@ -5,9 +5,12 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { marketingHeldAlarm }
+import { marketingHeldAlarm, marketingShown }
   from "@payroll/marketing/marketing";
 import type { ProdHost } from "./build";
+import { ownOrderClient }
+  from "@payroll/marketing-worker-service/own-order";
+import { ownerOfJob } from "./job-owner";
 import type { RunnerStep } from "./runner-steps";
 
 type Row = { kind?: string; order?: string | null; matter?: string;
@@ -25,17 +28,21 @@ const OWN = "us";
 
 const clientOf = (at: string): string => {
   const parts = at.split(path.sep);
-  const i = parts.indexOf("clients");
+  // a client's folder, or its social pieces' (`pieces/<client>/<order>`)
+  const i = parts.findIndex((x) => x === "clients" || x === "pieces");
   return i < 0 ? OWN : parts[i + 1] ?? OWN;
 };
 
-/** True where the folder of the list, or the one a `people` folder lies
- * in, holds an order: that order's run tells of it. */
-function ordered(file: string): boolean {
+/** The folder a list speaks for: its own, or the one a `people` folder
+ * lies in. */
+const folderOf = (file: string) => {
   const dir = path.dirname(file);
-  const own = path.basename(dir) === "people" ? path.dirname(dir) : dir;
-  return fs.existsSync(path.join(own, "order.json"));
-}
+  return path.basename(dir) === "people" ? path.dirname(dir) : dir;
+};
+
+/** True where that folder holds an order: the order's run tells of it. */
+const ordered = (file: string) =>
+  fs.existsSync(path.join(folderOf(file), "order.json"));
 
 /** Every held list under `root` that no order's run reads. */
 const lists = (root: string): string[] => fs.existsSync(root)
@@ -65,12 +72,45 @@ async function unreadOf(h: ProdHost, client: string, file: string) {
   return got.records;
 }
 
+/** The server does not run our own order, which the tools open: an answer
+ * alone moves nothing, so its row says how it is run again. */
+const AGAIN = " Our own order: after answering, run it again with "
+  + "node --import tsx tools/social-order-run.mjs next --spend";
+
+/** A row's words, within the alarm's own room. */
+const saying = (words: string, own: boolean) => own
+  ? marketingShown(words, 400 - AGAIN.length) + AGAIN : words;
+
 async function raise(h: ProdHost, client: string, subject: string,
-  what: string, figures: string, at: string) {
+  what: string, figures: string, at: string, order?: string) {
   if (!await marketingHeldAlarm(h.ports.store, client, subject, what,
-    figures, at, "run")) {
+    figures, at, "run", undefined, undefined, undefined, undefined,
+    order)) {
     throw new Error(`no alarm could be raised: ${figures}`);
   }
+}
+
+type Release = (dir: string, job: string, said: { matter: string;
+  words: string; by: string }) => Promise<unknown>;
+
+/** A person's answer on a row's alarm releases the row, once: the alarm
+ * is closed with it, so no later pass releases (or buys) again. A "do
+ * not" releases nothing. */
+async function carry(h: ProdHost, client: string, subject: string,
+  dir: string, job: string, matter: string) {
+  const got = await h.ports.store.get(client, "alarm",
+    `talk-held/${subject}`);
+  if (!got.ok) return;
+  const { answer, closedAt } = got.record;
+  const no = ["stop", "do-not-send"].includes(answer?.reply?.do ?? "");
+  if (!answer || closedAt || no) return;
+  const { releasePiece } = await import(path.join(REPO,
+    "tools/lib/social-held.mjs")) as { releasePiece: Release };
+  await releasePiece(dir, job, { matter, words: answer.words,
+    by: answer.by });
+  const w = await h.ports.store.replace(client, "alarm",
+    { ...got.record, closedAt: h.time.iso() }, got.version);
+  if (!w.ok) throw new Error(w.message);
 }
 
 /** Raises each row's alarm; their subjects go into `live`. A list that
@@ -97,9 +137,18 @@ async function tell(h: ProdHost, root: string, file: string,
     if (r.kind !== "held" || !r.at) continue;
     const job = r.order ?? "job unknown";
     const subject = `${rowsPrefix(file)}${job} ${r.matter} ${r.at}`;
-    live.add(subject);
-    await raise(h, client, subject, `job ${job}`, `job ${job}: ${r.why}`,
-      r.at);
+    // a folder of no client: the order says whose the row is
+    const found = client === OWN && r.order
+      ? await ownerOfJob(h, r.order) : client;
+    const owner = found ?? OWN;
+    live.add(`${owner} ${subject}`);
+    const words = `job ${job}: ${found ? "" : "owner not found: "}${r.why}`;
+    await raise(h, owner, subject, `job ${job}`, saying(words,
+      ownOrderClient(job) !== undefined), r.at, r.order ?? undefined);
+    if (r.order && r.matter) {
+      await carry(h, owner, subject, folderOf(path.join(root, file)),
+        r.order, r.matter);
+    }
   }
 }
 
@@ -112,7 +161,7 @@ async function closeGone(h: ProdHost, live: Set<string>) {
   for (const client of all.clients) {
     const got = await h.ports.store.list(client, "alarm", (a) =>
       a.kind === "talk-held" && !a.closedAt && /^(list|unread) /
-        .test(a.subject) && !live.has(a.subject)
+        .test(a.subject) && !live.has(`${client} ${a.subject}`)
       && !kept.some((p) => a.subject.startsWith(p)));
     if (!got.ok) throw new Error(got.message);
     for (const { record, version } of got.records) {

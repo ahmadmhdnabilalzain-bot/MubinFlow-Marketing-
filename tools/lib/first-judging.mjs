@@ -6,6 +6,7 @@
 // the judge is asked. Nothing made is bought again for it. A mark still
 // `open` is a run that died asking, not a silent judge: the next run goes
 // on at once, and the paid-answer door reads back or holds that asking.
+import fs from 'node:fs';
 import path from 'node:path';
 import { LoopRefusal } from './gen-loop-config.mjs';
 import { rowsFor } from './gen-loop-part.mjs';
@@ -47,6 +48,18 @@ function due({ since, last }, now) {
   return now >= since + dueAfter(n) * 60_000;
 }
 
+/** A person released `matter`: its first judging under `dir` waits for no
+ * clock. Marked open, as an asking nobody answered: the next run asks. */
+export function askNow(dir, matter) {
+  const at = path.join(dir, 'judging');
+  if (!fs.existsSync(at)) return;
+  for (const f of fs.readdirSync(at).filter((n) => n.endsWith('.json'))) {
+    const count = waitingAt(path.join(at, f));
+    const work = count.get();
+    if (work?.matter === matter) count.put({ ...work, open: true });
+  }
+}
+
 /** `judge()`'s faults; a throw where it has not judged yet. */
 export async function judgedOnClock(ctx, shelf, judge) {
   const count = countOf(ctx, shelf);
@@ -56,7 +69,8 @@ export async function judgedOnClock(ctx, shelf, judge) {
     row(ctx, failed.why);
     throw waits(ctx, 'the first judging is waiting for its clock');
   }
-  const asked = { n: (failed?.n ?? 0) + (failed?.open ? 0 : 1),
+  const asked = { matter: madeTalkId(ctx.job),
+    n: (failed?.n ?? 0) + (failed?.open ? 0 : 1),
     since: failed?.since ?? now, last: now,
     why: 'the first judging did not come through' };
   row(ctx, asked.why);

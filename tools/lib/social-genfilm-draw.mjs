@@ -14,6 +14,7 @@ import { ruledTake } from './people-brief.mjs';
 import { pictureKey } from './picture-identity.mjs';
 import { hearOnce, takeFiles, turnTake } from './people-shoot.mjs';
 import { pictureModel } from './people-render.mjs';
+import { onlyKept } from './paid-place.mjs';
 
 /** A part that cannot be made: the film waits and says why. */
 export class Held extends Error {}
@@ -83,6 +84,19 @@ function nextAsk(k, row, prompt, refs, ruled) {
     : prompt };
 }
 
+/** A counted take with no file, as the paid door still has it: saved, or
+ * sent and collected, with nothing sent for it. Null where the door has
+ * nothing: only then is it lost. */
+async function atDoor(look) {
+  const found = {};
+  try {
+    return await onlyKept(found, look);
+  } catch (e) {
+    if (!found.none) throw e;
+    return null;
+  }
+}
+
 /** One judged picture, else the film is held. Takes are counted first. */
 async function judgedPicture(k, what, name, { kind, prompt, entry,
   refs = [] }) {
@@ -118,8 +132,11 @@ async function judgedPicture(k, what, name, { kind, prompt, entry,
   const make = (work) => {
     const ask = nextAsk(k, row, prompt, refs, had);
     return async () => {
-      const got = await parts.picture({ kind, entry, ...ask, piece: k.id, work,
-        same: refs.length > 0, shape: shapeOfFilm(k.film) });
+      // the piece is the picture wanted, not the film: candidates that
+      // share their words are each their own purchase
+      const got = await parts.picture({ kind, entry, ...ask, work,
+        piece: `${k.id} ${name}`, same: refs.length > 0,
+        shape: shapeOfFilm(k.film) });
       return { ...got, prompt: got.prompt ?? ask.prompt };
     };
   };
@@ -128,12 +145,10 @@ async function judgedPicture(k, what, name, { kind, prompt, entry,
   for (let n = (row.from ?? 0) + 1; n <= row.n; n += 1) {
     const there = files.filed(`${n}`);
     const work = !there && parts.talk?.waiting?.(talk, `${name}#${n}`);
-    if (!there && !work) {
-      lost += 1;
-      continue;
-    }
-    const t = await look(n, there ? undefined : make(work));
-    if (t.verdict.believed) return t.bytes;
+    const t = there || work ? await look(n, there ? undefined : make(work))
+      : await atDoor(() => look(n, make()));
+    if (!t) lost += 1;
+    else if (t.verdict.believed) return t.bytes;
   }
   for (let may = mayTake(k, name, row); may; may = mayTake(k, name, row)) {
     const next = make(may.work);
@@ -212,7 +227,9 @@ async function faceFor(k, c, i, lead) {
       put(k, name, bytes);
       good.push(bytes);
     } catch (e) {
-      if (!(e instanceof Held) && !e.held) throw e;
+      // a candidate whose answer was lost keeps its row and is not
+      // replaced: the judge chooses among those that came
+      if (!(e instanceof Held) && !e.held && e.state !== 'lost') throw e;
       last = e;
     }
   }

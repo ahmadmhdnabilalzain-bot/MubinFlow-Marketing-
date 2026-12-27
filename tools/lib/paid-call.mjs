@@ -11,7 +11,8 @@ import { fileHeldIn, rowGoneIn } from './held-file.mjs';
 import { LOST } from './paid-asks.mjs';
 import fs from 'node:fs';
 import { marking } from './paid-mark.mjs';
-import { placeNow, placeUnder } from './paid-place.mjs';
+import { collecting, lookingOnly, placeNow, placeUnder }
+  from './paid-place.mjs';
 import { badBytes } from './paid-bytes.mjs';
 import { claim, letGo, PAID_KEEP_MS, paidDirFor, paidJobsDir, savedPaid,
   savePaid }
@@ -40,6 +41,11 @@ export function holdRow(matter, why, at = home()) {
   }
 }
 
+/** The row of a send that went out with no known end, where whoever is
+ * refused beside it finds none: its release is the only way on. */
+export const unknownRow = ({ key, home: at }) =>
+  holdRow(`paid:${key}`, LOST, at);
+
 const freed = (matter, at = home()) => at && rowGoneIn(at.dir, matter);
 
 /** A person's release, whatever held the send: exactly one more may go,
@@ -50,7 +56,10 @@ export function releasePaid(matter, dir = paidJobsDir()) {
   try {
     const rec = open.rec;
     if (rec && !rec.job && !rec.saved) {
-      open.put({ released: true, failed: MOST_FAILED - 1 });
+      // whose it is stays on the record: it is found by it, take and all
+      const { home: of, how, place, piece, placed, asked } = rec;
+      open.put({ home: of, how, place, piece, placed, asked,
+        released: true, failed: MOST_FAILED - 1 });
     }
   } finally {
     open.done();
@@ -182,9 +191,14 @@ async function sendOnce(x, rec) {
  * lengths, units, why } }. Returns { state, files, units, why, no, after
  * (sent after a release) }. */
 async function ordered(x) {
-  const rec = x.open.rec ?? {};
+  let rec = x.open.rec ?? {};
   // one name, one request: another's answer is never served for it
-  if (rec.asked && x.asked && rec.asked !== x.asked) {
+  // (other words collect what was bought and is not filed yet)
+  const changed = rec.asked && x.asked && rec.asked !== x.asked;
+  const paid = rec.job || rec.saved || rec.unknown;
+  // a try that bought nothing holds nothing against other words
+  if (changed && !paid) rec = { failed: rec.failed, released: rec.released };
+  if (changed && paid && !(collecting() && (rec.job || rec.saved))) {
     const why = 'what is on file under this name was asked with other words '
       + 'or files: held, nothing served and nothing bought';
     x.row(why);
@@ -213,6 +227,12 @@ async function ordered(x) {
   } else if (x.failed >= MOST_FAILED && !rec.released) {
     x.row(rec.why);
     return refusal('failed', rec.why);
+  }
+  const look = lookingOnly();
+  if (look) {
+    look.none = true;
+    return refusal('unsent', 'nothing is on file for this take, and it was '
+      + 'only looked for');
   }
   for (;;) {
     const got = await sendOnce(x, rec);

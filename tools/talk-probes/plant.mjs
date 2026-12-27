@@ -260,6 +260,10 @@ export async function step(fn, read = () => '', again) {
   seen.step = failed ? String(failed.message || failed)
     : String(await read(got) ?? '');
   if (again) {
+    seen.rows0 = heldRows().length;
+    const team = `${process.env.MF_JOBS_ROOT}/held.json`;
+    seen.team0 = fs.existsSync(team)
+      ? JSON.parse(fs.readFileSync(team, 'utf8')).length : 0;
     if (mode()?.startsWith('late')) seen.released += await released();
     // TALK_NOWAIT: the list's own test leaves a listed kind unmoved
     const due = quiet() || (stops() && !process.env.TALK_NOWAIT
@@ -275,6 +279,7 @@ export async function step(fn, read = () => '', again) {
     if (mode()?.startsWith('twice')) await once(again === SAME ? fn : again,
       read);
     seen.again = await worded(again === SAME ? fn : again, read);
+    seen.self = seen.again === '';
     // a side silent past the clock's asking: a row stands, and its own way
     // out, the account manager's answer, must end it
     if (quiet() && seen.again && heldRows().length) {
@@ -325,7 +330,10 @@ export function plant(fn) {
     const again = rerun && made && (had.get(given) ?? 0) < (paid.get(given)
       ?? 0);
     if (rerun && made) add(had, given);
-    if (rerun && made && (!stops() || again)) {
+    // the two seats of a "stands" are asked when the ruled talk ends, so a
+    // first asking here is no second purchase; the same one again is
+    const seats = given.includes('--- the sentences ---');
+    if (rerun && made && (again || (!stops() && !seats))) {
       seen.remade += 1;
       seen.made.push(given.slice(0, 160));
       if (given.includes(MARK)) seen.ruledMade += 1;

@@ -3,6 +3,7 @@
 // taken away. A floor piece goes by its verdict file (talk-reopen.mjs),
 // which asks its maker; one still held keeps its row under a new time.
 // `said.clock`: nobody answered; a silent talk is only asked again.
+import { wakeMet } from './page-met-wait.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { paidDirFor } from './paid-jobs.mjs';
@@ -10,6 +11,7 @@ import { withFile } from './file-lock.mjs';
 import { reopenAny } from '../talk-reopen.mjs';
 import { changeRows, heldDirs, openRows, teamRoot }
   from './held-rows.mjs';
+import { askNow } from './first-judging.mjs';
 import { grant } from './paid-pictures.mjs';
 import { releasePaid } from './paid-call.mjs';
 import { refreshTalks } from './talk-seat.mjs';
@@ -18,10 +20,12 @@ import { afterRelease } from './held-join.mjs';
 import { releasePaid as releasePaidFile } from './needed-file.mjs';
 import { heldList, writeList } from './held-list.mjs';
 import { held, reasked, reopen, silent } from './talk-ruling.mjs';
-import { superseded } from './talk-superseded.mjs';
+import { handedBack, superseded } from './talk-superseded.mjs';
+import { unlifted } from './talk-state.mjs';
 import { keepJson, readKept } from './talks.mjs';
 import { talkAt } from './team-rows.mjs';
 import { talkMatter } from './picture-client.mjs';
+import { refuseAnswered } from './release-guard.mjs';
 
 const isTalk = (v) => typeof v.id === 'string' && Array.isArray(v.turns)
   && typeof v.state === 'string';
@@ -63,10 +67,23 @@ function released(value, how, done) {
     }
     if (value.readStopped !== undefined
       && value.id.split(':')[1] === how.matter) return heard(value, how, done);
+    // replaced, whatever replaced it, and released by name: the person has
+    // judged it, unless a "no" is owed on the very bytes it would pass
+    const refused = value.owedNo && (value.latest ?? value.content)
+      === value.content;
+    if (value.replacedBy && !value.judged && how.matter
+      && !refused && how.wanted(value.id)) {
+      return { ...heard(value, how, done), judged: `released by ${how.by}` };
+    }
     // two works under one name: the release ends the older talk
     if (value.unclear && how.wanted(value.id)) {
       done.push(value.id);
       return superseded(value, `the release of ${how.by}`);
+    }
+    // a "stands" that lifted nothing: the finding goes back to its maker
+    if (unlifted(value) && how.wanted(value.id)) {
+      done.push(value.id);
+      return handedBack(value, how);
     }
     // a run that died while asking again left neither hold nor answer
     const shut = held(value) || value.turns.at(-1)?.reasked;
@@ -227,6 +244,8 @@ async function chatHeld(dir, matter, chat) {
  * `seats.chat` what a chat talk is asked with. */
 export async function releaseRow(orderFile, job, said, seats) {
   const { matter, words, by } = said;
+  refuseAnswered(orderFile, job, said);
+  if (!said.clock) wakeMet(orderFile, matter);
   // a paid send with no answer: the release lets one more go
   if (matter?.startsWith('paid:')) {
     releasePaid(matter, paidDirFor(path.dirname(orderFile)));
@@ -260,6 +279,10 @@ export async function releaseRow(orderFile, job, said, seats) {
     }
   }
   const dirs = heldDirs(orderFile, job);
+  // a person asks at once: no clock holds a judging back after that
+  if (!said.clock) {
+    for (const d of [path.dirname(orderFile), ...dirs]) askNow(d, matter);
+  }
   // a talk a dead run left open keeps its one row until it closes: the
   // clock only starts its step again, and its look never takes away a row
   // that waits on the spend gate

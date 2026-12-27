@@ -3,7 +3,9 @@
 // own seat, the "received and usable" talk, and a talk file on disk.
 // `say(role, step, task, channel)` asks the seat of `role` and answers its
 // text; the call it makes names that channel.
+import { stillHolds } from './talk-state.mjs';
 import { HONEST } from './strict-answer.mjs';
+import { liftSeat } from './lift-seat.mjs';
 import { talkRow } from './talk-row.mjs';
 import { atHome } from './talk-home.mjs';
 import { waitingAt } from './waiting-work.mjs';
@@ -48,6 +50,7 @@ export const caseText = (t) => {
 
 /** `rule` and `have` of a talk, each asked of its own seat. */
 export const bossTalk = (say) => ({
+  lift: liftSeat((s, task, ch) => say(s, 'rule', task, ch)),
   rule: (t) => say(t.ruler, 'rule', `${RULE}\n\n${caseText(t)}`, t.channel),
   have: (who, t) => say(who, 'have', `${HAVE}\n\n${t.answer}`, t.channel),
 });
@@ -55,7 +58,7 @@ export const bossTalk = (say) => ({
 /** The id of the talk on this matter: the open one, else the next. */
 export function nextTalkId(talks, prefix) {
   const mine = talks.filter((t) => t.id.startsWith(`${prefix}#`));
-  const open = mine.find(unsettled);
+  const open = stillHolds(mine)[0];
   return open ? open.id : `${prefix}#${mine.length + 1}`;
 }
 
@@ -159,7 +162,7 @@ export const readBy = async (say, who, material, channel) => verdictOf(
  * left held throws TalkHeld; `handlesHeld` is a caller's reason for taking
  * it instead, and dealing with it itself. */
 export async function received(talks, { prefix, channel, maker, director,
-  material, say, redo, act, save, handlesHeld }) {
+  material, say, redo, act, save, handlesHeld, lift }) {
   // one ruling buys one redo, and only new material carries it out
   const made = act ?? onNewWork(material, async (order) => {
     await redo(order, true);
@@ -175,7 +178,7 @@ export async function received(talks, { prefix, channel, maker, director,
     act: checked(made, (t, said) => askerCheck(t,
       (task) => say(maker, 'confirm', task, channel),
       { work: material(), said }, save)),
-    ...bossTalk(say) }));
+    ...bossTalk(say), ...(lift && { lift }) }));
   // a caller that handles it keeps the row, not the throw
   if (handlesHeld && unsettled(talk)) talkRow(talk);
   return handlesHeld ? talk : unheld(talk);

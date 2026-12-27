@@ -2,6 +2,7 @@
 // refusals: a carousel is not pictured without its slides, and a
 // stand-in is not a piece; a picture already paid for is used
 // again when the same prompt is asked, so a retry does not pay twice.
+import { keeping } from './paid-piece.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -47,8 +48,12 @@ const whole = (b) => (b.subarray(0, 4).toString('hex') === PNG
 async function paidFor(file, make) {
   const had = boughtBytes(file, 'kept picture', null, whole);
   if (had) return { bytes: had, standIn: false };
-  const r = await make();
-  if (!r.standIn) keepBought(file, r.bytes);
+  const r = await keeping(file, make);
+  if (!r.standIn) {
+    keepBought(file, r.bytes);
+    // its own file is on disk: the paid piece is filed (paid-piece.mjs)
+    r.stored?.();
+  }
   return r;
 }
 
@@ -68,13 +73,13 @@ function keptSeer(see, fileOf) {
   });
 }
 
-/** `make(c, o, w, words, id)` pays the picture maker; `finish(c, o, id, w, r)`
- * lays the picture out. `cover(c, o, w)`: a picture drawn from the client's
- * own screens, or nothing. `scenes(c, o, w, cover, keep, pin)`: the
- * pictures of the slides that carry their own. `monitors(c, o)`: { desktop,
- * see } of the screens laid on photographed monitors. `chosen(c, o, w)`:
- * the take locked as the cover, or null. `standIns`: may a
- * labelled stand-in pass as a piece? */
+/** `make(c, o, w, words, id, take)` pays the picture maker;
+ * `finish(c, o, id, w, r)` lays the picture out. `cover(c, o, w)`: a
+ * picture drawn from the client's own screens, or nothing.
+ * `scenes(c, o, w, cover, keep, pin)`: the pictures of the slides that
+ * carry their own. `monitors(c, o)`: { desktop, see } of the screens laid
+ * on photographed monitors. `chosen(c, o, w)`: the take locked as the
+ * cover, or null. `standIns`: may a labelled stand-in pass as a piece? */
 export function pictureSteps({ make, finish, dir, standIns, cover,
   scenes, monitors, chosen, own }) {
   const picture = async (c, o, id, w, pre) => {
@@ -91,7 +96,7 @@ export function pictureSteps({ make, finish, dir, standIns, cover,
       const r = await paidFor(fileOf('shot', `${w.kind} ${w.picture}${
         w.design?.base ? ` mend ${w.design.base}` : ''}${
         words && ' monitors'}${n ? ` take ${n}` : ''}`),
-      () => make(c, o, w, words, id));
+      () => make(c, o, w, words, id, n));
       return { ...r, blank: r.bytes };
     });
     // a cover of the client's own screens is drawn free, never bought
