@@ -162,17 +162,11 @@ export async function finishPost({ id, w, r, dir, draw, layout,
   }
   const d = await draw({ id, d: w.design, art: r.bytes, standIn:
     r.standIn, dir, ...ctx });
-<<<<<<< HEAD
   // a design the order asks for that fails is a failure: the clock tries
   // again and then it is held, never sent as the plain picture
   if (!d.ok) throw new Error(`the design asked for failed: ${
     d.reasons.join('; ')}`);
-  return { files: d.files, standIn: r.standIn, design: {
-=======
-  if (!d.ok) return { files: plain(), standIn: r.standIn, unsent: r.unsent,
-    design: { skipped: d.reasons } };
   return { files: d.files, standIn: r.standIn, unsent: r.unsent, design: {
->>>>>>> 7e6728b29f
     ...d.design, ...(w.design.seed ? { seed: w.design.seed } : {}),
     ...(w.design.people ? { people: r.character ?? true } : {}) } };
 }
