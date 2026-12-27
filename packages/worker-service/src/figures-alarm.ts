@@ -45,7 +45,8 @@ export async function answerAlarm(d: FigureDeps, client: string,
     const w = await marketingAnswerAlarm(tx, client, kind, subject, at,
       by, { ...a,
         words: a.words.trim() || a.reply?.do || "-" });
-    return w.ok ? marketingOk({})
+    // words noted on the open row are committed, not rolled back
+    return w.ok || w.noted ? marketingOk({})
       : marketingRefuse("already-decided", w.why);
   });
   if (!r.ok) return false;

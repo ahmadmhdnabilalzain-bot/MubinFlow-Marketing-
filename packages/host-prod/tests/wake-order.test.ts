@@ -114,6 +114,18 @@ describe("a given-up order whose held row is answered", () => {
       expect(w.count().ran).toBe(ran + 1);
     }, 60_000);
 
+  it("takes no try for words alone on a run row, which are noted",
+    async () => {
+      const w = await world();
+      w.hold("talk-1");
+      await w.gaveUp();
+      const ran = w.count().ran;
+      await w.answerRow("talk-held", `run ${ORDER} talk-7 x`,
+        { order: ORDER }, false).catch(() => undefined);
+      for (let n = 0; n < 9; n++) await w.tick(1);
+      expect(w.count().ran).toBe(ran);
+    }, 60_000);
+
   const rows: [Kind, string, string][] = [
     ["talk-held", `run ${ORDER} talk-8 x`, ORDER],
     ["talk-held", "run C-0007-J002 talk-9 x", ORDER],

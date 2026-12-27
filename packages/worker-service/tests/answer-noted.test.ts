@@ -21,5 +21,7 @@ describe("answering through the service", () => {
         ...(goOn ? { goOn: true as const } : {}) })).toBe(yes);
       const got = await store.get(C, "alarm", `${kind}/${subject}`);
       expect(got.ok && got.record.answer !== undefined).toBe(yes);
+      // words that are no yes are kept on the row, not rolled back
+      expect(got.ok && got.record.noted?.length).toBe(yes ? undefined : 1);
     });
 });
