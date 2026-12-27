@@ -16,8 +16,7 @@ const KINDS = [["consent words a", "a new yes from the client"],
   ["picture a", "your answer with settled"],
   ["sent back a", "a new version of the post"],
   ["past allowance a", "your answer with settled"],
-  ["unchanged a", "your answer with settled"],
-  ["maker a", "the maker handing in"]] as const;
+  ["unchanged a", "your answer with settled"]] as const;
 
 describe("every kind of client row", () => {
   it.each(KINDS)("%s says what settles it and stays when answered",
@@ -38,6 +37,22 @@ describe("every kind of client row", () => {
       expect(rows[0]!.figures).toContain(settles);
       expect(rows[0]!.answer?.words).toBe("I rang them.");
       expect(rows[0]!.closedAt).toBeUndefined();
+    });
+
+  it("a row that holds work takes no answer that is only a note",
+    async () => {
+      const t = await rig();
+      const store = t.r.ports.store;
+      await marketingClientRow(store, CLIENT, "maker a", "Held.", AT);
+      expect(await marketingAnswerAlarm(store, CLIENT, "talk-held",
+        "maker a", AT, "account-manager",
+        { kind: "action", words: "I rang them." })).toMatchObject(
+        { ok: false });
+      const l = await store.list(CLIENT, "alarm");
+      const row = l.ok ? l.records[0]!.record : undefined;
+      expect(row?.figures).toContain("the maker handing in");
+      expect(row?.answer).toBeUndefined();
+      expect(row?.closedAt).toBeUndefined();
     });
 
   it("an answered row closes once the thing has happened", async () => {
