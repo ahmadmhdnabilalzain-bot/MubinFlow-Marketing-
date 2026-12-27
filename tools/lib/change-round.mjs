@@ -111,11 +111,10 @@ async function make(c, w, cr, request) {
 
 /** The one row of a round no clock takes further: go on buys one more. */
 function hold(c, cr, why) {
-  save(c, { stopped: true });
-  closeGateRow({ file: c.file, matter: reviewMatter(cr.round) });
   gateRow({ file: c.file, job: c.jobNumber, seat: 'account-manager',
     matter: reviewMatter(cr.round),
     why: `round ${cr.round} of the change ${why}.` });
+  save(c, { stopped: true });
   return { ok: true, note: 'change-round: held' };
 }
 
@@ -183,11 +182,11 @@ async function pictured(c, cr, request) {
   } catch (e) { got = { wait: e.message }; }
   if (got.wait) return wait(c, cr, 'creative-director', got.wait);
   if (got.hold) {
-    save(c, { stopped: true });
     gateRow({ file: c.file, job: c.jobNumber, seat: 'account-manager',
       matter: pictureMatter(cr.round),
       why: `round ${cr.round} of the change: ${got.hold}.` });
     owe(c.file, `waiting/change-picture/${cr.round}`, 'askInChat');
+    save(c, { stopped: true });
     return { ok: true, note: 'change-round: held' };
   }
   cr.pictured = true;

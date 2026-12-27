@@ -5,8 +5,12 @@ import { readOrderFile, writeOrderFile } from './hand-edit.mjs';
 
 /** `line`: 'asItWas' or 'askInChat' (order-texts.ts). */
 export function owe(file, key, line) {
-  const order = readOrderFile(file);
+  writeOrderFile(file, owing(readOrderFile(file), key, line));
+}
+
+/** `order` with the line owed, for a caller's own write. */
+export function owing(order, key, line) {
   const had = order.changeOwed ?? [];
-  if (had.some((x) => x.key === key)) return;
-  writeOrderFile(file, { ...order, changeOwed: [...had, { key, line }] });
+  return had.some((x) => x.key === key) ? order
+    : { ...order, changeOwed: [...had, { key, line }] };
 }

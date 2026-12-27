@@ -6,10 +6,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
 import { closeGateRow, gateRow } from './gate-row.mjs';
-import { owe } from './change-owed.mjs';
+import { owing } from './change-owed.mjs';
 import { readOrderFile, writeOrderFile } from './hand-edit.mjs';
 import { oneBuild } from './site-build/swap.mjs';
-import { buildOf } from './build-folder.mjs';
+import { buildOf, buildRecordOf } from './build-folder.mjs';
 import { finish, pictureMatter, reviewMatter } from './change-round.mjs';
 
 export const ROUND_ROW = /^(build-review|change-picture)\/(\d+)$/;
@@ -28,13 +28,21 @@ function filesOf(dir) {
       path.join(dir, f))).digest('hex')]);
 }
 
-/** `from` copied beside `to`, then renamed: never half there. */
+const gone = (dir) => fs.rmSync(dir, { recursive: true, force: true });
+
+/** `from` copied beside `to` and swapped in. What stands is moved aside,
+ * never removed before the new one stands; run again after a death at any
+ * step, it ends the same. */
 function copyWhole(from, to) {
-  const part = `${to}.part`;
-  fs.rmSync(part, { recursive: true, force: true });
+  const [part, old] = [`${to}.part`, `${to}.old`];
+  gone(part);
   fs.cpSync(from, part, { recursive: true });
-  fs.rmSync(to, { recursive: true, force: true });
+  if (fs.existsSync(to)) {
+    gone(old);
+    fs.renameSync(to, old);
+  }
   fs.renameSync(part, to);
+  gone(old);
 }
 
 /** The site as it stood when the round began, kept beside the order with
@@ -60,14 +68,17 @@ function whole(file, round) {
     && JSON.stringify(filesOf(kept)) === fs.readFileSync(list, 'utf8');
 }
 
-/** The folder and the records as they were before the round. */
+/** The folder and the records as they were before the round, and the
+ * line the client is owed for it, the last two in one write. */
 function restore(file, cr) {
   const order = readOrderFile(file);
-  const later = order.records.slice(cr.records);
-  writeOrderFile(file, { ...order,
-    records: order.records.slice(0, cr.records),
-    superseded: [...order.superseded ?? [], ...later] });
-  copyWhole(keptAt(file, cr.round), buildDir(file));
+  const records = order.records.slice(0, cr.records);
+  // the folder is named by its record: a death may have left none there
+  const { buildDir: dir } = buildRecordOf({ records }).rec;
+  copyWhole(keptAt(file, cr.round), path.resolve(path.dirname(file), dir));
+  writeOrderFile(file, owing({ ...order, records, superseded: [
+    ...order.superseded ?? [], ...order.records.slice(cr.records)] },
+  `settled/build-review/${cr.round}`, 'asItWas'));
 }
 
 /** One more round, or the picture asked for again, for a new go on. */
@@ -105,7 +116,6 @@ async function settled(file, jobNumber, world, client, cr) {
     { store: world.store, now: world.now },
     { client, job: jobNumber, round: cr.round });
   if (!done.ok) throw new Error(done.message);
-  owe(file, `settled/build-review/${cr.round}`, 'asItWas');
   finish({ file }, cr.round);
 }
 
