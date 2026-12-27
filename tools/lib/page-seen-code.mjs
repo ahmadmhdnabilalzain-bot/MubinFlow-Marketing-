@@ -1,7 +1,7 @@
 // The code of a built folder as it matters: comments, white space and the
 // order of attributes taken out. Two builds of the same code are
 // unchanged; where the code differs, these are the lines shown to whoever
-// refused the page (page-review-code.mjs).
+// refused the page (page-review-talk.mjs).
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';

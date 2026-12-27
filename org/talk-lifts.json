@@ -1,7 +1,5 @@
 {
- "about": ["social-order-design.mjs: only drops a replaced person's",
-  "picture and buy marks; the next frame is bought and judged anew.",
-  "Every file of the tools road that reads a ruling's stands,",
+ "about": ["Every file of the tools road that reads a ruling's stands,",
   "a take-back or a release, and what that lets through.",
   "unmarked: the findings carry no kind, so no hard one is told apart.",
   "Other hand-over and rework files read only whether to work again; a",
@@ -60,7 +58,6 @@
  "none": [
     "tools/lib/needed-file.mjs",
     "tools/lib/social-genfilm-paid.mjs",
-    "tools/lib/social-order-design.mjs",
   "tools/lib/build-release.mjs",
   "tools/lib/hand-over-heard.mjs",
   "tools/lib/hand-over-round.mjs",

@@ -174,16 +174,11 @@ async function reviewed(ctx, order) {
   let seen = waitingReview(order, stamp) ?? (ruledBuild(readOrder(ctx.file),
     mark) && list(order.pageReviews).findLast((r) => r.record === stamp));
   if (!seen) {
-    const same = await nothingShows(ctx, order, seat);
-    if (same?.result) return same.result;
-    const made = same ?? await review(ctx, order);
+    const same = await nothingShows(ctx, order);
+    if (same) return same;
+    const made = await review(ctx, order);
     if (made.wait) return made.wait;
     seen = made.seen;
-    if (same) {
-      const now = readOrder(ctx.file);
-      writeOrder(ctx.file, { ...now,
-        pageReviews: [...list(now.pageReviews), seen] });
-    }
   }
   const ruling = await pageTalk(ctx, seen, seat);
   const held = await pageUnended(ctx, seat);

@@ -254,14 +254,13 @@ async function release(o: Run) {
   await o.save();
 }
 
-/** The reason, and how often a seat was asked where the row's aim of
- * 400 signs holds both; else the reason alone, nothing cut. */
+/** The reason whole, and how often a seat was asked: a row's 400 signs are
+ * an aim, never a limit, so neither is left out. */
 function counted(t: Kept["talk"], row: string) {
   // each asking that brought nothing left the engine's mark of silence
   const n = t.turns.filter((x) => x.text === marketingTalkUnheard(t, x.by,
     x.at).turns.at(-1)!.text).length;
-  const all = `${row} (asked ${n} times)`;
-  return n > 1 && all.length <= 400 ? all : row;
+  return n > 1 ? `${row} (asked ${n} times)` : row;
 }
 
 /** The order's alarm for a held talk; the team's list where no door is
