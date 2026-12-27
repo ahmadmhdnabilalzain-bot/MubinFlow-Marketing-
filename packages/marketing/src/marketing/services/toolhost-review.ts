@@ -11,6 +11,7 @@ import {
   marketingAttentionHolds, marketingViewerFinds,
 } from "@payroll/engine/marketing";
 import { marketingViewerFloorOf } from "./viewer-floor";
+import { marketingFilmWatched } from "./film-watch-record";
 import { marketingPieceIdFor, marketingSlotKey } from "./piece-id";
 import { marketingRefuse, type MarketingStoreOps } from "../ports";
 import { marketingFinalsOf } from "./toolhost-render-ledger";
@@ -137,12 +138,17 @@ async function seenOf(r: Reads, client: string, item: Item):
  * report is missing. A piece with no final rendered has nothing to
  * hold. Read from the stored jobs and analysis alone: what a signer
  * wrote of the viewer never lifts it, and a later final with a clear
- * report replaces it. */
+ * report replaces it. Our team watching this file of this version
+ * lifts it too (film-watch). */
 export async function marketingAttentionHoldOf(r: Reads, client: string,
   item: Item): Promise<boolean> {
   const seen = await seenOf(r, client, item);
   if (seen === null) return false;
   if (seen === "unreadable") return true;
+  if (item?.type === "calendar-slot"
+    && await marketingFilmWatched(r, client, item.id, seen.file)) {
+    return false;
+  }
   const floor = await marketingViewerFloorOf(r, client);
   return marketingAttentionHolds(seen.answers,
     MARKETING_ATTENTION_QUESTIONS, floor).length > 0

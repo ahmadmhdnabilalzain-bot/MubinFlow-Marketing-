@@ -123,6 +123,8 @@ export * from "./creator-score";
 export * from "./creator-store";
 export * from "./lesson-concept";
 export * from "./shown-options";
+export * from "./film-watch";
+export * from "./film-watch-record";
 export * from "./lesson-store";
 export * from "./lesson-match";
 export * from "./orchestrator-lesson";
