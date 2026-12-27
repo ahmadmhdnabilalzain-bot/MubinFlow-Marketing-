@@ -1,7 +1,9 @@
 // The ads order's preview door (LEDGER 4un, 4ry): the plan, the creatives
 // and the budget are mailed with a preview link at once, once for a plan;
 // two revision rounds for each creative, then the engine's rule says no.
+import { ADS_PLATFORMS } from "@payroll/contract";
 import { describe, expect, it } from "vitest";
+import { forecastPlan } from "../src/ads-forecast";
 import { memoryRecords } from "../src/records";
 import {
   adsPreviewOver, recordAdsAct, standInCreatives,
@@ -120,4 +122,21 @@ describe("through the order's machine", () => {
     expect(s.creatives["cr-meta"]!.rounds).toBe(2);
     expect(s.held["cr-meta"]![0]).toContain("two revision rounds");
   });
+});
+
+describe("the preview mail of each ad platform", () => {
+  it.each(ADS_PLATFORMS)("is sent with its forecast (%s)",
+    async (platform) => {
+      const d = door();
+      const platforms = [{ platform, adAccountId: "a", dailyAed: 100,
+        days: 30, totalAed: 3000 }];
+      await d.preview.show(C, ORDER, { ...PLAN, platforms,
+        forecast: forecastPlan({ platforms }, START) });
+      const mail = await queuedMessages(d.records, C);
+      expect(mail).toHaveLength(1);
+      for (const text of [mail[0]!.en, mail[0]!.ar]) {
+        expect(text).toContain("Forecast (all figures are estimates");
+        expect(text).not.toContain("daily minimum");
+      }
+    });
 });
