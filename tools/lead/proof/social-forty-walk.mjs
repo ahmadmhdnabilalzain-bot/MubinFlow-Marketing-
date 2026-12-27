@@ -1,7 +1,10 @@
 // Our own social order, 40 days, stand-ins only: no paid or model call.
 // Copied into tools/lib of the tree under proof by social-forty.mjs.
 // node --import tsx tools/lib/zz-forty.mjs <case> <folder>
-// case: clean | writer | writer-end | seat | seat-end | lost1 | lost2 | lost3
+// case: clean | writer | writer-end | writer-5 | seat | seat-end | seat-5
+//   | lost1 | lost2 | lost3
+// -end: a person finishes the team's item on day 10; -5: the seat is back
+// on day 5 and nobody does anything.
 import './ts-load.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,7 +16,8 @@ import { ownSite } from './own-site.mjs';
 
 const [name, dir] = process.argv.slice(2);
 const end = name.endsWith('-end');
-const silent = name.replace('-end', '');
+const alone = name.endsWith('-5');
+const silent = name.replace(/-(end|5)$/, '');
 const lost = Number(/^lost(\d)$/.exec(name)?.[1] ?? 0);
 const folder = path.join(dir, 'order');
 fs.mkdirSync(path.join(folder, 'jobs'), { recursive: true });
@@ -177,6 +181,7 @@ for (let d = 1; d <= 40 && !delivered; d += 1) {
         'The seat is back.', iso());
     }
   }
+  if (alone && d === 5) back = true;
   await day();
   await step.run();
   if ((await matters()).length) triageDays += 1;
@@ -193,12 +198,21 @@ const log = path.join(dir, 'fal.log');
 const buys = fs.existsSync(log)
   ? fs.readFileSync(log, 'utf8').split('\n').filter(Boolean).length : 0;
 const open = (await openAlarms()).length;
-// pass rule per case
-const stuck = !delivered && triageDays >= 30 && open === 0;
+// a silent seat: the order is held with exactly one item a person can see
+// and answer on the team's queue, and the client has had one line
+const held = await matters();
+const sent = (await run.ws.queuedMessages(records, C)).map((m) => m.key);
+const one = held.length === 1 && triageDays >= 30;
+console.log(`items ${JSON.stringify(held.map((i) => [i.kind, i.at]))}`);
+console.log(`client lines ${JSON.stringify(sent)}`);
+const late = sent.filter((key) => key.startsWith('delay/'));
+const stuck = !delivered && one && late.length === 1;
 const pass = { clean: delivered && buys === 3,
   writer: stuck && buys === 0, seat: stuck && buys === 1,
   'writer-end': delivered === 10 && buys === 3,
-  'seat-end': delivered === 10 && buys === 3 }[name]
+  'seat-end': delivered === 10 && buys === 3,
+  'writer-5': delivered > 0 && buys === 3,
+  'seat-5': delivered > 0 && buys === 3 }[name]
   ?? (delivered && buys === 4 && open === 0);
 console.log(`${name} ${pass ? 'PASS' : 'FAIL'} delivered=${delivered} `
   + `buys=${buys} openAlarms=${open} triageDays=${triageDays}`);

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Our own social order walked for 40 days, eight ways. Run in the tree
+// Our own social order walked for 40 days, ten ways. Run in the tree
 // under proof: the walk is put beside its libraries for the run, each case
 // in its own process with an empty folder and an empty pool, and what a
 // run adds under jobs/ and spend/ is taken away again.
@@ -9,8 +9,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const CASES = ['clean', 'writer', 'writer-end', 'seat', 'seat-end', 'lost1',
-  'lost2', 'lost3'];
+const CASES = ['clean', 'writer', 'writer-end', 'writer-5', 'seat',
+  'seat-end', 'seat-5', 'lost1', 'lost2', 'lost3'];
 const tree = process.cwd();
 const walk = path.join(tree, 'tools', 'lib', 'zz-forty.mjs');
 const pool = path.join(tree, 'pool');
