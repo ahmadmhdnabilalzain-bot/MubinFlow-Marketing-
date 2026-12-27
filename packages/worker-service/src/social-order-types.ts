@@ -44,6 +44,11 @@ export type PieceDesign = { family?: string; shape?: string;
 /** Words in the order's languages alone (4yz). */
 export type Caption = Partial<Words>;
 
+/** A piece that was not made, as the record and the delivery name it. */
+export type NotMade = { id: string; form: "static" | "carousel" | "motion"
+  | "cinematic"; day: string; why: string; reason: string; by: string;
+  at: string };
+
 /** One post as the order carries it, its pictures. */
 export type SocialPiece = {
   id: string; kind: "post" | "carousel" | "story" | "reel";
@@ -178,6 +183,9 @@ export type SocialRecord = { step: string; since: string;
   /** When the client was asked who buys (4zd). */
   buyerAsked?: string;
   closed?: boolean; made?: boolean; delivered?: boolean; done?: boolean;
+  /** Pieces a manager closed off unmade, and the row of an order that
+   * waits undelivered with no other. */
+  notMade?: NotMade[]; stuck?: OrderRecord["held"];
   /** When the last post was approved, by the client or by silence. */
   allApprovedAt?: string;
   pieces: PieceState[] };
@@ -312,7 +320,7 @@ export interface SocialOrderPorts {
   remake?(client: string, order: string, piece: SocialPiece):
     Promise<SocialPiece>;
   deliver(client: string, order: string, pieces: SocialPiece[],
-    at: string): Promise<{ ok: true; ref: string; sha256: string;
-    bytes?: number }
+    at: string, notMade?: NotMade[]): Promise<{ ok: true; ref: string;
+    sha256: string; bytes?: number }
     | { ok: false; message: string }>;
 }

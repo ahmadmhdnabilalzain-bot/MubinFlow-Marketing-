@@ -137,7 +137,10 @@ function contactLeakIn(files: { name: string; bytes: Uint8Array }[]) {
 /** The package for a client, or the reason it is not given: nothing
  * is handed over before the order is paid, and an empty package is no
  * package. */
-export function contentZip(o: { paid: boolean; pieces: ContentPiece[] }):
+export function contentZip(o: { paid: boolean; pieces: ContentPiece[];
+  /** Pieces a manager closed off unmade, with the reason: the package
+   * says so, never leaving them out silently. */
+  notMade?: { day: string; form: string; reason: string }[] | undefined }):
 { ok: true; zip: Buffer } | { ok: false; reason: string } {
   if (!o.paid) return { ok: false, reason: "the order is not paid yet" };
   if (o.pieces.length === 0) return { ok: false,
@@ -148,6 +151,10 @@ export function contentZip(o: { paid: boolean; pieces: ContentPiece[] }):
   if (refused) return { ok: false, reason: `${refused.name} is a picture `
     + "the owner refused, and it is not used again" };
   const entries = contentEntries(o.pieces);
+  if (o.notMade?.length) entries.push({ name: "not-included.txt",
+    data: Buffer.from(["Not made, and not part of this package:",
+      ...o.notMade.map((x) => `- ${x.day}, ${x.form}: ${x.reason}`),
+      ""].join("\n")) });
   const leak = contactLeakIn(entries.map((e) =>
     ({ name: e.name, bytes: e.data })));
   if (leak) return { ok: false, reason: `${leak} carries our private `
