@@ -42,7 +42,10 @@ async function fault(at, paid) {
     if (!last.ok) {
       // held again only where the yes's own send left and no id was saved
       if (!rows(root).length) return `${where()}; stuck, no row: ${last.why}`;
-      if (!had.sent || had.known) return `${where()}; held: ${last.why}`;
+      // with two purchases, one saved says nothing of the other
+      if (!had.sent || (had.known && paid === 1)) {
+        return `${where()}; held: ${last.why}`;
+      }
       const sent = submits(log(root));
       await run(road(), root);
       if (submits(log(root)) !== sent) return `${where()}; sent by itself`;
