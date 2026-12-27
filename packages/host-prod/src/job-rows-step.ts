@@ -5,7 +5,7 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { marketingHeldAlarm }
+import { marketingHeldAlarm, marketingShown }
   from "@payroll/marketing/marketing";
 import type { ProdHost } from "./build";
 import { ownOrderClient }
@@ -79,7 +79,7 @@ const AGAIN = " Our own order: after answering, run it again with "
 
 /** A row's words, within the alarm's own room. */
 const saying = (words: string, own: boolean) => own
-  ? words.slice(0, 400 - AGAIN.length) + AGAIN : words;
+  ? marketingShown(words, 400 - AGAIN.length) + AGAIN : words;
 
 async function raise(h: ProdHost, client: string, subject: string,
   what: string, figures: string, at: string, order?: string) {
