@@ -17,7 +17,7 @@ import {
   rowFiled, shownNow, spentRound, takeRelease, unchanged
 } from './build-release.mjs';
 import { buildUnread } from './build-needs.mjs';
-import { named, noted, toBuilder } from './build-told.mjs';
+import { named, noted, toBuilder } from './build-said.mjs';
 import { noteTry, repairsSince, triedCount } from './build-tries.mjs';
 import { ruledOn } from './build-ruled.mjs';
 import { buildAsked, buildRuled, buildTalks, matched, owedRuling,

@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { test } from 'node:test';
-import { toBuilder } from './lib/build-told.mjs';
+import { toBuilder } from './lib/build-said.mjs';
 import { builder, read, run, seat, world }
   from './lib/build-match-testkit.mjs';
 

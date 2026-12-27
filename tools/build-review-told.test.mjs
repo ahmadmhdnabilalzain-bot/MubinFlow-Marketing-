@@ -22,7 +22,7 @@ const i = { client: C, job, round: 1, maker: 'web-developer',
 
 /** A round whose change was refused `asked` times, then handed in again. */
 async function world(t, asked) {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'build-told-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'build-said-'));
   t.after(() => {
     fs.rmSync(root, { recursive: true, force: true });
     process.exitCode = 0;

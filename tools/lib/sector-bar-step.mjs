@@ -6,7 +6,7 @@
 // The judging holds stand as they are (4oj, 4ua). `deps`: { ask, shoot,
 // frames, jobsRoot, loop, model }.
 import { settleBuild } from './build-refusal.mjs';
-import { named } from './build-told.mjs';
+import { named } from './build-said.mjs';
 import path from 'node:path';
 import { buildOf, buildRecordOf } from './build-folder.mjs';
 import { buildUnread } from './build-needs.mjs';
