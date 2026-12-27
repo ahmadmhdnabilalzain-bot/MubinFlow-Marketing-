@@ -18,6 +18,7 @@ import { blindSet } from './sector-bar-compare.mjs';
 import { walkSite } from './sector-bar-record.mjs';
 import { referenceSheets } from './sector-bar-sheets.mjs';
 import { pageWords } from './page-review-words.mjs';
+import { endMet, holdMet, waitingMet } from './page-met-wait.mjs';
 import { nothingShows } from './page-review-code.mjs';
 import { buildMark, CannotSay, pageCannot, pageMet, pageOwed, pageRuleFirst,
   pageTalk, pageTalkProblems, pageUnended, ruledBuild, waitingReview }
@@ -115,8 +116,10 @@ async function keep(ctx, verdict, seen) {
 /** What the order keeps of one review: its outcome and the reviewer's
  * own words. */
 function seenOf(order, verdict) {
+  // a hard fail says why; else the director's own note on the art
+  const hard = verdict.cd.math?.hardFails ?? [];
   const why = [...verdict.notes.slice(1), ...(verdict.cd.pass ? []
-    : [`creative director: ${verdict.cd.notes.art}`])];
+    : [`creative director: ${hard.join('; ') || verdict.cd.notes.art}`])];
   const returns = why.length ? why : ['below the references'];
   return { record: buildRecordOf(order).stamp, outcome: verdict.outcome,
     at: uae(Date.now()), returns, words: verdict.outcome === 'pass'
@@ -128,19 +131,27 @@ const seatOf = (ctx) => {
   return (role, q) => ask(q, role);
 };
 
-/** A new review of the build, kept; else why it waits. */
+const tooFew = (n) => ({ ok: false, code: 'not-connected', message: 'page '
+  + `review: the pictures of ${n} reference(s) are on file, `
+  + `at least ${LEAST} are needed (MF_BAR_FRAMES; tools/bar-sheets.mjs)` });
+
+/** A new review of the build, kept; else why it waits. A build judged
+ * already, its repair question unanswered, is not judged again. */
 async function review(ctx, order) {
-  const got = pageReferences(barFor(order), ctx.deps);
-  if (got.got.length < LEAST) {
-    return { wait: { ok: false, code: 'not-connected', message: 'page '
-      + `review: the pictures of ${got.got.length} reference(s) are on file, `
-      + `at least ${LEAST} are needed (MF_BAR_FRAMES; tools/bar-sheets.mjs)`
-    } };
+  const { stamp } = buildRecordOf(order);
+  const had = waitingMet(order, stamp);
+  if (had?.held) return { wait: had.held };
+  let verdict = had?.verdict;
+  if (!verdict) {
+    const got = pageReferences(barFor(order), ctx.deps);
+    if (got.got.length < LEAST) return { wait: tooFew(got.got.length) };
+    verdict = await judge(ctx, got, metered(ctx));
   }
-  let verdict = await judge(ctx, got, metered(ctx));
   // a ruling owed is met only when the reviewer says so of this build
   const ruled = verdict.outcome === 'pass'
     ? await pageMet(ctx, seatOf(ctx)) : null;
+  if (ruled?.silent) return { wait: holdMet(ctx, stamp, verdict, had) };
+  endMet(ctx);
   if (ruled && !ruled.met) {
     verdict = { ...verdict, outcome: 'fail', notes: [...verdict.notes,
       `ruling not met: ${ruled.words || 'the reviewer did not say'}`] };

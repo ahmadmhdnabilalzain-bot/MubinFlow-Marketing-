@@ -29,7 +29,9 @@
     "it and order-held.ts read a row's kind from its own name. No",
     "word of a text drops or refuses anything.",
     "tools/lib/lift-seat.mjs: cuts whole lines of marks code asked a",
-    "review to carry (verdict, version, taste). No word drops a fault."
+    "review to carry (verdict, version, taste). No word drops a fault.",
+    "tools/lib/social-held.mjs: reads this code's own error lines (which",
+    "paid file or kept record is not whole); no word of a person's."
   ],
   "files": [
     "packages/marketing/src/marketing/services/figures-learning.ts",
@@ -38,6 +40,7 @@
     "tools/lib/page-seen-code.mjs",
     "tools/lib/page-seen-states.mjs",
     "tools/lib/social-film-kept.mjs",
+    "tools/lib/social-held.mjs",
     "tools/lib/work-read.mjs",
     "tools/lib/strict-answer.mjs",
     "tools/lib/hard-words.mjs",

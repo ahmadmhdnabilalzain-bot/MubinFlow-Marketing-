@@ -10,7 +10,9 @@ import {
   marketingPayloadHash, MARKETING_ACTION_CLASSES,
 } from "@payroll/contract";
 import { marketingPlanSlots } from "@payroll/engine/marketing";
-import type { MarketingStoreOps } from "@payroll/marketing/marketing";
+import {
+  marketingSlotKey, type MarketingStoreOps,
+} from "@payroll/marketing/marketing";
 import { filesOf, type Job } from "./approved-files";
 import { tooLong, wordsOf } from "./approved-words";
 
@@ -21,6 +23,13 @@ const LATEST = 7 * DAY;
 const KINDS: Record<string, string> = { reel: "short-video",
   video: "short-video", short: "short-video", carousel: "carousel",
   static: "image", "story-set": "story", text: "text" };
+
+/** The frame-rate class of a film posted as it is: the written rule's
+ * own for a reel, an ad or a talking piece (rule 5ai). Without one the
+ * platform's check refuses the send. */
+const filmClass = (kind: string) =>
+  kind === "short-video" || kind === "story"
+    ? { rateClass: "film" as const } : {};
 
 type Body = Record<string, any>;
 type Doc = { period?: string; key?: string; body: Body;
@@ -63,9 +72,9 @@ function dueOf(slot: string, at: string): string {
 type Slot = { slot: Body; content: Body; message: Body };
 
 function slotOf(calendar: Doc | undefined, piece: string): Slot | null {
-  const norm = (s: string) => s.replace(/_/g, "-");
   const row = (name: string) => (calendar?.body[name] as Body[]
-    | undefined)?.find((r) => norm(r.id) === norm(piece));
+    | undefined)?.find((r) =>
+    marketingSlotKey(r.id) === marketingSlotKey(piece));
   const slot = row("postSlots"), content = row("postContent");
   const message = row("postMessage");
   return slot && content && message ? { slot, content, message } : null;
@@ -119,7 +128,7 @@ async function hold(c: Ctx, post: Body, slot: Slot, id: string) {
   const w = await c.s.create(c.client, "action", { id, client: c.client,
     classId: CLASS, agent: "social-media-manager",
     platform: post.platform,
-    item: { type: "calendar-slot", id: slot.slot.id },
+    item: { type: "calendar-slot", id: marketingSlotKey(slot.slot.id) },
     carriesArabic: arabic(post.words),
     payload: { type: "post", ref: post.id, hash: hashOf(post) },
     dueAt: post.dueAt, notAfter: new Date(Date.parse(post.dueAt)
@@ -142,7 +151,8 @@ const fresh = async (c: Ctx, d: Doc, m: Made, id: string) => {
     return left(d, "its slot is long past");
   }
   const post = { id, client: c.client, platform: m.slot.slot.platform,
-    kind: KINDS[m.slot.content.contentType]!, builtFrom: m.builtFrom,
+    kind: KINDS[m.slot.content.contentType]!,
+    ...filmClass(KINDS[m.slot.content.contentType]!), builtFrom: m.builtFrom,
     media: m.media, words: m.words, ...m.language,
     dueAt: dueOf(m.slot.slot.slot, c.at),
     state: "ready", platformFields: {} };

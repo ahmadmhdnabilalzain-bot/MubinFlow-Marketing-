@@ -14,6 +14,7 @@ import { config, stepAsk } from './lib/gen-loop-testkit.mjs';
 import { had, ruled } from './lib/had-testkit.mjs';
 import { scratch } from './lib/interaction-testkit.mjs';
 import { releaseRow } from './lib/talk-release.mjs';
+import { pictureFingerprint } from './lib/card-pick.mjs';
 import { openGate } from './lib/pre-make.mjs';
 import { ARABIC_GATE, standInGate } from './lib/arabic-headlines.mjs';
 
@@ -82,10 +83,14 @@ function atBuild(t) {
   const filed = JSON.parse(fs.readFileSync(doc, 'utf8'));
   filed.body.landingConcepts[0].headline += ' / نظارات على مقاسك';
   fs.writeFileSync(doc, JSON.stringify(filed));
+  // a picked card names its picture and that picture's print
+  const shot = path.join(dir, 'card-x.png');
+  fs.writeFileSync(shot, 'the picked picture');
   const order = { ...ctx.order, client: 'c', brand: { kind: 'existing' },
     orderId: 'o-1', orderVersion: 1, spend: { cap: 'none' },
     payments: [{ order: 'o-1', paid: true }],
-    ownerPick: { card: { id: 'card-x' } },
+    ownerPick: { card: { id: 'card-x', pictureFile: shot,
+      picture: pictureFingerprint(shot) } },
     picks: [{ pick: 'card-x', order: ['card-x'], by: { role: 'owner' } }],
     signed: ['website-concept', 'website-concept-pictures',
       'website-visuals', 'website-design'],

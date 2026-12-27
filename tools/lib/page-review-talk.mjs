@@ -8,6 +8,7 @@ import { keptRefused } from './lift-gate.mjs';
 import { buildRecordOf } from './build-folder.mjs';
 import path from 'node:path';
 import { folderWork } from './ruling-case.mjs';
+import { answered } from './page-met-wait.mjs';
 import { textParts } from './page-seen-code.mjs';
 import { seenDiff, seenOf } from './page-seen.mjs';
 import { buildSystem } from '../media-review.mjs';
@@ -212,13 +213,13 @@ export async function pageMet(ctx, ask) {
     + `that differ, part ${i + 1} of ${parts.length}:\n${x}`) : [''];
   let got;
   for (const part of lines) {
-    const reply = await ask(REVIEWER, { step: 'met', files: since.files,
+    got = await answered(ask, REVIEWER, metOf, { step: 'met',
+      files: since.files,
       system: `${buildSystem(REVIEWER).text}\n\n${MET}`,
       task: `--- the ruling ---\n${talk.answer}\n--- what a visitor can see `
         + `changed ---\n${since.text}${part}\nDoes the page as it now is meet `
         + 'the ruling?' });
-    got = metOf(reply.text);
-    if (!got.met) break;
+    if (!got?.met) break;
   }
   return got;
 }
