@@ -70,7 +70,7 @@ async function world(fails: Fail) {
   return { h, talk, tick, rows, matters, closed };
 }
 
-describe("a silent ads maker's row, answered", () => {
+describe("a failing ads maker's row, answered", () => {
   it("is read by the runner's own tick: one more call", async () => {
     const { h, talk, tick, rows } = await world("make");
     for (let n = 0; n < 8; n++) await tick(2, "jobs");

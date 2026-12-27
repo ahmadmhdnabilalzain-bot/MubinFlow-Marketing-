@@ -69,6 +69,9 @@ export class StartRefused extends Error {
 /** A start or a pause whose answer never came: the platform may or may
  * not have done it, so the retry carries the same key. */
 export class AnswerLost extends Error {}
+/** A seat gave no answer at all (hung, empty, overloaded, gone): no try
+ * on the work, asked again on the clock for as long as it takes. */
+export class AdsSilent extends Error {}
 export type AdsPlatformPlan = { platform: AdsPlatform; adAccountId: string;
   /** The plan's first day and the connection's own name for the ad
    * account, given to the writer at the build. */

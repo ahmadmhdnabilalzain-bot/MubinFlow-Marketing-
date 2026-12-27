@@ -1,4 +1,4 @@
-// A silent creative maker or campaign writer over 40 days (LEDGER 4un,
+// A failing ad maker or a silent campaign writer over 40 days (LEDGER 4un,
 // 5dg): at most three asks, then one stored row with the order's id; an
 // unanswered build is never sent again by itself; goOn buys one more
 // try, stop buys none. Stand-in doors and memory stores only.
@@ -70,7 +70,7 @@ const deadWriter = (r: Rig, looksFirst = false) => {
   }
 };
 
-/** A maker that does not answer until `talk.back` is set. */
+/** A maker whose every try fails until `talk.back` is set. */
 const deadMaker = (r: Rig) => {
   const talk = { calls: 0, back: false };
   const real = r.ports.preview.show;
@@ -82,7 +82,7 @@ const deadMaker = (r: Rig) => {
   return talk;
 };
 
-describe("a silent creative maker", () => {
+describe("a failing creative maker", () => {
   it("is asked three times in 40 days, then one row", async () => {
     let talk!: ReturnType<typeof deadMaker>;
     const r = await started((x) => { talk = deadMaker(x); });

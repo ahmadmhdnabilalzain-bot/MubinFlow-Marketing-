@@ -3,6 +3,9 @@
 // times the client saves the form before payment. The record holds the
 // client's own ad budget apart from our fee, and no price (4ro).
 import {
+  clearMatter, fileMatter, type JobEnv,
+} from "@payroll/marketing-worker-service";
+import {
   adsIdentityOf, MarketingAdsForm, parseMarketingAdsForm,
   type MarketingAdsForm as AdsForm,
 } from "@payroll/contract";
@@ -45,12 +48,28 @@ AdsFormStore {
     return v === undefined ? undefined
       : MarketingAdsForm.parse(JSON.parse(v));
   };
+  const team = { records: pgRecords(db, now) } as never as JobEnv;
+  /** A lower budget refused leaves the old one running: the team is told. */
+  const belowLeast = async (client: string, order: string,
+    was: AdsForm | undefined, fields: unknown, why: string) => {
+    const asked = (fields as { monthlyAdBudgetAed?: unknown } | null)
+      ?.monthlyAdBudgetAed;
+    if (was?.client !== client || typeof asked !== "number"
+      || asked >= was.adBudget.monthlyAed) return;
+    await fileMatter(team, `${client}/${order}/budget-below`, { client,
+      order, kind: "ads-held", at: now(), reasons: [`The client asked for `
+        + `AED ${asked} a month and it is refused (${why}). AED ${
+          was.adBudget.monthlyAed} still runs: talk with the client.`] });
+  };
   return {
     read,
     orders: () => kv.keys(""),
     save: async (client, order, fields, beforeChange) => {
       const p = parseMarketingAdsForm(fields);
-      if (!p.ok) return { ok: false, code: "invalid", why: p.why };
+      if (!p.ok) {
+        await belowLeast(client, order, await read(order), fields, p.why);
+        return { ok: false, code: "invalid", why: p.why };
+      }
       // an id the record cannot hold is refused here, never thrown
       const ids = MarketingAdsForm.shape.order.safeParse(order);
       const who = MarketingAdsForm.shape.client.safeParse(client);
@@ -88,6 +107,7 @@ AdsFormStore {
       // what the campaign writer reads for this order
       await pgRecords(db, now).put("ads-identity", `${client}/${order}`,
         adsIdentityOf(i.platforms.map((x) => x.platform), i.accounts));
+      await clearMatter(team, `${client}/${order}/budget-below`);
       return { ok: true, record };
     },
   };

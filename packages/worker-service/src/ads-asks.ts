@@ -10,12 +10,18 @@ import {
   marketingHeldAlarm, marketingHeldOver, type MarketingStore,
 } from "@payroll/marketing/marketing";
 import { COLL, type AdsRun } from "./ads-core";
+import { AdsSilent } from "./ads-ports";
+import { dueAfter } from "./order-held";
 import type { JobEnv } from "./jobs";
 
 /** `place` is `link`, `plan`, `make` or `build-<platform>`. */
 export type AdsAsk = { n: number; go: number; row?: true;
   /** A call begun and not heard of: the process may have died in it. */
   open?: true;
+  /** A seat that gives no answer: since when, and how often. */
+  quiet?: { since: string; n: number };
+  /** The row stands and tries of its own are left after a silence. */
+  spare?: boolean;
   /** The days the row asks a person to set by hand. */
   dates?: { startDate: string; endDate: string } };
 
@@ -115,10 +121,12 @@ export async function noAnswer(r: AdsRun, place: string, why: string,
   const a = askOf(r, place);
   delete a.open;
   if (!now && !a.row && a.n < MARKETING_TALK_ASKS) return;
-  const tail = `Asked ${a.n} time${a.n === 1 ? "" : "s"}. `
-    + (FREE.includes(place) ? "It is tried at every pass; this row closes "
-      + "when it works." : "Nothing is asked again by itself: answer goOn "
-      + "for one more try, or stop.");
+  const all = a.n + (a.quiet?.n ?? 0);
+  const tail = `Asked ${all} time${all === 1 ? "" : "s"}. `
+    + (a.quiet ? "It is asked again by the clock and goes on by itself once "
+      + "it answers." : FREE.includes(place) ? "It is tried at every pass; "
+      + "this row closes when it works." : "Nothing is asked again by "
+      + "itself: answer goOn for one more try, or stop.");
   const head = `order ${r.order}: ${what(place)}: `;
   const whole = `${head}${why}. ${tail}`;
   const subject = adsAskSubject(r.order, place);
@@ -162,13 +170,59 @@ async function talkStands(r: AdsRun): Promise<boolean> {
   return rows.ok && rows.records.length > 0;
 }
 
+/** Nothing is asked now. A silent seat waits only for its clock: a
+ * person's goOn asks at once, their stop asks no more. A seat that
+ * answers again after a silence keeps the rest of its own three tries. */
+async function held(r: AdsRun, place: string): Promise<boolean> {
+  const a = r.s.asks?.[place];
+  // a try left open was cut off: a hung seat, which is silence too
+  if (a?.open) {
+    delete a.open;
+    await silence(r, place, CUT);
+    await keepAsks(r);
+  }
+  const q = a?.quiet, spare = a?.spare && a.n < MARKETING_TALK_ASKS;
+  if (!a || (!q && !spare)) return await mayAsk(r, place) === "held";
+  const row = a.row ? await rowOf(r, place) : undefined;
+  if (row?.answer?.reply?.do === "stop") return true;
+  if (row?.closedAt) delete a.row;
+  if ((row?.goOns ?? 0) > a.go) {
+    a.go = row!.goOns!;
+    return false;
+  }
+  return !!q && Date.parse(r.at) - Date.parse(q.since)
+    < dueAfter(q.n - 1) * 60_000;
+}
+
+/** One asking that brought no answer is no try on the work. One row by
+ * the third; a row already there is made to say it goes on by itself. */
+async function silence(r: AdsRun, place: string, why: string) {
+  const a = askOf(r, place);
+  // the clock runs from the first miss (order-held.ts dueAfter)
+  a.quiet = { since: a.quiet?.since ?? r.at, n: (a.quiet?.n ?? 0) + 1 };
+  a.n -= 1;
+  if (a.row ? a.quiet.n === 1 : a.quiet.n >= MARKETING_TALK_ASKS) {
+    await noAnswer(r, place, why, true);
+  }
+}
+
+/** The seat answered, and wrongly: a try on the work. */
+async function failed(r: AdsRun, place: string, why: string) {
+  const a = askOf(r, place);
+  const spare = !!a.quiet || !!a.spare;
+  delete a.quiet;
+  delete a.spare;
+  if (spare && a.n < MARKETING_TALK_ASKS) a.spare = true;
+  else await noAnswer(r, place, why);
+}
+
 /** One counted call of ours; null where nothing is asked now. An error
  * that is the client's to mend (`theirs`), or that a talk already holds,
  * raises no row of this kind. */
 export async function asked<T>(r: AdsRun, place: string,
   call: () => Promise<T>, theirs: (x: unknown) => boolean = () => false):
   Promise<T | null> {
-  if (await mayAsk(r, place) === "held") return null;
+  if (await held(r, place)) return null;
   await begin(r, place);
   try {
     const got = await call();
@@ -177,8 +231,9 @@ export async function asked<T>(r: AdsRun, place: string,
   } catch (x) {
     const a = askOf(r, place);
     delete a.open;
-    if (!theirs(x) && !await talkStands(r)) {
-      await noAnswer(r, place, String((x as Error).message));
+    if (x instanceof AdsSilent) await silence(r, place, x.message);
+    else if (!theirs(x) && !await talkStands(r)) {
+      await failed(r, place, String((x as Error).message));
     } else if (!a.row) delete r.s.asks![place];
     throw x;
   }
