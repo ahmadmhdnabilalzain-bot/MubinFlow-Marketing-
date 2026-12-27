@@ -6,11 +6,13 @@
 // sides confirm. A ruling that the text stands lifts that reader's
 // refusal; one that it does not is acted on by the writer, in its own
 // words with the new version. Code files no act.
+import { MARKETING_ARABIC_RULER_ASKS } from "@payroll/contract";
 import { marketingRuling } from "@payroll/contract/ruling";
 import {
   marketingTalkActed, marketingTalkDue, marketingTalkForced,
   marketingTalkHeld, marketingTalkLine, marketingTalkNextId,
-  marketingTalkMemory, marketingTalkMended, marketingTalkSilenced,
+  marketingTalkMemory, marketingTalkMended, marketingTalkReleases,
+  marketingTalkSilenced,
   marketingTalkRetry,
   marketingTalkUp, marketingTalkVerdict, type MarketingTalk,
   type MarketingTalkRuling, type MarketingTalkShelf,
@@ -29,7 +31,14 @@ const turnsOf = (t: MarketingTalk) => (t.turns ?? [])
 export class ArabicTalks {
   constructor(private readonly subject: string,
     private readonly now: () => string,
-    private readonly shelf: MarketingTalkShelf = marketingTalkMemory()) {}
+    private readonly shelf: MarketingTalkShelf = marketingTalkMemory(),
+    /** The print of the text as it came in: its asks are counted. */
+    private readonly print: string = "") {
+    // without it every run would count from nothing
+    if (typeof shelf.claim !== "function") {
+      throw new Error("the talk shelf cannot claim: nothing is asked");
+    }
+  }
 
   private id(role: ArabicRole) {
     return `${this.subject.slice(0, 100)}:${role}`;
@@ -116,6 +125,42 @@ export class ArabicTalks {
     if (t) await this.shelf.put(t);
   }
 
+  private mark() {
+    return `${ASKED} ${this.print}`;
+  }
+
+  /** The asks this text may have: the ceiling, and it again for each
+   * release a person gave on a talk still open or one that asked about
+   * it. */
+  private async allowed(): Promise<number> {
+    const released = (await this.all())
+      .filter((t) => t.state !== "confirmed"
+        || (t.turns ?? []).some((x) => x.text === this.mark()))
+      .reduce((n, t) => n + marketingTalkReleases(t), 0);
+    return MARKETING_ARABIC_RULER_ASKS * (1 + released);
+  }
+
+  /** True once the ceiling stopped a question on this text. */
+  capped = false;
+
+  /** One paid question to the manager: its number is claimed for good,
+   * and noted on the talk, before it is asked; no number, no question. */
+  private async put(ruler: MarketingSeat, t: MarketingTalk,
+    question: string): Promise<string> {
+    const most = await this.allowed();
+    const key = `${this.subject.slice(0, 100)}:${this.print}`;
+    let n = 0;
+    while (n < most && !await this.shelf.claim(`${key}:${n}`)) n += 1;
+    if (n >= most) {
+      this.capped = true;
+      throw new Error(CAPPED);
+    }
+    t.turns!.push({ by: t.ruler!, kind: "event", text: this.mark(),
+      at: this.now() });
+    await this.shelf.put(t);
+    return ruler.ask(question);
+  }
+
   /** At the end of a text given up on: what is open goes up, is ruled
    * and both sides say they have it. Without the ruler's seat, the
    * talks stay open, by name. Gives the readers ruled against. */
@@ -130,12 +175,16 @@ export class ArabicTalks {
       let up: MarketingTalk;
       try {
         up = await marketingTalkUp(marketingTalkForced(t), {
-          rule: marketingRuling(async (u) => rulingOf(await ruler.ask(
-          `${RULE}\n\nTheir talk, as data:\n${turnsOf(u)}`))),
+          rule: marketingRuling(async (u) => rulingOf(await this.put(ruler,
+          u, `${RULE}\n\nTheir talk, as data:\n${turnsOf(u)}`))),
+        takeBack: marketingRuling(async (u: MarketingTalk, q: string) =>
+          this.put(ruler, u,
+            `${q}\n\nTheir talk, as data:\n${turnsOf(u)}`)),
         have: async (who, u) => parseReceipt(await (who === WRITER
           ? seats.writer : seats[role]).ask(receiptTask(u.answer!))),
         }, this.now, (x) => this.shelf.put(x));
       } catch (e) {
+        if (this.capped) break;
         // no ruling came: the talk stays as kept, and says whose silence.
         // Any other fault is the run's own.
         if (!NO_RULING.test(e instanceof Error ? e.message : "")) throw e;
@@ -148,6 +197,10 @@ export class ArabicTalks {
   }
 }
 
+const ASKED = "The manager is asked.";
+/** Why a text is held at the ceiling. */
+export const CAPPED = "the manager's questions on this text are at their "
+  + "ceiling: nothing more is asked and the text does not go out";
 const NO_RULING = /gave no words|did not say the work stands/u;
 const RULE = "A reader and the writer did not agree on a text. Rule. "
   + "Reply with one JSON object only: {\"stands\": true or false, "

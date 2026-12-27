@@ -34,8 +34,10 @@ test('a pass hands on the reviewer\'s own words', async (t) => {
   await checkRound(w, { order, file, round: 1,
     change: 'I made the headline larger.' },
   { ask, walk: async () => [], 'jobs-root': root });
-  assert.deepEqual(got, ['approved', 'The headline reads well.',
-    'I made the headline larger.']);
+  assert.deepEqual(got.slice(0, 3), ['approved',
+    'The headline reads well.', 'I made the headline larger.']);
+  // the hash of the folder handed over, written by the code
+  assert.match(got[3], /^[0-9a-f]{64}$/);
 });
 
 test('a ruler that never says whether it stands is asked twice', async (t) => {
@@ -92,4 +94,68 @@ test('a ruler that never says whether it stands is asked twice', async (t) => {
   assert.equal(got.record.turns.filter((x) => x.kind === 'ruling').length, 0);
   const told = await store.list(C, 'alarm');
   assert.equal(told.records.length, 1);
+});
+
+// The road as it is run: real records, a real folder, stand-in seats.
+test('after a ruling, only a changed folder passes', async (t) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'adjust-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(root, 'site'));
+  const page = path.join(root, 'site', 'index.html');
+  fs.writeFileSync(page, '<h1>Menu</h1>');
+  const order = { records: [{ artifact: 'website-build',
+    buildDir: 'site' }] };
+  const file = path.join(root, 'order.json');
+  fs.writeFileSync(file, JSON.stringify(order));
+  const at = (p) => new URL(`../packages/marketing/src/marketing/${p}`,
+    import.meta.url).href;
+  const m = await import(at('index.ts'));
+  const { marketingMemoryStore } = await import(at('memory/store.ts'));
+  const { loadFixture } = await import(new URL(
+    '../packages/contract/tests/marketing-fixture.ts',
+    import.meta.url).href);
+  const store = marketingMemoryStore();
+  const C = 'mubinflow-ae-site';
+  let tick = 0;
+  const env = { store,
+    now: () => new Date(Date.UTC(2026, 11, 6, 9, 0, tick++)).toISOString() };
+  await store.create(C, 'client-file', { client: C, number: 'C-0007',
+    strict: false, createdAt: env.now() });
+  const boss = { kind: 'agent', id: 'operations-manager' };
+  const j = await m.marketingOpenJob(env, { client: C, kind: 'website',
+    title: 'Site', by: boss });
+  const job = j.job.number;
+  const f = loadFixture('website-build');
+  const { release: _r, ...base } = f.envelope;
+  await store.create(C, 'document', { client: C, jobNumber: job,
+    envelope: { ...base, client: C, version: 40, status: 'signed-off',
+      signOff: { by: 'operations-manager', date: '2027-07-01' } },
+    body: f.body });
+  const asked = await m.marketingAdjustmentAsked(env, C, job, boss,
+    'Show the price.');
+  let pass = false;
+  let taken = false;
+  const ask = async (a) => ({ text: JSON.stringify(
+    a.step === 'adjust-check' ? { pass, words: 'I looked at the page.' }
+      : { words: 'Show the price.', stands: false, confirmed: taken }) });
+  const run = () => checkRound({ client: C, job, env, store, m },
+    { order, file, round: asked.round, change: 'Changed.' },
+    { ask, walk: async () => [], 'jobs-root': root });
+  const done = async () => (await store.list(C, 'job-adjustment'))
+    .records[0].record.done;
+  for (let n = 0; n < 4; n += 1) await run();
+  const said = [];
+  t.mock.method(console, 'log', (s) => said.push(s));
+  pass = true;
+  // the maker has not taken the ruling: a pass ends nothing
+  await run();
+  assert.equal(await done(), false);
+  taken = true;
+  await run();
+  assert.equal(await done(), false);
+  assert.match(said.join('\n'), /has not changed: held/);
+  fs.writeFileSync(page, '<h1>Menu</h1><p>AED 40</p>');
+  await run();
+  assert.equal(await done(), true);
+  process.exitCode = 0;
 });

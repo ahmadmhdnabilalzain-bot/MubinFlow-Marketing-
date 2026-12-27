@@ -221,7 +221,9 @@ export type Notifications = z.infer<typeof Notifications>;
  * languages. `image` is a path served with the same sign-in. */
 export const Concept = z.strictObject({
   id: z.string(), headline: z.strictObject({ en: z.string(),
-    ar: z.string() }), image: z.string() });
+    ar: z.string() }), image: z.string(),
+  /** The print of the picture shown; send it back with the pick. */
+  print: z.string().optional() });
 export const ConceptState = z.enum(["none", "ready", "picked",
   "more-asked"]);
 /** Whether "none of these: five new ones" is open (once for an order). */
@@ -242,6 +244,7 @@ export type Concepts = z.infer<typeof Concepts>;
 export const PickBody = z.strictObject({
   concept: z.string().regex(/^[a-z0-9][a-z0-9-]{0,39}$/),
   comments: z.string().trim().max(WORDS_MAX.concept).optional(),
+  print: z.string().regex(/^[0-9a-f]{64}$/).optional(),
 });
 
 /** The confirmed brief, read back in plain words (LEDGER 4qp). */

@@ -5,6 +5,7 @@
 // planned and one picked, a second agent scores it to 90 and it is
 // adjusted. Nothing here asks the client. Every call is metered under the
 // order's spend rule, its answer kept, and held by 4ts like any review.
+import { WORDS_AGAIN } from './said-words.mjs';
 import { Refused } from './talk-ruling.mjs';
 import { askRead } from './unread-ask.mjs';
 import { AGAIN } from './strict-answer.mjs';
@@ -187,7 +188,8 @@ async function reviewed(ask, ctx, c, plan, record, { keep, ...which }) {
   const { base, done } = planTalk(record.talks,
     `${ctx.jobNumber}/interaction-score`, which);
   let now = record.plan ??= plan;
-  const look = async () => {
+  const look = async (_t, _answer, again) => {
+    const more = again?.wordsWanted ? `\n\n${WORDS_AGAIN}` : '';
     const name = `review-${record.reviews.length + 1}`;
     const task = `${P.REVIEW_TASK}\n\n${c.known}\n\n${data('the plan',
       JSON.stringify(now))}${noted(now)}`;
@@ -199,11 +201,11 @@ async function reviewed(ask, ctx, c, plan, record, { keep, ...which }) {
       ask: (again) => ask(name, { role: 'quality-reviewer',
         model: ctx.models.review, review: true, sound: P.readReview,
         actions: ['judge:opening-interaction', 'judge:live-3d-scene'],
-        task: again ? `${task}\n\n${AGAIN}` : task }) });
+        task: (again ? `${task}\n\n${AGAIN}` : task) + more }) });
     const review = { score, adjustments, reply };
     record.reviews.push(review);
     // the talk holds the reviewer's own reply, never a line of ours
-    return { settled: score >= P.PASS, words: review.reply };
+    return { settled: score >= P.PASS, words: review.reply, json: true };
   };
   const remake = async (ruling) => {
     const { adjustments } = record.reviews.at(-1);

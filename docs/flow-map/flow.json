@@ -1512,6 +1512,7 @@
           "calledBy": [
             "tools/lib/brand-source.mjs",
             "tools/lib/concept-distinct-paid.mjs",
+            "tools/lib/concept-fingerprint.mjs",
             "tools/lib/gate-rules-concept.mjs",
             "tools/lib/make-concept-run.mjs",
             "tools/lib/make-preview.mjs",

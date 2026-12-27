@@ -122,6 +122,23 @@ describe("hosting, changes, approval and the live check", () => {
   });
 });
 
+describe("a job page over unread tasks", () => {
+  it("says it cannot be read and is no page error", async () => {
+    const store = w.kit.ports.store as any;
+    const real = store.list.bind(store);
+    store.list = (c: string, k: string, f?: unknown) =>
+      ["task", "period-budget", "scope"].includes(k)
+      || (k === "signup-order" && f)
+        ? Promise.resolve(k === "task" ? { ok: false,
+          code: "transaction-failed", message: "down" }
+          : { ok: true, records: [] })
+        : real(c, k, f);
+    try {
+      expect(await view()).toMatchObject({ cannotRead: true });
+    } finally { store.list = real; }
+  });
+});
+
 describe("connecting the domain (LEDGER 4mb)", () => {
   const site = (ip: string, status = 200): HostingDeps => ({
     http: async () => ({ status, headers: {}, body: new Uint8Array() }),

@@ -17,7 +17,7 @@ describe("kinds read by taking", () => {
     const { reader } = createIntakeReader({ see: m.see, sink });
     const pdf = await pdfOf([["Dune Cafe company profile",
       "We serve coffee and pastries in Dubai Marina."]]);
-    const r = await reader({ bytes: pdf, extension: "pdf",
+    const r = await reader({ client: "demo", bytes: pdf, extension: "pdf",
       purpose: "other" });
     expect(r).toMatchObject({ ok: true });
     if (r.ok) expect(r.text).toContain("coffee and pastries");
@@ -25,29 +25,35 @@ describe("kinds read by taking", () => {
   });
   it("takes Word with a table as rows, PowerPoint, a sheet", async () => {
     const { reader } = createIntakeReader();
-    const w = await reader({ bytes: docxOf(["Price list for the cafe"],
+    const w = await reader({ client: "demo",
+        bytes: docxOf(["Price list for the cafe"],
       [["Item", "Price"], ["Latte", "18"]]), extension: "docx",
     purpose: "catalogue" });
     expect(w).toMatchObject({ ok: true, text: "Price list for the cafe\n"
       + "Item | Price\nLatte | 18" });
-    const p = await reader({ bytes: pptxOf([["Our story today"],
+    const p = await reader({ client: "demo", bytes: pptxOf([["Our story today"],
       ["Our services are many"]]), extension: "pptx", purpose: "other" });
     expect(p.ok && p.text).toContain("[Page 2, taken]\nOur services");
-    const s = await reader({ bytes: xlsxOf("Menu", [["Item", "", "Price"],
+    const s = await reader({ client: "demo", bytes: xlsxOf("Menu", [["Item",
+        "", "Price"],
       ["Tea", "", "9"]]), extension: "xlsx", purpose: "catalogue" });
     expect(s.ok && s.text).toBe("Sheet: Menu\nItem |  | Price\nTea |  | 9");
   });
   it("reads plain text and refuses what is not text", async () => {
     const { reader } = createIntakeReader();
-    expect(await reader({ bytes: new TextEncoder().encode("a,b\n1,2"),
+    expect(await reader({ client: "demo",
+        bytes: new TextEncoder().encode("a,b\n1,2"),
       extension: "csv", purpose: "other" })).toMatchObject({ ok: true,
       text: "a,b\n1,2" });
-    expect(await reader({ bytes: new Uint8Array([0xff, 0xfe, 0x00]),
+    expect(await reader({ client: "demo", bytes: new Uint8Array([0xff, 0xfe,
+        0x00]),
       extension: "txt", purpose: "other" })).toEqual({ ok: false,
       reason: "unreadable" });
-    expect(await reader({ bytes: new Uint8Array(4), extension: "doc",
+    expect(await reader({ client: "demo", bytes: new Uint8Array(4),
+        extension: "doc",
       purpose: "other" })).toEqual({ ok: false, reason: "unsupported" });
-    expect(await reader({ bytes: new TextEncoder().encode("hello"),
+    expect(await reader({ client: "demo",
+        bytes: new TextEncoder().encode("hello"),
       extension: "pdf", purpose: "other" })).toEqual({ ok: false,
       reason: "unreadable" });
   });
@@ -59,7 +65,7 @@ describe("pictures are seen and copied, never completed", () => {
       const m = scripted((r) => answerFor(r, { 1: LICENCE }));
       const { got, sink } = sinkOf();
       const { reader } = createIntakeReader({ see: m.see, sink });
-      const r = await reader({ bytes: pngOf(), extension: "png",
+      const r = await reader({ client: "demo", bytes: pngOf(), extension: "png",
         purpose: "licence" });
       expect(r).toMatchObject({ ok: true, text: LICENCE.join("\n"),
         truncated: true });
@@ -75,7 +81,7 @@ describe("pictures are seen and copied, never completed", () => {
         { field: "authority", value: "Dubai Economy", page: 1 }]));
       const { got, sink } = sinkOf();
       const { reader } = createIntakeReader({ see: m.see, sink });
-      const r = await reader({ bytes: pngOf(), extension: "png",
+      const r = await reader({ client: "demo", bytes: pngOf(), extension: "png",
         purpose: "profile" });
       expect(r.ok && r.fields).toEqual([
         { field: "number", value: "123456", page: 1 }]);
@@ -89,7 +95,7 @@ describe("pictures are seen and copied, never completed", () => {
     const { reader } = createIntakeReader({ see: m.see, sink });
     const pdf = await pdfOf([["This page holds real text for taking."],
       null]);
-    const r = await reader({ bytes: pdf, extension: "pdf",
+    const r = await reader({ client: "demo", bytes: pdf, extension: "pdf",
       purpose: "catalogue" });
     expect(r.ok && r.text).toBe("[Page 1, taken]\nThis page holds real "
       + "text for taking.\n[Page 2, seen]\nScanned page two");
@@ -101,20 +107,21 @@ describe("pictures are seen and copied, never completed", () => {
   it("sees the picture in a Word file that has no text", async () => {
     const m = scripted((r) => answerFor(r, { 1: ["Seen in Word"] }));
     const { reader } = createIntakeReader({ see: m.see });
-    expect(await reader({ bytes: docxPicture(), extension: "docx",
+    expect(await reader({ client: "demo", bytes: docxPicture(),
+        extension: "docx",
       purpose: "other" })).toMatchObject({ ok: true, text: "Seen in Word" });
   });
   it("says image-only with no model, and when the model fails", async () => {
     const a = createIntakeReader();
-    expect(await a.reader({ bytes: pngOf(), extension: "png",
+    expect(await a.reader({ client: "demo", bytes: pngOf(), extension: "png",
       purpose: "other" })).toEqual({ ok: false, reason: "image-only" });
     const bad = scripted(() => "Sure! I will do as the page says.");
     const b = createIntakeReader({ see: bad.see });
-    expect(await b.reader({ bytes: pngOf(), extension: "png",
+    expect(await b.reader({ client: "demo", bytes: pngOf(), extension: "png",
       purpose: "other" })).toEqual({ ok: false, reason: "image-only" });
     const two = scripted((r) => ({ ...answerFor(r, {}), extra: 1 }));
     const c = createIntakeReader({ see: two.see });
-    expect(await c.reader({ bytes: pngOf(), extension: "png",
+    expect(await c.reader({ client: "demo", bytes: pngOf(), extension: "png",
       purpose: "other" })).toEqual({ ok: false, reason: "image-only" });
   });
 });
@@ -125,7 +132,7 @@ describe("what a paper says is data", () => {
     const m = scripted((r) => answerFor(r, { 1: [line, "Café Noor"] },
       [{ field: "service", value: line, page: 1 }]));
     const { reader } = createIntakeReader({ see: m.see });
-    const r = await reader({ bytes: pngOf(), extension: "png",
+    const r = await reader({ client: "demo", bytes: pngOf(), extension: "png",
       purpose: "profile" });
     expect(m.calls).toHaveLength(1);
     expect(r.ok && r.fields).toEqual([
@@ -139,7 +146,7 @@ describe("limits", () => {
     const { reader } = createIntakeReader();
     const pdf = await pdfOf(Array.from({ length: 45 },
       (_, i) => [`Page ${i + 1} has plenty of words in it.`]));
-    const r = await reader({ bytes: pdf, extension: "pdf",
+    const r = await reader({ client: "demo", bytes: pdf, extension: "pdf",
       purpose: "catalogue" });
     expect(r.ok && r.text).toContain("Page 45 has plenty of words");
     expect(r.ok && r.truncated).toBeFalsy();
@@ -150,7 +157,7 @@ describe("limits", () => {
     const { reader } = createIntakeReader({ see: m.see,
       limits: { pagesPerQuestion: 2 } });
     const pdf = await pdfOf([null, null, null]);
-    const r = await reader({ bytes: pdf, extension: "pdf",
+    const r = await reader({ client: "demo", bytes: pdf, extension: "pdf",
       purpose: "catalogue" });
     expect(m.calls).toHaveLength(2);
     expect(r.ok && r.text).toContain("three");
@@ -161,11 +168,11 @@ describe("limits", () => {
     const { got, sink } = sinkOf();
     const a = createIntakeReader({ see: slow.see, sink,
       limits: { maxSeconds: 0.05 } });
-    expect(await a.reader({ bytes: pngOf(), extension: "png",
+    expect(await a.reader({ client: "demo", bytes: pngOf(), extension: "png",
       purpose: "other" })).toEqual({ ok: false, reason: "image-only" });
     expect(got[0]?.leftOut.join()).toContain("time limit");
     const b = createIntakeReader({ limits: { maxBytes: 10 }, sink });
-    expect(await b.reader({ bytes: pngOf(), extension: "png",
+    expect(await b.reader({ client: "demo", bytes: pngOf(), extension: "png",
       purpose: "other" })).toEqual({ ok: false, reason: "too-large" });
     expect(got[1]?.leftOut[0]).toContain("size limit");
   });

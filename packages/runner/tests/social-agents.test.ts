@@ -147,10 +147,25 @@ describe("the social seat", () => {
     expect(await ok.seat(BRIEF, POST, "creative-director", undefined,
       EYES)).toEqual({ ok: true, reasons: ["it stops a busy reader"] });
     const no = agentsOf(async (r) => { await r.dispatch("verdict",
-      { verdict: "return", reasons: ["the Arabic reads translated"] }); });
+      { verdict: "return", face: false,
+        reasons: ["the Arabic reads translated"] }); });
     expect(await no.seat(BRIEF, POST, "creative-director", undefined,
       EYES)).toEqual({ ok: false,
       reasons: ["the Arabic reads translated"] });
+  });
+});
+
+describe("the seat declares whether the face is wrong", () => {
+  const seat = (said: object) => agentsOf(async (r) => {
+    await r.dispatch("verdict", { verdict: "return",
+      reasons: ["another face"], ...said }); }).seat(BRIEF, POST,
+    "creative-director", undefined, EYES);
+  it("carries a declared face", async () => {
+    expect(await seat({ face: true })).toEqual({ ok: false, face: true,
+      reasons: ["another face"] });
+  });
+  it.each([{}, { face: "yes" }])("reads %o as no answer", async (said) => {
+    await expect(seat(said)).rejects.toThrow(/not the asked shape/);
   });
 });
 

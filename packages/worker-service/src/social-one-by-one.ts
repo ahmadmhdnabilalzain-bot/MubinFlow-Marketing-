@@ -6,6 +6,8 @@
 import { runSlot } from "./jobs";
 import { save, show, tell, type Ctx } from "./social-order-ctx";
 import { makingLine, socialLine } from "./social-order-lines";
+import { closeRows } from "./order-held";
+import { heldAnswered, raiseHeld } from "./social-order-held";
 import { carry } from "./social-order-make";
 import { makeApproved, planned, tellScript } from "./social-script";
 import type { PieceState, SocialFacts } from "./social-order-types";
@@ -20,8 +22,16 @@ async function makeOne(c: Ctx, n: number, f: SocialFacts) {
   c.rec.firstDay ??= settleFirstDay(f.firstDay, f.paidAt ?? c.at).day;
   const made = await c.p.makeNext!(c.client, c.order, n, c.at, comments,
     { count: f.count, firstDay: c.rec.firstDay, mix: f.perPeriod });
+  if (!made.ok && made.held) {
+    await raiseHeld(c, c.rec, made.held);
+    await save(c);
+    return { ok: false as const, code: "held" as const, held: made.held,
+      message: made.message };
+  }
   if (!made.ok) return { ok: false as const, code: "failed" as const,
     message: made.message };
+  await closeRows(c.e, c.client, c.rec.talkHeld ?? [], "the step ran", c.at);
+  delete c.rec.talkHeld;
   const p: PieceState = { ...made.piece, status: "held", stage: "first",
     reminded: false, revised: 0,
     ...planned(made.piece, c.at, c.at) };
@@ -66,6 +76,7 @@ export async function makeNextPiece(c: Ctx, f: SocialFacts) {
   const n = c.rec.pieces.length;
   const { count } = f;
   if (n >= count || !answered(c.rec.pieces[n - 1]) || !c.p.makeNext) return;
+  if (c.rec.talkHeld && !await heldAnswered(c, c.rec, () => save(c))) return;
   if (n === 0) await tell(c, "making", "stage",
     makingLine(f, count));
   const ran = await runSlot(c.e, c.row, c.client,

@@ -4,7 +4,7 @@
 // The page checks who may write before a word is kept.
 import { tooLong } from "@payroll/marketing-client-api/limits";
 import { marketingSceneStateStore } from "@payroll/marketing/marketing";
-import { runChat, viewChat } from "./chat";
+import { answeredIn, recordTurns, runChat } from "./chat";
 import type {
   DeskEngine, DeskSaid, DeskTurn, Step, Wanted,
 } from "./chat-desk";
@@ -13,6 +13,7 @@ import { kit } from "./host";
 import type { HostKit } from "./kit";
 import type { Seat } from "./seat";
 import { orderChat } from "./chat-desk-order";
+import { loadServer } from "./load";
 
 export type TalkName = { kind: "intake"; service: string }
   | { kind: "adjust" | "scene"; job: string }
@@ -33,7 +34,7 @@ const seatOf = (client: string, by: string): Seat => ({ session: "",
 async function turns(client: string, talk: string): Promise<DeskTurn[]> {
   const n = talkName(talk);
   if (n.kind === "intake") {
-    return (await viewChat(client, n.service))?.turns ?? [];
+    return recordTurns(client, n.service);
   }
   const s = (await kit()).ports.store;
   if (n.kind === "scene") {
@@ -68,7 +69,9 @@ async function upload(client: string, talk: string, text: string,
   return said;
 }
 
-export function deskEngine(): DeskEngine {
+export async function deskEngine(): Promise<DeskEngine> {
+  const marks = await loadServer<typeof import("./chat-desk-marks")>(
+    "chat-desk-marks.ts");
   return {
     turns,
     start: (client, talk, order, step, wanted) => runChat({ kind: "start",
@@ -83,7 +86,7 @@ export function deskEngine(): DeskEngine {
         : orderChat(guardedKit(await kit(), wanted), seatOf(client, by),
           n, text, false);
     },
-    resume: async (client, talk, step, by, wanted) => {
+    resume: async (client, talk, step, by, wanted, words) => {
       const n = talkName(talk);
       if (n.kind === "intake") {
         return runChat({ kind: "resume", client, service: talk }, step,
@@ -92,8 +95,19 @@ export function deskEngine(): DeskEngine {
       const last = (await turns(client, talk)).filter((t) =>
         t.from === "client").at(-1);
       return orderChat(guardedKit(await kit(), wanted),
-        seatOf(client, by), n, last?.text ?? "", true);
+        seatOf(client, by), n, words ?? last?.text ?? "", true);
     },
     upload,
+    stored: async (client, talk, ids) => {
+      const n = talkName(talk);
+      await marks.markStored(client, n.kind === "intake" ? undefined
+        : n.job, ids);
+    },
+    answered: async (client, talk) => talkName(talk).kind === "intake"
+      ? answeredIn(client, talk)
+      // the order chats' turns are read whole, marks and all
+      : (await turns(client, talk) as (DeskTurn & { answers?: string[] })[])
+        .flatMap((t) => t.answers ?? []),
+    oneByOne: marks.onHold,
   };
 }

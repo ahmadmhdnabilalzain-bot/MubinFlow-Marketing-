@@ -11,6 +11,8 @@ import { openWebsiteOrder } from "../src/website-open";
 import { freshDb, host } from "./kit";
 
 const iso = () => "2026-12-07T09:00:00.000Z";
+/** The standing file: of the order that is opened. */
+const STANDS = JSON.stringify({ orderId: "o1" });
 
 /** Runs `act` while another holds the client's order file; says whether
  * the file changed before the lock was given up. */
@@ -22,7 +24,7 @@ async function whileHeld(act: (h: never, dir: string, file: string) =>
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "lk-"));
   const file = path.join(dir, "c1", "order.json");
   fs.mkdirSync(path.dirname(file));
-  fs.writeFileSync(file, "{}");
+  fs.writeFileSync(file, STANDS);
   let free!: () => void, run!: Promise<unknown>, early = "";
   await withOrderLock(pgRecords(h.db, iso), "order-file:c1", async () => {
     run = act(h as never, dir, file);
@@ -38,14 +40,14 @@ describe("writers of the order file", () => {
     const r = await whileHeld((h, dir) => openWebsiteOrder(h,
       { flow: {} } as never, dir, { client: "c1", order: "o1", at: iso(),
         event: { id: "e1", amountFils: 1 } }));
-    expect(r.early).toBe("{}");
+    expect(r.early).toBe(STANDS);
     expect(r.after).toContain("brandDir");
   });
 
   it("waits to mark it delivered", async () => {
     const r = await whileHeld((h, _dir, file) =>
       markDelivered(h, "c1", file, iso()));
-    expect(r.early).toBe("{}");
+    expect(r.early).toBe(STANDS);
     expect(r.after).toContain("delivered");
   });
 });

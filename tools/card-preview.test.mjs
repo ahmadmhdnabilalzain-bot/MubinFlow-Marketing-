@@ -349,6 +349,16 @@ test('a ruling lets through only what the reader judged', async () => {
   assert.deepEqual(r.row.reasons, []);
 });
 
+test('a faulted picture files the reader\'s faults as its words', async () => {
+  const r = await run([good.slice(1), good], {
+    read: { faults: ['the hand is soft'] } });
+  const [t] = r.talks;
+  assert.deepEqual(t.turns.filter((x) => x.silent), []);
+  const no = t.turns.find((x) => x.kind === 'again');
+  assert.match(no.text, /the hand is soft/);
+  assert.doesNotMatch(no.text, /^\{/);
+});
+
 test('the picture code does not hold is the one shown', async () => {
   // the first has one held fault; the second only the reader's two
   const r = await run([[...good, 'AED 99'], good], { stands: true,

@@ -3,6 +3,7 @@
 // is read here from the stored records, never given by a caller. On
 // yes the client-approve move is made with the approval the engine
 // gave; on no the piece waits for the client as before, and says why.
+import { marketingAboutDocument, marketingTalkShut } from "./talk-door";
 import {
   MARKETING_VIEWER_HOLD, marketingHoldWords,
   type MarketingStoredDocument, type MarketingVisualEvidence,
@@ -115,6 +116,9 @@ async function asked(s: MarketingStoreOps, v: MarketingView,
     ? { kind: "release", by: given.name, date: today, level: v.level,
       ...(d.envelope.clientApproval ? {} : { clientApproval: given }) }
     : { kind: "client-approve", ...given };
+  const shut = step.kind === "release" ? await marketingTalkShut(s,
+    v.client, marketingAboutDocument(d)) : null;
+  if (shut) return marketingActRefuse("rule-refused", shut);
   const r = marketingApplyMove(d.envelope, move,
     { today, major: v.major, newerSignedOff: false });
   if (!r.ok) return marketingActRefuse("rule-refused", r.message);

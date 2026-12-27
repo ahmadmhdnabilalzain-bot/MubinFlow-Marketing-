@@ -14,6 +14,8 @@ import type { CheckInput } from "@payroll/marketing-arabic-check";
 export type GateKind = "text" | "image" | "page" | "logo";
 
 export type GatePiece = {
+  /** Whose piece it is. */
+  client: string;
   id: string; kind: GateKind;
   /** The piece's words, one entry per line. */
   lines: string[];

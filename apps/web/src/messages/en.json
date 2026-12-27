@@ -83,6 +83,7 @@
     "exists": "This is already there.",
     "revision-used": "Your two revision rounds are used. Ask us for a new set.",
     "approve-again": "This page was old. Check your site, then approve.",
+    "unread": "Your site cannot be read just now. Please try again shortly.",
     "internal-error": "Something went wrong on our side. Please try again soon."
   },
   "operator": {
@@ -1681,6 +1682,9 @@
     "no-price": "The price is not set yet. Your order waits here."
   },
   "appConcepts": {
+    "checkingNew": "A new version is being checked.",
+    "finishingNew": "A new version is being finished.",
+    "finishing": "Your team is still finishing this.",
     "title": "Choose your direction",
     "lead": "Five ideas for your website, each drawn as a full page.",
     "concept": "Idea {n}",

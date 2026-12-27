@@ -21,6 +21,7 @@ import {
 import { marketingConsultSteps } from "./orchestrator-consult";
 import { marketingFigureSteps } from "./orchestrator-figures";
 import { marketingStepsOf, marketingTriggers } from "./orchestrator-steps";
+import { marketingKeptAll, marketingUnreadTell } from "./talks-read";
 
 /** What a walk is made of. */
 export type MarketingWalkEnv = {
@@ -82,7 +83,16 @@ async function loop(e: MarketingWalkEnv, client: string, period: string,
       }
       const v = await marketingReadView(ports, ports.store, client, period);
       if (!v.ok) return failClosed(e, client, period, v.message);
-      const trig = await marketingTriggers(ports.store, v.view);
+      const trig = await marketingTriggers(ports.store, v.view)
+        .catch((x: Error) => x.message);
+      const clock = await ports.clock.now();
+      // every read that keeps failing has its row, whoever met it
+      if (clock.ok) {
+        await marketingUnreadTell(ports.store, client, clock.instant);
+      }
+      if (typeof trig === "string") {
+        return failClosed(e, client, period, trig);
+      }
       const s = marketingStepsOf(v.view, trig);
       if (!s.ok) return failClosed(e, client, period, s.message);
       const at = await ports.clock.now();
@@ -153,10 +163,18 @@ export async function marketingWalk(e: MarketingWalkEnv, client: string,
 export async function marketingCollect(e: MarketingWalkEnv, client: string,
   period: string): Promise<number> {
   // nothing running: no run to take up, and no lease to take
-  const open = await e.ports.store.list(client, "task",
+  const open = await marketingKeptAll(e.ports.store, client, "task",
     (x) => x.state === "running"
       && (x.period === period || x.artifact === "consult"));
-  if (!open.ok || open.records.length === 0) return 0;
+  const starts = await marketingKeptAll(e.ports.store, client, "run-start");
+  if (open.is === "unread" || starts.is === "unread") {
+    const at = await e.ports.clock.now();
+    if (at.ok) {
+      await marketingUnreadTell(e.ports.store, client, at.instant);
+    }
+    return 0;
+  }
+  if (open.records.length === 0 && starts.records.length === 0) return 0;
   const holder = `${e.owner}:${crypto.randomUUID()}`;
   const lease = await e.ports.store.acquireRunLease(e.deps.run, client,
     { owner: holder, ttlSeconds: e.options.leaseSeconds ?? 300,

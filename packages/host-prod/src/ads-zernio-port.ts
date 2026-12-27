@@ -43,8 +43,10 @@ export type ZernioPortDeps = { key: string; http: Http;
   Promise<string | undefined>;
   account(client: string, platform: AdsPlatform, ref: string):
   Promise<ZernioAccount | undefined>;
-  /** An address the service can fetch the client's file from. */
-  address(client: string, file: string): Promise<string | undefined>;
+  /** An address the service can fetch the client's file from; with
+   * `print`, only while the file holds those bytes. */
+  address(client: string, file: string, print?: string):
+  Promise<string | undefined>;
   /** The client's own business name and website. */
   business(client: string): Promise<{ name: string; site?: string }> };
 type Record_ = { order: string; platform: AdsPlatform; endDate: string;
@@ -181,14 +183,16 @@ Promise<AdsBuildAnswer> {
   const endDate = plusDays(p.startDate, p.days - 1);
   if (endDate < d.today()) return no("the days of the plan are over",
     "ended");
+  const again = p.remake ? `/${p.remake}` : "";
   const at = `${client}/${order}/${x}/${p.adAccountId}/`
-    + `${p.startDate}/${p.dailyAed}`;
+    + `${p.startDate}/${p.dailyAed}${again}`;
   const name = `MubinFlow - Marketing ${order} ${x} ${createHash("sha256")
-    .update(`${p.accountRef}/${p.startDate}/${p.dailyAed}/${p.days}`)
+    .update(`${p.accountRef}/${p.startDate}/${p.dailyAed}/${p.days}`
+      + again)
     .digest("hex").substring(0, 8)}`;
   const share = async () => {
     if (!made.file) return {};
-    const url = await d.address(client, made.file);
+    const url = await d.address(client, made.file, c.print);
     if (!url) return undefined;
     if (yt) return { logoUrl: url };
     return made.video ? { video: { url } } : { imageUrl: url };

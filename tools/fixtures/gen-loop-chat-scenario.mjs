@@ -15,6 +15,7 @@ import os from "node:os";
 import path from "node:path";
 import { loopConfig } from "../lib/gen-loop-config.mjs";
 import { chatSession } from "../lib/gen-loop-chat.mjs";
+import { inTurn } from "../lib/turn-stop.mjs";
 import { writeCap } from "../lib/usage.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "../..");
@@ -76,8 +77,10 @@ async function run(title, config, jobName) {
     onRecord: (r) => log.recs.push(r) }),
   sink: { event: (e) => { log.events.push(e); } },
   ids: () => "00000000-0000-4000-8000-000000000001" });
-  const res = await runner.run(TASK.client, { task: { ...TASK,
-    jobNumber: jobName }, tools: host });
+  // a chat reply answers a client message, and names it
+  const res = await inTurn({ message: `${jobName}/m1` }, () =>
+    runner.run(TASK.client, { task: { ...TASK, jobNumber: jobName },
+      tools: host }));
   say(title);
   say(`  runner result: ${res.ok ? `run ${res.run.state}`
     + (res.run.errorData ? ` (${res.run.errorData})` : "") : res.code}`);

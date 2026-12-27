@@ -3,7 +3,7 @@
 import {
   MARKETING_PARTS_CALLERS, type MarketingRef, type MarketingStoredDocument,
 } from "@payroll/contract";
-import { marketingFindDoc } from "./toolhost-moves";
+import { marketingFindDoc, marketingRunAt } from "./toolhost-moves";
 import {
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
 } from "./toolhost-types";
@@ -30,7 +30,7 @@ export function partsDoor(env: MarketingToolEnv, tool: Tool,
 export async function signedDoc(env: MarketingToolEnv, ref: MarketingRef):
   Promise<{ doc: MarketingStoredDocument } | { no: MarketingToolAnswer }> {
   const got = await marketingFindDoc(env.ports.store, env.run.client, ref,
-    env.run.step);
+    marketingRunAt(env.run));
   if (!got) {
     return { no: marketingToolNo("no-such-document", "none stored") };
   }

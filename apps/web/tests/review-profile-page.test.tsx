@@ -27,7 +27,8 @@ function host(asked: string[] = []): ProfileHost {
     ask: async (q: { role: string; task: string }) => {
       asked.push(q.task);
       return { text: JSON.stringify(q.role === "client-onboarding" ? sheet
-        : { lost: [], wrong: [], leftOut: [] }) };
+        : { lost: [], wrong: [], leftOut: [],
+          words: "Nothing is lost." }) };
     } };
 }
 const live = async (h: ProfileHost) => (await profileOf(h, CLIENT)).facts

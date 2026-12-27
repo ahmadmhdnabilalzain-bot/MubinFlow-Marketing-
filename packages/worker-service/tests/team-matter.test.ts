@@ -32,7 +32,8 @@ describe("the team's matters", () => {
   it("puts a slow step and a job that gave up on it", async () => {
     const { e } = env();
     // the client's own delay message is queued already
-    await e.records.put("client-message", "cafe/delay/read-day/d1", {});
+    await e.records.put("client-message", "cafe/delay/read-day/d1",
+      { client: "cafe", key: "delay/read-day/d1", told: true });
     await noteStepTime(e, "cafe", "o1", "website-build", 100_000, AT);
     await triage(e, "cafe", { job: "read-day", slot: "d1",
       lastError: "no answer" } as never, AT);
@@ -61,7 +62,8 @@ describe("the team's matters", () => {
   });
   it("keeps a reason whole", async () => {
     const { e } = env();
-    await e.records.put("client-message", "cafe/delay/read-day/d1", {});
+    await e.records.put("client-message", "cafe/delay/read-day/d1",
+      { client: "cafe", key: "delay/read-day/d1", told: true });
     const long = "x".repeat(900);
     await triage(e, "cafe", { job: "read-day", slot: "d1",
       lastError: long } as never, AT);

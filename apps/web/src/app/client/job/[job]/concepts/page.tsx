@@ -28,7 +28,8 @@ export default async function Concepts({ params, searchParams }: {
   const v = r?.ok ? r.value : null;
   // the account manager's chat adjusts written concepts; a card set
   // has none until the pick is written out
-  const cr = order && v && !v.cards && v.concepts.length > 0
+  const cr = order && v && !v.cards && !v.finishing
+    && v.concepts.length > 0
     ? await conceptChatOf(seat, seat.client, order) : null;
   const live = cr?.ok ? await (await desk()).view(seat.client,
     `concept:${job}:${order}`) : null;
@@ -44,9 +45,15 @@ export default async function Concepts({ params, searchParams }: {
             : ["unavailable", "agent-refused"].includes(q["e"])
               ? "errChat"
             : q["e"] === "remaking" ? "askedTitle"
+              : q["e"] === "changed" ? "checkingNew"
               : q["e"] === "locked" ? "errLocked" : "errOther")}</p>
       : null}
-    {v?.more === "asked" ? <EmptyState className="mt-6"
+    {v?.finishing ? <p role="status" className="app-t-small mt-3"
+      data-testid="finishing">{t("finishing")}</p> : null}
+    {v?.checking ? <p role="status" className="app-t-small mt-3"
+      data-testid="checking">{t("checkingNew")}</p> : null}
+    {v?.checking || v?.finishing && !v.pick ? null : v?.more === "asked"
+      ? <EmptyState className="mt-6"
       icon={<Images size={20} />} title={t("askedTitle")}
       body={t("asked")} /> : !v || v.concepts.length === 0
       ? <EmptyState className="mt-6"
@@ -59,6 +66,8 @@ export default async function Concepts({ params, searchParams }: {
         <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {v.concepts.map((c, i) => <li key={c.id}><label
             className="group relative block cursor-pointer">
+            <input type="hidden" name={`print:${c.id}`}
+              value={c.print ?? ""} />
             <input type="radio" name="concept" value={c.id} required
               className={"peer absolute inset-0 z-10 size-full "
                 + "cursor-pointer opacity-0"} />

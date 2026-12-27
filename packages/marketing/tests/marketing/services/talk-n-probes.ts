@@ -40,10 +40,12 @@ export const INTAKE_RULER: MarketingIntakeRuler = {
 };
 export async function intakeRound(r: Rig, enough: boolean, n: number,
   ruler?: MarketingIntakeRuler) {
-  const c = { client: CLIENT, order: "ord-1", at: AT };
+  const c = { client: CLIENT, order: "ord-1", at: AT,
+    work: { draft: n } };
   const { open } = await marketingIntakeAsked(r.ports.store,
     { ...c, words: `I named the audience, version ${n}.` });
   const j = await marketingIntakeJudged(r.ports.store, { ...c, enough,
+    made: `I named the audience, version ${n}.`,
     words: enough ? "The audience is named now." : "Still no audience.",
     gaps: enough ? [] : ["no audience is named"] }, ruler);
   return { ...j, open };
@@ -191,7 +193,8 @@ export const panelRun = (editorFails: number,
   const s: Script = (w, n) => w === "back-translation" ? back()
     : w === "compare" ? same
       : w === "editor" && n <= editorFails ? NO : pass;
-  return readPanel(PIECE, { session: recorded(s), model: "m-test",
+  return readPanel(PIECE, { client: "demo", session: recorded(s),
+    model: "m-test",
     now: () => new Date(AT),
     rewrite: async () => ({ lines: [...PIECE.lines],
       words: "I changed it." }), ...more });
