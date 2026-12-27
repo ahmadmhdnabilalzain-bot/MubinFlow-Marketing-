@@ -30,7 +30,8 @@ import { due, woken } from './talk-due.mjs';
 import { handUps, managerOwes } from './talk-manager.mjs';
 import { silentDays } from './lift-words.mjs';
 import { held, silentHeld } from './talk-ruling.mjs';
-import { unasked, unlifted, unsettled } from './talk-state.mjs';
+import { unasked, unlifted, unsettled, waits }
+  from './talk-state.mjs';
 import { haveOf, LATER, settle, talkProblems } from './talks.mjs';
 
 const later = async () => LATER;
@@ -92,7 +93,7 @@ async function close(talks, id, o, save, at) {
 
 /** Why the talk still holds the matter; undefined where it does not. */
 export const stays = (t) => (held(t) || failing(t) || unlifted(t)
-  || unasked(t)
+  || unasked(t) || (t.back && waits(t))
   || (t.state !== 'confirmed' && (ruled(t) || t.state !== 'open'))
   ? talkProblems([t])[0] : undefined);
 

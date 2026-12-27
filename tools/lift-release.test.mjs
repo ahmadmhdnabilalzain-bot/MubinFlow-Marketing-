@@ -50,17 +50,17 @@ async function held() {
   return { file, id: read(file).talks[0].id };
 }
 
-/** Closed, its row gone, and the next run neither asks nor files again. */
+/** Handed back to the maker: the unchanged piece stays held with one row
+ * and never passes as standing. */
 async function ended(file) {
-  assert.equal(unsettled(read(file).talks[0]), false);
-  assert.equal(rows(file).length, 0);
+  assert.equal(read(file).talks[0].stands, false);
   await run(file);
-  assert.equal(rows(file).length, 0, 'the row came back');
-  assert.equal(read(file).talks[0].lifted, undefined);
+  assert.equal(rows(file).length, 1, 'held with one row');
+  assert.equal(unsettled(read(file).talks[0]), true);
   assert.notEqual(read(file).talks[0].stands, true, 'it passed as standing');
 }
 
-test('the command the row names closes the talk', async () => {
+test('the command the row names hands the finding back', async () => {
   const { file, id } = await held();
   assert.match(rows(file)[0].why, /node tools\/talk-reopen\.mjs/);
   execFileSync(process.execPath, ['--import', 'tsx', 'tools/talk-reopen.mjs',
@@ -69,7 +69,7 @@ test('the command the row names closes the talk', async () => {
   await ended(file);
 });
 
-test('the answer to the row closes the talk', async () => {
+test('the answer to the row hands the finding back', async () => {
   const { file, id } = await held();
   await releaseRow(file, 'J-1', { matter: id, words: 'Write it again.',
     by: 'account-manager' });

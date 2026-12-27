@@ -12,12 +12,11 @@ import { reopenFloor } from './lib/floor-hold.mjs';
 import { held, reopen } from './lib/talk-ruling.mjs';
 import { keepJson, readKept } from './lib/talks.mjs';
 import { atHome, fromList } from './lib/talk-home.mjs';
-import { rowClosed } from './lib/talk-row.mjs';
 import { unlifted } from './lib/talk-state.mjs';
-import { superseded } from './lib/talk-superseded.mjs';
+import { handedBack } from './lib/talk-superseded.mjs';
 
 /** Releases the one held talk of `file` (or the held talk `id`); one whose
- * "stands" lifted nothing is closed instead, and its row goes. */
+ * "stands" lifted nothing goes back to its maker instead. */
 export function reopenHeld(file, words, id, by) {
   const rec = readKept(file, {});
   // a verdict file keeps `talks`; a shelf file is the list itself
@@ -34,12 +33,8 @@ export function reopenHeld(file, words, id, by) {
     keepJson(file, rec);
     return talk.id;
   }
-  const closed = superseded(talk, `the release of ${by}: ${words}`);
-  talks[talks.indexOf(talk)] = closed;
+  talks[talks.indexOf(talk)] = handedBack(talk, { words, by });
   keepJson(file, rec);
-  atHome(talks, { file });
-  fromList(talks, closed);
-  rowClosed(closed);
   return talk.id;
 }
 
