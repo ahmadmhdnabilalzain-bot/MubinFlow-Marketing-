@@ -106,3 +106,23 @@ describe("what the net waits for in a healthy order", () => {
       .stuck).not.toContain("p3");
   });
 });
+
+describe("a silent client with a scheduling order", () => {
+  it("has one row to remind them, not one for each order", async () => {
+    const rows = new Set<string>();
+    let watched = false;
+    await booked(false, SILENT, { regulated: true, after: async (r) => {
+      const store = (r.e as any).host.ports.store;
+      if (!watched) {
+        watched = true;
+        const create = store.create;
+        store.create = async (c: string, col: string, row: any) => {
+          if (col === "alarm") rows.add(row.subject);
+          return create(c, col, row);
+        };
+      }
+      await orderNet(r.e, C, r.now());
+    } });
+    expect([...rows]).toEqual(["stands-still o1"]);
+  });
+});

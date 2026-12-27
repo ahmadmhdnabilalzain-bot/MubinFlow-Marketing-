@@ -132,9 +132,9 @@ const schedule: Kind = { ...flow, unpaid: () => false, held: (r, now) => {
     ? !o.sent[id].seen && Date.parse(p.publishAt) + HOUR > now
     : o.approvals?.[id] && Date.parse(p.publishAt) > now);
   if (due) return clear;
-  const asked = posts.find(([id]) => !o.sent?.[id] && !o.approvals?.[id]
-    && o.shownAt?.[id]);
-  if (asked) return client(o.shownAt![asked[0]]);
+  // the client's yes is awaited by the content order: its row is the one
+  if (posts.some(([id]) => !o.sent?.[id] && !o.approvals?.[id]
+    && o.shownAt?.[id])) return clear;
   const report = o.reportAt && Date.parse(o.reportAt) > now
     && posts.every(([id]) => o.sent?.[id]);
   return report ? clear : stuck(o.step);
