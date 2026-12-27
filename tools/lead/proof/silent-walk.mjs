@@ -122,7 +122,7 @@ useSpawn(seatFake(fakeSeat((m) => {
 const fakes = standIns();
 /** Every function of `o`, silent while its name is the one under test. */
 const calls = {};
-const SEATS = /^(agents|describe|designer|arabicGate|talkAsk|film\.(castVoice|castBed|portrait|compareBar|prepared))/;
+const SEATS = /^(agents|describe|designer|arabicGate|talkAsk|film\.(castVoice|castBed|portrait|compareBar|prepared|shot|speech))/;
 const gone = (who) => Object.assign(new Error(`${who} did not answer`),
   SEATS.test(who) ? { noAnswer: true } : {});
 const deaf = (prefix, o) => {
@@ -252,6 +252,13 @@ for (let d = 1; d <= 40 && !delivered; d += 1) {
   await day();
   await step.run();
   if ((await matters()).length) triageDays += 1;
+  if (mode === 'once' && d === 6) {
+    for (const x of await openAlarms()) {
+      await marketingAnswerAlarm(run.alarms, x.c, x.kind, x.subject, iso(),
+        'account-manager', { kind: 'action', words: 'Send it again.',
+          goOn: true });
+    }
+  }
   if (mode === 'goon' && d % 3 === 0) {
     for (const a of (await openAlarms()).filter((x) => !x.answer)) {
       await marketingAnswerAlarm(run.alarms, a.c, a.kind, a.subject, iso(),
@@ -265,6 +272,7 @@ const log = path.join(dir, 'fal.log');
 const buys = fs.existsSync(log)
   ? fs.readFileSync(log, 'utf8').split('\n').filter(Boolean).length : 0;
 const open = (await openAlarms()).length;
+if (process.env.DUMP) console.log('CALLS', JSON.stringify(calls));
 if (process.env.DUMP) {
   console.log('ALARMS', JSON.stringify(await openAlarms()));
   console.log('STATE', JSON.stringify((await run.state())?.pieces?.map((p) =>
