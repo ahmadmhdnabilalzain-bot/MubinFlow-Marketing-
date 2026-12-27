@@ -5,7 +5,8 @@
 // (org/client-arabic/): the Arabic is shown once the group has its gate
 // record (4me); until then the client reads the English.
 import { dayIn, NAMES } from "./social-order-lines";
-import { marketingClientLine } from "@payroll/contract";
+import { marketingClientLine, marketingClientLineHeld }
+  from "@payroll/contract";
 
 export type Words = { en: string; ar: string };
 
@@ -31,7 +32,9 @@ export const calendarReady = (n: number, first: string): Words =>
 export const posted = (day: string, platform: string): Words => {
   const line = (lang: "en" | "ar") => say("postedOut", {
     day: dayIn(day, lang), platform: NAMES[platform] ?? platform });
-  return { en: line("en").en, ar: line("ar").ar };
+  const ar = marketingClientLineHeld("schedule-order.postedOut")
+    ? "en" : "ar";
+  return { en: line("en").en, ar: line(ar).ar };
 };
 
 /** A line about one post, named in each language. */

@@ -923,6 +923,14 @@
    ]
   },
   "social": {
+   "lines.slot-waits": [
+    "Your post for {day} on {platform} waits for your yes. It goes out ",
+    "on the next free day after you answer."
+   ],
+   "lines.slot-script-waits": [
+    "Your video for {day} on {platform} waits for your yes to its ",
+    "script. It goes out on the next free day after you answer."
+   ],
    "lines.not-included": [
     "Not included in your content: {list}."
    ],
@@ -1048,11 +1056,6 @@
     "promised: {made} of {total} posts are ready. We are sorry. The ",
     "rest will follow as soon as they are made."
    ],
-   "lines.slot-moved": [
-    "Your post for {day} on {platform} was not ",
-    "approved in time, so it was not published. It moves to {to} at ",
-    "{time}."
-   ],
    "lines.month-reminder-one": [
     "A reminder: one of your posts is still waiting for you. With no ",
     "answer it is approved for you in {left} hours."
@@ -1064,18 +1067,6 @@
    "lines.month-reminder-wait-one": [
     "A reminder: one of your posts is still waiting for you. It stays ",
     "waiting until you answer."
-   ],
-   "lines.slot-waits": [
-    "Your post for {day} on {platform} waits for your yes. It goes out ",
-    "on the next free day after you answer."
-   ],
-   "lines.slot-script-waits": [
-    "Your video for {day} on {platform} waits for your yes to its ",
-    "script. It goes out on the next free day after you answer."
-   ],
-   "lines.slot-script": [
-    "Your video for {day} on {platform} was not published: we still ",
-    "need your yes to its script. It moves to {to} at {time}."
    ],
    "lines.first-day-moved": [
     "Your first publishing day is now {first}, so ",

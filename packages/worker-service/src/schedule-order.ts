@@ -110,7 +110,9 @@ async function calendar(r: Run): Promise<"next" | "wait"> {
       publishAt: t.toISOString() };
     made++;
     const was = r.s.was?.[x.id];
-    if (was !== undefined && was !== t.toISOString()) {
+    // one we hold past its time is given the next without a word
+    if (was !== undefined && was !== t.toISOString()
+      && (own || !r.s.held[x.id])) {
       delete r.s.was![x.id];
       await tell(r, `moved/${x.id}/${t.toISOString()}`,
         say.slotMoved(postOf(r.s, x.id), gulf(t.toISOString())));

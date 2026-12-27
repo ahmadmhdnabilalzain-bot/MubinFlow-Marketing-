@@ -67,12 +67,14 @@ export function contentEntries(pieces: ContentPiece[]): Entry[] {
   const rows = [both ? "date,platform,folder,caption,caption_ar,files"
     : "date,platform,folder,caption,files"];
   const used = new Map<string, number>();
-  for (const p of [...pieces].sort((a, b) => a.date.localeCompare(b.date)
+  for (const p of [...pieces].sort((a, b) =>
+    (a.date ?? "").localeCompare(b.date ?? "")
     || a.platform.localeCompare(b.platform))) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(p.date)) {
+    // a piece on file with no day is handed over all the same
+    if (p.date && !/^\d{4}-\d{2}-\d{2}$/.test(p.date)) {
       throw new Error(`the day "${p.date}" is not YYYY-MM-DD`);
     }
-    const base = `${p.date}-${safe(p.platform)}`;
+    const base = `${p.date || "undated"}-${safe(p.platform)}`;
     const n = (used.get(base) ?? 0) + 1;
     used.set(base, n);
     const dir = `${base}-${String(n).padStart(2, "0")}`;
@@ -85,7 +87,7 @@ export function contentEntries(pieces: ContentPiece[]): Entry[] {
         + (/\.[a-z0-9]+$/i.exec(f.name)?.[0].toLowerCase() ?? ""),
       data: Buffer.from(f.bytes) });
     }
-    rows.push([p.date, p.platform, dir, p.caption,
+    rows.push([p.date ?? "", p.platform, dir, p.caption,
       ...(both ? [p.captionAr ?? ""] : []),
       p.files.map((f) => f.name).join(" ")].map(cell).join(","));
   }

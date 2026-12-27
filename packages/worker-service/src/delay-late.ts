@@ -3,7 +3,8 @@
 // nobody makes. The order net reads every kind of order, so no service is
 // left out. A day on our side is told to the client, once for the order,
 // or once for each post held; when it moves again that is said.
-import { marketingClientLine } from "@payroll/contract";
+import { marketingClientLine, marketingClientLineHeld }
+  from "@payroll/contract";
 import { delayed, delayMatter, delayOpen, delayPassed, type Words }
   from "./delay-lines";
 import type { JobEnv } from "./jobs";
@@ -21,7 +22,8 @@ export const postWords = (p: Piece): Words => {
   const line = (lang: "en" | "ar") => marketingClientLine("delay.post", {
     day: dayIn(p.day ?? "-", lang),
     platform: NAMES[p.platform ?? ""] ?? p.platform ?? "-" });
-  return { en: line("en").en, ar: line("ar").ar };
+  const ar = marketingClientLineHeld("delay.post") ? "en" : "ar";
+  return { en: line("en").en, ar: line(ar).ar };
 };
 
 /** The matter of one part: a held post is its own, any other part is the

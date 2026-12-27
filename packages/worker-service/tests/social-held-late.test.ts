@@ -28,7 +28,7 @@ it("a script that waits for the client is not said to be with us",
     expect(open.length).toBeGreaterThan(0);
     const all = (await k.msgs()).map((m) => m.en);
     expect(all.filter((t) => /holding your post/.test(t))).toEqual([]);
-    expect(all.filter((t) => /need your yes to its script/.test(t)).length)
+    expect(all.filter((t) => /waits for your yes to its script/.test(t)).length)
       .toBeGreaterThan(0);
   });
 
