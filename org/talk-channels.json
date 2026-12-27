@@ -1222,6 +1222,10 @@
       "tools/lib/told-testkit.mjs"]
   },
   {
+    "why": "a test kit: the paid roads a kill walk drives; stand-ins only",
+    "files": ["tools/lib/paid-kill-roads.mjs"]
+  },
+  {
     "why": "marks a call as a ruling for the model door; it carries no words",
     "files": ["packages/contract/src/ruling.ts"]
   },
