@@ -22,8 +22,8 @@ token is counted as four characters unless a line says it was measured.
 - Join: regenerated [skip ci]
 - Ledger 5dz: the study and the pool are for later [skip ci]
 
-Ingest journal: 6615 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
-2026-12-23, 2026-12-24, 2026-12-25, 2026-12-26.
+Ingest journal: 6616 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+2026-12-23, 2026-12-24, 2026-12-25, 2026-12-26, 2026-12-27.
 
 ## What it includes
 

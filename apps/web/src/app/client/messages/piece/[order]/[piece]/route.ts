@@ -1,4 +1,4 @@
-import { orderHeld } from "../../../../../../server/made-work";
+import { orderWaits } from "../../../../../../server/talk-shut";
 import { NextResponse } from "next/server";
 import { seatOfRequest } from "../../../../../../server/api-v1";
 import { fileOf } from "../../../../../../server/social-view";
@@ -22,7 +22,7 @@ export async function GET(req: Request, ctx: { params: Promise<
     return new NextResponse("not found", { status: 404 });
   }
   const store = (await kit()).ports.store;
-  if (await orderHeld(store, seat.client, order)) {
+  if (await orderWaits(store, seat.client, order)) {
     return new NextResponse("not found", { status: 404 });
   }
   const n = Number(new URL(req.url).searchParams.get("n") ?? 0);

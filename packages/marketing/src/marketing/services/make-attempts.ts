@@ -25,6 +25,8 @@ export type MakeAttempt = {
   /** What the viewer made of the file; none until it looked. */
   looked?: "usable" | "problem" | "not-available";
   note?: string; at: string;
+  /** The maker's words while their talk could not be read. */
+  said?: string;
 };
 
 type R<T extends object> = Promise<MarketingAnswer<T, "refused">>;

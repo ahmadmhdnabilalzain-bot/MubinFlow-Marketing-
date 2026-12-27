@@ -2,10 +2,10 @@
 // refusals: a carousel is not pictured without its slides, and a
 // stand-in is not a piece; a picture already paid for is used
 // again when the same prompt is asked, so a retry does not pay twice.
+import { writeAtomic } from './atomic-write.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { writeAtomic } from './atomic-write.mjs';
 import { keptBytes } from './needed-file.mjs';
 import { monitored } from './social-monitors.mjs';
 
@@ -20,10 +20,21 @@ export const bareCarousel = (w) => w.kind !== 'carousel'
 export const dropsSlides = (old, w) => bareCarousel(old) === ''
   && bareCarousel(w) !== '';
 
+/** A PNG or a JPEG that was cut lacks its closing mark: a run killed
+ * before writes were whole may have left one. */
+const whole = (b) => (b.subarray(0, 4).toString('hex') === '89504e47'
+  ? b.subarray(-8).toString('hex') === '49454e44ae426082'
+  : b.subarray(0, 2).toString('hex') !== 'ffd8'
+    || b.subarray(-2).toString('hex') === 'ffd9');
+
 /** `paidFor(file, make)`: the real picture kept at `file`, else made and
  * kept; a stand-in is never kept. */
 async function paidFor(file, make) {
   const had = keptBytes(file, 'kept picture');
+  if (had && !whole(had)) {
+    throw new Error(`unreadable: the kept picture ${file} cannot be read `
+      + '(it is not whole)');
+  }
   if (had) return { bytes: had, standIn: false };
   const r = await make();
   if (!r.standIn) {

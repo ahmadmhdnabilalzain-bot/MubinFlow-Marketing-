@@ -9,6 +9,7 @@ import {
 import { chatStandIn } from "./chat-standin";
 import { chatDesk, type ChatDesk } from "./chat-desk";
 import { deskEngine } from "./chat-desk-engine";
+import { noteDesk } from "./desk-health";
 import { kit } from "./host";
 import { talkStoreRefusal } from "./talk-store-start";
 import { loadServer } from "./load";
@@ -64,7 +65,7 @@ async function make(): Promise<ChatDesk> {
       loadServer<typeof import("./earlier-lines")>("earlier-lines.ts"))
       .findLines(asked, lines, client));
   }
-  return chatDesk({ records: await deskRecords(), engine: deskEngine(),
+  return chatDesk({ records: await deskRecords(), engine: await deskEngine(),
     id: `chat-${process.pid}-${randomUUID().slice(0, 8)}`,
     now: () => Date.now(), judge: (t) => judge(t, ""), team,
     log: (line) => console.error(line) });
@@ -83,8 +84,11 @@ export function desk(): Promise<ChatDesk> {
 export function startChatDesk(): void {
   if (slot.timer) return;
   slot.timer = setInterval(() => {
-    void desk().then((d) => d.sweep()).catch((e) =>
-      console.error(`chat desk: ${String(e)}`));
+    void desk().then((d) => d.sweep()).then(() => noteDesk(false),
+      (e) => {
+        noteDesk(true);
+        console.error(`chat desk: ${String(e)}`);
+      });
   }, TICK_MS);
   slot.timer.unref();
 }

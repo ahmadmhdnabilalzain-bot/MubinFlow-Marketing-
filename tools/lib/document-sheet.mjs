@@ -52,8 +52,9 @@ const CHECKER = 'You check a fact sheet against the document it was made '
   + 'and list every fact a writer would need that the sheet lost or got '
   + 'wrong: for a wrong line, give the right fact in `lost` and the '
   + `number of that sheet line in \`wrong\`. ${COMMON} Answer with JSON `
-  + `only: {"lost":[${SHAPE}],"wrong":[2],"leftOut":[".."]}, with empty `
-  + `lists when nothing is lost or wrong. ${HONEST}`;
+  + `only: {"lost":[${SHAPE}],"wrong":[2],"leftOut":[".."],"words":`
+  + '"what you found, in your own words"}, with empty lists when nothing '
+  + 'is lost or wrong.' + ' ' + HONEST;
 
 /** The pages of a read document, in groups a seat reads whole. */
 export function chunksOf(text, size = CHUNK) {
@@ -146,17 +147,18 @@ async function oneChunk(ask, name, chunk, doc, kind, about, held, id,
     await held.save?.();
   }
   const sheet = await sheetTalk(held, id, name, { ask, keep,
-    check: async (now) => {
+    check: async (now, more = '') => {
       const asked = async (again) => {
         const said = await reply(SEATS.checker, CHECKER,
-          again ? `${shown(now)}\n\n${AGAIN}` : shown(now));
+          (again ? `${shown(now)}\n\n${AGAIN}` : shown(now))
+            + more);
         const { value } = readable(readSheetCheck(said));
         return { ...value, said };
       };
       const got = hold ? (await askRead({ ...hold, seat: SEATS.checker,
         matter: `${hold.order}/unread-${id}`, ask: asked,
         read: (value) => ({ kind: 'passed', value }),
-        print: hash(JSON.stringify([chunk, now])) })).value
+        print: hash(JSON.stringify([chunk, now, more])) })).value
         : await asked();
       leftOut.push(...got.leftOut ?? []);
       return got;

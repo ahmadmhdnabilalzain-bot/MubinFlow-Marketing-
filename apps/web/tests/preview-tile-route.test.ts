@@ -31,7 +31,8 @@ async function get(headers: Record<string, string>) {
 
 // no sign-up order stands behind this job: nothing waits for payment
 vi.mock("../src/server/host", () => ({ kit: async () => ({ ports: {
-  store: { get: async () => ({ ok: false }) } } }) }));
+  store: { get: async () => ({ ok: false }),
+    list: async () => ({ ok: true, records: [] }) } } }) }));
 vi.mock("../src/server/data/mine-concepts", () => ({
   orderOfJob: async () => null }));
 

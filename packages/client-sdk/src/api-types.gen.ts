@@ -210,6 +210,7 @@ export interface Responses {
         ar: string;
       };
       image: string;
+      print?: string;
     }>;
     pick: 
       | {
@@ -345,6 +346,7 @@ export interface Bodies {
   "pick": {
     concept: string;
     comments?: string;
+    print?: string;
   };
   "concepts-more": {
     why?: string;

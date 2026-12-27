@@ -212,6 +212,10 @@
   }
  ],
  "notGeneration": [
+  {"why": "reads a client's words about consent: it makes nothing",
+   "files": ["packages/host-prod/src/worker.ts"]},
+  {"why": "files a signed intake again: our look reads, it makes nothing",
+   "files": ["tools/intake-refile.mjs"]},
   {
    "why": "the paid sweep reads a job already bought: it makes nothing",
    "files": ["tools/lib/paid-sweep.mjs"]

@@ -56,7 +56,7 @@ test('the wish check is not stopped by the judging hold', async () => {
   await records.put('client-wishes', 'c1', { wishes: [
     { id: 'w1', say: 'never name a price' }], facts: [] });
   const found = await ports(records).wishFaults('c1', 'o1',
-    { caption: 'Fresh bread today' });
+    { caption: 'Fresh bread today' }, 'p1');
   assert.equal(found.length, 1);
   assert.match(found[0], /never name a price.*it names a price/);
 });

@@ -358,6 +358,7 @@
         }
       ],
       "cadence": "monthly",
+      "holds": "plan",
       "clientApproval": "always",
       "release": true,
       "releasedBy": "client"
@@ -608,6 +609,7 @@
       ],
       "notLive": true,
       "cadence": "monthly",
+      "holds": "plan",
       "clientApproval": "always",
       "release": true,
       "releasedBy": "client",

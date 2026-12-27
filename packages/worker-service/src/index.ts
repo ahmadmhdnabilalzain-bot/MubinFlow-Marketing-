@@ -76,6 +76,7 @@ export { scriptWindow, SCRIPT_DAYS } from "./social-script";
 export { SPLIT, splitOf, withSplit } from "./social-split";
 export { progressOf, type Making, type Progress } from "./social-window";
 export { supportHook, type SupportHookOptions } from "./support-hook";
+export { claudeWatchAfter, watchAfterHook } from "./watch-after-hook";
 export { claudeSeatDrafter } from "./support-draft";
 export {
   recordClientAct as recordSearchAct,
@@ -195,14 +196,17 @@ export {
 // A start refused for a reason the client is told (the writers).
 export { AnswerLost, StartRefused } from "./ads-ports";
 export { adActRefusal } from "./ads-act-gate";
-export { adChanging, adMark } from "./ads-mark";
+export { adChanging, adMark, adShown, approvedStill, moneyShown,
+  type MediaRead }
+  from "./ads-mark";
 export type { AdsMend } from "./ads-ports";
 export type { AdsSearchWords, AdsSeen } from "./ads-ports";
 export { adWordsWhy } from "./ads-words-gate";
 export type { AdWords, ClaimProof } from "./ads-words-gate";
 export { GATE } from "./ads-preflight";
-export { fileMatter, clearMatter, TEAM_MATTERS, type Matter }
+export { fileMatter, clearMatter, spendMark, stoppedMatter, FREES,
+  TEAM_MATTERS, type Matter }
   from "./team-matter";
 export { BASELINE_DAYS, crisisBaseline, recordedNegative }
   from "./ads-crisis-signals";
-export type { AdsFilled } from "./ads-talk";
+export type { AdsFilled, AdsTakeBack } from "./ads-talk";

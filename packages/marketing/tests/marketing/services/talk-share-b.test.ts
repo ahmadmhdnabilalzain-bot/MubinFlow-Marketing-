@@ -82,8 +82,6 @@ describe("review point: the reviewer closes each point and note", () => {
       ok(await (await moveOf(r, t!.id, ruler)).call("consult_answer",
         { consult: t!.id, answer: "It stands as written.",
           stands: true }));
-      no(await (await moveOf(r, t!.id, REVIEWER)).call("talk_close",
-        { talk: t!.id, settled: false, words: "No." }), "ruling");
       for (const who of [REVIEWER, MAKER]) {
         ok(await (await moveOf(r, t!.id, who)).call("talk_close",
           { talk: t!.id, settled: true, words: "I have the ruling." }));

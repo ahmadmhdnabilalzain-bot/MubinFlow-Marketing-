@@ -90,7 +90,7 @@ test('four ideas on the main contrast; side points are sent back',
       const n = asked.length;
       return { text: JSON.stringify(n === 1 ? { ideas: [idea(1), side] }
         : n === 2 ? { ideas: [2, 3, 4].map((x) => idea(x)) }
-          : { pick: 4 }) }; });
+          : { pick: 4, words: 'I take the fourth.' }) }; });
     let kept;
     const got = await choose({ brief: { positioning: P }, opening: true,
       door: (_s, _r, fn) => fn(), onChoice: (x) => { kept = x; } });
@@ -151,7 +151,8 @@ test('an idea that is a tour of screens is turned away', async () => {
     + 'screen of invoices' });
   const asked = [];
   await ideaChooser(async (c) => { asked.push(c.task);
-    return { text: JSON.stringify({ ideas: [tour], pick: 1 }) }; })({
+    return { text: JSON.stringify({ ideas: [tour], pick: 1,
+      words: 'I take it.' }) }; })({
     brief: { positioning: P }, door: (_s, _r, fn) => fn() });
   assert.match(asked[1], /Turned away[\s\S]*tour of screens/);
 });

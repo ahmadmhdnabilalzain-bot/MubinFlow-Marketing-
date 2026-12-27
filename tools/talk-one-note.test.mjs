@@ -85,6 +85,7 @@ function atBuild(t) {
   const order = { ...ctx.order, client: 'c', brand: { kind: 'existing' },
     orderId: 'o-1', orderVersion: 1, spend: { cap: 'none' },
     payments: [{ order: 'o-1', paid: true }],
+    ownerPick: { card: { id: 'card-x' } },
     picks: [{ pick: 'card-x', order: ['card-x'], by: { role: 'owner' } }],
     signed: ['website-concept', 'website-concept-pictures',
       'website-visuals', 'website-design'],

@@ -2,7 +2,7 @@
 // the order has a scene to move and a seat to answer, the turns so far
 // and the request waiting for the client's yes. The act is `sceneSay`
 // on `jobAct`; this only reads.
-import { jobHeld } from "../made-work";
+import { jobWaits } from "../talk-shut";
 import { marketingOrderTuneRead } from
   "../../../../../packages/site-editor/src/order-export";
 import { marketingAdjustmentRefusal, marketingRoundsLeft } from
@@ -32,7 +32,7 @@ export async function sceneCard(seat: Seat, client: string, job: string,
 Promise<Result<SceneCard>> {
   const s = await seatFor(seat, client, ["client-owner", "client-member"]);
   if (!s.ok) return s;
-  const folder = await jobHeld(seat, s.value.ports.store, client, job)
+  const folder = await jobWaits(seat, s.value.ports.store, client, job)
     ? undefined : env["MARKETING_TUNE_FOLDER"];
   const order = folder
     ? await marketingOrderTuneRead(folder, client, job) : null;

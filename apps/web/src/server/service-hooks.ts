@@ -21,8 +21,8 @@ const ok = (machine: string) => ({ machine, ok: true });
 const pending = (machine: string, who: string) => ({ machine, ok: false,
   code: "hook-pending", message: `${machine} is not built yet: ${who}` });
 
-/** The search order itself is filed by `startSearchFromChat`, which
- * the chat hand-over calls (search-start.ts). */
+/** The search order itself is filed by `startSearchFromChat`
+ * (search-start.ts); the hand-over runs this hook only once it is. */
 export const startSearchOrder: Hook = async () => ok("search-order");
 
 /** The social order's machine takes its orders from the host: the

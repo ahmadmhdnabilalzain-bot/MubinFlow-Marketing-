@@ -3,6 +3,7 @@
 // and the reader reads the mended sheet again. The sheet is not filed
 // until the reader says nothing is lost, or the manager above both has
 // ruled and both have it.
+import { WORDS_AGAIN } from './said-words.mjs';
 import { Refused } from './talk-ruling.mjs';
 import { dataOf, seatSay, seatTalk } from './talk-say.mjs';
 import { alike, ruledWork } from './talk-baseline.mjs';
@@ -29,14 +30,14 @@ const fact = (v) => (v && typeof v === 'object' && !Array.isArray(v)
 /** The second reader's answer, both lists said (strict-answer.mjs). */
 export const readSheetCheck = (said) => readFaultLists(said,
   ['lost', 'wrong'], { rows: { lost: fact, wrong: wholeOf },
-    keys: ['leftOut', 'facts'] });
+    keys: ['leftOut', 'facts', 'words'] });
 
 /** The reader's answer as taken, asked again where it cannot be read; a
  * sheet nobody read is never filed. */
-async function checked(io, sheet) {
+async function checked(io, sheet, more = '') {
   for (let n = 1; ; n += 1) {
     try {
-      const got = await io.check(sheet);
+      const got = await io.check(sheet, more);
       if (Array.isArray(got.lost) && Array.isArray(got.wrong)) return got;
       throw new Unreadable('"lost" and "wrong" are not both lists');
     } catch (e) {
@@ -58,10 +59,11 @@ const linesOf = (sheet) => sheet.map((x) => (typeof x === 'string' ? x
  * { talks, sheet, save }. Returns the sheet the talk ended on. */
 export async function sheetTalk(held, id, name, io) {
   let points;
-  const read = async () => {
-    const got = await checked(io, held.sheet);
+  const read = async (_t, _answer, again) => {
+    const got = await checked(io, held.sheet,
+      again?.wordsWanted ? `\n\n${WORDS_AGAIN}` : '');
     points = pointsOf(got);
-    return { settled: clean(points), words: got.said };
+    return { settled: clean(points), words: got.said, json: true };
   };
   const say = seatSay(io.ask, 'document-sheet');
   // the ruling says what the sheet must still gain

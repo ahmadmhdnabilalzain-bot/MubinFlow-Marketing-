@@ -2,6 +2,7 @@
 // library: CC0, licence filed per track). The film-editor seat picks one for
 // the script's mood, or none; code refuses a track that is not filed.
 // Generated music stays shut for clients (social-genfilm-rules). Free.
+import { wholeOutput } from './atomic-write.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -52,9 +53,9 @@ async function cast({ film, id, dir, d, rows }) {
 
 /** The track looped or cut to `seconds`. */
 function fitted(from, to, seconds) {
-  const r = spawnSync('ffmpeg', ['-y', '-v', 'error', '-stream_loop', '-1',
-    '-i', from, '-t', String(seconds), '-b:a', '128k', to],
-  { encoding: 'utf8' });
+  const r = wholeOutput(['-stream_loop', '-1', '-i', from, '-t',
+    String(seconds), '-b:a', '128k', to], (a) => spawnSync('ffmpeg',
+    ['-y', '-v', 'error', ...a], { encoding: 'utf8' }));
   if (r.status !== 0) throw new Error(`ffmpeg: ${r.stderr}`);
 }
 
