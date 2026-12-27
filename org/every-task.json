@@ -8148,8 +8148,10 @@
    "name": "billing-charge.ts#marketingTake",
    "file": "packages/marketing/src/marketing/services/billing-charge.ts",
    "line": 122,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "the agent of the renewal step and the payment unit",
    "held": "account-manager"
   },
   {
@@ -8157,8 +8159,10 @@
    "name": "billing-claim.ts#marketingResolveClaim",
    "file": "packages/marketing/src/marketing/services/billing-claim.ts",
    "line": 81,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "the agent of the renewal step and the payment unit",
    "held": "account-manager"
   },
   {
@@ -8166,8 +8170,10 @@
    "name": "billing-events.ts#marketingHandleEvent",
    "file": "packages/marketing/src/marketing/services/billing-events.ts",
    "line": 44,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "the agent of the renewal step and the payment unit",
    "held": "account-manager"
   },
   {
@@ -8175,8 +8181,10 @@
    "name": "billing-invoice.ts#marketingInvoiceFor",
    "file": "packages/marketing/src/marketing/services/billing-invoice.ts",
    "line": 11,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "the agent of the renewal step and the payment unit",
    "held": "account-manager"
   },
   {
@@ -8184,8 +8192,10 @@
    "name": "billing-plan-bind.ts#marketingBindSavedPlan",
    "file": "packages/marketing/src/marketing/services/billing-plan-bind.ts",
    "line": 12,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "the agent of the renewal step and the payment unit",
    "held": "account-manager"
   },
   {
@@ -8193,8 +8203,10 @@
    "name": "billing-renewal.ts#marketingRenewalNotice",
    "file": "packages/marketing/src/marketing/services/billing-renewal.ts",
    "line": 23,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "the agent of the renewal step and the payment unit",
    "held": "account-manager"
   },
   {
@@ -8202,8 +8214,10 @@
    "name": "billing.ts#marketingBilling",
    "file": "packages/marketing/src/marketing/services/billing.ts",
    "line": 40,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "the agent of the renewal step and the payment unit",
    "held": "account-manager"
   },
   {
@@ -8211,8 +8225,10 @@
    "name": "support-decide.ts#marketingDecide",
    "file": "packages/marketing/src/marketing/services/support-decide.ts",
    "line": 28,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "managing-director"
+   ],
+   "how": "the desk door that calls it",
    "held": "account-manager"
   },
   {
@@ -8220,8 +8236,10 @@
    "name": "actions.ts#setLocale",
    "file": "apps/web/src/app/actions.ts",
    "line": 9,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /",
    "held": "account-manager"
   },
   {
@@ -8229,8 +8247,10 @@
    "name": "ads-preview/[order]/[plan]/actions.ts#approveAd",
    "file": "apps/web/src/app/ads-preview/[order]/[plan]/actions.ts",
    "line": 42,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "copywriter"
+   ],
+   "how": "door-seats.ts /ads-preview/[order]/[plan]",
    "held": "account-manager"
   },
   {
@@ -8238,8 +8258,10 @@
    "name": "ads-preview/[order]/[plan]/actions.ts#changeAd",
    "file": "apps/web/src/app/ads-preview/[order]/[plan]/actions.ts",
    "line": 47,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "copywriter"
+   ],
+   "how": "door-seats.ts /ads-preview/[order]/[plan]",
    "held": "account-manager"
   },
   {
@@ -8247,8 +8269,10 @@
    "name": "ads-preview/[order]/[plan]/actions.ts#approveBudget",
    "file": "apps/web/src/app/ads-preview/[order]/[plan]/actions.ts",
    "line": 67,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "copywriter"
+   ],
+   "how": "door-seats.ts /ads-preview/[order]/[plan]",
    "held": "account-manager"
   },
   {
@@ -8256,8 +8280,10 @@
    "name": "ads-preview/[order]/[plan]/actions.ts#editAd",
    "file": "apps/web/src/app/ads-preview/[order]/[plan]/actions.ts",
    "line": 86,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "copywriter"
+   ],
+   "how": "door-seats.ts /ads-preview/[order]/[plan]",
    "held": "account-manager"
   },
   {
@@ -8265,8 +8291,10 @@
    "name": "ads-preview/[order]/[plan]/actions.ts#tellCause",
    "file": "apps/web/src/app/ads-preview/[order]/[plan]/actions.ts",
    "line": 108,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "copywriter"
+   ],
+   "how": "door-seats.ts /ads-preview/[order]/[plan]",
    "held": "account-manager"
   },
   {
@@ -8274,8 +8302,10 @@
    "name": "ads-preview/[order]/[plan]/actions.ts#liftPause",
    "file": "apps/web/src/app/ads-preview/[order]/[plan]/actions.ts",
    "line": 123,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "copywriter"
+   ],
+   "how": "door-seats.ts /ads-preview/[order]/[plan]",
    "held": "account-manager"
   },
   {
@@ -8283,8 +8313,10 @@
    "name": "api/file/[client]/[...ref]#GET",
    "file": "apps/web/src/app/api/file/[client]/[...ref]/route.ts",
    "line": 15,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /api/file/[client]/[...ref]",
    "held": "account-manager"
   },
   {
@@ -8292,8 +8324,10 @@
    "name": "api/pay/callback#POST",
    "file": "apps/web/src/app/api/pay/callback/route.ts",
    "line": 7,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /api/pay/callback",
    "held": "account-manager"
   },
   {
@@ -8301,8 +8335,10 @@
    "name": "api/shared/[token]#GET",
    "file": "apps/web/src/app/api/shared/[token]/route.ts",
    "line": 12,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /api/shared/[token]",
    "held": "account-manager"
   },
   {
@@ -8310,8 +8346,10 @@
    "name": "api/v1/[...path]#GET",
    "file": "apps/web/src/app/api/v1/[...path]/route.ts",
    "line": 8,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "operations-manager"
+   ],
+   "how": "door-seats.ts /api/v1/[...path]",
    "held": "account-manager"
   },
   {
@@ -8319,8 +8357,10 @@
    "name": "api/v1/[...path]#POST",
    "file": "apps/web/src/app/api/v1/[...path]/route.ts",
    "line": 9,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "operations-manager"
+   ],
+   "how": "door-seats.ts /api/v1/[...path]",
    "held": "account-manager"
   },
   {
@@ -8328,8 +8368,10 @@
    "name": "api/v1/[...path]#DELETE",
    "file": "apps/web/src/app/api/v1/[...path]/route.ts",
    "line": 10,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "operations-manager"
+   ],
+   "how": "door-seats.ts /api/v1/[...path]",
    "held": "account-manager"
   },
   {
@@ -8337,8 +8379,10 @@
    "name": "auth-actions.ts#devSignIn",
    "file": "apps/web/src/app/auth-actions.ts",
    "line": 13,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /",
    "held": "account-manager"
   },
   {
@@ -8346,8 +8390,10 @@
    "name": "auth-actions.ts#signOut",
    "file": "apps/web/src/app/auth-actions.ts",
    "line": 28,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /",
    "held": "account-manager"
   },
   {
@@ -8355,8 +8401,10 @@
    "name": "checkout/[client]/actions.ts#chooseTier",
    "file": "apps/web/src/app/checkout/[client]/actions.ts",
    "line": 11,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /checkout/[client]",
    "held": "account-manager"
   },
   {
@@ -8364,8 +8412,10 @@
    "name": "checkout/[client]/actions.ts#startPayment",
    "file": "apps/web/src/app/checkout/[client]/actions.ts",
    "line": 35,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /checkout/[client]",
    "held": "account-manager"
   },
   {
@@ -8373,8 +8423,10 @@
    "name": "checkout/hosted/[session]/actions.ts#settle",
    "file": "apps/web/src/app/checkout/hosted/[session]/actions.ts",
    "line": 9,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /checkout/hosted/[session]",
    "held": "account-manager"
   },
   {
@@ -8382,8 +8434,10 @@
    "name": "client/actions.ts#saveBusiness",
    "file": "apps/web/src/app/client/actions.ts",
    "line": 57,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /client",
    "held": "account-manager"
   },
   {
@@ -8391,8 +8445,10 @@
    "name": "client/actions.ts#saveFiles",
    "file": "apps/web/src/app/client/actions.ts",
    "line": 71,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /client",
    "held": "account-manager"
   },
   {
@@ -8400,8 +8456,10 @@
    "name": "client/actions.ts#saveAnswers",
    "file": "apps/web/src/app/client/actions.ts",
    "line": 108,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /client",
    "held": "account-manager"
   },
   {
@@ -8409,8 +8467,10 @@
    "name": "client/actions.ts#savePlatforms",
    "file": "apps/web/src/app/client/actions.ts",
    "line": 119,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /client",
    "held": "account-manager"
   },
   {
@@ -8418,8 +8478,10 @@
    "name": "client/actions.ts#saveContent",
    "file": "apps/web/src/app/client/actions.ts",
    "line": 128,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /client",
    "held": "account-manager"
   },
   {
@@ -8427,8 +8489,10 @@
    "name": "client/actions.ts#saveBudgets",
    "file": "apps/web/src/app/client/actions.ts",
    "line": 141,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /client",
    "held": "account-manager"
   },
   {
@@ -8436,8 +8500,10 @@
    "name": "client/actions.ts#savePeople",
    "file": "apps/web/src/app/client/actions.ts",
    "line": 154,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /client",
    "held": "account-manager"
   },
   {
@@ -8445,8 +8511,10 @@
    "name": "client/actions.ts#saveChoices",
    "file": "apps/web/src/app/client/actions.ts",
    "line": 170,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /client",
    "held": "account-manager"
   },
   {
@@ -8454,8 +8522,10 @@
    "name": "client/actions.ts#decideDocument",
    "file": "apps/web/src/app/client/actions.ts",
    "line": 182,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /client",
    "held": "account-manager"
   },
   {
@@ -8463,8 +8533,10 @@
    "name": "client/actions.ts#sayNo",
    "file": "apps/web/src/app/client/actions.ts",
    "line": 196,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /client",
    "held": "account-manager"
   },
   {
@@ -8472,8 +8544,10 @@
    "name": "client/actions.ts#askRevision",
    "file": "apps/web/src/app/client/actions.ts",
    "line": 222,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /client",
    "held": "account-manager"
   },
   {
@@ -8481,8 +8555,10 @@
    "name": "client/actions.ts#approvePiece",
    "file": "apps/web/src/app/client/actions.ts",
    "line": 244,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /client",
    "held": "account-manager"
   },
   {
@@ -8490,8 +8566,10 @@
    "name": "client/actions.ts#disconnectPlatform",
    "file": "apps/web/src/app/client/actions.ts",
    "line": 255,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /client",
    "held": "account-manager"
   },
   {
@@ -8499,8 +8577,10 @@
    "name": "client/actions.ts#sendHelp",
    "file": "apps/web/src/app/client/actions.ts",
    "line": 279,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /client",
    "held": "account-manager"
   },
   {
@@ -8508,8 +8588,10 @@
    "name": "client/brief/actions.ts#approveBrief",
    "file": "apps/web/src/app/client/brief/actions.ts",
    "line": 7,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "client-onboarding"
+   ],
+   "how": "door-seats.ts /client/brief",
    "held": "account-manager"
   },
   {
@@ -8517,8 +8599,10 @@
    "name": "client/chat/actions.ts#startChat",
    "file": "apps/web/src/app/client/chat/actions.ts",
    "line": 38,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "client-onboarding"
+   ],
+   "how": "door-seats.ts /client/chat",
    "held": "account-manager"
   },
   {
@@ -8526,8 +8610,10 @@
    "name": "client/chat/actions.ts#confirmChat",
    "file": "apps/web/src/app/client/chat/actions.ts",
    "line": 46,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "client-onboarding"
+   ],
+   "how": "door-seats.ts /client/chat",
    "held": "account-manager"
   },
   {
@@ -8535,8 +8621,10 @@
    "name": "client/chat/actions.ts#approveChat",
    "file": "apps/web/src/app/client/chat/actions.ts",
    "line": 54,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "client-onboarding"
+   ],
+   "how": "door-seats.ts /client/chat",
    "held": "account-manager"
   },
   {
@@ -8544,8 +8632,10 @@
    "name": "client/chat/actions.ts#handOverChat",
    "file": "apps/web/src/app/client/chat/actions.ts",
    "line": 60,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "client-onboarding"
+   ],
+   "how": "door-seats.ts /client/chat",
    "held": "account-manager"
   },
   {
@@ -8553,8 +8643,10 @@
    "name": "client/chat/actions.ts#sendThread",
    "file": "apps/web/src/app/client/chat/actions.ts",
    "line": 67,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "client-onboarding"
+   ],
+   "how": "door-seats.ts /client/chat",
    "held": "account-manager"
   },
   {
@@ -8562,8 +8654,10 @@
    "name": "client/commerce/actions.ts#saveCommerce",
    "file": "apps/web/src/app/client/commerce/actions.ts",
    "line": 18,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "web-developer"
+   ],
+   "how": "door-seats.ts /client/commerce",
    "held": "account-manager"
   },
   {
@@ -8571,8 +8665,10 @@
    "name": "client/commerce/actions.ts#actOnBooking",
    "file": "apps/web/src/app/client/commerce/actions.ts",
    "line": 33,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "web-developer"
+   ],
+   "how": "door-seats.ts /client/commerce",
    "held": "account-manager"
   },
   {
@@ -8580,8 +8676,10 @@
    "name": "client/commerce/actions.ts#confirmIt",
    "file": "apps/web/src/app/client/commerce/actions.ts",
    "line": 39,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "web-developer"
+   ],
+   "how": "door-seats.ts /client/commerce",
    "held": "account-manager"
   },
   {
@@ -8589,8 +8687,10 @@
    "name": "client/commerce/actions.ts#actOnOrder",
    "file": "apps/web/src/app/client/commerce/actions.ts",
    "line": 47,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "web-developer"
+   ],
+   "how": "door-seats.ts /client/commerce",
    "held": "account-manager"
   },
   {
@@ -8598,8 +8698,10 @@
    "name": "client/connect/[id]/go#GET",
    "file": "apps/web/src/app/client/connect/[id]/go/route.ts",
    "line": 16,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "client-onboarding"
+   ],
+   "how": "door-seats.ts /client/connect/[id]/go",
    "held": "account-manager"
   },
   {
@@ -8607,8 +8709,10 @@
    "name": "client/connect/[id]/return#GET",
    "file": "apps/web/src/app/client/connect/[id]/return/route.ts",
    "line": 16,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "client-onboarding"
+   ],
+   "how": "door-seats.ts /client/connect/[id]/return",
    "held": "account-manager"
   },
   {
@@ -8616,8 +8720,10 @@
    "name": "client/connect/google-ads-account/actions.ts#saveGoogleAds",
    "file": "apps/web/src/app/client/connect/google-ads-account/actions.ts",
    "line": 10,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "client-onboarding"
+   ],
+   "how": "door-seats.ts /client/connect/google-ads-account",
    "held": "account-manager"
   },
   {
@@ -8625,8 +8731,10 @@
    "name": "client/connect/tiktok-ads-account/go#GET",
    "file": "apps/web/src/app/client/connect/tiktok-ads-account/go/route.ts",
    "line": 11,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "client-onboarding"
+   ],
+   "how": "door-seats.ts /client/connect/tiktok-ads-account/go",
    "held": "account-manager"
   },
   {
@@ -8637,8 +8745,10 @@
     "ute.ts"
    ],
    "line": 11,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "client-onboarding"
+   ],
+   "how": "door-seats.ts /client/connect/tiktok-ads-account/return",
    "held": "account-manager"
   },
   {
@@ -8646,8 +8756,10 @@
    "name": "client/connect/zernio/return#GET",
    "file": "apps/web/src/app/client/connect/zernio/return/route.ts",
    "line": 21,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "client-onboarding"
+   ],
+   "how": "door-seats.ts /client/connect/zernio/return",
    "held": "account-manager"
   },
   {
@@ -8655,8 +8767,10 @@
    "name": "client/documents/actions.ts#approveDocuments",
    "file": "apps/web/src/app/client/documents/actions.ts",
    "line": 16,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /client/documents",
    "held": "account-manager"
   },
   {
@@ -8664,8 +8778,10 @@
    "name": "client/documents/actions.ts#changeDocument",
    "file": "apps/web/src/app/client/documents/actions.ts",
    "line": 23,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /client/documents",
    "held": "account-manager"
   },
   {
@@ -8673,8 +8789,10 @@
    "name": "client/job/[job]/actions.ts#chooseMotionAction",
    "file": "apps/web/src/app/client/job/[job]/actions.ts",
    "line": 56,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /client/job/[job]",
    "held": "account-manager"
   },
   {
@@ -8682,8 +8800,10 @@
    "name": "client/job/[job]/actions.ts#approveScriptAction",
    "file": "apps/web/src/app/client/job/[job]/actions.ts",
    "line": 73,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /client/job/[job]",
    "held": "account-manager"
   },
   {
@@ -8691,8 +8811,10 @@
    "name": "client/job/[job]/actions.ts#changeScriptAction",
    "file": "apps/web/src/app/client/job/[job]/actions.ts",
    "line": 80,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /client/job/[job]",
    "held": "account-manager"
   },
   {
@@ -8700,8 +8822,10 @@
    "name": "client/job/[job]/backup-actions.ts#confirmBackupAct",
    "file": "apps/web/src/app/client/job/[job]/backup-actions.ts",
    "line": 8,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /client/job/[job]",
    "held": "account-manager"
   },
   {
@@ -8709,8 +8833,10 @@
    "name": "client/job/[job]/concepts/actions.ts#pickAction",
    "file": "apps/web/src/app/client/job/[job]/concepts/actions.ts",
    "line": 10,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /client/job/[job]/concepts",
    "held": "account-manager"
   },
   {
@@ -8718,8 +8844,10 @@
    "name": "client/job/[job]/concepts/actions.ts#moreAction",
    "file": "apps/web/src/app/client/job/[job]/concepts/actions.ts",
    "line": 23,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /client/job/[job]/concepts",
    "held": "account-manager"
   },
   {
@@ -8730,8 +8858,10 @@
     "oute.ts"
    ],
    "line": 5,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /client/job/[job]/concepts/image/[concept]",
    "held": "account-manager"
   },
   {
@@ -8739,8 +8869,10 @@
    "name": "client/logo/[order]/actions.ts#logoForm",
    "file": "apps/web/src/app/client/logo/[order]/actions.ts",
    "line": 31,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /client/logo/[order]",
    "held": "account-manager"
   },
   {
@@ -8748,8 +8880,10 @@
    "name": "client/logo/[order]/idea/[id]#GET",
    "file": "apps/web/src/app/client/logo/[order]/idea/[id]/route.ts",
    "line": 12,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /client/logo/[order]/idea/[id]",
    "held": "account-manager"
   },
   {
@@ -8760,8 +8894,10 @@
     "ute.ts"
    ],
    "line": 12,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /client/messages/download/[job]/[version]",
    "held": "account-manager"
   },
   {
@@ -8769,8 +8905,10 @@
    "name": "client/messages/piece/[order]/[piece]#GET",
    "file": "apps/web/src/app/client/messages/piece/[order]/[piece]/route.ts",
    "line": 13,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /client/messages/piece/[order]/[piece]",
    "held": "account-manager"
   },
   {
@@ -8778,8 +8916,10 @@
    "name": "client/model/[job]#POST",
    "file": "apps/web/src/app/client/model/[job]/route.ts",
    "line": 76,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /client/model/[job]",
    "held": "account-manager"
   },
   {
@@ -8787,8 +8927,10 @@
    "name": "client/model/[job]#GET",
    "file": "apps/web/src/app/client/model/[job]/route.ts",
    "line": 101,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /client/model/[job]",
    "held": "account-manager"
   },
   {
@@ -8796,8 +8938,10 @@
    "name": "client/month/[order]/actions.ts#pickDirection",
    "file": "apps/web/src/app/client/month/[order]/actions.ts",
    "line": 39,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "social-media-manager"
+   ],
+   "how": "door-seats.ts /client/month/[order]",
    "held": "account-manager"
   },
   {
@@ -8805,8 +8949,10 @@
    "name": "client/preview/[job]/tile#GET",
    "file": "apps/web/src/app/client/preview/[job]/tile/route.ts",
    "line": 21,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /client/preview/[job]/tile",
    "held": "account-manager"
   },
   {
@@ -8814,8 +8960,10 @@
    "name": "client/profile/actions.ts#changeLine",
    "file": "apps/web/src/app/client/profile/actions.ts",
    "line": 39,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "client-onboarding"
+   ],
+   "how": "door-seats.ts /client/profile",
    "held": "account-manager"
   },
   {
@@ -8823,8 +8971,10 @@
    "name": "client/profile/actions.ts#addLine",
    "file": "apps/web/src/app/client/profile/actions.ts",
    "line": 45,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "client-onboarding"
+   ],
+   "how": "door-seats.ts /client/profile",
    "held": "account-manager"
   },
   {
@@ -8832,8 +8982,10 @@
    "name": "client/search-actions.ts#approveSearch",
    "file": "apps/web/src/app/client/search-actions.ts",
    "line": 32,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /client",
    "held": "account-manager"
   },
   {
@@ -8841,8 +8993,10 @@
    "name": "client/search-actions.ts#commentSearch",
    "file": "apps/web/src/app/client/search-actions.ts",
    "line": 38,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /client",
    "held": "account-manager"
   },
   {
@@ -8850,8 +9004,10 @@
    "name": "client/search-actions.ts#fixSearch",
    "file": "apps/web/src/app/client/search-actions.ts",
    "line": 50,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /client",
    "held": "account-manager"
   },
   {
@@ -8859,8 +9015,10 @@
    "name": "client/talk/actions.ts#sendTalk",
    "file": "apps/web/src/app/client/talk/actions.ts",
    "line": 12,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "client-onboarding"
+   ],
+   "how": "door-seats.ts /client/talk",
    "held": "account-manager"
   },
   {
@@ -8868,8 +9026,10 @@
    "name": "client/talk/actions.ts#uploadTalk",
    "file": "apps/web/src/app/client/talk/actions.ts",
    "line": 19,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "client-onboarding"
+   ],
+   "how": "door-seats.ts /client/talk",
    "held": "account-manager"
   },
   {
@@ -8877,8 +9037,10 @@
    "name": "client/talk#GET",
    "file": "apps/web/src/app/client/talk/route.ts",
    "line": 13,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "client-onboarding"
+   ],
+   "how": "door-seats.ts /client/talk",
    "held": "account-manager"
   },
   {
@@ -8886,8 +9048,10 @@
    "name": "client/tiktok/actions.ts#saveChoices",
    "file": "apps/web/src/app/client/tiktok/actions.ts",
    "line": 10,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "social-media-manager"
+   ],
+   "how": "door-seats.ts /client/tiktok",
    "held": "account-manager"
   },
   {
@@ -8895,8 +9059,10 @@
    "name": "client/tune/[job]#GET",
    "file": "apps/web/src/app/client/tune/[job]/route.ts",
    "line": 28,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /client/tune/[job]",
    "held": "account-manager"
   },
   {
@@ -8904,8 +9070,10 @@
    "name": "client/upload/[token]#PUT",
    "file": "apps/web/src/app/client/upload/[token]/route.ts",
    "line": 11,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "client-onboarding"
+   ],
+   "how": "door-seats.ts /client/upload/[token]",
    "held": "account-manager"
   },
   {
@@ -8913,8 +9081,10 @@
    "name": "client/upload/finish#POST",
    "file": "apps/web/src/app/client/upload/finish/route.ts",
    "line": 10,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "client-onboarding"
+   ],
+   "how": "door-seats.ts /client/upload/finish",
    "held": "account-manager"
   },
   {
@@ -8922,8 +9092,10 @@
    "name": "client/upload#POST",
    "file": "apps/web/src/app/client/upload/route.ts",
    "line": 10,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "client-onboarding"
+   ],
+   "how": "door-seats.ts /client/upload",
    "held": "account-manager"
   },
   {
@@ -8931,8 +9103,10 @@
    "name": "decide/lessons/actions.ts#retireLessonAct",
    "file": "apps/web/src/app/decide/lessons/actions.ts",
    "line": 7,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "operations-manager"
+   ],
+   "how": "door-seats.ts /decide/lessons",
    "held": "account-manager"
   },
   {
@@ -8940,8 +9114,10 @@
    "name": "decide/support/actions.ts#decide",
    "file": "apps/web/src/app/decide/support/actions.ts",
    "line": 10,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "managing-director"
+   ],
+   "how": "door-seats.ts /decide/support",
    "held": "account-manager"
   },
   {
@@ -8949,8 +9125,10 @@
    "name": "forms/[site]/[form]#GET",
    "file": "apps/web/src/app/forms/[site]/[form]/route.ts",
    "line": 16,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "web-developer"
+   ],
+   "how": "door-seats.ts /forms/[site]/[form]",
    "held": "account-manager"
   },
   {
@@ -8958,8 +9136,10 @@
    "name": "forms/[site]/[form]#POST",
    "file": "apps/web/src/app/forms/[site]/[form]/route.ts",
    "line": 17,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "web-developer"
+   ],
+   "how": "door-seats.ts /forms/[site]/[form]",
    "held": "account-manager"
   },
   {
@@ -8967,8 +9147,10 @@
    "name": "health#GET",
    "file": "apps/web/src/app/health/route.ts",
    "line": 7,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "operations-manager"
+   ],
+   "how": "door-seats.ts /health",
    "held": "account-manager"
   },
   {
@@ -8976,8 +9158,10 @@
    "name": "invoices/[client]/[number]#GET",
    "file": "apps/web/src/app/invoices/[client]/[number]/route.ts",
    "line": 7,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /invoices/[client]/[number]",
    "held": "account-manager"
   },
   {
@@ -8985,8 +9169,10 @@
    "name": "owner/reports/file#GET",
    "file": "apps/web/src/app/owner/reports/file/route.ts",
    "line": 14,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "marketing-analyst"
+   ],
+   "how": "door-seats.ts /owner/reports/file",
    "held": "account-manager"
   },
   {
@@ -8994,8 +9180,10 @@
    "name": "owner/reports/schedule#POST",
    "file": "apps/web/src/app/owner/reports/schedule/route.ts",
    "line": 14,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "marketing-analyst"
+   ],
+   "how": "door-seats.ts /owner/reports/schedule",
    "held": "account-manager"
   },
   {
@@ -9003,8 +9191,10 @@
    "name": "sign-back#GET",
    "file": "apps/web/src/app/sign-back/route.ts",
    "line": 8,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "managing-director"
+   ],
+   "how": "door-seats.ts /sign-back",
    "held": "account-manager"
   },
   {
@@ -9012,8 +9202,10 @@
    "name": "sign-in/actions.ts#sendSignInCode",
    "file": "apps/web/src/app/sign-in/actions.ts",
    "line": 15,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /sign-in",
    "held": "account-manager"
   },
   {
@@ -9021,8 +9213,10 @@
    "name": "sign-in/actions.ts#verifySignInCode",
    "file": "apps/web/src/app/sign-in/actions.ts",
    "line": 26,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /sign-in",
    "held": "account-manager"
   },
   {
@@ -9030,8 +9224,10 @@
    "name": "sign-up/actions.ts#sendCode",
    "file": "apps/web/src/app/sign-up/actions.ts",
    "line": 25,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /sign-up",
    "held": "account-manager"
   },
   {
@@ -9039,8 +9235,10 @@
    "name": "sign-up/actions.ts#checkCode",
    "file": "apps/web/src/app/sign-up/actions.ts",
    "line": 42,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /sign-up",
    "held": "account-manager"
   },
   {
@@ -9048,8 +9246,10 @@
    "name": "sign-up/actions.ts#finish",
    "file": "apps/web/src/app/sign-up/actions.ts",
    "line": 59,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /sign-up",
    "held": "account-manager"
   },
   {
@@ -9057,8 +9257,10 @@
    "name": "sign/orders/[id]/actions.ts#signStep",
    "file": "apps/web/src/app/sign/orders/[id]/actions.ts",
    "line": 9,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "managing-director"
+   ],
+   "how": "door-seats.ts /sign/orders/[id]",
    "held": "account-manager"
   },
   {
@@ -9066,8 +9268,10 @@
    "name": "site/[client]/[...path]#GET",
    "file": "apps/web/src/app/site/[client]/[...path]/route.ts",
    "line": 17,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "web-developer"
+   ],
+   "how": "door-seats.ts /site/[client]/[...path]",
    "held": "account-manager"
   },
   {
@@ -9075,8 +9279,10 @@
    "name": "site/[client]/[...path]#POST",
    "file": "apps/web/src/app/site/[client]/[...path]/route.ts",
    "line": 18,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "web-developer"
+   ],
+   "how": "door-seats.ts /site/[client]/[...path]",
    "held": "account-manager"
   },
   {
@@ -9084,8 +9290,10 @@
    "name": "start/ads/actions.ts#saveAdsForm",
    "file": "apps/web/src/app/start/ads/actions.ts",
    "line": 40,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "client-onboarding"
+   ],
+   "how": "door-seats.ts /start/ads",
    "held": "account-manager"
   },
   {
@@ -9093,8 +9301,10 @@
    "name": "start/seo/actions.ts#sendSearchForm",
    "file": "apps/web/src/app/start/seo/actions.ts",
    "line": 20,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "client-onboarding"
+   ],
+   "how": "door-seats.ts /start/seo",
    "held": "account-manager"
   },
   {
@@ -9102,8 +9312,10 @@
    "name": "start/social/actions.ts#sendSocialForm",
    "file": "apps/web/src/app/start/social/actions.ts",
    "line": 41,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "client-onboarding"
+   ],
+   "how": "door-seats.ts /start/social",
    "held": "account-manager"
   },
   {
@@ -9111,8 +9323,10 @@
    "name": "start/social/actions.ts#sendFirstDay",
    "file": "apps/web/src/app/start/social/actions.ts",
    "line": 62,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "client-onboarding"
+   ],
+   "how": "door-seats.ts /start/social",
    "held": "account-manager"
   },
   {
@@ -9120,8 +9334,10 @@
    "name": "start/social/actions.ts#sendVideoSplit",
    "file": "apps/web/src/app/start/social/actions.ts",
    "line": 75,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "client-onboarding"
+   ],
+   "how": "door-seats.ts /start/social",
    "held": "account-manager"
   },
   {
@@ -9129,8 +9345,10 @@
    "name": "support/actions.ts#sendSupport",
    "file": "apps/web/src/app/support/actions.ts",
    "line": 21,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /support",
    "held": "account-manager"
   },
   {
@@ -9138,8 +9356,10 @@
    "name": "team/queue/actions.ts#move",
    "file": "apps/web/src/app/team/queue/actions.ts",
    "line": 11,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "operations-manager"
+   ],
+   "how": "door-seats.ts /team/queue",
    "held": "account-manager"
   },
   {
@@ -9147,8 +9367,10 @@
    "name": "team/queue/actions.ts#retryLaunch",
    "file": "apps/web/src/app/team/queue/actions.ts",
    "line": 24,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "operations-manager"
+   ],
+   "how": "door-seats.ts /team/queue",
    "held": "account-manager"
   },
   {
@@ -9156,8 +9378,10 @@
    "name": "unsubscribe/[id]/actions.ts#stop",
    "file": "apps/web/src/app/unsubscribe/[id]/actions.ts",
    "line": 9,
-   "owners": [],
-   "how": "the door names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "door-seats.ts /unsubscribe/[id]",
    "held": "account-manager"
   }
  ]
