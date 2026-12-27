@@ -60,6 +60,8 @@ export type AlarmCard = {
   answer?: { kind: "action" | "reason"; words: string; at: string };
   /** The operator's own reading of it. */
   figures?: string;
+  /** What the client wrote on it, whole, newest first; the operator's. */
+  theirWords?: string[];
 };
 
 /** A reading's source and failure, for the operator. */

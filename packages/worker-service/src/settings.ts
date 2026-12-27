@@ -12,6 +12,8 @@ export type ServiceSettings = {
   /** Agent runs a day for one client, by the Gulf date: a whole
    * package 2 month is made in the first day (month-runs.ts). */
   runsPerDay: number;
+  /** A client's runs in one period, whatever the day's limit. */
+  runsPerPeriod: number;
   /** Agent runs in one turn of one client: four batches of six, so one
    * client cannot hold the process while others wait. */
   runsPerTurn: number;
@@ -29,7 +31,8 @@ export type ServiceSettings = {
 };
 
 export const SERVICE_DEFAULTS: Readonly<ServiceSettings> = {
-  perClient: 6, inAll: 12, runsPerDay: MONTH_MAX_RUNS, runsPerTurn: 24,
+  perClient: 6, inAll: 12, runsPerDay: MONTH_MAX_RUNS,
+  runsPerPeriod: MONTH_MAX_RUNS, runsPerTurn: 24,
   idleSeconds: 30, leaseSeconds: 60, retryMinutes: [15, 60, 240],
   heartbeatSeconds: 120, maxTickSeconds: 7200,
 };
