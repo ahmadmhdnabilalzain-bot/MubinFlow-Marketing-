@@ -31823,6 +31823,21 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/support-promise.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* answer; \"no answer needed\" or \"do not send\" ends the ",
+    "matter unsaid. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/support-release.ts",
    "rules": 2,
    "kinds": "all",
