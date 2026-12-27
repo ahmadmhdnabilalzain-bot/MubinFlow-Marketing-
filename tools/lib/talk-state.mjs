@@ -21,11 +21,15 @@ export const unsettled = (t) => replaced(t) || t.state !== 'confirmed'
 
 const piece = (id) => String(id).split('#')[0];
 
-/** True where a settled talk of `talks` came after the replaced `t`. */
-const succeeded = (t, talks) => replaced(t) && (t.judged
-  || talks.some((s, i) => (
-  !unsettled(s) && (piece(s.id) === piece(t.replacedBy)
-    || (piece(s.id) === piece(t.id) && i > talks.indexOf(t))))));
+/** True where `t`, replaced, has been judged since: its new work passed
+ * (`judged`), or a settled talk opened after it is about it, by the id that
+ * replaced it, or on its piece with other bytes. Never by list position. */
+export const succeeded = (t, talks) => replaced(t) && Boolean(t.judged
+  || talks.some((s) => !unsettled(s) && (
+    piece(s.id) === piece(t.replacedBy)
+    || (t.piece === undefined ? piece(s.id) === piece(t.id)
+      : s.piece === t.piece && s.content !== t.content))
+    && String(s.askedAt ?? '') >= String(t.stopped ?? '')));
 
 /** The talks of `talks` that still hold their matter. */
 export const stillHolds = (talks) => (talks ?? [])
