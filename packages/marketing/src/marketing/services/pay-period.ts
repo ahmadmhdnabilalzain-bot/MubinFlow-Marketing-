@@ -12,6 +12,7 @@ import {
 } from "@payroll/contract";
 import type { MarketingStore } from "../ports";
 import { marketingFreeBeforePayment } from "./pre-payment";
+import { marketingTalkTask } from "./talks-unclosed";
 import { marketingKeyedId } from "./common";
 
 /** The state of one client's period (its key), read from the store. A
@@ -50,6 +51,18 @@ async function paidOrder(store: MarketingStore, client: string,
   return l.ok && l.records.length > 0;
 }
 
+/** A talk pays as the work it is about: its asker's task's period. Any
+ * other task, and a talk whose work cannot be read, keeps `period`. */
+export async function marketingSubjectPeriod(store: MarketingStore,
+  client: string, task: string, period: string): Promise<string> {
+  const t = await store.get(client, "task", task);
+  if (!t.ok || !marketingTalkTask(t.record) || !t.record.key) return period;
+  const c = await store.get(client, "consult", t.record.key);
+  if (!c.ok) return period;
+  const work = await store.get(client, "task", c.record.askerTask);
+  return work.ok && work.record.period ? work.record.period : period;
+}
+
 /** May an agent step on this document run? The one rule over the whole
  * step walk: nothing runs for a period that is not paid, and the study
  * that is paid for (or given free) is not stopped. */
@@ -57,12 +70,14 @@ export async function marketingStepGate(store: MarketingStore,
   gate: (client: string, period: string) => Promise<SpendVerdict>,
   s: { client: string; period: string; artifact: string; task?: string }):
   Promise<SpendVerdict> {
-  if ((await gate(s.client, s.period)).ok) return { ok: true };
+  const period = s.task ? await marketingSubjectPeriod(store, s.client,
+    s.task, s.period) : s.period;
+  if ((await gate(s.client, period)).ok) return { ok: true };
   if (s.task && await marketingFreeTalkTurn(store, s.client, s.task)) {
     return { ok: true };
   }
   if (await marketingFreeBeforePayment(store, s)) return { ok: true };
-  return gate(s.client, s.period);
+  return gate(s.client, period);
 }
 
 /** The gate a walk or a queue worker holds: asks, then decides. */
