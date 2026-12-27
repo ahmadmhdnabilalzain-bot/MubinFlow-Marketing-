@@ -21,23 +21,21 @@ async function sentBack(tx: MarketingStoreOps, a: Of) {
   return l.ok ? l.records.at(-1)?.record : undefined;
 }
 
-/** A maker's reason, as much of it as one row can share. */
-const shortly = (reason: string) => {
-  const line = marketingOneLine(reason).trim();
-  return line.length <= 80 ? line : `${line.slice(0, 79)}…`;
-};
-
 /** One row with what each maker said; the client is asked again. */
 async function toldBoth(tx: MarketingStoreOps, c: MarketingClientChange,
   unchanged: readonly { artifact: string; reason: string }[], at: string) {
-  const why = unchanged.map((u) => `${u.artifact}: ${shortly(u.reason)}`)
-    .join("; ");
-  const head = `Both makers say their part stays (${why}). The client is `
-    + "asked again.";
+  const said = unchanged.map((u) =>
+    `${u.artifact}: ${marketingOneLine(u.reason).trim()}`).join("; ");
+  const later = " Their words are on the client's change.";
+  const say = (why: string) =>
+    `Both makers say their part stays (${why}). The client is asked again.`;
+  // whole, or the row says where they stand: never a part of one
+  const head = (say(said) + later).length <= MARKETING_ROW_ROOM ? say(said)
+    : say("each reason is on the post's answer");
   const whole = `${head} ${marketingClientQuote(c.wordsData)}`;
   const told = await marketingClientRow(tx as MarketingStore, c.client,
     `unchanged ${c.id}`, whole.length <= MARKETING_ROW_ROOM ? whole
-      : `${head} Their words are on the client's change.`, at);
+      : `${head}${later}`, at);
   if (!told) throw new Error("the account manager could not be told");
 }
 
