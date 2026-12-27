@@ -11,7 +11,7 @@ import { fileHeldIn, rowGoneIn } from './held-file.mjs';
 import { LOST } from './paid-asks.mjs';
 import fs from 'node:fs';
 import { marking } from './paid-mark.mjs';
-import { placeNow, placeUnder } from './paid-place.mjs';
+import { collecting, placeNow, placeUnder } from './paid-place.mjs';
 import { badBytes } from './paid-bytes.mjs';
 import { claim, letGo, PAID_KEEP_MS, paidDirFor, paidJobsDir, savedPaid,
   savePaid }
@@ -182,9 +182,14 @@ async function sendOnce(x, rec) {
  * lengths, units, why } }. Returns { state, files, units, why, no, after
  * (sent after a release) }. */
 async function ordered(x) {
-  const rec = x.open.rec ?? {};
+  let rec = x.open.rec ?? {};
   // one name, one request: another's answer is never served for it
-  if (rec.asked && x.asked && rec.asked !== x.asked) {
+  // (other words collect what was bought and is not filed yet)
+  const changed = rec.asked && x.asked && rec.asked !== x.asked;
+  const paid = rec.job || rec.saved || rec.unknown;
+  // a try that bought nothing holds nothing against other words
+  if (changed && !paid) rec = { failed: rec.failed, released: rec.released };
+  if (changed && paid && !(collecting() && (rec.job || rec.saved))) {
     const why = 'what is on file under this name was asked with other words '
       + 'or files: held, nothing served and nothing bought';
     x.row(why);

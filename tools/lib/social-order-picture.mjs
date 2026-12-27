@@ -2,6 +2,7 @@
 // refusals: a carousel is not pictured without its slides, and a
 // stand-in is not a piece; a picture already paid for is used
 // again when the same prompt is asked, so a retry does not pay twice.
+import { keeping } from './paid-piece.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -47,8 +48,12 @@ const whole = (b) => (b.subarray(0, 4).toString('hex') === PNG
 async function paidFor(file, make) {
   const had = boughtBytes(file, 'kept picture', null, whole);
   if (had) return { bytes: had, standIn: false };
-  const r = await make();
-  if (!r.standIn) keepBought(file, r.bytes);
+  const r = await keeping(file, make);
+  if (!r.standIn) {
+    keepBought(file, r.bytes);
+    // its own file is on disk: the paid piece is filed (paid-piece.mjs)
+    r.stored?.();
+  }
   return r;
 }
 
