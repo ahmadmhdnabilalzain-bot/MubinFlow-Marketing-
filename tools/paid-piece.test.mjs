@@ -14,9 +14,9 @@ const RUN = new URL('./lib/paid-piece-run.mjs', import.meta.url).pathname;
 function piece(road) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'paid-piece-'));
   seed(path.join(root, 'work'));
-  const run = (WORDS, kill = '') => {
+  const run = (WORDS, kill = '', REFUSE = '') => {
     const p = spawnSync(process.execPath, ['--import', 'tsx', RUN, road,
-      root, kill], { encoding: 'utf8', env: { ...process.env, WORDS },
+      root, kill], { encoding: 'utf8', env: { ...process.env, WORDS, REFUSE },
       timeout: 150_000 });
     if (p.signal === 'SIGKILL') return { killed: true };
     const line = p.stdout.split('\n').find((l) => l.startsWith('@@'));
@@ -30,6 +30,13 @@ for (const road of ['picture', 'take', 'film']) {
     const p = piece(road);
     assert.equal(p.run('a loaf on a counter', '1').killed, true);
     assert.deepEqual(p.run('a date cake in a bowl'), { ok: true });
+    assert.equal(p.sends(), 1);
+  });
+
+  test(`${road}: a refused ask holds nothing against new words`, () => {
+    const p = piece(road);
+    assert.equal(p.run('a loaf on a shelf', '', '1').ok, false);
+    assert.deepEqual(p.run('a loaf in a basket'), { ok: true });
     assert.equal(p.sends(), 1);
   });
 

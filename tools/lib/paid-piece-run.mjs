@@ -8,7 +8,12 @@ import { fakeFal } from './paid-kill-fal.mjs';
 const [road, root, kill] = process.argv.slice(2);
 const fal = fakeFal(path.join(root, 'fal.log'));
 const http = async (o) => {
-  if (kill && o.url.includes('files.fal.media')) process.kill(process.pid, 9);
+  if (kill === 'fetch' && o.url.includes('files.fal.media')) process.kill(process.pid, 9);
+  // REFUSE: the vendor turns this run's ask down: nothing is bought
+  if (process.env.REFUSE && o.method === 'POST') {
+    return { status: 422, headers: { 'content-type': 'application/json' },
+      body: new TextEncoder().encode('{"detail":"refused"}') };
+  }
   return fal(o);
 };
 globalThis.fetch = async (url, o = {}) => {
@@ -61,7 +66,14 @@ const film = async () => {
   fs.mkdirSync(dir, { recursive: true });
   const ports = await genFilmPorts({ job: JOB, jobsRoot: jobs, dir,
     brief: {}, via: 'direct', http, config: config(false), ask: seat(dir) });
-  await paidOnce(ports, dir, 'film').shot({ shot: 's1',
+  const door = ports.shot;
+  // 'after': the run dies when the door has returned, nothing filed
+  const shot = async (a) => {
+    const got = await door(a);
+    if (kill === 'after') process.kill(process.pid, 9);
+    return got;
+  };
+  await paidOnce({ ...ports, shot }, dir, 'film').shot({ shot: 's1',
     fn: 'text-to-video', prompt: WORDS, seconds: 3, model: 'happy_wan' });
 };
 
