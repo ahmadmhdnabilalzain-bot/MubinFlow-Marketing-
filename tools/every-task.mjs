@@ -9,7 +9,7 @@ import {
 } from './lib/every-task.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const tasks = everyTask(root, await runtimeOf());
+const tasks = everyTask(root, await runtimeOf(root));
 const bad = faults(tasks, rosterOf(root));
 if (process.argv.includes('--write')) {
   fs.writeFileSync(path.join(root, DATA), record(tasks));

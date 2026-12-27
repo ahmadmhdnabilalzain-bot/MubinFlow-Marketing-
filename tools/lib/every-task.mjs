@@ -5,19 +5,51 @@
 import { sourceOf } from './every-task-text.mjs';
 import * as tables from './every-task-tables.mjs';
 import * as calls from './every-task-calls.mjs';
+import * as doors from './every-task-doors.mjs';
 import { served } from './every-task-served.mjs';
 import { TALKERS } from './every-task-talkers.mjs';
 
 export const DATA = 'org/every-task.json';
-const SOURCES = [...Object.entries(tables), ...Object.entries(calls)]
+const SOURCES = [...Object.entries(tables), ...Object.entries(calls),
+  ...Object.entries(doors)]
   .filter(([name]) => name !== 'namedIn').map(([, f]) => f);
 
-/** What the code itself says at run time: the tool rules the runner
- * reads, and the talk call sites. Needs tsx. */
-export async function runtimeOf() {
-  const at = '../../packages/runner/src/tool-rules.ts';
-  const { RULES, LOOPS } = await import(at);
-  return { rules: RULES, chat: LOOPS['intake-chat'], talkers: TALKERS };
+/** Which agents are handed each tool: the runner's own two calls, for
+ * every agent, kind of step and document, and the intake chat's loop,
+ * which only client-onboarding runs. Needs tsx. */
+async function holdersOf(root) {
+  const run = '../../packages/runner/src';
+  const { toolNamesFor, loopOf } = await import(`${run}/subsets.ts`);
+  const { sessionTools } = await import(`${run}/tools.ts`);
+  const { readAgentFile } = await import(`${run}/definition.ts`);
+  const { STEP_KINDS } = await import(`${run}/tool-rules.ts`);
+  const src = sourceOf(root);
+  const arts = [...src.json('org/artifacts.json').artifacts.map((a) => a.id),
+    'consult'];
+  const holders = {};
+  for (const { id } of src.json('org/org.json').agents) {
+    const file = readAgentFile(root, id);
+    const shown = new Set();
+    for (const artifact of arts) {
+      for (const step of STEP_KINDS) {
+        for (const n of toolNamesFor(root, id, { step, artifact })) {
+          shown.add(n);
+        }
+      }
+    }
+    if (id === 'client-onboarding' && loopOf({ step: 'loop-intake-chat' })) {
+      for (const n of toolNamesFor(root, id,
+        { step: 'loop-intake-chat', artifact: 'client-brief' })) shown.add(n);
+    }
+    for (const t of sessionTools(file, [...shown])) {
+      (holders[t.name] ??= []).push(id);
+    }
+  }
+  return holders;
+}
+
+export async function runtimeOf(root) {
+  return { holders: await holdersOf(root), talkers: TALKERS };
 }
 
 export function everyTask(root, runtime, overlay) {
@@ -56,7 +88,11 @@ export const faults = (tasks, roster) => tasks.flatMap((t) => {
 export const said = (f) =>
   `${f.why}: ${f.kind} ${f.name} (${f.file}:${f.line})`;
 
+/** A long text is filed as pieces to be joined with nothing. */
+const cut = (_, v) => (typeof v === 'string' && v.length > 64
+  ? v.match(/.{1,60}/g) : v);
+
 export function record(tasks) {
   const note = 'Generated: node tools/every-task.mjs --write';
-  return `${JSON.stringify({ note, tasks }, null, 1)}\n`;
+  return `${JSON.stringify({ note, tasks }, cut, 1)}\n`;
 }
