@@ -28,6 +28,8 @@ install_rig() {
   cp "$RIG/seller.mjs" tools/lib/proof-seller.mjs
   cp "$RIG/media-rehearsal.mjs" tools/lib/proof-rehearsal.mjs
   cp "$RIG/media-run.mjs" tools/lib/proof-run.mjs
+  cp "$RIG/media-host-goon.test.ts" \
+    packages/host-prod/tests/proof-host-goon.test.ts
   python3 "$RIG/seams.py" || exit 1
 }
 
@@ -36,7 +38,8 @@ remove_rig() {
   rm -f "$TREE/tools/lib/proof-seats.mjs" \
     "$TREE/tools/lib/proof-seller.mjs" \
     "$TREE/tools/lib/proof-rehearsal.mjs" \
-    "$TREE/tools/lib/proof-run.mjs"
+    "$TREE/tools/lib/proof-run.mjs" \
+    "$TREE/packages/host-prod/tests/proof-host-goon.test.ts"
 }
 
 run() { # <order dir> <log name>
@@ -53,6 +56,16 @@ new_order() {
 
 rows() { grep -c '^ *ROW ' "$1"; }
 
+# the one go-on: ROAD=host answers it on the prod host's own road
+go_on() { # <order dir>
+  if [ "${ROAD:-direct}" != host ]; then PRESS=1 run "$1" goon; return; fi
+  (cd packages/host-prod && RIG_ROOT=$1/order timeout 260 \
+    npx vitest run tests/proof-host-goon.test.ts > "$1/host.log" 2>&1) \
+    || { echo "host road failed"; tail -30 "$1/host.log"; }
+  grep 'host road:' "$1/host.log"
+  run "$1" goon
+}
+
 # held with a row and not finished: one go-on, then the run again
 report() { # <title> <order dir> <log name>
   local log=$3 held lost
@@ -60,7 +73,7 @@ report() { # <title> <order dir> <log name>
   if [ "$held" -gt 0 ] && ! grep -q "^delivered true" "$2/$log.log"; then
     lost=$(grep '^ *ROW ' "$2/$log.log" \
       | grep -o '[0-9]* paid picture(s) lost' | awk '{s+=$1} END {print s+0}')
-    PRESS=1 run "$2" goon
+    go_on "$2"
     log=goon
   fi
   echo "== $1"
