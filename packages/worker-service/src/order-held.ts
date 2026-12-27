@@ -46,8 +46,8 @@ const shown = (text: string, max: number) => text.length <= max ? text
 function figures(why: string, answered?: string, times = 1,
   tried?: string): string {
   const quote = answered === undefined ? ""
-    : ` Answered ${times > 1 ? `${times} times, last` : "before"}: "${
-      shown(answered, 90)}". Tried again ${
+    : ` Answered before: "${shown(answered, 90)}".${
+      times > 1 ? ` Answered ${times} times.` : ""} Tried again ${
       tried!.slice(0, 16).replace("T", " ")}.`;
   return shown(why, 400 - quote.length) + quote;
 }
