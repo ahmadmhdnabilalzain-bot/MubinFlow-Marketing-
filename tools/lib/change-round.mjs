@@ -4,14 +4,16 @@
 // and only a pass ends the round. A silent side is asked again on the
 // talks' own clock, under one row; it is never filed as a pass.
 import { oneBuild } from './site-build/swap.mjs';
-import { repair } from './build-match-step.mjs';
+import { repair, REPAIRS } from './build-match-step.mjs';
 import { buildRecordOf } from './build-folder.mjs';
 import { checkRound } from './adjust-check.mjs';
 import { closeGateRow, gateRow } from './gate-row.mjs';
 import { readOrderFile, writeOrderFile } from './hand-edit.mjs';
 import { askMatter } from './change-asks.mjs';
 
-const MAKES_MAX = 4;
+/** A build and its repairs, as the website road has them; a ruling against
+ * gives one more (2+1+1). */
+const makesMax = (talk) => 1 + REPAIRS + (talk.stands === false ? 1 : 0);
 const CHANGE = 'The site was built again for the change asked.';
 const pkg = (p) => new URL(`../../packages/${p}`, import.meta.url).href;
 export const reviewMatter = (round) => `build-review/${round}`;
@@ -115,7 +117,7 @@ async function check(c, w, cr) {
  * ruled the work stands, or held once the makes are spent. */
 function next(c, cr, talk) {
   const stands = talk.stands === true;
-  if (cr.makes >= MAKES_MAX || (stands && cr.ruled)) {
+  if (cr.makes >= makesMax(talk) || (stands && cr.ruled)) {
     save(c, { stopped: true });
     closeGateRow({ file: c.file, matter: reviewMatter(cr.round) });
     gateRow({ file: c.file, job: c.jobNumber, seat: 'account-manager',
