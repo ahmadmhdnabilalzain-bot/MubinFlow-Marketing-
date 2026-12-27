@@ -29,6 +29,7 @@ import { useSpawn } from "../../../tools/lib/claude-spawn.mjs";
 import { fakeSeat } from "../../../tools/lib/door-ab-fake.mjs";
 
 const HOUR = 3_600_000;
+let asked = 0;
 /** The agents' model too is a stand-in: asked to research it finds
  * nothing, and says so as its rules ask; every other run just ends. */
 const MODE = process.env["ZZ_MODE"] ?? "cannot";
