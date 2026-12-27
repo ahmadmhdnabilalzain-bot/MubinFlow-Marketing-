@@ -91,8 +91,8 @@ test('no ask carries more than twenty pictures, none is left out', async () => {
     asks.push(names);
     return yes(true);
   }));
-  assert.ok(asks.every((n) => n.length <= 20), asks.map((n) => n.length)
-    .join());
+  assert.ok(asks.length > 1);
+  assert.deepEqual(asks.map((n) => n.length).filter((n) => n > 20), []);
   const opened = asks.flat().filter((n) => /p1\.html@1440 open /.test(n));
   assert.equal(opened.length, 25);
 });
