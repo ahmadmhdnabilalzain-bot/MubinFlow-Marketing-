@@ -1,10 +1,11 @@
 // The words a built site holds in its code and can put on the screen:
 // what its scripts and on-click text spell out. The review reads them
-// beside the page's own words. The runtime our builder wrote is engine
-// code, known by its bytes (web-split.mjs): its lines are not the site's.
+// beside the page's own words. A line the engine's own source holds is
+// not the site's (engine-words.mjs), whatever file carries it.
 import fs from 'node:fs';
 import path from 'node:path';
-import { builtByUs } from './web-split.mjs';
+import { treeOf } from './talk-guard.mjs';
+import { engineSays } from './engine-words.mjs';
 
 // one quoted string of a script, in any of the three quotes
 const STRING = new RegExp(['"((?:\\\\.|[^"\\\\\\n])*)"',
@@ -25,23 +26,36 @@ const found = (text, re) => [...text.matchAll(re)]
 const spoken = (s) => (s.match(/\p{L}{3,}/gu) ?? []).length > 1
   && /\s/.test(s) && !/[{};<>]|=>/.test(s);
 
+/** Each string a script spells out; by pattern where it will not parse. */
+function strings(code) {
+  const out = [];
+  const walk = (n) => {
+    if (n.type === 'StringLiteral') out.push(n.value);
+    if (n.type === 'TemplateElement') out.push(n.value.cooked ?? '');
+    for (const c of Object.values(n).flat()) {
+      if (typeof c?.type === 'string') walk(c);
+    }
+  };
+  try { walk(treeOf(code)); } catch { return found(code, STRING); }
+  return out;
+}
+
 const inPage = (html) => [
   ...found(html, SCRIPT),
   ...[...found(html, HANDLER), ...found(html, JSURL)].map(decoded),
-].flatMap((code) => found(code, STRING));
+].flatMap(strings);
 
 const READ = { '.html': inPage, '.htm': inPage, '.svg': inPage,
-  '.js': (t) => found(t, STRING), '.mjs': (t) => found(t, STRING),
+  '.js': strings, '.mjs': strings,
   '.css': (t) => found(t, CONTENT) };
 
 /** Each sentence the code of the built folder holds, once. */
 export function codeWords(dir) {
-  const ours = (f) => builtByUs(fs.readFileSync(path.join(dir, f)));
   const files = fs.readdirSync(dir, { recursive: true }).map(String)
     .filter((f) => READ[path.extname(f).toLowerCase()]
-      && fs.statSync(path.join(dir, f)).isFile() && !ours(f)).sort();
+      && fs.statSync(path.join(dir, f)).isFile()).sort();
   const said = files.flatMap((f) => READ[path.extname(f).toLowerCase()](
     fs.readFileSync(path.join(dir, f), 'utf8')));
   return [...new Set(said.map((s) => s.replace(/\s+/g, ' ').trim())
-    .filter(spoken))];
+    .filter((s) => spoken(s) && !engineSays(s)))];
 }
