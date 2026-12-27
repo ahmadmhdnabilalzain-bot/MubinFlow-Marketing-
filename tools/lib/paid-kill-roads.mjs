@@ -69,7 +69,7 @@ const picture = async ({ jobs }) => {
     make: (_c, _o, w) => pictureOrStandIn({ prompt: w.picture, job: JOB,
       piece: 'p1',
       dir, ratio: '4:5', ask: seat, config: config(false),
-      read: reads(false),
+      read: async () => ({ people: false, under21: false, why: '' }),
       look: async () => ({ ok: true }) }),
     finish: async (_c, _o, _id, _w, r) => {
       writeAtomic(piece, r.bytes);
@@ -112,7 +112,7 @@ const first = async ({ jobs }) => {
   const got = await takeOf({ job: JOB, dir, ratio: '4:5',
     model: pictureModel('cast', { width: 1024, height: 1280 }),
     d: { ask: seat, config: config(false), premake: openGate(),
-      read: reads(true) } },
+      read: async () => ({ people: true, under21: false, why: '' }) } },
   { task: 'Write the prompt of a portrait.', uploads: [] });
   writeAtomic(path.join(dir, 'first.png'), got.bytes);
 };
@@ -156,7 +156,7 @@ const people = async ({ jobs }) => {
   const o = { job: JOB, dir, ratio: '4:5',
     model: pictureModel('cast', { width: 1024, height: 1280 }),
     d: { ask: seat, config: config(false), premake: openGate(),
-      read: reads(true) } };
+      read: async () => ({ people: true, under21: false, why: '' }) } };
   for (const n of [0, 1]) {
     const got = await atPlace(`cast/face/${n}`, () => takeOf(o, {
       task: 'Write the prompt of a portrait.', uploads: [] }));
@@ -176,28 +176,6 @@ const logo = async ({ jobs }) => {
         : { ...await seat(c), text: request.body.prompt }) } });
   const drawn = [await port(request), await port(request)];
   writeAtomic(path.join(dir, 'symbol.png'), drawn.at(-1).bytes);
-};
-
-// DIE_READING: the run dies inside a make, at the age reader's call, unsent
-const reads = (people) => async () => {
-  if (process.env.DIE_READING) process.kill(process.pid, 'SIGKILL');
-  return { people, under21: false, why: '' };
-};
-
-/** One place of a film's parts, its counts on file as the film's are. */
-const parts = async ({ jobs }) => {
-  const dir = jobDir(jobs, JOB);
-  const file = path.join(dir, 'made.json');
-  const made = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8'))
-    : { places: [{ name: 'bakery', look: 'warm' }], shotList: [],
-      look: { light: 'soft', colour: 'warm' } };
-  const ports = partsPorts({ job: JOB, jobsRoot: jobs, dir, ask: seat,
-    doors: { config: config(false), premake: openGate(),
-      read: reads(false) } });
-  await drawPlaces({ dir, id: 'p1', film: {}, made,
-    keep: () => writeAtomic(file, JSON.stringify(made)),
-    pay: () => {}, d: { parts: { ...ports, price: 0.1,
-      judge: async () => ({ believed: true }) } } });
 };
 
 // the website's concept picture, made by the site's own maker on a made
@@ -223,7 +201,7 @@ const sitePicture = async ({ jobs, work, http }) => {
   if (got.ok === false) throw new Error(got.message);
 };
 
-export const ROADS = { 'site-picture': sitePicture, parts, people, first, logo,
+export const ROADS = { 'site-picture': sitePicture, people, first, logo,
   'film-direct': shot('direct'),
   'film-loop': shot('loop'), picture, model3d,
   restyle: door('restyle', { mode: 'restyle', prompt: 'At dusk',

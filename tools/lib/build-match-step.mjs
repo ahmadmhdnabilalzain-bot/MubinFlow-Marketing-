@@ -200,10 +200,14 @@ async function comparedOf({ file, jobNumber, deps }) {
       message: `build-match: ${got.silent}` } } : { entry: got.got };
   } catch (e) {
     // a held door asked nothing: no try
-    if (e.held) throw e;
+    if (e.held || e.account) throw e;
     note(file, 'compare');
-    return { out: left() > 0 ? { ok: false, code: 'failed',
-      message: e.message } : give(file, failed(e.message)) };
+    if (left() > 0) {
+      return { out: { ok: false, code: 'failed', message: e.message } };
+    }
+    // given up for good: that is the one row from here
+    rowGone(file, 'build-match:silent:');
+    return { out: give(file, failed(e.message)) };
   }
 }
 
