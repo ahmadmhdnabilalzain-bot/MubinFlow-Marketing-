@@ -8,6 +8,11 @@
   "store: group, then key. English only, never Arabic letters."
  ],
  "lines": {
+  "request-routing": {
+   "pastAllowance": [
+    "Your changes are used up. Our team has your request."
+   ]
+  },
   "brand-guide": {
    "t045": [
     "Backgrounds and panels"
@@ -899,6 +904,10 @@
    ]
   },
   "social": {
+   "lines.not-changed": [
+    "We did not make this change. Your piece is as it was. ",
+    "It goes out only when you approve it."
+   ],
    "month.learnt": [
     "What we have learnt about how you like things"
    ],

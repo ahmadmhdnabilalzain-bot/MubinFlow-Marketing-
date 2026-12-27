@@ -3,6 +3,7 @@
 // ffmpeg that applies them, and ElevenLabs Music for `film.score`
 // (the key is read from the host's environment; none is set here).
 // Run under tsx. Nothing in this file judges how a film looks.
+import { wholeOutput } from './atomic-write.mjs';
 import { mixBed, speechSpans } from './bed-duck.mjs';
 import { chain, END_709 } from './rec709.mjs';
 import fs from 'node:fs';
@@ -16,8 +17,8 @@ const here = new URL('../../', import.meta.url);
 const mod = (rel) => import(new URL(rel, here).href);
 
 const ffmpeg = (args) => {
-  const r = spawnSync('ffmpeg', ['-y', '-v', 'error', ...args],
-    { encoding: 'utf8' });
+  const r = wholeOutput(args, (a) => spawnSync('ffmpeg',
+    ['-y', '-v', 'error', ...a], { encoding: 'utf8' }));
   if (r.status !== 0) throw new Error(`ffmpeg: ${r.stderr}`);
 };
 

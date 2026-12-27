@@ -6,6 +6,7 @@ import { tooLong } from "@payroll/marketing-client-api/limits";
 import path from "node:path";
 import {
   marketingAdjustmentAsked, marketingBuildFactsOf, marketingPeriodAt,
+  marketingKeptAll, marketingUnreadTell,
   marketingTicketsOf, marketingFinalApproval,
   marketingHostingAnswered, marketingMayBuild, marketingOrderFacts,
   marketingStepAgent,
@@ -95,12 +96,15 @@ Promise<(HostingNext & { records?: HostingDeps["records"];
     note: "the site host's records are not set" };
 }
 
+/** The newest build's version, 0 when there is none; "unread" when the
+ * documents cannot be read, which is never "none". */
 async function builtVersion(s: HostKit["ports"]["store"], client: string,
-  job: string): Promise<number> {
-  const d = await s.list(client, "document", (x) => x.jobNumber === job
-    && x.envelope.artifact === "website-build");
-  return d.ok ? d.records.reduce((m, x) =>
-    Math.max(m, x.record.envelope.version), 0) : 0;
+  job: string): Promise<number | "unread"> {
+  const d = await marketingKeptAll(s, client, "document", (x) =>
+    x.jobNumber === job && x.envelope.artifact === "website-build");
+  await marketingUnreadTell(s, client, new Date().toISOString());
+  return d.is === "unread" ? "unread" : d.records.reduce((m, x) =>
+    Math.max(m, x.record.envelope.version), 0);
 }
 
 type Doc = { envelope: { version: number; status: string }; body: unknown };
@@ -145,10 +149,21 @@ export async function jobView(k: HostKit, client: string, job: string,
   const s = k.ports.store;
   const j = await s.get(client, "job", job);
   if (!j.ok) return null;
-  const period = await marketingPeriodAt(s, client,
-    uaeDayAt()) ?? marketingDayPeriodKey(uaeDayAt());
-  const gate = await marketingMayBuild(s, client, job,
-    await marketingBuildFactsOf(s, client, job, period));
+  // unread tasks: the day's own period, and the page says it
+  let tasksUnread = false;
+  const period = await marketingPeriodAt(s, client, uaeDayAt())
+    .catch((x: Error) => {
+      if (!x.message.endsWith("could not be read")) throw x;
+      tasksUnread = true;
+      return null;
+    }) ?? marketingDayPeriodKey(uaeDayAt());
+  // unread documents: the page says so and shows no verdict on them
+  const gate = await marketingBuildFactsOf(s, client, job, period)
+    .then((f) => marketingMayBuild(s, client, job, f))
+    .catch((x: Error) => {
+      if (!x.message.endsWith("could not be read")) throw x;
+      return { ok: false as const, code: undefined, missing: [] };
+    });
   const pay = await marketingOrderFacts(s, client, job);
   const [h, rounds, ap, lc, chat] = await Promise.all([
     s.get(client, "job-hosting", job),
@@ -163,7 +178,8 @@ export async function jobView(k: HostKit, client: string, job: string,
   const prog = await progressOf(s, client, job, { paid,
     documentsIn: waiting.length === 0, built: false,
     live: lc.ok && lc.records.at(-1)?.record.passed === true });
-  const built = await builtVersion(s, client, job);
+  const read = await builtVersion(s, client, job);
+  const built = read === "unread" ? 0 : read;
   const now = new Date().toISOString();
   const node = await loadServer<typeof OrderNode>("order-clock-node.ts");
   const order = await node.orderClockFor(client, now, k.records);
@@ -182,7 +198,8 @@ export async function jobView(k: HostKit, client: string, job: string,
   // LEDGER 4qy: no new order is shown, priced or paid
   requestRoutings: [] as MarketingJobRequestRouting[],
   chat: chat.ok ? chat.record.turns.slice(-20) : [],
-  built, stage: { rows: timelineOf(facts), now: stageOf(facts),
+  built, cannotRead: read === "unread" || tasksUnread,
+  stage: { rows: timelineOf(facts), now: stageOf(facts),
     progress: clockOf(facts, { now, order }) },
   staging: prog.staging, quality: prog.quality,
   steps: MARKETING_NONE_YET_STEPS.map((x) => ({ id: x.id, en: x.en,
@@ -246,10 +263,11 @@ export async function askChange(k: HostKit, seat: Seat, client: string,
  * showed: it counts only if it is what stands now. */
 export async function approveFinal(k: HostKit, seat: Seat, client: string,
   job: string, posted = "") {
-  const d = await k.ports.store.list(client, "document", (x) =>
-    x.jobNumber === job && x.envelope.artifact === "website-build");
-  const version = d.ok ? d.records.reduce((m, x) =>
-    Math.max(m, x.record.envelope.version), 0) : 0;
+  const version = await builtVersion(k.ports.store, client, job);
+  if (version === "unread") {
+    return { ok: false as const, code: "unread",
+      message: "the built site cannot be read just now: try again" };
+  }
   if (version === 0) return { ok: false as const, code: "no-build",
     message: "there is no build to approve yet" };
   const held = await buildGate(k, client, job, version); // LEDGER 4qh

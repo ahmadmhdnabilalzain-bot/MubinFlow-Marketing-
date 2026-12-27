@@ -27,14 +27,25 @@ describe("a row about a client's words", () => {
   });
 });
 
+/** The consent files of `dir` that file a row past the one shelf. */
+async function pastTheShelf(dir: URL) {
+  const { readdirSync, readFileSync } = await import("node:fs");
+  return readdirSync(dir).filter((f) => /^(consent|sent-back)/.test(f)
+    && f !== "consent-row.ts" && readFileSync(new URL(f, dir), "utf8")
+      .includes("marketingHeldAlarm"));
+}
+
 describe("every way a consent row is filed", () => {
   it("goes through the one shelf that takes an answer", async () => {
-    const { readdirSync, readFileSync } = await import("node:fs");
-    const dir = new URL("../../../src/marketing/services/",
-      import.meta.url);
-    const bare = readdirSync(dir).filter((f) => /^(consent|sent-back)/
-      .test(f) && f !== "consent-row.ts" && readFileSync(
-      new URL(f, dir), "utf8").includes("marketingHeldAlarm"));
-    expect(bare).toEqual([]);
+    const { mkdtempSync, writeFileSync } = await import("node:fs");
+    const { tmpdir } = await import("node:os");
+    const { pathToFileURL } = await import("node:url");
+    // the guard sees a file that goes past it
+    const planted = mkdtempSync(`${tmpdir()}/shelf-`);
+    writeFileSync(`${planted}/consent-new.ts`, "marketingHeldAlarm();");
+    expect(await pastTheShelf(pathToFileURL(`${planted}/`)))
+      .toEqual(["consent-new.ts"]);
+    expect(await pastTheShelf(new URL("../../../src/marketing/services/",
+      import.meta.url))).toEqual([]);
   });
 });

@@ -17,6 +17,7 @@
 // MF_JOBS_ROOT (clients/<C-0001>/jobs/<job>-<kind>/, LEDGER 4ki;
 // an internal job INT-<name> sits in <root>/internal/<job>/). The cap
 // is `order-file/cap.json` in the job folder: {"capUsd": 5}.
+import { STOPPED, stoppedNow } from './stop-look.mjs';
 import { noteLine } from "./usage-watch.mjs";
 import { writeAtomic } from "./atomic-write.mjs";
 import { sending } from "./paid-mark.mjs";
@@ -229,6 +230,11 @@ function fail(msg) {
   refusal = msg;
   console.error(`usage refused: ${msg}`);
   throw new UsageRefusal(msg);
+}
+
+/** Every paid call passes here first: work a person stopped buys none. */
+async function refuseStopped() {
+  if (await stoppedNow()) throw new UsageRefusal(STOPPED);
 }
 
 /** Why a caller has no job folder, or { dir }; nothing is created. */
@@ -647,6 +653,7 @@ export async function gatedFetch(url, init = {}) {
     leave();
     return fetch(url, init);
   }
+  await refuseStopped();
   if (r.provider === "anthropic" && r.method === "POST" && r.json) {
     pinnedBody(r.json);
   }
@@ -828,6 +835,7 @@ async function doorWords(c, dir, bar) {
  * and returns only a short list, so it carries no role's pool. `send`
  * makes the call: (system, prompt) -> { text, costUsd, units? }. */
 export async function gatedReader(spec, send) {
+  await refuseStopped();
   if (!READER_SYSTEMS.includes(spec.system)
     || spec.prompt.length > PROMPT_MAX) {
     fail("the search reader takes its own prompts only; a making or "
@@ -867,6 +875,7 @@ export async function gatedReader(spec, send) {
  * still leaves the record of the call; the answer line closes it,
  * whether the call worked or not, a failed one at cost "unknown". */
 export async function gatedCommand(spec, run) {
+  await refuseStopped();
   if (spec.provider === "anthropic") pinned(spec.model);
   // `query` is the task's words: the door retrieves passages for them
   const c = { ...usageContext(), ...defined({ query: spec.query,

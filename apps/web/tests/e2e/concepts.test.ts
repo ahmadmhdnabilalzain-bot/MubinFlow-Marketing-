@@ -2,9 +2,10 @@
 // is driven through the page, once; then the client picks from the new
 // set, and the pick screen says it is locked.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { createHash } from "node:crypto";
 import { chromium, signInAs, startApp, type Server } from "./kit";
 import { jobWorld } from "../job-world";
-import { payOrder, seedConceptDoc, seedPreviews } from
+import { payOrder, pictureOf, seedConceptDoc, seedPreviews } from
   "../concept-seed";
 
 let app: Server;
@@ -39,6 +40,25 @@ describe("the concept chat on the page", () => {
         .innerText()).toContain("not available");
       await ctx.close();
     }, 120_000);
+  it("sends the print of the picture shown with the pick", async () => {
+    const ctx = await browser.newContext();
+    const p = await ctx.newPage();
+    await signInAs(p, app.url, "owner");
+    await p.goto(`${app.url}/client/job/${w.job}/concepts`);
+    await p.waitForSelector('[data-testid="concepts-form"]',
+      { timeout: 90_000 });
+    await p.locator('input[name="concept"][value="idea-1"]').check();
+    const [sent] = await Promise.all([
+      p.waitForRequest((r: { method(): string }) => r.method() === "POST",
+        { timeout: 60_000 }),
+      p.locator('[data-testid="concepts-form"] button[type="submit"]')
+        .click()]);
+    const print = createHash("sha256").update(pictureOf(0)).digest("hex");
+    expect(sent.postData()).toContain("print:idea-1");
+    expect(sent.postData()).toContain(print);
+    await p.waitForURL(/r=ok/, { timeout: 60_000 });
+    await ctx.close();
+  }, 120_000);
   it("is for the signed-in client only", async () => {
     const r = await fetch(`${app.url}/client/job/${w.job}/concepts`,
       { redirect: "manual" });

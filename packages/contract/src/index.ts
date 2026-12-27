@@ -156,6 +156,7 @@ export * from "./marketing-intake-files";
 export * from "./marketing-intake-lines";
 export * from "./marketing-intake-needs";
 export * from "./marketing-intake-stages";
+export * from "./marketing-internals";
 export * from "./marketing-knowledge";
 export * from "./marketing-landing-concepts";
 export * from "./marketing-lesson";

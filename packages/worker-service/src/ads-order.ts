@@ -6,6 +6,10 @@
 // order as far as it goes; every outside door is a port (`ads-ports`).
 import { recordStops } from "./stops";
 import { deliveryHold } from "./talk-hold";
+import { fileMatter } from "./team-matter";
+import {
+  approve, dropMoved, mediaOf, stampPrints, tellUnread,
+} from "./ads-mark";
 import {
   marketingSilenceVerdict, marketingWindowFloor, MARKETING_REMINDER_HOURS,
   requiredScriptReasons,
@@ -27,8 +31,9 @@ import {
   countsLive, over, settle, switchBuilt, syncLaunched, want,
 } from "./ads-switch";
 import type { JobEnv, JobRan } from "./jobs";
-import { acts, rewrite } from "./ads-order-acts";
-import { build, renew } from "./ads-order-build";
+import { acts, rewrite, moneyAgain } from "./ads-order-acts";
+import { build, renew, staleStill } from "./ads-order-build";
+import { budgetCheck } from "./ads-budget-row";
 import { link, plan, StrangerAccount, type AdsGo }
   from "./ads-order-plan";
 
@@ -84,8 +89,11 @@ async function creatives(r: AdsRun): Promise<AdsGo> {
       shownAt: r.at, status: "shown", rounds: 0,
       told: adsShownKey(r.order, r.s.plan!.id) };
   }
+  await stampPrints(r.s, mediaOf(r.p, r.client));
   await acts(r);
   await rewrite(r);
+  await stampPrints(r.s, mediaOf(r.p, r.client));
+  await tellUnread(r);
   const open = Object.values(r.s.creatives).filter((c) =>
     c.status !== "approved");
   for (const c of open.filter((x) => x.status === "shown")) {
@@ -99,8 +107,7 @@ async function creatives(r: AdsRun): Promise<AdsGo> {
       step: "client-approve", shownAt: heard?.since ?? r.at, now: r.at,
       window: heard?.window ?? "never", regulated: false });
     const age = Date.parse(r.at) - Date.parse(c.shownAt);
-    if (v.approved) Object.assign(c, { status: "approved",
-      how: "silence" });
+    if (v.approved) approve(c, "silence");
     else if (v.why === "not-yet" && age >= MARKETING_REMINDER_HOURS * HOUR
       && !r.s.reminded.includes(r.s.plan!.id)) {
       r.s.reminded.push(r.s.plan!.id);
@@ -130,7 +137,8 @@ async function ask(r: AdsRun): Promise<AdsGo> {
   const p = r.s.plan!;
   if (!r.s.moneyAsked) {
     r.s.moneyAsked = r.at;
-    await tell(r, `money/${p.id}`, say.moneyAsk(p.totalAed,
+    const n = r.s.moneyAgain;
+    await tell(r, `money/${p.id}${n ? `/${n}` : ""}`, say.moneyAsk(p.totalAed,
       Math.max(...p.platforms.map((x) => x.dailyAed))));
   }
   await acts(r);
@@ -147,8 +155,6 @@ async function launch(r: AdsRun): Promise<AdsGo> {
     || m.how !== "client-signed-in") {
     throw new Error("no approval of this plan");
   }
-  const talks = await deliveryHold(r.e, r.client, r.order);
-  if (talks !== null) { r.s.held.launch = [talks]; return "wait"; }
   const ok = await r.p.maySpend(r.client, r.order, "launch");
   if (!ok.ok) { await tell(r, "pay", say.payFirst()); return "wait"; }
   // what the start rests on is stored before anything that can spend
@@ -196,6 +202,15 @@ const STEPS: [AdsStep, (r: AdsRun) => Promise<AdsGo>][] = [["link", link],
   ["plan", plan], ["creatives", creatives], ["build", build],
   ["money", ask], ["launch", launch]];
 const CLIENT: AdsStep[] = ["link", "creatives", "money"];
+/** Whether a step would still put something out: the client is shown
+ * ads, campaigns are built at a platform, money is asked or spent. */
+const OUT: Partial<Record<AdsStep, (s: AdsState) => boolean>> = {
+  creatives: (s) => !s.link || Object.values(s.creatives)
+    .some((c) => c.status !== "approved"),
+  build: (s) => s.plan!.platforms.some((p) => !s.built[p.platform]),
+  money: (s) => !s.moneyAsked,
+  launch: () => true,
+};
 
 async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
   at: string): Promise<JobRan | null> {
@@ -214,16 +229,41 @@ async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
     return { job, slot: NO_FORM, state: "held" };
   }
   const s = await e.records.get<AdsState>(COLL, key) ?? fresh(rec.paidAt);
-  if (s.step === "running") return { job, slot: "running", state: "done" };
-  await syncLaunched(e, client, order, s);
   const r: AdsRun = { e, p, client, order, at, s,
     cfg: { ...cfg, form: cfg.form } };
+  if (s.step !== "running") await syncLaunched(e, client, order, s);
+  // the client's budget first: no early return skips it
+  const before = JSON.stringify(s);
+  try { await budgetCheck(r); } catch (x) { return failed(r, x); }
+  if (s.step === "running") {
+    if (JSON.stringify(s) !== before) await e.records.put(COLL, key, s);
+    return { job, slot: "running", state: "done" };
+  }
+  const taken = s.money !== undefined;
+  const moved = await dropMoved(s, at, mediaOf(p, client));
+  for (const id of moved) {
+    await fileMatter(e, `${key}/ad-moved/${id}`, { client, order,
+      kind: "ads-held", at, reasons: [`ad ${id} is no longer what was `
+        + "approved: it is shown to the client again"] });
+  }
+  if (taken && moved.length > 0) await moneyAgain(r);
+  await staleStill(r);
   const began = s.step;
   const had = { plan: !!s.plan, build: Object.keys(s.built).length > 0 };
-  let waiting: AdsStep | "" = "";
+  let waiting: AdsStep | "" = "", shut = false;
   try {
     for (const [name, fn] of STEPS) {
       s.step = name;
+      // what the client is shown, what is built at the platforms and the
+      // money ask are ways out: each asks first
+      const talks = OUT[name]?.(s)
+        ? await deliveryHold(e, client, order) : null;
+      if (talks !== null) {
+        s.held[name] = [talks];
+        waiting = name;
+        shut = true;
+        break;
+      }
       if (await fn(r) === "wait") { waiting = name; break; }
       delete s.held[name]; delete s.failures[name];
       markDone(s, began, name, at, had);
@@ -232,7 +272,7 @@ async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
   if (s.step !== began) s.since = at;
   await e.records.put(COLL, key, s);
   return { job, slot: waiting || s.step, state: waiting === "" ? "done"
-    : CLIENT.includes(waiting) ? "waiting-client"
+    : !shut && CLIENT.includes(waiting) ? "waiting-client"
       : Object.keys(s.held).length > 0 ? "held" : "waiting-time" };
 }
 

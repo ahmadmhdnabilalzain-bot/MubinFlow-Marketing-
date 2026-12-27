@@ -7,16 +7,22 @@ import {
   marketingIsoWeekOf, type MarketingStep,
 } from "@payroll/engine/marketing";
 import type { MarketingStoreOps } from "../ports";
+import {
+  marketingAskDue, marketingAskKey, marketingKeyOf, marketingLateTodo,
+  marketingReplyTodo,
+} from "./support-row";
+import { marketingRunRow } from "./orchestrator-keep";
 
 const GULF_MS = 4 * 3_600_000;
 const day = (iso: string) =>
   new Date(Date.parse(iso) + GULF_MS).toISOString().slice(0, 10);
 
-/** The step key of an alarm: its key made safe, cut to 80. */
+/** The step key of an alarm: its key made safe, cut to 74, which leaves
+ * room for the number of an asking. */
 export const marketingAlarmStepKey = (a: Pick<MarketingAlarm,
   "kind" | "subject" | "askings">) => {
   const key = `alarm-${marketingAlarmKey(a)}`
-    .replace(/[^A-Za-z0-9]+/g, "-").slice(0, 76).replace(/-$/, "");
+    .replace(/[^A-Za-z0-9]+/g, "-").slice(0, 74).replace(/-$/, "");
   // asked again is a new matter for its owner
   return a.askings?.length ? `${key}-a${a.askings.length}` : key;
 };
@@ -36,8 +42,17 @@ export async function marketingFigureSteps(ops: MarketingStoreOps,
     a.answer === undefined
     && (a.closedAt === undefined || a.escalatedAt !== undefined));
   for (const { record: a } of alarms.ok ? alarms.records : []) {
+    // told not to send: the client waits and nobody is asked; a lost
+    // take waits for a person, never for an agent
+    if (a.waits || marketingRunRow(a.subject)) continue;
+    let key = marketingAlarmStepKey(a);
+    if (a.draft) {
+      const n = await marketingAskDue(ops, client, key, now);
+      if (n === null) continue;
+      key = marketingAskKey(key, n);
+    }
     out.push({ kind: "start", artifact: "escalation", version: 1, period,
-      key: marketingAlarmStepKey(a), by: a.escalatedAt === undefined
+      key, by: a.escalatedAt === undefined
         ? "account-manager" : "operations-manager" });
   }
   const week = marketingWeekBefore(now);
@@ -70,14 +85,20 @@ export async function marketingFigureTodo(ops: MarketingStoreOps,
   if (s.artifact !== "escalation" || s.key === undefined
     || !s.key.startsWith("alarm-")) return undefined;
   const l = await ops.list(client, "alarm", (a) =>
-    marketingAlarmStepKey(a) === s.key);
+    marketingKeyOf(marketingAlarmStepKey(a), s.key));
   const a = l.ok ? l.records[0]?.record : undefined;
   if (!a) return undefined;
+  if (a.draft) return marketingReplyTodo(a);
   const up = a.escalatedAt === undefined ? ""
     : " It was not answered in time and has been sent up to you.";
+  if (a.shelf === "chat") return marketingLateTodo(a);
+  // only a declared figure ends a lowered budget's row
+  const done = a.waitsOn === "ads-over-budget" ? "This row ends only when "
+    + "the campaign is lowered or paused: then add \"reply\":{\"do\":"
+    + "\"done\",\"dailyAed\":<the daily figure now set, 0 if paused>}. " : "";
   return `An alarm stands on the client's figures: ${a.kind}, subject `
     + `"${a.subject}", raised ${a.raisedAt}, to be answered by `
-    + `${a.answerBy}.${up} What it rests on, as data: ${a.figures}. `
+    + `${a.answerBy}.${up} What it rests on, as data: ${a.figures}. ${done}`
     + "Call alarm_answer with kind, subject and an answer: an action "
     + "(what is being done) or a reason (why nothing is), in plain "
     + "words. A row that says your answer with settled closes it stays "

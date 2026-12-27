@@ -10,16 +10,19 @@ import { serveWorker } from "./worker";
 
 export type BackgroundOptions = { wiring: RunnerWiring; id: string;
   env?: Record<string, string | undefined>; tickMs?: number;
-  log?: (l: string) => void };
+  log?: (l: string) => void;
+  /** Told the name of a half that failed, for the health address. */
+  stopped?: (name: string) => void };
 
 /** Runs until the signal aborts. `MARKETING_RUNNER=off` or
  * `MARKETING_WORKER=off` leaves that half to a process of its own. A half
- * that fails is logged and never stops the other. */
+ * that fails is logged, told to `stopped`, and never stops the other. */
 export async function serveBackground(h: ProdHost, signal: AbortSignal,
   o: BackgroundOptions): Promise<void> {
   const env = o.env ?? process.env;
   const log = o.log ?? (() => undefined);
   const guard = (name: string, run: Promise<void>) => run.catch((x) => {
+    o.stopped?.(name);
     log(`${name} stopped: ${String((x as Error)?.message ?? x)}`);
   });
   const tickMs = o.tickMs ? { tickMs: o.tickMs } : {};

@@ -3,7 +3,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // our own pictures from Nano Banana 3 through the metered gateway
 // (job INT-app-art, a runaway guard only). Files go to
 // lab/w-app-visual-2/art/NN.jpg. Needs ffmpeg.
-//   node --import tsx tools/app-art.mjs [--redo]
+//   node --import tsx tools/app-art.mjs [--redo] --pay
 import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -70,7 +70,12 @@ export async function main(argv) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  main(process.argv.slice(2)).catch((e) => {
+  const argv = process.argv.slice(2);
+  // by hand, never by the program: nothing is bought without --pay
+  const run = argv.includes('--pay')
+    ? main(argv.filter((a) => a !== '--pay'))
+    : Promise.reject(new Error('this buys pictures, run by hand: add --pay'));
+  run.catch((e) => {
     console.error(e.message);
     process.exitCode = 1;
   });

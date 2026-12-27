@@ -4,12 +4,13 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { conceptsOf, moreConcepts, pickConcept } from
   "../src/server/data/mine-concepts";
 import { CLIENT, jobWorld } from "./job-world";
-import { payOrder, seedPreviews } from "./concept-seed";
+import { payOrder, seedPreviews, shownPrint } from "./concept-seed";
 
 type W = Awaited<ReturnType<typeof jobWorld>>;
 let w: W;
 const pick = (concept: string) => pickConcept(w.owner, CLIENT,
-  w.orderId, { concept, comments: "" });
+  w.orderId, { concept, comments: "",
+  print: shownPrint(concept) });
 const filed = async () => {
   const l = await w.kit.ports.store.list(CLIENT, "concept-pick");
   return l.ok ? l.records.map((r) => r.record.pick) : [];

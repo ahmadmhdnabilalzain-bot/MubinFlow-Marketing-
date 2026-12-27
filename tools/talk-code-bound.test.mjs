@@ -15,7 +15,8 @@ import { fileTalks } from './lib/talk-seat.mjs';
 const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'bound-'));
 const code = (n) => `export default function mount() { return ${n}; }`;
 const answer = (score) => JSON.stringify({ score, adjustments: score >= 90
-  ? [] : [{ what: 'sharper', where: 'lamp', rule: 'contrast' }] });
+  ? [] : [{ what: 'sharper', where: 'lamp', rule: 'contrast' }],
+  words: 'My verdict on the module.' });
 
 function lamp() {
   const dir = temp();

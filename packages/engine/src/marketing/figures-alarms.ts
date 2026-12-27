@@ -54,6 +54,8 @@ export function marketingAlarmsToEscalate(alarms: readonly MarketingAlarm[],
   now: string): MarketingAlarm[] {
   return alarms.filter((a) => a.answer === undefined
     && a.closedAt === undefined && a.escalatedAt === undefined
+    // a reply's row is asked on its own clock and never sent up
+    && a.draft === undefined && a.waits === undefined
     && a.answerBy <= now);
 }
 

@@ -1,5 +1,6 @@
 // The one loop that asks a seat until its answer can be read, each asking
 // counted on the talk before it is made.
+import { asTalk } from './paid-held.mjs';
 import { LATER } from './talks.mjs';
 
 /** How often a seat that answers nothing readable is asked, in all. H's
@@ -24,7 +25,7 @@ export async function askUntil(t, who, ask, read, save) {
     const was = askedOf(t, who);
     count(t, who, was + 1);
     await save?.();
-    const reply = await ask();
+    const reply = await asTalk(ask, t);
     if (reply === LATER) {
       count(t, who, was);
       await save?.();

@@ -6,8 +6,12 @@
 import { marketingClientLine } from "@payroll/contract";
 import { MARKETING_REMINDER_HOURS } from "@payroll/engine/marketing";
 import type { MarketingStep } from "@payroll/engine/marketing";
+import {
+  marketingAboutNote, marketingTalkShut,
+} from "@payroll/marketing/marketing";
 import { queueClientMessage } from "./client-messages";
 import type { ServiceRecords } from "./records";
+import { talkHoldRow } from "./talk-holds";
 import type { ServicePorts } from "./types";
 
 /** The id-free path of a piece's preview; sign-in is needed to open it. */
@@ -21,6 +25,14 @@ export async function mailPiece(ports: ServicePorts,
   records: ServiceRecords, client: string, s: MarketingStep,
   now: string, waited: number, window: number | null): Promise<void> {
   const e = { host: { ports }, records };
+  // held by a talk about the piece: asked again at the next tick
+  const shut = await marketingTalkShut(ports.store, client,
+    await marketingAboutNote(ports.store, client, { key:
+      `piece/${s.artifact}/${s.version}/${s.key ?? "-"}` })
+      ?? { order: "order-unknown", piece: [s.artifact] });
+  await talkHoldRow(records, client,
+    `mail/${s.artifact}/${s.version}/${s.key ?? "-"}`, shut, now);
+  if (shut) return;
   const base = `piece/${s.artifact}/${s.version}/${s.key ?? "-"}`;
   const line = (id: string) => window === null
     ? marketingClientLine(`${id}-wait`)

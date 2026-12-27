@@ -4,6 +4,8 @@
 import './lib/ts-load.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { test } from 'node:test';
 import { actOn } from './lib/approval-talks.mjs';
 import { openRead, readHeard } from './lib/second-read.mjs';
@@ -20,13 +22,20 @@ const CALLERS = {
   'second-read': 'the row below',
 };
 
+/** The files under `dir` that take the approval talks. */
+const takersIn = (dir) => sources(dir)
+  .filter((f) => !/testkit|talk-probes|\.test\./.test(f))
+  .filter((f) => /from '[./]*(lib\/)?approval-talks\.mjs'/
+    .test(fs.readFileSync(f, 'utf8')))
+  .map((f) => f.split('/').at(-1).replace('.mjs', ''));
+
 test('every file that takes the approval talks has a case', () => {
-  const callers = sources(`${ROOT}tools`)
-    .filter((f) => !/testkit|talk-probes|\.test\./.test(f))
-    .filter((f) => /from '[./]*(lib\/)?approval-talks\.mjs'/
-      .test(fs.readFileSync(f, 'utf8')))
-    .map((f) => f.split('/').at(-1).replace('.mjs', ''));
-  assert.deepEqual(callers.filter((n) => !CALLERS[n]), []);
+  const planted = fs.mkdtempSync(path.join(os.tmpdir(), 'takers-'));
+  fs.writeFileSync(path.join(planted, 'new-road.mjs'),
+    "import { actOn } from './lib/approval-talks.mjs';\n");
+  assert.deepEqual(takersIn(planted).filter((n) => !CALLERS[n]),
+    ['new-road']);
+  assert.deepEqual(takersIn(`${ROOT}tools`).filter((n) => !CALLERS[n]), []);
 });
 
 const WORDS = 'RULED: name the price on the first page.';

@@ -50,6 +50,9 @@ export type TalkSeats = {
     Promise<string | MarketingTalkRuling>;
   /** What the ruler is shown besides the talk. */
   seen(): MarketingSeen | Promise<MarketingSeen>;
+  /** The manager's raw reply to the take-back question. */
+  takeBack?: ((t: MarketingTalk, question: string) => Promise<unknown>)
+    | undefined;
   /** One side, shown the ruling, confirms having it. */
   have(who: string, t: MarketingTalk): Promise<TalkReceipt>;
 };
@@ -81,6 +84,8 @@ async function up(t: MarketingTalk, seats: TalkSeats, at: () => string,
       return typeof r === "string" ? marketingSaid(r, x.ruler!)
         : { ...r, words: marketingSaid(r.words, x.ruler!) };
     }),
+    ...(seats.takeBack
+      ? { takeBack: marketingRuling(seats.takeBack) } : {}),
     have: seats.have }, at, file);
   if (next.state === "confirmed") return;
   const who = marketingTalkWaits(next)[0]!;

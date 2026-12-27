@@ -3,6 +3,7 @@
 // script approved. Where no kept result backs a shot's model, the same
 // request goes to both models: the pair is the one test. The take waits
 // for a verdict; nothing else is paid for until it is on file.
+import { writeAtomic } from './atomic-write.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { DEFAULT_MODEL, MODELS, oneModel }
@@ -37,7 +38,7 @@ export async function makeTestTake({ film, id, dir, d, list, takes, tie, shot,
       ratio: shapeOfFilm(film).made,
       ...(b.video ? { video: b.video } : {}) });
     const file = `${id}-test${n}-${model}.mp4`;
-    fs.writeFileSync(path.join(dir, file), got.bytes);
+    writeAtomic(path.join(dir, file), got.bytes);
     files.push({ model, file });
     costUsd += got.costUsd ?? 0;
   }

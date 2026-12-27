@@ -23,7 +23,7 @@ const A = 'copy-deliverable';
 function world() {
   const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'second-')),
     'talks.json');
-  const w = { file, calls: [], good: false, read: 0 };
+  const w = { file, calls: [], good: false, read: 0, dies: 0 };
   const note = (kind, got) => { w.calls.push(kind); return got; };
   const ask = async (i) => {
     if (i.kind === 'answer') return note('answer', { words: 'Mended.' });
@@ -47,7 +47,13 @@ function world() {
     w.calls = [];
     return approve({ artifact: A, matrix, ask, talks, order: 'J1',
       agents: org.agents.map((a) => a.id), work: () => 'v',
-      rework: async () => note('rework'),
+      rework: async () => {
+        note('rework');
+        // the maker's run dies on the road the second read picked
+        if (w.calls.includes('second-read') && w.dies-- > 0) {
+          throw new Error('the run stopped');
+        }
+      },
       secondRead: async () => note('second-read',
         { road: 'another-road', words: 'Cut to one line.' }),
       save: () => keepJson(file, talks) });
@@ -98,4 +104,18 @@ test('a released stop that then signs off is forgotten: a later bad piece '
   await w.run();
   assert.ok(w.calls.includes('rework'), w.calls.join());
   assert.ok(w.calls.filter((c) => c === 'review').length > 1, w.calls.join());
+});
+
+test('a run that died on the picked road goes on from there: the seat is '
+  + 'not asked again for the document it returned', async () => {
+  const w = world();
+  w.dies = 1;
+  await assert.rejects(w.run(), /the run stopped/);
+  w.good = true;
+  const again = await w.run();
+  assert.equal(again.status, 'signed-off');
+  // as an unstopped run goes on: the rework, the asker's reading of the
+  // changed piece, the last read; no seat reads the old one first
+  assert.deepEqual(w.calls.filter((c) => ['review', 'second-read',
+    'rework'].includes(c)), ['rework', 'review', 'review']);
 });
