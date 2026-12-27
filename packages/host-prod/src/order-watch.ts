@@ -56,8 +56,12 @@ OrderWatch | null {
           `${client}/${o.order}`);
         if (rec?.stuck || rec?.closed) continue;
         const next = rec ? nextSearchStep(rec) : null;
-        out.push({ order: o.order, paid: rec?.paid ?? false,
-          since: o.since, waiting: rec ? next?.who === "client" : true,
+        // the client's wait begins when they were shown something: time we
+        // took before that is not theirs (a silent seat of ours)
+        const since = rec?.shownAt && rec.shownAt > o.since
+          ? rec.shownAt : o.since;
+        out.push({ order: o.order, paid: rec?.paid ?? false, since,
+          waiting: rec ? next?.who === "client" : true,
           approved: rec ? next === null : false });
       }
       return out;
