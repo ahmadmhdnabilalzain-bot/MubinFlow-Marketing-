@@ -3,6 +3,7 @@
 // again on the talks' clock (talk-due.mjs): 10 and 60 minutes, then 360.
 // The row is the clock's (order-held.ts wakes it), and a person's release
 // of it asks at once.
+import fs from 'node:fs';
 import { fileHeld, rowGone } from './held-file.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
@@ -51,6 +52,8 @@ export function waitingMet(order, record) {
 /** A person released `matter`: the question is asked at the next run,
  * whatever the clock says. */
 export function wakeMet(file, matter) {
+  // a job with no order holds no page
+  if (!fs.existsSync(file)) return;
   const wait = readOrder(file).pageWaits;
   if (wait?.matter === matter) keepWait(file, { ...wait, woken: true });
 }
