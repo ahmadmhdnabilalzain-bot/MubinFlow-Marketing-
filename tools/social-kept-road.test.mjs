@@ -62,7 +62,7 @@ test('a person\'s answer releases it and the change is made', async () => {
   w.file.broken = false;
   const said = await marketingAnswerAlarm(w.store, 'demo-bakery',
     'talk-held', alarm.subject, w.r.now(), 'account-manager',
-    { kind: 'action', words: 'Mended, go on.' });
+    { kind: 'action', words: 'Mended, go on.', goOn: true });
   assert.deepEqual(said, { ok: true }, 'answered');
   w.r.hours(1);
   await w.r.tick();
