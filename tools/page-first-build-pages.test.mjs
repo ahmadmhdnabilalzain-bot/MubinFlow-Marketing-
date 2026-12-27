@@ -38,6 +38,21 @@ test('first build, the fault on page 7 of 8: not passed', async () => {
   assert.equal(o.visualFloor.at(-1).outcome, 'fail');
 });
 
+test('two pages that look the same: one picture, both places named',
+  async () => {
+    const { file, seats, asked } = eight(null);
+    const dir = path.join(path.dirname(file), 'build');
+    const same = '<meta charset="utf-8"><h1>Terms</h1><p>The same.</p>';
+    for (const p of ['a.html', 'b.html']) {
+      fs.writeFileSync(path.join(dir, p), same);
+    }
+    await run(file, 9, seats);
+    const wide = asked.filter((n) => /[ab]\.html@1440/.test(n));
+    assert.equal(wide.length, 1, wide.join(' / '));
+    assert.match(wide[0], /a\.html@1440.*also .*b\.html@1440/);
+    assert.ok(asked.some((n) => n.includes('p7.html@1440')));
+  });
+
 test('first build, all right: every page was shown, then passed', async () => {
   const { file, seats, asked } = eight(null);
   const { done } = await run(file, 9, seats);
