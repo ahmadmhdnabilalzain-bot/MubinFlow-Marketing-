@@ -135,6 +135,13 @@ test('a refused talk released as unclear does not go out on the same work',
     assert.equal(problems().length, 1);
     assert.equal(rows().length, 1);
     await run(() => 'Built.', 'Write the second line.');
+    // back to the refused bytes: a release still does not pass them
+    await run(() => 'Built.', 'Write the first line.');
+    await release();
+    await run(() => 'Built.', 'Write the first line.');
+    assert.equal(problems().length, 1);
+    assert.equal(rows().length, 1);
+    await run(() => 'Built.', 'Write the second line.');
     await release();
     await run(() => 'Built.', 'Write the second line.');
     assert.deepEqual(problems(), []);
