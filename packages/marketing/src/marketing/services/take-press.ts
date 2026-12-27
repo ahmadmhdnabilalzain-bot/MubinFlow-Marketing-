@@ -58,6 +58,8 @@ export async function marketingPressTake(store: MarketingStoreOps,
     return "closed";
   }
   const w = await marketingAnswerAlarm(store, client, "talk-held", subject,
-    at, "account-manager", { kind: "action", words });
+    at, "account-manager",
+    // the button says it buys one more take: the press is the go-on
+    { kind: "action", words, goOn: true });
   return w.ok ? "allowed" : "refused";
 }

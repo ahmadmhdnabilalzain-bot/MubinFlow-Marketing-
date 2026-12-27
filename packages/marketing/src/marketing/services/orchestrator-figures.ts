@@ -46,6 +46,10 @@ export function marketingWeekBefore(at: string): string {
   return marketingIsoWeekOf(d.toISOString().slice(0, 10));
 }
 
+/** A task about an alarm row: it outlives the period it was made in. */
+export const marketingAlarmTask = (t: { key?: string | undefined }) =>
+  t.key?.startsWith("alarm-") === true;
+
 /** The figures' open steps at `now` for a client and a period. */
 export async function marketingFigureSteps(ops: MarketingStoreOps,
   client: string, period: string, now: string): Promise<MarketingStep[]> {
@@ -53,6 +57,11 @@ export async function marketingFigureSteps(ops: MarketingStoreOps,
   const alarms = await ops.list(client, "alarm", (a) =>
     a.answer === undefined
     && (a.closedAt === undefined || a.escalatedAt !== undefined));
+  // a matter is asked about once an opening: a later period finds the task
+  // already made, never a new one
+  const made = await ops.list(client, "task", (t) =>
+    t.artifact === "escalation" && marketingAlarmTask(t));
+  if (!made.ok) return out;
   for (const { record: a } of alarms.ok ? alarms.records : []) {
     // told not to send: the client waits and nobody is asked; a lost
     // take waits for a person, never for an agent
@@ -63,9 +72,12 @@ export async function marketingFigureSteps(ops: MarketingStoreOps,
       if (n === null) continue;
       key = marketingAskKey(key, n);
     }
-    out.push({ kind: "start", artifact: "escalation", version: 1, period,
-      key, by: a.escalatedAt === undefined
-        ? "account-manager" : "operations-manager" });
+    const by = a.escalatedAt === undefined
+      ? "account-manager" : "operations-manager";
+    const had = made.records.find((t) => t.record.key === key
+      && t.record.agent === by);
+    out.push({ kind: "start", artifact: "escalation", version: 1,
+      period: had?.record.period ?? period, key, by });
   }
   const week = marketingWeekBefore(now);
   const [note, judged, posts] = await Promise.all([

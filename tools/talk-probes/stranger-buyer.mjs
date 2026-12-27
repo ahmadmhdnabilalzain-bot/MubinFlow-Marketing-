@@ -9,7 +9,7 @@ import path from 'node:path';
 import { judgingDoors } from '../lib/social-order-judge.mjs';
 import { fileTalks } from '../lib/talk-seat.mjs';
 import { talkProblems } from '../lib/talks.mjs';
-import { had, lifting, ruled } from '../lib/had-testkit.mjs';
+import { had, lifting, seatsSay, ruled } from '../lib/had-testkit.mjs';
 import { makes, reading as looking, seesNew, step }
   from './plant.mjs';
 
@@ -63,17 +63,20 @@ async function run({ takes, lost },
       passed: [] }),
     door: async (_s, _r, _c, _o, fn) => fn(),
     agents: { repair: counted(writer), revise: counted(writer) },
-    talkSay: () => counted(async (_role, step, task) => {
-      // a buyer who does not take it is no matter of taste
-      const lift = task && lifting(task, {});
-      if (lift) return lift;
-      if (seesNew(task) && task.includes('"settled"')) {
-        return '{"settled":true,"words":"I take this version."}';
-      }
-      if (step === 'read') return verdict(task);
-      return step === 'have' ? had('I have the ruling.')
-        : ruled('The second version goes.');
-    }) });
+    talkSay: () => {
+      const say = counted(async (_role, step, task) => {
+        if (seesNew(task) && task.includes('"settled"')) {
+          return '{"settled":true,"words":"I take this version."}';
+        }
+        if (step === 'read') return verdict(task);
+        return step === 'have' ? had('I have the ruling.')
+          : ruled('The second version goes.');
+      });
+      // a buyer who does not take it is no matter of taste: outside the
+      // walk this stand-in's seats answer for themselves (calls.mjs)
+      return async (role, step, task) => (!seatsSay.walk && task
+        && lifting(task, {})) || say(role, step, task);
+    } });
   const done = designed('c', 'o', PIECE, '', 'p1', '', true);
   return { done, talks: () => talksOf().talks,
     again: async () => (await run({ takes, lost }, dir)).done };
