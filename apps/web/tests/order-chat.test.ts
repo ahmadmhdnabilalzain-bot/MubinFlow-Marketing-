@@ -3,8 +3,9 @@
 // the checked reply road, under the order, to the Account Manager.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { SERVICE_CHATS } from "../src/lib/service-chats";
-import { threadOf, threadSay } from "../src/server/data/mine-thread";
-import { CHAT_DAYS_AFTER, orderToAsk }
+import { openingChat, threadOf, threadSay }
+  from "../src/server/data/mine-thread";
+import { CHAT_DAYS_AFTER, openingService, orderToAsk }
   from "../src/server/data/order-chat";
 import { CLIENT, jobWorld, markPaid } from "./job-world";
 
@@ -74,6 +75,21 @@ it("shows their words and the answer, never our own copy", async () => {
   const sent = all.ok ? all.records[0]!.record.text.en : "";
   expect(entries.map((e) => e.text.en)).not.toContain(sent);
   expect(entries.map((e) => e.kind)).not.toContain("reminder");
+});
+
+it("opens Messages on the service that takes a reply", async () => {
+  // the website order here is paid, so it opens on the website
+  expect(await openingChat(w.owner, CLIENT)).toBe("website");
+  const social = orders.get("organic-social")!;
+  expect(await openingService(w.kit, w.owner, CLIENT, false))
+    .toBe("website");
+  await markPaid(w.kit, orders.get("website")!, false);
+  await markPaid(w.kit, w.orderId, false);
+  await markPaid(w.kit, orders.get("logo-identity")!, false);
+  expect(social).toBeTruthy();
+  expect(await openingChat(w.owner, CLIENT)).toBe("organic-social");
+  await markPaid(w.kit, orders.get("website")!);
+  await markPaid(w.kit, orders.get("logo-identity")!);
 });
 
 it("refuses another order than the one it is open for", async () => {

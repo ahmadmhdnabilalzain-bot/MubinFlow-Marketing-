@@ -3,6 +3,7 @@
 // by agents, the client asks in the chat). The message goes the one
 // checked reply road, under the order, to the Account Manager.
 import type { HostKit } from "../kit";
+import { SERVICE_CHATS } from "../../lib/service-chats";
 import { socialDeliveries } from "../social-view";
 import type { Seat } from "../seat";
 import { moneyOf } from "./mine-money";
@@ -65,4 +66,16 @@ export async function askedOfOrders(k: HostKit, client: string) {
   return (l.ok ? l.records : []).map(({ record: e }): Said => ({
     id: e.id, reason: "order-chat", text: { en: e.message,
       ar: e.message }, at: e.at, direction: "in" }));
+}
+
+/** The tab Messages opens on when none is asked: the website's where it
+ * takes a reply, else the first service whose paid order does. */
+export async function openingService(k: HostKit, seat: Seat,
+  client: string, websiteTakes: boolean): Promise<string> {
+  if (websiteTakes) return "website";
+  for (const s of SERVICE_CHATS.filter((x) => x.launch && x.route)) {
+    const id = s.intake ?? s.id;
+    if (await orderToAsk(k, seat, client, id)) return id;
+  }
+  return "website";
 }

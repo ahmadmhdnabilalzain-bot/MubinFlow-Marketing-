@@ -11,7 +11,9 @@ import {
 } from "@payroll/marketing/marketing";
 import { sayNow } from "../chat-desk-post";
 import { answerQuestion } from "../open-question";
-import { askedOfOrders, askOfOrder, replyToOrder } from "./order-chat";
+import {
+  askedOfOrders, askOfOrder, openingService, replyToOrder,
+} from "./order-chat";
 import type { HostKit } from "../kit";
 import type { Seat } from "../seat";
 import { buildThread, unreadOf, withAsides, type ThreadEntry, type ThreadInput }
@@ -173,6 +175,16 @@ export async function threadOf(seat: Seat, client: string,
     intake: g.chat ? { status: g.chat.status, ready: g.chat.ready,
       notice: g.chat.notice ?? null,
       list: g.chat.deliverables?.sha256 ?? null } : null });
+}
+
+/** The service whose chat the client's Messages page opens on. */
+export async function openingChat(seat: Seat, client: string):
+Promise<string> {
+  const s = await seatFor(seat, client, OWN);
+  if (!s.ok) return "website";
+  const t = await threadOf(seat, client);
+  return openingService(s.value, seat, client,
+    t.ok && t.value.reply !== null);
 }
 
 /** The client has opened the thread: its notices and messages are read. */

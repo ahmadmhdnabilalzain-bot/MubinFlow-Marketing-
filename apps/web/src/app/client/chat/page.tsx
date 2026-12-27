@@ -16,7 +16,9 @@ import { JobScene } from "../../../components/client/job-scene";
 import { sceneCard } from "../../../server/data/mine-scene";
 import { withBase } from "../../../lib/base-path";
 import { pageTitle } from "../../../lib/page-title";
-import { markThreadRead, threadOf } from "../../../server/data/mine-thread";
+import {
+  markThreadRead, openingChat, threadOf,
+} from "../../../server/data/mine-thread";
 import { requireClientPerson } from "../../../server/seat";
 import { clientWorld } from "../../../server/signup";
 import Link from "next/link";
@@ -42,7 +44,8 @@ export default async function Messages({ searchParams }: {
   searchParams: Promise<Record<string, string | undefined>> }) {
   const seat = await requireClientPerson();
   const q = await searchParams;
-  const asked = serviceChat(q["service"] ?? "website");
+  const asked = serviceChat(q["service"]
+    ?? await openingChat(seat, seat.client));
   // the intake set (and the order's service) this chat is for
   const sid = asked?.intake ?? "website";
   const t = await getTranslations("me.thread");
