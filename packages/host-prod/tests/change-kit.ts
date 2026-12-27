@@ -69,7 +69,8 @@ export async function changeWorld(makers: object = {}, flow?: unknown,
     now: h.time.iso }, CLIENT, JOB, { kind: "client", id: "noor" }, words,
     undefined, undefined, [`say-${words}`]);
   const held = () => (JSON.parse(fs.readFileSync(file, "utf8")).approvals
-    ?? []) as { matter: string; to: string; why: string }[];
+    ?? []).filter((r: { kind?: string }) => r.kind === "held") as
+    { matter: string; to: string; why: string }[];
   const rounds = async () => {
     const r = await s.list(CLIENT, "job-adjustment");
     return r.ok ? r.records.map((x) => x.record) : [];

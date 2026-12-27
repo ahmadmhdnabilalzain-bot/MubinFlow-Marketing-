@@ -151,6 +151,11 @@ async function one(e: JobEnv, row: JobRow, k: OrderKind, client: string,
         if (!r.ok && r.code === "held") {
           await holdRun(e, client, order, rec, r, at);
           await e.records.put(k.record, rk, rec);
+          // a picture we will not buy by ourselves: our team has it
+          if (r.held.some((h) => h.matter.startsWith("change-picture/"))) {
+            await tell(e, client, `order/${order}/waiting/${st.step}`, at,
+              "stage", say.waitingOnUs);
+          }
         }
         if (!r.ok && OUR_SIDE.test(r.message)) {
           await tell(e, client, `order/${order}/waiting/${st.step}`, at,

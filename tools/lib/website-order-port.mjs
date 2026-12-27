@@ -238,7 +238,8 @@ export function websiteOrderPort(client, files, flow, dry = false,
       if (step === 'change-round') {
         return changeRoundStep({ file: files[id], jobNumber, client: c,
           world: picks.world, flow,
-          maker: makers['website-build'], judge: makers[CHANGE] });
+          maker: makers['website-build'], judge: makers[CHANGE],
+          pictures: { make: (s) => makers[s], judge: makers[JUDGE] } });
       }
       // the built pages against the approved picture (4qh)
       if (step === 'build-match') {

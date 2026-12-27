@@ -10,6 +10,7 @@ import { checkRound } from './adjust-check.mjs';
 import { closeGateRow, gateRow } from './gate-row.mjs';
 import { readOrderFile, writeOrderFile } from './hand-edit.mjs';
 import { askMatter } from './change-asks.mjs';
+import { changePictures } from './change-picture.mjs';
 
 /** A build and its repairs, as the website road has them; a ruling against
  * gives one more (2+1+1). */
@@ -17,6 +18,9 @@ const makesMax = (talk) => 1 + REPAIRS + (talk.stands === false ? 1 : 0);
 const CHANGE = 'The site was built again for the change asked.';
 const pkg = (p) => new URL(`../../packages/${p}`, import.meta.url).href;
 export const reviewMatter = (round) => `build-review/${round}`;
+/** The row of a picture ask we buy nothing for: the client is told our
+ * team has it (website-order.ts). */
+export const pictureMatter = (round) => `change-picture/${round}`;
 
 /** What the port needs to hand the round's check. */
 async function worldOf(c) {
@@ -84,6 +88,7 @@ const openRound = async (c) => {
 function finish(c, round) {
   closeGateRow({ file: c.file, matter: askMatter(round) });
   closeGateRow({ file: c.file, matter: reviewMatter(round) });
+  closeGateRow({ file: c.file, matter: pictureMatter(round) });
   const { changeRound: _c, ...order } = readOrderFile(c.file);
   writeOrderFile(c.file, { ...order,
     changeSeen: (order.changeSeen ?? []).filter((n) => n !== round) });
@@ -131,6 +136,27 @@ function next(c, cr, talk) {
   return { ok: true, note: 'change-round: changes asked' };
 }
 
+/** The pictures the change asks for, before the build; null to build. */
+async function pictured(c, cr, request) {
+  if (cr.pictured) return null;
+  let got;
+  try {
+    got = await changePictures({ ...c, save: (p) => save(c, p) }, cr,
+      request);
+  } catch (e) { got = { wait: e.message }; }
+  if (got.wait) return wait(c, cr, 'creative-director', got.wait);
+  if (got.hold) {
+    save(c, { stopped: true });
+    gateRow({ file: c.file, job: c.jobNumber, seat: 'account-manager',
+      matter: pictureMatter(cr.round),
+      why: `round ${cr.round} of the change: ${got.hold}.` });
+    return { ok: true, note: 'change-round: held' };
+  }
+  cr.pictured = true;
+  save(c, { pictured: true });
+  return null;
+}
+
 /** `c`: { file, jobNumber, client, world, maker, judge, flow }. */
 export function changeRoundStep(c) {
   return oneBuild(c.file, async () => {
@@ -142,6 +168,8 @@ export function changeRoundStep(c) {
     save(c, cr);
     closeGateRow({ file: c.file, matter: askMatter(rec.round) });
     const w = await worldOf(c);
+    const stop = c.judge && await pictured(c, cr, rec.request);
+    if (stop) return stop;
     const made = await make(c, w, cr, rec.request);
     if (!made.ok) return wait(c, cr, 'web-developer', made.why);
     const done = await check(c, w, cr);
