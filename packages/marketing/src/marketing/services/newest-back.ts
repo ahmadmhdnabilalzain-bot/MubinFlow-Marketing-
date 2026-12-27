@@ -4,8 +4,9 @@ import type { MarketingStoredDocument } from "@payroll/contract";
 
 type Doc = MarketingStoredDocument;
 
-const piece = (d: Doc) =>
-  `${d.envelope.artifact} ${d.key ?? ""} ${d.period ?? ""}`;
+// versions count within a job: another order's copy of a name is its own
+const piece = (d: Doc) => `${d.jobNumber ?? ""} ${d.envelope.artifact} `
+  + `${d.key ?? ""} ${d.period ?? ""}`;
 
 /** The newest versions that are still sent back. */
 export function marketingNewestBack(docs: readonly Doc[]): Doc[] {

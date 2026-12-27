@@ -46,6 +46,9 @@ export const MarketingPost = z.strictObject({
   /** The language, where the words' script cannot tell it (5bf). */
   language: MarketingLanguageChoice.optional(),
   dueAt: Timestamp,
+  /** Its planned time was lifted: shown with no date, and held far off
+   * until one is set. */
+  undated: z.literal(true).optional(),
   state: MarketingPostState,
   platformPostId: boundedData(200, "id").optional(),
   /** When it went public, set at publish: figures are read from it. */

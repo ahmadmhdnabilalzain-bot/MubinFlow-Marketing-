@@ -58,10 +58,9 @@ async function handedIn(store: MarketingStore, client: string,
   const docs = await store.list(client, "document", (d) =>
     d.envelope.artifact === of.artifact && d.key === of.key);
   if (!docs.ok) return false;
-  const newest = docs.records.map((r) => r.record.envelope)
-    .sort((a, b) => b.version - a.version)[0];
-  return !!newest && (newest.version > of.version
-    || newest.status !== "changes-requested");
+  return docs.records.length > 0
+    && !marketingNewestBack(docs.records.map((r) => r.record))
+      .some((d) => d.envelope.version === of.version);
 }
 
 type Cause = (subject: string) => Promise<boolean>;

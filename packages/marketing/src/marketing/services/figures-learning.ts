@@ -18,8 +18,10 @@ import {
   MARKETING_HELD, marketingHeldBack, marketingHeldQueued,
 } from "./held-again";
 import {
-  marketingPostGivenBack, marketingReasonUnfit, marketingSentBackSettled,
+  marketingSentBackSettled,
 } from "./sent-back-settled";
+import { marketingPostGivenBack, marketingReasonUnfit } from "./given-back";
+import { marketingRunAsked } from "./run-asked";
 import { marketingTalkHeldRelease } from "./talks-held";
 import {
   marketingReplyRefusal, marketingReplyRow, marketingSilentRow,
@@ -115,7 +117,7 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
   by: "account-manager" | "operations-manager",
   a: { kind: "action" | "reason"; words: string;
     reply?: MarketingAlarmReply | undefined; settled?: true | undefined;
-    goOn?: true | undefined }):
+    goOn?: true | undefined; forClient?: string | undefined }):
   Promise<{ ok: true } | { ok: false; why: string }> {
   const key = marketingAlarmKey({ kind, subject });
   const got = await store.get(client, "alarm", key);
@@ -207,18 +209,25 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
   }
   // settling one nobody makes gives it back to the client too
   const back = maker || got.record.subject.startsWith("unmade ");
+  const given = { at, forClient: a.forClient };
   if (settled && back && !await marketingSentBackSettled(store, client,
-    got.record.subject, at)) {
+    got.record.subject, given)) {
     return { ok: false,
       why: "nothing could be given back; nothing was recorded" };
   }
   const held = goOn && stopped
     && await marketingHeldQueued(store, client, subject);
   const stands = settled && subject.startsWith("sent back ");
-  const unfit = stands ? marketingReasonUnfit(a.words) : undefined;
+  const unfit = a.forClient && marketingReasonUnfit(a.forClient);
   if (unfit) return { ok: false, why: unfit };
+  if (goOn && subject.startsWith("sent back ")
+    && !await marketingRunAsked(store, client, subject,
+      (got.record.goOns ?? 0) + 1, at)) {
+    return { ok: false,
+      why: "no run could be asked; nothing was recorded" };
+  }
   if (stands && !await marketingPostGivenBack(store, client, subject,
-    { reason: a.words.trim(), at })) {
+    given)) {
     return { ok: false,
       why: "nothing could be given back; nothing was recorded" };
   }

@@ -37,7 +37,8 @@ export async function Versions({ post }: { post: PostView }) {
         {r.asItWas ? <div className="mt-2 border-t border-line pt-2 text-sm"
           data-testid="as-it-was">
           <p className="text-ink-2">{MARKETING_AS_IT_WAS_LINE[locale]}</p>
-          <p dir="auto" className="whitespace-pre-line">{r.asItWas}</p>
+          {r.asItWas.why ? <p dir="auto" className="whitespace-pre-line">
+            {r.asItWas.why}</p> : null}
         </div> : null}
       </li>)}</ol>
   </section>;

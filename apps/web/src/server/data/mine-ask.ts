@@ -19,7 +19,8 @@ type Entry = { client: string; kind: string; id: string; for: string;
   prepared: Record<string, any> };
 
 type Returns = Map<string,
-  { words: string; at: string; maker: boolean; asItWas?: string }[]>;
+  { words: string; at: string; maker: boolean;
+    asItWas?: { why?: string } }[]>;
 
 /** What the client has said to each piece it sent back, oldest first. */
 async function returnsOf(k: HostKit, client: string): Promise<Returns> {
@@ -28,10 +29,12 @@ async function returnsOf(k: HostKit, client: string): Promise<Returns> {
   // no maker has it where every part was left as it was
   const ours = new Set(a.ok ? a.records.filter((r) => r.record.givenBack)
     .map((r) => r.record.id) : []);
-  // why a change was not made, as far as a client may read it
+  // a change not made, with why where the manager wrote it for the client
   const stood = new Map(a.ok ? a.records.flatMap((r) => {
-    const why = scrubForClient(r.record.asItWas?.reason ?? "", []);
-    return why ? [[r.record.id, why] as const] : [];
+    const stands = r.record.asItWas;
+    if (!stands) return [];
+    const why = scrubForClient(stands.reason ?? "", []);
+    return [[r.record.id, why ? { why } : {}] as const];
   }) : []);
   const out: Returns = new Map();
   for (const c of l.ok ? l.records.map((r) => r.record) : []) {

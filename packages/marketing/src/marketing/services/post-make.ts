@@ -7,6 +7,7 @@
 // named. A returned piece's new version replaces the post's content and
 // asks the client again.
 import { marketingClientRow } from "./consent-row";
+import { marketingLiftedDate } from "./given-back";
 import {
   marketingPayloadHash, type MarketingAction, type MarketingPost,
   type MarketingStoredDocument,
@@ -179,7 +180,17 @@ async function keptBoth(s: MarketingStoreOps, client: string,
   if (!last) return undefined;
   const answer = await s.get(client, "post-answer", last.id);
   if (!answer.ok && answer.code !== "not-found") return "unread" as const;
-  return answer.ok && answer.record.givenBack ? last.id : undefined;
+  return answer.ok && answer.record.givenBack
+    ? { id: last.id, at: answer.record.asItWas?.at ?? last.at } : undefined;
+}
+
+function undate(m: Made, due: string) {
+  Object.assign(m.post, { dueAt: due, undated: true });
+  const { state: _s, ...body } = m.post;
+  const { notAfter: _n, ...action } = m.action;
+  m.action = { ...action, dueAt: due, silenceUntil: "never",
+    payload: { ...m.action.payload,
+      hash: marketingPayloadHash("post", body as never) } } as never;
 }
 
 async function place(s: MarketingStoreOps, client: string, cal: Doc,
@@ -189,7 +200,7 @@ async function place(s: MarketingStoreOps, client: string, cal: Doc,
   const have = await s.get(client, "post", id);
   const v = parts.refs.map((d) => `${d.envelope.artifact}${d.envelope.version}`)
     .join("-");
-  let again: string | undefined;
+  let again: { id: string; at: string } | undefined;
   if (have.ok) {
     const was = have.record.builtFrom.map((b) =>
       `${b.artifact}${b.version}`).join("-");
@@ -203,7 +214,11 @@ async function place(s: MarketingStoreOps, client: string, cal: Doc,
     }
   }
   const m = build(client, slot, cal, parts, id,
-    again ? `${v}-${again.slice(0, 8)}` : v);
+    again ? `${v}-${again.id.slice(0, 8)}` : v);
+  // asked again after its time has passed: no date until a new one
+  const due = again?.at
+    ? marketingLiftedDate(m.post.dueAt, again.at, again.at) : undefined;
+  if (due) undate(m, due);
   const w = have.ok ? await s.replace(client, "post", m.post, have.version)
     : await s.create(client, "post", m.post);
   if (!w.ok) return { ...out, why: w.message };

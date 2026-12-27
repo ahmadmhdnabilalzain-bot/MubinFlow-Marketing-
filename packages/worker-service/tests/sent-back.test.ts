@@ -110,20 +110,18 @@ describe("a change the client asks", () => {
         (a) => a.subject.startsWith("sent back "));
       return (l.ok ? l.records : [])[0]!.record;
     };
-    const answer = async (more: { settled?: true }, words = "It stands.") =>
+    const answer = async (more: { settled?: true; forClient?: string }) =>
       marketingAnswerAlarm(m.store, CLIENT, "talk-held",
         (await row()).subject, m.clock.at(), "account-manager",
-        { kind: "action", words, ...more });
-    // the client reads the reason: none, or a team's word, is refused
-    for (const [bad, named] of [["  ", "reason"],
-      ["Claude wrote it that way.", "Claude"]] as const) {
-      const no = await answer({ settled: true }, bad);
-      expect((no.ok ? "" : no.why).toLowerCase())
-        .toContain(named.toLowerCase());
-    }
+        { kind: "action", words: "Slow to pay, leave it.", ...more });
+    // what is written for the client is held to our check of client lines
+    const no = await answer({ settled: true,
+      forClient: "Claude wrote it that way." });
+    expect((no.ok ? "" : no.why).toLowerCase()).toContain("claude");
     expect(await answer({})).toEqual({ ok: true });
     expect((await row()).closedAt).toBeUndefined();
-    expect(await answer({ settled: true })).toEqual({ ok: true });
+    expect(await answer({ settled: true, forClient: "It stands." }))
+      .toEqual({ ok: true });
     expect((await row()).closedAt).toBeDefined();
     const kept = await m.store.list(CLIENT, "post-answer");
     expect(kept.ok && kept.records.map((r) => r.record.asItWas?.reason))

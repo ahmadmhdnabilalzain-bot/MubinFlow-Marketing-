@@ -77,8 +77,9 @@ export const MarketingPostAnswer = z.strictObject({
     .max(2),
   givenBack: z.boolean(),
   /** The manager settled it: the post stands, and the client reads why. */
-  asItWas: z.strictObject({ reason: z.string().min(1), at: Timestamp })
-    .optional(),
+  asItWas: z.strictObject({ at: Timestamp,
+    /** Only what the manager wrote for the client to read. */
+    reason: z.string().min(1).optional() }).optional(),
 });
 export type MarketingPostAnswer = z.infer<typeof MarketingPostAnswer>;
 
