@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-27T04:45Z (lead). Owner: "Update handover every 30 minutes"
+Updated: 2026-12-27T05:11Z (lead). Owner: "Update handover every 30 minutes"
 and, at 06:08Z: "Update handover fully so that the next session continues
 directly without me repeating myself on any of the stuff we discussed".
 
@@ -91,25 +91,25 @@ typecheck are green and no reader's NO stands; check.yml on core; the tools
 reviewer reads the 58 once; the lead's proof on that exact version
 (decisions file, "Proof"); pull request; main; the same proof there.
 
-Rows, 04:45Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
+Rows, 05:11Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
 - OWNER, 01:15Z: "You have 2 hours max to solve step 2"; 01:17Z, going
   to sleep for 6 hours: "expecting all 5 tasks to be done fully the way i
   requested" (5eg). 03:15Z was not met. Table of five on waking.
 - Nobody asks them anything while they sleep; nothing is waiting on them.
 - COURSE: a part goes onto core after its reader's YES; mends follow as
   small commits ON core; tests run once, on the joined line.
-- core: closed-loop 3a93187a (one type error in a test, mend asked).
-  Next, push E: contact-check 6045e849, adjust-round 6bffd368; then
-  GitHub's whole check on E. Run 52053578594 is on the old fbf077ca.
-- With readers: told-walk 622e9fc7, page-fresh 0c496369, work-returned
-  b8266f35, no-paid-repeat c1def9b5, approved-stamp 2e36defe, new-client
-  9d8fd29e, talks-k-person ee7f310b, consent-reds 538aa3a9 (film).
-- MENDING: talks-d 536be9c1 (a refused page: records read back, repair
-  gets its media plan), paid-collected (website picture resent),
-  may-lift-b (old row buys 0), page takes that settle (contact-check).
-- MENDING: slot-key (edit list), film-watched, ads-silent, order-open,
-  client-yes-b, adjust-round (pictures), app-core-join 31c519b2.
-- GOING LIVE: a new client stops before the tiers, set-up done or not.
+- core: closed-loop f98ca06c. Push F in the making: refused work, told,
+  film, lock, contact, type mend, scans. GitHub run 52059035094 on 00be.
+- YES, for G: may-lift-b d704f837 and fb7dd023 (not 5c428acd, a NO).
+- With readers: website-release 77bb91c6, approved-stamp 8397f01e,
+  told-walk 5a1f1fbe, page-fresh 79a2b273, new-client 0065aae0,
+  app-core-join 6e830af1, client-yes-b aebdc0a4, floor-replay 5452f02b,
+  talks-d 536be9c1, core-jobsroot 5c8e9fa1, talks-k-person 6b476b54.
+- MENDING: paid-collected, order-open, seen-words, contact-check (page
+  takes that settle), web-reds, slot-key, film-watched, ads-silent,
+  adjust-round, no-paid-repeat (a press answers its own round only).
+- GOING LIVE: a new client stops before the tiers, set-up done or not;
+  every ready-made social design is held until judged again (4op).
 - fourth: fourth-join c96d7307, apart; core only after step 2 is on
   main; add claude/w-road-documents (sent-back walk).
 - task 4: every-task 4c2ae234, 712 tasks, 0 without an agent, by its
