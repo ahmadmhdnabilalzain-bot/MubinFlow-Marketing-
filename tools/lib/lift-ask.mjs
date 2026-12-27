@@ -116,6 +116,9 @@ async function kept(row, save, { seat, task, read, ask, now }) {
 /** The `lift` of a road whose findings are all hard: no seat is asked. */
 export const neverLifted = (why) => async () => ({ lifted: false, why });
 
+/** A question with no refused work: its ruling is the answer, no marks. */
+export const bareQuestion = async () => ({ lifted: true, by: [], what: [] });
+
 /** { lifted } | { lifted: false, why } | { lifted: false, waiting, why }.
  * The talk keeps both answers (`lifting`); `ask(seat, task)` is one call. */
 export async function liftAsk(talk, { review, work = '', reviewer, taken,
