@@ -20,7 +20,7 @@ export {
   checkFile, checkMeasured, factFor, readOn, staleness,
   type CheckOptions, type CheckResult, type Staleness,
 } from "./check";
-export { measureFile, type Measured } from "./measure";
+export { boxFacts, measureFile, type Measured } from "./measure";
 export {
   ratioValue, shapeFor, shapesOf, UNSTATED_WIDTH,
   type RatioText, type Shape,
