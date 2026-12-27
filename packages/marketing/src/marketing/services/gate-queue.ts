@@ -13,7 +13,8 @@ import type { GatePiece, GatePorts, GateResult } from "./gate-types";
  * is found. Without a finder, an action carrying Arabic is held. */
 export type MarketingGateConfig = {
   ports: GatePorts;
-  pieceOf?: (a: MarketingAction) => Promise<GatePiece | null>;
+  pieceOf?: (a: MarketingAction) =>
+    Promise<Omit<GatePiece, "client"> | null>;
   /** A client's talks, kept so a stopped run takes them up. */
   talksOf?: (client: string,
     of?: { jobNumber?: string; order?: string }) => MarketingTalkShelf;
@@ -23,7 +24,8 @@ export const GATE_NO_FINDER = "held: the piece's words are not reachable";
 
 async function resultOf(a: MarketingAction, g: MarketingGateConfig):
   Promise<GateResult | null> {
-  const piece = g.pieceOf ? await g.pieceOf(a) : null;
+  const found = g.pieceOf ? await g.pieceOf(a) : null;
+  const piece = found && { ...found, client: a.client };
   if (piece) {
     return marketingGate(piece, { ...g.ports,
       ...(g.talksOf ? { talks: g.talksOf(a.client, {

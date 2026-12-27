@@ -17,6 +17,7 @@ import {
   type PricedTier,
 } from "./toolhost-prices";
 import { marketingToolNo, type MarketingToolEnv } from "./toolhost-types";
+import { marketingKeptAll } from "./talks-read";
 
 type Saw = { discipline: string; version: number };
 type Piece = { platform: string; kind: string; perWeek: number };
@@ -46,11 +47,12 @@ async function unsigned(tx: MarketingStoreOps, client: string,
  * brief leaves "not known" and states no assumption for it. */
 async function unassumed(tx: MarketingStoreOps, client: string,
   rows: readonly { field: string }[]): Promise<string | null> {
-  const l = await tx.list(client, "document", (d) =>
+  const l = await marketingKeptAll(tx, client, "document", (d) =>
     d.envelope.artifact === "client-brief"
     && SIGNED.includes(d.envelope.status));
-  const top = l.ok ? l.records.map((r) => r.record).sort((a, b) =>
-    b.envelope.version - a.envelope.version)[0] : undefined;
+  if (l.is === "unread") return `${l.why}: hand in again`;
+  const top = l.records.map((r) => r.record).sort((a, b) =>
+    b.envelope.version - a.envelope.version)[0];
   const gaps = top === undefined ? [] : marketingUnassumed(top.body, rows);
   return gaps.length === 0 ? null : "the brief says not known at "
     + gaps.join(", ") + ": state what the recommendation assumed there";
@@ -138,9 +140,10 @@ const strings = (v: unknown, out: string[] = []): string[] => {
 /** Names of the rivals the agency studied: the research dossier's set
  * and every `rival` of the competitor watch. */
 async function rivalsOf(tx: MarketingStoreOps, client: string) {
-  const l = await tx.list(client, "document", (d) =>
+  const l = await marketingKeptAll(tx, client, "document", (d) =>
     ["research-dossier", "competitor-watch", "win-plan"]
       .includes(d.envelope.artifact));
+  if (l.is === "unread") return null;
   const names = new Set<string>();
   const walk = (v: unknown, key = "") => {
     if (Array.isArray(v)) v.forEach((x) => walk(x, key));
@@ -148,7 +151,7 @@ async function rivalsOf(tx: MarketingStoreOps, client: string) {
       for (const [k, x] of Object.entries(v)) walk(x, k);
     } else if (typeof v === "string" && key === "rival") names.add(v);
   };
-  for (const r of l.ok ? l.records : []) {
+  for (const r of l.records) {
     const b: any = r.record.body;
     if (r.record.envelope.artifact === "research-dossier") {
       for (const x of b?.competitors?.set ?? []) names.add(String(x.name));
@@ -253,8 +256,11 @@ async function leaks(env: MarketingToolEnv, tx: MarketingStoreOps,
       + "entered: name none; ask the client instead";
   }
   if (!CLIENT_SEES.includes(artifact)) return null;
-  const hit = marketingRivalNamed(strings(body).join("\n"),
-    await rivalsOf(tx, env.run.client));
+  const rivals = await rivalsOf(tx, env.run.client);
+  if (rivals === null) {
+    return "the rivals' names could not be read: hand in again";
+  }
+  const hit = marketingRivalNamed(strings(body).join("\n"), rivals);
   return hit === null ? null : `the document names a rival ("${hit}")`
     + ": the study of rivals is the agency's own and is never shown";
 }

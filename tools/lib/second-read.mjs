@@ -72,7 +72,8 @@ export async function askSenior({ root, seat, job, artifact, task }) {
       const p = spawn('node', [path.join(root, 'tools/claude-seat.mjs'),
         '--model', modelOfAgent(seat), '--system', at('system.md'), '--task',
         at('task.md'), '--out', at('out.md'), '--job', job, '--step',
-        `second-read-${artifact}`, '--role', seat], { cwd: root,
+        `second-read-${artifact}`, '--role', seat, '--read',
+        'second-read'], { cwd: root,
         stdio: ['ignore', 'ignore', 'pipe'], timeout: 300_000 });
       let err = '';
       p.stderr.on('data', (d) => (err += d));

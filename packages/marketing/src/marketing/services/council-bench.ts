@@ -5,6 +5,7 @@
 import type {
   MarketingCouncilBench, MarketingCouncilPick,
 } from "@payroll/contract";
+import { marketingSpoken } from "@payroll/contract";
 import { z } from "zod";
 import { jsonOf } from "./council-prompts";
 
@@ -55,6 +56,9 @@ export const BENCH_SYSTEM = SYSTEM;
 export function readVerdict(text: string, flip: boolean):
   { verdict: "council" | "reference" | "tie"; why: string } {
   const v = Verdict.parse(jsonOf(text));
+  if (!marketingSpoken(v.why)) {
+    throw new Error("the member gave no words for its verdict");
+  }
   const council = flip ? "Y" : "X";
   return { why: v.why,
     verdict: v.better === "tie" ? "tie"

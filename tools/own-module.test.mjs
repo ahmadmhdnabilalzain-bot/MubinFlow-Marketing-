@@ -51,7 +51,8 @@ const run = (t, code, score = 95, mended = code, yes = true,
     }
     return { costUsd: 0, text: JSON.stringify(c.step === 'review'
       ? { score, adjustments: score >= 90 ? [] : [{ what:
-        'sharper', where: 'the lamp', rule: 'contrast' }] }
+        'sharper', where: 'the lamp', rule: 'contrast' }],
+      words: 'My verdict on the module.' }
       : { code: c.task.includes('which you follow') ? mended : code,
         words: 'I kept it and here is why.' }) }; };
   const deps = { ask, loop: config(), interact: interactionFaults,
@@ -161,7 +162,8 @@ const noted = (t, rewrite, ruling = '', silent = 0) => {
         && !silent ? 'the lamp is warmer now' : undefined });
     }
     return say({ score: 95, adjustments: reviews++ ? [] : [{ what:
-      'warmer light', where: 'the lamp', rule: 'light' }] });
+      'warmer light', where: 'the lamp', rule: 'light' }],
+    words: 'My verdict on the module.' });
   };
   const deps = { ask, loop: config(), interact: interactionFaults,
     catalogueRoot: dir, jobsRoot: dir };

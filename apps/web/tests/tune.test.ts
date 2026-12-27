@@ -24,6 +24,7 @@ vi.mock("../src/server/seat", () => ({
 const facts = vi.hoisted(() => ({ approved: true, paid: true }));
 vi.mock("../src/server/host", () => ({
   kit: async () => ({ ports: { store: {
+    list: async () => ({ ok: true, records: [] }),
     get: async () => ({ ok: false }) } } }) }));
 vi.mock("../src/server/release-facts", () => ({
   jobFacts: async () => ({ ...facts }) }));

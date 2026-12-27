@@ -3,8 +3,10 @@
 import { describe, expect, it } from "vitest";
 import { memoryRecords } from "@payroll/marketing-worker-service";
 import { chatDesk, type DeskEngine } from "../src/server/chat-desk";
+import { turnSaying } from "../../../tools/lib/turn-stop.mjs";
 
-type Turn = { from: "client" | "agent"; text: string };
+type Turn = { from: "client" | "agent"; text: string;
+  ids?: string[] | undefined };
 const soon = () => new Promise((r) => setTimeout(r, 5));
 
 /** An agent whose first `hang` calls never come back until released. */
@@ -20,7 +22,7 @@ function world(hang: number) {
       late.push(wanted);
       await new Promise(() => undefined);
     }
-    turns.push({ from: "client", text: words },
+    turns.push({ from: "client", text: words, ids: turnSaying() },
       { from: "agent", text: `to: ${words}` });
     return { ok: true };
   };
@@ -67,10 +69,10 @@ describe("a turn with no sign of life", () => {
     expect(w.turns.map((t) => t.text)).toEqual(["hello", "to: hello"]);
   });
 
-  it("says so and tells the team after the third", async () => {
-    const w = world(3);
+  it("says so and tells the team when the third retry fails", async () => {
+    const w = world(4);
     await w.say("m1", "hello");
-    for (let i = 0; i < 3; i += 1) {
+    for (let i = 0; i < 4; i += 1) {
       void w.desk.run("c1", "website");
       await soon();
       await w.pass(181_000);

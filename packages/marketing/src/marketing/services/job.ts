@@ -63,7 +63,8 @@ export const marketingLogIn = (tx: MarketingStoreOps, now: () => string,
   e: Event) => appendIn(tx, now, e);
 
 /** The last event of a job, read page by page. */
-async function lastEvent(ops: MarketingStoreOps, client: string,
+export async function marketingLastJobEvent(ops: MarketingStoreOps,
+  client: string,
   job: string): A<{ last: MarketingJobEvent | null }> {
   let from = `${job}/${pad(0)}`, last: MarketingJobEvent | null = null;
   for (;;) {
@@ -84,7 +85,7 @@ async function appendIn(ops: MarketingStoreOps, now: () => string,
   e: Event, stands?: string): A<{ event: MarketingJobEvent }> {
   const job = await ops.get(e.client, "job", e.job);
   if (!job.ok) return marketingRefuse("no-job", "no such job");
-  const l = await lastEvent(ops, e.client, e.job);
+  const l = await marketingLastJobEvent(ops, e.client, e.job);
   if (!l.ok) return l;
   if (l.last?.kind === "closed" && !AFTER_CLOSE.includes(e.kind)) {
     return marketingRefuse("job-closed", "the job is closed");

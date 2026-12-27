@@ -1,5 +1,6 @@
 // The doors every part of the social order's seams goes through: the
 // metered model call under the order's job, the kept files and the brief.
+import { keptJson } from './needed-file.mjs';
 import { withScreens } from './social-layout-screens.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -64,8 +65,13 @@ export function contextDoors(k) {
     fs.appendFileSync(path.join(dir(c, o), 'buyer-readings.jsonl'),
       `${JSON.stringify(v)}\n`);
   };
-  const written = (c, o, id) => JSON.parse(fs.readFileSync(
-    sidecar(c, o, id), 'utf8'));
+  // a piece's record that cannot be read is one row, never a raw fault
+  const written = (c, o, id) => {
+    const got = keptJson(sidecar(c, o, id), 'kept piece record',
+      { dir: dir(c, o), job: jobOf(o) });
+    if (got === null) throw new Error(`no piece ${id} is kept`);
+    return got;
+  };
   // client memory (rules 4vc, 4vy): the agents read the history
   const mem = socialMemory({ on: memory, base, dir, written });
   const remembered = mem.briefWith(plainBrief);

@@ -26,7 +26,8 @@ MarketingFigure[] => statedSums(reply).map((sum) => {
   return { sum, from: from ?? "nowhere" };
 });
 
-export type MarketingWatchInput = { service: MarketingIntakeService;
+export type MarketingWatchInput = { client: string;
+  service: MarketingIntakeService;
   /** The talk so far, the client's last words last. */
   turns: { from: "client" | "agent"; text: string }[];
   /** The reply about to be sent. */
@@ -41,7 +42,10 @@ export type MarketingWatchInput = { service: MarketingIntakeService;
   /** True when this reply was rewritten after a refusal. */
   again: boolean;
   /** The services we sell today, by name. */
-  sold: string[] };
+  sold: string[];
+  /** A manager's ruling on an earlier reply, where one stands: the
+   * reply passes only if it does what was ruled. */
+  ruled?: string };
 export type MarketingWatchVerdict = { ok: boolean;
   /** The client has given up, or is too angry to be sold to. */
   lost: boolean; reason: string;
@@ -70,7 +74,8 @@ export const marketingSoldServices = (): string[] =>
 export function marketingWatchInput(st: MarketingIntakeChatState,
   reply: string, again: boolean, given: MarketingFigureSources = {
     form: [], message: [], file: [] }): MarketingWatchInput {
-  return { service: st.service, reply, again, figures: figuresOf(reply, given),
+  return { client: st.client, service: st.service, reply, again,
+      figures: figuresOf(reply, given),
     turns: st.turns.map((t) => ({ from: t.from, text: t.text })),
     brief: st.brief, deliverables: st.deliverables?.list ?? [],
     ready: st.ready, sold: marketingSoldServices() };

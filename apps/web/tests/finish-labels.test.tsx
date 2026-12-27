@@ -11,7 +11,8 @@ vi.mock("../src/server/seat", () => ({
   requireClientPerson: async () => ({ client: "c1" }) }));
 vi.mock("../src/server/host", () => ({ kit: async () => ({ ports: {
   store: { get: async () => ({ ok: true }), list: async () => ({ ok: true,
-    records: [{ record: { media: ["c1/media/abc123.png"] } }] }) } } }) }));
+    records: [{ record: { id: "p1", builtFrom: [], state: "public",
+      media: ["c1/media/abc123.png"] } }] }) } } }) }));
 
 const page = async (lang: string) => {
   h.lang = lang;

@@ -1,3 +1,4 @@
+import os from 'node:os';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -64,9 +65,31 @@ test('a decision signed off on the same words is not asked again',
   assert.equal(asked, 1);
   await run('The logo is still off.');
   assert.equal(asked, 2, 'other words are another matter');
-  d.order.amendments = [{}];
+  d.order.amendments = [{ date: '2026-12-26', by: 'Owner',
+    said: 'Softer colours.', changes: [] }];
   await run('The logo is still off.');
   assert.equal(asked, 3, 'a new round is read again');
+});
+
+test('a decision is asked again when what the seat is told changes',
+  async () => {
+  const read = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'read-')),
+    'business-read.md');
+  fs.writeFileSync(read, 'They sell bread.');
+  const d = mem({ signed: [], records: [], businessRead: { file: read } });
+  let asked = 0;
+  const ask = async () => {
+    asked += 1;
+    return { verdict: 'approve', reasons: ['clear'] };
+  };
+  const run = () => quiet(() => approveCommand('o.json', 'refund-request',
+    { about: 'Refund it.' }, { ...d, ask }));
+  await run();
+  await run();
+  assert.equal(asked, 1);
+  fs.writeFileSync(read, 'They sell cars.');
+  await run();
+  assert.equal(asked, 2, 'the changed business read was never seen');
 });
 
 test('4rd: a send-back stops the run; three returns send it up', async () => {

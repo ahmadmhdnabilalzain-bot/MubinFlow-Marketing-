@@ -1,6 +1,7 @@
 // Concept previews for a job, for tests and the live run: made-up
 // pictures drawn by code (no words in them), filed as a passed
 // concept-preview document (LEDGER 4qf, 4qg), plus one held concept.
+import { createHash } from "node:crypto";
 import { createCanvas } from "@napi-rs/canvas";
 import { loadFixture } from
   "../../../packages/contract/tests/marketing-fixture";
@@ -26,6 +27,11 @@ export function pictureOf(i: number): Buffer {
   g.fillRect(80, 200, 220, 24);
   return cv.toBuffer("image/png");
 }
+
+/** The print the page shows for a seeded concept (`idea-N`). */
+export const shownPrint = (concept: string) => createHash("sha256")
+  .update(pictureOf(Number(concept.replace(/\D/g, "") || 1) - 1))
+  .digest("hex");
 
 const HEADS = ["Rooms that feel settled | غرف تشعر فيها بالسكينة",
   "A maker for each piece | صانع لكل قطعة",

@@ -43,7 +43,7 @@ const load = <T>(file: string) => import(pathToFileURL(path.join(REPO,
 
 /** The model a roster seat runs on (org/runtime.json); any other role
  * is refused before a call is made. */
-function seatModel(role: string): string {
+export function seatModel(role: string): string {
   const model = modelForRole(role, "");
   if (!model) throw new Error(`role "${role}" is not on the roster`);
   return model;

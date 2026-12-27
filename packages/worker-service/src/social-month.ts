@@ -3,6 +3,7 @@
 // at once (one email with the preview link) so every piece's 48-hour
 // review clock starts together, and a piece not approved by its slot
 // is not published but moves to the next free slot.
+import { faceAsked } from "./social-order-held";
 import {
   answerOf, heardAt, keepStory, lineFor, save, tell, type Ctx,
 } from "./social-order-ctx";
@@ -101,6 +102,7 @@ export async function watchWindow(c: Ctx) {
 export async function showMonth(c: Ctx) {
   const m = c.rec.making;
   if (!m || m.shownAt || c.rec.pieces.length === 0) return;
+  if (faceAsked(c.rec.pieces)) return;
   const ready = passed(c);
   const all = ready.length === c.rec.pieces.length;
   if (ready.length === 0 || (!all && Date.parse(c.at)

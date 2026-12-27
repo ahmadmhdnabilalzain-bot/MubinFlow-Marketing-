@@ -6,6 +6,9 @@ import {
 } from "@payroll/contract";
 import { marketingLevelStops } from "@payroll/engine/marketing";
 import type { MarketingWorkerCapability } from "../ports";
+import {
+  MARKETING_TALK_OPEN, marketingAboutOperation, marketingTalkShut,
+} from "./talk-door";
 import { marketingWorkerCarry } from "./worker-carry";
 import { marketingWorkerClaim } from "./worker-claim";
 import {
@@ -22,7 +25,8 @@ import { marketingWorkerBoostTotal } from "./worker-spend";
 import type { MarketingWorkerReserve } from "./worker-store";
 
 type Lease = { action: MarketingAction; version: number };
-const BACK = ["daily-limit", "shared-quota", "target-busy"];
+const BACK = ["daily-limit", "shared-quota", "target-busy",
+  MARKETING_TALK_OPEN];
 const REFUSED = ["unknown-class", "not-in-product", "not-owner",
   "never-automatic", "policy-fault", "replies-not-agents",
   "payload-not-carried", "payload-mismatch", "payload-changed",
@@ -116,6 +120,11 @@ export async function carryOne(r: MarketingWorkerRun, l: Lease,
   const again = await reread(r, l);
   if (again.end) return again.end;
   const p = again.payload;
+  // put back, not held for a person: it goes by itself once confirmed
+  const about = await marketingAboutOperation(r.c.deps.store, a, p);
+  if (about && await marketingTalkShut(r.c.deps.store, a.client, about)) {
+    return stop(r, l, MARKETING_TALK_OPEN);
+  }
   const claim = await marketingWorkerClaim(r.c.deps, f, r.c.now, l,
     pending, marketingWorkerTarget(p));
   if (!claim.ok) {
