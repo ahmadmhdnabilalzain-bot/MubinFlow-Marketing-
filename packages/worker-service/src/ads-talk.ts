@@ -245,7 +245,8 @@ export async function talkedAds(o: AdsTalkRun,
     await save();
     await settle(o, state, i, n, save).catch(async (e: Error) => {
       await marketingTalksHeldTold(o.env.host.ports.store, o.client,
-        [state.talks[i]!], `order ${o.order}, one ad`, o.now(), "ads");
+        [state.talks[i]!], `order ${o.order}, one ad`, o.now(), "ads",
+        o.order);
       throw e;
     });
   }

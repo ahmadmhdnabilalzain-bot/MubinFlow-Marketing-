@@ -272,7 +272,8 @@ async function alarm(o: Run, error: string) {
   if (r.p.capDoor) {
     if (!await r.p.capDoor.held(r.client, o.kept.talk,
       counted(o.kept.talk,
-        `order ${o.kept.talk.jobNumber}, the click cap: ${why}`), r.at)) {
+        `order ${o.kept.talk.jobNumber}, the click cap: ${why}`), r.at,
+      r.order)) {
       throw new Error(`no alarm could be raised on ${o.kept.talk.id}`);
     }
     return;
