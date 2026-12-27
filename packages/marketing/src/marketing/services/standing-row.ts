@@ -7,11 +7,15 @@ import { marketingHeldAlarm, marketingHeldOver } from "./talks-held";
 
 const DAY_MS = 86_400_000;
 
-/** `text` in `max` characters; what is left out is counted aloud. */
+/** `text` in `max` characters, ending at a whole word; what is left out is
+ * counted aloud and stays on record. */
 export function marketingShown(text: string, max: number): string {
   if (text.length <= max) return text;
   const room = max - 30;
-  return `${text.slice(0, room)}… (+${text.length - room} characters)`;
+  // one word longer than the row is the only thing ever parted
+  const space = text.lastIndexOf(" ", room);
+  const at = space > 0 ? space : room;
+  return `${text.slice(0, at)}… (+${text.length - at} characters) on record`;
 }
 
 export type MarketingStanding = { subject: string; what: string;
