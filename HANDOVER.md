@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-27T02:02Z (lead). Owner: "Update handover every 30 minutes"
+Updated: 2026-12-27T02:30Z (lead). Owner: "Update handover every 30 minutes"
 and, at 06:08Z: "Update handover fully so that the next session continues
 directly without me repeating myself on any of the stuff we discussed".
 
@@ -91,30 +91,30 @@ typecheck are green and no reader's NO stands; check.yml on core; the tools
 reviewer reads the 58 once; the lead's proof on that exact version
 (decisions file, "Proof"); pull request; main; the same proof there.
 
-Rows, 02:02Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
+Rows, 02:30Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
 - OWNER, 01:15Z: "You have 2 hours max to solve step 2"; 01:17Z, going
   to sleep for 6 hours: "expecting all 5 tasks to be done fully the way i
   requested" (5eg). Told: 03:15Z won't be met. Table of five on waking.
 - Nobody asks them anything while they sleep; nothing is waiting on them.
 - COURSE: every part goes onto core at once; mends follow as small
   commits ON core; tests run once, on the joined line.
-- core: closed-loop 9d519d5d holds all parts and the app (00ceba06).
-  Asked for next, one push: paid-collected 51a30156, no-paid-repeat
-  82e87333, outcomes 1dd062a8, consent-reds f7e61773, client-yes-b
-  e788c61c, failed-reads 3854080c (by hash, never its tip), talks-d
-  0aa0bd68, one-row-n 3b330ab5, talks-k-corefix b7b07b88, told-walk
-  d5b3e049, contact 3f8f4835, talks-release 19daae85 + 98a37abb.
-- Then GitHub's whole check on that push; the old run 52036861522
-  (472f929f): every red has an owner.
-- may-lift-b 3633aa46: NO, two roots being mended; its author joins
-  may-lift-tests 9344421a. chat-reply eedd29ce at its reader.
-- OPEN MONEY: a buy that names no place (picture, people, film shot);
-  the place on the door's record; a deleted bought picture; a judged
-  held question asked again at each wake; renders after a death.
-- fourth: fourth-join 5e26cae4, apart; core only after step 2 is on
+- core: closed-loop bac7ca18 holds all parts but may-lift. Next list:
+  told-walk 4a5bae4c, one-row-n tip, client-yes-b 0f1a6185 and outcomes
+  6fb56470 once read; failed-reads by hash, never its tip.
+- GitHub's whole check 52043370419 on a526a8f1: 5 parts red at 02:29Z
+  (types, both website-launch journeys, marketing, marketing-road), each
+  with its worker; the rest still runs. Then a new run on the next head.
+- may-lift-b 5c6a850a: a released finding becomes a ruled no; finished on
+  top by w-work-returned; test lift-released-roads (8 roads) decides.
+- OPEN MONEY: the count in gen-loop-make (grants: 2, plus 1 for each
+  release; key = place + grant), paid-collected. no-paid-repeat 0e6059d5:
+  NO, three cases; takes and films only.
+- OPEN TALKS: manager's 26 held consults on the marketing road (chat);
+  an old filed five with a silent director (one-row-n).
+- fourth: fourth-join de88b535, apart; core only after step 2 is on
   main; add the marketing road's documents (sent-back walk).
-- task 4: every-task ebc0ac4e, 711 tasks, 112 without an agent (doors
-  and billing). To core after step 2.
+- task 4: every-task c263c26b, 711 tasks; doors assigned to their
+  step's agent. To core after step 2.
 - Void: 6e5da063, 73c30b2b, 531967a1, 4e1b5e06, 47ed28e7, 1d7890cc,
   ac1f38f1, 4996eae0; w-held-answers; failed-reads 0b17e16a, faba1bda.
   Nine test files unsaved in q1oYhPWu9C1qiboFwj until the owner allows.
