@@ -38,6 +38,11 @@ export function approvedWords(order, concept, file) {
   return [english, ...arabic].filter(Boolean);
 }
 
+/** No approved design: no pick on file, no kept picture and no preview
+ * that passed. Only such an order has no words to hold the page to. */
+const approved = (order) => list(order.picks).length > 0
+  || approvedPictures(order).length > 0;
+
 const ARABIC = /\p{Script=Arabic}/u;
 
 /** The first headline approved for `concept` that its home page (Arabic
@@ -50,7 +55,7 @@ export async function missingWords(order, file,
     read = unseenIn } = {}) {
   const words = approvedWords(order, concept, file);
   if (!words.length) {
-    if (!approvedPictures(order).length) return undefined;
+    if (!approved(order)) return undefined;
     throw new Error('no approved headline is on file for the approved design');
   }
   const build = buildOf(order, file);

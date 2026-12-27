@@ -42,10 +42,33 @@ test('concept sheet road: the list is not empty', async () => {
   assert.ok(words.length > 0 && words.every(Boolean), JSON.stringify(words));
 });
 
-test('an approved design with no words on file cannot be said', async () => {
-  const w = world();
-  const order = { ...read(w.file), records: read(w.file).records
-    .filter((r) => r.artifact !== 'concept-preview') };
-  await assert.rejects(missingWords(order, w.file, { concept: 'c-1' }),
-    /no approved headline/);
+/** A concept-sheet order whose preview document holds `previews`. */
+function sheet(previews, more = {}) {
+  const w = world(more);
+  put(path.join(path.dirname(w.file), 'concepts.json'),
+    JSON.stringify({ body: { previews } }));
+  return { w, order: read(w.file) };
+}
+const cannot = ({ w, order }) => assert.rejects(
+  missingWords(order, w.file, { concept: 'c-1' }), /no approved headline/);
+
+test('concept sheet road: a row with no headline cannot be said',
+  () => cannot(sheet([{ concept: 'c-1' }])));
+
+test('concept sheet road: no row for the concept cannot be said',
+  () => cannot(sheet([{ concept: 'c-9', headline: 'build' }])));
+
+test('a pick with neither a kept picture nor a row cannot be said',
+  () => cannot(sheet([], { keptPreviews: [], picks: [{ pick: 'c-1' }] })));
+
+test('an approved design with no preview document cannot be said', () => {
+  const { w, order } = sheet([]);
+  return cannot({ w, order: { ...order, records: order.records
+    .filter((r) => r.artifact !== 'concept-preview') } });
+});
+
+test('no approved design at all: nothing to hold the page to', async () => {
+  const { w, order } = sheet([], { keptPreviews: [] });
+  assert.equal(await missingWords(order, w.file, { concept: 'c-1' }),
+    undefined);
 });
