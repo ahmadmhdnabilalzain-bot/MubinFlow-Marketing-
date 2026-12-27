@@ -145,7 +145,10 @@ test('brief-arabic: the Arabic seat gets the words and the refused line, '
     // the writer's first reading, or its check of what was done again
     if (system === CONFIRM || task.includes(NEW_AR)) read.push(task);
     const good = task.includes(NEW_AR);
-    return say(JSON.stringify({ settled: good, words: good ? 'Meant.'
+    // after a refusal the writer declares that its yes puts it right
+    return say(JSON.stringify({ settled: good, ...(good
+      && all.includes('putRight') && { putRight: true }),
+    words: good ? 'Meant.'
       : NOTE, open: good ? [] : [{ id: 'line-1', why: NOTE }] }));
   };
   const got = await briefArabic({ orderId: 'o-1' }, ['Offer'], 1,

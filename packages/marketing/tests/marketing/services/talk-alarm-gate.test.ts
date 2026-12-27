@@ -13,7 +13,8 @@ describe("a late post's alarm talk not yet confirmed", () => {
     const h = await workerHost();
     const job = "C-0001-J001";
     await marketingAlarmUp(h.s, { client: h.client, kind: "post-behind",
-      subject: "p-late", jobNumber: job, owner: "account-manager",
+      subject: "p-late",
+      piece: "p-late", jobNumber: job, owner: "account-manager",
       raisedAt: AT, answerBy: AT, escalatedAt: AT,
       escalatedTo: "operations-manager",
       figures: "20 percent under the path",

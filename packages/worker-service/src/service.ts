@@ -4,23 +4,26 @@
 // agent, in turn, within the limits. It does nothing that belongs to a
 // person. Nothing it needs lives in memory: kill it at any moment and
 // another process takes the work up when the leases lapse.
+import { tellMissed } from "./client-messages";
 import { randomUUID } from "node:crypto";
 import { joinedJobs } from "./joined";
 import { idFrom, logError } from "./error-log";
 import { idle } from "./idle";
+import { tellUnstarted } from "./order-begun";
 import { runJobs, type JobRan } from "./jobs";
 import type { ServiceRecords } from "./records";
 import {
   marketingConsentDue, marketingMakePosts, marketingPublishingLog,
   marketingSilenceSweep, type MarketingSecondSeat,
 } from "@payroll/marketing/marketing";
-import {
-  approveBySilence, rulesOf, type SilenceDone,
-} from "./silence";
+import { talkHoldsStep } from "./talk-holds";
+import { approveBySilence, rulesOf, type SilenceDone }
+  from "./silence";
 import { spendGates, type WalkGate } from "./spend-gate";
 import { serviceSettings, type ServiceSettings } from "./settings";
 import { statusKeeper } from "./status";
 import type { JobPorts, ServiceHost } from "./types";
+import { clientReads, WALK } from "./client-unread";
 import {
   periodOf, readWork, runsIn, runsOn, type ClientWork,
 } from "./work";
@@ -42,6 +45,8 @@ export type ServiceOptions = {
   /** The seats' answers to open support entries (LEDGER 4rm): once a
    * tick, over every client; absent: none are answered here. */
   support?: (at: string) => Promise<unknown>;
+  /** The watch's ruled talks, once a tick, over every client. */
+  watched?: (at: string) => Promise<unknown>;
 };
 
 /** What one tick did. */
@@ -70,6 +75,7 @@ export function createService(o: ServiceOptions) {
     ?? spendGates(host.ports.store, Date.now).walk;
   const keep = statusKeeper(records, { owner, settings,
     startedAt: new Date().toISOString() });
+  const reads = clientReads(host, keep, log);
   let n = 0;
 
   const nowOf = async () => {
@@ -144,11 +150,13 @@ export function createService(o: ServiceOptions) {
         Math.max(1, w.agent.length));
       slots.free -= p;
       const job: Promise<void> = walkOne(w, slots, p, report, now)
+        .then(() => reads.passed(w.client, now.at, WALK))
         .catch((x) => {
           logError(x, { correlationId: idFrom(w.client, "walk", now.at),
             client: w.client, ts: now.at });
-          report.waiting.push({ client: w.client,
-            why: String((x as Error)?.message ?? x) });
+          const why = String((x as Error)?.message ?? x);
+          report.waiting.push({ client: w.client, why });
+          return reads.lost(w.client, why, now.at, WALK);
         })
         .finally(() => { slots.free += p; slots.active.delete(job); });
       slots.active.add(job);
@@ -182,10 +190,16 @@ export function createService(o: ServiceOptions) {
     await host.unreadable?.(client, r.ok ? null : r.message)
       .catch((x) => log(`${client}: ${String(x)}`));
     if (!r.ok) {
-      await keep.client(client, now.at, { state: "unreadable",
-        why: r.message });
-      return undefined;
+      await reads.lost(client, r.message, now.at);
+      return null;
     }
+    const freed = await talkHoldsStep(host.ports, records, client,
+      r.work.view.today, now.at, {
+        steps: [...r.work.agent, ...r.work.waiting],
+        payHeld: async (c) => await host.payHeld?.(c).catch((x) =>
+          (log(`${c}: held payment: ${String(x)}`), [])) ?? [] });
+    await tellMissed({ host, records }, client).catch((x) =>
+      log(`${client}: missed notices: ${String(x)}`));
     const done = await approveBySilence(host.ports, records, r.work, now.at);
     for (const d of done) report.silence.push({ ...d, client });
     const win = (await rulesOf(records, client, host.ports)).silenceHours;
@@ -194,17 +208,19 @@ export function createService(o: ServiceOptions) {
     for (const m of await marketingMakePosts(host.ports.store, client)) {
       if (m.post) report.posts.push({ client, slot: m.slot,
         platform: m.platform, post: m.post });
-      else if (m.why?.startsWith("no file")) report.waiting.push({ client,
+      else if (m.noFile) report.waiting.push({ client,
         why: `${m.slot}: ${m.why}` });
     }
     await marketingPublishingLog(host.ports.store, client, now.at);
-    if (done.length > 0) {
+    if (done.length + freed.length > 0) {
       const again = await readWork(host.ports, client, period);
       if (again.ok) r = again;
     }
     const ran = await runJobs({ host, ports: jobs, records, settings,
       owner }, client, now.at);
     for (const j of ran) report.jobs.push({ ...j, client });
+    // after the machines had their turn: what none of them began
+    await tellUnstarted(host.ports.store, records, client, now.at);
     await o.timed?.(client, now.at).catch((x) => {
       logError(x, { correlationId: idFrom(client, "timed", now.at),
         client, job: "timed", ts: now.at });
@@ -244,15 +260,19 @@ export function createService(o: ServiceOptions) {
         const period = await periodOf(host.ports, c, now.date);
         const w = await perClient(c, period, now, report, busy);
         if (w) work.push(w);
+        if (w !== null) await reads.passed(c, now.at);
       } catch (x) {
         logError(x, { correlationId: idFrom(c, "walk", now.at),
           client: c, ts: now.at });
-        log(`${c}: ${String((x as Error)?.message ?? x)}`);
+        const why = String((x as Error)?.message ?? x);
+        log(`${c}: ${why}`);
+        await reads.lost(c, why, now.at);
       }
     }
     await pool(work, report, now);
     await dueActions(now.at);
-    await supportAnswers(now.at);
+    await hooked("support-answer", o.support, now.at);
+    await hooked("watch-after", o.watched, now.at);
     keep.hb.waiting = report.waiting.map((x) => ({ ...x, since: now.at }));
     await keep.beat(new Date().toISOString(), { state: "idle" });
     return report;
@@ -268,14 +288,16 @@ export function createService(o: ServiceOptions) {
         : { lastError: r.message, state: "retrying" }) });
   }
 
-  async function supportAnswers(at: string) {
-    if (!o.support) return;
-    const r = await o.support(at).then((v) => ({ ok: true as const, v }),
+  /** A hook over every client, its outcome kept as its own job. */
+  async function hooked(job: string,
+    hook: ((at: string) => Promise<unknown>) | undefined, at: string) {
+    if (!hook) return;
+    const r = await hook(at).then((v) => ({ ok: true as const, v }),
       (x) => ({ ok: false as const, message: String(
         (x as Error)?.message ?? x) }));
-    await records.put("job-state", "-/support-answer", {
-      job: "support-answer", client: "-", slot: at, failures: 0,
-      lastRunAt: at, ...(r.ok ? { lastOk: at, state: "done" }
+    await records.put("job-state", `-/${job}`, { job, client: "-",
+      slot: at, failures: 0, lastRunAt: at, ...(r.ok
+        ? { lastOk: at, state: "done" }
         : { lastError: r.message, state: "retrying" }) });
   }
 

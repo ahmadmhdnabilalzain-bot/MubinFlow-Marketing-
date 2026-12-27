@@ -75,7 +75,8 @@ export function marketingLessonDue(l: MarketingLesson, now: string):
 }
 
 const fits = (l: MarketingLesson, role: string, artifact: string) =>
-  l.status === "approved" && l.roles.includes(role as never)
+  l.status === "approved" && !l.waitsFor?.length
+  && l.roles.includes(role as never)
   && (l.artifacts.length === 0 || l.artifacts.includes(artifact as never));
 const exact = (l: MarketingLesson, artifact: string) =>
   l.artifacts.includes(artifact as never) ? 1 : 0;

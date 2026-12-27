@@ -138,7 +138,8 @@ export async function main(argv) {
       process.exitCode = 3;
       continue;
     }
-    const v = await m.marketingEffectPairJudge(d, { effect: p.effect,
+    const v = await m.marketingEffectPairJudge(d, { job: JOB,
+      effect: p.effect,
       round: a.round, rival: { id: rival.id, name: rival.name,
         piece: piece.key, url: piece.url },
       ours, theirs: bytesOf(dir, theirs) });

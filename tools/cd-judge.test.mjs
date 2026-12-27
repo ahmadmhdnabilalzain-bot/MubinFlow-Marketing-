@@ -53,7 +53,9 @@ test('proof is asked only where the brief holds a real result', () => {
 });
 
 test('an answer with a score missing or out of range is refused', () => {
-  assert.equal(parseCd(`ok ${answer(7)}`, ASP).scores.hook, 7);
+  assert.equal(parseCd(`\`\`\`json\n${answer(7)}\n\`\`\``, ASP)
+    .scores.hook, 7);
+  assert.throws(() => parseCd(`ok ${answer(7)}`, ASP), /no JSON/);
   assert.equal(parseCd(answer(0), ASP).scores.hook, 0);
   const bad = JSON.parse(answer(7));
   delete bad.scores.arc;

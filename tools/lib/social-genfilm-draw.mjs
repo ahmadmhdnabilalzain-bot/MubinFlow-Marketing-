@@ -2,6 +2,7 @@
 // judged before it is on file, two takes of one in all runs, the second with
 // the fault named. A lead is chosen by the judge from three. The client's own
 // product and any real person come from their photograph only.
+import { keptOrWait } from './needed-file.mjs';
 import { shapeOfFilm } from './social-genfilm-shape.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -31,8 +32,10 @@ const PLACE = 'This place empty, nobody in it, seen at a three-quarter '
   + 'angle in real light:';
 const ANGLES = ['three-quarter front', 'side', 'in use'];
 
+// there and unreadable is never "not there": it would be drawn and paid
+// again, or sent empty
 const onFile = (dir, f) => typeof f === 'string'
-  && fs.existsSync(path.join(dir, f));
+  && keptOrWait(path.join(dir, f), 'kept picture') !== null;
 
 /** May one more take be bought: two in all runs (4k), else a released
  * one; under a ruling that does not stand, only a released one. */
@@ -103,7 +106,7 @@ async function judgedPicture(k, what, name, { kind, prompt, entry,
   const look = async (n, make) => {
     const t = await turnTake({ turn: `${n}`, files, make, carried: had,
       failed: (e) => parts.talk?.unanswered?.(talk, `${name}#${n}`, e),
-      judge: (bytes) => parts.judge({ kind, bytes, entry }) });
+      judge: (bytes) => parts.judge({ kind, bytes, entry, name }) });
     had = await hearOnce(files, `${n}`, t, () => parts.talk?.heard({
       key: talk, verdict: t.verdict, bytes: t.bytes ?? `${name}#${n}`,
       carried: t.carried ?? null, prompt: t.prompt }), () => had) ?? null;

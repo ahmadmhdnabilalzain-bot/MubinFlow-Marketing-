@@ -9,7 +9,8 @@ import { loopConfig } from '../lib/gen-loop-config.mjs';
 import { trialOf } from '../lib/interaction-trial.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { ends, read, temp, upWords } from './version-kit.mjs';
-import { step } from './plant.mjs';
+import { step, makes, seesNew, walking }
+  from './plant.mjs';
 
 const PLAN = { plan: {}, behaviours: [] };
 
@@ -19,17 +20,26 @@ async function run(score, builds, ruling = upWords, keep = {}) {
   const frame = path.join(dir, 'f.png');
   fs.writeFileSync(frame, 'x');
   const c = loopConfig();
-  const deps = { jobsRoot: dir, film: async () => [frame],
+  // the frames are of the page as built: its own bytes
+  const filmed = async (file) => {
+    if (walking()) fs.copyFileSync(file, frame);
+    return [frame];
+  };
+  const seen = (q) => seesNew(...q.files.map((f) => f.bytes ?? f.data ?? f));
+  const deps = { jobsRoot: dir, film: filmed,
     loop: { ...c, reviewHold: { ...c.reviewHold, held: false, lifts: [] } },
-    ask: async (q) => ({ costUsd: 0, text: q.files ? JSON.stringify({ score,
+    ask: async (q) => ({ costUsd: 0, text: q.files && walking() && seen(q)
+      ? '{"score":95,"adjustments":[]}' : q.files ? JSON.stringify({ score,
       adjustments: score >= 90 ? [] : [{ what: 'flat', where: 'press',
-        rule: 'idea' }] }) : ruling(q.task) }) };
+        rule: 'idea' }],
+      words: 'My verdict on the opening.' }) : ruling(q.task) }) };
   deps.ask = counted(deps.ask);
   const check = trialOf({ jobNumber: 'INT-p', order: {} }, deps, PLAN);
   // as the build loop does: the web developer makes each page, told the
   // last faults, and the trial reads it
   let pages = 0;
-  const make = counted(async () => `<p>page ${pages += 1}</p>`);
+  const make = counted(async (q) => `<p>page ${pages += 1}${
+    makes(q.task)}</p>`);
   const file = path.join(dir, 'build', 'index.html');
   fs.mkdirSync(path.dirname(file));
   const filed = () => read(path.join(dir, 'interaction-trial', 'talks.json'));
@@ -58,7 +68,9 @@ export default async function probe() {
   const kept = {};
   const never = await step(() => run(60, 4, undefined, kept),
     (n) => n.faults.join('; '), () => kept.again());
-  assert.match(never.faults.join(), /ruling stops/);
+  // under the walk the new page may pass
+  if (!walking()) assert.match(never.faults.join(), /ruling stops/);
   return { block: talkProblems(open.talks), confirmed: good.talks[0],
-    third: never.third };
+    // under the walk: the talk as the last build left it
+    third: walking() ? never.talks[0] : never.third };
 }

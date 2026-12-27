@@ -97,7 +97,8 @@ export async function afterPost72(d: FigureDeps, client: string,
   if (j.verdict === "behind") {
     await raiseAlarm(d, client, "post-behind", post, j.reason,
       `a ${m.kind} on ${m.platform}`,
-      await marketingPostsJob(d.store, client, (p) => p.id === post));
+      await marketingPostsJob(d.store, client, (p) => p.id === post),
+      post);
   }
 }
 

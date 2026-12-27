@@ -34,6 +34,12 @@ export type AdsStep = "link" | "plan" | "creatives" | "build" | "money"
 export type CreativeState = { creative: AdsCreative; shownAt: string;
   status: "shown" | "approved" | "rewriting";
   how?: "client-signed-in" | "silence"; rounds: number;
+  /** The mark of the ad as it was approved. */
+  approvedMark?: string;
+  /** The sha256 of the media's bytes as they were shown. */
+  print?: string;
+  /** It changed after it was shown: said so until approved again. */
+  moved?: true;
   /** The change asked for, until the new words are made. */
   note?: string;
   /** The mail that told the client of this version; unset for one
@@ -41,7 +47,10 @@ export type CreativeState = { creative: AdsCreative; shownAt: string;
   told?: string };
 
 export type AdsRetired = { platform: AdsPlatform; campaignId: string;
-  plan: string; replacedBy: string; at: string };
+  plan: string; replacedBy: string; at: string;
+  /** Made with other bytes: its row's number, and whether the platform
+   * has said it is off. */
+  stale?: number; off?: true };
 
 export type AdsState = { step: AdsStep; since: string;
   /** The client's last act, for the scheduler's rules. */
@@ -56,6 +65,19 @@ export type AdsState = { step: AdsStep; since: string;
   plan?: AdsPlan; planNo?: number; link?: string;
   creatives: Record<string, CreativeState>; reminded: string[];
   built: Partial<Record<AdsPlatform, AdsBuilt>>;
+  /** A campaign spends over the client's budget: nothing is started. */
+  overBudget?: true;
+  /** Daily figures declared set on a platform by hand, and when. */
+  setByHand?: Partial<Record<AdsPlatform, { aed: number; at: string }>>;
+  /** The lowest figure agreed since the campaign stopped. */
+  atStop?: Partial<Record<AdsPlatform, number>>;
+  /** The daily figure now agreed with the client, and since when. */
+  agreed?: Partial<Record<AdsPlatform, { aed: number; at: string }>>;
+  /** The prints a build was sent with, until it is recorded. */
+  building?: Partial<Record<AdsPlatform, string>>;
+  remakes?: Partial<Record<AdsPlatform, number>>;
+  /** How often the money is asked again for changed files. */
+  moneyAgain?: number;
   /** When the money was asked; only an act after it counts. */
   moneyAsked?: string; money?: AdsMoneyApproval;
   /** Paused campaigns of an earlier plan, kept (never deleted): the

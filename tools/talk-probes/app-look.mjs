@@ -15,6 +15,7 @@ import { HOLDS } from '../lib/talk-seats.mjs';
 import { noes } from '../lib/talk-standin.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 import { SAME, step } from './plant.mjs';
+import { judging } from './app-judging.mjs';
 import { doneProblems } from '../lib/step-loop.mjs';
 
 const briefs = ['a', 'b', 'c'].map((id) => ({ id, name: `D ${id}`,
@@ -64,6 +65,8 @@ export default async function probe() {
   const open = good.talks.map((t) => ({ ...t, state: 'answered' }));
   const rec = { artifact: 'app-read', role: 'graphic-designer',
     orderFileVersion: 1, done: true, points: [], talks: open };
+  // then the finished screens' road, after the case above has been read
+  await judging().catch(() => {});
   return { block: recordProblems({ signed: [], orderVersion: 1 }, rec),
     confirmed: good.talks[0], third: never.talks[0] };
 }

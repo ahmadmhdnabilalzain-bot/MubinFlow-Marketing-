@@ -1,7 +1,8 @@
 // The week's learning note and the answer to an alarm, as the store
 // keeps them. The tools and the worker service both come here.
 import {
-  marketingAlarmKey, type MarketingAlarmKind,
+  marketingAlarmKey, MarketingAlarmReply, type MarketingAlarm,
+  type MarketingAlarmKind,
 } from "@payroll/contract";
 import {
   marketingIsoWeekOf, marketingNoteFindings, marketingNoteProblems,
@@ -13,6 +14,9 @@ import { marketingTalkPeriod } from "./talks-s";
 import { marketingClosedByHand } from "./consent-row";
 import { marketingSentBackSettled } from "./sent-back-settled";
 import { marketingTalkHeldRelease } from "./talks-held";
+import {
+  marketingReplyRefusal, marketingReplyRow, marketingSilentRow,
+} from "./support-row";
 
 const GULF_MS = 4 * 3_600_000;
 const gulf = (iso: string) => new Date(Date.parse(iso) + GULF_MS);
@@ -63,21 +67,59 @@ export const marketingMayAnswer = (agent: string,
   escalated: boolean) => agent === "operations-manager"
   ? escalated : agent === "account-manager" && !escalated;
 
+/** Why a row on an ad budget takes no such answer: it is another's, or
+ * the "done" does not name the figure agreed now. Words end nothing
+ * that a done would. */
+function budgetRefusal(a: MarketingAlarm, by: string,
+  reply: MarketingAlarmReply | undefined): string | undefined {
+  if (a.agreedAed === undefined) return undefined;
+  if (!marketingMayAnswer(by, a.escalatedAt !== undefined)) {
+    return a.escalatedAt === undefined
+      ? "this row is with the account manager"
+      : "this row was sent up to the operations manager";
+  }
+  if (reply?.do !== "done") return undefined;
+  if (!MarketingAlarmReply.safeParse(reply).success) {
+    return "a done needs dailyAed: the daily figure now set, as a number";
+  }
+  if (a.noRun !== undefined && reply.dailyAed > 0) {
+    return a.noRun === "crisis"
+      ? "nothing is raised while the crisis hold is on: it is asked again "
+        + "when the hold is lifted"
+      : "nothing can run: this campaign was stopped; to run it again, "
+        + "open a new ads order for the client";
+  }
+  const paused = reply.dailyAed === 0 && a.waitsOn === "ads-over-budget";
+  return paused || reply.dailyAed === a.agreedAed ? undefined
+    : `the daily figure agreed now is AED ${a.agreedAed}: answer done `
+      + "with that figure once it is set, or say in words why not";
+}
+
 /** What an alarm's answer holds (the contract's ceiling). */
 const ANSWER_HELD = 600;
 
-/** Records an answer on an alarm, once. */
+/** A row of a held piece or comment: only a declared reply decides it. */
+export const marketingDeclaredRow = (subject: string) =>
+  / (wish-judge|comment-sort|set-face)\//.test(subject);
+
+/** Records an answer on an alarm: once, but for a declared reply. */
 export async function marketingAnswerAlarm(store: MarketingStoreOps,
   client: string, kind: MarketingAlarmKind, subject: string, at: string,
   by: "account-manager" | "operations-manager",
   a: { kind: "action" | "reason"; words: string;
-    settled?: true | undefined; goOn?: true | undefined }):
+    reply?: MarketingAlarmReply | undefined; settled?: true | undefined;
+    goOn?: true | undefined }):
   Promise<{ ok: true } | { ok: false; why: string }> {
   const key = marketingAlarmKey({ kind, subject });
   const got = await store.get(client, "alarm", key);
   if (!got.ok) return { ok: false, why: "no such alarm" };
+  // a held piece's row: decided by a declared reply only
+  const declared = marketingDeclaredRow(subject);
+  // a stop is taken back even where it had closed the row
+  const takenBack = a.reply?.do === "go-on"
+    && got.record.answer?.reply?.do === "stop";
   // one sent up waits for its answer even when the cause went away
-  if (got.record.closedAt !== undefined
+  if (got.record.closedAt !== undefined && !takenBack
     && got.record.escalatedAt === undefined) {
     return { ok: false, why: "the alarm closed itself: its cause went away" };
   }
@@ -92,16 +134,51 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
       + "settled; nothing was recorded" };
   }
   // a row only noted may still be settled later
-  if (got.record.answer !== undefined && !settled && !goOn) {
+  if (got.record.answer !== undefined && !settled && !goOn
+    && !(declared && a.reply)) {
     return { ok: false, why: "the alarm is already answered" };
   }
   if (answer.words.length > ANSWER_HELD) {
     return { ok: false, why: `an answer is ${ANSWER_HELD} characters or `
       + "less; nothing was recorded" };
   }
+  if (declared && a.reply === undefined) {
+    const w = await store.replace(client, "alarm", { ...got.record,
+      noted: [...got.record.noted ?? [], { by, at, words: a.words }] },
+    got.version);
+    return w.ok ? { ok: true } : { ok: false, why: "the alarm changed" };
+  }
+  const refused = budgetRefusal(got.record, by, a.reply);
+  if (refused !== undefined) return { ok: false, why: refused };
+  if (marketingSilentRow(got.record)) {
+    const no = marketingReplyRefusal(got.record, a);
+    if (no) return { ok: false, why: no };
+  }
+  if (marketingReplyRow(got.record)) {
+    if (!marketingMayAnswer(by, got.record.escalatedAt !== undefined)) {
+      return { ok: false, why: "this row was sent up: nobody passes "
+        + "their own words" };
+    }
+    const no = marketingReplyRefusal(got.record, a);
+    if (no) return { ok: false, why: no };
+  }
+  // a late line's row ends by the line reaching the client, or a declared
+  // no; any other words are noted on it and it stays
+  if (got.record.shelf === "chat"
+    && (a.reply === undefined || a.reply.do === "change")) {
+    const w = await store.replace(client, "alarm", { ...got.record,
+      noted: [...got.record.noted ?? [], { by, at, words: a.words }] },
+    got.version);
+    return w.ok ? { ok: true } : { ok: false, why: "the alarm changed" };
+  }
+  // a reply's row takes the answer first: a run that stops here is
+  // finished by the next pass, on the same row
+  const reply = marketingReplyRow(got.record)
+    || marketingSilentRow(got.record);
+  const release = () => marketingTalkHeldRelease(store, client,
+    got.record, by, a.words, at);
   // the way out of a held talk; a refusal records nothing
-  if (kind === "talk-held" && !await marketingTalkHeldRelease(store,
-    client, got.record, by, a.words, at)) {
+  if (!reply && kind === "talk-held" && !await release()) {
     return { ok: false,
       why: "no shelf keeps this talk; nothing was recorded" };
   }
@@ -110,13 +187,18 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     return { ok: false,
       why: "nothing could be given back; nothing was recorded" };
   }
-  const w = await store.replace(client, "alarm", { ...got.record,
+  const { closedAt, closedWhy, ...rest } = got.record;
+  const w = await store.replace(client, "alarm", { ...rest,
     ...goOn ? { goOns: (got.record.goOns ?? 0) + 1 } : {},
+    ...(takenBack ? {} : { ...closedAt && { closedAt },
+      ...closedWhy && { closedWhy } }),
     answer: { by, at, ...answer },
     ...(settled ? { closedAt: at } : {}) }, got.version);
   if (!w.ok) return { ok: false, why: "the alarm changed" };
+  if (reply && kind === "talk-held") await release();
   // recorded first, so it is placed once; both doors come through here
-  if (kind !== "talk-held" || by !== "account-manager") return { ok: true };
+  if (kind !== "talk-held" || by !== "account-manager"
+    || marketingReplyRow(got.record)) return { ok: true };
   const bad = await marketingActAgain(store, client, subject,
     { now: at, period: await marketingTalkPeriod(store, client, at) },
     a.words);

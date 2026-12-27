@@ -52,12 +52,14 @@ import {
   MarketingGrowthTargets, MarketingPublishedFigures,
   MarketingDailyReading, marketingDailyKey, MarketingPostReading,
   MarketingPostJudgement, MarketingLearningNote, MarketingAlarm,
+  MarketingReadFault, MarketingRunStart,
   marketingAlarmKey, MarketingTargetStanding,
   MarketingSignupOrder, MarketingSignupPayment, MarketingSignupInvoice,
   MarketingSignupAccount, MarketingEffortRow, MarketingMeeting,
   MarketingClientNumberRow, MarketingClientFile, MarketingJob,
   MarketingJobEvent, MarketingConceptPick, marketingConceptPickKey,
-  MarketingConceptMore, MarketingConceptTurn, marketingConceptMoreKey,
+  MarketingArabicAsk, MarketingConceptMore, MarketingConceptTurn,
+  marketingConceptMoreKey,
   marketingConceptTurnKey, marketingChatKey,
   MarketingStepRecord, MarketingJobReview,
   MarketingJobTest, MarketingOrderFile, marketingJobEventKey,
@@ -79,6 +81,7 @@ import {
 } from "@payroll/contract";
 import { MarketingGateRecord } from "../services/gate-record";
 import { MarketingPlanShown } from "../services/plan-shown";
+import { MarketingHeldPayment } from "../services/billing-held";
 import {
   MarketingShownOptions, marketingShownOptionsKey,
 } from "../services/shown-options";
@@ -108,6 +111,7 @@ export const MARKETING_COLLECTIONS = {
   "plan-approval": def(MarketingPlanApproval, (r) => r.id),
   "top-up": def(MarketingTopUp, (r) => r.id),
   charge: def(MarketingCharge, (r) => r.id),
+  "held-payment": def(MarketingHeldPayment, (r) => r.id),
   "processed-event": def(MarketingProcessedEvent, (r) => r.id, true),
   "provider-funding": def(MarketingProviderFunding, (r) => r.period),
   piece: def(MarketingPiece, (r) => r.id),
@@ -235,6 +239,8 @@ export const MARKETING_COLLECTIONS = {
   "post-judgement": def(MarketingPostJudgement, (r) => r.post, true),
   "learning-note": def(MarketingLearningNote, (r) => r.week, true),
   alarm: def(MarketingAlarm, marketingAlarmKey),
+  "read-fault": def(MarketingReadFault, (r) => r.id),
+  "run-start": def(MarketingRunStart, (r) => r.id),
   // A question from one agent to a colleague, and the answer.
   consult: def(MarketingConsult, (r) => r.id),
   standing: def(MarketingTargetStanding,
@@ -257,6 +263,8 @@ export const MARKETING_COLLECTIONS = {
   // One more set of five, once for each job (LEDGER 4rf).
   "concept-more": def(MarketingConceptMore, marketingConceptMoreKey, true),
   // Which of the two a set of ideas got: the pick or the ask.
+  // A claimed question to the manager on an Arabic text, written once.
+  "arabic-ask": def(MarketingArabicAsk, (r) => r.id, true),
   "concept-turn": def(MarketingConceptTurn, marketingConceptTurnKey, true),
   "job-review": def(MarketingJobReview,
     (r) => `${r.jobNumber}/${r.artifact}/${r.id}`, true),

@@ -7,7 +7,7 @@ import path from 'node:path';
 import { readOrder } from './card-record.mjs';
 import { intakePictures } from './client-pictures.mjs';
 import { openRows } from './held-rows.mjs';
-import { fileRemade, makeSpent, roundOf } from './picture-remake.mjs';
+import { fileRemade, normalSpent, roundOf } from './picture-remake.mjs';
 
 /** What the held row tells the account manager. */
 export const FREES = 'It is freed by the client\'s own photo, sent in the '
@@ -16,6 +16,10 @@ export const FREES = 'It is freed by the client\'s own photo, sent in the '
 /** The matter of the step's own hold, where no talk is what holds it: a
  * row apart from the talk's, so neither hides or lifts the other. */
 export const refusedMatter = (step) => `${step}/picture-refused`;
+/** The matter a release of `matter` reaches: the refused picture's row is
+ * its talk's too, so that releasing it buys the make its ruling asks. */
+export const talkMatter = (matter) => matter
+  .replace(/\/picture-refused$/, '/picture');
 
 /** A usable photo of the client's that the step has not yet carried. */
 function photoFor(order, step) {
@@ -31,7 +35,7 @@ export function photoWaits(file, step, jobNumber) {
   const order = readOrder(file);
   return openRows(file, jobNumber)
     .some((r) => [`${step}/picture`, refusedMatter(step)].includes(r.matter))
-    && makeSpent(order, step) && Boolean(photoFor(order, step));
+    && normalSpent(order, step) && Boolean(photoFor(order, step));
 }
 
 /** Files the client's photo as the step's picture, where there is one. */

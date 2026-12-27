@@ -62,7 +62,7 @@ test('the plan writer\'s own line is its turn', async (t) => {
   const plan = JSON.parse((await base.ask({ name: 'adjust', task:
     'Apply every adjustment', system: '' })).text);
   const d = deps(entries(), { review: () => ((n += 1) > 1
-    ? { score: 95, adjustments: [] }
+    ? { score: 95, adjustments: [], words: 'It holds up now.' }
     : { score: 60, adjustments: [{ what: 'x', where: 'press',
       rule: 'way back' }] }),
   adjust: () => ({ ...plan, answer: 'I added a way back on press.' }) });
@@ -86,7 +86,8 @@ test('a judging talk opens on the judge\'s finding, not a label',
     { maker: 'logo-designer', say: async () => 'I have it.' });
     const media = await mediaTalk({ a: { job: 'J-1', step: 'cut',
       out: path.join(dir, 'r.md'), role: 'creative-director',
-      maker: 'graphic-designer', media: ['x/film.mp4'] }, returned: true,
+      maker: 'graphic-designer', media: ['x/film.mp4'],
+      piece: 'item-1' }, returned: true,
     text: 'The cut lands late.', say: async () => 'I have it.' });
     for (const t of [talk, media.talk]) {
       assert.deepEqual(t.turns.map((x) => [x.kind, x.by === t.to]),

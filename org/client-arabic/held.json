@@ -899,6 +899,10 @@
    ]
   },
   "social": {
+   "lines.not-changed": [
+    "We did not make this change. Your piece is as it was. ",
+    "It goes out only when you approve it."
+   ],
    "month.learnt": [
     "What we have learnt about how you like things"
    ],

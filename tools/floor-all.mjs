@@ -29,6 +29,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 import 'tsx';
 import fs from 'node:fs';
 import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
+import { floorRow } from './lib/floor-row.mjs';
 import { holdRuled, orderFileOf, underOrder }
   from './lib/floor-hold.mjs';
 import { held } from './lib/talk-ruling.mjs';
@@ -160,7 +161,12 @@ async function rubricStep(a, seat, judge) {
 }
 
 export async function main(argv) {
+  // a thrown call ends the command with its one row
   const a = parseArgs(argv);
+  return floorRow(a, () => judged(a));
+}
+
+async function judged(a) {
   const ev = evidenceNow();
   await ensureReferences({ pack: ['creative-director'],
     guidelines: true, evidence: true, pictures: splitRefused(
@@ -219,7 +225,7 @@ export async function main(argv) {
       seats: judgeSeats({ job: a.job }) },
     shuffleFor: (i) => shuffler(a.seed === undefined
       ? undefined : Number(a.seed) + i),
-    input: { kind: a.kind, subject: a.subject,
+    input: { job: a.job, kind: a.kind, subject: a.subject,
       version: pictureVersion(a.ours[0]), ours: a.ours.map(file), pictures,
       evidence, live, unreachable: refusedIds,
       arabic: a.arabic === 'yes',

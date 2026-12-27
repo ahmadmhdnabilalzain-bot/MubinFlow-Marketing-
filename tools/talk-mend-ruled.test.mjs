@@ -1,5 +1,6 @@
 // A ruled fault on the app's look talks (lib/talk-seats.mjs, mendTalk):
 // the maker is handed the ruling's words, and only new work acts it.
+import { REFUSED } from './lib/ruled-order.mjs';
 import './lib/ts-load.mjs';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
@@ -23,7 +24,8 @@ async function run(made, seen = () => [FAULT]) {
     remake: async (list) => { lists.push(list); return made(list); } });
   return { talk: talks[0], lists };
 }
-const handed = (lists) => lists.some((l) => l.includes(ORDER));
+const handed = (lists) => lists.some((l) => l.some((x) =>
+  String(x).startsWith(`${ORDER}\n\n${REFUSED}\n`)));
 
 test('a maker that changes nothing is handed the ruling, not acted',
   async () => {

@@ -14,7 +14,7 @@ import {
 import { MARKETING_TALK_ROUNDS } from "@payroll/contract";
 import { marketingRefuse, type MarketingStoreOps } from "../ports";
 import { marketingToolEscalate } from "./toolhost-misc";
-import { marketingFindDoc } from "./toolhost-moves";
+import { marketingFindDoc, marketingRunAt } from "./toolhost-moves";
 import type { MarketingToolEnv } from "./toolhost-types";
 
 type Revision = Partial<Omit<MarketingEnvelope, "status">>;
@@ -30,7 +30,7 @@ export async function marketingRevision(env: MarketingToolEnv,
   const { run } = env;
   const ref = { artifact: e.artifact, version: e.version - 1 };
   const got = run.step.kind === "submit" && e.version > 1
-    ? await marketingFindDoc(tx, run.client, ref, run.step) : null;
+    ? await marketingFindDoc(tx, run.client, ref, marketingRunAt(run)) : null;
   const before = got?.record;
   // a draft of a returned version still holds what was handed back
   const held = before?.envelope.status === "draft"
@@ -63,7 +63,7 @@ export async function marketingThirdReturn(env: MarketingToolEnv,
   i: MarketingSignoffDecideInput) {
   if (i.decision !== "return" || i.kind !== "sign-off") return null;
   const got = await marketingFindDoc(env.ports.store, env.run.client,
-    i.ref, env.run.step);
+    i.ref, marketingRunAt(env.run));
   if (!got || (got.record.envelope.returns ?? 0)
     < MARKETING_TALK_ROUNDS) return null;
   const lead = MARKETING_AGENTS.find((a) => a.id === env.run.agent)

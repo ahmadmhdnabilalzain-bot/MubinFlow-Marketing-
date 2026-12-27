@@ -14,7 +14,8 @@ import { fileURLToPath } from 'node:url';
 import { ensureReferences } from './lib/ensure-references.mjs';
 import { flat } from './lib/horizonx-catalogue.mjs';
 import { meteredSay } from './lib/judge-talk.mjs';
-import { pairTalk, stopIfRuled, versionOf } from './lib/pair-talk.mjs';
+import { noNewPiece, pairTalk, stopIfRuled, versionOf }
+  from './lib/pair-talk.mjs';
 import { keepJson, readKept } from './lib/talks.mjs';
 import {
   clip, judgePrompt, normalisePair, orders, overall, parseJudgement,
@@ -105,13 +106,14 @@ async function round(d, p, rival, ours, n, oursIsA) {
 
 /** Files the pair's verdict, keeping its talk, and runs the talk with the
  * maker: the judge's reasons are answered, not only filed. */
-export async function fileBeat(file, v, say) {
+export async function fileBeat(file, v, say, ours, theirs = '') {
   const { talks, ruledOn } = readKept(file, {});
   keepJson(file, { ...v, ...(talks ? { talks } : {}),
     ...(ruledOn ? { ruledOn } : {}) });
   const passed = v.outcome === 'ours';
-  return stopIfRuled(await pairTalk(file, v, {
-    maker: 'web-developer', say, job: JOB, passed,
+  return stopIfRuled(await pairTalk(file, v, { job: JOB,
+    maker: 'web-developer', say, passed, text: ours,
+    rival: { text: theirs },
     channel: 'interface-beat', handed: `verdict of ${v.date}`,
     words: passed ? 'the blind judge found ours the better'
       : `the blind judge found: ${v.rounds.map((r) => r.reason)
@@ -121,6 +123,12 @@ export async function fileBeat(file, v, say) {
 async function judgePair(d, p, claims, base) {
   const rival = rivalText(root, p.rival, claims);
   const { text: ours, version } = await oursOf(p.ours, base);
+  const waits = noNewPiece(J(verdictPath(p.id)), { version });
+  if (waits) {
+    console.log(`${p.id}: ${waits}`);
+    process.exitCode = 1;
+    return null;
+  }
   const [first, second] = orders(d.shuffle);
   const rounds = [await round(d, p, rival, ours, 1, first),
     await round(d, p, rival, ours, 2, second)];
@@ -129,7 +137,7 @@ async function judgePair(d, p, claims, base) {
     outcome: overall(rounds), model: rounds[0].model,
     costUsd: rounds.reduce((s, r) => s + r.costUsd, 0) };
   await fileBeat(J(verdictPath(p.id)), v,
-    meteredSay({ job: JOB, step: 'interface-beat' }));
+    meteredSay({ job: JOB, step: 'interface-beat' }), ours, rival);
   return v;
 }
 
@@ -168,6 +176,7 @@ export async function main(argv) {
   try {
     for (const p of pairs) {
       const v = await judgePair(d, p, claims, base);
+      if (!v) continue;
       console.log(`${p.id}: ${v.outcome}; ours ${v.rounds.map((r) => r.ours)
         .join('/')} vs ${v.rounds.map((r) => r.rival).join('/')}; USD `
         + `${v.costUsd.toFixed(3)}`);

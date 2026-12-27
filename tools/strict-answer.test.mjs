@@ -34,12 +34,12 @@ test('the object alone is read by its fields', () => {
   }
 });
 
-test('beside words it counts only through its own verdict', () => {
+test('beside words only a fault with its verdict counts', () => {
   assert.deepEqual(kinds(lists, besides(CLEAN)), all(7));
   assert.deepEqual(kinds(readSaid, besides(YES)), all(7));
-  for (const a of besides({ ...CLEAN, verdict: 'pass' })) {
-    assert.equal(lists(a).kind, 'passed', a);
-  }
+  // a pass with words beside it is unread, whatever it says of itself
+  assert.deepEqual(kinds(lists, besides({ ...CLEAN, verdict: 'pass' })),
+    all(7));
   for (const a of besides({ settled: false, words: 'Mend it.',
     verdict: 'fault' })) assert.equal(readSaid(a).kind, 'no', a);
   const wrong = [{ ...CLEAN, verdict: 'fault' },
@@ -154,7 +154,7 @@ test('only the named tags are unwrapped; a verdict in any case', () => {
     assert.equal(lists(inside).kind, 'unreadable', tag);
   }
   assert.equal(lists(`<draft>${say({ ...CLEAN, verdict: 'Pass' })}</draft>`)
-    .kind, 'passed');
+    .kind, 'unreadable');
   assert.equal(lists({ ...CLEAN, verdict: 'PASS' }).kind, 'passed');
   assert.equal(lists({ ...CLEAN, verdict: 'passed' }).kind, 'unreadable');
 });

@@ -3,12 +3,15 @@
 // the real adapters of the host, keeps the order in the service's own
 // records, and queues one plain message when the order reaches a client
 // step, starts work, or is whole. No step waits on a person of ours.
-import { marketingTalkReleased,
-  marketingTalksHeldTold } from "@payroll/marketing/marketing";
+import {
+  marketingTalkReleased,
+  marketingTalksHeldTold, marketingTalkWoken,
+} from "@payroll/marketing/marketing";
 import {
   changeMark, restMinutes, tellDelay, tellStillTrying, talkAnswered,
   unchanged,
 } from "./stops";
+import { clearMatter, FREES, freed, stoppedMatter } from "./team-matter";
 import { timePhrase } from "./step-times";
 import { marketingClientLine } from "@payroll/contract";
 import { queueClientMessage } from "./client-messages";
@@ -142,15 +145,36 @@ async function say(e: JobEnv, o: SearchOrder, id: string, at: string) {
     key: `search/${o.id}/${id}`, kind: "stage", at, en: w.en, ar: w.ar });
 }
 
+/** A seat that fell silent on the order's talk is due: the order goes on
+ * in this pass, resting or not, and that seat is asked. */
+async function woke(e: JobEnv, o: SearchOrder, at: string) {
+  let any = false;
+  if (o.asking) {
+    const next = await marketingTalkWoken(e.host.ports.store, o.client,
+      o.asking, at);
+    if (next !== o.asking) [o.asking, any] = [next, true];
+  }
+  for (const [i, t] of (o.talks ?? []).entries()) {
+    const next = await marketingTalkWoken(e.host.ports.store, o.client, t,
+      at);
+    if (next !== t) { o.talks![i] = next; any = true; }
+  }
+  if (!any) return false;
+  if (o.stuck) release(o);
+  await e.records.put(COLLECTION, keyOf(o.client, o.id), o);
+  return true;
+}
+
 async function one(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
-  at: string, out: JobRan[]) {
+  at: string, out: JobRan[], again: boolean) {
   const was = o.done.length;
   if (o.talks) {
     o.talks = await Promise.all(o.talks.map((t) =>
       marketingTalkReleased(e.host.ports.store, o.client, t)));
   }
   const r = await tick(o, { ...p, tell: outbox(e), heard: heard(e),
-    held: (client) => deliveryHold(e, client, o.id), ...memory(e) }, at,
+    held: (client) => deliveryHold(e, client, o.id), ...memory(e),
+    talkStore: e.host.ports.store }, at,
     p.rules);
   await marketingTalksHeldTold(e.host.ports.store, o.client, o.talks ?? [],
     `search order ${o.id}`, at, "search");
@@ -171,12 +195,14 @@ async function one(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
     o.stuckAt = at;
     o.mark = await changeMark(e, o.client);
   }
+  await matterOf(e, o, at);
   await e.records.put(COLLECTION, keyOf(o.client, o.id), o);
   if (o.stuck) {
     // the step alone names the slot; the whole reason is the why
     out.push({ job: `search-order:${o.id}`, slot: o.stuck.split(":")[0]!,
       state: "gave-up", why: o.stuck });
-    await tellStop(e, o, at);
+    // a stop the client has heard of is not told again at each asking
+    if (!again) await tellStop(e, o, at);
   }
   else if (r.held) {
     out.push({ job: `search-order:${o.id}`, slot: nextStep(o)!.id,
@@ -211,13 +237,25 @@ async function tellStop(e: JobEnv, o: SearchOrder, at: string) {
       time: timePhrase(restMinutes(0)) });
 }
 
+const matterKey = (o: SearchOrder) =>
+  `${o.client}/triage/search-order:${o.id}/stuck`;
+
+/** The team's matter of a stuck order, cleared once it goes on. */
+const matterOf = (e: JobEnv, o: SearchOrder, at: string) => (o.stuck
+  ? stoppedMatter(e, matterKey(o), { client: o.client, order: o.id,
+    kind: "triage", at, reasons: [`search-order:${o.id} stopped: ${o.stuck}`,
+      FREES] })
+  : clearMatter(e, matterKey(o)));
+
 /** A stuck order rests, then has one more try by itself. */
 async function rested(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
   at: string): Promise<boolean> {
   // an order stuck before this rule starts its rest now
   const since = o.stuckAt ?? (o.stuckAt = at);
   const due = Date.parse(since) + restMinutes(o.stops ?? 0) * 60_000;
-  const answered = await talkAnswered(e, o.client, since);
+  // an answered talk, or the matter marked done, ends the rest
+  const answered = await talkAnswered(e, o.client, since)
+    || await freed(e, matterKey(o), since);
   let go = answered || Date.parse(at) >= due;
   // after a week of rest, only a change is worth paying for again
   if (go && !answered && await unchanged(e, o.client,
@@ -244,8 +282,9 @@ export async function searchJobs(e: JobEnv, _row: JobRow, client: string,
         // read again, now that no act can change it under us
         const o = await e.records.get<SearchOrder>(COLLECTION, key)
           ?? value;
-        if (o.stuck && !await rested(e, p, o, at)) return;
-        if (nextStep(o)) await one(e, p, o, at, out);
+        const again = await woke(e, o, at);
+        if (!again && o.stuck && !await rested(e, p, o, at)) return;
+        if (nextStep(o)) await one(e, p, o, at, out, again);
         if (weeksDue(o, at).length > 0) await weekly(e, p, o, at, out);
       });
     } catch (x) {

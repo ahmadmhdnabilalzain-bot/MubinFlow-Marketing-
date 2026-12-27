@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { sharedMarks } from './lib/shared-lists.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TEST_RUN = new RegExp("(^|/)tools/[^/]+\\.test\\.mjs$"
@@ -19,8 +20,8 @@ const TEST_RUN = new RegExp("(^|/)tools/[^/]+\\.test\\.mjs$"
   + "|^vitest\\.journeys\\.config\\.ts$");
 
 /** Each file that differs from the last commit, new ones included (not
- * the ignored), with a mark of what it holds now; empty outside a
- * repository. */
+ * the ignored, but for the shared lists), with a mark of what it holds
+ * now; empty outside a repository. */
 function dirty(root) {
   const git = (...a) => execFileSync('git', a,
     { cwd: root, encoding: 'utf8', stdio: 'pipe' }).split('\0');
@@ -29,12 +30,12 @@ function dirty(root) {
     names = [...git('diff', '--name-only', '-z', 'HEAD'),
       ...git('ls-files', '--others', '--exclude-standard', '-z')];
   } catch { return new Map(); }
-  return new Map(names.filter(Boolean).map((n) => {
+  return new Map([...sharedMarks(root), ...names.filter(Boolean).map((n) => {
     const f = path.join(root, n);
     return [n, fs.existsSync(f) && fs.statSync(f).isFile()
       ? crypto.createHash('sha1').update(fs.readFileSync(f)).digest('hex')
       : 'gone'];
-  }));
+  })]);
 }
 
 /** No test file of a tools run may take longer: a stuck one is named. */
@@ -48,7 +49,10 @@ export const limited = (args) => args.flatMap((a) => a === '--test'
 export function withTmp(cmd, args, { base = os.tmpdir(), env = process.env,
   stdio = 'inherit' } = {}) {
   const dir = fs.mkdtempSync(path.join(base, 'mf-'));
-  const child = spawn(cmd, args, { stdio, env: { ...env, TMPDIR: dir } });
+  // paid records stay in this folder too, never the home folder's
+  const child = spawn(cmd, args, { stdio, env: { ...env, TMPDIR: dir,
+    MARKETING_PAID_JOBS: env.MARKETING_PAID_JOBS
+      ?? path.join(dir, 'paid-jobs') } });
   const pass = (s) => child.kill(s);
   const signals = ['SIGINT', 'SIGTERM', 'SIGHUP'];
   for (const s of signals) process.on(s, pass);

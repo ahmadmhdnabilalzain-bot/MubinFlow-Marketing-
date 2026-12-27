@@ -15,6 +15,7 @@
 // It alone files and removes a talk's held row: one a talk, its matter the
 // talk's id (what a release reopens). 'none' or 'closed': go on. Held:
 // TalkHeld is thrown, the row in `.held`.
+import { failing } from './talk-held.mjs';
 import { atHomeIfNone } from './talk-home.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -24,6 +25,7 @@ import { afterTalk, doorsRow, joinRows, sameHold }
   from './held-join.mjs';
 import { heldError, heldRow } from './held-row.mjs';
 import { changeRows, orderRows } from './held-rows.mjs';
+import { owedCheck } from './talk-asker.mjs';
 import { due, woken } from './talk-due.mjs';
 import { handUps, managerOwes } from './talk-manager.mjs';
 import { held, silentHeld } from './talk-ruling.mjs';
@@ -88,7 +90,7 @@ async function close(talks, id, o, save, at) {
 }
 
 /** Why the talk still holds the matter; undefined where it does not. */
-const stays = (t) => (held(t)
+export const stays = (t) => (held(t) || failing(t)
   || (t.state !== 'confirmed' && (ruled(t) || t.state !== 'open'))
   ? talkProblems([t])[0] : undefined);
 
@@ -152,8 +154,10 @@ function rowsOf(o) {
       (r) => (theirs(id, talk)(r) ? afterTalk(r) : r)) };
 }
 
-export const waitsFor = (t) => (t.ruler && (managerOwes(t)
-  || !t.turns.some((x) => x.kind === 'ruling')) ? t.ruler : t.to);
+/** The seat a row goes to: the one the last turn names, else who waits. */
+export const waitsFor = (t) => t.turns.at(-1)?.row ?? (t.ruler
+  && (managerOwes(t) || !t.turns.some((x) => x.kind === 'ruling'))
+  ? t.ruler : t.to);
 
 /** The one row of a hold, filed once; it says how often the matter has
  * since gone up past a silent manager. `more`: { talk, reason } and
@@ -177,6 +181,19 @@ export const noteTalk = (t, o, matter) => note(rowsOf(o), o, matter,
   waitsFor(t), `talk ${t.id} is held: ${talkProblems([t])[0]}`, handUps(t),
   { ...o.keep, talk: t.id, ...(o.reason && { reason: o.reason }) });
 
+/** The row of a talk something other than a seat holds says what does:
+ * `since` is when that began, and stays while it lasts. */
+export function noteStuck(t, o, why) {
+  const rows = rowsOf(o);
+  const now = new Date().toISOString();
+  // a reason of the talk's own, beside the door's: it goes when the talk
+  // lets go, and `since` is when the first such reason began
+  const row = heldRow({ order: o.order, matter: t.id, seat: t.to,
+    why: `talk ${t.id} ${why}.`, at: now, talk: t.id, owner: 'talk',
+    since: now });
+  if (!rows.join(row)) rows.put(row);
+}
+
 /** A talk file nobody can read holds, and the alarm says which. */
 export const noteUnreadable = (name, why, o) => note(rowsOf(o), o, name,
   'operations-manager', `talk file ${name} cannot be read: ${why}`);
@@ -197,8 +214,16 @@ export async function unfinished(o) {
   // the rows follow the talks: one for each that holds, none for the rest
   for (const t of mine()) {
     const why = taken.has(t.id) ? stays(t)
-      : (held(t) ? talkProblems([t])[0] : undefined);
+      : (held(t) || failing(t) ? talkProblems([t])[0] : undefined);
     if (why === undefined) {
+      // work nobody has read keeps its row, also once the clock woke it:
+      // the run goes on to ask, and a run that never comes is not silent
+      if (owedCheck(t)) {
+        note(rows, { ...o, at }, key(t.id), waitsFor(t),
+          `${o.matter} is held: the new work is not read yet`, 0,
+          { talk: t.id, owner: 'door' });
+        continue;
+      }
       rows.drop(key(t.id), t.id);
       continue;
     }
@@ -206,7 +231,11 @@ export async function unfinished(o) {
       `${o.matter} is held: ${why}`, handUps(t),
       // these words are the talk's: the door's own take their place
       { talk: t.id, owner: 'door' });
-    first ??= row;
+    // a failed make whose time has come has its row and stops no one: the
+    // caller's own run is the next try
+    if (!(failing(t) && !held(t) && at() >= (t.notBefore ?? ''))) {
+      first ??= row;
+    }
   }
   if (first) {
     throw Object.assign(heldError(first), { name: 'TalkHeld' });

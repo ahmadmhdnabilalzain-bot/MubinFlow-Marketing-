@@ -134,7 +134,7 @@ export async function returnedCopy(order, given, before, seats) {
   const ar = given.concept.headline.ar || homeH1(before.body);
   const f = { ...given, concept: { ...given.concept,
     headline: { ...given.concept.headline, ar } } };
-  const all = pointsOf(envelope);
+  const all = pointsOf(envelope, order);
   const asked = all.length ? [...all, ...ruled(f, before.body)] : [];
   const exact = asked.length ? await exactEdits(ctx, f, before.body, asked,
     version) : { edits: [], proposals: [], write: [], ask: [], keep: [] };

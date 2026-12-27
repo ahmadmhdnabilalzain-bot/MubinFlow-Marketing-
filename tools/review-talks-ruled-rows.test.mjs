@@ -1,5 +1,6 @@
 // A talk ruled against its work hands the maker the ruling; only work that
 // changed is filed as acted. A ruled picture is made once more, not dropped.
+import { wordsOf } from './lib/refused-testkit.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -47,7 +48,7 @@ test('a ruling against buys one new picture, told the ruling', async () => {
     await reviewTalk(o.ctx,
       { version: `v${n}`, ok: false, points: ['the light is flat'] });
   }
-  assert.deepEqual(o.made, [[ORDER]]);
+  assert.deepEqual(o.made.map((r) => r.map(wordsOf)), [[ORDER]]);
 });
 
 test('concept edit: a ruling buys one edit, told the ruling', async () => {
@@ -71,7 +72,8 @@ test('concept edit: a ruling buys one edit, told the ruling', async () => {
       if (isRuled) told.push(...list);
       return [{ id: 'a', headline: `try ${n}` }];
     } });
-  assert.deepEqual(told, [`The ruling to follow: ${ORDER}`]);
+  assert.deepEqual(told.map(wordsOf),
+    [`The ruling to follow: ${ORDER}`]);
   assert.deepEqual(got, [{ id: 'a', headline: `try ${n}` }]);
 });
 

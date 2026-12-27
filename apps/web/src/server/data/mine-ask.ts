@@ -1,7 +1,8 @@
 // What waits for the client: the queue service's own answer, newest
 // first, each document or piece with what is needed to show it as it
 // will appear. The queue decides who is asked; nothing here does.
-import { clientHeld, postHeld } from "../made-work";
+import { clientHeld } from "../made-work";
+import { docWaits, postWaits } from "../talk-shut";
 import { documentsOf } from "./docs";
 import { catalogue, no, seatFor, yes, type Result } from "./common";
 import { services } from "../services";
@@ -70,7 +71,7 @@ export async function asksOf(seat: Seat, client: string):
   for (const e of list) {
     const p = e.prepared;
     if (e.kind === "document") {
-      if (unpaid) continue;
+      if (unpaid || await docWaits(store, client, p.artifact)) continue;
       const held = p.document as { body?: Record<string, unknown> } | null;
       out.push({ type: "document", id: e.id, artifact: p.artifact,
         name: catalogue(p.artifact).name, version: p.version,
@@ -80,7 +81,7 @@ export async function asksOf(seat: Seat, client: string):
         why: e.why.message, sort: dates.get(e.id) ?? "" });
       continue;
     }
-    if (p.payload?.type === "post" && await postHeld(store, client,
+    if (p.payload?.type === "post" && await postWaits(store, client,
       p.payloadRecord as never)) continue;
     const post = p.payload?.type === "post" ? postOf(p.payloadRecord, back)
       : null;
@@ -108,7 +109,7 @@ export async function pieceOf(seat: Seat, client: string, id: string):
   if (!s.ok) return s;
   const g = await s.value.ports.store.get(client, "post", id);
   const held = g.ok
-    && await postHeld(s.value.ports.store, client, g.record);
+    && await postWaits(s.value.ports.store, client, g.record);
   const post = g.ok && !held
     ? postOf(g.record, await returnsOf(s.value, client))
     : null;

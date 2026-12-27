@@ -7,7 +7,7 @@ import { marketingPictureNames } from "./consent-pictures";
 import { marketingPicturesMissed, marketingReadSaid }
   from "./consent-said";
 import {
-  marketingIntakeAsked, marketingIntakeJudged,
+  marketingIntakeAsked, marketingIntakeRuled, marketingIntakeJudged,
 } from "./talks-n";
 import {
   marketingChatKey, marketingChatSplit, type MarketingIntakeChatState,
@@ -64,6 +64,7 @@ import {
   type MarketingWatchVerdict,
 } from "./intake-chat-watch";
 import { marketingHeldLine } from "./intake-held-line";
+import { marketingStoredOnce } from "./chat-once";
 import { marketingWatched } from "./intake-watch-talk";
 
 type State = MarketingIntakeChatState;
@@ -115,7 +116,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
       const same = now.ok
         ? JSON.stringify(now.record) === JSON.stringify(base)
         : base === null;
-      return same ? marketingKeepRecord(tx, st.client, "intake-chat", st, key)
+      return same ? marketingKeepRecord(tx, st.client, "intake-chat",
+        marketingStoredOnce(st, base), key)
         : marketingRefuse("changed", "the chat moved on meanwhile; "
           + "read it again and say it once more");
     });
@@ -138,12 +140,14 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
   async function review(st: State, at: string, words?: string) {
     d.step?.("checking-brief");
     const talk = { client: st.client, order: st.order, at };
-    const { open, silent } = await marketingIntakeAsked(d.ports.store,
-      { ...talk, words });
+    const work = reviewInput(
+      await marketingWithoutRemoved(d.profile, st));
+    const asked = await marketingIntakeAsked(d.ports.store,
+      { ...talk, words, work });
+    if (asked.unread) return { error: asked.unread };
+    const { open, silent } = asked;
     if (silent) return { silent: true as const };
-    const input = { ...reviewInput(
-      await marketingWithoutRemoved(d.profile, st)),
-    ...(open.length ? { open } : {}) };
+    const input = { ...work, ...(open.length ? { open } : {}) };
     const ask = () => d.reviewer(input).catch(asError);
     let v = await ask();
     // a verdict on open points carries the reviewer's own words, and a
@@ -157,7 +161,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     if (v instanceof Error) return { error: v.message };
     // the reviewer's verdict moves its talk with the onboarding agent
     const j = await marketingIntakeJudged(d.ports.store, { ...talk,
-      enough: v.enough, gaps: v.gaps, words: v.words }, d.ruler)
+      enough: v.enough, gaps: v.gaps, words: v.words, made: words, work },
+    d.ruler)
       .catch(asError);
     if (j instanceof Error) return { error: j.message };
     const r: MarketingIntakeReview = { enough: j.enough,
@@ -273,16 +278,19 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     if (g.length > 0) { r.notice = `not ready: ${g.join("; ")}`;
       return "again"; }
     const v = await review(r.cur, at, t.words);
+    const ruled = () => marketingIntakeRuled(d.ports.store, r.cur.client,
+      r.cur.order);
     if ("silent" in v) {
       r.notice = "the reviewer's points are still open: give `words`: all "
-        + "you changed for them";
+        + `you changed for them.${await ruled()}`;
       return "again";
     }
     if ("error" in v) { r.notice = `the reviewer failed: ${v.error}`;
       return "stop"; }
     r.cur = v.state;
     if (!r.cur.ready) { r.notice = `the reviewer says not enough: ${
-      r.cur.review!.gaps.join("; ") || v.held}`; return "again"; }
+      r.cur.review!.gaps.join("; ") || v.held}.${await ruled()}`;
+      return "again"; }
     return "on";
   }
 
@@ -302,9 +310,11 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
       ? marketingLogoUnsaid(t.say, r.cur.deliverables) : t.say;
     const told2 = secret || t.secretSeen
       ? `${MARKETING_SECRET_SAID} ${say}` : say;
-    const next = { ...r.cur, turns: [...kept,
-      ...marketingWordTurns("agent" as const, told2, at),
-      ...marketingWordTurns("agent" as const, back, at)] };
+    const answers = d.answers?.();
+    const said = [...marketingWordTurns("agent" as const, told2, at),
+      ...marketingWordTurns("agent" as const, back, at)]
+      .map((x) => (answers?.length ? { ...x, answers } : x));
+    const next = { ...r.cur, turns: [...kept, ...said] };
     delete (next as { notice?: string }).notice;
     if (r.sa && r.sa !== before) {
       const w = await d.social!.write(r.cur.client, r.cur.order, r.sa);

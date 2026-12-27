@@ -71,16 +71,17 @@ test('4qf: a prompt that cannot be cut to the target by loose '
 
 test('4qh: a fail has three rounds, and the writer is told the two '
   + 'worst falls in plain words, not the verdict\'s JSON', async () => {
-  assert.equal(1 + REVISIONS.floor, 3);
+  // two paid pictures ever (lead's ruling on 5ef): one remake
+  assert.equal(1 + REVISIONS.floor, 2);
   const bad = (round) => ({ ...verdict('back', round), falls: [
     { criterion: 'type', ours: 3, floor: 5 },
     { criterion: 'depth', ours: 1, floor: 6 },
     { criterion: 'space', ours: 4, floor: 5 }] });
-  const s = seams({ verdicts: [bad(1), bad(2), verdict('pass', 3)] });
+  const s = seams({ verdicts: [bad(1), verdict('pass', 2)] });
   const row = await run(s);
   assert.equal(row.outcome, 'passed');
-  assert.equal(row.rounds, 3);
-  assert.equal(s.calls.image, 3);
+  assert.equal(row.rounds, 2);
+  assert.equal(s.calls.image, 2);
   const back = s.calls.tasks[1].split('went back. Fix every')[1];
   const items = back.split('\n').filter((l) => /^\d+\. /.test(l));
   assert.equal(items.length, 3, 'every fall is told (4za)');
@@ -96,7 +97,7 @@ test('4qh: no money figure stops the run; at three times the estimate '
   const f = facts({}, { m, limits: { maxCostMicros: 1 },
     noticeMicros: 300_000, ledger: { cost: 0 } });
   const row = await previewOne(concept(), f, s.d);
-  assert.equal(row.rounds, 3, 'the bounded remakes end it');
+  assert.equal(row.rounds, 2, 'the bounded remakes end it');
   assert.doesNotMatch(row.reasons.join(' '), /stop|spend/);
   const b = seams({ verdicts: [verdict('pass')] });
   const next = await previewOne(concept({ id: 'council-2' }), f, b.d);
@@ -136,13 +137,13 @@ test('4qf: the summary counts calls and cost, names every held '
   const f = facts({}, { m, ledger: { cost: 0 } });
   const row = await previewOne(concept(), f, s.d);
   const sum = summaryOf([row], 1.5, { estimateUsd: 1, noticeAtUsd: 3 });
-  assert.deepEqual(sum.calls, { writer: 3, image: 3, judge: 3 });
+  assert.deepEqual(sum.calls, { writer: 2, image: 2, judge: 2 });
   assert.equal(sum.held[0].concept, 'council-1');
   assert.match(sum.held[0].reasons.join(), /fell short/);
   const file = writeSummary(f.docs, sum);
   assert.equal(path.basename(file), 'concept-preview-summary.json');
   assert.equal(read(file).costUsd, 1.5);
-  assert.match(summaryLines(sum).join('\n'), /HELD council-1 after 3/);
+  assert.match(summaryLines(sum).join('\n'), /HELD council-1 after 2/);
 });
 
 test('4qf: no concept passed gives a "none passed" outcome with the '

@@ -25,13 +25,17 @@
 // A seat that has not acted yet answers LATER (null): the talk is kept
 // as it stands, holding the work, and a later run goes on. Where the
 // answer is itself a later act, `answer` is left out.
+import { objectOf } from './strict-answer.mjs';
 import { fromList, homed, homeOf, atHome } from './talk-home.mjs';
 import { rowClosed, talkRow } from './talk-row.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
+import { writeAtomic } from './atomic-write.mjs';
+import { fileSaid, onFile } from './work-print.mjs';
 import { readAs, writeRead } from './file-lock.mjs';
 import { leaseTalk } from './talk-lease.mjs';
 import { parseJson } from './own-record.mjs';
+import { spokenOf, unsaid } from './said-words.mjs';
 import { carryOut, confirmHad, failedTries, ruling, silentHeld }
   from './talk-ruling.mjs';
 import { due, woken } from './talk-due.mjs';
@@ -75,6 +79,7 @@ const heldBy = (t) => {
       .text})` : '';
     return `${t.state}, not confirmed${why}`;
   }
+  if (onFile(t)) return `held: ${fileSaid(t)}`;
   const tries = failedTries(t);
   return `ruled and not acted on${tries ? ` (${tries})` : ''}: the ruling is "${
     t.turns ? ruledText(t) : ''}"`;
@@ -132,12 +137,9 @@ export const worded = (s) => typeof s === 'string'
 
 /** The ruling as the seat gave it, text or object; null without a flag. */
 export function ruleOf(reply) {
-  let o = reply;
-  if (typeof reply === 'string') {
-    try { o = JSON.parse(/\{[\s\S]*\}/.exec(reply)[0]); } catch {
-      return null;
-    }
-  }
+  // stands or not, a ruling counts only alone: its words send work on
+  const got = typeof reply === 'string' ? objectOf(reply) : undefined;
+  const o = got ? !got.beside && got.value : reply;
   const said = worded(o?.words) ? o.words.trim() : '';
   return typeof o?.stands === 'boolean' && said
     ? { stands: o.stands, words: said } : null;
@@ -162,9 +164,12 @@ export function takeBackOf(reply) {
 export function haveOf(reply) {
   let o = reply;
   if (typeof reply === 'string') {
-    try { o = JSON.parse(/\{[\s\S]*\}/.exec(reply)[0]); } catch {
-      return { confirmed: false, words: reply.trim(), unread: true };
-    }
+    const got = objectOf(reply);
+    // a yes counts only alone; a no may stand by words and say "fault"
+    const no = got.value?.confirmed === false
+      && String(got.value.verdict ?? '').toLowerCase() === 'fault';
+    o = got.value && (!got.beside || no) ? got.value : undefined;
+    if (!o) return { confirmed: false, words: reply.trim(), unread: true };
   }
   return { confirmed: o?.confirmed === true,
     // marks alone are no words
@@ -273,14 +278,29 @@ async function move(r, t, spec, at, file) {
     const said = await spec.again(t.turns.at(-1).text, t);
     return said === LATER ? LATER : answerOf(r, t, said, at);
   }
-  const v = await spec.read(t, t.answer);
+  // a silent asker is read again only when the clock has woken it
+  if (silentHeld(t)) return LATER;
+  let v = await spec.read(t, t.answer);
+  // a reply with no words of its own is asked once more
+  if (typeof v?.settled === 'boolean' && spokenOf(v) === undefined) {
+    const more = await spec.read(t, t.answer, { wordsWanted: true });
+    // a reader of one call a run: what it gave is what there is
+    if (more !== LATER) v = more;
+  }
   if (v === LATER) return LATER;
   if (typeof v?.settled !== 'boolean') {
     throw new Error('talk: the opener did not say settled or not');
   }
+  const said = spokenOf(v);
+  // still none: the seat is silent, and code settles nothing for it
+  if (said === undefined) {
+    await file(unsaid(t, t.asker, at()));
+    return LATER;
+  }
   return v.settled
-    ? r.marketingTalkConfirm(t, t.asker, words(v.words, t.asker), at())
-    : r.marketingTalkAgain(t, t.asker, words(v.words, t.asker), at());
+    ? r.marketingTalkConfirm(t, t.asker, words(said, t.asker), at())
+    : r.marketingTalkAgain(t, t.asker, words(said, t.asker),
+      at());
 }
 
 /** Runs one talk as far as its seats act, to its confirmation. It is

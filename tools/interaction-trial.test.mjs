@@ -179,7 +179,7 @@ test('a director who passes it leaves no fault', async (t) => {
   const { file } = built(t);
   const deps = { loop: config(), ask: async () => ({ costUsd: 0,
     text: JSON.stringify({ score: 95, adjustments: [{ what: 'x',
-      where: 'y', rule: 'z' }] }) }) };
+      where: 'y', rule: 'z' }], words: 'It reads and answers.' }) }) };
   assert.deepEqual(await trialOf({ jobNumber: 'j', order: {} }, deps,
     PLAN)(file), []);
   const [talk] = talksOf(path.dirname(path.dirname(file)));
@@ -202,4 +202,20 @@ test('ruled "stands" and unconfirmed: the trial does not go on, one row',
     assert.notEqual(talksOf(dir)[0].state, 'confirmed');
     assert.deepEqual(order.approvals.map((a) => [a.kind, a.matter]),
       [['held', talksOf(dir)[0].id]]);
+  });
+
+test('a run killed after the answer reads it back, and pays nothing',
+  async (t) => {
+    const { dir, file } = built(t);
+    let asked = 0;
+    const deps = seats(false, []);
+    const { ask } = deps;
+    deps.ask = async (c) => { if (c.files) asked += 1; return ask(c); };
+    const check = () => trialOf({ jobNumber: 'INT-t', order: {} }, deps,
+      PLAN)(file);
+    await check();
+    const talks = path.join(dir, 'interaction-trial', 'talks.json');
+    fs.rmSync(talks, { force: true });
+    await check();
+    assert.equal(asked, 1);
   });

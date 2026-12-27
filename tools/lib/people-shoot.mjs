@@ -3,6 +3,7 @@
 // the judge's words or the ruling's. A fresh moment, a picture without
 // faces or another change is bought only as a person releases it. Every
 // take is filed with its prompt and verdict as it is made.
+import { atPlace } from './paid-place.mjs';
 import { heldError } from './held-row.mjs';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
@@ -39,6 +40,7 @@ export function takeFiles(dir, what) {
   const to = path.join(dir, 'takes', sha(what));
   const at = (turn, ext) => path.join(to, `${turn}.${ext}`);
   return {
+    at: sha(what),
     filed(turn) {
       const png = fs.existsSync(at(turn, 'png'));
       const rec = fs.existsSync(at(turn, 'json'));
@@ -76,12 +78,15 @@ export async function turnTake({ turn, make, judge, files = {}, keep,
   let take = files.filed?.(turn);
   let paid = 0;
   if (!take) {
+    let made;
     try {
-      take = { ...await make(), ...(carried && { carried }) };
+      made = files.at
+        ? await atPlace(`${files.at}/${turn}`, make) : await make();
     } catch (e) {
       failed?.(e);
       throw e;
     }
+    take = { ...made, ...(carried && { carried }) };
     paid = take.costUsd ?? 0;
     files.file?.(turn, take, null);
     take.stored?.();

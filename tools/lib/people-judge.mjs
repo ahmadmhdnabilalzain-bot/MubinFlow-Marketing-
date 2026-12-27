@@ -2,6 +2,7 @@
 // of a people picture looks at the frame and at close crops of every
 // face and pair of hands at full size, and names the tells. A first
 // call finds the boxes; ffmpeg cuts them; a second call judges.
+import { byFlag, judgingObject } from './judging-object.mjs';
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -17,8 +18,9 @@ export const CROPS = 8;
 const unreadable = (why) => Object.assign(new Error(why),
   { unreadable: true });
 const json = (text) => {
-  try { return JSON.parse(/\{[\s\S]*\}/.exec(String(text))[0]); }
-  catch { throw unreadable('the judge gave no answer to read'); }
+  const got = judgingObject(String(text), byFlag('believed'));
+  if (!got) throw unreadable('the judge gave no answer to read');
+  return got;
 };
 
 const LOCATE = 'Find every face and every pair of hands in the picture. '

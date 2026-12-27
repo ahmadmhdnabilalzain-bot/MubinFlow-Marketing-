@@ -6,6 +6,7 @@
 import type {
   MarketingCouncilDraft, MarketingCouncilFamily,
 } from "@payroll/contract";
+import { marketingSpoken } from "@payroll/contract";
 import { z } from "zod";
 import { jsonOf } from "./council-prompts";
 import type { MarketingCouncilMember } from "./council-types";
@@ -58,6 +59,10 @@ export function readPairs(text: string, n: number, scoped = false):
   { pairs: [number, number][]; why: string;
     scope?: { n: number; holds: boolean; why: string }[] | undefined } {
   const said = Said.parse(jsonOf(text));
+  // a verdict with no words is no answer: nothing passes on it
+  if (![said, ...said.scope ?? []].every((x) => marketingSpoken(x.why))) {
+    throw new Error("the judge gave no words for its verdict");
+  }
   if (scoped && (said.scope === undefined || said.scope.length !== n
     || new Set(said.scope.map((x) => x.n)).size !== n
     || said.scope.some((x) => x.n < 1 || x.n > n))) {

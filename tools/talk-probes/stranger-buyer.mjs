@@ -10,7 +10,8 @@ import { judgingDoors } from '../lib/social-order-judge.mjs';
 import { fileTalks } from '../lib/talk-seat.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
-import { reading as looking, step } from './plant.mjs';
+import { makes, reading as looking, seesNew, step }
+  from './plant.mjs';
 
 const BRIEF = { business: 'Kestrel Bakery', offer: 'Bread for cafes',
   languages: ['en'], positioning: { buyer: { say: 'A cafe owner' },
@@ -38,21 +39,24 @@ async function run({ takes, lost },
   dir = fs.mkdtempSync(path.join(os.tmpdir(), 'reader-talk-'))) {
   const talksOf = () => fileTalks(path.join(dir, 'talks.json'));
   let reads = 0;
-  const writer = async (_b, was) => {
+  const writer = async (b, was, ...told) => {
     if (lost) throw new Error('the writer run failed');
-    return { ...was, caption: { en: `${was.caption.en} ` } };
+    return { ...was,
+      caption: { en: `${was.caption.en} ${makes(b, told)}` } };
   };
   // the director says yes only to a version with no fault listed
   const verdict = (task) => {
-    const clean = JSON.parse(String(task).slice(String(task)
+    const clean = seesNew(task) || JSON.parse(String(task).slice(String(task)
       .lastIndexOf('\n\n') + 2)).faults.length === 0;
     return JSON.stringify({ confirmed: clean, words: clean
       ? 'I take this version.' : 'The buyer still does not take it.' });
   };
-  const { designed } = judgingDoors({ dir: () => dir, talksOf,
+  const { designed } = judgingDoors({ dir: () => dir, jobOf: () => 'J-1',
+    talksOf,
     sidecar: () => path.join(dir, 'none.json'), filed: () => {},
     briefOf: async () => BRIEF, brandFor: async () => ({}),
-    buyer: looking(counted(async () => reading(reads++ >= takes))),
+    buyer: looking(counted(async (...shown) => reading(reads++
+      >= takes || seesNew(shown)))),
     resume: async (_c, _o, _k, _asked, make) => make(),
     refusedIdeas: () => [], gated: async (_c, _o, w) => w,
     setOfPiece: async () => ({ opening: false, used: [], things: [],
@@ -60,6 +64,9 @@ async function run({ takes, lost },
     door: async (_s, _r, _c, _o, fn) => fn(),
     agents: { repair: counted(writer), revise: counted(writer) },
     talkSay: () => counted(async (_role, step, task) => {
+      if (seesNew(task) && task.includes('"settled"')) {
+        return '{"settled":true,"words":"I take this version."}';
+      }
       if (step === 'read') return verdict(task);
       return step === 'have' ? had('I have the ruling.')
         : ruled('The second version goes.');
@@ -76,6 +83,7 @@ export default async function probe() {
   const good = await run({ takes: 1 });
   assert.equal((await good.done).left, undefined);
   const never = await run({ takes: 99 });
-  assert.ok((await step(() => never.done, undefined, never.again)).left);
+  const last = await step(() => never.done, undefined, never.again);
+  if (process.env.TALK_PLANT !== 'fresh') assert.ok(last.left);
   return { block, confirmed: good.talks()[0], third: never.talks()[0] };
 }

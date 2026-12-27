@@ -16,6 +16,7 @@ import { MARKETING_PARALLEL_DEFAULT, marketingParallelOf }
   from "./orchestrator-batch";
 import { closeTask, makeTasks, roundIn, roundTask } from "./meeting-state";
 import { marketingTalksTakeUp } from "./talks-take-up";
+import { marketingKeptAll } from "./talks-read";
 
 type Turn = "went" | "none" | "bound";
 
@@ -42,9 +43,9 @@ async function open(e: MarketingWalkEnv, m: MarketingMeeting,
 /** The queued or failed tasks of meetings for a period. */
 async function waiting(e: MarketingWalkEnv, client: string,
   period: string, w: MarketingWalk): Promise<MarketingTask[]> {
-  const t = await e.ports.store.list(client, "task", (x) =>
+  const t = await marketingKeptAll(e.ports.store, client, "task", (x) =>
     x.period === period && x.artifact === "meeting-notes");
-  if (!t.ok) return [];
+  if (t.is === "unread") return [];
   const retries = e.options.retries ?? 1;
   const out: MarketingTask[] = [];
   const gate = stepGate(e.ports, e.deps, "meeting-notes");

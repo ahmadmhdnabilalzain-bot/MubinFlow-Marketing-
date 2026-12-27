@@ -1,13 +1,19 @@
 // The held rows of a social piece (tools/lib/held-row.mjs): every piece's
 // talks carry the same ids, so a row's matter is `piece/talk`. The host
 // raises the alarm from the row; its answer is carried back here.
+import { faceAnswered } from './social-set-face.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileHeldIn } from './held-file.mjs';
 import { changeRows, openRows, orderRows } from './held-rows.mjs';
 import { sweepHeld } from './held-sweep.mjs';
+import { writeAtomic } from './atomic-write.mjs';
+import { holdIn, unreadOf } from './needed-file.mjs';
+import { talkFiles } from './talk-files.mjs';
+import { liftRead } from './talk-gate.mjs';
 import { afterRelease } from './held-join.mjs';
 import { releaseFile, releaseRow } from './talk-release.mjs';
+import { goOn, stopWish } from './wish-judge.mjs';
 
 const orderFile = (dir) => path.join(dir, 'order.json');
 const pieceFile = (dir, piece) => path.join(dir, `talks-${piece}.json`);
@@ -39,6 +45,14 @@ export function dropRows(dir, job, piece) {
 
 /** The answer to a row's alarm: its talk reopened, the row taken away. */
 export async function releasePiece(dir, job, said) {
+  if (said.matter.startsWith('set-face/')) return faceAnswered(dir, said);
+  if (said.stop || said.goOn) {
+    const file = path.join(dir, 'talks', said.matter.startsWith(
+      'comment-sort/') ? 'comment-sort.json' : 'wish-passed.json');
+    return (said.stop ? stopWish : goOn)(file, job, said);
+  }
+  // the clock only runs the step again: the row stays until it is read
+  if (said.clock && /^(wish-judge|comment-sort)\//.test(said.matter)) return;
   const [piece, ...talk] = said.matter.split('/');
   if (!talk.length || !fs.existsSync(pieceFile(dir, piece))) {
     return releaseRow(orderFile(dir), job, said);
@@ -46,6 +60,44 @@ export async function releasePiece(dir, job, said) {
   releaseFile(pieceFile(dir, piece), said.words, said.by, talk.join('/'),
     [], said.clock);
   changeRows(orderFile(dir), job, said.matter, afterRelease);
+}
+
+const PAPER = 'social-paper';
+// a broken talk file has its row from the sweep
+const LOST = /unreadable: .*/s;
+
+/** What makes of this order could not read, kept until each reads. */
+const unreadAt = (dir) => path.join(dir, 'social-paper.json');
+
+function unreadKept(dir) {
+  try {
+    return JSON.parse(fs.readFileSync(unreadAt(dir), 'utf8'));
+  } catch {
+    return {};
+  }
+}
+
+/** The files the order's makes could not read, on its one row. A file
+ * leaves it only when that file reads; the brief, when a make succeeds. */
+function paperRow(dir, job, said, made) {
+  const had = unreadKept(dir);
+  const now = Object.fromEntries(Object.entries(had).filter(([key]) => (
+    key === 'brief' ? !made : unreadOf('file', key) !== null)));
+  const found = LOST.exec(said)?.[0];
+  const key = found
+    && /^unreadable: [^\n]*? (\/.*?) cannot be read/.exec(found)?.[1];
+  // an unreadable .json has its one row from the sweep
+  const lost = key?.endsWith('.json') ? undefined : found;
+  if (lost) {
+    now[key ?? 'brief'] = `${lost}: put it back or mend it; nothing is `
+      + 'bought until then';
+  }
+  if (!lost && Object.keys(had).length === 0) return;
+  if (Object.keys(now).length) {
+    fs.mkdirSync(dir, { recursive: true });
+    writeAtomic(unreadAt(dir), `${JSON.stringify(now, null, 1)}\n`);
+  } else fs.rmSync(unreadAt(dir), { force: true });
+  holdIn(dir, job, Object.values(now), PAPER);
 }
 
 /** The make step: a held talk anywhere in the order's folder has its row
@@ -58,7 +110,13 @@ export async function heldMake(dir, job, run) {
   } catch (e) {
     fault = e;
   }
-  if (made?.ok) return made;
+  paperRow(dir, job, made?.ok ? '' : String(fault?.message
+    ?? made?.message ?? ''), made?.ok === true);
+  if (made?.ok) {
+    // a talk file that reads again ends its row on a good make too
+    liftRead(dir, talkFiles(dir));
+    return made;
+  }
   const marked = sweepHeld(orderFile(dir), job, { key: keyed });
   const rows = marked(orderRows(orderFile(dir), job));
   if (rows.length) {

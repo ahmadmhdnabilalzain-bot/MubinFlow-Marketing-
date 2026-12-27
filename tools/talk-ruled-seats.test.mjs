@@ -2,13 +2,16 @@
 // ruling's words, and only new work closes the talk.
 import { jobTalks } from './lib/had-testkit.mjs';
 import assert from 'node:assert/strict';
-import { test } from 'node:test';
+import { mock, test } from 'node:test';
 import { sheetTalk } from './lib/document-sheet-talk.mjs';
 import { readComment } from './lib/comment-reading.mjs';
 import { chooseViews } from './lib/screen-choice.mjs';
 
 const RULED = 'Name the price in dirhams.';
 const no = '{"settled":false,"words":"still open"}';
+// the checker's finding, `said` being its reply as it came
+const FOUND = { lost: ['a date'], wrong: [],
+  said: '{"lost":["a date"],"wrong":[]}' };
 const ruling = JSON.stringify({ stands: false, words: RULED });
 const have = '{"confirmed":true,"words":"I have it."}';
 const moves = (step) => (step === 'rule' ? ruling
@@ -21,7 +24,7 @@ async function sheet(change) {
   const held = { talks: jobTalks(), sheet: ['one'], save: async () => {} };
   const asked = [];
   const run = sheetTalk(held, 's/1', 'the file', {
-    check: async () => ({ lost: ['a date'], wrong: [], said: 'a date' }),
+    check: async () => FOUND,
     mend: async (_, text) => {
       asked.push(text);
       return change && text.includes(RULED) ? ['one', 'two'] : ['one'];
@@ -160,29 +163,37 @@ const dies = (done) => {
   };
 };
 
-test('screen: a run that dies after the new choice still acts', async () => {
+test('screen: a run that dies after the new choice still acts', async (t) => {
+  // a broken call is due again on the clock, ten minutes on
+  mock.timers.enable({ apis: ['Date'], now: Date.now() });
+  t.after(() => mock.timers.reset());
   const held = { rounds: [], talks: jobTalks() };
   held.save = dies(() => held.rounds.at(-1)?.views[0] === 'list');
   const d = director('vague', 1);
   const run = () => chooseViews({ name: 'P', does: 'd', screens: SCREENS },
     { held, ask: d.ask });
   await assert.rejects(run(), /the run died/);
+  mock.timers.setTime(Date.now() + 11 * 60_000);
   await run().catch(() => {});
   assert.equal(d.asked.length, 1, 'the saved choice is not paid for twice');
   assert.ok(held.talks[0].acted);
 });
 
-test('sheet: a run that dies after the mend still acts', async () => {
+test('sheet: a run that dies after the mend still acts', async (t) => {
+  // a broken call is due again on the clock, ten minutes on
+  mock.timers.enable({ apis: ['Date'], now: Date.now() });
+  t.after(() => mock.timers.reset());
   const held = { talks: jobTalks(), sheet: ['one'] };
   held.save = dies(() => held.sheet.length === 2);
   let mends = 0;
   const run = () => sheetTalk(held, 's/1', 'the file', {
-    check: async () => ({ lost: ['a date'], wrong: [], said: 'a date' }),
+    check: async () => FOUND,
     mend: async (_, text) => (text.includes(RULED)
       ? (mends += 1, ['one', 'two']) : ['one']),
     keep: (raw) => raw,
     ask: async (q) => ({ text: ofTask(q.system, q.task) }) });
   await assert.rejects(run(), /the run died/);
+  mock.timers.setTime(Date.now() + 11 * 60_000);
   await run();
   assert.equal(mends, 1);
   assert.ok(held.talks[0].acted);

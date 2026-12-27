@@ -46,6 +46,14 @@ export const KINDS: Record<string, L> = {
     + "Nothing was charged. Set the price, then tell the client",
     "عميل جاهز للدفع ولم يُحدَّد السعر. لم يُخصم أي مبلغ. حدّدوا السعر "
     + "ثم أبلغوا العميل"),
+  "notice-lost": l("A client was not told of a message: its notice "
+    + "cannot be put. Put the record right, then it goes",
+    "لم يُبلَّغ العميل برسالة لأن إشعارها لا يُرسل. أصلحوا السجل "
+    + "فيُرسل"),
+  "approved-copy": l("The copy of a document the client signed cannot "
+    + "be read. Restore it, so they can read what they approved",
+    "نسخة المستند التي وقّعها العميل لا تُقرأ. استعيدوها ليقرأ ما "
+    + "وافق عليه"),
   "port-missing": l("A paid order cannot run: something it needs is not "
     + "joined. Join it, then the order runs on",
     "طلب مدفوع لا يمكن تنفيذه لأن أداة يحتاج إليها غير مربوطة. اربطوها "
@@ -79,6 +87,8 @@ export const KINDS: Record<string, L> = {
   "client-not-told": l("A message to a client has not been sent, so "
     + "nothing is approved by silence", "لم تُرسل رسالة إلى العميل، فلا "
     + "يُعتمد شيء بالسكوت"),
+  "talk-holds-piece": l("A talk about this piece is not yet confirmed, so "
+    + "it is held", "لم يُؤكد بعد نقاش حول هذه القطعة، فهي محجوزة"),
 };
 export const kindWords = (kind: string, lang: Lang): string =>
   KINDS[kind]?.[lang] ?? kind;
@@ -88,6 +98,10 @@ export const WORDS = {
   lead: l("What is waiting for one of us, the longest first.",
     "ما ينتظر أحدنا، الأقدم أولاً."),
   open: l("Waiting", "بانتظارنا"), closed: l("Closed", "مغلقة"),
+  lostTake: l("The last take's result was lost; it may already have been "
+    + "paid. Pressing buys ONE new take.", "ضاعت نتيجة آخر محاولة، وربما "
+    + "دُفع ثمنها فعلاً. الضغط يشتري محاولة جديدة واحدة."),
+  buyTake: l("Buy one new take", "اشتروا محاولة جديدة واحدة"),
   client: l("Client", "العميل"), all: l("All clients", "كل العملاء"),
   apply: l("Show", "عرض"), order: l("Order", "الطلب"),
   piece: l("Piece", "القطعة"), recorded: l("What was recorded",
@@ -121,6 +135,8 @@ export const ACTS: Record<string, L> = {
   done: l("marked it done", "أنهاها"),
 };
 export const REFUSED: Record<string, L> = {
+  "month-closed": l("This month's work is closed; nothing was bought.",
+    "أُغلق عمل هذا الشهر؛ لم يُشترَ شيء."),
   taken: l("A colleague has this one.", "يتولاها أحد الزملاء."),
   done: l("This one is already closed.", "هذا البند مغلق."),
   changed: l("This changed since the page was read. Reload it.",

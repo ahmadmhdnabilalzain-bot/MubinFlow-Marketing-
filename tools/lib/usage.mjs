@@ -17,7 +17,10 @@
 // MF_JOBS_ROOT (clients/<C-0001>/jobs/<job>-<kind>/, LEDGER 4ki;
 // an internal job INT-<name> sits in <root>/internal/<job>/). The cap
 // is `order-file/cap.json` in the job folder: {"capUsd": 5}.
+import { STOPPED, stoppedNow } from './stop-look.mjs';
 import { noteLine } from "./usage-watch.mjs";
+import { writeAtomic } from "./atomic-write.mjs";
+import { sending } from "./paid-mark.mjs";
 import { AsyncLocalStorage } from "node:async_hooks";
 import fs from "node:fs";
 import path from "node:path";
@@ -62,7 +65,6 @@ import {
   capMicros, estimateCall, isPaid, modelOf as meterModelOf, PRICE_FILE,
   readAnswer, readRequest, usd,
 } from "./usage-meter.mjs";
-import { writeAtomic } from './atomic-write.mjs';
 
 export const USAGE_FILE = "usage.jsonl";
 export const CAP_FILE = path.join("order-file", "cap.json");
@@ -170,7 +172,7 @@ export function readCap(dir) {
 /** Writes the cap of a job into its order file. */
 export function writeCap(dir, capUsd) {
   fs.mkdirSync(path.join(dir, "order-file"), { recursive: true });
-  fs.writeFileSync(path.join(dir, CAP_FILE),
+  writeAtomic(path.join(dir, CAP_FILE),
     `${JSON.stringify({ capUsd })}\n`);
 }
 
@@ -228,6 +230,11 @@ function fail(msg) {
   refusal = msg;
   console.error(`usage refused: ${msg}`);
   throw new UsageRefusal(msg);
+}
+
+/** Every paid call passes here first: work a person stopped buys none. */
+async function refuseStopped() {
+  if (await stoppedNow()) throw new UsageRefusal(STOPPED);
 }
 
 /** Why a caller has no job folder, or { dir }; nothing is created. */
@@ -627,7 +634,14 @@ export async function gatedFetch(url, init = {}) {
   const method = init.method ?? (url instanceof Request ? url.method
     : "GET");
   const r = readRequest(href, method, bodyOf(init), init.meter);
-  if (!r) return fetch(url, init);
+  // a paid road's mark is written last, as the call leaves (paid-mark.mjs)
+  const leave = () => {
+    if (method === "POST") sending();
+  };
+  if (!r) {
+    leave();
+    return fetch(url, init);
+  }
   const held = heldReason(r);
   if (held) fail(held);
   const c = usageContext();
@@ -635,7 +649,11 @@ export async function gatedFetch(url, init = {}) {
     use: c.use,    provider: r.provider, model: modelOf(r), body: bodyOf(init),
     url: href });
   if (why) fail(`job ${c.job ?? "none"}: ${why}`);
-  if (!isPaid(r)) return fetch(url, init);
+  if (!isPaid(r)) {
+    leave();
+    return fetch(url, init);
+  }
+  await refuseStopped();
   if (r.provider === "anthropic" && r.method === "POST" && r.json) {
     pinnedBody(r.json);
   }
@@ -697,6 +715,7 @@ export async function gatedFetch(url, init = {}) {
   // the guides line alone is no answer: asked once more, both counted,
   // and the second answer is treated as the first
   for (let asks = 0; ; asks += 1) {
+    leave();
     try {
       res = await fetch(url, init);
       buf = Buffer.from(await res.arrayBuffer());
@@ -778,6 +797,8 @@ export async function gatedHttp(r) {
   return { status: res.status, headers,
     body: new Uint8Array(await res.arrayBuffer()) };
 }
+gatedFetch.marks = true;
+gatedHttp.marks = true;
 
 /** One run of a command seat; an answer that is the guides line alone is
  * asked once more, and costs what both cost. */
@@ -814,6 +835,7 @@ async function doorWords(c, dir, bar) {
  * and returns only a short list, so it carries no role's pool. `send`
  * makes the call: (system, prompt) -> { text, costUsd, units? }. */
 export async function gatedReader(spec, send) {
+  await refuseStopped();
   if (!READER_SYSTEMS.includes(spec.system)
     || spec.prompt.length > PROMPT_MAX) {
     fail("the search reader takes its own prompts only; a making or "
@@ -853,6 +875,7 @@ export async function gatedReader(spec, send) {
  * still leaves the record of the call; the answer line closes it,
  * whether the call worked or not, a failed one at cost "unknown". */
 export async function gatedCommand(spec, run) {
+  await refuseStopped();
   if (spec.provider === "anthropic") pinned(spec.model);
   // `query` is the task's words: the door retrieves passages for them
   const c = { ...usageContext(), ...defined({ query: spec.query,

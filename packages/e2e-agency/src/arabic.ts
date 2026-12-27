@@ -14,5 +14,5 @@ export async function reviewArabic() {
     `${POST.bodyAr} ${POST.ctaAr}`], audience: "Coffee drinkers in Dubai",
   channel: `Instagram caption of ${NAME_EN}`,
   intent: `${POST.hookEn} ${POST.bodyEn}` },
-  { session, model: "recorded-readers" });
+  { client: "house", session, model: "recorded-readers" });
 }

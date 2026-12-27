@@ -97,10 +97,6 @@ export function alertWords(subject: string, level: number,
     ar: a.ar + (level >= 3 ? m.ar : "") + (sensitive ? s.ar : "") };
 }
 
-const notPaused = (xs: AdsPlatform[]): Words => adsLine(
-  "ads-crisis.notPaused", { names: xs.map((x) => nameOf(x).en).join(", ") },
-  { names: xs.map((x) => nameOf(x).ar).join(AR_COMMA) });
-
 const liftedWords = (allClear: boolean): Words => adsLine(
   allClear ? "ads-crisis.liftedAll" : "ads-crisis.liftedOne");
 
@@ -258,8 +254,6 @@ async function raised(c: Ctx, found: SpikeAlarm[],
       ? alertNotStopped(nameOf(a.subject).en)
       : alertWords(a.subject, a.level, a.routeToAccountManager,
         /signals [^;]*volume/.test(a.figures)));
-    if (failed.length > 0) await tell(c, `${a.key}/pause-failed`,
-      notPaused(failed));
   }
 }
 

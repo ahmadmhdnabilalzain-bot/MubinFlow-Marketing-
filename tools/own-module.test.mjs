@@ -33,10 +33,13 @@ const page = (t) => {
     + 'height:200px;background:#123">lamp</button></body></html>');
   return { dir, file };
 };
-const run = (t, code, score = 95, mended = code, yes = true) => {
+const run = (t, code, score = 95, mended = code, yes = true,
+  odd = () => null) => {
   const { dir, file } = page(t);
   const asked = [];
   const ask = async (c) => { asked.push(c.model);
+    const got = odd(c.task);
+    if (got) return got;
     if (c.task.includes('"settled"')) {
       return { costUsd: 0, text: JSON.stringify({ settled: yes,
         words: yes ? 'Safe now.' : 'Still unsafe.' }) };
@@ -48,7 +51,8 @@ const run = (t, code, score = 95, mended = code, yes = true) => {
     }
     return { costUsd: 0, text: JSON.stringify(c.step === 'review'
       ? { score, adjustments: score >= 90 ? [] : [{ what:
-        'sharper', where: 'the lamp', rule: 'contrast' }] }
+        'sharper', where: 'the lamp', rule: 'contrast' }],
+      words: 'My verdict on the module.' }
       : { code: c.task.includes('which you follow') ? mended : code,
         words: 'I kept it and here is why.' }) }; };
   const deps = { ask, loop: config(), interact: interactionFaults,
@@ -158,7 +162,8 @@ const noted = (t, rewrite, ruling = '', silent = 0) => {
         && !silent ? 'the lamp is warmer now' : undefined });
     }
     return say({ score: 95, adjustments: reviews++ ? [] : [{ what:
-      'warmer light', where: 'the lamp', rule: 'light' }] });
+      'warmer light', where: 'the lamp', rule: 'light' }],
+    words: 'My verdict on the module.' });
   };
   const deps = { ask, loop: config(), interact: interactionFaults,
     catalogueRoot: dir, jobsRoot: dir };
@@ -219,3 +224,32 @@ test('a developer silent twice is on the talk and tells once',
     assert.equal(rows[0].order, 'INT-own');
     assert.ok(r.talks()[0].turns.some((x) => x.silent));
   });
+
+for (const [how, odd] of [['throws', () => {
+  throw new Error('the line dropped'); }], ['says nothing', () => '']]) {
+  test(`a reviewer that ${how}: the new module waits, written once`,
+    async (t) => {
+      let down = true;
+      const r = run(t, GOOD, 60, OTHER, true, (task) => (down
+        && task.includes('"ruling":') ? { costUsd: 0, text: odd() } : null));
+      await r.go().catch(() => {});
+      const talk = () => JSON.parse(fs.readFileSync(path.join(r.dir,
+        'module-talks.json'), 'utf8'))[0];
+      assert.equal(talk().acted, undefined);
+      const tries = () => talk().turns
+        .filter((x) => /^A try /.test(x.text)).length;
+      assert.equal(tries(), 1, 'the silence is no second try');
+      assert.deepEqual(catalogue(r.dir), []);
+      down = false;
+      // the clock's time has come
+      const file = path.join(r.dir, 'module-talks.json');
+      const talks = JSON.parse(fs.readFileSync(file, 'utf8'));
+      for (const x of talks[0].turns) {
+        x.at = new Date(Date.parse(x.at) - 11 * 60_000).toISOString();
+      }
+      fs.writeFileSync(file, JSON.stringify(talks));
+      assert.deepEqual(await r.go(), []);
+      assert.ok(talk().acted);
+      assert.equal(tries(), 1, 'read, never written again');
+    });
+}

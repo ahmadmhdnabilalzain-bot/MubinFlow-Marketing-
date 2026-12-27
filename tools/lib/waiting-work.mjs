@@ -5,6 +5,7 @@
 // work finishes.
 import fs from 'node:fs';
 import path from 'node:path';
+import { writeAtomic } from './atomic-write.mjs';
 
 const pack = (v) => JSON.stringify(v, function bytes(key, x) {
   const raw = this[key];
@@ -26,8 +27,8 @@ export function waitingAt(file) {
     held = pack({ waiting: true, work });
     if (!file) return;
     fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(`${file}.tmp`, held);
-    fs.renameSync(`${file}.tmp`, file);
+    // two runs may file the same piece: each through its own temp file
+    writeAtomic(file, held);
   };
   const drop = () => {
     held = undefined;

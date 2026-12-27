@@ -88,6 +88,8 @@ export const MarketingRenewalIn = z.object({
 });
 /** A plan to look up. Free: none. */
 export const MarketingPlanStateIn = z.object({ client, period });
+export const MarketingClientIn = z.object({ client });
+export const MarketingWithdrawIn = z.object({ session: token, client, id });
 
 /** A step to start: the check and the job in one write. Free:
  * job.component. */

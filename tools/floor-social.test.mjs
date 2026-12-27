@@ -17,8 +17,10 @@ test('social floor: ours passes only at or above the best rival', () => {
 test('social floor: a score that is missing or out of range is refused',
   () => {
     const ok = { A: all(5), B: all(6) };
-    assert.equal(parseScores(`x ${JSON.stringify(ok)}`, ['A', 'B']).B
-      .type, 6);
+    assert.equal(parseScores(`\`\`\`json\n${JSON.stringify(ok)}\n\`\`\``,
+      ['A', 'B']).B.type, 6);
+    assert.throws(() => parseScores(`x ${JSON.stringify(ok)}`, ['A', 'B']),
+      /no scores/);
     const bad = { A: all(5), B: { ...all(6), colour: 11 } };
     assert.throws(() => parseScores(JSON.stringify(bad), ['A', 'B']),
       /B.colour/);

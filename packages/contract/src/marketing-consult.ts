@@ -52,6 +52,9 @@ export const MarketingConsultAnswerInput = z.strictObject({
   /** On a manager's ruling, and only there: false, the work does not
    * stand and its maker acts on the ruling first. */
   stands: z.boolean().optional(),
+  /** Only on the take-back question, asked of the manager: whether the
+   * earlier "does not stand" is taken back. */
+  takeBack: z.boolean().optional(),
 });
 export type MarketingConsultAnswerInput =
   z.infer<typeof MarketingConsultAnswerInput>;
@@ -85,7 +88,8 @@ export const MARKETING_TALK_CHANNELS = ["consult", "escalation",
   "ad-reading", "intake-watch", "lesson", "build-review", "support",
   "contact-check", "click-cap"] as const;
 export type MarketingTalkChannel = (typeof MARKETING_TALK_CHANNELS)[number];
-export { MARKETING_SAY_FULL, MARKETING_SAY_RULING, MARKETING_TALK_ASKS,
+export { MARKETING_SAY_FULL, MARKETING_SAY_RULING,
+  MARKETING_SAY_TAKE_BACK, MARKETING_TALK_ASKS,
   MARKETING_TALK_ROUNDS, MARKETING_TALK_RULING_ASKS }
   from "./marketing-rounds";
 
@@ -103,8 +107,10 @@ const Turn = z.strictObject({
   released: z.boolean().optional(),
   /** A missing confirmation is asked again: askings new, tries kept. */
   reasked: z.boolean().optional(),
-  /** A hold for saying nothing: the only kind the clock wakes. */
+  /** A hold for saying nothing: waking the seat lifts it. */
   silent: z.boolean().optional(),
+  /** A file of the ruled work is not as it was: held until put back. */
+  changed: z.literal(true).optional(),
 });
 export type MarketingTalkTurn = z.infer<typeof Turn>;
 
@@ -140,12 +146,22 @@ export const MarketingConsult = z.strictObject({
   /** The job of the task that opened it; a talk with neither this nor
    * `order` holds every order of the client. */
   jobNumber: text(1, 70).optional(),
+  /** The one piece it is about that is no document: a post, a comment,
+   * a reply. Given by whoever opens the talk. */
+  piece: text(1, 120).optional(),
   /** The order an intake chat is for, told before that has a job. */
   order: boundedText(1, 100, "id").optional(),
+  /** Which of that order's chats: one order has a chat a service. */
+  service: boundedText(1, 40, "id").optional(),
   /** The manager the talk went up to; its ruling cannot be refused. */
   ruler: MarketingAgentId.optional(),
   /** The ruling's outcome: false, the maker acts on it first. */
   stands: z.boolean().optional(),
+  /** Each file of the ruled work, as it was when the ruling was asked. */
+  prints: z.array(z.strictObject({ file: z.string(),
+    bytes: z.number().int().min(0).optional(), sha: z.string().optional(),
+    whole: z.boolean().optional(), none: z.string().optional() }))
+    .optional(),
   /** When the maker acted on a ruling that did not stand. */
   acted: Timestamp.optional(),
   /** When such a ruling stopped the work: nothing was acted. */

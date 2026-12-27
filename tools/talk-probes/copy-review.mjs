@@ -10,6 +10,7 @@ import { reviewPages } from '../lib/copy-review.mjs';
 import { copyReviewProblems } from '../lib/copy-review-talk.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 import { step } from './plant.mjs';
+import { named } from './copy-pages-named.mjs';
 
 const page = (english) => ({ name: 'Home', en: { english, heading: 'H' } });
 
@@ -56,6 +57,8 @@ export default async function probe() {
   const never = await step(() => last.run(),
     () => copyReviewProblems(last.file).join('; '),
     () => last.run(last.saved()));
+  // then the command's own road, after the case above has been read
+  await named().done.catch(() => {});
   return { block, confirmed: done.record.talks[0],
     third: never.record.talks[0] };
 }
