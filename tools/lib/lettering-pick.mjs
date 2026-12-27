@@ -1,6 +1,7 @@
 // The designer seat picks the one change that belongs to the name; code
 // performs it; the craft gate and then the judge must pass it. Anything
 // unclear fails: no lettering, no lockup.
+import { keptRefused, whyRefused } from './lift-gate.mjs';
 import path from 'node:path';
 import { atHome } from './talk-home.mjs';
 import { FACES, draw, options } from './lettering-draw.mjs';
@@ -139,7 +140,7 @@ async function stillHeld(base, { talks, save, up, job, dir, made }) {
   try {
     await unfinished({ talks, save, order: job, matter: base,
       ...(dir ? { dir } : { on: {} }), channel: 'lettering-judge',
-      rule: up?.rule, have: up?.have,
+      rule: up?.rule, have: up?.have, lift: up?.lift,
       material: () => made?.get(base)?.made.svg
         ?? 'No drawing was made in this run.' });
   } catch (e) {
@@ -178,8 +179,10 @@ export async function letterName({ name, face, about, symbol, ask, judge,
   const left = await kept();
   if (left) return { ok: false, faults: [...notes, ...left] };
   const open = talkProblems([talk]);
-  if (open.length || (ruledStop(talk) && !ruledMet(talk))) {
-    return { ok: false, faults: [...notes, ...open] };
+  const refused = keptRefused(talk, { dir, job });
+  if (refused || open.length || (ruledStop(talk) && !ruledMet(talk))) {
+    return { ok: false, faults: [...notes, ...open,
+      ...(refused ? [whyRefused(talk.id)] : [])] };
   }
   file.put(now, false);
   const { svg, ...lettering } = now.made;

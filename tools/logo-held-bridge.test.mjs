@@ -8,6 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import './lib/ts-load.mjs';
+import { lifting } from './lib/had-testkit.mjs';
 
 const { hostMakers } = await import('./lib/logo-host-makers.mjs');
 const { writeBrief } = await import('./lib/logo-brief.mjs');
@@ -31,6 +32,8 @@ const AT = '2026-12-01T08:00:00Z';
 function seats() {
   const s = { fixed: false, asked: [] };
   s.ask = async (i) => {
+    // the two seats of the "stands": "Fault N." is a matter of taste
+    if (i.kind === 'lift') return JSON.parse(lifting(i.task));
     s.asked.push(i.kind);
     if (i.kind === 'rule') return { stands: true, words: 'It stands.' };
     if (i.kind === 'have') {

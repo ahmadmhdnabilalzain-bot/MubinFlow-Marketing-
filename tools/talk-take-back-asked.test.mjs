@@ -9,7 +9,8 @@ import path from 'node:path';
 import test from 'node:test';
 import { claudeAsk } from './lib/claude-ask.mjs';
 import { useSpawn } from './lib/claude-spawn.mjs';
-import { had, ruled, tookIt } from './lib/had-testkit.mjs';
+import { had, ruled, tookIt, jobTalks }
+  from './lib/had-testkit.mjs';
 import { fakeCommand } from './lib/open-talk-testkit.mjs';
 import { settle } from './lib/talks.mjs';
 import { writeCap, withUsage } from './lib/usage.mjs';
@@ -22,7 +23,7 @@ writeCap(path.join(root, 'internal', 'INT-back'), 100);
  * most roads build it. `reply(task)`: what the manager's command says. */
 async function talk(reply) {
   const seen = [];
-  const talks = [];
+  const talks = jobTalks();
   let asked = 0;
   useSpawn(fakeCommand((c) => reply(c.task), seen, 'account-manager'));
   try {

@@ -1,9 +1,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { mendTalk } from './lib/talk-seats.mjs';
-import { ruled } from './lib/had-testkit.mjs';
+import { jobTalks, lifting, ruled } from './lib/had-testkit.mjs';
+import { liftSeat } from './lib/talk-seats.mjs';
 
 const up = { rule: async () => ruled('It stays as it is.'),
+  // text cut off is a defect, never taste
+  lift: liftSeat(async (_seat, task) => lifting(task, 'defect')),
   have: async () => ({ confirmed: true, words: 'I have it.' }),
   reread: async () => ({ settled: true, words: 'Mended: I accept it.' }),
   holds: async () => '1. The text is still cut off.' };
@@ -30,8 +33,10 @@ test('the same fault on new work is a new talk, mended and confirmed',
   });
 
 test('a ruled fault is not argued again', async () => {
-  const talks = [];
+  const talks = jobTalks();
   await run(talks, 99);
   assert.equal((await run(talks, 99)).done, 0);
   assert.equal(talks.length, 1);
+  assert.deepEqual([talks[0].lifted, talks[0].notLifted],
+    [false, 'a finding is defect']);
 });

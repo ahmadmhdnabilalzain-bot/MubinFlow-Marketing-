@@ -2,6 +2,7 @@
 // compares a build and the seat that answers for what it found. A build
 // handed over is a fact on the talk, nobody's words; the comparing seat's
 // own verdict on it is the confirmation. A repair hands over again.
+import { keptRefused } from './lift-gate.mjs';
 import { atHome } from './talk-home.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { folderWork } from './ruling-case.mjs';
@@ -19,7 +20,7 @@ import { ownerJudges } from './judge-by.mjs';
 import { RULE_FORM } from './judge-talk.mjs';
 import { FORM } from './talk-say.mjs';
 import { verdictOf } from './talk-seat.mjs';
-import { raiseNow } from './talk-seats.mjs';
+import { raiseNow, liftSeat } from './talk-seats.mjs';
 import { readSaid } from './strict-answer.mjs';
 import { managerOwes } from './talk-manager.mjs';
 import { silentHeld, stopped } from './talk-ruling.mjs';
@@ -69,7 +70,8 @@ function seatsOf({ file, jobNumber, deps }) {
     channel: CHANNEL, model: deps.model ?? seatModel(), step: 'talk',
     task }))).text;
   // a ruling call that throws is an unanswered ask, as silence is
-  return { say, rule: (t) => say(t.ruler, `${t.ruler === t.asker ? FINAL
+  return { say, lift: liftSeat(say),
+    rule: (t) => say(t.ruler, `${t.ruler === t.asker ? FINAL
     : RULE}${RULE_FORM}\n${shown(t)}`).catch(() => ''),
     have: (who, t) =>
       say(who, `${FORM.have}\n--- the ruling ---\n${t.answer}`) };
@@ -202,7 +204,8 @@ const latest = (talks, kind) => new Map(talks.filter((x) => x.channel
  * whichever build its row was filed on. */
 function closedWell(ctx, talks, kind) {
   for (const [to, t] of latest(talks, kind)) {
-    if (goesOn(t)) rowGone(ctx.file, `${kind}/${to}/`);
+    // a ruling of "stands" lifts nothing: its row stays
+    if (goesOn(t) && !keptRefused(t)) rowGone(ctx.file, `${kind}/${to}/`);
   }
 }
 
@@ -291,6 +294,9 @@ export async function buildRuled(ctx, kind, fact, left = false,
     refused(done);
   }
   closedWell(ctx, talks, kind);
+  for (const t of owed() ? [] : latest(talks, kind).values()) {
+    keptRefused(t, { file: ctx.file, job: ctx.jobNumber });
+  }
   // no build is owed: what was ruled not to stand is held
   for (const t of owed() ? [] : [...latest(talks, kind).values()].filter(
     (x2) => x2.stands === false && (!x2.acted || stopped(x2)))) {

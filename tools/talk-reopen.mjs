@@ -11,19 +11,29 @@ import { fileURLToPath } from 'node:url';
 import { reopenFloor } from './lib/floor-hold.mjs';
 import { held, reopen } from './lib/talk-ruling.mjs';
 import { keepJson, readKept } from './lib/talks.mjs';
+import { atHome, fromList } from './lib/talk-home.mjs';
+import { unlifted } from './lib/talk-state.mjs';
+import { handedBack } from './lib/talk-superseded.mjs';
 
-/** Releases the one held talk of `file` (or the held talk `id`). */
+/** Releases the one held talk of `file` (or the held talk `id`); one whose
+ * "stands" lifted nothing goes back to its maker instead. */
 export function reopenHeld(file, words, id, by) {
   const rec = readKept(file, {});
   // a verdict file keeps `talks`; a shelf file is the list itself
   const talks = Array.isArray(rec) ? rec : rec.talks ?? [];
-  const waiting = talks.filter((t) => held(t) && (!id || t.id === id));
+  const waiting = talks.filter((t) => (held(t) || unlifted(t))
+    && (!id || t.id === id));
   if (waiting.length !== 1) {
     throw new Error(`${file}: no one held talk to reopen; held: ${
       waiting.map((t) => t.id).join(', ') || 'none'}`);
   }
   const [talk] = waiting;
-  talks[talks.indexOf(talk)] = reopen(talk, words, by);
+  if (!unlifted(talk)) {
+    talks[talks.indexOf(talk)] = reopen(talk, words, by);
+    keepJson(file, rec);
+    return talk.id;
+  }
+  talks[talks.indexOf(talk)] = handedBack(talk, { words, by });
   keepJson(file, rec);
   return talk.id;
 }
