@@ -35,23 +35,34 @@ async function planOf(s: MarketingStoreOps, post: MarketingPost) {
   return [];
 }
 
+/** The days (Gulf) on which this post's platform already has a piece:
+ * a made post by its own date, one not yet made by its planned slot. */
+async function takenDays(s: MarketingStoreOps, post: MarketingPost,
+  slots: readonly Slot[]) {
+  const l = await s.list(post.client, "post", (p) =>
+    p.platform === post.platform);
+  if (!l.ok) return "unread" as const;
+  const made = new Set(l.records.map((r) => r.record.id));
+  const planned = slots.filter((x) => x.platform === post.platform
+    && !made.has(marketingKeyedId("post", post.client, x.id, x.platform)))
+    .map((x) => x.slot.slice(0, 10));
+  const stand = l.records.map((r) => r.record).filter((p) =>
+    p.id !== post.id && !p.undated && p.state !== "removed")
+    .map((p) => gulf(Date.parse(p.dueAt)).slice(0, 10));
+  return new Set([...planned, ...stand]);
+}
+
 /** The first day after now, inside the days the plan runs, on which its
  * platform has no other piece, at this post's planned hour. */
 export async function marketingFreeSlot(s: MarketingStoreOps,
   post: MarketingPost, now: string):
   Promise<string | undefined | "unread"> {
   const slots = await planOf(s, post);
-  const others = await s.list(post.client, "post", (p) =>
-    p.platform === post.platform && p.id !== post.id && !p.undated
-    && p.state !== "removed");
   // unread is never "no free day"
-  if (slots === "unread" || !others.ok) return "unread";
+  if (slots === "unread") return "unread";
+  const used = await takenDays(s, post, slots);
+  if (used === "unread") return "unread";
   if (slots.length === 0) return undefined;
-  const used = new Set([
-    ...slots.filter((x) => x.platform === post.platform)
-      .map((x) => x.slot.slice(0, 10)),
-    ...others.records.map((r) => gulf(Date.parse(r.record.dueAt))
-      .slice(0, 10))]);
   const days = slots.map((x) => x.slot.slice(0, 10)).sort();
   const time = gulf(Date.parse(post.dueAt)).slice(11);
   const from = [days[0]!, gulf(Date.parse(now)).slice(0, 10)].sort()[1]!;
@@ -63,6 +74,18 @@ export async function marketingFreeSlot(s: MarketingStoreOps,
       return new Date(at).toISOString();
     }
   }
+}
+
+/** Why this day cannot be taken, or undefined. */
+async function dayRefused(s: MarketingStoreOps, post: MarketingPost,
+  at: number) {
+  const slots = await planOf(s, post);
+  const used = slots === "unread" ? slots
+    : await takenDays(s, post, slots);
+  if (used === "unread") return "the plan could not be read: try again";
+  const day = gulf(at).slice(0, 10);
+  return used.has(day) ? `${day} already has a piece on this platform: `
+    + "give another day" : undefined;
 }
 
 /** Raises the row of an undated post, with the day it offers. */
@@ -111,8 +134,7 @@ async function dated(s: MarketingStoreOps, post: MarketingPost) {
 export async function marketingDatePost(s: MarketingStoreOps,
   client: string, subject: string, date: string, now: string):
   Promise<{ ok: true } | { ok: false; why: string }> {
-  const no = (why: string) => ({ ok: false as const,
-    why: `${why}; nothing was recorded` });
+  const no = (why: string) => ({ ok: false as const, why });
   const at = Date.parse(date);
   if (!(at > Date.parse(now))) {
     return no("that date has passed: give one after now");
@@ -126,6 +148,8 @@ export async function marketingDatePost(s: MarketingStoreOps,
   if (!p.ok) return no("the post of this row could not be read");
   const { undated, ...post } = p.record;
   if (undated) {
+    const taken = await dayRefused(s, p.record, at);
+    if (taken) return no(taken);
     const next = { ...post, dueAt: new Date(at).toISOString(),
       dated: true as const };
     // the action first: until the post says it is dated, nothing sends

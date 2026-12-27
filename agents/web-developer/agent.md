@@ -501,8 +501,8 @@ tools:
       string,const: go-on}},required:[do],additionalProperties: false},{type:
       object,properties:{do:{type: string,const: remake}},required:[do],
       additionalProperties: false}]},settled: &s65 {type: boolean,const: true},
-      goOn: *s65},required:[kind,words],additionalProperties: false}},required:
-      [client,kind,subject,answer],additionalProperties: false}
+      goOn: *s65,date: *s38},required:[kind,words],additionalProperties:
+      false}},required:[client,kind,subject,answer],additionalProperties: false}
   - type: custom
     name: learning_note
     description: "Have the learning note of a week written from the 72-hour \

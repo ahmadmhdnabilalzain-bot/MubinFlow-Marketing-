@@ -52,6 +52,8 @@ export async function marketingToolAlarm(env: MarketingToolEnv,
   const r = await ports.store.transaction(run.client, async (tx) => {
     const w = await marketingAnswerAlarm(tx, run.client, i.kind,
       i.subject, now.instant, by, i.answer);
+    // a refused date whose words are noted: the note is stored
+    if (!w.ok && w.kept) return marketingOk({ refused: w.why });
     if (!w.ok) return marketingRefuse("already-decided", w.why);
     const at = { now: now.instant, period: run.task.period! };
     // a reply's row is answered by its declared field: no talk of its own
@@ -61,6 +63,9 @@ export async function marketingToolAlarm(env: MarketingToolEnv,
     return bad ?? marketingOk({});
   });
   if (!r.ok) return marketingToolNo("already-decided", r.message);
+  if ("refused" in r && typeof r.refused === "string") {
+    return marketingToolNo("bad-input", r.refused);
+  }
   return marketingOk({ output: { answered: true, kind: i.kind,
     subject: i.subject, by, notice: NOTICE } });
 }

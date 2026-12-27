@@ -47,10 +47,10 @@ export async function answerAlarm(d: FigureDeps, client: string,
     const w = await marketingAnswerAlarm(tx, client, kind, subject, at,
       by, { ...a,
         words: a.words.trim() || a.reply?.do || "-" });
-    return w.ok ? marketingOk({})
+    return w.ok || w.kept ? marketingOk({ refused: !w.ok })
       : marketingRefuse("already-decided", w.why);
   });
-  return r.ok;
+  return r.ok && !r.refused;
 }
 
 /** Sends each unanswered alarm past its time to the operations manager,

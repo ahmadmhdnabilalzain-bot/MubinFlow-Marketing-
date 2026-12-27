@@ -184,3 +184,26 @@ it("a plan that cannot be read says nothing about free days", async () => {
   const row = await w.S.get(w.C, "alarm", `talk-held/${DATE_ROW}`);
   expect(row.ok).toBe(false);
 });
+
+it("a day another piece of the platform holds is refused", async () => {
+  const w = await undated();
+  const got = await w.S.get(w.C, "post", (await w.state()).post!.id);
+  if (!got.ok) throw new Error("no post");
+  await w.S.create(w.C, "post", { ...got.record,
+    id: "22222222-2222-4222-8222-222222222222", dueAt: SET_UTC,
+    undated: undefined } as never);
+  const out = await w.say({ date: "2027-10-05T19:00:00+04:00" });
+  expect(out).toMatchObject({ ok: false, kept: true });
+  expect(!out.ok && out.why).toContain("already has a piece");
+  expect((await w.row()).closedAt).toBeUndefined();
+  expect((await w.row()).noted!.at(-1)!.words).toBe("Looked at it.");
+  expect((await w.state()).post).toMatchObject({ undated: true });
+});
+
+it("a second date after the row closed is refused", async () => {
+  const w = await undated();
+  await w.say({ date: SET });
+  const out = await w.say({ date: "2027-10-09T10:00:00Z" });
+  expect(out.ok).toBe(false);
+  expect((await w.state()).post).toMatchObject({ dueAt: SET_UTC });
+});

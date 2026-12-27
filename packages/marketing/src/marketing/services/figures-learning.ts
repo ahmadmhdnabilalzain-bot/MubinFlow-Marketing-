@@ -122,17 +122,27 @@ async function dateAnswer(store: MarketingStoreOps,
     date?: string | undefined; settled?: true | undefined;
     goOn?: true | undefined }) {
   const { client, subject } = got.record;
+  if (got.record.closedAt !== undefined) {
+    return { ok: false as const, why: "this post already has its date: "
+      + "nothing was changed" };
+  }
   if (a.settled || a.goOn) {
     return { ok: false as const, why: "this row closes on a date: answer "
       + "with date; nothing was recorded" };
   }
-  if (a.date !== undefined) {
-    return marketingDatePost(store, client, subject, a.date, at);
-  }
-  const w = await store.replace(client, "alarm", { ...got.record,
+  const note = () => store.replace(client, "alarm", { ...got.record,
     noted: [...got.record.noted ?? [], { by, at, words: a.words }] },
   got.version);
-  return w.ok ? { ok: true as const }
+  if (a.date !== undefined) {
+    const set = await marketingDatePost(store, client, subject, a.date, at);
+    if (set.ok) return set;
+    // a refused date keeps the words said with it
+    const kept = await note();
+    return kept.ok ? { ok: false as const, kept: true as const,
+      why: `${set.why}; your words are noted` }
+      : { ok: false as const, why: `${set.why}; nothing was recorded` };
+  }
+  return (await note()).ok ? { ok: true as const }
     : { ok: false as const, why: "the alarm changed" };
 }
 
@@ -144,7 +154,9 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     reply?: MarketingAlarmReply | undefined; settled?: true | undefined;
     goOn?: true | undefined; forClient?: string | undefined;
     date?: string | undefined }):
-  Promise<{ ok: true } | { ok: false; why: string }> {
+  Promise<{ ok: true } | { ok: false; why: string;
+    /** Refused, yet the words were noted: keep the write. */
+    kept?: true }> {
   const key = marketingAlarmKey({ kind, subject });
   const got = await store.get(client, "alarm", key);
   if (!got.ok) return { ok: false, why: "no such alarm" };
