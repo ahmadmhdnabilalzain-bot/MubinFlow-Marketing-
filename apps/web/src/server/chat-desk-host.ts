@@ -31,9 +31,26 @@ async function judge(text: string, client: string) {
   return m.judgePresence(text, client);
 }
 
+/** One alert for each `id` in the host's book, which our screens list and
+ * a restart keeps: the notices' own list lives in memory. A host that
+ * keeps files has no book: the log and the health address say it. */
+async function alert(id: string, client: string | null, subject: string,
+  message: string) {
+  const book = (await kit()).prod?.alerts.book;
+  // one for one cause and day (Gulf time), across restarts
+  const day = new Date(Date.now() + 4 * 3_600_000).toISOString();
+  const key = `work-stopped:${id}:${day.slice(0, 10)}`;
+  if (!book || await book.get(key)) return;
+  await book.put({ id: key, rule: "work-stopped", severity: "critical",
+    client, subject, message, raisedAt: new Date().toISOString(),
+    sends: {} });
+}
+
 async function team(client: string, talk: string, cause: string) {
   const k = await kit();
   console.error(`chat ${client}/${talk} keeps failing: ${cause}`);
+  await alert(`chat-talk:${client}/${talk}`, client, "chat talk stuck",
+    `chat ${client}/${talk} keeps failing: ${cause}`);
   const at = await k.ports.clock.now();
   const r = await k.ports.notify.put(client, { to: { kind: "operator" },
     kind: "to-read", refersTo: ["team-queue", "chat-turn"],
@@ -78,20 +95,6 @@ export function desk(): Promise<ChatDesk> {
   }));
 }
 
-/** A stopped desk, in the alert book our screens list, as a stopped half
- * of the host is. A host that keeps files has no book: the log and the
- * health address say it. */
-async function alertStopped(cause: string) {
-  const book = (await kit()).prod?.alerts.book;
-  if (!book) return;
-  const at = new Date().toISOString();
-  await book.put({ id: `work-stopped:chat-desk:${at}`,
-    rule: "work-stopped", severity: "critical", client: null,
-    subject: "chat desk stopped", raisedAt: at, sends: {},
-    message: `The chat desk cannot move talks, so held replies wait: ${
-      cause}` });
-}
-
 /** Keeps every open talk moving, from the server's start: a restart
  * takes up what was running. Safe to call again. A desk that stops or
  * hangs is told to the team once, until a tick ends well again. */
@@ -104,7 +107,8 @@ export function startChatDesk(): void {
     if (told) return;
     told = true;
     console.error(`chat desk stopped: ${cause}`);
-    void alertStopped(cause).catch((e) => {
+    void alert("chat-desk", null, "chat desk stopped", "The chat desk "
+      + `cannot move talks, so held replies wait: ${cause}`).catch((e) => {
       told = false;
       console.error(`chat desk alert not sent: ${String(e)}`);
     });
