@@ -117,6 +117,14 @@ const first = async ({ jobs }) => {
   writeAtomic(path.join(dir, 'first.png'), got.bytes);
 };
 
+/** One picture of a named piece, asked in `words` (as above). */
+export const piecePicture = async (dir, words, ask, loop) => {
+  const r = await pictureOrStandIn({ prompt: words, job: JOB, dir,
+    piece: 'p1', ask, config: loop, look: async () => ({ ok: true }),
+    read: async () => ({ people: false, under21: false, why: '' }) });
+  if (r.standIn) throw new Error(r.why);
+};
+
 /** One take of a named piece, asked in `words` (paid-piece.test.mjs). */
 export const pieceTake = async (dir, words, ask, loop) => {
   const got = await takeOf({ job: JOB, dir, ratio: '4:5', piece: 'p1',

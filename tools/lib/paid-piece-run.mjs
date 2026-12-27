@@ -43,13 +43,9 @@ const seat = (dir) => async (c) => {
 };
 
 const picture = async () => {
-  const { pictureOrStandIn } = await import('./social-pictures.mjs');
+  const { piecePicture } = await import('./paid-kill-roads.mjs');
   const dir = jobDir(jobs, JOB);
-  const r = await pictureOrStandIn({ prompt: WORDS, job: JOB, dir,
-    piece: 'p1', ask: seat(dir), config: config(false),
-    read: async () => ({ people: false, under21: false, why: '' }),
-    look: async () => ({ ok: true }) });
-  if (r.standIn) throw new Error(r.why);
+  await piecePicture(dir, WORDS, seat(dir), config(false));
 };
 
 const take = async () => {
