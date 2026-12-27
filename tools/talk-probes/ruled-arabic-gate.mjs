@@ -9,8 +9,17 @@ import { had, ruled } from '../lib/had-testkit.mjs';
 import { counted } from './calls.mjs';
 import { makes, SAME, seesNew, step }
   from './plant.mjs';
+import { endsHeld } from './held-end.mjs';
+import { released } from './shelf.mjs';
 
 const LINE = 'hero.title';
+const TALK = 'arabic-pass:gate:talk-arabic-gate-67c460affdb133e2';
+// Arabic words are never lifted over their writer's no, and refused bytes
+// stay refused: only new wording frees the piece
+const heldBy = (words, says, asks) => ({ words, asks, open: 0,
+  rows: [{ matter: TALK, talk: true, says }] });
+const LATE = heldBy('not lifted', 'is ruled', [2, 2]);
+const QUIET = heldBy('nothing new came', 'is ruled', [2, 1]);
 
 export default async function probe() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-arabic-'));
@@ -18,14 +27,20 @@ export default async function probe() {
   // the order the held row is filed on, as every live caller names it
   const order = path.join(dir, 'order.json');
   fs.writeFileSync(order, JSON.stringify({ jobNumber: 'J1' }));
+  // the new wording the writer brings once the hold is closed
+  let anew = '';
+  endsHeld({ late: LATE, quiet: QUIET }, async () => {
+    anew = ' DONE';
+    await released();
+  });
   const say = counted(async (role, move, task) => {
     if (move === 'mend') {
       return JSON.stringify({ lines: [{ id: LINE,
-        ar: `${AR}${makes(task)}` }] });
+        ar: `${AR}${anew || makes(task)}` }] });
     }
     if (move === 'rule') return ruled('Say all of it.');
     if (move === 'have' || /ruling/.test(task)) return had('I have it.');
-    return JSON.stringify(seesNew(task)
+    return JSON.stringify(anew || seesNew(task)
       ? { settled: true, words: 'It says all of it.', open: [] }
       : { settled: false, words: 'It says less.', open });
   });

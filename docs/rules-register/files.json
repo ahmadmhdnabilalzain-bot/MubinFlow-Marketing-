@@ -44084,12 +44084,12 @@
   },
   {
    "id": "packages/worker-service/src/order-held.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "/** The subject of a matter's new row: never one that is ",
-    "over. */ ⏎ // closes only when its step has run and ",
-    "passed: a run that stopped"
+    "over. */ ⏎ // a row that passed is never taken up again: ",
+    "every answer on a row"
    ],
    "check": "code",
    "evidence": [
@@ -44757,11 +44757,12 @@
   },
   {
    "id": "packages/worker-service/src/social-month.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "/** A stand-in never counts as made: it is neither shown ",
-    "nor told. */"
+    "nor told. */ ⏎ * never made was never theirs to approve. ",
+    "*/"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -44825,8 +44826,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/social-buyer-wait.test.ts",
-    "packages/worker-service/tests/social-month-kit.ts"
+    "packages/worker-service/tests/piece-row-own.test.ts",
+    "packages/worker-service/tests/social-buyer-wait.test.ts"
    ]
   },
   {
@@ -44874,17 +44875,17 @@
   },
   {
    "id": "packages/worker-service/src/social-order-types.ts",
-   "rules": 5,
+   "rules": 7,
    "kinds": "all",
    "words": [
-    "* kept as it is made, so a crash and a retry never remake ",
-    "it. */ ⏎ * only once the script is approved, never before. ",
-    "*/"
+    "/** Its stand-in cost nothing: the ask never left. */ ⏎ * ",
+    "kept as it is made, so a crash and a retry never remake ",
+    "it. */"
    ],
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/order-net.test.ts",
-    "packages/worker-service/tests/review-cap-social-pipe.test.ts"
+    "packages/worker-service/tests/piece-row-own.test.ts"
    ]
   },
   {

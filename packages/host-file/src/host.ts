@@ -5,18 +5,19 @@ import { join } from "node:path";
 import {
   marketingDemoConnector, marketingDemoPayments, marketingDemoRates,
   marketingFinanceOff, marketingMediaOff, marketingMemoryHost,
-  marketingMemoryIdentity, marketingMemoryNotify, marketingMemorySecrets,
+  marketingMemoryIdentity, marketingMemorySecrets,
   marketingOk, marketingPeopleOff, marketingPublicOff,
   marketingRefuse, marketingScriptedRunner, marketingSiteOff,
   marketingTestClock, marketingViewerOff,
   type MarketingAnswer, type MarketingClock, type MarketingHostHands,
-  type MarketingHostOptions, type MarketingMemoryHost,
+  type MarketingHostOptions, type MarketingMemoryHost, type MarketingNotify,
   type MarketingPorts,
 } from "@payroll/marketing/marketing";
 import { openFileAudit, type FileAudit } from "./audit";
 import { openFileFiles } from "./files";
 import { takeFolder, type FolderCode } from "./folder";
 import { openFileIds } from "./ids";
+import { openFileNotify } from "./notify";
 import { openFileStore } from "./store";
 
 /** What a caller may choose. */
@@ -68,12 +69,20 @@ export async function openFileHost(folder: string,
     ids.ids.close(); await store.store.close();
     return fail(audit.message);
   }
+  const notify = await openFileNotify(join(held.path, "inbox"), clock,
+    ids.ids.next);
+  if (!notify.ok) {
+    ids.ids.close(); await store.store.close(); await audit.audit.close();
+    return fail(notify.message);
+  }
   const host = build(held.path, options, clock, hand, capabilities,
-    ids.ids.next, store.store.port, audit.audit);
+    ids.ids.next, store.store.port, audit.audit, notify.notify.port);
   return marketingOk({ host: { ...host, folder: held.path,
-    recovered: [...store.store.torn, ...audit.audit.torn],
+    recovered: [...store.store.torn, ...audit.audit.torn,
+      ...notify.notify.torn],
     close: async () => {
       await store.store.close(); await audit.audit.close();
+      await notify.notify.close();
       ids.ids.close(); await held.release();
     } } });
 }
@@ -82,7 +91,7 @@ function build(path: string, options: FileHostOptions,
   clock: MarketingClock, hand: ReturnType<typeof marketingTestClock>,
   capabilities: MarketingMemoryHost["capabilities"], ids: () => string,
   store: MarketingPorts["store"],
-  audit: FileAudit): MarketingMemoryHost {
+  audit: FileAudit, notify: MarketingNotify): MarketingMemoryHost {
   const secrets = marketingMemorySecrets();
   const scriptFor = options.scriptFor ?? (() => undefined);
   const identity = marketingMemoryIdentity(ids);
@@ -95,7 +104,7 @@ function build(path: string, options: FileHostOptions,
     store, secrets, clock, rates: marketingDemoRates(),
     identity: identity.port, audit: audit.port,
     files: openFileFiles(join(path, "files"), clock),
-    notify: marketingMemoryNotify(clock, ids), payments: payments.port,
+    notify, payments: payments.port,
     finance: marketingFinanceOff(), people: marketingPeopleOff(),
     runner: marketingScriptedRunner({ clock, ids, scriptFor }),
     connector: connector.port, media: marketingMediaOff(),

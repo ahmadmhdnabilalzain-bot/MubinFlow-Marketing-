@@ -63,8 +63,9 @@ export default async function probe() {
       mended: n > 1 && !passed ? 'I moved it.' : undefined,
       ...(handed && { event: 'A new piece was handed in.' }) }, seats);
     // as every floor tool does with its judged talk
-    holdRuled(about, talk);
-    return talk;
+    await holdRuled(about, talk, seats);
+    // what the two seats said is on the shelf, not on the talk judged
+    return shelf.get('f1') ?? talk;
   };
   // the rounds run inside the step: a run stopped in one is run again
   await step(async () => {
