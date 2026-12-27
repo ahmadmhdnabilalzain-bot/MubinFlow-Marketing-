@@ -132,6 +132,17 @@ export const unitStopped = (h: ProdHost) =>
     }
   };
 
+/** Work that ran and cannot be written down: one row for our team, a
+ * unit; it is not run again and the client is told nothing. */
+export const unitStuck = (h: ProdHost) =>
+  async (u: Pick<Unit, "id" | "client" | "kind">, cause: string) => {
+    await tellTeam(h, `work-unwritten:${u.id}`,
+      u.client === "host" ? null : u.client, u.kind,
+      `Work of the kind ${u.kind} for ${u.client} has run and its end `
+      + "cannot be written. It is not run again; the write is tried every "
+      + `hour. ${cause}`);
+  };
+
 /** What a clock step came to: the third failure in a row is alerted. */
 export async function stepRan(h: ProdHost, step: string, error?: string) {
   if (error === undefined) {

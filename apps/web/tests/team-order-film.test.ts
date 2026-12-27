@@ -56,6 +56,22 @@ describe("playing a social order's film", () => {
     expect((await get("../a.mp4")).status).toBe(404);
   });
 
+  it.each([
+    ["no sign-in", null, "k", 401],
+    ["a client", { signer: { userId: "c", role: "client" },
+      client: "c1" }, "k", 404],
+    ["a client's own operator", { signer: { userId: "o",
+      role: "operator" }, client: "c1" }, "k", 404],
+    ["the team, an item not on the queue", team, "other", 404],
+    ["the team, a path in the id", team, "c1/o1/a.mp4", 404],
+  ] as const)("gives %s no bytes", async (_who, seat, id, status) => {
+    await world();
+    state.seat = seat;
+    const r = await get(encodeURIComponent(id));
+    expect(r.status).toBe(status);
+    expect(await r.text()).not.toContain(BYTES.toString());
+  });
+
   it("serves nothing where the bytes are not the item's", async () => {
     await world();
     writeFileSync(path.join(process.env["MARKETING_SOCIAL_DIR"]!,

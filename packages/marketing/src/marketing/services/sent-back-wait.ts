@@ -41,7 +41,8 @@ const said = (what: string, runs: number) => runs < RUNS
   ? `The ${what} is not signed: its maker ended a run with nothing handed `
     + "in; it runs again by itself."
   : `The ${what} is not signed: ${runs} runs ended with nothing handed in. `
-    + "It is held: goOn runs it once more, settled gives it back.";
+    + "It is held: goOn has the maker work on it again, settled gives it "
+    + "back to the client as it was.";
 
 async function told(tx: MarketingStoreOps, c: MarketingClientChange,
   task: MarketingTask, runs: number, at: string) {

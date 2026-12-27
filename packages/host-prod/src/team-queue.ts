@@ -3,7 +3,9 @@
 // `senior-queue-work`, so a job that writes its matter again never
 // writes over who has it. Taking and finishing are one compare-and-set
 // each: of two people at once, one gets it and the other is told.
-import type { ServiceRecords } from "@payroll/marketing-worker-service";
+import {
+  CLOSES_ITSELF, type ServiceRecords,
+} from "@payroll/marketing-worker-service";
 
 export const TEAM_QUEUE = "senior-queue";
 export const TEAM_WORK = "senior-queue-work";
@@ -35,13 +37,14 @@ export type QueueItem = { id: string; client: string;
   /** Answered by watching it, never by marking it done. */
   film: QueueFilm | null;
   /** A film turned down, waiting for the new one. */
-  turned: boolean };
+  turned: boolean;
+  closesItself: boolean };
 export type QueueFilm =
   | { action: string; version: number; file: string }
   | { order: string; piece: string; name: string; sha: string };
 
 export type ActCode = "not-found" | "taken" | "done" | "note-needed"
-  | "note-long" | "changed" | "watch-it";
+  | "note-long" | "changed" | "watch-it" | "closes-itself";
 export type Act = { ok: true } | { ok: false; code: ActCode };
 
 /** What was done on this filing of the matter. A later filing under
@@ -68,7 +71,7 @@ function itemOf(id: string, s: QueueSource, kept?: Work): QueueItem {
     piece: s.piece ?? null, kind: s.kind, at: s.at,
     reasons: s.reasons ?? [], state, takenBy: w.takenBy ?? null,
     done: w.done ?? null, log: w.log, film: filmOf(s),
-    turned: s.turned === true };
+    turned: s.turned === true, closesItself: CLOSES_ITSELF.has(s.kind) };
 }
 
 /** Every matter, the longest waiting first. */
@@ -140,6 +143,9 @@ export async function finishItem(records: ServiceRecords, id: string,
   if (said.length > NOTE_MAX) return { ok: false, code: "note-long" };
   const src = await records.get<QueueSource>(TEAM_QUEUE, id);
   if (src?.kind === FILM) return { ok: false, code: "watch-it" };
+  if (src && CLOSES_ITSELF.has(src.kind)) {
+    return { ok: false, code: "closes-itself" };
+  }
   return act(records, id, (w) => others(w, who) ? "taken"
     : { ...w, done: { ...stamp(who, at), note: said },
       log: [...w.log, entry(who, at, "done", said)] }, seen);

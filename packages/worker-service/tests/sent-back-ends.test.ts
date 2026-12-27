@@ -3,8 +3,10 @@
 import { randomUUID } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import {
-  marketingAnswerAlarm, marketingPeriodAt, marketingRequestRevision,
+  marketingAnswerAlarm, marketingAnswerRow, marketingPeriodAt,
+  marketingPressAnswer, marketingRequestRevision,
 } from "@payroll/marketing/marketing";
+import { escalateAlarms } from "../src/figures-alarm";
 import { CLIENT, month, type Makers, type Month } from "./sent-back-rig";
 
 const WORDS = ["fix the spelling in the caption text",
@@ -103,4 +105,25 @@ describe("a maker's run ends with nothing handed in", () => {
       expect(await runsOf(m, "copy-deliverable")).toBe(4);
       expect((await rows(m, "maker "))[0]!.closedAt).toBeDefined();
     }, 300_000);
+});
+
+describe("both managers silent, and a person answers the row", () => {
+  it("goOn: the maker runs once more, and the row goes", async () => {
+    const { m, makers } = await returned(WORDS[0]!, "silent");
+    await days(m, 6);
+    const due = { store: m.store, now: async () => m.clock.at() };
+    await escalateAlarms(due as never, CLIENT);
+    const [held] = await rows(m, "maker ");
+    expect(held!.escalatedAt).toBeDefined();
+    expect(await runsOf(m, "copy-deliverable")).toBe(3);
+    makers.does = "submit";
+    // the road the team's screen takes
+    const r = await m.store.transaction(CLIENT, (tx) => marketingAnswerRow(
+      tx, CLIENT, held!, m.clock.at(), "operations-manager",
+      marketingPressAnswer("goOn", { words: "Run it again." })));
+    expect(r.ok).toBe(true);
+    await days(m, 2);
+    expect(await runsOf(m, "copy-deliverable")).toBe(4);
+    expect((await rows(m, "maker "))[0]!.closedAt).toBeDefined();
+  }, 900_000);
 });

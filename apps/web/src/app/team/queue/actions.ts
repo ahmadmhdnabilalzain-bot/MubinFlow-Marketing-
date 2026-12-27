@@ -3,9 +3,11 @@
 // answer goes back to the page as a code.
 import { redirect } from "next/navigation";
 import { requireTeam } from "../../../server/team/access";
+import { answerRow } from "../../../server/team/answer-row";
 import { answerFilm } from "../../../server/team/film-answer";
 import { keepTyped } from "../../../server/team/film-typed";
 import { buyNewTake } from "../../../server/team/lost-takes";
+import { keepRefusal, plainWhy } from "../../../server/team/refusal";
 import { teamMove, teamRetryLaunch, type Move }
   from "../../../server/team/queue";
 
@@ -51,4 +53,21 @@ export async function release(f: FormData) {
     String(f.get("subject") ?? ""), Number(f.get("round") ?? 0));
   redirect(`/team/queue?${done === "allowed" ? "r=ok"
     : done === "closed" ? "e=month-closed" : "e=failed"}`);
+}
+
+export async function answer(f: FormData) {
+  const seat = await requireTeam();
+  const at = (k: string) => String(f.get(k) ?? "");
+  const done = await answerRow(seat, { client: at("client"),
+    subject: at("subject"), key: at("key"), press: at("press"),
+    words: at("words"),
+    seen: at("seen"), forClient: at("forClient"), date: at("date"),
+    arabic: at("arabic"),
+    dailyAed: at("dailyAed"), round: Number(at("round")) || 0 });
+  // whatever was not done, the typed words stay in their box
+  if (done.is !== "ok") {
+    await keepRefusal({ subject: at("subject"), words: at("words"),
+      why: plainWhy(done.why ?? "") });
+  }
+  redirect(`/team/queue?${done.is === "ok" ? "r=ok" : `e=${done.is}`}`);
 }

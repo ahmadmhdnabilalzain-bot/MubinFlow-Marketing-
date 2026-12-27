@@ -56,6 +56,43 @@ export const marketingClosedByHand = (subject: string): boolean =>
   || subject.startsWith("sent back ") || SETTLES.some(([start, by]) =>
     by === BY_HAND && subject.startsWith(start));
 
+/** What "settled" does to a piece the client sent back. */
+export const MARKETING_GIVES_BACK = "the client's piece goes back to them "
+  + "as it was; your words stay with us";
+
+/** The answers a held row takes and what each does, for its task and its
+ * refusal; "" for a row that words answer. */
+export function marketingRowChoices(subject: string): string {
+  if (subject.startsWith("list ")) {
+    return ' This row holds a piece. Two answers only: "goOn": true (buys '
+      + 'this piece once more) or "reply":{"do":"stop"} (nothing is bought, '
+      + "it stays held). Words alone are noted and release nothing.";
+  }
+  if (subject.startsWith("maker ")) {
+    return ' Two answers only: "goOn": true (the maker works on it again) '
+      + `or "settled": true (${MARKETING_GIVES_BACK}). Words alone are `
+      + "refused.";
+  }
+  if (subject.startsWith("unmade ")) {
+    return ` Once it is dealt with, answer with "settled": true (${
+      MARKETING_GIVES_BACK}); words alone leave it open.`;
+  }
+  if (marketingHeldByTwo(subject)) {
+    return ' Two answers only: "goOn": true (one run more) or "settled": '
+      + "true (the row is closed and no run more is made). Words alone are "
+      + "refused.";
+  }
+  if (/ (wish-judge|comment-sort|set-face)\//.test(subject)) {
+    const remake = subject.includes(" set-face/")
+      ? ' "reply":{"do":"remake"} (the named posts are made again),' : "";
+    return ` Declared replies only:${remake} "reply":{"do":"stop"} (it is `
+      + 'stopped) or "reply":{"do":"go-on"} (it goes on). Words alone are '
+      + "noted and decide nothing.";
+  }
+  return marketingClosedByHand(subject) ? ' Once it is done, answer with '
+    + '"settled": true (the row is closed); words alone leave it open.' : "";
+}
+
 /** What settles each kind of row, by how its subject begins. The answer
  * of a manager never says yes for the client. */
 const SETTLES = [["consent words ", "a new yes from the client on it"],
@@ -74,7 +111,6 @@ const SETTLES = [["consent words ", "a new yes from the client on it"],
   ["not taken ", BY_HAND],
   ["held ", "your answer with goOn"], ["unmade ", BY_HAND],
   ["new date ", "a date stored on the post"],
-  ["ads-door ", "the server reading those comments"],
   ["unread ", "their words being read"],
   ["ceiling ", "your answer goOn or settled, or the next period"],
   ["ads-ask ", "your answer goOn, settled or stop"],

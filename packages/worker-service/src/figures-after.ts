@@ -6,7 +6,7 @@ import {
   marketingStanding, marketingWeekBehind,
 } from "@payroll/engine/marketing";
 import {
-  marketingExpectedForPost, marketingPostsJob,
+  marketingCauseStands, marketingExpectedForPost, marketingPostsJob,
 } from "@payroll/marketing/marketing";
 import { escalateAlarms, raiseAlarm } from "./figures-alarm";
 import type { FigureDeps } from "./figures-deps";
@@ -42,7 +42,22 @@ export async function afterDay(d: FigureDeps, client: string,
   }
   await notReadAlarm(d, client, platform, day);
   await lapseAlarm(d, client, platform, day);
+  await closeGone(d, client);
   await escalateAlarms(d, client);
+}
+
+/** A figures row whose cause has gone closes by itself. */
+async function closeGone(d: FigureDeps, client: string) {
+  const open = await d.store.list(client, "alarm", (a) =>
+    (a.kind === "week-behind" || a.kind === "grant-lapse")
+    && a.closedAt === undefined);
+  if (!open.ok) return;
+  const at = await d.now();
+  for (const { record: a, version } of open.records) {
+    if (await marketingCauseStands(d.store, a, at) !== null) continue;
+    await d.store.replace(client, "alarm",
+      { ...a, closedAt: at, closedWhy: "its cause went away" }, version);
+  }
 }
 
 async function weekAlarm(d: FigureDeps, client: string,

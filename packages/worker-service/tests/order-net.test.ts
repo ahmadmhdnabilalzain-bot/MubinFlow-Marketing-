@@ -124,6 +124,18 @@ describe("what counts as cared for", () => {
         reasons: [] }))).toBe(true);
   });
 
+  it("never a matter that closes only by itself", async () => {
+    const r = rig();
+    await r.put("ads-order", { step: "running", since: at(-40),
+      failures: {}, held: {}, creatives: {} });
+    await r.records.put("senior-queue", `${C}/ads-door/o1`, { client: C,
+      order: "o1", kind: "ads-door", status: "open", at: at(0),
+      reasons: [] });
+    await r.day(0);
+    expect((await r.open()).map((x) => x.subject))
+      .toEqual(["stands-still o1"]);
+  });
+
   it("an answer under an hour old, and no longer", async () => {
     const r = rig();
     await r.put("social-order", still);

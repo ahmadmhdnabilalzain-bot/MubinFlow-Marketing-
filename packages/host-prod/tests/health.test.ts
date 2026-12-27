@@ -74,6 +74,20 @@ describe("a health address for each process", () => {
   });
 });
 
+describe("health with the database away", () => {
+  it("is not ok, and says it is the database", async () => {
+    const h = await host(await freshDb());
+    const away = { ...h, db: { ...h.db,
+      query: async () => { throw new Error("connection refused"); } } };
+    const s = await startHealth(away as typeof h, 0, "worker");
+    const got = await fetch(`http://127.0.0.1:${s.port}/health`);
+    expect(got.status).toBe(200);
+    expect(await got.json()).toMatchObject({ ok: false, degraded: true,
+      database: "not answering" });
+    await s.close(); await h.close();
+  });
+});
+
 describe("the knowledge search in the health answer", () => {
   it("says degraded, with the reason, when the search is not whole",
     async () => {

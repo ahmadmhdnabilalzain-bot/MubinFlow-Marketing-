@@ -8,8 +8,10 @@ import type { SqlRunner } from "@payroll/marketing-host-pg";
 import { reserveBudget, settleBudget, DEFAULT_DAILY_MICROS } from
   "./budget";
 import {
-  alertOnce, complete, fail, heartbeat, hold, putBack, taken,
+  complete, fail, heartbeat, hold, putBack,
 } from "./lease";
+import { owedEnd, type Owed } from "./settle";
+import { tell } from "./tell";
 import { refund, reserve, slowDown, type Reserved, type Want } from
   "./limits";
 import { gulfDay, QUEUE_DEFAULTS, type Clock, type QueueSettings, type
@@ -40,6 +42,8 @@ export interface Handler {
    * so or its worker went silent too often: the one place that can
    * still write the unit's result for whoever waits on it. */
   gaveUp?(u: Unit, cause: string): Promise<void>;
+  /** Told once a unit's end is written and it will not run again. */
+  ended?(u: Unit): Promise<void>;
 }
 
 /** The payment gate's answer for a unit that would spend. */
@@ -51,15 +55,22 @@ export type ExecDeps = {
   maySpend?: (u: Unit) => Promise<SpendAnswer>;
   /** Told when a unit fails for good, with the cause, to alert. */
   onStopped?: (u: Unit, cause: string) => Promise<void>;
+  /** Told of a unit that has run and whose end cannot be written. */
+  onStuck?: (u: Unit, cause: string) => Promise<void>;
   db: SqlRunner; now: Clock; handlers: Record<string, Handler>;
   settings?: QueueSettings; budgetFallback?: number;
+  /** How long to wait before a write is tried again. */
+  sleep?: (ms: number) => Promise<void>;
+  /** Takes an end that could not be written, to try it later: the
+   * unit's slot is then free. Without it the run waits for the write. */
+  later?: (end: Owed) => void;
   /** Starts a heartbeat for a unit; returns the way to stop it. */
   beat?: (u: Unit) => () => void;
 };
 
 /** What happened to a unit, for the caller's tally. */
 export type Executed = "done" | "failed" | "retry" | "put-back" | "held"
-| "lost";
+| "lost" | "owed";
 
 async function takeAll(d: ExecDeps, needs: Need[]):
 Promise<{ got: { n: Need; r: Extract<Reserved, { ok: true }> }[];
@@ -139,41 +150,56 @@ async function finish(d: ExecDeps, u: Unit, h: Handler, plan: Plan,
     out = { ok: false, retryable: true,
       cause: e instanceof Error ? e.message : "threw" };
   }
-  stop?.();
-  const used = out.ok ? out.used : undefined;
-  await giveBack(d, got, used);
-  if (plan.costCeilingMicros > 0) {
-    // the day it was reserved on; the real cost, over the figure too (4ys)
-    await settleBudget(d.db, u.client, day, plan.costCeilingMicros,
-      out.costMicros ?? 0);
-  }
-  if (!out.ok && out.slowDown) {
-    const w = out.slowDown;
-    await slowDown(d.db, d.now, w.vendor, w.keyId, w.retryAfterSec);
-  }
-  if (out.ok) {
-    return await complete(d.db, d.now, u, out.result) ? "done" : "lost";
-  }
-  const ok = await fail(d.db, d.now, u, out.cause, out.retryable ?? false,
-    s);
-  if (!ok) return "lost";
-  if (out.retryable && u.attempts <= s.retryMs.length) return "retry";
-  await stopped(d, u, out.cause);
-  return "failed";
+  return settle(d, u, h, out, stop, async (tx) => {
+    await giveBack({ ...d, db: tx }, got, out.ok ? out.used : undefined);
+    if (plan.costCeilingMicros > 0) {
+      // the day it was reserved on; the real cost, over the figure too (4ys)
+      await settleBudget(tx, u.client, day, plan.costCeilingMicros,
+        out.costMicros ?? 0);
+    }
+    if (!out.ok && out.slowDown) {
+      const w = out.slowDown;
+      await slowDown(tx, d.now, w.vendor, w.keyId, w.retryAfterSec);
+    }
+    return out.ok ? complete(tx, d.now, u, out.result)
+      : fail(tx, d.now, u, out.cause, out.retryable ?? false, s);
+  });
 }
 
-/** A unit ended as failed: its handler writes what it must, and the
- * alert is filed, once. Neither undoes the unit's end when it fails; an end
- * the handler could not take, or that no handler here is for, stays untold
- * and a later claim tells it. */
-export async function stopped(d: ExecDeps, u: Unit, cause: string) {
-  const h = d.handlers[u.kind];
-  const took = h !== undefined && await Promise.resolve(h.gaveUp?.(u, cause))
-    .then(() => true, () => false);
-  if (took) await taken(d.db, u.id).catch(() => undefined);
-  if (await alertOnce(d.db, u.id).catch(() => true)) {
-    await d.onStopped?.(u, cause).catch(() => undefined);
+const pause = (ms: number) => new Promise<void>((f) => setTimeout(f, ms));
+
+/** Writes a run's end, now or later, and does what follows a written
+ * one. The lease is held until then. */
+async function settle(d: ExecDeps, u: Unit, h: Handler, out: Outcome,
+  stop: (() => void) | undefined,
+  write: (tx: SqlRunner) => Promise<boolean>): Promise<Executed> {
+  const s = d.settings ?? QUEUE_DEFAULTS;
+  let how: Executed = "lost";
+  const clear = () => h.ended?.(u).catch((e) =>
+    console.error(`[queue] unit ${u.id} is not cleared: ${String(e)}`));
+  const end = owedEnd(d, u, write, async (written) => {
+    stop?.();
+    if (!written) return;
+    if (out.ok) how = "done";
+    else if (out.retryable && u.attempts <= s.retryMs.length) how = "retry";
+    else how = "failed";
+    if (how !== "retry") await clear();
+    if (how === "failed" && !out.ok) await stopped(d, u, out.cause);
+  });
+  if (await end.attempt()) return how;
+  if (d.later) {
+    d.later(end);
+    return "owed";
   }
+  do await (d.sleep ?? pause)(Math.max(0, end.nextAt - d.now()));
+  while (!await end.attempt());
+  return how;
+}
+
+/** A unit ended as failed: its handler writes what it must and the team
+ * is told. Neither undoes the unit's end when it fails (tell.ts). */
+export async function stopped(d: ExecDeps, u: Unit, cause: string) {
+  await tell(d, u, cause);
 }
 
 /** A heartbeat on the real clock, a third of a lease apart. */

@@ -14,6 +14,7 @@ import { watchPass, type AlertBook, type HealthPort, type Notifier }
 import {
   escalateAlarms, figuresJobs, type FigureDeps, type JobResult,
 } from "@payroll/marketing-worker-service";
+import { servicesRowsOver } from "./services-held";
 import { lapseIfDead } from "./threads-renew";
 
 /** What the handlers are built over. */
@@ -86,8 +87,11 @@ export function kindHandlers(w: Work): Record<string, Handler> {
       u.client, pay(u).platform!, pay(u).day!))),
     "post-read": job(async (u) => outcomeOf(await jobs.readPost(
       u.client, pay(u).post!, (pay(u).mark ?? "72h") as never))),
-    "alarm-pass": job(async (u) => ({ ok: true,
-      result: { sentUp: await escalateAlarms(w.figures, u.client) } })),
+    "alarm-pass": job(async (u) => {
+      await servicesRowsOver(w.ports.store, u.client, w.now());
+      return { ok: true,
+        result: { sentUp: await escalateAlarms(w.figures, u.client) } };
+    }),
     "alert-pass": job(async () => {
       const r = await watchPass({ ...w.alerts, now: w.now });
       return r.ok ? { ok: true, result: { raised: r.raised.length } }

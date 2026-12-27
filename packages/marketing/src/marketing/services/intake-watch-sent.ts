@@ -35,8 +35,8 @@ const words2 = (words: string) => marketingSupportRead(words)
 export function marketingAnswerUnsaid(words: string): string | undefined {
   // each language written must say something
   return words.split(/\r?\n\s*Arabic:/).every(marketingSpoken) ? undefined
-    : "this answer says nothing to the client: write the words they are "
-      + "to read; nothing was sent";
+    : "this answer says nothing: write what you mean; nothing was "
+      + "sent or closed";
 }
 
 /** As typed: both languages where both were written, else the same words

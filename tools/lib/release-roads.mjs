@@ -12,6 +12,9 @@ const NOT_WORK = {
   'api/pay/callback/route.ts': 'a payment answer',
   'api/v1/[...path]/route.ts': 'data, no file bytes of its own',
   'invoices/[client]/[number]/route.ts': 'the invoice',
+  // shown before release so the team can judge it: a client's session
+  // gets 404, no session 401 (team-order-film.test.ts)
+  'api/team-film/route.ts': 'the team\'s own watch of a film',
   'owner/reports/file/route.ts': 'the owner\'s reports',
   'owner/reports/schedule/route.ts': 'the owner\'s reports',
   'client/model/[job]/route.ts': 'the client\'s own uploaded model',

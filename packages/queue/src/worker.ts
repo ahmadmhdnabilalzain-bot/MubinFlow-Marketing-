@@ -4,6 +4,7 @@
 import { claim } from "./claim";
 import { heartbeat } from "./lease";
 import { execute, stopped, type ExecDeps } from "./execute";
+import type { Owed } from "./settle";
 import { QUEUE_DEFAULTS, type QueueSettings, type Unit } from "./types";
 
 export type WorkerOptions = ExecDeps & { id: string; slots: number;
@@ -38,13 +39,31 @@ export async function runWorker(o: WorkerOptions, signal: AbortSignal):
 Promise<void> {
   const sleep = o.sleep ?? ((ms) => new Promise((f) => setTimeout(f, ms)));
   const running: Running = new Map();
+  // ends not written yet: they hold no slot and are tried on their clock
+  const owed = new Set<Owed>();
+  const worker = { ...o, later: (end: Owed) => { owed.add(end); } };
   while (!signal.aborted) {
-    const n = await fill(o, running).catch(() => 0);
+    await writeOwed(o, owed);
+    const n = await fill(worker, running).catch(() => 0);
     if (n === 0 || running.size >= o.slots) {
       await Promise.race([...running.keys(), sleep(o.idleMs ?? 2000)]);
     }
   }
   await Promise.all(running.keys());
+  // one last try; what is still owed lapses with its lease
+  for (const end of owed) await end.attempt();
+}
+
+async function writeOwed(o: WorkerOptions, owed: Set<Owed>) {
+  const s = o.settings ?? QUEUE_DEFAULTS;
+  for (const end of owed) {
+    if (o.now() >= end.nextAt) {
+      if (await end.attempt()) owed.delete(end);
+    } else if (o.now() - end.renewedAt >= s.leaseMs / 3) {
+      await heartbeat(o.db, o.now, end.u, s)
+        .then(() => { end.renewedAt = o.now(); }, () => undefined);
+    }
+  }
 }
 
 /** A claim takes back lapsed leases, so this worker first renews those
@@ -63,7 +82,9 @@ async function fill(o: WorkerOptions, running: Running): Promise<number> {
   await renew(o, running);
   const units = await claimed(o, o.slots - running.size);
   for (const u of units) {
-    const one: Promise<void> = runUnit(o, u).catch(() => undefined)
+    const one: Promise<void> = runUnit(o, u)
+      .catch((e) => console.error(`[queue] unit ${u.id} (${u.kind}): ${
+        e instanceof Error ? e.message : String(e)}`))
       .finally(() => running.delete(one));
     running.set(one, { u, renewed: o.now() });
   }

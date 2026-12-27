@@ -1,5 +1,6 @@
 // The packs of a run cannot be built from what the client bought or
-// planned: one stored row at once, closed by the run that can.
+// planned: one stored row at once, closed by the run that can, or by the
+// end of its task.
 import {
   marketingHeldAlarm, marketingHeldOver, type MarketingStore,
 } from "@payroll/marketing/marketing";
@@ -24,4 +25,25 @@ export function servicesOrRow(store: MarketingStore,
       throw e;
     }
   };
+}
+
+/** A task in one of these has no run to come. */
+const ENDED = ["signed-off", "delivered", "cancelled"];
+const ROW = "services ";
+
+/** Closes the rows of tasks that ended without their packs being built. */
+export async function servicesRowsOver(store: MarketingStore,
+  client: string, at: string): Promise<void> {
+  const open = await store.list(client, "alarm", (a) =>
+    a.closedAt === undefined && a.subject.startsWith(ROW));
+  if (!open.ok) return;
+  for (const { record: a } of open.records) {
+    const task = await store.get(client, "task",
+      a.subject.slice(ROW.length));
+    if (task.ok ? ENDED.includes(task.record.state)
+      : task.code === "not-found") {
+      await marketingHeldOver(store, client, a.subject,
+        "its task ended", at);
+    }
+  }
 }
