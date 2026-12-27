@@ -90,8 +90,13 @@ async function pick(c, request, shown) {
     step: 'change-picture', system: PICK, files: [],
     task: JSON.stringify({ theClientWrote: request, pictures: shown.map(
       ({ name, page, shows }) => ({ name, page, shows })) }) }));
+  return choiceOf(said.text, shown);
+}
+
+/** The seat's answer read against the list; null where it gave none. */
+export function choiceOf(text, shown) {
   let got;
-  try { got = jsonOf(said.text); } catch { return null; }
+  try { got = jsonOf(text); } catch { return null; }
   if (got?.asks === 'words') return { asks: 'words', names: [] };
   const names = Array.isArray(got?.pictures) ? [...new Set(got.pictures)]
     : [];
