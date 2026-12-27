@@ -13,7 +13,10 @@ export function sourceOf(root, overlay = {}) {
     .filter((f) => f.endsWith(ext) && !f.includes('.test.')
       && !f.includes('testkit'))
     .map((f) => `${dir}/${f}`).sort();
-  return { root, read, json, files };
+  const has = (rel) => overlay[rel] !== undefined
+    || (fs.existsSync(path.join(root, rel))
+      && fs.statSync(path.join(root, rel)).isFile());
+  return { root, read, json, files, has };
 }
 
 export const lineAt = (text, at) => text.slice(0, at).split('\n').length;

@@ -8,7 +8,8 @@
    "line": 19,
    "owners": [],
    "how": "JOBS row names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "clock-job",
@@ -17,7 +18,8 @@
    "line": 21,
    "owners": [],
    "how": "JOBS row names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "clock-job",
@@ -26,7 +28,8 @@
    "line": 24,
    "owners": [],
    "how": "JOBS row names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "clock-job",
@@ -35,7 +38,8 @@
    "line": 26,
    "owners": [],
    "how": "JOBS row names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "clock-job",
@@ -44,7 +48,8 @@
    "line": 28,
    "owners": [],
    "how": "JOBS row names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "clock-job",
@@ -53,7 +58,8 @@
    "line": 30,
    "owners": [],
    "how": "JOBS row names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "clock-job",
@@ -62,7 +68,8 @@
    "line": 32,
    "owners": [],
    "how": "JOBS row names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "clock-job",
@@ -71,7 +78,17 @@
    "line": 34,
    "owners": [],
    "how": "JOBS row names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "serves": "website order steps",
+   "choices": [
+    "account-manager",
+    "creative-director",
+    "generation-specialist",
+    "graphic-designer",
+    "web-developer"
+   ],
+   "per": "the agent of the step it moves (website order steps)",
+   "held": "account-manager"
   },
   {
    "kind": "clock-job",
@@ -80,7 +97,9 @@
    "line": 36,
    "owners": [],
    "how": "JOBS row names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "serves": "logo order steps",
+   "held": "account-manager"
   },
   {
    "kind": "clock-job",
@@ -89,7 +108,17 @@
    "line": 38,
    "owners": [],
    "how": "JOBS row names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "serves": "search order steps",
+   "choices": [
+    "account-manager",
+    "arabic-editor",
+    "marketing-analyst",
+    "performance-lead",
+    "seo-specialist"
+   ],
+   "per": "the agent of the step it moves (search order steps)",
+   "held": "account-manager"
   },
   {
    "kind": "clock-job",
@@ -98,7 +127,8 @@
    "line": 40,
    "owners": [],
    "how": "JOBS row names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "clock-job",
@@ -107,7 +137,8 @@
    "line": 42,
    "owners": [],
    "how": "JOBS row names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "clock-job",
@@ -116,7 +147,9 @@
    "line": 44,
    "owners": [],
    "how": "JOBS row names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "serves": "schedule order steps",
+   "held": "account-manager"
   },
   {
    "kind": "clock-job",
@@ -125,7 +158,9 @@
    "line": 46,
    "owners": [],
    "how": "JOBS row names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "serves": "ads order steps",
+   "held": "account-manager"
   },
   {
    "kind": "clock-job",
@@ -134,7 +169,8 @@
    "line": 48,
    "owners": [],
    "how": "JOBS row names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "clock-job",
@@ -143,7 +179,8 @@
    "line": 50,
    "owners": [],
    "how": "JOBS row names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "clock-job",
@@ -152,7 +189,8 @@
    "line": 52,
    "owners": [],
    "how": "JOBS row names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "clock-job",
@@ -161,7 +199,8 @@
    "line": 54,
    "owners": [],
    "how": "JOBS row names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "clock-job",
@@ -170,7 +209,8 @@
    "line": 57,
    "owners": [],
    "how": "JOBS row names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "clock-job",
@@ -179,7 +219,8 @@
    "line": 59,
    "owners": [],
    "how": "JOBS row names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "clock-job",
@@ -188,7 +229,8 @@
    "line": 61,
    "owners": [],
    "how": "JOBS row names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "clock-job",
@@ -197,7 +239,8 @@
    "line": 63,
    "owners": [],
    "how": "JOBS row names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "clock-job",
@@ -206,7 +249,8 @@
    "line": 65,
    "owners": [],
    "how": "JOBS row names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -217,7 +261,7 @@
     "client-onboarding"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -228,7 +272,7 @@
     "account-manager"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -239,7 +283,7 @@
     "client-onboarding"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -250,7 +294,7 @@
     "account-manager"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -261,7 +305,7 @@
     "client-onboarding"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -272,7 +316,7 @@
     "account-manager"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -283,7 +327,7 @@
     "arabic-editor"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -294,7 +338,7 @@
     "creative-director"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -305,7 +349,7 @@
     "social-media-manager"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -316,7 +360,7 @@
     "account-manager"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -327,7 +371,7 @@
     "copywriter"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -338,7 +382,7 @@
     "creative-director"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -349,7 +393,7 @@
     "graphic-designer"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -360,7 +404,7 @@
     "creative-director"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -371,7 +415,7 @@
     "arabic-editor"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -382,7 +426,7 @@
     "creative-director"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -393,7 +437,7 @@
     "seo-specialist"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -404,7 +448,7 @@
     "performance-lead"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -415,7 +459,7 @@
     "ppc-specialist"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -426,7 +470,7 @@
     "performance-lead"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -437,7 +481,7 @@
     "web-developer"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -448,7 +492,7 @@
     "operations-manager"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -459,7 +503,7 @@
     "marketing-strategist"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -470,7 +514,7 @@
     "managing-director"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -481,7 +525,7 @@
     "creative-director"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -492,7 +536,7 @@
     "social-media-manager"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -503,7 +547,7 @@
     "performance-lead"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -514,7 +558,7 @@
     "account-manager"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -525,7 +569,7 @@
     "managing-director"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -536,7 +580,7 @@
     "marketing-strategist"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -547,7 +591,7 @@
     "marketing-strategist"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -558,7 +602,7 @@
     "account-manager"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -569,7 +613,7 @@
     "marketing-strategist"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -580,7 +624,7 @@
     "account-manager"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -591,7 +635,7 @@
     "marketing-strategist"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -602,7 +646,7 @@
     "account-manager"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-approve",
@@ -613,7 +657,7 @@
     "managing-director"
    ],
    "how": "approval.by",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -624,7 +668,7 @@
     "creative-director"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -635,7 +679,7 @@
     "marketing-strategist"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -646,7 +690,7 @@
     "account-manager"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -657,7 +701,7 @@
     "marketing-strategist"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -668,7 +712,7 @@
     "account-manager"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -679,7 +723,7 @@
     "marketing-analyst"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -690,7 +734,7 @@
     "account-manager"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -701,7 +745,7 @@
     "performance-lead"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -712,7 +756,7 @@
     "managing-director"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -723,7 +767,7 @@
     "project-manager"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -734,7 +778,7 @@
     "operations-manager"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -745,7 +789,7 @@
     "project-manager"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -756,7 +800,7 @@
     "project-manager"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -767,7 +811,7 @@
     "account-manager"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -778,7 +822,7 @@
     "account-manager"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -789,7 +833,7 @@
     "managing-director"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -800,7 +844,7 @@
     "creative-director"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -811,7 +855,7 @@
     "account-manager"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -822,7 +866,7 @@
     "arabic-editor"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -833,7 +877,7 @@
     "creative-director"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -844,7 +888,7 @@
     "account-manager"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -855,7 +899,7 @@
     "creative-director"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -866,7 +910,7 @@
     "creative-director"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -877,7 +921,7 @@
     "quality-reviewer"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -888,7 +932,7 @@
     "copywriter"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -899,7 +943,7 @@
     "creative-director"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -910,7 +954,7 @@
     "arabic-editor"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -921,7 +965,7 @@
     "graphic-designer"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -932,7 +976,7 @@
     "creative-director"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -943,7 +987,7 @@
     "social-media-manager"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -954,7 +998,7 @@
     "arabic-editor"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -965,7 +1009,7 @@
     "gulf-reader"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -976,7 +1020,7 @@
     "quality-reviewer"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -987,7 +1031,7 @@
     "film-producer"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -998,7 +1042,7 @@
     "creative-director"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -1009,7 +1053,7 @@
     "generation-specialist"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -1020,7 +1064,7 @@
     "creative-director"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -1031,7 +1075,7 @@
     "quality-reviewer"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -1042,7 +1086,7 @@
     "film-editor"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -1053,7 +1097,7 @@
     "creative-director"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -1064,7 +1108,7 @@
     "film-editor"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -1075,7 +1119,7 @@
     "film-editor"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -1086,7 +1130,7 @@
     "film-editor"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -1097,7 +1141,7 @@
     "film-editor"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -1108,7 +1152,7 @@
     "creative-director"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -1119,7 +1163,7 @@
     "quality-reviewer"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -1130,7 +1174,7 @@
     "social-media-manager"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -1141,7 +1185,7 @@
     "arabic-editor"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -1152,7 +1196,7 @@
     "gulf-reader"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -1163,7 +1207,7 @@
     "social-media-manager"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -1174,7 +1218,7 @@
     "account-manager"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -1185,7 +1229,7 @@
     "creative-director"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -1196,7 +1240,7 @@
     "social-media-manager"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -1207,7 +1251,7 @@
     "account-manager"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -1218,7 +1262,7 @@
     "marketing-strategist"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -1229,7 +1273,7 @@
     "social-media-manager"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -1240,7 +1284,7 @@
     "creative-director"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -1251,7 +1295,7 @@
     "arabic-editor"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -1262,7 +1306,7 @@
     "social-media-manager"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -1273,7 +1317,7 @@
     "account-manager"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -1284,7 +1328,7 @@
     "arabic-editor"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -1295,7 +1339,7 @@
     "social-media-manager"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -1306,7 +1350,7 @@
     "social-media-manager"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -1317,7 +1361,7 @@
     "account-manager"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -1328,7 +1372,7 @@
     "quality-reviewer"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -1339,7 +1383,7 @@
     "arabic-editor"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -1350,7 +1394,7 @@
     "seo-specialist"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -1361,7 +1405,7 @@
     "performance-lead"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -1372,7 +1416,7 @@
     "seo-specialist"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -1383,7 +1427,7 @@
     "performance-lead"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -1394,7 +1438,7 @@
     "seo-specialist"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -1405,7 +1449,7 @@
     "performance-lead"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -1416,7 +1460,7 @@
     "ppc-specialist"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -1427,7 +1471,7 @@
     "performance-lead"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -1438,7 +1482,7 @@
     "ppc-specialist"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -1449,7 +1493,7 @@
     "performance-lead"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -1460,7 +1504,7 @@
     "marketing-analyst"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -1471,7 +1515,7 @@
     "cro-specialist"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -1482,7 +1526,7 @@
     "creative-director"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -1493,7 +1537,7 @@
     "web-developer"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -1504,7 +1548,7 @@
     "operations-manager"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -1515,7 +1559,7 @@
     "seo-specialist"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -1526,7 +1570,7 @@
     "account-manager"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -1537,7 +1581,7 @@
     "operations-manager"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -1548,7 +1592,7 @@
     "marketing-strategist"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -1559,7 +1603,7 @@
     "creative-director"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -1570,7 +1614,7 @@
     "managing-director"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -1581,7 +1625,7 @@
     "marketing-strategist"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -1592,7 +1636,7 @@
     "creative-director"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -1603,7 +1647,7 @@
     "generation-specialist"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -1614,7 +1658,7 @@
     "generation-specialist"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -1625,7 +1669,7 @@
     "operations-manager"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -1636,7 +1680,7 @@
     "creative-director"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -1647,7 +1691,7 @@
     "copywriter"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -1658,7 +1702,7 @@
     "creative-director"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -1669,7 +1713,7 @@
     "arabic-editor"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -1680,7 +1724,7 @@
     "gulf-reader"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -1691,7 +1735,7 @@
     "generation-specialist"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -1702,7 +1746,7 @@
     "creative-director"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -1713,7 +1757,7 @@
     "quality-reviewer"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -1724,7 +1768,7 @@
     "marketing-strategist"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -1735,7 +1779,7 @@
     "generation-specialist"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -1746,7 +1790,7 @@
     "creative-director"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -1757,7 +1801,7 @@
     "creative-director"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -1768,7 +1812,7 @@
     "quality-reviewer"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -1779,7 +1823,7 @@
     "graphic-designer"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -1790,7 +1834,7 @@
     "creative-director"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -1801,7 +1845,7 @@
     "quality-reviewer"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -1812,7 +1856,7 @@
     "creative-director"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -1823,7 +1867,7 @@
     "operations-manager"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -1834,7 +1878,7 @@
     "quality-reviewer"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -1845,7 +1889,7 @@
     "account-manager"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -1856,7 +1900,7 @@
     "operations-manager"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -1867,7 +1911,7 @@
     "creative-director"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -1878,7 +1922,7 @@
     "web-developer"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -1889,7 +1933,7 @@
     "creative-director"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -1900,7 +1944,7 @@
     "quality-reviewer"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -1911,7 +1955,7 @@
     "web-developer"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -1922,7 +1966,7 @@
     "operations-manager"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -1933,7 +1977,7 @@
     "quality-reviewer"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -1944,7 +1988,7 @@
     "cro-specialist"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -1955,7 +1999,7 @@
     "seo-specialist"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -1966,7 +2010,7 @@
     "creative-director"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -1977,7 +2021,7 @@
     "project-manager"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -1988,7 +2032,7 @@
     "operations-manager"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -1999,7 +2043,7 @@
     "performance-lead"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -2010,7 +2054,7 @@
     "marketing-analyst"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -2021,7 +2065,7 @@
     "performance-lead"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -2032,7 +2076,7 @@
     "marketing-analyst"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -2043,7 +2087,7 @@
     "account-manager"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -2054,7 +2098,7 @@
     "marketing-analyst"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -2065,7 +2109,7 @@
     "account-manager"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -2076,7 +2120,7 @@
     "quality-reviewer"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -2087,7 +2131,7 @@
     "arabic-editor"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -2098,7 +2142,7 @@
     "social-media-manager"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -2109,7 +2153,7 @@
     "account-manager"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -2120,7 +2164,7 @@
     "marketing-analyst"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -2131,7 +2175,7 @@
     "arabic-editor"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -2142,7 +2186,7 @@
     "seo-specialist"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -2153,7 +2197,7 @@
     "performance-lead"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -2164,7 +2208,7 @@
     "ppc-specialist"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -2175,7 +2219,7 @@
     "performance-lead"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -2186,7 +2230,7 @@
     "marketing-analyst"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -2197,7 +2241,7 @@
     "marketing-analyst"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -2208,7 +2252,7 @@
     "account-manager"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -2219,7 +2263,7 @@
     "managing-director"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -2230,7 +2274,7 @@
     "arabic-editor"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -2241,7 +2285,7 @@
     "gulf-reader"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -2252,7 +2296,7 @@
     "account-manager"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -2263,7 +2307,7 @@
     "quality-reviewer"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -2274,7 +2318,7 @@
     "arabic-editor"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -2285,7 +2329,7 @@
     "account-manager"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -2296,7 +2340,7 @@
     "operations-manager"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -2307,7 +2351,7 @@
     "managing-director"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -2318,7 +2362,7 @@
     "quality-reviewer"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -2329,7 +2373,7 @@
     "operations-manager"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -2340,7 +2384,7 @@
     "managing-director"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -2351,7 +2395,7 @@
     "logo-designer"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -2362,7 +2406,7 @@
     "creative-director"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -2373,7 +2417,7 @@
     "arabic-editor"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -2384,7 +2428,7 @@
     "gulf-reader"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -2395,7 +2439,7 @@
     "logo-designer"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -2406,7 +2450,7 @@
     "creative-director"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -2417,7 +2461,7 @@
     "arabic-editor"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -2428,7 +2472,7 @@
     "gulf-reader"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -2439,7 +2483,7 @@
     "quality-reviewer"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -2450,7 +2494,7 @@
     "logo-designer"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-sign-off",
@@ -2461,7 +2505,7 @@
     "creative-director"
    ],
    "how": "signOff",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -2472,7 +2516,7 @@
     "arabic-editor"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -2483,7 +2527,7 @@
     "gulf-reader"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-review",
@@ -2494,7 +2538,7 @@
     "quality-reviewer"
    ],
    "how": "reviewers",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "document-make",
@@ -2505,7 +2549,7 @@
     "project-manager"
    ],
    "how": "producer",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "search-step",
@@ -2514,7 +2558,7 @@
    "line": 43,
    "owners": [],
    "how": "SEARCH_STEPS names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "search-step",
@@ -2523,7 +2567,7 @@
    "line": 43,
    "owners": [],
    "how": "SEARCH_STEPS names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "search-step",
@@ -2532,7 +2576,7 @@
    "line": 44,
    "owners": [],
    "how": "SEARCH_STEPS names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "search-step",
@@ -2543,7 +2587,7 @@
     "seo-specialist"
    ],
    "how": "seat in SEARCH_STEPS",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "search-step",
@@ -2554,7 +2598,7 @@
     "seo-specialist"
    ],
    "how": "seat in SEARCH_STEPS",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "search-step",
@@ -2565,7 +2609,7 @@
     "arabic-editor"
    ],
    "how": "seat in SEARCH_STEPS",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "search-step",
@@ -2576,7 +2620,7 @@
     "seo-specialist"
    ],
    "how": "seat in SEARCH_STEPS",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "search-step",
@@ -2587,7 +2631,7 @@
     "seo-specialist"
    ],
    "how": "seat in SEARCH_STEPS",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "search-step",
@@ -2598,7 +2642,7 @@
     "seo-specialist"
    ],
    "how": "seat in SEARCH_STEPS",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "search-step",
@@ -2609,7 +2653,7 @@
     "performance-lead"
    ],
    "how": "seat in SEARCH_STEPS",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "search-step",
@@ -2620,7 +2664,7 @@
     "account-manager"
    ],
    "how": "seat in SEARCH_STEPS",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "search-step",
@@ -2629,7 +2673,7 @@
    "line": 54,
    "owners": [],
    "how": "SEARCH_STEPS names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "search-step",
@@ -2640,7 +2684,7 @@
     "account-manager"
    ],
    "how": "seat in SEARCH_STEPS",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "search-step",
@@ -2651,7 +2695,7 @@
     "marketing-analyst"
    ],
    "how": "seat in SEARCH_STEPS",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "search-step",
@@ -2662,7 +2706,7 @@
     "seo-specialist"
    ],
    "how": "seat in SEARCH_STEPS",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "search-step",
@@ -2671,7 +2715,7 @@
    "line": 59,
    "owners": [],
    "how": "SEARCH_STEPS names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "search-step",
@@ -2682,7 +2726,7 @@
     "seo-specialist"
    ],
    "how": "seat in SEARCH_STEPS",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "search-step",
@@ -2693,7 +2737,7 @@
     "seo-specialist"
    ],
    "how": "seat in SEARCH_STEPS",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "logo-step",
@@ -2702,7 +2746,7 @@
    "line": 42,
    "owners": [],
    "how": "CLIENT_STEPS names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "logo-step",
@@ -2711,7 +2755,7 @@
    "line": 42,
    "owners": [],
    "how": "CLIENT_STEPS names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "logo-step",
@@ -2720,7 +2764,7 @@
    "line": 42,
    "owners": [],
    "how": "CLIENT_STEPS names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "logo-step",
@@ -2729,7 +2773,7 @@
    "line": 43,
    "owners": [],
    "how": "CLIENT_STEPS names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "logo-step",
@@ -2738,7 +2782,7 @@
    "line": 43,
    "owners": [],
    "how": "CLIENT_STEPS names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "logo-step",
@@ -2747,7 +2791,7 @@
    "line": 43,
    "owners": [],
    "how": "CLIENT_STEPS names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "logo-step",
@@ -2756,7 +2800,7 @@
    "line": 43,
    "owners": [],
    "how": "CLIENT_STEPS names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "logo-step",
@@ -2765,7 +2809,7 @@
    "line": 45,
    "owners": [],
    "how": "PAID_STEPS names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "logo-step",
@@ -2774,7 +2818,7 @@
    "line": 45,
    "owners": [],
    "how": "PAID_STEPS names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "logo-step",
@@ -2783,7 +2827,7 @@
    "line": 45,
    "owners": [],
    "how": "PAID_STEPS names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "logo-step",
@@ -2792,7 +2836,7 @@
    "line": 45,
    "owners": [],
    "how": "PAID_STEPS names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "logo-step",
@@ -2801,7 +2845,7 @@
    "line": 46,
    "owners": [],
    "how": "PAID_STEPS names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "logo-step",
@@ -2810,7 +2854,7 @@
    "line": 46,
    "owners": [],
    "how": "PAID_STEPS names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "schedule-step",
@@ -2819,7 +2863,7 @@
    "line": 180,
    "owners": [],
    "how": "STEPS names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "schedule-step",
@@ -2828,7 +2872,7 @@
    "line": 180,
    "owners": [],
    "how": "STEPS names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "schedule-step",
@@ -2837,7 +2881,7 @@
    "line": 180,
    "owners": [],
    "how": "STEPS names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "schedule-step",
@@ -2846,7 +2890,7 @@
    "line": 181,
    "owners": [],
    "how": "STEPS names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "schedule-step",
@@ -2855,7 +2899,7 @@
    "line": 181,
    "owners": [],
    "how": "STEPS names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "schedule-step",
@@ -2864,7 +2908,7 @@
    "line": 181,
    "owners": [],
    "how": "STEPS names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "ads-step",
@@ -2873,7 +2917,7 @@
    "line": 195,
    "owners": [],
    "how": "STEPS names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "ads-step",
@@ -2882,7 +2926,7 @@
    "line": 196,
    "owners": [],
    "how": "STEPS names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "ads-step",
@@ -2891,7 +2935,7 @@
    "line": 196,
    "owners": [],
    "how": "STEPS names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "ads-step",
@@ -2900,7 +2944,7 @@
    "line": 196,
    "owners": [],
    "how": "STEPS names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "ads-step",
@@ -2909,7 +2953,7 @@
    "line": 197,
    "owners": [],
    "how": "STEPS names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "ads-step",
@@ -2918,7 +2962,7 @@
    "line": 197,
    "owners": [],
    "how": "STEPS names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "queue-kind",
@@ -2928,7 +2972,8 @@
    "owners": [],
    "how": "per unit",
    "per": "the agent of the queued task (handlers.ts agentHandler)",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "queue-kind",
@@ -2937,7 +2982,8 @@
    "line": 191,
    "owners": [],
    "how": "the kind names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "queue-kind",
@@ -2946,7 +2992,8 @@
    "line": 192,
    "owners": [],
    "how": "the kind names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "queue-kind",
@@ -2955,7 +3002,8 @@
    "line": 193,
    "owners": [],
    "how": "the kind names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "queue-kind",
@@ -2964,7 +3012,8 @@
    "line": 194,
    "owners": [],
    "how": "the kind names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "queue-kind",
@@ -2973,7 +3022,8 @@
    "line": 195,
    "owners": [],
    "how": "the kind names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "queue-kind",
@@ -2982,7 +3032,8 @@
    "line": 196,
    "owners": [],
    "how": "the kind names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "queue-kind",
@@ -2991,7 +3042,8 @@
    "line": 197,
    "owners": [],
    "how": "the kind names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "queue-kind",
@@ -3000,7 +3052,17 @@
    "line": 198,
    "owners": [],
    "how": "the kind names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "serves": "website order steps",
+   "choices": [
+    "account-manager",
+    "creative-director",
+    "generation-specialist",
+    "graphic-designer",
+    "web-developer"
+   ],
+   "per": "the agent of the step it moves (website order steps)",
+   "held": "account-manager"
   },
   {
    "kind": "queue-kind",
@@ -3009,7 +3071,8 @@
    "line": 200,
    "owners": [],
    "how": "the kind names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "queue-kind",
@@ -3018,7 +3081,8 @@
    "line": 201,
    "owners": [],
    "how": "the kind names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "queue-kind",
@@ -3027,7 +3091,8 @@
    "line": 202,
    "owners": [],
    "how": "the kind names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "runner-step",
@@ -3036,7 +3101,8 @@
    "line": 115,
    "owners": [],
    "how": "the step names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "runner-step",
@@ -3045,7 +3111,8 @@
    "line": 10,
    "owners": [],
    "how": "the step names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "runner-step",
@@ -3054,7 +3121,8 @@
    "line": 126,
    "owners": [],
    "how": "the step names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "order-machine",
@@ -3063,7 +3131,9 @@
    "line": 118,
    "owners": [],
    "how": "the step names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "serves": "logo order steps",
+   "held": "account-manager"
   },
   {
    "kind": "order-machine",
@@ -3072,7 +3142,17 @@
    "line": 62,
    "owners": [],
    "how": "the step names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "serves": "search order steps",
+   "choices": [
+    "account-manager",
+    "arabic-editor",
+    "marketing-analyst",
+    "performance-lead",
+    "seo-specialist"
+   ],
+   "per": "the agent of the step it moves (search order steps)",
+   "held": "account-manager"
   },
   {
    "kind": "order-machine",
@@ -3081,7 +3161,9 @@
    "line": 82,
    "owners": [],
    "how": "the step names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "serves": "logo order steps",
+   "held": "account-manager"
   },
   {
    "kind": "order-machine",
@@ -3090,7 +3172,9 @@
    "line": 101,
    "owners": [],
    "how": "the step names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "serves": "ads order steps",
+   "held": "account-manager"
   },
   {
    "kind": "order-machine",
@@ -3099,7 +3183,17 @@
    "line": 118,
    "owners": [],
    "how": "the step names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "serves": "website order steps",
+   "choices": [
+    "account-manager",
+    "creative-director",
+    "generation-specialist",
+    "graphic-designer",
+    "web-developer"
+   ],
+   "per": "the agent of the step it moves (website order steps)",
+   "held": "account-manager"
   },
   {
    "kind": "order-machine",
@@ -3108,7 +3202,8 @@
    "line": 135,
    "owners": [],
    "how": "the step names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "runner-step",
@@ -3117,7 +3212,8 @@
    "line": 171,
    "owners": [],
    "how": "the step names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "runner-step",
@@ -3126,7 +3222,8 @@
    "line": 78,
    "owners": [],
    "how": "the step names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "runner-step",
@@ -3135,7 +3232,8 @@
    "line": 33,
    "owners": [],
    "how": "the step names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "runner-step",
@@ -3144,7 +3242,8 @@
    "line": 123,
    "owners": [],
    "how": "the step names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "runner-step",
@@ -3153,7 +3252,8 @@
    "line": 194,
    "owners": [],
    "how": "the step names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "runner-step",
@@ -3162,7 +3262,8 @@
    "line": 208,
    "owners": [],
    "how": "the step names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "runner-step",
@@ -3171,7 +3272,8 @@
    "line": 219,
    "owners": [],
    "how": "the step names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "runner-step",
@@ -3180,7 +3282,8 @@
    "line": 234,
    "owners": [],
    "how": "the step names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "runner-step",
@@ -3189,7 +3292,8 @@
    "line": 251,
    "owners": [],
    "how": "the step names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "runner-step",
@@ -3198,7 +3302,8 @@
    "line": 261,
    "owners": [],
    "how": "the step names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "runner-step",
@@ -3207,7 +3312,8 @@
    "line": 285,
    "owners": [],
    "how": "the step names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "runner-step",
@@ -3216,7 +3322,8 @@
    "line": 289,
    "owners": [],
    "how": "the step names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "runner-step",
@@ -3225,7 +3332,8 @@
    "line": 294,
    "owners": [],
    "how": "the step names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "runner-step",
@@ -3234,7 +3342,8 @@
    "line": 296,
    "owners": [],
    "how": "the step names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "runner-step",
@@ -3243,7 +3352,8 @@
    "line": 298,
    "owners": [],
    "how": "the step names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "runner-step",
@@ -3252,7 +3362,8 @@
    "line": 90,
    "owners": [],
    "how": "the step names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "runner-step",
@@ -3261,7 +3372,8 @@
    "line": 36,
    "owners": [],
    "how": "the step names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "runner-step",
@@ -3270,7 +3382,8 @@
    "line": 92,
    "owners": [],
    "how": "the step names no agent",
-   "held": "account-manager (held-row.mjs)"
+   "machinery": true,
+   "held": "account-manager"
   },
   {
    "kind": "support-topic",
@@ -3281,7 +3394,7 @@
     "account-manager"
    ],
    "how": "seat of the route",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "support-topic",
@@ -3292,7 +3405,7 @@
     "managing-director"
    ],
    "how": "seat of the route",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "support-topic",
@@ -3303,7 +3416,7 @@
     "operations-manager"
    ],
    "how": "seat of the route",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "support-topic",
@@ -3314,7 +3427,7 @@
     "account-manager"
    ],
    "how": "seat of the route",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "support-topic",
@@ -3325,7 +3438,7 @@
     "account-manager"
    ],
    "how": "seat of the route",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "talk",
@@ -3333,10 +3446,40 @@
    "file": "org/talk-channels.json",
    "line": 25,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "the colleague named (set at open)",
-   "choices": [],
-   "held": "the seat above the two"
+   "how": "any agent: the code only bounds p.to by the roster",
+   "per": "the colleague named",
+   "choices": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "gulf-reader",
+    "logo-designer",
+    "managing-director",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": [
+    "account-manager",
+    "creative-director",
+    "managing-director",
+    "operations-manager",
+    "performance-lead"
+   ]
   },
   {
    "kind": "talk",
@@ -3344,10 +3487,40 @@
    "file": "org/talk-channels.json",
    "line": 41,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "the agent asked (set at open)",
-   "choices": [],
-   "held": "the seat above the two"
+   "how": "any agent: the code only bounds i.to by the roster",
+   "per": "the agent asked",
+   "choices": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "gulf-reader",
+    "logo-designer",
+    "managing-director",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": [
+    "account-manager",
+    "creative-director",
+    "managing-director",
+    "operations-manager",
+    "performance-lead"
+   ]
   },
   {
    "kind": "talk",
@@ -3358,7 +3531,9 @@
     "operations-manager"
    ],
    "how": "answerer of the channel",
-   "held": "the seat above (managing-director)"
+   "held": [
+    "managing-director"
+   ]
   },
   {
    "kind": "talk",
@@ -3366,10 +3541,38 @@
    "file": "org/talk-channels.json",
    "line": 70,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "the maker of it (set at open)",
-   "choices": [],
-   "held": "the seat above the two"
+   "how": "every value the code can pass",
+   "per": "the maker of it",
+   "choices": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "logo-designer",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": [
+    "account-manager",
+    "creative-director",
+    "managing-director",
+    "operations-manager",
+    "performance-lead"
+   ]
   },
   {
    "kind": "talk",
@@ -3377,10 +3580,38 @@
    "file": "org/talk-channels.json",
    "line": 89,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "the maker (set at open)",
-   "choices": [],
-   "held": "the seat above the two"
+   "how": "every value the code can pass",
+   "per": "the maker",
+   "choices": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "logo-designer",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": [
+    "account-manager",
+    "creative-director",
+    "managing-director",
+    "operations-manager",
+    "performance-lead"
+   ]
   },
   {
    "kind": "talk",
@@ -3388,10 +3619,18 @@
    "file": "org/talk-channels.json",
    "line": 107,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "the signer (set at open)",
-   "choices": [],
-   "held": "the seat above the two"
+   "how": "every value the code can pass",
+   "per": "the signer",
+   "choices": [
+    "account-manager",
+    "creative-director",
+    "managing-director",
+    "operations-manager",
+    "performance-lead"
+   ],
+   "held": [
+    "managing-director"
+   ]
   },
   {
    "kind": "talk",
@@ -3399,10 +3638,38 @@
    "file": "org/talk-channels.json",
    "line": 127,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "the maker (set at open)",
-   "choices": [],
-   "held": "the seat above the two"
+   "how": "every value the code can pass",
+   "per": "the maker",
+   "choices": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "logo-designer",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": [
+    "account-manager",
+    "creative-director",
+    "managing-director",
+    "operations-manager",
+    "performance-lead"
+   ]
   },
   {
    "kind": "talk",
@@ -3410,10 +3677,18 @@
    "file": "org/talk-channels.json",
    "line": 145,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "the chair (set at open)",
-   "choices": [],
-   "held": "the seat above the two"
+   "how": "every value the code can pass",
+   "per": "the chair",
+   "choices": [
+    "account-manager",
+    "creative-director",
+    "operations-manager",
+    "project-manager"
+   ],
+   "held": [
+    "managing-director",
+    "operations-manager"
+   ]
   },
   {
    "kind": "talk",
@@ -3421,10 +3696,40 @@
    "file": "org/talk-channels.json",
    "line": 161,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "each action owner (set at open)",
-   "choices": [],
-   "held": "the seat above the two"
+   "how": "any agent: the code only bounds a.owner by the roster",
+   "per": "each action owner",
+   "choices": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "gulf-reader",
+    "logo-designer",
+    "managing-director",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": [
+    "account-manager",
+    "creative-director",
+    "managing-director",
+    "operations-manager",
+    "performance-lead"
+   ]
   },
   {
    "kind": "talk",
@@ -3432,10 +3737,40 @@
    "file": "org/talk-channels.json",
    "line": 175,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "the council chair (set at open)",
-   "choices": [],
-   "held": "the seat above the two"
+   "how": "any agent: the code only bounds chair by the roster",
+   "per": "the council chair",
+   "choices": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "gulf-reader",
+    "logo-designer",
+    "managing-director",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": [
+    "account-manager",
+    "creative-director",
+    "managing-director",
+    "operations-manager",
+    "performance-lead"
+   ]
   },
   {
    "kind": "talk",
@@ -3446,7 +3781,9 @@
     "web-developer"
    ],
    "how": "answerer of the channel",
-   "held": "the seat above (operations-manager)"
+   "held": [
+    "operations-manager"
+   ]
   },
   {
    "kind": "talk",
@@ -3454,10 +3791,15 @@
    "file": "org/talk-channels.json",
    "line": 216,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "the senior seat (set at open)",
-   "choices": [],
-   "held": "the seat above the two"
+   "how": "every value the code can pass",
+   "per": "the senior seat",
+   "choices": [
+    "account-manager",
+    "managing-director"
+   ],
+   "held": [
+    "managing-director"
+   ]
   },
   {
    "kind": "talk",
@@ -3465,10 +3807,40 @@
    "file": "org/talk-channels.json",
    "line": 235,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "any agent of org/org.json it names (set at open)",
-   "choices": [],
-   "held": "the seat above the two"
+   "how": "any agent: the code only bounds talk.to by the roster",
+   "per": "any agent of org/org.json it names",
+   "choices": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "gulf-reader",
+    "logo-designer",
+    "managing-director",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": [
+    "account-manager",
+    "creative-director",
+    "managing-director",
+    "operations-manager",
+    "performance-lead"
+   ]
   },
   {
    "kind": "talk",
@@ -3476,10 +3848,38 @@
    "file": "org/talk-channels.json",
    "line": 245,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "the maker (set at open)",
-   "choices": [],
-   "held": "the seat above the two"
+   "how": "every value the code can pass",
+   "per": "the maker",
+   "choices": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "logo-designer",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": [
+    "account-manager",
+    "creative-director",
+    "managing-director",
+    "operations-manager",
+    "performance-lead"
+   ]
   },
   {
    "kind": "talk",
@@ -3487,10 +3887,40 @@
    "file": "org/talk-channels.json",
    "line": 260,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "the agent that replies (set at open)",
-   "choices": [],
-   "held": "the seat above the two"
+   "how": "any agent: the code only bounds maker by the roster",
+   "per": "the agent that replies",
+   "choices": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "gulf-reader",
+    "logo-designer",
+    "managing-director",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": [
+    "account-manager",
+    "creative-director",
+    "managing-director",
+    "operations-manager",
+    "performance-lead"
+   ]
   },
   {
    "kind": "talk",
@@ -3501,7 +3931,9 @@
     "web-developer"
    ],
    "how": "answerer of the channel",
-   "held": "the seat above (operations-manager)"
+   "held": [
+    "operations-manager"
+   ]
   },
   {
    "kind": "talk",
@@ -3512,7 +3944,9 @@
     "web-developer"
    ],
    "how": "answerer of the channel",
-   "held": "the seat above (operations-manager)"
+   "held": [
+    "operations-manager"
+   ]
   },
   {
    "kind": "talk",
@@ -3520,10 +3954,40 @@
    "file": "org/talk-channels.json",
    "line": 301,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "the maker (set at open)",
-   "choices": [],
-   "held": "the seat above the two"
+   "how": "any agent: the code only bounds maker by the roster",
+   "per": "the maker",
+   "choices": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "gulf-reader",
+    "logo-designer",
+    "managing-director",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": [
+    "account-manager",
+    "creative-director",
+    "managing-director",
+    "operations-manager",
+    "performance-lead"
+   ]
   },
   {
    "kind": "talk",
@@ -3531,10 +3995,38 @@
    "file": "org/talk-channels.json",
    "line": 339,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "the writer of the piece (set at open)",
-   "choices": [],
-   "held": "the seat above the two"
+   "how": "every value the code can pass",
+   "per": "the writer of the piece",
+   "choices": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "logo-designer",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": [
+    "account-manager",
+    "creative-director",
+    "managing-director",
+    "operations-manager",
+    "performance-lead"
+   ]
   },
   {
    "kind": "talk",
@@ -3542,10 +4034,38 @@
    "file": "org/talk-channels.json",
    "line": 358,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "the maker (set at open)",
-   "choices": [],
-   "held": "the seat above the two"
+   "how": "every value the code can pass",
+   "per": "the maker",
+   "choices": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "logo-designer",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": [
+    "account-manager",
+    "creative-director",
+    "managing-director",
+    "operations-manager",
+    "performance-lead"
+   ]
   },
   {
    "kind": "talk",
@@ -3553,10 +4073,32 @@
    "file": "org/talk-channels.json",
    "line": 376,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "the consulted seat (set at open)",
-   "choices": [],
-   "held": "the seat above the two"
+   "how": "every value the code can pass",
+   "per": "the consulted seat",
+   "choices": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "graphic-designer",
+    "gulf-reader",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": [
+    "account-manager",
+    "creative-director",
+    "managing-director",
+    "operations-manager",
+    "performance-lead"
+   ]
   },
   {
    "kind": "talk",
@@ -3564,10 +4106,38 @@
    "file": "org/talk-channels.json",
    "line": 387,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "the maker (set at open)",
-   "choices": [],
-   "held": "the seat above the two"
+   "how": "every value the code can pass",
+   "per": "the maker",
+   "choices": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "logo-designer",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": [
+    "account-manager",
+    "creative-director",
+    "managing-director",
+    "operations-manager",
+    "performance-lead"
+   ]
   },
   {
    "kind": "talk",
@@ -3575,10 +4145,14 @@
    "file": "org/talk-channels.json",
    "line": 402,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "the maker of the site (set at open)",
-   "choices": [],
-   "held": "the seat above the two"
+   "how": "every value the code can pass",
+   "per": "the maker of the site",
+   "choices": [
+    "web-developer"
+   ],
+   "held": [
+    "operations-manager"
+   ]
   },
   {
    "kind": "talk",
@@ -3589,7 +4163,9 @@
     "copywriter"
    ],
    "how": "answerer of the channel",
-   "held": "the seat above (creative-director)"
+   "held": [
+    "creative-director"
+   ]
   },
   {
    "kind": "talk",
@@ -3597,10 +4173,16 @@
    "file": "org/talk-channels.json",
    "line": 428,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "the specialist, or who must mend the page (set at open)",
-   "choices": [],
-   "held": "the seat above the two"
+   "how": "every value the code can pass",
+   "per": "the specialist, or who must mend the page",
+   "choices": [
+    "creative-director",
+    "cro-specialist"
+   ],
+   "held": [
+    "managing-director",
+    "performance-lead"
+   ]
   },
   {
    "kind": "talk",
@@ -3608,10 +4190,19 @@
    "file": "org/talk-channels.json",
    "line": 446,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "the writer (set at open)",
-   "choices": [],
-   "held": "the seat above the two"
+   "how": "every value the code can pass",
+   "per": "the writer",
+   "choices": [
+    "account-manager",
+    "arabic-editor",
+    "copywriter",
+    "marketing-analyst"
+   ],
+   "held": [
+    "account-manager",
+    "creative-director",
+    "managing-director"
+   ]
   },
   {
    "kind": "talk",
@@ -3619,10 +4210,14 @@
    "file": "org/talk-channels.json",
    "line": 468,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "the Arabic seat (set at open)",
-   "choices": [],
-   "held": "the seat above the two"
+   "how": "every value the code can pass",
+   "per": "the Arabic seat",
+   "choices": [
+    "arabic-editor"
+   ],
+   "held": [
+    "creative-director"
+   ]
   },
   {
    "kind": "talk",
@@ -3630,10 +4225,14 @@
    "file": "org/talk-channels.json",
    "line": 494,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "the Arabic seat (set at open)",
-   "choices": [],
-   "held": "the seat above the two"
+   "how": "every value the code can pass",
+   "per": "the Arabic seat",
+   "choices": [
+    "arabic-editor"
+   ],
+   "held": [
+    "creative-director"
+   ]
   },
   {
    "kind": "talk",
@@ -3641,10 +4240,14 @@
    "file": "org/talk-channels.json",
    "line": 509,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "the concept makers (set at open)",
-   "choices": [],
-   "held": "the seat above the two"
+   "how": "every value the code can pass",
+   "per": "the concept makers",
+   "choices": [
+    "creative-director"
+   ],
+   "held": [
+    "managing-director"
+   ]
   },
   {
    "kind": "talk",
@@ -3652,10 +4255,40 @@
    "file": "org/talk-channels.json",
    "line": 526,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "the card writer (set at open)",
-   "choices": [],
-   "held": "the seat above the two"
+   "how": "any agent: the code only bounds role by the roster",
+   "per": "the card writer",
+   "choices": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "gulf-reader",
+    "logo-designer",
+    "managing-director",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": [
+    "account-manager",
+    "creative-director",
+    "managing-director",
+    "operations-manager",
+    "performance-lead"
+   ]
   },
   {
    "kind": "talk",
@@ -3663,10 +4296,40 @@
    "file": "org/talk-channels.json",
    "line": 546,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "the card writer (set at open)",
-   "choices": [],
-   "held": "the seat above the two"
+   "how": "any agent: the code only bounds writer.role by the roster",
+   "per": "the card writer",
+   "choices": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "gulf-reader",
+    "logo-designer",
+    "managing-director",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": [
+    "account-manager",
+    "creative-director",
+    "managing-director",
+    "operations-manager",
+    "performance-lead"
+   ]
   },
   {
    "kind": "talk",
@@ -3677,7 +4340,9 @@
     "generation-specialist"
    ],
    "how": "answerer of the channel",
-   "held": "the seat above (creative-director)"
+   "held": [
+    "creative-director"
+   ]
   },
   {
    "kind": "talk",
@@ -3685,10 +4350,38 @@
    "file": "org/talk-channels.json",
    "line": 573,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "the generation seat (set at open)",
-   "choices": [],
-   "held": "the seat above the two"
+   "how": "every value the code can pass",
+   "per": "the generation seat",
+   "choices": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "logo-designer",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": [
+    "account-manager",
+    "creative-director",
+    "managing-director",
+    "operations-manager",
+    "performance-lead"
+   ]
   },
   {
    "kind": "talk",
@@ -3696,10 +4389,14 @@
    "file": "org/talk-channels.json",
    "line": 596,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "the picture or film maker (set at open)",
-   "choices": [],
-   "held": "the seat above the two"
+   "how": "every value the code can pass",
+   "per": "the picture or film maker",
+   "choices": [
+    "generation-specialist"
+   ],
+   "held": [
+    "creative-director"
+   ]
   },
   {
    "kind": "talk",
@@ -3707,10 +4404,14 @@
    "file": "org/talk-channels.json",
    "line": 618,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "the design seat (set at open)",
-   "choices": [],
-   "held": "the seat above the two"
+   "how": "every value the code can pass",
+   "per": "the design seat",
+   "choices": [
+    "graphic-designer"
+   ],
+   "held": [
+    "creative-director"
+   ]
   },
   {
    "kind": "talk",
@@ -3721,7 +4422,9 @@
     "copywriter"
    ],
    "how": "answerer of the channel",
-   "held": "the seat above (creative-director)"
+   "held": [
+    "creative-director"
+   ]
   },
   {
    "kind": "talk",
@@ -3729,10 +4432,14 @@
    "file": "org/talk-channels.json",
    "line": 654,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "the video viewer and maker (set at open)",
-   "choices": [],
-   "held": "the seat above the two"
+   "how": "every value the code can pass",
+   "per": "the video viewer and maker",
+   "choices": [
+    "film-editor"
+   ],
+   "held": [
+    "creative-director"
+   ]
   },
   {
    "kind": "talk",
@@ -3740,10 +4447,14 @@
    "file": "org/talk-channels.json",
    "line": 667,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "the writer (set at open)",
-   "choices": [],
-   "held": "the seat above the two"
+   "how": "every value the code can pass",
+   "per": "the writer",
+   "choices": [
+    "copywriter"
+   ],
+   "held": [
+    "creative-director"
+   ]
   },
   {
    "kind": "talk",
@@ -3751,10 +4462,14 @@
    "file": "org/talk-channels.json",
    "line": 685,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "the director seat (set at open)",
-   "choices": [],
-   "held": "the seat above the two"
+   "how": "every value the code can pass",
+   "per": "the director seat",
+   "choices": [
+    "creative-director"
+   ],
+   "held": [
+    "managing-director"
+   ]
   },
   {
    "kind": "talk",
@@ -3765,7 +4480,9 @@
     "quality-reviewer"
    ],
    "how": "answerer of the channel",
-   "held": "the seat above (operations-manager)"
+   "held": [
+    "operations-manager"
+   ]
   },
   {
    "kind": "talk",
@@ -3773,10 +4490,38 @@
    "file": "org/talk-channels.json",
    "line": 717,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "the site maker (set at open)",
-   "choices": [],
-   "held": "the seat above the two"
+   "how": "every value the code can pass",
+   "per": "the site maker",
+   "choices": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "logo-designer",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": [
+    "account-manager",
+    "creative-director",
+    "managing-director",
+    "operations-manager",
+    "performance-lead"
+   ]
   },
   {
    "kind": "talk",
@@ -3784,10 +4529,16 @@
    "file": "org/talk-channels.json",
    "line": 733,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "the second viewer (set at open)",
-   "choices": [],
-   "held": "the seat above the two"
+   "how": "every value the code can pass",
+   "per": "the second viewer",
+   "choices": [
+    "creative-director",
+    "quality-reviewer"
+   ],
+   "held": [
+    "managing-director",
+    "operations-manager"
+   ]
   },
   {
    "kind": "talk",
@@ -3798,7 +4549,9 @@
     "copywriter"
    ],
    "how": "answerer of the channel",
-   "held": "the seat above (creative-director)"
+   "held": [
+    "creative-director"
+   ]
   },
   {
    "kind": "talk",
@@ -3806,10 +4559,14 @@
    "file": "org/talk-channels.json",
    "line": 756,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "the sheet writer (set at open)",
-   "choices": [],
-   "held": "the seat above the two"
+   "how": "every value the code can pass",
+   "per": "the sheet writer",
+   "choices": [
+    "client-onboarding"
+   ],
+   "held": [
+    "account-manager"
+   ]
   },
   {
    "kind": "talk",
@@ -3820,7 +4577,9 @@
     "account-manager"
    ],
    "how": "answerer of the channel",
-   "held": "the seat above (managing-director)"
+   "held": [
+    "managing-director"
+   ]
   },
   {
    "kind": "talk",
@@ -3828,10 +4587,14 @@
    "file": "org/talk-channels.json",
    "line": 786,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "the video reader (set at open)",
-   "choices": [],
-   "held": "the seat above the two"
+   "how": "every value the code can pass",
+   "per": "the video reader",
+   "choices": [
+    "film-editor"
+   ],
+   "held": [
+    "creative-director"
+   ]
   },
   {
    "kind": "talk",
@@ -3839,10 +4602,40 @@
    "file": "org/talk-channels.json",
    "line": 801,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "the research seat (set at open)",
-   "choices": [],
-   "held": "the seat above the two"
+   "how": "any agent: the code only bounds researcher by the roster",
+   "per": "the research seat",
+   "choices": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "gulf-reader",
+    "logo-designer",
+    "managing-director",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": [
+    "account-manager",
+    "creative-director",
+    "managing-director",
+    "operations-manager",
+    "performance-lead"
+   ]
   },
   {
    "kind": "talk",
@@ -3850,10 +4643,40 @@
    "file": "org/talk-channels.json",
    "line": 813,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "the research seat (set at open)",
-   "choices": [],
-   "held": "the seat above the two"
+   "how": "any agent: the code only bounds guide-research by the roster",
+   "per": "the research seat",
+   "choices": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "gulf-reader",
+    "logo-designer",
+    "managing-director",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": [
+    "account-manager",
+    "creative-director",
+    "managing-director",
+    "operations-manager",
+    "performance-lead"
+   ]
   },
   {
    "kind": "talk",
@@ -3864,7 +4687,9 @@
     "generation-specialist"
    ],
    "how": "answerer of the channel",
-   "held": "the seat above (creative-director)"
+   "held": [
+    "creative-director"
+   ]
   },
   {
    "kind": "talk",
@@ -3875,7 +4700,9 @@
     "creative-director"
    ],
    "how": "answerer of the channel",
-   "held": "the seat above (managing-director)"
+   "held": [
+    "managing-director"
+   ]
   },
   {
    "kind": "talk",
@@ -3886,7 +4713,9 @@
     "web-developer"
    ],
    "how": "answerer of the channel",
-   "held": "the seat above (operations-manager)"
+   "held": [
+    "operations-manager"
+   ]
   },
   {
    "kind": "talk",
@@ -3897,7 +4726,9 @@
     "web-developer"
    ],
    "how": "answerer of the channel",
-   "held": "the seat above (operations-manager)"
+   "held": [
+    "operations-manager"
+   ]
   },
   {
    "kind": "talk",
@@ -3905,10 +4736,40 @@
    "file": "org/talk-channels.json",
    "line": 869,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "the agent named by --maker (set at open)",
-   "choices": [],
-   "held": "the seat above the two"
+   "how": "any agent: the code only bounds a.maker by the roster",
+   "per": "the agent named by --maker",
+   "choices": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "gulf-reader",
+    "logo-designer",
+    "managing-director",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": [
+    "account-manager",
+    "creative-director",
+    "managing-director",
+    "operations-manager",
+    "performance-lead"
+   ]
   },
   {
    "kind": "talk",
@@ -3916,13 +4777,16 @@
    "file": "org/talk-channels.json",
    "line": 883,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "one of web-developer, logo-designer, per piece",
+   "how": "every value the code can pass",
+   "per": "logo-designer or web-developer",
    "choices": [
     "web-developer",
     "logo-designer"
    ],
-   "held": "the seat above the two"
+   "held": [
+    "creative-director",
+    "operations-manager"
+   ]
   },
   {
    "kind": "talk",
@@ -3933,7 +4797,9 @@
     "graphic-designer"
    ],
    "how": "answerer of the channel",
-   "held": "the seat above (creative-director)"
+   "held": [
+    "creative-director"
+   ]
   },
   {
    "kind": "talk",
@@ -3944,7 +4810,9 @@
     "client-onboarding"
    ],
    "how": "answerer of the channel",
-   "held": "the seat above (account-manager)"
+   "held": [
+    "account-manager"
+   ]
   },
   {
    "kind": "talk",
@@ -3952,13 +4820,16 @@
    "file": "org/talk-channels.json",
    "line": 926,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "one of graphic-designer, web-developer, per piece",
+   "how": "every value the code can pass",
+   "per": "web-developer or graphic-designer (the maker)",
    "choices": [
     "graphic-designer",
     "web-developer"
    ],
-   "held": "the seat above the two"
+   "held": [
+    "creative-director",
+    "operations-manager"
+   ]
   },
   {
    "kind": "talk",
@@ -3969,7 +4840,9 @@
     "copywriter"
    ],
    "how": "answerer of the channel",
-   "held": "the seat above (creative-director)"
+   "held": [
+    "creative-director"
+   ]
   },
   {
    "kind": "talk",
@@ -3977,13 +4850,16 @@
    "file": "org/talk-channels.json",
    "line": 968,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "one of web-developer, generation-specialist, per piece",
+   "how": "every value the code can pass",
+   "per": "generation-specialist or web-developer (the maker)",
    "choices": [
     "web-developer",
     "generation-specialist"
    ],
-   "held": "the seat above the two"
+   "held": [
+    "creative-director",
+    "operations-manager"
+   ]
   },
   {
    "kind": "talk",
@@ -3994,7 +4870,9 @@
     "copywriter"
    ],
    "how": "answerer of the channel",
-   "held": "the seat above (creative-director)"
+   "held": [
+    "creative-director"
+   ]
   },
   {
    "kind": "talk",
@@ -4005,7 +4883,9 @@
     "client-onboarding"
    ],
    "how": "answerer of the channel",
-   "held": "the seat above (account-manager)"
+   "held": [
+    "account-manager"
+   ]
   },
   {
    "kind": "talk",
@@ -4016,7 +4896,9 @@
     "seo-specialist"
    ],
    "how": "answerer of the channel",
-   "held": "the seat above (performance-lead)"
+   "held": [
+    "performance-lead"
+   ]
   },
   {
    "kind": "talk",
@@ -4024,10 +4906,14 @@
    "file": "org/talk-channels.json",
    "line": 1029,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "the writer of the ad (set at open)",
-   "choices": [],
-   "held": "the seat above the two"
+   "how": "every value the code can pass",
+   "per": "the writer of the ad",
+   "choices": [
+    "copywriter"
+   ],
+   "held": [
+    "creative-director"
+   ]
   },
   {
    "kind": "talk",
@@ -4038,7 +4924,9 @@
     "ppc-specialist"
    ],
    "how": "answerer of the channel",
-   "held": "the seat above (performance-lead)"
+   "held": [
+    "performance-lead"
+   ]
   },
   {
    "kind": "talk",
@@ -4046,10 +4934,14 @@
    "file": "org/talk-channels.json",
    "line": 1059,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "the chat agent (set at open)",
-   "choices": [],
-   "held": "the seat above the two"
+   "how": "every value the code can pass",
+   "per": "the chat agent",
+   "choices": [
+    "client-onboarding"
+   ],
+   "held": [
+    "account-manager"
+   ]
   },
   {
    "kind": "talk",
@@ -4057,10 +4949,40 @@
    "file": "org/talk-channels.json",
    "line": 1077,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "the one that decides it (set at open)",
-   "choices": [],
-   "held": "the seat above the two"
+   "how": "any agent: the code only bounds run.agent by the roster",
+   "per": "the one that decides it",
+   "choices": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "gulf-reader",
+    "logo-designer",
+    "managing-director",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": [
+    "account-manager",
+    "creative-director",
+    "managing-director",
+    "operations-manager",
+    "performance-lead"
+   ]
   },
   {
    "kind": "talk",
@@ -4068,10 +4990,38 @@
    "file": "org/talk-channels.json",
    "line": 1091,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "the maker of the build (set at open)",
-   "choices": [],
-   "held": "the seat above the two"
+   "how": "every value the code can pass",
+   "per": "the maker of the build",
+   "choices": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "logo-designer",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": [
+    "account-manager",
+    "creative-director",
+    "managing-director",
+    "operations-manager",
+    "performance-lead"
+   ]
   },
   {
    "kind": "talk",
@@ -4079,10 +5029,16 @@
    "file": "org/talk-channels.json",
    "line": 1109,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "the seat above (set at open)",
-   "choices": [],
-   "held": "the seat above the two"
+   "how": "every value the code can pass",
+   "per": "the seat above",
+   "choices": [
+    "account-manager",
+    "managing-director",
+    "operations-manager"
+   ],
+   "held": [
+    "managing-director"
+   ]
   },
   {
    "kind": "talk",
@@ -4093,7 +5049,9 @@
     "creative-director"
    ],
    "how": "answerer of the channel",
-   "held": "the seat above (managing-director)"
+   "held": [
+    "managing-director"
+   ]
   },
   {
    "kind": "talk",
@@ -4101,10 +5059,38 @@
    "file": "org/talk-channels.json",
    "line": 1139,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "its maker (set at open)",
-   "choices": [],
-   "held": "the seat above the two"
+   "how": "every value the code can pass",
+   "per": "its maker",
+   "choices": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "logo-designer",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": [
+    "account-manager",
+    "creative-director",
+    "managing-director",
+    "operations-manager",
+    "performance-lead"
+   ]
   },
   {
    "kind": "talk",
@@ -4112,10 +5098,38 @@
    "file": "org/talk-channels.json",
    "line": 1153,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "the editor, or the maker when director-led (set at open)",
-   "choices": [],
-   "held": "the seat above the two"
+   "how": "every value the code can pass",
+   "per": "the editor, or the maker when director-led",
+   "choices": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "logo-designer",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": [
+    "account-manager",
+    "creative-director",
+    "managing-director",
+    "operations-manager",
+    "performance-lead"
+   ]
   },
   {
    "kind": "talk",
@@ -4123,10 +5137,14 @@
    "file": "org/talk-channels.json",
    "line": 1166,
    "owners": [],
-   "how": "answerer is a role",
-   "per": "the editor's seat (set at open)",
-   "choices": [],
-   "held": "the seat above the two"
+   "how": "every value the code can pass",
+   "per": "the editor's seat",
+   "choices": [
+    "copywriter"
+   ],
+   "held": [
+    "creative-director"
+   ]
   },
   {
    "kind": "tool",
@@ -4134,9 +5152,33 @@
    "file": "packages/contract/src/marketing-tools.ts",
    "line": 377,
    "owners": [],
-   "how": "per call",
-   "per": "the agent of the calling run (toolhost.ts door)",
-   "held": "account-manager (held-row.mjs)"
+   "how": "holders by tool-rules.ts",
+   "holders": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "gulf-reader",
+    "logo-designer",
+    "managing-director",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": "account-manager"
   },
   {
    "kind": "tool",
@@ -4144,9 +5186,33 @@
    "file": "packages/contract/src/marketing-tools.ts",
    "line": 380,
    "owners": [],
-   "how": "per call",
-   "per": "the agent of the calling run (toolhost.ts door)",
-   "held": "account-manager (held-row.mjs)"
+   "how": "holders by tool-rules.ts",
+   "holders": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "gulf-reader",
+    "logo-designer",
+    "managing-director",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": "account-manager"
   },
   {
    "kind": "tool",
@@ -4154,9 +5220,33 @@
    "file": "packages/contract/src/marketing-tools.ts",
    "line": 382,
    "owners": [],
-   "how": "per call",
-   "per": "the agent of the calling run (toolhost.ts door)",
-   "held": "account-manager (held-row.mjs)"
+   "how": "holders by tool-rules.ts",
+   "holders": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "gulf-reader",
+    "logo-designer",
+    "managing-director",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": "account-manager"
   },
   {
    "kind": "tool",
@@ -4164,9 +5254,33 @@
    "file": "packages/contract/src/marketing-tools.ts",
    "line": 385,
    "owners": [],
-   "how": "per call",
-   "per": "the agent of the calling run (toolhost.ts door)",
-   "held": "account-manager (held-row.mjs)"
+   "how": "holders by tool-rules.ts",
+   "holders": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "gulf-reader",
+    "logo-designer",
+    "managing-director",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": "account-manager"
   },
   {
    "kind": "tool",
@@ -4174,9 +5288,33 @@
    "file": "packages/contract/src/marketing-tools.ts",
    "line": 387,
    "owners": [],
-   "how": "per call",
-   "per": "the agent of the calling run (toolhost.ts door)",
-   "held": "account-manager (held-row.mjs)"
+   "how": "holders by tool-rules.ts",
+   "holders": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "gulf-reader",
+    "logo-designer",
+    "managing-director",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": "account-manager"
   },
   {
    "kind": "tool",
@@ -4184,9 +5322,33 @@
    "file": "packages/contract/src/marketing-tools.ts",
    "line": 389,
    "owners": [],
-   "how": "per call",
-   "per": "the agent of the calling run (toolhost.ts door)",
-   "held": "account-manager (held-row.mjs)"
+   "how": "holders by tool-rules.ts",
+   "holders": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "gulf-reader",
+    "logo-designer",
+    "managing-director",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": "account-manager"
   },
   {
    "kind": "tool",
@@ -4194,9 +5356,33 @@
    "file": "packages/contract/src/marketing-tools.ts",
    "line": 391,
    "owners": [],
-   "how": "per call",
-   "per": "the agent of the calling run (toolhost.ts door)",
-   "held": "account-manager (held-row.mjs)"
+   "how": "holders by tool-rules.ts",
+   "holders": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "gulf-reader",
+    "logo-designer",
+    "managing-director",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": "account-manager"
   },
   {
    "kind": "tool",
@@ -4204,9 +5390,33 @@
    "file": "packages/contract/src/marketing-tools.ts",
    "line": 395,
    "owners": [],
-   "how": "per call",
-   "per": "the agent of the calling run (toolhost.ts door)",
-   "held": "account-manager (held-row.mjs)"
+   "how": "holders by tool-rules.ts",
+   "holders": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "gulf-reader",
+    "logo-designer",
+    "managing-director",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": "account-manager"
   },
   {
    "kind": "tool",
@@ -4214,9 +5424,33 @@
    "file": "packages/contract/src/marketing-tools.ts",
    "line": 399,
    "owners": [],
-   "how": "per call",
-   "per": "the agent of the calling run (toolhost.ts door)",
-   "held": "account-manager (held-row.mjs)"
+   "how": "holders by tool-rules.ts",
+   "holders": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "gulf-reader",
+    "logo-designer",
+    "managing-director",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": "account-manager"
   },
   {
    "kind": "tool",
@@ -4224,9 +5458,33 @@
    "file": "packages/contract/src/marketing-tools.ts",
    "line": 401,
    "owners": [],
-   "how": "per call",
-   "per": "the agent of the calling run (toolhost.ts door)",
-   "held": "account-manager (held-row.mjs)"
+   "how": "holders by tool-rules.ts",
+   "holders": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "gulf-reader",
+    "logo-designer",
+    "managing-director",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": "account-manager"
   },
   {
    "kind": "tool",
@@ -4234,9 +5492,33 @@
    "file": "packages/contract/src/marketing-tools.ts",
    "line": 404,
    "owners": [],
-   "how": "per call",
-   "per": "the agent of the calling run (toolhost.ts door)",
-   "held": "account-manager (held-row.mjs)"
+   "how": "holders by tool-rules.ts",
+   "holders": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "gulf-reader",
+    "logo-designer",
+    "managing-director",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": "account-manager"
   },
   {
    "kind": "tool",
@@ -4244,9 +5526,33 @@
    "file": "packages/contract/src/marketing-tools.ts",
    "line": 407,
    "owners": [],
-   "how": "per call",
-   "per": "the agent of the calling run (toolhost.ts door)",
-   "held": "account-manager (held-row.mjs)"
+   "how": "holders by tool-rules.ts",
+   "holders": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "gulf-reader",
+    "logo-designer",
+    "managing-director",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": "account-manager"
   },
   {
    "kind": "tool",
@@ -4254,9 +5560,33 @@
    "file": "packages/contract/src/marketing-tools.ts",
    "line": 409,
    "owners": [],
-   "how": "per call",
-   "per": "the agent of the calling run (toolhost.ts door)",
-   "held": "account-manager (held-row.mjs)"
+   "how": "holders by tool-rules.ts",
+   "holders": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "gulf-reader",
+    "logo-designer",
+    "managing-director",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": "account-manager"
   },
   {
    "kind": "tool",
@@ -4264,9 +5594,33 @@
    "file": "packages/contract/src/marketing-tools.ts",
    "line": 411,
    "owners": [],
-   "how": "per call",
-   "per": "the agent of the calling run (toolhost.ts door)",
-   "held": "account-manager (held-row.mjs)"
+   "how": "holders by tool-rules.ts",
+   "holders": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "gulf-reader",
+    "logo-designer",
+    "managing-director",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": "account-manager"
   },
   {
    "kind": "tool",
@@ -4274,9 +5628,14 @@
    "file": "packages/contract/src/marketing-tools.ts",
    "line": 415,
    "owners": [],
-   "how": "per call",
-   "per": "the agent of the calling run (toolhost.ts door)",
-   "held": "account-manager (held-row.mjs)"
+   "how": "holders by tool-rules.ts",
+   "holders": [
+    "account-manager",
+    "client-onboarding",
+    "marketing-strategist",
+    "social-media-manager"
+   ],
+   "held": "account-manager"
   },
   {
    "kind": "tool",
@@ -4284,9 +5643,33 @@
    "file": "packages/contract/src/marketing-tools.ts",
    "line": 422,
    "owners": [],
-   "how": "per call",
-   "per": "the agent of the calling run (toolhost.ts door)",
-   "held": "account-manager (held-row.mjs)"
+   "how": "holders by tool-rules.ts",
+   "holders": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "gulf-reader",
+    "logo-designer",
+    "managing-director",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": "account-manager"
   },
   {
    "kind": "tool",
@@ -4294,9 +5677,13 @@
    "file": "packages/contract/src/marketing-tools.ts",
    "line": 426,
    "owners": [],
-   "how": "per call",
-   "per": "the agent of the calling run (toolhost.ts door)",
-   "held": "account-manager (held-row.mjs)"
+   "how": "holders by tool-rules.ts",
+   "holders": [
+    "generation-specialist",
+    "quality-reviewer",
+    "web-developer"
+   ],
+   "held": "account-manager"
   },
   {
    "kind": "tool",
@@ -4304,9 +5691,14 @@
    "file": "packages/contract/src/marketing-tools.ts",
    "line": 433,
    "owners": [],
-   "how": "per call",
-   "per": "the agent of the calling run (toolhost.ts door)",
-   "held": "account-manager (held-row.mjs)"
+   "how": "holders by tool-rules.ts",
+   "holders": [
+    "marketing-analyst",
+    "marketing-strategist",
+    "ppc-specialist",
+    "social-media-manager"
+   ],
+   "held": "account-manager"
   },
   {
    "kind": "tool",
@@ -4314,9 +5706,12 @@
    "file": "packages/contract/src/marketing-tools.ts",
    "line": 439,
    "owners": [],
-   "how": "per call",
-   "per": "the agent of the calling run (toolhost.ts door)",
-   "held": "account-manager (held-row.mjs)"
+   "how": "holders by tool-rules.ts",
+   "holders": [
+    "marketing-analyst",
+    "performance-lead"
+   ],
+   "held": "account-manager"
   },
   {
    "kind": "tool",
@@ -4324,9 +5719,12 @@
    "file": "packages/contract/src/marketing-tools.ts",
    "line": 446,
    "owners": [],
-   "how": "per call",
-   "per": "the agent of the calling run (toolhost.ts door)",
-   "held": "account-manager (held-row.mjs)"
+   "how": "holders by tool-rules.ts",
+   "holders": [
+    "quality-reviewer",
+    "web-developer"
+   ],
+   "held": "account-manager"
   },
   {
    "kind": "tool",
@@ -4334,9 +5732,11 @@
    "file": "packages/contract/src/marketing-tools.ts",
    "line": 453,
    "owners": [],
-   "how": "per call",
-   "per": "the agent of the calling run (toolhost.ts door)",
-   "held": "account-manager (held-row.mjs)"
+   "how": "holders by tool-rules.ts",
+   "holders": [
+    "web-developer"
+   ],
+   "held": "account-manager"
   },
   {
    "kind": "tool",
@@ -4344,9 +5744,12 @@
    "file": "packages/contract/src/marketing-tools.ts",
    "line": 460,
    "owners": [],
-   "how": "per call",
-   "per": "the agent of the calling run (toolhost.ts door)",
-   "held": "account-manager (held-row.mjs)"
+   "how": "holders by tool-rules.ts",
+   "holders": [
+    "seo-specialist",
+    "web-developer"
+   ],
+   "held": "account-manager"
   },
   {
    "kind": "tool",
@@ -4354,9 +5757,12 @@
    "file": "packages/contract/src/marketing-tools.ts",
    "line": 466,
    "owners": [],
-   "how": "per call",
-   "per": "the agent of the calling run (toolhost.ts door)",
-   "held": "account-manager (held-row.mjs)"
+   "how": "holders by tool-rules.ts",
+   "holders": [
+    "account-manager",
+    "operations-manager"
+   ],
+   "held": "account-manager"
   },
   {
    "kind": "tool",
@@ -4364,9 +5770,11 @@
    "file": "packages/contract/src/marketing-tools.ts",
    "line": 471,
    "owners": [],
-   "how": "per call",
-   "per": "the agent of the calling run (toolhost.ts door)",
-   "held": "account-manager (held-row.mjs)"
+   "how": "holders by tool-rules.ts",
+   "holders": [
+    "marketing-analyst"
+   ],
+   "held": "account-manager"
   },
   {
    "kind": "tool",
@@ -4374,9 +5782,13 @@
    "file": "packages/contract/src/marketing-tools.ts",
    "line": 477,
    "owners": [],
-   "how": "per call",
-   "per": "the agent of the calling run (toolhost.ts door)",
-   "held": "account-manager (held-row.mjs)"
+   "how": "holders by tool-rules.ts",
+   "holders": [
+    "film-editor",
+    "generation-specialist",
+    "graphic-designer"
+   ],
+   "held": "account-manager"
   },
   {
    "kind": "tool",
@@ -4384,9 +5796,33 @@
    "file": "packages/contract/src/marketing-tools.ts",
    "line": 485,
    "owners": [],
-   "how": "per call",
-   "per": "the agent of the calling run (toolhost.ts door)",
-   "held": "account-manager (held-row.mjs)"
+   "how": "holders by tool-rules.ts",
+   "holders": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "gulf-reader",
+    "logo-designer",
+    "managing-director",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": "account-manager"
   },
   {
    "kind": "tool",
@@ -4394,9 +5830,33 @@
    "file": "packages/contract/src/marketing-tools.ts",
    "line": 490,
    "owners": [],
-   "how": "per call",
-   "per": "the agent of the calling run (toolhost.ts door)",
-   "held": "account-manager (held-row.mjs)"
+   "how": "holders by tool-rules.ts",
+   "holders": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "gulf-reader",
+    "logo-designer",
+    "managing-director",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": "account-manager"
   },
   {
    "kind": "tool",
@@ -4404,9 +5864,33 @@
    "file": "packages/contract/src/marketing-tools.ts",
    "line": 498,
    "owners": [],
-   "how": "per call",
-   "per": "the agent of the calling run (toolhost.ts door)",
-   "held": "account-manager (held-row.mjs)"
+   "how": "holders by tool-rules.ts",
+   "holders": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "gulf-reader",
+    "logo-designer",
+    "managing-director",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": "account-manager"
   },
   {
    "kind": "tool",
@@ -4414,9 +5898,17 @@
    "file": "packages/contract/src/marketing-tools.ts",
    "line": 506,
    "owners": [],
-   "how": "per call",
-   "per": "the agent of the calling run (toolhost.ts door)",
-   "held": "account-manager (held-row.mjs)"
+   "how": "holders by tool-rules.ts",
+   "holders": [
+    "client-onboarding",
+    "creative-director",
+    "graphic-designer",
+    "marketing-strategist",
+    "quality-reviewer",
+    "seo-specialist",
+    "web-developer"
+   ],
+   "held": "account-manager"
   },
   {
    "kind": "tool",
@@ -4424,9 +5916,16 @@
    "file": "packages/contract/src/marketing-tools.ts",
    "line": 516,
    "owners": [],
-   "how": "per call",
-   "per": "the agent of the calling run (toolhost.ts door)",
-   "held": "account-manager (held-row.mjs)"
+   "how": "holders by tool-rules.ts",
+   "holders": [
+    "client-onboarding",
+    "creative-director",
+    "cro-specialist",
+    "graphic-designer",
+    "marketing-strategist",
+    "web-developer"
+   ],
+   "held": "account-manager"
   },
   {
    "kind": "tool",
@@ -4434,9 +5933,11 @@
    "file": "packages/contract/src/marketing-tools.ts",
    "line": 522,
    "owners": [],
-   "how": "per call",
-   "per": "the agent of the calling run (toolhost.ts door)",
-   "held": "account-manager (held-row.mjs)"
+   "how": "holders by tool-rules.ts",
+   "holders": [
+    "graphic-designer"
+   ],
+   "held": "account-manager"
   },
   {
    "kind": "tool",
@@ -4444,9 +5945,11 @@
    "file": "packages/contract/src/marketing-tools.ts",
    "line": 527,
    "owners": [],
-   "how": "per call",
-   "per": "the agent of the calling run (toolhost.ts door)",
-   "held": "account-manager (held-row.mjs)"
+   "how": "holders by tool-rules.ts",
+   "holders": [
+    "ppc-specialist"
+   ],
+   "held": "account-manager"
   },
   {
    "kind": "tool",
@@ -4454,9 +5957,11 @@
    "file": "packages/contract/src/marketing-tools.ts",
    "line": 531,
    "owners": [],
-   "how": "per call",
-   "per": "the agent of the calling run (toolhost.ts door)",
-   "held": "account-manager (held-row.mjs)"
+   "how": "holders by tool-rules.ts",
+   "holders": [
+    "social-media-manager"
+   ],
+   "held": "account-manager"
   },
   {
    "kind": "tool",
@@ -4464,9 +5969,11 @@
    "file": "packages/contract/src/marketing-tools.ts",
    "line": 536,
    "owners": [],
-   "how": "per call",
-   "per": "the agent of the calling run (toolhost.ts door)",
-   "held": "account-manager (held-row.mjs)"
+   "how": "holders by tool-rules.ts",
+   "holders": [
+    "social-media-manager"
+   ],
+   "held": "account-manager"
   },
   {
    "kind": "tool",
@@ -4474,9 +5981,11 @@
    "file": "packages/contract/src/marketing-tools.ts",
    "line": 541,
    "owners": [],
-   "how": "per call",
-   "per": "the agent of the calling run (toolhost.ts door)",
-   "held": "account-manager (held-row.mjs)"
+   "how": "holders by tool-rules.ts",
+   "holders": [
+    "social-media-manager"
+   ],
+   "held": "account-manager"
   },
   {
    "kind": "tool",
@@ -4484,9 +5993,13 @@
    "file": "packages/contract/src/marketing-tools.ts",
    "line": 545,
    "owners": [],
-   "how": "per call",
-   "per": "the agent of the calling run (toolhost.ts door)",
-   "held": "account-manager (held-row.mjs)"
+   "how": "holders by tool-rules.ts",
+   "holders": [
+    "marketing-analyst",
+    "performance-lead",
+    "ppc-specialist"
+   ],
+   "held": "account-manager"
   },
   {
    "kind": "tool",
@@ -4494,9 +6007,12 @@
    "file": "packages/contract/src/marketing-tools.ts",
    "line": 554,
    "owners": [],
-   "how": "per call",
-   "per": "the agent of the calling run (toolhost.ts door)",
-   "held": "account-manager (held-row.mjs)"
+   "how": "holders by tool-rules.ts",
+   "holders": [
+    "marketing-analyst",
+    "social-media-manager"
+   ],
+   "held": "account-manager"
   },
   {
    "kind": "tool",
@@ -4504,9 +6020,12 @@
    "file": "packages/contract/src/marketing-tools.ts",
    "line": 561,
    "owners": [],
-   "how": "per call",
-   "per": "the agent of the calling run (toolhost.ts door)",
-   "held": "account-manager (held-row.mjs)"
+   "how": "holders by tool-rules.ts",
+   "holders": [
+    "performance-lead",
+    "ppc-specialist"
+   ],
+   "held": "account-manager"
   },
   {
    "kind": "tool",
@@ -4514,9 +6033,33 @@
    "file": "packages/contract/src/marketing-tools.ts",
    "line": 567,
    "owners": [],
-   "how": "per call",
-   "per": "the agent of the calling run (toolhost.ts door)",
-   "held": "account-manager (held-row.mjs)"
+   "how": "holders by tool-rules.ts",
+   "holders": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "gulf-reader",
+    "logo-designer",
+    "managing-director",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": "account-manager"
   },
   {
    "kind": "tool",
@@ -4524,9 +6067,33 @@
    "file": "packages/contract/src/marketing-tools.ts",
    "line": 572,
    "owners": [],
-   "how": "per call",
-   "per": "the agent of the calling run (toolhost.ts door)",
-   "held": "account-manager (held-row.mjs)"
+   "how": "holders by tool-rules.ts",
+   "holders": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "gulf-reader",
+    "logo-designer",
+    "managing-director",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": "account-manager"
   },
   {
    "kind": "tool",
@@ -4534,9 +6101,33 @@
    "file": "packages/contract/src/marketing-tools.ts",
    "line": 578,
    "owners": [],
-   "how": "per call",
-   "per": "the agent of the calling run (toolhost.ts door)",
-   "held": "account-manager (held-row.mjs)"
+   "how": "holders by tool-rules.ts",
+   "holders": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "gulf-reader",
+    "logo-designer",
+    "managing-director",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": "account-manager"
   },
   {
    "kind": "tool",
@@ -4544,9 +6135,14 @@
    "file": "packages/contract/src/marketing-tools.ts",
    "line": 581,
    "owners": [],
-   "how": "per call",
-   "per": "the agent of the calling run (toolhost.ts door)",
-   "held": "account-manager (held-row.mjs)"
+   "how": "holders by tool-rules.ts",
+   "holders": [
+    "account-manager",
+    "creative-director",
+    "operations-manager",
+    "project-manager"
+   ],
+   "held": "account-manager"
   },
   {
    "kind": "tool",
@@ -4554,9 +6150,33 @@
    "file": "packages/contract/src/marketing-tools.ts",
    "line": 586,
    "owners": [],
-   "how": "per call",
-   "per": "the agent of the calling run (toolhost.ts door)",
-   "held": "account-manager (held-row.mjs)"
+   "how": "holders by tool-rules.ts",
+   "holders": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "gulf-reader",
+    "logo-designer",
+    "managing-director",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": "account-manager"
   },
   {
    "kind": "tool",
@@ -4564,9 +6184,33 @@
    "file": "packages/contract/src/marketing-tools.ts",
    "line": 590,
    "owners": [],
-   "how": "per call",
-   "per": "the agent of the calling run (toolhost.ts door)",
-   "held": "account-manager (held-row.mjs)"
+   "how": "holders by tool-rules.ts",
+   "holders": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "gulf-reader",
+    "logo-designer",
+    "managing-director",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": "account-manager"
   },
   {
    "kind": "tool",
@@ -4574,9 +6218,33 @@
    "file": "packages/contract/src/marketing-tools.ts",
    "line": 595,
    "owners": [],
-   "how": "per call",
-   "per": "the agent of the calling run (toolhost.ts door)",
-   "held": "account-manager (held-row.mjs)"
+   "how": "holders by tool-rules.ts",
+   "holders": [
+    "account-manager",
+    "arabic-editor",
+    "client-onboarding",
+    "copywriter",
+    "creative-director",
+    "cro-specialist",
+    "film-editor",
+    "film-producer",
+    "generation-specialist",
+    "graphic-designer",
+    "gulf-reader",
+    "logo-designer",
+    "managing-director",
+    "marketing-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "performance-lead",
+    "ppc-specialist",
+    "project-manager",
+    "quality-reviewer",
+    "seo-specialist",
+    "social-media-manager",
+    "web-developer"
+   ],
+   "held": "account-manager"
   },
   {
    "kind": "website-client-step",
@@ -4585,7 +6253,7 @@
    "line": 14,
    "owners": [],
    "how": "no document and no step agent",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "website-client-step",
@@ -4594,7 +6262,7 @@
    "line": 15,
    "owners": [],
    "how": "no document and no step agent",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "website-client-step",
@@ -4603,7 +6271,7 @@
    "line": 16,
    "owners": [],
    "how": "no document and no step agent",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "website-client-step",
@@ -4614,7 +6282,7 @@
     "account-manager"
    ],
    "how": "producer of the document",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "website-client-step",
@@ -4623,7 +6291,7 @@
    "line": 19,
    "owners": [],
    "how": "no document and no step agent",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "website-client-step",
@@ -4632,7 +6300,7 @@
    "line": 20,
    "owners": [],
    "how": "no document and no step agent",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "website-client-step",
@@ -4643,7 +6311,7 @@
     "account-manager"
    ],
    "how": "step-agents.ts",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "website-client-step",
@@ -4652,7 +6320,7 @@
    "line": 22,
    "owners": [],
    "how": "no document and no step agent",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "website-client-step",
@@ -4661,7 +6329,7 @@
    "line": 23,
    "owners": [],
    "how": "no document and no step agent",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "website-client-step",
@@ -4670,7 +6338,7 @@
    "line": 24,
    "owners": [],
    "how": "no document and no step agent",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "website-step",
@@ -4679,7 +6347,7 @@
    "line": 30,
    "owners": [],
    "how": "no document and no step agent",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "website-step",
@@ -4690,7 +6358,7 @@
     "creative-director"
    ],
    "how": "producer of the document",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "website-step",
@@ -4701,7 +6369,7 @@
     "creative-director"
    ],
    "how": "producer of the document",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "website-step",
@@ -4712,7 +6380,7 @@
     "generation-specialist"
    ],
    "how": "producer of the document",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "website-step",
@@ -4723,7 +6391,7 @@
     "creative-director"
    ],
    "how": "producer of the document",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "website-step",
@@ -4734,7 +6402,7 @@
     "generation-specialist"
    ],
    "how": "producer of the document",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "website-step",
@@ -4745,7 +6413,7 @@
     "generation-specialist"
    ],
    "how": "producer of the document",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "website-step",
@@ -4756,7 +6424,7 @@
     "generation-specialist"
    ],
    "how": "producer of the document",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "website-step",
@@ -4767,7 +6435,7 @@
     "graphic-designer"
    ],
    "how": "producer of the document",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "website-step",
@@ -4778,7 +6446,7 @@
     "web-developer"
    ],
    "how": "producer of the document",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "website-step",
@@ -4789,7 +6457,7 @@
     "web-developer"
    ],
    "how": "producer of the document",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "website-step",
@@ -4798,7 +6466,7 @@
    "line": 41,
    "owners": [],
    "how": "no document and no step agent",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "website-step",
@@ -4807,7 +6475,7 @@
    "line": 43,
    "owners": [],
    "how": "no document and no step agent",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "website-held-step",
@@ -4816,7 +6484,7 @@
    "line": 55,
    "owners": [],
    "how": "no document and no step agent",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "client-message",
@@ -4827,7 +6495,7 @@
     "account-manager"
    ],
    "how": "every mail's seat: client-messages.ts",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "client-message",
@@ -4838,7 +6506,7 @@
     "account-manager"
    ],
    "how": "every mail's seat: client-messages.ts",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "client-message",
@@ -4849,7 +6517,7 @@
     "account-manager"
    ],
    "how": "every mail's seat: client-messages.ts",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "client-message",
@@ -4860,7 +6528,7 @@
     "account-manager"
    ],
    "how": "every mail's seat: client-messages.ts",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "client-message",
@@ -4871,7 +6539,7 @@
     "account-manager"
    ],
    "how": "every mail's seat: client-messages.ts",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "client-message",
@@ -4882,7 +6550,7 @@
     "account-manager"
    ],
    "how": "every mail's seat: client-messages.ts",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "client-message",
@@ -4893,7 +6561,7 @@
     "account-manager"
    ],
    "how": "every mail's seat: client-messages.ts",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "client-message",
@@ -4904,7 +6572,7 @@
     "account-manager"
    ],
    "how": "every mail's seat: client-messages.ts",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "client-message",
@@ -4915,7 +6583,7 @@
     "account-manager"
    ],
    "how": "every mail's seat: client-messages.ts",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "client-message",
@@ -4926,7 +6594,7 @@
     "account-manager"
    ],
    "how": "every mail's seat: client-messages.ts",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "client-message",
@@ -4937,7 +6605,7 @@
     "account-manager"
    ],
    "how": "every mail's seat: client-messages.ts",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "client-message",
@@ -4948,7 +6616,7 @@
     "account-manager"
    ],
    "how": "every mail's seat: client-messages.ts",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "client-message",
@@ -4959,7 +6627,7 @@
     "account-manager"
    ],
    "how": "every mail's seat: client-messages.ts",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "client-message",
@@ -4970,7 +6638,7 @@
     "account-manager"
    ],
    "how": "every mail's seat: client-messages.ts",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "client-message",
@@ -4981,7 +6649,7 @@
     "account-manager"
    ],
    "how": "every mail's seat: client-messages.ts",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "client-message",
@@ -4992,7 +6660,7 @@
     "account-manager"
    ],
    "how": "every mail's seat: client-messages.ts",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "client-message",
@@ -5003,7 +6671,7 @@
     "account-manager"
    ],
    "how": "every mail's seat: client-messages.ts",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "client-message",
@@ -5014,7 +6682,7 @@
     "account-manager"
    ],
    "how": "every mail's seat: client-messages.ts",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "client-message",
@@ -5025,7 +6693,7 @@
     "account-manager"
    ],
    "how": "every mail's seat: client-messages.ts",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "client-message",
@@ -5036,7 +6704,7 @@
     "account-manager"
    ],
    "how": "every mail's seat: client-messages.ts",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "client-message",
@@ -5047,7 +6715,7 @@
     "account-manager"
    ],
    "how": "every mail's seat: client-messages.ts",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "client-message",
@@ -5058,7 +6726,7 @@
     "account-manager"
    ],
    "how": "every mail's seat: client-messages.ts",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "client-message",
@@ -5069,7 +6737,7 @@
     "account-manager"
    ],
    "how": "every mail's seat: client-messages.ts",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "client-message",
@@ -5080,7 +6748,7 @@
     "account-manager"
    ],
    "how": "every mail's seat: client-messages.ts",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "client-message",
@@ -5091,7 +6759,7 @@
     "account-manager"
    ],
    "how": "every mail's seat: client-messages.ts",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "client-message",
@@ -5102,7 +6770,7 @@
     "account-manager"
    ],
    "how": "every mail's seat: client-messages.ts",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "client-message",
@@ -5113,7 +6781,7 @@
     "account-manager"
    ],
    "how": "every mail's seat: client-messages.ts",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "client-message",
@@ -5124,7 +6792,7 @@
     "account-manager"
    ],
    "how": "every mail's seat: client-messages.ts",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "client-message",
@@ -5135,7 +6803,7 @@
     "account-manager"
    ],
    "how": "every mail's seat: client-messages.ts",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "client-message",
@@ -5146,7 +6814,7 @@
     "account-manager"
    ],
    "how": "every mail's seat: client-messages.ts",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "client-message",
@@ -5157,7 +6825,7 @@
     "account-manager"
    ],
    "how": "every mail's seat: client-messages.ts",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "client-message",
@@ -5168,7 +6836,7 @@
     "account-manager"
    ],
    "how": "every mail's seat: client-messages.ts",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "client-message",
@@ -5179,7 +6847,7 @@
     "account-manager"
    ],
    "how": "every mail's seat: client-messages.ts",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "client-message",
@@ -5190,7 +6858,7 @@
     "account-manager"
    ],
    "how": "every mail's seat: client-messages.ts",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "client-message",
@@ -5201,7 +6869,7 @@
     "account-manager"
    ],
    "how": "every mail's seat: client-messages.ts",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "client-message",
@@ -5212,7 +6880,7 @@
     "account-manager"
    ],
    "how": "every mail's seat: client-messages.ts",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "client-message",
@@ -5223,7 +6891,7 @@
     "account-manager"
    ],
    "how": "every mail's seat: client-messages.ts",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "client-message",
@@ -5234,7 +6902,7 @@
     "account-manager"
    ],
    "how": "every mail's seat: client-messages.ts",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "client-message",
@@ -5245,7 +6913,7 @@
     "account-manager"
    ],
    "how": "every mail's seat: client-messages.ts",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "client-message",
@@ -5256,7 +6924,7 @@
     "account-manager"
    ],
    "how": "every mail's seat: client-messages.ts",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "client-message",
@@ -5267,7 +6935,7 @@
     "account-manager"
    ],
    "how": "every mail's seat: client-messages.ts",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "client-message",
@@ -5278,7 +6946,7 @@
     "account-manager"
    ],
    "how": "every mail's seat: client-messages.ts",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "held-row",
@@ -5289,7 +6957,8 @@
     "account-manager"
    ],
    "how": "answered by `to` of tools/lib/held-row.mjs",
-   "held": "account-manager (held-row.mjs)"
+   "asked": "e.seat",
+   "held": "account-manager"
   },
   {
    "kind": "held-row",
@@ -5300,7 +6969,8 @@
     "account-manager"
    ],
    "how": "answered by `to` of tools/lib/held-row.mjs",
-   "held": "account-manager (held-row.mjs)"
+   "asked": "run.maker",
+   "held": "account-manager"
   },
   {
    "kind": "held-row",
@@ -5311,7 +6981,8 @@
     "account-manager"
    ],
    "how": "answered by `to` of tools/lib/held-row.mjs",
-   "held": "account-manager (held-row.mjs)"
+   "asked": "left.to",
+   "held": "account-manager"
   },
   {
    "kind": "held-row",
@@ -5322,7 +6993,8 @@
     "account-manager"
    ],
    "how": "answered by `to` of tools/lib/held-row.mjs",
-   "held": "account-manager (held-row.mjs)"
+   "asked": "r.by",
+   "held": "account-manager"
   },
   {
    "kind": "held-row",
@@ -5333,7 +7005,8 @@
     "account-manager"
    ],
    "how": "answered by `to` of tools/lib/held-row.mjs",
-   "held": "account-manager (held-row.mjs)"
+   "asked": "left?.to ?? r.by",
+   "held": "account-manager"
   },
   {
    "kind": "held-row",
@@ -5344,7 +7017,8 @@
     "account-manager"
    ],
    "how": "answered by `to` of tools/lib/held-row.mjs",
-   "held": "account-manager (held-row.mjs)"
+   "asked": "talk",
+   "held": "account-manager"
   },
   {
    "kind": "held-row",
@@ -5355,7 +7029,8 @@
     "account-manager"
    ],
    "how": "answered by `to` of tools/lib/held-row.mjs",
-   "held": "account-manager (held-row.mjs)"
+   "asked": "t.ruler ?? t.to",
+   "held": "account-manager"
   },
   {
    "kind": "held-row",
@@ -5366,7 +7041,8 @@
     "account-manager"
    ],
    "how": "answered by `to` of tools/lib/held-row.mjs",
-   "held": "account-manager (held-row.mjs)"
+   "asked": "none written",
+   "held": "account-manager"
   },
   {
    "kind": "held-row",
@@ -5377,7 +7053,8 @@
     "account-manager"
    ],
    "how": "answered by `to` of tools/lib/held-row.mjs",
-   "held": "account-manager (held-row.mjs)"
+   "asked": "web-developer",
+   "held": "account-manager"
   },
   {
    "kind": "held-row",
@@ -5388,7 +7065,8 @@
     "account-manager"
    ],
    "how": "answered by `to` of tools/lib/held-row.mjs",
-   "held": "account-manager (held-row.mjs)"
+   "asked": "account-manager",
+   "held": "account-manager"
   },
   {
    "kind": "held-row",
@@ -5399,7 +7077,8 @@
     "account-manager"
    ],
    "how": "answered by `to` of tools/lib/held-row.mjs",
-   "held": "account-manager (held-row.mjs)"
+   "asked": "operations-manager",
+   "held": "account-manager"
   },
   {
    "kind": "held-row",
@@ -5410,7 +7089,8 @@
     "account-manager"
    ],
    "how": "answered by `to` of tools/lib/held-row.mjs",
-   "held": "account-manager (held-row.mjs)"
+   "asked": "operations-manager",
+   "held": "account-manager"
   },
   {
    "kind": "held-row",
@@ -5421,7 +7101,8 @@
     "account-manager"
    ],
    "how": "answered by `to` of tools/lib/held-row.mjs",
-   "held": "account-manager (held-row.mjs)"
+   "asked": "seat",
+   "held": "account-manager"
   },
   {
    "kind": "held-row",
@@ -5432,7 +7113,8 @@
     "account-manager"
    ],
    "how": "answered by `to` of tools/lib/held-row.mjs",
-   "held": "account-manager (held-row.mjs)"
+   "asked": "account-manager",
+   "held": "account-manager"
   },
   {
    "kind": "held-row",
@@ -5443,7 +7125,8 @@
     "account-manager"
    ],
    "how": "answered by `to` of tools/lib/held-row.mjs",
-   "held": "account-manager (held-row.mjs)"
+   "asked": "talk.to",
+   "held": "account-manager"
   },
   {
    "kind": "held-row",
@@ -5454,7 +7137,8 @@
     "account-manager"
    ],
    "how": "answered by `to` of tools/lib/held-row.mjs",
-   "held": "account-manager (held-row.mjs)"
+   "asked": "s.draft.by",
+   "held": "account-manager"
   },
   {
    "kind": "held-row",
@@ -5465,7 +7149,8 @@
     "account-manager"
    ],
    "how": "answered by `to` of tools/lib/held-row.mjs",
-   "held": "account-manager (held-row.mjs)"
+   "asked": "t.asker ?? 'account-manager'",
+   "held": "account-manager"
   },
   {
    "kind": "held-row",
@@ -5476,7 +7161,8 @@
     "account-manager"
    ],
    "how": "answered by `to` of tools/lib/held-row.mjs",
-   "held": "account-manager (held-row.mjs)"
+   "asked": "seat",
+   "held": "account-manager"
   },
   {
    "kind": "person-step",
@@ -5486,7 +7172,7 @@
    "owners": [],
    "how": "per call",
    "per": "the agent of the calling run",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "person-step",
@@ -5496,7 +7182,7 @@
    "owners": [],
    "how": "per call",
    "per": "the agent of the calling run",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "person-step",
@@ -5506,7 +7192,7 @@
    "owners": [],
    "how": "per call",
    "per": "the agent of the calling run",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-matter",
@@ -5517,7 +7203,7 @@
     "account-manager"
    ],
    "how": "seat of the filed matter",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-matter",
@@ -5528,7 +7214,7 @@
     "account-manager"
    ],
    "how": "seat of the filed matter",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-matter",
@@ -5539,7 +7225,7 @@
     "account-manager"
    ],
    "how": "seat of the filed matter",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-matter",
@@ -5550,7 +7236,7 @@
     "account-manager"
    ],
    "how": "seat of the filed matter",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-matter",
@@ -5561,7 +7247,7 @@
     "account-manager"
    ],
    "how": "seat of the filed matter",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-matter",
@@ -5572,7 +7258,7 @@
     "account-manager"
    ],
    "how": "seat of the filed matter",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-matter",
@@ -5583,7 +7269,7 @@
     "account-manager"
    ],
    "how": "seat of the filed matter",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-matter",
@@ -5594,7 +7280,7 @@
     "account-manager"
    ],
    "how": "seat of the filed matter",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-matter",
@@ -5605,7 +7291,7 @@
     "account-manager"
    ],
    "how": "seat of the filed matter",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-matter",
@@ -5616,7 +7302,7 @@
     "account-manager"
    ],
    "how": "seat of the filed matter",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-matter",
@@ -5627,7 +7313,7 @@
     "operations-manager"
    ],
    "how": "seat of the filed matter",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-matter",
@@ -5638,7 +7324,7 @@
     "operations-manager"
    ],
    "how": "seat of the filed matter",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -5648,7 +7334,7 @@
    "owners": [],
    "how": "the caller passes the seat",
    "per": "the seat the caller passes",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -5658,7 +7344,7 @@
    "owners": [],
    "how": "the caller passes the seat",
    "per": "the seat the caller passes",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -5669,7 +7355,7 @@
     "generation-specialist"
    ],
    "how": "role at the call",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -5679,7 +7365,7 @@
    "owners": [],
    "how": "the caller passes the seat",
    "per": "the seat the caller passes",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -5690,7 +7376,7 @@
     "generation-specialist"
    ],
    "how": "role at the call",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -5701,7 +7387,7 @@
     "generation-specialist"
    ],
    "how": "role at the call",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -5712,7 +7398,7 @@
     "generation-specialist"
    ],
    "how": "role at the call",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -5723,7 +7409,7 @@
     "generation-specialist"
    ],
    "how": "role at the call",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -5734,7 +7420,7 @@
     "generation-specialist"
    ],
    "how": "role at the call",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -5745,7 +7431,7 @@
     "generation-specialist"
    ],
    "how": "role at the call",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -5756,7 +7442,7 @@
     "generation-specialist"
    ],
    "how": "role at the call",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -5766,7 +7452,7 @@
    "owners": [],
    "how": "the caller passes the seat",
    "per": "the seat the caller passes",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -5777,7 +7463,7 @@
     "web-developer"
    ],
    "how": "role constant of the file",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -5787,7 +7473,7 @@
    "owners": [],
    "how": "the caller passes the seat",
    "per": "the seat the caller passes",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -5798,7 +7484,7 @@
     "web-developer"
    ],
    "how": "role constant of the file",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -5809,7 +7495,7 @@
     "web-developer"
    ],
    "how": "role constant of the file",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -5819,7 +7505,7 @@
    "owners": [],
    "how": "the caller passes the seat",
    "per": "the seat the caller passes",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -5829,7 +7515,7 @@
    "owners": [],
    "how": "the caller passes the seat",
    "per": "the seat the caller passes",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -5840,7 +7526,7 @@
     "graphic-designer"
    ],
    "how": "role at the call",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -5850,7 +7536,7 @@
    "owners": [],
    "how": "the caller passes the seat",
    "per": "the seat the caller passes",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -5861,7 +7547,7 @@
     "marketing-strategist"
    ],
    "how": "role at the call",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -5872,7 +7558,7 @@
     "creative-director"
    ],
    "how": "role at the call",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -5882,7 +7568,7 @@
    "owners": [],
    "how": "the caller passes the seat",
    "per": "the seat the caller passes",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -5893,7 +7579,7 @@
     "marketing-strategist"
    ],
    "how": "role at the call",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -5903,7 +7589,7 @@
    "owners": [],
    "how": "the caller passes the seat",
    "per": "the seat the caller passes",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -5913,7 +7599,7 @@
    "owners": [],
    "how": "the caller passes the seat",
    "per": "the seat the caller passes",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -5924,7 +7610,7 @@
     "quality-reviewer"
    ],
    "how": "role constant of the file",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -5935,7 +7621,7 @@
     "account-manager"
    ],
    "how": "role at the call",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -5945,7 +7631,7 @@
    "owners": [],
    "how": "the caller passes the seat",
    "per": "the seat the caller passes",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -5956,7 +7642,7 @@
     "generation-specialist"
    ],
    "how": "role at the call",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -5966,7 +7652,7 @@
    "owners": [],
    "how": "the caller passes the seat",
    "per": "the seat the caller passes",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -5977,7 +7663,7 @@
     "creative-director"
    ],
    "how": "role at the call",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -5988,7 +7674,7 @@
     "creative-director"
    ],
    "how": "role constant of the file",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -5999,7 +7685,7 @@
     "generation-specialist"
    ],
    "how": "role at the call",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -6009,7 +7695,7 @@
    "owners": [],
    "how": "the caller passes the seat",
    "per": "the seat the caller passes",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -6018,7 +7704,7 @@
    "line": 1,
    "owners": [],
    "how": "the file names no seat",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -6029,7 +7715,7 @@
     "logo-designer"
    ],
    "how": "role at the call",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -6040,7 +7726,7 @@
     "social-media-manager"
    ],
    "how": "role at the call",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -6051,7 +7737,7 @@
     "creative-director"
    ],
    "how": "role at the call",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -6062,7 +7748,7 @@
     "creative-director"
    ],
    "how": "role at the call",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -6073,7 +7759,7 @@
     "creative-director"
    ],
    "how": "role at the call",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -6083,7 +7769,7 @@
    "owners": [],
    "how": "the caller passes the seat",
    "per": "the seat the caller passes",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -6094,7 +7780,7 @@
     "creative-director"
    ],
    "how": "role at the call",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -6105,7 +7791,7 @@
     "creative-director"
    ],
    "how": "role at the call",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -6116,7 +7802,7 @@
     "creative-director"
    ],
    "how": "role at the call",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -6127,7 +7813,7 @@
     "creative-director"
    ],
    "how": "role at the call",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -6137,7 +7823,7 @@
    "owners": [],
    "how": "the caller passes the seat",
    "per": "the seat the caller passes",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -6148,7 +7834,7 @@
     "creative-director"
    ],
    "how": "role at the call",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -6159,7 +7845,7 @@
     "creative-director"
    ],
    "how": "role at the call",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -6170,7 +7856,7 @@
     "creative-director"
    ],
    "how": "role at the call",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -6180,7 +7866,7 @@
    "owners": [],
    "how": "the caller passes the seat",
    "per": "the seat the caller passes",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -6190,7 +7876,7 @@
    "owners": [],
    "how": "the caller passes the seat",
    "per": "the seat the caller passes",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -6200,7 +7886,7 @@
    "owners": [],
    "how": "the caller passes the seat",
    "per": "the seat the caller passes",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -6210,7 +7896,7 @@
    "owners": [],
    "how": "the caller passes the seat",
    "per": "the seat the caller passes",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -6219,7 +7905,7 @@
    "line": 1,
    "owners": [],
    "how": "the file names no seat",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -6228,7 +7914,7 @@
    "line": 1,
    "owners": [],
    "how": "the file names no seat",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -6238,7 +7924,7 @@
    "owners": [],
    "how": "the caller passes the seat",
    "per": "the seat the caller passes",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -6249,7 +7935,7 @@
     "ppc-specialist"
    ],
    "how": "role at the call",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -6260,7 +7946,7 @@
     "gulf-reader"
    ],
    "how": "role at the call",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -6271,7 +7957,7 @@
     "seo-specialist"
    ],
    "how": "role at the call",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -6282,7 +7968,7 @@
     "marketing-analyst"
    ],
    "how": "role at the call",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   },
   {
    "kind": "seat-call",
@@ -6293,7 +7979,7 @@
     "marketing-analyst"
    ],
    "how": "role at the call",
-   "held": "account-manager (held-row.mjs)"
+   "held": "account-manager"
   }
  ]
 }

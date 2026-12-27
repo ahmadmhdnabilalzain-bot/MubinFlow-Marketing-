@@ -7,19 +7,21 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import {
-  DATA, everyTask, faults, record, rosterOf, said,
+  DATA, everyTask, faults, record, rosterOf, runtimeOf, said,
 } from './lib/every-task.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
 const roster = rosterOf(root);
-const tasks = everyTask(root);
+const runtime = await runtimeOf();
+const tasks = everyTask(root, runtime);
 
 /** The faults of the planted task `name`, the source `rel` changed. */
 function plant(rel, from, to, name) {
   const text = read(rel);
   assert.ok(text.includes(from), `${rel} has no ${from}`);
-  const found = everyTask(root, { [rel]: text.replace(from, to) })
+  const found = everyTask(root, runtime,
+    { [rel]: text.replace(from, to) })
     .filter((t) => t.name === name);
   assert.ok(found.length, `the planted task ${name} is not listed`);
   return faults(found, roster).map((f) => f.why);
@@ -80,6 +82,31 @@ test('planted: a step list given an agent table is read', () => {
   assert.deepEqual(plant(rel, at, table('logo-designer') + at, 'kit'), []);
   assert.deepEqual(plant(rel, at, table('ghost-agent') + at, 'kit'),
     ['unknown agent ghost-agent']);
+});
+
+test('planted: a tool nobody holds is found', () => {
+  const rel = 'packages/contract/src/marketing-tools.ts';
+  const head = 'export const MARKETING_TOOLS = {';
+  assert.deepEqual(plant(rel, head, `${head}\n  planted: {},`, 'planted'),
+    ['no agent']);
+});
+
+test('planted: a tool held by an unknown agent is found', () => {
+  const rules = { ...runtime.rules,
+    web_read: { kinds: ['start'], roles: ['ghost-agent'] } };
+  const found = everyTask(root, { ...runtime, rules })
+    .filter((t) => t.name === 'web_read' && t.kind === 'tool');
+  assert.deepEqual(faults(found, roster).map((f) => f.why),
+    ['unknown agent ghost-agent']);
+});
+
+test('planted: a talk value off the roster is found', () => {
+  assert.deepEqual(plant('tools/lib/study-talk.mjs',
+    "answerer: 'film-editor'", "answerer: 'ghost-agent'", 'study-sheet'),
+  ['no agent']);
+  assert.deepEqual(plant('tools/lib/page-review-talk.mjs',
+    "const MAKER = 'web-developer'", "const MAKER = 'ghost-agent'",
+    'page-review'), ['unknown agent ghost-agent']);
 });
 
 test('every kind of source is read', () => {
