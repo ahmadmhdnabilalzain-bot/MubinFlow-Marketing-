@@ -27,7 +27,7 @@ const IDS = ["intake", "payment", "making",
   "direction-reminder-wait", "window-changed",
   "window-changed-wait", "not-changed", "not-included",
   "delivery-missing", "ours-changed", "video-follows", "video-day",
-  "month-ready-some", "month-reminder-some"] as const;
+  "month-ready-some", "month-reminder-some", "video-late"] as const;
 
 export const NAMES: Record<string, string> = { instagram: "Instagram",
   tiktok: "TikTok", facebook: "Facebook", linkedin: "LinkedIn",

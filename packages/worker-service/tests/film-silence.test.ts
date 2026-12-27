@@ -139,3 +139,30 @@ describe.each(states)("a film %s", (_name, look, changeOn) => {
     }
   }, 90_000);
 });
+
+describe("the date we showed passes and our team has not looked", () => {
+  it("silent client: told that day, once, asked nothing false", async () => {
+    const x = await run();
+    const [late, ...more] = x.key(/p2\/video-late$/);
+    expect(more).toEqual([]);
+    expect(late!.en).toContain("has not gone out");
+    expect(late!.en).not.toContain("do anything");
+    // at the first tick after its time (six hours apart in this run)
+    const past = Date.parse(late!.at) - Date.parse(x.p2.publishAt!);
+    expect(past).toBeGreaterThanOrEqual(0);
+    expect(past).toBeLessThanOrEqual(6 * 3_600_000);
+  }, 60_000);
+
+  it("client said yes: it goes out, and nothing is said late", async () => {
+    const x = await run(undefined, 3);
+    expect(Object.keys(x.t.sched!.sent)).toContain("p2");
+    expect(x.key(/p2\/video-late$/)).toEqual([]);
+  }, 60_000);
+
+  it("looked at later: the late line, then the new day", async () => {
+    const x = await run({ day: 30, verdict: "goes-on" });
+    expect(x.key(/p2\/video-(late|day)$/).sort((a, b) =>
+      a.at.localeCompare(b.at)).map((m) => m.key.split("/").pop()))
+      .toEqual(["video-late", "video-day"]);
+  }, 60_000);
+});

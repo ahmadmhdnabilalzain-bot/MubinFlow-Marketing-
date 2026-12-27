@@ -934,6 +934,10 @@
     "answer they are approved for you in {left} hours, except a video ",
     "we have not yet looked at."
    ],
+   "lines.video-late": [
+    "Your video for {day} on {platform} has not gone out: we have not ",
+    "finished our own last look. We will tell you its new day."
+   ],
    "lines.video-follows": [
     "Your video for {day} on {platform} follows after our own last ",
     "look. You do not need to do anything."
