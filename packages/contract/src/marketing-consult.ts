@@ -114,6 +114,42 @@ const Turn = z.strictObject({
 });
 export type MarketingTalkTurn = z.infer<typeof Turn>;
 
+/** One seat's marks on a "stands": its list, or how long it has been
+ * silent (tools/lib/lift-ask.mjs). */
+const Marks = z.strictObject({
+  rows: z.array(z.strictObject({ n: z.number().int().min(1),
+    none: z.literal(true).optional(),
+    faults: z.array(z.strictObject({ fault: said,
+      kind: z.string().min(1).max(40) })) })).optional(),
+  seat: MarketingAgentId.optional(),
+  since: z.number().optional(),
+  asked: z.number().int().min(1).optional(),
+});
+
+/** What a floor or road talk keeps of whether its "stands" lifts anything,
+ * and of the piece it refused. */
+const lift = {
+  /** The two seats' answers, for the review and work of `print`. */
+  lifting: z.strictObject({ print: text(1, 80), own: Marks, second: Marks })
+    .optional(),
+  /** true, both marked it taste; false, the piece stays refused; "own",
+   * a road whose own judge alone takes a finding back. */
+  lifted: z.union([z.boolean(), z.literal("own")]).optional(),
+  /** Refused only until a silent seat answers. */
+  liftWaits: z.literal(true).optional(),
+  liftedBy: z.array(MarketingAgentId).optional(),
+  liftedWhat: z.array(said).optional(),
+  notLifted: said.optional(),
+  /** The bytes this "stands" refused, for ever. */
+  refused: z.array(text(1, 200)).optional(),
+  /** Another piece that passed since, by its print. */
+  answered: text(1, 200).optional(),
+  /** The refused bytes came back after `answered`. */
+  again: z.literal(true).optional(),
+  /** Released with nothing lifted: it waits for a changed piece. */
+  back: z.literal(true).optional(),
+};
+
 /** The record of a talk between two agents, from the question to the
  * opener's confirmation. `asker` opened it; only the asker confirms.
  * Key: its id. */
@@ -157,6 +193,7 @@ export const MarketingConsult = z.strictObject({
   ruler: MarketingAgentId.optional(),
   /** The ruling's outcome: false, the maker acts on it first. */
   stands: z.boolean().optional(),
+  ...lift,
   /** Each file of the ruled work, as it was when the ruling was asked. */
   prints: z.array(z.strictObject({ file: z.string(),
     bytes: z.number().int().min(0).optional(), sha: z.string().optional(),
