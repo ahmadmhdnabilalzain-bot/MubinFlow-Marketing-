@@ -7,7 +7,8 @@
 // same checks and the same keep as the owner's pick (visual-flow-moves
 // `pick`), by the client; never before.
 import { signedWithSite } from './site-approval.mjs';
-import { buildOf, buildRecordOf, versionFaults } from './build-folder.mjs';
+import { approvalStands, buildOf, buildRecordOf, versionFaults }
+  from './build-folder.mjs';
 import fs from 'node:fs';
 import { writeAtomic } from './atomic-write.mjs';
 import { keepShown } from './option-keep.mjs';
@@ -101,7 +102,9 @@ const takenBack = (order, a) => (order.remakes ?? []).some((r) =>
  * file already carries are left as they are. */
 export function takeClientActs(file, acts) {
   const order = JSON.parse(fs.readFileSync(file, 'utf8'));
-  const fresh = acts.approval && newer(acts.approval, order.approved)
+  // one of an older build gives way to any later one
+  const fresh = acts.approval && (newer(acts.approval, order.approved)
+    || (!approvalStands(order) && acts.approval.at > order.approved.at))
     && !takenBack(order, acts.approval);
   const next = fresh ? { ...signedWithSite(order, acts.approval) }
     : { ...order };

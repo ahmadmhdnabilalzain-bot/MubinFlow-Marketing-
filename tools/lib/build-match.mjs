@@ -7,8 +7,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  buildOf, buildRecordOf, fileSha, folderSha, versionFaults,
+  approvalStands, buildOf, buildRecordOf, fileSha, folderSha, versionFaults,
 } from './build-folder.mjs';
+import { pageReviewDue } from './page-review.mjs';
 import { ruledOn } from './build-ruled.mjs';
 import { cardPickOf } from './concept-set.mjs';
 import { barCompareProblems } from './sector-bar-compare.mjs';
@@ -201,11 +202,22 @@ export function buildMatchProblems(order, version, orderFile,
     ...copyFaults(last, version, copy)];
 }
 
+/** A build nobody reviewed, or the client never approved, stays here. */
+function unseen(order) {
+  if (pageReviewDue(order)) {
+    return ['the page review of the newest build is due or failed (4qh)'];
+  }
+  return order.approved && !approvalStands(order) ? ['the approval is not '
+    + 'of the newest build: it goes to the client again (4qh)'] : [];
+}
+
 /** Why the build may not leave us (zip, download, go-live): the folder
  * must still be the one the approval was given for; [] when it is, and
  * for an order that had no pictures to match. */
 export function releaseProblems(order, orderFile,
   { pictured = false, copy = null, version } = {}) {
+  const held = unseen(order);
+  if (held.length) return held;
   if (!pictured && !wentThroughPictures(order)
     && approvedPictures(order).length === 0) return talked(order);
   const v = version ?? order.approved?.version;
