@@ -6,7 +6,7 @@
  ],
  "files": {
   "approval-gate.mjs": 1,
-  "arabic-talk.mjs": 1,
+  "arabic-talk.mjs": 2,
   "bar-keep.mjs": 1,
   "card-steps.mjs": 1,
   "cast-of.mjs": 1,
@@ -27,7 +27,7 @@
   "preview-kill-kit.mjs": 1,
   "preview-row.mjs": 1,
   "preview-write.mjs": 1,
-  "site-arabic-confirm.mjs": 2,
+  "site-arabic-confirm.mjs": 3,
   "site-seat.mjs": 2,
   "social-film-kept.mjs": 4,
   "social-genfilm-bed.mjs": 1,

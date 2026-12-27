@@ -23,5 +23,10 @@ export async function expectRendered(files: Files, answer: unknown,
   expect(o.contactSheet).toBeDefined();
   expect(o.frames.length).toBeGreaterThan(0);
   expect(o.file !== undefined).toBe(mode !== "stills");
+  // the stored film has no edit list: it can be sent as it was watched
+  const film = o.file ? await files.read(CLIENT, o.file) : null;
+  if (film?.ok) {
+    expect(Buffer.from(film.bytes).includes("edts")).toBe(false);
+  }
   return o;
 }
