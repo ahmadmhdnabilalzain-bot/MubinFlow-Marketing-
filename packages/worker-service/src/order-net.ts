@@ -1,138 +1,158 @@
-// The net below every single mend: an order that is not delivered and not
-// ended, that nothing moves by itself and no clock wakes, has at least one
-// open row. Where it has none, one is filed for the account manager, and
-// closed when the order moves. Read from the order machines' own records.
+// The net below every single mend. A paid order that is not delivered and
+// not ended is cared for only by: an open row or matter nobody has answered,
+// a clock that ends within a day or on a date the order's plan set, or an
+// answer under an hour old. In every other state, known or not, it has one
+// row "stands still" for the account manager, closed once it is cared for.
 import {
   marketingHeldAlarm, marketingHeldOver, marketingShown,
 } from "@payroll/marketing/marketing";
-import { MAX_TRIES, type AdsState } from "./ads-core";
+import { PLAN_DAYS, type AdsState } from "./ads-core";
 import { logError } from "./error-log";
 import type { JobEnv, JobState } from "./jobs";
 import type { OrderRecord } from "./order-kind";
-import {
-  COLL as SCHEDULE, spent, type ScheduleState,
-} from "./schedule-core";
-import type { SearchOrder } from "./search-order";
+import { COLL as SCHEDULE } from "./schedule-core";
+import { nextStep, type SearchOrder } from "./search-order";
 import type { SocialRecord } from "./social-order-types";
 
-/** What an order stands on: the pieces missing, or null where it moves. */
-type Standing = (rec: never, at: string, e: JobEnv, client: string,
-  order: string) => string[] | null | Promise<string[] | null>;
+const HOUR = 3_600_000;
+const DAY = 24 * HOUR;
 
-/** A wait on our side shorter than this passes by itself. */
-const LASTS_MS = 60 * 60_000;
-
-/** A held piece nobody is asked about is made again by nothing; while
- * another piece moves or waits on the client, the order is not still. */
-const social = (r: SocialRecord): string[] | null => {
-  if (r.done || r.delivered || r.closed) return null;
-  const dead = r.pieces.filter((p) => p.status === "held"
-    && (p.check === "unprepared" || p.check === "returned")
-    && !p.talkHeld?.length);
-  if (dead.length === 0 || r.talkHeld?.length) return null;
-  const moves = r.pieces.some((p) => !dead.includes(p)
-    && p.status !== "approved");
-  return moves ? null : dead.map((p) => p.id);
+type Rec = Record<string, unknown> & { step?: string; closed?: boolean;
+  done?: unknown; delivered?: boolean };
+/** How one kind of order is read; the rule itself is one for all. */
+type Kind = {
+  /** Nothing is owed yet: the client has not paid. */
+  unpaid(r: Rec): boolean;
+  ended(r: Rec): boolean;
+  /** Ends of windows the record holds only as a start. */
+  windows(r: Rec): number[];
 };
 
-const website = (r: OrderRecord, at: string): string[] | null => {
-  if (r.done || r.closed || r.held?.some((h) => h.clock)) return null;
-  const who = r.waiting?.who;
-  if (who !== "team" && who !== "owner") return null;
-  return Date.parse(at) - Date.parse(r.since) < LASTS_MS ? null : [r.step];
+const BEFORE_PAYMENT = ["intake", "logo-job", "brief-confirm", "payment"];
+const flow: Kind = {
+  unpaid: (r) => BEFORE_PAYMENT.includes(r.step ?? ""),
+  ended: (r) => r.closed === true || r.done === true || r.delivered === true,
+  windows: () => [],
 };
-
-const ads = (r: AdsState): string[] | null =>
-  (r.failures[r.step] ?? 0) >= MAX_TRIES ? [r.step] : null;
-
-/** A job that keeps failing at one place is not one that runs by itself:
- * it goes on by its own clock, and after three somebody is told. */
-async function failing(e: JobEnv, client: string, order: string) {
-  const states = await e.records.list<JobState>("job-state", `${client}/`);
-  return states.map((s) => s.value).find((s) => s.job.endsWith(`:${order}`)
-    && s.state !== "done" && (s.failures ?? 0) >= 3);
-}
-
-const search = (r: SearchOrder): string[] | null =>
-  r.stuck && !r.closed ? [r.stuck.split(":")[0]!] : null;
-
-/** A post out of tries is never sent: the client's month stays short. */
-async function schedule(s: ScheduleState, _at: string, e: JobEnv,
-  client: string, order: string): Promise<string[] | null> {
-  const lost = Object.keys(s.attempts).filter((id) => spent(s, id)
-    && !s.sent[id]);
-  const step = (s.failures[s.step] ?? 0) >= MAX_TRIES ? [s.step] : [];
-  if (lost.length + step.length === 0) return null;
-  const cfg = await e.ports.scheduleOrders?.config(client, order);
-  return cfg?.closed ? null : [...lost, ...step];
-}
+/** A client's step of a website or logo order closes itself in 30 days. */
+const website: Kind = { ...flow, windows: (r) => {
+  const o = r as unknown as OrderRecord;
+  return o.waiting?.who === "client" ? [Date.parse(o.since) + 30 * DAY] : [];
+} };
+/** A shown piece, or shown ideas, approve themselves after the window. */
+const social: Kind = { ...flow, windows: (r) => {
+  const o = r as unknown as SocialRecord;
+  if (typeof o.answerHours !== "number") return [];
+  const shown = [...o.pieces ?? [], ...o.direction ? [o.direction] : []]
+    .filter((p) => !("status" in p) || p.status === "waiting");
+  return shown.flatMap((p) => p.shownAt
+    ? [Date.parse(p.shownAt) + o.answerHours! * HOUR] : []);
+} };
+/** A running campaign is watched to the end of the days its plan covers. */
+const ads: Kind = { ...flow, unpaid: () => false, windows: (r) => {
+  const o = r as unknown as AdsState;
+  return o.step === "running" && o.plan
+    ? [Date.parse(o.plan.startDate) + PLAN_DAYS * DAY] : [];
+} };
+const search: Kind = { ...flow,
+  unpaid: (r) => (r as unknown as SearchOrder).paid === false,
+  ended: (r) => r.closed === true
+    || nextStep(r as unknown as SearchOrder) === null };
 
 /** Every order a client can buy. A logo order is kept as a website's. */
-const KINDS: Record<string, Standing> = { "social-order": social,
+export const ORDER_KINDS: Record<string, Kind> = { "social-order": social,
   "website-order": website, "logo-order": website, "ads-order": ads,
-  "search-order": search, [SCHEDULE]: schedule };
+  "search-order": search,
+  [SCHEDULE]: { ...flow, unpaid: () => false } };
 
-const subjectOf = (order: string) => `stands-still ${order}`;
+/** Fields that hold a date the client or the plan set. */
+const PLANNED = /deadline|until|from|day|date|publish|slot|^at$|^to$/i;
+const ISO = /^\d{4}-\d\d-\d\d(T[\d:.]+(Z|[+-]\d\d:\d\d))?$/;
+
+/** The record's own dates that the plan set. */
+function planned(v: unknown, name = ""): number[] {
+  if (typeof v === "string") {
+    return PLANNED.test(name) && ISO.test(v) ? [Date.parse(v)] : [];
+  }
+  if (v === null || typeof v !== "object") return [];
+  return Object.entries(v).flatMap(([k, x]) =>
+    planned(x, Array.isArray(v) ? name : k));
+}
+
 const names = (text: string, order: string) =>
   text.split(/[^\w-]+/).includes(order);
+const rowOf = (order: string) => `stands-still ${order}`;
 
-/** True where somebody is already asked about this order. */
-async function asked(e: JobEnv, client: string, order: string) {
-  const store = e.host.ports.store;
-  // an ads ask stands past its answer, until its own maker closes it
-  const alarms = await store.list(client, "alarm", (a) => !a.closedAt
-    && (!a.answer || a.subject.startsWith("ads-ask ")));
-  // unread rows are not "no rows": the next tick looks again
-  if (!alarms.ok) return true;
-  if (alarms.records.some(({ record: a }) =>
-    a.subject !== subjectOf(order)
-    && names(`${a.subject} ${a.figures}`, order))) return true;
-  const queued = await e.records.list<{ order?: string; client?: string;
-    status?: string }>("senior-queue");
-  return queued.some(({ value: q }) => q.client === client
-    && q.order === order && q.status === "open");
+type Matter = { order?: string; client?: string; status?: string;
+  at: string; reasons?: string[] };
+
+/** A row or a matter about the order still asks somebody, or was answered
+ * within the hour. Null where the rows cannot be read. */
+async function asked(e: JobEnv, client: string, order: string, now: number) {
+  const fresh = (at?: string) => at !== undefined
+    && now - Date.parse(at) < HOUR;
+  const alarms = await e.host.ports.store.list(client, "alarm");
+  if (!alarms.ok) return null;
+  const mine = alarms.records.map((x) => x.record).filter((a) =>
+    names(`${a.subject} ${a.figures}`, order));
+  const own = mine.filter((a) => a.subject === rowOf(order)
+    || a.subject.startsWith(`${rowOf(order)} #`));
+  const other = mine.some((a) => !own.includes(a)
+    && (!a.closedAt && !a.answer || fresh(a.answer?.at)));
+  let matter = false;
+  for (const { key, value: m } of await e.records.list<Matter>(
+    "senior-queue", `${client}/`)) {
+    if (m.status !== "open" || m.order !== order
+      && !names(`${key} ${m.reasons?.join(" ")}`, order)) continue;
+    const work = await e.records.get<{ of?: string; done?: { at: string } }>(
+      "senior-queue-work", key);
+    matter ||= work?.of !== m.at || !work?.done || fresh(work.done.at);
+  }
+  return { own, cared: other || matter
+    || own.some((a) => fresh(a.answer?.at)) };
 }
 
-const still = (order: string, missing: string[]) => `order ${order} `
-  + `stands still: missing ${missing.join(", ")}. Make what is missing or `
-  + "end the order; nothing here runs by itself.";
+/** A clock that will wake the order: near, or on a planned date. */
+async function clocked(e: JobEnv, client: string, order: string, kind: Kind,
+  rec: Rec, now: number) {
+  const dated = [...planned(rec), ...kind.windows(rec)].some((t) => t > now);
+  if (dated) return true;
+  const jobs = await e.records.list<JobState>("job-state", `${client}/`);
+  return jobs.some(({ value: j }) => j.job.endsWith(`:${order}`)
+    && j.nextTryAt !== undefined && Date.parse(j.nextTryAt) > now
+    && Date.parse(j.nextTryAt) - now <= DAY);
+}
 
-async function one(e: JobEnv, client: string, order: string,
-  said: string | null, at: string) {
-  const store = e.host.ports.store;
-  if (said === null || await asked(e, client, order)) {
-    await marketingHeldOver(store, client, subjectOf(order),
-      "the order moved on", at);
+async function one(e: JobEnv, client: string, order: string, kind: Kind,
+  rec: Rec, at: string) {
+  const store = e.host.ports.store, now = Date.parse(at);
+  const got = await asked(e, client, order, now);
+  // unread rows are not "no rows": the next tick looks again
+  if (got === null) return;
+  const open = got.own.filter((a) => !a.closedAt && !a.answer);
+  if (kind.ended(rec) || kind.unpaid(rec) || got.cared
+    || await clocked(e, client, order, kind, rec, now)) {
+    for (const a of open) {
+      await marketingHeldOver(store, client, a.subject,
+        "the order is cared for", at);
+    }
     return;
   }
-  await marketingHeldAlarm(store, client, subjectOf(order),
-    `order ${order}`, marketingShown(said, 400), at, "run", undefined,
-    "step-stuck");
-}
-
-/** The words of the row of an order, or null where nobody is needed. */
-async function words(e: JobEnv, client: string, order: string,
-  rec: { done?: boolean | string[]; closed?: boolean }, standing: Standing,
-  at: string) {
-  // a search order's `done` is its list of steps, not an end
-  if (rec.done === true || rec.closed) return null;
-  const job = await failing(e, client, order);
-  if (job) {
-    return `order ${order}: the job ${job.job} failed ${job.failures} times `
-      + `at ${job.slot}: ${job.lastError ?? "no reason given"}`;
-  }
-  const missing = await standing(rec as never, at, e, client, order);
-  return missing === null ? null : still(order, missing);
+  if (open.length > 0) return;
+  const n = got.own.length;
+  await marketingHeldAlarm(store, client,
+    n ? `${rowOf(order)} #${n + 1}` : rowOf(order), `order ${order}`,
+    marketingShown(`order ${order} stands still at ${rec.step ?? "its step"}:`
+      + " nothing is asked and no clock wakes it. Make what is missing or "
+      + "end the order.", 400), at, "run", undefined, "step-stuck");
 }
 
 /** Run at every tick, after the order machines had their turn. */
 export async function orderNet(e: JobEnv, client: string, at: string) {
-  for (const [collection, standing] of Object.entries(KINDS)) {
-    for (const { key, value } of await e.records.list(collection,
+  for (const [collection, kind] of Object.entries(ORDER_KINDS)) {
+    for (const { key, value } of await e.records.list<Rec>(collection,
       `${client}/`)) {
-      const order = key.slice(client.length + 1);
-      await words(e, client, order, value as never, standing, at)
-        .then((said) => one(e, client, order, said, at))
+      await one(e, client, key.slice(client.length + 1), kind, value, at)
         .catch((x: unknown) =>
           logError(x, { client, job: "order-net", ts: at }));
     }
