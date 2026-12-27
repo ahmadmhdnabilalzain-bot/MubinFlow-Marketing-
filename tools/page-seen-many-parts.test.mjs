@@ -1,0 +1,88 @@
+// Every part of a page that opens is shown; past what can be shown, the
+// build cannot be told, and nothing passes on it.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { seenOf } from './lib/page-seen.mjs';
+
+function page(parts) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'parts-'));
+  const list = Array.from({ length: parts }, (_, i) =>
+    `<details><summary>Q${i}</summary><p>Answer ${i}</p></details>`);
+  fs.writeFileSync(path.join(dir, 'index.html'),
+    `<meta charset="utf-8"><h1>Questions</h1>${list.join('')}`);
+  return dir;
+}
+
+test('seventeen openings: each one is shown', async () => {
+  const got = await seenOf(page(17));
+  assert.equal(got.views['index.html@1440'].states.filter((s) =>
+    s.name.startsWith('open ')).length, 17, got.cannot);
+});
+
+test('more openings than can be shown: cannot say', async () => {
+  const got = await seenOf(page(201));
+  assert.match(got.cannot ?? '', /more different effects than/);
+});
+
+test('two cards of one kind: each hover is shown', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cards-'));
+  fs.writeFileSync(path.join(dir, 'index.html'), '<meta charset="utf-8">'
+    + '<style>.c span{display:none}.c:hover span{display:block}</style>'
+    + '<h1>Offers</h1><div class="c">One<span>First words</span></div>'
+    + '<div class="c">Two<span>Second words</span></div>');
+  const got = await seenOf(dir);
+  const hovers = got.views['index.html@1440'].states.filter((s) =>
+    s.name.startsWith('hover '));
+  assert.equal(hovers.length, 2, got.cannot);
+});
+
+async function hovers(body) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'links-'));
+  fs.writeFileSync(path.join(dir, 'index.html'),
+    `<meta charset="utf-8"><h1>Links</h1>${body}`);
+  const got = await seenOf(dir);
+  assert.equal(got.cannot, undefined);
+  return got.views['index.html@1440'].states.filter((s) =>
+    s.name.startsWith('hover '));
+}
+const links = (n, more = () => '') => Array.from({ length: n }, (_, i) =>
+  `<a href="#a${i}"${more(i)}>Link ${i}</a> `).join('');
+const RED = '<style>a:hover{color:red}</style>';
+
+test('a hundred equal links: one picture, which says for how many',
+  async () => {
+    const got = await hovers(RED + links(100));
+    assert.equal(got.length, 1, got.map((s) => s.name).join());
+    assert.match(got[0].name, /99 more parts, the same effect/);
+  });
+
+test('the 57th link broken: its own picture', async () => {
+  const got = await hovers(`${RED}<style>a:nth-of-type(57):hover`
+    + `{color:white}</style>${links(100)}`);
+  assert.equal(got.length, 2, got.map((s) => s.name).join());
+});
+
+test('an effect made by script on one of sixty: seen', async () => {
+  const got = await hovers(RED + links(60, (i) => (i === 40
+    ? ` onpointerover="this.append(' Guaranteed')"` : '')));
+  assert.equal(got.length, 2, got.map((s) => s.name).join());
+});
+
+test('a script effect on a part no style rule names: seen', async () => {
+  const got = await hovers('<div id="d">Offer</div><script>'
+    + 'document.getElementById("d").addEventListener("pointerover", (e) => '
+    + '{ e.target.textContent = "Half price today"; });</script>');
+  assert.equal(got.length, 1, got.map((s) => s.name).join());
+});
+
+test('two equal reveals, one off the screen: two pictures', async () => {
+  const card = '<div class="c">Card<span>Call us</span></div>';
+  const got = await hovers('<style>.c span{display:none;position:absolute}'
+    + '.c:hover span{display:block}.c+.c span{left:-9000px}'
+    + '.c{position:relative;height:60px}.c:hover{color:red}</style>'
+    + card + card);
+  assert.equal(got.length, 2, got.map((s) => s.name).join());
+});
