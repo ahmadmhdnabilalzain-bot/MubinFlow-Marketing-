@@ -17,9 +17,10 @@ const matrix = loadApprovals(root);
 const A = 'website-design';
 const base = { artifact: A, matrix, agents: agentsOf(root),
   order: 'J1' };
-test('a held "stands", a person answers, the maker reworks once',
-  async () => {
-  let back = false, reviews = 0, page = 1;
+/** One order file, the seats scripted; `rework` says how the maker
+ * behaves: 'throws', 'changes nothing', or else works. */
+function world() {
+  let back = false, reviews = 0, page = 1, how;
   const ask = async (i) => {
     if (i.kind === 'lift') {
       const m = lifting(i.task, 'mood');
@@ -45,21 +46,50 @@ test('a held "stands", a person answers, the maker reworks once',
   const go = async () => {
     const r = await approve({ ...base, heldAt: { file }, ask,
       talks: (talks = read().talks ?? []), work: () => page,
-      rework: async () => { page += 1; },
+      rework: async () => {
+        if (back && how === 'throws') throw new Error('the maker broke');
+        if (!back || how !== 'changes nothing') page += 1;
+      },
       save: async () => fs.writeFileSync(file,
         JSON.stringify({ ...read(), talks })) });
     fs.writeFileSync(file, JSON.stringify({ ...read(), talks,
       approvals: r.records.filter((x) => x.kind === 'held') }));
     return r;
   };
-  assert.equal((await go()).status, 'held');
-  const [row] = read().approvals;
-  assert.match(row.why, /not lifted/);
-  back = true;
-  await releaseRow(file, 'J1', { matter: row.matter,
-    words: 'Cut the second act.', by: 'account-manager' });
-  const made = page;
-  assert.equal((await go()).status, 'signed-off');
-  assert.equal(page, made + 1);
-  assert.deepEqual(read().approvals, []);
-});
+  const release = async (row) => {
+    back = true;
+    await releaseRow(file, 'J1', { matter: row.matter,
+      words: 'Cut the second act.', by: 'account-manager' });
+  };
+  return { go, read, release, made: () => page,
+    rework: (v) => { how = v; } };
+}
+
+test('a held "stands", a person answers, the maker reworks once',
+  async () => {
+    const w = world();
+    assert.equal((await w.go()).status, 'held');
+    const [row] = w.read().approvals;
+    assert.match(row.why, /not lifted/);
+    await w.release(row);
+    const made = w.made();
+    assert.equal((await w.go()).status, 'signed-off');
+    assert.equal(w.made(), made + 1);
+    assert.deepEqual(w.read().approvals, []);
+  });
+
+for (const fails of ['throws', 'changes nothing']) {
+  test(`a released maker that ${fails} never signs the piece off`,
+    async () => {
+      const w = world();
+      assert.equal((await w.go()).status, 'held');
+      const [row] = w.read().approvals;
+      await w.release(row);
+      w.rework(fails);
+      const first = await w.go().catch(() => ({ status: 'held' }));
+      assert.notEqual(first.status, 'signed-off');
+      assert.notEqual((await w.go().catch(() => ({ status: 'held' })))
+        .status, 'signed-off');
+    });
+}
+
