@@ -371,7 +371,8 @@ export function seats(w: World, c: Ctx) {
           return [];
         });
         // each tick's time, so a slow run's log names the slow step
-        const at = stateOf(readOrder(file)) as { step: string; of?: string };
+        const at = stateOf(readOrder(file), file) as { step: string;
+          of?: string };
         console.log(`tick ${i}: ${Math.round((performance.now() - began)
           / 1000)}s, now at ${at.of ?? at.step}`);
         // why a step stopped is part of the story, not only of the record
@@ -380,11 +381,11 @@ export function seats(w: World, c: Ctx) {
         }
         // past its limit of tries nothing runs it again: the walk stops
         if (ran.some((r) => r.state === "gave-up")) {
-          const at = stateOf(readOrder(file)) as { step: string };
+          const at = stateOf(readOrder(file), file) as { step: string };
           steps.push(at.step);
           return { steps, st: at };
         }
-        const st = stateOf(readOrder(file)) as { step: string;
+        const st = stateOf(readOrder(file), file) as { step: string;
           of?: string; done?: boolean };
         steps.push(st.of ?? st.step);
         if (st.done || isClientStep(st.step)) return { steps, st };
@@ -395,7 +396,7 @@ export function seats(w: World, c: Ctx) {
           judged(file, "website-concept");
         }
       }
-      return { steps, st: stateOf(readOrder(file)) };
+      return { steps, st: stateOf(readOrder(file), file) };
     },
     ...after(w, c),
     /** The clock moves on, then the jobs run once. */

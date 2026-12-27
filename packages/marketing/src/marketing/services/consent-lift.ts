@@ -32,14 +32,15 @@ async function remade(store: MarketingStore, client: string,
   return made(store, client, change.record.about.post);
 }
 
-/** The part a maker was asked for is no longer sent back. */
+/** What a maker was asked for is no longer sent back. */
 async function handedIn(store: MarketingStore, client: string,
   subject: string): Promise<boolean> {
   const [id, artifact] = subject.slice(MAKER.length).split(" ");
   const change = await store.get(client, "client-change", id!);
-  const of = change.ok && change.record.about.type === "piece"
-    ? change.record.about.returned?.find((r) => r.artifact === artifact)
-    : undefined;
+  if (!change.ok) return false;
+  const about = change.record.about;
+  const of = about.type === "document" ? about
+    : about.returned?.find((r) => r.artifact === artifact);
   if (!of) return false;
   const docs = await store.list(client, "document", (d) =>
     d.envelope.artifact === of.artifact && d.key === of.key);

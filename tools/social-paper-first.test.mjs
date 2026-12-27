@@ -129,3 +129,44 @@ test('two files broken are both named until each reads', async () => {
   assert.doesNotMatch(rows(dir)[0].why, /a\.png/);
   assert.match(rows(dir)[0].why, /b\.png/);
 });
+
+const PNG = Buffer.from('89504e470d0a1a0a0000000d49484452'
+  + '00000001000000010806000000' + '1f15c489'
+  + '0000000a49444154789c636000000002000148afa471'
+  + '0000000049454e44ae426082', 'hex');
+
+test('a half cover already on disk is held on one row, never used',
+  async () => {
+    const [dir, bought] = [tmp(), []];
+    const { picture } = pictureSteps({ dir: () => dir, standIns: true,
+      make: async () => { bought.push(1); return { bytes: PNG }; },
+      finish: async () => ({}) });
+    const run = () => step(dir, () => picture('c', 'o', 'p1',
+      { kind: 'post', picture: 'a cup' }));
+    assert.equal((await run()).ok, true);
+    const file = path.join(dir, fs.readdirSync(dir)
+      .find((f) => f.endsWith('.png')));
+    fs.writeFileSync(file, PNG.subarray(0, 40));
+    for (let n = 0; n < 2; n += 1) assert.equal((await run()).code, 'held');
+    assert.equal(bought.length, 1);
+    assert.equal(rows(dir).length, 1);
+    assert.match(rows(dir)[0].why, /kept picture .*not whole/);
+  });
+
+test('a kill in the middle of the write leaves nothing under the name',
+  async (t) => {
+    const [dir, bought] = [tmp(), []];
+    const { picture } = pictureSteps({ dir: () => dir, standIns: true,
+      make: async () => { bought.push(1); return { bytes: PNG }; },
+      finish: async () => ({}) });
+    const real = fs.writeFileSync;
+    t.mock.method(fs, 'writeFileSync', (f, data, ...rest) => {
+      real(f, Buffer.from(data).subarray(0, 9), ...rest);
+      throw new Error('killed');
+    });
+    await assert.rejects(picture('c', 'o', 'p1',
+      { kind: 'post', picture: 'a cup' }), /killed/);
+    t.mock.restoreAll();
+    assert.deepEqual(fs.readdirSync(dir).filter((f) => f.endsWith('.png')),
+      []);
+  });

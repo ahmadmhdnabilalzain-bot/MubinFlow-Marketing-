@@ -14,9 +14,9 @@ export async function marketingSentBackRow(store: MarketingStoreOps,
   const after = told ? ` We told them: "${told}"` : "";
   const fits = [`${head} ${marketingClientQuote(words)}${after}`,
     `${head} ${marketingClientQuote(words)}`,
-    `${head} Their words are on the record, on the client's change.`]
+    `${head} Their words are shown whole with this row.`]
     .find((x) => x.length <= MARKETING_ROW_ROOM)!;
   const ok = await marketingClientRow(store as MarketingStore,
-      client, subject, fits, at, again ? { words, at } : undefined);
+      client, subject, fits, at, { words, at });
   if (!ok) throw new Error("the account manager could not be told");
 }

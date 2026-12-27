@@ -19,10 +19,14 @@ function since(talks) {
 /** `talks`: the piece's talks in the order they were opened, or one. */
 export function releasesOn(talks) {
   let open = false;
+  let file = false;
   let n = 0;
   for (const x of since(talks)) {
-    if (x.released && !open) n += 1;
+    // a release of a hold on a changed file only has it looked at again
+    file = x.changed ? true : file;
+    if (x.released && !open && !file) n += 1;
     open = Boolean(x.released) || (open && !isTry(x));
+    file = file && !x.released;
   }
   return n;
 }

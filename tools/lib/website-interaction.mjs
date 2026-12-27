@@ -29,6 +29,8 @@ import { intakeOf, orderContext } from './order-context.mjs';
 import { dirOf } from './make-util.mjs';
 import { designRich } from './rich-media-record.mjs';
 import { writeAtomic } from './atomic-write.mjs';
+import { accepts } from './paid-answers.mjs';
+import { inTalk } from './paid-held.mjs';
 import { withOrderFile } from './sector-bar-door.mjs';
 import { withUsage } from './usage.mjs';
 import { planNotes } from './interaction-notes.mjs';
@@ -62,10 +64,11 @@ export async function adjusted(call, task) {
   }
 }
 
-/** One agent's call: kept on disk, so a restart never pays twice. */
+/** One agent's call: kept on disk once `read` took its answer, so a restart
+ * never pays twice; a talk's own question is never kept. */
 function caller(ctx, deps, record) {
   const dir = path.join(dirOf(ctx.file), 'docs', 'interaction-calls');
-  return async (name, { role, model, actions, task, review,
+  return async (name, { role, model, actions, task, review, read,
     system = SYSTEM, sound }) => {
     const kept = path.join(dir, `${name}-${sha(`${model}\n${task}`)}.txt`);
     const guides = forCall({ declared: actions, review }).record;
@@ -73,17 +76,21 @@ function caller(ctx, deps, record) {
       taskChars: task.length, guideChars: guides.chars,
       guides: guides.opened.map((g) => g.file), costUsd: 0 };
     record.calls.push(row);
-    if (fs.existsSync(kept)) return fs.readFileSync(kept, 'utf8');
+    const talk = inTalk();
+    if (!talk && fs.existsSync(kept)) return fs.readFileSync(kept, 'utf8');
     const meter = (sent) => withUsage({ job: ctx.jobNumber, step: row.step,
       role, service: 'website', root: deps.jobsRoot, spend: ctx.order.spend },
     () => (deps.ask ?? claudeAsk)({ channel: 'interaction-score', model,
-      system, task: sent,
+      system, task: sent, read,
       actions, step: review ? 'review' : 'draft' }));
     const said = await adjusted(meter, task);
     row.costUsd = said.costUsd ?? 0;
-    fs.mkdirSync(dir, { recursive: true });
     // an answer nobody can read is not kept: asking again reaches the seat
-    if (sound?.(said.text).kind !== 'unreadable') writeAtomic(kept, said.text);
+    if (!talk && sound?.(said.text).kind !== 'unreadable'
+      && await accepts(read, said.text)) {
+      fs.mkdirSync(dir, { recursive: true });
+      writeAtomic(kept, said.text);
+    }
     return said.text;
   };
 }
@@ -101,10 +108,11 @@ function parsed(text, name, check) {
 
 /** Asks once, and once more naming the faults of the code gate. */
 async function gated(ask, name, spec, check) {
-  let text = await ask(name, spec);
+  const read = (t) => parsed(t, name, check).bad.length === 0;
+  let text = await ask(name, { ...spec, read });
   let { out, bad } = parsed(text, name, check);
   if (bad.length) {
-    text = await ask(`${name}-repair`, { ...spec, task: `${spec.task}\n\n`
+    text = await ask(`${name}-repair`, { ...spec, read, task: `${spec.task}\n\n`
       + `Your answer:\n${text}\n\nFaults, all of them:\n- ${bad
         .join('\n- ')}\nAnswer the whole corrected JSON.` });
     ({ out, bad } = parsed(text, name, check));

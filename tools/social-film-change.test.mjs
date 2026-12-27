@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fakePorts, SPOKEN } from './lib/genfilm-fakes.mjs';
+import { openRows } from './lib/held-rows.mjs';
 
 const { socialSeams } = await import('./lib/social-order-seams.mjs');
 const { standInArabic } = await import('./lib/social-arabic.mjs');
@@ -51,7 +52,7 @@ async function broken(which = /^p1-voice-cast\.json$/, spoil = loop) {
   assert.ok(name, `no kept file like ${which}`);
   spoil(path.join(dir, name));
   log.length = 0;
-  return { seams, log, p: { ...p, ...made } };
+  return { seams, log, p: { ...p, ...made }, dir };
 }
 
 for (const [door, run] of [
@@ -114,4 +115,44 @@ test('a make over a half voice cast buys nothing either', async () => {
   const got = await seams.makeVideo('c', 'o1', p, p.script);
   assert.deepEqual(log.map((l) => l.name), []);
   assert.equal(got.film.unprepared, true);
+});
+
+test('a half piece record is one row, never a raw fault', async () => {
+  const { seams, log, p, dir } = await broken(/^p1\.json$/, half);
+  for (const run of [() => seams.revise('c', 'o1', p, 'another'),
+    () => seams.repair('c', 'o1', p, ['move it'])]) {
+    const got = await run().catch((e) => ({ threw: e.message }));
+    assert.doesNotMatch(got.threw ?? got.film.error, /^Unexpected|SyntaxErr/);
+    assert.match(got.threw ?? got.film.error, /unreadable: the kept /);
+  }
+  assert.deepEqual(log, []);
+  const rows = JSON.parse(fs.readFileSync(path.join(dir, 'held.json'),
+    'utf8'));
+  assert.equal((rows.approvals ?? rows).length, 1);
+});
+
+test('the held change has its row, gone once the file reads', async () => {
+  const { seams, p, dir } = await broken(/^p1-voice-cast\.json$/, (f) => {
+    fs.renameSync(f, `${f}.away`);
+    fs.symlinkSync(f, f);
+  });
+  const got = await seams.revise('c', 'o1', p, 'another counter');
+  const [row] = got.film.rows;
+  assert.equal(row.matter, 'social-kept:p1');
+  assert.equal(row.order, 'gate');
+  assert.match(row.why, /p1-voice-cast\.json/);
+  const kept = () => openRows(path.join(dir, 'order.json'), 'gate');
+  assert.equal(kept().length, 1);
+  await seams.release('c', 'o1', { matter: row.matter, words: 'Go.',
+    by: 'account-manager' });
+  assert.equal(kept().length, 0);
+  // still broken: the next change files it again, and buys nothing
+  await seams.revise('c', 'o1', p, 'another counter');
+  assert.equal(kept().length, 1);
+  const file = path.join(dir, 'p1-voice-cast.json');
+  fs.rmSync(file);
+  fs.renameSync(`${file}.away`, file);
+  const done = await seams.revise('c', 'o1', p, 'another counter');
+  assert.equal(done.film?.unprepared, undefined);
+  assert.equal(kept().length, 0);
 });

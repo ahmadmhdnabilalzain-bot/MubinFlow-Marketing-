@@ -8,6 +8,7 @@ import { createHash } from 'node:crypto';
 import { fileWork } from './ruling-case.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
+import { printOf } from './ask-print.mjs';
 import { claudeAsk } from './claude-ask.mjs';
 import { loopConfig, loopModels, reviewHeld } from './gen-loop-config.mjs';
 import { AGAIN, HONEST } from './strict-answer.mjs';
@@ -199,9 +200,10 @@ export function trialOf(ctx, deps, plan) {
   let kept = null;
   let judged = [];
   let seats = null;
+  // a page let through before, now under another print: it is judged anew
+  let changed = false;
   const folder = (file) => path.join(path.dirname(path.resolve(file)), '..',
     'interaction-trial');
-  let looked = false;
   const check = async (file) => {
     const dir = folder(file);
     kept = talksAt(path.join(dir, 'talks.json'));
@@ -221,7 +223,6 @@ export function trialOf(ctx, deps, plan) {
         again?.wordsWanted ? `\n\n${WORDS_AGAIN}` : '');
       if (got.unread) throw new Error(got.unread);
       faults = got;
-      looked = !got.length;
       return { settled: !got.length, words: got.reply, json: true };
     };
     // the ruled work was made again: one look says whether it passes
@@ -230,6 +231,7 @@ export function trialOf(ctx, deps, plan) {
     try {
       if (ruledStop(before) && before.acted) return await after();
       talk = await judgeTalk(talks, { base, channel: 'interaction-trial',
+        found: changed,
         opener: 'creative-director', answerer: 'web-developer',
         // the built page is a fact of the code, nobody's speech
         about: HANDED, event: 'opener', handed: HANDED, look: look1,
@@ -257,19 +259,19 @@ export function trialOf(ctx, deps, plan) {
       : [...faults, ...talkProblems([talk])];
     return judged;
   };
-  // a build and plan that passed a look are not looked at again
+  // a build and plan let through, by a look or a ruling, are not looked at
   const once = async (file) => {
     const dir = folder(file);
     const passed = path.join(dir, 'passed.json');
-    const of = createHash('sha256').update(folderSha(path.dirname(
-      path.resolve(file)))).update(JSON.stringify(plan)).digest('hex');
+    const of = printOf(folderSha(path.dirname(path.resolve(file))), plan,
+      (deps.loop ?? loopConfig()).models);
     const had = readKept(passed, []);
     kept = talksAt(path.join(dir, 'talks.json'));
     judged = [];
     if (had.includes(of)) return judged;
-    looked = false;
+    changed = had.length > 0;
     const out = await check(file);
-    if (looked && !out.length) keepJson(passed, [...had, of]);
+    if (!out.length) keepJson(passed, [...had, of]);
     return out;
   };
   return Object.assign(once, {

@@ -22,7 +22,9 @@ export type PieceFilm = { file?: string; contactSheet?: string;
   /** A generated (cinematic) film: how it was made. */
   route?: string;
   /** Held for parts or a take, not failed: no seat judges it. */
-  unprepared?: boolean };
+  unprepared?: boolean;
+  /** Held on a kept file that cannot be read: its rows. */
+  rows?: HeldRow[] };
 
 /** What the design step did to a post (cap map group social-static):
  * the family and size, the look on the picture, the overlay layers as

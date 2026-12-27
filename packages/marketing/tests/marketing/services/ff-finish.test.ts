@@ -120,6 +120,16 @@ describe("film_finish", () => {
     const l = await r.ports.store.list(CLIENT, "finishing-act", () => true);
     expect(l.ok && l.records.map((x) => x.record.docVersion)).toEqual([3]);
   });
+  it("exports only in the design's or video's own task", async () => {
+    const r = await rig(ok);
+    await storeDoc(r, "production-plan", 1, "signed-off", signed);
+    await storeDoc(r, "rough-cut", 1, "signed-off", signed);
+    await storeDoc(r, "grade-pass", 1, "draft");
+    await storeDoc(r, "sound-pass", 1, "draft");
+    const h = await r.run("film-editor", "grade-pass");
+    expect(said(await call(h, act(r.tl, "export", "key-export-1",
+      { profile: "instagram.reel" })))).toMatch(/own task/);
+  });
   it("keeps a refusal of the engine, with its words and no file",
     async () => {
       const no: FinishRunner = async () => ({ ok: false, code: "refused",

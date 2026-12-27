@@ -105,10 +105,11 @@ export function seatAsk({ root, docOf, call = claudeAsk, order, look }) {
     if (eyes) assertSees(files, `${i.seat} on ${i.artifact}`);
     // the print of these very bytes is what an approval is filed for
     const doc = docOf(i.artifact);
-    const r = await ask({ channel: channelOf(i), actions: ACTIONS,
+    const call = () => ask({ channel: channelOf(i), actions: ACTIONS,
       model, system: `You are the ${i.seat} of a `
       + 'UAE marketing agency.', task: taskOf(i, doc),
     ...(files.length ? { files } : {}) });
+    const r = await call();
     if (!r.model.startsWith(model.replace(/\[.*$/, ''))) {
       throw new Error(`the ${i.seat} seat is ${model}; answered by `
         + r.model);

@@ -1,5 +1,6 @@
 // The reviewer's yes on a round of change is filed in the reviewer's
 // words; the maker's text is only the change on record.
+import { inTalk } from './lib/paid-held.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -68,9 +69,14 @@ test('a ruler that never says whether it stands is asked twice', async (t) => {
     await s.marketingBuildTalk(store, i, 'asked', `Still missing ${n}.`);
   }
   let rulings = 0;
-  const ask = async (a) => ({ text: a.step === 'adjust-rule'
+  const marks = [];
+  const reply = (step) => (step === 'adjust-rule'
     ? (rulings += 1, JSON.stringify({ words: 'Add the price.' }))
-    : JSON.stringify({ pass: false, words: 'No price on the page.' }) });
+    : JSON.stringify({ pass: false, words: 'No price on the page.' }));
+  const ask = async ({ step }) => {
+    marks.push([step, inTalk()]);
+    return { text: reply(step) };
+  };
   const w = { client: C, job, env: { now: () => now }, store,
     m: { MARKETING_BUILD_MAKER: i.maker,
       MARKETING_BUILD_REVIEWER: i.reviewer,
@@ -89,6 +95,9 @@ test('a ruler that never says whether it stands is asked twice', async (t) => {
   await run();
   await run();
   assert.equal(rulings, 2);
+  // the manager's question is a talk's: never answered from the store
+  assert.deepEqual(marks.filter(([step, marked]) => step === 'adjust-rule'
+    && !marked), []);
   const got = await store.get(C, 'consult',
     s.marketingBuildTalkId(C, job, 1));
   assert.equal(got.record.turns.filter((x) => x.kind === 'ruling').length, 0);

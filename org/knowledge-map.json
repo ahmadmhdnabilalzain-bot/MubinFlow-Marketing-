@@ -3247,6 +3247,10 @@
    "why": "what each message between agents must hold: the door reads it"
   },
   {
+   "match": "org/talk-roads.json",
+   "why": "which order roads each talk channel runs on: a test reads it"
+  },
+  {
    "match": "org/talk-channels.json",
    "why": "the list of talk channels between agents: data a gate reads"
   },

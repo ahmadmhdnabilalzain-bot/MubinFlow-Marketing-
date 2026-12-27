@@ -9,6 +9,7 @@
 // toolchain is not wired)
 // and the floor guidelines (a run far above any test cap) are named
 // gaps: dry, never faked.
+import { writeAtomic } from './atomic-write.mjs';
 import { MATCH } from './build-match-key.mjs';
 import { BAR } from './sector-bar-step.mjs';
 import { tileBrief } from './site-build/blocks/shots.mjs';
@@ -190,7 +191,7 @@ function pictureMaker(step, deps) {
     // the first picture stays on disk beside the remade one
     const png = path.join(out,
       `${step}-${c.id}${ctx.remake ? '-2' : ''}.png`);
-    fs.writeFileSync(png, r.content);
+    writeAtomic(png, r.content);
     // then one picture for each tile the pages ask for (4zb)
     const tiles = [];
     let loops = r.costUsd;
@@ -202,7 +203,7 @@ function pictureMaker(step, deps) {
       loops += t.costUsd ?? 0;
       if (t.held) continue;
       tiles.push(path.join(out, `${s.id}.png`));
-      fs.writeFileSync(tiles.at(-1), t.content);
+      writeAtomic(tiles.at(-1), t.content);
     }
     // 5bb: the design says which of the three the site carries
     const chosen = step === 'website-design' ? await askRich(c, (q) =>

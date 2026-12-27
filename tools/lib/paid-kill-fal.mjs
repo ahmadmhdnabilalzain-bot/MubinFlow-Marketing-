@@ -3,8 +3,14 @@
 import { real } from './paid-kill-fs.mjs';
 import { standInPng } from './social-pictures.mjs';
 
-export const submits = (log) => (real.existsSync(log)
-  ? real.readFileSync(log, 'utf8').split('\n').filter(Boolean).length : 0);
+export function submits(log) {
+  try {
+    return real.readFileSync(log, 'utf8').split('\n').filter(Boolean).length;
+  } catch (e) {
+    if (e.code !== 'ENOENT') throw e;
+    return 0;
+  }
+}
 
 const box = (type, body) => {
   const head = Buffer.alloc(8);

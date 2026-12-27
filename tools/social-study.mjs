@@ -59,8 +59,8 @@ async function reels(dir, posts, ask, log, why) {
   for (const [i, p] of posts.entries()) {
     const film = path.join(dir, `reel${i}.mp4`);
     if (!p.videoBytes || !fs.existsSync(film)) continue;
-    const [a, b] = [await watchReel(film, { askFn: ask, why }),
-      await watchReel(film, { askFn: ask, why })];
+    const [a, b] = [await watchReel(film, { askFn: ask, why, pass: 1 }),
+      await watchReel(film, { askFn: ask, why, pass: 2 })];
     log.push({ step: `watch reel${i}`, problems: [...a.problems,
       ...b.problems] });
     const v = agree(a.note, b.note, factsOf(p, i));

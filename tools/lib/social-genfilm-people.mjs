@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import { meteredAsk } from './people-read.mjs';
 import { ADULTS, adultsSeen, BAR } from './people-judge.mjs';
+import { sawPeople } from './motion-people.mjs';
 import { judged } from './people-shoot.mjs';
 import { watchPeople } from './motion-people.mjs';
 
@@ -24,11 +25,7 @@ const TASK = (seen) => `${BAR}You did not see the film. A viewer who did `
 
 async function described(watch, file) {
   const got = await watch(file);
-  if (got?.youngest === 'nobody') return got;
-  if (typeof got?.youngest !== 'number' || !Array.isArray(got.seen)
-    || !got.seen.some((x) => String(x).trim())) {
-    throw unread('the viewer described no person');
-  }
+  if (!sawPeople(got)) throw unread('the viewer described no person');
   return got;
 }
 
@@ -81,10 +78,10 @@ export async function shotsLookMade(made, d, keep) {
   const ok = [], no = [], why = [];
   for (const [i, s] of made.entries()) {
     if (s.absorbed || d.refusals?.passed(s.file)) continue;
-    const had = d.refusals?.verdictOf(s.file);
+    const had = d.refusals?.verdictOf(s.file, s.seconds);
     const v = had ?? await d.looksReal(s.file, s.seconds);
     // a no with its reason is on file; a yes is kept by `judged`
-    if (!had && !v.believed && v.change) d.refusals?.saw(s.file, v);
+    if (!had && !v.believed && v.change) d.refusals?.saw(s.file, s.seconds, v);
     const ruled = await d.talk?.heard({ key: s.talk, verdict: v,
       bytes: fs.readFileSync(s.file), carried: s.carried });
     if (v.believed) { ok.push(s); continue; }
