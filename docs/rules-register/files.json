@@ -14534,7 +14534,7 @@
   },
   {
    "id": "org/client-arabic/held.json",
-   "rules": 49,
+   "rules": 50,
    "kinds": "all",
    "words": [
     "\"store: group, then key. English only, never Arabic ",
@@ -24137,11 +24137,12 @@
   },
   {
    "id": "packages/engine/src/marketing/figures-alarms.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "// a reply's row is asked on its own clock and never sent ",
-    "up"
+    "/** A held row words do not finish: a budget's needs its ",
+    "figure, a ⏎ // a reply's row is asked on its own clock and ",
+    "never sent up"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -26412,11 +26413,9 @@
     "from the ⏎ /** Whether the client's pieces must be ",
     "released by a person: unless the"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/ads-missing-doors.test.ts"
    ]
   },
   {
@@ -27166,8 +27165,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/chat-talk-clock.test.ts",
-    "packages/host-prod/tests/job-rows-age.test.ts"
+    "packages/host-prod/tests/answered-search.test.ts",
+    "packages/host-prod/tests/chat-talk-clock.test.ts"
    ]
   },
   {
@@ -27272,11 +27271,12 @@
   },
   {
    "id": "packages/host-prod/src/serve.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "// still 200: a platform must not restart a host that ",
-    "waits for it"
+    "// a process that answers here never sleeps long on a ",
+    "file's lock: its ⏎ // still 200: a platform must not ",
+    "restart a host that waits for it"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -27295,8 +27295,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/film-check.test.ts",
-    "packages/host-prod/tests/logo-host.test.ts"
+    "packages/host-prod/tests/ads-missing-doors.test.ts",
+    "packages/host-prod/tests/film-check.test.ts"
    ]
   },
   {
@@ -27491,22 +27491,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/team-acts.test.ts",
-    "packages/host-prod/tests/team-decide.test.ts"
-   ]
-  },
-  {
-   "id": "packages/host-prod/src/team-notice.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// host's own notification, at most one message for each ",
-    "matter."
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/host-prod/tests/reply-wait.test.ts",
-    "packages/host-prod/tests/team-notice.test.ts"
+    "packages/host-prod/tests/ads-missing-doors.test.ts",
+    "packages/host-prod/tests/team-acts.test.ts"
    ]
   },
   {
@@ -27520,8 +27506,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/form-kit.ts",
-    "packages/host-prod/tests/read-back-intake-gone.test.ts"
+    "packages/host-prod/tests/ads-missing-doors.test.ts",
+    "packages/host-prod/tests/form-kit.ts"
    ]
   },
   {
@@ -30824,14 +30810,14 @@
    "evidence": [
     "packages/marketing/tests/limits/allowed-cuts.json",
     [
-     "packages/marketing/tests/marketing/services/row-long-wor",
-     "ds.test.ts"
+     "packages/marketing/tests/marketing/services/order-row-ta",
+     "sk.test.ts"
     ]
    ]
   },
   {
    "id": "packages/marketing/src/marketing/services/orchestrator-keep.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// whatever cannot be read; the start goes only when all ",
@@ -31502,6 +31488,21 @@
     "// the count is read from what was kept, never from ",
     "memory. ⏎ * ceiling). A longer change is refused in words, ",
     "never cut. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/row-recheck.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// next reading or on a person's \"dealt with\"; never by ",
+    "words."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -43482,7 +43483,7 @@
   },
   {
    "id": "packages/worker-service/src/ads-core.ts",
-   "rules": 6,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "/** Spreading the month: the days a plan covers at most. ",
@@ -43491,8 +43492,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-cut.test.ts",
-    "packages/worker-service/tests/ads-dates-cut.test.ts"
+    "packages/worker-service/tests/ads-closing-asks.test.ts",
+    "packages/worker-service/tests/ads-cut.test.ts"
    ]
   },
   {
@@ -44407,8 +44408,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-decisions-replies.test.ts",
-    "packages/worker-service/tests/ads-forecast.test.ts"
+    "packages/worker-service/tests/ads-closing-asks.test.ts",
+    "packages/worker-service/tests/ads-decisions-replies.test.ts"
    ]
   },
   {
@@ -44506,7 +44507,7 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/audit-schedule.test.ts",
-    "packages/worker-service/tests/booked-day.test.ts"
+    "packages/worker-service/tests/booked-kit.ts"
    ]
   },
   {
@@ -44809,7 +44810,7 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/booked-day.test.ts",
+    "packages/worker-service/tests/booked-kit.ts",
     "packages/worker-service/tests/held-step-over.test.ts"
    ]
   },
@@ -44902,11 +44903,12 @@
   },
   {
    "id": "packages/worker-service/src/social-month.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "/** A stand-in never counts as made: it is neither shown ",
-    "nor told. */"
+    "* and the videos have had their 24 hours of making (4xa); ",
+    "never so late ⏎ /** A stand-in never counts as made: it is ",
+    "neither shown nor told. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -45029,7 +45031,7 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/booked-day.test.ts",
-    "packages/worker-service/tests/held-step-over.test.ts"
+    "packages/worker-service/tests/booked-kit.ts"
    ]
   },
   {
