@@ -34,13 +34,15 @@ export type Trouble = {
   minutes?: number; what?: Words;
   /** A step's own first line, in place of the short delay's. */
   first?: Words;
+  /** The first line says we will write again when it carries on. */
+  promises?: true;
   /** The key the matter's lines are sent under, where it has its own. */
   key?: string;
 };
 
 type Matter = { n: number; open: boolean; job: string; key?: string;
   until?: string; still?: true; team?: true; nextTry?: string;
-  personSince?: string; what?: Words; first?: true };
+  personSince?: string; what?: Words; promised?: true };
 
 const rk = (client: string, job: string, slot: string) =>
   `${client}/${job}/${slot.replace(DAY_IN_SLOT, "")}`;
@@ -98,8 +100,8 @@ async function firstLine(e: JobEnv, client: string, base: string,
     { what: w, time });
   await send(e, client, base, t.at, t.first
     ?? { en: line(what.en).en, ar: line(what.ar).ar });
-  if (t.first) m.first = true;
-  else {
+  if (t.promises) m.promised = true;
+  if (!t.first) {
     m.until = new Date(Date.parse(t.at)
       + (t.minutes ?? DELAY_MINUTES) * 60_000).toISOString();
   }
@@ -157,7 +159,7 @@ export async function delayPassed(e: JobEnv, client: string, job: string,
   const key = rk(client, job, slot);
   const m = await e.records.get<Matter>(COLLECTION, key);
   if (!m?.open) return;
-  if (m.team) {
+  if (m.team || m.promised) {
     await send(e, client, `${baseOf(job, slot, m)}/on`, at,
       marketingBoth("order.carries-on"));
   }

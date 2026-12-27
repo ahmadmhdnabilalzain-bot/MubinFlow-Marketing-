@@ -4,6 +4,7 @@
 // the client to approve the money, and only then starts. Silence may
 // approve wording (after a reminder), never money. Each tick takes the
 // order as far as it goes; every outside door is a port (`ads-ports`).
+import { delayed, delayPassed } from "./delay-lines";
 import { recordStops } from "./stops";
 import { deliveryHold } from "./talk-hold";
 import { fileMatter } from "./team-matter";
@@ -265,6 +266,9 @@ async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
         break;
       }
       if (await fn(r) === "wait") { waiting = name; break; }
+      if (s.failures[name]) {
+        await delayPassed(e, client, `ads-order:${order}`, name, at);
+      }
       delete s.held[name]; delete s.failures[name];
       markDone(s, began, name, at, had);
     }
@@ -284,7 +288,11 @@ async function failed(r: AdsRun, x: unknown): Promise<JobRan> {
     `not-yours/${x.platform}`, say.notYours(x.platform));
   s.failures[s.step] = n;
   s.held[s.step] = [String((x as Error).message)];
-  if (n === MAX_TRIES) await tell(r, `gave-up/${s.step}`, say.held());
+  if (n === MAX_TRIES) {
+    await delayed(r.e, r.client, { job: `ads-order:${r.order}`,
+      slot: s.step, at: r.at, person: true, first: say.held(),
+      key: `ads/${r.order}/gave-up/${s.step}` });
+  }
   await r.e.records.put(COLL, `${r.client}/${r.order}`, s);
   return { job: `ads-order:${r.order}`, slot: s.step,
     state: n >= MAX_TRIES ? "gave-up" : "retrying",
