@@ -1,4 +1,5 @@
 import { deliveredFault } from "./social-mix-delivered";
+import { teamChanges } from "./social-team-change";
 import { roundsOf } from "@payroll/engine/marketing";
 import { isOwnOrder } from "./own-order";
 import { jobFailed, runSlot, type JobEnv, type JobRan } from "./jobs";
@@ -147,8 +148,15 @@ async function reviseOne(c: Ctx, p: PieceState) {
   delete p.left;
   delete p.talkHeld;
   delete p.before;
+  // a change our team asked uses none of the client's rounds
+  const ours = p.ours;
+  const used = roundsOf(p.revised) + (ours ? 0 : 1);
   Object.assign(p, next, v.piece, { status: "waiting", stage: "final",
-    revised: roundsOf(p.revised) + 1 });
+    revised: used });
+  if (ours) {
+    delete p.request;
+    delete p.ours;
+  }
   // the change landed: nothing waits on the one that was ended
   delete p.awaitsYes;
   keepStory(c.rec, p);
@@ -166,7 +174,8 @@ async function reviseDue(c: Ctx) {
     await save(c);
     const ran = await runSlot(c.e, c.row, c.client,
       `${c.order}:revise:${p.asked ?? ""}`,
-      `social-order:${c.order}:revise:${p.id}:${roundsOf(p.revised)}`, c.at,
+      `social-order:${c.order}:revise:${p.id}:${roundsOf(p.revised)}${
+        p.ours ? `:${p.asked}` : ""}`, c.at,
       c.zone, async () => {
         const held = await reviseOne(c, p);
         await save(c);
@@ -294,6 +303,7 @@ async function one(c: Ctx) {
   c.unread = rules.unread === true;
   await noteUnread(c.e.records, c.client, c.unread, c.at);
   c.rec.answerHours = answerOf(c);
+  await teamChanges(c);
   if (c.rec.closed || c.rec.done
     || await isSocialClosed(c.e.records, c.client, c.order)) return;
   if (!f.briefConfirmed) return waitsOnClient(c, "intake");
