@@ -82,7 +82,7 @@ it (ruling 20:12Z); on main the whole proof is run.
 | the same | V | failed in one case; mended in W |
 | pictures and films, killed at each send, both roads | V, X | passed, 12 |
 | social orders with a silent or failing seat | V | red, mended in W |
-| the same | X | see the folder |
+| the same | X | passed, 18 cases |
 | the real server: kills, outage, deploy | X | passed, 32 of 32 |
 | website with a failing seat, 12 cases | X | 8 run by hand, below |
 | types of all packages | W | 0 errors |
@@ -96,7 +96,8 @@ nobody, held and the client told. Maker: go-on, day 9; nobody, held and told.
 Judge: go-on, day 11; nobody, held and told. Still to run: maker and judge
 with the page answered, and all twelve on Z2.
 
-GitHub on Y, part by part: `docs/verification/step2-proof/github-run-Y.txt`.
+GitHub on Y: 68 parts passed, 9 failed, 1 cut by its time limit. By part:
+ `docs/verification/step2-proof/github-run-Y.txt`.
 
 NOT RUN on the last version: host-prod's own tests whole (stopped on X), the
 types and the web build on Z2, and the extra list in the proof file.

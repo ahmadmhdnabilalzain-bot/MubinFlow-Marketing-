@@ -13,7 +13,8 @@
 | proof-random-pauses | PASS | - | 10 | 10 | 0 | 0 | 0 | 3109 |
 | proof-social-forty | PASS | 10 | - | - | - | - | - | 260 |
 | proof-rig-media | PASS | 12 | - | - | - | - | - | 1583 |
+| proof-rig-social | PASS | 18 | - | - | - | - | - | 931 |
 
-11 passed, 0 failed, 0 not run; 11 of 127 parts asked.
+12 passed, 0 failed, 0 not run; 12 of 127 parts asked.
 
 todo marks against origin/main: 1 there, 1 here
