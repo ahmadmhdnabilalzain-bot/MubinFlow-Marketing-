@@ -53,31 +53,38 @@ export async function askJudge(q, ask) {
     if (state) keep(file, matter, null);
     rowGone(file, matter);
   };
+  /** The piece is still held: its one row now says `said`. */
+  const stands = (count, said, clock) => {
+    keep(file, matter, { since: state?.since ?? new Date().toISOString(),
+      n: (state?.n ?? 0) + 1, ...(count && { refused: count }) });
+    return refile(q, said, clock);
+  };
+  const no = (message, counts) => {
+    const count = refused + (counts ? 1 : 0);
+    stands(count, refusal(message, count), count < TRIES);
+  };
   try {
     const got = await ask();
-    over();
+    // a refusal handed back after a silence ends no hold
+    if (got?.ok === false && row) no(got.message, got.code === 'failed');
+    else over();
     return { got };
   } catch (e) {
     // a held run asked nothing: the holder's row stands, not a second one
     if (e.held) throw e;
-    // a refused key is the team's, told by the job runner: no row here
-    if (e.account || (!isSilence(e) && !row)) {
-      over();
-      throw e;
+    if (isSilence(e)) {
+      return { silent: stands(refused, silence(e), true) };
     }
-    const since = state?.since ?? new Date().toISOString();
-    const count = isSilence(e) ? refused : refused + 1;
-    keep(file, matter, { since, n: (state?.n ?? 0) + 1,
-      ...(count && { refused: count }) });
-    if (isSilence(e)) return { silent: refile(q, silence(e), true) };
-    refile(q, refusal(e, count), count < TRIES);
+    // a refused key is the team's, told by the job runner: no row here
+    if (e.account || !row) over();
+    else no(e.message, true);
     throw e;
   }
 }
 
 const silence = (e) => `the seat gave no answer (${e.message}); the clock `
   + 'asks again, and the order goes on once it answers';
-const refusal = (e, count) => `the seat refused (${e.message}); ${
+const refusal = (message, count) => `the seat refused (${message}); ${
   count < TRIES ? 'the clock tries again'
     : `${TRIES} tries are used: answer to have it tried again`}`;
 

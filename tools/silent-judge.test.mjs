@@ -123,6 +123,22 @@ test('the third refusal leaves the row to a person, who asks again',
     assert.deepEqual(openRows(file, 'INT-s'), []);
   });
 
+test('a refusal the maker returns after a silence keeps the one row',
+  async () => {
+    const file = order();
+    await ask(file, noAnswer('nothing came'));
+    clockDue(file, 'm:s');
+    const no = { ok: false, code: 'failed',
+      message: 'the picture was refused' };
+    const q = { file, job: 'INT-s', matter: 'm:s', seat: 'web-developer',
+      what: 'website-build' };
+    assert.deepEqual(await askJudge(q, async () => no), { got: no });
+    const rows = openRows(file, 'INT-s');
+    assert.equal(rows.length, 1);
+    assert.match(rows[0].why, /the picture was refused/);
+    assert.equal(rows[0].clock, true);
+  });
+
 test('a refused key takes the row, so the job runner tells the team',
   async () => {
     const file = order();
