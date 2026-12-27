@@ -19,7 +19,8 @@ import {
   marketingIsSeatRelease, marketingSeatReleases,
 } from "./orchestrator-seat-release";
 import { marketingConsultSteps } from "./orchestrator-consult";
-import { marketingFigureSteps } from "./orchestrator-figures";
+import { marketingAlarmTask, marketingFigureSteps }
+  from "./orchestrator-figures";
 import { marketingStepsOf, marketingTriggers } from "./orchestrator-steps";
 import {
   marketingOpening, marketingOpeningOver,
@@ -180,7 +181,8 @@ export async function marketingCollect(e: MarketingWalkEnv, client: string,
   // nothing running: no run to take up, and no lease to take
   const open = await marketingKeptAll(e.ports.store, client, "task",
     (x) => x.state === "running"
-      && (x.period === period || x.artifact === "consult"));
+      && (x.period === period || x.artifact === "consult"
+        || marketingAlarmTask(x)));
   const starts = await marketingKeptAll(e.ports.store, client, "run-start");
   if (open.is === "unread" || starts.is === "unread") {
     const at = await e.ports.clock.now();

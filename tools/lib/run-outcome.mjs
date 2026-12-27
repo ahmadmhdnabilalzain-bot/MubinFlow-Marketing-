@@ -25,8 +25,12 @@ function tap() {
 }
 
 const held = (rows) => ({ ok: false, code: 'held', message: rows[0].why,
-  held: rows.map(({ order, matter, why, at, clock, handUp, to }) => (
+  held: rows.map(({ order, matter, why, at, clock, handUp, to, talk,
+    makes, gone }) => (
     { order, matter, why, at, ...(clock && { clock }),
+      // what a release does: a talk hears words, a make or file buys
+      ...(talk && { talk }), ...(makes && { makes }),
+      ...(gone && { gone }),
       ...(handUp && { handUp }),
       ...(to === 'operations-manager' && { to }) })) });
 
