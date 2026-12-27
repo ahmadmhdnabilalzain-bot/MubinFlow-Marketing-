@@ -19,7 +19,7 @@ export const restMinutes = (n: number): number =>
 
 /** The failures from which the rest is a week: from here a paid step is
  * tried again only when something changed. */
-const WEEK_AT = REST_MINUTES.length + 2;
+export const WEEK_AT = REST_MINUTES.length + 2;
 
 /** What can change under a stopped step: the code that runs it, and what
  * the client has said. Reading it costs nothing. */
@@ -112,6 +112,12 @@ export async function tellDelay(e: JobEnv, client: string, key: string,
   await queueClientMessage(e, { client, key, kind: "delay", at,
     en: w.en, ar: w.ar });
 }
+
+/** No try of our own is left on the clock: the one line that stays true,
+ * once for the matter, in place of any promise of a next try. */
+export const tellWithTeam = (e: JobEnv, client: string, key: string,
+  at: string) => tellDelay(e, client, `${key}/team`, at,
+  "order.looking-into-it");
 
 /** The first rest failed too: the client hears the truth, once. */
 export async function tellStillTrying(e: JobEnv, client: string,

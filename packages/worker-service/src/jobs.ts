@@ -5,6 +5,7 @@
 import { randomUUID } from "node:crypto";
 import {
   changeMark, recordStops, restMinutes, talkAnswered, tellStillTrying,
+  tellWithTeam, WEEK_AT,
   unchanged,
 } from "./stops";
 import { triage, wordsOf, triageKey, triageMatter }
@@ -162,7 +163,9 @@ const after = (at: string, minutes: number) =>
 async function report(e: JobEnv, client: string, s: JobState,
   at: string) {
   if (s.failures === 3) await triage(e, client, s, at);
-  else if (s.failures === 4) {
+  else if (s.failures === WEEK_AT && s.nextTryAt !== undefined) {
+    await tellWithTeam(e, client, `delay/${s.job}/${s.slot}`, at);
+  } else if (s.failures === 4) {
     await tellStillTrying(e, client, `delay/${s.job}/${s.slot}/still`, at,
       wordsOf(s.job).en);
   }
