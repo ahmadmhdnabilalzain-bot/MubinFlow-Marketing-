@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-27T18:29Z (lead). Owner: "Update handover every 30 minutes"
+Updated: 2026-12-27T19:07Z (lead). Owner: "Update handover every 30 minutes"
 and, at 06:08Z: "Update handover fully so that the next session continues
 directly without me repeating myself on any of the stuff we discussed".
 
@@ -91,7 +91,7 @@ typecheck are green and no reader's NO stands; check.yml on core; the tools
 reviewer reads the 58 once; the lead's proof on that exact version
 (decisions file, "Proof"); pull request; main; the same proof there.
 
-Rows, 18:29Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
+Rows, 19:07Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
 - OWNER, 17:22Z (5ej): "You will finish step 2 fully then stop. And then
   create a deep detailed handover". So: no fourth merge, no task 4, no
   clean-up, nothing new until their word; the hand-over is the last work.
@@ -99,15 +99,12 @@ Rows, 18:29Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
   last. ASKED: a check every 30 minutes, not 5? No answer.
 - OWNER, 14:40Z (5ei): every website client gets the files and a PDF
   guide; we connect nothing; hosting is the last part, not now.
-- core: closed-loop 46ec479c = push U, 17:20Z, all listed parts inside
-  (checked by the lead). By core: types 137/137, web build, six journey
-  shards, 156 of 156 screens (on next dev). By the lead: types 0, build
-  0, host-prod running. GitHub 52144172254 at 18:29Z: 58 green, 14 red, 1
-  to go; all read, five causes, with core since 18:24Z:
-  (1) ten legs: marketingTalkWaits names the manager while a no is owed,
-  tools/lib/talk-ruling.mjs took from it who confirms; (2) three unlisted
-  cuts; (3) two download doors not in ways-out; (4) guide-build has no
-  agent; (5) package-suites 10 and 14 timed out: new weights, same limit.
+- core: closed-loop 9b0640b4b = push V, 18:54Z: the five causes of the 14
+  reds of U mended (6c6f45d4c a late yes closes its talk; no cut left;
+  two download doors listed; three host-guide steps off the chart; 20
+  shards). Read whole by the lead; by the lead types 0, build 0,
+  host-prod running. GitHub 52155699797 at 19:06Z: 10 green, 0 red, 68
+  to go. Core runs five suites and every tools test, no result yet.
 - Reds of it are mended on core only; then again types, build, host-prod,
   GitHub. No red, no test loosened, before the merge.
 - Compared 17:27Z with every w-* branch since 26 Dec: nothing left out.
