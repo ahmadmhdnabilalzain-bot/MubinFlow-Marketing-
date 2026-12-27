@@ -49,7 +49,9 @@ export const newTake = (marks, a, say, review) => Object.assign(async (
     fs.mkdirSync(path.dirname(mark), { recursive: true });
     fs.writeFileSync(mark, now);
   };
-  if (early || !seen) {
+  // a take noted as made after the ruling is new at its first look: it was
+  // made, so it is judged
+  if (early || (!seen && noted === undefined)) {
     keep();
     return LATER;
   }

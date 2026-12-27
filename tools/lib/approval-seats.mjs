@@ -3,6 +3,7 @@
 // refused when another model answered. The answer is plain JSON.
 import path from 'node:path';
 import { claudeAsk } from './claude-ask.mjs';
+import { markOf } from './make-util.mjs';
 import { orderAsk } from './order-context.mjs';
 import { assertSees, isVisual } from './seat-eyes.mjs';
 import { modelOfSeat } from './talk-say.mjs';
@@ -102,14 +103,17 @@ export function seatAsk({ root, docOf, call = claudeAsk, order, look }) {
       || i.kind === 'consult');
     const files = eyes ? await look?.(i.artifact, i) : [];
     if (eyes) assertSees(files, `${i.seat} on ${i.artifact}`);
+    // the print of these very bytes is what an approval is filed for
+    const doc = docOf(i.artifact);
     const r = await ask({ channel: channelOf(i), actions: ACTIONS,
       model, system: `You are the ${i.seat} of a `
-      + 'UAE marketing agency.', task: taskOf(i, docOf(i.artifact)),
+      + 'UAE marketing agency.', task: taskOf(i, doc),
     ...(files.length ? { files } : {}) });
     if (!r.model.startsWith(model.replace(/\[.*$/, ''))) {
       throw new Error(`the ${i.seat} seat is ${model}; answered by `
         + r.model);
     }
-    return { ...parseAnswer(r.text), costUsd: r.costUsd };
+    return { ...parseAnswer(r.text), costUsd: r.costUsd,
+      handed: markOf(doc) };
   };
 }

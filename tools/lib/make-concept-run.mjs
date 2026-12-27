@@ -11,7 +11,7 @@ import {
 } from './fresh-eyes.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
-import { documentMark, trailOf } from './approval-gate.mjs';
+import { trailOf } from './approval-gate.mjs';
 import { buildSystem, FORMAT_NOTE, reviewFile } from '../media-review.mjs';
 import { claudeAsk } from './claude-ask.mjs';
 import {
@@ -553,7 +553,7 @@ async function finishMake(w, fileName, order, life, base, deps, council, c,
   order.signed = council.signed;
   order.records.push(rec);
   order.approvals = [...(order.approvals ?? []), trailOf(ART,
-    rec.role, rec.finished, documentMark(order, ART))];
+    rec.role, rec.finished, rec.docMark)];
   await logRuns(w, ART, [rec], made.runs.length > 0 ? made.runs.slice(-1)
     : [{ version: envelope.version }]);
   deps.write(fileName, order);

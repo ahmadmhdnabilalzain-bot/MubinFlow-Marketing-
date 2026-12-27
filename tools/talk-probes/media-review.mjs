@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { judgementProblems, reviewFile } from '../media-review.mjs';
 import { mediaTalk, returnedBy } from '../lib/media-talk.mjs';
+import { findingsOf } from '../lib/may-lift.mjs';
 import { modelOfAgent } from '../lib/seat-model.mjs';
 import { ends, makerWords, temp } from './version-kit.mjs';
 import { step } from './plant.mjs';
@@ -33,7 +34,8 @@ async function run(verdicts, t = ends(), dir = temp(t, 'media-'),
     const file = reviewFile({ text, inputTokens: 1, outputTokens: 1,
       thoughtTokens: 0 }, modelOfAgent('creative-director'), '0.0000') + line;
     got = { talk, gate: judgementProblems({ artifact: 'pictures',
-      judgement: true, reviewFile: 'r' }, () => file) };
+      judgement: true, reviewFile: 'r' }, (p) => (p.endsWith('.record.json')
+      ? JSON.stringify({ findings: findingsOf(text) }) : file)) };
   }
   return got;
 }

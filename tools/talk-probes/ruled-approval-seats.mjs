@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { decideOnOrder } from '../lib/approval-gate.mjs';
 import { counted } from './calls.mjs';
-import { matrix } from './approval-kit.mjs';
+import { matrix, standMaker } from './approval-kit.mjs';
 import fs from 'node:fs';
 import { makes, reading, SAME, seesNew, step, walkingRuled }
   from './plant.mjs';
@@ -61,6 +61,7 @@ export default async function probe() {
   const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'seats-')),
     'order.json');
   fs.writeFileSync(file, '{"jobNumber":"J1"}');
+  const maker = standMaker();
   const decide = async () => {
     const order = { ...JSON.parse(fs.readFileSync(file, 'utf8')), talks };
     const save = () => fs.writeFileSync(file, JSON.stringify(order));

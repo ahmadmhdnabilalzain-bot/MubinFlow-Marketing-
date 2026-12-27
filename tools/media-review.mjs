@@ -27,6 +27,8 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // The judgement is a talk with the maker (lib/media-talk.mjs): a
 // returned work holds its step until a new version is passed.
 import { findingsOf } from './lib/may-lift.mjs';
+import { ASK_AGAIN, holdUnsaid, saysNothing, unsaidGone }
+  from './lib/media-unsaid.mjs';
 import { worded } from './lib/talks.mjs';
 import { writeAtomic } from './lib/atomic-write.mjs';
 import fs from "node:fs";
@@ -331,19 +333,25 @@ async function bought(a, bar, ask) {
   const shown = files.slice(0, a.media.length).reduce((h, f) => h
     .update(f.bytes), createHash('sha256')).digest('hex');
   const take = takeOf([a.task, ...a.media]);
-  let c;
-  try {
-    c = await withUsage({ actions: ACTIONS,
-      job: a.job, step: a.step, role: a.role },
-      () => ask({ channel: 'media-review',
-        model: REVIEW_MODEL, system,
-        task, files }));
-  } catch (e) {
-    const why = lastRefusal();
-    console.error(why ? `refused: usage refused: ${why} (not sent)`
-      : `refused: ${e.message}`);
-    process.exit(1);
-  }
+  const judge = async (again) => {
+    try {
+      return await withUsage({ actions: ACTIONS,
+        job: a.job, step: a.step, role: a.role },
+        () => ask({ channel: 'media-review',
+          model: REVIEW_MODEL, system,
+          task: task + again, files }));
+    } catch (e) {
+      const why = lastRefusal();
+      console.error(why ? `refused: usage refused: ${why} (not sent)`
+        : `refused: ${e.message}`);
+      process.exit(1);
+    }
+  };
+  const unsaid = (got) => !bar && returnedBy(got.text)
+    && saysNothing(got.text);
+  let c = await judge('');
+  if (unsaid(c)) c = await judge(ASK_AGAIN);
+  if (unsaid(c)) return { unsaid: true };
   const r = { text: c.text, costUsd: c.costUsd, model: c.model,
     inputTokens: c.units.tokensIn, outputTokens: c.units.tokensOut,
     thoughtTokens: 0 };
@@ -390,6 +398,13 @@ export async function main(argv = process.argv.slice(2), d = {}) {
     return;
   }
   const judged = kept ?? await bought(a, bar, ask);
+  if (judged.unsaid) {
+    holdUnsaid(a);
+    console.error('the reviewer named nothing to change: asked again later');
+    process.exitCode = 1;
+    return;
+  }
+  unsaidGone(a);
   // filed before the talk: a death inside it buys no second judgement
   if (!kept) keepJudgement(a, { ...judged, talked: false });
   a.shown = judged.shown;

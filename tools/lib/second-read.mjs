@@ -11,8 +11,10 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { modelOfAgent } from './seat-model.mjs';
-import { answered, finishTalks, judged, openOf, raise, readOpen }
-  from './approval-talks.mjs';
+import { actOn, answered, finishTalks, judged, openOf, raise, readOpen,
+  waiting } from './approval-talks.mjs';
+import { handInWhy } from './hand-in.mjs';
+import { rowOn } from './held-file.mjs';
 
 export const ROADS = ['another-road', 'smaller-scope', 'ask-client'];
 
@@ -139,7 +141,10 @@ export const answerDue = (order, artifact) => (order.approvals ?? [])
  * `ask` is a real seat call; only a ruling or a closing needs it. */
 const runOf = (order, artifact, ask) => {
   const run = { talks: (order.talks ??= []), artifact, ask, records: [],
-    open: (id) => run.talks.find((t) => t.id === id) };
+    open: (id) => run.talks.find((t) => t.id === id),
+    // this road calls no maker: the ruled piece waits on one row
+    nobody: (t) => rowOn(order, { order: order.jobNumber ?? order.orderId,
+      matter: t.id, seat: t.to, clock: true, why: handInWhy(t, t.to) }) };
   atHome(run.talks, { on: order });
   return run;
 };
@@ -154,14 +159,24 @@ export const openRead = (order, artifact, seat, maker, line) =>
  * when the talk was heard; with neither, it waits for its closing. */
 export async function readHeard(order, artifact, seat, v, ask) {
   const run = runOf(order, artifact, ask);
+  const filed = await sayRuled(run);
   const t = openOf(run, 'second-read', seat);
-  if (!t || (!v && !ask)) return false;
+  if (!t || (!v && !ask)) return filed;
   // the hand-over is the maker's move; it said nothing, so it is an event
   await answered(run, t,
     { event: `A new version of ${artifact} was handed in.` });
   const open = openOf(run, 'second-read', seat);
   await (v ? judged(run, open, v) : readOpen(run, open));
+  await sayRuled(run);
   return true;
+}
+
+/** Each ruled and unmet talk of these reads is acted on or said; true
+ * where there was one, so the caller writes the order. */
+async function sayRuled(run) {
+  const owed = waiting(run).filter((t) => t.stands === false);
+  for (const t of owed) await actOn(run, t);
+  return owed.length > 0;
 }
 
 /** Nothing more will be made: each open talk goes to its end. */

@@ -19,13 +19,13 @@ const prior = () => 3;
 export default async function probe() {
   const open = [];
   let n = 0;
-  await assert.rejects(run({ talks: open, ask: async (i) => {
+  await assert.rejects(run({ talks: open, stand: true, ask: async (i) => {
     if (i.kind === 'answer') return { words: 'I shortened line 1.' };
     if (i.kind === 'review' && n++) throw new Error('the seat run failed');
     return back();
   } }), /seat run failed/);
   const good = [];
-  await run({ talks: good,
+  await run({ talks: good, stand: true,
     ask: seats({ 'creative-director': [back, ok] }) });
   // the director returns three times, the seat above signs, the director
   // never is content: the matter goes up to a ruling

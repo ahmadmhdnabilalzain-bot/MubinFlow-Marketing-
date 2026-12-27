@@ -106,7 +106,9 @@ const byId = (talks) => new Map(talks.map((t) => [t.id, t]));
 /** One talk both may have changed. Where this writer's change no longer
  * fits what is filed, the filed talk stands and `lost(talk, words)`. */
 function talkNow(was, mine, there, lost) {
-  if (!there || same(there, was)) return mine;
+  // removed by another and untouched here: it stays removed
+  if (!there) return was && same(mine, was) ? undefined : mine;
+  if (same(there, was)) return mine;
   if (same(mine, was) || same(mine, there)) return there;
   const notes = notesOnly(was, there);
   if (notes) return { ...mine, turns: [...mine.turns, ...notes] };
@@ -119,8 +121,8 @@ function talksNow(base, mine, disk, lost) {
   const was = byId(base);
   const there = byId(disk);
   const held = new Set(mine.map((t) => t.id));
-  return [...mine.map((t) => talkNow(was.get(t.id), t, there.get(t.id),
-    lost)),
+  return [...mine.flatMap((t) => talkNow(was.get(t.id), t,
+    there.get(t.id), lost) ?? []),
   // one this writer removed stays removed, unless another changed it since
   ...disk.filter((t) => !held.has(t.id)
     && !(was.has(t.id) && same(t, was.get(t.id))))];
