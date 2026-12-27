@@ -15,6 +15,8 @@ import { directStep, monitorsOf } from './lib/social-direct.mjs';
 import { config, stepAsk } from './lib/gen-loop-testkit.mjs';
 import { lockStep } from './lib/social-lock.mjs';
 
+/** The reader's no is one of taste. */
+const lifted = (task) => lifting(task, { 'The colour is flat': 'colour' });
 const WORDS = 'Change the second one before anything else.';
 
 /** The seats of one talk, and what was made before and after its ruling.
@@ -23,7 +25,8 @@ function talk(stands, make) {
   const made = [];
   let ruled = false;
   const say = (step, task) => {
-    if (task && lifting(task)) return lifting(task);
+    const lift = task && lifted(task);
+    if (lift) return lift;
     if (step === 'rule') {
       ruled = true;
       return JSON.stringify({ stands, words: WORDS });
@@ -32,7 +35,7 @@ function talk(stands, make) {
     if (step === 'confirm') return '{"settled":true,"words":"Good."}';
     return JSON.stringify(step === 'have'
       ? { confirmed: true, words: 'I have it.' }
-      : { settled: false, words: 'Not yet usable.' });
+      : { settled: false, words: 'The colour is flat.' });
   };
   const maker = (task) => {
     made.push({ task, after: ruled });
@@ -61,9 +64,10 @@ async function reading(stands) {
     about_piece: [`note ${n}`] }));
   const got = await readComment({ model: 'm', comment: 'bigger photo',
     service: 'social', keep: { talks: [], id: 'c/a1/reading' },
-    ask: async (q) => ({ text: q.system.includes('Confirm or not')
-      || q.system.includes('Rule on') || q.system.includes('this ruling')
-      ? t.say(stepOf(q.system)) : t.maker(q.task) }) });
+    ask: async (q) => ({ text: lifted(q.task) ?? (
+      q.system.includes('Confirm or not') || q.system.includes('Rule on')
+        || q.system.includes('this ruling')
+        ? t.say(stepOf(q.system)) : t.maker(q.task)) }) });
   t.check(got, (r) => Number(r.aboutPiece[0].split(' ')[1]));
 }
 
@@ -84,7 +88,7 @@ async function screens(stands) {
     seeScreens: async (b, n, phone, asked) => t.maker(String(asked)),
     door: (name, role, c, o, run) => run(),
     talksOf: () => ({ talks: [], save: async () => {} }),
-    talkSay: () => async (role, step) => t.say(step) });
+    talkSay: () => async (role, step, task) => t.say(step, task) });
   const got = await (await see('c', 'o')).see(Buffer.from('shot'), 1, false);
   t.check(got, (r) => r.take);
 }
@@ -106,7 +110,7 @@ async function scenes(stands) {
       return run();
     },
     ask: async (q) => (q.channel === 'direction' && !q.system
-      ? { text: t.say(step) } : loop(q)) });
+      ? { text: t.say(step, q.task) } : loop(q)) });
   t.check(got, (r) => Number(/Version (\d+)/.exec(r.picture)[1]));
 }
 

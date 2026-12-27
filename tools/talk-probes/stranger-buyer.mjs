@@ -9,7 +9,7 @@ import path from 'node:path';
 import { judgingDoors } from '../lib/social-order-judge.mjs';
 import { fileTalks } from '../lib/talk-seat.mjs';
 import { talkProblems } from '../lib/talks.mjs';
-import { had, ruled } from '../lib/had-testkit.mjs';
+import { had, lifting, ruled } from '../lib/had-testkit.mjs';
 import { reading as looking, step } from './plant.mjs';
 
 const BRIEF = { business: 'Kestrel Bakery', offer: 'Bread for cafes',
@@ -60,6 +60,9 @@ async function run({ takes, lost },
     door: async (_s, _r, _c, _o, fn) => fn(),
     agents: { repair: counted(writer), revise: counted(writer) },
     talkSay: () => counted(async (_role, step, task) => {
+      // a buyer who does not take it is no matter of taste
+      const lift = task && lifting(task, {});
+      if (lift) return lift;
       if (step === 'read') return verdict(task);
       return step === 'have' ? had('I have the ruling.')
         : ruled('The second version goes.');
@@ -75,7 +78,8 @@ export default async function probe() {
   const block = talkProblems(cut.talks());
   const good = await run({ takes: 1 });
   assert.equal((await good.done).left, undefined);
+  const held = /is ruled "stands", not lifted/;
   const never = await run({ takes: 99 });
-  assert.ok((await step(() => never.done, undefined, never.again)).left);
+  await assert.rejects(step(() => never.done, undefined, never.again), held);
   return { block, confirmed: good.talks()[0], third: never.talks()[0] };
 }

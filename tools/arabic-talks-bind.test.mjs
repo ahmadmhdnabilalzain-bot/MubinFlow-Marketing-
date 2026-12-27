@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
+import { openRows } from './lib/held-rows.mjs';
 import { writerGate } from './lib/arabic-talk.mjs';
 import { confirmBrief } from './lib/brief-arabic-talk.mjs';
 import { confirmArabic } from './lib/site-arabic-confirm.mjs';
@@ -28,7 +29,7 @@ const gateRun = (o) => {
   const gate = async (lines) => ({ approved: o.approved,
     heldBecause: o.approved ? undefined : 'licence line',
     lines: lines.map((l) => ({ ...l, ar: `${l.ar} .` })) });
-  const dir = tmp();
+  const dir = o.dir ?? tmp();
   return writerGate(gate, () => ({ writer: 'copywriter', dir, say,
     piece: 'p' }))(
     [{ id: 'h1', en: 'Offer', ar: 'عرض' }]);
@@ -40,9 +41,12 @@ test('gate: a ruling a side does not confirm stops the work', async () => {
 });
 
 test('gate: a ruling that stands lifts no hold of the gate', async () => {
-  const r = await gateRun({ stands: true, confirmed: true,
-    approved: false });
-  assert.equal(r.approved, false);
+  const dir = tmp();
+  await assert.rejects(gateRun({ stands: true, confirmed: true,
+    approved: false, dir }), /is ruled "stands", not lifted/);
+  const rows = openRows(path.join(dir, 'order.json'));
+  assert.equal(rows.length, 1, JSON.stringify(rows));
+  assert.equal(rows[0].talk, rows[0].matter);
 });
 
 const briefRun = (confirmed) => {
@@ -120,9 +124,11 @@ test('legal: a refused ruling proposes nothing and holds the talk until '
     ctx), /not confirmed/);
   assert.ok(!steps.some((s) => s.startsWith('talk-')), 'a held talk asks');
   ctx.order.talks[0] = reopen(ctx.order.talks[0], 'Ask them again.');
-  const out = await legalRun({ stands: true, confirmed: true }, ctx);
-  assert.equal(out[0].to, change.to);
+  await assert.rejects(legalRun({ stands: true, confirmed: true }, ctx),
+    /is ruled "stands", not lifted/);
   assert.equal(ctx.order.talks.length, 1);
+  assert.deepEqual(ctx.order.approvals?.map((r) => r.talk),
+    [ctx.order.talks[0].id]);
 });
 
 test('legal: a ruling that does not stand is done, and the rule of the '

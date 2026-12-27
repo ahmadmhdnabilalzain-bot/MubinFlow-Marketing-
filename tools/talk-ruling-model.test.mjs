@@ -8,7 +8,8 @@ import path from 'node:path';
 import test from 'node:test';
 import { tempDir } from './lib/cards-test-kit.mjs';
 import { claudeAsk } from './lib/claude-ask.mjs';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, ruled, jobTalks }
+  from './lib/had-testkit.mjs';
 import { settle } from './lib/talks.mjs';
 import { writeCap, withUsage } from './lib/usage.mjs';
 
@@ -46,7 +47,7 @@ for (const seat of ['account-manager', 'operations-manager',
     async () => {
       fs.rmSync(seen, { force: true });
       let asked = 0;
-      await settle([], { id: 'x/1', channel: 'direction',
+      await settle(jobTalks(), { id: 'x/1', channel: 'direction',
         opener: 'copywriter', answerer: 'creative-director',
         about: 'Usable?', answer: 'Draft.', again: async () => 'Still.',
         act: null,

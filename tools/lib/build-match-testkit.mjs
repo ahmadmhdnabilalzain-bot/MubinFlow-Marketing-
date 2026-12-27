@@ -1,5 +1,6 @@
 // The scratch order, seat and builder of the build-match step's tests.
-import { had, ruled } from './had-testkit.mjs';
+import { had, ruled, lifting }
+  from './had-testkit.mjs';
 import './open-hold-for-tests.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -31,6 +32,9 @@ export function world(over = {}) {
 }
 
 export const seat = (verdicts, asked = [], proceed = false) => async (q) => {
+  // a headline that differs is no matter of taste: every sentence is hard
+  const lift = lifting(q.task, {});
+  if (lift) return { model: 'claude-opus-5-6', costUsd: 0, text: lift };
   asked.push(q);
   // the ruler says nothing of a ruled build: silence buys no second
   if (q.task.includes('Having seen the changed build')) {

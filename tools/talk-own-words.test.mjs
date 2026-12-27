@@ -124,14 +124,9 @@ async function place(people, judge,
         return { text: ruled('No person.', stands) };
       }
       if (c.task.startsWith(TALK_FORM.have)) return { text: had('I have it.') };
-      // the two seats of a "stands"
-      const lift = lifting(c.task, 'light');
+      // the two seats: flat light is taste, anything else is hard
+      const lift = lifting(c.task, { 'Flat light': 'light' });
       if (lift) return { text: lift };
-      // the second seat: only taste in the judge's words
-      if (c.task.includes('"faults"')) {
-        return { text: JSON.stringify({ faults: [{ fault: 'flat light',
-          kind: 'light', quote: 'Flat light.' }] }) };
-      }
       return { text: c.task.includes('"settled"') ? judge(c)
         : 'I took them out.' };
     },
@@ -321,8 +316,10 @@ test('a no of taste on both takes: the manager may let one stand',
 test('a no that is not of taste is never lifted by a ruling', async () => {
   const got = await place([false, false], () => no('A hand at the edge.'),
     undefined, true);
-  assert.match(got.error?.message ?? '', /ruled "stands", not lifted/);
+  assert.match(got.error?.message ?? '', /is ruled "stands", not lifted/);
   assert.equal(got.talks[0].work.refusal, 'hard');
+  const rows = openRows(path.join(got.dir, 'order.json'));
+  assert.deepEqual(rows.map((x) => x.talk), [got.talks[0].id]);
 });
 
 test('a take refused for taste serves when the other shows a person',
