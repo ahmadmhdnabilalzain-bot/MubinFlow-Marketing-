@@ -39,10 +39,10 @@ test('the parts together walk every point once', () => {
   const counts = new Set(walked.map((w) => w.of));
   assert.ok(counts.size > 0, 'no walk was found to check');
   for (const of of counts) {
-    const all = [...Array(of).keys()].flatMap((part) => [...Array(60)
+    const all = [...Array(of).keys()].flatMap((part) => [...Array(100)
       .keys()].flatMap((batch) => pointsFrom(part, of, batch)));
-    const first = all.filter((n) => n <= 300).sort((a, b) => a - b);
-    assert.deepEqual(first, [...Array(300).keys()].map((n) => n + 1));
+    const first = all.filter((n) => n <= 600).sort((a, b) => a - b);
+    assert.deepEqual(first, [...Array(600).keys()].map((n) => n + 1));
   }
 });
 
@@ -50,6 +50,8 @@ test('each part of the release walk is there once', () => {
   const files = fs.readdirSync(dir).filter((f) => /^preview-release-kill-/
     .test(f)).map((f) => /^releaseKill\('(\w+)', (\d+), (\d+)\)/m.exec(
     fs.readFileSync(path.join(dir, f), 'utf8')).slice(1).join(' '));
-  assert.deepEqual(files.sort(), ['card 0 2', 'card 1 2', 'concept 0 4',
-    'concept 1 4', 'concept 2 4', 'concept 3 4']);
+  const parts = (kind, of) => [...Array(of).keys()]
+    .map((part) => `${kind} ${part} ${of}`);
+  assert.deepEqual(files.sort(), [...parts('card', 4),
+    ...parts('concept', 8)]);
 });

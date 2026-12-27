@@ -13,7 +13,8 @@ import { judgedFaults, parseRead, readFaults, readerTask, smallOf, SYSTEM }
   from './card-preview-read.mjs';
 import { handIn, READER } from './card-preview-talk.mjs';
 import { bought, fitting, gated, mayBuy, noGateRow, pendingOf, refile,
-  refuseGate, refusedWork, releaserSays } from './paid-pictures.mjs';
+  refuseGate, refusedWork, releaserSays, takeBytes }
+  from './paid-pictures.mjs';
 
 /** The reading of one picture: an answer that cannot be read is kept in
  * unread.txt and the same picture is asked again, up to the held row that
@@ -149,7 +150,7 @@ const printOf = (bytes) => crypto.createHash('sha256').update(bytes)
  * reader; other bytes are read anew. Unread, the card stops with the
  * picture standing, to be read again. */
 export async function readEntry(card, k, d, paid, entry) {
-  const png = fs.readFileSync(path.join(k.out, entry.file));
+  const png = takeBytes(k.out, entry.file);
   const seen = printOf(png);
   // the card shows these bytes, whatever the file holds later
   k.shown.set(entry.file, png);

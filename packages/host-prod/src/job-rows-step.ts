@@ -5,8 +5,7 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { marketingHeldAlarm }
-  from "@payroll/marketing/marketing";
+import { marketingHeldAlarm } from "@payroll/marketing/marketing";
 import type { ProdHost } from "./build";
 import type { RunnerStep } from "./runner-steps";
 

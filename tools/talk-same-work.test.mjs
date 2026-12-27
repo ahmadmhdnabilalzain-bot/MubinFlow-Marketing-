@@ -30,6 +30,7 @@ test('media review: three runs of one file ask the judge once', async (t) => {
       model: 'claude-opus-5-6', units: { tokensIn: 1, tokensOut: 1 } };
   };
   const argv = ['--role', 'creative-director', '--maker', 'film-editor',
+    '--order', at('order.json', '{"jobNumber":"J3"}'),
     '--task', at('task.md', 'Judge the pictures.'), '--out',
     at('review.md'), '--job', 'J3', '--step', 'pictures', '--piece', 'cut',
     '--media', at('c.png', 'take one')];

@@ -4,6 +4,7 @@
 // leases) and keep nothing in memory, so a restart takes the work up.
 import type { ProdHost } from "./build";
 import { serveRunner } from "./runner";
+import { tellTeam } from "./stopped";
 import type { RunnerWiring } from "./runner-steps";
 import { tickWatchStep } from "./tick-lease";
 import { serveWorker } from "./worker";
@@ -16,7 +17,8 @@ export type BackgroundOptions = { wiring: RunnerWiring; id: string;
 
 /** Runs until the signal aborts. `MARKETING_RUNNER=off` or
  * `MARKETING_WORKER=off` leaves that half to a process of its own. A half
- * that fails is logged, told to `stopped`, and never stops the other. */
+ * that fails is logged, alerted to our team, told to `stopped`, and never
+ * stops the other. */
 export async function serveBackground(h: ProdHost, signal: AbortSignal,
   o: BackgroundOptions): Promise<void> {
   const env = o.env ?? process.env;
@@ -24,6 +26,10 @@ export async function serveBackground(h: ProdHost, signal: AbortSignal,
   const guard = (name: string, run: Promise<void>) => run.catch((x) => {
     o.stopped?.(name);
     log(`${name} stopped: ${String((x as Error)?.message ?? x)}`);
+    return tellTeam(h, `work-stopped:${o.id}:${name}`, null,
+      `${name} stopped`, `The ${name} of the app host stopped: its work `
+      + "waits until the host is started again.")
+      .catch((e) => log(`alert not filed: ${String(e)}`));
   });
   const tickMs = o.tickMs ? { tickMs: o.tickMs } : {};
   await Promise.all([
