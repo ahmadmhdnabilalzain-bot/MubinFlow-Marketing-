@@ -1,5 +1,6 @@
 // An approval that ends held has its row, and so its alarm and its way
 // back, also where no talk is left open.
+import { lifting } from './lib/had-testkit.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -17,6 +18,8 @@ const matrix = loadApprovals(root);
 const A = 'website-design';
 
 const side = (verdict) => async (i) => {
+  // the two seats of a "stands" find only taste
+  if (i.kind === 'lift') return lifting(i.task);
   if (i.kind === 'answer') return { words: 'Mended.' };
   if (i.kind === 'confirm') return { settled: true, words: 'Taken.' };
   if (i.kind === 'have') return { confirmed: true, words: 'I have it.' };

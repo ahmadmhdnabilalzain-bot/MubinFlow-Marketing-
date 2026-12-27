@@ -1,5 +1,6 @@
 // The scratch order, seat and builder of the build-match step's tests.
-import { had, ruled } from './had-testkit.mjs';
+import { had, ruled, lifting }
+  from './had-testkit.mjs';
 import './open-hold-for-tests.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -30,7 +31,14 @@ export function world(over = {}) {
   return { dir, file };
 }
 
-export const seat = (verdicts, asked = [], proceed = false) => async (q) => {
+/** A difference of taste alone: the words and parts are the approved ones. */
+export const TIGHTER = 'the space under the headline is tighter';
+
+export const seat = (verdicts, asked = [], proceed = false,
+  note = 'the headline differs') => async (q) => {
+  // other words than approved are no matter of taste: only TIGHTER is one
+  const lift = lifting(q.task, note === TIGHTER ? 'mood' : {});
+  if (lift) return { model: 'claude-opus-5-6', costUsd: 0, text: lift };
   asked.push(q);
   // the ruler says nothing of a ruled build: silence buys no second
   if (q.task.includes('Having seen the changed build')) {
@@ -46,7 +54,7 @@ export const seat = (verdicts, asked = [], proceed = false) => async (q) => {
   }
   const verdict = verdicts[Math.min(asked.length, verdicts.length) - 1];
   return { model: 'claude-opus-5-6', costUsd: 0,
-    text: JSON.stringify({ verdict, note: 'the headline differs' }) };
+    text: JSON.stringify({ verdict, note }) };
 };
 export const capture = (from, to) => {
   put(to, `shot of ${fs.readFileSync(path.join(from, 'index.html'))}`);

@@ -106,8 +106,13 @@ export async function tellOnce(h: Teller, client: string, mark: string,
     kind: "to-read", refersTo });
 }
 
+/** How many builds stand on the order file. */
+export const buildsOn = (file: string) => newestBuild(file)?.n ?? 1;
+
+/** A later build that still differs is a new opening, and told as one. */
 export const tellDiffers = (h: Teller, client: string, job: string,
-  why: string) => tellOnce(h, client, `match:${client}:${job}:${why}`,
+  why: string, builds: number) => tellOnce(h, client,
+  `match:${client}:${job}:${why}${builds > 1 ? `-o${builds - 1}` : ""}`,
   ["build-differs", job.toLowerCase()],
   `build differs for ${client} ${job}: ${why}`);
 

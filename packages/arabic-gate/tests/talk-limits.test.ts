@@ -70,9 +70,10 @@ it("keeps the working limits and the calls of one text", {
     // manager's own no. ruler 13: nine ruling questions and, over these
     // seeded runs, at most four take-back questions (one for each "stands"
     // after "does not stand")
-    expect(await most(false)).toEqual({ total: 43, editor: 6, second: 5,
-      writer: 5, ruler: 13, receipts: 18, rewrites: 5 });
+    // no ruling lifts a reader, so no lifted text is read again
+    expect(await most(false)).toEqual({ total: 42, editor: 5, second: 5,
+      writer: 4, ruler: 13, receipts: 18, rewrites: 4 });
     // a writer that repeats itself is held sooner: fewer calls in one run
-    expect(await most(true)).toEqual({ total: 38, editor: 6, second: 5,
+    expect(await most(true)).toEqual({ total: 38, editor: 5, second: 5,
       writer: 5, ruler: 11, receipts: 18, rewrites: 5 });
 });

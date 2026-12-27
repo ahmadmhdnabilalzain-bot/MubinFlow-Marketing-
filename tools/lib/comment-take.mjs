@@ -78,7 +78,7 @@ async function ruleOpenTalks(ask, talks, save, again) {
       // no reading came, so no maker can act: the senior gets the ruling
       opener: t.asker, answerer: t.to, save, act: null,
       material: () => `No reading of the comment was made: ${t.question}`,
-      rule, have: seats.have }).catch((e) => {
+      rule, have: seats.have, lift: seats.lift }).catch((e) => {
       throw new Error(lost ? `${e.message} (${lost})` : e.message);
     });
     ruled.push(...done.turns.filter((x) => x.kind === 'ruling')

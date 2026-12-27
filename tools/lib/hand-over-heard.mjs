@@ -4,14 +4,15 @@
 // clock's time for it (talk-due). One row a talk that is held, gone once
 // the talk is over.
 import fs from 'node:fs';
-import { rowsOff } from './held-file.mjs';
+import { rowOn, rowsOff } from './held-file.mjs';
+import { keptRefused, refusedWhy } from './lift-gate.mjs';
 import { afterTalk } from './held-join.mjs';
 import { dueAfter } from './talk-due.mjs';
 import { filed } from './talk-rework.mjs';
 import { failedTries, held, reasked, silentHeld }
   from './talk-ruling.mjs';
 import { wasRuled } from './talk-seats.mjs';
-import { unsettled, waits } from './talk-state.mjs';
+import { sentBack, unlifted, unsettled, waits } from './talk-state.mjs';
 import { LATER } from './talks.mjs';
 import { noteTalk } from './talk-unfinished.mjs';
 
@@ -79,12 +80,27 @@ const whyOf = (t) => `hand-over: ${t.to} has not met the ruling on talk `
   + `${t.id}: ${failedTries(t)}`;
 
 /** Files the row of each held hand-over of `order` and takes away that of
- * each one over. True where the rows changed. */
-export function followRows(order, job) {
+ * each one over. True where the rows changed. `now`: the hand-overs the
+ * order still has; a refusal of any other version keeps no row. */
+export function followRows(order, job, now) {
+  const has = (t) => now?.has(t.id) ?? true;
   const before = JSON.stringify(order.approvals ?? []);
   const mine = (order.talks ?? [])
     .filter((t) => t.id.startsWith('hand-over/'));
-  for (const t of mine.filter(held)) {
+  // returned work whose version is gone was replaced by the new one
+  const gone = (t) => sentBack(t) && !has(t);
+  // a finding handed back at a release is owed until new work meets it
+  const owed = (t) => t.back && waits(t);
+  const stays = (t) => !gone(t) && (held(t) || owed(t)
+    || (has(t) && (unlifted(t) || keptRefused(t))));
+  // a ruling filed before lifting was asked holds, and its row says so
+  for (const t of mine.filter((x) => stays(x) && !held(x) && !owed(x)
+    && !unlifted(x))) {
+    rowOn(order, { order: job, matter: t.id, seat: t.to,
+      why: refusedWhy(t) });
+  }
+  for (const t of mine.filter((x) => !gone(x) && (held(x) || owed(x)
+    || (stays(x) && unlifted(x))))) {
     const own = () => order.approvals?.find((r) => r.matter === t.id
       && r.talk === t.id);
     const spoken = wasRuled(t) && waits(t);
@@ -98,8 +114,8 @@ export function followRows(order, job) {
       Object.assign(row, { why: whyOf(t), owner: 'door' });
     }
   }
-  const closed = mine.filter((t) => !held(t) && !unsettled(t))
-    .map((t) => t.id);
+  const closed = mine.filter((t) => !stays(t) && (!unsettled(t)
+    || unlifted(t) || gone(t))).map((t) => t.id);
   if (order.approvals?.some((r) => closed.includes(r.talk))) {
     order.approvals = order.approvals.flatMap((r) =>
       (closed.includes(r.talk) ? afterTalk(r) ?? [] : [r]));

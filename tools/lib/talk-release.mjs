@@ -18,7 +18,8 @@ import { afterRelease } from './held-join.mjs';
 import { releasePaid as releasePaidFile } from './needed-file.mjs';
 import { heldList, writeList } from './held-list.mjs';
 import { held, reasked, reopen, silent } from './talk-ruling.mjs';
-import { superseded } from './talk-superseded.mjs';
+import { handedBack, superseded } from './talk-superseded.mjs';
+import { unlifted } from './talk-state.mjs';
 import { keepJson, readKept } from './talks.mjs';
 import { talkAt } from './team-rows.mjs';
 import { talkMatter } from './picture-client.mjs';
@@ -75,6 +76,11 @@ function released(value, how, done) {
     if (value.unclear && how.wanted(value.id)) {
       done.push(value.id);
       return superseded(value, `the release of ${how.by}`);
+    }
+    // a "stands" that lifted nothing: the finding goes back to its maker
+    if (unlifted(value) && how.wanted(value.id)) {
+      done.push(value.id);
+      return handedBack(value, how);
     }
     // a run that died while asking again left neither hold nor answer
     const shut = held(value) || value.turns.at(-1)?.reasked;

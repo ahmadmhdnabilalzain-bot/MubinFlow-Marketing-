@@ -34,6 +34,7 @@ export const CALLERS = {
   'lib/order-talks.mjs': [1, OWN],
   'lib/owner-answer-command.mjs': [1, FLOW],
   'lib/owner-pick.mjs': [1, FLOW],
+  'lib/page-met-wait.mjs': [1, OWN],
   'lib/page-review.mjs': [1, OWN],
   'lib/picture-outage.mjs': [1, OWN],
   'lib/picture-remake.mjs': [3, OWN],

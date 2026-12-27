@@ -28,8 +28,10 @@ import { changeRows, orderRows } from './held-rows.mjs';
 import { owedCheck } from './talk-asker.mjs';
 import { due, woken } from './talk-due.mjs';
 import { handUps, managerOwes } from './talk-manager.mjs';
+import { silentDays } from './lift-words.mjs';
 import { held, silentHeld } from './talk-ruling.mjs';
-import { unsettled } from './talk-state.mjs';
+import { unasked, unlifted, unsettled, waits }
+  from './talk-state.mjs';
 import { haveOf, LATER, settle, talkProblems } from './talks.mjs';
 
 const later = async () => LATER;
@@ -63,7 +65,7 @@ const filed = (t) => t.work
 
 const specOf = (t, o, save, at) => ({ id: t.id, channel: t.channel,
   opener: t.asker, answerer: t.to, about: t.question, rule: o.rule,
-  have: o.have, material: o.material ?? (() => filed(t)),
+  have: o.have, lift: o.lift, material: o.material ?? (() => filed(t)),
   read: reading(o.confirm, save, at), nextRun: o.nextRun,
   again: later, act: later, save });
 
@@ -90,7 +92,8 @@ async function close(talks, id, o, save, at) {
 }
 
 /** Why the talk still holds the matter; undefined where it does not. */
-export const stays = (t) => (held(t) || failing(t)
+export const stays = (t) => (held(t) || failing(t) || unlifted(t)
+  || unasked(t) || (t.back && waits(t))
   || (t.state !== 'confirmed' && (ruled(t) || t.state !== 'open'))
   ? talkProblems([t])[0] : undefined);
 
@@ -180,9 +183,14 @@ function note(rows, o, matter, seat, why, handUp, more = {}) {
   return row;
 }
 
+/** How often the matter has since gone up: past a silent manager, and for
+ * each day the seats of a "stands" stayed silent. The row clock tells the
+ * Account Manager each time it rises. */
+export const raised = (t) => handUps(t) + silentDays(t);
+
 /** A held talk the sweep found: its row, unless it has one. */
 export const noteTalk = (t, o, matter) => note(rowsOf(o), o, matter,
-  waitsFor(t), `talk ${t.id} is held: ${talkProblems([t])[0]}`, handUps(t),
+  waitsFor(t), `talk ${t.id} is held: ${talkProblems([t])[0]}`, raised(t),
   { ...o.keep, talk: t.id, ...(o.reason && { reason: o.reason }) });
 
 /** The row of a talk something other than a seat holds says what does:
@@ -218,7 +226,8 @@ export async function unfinished(o) {
   // the rows follow the talks: one for each that holds, none for the rest
   for (const t of mine()) {
     const why = taken.has(t.id) ? stays(t)
-      : (held(t) || failing(t) ? talkProblems([t])[0] : undefined);
+      : (held(t) || failing(t) || unlifted(t) || unasked(t)
+        ? talkProblems([t])[0] : undefined);
     if (why === undefined) {
       // work nobody has read keeps its row, also once the clock woke it:
       // the run goes on to ask, and a run that never comes is not silent
@@ -232,7 +241,7 @@ export async function unfinished(o) {
       continue;
     }
     const row = note(rows, { ...o, at }, key(t.id), waitsFor(t),
-      `${o.matter} is held: ${why}`, handUps(t),
+      `${o.matter} is held: ${why}`, raised(t),
       // these words are the talk's: the door's own take their place
       { talk: t.id, owner: 'door' });
     // a failed make whose time has come has its row and stops no one: the

@@ -43,6 +43,8 @@ export const isTry = (x) => x.text === PAID_TRIED || x.text === FREE_TRIED;
  * wipes the silences, never the tries: it buys exactly one more, and a
  * refusal of that one holds at once. */
 export function spent(t) {
+  // work returned after a "stands" lifted nothing: one version a release
+  if (t.back && sinceRelease(t).some(isTry)) return true;
   const freed = t.turns.length - sinceRelease(t).length;
   const starts = t.turns.filter(isTry);
   const before = t.turns.slice(0, freed).filter(isTry).length;
