@@ -35,8 +35,9 @@ const rowOf = (i: QueueItem) =>
 function Moves({ i, me, lang, from }: { i: QueueItem; me: TeamPerson;
   lang: Lang; from: string }) {
   const mine = i.takenBy?.id === me.id;
-  // a film is answered by watching it, never marked done
-  const isFilm = i.kind === "film-unwatched";
+  // a film is answered by watching it, and some matters close only by
+  // themselves: neither is marked done
+  const noDone = i.kind === "film-unwatched" || i.closesItself;
   const free = !i.takenBy || mine;
   const row = rowOf(i);
   const field = `note-${i.id.replace(/\W+/g, "-")}`;
@@ -47,12 +48,13 @@ function Moves({ i, me, lang, from }: { i: QueueItem; me: TeamPerson;
     {row ? <Link data-testid="to-row" className="app-focus underline"
       href={`/team/queue#row-${encodeURIComponent(row)}`}>
       {say(WORDS.toRow, lang)}</Link> : null}
-    {free && !isFilm && !row ? <Field id={field} label={say(WORDS.note, lang)}>
+    {free && !noDone && !row
+      ? <Field id={field} label={say(WORDS.note, lang)}>
       <Textarea name="note" dir="auto" maxLength={500} /></Field> : null}
     <div className="flex flex-wrap gap-2">
       {!i.takenBy ? <Submit name="move" value="take">
         {say(WORDS.take, lang)}</Submit> : null}
-      {free && !isFilm && !row ? <Submit name="move" value="done"
+      {free && !noDone && !row ? <Submit name="move" value="done"
         variant="secondary">
         {say(WORDS.done, lang)}</Submit> : null}
       {i.takenBy && (mine || me.owner) ? <Submit name="move"

@@ -1,10 +1,20 @@
 // A promise whose door this server lacks is said by name: in the line
-// read before going live, and on the team's row. No order is refused.
-import { describe, expect, it } from "vitest";
+// read before going live, and on the team's queue. No order is refused.
+import {
+  ADS_ORDER_STATE, ADS_ORDERS, type AdsPorts, type ServiceRecords,
+} from "@payroll/marketing-worker-service";
+import { marketingFigureSteps } from "@payroll/marketing/marketing";
+import { describe, expect, it, vi } from "vitest";
+import { adsDoorsOf } from "../src";
 import { ADS_WIRED_DOORS } from "../src/ads-accounts";
 import {
   adsDoorRow, adsGoingLive, adsUnread,
 } from "../src/ads-missing-doors";
+import { repliesStep } from "../src/ads-replies-door";
+import { pgRecords } from "../src/kv";
+import { serviceHost } from "../src/service-host";
+import { decideMatters } from "../src/team-decide";
+import { listQueue } from "../src/team-queue";
 import { CLIENT, freshDb, host } from "./kit";
 
 const door = {};
@@ -26,22 +36,65 @@ describe("the line read before going live", () => {
   });
 });
 
+const open = async (rec: ServiceRecords) => (await listQueue(rec))
+  .filter((i) => i.kind === "ads-door" && i.state !== "released");
+
 describe("a running order with no door", () => {
-  it("has one open row naming the promise, closed once it reads", async () => {
+  it("is on the team's queue while it runs, and only then", async () => {
     const h = await host(await freshDb());
-    const rows = async () => {
-      const l = await h.ports.store.list(CLIENT, "alarm",
-        (a) => a.subject.startsWith("ads-door ") && !a.closedAt);
-      return l.ok ? l.records.map((x) => x.record.figures) : [];
+    const rec = pgRecords(h.db, h.time.iso);
+    vi.spyOn(h.ports.store, "operatorViewClientIds")
+      .mockResolvedValue({ ok: true, clients: [CLIENT] } as never);
+    let closed = false;
+    const ports = { replies: {}, order: { orders: async () => ["o1"],
+      config: async () => ({ closed }) } } as unknown as AdsPorts;
+    const step = repliesStep(h, ports, () => ["meta"]);
+    const pass = async (at: string, shut = false) => {
+      closed = shut;
+      await rec.put(ADS_ORDER_STATE, `${CLIENT}/o1`,
+        { step: at, launched: {}, creatives: {} });
+      await step.run();
+      return open(rec);
     };
-    const at = h.time.iso();
-    await adsDoorRow(h.ports.store, CLIENT, "o1", ["meta"], at);
-    await adsDoorRow(h.ports.store, CLIENT, "o1", ["meta"], at);
-    expect(await rows()).toHaveLength(1);
-    expect((await rows())[0]).toContain("cannot be read on this server");
-    await adsDoorRow(h.ports.store, CLIENT, "o1", [], at);
-    expect(await rows()).toEqual([]);
-    await adsDoorRow(h.ports.store, CLIENT, "o1", ["meta"], at);
-    expect(await rows()).toHaveLength(1);
+    const [item, ...more] = await pass("running");
+    expect(more).toEqual([]);
+    expect(item).toMatchObject({ client: CLIENT, order: "o1",
+      state: "open" });
+    expect(item!.reasons.join(" ")).toContain("cannot be read");
+    expect(await pass("running")).toEqual([item]);
+    expect(await pass("money")).toEqual([]);
+    expect(await pass("running")).toHaveLength(1);
+    expect(await pass("running", true)).toEqual([]);
+    expect(await pass("running")).toHaveLength(1);
+    const alarms = await h.ports.store.list(CLIENT, "alarm");
+    expect(alarms.ok && alarms.records).toEqual([]);
+  });
+  it("is a person's: no seat is asked and no client is told", async () => {
+    const h = await host(await freshDb());
+    const rec = pgRecords(h.db, h.time.iso);
+    await adsDoorRow(rec, CLIENT, "o1", ["meta"], h.time.iso());
+    const ask = vi.fn(async () => ({ text: "" }));
+    const seat = async () => ask;
+    expect(await decideMatters({ records: rec, at: h.time.iso(), seat,
+      host: serviceHost(h), store: h.ports.store,
+      retry: () => false, owner: async () => undefined })).toEqual([]);
+    expect(ask).not.toHaveBeenCalled();
+    expect(await open(rec)).toMatchObject([{ state: "open" }]);
+  });
+});
+
+describe("the real pass and the figures sweep", () => {
+  it("files it for the team and gives no agent a task", async () => {
+    const h = await host(await freshDb());
+    const rec = pgRecords(h.db, h.time.iso);
+    vi.spyOn(h.ports.store, "operatorViewClientIds")
+      .mockResolvedValue({ ok: true, clients: [CLIENT] } as never);
+    await rec.put(ADS_ORDERS, `${CLIENT}/o1`, { paidAt: h.time.iso() });
+    await rec.put(ADS_ORDER_STATE, `${CLIENT}/o1`, { step: "running",
+      launched: { meta: { at: h.time.iso() } }, creatives: {} });
+    await (await adsDoorsOf(h)).step.run();
+    expect(await open(rec)).toMatchObject([{ order: "o1" }]);
+    expect(await marketingFigureSteps(h.ports.store, CLIENT, "2026-12",
+      h.time.iso())).toEqual([]);
   });
 });

@@ -22,6 +22,10 @@ export const KINDS: Record<string, L> = {
     "قطعة معتمدة لم تتحول إلى منشور"),
   "issue-reply": l("A website client was asked what the issue is. "
     + "Read their answer", "سُئل عميل الموقع عن المشكلة. اقرأوا رده"),
+  "ads-door": l("A running ads order: comments under its ads cannot be "
+    + "read here. Read and answer them by hand",
+    "طلب إعلانات قيد التشغيل: لا يمكن قراءة التعليقات على إعلاناته هنا. "
+    + "اقرأوها وردوا عليها يدوياً"),
   "comment-unread": l("A client's comment could not be read",
     "تعذرت قراءة تعليق من العميل"),
   triage: l("A job gave up or ran slow. Read what was recorded",
@@ -175,6 +179,9 @@ export const REFUSED: Record<string, L> = {
   done: l("This one is already closed.", "هذا البند مغلق."),
   changed: l("This changed since the page was read. Reload it.",
     "تغير هذا البند منذ قراءة الصفحة. أعيدوا تحميلها."),
+  "closes-itself": l("This closes by itself once the comments can be "
+    + "read, or the order stops.", "يُغلق هذا البند تلقائياً عند إمكان "
+    + "قراءة التعليقات أو توقف الطلب."),
   "note-needed": l("Write what you did first.", "اكتبوا ما فعلتم أولاً."),
   "note-long": l("Your note is over 500 letters. Shorten it.",
     "ملاحظتكم تزيد على 500 حرف. اختصروها."),
