@@ -145,6 +145,15 @@ describe("a regulated business", () => {
       { of: m!.value.at, done: { note: "read" }, log: [] });
     await r.tick(at(2));
     expect(r.log).toContain("build:meta");
+    const built = () => r.log.filter((l) => l === "build:meta").length;
+    expect(built()).toBe(1);
+    await r.tick(at(3));
+    await r.tick(at(27));
+    expect(built()).toBe(1);
+    const all = await r.records.list<{ kind: string; status: string }>(
+      "senior-queue");
+    expect(all.filter((x) => x.value.kind === "ads-release")
+      .map((x) => x.value.status)).toEqual(["cleared"]);
   });
 });
 
