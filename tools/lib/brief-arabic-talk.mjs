@@ -199,7 +199,9 @@ async function oneMore(run, t, next, settled) {
     refuse(run, NOT_LIFTED);
     await run.save();
   }
-  return settled(next(), true);
+  // the same work and question: without `found`, the finished talk would
+  // be handed back and no new one ever opened
+  return settled(next(), true, true);
 }
 
 /** What the maker is told after a "stands" that lifted nothing. */
@@ -234,10 +236,11 @@ export async function confirmBrief({ id, lines, ar, kept, ask, translate,
     }
     await save?.();
   };
-  const settled = async (name, fresh) => {
+  const settled = async (name, fresh, found) => {
     Object.assign(run, noteOf(all(), run));
     try {
-      return await settle(kept.talks, spec(run, name, fresh));
+      return await settle(kept.talks,
+        { ...spec(run, name, fresh), found });
     } catch (e) {
       if (mine() && ourFault(e) && rows?.file) {
         fileHeld(rows.file, { order: rows.order, matter: mine().id,
@@ -252,12 +255,16 @@ export async function confirmBrief({ id, lines, ar, kept, ask, translate,
   let t = mine();
   if (!(t && !unsettled(t) && kept.yes === printOf(ar))) {
     if (!overRefused(run, t)) t = await settled(talkId);
-    // a second "stands" opens a talk that is held at once, so this ends
-    while (overRefused(run, t)) {
+    // a second "stands" opens a talk that is held at once: two passes
+    for (let n = 0; n < 2 && overRefused(run, t); n += 1) {
       t = await oneMore(run, t, () => `${id}#${all().length + 1}`, settled);
     }
   }
   await rowFor(run, t, rows);
+  // never file the text the writer refused, whatever the talk says
+  if (overRefused(run, t)) {
+    throw new Refused(`brief-arabic: ${t.id}: ${NOT_LIFTED}`);
+  }
   const open = talkProblems([t]);
   if (open.length) throw new Refused(`brief-arabic: ${open.join('; ')}`);
   return ar;
