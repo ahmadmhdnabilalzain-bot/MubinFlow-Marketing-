@@ -50,6 +50,16 @@
     "Date to be set"
    ]
   },
+  "team-matter": {
+   "rowWaits": [
+    "A matter is still unanswered a day after it went to the ",
+    "operations manager. Read it and answer it"
+   ],
+   "answerRow": [
+    "This cannot be marked done. Answer the row itself; it then ",
+    "leaves this page by itself"
+   ]
+  },
   "request-routing": {
    "pastAllowance": [
     "Your changes are used up. Our team has your request."

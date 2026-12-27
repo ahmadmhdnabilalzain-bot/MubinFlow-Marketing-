@@ -2,8 +2,8 @@
 // consult. Like the figures' steps, one task each, made when the
 // question was asked (by the tool host), run once, closed on the answer.
 import {
-  marketingTalkDue, marketingTalkFiled, marketingTalkWaits,
-  type MarketingStep,
+  marketingTalkDue, marketingTalkFiled, marketingTalkNoes,
+  marketingTalkWaits, type MarketingStep,
 } from "@payroll/engine/marketing";
 import type { MarketingStoreOps } from "../ports";
 import { marketingAskAnswered } from "./asked-row";
@@ -31,7 +31,10 @@ export async function marketingConsultSteps(ops: MarketingStoreOps,
   // a task may carry several talks: one step for it
   const steps = new Map<string, MarketingStep>();
   for (const { record: c } of l.records) {
+    const noes = marketingTalkNoes(c);
     for (const who of marketingTalkWaits(c)) {
+      // a side that said no is not asked again on the old ruling
+      if (noes.includes(who)) continue;
       // the opener's turn waits while another of its talks is open
       if (who === c.asker && c.state === "answered" && notDue(c)) continue;
       const task = mine.get(who === c.asker ? c.askerTask : c.consultTask);

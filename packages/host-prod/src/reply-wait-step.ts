@@ -1,7 +1,8 @@
 // What only a person can move goes on the team's queue, which tells the
 // team once, and leaves it when the row is answered or closed: a held
-// reply past its deadline (no agent is asked again), and a matter answered
-// three times without success.
+// reply past its deadline (no agent is asked again), a matter answered
+// three times without success, and any row unanswered a day after it went
+// up to the Operations Manager.
 import { apart } from "./each-record";
 import {
   answersOf, clearMatter, fileMatter, TEAM_MATTERS,
@@ -11,7 +12,8 @@ import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
 import type { RunnerStep } from "./runner-steps";
 
-const KIND = "reply-waits", STUCK = "tried-three-times";
+const KIND = "reply-waits", STUCK = "tried-three-times", UP = "row-waits";
+const DAY = 86_400_000;
 
 type Env = Parameters<typeof fileMatter>[0];
 
@@ -33,6 +35,12 @@ function waits(a: MarketingAlarm, now: string) {
     return { kind: STUCK, at: a.raisedAt,
       why: "answered three times without success" };
   }
+  const paged = a.escalatedAt === undefined ? undefined
+    : new Date(Date.parse(a.escalatedAt) + DAY).toISOString();
+  if (a.draft === undefined && paged !== undefined && paged <= now) {
+    return { kind: UP, at: paged,
+      why: "unanswered a day after it was sent up" };
+  }
   return undefined;
 }
 
@@ -44,7 +52,9 @@ async function ofClient(h: ProdHost, env: Env, client: string,
   if (!got.ok) throw new Error(got.message);
   for (const { record: a } of got.records) {
     const w = waits(a, now)!;
-    const key = `${client}/${w.kind}/${a.subject}`;
+    // two kinds of row may share a subject
+    const of = w.kind === UP ? `${a.kind}/` : "";
+    const key = `${client}/${w.kind}/${of}${a.subject}`;
     waiting.add(key);
     // `at` is fixed for one opening, so each is told once
     await fileMatter(env, key, { client, kind: w.kind, at: w.at,
@@ -65,8 +75,8 @@ export function replyWaitStep(h: ProdHost): RunnerStep {
     }
     for (const { key, value } of await env.records.list<{ kind: string }>(
       TEAM_MATTERS)) {
-      if ((value.kind === KIND || value.kind === STUCK)
-        && !waiting.has(key) && !unread.some((c) => key.startsWith(c))) {
+      if ([KIND, STUCK, UP].includes(value.kind) && !waiting.has(key)
+        && !unread.some((c) => key.startsWith(c))) {
         await clearMatter(env, key);
       }
     }

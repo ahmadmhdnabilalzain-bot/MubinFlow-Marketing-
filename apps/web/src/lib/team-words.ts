@@ -46,6 +46,7 @@ export const KINDS: Record<string, L> = {
     + "asked again. Read the draft and answer it",
     "رد على عميل ينتظر شخصاً ولن يُسأل أي وكيل مرة أخرى. اقرأوا "
     + "المسودة وأجيبوا"),
+  "row-waits": clientLine("team-matter.rowWaits"),
   "read-back-waiting": l("A paid website order waits for the page "
     + "that reads its brief back to the client. Make that page",
     "طلب موقع مدفوع ينتظر صفحة تعيد قراءة موجزه على العميل. أعدوا "
@@ -202,6 +203,7 @@ export const REFUSED: Record<string, L> = {
     + "their words."),
   failed: l("That was not saved. Try again.", "لم يُحفظ. أعيدوا المحاولة."),
   "watch-it": clientLine("team-film.watchIt"),
+  "answer-row": clientLine("team-matter.answerRow"),
   "film-no-words": clientLine("team-film.noWords"),
   "words-with-yes": clientLine("team-film.wordsWithYes"),
 };

@@ -74,10 +74,12 @@ export function floorResumedPlan(s: MarketingFloorStudy,
 
 const writable = (dir: string): string | null => {
   try {
-    mkdirSync(dir, { recursive: true });
+    // a check leaves nothing behind: what it made, it takes away
+    const made = mkdirSync(dir, { recursive: true });
     const f = path.join(dir, `.probe-${process.pid}`);
     writeFileSync(f, "x");
     rmSync(f);
+    if (made) rmSync(made, { recursive: true, force: true });
     return null;
   } catch (e) { return `${dir} is not writable: ${String(e)}`; }
 };

@@ -3,7 +3,7 @@
 // question, and that one task is run. It is never the seat's work task,
 // so nothing is made again; an unpaid step stays held.
 import {
-  marketingTalkWaits, type MarketingTalk,
+  marketingTalkNoes, marketingTalkWaits, type MarketingTalk,
 } from "@payroll/engine/marketing";
 import { marketingTalkTodo } from "./orchestrator-todo";
 import { marketingExecuteStep, marketingStepPaid } from "./orchestrator-run";
@@ -98,7 +98,9 @@ async function owed(e: MarketingWalkEnv, client: string, now: string,
     c.state !== "confirmed" && !asked.has(c.id));
   if (!l.ok) throw new Error(l.message);
   for (const { record: c } of l.records) {
+    const noes = marketingTalkNoes(c);
     for (const who of marketingTalkWaits(c)) {
+      if (noes.includes(who)) continue;
       const id = who === c.asker ? c.askerTask : c.consultTask;
       const t = await store.get(client, "task", id);
       if (!t.ok || t.record.agent !== who || t.record.state !== "queued"

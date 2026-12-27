@@ -11,6 +11,7 @@ import { marketingHeldAlarm, marketingShown }
 import type { ProdHost } from "./build";
 import { ownOrderClient }
   from "@payroll/marketing-worker-service/own-order";
+import { floorAnswered, type FloorRun } from "./floor-go-on";
 import { clientNamed, ownerOfJob } from "./job-owner";
 import type { OrderDeps } from "./runner-orders";
 import type { RunnerStep } from "./runner-steps";
@@ -128,13 +129,18 @@ type Release = (dir: string, job: string, said: { matter: string;
  * is closed with it, so no later pass releases (or buys) again. A "do
  * not" releases nothing. */
 async function carry(h: ProdHost, client: string, subject: string,
-  dir: string, job: string, matter: string) {
+  dir: string, job: string, matter: string, floorRun?: FloorRun) {
   const got = await h.ports.store.get(client, "alarm",
     `talk-held/${subject}`);
   if (!got.ok) return;
   const { answer, closedAt } = got.record;
   const no = ["stop", "do-not-send"].includes(answer?.reply?.do ?? "");
   if (!answer || closedAt || no) return;
+  // no order runs a floor talk of such a folder again: the go-on does
+  if (matter.startsWith("floor-guide/")) {
+    return floorAnswered(h, { client, subject, dir, job, matter },
+      floorRun);
+  }
   const { releasePiece } = await import(path.join(REPO,
     "tools/lib/social-held.mjs")) as { releasePiece: Release };
   // the answer's own time: it lets one paid send go, never a second
@@ -168,7 +174,7 @@ async function closeEnded(h: ProdHost, client: string, file: string,
 /** Raises each row's alarm; their subjects go into `live`. A list that
  * cannot be read keeps what it told: its prefix goes into `live`. */
 async function tell(h: ProdHost, root: string, file: string,
-  live: Set<string>) {
+  live: Set<string>, floorRun?: FloorRun) {
   const named = clientOf(file);
   // a folder of no known client is ours to see, and says which it is
   const client = named === OWN ? OWN
@@ -209,7 +215,7 @@ async function tell(h: ProdHost, root: string, file: string,
       ownOrderClient(job) !== undefined), r.at, r.order ?? undefined);
     if (r.order && r.matter) {
       await carry(h, owner, subject, folderOf(path.join(root, file)),
-        r.order, r.matter);
+        r.order, r.matter, floorRun);
     }
   }
 }
@@ -237,7 +243,7 @@ async function closeGone(h: ProdHost, live: Set<string>) {
 }
 
 export function jobRowsStep(h: ProdHost, env: Env = process.env,
-  order?: OrderDeps): RunnerStep {
+  order?: OrderDeps, floorRun?: FloorRun): RunnerStep {
   return { id: "job-rows", everyMs: 10 * 60_000, run: async () => {
     const root = jobsRoot(env);
     const failed: string[] = [];
@@ -250,7 +256,7 @@ export function jobRowsStep(h: ProdHost, env: Env = process.env,
     }
     // one list that fails silences no other
     for (const file of lists(root, await runJobNumbers(h, order))) {
-      await tell(h, root, file, live).catch((e) => {
+      await tell(h, root, file, live, floorRun).catch((e) => {
         live.add(rowsPrefix(file)).add(prefixOf(file));
         failed.push(`${file}: ${String((e as Error)?.message ?? e)}`);
       });

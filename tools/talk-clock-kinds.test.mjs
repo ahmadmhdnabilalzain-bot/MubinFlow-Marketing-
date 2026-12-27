@@ -29,7 +29,7 @@ const ALSO_IN_FOLDERS = {
   'floor-judge': { only: false, test: 'tools/floor-release.test.mjs' },
 };
 const NOT_CLOCKED = {
-  'floor-guide': 'filed in its own run\'s talks.json: a re-run resumes',
+  'floor-guide': 'its run files a held row; a next run resumes the talk',
   'read-back': 'not clocked, deleted in merge 3',
 };
 
@@ -107,8 +107,8 @@ test('a talk of one home is never taken up by the other clock', async () => {
     /floor-judge:1/);
 });
 
-// no app record and no job folder holds it, so what stands in for a
-// clock is the next run going on from the talk as it was filed
+// no talk clock takes it up: its held row brings the next run
+// (floor-guide-held.test.mjs), which goes on from the talk as filed
 test('a floor-guide talk held by silence is resumed by a re-run', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'floor-'));
   const held = silent('floor-guide');

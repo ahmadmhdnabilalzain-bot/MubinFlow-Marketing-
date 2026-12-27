@@ -205,6 +205,9 @@ Paths the app writes and reads (set to a persistent disk):
   written by **one machine at a time**: never two hosts on one volume,
   and never a second copy of it in use. The compose file names the
   volume `jobs`.
+- At a new release, **nothing here stops the old server first** (there
+  is no deploy script): stop the old app, runner and workers, and see
+  them exit, before starting the new ones.
 - `MARKETING_ZIPS_DIR` and `MARKETING_BUILDS_DIR`: the delivered zips
   and the built sites. One program writes them and another reads them, so
   both take the same absolute path; nothing is guessed where it is unset.
