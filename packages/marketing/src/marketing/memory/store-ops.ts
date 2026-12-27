@@ -7,7 +7,7 @@ import {
 import {
   MARKETING_COLLECTIONS, marketingCopy, marketingJobNamed,
   marketingJobRule, marketingOk, marketingRefuse, marketingHoldsRemoved,
-  marketingReadStored,
+  marketingReadStored, marketingOnlySignerMoved,
   marketingTalkNamed, MARKETING_TALK_UNHELD, marketingTalkEmpty,
   MARKETING_TALK_EMPTY,
   type MarketingCollection, type MarketingStoreCode,
@@ -70,8 +70,10 @@ function check(client: string, c: MarketingCollection, value: unknown,
   if (!def) return no("invalid-record", "no such collection");
   let r = def.schema.safeParse(value);
   // a write played again is kept as it was made, though a value in it
-  // has since been removed
-  if (!r.success && replayed && marketingHoldsRemoved(value)) {
+  // has since been removed, or who may sign it has changed
+  if (!r.success && replayed && (marketingHoldsRemoved(value)
+    || (c === "document"
+      && marketingOnlySignerMoved(r.error.issues)))) {
     r = { success: true, data: value };
   }
   if (!r.success) {

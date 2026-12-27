@@ -71,12 +71,33 @@ function cut(root: unknown, path: Path): boolean {
   return false;
 }
 
+/** A brief that marked a competitor or its customer claims "assumed";
+ * the guess read leaves them out or asks. */
+function assumedBrief(record: unknown): boolean {
+  if (!isHeld(record) || (record["envelope"] as Held | undefined)
+    ?.["artifact"] !== "client-brief") return false;
+  const body = record["body"] as Held | undefined;
+  const rows = body?.["competitors"];
+  return (body?.["customers"] as Held | undefined)?.["sourceOfClaims"]
+    === "assumed" || (Array.isArray(rows)
+    && rows.some((r) => isHeld(r) && r["evidence"] === "assumed"));
+}
+
 /** Whether a record holds anything that has been removed. */
 export function marketingHoldsRemoved(record: unknown): boolean {
   return removed(record, []) !== null
-    || assumedChain("document", record)
+    || assumedChain("document", record) || assumedBrief(record)
     || JSON.stringify(seated(record)) !== JSON.stringify(record);
 }
+
+/** The fields that name who signed or checked a document. */
+const SIGNERS = [/^envelope\.signOff\.by$/, /^body\.checks\.\d+\.by$/];
+
+/** Whether all a record fails today is who signed or checked it: the
+ * rule on that has changed since the write was made. */
+export const marketingOnlySignerMoved = (issues:
+  readonly { path: PropertyKey[] }[]): boolean => issues.every((i) =>
+  SIGNERS.some((s) => s.test(i.path.join("."))));
 
 /** How a stored record is read today: as `record`, or not at all. */
 export type MarketingRetiredRead =

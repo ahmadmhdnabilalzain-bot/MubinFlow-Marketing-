@@ -26469,21 +26469,6 @@
    ]
   },
   {
-   "id": "packages/engine/src/marketing/standing-plan.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "/** Records already held for the client: a new id never ",
-    "reuses one. */ ⏎ * already spent is never reset by a ",
-    "second switch. When the level is"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/engine/tests/marketing/fuzz-exports.test.ts",
-    "packages/engine/tests/marketing/round2-more.test.ts"
-   ]
-  },
-  {
    "id": "packages/engine/src/marketing/status-core.ts",
    "rules": 1,
    "kinds": "all",
@@ -27522,7 +27507,7 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/ads-approve-shown.test.ts",
-    "packages/host-prod/tests/ads-doors.test.ts"
+    "packages/host-prod/tests/ads-budget-kit.ts"
    ]
   },
   {
@@ -27540,6 +27525,21 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/ads-form-page.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "* yes is asked again, or its budget could never be agreed. ",
+    "*/ ⏎ /** What the page says of the budget, never a bare ",
+    "\"saved\". */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/ads-budget-page.test.ts",
+    "packages/host-prod/tests/ads-budget.test.ts"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/ads-form.ts",
    "rules": 1,
    "kinds": "all",
@@ -27549,8 +27549,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/ads-decisions.test.ts",
-    "packages/host-prod/tests/ads-doors.test.ts"
+    "packages/host-prod/tests/ads-budget-kit.ts",
+    "packages/host-prod/tests/ads-budget-page.test.ts"
    ]
   },
   {
@@ -28473,8 +28473,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/chat-forms.test.ts",
-    "packages/host-prod/tests/checkout-holds.test.ts"
+    "packages/host-prod/tests/ads-budget-kit.ts",
+    "packages/host-prod/tests/chat-forms.test.ts"
    ]
   },
   {
@@ -30620,6 +30620,25 @@
   },
   {
    "id": [
+    "packages/marketing/src/marketing/services/intake-chat-or",
+    "der-form.ts"
+   ],
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** The fields of a form already on file that the client's ",
+    "yes must"
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/intake-order",
+     "-form.test.ts"
+    ]
+   ]
+  },
+  {
+   "id": [
     "packages/marketing/src/marketing/services/intake-chat-po",
     "sitioning.ts"
    ],
@@ -31283,6 +31302,23 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/list-missing.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "/** An ads order's must: the client's yes to its monthly ",
+    "ad budget. A ⏎ * read that fails is thrown, never taken as ",
+    "agreed or as missing. */"
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/list-example",
+     "s-door.test.ts"
+    ]
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/make-routes.ts",
    "rules": 1,
    "kinds": "all",
@@ -31504,6 +31540,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/marketing/tests/marketing/services/people-kit.ts",
     [
      "packages/marketing/tests/marketing/services/seat-release",
      ".test.ts"
@@ -31594,19 +31631,6 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/marketing/src/marketing/services/pay-period.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "* the payment event, never for an order that is not paid, ",
-    "with the"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/marketing/tests/marketing/services/paid-kit.ts"
    ]
   },
   {
@@ -31959,11 +31983,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/revisions.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// the count is read from what was kept, never from ",
-    "memory."
+    "memory. ⏎ // no paid order, no allowance: never a count of ",
+    "posts"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -35649,7 +35674,7 @@
   },
   {
    "id": "packages/pay-stripe/src/index.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// authentication page allows it) and never in an address. ",
@@ -37375,7 +37400,7 @@
   },
   {
    "id": "packages/signup/src/callback.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "* no `startedAt` (the first call threw), so it must keep ",
@@ -37405,12 +37430,12 @@
   },
   {
    "id": "packages/signup/src/flow.ts",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "/** Proved addresses, by the proof that proved them: a ",
-    "finish must ⏎ // a job is for its own price at every step, ",
-    "never the tier's"
+    "finish must ⏎ /** LEDGER 4re, 5dp: a job order is asked ",
+    "for only when nothing is"
    ],
    "check": "code",
    "evidence": [
@@ -43727,7 +43752,7 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/ads-decisions-kit.ts",
-    "packages/worker-service/tests/ads-mend.test.ts"
+    "packages/worker-service/tests/ads-lower-yes.test.ts"
    ]
   },
   {

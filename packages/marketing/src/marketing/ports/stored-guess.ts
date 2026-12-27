@@ -56,6 +56,40 @@ function assumptions(body: Held, order: string): Held {
   return { ...rest, openQuestions: [...open, ...asked] };
 }
 
+type Ask = { field: string; ask: string };
+
+/** A brief row whose evidence is "assumed" is left out, and the client
+ * is asked. How the customer claims are known is one word, not a row:
+ * it stays as stored, and the client is asked to confirm. */
+function assumedWords(body: Held): { body: Held; asks: Ask[] } {
+  const asks: Ask[] = [];
+  const rows = body["competitors"];
+  let now = body;
+  if (Array.isArray(rows)
+    && rows.some((r) => held(r)["evidence"] === "assumed")) {
+    now = { ...body, competitors:
+      rows.filter((r) => held(r)["evidence"] !== "assumed") };
+    asks.push({ field: "competitors",
+      ask: "Who do you see as your competitors?" });
+  }
+  if (held(body["customers"])["sourceOfClaims"] === "assumed") {
+    asks.push({ field: "customers.sourceOfClaims",
+      ask: "Who buys from you today, and how do you know?" });
+  }
+  return { body: now, asks };
+}
+
+/** Each thing not read gets its question to the client, once. */
+function asked(body: Held, asks: Ask[], order: string): Held {
+  const had = held(body["questionsForClient"])["questions"];
+  const list = Array.isArray(had) ? had : [];
+  const added = asks.filter((a) => !list.some((q) =>
+    held(q)["field"] === a.field)).map((a) => ({ ...a, group: "business",
+    why: `${order}: what we held was a guess and is not read` }));
+  return added.length === 0 ? body : { ...body,
+    questionsForClient: { questions: [...list, ...added] } };
+}
+
 /** Every field of a brief read as not given gets its question, so the
  * brief never holds a gap the client is not asked about. */
 function questions(body: Held, fields: string[], order: string): Held {
@@ -88,7 +122,10 @@ export function marketingReadGuesses(record: unknown): unknown {
         + "not read";
     }) as Held;
   }
-  if (kind === "client-brief") body = questions(body, found, order);
+  if (kind === "client-brief") {
+    const words = assumedWords(body);
+    body = asked(questions(words.body, found, order), words.asks, order);
+  }
   return JSON.stringify(body) === JSON.stringify(before)
     ? record : { ...r, body };
 }
