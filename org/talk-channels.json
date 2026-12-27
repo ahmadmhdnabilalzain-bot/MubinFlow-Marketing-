@@ -1309,6 +1309,10 @@
    ]
   },
   {
+   "why": "asks nobody itself: runs its caller's own ask and keeps its silence",
+   "files": ["tools/lib/silent-judge.mjs"]
+  },
+  {
    "why": "the model door or meter itself; it passes no work between agents",
    "files": [
     "tools/lib/gemini-door.mjs",
