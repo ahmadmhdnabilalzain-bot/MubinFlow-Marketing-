@@ -52,15 +52,23 @@ export function calendarize(c: Ctx, set: PieceState[] | readonly
     c.rec.scripts?.videoFrom);
 }
 
+/** The hours between the silence window's end and the earliest post. */
+const SPARE_HOURS = 6;
+
 /** When the month is shown with what is ready: 24 hours after
  * payment, or, with videos, once the last script's window has closed
- * and the videos have had their 24 hours of making (4xa). */
+ * and the videos have had their 24 hours of making (4xa); never so late
+ * that silence could approve the earliest ready post only after it. */
 const showBy = (c: Ctx): string => {
   const w = c.rec.scripts;
   const m = c.rec.making!;
-  return w && Date.parse(w.deadline) + 24 * HOUR > Date.parse(m.deadline)
-    ? new Date(Date.parse(w.deadline) + 24 * HOUR).toISOString()
-    : m.deadline;
+  const made = w && Date.parse(w.deadline) + 24 * HOUR > Date.parse(
+    m.deadline) ? Date.parse(w.deadline) + 24 * HOUR
+    : Date.parse(m.deadline);
+  const slots = passed(c).flatMap((p) => p.publishAt
+    ? [Date.parse(p.publishAt)
+      - ((c.hours ?? 48) + SPARE_HOURS) * HOUR] : []);
+  return new Date(Math.min(made, ...slots)).toISOString();
 };
 
 /** A stand-in never counts as made: it is neither shown nor told. */
@@ -151,24 +159,26 @@ export async function monthSilence(c: Ctx, due: {
     socialLine("month-silence", { count: a, hours: due.window }));
 }
 
-/** A piece shown and not approved by its slot is not published: it
- * moves to the next free slot, and the client is told. A yes that comes
- * after the slot moves it first. One held by us is given its day once,
- * when it is shown. */
-export async function moveIfLate(c: Ctx, p: PieceState) {
-  if (p.status === "approved" || p.status === "held" || !p.publishAt
-    || Date.parse(p.publishAt) > Date.parse(c.at)) return;
-  const was = p.day;
-  const s = nextFreeSlot(p, c.rec.pieces, c.at, c.rec.best);
+/** A yes that comes after the post's time: the next free day of the
+ * plan, given once. */
+export function lateYes(c: Ctx, p: PieceState) {
+  if (!p.publishAt || Date.parse(p.publishAt) > Date.parse(c.at)) return;
+  Object.assign(p, nextFreeSlot(p, c.rec.pieces, c.at, c.rec.best));
   p.moved = (p.moved ?? 0) + 1;
-  Object.assign(p, s);
   keepStory(c.rec, p);
-  if (!p.shownAt) return;
-  await tell(c, `${p.id}/moved/${p.moved}`, "stage", socialLine(
-    "slot-moved", { day: was, platform: p.platform, to: s.day,
-      time: s.time }), monthLink(c));
 }
 
-export async function moveLate(c: Ctx) {
-  for (const p of c.rec.pieces) await moveIfLate(c, p);
+/** A post or script still waiting for a yes when its time passes: one
+ * line for it, and no new date before the answer. */
+export async function tellWaiting(c: Ctx) {
+  for (const p of c.rec.pieces) {
+    const script = p.scripting?.status === "open";
+    // a film waiting for our own look waits for no yes
+    if (!(script || p.status === "waiting" && !p.lookAwaited)
+      || !p.publishAt
+      || Date.parse(p.publishAt) > Date.parse(c.at)) continue;
+    await tell(c, `${p.id}/waits`, "stage", socialLine(script
+      ? "slot-script-waits" : "slot-waits", { day: p.day,
+      platform: p.platform }), monthLink(c));
+  }
 }

@@ -828,6 +828,8 @@
    "export": "DROP_READ",
    "why": "the first words of one seat's task; no options are shown"},
   {"dir": "tools/lib", "file": "change-picture.mjs", "export": "choiceOf",
-   "why": "reads a seat's answer against the listed pictures; shows nothing"}
+   "why": "reads a seat's answer against the listed pictures; shows nothing"},
+  {"dir": "tools/lib", "file": "words-testkit.mjs", "export": "shown",
+   "why": "a test stand-in that returns an empty list; it shows nothing"}
  ]
 }

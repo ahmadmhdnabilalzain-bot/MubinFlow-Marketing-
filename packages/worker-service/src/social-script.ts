@@ -286,6 +286,29 @@ export async function reopenScript(c: Ctx, p: PieceState,
 
 type Made = (c: Ctx, p: PieceState) => Promise<void>;
 
+/** Throws of a video's make before its piece is held as any other. */
+const MOST_THROWS = 3;
+
+/** The maker's video. One that keeps throwing comes back as a film with
+ * its error: held with the same row and go on as any missing part. */
+async function filmed(c: Ctx, p: PieceState) {
+  const s = p.scripting!;
+  try {
+    const m = await c.p.makeVideo!(c.client, c.order,
+      { ...p, script: s.text }, s.text);
+    delete s.failed;
+    delete s.throws;
+    return m;
+  } catch (e) {
+    s.failed = c.at;
+    s.throws = (s.throws ?? 0) + 1;
+    // a hold with its own row is not a throw of the maker
+    if ((e as { held?: unknown }).held || s.throws < MOST_THROWS) throw e;
+    return { ...p, standIn: false,
+      film: { error: String((e as Error).message) } };
+  }
+}
+
 /** Makes each video whose script is approved, once, in groups of four;
  * a video with its script still open is not touched. `after` takes a
  * made video on to the senior seat's check. */
@@ -303,11 +326,7 @@ export async function makeApproved(c: Ctx, after: Made) {
           + `:${p.scripting!.resumed ?? 0}`, c.at,
         c.zone, async () => {
           const s = p.scripting!;
-          const m = await c.p.makeVideo!(c.client, c.order,
-            { ...p, script: s.text }, s.text).catch((e: unknown) => {
-              s.failed = c.at;
-              throw e;
-            });
+          const m = await filmed(c, p);
           if ("held" in m) {
             // held on our side: nothing waits for the client's word
             s.failed = c.at;
@@ -316,7 +335,6 @@ export async function makeApproved(c: Ctx, after: Made) {
             return { ok: false, code: "held", held: m.held,
               message: m.held[0]!.why };
           }
-          delete s.failed;
           Object.assign(p, { files: m.files, standIn: m.standIn,
             ...(m.film ? { film: m.film } : {}),
             ...(m.design ? { design: m.design } : {}),

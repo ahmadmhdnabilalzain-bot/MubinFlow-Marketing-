@@ -19,6 +19,7 @@ import { walkSite } from './sector-bar-record.mjs';
 import { referenceSheets } from './sector-bar-sheets.mjs';
 import { pageWords } from './page-review-words.mjs';
 import { endMet, holdMet, waitingMet } from './page-met-wait.mjs';
+import { pagesSeen } from './page-pages-seen.mjs';
 import { nothingShows } from './page-review-code.mjs';
 import { buildMark, CannotSay, pageCannot, pageMet, pageOwed, pageRuleFirst,
   pageRefusal, pageTalk, pageTalkProblems, seenAgain, pageUnended, ruledBuild,
@@ -148,16 +149,20 @@ async function review(ctx, order) {
     if (got.got.length < LEAST) return { wait: tooFew(got.got.length) };
     verdict = await judge(ctx, got, metered(ctx));
   }
-  // a ruling owed is met only when the reviewer says so of this build
-  const ruled = verdict.outcome === 'pass'
-    ? await pageMet(ctx, seatOf(ctx)) : null;
-  if (ruled?.silent) {
-    return { wait: holdMet(ctx, ruled.talk, stamp, verdict, had) };
+  // a ruling owed is met only when the reviewer says so of this build;
+  // with none owed, the reviewer is shown every page
+  const passed = verdict.outcome === 'pass';
+  const ruled = passed ? await pageMet(ctx, seatOf(ctx)) : null;
+  const look = ruled ?? (passed ? await pagesSeen(ctx, seatOf(ctx)) : null);
+  if (look?.silent) {
+    const matter = look.talk ?? `page-review:${ctx.jobNumber}:pages`;
+    return { wait: holdMet(ctx, matter, stamp, verdict, had) };
   }
   endMet(ctx);
-  if (ruled && !ruled.met) {
+  if (look && !look.met) {
     verdict = { ...verdict, outcome: 'fail', notes: [...verdict.notes,
-      `ruling not met: ${ruled.words || 'the reviewer did not say'}`] };
+      `${ruled ? 'ruling not met' : 'a page fails'}: ${
+        look.words || 'the reviewer did not say'}`] };
   }
   const seen = { ...seenOf(order, verdict),
     ...(ruled?.met ? { met: true, words: ruled.words } : {}) };

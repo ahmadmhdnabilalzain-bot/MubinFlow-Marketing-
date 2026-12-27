@@ -99,6 +99,8 @@ export const PIECE_CHECKS = ["todo", "passed", "returned", "script",
 /** A piece and where it stands with the client. */
 export type PieceState = SocialPiece & { status: PieceStatus;
   shownAt?: string; stage: "first" | "final"; reminded: boolean;
+  /** Silence ran out on its film before our team had looked. */
+  lookAwaited?: string;
   /** The window the client was told of this preview (promise.ts). */
   told?: number | null; from?: string | undefined;
   /** The piece as it was before the change now asked for. */
@@ -140,6 +142,8 @@ export type ScriptState = { text: Words;
   edits: number;
   /** When its video's making last threw: held on our side till made. */
   failed?: string;
+  /** Throws of its making, in a row. */
+  throws?: number;
   /** The window the client was told for it (promise.ts). */
   told?: number | null; from?: string | undefined;
   /** Why the last edit was returned, in words, until it is replaced. */
@@ -292,6 +296,9 @@ export interface SocialOrderPorts {
     Promise<number>;
   /** The writer's own checks on a script the client edited, before it
    * is approved; no unchecked client text reaches a prompt (4xa). */
+  /** The SHA-256 of a file of the order, by name; the films door. */
+  fileSha?(client: string, order: string, name: string):
+  Promise<string | undefined>;
   checkScript?(client: string, order: string, p: SocialPiece,
     text: string): Promise<{ ok: true; script: Words }
     | { ok: false; reasons: string[] }>;

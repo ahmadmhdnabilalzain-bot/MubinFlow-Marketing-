@@ -61,6 +61,7 @@ describe("the fix lane", () => {
     const r = await toOffer(x);
     expect(x.o.done).toContain("handover");
     expect(x.o.fix?.status).toBe("offered");
+    expect(x.o.fix?.at).toBe(AT);
     expect(r.waitingFor).toBe("fix-approval");
     expect(x.writes()).toBe(0);
     expect(x.told.map((t) => t.key)).toContain("search/S-1/fix-offer");

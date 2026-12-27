@@ -6,6 +6,9 @@
 // (pieces/<client>/<order>/), so the client's screen can show them.
 // The parts live beside this file: context, draw, keep, judge, vet,
 // making, changes, senior and client (social-order-*.mjs).
+import { createHash } from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
 import { isFilm } from './social-film.mjs';
 import { withUsage } from './usage.mjs';
 import { REAL } from './social-film.mjs';
@@ -111,6 +114,18 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   return asJob(ofItsPiece({
     ...script,
     ...nextSeam(writeMonth, next, forPiece),
+    // a file of the order by its bytes, for the films door
+    fileSha: async (c, o, name) => {
+      const at = path.join(k.dir(c, o), path.basename(name));
+      try {
+        return createHash('sha256')
+          .update(fs.readFileSync(at)).digest('hex');
+      } catch (e) {
+        // missing: nobody let it go, so it waits
+        if (e.code === 'ENOENT') return undefined;
+        throw e;
+      }
+    },
     // the order form's door for a client's own file (pu-file-door)
     attachFile: (c, o, file) => attachFile(base, c, o, file),
     ...seniorSeam(k),

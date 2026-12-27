@@ -17,6 +17,7 @@ import {
   rowFiled, shownNow, spentRound, takeRelease, unchanged
 } from './build-release.mjs';
 import { buildUnread } from './build-needs.mjs';
+import { holdUnsaid } from './build-words.mjs';
 import { named, noted, toBuilder } from './build-said.mjs';
 import { noteTry, repairsSince, triedCount } from './build-tries.mjs';
 import { ruledOn } from './build-ruled.mjs';
@@ -71,7 +72,7 @@ async function compare(file, jobNumber, deps) {
     role: 'creative-director', service: 'website', root: deps.jobsRoot,
     spend: order.spend }, () => deps.ask(a));
   const entry = await compareBuild(order, file, { version },
-    { ask, capture: deps.capture, model: deps.model });
+    { ask, capture: deps.capture, model: deps.model, seen: deps.seen });
   writeOrder(file, fileMatch(readOrder(file), entry));
   return entry;
 }
@@ -185,6 +186,8 @@ export function standing(order, file) {
 async function comparedOf({ file, jobNumber, deps }) {
   const have = standing(readOrder(file), file);
   if (have) return { entry: have };
+  const unsaid = holdUnsaid(file, jobNumber);
+  if (unsaid) return { out: still(unsaid) };
   const stamp = buildRecordOf(readOrder(file)).stamp;
   const left = () => COMPARES - tried(readOrder(file), 'compare', stamp);
   const failed = (why) => `the build could not be compared in ${COMPARES} `

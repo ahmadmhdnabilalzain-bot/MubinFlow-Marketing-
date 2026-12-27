@@ -10,6 +10,9 @@ import type { ProdHost } from "./build";
 /** Starts the address; the answer says its port. */
 export function startHealth(h: ProdHost, port: number, process: string,
   stopped: readonly string[] = []) {
+  // a process that answers here never sleeps long on a file's lock: its
+  // waits are asynchronous (tools/lib/file-lock.mjs, `untilFree`)
+  globalThis.process.env["MF_LOCKS_SERVING"] = "1";
   const server = http.createServer((req, res) => {
     if (req.method !== "GET" || req.url !== "/health") {
       res.writeHead(404).end(); return;

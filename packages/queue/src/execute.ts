@@ -3,6 +3,7 @@
 // a failure), then the handler, then the settling of what was really
 // used. The unit's kind picks the handler; the handler is the only part
 // that knows what the work is.
+import { untilFree } from "../../../tools/lib/file-lock.mjs";
 import type { SqlRunner } from "@payroll/marketing-host-pg";
 import { reserveBudget, settleBudget, DEFAULT_DAILY_MICROS } from
   "./budget";
@@ -133,7 +134,8 @@ async function finish(d: ExecDeps, u: Unit, h: Handler, plan: Plan,
   const ctx: RunContext = { more: (n) => reserve(d.db, d.now, n.vendor,
     n.keyId, n.want) };
   let out: Outcome;
-  try { out = await h.run(u, ctx); } catch (e) {
+  // a lock a dead server left is waited out, without holding the process
+  try { out = await untilFree(() => h.run(u, ctx)); } catch (e) {
     out = { ok: false, retryable: true,
       cause: e instanceof Error ? e.message : "threw" };
   }
