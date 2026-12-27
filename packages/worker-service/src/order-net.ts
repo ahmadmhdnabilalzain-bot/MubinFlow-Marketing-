@@ -75,6 +75,14 @@ const social: Kind = { ...flow, held: (r, now) => {
     || p.status === "revising");
   for (const p of o.pieces ?? []) {
     if (p.status === "approved") continue;
+    // our remade film asks the client; a film waiting for our own look
+    // has its item on the team's page
+    if (p.status === "waiting" && p.awaitsYes) {
+      out.client = [out.client, p.shownAt ?? ""].filter(Boolean)
+        .sort()[0] ?? "";
+      continue;
+    }
+    if (p.status === "waiting" && p.lookAwaited) continue;
     if (asked && p.status === "held" && p.check === "passed") continue;
     const script = p.check === "script" && o.scripts
       && Date.parse(o.scripts.deadline) > now;

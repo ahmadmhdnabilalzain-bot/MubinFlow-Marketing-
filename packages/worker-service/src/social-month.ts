@@ -4,9 +4,10 @@
 // review clock starts together, and a piece not approved by its slot
 // is not published but moves to the next free slot.
 import { pieceTurn } from "./social-turn";
+import { timedLine } from "./social-film-watch";
 import { faceAsked } from "./social-order-held";
 import {
-  answerOf, booked, heardAt, keepStory, lineFor, save, tell, tellPromise,
+  answerOf, booked, heardAt, keepStory, save, tell, tellPromise,
   type Ctx,
 } from "./social-order-ctx";
 import { socialLine } from "./social-order-lines";
@@ -123,15 +124,15 @@ export async function showMonth(c: Ctx) {
     keepStory(c.rec, p);
   }
   m.shownAt = c.at; m.made = ready.length;
-  await tellMonth(c, ready.length);
+  await tellMonth(c, ready);
   await save(c);
 }
 
 /** The one mail that shows the month; queued once. */
-async function tellMonth(c: Ctx, count: number) {
+async function tellMonth(c: Ctx, shown: readonly PieceState[]) {
   if (c.unread) return;
-  if (!await tell(c, "month/preview", "preview",
-    lineFor(answerOf(c), "month-ready", { count }), monthLink(c))) return;
+  if (!await tell(c, "month/preview", "preview", await timedLine(c,
+    "month-ready", shown, { count: shown.length }), monthLink(c))) return;
   for (const p of c.rec.pieces) {
     if (p.shownAt === c.rec.making?.shownAt) p.told = answerOf(c);
   }
@@ -145,18 +146,17 @@ export async function monthSilence(c: Ctx, due: {
   const at = c.rec.making?.shownAt;
   if (!at) return;
   if (await heardAt(c, "month/preview") === null) {
-    const n = c.rec.pieces.filter((p) => p.status === "waiting"
-      && p.shownAt === at && p.stage === "first").length;
-    if (n > 0) await tellMonth(c, n);
+    const shown = c.rec.pieces.filter((p) => p.status === "waiting"
+      && p.shownAt === at && p.stage === "first");
+    if (shown.length > 0) await tellMonth(c, shown);
     return;
   }
   const hours = due.hours ?? answerOf(c);
   const r = due.remind.length;
-  if (r > 0) await tell(c, "month/reminder", "reminder", hours === null
-    ? lineFor(null, "month-reminder", { count: r })
-    : socialLine("month-reminder", { count: r, left: Math.max(1,
-      Math.round(hours - (Date.parse(c.at) - Date.parse(due.since))
-        / HOUR)) }), monthLink(c));
+  const left = hours === null ? 0 : Math.max(1, Math.round(hours
+    - (Date.parse(c.at) - Date.parse(due.since)) / HOUR));
+  if (r > 0) await tell(c, "month/reminder", "reminder", await timedLine(c,
+    "month-reminder", due.remind, { count: r, left }, hours), monthLink(c));
   const a = due.approved.length;
   if (a > 0) await tell(c, "month/silence", "stage",
     socialLine("month-silence", { count: a, hours: due.window }));

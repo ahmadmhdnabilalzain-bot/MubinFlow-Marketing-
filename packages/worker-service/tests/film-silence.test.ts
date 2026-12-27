@@ -6,7 +6,8 @@ import { marketingAnswerOrderFilm, marketingMemoryHost }
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import type { PieceState, SocialPiece } from "../src/social-order-types";
-import { booked, C } from "./booked-kit";
+import { orderNet } from "../src/order-net";
+import { booked, C, type Extra } from "./booked-kit";
 import { piece } from "./social-order-kit";
 
 // the bytes the scheduler reads for every file of the order
@@ -16,11 +17,17 @@ const COMPLETE = /\/(delivery|done)$/;
 
 type Look = { day: number; verdict: "goes-on" | "not-good" };
 
-async function run(look?: Look, yesOn?: number) {
+async function run(look?: Look, yesOn?: number, changeOn?: number,
+  net = false) {
   const host = marketingMemoryHost({ start: "2026-12-21T08:00:00.000Z" });
   let looked = false;
   let e: any, books: any;
-  const t = await booked(false, 1e9, { books: (p) => { books = p; }, setup:
+  let changed = false;
+  const after = async (r: Parameters<NonNullable<Extra["after"]>>[0]) => {
+    if (net) await orderNet(r.e, C, r.now());
+  };
+  const t = await booked(false, 1e9, { books: (p) => { books = p; }, after,
+    setup:
     (s) => {
     s.facts.perPeriod = { static: 2, motion: 1 };
     const set = [1, 2, 3].map((i) => ({ ...piece(`p${i}`), ...(i === 2
@@ -41,6 +48,11 @@ async function run(look?: Look, yesOn?: number) {
     if (yesOn !== undefined && day === yesOn) {
       r.s.acts.push({ id: "yes", piece: "p2", kind: "approve",
         at: r.now() } as never);
+    }
+    if (day === changeOn && !changed) {
+      changed = true;
+      r.s.acts.push({ id: "ch", piece: "p2", kind: "comment",
+        text: "warmer light", at: r.now() } as never);
     }
     if (!look || looked || day < look.day) return;
     looked = true;
@@ -106,4 +118,24 @@ describe("a silent client and a film nobody has watched", () => {
       i.value.status])).toEqual([["the client watched it and said yes",
       "released"]]);
   }, 60_000);
+});
+
+// every state of the film against every line the client reads
+const TIMED = /approved for you in \d+ hours/;
+const states = [["never watched", undefined, undefined],
+  ["changed by the client, never watched", undefined, 3],
+  ["refused and made again", { day: 6, verdict: "not-good" } as Look,
+    undefined]] as const;
+
+describe.each(states)("a film %s", (_name, look, changeOn) => {
+  it("is promised no approval by time and no work of ours", async () => {
+    const x = await run(look, undefined, changeOn, true);
+    for (const m of x.t.msgs) {
+      // a line about many posts may name the hours only with the film out
+      if (TIMED.test(m.en) && /p2|month\//.test(m.key)) {
+        expect(m.en, m.key).toContain("video");
+      }
+      expect(m.en, m.key).not.toContain("is holding");
+    }
+  }, 90_000);
 });

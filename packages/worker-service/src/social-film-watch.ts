@@ -3,8 +3,9 @@
 // the team's page, and the client reads once that it follows.
 import { marketingUnpassedSent } from "@payroll/marketing/marketing";
 import { closeFilms, filmStands } from "./film-watch-job";
-import { tell, previewOf, type Ctx } from "./social-order-ctx";
-import { socialLine } from "./social-order-lines";
+import { answerOf, lineFor, previewOf, tell, type Ctx }
+  from "./social-order-ctx";
+import { socialLine, type Words } from "./social-order-lines";
 import { isVideo } from "./social-script";
 import type { PieceState } from "./social-order-types";
 
@@ -30,6 +31,23 @@ export async function letGo(c: Ctx, p: PieceState): Promise<boolean> {
     piece: p.id, order: c.order, film: { name, sha }, due: p.publishAt },
   c.at);
   return false;
+}
+
+/** The one maker of a line that names an approval by time: it asks
+ * the posting gate whether silence approves these pieces now. */
+export async function timedLine(c: Ctx, id: string,
+  pieces: readonly PieceState[], vars: Record<string, string | number> = {},
+  hours = answerOf(c)): Promise<Words> {
+  if (hours === null) return lineFor(null, id, vars);
+  let can = 0;
+  for (const p of pieces) {
+    if (!p.awaitsYes && await letGo(c, p)) can += 1;
+  }
+  if (can === 0) return lineFor(null, id, vars);
+  if (can < pieces.length) {
+    return socialLine(`${id}-some`, { ...vars, hours });
+  }
+  return lineFor(hours, id, vars);
 }
 
 /** Whether silence may approve the piece now. While its film is not let

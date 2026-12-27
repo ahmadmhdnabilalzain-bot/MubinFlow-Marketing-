@@ -9,6 +9,7 @@ import type { JobEnv, JobRan } from "./jobs";
 import type { JobRow } from "./jobs-table";
 import { isSocialClosed, SOCIAL_ORDER } from "./social-order-close";
 import { nextFreeSlot, slotOn } from "./social-calendar";
+import { timedLine } from "./social-film-watch";
 import { socialLine, type Words } from "./social-order-lines";
 import type {
   PieceState, SocialOrderPorts, SocialPiece, SocialRecord,
@@ -88,10 +89,10 @@ export const shownKey = (p: PieceState, line: Line = lineOf(p)) => {
 
 /** The preview mail of a shown piece; queued once. */
 export async function tellShown(c: Ctx, p: PieceState,
-  line: Line = lineOf(p), waits = false) {
+  line: Line = lineOf(p)) {
   if (c.unread) return;
   if (await tell(c, shownKey(p, line), "preview",
-    lineFor(waits ? null : answerOf(c), line, slots(p)), previewOf(c, p))) {
+    await timedLine(c, line, [p], slots(p)), previewOf(c, p))) {
     p.told = answerOf(c);
   }
 }
@@ -114,15 +115,15 @@ export function booked(c: Ctx, p: PieceState) {
 
 /** Shows a piece to the client: the preview mail, at once (4ry). */
 export async function show(c: Ctx, p: PieceState, line?: Line,
-  /** `quiet`: another line shows it; `waits`: silence approves nothing. */
-  how: { quiet?: boolean; waits?: boolean } = {}) {
+  /** `quiet`: another line shows it. */
+  how: { quiet?: boolean } = {}) {
   if (p.standIn) return;
   booked(c, p);
   p.status = "waiting"; p.shownAt = c.at; p.reminded = false;
   delete p.told;
   delete p.from;
   delete p.lookAwaited;
-  if (!how.quiet) await tellShown(c, p, line, how.waits);
+  if (!how.quiet) await tellShown(c, p, line);
 }
 
 /** A line that says the month is being made, by when. */

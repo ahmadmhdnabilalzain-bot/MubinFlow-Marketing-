@@ -923,6 +923,17 @@
    ]
   },
   "social": {
+   "lines.month-ready-some": [
+    "Your month is ready: {count} posts, each with its caption, ",
+    "hashtags, date and time. Sign in to approve them or tell us what ",
+    "to change. Posts with no answer in {hours} hours are approved for ",
+    "you, except a video we have not yet looked at."
+   ],
+   "lines.month-reminder-some": [
+    "A reminder: some of your posts are still waiting for you. With no ",
+    "answer they are approved for you in {left} hours, except a video ",
+    "we have not yet looked at."
+   ],
    "lines.video-follows": [
     "Your video for {day} on {platform} follows after our own last ",
     "look. You do not need to do anything."
