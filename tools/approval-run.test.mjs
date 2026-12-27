@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { lifting } from './lib/had-testkit.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -18,6 +19,8 @@ const A = 'website-design';
 
 /** A scripted ask: answers by seat and kind, in order. */
 const script = (plan, seen = []) => async (i) => {
+  // the two seats of a "stands" find only taste
+  if (i.kind === 'lift') return lifting(i.task);
   seen.push(`${i.kind}:${i.seat}`);
   const q = plan[`${i.kind}:${i.seat}`];
   assert.ok(q?.length, `no answer left for ${i.kind}:${i.seat}`);
