@@ -54,8 +54,9 @@ export function askedAt(place, orderDir) {
   if (!fs.existsSync(dir)) return false;
   return fs.readdirSync(dir).filter((n) => n.endsWith('.json')).some((n) => {
     try {
-      return String(JSON.parse(fs.readFileSync(path.join(dir, n), 'utf8'))
-        .piece).includes(place);
+      const rec = JSON.parse(fs.readFileSync(path.join(dir, n), 'utf8'));
+      // a record from before it named its place is known by its label
+      return String(rec.place ?? rec.piece).includes(place);
     } catch {
       return false;
     }
