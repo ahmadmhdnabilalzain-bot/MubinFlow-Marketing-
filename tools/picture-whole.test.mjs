@@ -44,7 +44,9 @@ test('bytes after IEND are used, and nothing is bought again', async () => {
 });
 
 test('a picture cut at any chunk edge or inside IEND is not used', async () => {
-  for (const n of cuts()) {
+  const points = cuts();
+  assert.ok(points.length > 8, 'every chunk edge is cut at');
+  for (const n of points) {
     const got = await found(PNG.subarray(0, n));
     assert.deepEqual(got, { used: false, bought: 1 }, `cut at ${n}`);
   }
