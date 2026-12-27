@@ -43601,6 +43601,19 @@
    ]
   },
   {
+   "id": "packages/worker-service/src/approved-posts.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* platform's check refuses the send. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/review-social-languages.test.ts",
+    "packages/worker-service/tests/round2-posts-review.test.ts"
+   ]
+  },
+  {
    "id": "packages/worker-service/src/approved-words.ts",
    "rules": 2,
    "kinds": "all",
