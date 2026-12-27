@@ -1047,6 +1047,14 @@
     "approved in time, so it was not published. It moves to {to} at ",
     "{time}."
    ],
+   "lines.slot-waits": [
+    "Your post for {day} on {platform} waits for your yes. It goes out ",
+    "on the next free day after you answer."
+   ],
+   "lines.slot-script-waits": [
+    "Your video for {day} on {platform} waits for your yes to its ",
+    "script. It goes out on the next free day after you answer."
+   ],
    "lines.slot-script": [
     "Your video for {day} on {platform} was not published: we still ",
     "need your yes to its script. It moves to {to} at {time}."

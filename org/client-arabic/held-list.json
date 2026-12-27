@@ -750,6 +750,8 @@
   "social.lines.scripts-open",
   "social.lines.slot-moved",
   "social.lines.slot-script",
+  "social.lines.slot-script-waits",
+  "social.lines.slot-waits",
   "social.lines.window-changed",
   "social.lines.window-changed-wait",
   "social.lines.wish-noted",
