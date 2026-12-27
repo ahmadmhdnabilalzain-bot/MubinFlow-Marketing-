@@ -4,7 +4,10 @@
 // before this rule; the list only gets shorter.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import test from 'node:test';
+import { pathToFileURL } from 'node:url';
 
 const LIB = new URL('lib/', import.meta.url);
 const { files } = JSON.parse(fs.readFileSync(new URL(
@@ -20,10 +23,16 @@ test('the guard sees the look it is for', () => {
   assert.equal(count('if (fs.existsSync(f)) return fs.readFileSync(f);'), 1);
 });
 
+/** The looks of each file of `dir` that has any. */
+const looksIn = (dir) => Object.fromEntries(fs.readdirSync(dir)
+  .filter((n) => n.endsWith('.mjs'))
+  .map((n) => [n, count(fs.readFileSync(new URL(n, dir), 'utf8'))])
+  .filter(([, c]) => c > 0));
+
 test('no new look takes a failed one for an absent file', () => {
-  const found = Object.fromEntries(fs.readdirSync(LIB)
-    .filter((n) => n.endsWith('.mjs'))
-    .map((n) => [n, count(fs.readFileSync(new URL(n, LIB), 'utf8'))])
-    .filter(([, c]) => c > 0));
-  assert.deepEqual(found, files);
+  const planted = fs.mkdtempSync(path.join(os.tmpdir(), 'looks-'));
+  fs.writeFileSync(path.join(planted, 'new.mjs'),
+    'if (fs.existsSync(f)) return fs.readFileSync(f);');
+  assert.deepEqual(looksIn(pathToFileURL(`${planted}/`)), { 'new.mjs': 1 });
+  assert.deepEqual(looksIn(LIB), files);
 });

@@ -31638,9 +31638,9 @@
    ]
   },
   {
-   "id": "org/gen-loop-skip.json:369",
+   "id": "org/gen-loop-skip.json:373",
    "file": "org/gen-loop-skip.json",
-   "line": 369,
+   "line": 373,
    "words": [
     "\"why\": \"a test baseline, never delivered\","
    ],
@@ -36055,9 +36055,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:134",
+   "id": "org/option-sites.json:146",
    "file": "org/option-sites.json",
-   "line": 134,
+   "line": 146,
    "words": [
     "\"why\": \"says why the filed screen choices do not stand; no ",
     "option set\"},"
@@ -36069,9 +36069,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:201",
+   "id": "org/option-sites.json:213",
    "file": "org/option-sites.json",
-   "line": 201,
+   "line": 213,
    "words": [
     "\"why\": \"refuses a reply that lists sectors; no set is ",
     "shown to anyone\""
@@ -36083,9 +36083,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:234",
+   "id": "org/option-sites.json:246",
    "file": "org/option-sites.json",
-   "line": 234,
+   "line": 246,
    "words": [
     "\"why\": \"refuses a change that loses slides; writes ",
     "nothing, drops no option\""
@@ -36097,25 +36097,11 @@
    ]
   },
   {
-   "id": "org/option-sites.json:276",
+   "id": "org/option-sites.json:288",
    "file": "org/option-sites.json",
-   "line": 276,
+   "line": 288,
    "words": [
     "\"why\": \"refuses a second pick; shows no set\""
-   ],
-   "kinds": "website",
-   "check": "code",
-   "evidence": [
-    "tools/option-keep.test.mjs"
-   ]
-  },
-  {
-   "id": "org/option-sites.json:315",
-   "file": "org/option-sites.json",
-   "line": 315,
-   "words": [
-    "\"why\": \"words library picks for a writer prompt; never ",
-    "shown to a client\""
    ],
    "kinds": "website",
    "check": "code",
@@ -36127,6 +36113,20 @@
    "id": "org/option-sites.json:327",
    "file": "org/option-sites.json",
    "line": 327,
+   "words": [
+    "\"why\": \"words library picks for a writer prompt; never ",
+    "shown to a client\""
+   ],
+   "kinds": "website",
+   "check": "code",
+   "evidence": [
+    "tools/option-keep.test.mjs"
+   ]
+  },
+  {
+   "id": "org/option-sites.json:339",
+   "file": "org/option-sites.json",
+   "line": 339,
    "words": [
     "\"why\": \"words the maker's picks for a writer prompt; never ",
     "shown to a client\""
