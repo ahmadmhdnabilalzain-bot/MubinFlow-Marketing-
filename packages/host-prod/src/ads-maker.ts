@@ -6,6 +6,7 @@
 // sees the preview. A paid order never receives canned text: with no
 // door, no signed brief, or no usable answer the maker throws, and the
 // machine holds the order under that reason and tries again.
+import { unlessSilent } from "../../../tools/lib/seat-silence.mjs";
 import { createHash } from "node:crypto";
 import { marketingSpoken } from "@payroll/contract";
 import { ALWAYS_CAPPED, CAP, ONE_EACH } from "./ads-zernio-words";
@@ -168,7 +169,7 @@ export function panelReadOver(ask: Ask): PanelRead {
       return (a.verdict === "clear" || a.verdict === "stop"
         || a.verdict === "unsure") && marketingSpoken(why)
         ? { verdict: a.verdict, why, costMicros: 0 } : none;
-    } catch { return none; }
+    } catch (e) { return unlessSilent(none)(e); }
   };
   // what a kept reading was made by: these instructions on this model
   read.print = createHash("sha256")

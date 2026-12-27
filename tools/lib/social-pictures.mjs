@@ -7,6 +7,7 @@
 // piece says so (`standIn`), the zip names the file `-standin`, and
 // the refusal is returned so the run can file it. `--pictures` of
 // tools/social-order-scenario.mjs runs this step again on its own.
+import { isSilence } from './seat-silence.mjs';
 import { neverSent } from './paid-pictures.mjs';
 import { asPiece, pieceAt } from './paid-piece.mjs';
 import { placeNow } from './paid-place.mjs';
@@ -195,6 +196,7 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
         content: r.content, record: r.record }, where) };
   } catch (e) {
     if ((tooYoung ?? e).underAge) refuse();
+    if (isSilence(e)) throw e;
     return failed(tooYoung ?? e);
   }
 }
@@ -250,6 +252,7 @@ async function peoplePicture({ prompt, ratio, job, dir, model, character,
       asset: (where) => assetRecordOf({ content: t.bytes,
         record: t.loop }, where) };
   } catch (e) {
+    if (isSilence(e)) throw e;
     return failed(e);
   }
 }

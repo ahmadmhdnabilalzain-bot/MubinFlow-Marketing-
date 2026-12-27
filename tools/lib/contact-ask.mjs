@@ -3,6 +3,7 @@
 // nothing readable, or throws, is an unanswered ask: a talk of its own
 // holds it silent, so the one clock wakes it and the one row tells the
 // Account Manager (talk-unfinished.mjs, talk-due.mjs).
+import { isSilence } from './seat-silence.mjs';
 import path from 'node:path';
 import { keptAsk } from './bar-keep.mjs';
 import { changeTalk, talksIn } from './contact-talks-file.mjs';
@@ -40,6 +41,7 @@ const seatCall = ({ file, jobNumber, deps }, role, failed) => (q) =>
     try {
       return await deps.ask(q);
     } catch (e) {
+      if (isSilence(e)) throw e;
       failed.why = e.message;
       return { text: '', costUsd: 0 };
     }

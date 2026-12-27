@@ -5,6 +5,7 @@
 // (`ask`) and the spend context are passed in; nothing here reaches a
 // network itself. A card's word hits are notes to the rule reader
 // (card-meaning.mjs, 5br); only an exact fact is refused by code.
+import { isSilence } from './seat-silence.mjs';
 import { NOTE_GATES } from './card-meaning.mjs';
 import { withUsage } from './usage.mjs';
 import { CARD_ART, distinctCardFaults } from './gate-rules-card.mjs';
@@ -116,6 +117,8 @@ async function writeOne(seat, sheet, round, d, extra) {
     return { lens: seat.lens, model: r.model ?? seat.model, cards,
       costUsd };
   } catch (e) {
+    // silence ends the step at the first silent writer, waiting for none
+    if (isSilence(e)) throw e;
     return { lens: seat.lens, model: seat.model, cards: [], costUsd,
       error: e.message };
   }

@@ -2,6 +2,7 @@
 // with the ruling's words, a new version is filed, and the one who raised
 // the matter confirms it before the talk closes. Until then that version,
 // and any later one, is held for every user of it (`against`).
+import { isSilence } from './seat-silence.mjs';
 import { gateOnce } from './site-gate-lines.mjs';
 import { returnedCopy } from './site-copy-return.mjs';
 import { seatRepaired } from './site-seat.mjs';
@@ -115,6 +116,7 @@ export async function remade({ ctx, due, read, make }) {
         if (await askerCheck(t, ask, now, ctx.save)) accepted = now;
         return undefined;
       }) }).catch((e) => {
+      if (isSilence(e)) throw e;
       why ??= e.message;
       return ctx.order.talks.find((t) => t.id === id);
     });

@@ -29,15 +29,19 @@ export class SeatDown extends Error { round?: Round; }
  * text is held for it (never passed for it). */
 export async function ask(s: MarketingSeat, task: string): Promise<string> {
   let last = "";
+  let cause: unknown;
   for (let i = 0; i < 3; i++) {
     try {
       return await s.ask(task);
     } catch (e) {
       last = e instanceof Error ? e.message : String(e);
+      cause = e;
       await new Promise((r) => setTimeout(r, i * (s.pauseMs ?? 4000)));
     }
   }
-  throw new SeatDown(`the ${s.seat} seat did not answer: ${last}`);
+  // the cause keeps the mark of a silent seat
+  throw new SeatDown(`the ${s.seat} seat did not answer: ${last}`,
+    { cause });
 }
 
 const unanswered = (a: ReviewAnswer, found: readonly RefFinding[]) =>

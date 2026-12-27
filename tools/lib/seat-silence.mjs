@@ -34,6 +34,12 @@ export function faultOf(message, { status, type }) {
 export const isSilence = (error) => Boolean(error)
   && (error.noAnswer === true || isSilence(error.cause));
 
+/** For `.catch`: `value` for a failure; silence is thrown on. */
+export const unlessSilent = (value) => (error) => {
+  if (isSilence(error)) throw error;
+  return value;
+};
+
 /** How long a seat may give no output: twice the longest completed seat
  * call in our usage logs (1,128 s, a website concept). */
 export const QUIET_MS = 2 * 1128_000;
