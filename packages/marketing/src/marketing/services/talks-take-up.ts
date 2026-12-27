@@ -1,7 +1,8 @@
 // A talk whose turn sits in a task that has ended is given a new task:
 // an ended, cancelled or finished task never ends or strands a talk.
 import {
-  marketingHeldOver, marketingTalkHeldAlarm, marketingTalkRowsOver,
+  marketingAboutHeld, marketingHeldOver, marketingTalkHeldAlarm,
+  marketingTalkRowsOver,
 } from "./talks-held";
 import { type MarketingTask } from "@payroll/contract";
 import {
@@ -207,8 +208,14 @@ async function takeUp(ops: MarketingStore, client: string,
           && who === c.asker && !c.turns.some((x) => x.by === who)))) {
         continue;
       }
+      // a talk just opened has no task yet, and one about a held row files
+      // no row of its own: each row would beget the next talk, for ever
+      const quiet = !t.ok && t.code === "not-found"
+        && (!c.turns.some((x) => x.by === who)
+          && c.channel === "escalation"
+          || await marketingAboutHeld(ops, c));
       // a failed read is never "nothing to do": told, and asked again
-      if (!t.ok && !await marketingTalkHeldAlarm(ops, client, c,
+      if (!t.ok && !quiet && !await marketingTalkHeldAlarm(ops, client, c,
         `talk ${c.id}: the task of ${who} ${t.code === "not-found"
           ? "is gone" : "cannot be read"}; it is asked again`, now,
         undefined, "talk-open")) {
