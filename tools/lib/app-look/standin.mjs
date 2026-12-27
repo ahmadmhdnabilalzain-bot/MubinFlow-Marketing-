@@ -13,9 +13,22 @@ export function scriptedAsk(answer) {
     estimateUsd: 0 }, async (k) => {
     // what a seat would have been sent: the door's rules and passages
     const sent = `${withKnowledge(system, k)}\n${withPassages(task, k)}`;
-    return { text: answer({ task, step, sent }), costUsd: 0, model,
+    return { text: `${answer({ task, step, sent })}${barSaid(sent)}`,
+      costUsd: 0, model,
       units: claudeUnits({ input_tokens: 0, output_tokens: 0 }) };
   });
+}
+
+/** Where the door sent the sector bar, one line a point, as a seat says it:
+ * a judge's is a yes with what was seen. '' where none was sent. */
+function barSaid(sent) {
+  const at = sent.indexOf('### The points, by number');
+  if (at < 0) return '';
+  const lead = sent.includes('You judge:') ? 'yes - ' : '';
+  const ids = [...sent.slice(at).matchAll(/^- ([a-z0-9-]+-\d+):/gm)]
+    .map((m) => m[1]);
+  return `\n<bar>\n${ids.map((id) => `${id}: ${lead}as the stand-in `
+    + 'draws it').join('\n')}\n</bar>`;
 }
 
 const tokens = (bg, ink, mark) => `--bg:${bg};--ink:${ink};--mark:${mark}`;

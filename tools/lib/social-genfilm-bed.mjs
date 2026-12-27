@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { keptJson } from './needed-file.mjs';
 import { spokenAt } from './social-genfilm-assemble.mjs';
 
 const DIR = new URL('../assets/beds/library/', import.meta.url).pathname;
@@ -42,7 +43,8 @@ export function library(dir = DIR) {
 /** The seat's pick, held for the film so it is asked once. */
 async function cast({ film, id, dir, d, rows }) {
   const held = path.join(dir, `${id}-bed-cast.json`);
-  if (fs.existsSync(held)) return JSON.parse(fs.readFileSync(held, 'utf8'));
+  const had = keptJson(held, 'kept music pick', { dir });
+  if (had) return had;
   const got = await d.castBed({ film, rows });
   fs.writeFileSync(held, `${JSON.stringify(got, null, 1)}\n`);
   return got;
@@ -92,6 +94,7 @@ export async function libraryBed({ film, seconds, id, dir, d }) {
     return g?.grid ? { ...base, beats: g.grid.beats, bpm: g.grid.bpm,
       confidence: g.grid.confidence } : base;
   } catch (e) {
+    if (e?.unreadable) throw e;
     return none(String(e?.message ?? e));
   }
 }

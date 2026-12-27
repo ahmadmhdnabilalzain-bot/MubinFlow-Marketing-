@@ -5,6 +5,7 @@
 // An accepted shot is not judged again while its bytes are the same.
 import fs from 'node:fs';
 import path from 'node:path';
+import { writeAtomic } from './atomic-write.mjs';
 import { createHash } from 'node:crypto';
 import { heldRecord } from './paid-record.mjs';
 
@@ -22,7 +23,7 @@ export function refusals({ dir, id, entry }) {
   const asked = new Map();
   const save = () => {
     fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, JSON.stringify(memo));
+    writeAtomic(file, JSON.stringify(memo));
   };
   const drop = (key) => ['json', 'bin'].forEach((x) =>
     fs.rmSync(`${entry(key)}.${x}`, { force: true }));

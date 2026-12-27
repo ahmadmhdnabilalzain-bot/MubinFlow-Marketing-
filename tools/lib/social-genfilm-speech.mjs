@@ -35,14 +35,17 @@ export async function speakFilm({ text, voice, language }, p) {
       voice: { id: voice, language, form: 'standard' } };
     const got = await p.metered('social-film-voice', () => elevenVoice
       .generate({ ...p.ctx(), key }, req, sheet));
-    if (got.ok === false) throw new Error(got.message);
+    if (got.ok === false) {
+      throw Object.assign(new Error(got.message), { state: got.state });
+    }
     spent += got.made.cost / 1e6;
     const bytes = Buffer.from(got.made.bytes);
-    return { content: bytes, bytes, files: [], note: 'the spoken line' };
+    return { content: bytes, bytes, files: [], note: 'the spoken line',
+      paidRecords: got.made.record ? [got.made.record] : [] };
   };
   const out = p.o.via === 'loop'
     ? await p.loop('voice', task(text), made,
       { model: MODEL, actions: ['voice-over'] })
     : await made(text);
-  return { bytes: out.bytes, costUsd: spent };
+  return { bytes: out.bytes, costUsd: spent, paidRecords: out.paidRecords };
 }

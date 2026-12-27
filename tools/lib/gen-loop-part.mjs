@@ -31,11 +31,16 @@ export function rowsFor(ctx) {
 }
 
 /** What the job is made from: its task, its reference files' bytes, and
- * `of`, what a maker makes it from that neither says (size, references). */
-const madeFrom = (job) => tag(job.files?.length || job.of
-  ? JSON.stringify([job.task, (job.files ?? [])
-    .map((f) => tag(f.bytes ?? String(f))), ...(job.of ? [job.of] : [])])
-  : job.task);
+ * `of`, what a maker makes it from that neither says (size, references).
+ * A job that names its `place` is told by that and never by the words of
+ * its task, which a model may draft anew in each run. */
+const madeFrom = (job) => {
+  const what = job.place ?? job.task;
+  return tag(job.files?.length || job.of
+    ? JSON.stringify([what, (job.files ?? [])
+      .map((f) => tag(f.bytes ?? String(f))), ...(job.of ? [job.of] : [])])
+    : what);
+};
 
 /** The finished part, where it was made of the same `of` (the input the
  * file's name does not carry): { record, content, extra }, else null. */
@@ -69,11 +74,8 @@ export function partOf(job, folder) {
     } };
 }
 
-/** `run()`, alone once a release is on the job's talk: two runs at once
- * buy the one take it gives, never two. Casting candidates, which ask
- * the same words on purpose, are not held up. */
-export function alone(part, run) {
-  const released = part?.had?.record.talks
-    ?.some((t) => t.turns.some((x) => x.released));
-  return released ? locked(part.lock, run) : run();
-}
+/** `run()`, the one maker of the job at that time: a second run waits,
+ * reads what the first filed and buys nothing of its own. With no folder
+ * there is no file to lock by. */
+export const alone = (part, run) => (part?.lock ? locked(part.lock, run)
+  : run());

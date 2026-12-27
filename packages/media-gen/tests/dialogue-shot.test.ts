@@ -134,6 +134,7 @@ describe("the one call", () => {
   it("is sent once, with both references, and returns the film", async () => {
     const q = falQueue("video");
     const c: CallContext = { client: "demo-bakery", planId: "plan-d-1",
+    work: "piece",
       key: "stand-in-key-0003", http: q.http, timeoutMs: 1000,
       sleep: async () => {}, ceilings: {}, filmDelivery: "inline",
       references: [] };

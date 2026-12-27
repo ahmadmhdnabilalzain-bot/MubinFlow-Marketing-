@@ -14,6 +14,7 @@ import { missingPositioning, positioningFaults }
 import { refusedFaults } from './social-refused.mjs';
 import { askUntil, failedTries, onNewWork, SILENT }
   from './talk-ruling.mjs';
+import { orderText } from './ruled-order.mjs';
 import { settle, unsettled } from './talks.mjs';
 import { askerCheck, bossTalk } from './talk-seat.mjs';
 
@@ -198,7 +199,7 @@ async function ideaTalk({ talks, save, say, id, work, pick, said, more }) {
     throw new Error(`talk ${id}: the buyer's ruling is not met or not `
       + `confirmed; no line is handed on${why ? `: ${why}` : ''}`);
   }
-  const ruling = talk.turns.find((x) => x.kind === 'ruling')?.text;
+  const ruling = talk.ruler ? orderText(talk) : undefined;
   // a run taken up at the ruling has no pick yet: the buyer is asked
   return { ideas: offered, a: a ?? await pick(offered), ruling };
 }

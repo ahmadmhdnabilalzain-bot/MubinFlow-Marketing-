@@ -1,0 +1,30 @@
+// The mark that a paid send is going out is the very last write before the
+// call itself: a run that dies before it has sent nothing, and one that
+// dies after it may have. The gate (usage.mjs) and the doors say when.
+import { AsyncLocalStorage } from 'node:async_hooks';
+
+const at = new AsyncLocalStorage();
+
+/** Runs `send` with `mark` to be written as its call goes out. Resolves to
+ * { got, marked }. */
+export async function marking(mark, send) {
+  const slot = { mark, marked: false };
+  const got = await at.run(slot, send);
+  return { got, marked: slot.marked };
+}
+
+/** The call is about to leave: the mark is written, once. */
+export function sending() {
+  const slot = at.getStore();
+  if (slot && !slot.marked) {
+    slot.mark();
+    slot.marked = true;
+  }
+}
+
+/** `send` as it marks its own call: a gate marks itself, any other is
+ * marked here. */
+export const marked = (send) => (send.marks ? send : (...a) => {
+  sending();
+  return send(...a);
+});

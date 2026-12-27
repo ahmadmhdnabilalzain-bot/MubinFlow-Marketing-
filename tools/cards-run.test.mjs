@@ -61,6 +61,23 @@ test('fewer than five survive: two remakes, then a matter for the team '
   assert.ok(r.reasons.length > 1);
 });
 
+test('the rounds are one run\'s own: a later run writes again', async () => {
+  const o = ownOrder();
+  let calls = 0;
+  const ask = async (q) => {
+    if (!/## Your lens/.test(q.task)) return standInAsk(o)(q);
+    calls += 1;
+    return { text: JSON.stringify({ cards: [] }), costUsd: 0,
+      model: q.model };
+  };
+  const deps = d(o, ask);
+  await runCards(o, deps);
+  const first = calls;
+  assert.ok(first > 0);
+  await runCards(o, deps);
+  assert.equal(calls, first * 2, 'no count carries over to block it');
+});
+
 test('a writer failing in round one is asked once more with why', async () => {
   const o = ownOrder();
   let first = true;

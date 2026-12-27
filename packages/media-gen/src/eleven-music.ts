@@ -11,7 +11,9 @@
 // an answer, or the quality of Gulf Arabic music.
 import type { MarketingMediaRequest } from "@payroll/marketing/marketing";
 import { charged, refuse } from "./answer";
-import { postAudio } from "./eleven-common";
+import {
+  postAudio, paidAt,
+} from "./eleven-common";
 import { MUSIC_GONE, MUSIC_MODELS } from "./eleven-models";
 import { ELEVEN_PRICES } from "./prices-eleven";
 import { priceOf } from "./prices";
@@ -58,6 +60,7 @@ export const elevenMusic: MediaAdapter = {
     if (got.bytes.length === 0) return charged(
       "elevenlabs: the answer held no audio", cost, "by table");
     return { ok: true, made: { bytes: got.bytes, extension: "mp3",
-      model: r.model, cost, costBasis: "by table", mark: MARK } };
+      model: r.model, cost, costBasis: "by table", mark: MARK,
+      ...paidAt(got) } };
   },
 };

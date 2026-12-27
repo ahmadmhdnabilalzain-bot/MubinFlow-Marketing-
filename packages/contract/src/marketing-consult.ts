@@ -105,6 +105,8 @@ const Turn = z.strictObject({
   reasked: z.boolean().optional(),
   /** A hold for saying nothing: the only kind the clock wakes. */
   silent: z.boolean().optional(),
+  /** A file of the ruled work is not as it was: held until put back. */
+  changed: z.literal(true).optional(),
 });
 export type MarketingTalkTurn = z.infer<typeof Turn>;
 
@@ -146,6 +148,11 @@ export const MarketingConsult = z.strictObject({
   ruler: MarketingAgentId.optional(),
   /** The ruling's outcome: false, the maker acts on it first. */
   stands: z.boolean().optional(),
+  /** Each file of the ruled work, as it was when the ruling was asked. */
+  prints: z.array(z.strictObject({ file: z.string(),
+    bytes: z.number().int().min(0).optional(), sha: z.string().optional(),
+    whole: z.boolean().optional(), none: z.string().optional() }))
+    .optional(),
   /** When the maker acted on a ruling that did not stand. */
   acted: Timestamp.optional(),
   /** When such a ruling stopped the work: nothing was acted. */

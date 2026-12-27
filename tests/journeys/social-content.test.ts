@@ -270,6 +270,8 @@ describe.each(LANGS)("social content: the links it mails lead somewhere "
         ports: { socialOrders: ports(facts, acts, []) },
         host: { run: {}, ports: { notify: { put: async () => ({ ok:
           true }) }, store: { get: async () => ({ ok: false }),
+          // delivery reads the talks: none are open here
+          list: async () => ({ ok: true, records: [] }),
           acquireRunLease: async () => ({ ok: true }),
           releaseRunLease: async () => ({ ok: true }) } } } };
       const row = JOBS.find((j) => j.id === "social-order")!;

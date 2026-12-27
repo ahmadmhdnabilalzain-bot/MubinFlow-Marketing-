@@ -1,5 +1,6 @@
 // LEDGER 4k: two paid takes, over passes and restarts. Past them one more
 // take is bought only for one release a person has written.
+import { wordsOf } from './lib/refused-testkit.mjs';
 import './lib/ts-load.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -70,7 +71,7 @@ test('4k: one release buys exactly one more take, of the kind its row '
   release(w.dir);
   for (let n = 0; n < 3; n += 1) await assert.rejects(w.go());
   assert.deepEqual(how(w), ['first', 'change', 'change']);
-  assert.equal(w.made[2][1], ORDER);
+  assert.equal(wordsOf(w.made[2][1]), ORDER);
   release(w.dir, 'fresh');
   for (let n = 0; n < 3; n += 1) await assert.rejects(w.go());
   assert.deepEqual(how(w), ['first', 'change', 'change', 'change']);

@@ -10,6 +10,7 @@ import {
 import type { MarketingStoreOps } from "../ports";
 import { marketingActAgain } from "./talks-acted";
 import { marketingTalkPeriod } from "./talks-s";
+import { marketingClosedByHand } from "./consent-row";
 import { marketingTalkHeldRelease } from "./talks-held";
 
 const GULF_MS = 4 * 3_600_000;
@@ -68,7 +69,8 @@ const ANSWER_HELD = 600;
 export async function marketingAnswerAlarm(store: MarketingStoreOps,
   client: string, kind: MarketingAlarmKind, subject: string, at: string,
   by: "account-manager" | "operations-manager",
-  a: { kind: "action" | "reason"; words: string }):
+  a: { kind: "action" | "reason"; words: string;
+    settled?: true | undefined }):
   Promise<{ ok: true } | { ok: false; why: string }> {
   const key = marketingAlarmKey({ kind, subject });
   const got = await store.get(client, "alarm", key);
@@ -78,10 +80,16 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     && got.record.escalatedAt === undefined) {
     return { ok: false, why: "the alarm closed itself: its cause went away" };
   }
-  if (got.record.answer !== undefined) {
+  const { settled, ...answer } = a;
+  if (settled && !marketingClosedByHand(got.record.subject)) {
+    return { ok: false, why: "this row closes by itself: answer without "
+      + "settled; nothing was recorded" };
+  }
+  // a row only noted may still be settled later
+  if (got.record.answer !== undefined && !settled) {
     return { ok: false, why: "the alarm is already answered" };
   }
-  if (a.words.length > ANSWER_HELD) {
+  if (answer.words.length > ANSWER_HELD) {
     return { ok: false, why: `an answer is ${ANSWER_HELD} characters or `
       + "less; nothing was recorded" };
   }
@@ -92,7 +100,8 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
       why: "no shelf keeps this talk; nothing was recorded" };
   }
   const w = await store.replace(client, "alarm", { ...got.record,
-    answer: { by, at, kind: a.kind, words: a.words } }, got.version);
+    answer: { by, at, ...answer },
+    ...(settled ? { closedAt: at } : {}) }, got.version);
   if (!w.ok) return { ok: false, why: "the alarm changed" };
   // recorded first, so it is placed once; both doors come through here
   if (kind !== "talk-held" || by !== "account-manager") return { ok: true };

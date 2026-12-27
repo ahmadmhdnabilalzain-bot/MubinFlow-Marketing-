@@ -44,9 +44,18 @@ export const json = (status: number, v: unknown,
 export const audio = (b: Uint8Array): HttpResponse => ({ status: 200,
   headers: { "content-type": "audio/mpeg" }, body: b });
 
-export const PNG = new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10, 1, 2]);
-export const MP4 = new Uint8Array([0, 0, 0, 32, 102, 116, 121, 112, 9, 9]);
-export const MP3 = new Uint8Array([73, 68, 51, 3, 0, 0, 0, 0, 5, 5]);
+// small whole files: a paid road files nothing that is cut or junk
+export const PNG = new Uint8Array([
+  137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82, 0, 0, 0, 1,
+  0, 0, 0, 1, 8, 0, 0, 0, 0, 58, 126, 155, 85, 0, 0, 0, 10, 73, 68, 65, 84,
+  120, 156, 99, 96, 0, 0, 0, 2, 0, 1, 72, 175, 164, 113, 0, 0, 0, 0, 73, 69,
+  78, 68, 174, 66, 96, 130,]);
+export const MP4 = new Uint8Array([
+  0, 0, 0, 16, 102, 116, 121, 112, 105, 115, 111, 109, 0, 0, 0, 0, 0, 0, 0,
+  36, 109, 111, 111, 118, 0, 0, 0, 28, 109, 118, 104, 100, 0, 0, 0, 0, 0, 0,
+  0, 0, 0, 0, 0, 0, 0, 0, 3, 232, 0, 0, 3, 232,]);
+export const MP3 = new Uint8Array([
+  73, 68, 51, 3, 0, 0, 0, 0, 0, 0, 255, 251, 144, 0,]);
 export const b64 = (b: Uint8Array) => Buffer.from(b).toString("base64");
 
 const FAL = "https://queue.fal.run";

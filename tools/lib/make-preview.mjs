@@ -16,6 +16,7 @@ import path from 'node:path';
 import { buildSystem } from '../media-review.mjs';
 import { claudeAsk } from './claude-ask.mjs';
 import { orderContext } from './order-context.mjs';
+import { keepOrderFile } from './order-profile.mjs';
 import { poolBlock } from './gen-loop-pool.mjs';
 import { loopConfig } from './gen-loop-config.mjs';
 
@@ -117,12 +118,16 @@ async function factsOf(w, order, opts, deps, model) {
   const limits = await import('../../packages/media-gen/src/'
     + 'prompt-limits.ts');
   return { order, opts, m, root, model, before: previewOf(order)?.doc,
+    orderFile: path.resolve(deps.file),
     sector: order.sector ?? sector,
     job: opts['job-number'], jobsRoot: deps.jobsRoot, judge: judgeOf(),
     docs: path.join(dirOf(deps.file), 'docs'),
     system: buildSystem(WRITER).text,
     shared: `${sharedOf(order, text)}\n\n${guidelinesOf(deps.premake).text}`,
-    context: withPool(orderContext(order), POOL()), pool: POOL().segments,
+    // the profile as any write of the order leaves it, filed first: a held
+    // row written later must not change what a passed concept was judged on
+    context: withPool(orderContext(keepOrderFile(path.resolve(deps.file),
+      order)), POOL()), pool: POOL().segments,
     suite: suiteRecordOf(order),
     pf: previewFactsOf(order, suiteRecordOf(order)),
     limits: deps.limits ?? limitsOf(order), tmp: tmpDir(),

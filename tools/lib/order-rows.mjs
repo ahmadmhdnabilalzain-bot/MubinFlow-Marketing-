@@ -88,25 +88,64 @@ const refusedWords = (mine, was) => (mine.turns ?? [])
   .slice(was?.turns?.length ?? 0).map((t) => t.text).join(' / ')
   || 'no words';
 
+/** True where the filed talk already says all this writer adds, turn for
+ * turn, and stands the same: two runs did the one thing, nothing is lost. */
+function saidAlready(was, mine, there) {
+  if (!was || mine.state !== there.state || mine.stands !== there.stands
+    || Boolean(mine.acted) !== Boolean(there.acted)) return false;
+  const said = (t) => JSON.stringify([t.by, t.kind, t.text]);
+  const filed = (there.turns ?? []).slice(was.turns?.length ?? 0).map(said);
+  return (mine.turns ?? []).slice(was.turns?.length ?? 0).every((t) => {
+    const at = filed.indexOf(said(t));
+    return at >= 0 && filed.splice(at, 1).length > 0;
+  });
+}
+
+/** A time of when something was done: two runs never give the same. */
+const isStamp = (k) => k === 'acted' || k.endsWith('At');
+
+/** What this writer changed besides the turns that the filed talk does not
+ * say: `add` where the filed talk left the field alone, else `clash`. */
+function ownFields(was, mine, there) {
+  const add = {};
+  const clash = [];
+  for (const [k, v] of Object.entries(mine)) {
+    if (k === 'turns' || isStamp(k) || same(v, was[k]) || same(v, there[k])) {
+      continue;
+    }
+    if (same(there[k], was[k])) add[k] = v;
+    else clash.push(`${k}: ${JSON.stringify(v)}`);
+  }
+  return { add, clash };
+}
+
 const byId = (talks) => new Map(talks.map((t) => [t.id, t]));
 
 /** One talk both may have changed. Where this writer's change no longer
  * fits what is filed, the filed talk stands and `lost(talk, words)`. */
 function talkNow(was, mine, there, lost) {
-  if (!there || same(there, was)) return mine;
+  // removed by another and untouched here: it stays removed
+  if (!there) return was && same(mine, was) ? undefined : mine;
+  if (same(there, was)) return mine;
   if (same(mine, was) || same(mine, there)) return there;
   const notes = notesOnly(was, there);
   if (notes) return { ...mine, turns: [...mine.turns, ...notes] };
-  lost(mine, refusedWords(mine, was));
-  return there;
+  if (!saidAlready(was, mine, there)) {
+    lost(mine, refusedWords(mine, was));
+    return there;
+  }
+  // every turn is filed: what else it changed is laid on, or told
+  const { add, clash } = ownFields(was, mine, there);
+  if (clash.length) lost(mine, clash.join(', '));
+  return { ...there, ...add };
 }
 
 function talksNow(base, mine, disk, lost) {
   const was = byId(base);
   const there = byId(disk);
   const held = new Set(mine.map((t) => t.id));
-  return [...mine.map((t) => talkNow(was.get(t.id), t, there.get(t.id),
-    lost)),
+  return [...mine.flatMap((t) => talkNow(was.get(t.id), t,
+    there.get(t.id), lost) ?? []),
   // one this writer removed stays removed, unless another changed it since
   ...disk.filter((t) => !held.has(t.id)
     && !(was.has(t.id) && same(t, was.get(t.id))))];
