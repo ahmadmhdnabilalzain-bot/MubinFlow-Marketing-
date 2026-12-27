@@ -14,7 +14,8 @@ import { marketingKept, marketingKeptAll } from "./talks-read";
  * its run is taken up again, and one whose run ended without it shows as
  * stuck. An opener with another answer still out is not yet due. */
 export async function marketingConsultSteps(ops: MarketingStoreOps,
-  client: string, period: string): Promise<MarketingStep[]> {
+  client: string, period: string, noPlan = false):
+  Promise<MarketingStep[]> {
   const l = await marketingKeptAll(ops, client, "consult",
     (c) => c.state !== "confirmed");
   if (l.is === "unread") return [];
@@ -40,6 +41,22 @@ export async function marketingConsultSteps(ops: MarketingStoreOps,
         key: task.key ?? c.id, by: who,
         ...(task.artifact === "escalation" ? { task: task.id } : {}) };
       steps.set(task.id, step);
+    }
+  }
+  // with no plan to step them, an answered maker's own task goes on here
+  if (noPlan) {
+    for (const { record: c } of l.records) {
+      if (c.state !== "answered") continue;
+      const t = await marketingKept(ops, client, "task", c.askerTask);
+      if (t.is !== "found" || t.record.state !== "queued"
+        || marketingTalkTask(t.record)) continue;
+      const step: MarketingStep & { task: string } = {
+        kind: t.record.step as "submit",
+        artifact: t.record.artifact as never, version: t.record.version,
+        period: t.record.period!, by: t.record.agent as never,
+        task: t.record.id,
+        ...(t.record.key === undefined ? {} : { key: t.record.key }) };
+      steps.set(t.record.id, step);
     }
   }
   // a ruling to act on: the talk has ended, its maker's task has not

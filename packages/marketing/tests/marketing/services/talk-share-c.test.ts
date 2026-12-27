@@ -12,6 +12,7 @@ import {
   confirmDecisions, confirmed, hold, meetingOf, meetingRig, moveOf,
   setTask, talkOf, talksOf, tasksOf, walk, type Rig,
 } from "./mt1-kit";
+import { filedNo } from "./no-after-ruling";
 import { proposed, rig, run, says, seeded } from "./talk-probes-c";
 
 describe("meeting decisions: each attendee confirms", () => {
@@ -95,7 +96,13 @@ describe("meeting decisions: each attendee confirms", () => {
     expect(ruler).toBeDefined();
     expect((await answer(r, t.id, ruler, "Second route.")).ok).toBe(true);
     for (const who of ["copywriter", "creative-director"]) {
-      const host = (await moveOf(r, t.id, who)).host;
+      let host = (await moveOf(r, t.id, who)).host;
+      if (who === "copywriter") {
+        await filedNo(r.ports.store, CLIENT, t.id, who, "Still no.",
+          await close(host, t.id, false, "Still no."));
+        expect((await answer(r, t.id, ruler, "It stands.")).ok).toBe(true);
+        host = (await moveOf(r, t.id, who)).host;
+      }
       expect((await close(host, t.id, true)).ok).toBe(true);
     }
     expect((await talkOf(r, t.id)).state).toBe("confirmed");

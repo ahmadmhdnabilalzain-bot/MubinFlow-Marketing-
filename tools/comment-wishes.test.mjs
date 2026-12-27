@@ -11,6 +11,7 @@ import { readComment } from './lib/comment-reading.mjs';
 import { judgeWishes, refuseByWishes, wishFaults }
   from './lib/wish-checks.mjs';
 import { memory } from './lib/comment-kit.mjs';
+import { openRows } from './lib/held-rows.mjs';
 
 const META = { words: 'raw words', at: '2026-12-22T10:00:00Z',
   piece: 'p1', order: 'o1', service: 'social' };
@@ -109,6 +110,22 @@ test('the judge refuses a numbered breach and an empty answer', async () => {
   const none = await judgeWishes({ ask: ask('no idea'), wishes,
     piece: piece('x') });
   assert.equal(none, undefined);
+});
+
+test('an empty answer: the piece is not shown, one row names it', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'wish-none-'));
+  const order = path.join(dir, 'order.json');
+  fs.writeFileSync(order, JSON.stringify({ jobNumber: 'J-1' }));
+  let shown;
+  await assert.rejects(async () => {
+    shown = await refuseByWishes({ ask: ask('no idea'),
+      wishes: [{ say: 'Nothing silly.' }], piece: piece('x'),
+      file: path.join(dir, 'people', 'wishes.json'), job: 'J-1', of: 'p1' });
+  });
+  // no list of breaches came back, so nothing may call the piece clear
+  assert.equal(shown, undefined);
+  assert.deepEqual(openRows(order, 'J-1').map((r) => [r.matter, r.seat,
+    r.to]), [['wish-judge/p1', 'creative-director', 'account-manager']]);
 });
 
 test('the judge is not paid for a piece code refuses', async () => {

@@ -41,6 +41,11 @@ export function holdRow(matter, why, at = home()) {
   }
 }
 
+/** The row of a send that went out with no known end, where whoever is
+ * refused beside it finds none: its release is the only way on. */
+export const unknownRow = ({ key, home: at }) =>
+  holdRow(`paid:${key}`, LOST, at);
+
 const freed = (matter, at = home()) => at && rowGoneIn(at.dir, matter);
 
 /** A person's release, whatever held the send: exactly one more may go,

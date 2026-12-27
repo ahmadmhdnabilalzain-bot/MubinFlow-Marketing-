@@ -29,7 +29,8 @@ function world() {
   const kept = new Map<string, any>();
   const records = { get: async (_a: string, k: string) => kept.get(k),
     put: async (_a: string, k: string, v: unknown) => { kept.set(k, v); },
-    list: async () => [] };
+    list: async (_a: string, prefix = "") => [...kept.keys()]
+      .filter((key) => key.startsWith(prefix)).map((key) => ({ key })) };
   const run = () => approvedPieces({ host: { ports: { store: s } },
     records } as never, "acme", AT, []);
   return { x, run, items: () => [...kept.values()]

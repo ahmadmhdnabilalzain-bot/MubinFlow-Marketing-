@@ -21,7 +21,9 @@ type Ports = Pick<MarketingPorts, "store" | "clock" | "audit" | "notify">;
 
 export type PostToRelease = { client: string; order: string; piece: string;
   platform: string; words: string; fingerprint: string;
-  how: "client-signed-in" | "silence"; at: string };
+  how: "client-signed-in" | "silence"; at: string;
+  /** The SHA-256 of each film the post sends. */
+  films: readonly string[] };
 
 /** A lower-case id of the post as it now stands: the same file, the same
  * flags and the same notice. */
@@ -59,7 +61,7 @@ type Facts = NonNullable<Awaited<ReturnType<typeof factsOf>>>;
 
 async function judge(ports: Ports, x: PostToRelease, f: Facts) {
   const attention = await marketingAttentionHoldOf(ports.store, x.client,
-    { type: "calendar-slot", id: x.piece });
+    { type: "calendar-slot", id: x.piece }, x.films);
   return marketingDecideAction({ action: CLASS, agent: AGENT,
     client: x.client, level: f.level.level, today: f.today, flags: [],
     holds: f.holds, ...(attention ? { attentionHold: true } : {}),

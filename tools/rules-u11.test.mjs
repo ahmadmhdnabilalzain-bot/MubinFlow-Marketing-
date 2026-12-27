@@ -157,7 +157,7 @@ const STOOD_IN = ['tools/prompt-door-make-scenario.mjs'];
 
 // test runs of a paid road in their own process, a fake fal behind fetch
 const FAKE_FAL = ['fixtures/preview-kill-door', 'lib/paid-kill-run',
-  'lib/paid-reader-run'].map((f) => `tools/${f}.mjs`);
+  'lib/paid-reader-run', 'lib/paid-piece-run'].map((f) => `tools/${f}.mjs`);
 
 // its one fetch is text of the site it builds: a browser reads a local file
 const PAGE_TEXT = ['tools/lib/page-seen-testkit.mjs'];

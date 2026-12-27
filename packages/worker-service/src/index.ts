@@ -1,5 +1,5 @@
-export { createService, type Service, type ServiceOptions, type TickReport }
-  from "./service";
+export { createService, type Service,
+  type ServiceOptions, type TickReport } from "./service";
 export { pilotHost } from "./pilot-host";
 export { fileRecords, memoryRecords, profileStore, type ServiceRecords }
   from "./records";
@@ -10,6 +10,7 @@ export {
 export type {
   JobPorts, JobResult, ServiceHost, ServicePorts, WalkRequest,
   WebsiteOrderPorts,
+  FilmCheck,
 } from "./types";
 export { JOBS, dueSlot, type JobRow } from "./jobs-table";
 export { heartbeatLost, type Heartbeat } from "./status";
@@ -211,3 +212,4 @@ export { BASELINE_DAYS, crisisBaseline, recordedNegative }
   from "./ads-crisis-signals";
 export type { AdsFilled, AdsTakeBack } from "./ads-talk";
 export { jobNorm, orderJobNames } from "./job-names";
+export { answersOf } from "./order-held";
