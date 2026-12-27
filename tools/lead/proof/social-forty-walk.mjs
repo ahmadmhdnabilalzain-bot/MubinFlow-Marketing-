@@ -13,6 +13,7 @@ import { openRun } from './social-run.mjs';
 import { standIns } from './social-rehearsal-standins.mjs';
 import { standInArabic } from './social-arabic.mjs';
 import { ownSite } from './own-site.mjs';
+import { delayFaults } from './zz-delay-lines.mjs';
 
 const [name, dir] = process.argv.slice(2);
 const end = name.endsWith('-end');
@@ -95,9 +96,14 @@ useSpawn(fakeSeat((m) => {
   return /Confirm or not\.|"settled"/.test(t) ? yes : written(t);
 }));
 
+let since;
+let doneAt;
 const fakes = standIns();
 const quiet = (who, real) => async (...a) => {
-  if (silent === who && !back) throw new Error(`the ${who} did not answer`);
+  if (silent === who && !back) {
+    since ??= now;
+    throw new Error(`the ${who} did not answer`);
+  }
   return real(...a);
 };
 const agents = { ...fakes.agents,
@@ -192,7 +198,10 @@ for (let d = 1; d <= 40 && !delivered; d += 1) {
           ...(a.subject.startsWith('list ') ? { goOn: true } : {}) });
     }
   }
-  if ((await run.state())?.delivered) delivered = d;
+  if ((await run.state())?.delivered) {
+    delivered = d;
+    doneAt = now;
+  }
 }
 const log = path.join(dir, 'fal.log');
 const buys = fs.existsSync(log)
@@ -201,12 +210,15 @@ const open = (await openAlarms()).length;
 // a silent seat: the order is held with exactly one item a person can see
 // and answer on the team's queue, and the client has had one line
 const held = await matters();
-const sent = (await run.ws.queuedMessages(records, C)).map((m) => m.key);
+const messages = await run.ws.queuedMessages(records, C);
+const sent = messages.map((m) => m.key);
+const faults = delayFaults(messages, { since, done: doneAt });
 const one = held.length === 1 && triageDays >= 30;
 console.log(`items ${JSON.stringify(held.map((i) => [i.kind, i.at]))}`);
 console.log(`client lines ${JSON.stringify(sent)}`);
-const late = sent.filter((key) => key.startsWith('delay/'));
-const stuck = !delivered && one && late.length === 1;
+console.log(`line faults ${JSON.stringify(faults)}`);
+const told = sent.some((key) => key.startsWith('delay/'));
+const stuck = !delivered && one && told;
 const pass = { clean: delivered && buys === 3,
   writer: stuck && buys === 0, seat: stuck && buys === 1,
   'writer-end': delivered === 10 && buys === 3,
@@ -214,6 +226,7 @@ const pass = { clean: delivered && buys === 3,
   'writer-5': delivered > 0 && buys === 3,
   'seat-5': delivered > 0 && buys === 3 }[name]
   ?? (delivered && buys === 4 && open === 0);
-console.log(`${name} ${pass ? 'PASS' : 'FAIL'} delivered=${delivered} `
+const ok = pass && !faults.length;
+console.log(`${name} ${ok ? 'PASS' : 'FAIL'} delivered=${delivered} `
   + `buys=${buys} openAlarms=${open} triageDays=${triageDays}`);
-process.exit(pass ? 0 : 1);
+process.exit(ok ? 0 : 1);

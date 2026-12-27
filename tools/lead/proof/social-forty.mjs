@@ -45,13 +45,16 @@ function one(name) {
   }
 }
 
-fs.copyFileSync(fileURLToPath(new URL('social-forty-walk.mjs',
-  import.meta.url)), walk);
+const rule = path.join(tree, 'tools', 'lib', 'zz-delay-lines.mjs');
+const beside = (name) => fileURLToPath(new URL(name, import.meta.url));
+fs.copyFileSync(beside('social-forty-walk.mjs'), walk);
+fs.copyFileSync(beside('delay-lines.mjs'), rule);
 let bad = 0;
 try {
   for (const name of CASES) bad += one(name) ? 0 : 1;
 } finally {
   fs.rmSync(walk, { force: true });
+  fs.rmSync(rule, { force: true });
 }
 console.log(`ORDER CASES ${CASES.length}, FAILED ${bad}`);
 process.exitCode = bad ? 1 : 0;

@@ -146,6 +146,11 @@ const SCANS = ['intake:check', 'lines', 'names', 'ui-bans',
   'test:py'];
 
 /** Every kind of talk walked, where the tree has the table. */
+// two film tests look a public address up: without DNS they cannot
+const NO_DNS = { job: 'check-parts (engines)',
+  tests: ['test_film_refusal_is_in_words',
+    'test_film_skips_the_volume_check'] };
+
 const talkTable = sh('talk-table', 'TALK_CLOCK=1 TALK_JOBS=3 node '
   + 'tools/tmp.mjs --tsx node tools/talk-table.mjs --json', 40,
 { list: true, rows: true });
@@ -157,7 +162,9 @@ export function partsOf(tree, { sixOrders = false } = {}) {
   return checked([
     part('typecheck', ['pnpm', 'run', 'typecheck'], 60),
     sh('web-build', 'pnpm --filter @payroll/marketing-web build', 40),
-    ...SCANS.map((s) => npm(`scan-${s}`, s, 30)),
+    ...SCANS.map((s) => (s === 'test:py'
+      ? { ...npm(`scan-${s}`, s, 30), machine: NO_DNS }
+      : npm(`scan-${s}`, s, 30))),
     part('scan-large-files', ['node', 'tools/check-large-files.mjs'], 10),
     ...SUITES, ...toolParts(tools, { sixOrders }), talkTable, ...PROOFS,
   ], tree);

@@ -7,6 +7,7 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { argsOf, guarded, kept, PLANTS, prove } from './lead/prove.mjs';
 import { checked, toolParts } from './lead/prove-parts.mjs';
+import { delayFaults } from './lead/proof/delay-lines.mjs';
 import { judged } from './lead/proof/rigs-judge.mjs';
 import { countsOf, runPart, safeEnv } from './lead/prove-run.mjs';
 import { tableOf } from './lead/prove-table.mjs';
@@ -125,4 +126,26 @@ test('a rig that delivered nothing, or sent twice, fails', () => {
     + 'sends 3 places 2 over1 1 {}\n  delivered piece p1\nopen rows: 0\n';
   assert.deepEqual(judged('media', [seed]).map(([ok]) => ok),
     [true, false]);
+});
+
+test('the delay lines rule', () => {
+  const line = (key, day, en) => ({ key, en,
+    at: new Date(day * 86_400_000).toISOString() });
+  const good = [line('delay/a', 2, 'late'), line('delay/a/still', 4, 'still')];
+  assert.deepEqual(delayFaults(good, { since: 0 }), []);
+  const bad = [line('delay/a', 0.5, 'pay up'), line('delay/a/still', 9, 'x')];
+  assert.deepEqual(delayFaults(bad, { since: 0, done: 5 * 86_400_000 }),
+    ['delay/a: sent within a day', 'delay/a: speaks of paying',
+      'delay/a: sent after delivery']);
+});
+
+test('red only for what the machine lacks is not run', async () => {
+  const out = dir();
+  const machine = { job: 'j', tests: ['test_a'] };
+  const py = (name, lines) => ({ ...node(name, `console.log(${
+    JSON.stringify(lines)});process.exit(1)`), machine });
+  const [only, more] = await prove([py('only', 'FAIL: test_a (x)'),
+    py('more', 'FAIL: test_a (x)\nFAIL: test_b (x)')], out, out, quiet);
+  assert.deepEqual([only.status, more.status], ['NOT RUN', 'FAIL']);
+  assert.match(only.why, /GitHub's run, job j/);
 });

@@ -45,6 +45,13 @@ function listed(text) {
   } catch { return undefined; }
 }
 
+/** True where every test that failed is one of `tests`, none errored. */
+function machineOnly(text, tests) {
+  const failed = [...text.matchAll(/^FAIL: (\w+)/gm)].map((m) => m[1]);
+  return failed.length > 0 && failed.every((t) => tests.includes(t))
+    && !/^ERROR: /m.test(text);
+}
+
 const kill = (pid) => {
   try { process.kill(-pid, 'SIGKILL'); } catch { /* already gone */ }
 };
@@ -77,6 +84,11 @@ export async function runPart(part, tree, out, env = {}) {
       : 'killed', code, seconds, log, ...counts };
   }
   const ok = code === 0 && !counts.fail;
+  // red only for what this machine lacks is never a pass
+  if (!ok && part.machine && machineOnly(text, part.machine.tests)) {
+    return { status: 'NOT RUN', why: `machine: judged by GitHub's run, job `
+      + part.machine.job, code, seconds, log, ...counts };
+  }
   // a part made of a list never passes on an empty one
   if (ok && part.list && !counts.tests) {
     return { status: 'NOT RUN', why: 'says no case ran', code, seconds,
