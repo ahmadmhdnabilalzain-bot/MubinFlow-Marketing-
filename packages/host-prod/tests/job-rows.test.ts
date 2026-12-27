@@ -4,6 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { marketingAnswerAlarm } from "@payroll/marketing/marketing";
 import { workRound } from "@payroll/marketing-queue";
 import { putPasses } from "../src";
 import { jobsRoot } from "../src/job-rows-step";
@@ -222,4 +223,33 @@ describe("a long reason", () => {
     expect((await pass(root)).map((a) => a.figures))
       .toEqual([`job J-1: ${why}`]);
   });
+});
+
+describe("a social piece's row, and the answer to it", () => {
+  const LOST = [{ kind: "held", order: "J-9", matter: "social-paper",
+    seat: "account-manager", to: "account-manager", clock: true, open: true,
+    why: "unreadable: the paid file p1.png (it is gone): releasing this "
+      + "row buys it once more", at: "2026-12-26T10:00:00.000Z" }];
+  const at = `pieces/${CLIENT}/o-9/held.json`;
+
+  it("is raised for the order's client; an answer releases it once",
+    async () => {
+      const root = fs.mkdtempSync(path.join(os.tmpdir(), "job-rows-"));
+      put(root, at, LOST);
+      const h = await host(await freshDb());
+      const [alarm] = await open(root, h);
+      expect(alarm?.client).toBe(CLIENT);
+      const said = await marketingAnswerAlarm(h.ports.store, CLIENT,
+        "talk-held", alarm!.subject, h.time.iso(), "account-manager",
+        { kind: "action", words: "Release it: buy it once more." });
+      expect(said.ok).toBe(true);
+      const after = await open(root, h);
+      expect(JSON.parse(fs.readFileSync(path.join(root, at), "utf8")))
+        .toEqual([]);
+      expect(after.filter((a) => !a.closedAt)).toEqual([]);
+      // the row is gone: nothing more is released
+      put(root, at, []);
+      expect((await open(root, h)).length).toBe(after.length);
+      await h.close();
+    });
 });
