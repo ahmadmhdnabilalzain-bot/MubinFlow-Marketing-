@@ -27,6 +27,9 @@ export const calendarReady = (n: number, first: string): Words =>
   say("calendarReady", { n, first });
 
 
+export const posted = (day: string, platform: string): Words =>
+  say("postedOut", { day, platform });
+
 /** A line about one post, named in each language. */
 const ofPost = (id: string, post: Words,
   vars: Record<string, string> = {}): Words => ({

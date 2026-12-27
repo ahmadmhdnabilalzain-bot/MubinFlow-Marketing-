@@ -28,6 +28,10 @@ describe("4me: the scheduling messages", () => {
       say.report(g, { ...f, reachChange: 12 }),
       say.report(g, { ...f, reachChange: null }), say.paidAndStarting(),
       say.paidAndWaiting()]) shows("schedule-order", w);
+    // added after the gate: held in English until its own Arabic passes
+    expect(marketingClientLineHeld("schedule-order.postedOut")).toBe(true);
+    const out = say.posted("2027-01-04", "instagram");
+    expect(out.ar).toBe(out.en);
   });
   it("the account names are joined the way each language does", () => {
     const w = say.linkAccounts(["Instagram", "Facebook", "TikTok"]);

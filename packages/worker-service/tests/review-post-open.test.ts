@@ -25,7 +25,7 @@ const setStatus = (r: Rig, status: string) => {
 };
 
 describe("a post read back as out", () => {
-  it("says nothing on acceptance, nor once published", async () => {
+  it("says nothing on acceptance, and once that it is out", async () => {
     const r = await made();
     await r.drain("2026-12-21T06:20:00.000Z");
     await r.tick("2026-12-21T06:30:00.000Z");
@@ -33,8 +33,9 @@ describe("a post read back as out", () => {
     expect(await messages(r, "posted/")).toHaveLength(0);
     setStatus(r, "published");
     await r.tick("2026-12-23T16:10:00.000Z");
-    // the only line we had named the post by its id, as still to come
-    expect(await messages(r, "posted/")).toHaveLength(0);
+    await r.tick("2026-12-23T16:20:00.000Z");
+    expect((await messages(r, "posted/")).map((m) => m.en))
+      .toEqual(["Your post for 2026-12-23 on instagram is out."]);
   });
 
   it("retries a failed publish once, then hands it over", async () => {

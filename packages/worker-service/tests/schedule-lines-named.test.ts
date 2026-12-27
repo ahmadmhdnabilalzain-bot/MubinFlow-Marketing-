@@ -17,6 +17,7 @@ const LINES: Record<string, () => say.Words> = {
   payFirst: () => say.payFirst(),
   calendarReady: () => say.calendarReady(3, "2026-12-28"),
   held: () => say.held(post, "it did not pass our checks"),
+  posted: () => say.posted("2026-12-28", "instagram"),
   postYourself: () => say.postYourself(post),
   slotMoved: () => say.slotMoved(post, "2026-12-29 12:00"),
   partly: () => say.partly(post, "instagram", "facebook"),

@@ -641,6 +641,7 @@
   "schedule-order.heldPost",
   "schedule-order.partlyPost",
   "schedule-order.postYourself",
+  "schedule-order.postedOut",
   "schedule-order.slotMoved",
   "search.fix.cro-cta-below-fold",
   "search.fix.cro-cta-missing",

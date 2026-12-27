@@ -2983,6 +2983,9 @@
    ]
   },
   "schedule-order": {
+   "postedOut": [
+    "Your post for {day} on {platform} is out."
+   ],
    "partlyPost": [
     "Only part of {post} went out. Published: {went}. Not published: ",
     "{missed}. We are looking into it."

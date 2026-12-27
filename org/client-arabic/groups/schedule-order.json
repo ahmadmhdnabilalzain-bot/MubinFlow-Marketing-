@@ -39,10 +39,6 @@
       "Your scheduling service starts once the payment is ",
       "made. Nothing is posted before then."
     ],
-    "posted": [
-      "The post \"{id}\" is scheduled for {when} (Gulf time) on ",
-      "your own account."
-    ],
     "report": [
       "Your report for {from} to {to}: {posts} posts, reach ",
       "{reach}, {engagements} engagements; reach changed by ",
@@ -96,10 +92,6 @@
     ],
     "payFirst": [
       "تبدأ خدمة الجدولة بعد إتمام الدفع. لن يُنشر شيء قبل ذلك."
-    ],
-    "posted": [
-      "المنشور «{id}» مجدول في {when} (بتوقيت الخليج) على ",
-      "حسابكم."
     ],
     "report": [
       "تقريركم عن الفترة من {from} إلى {to}: {posts} منشورات، ",

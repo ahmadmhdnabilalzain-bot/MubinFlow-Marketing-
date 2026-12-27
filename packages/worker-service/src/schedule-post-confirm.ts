@@ -1,6 +1,7 @@
 // An accepted post is not yet a published one: its state is read back
 // once its time has come; a publish that failed is tried once more, then
 // handed to the client.
+import { gulfDate } from "./ads-core";
 import { postOf } from "./schedule-post-words";
 import { externalIdOf } from "./schedule-post-once";
 import { handOver } from "./schedule-post-handover";
@@ -34,11 +35,20 @@ export async function confirmPosts(r: Run): Promise<void> {
   }
 }
 
-/** A post that is out says nothing more: its time was told with the
- * calendar. One that went only in part is named. */
+/** A post read back as out is told, once; one that went only in part is
+ * named for what it missed. */
 async function told(r: Run, id: string, row: {
   status?: string; platforms?: { platform: string; status?: string }[] }) {
-  if (row.status === "published") return;
+  if (row.status === "published") {
+    // one sent after its booked time went out when it was sent
+    const booked = r.s.planned[id]!.publishAt, sent = r.s.sent[id]!.at;
+    const real = Date.parse(sent) > Date.parse(booked) ? sent : booked;
+    const on = r.s.linked.find((a) => a.accountId
+      === r.s.planned[id]!.accountId);
+    await tell(r, `posted/${id}`, say.posted(gulfDate(real),
+      on?.platform ?? "-"));
+    return;
+  }
   const named = (failed: boolean) => (row.platforms ?? []).filter((p) =>
     (p.status === "failed") === failed).map((p) => p.platform)
     .join(", ") || "-";

@@ -113,17 +113,6 @@
    ]
   },
   {
-   "id": "client.schedule-order.posted",
-   "ar": [
-    "المنشور «{id}» مجدول في {when} (بتوقيت الخليج) على ",
-    "حسابكم."
-   ],
-   "en": [
-    "The post \"{id}\" is scheduled for {when} (Gulf time) ",
-    "on your own account."
-   ]
-  },
-  {
    "id": "client.schedule-order.report",
    "ar": [
     "تقريركم عن الفترة من {from} إلى {to}: {posts} ",
