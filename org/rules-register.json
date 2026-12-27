@@ -31646,6 +31646,28 @@
    "kinds": "all"
   },
   {
+   "id": "L-5eg",
+   "source": {
+    "ledger": "5eg",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"I need a confirmation that the 5 tasks are done fully the ",
+    "way i requested first. Otherwise no point of adding more\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Merge and prove each of the five tasks; then confirm each ",
+    "to the owner."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

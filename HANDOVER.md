@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-27T00:59Z (lead). Owner: "Update handover every 30 minutes"
+Updated: 2026-12-27T01:31Z (lead). Owner: "Update handover every 30 minutes"
 and, at 06:08Z: "Update handover fully so that the next session continues
 directly without me repeating myself on any of the stuff we discussed".
 
@@ -13,7 +13,7 @@ what stands here or in the decisions.
 
 1. CLAUDE.md, this file, then `docs/handover/2026-12-26-decisions.md`: every
    order since 25 December in their words, what was promised, what is open,
-   the rulings, how to talk to them. Then LEDGER.md 5db to 5ef.
+   the rulings, how to talk to them. Then LEDGER.md 5db to 5eg.
 2. The PRIVATE file, sent to them in the chat on 26 December
    (mubinflow-private-handover-FINAL.zip): the lead's whole memory,
    the open faults with their places, proof notes, private word list, the
@@ -42,8 +42,8 @@ SIX MERGES in all, two are in:
 - second: step 1 of loops and services, main 030b8e90, pull request 70.
 - third: step 2 of the loops. NOW ("Wrap up step 2", 5ef).
 - fourth: the newer orders of 25 December, called "merge 3" in the
-  private file. Stopped.
-- fifth: the clean-up. Stopped. Sixth: task 4. Not begun.
+  private file. Being joined apart, since 01:19Z.
+- fifth: the clean-up, last (5eg). Sixth: task 4, begun 01:19Z.
 Tasks 2 and 3 are whole only when the fourth is on main.
 
 ## STEP 1: PROVEN ON MAIN
@@ -91,29 +91,29 @@ typecheck are green and no reader's NO stands; check.yml on core; the tools
 reviewer reads the 58 once; the lead's proof on that exact version
 (decisions file, "Proof"); pull request; main; the same proof there.
 
-Rows, 00:59Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
+Rows, 01:31Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
+- OWNER, 01:15Z: "You have 2 hours max to solve step 2"; 01:17Z, going
+  to sleep for 6 hours: "expecting all 5 tasks to be done fully the way i
+  requested" (5eg). So fourth merge and task 4 have workers again.
 - NEW COURSE, 00:58Z: every part goes onto core at once; mends follow
-  as small commits ON core; tests run once, on the joined line. The
-  proof before main is unchanged.
-- core: closed-loop 52cca912 (batch 4; checked by the lead: types 0,
-  guards green but told-walk's three). It is joining in one batch:
-  outcomes 1a3ce52f, told-walk 04f96279, failed-reads 083193f9 (by
-  hash, never its tip f1e5588c), work-returned 7b2671ba, talks-release
-  40cb52fc, contact-check 8489f974, client-yes-b c9f5e72b.
-- When core pushes: send every author the hash. Then may-lift-b (30
-  clashes with contact), paid-collected 61133601 (YES), no-paid-repeat
-  and the app merge core themselves and hand back.
-- App: app-core-join 29f15a9a takes failed-reads-app 410d1f19, chat
-  d285ea2c (both YES), doors 329ec502 in one go, then core.
-- Open mends: client-yes points 5 and 6 (a client's new asking; a
-  returned single document); work-returned's reds; the Arabic gate:
-  "stands" holds (may-lift-b); loop-review and make-judge not confirmed
-  after a late yes since batch 3 (outcomes); does the chat desk start
-  on the server (chat); logo-remake.mjs (talks-d).
-- Ruled walk: 38 kinds need honest stand-ins: talks-d, one-lock-join
-  and outcomes share them. talks-d: take 10bcafe1, not its tip.
-- Main shows a client the team's rows on /client/figures: client-yes
-  mends it. The app's address is /marketing/sign-in.
+  as small commits ON core; tests run once, on the joined line.
+- core: closed-loop 5c267965 holds outcomes 4b2fac46, talks-release,
+  contact-check 8489f974, work-returned 9f2aef15, talks-d 1310b375,
+  client-yes-b c20ec4dc, failed-reads 083193f9 (by hash, never its tip
+  f1e5588c), paid-collected b5e24506. Asked for next: told-walk
+  04f96279 (only 8917adb7 is in), contact-check 7b6c22b8 (YES).
+- Then no-paid-repeat, may-lift-b (36 clashes), app-core-join (54; takes
+  chat-reply a670f9d6, talks-k 329ec502, talk-ids 568e3cc0): each merges
+  core itself and hands back a head, 01:50Z; last mend 02:00Z.
+- GitHub's check 52036861522 runs on 472f929f, to find reds early; the
+  final head gets its own. Its part "quick": weak-tests, eight tests
+  (told-walk's author). Red scans: talks-release's author.
+- Open mends: client-yes-b points 6 to 10; failed-reads four points;
+  paid-race (paid-collected); chat a670f9d6 has a NO (health).
+- fourth: fourth-join joins the newer orders with each other; it takes
+  core only after step 2 is on main.
+- task 4: every-task 76830277 has the test and the list (709 tasks, 213
+  without an agent); its part 2 assigns them. To core after step 2.
 - Void: 6e5da063, 73c30b2b, 531967a1, 4e1b5e06, 47ed28e7, 1d7890cc,
   ac1f38f1, 4996eae0; w-held-answers; failed-reads 0b17e16a, faba1bda.
   Nine test files unsaved in q1oYhPWu9C1qiboFwj until the owner allows.
@@ -125,7 +125,7 @@ Fourth merge, new: the adjustment calls of build-review have no caller.
 Also: consent of a person pictured (the OWNER decides how it is asked);
 "Kept" said when nothing was kept (rulings file, end).
 
-## THE FOURTH MERGE (stopped by 5ed; begin only on their word)
+## THE FOURTH MERGE (5eg gave their word; main only after step 2)
 
 `w-old-pool-join` d5e6e047 has much joined (reds: no-ceiling 3,
 no-count-end 1, ads-door 5, order-machines logo). Then in this order:
@@ -144,7 +144,7 @@ sizes (docs/verification/tiers-readers.md); no limits 820ca445 (revert
 8389c2de; 41f764b9, 7e30ea37, 17ae19aa; `w-made-up-order` e131a1d1 and
 -b b4c0cab7; `w-old-ways` de78aa8b LAST, once; the file map made anew.
 
-## THE CLEAN-UP (stopped by 5ed; their rules in the decisions file)
+## THE CLEAN-UP (last of the five; their rules in the decisions file)
 
 `w-clean-lab` 4413a3a9, `w-clean-docs` fee5435a, `w-red-lists` 3e1fabd2,
 never `w-clear-out`. KEPT: app screens of Insurance Brokers (59 files) and

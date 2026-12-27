@@ -1647,6 +1647,19 @@
   "added": "2026-12-26"
  },
  {
+  "id": "5eg",
+  "grade": "partial",
+  "unit": "lead",
+  "plan": [
+   "Merge and prove each of the five tasks; then confirm each to the owner."
+  ],
+  "files": [
+   "docs/owner-orders.md"
+  ],
+  "due": "2026-12-29",
+  "added": "2026-12-27"
+ },
+ {
   "id": "5ef",
   "grade": "partial",
   "unit": "lead",

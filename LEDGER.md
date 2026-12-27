@@ -5815,3 +5815,12 @@ The owner's words are in
   points already on its list, then stops; what is unfinished goes, written
   down, to a later merge. The proof before main stays as ordered.
   Rule: nothing new is started in step 2.
+- **5eg** (2026-12-27) Owner, at 00:54 to 01:17 UTC: "I need a confirmation
+  that the 5 tasks are done fully the way i requested first. Otherwise no
+  point of adding more"; "You have 2 hours max to solve step 2"; then, going
+  to sleep: "When i wake up after 6 hours. I am expecting all 5 tasks to be
+  done fully the way i requested". Read by the lead as: 5ed's stop ends for
+  the newer orders, task 4 and the clean-up; the order and the proof before
+  and after each merge stay. Told at once that all five in 6 hours is not
+  expected.
+  Rule: nothing is added until each of the five tasks is confirmed to them.

@@ -1825,6 +1825,15 @@
   "why": "how the lead runs the workers; no code acts on it"
  },
  {
+  "id": "5eg",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/owner-orders.md"
+  ],
+  "why": "done when each of the five tasks is confirmed with its proof"
+ },
+ {
   "id": "5ef",
   "class": "rule",
   "grade": "partial",

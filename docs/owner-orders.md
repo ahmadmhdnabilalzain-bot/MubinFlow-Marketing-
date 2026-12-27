@@ -1,6 +1,6 @@
 # The owner's orders, point by point
 
-LEDGER 5ds. Updated 2026-12-27T00:59Z by the lead. Each point has four marks, in
+LEDGER 5ds. Updated 2026-12-27T01:31Z by the lead. Each point has four marks, in
 this order: in the code, tested, nothing goes against it, on main and green.
 
 - `y` confirmed by the lead's own check, with file, test and search,
@@ -167,7 +167,7 @@ is added here the moment it comes.
 ## 7 Task 4: an agent for every task
 
 - **7.1** Every task in the code belongs to a named agent
-  `----` Not started: after tasks 1 to 3
+  `----` List made: 709 tasks, 213 name no agent yet; by report
 - **7.2** A task that is not needed is deleted
   `----` Not started
 - **7.3** Proof before the merge and again on main

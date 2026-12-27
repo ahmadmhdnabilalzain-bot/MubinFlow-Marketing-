@@ -2875,3 +2875,4 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
 - 5ed: only steps 1 and 2 have workers until the owner says otherwise.
 - 5ee: the clean-up covers all files, code lines and spent branches.
 - 5ef: nothing new is started in step 2.
+- 5eg: nothing is added until each of the five tasks is confirmed to them.
