@@ -17,7 +17,8 @@ const piece = (id: string, status: string, check = "passed") =>
 function rig() {
   const store = marketingMemoryStore();
   const records = memoryRecords();
-  const env = () => ({ records, host: { ports: { store } } }) as never;
+  const env = () => ({ records, ports: {},
+    host: { ports: { store } } }) as never;
   const month = async () => {
     for (let d = 1; d <= 30; d += 1) await orderNet(env(), C, at(d));
   };
@@ -138,6 +139,20 @@ describe("an order that stands still", () => {
       { kind: "reason", words: "stop" });
     await r.month();
     expect(await r.rows()).toHaveLength(1);
+  });
+
+  it("nets a logo, a search and a scheduling order too", async () => {
+    for (const [kind, rec] of [
+      ["logo-order", { step: "routes", since: at(0),
+        waiting: { who: "team", why: "no maker" } }],
+      ["search-order", { stuck: "audit: it failed", done: [] }],
+      ["schedule-order", { step: "post", failures: {}, sent: {},
+        attempts: { p1: 9 } }]] as const) {
+      const r = rig();
+      await r.put(kind, rec);
+      await r.month();
+      expect(await r.rows(), kind).toHaveLength(1);
+    }
   });
 });
 

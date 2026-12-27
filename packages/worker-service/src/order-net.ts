@@ -9,10 +9,15 @@ import { MAX_TRIES, type AdsState } from "./ads-core";
 import { logError } from "./error-log";
 import type { JobEnv, JobState } from "./jobs";
 import type { OrderRecord } from "./order-kind";
+import {
+  COLL as SCHEDULE, spent, type ScheduleState,
+} from "./schedule-core";
+import type { SearchOrder } from "./search-order";
 import type { SocialRecord } from "./social-order-types";
 
 /** What an order stands on: the pieces missing, or null where it moves. */
-type Standing = (rec: never, at: string) => string[] | null;
+type Standing = (rec: never, at: string, e: JobEnv, client: string,
+  order: string) => string[] | null | Promise<string[] | null>;
 
 /** A wait on our side shorter than this passes by itself. */
 const LASTS_MS = 60 * 60_000;
@@ -48,9 +53,24 @@ async function failing(e: JobEnv, client: string, order: string) {
     && s.state !== "done" && (s.failures ?? 0) >= 3);
 }
 
-/** Search, logo and schedule orders keep other shapes: not netted. */
+const search = (r: SearchOrder): string[] | null =>
+  r.stuck && !r.closed ? [r.stuck.split(":")[0]!] : null;
+
+/** A post out of tries is never sent: the client's month stays short. */
+async function schedule(s: ScheduleState, _at: string, e: JobEnv,
+  client: string, order: string): Promise<string[] | null> {
+  const lost = Object.keys(s.attempts).filter((id) => spent(s, id)
+    && !s.sent[id]);
+  const step = (s.failures[s.step] ?? 0) >= MAX_TRIES ? [s.step] : [];
+  if (lost.length + step.length === 0) return null;
+  const cfg = await e.ports.scheduleOrders?.config(client, order);
+  return cfg?.closed ? null : [...lost, ...step];
+}
+
+/** Every order a client can buy. A logo order is kept as a website's. */
 const KINDS: Record<string, Standing> = { "social-order": social,
-  "website-order": website, "ads-order": ads };
+  "website-order": website, "logo-order": website, "ads-order": ads,
+  "search-order": search, [SCHEDULE]: schedule };
 
 const subjectOf = (order: string) => `stands-still ${order}`;
 const names = (text: string, order: string) =>
@@ -92,15 +112,16 @@ async function one(e: JobEnv, client: string, order: string,
 
 /** The words of the row of an order, or null where nobody is needed. */
 async function words(e: JobEnv, client: string, order: string,
-  rec: { done?: boolean; closed?: boolean }, standing: Standing,
+  rec: { done?: boolean | string[]; closed?: boolean }, standing: Standing,
   at: string) {
-  if (rec.done || rec.closed) return null;
+  // a search order's `done` is its list of steps, not an end
+  if (rec.done === true || rec.closed) return null;
   const job = await failing(e, client, order);
   if (job) {
     return `order ${order}: the job ${job.job} failed ${job.failures} times `
       + `at ${job.slot}: ${job.lastError ?? "no reason given"}`;
   }
-  const missing = standing(rec as never, at);
+  const missing = await standing(rec as never, at, e, client, order);
   return missing === null ? null : still(order, missing);
 }
 
