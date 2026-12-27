@@ -16,8 +16,6 @@ import { standInGuide, standInIdea } from './logo-symbol-sample.mjs';
 import { standInPng } from './social-pictures.mjs';
 import { ffmpeg } from './social-genfilm-ffmpeg.mjs';
 import { atPlace } from './paid-place.mjs';
-import { drawPlaces } from './social-genfilm-draw.mjs';
-import { partsPorts } from './social-genfilm-parts-ports.mjs';
 import { takeOf } from './people-take.mjs';
 import { pictureModel } from './people-render.mjs';
 import { genFilmPorts } from './social-genfilm-ports.mjs';
@@ -46,12 +44,7 @@ const read = async (c) => {
     { draft: '', maker: 'nano_banana_3' }).text);
   return JSON.stringify({ ...got, followed });
 };
-// DIE_WRITING=k: the run dies while its k-th prompt is being written
-let writings = 0;
-const die = (c) => c.step !== 'review'
-  && (writings += 1) === Number(process.env.DIE_WRITING)
-  && process.kill(process.pid, 'SIGKILL');
-const seat = async (c) => (die(c), note(c.step), {
+const seat = async (c) => (note(c.step), {
   text: c.step === 'review' ? await read(c)
     // the voice writer may add delivery tags only
     : withFixed(c.task, String(c.task).includes('this spoken line') ? LINE
@@ -242,8 +235,7 @@ export const ROADS = { 'site-picture': sitePicture, parts, people, first, logo,
   (got) => Buffer.from(got.heard ?? '')) };
 
 /** Where each road files its piece. */
-export const PIECE = { parts: `jobs/internal/${JOB}/p1-place-1.png`,
-  'film-direct': 'film/piece.mp4',
+export const PIECE = { 'film-direct': 'film/piece.mp4',
   'film-loop': 'film/piece.mp4',
   model3d: `jobs/internal/${JOB}/cot.glb`, restyle: 'film/piece.mp4',
   logo: `jobs/internal/${JOB}/symbol.png`,

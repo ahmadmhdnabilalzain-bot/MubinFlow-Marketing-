@@ -33,7 +33,7 @@ import { keepOrderFile } from './order-profile.mjs';
 import { pickedFaults } from './build-match.mjs';
 import { fillCardPictures } from './card-concept-pictures.mjs';
 import { forgetPaid } from './website-paid.mjs';
-import { writePlan } from './rich-media-record.mjs';
+import { designRich, writePlan } from './rich-media-record.mjs';
 import { askJudge } from './silent-judge.mjs';
 
 export const BOUND = ['floor-guidelines', 'website-concept-pictures',
@@ -160,17 +160,6 @@ export async function runBound(step, ctx) {
   if (made?.waits) return { ok: true, note: made.message };
   if (step === 'floor-guidelines') return made?.ok === false ? made
     : { ok: true };
-  // 5bb: the built folder's plan comes from the order's records, or the
-  // step is refused
-  const dir = step === 'website-build' && made.records?.find((r) =>
-    r.buildDir)?.buildDir;
-  if (dir) {
-    const bad = writePlan(order, path.resolve(path.dirname(file), dir));
-    if (bad.length) {
-      forgetPaid(file, step);
-      return fail('failed', bad.join('; '));
-    }
-  }
   const r = await fileMade(step, made, ctx);
   if (r.ok) passThrough(file, step);
   return r;
@@ -190,6 +179,21 @@ function keepBuildDoc(file, doc) {
 /** Files what a maker returned, record by record, stopping at the
  * first one the flow refuses. */
 export async function fileMade(step, made, ctx) {
+  // 5bb: a built folder's plan comes from the order's records, on a first
+  // build and on every repair, or the build is refused
+  const built = step === 'website-build' && made.records?.find((r) =>
+    r.buildDir)?.buildDir;
+  const order = built && JSON.parse(fs.readFileSync(ctx.file, 'utf8'));
+  // with no design recorded there is no plan to write: the flow's gate
+  // says so itself
+  if (order && designRich(order)) {
+    const bad = writePlan(order,
+      path.resolve(path.dirname(ctx.file), built));
+    if (bad.length) {
+      forgetPaid(ctx.file, step);
+      return fail('failed', bad.join('; '));
+    }
+  }
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bound-'));
   try {
     let n = 0;

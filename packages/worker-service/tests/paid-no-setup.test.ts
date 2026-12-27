@@ -86,7 +86,9 @@ describe("paid, and no set-up", () => {
           if (c === NEW) told.push(why);
         } } });
       await s.tick();
-      store.many = many;
+      // exact optional types: put it back, or take the key away again
+      if (many) store.many = many;
+      else delete store.many;
       store.get = get as never;
       expect((await w.rows()).map((r) => r.subject)).toContain(`lost ${NEW}`);
       expect(told).toContain("records of the client are gone");

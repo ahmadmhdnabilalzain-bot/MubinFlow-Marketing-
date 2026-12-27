@@ -6,6 +6,7 @@ import { marketingPicturesHeld } from "./consent-order";
 import { marketingConsentSettle } from "./consent-record";
 import { marketingMessageKey, MARKETING_STANDING }
   from "./consent-state";
+import { marketingNewestBack } from "./newest-back";
 import type { MarketingStore } from "../ports";
 
 const WORDS = "consent words ";
@@ -18,6 +19,17 @@ const BACK = "sent back ";
 const FILES = "export ";
 const MAKER = "maker ";
 const UNMADE = "unmade ";
+const CEILING = "ceiling ";
+
+/** Something the client sent back still waits to be worked. */
+async function waits(store: MarketingStore, client: string) {
+  const docs = await store.list(client, "document");
+  const posts = await store.list(client, "post",
+    (p) => p.state === "changes-requested");
+  return !docs.ok || !posts.ok
+    || posts.records.length > 0
+    || marketingNewestBack(docs.records.map((r) => r.record)).length > 0;
+}
 
 async function made(store: MarketingStore, client: string, id: string) {
   const post = await store.get(client, "post", id);
@@ -46,10 +58,9 @@ async function handedIn(store: MarketingStore, client: string,
   const docs = await store.list(client, "document", (d) =>
     d.envelope.artifact === of.artifact && d.key === of.key);
   if (!docs.ok) return false;
-  const newest = docs.records.map((r) => r.record.envelope)
-    .sort((a, b) => b.version - a.version)[0];
-  return !!newest && (newest.version > of.version
-    || newest.status !== "changes-requested");
+  return docs.records.length > 0
+    && !marketingNewestBack(docs.records.map((r) => r.record))
+      .some((d) => d.envelope.version === of.version);
 }
 
 type Cause = (subject: string) => Promise<boolean>;
@@ -89,8 +100,8 @@ export async function marketingConsentLift(store: MarketingStore,
   client: string, at: string): Promise<void> {
   const open = await store.list(client, "alarm", (a: MarketingAlarm) =>
     a.kind === "talk-held" && !a.closedAt
-    && [WORDS, ASKS, ORDER, PIECE, MARKS, BACK, FILES, MAKER, UNMADE].some(
-      (s) =>
+    && [WORDS, ASKS, ORDER, PIECE, MARKS, BACK, FILES, MAKER, UNMADE, CEILING]
+      .some((s) =>
       a.subject.startsWith(s)));
   if (!open.ok || !open.records.length) return;
   const all = await marketingConsentSettle(store, client);
@@ -98,7 +109,9 @@ export async function marketingConsentLift(store: MarketingStore,
   const none = await marketingPicturesHeld(store, client) === 0;
   for (const { record, version } of open.records) {
     const s = record.subject;
-    const lifted = [ORDER, PIECE, MARKS].some((x) => s.startsWith(x))
+    const lifted = s.startsWith(CEILING)
+      ? !!record.answer && !await waits(store, client)
+      : [ORDER, PIECE, MARKS].some((x) => s.startsWith(x))
       ? none : s.startsWith(BACK) ? await remade(store, client, s)
       : s.startsWith(MAKER) || s.startsWith(UNMADE)
         ? await handedIn(store, client, s)

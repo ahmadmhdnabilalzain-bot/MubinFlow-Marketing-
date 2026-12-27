@@ -1,0 +1,185 @@
+// A call of the ads order that our side owes (the link, the plan, the
+// creative maker, a campaign writer) and that brings nothing (LEDGER
+// 4un, 5dg): made at most `MARKETING_TALK_ASKS` times in all, then one
+// stored row for the account manager with the order's id. Only the answer
+// goOn buys one more try; stop or settled buys none. A call is counted
+// before it is made, so one a dead process never heard of still counts.
+import { createHash } from "node:crypto";
+import { MARKETING_TALK_ASKS } from "@payroll/contract";
+import {
+  marketingHeldAlarm, marketingHeldOver,
+} from "@payroll/marketing/marketing";
+import { COLL, type AdsRun } from "./ads-core";
+import type { JobEnv } from "./jobs";
+
+/** `place` is `link`, `plan`, `make` or `build-<platform>`. */
+export type AdsAsk = { n: number; go: number; row?: true;
+  /** A call begun and not heard of: the process may have died in it. */
+  open?: true };
+
+const START = "ads-ask ";
+
+export function adsAskSubject(order: string, place: string): string {
+  const whole = `${START}${place} ${order}`;
+  return whole.length <= 80 ? whole : `${START}${place} ${createHash(
+    "sha256").update(order).digest("hex").slice(0, 24)}`;
+}
+
+export const keepAsks = (r: AdsRun) =>
+  r.e.records.put(COLL, `${r.client}/${r.order}`, r.s);
+
+export const askOf = (r: AdsRun, place: string): AdsAsk =>
+  (r.s.asks ??= {})[place] ??= { n: 0, go: 0 };
+
+async function rowOf(r: AdsRun, place: string) {
+  const got = await r.e.host.ports.store.get(r.client, "alarm",
+    `talk-held/${adsAskSubject(r.order, place)}`);
+  if (got.ok) return got.record;
+  if (got.code === "not-found") return undefined;
+  throw new Error(`the ${place} row could not be read`);
+}
+
+/** Counts one call as begun; kept before anything is sent. */
+export async function begin(r: AdsRun, place: string): Promise<void> {
+  const a = askOf(r, place);
+  a.n += 1;
+  a.open = true;
+  await keepAsks(r);
+}
+
+const CUT = "a try was cut off before its end was known";
+
+/** `goOn`: a person bought this one try. `held`: nothing is asked. A try
+ * left open was cut off (the job's lease is ours, so no one else is on
+ * it): where it may not be made again by itself (`again`), or was the
+ * last, or was a person's, the row is raised again. */
+export async function mayAsk(r: AdsRun, place: string, again = true,
+  why = CUT): Promise<"go" | "goOn" | "held"> {
+  const a = r.s.asks?.[place];
+  if (a?.open) {
+    delete a.open;
+    if (!again || a.row || a.n >= MARKETING_TALK_ASKS) {
+      await noAnswer(r, place, why, true);
+      await keepAsks(r);
+      return "held";
+    }
+  }
+  if (!a?.row) return "go";
+  const row = await rowOf(r, place);
+  if (!row) {
+    delete a.row;
+    return "go";
+  }
+  if (row.closedAt || row.answer?.reply?.do === "stop") return "held";
+  const goOns = row.goOns ?? 0;
+  if (goOns <= a.go) return "held";
+  // kept by `begin`, in the one write that marks the try as started
+  a.go = goOns;
+  return "goOn";
+}
+
+/** Reads and sums that cost nothing are never held back. */
+const FREE = ["link", "plan"];
+
+const WHAT: Record<string, string> = {
+  link: "the client's ad accounts are not read",
+  plan: "the plan is not made", make: "the ads are not made" };
+const what = (place: string) => WHAT[place]
+  ?? `the ${place.slice("build-".length)} campaign is not confirmed built`;
+
+/** A begun call brought nothing. After the last one, or at once where
+ * calling again could make a thing twice (`now`), the one row. */
+export async function noAnswer(r: AdsRun, place: string, why: string,
+  now = false): Promise<void> {
+  const a = askOf(r, place);
+  delete a.open;
+  if (!now && !a.row && a.n < MARKETING_TALK_ASKS) return;
+  const tail = `Asked ${a.n} time${a.n === 1 ? "" : "s"}. `
+    + (FREE.includes(place) ? "It is tried at every pass; this row closes "
+      + "when it works." : "Nothing is asked again by itself: answer goOn "
+      + "for one more try, or stop.");
+  const head = `order ${r.order}: ${what(place)}: `;
+  const room = 400 - head.length - tail.length - 2;
+  if (!await marketingHeldAlarm(r.e.host.ports.store, r.client,
+    adsAskSubject(r.order, place), "your ads",
+    `${head}${why.slice(0, room)}. ${tail}`, r.at, "run",
+    "account-manager", undefined, undefined, undefined, r.order)) {
+    throw new Error(`no row could be raised on order ${r.order}`);
+  }
+  a.row = true;
+  a.go = (await rowOf(r, place))?.goOns ?? 0;
+}
+
+/** An answer came: the count starts over and the row closes. */
+export async function heard(r: AdsRun, place: string): Promise<void> {
+  const a = r.s.asks?.[place];
+  if (!a) return;
+  if (a.row && !await marketingHeldOver(r.e.host.ports.store, r.client,
+    adsAskSubject(r.order, place), "the step ran past it", r.at)) {
+    throw new Error(`the ${place} row could not be closed`);
+  }
+  delete r.s.asks![place];
+}
+
+/** A talk of this order already waits for a person: it has its row. */
+async function talkStands(r: AdsRun): Promise<boolean> {
+  const rows = await r.e.host.ports.store.list(r.client, "alarm", (x) =>
+    !x.closedAt && x.subject.startsWith(`talk ${r.order}/`));
+  return rows.ok && rows.records.length > 0;
+}
+
+/** One counted call of ours; null where nothing is asked now. An error
+ * that is the client's to mend (`theirs`), or that a talk already holds,
+ * raises no row of this kind. */
+export async function asked<T>(r: AdsRun, place: string,
+  call: () => Promise<T>, theirs: (x: unknown) => boolean = () => false):
+  Promise<T | null> {
+  if (await mayAsk(r, place) === "held") return null;
+  await begin(r, place);
+  try {
+    const got = await call();
+    await heard(r, place);
+    return got;
+  } catch (x) {
+    const a = askOf(r, place);
+    delete a.open;
+    if (!theirs(x) && !await talkStands(r)) {
+      await noAnswer(r, place, String((x as Error).message));
+    } else if (!a.row) delete r.s.asks![place];
+    throw x;
+  }
+}
+
+/** The link and the plan: tried at every pass, and after the last
+ * failure one row stands until they work. An error that is the client's
+ * to mend or has its own row (`theirs`) raises none. */
+export async function watched<T>(r: AdsRun, place: "link" | "plan",
+  call: () => Promise<T>, theirs: (x: unknown) => boolean): Promise<T> {
+  try {
+    const got = await call();
+    await heard(r, place);
+    return got;
+  } catch (x) {
+    if (theirs(x) || await talkStands(r)) await heard(r, place);
+    else {
+      const a = askOf(r, place);
+      a.n += 1;
+      if (!a.row && a.n >= MARKETING_TALK_ASKS) {
+        await noAnswer(r, place, String((x as Error).message), true);
+      }
+    }
+    throw x;
+  }
+}
+
+/** A closed order asks nothing: its rows close. */
+export async function closeAsks(e: JobEnv, client: string, order: string,
+  at: string): Promise<void> {
+  const rows = await e.host.ports.store.list(client, "alarm", (x) =>
+    !x.closedAt && x.order === order && x.subject.startsWith(START));
+  if (!rows.ok) return;
+  for (const { record } of rows.records) {
+    await marketingHeldOver(e.host.ports.store, client, record.subject,
+      "the order is closed", at);
+  }
+}

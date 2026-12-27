@@ -35,7 +35,9 @@ describe("a set-up lost later", () => {
     expect((await run()).ok).toBe(true);
     expect(await changes()).toBe(0);
     lost = false;
-    store.many = many;
+    // exact optional types: put it back, or take the key away again
+    if (many) store.many = many;
+    else delete store.many;
     expect((await run()).ok).toBe(true);
     expect(await changes()).toBeGreaterThan(0);
   });
