@@ -87,6 +87,8 @@ async function attempt(e: JobEnv, row: JobRow, client: string,
     }
     return { ok: false, code: "failed", message: `no reader for ${row.id}` };
   } catch (x) {
+    // a lock's refusal is no failure: it is waited out, not put in words
+    if ((x as { lockWait?: boolean }).lockWait) throw x;
     return failed(x);
   }
 }

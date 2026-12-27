@@ -37,6 +37,20 @@ function leases() {
   return { store, seen };
 }
 
+/** What the step does before its locked write: a letter filed under its
+ * own key, and a model ask kept once answered, as after a kill. */
+function step() {
+  const letters = new Set<string>();
+  const seen = { runs: 0, asks: 0 };
+  let kept: string | undefined;
+  const before = () => {
+    seen.runs += 1;
+    letters.add("cafe/trend-watch/2026-12-28");
+    kept ??= (seen.asks += 1, "the answer");
+  };
+  return { before, seen, letters };
+}
+
 /** How the job's work meets the lock: it throws, or says it in words. */
 const meets = {
   thrown: (file: string) => async () => {
@@ -74,9 +88,10 @@ describe("a job waiting on a killed server's file lock", () => {
         settings: { retryMinutes: [15], leaseSeconds: 12 },
         host: { ports: { store } } }) as unknown as JobEnv;
       const row = { id: "trend-watch", every: "day" } as unknown as JobRow;
+      const s = step();
       const go = (owner: string) => runSlot(env(owner), row, "cafe",
         "2026-12-28", "trend-watch", "2026-12-28T06:00:00.000Z",
-        "Asia/Dubai", meets[how](file));
+        "Asia/Dubai", async () => { s.before(); return meets[how](file)(); });
       const first = go("worker");
       // past two whole leases: an unrenewed one would have lapsed
       await new Promise((f) => setTimeout(f, 30_000));
@@ -90,6 +105,9 @@ describe("a job waiting on a killed server's file lock", () => {
       expect(await records.get("job-state", "cafe/trend-watch"))
         .toMatchObject({ state: "done", failures: 0 });
       expect(fs.readFileSync(file, "utf8")).toBe("written;");
+      // one run met the lock, one ran after it: nothing is done twice
+      expect(s.seen).toEqual({ runs: 2, asks: 1 });
+      expect(s.letters.size).toBe(1);
       fs.rmSync(dir, { recursive: true, force: true });
     }, 150_000);
 });

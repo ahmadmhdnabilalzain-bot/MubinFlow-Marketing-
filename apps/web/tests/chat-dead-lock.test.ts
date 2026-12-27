@@ -54,7 +54,9 @@ function world() {
       text: r.first!.includes("When are you") ? OPEN : PRICE });
     return { reason: "finished", turns: 1, costMicros: 0, usage: {} };
   } }, { ...chat, services: ["support"] });
+  const tries = { n: 0 };
   const answer = async (text: string) => {
+    tries.n += 1;
     try {
       await withUsage({ job: "INT-intake-demo", dir }, () =>
         session.run({ first: text, emit: (e: { text: string }) =>
@@ -84,7 +86,7 @@ function world() {
   };
   const got = () => turns.filter((t) => t.from === "agent")
     .map((t) => t.text);
-  return { dir, desk, post, got, team };
+  return { dir, desk, post, got, team, tries };
 }
 
 describe("a client's message while a dead server's locks stand", () => {
@@ -116,6 +118,8 @@ describe("a client's message while a dead server's locks stand", () => {
     expect(seen).not.toContain("failed");
     expect(w.team).toEqual([]);
     expect(w.got()).toEqual([PRICE, OPEN]);
+    // m1, then m2 once into the lock and once after it
+    expect(w.tries.n).toBe(3);
     expect((await w.desk.view("demo", "website")).busy).toBe(false);
     fs.rmSync(w.dir, { recursive: true, force: true });
   }, 200_000);

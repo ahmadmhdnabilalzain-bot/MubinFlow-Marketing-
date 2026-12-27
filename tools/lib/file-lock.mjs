@@ -159,17 +159,18 @@ const mine = new Set();
 // one for the process: a copy loaded apart notes into the same place
 const noted = () => (globalThis.__mfLockNotes ??= new AsyncLocalStorage());
 
-/** `run()`, and whether a lock refused any write inside it: told so even
- * where what ran caught the refusal and said something else. */
+/** `run()`, and the lock that refused a write inside it, if one did: told
+ * so even where what ran caught the refusal and said something else. */
 export async function noting(run) {
-  const box = { refused: false };
+  const box = { lock: undefined };
   const outer = noted().getStore();
   try {
     return { got: await noted().run(box, async () => run()), box };
   } catch (e) {
-    throw Object.assign(e, { lockWait: e?.lockWait || box.refused });
+    if (!box.lock) throw e;
+    throw Object.assign(e, { lockWait: true, lock: box.lock });
   } finally {
-    if (outer && box.refused) outer.refused = true;
+    if (outer && box.lock) outer.lock = box.lock;
   }
 }
 
@@ -192,10 +193,10 @@ export function withFile(file, fn, wait = WAIT_MS) {
       : far ? Math.max(wait, JUDGE_MS) : wait;
     if (performance.now() - began >= limit) {
       const box = noted().getStore();
-      if (box) box.refused = true;
+      if (box) box.lock = lock;
       throw Object.assign(new Error(`${file} is held by process ${
         who?.pid ?? 'unknown'}: waited ${limit / 1000}s, `
-        + 'nothing was written'), { lockWait: true });
+        + 'nothing was written'), { lockWait: true, lock });
     }
     pause(ms);
   }
@@ -212,21 +213,33 @@ export function withFile(file, fn, wait = WAIT_MS) {
   }
 }
 
-/** `run()`, run again for as long as a lock refuses it, without holding the
- * process: its lock waits are the only thing retried. A refusal thrown, and
- * one the run caught and answered `{ ok: false }`, count alike. `run` must
- * be safe to run again, as a queued job's step is. */
+/** True where `lock` stands in nobody's way: gone, or its holder dead. */
+const loose = (lock) => {
+  const text = readOr(lock);
+  return text === undefined || free(lock, text);
+};
+
+/** `run()`; where a lock refused it, that lock alone is watched, without
+ * holding the process, until it is free or its holder judged dead, and only
+ * then is `run` run again: nothing before the refused write repeats while
+ * it waits. A refusal thrown, and one the run caught and answered
+ * `{ ok: false }`, count alike. `run` must be safe to run again, as after
+ * a restart. */
 export async function untilFree(run, limit = JUDGE_MS + WAIT_MS) {
   const began = performance.now();
   const over = () => performance.now() - began >= limit;
   for (;;) {
+    let lock;
     try {
       const { got, box } = await noting(run);
-      if (got?.ok !== false || !box.refused || over()) return got;
+      if (got?.ok !== false || !box.lock || over()) return got;
+      lock = box.lock;
     } catch (e) {
       if (!e?.lockWait || over()) throw e;
+      lock = e.lock;
     }
-    await new Promise((done) => setTimeout(done, SERVING_MS));
+    do await new Promise((done) => setTimeout(done, SERVING_MS));
+    while (!loose(lock) && !over());
   }
 }
 

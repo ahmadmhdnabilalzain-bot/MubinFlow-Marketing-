@@ -6,8 +6,7 @@ import {
   type Msg, type Step, type Talk,
 } from "./chat-desk-state";
 import { marketingIsHeldLine } from "@payroll/marketing/marketing";
-import { JUDGE_MS, noting, WAIT_MS }
-  from "../../../../tools/lib/file-lock.mjs";
+import { untilFree } from "../../../../tools/lib/file-lock.mjs";
 import { inTurn } from "../../../../tools/lib/turn-stop.mjs";
 import type {
   DeskDeps, DeskSaid, DeskTurn, Held, Wanted, Why,
@@ -17,20 +16,6 @@ import type {
 const AGAIN = new Set(["agent-refused", "reply-out-of-step",
   "store-failed", "changed", "no-clock", "unavailable", "thrown",
   "hung"]);
-
-/** A file's lock refused the turn: a killed server's, as a rule. */
-const LOCKED = "locked";
-/** For how long from the client's words such a turn is no try. */
-const LOCKED_MS = JUDGE_MS + WAIT_MS;
-/** How soon it is taken up again. */
-const LOCKED_AGAIN_MS = 5_000;
-
-/** The messages stay taken and unanswered: no try, no word, no alarm. */
-async function waitOut(d: DeskDeps, client: string, service: string) {
-  await edit(d.records, client, service, (t) => t.lease?.owner !== d.id
-    ? undefined : { ...t, lease: null, run: null,
-      nextTry: d.now() + LOCKED_AGAIN_MS });
-}
 
 /** The agent said something that answers: the held line does not. */
 const answered = (turns: DeskTurn[]) => turns.some((x) =>
@@ -293,11 +278,11 @@ function attempt(d: DeskDeps, client: string, service: string,
   turn.messages = messages;
   const done = inTurn(Object.assign(turn, { signal: ctl.signal, beat,
     texts: mine.map((m) => m.text), message: messages.at(-1)! }), () =>
-    noting(() => perform(d, client, service, mine, step, () => live,
-      turn))).then(({ got, box }) => got.ok || !box.refused ? got
-    : { ...got, code: LOCKED }).catch((e: unknown): DeskSaid => ({
-    ok: false, code: (e as { lockWait?: boolean })?.lockWait ? LOCKED
-      : "thrown", message: e instanceof Error ? e.message : String(e) }));
+    // a lock left by a killed server is waited out: no try is counted
+    untilFree(async () => live ? perform(d, client, service, mine, step,
+      () => live, turn) : { ok: false, code: "hung" })).catch(
+    (e: unknown): DeskSaid => ({ ok: false, code: "thrown",
+      message: e instanceof Error ? e.message : String(e) }));
   return Promise.race([done, stopped]);
 }
 
@@ -315,11 +300,7 @@ export async function runTalk(d: DeskDeps, client: string,
       await requeue(d, client, service, mine);
       continue;
     }
-    if (said.code === LOCKED && d.now() - mine[0]!.at < LOCKED_MS) {
-      return waitOut(d, client, service);
-    }
-    await finish(d, client, service, mine, said.code === LOCKED
-      ? { ...said, code: "unavailable" } : said, turn);
+    await finish(d, client, service, mine, said, turn);
     if (!said.ok) return;
   }
 }

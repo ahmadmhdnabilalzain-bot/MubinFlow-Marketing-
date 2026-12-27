@@ -5,6 +5,6 @@ export const UNASKED_MS: number;
 export const WAIT_MS: number;
 export const JUDGE_MS: number;
 export function noting<T>(run: () => T | Promise<T>):
-  Promise<{ got: T; box: { refused: boolean } }>;
+  Promise<{ got: T; box: { lock: string | undefined } }>;
 export function untilFree<T>(run: () => T | Promise<T>,
   limit?: number): Promise<T>;
