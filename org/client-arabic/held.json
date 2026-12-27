@@ -917,6 +917,14 @@
    ]
   },
   "social": {
+   "lines.slot-waits": [
+    "Your post for {day} on {platform} waits for your yes. It goes out ",
+    "on the next free day after you answer."
+   ],
+   "lines.slot-script-waits": [
+    "Your video for {day} on {platform} waits for your yes to its ",
+    "script. It goes out on the next free day after you answer."
+   ],
    "lines.not-included": [
     "Not included in your content: {list}."
    ],

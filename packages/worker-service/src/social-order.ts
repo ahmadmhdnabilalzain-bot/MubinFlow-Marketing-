@@ -38,7 +38,7 @@ import { freeChange, hoursSince, reminderDue, silenceApproves }
 import { leftOutLine, socialLine } from "./social-order-lines";
 import { noteChange, promised } from "./social-promise";
 import {
-  monthSilence, moveIfLate, moveLate, showMonth, startMaking, watchWindow,
+  monthSilence, lateYes, tellWaiting, showMonth, startMaking, watchWindow,
 } from "./social-month";
 import type {
   ClientAct, PieceState, SocialFacts, SocialOrderPorts, SocialPiece,
@@ -77,7 +77,7 @@ async function takeAct(c: Ctx, a: ClientAct) {
     && x.status === "waiting");
   if (!p) await busy(c, a);
   if (p && a.kind === "approve") {
-    await moveIfLate(c, p);
+    lateYes(c, p);
     p.status = "approved"; p.approvedBy = "client";
     p.approvedAt = c.at;
     if (p.awaitsYes) await yesGiven(c, p);
@@ -230,6 +230,7 @@ async function watchSilence(c: Ctx) {
     const v = silenceApproves(heard, c.regulated, c.at,
       held?.hours ?? "never");
     if (v) {
+      lateYes(c, p);
       p.status = "approved"; p.approvedBy = "silence";
       p.approvedAt = c.at;
       if (month) {
@@ -367,7 +368,7 @@ async function one(c: Ctx) {
   await showMonth(c);
   await reviseDue(c);
   await watchSilence(c);
-  await moveLate(c);
+  await tellWaiting(c);
   await finish(c, was, allApproved(c));
 }
 
@@ -381,6 +382,7 @@ async function oneByOne(c: Ctx, f: SocialFacts, was: boolean) {
   await makeScripted(c);
   await reviseDue(c);
   await makeNextPiece(c, f);
+  await tellWaiting(c);
   await finish(c, was,
     madeSoFar(c) >= f.count && allApproved(c));
 }
