@@ -15,6 +15,7 @@ import type {
 import * as say from "./ads-order-texts";
 import { adsLine } from "./ads-lines";
 import { forecastPlan } from "./ads-forecast";
+import type { AdsAsk } from "./ads-asks";
 
 export const ORDERS = "ads-order-config";
 export const COLL = "ads-order";
@@ -75,6 +76,8 @@ export type AdsState = { step: AdsStep; since: string;
   agreed?: Partial<Record<AdsPlatform, { aed: number; at: string }>>;
   /** The prints a build was sent with, until it is recorded. */
   building?: Partial<Record<AdsPlatform, string>>;
+  /** The askings of the maker and writers that brought nothing. */
+  asks?: Record<string, AdsAsk>;
   remakes?: Partial<Record<AdsPlatform, number>>;
   /** How often the money is asked again for changed files. */
   moneyAgain?: number;

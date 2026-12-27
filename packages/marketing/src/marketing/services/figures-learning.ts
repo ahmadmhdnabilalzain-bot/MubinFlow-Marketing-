@@ -144,8 +144,10 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     got.version);
     return { ok: false, why: w.ok ? NOT_BOUGHT : "the alarm changed" };
   }
-  // noted only would leave the work held with nothing to prompt anyone
-  if (two && !goOn && !settled) {
+  // noted only would leave the work held with nothing to prompt anyone;
+  // a stop on an ads order's row is the decision, and the row stands
+  const stopped = a.reply?.do === "stop" && subject.startsWith("ads-ask ");
+  if (two && !goOn && !settled && !stopped) {
     return { ok: false, why: "this row holds work: answer with goOn: true "
       + "(one run more) or settled: true (" + (maker
       ? "what was there goes back to the client" : "close the row, work "
@@ -156,7 +158,7 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
       + "settled; nothing was recorded" };
   }
   // a row only noted may still be settled later
-  if (got.record.answer !== undefined && !settled && !goOn
+  if (got.record.answer !== undefined && !settled && !goOn && !stopped
     && !(declared && a.reply)) {
     return { ok: false, why: "the alarm is already answered" };
   }
