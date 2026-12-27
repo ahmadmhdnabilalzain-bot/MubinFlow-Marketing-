@@ -24,6 +24,7 @@ import { rulesOf } from "./silence";
 import type { UnitGate } from "./spend-gate";
 import type { ServicePorts } from "./types";
 import type { SocialRecord } from "./social-order-types";
+import { slotOn } from "./social-calendar";
 
 export const ORDERS = "schedule-order-config";
 
@@ -185,7 +186,7 @@ async function content(d: ScheduleDoors, rec: ScheduleOrderRecord,
   const { regulated } = await d.socialFacts(client, rec.contentOrder);
   const out: ContentPiece[] = [];
   const theirs = await d.files?.theirs?.(client, rec.contentOrder) ?? [];
-  for (const p of sr.pieces) {
+  for (const [i, p] of sr.pieces.entries()) {
     if (!(p.status === "waiting" || p.status === "approved")
       || p.shownAt === undefined || !PLATFORMS.has(p.platform)) continue;
     const names = posted(p);
@@ -200,7 +201,8 @@ async function content(d: ScheduleDoors, rec: ScheduleOrderRecord,
     out.push({ page, theirs, contentOrder: rec.contentOrder,
       id: p.id, platform: p.platform as ContentPiece["platform"],
       caption, fingerprint, shownAt: p.shownAt, regulated, aiMade: true,
-      ...(p.publishAt ? { publishAt: p.publishAt } : {}),
+      // one on file with a day and no time is read by that day
+      publishAt: p.publishAt ?? slotOn(p, i, sr.best).publishAt,
       aiLabelSet: sendsAiLabel(p.platform), media,
       ...(fault ? { mediaFault: fault } : {}),
       approval: p.approvedBy === "client"

@@ -106,10 +106,16 @@ done: ClosedRecord, unread: AdsPlatform[]): Promise<JobRan> {
     done.triedAt = w.at;
     done.tries = (done.tries ?? 0) + 1;
   }
-  if (left.length > 0 && !done.told && Date.parse(w.at)
-    - Date.parse(done.unreadSince!) >= SAID_AFTER_DAYS * 864e5) {
-    await missing(e, w, left, row);
-    done.told = true;
+  // by the third miss the team has its one row; the client hears only
+  // what the closing report lacks, after a week
+  if (left.length > 0 && !done.told && (done.tries ?? 0) >= MAX_TRIES) {
+    await teamRow(e, w, row, `The closed order's last figures from ${
+      names(left)} are not read yet. They are still being tried.`);
+    if (Date.parse(w.at) - Date.parse(done.unreadSince!)
+      >= SAID_AFTER_DAYS * 864e5) {
+      await missing(e, w, left, row);
+      done.told = true;
+    }
   }
   await e.records.put(CLOSED, w.key, done);
   return { job: w.job, slot: "closed", state: left.length === 0 ? "done"
@@ -117,16 +123,23 @@ done: ClosedRecord, unread: AdsPlatform[]): Promise<JobRan> {
     ...(left.length ? { why: `not read yet: ${left.join(", ")}` } : {}) };
 }
 
+const names = (xs: AdsPlatform[]) =>
+  xs.map((x) => PLATFORM_NAMES[x].en).join(", ");
+
+type Closed = { client: string; order: string; at: string };
+
+const teamRow = (e: JobEnv, w: Closed, row: string, why: string) =>
+  fileMatter(e, row, { client: w.client, order: w.order, kind: "ads-held",
+    at: w.at, reasons: [why] });
+
 /** Said plainly, once: which platforms' last figures are missing. */
-async function missing(e: JobEnv, w: { client: string; order: string;
-  at: string }, left: AdsPlatform[], row: string) {
-  const names = left.map((x) => PLATFORM_NAMES[x].en).join(", ");
+async function missing(e: JobEnv, w: Closed, left: AdsPlatform[],
+  row: string) {
   await queueClientMessage(e, { client: w.client, kind: "stage", at: w.at,
-    key: `ads/${w.order}/closed-unread`, ...lastUnreadWords(names) });
-  await fileMatter(e, row, { client: w.client, order: w.order,
-    kind: "ads-held", at: w.at, reasons: [`The closed order's last figures `
-      + `from ${names} are not read and the client was told so. Read them `
-      + "in the ad account."] });
+    key: `ads/${w.order}/closed-unread`, ...lastUnreadWords(names(left)) });
+  await teamRow(e, w, row, `The closed order's last figures from ${
+    names(left)} are not read and the client was told so. Read them in the `
+    + "ad account.");
 }
 
 /** Every closed ads order of a client, paused where it still runs. */

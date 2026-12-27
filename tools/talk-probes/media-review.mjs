@@ -14,11 +14,13 @@ import { step } from './plant.mjs';
 import { seatsSay } from '../lib/had-testkit.mjs';
 import { endsHeld } from './held-end.mjs';
 
-// Under the lift walk the finding is one of taste, so the seats are asked.
-// Elsewhere it is hard: no "stands" lifts it, and only a new make ends it.
+// Under the lift walk, and where MEDIA_FINDING=taste, the finding is one of
+// taste, so the seats are asked. Elsewhere it is hard: no "stands" lifts it,
+// and only a new make ends it.
+const tasted = () => process.env.MEDIA_FINDING === 'taste';
 const found = (finding, kind) => `Findings: {"findings": [{"finding": "${
   finding}", "kind": "${kind}"}]}\n`;
-const said = () => (seatsSay.walk
+const said = () => (seatsSay.walk || tasted()
   ? [found('the light is flat', 'light'), 'The light is flat.\n']
   : [found('a hand with six fingers', 'defect'),
     'The hand has six fingers.\n']);
@@ -72,16 +74,27 @@ export default async function probe() {
     says: 'lifts nothing here|was not lifted and is to be met' }], asks: [2, 1],
   open: 0 };
   // released and asked afresh, the second side is asked twice as well
-  endsHeld({ stop: held, late: { ...held, asks: [2, 2] }, quiet: held },
-    () => { verdict = 'pass'; take = 'a new make'; });
+  if (!tasted()) {
+    endsHeld({ stop: held, late: { ...held, asks: [2, 2] }, quiet: held },
+      () => { verdict = 'pass'; take = 'a new make'; });
+  }
+  // once a taste finding is lifted, the command asks nothing more about an
+  // unchanged take (media-judged.mjs sameAsLast); mediaTalk alone would
+  let passed;
+  const again = async (...args) => {
+    if (passed) return passed;
+    const got = await run(...args);
+    if (tasted() && !got.gate.length) passed = got;
+    return got;
+  };
   const never = await step(() => run(Array(times).fill('returned'), t, kept),
     (n) => n.gate.join('; '), () => {
       times = 1;
       // `fresh`: the maker's new take is handed in by the same command
       if (process.env.TALK_PLANT === 'fresh') {
-        return run(['returned'], t, kept, 'another take');
+        return again(['returned'], t, kept, 'another take');
       }
-      return run([verdict], t, kept, take);
+      return again([verdict], t, kept, take);
     });
   if (!late) assert.match(never.gate.join(), /ruling of talk .* stops/);
   // the talk as the last command left it

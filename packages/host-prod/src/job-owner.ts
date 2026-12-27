@@ -2,6 +2,7 @@
 // (INT-social-<order>, INT-comments-<order>, INT-<order>) or its client
 // (INT-intake-<client> and the like), or is the job record's number. An
 // owner not found is never our own client by default (LEDGER 5ef).
+import { apart } from "./each-record";
 import { jobNorm, orderJobNames }
   from "@payroll/marketing-worker-service";
 import { ownOrderClient }
@@ -41,11 +42,15 @@ export async function clientNamed(h: ProdHost, name: string):
   }
   const all = await h.ports.store.operatorViewClientIds();
   if (!all.ok) throw new Error("the clients could not be listed");
+  let named: string | undefined;
   for (const client of all.clients) {
-    const file = await h.ports.store.get(client, "client-file", client);
-    if (file.ok && file.record.number === name) return client;
+    await apart(h, client, { kind: "client-file", id: client }, async () => {
+      const file = await h.ports.store.get(client, "client-file", client);
+      if (file.ok && file.record.number === name) named = client;
+    });
+    if (named) break;
   }
-  return undefined;
+  return named;
 }
 
 /** The one client whose job this is; undefined where none, or more than
@@ -58,7 +63,9 @@ export async function ownerOfJob(h: ProdHost, job: string):
   if (!all.ok) throw new Error("the clients could not be listed");
   const found: string[] = [];
   for (const client of all.clients) {
-    if (await holds(h, client, job)) found.push(client);
+    await apart(h, client, { kind: "job-owner", id: client }, async () => {
+      if (await holds(h, client, job)) found.push(client);
+    });
   }
   return found.length === 1 ? found[0] : undefined;
 }

@@ -19,6 +19,7 @@ import { bareCarousel, dropsSlides } from './social-order-picture.mjs';
 import { directStep, reworded } from './social-direct.mjs';
 import { talkProblems } from './talks.mjs';
 import { lockStep } from './social-lock.mjs';
+import { pieceMade } from './social-order-design.mjs';
 import { sameScript, scriptOf } from './social-order-script.mjs';
 import {
   SCRIPT_KEPT, DESIGNED, roundOf, sameDesign
@@ -53,8 +54,10 @@ export function clientSeams(k) {
       const w = written(c, o, p.id);
       if (!isFilm(w)) {
         // every slide is drawn again over the kept art: nothing bought
-        const r = await picture(c, o, p.id, w, artOf(c, o, p.id, p));
-        return { ...p, files: r.files, design: designOf(w, r) };
+        // a design that failed left no art: the kept take is laid again
+        const { got: r } = await pieceMade(() => picture(c, o, p.id, w,
+          p.design?.failed ? undefined : artOf(c, o, p.id, p)));
+        return r ? { ...p, files: r.files, design: designOf(w, r) } : p;
       }
       const film = await filmOf(c, o, p.id, w);
       return { ...p, film, files: filesOf(p.id, film) };

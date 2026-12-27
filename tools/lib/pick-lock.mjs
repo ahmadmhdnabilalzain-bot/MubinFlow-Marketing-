@@ -12,7 +12,6 @@ import { approvalStands, buildOf, buildRecordOf, versionFaults }
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileHeldIn, rowGoneIn } from './held-file.mjs';
-import { jobName } from './job-name.mjs';
 import { heldRow } from './held-row.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { keepShown } from './option-keep.mjs';
@@ -100,15 +99,17 @@ const takenBack = (order, a) => (order.remakes ?? []).some((r) =>
   r.artifact === 'website-build' && Date.parse(a.at) <= Date.parse(r.at));
 
 /** An approval that no longer counts is never a silent stop: one row. */
-function sayStale(file) {
+function sayStale(file, job) {
   const order = JSON.parse(fs.readFileSync(file, 'utf8'));
   const dir = path.dirname(file);
   if (!order.approved || order.delivered || order.live === true
     || approvalStands(order)) return rowGoneIn(dir, AGAIN);
-  // a file that names no job yet is named by its folder, as other rows are
-  return fileHeldIn(dir, heldRow({ order: order.jobNumber ?? order.orderId
-    ?? jobName(dir),
-    matter: AGAIN, seat: 'account-manager', at: new Date().toISOString(),
+  const of = order.jobNumber ?? job ?? order.orderId;
+  if (!of) {
+    throw new Error(`${file}: a row on this order names its job`);
+  }
+  return fileHeldIn(dir, heldRow({ order: of, matter: AGAIN,
+    seat: 'account-manager', at: new Date().toISOString(),
     why: 'the client\'s approval does not name the newest build: ask them '
       + 'to approve this version again' }));
 }
@@ -119,9 +120,9 @@ const AGAIN = 'approve-again';
  * from its hosting record unless it says "no host yet" (that order
  * waits at the hosting step and is handed over as a zip). Records the
  * file already carries are left as they are. */
-export function takeClientActs(file, acts) {
+export function takeClientActs(file, acts, job) {
   const taken = takeActs(file, acts);
-  sayStale(file);
+  sayStale(file, job);
   return taken;
 }
 

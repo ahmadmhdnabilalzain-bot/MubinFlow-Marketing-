@@ -76,7 +76,7 @@ const FLOORS = Object.fromEntries(['floor-all.mjs', 'floor-gate.mjs']
   .map((f) => [f, [f, /holdRuled\(a, v\.talk\)/]]));
 // the beats' hold goes the same way
 FLOORS['lib/judge-held.mjs'] = ['lib/judge-held.mjs',
-  /holdRuled\(\{ out, job, kind, subject \}, talk\)/];
+  /holdRuled\(\{ out, job, kind, subject \}, talk, seats\)/];
 // and the concept preview, which prints no verdict
 FLOORS['lib/make-preview.mjs'] = ['lib/make-preview.mjs',
   /root: deps\.jobsRoot \}, v\.talk\)/];

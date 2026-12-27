@@ -170,7 +170,11 @@ function previewDue(order, conceptDoc, readDoc) {
   const rec = list(order.records).findLast((r) =>
     r.artifact === 'concept-preview');
   if (!rec) return true;
-  const had = rec.files?.[0] ? readDoc?.(rec.files[0]) : null;
+  let had = null;
+  try { had = rec.files?.[0] ? readDoc?.(rec.files[0]) : null; } catch {
+    // unreadable is told below: it is never "not needed"
+  }
+  if (rec.files?.[0] && readDoc && !had) return true;
   const now = conceptDoc ? conceptFingerprint(list(
     conceptDoc.body?.landingConcepts)) : null;
   return had && now ? had.body?.fingerprint !== now : false;
