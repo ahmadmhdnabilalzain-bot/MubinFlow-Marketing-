@@ -15,6 +15,7 @@ import { fileFor, serve } from './site-qa-serve.mjs';
 import { pictureAtRest, STEADY } from './page-at-rest.mjs';
 import { readPage } from './page-seen-read.mjs';
 import { codeOf, otherwise } from './page-seen-code.mjs';
+import { looked } from './page-seen-retry.mjs';
 import { statesOf } from './page-seen-states.mjs';
 import { keepLook, keptLook } from './page-seen-shelf.mjs';
 import { whereDiffers } from './page-seen-where.mjs';
@@ -252,34 +253,10 @@ export async function seenOf(dir, { keep, lanes = LANES,
   if (had) return had;
   const site = await serve(root);
   try {
-    return await looked({ site, root, pages, files, keep, lanes, taking });
+    return await looked(() => lookOnce(
+      { site, root, pages, files, keep, lanes, taking }));
   } finally {
     await site.close();
-  }
-}
-
-/** A browser that failed, not a page: a fresh one may well answer. */
-const BROKE = new RegExp('Protocol error|(page|context|browser) has been '
-  + 'closed|Timeout|crash', 'i');
-const TRIES = 3;
-
-/** The look, with a fresh browser each time the last one failed. */
-async function looked(job) {
-  for (let n = 1; ; n += 1) {
-    try {
-      return await lookOnce(job);
-    } catch (e) {
-      const said = e.message.split('\n')[0];
-      // a page that never comes to rest is the page's own answer
-      if (e.unrested) return { cannot: said };
-      if (!BROKE.test(said)) {
-        return { cannot: `a page would not open: ${said}` };
-      }
-      if (n === TRIES) {
-        return { cannot: `the browser failed ${TRIES} times: ${said}` };
-      }
-      console.log(`the browser failed (${n} of ${TRIES}), a new one: ${said}`);
-    }
   }
 }
 
