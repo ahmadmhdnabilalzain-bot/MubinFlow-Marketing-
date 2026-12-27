@@ -24,6 +24,7 @@ import { roundMeter, ROUNDS } from './logo-rounds.mjs';
 import { letterName } from './lettering-pick.mjs';
 import { atHome } from './talk-home.mjs';
 import { talksAt, upSeats } from './judge-talk.mjs';
+import { orderRows } from './held-rows.mjs';
 import { keepJson, readKept } from './talks.mjs';
 
 const ACTIONS = ['logo-mark'];
@@ -215,6 +216,14 @@ async function falRun({ job, dir, maxUsd, op, planId, files, call }) {
     paidRecords: got.record ? [got.record] : [] };
 }
 
+/** A send of this order with no answer ends the set being made: no
+ * symbol is chosen without the picture that was paid for. */
+function noneLost(dir, job) {
+  const row = dir && orderRows(path.join(dir, 'order.json'), job)
+    .find((r) => r.lost);
+  if (row) throw new Error(row.why);
+}
+
 /** One candidate: the loop writes the prompt from the built request,
  * the render port is the fal call. One seed a candidate, so a prompt
  * the review leaves as it was is not paid for twice. */
@@ -294,6 +303,7 @@ export function picturePort({ job, dir, maxUsd, model, d = {} }) {
         words = x?.words;
         if (x?.call) calls.set(request.id, x.call);
       } });
+    noneLost(dir, job);
     const last = [...drawn.keys()].at(-1) ?? words;
     if (last) passed.set(request.id, last);
     return { bytes: r.content, costUsd };

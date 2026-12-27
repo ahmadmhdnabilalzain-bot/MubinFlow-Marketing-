@@ -30,3 +30,9 @@ export function jobDir(root, job) {
   const hit = fs.readdirSync(base).find((n) => n.startsWith(`${job}-`));
   return hit ? path.join(base, hit) : null;
 }
+
+/** The job number the gateway takes (4la): an agency job number as it
+ * is, else an internal one; the order id in the folder keeps it order
+ * work (4ys). */
+export const gateJob = (job) => (/^C-\d{4}-J\d{3}$/.test(job) ? job
+  : `INT-${job.toLowerCase().replace(/[^a-z0-9-]+/g, '-')}`);
