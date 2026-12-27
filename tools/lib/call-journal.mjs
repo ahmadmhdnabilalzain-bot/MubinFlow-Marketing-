@@ -4,7 +4,7 @@
 // content (files and bytes by their hash), the scope, and how many times
 // that same request was made before in this run. A failed call, thrown
 // or returned as `ok: false`, files nothing and is asked again.
-import { keptPaid } from './needed-file.mjs';
+import { boughtBytes, keepBought, keptPaid } from './needed-file.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -55,8 +55,12 @@ export function journaled(dir, scope, call) {
     const n = seen.get(same) ?? 0;
     seen.set(same, n + 1);
     const file = path.join(dir, `${same.slice(0, 32)}-${n}.json`);
-    const had = keptPaid(file, 'journalled answer', { dir },
-      (bytes) => JSON.parse(bytes.toString('utf8'), unpack));
+    // a bought picture noted as such: deleted, it is held, not bought anew
+    const paid = scope === 'image';
+    const look = paid ? boughtBytes : keptPaid;
+    const kept = look(file, 'journalled answer', { dir });
+    const had = kept === null ? null
+      : JSON.parse(kept.toString('utf8'), unpack);
     if (had !== null) {
       onReplay.forEach((told) => told(req));
       return had;
@@ -68,7 +72,9 @@ export function journaled(dir, scope, call) {
       return answer;
     }
     fs.mkdirSync(dir, { recursive: true });
-    writeAtomic(file, JSON.stringify(answer, pack));
+    const text = JSON.stringify(answer, pack);
+    if (paid) keepBought(file, text);
+    else writeAtomic(file, text);
     return answer;
   };
 }

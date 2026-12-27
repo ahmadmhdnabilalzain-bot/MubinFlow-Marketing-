@@ -36,7 +36,7 @@ export async function releaseFaults(ids) {
     await each(ids.flatMap((id) => ['late1', 'late2', 'quiet1']
       .map((mode) => [id, mode])), 3, async ([id, mode]) => {
       const why = walkFault(await planted(id, mode), mode);
-      if (why) faults.push(`${id} ${mode}: ${why.slice(0, 80)}`);
+      if (why) faults.push(`${id} ${mode}: ${why}`);
     });
   } finally {
     if (was === undefined) delete process.env.TALK_CLOCK;

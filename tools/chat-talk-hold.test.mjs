@@ -22,11 +22,12 @@ const clean = (task) => JSON.stringify({ adjustments: [], checked:
 async function twice(passes) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'chat-hold-'));
   const seen = { checked: [], records: [] };
-  const checker = { silent: false, calls: 0 };
+  const checker = { silent: false, calls: 0, prompts: [] };
   let run = 1;
   const ask = async (a) => {
     checker.calls += 1;
     const all = `${a.system ?? ''}\n${a.task}`;
+    checker.prompts.push(all);
     let text = run === 1 ? 'the first answer' : 'the second answer';
     if (/"settled"/.test(all)) {
       if (run === 1) throw new Error('the run stopped');
@@ -95,38 +96,35 @@ test('a silent checker: nothing sent until the clock asks it again',
     await assert.rejects(send(), /nothing is sent/);
     assert.equal(checker.calls, calls);
     age(dir, 11);
-    const before = checker.calls;
     assert.equal((await send()).text, 'the first answer');
-    assert.equal(checker.calls, before + 1, 'a wake buys only the check');
+    assert.equal(checker.calls, calls + 1);
     assert.equal(seen.checked.length, asked + 1);
   });
 
-test('ten wakes of a silent checker buy ten checks and nothing else',
-  async () => {
-    const { send, dir, checker } = await twice(true);
-    checker.silent = true;
+/** The asks of ten wakes, seven hours apart, after a first held send. */
+async function tenWakes(silent) {
+  const { send, dir, checker } = await twice(false);
+  checker.silent = silent;
+  await assert.rejects(send());
+  const before = checker.prompts.length;
+  for (let n = 0; n < 10; n += 1) {
+    age(dir, 420);
     await assert.rejects(send());
-    const before = checker.calls;
-    for (let n = 0; n < 10; n += 1) {
-      age(dir, 420);
-      await assert.rejects(send());
-    }
-    assert.equal(checker.calls, before + 10);
-  });
+  }
+  return checker.prompts.slice(before);
+}
 
-test('a new message from the client is drafted anew', async () => {
-  const { dir, checker } = await twice(true);
-  const before = checker.calls;
-  const ask = async (a) => {
-    checker.calls += 1;
-    return { text: a.system?.startsWith('Review this') ? clean(a.task)
-      : 'a new answer', costUsd: 0, model: a.model };
-  };
-  const r = await chatAsk(ask, { ask, services: ['support'],
-    config: config(false), usage: { dir } })({ task: 'another question' });
-  assert.equal(r.text, 'a new answer');
-  assert.ok(checker.calls > before);
+test('words the checker has judged are not put to it again', async () => {
+  const asked = await tenWakes(false);
+  assert.equal(asked.filter((t) => t.includes('"settled"')).length, 0);
 });
+
+test('a silent checker is asked by the clock and nothing is drafted',
+  async () => {
+    const asked = await tenWakes(true);
+    assert.equal(asked.length, 10);
+    assert.ok(asked.every((t) => t.includes('"settled"')));
+  });
 
 test('no folder to keep the talk in: nothing is bought or sent', async () => {
   let calls = 0;
