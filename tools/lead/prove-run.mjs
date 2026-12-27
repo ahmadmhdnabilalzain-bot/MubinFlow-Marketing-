@@ -25,12 +25,15 @@ export function countsOf(text) {
   const vit = (k) => lines.map((l) => Number(l.match(
     new RegExp(`(\\d+) ${k}`))?.[1] ?? 0));
   const both = (a, b) => sum([...tap(a), ...vit(b)]);
+  // an order walk's cases are no tests: they are counted apart
+  const orders = [...plain.matchAll(/^ORDER CASES (\d+), FAILED (\d+)/gm)];
   return {
-    tests: sum([...tap('tests'), ...tap('cases'),
-      ...[...plain.matchAll(/^ORDER CASES (\d+),/gm)]
-        .map((m) => +m[1]), ...lines.flatMap((l) =>
+    tests: sum([...tap('tests'), ...lines.flatMap((l) =>
       [...l.matchAll(/\((\d+)\)/g)].map((m) => Number(m[1])))]),
-    pass: both('pass', 'passed'), fail: both('fail', 'failed'),
+    cases: sum([...tap('cases'), ...orders.map((m) => +m[1])]),
+    casesFailed: sum(orders.map((m) => +m[2])),
+    pass: sum([...tap('pass'), ...vit('passed'), ...vit('expected fail')]),
+    fail: both('fail', 'failed'),
     skipped: both('skipped', 'skipped'), todo: both('todo', 'todo'),
     todos: [...plain.matchAll(/^\s*(?:not )?ok \d+ - (.*?) # TODO/gm)]
       .map((m) => m[1]),
@@ -83,16 +86,21 @@ export async function runPart(part, tree, out, env = {}) {
     return { status: 'NOT RUN', why: cut ? `cut at ${part.limit} s`
       : 'killed', code, seconds, log, ...counts };
   }
-  const ok = code === 0 && !counts.fail;
+  // every test passed, failed or is named as skipped or to do
+  const lost = part.rows || counts.tests === undefined ? 0
+    : counts.tests - (counts.pass ?? 0) - (counts.fail ?? 0)
+      - (counts.skipped ?? 0) - (counts.todo ?? 0);
+  const ok = code === 0 && !counts.fail && !counts.casesFailed && lost <= 0;
   // red only for what this machine lacks is never a pass
   if (!ok && part.machine && machineOnly(text, part.machine.tests)) {
     return { status: 'NOT RUN', why: `machine: judged by GitHub's run, job `
       + part.machine.job, code, seconds, log, ...counts };
   }
   // a part made of a list never passes on an empty one
-  if (ok && part.list && !counts.tests) {
+  if (ok && part.list && !counts.tests && !counts.cases) {
     return { status: 'NOT RUN', why: 'says no case ran', code, seconds,
       log, ...counts };
   }
-  return { status: ok ? 'PASS' : 'FAIL', code, seconds, log, ...counts };
+  return { status: ok ? 'PASS' : 'FAIL', code, seconds, log, ...counts,
+    ...lost > 0 && { why: `${lost} test(s) neither passed nor named` } };
 }

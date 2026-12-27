@@ -5,6 +5,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { it } from "vitest";
+import { marketingRound } from "@payroll/marketing/marketing";
 import { recordSocialAct } from "@payroll/marketing-worker-service";
 import { listQueue, finishItem } from "../src/team-queue";
 import { answerAlarm } from "../../worker-service/src/figures-alarm";
@@ -79,6 +80,7 @@ async function teamTurn(x: World) {
   for (const a of await openAlarms(x)) {
     await answerAlarm({ store, now: x.h.time.iso } as never, CLIENT,
       a.kind, a.subject, { kind: "action", goOn: true,
+        round: marketingRound(a),
         words: "The seat is back: go on with it." },
       "operations-manager");
   }

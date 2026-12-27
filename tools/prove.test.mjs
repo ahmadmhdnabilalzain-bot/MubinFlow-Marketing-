@@ -86,7 +86,7 @@ test('a list that ran no case does not pass', async () => {
     { ...node('some', 'console.log("# cases 2\\n# cases 3")'), list: true },
   ], out, out, quiet);
   assert.deepEqual([none.status, none.why], ['NOT RUN', 'says no case ran']);
-  assert.deepEqual([some.status, some.tests], ['PASS', 5]);
+  assert.deepEqual([some.status, some.cases], ['PASS', 5]);
 });
 
 test('a named file or script that is not there is loud', () => {
@@ -179,3 +179,19 @@ test('each one-yes road is its own part, with no default limit', () => {
   assert.ok(!parts.some((p) => p !== yes
     && p.cmd?.includes('tools/paid-yes-logo.test.mjs')));
 });
+
+test('order cases are counted apart, and a test unaccounted fails',
+  async () => {
+    const c = countsOf('      Tests  12 passed (12)\n'
+      + 'ORDER CASES 6, FAILED 0\n');
+    assert.deepEqual([c.tests, c.pass, c.cases, c.casesFailed],
+      [12, 12, 6, 0]);
+    const run = (name, out) => runPart(node(name,
+      `process.stdout.write(${JSON.stringify(out)})`), '.', dir());
+    assert.equal((await run('short', '# tests 3\n# pass 2\n')).status,
+      'FAIL');
+    assert.equal((await run('named', '# tests 3\n# pass 2\n# todo 1\n'))
+      .status, 'PASS');
+    assert.equal((await run('order', 'ORDER CASES 2, FAILED 1\n')).status,
+      'FAIL');
+  });

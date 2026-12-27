@@ -2,7 +2,7 @@
 // against main's, by name.
 import { execFileSync } from 'node:child_process';
 
-const COLS = ['tests', 'pass', 'fail', 'skipped', 'todo', 'seconds'];
+const COLS = ['cases', 'tests', 'pass', 'fail', 'skipped', 'todo', 'seconds'];
 
 /** `asked` of `known` parts: a partial run says so. */
 export function tableOf(hash, rows, known = rows.length) {
