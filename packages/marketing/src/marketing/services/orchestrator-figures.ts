@@ -3,7 +3,8 @@
 // each week the analyst's learning note. They are steps like the rest:
 // one task each, made once, and closed when the record says it is done.
 import { createHash } from "node:crypto";
-import { marketingAlarmKey, type MarketingAlarm } from "@payroll/contract";
+import { marketingAlarmKey, type MarketingAlarm }
+  from "@payroll/contract";
 import {
   marketingIsoWeekOf, type MarketingStep,
 } from "@payroll/engine/marketing";
@@ -95,6 +96,9 @@ export async function marketingFigureSteps(ops: MarketingStoreOps,
       marketingAlarmOfStep(open, t.record.key) === a);
     let key = before?.record.key?.replace(/-ask\d+$/, "")
       ?? marketingAlarmStepKey(a);
+    // a held reply is never sent up: past its deadline it is a person's,
+    // no agent is asked again and the row stays open for them
+    if (a.draft && now >= a.answerBy) continue;
     if (a.draft) {
       const n = await marketingAskDue(ops, client, key, now);
       if (n === null) continue;
