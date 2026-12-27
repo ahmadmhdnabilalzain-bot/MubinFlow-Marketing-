@@ -82,7 +82,7 @@ export async function syncBuild(h: ProdHost, s: Sync): Promise<void> {
     // not marked done: the next pass files it again from this copy
     keepDoc(s, built.n, doc);
     await heldRow(h, s.client, `build-filing ${s.job}`, "your website",
-      `Build ${s.job} is not filed for review.`, refused);
+      `Build ${s.job} is not filed for review.`, refused, s.job);
     await tellOnce(h, s.client, `filing:${key}:${built.stamp}`,
       ["build-not-filed", s.job.toLowerCase()],
       `build not filed for review, ${key}: ${refused}`);
