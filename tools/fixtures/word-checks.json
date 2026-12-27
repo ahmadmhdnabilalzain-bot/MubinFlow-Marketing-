@@ -32,6 +32,8 @@
     "paid file or kept record is not whole); no word of a person's.",
     "tools/lib/lift-seat.mjs: cuts whole lines of marks code asked a",
     "review to carry (verdict, version, taste). No word drops a fault.",
+    "tools/lib/page-seen-retry.mjs: reads the browser's error words to",
+    "try a fresh browser; no word of a page or a person.",
     "tools/lib/page-seen.mjs: reads the browser's own error words to",
     "try a fresh browser; no word of a page or a person."
   ],
@@ -41,6 +43,7 @@
     "tools/lib/page-review-talk.mjs",
     "tools/lib/page-seen-code.mjs",
     "tools/lib/page-seen.mjs",
+    "tools/lib/page-seen-retry.mjs",
     "tools/lib/page-seen-states.mjs",
     "tools/lib/social-film-kept.mjs",
     "tools/lib/social-held.mjs",
