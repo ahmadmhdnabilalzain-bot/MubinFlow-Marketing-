@@ -32,7 +32,7 @@ function world() {
   };
   const open = () => [...kept.values()]
     .filter((a) => !a.answer && !a.closedAt);
-  return { hold, reply, rec, open, all: kept };
+  return { e, hold, reply, rec, open, all: kept };
 }
 
 describe("a hold after go-on", () => {
@@ -61,3 +61,31 @@ describe("a hold after go-on", () => {
     expect(w.all.size).toBe(1);
   });
 });
+
+describe("an ordinary hold that comes back", () => {
+  it("never has two open rows for one matter", async () => {
+    const w = world();
+    const plain = { order: "o1", matter: "logo/brief", why: "held",
+      at: "2026-12-21T08:00:00Z" };
+    const rec: Pick<OrderRecord, "held"> = {};
+    const hold = (at: string, more: object = {}) => holdRun(w.e,
+      "demo-bakery", "o1", rec, { ok: false, code: "held", message: "",
+        held: [{ ...plain, ...more }] }, at);
+    const one = () => expect(w.open()).toHaveLength(1);
+    await hold("2026-12-21T08:00:00.000Z");
+    await hold("2026-12-21T09:00:00.000Z");
+    one();
+    // answered and released, then held again: a new row, the only open one
+    Object.assign(w.open()[0]!, { answer: { words: "done",
+      by: "account-manager" } });
+    delete rec.held;
+    await hold("2026-12-21T10:00:00.000Z");
+    await hold("2026-12-21T11:00:00.000Z");
+    one();
+    // the row's words changed: the older open row closes itself
+    await hold("2026-12-21T12:00:00.000Z",
+      { at: "2026-12-21T12:00:00Z", history: true });
+    one();
+  });
+});
+

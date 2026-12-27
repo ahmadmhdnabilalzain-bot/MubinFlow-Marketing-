@@ -469,9 +469,8 @@ for (const road of ['make', 'senior']) {
         assert.equal(open(now), true);
         assert.match(now.figures, /Answered before: "go on with it"/);
         assert.ok(now.history.some((h) => h.answer), 'the answer is kept');
-        // the world's clock is past the answer, the first row's is not ours
-        assert.notEqual(now.answerBy, alarm.answerBy, 'a new deadline');
-        assert.ok(now.answerBy > '2026-12-21T09:00:00', now.answerBy);
+        assert.equal(now.answerBy, alarm.answerBy, 'its deadline stands');
+        assert.equal(now.escalatedAt, undefined, 'it can be sent up again');
       }
     });
 }

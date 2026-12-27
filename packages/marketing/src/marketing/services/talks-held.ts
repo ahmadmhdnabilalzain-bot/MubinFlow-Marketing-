@@ -60,8 +60,6 @@ function broughtUp(was: MarketingAlarm, now: MarketingAlarm) {
     delete kept.escalatedAt;
     delete kept.escalatedTo;
   }
-  // after an answer, a deadline from now, not one long past
-  if (was.answer) kept.answerBy = now.answerBy;
   return { ...kept, figures: now.figures, clientWords: now.clientWords,
     ...history.length ? { history } : {},
     ...now.waitsOn ? { waitsOn: now.waitsOn } : {} };
