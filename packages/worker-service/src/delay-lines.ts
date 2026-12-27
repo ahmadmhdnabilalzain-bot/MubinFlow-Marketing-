@@ -182,8 +182,9 @@ const stillTrying = async (e: JobEnv, client: string, base: string,
 async function firstLine(e: JobEnv, client: string, base: string,
   t: Trouble, m: Kept) {
   if (await send(e, client, m.job, base, t.at,
-    t.first ?? named("delay.short", m), { promises: true, what: m.what,
-    waits: t.waits })) {
+    t.first ?? named("delay.short", m), { what: m.what, waits: t.waits,
+    // a step's own line promises no further one unless it says so
+    promises: t.promises === true || !t.first })) {
     m.told = true;
   }
 }
