@@ -35,7 +35,8 @@ function world(after, { onSecond = false } = {}) {
     }
     if (i.kind === 'rule') return { stands: false, words: ORDER };
     if (i.kind === 'have') return { confirmed: true, words: 'I have it.' };
-    if (i.question === ORDER) {
+    // the ruled ask holds the ruling, then the work it refused
+    if (i.ruling && i.question.startsWith(ORDER)) {
       acted = true;
       return { confirmed: true, words: 'Cut.' };
     }
