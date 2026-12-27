@@ -112,8 +112,8 @@ export function createService(o: ServiceOptions) {
     // share is added to what the period has used
     const used = await runsIn(host.ports, w.client, w.period) ?? 0;
     const r = await host.walk({ client: w.client, period: w.period, owner,
-      parallel: p, maxRuns: Math.min(settings.runsPerPeriod,
-        used + Math.min(settings.runsPerTurn, left)),
+      parallel: p, maxRuns: used + Math.min(settings.runsPerTurn, left),
+      periodRuns: settings.runsPerPeriod,
       maySpend: gate });
     keep.hb.running = keep.hb.running.filter((x) => x.client !== w.client);
     await records.put("served", w.client, { at: since });

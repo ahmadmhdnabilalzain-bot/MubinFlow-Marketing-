@@ -19,6 +19,10 @@ const moment = () => ({ does: 'the picture settles gently into place',
   phone: 'the same on a tap', reduced: 'it stands still', study: IDS[1],
   figure: figureOf(IDS[1]) });
 
+// the verdict is in words, as the task asks: the talk's yes is read there
+const REVIEWED = { score: 95, adjustments: [],
+  words: 'It holds as planned; I have nothing to add.' };
+
 const ANSWERS = [
   ['Before any technique', () => ({ feel: 'warm', do: ['look closer'] })],
   ['Choose by meaning', () => selectionOf(entries())],
@@ -28,8 +32,8 @@ const ANSWERS = [
   ['State what you take', () => ({ taken: IDS.map(move) })],
   ['Name the four moments', () => ({ moments: Object.fromEntries(MOMENTS
     .map((m) => [m, moment()])) })],
-  ['You did not write this module', () => ({ score: 95, adjustments: [] })],
-  ['You did not write this plan', () => ({ score: 95, adjustments: [] })],
+  ['You did not write this module', () => REVIEWED],
+  ['You did not write this plan', () => REVIEWED],
 ];
 
 /** The answer to a planning task, or null for any other. */

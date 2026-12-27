@@ -3,7 +3,9 @@
 // minutes, 1, 6 and 12 hours, then every 6). Nothing waits without the row
 // that wakes it: filed before the mark, and made sure of at every run that
 // waits. The count is filed by the piece, the same for every shelf, before
-// the judge is asked. Nothing made is bought again for it.
+// the judge is asked. Nothing made is bought again for it. A mark still
+// `open` is a run that died asking, not a silent judge: the next run goes
+// on at once, and the paid-answer door reads back or holds that asking.
 import path from 'node:path';
 import { LoopRefusal } from './gen-loop-config.mjs';
 import { rowsFor } from './gen-loop-part.mjs';
@@ -50,14 +52,15 @@ export async function judgedOnClock(ctx, shelf, judge) {
   const count = countOf(ctx, shelf);
   const failed = count.get();
   const now = Date.now();
-  if (failed && !due(failed, now)) {
+  if (failed && !failed.open && !due(failed, now)) {
     row(ctx, failed.why);
     throw waits(ctx, 'the first judging is waiting for its clock');
   }
-  const asked = { n: (failed?.n ?? 0) + 1, since: failed?.since ?? now,
-    last: now, why: 'the first judging did not come through' };
+  const asked = { n: (failed?.n ?? 0) + (failed?.open ? 0 : 1),
+    since: failed?.since ?? now, last: now,
+    why: 'the first judging did not come through' };
   row(ctx, asked.why);
-  count.put(asked);
+  count.put({ ...asked, open: true });
   try {
     const faults = await judge();
     rowGone(ctx);

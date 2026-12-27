@@ -203,6 +203,16 @@ async function asides(d: DeskDeps, client: string,
 
 export function chatDesk(d: DeskDeps) {
   const mine = new Map<string, Held>();
+  // the talks that throw, each told to the team once while it does
+  const broken = new Set<string>();
+  const said = async (client: string, service: string, e: unknown) => {
+    const key = talkKey(client, service);
+    d.log?.(`chat talk ${key}: ${String(e)}`);
+    if (broken.has(key)) return;
+    broken.add(key);
+    await d.team(client, service, String(e))
+      .catch(() => { broken.delete(key); });
+  };
   const run = async (client: string, service: string) => {
     const key = talkKey(client, service);
     if (mine.has(key)) return;
@@ -225,9 +235,14 @@ export function chatDesk(d: DeskDeps) {
     async sweep() {
       const all = await d.records.list<Talk>(DESK);
       const open = all.filter((r) => pending(r.value).length > 0);
+      // each talk by itself: one that throws stops nobody else
       await Promise.all(open.map(async ({ value: t }) => {
-        await tick(d, mine, t.client, t.service);
-        await run(t.client, t.service);
+        const key = talkKey(t.client, t.service);
+        try {
+          await tick(d, mine, t.client, t.service);
+          await run(t.client, t.service);
+          broken.delete(key);
+        } catch (e) { await said(t.client, t.service, e); }
       }));
     },
   };

@@ -11,6 +11,7 @@ import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
 import { AgeRefused } from './people-age.mjs';
 import { TAKES } from './people-takes.mjs';
+import { boughtBytes, keepBought } from './needed-file.mjs';
 
 export const CHANGES = TAKES - 1;
 export const JUDGE_ASKS = 3;
@@ -42,20 +43,27 @@ export function takeFiles(dir, what) {
   return {
     at: sha(what),
     filed(turn) {
-      const png = fs.existsSync(at(turn, 'png'));
+      // a bought take whose picture is gone is held, never shot anew
+      const bytes = boughtBytes(at(turn, 'png'), 'kept take', { dir });
+      const png = bytes !== null;
+      // released as gone: one more may be bought
+      const freed = !png && fs.existsSync(`${at(turn, 'png')}.released`);
+      if (freed) return null;
       const rec = fs.existsSync(at(turn, 'json'));
       if (!png && !rec) return null;
       // bytes with no record yet are a paid take still to be judged
       const t = rec ? JSON.parse(fs.readFileSync(at(turn, 'json')))
         : { prompt: '' };
       if (!png && !t.verdict) return null;
-      return { ...t, bytes: png ? fs.readFileSync(at(turn, 'png')) : null };
+      return { ...t, bytes };
     },
     file(turn, take, verdict) {
       fs.mkdirSync(to, { recursive: true });
       const { bytes, loop, record, costUsd, ...rest } = take;
-      if (verdict?.underage) fs.rmSync(at(turn, 'png'), { force: true });
-      else if (bytes) writeAtomic(at(turn, 'png'), bytes);
+      const png = at(turn, 'png');
+      if (verdict?.underage) {
+        for (const f of [png, `${png}.bought`]) fs.rmSync(f, { force: true });
+      } else if (bytes) keepBought(png, bytes);
       // the verdict is filed with its take in one write
       writeAtomic(at(turn, 'json'), JSON.stringify({ ...rest, loop,
         verdict }));

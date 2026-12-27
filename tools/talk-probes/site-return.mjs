@@ -43,6 +43,8 @@ const seat = (read) => async ({ step, task }) => {
 async function answered(read) {
   const ctx = { order: { talks: onDisk([]) }, seat: counted(seat(read)),
     cacheDir: fs.mkdtempSync(path.join(os.tmpdir(), 'talk-ret-')) };
+  ctx.save = () => fs.writeFileSync(`${ctx.cacheDir}/order.json`,
+    JSON.stringify(ctx.order));
   await answerReturns(ctx, {}, { artifact, version: 2, points: [point],
     done: { g1: 'The first line is written anew.' } });
   return ctx;
@@ -58,10 +60,19 @@ export default async function probe() {
   await assert.rejects(closeReturns(lost, {}, artifact, signed('recorded')),
     /run failed/);
   assert.equal(lost.order.talks[0].state, 'answered');
+  // the reviewer is back: the same command ends the talk it left open
+  lost.seat = counted(seat((task) => verdicts(task, true)));
+  await closeReturns(lost, {}, artifact, signed('recorded'));
+  assert.equal(lost.order.talks[0].state, 'confirmed');
   const never = await answered((task) => verdicts(task, false));
   await step(() => closeReturns(never, {}, artifact, signed('recorded')),
     () => siteTalkProblems(never.order, artifact).join('; '), SAME);
   await writerStep(never, artifact);
+  // the work is right: the run after it simply goes on
+  if (process.env.TALK_PLANT === 'fresh') {
+    await closeReturns(never, {}, artifact, signed('recorded'));
+    assert.deepEqual(siteTalkProblems(never.order, artifact), []);
+  }
   return { block, confirmed: good.order.talks[0],
     third: never.order.talks[0] };
 }

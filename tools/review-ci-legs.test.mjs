@@ -2,21 +2,36 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { legOf, toolsTests } from './test-leg.mjs';
+import { isKillWalk, legOf, testsOf, toolsTests }
+  from './test-leg.mjs';
 
 const ci = fs.readFileSync(new URL('../.github/workflows/check.yml',
   import.meta.url), 'utf8');
 
-test('the matrix names every leg of the split, and no other', () => {
-  const legs = JSON.parse(/leg: (\[[\d, ]+\])/.exec(ci)[1]);
-  const n = Number(/test-leg\.mjs \$\{\{ matrix\.leg \}\}\/(\d+)/
+/** The files each job of the workflow runs, by its own matrix and line. */
+const held = (matrix, kills) => {
+  const legs = JSON.parse(new RegExp(`${matrix}: (\\[[\\d, ]+\\])`)
     .exec(ci)[1]);
+  const n = Number(new RegExp(`test-leg\\.mjs \\$\\{\\{ matrix\\.${
+    matrix} \\}\\}/(\\d+)${kills ? ' --kills' : ''}\n`).exec(ci)[1]);
   assert.deepEqual(legs, Array.from({ length: n }, (_, i) => i + 1));
-  const all = toolsTests();
-  const held = legs.flatMap((i) => legOf(all, i, n));
-  assert.equal(held.length, all.length);
-  assert.deepEqual([...held].sort(), all);
+  return legs.flatMap((i) => legOf(testsOf(kills), i, n));
+};
+
+test('every test file is in exactly one job', () => {
+  const all = [...held('leg', false), ...held('walk', true)];
+  assert.equal(all.length, toolsTests().length);
+  assert.deepEqual(all.sort(), toolsTests());
   assert.ok(all.includes('tools/review-ci-legs.test.mjs'));
+});
+
+test('every kill walk runs in the kill job, one file at a time', () => {
+  const walk = /^(killCases|killTests|releaseKill)\(/m;
+  const walks = toolsTests().filter((f) => walk.test(fs.readFileSync(
+    new URL(`../${f}`, import.meta.url), 'utf8')));
+  assert.ok(walks.length > 40, `${walks.length} walks found`);
+  assert.deepEqual(walks.filter((f) => !isKillWalk(f)), []);
+  assert.equal(isKillWalk('tools/skill-matrix.test.mjs'), false);
 });
 
 test('a leg outside the split is refused', () => {
@@ -37,5 +52,7 @@ test('a leg runs like the usual command: with the TypeScript loader', () => {
   assert.match(pkg.scripts['test:tools'], /tmp\.mjs --tsx node --test /);
   const leg = fs.readFileSync(new URL('./test-leg.mjs',
     import.meta.url), 'utf8');
-  assert.match(leg, /\['--import', 'tsx', '--test', \.\.\.files\]/);
+  assert.match(leg,
+    /\['--import', 'tsx', \.\.\.alone, '--test', \.\.\.files\]/);
+  assert.match(leg, /kills \? \['--test-concurrency=1'\]/);
 });

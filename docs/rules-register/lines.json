@@ -31638,9 +31638,9 @@
    ]
   },
   {
-   "id": "org/gen-loop-skip.json:369",
+   "id": "org/gen-loop-skip.json:373",
    "file": "org/gen-loop-skip.json",
-   "line": 369,
+   "line": 373,
    "words": [
     "\"why\": \"a test baseline, never delivered\","
    ],
@@ -31742,21 +31742,6 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3435",
-   "file": "org/knowledge-map.json",
-   "line": 3435,
-   "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/gen-loop-services.test.mjs",
-    "tools/judging-service.test.mjs"
-   ]
-  },
-  {
    "id": "org/knowledge-map.json:3439",
    "file": "org/knowledge-map.json",
    "line": 3439,
@@ -31790,6 +31775,21 @@
    "id": "org/knowledge-map.json:3447",
    "file": "org/knowledge-map.json",
    "line": 3447,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-map.json:3451",
+   "file": "org/knowledge-map.json",
+   "line": 3451,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -36055,9 +36055,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:147",
+   "id": "org/option-sites.json:159",
    "file": "org/option-sites.json",
-   "line": 147,
+   "line": 159,
    "words": [
     "\"why\": \"says why the filed screen choices do not stand; no ",
     "option set\"},"
@@ -36069,9 +36069,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:214",
+   "id": "org/option-sites.json:226",
    "file": "org/option-sites.json",
-   "line": 214,
+   "line": 226,
    "words": [
     "\"why\": \"refuses a reply that lists sectors; no set is ",
     "shown to anyone\""
@@ -36083,9 +36083,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:247",
+   "id": "org/option-sites.json:259",
    "file": "org/option-sites.json",
-   "line": 247,
+   "line": 259,
    "words": [
     "\"why\": \"refuses a change that loses slides; writes ",
     "nothing, drops no option\""
@@ -36097,25 +36097,11 @@
    ]
   },
   {
-   "id": "org/option-sites.json:289",
+   "id": "org/option-sites.json:301",
    "file": "org/option-sites.json",
-   "line": 289,
+   "line": 301,
    "words": [
     "\"why\": \"refuses a second pick; shows no set\""
-   ],
-   "kinds": "website",
-   "check": "code",
-   "evidence": [
-    "tools/option-keep.test.mjs"
-   ]
-  },
-  {
-   "id": "org/option-sites.json:328",
-   "file": "org/option-sites.json",
-   "line": 328,
-   "words": [
-    "\"why\": \"words library picks for a writer prompt; never ",
-    "shown to a client\""
    ],
    "kinds": "website",
    "check": "code",
@@ -36127,6 +36113,20 @@
    "id": "org/option-sites.json:340",
    "file": "org/option-sites.json",
    "line": 340,
+   "words": [
+    "\"why\": \"words library picks for a writer prompt; never ",
+    "shown to a client\""
+   ],
+   "kinds": "website",
+   "check": "code",
+   "evidence": [
+    "tools/option-keep.test.mjs"
+   ]
+  },
+  {
+   "id": "org/option-sites.json:352",
+   "file": "org/option-sites.json",
+   "line": 352,
    "words": [
     "\"why\": \"words the maker's picks for a writer prompt; never ",
     "shown to a client\""
@@ -36868,9 +36868,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1201",
+   "id": "org/talk-channels.json:1207",
    "file": "org/talk-channels.json",
-   "line": 1201,
+   "line": 1207,
    "words": [
     "\"why\": \"the walk's planted kind that never ends; the walk ",
     "goes red\","
@@ -36886,9 +36886,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1214",
+   "id": "org/talk-channels.json:1220",
    "file": "org/talk-channels.json",
-   "line": 1214,
+   "line": 1220,
    "words": [
     "\"why\": \"the walks' stand-in for the model: it refuses or ",
     "passes a call\","
@@ -36904,9 +36904,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1223",
+   "id": "org/talk-channels.json:1229",
    "file": "org/talk-channels.json",
-   "line": 1223,
+   "line": 1229,
    "words": [
     "\"why\": \"what a message must hold; its caller's channel ",
     "does the asking\","

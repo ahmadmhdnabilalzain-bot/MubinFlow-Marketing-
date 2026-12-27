@@ -87,9 +87,10 @@ function world() {
 
 const at = (t, ms) => t.mock.timers.setTime(ms);
 const START = Date.parse('2026-12-01T08:00:00Z');
-const clocked = (name, body) => test(name, async (t) => {
+// `check` is the case itself: its assertions are the test's
+const clocked = (name, check) => test(name, async (t) => {
   t.mock.timers.enable({ apis: ['Date'], now: START });
-  await body(t);
+  await check(t);
 });
 
 clocked('a newer message never ends an older held talk', async (t) => {

@@ -28,7 +28,7 @@ const site = (n) => ({ originality: n, points: Object.fromEntries(
     page: 'home', seen: 'the first screen as it was walked' }])) });
 
 /** One made-up order; `run(ours)` steps it, `build()` adds a new build. */
-function world() {
+export function world({ stands = false } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'page-talk-'));
   fs.mkdirSync(path.join(dir, 'build'));
   fs.writeFileSync(path.join(dir, 'build', 'index.html'), '<h1>Words.</h1>');
@@ -72,7 +72,7 @@ function world() {
       return { text: rubric, costUsd: 0, model: 'judge-probe' };
     }
     if (q.step === 'rule') return {
-      text: ruled('Mend the first screen.', false) };
+      text: ruled('Mend the first screen.', stands) };
     if (q.step === 'have') return { text: had('I have it and act on it.') };
     // whether the page as it stands built meets the ruling
     if (q.step === 'met') {
@@ -129,6 +129,11 @@ export default async function probe() {
   // a row of the failed ruling run is gone again: nothing is held
   assert.deepEqual(never.read().approvals ?? [], []);
   await never.run(walking() ? 9 : 3);
+  // the work is right: the run after it simply goes on
+  if (process.env.TALK_PLANT === 'fresh') {
+    await never.run(9);
+    assert.deepEqual(pageTalkProblems(never.read()), []);
+  }
   return { block, confirmed: talk(good), third: talk(never),
     spent: await noRepairLeft() };
 }

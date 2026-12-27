@@ -54,6 +54,8 @@ for (const after of [0, 1, 2, 3]) {
         }
       }));
     assert.equal(bought.length, Math.min(after, 3), said.join(' | '));
+    // every step past the stop says so, and there are that many
+    assert.equal(said.length, steps.length - Math.min(after, 3));
     assert.ok(said.every((m) => m.includes(STOPPED)), said.join(' | '));
   });
 }

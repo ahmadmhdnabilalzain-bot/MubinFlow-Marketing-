@@ -150,7 +150,8 @@ function paidDoor() {
   const send = (jobs) => withUsage({ job: 'INT-late' }, async () => {
     const got = await media.runFalOp({ client: 'agency', key: 'a:b', http,
       jobs: path.join(jobs, 'paid'), timeoutMs: 100, sleep: async () => {},
-      planId: 'p', ceilings: {}, references: [], filmDelivery: 'inline' },
+      planId: 'p', work: 'p1-picture', ceilings: {}, references: [],
+      filmDelivery: 'inline' },
     media.planFalOp('nano_banana_3', 'generate', { prompt: 'a loaf' },
       { check: { notes: [], sections: [] } }));
     if (!got.ok) throw new Error(got.message);

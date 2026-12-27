@@ -15,8 +15,8 @@ export function pilotHost(p: Pilot): ServiceHost {
     },
     walk: async (r) => {
       const o = p.orchestrator(r.owner, { maxRuns: r.maxRuns,
-        parallel: r.parallel,
-        quietBound: true });
+        parallel: r.parallel, quietBound: true,
+        ...r.periodRuns ? { periodRuns: r.periodRuns } : {} });
       const { command } = await import(
         "../../../tools/lib/paid-answers.mjs");
       const w = await command(() =>

@@ -316,8 +316,9 @@ Per part, only when switched on:
         exec node_modules/.bin/next start
 
   `GET /health` is on `health.appPort`. Watch both health addresses, and
-  the web app's own `/health`: each answers 503 and names what stopped (a
-  background half, or the chat desk that sends held replies).
+  the web app's own `/health`: each answers 200 while it serves and names
+  what stopped (a background half, or the chat desk that sends held
+  replies); the team is alerted of it once.
 - Quiet hours are 22:00 to 08:00 Gulf time: only "your site is live"
   goes out in them.
 
