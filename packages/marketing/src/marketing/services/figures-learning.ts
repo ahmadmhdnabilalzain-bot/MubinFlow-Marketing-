@@ -110,6 +110,19 @@ export const marketingDeclaredRow = (subject: string) =>
 /** A piece held for a part that was never made: goOn makes it again. */
 const partRow = (subject: string) => / part-missing\//.test(subject);
 
+/** What an answer for a row already answered is told: the row open now,
+ * of the same matter, where there is one. */
+async function answeredRound(store: MarketingStoreOps, client: string,
+  subject: string): Promise<string> {
+  const matter = subject.slice(0, subject.lastIndexOf(" ") + 1);
+  const got = await store.list(client, "alarm", (a) =>
+    a.kind === "talk-held" && a.subject.startsWith(matter)
+    && a.subject !== subject && !a.answer && !a.closedAt);
+  const open = got.ok ? got.records[0]?.record.subject : undefined;
+  return "This row is answered already; nothing was bought."
+    + (open ? ` The open row is: ${open}` : "");
+}
+
 /** Records an answer on an alarm: once, but for a declared reply. */
 export async function marketingAnswerAlarm(store: MarketingStoreOps,
   client: string, kind: MarketingAlarmKind, subject: string, at: string,
@@ -144,6 +157,10 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
       + "settled; nothing was recorded" };
   }
   const no = ["stop", "do-not-send"].includes(a.reply?.do ?? "");
+  // a go-on answers one row of one round
+  if (listed && got.record.answer !== undefined) {
+    return { ok: false, why: await answeredRound(store, client, subject) };
+  }
   if (listed && (!goOn || no)) {
     const w = await store.replace(client, "alarm", { ...got.record,
       noted: [...got.record.noted ?? [], { by, at, words: a.words }] },
