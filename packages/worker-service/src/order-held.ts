@@ -82,6 +82,9 @@ export async function holdRun(e: JobEnv, client: string, order: string,
       && declaredRow(row.matter)
       && (was === undefined || answer.reply?.do === "go-on");
     if (known && !spent) {
+      // the same alarm may now be a row that buys
+      await marketingRowByWords(e.host.ports.store, client, known,
+        free(row));
       rec.held.push(note(known, row, at, was));
       await toldUp(e, client, known, row, at);
       continue;
@@ -95,9 +98,8 @@ export async function holdRun(e: JobEnv, client: string, order: string,
         row.to)) {
       throw new Error(`no alarm could be raised on order ${order}`);
     }
-    if (free(row)) {
-      await marketingRowByWords(e.host.ports.store, client, subject);
-    }
+    await marketingRowByWords(e.host.ports.store, client, subject,
+      free(row));
     rec.held.push(note(subject, row, at, spent ? was : undefined));
     await toldUp(e, client, subject, row, at);
   }

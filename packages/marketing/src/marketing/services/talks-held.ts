@@ -291,12 +291,14 @@ export async function marketingTalkRowsOver(store: MarketingStoreOps,
   }
 }
 
-/** Marks a row known to buy nothing: words alone release it. */
+/** Marks a row known to buy nothing (`free`): words alone release it. A
+ * row that has since come to buy loses the mark. */
 export async function marketingRowByWords(store: MarketingStoreOps,
-  client: string, subject: string): Promise<void> {
+  client: string, subject: string, free = true): Promise<void> {
   const got = await store.get(client, "alarm", `talk-held/${subject}`);
-  if (!got.ok || got.record.byWords) return;
+  if (!got.ok || !!got.record.byWords === free) return;
+  const { byWords: _was, ...rest } = got.record;
   const w = await store.replace(client, "alarm",
-    { ...got.record, byWords: true }, got.version);
+    { ...rest, ...(free && { byWords: true as const }) }, got.version);
   if (!w.ok) throw new Error(`talk-held/${subject}: ${w.message}`);
 }
