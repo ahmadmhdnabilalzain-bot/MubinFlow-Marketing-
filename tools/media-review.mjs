@@ -4,7 +4,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // images, a film as a few stills; sound cannot be heard by Claude.
 //   node --import tsx tools/media-review.mjs --role creative-director
 //     --job C-0001-J001 --step <artifact> --task task.md
-//     --maker <agent whose work this is>
+//     --maker <agent whose work this is> --piece <name of the piece>
 //     [--kit route|picture|render|film|sound|web]
 //     [--business read.md] [--frameworks a.md,b.md] [--media f1 f2 ...]
 //     [--refs r1 r2 r3 ...] --out review.md

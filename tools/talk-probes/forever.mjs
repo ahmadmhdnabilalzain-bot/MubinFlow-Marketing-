@@ -21,7 +21,8 @@ export default async function probe() {
   let runs = 0;
   await step(async () => {
     await ask({ step: 'rule' });
-    await ask({ step: 'have', task: 'Say whether you have this ruling' });
+    await ask({ channel: 'open-talk', step: 'have',
+      task: 'Say whether you have this ruling' });
     return (runs += 1);
   }, (n) => (n === 1 ? 'held' : ''), true);
   return { third: talk };

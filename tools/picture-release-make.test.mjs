@@ -79,7 +79,7 @@ function world({ never = false } = {}) {
   w.rows = () => (read(w.file).approvals ?? []).filter((r) => r.kind
     === 'held');
   w.release = (matter) => releaseRow(w.file, 'J-1', { matter,
-    words: 'Make it again as ruled.', by: 'account-manager' },
+    words: w.words ?? 'Make it again as ruled.', by: 'account-manager' },
   doorSeats(ask));
   return w;
 }
@@ -148,3 +148,39 @@ test('two runs at once after each release leave no row on a settled talk',
         w.rows().map((r) => r.matter))}`);
     }
   });
+
+/** Held rows left for a talk both confirmed and acted: nothing waits. */
+const stale = (w) => w.rows().filter((r) => read(w.file).talks.some((t) =>
+  t.id === r.matter && t.state === 'confirmed' && t.acted))
+  .map((r) => r.matter);
+
+test('two runs at once after each release leave no row for a settled talk, '
+  + '20 rounds', async () => {
+  const bad = [];
+  for (let world_ = 0; world_ < 5; world_ += 1) {
+    const w = world({ never: true });
+    await w.run(8);
+    for (let n = 1; n <= 4; n += 1) {
+      await w.release(w.rows()[0].matter);
+      await Promise.all([w.run(8), w.run(8)]);
+      await w.run(4);
+      // and no row says one thing twice
+      const twice = w.rows().filter((r) => r.why.split('ruled and not acted')
+        .length > 2);
+      if (w.made.length !== 1 + n || stale(w).length || twice.length) {
+        bad.push(`${world_}.${n} made ${w.made.length} ${stale(w)}`);
+      }
+    }
+    // two releases before the make: it is told the words of both
+    w.words = 'FIRST-W';
+    await w.release(w.rows()[0].matter);
+    w.words = 'SECOND-W';
+    await w.release(w.rows()[0].matter);
+    const before = w.made.length;
+    await w.run(8);
+    const told = w.made.slice(before).join();
+    if (w.made.length !== before + 1 || !told.includes('FIRST-W')
+      || !told.includes('SECOND-W')) bad.push(`${world_} words: ${told}`);
+  }
+  assert.deepEqual(bad, []);
+});

@@ -12,7 +12,9 @@ export type MarketingLookAt = { client: string; bytes: Uint8Array;
   extension: string; name: string; at: string;
   /** A look already made of these bytes (an upload of the chat). */
   seen?: MarketingUploadLook | undefined;
-  looker?: MarketingIntakeLooker | undefined };
+  looker?: MarketingIntakeLooker | undefined;
+  /** When the client uploaded these bytes, where they did. */
+  since?: string | undefined };
 /** `found`: our look found something; else it is only held. */
 export type MarketingLooked = { ok: true; print: string }
   | { ok: false; print: string; why: string; found: boolean };
@@ -43,7 +45,7 @@ async function told(store: MarketingStore, i: MarketingLookAt,
   print: string, why: string) {
   const subject = `picture ${print}`;
   await marketingClientRow(store, i.client, subject,
-    `${i.name}: ${why}`, i.at);
+    `${i.name}: ${why}`, i.at, i.since ? { at: i.since } : undefined);
 }
 
 export async function marketingLookGate(store: MarketingStore,

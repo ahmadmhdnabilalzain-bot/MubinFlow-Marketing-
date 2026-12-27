@@ -244,3 +244,19 @@ for (const how of ['match', 'stands']) {
       assert.notEqual(after.ok, true);
     });
 }
+
+test('a ruled repair reaches the builder with the refused build\'s folder',
+  async () => {
+    const w = world();
+    const given = [];
+    const real = builder(w, []);
+    await run(w, { ask: seat(['differs']) }, { ...real, maker: (ctx) => {
+      if (ctx.refused !== undefined) given.push(ctx.refused);
+      return real.maker(ctx);
+    } });
+    assert.ok(given.length, 'the ruled build was handed no refused page');
+    for (const dir of given) {
+      assert.equal(typeof dir, 'string', `handed ${dir}`);
+      assert.ok(fs.statSync(dir).isDirectory());
+    }
+  });

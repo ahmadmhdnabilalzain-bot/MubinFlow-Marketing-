@@ -91,7 +91,7 @@ function pickedRoute(st) {
   return { ...base, ...(o[base.id] ?? {}) };
 }
 
-function currentRoute(st) {
+export function currentRoute(st) {
   const r = pickedRoute(st);
   return { ...r, svg: drawRoute(r, st.get('sheet.json').tradeName.en) };
 }
