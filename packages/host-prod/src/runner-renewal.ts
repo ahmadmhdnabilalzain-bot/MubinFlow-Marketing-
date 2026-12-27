@@ -30,7 +30,8 @@ async function ownerOf(h: ProdHost, client: string, period: string):
 
 /** The step: asks once a day; the door sends once a period. */
 export function renewalStep(h: ProdHost): RunnerStep {
-  return { id: "renewal-notice", everyMs: 60 * 60_000, run: async () => {
+  return { id: "renewal-notice", agent: "account-manager",
+    everyMs: 60 * 60_000, run: async () => {
     const billing = hostServices(h).billing;
     const out: unknown[] = [];
     const ids = await h.ports.store.operatorViewClientIds();

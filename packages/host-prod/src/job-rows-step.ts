@@ -123,7 +123,8 @@ async function closeGone(h: ProdHost, live: Set<string>) {
 }
 
 export function jobRowsStep(h: ProdHost, env: Env = process.env): RunnerStep {
-  return { id: "job-rows", everyMs: 10 * 60_000, run: async () => {
+  return { id: "job-rows", agent: "project-manager",
+    everyMs: 10 * 60_000, run: async () => {
     const root = jobsRoot(env);
     const failed: string[] = [];
     const live = new Set<string>();

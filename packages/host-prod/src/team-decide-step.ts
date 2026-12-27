@@ -33,7 +33,8 @@ export async function hostTeamSeat(env: Env): Promise<TeamSeat> {
 
 export function teamDecideStep(h: ProdHost,
   envOf: () => ReturnType<typeof jobsEnv>, seat: TeamSeat): RunnerStep {
-  return { id: "team-decide", everyMs: 5 * 60_000, run: () => {
+  return { id: "team-decide", agent: "managing-director",
+    everyMs: 5 * 60_000, run: () => {
     const env = envOf(), at = h.time.iso();
     // the door reads for the order's service; a matter with no order
     // is read as the website's

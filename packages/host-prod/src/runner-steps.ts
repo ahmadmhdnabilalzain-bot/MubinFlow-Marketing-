@@ -49,6 +49,8 @@ const MIN = 60_000;
 
 export { loadTools };
 export type RunnerStep = { id: string; everyMs: number;
+  /** Who is told when the step keeps failing. */
+  agent?: string;
   run(): Promise<unknown> };
 
 /** What the host that starts the runner adds: it is data, not code. */
@@ -120,7 +122,8 @@ function schedulerStep(h: ProdHost, w: RunnerWiring,
   const channel = pushChannel(outboxChannel(h.db, h.time.ms),
     tellerOf(nd));
   const builds = w.builds ?? process.env.MARKETING_BUILDS_DIR ?? "";
-  return { id: "scheduler", everyMs: 10 * MIN, run: () => runScheduler({
+  return { id: "scheduler", agent: "account-manager",
+    everyMs: 10 * MIN, run: () => runScheduler({
     env: { store: h.ports.store, now: h.time.iso },
     records: pgRecords(h.db, h.time.iso), channel,
     emailOf: async (client) => {
@@ -191,7 +194,8 @@ async function ranOrThrow(env: ReturnType<typeof jobsEnv>, client: string,
 
 function jobsStep(h: ProdHost, w: RunnerWiring, owner: string):
 RunnerStep {
-  return { id: "jobs", everyMs: 5 * MIN, run: async () => {
+  return { id: "jobs", agent: "operations-manager",
+    everyMs: 5 * MIN, run: async () => {
     const env = jobsEnv(h, w, owner), out: unknown[] = [];
     await eachClient(await clientsOf(h)(), async (c) => {
       out.push(...await ranOrThrow(env, c, h.time.iso()));
@@ -205,7 +209,8 @@ RunnerStep {
  * (LEDGER 4wl); nothing enters a pack from here, only `pool.mjs ingest`
  * after the lead's review. The step is cheap and writes once a month. */
 function lessonsExportStep(h: ProdHost): RunnerStep {
-  return { id: "lessons-export", everyMs: 6 * 60 * MIN, run: async () => {
+  return { id: "lessons-export", agent: "operations-manager",
+    everyMs: 6 * 60 * MIN, run: async () => {
     const got = await exportMonthly(pgRecords(h.db, h.time.iso),
       await clientsOf(h)(), h.time.iso());
     return got === null ? [] : [{ candidates: got }];
@@ -216,7 +221,8 @@ function lessonsExportStep(h: ProdHost): RunnerStep {
  * order and that client's jobs are taken up in the same tick. */
 function paidStep(h: ProdHost, w: RunnerWiring, owner: string):
 RunnerStep {
-  return { id: "paid", everyMs: MIN, run: async () => {
+  return { id: "paid", agent: "operations-manager",
+    everyMs: MIN, run: async () => {
     if (!w.order) return [];
     const env = jobsEnv(h, w, owner), out: unknown[] = [];
     await eachClient(await applyPayments(h.db, w.order.files),
@@ -231,7 +237,8 @@ RunnerStep {
  * taken up within a minute of the tool's return. */
 function toolWaitStep(h: ProdHost, w: RunnerWiring, owner: string):
 RunnerStep {
-  return { id: "tool-wait", everyMs: MIN, run: async () => {
+  return { id: "tool-wait", agent: "operations-manager",
+    everyMs: MIN, run: async () => {
     const env = jobsEnv(h, w, owner), out: unknown[] = [];
     await eachClient(await clientsOf(h)(), async (c) => {
       const held = await env.records.list<{ waits: boolean }>("tool-wait",
@@ -248,7 +255,8 @@ RunnerStep {
 }
 
 function deliveryStep(h: ProdHost, w: RunnerWiring): RunnerStep {
-  return { id: "delivery", everyMs: 5 * MIN, run: async () => {
+  return { id: "delivery", agent: "web-developer",
+    everyMs: 5 * MIN, run: async () => {
     if (!w.order || !w.deliver) return [];
     return deliverDue(h, { ...w.order, deliver: w.deliver,
       builds: w.builds ?? process.env.MARKETING_BUILDS_DIR ?? "" });
@@ -258,7 +266,8 @@ function deliveryStep(h: ProdHost, w: RunnerWiring): RunnerStep {
 /** The mail sender: drains the outbox into the transport; with none
  * it sends nothing, keeps the rows and says so in the report. */
 function mailStep(h: ProdHost, w: RunnerWiring): RunnerStep {
-  return { id: "mail-outbox", everyMs: MIN, run: async () => {
+  return { id: "mail-outbox", agent: "account-manager",
+    everyMs: MIN, run: async () => {
     const m = w.mail ?? { transport: null, why: "wiring not read" };
     await reportMail(h, m.transport, m.why);
     if (!m.transport) return { sent: 0, note: "mail not sent: no "
@@ -282,20 +291,25 @@ export function runnerSteps(h: ProdHost, w: RunnerWiring = {},
     lessonsExportStep(h), siteBarStep(h, w),
     deliveryStep(h, w),
     mailStep(h, w),
-    { id: "commerce-release", everyMs: MIN, run: () => commerceSweep(h) },
+    { id: "commerce-release", agent: "web-developer",
+    everyMs: MIN, run: () => commerceSweep(h) },
     renewalStep(h), paymentsStep(h), gateTalksStep(h), jobRowsStep(h),
     // kept copies past their 30 days are deleted; apart from the
     // notices, so that neither's fault silences the other
-    { id: "backup-sweep", everyMs: 60 * MIN, run: async () =>
+    { id: "backup-sweep", agent: "operations-manager",
+    everyMs: 60 * MIN, run: async () =>
       hostBackupStore(h, process.env,
         h.config.database.secretsKeyEnv)?.sweep() },
     // what was bought and never came back is looked at when due (reads
     // only) and collected; it never buys (tools/lib/paid-sweep.mjs)
-    { id: "paid-sweep", everyMs: MIN, run: () =>
+    { id: "paid-sweep", agent: "operations-manager",
+    everyMs: MIN, run: () =>
       sweepPaid({ now: h.time.ms }) },
-    { id: "service-watch", everyMs: 5 * MIN, run: () =>
+    { id: "service-watch", agent: "operations-manager",
+    everyMs: 5 * MIN, run: () =>
       watchService(pgRecords(h.db, h.time.iso), h.time.iso()) },
-    { id: "notify-watch", everyMs: 5 * MIN, run: async () => {
+    { id: "notify-watch", agent: "account-manager",
+    everyMs: 5 * MIN, run: async () => {
       // the team hears of each new job matter on its queue, once
       await tellTeam(pgRecords(h.db, h.time.iso), h.ports.notify,
         h.time.iso());

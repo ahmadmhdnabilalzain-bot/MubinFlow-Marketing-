@@ -5,6 +5,8 @@
 import { marketingClientLine } from "@payroll/contract";
 import { queueClientMessage } from "./client-messages";
 import { logError } from "./error-log";
+import { seatOfSlot } from "./step-seats";
+import { clearMatter, stoppedMatter } from "./team-matter";
 import { timePhrase } from "./step-times";
 import type { JobEnv, JobRan } from "./jobs";
 
@@ -90,9 +92,28 @@ export async function recordStop(e: JobEnv, client: string, key: string,
   await e.records.put("gave-up-told", rk, s);
 }
 
+/** The orders whose steps run outside `runSlot`, so no triage files a
+ * matter for them. */
+const OWN_LOOP = /^(ads|schedule)-order:/;
+
+/** The matter of a stopped step, filed for the step's seat, and cleared
+ * once the step goes on. */
+async function stepMatter(e: JobEnv, client: string, r: JobRan,
+  at: string): Promise<void> {
+  if (!OWN_LOOP.test(r.job)) return;
+  const prefix = `${client}/step/${r.job}`;
+  if (r.state !== "gave-up") return clearMatter(e, prefix);
+  const seat = seatOfSlot(r.job, r.slot);
+  if (!seat) return;
+  await stoppedMatter(e, prefix, { client, kind: "triage", at, seat,
+    order: r.job.split(":")[1]!, reasons: [`${r.job} gave up at `
+      + `${r.slot}: ${r.why ?? "no reason given"}`] });
+}
+
 /** Records every job of a pass that gave up. */
 export async function recordStops(e: JobEnv, client: string,
   ran: readonly JobRan[], at: string): Promise<void> {
+  for (const r of ran) await stepMatter(e, client, r, at);
   for (const r of ran.filter((x) => x.state === "gave-up")) {
     const day = /\d{4}-\d{2}-\d{2}$/.test(r.slot) ? "daily" : r.slot;
     // `<kind>:<order>`; a job read by the day names no step of its own

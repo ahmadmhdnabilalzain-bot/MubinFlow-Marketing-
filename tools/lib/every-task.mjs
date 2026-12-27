@@ -49,7 +49,10 @@ async function holdersOf(root) {
 }
 
 export async function runtimeOf(root) {
-  return { holders: await holdersOf(root), talkers: TALKERS };
+  // the declaration the order jobs themselves read for who is told
+  const { seatOf } = await import(
+    '../../packages/worker-service/src/step-seats.ts');
+  return { holders: await holdersOf(root), talkers: TALKERS, seatOf };
 }
 
 export function everyTask(root, runtime, overlay) {

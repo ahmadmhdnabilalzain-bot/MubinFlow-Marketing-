@@ -5,9 +5,11 @@
    "kind": "clock-job",
    "name": "read-day",
    "file": "packages/worker-service/src/jobs-table.ts",
-   "line": 19,
-   "owners": [],
-   "how": "JOBS row names no agent",
+   "line": 22,
+   "owners": [
+    "marketing-analyst"
+   ],
+   "how": "declared on the JOBS row",
    "machinery": true,
    "held": "account-manager"
   },
@@ -15,9 +17,11 @@
    "kind": "clock-job",
    "name": "read-post",
    "file": "packages/worker-service/src/jobs-table.ts",
-   "line": 21,
-   "owners": [],
-   "how": "JOBS row names no agent",
+   "line": 25,
+   "owners": [
+    "marketing-analyst"
+   ],
+   "how": "declared on the JOBS row",
    "machinery": true,
    "held": "account-manager"
   },
@@ -25,9 +29,11 @@
    "kind": "clock-job",
    "name": "pacing-watch",
    "file": "packages/worker-service/src/jobs-table.ts",
-   "line": 24,
-   "owners": [],
-   "how": "JOBS row names no agent",
+   "line": 29,
+   "owners": [
+    "performance-lead"
+   ],
+   "how": "declared on the JOBS row",
    "machinery": true,
    "held": "account-manager"
   },
@@ -35,9 +41,11 @@
    "kind": "clock-job",
    "name": "pacing-week",
    "file": "packages/worker-service/src/jobs-table.ts",
-   "line": 26,
-   "owners": [],
-   "how": "JOBS row names no agent",
+   "line": 32,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "declared on the JOBS row",
    "machinery": true,
    "held": "account-manager"
   },
@@ -45,9 +53,11 @@
    "kind": "clock-job",
    "name": "trend-watch",
    "file": "packages/worker-service/src/jobs-table.ts",
-   "line": 28,
-   "owners": [],
-   "how": "JOBS row names no agent",
+   "line": 35,
+   "owners": [
+    "social-media-manager"
+   ],
+   "how": "declared on the JOBS row",
    "machinery": true,
    "held": "account-manager"
   },
@@ -55,9 +65,11 @@
    "kind": "clock-job",
    "name": "voice-watch",
    "file": "packages/worker-service/src/jobs-table.ts",
-   "line": 30,
-   "owners": [],
-   "how": "JOBS row names no agent",
+   "line": 38,
+   "owners": [
+    "film-producer"
+   ],
+   "how": "declared on the JOBS row",
    "machinery": true,
    "held": "account-manager"
   },
@@ -65,9 +77,11 @@
    "kind": "clock-job",
    "name": "rival-study",
    "file": "packages/worker-service/src/jobs-table.ts",
-   "line": 32,
-   "owners": [],
-   "how": "JOBS row names no agent",
+   "line": 41,
+   "owners": [
+    "marketing-strategist"
+   ],
+   "how": "declared on the JOBS row",
    "machinery": true,
    "held": "account-manager"
   },
@@ -75,16 +89,20 @@
    "kind": "clock-job",
    "name": "website-order",
    "file": "packages/worker-service/src/jobs-table.ts",
-   "line": 34,
+   "line": 44,
    "owners": [],
    "how": "JOBS row names no agent",
    "machinery": true,
    "serves": "website order steps",
    "choices": [
     "account-manager",
+    "client-onboarding",
     "creative-director",
     "generation-specialist",
     "graphic-designer",
+    "logo-designer",
+    "project-manager",
+    "quality-reviewer",
     "web-developer"
    ],
    "per": "the agent of the step it moves (website order steps)",
@@ -94,18 +112,25 @@
    "kind": "clock-job",
    "name": "logo-order",
    "file": "packages/worker-service/src/jobs-table.ts",
-   "line": 36,
+   "line": 46,
    "owners": [],
    "how": "JOBS row names no agent",
    "machinery": true,
    "serves": "logo order steps",
+   "choices": [
+    "account-manager",
+    "client-onboarding",
+    "creative-director",
+    "logo-designer"
+   ],
+   "per": "the agent of the step it moves (logo order steps)",
    "held": "account-manager"
   },
   {
    "kind": "clock-job",
    "name": "search-order",
    "file": "packages/worker-service/src/jobs-table.ts",
-   "line": 38,
+   "line": 48,
    "owners": [],
    "how": "JOBS row names no agent",
    "machinery": true,
@@ -113,6 +138,7 @@
    "choices": [
     "account-manager",
     "arabic-editor",
+    "client-onboarding",
     "marketing-analyst",
     "performance-lead",
     "seo-specialist"
@@ -124,9 +150,11 @@
    "kind": "clock-job",
    "name": "social-order",
    "file": "packages/worker-service/src/jobs-table.ts",
-   "line": 40,
-   "owners": [],
-   "how": "JOBS row names no agent",
+   "line": 50,
+   "owners": [
+    "project-manager"
+   ],
+   "how": "declared on the JOBS row",
    "machinery": true,
    "held": "account-manager"
   },
@@ -134,9 +162,11 @@
    "kind": "clock-job",
    "name": "social-insights",
    "file": "packages/worker-service/src/jobs-table.ts",
-   "line": 42,
-   "owners": [],
-   "how": "JOBS row names no agent",
+   "line": 53,
+   "owners": [
+    "social-media-manager"
+   ],
+   "how": "declared on the JOBS row",
    "machinery": true,
    "held": "account-manager"
   },
@@ -144,31 +174,47 @@
    "kind": "clock-job",
    "name": "schedule-order",
    "file": "packages/worker-service/src/jobs-table.ts",
-   "line": 44,
+   "line": 56,
    "owners": [],
    "how": "JOBS row names no agent",
    "machinery": true,
    "serves": "schedule order steps",
+   "choices": [
+    "account-manager",
+    "client-onboarding",
+    "ppc-specialist",
+    "social-media-manager"
+   ],
+   "per": "the agent of the step it moves (schedule order steps)",
    "held": "account-manager"
   },
   {
    "kind": "clock-job",
    "name": "ads-order",
    "file": "packages/worker-service/src/jobs-table.ts",
-   "line": 46,
+   "line": 58,
    "owners": [],
    "how": "JOBS row names no agent",
    "machinery": true,
    "serves": "ads order steps",
+   "choices": [
+    "account-manager",
+    "client-onboarding",
+    "copywriter",
+    "ppc-specialist"
+   ],
+   "per": "the agent of the step it moves (ads order steps)",
    "held": "account-manager"
   },
   {
    "kind": "clock-job",
    "name": "ads-run",
    "file": "packages/worker-service/src/jobs-table.ts",
-   "line": 48,
-   "owners": [],
-   "how": "JOBS row names no agent",
+   "line": 60,
+   "owners": [
+    "ppc-specialist"
+   ],
+   "how": "declared on the JOBS row",
    "machinery": true,
    "held": "account-manager"
   },
@@ -176,9 +222,11 @@
    "kind": "clock-job",
    "name": "ads-close",
    "file": "packages/worker-service/src/jobs-table.ts",
-   "line": 50,
-   "owners": [],
-   "how": "JOBS row names no agent",
+   "line": 63,
+   "owners": [
+    "ppc-specialist"
+   ],
+   "how": "declared on the JOBS row",
    "machinery": true,
    "held": "account-manager"
   },
@@ -186,9 +234,11 @@
    "kind": "clock-job",
    "name": "ads-report",
    "file": "packages/worker-service/src/jobs-table.ts",
-   "line": 52,
-   "owners": [],
-   "how": "JOBS row names no agent",
+   "line": 66,
+   "owners": [
+    "marketing-analyst"
+   ],
+   "how": "declared on the JOBS row",
    "machinery": true,
    "held": "account-manager"
   },
@@ -196,9 +246,11 @@
    "kind": "clock-job",
    "name": "ads-figures",
    "file": "packages/worker-service/src/jobs-table.ts",
-   "line": 54,
-   "owners": [],
-   "how": "JOBS row names no agent",
+   "line": 69,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "declared on the JOBS row",
    "machinery": true,
    "held": "account-manager"
   },
@@ -206,9 +258,11 @@
    "kind": "clock-job",
    "name": "ads-listen",
    "file": "packages/worker-service/src/jobs-table.ts",
-   "line": 57,
-   "owners": [],
-   "how": "JOBS row names no agent",
+   "line": 73,
+   "owners": [
+    "social-media-manager"
+   ],
+   "how": "declared on the JOBS row",
    "machinery": true,
    "held": "account-manager"
   },
@@ -216,9 +270,11 @@
    "kind": "clock-job",
    "name": "ads-commerce",
    "file": "packages/worker-service/src/jobs-table.ts",
-   "line": 59,
-   "owners": [],
-   "how": "JOBS row names no agent",
+   "line": 76,
+   "owners": [
+    "ppc-specialist"
+   ],
+   "how": "declared on the JOBS row",
    "machinery": true,
    "held": "account-manager"
   },
@@ -226,9 +282,11 @@
    "kind": "clock-job",
    "name": "ads-crisis",
    "file": "packages/worker-service/src/jobs-table.ts",
-   "line": 61,
-   "owners": [],
-   "how": "JOBS row names no agent",
+   "line": 79,
+   "owners": [
+    "social-media-manager"
+   ],
+   "how": "declared on the JOBS row",
    "machinery": true,
    "held": "account-manager"
   },
@@ -236,9 +294,11 @@
    "kind": "clock-job",
    "name": "disk-clean",
    "file": "packages/worker-service/src/jobs-table.ts",
-   "line": 63,
-   "owners": [],
-   "how": "JOBS row names no agent",
+   "line": 82,
+   "owners": [
+    "operations-manager"
+   ],
+   "how": "declared on the JOBS row",
    "machinery": true,
    "held": "account-manager"
   },
@@ -246,9 +306,11 @@
    "kind": "clock-job",
    "name": "actions-due",
    "file": "packages/worker-service/src/jobs-table.ts",
-   "line": 65,
-   "owners": [],
-   "how": "JOBS row names no agent",
+   "line": 85,
+   "owners": [
+    "project-manager"
+   ],
+   "how": "declared on the JOBS row",
    "machinery": true,
    "held": "account-manager"
   },
@@ -2556,8 +2618,10 @@
    "name": "brief",
    "file": "packages/worker-service/src/search-order.ts",
    "line": 43,
-   "owners": [],
-   "how": "SEARCH_STEPS names no agent",
+   "owners": [
+    "client-onboarding"
+   ],
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -2565,8 +2629,10 @@
    "name": "readback",
    "file": "packages/worker-service/src/search-order.ts",
    "line": 43,
-   "owners": [],
-   "how": "SEARCH_STEPS names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -2574,8 +2640,10 @@
    "name": "payment",
    "file": "packages/worker-service/src/search-order.ts",
    "line": 44,
-   "owners": [],
-   "how": "SEARCH_STEPS names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -2586,7 +2654,7 @@
    "owners": [
     "seo-specialist"
    ],
-   "how": "seat in SEARCH_STEPS",
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -2597,7 +2665,7 @@
    "owners": [
     "seo-specialist"
    ],
-   "how": "seat in SEARCH_STEPS",
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -2608,7 +2676,7 @@
    "owners": [
     "arabic-editor"
    ],
-   "how": "seat in SEARCH_STEPS",
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -2619,7 +2687,7 @@
    "owners": [
     "seo-specialist"
    ],
-   "how": "seat in SEARCH_STEPS",
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -2630,7 +2698,7 @@
    "owners": [
     "seo-specialist"
    ],
-   "how": "seat in SEARCH_STEPS",
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -2641,7 +2709,7 @@
    "owners": [
     "seo-specialist"
    ],
-   "how": "seat in SEARCH_STEPS",
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -2652,7 +2720,7 @@
    "owners": [
     "performance-lead"
    ],
-   "how": "seat in SEARCH_STEPS",
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -2663,7 +2731,7 @@
    "owners": [
     "account-manager"
    ],
-   "how": "seat in SEARCH_STEPS",
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -2671,8 +2739,10 @@
    "name": "client-approval",
    "file": "packages/worker-service/src/search-order.ts",
    "line": 54,
-   "owners": [],
-   "how": "SEARCH_STEPS names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -2683,7 +2753,7 @@
    "owners": [
     "account-manager"
    ],
-   "how": "seat in SEARCH_STEPS",
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -2694,7 +2764,7 @@
    "owners": [
     "marketing-analyst"
    ],
-   "how": "seat in SEARCH_STEPS",
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -2705,7 +2775,7 @@
    "owners": [
     "seo-specialist"
    ],
-   "how": "seat in SEARCH_STEPS",
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -2713,8 +2783,10 @@
    "name": "fix-approval",
    "file": "packages/worker-service/src/search-order.ts",
    "line": 59,
-   "owners": [],
-   "how": "SEARCH_STEPS names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -2725,7 +2797,7 @@
    "owners": [
     "seo-specialist"
    ],
-   "how": "seat in SEARCH_STEPS",
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -2736,124 +2808,194 @@
    "owners": [
     "seo-specialist"
    ],
-   "how": "seat in SEARCH_STEPS",
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
    "kind": "logo-step",
    "name": "intake",
    "file": "packages/worker-service/src/logo-order.ts",
-   "line": 42,
-   "owners": [],
-   "how": "CLIENT_STEPS names no agent",
+   "line": 125,
+   "owners": [
+    "client-onboarding"
+   ],
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
    "kind": "logo-step",
    "name": "brief-confirm",
    "file": "packages/worker-service/src/logo-order.ts",
-   "line": 42,
-   "owners": [],
-   "how": "CLIENT_STEPS names no agent",
+   "line": 126,
+   "owners": [
+    "client-onboarding"
+   ],
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
    "kind": "logo-step",
    "name": "payment",
    "file": "packages/worker-service/src/logo-order.ts",
-   "line": 42,
-   "owners": [],
-   "how": "CLIENT_STEPS names no agent",
+   "line": 127,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
    "kind": "logo-step",
    "name": "facts",
    "file": "packages/worker-service/src/logo-order.ts",
-   "line": 43,
-   "owners": [],
-   "how": "CLIENT_STEPS names no agent",
-   "held": "account-manager"
-  },
-  {
-   "kind": "logo-step",
-   "name": "brief-approval",
-   "file": "packages/worker-service/src/logo-order.ts",
-   "line": 43,
-   "owners": [],
-   "how": "CLIENT_STEPS names no agent",
-   "held": "account-manager"
-  },
-  {
-   "kind": "logo-step",
-   "name": "pick",
-   "file": "packages/worker-service/src/logo-order.ts",
-   "line": 43,
-   "owners": [],
-   "how": "CLIENT_STEPS names no agent",
-   "held": "account-manager"
-  },
-  {
-   "kind": "logo-step",
-   "name": "review",
-   "file": "packages/worker-service/src/logo-order.ts",
-   "line": 43,
-   "owners": [],
-   "how": "CLIENT_STEPS names no agent",
+   "line": 128,
+   "owners": [
+    "client-onboarding"
+   ],
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
    "kind": "logo-step",
    "name": "brief",
    "file": "packages/worker-service/src/logo-order.ts",
-   "line": 45,
-   "owners": [],
-   "how": "PAID_STEPS names no agent",
+   "line": 130,
+   "owners": [
+    "logo-designer"
+   ],
+   "how": "step-seats.ts seatOf",
+   "held": "account-manager"
+  },
+  {
+   "kind": "logo-step",
+   "name": "brief-approval",
+   "file": "packages/worker-service/src/logo-order.ts",
+   "line": 131,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
    "kind": "logo-step",
    "name": "routes",
    "file": "packages/worker-service/src/logo-order.ts",
-   "line": 45,
-   "owners": [],
-   "how": "PAID_STEPS names no agent",
+   "line": 132,
+   "owners": [
+    "logo-designer"
+   ],
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
    "kind": "logo-step",
    "name": "routes-more",
    "file": "packages/worker-service/src/logo-order.ts",
-   "line": 45,
-   "owners": [],
-   "how": "PAID_STEPS names no agent",
+   "line": 134,
+   "owners": [
+    "logo-designer"
+   ],
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
    "kind": "logo-step",
    "name": "adjust",
    "file": "packages/worker-service/src/logo-order.ts",
-   "line": 45,
-   "owners": [],
-   "how": "PAID_STEPS names no agent",
+   "line": 135,
+   "owners": [
+    "logo-designer"
+   ],
+   "how": "step-seats.ts seatOf",
+   "held": "account-manager"
+  },
+  {
+   "kind": "logo-step",
+   "name": "pick",
+   "file": "packages/worker-service/src/logo-order.ts",
+   "line": 138,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "step-seats.ts seatOf",
+   "held": "account-manager"
+  },
+  {
+   "kind": "logo-step",
+   "name": "fix",
+   "file": "packages/worker-service/src/logo-order.ts",
+   "line": 139,
+   "owners": [
+    "logo-designer"
+   ],
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
    "kind": "logo-step",
    "name": "revise",
    "file": "packages/worker-service/src/logo-order.ts",
-   "line": 46,
-   "owners": [],
-   "how": "PAID_STEPS names no agent",
+   "line": 140,
+   "owners": [
+    "logo-designer"
+   ],
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
    "kind": "logo-step",
    "name": "kit",
    "file": "packages/worker-service/src/logo-order.ts",
-   "line": 46,
-   "owners": [],
-   "how": "PAID_STEPS names no agent",
+   "line": 141,
+   "owners": [
+    "logo-designer"
+   ],
+   "how": "step-seats.ts seatOf",
+   "held": "account-manager"
+  },
+  {
+   "kind": "logo-step",
+   "name": "kit-gates",
+   "file": "packages/worker-service/src/logo-order.ts",
+   "line": 142,
+   "owners": [
+    "logo-designer"
+   ],
+   "how": "step-seats.ts seatOf",
+   "held": "account-manager"
+  },
+  {
+   "kind": "logo-step",
+   "name": "approval",
+   "file": "packages/worker-service/src/logo-order.ts",
+   "line": 143,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "step-seats.ts seatOf",
+   "held": "account-manager"
+  },
+  {
+   "kind": "logo-step",
+   "name": "review",
+   "file": "packages/worker-service/src/logo-order.ts",
+   "line": 145,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "step-seats.ts seatOf",
+   "held": "account-manager"
+  },
+  {
+   "kind": "logo-step",
+   "name": "delivery",
+   "file": "packages/worker-service/src/logo-order.ts",
+   "line": 148,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -2861,8 +3003,10 @@
    "name": "link",
    "file": "packages/worker-service/src/schedule-order.ts",
    "line": 180,
-   "owners": [],
-   "how": "STEPS names no agent",
+   "owners": [
+    "client-onboarding"
+   ],
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -2870,8 +3014,10 @@
    "name": "calendar",
    "file": "packages/worker-service/src/schedule-order.ts",
    "line": 180,
-   "owners": [],
-   "how": "STEPS names no agent",
+   "owners": [
+    "social-media-manager"
+   ],
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -2879,8 +3025,10 @@
    "name": "approve",
    "file": "packages/worker-service/src/schedule-order.ts",
    "line": 180,
-   "owners": [],
-   "how": "STEPS names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -2888,8 +3036,10 @@
    "name": "post",
    "file": "packages/worker-service/src/schedule-order.ts",
    "line": 181,
-   "owners": [],
-   "how": "STEPS names no agent",
+   "owners": [
+    "social-media-manager"
+   ],
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -2897,8 +3047,10 @@
    "name": "campaign",
    "file": "packages/worker-service/src/schedule-order.ts",
    "line": 181,
-   "owners": [],
-   "how": "STEPS names no agent",
+   "owners": [
+    "ppc-specialist"
+   ],
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -2906,8 +3058,10 @@
    "name": "monitor",
    "file": "packages/worker-service/src/schedule-order.ts",
    "line": 181,
-   "owners": [],
-   "how": "STEPS names no agent",
+   "owners": [
+    "social-media-manager"
+   ],
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -2915,8 +3069,10 @@
    "name": "link",
    "file": "packages/worker-service/src/ads-order.ts",
    "line": 195,
-   "owners": [],
-   "how": "STEPS names no agent",
+   "owners": [
+    "client-onboarding"
+   ],
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -2924,8 +3080,10 @@
    "name": "plan",
    "file": "packages/worker-service/src/ads-order.ts",
    "line": 196,
-   "owners": [],
-   "how": "STEPS names no agent",
+   "owners": [
+    "ppc-specialist"
+   ],
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -2933,8 +3091,10 @@
    "name": "creatives",
    "file": "packages/worker-service/src/ads-order.ts",
    "line": 196,
-   "owners": [],
-   "how": "STEPS names no agent",
+   "owners": [
+    "copywriter"
+   ],
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -2942,8 +3102,10 @@
    "name": "build",
    "file": "packages/worker-service/src/ads-order.ts",
    "line": 196,
-   "owners": [],
-   "how": "STEPS names no agent",
+   "owners": [
+    "ppc-specialist"
+   ],
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -2951,8 +3113,10 @@
    "name": "money",
    "file": "packages/worker-service/src/ads-order.ts",
    "line": 197,
-   "owners": [],
-   "how": "STEPS names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -2960,15 +3124,17 @@
    "name": "launch",
    "file": "packages/worker-service/src/ads-order.ts",
    "line": 197,
-   "owners": [],
-   "how": "STEPS names no agent",
+   "owners": [
+    "ppc-specialist"
+   ],
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
    "kind": "queue-kind",
    "name": "agent-run",
    "file": "packages/host-prod/src/config.ts",
-   "line": 190,
+   "line": 193,
    "owners": [],
    "how": "per unit",
    "per": "the agent of the queued task (handlers.ts agentHandler)",
@@ -2979,9 +3145,11 @@
    "kind": "queue-kind",
    "name": "due-action",
    "file": "packages/host-prod/src/config.ts",
-   "line": 191,
-   "owners": [],
-   "how": "the kind names no agent",
+   "line": 194,
+   "owners": [
+    "project-manager"
+   ],
+   "how": "declared on the row",
    "machinery": true,
    "held": "account-manager"
   },
@@ -2989,9 +3157,11 @@
    "kind": "queue-kind",
    "name": "daily-read",
    "file": "packages/host-prod/src/config.ts",
-   "line": 192,
-   "owners": [],
-   "how": "the kind names no agent",
+   "line": 196,
+   "owners": [
+    "marketing-analyst"
+   ],
+   "how": "declared on the row",
    "machinery": true,
    "held": "account-manager"
   },
@@ -2999,9 +3169,11 @@
    "kind": "queue-kind",
    "name": "post-read",
    "file": "packages/host-prod/src/config.ts",
-   "line": 193,
-   "owners": [],
-   "how": "the kind names no agent",
+   "line": 198,
+   "owners": [
+    "marketing-analyst"
+   ],
+   "how": "declared on the row",
    "machinery": true,
    "held": "account-manager"
   },
@@ -3009,9 +3181,11 @@
    "kind": "queue-kind",
    "name": "alarm-pass",
    "file": "packages/host-prod/src/config.ts",
-   "line": 194,
-   "owners": [],
-   "how": "the kind names no agent",
+   "line": 200,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "declared on the row",
    "machinery": true,
    "held": "account-manager"
   },
@@ -3019,9 +3193,11 @@
    "kind": "queue-kind",
    "name": "alert-pass",
    "file": "packages/host-prod/src/config.ts",
-   "line": 195,
-   "owners": [],
-   "how": "the kind names no agent",
+   "line": 202,
+   "owners": [
+    "operations-manager"
+   ],
+   "how": "declared on the row",
    "machinery": true,
    "held": "account-manager"
   },
@@ -3029,9 +3205,11 @@
    "kind": "queue-kind",
    "name": "grant-renewal",
    "file": "packages/host-prod/src/config.ts",
-   "line": 196,
-   "owners": [],
-   "how": "the kind names no agent",
+   "line": 204,
+   "owners": [
+    "client-onboarding"
+   ],
+   "how": "declared on the row",
    "machinery": true,
    "held": "account-manager"
   },
@@ -3039,9 +3217,11 @@
    "kind": "queue-kind",
    "name": "payment-callback",
    "file": "packages/host-prod/src/config.ts",
-   "line": 197,
-   "owners": [],
-   "how": "the kind names no agent",
+   "line": 206,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "declared on the row",
    "machinery": true,
    "held": "account-manager"
   },
@@ -3049,28 +3229,23 @@
    "kind": "queue-kind",
    "name": "website-order-start",
    "file": "packages/host-prod/src/config.ts",
-   "line": 198,
-   "owners": [],
-   "how": "the kind names no agent",
-   "machinery": true,
-   "serves": "website order steps",
-   "choices": [
-    "account-manager",
-    "creative-director",
-    "generation-specialist",
-    "graphic-designer",
-    "web-developer"
+   "line": 208,
+   "owners": [
+    "project-manager"
    ],
-   "per": "the agent of the step it moves (website order steps)",
+   "how": "declared on the row",
+   "machinery": true,
    "held": "account-manager"
   },
   {
    "kind": "queue-kind",
    "name": "finish-act",
    "file": "packages/host-prod/src/config.ts",
-   "line": 200,
-   "owners": [],
-   "how": "the kind names no agent",
+   "line": 211,
+   "owners": [
+    "film-editor"
+   ],
+   "how": "declared on the row",
    "machinery": true,
    "held": "account-manager"
   },
@@ -3078,9 +3253,11 @@
    "kind": "queue-kind",
    "name": "profile-study",
    "file": "packages/host-prod/src/config.ts",
-   "line": 201,
-   "owners": [],
-   "how": "the kind names no agent",
+   "line": 213,
+   "owners": [
+    "social-media-manager"
+   ],
+   "how": "declared on the row",
    "machinery": true,
    "held": "account-manager"
   },
@@ -3088,9 +3265,11 @@
    "kind": "queue-kind",
    "name": "social-post",
    "file": "packages/host-prod/src/config.ts",
-   "line": 202,
-   "owners": [],
-   "how": "the kind names no agent",
+   "line": 215,
+   "owners": [
+    "social-media-manager"
+   ],
+   "how": "declared on the row",
    "machinery": true,
    "held": "account-manager"
   },
@@ -3099,8 +3278,10 @@
    "name": "ads-replies",
    "file": "packages/host-prod/src/ads-replies-door.ts",
    "line": 115,
-   "owners": [],
-   "how": "the step names no agent",
+   "owners": [
+    "social-media-manager"
+   ],
+   "how": "declared on the step",
    "machinery": true,
    "held": "account-manager"
   },
@@ -3109,8 +3290,10 @@
    "name": "gate-talks",
    "file": "packages/host-prod/src/gate-talks-step.ts",
    "line": 10,
-   "owners": [],
-   "how": "the step names no agent",
+   "owners": [
+    "operations-manager"
+   ],
+   "how": "declared on the step",
    "machinery": true,
    "held": "account-manager"
   },
@@ -3119,8 +3302,10 @@
    "name": "job-rows",
    "file": "packages/host-prod/src/job-rows-step.ts",
    "line": 126,
-   "owners": [],
-   "how": "the step names no agent",
+   "owners": [
+    "project-manager"
+   ],
+   "how": "declared on the step",
    "machinery": true,
    "held": "account-manager"
   },
@@ -3133,6 +3318,13 @@
    "how": "the step names no agent",
    "machinery": true,
    "serves": "logo order steps",
+   "choices": [
+    "account-manager",
+    "client-onboarding",
+    "creative-director",
+    "logo-designer"
+   ],
+   "per": "the agent of the step it moves (logo order steps)",
    "held": "account-manager"
   },
   {
@@ -3147,6 +3339,7 @@
    "choices": [
     "account-manager",
     "arabic-editor",
+    "client-onboarding",
     "marketing-analyst",
     "performance-lead",
     "seo-specialist"
@@ -3163,6 +3356,13 @@
    "how": "the step names no agent",
    "machinery": true,
    "serves": "logo order steps",
+   "choices": [
+    "account-manager",
+    "client-onboarding",
+    "creative-director",
+    "logo-designer"
+   ],
+   "per": "the agent of the step it moves (logo order steps)",
    "held": "account-manager"
   },
   {
@@ -3174,6 +3374,13 @@
    "how": "the step names no agent",
    "machinery": true,
    "serves": "ads order steps",
+   "choices": [
+    "account-manager",
+    "client-onboarding",
+    "copywriter",
+    "ppc-specialist"
+   ],
+   "per": "the agent of the step it moves (ads order steps)",
    "held": "account-manager"
   },
   {
@@ -3187,9 +3394,13 @@
    "serves": "website order steps",
    "choices": [
     "account-manager",
+    "client-onboarding",
     "creative-director",
     "generation-specialist",
     "graphic-designer",
+    "logo-designer",
+    "project-manager",
+    "quality-reviewer",
     "web-developer"
    ],
    "per": "the agent of the step it moves (website order steps)",
@@ -3200,9 +3411,12 @@
    "name": "social",
    "file": "packages/host-prod/src/order-machines.ts",
    "line": 135,
-   "owners": [],
-   "how": "the step names no agent",
+   "owners": [
+    "project-manager"
+   ],
+   "how": "the agent of the social-order job",
    "machinery": true,
+   "serves": "social-order",
    "held": "account-manager"
   },
   {
@@ -3210,8 +3424,10 @@
    "name": "read-back",
    "file": "packages/host-prod/src/read-back-order.ts",
    "line": 171,
-   "owners": [],
-   "how": "the step names no agent",
+   "owners": [
+    "client-onboarding"
+   ],
+   "how": "declared on the step",
    "machinery": true,
    "held": "account-manager"
   },
@@ -3220,8 +3436,10 @@
    "name": "payments",
    "file": "packages/host-prod/src/runner-payments.ts",
    "line": 78,
-   "owners": [],
-   "how": "the step names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "declared on the step",
    "machinery": true,
    "held": "account-manager"
   },
@@ -3230,8 +3448,10 @@
    "name": "renewal-notice",
    "file": "packages/host-prod/src/runner-renewal.ts",
    "line": 33,
-   "owners": [],
-   "how": "the step names no agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "declared on the step",
    "machinery": true,
    "held": "account-manager"
   },
@@ -3239,9 +3459,11 @@
    "kind": "runner-step",
    "name": "scheduler",
    "file": "packages/host-prod/src/runner-steps.ts",
-   "line": 123,
-   "owners": [],
-   "how": "the step names no agent",
+   "line": 125,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "declared on the step",
    "machinery": true,
    "held": "account-manager"
   },
@@ -3249,9 +3471,11 @@
    "kind": "runner-step",
    "name": "jobs",
    "file": "packages/host-prod/src/runner-steps.ts",
-   "line": 194,
-   "owners": [],
-   "how": "the step names no agent",
+   "line": 197,
+   "owners": [
+    "operations-manager"
+   ],
+   "how": "declared on the step",
    "machinery": true,
    "held": "account-manager"
   },
@@ -3259,9 +3483,11 @@
    "kind": "runner-step",
    "name": "lessons-export",
    "file": "packages/host-prod/src/runner-steps.ts",
-   "line": 208,
-   "owners": [],
-   "how": "the step names no agent",
+   "line": 212,
+   "owners": [
+    "operations-manager"
+   ],
+   "how": "declared on the step",
    "machinery": true,
    "held": "account-manager"
   },
@@ -3269,9 +3495,11 @@
    "kind": "runner-step",
    "name": "paid",
    "file": "packages/host-prod/src/runner-steps.ts",
-   "line": 219,
-   "owners": [],
-   "how": "the step names no agent",
+   "line": 224,
+   "owners": [
+    "operations-manager"
+   ],
+   "how": "declared on the step",
    "machinery": true,
    "held": "account-manager"
   },
@@ -3279,9 +3507,11 @@
    "kind": "runner-step",
    "name": "tool-wait",
    "file": "packages/host-prod/src/runner-steps.ts",
-   "line": 234,
-   "owners": [],
-   "how": "the step names no agent",
+   "line": 240,
+   "owners": [
+    "operations-manager"
+   ],
+   "how": "declared on the step",
    "machinery": true,
    "held": "account-manager"
   },
@@ -3289,9 +3519,11 @@
    "kind": "runner-step",
    "name": "delivery",
    "file": "packages/host-prod/src/runner-steps.ts",
-   "line": 251,
-   "owners": [],
-   "how": "the step names no agent",
+   "line": 258,
+   "owners": [
+    "web-developer"
+   ],
+   "how": "declared on the step",
    "machinery": true,
    "held": "account-manager"
   },
@@ -3299,9 +3531,11 @@
    "kind": "runner-step",
    "name": "mail-outbox",
    "file": "packages/host-prod/src/runner-steps.ts",
-   "line": 261,
-   "owners": [],
-   "how": "the step names no agent",
+   "line": 269,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "declared on the step",
    "machinery": true,
    "held": "account-manager"
   },
@@ -3309,9 +3543,11 @@
    "kind": "runner-step",
    "name": "commerce-release",
    "file": "packages/host-prod/src/runner-steps.ts",
-   "line": 285,
-   "owners": [],
-   "how": "the step names no agent",
+   "line": 294,
+   "owners": [
+    "web-developer"
+   ],
+   "how": "declared on the step",
    "machinery": true,
    "held": "account-manager"
   },
@@ -3319,9 +3555,11 @@
    "kind": "runner-step",
    "name": "backup-sweep",
    "file": "packages/host-prod/src/runner-steps.ts",
-   "line": 289,
-   "owners": [],
-   "how": "the step names no agent",
+   "line": 299,
+   "owners": [
+    "operations-manager"
+   ],
+   "how": "declared on the step",
    "machinery": true,
    "held": "account-manager"
   },
@@ -3329,9 +3567,11 @@
    "kind": "runner-step",
    "name": "paid-sweep",
    "file": "packages/host-prod/src/runner-steps.ts",
-   "line": 294,
-   "owners": [],
-   "how": "the step names no agent",
+   "line": 305,
+   "owners": [
+    "operations-manager"
+   ],
+   "how": "declared on the step",
    "machinery": true,
    "held": "account-manager"
   },
@@ -3339,9 +3579,11 @@
    "kind": "runner-step",
    "name": "service-watch",
    "file": "packages/host-prod/src/runner-steps.ts",
-   "line": 296,
-   "owners": [],
-   "how": "the step names no agent",
+   "line": 308,
+   "owners": [
+    "operations-manager"
+   ],
+   "how": "declared on the step",
    "machinery": true,
    "held": "account-manager"
   },
@@ -3349,9 +3591,11 @@
    "kind": "runner-step",
    "name": "notify-watch",
    "file": "packages/host-prod/src/runner-steps.ts",
-   "line": 298,
-   "owners": [],
-   "how": "the step names no agent",
+   "line": 311,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "declared on the step",
    "machinery": true,
    "held": "account-manager"
   },
@@ -3360,8 +3604,10 @@
    "name": "site-bar",
    "file": "packages/host-prod/src/site-bar-step.ts",
    "line": 90,
-   "owners": [],
-   "how": "the step names no agent",
+   "owners": [
+    "quality-reviewer"
+   ],
+   "how": "declared on the step",
    "machinery": true,
    "held": "account-manager"
   },
@@ -3370,8 +3616,10 @@
    "name": "team-decide",
    "file": "packages/host-prod/src/team-decide-step.ts",
    "line": 36,
-   "owners": [],
-   "how": "the step names no agent",
+   "owners": [
+    "managing-director"
+   ],
+   "how": "declared on the step",
    "machinery": true,
    "held": "account-manager"
   },
@@ -3380,8 +3628,10 @@
    "name": "tick-watch",
    "file": "packages/host-prod/src/tick-lease.ts",
    "line": 92,
-   "owners": [],
-   "how": "the step names no agent",
+   "owners": [
+    "operations-manager"
+   ],
+   "how": "declared on the step",
    "machinery": true,
    "held": "account-manager"
   },
@@ -6137,8 +6387,10 @@
    "name": "intake",
    "file": "packages/worker-service/src/order-steps.ts",
    "line": 14,
-   "owners": [],
-   "how": "no document and no step agent",
+   "owners": [
+    "client-onboarding"
+   ],
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -6146,8 +6398,10 @@
    "name": "logo-job",
    "file": "packages/worker-service/src/order-steps.ts",
    "line": 15,
-   "owners": [],
-   "how": "no document and no step agent",
+   "owners": [
+    "logo-designer"
+   ],
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -6155,8 +6409,10 @@
    "name": "pick",
    "file": "packages/worker-service/src/order-steps.ts",
    "line": 16,
-   "owners": [],
-   "how": "no document and no step agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -6167,7 +6423,7 @@
    "owners": [
     "account-manager"
    ],
-   "how": "producer of the document",
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -6175,8 +6431,10 @@
    "name": "website-film-script",
    "file": "packages/worker-service/src/order-steps.ts",
    "line": 19,
-   "owners": [],
-   "how": "no document and no step agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -6184,8 +6442,10 @@
    "name": "brief-confirm",
    "file": "packages/worker-service/src/order-steps.ts",
    "line": 20,
-   "owners": [],
-   "how": "no document and no step agent",
+   "owners": [
+    "client-onboarding"
+   ],
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -6196,7 +6456,7 @@
    "owners": [
     "account-manager"
    ],
-   "how": "step-agents.ts",
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -6204,8 +6464,10 @@
    "name": "approve",
    "file": "packages/worker-service/src/order-steps.ts",
    "line": 22,
-   "owners": [],
-   "how": "no document and no step agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -6213,8 +6475,10 @@
    "name": "hosting",
    "file": "packages/worker-service/src/order-steps.ts",
    "line": 23,
-   "owners": [],
-   "how": "no document and no step agent",
+   "owners": [
+    "account-manager"
+   ],
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -6222,8 +6486,10 @@
    "name": "launch",
    "file": "packages/worker-service/src/order-steps.ts",
    "line": 24,
-   "owners": [],
-   "how": "no document and no step agent",
+   "owners": [
+    "project-manager"
+   ],
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -6231,8 +6497,10 @@
    "name": "floor-guidelines",
    "file": "packages/worker-service/src/order-steps.ts",
    "line": 30,
-   "owners": [],
-   "how": "no document and no step agent",
+   "owners": [
+    "web-developer"
+   ],
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -6243,7 +6511,7 @@
    "owners": [
     "creative-director"
    ],
-   "how": "producer of the document",
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -6254,7 +6522,7 @@
    "owners": [
     "creative-director"
    ],
-   "how": "producer of the document",
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -6265,7 +6533,7 @@
    "owners": [
     "generation-specialist"
    ],
-   "how": "producer of the document",
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -6276,7 +6544,7 @@
    "owners": [
     "creative-director"
    ],
-   "how": "producer of the document",
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -6287,7 +6555,7 @@
    "owners": [
     "generation-specialist"
    ],
-   "how": "producer of the document",
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -6298,7 +6566,7 @@
    "owners": [
     "generation-specialist"
    ],
-   "how": "producer of the document",
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -6309,7 +6577,7 @@
    "owners": [
     "generation-specialist"
    ],
-   "how": "producer of the document",
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -6320,7 +6588,7 @@
    "owners": [
     "graphic-designer"
    ],
-   "how": "producer of the document",
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -6331,7 +6599,7 @@
    "owners": [
     "web-developer"
    ],
-   "how": "producer of the document",
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -6342,7 +6610,7 @@
    "owners": [
     "web-developer"
    ],
-   "how": "producer of the document",
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -6350,8 +6618,10 @@
    "name": "build-match",
    "file": "packages/worker-service/src/order-steps.ts",
    "line": 41,
-   "owners": [],
-   "how": "no document and no step agent",
+   "owners": [
+    "creative-director"
+   ],
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -6359,8 +6629,10 @@
    "name": "bar-compare",
    "file": "packages/worker-service/src/order-steps.ts",
    "line": 43,
-   "owners": [],
-   "how": "no document and no step agent",
+   "owners": [
+    "creative-director"
+   ],
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -6368,8 +6640,10 @@
    "name": "ready-to-judge",
    "file": "packages/worker-service/src/order-steps.ts",
    "line": 55,
-   "owners": [],
-   "how": "no document and no step agent",
+   "owners": [
+    "quality-reviewer"
+   ],
+   "how": "step-seats.ts seatOf",
    "held": "account-manager"
   },
   {
@@ -6429,9 +6703,9 @@
   },
   {
    "kind": "client-message",
-   "name": "stopped.ts:31",
+   "name": "stopped.ts:33",
    "file": "packages/host-prod/src/stopped.ts",
-   "line": 31,
+   "line": 33,
    "owners": [
     "account-manager"
    ],
@@ -6803,9 +7077,9 @@
   },
   {
    "kind": "client-message",
-   "name": "stops.ts:71",
+   "name": "stops.ts:73",
    "file": "packages/worker-service/src/stops.ts",
-   "line": 71,
+   "line": 73,
    "owners": [
     "account-manager"
    ],
@@ -6814,9 +7088,9 @@
   },
   {
    "kind": "client-message",
-   "name": "stops.ts:112",
+   "name": "stops.ts:133",
    "file": "packages/worker-service/src/stops.ts",
-   "line": 112,
+   "line": 133,
    "owners": [
     "account-manager"
    ],
@@ -6825,9 +7099,9 @@
   },
   {
    "kind": "client-message",
-   "name": "triage.ts:55",
+   "name": "triage.ts:59",
    "file": "packages/worker-service/src/triage.ts",
-   "line": 55,
+   "line": 59,
    "owners": [
     "account-manager"
    ],
@@ -7209,28 +7483,6 @@
    "held": "account-manager"
   },
   {
-   "kind": "seat-matter",
-   "name": "team-matter.ts:42",
-   "file": "packages/worker-service/src/team-matter.ts",
-   "line": 42,
-   "owners": [
-    "operations-manager"
-   ],
-   "how": "seat of the filed matter",
-   "held": "account-manager"
-  },
-  {
-   "kind": "seat-matter",
-   "name": "team-matter.ts:96",
-   "file": "packages/worker-service/src/team-matter.ts",
-   "line": 96,
-   "owners": [
-    "operations-manager"
-   ],
-   "how": "seat of the filed matter",
-   "held": "account-manager"
-  },
-  {
    "kind": "seat-call",
    "name": "website-motion-maker.mjs",
    "file": "tools/lib/website-motion-maker.mjs",
@@ -7605,9 +7857,11 @@
    "kind": "seat-call",
    "name": "asset-3d/photo-model.mjs",
    "file": "tools/lib/asset-3d/photo-model.mjs",
-   "line": 1,
-   "owners": [],
-   "how": "the file names no seat",
+   "line": 139,
+   "owners": [
+    "generation-specialist"
+   ],
+   "how": "maker of the kind in org/gen-loop.json",
    "held": "account-manager"
   },
   {
@@ -7804,20 +8058,24 @@
   },
   {
    "kind": "seat-call",
-   "name": "host.ts",
+   "name": "host.ts:199",
    "file": "packages/pilot/src/host.ts",
-   "line": 1,
-   "owners": [],
-   "how": "the file names no seat",
+   "line": 199,
+   "owners": [
+    "quality-reviewer"
+   ],
+   "how": "role at the call",
    "held": "account-manager"
   },
   {
    "kind": "seat-call",
-   "name": "cli.ts",
+   "name": "cli.ts:58",
    "file": "packages/task-visitor/src/cli.ts",
-   "line": 1,
-   "owners": [],
-   "how": "the file names no seat",
+   "line": 58,
+   "owners": [
+    "quality-reviewer"
+   ],
+   "how": "role at the call",
    "held": "account-manager"
   },
   {

@@ -7,7 +7,8 @@
 import { marketingModelNow } from "@payroll/contract/ruling";
 import { messageOf, runUnits, systemWith }
   from "../../../tools/lib/prompt-cache.mjs";
-import { gatedCommand } from "../../../tools/lib/usage.mjs";
+import { gatedCommand, usageContext, withUsage }
+  from "../../../tools/lib/usage.mjs";
 import { guideless } from "../../../tools/lib/guideless.mjs";
 import { barless } from "../../../tools/lib/sector-bar-door.mjs";
 import { leadCache } from "../../../tools/lib/cache-lead.mjs";
@@ -30,12 +31,18 @@ export const knowledgeMessage = (text: string,
   messageOf(text, k);
 
 export type DoorSessionSpec = { model?: string; estimateUsd: number;
-  actions?: string[] };
+  actions?: string[];
+  /** The seat of the call, where the caller's own context names none. */
+  role?: string };
 
 /** `inner`, with every run carrying the door's knowledge and rules. */
 export function doorSession(inner: ModelSession,
   spec: DoorSessionSpec): ModelSession {
-  return { run: async (r) => {
+  // the caller's own job, step and role stand; `spec.role` only fills
+  const seated = <T>(fn: () => Promise<T>): Promise<T> =>
+    spec.role === undefined || usageContext().role !== undefined ? fn()
+      : withUsage({ ...usageContext(), role: spec.role }, fn);
+  return { run: async (r) => seated(async () => {
     let end!: Awaited<ReturnType<ModelSession["run"]>>;
     await gatedCommand({ provider: "anthropic",
       model: marketingModelNow(spec.model ?? r.model), query: r.first,
@@ -59,7 +66,7 @@ export function doorSession(inner: ModelSession,
         images: r.firstImages?.length ?? 0 } };
     });
     return end;
-  } };
+  }) };
 }
 
 /** `inner` for someone outside the agency (a practice client, a judge of

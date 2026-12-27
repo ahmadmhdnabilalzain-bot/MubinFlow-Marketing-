@@ -13,23 +13,33 @@ export type JobRow = {
   afterHours?: number;
   /** After a post: each mark, in hours, read in turn. */
   marks?: readonly number[];
+  /** Who is told when the job gives up or breaks. A job that only moves
+   * an order's steps on names none: the step's seat is told. */
+  agent?: string;
 };
 
 export const JOBS: readonly JobRow[] = [
-  { id: "read-day", every: "day", hour: 6,
+  { id: "read-day", agent: "marketing-analyst",
+    every: "day", hour: 6,
     what: "Read each linked platform's figures of the day before" },
-  { id: "read-post", every: "after-post", hour: 0, afterHours: 72,
+  { id: "read-post", agent: "marketing-analyst",
+    every: "after-post", hour: 0, afterHours: 72,
     marks: [1, 24, 72, 168],
     what: "Read a post's figures at 1, 24 and 72 hours and 7 days" },
-  { id: "pacing-watch", every: "day", hour: 8,
+  { id: "pacing-watch", agent: "performance-lead",
+    every: "day", hour: 8,
     what: "Add a corrective step where a figure is behind the last period" },
-  { id: "pacing-week", every: "week", hour: 8,
+  { id: "pacing-week", agent: "account-manager",
+    every: "week", hour: 8,
     what: "Tell the client the week's corrective steps, in plain words" },
-  { id: "trend-watch", every: "week", hour: 7,
+  { id: "trend-watch", agent: "social-media-manager",
+    every: "week", hour: 7,
     what: "Start the weekly trend watch (Mondays)" },
-  { id: "voice-watch", every: "week", hour: 6,
+  { id: "voice-watch", agent: "film-producer",
+    every: "week", hour: 6,
     what: "Name any voice a live order holds that is about to go" },
-  { id: "rival-study", every: "quarter", hour: 5,
+  { id: "rival-study", agent: "marketing-strategist",
+    every: "quarter", hour: 5,
     what: "Refresh the study of the rivals, each quarter" },
   { id: "website-order", every: "order", hour: 0,
     what: "Take each website order to its next automatic step" },
@@ -37,34 +47,49 @@ export const JOBS: readonly JobRow[] = [
     what: "Take each logo order to its next automatic step" },
   { id: "search-order", every: "order", hour: 0,
     what: "Take each search and AI-visibility order to its next step" },
-  { id: "social-order", every: "order", hour: 0,
+  { id: "social-order", agent: "project-manager",
+    every: "order", hour: 0,
     what: "Take each social content order to its next automatic step" },
-  { id: "social-insights", every: "order", hour: 0,
+  { id: "social-insights", agent: "social-media-manager",
+    every: "order", hour: 0,
     what: "Read each social order's best posting hours, once a day" },
   { id: "schedule-order", every: "order", hour: 0,
     what: "Take each scheduling and campaigns order to its next step" },
   { id: "ads-order", every: "order", hour: 0,
     what: "Take each ads management order to its next step" },
-  { id: "ads-run", every: "order", hour: 0,
+  { id: "ads-run", agent: "ppc-specialist",
+    every: "order", hour: 0,
     what: "Read what each started ad campaign spent; warn and pause" },
-  { id: "ads-close", every: "order", hour: 0,
+  { id: "ads-close", agent: "ppc-specialist",
+    every: "order", hour: 0,
     what: "Pause every started ad of a closed ads order, once" },
-  { id: "ads-report", every: "order", hour: 0,
+  { id: "ads-report", agent: "marketing-analyst",
+    every: "order", hour: 0,
     what: "Make each ads order's month report once the month is over" },
-  { id: "ads-figures", every: "order", hour: 0,
+  { id: "ads-figures", agent: "account-manager",
+    every: "order", hour: 0,
     what: "Tell each started ads order's client its figures, at 72 hours "
       + "and weekly" },
-  { id: "ads-listen", every: "order", hour: 0,
+  { id: "ads-listen", agent: "social-media-manager",
+    every: "order", hour: 0,
     what: "Make each ads order's weekly listening digest, once a week" },
-  { id: "ads-commerce", every: "order", hour: 0,
+  { id: "ads-commerce", agent: "ppc-specialist",
+    every: "order", hour: 0,
     what: "Take each ads order's catalogue ads to their next step" },
-  { id: "ads-crisis", every: "order", hour: 0,
+  { id: "ads-crisis", agent: "social-media-manager",
+    every: "order", hour: 0,
     what: "Watch each started ads order's comments for a crisis; hold" },
-  { id: "disk-clean", every: "day", hour: 3,
+  { id: "disk-clean", agent: "operations-manager",
+    every: "day", hour: 3,
     what: "Move an approved month's takes, joins and renders to storage" },
-  { id: "actions-due", every: "tick", hour: 0,
+  { id: "actions-due", agent: "project-manager",
+    every: "tick", hour: 0,
     what: "Run what the action worker has due" },
 ];
+
+/** The declared agent of the job named `name` (`<id>` or `<id>:...`). */
+export const jobAgent = (name: string): string | undefined =>
+  JOBS.find((r) => r.id === name.split(":")[0])?.agent;
 
 /** The slot that is due for a job at an instant, or null when none is
  * (before its hour, or a job that has no slot of its own). The slot of

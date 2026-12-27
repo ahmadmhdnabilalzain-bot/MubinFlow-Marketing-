@@ -5,6 +5,8 @@
 // is asked: nothing is addressed to an operator.
 import { marketingClientLine } from "@payroll/contract";
 import { queueClientMessage } from "./client-messages";
+import { jobAgent } from "./jobs-table";
+import { seatOfSlot } from "./step-seats";
 import { FREES, stoppedMatter } from "./team-matter";
 import { timePhrase } from "./step-times";
 import type { JobEnv, JobState } from "./jobs";
@@ -34,7 +36,9 @@ export const triageKey = (client: string, job: string, slot: string) =>
 /** The team's matter of a job that gave up. */
 export const triageMatter = (e: JobEnv, client: string, s: JobState,
   at: string) => stoppedMatter(e, triageKey(client, s.job, s.slot), {
-  client, kind: "triage", at, reasons: [`${s.job} gave up at ${s.slot}: `
+  client, kind: "triage", at,
+  seat: seatOfSlot(s.job, s.slot) ?? jobAgent(s.job),
+  reasons: [`${s.job} gave up at ${s.slot}: `
     + String(s.lastError ?? "no error was recorded"), FREES] });
 
 /** Handles a job that gave up: one alternative try, then the message. */

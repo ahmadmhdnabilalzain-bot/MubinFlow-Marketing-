@@ -168,7 +168,8 @@ async function one(h: ProdHost, make: ReadBack, client: string,
 
 export function readBackStep(h: ProdHost, make: ReadBack):
 RunnerStep {
-  return { id: "read-back", everyMs: 60_000, run: async () => {
+  return { id: "read-back", agent: "client-onboarding",
+    everyMs: 60_000, run: async () => {
     const done: unknown[] = [];
     const ids = await h.ports.store.operatorViewClientIds();
     // one client's fault never stops the next client's order
