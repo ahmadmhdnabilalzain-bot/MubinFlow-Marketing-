@@ -6,6 +6,7 @@ import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { fileRecords } from "../../worker-service/src/records";
+// @ts-expect-error: a tool with no types of its own
 import { OWN, openOwnOrder } from "../../../tools/lib/social-own-order.mjs";
 import { ownOrderClient } from "../../worker-service/src/own-order";
 import { jobRowsStep } from "../src/job-rows-step";
