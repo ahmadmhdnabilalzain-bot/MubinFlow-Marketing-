@@ -109,7 +109,8 @@ describe("a held talk buys no make", () => {
     const [row] = await open();
     expect(await marketingAnswerAlarm(store, "demo-bakery", "talk-held",
       row!.subject, r.now(), "account-manager",
-      { kind: "action", words: "Seen to, go again." })).toEqual({ ok: true });
+      { kind: "action", words: "Seen to, go again.", goOn: true }))
+      .toEqual({ ok: true });
     ready = true;
     for (let n = 0; n < 4; n++) { r.hours(2); await r.tick(); }
     expect((await r.state())!.pieces[0]!.status).not.toBe("revising");

@@ -114,7 +114,7 @@ export async function world(jobOf = (o: string) =>
     const got = await marketingAnswerAlarm(h.ports.store, CLIENT, kind,
       subject, h.time.iso(), "account-manager",
       { kind: "action", words: "looked at it",
-        ...(subject.startsWith("list ") ? { goOn: true as const } : {}) });
+        ...(/^(list|run) /.test(subject) ? { goOn: true as const } : {}) });
     if (!got.ok) throw new Error(got.why);
   };
   /** The number of a job opened for the order. */

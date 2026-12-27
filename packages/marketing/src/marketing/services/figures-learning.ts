@@ -107,6 +107,13 @@ const ANSWER_HELD = 600;
 export const marketingDeclaredRow = (subject: string) =>
   / (wish-judge|comment-sort|set-face)\//.test(subject);
 
+/** A job folder's row holds work, and so does an order's row unless it is
+ * known to buy nothing: only `goOn` releases either. */
+export const marketingNeedsGoOn = (a: Pick<MarketingAlarm,
+  "subject" | "byWords">) => a.subject.startsWith("list ")
+  || (a.subject.startsWith("run ") && !marketingDeclaredRow(a.subject)
+    && !a.byWords);
+
 /** Records an answer on an alarm: once, but for a declared reply. */
 export async function marketingAnswerAlarm(store: MarketingStoreOps,
   client: string, kind: MarketingAlarmKind, subject: string, at: string,
@@ -131,8 +138,7 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
   const { settled, goOn, ...answer } = a;
   const maker = got.record.subject.startsWith("maker ");
   const two = marketingHeldByTwo(got.record.subject);
-  // a job folder's row holds work too: only `goOn` releases it
-  const listed = subject.startsWith("list ");
+  const listed = marketingNeedsGoOn(got.record);
   if (goOn && (!(two || listed) || settled)) {
     return { ok: false, why: "goOn is for a held row, and not with "
       + "settled; nothing was recorded" };

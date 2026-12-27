@@ -6,6 +6,7 @@ import {
   marketingActualRate, marketingFigureOfMeasure, marketingStanding,
   marketingTargetPath, MARKETING_WEEK_MIN_DAYS,
 } from "@payroll/engine/marketing";
+import { marketingNeedsGoOn } from "@payroll/marketing/marketing";
 import {
   scrubForClient, type AlarmCard, type FiguresView, type PostCard,
   type ReadingRow, type Span, type Standing, type TargetCard,
@@ -99,9 +100,12 @@ const CLIENT_KINDS = new Set(["post-behind", "week-behind",
   "days-not-read", "grant-lapse", "spend-pace", "spend-daily-cap",
   "spend-lifetime-cap", "spend-cost-rise", "spend-no-conversions"]);
 
+const needsOf = (m: MarketingAlarm) => m.shelf === "chat"
+  ? "chat" as const : marketingNeedsGoOn(m) ? "go-on" as const
+    : "declared" as const;
+
 const stillNeeded = (m: MarketingAlarm) => m.answer || !m.noted?.length
-  ? {} : { needs: m.shelf === "chat" ? "chat" as const
-    : "declared" as const, noted: m.noted };
+  ? {} : { needs: needsOf(m), noted: m.noted };
 
 function alarmOf(m: MarketingAlarm, a: Audience, now: string,
   rivals: string[]): AlarmCard {
