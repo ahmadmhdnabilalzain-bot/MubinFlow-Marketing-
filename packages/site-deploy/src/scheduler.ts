@@ -16,7 +16,6 @@ import {
 import type { Http } from "./http";
 import type { FileLiveInput } from "./live-file";
 import { runAutoLiveCheck, type LiveNotice } from "./live-auto";
-import type { Resolver } from "./resolve-check";
 import { runOrderRules, type OrderWatch } from "./scheduler-orders";
 
 /** The small store the scheduler keeps its own state in. */
@@ -46,7 +45,7 @@ export type SchedulerDeps = {
    * is not there to compare. */
   liveInput(client: string, job: string, domain: string):
   Promise<FileLiveInput | null>;
-  http: Http; resolver: Resolver;
+  http: Http;
   /** The orders that wait on the client (4rg, 4rm); absent: none. */
   orders?: OrderWatch;
 };
@@ -102,7 +101,7 @@ async function liveOne(d: SchedulerDeps, client: string, job: string,
     why: "no build to compare" };
   let told = true;
   const r = await runAutoLiveCheck(d.env, client, input,
-    { http: d.http, resolver: d.resolver, tell: async (n) => {
+    { http: d.http, tell: async (n) => {
       told = await queueNote(d.env, client, job, n);
     } }, was?.attempt ?? 0);
   const passed = r.ok && r.passed;

@@ -7,7 +7,6 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   goLive, fingerprintOf, liveCheck, PRE_LAUNCH, readBuildOf, writeBuild,
-  type Resolver,
 } from "../src";
 import type { GoLiveInput, PreLaunch } from "../src/golive";
 import {
@@ -45,8 +44,6 @@ describe("the build folder", () => {
       const pages = readBuildOf(b);
       expect(pages.map((p) => p.path).sort())
         .toEqual(["/", "/menu/", "/robots.txt"]);
-      const res: Resolver = { a: async () => ["198.51.100.7"],
-        cname: async () => [] };
       const served = scripted(
         on("GET", "https://demobakery.example/menu/",
           reply(200, "<h1>Menu</h1>")),
@@ -54,9 +51,8 @@ describe("the build folder", () => {
           reply(200, "ok")),
         on("GET", "https://demobakery.example/",
           reply(200, "<h1>Demo Bakery</h1>")));
-      const live = await liveCheck(served.http, res, { domain:
-        "demobakery.example", pointsAt: { type: "A",
-          content: "198.51.100.7" }, pages, version: 1, at: "t" });
+      const live = await liveCheck(served.http, { domain:
+        "demobakery.example", pages, version: 1, at: "t" });
       expect(live.passed).toBe(true);
     });
   it("a deploy that rolls back leaves no build folder", async () => {

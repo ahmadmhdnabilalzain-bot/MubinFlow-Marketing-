@@ -66,8 +66,6 @@ const HOST = rows("optional", [
   ["MARKETING_BUILDS_DIR", "folder of the built sites; the start script "
     + "sets /var/lib/marketing/builds",
   "no live check and no zip delivery"],
-  ["MARKETING_HOST_IP", "address a live site must point at",
-    "no live check"],
   ["MARKETING_BRAND_DIR", "folder of the brand files for the makers",
     "the makers use each order's own"],
   ["MARKETING_MOTION_MAKER", "the motion maker to join",

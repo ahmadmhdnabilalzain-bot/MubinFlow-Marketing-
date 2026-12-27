@@ -59,8 +59,6 @@ own (its value); the part that uses it is "not connected" without it.
   /var/lib/marketing/zips. Without it: no delivery can be filed or read.
 - `MARKETING_BUILDS_DIR`: folder of the built sites; the start script sets
   /var/lib/marketing/builds. Without it: no live check and no zip delivery.
-- `MARKETING_HOST_IP`: address a live site must point at. Without it: no live
-  check.
 - `MARKETING_BRAND_DIR`: folder of the brand files for the makers. Without it:
   the makers use each order's own.
 - `MARKETING_MOTION_MAKER`: the motion maker to join. Without it: motion is

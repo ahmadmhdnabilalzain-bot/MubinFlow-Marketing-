@@ -924,11 +924,7 @@
         "failed": "{domain} was checked live and did not pass."
       },
       "connect": {
-        "title": "Connect {provider}",
-        "guideNeeded": "Your set-up guide for {provider} is being made.",
-        "link": "Open the link to grant access",
-        "done": "I have done this: check my site",
-        "picture": "Picture of this screen"
+        "done": "I have done this: check my site"
       },
       "adjust": {
         "title": "Ask for a change",

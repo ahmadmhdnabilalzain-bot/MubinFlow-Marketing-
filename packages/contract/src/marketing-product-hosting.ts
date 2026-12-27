@@ -100,7 +100,7 @@ export const MarketingFinalApproval = z.strictObject({
 export type MarketingFinalApproval = z.infer<typeof MarketingFinalApproval>;
 
 /** The live check of the deployed site on the client's domain. Key:
- * job and time. Written once; `passed` is what the three checks give. */
+ * job and time. Written once; `passed` is what the checks give. */
 export const MarketingLiveCheck = z.strictObject({
   client: MarketingClientId,
   jobNumber: MarketingJobNumber,
@@ -109,19 +109,18 @@ export const MarketingLiveCheck = z.strictObject({
   version: z.number().int().min(1),
   at: Timestamp,
   https: z.boolean(),
-  dnsPointsAtHost: z.boolean(),
   pages: z.array(z.strictObject({ path: boundedText(1, MARKETING_PATH_CHARS,
     "path"),
     status: z.number().int().min(0).max(599),
     matchesBuild: z.boolean() })).max(MARKETING_RUNAWAY_ITEMS),
   passed: z.boolean(),
 }).superRefine((c, ctx) => {
-  const all = c.https && c.dnsPointsAtHost && c.pages.length > 0
+  const all = c.https && c.pages.length > 0
     && c.pages.every((p) => p.matchesBuild);
   if (c.passed !== all) {
     ctx.addIssue({ code: "custom", path: ["passed"],
-      message: "passed is true only when HTTPS answers, DNS points at "
-        + "the host and every built page is served as built" });
+      message: "passed is true only when HTTPS answers and every built "
+        + "page is served as built" });
   }
 });
 export type MarketingLiveCheck = z.infer<typeof MarketingLiveCheck>;

@@ -8,7 +8,7 @@ import { paidUnread } from "./unread-rows";
 import { readBackStep, type ReadBack } from "./read-back-order";
 import { socialActRecords } from "./social-ports";
 import {
-  readBuildOf, runScheduler, systemResolver, type OrderWatch,
+  readBuildOf, runScheduler, type OrderWatch,
 } from "@payroll/marketing-site-deploy";
 import {
   runNotifyWatch, offPort, pgNotifyStore, pushChannel, tellerOf,
@@ -59,7 +59,7 @@ export type RunnerStep = { id: string; everyMs: number;
 /** What the host that starts the runner adds: it is data, not code. */
 export type RunnerWiring = {
   /** Where the built sites are, to compare a live site with. */
-  builds?: string; hostIp?: string;
+  builds?: string;
   /** The orders that wait on the client (4rg, 4rm). */
   orders?: OrderWatch;
   /** Watches of the other machines' orders (LEDGER 4sy). */
@@ -140,8 +140,7 @@ function schedulerStep(h: ProdHost, w: RunnerWiring,
       try {
         const pages = readBuildOf({ root: builds, name: job.toLowerCase() });
         return pages.length === 0 ? null : { jobNumber: job, domain,
-          version: 1, pages, pointsAt: { type: "A", content: w.hostIp
-            ?? "" } };
+          version: 1, pages };
       } catch { return null; }
     },
     http: async (r) => {
@@ -149,7 +148,7 @@ function schedulerStep(h: ProdHost, w: RunnerWiring,
       return { status: res.status, headers: {},
         body: new Uint8Array(await res.arrayBuffer()) };
     },
-    resolver: systemResolver, ...orderWatchOf(h, w),
+    ...orderWatchOf(h, w),
   }) };
 }
 

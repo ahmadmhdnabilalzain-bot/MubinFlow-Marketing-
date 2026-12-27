@@ -58,9 +58,8 @@ sender takes; nothing is mailed from the runner.
   trusted for a client's address (the app's).
 - `MARKETING_BASE_PATH`: the path the app is served under, for the links
   in a push.
-- `MARKETING_BUILDS_DIR`, `MARKETING_HOST_IP`: where built sites are
-  kept, and the address a live site must point at; without them no live
-  check runs.
+- `MARKETING_BUILDS_DIR`: where built sites are kept; without it no
+  live check runs.
 - `MF_JOBS_ROOT`: the jobs folder, where every model call is metered;
   without it every chat turn is refused and the host does not start. The
   image's start script sets `/var/lib/marketing/jobs`.

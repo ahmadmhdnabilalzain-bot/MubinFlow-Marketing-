@@ -1,7 +1,7 @@
-// Where the site lives: what was recorded, the steps to buy a domain,
-// how to connect it, and the form to record it.
+// Where the site lives: what was recorded, the steps to buy a domain
+// and the form to record it. The zip holds the set-up guide; we never
+// host (4qt), so no record of ours is shown.
 import { getLocale, getTranslations } from "next-intl/server";
-import { ExternalLink } from "lucide-react";
 import type { JobView } from "../../server/data/mine-job";
 import { Badge, Card, CardHeader, Field, Input, Status } from "../app";
 import { Select } from "./select";
@@ -22,7 +22,6 @@ export async function JobHosting({ v, job, typed }: {
   const t = await getTranslations("me.job");
   const a = await getTranslations("app.job");
   const lang = (await getLocale()) === "ar" ? "ar" : "en";
-  const next = v.next?.kind === "connect" ? v.next : null;
   const was = v.hosting;
   const hosts: string[] = !was || HOSTS.some((h) => h === was.host)
     ? [...HOSTS] : [...HOSTS, was.host];
@@ -42,8 +41,8 @@ export async function JobHosting({ v, job, typed }: {
       {v.steps.map((s) => <li key={s.id}>{lang === "ar" ? s.ar : s.en}
         {s.id === "zip" && v.delivery ? ` (${v.delivery.name})` : ""}</li>)}
     </ol> : null}
-    {next
-      ? <Connect v={v} job={job} next={next} lang={lang} /> : null}
+    {was && was.host !== "none-yet" && was.domain
+      ? <Done job={job} lang={lang} /> : null}
     <form action={saveHosting} className="mt-4 grid gap-4"
       key={JSON.stringify(typed ?? {})}>
       <Hidden job={job} />
@@ -64,48 +63,13 @@ export async function JobHosting({ v, job, typed }: {
   </Card>;
 }
 
-function Records({ next }: { next: Extract<NonNullable<JobView["next"]>,
-  { kind: "connect" }> }) {
-  if (!next.records || !next.domain) return null;
-  return <ol data-testid="records" dir="ltr" className={list}>
-    <li>A {next.domain} {next.records.ip}</li>
-    <li>CNAME www.{next.domain} {next.records.cname}</li></ol>;
-}
-
-async function Connect({ v, job, next, lang }: { v: JobView;
-  job: string;
-  next: Extract<NonNullable<JobView["next"]>, { kind: "connect" }>;
-  lang: "en" | "ar" }) {
+/** The client has put the site up: their domain is read for it. */
+async function Done({ job, lang }: { job: string; lang: "en" | "ar" }) {
   const t = await getTranslations("me.job");
-  const route = next.route;
-  return <div data-testid="connect" className={
-    "mt-4 rounded-app-control bg-app-sunken p-4"}>
-    <h3 className="app-t-h3">{t("connect.title",
-      { provider: next.provider })}</h3>
-    {next.guide.ready && next.guide.holding
-      ? <p data-testid="guide-holding" lang="ar" dir="rtl"
-        className="app-t-small mt-2">{next.guide.holding}</p> : null}
-    {next.guide.ready ? <ol data-testid="guide" dir="auto"
-      className={`${list} list-decimal`}>{next.guide.steps.map((x) =>
-        <li key={x.n}>{x.text}<span data-testid="picture-slot"
-          data-screen={x.screen} className="app-t-caption block">
-          {t("connect.picture")}</span></li>)}</ol>
-      : <p data-testid="guide" className="app-t-small mt-2">
-        {t("connect.guideNeeded", { provider: next.provider })}</p>}
-    {/* the client adds the records; we hold no access (4rz) */}
-    <Records next={next} />
-    {route?.agentActs ? null : <>{route?.url ? <a href={route.url}
-        dir="ltr" data-testid="grant-link"
-        target="_blank" rel="noopener noreferrer" className={
-          "app-focus app-t-label mt-2 flex min-h-11 items-center gap-1.5 "
-          + "underline underline-offset-4"}>
-        {t("connect.link")}<ExternalLink size={14} aria-hidden /></a> : null}
-      <ol dir="auto" className={`${list} list-decimal`}>
-        {(route?.steps ?? []).map((x) => <li key={x}>{x}</li>)}</ol></>}
-    <form action={checkConnected} className="mt-4">
-      <Hidden job={job} />
-      <input type="hidden" name="lang" value={lang} />
-      <Submit variant="secondary" className="w-full sm:w-auto">
-        {t("connect.done")}</Submit></form>
-  </div>;
+  return <form action={checkConnected} data-testid="site-up"
+    className="mt-4">
+    <Hidden job={job} />
+    <input type="hidden" name="lang" value={lang} />
+    <Submit variant="secondary" className="w-full sm:w-auto">
+      {t("connect.done")}</Submit></form>;
 }

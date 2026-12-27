@@ -161,7 +161,7 @@ vi.mock("../src/app/auth-actions", () => ({ signOut: async () => {} }));
 vi.mock("../src/app/actions", () => ({ setLocale: async () => {} }));
 vi.mock("../src/app/client/job/[job]/actions", () => Object.fromEntries(
   ["saveHosting", "askChange", "checkConnected", "approveFinal",
-    "connectCloudflare", "adjustSay", "sceneSay",
+    "adjustSay", "sceneSay",
     "chooseMotionAction"].map((n) => [n, async () => undefined])));
 const jobView = {
   job: { kind: "website", title: "Your website", number: "C-0042-J001" },

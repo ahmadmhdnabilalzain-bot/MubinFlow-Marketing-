@@ -10,24 +10,15 @@ import {
   marketingKeptAll, marketingUnreadTell,
   marketingTicketsOf, marketingFinalApproval,
   marketingHostingAnswered, marketingMayBuild, marketingOrderFacts,
-  marketingStepAgent,
   MARKETING_NONE_YET_STEPS, MARKETING_HOST_CHOICES,
   type MarketingHostChoice, type MarketingJobEnv,
 } from "@payroll/marketing/marketing";
 import {
-  fetchHttp, liveRetryIn, readBuildOf, runAutoLiveCheck, systemResolver,
-  withTimeout, type AutoLiveDeps, type Http, type HostingAnswer,
-  type LiveNotice,
+  fetchHttp, liveCheck, liveRetryIn, readBuildOf, runAutoLiveCheck,
+  withTimeout, type AutoLiveDeps, type HostingAnswer, type LiveNotice,
 } from "@payroll/marketing-site-deploy";
 import {
-
-  marketingConnectNext, marketingKeptGuides, marketingNeedGuide,
-  marketingPlainProblems, marketingSiteCheck,
-  type HostingDeps, type HostingNext, type Lang, dohLookup,
-  marketingLiveHttp,
-} from "@payroll/marketing-domain-connect";
-import {
-  marketingDayPeriodKey,
+  marketingClientLine, marketingDayPeriodKey,
   type MarketingJobRequestRouting,
 } from "@payroll/contract";
 import { clockOf } from "../lib/job-clock";
@@ -53,49 +44,9 @@ const envOf = (k: HostKit): MarketingJobEnv => ({ store: k.ports.store,
 const byClient = (s: Seat) => ({ kind: "client" as const,
   id: s.signer.userId });
 
-/** The operator's own client: the guides built for providers that had
- * none are kept under it, for the next client (LEDGER 4mb). */
-const operatorClient = () => process.env["MARKETING_OPERATOR_CLIENT"]
-  ?? "operator-own";
-
 /** The folder the deploy step writes a job's built files to. */
 export const buildName = (job: string) => job.toLowerCase();
 const buildsRoot = () => keptFolder("MARKETING_BUILDS_DIR");
-
-/** What connecting a domain needs from the host: the site host's
- * records and our operations address; null when they are not set. */
-export function hostingDeps(job: string, lang: Lang):
-HostingDeps | null {
-  const ip = process.env["MARKETING_SITE_HOST_IP"];
-  const cname = process.env["MARKETING_SITE_HOST_CNAME"];
-  const inviteTo = process.env["MARKETING_OPERATIONS_EMAIL"];
-  if (!ip || !cname || !inviteTo) return null;
-  const origin = process.env["APP_ORIGIN"] ?? "http://localhost:3000";
-  return { http: marketingLiveHttp, lookup: dohLookup(
-    marketingLiveHttp), now: new Date(), records: { ip, cname }, inviteTo,
-  redirectUri: `${origin}/client/job/${job}`, lang };
-}
-
-async function nextOf(k: HostKit, h: { host: HostingAnswer["host"];
-  domain?: string | undefined; registrar: string;
-  dnsHolder: HostingAnswer["dnsHolder"] } | null, job: string,
-deps: HostingDeps | null | undefined, lang: Lang):
-Promise<(HostingNext & { records?: HostingDeps["records"];
-  domain?: string }) | null> {
-  if (!h || h.host === "none-yet" || !h.domain) return null;
-  const provider = h.registrar || h.host;
-  const base = deps === undefined ? hostingDeps(job, lang)
-    : deps && { ...deps, lang };
-  const d = base && { ...base, kept: await marketingKeptGuides(envOf(k),
-    operatorClient()) };
-  return d ? { ...await marketingConnectNext(h.domain, provider, d),
-    records: d.records, domain: h.domain }
-    : { kind: "connect", provider, route: null, guide: { ready: false,
-      text: "the site host's records are not set",
-      servedBy: marketingStepAgent("guide") },
-    preparedBy: marketingStepAgent("connection"),
-    note: "the site host's records are not set" };
-}
 
 /** The newest build's version, 0 when there is none; "unread" when the
  * documents cannot be read, which is never "none". */
@@ -145,8 +96,7 @@ async function endedOf(s: HostKit["ports"]["store"], client: string,
 }
 
 /** What the job page shows, read in one place. */
-export async function jobView(k: HostKit, client: string, job: string,
-  deps?: HostingDeps | null, lang: Lang = "en") {
+export async function jobView(k: HostKit, client: string, job: string) {
   const s = k.ports.store;
   const j = await s.get(client, "job", job);
   if (!j.ok) return null;
@@ -173,7 +123,6 @@ export async function jobView(k: HostKit, client: string, job: string,
     s.list(client, "job-live-check", (x) => x.jobNumber === job),
     s.get(client, "adjust-chat", job)]);
   const paid = pay.orders.find((o) => o.id === pay.order)?.paid === true;
-  const next = await nextOf(k, h.ok ? h.record : null, job, deps, lang);
   const tickets = await marketingTicketsOf(s, client, job);
   const waiting = gate.missing.map((m) => m.artifact);
   const prog = await progressOf(s, client, job, { paid,
@@ -207,7 +156,7 @@ export async function jobView(k: HostKit, client: string, job: string,
   steps: MARKETING_NONE_YET_STEPS.map((x) => ({ id: x.id, en: x.en,
     ar: x.ar })),
   delivery: await zipOf(s, client, job),
-  next, tickets: tickets.map((t) => ({ kind: t.kind, state: t.state })) };
+  tickets: tickets.map((t) => ({ kind: t.kind, state: t.state })) };
 }
 
 /** The zip handed over for this job, if any (LEDGER 4qt). */
@@ -232,11 +181,7 @@ export async function saveHosting(k: HostKit, seat: Seat, client: string,
       dnsHolder: host === "cloudflare" ? "cloudflare"
         : host === "godaddy" ? "godaddy"
           : host === "uae-registrar" ? "uae-registrar" : "unknown" });
-  if (!r.ok || host === "none-yet" || !domain) return r;
-  // a provider with no guide opens the task that makes one (LEDGER 4mb)
-  const g = await marketingNeedGuide(envOf(k), operatorClient(), client,
-    job, registrar || host, domain);
-  return g.ok || g.code === "not-a-guide-case" ? r : g;
+  return r;
 }
 
 /** Files a change request for the reading agent, which is paid for:
@@ -289,9 +234,8 @@ export async function approveFinal(k: HostKit, seat: Seat, client: string,
     proof: "the approve button on the job page" });
 }
 
-type LiveDeps = Pick<AutoLiveDeps, "http" | "resolver">;
-const REAL: LiveDeps = { http: withTimeout(fetchHttp, 15_000),
-  resolver: systemResolver };
+type LiveDeps = Pick<AutoLiveDeps, "http">;
+const REAL: LiveDeps = { http: withTimeout(fetchHttp, 15_000) };
 
 /** The live check (LEDGER 4qz): no person runs it and no screen
  * confirms it. It reads the domain the client named and the build
@@ -302,7 +246,6 @@ const REAL: LiveDeps = { http: withTimeout(fetchHttp, 15_000),
 export async function autoLiveCheck(k: HostKit, client: string,
   job: string, attempt = 0, deps: LiveDeps = REAL) {
   const h = await k.ports.store.get(client, "job-hosting", job);
-  const host = hostingDeps(job, "en");
   if (!h.ok || !h.record.domain) return { ok: false as const,
     code: "no-hosting", message: "the domain is not named yet",
     retryInMs: liveRetryIn(attempt) };
@@ -323,50 +266,31 @@ export async function autoLiveCheck(k: HostKit, client: string,
     refersTo: [`site-${n.kind}`, job.toLowerCase()] });
   };
   return runAutoLiveCheck(envOf(k), client, { jobNumber: job,
-    domain: h.record.domain, pages, version: 1,
-    pointsAt: { type: "A", content: host?.records.ip ?? "" } },
+    domain: h.record.domain, pages, version: 1 },
   { ...deps, tell }, attempt);
 }
 
 export { MARKETING_HOST_CHOICES };
 
-/** The client says the records are made: the live site is read, and
- * what is still wrong is told. Nothing is filed by this check. */
+/** The client says their site is up: their domain is read for the
+ * delivered pages over HTTPS. We never host (4qt), so no address of ours
+ * is looked for. Nothing is filed by this check. */
 export async function checkConnected(k: HostKit, client: string,
-  job: string, lang: Lang, deps?: HostingDeps | null) {
+  job: string, lang: "en" | "ar", deps: LiveDeps = REAL) {
   const h = await k.ports.store.get(client, "job-hosting", job);
-  const d = deps === undefined ? hostingDeps(job, lang)
-    : deps && { ...deps, lang };
   if (!h.ok || !h.record.domain) return { ok: false as const,
     code: "no-hosting", message: "name the domain first" };
-  if (!d) return { ok: false as const, code: "no-records",
-    message: "the site host's records are not set" };
-  let pages: { path: string; bytes?: Uint8Array }[] = [{ path: "/" }];
+  let pages: ReturnType<typeof readBuildOf>;
   try {
-    const built = readBuildOf({ root: buildsRoot(),
-      name: buildName(job) });
-    if (built.length > 0) pages = built;
-  } catch { /* no build folder yet: ask only that "/" answers */ }
-  const e = { domain: h.record.domain,
-    pointsAt: { type: "A" as const, content: d.records.ip }, pages };
-  const r = await marketingSiteCheck(e, d.http, d.lookup, d.now);
-  // what is still wrong, in plain words, in the client's language
+    pages = readBuildOf({ root: buildsRoot(), name: buildName(job) });
+  } catch {
+    return { ok: false as const, code: "no-build",
+      message: "the built site is not in its folder yet" };
+  }
+  const domain = h.record.domain;
+  const r = await liveCheck(deps.http, { domain, version: 1,
+    at: new Date().toISOString(), pages });
   return r.passed ? { ok: true as const }
-    : { ok: false as const, code: "not-ready", message:
-      marketingPlainProblems(r, e, lang).join(" ").slice(0, 400) };
-}
-
-/** We never write a client's DNS and hold no access to it (4rz): a
- * token is refused unread and the client adds the listed records. */
-export async function connectCloudflare(k: HostKit, _seat: Seat,
-  client: string, job: string, _f: FormData, deps?: HostingDeps | null) {
-  const h = await k.ports.store.get(client, "job-hosting", job);
-  const d = deps === undefined ? hostingDeps(job, "en") : deps;
-  if (!h.ok || !h.record.domain) return { ok: false as const,
-    code: "no-hosting", message: "name the domain first" };
-  if (!d) return { ok: false as const, code: "no-records",
-    message: "the site host's records are not set" };
-  return { ok: false as const, code: "client-dns", message: "We do not "
-    + "change your domain: add an A record for " + h.record.domain
-    + ` with ${d.records.ip} and a CNAME for www with ${d.records.cname}.` };
+    : { ok: false as const, code: "not-ready",
+      message: marketingClientLine("live.waiting", { domain })[lang] };
 }

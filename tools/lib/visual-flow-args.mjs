@@ -77,8 +77,7 @@
 //     (LEDGER 4lt: payment is by order; only the job's own order pays
 //     its build)
 //   node --import tsx tools/visual-flow.mjs hosting <order.json> <h.json>
-//     [--ip a --cname c]   (with them, the provider is read and its
-//     route shown; without, the guide is said to be needed)
+//     (the zip's guide for that provider is named; we never host)
 //   node --import tsx tools/visual-flow.mjs adjust <order.json> <a.json>
 //     ({"request": "..."} asks a round; {"round": n, "change": "..."}
 //     hands it to the reviewer's seat; only its pass ends the round)
@@ -92,7 +91,7 @@
 //     [--by owner --verdict passes|weaker --note ..]
 //     (LEDGER 5af: the site blind beside the sector's references)
 //   node --import tsx tools/visual-flow.mjs live-check <order.json>
-//     --domain d --points-at ip --pages-dir dir [--type A|CNAME]
+//     --domain d --pages-dir dir
 //     [--version n]   (the same functions as the web app's job page)
 //   node --import tsx tools/visual-flow.mjs launch <order.json>
 //     (what still stops the website launch closing)

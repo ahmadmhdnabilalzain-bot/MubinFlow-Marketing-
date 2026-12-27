@@ -7,11 +7,10 @@ import { OUTSIDE_ORDER } from "../../lib/outside-order";
 import { no, seatFor, yes, type Result } from "./common";
 import { payNeed, payableNow } from "./order-truth";
 
-type HostingDeps = import("@payroll/marketing-domain-connect")
-  .HostingDeps;
-type Lang = "en" | "ar";
 type Delivery = typeof import("../job-delivery");
 const delivery = () => loadServer<Delivery>("job-delivery.ts");
+/** Reads the client's domain (a test stands in for the web). */
+type LiveDeps = Parameters<Delivery["checkConnected"]>[4];
 export type JobView = NonNullable<Awaited<ReturnType<
   Delivery["jobView"]>>> & {
   /** The checkout would take this job's payment now. */
@@ -20,13 +19,11 @@ export type JobView = NonNullable<Awaited<ReturnType<
   need?: Awaited<ReturnType<typeof payNeed>> };
 
 /** The job's state for its page. */
-export async function jobOf(seat: Seat, client: string, job: string,
-  deps?: HostingDeps | null, lang: Lang = "en"):
+export async function jobOf(seat: Seat, client: string, job: string):
 Promise<Result<JobView>> {
   const s = await seatFor(seat, client, ["client-owner", "client-member"]);
   if (!s.ok) return s;
-  const v = await (await delivery()).jobView(s.value, client, job, deps,
-    lang);
+  const v = await (await delivery()).jobView(s.value, client, job);
   if (!v) return no("no-job", "there is no such job");
   const payable = v.order && !v.paid
     ? await payableNow(client, v.order, "awaiting-payment") : false;
@@ -36,7 +33,7 @@ Promise<Result<JobView>> {
 }
 
 type Act = "saveHosting" | "askChange" | "approveFinal"
-  | "checkConnected" | "connectCloudflare" | "adjustSay" | "sceneSay"
+  | "checkConnected" | "adjustSay" | "sceneSay"
   | "quoteChange"
   | "payChange" | "startChange";
 type Done = { ok: boolean; code?: string; message?: string;
@@ -48,7 +45,7 @@ type Change = typeof import("../job-change");
 const change = () => loadServer<Change>("job-change.ts");
 /** One of the client owner's acts on the job. */
 export async function jobAct(seat: Seat, client: string, job: string,
-  act: Act, f: FormData, deps?: HostingDeps | null): Promise<Done> {
+  act: Act, f: FormData, deps?: LiveDeps): Promise<Done> {
   const s = await seatFor(seat, client, ["client-owner"]);
   if (!s.ok) return s;
   const d = await delivery();
@@ -72,8 +69,6 @@ export async function jobAct(seat: Seat, client: string, job: string,
     : act === "checkConnected"
       ? await d.checkConnected(s.value, client, job,
         String(f.get("lang")) === "ar" ? "ar" : "en", deps)
-      : act === "connectCloudflare"
-        ? await d.connectCloudflare(s.value, seat, client, job, f, deps)
-        : await d[act](s.value, seat, client, job, f);
+      : await d[act](s.value, seat, client, job, f);
   return r.ok ? done(r) : r;
 }
