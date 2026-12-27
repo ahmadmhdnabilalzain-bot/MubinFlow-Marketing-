@@ -43,7 +43,8 @@ import type { HostKit } from "./kit";
 import { guardChange } from "./change-guard";
 import { withinScope } from "./scope-guard";
 import type { Seat } from "./seat";
-import { buildGate, shownLaunch, standsNow } from "./build-gate";
+import { buildGate, shownLaunch, standsNow, voidedAt }
+  from "./build-gate";
 
 const envOf = (k: HostKit): MarketingJobEnv => ({ store: k.ports.store,
   stands: standsNow, now: () => new Date().toISOString(),
@@ -194,6 +195,7 @@ export async function jobView(k: HostKit, client: string, job: string,
   approval: ap.ok ? ap.records.map((r) => r.record).sort((x, y) =>
     x.version - y.version || x.at.localeCompare(y.at)).at(-1) ?? null : null,
   shown: (await shownLaunch(client, job))?.fingerprint ?? null,
+  voidedAt: (await voidedAt(client)) ?? null,
   live: lc.ok ? lc.records.map((r) => r.record).at(-1) ?? null : null,
   // LEDGER 4qy: no new order is shown, priced or paid
   requestRoutings: [] as MarketingJobRequestRouting[],
@@ -277,7 +279,8 @@ export async function approveFinal(k: HostKit, seat: Seat, client: string,
     return { ok: false as const, code: "approve-again", message: "the site "
       + "changed since the page was opened: check it and approve again" };
   }
-  const env = envOf(k);
+  const gone = await voidedAt(client);
+  const env = { ...envOf(k), ...(gone ? { voidedAt: gone } : {}) };
   return marketingFinalApproval(env, byClient(seat), { client,
     jobNumber: job, version, at: env.now(), approvedBy: {
       name: seat.signer.name, role: seat.signer.role },

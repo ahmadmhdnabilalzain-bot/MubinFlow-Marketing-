@@ -143,7 +143,10 @@ Promise<boolean> {
     if (!got.ok) return false;
     const was = got.record;
     const open = was.closedAt === undefined && was.answer === undefined;
-    if (was.answer !== undefined && !opensAgain(was, alarm)) return true;
+    // closed by the code, the matter was over: its return is a new
+    // opening. One a person settled stays so until something new comes
+    if (was.closedWhy === undefined && was.answer !== undefined
+      && !opensAgain(was, alarm)) return true;
     if (open && was.figures === alarm.figures && was.waitsOn === waitsOn
       && was.cause === alarm.cause) {
       return true;

@@ -12,6 +12,7 @@ import { marketingKeyedId } from "./common";
 import {
   marketingHeldAlarm, marketingHeldOver, MARKETING_UNREAD,
 } from "./talks-held";
+import { MARKETING_OPENING } from "./orchestrator-opening";
 
 export type MarketingKept<T> =
   | { is: "found"; record: T; version: number }
@@ -144,7 +145,8 @@ async function ended(store: MarketingStore, client: string, at: string) {
  * read and what to do, so that one cause has one row. */
 export async function marketingUnreadSaid(store: MarketingStoreOps,
   client: string): Promise<string> {
-  const l = await store.list(client, "read-fault");
+  const l = await store.list(client, "read-fault",
+    (r) => !r.id.startsWith(MARKETING_OPENING));
   return l.ok ? l.records.map((r) => `; ${sentence(r.record.what)}: `
     + "it moves once that can be read").join("") : "";
 }

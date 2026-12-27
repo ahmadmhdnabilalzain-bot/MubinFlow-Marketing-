@@ -4,9 +4,19 @@ import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { describe, expect, it } from "vitest";
 import { findChromium } from "../src/chromium";
-import { launch } from "../src/session";
+import { launch, lock } from "../src/session";
 
 describe("the locked browser", () => {
+  // a browser build with its maker's services shows these; ours may not
+  it("turns off what calls home, in the one features switch read", () => {
+    const off = lock("http://127.0.0.1:1")
+      .filter((a) => a.startsWith("--disable-features="));
+    expect(off).toHaveLength(1);
+    expect(off[0]!.split("=")[1]!.split(",")).toEqual(expect.arrayContaining(
+      ["NetworkTimeServiceQuerying", "OptimizationHints", "MediaRouter",
+        "Translate", "AutofillServerCommunication"]));
+  });
+
   it.runIf(findChromium())("calls no host of its own", async () => {
     const asked: string[] = [];
     const door = createServer((q, r) => { asked.push(q.url!);

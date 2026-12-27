@@ -3,6 +3,7 @@
 // client's queue; a document goes back through the status machine. The
 // comment is kept as a record the maker and the operator read, and an
 // audit entry says who asked.
+import { marketingSlotKey } from "./piece-id";
 import {
   marketingPostToMaker, type MarketingGoneBack,
 } from "./changes-post";
@@ -76,7 +77,8 @@ async function piece(g: Go, action: string): Promise<Moved> {
   if (!w.ok || !x.ok) return marketingActRefuse("store-failed",
     "the piece could not be sent back");
   const went = await marketingPostToMaker(g.s, g.i.client, g.signer,
-    g.today, p.record, act.item?.id);
+    g.today, p.record, act.item?.type === "calendar-slot"
+      ? marketingSlotKey(act.item.id) : act.item?.id);
   return marketingOk({ post: act.payload.ref, ...went });
 }
 
