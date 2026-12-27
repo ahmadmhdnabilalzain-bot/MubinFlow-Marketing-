@@ -205,6 +205,7 @@ it("takes each order's service from the order, never a default",
     if (!had.ok) throw new Error(had.message);
     const { service: _s, ...unnamed } = had.record;
     await s.replace(CLIENT, "signup-order", unnamed as never, had.version);
-    expect(await open("website")).not.toContain(id);
-    expect(await open("paid-social")).not.toContain(id);
+    // no service on record: every tab takes it, none is guessed
+    expect(await open("website")).toContain(id);
+    expect(await open("paid-social")).toContain(id);
   });
