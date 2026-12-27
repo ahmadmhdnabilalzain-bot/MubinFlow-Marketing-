@@ -634,12 +634,7 @@
           "post-behind": "A post did less than usual",
           "week-behind": "A week behind the path",
           "days-not-read": "Figures not read",
-          "grant-lapse": "Access about to end",
-          "talk-held": "Waiting on a person"
-        },
-        "needs": {
-          "chat": "Noted only. Needed: your reply, no send, or a change.",
-          "declared": "Noted only. Needed: one of this row's replies."
+          "grant-lapse": "Access about to end"
         },
         "doing": "What we are doing",
         "waiting": "Your account manager answers by {by}.",

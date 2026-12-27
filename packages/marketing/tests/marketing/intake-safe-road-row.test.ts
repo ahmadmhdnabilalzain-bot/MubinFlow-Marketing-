@@ -85,7 +85,7 @@ describe("a chat put on the safe road", () => {
     expect(answered).toEqual({ ok: true });
     await marketingWatchAfter({ store: g.r.ports.store,
       now: () => at.instant }, { watch: async () => OK,
-      write: async () => undefined });
+      write: async () => null });
     expect((await g.last()).turns.at(-1)!.text).toContain("Sara here");
     const left = (await g.rows()).filter((a) => a.closedAt === undefined
       && a.answer === undefined);

@@ -64,7 +64,8 @@ export type AlarmCard = {
   theirWords?: string[];
   /** Words were noted that are no answer: what is still needed, and
    * those words; the operator's. */
-  needs?: "chat" | "declared"; noted?: string[];
+  needs?: "chat" | "declared";
+  noted?: { by: string; at: string; words: string }[];
 };
 
 /** A reading's source and failure, for the operator. */

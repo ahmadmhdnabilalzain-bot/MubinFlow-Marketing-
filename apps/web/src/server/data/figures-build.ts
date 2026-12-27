@@ -101,7 +101,7 @@ const CLIENT_KINDS = new Set(["post-behind", "week-behind",
 
 const stillNeeded = (m: MarketingAlarm) => m.answer || !m.noted?.length
   ? {} : { needs: m.shelf === "chat" ? "chat" as const
-    : "declared" as const, noted: m.noted.map((x) => x.words) };
+    : "declared" as const, noted: m.noted };
 
 function alarmOf(m: MarketingAlarm, a: Audience, now: string,
   rivals: string[]): AlarmCard {

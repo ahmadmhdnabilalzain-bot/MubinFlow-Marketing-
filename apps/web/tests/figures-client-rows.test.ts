@@ -45,7 +45,7 @@ describe("the client's figures", () => {
       days: new Map() } as unknown as Loaded, a, "2026-12-20", AT, 30)
       .alarms[0];
     expect(card("operator")).toMatchObject({ open: true, needs: "chat",
-      noted: ["Looking."] });
+      noted: [{ by: "account-manager", at: AT, words: "Looking." }] });
     expect(JSON.stringify(card("client") ?? {})).not.toContain("Looking.");
   });
 });
