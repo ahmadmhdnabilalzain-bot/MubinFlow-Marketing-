@@ -17,7 +17,8 @@ import { createStudioMedia } from "@payroll/marketing-media-studio";
 import { buildKitFull, writeKit } from "@payroll/marketing-brand-kit";
 import { createSiteLook } from "@payroll/marketing-site-look";
 import { marketingPgTries } from "@payroll/marketing-host-pg/try-counter";
-import { chooseSession, pgBatchKeep } from "@payroll/marketing-queue";
+import { chooseSession, folderKeep, pgBatchKeep }
+  from "@payroll/marketing-queue";
 import {
   doorSession, sdkSession, type ModelSession,
   newStats, runnerMailReader, runnerIntakeLooker,
@@ -254,6 +255,8 @@ async function modelOf(c: HostConfig, d: HostDeps, vendors: Vendors,
   // a sent batch's id is kept in the database, over a restart
   vendors.metered.batch = { ...vendors.metered.batch,
     keep: pgBatchKeep(db) };
+  // a run's answers are kept on the jobs volume until its end is written
+  if (c.jobs?.root) vendors.metered.answers = folderKeep(c.jobs.root);
   const m = await chooseSession(vendors.metered, d.session
     ?? doorSession(sdkSession(), { estimateUsd: 0.12 }));
   if (m.mode === "metered") parts.on("vendor:model", m.why);

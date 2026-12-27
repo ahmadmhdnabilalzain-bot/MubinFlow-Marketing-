@@ -15,7 +15,7 @@ import {
   marketingToolHost, marketingMeter,
   type MarketingCapabilities, type MarketingPorts, type MarketingRunner,
 } from "@payroll/marketing/marketing";
-import {
+import { folderKeep,
   enqueue, limitRowsFor, setLimits, QUEUE_DEFAULTS,
   PRIORITY, type Handler, type QueueSettings, type Unit,
 } from "@payroll/marketing-queue";
@@ -153,11 +153,17 @@ function agentOf(d: QueueDeps, inner: Inner): Handler {
     return (run ? inner.forRun(run) : noRun) as never;
   };
   // each run is held against the limit of its own agent's model
-  return agentHandler(real, tools, (u) => ({ needs: [{
+  const handler = agentHandler(real, tools, (u) => ({ needs: [{
     vendor: `anthropic:${modelOfAgent(d.config, u)}`, keyId: "default", want: {
       requests: RUN_PLAN.requests, "input-tokens": RUN_PLAN.inputTokens,
       "output-tokens": RUN_PLAN.outputTokens } }],
   costCeilingMicros: d.config.queue.runCeilingMicros }));
+  if (!jobsRoot) return handler;
+  const answers = folderKeep(jobsRoot);
+  return { ...handler, ended: async (u) => {
+    const id = (u.payload as { task?: { id?: string } } | null)?.task?.id;
+    if (id) await answers.drop(id);
+  } };
 }
 
 /** The model the agent of a run is seated on (org/runtime.json); the

@@ -27271,6 +27271,21 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/serve.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// still 200: a platform must not restart a host that ",
+    "waits for it"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/service-host.ts",
    "rules": 2,
    "kinds": "all",
@@ -29918,12 +29933,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-chat-core.ts",
-   "rules": 6,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "* try again, give up the loop, refuse for the facts, or go ",
-    "on. */ ⏎ * null: there was none), so a slow call never ",
-    "undoes a newer one. */"
+    "on. */ ⏎ * is ours to try again: the client is never told ",
+    "it is not there. */"
    ],
    "check": "code",
    "evidence": [
@@ -36167,8 +36182,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/queue/tests/review-lost.test.ts",
-    "packages/queue/tests/untold-end.test.ts"
+    "packages/queue/tests/db-away.test.ts",
+    "packages/queue/tests/review-lost.test.ts"
    ]
   },
   {
@@ -36179,6 +36194,21 @@
     "// limit (a refusal puts the unit back with its earliest ",
     "time, never as ⏎ /** What a unit's run may use at most, ",
     "known before it starts. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/queue/src/kept-answers.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** A file that is there and cannot be read: the run ",
+    "waits; it is never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -36252,6 +36282,22 @@
    "words": [
     "* is asked for itself: a yes for one unit never frees ",
     "another. Says how"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/queue/src/settle.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// What a finished run leaves behind is never lost to a ",
+    "database that is ⏎ // transaction, so it is applied once ",
+    "and the unit is never run again."
    ],
    "check": "review",
    "reasonKey": "guidance",

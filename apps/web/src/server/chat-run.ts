@@ -172,27 +172,33 @@ async function startOf(ports: ChatPorts, client: string, service: string) {
     service, at: at.instant, site: g.record.floor["site"]?.value ?? "" });
 }
 
+/** A client's chat record, or null where there is none. One that cannot
+ * be read is not "none": it is thrown, so that nobody is shown an empty
+ * chat or told that no chat is open, and typed words are kept. */
+async function recordOf(ports: ChatPorts, client: string, service: string) {
+  const r = await ports.store.get(client, "intake-chat",
+    marketingChatKey(client, service));
+  if (r.ok) return r.record;
+  if (r.code === "not-found") return null;
+  throw new Error(`the chat could not be read: ${r.message}`);
+}
+
 /** What the page shows of a client's chat: null when none is open. */
 export async function chatAnswered(ports: ChatPorts, client: string,
   service: string) {
-  const r = await ports.store.get(client, "intake-chat",
-    marketingChatKey(client, service));
-  return r.ok ? r.record.turns.flatMap((t) => t.answers ?? []) : [];
+  const s = await recordOf(ports, client, service);
+  return s ? s.turns.flatMap((t) => t.answers ?? []) : [];
 }
 
 export async function chatTurns(ports: ChatPorts, client: string,
   service: string) {
-  const r = await ports.store.get(client, "intake-chat",
-    marketingChatKey(client, service));
-  return r.ok ? r.record.turns : [];
+  return (await recordOf(ports, client, service))?.turns ?? [];
 }
 
 export async function chatView(ports: ChatPorts, client: string,
   service?: string) {
-  const r = await ports.store.get(client, "intake-chat",
-    marketingChatKey(client, chatServiceOf({ service })));
-  if (!r.ok) return null;
-  const s = r.record;
+  const s = await recordOf(ports, client, chatServiceOf({ service }));
+  if (!s) return null;
   return { status: s.status, ready: s.ready, order: s.order,
     service: s.service,
     scenario: s.scenario, uploads: s.uploads.map((u) => u.name),
