@@ -58,11 +58,12 @@ export async function marketingToolAlarm(env: MarketingToolEnv,
     const bad = by === "operations-manager" && !marketingReplyRow(got.record)
       ? await marketingAlarmAnswered(tx, got.record, i.answer.words, at)
       : null;
-    return bad ?? marketingOk({});
+    return bad ?? marketingOk({ note: w.note });
   });
   if (!r.ok) return marketingToolNo("already-decided", r.message);
   return marketingOk({ output: { answered: true, kind: i.kind,
-    subject: i.subject, by, notice: NOTICE } });
+    subject: i.subject, by, notice: NOTICE,
+    ...r.note && { note: r.note } } });
 }
 
 /** `learning_note`: only the marketing analyst. */

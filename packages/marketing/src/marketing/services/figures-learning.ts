@@ -12,7 +12,7 @@ import type { MarketingStoreOps } from "../ports";
 import { marketingActAgain } from "./talks-acted";
 import { marketingTalkPeriod } from "./talks-s";
 import {
-  marketingClosedByHand, marketingHeldByTwo,
+  marketingClosedByHand, marketingHeldByTwo, MARKETING_GIVES_BACK,
 } from "./consent-row";
 import { marketingSentBackSettled } from "./sent-back-settled";
 import { marketingTalkHeldRelease } from "./talks-held";
@@ -101,6 +101,9 @@ const NOT_BOUGHT = "Nothing was bought. The piece is still waiting: "
   + "release it, or change the work. Answer goOn: true (buys this piece "
   + "once more) or reply stop (nothing is bought, it stays held).";
 
+const STOPPED = "Nothing more is wanted; nothing is bought and it stays "
+  + "held.";
+
 /** What an alarm's answer holds (the contract's ceiling). */
 const ANSWER_HELD = 600;
 
@@ -115,7 +118,7 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
   a: { kind: "action" | "reason"; words: string;
     reply?: MarketingAlarmReply | undefined; settled?: true | undefined;
     goOn?: true | undefined }):
-  Promise<{ ok: true } | { ok: false; why: string }> {
+  Promise<{ ok: true; note?: string } | { ok: false; why: string }> {
   const key = marketingAlarmKey({ kind, subject });
   const got = await store.get(client, "alarm", key);
   if (!got.ok) return { ok: false, why: "no such alarm" };
@@ -139,7 +142,9 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
       + "settled; nothing was recorded" };
   }
   const no = ["stop", "do-not-send"].includes(a.reply?.do ?? "");
-  if (listed && (!goOn || no)) {
+  // a stop on a held piece is an answer: taken once, and not asked again
+  const stop = listed && no && !goOn && !settled;
+  if (listed && !stop && (!goOn || no)) {
     const w = await store.replace(client, "alarm", { ...got.record,
       noted: [...got.record.noted ?? [], { by, at, words: a.words }] },
     got.version);
@@ -148,22 +153,33 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
   // noted only would leave the work held with nothing to prompt anyone
   if (two && !goOn && !settled) {
     return { ok: false, why: "this row holds work: answer with goOn: true "
-      + "(one run more) or settled: true (" + (maker
-      ? "what was there goes back to the client" : "close the row, work "
-      + "waits for the next period") + "); nothing was recorded" };
+      + (maker ? "(the maker works on it again) or settled: true ("
+        + `${MARKETING_GIVES_BACK})` : "(one run more) or settled: true "
+        + "(close the row, work waits for the next period)")
+      + "; nothing was recorded" };
   }
   if (settled && !marketingClosedByHand(got.record.subject)) {
     return { ok: false, why: "this row closes by itself: answer without "
       + "settled; nothing was recorded" };
   }
+  if (stop && ["stop", "do-not-send"]
+    .includes(got.record.answer?.reply?.do ?? "")) {
+    return { ok: true, note: STOPPED };
+  }
   // a row only noted may still be settled later
-  if (got.record.answer !== undefined && !settled && !goOn
+  if (got.record.answer !== undefined && !settled && !goOn && !stop
     && !(declared && a.reply)) {
     return { ok: false, why: "the alarm is already answered" };
   }
   if (answer.words.length > ANSWER_HELD) {
     return { ok: false, why: `an answer is ${ANSWER_HELD} characters or `
       + "less; nothing was recorded" };
+  }
+  if (stop) {
+    const w = await store.replace(client, "alarm", { ...got.record,
+      answer: { by, at, ...answer } }, got.version);
+    return w.ok ? { ok: true, note: STOPPED }
+      : { ok: false, why: "the alarm changed" };
   }
   if (declared && a.reply === undefined) {
     const w = await store.replace(client, "alarm", { ...got.record,
@@ -208,7 +224,7 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
   // settling one nobody makes gives it back to the client too
   const back = maker || got.record.subject.startsWith("unmade ");
   if (settled && back && !await marketingSentBackSettled(store, client,
-    got.record.subject, at)) {
+    got.record.subject, at, a.words)) {
     return { ok: false,
       why: "nothing could be given back; nothing was recorded" };
   }

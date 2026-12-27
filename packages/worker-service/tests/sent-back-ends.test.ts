@@ -98,6 +98,11 @@ describe("a maker's run ends with nothing handed in", () => {
       await m.files(own.key, 2);
       expect(await answer(m, "settled")).toEqual({ ok: true });
       await m.ticks();
+      // the manager's reason is kept with the part that was given back
+      const said = await m.store.list(CLIENT, "post-answer");
+      expect(said.ok ? said.records.flatMap((r) =>
+        r.record.unchanged.map((u) => u.reason)) : [])
+        .toContain("Spoke to them.");
       expect((await postOf(m, first.post)).state).toBe("ready");
       expect((await own.asked())!.action).not.toBe(first.action);
       expect(await runsOf(m, "copy-deliverable")).toBe(4);

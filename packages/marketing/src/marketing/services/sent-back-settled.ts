@@ -2,6 +2,7 @@
 // again, and the client is asked again. Never silent.
 import type { MarketingClientChange } from "@payroll/contract";
 import { marketingUnchanged } from "./changes-unchanged";
+import { marketingOneLine } from "./consent-row";
 import type { MarketingStoreOps } from "../ports";
 
 const WHY = "held: the account manager settled it";
@@ -23,7 +24,8 @@ async function document(tx: MarketingStoreOps, c: MarketingClientChange) {
 
 /** False where nothing could be given back. */
 export async function marketingSentBackSettled(tx: MarketingStoreOps,
-  client: string, subject: string, at: string): Promise<boolean> {
+  client: string, subject: string, at: string, reason = ""):
+  Promise<boolean> {
   const [, id, artifact] = subject.split(" ");
   const change = await tx.get(client, "client-change", id!);
   if (!change.ok) return false;
@@ -32,6 +34,7 @@ export async function marketingSentBackSettled(tx: MarketingStoreOps,
   const part = about.returned?.find((r) => r.artifact === artifact);
   if (!part) return false;
   const r = await marketingUnchanged(tx, { client, artifact: part.artifact,
-    version: part.version, key: part.key, reason: WHY, at });
+    version: part.version, key: part.key, at,
+    reason: marketingOneLine(reason).trim() || WHY });
   return r.ok;
 }

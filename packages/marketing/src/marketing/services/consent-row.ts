@@ -47,6 +47,10 @@ export const marketingClosedByHand = (subject: string): boolean =>
   marketingHeldByTwo(subject) || SETTLES.some(([start, by]) =>
     by === BY_HAND && subject.startsWith(start));
 
+/** What "settled" does to a piece the client sent back. */
+export const MARKETING_GIVES_BACK = "the client's piece goes back to the "
+  + "client as it was, your reason kept with it";
+
 /** The answers a held row takes and what each does, for its task and its
  * refusal; "" for a row that words answer. */
 export function marketingRowChoices(subject: string): string {
@@ -54,6 +58,15 @@ export function marketingRowChoices(subject: string): string {
     return ' This row holds a piece. Two answers only: "goOn": true (buys '
       + 'this piece once more) or "reply":{"do":"stop"} (nothing is bought, '
       + "it stays held). Words alone are noted and release nothing.";
+  }
+  if (subject.startsWith("maker ")) {
+    return ' Two answers only: "goOn": true (the maker works on it again) '
+      + `or "settled": true (${MARKETING_GIVES_BACK}). Words alone are `
+      + "refused.";
+  }
+  if (subject.startsWith("unmade ")) {
+    return ` Once it is dealt with, answer with "settled": true (${
+      MARKETING_GIVES_BACK}); words alone leave it open.`;
   }
   if (marketingHeldByTwo(subject)) {
     return ' Two answers only: "goOn": true (one run more) or "settled": '

@@ -38,6 +38,8 @@ beforeAll(async () => {
     row("c1", "run J-2 p2", { owner: "operations-manager" }),
     row("c2", "picture J-3 p3"),
     row("c2", "picture J-4 p4", { closedAt: AT }),
+    row("c2", "list J-5 p5", { answer: { by: "account-manager", at: AT,
+      kind: "reason", words: "Do not buy it.", reply: { do: "stop" } } }),
   ]) await ports.store.create(r.client, "alarm", r as never);
 });
 
@@ -47,7 +49,7 @@ describe("the team's screen", () => {
       const html = renderToStaticMarkup(await TeamQueue(
         { searchParams: Promise.resolve({}) }));
       for (const s of ["Make the sign blue.", "held: run J-2 p2", "J-1",
-        "J-3", "operations-manager", "c2"]) expect(html).toContain(s);
+        "J-3", "J-5", "operations-manager", "c2"]) expect(html).toContain(s);
       expect(html).not.toContain("J-4");
       expect(html).not.toContain("has been told");
     });
@@ -57,7 +59,7 @@ describe("the team's screen", () => {
     const got = await standingBoard(seat as never);
     const count = got.ok ? got.value.reduce((n, r) => n + r.openAlarms, 0)
       : -1;
-    expect([list!.length, count]).toEqual([3, 3]);
+    expect([list!.length, count]).toEqual([4, 4]);
   });
 
   it("shows a client's person nothing", async () => {

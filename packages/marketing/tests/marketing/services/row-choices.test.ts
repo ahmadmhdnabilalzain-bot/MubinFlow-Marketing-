@@ -21,7 +21,9 @@ const task = async (subject: string) => {
 describe("a held row's task", () => {
   it.each([
     ["list 1a J-1 social-paper x", [/"goOn": true \(buys/, /"do":"stop"/]],
-    ["maker 1", [/"goOn": true/, /"settled": true/]],
+    ["maker 1", [/"goOn": true \(the maker works on it again\)/,
+      /"settled": true \(the client's piece goes back.*your reason/]],
+    ["unmade 1", [/"settled": true \(the client's piece goes back/]],
     ["ceiling 1", [/"goOn": true/, /"settled": true/]],
     ["run J-1 wish-judge/p1", [/"do":"stop"/, /"do":"go-on"/]],
     ["run J-1 set-face/p1,p2", [/"do":"remake"/, /"do":"go-on"/]],
