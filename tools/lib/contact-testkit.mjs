@@ -24,6 +24,9 @@ export function site({ findings = [FAULT], said = {} } = {}) {
     'index.html'), '<meta charset="utf-8"><body>'
     + `<a href="tel:+97140000000">${word}</a></body>`);
   page('Go');
+  // a built site has a front page: here the redirect to its language
+  fs.writeFileSync(path.join(dir, 'b', 'index.html'),
+    '<meta http-equiv="refresh" content="0; url=en/">');
   const file = path.join(dir, 'order.json');
   fs.writeFileSync(file, JSON.stringify({ orderId: 'o1', client: 'Sample',
     ownSite: true, records: [{ artifact: 'website-build', buildDir: 'b' }] }));

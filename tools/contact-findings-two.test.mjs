@@ -21,13 +21,17 @@ test('the second finding waits, then has its own talk', async () => {
   const read = () => JSON.parse(fs.readFileSync(file, 'utf8'))
     .contactTalks;
   const say = async () => '{"settled":true,"words":"Put right."}';
-  await openFindings({ file }, 's1', [A], []);
-  const waits = await openFindings({ file }, 's2', [A, B], []);
+  const dir = path.dirname(file);
+  const ctx = { file, jobNumber: 'J1', deps: { jobsRoot: dir,
+    ask: async (q) => ({ model: q.model, costUsd: 0, text: await say() }) } };
+  const at = { file, dir, jobNumber: 'J1', say, ctx };
+  await openFindings(at, 's1', [A], [], new Set());
+  const waits = await openFindings(at, 's2', [A, B], [], new Set());
   assert.deepEqual(waits, [], 'a second talk over an open one');
   assert.equal(read().length, 1);
-  await closeFindings({ file, say }, 's3', []);
+  await closeFindings(at, 's3', []);
   assert.equal(read()[0].state, 'confirmed');
-  await openFindings({ file }, 's3', [B], []);
+  await openFindings(at, 's3', [B], [], new Set());
   const [first, second] = read();
   assert.ok(second.question.includes(B.problem), 'B was swallowed');
   assert.ok(!first.question.includes(B.problem));

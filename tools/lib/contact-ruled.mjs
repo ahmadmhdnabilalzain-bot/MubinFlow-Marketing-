@@ -138,7 +138,7 @@ export const meetsRuling = ({ file, ctx, dir, save }, who, pages) =>
     if (verdict === 'unchanged') {
       return unmet(sameWork('the page is the one ruled on'));
     }
-    if (verdict === 'cannot') {
+    if (verdict === 'cannot' || verdict === 'code') {
       return cannot('the files changed and nothing that shows did');
     }
     const got = await takeAnswer(ctx, { kind: `ruled-${who}`,
