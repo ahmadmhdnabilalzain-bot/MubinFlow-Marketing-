@@ -2,7 +2,8 @@
 // is counted, the order's clock asks again for as long as it is open, one
 // matter stands with the team, and the answer takes the order on.
 import { marketingMemoryStore } from "@payroll/marketing/marketing";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import { keptFolder } from "../src/kept-folder";
 import { finishItem, listQueue } from "../../host-prod/src/team-queue";
 import { queuedMessages } from "../src/client-messages";
 import { delayFollow } from "../src/delay-lines";
@@ -215,6 +216,20 @@ describe("a silent seat on a search order", () => {
     expect(o.attempts["monthly-report"]).toBeUndefined();
     expect(await open(r)).toHaveLength(1);
   });
+
+  it("with no zip folder set, the hand-over ends in one row naming it",
+    async () => {
+      vi.stubEnv("MARKETING_ZIPS_DIR", "");
+      const r = rig("approve", 0);
+      r.ports.storeZip = async () => keptFolder("MARKETING_ZIPS_DIR");
+      await r.begin();
+      await r.run(0, 2 * DAY);
+      expect((await r.order()).done).not.toContain("handover");
+      const items = await open(r);
+      expect(items).toHaveLength(1);
+      expect(JSON.stringify(items[0])).toContain("MARKETING_ZIPS_DIR");
+      vi.unstubAllEnvs();
+    });
 
   it("a real fault is still three tries and one matter", async () => {
     const r = rig("report", 40 * DAY, () => new Error("not a verdict"));
