@@ -92,11 +92,9 @@ function latest(talks, base) {
  * is the rule the sentence is held to. */
 export async function confirmEdits(ctx, f, changes, check) {
   const talks = talksOf(ctx);
-  const rows = changes.map((x) => {
-    const c = asRefused(talks, x);
-    return { c, id: c.language === 'ar' ? latest(talks,
-      `website-copy:legal:${c.page}:${hash(`${c.from}|${c.to}`)}`) : null };
-  });
+  const rows = changes.map((x) => asRefused(talks, x)).map((c) => ({ c,
+    id: c.language === 'ar' ? latest(talks,
+      `website-copy:legal:${c.page}:${hash(`${c.from}|${c.to}`)}`) : null }));
   const ids = new Set(rows.map((r) => r.id).filter(Boolean));
   // the whole of each talk's settings: one taken up again may wait for
   // the ruling or for what the ruling asks
