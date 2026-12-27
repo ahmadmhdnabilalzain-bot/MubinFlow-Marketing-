@@ -86,7 +86,7 @@ export async function renderPeople({ model, size, prompt, ratio, uploads,
   if (!got.files?.[0]) throw new Error('no picture came back');
   // the job is let go by whoever files the piece (gen-loop-make.mjs), or
   // by the take's own caller, through `stored`
-  const paidRecords = got.record ? [got.record] : [];
+  const records = got.record ? [got.record] : [];
   return { bytes: Buffer.from(got.files[0]), costUsd: got.cost / 1e6,
-    paidRecords, stored: () => letGo(paidRecords) };
+    paidRecords: records, stored: () => letGo(records) };
 }

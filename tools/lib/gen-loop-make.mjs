@@ -4,7 +4,6 @@
 // named fault makes it again, two at most, and the judge who named it
 // reads the new one (made-talk.mjs). The count is written before
 // each call, and what is on file is judged or taken, never bought again.
-import { mostMakes } from "./make-count.mjs";
 import { judgedOnClock } from "./first-judging.mjs";
 import { gated } from "./make-gate.mjs";
 import { rowsFor } from "./gen-loop-part.mjs";
@@ -18,6 +17,7 @@ import { shelfOf } from "./gen-loop-shelf.mjs";
 import { jobKey, letGo } from "./paid-jobs.mjs";
 import { atPlace } from "./paid-place.mjs";
 import { askerOwes } from "./talk-asker.mjs";
+import { mostMakes } from "./make-count.mjs";
 import { unsettled } from "./talk-state.mjs";
 import { neverAccepted, watch } from "./usage-watch.mjs";
 import { UsageRefusal } from "./usage.mjs";
@@ -76,7 +76,9 @@ async function attempt(ctx, shelf, at, steps) {
   // counted before the call: a run that dies in it has spent this make
   const prior = !shelf.take && ctx.part?.waiting?.get();
   if (!shelf.take) {
-    ctx.part?.waiting?.put({ ...(prior || { plan: at.plan }), n: entry.n });
+    // `open`: under way. A run that finds it so asks this same take again
+    ctx.part?.waiting?.put({ ...(prior || { plan: at.plan }), n: entry.n,
+      open: true });
   }
   ctx.record.makes.push(entry);
   ctx.ports.making?.(entry);
@@ -100,6 +102,10 @@ async function attempt(ctx, shelf, at, steps) {
     if (!unbought && !neverAccepted(e, sent)) {
       // a failure with no paid job behind it: the make is used, not owed
       if (!e.state) shelf.spent(entry);
+      // spent for good: the next run makes the take after it
+      if (!e.state && !shelf.take) {
+        ctx.part?.waiting?.put({ ...(prior || { plan: at.plan }), n: entry.n });
+      }
       throw e;
     }
     shelf.tried(entry);
@@ -216,6 +222,13 @@ async function madeAndJudged(ctx, shelf, sheet, steps) {
   // a shelf that takes files every make itself, and counts them
   const at = (shelf.take ? null : ctx.part?.waiting?.get())
     ?? await start(ctx, shelf, sheet, steps);
+  // a take counted and still under way: its place is asked again, so the
+  // paid door waits for it or collects it, and never buys it twice
+  if (at.open) {
+    delete at.open;
+    at.owed = at.n;
+    at.n -= 1;
+  }
   // a release on the talk buys one more: the refusal no longer stands
   if (at.status === "refused" && at.n < allowed(ctx)) at.status = "faulty";
   if (at.status === "refused") {

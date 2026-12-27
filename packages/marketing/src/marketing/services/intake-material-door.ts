@@ -36,7 +36,7 @@ async function checked(d: MarketingIntakeChatDeps,
   if (!file.ok) return { ok: false, why: "it cannot be read", no: false };
   const look = await marketingLookGate(d.ports.store, { client: st.client,
     bytes: file.bytes, extension: up.name.split(".").pop()!.toLowerCase(),
-    name: up.name, at, seen: up.look, looker: d.looker });
+    name: up.name, at, since: up.at, seen: up.look, looker: d.looker });
   if (!look.ok) return { ok: false, why: look.why, no: look.found };
   const now = await asNow(d, st);
   if (!now) return { ok: false, no: false,

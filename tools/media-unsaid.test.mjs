@@ -9,6 +9,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import { main } from './media-review.mjs';
+import { saysNothing } from './lib/media-unsaid.mjs';
 
 test('a return that names nothing is asked again, one row', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'unsaid-'));
@@ -51,4 +52,31 @@ test('a return that names nothing is asked again, one row', async () => {
   assert.equal(reviews, 5);
   assert.ok(fs.existsSync(at('review.md')));
   assert.ok(!rows().some((r) => r.matter.includes('unsaid')), 'row stays');
+});
+
+test('a score, a heading or "N/A" names nothing', () => {
+  for (const bare of ['SCORE: 40/100\nVerdict: returned',
+    '## Verdict\nreturned', '## Verdict/returned', 'N/A\nVerdict: returned',
+    'None.\n**Verdict:** returned', '- \n{}\nVerdict: returned']) {
+    assert.equal(saysNothing(bare), true, JSON.stringify(bare));
+  }
+  assert.equal(saysNothing('The logo is cut.\nVerdict: returned'), false);
+});
+
+test('with no order the row lies beside the review', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'unsaid-own-'));
+  process.env.MF_JOBS_ROOT = dir;
+  process.env.MF_SPEND_ROOT = path.join(dir, 'spend');
+  fs.writeFileSync(path.join(dir, 'task.md'), 'Judge it.');
+  fs.writeFileSync(path.join(dir, 'a.png'), 'take one');
+  const ask = async () => ({ text: 'Verdict: returned', costUsd: 0,
+    model: 'claude-opus-5-6', units: { tokensIn: 1, tokensOut: 1 } });
+  await main(['--role', 'creative-director', '--maker', 'film-editor',
+    '--task', path.join(dir, 'task.md'), '--out', path.join(dir, 'r.md'),
+    '--job', 'J1', '--step', 'pictures', '--piece', 'p1', '--media',
+    path.join(dir, 'a.png')], { ask });
+  process.exitCode = 0;
+  const held = JSON.parse(fs.readFileSync(path.join(dir, 'held.json'),
+    'utf8'));
+  assert.match(JSON.stringify(held), /named nothing to change/);
 });

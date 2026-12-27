@@ -113,8 +113,7 @@ const STAND_INS = {
   'tools/lib/told-testkit.mjs': ['deps: { ask, jobsRoot: dir }, '
     + 'made: { role: \'graphic-designer\' } };'],
   'tools/talk-probes/forever.mjs': ['await ask({ step: \'rule\' });',
-    'await ask({ step: \'have\', task: \'Say whether you have this '
-    + 'ruling\' });'],
+    'await ask({ channel: \'open-talk\', step: \'have\','],
 };
 const reaching = (text) => text.split('\n')
   .filter((l) => reaches(l)).map((l) => l.trim());
