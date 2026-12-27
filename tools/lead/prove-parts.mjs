@@ -4,6 +4,7 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const MIN = 60;
 const part = (name, cmd, limit = 40, more = {}) =>
@@ -61,7 +62,7 @@ export function missingOf(p, tree) {
   const line = p.cmd.join(' ');
   const has = (f) => fs.existsSync(path.join(tree, p.cwd, f));
   const files = line.match(
-    /\b(tools|vitest|site-v2)[\w./-]*\.(mjs|sh|ts|txt|py)\b/g) ?? [];
+    /(?<![\w/.-])(tools|vitest|site-v2)[\w./-]*\.(mjs|sh|ts|txt|py)\b/g) ?? [];
   const pack = path.join(tree, p.cwd, 'package.json');
   const scripts = fs.existsSync(pack)
     ? JSON.parse(fs.readFileSync(pack, 'utf8')).scripts ?? {} : {};
@@ -76,6 +77,14 @@ export const checked = (parts, tree) => parts.map((p) => {
   return gone.length ? { ...p, cmd: null,
     why: `MISSING: ${gone.join(', ')}` } : p;
 });
+
+// the readers' own walks: filed beside the runner, run in the tree
+const proof = (name) => fileURLToPath(new URL(`./proof/${name}`,
+  import.meta.url));
+export const PROOFS = [
+  part('proof-website-order', ['node', proof('website-order.mjs')], 120,
+    { list: true }),
+];
 
 const legs = (files, n) => Array.from({ length: n }, (_, i) =>
   files.filter((_f, at) => at % n === i));
@@ -143,6 +152,6 @@ export function partsOf(tree, { sixOrders = false } = {}) {
     sh('web-build', 'pnpm --filter @payroll/marketing-web build', 40),
     ...SCANS.map((s) => npm(`scan-${s}`, s, 30)),
     part('scan-large-files', ['node', 'tools/check-large-files.mjs'], 10),
-    ...SUITES, ...toolParts(tools, { sixOrders }), talkTable,
+    ...SUITES, ...toolParts(tools, { sixOrders }), talkTable, ...PROOFS,
   ], tree);
 }

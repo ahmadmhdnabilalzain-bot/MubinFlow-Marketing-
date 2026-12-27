@@ -26,7 +26,9 @@ export function countsOf(text) {
     new RegExp(`(\\d+) ${k}`))?.[1] ?? 0));
   const both = (a, b) => sum([...tap(a), ...vit(b)]);
   return {
-    tests: sum([...tap('tests'), ...tap('cases'), ...lines.flatMap((l) =>
+    tests: sum([...tap('tests'), ...tap('cases'),
+      ...[...plain.matchAll(/^ORDER CASES (\d+),/gm)]
+        .map((m) => +m[1]), ...lines.flatMap((l) =>
       [...l.matchAll(/\((\d+)\)/g)].map((m) => Number(m[1])))]),
     pass: both('pass', 'passed'), fail: both('fail', 'failed'),
     skipped: both('skipped', 'skipped'), todo: both('todo', 'todo'),
