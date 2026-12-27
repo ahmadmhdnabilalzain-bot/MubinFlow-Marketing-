@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import { spawnSync } from 'node:child_process';
 import { SEAT_YES } from './lib/seat-yes.mjs';
 import './lib/ts-load.mjs';
 
@@ -209,6 +210,20 @@ test('an Arabic-Indic digit is a number', async () => {
   assert.equal(wishAnswer('{"broken":[{"n":"١","why":"w"}]}', 1)[0].n, 1);
 });
 
+/** The process that died is gone: an asking it had under way is held by a
+ * pid nobody runs, not by this test's own, which every waiter finds alive. */
+function gone(dir) {
+  const { pid } = spawnSync(process.execPath, ['-e', '']);
+  for (const name of fs.readdirSync(dir, { recursive: true }).map(String)
+    .filter((n) => n.endsWith('unread.json'))) {
+    const file = path.join(dir, name);
+    const kept = fs.readFileSync(file, 'utf8')
+      .replaceAll(`"pid": ${process.pid}`, `"pid": ${pid}`)
+      .replaceAll(`"pid":${process.pid}`, `"pid":${pid}`);
+    fs.writeFileSync(file, kept);
+  }
+}
+
 /** A death before (or after) the Nth write of a talk or a row: nothing
  * more is written by that run, as by a process that is gone. */
 async function diesAt(n, landed, road) {
@@ -226,7 +241,11 @@ async function diesAt(n, landed, road) {
     }
     return real(a, b);
   };
-  try { await x.day(0, 90, () => { life.dead = false; }); } finally {
+  const reborn = () => {
+    if (life.dead) gone(x.jobs);
+    life.dead = false;
+  };
+  try { await x.day(0, 90, reborn); } finally {
     fs.renameSync = real;
   }
   await x.day(105, 30 * 60);
