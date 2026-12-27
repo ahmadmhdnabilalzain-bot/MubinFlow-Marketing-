@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-27T12:59Z (lead). Owner: "Update handover every 30 minutes"
+Updated: 2026-12-27T13:30Z (lead). Owner: "Update handover every 30 minutes"
 and, at 06:08Z: "Update handover fully so that the next session continues
 directly without me repeating myself on any of the stuff we discussed".
 
@@ -91,30 +91,31 @@ typecheck are green and no reader's NO stands; check.yml on core; the tools
 reviewer reads the 58 once; the lead's proof on that exact version
 (decisions file, "Proof"); pull request; main; the same proof there.
 
-Rows, 12:59Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
+Rows, 13:30Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
 - OWNER, 12:56Z (5eh): wrap up the sub-sessions one by one, open no new
-  ones. Each finishes what it has in hand, pushes, reports, is closed.
-  ASKED: a check every 30 minutes, not every 5? No answer yet.
+  ones. Each finishes what it has in hand, pushes, reports, is closed
+  (eight are). ASKED: a check every 30 minutes, not 5? No answer yet.
 - COURSE: only finished, read parts go onto core; the rest is closed from
   this list, one at a time; then one version, the lead's proof, main.
-- core: closed-loop a127b16a (push R): host-prod 1265 passed, 1 red (a
-  setting unlisted); GitHub's 52110278690: five held lines in the wrong
-  shape, three lists; all in S's hand. Closes last.
-- S, being joined, all YES: one-row-n 24df487e, contact-check 709b6ed6,
-  ticket-promise c81db510, page-fresh 1fb6cb6d, floor-clock 129d6c81, and
-  seen-words' held.json lines.
-- WITH READERS: lost-answer 442394c0 (all money; joins R); talks-k-person
-  8c279303; talks-release 12fb1979; road-alarm 028a86ad; silent-social
-  da6409fb; search-pack e74ddae5 (downloads, one kept folder).
-- IN HAND: silent-judge second hash; card-release; ads orders;
-  approved-stamp, rows close; told-walk 673d5ea9, one gap; site-film-row;
-  spawn-limit; second-read's silent hash; search-report (the monthly report
-  never reaches the client).
+- core: closed-loop a127b16a (push R): host-prod 1265 passed, 1 red;
+  GitHub's 52110278690: every red read has its mend. Closes last.
+- S, in its last checks, all YES: one-row-n 24df487e, contact-check
+  709b6ed6, ticket-promise c81db510, page-fresh 1fb6cb6d, floor-clock
+  129d6c81, talks-release 12fb1979, road-alarm e3da7a4a, be19fa77.
+- RED, stops the merge: website journeys, approved words (seen-words).
+- WITH READERS: lost-answer ae42f90d (all money, on R); talks-k-person
+  8c279303; search-pack 642c7efe; search-report a9b7c356; site-film-row
+  612ba820; silent-judge 65189a6c; spawn-limit e8e739c6; approved-stamp
+  e299188d (closes a finished step's rows).
+- YES, waits for its join: silent-social 30f16378 (after silent-judge).
+- IN HAND: told-walk c802cfcd (silence is no try); card-release; ads
+  orders; second-read's silent hash.
 - OPEN, NOT BEGUN, holds step 2: a site's own domain never counts as live
   (hostIp unset; a client's own hosting needs no address check).
 - NEVER to core: what carries 9b9953d2 without its undoing; one-row-n
   80ecf4b7, a32916cb; page-fresh 70d3af48.
-- PROOF: w-prove 34116252, run by the lead alone at the end.
+- PROOF: w-prove cd2d854c, the forty-day rig f421deaf, the real-server
+  run (32 cases, being filed); by the lead alone at the end.
 - After step 2: fourth-join 2d2dcba2 (clash map; add w-road-documents and
   w-two-lanes 54b4740e); task 4, every-task 4c2ae234.
 Never `w-talks-d` 8a7df82c, never talks-l9 e6a5ca43 (it breaks the
