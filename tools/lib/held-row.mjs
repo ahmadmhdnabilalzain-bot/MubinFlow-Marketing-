@@ -21,6 +21,13 @@ export const heldRow = ({ order, matter, seat, why, at, piece, places,
   if (more.owner && !talk) {
     throw new Error(`the held row for ${matter} is a talk's and names none`);
   }
+  // no row is written around a name that is not there; an error it
+  // quotes may still say the word
+  if (matter === undefined || seat === undefined
+    || /^\s*undefined\b|\bundefined is held\b/i.test(why)) {
+    throw new Error(`the held row for ${matter} names what is not there: ${
+      why}`);
+  }
   noteHeld();
   return { kind: 'held', order, matter, seat, to: 'account-manager',
     why: sentence(why), at, ...(handUp && { handUp }),

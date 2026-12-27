@@ -24,15 +24,23 @@ if (step === 'road') {
   pageHeld(file, 'J-1');
 }
 if (step === 'passed') rowGone(file, 'page-review:J-1:');
+if (step === 'own') {
+  const { fileHeld } = await import('${lib('held-file.mjs')}');
+  fileHeld(file, { order: 'J-1', matter: talk.id, seat: talk.to,
+    why: 'the page is held: its own reason' });
+}
 `;
 
-function world() {
+// a real ruled talk carries the ruler's own turn of kind 'ruling'
+const RULED = [{ by: 'x', kind: 'ruling', text: 'It does not stand.' }];
+
+function world(turns = RULED) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'both-'));
   const file = path.join(dir, 'order.json');
   // a page ruled not to stand, which pageHeld tells of
   fs.writeFileSync(file, JSON.stringify({ jobNumber: 'J-1', talks: [{
     id: 'page-review:J-1:1', channel: 'page-review', ruler: 'x',
-    stands: false, state: 'confirmed', turns: [] }] }));
+    stands: false, state: 'confirmed', turns }] }));
   const run = (step) => execFileSync(process.execPath,
     ['--import', 'tsx', '--input-type=module', '-e', SCRIPT, step, file],
     { stdio: 'pipe' });
@@ -66,4 +74,17 @@ for (const order of [['talk', 'road'], ['road', 'talk']]) {
     w.run('passed');
     assert.deepEqual(w.rows(), []);
   });
+}
+
+// a talk with no ruling turn files no road row of its own; a road's hold
+// on the same matter is still told once the talk has closed
+for (const order of [['talk', 'own'], ['own', 'talk']]) {
+  test(`${order.join(' then ')}: an unruled talk leaves the road told`,
+    () => {
+      const w = world([]);
+      order.forEach(w.run);
+      w.run('closed');
+      assert.equal(w.rows().length, 1);
+      assert.match(w.rows()[0].why, ROAD);
+    });
 }

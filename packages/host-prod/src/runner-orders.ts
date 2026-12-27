@@ -13,7 +13,7 @@ import type { SqlRunner } from "@payroll/marketing-host-pg";
 import { paymentRecord } from "@payroll/marketing-signup";
 import type { ProdHost } from "./build";
 import {
-  syncBuild, tellDiffers, tellWaits, type Doc,
+  buildsOn, syncBuild, tellDiffers, tellWaits, type Doc,
 } from "./build-record";
 import { fileCardDocs } from "./card-filing";
 import { fileOrder, orderProfile, profileHold } from "./client-profile";
@@ -140,7 +140,10 @@ WebsiteOrderPorts {
       await built(c, id, r.doc);
       const job = d.tools.jobNumberOf(d.files(c)[id]!, id);
       // what still differs after the repairs, or waits, is told once
-      if (r.told) await tellDiffers(h, c, job, r.message ?? "");
+      if (r.told) {
+        await tellDiffers(h, c, job, r.message ?? "",
+          buildsOn(d.files(c)[id]!));
+      }
       if (r.waits) {
         await tellWaits(h, c, job, r.waits, r.message ?? "");
       }
