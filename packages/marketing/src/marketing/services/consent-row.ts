@@ -111,6 +111,7 @@ const SETTLES = [["consent words ", "a new yes from the client on it"],
   ["not taken ", BY_HAND],
   ["held ", "your answer with goOn"], ["unmade ", BY_HAND],
   ["new date ", "a date stored on the post"],
+  ["ads-door ", "the server reading those comments"],
   ["unread ", "their words being read"],
   ["ceiling ", "your answer goOn or settled, or the next period"],
   ["ads-ask ", "your answer goOn, settled or stop"]] as const;
