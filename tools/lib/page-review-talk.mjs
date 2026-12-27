@@ -154,7 +154,7 @@ export async function pageRuleFirst({ file }, ask) {
       folderOf(file, built)),
     rule: (x) => said(x.ruler, 'rule', JSON.stringify(x.turns)),
     have: (who, x) => said(who, 'have', `--- the ruling ---\n${x.answer}`),
-    save });
+    lift: liftSeat((role, task) => said(role, 'rule', task)), save });
 }
 
 const MET = 'Answer with JSON only: {"met": true or false, "words": "why, '
