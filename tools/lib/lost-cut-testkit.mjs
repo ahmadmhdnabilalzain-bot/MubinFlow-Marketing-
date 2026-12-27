@@ -24,7 +24,7 @@ const run = (root, mode, at = 0) => new Promise((done, fail) => {
   p.on('close', (_code, signal) => {
     const line = out.split('\n').find((l) => l.startsWith('@@'));
     if (signal === 'SIGKILL') return done({ killed: true });
-    if (!line) return fail(new Error(`no answer:\n${out.slice(-2000)}`));
+    if (!line) return fail(new Error(`no answer:\n${out}`));
     return done(JSON.parse(line.slice(2)));
   });
 });
