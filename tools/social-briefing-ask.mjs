@@ -6,7 +6,7 @@
 // and no Opus. Every call logs expected and actual cost; nothing is
 // capped (4ui), an overrun is flagged.
 import 'tsx';
-import { spawnClaude } from "./lib/claude-spawn.mjs";
+import { runClaude } from "./lib/claude-run.mjs";
 import { withKnowledge, withPassages } from "./lib/model-door.mjs";
 import { gatedCommand, withUsage } from "./lib/usage.mjs";
 import { modelOfAgent }
@@ -27,30 +27,20 @@ export const costLine = (kind, usd, expected = EXPECTED[kind]) => ({
   ratio: Number((usd / expected).toFixed(2)),
   flagged: usd > expected * OVERRUN });
 
-function plainRun(system, task) {
-  return new Promise((resolve, reject) => {
-    const p = spawnClaude(["-p", "--model", MODEL, "--output-format",
-      "json", "--tools", "", "--no-session-persistence",
-      "--system-prompt", system]);
-    let out = ""; let err = "";
-    p.stdout.on("data", (d) => (out += d));
-    p.stderr.on("data", (d) => (err += d));
-    p.on("error", reject);
-    p.on("close", (c) => {
-      try {
-        const j = JSON.parse(out);
-        if (j.is_error) throw new Error(j.result);
-        const at = Object.keys(j.modelUsage ?? {});
-        if (!at.some((m) => /sonnet/.test(m))) throw new Error(
-          `asked for Sonnet, served by ${at}`);
-        resolve(j);
-      } catch (e) {
-        reject(new Error(`claude exited ${c}: ${e.message} `
-          + err.slice(-200)));
-      }
-    });
-    p.stdin.end(task);
-  });
+async function plainRun(system, task) {
+  const { code, out, err } = await runClaude(["-p", "--model", MODEL,
+    "--output-format", "json", "--tools", "", "--no-session-persistence",
+    "--system-prompt", system], task);
+  try {
+    const j = JSON.parse(out);
+    if (j.is_error) throw new Error(j.result);
+    const at = Object.keys(j.modelUsage ?? {});
+    if (!at.some((m) => /sonnet/.test(m))) throw new Error(
+      `asked for Sonnet, served by ${at}`);
+    return j;
+  } catch (e) {
+    throw new Error(`claude exited ${code}: ${e.message} ` + err.slice(-200));
+  }
 }
 
 /** The harness's plain asks, with a retry on a transport failure. */

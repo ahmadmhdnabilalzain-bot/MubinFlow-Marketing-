@@ -37,7 +37,7 @@ export function callPathFiles(root = REPO) {
 const carries = (text) => CARRIER.test(code(text));
 
 const WRAPPERS = ["doorSession", "marketingMeteredSeat"];
-const DIRECT = ["gatedCommand", "spawnClaude"];
+const DIRECT = ["gatedCommand", "spawnClaude", "runClaude"];
 const used = (t, n) => new RegExp(`(?<![.\\w])${n}\\(`).test(code(t));
 const bare = (t) => /(?<![.\w])sdkSession\(/.test(code(t).replace(
   /doorSession\(\s*sdkSession\(/g, ""));

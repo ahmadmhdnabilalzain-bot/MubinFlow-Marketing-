@@ -1334,6 +1334,7 @@
     "tools/lib/call-size.mjs",
     "tools/lib/card-held.mjs",
     "tools/lib/claude-spawn.mjs",
+    "tools/lib/claude-run.mjs",
     "tools/lib/concept-repair.mjs",
     "tools/lib/gemini-role.mjs",
     "tools/lib/governor.mjs",

@@ -8,6 +8,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { marketingModelOf } from "@payroll/contract";
+import { killDescendants } from "../../../tools/lib/kill-tree.mjs";
 import type {
   MarketingSupportAsk, MarketingSupportDraft, MarketingSupportDrafter,
 } from "@payroll/marketing/marketing";
@@ -85,6 +86,8 @@ const run = (root: string, args: string[], env: NodeJS.ProcessEnv,
       done({ code, text });
     };
     const timer = setTimeout(() => {
+      // the seat's Claude command has a group of its own
+      killDescendants(p.pid!);
       try { process.kill(-p.pid!, "SIGKILL"); } catch { p.kill("SIGKILL"); }
       end(1, `the reply passed its time limit of ${limitMs} ms`);
     }, limitMs);

@@ -7,7 +7,7 @@
 // the door's text (the gateway still opens today's door for the call's
 // record and gates); its own prefix is measured here.
 import crypto from "node:crypto";
-import { spawnClaude } from "./claude-spawn.mjs";
+import { runClaude } from "./claude-run.mjs";
 import { aliasOf } from "./claude-ask.mjs";
 import { RuleBreach, withKnowledge, withPassages } from "./model-door.mjs";
 import { leanMessage } from "./lean-door.mjs";
@@ -22,28 +22,20 @@ export const SYSTEM = (role) => `You are the ${role} of a UAE marketing `
   + "as the finished text the client would read, with no preamble.";
 
 /** One seat call: the result line of the Claude command. */
-export function runSeat(model, system, text) {
-  return new Promise((resolve, reject) => {
-    const args = ["-p", "--model", model, "--input-format", "stream-json",
-      "--output-format", "stream-json", "--verbose", "--tools", "",
-      "--no-session-persistence", "--disable-slash-commands",
-      "--strict-mcp-config", "--setting-sources", "local",
-      "--system-prompt", system];
-    const p = spawnClaude(args);
-    let out = ""; let err = "";
-    p.stdout.on("data", (d) => (out += d));
-    p.stderr.on("data", (d) => (err += d));
-    p.on("error", reject);
-    p.on("close", (c) => {
-      const line = out.split("\n").filter((l) => l.includes('"result"'))
-        .map((l) => { try { return JSON.parse(l); } catch { return null; } })
-        .findLast((j) => j?.type === "result");
-      if (line) return resolve(line);
-      reject(new Error(`claude exited ${c}: ${(err || out).slice(-300)}`));
-    });
-    p.stdin.end(`${JSON.stringify({ type: "user", message: { role: "user",
+export async function runSeat(model, system, text) {
+  const args = ["-p", "--model", model, "--input-format", "stream-json",
+    "--output-format", "stream-json", "--verbose", "--tools", "",
+    "--no-session-persistence", "--disable-slash-commands",
+    "--strict-mcp-config", "--setting-sources", "local",
+    "--system-prompt", system];
+  const { code, out, err } = await runClaude(args,
+    `${JSON.stringify({ type: "user", message: { role: "user",
       content: [{ type: "text", text }] } })}\n`);
-  });
+  const line = out.split("\n").filter((l) => l.includes('"result"'))
+    .map((l) => { try { return JSON.parse(l); } catch { return null; } })
+    .findLast((j) => j?.type === "result");
+  if (line) return line;
+  throw new Error(`claude exited ${code}: ${(err || out).slice(-300)}`);
 }
 
 /** The cache and token figures of one result line. */
