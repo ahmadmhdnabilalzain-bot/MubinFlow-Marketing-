@@ -48,12 +48,12 @@ const paid = (at) => (fs.existsSync(path.join(at, 'log'))
 async function walk(kind) {
   const clean = path.join(dir, `${kind}-clean`);
   const first = await run(kind, clean);
-  assert.equal(first.code, 0, first.err.slice(-1500));
+  assert.equal(first.code, 0, first.err);
   const bought = paid(clean);
   const writes = Number(fs.readFileSync(path.join(clean, 'count'), 'utf8'));
   assert.ok(bought > 0 && writes > 0, `${kind}: ${bought} ${writes}`);
   const again = await run(kind, clean);
-  assert.equal(again.code, 0, again.err.slice(-1500));
+  assert.equal(again.code, 0, again.err);
   assert.equal(paid(clean), bought, `${kind}: a clean rerun bought`);
   const bad = [];
   let next = 1;
