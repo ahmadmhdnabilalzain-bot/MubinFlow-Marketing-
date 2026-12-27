@@ -199,13 +199,16 @@ export function chatAsk(ask, o = {}) {
     stillHeld(book);
     // a request that names its channel is not also named as own work
     const own = (work) => (a.channel ? {} : { work });
-    let r = await ask({ ...own("draft"), ...a, model: cfg.models.draft,
-      task: base });
-    let paid = r.costUsd ?? 0;
-    let adj = gate(r.text).map((f) => ({ what: f, where: "answer",
-      rule: "owner-terms gate" }));
-    let reviewed = false;
-    if (!reviewHeld(cfg) && adj.length === 0) {
+    // a ruled talk still open holds the reply already bought
+    const last = book.talks.at(-1);
+    const had = last?.ruler && unsettled(last) ? book.last() : null;
+    let r = had?.r ?? await ask({ ...own("draft"), ...a,
+      model: cfg.models.draft, task: base });
+    let paid = had ? 0 : r.costUsd ?? 0;
+    let adj = had?.adj ?? gate(r.text).map((f) => ({ what: f,
+      where: "answer", rule: "owner-terms gate" }));
+    let reviewed = had?.reviewed ?? false;
+    if (!had && !reviewHeld(cfg) && adj.length === 0) {
       adj = (await review(o, pool, cfg.models, ctx, r.text,
         cost)).adjustments;
       reviewed = adj.length > 0;
@@ -216,8 +219,9 @@ export function chatAsk(ask, o = {}) {
         + `--- your answer ---\n${r.text}\n\n--- adjustments ---\n`
         + `${JSON.stringify(list)}\nAnswer again, in the same form.` });
       paid += r.costUsd ?? 0;
+      book.keep({ r, adj, reviewed });
     };
-    if (adj.length > 0) await mend(adj);
+    if (!had && adj.length > 0) await mend(adj);
     const talk = () => ({ ctx, cfg, book, reply: r.text, words: r.text,
       say: talkSay(o, ctx, cost), adjust: async (what) => {
         await mend([{ what, where: "answer", rule: "the review talk" }]);

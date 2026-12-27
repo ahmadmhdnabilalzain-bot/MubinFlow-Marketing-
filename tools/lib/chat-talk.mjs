@@ -8,7 +8,7 @@ import { LoopRefusal } from './gen-loop-config.mjs';
 import { ruling, seatsOf, TALK_FORM, verdict } from './gen-loop-talk.mjs';
 import { spoken } from './seat-words.mjs';
 import { askUntil, SILENT, silentHeld } from './talk-ruling.mjs';
-import { LATER, settle, talkProblems, talksAt, unsettled }
+import { keepJson, LATER, readKept, settle, talkProblems, talksAt, unsettled }
   from './talks.mjs';
 import { onNewWork, Refused } from './talk-ruling.mjs';
 import { askerCheck } from './talk-seat.mjs';
@@ -25,9 +25,16 @@ export function replyBook(ctx, key) {
   const dir = ctx.dir ?? (ctx.root && ctx.job
     ? jobDir(ctx.root, ctx.job) : own);
   const talks = [];
-  if (!dir) return { talks, save: undefined };
+  if (!dir) {
+    return { talks, save: undefined, last: () => null, keep: () => {} };
+  }
   const tag = createHash('sha256').update(key).digest('hex').slice(0, 16);
-  return talksAt(path.join(dir, 'talks', `chat-${tag}.json`));
+  const file = path.join(dir, 'talks', `chat-${tag}.json`);
+  // the reply as it stands, beside the talks: a run that takes up a ruled
+  // talk owes its confirmation, and buys no reply anew
+  const reply = path.join(dir, 'chat-replies', `${tag}.json`);
+  return { ...talksAt(file), last: () => readKept(reply, null),
+    keep: (work) => keepJson(reply, work) };
 }
 
 /** The checker's yes or no on the reply as it now is. Silent in every
