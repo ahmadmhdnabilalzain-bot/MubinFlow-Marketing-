@@ -43139,12 +43139,12 @@
   },
   {
    "id": "packages/worker-service/src/ads-cap-talk.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "* talk takes, a hash of the order, so two orders never ",
-    "share one. */ ⏎ // the recorded reason, never a note of ",
-    "waiting"
+    "share one. */ ⏎ * an aim, never a limit, so neither is ",
+    "left out. */"
    ],
    "check": "code",
    "evidence": [
