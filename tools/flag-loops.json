@@ -1,0 +1,45 @@
+{
+ "packages/engine/src/marketing/talk-asked.ts": ["open(t, by, mark)"],
+ "packages/engine/src/marketing/talk-verdict.ts":
+  ["!marketingTalkSilent(talk, who)",
+   "!marketingTalkUnclear(talk, by)",
+   "t !== undefined"],
+ "packages/host-file/src/folder.ts": ["!await claim(name)"],
+ "packages/host-prod/src/runner.ts": ["!signal.aborted"],
+ "packages/host-prod/src/worker.ts": ["!signal.aborted"],
+ "packages/marketing/src/marketing/services/talks-c.ts":
+  ["t.state !== \"confirmed\""],
+ "packages/piece-make/src/takes.ts": ["!bestOf(verdicts)"],
+ "packages/public-provider/src/http.ts": ["rd"],
+ "packages/queue/src/sim/day.ts": ["await this.claims()"],
+ "packages/queue/src/worker.ts": ["!signal.aborted"],
+ "packages/road/src/world.ts": ["!stop.signal.aborted"],
+ "packages/runner/src/kept-answer.ts": ["!(release = tryLock(file))"],
+ "packages/web-read/src/safe.ts": ["reader"],
+ "packages/worker-service/src/ads-cap-talk.ts":
+  ["o.kept.talk.state !== \"confirmed\""],
+ "packages/worker-service/src/ads-talk.ts":
+  ["state.talks[i]!.state !== \"confirmed\""],
+ "packages/worker-service/src/order-lock.ts":
+  ["(await take())?.owner !== owner"],
+ "packages/worker-service/src/service.ts": ["!signal.aborted"],
+ "packages/worker-service/src/talk-run.ts":
+  ["talks[i]!.state !== \"confirmed\""],
+ "tools/health-while-checking.mjs": ["!done"],
+ "tools/lib/adjust-check.mjs":
+  ["kind === 'ruled' && !(words(ruled) && typeof ruled.stands === 'boolean')"],
+ "tools/lib/cache-lead.mjs":
+  ["!isWarm(text, Date.now(), model) && pending.has(id)"],
+ "tools/lib/capture-cache.mjs": ["!lock(dir)"],
+ "tools/lib/film-bar-talk.mjs": ["ruling && record.fresh && a.fault()"],
+ "tools/lib/gen-loop-lock.mjs": ["!(release = tryLock(file))"],
+ "tools/lib/load-engine.mjs": ["await this.claims()"],
+ "tools/lib/paid-jobs.mjs": ["!(release = tryLock(file))"],
+ "tools/lib/paid-lock.mjs": ["!lockRun(file)"],
+ "tools/lib/talk-walks.mjs": ["queue.length"],
+ "tools/lib/talks.mjs":
+  ["talks[i].state !== 'confirmed' || r.marketingTalkDue(talks[i])"],
+ "tools/lib/unread-ask.mjs":
+  ["state()?.pending?.token === next.wait && alive(state().pending.pid)"],
+ "tools/talk-row.mjs": ["queue.length"]
+}
