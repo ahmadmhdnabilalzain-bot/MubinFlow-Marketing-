@@ -112,8 +112,10 @@ describe("the notices of a step that gives up", () => {
       for (let d = 0; d < 40; d += 1) await day(d, false);
       expect(await lines()).toBe(1);
       await day(40, true);
-      for (let d = 41; d < 45; d += 1) await day(d, false);
+      // it really ran, so the promise to say so is kept
       expect(await lines()).toBe(2);
+      for (let d = 41; d < 45; d += 1) await day(d, false);
+      expect(await lines()).toBe(3);
     });
 });
 
