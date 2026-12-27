@@ -150,7 +150,9 @@ describe("a held reply on the team's page", () => {
       expect(await x.press("no-answer-needed")).toBe("ok");
       await x.tick();
       // nothing more is asked: every row of the matter is answered
-      expect((await x.row()).every((r) => r.answer)).toBe(true);
+      const rows = await x.row();
+      expect(rows.length).toBeGreaterThan(0);
+      expect(rows.every((r) => r.answer)).toBe(true);
       expect(await x.sent()).toEqual([]);
     });
 

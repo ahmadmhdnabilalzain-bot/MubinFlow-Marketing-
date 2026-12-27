@@ -131,6 +131,12 @@
   {"loop": "n < e.looks && !signal.aborted",
    "ends": ["the count in its head rises each pass: n"]}
  ],
+ "packages/queue/src/execute.ts": [
+  {"loop": "!await end.attempt()",
+   "ends": ["writes one unit's end; ends when the database takes it;",
+     "each pause lasts to the write's nextAt; the server does not come",
+     "here: d.later keeps the end and the lane goes on"]}
+ ],
  "packages/queue/src/sim/day.ts": [
   {"loop": ["this.next < this.items.length && this.items[this.next]!.at",
      "<= this.T"],

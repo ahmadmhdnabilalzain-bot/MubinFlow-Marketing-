@@ -830,6 +830,9 @@
   {"dir": "tools/lib", "file": "change-picture.mjs", "export": "choiceOf",
    "why": "reads a seat's answer against the listed pictures; shows nothing"},
   {"dir": "tools/lib", "file": "words-testkit.mjs", "export": "shown",
-   "why": "a test stand-in that returns an empty list; it shows nothing"}
+   "why": "a test stand-in that returns an empty list; it shows nothing"},
+  {"dir": "packages/marketing/src/marketing/services",
+   "file": "consent-row.ts", "export": "marketingRowChoices",
+   "why": "tells which answers a held row takes; offers no work to pick"}
  ]
 }

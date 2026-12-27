@@ -300,6 +300,9 @@
     "tools/lib/page-review-words.mjs",
     "tools/lib/practice-gate.mjs",
     "tools/lib/site-product-page.mjs",
-    "tools/lib/clean-pool-rows.mjs"
+    "tools/lib/clean-pool-rows.mjs",
+    "packages/engine/src/marketing/figures-alarms.ts",
+    "packages/marketing/src/marketing/services/consent-row.ts",
+    "packages/marketing/src/marketing/services/row-buttons.ts"
   ]
 }
