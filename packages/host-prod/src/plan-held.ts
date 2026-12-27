@@ -27,5 +27,9 @@ export async function planHeld(h: ProdHost, client: string,
   await marketingHeldOver(h.ports.store, client, priced,
     "the client is priced", h.time.iso());
   const stuck = await walkBlocked(h, client, period);
-  return stuck ? { why: stuck, talksWalk: false } : null;
+  if (!stuck) return null;
+  // a paid order's talks wait for no scope (no month is planned for it)
+  const paid = await h.ports.store.list(client, "signup-order",
+    (o) => o.state === "paid");
+  return { why: stuck, talksWalk: paid.ok && paid.records.length > 0 };
 }

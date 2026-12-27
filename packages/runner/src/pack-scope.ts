@@ -68,21 +68,33 @@ export function packsInScope(root: string, agentId: string,
 
 /** The services of a task's job: the scope stored for its client and
  * period. A scope that is not stored is an error, not "all". One case:
- * an intake talk turn comes before any scope, and takes the services of
- * the client's own intake chats. */
+ * a talk comes before any scope (an intake turn, or a paid order's own
+ * talk with no month planned), and takes the services of the client's
+ * intake chats and paid orders. */
 export function storedServices(
   store: Pick<MarketingStoreOps, "get" | "list">):
   (t: MarketingTask) => Promise<readonly string[]> {
   return async (t) => {
     const r = await store.get(t.client, "scope", t.period);
     if (r.ok) return r.record.inScope;
-    if (t.step === "loop-talk-turn") {
-      const chats = await store.list(t.client, "intake-chat");
-      const own = chats.ok
-        ? [...new Set(chats.records.map((c) => c.record.service))] : [];
+    if (t.step === "loop-talk-turn" || TALK.includes(t.artifact)) {
+      const own = await bought(store, t.client);
       if (own.length > 0) return own;
     }
     throw new Error(`no scope stored for ${t.client} `
       + `${t.period}: ${r.message}`);
   };
+}
+
+const TALK: readonly string[] = ["consult", "escalation"];
+
+async function bought(store: Pick<MarketingStoreOps, "list">,
+  client: string): Promise<string[]> {
+  const chats = await store.list(client, "intake-chat");
+  const orders = await store.list(client, "signup-order",
+    (o) => o.state === "paid");
+  return [...new Set([
+    ...(chats.ok ? chats.records.map((c) => c.record.service) : []),
+    ...(orders.ok ? orders.records.flatMap((o) => o.record.service ?? [])
+      : [])])];
 }

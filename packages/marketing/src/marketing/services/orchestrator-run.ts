@@ -20,7 +20,8 @@ import {
   marketingEnsureTask, marketingSetTask,
 } from "./orchestrator-tasks";
 import {
-  marketingKeepRun, marketingRunStarted, marketingTellOnce as tellOnce,
+  marketingKeepRun, marketingRunStarted, marketingTalkUnpaid,
+  marketingTellOnce as tellOnce,
 } from "./orchestrator-keep";
 import { marketingFinishKept } from "./orchestrator-kept";
 import { marketingKeptAll, marketingUnreadTell } from "./talks-read";
@@ -223,6 +224,7 @@ export async function marketingStepPaid(p: Ports, d: Deps,
     { reason: "payment", at });
   w.stopped.push({ task: task.id, why: g.reason });
   await tellOnce(p, task.client, task.id, "unpaid");
+  await marketingTalkUnpaid(p, task, g.reason);
   return false;
 }
 

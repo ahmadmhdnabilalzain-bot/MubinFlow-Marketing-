@@ -42,12 +42,13 @@ export async function marketingTellOnce(p: Ports, client: string,
     idempotencyKey: `${key}-${ref}` });
 }
 
-const UNKEPT = "Not kept";
+const UNKEPT = "Not kept", UNPAID = "Not paid";
 
 /** The one place for a talk whose run or start the store would not take:
  * one row on it, filed at every failed keep until a write takes it, and
  * closed by the first run that is kept. */
-async function talkKept(p: Ports, task: MarketingTask, kept: boolean) {
+async function talkKept(p: Ports, task: MarketingTask, kept: boolean,
+  unpaid?: string) {
   if (!marketingTalkTask(task) || !task.key) return;
   // unread: counted, and told by the walk's own row
   const t = await marketingKept(p.store, task.client, "consult", task.key);
@@ -56,17 +57,23 @@ async function talkKept(p: Ports, task: MarketingTask, kept: boolean) {
   const subject = marketingTalkHeldSubject(t.record);
   if (!kept) {
     await marketingTalkHeldAlarm(p.store, task.client, t.record,
-      `${UNKEPT}: the run on talk ${t.record.id} could not be written; it `
-      + "is tried again", at, undefined, "talk-open");
+      unpaid ? `${UNPAID}: talk ${t.record.id} waits, ${unpaid}`
+        : `${UNKEPT}: the run on talk ${t.record.id} could not be written; `
+          + "it is tried again", at, undefined, "talk-open");
     return;
   }
   const row = await p.store.get(task.client, "alarm",
     `talk-held/${subject}`);
-  if (row.ok && row.record.figures.startsWith(UNKEPT)) {
+  if (row.ok && [UNKEPT, UNPAID].some((x) =>
+    row.record.figures.startsWith(x))) {
     await marketingHeldOver(p.store, task.client, subject,
       "the run is kept", at);
   }
 }
+
+/** A talk held because its work is not paid: its one row. */
+export const marketingTalkUnpaid = (p: Ports, task: MarketingTask,
+  why: string) => talkKept(p, task, false, why);
 
 /** Writes the start of a paid run; false where one already stands or it
  * cannot be written: then nothing is bought. */

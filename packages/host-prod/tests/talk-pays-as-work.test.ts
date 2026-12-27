@@ -81,6 +81,10 @@ describe("a talk pays as its work", () => {
       (t) => t.blockedReason === "payment");
     const held = tasks.ok ? tasks.records.map((t) => t.record.id) : [];
     expect(held).toHaveLength(1);
+    const rows = await h.ports.store.list(CLIENT, "alarm",
+      (a) => a.subject === "talk talk-1");
+    expect(rows.ok ? rows.records.map((x) => x.record.figures) : [])
+      .toEqual([expect.stringMatching(/^Not paid/)]);
     expect(box.ok ? box.items.map((i) => i.refersTo) : [])
       .toEqual([held]);
   }, 60_000);
