@@ -35,7 +35,8 @@ export const lookShas = (file) => PARTS.map((p) => partFile(file, p))
  * change is one of these stylesheets (a font or picture it brings is
  * written into them; loading from outside is refused), and nothing the
  * capture makes counts. */
-export const screensVersion = (file) => lookShas(file).join();
+// one hash of them all: a talk names a version by its first characters
+export const screensVersion = (file) => sha(lookShas(file).join());
 
 const SYSTEM = 'You are the agency\'s senior product and motion designer, '
   + 'writing production CSS for an app that already works (Tailwind 4 '

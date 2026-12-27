@@ -19,6 +19,12 @@ test('the screens version follows the stylesheets and nothing else', () => {
   };
   const first = write('a{color:red}');
   assert.equal(write('a{color:red}'), first, 'same bytes, same version');
+  // a change in any part shows in the characters a talk names it by
+  fs.writeFileSync(partFile(file, 'system'), 'b{}');
+  const both = screensVersion(file).slice(0, 12);
+  assert.notEqual(write('a{color:green}').slice(0, 12), both, 'last part');
+  fs.rmSync(partFile(file, 'system'));
+  write('a{color:red}');
   fs.mkdirSync(path.join(dir, 'work', 'look'), { recursive: true });
   fs.writeFileSync(path.join(dir, 'work', 'look', 'shot.jpg'), 'captured');
   assert.equal(screensVersion(file), first, 'a capture changes nothing');

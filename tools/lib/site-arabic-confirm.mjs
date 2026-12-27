@@ -179,7 +179,7 @@ function refusedKey(ctx, first) {
     const kept = key && keptJson(path.join(ctx.cacheDir, name),
       'kept Arabic talk record', { dir: ctx.cacheDir });
     if (kept?.first && holding(kept.talks)
-      && bare(JSON.stringify(kept.first)) === bare(JSON.stringify(first))) {
+      && bare(kept.first) === bare(first)) {
       return key;
     }
   }

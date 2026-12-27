@@ -62,7 +62,10 @@ function onRuling(ctx, f, c, id, check) {
   return onNewWork(now, async (order, t) => {
     const to = await redone(ctx, f, { ...c, to: now() },
       { words: order, turn: t.turns.length }, check);
-    if (to === now() || !await taken(ctx, f, t, to)) return undefined;
+    // the refused words respaced by their maker are no new work
+    if (bare(to) === bare(now()) || !await taken(ctx, f, t, to)) {
+      return undefined;
+    }
     made = to;
     return to;
   });
