@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { picturesShown } from './lib/change-picture.mjs';
+import { choiceOf, picturesShown } from './lib/change-picture.mjs';
 
 function site(img) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'looks-'));
@@ -27,4 +27,15 @@ test('a shown picture that cannot be read throws', () => {
   const s = site('loop.png');
   fs.symlinkSync('loop.png', path.join(s.dir, 'loop.png'));
   assert.throws(() => picturesShown(s.order, s.file), /ELOOP/);
+});
+
+test('a fenced choice is taken; a quoted one is none', () => {
+  const list = [{ name: 'hero.png' }];
+  const good = '{"asks":"pictures","pictures":["hero.png"]}';
+  assert.equal(choiceOf(`\`\`\`json\n${good}\n\`\`\``, list).asks,
+    'pictures');
+  for (const text of [`I could not see the pictures. The form: ${good}`,
+    `${good} But I am not sure.`]) {
+    assert.equal(choiceOf(text, list), null, text);
+  }
 });

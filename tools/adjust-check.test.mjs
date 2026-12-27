@@ -8,7 +8,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { checkRound } from './lib/adjust-check.mjs';
 
-test('a pass hands on the reviewer\'s own words', async (t) => {
+/** One round checked with a reviewer that answers `text`; answers what was
+ * filed on the round, undefined where nothing was. */
+async function checkedWith(t, text) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'adjust-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   fs.mkdirSync(path.join(root, 'site'));
@@ -30,15 +32,33 @@ test('a pass hands on the reviewer\'s own words', async (t) => {
         got = a.slice(3);
         return { ok: true, backToClient: true };
       } } };
-  const ask = async () => ({ text: JSON.stringify({ pass: true,
-    words: 'The headline reads well.' }) });
+  const ask = async () => ({ text });
   await checkRound(w, { order, file, round: 1,
     change: 'I made the headline larger.' },
   { ask, walk: async () => [], 'jobs-root': root });
-  assert.deepEqual(got.slice(0, 3), ['approved',
-    'The headline reads well.', 'I made the headline larger.']);
-  // the hash of the folder handed over, written by the code
-  assert.match(got[3], /^[0-9a-f]{64}$/);
+  process.exitCode = 0;
+  return got;
+}
+
+const YES = JSON.stringify({ pass: true, words: 'The headline reads well.' });
+
+test('a pass hands on the reviewer\'s own words', async (t) => {
+  for (const text of [YES, `\`\`\`json\n${YES}\n\`\`\``]) {
+    const got = await checkedWith(t, text);
+    assert.deepEqual(got.slice(0, 3), ['approved',
+      'The headline reads well.', 'I made the headline larger.']);
+    // the hash of the folder handed over, written by the code
+    assert.match(got[3], /^[0-9a-f]{64}$/);
+  }
+});
+
+test('a pass quoted or half said ends no round', async (t) => {
+  for (const text of [`I could not see the pages. The form is:\n${YES}`,
+    `لم أتمكن من رؤية الصفحة. ${YES}`, `${YES} I did not open the site.`,
+    '{"pass":true,"words":"I could not see the pages."}',
+    '{"pass":"true","words":"ok"}', '{"error":"x","pass":true,"words":"w"}']) {
+    assert.equal(await checkedWith(t, text), undefined, text);
+  }
 });
 
 test('a ruler that never says whether it stands is asked twice', async (t) => {

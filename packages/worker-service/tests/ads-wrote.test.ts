@@ -74,6 +74,11 @@ describe("a client of a running ads order writes", () => {
     expect(rows).toMatchObject([{ order: ORDER, owner: "account-manager",
       subject: `ads-wrote ${ORDER}` }]);
     expect(rows[0]!.figures).toContain("I said stop");
+    // a later message is kept even where it ends an earlier one
+    await writes(r, "sp-3", "said stop", at(15));
+    await r.tick(at(16));
+    expect((await open(r))[0]).toMatchObject({ words:
+      "Please stop my ads\nI said stop\nsaid stop" });
   });
 
   it("is paused by done 0, confirmed, and then told", async () => {

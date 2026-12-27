@@ -2,6 +2,7 @@
 // tell anyone: the runner reads those folders' rows and raises the Account
 // Manager's alarm, once a row. A list it cannot read is an alarm of its
 // own, closed once the list reads again (LEDGER 5ef).
+import { apart } from "./each-record";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -200,16 +201,18 @@ async function closeGone(h: ProdHost, live: Set<string>) {
   if (!all.ok) throw new Error("the clients could not be listed");
   const kept = [...live].filter((x) => x.endsWith(" "));
   for (const client of all.clients) {
-    const got = await h.ports.store.list(client, "alarm", (a) =>
-      a.kind === "talk-held" && !a.closedAt && /^(list|unread) /
-        .test(a.subject) && !live.has(`${client} ${a.subject}`)
-      && !kept.some((p) => a.subject.startsWith(p)));
-    if (!got.ok) throw new Error(got.message);
-    for (const { record, version } of got.records) {
-      const w = await h.ports.store.replace(client, "alarm",
-        { ...record, closedAt: h.time.iso() }, version);
-      if (!w.ok) throw new Error(w.message);
-    }
+    await apart(h, client, { kind: "job-rows", id: client }, async () => {
+      const got = await h.ports.store.list(client, "alarm", (a) =>
+        a.kind === "talk-held" && !a.closedAt && /^(list|unread) /
+          .test(a.subject) && !live.has(`${client} ${a.subject}`)
+        && !kept.some((p) => a.subject.startsWith(p)));
+      if (!got.ok) throw new Error(got.message);
+      for (const { record, version } of got.records) {
+        const w = await h.ports.store.replace(client, "alarm",
+          { ...record, closedAt: h.time.iso() }, version);
+        if (!w.ok) throw new Error(w.message);
+      }
+    });
   }
 }
 

@@ -270,3 +270,4 @@ export * from "./consent-job";
 export { marketingClientRow } from "./consent-row";
 export { marketingMessageKey } from "./consent-state";
 export * from "./consent-pictures";
+export * from "./record-apart";
