@@ -101,6 +101,24 @@ function saidAlready(was, mine, there) {
   });
 }
 
+/** A time of when something was done: two runs never give the same. */
+const isStamp = (k) => k === 'acted' || k.endsWith('At');
+
+/** What this writer changed besides the turns that the filed talk does not
+ * say: `add` where the filed talk left the field alone, else `clash`. */
+function ownFields(was, mine, there) {
+  const add = {};
+  const clash = [];
+  for (const [k, v] of Object.entries(mine)) {
+    if (k === 'turns' || isStamp(k) || same(v, was[k]) || same(v, there[k])) {
+      continue;
+    }
+    if (same(there[k], was[k])) add[k] = v;
+    else clash.push(`${k}: ${JSON.stringify(v)}`);
+  }
+  return { add, clash };
+}
+
 const byId = (talks) => new Map(talks.map((t) => [t.id, t]));
 
 /** One talk both may have changed. Where this writer's change no longer
@@ -112,9 +130,14 @@ function talkNow(was, mine, there, lost) {
   if (same(mine, was) || same(mine, there)) return there;
   const notes = notesOnly(was, there);
   if (notes) return { ...mine, turns: [...mine.turns, ...notes] };
-  if (saidAlready(was, mine, there)) return there;
-  lost(mine, refusedWords(mine, was));
-  return there;
+  if (!saidAlready(was, mine, there)) {
+    lost(mine, refusedWords(mine, was));
+    return there;
+  }
+  // every turn is filed: what else it changed is laid on, or told
+  const { add, clash } = ownFields(was, mine, there);
+  if (clash.length) lost(mine, clash.join(', '));
+  return { ...there, ...add };
 }
 
 function talksNow(base, mine, disk, lost) {

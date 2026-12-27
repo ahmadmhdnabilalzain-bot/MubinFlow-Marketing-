@@ -1179,10 +1179,6 @@
  ],
  "noTalk": [
   {
-    "why": "make-judge walked to its end: the real loop, stand-in seats",
-    "files": ["tools/talk-probes/make-judge-take.mjs"]
-  },
-  {
     "why": "the tests' harness for the step-record roads; stand-ins only",
     "files": ["tools/lib/told-testkit.mjs"]
    },
@@ -1191,6 +1187,10 @@
     "files": ["tools/talk-probes/forever.mjs"]
    },
    {
+    "why": "make-judge walked to its end: the real loop, stand-in seats",
+    "files": ["tools/talk-probes/make-judge-take.mjs"]
+  },
+  {
     "why": "asks a judge again through the caller's own door",
     "files": ["tools/lib/unread-ask.mjs",
       "tools/lib/social-order-judge.mjs", "tools/judge-walk-testkit.mjs"]
