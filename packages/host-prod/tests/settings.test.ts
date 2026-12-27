@@ -39,6 +39,13 @@ describe("the start-up check of the settings", () => {
     expect(r.optional).toContain("MARKETING_ORDERS_DIR");
     expect(r.message).not.toContain("s3cret");
   });
+  it("refuses a jobs folder that is not an absolute path", () => {
+    const r = checkSettings(config(), { DATABASE_URL: "postgres://x",
+      MF_JOBS_ROOT: "jobs" });
+    expect(r.ok).toBe(false);
+    expect(r.required).toEqual(["MF_JOBS_ROOT"]);
+    expect(r.message).toMatch(/MF_JOBS_ROOT.*absolute path/);
+  });
   it("uses the variables the configuration names", () => {
     const c = config({ database: { urlEnv: "MY_DB" },
       secrets: { "google-key": "GOOGLE_KEY" },

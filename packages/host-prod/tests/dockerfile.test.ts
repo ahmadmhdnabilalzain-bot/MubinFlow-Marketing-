@@ -148,6 +148,12 @@ describe("production start and the jobs folder", () => {
     expect(r.stderr).toMatch(/MF_JOBS_ROOT.*not started/i);
     expect(r.stdout).not.toContain("jobs=");
   });
+  it("does not start on a relative folder, and says so", () => {
+    const r = run("jobs-here");
+    expect(r.status).not.toBe(0);
+    expect(r.stderr).toMatch(/MF_JOBS_ROOT.*absolute.*not started/i);
+    expect(r.stdout).not.toContain("jobs=");
+  });
   it("defaults to a folder the image keeps on a disk", () => {
     expect(readFileSync(start, "utf8"))
       .toContain("${MF_JOBS_ROOT:=/var/lib/marketing/jobs}");

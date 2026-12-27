@@ -292,6 +292,10 @@ Per part, only when switched on:
 
       pnpm --filter @payroll/marketing-host-prod migrate <config.json>
 
+  Run by hand, `migrate`, `worker` and `runner` each need
+  `MF_JOBS_ROOT` set to the jobs folder, as an absolute path; without it
+  they stop and name it. The image's start script sets it.
+
   Run it before the first start and before every release that adds a
   file. It has not been run against a real database by this unit.
 - Row-level isolation is on (`database.isolation`): it needs the
@@ -301,6 +305,8 @@ Per part, only when switched on:
 
 ## 7. The worker and the clock
 
+- `MF_JOBS_ROOT=<absolute jobs folder>` is set for both the worker and
+  the runner, the same folder as the app's.
 - `pnpm --filter @payroll/marketing-host-prod worker <config.json>`
   runs the queue's workers and the worker service until SIGINT or
   SIGTERM, with `GET /health` on `health.workerPort`. Run at least one,
