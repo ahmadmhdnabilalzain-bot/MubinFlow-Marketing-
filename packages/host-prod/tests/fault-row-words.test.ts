@@ -13,6 +13,7 @@ import {
 import { describe, expect, it } from "vitest";
 import { CLIENT, m2aRig } from
   "../../marketing/tests/marketing/services/m2a-kit";
+import { adsDoorRow } from "../src/ads-missing-doors";
 import { planHeld } from "../src/plan-held";
 import { servicesOrRow } from "../src/services-held";
 import { tellRowsAtPerson } from "../src/team-notice";
@@ -36,6 +37,9 @@ const RAISERS = {
     const h = { time: { iso: () => at },
       ports: { ...rig.ports, store: reads } };
     await planHeld(h as never, C, "2026-12");
+  },
+  "ads-door o1": async (store: any, at: string) => {
+    await adsDoorRow(store, C, "o1", ["meta"], at);
   },
   "services t1": async (store: any, at: string) => {
     const of = servicesOrRow({ ...store, list: async (_c: string,
