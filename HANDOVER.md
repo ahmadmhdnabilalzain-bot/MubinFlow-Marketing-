@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-27T21:33Z (lead). Owner: "Update handover every 30 minutes"
+Updated: 2026-12-27T22:06Z (lead). Owner: "Update handover every 30 minutes"
 and, at 06:08Z: "Update handover fully so that the next session continues
 directly without me repeating myself on any of the stuff we discussed".
 
@@ -91,7 +91,7 @@ typecheck are green and no reader's NO stands; check.yml on core; the tools
 reviewer reads the 58 once; the lead's proof on that exact version
 (decisions file, "Proof"); pull request; main; the same proof there.
 
-Rows, 21:33Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
+Rows, 22:06Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
 - OWNER, 17:22Z (5ej): "You will finish step 2 fully then stop. And then
   create a deep detailed handover". So: no fourth merge, no task 4, no
   clean-up, nothing new until their word; the hand-over is the last work.
@@ -99,14 +99,13 @@ Rows, 21:33Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
   last. ASKED: a check every 30 minutes, not 5? No answer.
 - OWNER, 14:40Z (5ei): every website client gets the files and a PDF
   guide; we connect nothing; hosting is the last part, not now.
-- core: closed-loop cd25536aa = push W (V 9b0640b4b + the lost-still mend
-  + this branch). GitHub 52172750692 runs, 0 red at 21:31Z; types and
-  host-prod by the lead run, build 0.
-- PROOF: on V talk-table, random pauses, media rig, website orders 6 of 6
-  PASS. social-forty and rig-social to be repeated on the final head with
-  the mended rigs. rig-website found: build-match and bar-compare give up
-  for good after three FAILED comparisons, no go-on asks again. Core mends
-  it with a sweep of every step that gives up: push X, then all again.
+- core: closed-loop ec167fe44 = push X (W + the comparison mend + a test
+  of all 13 paid steps). GitHub 52175403867: one red, a test fixture with
+  random picture colours (ig-study), mended: push Y = 275d00a47, on
+  which the whole check runs.
+- PROOF: rig-website judge PASS on X (nobody: held, told; go-on: day 11).
+  Running on X: social-forty, rig-social, website-order, rig-media, the
+  other website cases, host-prod. Y changes a fixture only: they stand.
 - Reds of it are mended on core only; then again types, build, host-prod,
   GitHub. No red, no test loosened, before the merge.
 - Compared 17:27Z with every w-* branch since 26 Dec: nothing left out.
