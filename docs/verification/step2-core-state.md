@@ -24,16 +24,14 @@ worker, so that nothing depends on a session staying open.
 
 ## In
 
-- Up to a555baf145 (the pushes before).
-- Then 65189a6c36, 10b43b4ed0, e8e739c65b, 30f16378fd, 8ca65b7c33,
-  f0dc34933b, ae42f90df0, bcba7025e4, 612ba8208b, e1f779b31b, and
-  6b5cd4a226 with 89a2d0e189 (both picked).
+- Up to d097fb2f4a (the pushes before).
+- U: bdba0806d9 (site live), bb329a2574 (talk rows), 57bcea139b (silent
+  talks); picked from claude/w-silent-rig: 51dada5a22, 599d42ef0b,
+  a4f008b9c0, cee604d7ff, d976f81cde (913ad6ba1e was already in as
+  83e55fae22); the fixes for the runs on T.
 
 ## Waits
 
-- claude/w-site-live (live pages over HTTPS, and the zip for a client
-  who names a host): one hash for both, to come from its author.
-- bb329a2574: after its reader, with the line above.
-- Restoring two client-arabic groups' files to the last gated text.
-- claude/w-silent-rig, w-silent-rows: only the two commits above were
-  asked for.
+- Nothing further was asked of this branch after U.
+- Open: the four weekly search notes have no gated Arabic (their group
+  `search-weekly` has no gate record), so they are served in English.
