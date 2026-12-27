@@ -4,6 +4,8 @@
 // holds a client with a lease of its own. The process also raises the
 // alarm and alert passes by the clock, each once for its slot.
 import { doorSession, runnerConsentReader } from "@payroll/marketing-runner";
+import type { MarketingSupportDrafter }
+  from "@payroll/marketing/marketing";
 import {
   intervalBeat, releasePaidHeld, runWorker,
 } from "@payroll/marketing-queue";
@@ -50,6 +52,8 @@ export async function putPasses(h: ProdHost, now = h.time.ms()) {
 /** Runs the worker until the signal aborts. */
 export async function serveWorker(h: ProdHost, signal: AbortSignal,
   o: { id?: string; log?: (l: string) => void; wiring?: RunnerWiring;
+    /** A proof's stand-in for the seats that answer support. */
+    draft?: MarketingSupportDrafter;
     /** A proof watches the ports through this; the host does not. */
     watch?: (p: JobPorts) => JobPorts } = {}): Promise<void> {
   const now = h.time.ms;
@@ -68,7 +72,7 @@ export async function serveWorker(h: ProdHost, signal: AbortSignal,
         actions: ["client-message"] }), limits: { maxTurns: 4,
         maxSeconds: 120, maxCostMicros: 150_000 } }),
     support: supportHook(host, { root, jobs: process.env["MF_JOBS_ROOT"]
-      ?? path.join(root, "jobs") }),
+      ?? path.join(root, "jobs"), ...(o.draft ? { draft: o.draft } : {}) }),
     ...(o.log ? { log: o.log } : {}) });
   const passes = (async () => {
     while (!signal.aborted) {

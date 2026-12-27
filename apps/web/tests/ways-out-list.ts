@@ -50,6 +50,9 @@ export const PROVEN: Record<string, [string, string]> = {
   "apps/web/src/app/api/file/[client]/[...ref]/route.ts":
     ["apps/web/tests/made-unpaid.test.ts",
       "\"/api/file/[client]/[...ref]\""],
+  "apps/web/src/app/api/team-film/route.ts":
+    ["apps/web/tests/team-order-film.test.ts",
+      "serves nobody else, and no other file"],
   "apps/web/src/app/api/shared/[token]/route.ts":
     ["apps/web/tests/made-unpaid.test.ts",
       "\"/api/file/[client]/[...ref]\""],

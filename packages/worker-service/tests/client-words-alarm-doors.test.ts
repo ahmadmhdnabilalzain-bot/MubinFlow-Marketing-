@@ -46,12 +46,13 @@ describe.each([["worker service", worker], ["account manager's tool", tool]])(
         expect(await open(r)).toEqual([]);
         await miss();
         await miss();
-        expect(await open(r)).toEqual([`${FIRST} #2`]);
-        expect(await door(r, `${FIRST} #2`)).toBe(true);
+        // the same row, saying it was answered and they are still missing
+        expect(await open(r)).toEqual([FIRST]);
+        expect(await door(r, FIRST)).toBe(true);
         await miss();
-        expect(await open(r)).toEqual([`${FIRST} #3`]);
+        expect(await open(r)).toEqual([FIRST]);
         // the words are there: the ruling goes on, nothing new is raised
-        await door(r, `${FIRST} #3`);
+        await door(r, FIRST);
         expect(await marketingClientWords(r.ports.store, CLIENT,
           { goal: "more walk-ins" })).toContain("more walk-ins");
         expect(await open(r)).toEqual([]);

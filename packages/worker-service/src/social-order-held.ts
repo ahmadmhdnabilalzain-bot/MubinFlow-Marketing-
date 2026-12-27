@@ -1,7 +1,7 @@
 // A social piece held on a talk goes the way every held step goes
 // (order-held.ts): a row, one alarm, and the answer to it, or the clock
 // for a silent talk, carried to the talk.
-import { carried, closeRows, holdRun } from "./order-held";
+import { carried, closeAnswered, closeRows, holdRun } from "./order-held";
 import type { OrderRecord } from "./order-kind";
 import { save, tell, type Ctx } from "./social-order-ctx";
 import { socialLine } from "./social-order-lines";
@@ -11,6 +11,13 @@ import type { HeldRow } from "./types";
 /** What can be held: a piece, or the order's make step. */
 type Held = Pick<PieceState, "talkHeld">;
 
+/** Which step a row belongs to: a piece's own, or the order's make. */
+const stepOf = (p: Held) => "id" in p ? `piece:${String(p.id)}` : "make";
+
+/** A piece (or the make) passed: its own answered rows are over. */
+export const piecePassed = (c: Ctx, p: Held) =>
+  closeAnswered(c.e, c.client, c.order, c.at, stepOf(p));
+
 /** Raises the alarms of a held piece's rows and notes them on it. */
 export async function raiseHeld(c: Ctx, p: Held, rows?: HeldRow[]) {
   const noted: Pick<OrderRecord, "held"> =
@@ -18,7 +25,7 @@ export async function raiseHeld(c: Ctx, p: Held, rows?: HeldRow[]) {
   delete p.talkHeld;
   if (!rows?.length) return;
   await holdRun(c.e, c.client, c.order, noted,
-    { ok: false, code: "held", message: "", held: rows }, c.at);
+    { ok: false, code: "held", message: "", held: rows }, c.at, stepOf(p));
   p.talkHeld = noted.held!;
 }
 

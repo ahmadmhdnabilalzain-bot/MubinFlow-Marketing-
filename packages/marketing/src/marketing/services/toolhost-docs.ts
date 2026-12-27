@@ -1,5 +1,6 @@
 // The two tools that judge a document: a reviewer's verdict and a
 // signer's or approver's pass or return.
+import { marketingClientAsked, marketingUnsaid } from "./client-asked";
 import type {
   MarketingReviewRecordInput, MarketingSignoffDecideInput,
 } from "@payroll/contract";
@@ -88,6 +89,10 @@ export async function marketingToolDecide(env: MarketingToolEnv,
       + " needs an owner and a date");
   }
   if (i.kind === "release") return seatRelease(env, i, now.date);
+  const unsaid = i.decision === "pass" ? marketingUnsaid(
+    await marketingClientAsked(env.ports.store, env.run.client,
+      { ...i.ref, key: env.run.step.key }), i.changeMade) : undefined;
+  if (unsaid) return marketingToolNo("not-ready", unsaid);
   const move = i.decision === "return"
     ? { kind: "return" as const, by, date: now.date,
       items: i.openItems.map((o) => o.item),

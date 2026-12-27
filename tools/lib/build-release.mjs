@@ -16,7 +16,7 @@ import { MAKER, owedRuling, owedTalk, stillNo } from './build-talk.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
 import { fileHeld, rowGone, rowOn } from './held-file.mjs';
-import { openRows } from './held-rows.mjs';
+import { changeRows, openRows } from './held-rows.mjs';
 import { markOf } from './really-changed.mjs';
 import { dueAfter } from './talk-due.mjs';
 
@@ -27,10 +27,25 @@ const rowsOf = (ctx, kind) => openRows(ctx.file, ctx.jobNumber)
 const releasesOn = (order, id) => (order.talks ?? []).find((t) =>
   t.id === id)?.turns.filter((x) => x.released).length ?? 0;
 
+const ALONE = ` The site is built again only once the ${MAKER}'s row of this `
+  + 'build is answered.';
+
+/** Another seat's row of this comparison buys nothing by itself: it says
+ * which row does. */
+function othersSay(ctx, kind) {
+  for (const r of openRows(ctx.file, ctx.jobNumber)) {
+    if (!r.matter.startsWith(`${kind}/`) || r.why.endsWith(ALONE)
+      || r.matter.startsWith(`${kind}/${MAKER}/`)) continue;
+    changeRows(ctx.file, ctx.jobNumber, r.matter,
+      (was) => ({ ...was, why: `${was.why}${ALONE}` }));
+  }
+}
+
 /** Keeps on the order the builder's row its hold filed, with the releases
  * its talk had then. */
 export function rowFiled(ctx, kind) {
   const row = rowsOf(ctx, kind)[0];
+  if (row) othersSay(ctx, kind);
   const order = readOrder(ctx.file);
   if (!row || order.releaseRows?.[kind]?.matter === row.matter) return;
   writeOrder(ctx.file, { ...order, releaseRows: { ...order.releaseRows,

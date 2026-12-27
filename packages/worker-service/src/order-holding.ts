@@ -47,7 +47,7 @@ export async function heldStep(h: Held): Promise<boolean> {
         }
         why = r.message;
         if (r.code === "held") {
-          await holdRun(e, client, order, rec, r, at);
+          await holdRun(e, client, order, rec, r, at, "judge");
         }
         waiting = waitedFor(st, why);
         return r;

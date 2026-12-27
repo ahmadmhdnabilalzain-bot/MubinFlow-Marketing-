@@ -1,5 +1,5 @@
 // After a kill, a step that was inside its run is held with one row and
-// runs again only on a person's answer (worker-service's kill.test).
+// runs again only on a person's go-on (worker-service's kill.test).
 import { marketingAnswerAlarm } from "@payroll/marketing/marketing";
 import { expect } from "vitest";
 import type { Pilot } from "../src/host";
@@ -39,7 +39,7 @@ export async function answerHeld(p: Pilot, cut: string[]) {
   for (const row of s.rows) {
     await marketingAnswerAlarm(p.ports.store, CLIENT, "talk-held", row,
       "2027-01-01T00:00:00.000Z", "account-manager",
-      { kind: "action", words: "Run it again." });
+      { kind: "action", words: "Run it again.", goOn: true });
   }
   return undone;
 }

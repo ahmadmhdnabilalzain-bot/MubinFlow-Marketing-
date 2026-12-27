@@ -2,13 +2,14 @@
 // row, and only a person answers it: the team's queue shows the row, and
 // one press allows one new take.
 import {
-  marketingOk, marketingPressTake, marketingRunRow,
+  marketingOk, marketingPressTake, marketingRound, marketingRunRow,
 } from "@payroll/marketing/marketing";
 import { kit } from "../host";
 import type { Seat } from "../seat";
 import { isTeamSeat } from "./access";
 
-export type LostTake = { client: string; subject: string; at: string };
+export type LostTake = { client: string; subject: string; at: string;
+  round: number };
 
 const ALLOWED = "A team member allowed one new take.";
 
@@ -26,7 +27,8 @@ export async function lostTakes(seat: Seat): Promise<LostTake[] | null> {
         && a.answer === undefined);
       if (!rows.ok) return null;
       out.push(...rows.records.map(({ record: a }) =>
-        ({ client, subject: a.subject, at: a.raisedAt })));
+        ({ client, subject: a.subject, at: a.raisedAt,
+          round: marketingRound(a) })));
     }
     return out.sort((a, b) => a.at.localeCompare(b.at));
   } catch { return null; }
@@ -36,7 +38,7 @@ export type Pressed = "allowed" | "closed" | "refused";
 
 /** The person's press. */
 export async function buyNewTake(seat: Seat, client: string,
-  subject: string): Promise<Pressed> {
+  subject: string, round = 0): Promise<Pressed> {
   if (!isTeamSeat(seat) || !marketingRunRow(subject)) return "refused";
   try {
     const { ports } = await kit();
@@ -45,7 +47,7 @@ export async function buyNewTake(seat: Seat, client: string,
     let said: Pressed = "refused";
     const r = await ports.store.transaction(client, async (tx) => {
       said = await marketingPressTake(tx, client, subject,
-        subject.slice("run ".length), now.instant, ALLOWED);
+        subject.slice("run ".length), now.instant, ALLOWED, round);
       return marketingOk({});
     });
     return r.ok ? said : "refused";
