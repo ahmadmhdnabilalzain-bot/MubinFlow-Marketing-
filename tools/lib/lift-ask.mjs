@@ -4,7 +4,8 @@
 // quote. Both answers are kept on the talk by the review's print.
 import { createHash } from 'node:crypto';
 import { hardSaid, levelled } from './hard-words.mjs';
-import { HARD_KINDS, TASTE_KINDS } from './may-lift.mjs';
+import { findingsOf, HARD_KINDS, hardByReviewer, TASTE_KINDS }
+  from './may-lift.mjs';
 import { dueAfter } from './talk-due.mjs';
 import { objectOf, rowsOf, saidWords } from './strict-answer.mjs';
 import { LATER } from './talks.mjs';
@@ -119,10 +120,22 @@ export const neverLifted = (why) => async () => ({ lifted: false, why });
 /** A question with no refused work: its ruling is the answer, no marks. */
 export const bareQuestion = async () => ({ lifted: true, by: [], what: [] });
 
+const FINDINGS = /^[\s>*_#`-]*findings\b.*$/gim;
+
+/** Where the reviewer listed findings with the review, that list is the
+ * first mark: -> { why } it holds, else the review without the list. */
+function firstMark(review) {
+  if (!review.match(FINDINGS)) return { review };
+  const why = hardByReviewer(findingsOf(review));
+  return why ? { why } : { review: review.replace(FINDINGS, '') };
+}
+
 /** { lifted } | { lifted: false, why } | { lifted: false, waiting, why }.
  * The talk keeps both answers (`lifting`); `ask(seat, task)` is one call. */
-export async function liftAsk(talk, { review, work = '', reviewer, taken,
-  ask, save, now = Date.now }) {
+export async function liftAsk(talk, { review: given, work = '', reviewer,
+  taken, ask, save, now = Date.now }) {
+  const { review, why: listed } = firstMark(String(given));
+  if (listed) return { lifted: false, why: listed };
   if (hardSaid(review)) {
     return { lifted: false, why: 'the review speaks of a hard matter' };
   }

@@ -16,6 +16,7 @@ import { fileOf, newTake, noteTake, rulingsOf }
 import { accepted, returnedPrint, WITHDRAW_NOTE }
   from './media-withdrawal.mjs';
 import { whyRefused } from './lift-gate.mjs';
+import { FINDINGS_NOTE } from './may-lift.mjs';
 import { orderText, workRead } from './ruled-order.mjs';
 import { agentSeat } from './talk-seats.mjs';
 import { atHome } from './talk-home.mjs';
@@ -26,7 +27,8 @@ export { SAME_WORK } from './judge-talk.mjs';
 export { alreadyConfirmed, noNewTake } from './media-take.mjs';
 
 export const VERDICT_NOTE = '\n\n---\nEnd the answer with one line, '
-  + `exactly: Verdict: pass  or  Verdict: returned\n` + WITHDRAW_NOTE;
+  + `exactly: Verdict: pass  or  Verdict: returned\n${FINDINGS_NOTE}\n`
+  + WITHDRAW_NOTE;
 
 /** The talk a pass of held bytes does not close: the piece's open or
  * ruled one, else its last. */

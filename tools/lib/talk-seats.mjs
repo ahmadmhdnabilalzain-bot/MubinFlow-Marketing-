@@ -142,15 +142,17 @@ const opening = (t) => (t.turns[0]?.kind === 'event'
   && t.turns.some((x) => x.by === t.asker && x.kind === 'again')
   ? [] : [t.question]);
 
-/** The line code asked a review to end with: a mark, no sentence of it. */
-const VERDICT = /^[\s>*_#`.-]*verdict:\s*(pass|returned)[\s*_`.]*$/gim;
+/** Lines code asked a review to carry: marks, no sentences of it. */
+const MARKS = new RegExp('^(?:[\\s>*_#`.-]*verdict:\\s*(?:pass|returned|'
+  + 'approved|changes-asked)[\\s*_`.]*|version: [0-9a-f]+|'
+  + '\\{"taste":\\s*(?:true|false)\\})$', 'gim');
 
 /** The reviewer's own words on the talk, whole. */
 export const reviewOf = (t) => [...opening(t), ...t.turns
   .filter((x) => x.by === t.asker && x.kind === 'again').map((x) => x.text)]
   .map(faultsIn)
   // the numbers of a numbered no are no sentence of it
-  .join('\n').replace(VERDICT, '').replace(/^\s*\d+[.)]\s*/gm, '');
+  .join('\n').replace(MARKS, '').replace(/^\s*\d+[.)]\s*/gm, '');
 
 const workText = (work) => (typeof work === 'string' ? work
   : work?.text ?? JSON.stringify(work ?? ''));

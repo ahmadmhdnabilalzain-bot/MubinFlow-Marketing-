@@ -12,8 +12,9 @@ import { documentMark, standing, trailOf }
   from './approval-gate.mjs';
 import { movedUnderAsk, movedWhy } from './handed-print.mjs';
 import { writeAtomic } from './atomic-write.mjs';
-import { modelOf, readRecord, systemText, writeReview }
-  from '../media-review.mjs';
+import { bodyOf, declared, modelOf, readRecord, systemText, writeRecord,
+  writeReview } from '../media-review.mjs';
+import { findingsOf, FINDINGS_NOTE } from './may-lift.mjs';
 import { stampTalk } from './media-talk.mjs';
 import { docsDir, readOrder } from './card-record.mjs';
 import { openRows } from './held-rows.mjs';
@@ -134,6 +135,7 @@ const taskOf = (order, step, version) => [
   `Version: ${version}`,
   'Then your reasons; each change you ask for goes on its own line',
   `starting with "- ". Order: ${order.client}.`,
+  FINDINGS_NOTE,
   `If you ask for changes, end with one line {"taste":true|false}: ${TASTE_IS}`,
 ].join('\n');
 
@@ -198,6 +200,47 @@ export async function reviewOf(order, step, made, file, ctx) {
   return { out, text, version, mark };
 }
 
+const ASK_AGAIN = 'You reviewed a picture and asked for no change that '
+  + 'can be read. Say what is wrong with it. ' + FINDINGS_NOTE;
+
+/** The findings the reviewer lists when asked again, or none where they
+ * stay silent. */
+async function listedAgain(answer, order, step, ctx) {
+  try {
+    const said = await withUsage({ actions: ACTIONS, job: ctx.jobNumber,
+      step: `${step}-review`, role: SIGNER, service: 'website',
+      root: ctx.deps.jobsRoot, spend: order.spend }, () => ctx.deps.ask({
+      channel: 'picture-judge', model: MODEL, step: 'review',
+      system: systemText(SIGNER, []), files: [],
+      task: `${ASK_AGAIN}\n\nYour review:\n${answer}` }));
+    return declared(findingsOf(said.text)).length
+      ? findingsOf(said.text) : null;
+  } catch {
+    // a seat that gives nothing is an unanswered ask: the clock's
+    return null;
+  }
+}
+
+/** The row of a reviewer who has listed nothing: one a step. */
+const findingsRow = (step) => `${step}/findings`;
+
+/** The record of the review `r`, with the findings its reviewer declared:
+ * asked again for them, in words and never by a make, where it declared
+ * none. While their row is open nobody is asked: the order's clock or a
+ * release takes it away. A review filed before its record was kept is its
+ * filed text. */
+async function recordOfReview(r, order, step, ctx) {
+  const record = readRecord(r.out)
+    ?? { verdict: null, answer: bodyOf(r.text), findings: [] };
+  if (declared(record.findings).length) return record;
+  if (openRows(ctx.file, ctx.jobNumber)
+    .some((x) => x.matter === findingsRow(step))) return record;
+  const findings = await listedAgain(record.answer, order, step, ctx);
+  if (!findings) return record;
+  writeRecord(r.out, { ...record, findings });
+  return readRecord(r.out);
+}
+
 /** `deps`: { ask, jobsRoot, make }: the seat's door and the maker. */
 export async function judgeStep({ file, step, flow, jobNumber, deps }) {
   const order = readOrder(file);
@@ -241,7 +284,9 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
   }
   const ok = approvedFor(r.text, r.version);
   // the maker is told the reviewer's whole answer, never a selection
-  const points = ok ? [] : [readRecord(r.out)?.answer ?? r.text];
+  const record = ok ? readRecord(r.out)
+    : await recordOfReview(r, order, step, { file, jobNumber, deps });
+  const points = record && !ok ? [record.answer] : [];
   let talk = await reviewTalk({ file, step, made, flow, jobNumber, deps },
     { ...r, ok, points, taste: tasteOf(r.text) });
   stampTalk(r.out, talk);

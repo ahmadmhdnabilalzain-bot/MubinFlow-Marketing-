@@ -125,6 +125,10 @@ const madeRule = (seats, left) => (t) => quiet(() => seats.say(t.ruler,
 const madeHave = (seats, reviewer) => (who, t) => quiet(() => seats.say(who,
   who === reviewer ? 'have' : 'ack', `--- the ruling ---\n${t.answer}`));
 
+/** The two seats of a "stands", asked as the talk's other seats are. */
+const madeLift = (seats) => liftSeat((s, task) => quiet(() => seats.say(s,
+  'rule', task)));
+
 /** A ruling given and not yet confirmed by both. */
 const unheard = (t) => t.state !== 'confirmed'
   && t.turns.some((x) => x.kind === 'ruling');
@@ -143,7 +147,7 @@ export function earlierMade(ctx, seats, left) {
     of: (t) => t.id === id && (unheard(t)
       || (t.state === 'confirmed' && !held(t)
         && !(ruledStop(t) && !t.acted))),
-    lift: liftSeat((s, task) => ask(s, 'rule', task, (r) => r)),
+    lift: madeLift(seats),
     rule: madeRule(seats, left), have: madeHave(seats, reviewer) });
 }
 
@@ -165,7 +169,7 @@ export async function madeTalk(ctx, faults, make, seats) {
   const id = madeTalkId(ctx.job);
   const had = talks.find((t) => t.id === id);
   const { maker, reviewer } = seatsOf(ctx);
-  const row = { rule: madeRule(seats, make.left),
+  const row = { lift: madeLift(seats), rule: madeRule(seats, make.left),
     have: madeHave(seats, reviewer), save: () => seats.save() };
   if (had && !unsettled(had)) return heldRowOf(ctx, id, row);
   const read = async (t) => {
@@ -200,7 +204,6 @@ export async function madeTalk(ctx, faults, make, seats) {
     // a talk taken up keeps its question: a thing not yet read has none
     about: had?.question ?? faults.map((f) => f.what).join('; '),
     read, again, ...row, act, nextRun: true,
-    lift: liftSeat((s, task) => ask(s, 'rule', task, (r) => r)),
   }).catch(async (e) => {
     await heldRowOf(ctx, id, row);
     throw e;
