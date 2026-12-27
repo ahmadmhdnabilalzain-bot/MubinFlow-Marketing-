@@ -9,10 +9,10 @@ import { actConfirmed, holdAct, waitingMessage, withdrawMessage }
   from "./team-tell";
 import type { MarketingStore } from "@payroll/marketing/marketing";
 import {
-  plainProblems, queueClientMessage, type ServiceRecords,
+  CLOSES_ITSELF, plainProblems, queueClientMessage, type ServiceRecords,
 } from "@payroll/marketing-worker-service";
 import type { Seat } from "./read-back-website";
-import { TEAM_QUEUE, TEAM_WORK, type QueueSource, type Work, CLOSES_ITSELF }
+import { TEAM_QUEUE, TEAM_WORK, type QueueSource, type Work }
   from "./team-queue";
 import { openTeamTalk, runTeamTalks } from "./team-talk";
 
