@@ -11,7 +11,7 @@ import type { Ended } from "../../lib/ended";
 import type { Service } from "../../lib/order-flows";
 import { loadServer } from "../load";
 import { paymentsOn } from "../flags";
-import { signupWorld } from "../signup";
+import { clientWorld } from "../signup";
 import type * as Node from "../service-timeline-node";
 import type { Seat } from "../seat";
 import { briefOf } from "./mine-brief";
@@ -38,7 +38,7 @@ const node = () => loadServer<typeof Node>("service-timeline-node.ts");
 /** The services of an order, in the order they were chosen. */
 export async function orderServices(client: string, order: string):
   Promise<ServiceChat[]> {
-  const o = await (await signupWorld()).book.order(client, order);
+  const o = await (await clientWorld()).book.order(client, order);
   const ids: readonly string[] = o?.service ? [o.service]
     : o?.orderedServices ?? [];
   return ids.flatMap((id) => {
@@ -51,14 +51,14 @@ export async function orderServices(client: string, order: string):
 export async function payableNow(client: string, order: string,
   state: string): Promise<boolean> {
   if (state === "paid" || !paymentsOn()) return false;
-  const w = await signupWorld();
+  const w = await clientWorld();
   return (await w.flow.payState(client, order)).ok;
 }
 
 /** The sentence kept with money that is held for this order. */
 export async function heldWhy(client: string, order: string):
 Promise<string | undefined> {
-  const w = await signupWorld();
+  const w = await clientWorld();
   return (await w.book.order(client, order))?.held?.why;
 }
 
@@ -67,7 +67,7 @@ Promise<string | undefined> {
 export async function payNeed(seat: Seat, client: string,
   order: string): Promise<{ code: string; href: string | null;
   short?: number; why?: string } | undefined> {
-  const w = await signupWorld();
+  const w = await clientWorld();
   const r = await w.flow.payState(client, order);
   if (r.ok) return undefined;
   if (!owesAnswers(r.code)) {

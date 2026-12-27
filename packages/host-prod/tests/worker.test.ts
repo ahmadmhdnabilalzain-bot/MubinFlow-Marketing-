@@ -174,3 +174,44 @@ describe("the passes by the clock", () => {
       await h.close();
     });
 });
+
+describe("units set aside for an earlier one", () => {
+  const ASIDE = "an earlier unit of this run stands";
+  /** `causes`, one failed unit each, then one run over them. */
+  async function over(causes: string[]) {
+    const db = await freshDb();
+    const h = await host(db, { now: hand(undefined, 50) });
+    for (const [i, cause] of causes.entries()) {
+      const { unit } = await h.queue.enqueue({ client: CLIENT,
+        kind: "agent-run", key: i ? `run:t9:r${i}` : "run:t9",
+        payload: { task: { id: "t9" } } });
+      await db.query("update queue_units set state = 'failed', "
+        + "last_cause = $2 where id = $1", [unit.id, cause]);
+    }
+    let passes = 0;
+    const runner = queuedRunner(db, (w) => {
+      passes += 1;
+      return h.queue.enqueue(w);
+    }, h.time.ms, { pollMs: 10, waitMs: 100 });
+    const got: any = await runner.run(CLIENT, { task: { id: "t9" } as never,
+      tools: undefined as never });
+    const n = await db.query("select count(*)::int as n from queue_units");
+    await h.close();
+    return { passes, units: n.rows[0]!.n, code: got.code };
+  }
+
+  it("every earlier one aside: one pass each, one new unit, and an end",
+    async () => {
+      expect(await over(Array(7).fill(ASIDE)))
+        .toEqual({ passes: 8, units: 8, code: "not-started" });
+    });
+  it("an aside one is no try: four real ones still leave a fifth",
+    async () => {
+      expect(await over([...Array(3).fill(ASIDE), ...Array(4).fill("x")]))
+        .toMatchObject({ passes: 8, units: 8 });
+    });
+  it("five real ones end it, and no new unit is made", async () => {
+    expect(await over([...Array(3).fill(ASIDE), ...Array(5).fill("x")]))
+      .toMatchObject({ passes: 8, units: 8 });
+  });
+});

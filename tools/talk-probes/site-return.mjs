@@ -43,6 +43,8 @@ const seat = (read) => async ({ step, task }) => {
 async function answered(read) {
   const ctx = { order: { talks: onDisk([]) }, seat: counted(seat(read)),
     cacheDir: fs.mkdtempSync(path.join(os.tmpdir(), 'talk-ret-')) };
+  ctx.save = () => fs.writeFileSync(`${ctx.cacheDir}/order.json`,
+    JSON.stringify(ctx.order));
   await answerReturns(ctx, {}, { artifact, version: 2, points: [point],
     done: { g1: 'The first line is written anew.' } });
   return ctx;

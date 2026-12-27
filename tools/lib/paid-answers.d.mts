@@ -7,3 +7,7 @@ export function accepts(reading: (answer: any) => unknown,
   answer: unknown): Promise<boolean>;
 export function command<T>(fn: () => T | Promise<T>): Promise<T>;
 export function doorIn(): void;
+export function hasFile(got: Record<string, any>): boolean;
+export function hasSound(got: Record<string, any>): boolean;
+export function answeredMedia<T extends Got>(request: unknown,
+  pay: () => Promise<T>, reading: (got: T) => unknown): Promise<T>;

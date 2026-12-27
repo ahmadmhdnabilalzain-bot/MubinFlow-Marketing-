@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { drive } from "../src/driver";
 import { openPilot } from "../src/host";
 import { ROOT, decisionsOf, scripted, tempRun } from "./kit";
+import { answerHeld, ranOnce, running } from "./held-kit";
 import { summary } from "./par-kit";
 
 const open = async (folder: string) => {
@@ -29,12 +30,13 @@ describe("a kill in the middle of four", () => {
       { cwd: ROOT, encoding: "utf8", timeout: 100_000 });
       if (child.signal !== "SIGKILL") continue;
       const p = await open(dir);
-      const t = await p.ports.store.list("demo-bakery", "task");
-      const running = t.ok ? t.records.filter((r) =>
-        r.record.state === "running").length : 0;
-      if (running < 2) { await p.close(); continue; }
+      const were = await running(p);
+      if (were.length < 2) { await p.close(); continue; }
       used = at;
+      await drive(p, decisionsOf());
+      const held = await answerHeld(p, were);
       const stop = await drive(p, decisionsOf());
+      await ranOnce(p, held);
       const got = await summary(p);
       await p.close();
       expect(stop.state).toBe("waiting");

@@ -72,9 +72,21 @@ function payRefs(k: HostKit, env: NodeJS.ProcessEnv) {
 type Holds = typeof import(
   "../../../../packages/host-prod/src/checkout-holds");
 
+const noMail = async (): Promise<never> => {
+  throw new Error("no e-mail provider is wired");
+};
+
+/** The scripted e-mail proof; in production, where it must not stand in,
+ * one that sends nothing and refuses. */
+function mailProof(env: NodeJS.ProcessEnv) {
+  const scripted = scriptedProof(() => Date.now());
+  return env.NODE_ENV === "production" && env.MARKETING_SIGNUP !== "scripted"
+    ? { ...scripted, port: { start: noMail, check: noMail } } : scripted;
+}
+
 async function open(k: HostKit) {
   const env = process.env;
-  const proof = scriptedProof(() => Date.now());
+  const proof = mailProof(env);
   const scripted = scriptedPay(paySecret(env));
   // in production Stripe takes the money or nobody does
   const chosen = livePayOnly(await choosePay({ secrets: k.ports.secrets,

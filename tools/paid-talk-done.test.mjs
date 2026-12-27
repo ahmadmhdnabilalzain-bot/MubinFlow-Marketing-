@@ -27,6 +27,8 @@ const reading = (ok) => ({ myBusiness: true, clearInThree: true,
   memorable: true, drama: false, standIns: [], repeats: [], silly: [],
   offered: 'Bread by six', differs: 'It is on time' });
 
+// the reader answers in its own words, as it is asked to
+const CLEAN = '{"lost":[],"wrong":[],"words":"Nothing is lost now."}';
 const LINE = { area: 'product', say: 'It sorts post', page: '1' };
 const LOST = { area: 'product', say: 'It files post too', page: '1' };
 
@@ -34,17 +36,16 @@ test('a confirmed fact sheet is not talked over again', async () => {
   let asked = 0;
   const ask = async (q) => {
     asked += 1;
-    if (q.task.includes('"ruling"')
-      || `${q.system} ${q.task}`.includes('you have this ruling')) {
-      return { text: had('I have it.') };
-    }
+    // a ruling and a confirmation are each the seat's own words
+    if (/"confirmed"|"ruling"|you have this ruling/
+      .test(`${q.system} ${q.task}`)) return { text: had('I have it.') };
     if (q.role === 'client-onboarding') {
       return { text: JSON.stringify({ facts: q.task.includes('[THE SHEET]')
         ? [LINE, LOST] : [LINE] }) };
     }
-    return { text: q.task.includes('files post too')
-      ? '{"lost":[],"wrong":[]}' : JSON.stringify({ lost: [LOST],
-        wrong: [] }) };
+    return { text: q.task.includes('files post too') ? CLEAN
+      : JSON.stringify({ lost: [LOST], wrong: [],
+        words: 'One point is lost.' }) };
   };
   const keep = { state: {} };
   const run = () => sheetOf({ ask, name: 'a.pdf', doc: 'doc-1', keep,

@@ -4,7 +4,8 @@
 // mended piece, judged again, is the next answer. Give the same shelf to
 // the next round's judging, or the talk cannot be carried.
 import {
-  marketingTalkJudged, marketingTalkMemory, marketingTalkMute,
+  marketingTalkJudged, marketingTalkLine, marketingTalkMemory,
+  marketingTalkMute,
   marketingTalkSilenced, type MarketingTalk,
   type MarketingTalkSeats, type MarketingTalkShelf,
 } from "@payroll/engine/marketing";
@@ -44,8 +45,10 @@ export async function marketingFloorTalk(d: MarketingJudgeTalkDeps,
   i: { id: string; maker: string; open: string | null | undefined;
     words?: string | undefined; made?: string | undefined;
     version: string; at: string }): Promise<MarketingTalk | undefined> {
-  if (i.open === undefined) return d.talks?.get(i.id);
   const shelf = d.talks ?? marketingTalkMemory();
+  // the piece's talks are a line: the newest is the one in hand
+  const newest = async () => (await marketingTalkLine(shelf, i.id)).at(-1);
+  if (i.open === undefined) return d.talks ? newest() : undefined;
   const verdict = {
     id: i.id, client: "mubinflow-floor", channel: "floor-judge",
     opener: MARKETING_FLOOR_JUDGE, answerer: i.maker,
@@ -58,7 +61,7 @@ export async function marketingFloorTalk(d: MarketingJudgeTalkDeps,
     return await marketingTalkJudged(shelf, verdict, d.seats);
   } catch (e) {
     // a silent manager loses no verdict: the talk is held for the clock
-    const t = await shelf.get(i.id);
+    const t = await newest();
     if (!t?.ruler || !marketingTalkSilenced(t).includes(t.ruler)) throw e;
     const held = marketingTalkMute(t, t.ruler, i.at);
     await shelf.put(held);
