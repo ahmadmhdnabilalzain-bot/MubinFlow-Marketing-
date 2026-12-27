@@ -27,6 +27,8 @@ async function remade(breaks) {
   let down = true;
   const doors = () => {
     const d = fakePorts(log);
+    // the same film gives the same last frame, as a real reading does
+    d.lastFrame = async (_f, out) => fs.writeFileSync(out, standInPng());
     for (const name of ['speech', 'shot']) {
       const real = d[name];
       d[name] = async (a) => {
@@ -50,6 +52,8 @@ async function remade(breaks) {
   const p = (await seams.makePlan('c', 'o1', 1,
     '2026-12-21T08:00:00Z')).pieces[0];
   const first = await seams.makeVideo('c', 'o1', p, p.script);
+  const atFirst = log.filter((l) => l.name === 'shot')
+    .map((l) => l.arg.shot);
   down = false;
   for (const held of fs.readdirSync(base, { recursive: true }).map(String)
     .filter((n) => n.endsWith('paid/asks'))) {
@@ -59,7 +63,7 @@ async function remade(breaks) {
   const got = await seams.remake('c', 'o1', { ...p, ...first });
   const sends = log.filter((l) => ['speech', 'shot', 'writer']
     .includes(l.name)).map((l) => `${l.name} ${l.arg?.shot ?? ''}`.trim());
-  return { got, sends };
+  return { got, sends, atFirst };
 }
 
 test('one shot of three missing: that shot alone is bought', async () => {
@@ -68,6 +72,12 @@ test('one shot of three missing: that shot alone is bought', async () => {
   assert.deepEqual(sends, ['shot s3']);
   assert.equal(got.film.file, 'p1.mp4');
   assert.equal(got.files[0], 'p1.mp4');
+});
+
+test('the first making\'s mends buy a good shot once', async () => {
+  const { atFirst } = await remade((n, a) => n === 'shot'
+    && a.shot === 's3');
+  assert.deepEqual(atFirst, ['s1', 's2']);
 });
 
 test('the voice failed before any shot: each bought once', async () => {

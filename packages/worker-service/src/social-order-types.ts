@@ -319,6 +319,10 @@ export interface SocialOrderPorts {
    * is asked and nothing already paid for is bought again. */
   remake?(client: string, order: string, piece: SocialPiece):
     Promise<SocialPiece>;
+  /** What the paid door holds for a film: was its own row answered,
+   * free what is held for one more take, or drop its rows. */
+  parts?(client: string, order: string, piece: string,
+    how: "released?" | "free" | "drop"): Promise<boolean>;
   deliver(client: string, order: string, pieces: SocialPiece[],
     at: string, notMade?: NotMade[]): Promise<{ ok: true; ref: string;
     sha256: string; bytes?: number }
