@@ -17,7 +17,7 @@ fs.mkdirSync(out, { recursive: true });
 // the specialist is asked only about a returned set
 const SEATS = [['performance-lead', ''], ['marketing-analyst', ''],
   ['seo-specialist', '1']];
-const HOWS = ['unreachable', 'late'];
+const HOWS = (process.env.HOWS ?? 'unreachable,late,hung,empty').split(',');
 const CLOSES = (process.env.CLOSES ?? 'nobody,goon,page').split(',');
 
 /** One run of the rig; what it wrote, read back. */

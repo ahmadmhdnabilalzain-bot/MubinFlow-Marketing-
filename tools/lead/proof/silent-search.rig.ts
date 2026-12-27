@@ -20,7 +20,8 @@ import { finishItem, listQueue } from "../src/team-queue";
 import { CLIENT, freshDb, hand, host } from "./kit";
 
 const SEAT = process.env["SEAT"] ?? "none";
-const HOW = process.env["HOW"] ?? "unreachable"; // or "late"
+// unreachable (a 503), hung (no output), empty (no words) or late
+const HOW = process.env["HOW"] ?? "unreachable";
 const CLOSE = process.env["CLOSE"] ?? "nobody"; // goon | page
 const DAYS = Number(process.env["DAYS"] ?? 40);
 const DARK = Number(process.env["DARK"] ?? 5); // days of silence
@@ -80,13 +81,27 @@ async function goOn(h: Awaited<ReturnType<typeof host>>) {
   }
 }
 
-/** A model command that ends with no result: the seat is unreachable. */
-function dead() {
+/** A silent model command of the kind `how`: a passing refusal (503), no
+ * output at all until it is killed, or a result with no words. */
+function mutely(how: string, model: string) {
   const p = new EventEmitter() as any;
   p.stdout = new PassThrough();
   p.stderr = new PassThrough();
+  p.kill = () => { p.emit("close", null); return true; };
+  const result = how === "empty"
+    ? { is_error: false, result: "" }
+    : { is_error: true, result: "overloaded", api_error_status: 503 };
   p.stdin = new Writable({ write(_b, _e, cb) { cb(); },
-    final(cb) { p.emit("close", 1); cb(); } });
+    final(cb) {
+      if (how !== "hung") {
+        p.stdout.end(`${JSON.stringify({ type: "result", ...result,
+          total_cost_usd: 0, session_id: "dry-run", usage: {
+            input_tokens: 1, output_tokens: 0 },
+          modelUsage: { [model]: {} } })}\n`);
+        setImmediate(() => p.emit("close", 0));
+      }
+      cb();
+    } });
   return p;
 }
 
@@ -101,8 +116,11 @@ it("search order with one seat silent", async () => {
       .replace(/\s+/g, " ")}`);
     return answer(m);
   });
-  useSpawn((cmd: string, args: string[]) => mute ? dead()
+  useSpawn((cmd: string, args: string[]) => mute
+    ? mutely(HOW, args[args.indexOf("--model") + 1]!)
     : answering(cmd, args));
+  const { useQuietLimit } = await import(
+    "../../../tools/lib/seat-silence.mjs");
   const jobs = fs.mkdtempSync(path.join(os.tmpdir(), "silent-jobs-"));
   const env = { ...process.env, MF_JOBS_ROOT: jobs,
     MARKETING_SEARCH_OUT: path.join(jobs, "search") };
@@ -117,7 +135,9 @@ it("search order with one seat silent", async () => {
     && day <= DARK;
   const ask: typeof real = async (a) => {
     say(`  day ${day} asks ${a.role}${silent(a.role) ? " (silent)" : ""}`);
-    mute = silent(a.role) && HOW === "unreachable";
+    mute = silent(a.role) && HOW !== "late";
+    // a hung seat is killed after its quiet limit: short here
+    useQuietLimit(mute && HOW === "hung" ? 200 : undefined);
     try {
       const got = await real(a);
       // late: it was sent and paid, and the caller had given up
