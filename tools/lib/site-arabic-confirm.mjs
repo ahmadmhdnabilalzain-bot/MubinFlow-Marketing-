@@ -16,7 +16,8 @@ import { LEGAL } from './site-facts.mjs';
 import { gateGroups, splitPage } from './site-gate-lines.mjs';
 import { keyOf, seatRepaired } from './site-seat.mjs';
 import { atHome } from './talk-home.mjs';
-import { closeSentBack } from './sent-back.mjs';
+import { closeSentBack, renewPlace } from './sent-back.mjs';
+import { stillHolds } from './talk-state.mjs';
 import { RULE_ASK, settle, talkProblems, unsettled }
   from './talks.mjs';
 import { onNewWork } from './talk-ruling.mjs';
@@ -153,15 +154,16 @@ function talkOf(run) {
         system: '' }, () => []))) };
 }
 
-/** A confirmed reading replaces the copy sent back before it. */
-function closeReturned(ctx, mine, by) {
+/** Each other kept talk of this step, filed again where `close` changes
+ * it: a confirmed reading replaces the copy sent back before it, and a
+ * refused one takes over its row. */
+function others(ctx, mine, close) {
   for (const name of fs.readdirSync(ctx.cacheDir)) {
     if (!/^talk-arabic-.*\.json$/.test(name) || name === mine) continue;
     const at = path.join(ctx.cacheDir, name);
     const kept = keptJson(at, 'kept Arabic talk record',
       { dir: ctx.cacheDir });
-    if (kept?.talks && closeSentBack(kept.talks, () => true, by,
-      ctx.file)) {
+    if (kept?.talks && close(kept.talks)) {
       writeAtomic(at, `${JSON.stringify(kept, null, 2)}\n`);
     }
   }
@@ -191,8 +193,13 @@ export async function confirmArabic(ctx, f, body, was) {
     const done = await settle(kept.talks, talkOf({ ctx, f, kept, save, key,
       first, body: next }));
     if (unsettled(done)) throw new Error('the Arabic talk holds');
-    closeReturned(ctx, path.basename(file), done.id);
+    others(ctx, path.basename(file), (talks) => closeSentBack(talks,
+      () => true, done.id, ctx.file));
   } catch (e) {
+    for (const t of stillHolds(kept.talks)) {
+      others(ctx, path.basename(file), (talks) => renewPlace(talks,
+        () => true, t.id, ctx.file));
+    }
     const held = talkProblems(kept.talks).join('; ');
     throw new Error(`${e.message}; ${held}`, { cause: e });
   }

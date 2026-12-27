@@ -239,9 +239,9 @@ function pictureRoad() {
     if (task.startsWith('Judge the ')) {
       const v = /^Version: (\w+)$/m.exec(task)[1];
       text = road.clean ? `VERDICT: approved\nVersion: ${v}`
-        : `Findings: ${JSON.stringify({ findings: [{ finding: FINDING,
-          kind: 'claim' }] })}\nVERDICT: changes-asked\nVersion: ${v}\n`
-          + `- ${FINDING}`;
+        : `${road.unlisted ? '' : `Findings: ${JSON.stringify({ findings: [{
+          finding: FINDING, kind: 'claim' }] })}\n`}VERDICT: changes-asked\n`
+          + `Version: ${v}\n- ${FINDING}`;
     } else if (task.startsWith('Rule on this talk')) {
       text = ruled('It stands.', true);
     }
@@ -319,7 +319,7 @@ function copyReviewRoad() {
   const road = { file, asked: [], made: [], clean: false, text: 'b' };
   const page = () => ({ name: 'B', en: { english: road.text, heading: 'H' } });
   const io = { home: { rows: file, job: JOB },
-    ask: async () => (road.clean ? '## B\nSCORE: 100/100\nfine'
+    ask: async () => (road.clean ? '## B\nSCORE: 95/100\n1. A small thing.'
       : `## B\nSCORE: 71/100\n1. ${FINDING}`),
     rewrite: async (_name, why) => {
       road.made.push(why);
@@ -379,19 +379,99 @@ for (const [name, build] of [['the media review', mediaRoad],
   });
 }
 
-for (const [name, build] of [['the media review', mediaRoad],
+const ROADS = [['the media review', mediaRoad],
   ['the picture judge', pictureRoad], ['the client wish', wishRoad],
   ['the copy review', copyReviewRoad],
   ['hand-over of the copy', handOverRoad], ['the Arabic gate', gateRoad],
-  ['the site copy', siteRoad], ['the legal edit', legalRoad]]) {
+  ['the site copy', siteRoad], ['the legal edit', legalRoad]];
+
+/** `road` held and released once; its open rows. */
+async function releasedOnce(road) {
+  assert.equal(await road.run(), false, 'held at first');
+  const rows = () => openRows(road.file, JOB);
+  await releaseRow(road.file, JOB, { matter: rows()[0].matter,
+    words: 'Write it again.', by: 'account-manager' });
+  return rows;
+}
+
+for (const [name, build] of ROADS) {
   test(`released, changed before any run: ${name}`, async () => {
     const road = build();
-    assert.equal(await road.run(), false, 'held at first');
-    const rows = () => openRows(road.file, JOB);
-    await releaseRow(road.file, JOB, { matter: rows()[0].matter,
-      words: 'Write it again.', by: 'account-manager' });
+    const rows = await releasedOnce(road);
     road.change();
     assert.equal(await road.run(), true, 'the changed piece goes out');
     assert.deepEqual(rows().map((r) => r.matter), [], 'no row is left');
   });
+  test(`released twice on the same piece: ${name}`, async () => {
+    const road = build();
+    const rows = await releasedOnce(road);
+    assert.equal(await road.run(), false, 'not out after one release');
+    const [row] = rows();
+    assert.ok(row, 'the row is filed again');
+    await releaseRow(road.file, JOB, { matter: row.matter,
+      words: 'Try once more.', by: 'account-manager' });
+    const made = road.made.length;
+    assert.equal(await road.run(), false, 'not out after the second');
+    assert.equal(road.made.length - made, 1, 'the maker is asked once more');
+    assert.equal(await road.run(), false, 'nor on the run after');
+    assert.equal(rows().length, 1, 'held with one row');
+    await releaseRow(road.file, JOB, { matter: rows()[0].matter,
+      words: 'A third time.', by: 'account-manager' });
+    const before = road.made.length;
+    assert.equal(await road.run(), false, 'not out after the third');
+    assert.equal(road.made.length - before, 1, 'asked once on the third');
+    assert.equal(rows().length, 1, 'still one row');
+  });
 }
+
+/** A new piece that is as bad as the refused one. */
+const changeBad = (road) => {
+  road.change();
+  road.clean = false;
+  if (road.says) road.caption = 'Come and see more';
+};
+
+for (const [name, build] of ROADS) {
+  for (const first of [true, false]) {
+    const when = first ? 'after a run' : 'at once';
+    test(`changed ${when}, still bad: ${name}`, async () => {
+      const road = build();
+      const rows = await releasedOnce(road);
+      if (first) await road.run();
+      changeBad(road);
+      assert.equal(await road.run(), false, 'a bad piece never goes out');
+      assert.equal(await road.run(), false);
+      assert.equal(rows().length, 1,
+        JSON.stringify(rows().map((r) => `${r.matter} @ ${r.talk} :
+          ${r.why.slice(0, 70)}`)));
+    });
+  }
+}
+
+test('the refused words still on a changed page: held, one row', async () => {
+  const road = copyReviewRoad();
+  const rows = await releasedOnce(road);
+  road.text = 'Still UAE number one, said again';
+  road.clean = true;
+  assert.equal(await road.run(), false, 'never out');
+  assert.equal(await road.run(), false);
+  assert.equal(rows().length, 1, JSON.stringify(rows().map((r) => r.matter)));
+});
+
+test('a refused page back with other spacing and case: held', async () => {
+  const road = copyReviewRoad();
+  const rows = await releasedOnce(road);
+  road.text = 'B .';
+  road.clean = true;
+  assert.equal(await road.run(), false, 'never out');
+  assert.equal(rows().length, 1, 'one row');
+});
+
+test('a refusal with no listed finding, released: held, one row', async () => {
+  const road = pictureRoad();
+  road.unlisted = true;
+  const rows = await releasedOnce(road);
+  assert.equal(await road.run(), false, 'never out');
+  assert.equal(await road.run(), false);
+  assert.equal(rows().length, 1, JSON.stringify(rows().map((r) => r.matter)));
+});

@@ -162,7 +162,10 @@ export async function mediaTalk({ a, text, returned, say }) {
     accepted(back, shown);
   }
   if (!unlifted) dropRows(a, file, own);
-  const asked = `${mark}-ask-${fileOf(talk?.id ?? '')}`;
+  // one ask a ruling, and one more for each release after the first
+  const freed = talk?.turns.filter((x) => x.released).length ?? 0;
+  const asked = `${mark}-ask-${fileOf(talk?.id ?? '')}${
+    freed > 1 ? `-${freed}` : ''}`;
   return { talk, unlifted,
     line: `${await owedWith(talk, a, say, asked, lines)}${talkLine(talk)}` };
 }
