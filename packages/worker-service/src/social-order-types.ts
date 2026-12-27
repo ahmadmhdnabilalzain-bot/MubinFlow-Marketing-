@@ -140,6 +140,8 @@ export type ScriptState = { text: Words;
   edits: number;
   /** When its video's making last threw: held on our side till made. */
   failed?: string;
+  /** Throws of its making, in a row. */
+  throws?: number;
   /** The window the client was told for it (promise.ts). */
   told?: number | null; from?: string | undefined;
   /** Why the last edit was returned, in words, until it is replaced. */

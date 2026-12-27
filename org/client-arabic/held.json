@@ -2834,6 +2834,11 @@
     "not be read, so they are not in what we showed you. Our team ",
     "has been told."
    ],
+   "endedTeam": [
+    "{name}: the days planned for these ads are over, so they did ",
+    "not start. Our team is planning new days and will be in ",
+    "touch."
+   ],
    "stoppedNow": [
     "Your ads are stopped: the platform has confirmed it. Nothing ",
     "more is spent on them."

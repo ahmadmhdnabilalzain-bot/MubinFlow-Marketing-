@@ -202,7 +202,8 @@ async function content(d: ScheduleDoors, rec: ScheduleOrderRecord,
       id: p.id, platform: p.platform as ContentPiece["platform"],
       caption, fingerprint, shownAt: p.shownAt, regulated, aiMade: true,
       // one on file with a day and no time is read by that day
-      publishAt: p.publishAt ?? slotOn(p, i, sr.best).publishAt,
+      ...(p.publishAt ? { publishAt: p.publishAt } : p.day
+        ? { publishAt: slotOn(p, i, sr.best).publishAt } : {}),
       aiLabelSet: sendsAiLabel(p.platform), media,
       ...(fault ? { mediaFault: fault } : {}),
       approval: p.approvedBy === "client"
