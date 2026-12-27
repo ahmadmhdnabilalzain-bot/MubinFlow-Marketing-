@@ -211,8 +211,8 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
   by: "account-manager" | "operations-manager",
   a: { kind: "action" | "reason"; words: string;
     reply?: MarketingAlarmReply | undefined; settled?: true | undefined;
-    goOn?: true | undefined; forClient?: string | undefined;
-    date?: string | undefined; round?: number | undefined }):
+    goOn?: true | undefined; round?: number | undefined;
+    forClient?: string | undefined; date?: string | undefined }):
   /** `noted`: the words are kept on the open row and nothing else moved;
    * a caller in a transaction commits, not refuses. */
   Promise<{ ok: true } | { ok: false; why: string; noted?: true }> {
@@ -279,12 +279,16 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     return { ok: false, why: "this row holds a film: answer goOn: true, "
       + "settled: true or reply stop; nothing was recorded" };
   }
-  // noted only would leave the work held with nothing to prompt anyone
-  const ofRound = marketingRoundRow(got.record.subject);
-  if (two && !goOn && !settled && !(ofRound && a.reply?.do === "stop")) {
+  // noted only would leave the work held with nothing to prompt anyone; a
+  // stop on a round's row or an ads order's row is the decision, and the
+  // row stands
+  const roundRow = marketingRoundRow(got.record.subject);
+  const stopStands = a.reply?.do === "stop"
+    && (roundRow || subject.startsWith("ads-ask "));
+  if (two && !goOn && !settled && !stopStands) {
     return { ok: false, why: "this row holds work: answer with goOn: true "
       + "(one run more) or settled: true (" + (maker
-      ? "what was there goes back to the client" : ofRound
+      ? "what was there goes back to the client" : roundRow
         ? "closed, nothing is bought; reply stop keeps it held"
         : "close the row, work waits for the next period")
       + "); nothing was recorded" };
@@ -294,7 +298,7 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
       + "settled; nothing was recorded" };
   }
   // a row only noted may still be settled later
-  if (got.record.answer !== undefined && !settled && !goOn
+  if (got.record.answer !== undefined && !settled && !goOn && !stopped
     && !(declared && a.reply)) {
     return { ok: false, why: "the alarm is already answered" };
   }

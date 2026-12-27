@@ -80,7 +80,10 @@ export type AdsPlatformPlan = { platform: AdsPlatform; adAccountId: string;
   /** The most one click may cost, as the ads specialist set it for
    * this order, and why. Only a platform that bids by the click has
    * one, and it is not built without it. */
-  bid?: AdsBid };
+  bid?: AdsBid;
+  /** A person asked for one more try after an unanswered send: the
+   * writer looks first, and may then send again. */
+  goOn?: true };
 export type AdsBid = { aed: number; why: string };
 /** The proposed plan: the client's own monthly budget, split. The sum of
  * the platforms' totals never exceeds `monthlyAed`. */
@@ -174,6 +177,11 @@ export type AdsSeen = "live" | "paused" | "ended" | "unknown";
 /** gu-ads-meta, and one writer for each other platform. A platform with
  * no writer is a named hold, never a failure. */
 export interface AdsCampaignPort {
+  /** `build` itself looks at the platform, by our own key or name, for
+   * what an unanswered send made, takes it, and sends nothing again
+   * unless it is known not there or `goOn` says so. A writer without it
+   * is never called again by itself after an unanswered send. */
+  looksFirst?: true;
   /** Builds the platform's campaign (campaign, ad sets, creatives, ads)
    * PAUSED, within the plan's budget and the account's own limit; a plan
    * above either is refused with a reason, nothing is created. */

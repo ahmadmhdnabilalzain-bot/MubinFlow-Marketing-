@@ -12,7 +12,6 @@ import {
 } from "./ads-mark";
 import {
   marketingSilenceVerdict, marketingWindowFloor, MARKETING_REMINDER_HOURS,
-  requiredScriptReasons,
 } from "@payroll/engine/marketing";
 import { queueClientMessage } from "./client-messages";
 import { fileHandOver, openClientRecord } from "./client-memory";
@@ -21,7 +20,8 @@ import {
   tell, type AdsOrderRecord, type AdsRun, type AdsState, type AdsStep,
   type CreativeState,
 } from "./ads-core";
-import { changedReady } from "./ads-changed";
+import { asked, closeAsks, watched } from "./ads-asks";
+import { made, sayChanged } from "./ads-order-shown";
 import { adsShownKey } from "./ads-preview";
 import * as say from "./ads-order-texts";
 import { chosenHours } from "./answer-window";
@@ -69,18 +69,12 @@ _joined = true): Promise<AdsOrderRecord> {
  * released by a person only. */
 async function creatives(r: AdsRun): Promise<AdsGo> {
   if (!r.s.link) {
-    const shown = await r.p.preview.show(r.client, r.order, r.s.plan!,
-      Object.values(r.s.creatives).map((c) => c.creative));
-    const bare = r.s.plan!.platforms.filter((x) => !shown.creatives
-      .some((c) => c.platform === x.platform));
-    if (bare.length > 0) throw new Error("no creatives were made for "
-      + bare.map((x) => x.platform).join(", "));
-    const bent = shown.creatives.filter((c) =>
-      requiredScriptReasons(c.shape, c.script).length > 0);
-    if (bent.length > 0) throw new Error("a creative's script fails the "
-      + "script check, so the client is not shown it: " + bent.map((c) =>
-      `${c.id}: ${requiredScriptReasons(c.shape, c.script)
-        .join("; ")}`).join(" | "));
+    const shown = await asked(r, "make", () => made(r));
+    if (!shown) {
+      r.s.held.creatives = ["the ads are not made: it waits for the "
+        + "account manager"];
+      return "held";
+    }
     r.s.link = shown.link;
     // ads shown before their time was kept: the earliest one held
     r.s.shownAt ??= Object.values(r.s.creatives)
@@ -116,16 +110,6 @@ async function creatives(r: AdsRun): Promise<AdsGo> {
     }
   }
   return open.every((c) => c.status === "approved") ? "next" : "wait";
-}
-/** A changed ad is shown again: its own mail, whose key is returned.
- * The line that promises approval is said only where silence does. */
-async function sayChanged(r: AdsRun, c: CreativeState,
-  hours: number | null): Promise<string> {
-  const key = `preview/${Date.parse(c.shownAt)}`;
-  const words = changedReady(r.cfg.regulated ? null : hours);
-  await queueClientMessage(r.e, { client: r.client, kind: "stage",
-    key: `ads/${r.order}/${key}`, at: r.at, ...words, link: r.s.link! });
-  return `ads/${r.order}/${key}`;
 }
 const stamp = (d: Date) => new Date(d.getTime() + 4 * HOUR).toISOString()
   .slice(0, 16).replace("T", " ");
@@ -216,9 +200,12 @@ async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
   at: string): Promise<JobRan | null> {
   const job = `ads-order:${order}`, key = `${client}/${order}`;
   const rec = await e.records.get<AdsOrderRecord>(ORDERS, key);
-  if (!rec || rec.closed) return null;
-  const cfg = await p.order.config(client, order);
-  if (cfg.closed) return null;
+  if (!rec) return null;
+  const cfg = rec.closed ? undefined : await p.order.config(client, order);
+  if (!cfg || cfg.closed) {
+    await closeAsks(e, client, order, at);
+    return null;
+  }
   if (!cfg.form) {
     const was = await e.records.get<{ since: string }>(HOLDS, key);
     await e.records.put(HOLDS, key, { why: NO_FORM,
@@ -264,7 +251,13 @@ async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
         shut = true;
         break;
       }
-      if (await fn(r) === "wait") { waiting = name; break; }
+      const went = name === "link" || name === "plan"
+        ? await watched(r, name, () => fn(r), theirs) : await fn(r);
+      if (went !== "next") {
+        waiting = name;
+        shut = went === "held";
+        break;
+      }
       delete s.held[name]; delete s.failures[name];
       markDone(s, began, name, at, had);
     }
@@ -275,6 +268,12 @@ async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
     : !shut && CLIENT.includes(waiting) ? "waiting-client"
       : Object.keys(s.held).length > 0 ? "held" : "waiting-time" };
 }
+
+/** A stranger's account is the client's to mend; a click cap has its own
+ * talk and row. */
+const theirs = (x: unknown) => x instanceof StrangerAccount
+  || /^the (click cap is held|ads specialist was asked)/
+    .test(String((x as Error).message));
 
 async function failed(r: AdsRun, x: unknown): Promise<JobRan> {
   const { s } = r, n = (s.failures[s.step] ?? 0) + 1;
