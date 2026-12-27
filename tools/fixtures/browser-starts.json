@@ -50,7 +50,6 @@
     "tools/lib/sector-bar-record.mjs",
     "tools/lib/site-build/look.mjs",
     "tools/lib/site-build/refused.mjs",
-    "tools/lib/site-qa.mjs",
     "tools/lib/web-browser-keep.mjs",
     "tools/render-text.mjs"
    ]
