@@ -175,11 +175,11 @@ export async function main(argv) {
   });
 }
 
-async function judged(a, ev, asked) {
+async function judged(a, ev, raw) {
   const order = orderFileOf(a);
   const m = await import('../packages/marketing/src/marketing/index.ts');
   const { withUsage } = await import('./lib/usage.mjs');
-  const claudeAsk = orderAsk(asked, a.order);
+  const claudeAsk = orderAsk(raw, a.order);
   const { buildSystem } = await import('./media-review.mjs');
   const { text: system } = buildSystem('creative-director');
   const c = await import('../packages/contract/src/index.ts');
