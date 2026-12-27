@@ -34,7 +34,9 @@ const faults = (s) => assembledFaults(s.html, s.dir, LIMITS,
 test('a light runtime stays one file under one hash', () => {
   const s = built('window.ran=1');
   assert.equal(s.made.hashes.length, 1);
-  assert.equal(fs.readdirSync(s.dir).length, 2);
+  // the page and its one runtime; the builder's own list is a dot file
+  assert.deepEqual(fs.readdirSync(s.dir).filter((f) => !f.startsWith('.'))
+    .sort(), ['index.html', 'mf-en-index.js']);
   assert.deepEqual(faults(s), []);
 });
 

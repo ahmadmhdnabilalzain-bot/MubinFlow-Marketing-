@@ -15,6 +15,25 @@ export const sri = (buf) => `sha256-${crypto.createHash('sha256')
   .update(buf).digest('base64')}`;
 export const lateName = (file) => file.replace(/\.js$/, '.late.js');
 
+/** The files the builder wrote itself, each by the hash of its bytes: what
+ * the review knows as the engine's (page-code-words.mjs). */
+export const ENGINE_LIST = '.engine.json';
+export function engineFiles(dir) {
+  const file = path.join(dir, ENGINE_LIST);
+  try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch {
+    return {};
+  }
+}
+
+function listed(dir, written) {
+  const had = engineFiles(dir);
+  for (const [name, code] of written) {
+    if (code === null) delete had[name];
+    else had[name] = sri(code);
+  }
+  fs.writeFileSync(path.join(dir, ENGINE_LIST), JSON.stringify(had));
+}
+
 const entry = (hash) => `(()=>{const at=document.currentScript.src
 .replace(/\\.js$/,'.late.js');const go=()=>setTimeout(()=>{
 const s=document.createElement('script');s.src=at;
@@ -31,10 +50,12 @@ export function splitRuntime(dir, file, code, split) {
   fs.rmSync(late, { force: true });
   if (!split || Buffer.byteLength(code) <= SPLIT_OVER) {
     fs.writeFileSync(path.join(dir, file), code);
+    listed(dir, [[file, code], [lateName(file), null]]);
     return { hashes: [sri(code)] };
   }
   fs.writeFileSync(late, code);
   const first = entry(sri(code));
   fs.writeFileSync(path.join(dir, file), first);
+  listed(dir, [[file, first], [lateName(file), code]]);
   return { hashes: [sri(first), sri(code)] };
 }
