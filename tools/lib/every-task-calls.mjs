@@ -1,0 +1,109 @@
+// Tasks that are calls in the code: seats asked, held rows, matters filed
+// for a seat, messages to the client, and what is left to a person.
+import { bare, lineAt } from './every-task-text.mjs';
+
+const task = (kind, name, file, line, owners, how, more = {}) =>
+  ({ kind, name, file, line, owners, how, ...more });
+const under = (file) => file.replace(/^.*\/src\/|^tools\/(lib\/)?/, '');
+
+const sources = (src) => [
+  ...src.files('tools/lib', '.mjs').filter((f) => !f.includes('/every-task')),
+  ...['host-prod', 'worker-service', 'marketing', 'arabic-gate']
+    .flatMap((p) => deep(src, `packages/${p}/src`))];
+const deep = (src, dir) => [...src.files(dir, '.ts'),
+  ...(dir.endsWith('marketing/src')
+    ? src.files(`${dir}/marketing/services`, '.ts') : [])];
+
+/** A held row goes `to` one agent, which held-row.mjs sets; `seat` is
+ * the one who was asked. */
+export function heldRows(src) {
+  const rule = 'tools/lib/held-row.mjs';
+  const to = /\bto:\s*'([\w-]+)'/.exec(bare(src.read(rule)))?.[1];
+  return sources(src).filter((f) => f !== rule).flatMap((file) => {
+    const text = bare(src.read(file));
+    return [...text.matchAll(/(?<![\w.])heldRow\(\{/g)].map((m) => task(
+      'held-row', `${under(file)}:${lineAt(text, m.index)}`, file,
+      lineAt(text, m.index), to ? [to] : [], `answered by \`to\` of ${rule}`));
+  });
+}
+
+/** Open matters filed with a `seat`, outside heldRow. */
+export function matters(src) {
+  return sources(src).filter((f) => f.startsWith('packages/'))
+    .flatMap((file) => {
+      const text = bare(src.read(file));
+      // a `seat:` with a `status` soon after is a filed matter
+      const re = new RegExp('(?<![\\w.])seat:\\s*(["\'][\\w-]+["\']|'
+        + '[A-Z_]+\\b)(?=[\\s\\S]{0,160}?status)', 'g');
+      return [...text.matchAll(re)].flatMap((m) => {
+        const set = /^["']/.test(m[1]) ? m[1].slice(1, -1) : new RegExp(
+          `\\b${m[1]}\\s*=\\s*["']([\\w-]+)["']`).exec(text)?.[1];
+        const line = lineAt(text, m.index);
+        return set ? [task('seat-matter', `${under(file)}:${line}`, file,
+          line, [set], 'seat of the filed matter')] : [];
+      });
+    });
+}
+
+/** Every file that calls a model (org/action-sites.json, whose own test
+ * keeps it whole), and every `ask({ role })` of the packages. */
+export function seatCalls(src) {
+  const listed = Object.keys(src.json('org/action-sites.json').sites);
+  const files = [...new Set([...listed,
+    ...sources(src).filter((f) => f.startsWith('packages/'))])];
+  return files.flatMap((file) => {
+    const text = bare(src.read(file));
+    const at = (m, how) => task('seat-call',
+      `${under(file)}:${lineAt(text, m.index)}`, file,
+      lineAt(text, m.index), [m[1]], how);
+    const asked = [...text.matchAll(
+      /(?<![\w.])(?:role|seat):\s*["']([a-z]+(?:-[a-z]+)+)["']/g)]
+      .filter((m) => m[1] !== 'client-owner' && (listed.includes(file)
+        || /ask\(\{\s*$/.test(text.slice(m.index - 12, m.index))));
+    if (asked.length) return asked.map((m) => at(m, 'role at the call'));
+    if (!listed.includes(file)) return [];
+    const named = [...text.matchAll(
+      /\bconst \w*(?:ROLE|SEAT|AGENT|MAKER)\s*=\s*["']([a-z-]+)["']/g)];
+    if (named.length) {
+      return named.map((m) => at(m, 'role constant of the file'));
+    }
+    const passed = /\b(role|seat)\b/.exec(text);
+    return [task('seat-call', under(file), file,
+      passed ? lineAt(text, passed.index) : 1, [],
+      passed ? 'the caller passes the seat' : 'the file names no seat',
+      passed ? { per: 'the seat the caller passes' } : {})];
+  });
+}
+
+/** Messages to the client: all are read under the one seat that
+ * client-messages.ts names. */
+export function clientMessages(src) {
+  const door = 'packages/worker-service/src/client-messages.ts';
+  const seat = /\brole:\s*"([\w-]+)",\s*\n\s*\/\/ a key/
+    .exec(src.read(door))?.[1];
+  return sources(src).filter((f) => f !== door).flatMap((file) => {
+    const text = bare(src.read(file));
+    return [...text.matchAll(/(?<!function )\bqueueClientMessage\(/g)]
+      .map((m) => task('client-message',
+        `${under(file)}:${lineAt(text, m.index)}`, file,
+        lineAt(text, m.index), seat ? [seat] : [],
+        'every mail\'s seat: client-messages.ts'));
+  });
+}
+
+/** Where the code hands a matter to a person: the agent of the run that
+ * hands it over is the one responsible for it. */
+export function leftToAPerson(src) {
+  const re = /\? "person"|to: "person"|includes\("person"\)/g;
+  return src.files('packages/marketing/src/marketing/services', '.ts')
+    .flatMap((file) => {
+      const text = bare(src.read(file));
+      const run = /\/toolhost[\w-]*\.ts$/.test(file);
+      return [...text.matchAll(re)].map((m) => {
+        const line = lineAt(text, m.index);
+        return task('person-step', `${under(file)}:${line}`, file, line, [],
+          run ? 'per call' : 'no agent is named', run
+            ? { per: 'the agent of the calling run' } : {});
+      });
+    });
+}
