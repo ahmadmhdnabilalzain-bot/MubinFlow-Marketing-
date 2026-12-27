@@ -66,6 +66,21 @@ export async function teamRelease(seat: Seat, id: string): Promise<void> {
   if (r) await (await node()).releaseItem(r, id);
 }
 
+export async function teamSay(seat: Seat, id: string, reason: string) {
+  const r = await open(seat);
+  if (r) await (await node()).sayOnItem(r, id, reason);
+}
+
+/** The path of a social order's film, by its names alone: read from the
+ * order's own folder. Null for no team seat or no such file. */
+export async function teamFilmPath(seat: Seat, client: string,
+  order: string, name: string): Promise<string | null> {
+  const base = process.env["MARKETING_SOCIAL_DIR"];
+  if (!isTeamSeat(seat) || !base) return null;
+  const files = (await node()).socialFiles(base);
+  return await files.path?.(client, order, name) ?? null;
+}
+
 export async function teamLaunchHeld(seat: Seat, client: string,
   job: string): Promise<boolean> {
   return isTeamSeat(seat) && (await launch()).launchHeld(client, job);
