@@ -46,4 +46,30 @@ describe("a held reply past its deadline", () => {
     expect((await pass()).filter((x) => x.status === "open")).toEqual([]);
     expect(sent).toHaveLength(1);
   }, 60_000);
+
+  it("takes a matter answered three times without success, told once",
+    async () => {
+      const now = hand(), h = await host(await freshDb(), { now });
+      const records = pgRecords(h.db, h.time.iso);
+      const at = h.time.iso();
+      const tried = { figures: "x", raisedAt: at,
+        answer: { by: "account-manager", at, kind: "action",
+          words: "Go on." } };
+      await h.ports.store.create(CLIENT, "alarm", { client: CLIENT,
+        kind: "talk-held", subject: "run o1 picture/hero x", raisedAt: at,
+        answerBy: at, figures: "the maker is silent", clientWords: "x",
+        owner: "account-manager", history: [tried, tried, tried] } as never);
+      const sent: unknown[] = [];
+      const notify = { put: async (_c: string, n: unknown) => {
+        sent.push(n); return { ok: true }; } } as never;
+      for (let n = 0; n < 3; n++) {
+        await replyWaitStep(h).run();
+        await tellTeam(records, notify, h.time.iso());
+        now.add(86_400_000);
+      }
+      const filed = (await records.list<{ kind: string }>("senior-queue"))
+        .filter((x) => x.value.kind === "tried-three-times");
+      expect(filed).toHaveLength(1);
+      expect(sent).toHaveLength(1);
+    }, 60_000);
 });
