@@ -107,8 +107,11 @@ const search: Kind = { ...flow,
   unpaid: (r) => (r as unknown as SearchOrder).paid === false,
   ended: (r) => r.closed === true || r.done === true
     || nextStep(r as unknown as SearchOrder) === null,
-  held: (r) => {
-    const o = r as unknown as SearchOrder, next = nextStep(o)!;
+  held: (r, now) => {
+    const o = r as unknown as SearchOrder;
+    // the report waits for its month to end: nothing is ours to do yet
+    const next = nextStep(o, new Date(now).toISOString());
+    if (!next) return clear;
     return next.who === "client" ? client(o.shownAt) : stuck(next.id);
   } };
 

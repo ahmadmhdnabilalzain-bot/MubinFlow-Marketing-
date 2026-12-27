@@ -76,6 +76,10 @@ describe("the search order", () => {
   it("runs the monthly report only when it was sold", async () => {
     const o = paidOrder(true);
     await approved(o);
+    // made when its month has passed, not on the day of the hand-over
+    expect(o.done).not.toContain("monthly-report");
+    o.handedAt = "2026-01-01T00:00:00.000Z";
+    await tick(o, ports(), "2026-03-01T00:00:00.000Z", rules);
     expect(o.done).toContain("monthly-report");
     expect(o.log).toContain("report made");
   });

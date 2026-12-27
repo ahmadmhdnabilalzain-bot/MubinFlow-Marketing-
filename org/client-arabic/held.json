@@ -1882,6 +1882,9 @@
    ]
   },
   "search": {
+   "msg.report": [
+    "Your monthly report is ready. Open it on your order page."
+   ],
    "themes.title": [
     "Keyword themes and content briefs"
    ],
