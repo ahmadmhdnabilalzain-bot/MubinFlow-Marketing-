@@ -276,3 +276,16 @@ describe("the dates of an order already on file", () => {
       .toBe(at(1));
   });
 });
+
+describe("our own failure on a step the client also answers", () => {
+  it("is told once, and is with our team after a day", async () => {
+    const r = rig();
+    await r.pay(); linkBoth(r);
+    r.ports.preview.show = async () => { throw new Error("writer down"); };
+    for (const t of [START, at(1), at(2), at(3), at(30)]) await r.tick(t);
+    const late = (await r.msgs()).filter((m) => m.kind === "delay");
+    expect(late.length).toBeGreaterThanOrEqual(1);
+    expect(late.length).toBeLessThanOrEqual(3);
+    expect(new Set(late.map((m) => m.en)).size).toBe(late.length);
+  });
+});

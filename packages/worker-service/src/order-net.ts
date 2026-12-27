@@ -102,7 +102,9 @@ const social: Kind = { ...flow, held: (r, now) => {
 /** A running campaign is watched to the end of the days its plan covers. */
 const ads: Kind = { ...flow, unpaid: () => false, held: (r, now) => {
   const o = r as unknown as AdsState;
-  if (["link", "creatives", "money"].includes(o.step)) return client(o.since);
+  // a step of the client's that failed on our side is ours until it passes
+  if (["link", "creatives", "money"].includes(o.step)
+    && !o.failures?.[o.step]) return client(o.since);
   return o.step === "running" && o.plan
     && Date.parse(o.plan.startDate) + PLAN_DAYS * DAY > now
     ? clear : stuck(o.step);

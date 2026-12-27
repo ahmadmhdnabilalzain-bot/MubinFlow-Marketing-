@@ -239,7 +239,7 @@ async function one(e: JobEnv, p: SchedulePorts, client: string,
     s.held[s.step] = [String((x as Error).message)];
     if (s.failures[s.step]! === MAX_TRIES) {
       await delayed(e, client, {
-        matter: delayMatter(job, s.step), at, person: true,
+        matter: delayMatter(job, s.step), at,
         first: say.held(order, "we could not finish this step"),
         key: `schedule/${order}/gave-up/${s.step}` });
     }

@@ -226,7 +226,7 @@ async function stop(e: JobEnv, client: string, order: string,
   rec.stoppedAt = at;
   await delayed(e, client, {
     matter: delayMatter(`ads-commerce:${order}`, rec.planId), at,
-    person: true, first: adsLine("ads-order.held"),
+    first: adsLine("ads-order.held"),
     key: `ads/${order}/commerce/${rec.planId}/stopped` });
 }
 

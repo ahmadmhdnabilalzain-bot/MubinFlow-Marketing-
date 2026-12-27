@@ -163,7 +163,7 @@ async function one(e: JobEnv, row: JobRow, k: OrderKind, client: string,
         if (!r.ok && OUR_SIDE.test(r.message)) {
           await delayed(e, client, {
             matter: delayMatter(`website-order:${order}`,
-              `${order}:${st.step}`), at, person: true, promises: true,
+              `${order}:${st.step}`), at, promises: true,
             first: say.waitingOnUs,
             key: `order/${order}/waiting/${st.step}` });
         }

@@ -46,6 +46,6 @@ export async function heldLine(r: Run, piece: string,
   why: readonly string[], line: Words) {
   await delayed(r.e, r.client, {
     matter: delayMatter(`schedule-order:${r.order}`, `post-${piece}`),
-    at: r.at, person: true, first: line,
+    at: r.at, first: line,
     key: `schedule/${r.order}/held/${piece}/${why.join("-")}` });
 }

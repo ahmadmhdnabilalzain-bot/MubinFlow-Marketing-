@@ -289,13 +289,14 @@ async function failed(r: AdsRun, x: unknown): Promise<JobRan> {
     `not-yours/${x.platform}`, say.notYours(x.platform));
   s.failures[s.step] = n;
   s.held[s.step] = [String((x as Error).message)];
-  if (n === MAX_TRIES) {
+  await r.e.records.put(COLL, `${r.client}/${r.order}`, s);
+  // another's account is the client's to mend, and is said above
+  if (n === MAX_TRIES && !(x instanceof StrangerAccount)) {
     await delayed(r.e, r.client, {
       matter: delayMatter(`ads-order:${r.order}`, s.step), at: r.at,
-      person: true, first: say.held(),
+      first: say.held(),
       key: `ads/${r.order}/gave-up/${s.step}` });
   }
-  await r.e.records.put(COLL, `${r.client}/${r.order}`, s);
   return { job: `ads-order:${r.order}`, slot: s.step,
     state: n >= MAX_TRIES ? "gave-up" : "retrying",
     why: s.held[s.step]![0]! };

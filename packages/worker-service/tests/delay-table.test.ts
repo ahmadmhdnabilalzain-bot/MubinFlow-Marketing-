@@ -69,7 +69,8 @@ async function forty(kind: string, way: Way) {
 }
 
 const SERVICES = Object.keys(WAITING);
-const THREE = [/short delay/, /try again on our own/, /holding your work/];
+const THREE = [/short delay/, /not been able to finish/,
+  /holding your work/];
 
 /** The order's record while the step waits on us. */
 const OURS: Record<string, object> = {
@@ -101,5 +102,27 @@ describe("forty days of one step, service by service", () => {
       const lines = await forty(kind, way);
       expect(lines.map((l) => THREE.findIndex((p) => p.test(l.text))),
         JSON.stringify(lines)).toEqual([0, 1, 2]);
+    }, 60_000);
+
+  // a step of the client's own that fails on our side is ours to tell
+  it.each(["link", "creatives", "money"])(
+    "ads-order, our failure at %s: one to three lines, none twice",
+    async (step) => {
+      WAITING["ads-failed"] = { step, failures: { [step]: 3 }, held: {} };
+      const r = rig("ads-order");
+      await r.records.put("ads-order", `${C}/o1`, WAITING["ads-failed"]);
+      const texts = new Map<string, string>();
+      for (let h = 0; h <= 40 * 24; h += 1) {
+        const at = new Date(START + h * HOUR).toISOString();
+        await r.run(at, "failing job");
+        await delayFollow(r.e, C, at);
+        for (const m of await queuedMessages(r.records, C)) {
+          if (m.kind === "delay") texts.set(m.key, m.en);
+        }
+      }
+      delete WAITING["ads-failed"];
+      expect(texts.size).toBeGreaterThanOrEqual(1);
+      expect(texts.size).toBeLessThanOrEqual(3);
+      expect(new Set(texts.values()).size).toBe(texts.size);
     }, 60_000);
 });

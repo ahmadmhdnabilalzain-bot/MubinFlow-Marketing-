@@ -1,7 +1,7 @@
 // The one place that decides a delay line, walked over forty days: no
 // line while the client is waited on, at most three for a matter, a time
-// told is followed once it is over, "we try again" only with a try on
-// the clock, and a promise to write again is kept once.
+// named only with a try on the clock and followed once it is over, and a
+// promise to write again kept once.
 import { describe, expect, it } from "vitest";
 import { queuedMessages } from "../src/client-messages";
 import { delayed, delayFollow, delayMatter, delayPassed, delayTimed,
@@ -45,7 +45,7 @@ async function walk(say: (h: number) => Trouble | "passed" | null) {
   return r.seen;
 }
 const kinds = (s: { text: string }[]) => s.map((x) =>
-  /short delay/.test(x.text) ? "short" : /try again/.test(x.text) ? "still"
+  /short delay/.test(x.text) ? "short" : /not been able/.test(x.text) ? "still"
     : /holding your work/.test(x.text) ? "team"
       : /moving again/.test(x.text) ? "on" : x.text);
 
@@ -53,14 +53,15 @@ describe("the delay lines of one matter", () => {
   it("a time told is followed while a try is on the clock", async () => {
     const seen = await walk((h) => h === 0
       ? trouble(0, { nextTry: at(30) }) : null);
-    expect(kinds(seen)).toEqual(["short", "still"]);
-    expect(seen.map((s) => s.hour)).toEqual([0, 1]);
+    expect(kinds(seen)).toEqual(["short", "still", "team"]);
+    // the still line said "tomorrow at the latest": the team line is it
+    expect(seen.map((s) => s.hour)).toEqual([0, 1, 24]);
   });
 
   it("held for a person: with our team after a day, not before",
     async () => {
       const seen = await walk((h) => h === 0
-        ? trouble(0, { person: true }) : null);
+        ? trouble(0) : null);
       expect(kinds(seen)).toEqual(["short", "team"]);
       expect(seen[1]!.hour).toBe(24);
     });
@@ -81,10 +82,22 @@ describe("the delay lines of one matter", () => {
       expect(kinds(seen)).toEqual(["short"]);
     });
 
-  it("never promises a try where none is on the clock", async () => {
-    const seen = await walk((h) => h === 0
-      ? trouble(0, { again: true }) : null);
-    expect(kinds(seen)).not.toContain("still");
+  it("names a time only where a try stands on the clock", async () => {
+    const run = async (more: Partial<Trouble>) => (await walk((h) => h === 0
+      ? trouble(0, more) : null)).map((s) => / in (about )?(an|\d)/
+      .test(s.text));
+    expect(await run({})).toEqual([false, false]);
+    expect((await run({ nextTry: at(1) }))[0]).toBe(true);
+  });
+
+  it("a quiet matter does not swallow the first line", async () => {
+    const r = rig();
+    await (r.records as { put: Function }).put("website-order", `${C}/o1`,
+      { step: "build" });
+    await delayed(r.e, C, trouble(0, { quiet: true }));
+    await delayed(r.e, C, trouble(1));
+    await r.read(1);
+    expect(kinds(r.seen)).toEqual(["short"]);
   });
 
   it("sends no delay line while the client is waited on", async () => {

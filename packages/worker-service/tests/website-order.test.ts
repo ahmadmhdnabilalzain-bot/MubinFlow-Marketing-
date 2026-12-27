@@ -201,7 +201,7 @@ describe("the website order job", () => {
       // that we still try: never a third
       expect(d.map((x) => x.en)).toEqual([
         expect.stringContaining("delay"),
-        expect.stringContaining("try again on our own")]);
+        expect.stringContaining("still on it")]);
       expect(notified.filter((n) => (n as { to: { kind: string } }).to
         .kind === "operator")).toEqual([]);
       await p.close();

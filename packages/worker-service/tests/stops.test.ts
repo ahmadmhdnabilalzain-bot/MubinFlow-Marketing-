@@ -93,7 +93,8 @@ describe("a step that gives up", () => {
       // three lines at most for one matter, each once
       expect(said).toHaveLength(3);
       expect(said[0]).toMatch(/back on track in about 1 hour/);
-      expect(said[1]).toMatch(/next in about 4 hours.*do not need to do/);
+      expect(said[1])
+        .toMatch(/write to you tomorrow at the latest.*do not need to do/);
       expect(said[2]).toMatch(/holding your work.*when it carries on/);
     });
 

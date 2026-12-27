@@ -1,9 +1,10 @@
 // The one place that decides what a client hears about a delay. A matter
 // is one order at one step and has at most three lines: there is a short
 // delay, we are still trying, it is with our team. None goes while the
-// step waits for the client's own answer. A time told is followed, once
-// it is over, by one true line; "we try again" only while a try is on the
-// clock; and the line that promises to write again is followed by it.
+// step waits for the client's own answer. A line names a time only where
+// a try of our own stands on the clock, and that time is followed by one
+// more line. Every other line says we write tomorrow at the latest, and
+// the team line, a day after the matter opened, is that line.
 import { marketingClientLine } from "@payroll/contract";
 import { queueClientMessage } from "./client-messages";
 import { ORDER_KINDS } from "./order-net";
@@ -39,8 +40,6 @@ export type Trouble = {
   again?: boolean;
   /** No try is left that the client can count on: a person has it. */
   team?: boolean;
-  /** Held for a person as of now; the team line follows after a day. */
-  person?: boolean;
   /** Nothing is said yet: only the day with a person is counted. */
   quiet?: true;
   /** Minutes the first line names, and what it is about. */
@@ -54,8 +53,8 @@ export type Trouble = {
 };
 
 type Kept = { n: number; open: boolean; job: string; key?: string;
-  until?: string; still?: true; team?: true; nextTry?: string;
-  personSince?: string; what?: Words; promised?: true };
+  since?: string; told?: true; until?: string; still?: true; team?: true;
+  what?: Words; promised?: true };
 
 const rk = (client: string, x: DelayMatter) =>
   `${client}/${x.job}/${x.step}`;
@@ -104,28 +103,32 @@ const withTeam = async (e: JobEnv, client: string, base: string,
 
 const stillTrying = async (e: JobEnv, client: string, base: string,
   at: string, m: Kept) => {
-  const next = m.nextTry ? Date.parse(m.nextTry) - Date.parse(at) : 0;
-  if (m.still || m.team || next <= 0 || !m.what) return;
-  const time = timePhrase(next / 60_000);
+  if (m.still || m.team || !m.told || !m.what) return;
   const en = marketingClientLine("delay.still-trying",
-    { what: m.what.en, time });
+    { what: m.what.en });
   const ar = marketingClientLine("delay.still-trying",
-    { what: m.what.ar, time });
+    { what: m.what.ar });
   await send(e, client, `${base}/still`, at, { en: en.en, ar: ar.ar });
-  m.still = true;
+  m.still = m.promised = true;
 };
 
 async function firstLine(e: JobEnv, client: string, base: string,
   t: Trouble, m: Kept) {
-  const what = m.what!, time = timePhrase(t.minutes ?? DELAY_MINUTES);
-  const line = (w: string) => marketingClientLine("delay.message-time",
-    { what: w, time });
-  await send(e, client, base, t.at, t.first
-    ?? { en: line(what.en).en, ar: line(what.ar).ar });
-  if (t.promises) m.promised = true;
-  if (!t.first) {
-    m.until = new Date(Date.parse(t.at)
-      + (t.minutes ?? DELAY_MINUTES) * 60_000).toISOString();
+  const what = m.what!.en, ar = m.what!.ar;
+  // a time is named only where a try of our own stands on the clock
+  const timed = !t.first && t.nextTry !== undefined
+    && Date.parse(t.nextTry) > Date.parse(t.at);
+  const minutes = t.minutes ?? DELAY_MINUTES;
+  const id = timed ? "delay.message-time" : "delay.short";
+  const slots = (w: string) => ({ what: w,
+    ...(timed ? { time: timePhrase(minutes) } : {}) });
+  await send(e, client, base, t.at, t.first ?? {
+    en: marketingClientLine(id, slots(what)).en,
+    ar: marketingClientLine(id, slots(ar)).ar });
+  m.told = true;
+  if (t.promises || (!t.first && !timed)) m.promised = true;
+  if (timed) {
+    m.until = new Date(Date.parse(t.at) + minutes * 60_000).toISOString();
   }
 }
 
@@ -136,15 +139,14 @@ export async function delayed(e: JobEnv, client: string, t: Trouble) {
   const key = rk(client, t.matter);
   const had = await e.records.get<Kept>(COLLECTION, key);
   const m: Kept = had?.open ? had : { n: had?.n ?? 0, open: true,
-    job, ...(t.key ? { key: t.key } : {}) };
+    job, since: t.at, ...(t.key ? { key: t.key } : {}) };
   const base = baseOf(t.matter, m);
   m.what = t.what ?? m.what ?? marketingBoth("delay.work");
-  if (t.nextTry) m.nextTry = t.nextTry;
-  else delete m.nextTry;
-  if (t.person || t.team) m.personSince ??= t.at;
   if (t.team) await withTeam(e, client, base, t.at, m);
-  else if (!t.quiet && !had?.open) await firstLine(e, client, base, t, m);
-  else if (t.again) await stillTrying(e, client, base, t.at, m);
+  else if (t.quiet) { /* only the day is counted */ }
+  else if (!m.told) {
+    if (!m.team) await firstLine(e, client, base, t, m);
+  } else if (t.again) await stillTrying(e, client, base, t.at, m);
   await e.records.put(COLLECTION, key, m);
 }
 
@@ -159,7 +161,7 @@ const marketingBoth = (id: string): Words => {
 export async function delayHeld(e: JobEnv, client: string,
   matter: DelayMatter, at: string) {
   if (await turnOf(e, client, matter.job, at) !== "ours") return;
-  await delayed(e, client, { matter, at, person: true, quiet: true });
+  await delayed(e, client, { matter, at, quiet: true });
 }
 
 const DUE = "delay-due";
@@ -179,8 +181,7 @@ async function timesOver(e: JobEnv, client: string, at: string) {
     if (d.until === null || Date.parse(d.until) > Date.parse(at)) continue;
     await e.records.put(DUE, key, { ...d, until: null });
     if (await turnOf(e, client, d.job, at) !== "ours") continue;
-    await delayed(e, client, { matter: delayMatter(d.job, d.step), at,
-      person: true });
+    await delayed(e, client, { matter: delayMatter(d.job, d.step), at });
   }
 }
 
@@ -194,11 +195,11 @@ export async function delayFollow(e: JobEnv, client: string, at: string) {
     const base = baseOf(delayMatter(m.job,
       key.slice(client.length + m.job.length + 2)), m);
     const before = JSON.stringify(m);
-    const over = m.until !== undefined && Date.parse(m.until) <= now;
-    if (over) await stillTrying(e, client, base, at, m);
-    const clock = m.nextTry !== undefined && Date.parse(m.nextTry) > now;
-    if (!clock && m.personSince !== undefined
-      && now - Date.parse(m.personSince) >= DAY) {
+    if (m.until !== undefined && Date.parse(m.until) <= now) {
+      await stillTrying(e, client, base, at, m);
+      delete m.until;
+    }
+    if (now - Date.parse(m.since ?? at) >= DAY) {
       await withTeam(e, client, base, at, m);
     }
     if (JSON.stringify(m) !== before) {
