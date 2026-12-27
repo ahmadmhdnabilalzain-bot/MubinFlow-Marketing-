@@ -1,7 +1,7 @@
 // What an agent asks a person: a stored row first, then what brings a
 // person to it. A task that waits for a person is always named by an
-// open row: asking what is already answered gets the answer at once, and
-// a task that says it is blocked with no open question gets a row.
+// open row, and an answer serves only the task that asked: a task that
+// says it is blocked with no open question gets a row of its own.
 import type {
   MarketingEscalateInput, MarketingTask,
 } from "@payroll/contract";
@@ -30,9 +30,8 @@ const rowOf = (task: MarketingTask, id: string, to: string, why: string,
   version: 1, key: marketingAskRowKey(to, id), builtFrom,
   period: task.period, state: "waiting-for-person", createdAt: now });
 
-/** The row of this matter: the same agent, order, document and words are one
-  row,
- * and it keeps the answer until the work on it has ended. */
+/** The row of one task's question: asked again by the same task it is
+ * the same row. No row serves another task, so a yes is one task's. */
 async function stored(env: MarketingToolEnv, i: MarketingEscalateInput,
   to: MarketingAsk["to"], now: string): Promise<Stored | null> {
   const { run, ports } = env;
@@ -40,11 +39,11 @@ async function stored(env: MarketingToolEnv, i: MarketingEscalateInput,
   for (let n = 1; ; n += 1) {
     // about another document or version it is another question
     const id = marketingKeyedId("asked", run.client, run.agent,
-      run.task.jobNumber ?? "-", words,
+      run.task.id, words,
       i.ref ? `${i.ref.artifact}/${i.ref.version}` : "-", String(n));
     const r = await ports.store.transaction(run.client, async (tx) => {
       const was = await tx.get(run.client, "task", id);
-      if (was.ok) return askedToo(tx, was.record, was.version, run.task.id);
+      if (was.ok) return askedAgain(tx, was.record, run.task.id);
       if (was.code !== "not-found") {
         return marketingRefuse("store-failed", was.message);
       }
@@ -59,28 +58,21 @@ async function stored(env: MarketingToolEnv, i: MarketingEscalateInput,
   }
 }
 
-/** The same question asked again. Answered: the asker has the answer at
- * once. Still open, or its work failed: the asker is named on the row. */
-async function askedToo(tx: Tx, row: MarketingTask, version: number,
-  asker: string) {
-  // once the work on it has ended the matter is over: ask anew
-  if (row.state === "done") return marketingOk({ full: true });
-  const given = marketingAskGiven(row);
-  if (given !== null && marketingAskKind(row) !== "failed") {
-    const t = await tx.get(row.client, "task", asker);
-    if (!t.ok) return marketingRefuse("store-failed", t.message);
-    const h = await marketingAskHand(tx, t.record, t.version,
-      marketingAskSaid(row, given));
-    return h.ok ? marketingOk({ full: false, answer: given }) : h;
+/** The task asks its own question again: it has the answer while the
+ * work on it has not ended; after that the question is a new one. */
+async function askedAgain(tx: Tx, row: MarketingTask, asker: string) {
+  if (row.state === "done" || row.state === "cancelled") {
+    return marketingOk({ full: true });
   }
-  if (row.state !== "waiting-for-person") return marketingOk({ full: true });
-  const who = marketingAskers(row);
-  if (who.includes(asker)) return marketingOk({ full: false });
-  const todo = row.todo.replace(who.join(" "), [...who, asker].join(" "));
-  if (todo.length > 2000) return marketingOk({ full: true });
-  const w = await tx.replace(row.client, "task", { ...row, todo }, version);
-  return w.ok ? marketingOk({ full: false })
-    : marketingRefuse("store-failed", w.message);
+  const given = marketingAskGiven(row);
+  if (given === null || marketingAskKind(row) === "failed") {
+    return marketingOk({ full: false });
+  }
+  const t = await tx.get(row.client, "task", asker);
+  if (!t.ok) return marketingRefuse("store-failed", t.message);
+  const h = await marketingAskHand(tx, t.record, t.version,
+    marketingAskSaid(row, given));
+  return h.ok ? marketingOk({ full: false, answer: given }) : h;
 }
 
 /** A task saying it is blocked: it waits on an open row that names it,

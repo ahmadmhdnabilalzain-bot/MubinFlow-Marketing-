@@ -1,6 +1,6 @@
 // The row of a question for a person: a task that waits for a person, one
-// for each matter, naming the tasks that asked. The answer is kept on it
-// and goes to them; where the work on it then fails for good, the same
+// for each question of a task, naming it. The answer is kept on the row
+// and goes to that task; where the work on it then fails for good, the same
 // row waits again, for the team. The key says who is to answer.
 import type { MarketingTask } from "@payroll/contract";
 import { marketingOk, marketingRefuse, type MarketingStore,
@@ -18,6 +18,8 @@ export type MarketingAsk = { id: string; agent: string; job?: string;
 const ASK = /^ask-(client|team|failed)-/;
 const ANSWERED = "\nThe answer ";
 const CARRY = " Carry on from it";
+const BLOCKED = /^Asked a person for task [^(]+ \(blocked\): /;
+const ENDED = ["done", "cancelled"];
 const FAILED = "Your answer arrived, the work on it failed: ";
 export const marketingAskTask = (t: MarketingTask) =>
   t.artifact === "escalation" && ASK.test(t.key ?? "");
@@ -40,7 +42,7 @@ export const marketingAskAnswered = (t: MarketingTask) =>
   marketingAskTask(t) && ["queued", "running", "failed"].includes(t.state);
 export const marketingAskWords = (t: MarketingTask) =>
   t.todo.slice(t.todo.indexOf("): ") + 3).split(ANSWERED)[0]!;
-/** The tasks that asked. */
+/** The task that asked, as a list of one. */
 export const marketingAskers = (t: MarketingTask) =>
   /^Asked a person for task ([^(]+) \(/.exec(t.todo)?.[1]?.split(" ") ?? [];
 
@@ -163,18 +165,24 @@ export async function marketingAskReopen(tx: MarketingStoreOps,
     key: marketingAskRowKey("failed", task.id) }, version);
 }
 
-/** The task that asked first has ended: whoever asked the same while the
- * work on the answer stood failed goes on too. */
-export async function marketingAskFirstDone(tx: Tx, client: string,
-  task: string) {
-  const l = await tx.list(client, "task", (t) => marketingAskTask(t)
-    && marketingAskKind(t) === "failed"
-    && marketingAskers(t)[0] === task);
-  if (!l.ok) return marketingRefuse("store-failed", l.message);
-  for (const { record: row } of l.records) {
-    const r = await marketingAskRelease(tx, row,
-      marketingAskSaid(row, marketingAskGiven(row)!));
-    if (!r.ok) return r;
-  }
-  return marketingOk({});
+/** Closes the rows made for a task that said it was blocked and has
+ * since finished by another road. */
+export async function marketingAskClose(store: MarketingStore,
+  client: string): Promise<boolean> {
+  const r = await store.transaction(client, async (tx) => {
+    const l = await tx.list(client, "task", (t) => marketingAskTask(t)
+      && t.state === "waiting-for-person" && BLOCKED.test(t.todo));
+    if (!l.ok) return marketingRefuse("store-failed", l.message);
+    for (const { record: row } of l.records) {
+      const who = await tx.get(client, "task", marketingAskers(row)[0]!);
+      if (!who.ok || !ENDED.includes(who.record.state)) continue;
+      const got = await tx.get(client, "task", row.id);
+      if (!got.ok) return marketingRefuse("store-failed", got.message);
+      const w = await tx.replace(client, "task",
+        { ...got.record, state: "done" }, got.version);
+      if (!w.ok) return marketingRefuse("store-failed", w.message);
+    }
+    return marketingOk({});
+  });
+  return r.ok;
 }

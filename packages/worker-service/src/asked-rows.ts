@@ -5,8 +5,8 @@
 // and the team sees an unanswered one after two.
 import { MARKETING_REMINDER_HOURS, MARKETING_FIRST_WINDOW_HOURS }
   from "@payroll/engine/marketing";
-import { marketingAskAnswer, marketingAskGoOn, marketingAsks,
-  type MarketingAsk }
+import { marketingAskAnswer, marketingAskClose, marketingAskGoOn,
+  marketingAsks, type MarketingAsk }
   from "@payroll/marketing/marketing";
 import type { ServiceRecords } from "./records";
 import type { ServicePorts } from "./types";
@@ -80,6 +80,8 @@ async function closeAnswered(ports: ServicePorts, records: ServiceRecords,
 /** One client's step. */
 export async function askedRows(ports: ServicePorts,
   records: ServiceRecords, client: string, now: string): Promise<void> {
+  // an unread store closes nothing
+  await marketingAskClose(ports.store, client).catch(() => false);
   for (const ask of await asksOf(ports, client) ?? []) {
     const hours = (Date.parse(now) - Date.parse(ask.at)) / HOUR;
     if (ask.to === "client") await remind(ports, client, ask, now);

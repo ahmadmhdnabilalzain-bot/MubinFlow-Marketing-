@@ -12,7 +12,6 @@ import {
   marketingOk, marketingRefuse, type MarketingStore,
 } from "../ports";
 import { marketingAskBlocked, marketingAskPerson } from "./asked-person";
-import { marketingAskFirstDone } from "./asked-row";
 import { marketingAuditNow, marketingKeyedId } from "./common";
 import { marketingPlatformsOf } from "./toolhost-leaders";
 import { marketingEscalationTodo } from "./orchestrator-todo";
@@ -89,12 +88,8 @@ async function setOwn(env: MarketingToolEnv, tx: Tx,
   }
   const w = await tx.replace(run.client, "task", { ...next, state },
     t.version);
-  if (!w.ok) return marketingRefuse("store-failed", w.message);
-  if (state === "done") {
-    const too = await marketingAskFirstDone(tx, run.client, t.record.id);
-    if (!too.ok) return too;
-  }
-  return marketingOk({ state });
+  return w.ok ? marketingOk({ state })
+    : marketingRefuse("store-failed", w.message);
 }
 
 async function cancelTask(env: MarketingToolEnv, tx: Tx,

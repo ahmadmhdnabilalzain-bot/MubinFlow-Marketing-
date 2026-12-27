@@ -2,7 +2,8 @@
 // run and the go-on, over thirty days: a task that waits for a person
 // always has an open row naming it, and none waits once all is done.
 import { describe, expect, it } from "vitest";
-import { marketingAskAnswer, marketingAskGoOn, marketingAsks }
+import { marketingAskAnswer, marketingAskClose, marketingAskGoOn,
+  marketingAsks }
   from "../../../src/marketing";
 import { marketingAskers } from "../../../src/marketing/services/asked-row";
 import { CLIENT, m2aRig, PERIOD, runFor } from "./m2a-kit";
@@ -90,7 +91,7 @@ async function rig() {
     }
     await walk();
   };
-  return { r, events, lost, tasks, endAll, b };
+  return { r, events, lost, tasks, endAll, a, b };
 }
 
 describe("a task that waits for a person", () => {
@@ -113,42 +114,53 @@ describe("a task that waits for a person", () => {
     }, 110_000);
 });
 
-describe("a question already answered", () => {
-  it("is answered at once, with no new row", async () => {
-    const t = await rig();
-    await t.events.askA();
-    await t.events.answer();
-    const before = (await t.tasks()).length;
-    const got = await t.b.host.call("escalate", { client: CLIENT,
-      to: "person", reason: "other", summary: Q, urgent: false }) as Ans;
-    expect(got.output).toMatchObject({ to: "answered" });
-    expect(got.output.answer).toContain("Blue.");
-    expect((await t.tasks()).length).toBe(before);
-  });
-});
+const MAY = "May this go out?";
+const about = async (h: Awaited<ReturnType<typeof rig>>["b"],
+  version: number) => await h.host.call("escalate", { client: CLIENT,
+  to: "person", reason: "other", summary: MAY, urgent: false,
+  ref: { artifact: "client-brief", version } }) as Ans;
 
-describe("the same words about another thing", () => {
-  it("is a new question with its own row", async () => {
+describe("a yes serves the one task that asked", () => {
+  it("about version 1 never answers for version 2", async () => {
     const t = await rig();
-    const ask = async (h: typeof t.b, version: number) => await h.host.call(
-      "escalate", { client: CLIENT, to: "person", reason: "other",
-        summary: Q, urgent: false,
-        ref: { artifact: "client-brief", version } }) as Ans;
-    await ask(t.b, 1);
-    await t.endAll();
-    const got = await ask(t.b, 2);
-    expect(got.output).toMatchObject({ to: "operator" });
-  });
-});
-
-describe("the same question long after the work on it ended", () => {
-  it("is asked of a person again", async () => {
-    const t = await rig();
-    await t.events.askA();
+    await about(t.a, 1);
+    const [open] = await marketingAsks(t.r.ports.store, CLIENT);
+    await marketingAskAnswer(t.r.ports.store, CLIENT, open!.id,
+      "Yes, publish it.");
+    // while that answer's work is unfinished, and long after it
+    expect((await about(t.b, 2)).output).toMatchObject({ to: "operator" });
     await t.endAll();
     t.r.host.test.clock.advance(60 * 86_400_000);
-    const got = await t.b.host.call("escalate", { client: CLIENT,
-      to: "person", reason: "other", summary: Q, urgent: false }) as Ans;
-    expect(got.output).toMatchObject({ to: "operator" });
+    expect((await about(t.a, 2)).output).toMatchObject({ to: "operator" });
+  });
+
+  it("is never another task's, waiting or not", async () => {
+    const t = await rig();
+    await about(t.a, 1);
+    await about(t.b, 1);
+    const asks = await marketingAsks(t.r.ports.store, CLIENT);
+    expect(asks).toHaveLength(2);
+    await marketingAskAnswer(t.r.ports.store, CLIENT, asks[0]!.id, "Yes.");
+    const left = await marketingAsks(t.r.ports.store, CLIENT);
+    expect(left.map((q) => q.id)).toEqual([asks[1]!.id]);
+  });
+
+  it("asked again after its work ended is asked anew", async () => {
+    const t = await rig();
+    await about(t.a, 1);
+    await t.endAll();
+    expect((await about(t.a, 1)).output).toMatchObject({ to: "operator" });
+  });
+});
+
+describe("a row made because a task said it was blocked", () => {
+  it("closes when the task finishes by another road", async () => {
+    const t = await rig();
+    await t.events.blockA();
+    expect(await marketingAsks(t.r.ports.store, CLIENT)).toHaveLength(1);
+    await t.a.host.call("task_update", { client: CLIENT, task: t.a.task.id,
+      status: "done" });
+    await marketingAskClose(t.r.ports.store, CLIENT);
+    expect(await marketingAsks(t.r.ports.store, CLIENT)).toEqual([]);
   });
 });
