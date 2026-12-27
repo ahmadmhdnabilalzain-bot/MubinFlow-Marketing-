@@ -214,9 +214,12 @@ const sitePicture = async ({ jobs, work, http }) => {
 const parts = async ({ jobs }) => {
   const dir = jobDir(jobs, JOB);
   const file = path.join(dir, 'made.json');
-  const made = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8'))
-    : { places: [{ name: 'bakery', look: 'warm' }], shotList: [],
-      look: { light: 'soft', colour: 'warm' } };
+  // only an absent file is a first run: a failed read is never one
+  let made = { places: [{ name: 'bakery', look: 'warm' }], shotList: [],
+    look: { light: 'soft', colour: 'warm' } };
+  try { made = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) {
+    if (e.code !== 'ENOENT') throw e;
+  }
   const ports = partsPorts({ job: JOB, jobsRoot: jobs, dir, ask: seat,
     doors: { config: config(false), premake: openGate(),
       read: async () => ({ people: false, under21: false, why: '' }) } });
