@@ -2,16 +2,13 @@
 // each is done in turn. Where the browser then paints something else, a
 // picture of the screen is set against the one at rest: what shows no
 // difference there is none. Two builds are compared by what was painted.
-// One part of each kind is tried (every opening): what is not tried cannot
-// pass as unchanged, for only the same files do.
+// Every part is tried, for two of one kind may bring up different words;
+// a view with more than TRIES cannot be told (page-seen.mjs).
 import crypto from 'node:crypto';
 
 const sha = (v) => crypto.createHash('sha256').update(v).digest('hex');
-/** Parts tried on one view; past this the rest are not looked at. */
+/** Parts tried on one view at most. */
 export const TRIES = 200;
-const kindOf = (el) => [el.tagName, el.className?.baseVal ?? el.className,
-  el.parentElement?.tagName, el.parentElement?.className].join('|');
-
 /** In the page: what to hover, focus, press or open, as CSS selectors. */
 function targetsOf() {
   const found = { hover: new Set(), focus: new Set(), active: new Set() };
@@ -113,7 +110,6 @@ function painted() {
  * something the page at rest does not; `shot(n)` names the n-th file. */
 export async function statesOf({ page, quiet }, shot) {
   const found = [];
-  const done = new Set();
   const picture = async (path) => {
     await quiet();
     return page.screenshot({ animations: 'disabled', path });
@@ -124,9 +120,6 @@ export async function statesOf({ page, quiet }, shot) {
     for (const h of parts) {
       if (tried >= TRIES) return { found, over: true };
       if (how !== 'open' && !await h.isVisible()) continue;
-      const kind = `${how} ${await h.evaluate(kindOf)}`;
-      if (how !== 'open' && done.has(kind)) continue;
-      done.add(kind);
       tried += 1;
       // mid screen, so that what drops from it is in the picture
       await h.evaluate((el) => el.scrollIntoView({
