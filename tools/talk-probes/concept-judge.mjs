@@ -68,8 +68,9 @@ async function run(name, verdicts, alike, keep = {}) {
     'website-concept-talks.json'), 'utf8'));
   const ask = firstLooks(counted(seats(verdicts, alike)));
   // set before the first run, which may stop part way
-  keep.again = async () => ({ r: await make(w, {}, inOrder(maker(one)),
-    ask) });
+  keep.again = async (other) => ({ r: await make(w, {},
+    inOrder(maker(one)), other ?? ask) });
+  keep.talks = talks;
   // the fifth run is the one a ruling sends the maker back for
   const r = await make(w, {}, inOrder(maker(one), maker(one), maker(one),
     maker(one), maker(one)), ask);
@@ -93,8 +94,13 @@ export default async function probe() {
   assert.equal(good1.r.code, 0, good1.r.out);
   // the director is never content: the run stops on its revision limit
   // with the talk open
-  const stuck = await run('talk-stuck', ['changes-asked']);
+  const left = {};
+  const stuck = await run('talk-stuck', ['changes-asked'], false, left);
   assert.equal(stuck.r.code, 1, stuck.r.out);
+  const block = recordProblems({ version: 1, talks: stuck.talks });
+  // the director is content: the same command ends the talk it left open
+  await left.again(firstLooks(seats(['approved'])));
+  assert.deepEqual(left.talks().filter((t) => t.state !== 'confirmed'), []);
   // the distinctness judge never is: three rounds, then the ruling. The
   // maker here submits faults unchecked (a test-only switch), so each
   // revision reaches the judge again
@@ -107,6 +113,5 @@ export default async function probe() {
     .test(process.env.TALK_PLANT ?? '')) {
     assert.match(never.r.out, /make-ruled-out/);
   }
-  return { block: recordProblems({ version: 1, talks: stuck.talks }),
-    confirmed: good1.talks[0], third: never.talks[0] };
+  return { block, confirmed: good1.talks[0], third: never.talks[0] };
 }
