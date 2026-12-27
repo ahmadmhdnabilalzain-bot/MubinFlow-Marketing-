@@ -8,9 +8,17 @@
   "store: group, then key. English only, never Arabic letters."
  ],
  "lines": {
+  "post": {
+   "dateToBeSet": [
+    "Date to be set"
+   ]
+  },
   "request-routing": {
    "pastAllowance": [
     "Your changes are used up. Our team has your request."
+   ],
+   "asItWas": [
+    "We have not made this change, so it stays as it was."
    ]
   },
   "brand-guide": {
