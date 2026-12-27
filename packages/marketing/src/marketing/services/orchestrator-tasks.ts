@@ -23,6 +23,7 @@ import { marketingSentBackWait } from "./sent-back-wait";
 import { MARKETING_WORDS_UNREAD, marketingWordsRead }
   from "./words-unread";
 import { marketingClientRow } from "./consent-row";
+import { marketingAskedLine, marketingClientAsked } from "./client-asked";
 import { marketingHeldMore, marketingHeldReopened } from "./held-again";
 import {
   marketingTaskId, marketingTodoOf, type MarketingReturned,
@@ -188,12 +189,15 @@ export async function marketingEnsureTask(store: MarketingStore,
     // a row's step is built from no document: it takes the client's job
     const of = figures === undefined || named.jobNumber !== undefined
       ? named : await latestJob(tx, client);
+    const asked = ["review", "sign-off", "approve"].includes(s.kind)
+      ? await marketingClientAsked(tx, client, s) : undefined;
     const task: MarketingTask = { id, client, ...of, agent,
       artifact: s.artifact,
       step: s.kind, version: s.version,
       ...(s.key === undefined ? {} : { key: s.key }),
       ...(sector === null ? {} : { sector }),
-      todo, builtFrom: built, period: s.period ?? v.period,
+      todo: asked ? todo + marketingAskedLine(asked) : todo,
+      builtFrom: built, period: s.period ?? v.period,
       state: "queued", createdAt: now };
     const told = { ...task,
       todo: await marketingHandOverTodo(tx, task) };
@@ -207,9 +211,13 @@ export async function marketingEnsureTask(store: MarketingStore,
   return r.ok ? r : marketingRefuse("store-failed", r.message);
 }
 
-/** A submit task whose document is still sent back. */
+/** A submit task whose document is still sent back, or a sign-off of an
+ * answer to the client: held, the manager is told. */
 async function sentBackStill(tx: MarketingStoreOps, client: string,
   task: MarketingTask) {
+  if (task.step === "sign-off" || task.step === "approve") {
+    return await marketingClientAsked(tx, client, task) !== undefined;
+  }
   if (task.step !== "submit") return false;
   const l = await tx.list(client, "document", (d) =>
     d.envelope.artifact === task.artifact
@@ -233,8 +241,12 @@ retries: number, now: string): Promise<Step> {
       why: "its talks could not be read" });
   }
   const begun = owed?.begun === true;
+  // a judge of an answer to the client who decided nothing is asked again
+  const silent = task.state === "done" && runs <= retries
+    && ["sign-off", "approve"].includes(task.step)
+    && await marketingClientAsked(tx, client, task) !== undefined;
   if (!owed?.spent && ((open && (runs <= retries || begun))
-    || (task.state === "done" && begun))) {
+    || silent || (task.state === "done" && begun))) {
     return say({ kind: "run", task });
   }
   if (open || task.state === "done") {
@@ -249,7 +261,10 @@ retries: number, now: string): Promise<Step> {
     await marketingHeldReopened(tx, client, task.id);
     if (await sentBackStill(tx, client, task) && !await marketingClientRow(
       tx as MarketingStore, client, `held ${task.id}`,
-      `The returned ${task.artifact} is held: ${why}.`, now)) {
+      task.step === "submit"
+        ? `The returned ${task.artifact} is held: ${why}.`
+        : `The answer to the client on ${task.artifact} is unsigned: `
+          + `${why}.`, now)) {
       return marketingRefuse("store-failed", "the row could not be filed");
     }
     return say({ kind: "stopped", task: task.id, first: true, why });
