@@ -6,14 +6,15 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { DELIVERED_WITHOUT } from './lib/ask-over.mjs';
+import { ANSWERED_SINCE, DELIVERED_WITHOUT }
+  from './lib/ask-over.mjs';
 import { askedRowsOver, heldMake } from './lib/social-held.mjs';
 
 const row = (matter) => ({ kind: 'held', order: 'INT-o', matter,
   seat: 'copywriter', why: `${matter} waits`,
   at: '2027-01-01T00:00:00Z' });
 const MATTERS = ['answer social-write 1a2b', 'answer social-age 3c4d',
-  'paid:5e6f', 'p1/age-9f'];
+  'paid:5e6f', 'p1/age-9f', 'answer social-look 7a7a'];
 
 function folder() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'over-'));
@@ -26,6 +27,9 @@ function folder() {
   put('a-1.json', MATTERS[0], true);
   // a seat that failed: held, and not by a silence
   put('b-1.json', MATTERS[1], undefined);
+  // answered since, its row never lifted
+  fs.writeFileSync(path.join(dir, 'answers', 'c-1.json'), JSON.stringify(
+    { state: 'unread', matter: MATTERS[4], got: { is_error: false } }));
   return dir;
 }
 
@@ -34,9 +38,10 @@ const read = (dir, f) => JSON.parse(fs.readFileSync(path.join(dir, f),
 
 function ended(dir) {
   assert.deepEqual(read(dir, 'held.json').map((r) => r.matter),
-    MATTERS.slice(1));
+    MATTERS.slice(1, 4));
   assert.deepEqual(read(dir, 'closed.json').map((r) => [r.matter, r.why]),
-    [[MATTERS[0], DELIVERED_WITHOUT]]);
+    [[MATTERS[0], DELIVERED_WITHOUT], [MATTERS[4], ANSWERED_SINCE]]);
+  assert.equal(read(dir, 'answers/c-1.json').state, 'unread');
   assert.equal(read(dir, 'answers/a-1.json').state, 'closed');
   assert.equal(read(dir, 'answers/b-1.json').state, 'held');
 }
