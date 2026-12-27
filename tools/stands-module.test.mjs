@@ -11,6 +11,7 @@ import { test } from 'node:test';
 import { openRows } from './lib/held-rows.mjs';
 import { loopConfig } from './lib/gen-loop-config.mjs';
 import { checkWithModules } from './lib/own-module-step.mjs';
+import { owedModules } from './lib/module-waiting.mjs';
 import { releaseHeld } from './lib/talk-release.mjs';
 
 const CODE = "export default function mount() { document.title = 'x'; }";
@@ -84,3 +85,22 @@ test('a held "stands", a person answers, the module goes on once',
     assert.deepEqual(await o.run(true), []);
     assert.deepEqual(o.seen, []);
   });
+
+test('a second module still held keeps its look and its row', async () => {
+  const o = order();
+  silentNow = true;
+  await o.run(true);
+  const file = path.join(o.dir, 'module-talks.json');
+  const [first] = JSON.parse(fs.readFileSync(file, 'utf8'));
+  fs.writeFileSync(file, JSON.stringify([first,
+    { ...structuredClone(first), id: 'INT-k/module/a-bell' }]));
+  const [row] = o.rows();
+  releaseHeld(o.dir, 'Sharpen it.', 'account-manager', row.matter);
+  const kept = JSON.parse(fs.readFileSync(file, 'utf8'));
+  kept[1] = { ...structuredClone(first), id: 'INT-k/module/a-bell' };
+  fs.writeFileSync(file, JSON.stringify(kept));
+  await assert.rejects(owedModules(file, { jobNumber: 'INT-k' },
+    path.join(o.dir, 'index.html'), {}), /a-bell/);
+  assert.ok(o.rows().some((r) => r.matter === 'INT-k/module/a-bell'),
+    JSON.stringify(o.rows()));
+});

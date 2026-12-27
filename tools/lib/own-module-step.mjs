@@ -285,13 +285,8 @@ export async function checkWithModules(ctx, deps, plan, file, root) {
   const owed = () => owedModules(talkFileOf(ctx, file), ctx, file,
     upSeats(meteredSay({ job: ctx.jobNumber, root: deps.jobsRoot,
       step: 'website-interaction-module', door: deps.ask ?? claudeAsk })));
-  // a ruled talk over modules that wait is carried on by their own talk,
-  // which seats the maker: the early look, which seats none, stands aside
-  const carries = modulesWaiting(talkFileOf(ctx, file), plan).get()
-    && keptTalks(ctx, file).talks.some((t) => t.channel === 'module-review'
-      && t.ruler !== undefined);
   try {
-    if (!carries) await owed();
+    await owed();
   } catch (e) {
     if (!e.held) throw e;
     return [`interaction: ${e.message}`];
