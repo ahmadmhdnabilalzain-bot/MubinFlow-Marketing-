@@ -76,7 +76,7 @@ describe("done on a held build", () => {
   it("looks again: a hold that still stands comes back", async () => {
     const h = await held();
     await h.r.tick(at(3));
-    expect((await h.rows()).map((i) => i.why ?? i.id)).toHaveLength(1);
+    expect(await h.rows()).toHaveLength(1);
   });
 
   it("looks again: a mended hold goes on, once, and stays gone",
