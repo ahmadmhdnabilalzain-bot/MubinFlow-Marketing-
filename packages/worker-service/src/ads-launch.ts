@@ -113,7 +113,14 @@ export async function launch(r: AdsRun): Promise<AdsGo> {
     throw new Error("no approval of this plan");
   }
   const ok = await r.p.maySpend(r.client, r.order, "launch");
-  if (!ok.ok) { await tell(r, "pay", say.payFirst()); return "wait"; }
+  if (!ok.ok) {
+    await tell(r, "pay", say.payFirst());
+    // the order was paid for: a refusal here is ours to look at
+    await fileMatter(r.e, stuck(r), { client: r.client, order: r.order,
+      kind: "ads-held", at: r.at, reasons: ["The approved ads are not "
+        + `started: the spend gate says no (${ok.reason}).`] });
+    return "wait";
+  }
   // what the start rests on is stored before anything that can spend
   await r.e.records.put(COLL, `${r.client}/${r.order}`, r.s);
   let all = true, there = false;
