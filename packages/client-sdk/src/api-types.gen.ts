@@ -252,6 +252,7 @@ export interface Responses {
     languages: Array<string>;
     vision: string;
     approvedAt: string | null;
+    list: string;
   };
   "brief-approve": {
     ok: true;
@@ -342,6 +343,7 @@ export interface Bodies {
   };
   "confirm": {
     text: string;
+    shown?: string;
   };
   "pick": {
     concept: string;
@@ -353,6 +355,9 @@ export interface Bodies {
   };
   "concepts-say": {
     text: string;
+  };
+  "brief-approve": {
+    shown?: string;
   };
   "support": {
     topic: "complaint" | "payment" | "delivery" | "account" | "other";
