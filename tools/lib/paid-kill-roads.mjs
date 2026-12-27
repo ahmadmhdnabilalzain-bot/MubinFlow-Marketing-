@@ -212,7 +212,7 @@ const sitePicture = async ({ jobs, work, http }) => {
     ask: stepAsk(seat), image: (a) => makeImage(a, { http,
       check: { notes: [], sections: [] } }) })['website-concept-pictures'];
   const got = await make({ file, jobNumber: JOB,
-    order: JSON.parse(fs.readFileSync(file, 'utf8')) });
+    piece: 'website-concept-pictures', order: JSON.parse(fs.readFileSync(file, 'utf8')) });
   if (got.ok === false) throw new Error(got.message);
 };
 
