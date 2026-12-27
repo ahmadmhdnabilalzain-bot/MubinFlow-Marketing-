@@ -14,11 +14,16 @@ const sent = (c: MarketingClientChange) => c.about.type === "document"
 
 type Part = ReturnType<typeof sent>[number];
 
+/** Sent back and not taken up: a later version of it says a maker did. */
 async function stillBack(store: MarketingStore, client: string, p: Part) {
   const l = await store.list(client, "document", (d) =>
-    d.envelope.artifact === p.artifact && d.envelope.version === p.version
-    && d.key === p.key && d.envelope.status === "changes-requested");
-  return l.ok && l.records.length > 0;
+    d.envelope.artifact === p.artifact && d.key === p.key);
+  if (!l.ok) return false;
+  const was = l.records.map((r) => r.record).find((d) =>
+    d.envelope.version === p.version
+    && d.envelope.status === "changes-requested");
+  return !!was && !l.records.some((r) => r.record.period === was.period
+    && r.record.envelope.version > p.version);
 }
 
 const made = (steps: readonly MarketingStep[], p: Part) => steps.some((s) =>
