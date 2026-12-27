@@ -14534,7 +14534,7 @@
   },
   {
    "id": "org/client-arabic/held.json",
-   "rules": 49,
+   "rules": 50,
    "kinds": "all",
    "words": [
     "\"store: group, then key. English only, never Arabic ",
@@ -43444,8 +43444,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-cut.test.ts",
-    "packages/worker-service/tests/ads-dates-cut.test.ts"
+    "packages/worker-service/tests/ads-closing-asks.test.ts",
+    "packages/worker-service/tests/ads-cut.test.ts"
    ]
   },
   {
@@ -44360,8 +44360,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-decisions-replies.test.ts",
-    "packages/worker-service/tests/ads-forecast.test.ts"
+    "packages/worker-service/tests/ads-closing-asks.test.ts",
+    "packages/worker-service/tests/ads-decisions-replies.test.ts"
    ]
   },
   {
