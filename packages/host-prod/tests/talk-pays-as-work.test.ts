@@ -5,6 +5,7 @@ import {
   marketingFixture, marketingSpendGate, marketingStepGate,
 } from "@payroll/marketing/marketing";
 import { spendGates } from "@payroll/marketing-worker-service";
+import { BUILD_DONE, serviceHost } from "../src";
 import { CLIENT } from "./kit";
 import { world } from "./social-world";
 
@@ -14,7 +15,7 @@ const ORDER = "2026-12-20-31d", UNPAID = "2027-03-01-31d";
 const TODAY = "2026-12-07-1d";
 const AT = "2026-12-07T09:00:00.000Z";
 
-async function ran(work: string, state = "paid") {
+async function filed(work: string, state = "paid") {
   const w = await world({ pay: true, brief: false });
   const store = w.h.ports.store;
   const l = await store.list(CLIENT, "signup-order");
@@ -39,6 +40,11 @@ async function ran(work: string, state = "paid") {
   await put("task" as never, { ...task, id: ASKED, key: "talk-1",
     agent: "creative-director", artifact: "consult", step: "start",
     period: TODAY });
+  return { h: w.h, store };
+}
+
+async function ran(work: string, state = "paid") {
+  const { store } = await filed(work, state);
   const walk = marketingSpendGate(store);
   const gate = async (id: string, artifact: string) => (await
   marketingStepGate(store, walk, { client: CLIENT, period: TODAY,
@@ -63,5 +69,19 @@ describe("a talk pays as its work", () => {
   }, 60_000);
   it("lets no maker run pass that did not before", async () => {
     expect((await ran(ORDER)).maker).toBe(false);
+  }, 60_000);
+  it("tells the team of the held talk once", async () => {
+    const { h } = await filed(UNPAID);
+    for (let n = 0; n < 2; n += 1) {
+      await serviceHost(h, BUILD_DONE).walk({ client: CLIENT, period: TODAY,
+        owner: "o", parallel: 1, maxRuns: 9, periodRuns: 99 } as never);
+    }
+    const box = await h.ports.notify.list(CLIENT, { kind: "operator" });
+    const tasks = await h.ports.store.list(CLIENT, "task",
+      (t) => t.blockedReason === "payment");
+    const held = tasks.ok ? tasks.records.map((t) => t.record.id) : [];
+    expect(held).toHaveLength(1);
+    expect(box.ok ? box.items.map((i) => i.refersTo) : [])
+      .toEqual([held]);
   }, 60_000);
 });
