@@ -51,7 +51,10 @@ export function releasePaid(matter, dir = paidJobsDir()) {
   try {
     const rec = open.rec;
     if (rec && !rec.job && !rec.saved) {
-      open.put({ released: true, failed: MOST_FAILED - 1 });
+      // whose it is stays on the record: it is found by it, take and all
+      const { home: of, how, place, piece, placed, asked } = rec;
+      open.put({ home: of, how, place, piece, placed, asked,
+        released: true, failed: MOST_FAILED - 1 });
     }
   } finally {
     open.done();

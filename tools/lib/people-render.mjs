@@ -73,8 +73,8 @@ export async function renderPeople({ model, size, prompt, ratio, uploads,
     sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
     references: [], planId, checklist: files,
     // a released take's own name, and the place and take it is made in
-    ...((work || placeNow()) && { work: [work, placeNow()
-      && `${placeNow()}|${step}`].filter(Boolean).join('|') }),
+    // (a release is one grant whatever number the loop gives its take)
+    ...((work || placeNow()) && { work: work ?? `${placeNow()}|${step}` }),
     ...(d.http ? {} : { jobs: paidJobsDir() }) };
   const got = await u.withUsage({ actions: ACTIONS, job, step,
     role: 'generation-specialist',
