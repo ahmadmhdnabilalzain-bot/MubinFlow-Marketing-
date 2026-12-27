@@ -16,7 +16,7 @@ import {
   AnswerLost, StartRefused, type AdsBuilt, type AdsMend, type AdsMoneyApproval,
   type AdsPlatform, type AdsPorts, type AdsSeen,
 } from "./ads-ports";
-import { COLL, type AdsState } from "./ads-core";
+import { COLL, gulfDate, type AdsState } from "./ads-core";
 import type { JobEnv } from "./jobs";
 import type { ServiceRecords } from "./records";
 
@@ -33,6 +33,11 @@ export type Switch = { client: string; order: string;
   observed: AdsSeen;
   /** Stored before a start; cleared when the platform says otherwise. */
   starting?: string;
+  /** The first day its dates are good for: not started after it. */
+  from?: string;
+  /** A start was sent and the platform has not said since whether it
+   * runs: neither live nor paused, UNKNOWN. */
+  sent?: string;
   /** When it first counted as live. */
   ran?: string;
   /** We asked a pause and have not seen it live since. */
@@ -116,12 +121,23 @@ async function read(p: Doors, s: Switch): Promise<AdsSeen> {
     .catch((): AdsSeen => "unknown");
 }
 
+/** A platform may read "paused" for a while after it took a start. */
+const LAG_MS = 10 * 60_000;
+
+/** Nothing of it is moved or sent again while this is so. */
+export const unsure = (s: Switch) => s.sent !== undefined && !s.ran;
+
 /** A reading that says something replaces what was held. */
 function observe(s: Switch, seen: AdsSeen, at: string) {
   if (seen === "unknown") return;
   s.observed = seen;
-  if (seen === "live") s.ran ??= at;
-  else delete s.starting;
+  if (seen === "live") {
+    s.ran ??= at;
+    delete s.sent;
+    return;
+  }
+  delete s.starting;
+  if (s.sent && Date.parse(at) - Date.parse(s.sent) >= LAG_MS) delete s.sent;
 }
 
 /** What is wanted is written by `want`, at any time: another run's
@@ -132,6 +148,7 @@ async function caughtUp(e: JobEnv, s: Switch) {
     switchKey(s.client, s.order, s.built.campaignId));
   if (!now) return;
   s.holds = now.holds;
+  if (now.from !== undefined) s.from = now.from;
   if (now.approval) s.approval = now.approval;
   else delete s.approval;
   if (now.unlinked && s.observed !== "live") s.unlinked = now.unlinked;
@@ -143,11 +160,17 @@ async function call(e: JobEnv, p: Doors, s: Switch,
   if (s.intent?.do !== to) s.intent = { do: to, id: randomUUID() };
   await caughtUp(e, s);
   if (to === "live" && wanted(s) !== "live") return;
+  if (to === "live" && unsure(s)) return;
+  // days already running out: the order moves them first, then starts
+  if (to === "live" && !s.ran && s.from !== undefined
+    && gulfDate(at) > s.from) return;
   // nothing of ours starts while the client's lower budget is not met
   if (to === "live" && (await e.records.get<AdsState>(COLL,
     `${s.client}/${s.order}`))?.overBudget) return;
-  if (to === "live") s.starting ??= at;
-  else s.paused ??= at;
+  if (to === "live") {
+    s.starting ??= at;
+    s.sent = at;
+  } else s.paused ??= at;
   await keep(e, s);
   let done = false, lost = false;
   try {
@@ -165,6 +188,7 @@ async function call(e: JobEnv, p: Doors, s: Switch,
       // refused before the platform was asked: nothing is starting
       s.refused = { mend: x.mend, why: x.message };
       delete s.starting;
+      delete s.sent;
     }
     lost = x instanceof AnswerLost;
   }

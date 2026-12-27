@@ -15,7 +15,9 @@ import type { JobEnv } from "./jobs";
 /** `place` is `link`, `plan`, `make` or `build-<platform>`. */
 export type AdsAsk = { n: number; go: number; row?: true;
   /** A call begun and not heard of: the process may have died in it. */
-  open?: true };
+  open?: true;
+  /** The days the row asks a person to set by hand. */
+  dates?: { startDate: string; endDate: string } };
 
 const START = "ads-ask ";
 
@@ -70,7 +72,8 @@ export async function mayAsk(r: AdsRun, place: string, again = true,
     delete a.row;
     return "go";
   }
-  if (row.closedAt || row.answer?.reply?.do === "stop") return "held";
+  if (row.closedAt) return await checked(r, place, row, again);
+  if (row.answer?.reply?.do === "stop") return "held";
   const goOns = row.goOns ?? 0;
   if (goOns <= a.go) return "held";
   // kept by `begin`, in the one write that marks the try as started
@@ -78,14 +81,32 @@ export async function mayAsk(r: AdsRun, place: string, again = true,
   return "goOn";
 }
 
+/** A person marked the row settled: that buys one real check, and the
+ * same row opens again if the thing still fails. Where a call could make
+ * a thing twice (`again` false) nothing is called and it opens at once. */
+async function checked(r: AdsRun, place: string,
+  row: { closedWhy?: string | undefined }, again: boolean):
+  Promise<"go" | "held"> {
+  const a = askOf(r, place);
+  if (row.closedWhy === undefined && !again) {
+    await noAnswer(r, place, "marked settled, and still not done", true);
+    await keepAsks(r);
+    return "held";
+  }
+  delete a.row;
+  return "go";
+}
+
 /** Reads and sums that cost nothing are never held back. */
 const FREE = ["link", "plan"];
 
 const WHAT: Record<string, string> = {
-  link: "the client's ad accounts are not read",
+  link: "the ad accounts step is not done",
   plan: "the plan is not made", make: "the ads are not made" };
 const what = (place: string) => WHAT[place]
-  ?? `the ${place.slice("build-".length)} campaign is not confirmed built`;
+  ?? (place.startsWith("dates-")
+    ? `the ${place.slice("dates-".length)} campaign's days are not moved`
+    : `the ${place.slice("build-".length)} campaign is not confirmed built`);
 
 /** A begun call brought nothing. After the last one, or at once where
  * calling again could make a thing twice (`now`), the one row. */
@@ -164,6 +185,8 @@ export async function watched<T>(r: AdsRun, place: "link" | "plan",
     else {
       const a = askOf(r, place);
       a.n += 1;
+      // a row a person settled is no row: the check has just failed
+      if (a.row && (await rowOf(r, place))?.closedAt) delete a.row;
       if (!a.row && a.n >= MARKETING_TALK_ASKS) {
         await noAnswer(r, place, String((x as Error).message), true);
       }
