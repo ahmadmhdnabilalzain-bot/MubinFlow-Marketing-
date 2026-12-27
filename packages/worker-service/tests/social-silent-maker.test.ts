@@ -11,18 +11,21 @@ import type { SocialPiece } from "../src/social-order-types";
 
 type Row = { subject: string; closedAt?: string };
 
-function world() {
-  const s = stub({}, { count: 2 });
+function world(count = 2, how: "away" | "refused" = "away") {
+  const s = stub({}, { count });
   let down = true, buys = 0, tries = 0;
   const make = s.ports.makeSet;
-  const art = (p: SocialPiece) => ({ ...p, standIn: down });
+  // out of reach: the ask never leaves, and nothing is bought
+  const art = (p: SocialPiece) => ({ ...p, standIn: down,
+    unsent: down && how === "away" });
   s.ports.makeSet = async (...a) => {
     const made = await make(...a);
     return made.ok ? { ...made, pieces: made.pieces.map(art) } : made;
   };
   s.ports.remake = async (_c, _o, p) => {
     tries += 1;
-    if (!down) buys += 1;
+    // a refused take was bought all the same
+    if (!down || how === "refused") buys += 1;
     return art(p);
   };
   const r = rig(s);
@@ -84,4 +87,23 @@ describe("a silent picture maker, then back", () => {
       expect(await w.shown()).toBe(2);
       expect(await w.rows()).toHaveLength(2);
     });
+
+  it("buys nothing over forty days while it is out of reach", async () => {
+    const w = world(1);
+    await w.days(40);
+    expect([w.count().buys, (await w.rows()).length]).toEqual([0, 1]);
+    w.back();
+    await w.days(5);
+    expect([w.count().buys, await w.shown(), (await w.rows()).length])
+      .toEqual([1, 1, 1]);
+  }, 60_000);
+
+  it("buys three in all where every take is refused, then waits",
+    async () => {
+      const w = world(1, "refused");
+      await w.days(40);
+      // the first make and two more
+      expect([1 + w.count().buys, (await w.rows()).length]).toEqual([3, 1]);
+      expect(await w.shown()).toBe(0);
+    }, 60_000);
 });

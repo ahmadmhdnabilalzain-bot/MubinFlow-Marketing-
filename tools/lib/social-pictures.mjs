@@ -7,6 +7,7 @@
 // piece says so (`standIn`), the zip names the file `-standin`, and
 // the refusal is returned so the run can file it. `--pictures` of
 // tools/social-order-scenario.mjs runs this step again on its own.
+import { neverSent } from './paid-pictures.mjs';
 import { asPiece, pieceAt } from './paid-piece.mjs';
 import { placeNow } from './paid-place.mjs';
 import { paidJobsDir } from './paid-jobs.mjs';
@@ -202,6 +203,8 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
 const failed = (e) => {
   if (e?.held) throw e;
   return { ok: false, why: String(e?.message ?? e),
+    // surely never left: nothing was bought for this try
+    ...(neverSent(e) ? { unsent: true } : {}),
     ...(e?.underAge ? { underAge: true } : {}) };
 };
 
@@ -257,6 +260,7 @@ export async function pictureOrStandIn(o) {
   return r.ok ? { bytes: r.bytes, standIn: false,
     ...(r.stored && { stored: r.stored }) }
     : { bytes: standInPng(), standIn: true, why: r.why,
+      ...(r.unsent ? { unsent: true } : {}),
       ...(r.underAge ? { underAge: true } : {}) };
 }
 

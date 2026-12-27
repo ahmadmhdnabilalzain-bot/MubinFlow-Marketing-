@@ -35,6 +35,7 @@ const SEAT = "account-manager";
 export const plain = (p: SocialPiece): SocialPiece => ({ id: p.id, kind: p.kind,
   platform: p.platform, day: p.day, caption: { ...p.caption },
   files: [...p.files], standIn: p.standIn,
+  unsent: p.unsent,
   ...(p.film ? { film: { ...p.film } } : {}),
   ...(p.design ? { design: { ...p.design } } : {}),
   ...(p.hashtags ? { hashtags: [...p.hashtags] } : {}),
