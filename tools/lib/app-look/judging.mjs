@@ -4,7 +4,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { shotFiles } from './brief.mjs';
-import { GROUPS, cssOf, lookShas, makePart, PARTS } from './build.mjs';
+import { GROUPS, cssOf, lookShas, makePart, PARTS, screensVersion }
+  from './build.mjs';
 import { captureShots, screenList, shotsOf } from './capture.mjs';
 import { clearCarried, heldFaults } from './carried.mjs';
 import { baselineOf, faultsOf, measure, returnsOf } from './checks.mjs';
@@ -61,12 +62,13 @@ export async function approved(ctx, rows, make = remade) {
       sha(JSON.stringify(first)).slice(0, 8)}`, channel: 'app-look',
     opener: DIRECTOR, answerer: MAKER, look, up, save: store.save,
     points: first.length ? first : [owed.question],
-    material: () => JSON.stringify(now),
+    material: () => JSON.stringify({ shots: now,
+      css: screensVersion(ctx.file) }),
     remake: async (list) => {
       now = await make(ctx, part, ids, list);
       // the work is the stylesheets: the capture's rows hold no picture,
       // so a change of look alone would read as nothing new
-      return { version: lookShas(ctx.file).join(), file: `screens ${part}` };
+      return { version: screensVersion(ctx.file), file: `screens ${part}` };
     } });
     const talk = await passed(o, mended);
     returned.push(part);
@@ -121,7 +123,7 @@ async function mended(ctx) {
       row: { file: ctx.file, order: ctx.order.job },
       remake: async (list) => {
         await makePart(ctx, 'system', list);
-        return { version: lookShas(ctx.file).join() };
+        return { version: screensVersion(ctx.file) };
       } });
     return { points, talks: store.talks };
   } catch (e) {

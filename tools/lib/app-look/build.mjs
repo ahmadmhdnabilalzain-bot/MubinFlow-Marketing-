@@ -31,6 +31,11 @@ export const cssOf = (file) => PARTS.map((p) => partFile(file, p))
   .join('\n');
 export const lookShas = (file) => PARTS.map((p) => partFile(file, p))
   .filter((f) => fs.existsSync(f)).map((f) => sha(fs.readFileSync(f)));
+/** The version of the screens a talk is about: every file the maker may
+ * change is one of these stylesheets (a font or picture it brings is
+ * written into them; loading from outside is refused), and nothing the
+ * capture makes counts. */
+export const screensVersion = (file) => lookShas(file).join();
 
 const SYSTEM = 'You are the agency\'s senior product and motion designer, '
   + 'writing production CSS for an app that already works (Tailwind 4 '
