@@ -15,7 +15,7 @@ import {
   marketingTalkWaits, type MarketingTalk,
 } from "@payroll/engine/marketing";
 import { marketingTalkReleased, marketingTalkWoken, marketingJobSeen,
-  marketingTalksHeldTold }
+  marketingTalksHeldTold, marketingTalkRowsDone }
   from "@payroll/marketing/marketing";
 import {
   GATE, readCreative, type PanelRead, type Read,
@@ -249,6 +249,8 @@ export async function talkedAds(o: AdsTalkRun,
         o.order);
       throw e;
     });
+    await marketingTalkRowsDone(o.env.host.ports.store, o.client,
+      [state.talks[i]!], o.now());
   }
   return state;
 }

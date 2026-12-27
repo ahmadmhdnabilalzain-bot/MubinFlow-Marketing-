@@ -12,6 +12,7 @@ import {
 import type {
   MarketingStore, MarketingStoreOps,
 } from "../ports/store";
+import { marketingLaterHold } from "./talk-rows";
 
 /** An alarm on a read that kept failing has a subject starting so. */
 export const MARKETING_UNREAD = "unread ";
@@ -131,7 +132,7 @@ Promise<boolean> {
   const subject = typeof named === "string" ? named : named.subject;
   const ofTalk = typeof named === "string" ? undefined : named.talk.id;
   const first = await firstHold(store, client, subject);
-  const alarm = MarketingAlarm.parse({ client, kind: "talk-held", subject,
+  const built = MarketingAlarm.parse({ client, kind: "talk-held", subject,
     raisedAt: first?.raisedAt ?? at,
     answerBy: first?.answerBy ?? marketingAnswerBy(at),
     figures,
@@ -140,6 +141,7 @@ Promise<boolean> {
     ...waitsOn ? { waitsOn } : {}, ...cause ? { cause } : {},
     ...asked ? { asked } : {}, ...order ? { order } : {},
     ...matter ? { matter } : {} });
+  const alarm = await marketingLaterHold(store, client, built);
   const w = await store.create(client, "alarm", alarm);
   if (w.ok) return true;
   if (w.code !== "exists") return false;
