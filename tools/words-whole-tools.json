@@ -1,5 +1,14 @@
 [
   {
+    "who": ["a test harness's child output in its own error message;",
+      "the developer running that test, never a client or a seat"],
+    "files": [
+      "lib/paid-kill-testkit.mjs",
+      "lib/paid-reader-testkit.mjs",
+      "lib/paid-rulings-testkit.mjs"
+    ]
+  },
+  {
     "who": ["a program's log tail, no one's words; the run's operator"],
     "files": [
       "lib/bed-duck.mjs",

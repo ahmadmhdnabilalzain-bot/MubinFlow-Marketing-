@@ -23,6 +23,7 @@ export const WAITING = {
 const road = (maker, ...work) => ({ maker, work });
 const TAKE = /The manager ruled on your piece/;
 const WRITER = /your document cannot stay as it is/;
+const REWORKS = /what you wrote cannot stay as it is/;
 
 export const ROADS = {
   'approval-consult': road(/"copy-deliverable",\[/, 'the first draft'),

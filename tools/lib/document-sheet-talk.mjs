@@ -28,9 +28,17 @@ const fact = (v) => (v && typeof v === 'object' && !Array.isArray(v)
   ? v : saidWords(v));
 
 /** The second reader's answer, both lists said (strict-answer.mjs). */
-export const readSheetCheck = (said) => readFaultLists(said,
+const readLists = (said) => readFaultLists(said,
   ['lost', 'wrong'], { rows: { lost: fact, wrong: wholeOf },
     keys: ['leftOut', 'facts', 'words'] });
+
+/** `words`, the one key allowed beside the lists, is text or nothing. */
+export function readSheetCheck(said) {
+  const got = readLists(said);
+  const words = got.value?.words;
+  return words === undefined || typeof words === 'string' ? got
+    : { kind: 'unreadable', why: '"words" is not text' };
+}
 
 /** The reader's answer as taken, asked again where it cannot be read; a
  * sheet nobody read is never filed. */

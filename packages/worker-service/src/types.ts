@@ -15,6 +15,7 @@ export type WalkRequest = {
   parallel: number;
   /** Most agent runs in this walk. */
   maxRuns: number;
+  periodRuns?: number;
   /** Asked before a step that spends; an unpaid period holds it. A host
    * hands it to the orchestrator as `maySpend`. */
   maySpend?: (client: string, period: string) =>
