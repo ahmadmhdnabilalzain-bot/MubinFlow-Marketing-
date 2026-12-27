@@ -4,6 +4,7 @@
 // every card still open in a round.
 import { saidWords } from './strict-answer.mjs';
 import path from 'node:path';
+import { keptRefused } from './lift-gate.mjs';
 import { atHome } from './talk-home.mjs';
 import { ruledText } from './talk-state.mjs';
 import { KEEP } from './concept-select.mjs';
@@ -139,7 +140,9 @@ export async function talkCards(ranked, notes, first, tools, d, talks) {
     const faults = faultsOf(state, id);
     // a ruling settles the ranker's judgement: never a gate's refusal,
     // nor a card nobody scored
-    const accepted = !state.gone.has(id) && !scoreless(state, id)
+    const kept0 = faults.length && talk && keptRefused(talk,
+      { dir: d.jobsRoot && path.join(d.jobsRoot, d.job), job: d.job });
+    const accepted = !kept0 && !state.gone.has(id) && !scoreless(state, id)
       && (!ruling || talk.stands === true || Boolean(talk.acted))
       && (ruling && talk.stands === true || !faults.length);
     if (accepted) {

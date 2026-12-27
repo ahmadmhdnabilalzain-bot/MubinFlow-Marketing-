@@ -23,6 +23,9 @@ import { spendGates, type WalkGate } from "./spend-gate";
 import { serviceSettings, type ServiceSettings } from "./settings";
 import { statusKeeper } from "./status";
 import type { JobPorts, ServiceHost } from "./types";
+import {
+  marketingKeptAll, marketingUnreadTell,
+} from "@payroll/marketing/marketing";
 import { clientReads, WALK } from "./client-unread";
 import {
   periodOf, readWork, runsIn, runsOn, type ClientWork,
@@ -95,8 +98,15 @@ export function createService(o: ServiceOptions) {
 
   async function walkOne(w: ClientWork, slots: Slots, p: number,
     report: TickReport, now: { at: string; date: string }) {
-    const today = (await runsOn(host.ports, w.client, now.date))
-      ?? settings.runsPerDay;
+    const today = await runsOn(host.ports, w.client, now.date);
+    // uncountable is not the day's limit: its own row tells the manager
+    if (today === null) {
+      const store = host.ports.store;
+      await marketingKeptAll(store, w.client, "agent-run");
+      await marketingUnreadTell(store, w.client, now.at);
+      report.waiting.push({ client: w.client, why: "runs-unread" });
+      return;
+    }
     const left = settings.runsPerDay - today;
     if (left <= 0) {
       report.waiting.push({ client: w.client, why: "daily-runs" });

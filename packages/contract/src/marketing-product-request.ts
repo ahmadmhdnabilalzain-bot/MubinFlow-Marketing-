@@ -40,7 +40,14 @@ export const MarketingClientChange = z.strictObject({
         version: z.number().int().min(1),
         key: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9-]{0,79}$/)
           .optional(),
-        signOff: MarketingEnvelope.shape.signOff }))
+        signOff: MarketingEnvelope.shape.signOff,
+        /** A released part's standing, kept: it stands again, whole, if
+         * the maker changes nothing, and stays as history if it does. */
+        stood: z.strictObject({
+          status: MarketingEnvelope.shape.status,
+          release: MarketingEnvelope.shape.release,
+          clientApproval: MarketingEnvelope.shape.clientApproval,
+        }).optional() }))
         // bound: rule: the piece and its copy
         .max(2).optional() }),
     z.strictObject({ type: z.literal("document"),
@@ -72,12 +79,20 @@ export const MarketingPostAnswer = z.strictObject({
   client: MarketingClientId,
   id: MarketingId,
   unchanged: z.array(z.strictObject({ artifact: MarketingArtifactId,
-    reason: marketingData(300) }))
+    reason: z.string().min(1) }))
     // bound: rule: the piece and its copy
     .max(2),
   givenBack: z.boolean(),
+  /** The manager settled it: the post stands, and the client reads why. */
+  asItWas: z.strictObject({ at: Timestamp,
+    /** Only what the manager wrote for the client to read. */
+    reason: z.string().min(1).optional() }).optional(),
 });
 export type MarketingPostAnswer = z.infer<typeof MarketingPostAnswer>;
+
+/** What a client reads over the reason a change was not made. */
+export const MARKETING_AS_IT_WAS_LINE =
+  marketingClientLine("request-routing.asItWas");
 
 /** What a client reads when a change is past the allowance: the page
  * shows this line, and the account manager is told they read it. */

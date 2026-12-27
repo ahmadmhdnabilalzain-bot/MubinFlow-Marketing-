@@ -11,6 +11,10 @@
   "request-routing": {
    "pastAllowance": [
     "Your changes are used up. Our team has your request."
+   ],
+   "asItWas": [
+    "We have not made this change, so it stays as it was. ",
+    "Our team can tell you more."
    ]
   },
   "brand-guide": {

@@ -66,6 +66,8 @@ function whom(i) {
 
 /** The task text of one call. */
 export function taskOf(i, doc) {
+  // the two seats of a "stands" are asked in their own words (lift-ask)
+  if (i.kind === 'lift') return i.task;
   const seen = (i.positions ?? []).map((p) => `${p.seat} ${p.kind}: `
     + `${(p.reasons ?? []).join('; ')}`).join('\n');
   const [head, form] = TALK[i.kind]?.(i)

@@ -45,6 +45,8 @@ const MOVES = [
     ...ClientApproval.shape }),
   z.strictObject({ kind: z.literal("client-return"),
     name: text(1, 80), role: text(1, 120), date }),
+  z.strictObject({ kind: z.literal("post-return"),
+    name: text(1, 80), role: text(1, 120), date }),
   z.strictObject({ kind: z.literal("source-corrected"), by, date,
     reason: text(1, 300) }),
   z.strictObject({ kind: z.literal("release"), by: text(1, 80), date,

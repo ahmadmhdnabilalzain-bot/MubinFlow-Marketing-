@@ -2,6 +2,7 @@
 // director's judgement of a maker's work is one talk, kept beside the
 // review files. A returned work stays open until the director passes a
 // new version, or the ruling after three returns settles it.
+import { closeSentBack } from './sent-back.mjs';
 import { fileWork } from './ruling-case.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -15,7 +16,9 @@ import { fileOf, newTake, noteTake, pieceRulings }
   from './media-take.mjs';
 import { accepted, returnedPrint, WITHDRAW_NOTE }
   from './media-withdrawal.mjs';
-import { cannotLift, findingsOf, FINDINGS_NOTE } from './may-lift.mjs';
+import { whyRefused } from './lift-gate.mjs';
+import { FINDINGS_NOTE, findingsOf, hardByReviewer }
+  from './may-lift.mjs';
 import { orderText, workRead } from './ruled-order.mjs';
 import { agentSeat } from './talk-seats.mjs';
 import { atHome } from './talk-home.mjs';
@@ -43,18 +46,18 @@ export const returnedBy = (text) => ([...text.matchAll(
   /^\W*Verdict:\s*(pass|returned)\W*$/gim)].at(-1)?.[1] ?? 'returned')
   .toLowerCase() === 'returned';
 
-/** True where the review's last verdict line says it is not passed. */
-const returnedSaid = (text) => /^(returned|changes-asked)$/i.test([
-  ...text.matchAll(
-    /^\W*Verdict:\s*(pass|approved|returned|changes-asked)\W*$/gim)]
-  .at(-1)?.[1] ?? '');
+/** Ruled "stands" and nothing lifted (lift-ask.mjs): still held. */
+const held = (t) => t?.state === 'confirmed' && t.stands === true
+  && t.lifted !== true;
 
 /** The line of a review that passed with nothing ever refused. */
 const NO_TALK = 'none nothing-refused';
 
+const stateOf = (t) => (held(t) ? 'unlifted' : t.state);
+
 /** The footer line that says where the review's talk stands. */
 export const talkLine = (talk) => (talk ? `Talk: ${talk.id} ${
-  !talk.acted && ruledStop(talk) ? 'stopped' : talk.state}\n`
+  !talk.acted && ruledStop(talk) ? 'stopped' : stateOf(talk)}\n`
   : `Talk: ${NO_TALK}\n`);
 
 /** The text kept at `file`, null where there is none. */
@@ -100,8 +103,8 @@ export async function mediaTalk({ a, text, returned, say }) {
   // the print of the bytes the judges are shown, taken before any ask
   const shown = a.shown ?? takeOf(a.media);
   dropRows(a, file, own);
-  // the manager is told what their word cannot lift
-  const hard = returned ? cannotLift(findingsOf(text)) : '';
+  // the manager is told, before ruling, what no word of theirs lifts
+  const hard = returned ? hardByReviewer(findingsOf(text)) : '';
   const lines = hard ? `${text.trim()}\n${hard}` : text.trim();
   const files = a.media.map((f) => path.basename(f)).join(', ') || a.step;
   const old = nameless(talks, a);
@@ -131,8 +134,14 @@ export async function mediaTalk({ a, text, returned, say }) {
   const spent = `${mark}-hard`;
   const before = latestTalk(talks, base);
   // only once that talk is closed: an unconfirmed one still asks for its yes
-  const same = hard && before?.stands === true && before.state === 'confirmed'
+  const same = held(before)
     && textAt(spent, 'lifted-nothing mark') === shown;
+  // handed back, and another take that the judge passes: judged fresh
+  if (before && !returned
+    && textAt(spent, 'lifted-nothing mark') !== shown) {
+    closeSentBack(talks, (t) => t.id === before.id, 'a new take',
+      a.order);
+  }
   const talk = same ? before : await judgeTalk(talks, {
     base, channel: 'media-review',
     opener: a.role, answerer: a.maker, event: 'opener',
@@ -143,7 +152,7 @@ export async function mediaTalk({ a, text, returned, say }) {
     // the judge's own words only: what code adds is shown, never said by it
     look: async () => ({ settled: !returned, words: text.trim() }),
     up: upSeats(say, newTake(mark, a, say, lines, rulings)), save });
-  const unlifted = hard && talk?.stands === true ? hard : '';
+  const unlifted = held(talk) ? whyRefused(talk.id) : '';
   if (unlifted) {
     fs.mkdirSync(path.dirname(spent), { recursive: true });
     fs.writeFileSync(spent, shown);
@@ -153,23 +162,20 @@ export async function mediaTalk({ a, text, returned, say }) {
     accepted(back, shown);
   }
   if (!unlifted) dropRows(a, file, own);
-  const asked = `${mark}-ask-${fileOf(talk?.id ?? '')}`;
+  // one ask a ruling, and one more for each release after the first
+  const freed = talk?.turns.filter((x) => x.released).length ?? 0;
+  const asked = `${mark}-ask-${fileOf(talk?.id ?? '')}${
+    freed > 1 ? `-${freed}` : ''}`;
   return { talk, unlifted,
     line: `${await owedWith(talk, a, say, asked, lines)}${talkLine(talk)}` };
 }
 
 /** Why a review file's talk still holds its step, or ''. The talk line
- * is the file's last line; a file without one is refused. `record`: the
- * review's own, filed beside it. */
-export function reviewTalkFault(text, record) {
+ * is the file's last line; a file without one is refused. */
+export function reviewTalkFault(text) {
   const m = /(?:^|\n)Talk: (\S+) (\S+)\s*$/.exec(text);
   if (!m) return 'the review file has no Talk: line';
-  if (`${m[1]} ${m[2]}` === NO_TALK) return '';
-  // whatever way its talk ended, a returned review keeps what is hard
-  if (m[2] === 'confirmed') {
-    return returnedSaid(text.slice(0, m.index))
-      ? cannotLift(record?.findings) : '';
-  }
+  if (`${m[1]} ${m[2]}` === NO_TALK || m[2] === 'confirmed') return '';
   return m[2] === 'stopped' ? `the ruling of talk ${m[1]} stops the work`
     : `talk ${m[1]} is ${m[2]}, not confirmed`;
 }

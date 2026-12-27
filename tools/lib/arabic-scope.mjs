@@ -22,6 +22,10 @@ const F = (at, why) => ({ at, kind: 'fixed', why });
 
 export const RULES = [
   G('org/client-arabic/', 'the store client code reads (group files)'),
+  M('packages/contract/src/marketing-internals.ts',
+    'Arabic marks a word is cut by; never shown'),
+  M('tools/lib/lift-ask.mjs', 'the marks a review is split by; never shown'),
+  S('tools/lib/had-testkit.mjs', 'made-up praise of the stand-in seats'),
   G('apps/web/src/messages/', 'the app messages and their records'),
   M('tools/lib/five-services-allowed.json',
     'lines the five-services scan lets stand; never shown'),
@@ -201,7 +205,6 @@ export const RULES = [
     'words a client asks a language with; never shown'),
   S('tools/lib/social-order-next-cases.mjs', 'stand-in cases of a test'),
   S('tools/talk-probes/arabic-pass.mjs', 'stand-in seats of a test'),
-  S('tools/talk-probes/renewed.mjs', 'stand-in seats of a test'),
   S('tools/lib/social-order-seams-cases.mjs', 'test cases'),
   S('tools/lib/social-carousel-cases.mjs', 'test cases'),
   S('tools/lib/social-carousel-path-cases.mjs', 'test cases'),

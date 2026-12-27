@@ -7,7 +7,9 @@ export type PostView = {
    * sent it back. */
   version: number;
   /** What the client said each time, oldest first. */
-  returned: { words: string; at: string }[];
+  returned: { words: string; at: string;
+    /** The change was not made; `why` only as written for the client. */
+    asItWas?: { why?: string } }[];
   /** Its maker has it back; else our team has it. */
   withMaker?: boolean;
   /** The month is not paid: the film, pictures and caption are kept
