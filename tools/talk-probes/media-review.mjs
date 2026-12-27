@@ -65,10 +65,10 @@ export default async function probe() {
   // closed by both, the judgement held, until a new make passes
   let verdict = 'returned';
   let take = 'a take';
-  const held = { words: 'unlifted|ruling of talk .* stops|cannot lift this',
+  const held = { words: 'unlifted|ruling of talk .* stops|cannot lift this|not acted on',
     rows: [{
     matter: 'J1/pictures/media-review:item-1@9dcdf8802bad', talk: true,
-    says: 'a ruling of "stands" lifts nothing here' }], asks: [2, 1],
+    says: 'lifts nothing here|was not lifted and is to be met' }], asks: [2, 1],
   open: 0 };
   // released and asked afresh, the second side is asked twice as well
   endsHeld({ stop: held, late: { ...held, asks: [2, 2] }, quiet: held },

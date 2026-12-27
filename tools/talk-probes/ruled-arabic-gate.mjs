@@ -38,8 +38,9 @@ export default async function probe() {
     piece: 'p' }));
   // a reader's fault is never lifted: a late yes leaves the line held, and
   // only new wording that passes frees it
-  const held = { words: 'is ruled "stands", not lifted', asks: [2, 1],
-    open: 0, rows: [{ matter: ROW, talk: true, says: 'stands' }] };
+  // not lifted: held as it is, or owed to the writer as a fault to meet
+  const held = { words: 'not lifted', asks: [2, 1],
+    open: 0, rows: [{ matter: ROW, talk: true, says: 'not lifted' }] };
   endsHeld({ stop: held, late: { ...held, asks: [2, 2] }, quiet: held },
     () => { ar = `${AR} ${AR}`; });
   // the new wording is one the reader passes
