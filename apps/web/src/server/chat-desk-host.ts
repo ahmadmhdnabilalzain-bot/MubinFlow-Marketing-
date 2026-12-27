@@ -45,16 +45,27 @@ async function alert(id: string, subject: string, message: string) {
     sends: {} });
 }
 
+/** The held row of a chat on the Account Manager's list: none beside one
+ * still open; a new one once that is answered or closed. */
+async function heldRow(client: string, talk: string, cause: string,
+  now: string) {
+  const { store } = (await kit()).ports;
+  const open = await store.list(client, "alarm", (a) =>
+    a.kind === "talk-held" && a.subject.startsWith(`chat ${talk} @`)
+    && a.answer === undefined && a.closedAt === undefined);
+  if (open.ok && open.records.length > 0) return;
+  if (!await marketingHeldAlarm(store, client, `chat ${talk} @${now}`,
+    "your chat with us",
+    `chat ${client}/${talk} keeps failing: ${cause}`.slice(0, 400), now,
+    "run")) console.error(`no held row for chat ${client}/${talk}`);
+}
+
 async function team(client: string, talk: string, cause: string) {
   console.error(`chat ${client}/${talk} keeps failing: ${cause}`);
   const k = await kit();
   const at = await k.ports.clock.now();
   const now = at.ok ? at.instant : new Date().toISOString();
-  // the one held row of this chat, on the Account Manager's list
-  if (!await marketingHeldAlarm(k.ports.store, client, `chat ${talk}`,
-    "your chat with us",
-    `chat ${client}/${talk} keeps failing: ${cause}`.slice(0, 400), now,
-    "run")) console.error(`no held row for chat ${client}/${talk}`);
+  await heldRow(client, talk, cause, now);
   const r = await k.ports.notify.put(client, { to: { kind: "operator" },
     kind: "to-read", refersTo: ["team-queue", "chat-turn"],
     idempotencyKey: marketingKeyedId("chat-turn", client,
