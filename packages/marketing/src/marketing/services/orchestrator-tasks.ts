@@ -201,6 +201,7 @@ async function sentBackStill(tx: MarketingStoreOps, client: string,
     d.envelope.artifact === task.artifact
     && d.envelope.version === task.version && d.key === task.key
     && d.envelope.status === "changes-requested");
+  // unread, the walk's own row for a failing read tells the manager
   return l.ok && l.records.length > 0;
 }
 
