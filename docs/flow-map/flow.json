@@ -1660,7 +1660,7 @@
           "calledBy": [
             "tools/lib/card-prompt-write.mjs",
             "tools/lib/pre-make.mjs",
-            "tools/lib/preview-run.mjs",
+            "tools/lib/preview-write.mjs",
             "tools/lib/rules-prompt-words.mjs"
           ],
           "runners": [
