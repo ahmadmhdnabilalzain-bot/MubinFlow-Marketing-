@@ -36,7 +36,9 @@ test('every story is walked, each part of it once', () => {
 });
 
 test('the parts together walk every point once', () => {
-  for (const of of new Set(walked.map((w) => w.of))) {
+  const counts = new Set(walked.map((w) => w.of));
+  assert.ok(counts.size > 0, 'no walk was found to check');
+  for (const of of counts) {
     const all = [...Array(of).keys()].flatMap((part) => [...Array(60)
       .keys()].flatMap((batch) => pointsFrom(part, of, batch)));
     const first = all.filter((n) => n <= 300).sort((a, b) => a - b);
