@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import held from "../../../org/client-arabic/held.json";
 import { KINDS } from "../src/lib/team-words";
 
 // Every matter a job puts on the team's queue is said in words on the
@@ -21,6 +22,9 @@ const sources = (): string[] => [
   } catch { return []; }
 });
 
+const HELD = new Set(Object.values(held.lines).flatMap((g) =>
+  Object.values(g as Record<string, string[]>).map((v) => v.join(""))));
+
 describe("the team's queue", () => {
   it("has words for every kind of matter a job files", () => {
     const filed = new Set(sources().flatMap((f) =>
@@ -29,7 +33,10 @@ describe("the team's queue", () => {
     expect([...filed].filter((k) => !KINDS[k])).toEqual([]);
     for (const [k, w] of Object.entries(KINDS)) {
       expect(w.en, k).toBeTruthy();
-      expect(w.ar, k).toMatch(/[\u0600-\u06FF]/);
+      // a line held until its Arabic passes the paid gate (LEDGER 4wa)
+      // is English in both languages; every other line has Arabic
+      if (HELD.has(w.en)) expect(w.ar, k).toBe(w.en);
+      else expect(w.ar, k).toMatch(/[\u0600-\u06FF]/);
     }
   });
 });

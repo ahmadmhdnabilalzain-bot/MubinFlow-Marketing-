@@ -8,6 +8,12 @@
   "store: group, then key. English only, never Arabic letters."
  ],
  "lines": {
+  "team-matter": {
+   "rowWaits": [
+    "A matter is still unanswered a day after it went to the ",
+    "operations manager. Read it and answer it"
+   ]
+  },
   "request-routing": {
    "pastAllowance": [
     "Your changes are used up. Our team has your request."
