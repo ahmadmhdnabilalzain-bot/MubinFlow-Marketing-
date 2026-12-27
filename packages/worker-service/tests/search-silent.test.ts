@@ -132,6 +132,48 @@ describe("a silent seat on a search order", () => {
       expect(r.asked.length).toBe(before + 1);
     });
 
+  it("the door holding the ask for later is no try either", async () => {
+    // after two silent asks the model door says so in place of asking
+    const later = () => Object.assign(new Error("This answer is held and "
+      + "is asked again later."), { held: { matter: "paid:x" } });
+    const r = rig("report", 30 * DAY, later);
+    await r.begin();
+    await r.run(0, 32 * DAY);
+    const o = await r.order();
+    expect(o.done).toContain("monthly-report");
+    expect(o.stuck).toBeUndefined();
+  });
+
+  it("an approval the talk has stopped calling is not counted either",
+    async () => {
+      // two asks with no answer, then the door holds the ask for later
+      let n = 0;
+      const door = () => (n++ < 2 ? none() : Object.assign(new Error(
+        "This answer is held."), { held: { matter: "paid:x" } }));
+      const r = rig("approve", 10 * DAY, door);
+      await r.begin();
+      await r.run(0, 5 * DAY);
+      expect((await r.order()).stuck).toBeUndefined();
+      expect((await r.order()).attempts["approval"]).toBeUndefined();
+      await r.run(5 * DAY, 12 * DAY);
+      expect((await r.order()).done).toContain("handover");
+    });
+
+  it("a clock that ran late makes up no missed asking", async () => {
+    let n = 0;
+    const door = () => (n++ < 2 ? none() : Object.assign(new Error(
+      "This answer is held."), { held: { matter: "paid:x" } }));
+    const r = rig("approve", 10 * DAY, door);
+    await r.begin();
+    // three runs an hour apart, then nothing until the next day
+    for (let day = 0; day < 13; day += 1) {
+      await r.run(day * DAY, day * DAY + 120 * MIN);
+      expect((await r.order()).stuck, `day ${day}`).toBeUndefined();
+    }
+    expect((await r.order()).done).toContain("handover");
+    expect((await r.order()).attempts["approval"]).toBeUndefined();
+  });
+
   it("a real fault is still three tries and one matter", async () => {
     const r = rig("report", 40 * DAY, () => new Error("not a verdict"));
     await r.begin();

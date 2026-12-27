@@ -7,6 +7,7 @@
 // seat called). Every word is a seat's own call: an empty one is asked
 // for three times in all, on record, and nothing is filled in; a call
 // that fails leaves the talk holding, to be taken up again.
+import { mute } from "./own-words";
 import type { MarketingSeen } from "@payroll/engine/marketing";
 import { marketingRuling } from "@payroll/contract/ruling";
 import { MARKETING_SAY_RULING, type MarketingTalkChannel }
@@ -70,7 +71,7 @@ export async function askedOf<T>(t: MarketingTalk, who: string,
   file: File): Promise<{ talk: MarketingTalk; got: T }> {
   const { talk, got } = await marketingTalkAsk(t, who, call,
     (x) => words(x).trim() !== "", at, file);
-  if (got === null) throw new Error(`${who} gave no words of its own`);
+  if (got === null) throw mute(who);
   return { talk, got };
 }
 

@@ -4,26 +4,38 @@
 // for as long as the order is open.
 import { dueAfter } from "./order-held";
 
-/** The step a seat has not answered: since when, how often asked and
- * when last. */
+/** The step a seat has not answered: since when, how often asked, when
+ * last and when next. */
 export type Quiet = { step: string; since: string; tries: number;
-  last: string };
+  last: string; next: string };
 
 /** A talk's own wake this soon after an asking is that asking again. */
 const SAME_MS = 5 * 60_000;
 
-/** True where the model door marked the fault (claude-ask.mjs `noAnswer`):
- * no answer came at all. */
-export const unanswered = (e: unknown): boolean =>
-  (e as { noAnswer?: unknown } | null)?.noAnswer === true;
+/** True where the model door says no answer was had: none came at all
+ * (claude-ask.mjs `noAnswer`), or it holds the ask to make later
+ * (paid-row.mjs `later`, a held row on the fault). Neither is a try. */
+export const unanswered = (e: unknown): boolean => {
+  const f = e as { noAnswer?: unknown; held?: unknown } | null;
+  return f?.noAnswer === true || Boolean(f?.held);
+};
 
-export const quieted = (was: Quiet | undefined, step: string,
-  at: string): Quiet => (was?.step === step
-  ? { ...was, tries: was.tries + 1, last: at }
-  : { step, since: at, tries: 1, last: at });
+/** Counted from the first silence; a late run makes no missed asking up
+ * (the job runner's rule, jobs.ts). */
+export function quieted(was: Quiet | undefined, step: string,
+  at: string): Quiet {
+  const had = was?.step === step ? was : undefined;
+  const since = had?.since ?? at;
+  const tries = (had?.tries ?? 0) + 1;
+  const after = (from: string, minutes: number) =>
+    new Date(Date.parse(from) + minutes * 60_000).toISOString();
+  const due = after(since, dueAfter(tries - 1));
+  return { step, since, tries, last: at,
+    next: Date.parse(due) > Date.parse(at) ? due : after(at, dueAfter(0)) };
+}
 
 /** True where the seat is asked at `at`: the clock is due, or a talk or a
  * person woke the step (`woken`) apart from the last asking. */
 export const quietDue = (q: Quiet, at: string, woken: boolean): boolean =>
-  Date.parse(at) - Date.parse(q.since) >= dueAfter(q.tries - 1) * 60_000
+  Date.parse(at) >= Date.parse(q.next)
   || (woken && Date.parse(at) - Date.parse(q.last) >= SAME_MS);
