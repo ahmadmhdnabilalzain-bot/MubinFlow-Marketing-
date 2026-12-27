@@ -59,10 +59,10 @@ function handOverRoad() {
     await runHandOvers(file, { 'job-number': JOB }, { ask });
     return handOverProblems(read(file)).length === 0;
   };
-  road.change = () => {
+  road.change = (n = 0) => {
     const order = read(file);
-    fs.writeFileSync(path.join(dir, 'copy.md'), 'Bread by six.');
-    order.records.push({ ...made, round: 2, kind: 'make' }, signed(2));
+    fs.writeFileSync(path.join(dir, 'copy.md'), `Bread by six.${n || ''}`);
+    order.records.push({ ...made, round: 2 + n, kind: 'make' }, signed(2 + n));
     fs.writeFileSync(file, JSON.stringify(order));
     road.clean = true;
   };
@@ -95,8 +95,8 @@ function gateRoad() {
   const through = writerGate(gate, () => ({ writer: 'copywriter', dir, say,
     job: JOB, piece: 'p', order: file }));
   road.run = () => through([road.line]).then(() => true, () => false);
-  road.change = () => {
-    road.line = { id: 'h1', en: 'New offer', ar: 'عرض جديد' };
+  road.change = (n = '') => {
+    road.line = { id: 'h1', en: `New offer ${n}`, ar: `عرض جديد ${n}` };
     road.clean = true;
   };
   return road;
@@ -133,7 +133,7 @@ function siteRoad() {
     { pages: [{ path: '/', heading: 'Home',
       text: { en: { body: 'Offer' }, ar: { body: road.ar } } }] })
     .then(() => true, () => false);
-  road.change = () => { road.ar = 'عرض جديد'; road.clean = true; };
+  road.change = (n = '') => { road.ar = `عرض جديد ${n}`; road.clean = true; };
   return road;
 }
 
@@ -165,7 +165,10 @@ function legalRoad() {
     fs.writeFileSync(file, JSON.stringify({ ...read(file), ...ctx.order }));
     return out;
   };
-  road.change = () => { road.to = 'يحفظ بياناتكم دائما'; road.clean = true; };
+  road.change = (n = '') => {
+    road.to = `يحفظ بياناتكم دائما ${n}`;
+    road.clean = true;
+  };
   return road;
 }
 
@@ -208,8 +211,8 @@ function mediaRoad() {
     return reviewTalkFault(`${road.clean ? 'Fine.' : returned}\n${got.line}`)
       === '';
   };
-  road.change = () => {
-    fs.writeFileSync(take, 'take two');
+  road.change = (n = '') => {
+    fs.writeFileSync(take, `take two ${n}`);
     road.clean = true;
   };
   return road;
@@ -268,9 +271,9 @@ function pictureRoad() {
     }
     return read(file).signed.includes(STEP);
   };
-  road.change = () => {
+  road.change = (n = 0) => {
     const order = read(file);
-    order.records.push({ ...made, round: 2, files: [png(99)] });
+    order.records.push({ ...made, round: 2 + n, files: [png(99 + n)] });
     fs.writeFileSync(file, JSON.stringify(order));
     road.clean = true;
   };
@@ -306,7 +309,10 @@ function wishRoad() {
     save();
     return out;
   };
-  road.change = () => { road.caption = 'Come and try it'; road.clean = true; };
+  road.change = (n = '') => {
+    road.caption = `Come and try it ${n}`;
+    road.clean = true;
+  };
   // this road's finding is the wish it breaks, in the client's own words
   road.says = 'Never use see.';
   return road;
@@ -343,7 +349,10 @@ function copyReviewRoad() {
     }
     return copyReviewProblems(file).length === 0;
   };
-  road.change = () => { road.text = 'new words'; road.clean = true; };
+  road.change = (n = '') => {
+    road.text = `new words ${n}`;
+    road.clean = true;
+  };
   return road;
 }
 
@@ -466,6 +475,41 @@ test('a refused page back with other spacing and case: held', async () => {
   assert.equal(await road.run(), false, 'never out');
   assert.equal(rows().length, 1, 'one row');
 });
+
+for (const [name, build] of ROADS) {
+  test(`still bad twice, then clean: ${name}`, async () => {
+    const road = build();
+    const rows = await releasedOnce(road);
+    await road.run();
+    for (const n of [1, 2]) {
+      road.change(n);
+      road.clean = false;
+      if (road.says) road.caption = `Come and see more ${n}`;
+      assert.equal(await road.run(), false, 'a bad piece never goes out');
+    }
+    road.change(3);
+    assert.equal(await road.run(), true, 'the clean piece goes out');
+    assert.deepEqual(rows().map((r) => r.matter), [], 'no row is left');
+  });
+}
+
+for (const [name, build] of [['the site copy', siteRoad],
+  ['the legal edit', legalRoad], ['the Arabic gate', gateRoad]]) {
+  test(`the refused piece handed in again stays held: ${name}`, async () => {
+    const road = build();
+    const first = road.ar ?? road.to ?? road.line;
+    const rows = await releasedOnce(road);
+    await road.run();
+    road.change(1);
+    road.clean = false;
+    await road.run();
+    if (road.ar) road.ar = first;
+    else if (road.to) road.to = first;
+    else road.line = first;
+    assert.equal(await road.run(), false, 'never out unjudged');
+    assert.ok(rows().length >= 1, 'and it has a row');
+  });
+}
 
 test('a refusal with no listed finding, released: held, one row', async () => {
   const road = pictureRoad();

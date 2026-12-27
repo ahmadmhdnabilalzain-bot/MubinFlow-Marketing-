@@ -16,7 +16,7 @@ import { LEGAL } from './site-facts.mjs';
 import { gateGroups, splitPage } from './site-gate-lines.mjs';
 import { keyOf, seatRepaired } from './site-seat.mjs';
 import { atHome } from './talk-home.mjs';
-import { closeSentBack, renewPlace } from './sent-back.mjs';
+import { renewPlace } from './sent-back.mjs';
 import { stillHolds } from './talk-state.mjs';
 import { RULE_ASK, settle, talkProblems, unsettled }
   from './talks.mjs';
@@ -193,8 +193,9 @@ export async function confirmArabic(ctx, f, body, was) {
     const done = await settle(kept.talks, talkOf({ ctx, f, kept, save, key,
       first, body: next }));
     if (unsettled(done)) throw new Error('the Arabic talk holds');
-    others(ctx, path.basename(file), (talks) => closeSentBack(talks,
-      () => true, done.id, ctx.file));
+    // a clean pass: no older talk of the step keeps a row
+    others(ctx, path.basename(file), (talks) => renewPlace(talks,
+      () => true, done.id, ctx.file, undefined, true));
   } catch (e) {
     for (const t of stillHolds(kept.talks)) {
       others(ctx, path.basename(file), (talks) => renewPlace(talks,
