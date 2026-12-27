@@ -105,16 +105,20 @@ async function loop(e: MarketingWalkEnv, client: string, period: string,
       if (typeof trig === "string") {
         return failClosed(e, client, period, trig);
       }
-      const s = marketingStepsOf(v.view, trig);
+      // no set-up: nothing is planned, and the talks still run
+      const talksOnly = v.view.setupMissing || options.talksOnly === true;
+      const s = talksOnly
+        ? { ok: true as const, steps: [] as MarketingStep[] }
+        : marketingStepsOf(v.view, trig);
       if (!s.ok) return failClosed(e, client, period, s.message);
       await marketingOpeningOver(ports.store, client, factsOf(period));
       const at = await ports.clock.now();
-      if (at.ok) {
+      if (at.ok && !talksOnly) {
         s.steps.push(...await marketingFigureSteps(ports.store, client,
           period, at.instant));
       }
       s.steps.push(...await marketingConsultSteps(ports.store, client,
-        period));
+        period, talksOnly));
       if (at.ok) {
         await marketingUnmadeTold(ports.store, client, s.steps, at.instant);
       }

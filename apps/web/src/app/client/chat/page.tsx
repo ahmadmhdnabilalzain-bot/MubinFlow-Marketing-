@@ -16,7 +16,9 @@ import { JobScene } from "../../../components/client/job-scene";
 import { sceneCard } from "../../../server/data/mine-scene";
 import { withBase } from "../../../lib/base-path";
 import { pageTitle } from "../../../lib/page-title";
-import { markThreadRead, threadOf } from "../../../server/data/mine-thread";
+import {
+  elsewhereChat, markThreadRead, openingChat, threadOf,
+} from "../../../server/data/mine-thread";
 import { requireClientPerson } from "../../../server/seat";
 import { clientWorld } from "../../../server/signup";
 import Link from "next/link";
@@ -42,7 +44,8 @@ export default async function Messages({ searchParams }: {
   searchParams: Promise<Record<string, string | undefined>> }) {
   const seat = await requireClientPerson();
   const q = await searchParams;
-  const asked = serviceChat(q["service"] ?? "website");
+  const asked = serviceChat(q["service"]
+    ?? await openingChat(seat, seat.client));
   // the intake set (and the order's service) this chat is for
   const sid = asked?.intake ?? "website";
   const t = await getTranslations("me.thread");
@@ -55,6 +58,8 @@ export default async function Messages({ searchParams }: {
   const th = r.ok ? r.value : null;
   const teamQ = await openQuestionFor(seat, seat.client);
   const asks = (lang === "ar" && teamQ?.askAr) || teamQ?.ask;
+  const other = th && !th.reply && !teamQ
+    ? await elsewhereChat(seat, seat.client, sid) : null;
   // what was unread is shown as new now, and is read from here on
   if (th && th.unread > 0) await markThreadRead(seat, seat.client);
   const orders = await (await clientWorld()).book.orders(seat.client);
@@ -172,7 +177,13 @@ export default async function Messages({ searchParams }: {
             : t("sendAdjust", { job: th.reply.job })} />
           : <form action={sendThread} className="grid gap-2">{svcField}
             <input type="hidden" name="chat" value={th.reply.chat} />
-            <input type="hidden" name="job" value={th.reply.job ?? ""} />
+            {th.reply.chat === "order" && th.reply.jobs.length > 1
+              ? <select name="job" data-testid="which-order"
+                className="app-focus min-h-11 rounded-md border">
+                {th.reply.jobs.map((j) => <option key={j} value={j}>
+                  {labels.job(j)}</option>)}</select>
+              : <input type="hidden" name="job"
+                value={th.reply.job ?? ""} />}
             <WordGuard kind="chat">
               <Textarea name="text" dir="auto" required
                 aria-label={t("say")} placeholder={t("say")} />
@@ -196,6 +207,10 @@ export default async function Messages({ searchParams }: {
         </details> : null}</Card>
         : th && th.entries.length > 0 && !teamQ ? <p className="app-t-small"
           data-testid="no-reply">{t("noReply")}</p> : null}
+      {other ? <Link href={other.service.route!} data-testid="write-there"
+        className="app-focus inline-flex min-h-11 items-center underline">
+        {shortName(other.service.name[lang])} · {labels.job(other.job)}
+      </Link> : null}
       {scene?.ok && sceneJob ? <JobScene job={sceneJob}
         card={{ ...scene.value, turns: sceneTurns }} lang={lang}
         live={sceneLive} /> : null}

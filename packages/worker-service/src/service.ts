@@ -10,9 +10,11 @@ import { joinedJobs } from "./joined";
 import { idFrom, logError } from "./error-log";
 import { idle } from "./idle";
 import { tellUnstarted } from "./order-begun";
+import { orderNet } from "./order-net";
 import { runJobs, type JobRan } from "./jobs";
 import type { ServiceRecords } from "./records";
 import {
+  MARKETING_OPERATOR_BOOKS,
   marketingConsentDue, marketingMakePosts, marketingPublishingLog,
   marketingSilenceSweep, type MarketingSecondSeat,
 } from "@payroll/marketing/marketing";
@@ -23,10 +25,14 @@ import { spendGates, type WalkGate } from "./spend-gate";
 import { serviceSettings, type ServiceSettings } from "./settings";
 import { statusKeeper } from "./status";
 import type { JobPorts, ServiceHost } from "./types";
+import {
+  marketingKeptAll, marketingUnreadTell,
+} from "@payroll/marketing/marketing";
 import { clientReads, WALK } from "./client-unread";
 import {
   periodOf, readWork, runsIn, runsOn, type ClientWork,
 } from "./work";
+import { setupRow } from "./setup-row";
 
 export type ServiceOptions = {
   host: ServiceHost; jobs?: JobPorts; records: ServiceRecords;
@@ -95,8 +101,15 @@ export function createService(o: ServiceOptions) {
 
   async function walkOne(w: ClientWork, slots: Slots, p: number,
     report: TickReport, now: { at: string; date: string }) {
-    const today = (await runsOn(host.ports, w.client, now.date))
-      ?? settings.runsPerDay;
+    const today = await runsOn(host.ports, w.client, now.date);
+    // uncountable is not the day's limit: its own row tells the manager
+    if (today === null) {
+      const store = host.ports.store;
+      await marketingKeptAll(store, w.client, "agent-run");
+      await marketingUnreadTell(store, w.client, now.at);
+      report.waiting.push({ client: w.client, why: "runs-unread" });
+      return;
+    }
     const left = settings.runsPerDay - today;
     if (left <= 0) {
       report.waiting.push({ client: w.client, why: "daily-runs" });
@@ -121,6 +134,9 @@ export function createService(o: ServiceOptions) {
     if (!r.ok) {
       report.waiting.push({ client: w.client, why: r.message });
       await keep.beat(since, { lastError: `${w.client}: ${r.message}` });
+      // what the client's row says turns with what holds it now
+      await keep.client(w.client, since, { state: "waiting",
+        why: r.message, open: w.agent.length });
       return;
     }
     report.ran += r.walk.ran.length;
@@ -187,12 +203,16 @@ export function createService(o: ServiceOptions) {
     await host.collect?.(client, period);
     let r = await readWork(host.ports, client, period);
     // an alert that cannot be filed never stops the client's turn
-    await host.unreadable?.(client, r.ok ? null : r.message)
+    // a lost record is told to the team, though its talks go on
+    await host.unreadable?.(client, !r.ok ? r.message : r.work.view.setupLost
+      ? "records of the client are gone" : null)
       .catch((x) => log(`${client}: ${String(x)}`));
     if (!r.ok) {
       await reads.lost(client, r.message, now.at);
       return null;
     }
+    await setupRow(host.ports.store, client, r.work.view, now.at,
+      host.overdue?.bind(host));
     const freed = await talkHoldsStep(host.ports, records, client,
       r.work.view.today, now.at, {
         steps: [...r.work.agent, ...r.work.waiting],
@@ -221,6 +241,9 @@ export function createService(o: ServiceOptions) {
     for (const j of ran) report.jobs.push({ ...j, client });
     // after the machines had their turn: what none of them began
     await tellUnstarted(host.ports.store, records, client, now.at);
+    // and what none of them moves and nobody is asked about
+    await orderNet({ host, ports: jobs, records, settings, owner }, client,
+      now.at);
     await o.timed?.(client, now.at).catch((x) => {
       logError(x, { correlationId: idFrom(client, "timed", now.at),
         client, job: "timed", ts: now.at });
@@ -252,10 +275,12 @@ export function createService(o: ServiceOptions) {
       await keep.beat(now.at, { state: "idle", lastError: all.message });
       return report;
     }
-    report.clients = all.clients.length;
+    const clients = all.clients
+      .filter((c) => !MARKETING_OPERATOR_BOOKS.includes(c));
+    report.clients = clients.length;
     const work: ClientWork[] = [];
     const busy = new Set(await host.busy?.().catch(() => []) ?? []);
-    for (const c of await order(all.clients)) {
+    for (const c of await order(clients)) {
       try {
         const period = await periodOf(host.ports, c, now.date);
         const w = await perClient(c, period, now, report, busy);

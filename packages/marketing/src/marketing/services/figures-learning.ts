@@ -1,5 +1,6 @@
 // The week's learning note and the answer to an alarm, as the store
 // keeps them. The tools and the worker service both come here.
+import { MARKETING_DATE_ROW, marketingDatePost } from "./date-row";
 import {
   marketingAlarmKey, MarketingAlarmReply, type MarketingAlarm,
   type MarketingAlarmKind,
@@ -12,10 +13,17 @@ import type { MarketingStoreOps } from "../ports";
 import { marketingActAgain } from "./talks-acted";
 import { marketingTalkPeriod } from "./talks-s";
 import {
-  marketingClosedByHand, marketingHeldByTwo,
+  marketingClosedByHand, marketingHeldByTwo, marketingRoundRow,
 } from "./consent-row";
 import { marketingAskedRefusal } from "./asked-client";
-import { marketingSentBackSettled } from "./sent-back-settled";
+import {
+  MARKETING_HELD, marketingHeldBack, marketingHeldQueued,
+} from "./held-again";
+import {
+  marketingSentBackSettled,
+} from "./sent-back-settled";
+import { marketingPostGivenBack, marketingReasonUnfit } from "./given-back";
+import { marketingRunAsked } from "./run-asked";
 import { marketingTalkHeldRelease } from "./talks-held";
 import {
   marketingReplyRefusal, marketingReplyRow, marketingSilentRow,
@@ -111,17 +119,114 @@ export const marketingDeclaredRow = (subject: string) =>
 /** A piece held for a part that was never made: goOn makes it again. */
 const partRow = (subject: string) => / part-missing\//.test(subject);
 
+/** How often the row was answered and came back: the round a go-on names. */
+export const marketingRound = (a: Pick<MarketingAlarm, "history">) =>
+  (a.history ?? []).filter((h) => h.answer && !h.closedAt).length;
+
+/** What an answer for a row already answered is told: the row open now,
+ * of the same matter, where there is one. */
+async function answeredRound(store: MarketingStoreOps, client: string,
+  subject: string): Promise<string> {
+  const matter = subject.slice(0, subject.lastIndexOf(" ") + 1);
+  const got = await store.list(client, "alarm", (a) =>
+    a.kind === "talk-held" && a.subject.startsWith(matter)
+    && a.subject !== subject && !a.answer && !a.closedAt);
+  const open = got.ok ? got.records[0]?.record.subject : undefined;
+  return "This row is answered already; nothing was bought."
+    + (open ? ` The open row is: ${open}` : "");
+}
+
+/** Keeps `words` on an open row, by whom and when; nothing else moves. */
+export async function marketingNoteAlarm(store: MarketingStoreOps,
+  client: string, kind: MarketingAlarmKind, subject: string, at: string,
+  by: "account-manager" | "operations-manager", words: string):
+  Promise<{ ok: false; why: string; noted?: true }> {
+  const got = await store.get(client, "alarm",
+    marketingAlarmKey({ kind, subject }));
+  if (!got.ok || got.record.closedAt !== undefined) {
+    return { ok: false, why: "no open alarm" };
+  }
+  if (words.length > ANSWER_HELD) {
+    return { ok: false, why: `an answer is ${ANSWER_HELD} characters or `
+      + "less; nothing was recorded" };
+  }
+  const w = await store.replace(client, "alarm", { ...got.record,
+    noted: [...got.record.noted ?? [], { by, at, words }] }, got.version);
+  return w.ok ? { ok: false, why: NOT_BOUGHT, noted: true }
+    : { ok: false, why: "the alarm changed" };
+}
+
+/** A job folder's row holds work, and so does an order's row unless it is
+ * known to buy nothing: only `goOn` releases either. */
+export const marketingNeedsGoOn = (a: Pick<MarketingAlarm,
+  "subject" | "byWords">) => a.subject.startsWith("list ")
+  || (a.subject.startsWith("run ") && !marketingDeclaredRow(a.subject)
+    && !a.byWords);
+
+/** Who gave the date, kept on the row it closed. */
+async function keptAnswer(store: MarketingStoreOps, client: string,
+  subject: string, at: string,
+  by: "account-manager" | "operations-manager", a: { words: string }) {
+  const got = await store.get(client, "alarm", `talk-held/${subject}`);
+  const w = got.ok && await store.replace(client, "alarm",
+    { ...got.record, answer: { by, at, kind: "action", words: a.words } },
+    got.version);
+  return w && w.ok ? { ok: true as const }
+    : { ok: false as const, why: "the alarm changed" };
+}
+
+/** A "new date" row: a date closes it, words alone are only noted. */
+async function dateAnswer(store: MarketingStoreOps,
+  got: { record: MarketingAlarm; version: number }, at: string,
+  by: "account-manager" | "operations-manager", a: { words: string;
+    date?: string | undefined; settled?: true | undefined;
+    goOn?: true | undefined }) {
+  const { client, subject } = got.record;
+  if (got.record.closedAt !== undefined) {
+    return { ok: false as const, why: "this post already has its date: "
+      + "nothing was changed" };
+  }
+  if (a.settled || a.goOn) {
+    return { ok: false as const, why: "this row closes on a date: answer "
+      + "with date; nothing was recorded" };
+  }
+  const note = () => store.replace(client, "alarm", { ...got.record,
+    noted: [...got.record.noted ?? [], { by, at, words: a.words }] },
+  got.version);
+  if (a.date !== undefined) {
+    const set = await marketingDatePost(store, client, subject, a.date, at);
+    if (set.ok) return keptAnswer(store, client, subject, at, by, a);
+    // a refused date keeps the words said with it
+    const kept = await note();
+    return kept.ok ? { ok: false as const, noted: true as const,
+      why: `${set.why}; your words are noted` }
+      : { ok: false as const, why: `${set.why}; nothing was recorded` };
+  }
+  return (await note()).ok ? { ok: true as const }
+    : { ok: false as const, why: "the alarm changed" };
+}
+
 /** Records an answer on an alarm: once, but for a declared reply. */
 export async function marketingAnswerAlarm(store: MarketingStoreOps,
   client: string, kind: MarketingAlarmKind, subject: string, at: string,
   by: "account-manager" | "operations-manager",
   a: { kind: "action" | "reason"; words: string;
     reply?: MarketingAlarmReply | undefined; settled?: true | undefined;
-    goOn?: true | undefined }):
-  Promise<{ ok: true } | { ok: false; why: string }> {
+    goOn?: true | undefined; round?: number | undefined;
+    forClient?: string | undefined; date?: string | undefined }):
+  /** `noted`: the words are kept on the open row and nothing else moved;
+   * a caller in a transaction commits, not refuses. */
+  Promise<{ ok: true } | { ok: false; why: string; noted?: true }> {
   const key = marketingAlarmKey({ kind, subject });
   const got = await store.get(client, "alarm", key);
   if (!got.ok) return { ok: false, why: "no such alarm" };
+  if (kind === "talk-held" && subject.startsWith(MARKETING_DATE_ROW)) {
+    return dateAnswer(store, got, at, by, a);
+  }
+  if (a.date !== undefined) {
+    return { ok: false, why: "date is for a post's new date row; nothing "
+      + "was recorded" };
+  }
   // a held piece's row: decided by a declared reply only
   const declared = marketingDeclaredRow(subject);
   // a stop is taken back even where it had closed the row
@@ -132,38 +237,69 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     && got.record.escalatedAt === undefined) {
     return { ok: false, why: "the alarm closed itself: its cause went away" };
   }
-  const { settled, goOn, ...answer } = a;
+  const { settled, goOn, round = 0, ...answer } = a;
   const maker = got.record.subject.startsWith("maker ");
   const two = marketingHeldByTwo(got.record.subject);
-  // a job folder's row holds work too, and so does an order's row unless
-  // it is known to buy nothing: only `goOn` releases either
-  const listed = subject.startsWith("list ") || (subject.startsWith("run ")
-    && !declared && !got.record.byWords);
+  // a round's row is one of two: it also takes settled and stop
+  const listed = marketingNeedsGoOn(got.record)
+    && !marketingRoundRow(got.record.subject);
   const part = partRow(got.record.subject);
-  if (goOn && (!(two || listed || part) || settled)) {
+  // a film turned down twice: goOn, settled or stop, and nothing else
+  const film = subject.startsWith("film ");
+  const stopped = got.record.subject.startsWith(MARKETING_HELD);
+  if (goOn && (!(two || listed || part || film || stopped
+    || got.record.subject.startsWith("sent back ")) || settled)) {
     return { ok: false, why: "goOn is for a held row, and not with "
       + "settled; nothing was recorded" };
   }
+  // our own return: there is nothing of the client's to give back
+  if (stopped && !goOn && (!settled
+    || await marketingHeldBack(store, client, got.record.subject))) {
+    return { ok: false, why: "this row holds our own return: answer with "
+      + "goOn: true (its maker runs once more); nothing was recorded" };
+  }
   const no = ["stop", "do-not-send"].includes(a.reply?.do ?? "");
+  // a go-on answers one row of one round
+  if (listed && got.record.answer !== undefined) {
+    return { ok: false, why: await answeredRound(store, client, subject) };
+  }
+  // a go-on carries the round it saw: an older sight of the row buys nothing
+  if (listed && goOn && round !== marketingRound(got.record)) {
+    return { ok: false, why: "The row has changed since it was read; "
+      + "nothing was bought. Read it and answer again with round: "
+      + `${marketingRound(got.record)}.` };
+  }
   if (listed && (!goOn || no)) {
     const w = await store.replace(client, "alarm", { ...got.record,
       noted: [...got.record.noted ?? [], { by, at, words: a.words }] },
     got.version);
-    return { ok: false, why: w.ok ? NOT_BOUGHT : "the alarm changed" };
+    return w.ok ? { ok: false, why: NOT_BOUGHT, noted: true }
+      : { ok: false, why: "the alarm changed" };
   }
-  // noted only would leave the work held with nothing to prompt anyone
-  if (two && !goOn && !settled) {
+  if (film && !goOn && !settled && a.reply?.do !== "stop") {
+    return { ok: false, why: "this row holds a film: answer goOn: true, "
+      + "settled: true or reply stop; nothing was recorded" };
+  }
+  // noted only would leave the work held with nothing to prompt anyone; a
+  // stop on a round's row or an ads order's row is the decision, and the
+  // row stands
+  const roundRow = marketingRoundRow(got.record.subject);
+  const stopStands = a.reply?.do === "stop"
+    && (roundRow || subject.startsWith("ads-ask "));
+  if (two && !goOn && !settled && !stopStands) {
     return { ok: false, why: "this row holds work: answer with goOn: true "
       + "(one run more) or settled: true (" + (maker
-      ? "what was there goes back to the client" : "close the row, work "
-      + "waits for the next period") + "); nothing was recorded" };
+      ? "what was there goes back to the client" : roundRow
+        ? "closed, nothing is bought; reply stop keeps it held"
+        : "close the row, work waits for the next period")
+      + "); nothing was recorded" };
   }
   if (settled && !part && !marketingClosedByHand(got.record.subject)) {
     return { ok: false, why: "this row closes by itself: answer without "
       + "settled; nothing was recorded" };
   }
   // a row only noted may still be settled later
-  if (got.record.answer !== undefined && !settled && !goOn
+  if (got.record.answer !== undefined && !settled && !goOn && !stopped
     && !(declared && a.reply)) {
     return { ok: false, why: "the alarm is already answered" };
   }
@@ -171,6 +307,8 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     return { ok: false, why: `an answer is ${ANSWER_HELD} characters or `
       + "less; nothing was recorded" };
   }
+  const unfit = a.forClient && marketingReasonUnfit(a.forClient);
+  if (unfit) return { ok: false, why: unfit };
   if (declared && a.reply === undefined && !(part && (goOn || settled))) {
     const w = await store.replace(client, "alarm", { ...got.record,
       noted: [...got.record.noted ?? [], { by, at, words: a.words }] },
@@ -215,18 +353,36 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
   }
   // settling one nobody makes gives it back to the client too
   const back = maker || got.record.subject.startsWith("unmade ");
+  const given = { at, forClient: a.forClient };
   if (settled && back && !await marketingSentBackSettled(store, client,
-    got.record.subject, at)) {
+    got.record.subject, given)) {
     return { ok: false,
       why: "nothing could be given back; nothing was recorded" };
   }
+  const held = goOn && stopped
+    && await marketingHeldQueued(store, client, subject);
+  const stands = settled && subject.startsWith("sent back ");
+  if (goOn && subject.startsWith("sent back ")
+    && !await marketingRunAsked(store, client, subject,
+      (got.record.goOns ?? 0) + 1, at)) {
+    return { ok: false,
+      why: "no run could be asked; nothing was recorded" };
+  }
+  if (stands && !await marketingPostGivenBack(store, client, subject,
+    given)) {
+    return { ok: false,
+      why: "nothing could be given back; nothing was recorded" };
+  }
+  // the ceiling's row stays while what it holds back still waits; a held
+  // one closes on goOn and opens again if the run hands nothing in
+  const closes = held || settled && !subject.startsWith("ceiling ");
   const { closedAt, closedWhy, ...rest } = got.record;
   const w = await store.replace(client, "alarm", { ...rest,
     ...goOn ? { goOns: (got.record.goOns ?? 0) + 1 } : {},
     ...(takenBack ? {} : { ...closedAt && { closedAt },
       ...closedWhy && { closedWhy } }),
     answer: { by, at, ...answer },
-    ...(settled ? { closedAt: at,
+    ...(closes ? { closedAt: at,
       ...(part && { closedWhy: "settled" }) } : {}) }, got.version);
   if (!w.ok) return { ok: false, why: "the alarm changed" };
   if (reply && kind === "talk-held") await release();

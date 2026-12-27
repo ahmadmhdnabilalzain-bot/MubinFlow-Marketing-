@@ -6,8 +6,9 @@ import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
 import { PNG } from './preview-testkit.mjs';
 
-export function websiteOrder() {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'web-two-'));
+export function websiteOrder(
+  dir = fs.mkdtempSync(path.join(os.tmpdir(), 'web-two-'))) {
+  fs.mkdirSync(dir, { recursive: true });
   const doc = path.join(dir, 'concept.json');
   fs.writeFileSync(doc, JSON.stringify({ body: { landingConcepts: [{
     id: 'c1', centralIdea: 'one idea', palette: ['112233'],

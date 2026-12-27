@@ -128,7 +128,18 @@ export function monthRig(o: Kit) {
         renewRunLease: async () => ({ ok: true }),
         releaseRunLease: async () => ({ ok: true }) }) } } } as never;
   const row = JOBS.find((j) => j.id === "social-order")!;
-  return { rec, facts, calls, acts, ports,
+  const store = (e as { host: { ports: { store: ReturnType<
+    typeof alarmStore> } } }).host.ports.store;
+  /** The held row a piece waits on. */
+  const heldRow = async (piece: string) => {
+    const kept = await rec.get<Kept>("social-order", "demo-bakery/o1");
+    const note = kept!.pieces.find((p) => p.id === piece)!.talkHeld![0]!;
+    const got: any = await store.get("demo-bakery", "alarm",
+      `talk-held/${note.alarm}`);
+    return got.record as { subject: string; figures: string;
+      closedAt?: string };
+  };
+  return { store, heldRow, rec, facts, calls, acts, ports,
     now: () => new Date(t).toISOString(),
     tick: () => socialOrderJobs(e, row, "demo-bakery",
       new Date(t).toISOString(), "Asia/Dubai"),

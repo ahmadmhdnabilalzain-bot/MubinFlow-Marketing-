@@ -5,9 +5,11 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { marketingHeldAlarm }
+import { marketingHeldAlarm, marketingShown }
   from "@payroll/marketing/marketing";
 import type { ProdHost } from "./build";
+import { ownOrderClient }
+  from "@payroll/marketing-worker-service/own-order";
 import { ownerOfJob } from "./job-owner";
 import type { RunnerStep } from "./runner-steps";
 
@@ -61,6 +63,18 @@ const prefixOf = (file: string) => `unread ${printOf(file)} `;
 /** How the alarm of a row of the list `file` begins. */
 const rowsPrefix = (file: string) => `list ${printOf(file)} `;
 
+/** How often the row was answered and released, held again since. */
+async function answered(h: ProdHost, client: string, subject: string) {
+  const got = await h.ports.store.get(client, "alarm",
+    `talk-held/${subject}`);
+  if (!got.ok) return 0;
+  // an answer not yet released is still the row's own: it counts once it
+  // was carried out and the row closed
+  const { history, ...now } = got.record;
+  return (history ?? []).filter((x) => x.answer).length
+    + (now.answer && now.closedAt ? 1 : 0);
+}
+
 /** The open alarms of a list that could not be read. */
 async function unreadOf(h: ProdHost, client: string, file: string) {
   const got = await h.ports.store.list(client, "alarm", (a) =>
@@ -70,10 +84,20 @@ async function unreadOf(h: ProdHost, client: string, file: string) {
   return got.records;
 }
 
+/** The server does not run our own order, which the tools open: an answer
+ * alone moves nothing, so its row says how it is run again. */
+const AGAIN = " Our own order: after answering, run it again with "
+  + "node --import tsx tools/social-order-run.mjs next --spend";
+
+/** A row's words, within the alarm's own room. */
+const saying = (words: string, own: boolean) => own
+  ? marketingShown(words, 400 - AGAIN.length) + AGAIN : words;
+
 async function raise(h: ProdHost, client: string, subject: string,
-  what: string, figures: string, at: string) {
+  what: string, figures: string, at: string, order?: string) {
   if (!await marketingHeldAlarm(h.ports.store, client, subject, what,
-    figures, at, "run")) {
+    figures, at, "run", undefined, undefined, undefined, undefined,
+    order)) {
     throw new Error(`no alarm could be raised: ${figures}`);
   }
 }
@@ -124,14 +148,17 @@ async function tell(h: ProdHost, root: string, file: string,
   for (const r of rows) {
     if (r.kind !== "held" || !r.at) continue;
     const job = r.order ?? "job unknown";
-    const subject = `${rowsPrefix(file)}${job} ${r.matter} ${r.at}`;
+    const subject = `${rowsPrefix(file)}${job} ${r.matter}`;
     // a folder of no client: the order says whose the row is
     const found = client === OWN && r.order
       ? await ownerOfJob(h, r.order) : client;
     const owner = found ?? OWN;
     live.add(`${owner} ${subject}`);
-    await raise(h, owner, subject, `job ${job}`, `job ${job}: ${found
-      ? "" : "owner not found: "}${r.why}`, r.at);
+    const times = await answered(h, owner, subject);
+    const words = `job ${job}: ${found ? "" : "owner not found: "}${r.why}${
+      times ? ` (answered ${times} time(s))` : ""}`;
+    await raise(h, owner, subject, `job ${job}`, saying(words,
+      ownOrderClient(job) !== undefined), r.at, r.order ?? undefined);
     if (r.order && r.matter) {
       await carry(h, owner, subject, folderOf(path.join(root, file)),
         r.order, r.matter);

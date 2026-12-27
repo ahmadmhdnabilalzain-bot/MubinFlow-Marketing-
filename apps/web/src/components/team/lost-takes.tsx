@@ -26,6 +26,7 @@ export function LostTakes({ all, lang, client }:
       <form action={release} className="mt-4">
         <input type="hidden" name="client" value={t.client} />
         <input type="hidden" name="subject" value={t.subject} />
+        <input type="hidden" name="round" value={t.round} />
         <Submit>{say(WORDS.buyTake, lang)}</Submit></form>
     </Card>)}</div>;
 }

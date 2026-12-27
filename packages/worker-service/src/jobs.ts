@@ -2,6 +2,7 @@
 // a lease of its own (one holder at a time across processes), its state
 // is a record the console reads, a failure is tried again after a
 // growing wait, and the third failure goes to the auto-triage seat.
+import { closeAnswered } from "./order-held";
 import { randomUUID } from "node:crypto";
 import {
   changeMark, recordStops, restMinutes, talkAnswered, tellStillTrying,
@@ -251,6 +252,11 @@ export async function runSlot(e: JobEnv, row: JobRow, client: string,
     if (next.state === "gave-up") next.mark = await changeMark(e, client);
     await e.records.put("job-state", key(client, name), next);
     await readBackMatter(e, next, again, at);
+    // an order's step ran: the answered rows of its runs are over
+    const order = name.split(":")[1];
+    if (next.state === "done" && row.every === "order" && order) {
+      await closeAnswered(e, client, order, at, slot.split(":")[1]);
+    }
     if (next.state === "gave-up") await report(e, client, next, at);
     // failed again after it was marked done: a new matter
     if (next.state === "gave-up" && next.failures > 3) {

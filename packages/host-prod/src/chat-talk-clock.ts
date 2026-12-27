@@ -29,12 +29,12 @@ async function run(h: ProdHost, client: string, dir: string,
     const again = row.since ? Math.floor((h.time.ms()
       - Date.parse(row.since)) / SIX_HOURS) : undefined;
     const stuck = /switch\.|next try\./.test(row.why) && again !== undefined;
-    // one alarm a row: told once, however often it is read
+    // one row a matter: a hold that lasts says for how long on that row
     await marketingHeldAlarm(h.ports.store, client,
-      // the row's name is the talk's id: a later note raises no second
-      `run ${row.order} ${row.matter}${stuck ? ` held ${again}` : ""}`,
-      `client ${client}`,
-      `client ${client}: ${row.why}`, row.at, "run");
+      `run ${row.order} ${row.matter}`, `client ${client}`,
+      `client ${client}: ${row.why}${stuck && again
+        ? ` (held ${again * 6} hours)` : ""}`, row.at, "run", undefined,
+      undefined, undefined, undefined, row.order, row.matter);
   }
 }
 

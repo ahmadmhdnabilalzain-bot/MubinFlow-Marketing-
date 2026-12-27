@@ -43,7 +43,7 @@ async function lost(p: Ports, task: MarketingTask,
   if (!await marketingHeldAlarm(p.store, task.client,
     marketingRunSubject(task.id), what,
     `${what}; a person's press on the team's queue buys ONE new take`, at,
-    "run")) {
+    "run", undefined, undefined, undefined, undefined, task.jobNumber)) {
     throw new Error(`nobody could be told that ${what}`);
   }
 }

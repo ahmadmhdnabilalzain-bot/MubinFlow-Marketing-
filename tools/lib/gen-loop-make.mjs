@@ -16,6 +16,7 @@ import { HELD_FOR, madeTalk, madeTalkId, NO_MAKE, stopped }
 import { shelfOf } from "./gen-loop-shelf.mjs";
 import { alive, askedAt, jobKey, letGo, openAtSlot } from "./paid-jobs.mjs";
 import { atPlace, placeUnder } from "./paid-place.mjs";
+import { unknownRow } from "./paid-call.mjs";
 import { askerOwes } from "./talk-asker.mjs";
 import { mostMakes } from "./make-count.mjs";
 import { unsettled } from "./talk-state.mjs";
@@ -90,7 +91,10 @@ async function attempt(ctx, shelf, at, steps) {
   const entry = { job: ctx.job.id, n: at.n + 1, of: allowed(ctx),
     at: new Date().toISOString() };
   const owed = at.owed === entry.n;
-  if (unknownBeside(ctx, entry.n)) {
+  const open = unknownBeside(ctx, entry.n);
+  if (open) {
+    // however the work is now worded, the person who can release it is told
+    unknownRow(open);
     throw refusal(ctx, "a send for this piece has no known end: nothing "
       + "else is sent for it until it is released");
   }
@@ -112,11 +116,9 @@ async function attempt(ctx, shelf, at, steps) {
       () => steps.render(at.plan)));
     at.n = entry.n;
     at.owed = undefined;
-    if (owed && made.after) {
-      at.n += 1;
-      shelf.count({ ...entry, n: at.n, plan: at.plan });
-    }
-    return { made };
+    // sent after a release: the lost send is one more make bought, counted
+    // once this one is filed
+    return { made, extra: owed && made.after ? entry : null };
   } catch (e) {
     // held or unsent by the paid layer: nothing was bought, it is a try
     const unbought = ['refused', 'unsent'].includes(e.state);
@@ -164,6 +166,12 @@ async function buy(ctx, shelf, at, steps) {
     status: "made" });
   shelf.put(at.filed,
     { plan: at.plan, made: at.made, status: "made", was: at.was });
+  // only now: a run that dies before this takes the same make up again,
+  // and with no sheet on the line no run finds it owed
+  if (got.extra) {
+    at.n += 1;
+    shelf.count({ ...got.extra, n: at.n });
+  }
   ctx.part?.waiting?.put(at);
   // filed here: the provider's job may be let go
   if (shelf.take || ctx.part?.waiting) letGo(at.made.paidRecords);

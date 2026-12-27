@@ -30,7 +30,8 @@ import 'tsx';
 import fs from 'node:fs';
 import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
 import { floorRow } from './lib/floor-row.mjs';
-import { holdRuled, orderFileOf, underOrder }
+import { askedIfStands, holdRuled, orderFileOf, piecePrint,
+  underOrder }
   from './lib/floor-hold.mjs';
 import { held } from './lib/talk-ruling.mjs';
 import { passes, waits } from './lib/talk-state.mjs';
@@ -175,11 +176,11 @@ export async function main(argv) {
   });
 }
 
-async function judged(a, ev, asked) {
+async function judged(a, ev, raw) {
   const order = orderFileOf(a);
   const m = await import('../packages/marketing/src/marketing/index.ts');
   const { withUsage } = await import('./lib/usage.mjs');
-  const claudeAsk = orderAsk(asked, a.order);
+  const claudeAsk = orderAsk(raw, a.order);
   const { buildSystem } = await import('./media-review.mjs');
   const { text: system } = buildSystem('creative-director');
   const c = await import('../packages/contract/src/index.ts');
@@ -220,11 +221,12 @@ async function judged(a, ev, asked) {
       film: a.film },
     aspects: c.marketingAspectsOf(a.kind).filter((x) =>
       c.MARKETING_LIVE_ASPECTS.includes(x)) });
-  const v = await underOrder(order, () => judgeRuns({ m, c, n:
+  const deps = { judge, now: () => new Date().toISOString(),
+    talks: talkShelf(path.dirname(path.resolve(a.out))),
+    seats: judgeSeats({ job: a.job }) };
+  const judged = await underOrder(order, () => judgeRuns({ m, c, n:
     Number(a.runs ?? 1), out: a.out,
-    deps: { judge, now: () => new Date().toISOString(),
-      talks: talkShelf(path.dirname(path.resolve(a.out))),
-      seats: judgeSeats({ job: a.job }) },
+    deps,
     shuffleFor: (i) => shuffler(a.seed === undefined
       ? undefined : Number(a.seed) + i),
     input: { job: a.job, kind: a.kind, subject: a.subject,
@@ -233,6 +235,8 @@ async function judged(a, ev, asked) {
       arabic: a.arabic === 'yes',
       ...(a.words ? { words: a.words } : {}),
       ...(cd ? { cd } : {}) } }));
+  const v = await underOrder(order, () => askedIfStands(judged, deps,
+    piecePrint(a.ours)));
   v.notes = [sectorNote(a.sector, v.references.length), ...v.notes]
     .slice(0, 12);
   v.jobNumber = a.job;

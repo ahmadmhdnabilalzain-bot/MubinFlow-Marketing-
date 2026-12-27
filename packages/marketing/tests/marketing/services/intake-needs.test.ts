@@ -106,11 +106,12 @@ describe("real material", () => {
   const address = { need: "screens", name: claim.name, address: PAGE };
   /** We ask about `page`, the client answers, the agent claims it. */
   async function captured(answer: string, page = PAGE,
-    says: "yes" | "no" | "unclear" = "yes") {
+    says: "yes" | "no" | "unclear" = "yes", quoted?: string) {
+    const claimed = quoted ? { ...address, permission: quoted } : address;
     const { chat } = await withLook([() => ({ say: "Hello." }),
       () => ({ say: "May we take screens from that page?",
         ...(page ? { asks: { kind: "page" as const, of: page } } : {}) }),
-      ready({ needs: [met], materials: [address],
+      ready({ needs: [met], materials: [claimed],
         consent: [{ picture: PAGE, says },
           { picture: "*", says: "not_mentioned" }] })], look, says);
     await chat.upload(CLIENT, file, `here they are ${LIKES}`);
@@ -130,6 +131,14 @@ describe("real material", () => {
     "captures nothing on: %s", async (w) => {
       expect((await captured(w, PAGE, "unclear")).materials).toEqual([]);
     });
+
+  // the gate's own refusal: both seats say yes and it still takes
+  // nothing, for no question about that page was ever put to them
+  it("refuses \"please do\" for a page nobody asked about", async () => {
+    const c = await captured("please do", "", "yes", "please do");
+    expect(c.materials, JSON.stringify(c.r)).toEqual([]);
+    expect(JSON.stringify(c.r)).toContain("has not said yes to it");
+  });
 
   it("a yes with no question about that page captures nothing",
     async () => {

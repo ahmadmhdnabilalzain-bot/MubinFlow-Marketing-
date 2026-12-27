@@ -6,6 +6,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./team-queue": "./src/team-queue.ts",
+    "./social-files": "./src/social-files.ts",
     "./publish-gate": "./src/publish-gate.ts"
   },
   "bin": {
