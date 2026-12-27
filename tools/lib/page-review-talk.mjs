@@ -38,6 +38,11 @@ export function waitingReview(order, stamp) {
   return list(order.pageReviews).findLast((r) => r.record === stamp);
 }
 
+/** The ruled talk this build was already judged in: the same bytes are
+ * not judged twice, whatever was ruled. */
+export const ruledBuild = (order, mark) => pageTalks(order).findLast((t) =>
+  wasRuled(t) && t.turns.some((x) => x.text.includes(mark)));
+
 /** No repair is left: the Account Manager is told of a page ruled not to
  * stand. */
 export function pageHeld(file, jobNumber) {
@@ -264,6 +269,9 @@ export async function pageTalk(ctx, seen, ask) {
   if (at < 0 && seen.outcome === 'pass') return passed();
   // the built files, so the same files built again are no new build
   const stamp = await buildMark(ctx, order);
+  // that build waits for its repair: no second talk on it
+  const before = at < 0 ? ruledBuild(order, stamp) : undefined;
+  if (before) return before.turns.find((x) => x.kind === 'ruling')?.text;
   const id = at >= 0 ? talks[at].id
     : `page-review:${jobNumber}:${pageTalks(order).length + 1}`;
   const said = saying(ask);
