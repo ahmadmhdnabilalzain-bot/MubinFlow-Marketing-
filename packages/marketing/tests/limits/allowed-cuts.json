@@ -44,6 +44,7 @@
   "apps/web/src/server/site-reports.ts": [1, "v"],
   "apps/web/src/server/supabase.ts": [1, "d"],
   "packages/host-prod/src/ads-doors.ts": [1, "m"],
+  "packages/host-prod/src/ads-missing-doors.ts": [1, "i"],
   "packages/host-prod/src/ads-ports-meta.ts": [1, "i"],
   "packages/host-prod/src/card-filing.ts": [2, "i"],
   "packages/host-prod/src/finish-jobs.ts": [1, "d"],

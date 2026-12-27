@@ -189,8 +189,8 @@ export function websiteOrderPort(client, files, flow, dry = false,
   const takeActs = async (c, id) => {
     if (!picks?.acts || !readJson(files[id]).signed?.includes(
       'website-build')) return;
-    takeClientActs(files[id], await picks.acts(c,
-      jobNumberOf(files[id], id)));
+    const job = jobNumberOf(files[id], id);
+    takeClientActs(files[id], await picks.acts(c, job), job);
   };
   /** Where the domain stands goes back to the client's page. */
   const reportDomain = async (c, id) => {
