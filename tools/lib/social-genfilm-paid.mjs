@@ -43,6 +43,7 @@ function keep(file, got) {
   fs.rmSync(`${file}.json.released`, { force: true });
   // this record holds the bytes now: the provider's job is let go
   letGo(rest.paidRecords);
+  got.stored?.();
 }
 
 /** What was paid for at `file`, or null where nothing was. */

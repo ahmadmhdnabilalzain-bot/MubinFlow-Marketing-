@@ -30,6 +30,11 @@ const tagOf = (job) => jobKey(job.task, job.model ?? null,
  * by. */
 const placeOf = (ctx, n) => `${ctx.ports.folder?.dir ?? ''}:${ctx.job.id}:${
   ctx.job.place ?? ''}:${tagOf(ctx.job)}:${n}`;
+/** Whether the door holds anything of take `n`: bought or being bought,
+ * end unknown or refused. The door names it within whatever place this
+ * loop already runs in. */
+const underWay = (ctx, n) => askedAt([placeUnder(), placeOf(ctx, n)]
+  .filter(Boolean).join("/"), ctx.ports.folder?.dir);
 /** Calls in a row the vendor never accepted before the run stops. */
 export const MOST_TRIES = 3;
 const ASK = "Judge the made thing below against the same segments and its "
@@ -103,11 +108,14 @@ async function attempt(ctx, shelf, at, steps) {
     // held or unsent by the paid layer: nothing was bought, it is a try
     const unbought = ['refused', 'unsent'].includes(e.state);
     if (!unbought && !neverAccepted(e, sent)) {
-      // a failure with no paid job behind it: the make is used, not owed
-      if (!e.state) shelf.spent(entry);
-      // spent for good: the next run makes the take after it
-      if (!e.state && !shelf.take) {
-        ctx.part?.waiting?.put({ ...(prior || { plan: at.plan }), n: entry.n });
+      // spent only when its end is known: with something of it at the
+      // door the take is still under way, and is asked again
+      if (!e.state && !underWay(ctx, entry.n)) {
+        shelf.spent(entry);
+        if (!shelf.take) {
+          ctx.part?.waiting?.put({ ...(prior || { plan: at.plan }),
+            n: entry.n });
+        }
       }
       throw e;
     }
@@ -227,13 +235,10 @@ async function madeAndJudged(ctx, shelf, sheet, steps) {
     ?? await start(ctx, shelf, sheet, steps);
   // a take counted and still under way: its place is asked again, so the
   // paid door waits for it or collects it, and never buys it twice
-  // (a holder that died with nothing at the door has spent the take)
   if (at.open) {
-    // this very process already had its answer: it counts as it stands
-    if (at.open !== process.pid && (alive(at.open)
-      // the door names it within whatever place this loop already runs in
-      || askedAt([placeUnder(), placeOf(ctx, at.n)].filter(Boolean)
-        .join("/"), ctx.ports.folder?.dir))) {
+    // (a maker alive elsewhere may not have reached the door yet)
+    if (underWay(ctx, at.n)
+      || (at.open !== process.pid && alive(at.open))) {
       at.owed = at.n;
       at.n -= 1;
     }
