@@ -19,6 +19,7 @@ import { barFor } from './lib/sector-bar.mjs';
 import { config } from './lib/gen-loop-testkit.mjs';
 import { had,ruled } from './lib/had-testkit.mjs';
 import { dropper } from './lib/drop-testkit.mjs';
+import { releaseRow } from './lib/talk-release.mjs';
 
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const put = (file, text) => {
@@ -344,11 +345,12 @@ test('a build that cannot be compared is held with one row, gone once a '
   const w = world();
   // answered, and the answer cannot be used
   const away = async () => ({ text: 'no', costUsd: 0, model: 'x' });
-  for (let n = 0; n < 3; n += 1) {
+  for (let n = 0; n < 2; n += 1) {
     await assert.rejects(step(w, away));
   }
   const rows = () => (read(w.file).approvals ?? []).map((r) => [r.kind,
     r.matter]);
+  // the third failure files the row itself
   for (let n = 0; n < 2; n += 1) {
     assert.match((await step(w, away)).message, /in 3 tries/);
   }
@@ -362,6 +364,32 @@ test('a build that cannot be compared is held with one row, gone once a '
   assert.deepEqual(await step(w, judge(2)), { ok: true });
   assert.deepEqual(rows(), []);
 });
+
+test('a comparison given up is asked again by its row\'s go-on alone',
+  async () => {
+    const w = world();
+    let paid = 0;
+    const away = async () => {
+      paid += 1;
+      return { text: 'no', costUsd: 0, model: 'x' };
+    };
+    const rows = () => (read(w.file).approvals ?? []).map((r) => r.matter);
+    const nine = async () => {
+      for (let n = 0; n < 9; n += 1) await step(w, away).catch(() => {});
+    };
+    const goOn = () => releaseRow(w.file, 'J1', { matter: rows()[0],
+      words: 'Compare it again.', by: 'account-manager' });
+    await nine();
+    assert.equal(paid, 3);
+    assert.deepEqual(rows(), ['bar-compare:compare:1|build|a']);
+    await goOn();
+    await nine();
+    assert.equal(paid, 6);
+    assert.deepEqual(rows(), ['bar-compare:compare:1|build|a']);
+    await goOn();
+    assert.deepEqual(await step(w, judge(2)), { ok: true });
+    assert.deepEqual(rows(), []);
+  });
 
 test('a silent judge of the comparison: one row, no try, goes on when back',
   async (t) => {

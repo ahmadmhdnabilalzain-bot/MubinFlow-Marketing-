@@ -11,6 +11,8 @@ import { buildOf, buildRecordOf } from './build-folder.mjs';
 import { serverFile } from './site-build/pages/server.mjs';
 import { oneBuild, recover } from './site-build/swap.mjs';
 import { compareBuild } from './build-match-compare.mjs';
+import { comparesSince, dropCompare, giveUpCompare, takeCompare }
+  from './compare-held.mjs';
 import { fileMatch, matchDue } from './build-match.mjs';
 import {
   closeRound, endRound, keepRefused, roundBuild, roundOf, roundOpen,
@@ -19,7 +21,7 @@ import {
 import { buildUnread } from './build-needs.mjs';
 import { holdUnsaid } from './build-words.mjs';
 import { named, noted, toBuilder } from './build-said.mjs';
-import { noteTry, repairsSince, triedCount } from './build-tries.mjs';
+import { noteTry, repairsSince } from './build-tries.mjs';
 import { ruledOn } from './build-ruled.mjs';
 import { buildAsked, buildRuled, buildTalks, matched, owedRuling,
   latestMaker, owedTalk, ruledYes, unruled, withRuling }
@@ -42,7 +44,7 @@ import { withUsage } from './usage.mjs';
 import { fileMade, guidelinesOf } from './website-steps.mjs';
 
 export const REPAIRS = 2;
-/** Paid comparisons of one build that may fail before our team is told. */
+/** Paid comparisons of one build that may fail before it is held. */
 export const COMPARES = 3;
 const BUILD = 'website-build';
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -134,7 +136,6 @@ function tell(file, note) {
 }
 
 const KEY = 'buildMatchTries';
-const tried = (order, kind, stamp) => triedCount(order, KEY, kind, stamp);
 const note = (file, kind) => noteTry(file, KEY, kind);
 
 const still = (why) => ({ ok: false, code: 'failed', told: true,
@@ -182,19 +183,28 @@ export function standing(order, file) {
     && m.build?.sha256 === sha) ?? null;
 }
 
+/** Every try failed: held on one row, the order told. */
+function uncompared(ctx, stamp, why) {
+  const said = `the build could not be compared in ${COMPARES} tries: ${why}`;
+  giveUpCompare(ctx, { kind: 'build-match', stamp, why: said,
+    also: toldOf(readOrder(ctx.file), said) });
+  return still(said);
+}
+
 /** The comparison of the build as it stands, made now if none stands:
  * { entry }, or { out }. A silent judge is no try (silent-judge.mjs); an
  * answer that cannot be used is one. */
-async function comparedOf({ file, jobNumber, deps }) {
+async function comparedOf(ctx) {
+  const { file, jobNumber, deps } = ctx;
   const have = standing(readOrder(file), file);
   if (have) return { entry: have };
   const unsaid = holdUnsaid(file, jobNumber);
   if (unsaid) return { out: still(unsaid) };
   const stamp = buildRecordOf(readOrder(file)).stamp;
-  const left = () => COMPARES - tried(readOrder(file), 'compare', stamp);
-  const failed = (why) => `the build could not be compared in ${COMPARES} `
-    + `tries: ${why}`;
-  if (left() <= 0) return { out: give(file, failed('each try failed')) };
+  const left = () => COMPARES - comparesSince(readOrder(file), KEY, stamp);
+  if (left() <= 0) {
+    return { out: uncompared(ctx, stamp, 'each try failed') };
+  }
   try {
     const got = await askJudge({ file, job: jobNumber,
       matter: `build-match:silent:${stamp}`, seat: 'creative-director',
@@ -208,9 +218,7 @@ async function comparedOf({ file, jobNumber, deps }) {
     if (left() > 0) {
       return { out: { ok: false, code: 'failed', message: e.message } };
     }
-    // given up for good: that is the one row from here
-    rowGone(file, 'build-match:silent:');
-    return { out: give(file, failed(e.message)) };
+    return { out: uncompared(ctx, stamp, e.message) };
   }
 }
 
@@ -344,7 +352,10 @@ async function heldStill(ctx, told) {
  * waits? }: `waits` names the build nothing is asked about yet. */
 export async function buildMatchStep(ctx) {
   try {
-    return await stepped(ctx);
+    const out = await stepped(ctx);
+    // passed or built anew: a row of a comparison given up is over
+    if (out.ok) dropCompare(ctx, 'build-match');
+    return out;
   } finally {
     rowFiled(ctx, 'build-match');
   }
@@ -366,7 +377,9 @@ async function stepped(ctx) {
   if (why) return { ...wait(why), waits: stamp };
   const lost = buildUnread(file, ctx.jobNumber);
   if (lost.length) return wait(lost.join('; '));
-  const told = order.buildMatchTold;
+  takeCompare(ctx, { kind: 'build-match', key: KEY, stamp,
+    clear: ['buildMatchTold'] });
+  const told = readOrder(file).buildMatchTold;
   if (told?.record === stamp) {
     const still = await heldStill(ctx, told);
     if (still) return still;

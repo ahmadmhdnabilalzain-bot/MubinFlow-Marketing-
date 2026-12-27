@@ -10,7 +10,9 @@ import { named } from './build-said.mjs';
 import path from 'node:path';
 import { buildOf, buildRecordOf } from './build-folder.mjs';
 import { buildUnread } from './build-needs.mjs';
-import { fileHeld, rowGone } from './held-file.mjs';
+import { comparesSince, dropCompare, giveUpCompare, takeCompare }
+  from './compare-held.mjs';
+import { rowGone } from './held-file.mjs';
 import { askJudge } from './silent-judge.mjs';
 import { unsettled } from './talk-state.mjs';
 import { repair } from './build-match-step.mjs';
@@ -18,7 +20,7 @@ import {
   closeRound, endRound, keepRefused, releasedRound, roundBuild, roundOf,
   roundOpen, rowFiled, spentRound, takeRelease, unchanged
 } from './build-release.mjs';
-import { noteTry, repairsSince, triedCount } from './build-tries.mjs';
+import { noteTry, repairsSince } from './build-tries.mjs';
 import { ruledOn } from './build-ruled.mjs';
 import { buildAsked, buildRuled, buildTalks, latestMaker, owedRuling,
   owedTalk, ranked, ruledYes, withRuling } from './build-talk.mjs';
@@ -129,7 +131,6 @@ const reasons = (entry) => entry.returns.map((r) =>
 
 const KEY = 'barTries';
 const note = (file, kind) => noteTry(file, KEY, kind);
-const tries = (order, kind, stamp) => triedCount(order, KEY, kind, stamp);
 
 /** The talk brought up to the latest comparison on file. */
 const heard = async (ctx) => {
@@ -300,7 +301,10 @@ const builtDir = (file) => path.resolve(path.dirname(file),
 /** `ctx`: { file, flow, jobNumber, deps, maker, copy }. */
 export async function barCompareStep(ctx) {
   try {
-    return await stepped(ctx);
+    const out = await stepped(ctx);
+    // passed or built anew: a row of a comparison given up is over
+    if (out.ok) dropCompare(ctx, BAR);
+    return out;
   } finally {
     // the last judging of a build: its old refusal may now be answered
     settleBuild(ctx.file, ctx.jobNumber);
@@ -317,14 +321,10 @@ function refsLost(order, file, deps) {
   return why ? [why] : [];
 }
 
-/** No comparison came of the tries: held, and the Account Manager told. */
-function uncompared({ file, jobNumber }, stamp) {
+/** Every try failed: held on one row, the Account Manager told. */
+function uncompared(ctx, stamp) {
   const why = `the build could not be compared in ${COMPARES} tries`;
-  // given up for good: that is the one row from here
-  rowGone(file, `${BAR}:silent:`);
-  fileHeld(file, { order: jobNumber, matter: `${BAR}:compare:${stamp}`,
-    seat: 'creative-director',
-    why: `${BAR} is held: ${why}; a new build is compared anew` });
+  giveUpCompare(ctx, { kind: BAR, stamp, why });
   return failed(why);
 }
 
@@ -363,9 +363,10 @@ async function stepped(ctx) {
     await unlessRound(ctx);
     return sendBack(ctx, have);
   }
-  if (tries(order, 'compare', stamp) >= COMPARES) {
-    return uncompared(ctx, stamp);
-  }
+  takeCompare(ctx, { kind: BAR, key: KEY, stamp });
+  const spentTries = () => comparesSince(readOrder(file), KEY, stamp)
+    >= COMPARES;
+  if (spentTries()) return uncompared(ctx, stamp);
   const got = await shown(order, file, deps);
   if (got.lack) return wait(got.lack);
   let asked;
@@ -377,13 +378,14 @@ async function stepped(ctx) {
     // an answer that cannot be used is a try; a held door asked nothing
     if (e.held || e.account) throw e;
     note(file, 'compare');
+    if (spentTries()) return uncompared(ctx, stamp);
     throw e;
   }
   if (asked.silent) return failed(asked.silent);
   const entry = asked.got;
   writeOrder(file, fileCompare(readOrder(file), entry));
   // compared at last: a row that said it could not be is over
-  rowGone(file, `${BAR}:compare:`);
+  dropCompare(ctx, BAR);
   if (entry.weaker) {
     await unlessRound(ctx);
     return sendBack(ctx, entry);
