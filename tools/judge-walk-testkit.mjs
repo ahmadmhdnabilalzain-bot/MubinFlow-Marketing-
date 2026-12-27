@@ -15,6 +15,20 @@ const returns = (name, fn, ...rest) => thrown(async (text) => {
 });
 
 export const READ = {
+  'lettering-pick': thrown(async (t) =>
+    !!(await lib('lettering-pick')).choiceSaid(t)?.choice),
+  'hand-over': thrown(async (t) =>
+    (await lib('hand-over')).handedOn(t, 'brief').settled),
+  'logo-symbol-ports': thrown(async (t) => {
+    const got = (await lib('logo-symbol-ports')).symbolSaid(t);
+    return got?.verdict === 'approve';
+  }),
+  'own-module-step': thrown(async (t) =>
+    (await lib('own-module-step')).scoreSaid(t) >= 90),
+  'social-genfilm-people': thrown(async (t) =>
+    (await lib('social-genfilm-people')).peopleSaid(t)?.believed === true),
+  'logo-adjust': thrown(async (t) =>
+    !!(await lib('logo-adjust')).routeIn(t)),
   // a seat's decision said among other words is none
   'approval-seats': thrown(async (t) =>
     (await lib('approval-seats')).parseAnswer(t).verdict === 'approve'),
@@ -148,6 +162,12 @@ const BLIND = [
 export const QUOTED = [...BLIND, ...BLIND.map((q) => (g) => q(signed(g)))];
 
 export const GOOD = {
+  'lettering-pick': say({ choice: 'a', why: 'It suits the name.' }),
+  'hand-over': say({ brief: { usable: true, words: 'It is usable.' } }),
+  'logo-symbol-ports': say({ verdict: 'approve', reasons: ['Clear.'] }),
+  'own-module-step': say({ score: 95, adjustments: [] }),
+  'social-genfilm-people': say({ believed: true, words: 'They look real.' }),
+  'logo-adjust': say({ route: { name: 'a' } }),
   'approval-seats': say({ verdict: 'approve', reasons: ['Clear.'] }),
   'cards-drop-talk': say({ agrees: true, words: 'I agree.' }),
   'talk-take': say({ takes: true, words: 'Done.' }),

@@ -20,7 +20,8 @@ import { liftSeat } from './talk-seats.mjs';
 import { paid, spentOf } from './hand-over-paid.mjs';
 import { followRows, heldBy, heard, quietly, unanswered }
   from './hand-over-heard.mjs';
-import { objectOf, saidWords } from './strict-answer.mjs';
+import { objectOf, saidWords, aloneOf }
+  from './strict-answer.mjs';
 import { newWords } from './talk-maker.mjs';
 import { fileRound, nextRound } from './hand-over-round.mjs';
 import { hadOf, handOverProblems, handOvers, idOf, read, textOf }
@@ -53,7 +54,6 @@ const answered = async (call) => {
   return saidWords(objectOf(reply).value?.words) ? reply : '';
 };
 
-const jsonIn = (text) => JSON.parse(/\{[\s\S]*\}/.exec(text)?.[0] ?? 'null');
 
 /** A seat's own call, on its own model and instructions, metered. */
 export function seatCall(c, agent, task) {
@@ -82,6 +82,9 @@ const verdict = (got, name) => {
   return { settled: v.usable, words: v.words };
 };
 
+/** The reader's verdict on `name` in `text`; throws where there is none. */
+export const handedOn = (text, name) => verdict(aloneOf(text), name);
+
 /** The talk of one hand-over, from the reader's first verdict on.
  * `hold`: file that verdict and ask no maker yet. */
 async function talkOf(c, talks, h, first, hold) {
@@ -100,7 +103,7 @@ async function talkOf(c, talks, h, first, hold) {
         () => seatCall(c, h.reader, `${about(x)}\n\nAnswer one JSON object: `
           + `{"${h.artifact}":{"usable":true|false,"words":"…"}}. ${
             holds('approval', 'question')}`),
-        (got) => verdict(jsonIn(got), h.artifact));
+        (got) => handedOn(got, h.artifact));
       seen = undefined;
       return v === null ? heard(c, x, h.reader, () => '') : v;
     },
@@ -214,7 +217,7 @@ async function handTo(c, reader, list) {
     t.id === idOf(h, reader)));
   const reply = fresh.length
     ? await quietly(c, reader, () => askAll(c, reader, fresh)) : '';
-  const got = orNull(() => jsonIn(reply));
+  const got = orNull(() => aloneOf(reply));
   // one call paid for every fresh verdict: all are on file first
   for (const h of fresh) {
     await talkOf(c, talks, h, orNull(() => verdict(got, h.artifact)), true);

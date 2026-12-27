@@ -3,6 +3,7 @@
 // judge seat weighs those words against the same bar as a picture. No
 // frame is cut for any model. A shot that looks made never reaches the
 // client; the judge sees shots before captions and screens are laid on.
+import { aloneOf } from './strict-answer.mjs';
 import fs from 'node:fs';
 import { meteredAsk } from './people-read.mjs';
 import { ADULTS, adultsSeen, BAR } from './people-judge.mjs';
@@ -29,13 +30,14 @@ async function described(watch, file) {
   return got;
 }
 
+/** The judge's answer, where it gave one. */
+export const peopleSaid = (text) => aloneOf(String(text)) ?? undefined;
+
 async function verdict(ask, model, seen) {
   const r = await ask({ channel: 'people-judge',
     step: 'judge', model, task: TASK(seen), files: [] });
-  let a;
-  try { a = JSON.parse(/\{[\s\S]*\}/.exec(String(r.text))[0]); } catch {
-    throw unread('the judge gave no answer to read');
-  }
+  const a = peopleSaid(r.text);
+  if (!a) throw unread('the judge gave no answer to read');
   if (typeof a.believed !== 'boolean') throw unread('the judge gave no '
     + 'verdict');
   return a;

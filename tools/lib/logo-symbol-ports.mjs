@@ -5,6 +5,7 @@
 // (4ty). Every call is under the order's job and its usage gateway.
 // While judging or picture making is held the port refuses: nothing
 // answers in its place. `d` replaces the network seams (tests).
+import { aloneOf } from './strict-answer.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { refileRecord } from './prompt-record.mjs';
 import { atPiece } from './paid-place.mjs';
@@ -65,10 +66,8 @@ async function made(ctx, spec, step, role, ports = {}) {
   return r;
 }
 
-const jsonOf = (text) => {
-  try { return JSON.parse(/\{[\s\S]*\}/.exec(text)[0]); }
-  catch { return null; }
-};
+/** The judge's answer, where it gave one. */
+export const symbolSaid = (text) => aloneOf(text);
 
 /** A reply with no clear verdict is a refusal. */
 export const judgePort = (ctx) => async ({ idea, rubric }) => {
@@ -76,7 +75,7 @@ export const judgePort = (ctx) => async ({ idea, rubric }) => {
     model: loopConfig().models.review, step: 'review', system: rubric,
     task: `The symbol idea:\n${JSON.stringify(idea)}\n\nReply with JSON `
       + 'only: {"verdict":"approve"|"reject","reasons":["..."]}' });
-  const got = jsonOf(r.text);
+  const got = symbolSaid(r.text);
   return got?.verdict === 'approve' || got?.verdict === 'reject' ? got
     : { verdict: 'reject', reasons: ['the judge gave no clear verdict'] };
 };
@@ -89,7 +88,7 @@ export const readPort = (ctx) => async (png) => {
     task: 'Is any letter, digit or word of any script to be read in this '
       + 'mark? Reply with JSON only: {"letters":"<what is read, or empty>"}',
     files: [{ name: 'symbol.png', type: 'image/png', bytes: png }] });
-  const got = jsonOf(r.text);
+  const got = symbolSaid(r.text);
   if (typeof got?.letters !== 'string') {
     throw new Error('the letter reader gave no clear answer');
   }
@@ -187,7 +186,7 @@ export const letterPort = (ctx) => async (
           + '"approve"|"reject","reasons":["..."]}. reasons: why, in your '
           + 'own words, on either verdict.',
         files: [await pictured('lettering.png', svg, beside)] });
-      const got = jsonOf(r.text);
+      const got = symbolSaid(r.text);
       return { ok: got?.verdict === 'approve',
         reasons: got?.reasons ?? [], said: r.text.trim() };
     } });
