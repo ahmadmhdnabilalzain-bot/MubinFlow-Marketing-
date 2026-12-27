@@ -63,7 +63,7 @@ test('a person\'s answer releases it and the change is made', async () => {
   const said = await marketingAnswerAlarm(w.store, 'demo-bakery',
     'talk-held', alarm.subject, w.r.now(), 'account-manager',
     { kind: 'action', words: 'Mended, go on.' });
-  assert.ok(said, 'answered');
+  assert.deepEqual(said, { ok: true }, 'answered');
   w.r.hours(1);
   await w.r.tick();
   const answered = w.released.find((x) => x.words === 'Mended, go on.');

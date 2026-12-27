@@ -30,7 +30,7 @@ function home() {
   const root = c.root ?? process.env.MF_JOBS_ROOT;
   if (!c.job) return null;
   const dir = c.dir ?? (root ? jobDir(root, c.job) : null);
-  return dir && { dir, job: c.job };
+  return dir && { dir, job: c.job, service: c.service };
 }
 
 /** One row a matter for the Account Manager, where the job has a folder. */
@@ -121,7 +121,7 @@ const OUTCOME = {
 /** The saved files of a record, or null. An answer with no job id has one
  * file, written whole the moment it came: it is proof on its own. */
 function keptFiles(record, rec) {
-  if (rec.saved) return savedPaid(record, rec.saved);
+  if (rec.saved) return savedPaid(record, rec.saved, true);
   return record && rec.unknown ? savedPaid(record, 1) : null;
 }
 
