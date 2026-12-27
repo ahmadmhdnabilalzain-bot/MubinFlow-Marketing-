@@ -255,7 +255,8 @@ export async function makeDoc(w, artifact, first, base, deps) {
       // the signer is asked over the document it has just read
       const text = JSON.stringify((await docOf(w, artifact))?.record.body);
       const heard = await readHeard(base.order, artifact, life.signer,
-        undefined, deps.talkAsk && ((i) => deps.talkAsk(i, text)));
+        undefined, deps.talkAsk && ((i) => deps.talkAsk(i, text)),
+        () => deps.write(deps.file, base.order));
       if (heard) deps.write(deps.file, base.order);
     }
     if (!r.ok) return { runs, why: `make-run-failed: ${next.agent}: `

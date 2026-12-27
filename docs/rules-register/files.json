@@ -30793,12 +30793,12 @@
     "packages/marketing/src/marketing/services/orchestrator-t",
     "asks.ts"
    ],
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// The task of a step: made once, run once, and never run ",
-    "again when ⏎ * 4pi): the sector the intake recorded on the ",
-    "client brief, never one"
+    "again when ⏎ // unread is never \"they said nothing\": the ",
+    "task waits"
    ],
    "check": "code",
    "evidence": [
