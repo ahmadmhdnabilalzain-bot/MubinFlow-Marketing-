@@ -123,15 +123,16 @@ const shadow = (mode, inside) => '<x-card></x-card><script>'
 const LINK = '<style>a:hover{color:#fff}</style><a href="#x">Offer</a>';
 
 for (const mode of ['open', 'closed']) {
-  test(`a link inside a ${mode} shadow tree: cannot say`, async () => {
+  test(`a link inside a ${mode} shadow tree: named untried`, async () => {
     const got = await looked(shadow(mode, LINK));
-    assert.match(got.cannot ?? '', /shadow tree .*x-card/);
+    assert.equal(got.cannot, undefined);
+    assert.equal(got.views['index.html@1440'].untried[0].tag, 'x-card');
   });
 }
 
 test('a shadow tree with nothing to click is looked at', async () => {
   const got = await looked(shadow('open', '<p>Words only</p>'));
-  assert.equal(got.cannot, undefined);
+  assert.deepEqual(got.views['index.html@1440'].untried, []);
 });
 
 const template = (mode, inside) => `<div><template shadowrootmode="${mode}">`
@@ -149,9 +150,12 @@ for (const [name, body] of [
   ['a frame with something to click', '<iframe srcdoc="<a href=#x>Offer'
     + '</a>"></iframe>'],
 ]) {
-  test(`${name}: cannot say`, async () => {
+  test(`${name}: named untried, with its source`, async () => {
     const got = await looked(body);
-    assert.match(got.cannot ?? '', /(shadow tree|frame)/);
+    assert.equal(got.cannot, undefined);
+    const [untried] = got.views['index.html@1440'].untried;
+    assert.match(untried.kind, /(shadow tree|frame)/);
+    assert.match(untried.source, /Offer/);
   });
 }
 

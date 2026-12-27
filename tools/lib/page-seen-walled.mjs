@@ -1,7 +1,9 @@
-// The parts of a page the look cannot walk into: every shadow tree (open,
-// closed or declared in the markup) and every frame, found in the browser's
-// own tree. One that could answer a pointer or a key, or whose styles cannot
-// be read, means the page cannot be told.
+// The parts of a page the look cannot walk into: a shadow tree (open,
+// closed or declared in the markup) or a frame that is no file of the build,
+// found in the browser's own tree. One that could answer a pointer or a key,
+// or whose styles cannot be read, is named with its source for the reviewer:
+// its states were not tried. A frame showing a page of the build is that
+// page, looked at as itself.
 
 /** Run on a shadow root or a frame's document: false only where nothing in
  * it can react and all its styles were read. */
@@ -36,23 +38,37 @@ function inside(node) {
   ];
 }
 
-/** What of the page cannot be tried, named, or nothing. */
+/** Run on a shadow root or a frame's document: its markup and styles. */
+function source() {
+  const sheets = [...(this.adoptedStyleSheets ?? [])].flatMap((s) =>
+    [...s.cssRules].map((r) => r.cssText));
+  return [this.documentElement?.outerHTML ?? this.innerHTML, ...sheets]
+    .join('\n');
+}
+
+// a frame on a page of the build, or one whose address was not let through
+const ownPage = (at) => /^(https?|chrome-error):/.test(at.documentURL ?? '');
+
+/** [{ kind, tag, source }] of what of the page cannot be tried. */
 export async function walled(page) {
   const cdp = await page.context().newCDPSession(page);
+  const call = async (objectId, fn) => (await cdp.send(
+    'Runtime.callFunctionOn', { objectId, returnByValue: true,
+      functionDeclaration: fn.toString() })).result.value;
   try {
     const { root } = await cdp.send('DOM.getDocument',
       { depth: -1, pierce: true });
+    const got = [];
     for (const { at, kind, tag } of inside(root)) {
+      if (ownPage(at)) continue;
       const { object } = await cdp.send('DOM.resolveNode',
         { backendNodeId: at.backendNodeId });
-      const { result } = await cdp.send('Runtime.callFunctionOn', {
-        objectId: object.objectId, returnByValue: true,
-        functionDeclaration: reacts.toString() });
-      if (result.value !== false) {
-        return `${kind} that cannot be tried (${tag})`;
+      if (await call(object.objectId, reacts) !== false) {
+        got.push({ kind, tag, source: await call(object.objectId, source)
+          ?? 'its source could not be read' });
       }
     }
-    return undefined;
+    return got;
   } finally {
     await cdp.detach();
   }

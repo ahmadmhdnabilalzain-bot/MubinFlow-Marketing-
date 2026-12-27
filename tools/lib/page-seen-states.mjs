@@ -154,10 +154,10 @@ export async function statesOf({ page, quiet }, shot) {
   const shown = () => [...groups.values()].filter((g) => g.state);
   const more = (n) => (n > 1
     ? ` (and ${n - 1} more parts, the same effect)` : '');
-  const done = (over) => ({ over, found: shown().map(({ state, parts }) =>
-    ({ ...state, name: `${state.name}${more(parts.size)}` })) });
-  const shut = await walled(page);
-  if (shut) return { found: [], over: shut };
+  const untried = await walled(page);
+  const found = () => shown().map(({ state, parts }) =>
+    ({ ...state, name: `${state.name}${more(parts.size)}` }));
+  const done = (over) => ({ over, untried, found: found() });
   const targets = [...await page.evaluate(targetsOf),
     { how: 'hover', selector: SCRIPTED }];
   for (const { how, selector } of targets) {

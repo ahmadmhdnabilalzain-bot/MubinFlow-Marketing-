@@ -8,9 +8,9 @@ import { keepRefusal, refusedAgain } from './sent-back.mjs';
 import { buildRecordOf } from './build-folder.mjs';
 import path from 'node:path';
 import { folderWork } from './ruling-case.mjs';
-import { batchesOf } from './page-met-shown.mjs';
+import { batchesOf, untriedNote } from './page-met-shown.mjs';
 import { answered, partSeen } from './page-met-wait.mjs';
-import { textParts } from './page-seen-code.mjs';
+import { codeOf, textParts } from './page-seen-code.mjs';
 import { seenDiff, seenOf } from './page-seen.mjs';
 import { buildSystem } from '../media-review.mjs';
 import { readOrderFile as readOrder } from './hand-edit.mjs';
@@ -77,8 +77,13 @@ async function looked({ file, looks = new Map(), deps }, dir) {
       { keep: path.join(path.dirname(file), 'looks') }));
   }
   const seen = await looks.get(dir);
-  if (seen.cannot) throw new CannotSay(seen.cannot);
-  return { ...seen, dir };
+  if (!seen.cannot) return { ...seen, dir };
+  // a person's go-on for this build: judged with what could be seen
+  if (readOrder(file).pageGoOn?.dir !== dir) {
+    throw new CannotSay(seen.cannot);
+  }
+  return { views: {}, unshown: [], ...seen, cannot: undefined,
+    mark: 'untold', code: codeOf(dir), note: seen.cannot, dir };
 }
 
 const PICTURE = /\.(png|jpe?g|webp|gif|avif|svg)$/i;
@@ -192,7 +197,8 @@ async function sinceRuled(ctx, order) {
     ? `\nNot in the pictures: ${now.unshown.join('; ')}.` : '';
   const read = was ? textParts(was.code.text, now.code.text)
     : { parts: [], files: [], tooLong: false };
-  return { batches, text: `${names}${unshown}`, read };
+  const note = untriedNote(now);
+  return { batches, note, text: `${names}${unshown}${note}`, read };
 }
 
 /** Whether the newest build meets the ruling still owed, in the
@@ -215,7 +221,8 @@ export async function pageMet(ctx, ask) {
   for (let i = 0; i < count; i += 1) {
     const files = batches[i] ?? batches[0];
     const part = lines[i] ?? '';
-    got = await partSeen(ctx.file, ['met', talk.answer, part], files,
+    const about = ['met', talk.answer, part, since.note];
+    got = await partSeen(ctx.file, about, files,
       () => answered(ask, REVIEWER, metOf, { step: 'met', pieceId: talk.id,
         files, system: `${buildSystem(REVIEWER).text}\n\n${MET}`,
         task: `--- the ruling ---\n${talk.answer}\n--- what a visitor can `

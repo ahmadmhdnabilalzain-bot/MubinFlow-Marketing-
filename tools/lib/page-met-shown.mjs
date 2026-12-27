@@ -58,3 +58,16 @@ export function batchesOf({ was, now, views, files }) {
   return packed([...once([...new Set(views)].flatMap(unit)),
     ...files.map((f) => [f])]);
 }
+
+/** What the reviewer is told of parts the look did not try, their source
+ * with them, and of a look a person let go on. */
+export function untriedNote(look) {
+  const parts = new Map(Object.entries(look.views).flatMap(([k, v]) =>
+    (v.untried ?? []).map((u) => [`${k.split('@')[0]}, ${u.tag}\n${u.source}`,
+      u.kind])));
+  const tried = parts.size ? '\nThe hover and press states of these parts '
+    + 'were not tried by the tool; read their source:\n'
+    + [...parts].map(([at, kind]) => `--- ${kind} in ${at}`).join('\n') : '';
+  return look.note ? `${tried}\nThe tool could not tell the whole page (${
+    look.note}); a person told it to go on.` : tried;
+}
