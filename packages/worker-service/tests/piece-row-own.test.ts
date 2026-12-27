@@ -33,7 +33,7 @@ describe("a piece's row while another piece passes", () => {
       const [row] = await rows();
       expect(await marketingAnswerAlarm(store, C, "talk-held",
         row!.subject, at(n * 3), "account-manager",
-        { kind: "action", words: "Go on.", goOn: true }))
+        { kind: "action", words: "Go on.", goOn: true, round: n - 1 }))
         .toEqual({ ok: true });
       await heldAnswered(Object.assign(c, { at: at(n * 3) }), b,
         async () => undefined);
@@ -46,7 +46,8 @@ describe("a piece's row while another piece passes", () => {
     expect(row!.figures).toContain("Answered 3 times");
     // and its own passing ends it
     await marketingAnswerAlarm(store, C, "talk-held", row!.subject, at(20),
-      "account-manager", { kind: "action", words: "Go on.", goOn: true });
+      "account-manager",
+      { kind: "action", words: "Go on.", goOn: true, round: 3 });
     await piecePassed(Object.assign(c, { at: at(21) }), b);
     expect((await rows())[0]!.closedAt).toBe(at(21));
   });
