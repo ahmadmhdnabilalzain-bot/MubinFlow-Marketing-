@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-27T20:42Z (lead). Owner: "Update handover every 30 minutes"
+Updated: 2026-12-27T21:33Z (lead). Owner: "Update handover every 30 minutes"
 and, at 06:08Z: "Update handover fully so that the next session continues
 directly without me repeating myself on any of the stuff we discussed".
 
@@ -91,7 +91,7 @@ typecheck are green and no reader's NO stands; check.yml on core; the tools
 reviewer reads the 58 once; the lead's proof on that exact version
 (decisions file, "Proof"); pull request; main; the same proof there.
 
-Rows, 20:42Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
+Rows, 21:33Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
 - OWNER, 17:22Z (5ej): "You will finish step 2 fully then stop. And then
   create a deep detailed handover". So: no fourth merge, no task 4, no
   clean-up, nothing new until their word; the hand-over is the last work.
@@ -99,14 +99,14 @@ Rows, 20:42Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
   last. ASKED: a check every 30 minutes, not 5? No answer.
 - OWNER, 14:40Z (5ei): every website client gets the files and a PDF
   guide; we connect nothing; hosting is the last part, not now.
-- core: closed-loop 9b0640b4b = push V. By the lead types 0, build 0,
-  host-prod 1338 pass, 0 fail. GitHub 52155699797 ended: 77 green,
-  1 never ran (GitHub's own checkout hung).
-- PROOF on V: talk-table, random pauses, media rig PASS; website orders 5
-  of 6 PASS so far. social-forty FAIL 2 of 10: a reel's still whose answer
-  was lost was never bought again after goOn. Mended by core, tests being
-  re-run; push W = the mend + this branch. rig-social FAIL 5 of 18: the rig
-  is behind the rules, no product fault; its mend goes to w-prove-2.
+- core: closed-loop cd25536aa = push W (V 9b0640b4b + the lost-still mend
+  + this branch). GitHub 52172750692 runs, 0 red at 21:31Z; types and
+  host-prod by the lead run, build 0.
+- PROOF: on V talk-table, random pauses, media rig, website orders 6 of 6
+  PASS. social-forty and rig-social to be repeated on the final head with
+  the mended rigs. rig-website found: build-match and bar-compare give up
+  for good after three FAILED comparisons, no go-on asks again. Core mends
+  it with a sweep of every step that gives up: push X, then all again.
 - Reds of it are mended on core only; then again types, build, host-prod,
   GitHub. No red, no test loosened, before the merge.
 - Compared 17:27Z with every w-* branch since 26 Dec: nothing left out.
