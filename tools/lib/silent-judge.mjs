@@ -54,7 +54,7 @@ export async function askJudge(q, ask) {
     return { got };
   } catch (e) {
     // a held run asked nothing: the holder's row stands, not a second one
-    if (e.held) throw e;
+    if (e.held || e.account) throw e;
     if (!isSilence(e)) {
       over();
       throw e;

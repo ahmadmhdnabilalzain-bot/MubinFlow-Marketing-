@@ -373,7 +373,7 @@ async function stepped(ctx) {
       what: BAR }, () => compare(ctx, got));
   } catch (e) {
     // an answer that cannot be used is a try; a held door asked nothing
-    if (e.held) throw e;
+    if (e.held || e.account) throw e;
     note(file, 'compare');
     throw e;
   }

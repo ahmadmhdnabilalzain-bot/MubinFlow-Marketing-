@@ -1,6 +1,7 @@
 // A seat that gives nothing back is silent, on a real process: hung, it is
-// killed with all it started; empty, it is no answer; a command that cannot
-// start is our own fault. A silent seat at the paid door is sent twice,
+// killed with all it started; empty, it is no answer. Only trouble that
+// passes by itself is silence; a refusal or a crash is a failure, and a
+// refused key or credit is the team's at once. A silent seat at the paid door is sent twice,
 // then by the clock, and bought once when it answers.
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
@@ -63,10 +64,45 @@ test('an empty answer is no answer', async () => {
     (e) => e.noAnswer === true);
 });
 
-test('a command that cannot start is our fault, not a silence', async () => {
-  await assert.rejects(ask('', '/no/such/program'),
-    (e) => e.unstartable === true && !e.noAnswer);
-});
+/** What the command prints for an API error (seen on the real one). */
+function refused(status, type) {
+  const lines = [{ type: 'assistant', error: type, message: { content: [] } },
+    { type: 'result', subtype: 'success', is_error: true,
+      api_error_status: status, result: 'API Error', usage: {} }];
+  return `cat >/dev/null; printf '%s\\n' ${lines.map((l) =>
+    `'${JSON.stringify(l)}'`).join(' ')}; exit 1`;
+}
+const kindOf = (e) => (e.noAnswer && 'silent') || (e.account && 'account')
+  || 'failed';
+const TABLE = [
+  ['rate limit', refused(429, 'rate_limit'), 'silent'],
+  ['server error', refused(500, 'server_error'), 'silent'],
+  ['overloaded', refused(529, 'server_error'), 'silent'],
+  ['network gone', refused(null, 'server_error'), 'silent'],
+  ['bad key', refused(401, 'authentication_failed'), 'account'],
+  ['forbidden', refused(403, 'authentication_failed'), 'account'],
+  ['credit', refused(402, 'unknown'), 'account'],
+  ['billing', refused(null, 'billing_error'), 'account'],
+  ['prompt too long', refused(400, 'invalid_request'), 'failed'],
+  ['no such model', refused(404, 'model_not_found'), 'failed'],
+  ['an error of no type', refused(null, 'unknown'), 'failed'],
+  ['a crash', 'cat >/dev/null; exit 139', 'failed'],
+  ['bad arguments', 'echo "unknown option" >&2; exit 2', 'failed'],
+];
+for (const [what, script, kind] of TABLE) {
+  test(`${what}: ${kind}`, async () => {
+    await assert.rejects(ask(script), (e) => {
+      assert.equal(kindOf(e), kind, e.message);
+      return true;
+    });
+  });
+}
+
+test('a program that is not there is a failure, tried and then told',
+  async () => {
+    await assert.rejects(ask('', '/no/such/program'),
+      (e) => kindOf(e) === 'failed');
+  });
 
 test('silent at the paid door: two sends, then the clock, one buy',
   async () => {
@@ -111,17 +147,26 @@ async function read(messages, fails) {
 test('an SDK seat that says nothing is no answer', async () => {
   const init = { type: 'system', subtype: 'init' };
   const blank = { type: 'result', subtype: 'success', result: ' ' };
-  for (const [messages, fails] of [[[init]], [[init, blank]],
-    [[init], new Error('process exited with code 1')]]) {
-    await assert.rejects(read(messages, fails), (e) => e.noAnswer === true);
+  for (const messages of [[init], [init, blank]]) {
+    await assert.rejects(read(messages), (e) => e.noAnswer === true);
   }
-  await assert.rejects(read([], new Error('spawn claude ENOENT')),
-    (e) => e.unstartable === true);
   const said = { type: 'assistant' };
   assert.deepEqual(await read([said]), [said]);
-  await assert.rejects(read([said], new Error('cut off')),
-    (e) => !e.noAnswer);
+  // a session that breaks is a failure, whatever it had said
+  for (const messages of [[init], [said]]) {
+    await assert.rejects(read(messages, new Error('exited with code 1')),
+      (e) => !e.noAnswer && !e.account);
+  }
 });
+
+test('an SDK seat\'s typed trouble is classed like the command\'s',
+  async () => {
+    const with_ = (error) => [{ type: 'assistant', error }];
+    await assert.rejects(read(with_('overloaded')), (e) => e.noAnswer);
+    await assert.rejects(read(with_('billing_error')), (e) => e.account);
+    await assert.rejects(read(with_('invalid_request')),
+      (e) => !e.noAnswer && !e.account);
+  });
 
 test('an SDK seat that hangs is ended', async () => {
   useQuietLimit(200);

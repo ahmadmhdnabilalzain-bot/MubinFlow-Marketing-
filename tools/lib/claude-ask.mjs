@@ -11,7 +11,7 @@
 import { noteHanded } from './handed-files.mjs';
 import path from "node:path";
 import { spawnClaude } from "./claude-spawn.mjs";
-import { noAnswer, quietLimit, unstartable } from "./seat-silence.mjs";
+import { faultOf, noAnswer, quietLimit } from "./seat-silence.mjs";
 import { killOnStop, turnBeat } from "./turn-stop.mjs";
 import { takenFrom } from "./claude-pair.mjs";
 import { arabicCrops, isFilmName } from "./motion-crops.mjs";
@@ -110,15 +110,22 @@ function run(model, system, content, started = () => {}) {
     p.stderr.on("data", (d) => (err += d));
     p.on("error", (e) => {
       limit.off();
-      reject(unstartable(e));
+      reject(e);
     });
     p.on("close", (c) => {
       limit.off();
-      const line = out.split("\n").filter((l) => l.includes('"result"'))
-        .map((l) => { try { return JSON.parse(l); } catch { return null; } })
-        .findLast((j) => j?.type === "result");
-      if (line) return resolve(line);
-      reject(noAnswer(`claude exited ${c}: ${(err || out).slice(-300)}`));
+      const lines = out.split("\n").map((l) => {
+        try { return JSON.parse(l); } catch { return null; }
+      });
+      const line = lines.findLast((j) => j?.type === "result");
+      if (!line) {
+        return reject(new Error(
+          `claude exited ${c}: ${(err || out).slice(-300)}`));
+      }
+      if (!line.is_error) return resolve(line);
+      reject(faultOf(`claude failed: ${line.result}`, {
+        status: line.api_error_status,
+        type: lines.findLast((j) => j?.type === "assistant")?.error }));
     });
     p.stdin.end(`${JSON.stringify({ type: "user", message: { role: "user",
       content } })}\n`);
@@ -202,7 +209,6 @@ ${acted}`,
     (got) => Boolean(takenFrom(model, Object.keys(got.modelUsage ?? {}))));
     const j = door.got;
     ({ accept, reject, returned } = door);
-    if (j.is_error) throw noAnswer(`claude failed: ${j.result}`);
     const served = Object.keys(j.modelUsage ?? {});
     const at = takenFrom(model, served);
     // nothing but space is no answer
