@@ -112,6 +112,12 @@ export const ASKS_ONLY: Record<string, string> = {
 
 /** Ways that hand out no work: why. */
 export const NO_WORK: Record<string, string> = {
+  "apps/web/src/app/client/messages/pack/[order]/route.ts":
+    "a pack already handed over, which waited on every talk: signed out "
+    + "401, not a client 403, another client's or none filed 404",
+  "apps/web/src/app/client/messages/report/[order]/route.ts":
+    "sends no file, a redirect to the client's own order page: signed out "
+    + "401, anyone else and no report 404",
   "apps/web/src/app/sign/orders/[id]/page.tsx":
     "the team's own screens always show",
   "apps/web/src/app/sign/orders/page.tsx":
