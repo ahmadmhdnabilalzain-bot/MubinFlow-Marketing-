@@ -139,8 +139,9 @@ const writerChecks = (run) => async (t) => {
     const text = await said(run, briefWriter(), 'confirm',
       `${task}\n${before(run)}${kept.refused.length ? DECLARE : ''}`);
     const got = readSaid(text, { keys: ['putRight'] });
+    // the declared word is read here; the yes goes on as its answer
     return got.kind === 'unreadable' || undeclared(run, got.value) ? ''
-      : text;
+      : got.value;
   }, { lines, ar }, run.save);
   if (!yes && !t.turns.at(-1).silent) {
     refuse(run, t.turns.at(-1).text);

@@ -131,3 +131,20 @@ test('four releases buy four makes, over the talks they open', async () => {
     assert.equal(w.made.length, 1 + n);
   }
 });
+
+test('two runs at once after each release leave no row on a settled talk',
+  async () => {
+    const w = world({ never: true });
+    await w.run(8);
+    for (let n = 1; n <= 4; n += 1) {
+      await w.release(w.rows()[0].matter);
+      await Promise.all([w.run(8), w.run(8)]);
+      assert.equal(w.made.length, 1 + n, `release ${n}`);
+      const settled = (read(w.file).talks ?? []).filter((t) =>
+        t.state === 'confirmed' && t.acted).map((t) => t.id);
+      const stale = w.rows().map((r) => r.matter)
+        .filter((m) => settled.includes(m));
+      assert.deepEqual(stale, [], `release ${n}: ${JSON.stringify(
+        w.rows().map((r) => r.matter))}`);
+    }
+  });
