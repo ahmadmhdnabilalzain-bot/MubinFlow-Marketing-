@@ -3,7 +3,8 @@
 // that process's start time, the machine's boot and the pid namespace. Only
 // a holder of this boot and namespace can be asked by its pid: it is never
 // robbed while it lives, and freed at once when it does not. Any other (a
-// second server, another container, a restart) is judged by its refresh:
+// second server, another container, a restart) is judged by its refresh,
+// freed only after its stamp is watched unchanged for `UNASKED_MS`:
 // the holder touches its lock every `BEAT_MS` for as long as it holds it,
 // from a thread of its own, so a run busy in a synchronous call keeps it.
 // An empty or cut file names nobody and is free.
@@ -96,19 +97,29 @@ function free(file, text) {
     return false;
   }
   const at = fs.statSync(file, { throwIfNoEntry: false })?.mtimeMs;
-  return at !== undefined && nowBeside(file) - at > UNASKED_MS;
+  return at !== undefined && unchangedMs(file, `${at}\n${text}`) > UNASKED_MS;
 }
 
-/** Now, as the file system of `file` stamps it: the clock of whoever looks
- * may jump, and both ends of an age must be read off one clock. */
-function nowBeside(file) {
-  const probe = beside(file);
-  fs.writeFileSync(probe, '');
+/** Where a watcher of this boot writes what it saw of `file`, and when. */
+export const seenBy = (file) => `${file}.seen-${(BOOT ?? 'here').slice(0, 8)}`;
+
+/** How long the stamp of `file` has stood unchanged while watched, on the
+ * machine's monotonic clock: no wall clock, the holder's or the watcher's,
+ * says anything of an age. Kept beside the lock, so that a watcher which
+ * runs once is followed by the next. */
+function unchangedMs(file, stamp) {
+  const now = process.hrtime.bigint();
+  let was;
   try {
-    return fs.statSync(probe).mtimeMs;
-  } finally {
-    fs.rmSync(probe, { force: true });
+    was = JSON.parse(fs.readFileSync(seenBy(file), 'utf8'));
+  } catch (e) {
+    if (e.code !== 'ENOENT' && !(e instanceof SyntaxError)) throw e;
   }
+  if (was?.stamp === stamp && BigInt(was.at) <= now) {
+    return Number(now - BigInt(was.at)) / 1e6;
+  }
+  writeAtomic(seenBy(file), JSON.stringify({ stamp, at: String(now) }));
+  return 0;
 }
 
 // the refresh runs apart: a holder blocked in a synchronous call (a child
@@ -130,18 +141,34 @@ setInterval(() => held.forEach((file) => {
   } catch { /* gone */ }
 }), workerData);`;
 let beater;
+const held = new Set();
+
+/** The refresher, started with every lock now held. One that ends unasked
+ * is started again: no lock is left unrefreshed. */
+function refresher() {
+  if (beater) return beater;
+  beater = new Worker(BEATING, { eval: true, workerData: BEAT_MS,
+    execArgv: [] });
+  beater.on('error', (e) => console.error(
+    `the lock refresher stopped, it is started again: ${e.message}`));
+  beater.on('exit', () => {
+    beater = undefined;
+    // a moment later, so that one that cannot start does not spin
+    if (held.size) setTimeout(refresher, 100).unref();
+  });
+  beater.unref();
+  for (const file of held) beater.postMessage([true, file]);
+  return beater;
+}
+
+/** For tests: ends the refresher as a fault would. */
+export const faultRefresher = () => beater?.terminate();
 
 function beat(on, file) {
-  if (!beater) {
-    beater = new Worker(BEATING, { eval: true, workerData: BEAT_MS,
-      execArgv: [] });
-    beater.on('error', (e) => {
-      console.error(`locks are no longer refreshed: ${e.message}`);
-      beater = undefined;
-    });
-    beater.unref();
-  }
-  beater.postMessage([on, path.resolve(file)]);
+  const at = path.resolve(file);
+  if (on) held.add(at);
+  else held.delete(at);
+  refresher().postMessage([on, at]);
 }
 
 const beside = (file) => `${file}.${process.pid}.${randomUUID()}.new`;
@@ -176,6 +203,7 @@ function takeOver(file, mark) {
     const part = beside(file);
     fs.writeFileSync(part, mark);
     fs.renameSync(part, file);
+    fs.rmSync(seenBy(file), { force: true });
     console.error(`lock ${file} had no living holder: it is freed`);
     return true;
   } finally {
@@ -206,6 +234,7 @@ export function tryLock(file) {
   beat(true, file);
   return () => {
     beat(false, file);
+    fs.rmSync(seenBy(file), { force: true });
     release();
   };
 }
