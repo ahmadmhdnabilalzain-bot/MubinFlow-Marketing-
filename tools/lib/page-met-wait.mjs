@@ -1,14 +1,14 @@
 // The repair's own question met by silence: no answer is no verdict. The
 // judged build waits, unfiled, with one row, and the question is asked
 // again on the talks' clock (talk-due.mjs): 10 and 60 minutes, then 360.
+// The row is the clock's (order-held.ts wakes it), and a person's release
+// of it asks at once.
 import { fileHeld, rowGone } from './held-file.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
 import { readSaid } from './strict-answer.mjs';
 import { ASKINGS } from './talk-ask.mjs';
 import { dueAfter } from './talk-due.mjs';
-
-const matter = (jobNumber) => `page-review:${jobNumber}:met`;
 
 const HELD = { ok: false, code: 'not-connected', message: 'page review: '
   + 'held: the reviewer has not answered' };
@@ -44,25 +44,36 @@ function due(times, at) {
 export function waitingMet(order, record) {
   const wait = order.pageWaits;
   if (wait?.record !== record) return undefined;
-  return due(wait.silent, new Date().toISOString()) ? wait
+  return wait.woken || due(wait.silent, new Date().toISOString()) ? wait
     : { ...wait, held: HELD };
+}
+
+/** A person released `matter`: the question is asked at the next run,
+ * whatever the clock says. */
+export function wakeMet(file, matter) {
+  const wait = readOrder(file).pageWaits;
+  if (wait?.matter === matter) keepWait(file, { ...wait, woken: true });
 }
 
 const keepWait = (file, pageWaits) =>
   writeOrder(file, { ...readOrder(file), pageWaits });
 
-/** Keeps the judged `verdict` unfiled and files the one row. */
-export function holdMet({ file, jobNumber }, record, verdict, had) {
-  keepWait(file, { record, verdict,
+/** Keeps the judged `verdict` unfiled and files the one row, on the matter
+ * of the ruled talk, so the two are one row. */
+export function holdMet({ file, jobNumber }, matter, record, verdict, had) {
+  keepWait(file, { record, verdict, matter,
     silent: [...(had?.silent ?? []), new Date().toISOString()] });
-  fileHeld(file, { order: jobNumber, matter: matter(jobNumber),
-    seat: 'creative-director', why: 'the page is held: the reviewer has not '
-      + 'answered whether this build meets the ruling' });
+  fileHeld(file, { order: jobNumber, matter,
+    seat: 'creative-director', clock: true, open: true, why: 'the page is '
+      + 'held: the reviewer has not answered whether this build meets the '
+      + 'ruling' });
   return HELD;
 }
 
 /** The question was answered, or none is owed: the wait and row go. */
-export function endMet({ file, jobNumber }) {
-  if (readOrder(file).pageWaits) keepWait(file, undefined);
-  rowGone(file, matter(jobNumber));
+export function endMet({ file }) {
+  const wait = readOrder(file).pageWaits;
+  if (!wait) return;
+  keepWait(file, undefined);
+  rowGone(file, wait.matter);
 }

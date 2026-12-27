@@ -218,7 +218,7 @@ export async function pageMet(ctx, ask) {
         + 'the ruling?' });
     if (!got?.met) break;
   }
-  return got;
+  return got?.silent ? { ...got, talk: talk.id } : got;
 }
 
 /** More than can be read is never passed: the Account Manager is told. */

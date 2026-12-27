@@ -51,18 +51,23 @@ const rubric = JSON.stringify({ scores: Object.fromEntries(DEFS.map(
 template: { yes: false, reason: 'its own layout' },
 notes: { concept: 'keep', copy: 'keep', art: 'keep' } });
 
-/** Ours is the one letter whose files are the walk we were given. */
-export const run = async (file, ours, talk) => {
-  const filed = [];
+/** The step's context. Ours is the one letter whose files are the walk
+ * we were given; `filed` takes the verdicts filed. */
+export function contextFor(file, ours, talk, filed = []) {
   const mine = path.join(os.tmpdir(), 'page-review-ours.jpg');
   fs.writeFileSync(mine, 'ours');
   const ourLetter = (files) => files.find((f) => f.bytes.toString()
     === 'ours').name.split('-')[1];
-  const done = await pageReviewStep({ file, jobNumber: 'C-1-J1', deps: {
+  return { file, jobNumber: 'C-1-J1', deps: {
     frames, jobsRoot: path.dirname(file), walk: async () => ({
       main: [mine], phone: [mine] }),
     ask: asker(ours, { rubric, ourLetter }, talk),
-    fileVerdict: async (...a) => filed.push(a) } });
+    fileVerdict: async (...a) => filed.push(a) } };
+}
+
+export const run = async (file, ours, talk) => {
+  const filed = [];
+  const done = await pageReviewStep(contextFor(file, ours, talk, filed));
   return { done, filed, order: JSON.parse(fs.readFileSync(file, 'utf8')) };
 };
 
