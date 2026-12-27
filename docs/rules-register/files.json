@@ -38757,6 +38757,19 @@
    ]
   },
   {
+   "id": "packages/site-look/src/session.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// the answer, never \"behind a sign-in\""
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-look/tests/launch-quiet.test.ts",
+    "packages/site-look/tests/review-frame-post.test.ts"
+   ]
+  },
+  {
    "id": "packages/site-look/src/tags-report.ts",
    "rules": 1,
    "kinds": "website",
