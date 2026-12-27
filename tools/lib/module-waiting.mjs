@@ -11,7 +11,7 @@ import { waitingAt } from './waiting-work.mjs';
 import { bundle, filedCode, inject } from './own-module.mjs';
 import { latestTalk, ruledMet, ruledStop, talksAt } from './judge-talk.mjs';
 import { talksUnder } from './talk-seats.mjs';
-import { unsettled, stillHolds }
+import { sentBack, unsettled, stillHolds }
   from './talk-state.mjs';
 
 /** The kept modules of this plan, filed beside `talkFile`. */
@@ -105,6 +105,7 @@ export async function owedModules(talkFile, ctx, file, { rule, have, lift }) {
   await unfinished({ talks: kept.talks, save: kept.save,
     order: ctx.jobNumber, matter: 'interaction module', rule, have, lift,
     ...(ctx.file ? { file: ctx.file } : { dir: path.dirname(file) }),
-    of: (t) => t.channel === 'module-review',
+    // a released talk is its module's own to carry on: it seats the maker
+    of: (t) => t.channel === 'module-review' && !sentBack(t),
     material: () => fs.readFileSync(file, 'utf8') });
 }
