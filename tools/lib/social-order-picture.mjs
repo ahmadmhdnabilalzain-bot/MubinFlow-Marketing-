@@ -36,7 +36,11 @@ async function paidFor(file, make) {
   }
   if (had) return { bytes: had, standIn: false };
   const r = await make();
-  if (!r.standIn) keepBought(file, r.bytes);
+  if (!r.standIn) {
+    keepBought(file, r.bytes);
+    // its own file is on disk: the paid piece is filed (paid-piece.mjs)
+    r.stored?.();
+  }
   return r;
 }
 

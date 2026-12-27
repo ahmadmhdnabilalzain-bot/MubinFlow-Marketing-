@@ -6,6 +6,8 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
+import { askedAt } from './paid-jobs.mjs';
+import { atPiece } from './paid-place.mjs';
 
 const sha = (x) => createHash('sha256').update(String(x)).digest('hex')
   .slice(0, 16);
@@ -19,20 +21,32 @@ const read = (file) => {
   }
 };
 
-/** { place, collecting, filed() } of the piece `slot` under `dir`, asked
- * in `words`. Written down before anything is bought. `filed()` closes it:
- * also after a refusal, so the next words ask anew. */
-export function pieceAt(dir, slot, words) {
+/** { place, collecting, filed(), refused() } of the piece `slot` under
+ * `dir`, asked in `words`. Written down before anything is bought. Its own
+ * file on disk, the caller says `filed()`. `refused()`: what was bought is
+ * never served again, the next ask is a new one in any words. `under`: the
+ * name the loop asks under; an order already bought there (from before
+ * pieces were named) keeps it, with `place` null, until it is filed. */
+export function pieceAt(dir, slot, words, under) {
   const file = path.join(dir, 'paid-pieces', `${sha(slot)}.json`);
   const had = read(file);
   const print = sha(words);
-  const n = !had ? 1 : had.n + Number(!had.open && had.words !== print);
-  const fresh = !had || n !== had.n;
-  const now = { n, words: fresh ? print : had.words,
-    open: fresh || had.open };
+  const again = had && (had.refused || (!had.open && had.words !== print));
+  const fresh = !had || again;
+  const now = { n: !had ? 1 : had.n + Number(Boolean(again)),
+    words: fresh ? print : had.words, open: fresh || had.open,
+    ...(!had && under && askedAt(under, dir) && { old: true }),
+    ...(!fresh && had.old && { old: true }) };
+  const put = (next) => writeAtomic(file, JSON.stringify(next));
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  writeAtomic(file, JSON.stringify(now));
-  return { place: `piece:${path.resolve(dir)}:${slot}:${n}`,
+  put(now);
+  return {
+    place: now.old ? null : `piece:${path.resolve(dir)}:${slot}:${now.n}`,
     collecting: now.open && now.words !== print,
-    filed: () => writeAtomic(file, JSON.stringify({ ...now, open: false })) };
+    filed: () => put({ ...now, open: false }),
+    refused: () => put({ ...now, open: false, refused: true }) };
 }
+
+/** `buy()` under the piece's one name, or the name it was bought under. */
+export const asPiece = (at, buy) => (at?.place
+  ? atPiece(at.place, buy, at.collecting) : buy());

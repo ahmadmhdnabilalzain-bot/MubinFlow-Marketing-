@@ -49,16 +49,23 @@ const seat = (dir) => async (c) => {
     text: c.step === 'review' ? await read() : withFixed(c.task, WORDS) };
 };
 
+// NOPIECE: a run from before pieces were named (an order on its way)
+const name = process.env.NOPIECE ? undefined : 'p1';
+// 'after': dies with the piece returned and not yet filed
+const filing = () => kill === 'after' && process.kill(process.pid, 9);
+
 const picture = async () => {
   const { piecePicture } = await import('./paid-kill-roads.mjs');
   const dir = jobDir(jobs, JOB);
-  await piecePicture(dir, WORDS, seat(dir), config(false));
+  await piecePicture(dir, WORDS, seat(dir), config(false),
+    { piece: name, filing, young: Boolean(process.env.YOUNG) });
 };
 
 const take = async () => {
   const { pieceTake } = await import('./paid-kill-roads.mjs');
   const dir = jobDir(jobs, JOB);
-  await pieceTake(dir, WORDS, seat(dir), config(false));
+  await pieceTake(dir, WORDS, seat(dir), config(false),
+    { piece: name, filing });
 };
 
 const film = async () => {

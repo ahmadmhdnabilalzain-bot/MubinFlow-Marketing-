@@ -117,21 +117,25 @@ const first = async ({ jobs }) => {
   writeAtomic(path.join(dir, 'first.png'), got.bytes);
 };
 
-/** One picture of a named piece, asked in `words` (as above). */
-export const piecePicture = async (dir, words, ask, loop) => {
+/** One picture of a named piece, asked in `words` (as above), filed as
+ * its caller files it; `young`: the age look refuses it. */
+export const piecePicture = async (dir, words, ask, loop, o) => {
   const r = await pictureOrStandIn({ prompt: words, job: JOB, dir,
-    piece: 'p1', ask, config: loop, look: async () => ({ ok: true }),
+    piece: o.piece, ask, config: loop, look: async () => ({ ok: !o.young }),
     read: async () => ({ people: false, under21: false, why: '' }) });
   if (r.standIn) throw new Error(r.why);
+  o.filing();
+  r.stored?.();
 };
 
 /** One take of a named piece, asked in `words` (paid-piece.test.mjs). */
-export const pieceTake = async (dir, words, ask, loop) => {
-  const got = await takeOf({ job: JOB, dir, ratio: '4:5', piece: 'p1',
+export const pieceTake = async (dir, words, ask, loop, o) => {
+  const got = await takeOf({ job: JOB, dir, ratio: '4:5', piece: o.piece,
     model: pictureModel('cast', { width: 1024, height: 1280 }),
     d: { ask, config: loop,
       read: async () => ({ people: true, under21: false, why: '' }) } },
   { task: `Write the prompt of ${words}.`, uploads: [] });
+  o.filing();
   got.stored();
 };
 

@@ -7,8 +7,8 @@
 // piece says so (`standIn`), the zip names the file `-standin`, and
 // the refusal is returned so the run can file it. `--pictures` of
 // tools/social-order-scenario.mjs runs this step again on its own.
-import { pieceAt } from './paid-piece.mjs';
-import { atPiece, placeNow } from './paid-place.mjs';
+import { asPiece, pieceAt } from './paid-piece.mjs';
+import { placeNow } from './paid-place.mjs';
 import { paidJobsDir } from './paid-jobs.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -135,7 +135,9 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
   let tooYoung;
   const piece = d.piece ?? placeNow();
   const open = [];
-  const filed = () => open.splice(0).forEach((p) => p.filed());
+  // told by the caller once its own file is on disk, never from here
+  const stored = () => open.forEach((p) => p.filed());
+  const refuse = () => open.splice(0).forEach((p) => p.refused());
   try {
     const { claudeAsk } = await import('./claude-ask.mjs');
     const { withUsage } = await import('./usage.mjs');
@@ -155,14 +157,13 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
       if (bad.length) throw new Error(bad.join('; '));
       const buy = () => (d.render ?? render)({ prompt: plan, stage, ratio,
         job, dir, planId, people: d.people, read: d.read })
-        .catch((e) => { if (e.underAge) { tooYoung = e; filed(); }
-          throw e; });
+        .catch((e) => { if (e.underAge) tooYoung = e; throw e; });
       if (!(piece && dir)) return buy();
       // one name for the piece and make until it is filed (paid-piece.mjs)
       const at = pieceAt(dir, `picture:${job}:${piece}:${ratio}:${
-        placeNow()?.split(':').at(-1)}`, prompt);
+        placeNow()?.split(':').at(-1)}`, prompt, placeNow());
       open.push(at);
-      return atPiece(at.place, buy, at.collecting);
+      return asPiece(at, buy);
     };
     const r = await generateWith({ actions: ACTIONS,
       id: `${job}:picture`, kind: 'picture',
@@ -180,13 +181,13 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
       d: { ...d, ask }, bytes: r.content });
     if (r.held) return { ok: false, why: 'review held (4ts)',
       record: r.record };
-    filed();
     // `asset(where)` is the made asset's record for the store
     // (marketingRecordAsset): model, route and this loop record's id
-    return { ok: true, bytes: r.content, costUsd: r.costUsd,
+    return { ok: true, bytes: r.content, costUsd: r.costUsd, stored,
       record: r.record, asset: (where) => assetRecordOf({
         content: r.content, record: r.record }, where) };
   } catch (e) {
+    if ((tooYoung ?? e).underAge) refuse();
     return failed(tooYoung ?? e);
   }
 }
@@ -247,7 +248,8 @@ async function peoplePicture({ prompt, ratio, job, dir, model, character,
 /** The picture, or a labelled stand-in and why. */
 export async function pictureOrStandIn(o) {
   const r = await makePicture(o);
-  return r.ok ? { bytes: r.bytes, standIn: false }
+  return r.ok ? { bytes: r.bytes, standIn: false,
+    ...(r.stored && { stored: r.stored }) }
     : { bytes: standInPng(), standIn: true, why: r.why,
       ...(r.underAge ? { underAge: true } : {}) };
 }

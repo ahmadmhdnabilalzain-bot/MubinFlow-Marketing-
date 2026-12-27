@@ -1,8 +1,8 @@
 // One take through the five-step loop (LEDGER 4ty): draft (small),
 // review, adjust, final.
 import { createHash } from 'node:crypto';
-import { pieceAt } from './paid-piece.mjs';
-import { atPiece, placeNow } from './paid-place.mjs';
+import { asPiece, pieceAt } from './paid-piece.mjs';
+import { placeNow } from './paid-place.mjs';
 import { unbanned } from './people-brief.mjs';
 import { ROLES } from './people-cast.mjs';
 import { meteredAsk } from './people-read.mjs';
@@ -28,7 +28,8 @@ export async function takeOf(o, { task, uploads, people = true,
   let sent;
   let refused;
   const open = [];
-  const piece = o.piece ?? placeNow();
+  // `paidPiece` names a take its `of` must not (an older part keeps its key)
+  const piece = o.piece ?? o.paidPiece ?? placeNow();
   const places = [];
   const filed = () => places.splice(0).forEach((p) => p.filed());
   const render = async ({ plan, stage, planId }) => {
@@ -40,12 +41,15 @@ export async function takeOf(o, { task, uploads, people = true,
     const buy = () => renderPeople({ model, size, prompt,
       ratio, uploads, step: `social-people-${stage}`,
       planId: planId ?? o.planId, job, dir, d, work: o.work })
-      .catch((e) => { if (e.underAge) { refused = e; filed(); } throw e; });
+      .catch((e) => {
+        if (e.underAge) { refused = e; at?.refused(); }
+        throw e;
+      });
     // one name for the piece and make until it is filed (paid-piece.mjs)
     const at = piece && dir && pieceAt(dir, `take:${job}:${piece}:${ratio}:${
-      model}:${stage}:${placeNow()?.split(':').at(-1)}`, task);
+      model}:${stage}:${placeNow()?.split(':').at(-1)}`, task, placeNow());
     if (at) places.push(at);
-    const got = await (at ? atPiece(at.place, buy, at.collecting) : buy());
+    const got = await asPiece(at, buy);
     if (got.stored) open.push(got.stored);
     return { content: got.bytes, files: [{ name: 'picture.png',
       bytes: got.bytes }], note: 'the picture', costUsd: got.costUsd,

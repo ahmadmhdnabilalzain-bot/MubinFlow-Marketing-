@@ -14,9 +14,11 @@ const RUN = new URL('./lib/paid-piece-run.mjs', import.meta.url).pathname;
 function piece(road) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'paid-piece-'));
   seed(path.join(root, 'work'));
-  const run = (WORDS, kill = '', REFUSE = '') => {
+  const run = (WORDS, kill = '', REFUSE = '',
+    more = {}) => {
     const p = spawnSync(process.execPath, ['--import', 'tsx', RUN, road,
-      root, kill], { encoding: 'utf8', env: { ...process.env, WORDS, REFUSE },
+      root, kill], { encoding: 'utf8',
+      env: { ...process.env, WORDS, REFUSE, ...more },
       timeout: 150_000 });
     if (p.signal === 'SIGKILL') return { killed: true };
     const line = p.stdout.split('\n').find((l) => l.startsWith('@@'));
@@ -53,4 +55,28 @@ test('film: died after the door returned, asked in other words', () => {
   assert.equal(p.run('a loaf on a shelf', 'after').killed, true);
   assert.deepEqual(p.run('a loaf in a basket'), { ok: true });
   assert.equal(p.sends(), 1);
+});
+
+for (const road of ['picture', 'take']) {
+  test(`${road}: died before its caller filed it, other words`, () => {
+    const p = piece(road);
+    assert.equal(p.run('a loaf on a shelf', 'after').killed, true);
+    assert.deepEqual(p.run('a loaf in a basket'), { ok: true });
+    assert.equal(p.sends(), 1);
+  });
+
+  test(`${road}: an order from before is collected, not bought`, () => {
+    const p = piece(road);
+    const old = p.run('a loaf on a shelf', 'fetch', '', { NOPIECE: '1' });
+    assert.equal(old.killed, true);
+    assert.deepEqual(p.run('a loaf on a shelf'), { ok: true });
+    assert.equal(p.sends(), 1);
+  });
+}
+
+test('picture: a refused paid picture is never served again', () => {
+  const p = piece('picture');
+  assert.equal(p.run('a loaf on a shelf', '', '', { YOUNG: '1' }).ok, false);
+  assert.deepEqual(p.run('a loaf in a basket'), { ok: true });
+  assert.equal(p.sends(), 2);
 });
