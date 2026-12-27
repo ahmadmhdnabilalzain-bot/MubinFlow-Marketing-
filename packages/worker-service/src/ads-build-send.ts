@@ -43,6 +43,8 @@ export async function sent(r: AdsRun, w: AdsCampaignPort,
   } catch (e) {
     await noAnswer(r, place, `${NO_END} (${(e as Error).message})`,
       !w.looksFirst);
+    // a writer that looks first is tried again: the step counts it
+    if (w.looksFirst && !r.s.asks![place]!.row) throw e;
     return null;
   }
   // the writer looked and could not tell
