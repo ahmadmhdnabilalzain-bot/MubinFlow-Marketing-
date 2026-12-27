@@ -167,6 +167,10 @@ export type AdsBuilt = { platform: AdsPlatform; campaignId: string;
   print?: string;
   /** The platform was given no total: only the daily run holds it. */
   dailyOnly?: true };
+export type AdsDates = { startDate: string; endDate: string };
+/** What the platform holds after the edit, or why it did not take it. */
+export type AdsRedated = { ok: true; read: AdsDates }
+  | { ok: false; why: string };
 export type AdsBuildAnswer = { ok: true; built: AdsBuilt }
   /** `retry`: nothing was sent, and the next pass may try again. */
   | { ok: false; why: string; mend?: AdsMend; retry?: boolean };
@@ -182,6 +186,11 @@ export interface AdsCampaignPort {
    * unless it is known not there or `goOn` says so. A writer without it
    * is never called again by itself after an unanswered send. */
   looksFirst?: true;
+  /** Moves a built, paused campaign's first and last day, on the same
+   * campaign, and reads them back from the platform. A writer without
+   * it leaves a late start to a person. */
+  redate?(client: string, order: string, built: AdsBuilt,
+    dates: AdsDates): Promise<AdsRedated>;
   /** Builds the platform's campaign (campaign, ad sets, creatives, ads)
    * PAUSED, within the plan's budget and the account's own limit; a plan
    * above either is refused with a reason, nothing is created. */

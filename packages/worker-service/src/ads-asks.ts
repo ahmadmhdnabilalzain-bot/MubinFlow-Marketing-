@@ -85,7 +85,9 @@ const WHAT: Record<string, string> = {
   link: "the client's ad accounts are not read",
   plan: "the plan is not made", make: "the ads are not made" };
 const what = (place: string) => WHAT[place]
-  ?? `the ${place.slice("build-".length)} campaign is not confirmed built`;
+  ?? (place.startsWith("dates-")
+    ? `the ${place.slice("dates-".length)} campaign's days are not moved`
+    : `the ${place.slice("build-".length)} campaign is not confirmed built`);
 
 /** A begun call brought nothing. After the last one, or at once where
  * calling again could make a thing twice (`now`), the one row. */

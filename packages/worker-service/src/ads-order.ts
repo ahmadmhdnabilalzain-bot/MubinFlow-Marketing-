@@ -22,6 +22,7 @@ import {
 } from "./ads-core";
 import { asked, closeAsks, watched } from "./ads-asks";
 import { clientWrote } from "./ads-client-wrote";
+import { fullDays } from "./ads-dates";
 import { made, sayChanged } from "./ads-order-shown";
 import { adsShownKey } from "./ads-preview";
 import * as say from "./ads-order-texts";
@@ -151,6 +152,11 @@ async function launch(r: AdsRun): Promise<AdsGo> {
   let all = true, there = false;
   for (const pp of p.platforms) {
     const built = r.s.built[pp.platform]!;
+    if (!r.s.launched[pp.platform] && !await fullDays(r, pp, built)) {
+      all = false;
+      r.s.held[pp.platform] = ["its days are not moved yet"];
+      continue;
+    }
     await switchBuilt(r.e, r.client, r.order, built);
     await want(r.e, r.client, r.order, built.campaignId,
       (s) => { s.approval = m; });
