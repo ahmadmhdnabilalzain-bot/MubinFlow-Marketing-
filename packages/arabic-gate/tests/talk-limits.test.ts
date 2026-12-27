@@ -63,10 +63,10 @@ it("keeps the working limits and the calls of one text", {
     expect([MARKETING_ARABIC_MAX_REWRITES, MARKETING_TALK_ROUNDS,
       MARKETING_TALK_ASKS, MARKETING_TALK_RULING_ASKS])
       .toEqual([3, 3, 3, 2]);
-    // three rewrites, and the one a ruling sends back
-    expect(await most(false)).toEqual({ total: 37, editor: 6, second: 5,
-      writer: 5, ruler: 9, receipts: 18, rewrites: 5 });
+    // three rewrites, and the one a ruling sends back; no ruling lifts
+    expect(await most(false)).toEqual({ total: 38, editor: 5, second: 5,
+      writer: 4, ruler: 9, receipts: 18, rewrites: 4 });
     // a writer that repeats itself is asked once more: the real most
-    expect(await most(true)).toEqual({ total: 38, editor: 6, second: 5,
-      writer: 5, ruler: 9, receipts: 18, rewrites: 5 });
+    expect(await most(true)).toEqual({ total: 36, editor: 5, second: 5,
+      writer: 5, ruler: 8, receipts: 16, rewrites: 5 });
 });

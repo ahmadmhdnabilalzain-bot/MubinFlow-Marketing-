@@ -12,7 +12,6 @@ import {
 } from "./protocol";
 import {
   marketingArabicTextHash, type MarketingArabicRecord,
-  type MarketingArabicReview,
 } from "./record";
 import { SAME_BACK, sameBack } from "./same-line";
 import type {
@@ -21,7 +20,7 @@ import type {
 import { MARKETING_TALK_ROUNDS } from "@payroll/contract";
 import type { MarketingTalkShelf } from "@payroll/engine/marketing";
 import {
-  ArabicTalks, READER, WRITER, type ArabicRole,
+  ArabicTalks, READER, WRITER,
 } from "./talks";
 import {
   ask, evaluate, hasArabic, SeatDown, type Fault,
@@ -92,16 +91,15 @@ export async function marketingArabicApproved(
   // the side that said nothing, where one did
   let mute: string | undefined;
   const earlier: string[] = [];
-  // a ruling lifts a reader once, and sends the text back once: over
-  // restarts too, so a ruling already on the shelf has used it
-  const lifted = new Map<ArabicRole, MarketingArabicReview>();
+  // a ruling sends the text back once: over restarts too, so one already
+  // on the shelf has used it
   let returned = (await talks.all()).some((t) => t.stands === false);
   for (let n = 0; ; n++) {
     let r;
     try {
       r = await evaluate(n, lines, drift, input.known ?? [], input.keptBrand,
         earlier, d,
-        now, lifted);
+        now);
     } catch (e) {
       if (!(e instanceof SeatDown)) throw e;
       held = e.message;
@@ -110,7 +108,6 @@ export async function marketingArabicApproved(
     }
     rounds.push(r.round);
     for (const v of r.round.reviews) {
-      if (lifted.has(v.role)) continue;
       await talks.verdict(v.role, v.verdict === "pass" ? null
         : v.faults.map((f) => `[${f.line}] ${f.fault}`).join("; "),
         v.words ?? "");
@@ -126,22 +123,14 @@ export async function marketingArabicApproved(
       if (order === "" || (returned
         && n >= MARKETING_ARABIC_MAX_REWRITES)) break;
     } else if (n >= MARKETING_ARABIC_MAX_REWRITES) {
-      // a checker's fault is held by code: no ruling is asked to lift it
+      // a checker's fault is held by code: no ruling is asked about it
       if (!returned && r.round.engineFaults.length === 0) {
-        const had = lifted.size;
-        for (const role of await talks.finish(d)) {
-          lifted.set(role, r.round.reviews.find((v) => v.role === role)!);
-        }
-        // the same text is read again: it takes the round's place
-        if (lifted.size > had) {
-          rounds.pop();
-          n -= 1;
-          continue;
-        }
+        await talks.finish(d);
         order = await talks.owed();
       } else order = "";
       if (order === "") {
-        held = `${r.faults.length} fault(s) stand after ${n} rewrites`;
+        held = `${r.faults.length} fault(s) stand after ${n} rewrites`
+          + await talks.stood();
         break;
       }
     }
@@ -200,8 +189,6 @@ export async function marketingArabicApproved(
     drift = next.flatMap((l, i) => marketingRewriteDrift(base[i]!, l));
     earlier.push(...r.faults.map((f) => `[${f.line}] ${f.fault}`));
     lines = next;
-    // a ruling was made on the text before this one
-    lifted.clear();
   }
   // an open talk nobody answered goes up: no word is made for anyone
   if (held !== undefined || await talks.held() !== null) {
