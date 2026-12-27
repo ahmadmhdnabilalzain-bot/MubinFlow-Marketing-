@@ -4,6 +4,7 @@
 // one. After a ruling the maker works once more on all of it and the judge
 // confirms the changed film. Code writes no one's word, and no ruling lifts
 // the bar.
+import { silentRow } from './silent-row.mjs';
 import { acted, later, sameWork } from './talk-outcome.mjs';
 import { heldError } from './held-row.mjs';
 import { openRows } from './held-rows.mjs';
@@ -37,7 +38,7 @@ function holdRow({ record, dir, id, job, shots, fault, held }, ruling,
   // held only because a seat said nothing: the order's clock asks again
   const last = record.talks?.at(-1);
   return heldError(tellHeld(dir, `film-bar/${id}`, why, job, OPENER,
-    record.talks, { clock: Boolean(last && silent(last)) }));
+    record.talks, last && silent(last) ? silentRow({}) : {}));
 }
 
 /** One go of the makers at `points`: their words, and `what` they changed

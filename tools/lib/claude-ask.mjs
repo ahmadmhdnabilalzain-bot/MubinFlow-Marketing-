@@ -110,12 +110,16 @@ function run(model, system, content, started = () => {}) {
         .map((l) => { try { return JSON.parse(l); } catch { return null; } })
         .findLast((j) => j?.type === "result");
       if (line) return resolve(line);
-      reject(new Error(`claude exited ${c}: ${(err || out).slice(-300)}`));
+      reject(noAnswer(`claude exited ${c}: ${(err || out).slice(-300)}`));
     });
     p.stdin.end(`${JSON.stringify({ type: "user", message: { role: "user",
       content } })}\n`);
   });
 }
+
+/** A seat that gave no answer: the job runner counts no try for it. */
+export const noAnswer = (message) => Object.assign(new Error(message),
+  { noAnswer: true });
 
 /** The text of this call the API's cache holds now: the whole system
  * text, or the rules prefix alone, or nothing. */
@@ -194,7 +198,7 @@ ${acted}`,
     (got) => Boolean(takenFrom(model, Object.keys(got.modelUsage ?? {}))));
     const j = door.got;
     ({ accept, reject, returned } = door);
-    if (j.is_error) throw new Error(`claude failed: ${j.result}`);
+    if (j.is_error) throw noAnswer(`claude failed: ${j.result}`);
     const served = Object.keys(j.modelUsage ?? {});
     const at = takenFrom(model, served);
     const text = rules ? findingsOnly(j.result) : j.result;

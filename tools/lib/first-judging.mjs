@@ -6,6 +6,7 @@
 // the judge is asked. Nothing made is bought again for it. A mark still
 // `open` is a run that died asking, not a silent judge: the next run goes
 // on at once, and the paid-answer door reads back or holds that asking.
+import { silentRow } from './silent-row.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { LoopRefusal } from './gen-loop-config.mjs';
@@ -21,9 +22,8 @@ function row(ctx, why) {
   const { order, dir, on } = rowsFor(ctx);
   const held = { order, matter: madeTalkId(ctx.job), seat: seatsOf(ctx)
     .reviewer, why };
-  // nobody need act: the order's clock runs the step again
-  if (dir) fileHeldIn(dir, { ...held, clock: true });
-  else rowOn(on, { ...held, clock: true });
+  if (dir) fileHeldIn(dir, silentRow(held));
+  else rowOn(on, silentRow(held));
 }
 
 function rowGone(ctx) {
