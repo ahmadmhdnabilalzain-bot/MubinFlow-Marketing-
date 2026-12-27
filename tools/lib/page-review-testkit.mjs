@@ -43,6 +43,7 @@ const asker = (ours, set, talk) => async (q) => {
       site(l === mine ? ours : 6)])) }) };
 };
 
+const { lifting } = await import('./had-testkit.mjs');
 const DEFS = (await import('./cd-judge.mjs'))
   .aspectsAsked('page', []);
 const rubric = JSON.stringify({ scores: Object.fromEntries(DEFS.map(
@@ -67,7 +68,9 @@ export const run = async (file, ours, talk) => {
 };
 
 /** The talk's seats: the manager lets it stand; `yes`: both confirm. */
+// the two seats of a "stands": what this review returns is taste
+const said = (task) => lifting(task) ?? (task.includes('--- the ruling')
+  ? JSON.stringify({ confirmed: seats.yes, words: 'I have it.' })
+  : '{"stands":true,"words":"It stands."}');
 export const seats = { yes: false, door: async ({ task }) => ({
-  costUsd: 0, model: 'judge-test', text: task.includes('--- the ruling')
-    ? JSON.stringify({ confirmed: seats.yes, words: 'I have it.' })
-    : '{"stands":true,"words":"It stands."}' }) };
+  costUsd: 0, model: 'judge-test', text: said(task) }) };
