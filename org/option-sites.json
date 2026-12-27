@@ -107,6 +107,19 @@
   }
  ],
  "exempt": [
+  {
+   "dir": "tools/lib",
+   "file": "change-answer.mjs",
+   "export": "dropBefore",
+   "why": ["removes the kept copy of a site once its round ends; no set"]
+  },
+  {
+   "dir": "tools/lib",
+   "file": "change-picture.mjs",
+   "export": "picturesShown",
+   "why": ["lists the pictures the built site shows, for a seat to name the",
+    "one meant; nothing is offered to a client or the owner to pick"]
+  },
   {"dir": "tools/lib", "file": "build-match.mjs",
     "export": "pickedFaults",
     "why": ["says why the client's picture is not known; no set is shown"]},

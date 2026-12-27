@@ -23,6 +23,7 @@ import {
 } from "./sent-back-settled";
 import { marketingPostGivenBack, marketingReasonUnfit } from "./given-back";
 import { marketingRunAsked } from "./run-asked";
+import { marketingAnswerUnsaid } from "./intake-watch-sent";
 import { marketingTalkHeldRelease } from "./talks-held";
 import {
   marketingReplyRefusal, marketingReplyRow, marketingSilentRow,
@@ -243,9 +244,9 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
   const listed = marketingNeedsGoOn(got.record)
     && !marketingRoundRow(got.record.subject);
   const part = partRow(got.record.subject);
+  const stopped = got.record.subject.startsWith(MARKETING_HELD);
   // a film turned down twice: goOn, settled or stop, and nothing else
   const film = subject.startsWith("film ");
-  const stopped = got.record.subject.startsWith(MARKETING_HELD);
   if (goOn && (!(two || listed || part || film || stopped
     || got.record.subject.startsWith("sent back ")) || settled)) {
     return { ok: false, why: "goOn is for a held row, and not with "
@@ -331,6 +332,10 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     const no = marketingReplyRefusal(got.record, a);
     if (no) return { ok: false, why: no };
   }
+  if (got.record.shelf === "chat" && a.reply?.do === "own-reply") {
+    const unsaid = marketingAnswerUnsaid(a.words);
+    if (unsaid) return { ok: false, why: unsaid };
+  }
   // a late line's row ends by the line reaching the client, or a declared
   // no; any other words are noted on it and it stays
   if (got.record.shelf === "chat"
@@ -383,7 +388,8 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
       ...closedWhy && { closedWhy } }),
     answer: { by, at, ...answer },
     ...(closes ? { closedAt: at,
-      ...(part && { closedWhy: "settled" }) } : {}) }, got.version);
+      ...(settled && part && { closedWhy: "settled" }) } : {}) },
+    got.version);
   if (!w.ok) return { ok: false, why: "the alarm changed" };
   if (reply && kind === "talk-held") await release();
   // recorded first, so it is placed once; both doors come through here
