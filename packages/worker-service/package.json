@@ -9,7 +9,9 @@
     "./zip-store": "./src/zip-store.ts",
     "./kept-folder": "./src/kept-folder.ts",
     "./own-order": "./src/own-order.ts",
-    "./talk-holds": "./src/talk-holds.ts"
+    "./talk-holds": "./src/talk-holds.ts",
+    "./step-seats": "./src/step-seats.ts",
+    "./team-matter": "./src/team-matter.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",

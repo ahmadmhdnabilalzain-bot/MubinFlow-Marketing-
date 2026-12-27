@@ -115,6 +115,15 @@ test('planted: a talk value off the roster is found', () => {
     'page-review'), ['unknown agent ghost-agent']);
 });
 
+test('planted: a door with no agent is found', () => {
+  const doorSeat = (route) => (route === '/team/queue' ? undefined
+    : runtime.doorSeat(route));
+  const found = everyTask(root, { ...runtime, doorSeat })
+    .filter((t) => t.name.startsWith('team/queue/actions.ts'));
+  assert.ok(found.length);
+  assert.ok(faults(found, roster).every((f) => f.why === 'no agent'));
+});
+
 test('every kind of source is read', () => {
   const kinds = new Set(tasks.map((t) => t.kind));
   for (const k of ['document-make', 'website-step', 'clock-job', 'talk',

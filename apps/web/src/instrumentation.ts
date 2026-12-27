@@ -31,4 +31,6 @@ export const onRequestError: Instrumentation.onRequestError = async (
   if (process.env.NEXT_RUNTIME !== "nodejs") return;
   const { logRequestError } = await import("./server/request-error");
   logRequestError(err, request, context);
+  const { tellDoor } = await import("./server/door-told");
+  await tellDoor(context);
 };
