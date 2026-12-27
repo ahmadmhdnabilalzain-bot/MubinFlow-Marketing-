@@ -147,7 +147,8 @@ test('brief-arabic: the Arabic seat gets the words and the refused line, '
     const good = task.includes(NEW_AR);
     // after a refusal a yes is declared to the finding
     return say(JSON.stringify({ settled: good, putRight: good,
-      words: good ? 'Meant.' : NOTE, open: good ? [] : [{ id: 'line-1', why: NOTE }] }));
+      words: good ? 'Meant.' : NOTE,
+      open: good ? [] : [{ id: 'line-1', why: NOTE }] }));
   };
   const got = await briefArabic({ orderId: 'o-1' }, ['Offer'], 1,
     { ask, keep: () => {} });
