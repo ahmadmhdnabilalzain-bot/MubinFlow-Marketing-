@@ -110,6 +110,18 @@ export async function allChanged({ before, after, boxes, width }) {
     c.drawImage(img, 0, 0);
     return c;
   };
+  // letters blurred past reading have no edge: the ink's steepest step,
+  // against its darkest point and the letters' height, is small
+  const sharp = (ink, w, h) => {
+    let most = 0;
+    let step = 0;
+    for (let i = 0; i < ink.length; i += 1) {
+      most = Math.max(most, ink[i]);
+      if (i % w) step = Math.max(step, Math.abs(ink[i] - ink[i - 1]));
+      if (i >= w) step = Math.max(step, Math.abs(ink[i] - ink[i - w]));
+    }
+    return step * h >= most * 3;
+  };
   const [a, b] = [await pixels(before), await pixels(after)];
   // a page with no viewport of its own is shown zoomed out on a phone
   const k = a.canvas.width / width;
@@ -120,11 +132,15 @@ export async function allChanged({ before, after, boxes, width }) {
     const one = a.getImageData(...at).data;
     const two = b.getImageData(...at).data;
     let changed = 0;
+    // the ink: what the letters' paint changes, pixel by pixel
+    const ink = new Int16Array(at[2] * at[3]);
     for (let i = 0; i < one.length; i += 4) {
       const d = Math.abs(one[i] - two[i]) + Math.abs(one[i + 1] - two[i + 1])
         + Math.abs(one[i + 2] - two[i + 2]);
+      ink[i / 4] = d;
       if (d > 24) changed += 1;
     }
-    return changed >= Math.max(2, at[2] * at[3] * 0.02);
+    return changed >= Math.max(2, at[2] * at[3] * 0.02)
+      && sharp(ink, at[2], at[3]);
   });
 }

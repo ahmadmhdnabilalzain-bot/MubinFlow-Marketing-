@@ -155,6 +155,9 @@ for (const [name, shows] of [
   ['white words on a picture', `<div style="background:linear-gradient(`
     + `45deg,#123,#a55);padding:40px">${h1(HEAD, 'color:white')}</div>`],
   ['pale grey on white', h1(HEAD, 'color:#bbb')],
+  ['a slight blur', h1(HEAD, 'filter:blur(1px)')],
+  ['small thin pale words', `<p style="font:12px sans-serif;color:#999">`
+    + `${HEAD}</p>`],
   ['spread letters', h1(HEAD, 'letter-spacing:.4em')],
   ['Arabic on a phone', `<div dir="rtl">${h1(HEAD)}</div>`]]) {
   test(`a good page passes: ${name}`, async () => {
@@ -176,6 +179,7 @@ for (const [name, shows] of [
   ['filtered to nothing', h1(HEAD, 'filter:opacity(0)')],
   ['indented off the page', h1(HEAD, 'text-indent:-9999px;'
     + 'white-space:nowrap;overflow:hidden')],
+  ['blurred past reading', h1(HEAD, 'filter:blur(14px)')],
   ['half under a box', `<div style="${box};width:900px">${h1(HEAD)}<div `
     + `style="position:absolute;top:0;bottom:0;left:120px;right:0;`
     + `background:#fff"></div></div>`]]) {

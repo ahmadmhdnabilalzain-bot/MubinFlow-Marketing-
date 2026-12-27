@@ -15,7 +15,9 @@ import {
 export type FixStatus = "none" | "offered" | "yes" | "declined"
   | "applied" | "rollback-asked" | "rolled-back" | "check";
 export type FixState = { status: FixStatus; fix?: Fix; shown?: Shown[];
-  left?: string[]; by?: string; note?: string };
+  left?: string[]; by?: string; note?: string;
+  /** When it was offered: the client's wait begins there. */
+  at?: string };
 
 /** What the host gives for one client whose WordPress is connected. */
 export type FixTools = { ports: FixPorts;
@@ -106,7 +108,8 @@ async function propose(o: SearchOrder, p: SearchPorts, at: string) {
     return true;
   }
   if (!r.ok) throw fail(r);
-  o.fix = { status: "offered", fix: r.fix, shown: r.shown, left: r.left };
+  o.fix = { status: "offered", at, fix: r.fix, shown: r.shown,
+    left: r.left };
   await say(o, p, "offer", at, { count: r.shown.length });
   return true;
 }
