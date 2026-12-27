@@ -144,7 +144,8 @@ describe("a first approval that throws", () => {
 
 describe("a search order stopped three times", () => {
   it("is taken up by an answer that comes weeks later", async () => {
-    const w = await world();
+    // a seat that breaks is a failed try; a silent one is not (below)
+    const w = await world(true);
     for (let day = 1; day <= 8; day += 1) {
       await w.tick(`2027-0${day}-01T08:00:00Z`);
     }
@@ -156,6 +157,24 @@ describe("a search order stopped three times", () => {
     expect(w.asked()).toBeGreaterThan(before);
     expect((await w.talk()).state).toBe("confirmed");
   });
+});
+
+describe("a search order with a silent seat", () => {
+  it("is never stopped, and an answer weeks later is taken up",
+    async () => {
+      const w = await world();
+      for (let day = 1; day <= 8; day += 1) {
+        await w.tick(`2027-0${day}-01T08:00:00Z`);
+      }
+      expect((await w.order()).stops).toBeUndefined();
+      expect((await w.order()).stuck).toBeUndefined();
+      const before = w.asked();
+      await w.answer("2027-09-20T08:00:00Z");
+      w.speak();
+      await w.tick("2027-09-20T08:01:00Z");
+      expect(w.asked()).toBeGreaterThan(before);
+      expect((await w.talk()).state).toBe("confirmed");
+    });
 });
 
 describe("a job resting on a held talk", () => {
