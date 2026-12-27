@@ -4,6 +4,9 @@
 // stand-in. Each rule has a planted fault.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { makePicture, standInPng } from './lib/social-pictures.mjs';
 import { config } from './lib/pre-make.mjs';
 
@@ -38,9 +41,12 @@ test('the stand-in is a real PNG', () => {
 test('the real gate lets a picture be drafted: the checklist is asked of '
   + 'the written prompt, not of the art direction', async () => {
   let drafted = 0;
+  // the gate's talk about the prompt is kept in the job's own folder
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gate-check-'));
   const r = await makePicture({ prompt: 'a calm desk in morning light',
-    job: 'INT-gate-check', dir: '/nonexistent',
+    job: 'INT-gate-check', dir,
     ask: async (c) => { drafted += 1; return { text: 'x', model: c.model }; },
     render: async () => { throw new Error('stop at the render'); } });
   assert.equal(drafted, 1, r.why);
+  fs.rmSync(dir, { recursive: true, force: true });
 });

@@ -59,6 +59,8 @@ describe("a step that recovers leaves no hold or failure behind", () => {
     const r = rig();
     const w = r.ports.writers.meta!, build = w.build.bind(w);
     let boom = true;
+    // as every writer of ours: it looks first, so it is tried again
+    w.looksFirst = true;
     w.build = async (...a) => {
       if (boom) { boom = false; throw new Error("platform down"); }
       return build(...a);

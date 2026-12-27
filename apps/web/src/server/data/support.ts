@@ -17,7 +17,13 @@ export const SUPPORT_TOPICS: readonly MarketingSupportTopic[] =
 export type SupportIn = { topic: string; email?: string | undefined;
   order?: string | undefined; message: string; lang: "en" | "ar";
   /** A visitor's network address; a signed-in person is themselves. */
-  visitor?: string | undefined };
+  visitor?: string | undefined;
+  /** Written in an order's chat: counted apart from the support page. */
+  chat?: true };
+
+/** A conversation runs longer than a form: this many times its counts,
+ * still bounded, as each message is drafted and checked. */
+export const CHAT_TRIES_TIMES = 6;
 
 const operatorClient = () => process.env["MARKETING_OPERATOR_CLIENT"]
   ?? "operator-own";
@@ -52,12 +58,16 @@ export async function fileSupport(seat: Seat | null, client: string | null,
   } else order = undefined;
   if (!EMAIL.test(email)) return no("bad-email", "give an e-mail address");
   const k = await kit();
+  const count = k.prod?.tries ?? { hit: tries };
+  const limit = i.chat ? { hit: (key: string, max: number, ms: number) =>
+    count.hit(`chat:${key}`, max * CHAT_TRIES_TIMES, ms) } : count;
   const r = await marketingFileSupport({ store: k.ports.store,
     now: () => new Date().toISOString(), fallbackClient: operatorClient(),
     forwardTo: process.env["SUPPORT_FORWARD_TO"],
-    limit: k.prod?.tries ?? { hit: tries } },
+    limit },
   { client: seat ? client : null, topic, email, order,
     visitor: seat?.signer.userId ?? i.visitor ?? "local",
-    message: i.message.trim(), lang: i.lang });
+    message: i.message.trim(), lang: i.lang,
+    ...(i.chat ? { chat: true as const } : {}) });
   return r.ok ? yes({ ref: r.entry.id }) : no(r.code, r.message);
 }

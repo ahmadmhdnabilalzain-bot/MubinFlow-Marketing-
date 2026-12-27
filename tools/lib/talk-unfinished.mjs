@@ -233,7 +233,7 @@ export async function unfinished(o) {
       // the run goes on to ask, and a run that never comes is not silent
       if (owedCheck(t)) {
         note(rows, { ...o, at }, key(t.id), waitsFor(t),
-          `${o.matter} is held: the new work is not read yet`, 0,
+          `${o.matter} is held: the new work is not read yet${o.note ?? ''}`, 0,
           { talk: t.id, owner: 'door' });
         continue;
       }
@@ -241,7 +241,7 @@ export async function unfinished(o) {
       continue;
     }
     const row = note(rows, { ...o, at }, key(t.id), waitsFor(t),
-      `${o.matter} is held: ${why}`, raised(t),
+      `${o.matter} is held: ${why}${o.note ?? ''}`, raised(t),
       // these words are the talk's: the door's own take their place
       { talk: t.id, owner: 'door' });
     // a failed make whose time has come has its row and stops no one: the
