@@ -107,6 +107,18 @@
   }
  ],
  "exempt": [
+  {"dir": "tools/lib", "file": "media-rows.mjs",
+    "export": "dropRows",
+    "why": ["takes off the rows of a talk that is closed; no options"]},
+  {"dir": "tools/lib", "file": "paid-pictures.mjs",
+    "export": "onShown",
+    "why": ["asks about one picture and keeps its bytes as shown; no set"]},
+  {"dir": "tools/lib", "file": "preview-kept.mjs",
+    "export": "shown",
+    "why": ["copies the one picture of a round to preview.png; no set"]},
+  {"dir": "packages/marketing/src/marketing/services", "file": "intake-chat.ts",
+    "export": "MARKETING_NO_LIST_SHOWN",
+    "why": ["a mark that the caller's page showed no list; it shows nothing"]},
   {"dir": "tools/lib", "file": "team-rows.mjs",
     "export": "dropEnded",
     "why": ["takes off held rows whose talk has ended; no options"]},
