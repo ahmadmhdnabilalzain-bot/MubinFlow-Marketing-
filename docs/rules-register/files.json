@@ -44004,6 +44004,20 @@
    ]
   },
   {
+   "id": "packages/worker-service/src/order-held.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** The subject of a matter's new row: never one that is ",
+    "over. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/one-row-a-matter.test.ts",
+    "packages/worker-service/tests/order-held-changed.test.ts"
+   ]
+  },
+  {
    "id": "packages/worker-service/src/order-holding.ts",
    "rules": 1,
    "kinds": "all",
@@ -44026,8 +44040,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/order-held-changed.test.ts",
-    "packages/worker-service/tests/order-held-goon.test.ts"
+    "packages/worker-service/tests/one-row-a-matter.test.ts",
+    "packages/worker-service/tests/order-held-changed.test.ts"
    ]
   },
   {
