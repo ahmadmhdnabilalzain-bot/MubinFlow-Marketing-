@@ -173,6 +173,16 @@ describe("a video that fails gives way once, with a reason", () => {
     pb.show(true);                       // a failed video is never retried
     expect(v.log.filter((l) => l === "play")).toHaveLength(1);
   });
+  it("blames the file when play fails before its error event", async () => {
+    const v = fakeVideo(), fails: string[] = [];
+    v.play = () => Promise.reject(Object.assign(new Error("no source"),
+      { name: "NotSupportedError" }));
+    const pb = createPlayback(v, (w) => fails.push(w), hand().timer);
+    pb.show(true);
+    await tick();
+    v.fire("error");
+    expect(fails).toEqual(["video error"]);
+  });
   it("gives up on a media error, and only once", () => {
     const v = fakeVideo(), fails: string[] = [];
     const pb = createPlayback(v, (w) => fails.push(w), hand().timer);
