@@ -117,12 +117,15 @@ const rowSubject = (w: { action: string; version: number }) =>
 /** A film turned down again has had its round: one open row, answered
  * like every paid row. The team's words stand on it for the team. */
 async function marketingFilmRow(tx: MarketingStoreOps, client: string,
-  w: { words?: string | undefined }, subject: string, at: string):
-  Promise<boolean> {
+  w: { words?: string | undefined }, subject: string, at: string,
+  order?: string): Promise<boolean> {
   if (!await marketingHeldAlarm(tx as MarketingStore, client, subject,
     "a film of yours", "Our team turned this film down again. It is held. "
     + "Only goOn: true buys exactly one more round; settled leaves the "
-    + "piece out; stop keeps it held.", at, "run")) return false;
+    + "piece out; stop keeps it held.", at, "run",
+    // a social order's film names its order, so an answer wakes it; a
+    // monthly film is of no order
+    undefined, undefined, undefined, undefined, order)) return false;
   const got = await tx.get(client, "alarm", `talk-held/${subject}`);
   if (!got.ok) return false;
   const put = await tx.replace(client, "alarm",
@@ -262,11 +265,13 @@ export const marketingOrderFilmSubject = (order: string, piece: string) =>
   `film order ${order}/${piece}`;
 
 export async function marketingOrderFilmRow(store: MarketingStoreOps,
-  client: string, subject: string, words: string, at: string):
-  Promise<void> {
+  client: string, order: string, piece: string, words: string,
+  at: string): Promise<void> {
+  const subject = marketingOrderFilmSubject(order, piece);
   const had = await store.get(client, "alarm", `talk-held/${subject}`);
   if (had.ok) return;
-  if (!await marketingFilmRow(store, client, { words }, subject, at)) {
+  if (!await marketingFilmRow(store, client, { words }, subject, at,
+    order)) {
     throw new Error("the account manager could not be told");
   }
 }

@@ -63,6 +63,7 @@ describe("a film of a social order our team turned down", () => {
     await w.tick();
     await w.tick();
     expect(w.asked).toHaveLength(1);
+    expect(await w.row()).toMatchObject({ order: "o1" });
     expect((await w.row()).closedAt).toBeUndefined();
     expect(await marketingAnswerAlarm(w.st, "demo-bakery", "talk-held",
       "film order o1/p9", w.r.now(), "account-manager",

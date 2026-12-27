@@ -39,7 +39,8 @@ async function one(c: Ctx, t: Turned) {
   const rounds = 1 + (got.ok ? got.record.goOns ?? 0 : 0);
   const over = c.rec.closed || c.rec.done || !p;
   if (over || (p.teamAsked?.length ?? 0) >= rounds) {
-    return marketingOrderFilmRow(store, c.client, subject, t.words, c.at);
+    return marketingOrderFilmRow(store, c.client, c.order, t.piece,
+      t.words, c.at);
   }
   // only a piece the client has been shown, and one change at a time
   if (!p.shownAt || p.status !== "waiting" && p.status !== "approved") {
@@ -59,6 +60,6 @@ export async function teamChanges(c: Ctx): Promise<void> {
 
 /** Three tries and nothing made: a person takes it up. */
 export async function makerGaveUp(c: Ctx, p: PieceState): Promise<void> {
-  await marketingOrderFilmRow(c.e.host.ports.store, c.client,
-    marketingOrderFilmSubject(c.order, p.id), p.request ?? "", c.at);
+  await marketingOrderFilmRow(c.e.host.ports.store, c.client, c.order,
+    p.id, p.request ?? "", c.at);
 }
