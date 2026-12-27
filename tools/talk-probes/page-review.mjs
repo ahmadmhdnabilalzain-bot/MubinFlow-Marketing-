@@ -14,7 +14,7 @@ import { POINTS } from '../lib/page-review-verdict.mjs';
 import { config } from '../lib/gen-loop-testkit.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 import { reviewed } from '../lib/sector-bar-step.mjs';
-import { makes, seesNew, step, walking } from './plant.mjs';
+import { makes, SAME, seesNew, step, walking } from './plant.mjs';
 
 const rubric = JSON.stringify({ scores: Object.fromEntries(
   aspectsAsked('page', []).map((a) => [a, 9])), critique: Object.fromEntries(
@@ -114,10 +114,6 @@ export default async function probe() {
   assert.deepEqual(await good.run(9), { ok: true });
   assert.equal(pageReviewDue(good.read()), false);
   const never = world();
-  // the release walk's rerun: the ruled page is mended, so the judge
-  // passes it; every other plant judges the same work again
-  const mended = /^(quiet|late)/.test(process.env.TALK_PLANT ?? '');
-  const afterRelease = () => never.run(mended ? 9 : 3);
   for (let n = 0; n < 3; n += 1) {
     await never.run(3);
     await never.build();
@@ -125,7 +121,7 @@ export default async function probe() {
   await assert.rejects(never.run(3, 'rule'), /seat run failed/);
   assert.equal(pageReviewDue(never.read()), true);
   const ruled = await step(() => never.run(3),
-    () => pageTalkProblems(never.read()).join('; '), afterRelease);
+    () => pageTalkProblems(never.read()).join('; '), SAME);
   assert.match(ruled.returns[0], /^ruling: /);
   // a repair is left: the builder is given the ruling, nothing is held
   await never.back();
