@@ -4,7 +4,8 @@
 import type { z } from "zod";
 import { orderNow } from "./order-state";
 import {
-  Accounts, AnswerBody, Brief, ConceptChat, ConceptSaid, Concepts,
+  Accounts, AnswerBody, ApproveBody, Brief, ConceptChat, ConceptSaid,
+  Concepts, ConfirmBody,
   Done, Home, Marked, Me, MessageBody,
   Messages, MoreBody, Notes, Notifications, OrderDetail, Orders, PickBody,
   PushBody, PushKey, PushSaved, Questions, ReplyBody, Reports, SupportBody,
@@ -180,9 +181,11 @@ export const messages: H = (p, seat, input) => asClient(p, seat,
 /** One word to the intake chat: the same act the chat page runs. */
 export const say = (kind: "reply" | "confirm"): H =>
   (p, seat, input) => asClient(p, seat, async (s, c) => {
-    const b = MessageBody.safeParse(input.body);
+    const b = (kind === "confirm" ? ConfirmBody : MessageBody)
+      .safeParse(input.body);
     if (!b.success) return fail(400, "bad-input", "say something");
-    const r = await p.say(s, c, kind, b.data.text, input.service);
+    const r = await p.say(s, c, kind, b.data.text, input.service,
+      (b.data as { shown?: string }).shown);
     return r.ok ? give(Done, { ok: true }) : fail(409,
       r.code ?? "refused", r.message ?? "that was not accepted");
   });
@@ -283,7 +286,10 @@ export const brief: H = (p, seat, input) => asClient(p, seat,
 
 export const approveBrief: H = (p, seat, input) => asClient(p, seat,
   async (s, c) => {
-    const r = await p.say(s, c, "approve", "", input.service);
+    const b = ApproveBody.safeParse(input.body ?? {});
+    if (!b.success) return fail(400, "bad-input", "that was not accepted");
+    const r = await p.say(s, c, "approve", "", input.service,
+      b.data.shown);
     return r.ok ? give(Done, { ok: true }) : fail(409,
       r.code ?? "refused", r.message ?? "that was not accepted");
   });

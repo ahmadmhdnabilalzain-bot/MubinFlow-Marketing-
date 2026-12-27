@@ -38,12 +38,14 @@ export async function keptAnswer<T>(request: Kept, pay: () => Promise<T>,
   const lock = lockOf(request);
   if (!lock) return pay();
   return alone(lock, async () => {
-    const { got, accept, returned } = await answered(request,
+    const { got, accept, reject, returned } = await answered(request,
       async () => ({ is_error: false, value: await pay(),
         result: "answer", total_cost_usd: 0, usage: {} }), () => true);
     returned();
     const answer = (got as { value: T }).value;
+    // a refused answer is never served to the next run
     if (await accepts(read, answer)) accept();
+    else reject();
     return answer;
   });
 }

@@ -17,7 +17,7 @@ const KINDS = [["consent words a", "a new yes from the client"],
   ["sent back a", "a new version of the post"],
   ["past allowance a", "your answer with settled"],
   ["unchanged a", "your answer with settled"],
-  ["maker a", "its maker handing it in"]] as const;
+  ["maker a", "the maker handing in"]] as const;
 
 describe("every kind of client row", () => {
   it.each(KINDS)("%s says what settles it and stays when answered",
