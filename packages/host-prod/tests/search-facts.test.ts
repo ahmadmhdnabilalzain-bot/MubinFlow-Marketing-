@@ -148,6 +148,11 @@ describe("the AI-answer check with a silent analyst", () => {
       await expect(reportFacts({ ask, now: NOW })(order()))
         .rejects.toBe(mute[0]);
     });
+  it("a refused key or credit is no failed check either", async () => {
+    const fault = Object.assign(new Error("no credit"), { account: true });
+    await expect(reportFacts({ now: NOW,
+      ask: async () => { throw fault; } })(order())).rejects.toBe(fault);
+  });
   it("a real fault is still said as a failed check", async () => {
     const f = await reportFacts({ now: NOW,
       ask: async () => { throw new Error("broken"); } })(order());

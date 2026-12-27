@@ -34,7 +34,8 @@ import {
   changeSetOf, inLanguages, packFiles, setProblems, unwritten,
   type Approval, type ChangeSet, type FindingIn,
 } from "./search-set";
-import { quietDue, quieted, unanswered, type Quiet } from "./search-quiet";
+import { quietDue, quieted, refused, unanswered, type Quiet }
+  from "./search-quiet";
 
 export type Who = "client" | "agent";
 export type Step = { id: string; who: Who; seat?: string };
@@ -372,6 +373,10 @@ export async function tick(o: SearchOrder, p: SearchPorts, at: string,
         break;
       }
       delete o.quiet;
+      if (refused(e)) {
+        o.stuck = `${s.id}: ${(e as Error).message}`;
+        break;
+      }
       o.attempts[s.id] = (o.attempts[s.id] ?? 0) + 1;
       o.log.push(`${s.id}: ${(e as Error).message}`);
       if (o.attempts[s.id]! >= 3) o.stuck = `${s.id}: ${(e as Error).message}`;
