@@ -157,6 +157,16 @@ const designed = async (make) => {
   }
 };
 
+/** `make()`, a failed design tried twice more (its picture is kept, so a
+ * retry buys nothing): `{ got }`, or `{ failed }` with why. Every road
+ * that makes a piece asks through here, so the piece alone is held. */
+export async function pieceMade(make, tries = 3) {
+  try { return { got: await make() }; } catch (e) {
+    if (!/^the design asked for failed/.test(e?.message)) throw e;
+    return tries > 1 ? pieceMade(make, tries - 1) : { failed: e.message };
+  }
+}
+
 /** A post's finished files: designed (through `draw`), or the plain
  * picture. Returns { files, design?, standIn }. */
 export async function finishPost({ id, w, r, dir, draw, layout,

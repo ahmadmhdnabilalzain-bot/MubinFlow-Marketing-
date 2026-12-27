@@ -18,6 +18,7 @@ import { inParallel } from './parallel.mjs';
 import { formOfWritten, PARALLEL } from './social-order-form.mjs';
 import { motionWords, takes } from './social-script-words.mjs';
 import { passedTakes } from './social-genfilm-prepared.mjs';
+import { pieceMade } from './social-order-design.mjs';
 import { fileApproval } from './social-script-approval.mjs';
 import { claimFaults } from './social-positioning.mjs';
 
@@ -95,16 +96,6 @@ export async function scriptPiece(c, o, id, w, keep) {
 }
 
 // the month as planned: statics and carousels made whole, a video as
-const DESIGN_FAILED = /^the design asked for failed/;
-/** A design that failed is tried again twice; its picture is kept, so a
- * retry buys nothing. */
-async function drawn(make, tries = 3) {
-  try { return await make(); } catch (e) {
-    if (tries <= 1 || !DESIGN_FAILED.test(e.message)) throw e;
-    return drawn(make, tries - 1);
-  }
-}
-
 // its script only
 async function month(k, c, o, n, at, firstDay, mix) {
   const { made, people, win } = await k.writeMonth(c, o, n, at, firstDay,
@@ -116,14 +107,12 @@ async function month(k, c, o, n, at, firstDay, mix) {
     await k.keep(c, o, id, w);
     if (w.unmade) return { ...k.asPiece(id, w, { standIn: false },
       undefined), files: [], hook: hookOf(w) };
-    let r;
-    try {
-      r = await drawn(() => k.picture(c, o, id, w, people[i]));
-    } catch (e) {
-      if (!DESIGN_FAILED.test(e.message)) throw e;
-      // it holds this piece alone: the others are made and shown
+    const { got: r, failed } = await pieceMade(() => k.picture(c, o, id, w,
+      people[i]));
+    // it holds this piece alone: the others are made and shown
+    if (failed) {
       return { ...k.asPiece(id, w, { standIn: false, files: [] }),
-        design: { failed: e.message }, hook: hookOf(w) };
+        design: { failed }, hook: hookOf(w) };
     }
     await k.samePicture(c, o, id);
     return { ...k.asPiece(id, w, r, undefined), hook: hookOf(w) };
