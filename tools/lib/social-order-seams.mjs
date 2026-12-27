@@ -115,9 +115,6 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     // the paid door's own rows of a held piece: answered, freed, dropped
     parts: (c, o, id, how) => filmParts({ folder: k.dir(c, o),
       job: jobOf(o), id, how }),
-    // the bytes of a file of the order, for the films door
-    fileSha: async (c, o, name) => shaOfFile(path.join(k.dir(c, o),
-      path.basename(name))),
     // a file of the order by its bytes, for the films door
     fileSha: async (c, o, name) => {
       const at = path.join(k.dir(c, o), path.basename(name));
