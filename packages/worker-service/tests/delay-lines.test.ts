@@ -1,7 +1,6 @@
 // The one place that decides a delay line, walked over forty days: no
-// line while the client is waited on, at most three for a matter, a time
-// named only with a try on the clock and followed once it is over, and a
-// promise to write again kept once.
+// line while the client is waited on, one line a day for an order, none
+// twice, no time named, and a promise to write again kept once.
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -52,13 +51,13 @@ const kinds = (s: { text: string }[]) => s.map((x) =>
       : /moving again/.test(x.text) ? "on" : x.text);
 
 describe("the delay lines of one matter", () => {
-  it("a time told is followed while a try is on the clock", async () => {
-    const seen = await walk((h) => h === 0
-      ? trouble(0, { nextTry: at(30) }) : null);
-    expect(kinds(seen)).toEqual(["short", "still", "team"]);
-    // the still line said "tomorrow at the latest": the team line is it
-    expect(seen.map((s) => s.hour)).toEqual([0, 1, 24]);
-  });
+  it("a second word the same day is not sent; the day line is",
+    async () => {
+      const seen = await walk((h) => h === 0 || h === 2
+        ? trouble(h, { again: h > 0 }) : null);
+      expect(kinds(seen)).toEqual(["short", "team"]);
+      expect(seen.map((s) => s.hour)).toEqual([0, 24]);
+    });
 
   it("held for a person: with our team after a day, not before",
     async () => {
@@ -68,29 +67,20 @@ describe("the delay lines of one matter", () => {
       expect(seen[1]!.hour).toBe(24);
     });
 
-  it("a silent maker has three lines and never a fourth",
+  it("a silent maker: two lines, then silence till it moves",
     async () => {
       const seen = await walk((h) => h === 900 ? "passed"
         : h < 900 && h % 2 === 0 ? trouble(h, h < 48
-          ? { nextTry: at(h + 2) } : { team: true }) : null);
-      // three lines are all a matter has: the third promises no fourth
-      expect(kinds(seen)).toEqual(["short", "still", "team"]);
-      expect(seen.at(-1)!.text).not.toMatch(/will tell you/);
+          ? {} : { team: true }) : null);
+      expect(kinds(seen)).toEqual(["short", "team", "on"]);
+      expect(seen.at(-1)!.hour).toBe(900);
     });
 
-  it("says nothing of carrying on where nothing was promised",
-    async () => {
-      const seen = await walk((h) => h === 0
-        ? trouble(0, { nextTry: at(1) }) : h === 1 ? "passed" : null);
-      expect(kinds(seen)).toEqual(["short"]);
-    });
-
-  it("names a time only where a try stands on the clock", async () => {
-    const run = async (more: Partial<Trouble>) => (await walk((h) => h === 0
-      ? trouble(0, more) : null)).map((s) => / in (about )?(an|\d)/
-      .test(s.text));
-    expect(await run({})).toEqual([false, false]);
-    expect((await run({ nextTry: at(1) }))[0]).toBe(true);
+  it("names no time in any line", async () => {
+    const seen = await walk((h) => h === 0 ? trouble(0) : null);
+    for (const x of seen) {
+      expect(x.text).not.toMatch(/ in (about )?(an|\d)/);
+    }
   });
 
   it("a quiet matter does not swallow the first line", async () => {
@@ -162,18 +152,4 @@ describe("the delay lines of one matter", () => {
       expect(after.seen.map((s) => [s.hour, kinds([s])[0]]))
         .toEqual([[1, "short"], [24, "team"]]);
     });
-
-  it("follows a time told after the team line, once", async () => {
-    const r = rig();
-    await (r.records as { put: Function }).put("website-order", `${C}/o1`,
-      { step: "build" });
-    await delayed(r.e, C, trouble(0, { team: true }));
-    for (let h = 0; h <= 200; h += 1) {
-      if (h === 60) await delayTimed(r.e, C, BUILD, at(70));
-      await delayFollow(r.e, C, at(h));
-      await r.read(h);
-    }
-    expect(r.seen.map((s) => s.hour)).toEqual([0, 70]);
-    expect(r.seen[1]!.text).toContain("It is with our team");
-  });
 });

@@ -245,14 +245,11 @@ const delayJob = (o: SearchOrder) => `search-order:${o.id}`;
 
 /** How a stopped order stands, for the one place of delay lines. */
 async function tellStop(e: JobEnv, o: SearchOrder, at: string) {
-  const rest = restMinutes(o.stops ?? 0);
   await delayed(e, o.client, { matter: delayMatter(delayJob(o), ""), at,
-    key: `delay/search/${o.id}`, minutes: restMinutes(0),
+    key: `delay/search/${o.id}`,
     again: (o.stops ?? 0) > 0,
     // the same count as a job's: three failures, then one a rest
-    ...((o.stops ?? 0) + 3 >= WEEK_AT ? { team: true }
-      : { nextTry: new Date(Date.parse(at) + rest * 60_000)
-        .toISOString() }) });
+    ...((o.stops ?? 0) + 3 >= WEEK_AT ? { team: true } : {}) });
 }
 
 const matterKey = (o: SearchOrder) =>

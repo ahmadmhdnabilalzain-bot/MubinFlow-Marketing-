@@ -15,7 +15,7 @@ const START = Date.parse("2026-12-23T08:00:00Z");
 
 describe("the notices of a step that gives up", () => {
   for (const id of ["website-order", "logo-order", "social-order"]) {
-    it(`${id}: delay, still trying, with our team, and no more`, async () => {
+    it(`${id}: delay, then with our team, and no more`, async () => {
       const records = sending(memoryRecords());
       const yes = async () => ({ ok: true, lease: {} });
       const e = { records, owner: "o", ports: {},
@@ -41,7 +41,7 @@ describe("the notices of a step that gives up", () => {
       };
       for (let h = 0; h <= 40 * 24; h += 1) await turn(h);
       const k = `delay/${id}:j1/j1:make`;
-      expect(sent).toEqual([k, `${k}/still`, `${k}/team`]);
+      expect(sent).toEqual([k, `${k}/team`]);
       const before = tries;
       for (const { key, value } of await records.list<{ at: string }>(
         "senior-queue")) {
@@ -50,11 +50,11 @@ describe("the notices of a step that gives up", () => {
       }
       for (let h = 963; h <= 1200; h += 1) await turn(h);
       expect(tries).toBeGreaterThan(before);
-      expect(sent).toHaveLength(3);
+      expect(sent).toHaveLength(2);
     });
   }
 
-  it("search order: the same three, over forty days", async () => {
+  it("search order: the same two, over forty days", async () => {
     const records = sending(memoryRecords());
     const e = { records, settings: SERVICE_DEFAULTS, owner: "t",
       ports: { searchOrders: { rules: { seat: "account-manager" },
@@ -82,7 +82,7 @@ describe("the notices of a step that gives up", () => {
       }
     }
     const k = "delay/search/S1";
-    expect(sent).toEqual([k, `${k}/still`, `${k}/team`]);
+    expect(sent).toEqual([k, `${k}/team`]);
   }, 120_000);
 
   it("a day job of ours that fails each day says nothing to the client",

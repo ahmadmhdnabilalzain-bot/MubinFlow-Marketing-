@@ -68,18 +68,21 @@ describe("late on our side, every kind of order", () => {
     expect(new Set(all).size).toBe(all.length);
   }, 120_000);
 
-  it("says each held post once, and when it moves again", async () => {
+  it("says one held line a day, and when the order moves again", async () => {
     const piece = (id: string, status: string) => ({ id, status,
       check: "returned", day: id, platform: "instagram" });
     const held = { step: "make", pieces: [piece("p1", "held"),
       piece("p2", "held")] };
     const lines = await forty("social-order", held, { 200: { ...held,
-      pieces: [piece("p1", "approved"), piece("p2", "held")] } });
-    expect(lines.filter((t) => /holding your post/.test(t))).toHaveLength(2);
-    expect(lines.filter((t) => /p1 on Instagram is moving/.test(t)))
+      pieces: [piece("p1", "approved"), piece("p2", "held")] },
+    400: { ...held,
+      pieces: [piece("p1", "approved"), piece("p2", "approved")] } });
+    // one line a day for the order: the second held post adds nothing
+    expect(lines.filter((t) => /holding your post for/.test(t)))
       .toHaveLength(1);
-    expect(lines).toHaveLength(3);
-    expect(new Set(lines).size).toBe(3);
+    // said once, when nothing of the order is held any more
+    expect(lines.filter((t) => /is moving again/.test(t))).toHaveLength(1);
+    expect(new Set(lines).size).toBe(lines.length);
   }, 60_000);
 
   it("tells a paid logo order that no maker takes", async () => {

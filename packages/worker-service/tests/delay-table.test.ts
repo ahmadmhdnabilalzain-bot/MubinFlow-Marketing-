@@ -97,11 +97,11 @@ describe("forty days of one step, service by service", () => {
   }, 60_000);
 
   it.each(SERVICES.flatMap((k) => [[k, "silent maker"],
-    [k, "failing job"]] as const))("%s, %s: three lines, none twice",
+    [k, "failing job"]] as const))("%s, %s: two lines, a day apart, none twice",
     async (kind, way) => {
       const lines = await forty(kind, way);
       expect(lines.map((l) => THREE.findIndex((p) => p.test(l.text))),
-        JSON.stringify(lines)).toEqual([0, 1, 2]);
+        JSON.stringify(lines)).toEqual([0, 2]);
     }, 60_000);
 
   // a step of the client's own that fails on our side is ours to tell

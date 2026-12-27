@@ -45,7 +45,6 @@ export async function triage(e: JobEnv, client: string, s: JobState,
   await e.records.put("triage", `${client}/${s.job}/${s.slot}`, rec);
   await triageMatter(e, client, s, at);
   await delayed(e, client, { matter: delayMatter(s.job, s.slot), at,
-    what: wordsOf(s.job), minutes: DELAY_MINUTES,
-    ...(s.nextTryAt ? { nextTry: s.nextTryAt } : {}) });
+    what: wordsOf(s.job) });
   return rec;
 }

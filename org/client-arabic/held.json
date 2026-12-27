@@ -1588,10 +1588,6 @@
     "Something on our side is holding {what}. We are working on it and ",
     "you do not need to do anything."
    ],
-   "not-done": [
-    "We have not been able to finish {what} yet. It is with our team ",
-    "and you do not need to do anything."
-   ],
    "moving": [
     "Good news: {what} is moving again."
    ],
@@ -1616,10 +1612,6 @@
    "short": [
     "There is a short delay with {what}. We are on it and will write ",
     "to you tomorrow at the latest."
-   ],
-   "message-time": [
-    "There is a short delay with {what}. We are on it and ",
-    "expect to be back on track in {time}."
    ]
   },
   "documents": {

@@ -1,14 +1,12 @@
 // The one place that decides what a client hears about a delay. A matter
-// is one order at one step and has at most three lines: there is a short
-// delay, we are still trying, it is with our team. None goes while the
-// step waits for the client's own answer. A line names a time only where
-// a try of our own stands on the clock, and that time is followed by one
-// more line. Every other line says we write tomorrow at the latest, and
-// the team line, a day after the matter opened, is that line.
+// is one order at one step; what is heard is counted for the order: at
+// most one delay line a day, no sentence twice, three while it is held,
+// and after "with our team" nothing until the work moves again. None goes
+// while the step waits for the client's own answer, and none names a
+// time: with one line a day nothing could follow it.
 import { marketingClientLine } from "@payroll/contract";
-import { queueClientMessage, queuedMessages } from "./client-messages";
+import { queueClientMessage } from "./client-messages";
 import { ORDER_KINDS } from "./order-net";
-import { timePhrase } from "./step-times";
 import type { JobEnv } from "./jobs";
 
 /** Minutes the first line tells the client to expect (LEDGER 4xm). */
@@ -34,20 +32,16 @@ export const delayMatter = (job: string, slot: string): DelayMatter => ({
 /** What a step reports of itself; no line is chosen by a caller. */
 export type Trouble = {
   matter: DelayMatter; at: string;
-  /** A further try of our own stands on the clock then. */
-  nextTry?: string;
   /** It failed again after the client heard of the delay. */
   again?: boolean;
   /** No try is left that the client can count on: a person has it. */
   team?: boolean;
   /** Nothing is said yet: only the day with a person is counted. */
   quiet?: true;
-  /** Minutes the first line names, and what it is about. */
-  minutes?: number; what?: Words;
+  /** What the matter is about. */
+  what?: Words;
   /** A step's own first line, in place of the short delay's. */
   first?: Words;
-  /** A time the client was told has just passed. */
-  over?: true;
   /** The first line says we will write again when it carries on. */
   promises?: true;
   /** The key the matter's lines are sent under, where it has its own. */
@@ -55,10 +49,19 @@ export type Trouble = {
 };
 
 type Kept = { n: number; open: boolean; job: string; key?: string;
-  since?: string; told?: true; until?: string; still?: true; team?: true;
-  what?: Words; promised?: true; lines?: number };
-/** A matter's lines, the one saying it moves again included. */
+  since?: string; told?: true; still?: true; team?: true;
+  what?: Words };
+/** What the client of one order has read since it last moved. */
+type Heard = { said: string[]; last?: string; team?: true;
+  promised?: true;
+  /** What the first line was about: what is said to move again. */
+  what?: Words };
+const HEARD = "delay-heard";
+/** The delay lines of one hold; "moving again" comes after them. */
 const MOST = 3;
+
+const heardOf = async (e: JobEnv, client: string, job: string) =>
+  await e.records.get<Heard>(HEARD, `${client}/${job}`) ?? { said: [] };
 
 const WHAT: Record<string, string> = {
   "website-order": "delay.website", "logo-order": "delay.logo",
@@ -79,8 +82,7 @@ export async function delayOpen(e: JobEnv, client: string, job: string) {
 
 /** Whether the client reads that this job is with our team, still. */
 export async function delayWithTeam(e: JobEnv, client: string, job: string) {
-  const all = await e.records.list<Kept>(COLLECTION, `${client}/${job}/`);
-  return all.some((m) => m.value.open && m.value.team);
+  return (await heardOf(e, client, job)).team === true;
 }
 
 const rk = (client: string, x: DelayMatter) =>
@@ -114,33 +116,31 @@ async function turnOf(e: JobEnv, client: string, job: string,
     : held.client !== null ? "client" : "date";
 }
 
-/** Whether this sentence stands: said today, nothing moved since. */
-async function stands(e: JobEnv, client: string, en: string, at: string) {
-  const said = (await queuedMessages(e.records, client))
-    .filter((m) => m.kind === "delay");
-  const last = said.filter((m) => m.en === en)
-    .map((m) => Date.parse(m.at)).sort((a, b) => b - a)[0];
-  return last !== undefined && Date.parse(at) - last < DAY
-    && !said.some((m) => m.key.endsWith("/on") && Date.parse(m.at) >= last);
-}
-
-async function send(e: JobEnv, client: string, key: string, at: string,
-  w: Words) {
-  if (await stands(e, client, w.en, at)) return;
+/** Sends the line unless the order's client has heard enough; whether
+ * it went. */
+async function send(e: JobEnv, client: string, job: string, key: string,
+  at: string, w: Words, is: { team?: true; promises?: boolean;
+    what?: Words | undefined } = {}) {
+  const h = await heardOf(e, client, job);
+  if (h.team || h.said.length >= MOST || h.said.includes(w.en)
+    || h.last && Date.parse(at) - Date.parse(h.last) < DAY) return false;
   await queueClientMessage(e, { client, key, kind: "delay", at,
     en: w.en, ar: w.ar });
+  await e.records.put(HEARD, `${client}/${job}`, { ...h,
+    said: [...h.said, w.en], last: at, ...(is.team ? { team: true } : {}),
+    ...(!h.what && is.what ? { what: is.what } : {}),
+    ...(is.promises ? { promised: true } : {}) });
+  return true;
 }
 
 const withTeam = async (e: JobEnv, client: string, base: string,
   at: string, m: Kept) => {
   if (m.team) return;
-  // the last line a matter has promises no further one
-  const last = (m.lines ?? 0) >= MOST - 1;
-  await send(e, client, `${base}/team`, at,
-    named(last ? "delay.team-last" : "delay.team", m));
-  m.team = true;
-  m.lines = (m.lines ?? 0) + 1;
-  if (!last) m.promised = true;
+  // the last line of a hold promises no further one
+  const last = (await heardOf(e, client, m.job)).said.length >= MOST - 1;
+  if (await send(e, client, m.job, `${base}/team`, at,
+    named(last ? "delay.team-last" : "delay.team", m),
+    { team: true, promises: !last, what: m.what })) m.team = true;
 };
 
 /** A line that names its matter, so that no two matters read alike. */
@@ -153,41 +153,17 @@ const named = (id: string, m: Pick<Kept, "what" | "job">): Words => {
 const stillTrying = async (e: JobEnv, client: string, base: string,
   at: string, m: Kept) => {
   if (m.still || m.team || !m.told || !m.what) return;
-  const en = marketingClientLine("delay.still-trying",
-    { what: m.what.en });
-  const ar = marketingClientLine("delay.still-trying",
-    { what: m.what.ar });
-  await send(e, client, `${base}/still`, at, { en: en.en, ar: ar.ar });
-  m.still = m.promised = true;
-  m.lines = (m.lines ?? 0) + 1;
+  if (await send(e, client, m.job, `${base}/still`, at,
+    named("delay.still-trying", m), { promises: true, what: m.what })) {
+    m.still = true;
+  }
 };
-
-async function notDone(e: JobEnv, client: string, base: string,
-  at: string, m: Kept) {
-  if (m.still || (m.lines ?? 0) >= MOST) return;
-  await send(e, client, `${base}/not-done`, at, named("delay.not-done", m));
-  m.still = true;
-  m.lines = (m.lines ?? 0) + 1;
-}
 
 async function firstLine(e: JobEnv, client: string, base: string,
   t: Trouble, m: Kept) {
-  const what = m.what!.en, ar = m.what!.ar;
-  // a time is named only where a try of our own stands on the clock
-  const timed = !t.first && t.nextTry !== undefined
-    && Date.parse(t.nextTry) > Date.parse(t.at);
-  const minutes = t.minutes ?? DELAY_MINUTES;
-  const id = timed ? "delay.message-time" : "delay.short";
-  const slots = (w: string) => ({ what: w,
-    ...(timed ? { time: timePhrase(minutes) } : {}) });
-  await send(e, client, base, t.at, t.first ?? {
-    en: marketingClientLine(id, slots(what)).en,
-    ar: marketingClientLine(id, slots(ar)).ar });
-  m.told = true;
-  m.lines = (m.lines ?? 0) + 1;
-  if (t.promises || (!t.first && !timed)) m.promised = true;
-  if (timed) {
-    m.until = new Date(Date.parse(t.at) + minutes * 60_000).toISOString();
+  if (await send(e, client, m.job, base, t.at,
+    t.first ?? named("delay.short", m), { promises: true, what: m.what })) {
+    m.told = true;
   }
 }
 
@@ -205,8 +181,6 @@ export async function delayed(e: JobEnv, client: string, t: Trouble) {
   m.what = t.what ?? m.what ?? wordsOf(job);
   if (t.team) await withTeam(e, client, base, t.at, m);
   else if (t.quiet) { /* only the day is counted */ }
-  // a time told after "with our team" is followed too, once
-  else if (t.over && m.team) await notDone(e, client, base, t.at, m);
   else if (!m.told) {
     if (!m.team) await firstLine(e, client, base, t, m);
   } else if (t.again) await stillTrying(e, client, base, t.at, m);
@@ -244,8 +218,7 @@ async function timesOver(e: JobEnv, client: string, at: string) {
     if (d.until === null || Date.parse(d.until) > Date.parse(at)) continue;
     await e.records.put(DUE, key, { ...d, until: null });
     if (await turnOf(e, client, d.job, at) !== "ours") continue;
-    await delayed(e, client, { matter: delayMatter(d.job, d.step), at,
-      over: true });
+    await delayed(e, client, { matter: delayMatter(d.job, d.step), at });
   }
 }
 
@@ -259,10 +232,6 @@ export async function delayFollow(e: JobEnv, client: string, at: string) {
     const base = baseOf(delayMatter(m.job,
       key.slice(client.length + m.job.length + 2)), m);
     const before = JSON.stringify(m);
-    if (m.until !== undefined && Date.parse(m.until) <= now) {
-      await stillTrying(e, client, base, at, m);
-      delete m.until;
-    }
     if (now - Date.parse(m.since ?? at) >= DAY) {
       await withTeam(e, client, base, at, m);
     }
@@ -284,10 +253,16 @@ export async function delayPassed(e: JobEnv, client: string,
   }
   const m = await e.records.get<Kept>(COLLECTION, key);
   if (!m?.open) return;
-  if (m.promised && (m.lines ?? 0) < MOST) {
-    await send(e, client, `${baseOf(matter, m)}/on`, at,
-      named("delay.moving", m));
-  }
   await e.records.put(COLLECTION, key,
     { n: m.n + 1, open: false, job });
+  // the order moves again once nothing of it is held
+  if (await delayOpen(e, client, job)) return;
+  const heard = await heardOf(e, client, job);
+  if (heard.promised) {
+    const w = named("delay.moving", { ...m,
+      ...(heard.what ? { what: heard.what } : {}) });
+    await queueClientMessage(e, { client, key: `${baseOf(matter, m)}/on`,
+      kind: "delay", at, en: w.en, ar: w.ar });
+  }
+  await e.records.put(HEARD, `${client}/${job}`, { said: [] });
 }

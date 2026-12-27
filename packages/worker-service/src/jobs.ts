@@ -170,7 +170,6 @@ async function report(e: JobEnv, client: string, s: JobState,
     await delayed(e, client, {
       matter: delayMatter(s.job, s.slot), at, again: true,
       what: wordsOf(s.job),
-      ...(s.nextTryAt ? { nextTry: s.nextTryAt } : {}),
       ...(week || !s.nextTryAt ? { team: true } : {}) });
   }
 }

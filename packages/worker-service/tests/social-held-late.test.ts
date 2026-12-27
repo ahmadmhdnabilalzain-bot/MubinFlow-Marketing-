@@ -13,9 +13,8 @@ it("a held piece past its date is said to be with us, once", async () => {
   const all = (await queuedMessages(k.rec, "demo-bakery")).map((m) => m.en);
   expect(all.filter((t) => /not approved in time/.test(t))).toEqual([]);
   const late = all.filter((t) => /holding your post for/.test(t));
-  // forty days: every piece has passed its date, each said once
-  expect(late).toHaveLength(3);
-  expect(new Set(late).size).toBe(3);
+  // forty days of three held posts: the order's client reads one of it
+  expect(late).toHaveLength(1);
 });
 
 it("a script that waits for the client is not said to be with us",
