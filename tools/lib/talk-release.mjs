@@ -198,10 +198,12 @@ export function releaseHeld(dir, words, by, matter, clock) {
   return done;
 }
 
-/** True where the talk `id` is still held in a file the row speaks for. */
+/** True where the talk `id` is still held in a file the row speaks for,
+ * a "stands" one seat has not answered among them: its row never goes. */
 function stillShut(dirs, matter, id) {
   const has = (v) => Boolean(v) && typeof v === 'object' && (v.id === id
-    && Array.isArray(v.turns) ? held(v) : Object.values(v).some(has));
+    && Array.isArray(v.turns) ? held(v) || Boolean(v.liftWaits)
+    : Object.values(v).some(has));
   return dirs.flatMap((d) => filesFor(d, matter)).some((file) => {
     if (!file.endsWith('.json')) return false;
     try { return has(JSON.parse(fs.readFileSync(file, 'utf8'))); } catch {
