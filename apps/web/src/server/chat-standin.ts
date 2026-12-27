@@ -15,7 +15,7 @@ import {
 type Env = Record<string, string | undefined>;
 
 const ANSWERS: Record<string, string> = { site: "none",
-  notReady: "nothing" };
+  notReady: "nothing", testimonials: "none" };
 
 const NEEDS = [{ id: "offer", what: "What is sold", step: "concept",
   why: "the page says it", without: "it is guessed", must: true,

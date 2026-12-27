@@ -98,6 +98,14 @@ async function progressView(p: Page) {
   expect(await fits(p)).toBe(true);
 }
 
+/** One message that tells the story: a story line closes only on enough
+ * of the client's own words (LEDGER 5dq, 5dv). */
+const STORY = "We are a home bakery in Dubai. I started baking for my "
+  + "neighbours after work, then orders grew, so I left my job. A "
+  + "customer messages us, we agree the cake and the day, bake it that "
+  + "morning and deliver it ourselves. We make birthday cakes and weekly "
+  + "boxes for families. I like https://example.com/ and @walkcafe";
+
 /** Sign-up, the service picked at checkout, the chat to its end. */
 async function walk(s: typeof SERVICES[number]) {
   const ctx = await browser.newContext({ viewport: { width: 390,
@@ -119,20 +127,19 @@ async function walk(s: typeof SERVICES[number]) {
   await p.locator('[data-testid="chat-none"] button').click();
   await p.waitForSelector('[data-testid="reply"]', { timeout: 60_000 });
   await shot(p, `${s.id}-3-first-question`);
-  await p.fill("textarea[name=text]", "We are a home bakery in Dubai. "
-    + "I like https://example.com/ and @walkcafe");
+  await p.fill("textarea[name=text]", STORY);
   await p.locator('[data-testid="reply"] form button').first().click();
   await p.waitForSelector('[data-testid="approve"]', { timeout: 60_000 });
   // the brief read back: the list of what will be delivered
   expect(await p.locator("main").innerText()).toContain("We deliver");
   await shot(p, `${s.id}-4-read-back`);
-  await p.click('[data-testid="approve"]');
-  await p.waitForSelector('[data-testid="confirm"]', { timeout: 60_000 });
-  await p.fill("input[name=text]", "yes");
-  await p.click('[data-testid="confirm"]');
-  await p.waitForSelector('[data-testid="hand-over"]', { timeout: 60_000 });
-  await shot(p, `${s.id}-5-confirmed`);
-  await p.click('[data-testid="hand-over"]');
+  // either the button or the typed yes confirms; both are walked
+  if (s.n % 2 === 1) await p.click('[data-testid="approve"]');
+  else {
+    await p.fill("input[name=text]", "yes");
+    await p.click('[data-testid="confirm"]');
+  }
+  // the one yes files the brief and hands it over at once
   await p.waitForSelector('[data-testid="chat-done"]', { timeout: 60_000 });
   await shot(p, `${s.id}-6-handed-over`);
   expect(await fits(p)).toBe(true);
