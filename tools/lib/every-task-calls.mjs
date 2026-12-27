@@ -1,6 +1,6 @@
 // Tasks that are calls in the code: seats asked, held rows, matters filed
 // for a seat, messages to the client, and what is left to a person.
-import { bare, lineAt } from './every-task-text.mjs';
+import { bare, blockAt, declared, lineAt } from './every-task-text.mjs';
 
 const task = (kind, name, file, line, owners, how, more = {}) =>
   ({ kind, name, file, line, owners, how, ...more });
@@ -14,6 +14,15 @@ const deep = (src, dir) => [...src.files(dir, '.ts'),
   ...(dir.endsWith('marketing/src')
     ? src.files(`${dir}/marketing/services`, '.ts') : [])];
 
+/** The `seat` a row writes: its id where the code fixes one, else the
+ * expression, which the run fills. */
+function askedOf(block, text) {
+  const expr = /(?<![\w.])seat(?::\s*([^,}\n]+))?/.exec(block.own);
+  if (!expr) return 'none written';
+  return declared(block, text).find(Boolean)
+    ?? (expr[1] ?? 'seat').trim();
+}
+
 /** A held row goes `to` one agent, which held-row.mjs sets; `seat` is
  * the one who was asked. */
 export function heldRows(src) {
@@ -23,7 +32,8 @@ export function heldRows(src) {
     const text = bare(src.read(file));
     return [...text.matchAll(/(?<![\w.])heldRow\(\{/g)].map((m) => task(
       'held-row', `${under(file)}:${lineAt(text, m.index)}`, file,
-      lineAt(text, m.index), to ? [to] : [], `answered by \`to\` of ${rule}`));
+      lineAt(text, m.index), to ? [to] : [], `answered by \`to\` of ${rule}`,
+      { asked: askedOf(blockAt(text, m.index + 'heldRow('.length), text) }));
   });
 }
 

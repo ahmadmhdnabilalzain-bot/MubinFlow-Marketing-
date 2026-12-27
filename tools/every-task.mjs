@@ -1,14 +1,15 @@
 // node tools/every-task.mjs [--write]: every task and its agent, counted
 // by kind; --write files the list in org/every-task.json.
+import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  DATA, everyTask, faults, record, rosterOf, said,
+  DATA, everyTask, faults, record, rosterOf, runtimeOf, said,
 } from './lib/every-task.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const tasks = everyTask(root);
+const tasks = everyTask(root, await runtimeOf());
 const bad = faults(tasks, rosterOf(root));
 if (process.argv.includes('--write')) {
   fs.writeFileSync(path.join(root, DATA), record(tasks));

@@ -1,5 +1,6 @@
 // Tasks the system declares as data: documents, order steps, clock jobs,
 // runner steps, queue kinds, talks and tools.
+import { talkersOf } from './every-task-talkers.mjs';
 import {
   bare, blockAt, constBlock, declared, lineAt,
 } from './every-task-text.mjs';
@@ -137,7 +138,7 @@ export function namedIn(text, agents) {
     all.includes(spoken(n)))).map((a) => a.id);
 }
 
-export function talkKinds(src) {
+export function talkKinds(src, runtime) {
   const file = 'org/talk-channels.json';
   const text = src.read(file);
   const agents = src.json('org/org.json').agents;
@@ -147,12 +148,19 @@ export function talkKinds(src) {
     const bareId = /^[a-z]+(-[a-z]+)+$/.test(answerer);
     const either = named.length > 1 && /\bor\b/.test(answerer);
     const byRole = !named.length && /^(the|each|its|any) /.test(answerer);
-    const per = either ? `one of ${named.join(', ')}, per piece`
-      : byRole ? `${answerer} (set at open)` : null;
-    const owners = per ? [] : named.length ? named : bareId ? [answerer] : [];
-    return task('talk', c.id, file, lineOf(text, `"id": "${c.id}"`), owners,
-      per ? 'answerer is a role' : 'answerer of the channel',
-      per ? { per, choices: named } : {});
+    const line = lineOf(text, `"id": "${c.id}"`);
+    if (!either && !byRole) {
+      return task('talk', c.id, file, line, named.length ? named
+        : bareId ? [answerer] : [], 'answerer of the channel');
+    }
+    const who = either ? { values: named, open: [], lost: [] }
+      : talkersOf(src, c.id, runtime.talkers);
+    const sound = who.values.length && !who.lost.length;
+    return task('talk', c.id, file, line, [], !sound
+      ? `cannot be read: ${who.lost.join('; ') || answerer}` : who.open.length
+        ? `any agent: the code only bounds ${who.open.join(', ')} by the roster`
+        : 'every value the code can pass', sound
+      ? { per: answerer, choices: who.values } : {});
   });
 }
 
@@ -168,11 +176,21 @@ export function supportRoutes(src) {
   });
 }
 
-export function tools(src) {
+/** A tool is held by the roles its rule names, or by every agent where
+ * it names none (tool-rules.ts, which the runner shows tools by). */
+export function tools(src, runtime) {
   const file = 'packages/contract/src/marketing-tools.ts';
   const text = bare(src.read(file));
   const b = constBlock(text, 'MARKETING_TOOLS');
-  return [...b.all.matchAll(/\n {2}(\w+): \{/g)].map((m) => task('tool',
-    m[1], file, lineAt(text, b.at + m.index + 1), [], 'per call',
-    { per: 'the agent of the calling run (toolhost.ts door)' }));
+  const roster = src.json('org/org.json').agents.map((a) => a.id);
+  return [...b.all.matchAll(/\n {2}(\w+): \{/g)].map((m) => {
+    const rule = runtime.rules[m[1]];
+    const holders = !rule ? [] : [...new Set([...(rule.roles ?? roster),
+      ...(rule.also ?? []).flatMap((x) => x.roles),
+      ...(rule.roles?.length && runtime.chat.includes(m[1])
+        ? ['client-onboarding'] : [])])].sort();
+    return task('tool', m[1], file, lineAt(text, b.at + m.index + 1), [],
+      rule ? 'holders by tool-rules.ts' : 'no rule shows it to anyone',
+      { holders });
+  });
 }
