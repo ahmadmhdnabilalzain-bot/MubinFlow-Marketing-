@@ -450,3 +450,35 @@ test('the picker call: an unknown family is refused in words', async () => {
   assert.match(r.message, /family "sofas".*no catalogue holds/);
   assert.equal(r.plan, undefined);
 });
+
+// a rework writes a new concept under the same id and order version: the
+// picture made of the old one does not answer for it
+test('an amended concept gets its own picture', async () => {
+  const sent = [];
+  const m = makersFor({ ...seams([]),
+    ask: stepAsk(async (r) => ({ text: /a second idea/.test(r.task)
+      ? 'draw the second' : 'draw the first', costUsd: 0.1,
+      model: 'claude-sonnet-5-6' })),
+    image: async (r) => { sent.push(r.prompt);
+      return { png: Buffer.concat([png, Buffer.from(r.prompt)]),
+        costUsd: 0.2 }; } });
+  const f = put(base({ spend: { cap: 3 }, ...PAID }));
+  const run = () => m['website-concept-pictures']({ order: JSON.parse(
+    fs.readFileSync(f, 'utf8')), file: f, jobNumber: 'j-amend' });
+  const made = async () => {
+    const got = await run();
+    assert.ok(got.records, JSON.stringify(got));
+  };
+  await made();
+  await made();
+  assert.equal(sent.length, 1, 'the same concept is not drawn twice');
+  const amended = path.join(path.dirname(f), 'concept-2.json');
+  fs.writeFileSync(amended, JSON.stringify({ body: { landingConcepts:
+    [{ ...concept, centralIdea: 'a second idea' }] } }));
+  const order = JSON.parse(fs.readFileSync(f, 'utf8'));
+  order.records.push({ artifact: 'website-concept', files: [amended] });
+  fs.writeFileSync(f, JSON.stringify(order));
+  await made();
+  assert.equal(sent.length, 2);
+  assert.match(sent.at(-1), /draw the second/);
+});
