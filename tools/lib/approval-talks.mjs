@@ -48,16 +48,8 @@ async function spoken(ask) {
 const log = (t) => (t.turns ?? []).map((x) => ({ seat: x.by, kind: x.kind,
   reasons: [x.text] }));
 
-// the seat's answer comes back parsed, with what the door adds for its own
-// books: that is no word of the seat's, and a reading that meets a key it
-// does not know takes the answer as unread
+// the seat's answer comes back parsed
 const asText = (r) => (typeof r === 'string' ? r : JSON.stringify(r));
-/** A seat's own answer, as text. */
-export const saidOfSeat = (r) => {
-  if (typeof r === 'string') return r;
-  const { costUsd: _cost, handed: _mark, ...said } = r ?? {};
-  return asText(said);
-};
 
 /** What a ruling is asked about: the work, and its files where it has any,
  * so their prints are kept at the ruling. */
@@ -76,7 +68,7 @@ const specOf = (run, t, over) => ({ id: t.id, channel: t.channel,
     artifact: run.artifact, positions: log(now) }),
   have: (who, now) => run.ask({ kind: 'have', seat: who,
     artifact: run.artifact, positions: log(now) }),
-  lift: liftSeat(async (seat, task) => saidOfSeat(await run.ask({
+  lift: liftSeat(async (seat, task) => asText(await run.ask({
     kind: 'lift', seat, artifact: run.artifact, task }))),
   ...over });
 
