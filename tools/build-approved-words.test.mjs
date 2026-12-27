@@ -120,6 +120,58 @@ test('words revealed on scroll are seen once the page is scrolled',
     assert.equal(await lost(HEAD, { 'index.html': low }), HEAD);
   });
 
+const fading = `<style>h2{opacity:0;transition:opacity .4s}h2.in{opacity:1}`
+  + `</style><div style="height:3000px"></div><h2>${HEAD}</h2>`
+  + `<div style="height:3000px"></div><script>new IntersectionObserver(`
+  + `(all) => all.forEach((e) => e.target.classList.toggle('in', `
+  + `e.isIntersecting))).observe(document.querySelector('h2'))</script>`;
+const spacedByMargin = `<h1>${HEAD.split(' ')
+  .map((w) => `<span style="margin-right:.3em">${w}</span>`).join('')}</h1>`;
+const skipped = `<div style="height:4000px"></div>`
+  + `<section style="content-visibility:auto">${h1(HEAD)}</section>`;
+
+for (const [name, shows] of [
+  ['fading in only while on screen', fading],
+  ['words spaced by margin', spacedByMargin],
+  ['content skipped until it is near', skipped],
+  ['white words on a picture', `<div style="background:linear-gradient(`
+    + `45deg,#123,#a55);padding:40px">${h1(HEAD, 'color:white')}</div>`],
+  ['pale grey on white', h1(HEAD, 'color:#bbb')],
+  ['spread letters', h1(HEAD, 'letter-spacing:.4em')],
+  ['Arabic on a phone', `<div dir="rtl">${h1(HEAD)}</div>`]]) {
+  test(`a good page passes: ${name}`, async () => {
+    assert.equal(await lost(HEAD, { 'index.html': shows }), undefined);
+  });
+}
+
+const box = 'position:relative';
+for (const [name, shows] of [
+  ['white on white', h1(HEAD, 'color:#fff')],
+  ['under an opaque box', `<div style="${box}">${h1(HEAD)}<div style="`
+    + `position:absolute;inset:0;background:#eee"></div></div>`],
+  ['behind its background', `<div style="background:#fff">`
+    + `${h1(HEAD, `${box};z-index:-1`)}</div>`],
+  ['pushed right and clipped', `<div style="overflow:hidden">`
+    + `${h1(HEAD, `${box};left:5000px`)}</div>`],
+  ['scaled to nothing', h1(HEAD, 'transform:scale(0)')],
+  ['clipped away', h1(HEAD, 'clip-path:inset(100%)')],
+  ['filtered to nothing', h1(HEAD, 'filter:opacity(0)')],
+  ['indented off the page', h1(HEAD, 'text-indent:-9999px;'
+    + 'white-space:nowrap;overflow:hidden')],
+  ['half under a box', `<div style="${box};width:900px">${h1(HEAD)}<div `
+    + `style="position:absolute;top:0;bottom:0;left:120px;right:0;`
+    + `background:#fff"></div></div>`]]) {
+  test(`a visitor does not see them: ${name}`, async () => {
+    assert.equal(await lost(HEAD, { 'index.html': other + shows }), HEAD);
+  });
+}
+
+test('Arabic words are read letter by letter', async () => {
+  const rtl = (style) => `<div dir="rtl">${h1(AR, style)}</div>`;
+  assert.equal(await lost(AR, { 'index.html': rtl('') }), undefined);
+  assert.equal(await lost(AR, { 'index.html': rtl('color:#fff') }), AR);
+});
+
 test('Arabic: a longer word is another word', async () => {
   assert.equal(await lost(AR, h1(`${AR}ا`)), AR);
 });

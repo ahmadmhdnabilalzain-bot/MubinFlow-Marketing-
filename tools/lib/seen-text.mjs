@@ -1,47 +1,24 @@
-// The text of a built page as a visitor sees it: rendered in a browser at
-// the desktop and the phone width, scripts run, hidden words left out.
+// Which headlines a visitor does not see on a built page: rendered in a
+// browser at the desktop and the phone width, scripts run, scrolled through.
+// A headline is seen where its letters stand, as whole words, and the screen
+// changes when their paint is taken away.
+import { placesOf } from './headline-places.mjs';
+import * as inPage from './seen-page.mjs';
 import { serve } from './site-qa-serve.mjs';
 
-/** Runs in the page. What is not painted for a reader is made invisible,
- * then the browser's own rendered text is read: it joins split mark-up and
- * leaves out what is hidden. Uses browser globals only. */
-function readSeen() {
-  // a fade on arrival is over by the time a visitor reads
-  for (const a of document.getAnimations()) {
-    try { a.finish(); } catch { a.cancel(); }
-  }
-  const all = [document.body, ...document.body.querySelectorAll('*')];
-  const gone = new Set();
-  const lettered = new Set(); // gradient letters: clear, yet painted
-  const rtl = getComputedStyle(document.body).direction === 'rtl';
-  const states = all.map((el) => {
-    const s = getComputedStyle(el);
-    const r = el.getBoundingClientRect();
-    const dot = (r.width <= 1 || r.height <= 1) && s.overflow !== 'visible';
-    const off = r.width > 0 && (r.right + scrollX <= 0
-      || r.bottom + scrollY <= 0 || (rtl && r.left >= innerWidth));
-    if (gone.has(el.parentElement) || Number(s.opacity) === 0 || dot
-      || off) gone.add(el);
-    if (lettered.has(el.parentElement) || s.webkitBackgroundClip === 'text') {
-      lettered.add(el);
-    }
-    const clear = /^rgba\(.*, 0\)$/.test(s.color) && !lettered.has(el);
-    const unseen = gone.has(el) || parseFloat(s.fontSize) < 1 || clear;
-    return [el, unseen ? 'hidden' : s.visibility];
-  });
-  for (const [el, v] of states) {
-    el.style?.setProperty('visibility', v, 'important');
-  }
-  return document.body.innerText;
-}
+const LETTER = /[\p{L}\p{N}]/u;
+/** Places of one headline tried before it counts as not seen. */
+const TRIES = 6;
 
 const capture = (file) => import(new URL(
   `../../packages/web-capture/src/${file}.ts`, import.meta.url).href);
 
-/** Scrolls through to the end and back, as a reader does, so that what is
- * shown on arrival is shown; then the page settles. */
-async function reveal(page) {
+/** Scrolls through to the end and back, so that what is shown on arrival is
+ * shown; then the page settles. */
+async function settle(page) {
   const { walkInner, slowScroll, toTop } = await capture('scroll');
+  await page.waitForLoadState('networkidle', { timeout: 4000 })
+    .catch(() => undefined);
   const step = Math.round((page.viewportSize()?.height ?? 800) / 2);
   await walkInner(page, step, 120, 15000);
   await slowScroll(page, { stepPx: step, pauseMs: 120, maxMs: 15000,
@@ -50,37 +27,66 @@ async function reveal(page) {
   await page.waitForTimeout(500);
 }
 
-async function readOne(scene, browser, url, size, gate) {
+async function painted(page, blank, place) {
+  const keys = place.filter((g) => LETTER.test(g.c) && g.w > 0)
+    .map(({ node, at, c }) => ({ node, at, length: c.length }));
+  if (!keys.length) return false;
+  await page.evaluate(inPage.scrollToGlyphs, keys);
+  // what fades in when it is scrolled to has begun
+  await page.waitForTimeout(600);
+  const boxes = await page.evaluate(inPage.boxesAtRest, keys);
+  if (!boxes) return false;
+  const take = async () => (await page.screenshot()).toString('base64');
+  const before = await take();
+  await page.evaluate(inPage.hideGlyphs, keys);
+  const after = await take();
+  await page.evaluate(inPage.showGlyphs);
+  const width = await page.evaluate(() => window.innerWidth);
+  return blank.evaluate(inPage.allChanged, { before, after, boxes, width });
+}
+
+async function seenAt(page, blank, headline) {
+  const glyphs = await page.evaluate(inPage.collectGlyphs);
+  for (const place of placesOf(glyphs, headline).slice(0, TRIES)) {
+    if (await painted(page, blank, place)) return true;
+  }
+  return false;
+}
+
+/** The `headlines` not seen on one page at one width. */
+async function missingAt(scene, browser, blank, url, size, headlines) {
+  // our own folder on this machine: no politeness wait
+  const gate = { wait: async () => undefined };
   const sc = await scene.openPage(browser, { allowLocal: true }, url, size,
     ['127.0.0.1'], gate, 30000);
   try {
-    if (sc.status !== 200) return '';
-    await sc.page.waitForLoadState('networkidle', { timeout: 4000 })
-      .catch(() => undefined);
-    await reveal(sc.page);
-    return await sc.page.evaluate(readSeen);
+    if (sc.status !== 200) return headlines;
+    await settle(sc.page);
+    const missing = [];
+    for (const headline of headlines) {
+      if (!await seenAt(sc.page, blank, headline)) missing.push(headline);
+    }
+    return missing;
   } finally { await sc.context.close().catch(() => undefined); }
 }
 
-/** For each of `pages` ('', 'en/' or 'ar/') of the built folder `dir`, the seen
- * text at each width: { [page]: [desktop, phone] }. */
-export async function seenText(dir, pages) {
+/** `wanted`: { page ('', 'en/' or 'ar/'): [headline] } of the built folder
+ * `dir`. The headlines not seen on their page at both widths. */
+export async function unseenIn(dir, wanted) {
   const scene = await capture('scene');
   const site = await serve(dir);
   try {
     const browser = await scene.lockedBrowser({ allowLocal: true });
     try {
-      // our own folder on this machine: no politeness wait
-      const gate = { wait: async () => undefined };
-      const out = {};
-      for (const page of pages) {
-        out[page] = [];
+      const blank = await browser.browser.newPage();
+      const out = new Set();
+      for (const [page, headlines] of Object.entries(wanted)) {
         for (const size of ['desktop', 'phone']) {
-          out[page].push(await readOne(scene, browser,
-            `${site.origin}/${page}`, size, gate));
+          for (const h of await missingAt(scene, browser, blank,
+            `${site.origin}/${page}`, size, headlines)) out.add(h);
         }
       }
-      return out;
+      return [...out];
     } finally { await browser.close(); }
   } finally { await site.close(); }
 }
