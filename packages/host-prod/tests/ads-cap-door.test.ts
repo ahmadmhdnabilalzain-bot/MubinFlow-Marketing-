@@ -13,12 +13,12 @@ const DOWN = `service down:\n${"the line stayed busy, ".repeat(30)}end`;
 const at = (h: number) => `2026-12-20T${String(6 + h).padStart(2, "0")}`
   + ":00:00.000Z";
 
-async function rig() {
+async function rig(down = DOWN) {
   const h = await host(await freshDb());
   const seat = { down: true, asked: 0 };
   const ads = await adsDoorsOf(h, { ask: async () => {
     seat.asked += 1;
-    if (seat.down) throw new Error(DOWN);
+    if (seat.down) throw new Error(down);
     return '{"confirmed": true, "words": "I accept it."}';
   } });
   const job = { number: "C-0001-J001" };
@@ -46,18 +46,19 @@ describe("a held click-cap talk on the real host", () => {
       for (const hour of [0, 1, 2]) {
         await expect(r.pass(hour)).rejects.toThrow("service down:");
       }
-      await expect(r.pass(3)).rejects.toThrow("asked 3 times");
-      expect(r.seat.asked).toBe(3);
+      // its wake time is past at hour 3: asked once; at hour 4 it is not
+      await expect(r.pass(3)).rejects.toThrow("service down:");
+      await expect(r.pass(4)).rejects.toThrow("asked again later");
+      expect(r.seat.asked).toBe(4);
       const l = await r.h.ports.store.list(CLIENT, "alarm");
       const alarms = l.ok ? l.records.map((x) => x.record) : [];
       expect(alarms).toHaveLength(1);
       expect(alarms[0]).toMatchObject({ kind: "talk-held", shelf: "ads" });
       expect(alarms[0]!.figures).toContain(`order ${r.number},`);
       expect(alarms[0]!.figures).not.toContain(ORDER);
-      // the row is up to now, and the first why is kept, nothing cut (5dp)
+      // the alarm says why, nothing cut (5dp)
       const why = DOWN.replace("\n", " ");
-      expect(alarms[0]!.figures).toContain("asked 3 times");
-      expect(alarms[0]!.history![0]!.figures)
+      expect(alarms[0]!.figures)
         .toBe(`order ${r.number}, the click cap: ${why}`);
       expect(await r.e.records.get(TEAM_MATTERS,
         `${CLIENT}/${ORDER}/ads-click-cap/held`)).toBeUndefined();
@@ -67,7 +68,24 @@ describe("a held click-cap talk on the real host", () => {
       alarms[0]!.subject, { kind: "action",
         words: "The service is back; ask again." })).toBe(true);
       expect((await r.pass(5)).platforms[0]!.bid.aed).toBe(1);
-      expect(r.seat.asked).toBe(4);
+      expect(r.seat.asked).toBe(5);
       await r.h.close();
     }, 60_000);
+
+  it("says how often it asked, where the row has room", async () => {
+    const r = await rig("service down");
+    for (const hour of [0, 1, 2]) {
+      await expect(r.pass(hour)).rejects.toThrow("service down");
+    }
+    const figures = async () => {
+      const l = await r.h.ports.store.list(CLIENT, "alarm");
+      return l.ok ? l.records[0]!.record.figures : "";
+    };
+    const row = (n: number) =>
+      `order ${r.number}, the click cap: service down (asked ${n} times)`;
+    expect(await figures()).toBe(row(3));
+    await expect(r.pass(3)).rejects.toThrow("service down");
+    expect(await figures()).toBe(row(4));
+    await r.h.close();
+  }, 60_000);
 });

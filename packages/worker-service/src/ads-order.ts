@@ -29,6 +29,7 @@ import {
 import type { JobEnv, JobRan } from "./jobs";
 import { acts, rewrite } from "./ads-order-acts";
 import { build, renew } from "./ads-order-build";
+import { budgetCheck } from "./ads-budget-row";
 import { link, plan, StrangerAccount, type AdsGo }
   from "./ads-order-plan";
 
@@ -214,10 +215,16 @@ async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
     return { job, slot: NO_FORM, state: "held" };
   }
   const s = await e.records.get<AdsState>(COLL, key) ?? fresh(rec.paidAt);
-  if (s.step === "running") return { job, slot: "running", state: "done" };
-  await syncLaunched(e, client, order, s);
   const r: AdsRun = { e, p, client, order, at, s,
     cfg: { ...cfg, form: cfg.form } };
+  if (s.step !== "running") await syncLaunched(e, client, order, s);
+  // the client's budget first: no early return skips it
+  const before = JSON.stringify(s);
+  try { await budgetCheck(r); } catch (x) { return failed(r, x); }
+  if (s.step === "running") {
+    if (JSON.stringify(s) !== before) await e.records.put(COLL, key, s);
+    return { job, slot: "running", state: "done" };
+  }
   const began = s.step;
   const had = { plan: !!s.plan, build: Object.keys(s.built).length > 0 };
   let waiting: AdsStep | "" = "";

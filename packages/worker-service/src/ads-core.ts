@@ -56,6 +56,14 @@ export type AdsState = { step: AdsStep; since: string;
   plan?: AdsPlan; planNo?: number; link?: string;
   creatives: Record<string, CreativeState>; reminded: string[];
   built: Partial<Record<AdsPlatform, AdsBuilt>>;
+  /** A campaign spends over the client's budget: nothing is started. */
+  overBudget?: true;
+  /** Daily figures declared set on a platform by hand, and when. */
+  setByHand?: Partial<Record<AdsPlatform, { aed: number; at: string }>>;
+  /** The lowest figure agreed since the campaign stopped. */
+  atStop?: Partial<Record<AdsPlatform, number>>;
+  /** The daily figure now agreed with the client, and since when. */
+  agreed?: Partial<Record<AdsPlatform, { aed: number; at: string }>>;
   /** When the money was asked; only an act after it counts. */
   moneyAsked?: string; money?: AdsMoneyApproval;
   /** Paused campaigns of an earlier plan, kept (never deleted): the

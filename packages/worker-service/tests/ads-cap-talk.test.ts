@@ -3,7 +3,8 @@
 // org/talk-channels.json): no plan reaches the client until the Lead has
 // confirmed it in its own words.
 import { describe, expect, it, vi } from "vitest";
-import type { MarketingTalk } from "@payroll/engine/marketing";
+import { marketingTalkRetry, type MarketingTalk }
+  from "@payroll/engine/marketing";
 import { probeFaults } from "../../../tools/talk-probes/shape.mjs";
 import type { CapAsk } from "../src/ads-ports";
 import { at, C, FORM, ORDER, own, rig } from "./ads-kit";
@@ -51,9 +52,8 @@ function doorOf(r: ReturnType<typeof rig>) {
     held: async (_c, talk) => (raised.push(talk.id), true),
     released: async (_c, talk) => {
       if (!words) return talk;
-      const by = "account-manager" as const;
-      const next = { ...talk, turns: [...talk.turns, { by, kind:
-        "event" as const, text: words, at: at(0) }] };
+      const next = marketingTalkRetry(talk, at(0),
+        { by: "account-manager", words });
       words = "";
       return next;
     },
@@ -95,7 +95,7 @@ describe("the click cap before the plan", () => {
     ["no words", { yes: true, words: " " }],
     ["no yes or no", { words: "Looks fine." }],
     ["a call that throws", "throws" as const],
-  ])("%s: once a pass, 3 in all, then held with its alarm",
+  ])("%s: 3 passes, held with its alarm, then at its wake times",
     async (_n, said) => {
       const w = world(() => {
         if (said === "throws") throw new Error("service down");
@@ -109,8 +109,13 @@ describe("the click cap before the plan", () => {
       await w.run(2, 1);
       expect(w.asks).toHaveLength(3);
       expect(door.raised).toHaveLength(1);
-      await w.run(4, 3);
-      expect(w.asks).toHaveLength(3);
+      // due at once at hour 3, then 6 hours after the hold: no other pass
+      await w.run(1, 3);
+      expect(w.asks).toHaveLength(4);
+      await w.run(2, 4);
+      expect(w.asks).toHaveLength(4);
+      await w.run(1, 6);
+      expect(w.asks).toHaveLength(5);
       expect(w.notes).toHaveLength(1);
       await nothing(w.r);
     });
@@ -133,12 +138,13 @@ describe("the click cap before the plan", () => {
     const door = doorOf(w.r);
     await w.r.pay();
     await w.run(5);
-    expect(w.asks).toHaveLength(3);
+    expect(w.asks).toHaveLength(4);
     await nothing(w.r);
     down = false;
     door.answer("The service is back.");
+    // before the next wake time: the answer alone opens it
     await w.run(1, 5);
-    expect(w.asks).toHaveLength(4);
+    expect(w.asks).toHaveLength(5);
     expect((await w.talks())[0]!.state).toBe("confirmed");
     expect(w.r.st.shows).toBeGreaterThan(0);
   });

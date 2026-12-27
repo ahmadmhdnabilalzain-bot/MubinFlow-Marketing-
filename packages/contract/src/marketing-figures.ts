@@ -203,6 +203,9 @@ export const MarketingAlarmReply = z.discriminatedUnion("do", [
   z.strictObject({ do: z.literal("own-reply") }),
   /** The words are what the writer must change. */
   z.strictObject({ do: z.literal("change") }),
+  /** A lowered ad budget seen to: the daily figure now set on the
+   * platform, 0 where the campaign is paused. */
+  z.strictObject({ do: z.literal("done"), dailyAed: z.number().min(0) }),
   /** A draft was stopped and nothing else is to be said to the client. */
   z.strictObject({ do: z.literal("no-answer-needed") }),
 ]);
@@ -246,6 +249,10 @@ const AlarmRow = z.strictObject({
   /** Words said on a row that only its matter ends: the row stays. */
   noted: z.array(z.strictObject({ by: MarketingAgentId, at: Timestamp,
     words: marketingProse(600) })).optional(),
+  /** A row on an ad budget: the daily figure a "done" must name. */
+  agreedAed: z.number().min(0).optional(),
+  /** Why no "done" can name a running figure now. */
+  noRun: z.enum(["stopped", "crisis"]).optional(),
   answer: z.strictObject({ by: MarketingAgentId, at: Timestamp,
     kind: z.enum(["action", "reason"]), words: marketingProse(600),
     reply: MarketingAlarmReply.optional() }).optional(),
@@ -270,8 +277,8 @@ const AlarmRow = z.strictObject({
   history: z.array(z.strictObject({ figures: text(1, 400),
     raisedAt: Timestamp, closedAt: Timestamp.optional(),
     answer: z.strictObject({ by: MarketingAgentId, at: Timestamp,
-      kind: z.enum(["action", "reason"]), words: marketingProse(600) })
-      .optional() })).optional(),
+      kind: z.enum(["action", "reason"]), words: marketingProse(600),
+      reply: MarketingAlarmReply.optional() }).optional() })).optional(),
 });
 /** Checked at every write. A held row nothing would take the answer of
  * is filed with the shelf "run": never refused, never lost. */

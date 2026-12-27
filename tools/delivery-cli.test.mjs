@@ -60,7 +60,7 @@ test('our own site opens a job; launch lists every open record', () => {
   fs.writeFileSync(brief, '# the lead\'s written brief');
   run(['init', order, '--job', 'agency-only', '--stand-in', brief,
     '--sector', 'consultancy', '--client', 'ownsite', '--signed', SIGNED]);
-  const site = writeSite(goodFiles(today()));
+  site = writeSite(goodFiles(today()));
   addLive3d(order, site);
   built = site;
   const rec = put('rec.json', { role: 'web-developer', kind: 'make',
@@ -97,6 +97,7 @@ test('hosting: none yet shows the steps, a named host needs a domain', () => {
 });
 
 const shot = put('main-1.jpg', 'a picture');
+let site;
 let built;
 /** `adjust` with stand-in seats: each call takes the next answer. */
 const checked = (file, answers) => {
