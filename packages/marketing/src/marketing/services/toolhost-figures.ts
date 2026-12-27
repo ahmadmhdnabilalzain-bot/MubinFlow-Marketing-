@@ -5,10 +5,12 @@
 import {
   marketingAlarmKey, MARKETING_ALARM_CALLERS, MARKETING_NOTE_CALLERS,
   type MarketingAlarmAnswerInput, type MarketingLearningNoteInput,
+  type MarketingAlarm,
 } from "@payroll/contract";
 import { marketingOk, marketingRefuse } from "../ports";
 import {
-  marketingAnswerAlarm, marketingMayAnswer, marketingWriteLearningNote,
+  marketingAnswerAlarm, marketingMayAnswer, marketingNeedsGoOn,
+  marketingNoteAlarm, marketingWriteLearningNote,
 } from "./figures-learning";
 import { marketingAnswerRow } from "./row-answers";
 import {
@@ -24,6 +26,16 @@ const CHAT_NEEDS = "your words are noted and the row stays open: answer "
   + '{"do":"do-not-send"} or {"do":"change"}';
 const DECLARED_NEEDS = "your words are noted and the row stays open until "
   + "a declared reply is given";
+
+const GO_NEEDS = "noted, still open; press Go on to run it again "
+  + "(goOn: true)";
+
+const DATE_NEEDS = "noted, still open; answer with date: when the post "
+  + "goes out";
+
+const neededOn = (a: MarketingAlarm) => a.subject.startsWith("new date ")
+  ? DATE_NEEDS : a.shelf === "chat" ? CHAT_NEEDS
+  : marketingNeedsGoOn(a) ? GO_NEEDS : DECLARED_NEEDS;
 
 /** `alarm_answer`: only the account manager, or the operations manager
  * for an alarm that was sent up. */
@@ -46,7 +58,10 @@ export async function marketingToolAlarm(env: MarketingToolEnv,
       + "only once it was sent up" : "this alarm was sent up to the "
       + "operations manager");
   }
-  if (marketingRunRow(i.subject)) {
+  // an order's run row may buy a run: a seat's words are noted on it,
+  // and only a person presses Go on
+  const person = marketingRunRow(i.subject);
+  if (person && (i.answer.goOn || i.answer.reply)) {
     return marketingToolNo("not-your-document", "this row allows another "
       + "paid run: only a person answers it");
   }
@@ -55,18 +70,28 @@ export async function marketingToolAlarm(env: MarketingToolEnv,
   const by = run.agent as "account-manager" | "operations-manager";
   // the answer and the move of its talk are stored together
   const r = await ports.store.transaction(run.client, async (tx) => {
-    return marketingAnswerRow(tx, run.client, got.record, now.instant, by,
-      i.answer, run.task.period!);
+    if (!person) {
+      return marketingAnswerRow(tx, run.client, got.record, now.instant, by,
+        i.answer, run.task.period!);
+    }
+    const w = await marketingNoteAlarm(tx, run.client, i.kind, i.subject,
+      now.instant, by, i.answer.words);
+    if (!w.ok && !w.noted) return marketingRefuse("already-decided", w.why);
+    // words kept on the open row: committed, and said so below
+    return marketingOk(w.ok ? {} : { refused: w.why });
   });
   if (!r.ok) return marketingToolNo("already-decided", r.message);
+  // a refused date is said with its reason; the words are kept
+  if (i.answer.date && "refused" in r && typeof r.refused === "string") {
+    return marketingToolNo("bad-input", r.refused);
+  }
   // words a row only noted are no answer: say so, and what is needed
   const after = await ports.store.get(run.client, "alarm",
     marketingAlarmKey(i));
   const noted = after.ok && after.record.answer === undefined;
   return marketingOk({ output: { answered: !noted, kind: i.kind,
     subject: i.subject, by, notice: NOTICE,
-    ...(noted ? { stillNeeded: after.record.shelf === "chat"
-      ? CHAT_NEEDS : DECLARED_NEEDS } : {}),
+    ...(noted ? { stillNeeded: neededOn(after.record) } : {}),
     ...r.note && { note: r.note } } });
 }
 

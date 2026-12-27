@@ -8,7 +8,8 @@
 // asks the client again.
 import { marketingSlotKey } from "./piece-id";
 import { marketingClientRow } from "./consent-row";
-import { marketingLiftedDate } from "./given-back";
+import { marketingNewDateRow } from "./date-row";
+import { marketingDatePassed } from "./given-back";
 import {
   marketingPayloadHash, type MarketingAction, type MarketingPost,
   type MarketingStoredDocument,
@@ -185,13 +186,36 @@ async function keptBoth(s: MarketingStoreOps, client: string,
     ? { id: last.id, at: answer.record.asItWas?.at ?? last.at } : undefined;
 }
 
-function undate(m: Made, due: string) {
-  Object.assign(m.post, { dueAt: due, undated: true });
+function undate(m: Made) {
+  Object.assign(m.post, { undated: true });
   const { state: _s, ...body } = m.post;
   const { notAfter: _n, ...action } = m.action;
-  m.action = { ...action, dueAt: due, silenceUntil: "never",
+  m.action = { ...action, silenceUntil: "never",
     payload: { ...m.action.payload,
       hash: marketingPayloadHash("post", body as never) } } as never;
+}
+
+/** A remake keeps a date a person gave, and one that waits for a date
+ * still waits. True where this making leaves it without one. */
+function keepDate(m: Made, was: MarketingPost | undefined,
+  askedAt: string | undefined) {
+  if (was?.dated) {
+    Object.assign(m.post, { dueAt: was.dueAt, dated: true });
+    m.action = { ...m.action, dueAt: was.dueAt, notAfter:
+      new Date(Date.parse(was.dueAt) + 168 * HOUR).toISOString() };
+  }
+  const lifted = !!askedAt && marketingDatePassed(m.post.dueAt, askedAt);
+  if (was?.undated || lifted) {
+    if (was?.undated) Object.assign(m.post, { dueAt: was.dueAt });
+    delete (m.post as { dated?: true }).dated;
+    m.action = { ...m.action, dueAt: m.post.dueAt };
+    undate(m);
+  } else if (was?.dated) {
+    const { state: _s, ...body } = m.post;
+    m.action = { ...m.action, payload: { ...m.action.payload,
+      hash: marketingPayloadHash("post", body as never) } };
+  }
+  return lifted;
 }
 
 async function place(s: MarketingStoreOps, client: string, cal: Doc,
@@ -217,9 +241,9 @@ async function place(s: MarketingStoreOps, client: string, cal: Doc,
   const m = build(client, slot, cal, parts, id,
     again ? `${v}-${again.id.slice(0, 8)}` : v);
   // asked again after its time has passed: no date until a new one
-  const due = again?.at
-    ? marketingLiftedDate(m.post.dueAt, again.at, again.at) : undefined;
-  if (due) undate(m, due);
+  const lifted = keepDate(m, have.ok ? have.record : undefined, again?.at);
+  if (lifted && !await marketingNewDateRow(s, client, again!.id, m.post,
+    again!.at)) return { ...out, why: "its date row could not be raised" };
   const w = have.ok ? await s.replace(client, "post", m.post, have.version)
     : await s.create(client, "post", m.post);
   if (!w.ok) return { ...out, why: w.message };

@@ -1,6 +1,7 @@
 // What waits for the client: the queue service's own answer, newest
 // first, each document or piece with what is needed to show it as it
 // will appear. The queue decides who is asked; nothing here does.
+import { marketingClientLine } from "@payroll/contract";
 import { scrubForClient } from "../../client/figures";
 import { clientHeld } from "../made-work";
 import { docWaits, postWaits } from "../talk-shut";
@@ -57,6 +58,8 @@ PostView | null {
     words: String(p.words ?? ""), media: Array.isArray(p.media)
       ? p.media.map(String) : [], dueAt: String(p.dueAt ?? ""),
     state: String(p.state ?? ""),
+    ...p.undated ? { noDate: marketingClientLine("post.dateToBeSet").en }
+      : {},
     // one left as it was made no new version
     version: returned.filter((r) => !r.asItWas).length + 1,
     returned: returned.map(({ maker: _m, ...said }) => said),

@@ -19,6 +19,9 @@ export type PieceFilm = { file?: string; contactSheet?: string;
   frameTimesMs?: number[]; error?: string;
   /** A motion reel: what the studio made it of. */
   uses?: Record<string, unknown>;
+  /** Parts the film asks for and did not get, and those a manager
+   * settled that it goes without. */
+  missing?: string[]; without?: string[];
   /** The reel's spoken take, where it asks for one, and its failure. */
   steps?: { dialogue?: { made?: { error?: string } } };
   /** A generated (cinematic) film: how it was made. */
@@ -43,6 +46,11 @@ export type PieceDesign = { family?: string; shape?: string;
 
 /** Words in the order's languages alone (4yz). */
 export type Caption = Partial<Words>;
+
+/** A piece that was not made, as the record and the delivery name it. */
+export type NotMade = { id: string; part?: string | undefined;
+  form: "static" | "carousel" | "motion" | "cinematic"; day: string;
+  why: string; reason: string; by: string; at: string };
 
 /** One post as the order carries it, its pictures. */
 export type SocialPiece = {
@@ -178,6 +186,9 @@ export type SocialRecord = { step: string; since: string;
   /** When the client was asked who buys (4zd). */
   buyerAsked?: string;
   closed?: boolean; made?: boolean; delivered?: boolean; done?: boolean;
+  /** Pieces a manager closed off unmade, and the row of an order that
+   * waits undelivered with no other. */
+  notMade?: NotMade[]; stuck?: OrderRecord["held"];
   /** When the last post was approved, by the client or by silence. */
   allApprovedAt?: string;
   pieces: PieceState[] };
@@ -307,8 +318,16 @@ export interface SocialOrderPorts {
   acts(client: string, order: string): Promise<ClientAct[]>;
   settle(client: string, order: string, act: string): Promise<void>;
   /** Builds and keeps the package: zip, guide, hash. */
+  /** A piece held for a missing part, made again as written: no writer
+   * is asked and nothing already paid for is bought again. */
+  remake?(client: string, order: string, piece: SocialPiece):
+    Promise<SocialPiece>;
+  /** What the paid door holds for a film: was its own row answered,
+   * free what is held for one more take, or drop its rows. */
+  parts?(client: string, order: string, piece: string,
+    how: "released?" | "free" | "drop"): Promise<boolean>;
   deliver(client: string, order: string, pieces: SocialPiece[],
-    at: string): Promise<{ ok: true; ref: string; sha256: string;
-    bytes?: number }
+    at: string, notMade?: NotMade[]): Promise<{ ok: true; ref: string;
+    sha256: string; bytes?: number }
     | { ok: false; message: string }>;
 }

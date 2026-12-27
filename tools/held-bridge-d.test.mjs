@@ -22,8 +22,9 @@ const said = (t) => t.turns.some((x) => x.text === WORDS);
 const toolTalk = async (w, id = 'copy-review:1') => {
   const file = path.join(w.dir, 'docs', `${id.replace(':', '-')}.json`);
   keepJson(file, { talks: [await heldTalk(id)] });
+  // a talk's own row names its talk (talk-row.mjs): words release it
   fileHeld(w.order, { order: 'WL-15', matter: id, seat: 'copywriter',
-    why: WHY });
+    why: WHY, talk: id });
   return () => readKept(file).talks[0];
 };
 
@@ -122,7 +123,7 @@ test('a people picture held in the job folder', async () => {
       at: '2026-12-21T07:00:00Z' })]);
   });
   assert.equal(await w.tick(0), 'held');
-  await w.answer((await w.alarms())[0].subject);
+  await w.answer((await w.alarms())[0].subject, true);
   w.step(async () => {});
   await w.tick(1);
   const t = readKept(file).talks[0];

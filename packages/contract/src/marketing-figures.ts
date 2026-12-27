@@ -248,7 +248,11 @@ const AlarmRow = z.strictObject({
   /** What the client wrote in the newest asking, whole. */
   words: z.string().min(1).optional(),
   /** The runs the manager allowed past a held maker's three. */
+  /** The date a "new date" row offers. */
+  offered: Timestamp.optional(),
   goOns: z.int().min(1).optional(),
+  // an order's row known to buy nothing: words alone release it
+  byWords: z.literal(true).optional(),
   /** What the row held before the client asked again, newest first. */
   askings: z.array(z.strictObject({ at: Timestamp, until: Timestamp,
     figures: text(1, 400), words: z.string().min(1).optional(),

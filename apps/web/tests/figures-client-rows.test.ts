@@ -48,4 +48,14 @@ describe("the client's figures", () => {
       noted: [{ by: "account-manager", at: AT, words: "Looking." }] });
     expect(JSON.stringify(card("client") ?? {})).not.toContain("Looking.");
   });
+
+  it("says a noted run row waits for go on", () => {
+    const noted = { ...row("talk-held", "run o1 logo/brief x"),
+      noted: [{ by: "account-manager", at: AT, words: "Seen." }] };
+    expect(buildFigures({ rows: [], startsOn: "2026-10-01", standings: [],
+      marks: [], judgements: [], notes: [], alarms: [noted],
+      titles: new Map(), rivals: [], days: new Map() } as unknown as Loaded,
+    "operator", "2026-12-20", AT, 30).alarms[0])
+      .toMatchObject({ open: true, needs: "go-on" });
+  });
 });

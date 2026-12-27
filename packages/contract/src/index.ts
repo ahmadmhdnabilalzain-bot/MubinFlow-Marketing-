@@ -234,6 +234,7 @@ export * from "./marketing-registry";
 export * from "./marketing-rhythm";
 export * from "./marketing-rights-record";
 export * from "./marketing-rounds";
+export * from "./marketing-same";
 export * from "./marketing-seats";
 export * from "./marketing-site-accounts";
 export * from "./marketing-site-address";

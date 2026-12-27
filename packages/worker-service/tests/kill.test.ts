@@ -85,7 +85,7 @@ describe("a service killed in the middle of a step", () => {
         for (const subject of held1) {
           await marketingAnswerAlarm(p.ports.store, CLIENT, "talk-held",
             subject, at1, "account-manager",
-            { kind: "action", words: "Run it again." });
+            { kind: "action", words: "Run it again.", goOn: true });
         }
         await tickUntilQuiet(s);
         expect(await rows()).toEqual([]);

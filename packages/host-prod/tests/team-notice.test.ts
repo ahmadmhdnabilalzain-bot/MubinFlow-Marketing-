@@ -39,6 +39,25 @@ describe("the team is told of a job's matter once", () => {
       await put("2");
       expect(await tellTeam(records, notify, "t")).toBe(1);
     });
+  it("tells once more when a matter asks it, the age unchanged",
+    async () => {
+      const records = memoryRecords();
+      const put = (more: object) => records.put("senior-queue", "k",
+        { client: "cafe", kind: "film-unwatched", status: "open", at: "1",
+          ...more });
+      const keys: string[] = [];
+      const notify = { put: async (_c: string,
+        n: { idempotencyKey: string }) => {
+        keys.push(n.idempotencyKey);
+        return { ok: true };
+      } } as never;
+      await put({});
+      expect(await tellTeam(records, notify, "t")).toBe(1);
+      await put({ again: "2" });
+      expect(await tellTeam(records, notify, "t")).toBe(1);
+      expect(await tellTeam(records, notify, "t")).toBe(0);
+      expect(new Set(keys).size).toBe(2);
+    });
   it("does not announce again what was told before", async () => {
     const records = memoryRecords();
     await records.put("senior-queue", "k", { client: "cafe",

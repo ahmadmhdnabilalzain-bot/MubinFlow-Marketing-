@@ -67,16 +67,20 @@ export function askedAt(place, orderDir) {
 
 /** Whether a send of this slot (`slot`, the start of its places) other
  * than `take` went out and has no known end: nothing else of the slot may
- * be sent beside it, however the task is now worded. */
+ * be sent beside it, however the task is now worded. That send's
+ * { key, home }, or null. */
 export function openAtSlot(slot, take, orderDir) {
   const dir = paidDirFor(orderDir);
-  if (!fs.existsSync(dir)) return false;
-  return fs.readdirSync(dir).filter((n) => n.endsWith('.json')).some((n) => {
+  if (!fs.existsSync(dir)) return null;
+  for (const n of fs.readdirSync(dir).filter((f) => f.endsWith('.json'))) {
     const rec = heldRecord(path.join(dir, n));
     const place = String(rec?.place ?? '');
-    return rec?.unknown && !rec.released && place.startsWith(slot)
-      && !within(place, take);
-  });
+    if (rec?.unknown && !rec.released && place.startsWith(slot)
+      && !within(place, take)) {
+      return { key: n.slice(0, -5), home: rec.home };
+    }
+  }
+  return null;
 }
 
 /** The jobs folder the host keeps orders in. */

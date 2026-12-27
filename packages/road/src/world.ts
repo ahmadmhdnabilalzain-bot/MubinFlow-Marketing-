@@ -48,7 +48,9 @@ export const ROAD_WITH_META: HostConfigInput = { ...ROAD_CONFIG,
     app: { idSecret: "meta-id", secretSecret: "meta-secret" } } } };
 
 export type RoadOptions = { db: SqlRunner; start: string;
-  config?: HostConfigInput; http?: Record<string, unknown> };
+  config?: HostConfigInput; http?: Record<string, unknown>;
+  /** Watches the final films; without one, none is watched. */
+  viewer?: ((now: () => string) => unknown) | undefined };
 
 /** Opens the world. `stop()` ends the worker loop and the host. */
 export async function openWorld(o: RoadOptions) {
@@ -62,6 +64,7 @@ export async function openWorld(o: RoadOptions) {
     http: (o.http ?? {}) as never, sleep: async () => undefined });
   if (!r.ok) throw new Error(r.message);
   const h: ProdHost = r.host;
+  if (o.viewer) Object.assign(h.ports, { viewer: o.viewer(time.iso) });
   const services = hostServices(h, { signup: {
     now: () => new Date(time.ms()) } });
   const stop = new AbortController();
