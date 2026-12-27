@@ -116,6 +116,7 @@ export const WORDS = {
   aPerson: held("a person of the team"),
   saidOnIt: held("Said on it"),
   noted: held("Noted, not an answer"),
+  notices: held("Come to the team"),
   newDate: held("The date it goes out (Gulf time)"),
   reasonLine: held("Your reason, in one line"),
   buysOnce: held("this buys the piece once more"),

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Item } from "../../../components/team/item";
+import { Notices } from "../../../components/team/notices";
 import { OpenRows } from "../../../components/team/open-rows";
 import { LostTakes } from "../../../components/team/lost-takes";
 import { Button, EmptyState } from "../../../components/app";
@@ -8,6 +9,7 @@ import { REFUSED, WORDS } from "../../../lib/team-words";
 import { say } from "../../../owner/model";
 import { screenLang } from "../../../server/owner/page";
 import { personOf, requireTeam } from "../../../server/team/access";
+import { teamNotices } from "../../../server/team/notices";
 import { openRows } from "../../../server/team/open-rows";
 import { lostTakes } from "../../../server/team/lost-takes";
 import { refusalKept } from "../../../server/team/refusal";
@@ -20,6 +22,7 @@ export default async function TeamQueue({ searchParams }:
   const q = await searchParams;
   const lang = await screenLang();
   const all = await teamQueue(seat);
+  const notices = await teamNotices();
   const refusal = q["e"] === "refused" ? await refusalKept() : null;
   const closed = q["view"] === "closed";
   const takes = closed ? [] : await lostTakes(seat);
@@ -53,6 +56,7 @@ export default async function TeamQueue({ searchParams }:
       {say(REFUSED[q["e"]]!, lang)}
       {refusal ? <span className="block" dir="auto">{refusal.why}</span>
         : null}</p> : null}
+    <Notices all={notices} lang={lang} />
     <LostTakes all={takes} lang={lang} client={q["client"] ?? ""} />
     <OpenRows all={rows} lang={lang} client={q["client"] ?? ""}
       refusal={refusal} />

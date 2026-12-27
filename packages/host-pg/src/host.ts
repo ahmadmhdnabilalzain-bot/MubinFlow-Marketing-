@@ -6,6 +6,7 @@ import {
   marketingDemoConnector, marketingDemoPayments, marketingDemoRates,
   marketingFinanceOff, marketingMediaOff, marketingMemoryHost,
   marketingMemoryIdentity, marketingMemoryNotify, marketingMemorySecrets,
+  type MarketingNotify,
   marketingOk, marketingPeopleOff, marketingPublicOff, marketingRefuse,
   marketingScriptedRunner,
   marketingSiteOff, marketingTestClock, marketingViewerOff,
@@ -24,6 +25,8 @@ import { pgStore } from "./store";
 
 /** What a caller may choose. */
 export type PgHostOptions = MarketingHostOptions & {
+  /** The inboxes; the memory form, for tests only, when not given. */
+  notify?: (clock: MarketingClock, ids: () => string) => MarketingNotify;
   /** The clock; the hand-set test clock if none. */
   clock?: MarketingClock;
   /** Where the bytes of files are kept; the database if none. */
@@ -53,6 +56,11 @@ const untouchable = () => {
  * run that stopped anywhere carries on from the same database. */
 export async function openPgHost(db: SqlRunner, options: PgHostOptions = {}):
 Promise<MarketingAnswer<{ host: PgHost }, "unusable">> {
+  // an inbox in one process's memory reaches no page and dies with it
+  if (!options.notify && process.env["NODE_ENV"] === "production") {
+    return marketingRefuse("unusable",
+      "a production host needs a stored inbox: none was given");
+  }
   const hand = marketingTestClock(options.start);
   const clock = options.clock ?? hand.port;
   let migrated: string[], ids: () => string;
@@ -91,7 +99,8 @@ function build(options: PgHostOptions, clock: MarketingClock,
   const ports: MarketingPorts = {
     ...own, secrets, clock, rates: marketingDemoRates(),
     identity: identity.port,
-    notify: marketingMemoryNotify(clock, ids), payments: payments.port,
+    notify: (options.notify ?? marketingMemoryNotify)(clock, ids),
+    payments: payments.port,
     finance: marketingFinanceOff(), people: marketingPeopleOff(),
     runner: marketingScriptedRunner({ clock, ids, scriptFor }),
     connector: connector.port, media: marketingMediaOff(),

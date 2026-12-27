@@ -7,6 +7,7 @@ export * from "./host";
 export * from "./identity";
 export * from "./media-scripted";
 export * from "./ids";
+export * from "./inbox";
 export * from "./notify";
 export * from "./off";
 export * from "./payments";

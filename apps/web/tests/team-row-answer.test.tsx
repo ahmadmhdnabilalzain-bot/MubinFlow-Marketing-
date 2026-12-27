@@ -76,6 +76,17 @@ describe("answering a row from the team's screen", () => {
       expect(html).toContain("value=\"words\"");
     });
 
+  it("shows what the team was told, linked to its row", async () => {
+    await state.ports.notify.put(C, { to: { kind: "operator" },
+      kind: "to-read", refersTo: ["team-queue", "row", LIST],
+      idempotencyKey: "row-notice-1" });
+    const html = renderToStaticMarkup(await TeamQueue(
+      { searchParams: Promise.resolve({}) }));
+    expect(html).toContain("Come to the team");
+    expect(html).toContain(`href="/team/queue#row-${
+      encodeURIComponent(LIST)}"`);
+  });
+
   it("takes a goOn once, however often it is pressed", async () => {
     const seen = marketingRowSeen(await read("maker 1 copy-deliverable"));
     expect(await press("maker 1 copy-deliverable", "goOn", seat, seen))
