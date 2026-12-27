@@ -14,6 +14,8 @@ export const CALLERS = {
   'lib/build-tries.mjs': [1, OWN],
   'lib/card-pick.mjs': [1, FLOW],
   'lib/card-say.mjs': [1, OWN],
+  'lib/change-asks.mjs': [1, OWN],
+  'lib/change-round.mjs': [2, OWN],
   'lib/client-flow-commands.mjs': [8, FLOW],
   'lib/concept-flow-kit.mjs': [1, 'the flow handed in by a test or a live run'],
   'lib/contact-check.mjs': [2, OWN],

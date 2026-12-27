@@ -1,6 +1,7 @@
 // One run of one paid road in its own process, with a fake fal and stub
 // seats: `node --import tsx paid-kill-run.mjs <road> <root> <killAt>`.
 // Prints one line: { ok, why, writes }.
+import { writeAtomic } from './atomic-write.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { killAt, real, writes } from './paid-kill-fs.mjs';
@@ -20,7 +21,7 @@ const work = path.join(root, 'work');
 const jobs = path.join(work, 'jobs');
 // a website call names its order (LEDGER 5af): a made-up one, outside `work`
 const order = path.join(root, 'order.json');
-fs.writeFileSync(order, JSON.stringify({ orderId: 'o-test',
+writeAtomic(order, JSON.stringify({ orderId: 'o-test',
   sector: 'software', signed: [] }));
 Object.assign(process.env, { MF_ORDER_FILE: order,
   MF_JOBS_ROOT: jobs, FAL_KEY: 'stand-in',

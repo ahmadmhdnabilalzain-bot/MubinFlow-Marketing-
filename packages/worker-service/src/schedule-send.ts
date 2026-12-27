@@ -130,7 +130,7 @@ export async function runPostUnit(e: JobEnv, p: SchedulePorts,
   if (!gate.clear) return refuse(gate.findings.map((f) => f.code));
   const holds = await postHolds(e, { client, order, piece: body.piece,
     platform: body.platform, words: x.caption, fingerprint: x.fingerprint,
-    how: s.approvals[body.piece]!.how, at, films: filmsOf(x.media) });
+    how: s.approvals[body.piece]!.how, at, films: filmsOf(x.media, x.theirs) });
   if (holds.length) return refuse(holds, "held");
   const m = await attach(e.records, p.zernio, client, x.media ?? []);
   // the key names the order too: two orders may number a piece alike.

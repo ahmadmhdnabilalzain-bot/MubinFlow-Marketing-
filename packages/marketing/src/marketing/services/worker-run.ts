@@ -73,6 +73,11 @@ async function safelyScreen(r: MarketingWorkerRun, l: Lease,
     if (isPaid(a) && !marketingWorkerSpend(r.f)) {
       return stop(r, l, "facts-unreadable");
     }
+    // it waits for a date: released or not, it is not sent
+    if (p.payload.op === "publish" && p.payload.post.undated) {
+      return marketingWorkerFinish(r.c, l, { outcome: "put-back",
+        code: "no-date" });
+    }
     if (marketingWorkerAlready(p.payload)) {
       return marketingWorkerFinish(r.c, l, { outcome: "done",
         code: "already-done", attempts: Math.max(1, a.attempts) });

@@ -4,10 +4,12 @@
 // connections, which the in-process form cannot show. Each test has a
 // schema of its own, dropped afterwards. Nothing is bought; it needs a
 // database the lead names, and writes only inside those schemas.
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
 import { afterAll, describe, expect, it } from "vitest";
 import { storeContract } from "../../marketing/tests/marketing/contracts/store";
 import {
-  auditContract, filesContract,
+  auditContract, filesContract, notifyContract,
 } from "../../marketing/tests/marketing/contracts/small";
 import {
   connectPg, openPgHost, type PgHost, type SqlRunner,
@@ -50,6 +52,7 @@ const fresh = async () => hostOn(await schema());
 d("the contract suites on a real database", () => {
   storeContract(async () => (await fresh()).ports.store);
   auditContract(async () => (await fresh()).ports.audit);
+  notifyContract(async () => (await fresh()).ports.notify);
   filesContract(async () => {
     const h = await fresh();
     return { files: h.ports.files, clock: h.ports.clock };
@@ -75,4 +78,24 @@ d("two connections", () => {
     }
     expect(wins).toBe(40);
   });
+});
+
+d("the inbox across two processes", () => {
+  it("keeps what a killed process was told is sent, once", async () => {
+    const name = await schema();
+    const host = await hostOn(name);
+    const file = new URL("./notify-child.ts", import.meta.url).pathname;
+    const run = () => promisify(execFile)("node",
+      ["--import", "tsx", file, url, name]).catch((e) => e as {
+        signal: string; stdout: string });
+    const [a, b] = await Promise.all([run(), run()]);
+    for (const w of [a, b]) {
+      expect((w as { signal: string }).signal).toBe("SIGKILL");
+      expect((w as { stdout: string }).stdout).toBe(
+        "sent 1\nsent 2\nsent 3\n");
+    }
+    const l = await host.ports.notify.list("demo-bakery",
+      { kind: "operator" });
+    expect(l.ok && l.items).toHaveLength(3);
+  }, 120_000);
 });

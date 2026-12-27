@@ -44,7 +44,7 @@ describe.each([["a lost send", "paid:abc123"], ["a file gone", "social-paper"],
   ["an order's age row", "p1/age-0a1b2c3d4e5f"],
   ["an order's held row", "copy-deliverable"]])("%s, reopened",
   (_name, matter) => {
-    it("an old press buys nothing, a new one exactly once", async () => {
+    it("an old tap buys nothing, a new one exactly once", async () => {
       const store = marketingMemoryStore();
       const subject = `run J-1 ${matter} ${at(1)}`;
       const raise = (n: number) => marketingHeldAlarm(store, CLIENT,

@@ -12,11 +12,13 @@ import {
 import {
   AnswerLost, StartRefused, type AdsBuildAnswer, type AdsBuilt,
   type AdsCampaignPort,
-  type AdsCreative, type AdsMend, type AdsMoneyApproval,
+  type AdsCreative, type AdsDates, type AdsMend, type AdsMoneyApproval,
+  type AdsRedated,
   type AdsPlatform, type AdsPlatformPlan, type ServiceRecords,
 } from "@payroll/marketing-worker-service";
 import type { MarketingAdsForm } from "@payroll/contract";
 import { findByName } from "./ads-zernio-find";
+import { BUILT, keepDates, move, REDATES } from "./ads-zernio-redate";
 import { planFault } from "./ads-ports-meta";
 import { ZERNIO_PLATFORM } from "./ads-run-door";
 import { partsOf } from "./ads-zernio-parts";
@@ -25,7 +27,7 @@ export { bodyOf } from "./ads-zernio-words";
 
 export const ZERNIO_WRITERS = ["meta", "tiktok", "youtube",
   "snapchat", "linkedin", "x", "reddit"] as const;
-const BUILT = "ads-zernio-built", SENT = "ads-zernio-send";
+const SENT = "ads-zernio-send";
 /** The service remembers a key for about a day: an unclear create is
  * sent again only well inside that, never after. [judgment] */
 export const RESEND_HOURS = 12;
@@ -49,8 +51,9 @@ export type ZernioPortDeps = { key: string; http: Http;
   Promise<string | undefined>;
   /** The client's own business name and website. */
   business(client: string): Promise<{ name: string; site?: string }> };
-type Record_ = { order: string; platform: AdsPlatform; endDate: string;
-  running?: boolean };
+export type Record_ = { order: string; platform: AdsPlatform; endDate: string;
+  /** The ad account it is in. */
+  ref?: string; running?: boolean };
 
 const no = (why: string, mend?: AdsMend): AdsBuildAnswer =>
   ({ ok: false, why, ...(mend ? { mend } : {}) });
@@ -77,7 +80,9 @@ const post = (d: ZernioPortDeps, path: string, key: string,
   .catch(() => ({ status: 0, body: null }));
 
 const UNKNOWN = "outcome unknown: the create got no clear answer";
-type Sent = { hash: string; sent?: object; first?: number };
+type Sent = { hash: string; sent?: object; first?: number;
+  /** What a clear answer made: taken as it is, never looked for. */
+  made?: { id: string; adSet?: string } };
 
 /** A 4xx that says it was not done; 408, 409 and a key still being
  * processed (409 or 422, docs.zernio.com/v2/errors) say nothing of it. */
@@ -93,12 +98,13 @@ const lost = (status: number, body: unknown, j: Job | null) => j
 
 /** Sends once per body. A clean refusal frees the next, corrected, body;
  * an unclear answer keeps the order locked to the same one: the account
- * is searched first, and only when it holds no such campaign is it sent
- * again as it was, answered with the same job. */
+ * is searched first. It is sent again, as it was, only when a live list
+ * holds no such campaign, or a person said `goOn`: a stored list proves
+ * nothing, and an ad inside a campaign cannot be looked for. */
 async function create(d: ZernioPortDeps, x: AdsPlatform, at: string,
   ref: string, body: { name: string } & Record<string, unknown>,
   file: string,
-  share: () => Promise<object | undefined>):
+  share: () => Promise<object | undefined>, goOn = false):
 Promise<{ id: string; adSet?: string }
   | { why: string; mend?: AdsMend; retry?: true }> {
   // the file counts by its own name, never by an address of it
@@ -108,17 +114,23 @@ Promise<{ id: string; adSet?: string }
   const now = d.ms?.() ?? Date.now();
   if (held?.hash && held.hash !== hash) return { why: UNKNOWN,
     mend: "unknown" };
+  if (held?.made) return held.made;
+  if (held?.hash && body["adSetId"] && !goOn) return { why: `${UNKNOWN}. `
+    + `It is not sent again: look in the ad account for “${body.name}” `
+    + "before anything is made", mend: "unknown" };
   // one that joins an ad group is sent again under its own key, which
   // the service answers with the same job
   if (held?.hash && !body["adSetId"]) {
     const found = await findByName(d, x, ref, body.name);
     if (found.kind === "found") return { id: found.id };
-    if (found.kind === "unclear") return { why: `${UNKNOWN}. It is not `
-      + `sent again: look in the ad account for “${body.name}” before `
-      + "anything is made", mend: "unknown" };
+    const live = x === "meta" || x === "tiktok";
+    if (found.kind === "unclear" || !(live || goOn)) return { why:
+      `${UNKNOWN}. It is not sent again: look in the ad account for `
+      + `“${body.name}” before anything is made`, mend: "unknown" };
   }
   // past the key's life a second send could make a second campaign
-  if (held?.hash && !(now - (held.first ?? 0) < RESEND_HOURS * 36e5)) {
+  if (held?.hash && !goOn
+    && !(now - (held.first ?? 0) < RESEND_HOURS * 36e5)) {
     return { why: `${UNKNOWN}. It is not sent again: look in the ad `
       + `account for “${body.name}” before anything `
       + "is made", mend: "unknown" };
@@ -154,9 +166,13 @@ Promise<{ id: string; adSet?: string }
   const id = result.platformCampaignId
     ?? result.ads?.[0]?.platformCampaignId;
   const set = result.platformAdSetId;
-  return typeof id === "string" && id
-    ? { id, ...(typeof set === "string" && set ? { adSet: set } : {}) }
-    : { why: UNKNOWN, mend: "unknown" };
+  if (typeof id !== "string" || !id) return { why: UNKNOWN,
+    mend: "unknown" };
+  const made = { id, ...(typeof set === "string" && set ? { adSet: set }
+    : {}) };
+  await d.records.put(SENT, at, { hash, sent: address,
+    first: held?.first ?? now, made } satisfies Sent);
+  return made;
 }
 
 async function build(d: ZernioPortDeps, x: AdsPlatform, client: string,
@@ -208,7 +224,7 @@ Promise<AdsBuildAnswer> {
       budgetAmount: p.dailyAed, budgetType: "daily",
       // off at the campaign alone: a resume writes only that switch
       campaignStatus: "PAUSED", adSetStatus: "ACTIVE", adStatus: "ACTIVE",
-      ...days }, made.file ?? "", share);
+      ...days }, made.file ?? "", share, p.goOn);
   if (!("id" in sent)) return { ...no(sent.why, sent.mend),
     ...(sent.retry ? { retry: true } : {}) };
   if (made.second) {
@@ -225,12 +241,12 @@ Promise<AdsBuildAnswer> {
     const also = await create(d, x, `${at}/ar`, p.accountRef, {
       ...parts, accountId: p.adAccountId, adAccountId: p.accountRef,
       ...words, name: `${name} ar`, adSetId: set,
-      adStatus: "ACTIVE" }, made.file ?? "", share);
+      adStatus: "ACTIVE" }, made.file ?? "", share, p.goOn);
     if (!("id" in also)) return { ...no(also.why, also.mend),
       ...(also.retry ? { retry: true } : {}) };
   }
   await d.records.put(BUILT, `${client}/${sent.id}`,
-    { order, platform: x, endDate } satisfies Record_);
+    { order, platform: x, endDate, ref: p.accountRef } satisfies Record_);
   return { ok: true, built: { platform: x, campaignId: sent.id,
     status: "paused", dailyAed: p.dailyAed, totalAed: p.totalAed,
     dailyOnly: true } };
@@ -263,6 +279,12 @@ async function start(d: ZernioPortDeps, x: AdsPlatform, client: string,
 export function zernioCampaignPort(d: ZernioPortDeps, x: AdsPlatform):
 AdsCampaignPort {
   return {
+    looksFirst: true,
+    keepDates: (client, _order, built, to) =>
+      keepDates(d, client, built, to),
+    ...((REDATES as readonly string[]).includes(x) ? { redate: (
+      client: string, _order: string, built: AdsBuilt, to: AdsDates) =>
+      move(d, client, built, to) } : {}),
     build: (client, order, p, creatives) =>
       build(d, x, client, order, p, creatives),
     start: (client, _order, built, approval, intent) =>

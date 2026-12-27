@@ -218,5 +218,18 @@ export async function reopenFloor(out, words, seats, { by, clock } = {}) {
   const { put } = shelfOf(out);
   if (clock) await comeBack(v, t, seats, put);
   else await release(v, t, seats, put, words, who);
+  await lookedAt(out, v, t.id, seats);
   return t.id;
+}
+
+/** A "stands" a release or the clock reached: the floor has no next run
+ * of its own, so the two seats are asked here. */
+async function lookedAt(out, v, id, seats) {
+  const shelf = shelfOf(out);
+  const now = shelf.get(id);
+  if (!unasked(now)) return;
+  const s = seats ?? judgeSeats({ job: v.jobNumber });
+  if (s.lift) {
+    await withOrderFile(v.orderFile, () => liftFloor(shelf, now, s));
+  }
 }

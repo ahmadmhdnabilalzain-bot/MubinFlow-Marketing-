@@ -3,11 +3,15 @@
 export type PostView = {
   id: string; platform: string; kind: string; words: string;
   media: string[]; dueAt: string; state: string;
+  /** Said in place of a date, while the post waits for one. */
+  noDate?: string;
   /** Which version this is: one more than the times the client has
    * sent it back. */
   version: number;
   /** What the client said each time, oldest first. */
-  returned: { words: string; at: string }[];
+  returned: { words: string; at: string;
+    /** The change was not made; `why` only as written for the client. */
+    asItWas?: { why?: string } }[];
   /** Its maker has it back; else our team has it. */
   withMaker?: boolean;
   /** The month is not paid: the film, pictures and caption are kept

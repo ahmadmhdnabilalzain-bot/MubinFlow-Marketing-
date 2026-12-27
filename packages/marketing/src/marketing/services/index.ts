@@ -8,7 +8,7 @@ export * from "./sync";
 export * from "./arabic";
 export * from "./toolhost";
 export {
-  marketingAttentionHoldOf, marketingUnpassedFilms,
+  marketingAttentionHoldOf, marketingUnpassedFilms, marketingUnpassedSent,
 } from "./toolhost-review";
 export * from "./toolhost-parts-types";
 export * from "./make-attempts";

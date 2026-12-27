@@ -1,9 +1,17 @@
 // Why our own checks refused the last build, kept on the order until one
 // is filed: the builder's next try is told it, and a hold names it.
+import { buildRecordOf } from './build-folder.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
 
-const reason = (file) => readOrder(file).buildRefused;
+/** The reason, while the build it was said about is still the newest: a
+ * build filed by any road makes it old. */
+function reason(file) {
+  const order = readOrder(file);
+  const said = order.buildRefused;
+  return said && said.record === buildRecordOf(order)?.stamp
+    ? said.why : undefined;
+}
 
 /** `note` for the builder, with the last refusal where one stands. */
 export const toBuilder = (file, note) => (reason(file)
@@ -22,7 +30,8 @@ export function noted(file, result) {
   const order = readOrder(file);
   if (result.ok === false) {
     console.log(`build refused: ${result.message}`);
-    writeOrder(file, { ...order, buildRefused: String(result.message) });
+    writeOrder(file, { ...order, buildRefused: {
+      record: buildRecordOf(order)?.stamp, why: String(result.message) } });
   } else if (order.buildRefused !== undefined) {
     const { buildRefused: _, ...rest } = order;
     writeOrder(file, rest);
