@@ -20,6 +20,7 @@ import { fileRecord } from './prompt-record.mjs';
 import { claim, inProgress } from './paid-jobs.mjs';
 import { keepJson, readKept } from './talks.mjs';
 import { heldList } from './held-list.mjs';
+import { keepBought, paidFile } from './needed-file.mjs';
 
 export const TRIES = 2;
 
@@ -38,6 +39,11 @@ export function paidOf(dir, piece) {
   // a picture filed just before its run died is read back, not bought
   for (const p of kept.pictures) {
     if (!p.file && p.to && fs.existsSync(path.join(dir, p.to))) p.file = p.to;
+    // released as gone: the same take is asked for once more
+    const gone = p.file && path.join(dir, p.file);
+    if (gone && !fs.existsSync(gone) && fs.existsSync(`${gone}.released`)) {
+      delete p.file;
+    }
   }
   return { grants: [], declared: [], ...kept, file, save() {
     const { save, file: at, ...rest } = this;
@@ -190,7 +196,7 @@ export async function bought(paid, a, buy) {
   // who made it, kept for the copy that is shown
   Object.assign(entry, { model: img.plan?.endpoint ?? 'picture seat',
     costUsd: img.costUsd });
-  writeAtomic(path.join(path.dirname(paid.file), entry.to), img.png);
+  keepBought(path.join(path.dirname(paid.file), entry.to), img.png);
   entry.file = entry.to;
   paid.save();
   img.stored?.();
@@ -216,10 +222,14 @@ export const refusedToo = (paid) => {
   return note ? ` (${note})` : '';
 };
 
+/** A filed take's bytes: deleted, it is held as bought. */
+export const takeBytes = (dir, name) => paidFile(path.join(dir, name),
+  undefined, { dir });
+
 /** The refused picture and the prompt it was made from, for the maker. */
 export function refusedWork(paid, entry) {
   return { files: [{ name: 'refused.png',
-    bytes: fs.readFileSync(path.join(path.dirname(paid.file), entry.file)) }],
+    bytes: takeBytes(path.dirname(paid.file), entry.file) }],
   text: 'The refused picture is attached (refused.png). It was made from '
     + `this prompt:\n<<<\n${entry.prompt}\n>>>` };
 }
