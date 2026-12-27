@@ -84,6 +84,12 @@ function director(ctx, f, order, base, { name = 'page-review',
 const seat = (ctx, order, role, move, task) => metered(ctx, order, role,
   { system: talkSystem(role, move), task }).then((r) => r.text);
 
+/** The manager's ruling and each side's word that it has it. */
+export const talkSeatsOf = (ctx, order) => ({
+  rule: (ruler, task) => seat(ctx, order, ruler, 'rule', task),
+  have: (who, task) => seat(ctx, order, who, 'have', task),
+});
+
 const read = (file, none) => (fs.existsSync(file)
   ? JSON.parse(fs.readFileSync(file, 'utf8')) : none);
 const put = (file, v) => fs.writeFileSync(file,
@@ -133,8 +139,7 @@ export async function reviewNamed({ ctx, f, order, orderFile, names }) {
     },
     confirm: (sent, faults, refused) => director(ctx, f, order, faults,
       { name: 'page-review-confirm', refused })(sent),
-    rule: (ruler, task) => seat(ctx, order, ruler, 'rule', task),
-    have: (who, task) => seat(ctx, order, who, 'have', task),
+    ...talkSeatsOf(ctx, order),
     save: (now, next) => {
       put(record, now);
       put(out, { pages: filed.map((p) => next.find((n) =>

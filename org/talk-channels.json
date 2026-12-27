@@ -1462,6 +1462,8 @@
     "tools/talk-probes/app-look.mjs",
     "tools/talk-probes/comment-reading.mjs",
     "tools/talk-probes/copy-review.mjs",
+    "tools/talk-probes/ruled-app-judging.mjs",
+    "tools/talk-probes/ruled-copy-command.mjs",
     "tools/talk-probes/document-sheet.mjs",
     "tools/talk-probes/film-seats.mjs",
     "tools/talk-probes/page-review.mjs",

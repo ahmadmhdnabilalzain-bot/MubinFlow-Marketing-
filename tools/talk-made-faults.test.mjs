@@ -81,11 +81,13 @@ async function thirty(w, name) {
   return at;
 }
 
-const clocked = (name, body) => test(name, async (t) => {
+/** `body`, which holds the assertions, under a clock the test moves. */
+async function onClock(t, body) {
   mock.timers.enable({ apis: ['Date'], now: START });
   t.after(() => mock.timers.reset());
   await body(t);
-});
+}
+const clocked = (name, body) => test(name, (t) => onClock(t, body));
 
 const boom = () => { throw new Error('the call never connected'); };
 const nothing = () => '';
