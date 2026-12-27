@@ -27,7 +27,7 @@ test('a late yes buys no review and no take', async () => {
     const say = (text) => ({ text, costUsd: 0, model: 'claude-opus-5-6',
       units: { tokensIn: 1, tokensOut: 1 } });
     // the review asked of the judge: talk turns show the work's files too
-    if (q.task.startsWith('Judge the pictures.')) {
+    if (q.task.includes('Judge the pictures.')) {
       state.reviews += 1;
       return say('The cut drags.\nVerdict: returned');
     }
@@ -41,7 +41,9 @@ test('a late yes buys no review and no take', async () => {
   };
   const argv = ['--role', 'creative-director', '--maker', 'film-editor',
     '--task', at('task.md', 'Judge the pictures.'), '--out',
-    at('review.md'), '--job', 'J1', '--step', 'pictures', '--piece', 'cut',
+    at('review.md'), '--job', 'J1', '--order',
+    at('order.json', '{"jobNumber":"J1"}'),
+    '--step', 'pictures', '--piece', 'cut',
     '--media',
     at('a.png', 'take one')];
   const run = async () => {
@@ -84,7 +86,7 @@ test('a death inside the talk buys no second judgement', async () => {
   let reviews = 0;
   const talks = at('J2-pictures.talks.json');
   const ask = async (q) => {
-    if (q.task.startsWith('Judge the pictures.')) {
+    if (q.task.includes('Judge the pictures.')) {
       reviews += 1;
       // the talk cannot be filed while this folder stands in its place
       if (reviews === 1) fs.mkdirSync(talks);
@@ -94,7 +96,9 @@ test('a death inside the talk buys no second judgement', async () => {
   };
   const argv = ['--role', 'creative-director', '--maker', 'film-editor',
     '--task', at('task.md', 'Judge the pictures.'), '--out',
-    at('review2.md'), '--job', 'J2', '--step', 'pictures', '--piece', 'cut',
+    at('review2.md'), '--job', 'J2', '--order',
+    at('order2.json', '{"jobNumber":"J2"}'),
+    '--step', 'pictures', '--piece', 'cut',
     '--media', at('b.png', 'take one')];
   await assert.rejects(main(argv, { ask }));
   fs.rmdirSync(talks);
