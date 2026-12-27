@@ -21,6 +21,7 @@ import {
   type CreativeState,
 } from "./ads-core";
 import { asked, closeAsks, watched } from "./ads-asks";
+import { clientWrote } from "./ads-client-wrote";
 import { made, sayChanged } from "./ads-order-shown";
 import { adsShownKey } from "./ads-preview";
 import * as say from "./ads-order-texts";
@@ -134,6 +135,10 @@ async function ask(r: AdsRun): Promise<AdsGo> {
 /** The start: after the approval and the payment gate, one platform at
  * a time, each recorded as it starts. */
 async function launch(r: AdsRun): Promise<AdsGo> {
+  if (r.s.clientStop) {
+    r.s.held.launch = ["paused on the client's word"];
+    return "held";
+  }
   const p = r.s.plan!, m = r.s.money!;
   if (m.plan !== p.id || m.totalAed !== p.totalAed
     || m.how !== "client-signed-in") {
@@ -221,7 +226,10 @@ async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
   if (s.step !== "running") await syncLaunched(e, client, order, s);
   // the client's budget first: no early return skips it
   const before = JSON.stringify(s);
-  try { await budgetCheck(r); } catch (x) { return failed(r, x); }
+  try {
+    await clientWrote(r, rec.paidAt);
+    await budgetCheck(r);
+  } catch (x) { return failed(r, x); }
   if (s.step === "running") {
     if (JSON.stringify(s) !== before) await e.records.put(COLL, key, s);
     return { job, slot: "running", state: "done" };

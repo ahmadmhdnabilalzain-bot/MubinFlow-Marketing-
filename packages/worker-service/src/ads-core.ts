@@ -76,6 +76,10 @@ export type AdsState = { step: AdsStep; since: string;
   agreed?: Partial<Record<AdsPlatform, { aed: number; at: string }>>;
   /** The prints a build was sent with, until it is recorded. */
   building?: Partial<Record<AdsPlatform, string>>;
+  /** The client's support entries already on the order's row, and when a
+   * manager paused on their word: nothing is started after it. */
+  wrote?: string[];
+  clientStop?: string;
   /** The askings of the maker and writers that brought nothing. */
   asks?: Record<string, AdsAsk>;
   remakes?: Partial<Record<AdsPlatform, number>>;

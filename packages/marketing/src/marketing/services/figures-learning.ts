@@ -205,7 +205,10 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     return { ok: false, why: `an answer is ${ANSWER_HELD} characters or `
       + "less; nothing was recorded" };
   }
-  if (declared && a.reply === undefined && !(part && (goOn || settled))) {
+  // a client's words on an ads order: only a reply or "settled" decides
+  const wrote = subject.startsWith("ads-wrote ") && !settled;
+  if ((declared || wrote) && a.reply === undefined
+    && !(part && (goOn || settled))) {
     const w = await store.replace(client, "alarm", { ...got.record,
       noted: [...got.record.noted ?? [], { by, at, words: a.words }] },
     got.version);

@@ -2779,6 +2779,10 @@
     "each campaign whose name starts “MubinFlow - Marketing” and ",
     "press Pause."
    ],
+   "stoppedNow": [
+    "Your ads are stopped: the platform has confirmed it. Nothing ",
+    "more is spent on them."
+   ],
    "daysOver": [
     "{name}: the days of this campaign are over, so we did not ",
     "start it again. Our team has been told."
