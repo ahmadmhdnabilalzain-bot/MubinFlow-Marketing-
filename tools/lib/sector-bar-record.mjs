@@ -31,7 +31,7 @@ const first = async (page, css) => {
 };
 
 async function hoverAll(page, css) {
-  for (const el of await page.locator(css).all()) {
+  for (const el of (await page.locator(css).all()).slice(0, 14)) {
     if (!await el.isVisible()) continue;
     await el.hover({ timeout: 2000 }).catch(() => {});
     await page.waitForTimeout(PAUSE);

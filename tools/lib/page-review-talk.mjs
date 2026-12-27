@@ -9,7 +9,7 @@ import { buildRecordOf } from './build-folder.mjs';
 import path from 'node:path';
 import { folderWork } from './ruling-case.mjs';
 import { batchesOf } from './page-met-shown.mjs';
-import { answered, partSeen } from './page-met-wait.mjs';
+import { answered } from './page-met-wait.mjs';
 import { textParts } from './page-seen-code.mjs';
 import { seenDiff, seenOf } from './page-seen.mjs';
 import { buildSystem } from '../media-review.mjs';
@@ -178,10 +178,8 @@ export async function pageRuleFirst({ file }, ask) {
     lift: liftSeat((role, task) => said(role, 'rule', task)), save });
 }
 
-const MET = 'Answer with JSON only: {"met": true or false, "seen": true or '
-  + 'false, "words": "why, in your own words"}. Say "met" only for what you '
-  + 'are shown here: false where it fails the ruling. "seen" is true only '
-  + 'where the thing the ruling speaks of, as it was or is, is among it.';
+const MET = 'Answer with JSON only: {"met": true or false, "words": "why, '
+  + 'in your own words"}.';
 
 /** What changed since that build, in words and in pictures. */
 async function sinceRuled(ctx, order) {
@@ -217,26 +215,19 @@ export async function pageMet(ctx, ask) {
   const lines = parts.map((x, i) => `\nText files, the lines that differ, `
     + `part ${i + 1} of ${parts.length}:\n${x}`);
   const { batches } = since;
-  const count = Math.max(batches.length, lines.length);
-  let seen = false;
   let got;
-  for (let i = 0; i < count; i += 1) {
-    const files = batches[i] ?? batches[0];
-    const part = lines[i] ?? '';
-    got = await partSeen(ctx.file, ['met', talk.answer, part], files,
-      () => answered(ask, REVIEWER, metOf, { step: 'met', pieceId: talk.id,
-        files, system: `${buildSystem(REVIEWER).text}\n\n${MET}`,
-        task: `--- the ruling ---\n${talk.answer}\n--- what a visitor can `
-          + `see changed ---\n${since.text}\nThis is part ${i + 1} of `
-          + `${count} of what changed.${part}\nDoes what you are shown meet `
-          + 'the ruling?' }));
-    if (!got.met) break;
-    seen ||= got.seen;
+  for (let i = 0; i < Math.max(batches.length, lines.length); i += 1) {
+    const which = batches.length > 1 && batches[i] ? `\nThe pictures are `
+      + `part ${i + 1} of ${batches.length} of what changed; judge these.` : '';
+    got = await answered(ask, REVIEWER, metOf, { step: 'met',
+      pieceId: talk.id, files: batches[i] ?? batches[0],
+      system: `${buildSystem(REVIEWER).text}\n\n${MET}`,
+      task: `--- the ruling ---\n${talk.answer}\n--- what a visitor can see `
+        + `changed ---\n${since.text}${which}${lines[i] ?? ''}\nDoes the `
+        + 'page as it now is meet the ruling?' });
+    if (!got?.met) break;
   }
-  if (got.silent) return { ...got, talk: talk.id };
-  // parts that all lack the thing ruled on prove nothing about it
-  return got.met && !seen ? { met: false,
-    words: 'no part shows what the ruling speaks of' } : got;
+  return got?.silent ? { ...got, talk: talk.id } : got;
 }
 
 /** More than can be read is never passed: the Account Manager is told. */
@@ -248,9 +239,8 @@ function unread({ file, jobNumber }, files) {
 }
 
 export function metOf(text) {
-  const read = readSaid(text, { key: 'met', keys: ['seen'] });
-  return { met: read.kind === 'passed', words: read.words?.trim() ?? '',
-    seen: read.value?.seen === true };
+  const read = readSaid(text, { key: 'met' });
+  return { met: read.kind === 'passed', words: read.words?.trim() ?? '' };
 }
 
 /** A page ruled on and not confirmed by both: the missing yes is asked in

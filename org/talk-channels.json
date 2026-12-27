@@ -414,8 +414,7 @@
    "answerer": "the maker of the site",
    "confirm": "the reviewer re-reads each faulted page",
    "sites": ["tools/lib/page-review.mjs", "tools/lib/page-review-talk.mjs",
-    "tools/lib/page-met-wait.mjs",
-    "tools/lib/page-pages-seen.mjs"]
+    "tools/lib/page-met-wait.mjs"]
   },
   {
    "id": "copy-review",

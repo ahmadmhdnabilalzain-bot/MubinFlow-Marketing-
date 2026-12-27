@@ -73,11 +73,6 @@ export function world({ stands = false } = {}) {
     // the two seats of a "stands" find only taste
     const lift = lifting(q.task);
     if (lift) return { text: lift, costUsd: 0, model: 'judge-probe' };
-    // the look at every page is its own test's matter: all right here
-    if (q.step === 'pages') {
-      return { text: '{"met":true,"words":"Read."}', costUsd: 0,
-        model: 'judge-probe' };
-    }
     calls.push(q.step);
     if (q.step === lost) throw new Error('the seat run failed');
     if (q.step === 'rubric') {
@@ -91,7 +86,7 @@ export function world({ stands = false } = {}) {
       const built = () => fs.readFileSync(path.join(dir, 'build',
         'index.html'), 'utf8');
       return { text: JSON.stringify({ met: !walking() || seesNew(built()),
-        seen: true, words: 'Read.' }) };
+        words: 'Read.' }) };
     }
     const letters = /websites, ([A-Z, ]+), each/.exec(q.task)[1].split(', ');
     const own = q.files.find((f) => f.bytes.toString() === 'ours')

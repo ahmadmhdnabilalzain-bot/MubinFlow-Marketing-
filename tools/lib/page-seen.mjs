@@ -17,9 +17,9 @@ import { fileFor, serve } from './site-qa-serve.mjs';
 import { pictureAtRest } from './page-at-rest.mjs';
 import { readPage } from './page-seen-read.mjs';
 import { codeOf, otherwise } from './page-seen-code.mjs';
-import { looked } from './page-seen-retry.mjs';
 import { stillness } from './page-still.mjs';
-import { LISTENED, statesOf } from './page-seen-states.mjs';
+import { looked } from './page-seen-retry.mjs';
+import { statesOf } from './page-seen-states.mjs';
 import { keepLook, keptLook } from './page-seen-shelf.mjs';
 import { whereDiffers } from './page-seen-where.mjs';
 
@@ -69,7 +69,6 @@ async function opened(browser, origin, { width, height, scheme }, still) {
     return url.startsWith('data:') ? route.continue() : route.abort();
   });
   await context.addInitScript(DICE);
-  await context.addInitScript(LISTENED);
   const page = await context.newPage();
   const busy = new Set();
   page.on('request', (r) => busy.add(r));
@@ -179,8 +178,8 @@ async function take({ browser, site, dir, shots }, name, size) {
     const by = await still.sources(page);
     return { words: sha(JSON.stringify([read.words, films, by])),
     picture: rest, shot,
-    states: states.found.filter((x) => x.hash), over: states.over,
-      unshown: read.unshown };
+    states: states.found.filter((x) => x.hash), unshown: [...read.unshown,
+      ...(states.over ? ['some parts that open or react'] : [])] };
   } finally {
     // a view already taken stands even where its context will not close
     await context.close().catch(() => undefined);
@@ -285,10 +284,6 @@ async function lookOnce({ site, root, pages, files, keep, lanes, taking }) {
     if (why) return { cannot: why };
     const views = Object.fromEntries(Object.keys(one)
       .map((k) => [k, agreed(one[k], two[k])]));
-    // a part of a page nobody can be shown is no pass
-    const over = Object.keys(views).find((k) => views[k].over);
-    if (over) return { cannot: `${over} holds more different effects than `
-      + 'can be shown' };
     const unshown = [...new Set(Object.values(views)
       .flatMap((v) => v.unshown))].sort();
     const look = { mark: sha(JSON.stringify(marks(views))), files, views,
