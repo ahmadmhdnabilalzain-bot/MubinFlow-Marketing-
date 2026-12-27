@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { lifting } from './had-testkit.mjs';
 import { pageReviewStep } from './page-review.mjs';
 import { POINTS } from './page-review-verdict.mjs';
 
@@ -51,23 +52,33 @@ const rubric = JSON.stringify({ scores: Object.fromEntries(DEFS.map(
 template: { yes: false, reason: 'its own layout' },
 notes: { concept: 'keep', copy: 'keep', art: 'keep' } });
 
-/** Ours is the one letter whose files are the walk we were given. */
-export const run = async (file, ours, talk) => {
-  const filed = [];
+/** The step's context. Ours is the one letter whose files are the walk
+ * we were given; `filed` takes the verdicts filed. */
+export function contextFor(file, ours, talk, filed = []) {
   const mine = path.join(os.tmpdir(), 'page-review-ours.jpg');
   fs.writeFileSync(mine, 'ours');
   const ourLetter = (files) => files.find((f) => f.bytes.toString()
     === 'ours').name.split('-')[1];
-  const done = await pageReviewStep({ file, jobNumber: 'C-1-J1', deps: {
+  return { file, jobNumber: 'C-1-J1', deps: {
     frames, jobsRoot: path.dirname(file), walk: async () => ({
       main: [mine], phone: [mine] }),
     ask: asker(ours, { rubric, ourLetter }, talk),
-    fileVerdict: async (...a) => filed.push(a) } });
+    fileVerdict: async (...a) => filed.push(a) } };
+}
+
+export const run = async (file, ours, talk) => {
+  const filed = [];
+  const done = await pageReviewStep(contextFor(file, ours, talk, filed));
   return { done, filed, order: JSON.parse(fs.readFileSync(file, 'utf8')) };
 };
 
-/** The talk's seats: the manager lets it stand; `yes`: both confirm. */
-export const seats = { yes: false, door: async ({ task }) => ({
-  costUsd: 0, model: 'judge-test', text: task.includes('--- the ruling')
-    ? JSON.stringify({ confirmed: seats.yes, words: 'I have it.' })
-    : '{"stands":true,"words":"It stands."}' }) };
+const ruledText = (task) => (task.includes('--- the ruling')
+  ? JSON.stringify({ confirmed: seats.yes, words: 'I have it.' })
+  : '{"stands":true,"words":"It stands."}');
+
+/** The talk's seats: the manager lets it stand; `yes`: both confirm; asked
+ * to name the faults of what stands, both name each as `kind`: hard unless a
+ * test says otherwise. */
+export const seats = { yes: false, kind: 'defect', door: async ({ task }) => ({
+  costUsd: 0, model: 'judge-test',
+  text: lifting(task, seats.kind) ?? ruledText(task) }) };

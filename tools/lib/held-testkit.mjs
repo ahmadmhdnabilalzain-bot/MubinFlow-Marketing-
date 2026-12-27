@@ -92,7 +92,8 @@ export function world(seats) {
       .records.map((r) => r.record)
       .filter((a) => a.kind === 'talk-held')
       .sort((a, b) => a.subject.localeCompare(b.subject)),
-    answer: (subject) => answerAlarm({ store,
+    // `goOn`: for a row whose release may buy
+    answer: (subject, goOn) => answerAlarm({ store,
       now: async () => now.replace('T08', 'T09') }, 'cafe', 'talk-held',
-    subject, { kind: 'action', words: WORDS }) };
+    subject, { kind: 'action', words: WORDS, ...(goOn && { goOn }) }) };
 }
