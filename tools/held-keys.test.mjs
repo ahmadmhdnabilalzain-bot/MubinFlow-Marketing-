@@ -57,3 +57,13 @@ test('4wa: every held line has words of its own', () => {
       .map(([k]) => `${g}.${k}`));
   assert.deepEqual(bare, []);
 });
+
+// Readers of a held line join its parts, so each is a list, never a
+// bare string.
+test('4wa: every held line is a non-empty list of strings', () => {
+  const odd = Object.entries(read('held.json').lines).flatMap(([g, d]) =>
+    Object.entries(d).filter(([, parts]) => !(Array.isArray(parts)
+      && parts.length && parts.every((p) => typeof p === 'string' && p)))
+      .map(([k]) => `${g}.${k}`));
+  assert.deepEqual(odd, []);
+});
