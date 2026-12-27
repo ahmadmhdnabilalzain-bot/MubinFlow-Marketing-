@@ -14,6 +14,7 @@ import { answered, answerOpen, finishTalks, handUp, heldTalks, judged,
   makerOf, actOn, openOf, raise, said, waiting, finishPiece, leftRuled }
   from './approval-talks.mjs';
 import { talkProblems } from './talks.mjs';
+import { meetHandedBack } from './approval-back.mjs';
 import { unsettled } from './talk-state.mjs';
 import { against, assertAgent, disagree, file, review }
   from './approval-review.mjs';
@@ -266,6 +267,7 @@ function handRows(run, opts) {
  * asked, then the maker acts. Where the run stops at a return it stops
  * here; else the talk holds the piece with its reason. */
 async function ruledBefore(run, opts) {
+  await meetHandedBack(run);
   const first = await talkHeld(run);
   if (first) return heldBy(run, first);
   const due = waiting(run);
