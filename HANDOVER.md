@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-27T11:10Z (lead). Owner: "Update handover every 30 minutes"
+Updated: 2026-12-27T11:39Z (lead). Owner: "Update handover every 30 minutes"
 and, at 06:08Z: "Update handover fully so that the next session continues
 directly without me repeating myself on any of the stuff we discussed".
 
@@ -91,33 +91,33 @@ typecheck are green and no reader's NO stands; check.yml on core; the tools
 reviewer reads the 58 once; the lead's proof on that exact version
 (decisions file, "Proof"); pull request; main; the same proof there.
 
-Rows, 11:10Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
+Rows, 11:39Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
 - OWNER, 01:17Z: "expecting all 5 tasks to be done fully the way i
   requested" (5eg). 10:00Z: "Progress on step 2?": told what is done and
   the six open points. ASKED: one Fable session that only reads? No
   answer; don't act, don't repeat.
 - COURSE: a part goes onto core after its reader's YES; mends follow as
   small commits ON core; tests run once, on the joined line.
-- core: closed-loop a7827f92 (push P). GitHub's run 52098940327 is on it.
-  Known reds: one type error in a marketing test, 5 host-prod, 5 tools;
-  all mended in Q or with the app join.
-- PUSH Q in its gate, whole host-prod too: one-row-n 4f0ba3ba, module-
-  ruled 766445b6, early-look 6c611c24, told-walk 3eafaa33, talks-release
-  picks 0ba93b48 + 2fbfce81.
-- MONEY, one hand (lost-answer): 297c1e72 + chat-k 06a724f0 (YES) +
-  88740b02 + film-parts eb778dc9. Rig, direct road: 21 sends each, 0 rows.
-- WITH READERS: one-row-n 80ecf4b7, second-read (hash coming).
-- MENDING: silent-judge 458bf6a7 (silence told from failure: YES; a silent
-  picture maker isn't delivered: NO); talks-release, a silent client;
-  page-fresh, one press one build; seen-words, closings; talks-k-person
-  5073530d; app join of P + settle-kept cd5e492d; told-walk, loose
-  answers; site-film-row; approved-stamp after a release; ads orders.
-- PROOF: w-prove 34116252; host road of the rig, then P.
-- GOING LIVE: a new client stops before the tiers, set-up done or not;
-  every ready-made social design is held until judged again (4op); the
-  server has no door yet for comments under ads or a shop's catalogue.
-- fourth: fourth-join 2d2dcba2 with a clash map, after step 2 is on main;
-  add claude/w-road-documents. task 4: every-task 4c2ae234, after step 2.
+- core: closed-loop a7827f92 (push P); GitHub's run 52098940327 is on it,
+  its reds are mended in Q or with a named worker.
+- PUSH Q: one-row-n 4f0ba3ba, module-ruled 766445b6, early-look 6c611c24
+  without its concept part, told-walk 3eafaa33, ruling-drop 01442ae2,
+  type mends. Up on types and scans 0 red; then the lead's host-prod run
+  and GitHub's. A base only when both are read.
+- THEN R, all YES: approved-stamp b83e25ac, second-read 24e09573 only,
+  seen-words 941070d8, concept 1e3a9712 + read-back 87e811a8 as one hash.
+- MONEY, one hand (lost-answer): 297c1e72 + chat-k 06a724f0 +
+  88740b02 + film-parts eb778dc9, all YES alone; one joined hash coming.
+- NEVER to core: what carries 9b9953d2; one-row-n 80ecf4b7, a32916cb.
+- WITH READERS: talks-release fb787313, talks-k-person f59b8075.
+- MENDING: silent-judge joins P (many wait for it); silent-social 46 of
+  78 cases; page-fresh 35a85db7, two points; one-row-n waits for the lock
+  itself; told-walk, unreadable answers; app join 860d5d26 + settle-kept
+  cd5e492d; site-film-row; ads orders; approved-stamp, the wake after a
+  release; contact-check, tests.
+- PROOF: w-prove 34116252; the rig's host road: 21 sends each.
+- After step 2: fourth-join 2d2dcba2 (clash map; add w-road-documents);
+  task 4, every-task 4c2ae234.
 Never `w-talks-d` 8a7df82c, never talks-l9 e6a5ca43 (it breaks the
 late-photo ruling: fourth merge, its last words say how).
 Fourth merge, new: the adjustment calls of build-review have no caller.
