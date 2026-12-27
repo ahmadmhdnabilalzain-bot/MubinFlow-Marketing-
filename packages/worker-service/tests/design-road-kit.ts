@@ -8,11 +8,9 @@ import path from "node:path";
 import { socialSeams } from "../../../tools/lib/social-approved-seams.mjs";
 // @ts-expect-error the tool has no types
 import { standInTalk } from "../../../tools/lib/social-talk-standin.mjs";
-// @ts-expect-error the tool has no types
 import { standInArabic } from "../../../tools/lib/social-arabic.mjs";
 // @ts-expect-error the tool has no types
 import { SEAT_YES } from "../../../tools/lib/seat-yes.mjs";
-// @ts-expect-error the tool has no types
 import { standInPng } from "../../../tools/lib/social-pictures.mjs";
 
 export const copy = { en: { headline: "Fresh bread every morning",
