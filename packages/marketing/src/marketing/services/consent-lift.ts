@@ -17,6 +17,7 @@ const BACK = "sent back ";
 
 const FILES = "export ";
 const MAKER = "maker ";
+const UNMADE = "unmade ";
 
 async function made(store: MarketingStore, client: string, id: string) {
   const post = await store.get(client, "post", id);
@@ -35,7 +36,7 @@ async function remade(store: MarketingStore, client: string,
 /** What a maker was asked for is no longer sent back. */
 async function handedIn(store: MarketingStore, client: string,
   subject: string): Promise<boolean> {
-  const [id, artifact] = subject.slice(MAKER.length).split(" ");
+  const [, id, artifact] = subject.split(" ");
   const change = await store.get(client, "client-change", id!);
   if (!change.ok) return false;
   const about = change.record.about;
@@ -88,7 +89,8 @@ export async function marketingConsentLift(store: MarketingStore,
   client: string, at: string): Promise<void> {
   const open = await store.list(client, "alarm", (a: MarketingAlarm) =>
     a.kind === "talk-held" && !a.closedAt
-    && [WORDS, ASKS, ORDER, PIECE, MARKS, BACK, FILES, MAKER].some((s) =>
+    && [WORDS, ASKS, ORDER, PIECE, MARKS, BACK, FILES, MAKER, UNMADE].some(
+      (s) =>
       a.subject.startsWith(s)));
   if (!open.ok || !open.records.length) return;
   const all = await marketingConsentSettle(store, client);
@@ -98,7 +100,8 @@ export async function marketingConsentLift(store: MarketingStore,
     const s = record.subject;
     const lifted = [ORDER, PIECE, MARKS].some((x) => s.startsWith(x))
       ? none : s.startsWith(BACK) ? await remade(store, client, s)
-      : s.startsWith(MAKER) ? await handedIn(store, client, s)
+      : s.startsWith(MAKER) || s.startsWith(UNMADE)
+        ? await handedIn(store, client, s)
       : s.startsWith(FILES)
         ? await made(store, client, s.slice(FILES.length))
       : s.startsWith(ASKS) ? await asksLifted(all)(s)

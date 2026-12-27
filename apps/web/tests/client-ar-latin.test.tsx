@@ -191,7 +191,7 @@ vi.mock("../src/server/data/mine-scene", () => ({
       { from: "client", text: "أبطئ المشهد" },
       { from: "agent", text: "سأضبط السرعة على 0.4." }] }) }));
 vi.mock("../src/components/shell", () => ({ Shell: () => null }));
-vi.mock("../src/server/signup", () => ({ signupWorld: async () => ({}) }));
+vi.mock("../src/server/signup", () => ({ clientWorld: async () => ({}) }));
 import ClientHome from "../src/app/client/page";
 import Plan from "../src/app/client/plan/page";
 import Orders from "../src/app/client/orders/page";

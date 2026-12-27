@@ -192,7 +192,9 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     return { ok: false,
       why: "no shelf keeps this talk; nothing was recorded" };
   }
-  if (settled && maker && !await marketingSentBackSettled(store, client,
+  // settling one nobody makes gives it back to the client too
+  const back = maker || got.record.subject.startsWith("unmade ");
+  if (settled && back && !await marketingSentBackSettled(store, client,
     got.record.subject, at)) {
     return { ok: false,
       why: "nothing could be given back; nothing was recorded" };
