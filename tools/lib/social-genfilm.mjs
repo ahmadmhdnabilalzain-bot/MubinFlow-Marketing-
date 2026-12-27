@@ -97,7 +97,7 @@ export async function castOf({ film, list, id, dir, d }) {
   return got;
 }
 
-async function voiceOf({ film, list, id, dir, d }) {
+export async function voiceOf({ film, list, id, dir, d }) {
   const lines = film.shots.filter((s) => s.line !== undefined);
   if (!lines.length) return undefined;
   const text = lines.map((s) => s.line).join(' ');
@@ -105,6 +105,8 @@ async function voiceOf({ film, list, id, dir, d }) {
   const cast = await castOf({ film, list, id, dir, d });
   const voice = cast.voiceId;
   const v = await d.speech({ text, voice, language });
+  // no sound is a failed take: the film is held, never sent silent
+  if (!v.bytes?.length) throw new Error('the voice came back empty');
   writeAtomic(at(dir, `${id}-voice.mp3`), v.bytes);
   const seconds = await d.seconds(at(dir, `${id}-voice.mp3`));
   const check = d.voiceCheck ? await tried(() => d.voiceCheck({
