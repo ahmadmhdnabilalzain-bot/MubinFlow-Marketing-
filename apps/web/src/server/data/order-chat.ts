@@ -66,7 +66,9 @@ export async function askedOfOrders(k: HostKit, client: string) {
   const l = await k.ports.store.list(client, "support-entry",
     (e) => e.signedIn && e.order !== undefined);
   return (l.ok ? l.records : []).map(({ record: e }): Said => ({
-    id: e.id, reason: "order-chat", text: { en: e.message,
+    // the order it is about is said beside the words
+    id: e.id, reason: "order-chat",
+    jobNumber: e.order as Said["jobNumber"], text: { en: e.message,
       ar: e.message }, at: e.at, direction: "in" }));
 }
 
