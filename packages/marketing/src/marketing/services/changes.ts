@@ -48,7 +48,7 @@ type Go = { s: MarketingStoreOps; i: In; signer: MarketingSigner;
   now: string; today: string };
 
 type Moved = MarketingActAnswer<{ post: string;
-  returned?: MarketingGoneBack; lost?: boolean;
+  returned?: MarketingGoneBack; lost?: boolean; unread?: boolean;
   /** How a returned document stood before. */
   was?: Pick<MarketingEnvelope, "status" | "signOff"> }>;
 
@@ -142,6 +142,12 @@ async function ask(p: Ports, input: unknown, allow?: Allow):
     if (i.about.type === "piece" && !moved.returned?.length) {
       await marketingSentBackRow(s, i.client, `sent back ${i.id}`,
         "The client asks a change on a post.", i.wordsData, seat.now);
+    }
+    // a part that could not be read is told by that name, never as taken
+    if (i.about.type === "piece" && moved.unread) {
+      await marketingSentBackRow(s, i.client, `not read ${i.id}`,
+        "A part of a post the client sent back could not be read, so it "
+        + "has not reached its maker.", i.wordsData, seat.now);
     }
     // a part no maker took is told too, and stays until answered
     if (i.about.type === "piece" && moved.lost && moved.returned?.length) {

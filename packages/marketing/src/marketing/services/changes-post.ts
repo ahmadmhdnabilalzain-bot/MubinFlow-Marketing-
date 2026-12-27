@@ -20,12 +20,13 @@ async function current(s: MarketingStoreOps, client: string,
   const l = await s.list(client, "document", (d) =>
     kinds.includes(d.envelope.artifact) && d.key === key
     && ["signed-off", "released"].includes(d.envelope.status));
-  return l.ok ? l.records.map((r) => r.record.envelope)
-    .sort((a, b) => b.version - a.version)[0] : undefined;
+  if (!l.ok) return "unread" as const;
+  return l.records.map((r) => r.record.envelope)
+    .sort((a, b) => b.version - a.version)[0];
 }
 
 /** Sends both parts back; `lost` where a part of the post reached no
- * maker. */
+ * maker, `unread` where its signed version could not be read. */
 export async function marketingPostToMaker(s: MarketingStoreOps,
   client: string, signer: MarketingSigner, today: string,
   post: { builtFrom: readonly { artifact: string; version: number }[] },
@@ -41,6 +42,7 @@ export async function marketingPostToMaker(s: MarketingStoreOps,
   };
   const returned = [];
   let lost = false;
+  let unread = false;
   for (const kinds of PARTS) {
     const ref = post.builtFrom.find((b) =>
       (kinds as readonly string[]).includes(b.artifact));
@@ -48,12 +50,16 @@ export async function marketingPostToMaker(s: MarketingStoreOps,
     let went = await back(ref.artifact as Part, ref.version);
     if (!went) {
       const now = await current(s, client, kinds, key);
+      if (now === "unread") {
+        unread = true;
+        continue;
+      }
       if (now) went = await back(now.artifact as Part, now.version);
     }
     if (went) returned.push(went);
     else lost = true;
   }
-  return { returned, lost };
+  return { returned, lost, unread };
 }
 
 export type MarketingGoneBack =
