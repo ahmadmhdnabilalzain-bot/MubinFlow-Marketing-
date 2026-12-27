@@ -5824,3 +5824,12 @@ The owner's words are in
   and after each merge stay. Told at once that all five in 6 hours is not
   expected.
   Rule: nothing is added until each of the five tasks is confirmed to them.
+- **5eh** (2026-12-27) Owner, at 12:56 UTC: "Start wrapping up the sub
+  sessions running one by one and dont open new ones"; then: "I am really
+  frustrated. Almost 65% of my weekly usage is gone and you were not able
+  to finish one step." Read by the lead as: each worker finishes only what
+  it has in hand, pushes, reports once and is closed; what is not begun is
+  written down as open. It ends 5eb (no worker waits for the weekly
+  allowance) and the opening of workers under 5eg. Step 2 is then closed
+  from the written list with the fewest sessions.
+  Rule: no new sub-session is opened until the owner says so.

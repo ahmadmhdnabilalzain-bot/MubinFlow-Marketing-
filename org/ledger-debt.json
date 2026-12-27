@@ -1660,6 +1660,19 @@
   "added": "2026-12-27"
  },
  {
+  "id": "5eh",
+  "grade": "partial",
+  "unit": "lead",
+  "plan": [
+   "Close each running worker after its last report; open no new one."
+  ],
+  "files": [
+   "HANDOVER.md"
+  ],
+  "due": "2026-12-29",
+  "added": "2026-12-27"
+ },
+ {
   "id": "5ef",
   "grade": "partial",
   "unit": "lead",

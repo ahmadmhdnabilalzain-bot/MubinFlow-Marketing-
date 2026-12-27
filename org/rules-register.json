@@ -31668,6 +31668,28 @@
    "kinds": "all"
   },
   {
+   "id": "L-5eh",
+   "source": {
+    "ledger": "5eh",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Start wrapping up the sub sessions running one by one and ",
+    "dont open new ones\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Close each running worker after its last report; open no ",
+    "new one."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",
