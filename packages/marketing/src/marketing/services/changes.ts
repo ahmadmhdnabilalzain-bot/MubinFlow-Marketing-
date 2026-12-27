@@ -29,6 +29,8 @@ type In = NonNullable<ReturnType<typeof MarketingChangesIn.parse>>;
 const OWNER = ["client-owner"] as const;
 const OPEN = ["stored", "held", "awaiting-holder"];
 const SENDABLE = ["draft", "ready", "scheduled"];
+const OUT = "this post has already gone out, so it cannot be changed; "
+  + "your account manager has your words";
 
 /** A rule read inside the write itself: why not, or null. */
 type Allow = (s: MarketingStoreOps) => Promise<string | null>;
@@ -59,6 +61,13 @@ async function piece(g: Go, action: string): Promise<Moved> {
   const act = a.record;
   const asked = act.allowedBy.by === "awaiting"
     && act.allowedBy.person === "client";
+  // out, or going out this moment: nothing is taken back
+  const sent = act.payload.type === "post"
+    ? await g.s.get(g.i.client, "post", act.payload.ref) : undefined;
+  if (sent?.ok && ![...SENDABLE, "changes-requested"]
+    .includes(sent.record.state)) {
+    return marketingActRefuse("action-closed", OUT);
+  }
   if (!OPEN.includes(act.state) || act.payload.type !== "post"
     || !(asked || act.allowedBy.by === "person")) {
     return marketingActRefuse("not-asked", "this piece is not asked of "
@@ -159,6 +168,12 @@ async function ask(p: Ports, input: unknown, allow?: Allow):
     }
     return marketingOk({});
   });
+  // their words still reach a person, though the change cannot be made
+  if (!tx.ok && i.about.type === "piece" && tx.message === OUT) {
+    await marketingSentBackRow(p.store, i.client, `too late ${i.id}`,
+      "The client asks a change on a post that has already gone out.",
+      i.wordsData, seat.now);
+  }
   if (!tx.ok) return tx as never;
   const refers = i.about.type === "piece" ? i.about.action
     : marketingKeyedId("document", i.client, i.about.artifact,

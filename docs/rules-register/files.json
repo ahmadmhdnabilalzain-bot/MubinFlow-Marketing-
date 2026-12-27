@@ -25299,12 +25299,11 @@
   },
   {
    "id": "packages/engine/src/marketing/status-release.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
-    "/** Our own act, never the client's: what the document was ",
-    "built from ⏎ * from the lifecycle row, narrowed (never ",
-    "widened) by the facts. */"
+    "* never counts for the next. */ ⏎ /** Our own act, never ",
+    "the client's: what the document was built from"
    ],
    "check": "code",
    "evidence": [
