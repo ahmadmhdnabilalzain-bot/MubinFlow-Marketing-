@@ -146,18 +146,6 @@ describe("4qt: delivery to a client with no host", () => {
       const d = await deliver(w);
       expect(d.ok ? "" : d.message).toContain("has not approved");
     });
-  it("4qt: a client who named a host gets it connected, not a zip",
-    async () => {
-      const w = await world();
-      await ready(w);
-      await none(w);
-      await marketingRecordHosting(w.env, { client: C, jobNumber: w.job,
-        host: "cpanel", registrar: "A UAE registrar",
-        domain: "rimal.example", dnsHolder: "uae-registrar",
-        at: w.now(), by: client });
-      const d = await deliver(w);
-      expect(d.ok ? "" : d.code).toBe("has-host");
-    });
 });
 
 describe("4qt: the follow-up and the link-up", () => {

@@ -2631,8 +2631,8 @@
       "order": 14,
       "id": "hosting",
       "title": "Where the site is hosted is asked and connected",
-      "inCode": true,
-      "status": "proven",
+      "inCode": false,
+      "status": "partial",
       "actors": [
         "client"
       ],
@@ -2748,7 +2748,7 @@
             "it from its help pages, checked, and the checked",
             "guides are kept"
           ],
-          "proven": true,
+          "proven": false,
           "probes": [
             {
               "file": "packages/domain-connect/src/guide-task.ts",
@@ -2762,7 +2762,13 @@
                 "packages/domain-connect/src/guide-task.ts",
                 "marketingNeedGuide"
               ],
-              "problems": []
+              "problems": [
+                [
+                  "packages/domain-connect/src/guide-task.ts",
+                  "marketingNeedGuide: no code of the flow calls",
+                  "it, only tests"
+                ]
+              ]
             },
             {
               "file": "packages/domain-connect/src/guide-task.ts",
@@ -2777,6 +2783,13 @@
               ],
               "problems": []
             }
+          ],
+          "gap": [
+            "a provider with no guide gets one task to build",
+            "it from its help pages, checked, and the checked",
+            "guides are kept: packages/domain-connect/src/",
+            "guide-task.ts marketingNeedGuide: no code of the",
+            "flow calls it, only tests"
           ]
         },
         {
@@ -4990,7 +5003,7 @@
             "model": "claude-sonnet-5-6"
           }
         ],
-        "state": "proven",
+        "state": "missing",
         "proof": [
           {
             "id": "guide-build",
@@ -5000,7 +5013,7 @@
               "it from its help pages, checked, and the checked",
               "guides are kept"
             ],
-            "proven": true,
+            "proven": false,
             "probes": [
               {
                 "label": [
@@ -5011,7 +5024,13 @@
                   "packages/domain-connect/tests/",
                   "guide-build.test.ts"
                 ],
-                "problems": []
+                "problems": [
+                  [
+                    "packages/domain-connect/src/guide-task.ts",
+                    "marketingNeedGuide: no code of the flow calls",
+                    "it, only tests"
+                  ]
+                ]
               },
               {
                 "label": [
@@ -5024,6 +5043,13 @@
                 ],
                 "problems": []
               }
+            ],
+            "gap": [
+              "a provider with no guide gets one task to build",
+              "it from its help pages, checked, and the checked",
+              "guides are kept: packages/domain-connect/src/",
+              "guide-task.ts marketingNeedGuide: no code of the",
+              "flow calls it, only tests"
             ]
           }
         ]
@@ -6470,7 +6496,7 @@
               "it from its help pages, checked, and the checked",
               "guides are kept"
             ],
-            "proven": true,
+            "proven": false,
             "probes": [
               {
                 "label": [
@@ -6481,7 +6507,13 @@
                   "packages/domain-connect/tests/",
                   "guide-build.test.ts"
                 ],
-                "problems": []
+                "problems": [
+                  [
+                    "packages/domain-connect/src/guide-task.ts",
+                    "marketingNeedGuide: no code of the flow calls",
+                    "it, only tests"
+                  ]
+                ]
               },
               {
                 "label": [
@@ -6494,10 +6526,17 @@
                 ],
                 "problems": []
               }
+            ],
+            "gap": [
+              "a provider with no guide gets one task to build",
+              "it from its help pages, checked, and the checked",
+              "guides are kept: packages/domain-connect/src/",
+              "guide-task.ts marketingNeedGuide: no code of the",
+              "flow calls it, only tests"
             ]
           }
         ],
-        "state": "proven"
+        "state": "missing"
       },
       {
         "from": "guide-build",
@@ -8570,6 +8609,18 @@
       "gap": [
         "tools/visual-flow.mjs does not run this step",
         "through the step loop; only static checks apply"
+      ]
+    },
+    {
+      "step": "hosting",
+      "requirement": "guide-build",
+      "ledger": "4mb",
+      "gap": [
+        "a provider with no guide gets one task to build",
+        "it from its help pages, checked, and the checked",
+        "guides are kept: packages/domain-connect/src/",
+        "guide-task.ts marketingNeedGuide: no code of the",
+        "flow calls it, only tests"
       ]
     },
     {

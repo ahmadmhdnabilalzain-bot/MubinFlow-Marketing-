@@ -199,8 +199,6 @@ const WEB = rows("optional", [
   ["MARKETING_PREVIEW_KEY", "key that signs preview links", "no previews"],
   ["MARKETING_MODEL_FOLDER", "folder of 3D models shown", "none shown"],
   ["MARKETING_TUNE_FOLDER", "folder of tuning pages", "none shown"],
-  ["MARKETING_SITE_HOST_IP", "address of the site host", "not named"],
-  ["MARKETING_SITE_HOST_CNAME", "name of the site host", "not named"],
   ["MARKETING_INVOICE_CONTACT", "contact printed on invoices",
     "no contact line"],
   ["MARKETING_PUSH_FILE", "push devices file (file host)", "in memory"],

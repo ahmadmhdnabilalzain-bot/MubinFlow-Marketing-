@@ -12,8 +12,6 @@ import { payByEvent } from "../tests/pay-by-event";
 import { jobAct } from "../src/server/data/mine-job";
 
 const HOST_ENV = { MARKETING_SIGNUP: "scripted",
-  MARKETING_SITE_HOST_IP: "192.0.2.10",
-  MARKETING_SITE_HOST_CNAME: "sites.mubinflow.example",
   MARKETING_OPERATIONS_EMAIL: "operations@mubinflow.example" };
 const ZIP = "kestrel-bakery-site.zip";
 

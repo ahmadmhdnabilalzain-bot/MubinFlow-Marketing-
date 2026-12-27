@@ -91,8 +91,7 @@ test('hosting: none yet shows the steps, a named host needs a domain', () => {
     registrar: 'Cloudflare', domain: 'mubinflow.example',
     dnsHolder: 'cloudflare' })]),
   new RegExp('RECORDED hosting cloudflare\\nGUIDE guide/cloudflare\\.html '
-    + 'in the zip[^\\n]*\\nNEXT to fill the provider guide[^\\n]*'
-    + '--ip and --cname'));
+    + 'in the zip'));
   assert.doesNotMatch(run(['launch', order]), /no hosting|no domain/);
 });
 

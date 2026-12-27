@@ -37,7 +37,7 @@ export default async function JobPage({ params, searchParams }: {
   const t = await getTranslations("me.job");
   const a = await getTranslations("app.job");
   const lang = (await getLocale()) === "ar" ? "ar" : "en";
-  const r = await jobOf(seat, seat.client, job, undefined, lang);
+  const r = await jobOf(seat, seat.client, job);
   if (!r.ok) return <Refusal code={r.code} message={r.message} />;
   const v = r.value;
   const pay = paymentsOn();

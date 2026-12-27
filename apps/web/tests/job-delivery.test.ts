@@ -1,17 +1,16 @@
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { writeBuild } from "@payroll/marketing-site-deploy";
 import { marketingCloseStep, marketingStartJobStep }
   from "@payroll/marketing/marketing";
 import { jobAct, jobOf } from "../src/server/data/mine-job";
-import { autoLiveCheck, connectCloudflare } from "../src/server/job-delivery";
-import { cfWorld } from "../../../packages/domain-connect/tests/cf-kit";
-import type { HostingDeps } from "@payroll/marketing-domain-connect";
+import { autoLiveCheck } from "../src/server/job-delivery";
 import { payByEvent } from "./pay-by-event";
 import { CLIENT, jobWorld } from "./job-world";
 import { loadFixture } from
   "../../../packages/contract/tests/marketing-fixture";
-import {
-  fixture, lookupOf, NOW, scripted,
-} from "../../../packages/domain-connect/tests/kit";
 
 // LEDGER 4lo, 4lt: the client's job page. Payment of its own order
 // releases its build; hosting, changes, approval and the live check
@@ -139,117 +138,31 @@ describe("a job page over unread tasks", () => {
   });
 });
 
-describe("connecting the domain (LEDGER 4mb)", () => {
-  const site = (ip: string, status = 200): HostingDeps => ({
-    http: async () => ({ status, headers: {}, body: new Uint8Array() }),
-    lookup: { ns: async () => [], txt: async () => [], cname: async () => [],
-      a: async () => [ip] }, now: NOW,
-    records: { ip: "192.0.2.10", cname: "site.host.test" },
-    inviteTo: "ops@agency.test", redirectUri: "https://x.test/",
-    lang: "en" });
-  it("a GoDaddy domain gets the GoDaddy guide, in its language",
-    async () => {
-      const f = fixture("godaddy");
-      await jobAct(w.owner, CLIENT, w.job, "saveHosting", form({
-        host: "godaddy", registrar: "GoDaddy", domain: f.domain }));
-      const deps = { ...site("0.0.0.0"), http: scripted(f),
-        lookup: lookupOf(f) };
-      const r = await jobOf(w.owner, CLIENT, w.job, deps);
-      if (!r.ok) throw new Error(r.message);
-      const n = r.value.next;
-      expect(n?.kind === "connect" && n.guide).toMatchObject({
-        ready: true, id: "godaddy", lang: "en" });
-      expect(n?.kind === "connect" && n.route?.method)
-        .toBe("manual-steps");
-      expect(n?.kind === "connect" && n.route?.agentActs).toBe(false);
-      const ar = await jobOf(w.owner, CLIENT, w.job, deps, "ar");
-      const m = ar.ok ? ar.value.next : null;
-      expect(m?.kind === "connect" && m.guide).toMatchObject({
-        ready: true, lang: "ar" });
-    });
-  it("an unknown provider gets 'guide needed', not a generic guide",
-    async () => {
-      await jobAct(w.owner, CLIENT, w.job, "saveHosting", form({
-        host: "other", registrar: "Zed Hosting", domain: "zed.example" }));
-      const off = { ...site("0.0.0.0"), http: async () => {
-        throw new Error("offline"); } };
-      const r = await jobOf(w.owner, CLIENT, w.job, off);
-      const n = r.ok ? r.value.next : null;
-      expect(n?.kind === "connect" && n.guide).toEqual({ ready: false,
-        text: "guide needed for Zed Hosting",
-        servedBy: { kind: "agent", id: "web-developer", step: "guide",
-          verb: "serves" } });
-    });
-  it("an unknown provider opens a guide task; once checked it is served",
-    async () => {
-      const t = await w.kit.ports.store.get(CLIENT, "guide-task",
-        `${w.job}/zedhosting`);
-      expect(t.ok && t.record.state).toBe("drafting");
-      const at = new Date().toISOString();
-      const put = await w.kit.ports.store.create("operator-own",
-        "provider-guide", { id: "zedhosting", checked: true, built: true,
-          arabicApproved: false, read: "2026-12-17",
-          provider: { en: "Zed Hosting", ar: "زد" },
-          root: { en: "@", ar: "@" }, nameServers: [],
-          sources: [{ url: "https://help.zed.example/dns", about: at }],
-          steps: [{ id: "a", text: { en: "Open DNS.", ar: "افتح." },
-            screen: "DNS", source: 0 }, { id: "b", each: true,
-            text: { en: "Add {type} {name} {value}",
-              ar: "أضف {type} {name} {value}" }, screen: "Add",
-            source: 0 }] });
-      expect(put.ok ? "" : put.message).toBe("");
-      const off = { ...site("0.0.0.0"), http: async () => {
-        throw new Error("offline"); } };
-      const r = await jobOf(w.owner, CLIENT, w.job, off);
-      const n = r.ok ? r.value.next : null;
-      expect(n?.kind === "connect" && n.guide).toMatchObject({
-        ready: true, id: "zedhosting" });
-      const ar = await jobOf(w.owner, CLIENT, w.job, off, "ar");
-      const m = ar.ok ? ar.value.next : null;
-      expect(m?.kind === "connect" && m.guide.ready).toBe(false);
-    });
-  it("a missing record gets the plain sentence, in the language",
-    async () => {
-      const none = { ...site("0.0.0.0"), lookup: { ...site("").lookup,
-        a: async () => [] as string[] } };
-      const en = await jobAct(w.owner, CLIENT, w.job, "checkConnected",
-        form({}), none);
-      expect(en.message).toContain("has no A record yet");
-      const ar = await jobAct(w.owner, CLIENT, w.job, "checkConnected",
-        form({ lang: "ar" }), none);
-      expect(ar.message).toMatch(/لا يوجد سجل A/);
-    });
-  it("a wrong record is told plainly, then the site passes", async () => {
-    const bad = await jobAct(w.owner, CLIENT, w.job, "checkConnected",
-      form({}), site("203.0.113.9"));
-    expect(bad).toMatchObject({ ok: false, code: "not-ready" });
-    expect(bad.message).toContain("still points to 203.0.113.9");
-    expect(bad.message).toContain("192.0.2.10");
-    const good = await jobAct(w.owner, CLIENT, w.job, "checkConnected",
-      form({}), site("192.0.2.10"));
-    expect(good.ok).toBe(true);
-  });
-});
-
-describe("a client's DNS is the client's to change (4rz)", () => {
-  const TOKEN = "cfut_web_secret_987";
-  const ok = (ip: string): HostingDeps => ({
-    http: async () => ({ status: 200, headers: {},
-      body: new Uint8Array() }),
-    lookup: { ns: async () => [], txt: async () => [], cname: async () => [],
-      a: async () => [ip] }, now: new Date(),
-    records: { ip: "192.0.2.10", cname: "site.host.test" },
-    inviteTo: "ops@agency.test", redirectUri: "https://x.test/",
-    lang: "en" });
-  it("refuses a token, writes nothing and seals nothing", async () => {
+describe("the client says the site is up (4qt: we never host)", () => {
+  const PAGE = "<h1>Kestrel</h1>";
+  const serves = (body: string) => ({ http: async () => ({ status: 200,
+    headers: {}, body: new TextEncoder().encode(body) }) });
+  const done = (o: Record<string, string>, body: string) => jobAct(w.owner,
+    CLIENT, w.job, "checkConnected", form(o), serves(body));
+  it("identical pages pass, at any host and any address", async () => {
+    const builds = fs.mkdtempSync(path.join(os.tmpdir(), "up-"));
+    vi.stubEnv("MARKETING_BUILDS_DIR", builds);
+    writeBuild({ root: builds, name: w.job.toLowerCase() },
+      [{ path: "index.html", bytes: new TextEncoder().encode(PAGE) }]);
     await jobAct(w.owner, CLIENT, w.job, "saveHosting", form({
-      host: "cloudflare", registrar: "Cloudflare",
-      domain: "kestrel.example" }));
-    const r = await connectCloudflare(w.kit, w.owner, CLIENT, w.job,
-      form({ token: TOKEN, hours: "24" }), ok("192.0.2.10"));
-    expect(r).toMatchObject({ ok: false, code: "client-dns" });
-    expect(JSON.stringify(r)).not.toContain(TOKEN);
-    expect(r.ok ? "" : r.message).toContain("192.0.2.10");
-    expect(await view()).not.toHaveProperty("grant");
+      host: "other", registrar: "Zed Hosting", domain: "zed.example" }));
+    expect((await done({}, PAGE)).ok).toBe(true);
+  });
+  it("another page gets the waiting line, in the language", async () => {
+    const en = await done({}, "<h1>Parked</h1>");
+    expect(en).toMatchObject({ ok: false, code: "not-ready" });
+    expect(en.message).toContain("still waiting for zed.example");
+    const ar = await done({ lang: "ar" }, "<h1>Parked</h1>");
+    expect(ar.message).toContain("zed.example");
+    expect(ar.message).toMatch(/ننتظر/);
+    vi.unstubAllEnvs();
+  });
+  it("shows no record of ours", async () => {
+    expect(await view()).not.toHaveProperty("next");
   });
 });
