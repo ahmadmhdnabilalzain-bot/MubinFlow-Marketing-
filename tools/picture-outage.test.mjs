@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { afterChanges } from './lib/picture-remake.mjs';
+import { remake } from './lib/picture-remake.mjs';
 import { isOutage } from './lib/picture-outage.mjs';
 
 const STEP = 'website-visuals';
@@ -35,9 +35,10 @@ const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const flow = { main: async () => {
   throw new Error('nothing was made to file');
 } };
-const pass = (file, o, make) => afterChanges({ file, step: STEP,
-  order: o, made: o.records.at(-1), review: REVIEW, flow,
-  deps: { make }, sign: async () => { throw new Error('signed'); } });
+const pass = (file, o, make) => remake({ file, step: STEP,
+  order: o, made: o.records.at(-1), flow,
+  deps: { make }, sign: async () => { throw new Error('signed'); } },
+[REVIEW]);
 
 for (const rounds of [[1]]) {
   test(`round ${rounds.length}: an outage is neither a try nor a `

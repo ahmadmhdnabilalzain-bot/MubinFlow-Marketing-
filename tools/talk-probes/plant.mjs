@@ -15,9 +15,9 @@ import { folders, heldRows, released, ruledTalks,
   talkChannels, told, unconfirmed }
   from './shelf.mjs';
 
-import { onReplay } from '../lib/call-journal.mjs';
 import { walkEnd } from './held-end.mjs';
 import { renewed } from './renewed.mjs';
+import { onReplay } from '../lib/call-journal.mjs';
 import { TALK } from './talk-asks.mjs';
 
 export const SHORT = 'PLANTED-RULING 7Q: move the thing that was named';
@@ -44,6 +44,9 @@ const mode = () => process.env.TALK_PLANT;
 // work as it was, and the talk must not end acted.
 export const DONE = 'MOVED7Q';
 export const walking = () => ['fresh', 'old'].includes(mode());
+/** The same, once the ruling is given: what a probe sets up before it is
+ * judged as it always was. */
+export const walkingRuled = () => walking() && seen.ruled > 0;
 
 /** True where `x`, a prompt or what was sent with it, holds `mark`. */
 function holds(x, mark, been = new Set()) {

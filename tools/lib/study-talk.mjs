@@ -3,6 +3,7 @@
 // verdict closes the report call the analyst makes anyway; the report is
 // handed back only once that talk is confirmed.
 import path from 'node:path';
+import { orderText } from './ruled-order.mjs';
 import { cleared } from './talk-maker.mjs';
 import { onNewWork, Refused } from './talk-ruling.mjs';
 import { settle } from './talks.mjs';
@@ -72,7 +73,8 @@ export async function studyReport({ dir, sheets, task, stills, claude }) {
   // taken up after a stop, a ruled talk ends with no report call made:
   // the report is written under the ruling, which ends the matter
   report ??= await claude({ stills, task: `${task(parts)}\n\nThe ruling `
-    + `on the reel sheets, to be followed:\n${talk.answer}` });
+    + `on the reel sheets, to be followed:\n${orderText(talk,
+      material())}` });
   return ruled ? { ...report,
     text: `${report.text}\n\n## Ruling on the sheets\n${talk.answer}` }
     : report;

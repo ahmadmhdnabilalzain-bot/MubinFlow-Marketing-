@@ -148,7 +148,7 @@ describe("a queued call that cannot have been bought", () => {
       expect(out.ok).toBe(true);
     });
 
-  it("lets go of a job that ended with an error", async () => {
+  it("sends a job the provider failed once more, then holds", async () => {
     const jobs = dirs("errored");
     const first = falQueue("image");
     const bad = scripted((r) => (r.url.endsWith("/status")
@@ -157,9 +157,10 @@ describe("a queued call that cannot have been bought", () => {
     (r) => (r.method === "POST" ? first.http(r) as any : undefined));
     const a: any = await runFalOp(ctx(bad.http, jobs), op());
     expect(a.chargeUnknown).toBeUndefined();
+    expect(bad.seen.filter((r) => r.method === "POST")).toHaveLength(2);
     const q = falQueue("image");
-    expect((await runFalOp(ctx(q.http, jobs), op()) as any).ok).toBe(true);
-    expect(q.seen.filter((r) => r.method === "POST")).toHaveLength(1);
+    expect((await runFalOp(ctx(q.http, jobs), op()) as any).ok).toBe(false);
+    expect(q.seen.filter((r) => r.method === "POST")).toHaveLength(0);
   });
 
   it("says in progress to a second caller, and buys for a second take",

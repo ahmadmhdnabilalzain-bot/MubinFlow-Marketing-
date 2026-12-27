@@ -219,6 +219,7 @@ test('ruled with no builder at run one, then another step rebuilds: the '
     await w.run(null);
     rows.push(w.rows().length);
   }
+  assert.equal(rows.length, 6);
   assert.ok(rows.every((n) => n >= 1), rows.join());
   await release(w);
   for (let i = 0; i < 3; i += 1) await w.run();

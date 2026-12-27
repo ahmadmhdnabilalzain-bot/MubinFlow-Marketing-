@@ -3,26 +3,29 @@
 // (card-preview-talk.mjs) of remakes, ruled after three rounds. Every
 // part that reaches a model or the network is passed in (`d`):
 // { image, ask, model, rasterise? }.
-import { AGAIN } from './strict-answer.mjs';
 import { recordMade } from './picture-record.mjs';
-import { askRead, Unreadable } from './unread-ask.mjs';
-import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { cardRefs } from './card-preview.mjs';
-import { briefOf, cropOf, recordFaults, recordPath, writePrompt,
-} from './card-prompt-write.mjs';
-import { judgedFaults, parseRead, readFaults, readerTask, smallOf, SYSTEM }
-  from './card-preview-read.mjs';
+import { writerModel } from './card-prompt-write.mjs';
+import { parseRead, SYSTEM } from './card-preview-read.mjs';
 import { wordmarkPng } from './preview-image.mjs';
 import { openCall } from './paid-job.mjs';
-import { handIn, READER, talkCard } from './card-preview-talk.mjs';
-import { best, bought, heldOf, paidOf, TRIES } from './card-preview-paid.mjs';
-import { talksAt } from './talk-seats.mjs';
-import { talkProblems } from './talks.mjs';
+import { door, talkCard, wayIn } from './card-preview-talk.mjs';
+import { attempt, gateAt, handedIn, readEntry, stop }
+  from './card-preview-takes.mjs';
+import { alone, best, declare, fitting, heldOf, keptSeat, mayBuy,
+  noGateRow, noSpentRow, gateRow, gateSaidNo, owed, paidOf, pendingOf,
+  print, refusedToo, releasedNote, releases, spentRow }
+  from './paid-pictures.mjs';
+import { unfinished } from './talk-unfinished.mjs';
+import { doorSeats, metByWork, takable, talksAt } from './talk-seats.mjs';
 import { writeAtomic } from './atomic-write.mjs';
+import { talkProblems } from './talks.mjs';
+import { held } from './talk-ruling.mjs';
+import { waits } from './talk-state.mjs';
 
-export { TRIES };
+export { TRIES } from './paid-pictures.mjs';
 
 /** The reference list of one card: the wordmark, then its screens. */
 export async function refBytes(refs, d) {
@@ -30,128 +33,6 @@ export async function refBytes(refs, d) {
   return [{ label: 'wordmark', bytes: mark }, ...refs.screens.map((s) => (
     { label: `screen ${s.id}`, bytes: fs.readFileSync(s.file) }))];
 }
-
-/** The reading of one picture: an answer that cannot be read is kept in
- * unread.txt and the same picture is asked again, up to the held row that
- * the order's clock wakes (unread-ask.mjs). */
-async function readPicture(card, k, d, small) {
-  // the real files beside the picture (4yh)
-  const files = [small, ...named(k.sent)];
-  const ask = async (again) => {
-    const task = readerTask(k.facts, k.ids);
-    const r = await d.ask({ channel: 'picture-judge',
-      model: d.model, system: SYSTEM,
-      task: again ? `${task}\n\n${AGAIN}` : task, files, step: 'review',
-      card: card.id });
-    k.cost += r.costUsd ?? 0;
-    k.said = r.text;
-    const read = parseRead(r.text, k.ids);
-    if (read) return read;
-    fs.appendFileSync(path.join(k.dir, 'unread.txt'), `${r.text}\n`);
-    throw new Unreadable('not the lists asked');
-  };
-  try {
-    // the row lies under the order, wherever the pictures are put
-    return (await askRead({ root: k.home ?? k.out, order: k.order, ask,
-      matter: `${k.job}/unread-card-${card.id}`, seat: READER,
-      read: (value) => ({ kind: 'passed', value }) })).value;
-  } catch (e) {
-    if (e.held) throw stop([e.message]);
-    throw e;
-  }
-}
-
-/** The written prompt and the references its crops give. The writer
- * sees the whole real screens, to choose its crops. */
-async function written(card, k, d, fix) {
-  const screens = k.ids.map((id, n) => ({ name: `screen-${id}${
-    path.extname(k.screenFiles[n])}`,
-    bytes: fs.readFileSync(k.screenFiles[n]) }));
-  const got = await writePrompt(card, briefOf(card, k.facts, k.ids), {
-    ask: d.ask, cost: (c) => { k.cost += c; },
-    keep: (e) => fs.appendFileSync(path.join(k.dir, 'drafts.jsonl'),
-      `${JSON.stringify(e)}\n`) }, screens, fix);
-  if (got.faults) return got;
-  const refs = [k.refs[0], ...await Promise.all(k.ids.map(async (id, n) => ({
-    label: `screen ${id}`, bytes: await cropOf(k.screenFiles[n],
-      got.crops.find((c) => c.screen === id).box) })))];
-  return { ...got, refs };
-}
-
-/** The next picture while one may be bought (null once both are): its
- * prompt written, the picture filed, and read. Without a sound record of
- * its prompt no picture is bought. */
-async function attempt(card, k, d, paid, fix) {
-  if (paid.pictures.length >= TRIES) return null;
-  const w = await written(card, k, d, fix);
-  const faults = w.faults ?? recordFaults(w.record, w.prompt);
-  if (faults.length) throw stop(faults);
-  writeAtomic(recordPath(k.dir), `${JSON.stringify(w.record,
-    null, 2)}\n`);
-  fs.appendFileSync(path.join(k.dir, 'prompt.txt'),
-    `=== picture ${paid.pictures.length + 1} ===\n${w.prompt}\n`);
-  k.sent = w.refs;
-  k.sending = true;
-  const img = await bought(paid, k.out, card, w.prompt, () => d.image({
-    prompt: w.prompt, refs: w.refs,
-    planId: w.record.writerCallId ?? card.planId }));
-  k.sending = false;
-  if (!img) return null;
-  k.rounds += 1;
-  k.cost += img.costUsd ?? 0;
-  return readEntry(card, k, d, paid, img.entry);
-}
-
-/** The picture handed in by hand, filed and read on its own bytes; null
- * where there is none, or its bytes were already a picture of this card. */
-async function handedIn(card, k, d, paid) {
-  const from = handIn(k.out, card);
-  if (!fs.existsSync(from)) return null;
-  const png = fs.readFileSync(from);
-  if (paid.pictures.some((p) => p.print === printOf(png))) return null;
-  const n = paid.pictures.length + 1;
-  const entry = { prompt: 'handed in by hand', handed: true,
-    model: 'handed in by our team', file: `${card.id}-picture-${n}.png` };
-  fs.writeFileSync(path.join(k.out, entry.file), png);
-  paid.pictures.push(entry);
-  paid.save();
-  return readEntry(card, k, d, paid, entry);
-}
-
-const stop = (why) => Object.assign(new Error(why.join('; ')),
-  { stop: why });
-
-const printOf = (bytes) => crypto.createHash('sha256').update(bytes)
-  .digest('hex');
-
-/** A filed picture's reading, made once for the bytes shown to the
- * reader; other bytes are read anew. Unread, the card stops with the
- * picture standing, to be read again. */
-async function readEntry(card, k, d, paid, entry) {
-  const png = fs.readFileSync(path.join(k.out, entry.file));
-  const print = printOf(png);
-  // the card shows these bytes, whatever the file holds later
-  k.shown.set(entry.file, png);
-  if (entry.faults && entry.print === print) return entry;
-  // bytes changed since they were judged: no yes given on them holds
-  if (entry.print && entry.print !== print) {
-    delete entry.judged;
-    paid.changed = true;
-  }
-  k.sent ??= k.refs;
-  const read = await readPicture(card, k, d, smallOf(png));
-  k.lines = read.lines;
-  const faults = readFaults(read, card, k.facts, k.ids);
-  const judged = new Set(judgedFaults(read, k.ids));
-  Object.assign(entry, { said: k.said, faults, print,
-    held: faults.filter((f) => !judged.has(f)) });
-  paid.save();
-  return entry;
-}
-
-/** The references as files a model is shown. */
-const named = (refs) => refs.map((r, n) => ({ bytes: r.bytes,
-  name: n === 0 ? 'logo.png' : `${r.label.replace(' ', '-')}.png` }));
 
 /** Writes check.json and returns the card's row. `unjudged`: nothing
  * was judged and nothing sent that could be bought again. */
@@ -162,45 +43,138 @@ function fileRow(card, k, reasons, unjudged = false) {
     outcome: reasons.length ? 'held' : 'passed', reasons,
     rounds: k.rounds, costUsd: Number(k.cost.toFixed(4)),
     seconds: Math.round((Date.now() - k.start) / 1000) };
-  fs.writeFileSync(path.join(k.dir, 'check.json'), `${JSON.stringify(
+  writeAtomic(path.join(k.dir, 'check.json'), `${JSON.stringify(
     { ...row, linesRead: k.lines ?? [] }, null, 2)}\n`);
   return row;
 }
 
+/** What is drawn of `card` (a picture on file fits only this) and, with
+ * that, all it is read against (`readPrint`). */
+function printsOf(card, k, i, d) {
+  const { headline, lead, firstScreen, look, motion } = card;
+  const drawn = print(headline, lead, firstScreen, look, motion, k.refs);
+  return { drawn, readPrint: print(drawn, k.facts, k.ids, d.model,
+    SYSTEM, writerModel()) };
+}
+
+/** The paid ledger of the card, its talks and the seats that keep what
+ * they accept. */
+function ledgerOf(card, k, d) {
+  const talks = path.join(k.out, `talks-${card.id}.json`);
+  const answers = path.join(k.out, `answers-${card.id}`);
+  k.paid = paidOf(k.out, card.id);
+  k.talks = talks;
+  k.writer = keptSeat(() => path.join(answers,
+    `make-${k.paid.pictures.length + 1}`), d.ask);
+  // one reading is one picture's: two alike are still two
+  k.reader = keptSeat(() => path.join(answers, `read-${k.reading}`), d.ask,
+    (r) => parseRead(r.text, k.ids) !== null);
+  // a talk on new bytes asks anew, though its words may be the same
+  k.talker = keptSeat(() => path.join(answers,
+    `talk-${releases([talks])}-${k.paid.round ?? 1}`), d.ask, takable);
+}
+
 /** One card to its row; a crash holds it and keeps what it cost. */
 export async function previewCard(card, i, d) {
+  return alone(i.out, card.id, () => worked(card, i, d), (why) => ({
+    card: card.id, headline: card.headline, outcome: 'held', rounds: 0,
+    costUsd: 0, seconds: 0, unjudged: true, reasons: [why] }));
+}
+
+/** The card's run, while it is this run's alone. */
+async function worked(card, i, d) {
   const dir = path.join(i.out, card.id);
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
   const refs = cardRefs(card, i.order, i.opts);
   const k = { dir, out: i.out, job: i.opts['job-number'] ?? 'preview',
-    home: i.home, order: i.jobNumber ?? i.opts['job-number'] ?? 'preview',
-    facts: i.facts, rounds: 0, cost: 0, shown: new Map(),
+    home: i.home, rowOrder: i.jobNumber ?? i.opts['job-number'] ?? 'preview',
+    facts: i.facts, order: i.order.orderId, rounds: 0, cost: 0,
+    shown: new Map(),
+    root: i.jobsRoot ?? process.env.MF_JOBS_ROOT,
+    orderFile: i.orderFile,
     start: Date.now(), ids: refs.screens.map((s) => s.id) };
   k.screenFiles = refs.screens.map((s) => s.file);
   // the writer sees the whole real screens, to choose their crops
   const why = [...refs.reasons, ...(card.planWhy ? [card.planWhy] : [])];
   if (why.length) return fileRow(card, k, why, true);
+  let row;
   try {
     k.refs = await refBytes(refs, d);
-    return await decided(card, k, d);
+    Object.assign(k, printsOf(card, k, i, d));
+    ledgerOf(card, k, d);
+    const amended = i.order.amendments ?? [];
+    declare(k.paid, amended.length ? print(amended) : undefined, [k.talks]);
+    row = await decided(card, k, d);
   } catch (e) {
-    if (e.stop) return fileRow(card, k, e.stop, true);
-    // a call that was never sent leaves nothing spent, and is tried again
-    const free = !k.sending || /usage refused/.test(String(e.message))
-      || openCall(e);
-    // a talk the failure left open says so beside it
-    return fileRow(card, k, [...openTalk(card, k), `the call failed: ${
-      String(e.message)}`], free);
+    // the row first: a run that dies here is refused and files it again
+    if (gateSaidNo(e)) gateRow(gateAt(card, k), e);
+    row = failed(card, k, e);
   }
+  return told(card, k, d, row);
+}
+
+/** The row of a card a failure stopped. */
+function failed(card, k, e) {
+  if (e.stop) return fileRow(card, k, e.stop, true);
+  // a call that was never sent leaves nothing spent, and is tried again
+  const free = !k.sending || gateSaidNo(e)
+    || openCall(e);
+  // a talk the failure left open says so beside it
+  return fileRow(card, k, [...openTalk(card, k), `the call failed: ${
+    String(e.message)}`], free);
+}
+
+const owesPicture = (t) => waits(t) && !held(t);
+
+/** Before the row is returned the Account Manager is told: a held talk
+ * has its row, and a held card with no paid picture left has one. */
+async function told(card, k, d, row) {
+  const store = talksAt(path.join(k.out, `talks-${card.id}.json`));
+  const seats = doorSeats(door(card, k, d));
+  const at = { root: k.root, dir: k.out,
+    job: k.job === 'preview' ? undefined : k.job,
+    matter: `preview-makes:${k.job}/card-preview-${card.id}` };
+  try {
+    await unfinished({ talks: store.talks, save: store.save, dir: k.out,
+      order: k.job,
+      matter: `the card preview of ${card.id}${refusedToo(k.paid)}`,
+      // a ruled card waiting on its new picture keeps the talk's row
+      of: (t) => !owesPicture(t), rule: seats.rule, have: seats.have,
+      ...(k.orderFile && { file: k.orderFile }) });
+  } catch (e) {
+    if (e.name !== 'TalkHeld') throw e;
+    noSpentRow(at);
+    return row;
+  }
+  const gate = k.paid && k.paid.gate?.drawn === k.drawn;
+  const spent = k.paid && (gate || !mayBuy(k.paid, k.drawn, [k.talks])
+    || (k.paid.verdict && !owed(k.paid, [k.talks])));
+  if (row.outcome === 'passed') {
+    noSpentRow(at);
+    noGateRow(gateAt(card, k));
+  }
+  // a take the paid door holds has the door's row
+  // one row a cause: the waiting talk's row says it and releases it
+  if (row.outcome === 'held' && store.talks.some(owesPicture)) {
+    noSpentRow(at);
+  } else if (row.outcome === 'held' && spent && !pendingOf(k.paid, k.drawn)
+    && !row.reasons.some((r) => /usage refused/.test(r))) {
+    spentRow({ ...at, ledger: k.paid.file, why: `the preview of card ${
+      card.id} is held, ${gate
+  ? 'its prompt was refused twice and a release writes it once more'
+  : 'no paid picture is left'}: ${row.reasons.join('; ')}${
+  // under a ruling a picture can also be handed in by our team
+  !gate && k.paid.verdict ? `. ${wayIn(k.out, card)}` : ''}` });
+  }
+  return row;
 }
 
 /** New bytes under a finished talk are a new matter: their fault is a
  * talk of its own. */
 function anew(card, k, paid) {
-  if (!paid.changed) return;
-  const file = path.join(k.out, `talks-${card.id}.json`);
-  const { talks } = talksAt(file);
+  if (!k.changed) return;
+  const { talks } = talksAt(k.talks);
   if (!talks.length || talks.some((t) => t.state !== 'confirmed')) return;
   paid.round = talks.length + 1;
   paid.save();
@@ -208,37 +182,80 @@ function anew(card, k, paid) {
 
 /** The card's row from its pictures, their talk and any ruling. */
 async function decided(card, k, d) {
-  const paid = paidOf(k.out, card);
-  // a picture bought before a stop is read, not bought again
-  for (const p of paid.pictures.filter((x) => x.file)) {
+  const paid = k.paid;
+  const mine = () => fitting(paid, k.drawn);
+  if (paid.verdict && (paid.verdict.readPrint ?? k.readPrint)
+    !== k.readPrint) delete paid.verdict;
+  // a picture bought before a stop is read, not bought again; one read
+  // against other facts is read again
+  for (const p of mine().filter((x) => x.file)) {
+    if (p.faults && (p.readPrint ?? k.readPrint) !== k.readPrint) {
+      delete p.faults;
+    }
     await readEntry(card, k, d, paid, p);
   }
+  // a take paid for and not in hand is collected before anything else
+  if (pendingOf(paid, k.drawn)) await attempt(card, k, d, paid, []);
   anew(card, k, paid);
-  const first = paid.pictures.find((p) => p.file)
+  const first = mine().find((p) => p.file)
     ?? await attempt(card, k, d, paid, []);
-  if (!first) throw stop(['both paid pictures are spent and none was kept']);
+  if (!first) {
+    throw stop(['every paid picture is spent and none ever arrived']);
+  }
   if (first.faults.length) {
-    const talk = await talkCard(card, k, paid, d, (more = []) =>
-      attempt(card, k, d, paid, [...first.faults, ...more]),
-    () => handedIn(card, k, d, paid));
+    const talk = await talkCard(card, k, paid, first, door(card, k, d),
+      (more = []) => attempt(card, k, d, paid, [...first.faults, ...more]),
+      () => handedIn(card, k, d, paid));
     k.ruled = talk.state === 'confirmed';
   }
-  // a handed picture that was judged is the card, over any ruling
-  const done = paid.pictures.findLast((p) => p.judged);
-  const shown = done ?? best(paid);
-  const png = path.join(k.dir, 'preview.png');
-  fs.writeFileSync(png, k.shown.get(shown.file));
-  recordMade(png, shown);
+  return shownRow(card, k, d, paid, mine);
+}
+
+/** The best picture's row. A held card whose release is still open buys
+ * that one take first. */
+async function shownRow(card, k, d, paid, mine) {
   // a ruling that stands lifts judgement, never what code holds, and only
   // once both sides have confirmed it
   const open = openTalk(card, k);
   // a ruling counts for the bytes it was given on, and no other
-  const ruled = paid.verdict?.on?.includes(shown.print)
-    ? paid.verdict : undefined;
-  const lifted = done || ruled?.stands;
-  return fileRow(card, k, lifted && !open.length
-    ? heldOf(shown) : [...open, ...shown.faults,
-      ...(ruled && !done ? [`ruled: ${ruled.words}`] : [])]);
+  const ruled = (p) => (paid.verdict?.on?.includes(p.print)
+    ? paid.verdict : undefined);
+  // a handed picture that was judged is the card, over any ruling
+  const lifted = (p) => p.judged || ruled(p)?.stands;
+  const against = (p) => (lifted(p) && !open.length ? heldOf(p)
+    : [...open, ...p.faults,
+      ...(ruled(p) && !p.judged ? [`ruled: ${ruled(p).words}`] : [])]);
+  let shown = mine().findLast((p) => p.judged) ?? best(mine());
+  if (against(shown).length && owed(paid, [k.talks])) {
+    const take = await attempt(card, k, d, paid, against(shown), true);
+    if (take && !take.faults.length) shown = take;
+  }
+  const png = path.join(k.dir, 'preview.png');
+  writeAtomic(png, k.shown.get(shown.file));
+  recordMade(png, shown);
+  const why = shown.released && !shown.faults.length && !open.length
+    ? [] : against(shown);
+  const note = why.length && releasedNote(paid);
+  if (note) why.push(note);
+  if (why.length && paid.verdict && !mayBuy(paid, k.drawn, [k.talks])) {
+    why.push('no paid try is left, so no new picture was made');
+  }
+  if (!why.length) {
+    const store = talksAt(k.talks);
+    await metByWork(store.talks, store.save,
+      'New work came on the ruling: the reader passed it.');
+  }
+  // closed before the pass is filed: no row outlives it
+  paid.passed = !why.length;
+  paid.save();
+  if (paid.passed) {
+    await told(card, k, d, { outcome: 'passed', reasons: [] });
+  }
+  if (!why.length && owed(paid, [k.talks])) {
+    paid.taken = (paid.taken ?? 0) + 1;
+    paid.save();
+  }
+  return fileRow(card, k, why);
 }
 
 const openTalk = (card, k) => {
@@ -252,7 +269,7 @@ export async function runCardPreviews(cards, i, d) {
   const summary = { passed: rows.filter((r) => r.outcome === 'passed')
     .length, total: rows.length, costUsd: Number(rows.reduce((a, r) => a
       + r.costUsd, 0).toFixed(4)), cards: rows };
-  fs.writeFileSync(path.join(i.out, 'summary.json'),
+  writeAtomic(path.join(i.out, 'summary.json'),
     `${JSON.stringify(summary, null, 2)}\n`);
   return summary;
 }

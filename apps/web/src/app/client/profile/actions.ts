@@ -1,5 +1,6 @@
 "use server";
 // What the client does with their profile: the seat's own only.
+import { heard } from "../../../server/heard";
 import { marketingCardRefusal } from "@payroll/marketing/marketing";
 import {
   MARKETING_DOSSIER_AREAS, type MarketingDossierArea,
@@ -21,6 +22,8 @@ function refuseCard(f: FormData) {
 
 async function act(a: ProfileAct) {
   const seat = await requireClientPerson();
+  await heard(seat.client, "profile",
+    "say" in a ? String(a.say) : "");
   await changeProfileFor(seat, seat.client, a);
   revalidatePath("/client/profile");
 }

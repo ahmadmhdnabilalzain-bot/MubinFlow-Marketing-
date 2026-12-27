@@ -19,7 +19,7 @@ const onOrder = (file) => Boolean(file) && fs.existsSync(file);
 /** Files the row anew, so it says why the gate stands now. */
 export function gateRow({ file, job, matter, seat, why }) {
   closeGateRow({ file, matter });
-  const row = { ...heldRow({ order: onOrder(file) ? job : NO_JOB, matter,
+  const row = { ...heldRow({ order: (onOrder(file) && job) || NO_JOB, matter,
     seat, why: `${why} If the job is given up: ${giveUpCommand(file, matter)
     } #`, at: new Date().toISOString() }), gate: true };
   if (onOrder(file)) return fileHeld(file, row);
@@ -29,8 +29,9 @@ export function gateRow({ file, job, matter, seat, why }) {
   return fileHeldIn(root, row);
 }
 
-export function closeGateRow({ file, matter }) {
-  if (onOrder(file)) return rowGone(file, matter);
+/** `held`: the order a caller keeps in memory and writes later. */
+export function closeGateRow({ file, matter, held }) {
+  if (onOrder(file)) return rowGone(file, matter, held);
   const root = teamRoot();
   if (root && fs.existsSync(path.join(root, 'held.json'))) {
     rowGoneIn(root, matter);

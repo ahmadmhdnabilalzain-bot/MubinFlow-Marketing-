@@ -3,6 +3,7 @@
 // state each move taken with its figures and where it lands. An entry
 // naming a study that is not filed, or a figure that is not in it, goes
 // back. Principles only. The sector's own studies stay as they were.
+import { keptJson } from './needed-file.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { forCall } from './actions.mjs';
@@ -212,8 +213,8 @@ export async function studiesFor(ctx, deps, seat) {
     return { note: '', costUsd: 0 };
   }
   const file = path.join(dirOf(ctx.file), TAKEN_DOC);
-  const all = fs.existsSync(file)
-    ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
+  const all = keptJson(file, 'kept studies choice', { dir: dirOf(ctx.file) })
+    ?? {};
   const concept = JSON.stringify(conceptOf(ctx.order, deps.read) ?? null);
   if (all[seat]?.concept === concept) {
     return { note: noteOf(all[seat]), costUsd: 0 };

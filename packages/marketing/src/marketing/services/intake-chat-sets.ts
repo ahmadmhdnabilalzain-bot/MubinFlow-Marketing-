@@ -122,5 +122,7 @@ export const marketingIntakeFieldsFor = (set: MarketingIntakeSet,
 export const MARKETING_CONFIRM_HINT = "Just press Approve, or say yes, "
   + "when the list looks right to you. If something should change, tell "
   + "me and I will update it.";
+export const MARKETING_LIST_CHANGED = "The list has changed since you "
+  + "saw it. Please read it again, then approve.";
 export const MARKETING_NOT_YET = "Almost there: we are finishing a "
   + "few last details and will ask you to approve in a moment.";

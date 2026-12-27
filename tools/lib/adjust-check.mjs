@@ -62,12 +62,13 @@ const turns = (t) => (t?.turns ?? []).map((x) => ({ by: x.by,
   said: x.text }));
 
 /** The reviewer's verdict on the built site, or null. */
-async function verdict(c, request) {
+async function verdict(c, request, said) {
   const dir = path.resolve(path.dirname(c.file),
     buildOf(c.order, c.file).dir);
   const sheets = await (c.opts.walk ?? walkSite)(dir);
   const v = await seat(c, c.w.m.MARKETING_BUILD_REVIEWER, 'adjust-check',
     VERDICT, { asked: request, changed: c.change,
+      ...(said ? { theClientWrote: said } : {}),
       talk: turns((await talkOf(c)).t), page: pageWords(dir, c.order).piece },
     oursAlone(sheets));
   return typeof v?.pass === 'boolean' && words(v) ? v : null;
@@ -162,7 +163,8 @@ async function checked(c) {
   if (!made.ok) return refuse(made.message);
   const asked = await w.store.list(w.client, 'job-adjustment',
     (x) => x.jobNumber === w.job && x.round === c.round);
-  const v = await verdict(c, asked.records[0].record.request);
+  const { request, said } = asked.records[0].record;
+  const v = await verdict(c, request, said);
   if (!v) {
     tell(c, w.m.MARKETING_BUILD_REVIEWER, c.asked?.said);
     return refuse('the check gave no verdict: the round stays open');

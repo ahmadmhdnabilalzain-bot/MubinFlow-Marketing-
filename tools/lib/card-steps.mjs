@@ -3,7 +3,7 @@
 // card written out. Each step asks the spend rule and its own turn,
 // journals every answer, and files its record. `deps`: { ask, image,
 // expand, models, readerModel, live, jobsRoot, brandDir, screensDir }.
-import fs from 'node:fs';
+import { keptJson } from './needed-file.mjs';
 import path from 'node:path';
 import { journaled } from './call-journal.mjs';
 import { runCards } from './cards-run.mjs';
@@ -68,7 +68,7 @@ const keptOnly = (ask) => async (q) => {
 /** The set's record on file, if a run has filed one. */
 function filed(file) {
   const f = path.join(docsDir(file), 'concept-cards.json');
-  return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null;
+  return keptJson(f, 'kept card set', { dir: path.dirname(file) });
 }
 
 /** The writers, the gates, the reader and the ranking. A short set is

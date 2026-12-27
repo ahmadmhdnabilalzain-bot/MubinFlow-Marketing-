@@ -1,6 +1,7 @@
 // After a ruling on a take (lib/people-talk.mjs): a new take acts it only
 // when the judge accepts it in own words; two refused takes hold the work
 // (4k), on a rerun too, unless a person releases one.
+import { wordsOf } from './lib/refused-testkit.mjs';
 import './lib/ts-load.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -27,7 +28,7 @@ async function ruledWork() {
     key: 'w', verdict, bytes: Buffer.from(bytes),
     carried: talk.gate('w').order });
   for (let i = 0; i < 3; i += 1) await hear(no);
-  assert.equal(talk.gate('w').order, ORDER);
+  assert.equal(wordsOf(talk.gate('w').order), ORDER);
   const first = () => storeOf(dir).talks[0];
   const held = () => openRows(path.join(dir, 'order.json'));
   return { dir, talk, hear, first, held };
@@ -35,7 +36,7 @@ async function ruledWork() {
 
 test('a take the judge still refuses does not act the ruling', async () => {
   const { hear, first, held } = await ruledWork();
-  assert.equal(await hear(no), ORDER);
+  assert.equal(wordsOf(await hear(no)), ORDER);
   assert.equal(first().acted, undefined);
   // the talk is ruled and not acted on: the door's one row says so
   const { id } = first();

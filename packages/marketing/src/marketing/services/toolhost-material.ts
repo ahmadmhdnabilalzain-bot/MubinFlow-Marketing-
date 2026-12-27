@@ -1,7 +1,7 @@
 // The one road by which a picture becomes the order's material: from a
 // walk, a store page, a recording or an upload. It records source, date,
-// permission and what it shows. A yes is only the client's own words,
-// found in the client's side of the intake chat.
+// permission and what it shows. Whether it may be is decided at the door
+// (`toolhost-picture-door.ts`).
 import { readFileSync } from "node:fs";
 import { marketingFileLimit, marketingOk } from "../ports";
 import {
@@ -10,7 +10,7 @@ import {
 
 const squash = (s: string) => s.toLowerCase().replace(/\s+/g, " ").trim();
 
-/** Whether the client said these words in the intake chat. */
+/** Whether the client typed this (the address of its listing). */
 export async function marketingClientSaid(env: MarketingToolEnv,
   words: string): Promise<boolean> {
   const c = await env.ports.store.get(env.run.client, "intake-chat",
@@ -20,22 +20,13 @@ export async function marketingClientSaid(env: MarketingToolEnv,
     t.from === "client" && squash(t.text).includes(want));
 }
 
-export const NO_YES = "the client's yes is needed: ask the client, then "
-  + "quote their own words from the chat in `clientYes`";
-
-/** The permission line, or null when a claimed yes is not in the chat. */
-export async function marketingPermission(env: MarketingToolEnv,
-  clientYes: string | undefined, standing: string): Promise<string | null> {
-  if (clientYes === undefined) return `client: ${standing}`;
-  return await marketingClientSaid(env, clientYes)
-    ? `client: ${clientYes}` : null;
-}
-
 export type MarketingPictureIn = {
   file: string; name: string; shows: string; source: string;
   from: "walk" | "store" | "video" | "upload"; permission: string;
   width: number; height: number; covered: string[];
   product: string | undefined;
+  /** The print of the bytes the door judged, and the yes it rested on. */
+  print: string; consent?: string | undefined;
 };
 
 /** Keeps the picture as the client's file and records it by name. */
@@ -53,7 +44,8 @@ export async function marketingFilePicture(env: MarketingToolEnv,
   const record = { client: env.run.client, name: p.name, ref: put.ref,
     from: p.from, source: p.source, date: now.instant,
     permission: p.permission, shows: p.shows, width: p.width,
-    height: p.height, covered: p.covered, product: p.product ?? null };
+    height: p.height, covered: p.covered, product: p.product ?? null,
+    print: p.print, ...(p.consent ? { consent: p.consent } : {}) };
   // the same name again is a re-take: it replaces the earlier picture
   const old = await env.ports.store.get(env.run.client, "web-material",
     p.name);

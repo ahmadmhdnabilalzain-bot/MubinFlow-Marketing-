@@ -156,6 +156,9 @@ test('voiceOf: no sound gives null and sends nothing; a film with '
   const job = jobDir(root, 'INT-fal-scribe-test');
   fs.mkdirSync(job, { recursive: true });
   writeCap(job, 1);
+  // the paid answer is kept: in this test's own folder, not the home's
+  const home = process.env.MARKETING_PAID_JOBS;
+  process.env.MARKETING_PAID_JOBS = `${dir}/paid-jobs`;
   const ctx = { job: 'INT-fal-scribe-test', step: 't', role: 'film-editor',
     use: 'video-notes',
     root };
@@ -184,5 +187,7 @@ test('voiceOf: no sound gives null and sends nothing; a film with '
     assert.ok(!seen.some((s) => /api\.elevenlabs\.io/.test(s)));
     const lines = readUsage(job);
     assert.equal(lines.filter((l) => l.provider === 'fal').length, 1);
-  } finally { globalThis.fetch = real; }
+  } finally { globalThis.fetch = real;
+    if (home === undefined) delete process.env.MARKETING_PAID_JOBS;
+    else process.env.MARKETING_PAID_JOBS = home; }
 });

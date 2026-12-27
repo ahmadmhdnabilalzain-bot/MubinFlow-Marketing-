@@ -1,3 +1,7 @@
+import { MARKETING_NO_LIST_SHOWN }
+  from "@payroll/marketing/marketing";
+import { holding }
+  from "../../../packages/marketing/tests/marketing/services/intake-chat-kit";
 import { describe, expect, it } from "vitest";
 import { marketingMemoryHost } from "@payroll/marketing/marketing";
 import { MARKETING_INTAKE_FIELDS } from "@payroll/contract";
@@ -6,6 +10,9 @@ import { memoryRecords, type SearchOrder }
 import { chatAct, noChatReviewer } from "../src/server/chat-run";
 import { siteOf, startSearchFromChat } from "../src/server/search-start";
 import { DIFFERENCE, POSITIONING } from "./positioning-fixture";
+
+// no page here: the test declares that it shows no list
+const shownNone = { shown: MARKETING_NO_LIST_SHOWN };
 
 const at = "2026-12-20T09:00:00.000Z";
 const agent = async () => ({ say: "Thank you." });
@@ -123,7 +130,7 @@ describe("from the chat to a started search order", () => {
             why: "the audit needs it", without: "it is guessed",
             must: true, way: "known", status: "met" }],
           sector: { words: "A home bakery.", id: "food-drink" } });
-      const who = { agent: turn as never, records,
+      const who = { agent: holding(turn as never), records,
         reviewer: async () => ({ enough: true, gaps: [] }) };
       const act = (a: Parameters<typeof chatAct>[2]) =>
         chatAct(ports, who, a);
@@ -133,7 +140,7 @@ describe("from the chat to a started search order", () => {
         service: "search-optimisation",
         text: "everything, in one go. I like example.com/cakes." });
       expect(said).toEqual({ ok: true });
-      expect((await act({ kind: "confirm", client: "c9",
+      expect((await act({ kind: "confirm", ...shownNone, client: "c9",
         service: "search-optimisation",
         text: "Confirmed" })).ok).toBe(true);
       const sent = await act({ kind: "hand-over", client: "c9",

@@ -1,6 +1,7 @@
 // Review of combo-chat (LEDGER 4ro, 4rl): a price said in a form the
 // word list missed, a change that skips its round, and one yes filed
 // twice. Each test fails on the code as merged.
+import { marketingMemoryStore } from "../../src/marketing";
 import { describe, expect, it } from "vitest";
 import {
   marketingComboChat, type ComboAgentTurn, type ComboRecord,
@@ -30,7 +31,8 @@ async function rig(script: ComboAgentTurn[], slow = false) {
   await records.put("combo-order", `${C}/${ID}`, combo);
   let n = 0;
   const chat = marketingComboChat({ records, tries: 1,
-    ports: { clock: { now: async () => ({ ok: true as const,
+    ports: { store: marketingMemoryStore(),
+      clock: { now: async () => ({ ok: true as const,
       instant: "2026-12-20T09:01:00.000Z" }) } } as never,
     agent: async () => { const x = script[Math.min(n++, script.length - 1)]!;
       if (slow) await new Promise((r) => setTimeout(r, 5)); return x; } });

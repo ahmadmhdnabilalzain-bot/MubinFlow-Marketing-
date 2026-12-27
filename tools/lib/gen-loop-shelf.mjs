@@ -17,9 +17,9 @@ function folder(job) {
   return c.dir ?? (c.root && c.job ? jobDir(c.root, c.job) : null);
 }
 
-/** One thing: its id, the task its sheet is written from, the model and
- * the reference files. */
-const keyOf = (job) => sha(JSON.stringify([job.id, job.task,
+/** One thing: its id, its place (with none, the task its sheet is written
+ * from), the model and the reference files. */
+const keyOf = (job) => sha(JSON.stringify([job.id, job.place ?? job.task,
   job.model ?? null, job.shelf?.refs ?? null,
   (job.files ?? []).map((f) => sha(f.bytes ?? String(f)))])).slice(0, 24);
 
@@ -27,9 +27,9 @@ const keyOf = (job) => sha(JSON.stringify([job.id, job.task,
 function file(at, n, { plan, made, faults, status, was }) {
   fs.mkdirSync(at, { recursive: true });
   const to = (end) => path.join(at, `${n}.${end}`);
-  fs.writeFileSync(to("content"), made.content);
+  writeAtomic(to("content"), made.content);
   const files = (made.files ?? []).map((f, i) => {
-    fs.writeFileSync(to(`file${i}`), f.bytes);
+    writeAtomic(to(`file${i}`), f.bytes);
     return f.name;
   });
   const { content, files: _, ...rest } = made;
@@ -48,14 +48,17 @@ function read(at, n) {
   return { ...e, made: { ...e.made, content, files } };
 }
 
-/** Makes counted for `key`, less those that turned out to be tries. */
-function counted(dir, key) {
+/** The count's lines for `key`. */
+function lines(dir, key) {
   const log = path.join(dir, "makes.jsonl");
-  if (!fs.existsSync(log)) return 0;
+  if (!fs.existsSync(log)) return [];
   return fs.readFileSync(log, "utf8").split("\n").filter(Boolean)
-    .map((l) => JSON.parse(l)).filter((l) => l.key === key)
-    .reduce((n, l) => n + (l.tried ? -1 : 1), 0);
+    .map((l) => JSON.parse(l)).filter((l) => l.key === key);
 }
+
+/** Makes counted for `key`, less those that turned out to be tries. */
+const counted = (dir, key) => lines(dir, key)
+  .reduce((n, l) => n + (l.tried ? -1 : 1), 0);
 
 /** The shelf of one job: { take, count(entry), last(), put(n, entry) }. */
 export function shelfOf(job) {
@@ -85,7 +88,10 @@ export function shelfOf(job) {
       const n = take ? counted(dir, key) : 0;
       let filed = null;
       for (let i = n; i > 0 && !filed; i -= 1) filed = read(at, i);
-      return { n, filed };
+      // a make counted and never filed: paid, perhaps, and still owed
+      const owed = n > (filed?.n ?? 0) ? lines(dir, key)
+        .findLast((l) => l.n === n && !l.tried && l.plan) : undefined;
+      return { n, filed, owed };
     },
     put(n, entry) {
       if (take) file(at, n, entry);

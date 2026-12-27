@@ -36,7 +36,9 @@ export default async function Brief({ searchParams }: {
       <Card><CardHeader title={t("vision")} level={2} />
         <p dir="auto" className="app-t-body">{v.vision}</p></Card>
       {v.state === "ready" ? <div className="grid gap-2 sm:grid-cols-2">
-        <form action={approveBrief}><Button type="submit" size="lg" block
+        <form action={approveBrief}>
+          <input type="hidden" name="list" value={v.list} />
+          <Button type="submit" size="lg" block
           data-testid="approve">{t("approve")}</Button></form>
         <Button asChild variant="secondary" size="lg"><Link
           href="/client/chat"><PencilLine size={16} aria-hidden />

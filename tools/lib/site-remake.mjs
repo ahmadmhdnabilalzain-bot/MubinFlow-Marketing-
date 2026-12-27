@@ -18,9 +18,31 @@ const ASK = 'The client asks: ';
 /** How our contact check words what it asks of the copywriter. */
 export const CHECK_ASK = 'Our contact check asks: ';
 
-export const asksOf = (envelope) => list(envelope?.openItems)
+/** An item whose whole words are kept on the talk it names. */
+const ON_TALK = /\(talk ([^)]+)\)$/;
+export const talkOf = (item) => ON_TALK.exec(item)?.[1];
+
+/** The words of an ask: whole, from the talk's record where the item
+ * names one, for an item holds only 300 characters of them. */
+function wordsOf(one, order) {
+  const id = talkOf(one);
+  if (!id) return one;
+  const said = list(order?.contactTalks).find((t) => t.id === id)?.said;
+  if (!said) throw new Error(`no words are kept on talk ${id}`);
+  return said;
+}
+
+/** Who asks, as a writer is told: the client, or our own check. */
+export const askedBy = (ours) => (ours ? CHECK_ASK : ASK);
+
+/** Each ask as its item words it; `ours`: our check's, not the
+ * client's. */
+export const askItems = (envelope) => list(envelope?.openItems)
   .flatMap((o) => [ASK, CHECK_ASK].filter((p) => o.item.startsWith(p))
-    .map((p) => o.item.slice(p.length)));
+    .map((p) => ({ text: o.item.slice(p.length), ours: p === CHECK_ASK })));
+
+export const asksOf = (envelope, order) => askItems(envelope)
+  .map((one) => wordsOf(one.text, order));
 
 /** The waiting document's file, when its source no longer gives it. */
 export function staleFile(fileName, order, wait) {

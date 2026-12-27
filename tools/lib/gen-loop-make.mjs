@@ -4,6 +4,7 @@
 // named fault makes it again, two at most, and the judge who named it
 // reads the new one (made-talk.mjs). The count is written before
 // each call, and what is on file is judged or taken, never bought again.
+import { mostMakes } from "./make-count.mjs";
 import { judgedOnClock } from "./first-judging.mjs";
 import { gated } from "./make-gate.mjs";
 import { rowsFor } from "./gen-loop-part.mjs";
@@ -14,8 +15,8 @@ import { locked } from "./gen-loop-lock.mjs";
 import { HELD_FOR, madeTalk, madeTalkId, NO_MAKE, stopped }
   from "./made-talk.mjs";
 import { shelfOf } from "./gen-loop-shelf.mjs";
+import { letGo } from "./paid-jobs.mjs";
 import { askerOwes } from "./talk-asker.mjs";
-import { mostMakes } from "./make-count.mjs";
 import { unsettled } from "./talk-state.mjs";
 import { neverAccepted, watch } from "./usage-watch.mjs";
 import { UsageRefusal } from "./usage.mjs";
@@ -60,11 +61,14 @@ const allowed = (ctx) => mostMakes(ctx.record.talks.filter((t) =>
   `${t.id}#`.startsWith(`${madeTalkId(ctx.job)}#`)), MOST_MAKES);
 
 /** Counts make `at.n + 1`, then renders it. Null: the vendor never
- * accepted the call, so it is a try and the count is taken back. */
+ * accepted the call, so it is a try and the count is taken back. A make an
+ * earlier run counted and never filed (`at.owed`) is not counted again:
+ * its job is collected. Only where that try was lost is a new one. */
 async function attempt(ctx, shelf, at, steps) {
   const entry = { job: ctx.job.id, n: at.n + 1, of: allowed(ctx),
     at: new Date().toISOString() };
-  shelf.count(entry);
+  const owed = at.owed === entry.n;
+  if (!owed) shelf.count({ ...entry, plan: at.plan });
   // counted before the call: a run that dies in it has spent this make
   const prior = !shelf.take && ctx.part?.waiting?.get();
   if (!shelf.take) {
@@ -76,6 +80,11 @@ async function attempt(ctx, shelf, at, steps) {
   try {
     const made = await watch(sent, () => steps.render(at.plan));
     at.n = entry.n;
+    at.owed = undefined;
+    if (owed && made.after) {
+      at.n += 1;
+      shelf.count({ ...entry, n: at.n, plan: at.plan });
+    }
     return { made };
   } catch (e) {
     if (!neverAccepted(e, sent)) throw e;
@@ -109,13 +118,17 @@ async function buy(ctx, shelf, at, steps) {
   shelf.put(at.filed,
     { plan: at.plan, made: at.made, status: "made", was: at.was });
   ctx.part?.waiting?.put(at);
+  // filed here: the provider's job may be let go
+  if (shelf.take || ctx.part?.waiting) letGo(at.made.paidRecords);
 }
 
 /** Where a run starts: the filed thing, its sheet and its faults. */
 async function start(ctx, shelf, sheet, steps) {
-  const { n, filed } = shelf.last();
+  const { n, filed, owed } = shelf.last();
+  if (owed) return { n: n - 1, owed: n, plan: owed.plan };
   if (!filed) return { n, plan: await steps.fit(sheet) };
   ctx.record.taken = true;
+  letGo(filed.made.paidRecords);
   return { n, plan: filed.plan, made: filed.made, faults: filed.faults,
     filed: filed.n, status: filed.status, was: filed.was };
 }

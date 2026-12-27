@@ -7,7 +7,8 @@ import { talkProblems } from '../lib/talks.mjs';
 import { memoryRecords }
   from '../../packages/worker-service/src/records.ts';
 import { had, ruled } from '../lib/had-testkit.mjs';
-import { SAME, step } from './plant.mjs';
+import { SAME, step, makes, seesNew, walking }
+  from './plant.mjs';
 import { onDisk } from './shelf.mjs';
 
 const LINE = { area: 'product', say: 'It sorts post', page: '1' };
@@ -23,15 +24,20 @@ const seats = (content, fail) => async ({ role, task, system }) => {
   if (role === 'managing-director') {
     return { text: '{"stands":true,"words":"Keep the sheet."}' };
   }
+  // under the walk: the sheet carries the change only where its maker was
+  // told the ruling, and the reader finds nothing lost only in such a sheet
+  const line = walking() ? { ...LINE, say: `${LINE.say}${
+    makes(system, task)}` } : LINE;
   if (role === 'client-onboarding' && !task.includes('found the points')) {
-    return { text: JSON.stringify({ facts: [LINE] }) };
+    return { text: JSON.stringify({ facts: [line] }) };
   }
   if (role === 'client-onboarding') {
     return { text: task.includes('[THE SHEET]')
-      ? JSON.stringify({ facts: [LINE, LOST] }) : had('I have the ruling.') };
+      ? JSON.stringify({ facts: [line, LOST] }) : had('I have the ruling.') };
   }
   if (task.includes('"ruling"')) return { text: had('I have the ruling.') };
-  return { text: content(task) ? '{"lost":[],"wrong":[]}'
+  return { text: (walking() ? seesNew(task) : content(task))
+    ? '{"lost":[],"wrong":[]}'
     : JSON.stringify({ lost: [LOST], wrong: [] }) };
 };
 

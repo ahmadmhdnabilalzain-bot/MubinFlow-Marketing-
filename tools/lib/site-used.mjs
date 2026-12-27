@@ -9,6 +9,7 @@ import { later } from './talk-outcome.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
+import { askOrSilent } from './talk-ask.mjs';
 import { PRODUCER } from './site-doc-frame.mjs';
 import { askerSigns } from './hand-over-round.mjs';
 import { fileSource, replaced, sourceRemake, unmade }
@@ -132,15 +133,21 @@ function idFor(talks, source, agent, doubt) {
     ?? (all.length ? `${base}#${all.length + 1}` : base);
 }
 
+/** What the note of a hand-over says: no dispute of anyone's. */
+const noteAbout = (source, agent) => `${source.at} was handed to ${agent}.`;
+
 /** The producer's sentence, on the order as that hand-over's confirmed
- * talk: delivery does not ask for it again. */
+ * talk: delivery does not ask for it again. A note a stopped run left
+ * half filed is finished. */
 async function onOrder(ctx, agent, source, words) {
   const talks = ctx.order.talks ??= [];
-  if (talks.some((t) => t.id === handOver(source, agent))) return;
+  const had = talks.find((t) => t.id === handOver(source, agent));
+  if (had && (had.state === 'confirmed'
+    || had.question !== noteAbout(source, agent))) return;
   return settle(talks, { id: handOver(source, agent), channel: 'hand-over',
     opener: agent, answerer: source.maker, save: ctx.save, event: 'opener',
     material: () => source.text,
-    about: `${source.at} was handed to ${agent}.`,
+    about: noteAbout(source, agent),
     read: async () => ({ settled: true, words }),
     again: async () => LATER });
 }
@@ -186,7 +193,12 @@ async function makerSays(ctx, source, t) {
 const openDoubt = (talks, source, agent) => {
   const base = handOver(source, agent);
   return talks.find((t) => t.state !== 'confirmed'
+    && t.question !== noteAbout(source, agent)
     && (t.id === base || t.id.startsWith(`${base}#`)));
+};
+
+const readable = (text) => {
+  try { return verdictOf(text); } catch { return undefined; }
 };
 
 /** The doubt to the source's maker and back until the producer confirms
@@ -208,10 +220,11 @@ async function talked(ctx, agent, source, doubt) {
     channel: 'hand-over', opener: agent, answerer: source.maker,
     about: doubt, save: ctx.save, material: () => source.text,
     again: (_q, now) => makerSays(ctx, source, now),
-    read: async (t) => (disowned(t) ? LATER
-      : verdictOf(await say(ctx, agent, 'used-read',
-        `${heard(source, t)}\n\nAnswer one JSON object: {"settled":`
-        + `true|false,"words":"…"}. ${holds('approval', 'change')}`))),
+    // neither settled nor open is no answer: asked again, then held
+    read: async (t) => (disowned(t) ? LATER : askOrSilent(t, t.asker,
+      () => say(ctx, agent, 'used-read', `${heard(source, t)}\n\nAnswer `
+        + 'one JSON object: {"settled":true|false,"words":"…"}. '
+        + holds('approval', 'change')), readable, ctx.save)),
     act,
     ...bossTalk((role, step, task) => say(ctx, role, `used-${step}`,
       task)) });
