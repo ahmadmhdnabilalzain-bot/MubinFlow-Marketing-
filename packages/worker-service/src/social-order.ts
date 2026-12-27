@@ -38,7 +38,7 @@ import { freeChange, hoursSince, reminderDue, silenceApproves }
 import { leftOutLine, socialLine } from "./social-order-lines";
 import { noteChange, promised } from "./social-promise";
 import {
-  monthSilence, moveLate, showMonth, startMaking, watchWindow,
+  monthSilence, moveIfLate, moveLate, showMonth, startMaking, watchWindow,
 } from "./social-month";
 import type {
   ClientAct, PieceState, SocialFacts, SocialOrderPorts, SocialPiece,
@@ -77,6 +77,7 @@ async function takeAct(c: Ctx, a: ClientAct) {
     && x.status === "waiting");
   if (!p) await busy(c, a);
   if (p && a.kind === "approve") {
+    await moveIfLate(c, p);
     p.status = "approved"; p.approvedBy = "client";
     p.approvedAt = c.at;
     if (p.awaitsYes) await yesGiven(c, p);
@@ -371,7 +372,7 @@ async function one(c: Ctx) {
 }
 
 /** The owner's test order (4wr): one piece, then the owner's word.
- * No month window, no silence, no slot moves. */
+ * No month window and no silence; a yes after the slot moves it once. */
 async function oneByOne(c: Ctx, f: SocialFacts, was: boolean) {
   await releaseHeld(c, { carry: carryAndShow,
     change: async (p) => { await reviseOne(c, p); } });

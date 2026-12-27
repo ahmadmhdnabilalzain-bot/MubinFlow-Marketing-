@@ -7,6 +7,7 @@ import { queueClientMessage } from "./client-messages";
 import type { JobEnv, JobRan } from "./jobs";
 import type { JobRow } from "./jobs-table";
 import { isSocialClosed, SOCIAL_ORDER } from "./social-order-close";
+import { nextFreeSlot, slotOn } from "./social-calendar";
 import { socialLine, type Words } from "./social-order-lines";
 import type {
   PieceState, SocialOrderPorts, SocialPiece, SocialRecord,
@@ -99,9 +100,21 @@ export const slots = (p: PieceState) =>
 export const previewOf = (c: Ctx, p: PieceState) =>
   `/client/chat?piece=${c.order}/${p.id}`;
 
+/** The day the client is shown is the day the post is booked for: it
+ * has that day's slot, and one new day when that slot has passed. */
+export function booked(c: Ctx, p: PieceState) {
+  if (!p.publishAt) Object.assign(p, slotOn(p,
+    c.rec.pieces.indexOf(p), c.rec.best));
+  if (Date.parse(p.publishAt!) > Date.parse(c.at)) return;
+  Object.assign(p, nextFreeSlot(p, c.rec.pieces, c.at, c.rec.best),
+    { moved: (p.moved ?? 0) + 1 });
+  keepStory(c.rec, p);
+}
+
 /** Shows a piece to the client: the preview mail, at once (4ry). */
 export async function show(c: Ctx, p: PieceState, line?: Line) {
   if (p.standIn) return;
+  booked(c, p);
   p.status = "waiting"; p.shownAt = c.at; p.reminded = false;
   delete p.told;
   delete p.from;

@@ -111,12 +111,21 @@ const search: Kind = { ...flow,
     return next.who === "client" ? client(o.shownAt) : stuck(next.id);
   } };
 
-/** An approved post wakes its order at its own due time; no other does. */
+/** A post wakes its order at its own time, approved or handed to the
+ * publisher; after the posts, the report does. A post not yet approved is
+ * the client's turn. */
 const schedule: Kind = { ...flow, unpaid: () => false, held: (r, now) => {
   const o = r as unknown as ScheduleState;
-  const due = Object.entries(o.planned ?? {}).some(([id, p]) => !o.sent?.[id]
-    && o.approvals?.[id] && Date.parse(p.publishAt) > now);
-  return due ? clear : stuck(o.step);
+  const posts = Object.entries(o.planned ?? {});
+  const due = posts.some(([id, p]) => (o.sent?.[id] ? !o.sent[id].seen
+    : o.approvals?.[id]) && Date.parse(p.publishAt) > now);
+  if (due) return clear;
+  const asked = posts.find(([id]) => !o.sent?.[id] && !o.approvals?.[id]
+    && o.shownAt?.[id]);
+  if (asked) return client(o.shownAt![asked[0]]);
+  const report = o.reportAt && Date.parse(o.reportAt) > now
+    && posts.every(([id]) => o.sent?.[id]);
+  return report ? clear : stuck(o.step);
 } };
 
 /** Every order a client can buy. A logo order is kept as a website's. */

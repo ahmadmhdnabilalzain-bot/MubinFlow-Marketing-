@@ -1,10 +1,8 @@
 // Whose turn it is when pieces go one at a time (LEDGER 4wr): the order
 // waits for the client's word on a piece they were shown, never for one
 // held on our side. That one is stepped over, and when it is released it
-// takes the next free turn, on a day still ahead.
-import { gulfDay } from "./social-calendar";
-import { keepStory, save, show, type Ctx } from "./social-order-ctx";
-import { nextFreeSlot } from "./social-month";
+// takes the next free turn.
+import { save, show, type Ctx } from "./social-order-ctx";
 import type { PieceState } from "./social-order-types";
 
 /** Its script is with the client, or approved and being made. */
@@ -32,23 +30,12 @@ export const turnTaken = (pieces: readonly PieceState[]) => pieces.some(
 export const madeSoFar = (c: Ctx) => c.rec.pieces.length
   + (c.rec.notMade ?? []).filter((x) => x.part === undefined).length;
 
-/** A piece that was held keeps its day while it is ahead; past it, it
- * moves as any late post does. */
-function dated(c: Ctx, p: PieceState) {
-  if (p.checkedAt === undefined || (p.publishAt
-    ? p.publishAt > c.at : p.day >= gulfDay(c.at))) return;
-  const slot = nextFreeSlot(p, c.rec.pieces, c.at, c.rec.best);
-  Object.assign(p, slot, { moved: (p.moved ?? 0) + 1 });
-  keepStory(c.rec, p);
-}
-
 /** Shows the oldest piece waiting its turn, once nobody else's word is
  * awaited. */
 export async function showNext(c: Ctx) {
   if (c.rec.pieces.some(unanswered)) return;
   const p = c.rec.pieces.find(queued);
   if (!p) return;
-  dated(c, p);
   // a video made again is a new message, not the first one repeated
   await show(c, p, p.revised > 0 ? "revised" : "preview");
   await save(c);
