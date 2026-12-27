@@ -85,6 +85,10 @@ const proof = (name) => fileURLToPath(new URL(`./proof/${name}`,
 export const PROOFS = [
   part('proof-website-order', ['node', proof('website-order.mjs')], 120,
     { list: true }),
+  // the built app on its own Postgres: kills, outage, a deploy
+  part('proof-real-server', ['node', fileURLToPath(new URL(
+    '../real-server/rs-run.mjs', import.meta.url)), '.'], 40,
+  { list: true }),
   part('proof-random-pauses', ['node', proof('pauses.mjs')], 90,
     { list: true }),
   part('proof-social-forty', ['node', proof('social-forty.mjs')], 60,
