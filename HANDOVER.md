@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-27T07:02Z (lead). Owner: "Update handover every 30 minutes"
+Updated: 2026-12-27T07:35Z (lead). Owner: "Update handover every 30 minutes"
 and, at 06:08Z: "Update handover fully so that the next session continues
 directly without me repeating myself on any of the stuff we discussed".
 
@@ -91,33 +91,33 @@ typecheck are green and no reader's NO stands; check.yml on core; the tools
 reviewer reads the 58 once; the lead's proof on that exact version
 (decisions file, "Proof"); pull request; main; the same proof there.
 
-Rows, 07:02Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
-- OWNER, 01:15Z: "You have 2 hours max to solve step 2"; 01:17Z, going
-  to sleep for 6 hours: "expecting all 5 tasks to be done fully the way i
-  requested" (5eg). 03:15Z was not met. Table of five on waking.
-- Nobody asks them anything while they sleep; nothing is waiting on them.
+Rows, 07:35Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
+- OWNER, 01:17Z: "expecting all 5 tasks to be done fully the way i
+  requested" (5eg). Not met. Table of five given 07:21Z: task 1 done, 2 to
+  5 not. ASKED ONCE MORE 07:21Z: one Fable session that only reads? No
+  answer yet; do not act on it, do not repeat it.
 - COURSE: a part goes onto core after its reader's YES; mends follow as
   small commits ON core; tests run once, on the joined line.
-- core: closed-loop 75047606 (push H): web build 0, typecheck 2 errors,
-  both in tests, by the lead. GitHub: 52065651607 on G (red), 52068555619
-  on H waits behind it. Push I (7 parts) is in its gate.
-- FOR J, all YES: told-walk 0a799878, no-paid-repeat 008173c2, talks-d
-  eadbda30, talks-release e70cc612, seen-words 33d02699, people/lock
-  098777ab, talks-k-person 4d5dffe6; client-yes-b 9e67774a (joined).
-  Tests: core-reds f5140d55, journey-legs 954b039f, paid-collected
-  ce0bc64c.
-- With readers: may-lift-b 2f02ee24, film-watched 37e2038b, told-walk
-  a5248b00, adjust-round 61fb2c7f, silent-talks 3ee59131.
-- MENDING: outcomes, ads-silent, page-fresh, contact-check, app-core-join,
-  lost-answer, talks-release's client lines, two silent-seat ends.
-- Tests changed by step 2: step2-tests-list b8c8ba84.
+- core: closed-loop 1161cee3 (push I): typecheck 0, web build 0, by the
+  lead. Reader's runs on it: website orders en, ar and refused-until-ruled
+  delivered. GitHub: 52073410789 on I.
+- PUSH J (list closes 07:40Z), all YES: told-walk 0a799878, no-paid-repeat
+  008173c2, talks-d eadbda30, talks-release e70cc612, seen-words 33d02699,
+  talks-k-person 41434eea, client-yes-b 11132525, ads-silent 50dae241,
+  film-watched a01b34a3. Tests: core-reds e6b7de36, h-reds 99a75efd,
+  journey-legs f15232a7, paid-collected ce0bc64c.
+- PUSH K, with readers: app-core-join 24cb436a (the team's page), told-walk
+  4a31aa1f, may-lift-b 1f93dfd2 (outcomes inside), one-row-n 1554e1df,
+  silent-judge 8a773c67, silent-talks 417724ab, contact-check aa689831.
+- MENDING: silent seats (website; logo, search, ads being measured),
+  lost-answer f3c16104, adjust-round, ads dates, page-fresh, client lines
+  about a delay, team notices in Postgres, a card bought twice when cut.
+- PROOF runner: w-prove f125876f. Tests changed: step2-tests-list
+  edab0d6c.
 - GOING LIVE: a new client stops before the tiers, set-up done or not;
   every ready-made social design is held until judged again (4op).
-- fourth: fourth-join c96d7307, apart, after step 2 is on main; add
-  claude/w-road-documents. task 4: every-task 4c2ae234, by its report
-  712 tasks, 0 without an agent; after step 2.
-- Void: 6e5da063, 73c30b2b, 531967a1, 4e1b5e06, 47ed28e7, 1d7890cc,
-  4996eae0, f6a1dea5 alone; w-held-answers; failed-reads 0b17e16a.
+- fourth: fourth-join c96d7307, after step 2 is on main; add
+  claude/w-road-documents. task 4: every-task 4c2ae234, after step 2.
 Never `w-talks-d` 8a7df82c, never talks-l9 e6a5ca43 (it breaks the
 late-photo ruling: fourth merge, its last words say how).
 Fourth merge, new: the adjustment calls of build-review have no caller.
