@@ -147,8 +147,8 @@ export async function main(argv) {
     if (out.skipped) { console.log(`${row.id}: skipped, ${out.skipped}`);
       continue; }
     const v = out.v;
-    holdJudged({ dir: path.join(LAB, 'verdicts'), job: JOB, kind: 'look',
-      subject: row.id }, v.talk);
+    await holdJudged({ dir: path.join(LAB, 'verdicts'), job: JOB, kind: 'look',
+      subject: row.id }, v.talk, dep.seats);
     console.log(`${row.id} r${a.round}: ${v.outcome}; ours `
       + `${v.oursOverall} originality ${v.oursOriginality} vs `
       + `${v.rivalOriginality}; falls ${v.falls.map((f) =>

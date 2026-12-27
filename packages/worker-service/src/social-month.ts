@@ -172,7 +172,8 @@ export function nextFreeSlot(p: PieceState, all: readonly PieceState[],
 }
 
 /** A piece not approved by its slot is not published: it moves to the
- * next free slot and the client is told. */
+ * next free slot. The client is told only of a post they were shown: one
+ * never made was never theirs to approve. */
 export async function moveLate(c: Ctx) {
   for (const p of c.rec.pieces) {
     if (p.status === "approved" || !p.publishAt
@@ -183,6 +184,7 @@ export async function moveLate(c: Ctx) {
     Object.assign(p, s, { storyAt: new Date(Date.parse(s.publishAt)
       + 120 * 60_000).toISOString() });
     keepStory(c.rec, p);
+    if (!p.shownAt) continue;
     await tell(c, `${p.id}/moved/${p.moved}`, "stage", socialLine(
       "slot-moved", { day: was, platform: p.platform, to: s.day,
         time: s.time }), monthLink(c));
