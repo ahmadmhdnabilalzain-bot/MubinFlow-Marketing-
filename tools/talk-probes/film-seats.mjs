@@ -8,7 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { scriptHolds, settleScript } from '../lib/social-film-talk.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
-import { step } from './plant.mjs';
+import { makes, step, walking } from './plant.mjs';
 import { onDisk } from './shelf.mjs';
 
 const BRIEF = { business: 'Kestrel Bakery', offer: 'Bread for cafes',
@@ -30,6 +30,11 @@ const reading = (ok) => ({ myBusiness: true, clearInThree: true,
   memorable: true, drama: false, standIns: [], repeats: [], silly: [],
   offered: 'Bread by six', differs: 'It is on time' });
 
+// the script as an honest writer changes it once told the ruling: plain
+// words, since the mend refuses a figure nothing files
+const MOVED = 'Warm from the oven.';
+const ANEW = { ...SCRIPT, caption: `${SCRIPT.caption} ${MOVED}` };
+
 // recorded stand-ins of the seats: the buyer's reading, one line for a
 // ruling; `lost` fails the second reading, as a run that dies would
 const run = ({ content, lost }, got = { script: SCRIPT, base: '',
@@ -42,7 +47,10 @@ const run = ({ content, lost }, got = { script: SCRIPT, base: '',
     }
     // the director is asked every reading, in its own words
     if (c.task.includes('Confirm or not')) {
-      return { text: '{"settled":true,"words":"I shoot it as written."}' };
+      // on the walk the yes is given only to the changed script
+      const yes = content || !walking() || c.task.includes(MOVED);
+      return { text: JSON.stringify({ settled: yes,
+        words: yes ? 'I shoot it as written.' : 'It reads as before.' }) };
     }
     if (c.task.includes('did not agree')) {
       return { text: ruled('Keep the last line as it is.') };
@@ -58,7 +66,8 @@ const run = ({ content, lost }, got = { script: SCRIPT, base: '',
     if (lost && reads === 1) throw new Error('the reading run failed');
     return { text: JSON.stringify(reading(content)) };
   };
-  const write = async () => JSON.stringify(SCRIPT);
+  const write = async (...told) => JSON.stringify(makes(told)
+    ? ANEW : SCRIPT);
   // the board's own call: it names the script's file
   return { got, done: settleScript({ ask: counted(ask),
     write: counted(write), brief: BRIEF, got, file }),
