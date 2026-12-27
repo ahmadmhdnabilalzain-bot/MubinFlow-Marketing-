@@ -182,7 +182,7 @@ describe("a silent seat on a search order", () => {
     await r.run(0, 2 * DAY);
     const o = await r.order();
     expect(o.done).toContain("monthly-report");
-    expect(o.log.join(" ")).toMatch(/AI/);
+    expect(o.log.join(" ")).toContain("check could not be made");
     expect(await open(r)).toHaveLength(1);
   });
 
