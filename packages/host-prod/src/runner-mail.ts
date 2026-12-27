@@ -11,6 +11,7 @@
 // unknown. Quiet hours (22:00 to 08:00 in the Gulf) hold all but a
 // site going live and an alert to our own team. The address is never written
 // to a log, only its hash.
+import { apart } from "./each-record";
 import { createHash } from "node:crypto";
 import { quietAt } from "@payroll/marketing-notify";
 import type { SqlRunner } from "@payroll/marketing-host-pg";
@@ -145,7 +146,10 @@ Promise<DrainOut> {
   // held and waiting rows take no place: the limit is on attempts
   for (const r of rows.rows) {
     if (out.sent + out.failedTry >= LIMIT) break;
-    await one(h, t, String(r.key), parse<Row>(r.value), out);
+    const id = String(r.key);
+    const client = /"client"\s*:\s*"([^"]+)"/.exec(String(r.value))?.[1];
+    await apart(h, client, { kind: "mail", id }, () =>
+      one(h, t, id, parse<Row>(r.value), out));
   }
   const c = await mailCounts(h.db);
   out.queued = c.queued; out.failed = c.failed;

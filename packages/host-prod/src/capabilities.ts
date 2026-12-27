@@ -6,6 +6,7 @@
 // state. Where the pages state none for an account, the row of the
 // operator's limit stands in its place, and says so; with neither, the
 // worker holds the action (`no-limit-known`) and does not guess.
+import { marketingApart } from "@payroll/marketing/marketing";
 import type { MarketingCapability } from "@payroll/contract";
 import type {
   MarketingConnector, MarketingStore,
@@ -104,11 +105,14 @@ export async function resyncPlatform(c: MarketingConnector,
   if (!all.ok) return 0;
   let n = 0;
   for (const client of all.clients) {
-    const conn = await store.get(client, "connection", platform);
-    if (conn.ok && conn.record.state === "linked") {
-      await syncRows(c, store, client, platform, limitOf);
-      n += 1;
-    }
+    await marketingApart({ store, now: () => new Date().toISOString(),
+      holder: client }, client, { kind: "rows", id: platform }, async () => {
+      const conn = await store.get(client, "connection", platform);
+      if (conn.ok && conn.record.state === "linked") {
+        await syncRows(c, store, client, platform, limitOf);
+        n += 1;
+      }
+    });
   }
   return n;
 }
