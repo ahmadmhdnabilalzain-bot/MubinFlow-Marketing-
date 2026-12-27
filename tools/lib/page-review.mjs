@@ -25,6 +25,7 @@ import { buildMark, CannotSay, pageCannot, pageMet, pageOwed, pageRuleFirst,
   waitingReview }
   from './page-review-talk.mjs';
 import { withUsage } from './usage.mjs';
+import { askJudge } from './silent-judge.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const LEAST = 3;
@@ -146,7 +147,19 @@ async function review(ctx, order) {
   if (!verdict) {
     const got = pageReferences(barFor(order), ctx.deps);
     if (got.got.length < LEAST) return { wait: tooFew(got.got.length) };
-    verdict = await judge(ctx, got, metered(ctx));
+    // a silent reviewer is no try: the clock asks again (silent-judge)
+    const asked = await askJudge({ file: ctx.file, job: ctx.jobNumber,
+      matter: `page-review:silent:${stamp}`, seat: 'creative-director',
+      what: 'page review' }, (heard) => {
+      const own = { ...ctx, deps: { ...ctx.deps,
+        ask: heard(ctx.deps.ask) } };
+      return judge(own, got, metered(own));
+    });
+    if (asked.silent) {
+      return { wait: { ok: false, code: 'not-connected',
+        message: `page review: held: ${asked.silent}` } };
+    }
+    verdict = asked.got;
   }
   // a ruling owed is met only when the reviewer says so of this build
   const ruled = verdict.outcome === 'pass'
