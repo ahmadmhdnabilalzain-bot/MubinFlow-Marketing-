@@ -19,6 +19,15 @@ export const FORMAT = "marketing-host-file/1";
 
 const held = new Set<string>();
 
+const CHECKOUT_JOBS = fileURLToPath(new URL("../../../jobs",
+  import.meta.url));
+
+/** True for a test run that would open our own filed jobs. */
+async function testsOurJobs(folder: string): Promise<boolean> {
+  return Boolean(process.env["NODE_TEST_CONTEXT"] || process.env["VITEST"])
+    && inside(await realish(CHECKOUT_JOBS), folder);
+}
+
 const exists = (p: string) => stat(p).then(() => true, () => false);
 
 async function repoRootOf(from: string): Promise<string | null> {
@@ -117,6 +126,10 @@ export type Held = { path: string; release(): Promise<void> };
 export async function takeFolder(folder: string, allowInside: boolean):
 Promise<MarketingAnswer<{ held: Held }, FolderCode>> {
   const path = await realish(folder);
+  if (await testsOurJobs(path)) {
+    return marketingRefuse("inside-repository",
+      `a test run never opens a store in the checkout's jobs/: ${path}`);
+  }
   if (!allowInside && await underRepository(path)) {
     return marketingRefuse("inside-repository",
       "a host folder is never inside the repository");

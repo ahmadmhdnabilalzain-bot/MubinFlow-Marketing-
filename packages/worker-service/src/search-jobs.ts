@@ -9,6 +9,7 @@ import {
 } from "@payroll/marketing/marketing";
 import {
   changeMark, restMinutes, tellDelay, tellStillTrying, talkAnswered,
+  tellWithTeam, WEEK_AT,
   unchanged,
 } from "./stops";
 import { clearMatter, FREES, spendMark, stoppedMatter }
@@ -230,6 +231,10 @@ async function weekly(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
  * are. */
 async function tellStop(e: JobEnv, o: SearchOrder, at: string) {
   const key = `delay/search/${o.id}`;
+  // the same count as a job's: three failures, then one a rest
+  if ((o.stops ?? 0) + 3 >= WEEK_AT) {
+    return tellWithTeam(e, o.client, key, at);
+  }
   if (o.stops) {
     return tellStillTrying(e, o.client, `${key}/still`, at,
       marketingClientLine("delay.work").en);

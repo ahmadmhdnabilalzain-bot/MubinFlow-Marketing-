@@ -18,14 +18,14 @@ describe("the website order's wiring", () => {
     const e = { client: "c1", order: "o1", at: "2026-12-20T09:00:00Z",
       event: { id: "evt_1", amountFils: 100 } };
     expect(await recordVerifiedPayment(db, e)).toBe(true);
-    expect(await applyPayments(db, filesIn(dir))).toEqual([]);
+    expect(await applyPayments(await host(db), filesIn(dir))).toEqual([]);
     const kept = await db.query("select count(*) n from host_kv where "
       + "area = 'paid-events'");
     expect(Number(kept.rows[0]!.n)).toBe(1);
     fs.mkdirSync(path.join(dir, "c1"));
     fs.writeFileSync(path.join(dir, "c1", "order.json"),
       JSON.stringify({ orderId: "o1", payments: [] }));
-    expect(await applyPayments(db, filesIn(dir))).toEqual(["c1"]);
+    expect(await applyPayments(await host(db), filesIn(dir))).toEqual(["c1"]);
     const after = await db.query("select count(*) n from host_kv where "
       + "area = 'paid-events'");
     expect(Number(after.rows[0]!.n)).toBe(0);
