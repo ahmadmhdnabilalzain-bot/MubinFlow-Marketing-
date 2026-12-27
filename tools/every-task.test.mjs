@@ -132,7 +132,7 @@ test('every kind of source is read', () => {
   for (const k of ['document-make', 'website-step', 'clock-job', 'talk',
     'runner-step', 'queue-kind', 'order-machine', 'tool', 'seat-call',
     'held-row', 'seat-matter', 'client-message', 'person-step',
-    'support-topic', 'web-action', 'web-route', 'billing']) {
+    'support-topic', 'web-action', 'web-route', 'billing', 'client-action']) {
     assert.ok(kinds.has(k), `no task of kind ${k}`);
   }
 });

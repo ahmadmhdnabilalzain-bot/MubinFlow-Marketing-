@@ -60,6 +60,9 @@ export const KINDS: Record<string, L> = {
     + "second amount with them, then tell them what was done",
     "دفع العميل مرتين لطلب واحد. رتبوا أمر المبلغ الثاني معه ثم أبلغوه "
     + "بما تم"),
+  "client-asks-to-stop": l("A client asks us to stop. Read their words. "
+    + "Nothing has been cancelled or refunded", "عميل يطلب إيقاف العمل. "
+    + "اقرأوا كلامه. لم يُلغَ شيء ولم يُرد أي مبلغ"),
   "price-not-set": l("A client is ready to pay and no price is set. "
     + "Nothing was charged. Set the price, then tell the client",
     "عميل جاهز للدفع ولم يُحدَّد السعر. لم يُخصم أي مبلغ. حدّدوا السعر "
