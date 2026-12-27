@@ -11,12 +11,18 @@ import { looksRealDoor, shotsLookMade }
   from '../lib/social-genfilm-people.mjs';
 import { FORM } from '../lib/talk-say.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
-import { reading, step } from './plant.mjs';
+import { makes, reading, step } from './plant.mjs';
+
+/** The change each folder's maker was told of; the takes after carry it. */
+const owed = new Map();
 
 /** `real(n)`: whether the judge believes take n. */
 async function run(real, takes, kept, from = 1) {
   const dir = kept ?? fs.mkdtempSync(path.join(os.tmpdir(), 'talk-people-'));
   let take = 0;
+  // the take in hand carries the change only where the road handed the
+  // ruling to whoever makes it, and the judge believes that take
+  let changed = '';
   const ask = counted(async (c) => {
     if (c.task.startsWith(TALK_FORM.rule)) return {
       text: ruled('Use no person.') };
@@ -24,7 +30,7 @@ async function run(real, takes, kept, from = 1) {
     if (c.task.startsWith(FORM.confirm)) {
       return { text: '{"settled":true,"words":"This take is real."}' };
     }
-    return { text: JSON.stringify({ believed: real(take),
+    return { text: JSON.stringify({ believed: real(take) || Boolean(changed),
       change: 'the skin is waxy' }) };
   });
   const watch = reading(counted(async () => ({ youngest: 40,
@@ -38,7 +44,9 @@ async function run(real, takes, kept, from = 1) {
   const mine = !kept;
   try {
     for (take = from; take <= takes; take += 1) {
-      fs.writeFileSync(file, `take ${take}`);
+      changed = owed.get(dir) ?? makes(said);
+      if (changed) owed.set(dir, changed);
+      fs.writeFileSync(file, `take ${take}${changed}`);
       // the film road names each shot's talk before the look
       said.push(await shotsLookMade([{ id: 's1', file, seconds: 5,
         talk: 'film s1' }], d));
