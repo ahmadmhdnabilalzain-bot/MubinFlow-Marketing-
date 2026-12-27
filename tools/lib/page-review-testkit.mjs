@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { lifting } from './had-testkit.mjs';
 import { pageReviewStep } from './page-review.mjs';
 import { POINTS } from './page-review-verdict.mjs';
 
@@ -71,8 +72,13 @@ export const run = async (file, ours, talk) => {
   return { done, filed, order: JSON.parse(fs.readFileSync(file, 'utf8')) };
 };
 
-/** The talk's seats: the manager lets it stand; `yes`: both confirm. */
-export const seats = { yes: false, door: async ({ task }) => ({
-  costUsd: 0, model: 'judge-test', text: task.includes('--- the ruling')
-    ? JSON.stringify({ confirmed: seats.yes, words: 'I have it.' })
-    : '{"stands":true,"words":"It stands."}' }) };
+const ruledText = (task) => (task.includes('--- the ruling')
+  ? JSON.stringify({ confirmed: seats.yes, words: 'I have it.' })
+  : '{"stands":true,"words":"It stands."}');
+
+/** The talk's seats: the manager lets it stand; `yes`: both confirm; asked
+ * to name the faults of what stands, both name each as `kind`: hard unless a
+ * test says otherwise. */
+export const seats = { yes: false, kind: 'defect', door: async ({ task }) => ({
+  costUsd: 0, model: 'judge-test',
+  text: lifting(task, seats.kind) ?? ruledText(task) }) };
