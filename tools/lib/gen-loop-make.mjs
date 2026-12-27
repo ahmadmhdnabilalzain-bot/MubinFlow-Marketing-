@@ -229,8 +229,9 @@ async function madeAndJudged(ctx, shelf, sheet, steps) {
   // paid door waits for it or collects it, and never buys it twice
   // (a holder that died with nothing at the door has spent the take)
   if (at.open) {
-    if (alive(at.open) || askedAt(placeOf(ctx, at.n),
-      ctx.ports.folder?.dir)) {
+    // with no folder of its own the door cannot be looked at: ask again
+    if (alive(at.open) || !ctx.ports.folder?.dir
+      || askedAt(placeOf(ctx, at.n), ctx.ports.folder.dir)) {
       at.owed = at.n;
       at.n -= 1;
     }
