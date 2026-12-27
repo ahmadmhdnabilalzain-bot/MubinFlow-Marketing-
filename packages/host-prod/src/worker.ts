@@ -14,6 +14,7 @@ import {
   createService, spendGates, supportHook, type JobPorts,
 } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
+import { heldDoors } from "./held-doors";
 import { hostId } from "./host-id";
 import { pgRecords } from "./kv";
 import { pause } from "./pause";
@@ -34,6 +35,7 @@ const MIN = 60_000;
 export async function putPasses(h: ProdHost, now = h.time.ms()) {
   await releasePaidHeld(h.db, () => now,
     spendGates(h.ports.store, () => now).unit);
+  await heldDoors(h);
   const slot = new Date(now).toISOString();
   await h.queue.enqueue({ client: "host", kind: "alert-pass",
     key: `alert:${slot.slice(0, 16)}` });
