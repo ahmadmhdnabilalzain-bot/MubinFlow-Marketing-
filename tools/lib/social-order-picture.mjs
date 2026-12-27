@@ -45,11 +45,7 @@ const whole = (b) => (b.subarray(0, 4).toString('hex') === PNG
 /** `paidFor(file, make)`: the real picture kept at `file`, else made and
  * kept; a stand-in is never kept. */
 async function paidFor(file, make) {
-  const had = boughtBytes(file, 'kept picture', null);
-  if (had && !whole(had)) {
-    throw new Error(`unreadable: the kept picture ${file} cannot be read `
-      + '(it is not whole)');
-  }
+  const had = boughtBytes(file, 'kept picture', null, whole);
   if (had) return { bytes: had, standIn: false };
   const r = await make();
   if (!r.standIn) keepBought(file, r.bytes);
