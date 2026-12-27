@@ -9,6 +9,7 @@ import { writeCap, withUsage } from './lib/usage.mjs';
 import { generateWith } from './lib/gen-loop-ports.mjs';
 import { answeredMedia, command, hasFile, hasSound }
   from './lib/paid-answers.mjs';
+import { endSilentAsks } from './lib/ask-over.mjs';
 import { HAVE_ASK, RULE_ASK } from './lib/talks.mjs';
 import { FORM } from './lib/talk-say.mjs';
 import { readAnswer } from './lib/gen-loop-answer.mjs';
@@ -259,3 +260,17 @@ test('a seat with no answer keeps its mark: asked twice, then its clock',
     t.mock.timers.setTime(Date.parse('2026-12-09T06:00:00Z'));
     for (const one of asks) assert.equal((await spent(one))[0], 1);
   });
+
+test('a silent ask ended at delivery is never asked again', async () => {
+  fs.rmSync(path.join(dir, 'back'), { force: true });
+  const one = () => command(() => ask({ task: 'SILENT cake.' }));
+  for (let n = 0; n < 2; n += 1) {
+    await assert.rejects(one(), { noAnswer: true });
+  }
+  endSilentAsks(path.join(process.env.MF_JOBS_ROOT, 'internal',
+    'INT-kept'));
+  fs.writeFileSync(path.join(dir, 'back'), '');
+  const was = bought();
+  await assert.rejects(one(), (e) => Boolean(e.held));
+  assert.equal(bought(), was);
+});

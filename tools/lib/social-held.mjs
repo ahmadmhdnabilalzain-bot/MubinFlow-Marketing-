@@ -4,7 +4,8 @@
 import { faceAnswered } from './social-set-face.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileHeldIn, rowGoneIn } from './held-file.mjs';
+import { fileHeldIn } from './held-file.mjs';
+import { endSilentAsks } from './ask-over.mjs';
 import { changeRows, openRows, orderRows } from './held-rows.mjs';
 import { sweepHeld } from './held-sweep.mjs';
 import { writeAtomic } from './atomic-write.mjs';
@@ -44,15 +45,9 @@ export function dropRows(dir, job, piece) {
   }
 }
 
-/** The order is delivered: a paid ask still waiting for its seat in the
- * job's folder `dir` is asked by nobody again, so its row goes. */
-export function askedRowsOver(dir) {
-  const file = path.join(dir, 'held.json');
-  if (!fs.existsSync(file)) return;
-  for (const r of JSON.parse(fs.readFileSync(file, 'utf8'))) {
-    if (r.matter?.startsWith('answer ')) rowGoneIn(dir, r.matter);
-  }
-}
+/** The order is delivered: the asks a silent seat left waiting in the
+ * job's folder `dir` are ended (ask-over.mjs); every other row stays. */
+export const askedRowsOver = (dir) => endSilentAsks(dir);
 
 /** The answer to a row's alarm: its talk reopened, the row taken away. */
 export async function releasePiece(dir, job, said) {

@@ -144,6 +144,8 @@ function filed(s, dir, print, free, renew, c) {
   let rec = fs.existsSync(file) ? onFile(file) : null;
   if (rec?.state === 'sent') rec = diedAsking(file, s.run, rec, dir, c);
   if (!rec || rec.state === 'spoken') return null;
+  // ended with its order's delivery: never asked again
+  if (rec.state === 'closed') throw later(c, rec.matter);
   // its row released: exactly one more is bought, at once
   if (rec.matter && rec.state !== 'accepted'
     && released(dir, c.job, rec.matter)) return null;
