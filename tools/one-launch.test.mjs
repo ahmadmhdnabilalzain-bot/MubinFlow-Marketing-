@@ -38,6 +38,15 @@ test('a shell that stands as one file beside a lone browser', () => {
   assert.equal(quietExe(lone), file);
 });
 
+test('a lone link to the full build gets that build\'s shell', () => {
+  const { root, put } = tree();
+  const full = put('cache/chromium-9/chrome-linux64/chrome');
+  const shell = put('cache/chromium_headless_shell-9/x/headless_shell');
+  const link = path.join(root, 'chromium');
+  fs.symlinkSync(full, link);
+  assert.equal(quietExe(link), fs.realpathSync(shell));
+});
+
 test('a browser that does not open is tried three times', async () => {
   let n = 0;
   const flaky = { launch: async (o) => {
