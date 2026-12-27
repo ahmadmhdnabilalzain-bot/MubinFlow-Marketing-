@@ -11,7 +11,7 @@ import {
 import { makingLine, socialLine } from "./social-order-lines";
 import { closeRows, stopAsked, stoppedSince } from "./order-held";
 import {
-  endChange, endedByStop, heldAnswered, raiseHeld,
+  endChange, endedByStop, heldAnswered, piecePassed, raiseHeld,
 } from "./social-order-held";
 import { calendarize } from "./social-month";
 import { captionFaults } from "./social-caption-gate";
@@ -35,6 +35,7 @@ const SEAT = "account-manager";
 export const plain = (p: SocialPiece): SocialPiece => ({ id: p.id, kind: p.kind,
   platform: p.platform, day: p.day, caption: { ...p.caption },
   files: [...p.files], standIn: p.standIn,
+  unsent: p.unsent,
   ...(p.film ? { film: { ...p.film } } : {}),
   ...(p.design ? { design: { ...p.design } } : {}),
   ...(p.hashtags ? { hashtags: [...p.hashtags] } : {}),
@@ -190,6 +191,7 @@ export async function makeFirstSet(c: Ctx, f: SocialFacts):
     await closeRows(c.e, c.client, c.rec.talkHeld ?? [], "the step ran",
       c.at);
     delete c.rec.talkHeld;
+    await piecePassed(c, c.rec);
     // the picture pipe (4vy): two ports, off unless the ports carry them
     const pipe = (c.p as { pipe?: PicturePipe }).pipe;
     let set = made.pieces;
@@ -269,7 +271,11 @@ export async function releaseHeld(c: Ctx, again: {
  * that does pass closes its rows. */
 async function stoppedBeforePass(c: Ctx, p: PieceState,
   made: Partial<SocialPiece>): Promise<boolean> {
-  if (!p.talkHeld) return false;
+  // answered rows whose note was used up end with the piece's own pass
+  if (!p.talkHeld) {
+    await piecePassed(c, p);
+    return false;
+  }
   const rec = { held: p.talkHeld };
   if (await stoppedSince(c.e, c.client, rec, c.at,
     async (said) => c.p.release?.(c.client, c.order, said))) {
@@ -283,6 +289,7 @@ async function stoppedBeforePass(c: Ctx, p: PieceState,
   }
   await closeRows(c.e, c.client, p.talkHeld, "the piece passed", c.at);
   delete p.talkHeld;
+  await piecePassed(c, p);
   if (p.before) delete p.awaitsYes;
   delete p.before;
   return false;

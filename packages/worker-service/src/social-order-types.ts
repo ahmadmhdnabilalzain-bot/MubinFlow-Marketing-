@@ -60,6 +60,8 @@ export type SocialPiece = {
   files: string[];
   /** True when a labelled stand-in is in place of a made picture. */
   standIn: boolean;
+  /** Its stand-in cost nothing: the ask never left. */
+  unsent?: boolean | undefined;
   /** A reel or a story only: its film, or why it was not made. */
   film?: PieceFilm;
   /** A post only: the design the step laid, or why it did not. */
@@ -121,6 +123,8 @@ export type PieceState = SocialPiece & { status: PieceStatus;
   check?: (typeof PIECE_CHECKS)[number];
   reasons?: string[]; checkedAt?: string;
   /** The alarms of the talk that holds it, until answered. */
+  /** Makes of this piece that bought a picture (three at most). */
+  bought?: number | undefined;
   talkHeld?: OrderRecord["held"];
   /** What we answered to the client's comments on this piece (4zh). */
   answers?: Words[];
