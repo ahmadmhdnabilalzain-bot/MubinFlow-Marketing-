@@ -73,8 +73,8 @@ function keptSeer(see, fileOf) {
   });
 }
 
-/** `make(c, o, w, words, id)` pays the picture maker; `finish(c, o, id, w, r)`
- * lays the picture out. `cover(c, o, w)`: a picture drawn from the client's
+/** `make(c, o, w, words, id, take)` pays the picture maker;
+ * `finish(c, o, id, w, r)` lays the picture out. `cover(c, o, w)`: a picture drawn from the client's
  * own screens, or nothing. `scenes(c, o, w, cover, keep, pin)`: the
  * pictures of the slides that carry their own. `monitors(c, o)`: { desktop,
  * see } of the screens laid on photographed monitors. `chosen(c, o, w)`:
@@ -96,7 +96,7 @@ export function pictureSteps({ make, finish, dir, standIns, cover,
       const r = await paidFor(fileOf('shot', `${w.kind} ${w.picture}${
         w.design?.base ? ` mend ${w.design.base}` : ''}${
         words && ' monitors'}${n ? ` take ${n}` : ''}`),
-      () => make(c, o, w, words, id));
+      () => make(c, o, w, words, id, n));
       return { ...r, blank: r.bytes };
     });
     // a cover of the client's own screens is drawn free, never bought
