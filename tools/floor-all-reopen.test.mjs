@@ -37,9 +37,13 @@ let got = '';
 process.stdin.on('data', (d) => { got += d; }).on('end', () => {
   const task = JSON.parse(got.split('\\n')[0]).message.content.at(-1).text;
   fs.appendFileSync(process.env.SEEN, JSON.stringify(task) + '\\n');
+  // as a real seat does, it says a line for every point of the sector bar
+  const at = a.indexOf('--system-prompt-file');
+  const sys = (at > 0 ? fs.readFileSync(a[at + 1], 'utf8')
+    : a[a.indexOf('--system-prompt') + 1]) + task;
   const fit = task.includes('Line 1: FIT: yes or FIT: no');
   const all = fit ? 'FIT: yes\\nREASON: A desk.'
-    : got.includes('THE BRIEF (the only') ? JSON.stringify(rubric(task))
+    : (got + sys).includes('THE BRIEF (the only') ? JSON.stringify(rubric(task))
       : task.includes('Score each from 0 to 10 on type')
         ? JSON.stringify(scores(task)) : null;
   const text = all ?? (task.includes('did not agree')
@@ -48,16 +52,13 @@ process.stdin.on('data', (d) => { got += d; }).on('end', () => {
       ? JSON.stringify({ takes: fs.existsSync(process.env.TAKES),
         words: 'So be it.' })
       : '{"confirmed":true,"words":"I have it."}');
-  // as a real seat does, it says a line for every point of the sector bar
-  const at = a.indexOf('--system-prompt-file');
-  const sys = (at > 0 ? fs.readFileSync(a[at + 1], 'utf8')
-    : a[a.indexOf('--system-prompt') + 1]) + task;
-  const ids = [...sys.matchAll(/^- ([a-z0-9-]+-\\d+): /gm)].map((m) => m[1]);
-  const bar = ids.length ? '\\n<bar>\\n' + ids.map((i) => i
-    + ': it does not apply to a confirmation').join('\\n') + '\\n</bar>' : '';
-  console.log(JSON.stringify({ type: 'result', result: text + bar, usage: {},
-    is_error: false, total_cost_usd: 0, session_id: 's',
-    modelUsage: { [model]: {} } }));
+  // the shared stand-in's block: only where asked, only the listed points
+  import(process.env.BAR).then(({ standInBar }) => {
+    console.log(JSON.stringify({ type: 'result',
+      result: text + standInBar(sys + '\\n' + got), usage: {},
+      is_error: false, total_cost_usd: 0, session_id: 's',
+      modelUsage: { [model]: {} } }));
+  });
 });
 `;
 
@@ -86,6 +87,7 @@ function world(t) {
   Object.assign(process.env, { PATH: `${tmp}:${process.env.PATH}`,
     SEEN: path.join(tmp, 'seen'), TAKES: path.join(tmp, 'takes'),
     MF_JOBS_ROOT: path.join(tmp, 'jobs'),
+    BAR: path.join(root, 'tools/lib/sector-bar-standin.mjs'),
     // the code's own override for tests: no real judge is behind it
     MF_JUDGING_HOLD_FILE: put('hold.json', { held: false, needs: [] }),
     MF_VISUAL_EVIDENCE: put('evidence.json', { entries: Object.fromEntries(
