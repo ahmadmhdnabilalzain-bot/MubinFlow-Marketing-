@@ -120,7 +120,7 @@ const Marks = z.strictObject({
   rows: z.array(z.strictObject({ n: z.number().int().min(1),
     none: z.literal(true).optional(),
     faults: z.array(z.strictObject({ fault: said,
-      kind: z.string().min(1).max(40) })) })).optional(),
+      kind: said })) })).optional(),
   seat: MarketingAgentId.optional(),
   since: z.number().optional(),
   asked: z.number().int().min(1).optional(),
