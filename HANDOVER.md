@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-27T13:30Z (lead). Owner: "Update handover every 30 minutes"
+Updated: 2026-12-27T13:55Z (lead). Owner: "Update handover every 30 minutes"
 and, at 06:08Z: "Update handover fully so that the next session continues
 directly without me repeating myself on any of the stuff we discussed".
 
@@ -91,25 +91,25 @@ typecheck are green and no reader's NO stands; check.yml on core; the tools
 reviewer reads the 58 once; the lead's proof on that exact version
 (decisions file, "Proof"); pull request; main; the same proof there.
 
-Rows, 13:30Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
+Rows, 13:55Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
 - OWNER, 12:56Z (5eh): wrap up the sub-sessions one by one, open no new
-  ones. Each finishes what it has in hand, pushes, reports, is closed
-  (eight are). ASKED: a check every 30 minutes, not 5? No answer yet.
-- COURSE: only finished, read parts go onto core; the rest is closed from
-  this list, one at a time; then one version, the lead's proof, main.
+  ones. Each saves, reports, is closed (18 of 30 are); what is unfinished
+  goes on the list. ASKED: a check every 30 minutes, not 5? No answer.
+- COURSE: finished, read parts onto core; one version; proof; main.
 - core: closed-loop a127b16a (push R): host-prod 1265 passed, 1 red;
-  GitHub's 52110278690: every red read has its mend. Closes last.
+  GitHub's 52110278690: 48 green, 15 red, 3 cut off; every red read, one
+  mend still to write (owner-terms-gate's "posted"). Closes last.
 - S, in its last checks, all YES: one-row-n 24df487e, contact-check
   709b6ed6, ticket-promise c81db510, page-fresh 1fb6cb6d, floor-clock
-  129d6c81, talks-release 12fb1979, road-alarm e3da7a4a, be19fa77.
-- RED, stops the merge: website journeys, approved words (seen-words).
-- WITH READERS: lost-answer ae42f90d (all money, on R); talks-k-person
-  8c279303; search-pack 642c7efe; search-report a9b7c356; site-film-row
-  612ba820; silent-judge 65189a6c; spawn-limit e8e739c6; approved-stamp
-  e299188d (closes a finished step's rows).
-- YES, waits for its join: silent-social 30f16378 (after silent-judge).
-- IN HAND: told-walk c802cfcd (silence is no try); card-release; ads
-  orders; second-read's silent hash.
+  129d6c81, talks-release 12fb1979, road-alarm e3da7a4a, be19fa77;
+  seen-words ef7672ff (the website journeys; the stand-in's fault).
+- YES, for the push after S, in order: silent-judge 65189a6c, second-read
+  10b43b4e, spawn-limit e8e739c6, silent-social 30f16378, talks-k-person
+  8c279303, card-release 8ca65b7c, search-report f0dc3493; after money:
+  told-walk bcba7025.
+- WITH READERS: lost-answer ae42f90d (all money), site-film-row 612ba820,
+  approved-stamp e299188d; the website zip's download, not yet shown.
+- IN HAND: ads orders; the proof tools.
 - OPEN, NOT BEGUN, holds step 2: a site's own domain never counts as live
   (hostIp unset; a client's own hosting needs no address check).
 - NEVER to core: what carries 9b9953d2 without its undoing; one-row-n
