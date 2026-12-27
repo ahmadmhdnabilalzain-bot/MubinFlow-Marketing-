@@ -125,7 +125,7 @@ useSpawn(seatFake(fakeSeat((m) => {
 const fakes = standIns();
 /** Every function of `o`, silent while its name is the one under test. */
 const calls = {};
-const SEATS = /^(agents|describe|designer|arabicGate|talkAsk|film\.(castVoice|castBed|portrait|compareBar|prepared|shot|speech))/;
+const SEATS = /^(agents|describe|designer|arabicGate|talkAsk|film\.(castVoice|castBed|portrait|compareBar|shot|speech))/;
 const gone = (who) => Object.assign(new Error(`${who} did not answer`),
   SEATS.test(who) ? { noAnswer: true } : {});
 const deaf = (prefix, o) => {
