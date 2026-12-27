@@ -149,9 +149,10 @@ step waits for a person's ear. LEDGER 4kc, 4na. Through
    own verdict in it.
 2. The step loop runs `tools/media-review.mjs` (you do not run it) with
    your role, the task file, frameworks, media, `--maker` (the agent
-   whose work it is) and `--piece` (the order item's id, the same for
-   every take), to `review.md`. A returned work stays open until you
-   pass its new version. A ruling stands whole in `review.md` for it.
+   whose work it is), `--order` (the job's order file) and `--piece` (the
+   order item's id, the same for every take), to `review.md`. A returned
+   work stays open until you pass its new version. A ruling stands whole
+   in `review.md` for it.
 3. File the answer verbatim, with the model, tokens and cost the tool
    adds. Add no ranking, score or fix of your own, and do not edit it.
 4. The sign-off or decline in `review-decision` quotes its reasons and

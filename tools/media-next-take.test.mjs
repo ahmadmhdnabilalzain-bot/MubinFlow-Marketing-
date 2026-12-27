@@ -24,7 +24,7 @@ test('the take made after a late yes is judged', async () => {
   const ask = async (q) => {
     const say = (text) => ({ text, costUsd: 0, model: 'claude-opus-5-6',
       units: { tokensIn: 1, tokensOut: 1 } });
-    if (q.files && !q.task.startsWith('Confirm or not')) {
+    if (q.files && !q.task.includes('Confirm or not')) {
       state.reviews.push(String(q.files[0].bytes ?? ''));
       return say('The cut drags.\nVerdict: returned');
     }
@@ -38,7 +38,9 @@ test('the take made after a late yes is judged', async () => {
   };
   const argv = ['--role', 'creative-director', '--maker', 'film-editor',
     '--task', at('task.md', 'Judge the pictures.'), '--out',
-    at('review.md'), '--job', 'J1', '--step', 'pictures', '--piece',
+    at('review.md'), '--job', 'J1', '--order',
+    at('order.json', '{"jobNumber":"J1"}'),
+    '--step', 'pictures', '--piece',
     'p1', '--media',
     at('a.png', 'take one')];
   const run = async () => {
