@@ -62,6 +62,9 @@ export type AlarmCard = {
   figures?: string;
   /** What the client wrote on it, whole, newest first; the operator's. */
   theirWords?: string[];
+  /** Words were noted that are no answer: what is still needed, and
+   * those words; the operator's. */
+  needs?: "chat" | "declared"; noted?: string[];
 };
 
 /** A reading's source and failure, for the operator. */

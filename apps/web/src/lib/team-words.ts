@@ -29,9 +29,6 @@ export const KINDS: Record<string, L> = {
     + "paused. Join the maker, then the order runs on",
     "طلب مدفوع ينتظر لأن أداة الصنع اللازمة له متوقفة. أعيدوا ربطها "
     + "فيستمر الطلب"),
-  "waits-for-yes": l("A change was not made and the client has not "
-    + "approved the piece. Ask them",
-    "لم يُنفَّذ التعديل ولم يوافق العميل على القطعة. اسألوه"),
   "reply-waits": l("A reply to a client waits for a person: no agent is "
     + "asked again. Read the draft and answer it",
     "رد على عميل ينتظر شخصاً ولن يُسأل أي وكيل مرة أخرى. اقرأوا "
