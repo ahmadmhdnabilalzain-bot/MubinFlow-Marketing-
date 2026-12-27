@@ -129,6 +129,11 @@ export default async function probe() {
   // a row of the failed ruling run is gone again: nothing is held
   assert.deepEqual(never.read().approvals ?? [], []);
   await never.run(walking() ? 9 : 3);
+  // the work is right: the run after it simply goes on
+  if (process.env.TALK_PLANT === 'fresh') {
+    await never.run(9);
+    assert.deepEqual(pageTalkProblems(never.read()), []);
+  }
   return { block, confirmed: talk(good), third: talk(never),
     spent: await noRepairLeft() };
 }
