@@ -35,6 +35,7 @@ import {
 import { layoutGate } from './lib/floor-layout-gate.mjs';
 import { ensureReferences } from './lib/ensure-references.mjs';
 import { cachedCaptureDir, pruneCache } from './lib/capture-cache.mjs';
+import { paidPlace } from './lib/bought-place.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ['judge:page-layout'];
@@ -130,6 +131,7 @@ export function finish(a, v) {
  * verdict is returned; the answers are filed beside `a.out`. */
 export async function floorVerdict(a, d = {}) {
   if (a.judgeBy === 'owner') throw new Error(`floor judge: ${OWNER_ONLY}`);
+  paidPlace(a.out);
   if (d.ensure) await d.ensure();
   else await ensureReferences({ pack: ['creative-director'],
     guidelines: true });

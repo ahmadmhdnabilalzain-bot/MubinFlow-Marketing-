@@ -22,6 +22,8 @@
 //
 //   [--out run.json] [--members module.mjs] [--root dir]
 //   [--parts-dir dir] [--receipt file] [--max-age-min n]
+// A paid run keeps its bought parts in <jobs folder>/<job>/floor-parts;
+// `--parts-dir` is for a trial only.
 // `--members` names a module exporting floorSeats(job) -> {writer,
 // checker, ruler}, for a trial; by default the product's own seats are
 // used.
@@ -32,6 +34,7 @@ import { register } from 'tsx/esm/api';
 import { floorGuideRows } from './lib/floor-guide-rows.mjs';
 import { floorLoopRecord } from './lib/gen-loop-floor.mjs';
 import { mendFloor } from './lib/floor-mend.mjs';
+import { floorPartsDir } from './lib/bought-place.mjs';
 
 register();
 const here = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -57,6 +60,15 @@ async function jobFacts(job) {
   const cap = dir ? u.readCap(dir) : null;
   return cap === null ? null
     : { capUsd: cap, spentUsd: u.spentUsd(u.readUsage(dir)) };
+}
+
+/** `--parts-dir` is a trial's: a paid run's parts are its job's. */
+function partsOf(job, o) {
+  if (o['parts-dir'] && !o.members) {
+    throw new Error('--parts-dir is for a trial (--members): a paid run '
+      + 'keeps its parts in the job folder');
+  }
+  return floorPartsDir(job, o['parts-dir']);
 }
 
 function prices(model) {
@@ -93,8 +105,7 @@ async function main() {
         checkerCallUsd: Math.max(...m.marketingFloorCheckerCeilings(study)) });
   const pre = m.marketingFloorPreflight({ root, job, ...seats,
     prices: wp, cap: await jobFacts(job), live: !o.members,
-    partsDir: path.resolve(o['parts-dir']
-      ?? path.join(here, 'lab/w-floor-guide/parts')) });
+    partsDir: partsOf(job, o) });
   console.log(`worst case USD ${pre.worstUsd.toFixed(2)} in all (writer `
     + `and checker, one cap; the checker's calls alone, at their ceilings, `
     + `USD ${pre.checkerCeilingUsd.toFixed(2)}), ${pre.plan.length} planned `
@@ -156,8 +167,8 @@ async function rehearse(m, c) {
 }
 
 async function live(m, { root, job, seats, o }) {
-  const parts = path.resolve(o['parts-dir']
-    ?? path.join(here, 'lab/w-floor-guide/parts'));
+  const parts = partsOf(job, o);
+  fs.mkdirSync(parts, { recursive: true });
   const run = await m.marketingFloorGuidelines({ root, ...seats,
     partsDir: parts });
   if (o.out) fs.writeFileSync(o.out, `${JSON.stringify(run, null, 1)}\n`);

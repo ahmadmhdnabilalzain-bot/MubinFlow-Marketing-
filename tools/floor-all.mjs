@@ -54,6 +54,7 @@ import { misfits, pictureFit } from './lib/picture-fit.mjs';
 import rubric from '../org/cd-rubric.json' with { type: 'json' };
 import { orderAsk } from './lib/order-context.mjs';
 import { signedHeadlines } from './lib/signed-headlines.mjs';
+import { paidPlace } from './lib/bought-place.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ['judge:page-layout', 'judge:web-copy'];
@@ -164,6 +165,7 @@ async function rubricStep(a, seat, judge) {
 export async function main(argv) {
   // a thrown call ends the command with its one row
   const a = parseArgs(argv);
+  paidPlace(a.out);
   return floorRow(a, async () => {
     const ev = evidenceNow();
     await ensureReferences({ pack: ['creative-director'],

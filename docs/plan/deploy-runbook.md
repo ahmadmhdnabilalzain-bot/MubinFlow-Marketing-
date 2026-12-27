@@ -205,6 +205,9 @@ Paths the app writes and reads (set to a persistent disk):
   written by **one machine at a time**: never two hosts on one volume,
   and never a second copy of it in use. The compose file names the
   volume `jobs`.
+- At a new release, **nothing here stops the old server first** (there
+  is no deploy script): stop the old app, runner and workers, and see
+  them exit, before starting the new ones.
 - `MARKETING_BUILDS_DIR`, `MARKETING_ZIPS_DIR`,
   `MARKETING_SERVICE_FOLDER`, `MARKETING_PUSH_FILE`, `MF_REPO_ROOT`,
   `MARKETING_OPERATOR_CLIENT`. **missing**: choose the folders.
