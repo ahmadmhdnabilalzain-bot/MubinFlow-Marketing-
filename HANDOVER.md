@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-27T04:15Z (lead). Owner: "Update handover every 30 minutes"
+Updated: 2026-12-27T04:45Z (lead). Owner: "Update handover every 30 minutes"
 and, at 06:08Z: "Update handover fully so that the next session continues
 directly without me repeating myself on any of the stuff we discussed".
 
@@ -91,25 +91,24 @@ typecheck are green and no reader's NO stands; check.yml on core; the tools
 reviewer reads the 58 once; the lead's proof on that exact version
 (decisions file, "Proof"); pull request; main; the same proof there.
 
-Rows, 04:15Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
+Rows, 04:45Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
 - OWNER, 01:15Z: "You have 2 hours max to solve step 2"; 01:17Z, going
   to sleep for 6 hours: "expecting all 5 tasks to be done fully the way i
   requested" (5eg). 03:15Z was not met. Table of five on waking.
 - Nobody asks them anything while they sleep; nothing is waiting on them.
-- COURSE: every part goes onto core at once; mends follow as small
-  commits ON core; tests run once, on the joined line.
-- core: closed-loop db7763bf. Next: may-lift-b d21e8b15 alone, then
-  ef11773c, new-client aabb532d, approved-stamp 52f53a13. GitHub's run
-  52053578594 is on fbf077ca: known reds only so far.
-- With readers: paid-collected 367b784d + a775e40c, one-row-n d84edae2
-  (21 sends), no-paid-repeat d3611af1 (buys per kind), new-client
-  0bbcf39d, approved-stamp 9e18e13a, contact-check 6780ca10.
-- MENDING: told-walk (an answer = one try; owner from the order),
-  may-lift-b (old row buys 0; headline as a visitor sees it),
-  work-returned (one test), page-fresh (3 scans, asked on the clock).
-- MENDING: slot-key (film's rate class, late film, sent-back post),
-  client-yes-b, consent-reds, adjust-round (picture asks), app-core-join
-  (core first, then open rows on /team/queue), a safe-road chat's row.
+- COURSE: a part goes onto core after its reader's YES; mends follow as
+  small commits ON core; tests run once, on the joined line.
+- core: closed-loop 3a93187a (one type error in a test, mend asked).
+  Next, push E: contact-check 6045e849, adjust-round 6bffd368; then
+  GitHub's whole check on E. Run 52053578594 is on the old fbf077ca.
+- With readers: told-walk 622e9fc7, page-fresh 0c496369, work-returned
+  b8266f35, no-paid-repeat c1def9b5, approved-stamp 2e36defe, new-client
+  9d8fd29e, talks-k-person ee7f310b, consent-reds 538aa3a9 (film).
+- MENDING: talks-d 536be9c1 (a refused page: records read back, repair
+  gets its media plan), paid-collected (website picture resent),
+  may-lift-b (old row buys 0), page takes that settle (contact-check).
+- MENDING: slot-key (edit list), film-watched, ads-silent, order-open,
+  client-yes-b, adjust-round (pictures), app-core-join 31c519b2.
 - GOING LIVE: a new client stops before the tiers, set-up done or not.
 - fourth: fourth-join c96d7307, apart; core only after step 2 is on
   main; add claude/w-road-documents (sent-back walk).
