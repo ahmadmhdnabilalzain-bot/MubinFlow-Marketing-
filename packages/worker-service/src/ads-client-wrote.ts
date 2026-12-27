@@ -38,7 +38,8 @@ export async function adsClientWrote(store: MarketingStore, client: string,
     undefined, undefined, order)) {
     throw new Error(`no row for what the client wrote on order ${order}`);
   }
-  await rowWords(store, client, subject, before && !before.endsWith(words)
+  const again = before?.split("\n").at(-1) === words;
+  await rowWords(store, client, subject, before && !again
     ? `${before}\n${words}` : before ?? words);
 }
 
