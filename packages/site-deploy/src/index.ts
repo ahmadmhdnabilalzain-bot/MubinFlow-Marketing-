@@ -57,6 +57,7 @@ export type { DnsAccess } from "./dns-access";
 export { recordProblems, systemResolver } from "./resolve-check";
 export type { Expected, Resolver } from "./resolve-check";
 export { liveCheck } from "./live-check";
+export { siteHostIp } from "./site-host";
 export {
   publishBuild, readBuild, readBuildFiles, readBuildFilesOf, readBuildOf,
   writeBuild, type BuildFolder,

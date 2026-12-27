@@ -17,6 +17,7 @@ import {
   fetchHttp, liveRetryIn, readBuildOf, runAutoLiveCheck, systemResolver,
   withTimeout, type AutoLiveDeps, type Http, type HostingAnswer,
   type LiveNotice,
+  siteHostIp,
 } from "@payroll/marketing-site-deploy";
 import {
 
@@ -66,7 +67,7 @@ const buildsRoot = () => process.env["MARKETING_BUILDS_DIR"]
  * records and our operations address; null when they are not set. */
 export function hostingDeps(job: string, lang: Lang):
 HostingDeps | null {
-  const ip = process.env["MARKETING_SITE_HOST_IP"];
+  const ip = siteHostIp();
   const cname = process.env["MARKETING_SITE_HOST_CNAME"];
   const inviteTo = process.env["MARKETING_OPERATIONS_EMAIL"];
   if (!ip || !cname || !inviteTo) return null;

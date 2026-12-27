@@ -57,8 +57,6 @@ own (its value); the part that uses it is "not connected" without it.
 - `LANGUAGETOOL_HEAP_MB`: memory limit of LanguageTool. Without it: 768 MB.
 - `MARKETING_BUILDS_DIR`: folder of the built sites. Without it: no live check
   and no zip delivery.
-- `MARKETING_HOST_IP`: address a live site must point at. Without it: no live
-  check.
 - `MARKETING_BRAND_DIR`: folder of the brand files for the makers. Without it:
   the makers use each order's own.
 - `MARKETING_MOTION_MAKER`: the motion maker to join. Without it: motion is
@@ -203,7 +201,8 @@ own (its value); the part that uses it is "not connected" without it.
   previews.
 - `MARKETING_MODEL_FOLDER`: folder of 3D models shown. Without it: none shown.
 - `MARKETING_TUNE_FOLDER`: folder of tuning pages. Without it: none shown.
-- `MARKETING_SITE_HOST_IP`: address of the site host. Without it: not named.
+- `MARKETING_SITE_HOST_IP`: address of the site host. Without it: not named,
+  and no live check.
 - `MARKETING_SITE_HOST_CNAME`: name of the site host. Without it: not named.
 - `MARKETING_INVOICE_CONTACT`: contact printed on invoices. Without it: no
   contact line.
