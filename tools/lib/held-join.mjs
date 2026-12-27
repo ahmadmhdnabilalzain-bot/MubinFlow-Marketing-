@@ -31,6 +31,9 @@ const owner = (r) => {
 };
 const dies = (x) => x.by === 'talk' || x.by.startsWith('talk:');
 
+/** The row's sentences: the same one from two owners is said once. */
+const said = (list) => [...new Set(list.map((x) => x.why))].join(' ');
+
 const reasonsOf = (r) => r.reasons
   ?? [{ by: owner(r), seat: r.seat, why: r.why, at: r.at }];
 
@@ -55,7 +58,7 @@ export function joinRows(had, row) {
     .sort((a, b) => (b.by === 'talk') - (a.by === 'talk'));
   const base = doorsRow(row) ? { ...had, ...row } : { ...row, ...had };
   return { ...base, ...(reasons.length > 1 && { reasons }),
-    why: reasons.map((x) => x.why).join(' '),
+    why: said(reasons),
     at: changed ? row.at : had.at };
 }
 
@@ -64,7 +67,7 @@ const only = (row, list) => {
   if (!list.length) return null;
   const { reasons, ...left } = row;
   return { ...left, seat: list[0].seat, at: list[0].at,
-    why: list.map((x) => x.why).join(' '),
+    why: said(list),
     ...(list.length > 1 && { reasons: list }) };
 };
 

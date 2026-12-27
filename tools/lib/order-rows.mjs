@@ -4,6 +4,7 @@
 // is the writer's own. Called only under the order's lock (hand-edit.mjs).
 import { joinRows, sameHold } from './held-join.mjs';
 import { heldRow } from './held-row.mjs';
+import { unsettled } from './talk-state.mjs';
 
 /** What was read, kept on the order: a key a spread copy carries with it
  * and JSON leaves out. */
@@ -97,7 +98,7 @@ function talkNow(was, mine, there, lost) {
   if (same(mine, was) || same(mine, there)) return there;
   const notes = notesOnly(was, there);
   if (notes) return { ...mine, turns: [...mine.turns, ...notes] };
-  lost(mine, refusedWords(mine, was));
+  lost(there, refusedWords(mine, was));
   return there;
 }
 
@@ -131,18 +132,25 @@ function put(order, key, next) {
     .map(([old, x]) => taken(old, x)));
 }
 
-/** One row for a talk this writer could not write, keeping its words. */
+/** Keeps the words of a writer whose change of `talk`, as filed, was not
+ * laid. A talk settled by the other writer takes them as a note: nothing
+ * waits on it, so no row. An open one is told in its own row, which leaves
+ * with the talk. */
 function holdLost(order, talk, words) {
+  const at = new Date().toISOString();
+  if (!unsettled(talk)) {
+    talk.turns.push({ by: 'account-manager', kind: 'event', at,
+      text: `Another writer had settled this talk; not laid: ${words}` });
+    return;
+  }
   const why = `Talk ${talk.id} is held: another writer changed it first. `
     + `Not written: ${words}`;
+  const row = heldRow({ order: order.jobNumber ?? order.orderId, at, why,
+    matter: talk.id, seat: 'account-manager', talk: talk.id,
+    owner: 'talk' });
   const rows = order.approvals ?? [];
-  const had = rows.find((r) => r.kind === 'held' && r.matter === talk.id);
-  if (had?.why === why) return;
-  const row = heldRow({ order: order.jobNumber ?? order.orderId,
-    matter: talk.id, seat: 'account-manager', why,
-    at: new Date().toISOString() });
-  order.approvals = had ? rows.map((r) => (r === had ? { ...had, ...row,
-    history: [...had.history ?? [], { why: had.why, at: had.at }] } : r))
+  const had = rows.find((r) => sameHold(r, row));
+  order.approvals = had ? rows.map((r) => (r === had ? joinRows(had, row) : r))
     : [...rows, row];
 }
 
@@ -162,5 +170,10 @@ export function reconcile(order, disk) {
     if (!order[key]) order[key] = [];
     put(order, key, talksNow(base[key], mine, disk[key] ?? [], lost));
   }
-  for (const [talk, words] of losses) holdLost(order, talk, words);
+  for (const [{ id }, words] of losses) {
+    // the talk as it now lies on the order: what is written
+    const talk = [...order.talks ?? [], ...order.contactTalks ?? []]
+      .find((t) => t.id === id);
+    holdLost(order, talk, words);
+  }
 }
