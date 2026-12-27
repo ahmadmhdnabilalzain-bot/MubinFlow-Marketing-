@@ -43,8 +43,8 @@ const shown = (text: string, max: number) => text.length <= max ? text
  * without success, and quotes the last answer. */
 function figures(why: string, answered?: string, times = 1): string {
   const quote = answered === undefined ? ""
-    : ` Answered ${times > 1 ? `${times} times, last` : "before"}: "${
-      shown(answered, 90)}".`;
+    : ` Answered before: "${shown(answered, 90)}".${
+      times > 1 ? ` Answered ${times} times.` : ""}`;
   return shown(why, 400 - quote.length) + quote;
 }
 
