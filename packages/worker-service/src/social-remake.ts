@@ -44,15 +44,24 @@ export async function partAnswered(c: Ctx, p: PieceState, again: Again) {
   const settled = row.closedAt !== undefined && row.closedWhy === "settled";
   // a held change is ended either way: the piece is what it was
   if (p.before && (settled || reply === "stop")) return endChange(c, p);
-  if (settled) return closeOff(c, p, row.answer!);
+  const door = (how: "released?" | "free" | "drop") =>
+    c.p.parts?.(c.client, c.order, p.id, how);
+  if (settled) {
+    // one matter, one row: the paid door's own goes with it
+    await door("drop");
+    return closeOff(c, p, row.answer!);
+  }
+  // goOn on this row, or the door's own row answered: the same
+  const go = row.goOns || reply === "go-on" || await door("released?");
   // a stop buys nothing: the row stays, for goOn or settled
-  if (reply === "stop" || (!row.goOns && reply !== "go-on")) return;
+  if (!go) return;
   const make = c.p.remake;
   if (!make) return;
   // the row goes first: one answer buys one making, however it ends
   await closeRows(c.e, c.client, [note], "made again", c.at);
   delete p.talkHeld;
   await save(c);
+  await door("free");
   const made = await make(c.client, c.order, again.plain(p)).catch(
     (e: unknown) => ({ film: { error: String((e as Error).message) } }));
   Object.assign(p, made, { check: "todo" });

@@ -130,7 +130,7 @@ export { ordersOf as socialOrdersOf };
 export type SocialSeams = Pick<SocialOrderPorts, "makeSet" | "senior"
   | "release"
   | "repair" | "revise" | "remake"
-  | "deliver" | "makePlan" | "makeVideo" | "filmPassed"
+  | "parts" | "deliver" | "makePlan" | "makeVideo" | "filmPassed"
   | "checkScript" | "attachFile" | "makeNext" | "comments"
   | "directions" | "buyerGaps" | "captionRules">;
 

@@ -96,6 +96,31 @@ describe("a held film's row", () => {
       (await t.open()).length]).toEqual([0, 0, "held", 1]);
   });
 
+  it("goOn frees the paid door's part before making", async () => {
+    const t = await held(true);
+    const said: string[] = [];
+    t.s.ports.parts = async (_c, _o, id, how) => {
+      said.push(`${id} ${how} ${t.remade()}`);
+      return false;
+    };
+    await t.answer({ goOn: true });
+    await t.tick();
+    expect(said).toContain("p1 free 0");
+    expect(t.remade()).toBe(1);
+  });
+
+  it("the door's own row answered makes it, once", async () => {
+    const t = await held(true);
+    let released = true;
+    t.s.ports.parts = async (_c, _o, _id, how) => {
+      if (how === "free") released = false;
+      return released;
+    };
+    for (let day = 0; day < 8; day += 1) await t.tick();
+    expect([t.remade(), t.s.calls.deliver, (await t.open()).length])
+      .toEqual([1, 1, 0]);
+  });
+
   it("words alone are noted and change nothing", async () => {
     const t = await held(true);
     await t.answer({});

@@ -7,6 +7,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { jobDir } from './social-pictures.mjs';
 import { heldKeptFilm } from './social-film-kept.mjs';
+import { filmParts } from './paid-film-parts.mjs';
 import { filesOf, isFilm, sameMotion } from './social-film.mjs';
 import { designerNotes } from './social-order-design.mjs';
 import { contentZip } from '../../apps/web/src/server/content-zip.ts';
@@ -34,6 +35,11 @@ export function clientSeams(k) {
     picture, artOf, designOf,
   } = k;
   return {
+    // what the paid door holds for this film goes by the piece's own row
+    async parts(c, o, id, how) {
+      return filmParts({ folder: jobDir(jobsRoot, jobOf(o)), job: jobOf(o),
+        id, how });
+    },
     // a piece held for a missing part is made again as written: no writer
     // is asked, and what is kept and paid for is used again
     async remake(c, o, p) {
