@@ -2,6 +2,7 @@
 // designed (LEDGER 4zh): three truly different ideas in plain words,
 // each with one line on why it would catch their buyer, and the one we
 // would pick. The client taps one or says what they would rather.
+import { sentBack } from './talk-state.mjs';
 import { keptRefused, whyRefused } from './lift-gate.mjs';
 import { gateClientText } from './owner-terms-gate.mjs';
 import { bossTalk, received } from './talk-seat.mjs';
@@ -62,7 +63,9 @@ export async function makeDirections({ ask, model, brief, say, talks = [],
     'direction/campaign', ...(dir ? { dir } : { on: {} }),
     of: (t) => t.id.startsWith('direction/campaign#'),
     material: () => 'the three directions on the talk', ...bossTalk(say) });
-  const closed = await owed();
+  // a talk a person released is carried on by its own round below, which
+  // seats the maker: the early look, which seats none, stands aside
+  const closed = talks.some(sentBack) ? 'none' : await owed();
   const three = async (asked) => {
     let why = '';
     for (let tries = 0; ; tries++) {
