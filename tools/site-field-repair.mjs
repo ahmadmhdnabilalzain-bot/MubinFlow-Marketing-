@@ -178,7 +178,13 @@ async function confirmed(file, ask, ctx) {
     act: onNewWork(() => passage, rewrite),
     work: () => ({ piece, first: said(first), passage,
       ...(whys.length > 1 ? { whys } : {}) }),
-    ...managerOf(ctx, facts), save });
+    ...managerOf(ctx, facts), save }).catch((e) => {
+    // the talk's row is on the order in memory, and no one else writes it
+    for (const r of ctx.order.approvals ?? []) {
+      if (r.talk) fileHeld(file, r);
+    }
+    throw e;
+  });
   stuck(talk);
   rowGone(file, talk.id);
   return parted(passage);
