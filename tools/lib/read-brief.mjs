@@ -8,7 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { quoted } from './hand-in.mjs';
-import { mustRead } from './named-intake.mjs';
+import { intakeIn, mustRead } from './named-intake.mjs';
 
 /** The version of the order's signed client brief (its signed intake);
  * undefined for an order with no signed intake (a stand-in brief). */
@@ -16,8 +16,7 @@ export function signedBriefVersion(order) {
   mustRead(order);
   if (order?.intake?.kind !== 'chat' || !order.intake.file) return undefined;
   try {
-    const v = JSON.parse(fs.readFileSync(path.resolve(order.intake.file),
-      'utf8')).version;
+    const v = intakeIn(order.intake.file).version;
     return Number.isInteger(v) ? v : undefined;
   } catch (e) {
     mustRead(order, e);
@@ -28,8 +27,7 @@ export function signedBriefVersion(order) {
 /** When the signed intake was signed (ms), or undefined. */
 function intakeSignedAt(order) {
   try {
-    const t = Date.parse(JSON.parse(fs.readFileSync(
-      path.resolve(order.intake.file), 'utf8')).signedAt);
+    const t = Date.parse(intakeIn(order.intake.file).signedAt);
     return Number.isNaN(t) ? undefined : t;
   } catch (e) {
     mustRead(order, e);

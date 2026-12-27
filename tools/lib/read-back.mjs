@@ -8,7 +8,6 @@
 // the order's steps are held. The model call is `deps.ask` (stubbed in
 // tests); the order's record is `order.readBack`.
 import fs from 'node:fs';
-import path from 'node:path';
 import crypto from 'node:crypto';
 import { languagesOf, launchDateOf } from './visual-flow-amend.mjs';
 import { answerIn, languagesIn } from './scope-languages.mjs';
@@ -22,7 +21,7 @@ import {
 } from './read-back-facts.mjs';
 import { owedState, pageTalk } from './read-back-talk.mjs';
 import { talkProblems } from './talks.mjs';
-import { mustRead } from './named-intake.mjs';
+import { intakeIn, mustRead } from './named-intake.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ['client-message'];
@@ -38,8 +37,7 @@ const list = (v) => [...new Set((v ?? []).map((x) => String(x).trim()))]
 
 const intakeOf = (order) => {
   try {
-    return JSON.parse(fs.readFileSync(path.resolve(order.intake.file),
-      'utf8'));
+    return intakeIn(order.intake.file);
   } catch (e) {
     mustRead(order, e);
     return undefined;
