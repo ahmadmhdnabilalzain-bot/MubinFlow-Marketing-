@@ -5,6 +5,7 @@ import { closeRows } from "./order-held";
 import { formOf } from "./social-calendar";
 import { endChange } from "./social-order-held";
 import { save, tell, type Ctx } from "./social-order-ctx";
+import { hoursSince } from "./social-order-rules";
 import { notWhole } from "./social-whole";
 import { leftOutLine } from "./social-order-lines";
 import type { PieceState, SocialPiece } from "./social-order-types";
@@ -13,6 +14,8 @@ import type { HeldRow } from "./types";
 type Note = NonNullable<PieceState["talkHeld"]>[number];
 
 const MATTER = "part-missing/";
+/** How long a silent maker is left before the next try. */
+const AGAIN_HOURS = 6;
 
 export const partHeld = (p: PieceState, why: string, at: string):
   HeldRow => ({ order: null, matter: `${MATTER}${p.id}`, at,
@@ -73,6 +76,30 @@ async function goWithout(c: Ctx, p: PieceState,
   await videoJobOver(c, p.id);
 }
 
+/** A maker that was out of reach, nothing bought, is tried again by the
+ * clock and no person: the row stays until the picture is there. */
+async function byItself(c: Ctx, p: PieceState, again: Again) {
+  // pictures only: a film's parts cost more and wait for a person
+  const form = formOf(p);
+  if (!p.standIn || !c.p.remake || form === "motion"
+    || form === "cinematic") return;
+  if (hoursSince(p.checkedAt ?? c.at, c.at) < AGAIN_HOURS) return;
+  const made = await c.p.remake(c.client, c.order, again.plain(p))
+    .catch(() => undefined);
+  p.checkedAt = c.at;
+  if (!made || made.standIn) return;
+  await closeRows(c.e, c.client, [partNote(p)!], "made again", c.at);
+  delete p.talkHeld;
+  await landed(c, p, made, again);
+}
+
+/** What was made goes on the piece's own road. */
+async function landed(c: Ctx, p: PieceState, made: object, again: Again) {
+  Object.assign(p, made, { check: "todo" });
+  await again.carry(c, p);
+  if (!notWhole(p)) await videoJobOver(c, p.id);
+}
+
 /** Acts on what was answered on the piece's row, if anything. */
 export async function partAnswered(c: Ctx, p: PieceState, again: Again) {
   const note = partNote(p)!;
@@ -94,12 +121,12 @@ export async function partAnswered(c: Ctx, p: PieceState, again: Again) {
       ? goWithout(c, p, row.answer!, note, again)
       : closeOff(c, p, row.answer!);
   }
+  const make = c.p.remake;
+  if (!make) return;
   // goOn on this row, or the door's own row answered: the same
   const go = row.goOns || reply === "go-on" || await door("released?");
   // a stop buys nothing: the row stays, for goOn or settled
-  if (!go) return;
-  const make = c.p.remake;
-  if (!make) return;
+  if (!go) return reply === "stop" ? undefined : byItself(c, p, again);
   // the row goes first: one answer buys one making, however it ends
   await closeRows(c.e, c.client, [note], "made again", c.at);
   delete p.talkHeld;
@@ -107,9 +134,7 @@ export async function partAnswered(c: Ctx, p: PieceState, again: Again) {
   await door("free");
   const made = await make(c.client, c.order, again.plain(p)).catch(
     (e: unknown) => ({ film: { error: String((e as Error).message) } }));
-  Object.assign(p, made, { check: "todo" });
-  await again.carry(c, p);
-  if (!notWhole(p)) await videoJobOver(c, p.id);
+  await landed(c, p, made, again);
   // a change that was held on it has now landed
   if (p.before && (p.check as string) === "passed") {
     delete p.before;

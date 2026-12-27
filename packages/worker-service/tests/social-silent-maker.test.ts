@@ -1,0 +1,87 @@
+// The picture maker is out of reach, then back: a piece it did not make is
+// held on one row of its own, is made again by itself or at a go on, one
+// buy a piece, and goes on to the client. No notice tells of a post that
+// was never shown.
+import { describe, expect, it } from "vitest";
+import {
+  marketingAnswerAlarm, marketingMemoryStore,
+} from "@payroll/marketing/marketing";
+import { rig, stub } from "./social-order-kit";
+import type { SocialPiece } from "../src/social-order-types";
+
+type Row = { subject: string; closedAt?: string };
+
+function world() {
+  const s = stub({}, { count: 2 });
+  let down = true, buys = 0, tries = 0;
+  const make = s.ports.makeSet;
+  const art = (p: SocialPiece) => ({ ...p, standIn: down });
+  s.ports.makeSet = async (...a) => {
+    const made = await make(...a);
+    return made.ok ? { ...made, pieces: made.pieces.map(art) } : made;
+  };
+  s.ports.remake = async (_c, _o, p) => {
+    tries += 1;
+    if (!down) buys += 1;
+    return art(p);
+  };
+  const r = rig(s);
+  const store = Object.assign(Object.create(marketingMemoryStore()), {
+    acquireRunLease: async () => ({ ok: true }),
+    renewRunLease: async () => ({ ok: true }),
+    releaseRunLease: async () => ({ ok: true }) });
+  (r.e as unknown as { host: { ports: { store: unknown } } }).host.ports
+    .store = store;
+  const rows = async (): Promise<Row[]> =>
+    (await store.list("demo-bakery", "alarm")).records
+      .map((x: { record: Row }) => x.record);
+  const days = async (n: number) => {
+    for (let i = 0; i < n * 4; i++) { await r.tick(); r.hours(6); }
+  };
+  const shown = async () => (await r.state())!.pieces
+    .filter((p: { shownAt?: string }) => p.shownAt).length;
+  const goOn = async () => {
+    for (const row of (await rows()).filter((a) => !a.closedAt)) {
+      expect(await marketingAnswerAlarm(store, "demo-bakery", "talk-held",
+        row.subject, r.now(), "account-manager",
+        { kind: "action", words: "Make it now.", goOn: true }))
+        .toEqual({ ok: true });
+    }
+  };
+  return { r, rows, days, shown, goOn,
+    back: () => { down = false; }, count: () => ({ buys, tries }) };
+}
+
+describe("a silent picture maker, then back", () => {
+  it("comes back by itself, one buy a piece, one row a piece", async () => {
+    const w = world();
+    await w.days(5);
+    expect(await w.rows()).toHaveLength(2);
+    expect(await w.shown()).toBe(0);
+    w.back();
+    await w.days(3);
+    expect(await w.shown()).toBe(2);
+    expect(w.count().buys).toBe(2);
+    expect(await w.rows()).toHaveLength(2);
+    expect((await w.rows()).filter((a) => !a.closedAt)).toEqual([]);
+    expect((await w.r.keys()).filter((k) => k.includes("/moved/")))
+      .toEqual([]);
+  });
+
+  it("is made at a go on, one buy a piece; a failure is the same row",
+    async () => {
+      const w = world();
+      await w.days(1);
+      const before = w.count().tries;
+      await w.goOn();
+      await w.r.tick();
+      expect(w.count().tries).toBe(before + 2);
+      expect(await w.rows()).toHaveLength(2);
+      w.back();
+      await w.goOn();
+      await w.days(1);
+      expect(w.count().buys).toBe(2);
+      expect(await w.shown()).toBe(2);
+      expect(await w.rows()).toHaveLength(2);
+    });
+});

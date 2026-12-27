@@ -85,7 +85,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   Object.assign(k, vettingDoors(k));
   Object.assign(k, makingDoors(k));
   Object.assign(k, changeDoors(k));
-  const { jobOf, script, writeMonth, next, forPiece } = k;
+  const { jobOf, script, writeMonth, next, forPiece, late } = k;
   // every seam runs as this order's job: a paid call anywhere inside
   // names the job's folder, service and order without being told
   const asJob = (seams) => Object.fromEntries(Object.entries(seams)
@@ -106,6 +106,8 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   return asJob(ofItsPiece({
     ...script,
     ...nextSeam(writeMonth, next, forPiece),
+    // one piece made again from its written words (a held part, 4ra)
+    remake: (c, o, p) => forPiece(o, p.id, () => late(c, o, p)),
     // the order form's door for a client's own file (pu-file-door)
     attachFile: (c, o, file) => attachFile(base, c, o, file),
     ...seniorSeam(k),
