@@ -21,8 +21,13 @@ const reel = (picture) => ({ kind: 'reel', platform: 'instagram',
   day: '2026-12-24', picture, caption: { en: 'Coffee, ready by nine.' },
   film });
 
-/** A made video, then its kept voice cast made unreadable. */
-async function broken() {
+const loop = (file) => { fs.rmSync(file); fs.symlinkSync(file, file); };
+const half = (file) => fs.truncateSync(file,
+  Math.floor(fs.statSync(file).size / 2));
+const empty = (file) => fs.writeFileSync(file, '');
+
+/** A made video; then `spoil` on the first kept file `which` names. */
+async function broken(which = /^p1-voice-cast\.json$/, spoil = loop) {
   const base = fs.mkdtempSync(path.join(os.tmpdir(), 'fc-'));
   const log = [];
   const asked = () => { log.push({ name: 'writer' });
@@ -40,9 +45,11 @@ async function broken() {
       sector: 'cafe', goals: 'reach', tone: 'warm' }) });
   const p = (await seams.makePlan('c', 'o1', 1, AT)).pieces[0];
   const made = await seams.makeVideo('c', 'o1', p, p.script);
-  const file = path.join(base, 'pieces', 'c', 'o1', 'p1-voice-cast.json');
-  fs.rmSync(file);
-  fs.symlinkSync(file, file);
+  const dir = path.join(base, 'pieces', 'c', 'o1');
+  const name = fs.readdirSync(dir, { recursive: true }).map(String)
+    .find((n) => which.test(n));
+  assert.ok(name, `no kept file like ${which}`);
+  spoil(path.join(dir, name));
   log.length = 0;
   return { seams, log, p: { ...p, ...made } };
 }
@@ -80,3 +87,31 @@ test('the host holds that piece on one row and shows the others',
     assert.deepEqual(pieces.slice(1).map((x) => x.status),
       [piece('p2'), piece('p3')].map(() => 'waiting'));
   });
+
+const KINDS = [
+  ['a half voice cast', /^p1-voice-cast\.json$/, half],
+  ['a half paid answer', /^paid\/[0-9a-f]{24}\.json$/, half],
+  ['a half record of what was bought', /^paid\/bought-p1\.json$/, half],
+  ['a half calls ledger', /^p1-paid-calls\.json$/, half],
+  ['an emptied speaker picture', /^p1-speaker\.png$/, empty],
+  ['an emptied cover', /^p1-shot-.*\.png$/, empty],
+  ['an emptied film', /^p1\.mp4$/, empty],
+  ['an emptied paid file', /^paid\/[0-9a-f]{24}\.bin$/, empty],
+  ['a half paid file', /^paid\/[0-9a-f]{24}\.bin$/, half],
+];
+for (const [what, which, spoil] of KINDS) {
+  test(`a change over ${what} buys nothing`, async () => {
+    const { seams, log, p } = await broken(which, spoil);
+    const got = await seams.revise('c', 'o1', p, 'another counter');
+    assert.deepEqual(log.map((l) => l.name), []);
+    assert.equal(got.film.unprepared, true);
+    assert.match(got.film.error, /unreadable: /);
+  });
+}
+
+test('a make over a half voice cast buys nothing either', async () => {
+  const { seams, log, p } = await broken(/^p1-voice-cast\.json$/, half);
+  const got = await seams.makeVideo('c', 'o1', p, p.script);
+  assert.deepEqual(log.map((l) => l.name), []);
+  assert.equal(got.film.unprepared, true);
+});

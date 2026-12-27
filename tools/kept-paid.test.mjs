@@ -195,3 +195,23 @@ test('a kept answer that holds only null is not an absent one', () => {
     /unreadable: the kept record .*holds nothing/);
   assert.equal(rows(dir).length, 1);
 });
+
+for (const [what, run, file] of [
+  ['hand-over answer', (dir, bought) => paid({ dir, used: new Set() },
+    { q: 1 }, async () => { bought(); return '{"value":1}'; }),
+  (f) => !/(order|held)\.json$/.test(f)],
+  ['concept review record', readers['the concept review'],
+    (f) => f.endsWith('a-reviewed.json')],
+]) {
+  test(`a half ${what}: held on one row, never replayed cut`, async () => {
+    const dir = world();
+    let buys = 0;
+    const go = async () => run(dir, () => { buys += 1; });
+    await go();
+    const at = files(dir).find(file);
+    fs.truncateSync(at, Math.floor(fs.statSync(at).size / 2));
+    await assert.rejects(go, /unreadable: the kept/);
+    assert.equal(buys, 1);
+    assert.equal(rows(dir).length, 1);
+  });
+}

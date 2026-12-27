@@ -3,6 +3,7 @@
 // It never reads as "nothing there".
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { fileHeld, fileHeldIn, rowGone, rowGoneIn } from './held-file.mjs';
 import { heldRow } from './held-row.mjs';
@@ -143,7 +144,9 @@ export function keptOrWait(file, what) {
 export function keptPaid(file, what, at, read = (bytes) => bytes) {
   try {
     const bytes = keptBytes(file, what);
-    const got = bytes === null ? null : read(bytes);
+    if (bytes === null) return null;
+    const got = read(bytes);
+    // only a good read of this very file takes its row away
     keptRow(at, file, []);
     return got;
   } catch (e) {
@@ -208,5 +211,34 @@ function keptRow(at, file, faults) {
     else holdIn(found.dir, found.job, faults, matter);
   } catch {
     // a folder nobody may write in takes no row: the fault is still thrown
+  }
+}
+
+/** What a paid file's bytes were, kept in its record: a cut one is told. */
+export const paidPrint = (bytes) => createHash('sha256').update(bytes)
+  .digest('hex');
+
+/** The paid file at `bin`, whole. Its record says it was bought, so gone
+ * or cut it is never bought again by itself: one row, and the release of
+ * that row buys it once more (talk-release.mjs). */
+export function paidFile(bin, sha, at) {
+  const bytes = keptPaid(bin, 'paid file', at, (got) => {
+    if (sha && paidPrint(got) !== sha) throw new Error('it is not whole');
+    return got;
+  });
+  if (bytes !== null) return bytes;
+  const said = `unreadable: the paid file ${bin} cannot be read (it is gone)`;
+  keptRow(at, bin, [`${said}: releasing this row buys it once more`]);
+  throw Object.assign(new Error(said), { unreadable: true, unprepared: true });
+}
+
+/** A person released `why`: each paid file it says is gone may be bought
+ * once, its record set aside as released. */
+export function releasePaid(why) {
+  for (const [, stem] of why.matchAll(
+    /the paid file (\S+)\.bin cannot be read \(it is gone\)/gi)) {
+    if (fs.existsSync(`${stem}.json`)) {
+      fs.renameSync(`${stem}.json`, `${stem}.json.released`);
+    }
   }
 }

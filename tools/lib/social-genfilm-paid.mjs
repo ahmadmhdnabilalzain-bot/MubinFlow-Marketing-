@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
+import { keptJson, paidFile, paidPrint } from './needed-file.mjs';
 import { openCall } from './paid-job.mjs';
 import { asking } from './paid-asks.mjs';
 import { NO_ANSWER } from './picture-identity.mjs';
@@ -28,26 +29,23 @@ function keyOf(name, args) {
   }));
 }
 
-const held = (file) => {
-  try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch {
-    return null;
-  }
-};
-
 function keep(file, got) {
   const { bytes, content, files: _f, ...rest } = got;
   const body = bytes ?? content;
   fs.mkdirSync(path.dirname(file), { recursive: true });
   if (body) fs.writeFileSync(`${file}.bin`, body);
   fs.writeFileSync(`${file}.json`, JSON.stringify({
-    bytes: Boolean(body), rest }));
+    bytes: Boolean(body), ...(body ? { sha: paidPrint(body) } : {}), rest }));
+  fs.rmSync(`${file}.json.released`, { force: true });
 }
 
+/** What was paid for at `file`, or null where nothing was. */
 function taken(file) {
-  const was = held(`${file}.json`);
-  if (!was || (was.bytes && !fs.existsSync(`${file}.bin`))) return null;
+  const at = { dir: path.dirname(path.dirname(file)) };
+  const was = keptJson(`${file}.json`, 'paid answer', at);
+  if (was === null) return null;
   return { ...was.rest, ...(was.bytes
-    ? { bytes: fs.readFileSync(`${file}.bin`) } : {}) };
+    ? { bytes: paidFile(`${file}.bin`, was.sha, at) } : {}) };
 }
 
 /** What each paid slot (a door, a shot) was last bought with. */
@@ -112,6 +110,8 @@ export function paidOnce(d, dir, id = 'film') {
         ? ` ${args.shot}` : ''}: ${ask.refused}`), { unprepared: true });
       const slot = `${name} ${args.shot ?? ''}`.trim();
       let changed = past.changed(slot, key, args);
+      const freed = fs.existsSync(`${entry(key)}.json.released`);
+      if (changed === null && freed) changed = ['its paid file was released'];
       if (changed === null) {
         if (!memo.wasRefused(key)) throw Object.assign(new Error(`${slot} was `
           + 'already paid for with these inputs and the kept answer is gone; '
