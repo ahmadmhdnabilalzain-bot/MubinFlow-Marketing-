@@ -3,7 +3,8 @@
 // both its parts go back, and each maker says whether theirs changes.
 import type { MarketingSigner } from "@payroll/contract";
 import { marketingFindDocument } from "./queue-docs";
-import { marketingReturnDocument } from "./queue-document";
+import { marketingReturnDocument, marketingReturnPostDocument }
+  from "./queue-document";
 import type { MarketingStoreOps } from "../ports";
 
 /** One post's own parts: the piece, and its copy. The calendar belongs
@@ -34,11 +35,19 @@ export async function marketingPostToMaker(s: MarketingStoreOps,
   const back = async (artifact: Part, version: number) => {
     const of = { artifact, version, ...(key ? { key } : {}) };
     const had = await marketingFindDocument(s, client, of);
-    const signOff = had.ok
-      ? had.found.record.envelope.signOff : undefined;
-    const r = await marketingReturnDocument(s, { client, signer, today,
+    const was = had.ok ? had.found.record.envelope : undefined;
+    const released = was?.status === "released";
+    const send = released ? marketingReturnPostDocument
+      : marketingReturnDocument;
+    const r = await send(s, { client, signer, today,
       ...of, proof: "returned with a comment" });
-    return r.ok ? { ...of, ...(signOff ? { signOff } : {}) } : undefined;
+    if (!r.ok) return undefined;
+    const stood = released ? { status: was.status,
+      ...(was.release ? { release: was.release } : {}),
+      ...(was.clientApproval
+        ? { clientApproval: was.clientApproval } : {}) } : undefined;
+    return { ...of, ...(was?.signOff ? { signOff: was.signOff } : {}),
+      ...(stood ? { stood } : {}) };
   };
   const returned = [];
   let lost = false;

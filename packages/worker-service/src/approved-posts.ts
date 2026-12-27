@@ -24,6 +24,13 @@ const KINDS: Record<string, string> = { reel: "short-video",
   video: "short-video", short: "short-video", carousel: "carousel",
   static: "image", "story-set": "story", text: "text" };
 
+/** The frame-rate class of a film posted as it is: the written rule's
+ * own for a reel, an ad or a talking piece (rule 5ai). Without one the
+ * platform's check refuses the send. */
+const filmClass = (kind: string) =>
+  kind === "short-video" || kind === "story"
+    ? { rateClass: "film" as const } : {};
+
 type Body = Record<string, any>;
 type Doc = { period?: string; key?: string; body: Body;
   envelope: { artifact: string; version: number; status: string } };
@@ -144,7 +151,8 @@ const fresh = async (c: Ctx, d: Doc, m: Made, id: string) => {
     return left(d, "its slot is long past");
   }
   const post = { id, client: c.client, platform: m.slot.slot.platform,
-    kind: KINDS[m.slot.content.contentType]!, builtFrom: m.builtFrom,
+    kind: KINDS[m.slot.content.contentType]!,
+    ...filmClass(KINDS[m.slot.content.contentType]!), builtFrom: m.builtFrom,
     media: m.media, words: m.words, ...m.language,
     dueAt: dueOf(m.slot.slot.slot, c.at),
     state: "ready", platformFields: {} };
