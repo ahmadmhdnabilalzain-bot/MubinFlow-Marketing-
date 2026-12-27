@@ -6,6 +6,7 @@
 // client is never given another's.
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
   MarketingDossier, marketingEmptyDossier,
 } from '../../packages/contract/src/marketing-dossier.ts';
@@ -18,6 +19,10 @@ import {
 import { oldBook, olderFacts } from './client-dossier-older.mjs';
 import { withoutGone } from './client-dossier-gone.mjs';
 import { approvalsOf, withApprovals } from './client-dossier-acts.mjs';
+
+// from the file's address: the app's bundle has no dirname
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
+  '../..');
 
 export const DOSSIER = 'client-dossier';
 
@@ -203,7 +208,7 @@ export function dossierOfOrder(order, env = process.env) {
   if (!client) return marketingEmptyDossier('none');
   const file = order.profile?.file;
   if (file) {
-    const full = path.resolve(import.meta.dirname, '../..', file);
+    const full = path.resolve(ROOT, file);
     const d = own(readJson(full), order.profile.client ?? client);
     if (!d) throw new Error(`the order's profile ${file} is missing`);
     return d;

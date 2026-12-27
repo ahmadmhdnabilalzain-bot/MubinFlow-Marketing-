@@ -25,6 +25,10 @@ export function marketingJobRule(
   if (!marketingJobNeeds(collection)) return null;
   const named = marketingJobNamed(record);
   if (named === undefined) {
+    // "no order", said outright, for the account manager's support work
+    const r = record as { noOrder?: boolean; agent?: string };
+    if ((collection === "task" || collection === "agent-run")
+      && r.noOrder === true && r.agent === "account-manager") return null;
     return (file as { strict?: boolean } | null)?.strict === true
       ? "a new record of this client names its job" : null;
   }

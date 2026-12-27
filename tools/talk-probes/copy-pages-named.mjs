@@ -1,5 +1,6 @@
 // `copy-pages <order> --review`'s own road (reviewNamed), so that a planted
 // ruling reaches the manager's seat it sets up. Run by copy-review.mjs.
+import 'tsx';
 import '../lib/open-hold-for-tests.mjs';
 import fs from 'node:fs';
 import os from 'node:os';

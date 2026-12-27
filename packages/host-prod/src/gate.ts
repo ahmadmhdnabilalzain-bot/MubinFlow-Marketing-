@@ -35,7 +35,7 @@ async function bodyOf(s: Pick<MarketingStore, "get">,
  * for. Null when no words are stored (the gate then holds Arabic). */
 export function pieceFinder(s: Pick<MarketingStore, "get">):
 NonNullable<MarketingGateConfig["pieceOf"]> {
-  return async (a): Promise<GatePiece | null> => {
+  return async (a): Promise<Omit<GatePiece, "client"> | null> => {
     const lines = wordsOf(await bodyOf(s, a));
     if (lines.length === 0) return null;
     const channel = a.platform ?? a.classId;
@@ -51,6 +51,6 @@ export function hostGate(o: { session: ModelSession; model: string;
   return { ports: { session: o.session, model: o.model,
     ruler: panelRuler(o.session, o.model),
     ...(o.now ? { now: o.now } : {}) },
-  talksOf: (client, of) => marketingStoreTalks(o.store, client, of),
+  talksOf: (client, of) => marketingStoreTalks(o.store, client, of, o.now),
   pieceOf: pieceFinder(o.store) };
 }

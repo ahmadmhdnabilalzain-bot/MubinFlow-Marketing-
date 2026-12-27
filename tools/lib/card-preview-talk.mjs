@@ -141,7 +141,9 @@ export function talkCard(card, k, paid, first, ask, remake, handed) {
       const got = fresh;
       fresh = null;
       // a picture it faults is its no; a clean one needs its own yes
-      if (got?.faults.length) return { settled: false, words: got.said };
+      if (got?.faults.length) {
+        return { settled: false, words: got.said, json: true };
+      }
       const own = await askOrSilent(t, t.asker, async () => (await wordOf(
         ask, READER, `${FORM.confirm}\n${dataOf({ answer,
           ...(got && { reading: got.said }) })}`)).text, readable,

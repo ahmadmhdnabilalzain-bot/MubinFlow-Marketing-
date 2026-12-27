@@ -3,11 +3,12 @@
 // answers the notes and takes out what it agrees to, and the senior's
 // next verdict on that set is its confirmation. No count of returns
 // decides anything: the engine's three rounds and ruling do.
-import { createHash } from "node:crypto";
 import { marketingRuling } from "@payroll/contract/ruling";
-import { marketingTalkActed, marketingTalkActStuck, marketingTalkDue,
+import { marketingMarkOf, marketingTalkActed, marketingTalkActStuck,
+  marketingTalkDue,
   marketingTalkOnRuling, marketingTalkOpen,
   type MarketingTalk } from "@payroll/engine/marketing";
+import { firstAsk } from "./first-ask";
 import { ownWords } from "./own-words";
 import type { Reply, Rules, SearchOrder, SearchPorts } from "./search-order";
 import type { Approval, ChangeSet } from "./search-set";
@@ -70,9 +71,7 @@ const said = (a: Approval) => a.coded ? "" : a.notes.join(" ");
 
 const ASKED = "The set as ruled on: ";
 
-/** The set's words as one short mark, so a change to it is seen. */
-const markOf = (set: ChangeSet) => createHash("sha256")
-  .update(JSON.stringify({ ...set, approval: undefined })).digest("hex");
+const markOf = (set: ChangeSet) => marketingMarkOf(set, ["approval"]);
 
 /** The ruling said the set does not stand: the maker changes it, and the
  * senior who asked reads the changed set and says yes in its own words.
@@ -121,16 +120,29 @@ async function actOn(o: SearchOrder, p: SearchPorts, t: MarketingTalk,
   return yes;
 }
 
+/** The senior seat's first verdict on a set; a return that says nothing
+ * is no verdict. With no store to tell through, it is asked here only. */
+async function firstVerdict(o: SearchOrder, p: SearchPorts, at: string,
+  r: Rules): Promise<Approval> {
+  const call = () => verdictOfSeat(o, p, r.seat);
+  const words = (v: Approval) =>
+    v.verdict === "approved" ? v.verdict : v.notes.join(" ");
+  if (!p.talkStore) return ownWords(call, words, r.seat);
+  return firstAsk({ store: p.talkStore, client: o.client, order: o.id,
+    id: `${o.id}/change-set/first`, channel: "search-change-set",
+    reader: r.seat, writer: MAKER, shelf: "search",
+    what: "The change set", now: () => at, kept: o.asking,
+    keep: async (t) => { o.asking = t; } }, call,
+  (v) => words(v).trim() !== "");
+}
+
 /** The senior seat's approval: at once, or at the end of its talk with
  * the maker. It returns only when the set is approved. */
 export async function seniorApproval(o: SearchOrder, p: SearchPorts,
   at: string, r: Rules): Promise<void> {
   let notes: string[] = [];
   if (!unconfirmed(o.talks)) {
-    // a return that says nothing is asked for again
-    const a = await ownWords(() => verdictOfSeat(o, p, r.seat),
-      (v) => v.verdict === "approved" ? v.verdict : v.notes.join(" "),
-      r.seat);
+    const a = await firstVerdict(o, p, at, r);
     (o.set as ChangeSet).approval = { ...a, at };
     if (a.verdict === "approved") return;
     notes = a.notes;
@@ -151,6 +163,8 @@ export async function seniorApproval(o: SearchOrder, p: SearchPorts,
       return { stands: got.stands, words: got.words };
     }),
     have: (who, t) => door(p.have, "confirm a ruling").call(p, who, t),
+    ...(p.takeBack ? { takeBack: (t: MarketingTalk, q: string) =>
+      p.takeBack!(set(), t, q) } : {}),
   }, () => at);
   // a set ruled against is approved by the senior alone, on reading it
   const read = marketingTalkDue(talk)

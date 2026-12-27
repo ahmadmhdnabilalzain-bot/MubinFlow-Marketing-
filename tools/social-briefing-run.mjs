@@ -6,7 +6,8 @@
 // docs/verification/social-briefing/<run>/, and logs cost expected
 // against actual per call, flagging overruns. No cap is set.
 //   node tools/social-briefing-run.mjs [--only s01,s05] [--jobs 8]
-//     [--max-turns 20] [--run name] [--first-alone]
+//     [--max-turns 20] [--run name] [--first-alone] --pay
+// Run by hand, never by the program: it refuses to start without --pay.
 import 'tsx';
 import fs from "node:fs";
 import path from "node:path";
@@ -100,6 +101,7 @@ export async function main(argv, asks = realAsks) {
     ? [x.slice(2), argv[i + 1]?.startsWith("--") ? true : argv[i + 1] ?? true]
     : []).filter((x) => x.length));
   if (a.summarise) return summarise(String(a.summarise));
+  if (!a.pay) throw new Error("the paid run is run by hand: add --pay");
   const only = a.only ? String(a.only).split(",") : null;
   const list = loadScenarios().filter((s) => !only
     || only.some((o) => s.id.startsWith(o)));

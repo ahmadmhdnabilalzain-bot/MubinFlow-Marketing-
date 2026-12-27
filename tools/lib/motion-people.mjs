@@ -1,6 +1,8 @@
 // What the video viewer sees of the people in a shot (LEDGER 4or, 4ox).
 // The film goes to Gemini Flash as a film, never as frames; it writes
 // down what is there and judges nothing. A Claude seat weighs the words.
+import fs from 'node:fs';
+import { answeredMedia } from './paid-answers.mjs';
 import { geminiRefusal } from './gemini-role.mjs';
 import { GEMINI_V1BETA, geminiFetch } from './gemini-door.mjs';
 import { withUsage } from './usage.mjs';
@@ -41,10 +43,20 @@ async function askViewer(file, prompt) {
   return JSON.parse(text);
 }
 
+/** What the people question is answered by: a person described, or
+ * nobody. */
+export const sawPeople = (got) => got?.youngest === 'nobody'
+  || (typeof got?.youngest === 'number' && Array.isArray(got.seen)
+    && got.seen.some((x) => String(x).trim()));
+
 /** `{ youngest, seen }` of one shot file, under the order's usage,
  * which names the service the call is filed under (4tz). */
-export async function watchPeople(file, usage, prompt = PEOPLE_PROMPT) {
+export async function watchPeople(file, usage, prompt = PEOPLE_PROMPT,
+  reading = sawPeople) {
   if (!usage?.service) throw new Error('watchPeople needs the service '
     + 'its call is filed under');
-  return withUsage(usage, () => askViewer(file, prompt));
+  // the same film, asked the same, is read back (paid-answers.mjs)
+  return withUsage(usage, () => answeredMedia({ model: MOTION_MODEL, prompt,
+    film: fs.readFileSync(file) }, () => askViewer(file, prompt),
+  reading));
 }

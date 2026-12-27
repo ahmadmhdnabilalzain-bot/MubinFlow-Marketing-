@@ -11,7 +11,8 @@ export function askPorts(ask, extra = {}) {
   return { cost, ...extra, model: async (c) => {
     const r = await ask({ model: c.model, system: c.system,
       task: c.task, files: c.files ?? [], step: c.step,
-      carried: c.carried, channel: c.channel, work: c.work });
+      carried: c.carried, channel: c.channel, work: c.work,
+      read: c.read });
     cost.usd += r.costUsd ?? 0;
     return { text: r.text, model: r.model ?? c.model,
       ...(r.callId ? { callId: r.callId } : {}) };

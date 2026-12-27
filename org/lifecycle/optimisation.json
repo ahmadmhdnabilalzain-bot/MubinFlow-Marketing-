@@ -40,6 +40,7 @@
         }
       ],
       "cadence": "weekly",
+      "holds": "record",
       "clientApproval": "none",
       "release": false
     },
@@ -66,6 +67,7 @@
         }
       ],
       "cadence": "weekly",
+      "holds": "plan",
       "clientApproval": "none",
       "release": false
     },
@@ -81,6 +83,7 @@
         }
       ],
       "cadence": "monthly",
+      "holds": "record",
       "clientApproval": "none",
       "release": false,
       "feeds": ["creative-brief"]

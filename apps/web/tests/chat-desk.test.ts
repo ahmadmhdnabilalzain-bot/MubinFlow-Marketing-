@@ -4,8 +4,10 @@
 import { describe, expect, it } from "vitest";
 import { memoryRecords } from "@payroll/marketing-worker-service";
 import { chatDesk, type DeskEngine } from "../src/server/chat-desk";
+import { turnSaying } from "../../../tools/lib/turn-stop.mjs";
 
-type Turn = { from: "client" | "agent"; text: string };
+type Turn = { from: "client" | "agent"; text: string;
+  ids?: string[] | undefined };
 const gate = () => {
   let open!: () => void;
   const wait = new Promise<void>((r) => { open = r; });
@@ -33,7 +35,9 @@ function world(o: { fail?: number; hold?: Promise<void>;
     turns: async () => [...turns],
     reply: async (_c, _s, text, step) => {
       calls.push(`reply:${text}`);
-      if (o.keepOnFail !== false) turns.push({ from: "client", text });
+      if (o.keepOnFail !== false) {
+        turns.push({ from: "client", text, ids: turnSaying() });
+      }
       return answer(step)();
     },
     resume: async (_c, _s, step) => {
@@ -187,7 +191,7 @@ describe("are you there", () => {
 
 describe("a failing turn", () => {
   it("tries again, then says so once and tells the team", async () => {
-    const w = world({ fail: 5 });
+    const w = world({ fail: 4 });
     await post(w, "m1", "hello");
     for (let i = 0; i < 5; i += 1) {
       await w.desk.sweep();
@@ -196,6 +200,8 @@ describe("a failing turn", () => {
     const codes = (await view(w)).extras.map((e) => e.code);
     expect(codes.filter((c) => c === "failed")).toHaveLength(1);
     expect(w.team).toHaveLength(1);
+    // put aside: tried again an hour after it was
+    w.pass(3_600_000);
     await w.desk.sweep();
     expect((await view(w)).busy).toBe(false);
     expect(w.turns.filter((t) => t.from === "client")).toHaveLength(1);

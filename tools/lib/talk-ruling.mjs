@@ -1,5 +1,6 @@
 // The manager's ruling and what is done with it: the two moves of a talk
 // (lib/talks.mjs) that stop loud rather than go on or pay again.
+import { asTalk } from './paid-held.mjs';
 import { asRuling } from './ruling-model.mjs';
 import { ASKINGS, askUntil } from './talk-ask.mjs';
 import { laid } from './really-changed.mjs';
@@ -49,7 +50,7 @@ export async function ruling(r, t, spec, at) {
   const work = await workNow(spec);
   // taken before the manager is asked: what they are shown
   const prints = printsOf(await inHand(spec));
-  const reply = await asRuling(() => spec.rule(t), work);
+  const reply = await asTalk(() => asRuling(() => spec.rule(t), work), t);
   if (reply === LATER) return LATER;
   const v = ruleOf(reply);
   if (v) {

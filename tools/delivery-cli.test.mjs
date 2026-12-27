@@ -60,8 +60,9 @@ test('our own site opens a job; launch lists every open record', () => {
   fs.writeFileSync(brief, '# the lead\'s written brief');
   run(['init', order, '--job', 'agency-only', '--stand-in', brief,
     '--sector', 'consultancy', '--client', 'ownsite', '--signed', SIGNED]);
-  const site = writeSite(goodFiles(today()));
+  site = writeSite(goodFiles(today()));
   addLive3d(order, site);
+  built = site;
   const rec = put('rec.json', { role: 'web-developer', kind: 'make',
     buildDir: path.relative(tmp, site),
     origin: 'https://example.test' });
@@ -96,6 +97,8 @@ test('hosting: none yet shows the steps, a named host needs a domain', () => {
 });
 
 const shot = put('main-1.jpg', 'a picture');
+let site;
+let built;
 /** `adjust` with stand-in seats: each call takes the next answer. */
 const checked = (file, answers) => {
   const r = spawnSync(process.execPath, ['--import', 'tsx', '-e', `
@@ -154,6 +157,19 @@ test('three refusals go up, are ruled and confirmed, then a pass', () => {
     yes('I check the footer.')]);
   assert.match(had, /CONFIRMED by web-developer[^]*by quality-reviewer/);
   assert.match(open(), /OPEN adjustment round 2 is not done/);
+  // the same build brought back: nobody is asked, and one row says so
+  const held = () => JSON.parse(fs.readFileSync(order, 'utf8')).approvals
+    .filter((r) => r.kind === 'held' && /ruled against|not changed/
+      .test(r.why));
+  for (let n = 0; n < 2; n += 1) {
+    const same = checked(done, []);
+    assert.match(same, /content has not changed/);
+    assert.doesNotMatch(same, /SEAT/);
+  }
+  assert.equal(held().length, 1, JSON.stringify(held()));
+  // the maker does what was ruled: only a changed build can pass
+  const home = path.join(built, 'index.html');
+  fs.appendFileSync(home, '<footer>12 Stand-in Street</footer>');
   assert.match(checked(done, [{ pass: true, words: 'In the footer.' }]),
     /RECORDED round 2 done/);
 });

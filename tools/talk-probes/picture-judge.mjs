@@ -11,11 +11,12 @@ import { judgeStep, signRecord } from '../lib/picture-judge.mjs';
 import { modelOfAgent } from '../lib/seat-model.mjs';
 import { doneProblems } from '../lib/step-loop.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
-import { DONE, MARK, reading, SAME, seen, seesNew, step, walking }
+import { makes, MARK, reading, SAME, seen, seesNew, step, walking }
   from './plant.mjs';
 import assert from 'node:assert/strict';
 import { FREES } from '../lib/picture-client.mjs';
 import { endsHeld } from './held-end.mjs';
+import { released } from './shelf.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 
 const STEP = 'website-visuals';
@@ -33,8 +34,8 @@ const flow = { main: async ([, file, recFile]) => {
 
 function setUp() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'talk-pic-'));
-  const png = (n) => { const f = path.join(dir, `p${n}.png`);
-    fs.writeFileSync(f, `picture ${n}`); return f; };
+  const png = (n, more = '') => { const f = path.join(dir, `p${n}.png`);
+    fs.writeFileSync(f, `picture ${n}${more}`); return f; };
   const made = { artifact: STEP, role: 'generation-specialist',
     kind: 'make', round: 1, files: [png(1)], findings: 0, points: [],
     returns: 0, decidedBy: null, done: true, talks: [],
@@ -66,8 +67,10 @@ async function run(passes, t = setUp()) {
     }
     return { text, model, costUsd: 0, units };
   };
-  const make = async () => { pictures += 1; return { ok: true,
-    records: [{ ...t.made, files: [t.png(pictures)] }] }; };
+  // the maker changes the picture only where it was handed the ruling
+  const make = async (given) => { pictures += 1; return { ok: true,
+    records: [{ ...t.made,
+      files: [t.png(pictures, makes(given))] }] }; };
   const deps = { ask: reading(counted(ask)), make: counted(make),
     jobsRoot: t.dir,
     loopCfg: { reviewHold: { held: false } } };
@@ -93,18 +96,15 @@ async function run(passes, t = setUp()) {
   }
 }
 
-/** By hand: both pictures are bought by the time the manager rules, so no
- * maker is started. The row carries the ruling whole and says how new work
- * comes in; it is then the client's own photo, on the signed intake. */
-function handPhoto({ dir, file }) {
+/** Both pictures are bought by the time the manager rules. The row carries
+ * the ruling whole and says how new work comes in; its release buys one
+ * more make (lib/picture-remake.mjs), and that maker is handed the row. */
+function handRow({ file }) {
   const row = read(file).approvals
     .find((r) => r.matter === `${STEP}/picture-refused`);
   assert.ok(row.why.includes(MARK), 'the row lacks the ruling');
   seen.reached += 1;
   assert.ok(row.why.includes(FREES), 'the row lacks the way in');
-  // under `old` the photo is the refused picture over again
-  sendPhoto({ dir, file }, process.env.TALK_PLANT === 'old' ? 'picture 2'
-    : `the shop ${DONE}`);
 }
 
 /** Where the ruling's words go on this road. Before: into the prompt of
@@ -149,8 +149,8 @@ export default async function probe() {
   const never = await step(() => run(() => sent, kept), (o) => (o.signed
     .includes(STEP) ? '' : talkProblems(o.talks ?? []).join('; ')
     || 'not signed'), walking() ? () => {
-    handPhoto(kept);
-    return run(() => false, kept);
+    handRow(kept);
+    return released().then(() => run(() => false, kept));
   } : SAME);
   wordsOnRow(kept);
   const open = { ...good, talks: good.talks.map((x) =>

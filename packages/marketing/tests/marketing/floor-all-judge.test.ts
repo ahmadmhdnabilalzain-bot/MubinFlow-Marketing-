@@ -52,7 +52,8 @@ async function run(score: (who: string) => number, over: object = {},
   const judge = d.judge;
   d.judge = (i) => { (seat as unknown as { next: string[] }).next =
     batches[at++] ?? []; return judge(i); };
-  const v = await marketingVisualJudge(d, { kind: KIND, subject: "k",
+  const v = await marketingVisualJudge(d, { job: "INT-t",
+    kind: KIND, subject: "k",
     version: "1", ours: [f("o.png")], pictures,
     evidence: evidenceOf(KIND), ...over });
   return { v, calls };
@@ -67,7 +68,8 @@ describe("the judge beside the whole list", () => {
       now: () => "2026-12-17T09:00:00.000Z", judge: async () => {
         calls += 1;
         return { text: silent, costUsd: 0.1, model: "claude-t" };
-      } }, { kind: KIND, subject: "k", version: "1", ours: [f("o.png")],
+      } }, { job: "INT-t",
+    kind: KIND, subject: "k", version: "1", ours: [f("o.png")],
       pictures, evidence: evidenceOf(KIND) }))
       .rejects.toThrow("floor judge: no words");
     expect(calls).toBe(2);
@@ -152,7 +154,8 @@ describe("the rubric beside the floor (LEDGER 4oh)", () => {
     d.judge = (i) => { (seat as unknown as { next: string[] }).next =
       batches[at++] ?? []; return j(i); };
     d.now = () => "2026-12-18T09:00:00.000Z";
-    return marketingVisualJudge(d, { kind: KIND, subject: "k",
+    return marketingVisualJudge(d, { job: "INT-t",
+    kind: KIND, subject: "k",
       version: "1", ours: [f("o.png")], pictures,
       evidence: evidenceOf(KIND), ...(cd ? { cd } : {}) });
   };

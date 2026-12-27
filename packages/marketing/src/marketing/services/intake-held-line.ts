@@ -16,3 +16,9 @@ export function marketingHeldLine(words: string): string {
   const lang = /[\u0600-\u06FF]/.test(words) ? "ar" : "en";
   return (ASKS_PRICE.test(words) ? PRICE[lang] : "") + NOTED[lang];
 }
+
+/** True for the held line, which is never the answer to a message: the
+ * record itself says so after a crash, whatever was marked. */
+export const marketingIsHeldLine = (text: string) =>
+  [PRICE.en + NOTED.en, PRICE.ar + NOTED.ar, NOTED.en, NOTED.ar]
+    .includes(text);

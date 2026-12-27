@@ -12,7 +12,7 @@ import {
   type MarketingToolCode,
 } from "../ports";
 import { marketingKeyedId } from "./common";
-import { marketingFindDoc } from "./toolhost-moves";
+import { marketingFindDoc, marketingRunAt } from "./toolhost-moves";
 import { marketingToolNo, type MarketingToolEnv } from "./toolhost-types";
 
 /** A payload as the action stores it, and what it is about. */
@@ -38,7 +38,8 @@ async function report(env: MarketingToolEnv, tx: MarketingStoreOps,
   i: Input): Promise<Out> {
   const { client, step } = env.run;
   if (i.ref === undefined) return no("this request names no document");
-  const d = await marketingFindDoc(tx, client, i.ref, step);
+  const d = await marketingFindDoc(tx, client, i.ref,
+    marketingRunAt(env.run));
   if (!d) return marketingToolNo("no-such-document", "none stored");
   const body = { type: "report", client, artifact: i.ref.artifact,
     version: i.ref.version };

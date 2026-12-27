@@ -2,41 +2,28 @@
 // points changed a reply to a client reads the changed reply before it
 // is sent. The client waits, so after two rounds the manager above both
 // rules; the maker applies the ruling and both sides confirm having it.
-import { createHash } from 'node:crypto';
-import path from 'node:path';
-import { LoopRefusal } from './gen-loop-config.mjs';
+import { LoopRefusal, reviewHeld } from './gen-loop-config.mjs';
 import { ruling, seatsOf, TALK_FORM, verdict } from './gen-loop-talk.mjs';
 import { spoken } from './seat-words.mjs';
-import { askUntil, SILENT, silentHeld } from './talk-ruling.mjs';
+import { askUntil, onNewWork, Refused, SILENT, silent, silentHeld }
+  from './talk-ruling.mjs';
 import { LATER, settle, talkProblems, talksAt, unsettled }
   from './talks.mjs';
-import { onNewWork, Refused } from './talk-ruling.mjs';
+import { alone } from './chat-book.mjs';
+import { due } from './talk-due.mjs';
+import { copied, tagOf } from './chat-kept.mjs';
+import { unfinished } from './talk-unfinished.mjs';
 import { askerCheck } from './talk-seat.mjs';
-import { jobDir } from './usage.mjs';
 
 export const CHAT_ROUNDS = 2;
 
-/** The talks of a reply: what the job's folder keeps, where there is
- * one. The reply's record holds this same list. */
-export function replyBook(ctx, key) {
-  // with no job yet, the client's own record takes the talk and its row
-  const own = ctx.client && ctx.root
-    ? path.join(ctx.root, 'clients', ctx.client) : null;
-  const dir = ctx.dir ?? (ctx.root && ctx.job
-    ? jobDir(ctx.root, ctx.job) : own);
-  const talks = [];
-  if (!dir) return { talks, save: undefined };
-  const tag = createHash('sha256').update(key).digest('hex').slice(0, 16);
-  return talksAt(path.join(dir, 'talks', `chat-${tag}.json`));
-}
-
 /** The checker's yes or no on the reply as it now is. Silent in every
  * asking: the talk is held for the clock, which asks it once a wake. */
-async function checkerRead(t, ask, save) {
+export async function checkerRead(t, ask, save, parse = (reply) => {
+  try { return verdict(reply); } catch { return undefined; }
+}) {
   if (silentHeld(t)) return LATER;
-  const v = await askUntil(t, t.asker, ask, (reply) => {
-    try { return verdict(reply); } catch { return undefined; }
-  }, save);
+  const v = await askUntil(t, t.asker, ask, parse, save);
   if (v) return v;
   t.turns.push({ by: t.asker, kind: 'event', text: SILENT,
     at: new Date().toISOString(), refusal: true, silent: true });
@@ -57,19 +44,28 @@ export async function replyTalk(o) {
   const open = talks.length && unsettled(talks.at(-1));
   let text = o.reply;
   const points = JSON.stringify(o.points);
-  const shown = (t) => `--- your points ---\n${points}\n\n--- the talk `
+  const covers = o.covers?.length > 1 ? `\n\n--- it answers the client `
+    + `messages ${o.covers.join(', ')} ---` : '';
+  const shown = (t) => `--- your points ---\n${points}${covers}\n\n`
+    + `--- the talk `
     + `---\n${t.turns.map((x) => `${x.by} (${x.kind}): ${x.text}`)
       .join('\n')}\n\n--- the reply now ---\n${text}`;
-  const say = (who, system, task, read) => spoken((words) => o.say(who,
-    who === maker ? cfg.models.draft : cfg.models.review, system, words),
-  task, read);
+  // the reply goes to the talk as given: silence is filed there, and the
+  // clock asks again and takes a silent manager's matter up
+  const say = (who, system, task) => o.say(who,
+    who === maker ? cfg.models.draft : cfg.models.review, system, task);
   const adjust = async (what) => {
     const a = await o.adjust(what);
     text = a.text;
     return a;
   };
-  const done = await settle(talks, {
-    id: `${ctx.job ?? 'chat'}/reply`, channel: 'chat-reply',
+  // an open talk is taken up; after a settled one, other words are
+  // another talk, never the yes given to the earlier ones
+  // the chat's own tag: two chats of one order never share a row
+  const id = open ? talks.at(-1).id : `${ctx.job ?? 'chat'}/reply-${
+    String(o.book.tag).slice(0, 8)}-${tagOf(o.reply).slice(0, 8)}`;
+  const spec = {
+    id, channel: 'chat-reply',
     opener: reviewer, answerer: maker, about: o.points
       .map((p) => p.what).join('; '),
     answer: open ? undefined : o.words, rounds: CHAT_ROUNDS,
@@ -91,10 +87,107 @@ export async function replyTalk(o) {
     have: (who, t) => say(who, TALK_FORM.have,
       `--- the ruling ---\n${t.answer}\n\n--- the reply now ---\n${text}`),
     save,
-  });
+  };
+  let done;
+  try {
+    done = await settle(talks, spec);
+  } finally {
+    if (o.book.draft) await copied(o.book);
+    await rows(o, talks);
+  }
   // a reply the talk still holds is not sent
   if (unsettled(done)) {
     throw new LoopRefusal(talkProblems([done]).join('; '));
   }
-  return { text };
+  // the words its reader has passed: other words are read again
+  done.passed = tagOf(text);
+  await o.book.save?.();
+  return { text, talk: done.id };
+}
+
+/** One row for a held reply talk, gone once it confirms: filed through
+ * the one door (talk-unfinished), and by the run that found it held. */
+export async function rows(o, talks) {
+  const { book, ctx } = o;
+  if (!book.dir || !talks.length) return;
+  // a talk about a reply ends only when the reply is delivered: the row
+  // of one confirmed and not yet sent stays
+  if (!unsettled(talks.at(-1)) && !talks.at(-1).sent) return;
+  const last = talks.at(-1).id;
+  try {
+    await unfinished({ talks, save: book.save, order: book.order,
+      matter: `${book.order} (draft: chat-drafts/chat-${book.tag}.json)`,
+      dir: book.dir, of: (t) => t.id === last });
+  } catch (e) {
+    if (e.name !== 'TalkHeld') throw e;
+  }
+}
+
+/** The reply on this book reached its client: its talk is marked sent,
+ * the draft goes and so does the row. Safe to say again. */
+export async function delivered(book, ctx) {
+  const last = book.talks.at(-1);
+  if (last && !unsettled(last) && !last.sent) {
+    last.sent = true;
+    await book.save?.();
+  }
+  book.draft.drop();
+  await rows({ book, ctx }, book.talks);
+}
+
+/** The reply made for older messages too closes their talks: each older
+ * talk's reader is told it answers them all, and reads it as a new answer.
+ * `talk()` is this reply's, `bookOf(id)` an older message's book. */
+export async function coverOlder(talk, ids = [], name, bookOf) {
+  for (const id of ids.filter((x) => x !== name)) {
+    const book = bookOf(id);
+    await alone(book, async () => {
+      const last = replyTalkOf(book);
+      const o = { ...talk(), book, covers: ids };
+      if (!last || last.sent) return;
+      if (!unsettled(last) && last.passed === tagOf(o.reply)) return;
+      o.points = book.draft.read()?.points ?? [{ what: last.question }];
+      const said = last.turns.findLast((t) => t.kind === 'answer')?.text;
+      if (unsettled(last) && said !== o.reply) {
+        last.turns.push({ by: last.to, kind: 'answer', text: o.reply,
+          at: new Date().toISOString() });
+        await book.save?.();
+      }
+      await replyTalk(o);
+    });
+  }
+}
+
+/** A talk held by silence that the clock is not yet due to ask refuses
+ * the run before anything is bought: a draft could not be sent. */
+export function stillHeld(book) {
+  const last = book.talks.at(-1);
+  if (last && unsettled(last) && silent(last)
+    && !due(last, new Date().toISOString())) {
+    throw new LoopRefusal(`talk ${last.id} holds this reply: nothing is sent`);
+  }
+}
+
+/** The latest talk on the reply's own points, not the answered check. */
+export const replyTalkOf = (book) => book.talks.findLast((t) => !t.covers);
+
+/** The reader of the reply's points reads words it has not passed. */
+export async function rereadTalk(o, points) {
+  const last = replyTalkOf(o.book);
+  if (!last || last.passed === tagOf(o.reply)) return undefined;
+  return replyTalk({ ...o, words: 'The reply changed after you passed it.',
+    points: points.length ? points : [{ what: last.question }] });
+}
+
+/** A talk still unconfirmed on this reply, from an earlier run, holds it
+ * where this run's review asked nothing: the checker reads the new words
+ * and passes them in its own words, or they are not sent. */
+export async function owedTalk(o) {
+  const last = replyTalkOf(o.book);
+  if (!last || !unsettled(last)) return undefined;
+  if (reviewHeld(o.cfg)) {
+    throw new LoopRefusal(`an earlier talk on this reply is not confirmed `
+      + `(${last.id}), and the review is on hold: nothing is sent`);
+  }
+  return replyTalk({ ...o, points: [{ what: last.question }] });
 }

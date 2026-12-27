@@ -2,7 +2,8 @@
 // account manager, once, whatever ran it.
 import {
   marketingTalkDue, marketingTalkEvent, marketingTalkForced,
-  marketingTalkMemory, marketingTalkOpen, marketingTalkUp,
+  marketingTalkMemory, marketingTalkOpen, marketingTalkUnheard,
+  marketingTalkUp,
 } from "@payroll/engine/marketing";
 import { describe, expect, it } from "vitest";
 import {
@@ -112,4 +113,26 @@ describe("a talk that has a ruling", () => {
       await shelf.put(marketingTalkEvent(t, "copywriter", "Noted.", LATER));
     });
   }
+});
+
+describe("a woken side whose words are none", () => {
+  it.each(["-", "{}", "false"])("is noted as unanswered: %s",
+    async (words) => {
+      const store = marketingMemoryStore();
+      const shelf = marketingStoreTalks(store, C);
+      let t = marketingTalkOpen({ id: "g:ed", client: C,
+        channel: "reader-panel", opener: "arabic-editor", to: "copywriter",
+        question: "The line reads badly.", answered: "I changed it." }, AT);
+      for (let n = 0; n < 3; n += 1) {
+        t = marketingTalkUnheard(t, "arabic-editor", AT);
+      }
+      await shelf.put(t);
+      const seats = { rule: off, have: yes,
+        word: async () => ({ confirmed: true, words }) };
+      await marketingGateTalksTakeUp(store, C, seats as never, LATER);
+      const after = (await shelf.get("g:ed"))!;
+      expect(after.state).toBe("answered");
+      expect(after.turns.filter((x) => x.kind === "confirm")).toEqual([]);
+      expect(after.turns.length).toBeGreaterThan(t.turns.length + 1);
+    });
 });

@@ -8,6 +8,7 @@
 // verdict on how the film looks. Every call is a port of `d`; a port
 // that is absent means that step is not run (nothing is guessed).
 // Cuts on the beat and captions: social-genfilm-assemble.mjs.
+import { copyAtomic, writeAtomic } from './atomic-write.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { sceneFaults } from './social-people.mjs';
@@ -73,7 +74,7 @@ async function oneShot({ m, ref, id, dir, d }) {
     applied: false, before: rounded(before), after: rounded(before),
     refused: rounded(after) };
   fs.copyFileSync(m.file, raw);
-  fs.copyFileSync(graded, m.file);
+  copyAtomic(graded, m.file);
   return { id: m.id, applied: true, before: rounded(before),
     after: rounded(after), within: near(after) };
 }
@@ -116,7 +117,7 @@ export async function laidScore({ film, out, seconds, d, bed }) {
       const m = await d.music({ prompt: film.score.prompt, seconds });
       paid = m.costUsd ?? 0;
       file = `${out}.bed.mp3`;
-      fs.writeFileSync(file, m.bytes);
+      writeAtomic(file, m.bytes);
     }
     try { await d.mix(out, file, seconds); } finally {
       fs.rmSync(file, { force: true });

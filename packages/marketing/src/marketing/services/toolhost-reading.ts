@@ -102,6 +102,7 @@ export function marketingReadAnswer(env: MarketingToolEnv, d: Doc,
   if (i.part === undefined) {
     reads.outline.add(id);
     const base = { asData: true, notice: NOTICE, facts: facts(d),
+      ...(d.period ? { period: d.period } : {}),
       outline: outline(d), partsAvailable: MARKETING_READ_PARTS
         .filter((p) => !["effort", "capacity", "hot-list"].includes(p)) };
     const whole = { ...base, envelope: d.envelope, body: d.body };

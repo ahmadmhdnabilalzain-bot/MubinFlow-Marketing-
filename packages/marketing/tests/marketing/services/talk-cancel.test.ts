@@ -5,15 +5,22 @@ import { describe, expect, it } from "vitest";
 import { MARKETING_TALK_CHANNELS } from "@payroll/contract";
 import { marketingTalkOpen, marketingTalkWaits }
   from "@payroll/engine/marketing";
-import { marketingTalkHold } from "../../../src/marketing";
-import { CLIENT, m2aRig, runFor } from "./m2a-kit";
+import {
+  marketingAnswerAlarm, marketingTalkHold,
+} from "../../../src/marketing";
+import { marketingTalksTakeUp } from
+  "../../../src/marketing/services/talks-take-up";
+import { CLIENT, m2aRig, runFor, submission } from "./m2a-kit";
 import {
   answer, asked, call, close, talkOf, type Rig,
+  moveOf,
 } from "./talk-kit";
+import { rule, TO } from "./refused-kit";
 import * as mt1 from "./mt1-kit";
 import { proposed, rig } from "./talk-probes-c";
 
 const WHY = "The client dropped the offer";
+const LATER = "2026-12-20T09:00:00.000Z";
 const hold = (r: Rig) => marketingTalkHold(r.ports.store, CLIENT);
 
 async function cancel(r: Rig, task: string) {
@@ -198,4 +205,71 @@ describe("every app channel", () => {
     await settle(b.r, b.id, "copywriter", false);
     expect((await talkOf(b.r, b.id)).state).toBe("open");
   }, 30000);
+});
+
+/** A document ruled not to stand, its asker's work then cancelled. */
+async function dropped() {
+  const r = await m2aRig();
+  const h = await runFor(r, "marketing-strategist", "start",
+    "research-dossier");
+  await h.host.call("artifact_submit",
+    submission("research-dossier", 1, "draft"));
+  const { h: work, id } = await asked(r, { artifact: "research-dossier",
+    version: 1 });
+  await answer(r, id, TO, "It reads well.");
+  for (let n = 1; n <= 3 && !(await talkOf(r, id)).ruler; n += 1) {
+    await close(r, id, "copywriter", false, `Not yet ${n}.`);
+    if (!(await talkOf(r, id)).ruler) await answer(r, id, TO, `A${n}.`);
+  }
+  const ruler = (await talkOf(r, id)).ruler!;
+  expect((await rule(r, id, ruler, { stands: false })).ok).toBe(true);
+  await cancel(r, work.task.id);
+  for (const who of marketingTalkWaits(await talkOf(r, id))) {
+    await close(r, id, who, true, "Understood.");
+  }
+  const rows = async () => {
+    const l = await r.ports.store.list(CLIENT, "alarm");
+    return l.ok ? l.records.map((x) => x.record) : [];
+  };
+  return { r, id, ruler, rows };
+}
+
+describe("work ruled not to stand whose task is cancelled", () => {
+  it("is held with one row, and nothing is bought", async () => {
+    const x = await dropped();
+    expect((await talkOf(x.r, x.id)).stands).toBe(false);
+    expect(await hold(x.r)).toContain(x.id);
+    await marketingTalksTakeUp(x.r.ports.store, CLIENT, LATER);
+    const rows = await x.rows();
+    expect(rows).toHaveLength(1);
+    expect(rows[0]!.figures).toContain("cancelled; this version was ruled "
+      + "against");
+  });
+  it("is freed by a new version its asker reads", async () => {
+    const x = await dropped();
+    const redo = await runFor(x.r, TO, "start", "research-dossier", 2);
+    const sent = await redo.host.call("artifact_submit",
+      submission("research-dossier", 2, "draft")) as { ok: boolean };
+    expect(sent.ok).toBe(true);
+    expect((await close(x.r, x.id, "copywriter", true)).ok).toBe(true);
+    expect((await talkOf(x.r, x.id)).acted).toBeDefined();
+    expect(await hold(x.r)).toBeNull();
+  });
+  it.each([[true, false], [false, true]])(
+    "asks the manager on the row's answer (takeBack %s)",
+    async (takeBack, held) => {
+      const x = await dropped();
+      const [row] = await x.rows();
+      expect(await marketingAnswerAlarm(x.r.ports.store, CLIENT,
+        "talk-held", row!.subject, LATER, "account-manager",
+        { kind: "action", words: "Ask the manager." })).toEqual({ ok: true });
+      const back = await moveOf(x.r, x.id, x.ruler);
+      expect(back.task.todo).toContain("`takeBack`");
+      expect((await rule(x.r, x.id, x.ruler, { takeBack })).ok).toBe(true);
+      for (const who of marketingTalkWaits(await talkOf(x.r, x.id))) {
+        await close(x.r, x.id, who, true, "Understood.");
+      }
+      expect((await hold(x.r)) !== null).toBe(held);
+      expect(await x.rows()).toHaveLength(1);
+    });
 });

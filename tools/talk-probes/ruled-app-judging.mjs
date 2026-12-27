@@ -12,7 +12,7 @@ import { HOLDS } from '../lib/talk-seats.mjs';
 import { noes, standinSeat } from '../lib/talk-standin.mjs';
 import { talksAt } from '../lib/talks.mjs';
 import { counted } from './calls.mjs';
-import { SAME, step } from './plant.mjs';
+import { makes, SAME, seesNew, step, walkingRuled } from './plant.mjs';
 
 function order() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'judging-'));
@@ -33,9 +33,12 @@ export default async function probe() {
   let ruledOn = false;
   const rows = [{ screen: 'states', width: 390, theme: 'light', lang: 'en',
     name: 'states', file: path.join(dir, 'states.jpg') }];
+  // under the walk, once ruled, only a screen carrying the change passes
+  const clear = () => ruledOn
+    && (!walkingRuled() || seesNew(fs.readFileSync(rows[0].file)));
   const answer = (task) => {
     if (/"settled":true\|false/.test(task)) {
-      return JSON.stringify(ruledOn ? { settled: true, words: 'It is clear.' }
+      return JSON.stringify(clear() ? { settled: true, words: 'It is clear.' }
         : { settled: false, words: 'The ring is still clipped.' });
     }
     if (task.includes(HOLDS)) return noes(task, 'The ring is clipped.');
@@ -45,13 +48,22 @@ export default async function probe() {
       const ids = /\{"faults": \{(.*?)\}/.exec(task)[1].match(/"[\w-]+"/g)
         .map((id) => JSON.parse(id));
       return JSON.stringify({ faults: Object.fromEntries(ids.map((id) => [id,
-        id === 'states' && !ruledOn ? ['the ring is clipped'] : []])) });
+        id === 'states' && !clear() ? ['the ring is clipped'] : []])) });
     }
     return standinSeat('Understood.')('', task);
   };
   const ask = counted(async (q) => ({ text: answer(q.task), costUsd: 0,
     model: q.model }));
-  const make = counted(async () => rows);
+  // a new screen only where the ruling reached the maker
+  const make = counted(async (_ctx, _part, _ids, list) => {
+    const mark = makes(list);
+    if (mark) {
+      const next = path.join(dir, 'states-2.jpg');
+      fs.writeFileSync(next, `picture${mark}`);
+      rows[0] = { ...rows[0], file: next };
+    }
+    return [...rows];
+  });
   const run = () => approved(contextOf(file, { job: 'APP-1' }, { ask }),
     rows, make);
   await step(run, undefined, SAME).catch((e) => e);

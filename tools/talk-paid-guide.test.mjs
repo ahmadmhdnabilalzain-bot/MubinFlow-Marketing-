@@ -20,4 +20,10 @@ test('the same gap on the same task is judged once', async () => {
   await run();
   await run();
   assert.equal(asked, 1, `the research seat was asked ${asked} times`);
+  await fillGaps([{ action: 'voice-over', is: 'a sung line', why: 'none' }],
+    { task: 'a short line', dir, read: async () => null, ask: async () => {
+      asked += 1;
+      return 'NO';
+    } }).catch(() => {});
+  assert.ok(asked > 1, 'another gap was never judged');
 });
