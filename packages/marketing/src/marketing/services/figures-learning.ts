@@ -283,9 +283,9 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
   // stop on a round's row or an ads order's row is the decision, and the
   // row stands
   const roundRow = marketingRoundRow(got.record.subject);
-  const stands = a.reply?.do === "stop"
+  const stopStands = a.reply?.do === "stop"
     && (roundRow || subject.startsWith("ads-ask "));
-  if (two && !goOn && !settled && !stands) {
+  if (two && !goOn && !settled && !stopStands) {
     return { ok: false, why: "this row holds work: answer with goOn: true "
       + "(one run more) or settled: true (" + (maker
       ? "what was there goes back to the client" : roundRow
