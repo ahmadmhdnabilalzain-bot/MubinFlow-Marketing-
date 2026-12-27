@@ -18,12 +18,15 @@ export type RowPress = { client: string; subject: string; press: string;
   forClient?: string;
   /** A "new date" row: `YYYY-MM-DDTHH:mm`, Gulf time. */
   date?: string;
+  /** The daily figure of a budget's "done". */
+  dailyAed?: string;
   /** The Arabic of the person's own reply. */
   arabic?: string;
   /** The row's round as it was shown. */
   round?: number };
 export type Answered = { is: "ok" | "noted" | "refused" | "moved"
   | "no-words" | "no-date" | "no-arabic"
+  | "no-figure"
   | "unfit" | "failed";
   /** The tool's own reason for a refusal. */
   why?: string };
@@ -55,7 +58,8 @@ export async function answerRow(seat: Seat, p: RowPress):
       const both = press === "own-reply" && row.shelf !== "chat";
       // nothing is done with a field missing, and the words stay
       const missing = press === "date" && !p.date ? "no-date"
-        : both && !p.arabic?.trim() ? "no-arabic" : null;
+        : both && !p.arabic?.trim() ? "no-arabic"
+          : press === "done" && !p.dailyAed?.trim() ? "no-figure" : null;
       if (missing) {
         said.is = missing;
         await marketingNoteAlarm(tx, p.client, row.kind, row.subject,
@@ -85,7 +89,7 @@ export async function answerRow(seat: Seat, p: RowPress):
         : "account-manager" as const;
       const w = await marketingAnswerRow(tx, p.client, row, now.instant, by,
         marketingPressAnswer(press, { words: line,
-          print: row.draft?.print,
+          print: row.draft?.print, dailyAed: Number(p.dailyAed),
           forClient: theirs, round: p.round,
           date: p.date ? `${p.date}:00+04:00` : undefined }));
       if (w.ok && !w.refused) { said.is = "ok"; return w; }

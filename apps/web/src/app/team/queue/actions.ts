@@ -62,7 +62,8 @@ export async function answer(f: FormData) {
     subject: at("subject"), key: at("key"), press: at("press"),
     words: at("words"),
     seen: at("seen"), forClient: at("forClient"), date: at("date"),
-    arabic: at("arabic"), round: Number(at("round")) || 0 });
+    arabic: at("arabic"),
+    dailyAed: at("dailyAed"), round: Number(at("round")) || 0 });
   // whatever was not done, the typed words stay in their box
   if (done.is !== "ok") {
     await keepRefusal({ subject: at("subject"), words: at("words"),

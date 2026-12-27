@@ -69,6 +69,11 @@ function RowAnswer({ row, lang, typed }:
       {say(WORDS.reasonLine, lang)}
       <Input name="words" required maxLength={600} dir="auto"
         defaultValue={typed} /></label>
+    {row.presses.some((b) => b.press === "done")
+      ? <label className="app-t-label grid w-full gap-1">
+        {say(WORDS.dailyAed, lang)}
+        <Input type="number" name="dailyAed" min={0} step="any" /></label>
+      : null}
     {row.both && row.presses.some((b) => b.press === "own-reply")
       ? <label className="app-t-label grid w-full gap-1">
         {say(WORDS.arabicReply, lang)}

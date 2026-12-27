@@ -14,7 +14,7 @@ import { marketingReplyRow, marketingSilentRow } from "./support-row";
 
 export type MarketingRowPress = "goOn" | "settled" | "stop" | "go-on"
   | "remake" | "do-not-send" | "date" | "words" | "send-draft" | "change"
-  | "own-reply" | "no-answer-needed" | "dealt";
+  | "own-reply" | "no-answer-needed" | "dealt" | "done";
 export type MarketingRowButton = { press: MarketingRowPress;
   /** Pressing buys the piece once more. */
   paid: boolean };
@@ -45,6 +45,8 @@ function replyChoices(a: MarketingAlarm): MarketingRowButton[] {
 /** What a row takes beside words. */
 function choices(a: MarketingAlarm): MarketingRowButton[] {
   const s = a.subject;
+  // a lowered ad budget ends only by the daily figure now set
+  if (a.agreedAed !== undefined) return [button("done")];
   if (marketingReplyRow(a) || marketingSilentRow(a)) return replyChoices(a);
   if (s.startsWith(MARKETING_DATE_ROW)) return [button("date")];
   // a lost take's own card holds the press that buys
@@ -83,6 +85,8 @@ export const marketingRowButtons = (a: MarketingAlarm):
 };
 
 export type MarketingPressed = { words: string;
+  /** The daily figure now set on the platform, for a budget's row. */
+  dailyAed?: number | undefined;
   /** The draft a yes is to. */
   print?: string | undefined;
   forClient?: string | undefined; date?: string | undefined;
@@ -105,6 +109,9 @@ export function marketingPressAnswer(press: MarketingRowPress,
   if (press === "words" || press === "dealt") return said;
   if (press === "send-draft") {
     return { ...said, reply: { do: press, print: p.print ?? "" } };
+  }
+  if (press === "done") {
+    return { ...said, reply: { do: press, dailyAed: p.dailyAed ?? NaN } };
   }
   return { ...said, reply: { do: press } };
 }
