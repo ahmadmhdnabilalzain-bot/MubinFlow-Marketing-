@@ -3,7 +3,7 @@
 // the same seat's reading of the new version confirms.
 import { keptRefused } from './lift-gate.mjs';
 import { orderText } from './ruled-order.mjs';
-import { ruledText, sentBack, stillHolds, unsettled }
+import { ruledText, unsettled, stillHolds }
   from './talk-state.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { readOrderFile } from './hand-edit.mjs';
@@ -58,10 +58,6 @@ export async function heldBefore(c, base, deps) {
   const { rule, have, lift } = doorSeats(door(base, deps), RULING);
   try {
     for (const name of Object.keys(MATTERS)) {
-      // a talk a person released is carried on by the run's own round,
-      // which seats the maker: its matter alone is left to that round
-      if (c.talks.talks.some((t) => sentBack(t) && t.id.split('#')[0]
-        === `${base.job}/concept-${name}`)) continue;
       await unfinished({ talks: c.talks.talks, save: c.talks.save,
         order: c.order.jobNumber ?? base.job,
         matter: `${base.job}/concept-${name}`, file: c.orderFile,
