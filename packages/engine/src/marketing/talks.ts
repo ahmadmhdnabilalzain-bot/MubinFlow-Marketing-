@@ -183,8 +183,11 @@ export function marketingTalkConfirm(t: MarketingTalk, by: string,
   }
   if (!marketingSpoken(line)) return no("a confirmation says something");
   const next = add(t, by as Agent, "confirm", line, at);
+  // done when no confirmation is owed, whoever's move it was: a no its
+  // side has since taken back with a yes is no longer owed an answer
   const done = t.ruler === undefined
-    || marketingTalkWaits(next).length === 0;
+    || (marketingTalkSides(next).length === 0
+      && !marketingTalkTakeBackOwed(next));
   return yes(done ? { ...next, state: "confirmed" } : next);
 }
 

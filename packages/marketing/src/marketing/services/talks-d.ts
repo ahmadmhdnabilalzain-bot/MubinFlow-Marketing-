@@ -13,6 +13,7 @@ import {
   marketingTalkTakeBackQuestion,
   marketingTalkActed, marketingTalkAgain, marketingTalkAnswer,
   marketingTalkConfirm, marketingTalkDue, marketingTalkEvent,
+  marketingTalkSides,
   marketingTalkNoDue, marketingTalkNoes, marketingTalkOpen,
   marketingTalkRefused, marketingTalkRule, marketingTalkRuled,
   marketingTalkSilent, marketingTalkUnclear, marketingTalkUnheard,
@@ -122,8 +123,11 @@ function next(t: MarketingTalk, asked: Set<string>) {
   const noes: string[] = marketingTalkNoes(t);
   const spent = (w: typeof t.asker) => marketingTalkSilent(t, w)
     || (w === t.ruler && marketingTalkUnclear(t, w));
-  const sides = marketingTalkWaits(t)
-    .filter((w) => !noes.includes(w) && !spent(w));
+  // on a ruling in force each side has its say before the manager's
+  // answer to a no is asked
+  const due = marketingTalkRuled(t) && !marketingTalkTakeBackOwed(t)
+    ? marketingTalkSides(t) : marketingTalkWaits(t);
+  const sides = due.filter((w) => !noes.includes(w) && !spent(w));
   if (sides.length) return sides.find((w) => !asked.has(w));
   const by = marketingTalkNoDue(t) ? t.ruler : undefined;
   return by !== undefined && !asked.has(by) && !spent(by) ? by : undefined;

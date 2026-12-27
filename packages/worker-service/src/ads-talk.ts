@@ -12,7 +12,7 @@ import {
   marketingTalkConfirm,
   marketingTalkEvent,
   marketingTalkHanded, marketingTalkOpen, marketingTalkUp,
-  marketingTalkWaits, type MarketingTalk,
+  marketingTalkSides, marketingTalkWaits, type MarketingTalk,
 } from "@payroll/engine/marketing";
 import { marketingTalkReleased, marketingTalkWoken, marketingJobSeen,
   marketingTalksHeldTold, marketingTalkRowsDone }
@@ -189,7 +189,7 @@ async function ruled(o: AdsTalkRun, state: AdsTalks, i: number,
     await save();
   });
   if (next.state !== "confirmed") {
-    const who = marketingTalkWaits(next)[0]!;
+    const who = marketingTalkSides(next)[0]!;
     throw new Error(`talk ${t.id} is not confirmed: ${who} has not accepted `
       + `the ruling: ${next.turns!.filter((x) => x.by === who).at(-1)?.text}`);
   }

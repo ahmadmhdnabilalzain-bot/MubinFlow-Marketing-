@@ -109,7 +109,8 @@ const askedBefore = (t, who) => {
  * askings, holds the talk. `file` keeps each asking. */
 export async function confirmHad(r, t, spec, at, file) {
   if (silentHeld(t)) return LATER;
-  const who = r.marketingTalkWaits(t)[0];
+  // whose confirmation, not whose move: a no may be the manager's to answer
+  const who = r.marketingTalkSides(t)[0] ?? r.marketingTalkWaits(t)[0];
   let now = structuredClone(t);
   let shown = now;
   const ask = (seen, read, asked) => answered(now, spec, seen, file, read,

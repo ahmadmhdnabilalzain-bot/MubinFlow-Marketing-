@@ -15,7 +15,7 @@ import { MARKETING_SAY_RULING, type MarketingTalkChannel }
 import {
   marketingTalkAgain, marketingTalkAnswer, marketingTalkAsk,
   marketingSaid, marketingTalkConfirm, marketingTalkDue, marketingTalkOpen,
-  marketingTalkUp, marketingTalkWaits, type MarketingTalk,
+  marketingTalkSides, marketingTalkUp, marketingTalkWaits, type MarketingTalk,
   type MarketingTalkHave, type MarketingTalkMove, type MarketingTalkRuling,
 } from "@payroll/engine/marketing";
 
@@ -89,7 +89,7 @@ async function up(t: MarketingTalk, seats: TalkSeats, at: () => string,
       ? { takeBack: marketingRuling(seats.takeBack) } : {}),
     have: seats.have }, at, file);
   if (next.state === "confirmed") return;
-  const who = marketingTalkWaits(next)[0]!;
+  const who = marketingTalkSides(next)[0]!;
   const said = next.turns!.filter((x) => x.by === who).at(-1)?.text;
   throw new Error(`${who} has not confirmed the ruling: ${said}`);
 }

@@ -85,13 +85,7 @@
     "why": "one server log field, read in the server log only" },
   { "file": "worker-service/src/search-placements.ts",
     "has": "for (const part of [p.title, p.text.slice(0, 600)]) {",
-    "why": "the start of a page matched to guess its kind; nothing is kept" },
-  { "file": "marketing/src/marketing/services/talk-rows.ts",
-    "has": "const quote = ` Answered before: \"${words.slice(0, 90)}\".`;",
-    "why": "the team reads it; the whole answer stays on the closed row" },
-  { "file": "host-prod/src/floor-go-on.ts",
-    "has": "words: why.slice(0, 600) }] }, version);",
-    "why": "why a go-on found nothing, noted for the team on the row" }
+    "why": "the start of a page matched to guess its kind; nothing is kept" }
 ], "asks": [
   { "file": "contract/src/marketing-ads-needs.ts",
     "has": "shows a business name of at most",

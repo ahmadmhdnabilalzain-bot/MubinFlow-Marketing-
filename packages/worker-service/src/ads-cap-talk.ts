@@ -11,7 +11,7 @@ import {
   marketingTalkAgain, marketingTalkAnswer, marketingTalkConfirm,
   marketingTalkEvent, marketingTalkNeedsPerson, marketingTalkNoes,
   marketingTalkOpen, marketingTalkSilent, marketingTalkUnheard,
-  marketingTalkUp, marketingTalkWaits, type MarketingTalk,
+  marketingTalkSides, marketingTalkUp, marketingTalkWaits, type MarketingTalk,
   type MarketingTalkMove,
 } from "@payroll/engine/marketing";
 import { marketingTalkRowsDone, marketingTalkWoken }
@@ -154,7 +154,7 @@ async function ruled(o: Run) {
     await o.save();
   });
   if (next.state !== "confirmed") {
-    const who = marketingTalkWaits(next).join(" and ");
+    const who = marketingTalkSides(next).join(" and ");
     // silence is no refusal: the clock asks again
     if (!marketingTalkNoes(next).length) {
       throw held(`${who} gave no answer on the ruling`);

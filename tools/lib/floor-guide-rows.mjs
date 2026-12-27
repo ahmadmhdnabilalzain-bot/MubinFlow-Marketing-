@@ -58,5 +58,5 @@ function rowOf(job, t, m) {
 export async function floorGoOn(job, run = runFloor) {
   let r = await run(['--rehearse']);
   if (r.code === 0) r = await run(['--job', job]);
-  return r.out.trim().split('\n').at(-1)?.slice(0, 160) ?? '';
+  return r.out.trim().split('\n').at(-1) ?? '';
 }

@@ -35,10 +35,14 @@ async function reopen(h: ProdHost, r: FloorRow, why: string) {
   const { record, version } = await read(h, r);
   const { answer, ...open } = record;
   if (!answer) return;
+  // nothing is cut: a reason too long for the row is in the log, whole
+  const long = why.length > 600;
+  if (long) console.error(`[floor-go-on] ${r.job}: ${why}`);
   await put(h, r, { ...open, history: [...record.history ?? [],
     { figures: record.figures, raisedAt: record.raisedAt, answer }],
   noted: [...record.noted ?? [], { by: answer.by, at: h.time.iso(),
-    words: why.slice(0, 600) }] }, version);
+    words: long ? "The new run did not pass; the whole reason is in "
+      + "the server's log." : why }] }, version);
 }
 
 const stillHeld = (r: FloorRow) => [r.dir, path.join(r.dir, "people")]

@@ -46,9 +46,13 @@ export async function marketingLaterHold(store: MarketingStore,
   }
   const words = earlier.at(-1)?.answer?.words;
   if (words === undefined) return alarm;
-  const quote = ` Answered before: "${words.slice(0, 90)}".`;
-  return { ...alarm,
-    figures: alarm.figures.slice(0, 400 - quote.length) + quote };
+  // nothing is cut: where the row has no room for the words, it says
+  // where they are, or nothing: they stay whole on the closed row
+  const add = [` Answered before: "${words}".`,
+    " Answered before: see the closed row."]
+    .find((x) => alarm.figures.length + x.length <= 400);
+  return add === undefined ? alarm
+    : { ...alarm, figures: alarm.figures + add };
 }
 
 /** Confirmed, with nothing ruled against it left to do or left refused. */
