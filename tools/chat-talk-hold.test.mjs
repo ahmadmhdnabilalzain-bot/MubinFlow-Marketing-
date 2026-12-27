@@ -22,11 +22,12 @@ const clean = (task) => JSON.stringify({ adjustments: [], checked:
 async function twice(passes) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'chat-hold-'));
   const seen = { checked: [], records: [] };
-  const checker = { silent: false, calls: 0 };
+  const checker = { silent: false, calls: 0, prompts: [] };
   let run = 1;
   const ask = async (a) => {
     checker.calls += 1;
     const all = `${a.system ?? ''}\n${a.task}`;
+    checker.prompts.push(all);
     let text = run === 1 ? 'the first answer' : 'the second answer';
     if (/"settled"/.test(all)) {
       if (run === 1) throw new Error('the run stopped');
@@ -107,6 +108,21 @@ test('ten wakes of a silent checker buy ten checks and nothing else',
       await assert.rejects(send());
     }
     assert.equal(checker.calls, before + 10);
+  });
+
+test('words the checker has judged are not put to it again, ten wakes',
+  async () => {
+    const { send, dir, checker } = await twice(false);
+    await assert.rejects(send());
+    const before = checker.prompts.length;
+    for (let n = 0; n < 10; n += 1) {
+      age(dir, 420);
+      await assert.rejects(send());
+    }
+    const asked = checker.prompts.slice(before);
+    // only the manager, who has not answered, is asked on the clock
+    assert.equal(asked.length, 10);
+    assert.ok(asked.every((t) => t.includes('"stands"')));
   });
 
 test('a new message from the client is drafted anew', async () => {
