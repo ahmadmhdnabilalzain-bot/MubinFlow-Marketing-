@@ -5,7 +5,7 @@
 // is asked: nothing is addressed to an operator.
 import { marketingClientLine } from "@payroll/contract";
 import { FREES, stoppedMatter } from "./team-matter";
-import { delayed } from "./delay-lines";
+import { delayMatter, delayed } from "./delay-lines";
 import type { JobEnv, JobState } from "./jobs";
 
 export const TRIAGE_SEAT = "operations-manager";
@@ -50,7 +50,7 @@ export async function triage(e: JobEnv, client: string, s: JobState,
     expectedMinutes: DELAY_MINUTES };
   await e.records.put("triage", `${client}/${s.job}/${s.slot}`, rec);
   await triageMatter(e, client, s, at);
-  await delayed(e, client, { job: s.job, slot: s.slot, at,
+  await delayed(e, client, { matter: delayMatter(s.job, s.slot), at,
     what: wordsOf(s.job), minutes: DELAY_MINUTES,
     ...(s.nextTryAt ? { nextTry: s.nextTryAt } : { person: true }) });
   return rec;

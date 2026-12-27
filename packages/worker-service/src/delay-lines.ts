@@ -13,15 +13,26 @@ import type { JobEnv } from "./jobs";
 /** Minutes the first line tells the client to expect (LEDGER 4xm). */
 export const DELAY_MINUTES = 60;
 const DAY = 86_400_000;
-// one matter is one job at one step, whatever day its slot names
+// what a slot says beyond its step: the day, the judge's turn, the round
 const DAY_IN_SLOT = /:?\d{4}-\d{2}-\d{2}$/;
 const COLLECTION = "delay-matter";
 
 export type Words = { en: string; ar: string };
 
+/** One order at one step. Only `delayMatter` makes one, so that what was
+ * timed, what failed and what passed are always the same matter. */
+export type DelayMatter = { job: string; step: string;
+  readonly isMatter: true };
+
+export const delayMatter = (job: string, slot: string): DelayMatter => ({
+  job: job.replace(/:judge(:\d+)?$/, ""),
+  step: slot.replace(DAY_IN_SLOT, "").replace(/(^|:)judge:/, "$1")
+    .replace(/:\d+$/, ""),
+  isMatter: true });
+
 /** What a step reports of itself; no line is chosen by a caller. */
 export type Trouble = {
-  job: string; slot: string; at: string;
+  matter: DelayMatter; at: string;
   /** A further try of our own stands on the clock then. */
   nextTry?: string;
   /** It failed again after the client heard of the delay. */
@@ -42,15 +53,14 @@ export type Trouble = {
   key?: string;
 };
 
-type Matter = { n: number; open: boolean; job: string; key?: string;
+type Kept = { n: number; open: boolean; job: string; key?: string;
   until?: string; still?: true; team?: true; nextTry?: string;
   personSince?: string; what?: Words; promised?: true };
 
-const rk = (client: string, job: string, slot: string) =>
-  `${client}/${job}/${slot.replace(DAY_IN_SLOT, "")}`;
+const rk = (client: string, x: DelayMatter) =>
+  `${client}/${x.job}/${x.step}`;
 
-function baseOf(job: string, slot: string, m: Pick<Matter, "n" | "key">) {
-  const step = slot.replace(DAY_IN_SLOT, "");
+function baseOf({ job, step }: DelayMatter, m: Pick<Kept, "n" | "key">) {
   return `${m.key ?? `delay/${job}${step ? `/${step}` : ""}`}`
     + (m.n ? `#${m.n}` : "");
 }
@@ -85,7 +95,7 @@ async function send(e: JobEnv, client: string, key: string, at: string,
 }
 
 const withTeam = async (e: JobEnv, client: string, base: string,
-  at: string, m: Matter) => {
+  at: string, m: Kept) => {
   if (m.team) return;
   await send(e, client, `${base}/team`, at,
     marketingClientLine("order.looking-into-it"));
@@ -93,7 +103,7 @@ const withTeam = async (e: JobEnv, client: string, base: string,
 };
 
 const stillTrying = async (e: JobEnv, client: string, base: string,
-  at: string, m: Matter) => {
+  at: string, m: Kept) => {
   const next = m.nextTry ? Date.parse(m.nextTry) - Date.parse(at) : 0;
   if (m.still || m.team || next <= 0 || !m.what) return;
   const time = timePhrase(next / 60_000);
@@ -106,7 +116,7 @@ const stillTrying = async (e: JobEnv, client: string, base: string,
 };
 
 async function firstLine(e: JobEnv, client: string, base: string,
-  t: Trouble, m: Matter) {
+  t: Trouble, m: Kept) {
   const what = m.what!, time = timePhrase(t.minutes ?? DELAY_MINUTES);
   const line = (w: string) => marketingClientLine("delay.message-time",
     { what: w, time });
@@ -121,12 +131,13 @@ async function firstLine(e: JobEnv, client: string, base: string,
 
 /** A step is in trouble: what that lets the client hear, if anything. */
 export async function delayed(e: JobEnv, client: string, t: Trouble) {
-  if (await clientsTurn(e, client, t.job, t.at)) return;
-  const key = rk(client, t.job, t.slot);
-  const had = await e.records.get<Matter>(COLLECTION, key);
-  const m: Matter = had?.open ? had : { n: had?.n ?? 0, open: true,
-    job: t.job, ...(t.key ? { key: t.key } : {}) };
-  const base = baseOf(t.job, t.slot, m);
+  const { job } = t.matter;
+  if (await clientsTurn(e, client, job, t.at)) return;
+  const key = rk(client, t.matter);
+  const had = await e.records.get<Kept>(COLLECTION, key);
+  const m: Kept = had?.open ? had : { n: had?.n ?? 0, open: true,
+    job, ...(t.key ? { key: t.key } : {}) };
+  const base = baseOf(t.matter, m);
   m.what = t.what ?? m.what ?? marketingBoth("delay.work");
   if (t.nextTry) m.nextTry = t.nextTry;
   else delete m.nextTry;
@@ -145,30 +156,31 @@ const marketingBoth = (id: string): Words => {
 /** A step held on our side, with no failure to report: a silent judge,
  * say. A day of it and the client hears it is with our team. Where the
  * record says the client or a date is waited for, nothing is counted. */
-export async function delayHeld(e: JobEnv, client: string, job: string,
-  slot: string, at: string) {
-  if (await turnOf(e, client, job, at) !== "ours") return;
-  await delayed(e, client, { job, slot, at, person: true, quiet: true });
+export async function delayHeld(e: JobEnv, client: string,
+  matter: DelayMatter, at: string) {
+  if (await turnOf(e, client, matter.job, at) !== "ours") return;
+  await delayed(e, client, { matter, at, person: true, quiet: true });
 }
 
 const DUE = "delay-due";
-type Due = { job: string; until: string | null };
+type Due = { job: string; step: string; until: string | null };
 
 /** A line told the client how long the step takes: once that time is
  * over and the step is still ours, the delay lines follow. */
-export async function delayTimed(e: JobEnv, client: string, job: string,
-  slot: string, until: string) {
-  await e.records.put(DUE, rk(client, job, slot), { job, until });
+export async function delayTimed(e: JobEnv, client: string,
+  matter: DelayMatter, until: string) {
+  await e.records.put(DUE, rk(client, matter),
+    { job: matter.job, step: matter.step, until });
 }
 
 async function timesOver(e: JobEnv, client: string, at: string) {
   for (const { key, value: d } of await e.records.list<Due>(DUE,
     `${client}/`)) {
     if (d.until === null || Date.parse(d.until) > Date.parse(at)) continue;
-    await e.records.put(DUE, key, { job: d.job, until: null });
+    await e.records.put(DUE, key, { ...d, until: null });
     if (await turnOf(e, client, d.job, at) !== "ours") continue;
-    await delayed(e, client, { job: d.job, at, person: true,
-      slot: key.slice(client.length + d.job.length + 2) });
+    await delayed(e, client, { matter: delayMatter(d.job, d.step), at,
+      person: true });
   }
 }
 
@@ -176,11 +188,11 @@ async function timesOver(e: JobEnv, client: string, at: string) {
 export async function delayFollow(e: JobEnv, client: string, at: string) {
   const now = Date.parse(at);
   await timesOver(e, client, at);
-  for (const { key, value: m } of await e.records.list<Matter>(COLLECTION,
+  for (const { key, value: m } of await e.records.list<Kept>(COLLECTION,
     `${client}/`)) {
     if (!m.open || await clientsTurn(e, client, m.job, at)) continue;
-    const slot = key.slice(client.length + m.job.length + 2);
-    const base = baseOf(m.job, slot, m);
+    const base = baseOf(delayMatter(m.job,
+      key.slice(client.length + m.job.length + 2)), m);
     const before = JSON.stringify(m);
     const over = m.until !== undefined && Date.parse(m.until) <= now;
     if (over) await stillTrying(e, client, base, at, m);
@@ -197,16 +209,18 @@ export async function delayFollow(e: JobEnv, client: string, at: string) {
 
 /** The step passed: a later fault is a new matter. Where the client was
  * told we would write when it carries on, we do. */
-export async function delayPassed(e: JobEnv, client: string, job: string,
-  slot: string, at: string): Promise<void> {
-  const key = rk(client, job, slot);
+export async function delayPassed(e: JobEnv, client: string,
+  matter: DelayMatter, at: string): Promise<void> {
+  const { job } = matter;
+  const key = rk(client, matter);
   if ((await e.records.get<Due>(DUE, key))?.until) {
-    await e.records.put(DUE, key, { job, until: null });
+    await e.records.put(DUE, key,
+      { job, step: matter.step, until: null });
   }
-  const m = await e.records.get<Matter>(COLLECTION, key);
+  const m = await e.records.get<Kept>(COLLECTION, key);
   if (!m?.open) return;
   if (m.team || m.promised) {
-    await send(e, client, `${baseOf(job, slot, m)}/on`, at,
+    await send(e, client, `${baseOf(matter, m)}/on`, at,
       marketingBoth("order.carries-on"));
   }
   await e.records.put(COLLECTION, key,

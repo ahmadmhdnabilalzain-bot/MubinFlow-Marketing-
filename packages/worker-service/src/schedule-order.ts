@@ -8,7 +8,7 @@
 // monitor, report. Everything outside is a port; tests and live runs on
 // fakes stand in for the real ones.
 import { heldLine } from "./schedule-post-holds";
-import { delayed, delayPassed } from "./delay-lines";
+import { delayMatter, delayed, delayPassed } from "./delay-lines";
 import { deliveryHold } from "./talk-hold";
 import { withOrderLock } from "./order-lock";
 import { clearMatter, fileMatter } from "./team-matter";
@@ -224,7 +224,8 @@ async function one(e: JobEnv, p: SchedulePorts, client: string,
       s.step = name;
       const got = await fn(r);
       if (s.failures[name]) {
-        await delayPassed(e, client, `schedule-order:${order}`, name, at);
+        await delayPassed(e, client,
+          delayMatter(`schedule-order:${order}`, name), at);
       }
       delete s.failures[name];
       if (got === "wait") {
@@ -237,7 +238,8 @@ async function one(e: JobEnv, p: SchedulePorts, client: string,
     s.failures[s.step] = (s.failures[s.step] ?? 0) + 1;
     s.held[s.step] = [String((x as Error).message)];
     if (s.failures[s.step]! === MAX_TRIES) {
-      await delayed(e, client, { job, slot: s.step, at, person: true,
+      await delayed(e, client, {
+        matter: delayMatter(job, s.step), at, person: true,
         first: say.held(order, "we could not finish this step"),
         key: `schedule/${order}/gave-up/${s.step}` });
     }

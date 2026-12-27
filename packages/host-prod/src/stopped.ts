@@ -4,7 +4,8 @@
 // are alerted to our team once, with the reason; and a client who waits
 // for the work reads that we are on it, never that it goes on.
 import { marketingPeriodAt } from "@payroll/marketing/marketing";
-import { delayed, delayPassed } from "@payroll/marketing-worker-service";
+import { delayed, delayMatter, delayPassed }
+  from "@payroll/marketing-worker-service";
 import type { Unit } from "@payroll/marketing-queue";
 import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
@@ -31,7 +32,8 @@ const jobEnv = (h: ProdHost) => ({ host: serviceHost(h),
  * delay line is. */
 async function tellClient(h: ProdHost, client: string, job: string,
   key: string) {
-  await delayed(jobEnv(h), client, { job, slot: "", at: h.time.iso(),
+  await delayed(jobEnv(h), client, {
+    matter: delayMatter(job, ""), at: h.time.iso(),
     team: true, key });
 }
 
@@ -73,7 +75,8 @@ export async function walkBlocked(h: ProdHost, client: string,
   period: string): Promise<string | null> {
   if ((await h.ports.store.get(client, "scope", period)).ok) {
     await pgRecords(h.db, h.time.iso).put("stuck-walk", client, { n: 0 });
-    await delayPassed(jobEnv(h), client, "stopped-scope", "", h.time.iso());
+    await delayPassed(jobEnv(h), client,
+      delayMatter("stopped-scope", ""), h.time.iso());
     return null;
   }
   const why = `no scope stored for ${client} ${period}: the walk waits`;
@@ -104,7 +107,8 @@ export async function readBlocked(h: ProdHost, client: string,
   if (why === null) {
     if ((await r.get<Tries>("stuck-read", client))?.n) {
       await r.put("stuck-read", client, { n: 0 });
-      await delayPassed(jobEnv(h), client, "stopped-read", "", h.time.iso());
+      await delayPassed(jobEnv(h), client,
+        delayMatter("stopped-read", ""), h.time.iso());
     }
     return;
   }

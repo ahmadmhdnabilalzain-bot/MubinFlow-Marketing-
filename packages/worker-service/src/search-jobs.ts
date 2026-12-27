@@ -3,7 +3,7 @@
 // the real adapters of the host, keeps the order in the service's own
 // records, and queues one plain message when the order reaches a client
 // step, starts work, or is whole. No step waits on a person of ours.
-import { delayed, delayPassed } from "./delay-lines";
+import { delayMatter, delayed, delayPassed } from "./delay-lines";
 import {
   marketingTalkReleased,
   marketingTalksHeldTold, marketingTalkWoken,
@@ -193,7 +193,7 @@ async function one(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
   if (!nextStep(o)) await say(e, o, "msg.done", at);
   if (o.done.length > was) {
     delete o.stops;
-    await delayPassed(e, o.client, delayJob(o), "", at);
+    await delayPassed(e, o.client, delayMatter(delayJob(o), ""), at);
   }
   if (o.stuck) {
     o.stuckAt = at;
@@ -233,7 +233,7 @@ const delayJob = (o: SearchOrder) => `search-order:${o.id}`;
 /** How a stopped order stands, for the one place of delay lines. */
 async function tellStop(e: JobEnv, o: SearchOrder, at: string) {
   const rest = restMinutes(o.stops ?? 0);
-  await delayed(e, o.client, { job: delayJob(o), slot: "", at,
+  await delayed(e, o.client, { matter: delayMatter(delayJob(o), ""), at,
     key: `delay/search/${o.id}`, minutes: restMinutes(0),
     again: (o.stops ?? 0) > 0,
     // the same count as a job's: three failures, then one a rest

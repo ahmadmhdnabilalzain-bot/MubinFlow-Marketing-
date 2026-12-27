@@ -8,7 +8,7 @@
 // proofs use a recorded door, 4uo). The plan holds no price of ours:
 // the client's budget is paid to the platforms alone, and the shop's
 // own prices are checked here, never stored.
-import { delayed, delayPassed } from "./delay-lines";
+import { delayMatter, delayed, delayPassed } from "./delay-lines";
 import { queueClientMessage } from "./client-messages";
 import { changeMark } from "./stops";
 import { CATALOGUES, clearRow, MAX_TRIES, rests, teamRow }
@@ -204,7 +204,8 @@ async function commerce(e: JobEnv, d: CommerceDeps, client: string,
   }
   delete rec.held.error;
   if (!refused && rec.failures) {
-    await delayPassed(e, client, `ads-commerce:${order}`, plan.id, at);
+    await delayPassed(e, client,
+      delayMatter(`ads-commerce:${order}`, plan.id), at);
   }
   rec.failures = refused ? rec.failures + 1 : 0;
   await told(e, client, order, plan, rec, at);
@@ -223,8 +224,9 @@ async function stop(e: JobEnv, client: string, order: string,
   rec: CatalogueRecord, at: string) {
   rec.mark = await changeMark(e, client);
   rec.stoppedAt = at;
-  await delayed(e, client, { job: `ads-commerce:${order}`,
-    slot: rec.planId, at, person: true, first: adsLine("ads-order.held"),
+  await delayed(e, client, {
+    matter: delayMatter(`ads-commerce:${order}`, rec.planId), at,
+    person: true, first: adsLine("ads-order.held"),
     key: `ads/${order}/commerce/${rec.planId}/stopped` });
 }
 

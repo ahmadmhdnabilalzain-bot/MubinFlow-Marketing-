@@ -4,12 +4,13 @@
 // the clock, and a promise to write again is kept once.
 import { describe, expect, it } from "vitest";
 import { queuedMessages } from "../src/client-messages";
-import { delayed, delayFollow, delayPassed, delayTimed, type Trouble }
-  from "../src/delay-lines";
+import { delayed, delayFollow, delayMatter, delayPassed, delayTimed,
+  type Trouble } from "../src/delay-lines";
 import { memoryRecords } from "../src/records";
 import { sending } from "./sender-kit";
 
 const C = "cafe", HOUR = 3_600_000;
+const BUILD = delayMatter("website-order:o1", "build");
 const START = Date.parse("2026-12-23T08:00:00Z");
 const at = (h: number) => new Date(START + h * HOUR).toISOString();
 
@@ -28,7 +29,7 @@ function rig() {
   return { e: e as never, records, seen, read };
 }
 const trouble = (h: number, more: Partial<Trouble> = {}): Trouble => ({
-  job: "website-order:o1", slot: "build", at: at(h), ...more });
+  matter: delayMatter("website-order:o1", "build"), at: at(h), ...more });
 
 /** Forty days of ticks; `say` is what the step reports at an hour. */
 async function walk(say: (h: number) => Trouble | "passed" | null) {
@@ -36,7 +37,7 @@ async function walk(say: (h: number) => Trouble | "passed" | null) {
   for (let h = 0; h <= 40 * 24; h += 1) {
     const got = say(h);
     if (got === "passed") {
-      await delayPassed(r.e, C, "website-order:o1", "build", at(h));
+      await delayPassed(r.e, C, BUILD, at(h));
     } else if (got) await delayed(r.e, C, got);
     await delayFollow(r.e, C, at(h));
     await r.read(h);
@@ -104,9 +105,9 @@ describe("the delay lines of one matter", () => {
       const r = rig();
       await (r.records as { put: Function }).put("website-order", `${C}/o1`,
         { step: "build" });
-      await delayTimed(r.e, C, "website-order:o1", "build", at(1));
+      await delayTimed(r.e, C, BUILD, at(1));
       if (done) {
-        await delayPassed(r.e, C, "website-order:o1", "build", at(0));
+        await delayPassed(r.e, C, BUILD, at(0));
       }
       for (let h = 0; h <= 40 * 24; h += 1) {
         await delayFollow(r.e, C, at(h));
@@ -116,5 +117,18 @@ describe("the delay lines of one matter", () => {
     };
     expect(await run(false)).toEqual([[1, "short"], [25, "team"]]);
     expect(await run(true)).toEqual([]);
+  });
+
+  it("is one matter whatever the judge's turn and the round", async () => {
+    const r = rig();
+    await (r.records as { put: Function }).put("website-order", `${C}/o1`,
+      { step: "website-design" });
+    await delayTimed(r.e, C,
+      delayMatter("website-order:o1", "o1:website-design"), at(1));
+    await delayPassed(r.e, C, delayMatter("website-order:o1:judge:1",
+      "o1:judge:website-design:1"), at(0));
+    for (let h = 0; h <= 96; h += 1) await delayFollow(r.e, C, at(h));
+    await r.read(0);
+    expect(r.seen).toEqual([]);
   });
 });

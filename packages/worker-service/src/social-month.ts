@@ -171,18 +171,24 @@ export function nextFreeSlot(p: PieceState, all: readonly PieceState[],
   throw new Error("no free slot in 60 days");
 }
 
-/** A piece not approved by its slot is not published: it moves to the
- * next free slot and the client is told. */
+/** A piece past its slot moves to the next free one. One the client had
+ * in hand was not approved in time; one we still hold is ours: it is
+ * said so, once, and nothing is counted against the client. */
 export async function moveLate(c: Ctx) {
   for (const p of c.rec.pieces) {
     if (p.status === "approved" || !p.publishAt
       || Date.parse(p.publishAt) > Date.parse(c.at)) continue;
-    const was = p.day;
+    const was = p.day, theirs = p.status === "waiting";
     const s = nextFreeSlot(p, c.rec.pieces, c.at, c.rec.best);
-    p.moved = (p.moved ?? 0) + 1;
+    if (theirs) p.moved = (p.moved ?? 0) + 1;
     Object.assign(p, s, { storyAt: new Date(Date.parse(s.publishAt)
       + 120 * 60_000).toISOString() });
     keepStory(c.rec, p);
+    if (!theirs) {
+      await tell(c, `${p.id}/held-late`, "stage", socialLine(
+        "slot-held", { day: was, platform: p.platform }), monthLink(c));
+      continue;
+    }
     await tell(c, `${p.id}/moved/${p.moved}`, "stage", socialLine(
       "slot-moved", { day: was, platform: p.platform, to: s.day,
         time: s.time }), monthLink(c));

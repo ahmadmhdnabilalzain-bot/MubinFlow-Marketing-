@@ -1034,6 +1034,11 @@
     "approved in time, so it was not published. It moves to {to} at ",
     "{time}."
    ],
+   "lines.slot-held": [
+    "Your post for {day} on {platform} is still with our team, so it ",
+    "was not published. Its new date comes with the post when we ",
+    "show it to you."
+   ],
    "lines.first-day-moved": [
     "Your first publishing day is now {first}, so ",
     "that it stays 5 working days after your payment."

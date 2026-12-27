@@ -7,7 +7,7 @@
 // stops a closed order's flow by marking its record `closed`. Every
 // change of stage queues one plain message. Paid steps ask the spend
 // rule first; a refusal holds the step and asks the client to pay.
-import { delayed, delayTimed } from "./delay-lines";
+import { delayed, delayMatter, delayTimed } from "./delay-lines";
 import { loadTable, minutesFor } from "./step-times";
 import { readLeftOver } from "./social-order-comments";
 import { recordStops } from "./stops";
@@ -69,8 +69,8 @@ const begin = (e: JobEnv, k: OrderKind, client: string, order: string,
   await tell(e, client, `order/${order}/${st.step}`, at, "stage",
     (k.words ?? say).working(st.step, time));
   const minutes = minutesFor(steps, await loadTable(e.records));
-  await delayTimed(e, client, `${k.record}:${order}`,
-    `${order}:${st.step}`,
+  await delayTimed(e, client,
+    delayMatter(`${k.record}:${order}`, `${order}:${st.step}`),
     new Date(Date.parse(at) + minutes * 60_000).toISOString());
 };
 
@@ -161,8 +161,9 @@ async function one(e: JobEnv, row: JobRow, k: OrderKind, client: string,
           await e.records.put(k.record, rk, rec);
         }
         if (!r.ok && OUR_SIDE.test(r.message)) {
-          await delayed(e, client, { job: `website-order:${order}`,
-            slot: `${order}:${st.step}`, at, person: true, promises: true,
+          await delayed(e, client, {
+            matter: delayMatter(`website-order:${order}`,
+              `${order}:${st.step}`), at, person: true, promises: true,
             first: say.waitingOnUs,
             key: `order/${order}/waiting/${st.step}` });
         }
