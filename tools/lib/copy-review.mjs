@@ -4,6 +4,7 @@
 import { fileHeld } from './held-file.mjs';
 import { changeRows } from './held-rows.mjs';
 import { sentBack, stillHolds } from './talk-state.mjs';
+import { talkProblems } from './talks.mjs';
 import { closeSentBack } from './sent-back.mjs';
 import { stepLifted } from './generation-lift.mjs';
 import { reviewHeld } from './gen-loop-config.mjs';
