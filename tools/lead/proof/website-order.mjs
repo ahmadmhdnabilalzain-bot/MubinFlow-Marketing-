@@ -37,8 +37,11 @@ function one(file, verdicts) {
   const env = { ...process.env, TMPDIR: tmp };
   if (verdicts) env.WL_MATCH = JSON.stringify(verdicts);
   else delete env.WL_MATCH;
-  return spawnSync('pnpm', ['exec', 'vitest', 'run', '-c', config,
-    `tests/journeys-proof/${file}`], { cwd: tree, env, stdio: 'inherit' })
+  // the matching walk is the tree's own, untouched
+  const [at, folder] = verdicts ? [config, 'journeys-proof']
+    : ['vitest.journeys.config.ts', 'journeys'];
+  return spawnSync('pnpm', ['exec', 'vitest', 'run', '-c', at,
+    `tests/${folder}/${file}`], { cwd: tree, env, stdio: 'inherit' })
     .status === 0;
 }
 

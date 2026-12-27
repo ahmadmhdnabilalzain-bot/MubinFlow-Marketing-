@@ -84,6 +84,8 @@ const proof = (name) => fileURLToPath(new URL(`./proof/${name}`,
 export const PROOFS = [
   part('proof-website-order', ['node', proof('website-order.mjs')], 120,
     { list: true }),
+  part('proof-social-forty', ['node', proof('social-forty.mjs')], 60,
+    { list: true }),
 ];
 
 const legs = (files, n) => Array.from({ length: n }, (_, i) =>
