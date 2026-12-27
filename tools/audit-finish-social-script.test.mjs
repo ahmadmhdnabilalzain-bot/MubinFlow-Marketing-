@@ -73,7 +73,8 @@ test('the video door says so and keeps the approved piece', async () => {
   const w = piece('One team.');
   const seams = scriptSeams({ written: () => w, samePicture: async () => {},
     forPiece: (_o, _id, fn) => fn(), pictured: async () => ({}),
-    madeFilm: r.doors.madeFilm, asPiece: () => ({}), dir: () => r.dir });
+    madeFilm: r.doors.madeFilm, asPiece: () => ({}), dir: () => r.dir,
+    jobOf: () => 'INT-x' });
   await assert.rejects(seams.makeVideo('c', 'o', { id: 'p1' }, scriptOf(w)),
     /change to the approved script/);
   assert.deepEqual(r.seen.kept, []);

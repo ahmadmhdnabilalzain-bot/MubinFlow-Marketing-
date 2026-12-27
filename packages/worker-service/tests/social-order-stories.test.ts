@@ -1,5 +1,6 @@
 // SOC-21 (LEDGER 4ul): every piece, post or reel, is also shared as a
 // story made from the same piece; the count follows the package.
+import { alarmStore } from "./social-alarm-store";
 import { describe, expect, it } from "vitest";
 import { JOBS } from "../src/jobs-table";
 import { socialOrderJobs } from "../src/social-order";
@@ -54,11 +55,11 @@ function rig(count: number, kinds: SocialPiece["kind"][]) {
   const e = { records: rec, settings: SERVICE_DEFAULTS, owner: "t",
     ports: { socialOrders: ports } as JobPorts,
     host: { run: {}, ports: { notify: { put: async () => ({ ok: true }) },
-      store: { get: async () => ({ ok: false }),
+      store: alarmStore({
         list: async () => ({ ok: true, records: [] }),
         acquireRunLease: async () => ({ ok: true }),
         renewRunLease: async () => ({ ok: true }),
-        releaseRunLease: async () => ({ ok: true }) } } } } as never;
+        releaseRunLease: async () => ({ ok: true }) }) } } } as never;
   const row = JOBS.find((j) => j.id === "social-order")!;
   return { asked, delivered, acts,
     tick: () => socialOrderJobs(e, row, "c1",
