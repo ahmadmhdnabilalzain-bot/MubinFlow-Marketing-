@@ -7,6 +7,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { query } from "@anthropic-ai/claude-agent-sdk";
+import { heardFrom } from "../../../tools/lib/seat-silence.mjs";
 import type {
   MarketingIntakeSorter, MarketingSorterAnswer,
 } from "@payroll/marketing/marketing";
@@ -99,7 +100,8 @@ async function askOnce(model: string, exe: string | undefined,
   try {
     const env = cleanEnv(process.env, { HOME: home, CLAUDE_CONFIG_DIR: home,
       ...CACHE_ENV, ...PIN_ENV });
-    const q = query({ prompt, options: { model,
+    const abort = new AbortController();
+    const q = query({ prompt, options: { model, abortController: abort,
       systemPrompt: sdkSystem(system), tools: [], maxTurns: 1,
       permissionMode: "dontAsk",
       settingSources: [], persistSession: false, skills: [], agents: {},
@@ -107,7 +109,7 @@ async function askOnce(model: string, exe: string | undefined,
       env,
       ...(exe ? { pathToClaudeCodeExecutable: exe } : {}),
       ...heldStart(exe, env) } });
-    for await (const m of q) {
+    for await (const m of heardFrom(q, abort)) {
       const x = m as Record<string, any>;
       if (x["type"] === "result" && x["subtype"] === "success") {
         takenFrom(model, Object.keys(x["modelUsage"] ?? {}));

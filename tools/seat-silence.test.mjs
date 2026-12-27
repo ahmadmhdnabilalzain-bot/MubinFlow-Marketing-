@@ -12,7 +12,8 @@ import { claudeAsk } from './lib/claude-ask.mjs';
 import { useSpawn } from './lib/claude-spawn.mjs';
 import { FRESH_SYSTEM, freshTask } from './lib/fresh-eyes.mjs';
 import { answered, command } from './lib/paid-answers.mjs';
-import { noAnswer, useQuietLimit } from './lib/seat-silence.mjs';
+import { heardFrom, noAnswer, useQuietLimit }
+  from './lib/seat-silence.mjs';
 import { withUsage } from './lib/usage.mjs';
 
 const MODEL = 'claude-sonnet-5-6';
@@ -96,3 +97,64 @@ test('silent at the paid door: two sends, then the clock, one buy',
     } finally { Date.now = real; }
     assert.equal(sent, 3, 'one buy, then read back');
   });
+
+async function read(messages, fails) {
+  const q = (async function* session() {
+    yield* messages;
+    if (fails) throw fails;
+  })();
+  const got = [];
+  for await (const m of heardFrom(q, new AbortController())) got.push(m);
+  return got;
+}
+
+test('an SDK seat that says nothing is no answer', async () => {
+  const init = { type: 'system', subtype: 'init' };
+  const blank = { type: 'result', subtype: 'success', result: ' ' };
+  for (const [messages, fails] of [[[init]], [[init, blank]],
+    [[init], new Error('process exited with code 1')]]) {
+    await assert.rejects(read(messages, fails), (e) => e.noAnswer === true);
+  }
+  await assert.rejects(read([], new Error('spawn claude ENOENT')),
+    (e) => e.unstartable === true);
+  const said = { type: 'assistant' };
+  assert.deepEqual(await read([said]), [said]);
+  await assert.rejects(read([said], new Error('cut off')),
+    (e) => !e.noAnswer);
+});
+
+test('an SDK seat that hangs is ended', async () => {
+  useQuietLimit(200);
+  const abort = new AbortController();
+  const q = (async function* hung() {
+    await new Promise((_, no) => abort.signal.addEventListener('abort',
+      () => no(new Error('aborted'))));
+  })();
+  const keep = setInterval(() => {}, 1000);
+  try {
+    await assert.rejects(async () => {
+      for await (const _ of heardFrom(q, abort));
+    }, (e) => e.noAnswer === true);
+  } finally {
+    clearInterval(keep);
+    useQuietLimit();
+  }
+});
+
+/** The package sources, never walking into what was installed. */
+const sources = (dir) => fs.readdirSync(dir, { withFileTypes: true })
+  .flatMap((e) => {
+    if (['node_modules', 'dist', '.next', 'tests'].includes(e.name)) return [];
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) return sources(p);
+    return /\.ts$/.test(e.name) && !/\.test\./.test(e.name) ? [p] : [];
+  });
+
+test('every SDK seat road is read through the one function', () => {
+  const roads = sources('packages').map((f) => [f,
+    fs.readFileSync(f, 'utf8')]).filter(([, s]) => s.includes(
+    'claude-agent-sdk') && /(?<![.\w])query\(/.test(s));
+  assert.ok(roads.length >= 4, `only ${roads.length} roads found`);
+  assert.deepEqual(roads.filter(([, s]) => !s.includes('heardFrom(q, '))
+    .map(([f]) => f), []);
+});
