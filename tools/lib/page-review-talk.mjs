@@ -214,14 +214,14 @@ export async function pageMet(ctx, ask) {
   let got;
   for (const part of lines) {
     got = await answered(ask, REVIEWER, metOf, { step: 'met',
-      files: since.files,
+      pieceId: talk.id, files: since.files,
       system: `${buildSystem(REVIEWER).text}\n\n${MET}`,
       task: `--- the ruling ---\n${talk.answer}\n--- what a visitor can see `
         + `changed ---\n${since.text}${part}\nDoes the page as it now is meet `
         + 'the ruling?' });
     if (!got?.met) break;
   }
-  return got;
+  return got?.silent ? { ...got, talk: talk.id } : got;
 }
 
 /** More than can be read is never passed: the Account Manager is told. */

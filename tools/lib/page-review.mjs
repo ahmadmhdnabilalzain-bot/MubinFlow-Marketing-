@@ -150,7 +150,9 @@ async function review(ctx, order) {
   // a ruling owed is met only when the reviewer says so of this build
   const ruled = verdict.outcome === 'pass'
     ? await pageMet(ctx, seatOf(ctx)) : null;
-  if (ruled?.silent) return { wait: holdMet(ctx, stamp, verdict, had) };
+  if (ruled?.silent) {
+    return { wait: holdMet(ctx, ruled.talk, stamp, verdict, had) };
+  }
   endMet(ctx);
   if (ruled && !ruled.met) {
     verdict = { ...verdict, outcome: 'fail', notes: [...verdict.notes,

@@ -16,6 +16,8 @@ import {
 import { calendarize } from "./social-month";
 import { captionFaults } from "./social-caption-gate";
 import { notMade, notWhole } from "./social-whole";
+import { partAnswered, partHeld, partNote, remade }
+  from "./social-remake";
 import {
   announceScripts, isVideo, planned, scripted, scriptWindow,
 } from "./social-script";
@@ -48,7 +50,8 @@ type Verdict = { piece: SocialPiece }
 async function judge(c: Ctx, p: SocialPiece): Promise<SeniorAnswer> {
   // the daily asking passes no piece that lacks a part either
   const gone = notMade(p) ? null : notWhole(p);
-  if (gone) return { ok: false, reasons: [gone] };
+  if (gone) return { ok: false, reasons: [gone], held: true,
+    rows: [partHeld(p as PieceState, gone, c.at)] };
   const rules = await c.p.captionRules?.(c.client, c.order);
   const before = await captionFaults(p, rules);
   if (before.length) return { ok: false, reasons: before };
@@ -69,11 +72,14 @@ export async function vetted(c: Ctx, piece: SocialPiece): Promise<Verdict> {
   const held = (): Verdict | undefined => {
     if (cur.film?.unprepared) return { unprepared: true,
       reasons: [cur.film.error ?? "the film is not prepared"],
-      // a kept file that cannot be read has rows: an alarm and a way out
-      ...(cur.film.rows ? { rows: cur.film.rows } : {}) };
+      // every held film has its row from the start: a kept file that
+      // cannot be read has its own, any other the piece's
+      rows: cur.film.rows ?? [partHeld(cur as PieceState,
+        cur.film.error ?? "the film is not prepared", c.at)] };
     // any other missing part holds it too: no seat, no making again
     const gone = notMade(cur) ? null : notWhole(cur);
-    return gone ? { held: true, reasons: [gone] } : undefined;
+    return gone ? { held: true, reasons: [gone],
+      rows: [partHeld(cur as PieceState, gone, c.at)] } : undefined;
   };
   for (let tries = 0; tries < 2; tries++) {
     const no = held();
@@ -232,7 +238,9 @@ export async function resumeHeld(c: Ctx) {
  * talk waits for its alarm's answer and is then asked at once; any
  * other is asked again once a day, never every tick. */
 export async function releaseHeld(c: Ctx, again: {
-  change: (p: PieceState) => Promise<void> }) {
+  change: (p: PieceState) => Promise<void>;
+  /** How this road takes a made piece on; the month's by default. */
+  carry?: (c: Ctx, p: PieceState) => Promise<unknown> }) {
   for (const p of c.rec.pieces) {
     const talk = p.talkHeld !== undefined;
     // a film held for its parts waits for them; one with an alarm, on it
@@ -240,6 +248,11 @@ export async function releaseHeld(c: Ctx, again: {
       && p.check !== "passed" && p.check !== "script"
       && (p.check !== "unprepared" || talk);
     if (!held) continue;
+    if (partNote(p)) {
+      await partAnswered(c, p, { plain, carry: again.carry ?? carry });
+      await save(c);
+      continue;
+    }
     const waits = talk && !await heldAnswered(c, p, () => save(c));
     if (await endedByStop(c, p)) continue;
     if (waits) continue;
@@ -249,15 +262,6 @@ export async function releaseHeld(c: Ctx, again: {
     else await remade(c, p, again);
     await save(c);
   }
-}
-
-/** A film whose kept file could not be read, answered or due: the change
- * is made again, or the video is. */
-async function remade(c: Ctx, p: PieceState, again: {
-  change: (p: PieceState) => Promise<void> }) {
-  if (p.request !== undefined) return again.change(p);
-  delete p.talkHeld;
-  if (p.scripting) p.scripting.made = false;
 }
 
 /** A stop said while the piece was being made is looked at right before
