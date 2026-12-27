@@ -39,9 +39,10 @@ const { websiteOrderPort } = await import('./website-order-port.mjs');
 const { orderRows } = await import('./held-rows.mjs');
 
 const kept = path.join(work, 'order.txt');
-const file = fs.existsSync(kept) ? fs.readFileSync(kept, 'utf8')
-  : cardOrder({ jobNumber: JOB });
-fs.writeFileSync(kept, file);
+if (!fs.existsSync(kept)) {
+  fs.writeFileSync(kept, cardOrder({ jobNumber: JOB }));
+}
+const file = fs.readFileSync(kept, 'utf8');
 const { deps } = standInDeps(file);
 deps.jobsRoot = jobs;
 deps.image = (a) => makeImage(a, { http,

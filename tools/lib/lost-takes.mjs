@@ -1,15 +1,14 @@
 // Takes a film counted that are neither on file nor at the paid door. The
 // film's one row names them; a go-on on that row frees exactly those, and
 // the next run buys each once.
-import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
+import { keptJson } from './needed-file.mjs';
 
 const NOTE = 'lost-takes.json';
-const read = (dir) => {
-  const f = path.join(dir, NOTE);
-  return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {};
-};
+// it says which paid takes are freed: unreadable is never "none"
+const read = (dir) => keptJson(path.join(dir, NOTE), 'note of takes',
+  { dir }) ?? {};
 const save = (dir, all) => writeAtomic(path.join(dir, NOTE),
   `${JSON.stringify(all, null, 1)}\n`);
 
