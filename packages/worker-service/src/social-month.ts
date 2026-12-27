@@ -52,15 +52,22 @@ export function calendarize(c: Ctx, set: PieceState[] | readonly
     c.rec.scripts?.videoFrom);
 }
 
+/** The hours a client has before the earliest post's time. */
+const ANSWER_HOURS = 48;
+
 /** When the month is shown with what is ready: 24 hours after
  * payment, or, with videos, once the last script's window has closed
- * and the videos have had their 24 hours of making (4xa). */
+ * and the videos have had their 24 hours of making (4xa); never so late
+ * that the earliest ready post cannot be answered before its time. */
 const showBy = (c: Ctx): string => {
   const w = c.rec.scripts;
   const m = c.rec.making!;
-  return w && Date.parse(w.deadline) + 24 * HOUR > Date.parse(m.deadline)
-    ? new Date(Date.parse(w.deadline) + 24 * HOUR).toISOString()
-    : m.deadline;
+  const made = w && Date.parse(w.deadline) + 24 * HOUR > Date.parse(
+    m.deadline) ? Date.parse(w.deadline) + 24 * HOUR
+    : Date.parse(m.deadline);
+  const slots = passed(c).flatMap((p) => p.publishAt
+    ? [Date.parse(p.publishAt) - ANSWER_HOURS * HOUR] : []);
+  return new Date(Math.min(made, ...slots)).toISOString();
 };
 
 /** A stand-in never counts as made: it is neither shown nor told. */
