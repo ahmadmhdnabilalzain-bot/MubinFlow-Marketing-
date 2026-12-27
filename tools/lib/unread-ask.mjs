@@ -72,7 +72,17 @@ export async function askRead({ root, order, matter, seat, ask, read, print,
   // the key names the seat's model: another model has not answered
   const key = print && `${modelOf(seat)}:${print}`;
   const kept = key && state()?.kept;
-  if (kept && kept.print === key) return readable(read(kept.answer));
+  // one filed before the key named a model counts as this model's, once
+  if (kept && kept.print === print) {
+    withFile(file, () => {
+      const all = readKept(file, {});
+      all[matter].kept.print = key;
+      keepJson(file, all);
+    });
+  }
+  if (kept && (kept.print === key || kept.print === print)) {
+    return readable(read(kept.answer));
+  }
   let woken = false;
   // the next move: wait for the asking under way, ask, or stop
   const claim = () => change((t) => {

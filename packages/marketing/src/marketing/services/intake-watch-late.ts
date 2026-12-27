@@ -12,7 +12,8 @@ import {
 import { marketingOk, marketingRefuse, type MarketingStore } from "../ports";
 import type { MarketingWatchAfter } from "./intake-watch-after";
 import { marketingWordTurns } from "./chat-words";
-import { marketingWatchInput } from "./intake-chat-watch";
+import { marketingChatRowName, marketingWatchInput }
+  from "./intake-chat-watch";
 import { marketingWatchLang } from "./intake-watch-lang";
 import {
   marketingSupportPassedBy, marketingSupportSay,
@@ -195,10 +196,10 @@ export async function marketingWatchLate(env: Env,
   ports: MarketingWatchAfter, client: string,
   out: { acted: number; held: number; failed: number }) {
   const l = await env.store.list(client, "intake-chat",
-    (c) => due(c, env.now()));
+    (c) => !!c.safeRoad && !c.safeRoad.passed && !c.safeRoad.late?.stuck);
   if (!l.ok) throw new Error(l.message);
   for (const { record: st, version } of l.records) {
-    const name = `chat ${st.order}-${st.service}`.replace(/[^\w. -]/g, "-");
+    const name = marketingChatRowName(st);
     const c = { st, version };
     // a declared end, or the person's own words, ends the matter
     const end = (await rowsOf(env, client, name))
@@ -218,6 +219,8 @@ export async function marketingWatchLate(env: Env,
       else out.failed += 1;
       continue;
     }
+    // a person's answer is taken at once; our own line waits its time
+    if (!due(st, env.now())) continue;
     // two refused drafts hold it until words on its row open a round
     const late = st.safeRoad!.late;
     let said: string | undefined;

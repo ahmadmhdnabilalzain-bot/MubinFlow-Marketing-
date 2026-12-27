@@ -21,6 +21,10 @@ import {
 import { marketingConsultSteps } from "./orchestrator-consult";
 import { marketingFigureSteps } from "./orchestrator-figures";
 import { marketingStepsOf, marketingTriggers } from "./orchestrator-steps";
+import {
+  marketingOpening, marketingOpeningOver,
+} from "./orchestrator-opening";
+import { marketingUnmadeTold } from "./sent-back-unmade";
 import { marketingKeptAll, marketingUnreadTell } from "./talks-read";
 
 /** What a walk is made of. */
@@ -33,11 +37,18 @@ type Walked = MarketingAnswer<{ walk: MarketingWalk },
 const isAgent = (s: MarketingStep) => s.by !== "person" && s.by !== "client"
   && !marketingIsSeatRelease(s);
 
+const factsOf = (period: string) => `the facts of ${period}`;
+
 async function failClosed(e: MarketingWalkEnv, client: string,
   period: string, message: string) {
+  const now = await e.ports.clock.now();
+  const at = now.ok ? now.instant : "1970-01-01T00:00:00.000Z";
+  const since = await marketingOpening(e.ports.store, client,
+    factsOf(period), at, at);
   await e.ports.notify.put(client, { to: { kind: "operator" },
     kind: "operator-advice", refersTo: [marketingKeyedId("facts", client,
-      period)], idempotencyKey: `facts-${client}-${period}` });
+      period)], idempotencyKey: marketingKeyedId("facts-outage", client,
+      period, since) });
   return marketingRefuse("facts-unreadable" as const, message);
 }
 
@@ -95,6 +106,7 @@ async function loop(e: MarketingWalkEnv, client: string, period: string,
       }
       const s = marketingStepsOf(v.view, trig);
       if (!s.ok) return failClosed(e, client, period, s.message);
+      await marketingOpeningOver(ports.store, client, factsOf(period));
       const at = await ports.clock.now();
       if (at.ok) {
         s.steps.push(...await marketingFigureSteps(ports.store, client,
@@ -102,6 +114,9 @@ async function loop(e: MarketingWalkEnv, client: string, period: string,
       }
       s.steps.push(...await marketingConsultSteps(ports.store, client,
         period));
+      if (at.ok) {
+        await marketingUnmadeTold(ports.store, client, s.steps, at.instant);
+      }
       const only = options.only;
       const inside = (x: { artifact: string }) =>
         only === undefined || only.includes(x.artifact);

@@ -62,6 +62,13 @@ export async function marketingRegulatedOf(r: Reads, client: string) {
 const kindOf = (a: MarketingAction) => MARKETING_ACTION_CLASSES
   .find((c) => c.id === a.classId)?.kind ?? "internal";
 
+/** What a held piece says in place of a silence date: silence never
+ * releases it, a person does. */
+export const marketingHeldFilmNote = (held: boolean) => held ? {
+  releases: false as const, why: "attention-hold",
+  message: "Nobody has watched this film: watch it, then release it. It "
+    + "will not go out by itself." } : undefined;
+
 /** The facts the engine judges an action's silence by. */
 export function marketingSilenceFacts(a: MarketingAction, p: {
   persons: readonly string[]; now: string; regulated: boolean;

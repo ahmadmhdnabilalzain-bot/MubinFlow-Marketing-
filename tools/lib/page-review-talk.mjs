@@ -8,6 +8,7 @@ import { keptRefused } from './lift-gate.mjs';
 import { buildRecordOf } from './build-folder.mjs';
 import path from 'node:path';
 import { folderWork } from './ruling-case.mjs';
+import { answered } from './page-met-wait.mjs';
 import { textParts } from './page-seen-code.mjs';
 import { seenDiff, seenOf } from './page-seen.mjs';
 import { buildSystem } from '../media-review.mjs';
@@ -48,11 +49,15 @@ export const ruledBuild = (order, mark) => pageTalks(order).findLast((t) =>
 /** No repair is left: the Account Manager is told of a page ruled not to
  * stand. */
 export function pageHeld(file, jobNumber) {
-  for (const t of pageTalks(readOrder(file))) {
+  const order = readOrder(file);
+  // a ruling that let the page stand passes no page the review refuses
+  const refused = list(order.pageReviews).at(-1)?.outcome !== 'pass';
+  for (const t of pageTalks(order)) {
     if (keptRefused(t, { file, job: jobNumber })) continue;
-    if (t.stands !== false || t.acted) continue;
+    if (!wasRuled(t) || t.acted || (t.stands !== false && !refused)) continue;
     fileHeld(file, { order: jobNumber, matter: t.id, seat: MAKER,
-      why: `the page is held: ${t.ruler} ruled it does not stand` });
+      why: `the page is held: ${t.ruler} ruled ${t.stands === false
+        ? 'it does not stand' : 'and the review still refuses it'}` });
   }
 }
 
@@ -97,7 +102,8 @@ const marked = (seen) => `[build sha256:${seen.mark}+${seen.code.print}]`;
 
 /** Each build a page was refused on, with what it was refused for. */
 export const refusedMarks = (order) => pageTalks(order)
-  .filter((t) => t.state !== 'confirmed' || t.stands === false)
+  .filter((t) => t.state !== 'confirmed' || t.stands === false
+    || (wasRuled(t) && !t.acted))
   .flatMap((t) => t.turns.flatMap((x) => x.text.match(BUILDS) ?? [])
     .map((mark) => ({ mark, why: t.answer ?? t.question })));
 
@@ -207,13 +213,13 @@ export async function pageMet(ctx, ask) {
     + `that differ, part ${i + 1} of ${parts.length}:\n${x}`) : [''];
   let got;
   for (const part of lines) {
-    const reply = await ask(REVIEWER, { step: 'met', files: since.files,
+    got = await answered(ask, REVIEWER, metOf, { step: 'met',
+      files: since.files,
       system: `${buildSystem(REVIEWER).text}\n\n${MET}`,
       task: `--- the ruling ---\n${talk.answer}\n--- what a visitor can see `
         + `changed ---\n${since.text}${part}\nDoes the page as it now is meet `
         + 'the ruling?' });
-    got = metOf(reply.text);
-    if (!got.met) break;
+    if (!got?.met) break;
   }
   return got;
 }

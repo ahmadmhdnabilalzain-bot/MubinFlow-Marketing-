@@ -1,7 +1,8 @@
 // The approval binds to what the job page showed: the button carries the
 // fingerprint, the click is refused unless it is what stands, and the
 // inbox is filed only as a hash.
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync }
+  from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { prerender } from "react-dom/static";
@@ -119,4 +120,20 @@ describe("the approval binds to what the page showed", () => {
       version: 40 });
     expect(await records()).toHaveLength(2);
   });
+
+  it("is given again where the order's approval names no build",
+    async () => {
+      const last = (await records()).map((r) => r.at).sort().at(-1)!;
+      const file = path.join(dir, "order.json");
+      const order = JSON.parse(readFileSync(file, "utf8")) as object;
+      writeFileSync(file, JSON.stringify({ ...order,
+        approved: { at: last, version: 40 } }));
+      const shown = (await view()).shown!;
+      expect(await card()).toContain("<form");
+      expect(await click(shown)).toEqual({ ok: true });
+      expect(await records()).toHaveLength(3);
+      // once given, it is not asked a third time
+      expect(await card()).not.toContain("<form");
+      expect(await click(shown)).toMatchObject({ code: "exists" });
+    });
 });

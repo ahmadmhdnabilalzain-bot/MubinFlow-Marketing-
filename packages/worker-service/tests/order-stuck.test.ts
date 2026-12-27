@@ -121,3 +121,21 @@ describe("a stuck order", () => {
     expect(await r.rows()).toHaveLength(1);
   });
 });
+
+describe("the website road's waits that file nothing on the order", () => {
+  it.each(["bar-compare: no senior seat is connected",
+    "bar-compare: waits for our comparison with the references: held "
+    + "by the owner (4oj)",
+    "bar-compare: page review: the pictures of 1 reference(s) are on "
+    + "file, at least 3 are needed"])(
+    "has one row for the account manager after an hour: %s",
+    async (why) => {
+      const r = rig();
+      await r.pass(0, why);
+      expect(await r.open()).toHaveLength(0);
+      await r.pass(2, why);
+      await r.pass(30, why);
+      expect(await r.open()).toHaveLength(1);
+      expect((await r.open())[0]!.figures).toContain("bar-compare");
+    });
+});

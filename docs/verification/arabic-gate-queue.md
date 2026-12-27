@@ -166,7 +166,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Only you can approve this.
   AR: الاعتماد منكم أنتم فقط.
 
-### order (27 lines, gated)
+### order (26 lines, gated)
 
 - `order.step.intake`
   EN: tell us about your business in the short chat
@@ -189,9 +189,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `order.step.approve`
   EN: check the site and give your final approval
   AR: يُرجى مراجعة الموقع واعتماده نهائيًا
-- `order.step.hosting`
-  EN: tell us where the site should go, so we can hand it over
-  AR: أخبرنا أين يجب أن يوضع الموقع لنسلّمه إليك
 - `order.step.launch`
   EN: confirm the date you want the site to go live
   AR: يُرجى تأكيد موعد إطلاق الموقع
@@ -255,21 +252,15 @@ then add the group to `org/client-arabic/gated.json`.
   AR: اخترت تصميمك. يمكنك تغييره خلال خمس دقائق (حتى {time} بالتوقيت العالمي
   UTC)، ثم نبدأ البناء.
 
-### piece (2 lines, gated)
+### piece (1 line, gated)
 
-- `piece.preview`
-  EN: A new piece is ready. Sign in to see it, then approve it or send your
-  comments. You have two revision rounds on each piece. If we hear nothing in
-  {hours} hours, we approve it.
-  AR: مادة جديدة جاهزة. سجّل الدخول لمعاينتها ثم اعتمدها أو أرسل ملاحظاتك. لك
-  جولتا تعديل لكل مادة. إن لم نسمع منك خلال {hours} ساعة نعتمدها.
 - `piece.reminder`
   EN: A reminder: a piece is waiting for you. Sign in to approve it or send
   your comments. After {hours} hours of silence we approve it.
   AR: تذكير: هناك مادة بانتظارك. سجّل الدخول لاعتمادها أو إرسال ملاحظاتك. بعد
   {hours} ساعة من الصمت نعتمدها.
 
-### search (255 lines, gated)
+### search (254 lines, gated)
 
 - `search.title.home-unreachable`
   EN: The home page could not be read
@@ -747,9 +738,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `search.owner.web-developer`
   EN: Web developer
   AR: مطوّر الويب
-- `search.owner.cro-specialist`
-  EN: Conversion specialist
-  AR: أخصائي التحويل
 - `search.owner.arabic-editor`
   EN: Arabic editor
   AR: محرّر العربية
@@ -1082,7 +1070,7 @@ then add the group to `org/client-arabic/gated.json`.
   shown.
   AR: تعذّر إجراء فحص إجابات المساعد الذكي هذا الشهر، لذلك لا نعرض نتيجة.
 
-### logo (28 lines, gated)
+### logo (26 lines, gated)
 
 - `logo.msg.concept`
   EN: Logo concept {n} is ready to look at. Open it to pick it, or tell us
@@ -1125,12 +1113,6 @@ then add the group to `org/client-arabic/gated.json`.
   and we start on your kit.
   AR: يمكنك تغيير اختيارك خلال {minutes} دقائق. بعدها يُقفل الاختيار ونبدأ
   العمل على حقيبتك.
-- `logo.msg.delivery`
-  EN: Your logo kit is ready to download. It holds your logo, business cards,
-  email signature, stamp artwork and guides for your domain registrar and
-  host.
-  AR: حقيبة شعارك جاهزة للتنزيل. تضمّ شعارك وبطاقات العمل وتوقيع البريد
-  الإلكتروني وملف الختم وأدلّةً لمسجّل النطاق ومزوّد الاستضافة.
 - `logo.msg.working`
   EN: We are now working on {what}. Expect it by {by}.
   AR: نعمل الآن على {what}. توقّع أن يصلك ذلك بحلول {by}.
@@ -1178,9 +1160,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `logo.auto.fix`
   EN: the correction to your details
   AR: تصحيح بياناتك
-- `logo.auto.kit`
-  EN: your logo, business cards, signature and stamp
-  AR: شعارك وبطاقات العمل والتوقيع والختم
 - `logo.auto.kit-gates`
   EN: the checks on your kit
   AR: فحوصات حقيبتك
@@ -1474,7 +1453,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: The changes for your website are used. Your logo keeps its own changes.
   AR: انتهت تعديلات الموقع. الشعار يحتفظ بتعديلاته الخاصة.
 
-### platforms (9 lines, waiting)
+### platforms (8 lines, waiting)
 
 - `platforms.meta`
   EN: Facebook and Instagram
@@ -1494,9 +1473,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `platforms.x`
   EN: X
   AR: X
-- `platforms.pinterest`
-  EN: Pinterest
-  AR: Pinterest
 - `platforms.ads`
   EN: your {name} ads
   AR: إعلانات {name}
@@ -1572,8 +1548,8 @@ then add the group to `org/client-arabic/gated.json`.
   AR: أوافق على أن تستخدم {business} اسمي وبريدي الإلكتروني ورقم هاتفي للرد
   على هذا الاستفسار ومتابعته، ويمكنني أن أطلب منها التوقف عن ذلك في أي وقت.
 - `site-forms.received`
-  EN: Thank you. We have your message and will reply soon.
-  AR: شكرًا لك. وصلتنا رسالتك وسنرد عليك قريبًا.
+  EN: Thank you. We have your message.
+  AR: شكرًا لك. وصلتنا رسالتك.
 - `site-forms.noConsent`
   EN: Please tick the box to agree before sending.
   AR: يرجى وضع علامة في المربع للموافقة قبل الإرسال.
@@ -1998,6 +1974,21 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Arabic
   AR: العربية
 
+### ui-count (4 lines, waiting)
+
+- `ui-count.oneResult`
+  EN: 1 result
+  AR: نتيجة واحدة
+- `ui-count.twoResults`
+  EN: 2 results
+  AR: نتيجتان
+- `ui-count.fewResults`
+  EN: {n} results
+  AR: {n} نتائج
+- `ui-count.manyResults`
+  EN: {n} results
+  AR: {n} نتيجة
+
 ### ui-words (37 lines, gated)
 
 - `ui-words.menu`
@@ -2130,7 +2121,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Grid
   AR: شبكة
 
-### notices (28 lines, waiting)
+### notices (26 lines, waiting)
 
 - `notices.conceptsReadyTitle`
   EN: Your concepts are ready
@@ -2156,12 +2147,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `notices.roundDoneBody`
   EN: See what changed and tell us if it is right.
   AR: اطّلع على ما تغيّر وأخبرنا إن كان مناسبًا.
-- `notices.siteDeliveredTitle`
-  EN: Your website is ready to download
-  AR: موقعك جاهز للتحميل
-- `notices.siteDeliveredBody`
-  EN: It comes as a zip with simple steps to put it online.
-  AR: يصلك ملفًا مضغوطًا مع خطوات بسيطة لنشره.
 - `notices.siteLiveTitle`
   EN: Your website is live
   AR: موقعك أصبح مباشرًا
@@ -2296,6 +2281,544 @@ then add the group to `org/client-arabic/gated.json`.
 - `search-fix.state.rollbackAsked`
   EN: Putting the changes back
   AR: جارٍ إعادة التعديلات
+
+### search-weekly (9 lines, waiting)
+
+- `search-weekly.title`
+  EN: Your search update: week {n} of {weeks}, {from} to {to}
+  AR: ‏تحديثك الأسبوعي للبحث: الأسبوع {n} من {weeks}، من {from} إلى {to}
+- `search-weekly.gsc.read`
+  EN: Google Search Console, {from} to {to}: {clicks} clicks, {impressions}
+  impressions, average position {position}.
+  AR: ‏Google Search Console، من {from} إلى {to}: {clicks} نقرة،
+  و{impressions} ظهور، ومتوسط الترتيب {position}.
+- `search-weekly.gsc.readNoPosition`
+  EN: Google Search Console, {from} to {to}: {clicks} clicks, {impressions}
+  impressions. No average position was reported.
+  AR: ‏Google Search Console، من {from} إلى {to}: {clicks} نقرة،
+  و{impressions} ظهور. لم يُبلَّغ عن متوسط الترتيب.
+- `search-weekly.gsc.empty`
+  EN: Google Search Console, {from} to {to}: your site has not shown in any
+  search this week.
+  AR: ‏Google Search Console، من {from} إلى {to}: لم يظهر موقعك في أي بحث هذا
+  الأسبوع.
+- `search-weekly.gsc.none`
+  EN: No search figures were recorded this week, because Google Search Console
+  is not connected. Connect it in your account and next week's update will
+  include them.
+  AR: لم تُسجَّل أي أرقام للبحث هذا الأسبوع لأن Google Search Console غير
+  مربوط بحسابك. اربطه من حسابك وسيتضمنها تحديث الأسبوع القادم.
+- `search-weekly.gsc.failed`
+  EN: Google Search Console is connected but could not be read this week, so
+  no figures are shown. We will try again next week.
+  AR: ‏Google Search Console مربوط لكن تعذّرت قراءته هذا الأسبوع، لذلك لا
+  تُعرض أي أرقام. سنحاول مجددًا الأسبوع القادم.
+- `search-weekly.before.read`
+  EN: The week before, Google Search Console, {from} to {to}: {clicks} clicks,
+  {impressions} impressions, average position {position}.
+  AR: ‏الأسبوع السابق، Google Search Console، من {from} إلى {to}: {clicks}
+  نقرة، و{impressions} ظهور، ومتوسط الترتيب {position}.
+- `search-weekly.before.readNoPosition`
+  EN: The week before, Google Search Console, {from} to {to}: {clicks} clicks,
+  {impressions} impressions.
+  AR: ‏الأسبوع السابق، Google Search Console، من {from} إلى {to}: {clicks}
+  نقرة، و{impressions} ظهور.
+- `search-weekly.source`
+  EN: Every figure here is what Google Search Console reported. Nothing is
+  estimated.
+  AR: كل رقم هنا هو ما أبلغ عنه Google Search Console. لا شيء مقدَّر.
+
+### site-story (8 lines, gated)
+
+- `site-story.claim`
+  EN: A claim
+  AR: مطالبة
+- `site-story.client`
+  EN: A client
+  AR: عميل
+- `site-story.company`
+  EN: A company
+  AR: شركة
+- `site-story.about`
+  EN: About you
+  AR: بياناتك
+- `site-story.papers`
+  EN: Documents
+  AR: المستندات
+- `site-story.quotes`
+  EN: Quotes
+  AR: العروض
+- `site-story.pay`
+  EN: Payment
+  AR: الدفع
+- `site-story.policy`
+  EN: Policy
+  AR: الوثيقة
+
+### commerce (37 lines, waiting)
+
+- `commerce.confirmAsk`
+  EN: Confirm your request
+  AR: تأكيد طلبك
+- `commerce.confirmYes`
+  EN: Confirm
+  AR: تأكيد
+- `commerce.confirmedThanks`
+  EN: Thank you. It is confirmed.
+  AR: شكرًا لك. تم التأكيد.
+- `commerce.confirmNote`
+  EN: Held for 24 hours. Confirm with the link in your mail, or wait for our
+  call.
+  AR: محجوز لمدة ٢٤ ساعة. يرجى التأكيد من الرابط في بريدك، أو انتظار اتصالنا.
+- `commerce.byShop`
+  EN: The shop cancelled this order. Nothing was taken.
+  AR: ألغى المتجر هذا الطلب. لم يؤخذ أي مبلغ.
+- `commerce.vatIncluded`
+  EN: Prices include VAT.
+  AR: الأسعار تشمل ضريبة القيمة المضافة.
+- `commerce.vatNone`
+  EN: No VAT is charged.
+  AR: لا تُحتسب ضريبة القيمة المضافة.
+- `commerce.passed`
+  EN: That booking has passed.
+  AR: انتهى موعد هذا الحجز.
+- `commerce.email`
+  EN: Email (optional)
+  AR: البريد الإلكتروني (اختياري)
+- `commerce.bookTitle`
+  EN: Book a time
+  AR: احجز موعدًا
+- `commerce.free`
+  EN: Free times
+  AR: المواعيد المتاحة
+- `commerce.noTimes`
+  EN: No free times just now.
+  AR: لا توجد مواعيد متاحة الآن.
+- `commerce.nameLabel`
+  EN: Full name
+  AR: الاسم الكامل
+- `commerce.contact`
+  EN: Mobile or email
+  AR: الجوال أو البريد الإلكتروني
+- `commerce.take`
+  EN: Book this time
+  AR: احجز هذا الموعد
+- `commerce.move`
+  EN: Move to this time
+  AR: انقل إلى هذا الموعد
+- `commerce.cancelAsk`
+  EN: Cancel this booking?
+  AR: هل تريد إلغاء هذا الحجز؟
+- `commerce.cancelYes`
+  EN: Cancel the booking
+  AR: إلغاء الحجز
+- `commerce.payArrival`
+  EN: You pay on arrival. No payment is taken on this page.
+  AR: الدفع عند الوصول. لا يؤخذ أي مبلغ في هذه الصفحة.
+- `commerce.payDelivery`
+  EN: You pay on delivery. No payment is taken on this page.
+  AR: الدفع عند الاستلام. لا يؤخذ أي مبلغ في هذه الصفحة.
+- `commerce.shopTitle`
+  EN: Our shop
+  AR: متجرنا
+- `commerce.quantity`
+  EN: Quantity
+  AR: الكمية
+- `commerce.soldOut`
+  EN: Sold out
+  AR: نفدت الكمية
+- `commerce.order`
+  EN: Place the order
+  AR: أرسل الطلب
+- `commerce.placed`
+  EN: Your order is placed. Order number: {id}
+  AR: تم تسجيل طلبك. رقم الطلب: {id}
+- `commerce.orderTotal`
+  EN: Total to pay: {total}
+  AR: المبلغ المطلوب: {total}
+- `commerce.payNow`
+  EN: Pay on the secure page
+  AR: ادفع في الصفحة الآمنة
+- `commerce.paid`
+  EN: Your payment is received.
+  AR: استلمنا دفعتك.
+- `commerce.unpaid`
+  EN: This order is not paid yet.
+  AR: لم يُدفع هذا الطلب بعد.
+- `commerce.late`
+  EN: This order had expired. Your payment is being returned.
+  AR: انتهت مهلة هذا الطلب، وسيُعاد إليك المبلغ.
+- `commerce.lapsed`
+  EN: This order had expired. Nothing was taken.
+  AR: انتهت مهلة هذا الطلب. لم يؤخذ أي مبلغ.
+- `commerce.taken`
+  EN: That time was just taken. Choose another.
+  AR: حُجز هذا الموعد للتو. اختر موعدًا آخر.
+- `commerce.noStock`
+  EN: An item is no longer available.
+  AR: بعض المنتجات لم تعد متوفرة.
+- `commerce.badForm`
+  EN: Please check the details and send them again.
+  AR: يرجى مراجعة البيانات وإرسالها مرة أخرى.
+- `commerce.tooMany`
+  EN: Too many tries. Please wait and try again.
+  AR: محاولات كثيرة. يرجى الانتظار ثم المحاولة مرة أخرى.
+- `commerce.closedPage`
+  EN: This page is not open yet.
+  AR: هذه الصفحة غير متاحة بعد.
+- `commerce.back`
+  EN: Back
+  AR: رجوع
+
+### commerce-owner (45 lines, waiting)
+
+- `commerce-owner.callThem`
+  EN: Not confirmed. Call them to confirm.
+  AR: غير مؤكد. يرجى الاتصال للتأكيد.
+- `commerce-owner.confirm`
+  EN: Confirm
+  AR: تأكيد
+- `commerce-owner.noOrigin`
+  EN: Your public pages are closed until we set the app address.
+  AR: صفحاتك العامة مغلقة إلى أن نضبط عنوان التطبيق.
+- `commerce-owner.vatLabel`
+  EN: Your prices
+  AR: أسعارك
+- `commerce-owner.vatIncludedChoice`
+  EN: Include VAT
+  AR: تشمل ضريبة القيمة المضافة
+- `commerce-owner.vatNoneChoice`
+  EN: I charge no VAT
+  AR: لا أحتسب ضريبة القيمة المضافة
+- `commerce-owner.bookings`
+  EN: Bookings
+  AR: الحجوزات
+- `commerce-owner.noBookings`
+  EN: No bookings yet.
+  AR: لا توجد حجوزات بعد.
+- `commerce-owner.orders`
+  EN: Orders
+  AR: الطلبات
+- `commerce-owner.noOrders`
+  EN: No orders yet.
+  AR: لا توجد طلبات بعد.
+- `commerce-owner.settings`
+  EN: Booking page and shop
+  AR: صفحة الحجز والمتجر
+- `commerce-owner.links`
+  EN: Your public pages
+  AR: صفحاتك العامة
+- `commerce-owner.confirmed`
+  EN: Confirmed
+  AR: مؤكد
+- `commerce-owner.held`
+  EN: Waiting
+  AR: قيد الانتظار
+- `commerce-owner.cancelled`
+  EN: Cancelled
+  AR: ملغى
+- `commerce-owner.awaiting-payment`
+  EN: Not paid yet
+  AR: لم يُدفع بعد
+- `commerce-owner.onDelivery`
+  EN: Pay on delivery
+  AR: الدفع عند الاستلام
+- `commerce-owner.paidState`
+  EN: Paid
+  AR: مدفوع
+- `commerce-owner.fulfilled`
+  EN: Delivered
+  AR: تم التسليم
+- `commerce-owner.refunded`
+  EN: Refunded
+  AR: أُعيد المبلغ
+- `commerce-owner.refund-requested`
+  EN: Refund due
+  AR: بانتظار الاسترداد
+- `commerce-owner.markDelivered`
+  EN: Mark as delivered
+  AR: تسجيل التسليم
+- `commerce-owner.cancelOrder`
+  EN: Cancel the order
+  AR: إلغاء الطلب
+- `commerce-owner.serviceEn`
+  EN: What is booked, in English
+  AR: الخدمة بالإنجليزية
+- `commerce-owner.serviceAr`
+  EN: What is booked, in Arabic
+  AR: الخدمة بالعربية
+- `commerce-owner.minutes`
+  EN: Minutes for one booking
+  AR: مدة الحجز بالدقائق
+- `commerce-owner.days`
+  EN: Opening hours
+  AR: ساعات العمل
+- `commerce-owner.from`
+  EN: From
+  AR: من
+- `commerce-owner.to`
+  EN: To
+  AR: إلى
+- `commerce-owner.closed`
+  EN: Closed dates
+  AR: أيام الإغلاق
+- `commerce-owner.seller`
+  EN: Shop name
+  AR: اسم المتجر
+- `commerce-owner.products`
+  EN: Products
+  AR: المنتجات
+- `commerce-owner.productEn`
+  EN: Name in English
+  AR: الاسم بالإنجليزية
+- `commerce-owner.productAr`
+  EN: Name in Arabic
+  AR: الاسم بالعربية
+- `commerce-owner.price`
+  EN: Price in AED
+  AR: السعر بالدرهم
+- `commerce-owner.stock`
+  EN: All you hold
+  AR: كل ما لديك
+- `commerce-owner.stockNote`
+  EN: Stock is every unit you hold, counting those in orders not yet marked
+  delivered. Type the new figure after you count or restock.
+  AR: المخزون هو كل ما لديك من وحدات، بما فيها المطلوبة ولم يُسجَّل تسليمها
+  بعد. اكتب العدد الجديد بعد الجرد أو التزويد.
+- `commerce-owner.fees`
+  EN: Delivery fee in AED
+  AR: رسوم التوصيل بالدرهم
+- `commerce-owner.refundEn`
+  EN: Refund rule in English
+  AR: سياسة الاسترداد بالإنجليزية
+- `commerce-owner.refundAr`
+  EN: Refund rule in Arabic
+  AR: سياسة الاسترداد بالعربية
+- `commerce-owner.refundDays`
+  EN: Days to ask for a refund
+  AR: مهلة طلب الاسترداد بالأيام
+- `commerce-owner.save`
+  EN: Save
+  AR: حفظ
+- `commerce-owner.saved`
+  EN: Saved.
+  AR: تم الحفظ.
+- `commerce-owner.notSaved`
+  EN: Not saved. Please check: {field}
+  AR: لم يتم الحفظ. يرجى مراجعة: {field}
+- `commerce-owner.actionFailed`
+  EN: That could not be done.
+  AR: تعذر تنفيذ ذلك.
+
+### host-access (58 lines, waiting)
+
+- `host-access.waits-old`
+  EN: Your host runs a version too old for us to publish safely. Ask your host
+  to update it, or use the zip and its guide. Nothing was changed.
+  AR: يعمل المستضيف بإصدار قديم لا يسمح بالنشر الآمن. اطلب منه التحديث، أو
+  استخدم الملف المضغوط ودليله. لم يتغير شيء.
+- `host-access.waits-folder`
+  EN: The folder you gave is not the one your domain is served from. Give us
+  the right folder below. Nothing was changed.
+  AR: المجلد الذي ذكرته ليس المجلد الذي يُعرض منه نطاقك. اذكر المجلد الصحيح
+  أدناه. لم يتغير شيء.
+- `host-access.waits-other`
+  EN: Publishing is waiting. Our team has been told.
+  AR: النشر متوقف مؤقتًا. أُبلغ فريقنا.
+- `host-access.waits-key`
+  EN: Your host no longer accepts our key. Give us access again below.
+  AR: لم يعد المستضيف يقبل المفتاح. امنحنا الوصول من جديد أدناه.
+- `host-access.waits-first`
+  EN: The new site did not load correctly and there was no earlier version.
+  Our team has been told.
+  AR: لم يظهر الموقع الجديد بشكل صحيح ولا توجد نسخة سابقة. أُبلغ فريقنا.
+- `host-access.copy-part`
+  EN: We kept a copy of your site as it was before. Pictures, fonts and
+  similar files may not be in it.
+  AR: احتفظنا بنسخة من موقعك كما كان. وقد لا تشمل الصور والخطوط والملفات
+  المشابهة.
+- `host-access.copy-none`
+  EN: We could not take a copy of your site as it was before. None of your
+  files was written over.
+  AR: تعذر أخذ نسخة من موقعك كما كان. ولم يُكتب فوق أي ملف من ملفاتك.
+- `host-access.waits-nothing`
+  EN: Your website was not published and nothing on your site was changed.
+  Your host does not do something we need. Our team has been told. You can
+  also use the zip and its guide.
+  AR: لم يُنشر موقعك ولم يتغير فيه شيء. فالمستضيف لا يوفر أمرًا نحتاج إليه.
+  أُبلغ فريقنا. ويمكنك أيضًا استخدام الملف المضغوط ودليله.
+- `host-access.waits-another-release`
+  EN: Another release of your website went live while we prepared ours, so we
+  did not publish over it. We will try again.
+  AR: نُشر إصدار آخر من موقعك أثناء تجهيز إصدارنا، فلم ننشر فوقه. وسنعيد
+  المحاولة.
+- `host-access.waits-theirs-live`
+  EN: A newer release of your website went live while ours was being
+  published. Yours is live and ours is not. Our team has been told.
+  AR: نُشر إصدار أحدث من موقعك أثناء نشر إصدارنا. وإصدارك هو الظاهر الآن لا
+  إصدارنا. وقد أُبلغ فريقنا.
+- `host-access.waits-held`
+  EN: Publishing failed several times, so it waits for one of our team. You do
+  not need to do anything.
+  AR: تعذر النشر عدة مرات، لذا ينتظر أحد أعضاء فريقنا. ولا يلزمك فعل شيء.
+- `host-access.waits-not-restored`
+  EN: We could not put your site back as it was before. Our team has been
+  told. You can also restore it from your host's backup.
+  AR: لم نتمكن من إعادة موقعك كما كان. أُبلغ فريقنا. ويمكنك أيضًا استعادته من
+  النسخة الاحتياطية لدى المستضيف.
+- `host-access.waits-back`
+  EN: The new version did not load correctly, so your earlier site was put
+  back. We are looking into it.
+  AR: لم تظهر النسخة الجديدة بشكل صحيح، فأعدنا موقعك السابق. نحن ننظر في
+  الأمر.
+- `host-access.waits-domain`
+  EN: Your hosting account does not serve your domain yet. Add the domain
+  there, then set the DNS record it shows at your registrar. Nothing was
+  changed.
+  AR: استضافتك لا تعرض نطاقك بعد. أضف النطاق هناك، ثم اضبط سجل DNS الذي تعرضه
+  لدى مسجل النطاق. لم يتغير شيء.
+- `host-access.title`
+  EN: Access to your hosting
+  AR: الوصول إلى استضافتك
+- `host-access.lead`
+  EN: We put your website live on your own hosting. Choose where it is hosted
+  and give us one key.
+  AR: ننشر موقعك على استضافتك أنت. اختر أين يُستضاف وأعطنا مفتاحًا واحدًا.
+- `host-access.choose`
+  EN: Where is your website hosted?
+  AR: أين يُستضاف موقعك؟
+- `host-access.notOffered`
+  EN: We cannot yet put a site live over SFTP or FTP, or into WordPress. For
+  those, use the zip and its guide.
+  AR: لا يمكننا بعد نشر موقع عبر SFTP أو FTP أو داخل WordPress. في هذه الحالة
+  استخدم الملف المضغوط ودليله.
+- `host-access.cpanel1`
+  EN: Sign in to cPanel and open Security, then Manage API Tokens.
+  AR: سجّل الدخول إلى cPanel وافتح Security ثم Manage API Tokens.
+- `host-access.cpanel2`
+  EN: Create a token with an end date and copy it.
+  AR: أنشئ رمزًا له تاريخ انتهاء وانسخه.
+- `host-access.cpanel3`
+  EN: Write your server name, your cPanel user name and the folder your site
+  is served from.
+  AR: اكتب اسم الخادم واسم مستخدم cPanel والمجلد الذي يُعرض منه موقعك.
+- `host-access.netlify1`
+  EN: In Netlify open User settings, Applications, then Personal access
+  tokens.
+  AR: في Netlify افتح User settings ثم Applications ثم Personal access tokens.
+- `host-access.netlify2`
+  EN: Create a token with an end date and copy it.
+  AR: أنشئ رمزًا له تاريخ انتهاء وانسخه.
+- `host-access.netlify3`
+  EN: Copy the Site ID from your site's Site configuration page.
+  AR: انسخ Site ID من صفحة Site configuration لموقعك.
+- `host-access.vercel1`
+  EN: In Vercel open Account Settings, then Tokens.
+  AR: في Vercel افتح Account Settings ثم Tokens.
+- `host-access.vercel2`
+  EN: Create a token for your one team, with an end date, and copy it.
+  AR: أنشئ رمزًا لفريقك وحده، له تاريخ انتهاء، وانسخه.
+- `host-access.vercel3`
+  EN: Copy your Team ID and the name of the project.
+  AR: انسخ Team ID واسم المشروع.
+- `host-access.host`
+  EN: Server name
+  AR: اسم الخادم
+- `host-access.cpanelUser`
+  EN: cPanel user name
+  AR: اسم مستخدم cPanel
+- `host-access.docroot`
+  EN: Folder, such as /public_html
+  AR: المجلد، مثل /public_html
+- `host-access.siteId`
+  EN: Site ID
+  AR: معرّف الموقع
+- `host-access.teamId`
+  EN: Team ID
+  AR: معرّف الفريق
+- `host-access.projectName`
+  EN: Project name
+  AR: اسم المشروع
+- `host-access.token`
+  EN: Access key
+  AR: مفتاح الوصول
+- `host-access.tick`
+  EN: I own this account or I am authorised to give this access.
+  AR: هذا الحساب لي أو أنا مخوّل بمنح هذا الوصول.
+- `host-access.safe`
+  EN: We keep the key encrypted and never show it. We check that it opens your
+  site before we accept it.
+  AR: نحفظ المفتاح مشفرًا ولا نعرضه أبدًا. ونتأكد من أنه يفتح موقعك قبل قبوله.
+- `host-access.send`
+  EN: Check and save access
+  AR: تحقّق واحفظ الوصول
+- `host-access.held`
+  EN: Access is held for your {host} hosting.
+  AR: لدينا وصول إلى استضافتك على {host}.
+- `host-access.replace`
+  EN: Replace the access
+  AR: استبدال الوصول
+- `host-access.remove`
+  EN: Remove access
+  AR: إزالة الوصول
+- `host-access.removeWarn`
+  EN: Your website stays online, but we cannot update it until you give access
+  again. Delete the key at your host too.
+  AR: يبقى موقعك على الإنترنت، لكن لا يمكننا تحديثه حتى تمنح الوصول من جديد.
+  احذف المفتاح لدى المستضيف أيضًا.
+- `host-access.removeConfirm`
+  EN: Yes, remove access
+  AR: نعم، أزل الوصول
+- `host-access.ownerOnly`
+  EN: Only the account owner can give or remove this access.
+  AR: يمنح صاحب الحساب وحده هذا الوصول أو يزيله.
+- `host-access.live`
+  EN: Your website is live at {host}.
+  AR: موقعك منشور على {host}.
+- `host-access.saved`
+  EN: Access checked and saved.
+  AR: تم التحقق من الوصول وحفظه.
+- `host-access.removed`
+  EN: Access removed. We no longer hold the key.
+  AR: أُزيل الوصول. لم نعد نحتفظ بالمفتاح.
+- `host-access.token-missing`
+  EN: Paste the access key, with no spaces.
+  AR: الصق مفتاح الوصول بلا مسافات.
+- `host-access.token-rejected`
+  EN: Your host did not accept the key. Nothing was changed.
+  AR: لم يقبل المستضيف المفتاح. لم يتغير شيء.
+- `host-access.scope-too-narrow`
+  EN: The key lacks a permission. Nothing was changed.
+  AR: ينقص المفتاح إذن. لم يتغير شيء.
+- `host-access.not-found`
+  EN: Your host does not know that site, project or folder. Nothing was
+  changed.
+  AR: لا يعرف المستضيف هذا الموقع أو المشروع أو المجلد. لم يتغير شيء.
+- `host-access.rate-limited`
+  EN: Your host asked us to wait. Try again a little later.
+  AR: طلب المستضيف الانتظار. حاول بعد قليل.
+- `host-access.host-error`
+  EN: We could not reach your host. Try again. Nothing was changed.
+  AR: تعذّر الوصول إلى المستضيف. حاول مرة أخرى. لم يتغير شيء.
+- `host-access.bad-address`
+  EN: The server name must be your host's public address.
+  AR: يجب أن يكون اسم الخادم العنوان العام لدى المستضيف.
+- `host-access.bad-folder`
+  EN: The folder must be a folder path, such as /public_html.
+  AR: يجب أن يكون المجلد مسار مجلد، مثل /public_html.
+- `host-access.fields-missing`
+  EN: Fill in every field.
+  AR: املأ كل الحقول.
+- `host-access.secret-in-fact`
+  EN: A field holds something that looks like a key. Put the key in the key
+  box only.
+  AR: في أحد الحقول ما يشبه المفتاح. ضع المفتاح في خانته فقط.
+- `host-access.ownership-not-confirmed`
+  EN: Tick the box to say the account is yours to give.
+  AR: ضع علامة في المربع لتأكيد أن لك منح هذا الحساب.
+- `host-access.other`
+  EN: We could not do that and nothing was changed. Try again.
+  AR: تعذّر ذلك ولم يتغير شيء. حاول مرة أخرى.
 
 ### ads-close (1 line, gated)
 
@@ -2575,6 +3098,56 @@ then add the group to `org/client-arabic/gated.json`.
   من مبلغ {approved} درهم الذي وافقتم عليه. هذا الشهر مقابل 30 يومًا قبل أن
   نبدأ: {lines}{gap} هذه هي الأرقام كما تعلنها كل منصة.{roi}
 
+### ads-roi-return (11 lines, waiting)
+
+- `ads-roi-return.costHead`
+  EN: What was spent for each result, from what each platform showed for this
+  month: {list}.
+  AR: المصروف لكل نتيجة، مما أظهرته كل منصة لهذا الشهر: {list}.
+- `ads-roi-return.costMore`
+  EN: {place}: AED {cost} for each result (AED {spent} spent, {results}
+  results);
+  AR: {place}: {cost} درهم لكل نتيجة ({spent} درهم مصروفة و{results} نتيجة)؛
+- `ads-roi-return.costLast`
+  EN: {place}: AED {cost} for each result (AED {spent} spent, {results}
+  results)
+  AR: {place}: {cost} درهم لكل نتيجة ({spent} درهم مصروفة و{results} نتيجة)
+- `ads-roi-return.costNone`
+  EN: {place}: AED {spent} spent and no result shown, so there is nothing to
+  divide by;
+  AR: {place}: صُرف {spent} درهم ولم تظهر نتيجة، فلا يوجد ما نقسم عليه؛
+- `ads-roi-return.costNoneLast`
+  EN: {place}: AED {spent} spent and no result shown, so there is nothing to
+  divide by
+  AR: {place}: صُرف {spent} درهم ولم تظهر نتيجة، فلا يوجد ما نقسم عليه
+- `ads-roi-return.creditHead`
+  EN: Credit along your customers' recorded paths, by two methods (Markov: how
+  many paths would be lost without the place; Shapley: an even split among the
+  places each path met): {list}. This shows the places along the way, not what
+  caused the sale or enquiry.
+  AR: الفضل على مسارات عملائكم المسجلة، بطريقتين (طريقة الإزالة: كم مسارًا
+  يضيع بدون المكان؛ شابلي: توزيع متساوٍ بين الأماكن التي مرّ بها كل مسار):
+  {list}. وهو يبيّن الأماكن في الطريق، لا ما تسبب في الشراء أو الاستفسار.
+- `ads-roi-return.creditMore`
+  EN: {place}: about {markov}% by Markov and {shapley}% by Shapley{value};
+  AR: {place}: نحو {markov}% بطريقة الإزالة و{shapley}% بطريقة شابلي{value}؛
+- `ads-roi-return.creditLast`
+  EN: {place}: about {markov}% by Markov and {shapley}% by Shapley{value}
+  AR: {place}: نحو {markov}% بطريقة الإزالة و{shapley}% بطريقة شابلي{value}
+- `ads-roi-return.creditValue`
+  EN: , which credits it with about AED {low} to {high} of your recorded value
+  for each dirham spent (our estimate)
+  AR: ، أي ما يعادل نحو {low} إلى {high} درهم من القيمة المسجلة لديكم عن كل
+  درهم مصروف (تقدير منا)
+- `ads-roi-return.creditNoValue`
+  EN: ; the value of your sales is not recorded, so credit for each dirham
+  spent is not recorded
+  AR: ؛ قيمة مبيعاتكم غير مسجلة، فالفضل عن كل درهم مصروف غير مسجل
+- `ads-roi-return.creditNoShare`
+  EN: Credit for each platform is not recorded: there are too few recorded
+  customer paths.
+  AR: الفضل لكل منصة غير مسجل: عدد مسارات العملاء المسجلة قليل جدًّا.
+
 ### ads-roi (21 lines, gated)
 
 - `ads-roi.placeOther`
@@ -2722,7 +3295,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: What to expect
   AR: ما يمكن توقعه
 
-### app-start-ads (50 lines, gated)
+### app-start-ads (41 lines, gated)
 
 - `app-start-ads.title`
   EN: Manage my paid ads
@@ -2759,11 +3332,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `app-start-ads.budgetNote`
   EN: This is your own money, spent on the ad platforms. We never take it.
   AR: هذا مالك الخاص ينفق على منصات الإعلان. لا نأخذه أبدًا.
-- `app-start-ads.where`
-  EN: For Facebook and Instagram ads, fill in the one that matches your goal
-  (they are your own Page, pixel and app)
-  AR: لإعلانات Facebook و Instagram، املأ ما يناسب هدفك (صفحتك وبكسل موقعك
-  وتطبيقك أنت)
 - `app-start-ads.leadPage`
   EN: Enquiries and bookings: your Facebook Page number
   AR: استفسارات وحجوزات: رقم صفحتك على Facebook
@@ -2773,21 +3341,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `app-start-ads.leadLink`
   EN: Enquiries and bookings: the page people go to (https://)
   AR: استفسارات وحجوزات: الصفحة التي يذهب إليها الناس (https://)
-- `app-start-ads.pixel`
-  EN: Sales: your pixel number
-  AR: مبيعات: رقم البكسل
-- `app-start-ads.pixelEvent`
-  EN: Sales: the event to count
-  AR: مبيعات: الحدث المراد عدّه
-- `app-start-ads.appId`
-  EN: App installs: your app number
-  AR: تثبيت التطبيق: رقم تطبيقك
-- `app-start-ads.appStore`
-  EN: App installs: the store
-  AR: تثبيت التطبيق: المتجر
-- `app-start-ads.appUrl`
-  EN: App installs: the store page (https://)
-  AR: تثبيت التطبيق: صفحة المتجر (https://)
 - `app-start-ads.tier`
   EN: Package
   AR: الباقة
@@ -2803,9 +3356,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `app-start-ads.platform.tiktok`
   EN: TikTok
   AR: TikTok
-- `app-start-ads.platform.google`
-  EN: Google and YouTube
-  AR: Google و YouTube
 - `app-start-ads.platform.snapchat`
   EN: Snapchat
   AR: Snapchat
@@ -2815,9 +3365,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `app-start-ads.platform.x`
   EN: X
   AR: X
-- `app-start-ads.platform.pinterest`
-  EN: Pinterest
-  AR: Pinterest
 - `app-start-ads.goals.enquiries`
   EN: Enquiries
   AR: استفسارات
@@ -2833,9 +3380,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `app-start-ads.goals.bookings`
   EN: Bookings
   AR: حجوزات
-- `app-start-ads.goals.installs`
-  EN: App installs
-  AR: تثبيت التطبيق
 - `app-start-ads.goals.awareness`
   EN: Awareness
   AR: الوعي بالعلامة
@@ -2879,7 +3423,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Everywhere
   AR: في كل مكان
 
-### app-start-social (41 lines, gated)
+### app-start-social (38 lines, gated)
 
 - `app-start-social.instagram`
   EN: Instagram
@@ -2926,23 +3470,12 @@ then add the group to `org/client-arabic/gated.json`.
 - `app-start-social.package-1`
   EN: Package 1
   AR: الباقة 1
-- `app-start-social.four-posts-a-week`
-  EN: Four posts a week
-  AR: أربعة منشورات في الأسبوع
 - `app-start-social.package-2`
   EN: Package 2
   AR: الباقة 2
-- `app-start-social.seven-posts-a-week`
-  EN: Seven posts a week
-  AR: سبعة منشورات في الأسبوع
 - `app-start-social.set-up-your-content`
   EN: Set up your content
   AR: إعداد المحتوى الخاص بك
-- `app-start-social.tick-where-you-want-to-post`
-  EN: Tick where you want to post and give each handle. Every post is also
-  shared as a story.
-  AR: حدّد المنصات التي تريد النشر عليها وأدخل اسم الحساب لكل منصة. ويُنشر كل
-  منشور أيضًا قصةً.
 - `app-start-social.platforms`
   EN: Platforms
   AR: المنصات
@@ -3086,7 +3619,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Sound is as heard by the reading model and is unverified.
   AR: الصوت كما سمعه النموذج القارئ ولم يُتحقق منه.
 
-### brand-guide (117 lines, gated)
+### brand-guide (110 lines, gated)
 
 - `brand-guide.t001`
   EN: Brand guidelines
@@ -3220,15 +3753,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `brand-guide.t044`
   EN: Orbit
   AR: مدار
-- `brand-guide.t045`
-  EN: Wrapping, tissue, backgrounds
-  AR: التغليف والورق الرقيق والخلفيات
-- `brand-guide.t046`
-  EN: Covers and large-format; the mark bleeds off the edge
-  AR: الأغلفة والأحجام الكبيرة؛ يتجاوز الشعار الحافة
-- `brand-guide.t047`
-  EN: Banners and decks: the mark turns round a point
-  AR: اللافتات والعروض: يدور الشعار حول نقطة
 - `brand-guide.t048`
   EN: The system at work
   AR: النظام في العمل
@@ -3238,9 +3762,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `brand-guide.t050`
   EN: Avatar and app icon
   AR: الصورة الشخصية وأيقونة التطبيق
-- `brand-guide.t051`
-  EN: Cover banner
-  AR: صورة الغلاف
 - `brand-guide.t052`
   EN: Letterhead
   AR: الورق الرسمي
@@ -3332,18 +3853,9 @@ then add the group to `org/client-arabic/gated.json`.
 - `brand-guide.t079`
   EN: mark: Avatars, app icons, favicons
   AR: الرمز: الصور الشخصية وأيقونات التطبيقات وأيقونات تبويب المتصفح
-- `brand-guide.t080`
-  EN: horizontal: The default: headers, documents, signs
-  AR: أفقي: الأساس في الترويسات والمستندات واللافتات
-- `brand-guide.t081`
-  EN: stacked: Square spaces, stamps, packaging
-  AR: عمودي: المساحات المربعة والأختام والتغليف
 - `brand-guide.t082`
   EN: arabic: Arabic documents, set right to left
   AR: عربي: المستندات العربية من اليمين إلى اليسار
-- `brand-guide.t083`
-  EN: bilingual: Bilingual signage and covers
-  AR: ثنائي اللغة: اللافتات والأغلفة ثنائية اللغة
 - `brand-guide.m-stretch-it`
   EN: Do not stretch it
   AR: لا تمدّده
@@ -4484,223 +4996,7 @@ then add the group to `org/client-arabic/gated.json`.
   added and have spread.
   AR: لا تستطيع Vercel إصدار الشهادة إلا بعد إضافة سجلات DNS وانتشارها.
 
-### intake-conversion (28 lines, waiting)
-
-- `intake-conversion.name`
-  EN: Conversion
-  AR: تحسين التحويل
-- `intake-conversion.stage.business-goal`
-  EN: Business and goal
-  AR: النشاط والهدف
-- `intake-conversion.q.contact`
-  EN: What is your name, and what is the best number or email to reach you on?
-  AR: ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟
-- `intake-conversion.q.offer`
-  EN: In one plain sentence, what do you sell and who is your ideal buyer?
-  AR: في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي لديك؟
-- `intake-conversion.q.goal`
-  EN: What counts as a conversion for you (a call, a form, a booking, a sale),
-  and how many do you get per month today?
-  AR: ما الذي يُعدّ تحويلًا لديك (مكالمة، نموذج، حجز، عملية بيع)، وما عدد ما
-  تحصل عليه شهريًا اليوم؟
-- `intake-conversion.q.whyUs`
-  EN: Why do your best customers choose you over your top two competitors?
-  Name them if you can.
-  AR: لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟ اذكرهما إن أمكن.
-- `intake-conversion.stage.taste-references`
-  EN: Taste and references
-  AR: الذوق والمراجع
-- `intake-conversion.q.references`
-  EN: Share two or three pages you love, even outside your industry, and tell
-  me in a few words what you like about each. No sites in mind? Say: show me
-  three directions.
-  AR: شاركنا صفحتين أو ثلاثًا تعجبك، حتى من خارج مجالك، وأخبرنا بكلمات قليلة
-  ما يعجبك في كل منها. ولا شيء في بالك؟ قل: اعرض عليّ ثلاثة اتجاهات.
-- `intake-conversion.q.feel`
-  EN: How should the improved pages feel?
-  AR: كيف تريد أن تبدو الصفحات بعد التحسين؟
-- `intake-conversion.q.feel.c0`
-  EN: trust and proof first
-  AR: الثقة والإثباتات أولًا
-- `intake-conversion.q.feel.c1`
-  EN: a short path to one action
-  AR: مسار قصير نحو إجراء واحد
-- `intake-conversion.q.feel.c2`
-  EN: detailed and reassuring
-  AR: مفصّلة وتبعث الطمأنينة
-- `intake-conversion.q.assets`
-  EN: Do you already have reviews, case studies, photos, a logo and page copy
-  we can use, or must they be written or made?
-  AR: هل لديك تقييمات ودراسات حالة وصور وشعار ونصوص صفحات يمكننا استخدامها، أم
-  يجب كتابتها أو إنشاؤها؟
-- `intake-conversion.stage.scope`
-  EN: Scope
-  AR: النطاق
-- `intake-conversion.q.pages`
-  EN: Which pages or flows should we improve first (addresses)?
-  AR: ما الصفحات أو المسارات التي نحسّنها أولًا (العناوين)؟
-- `intake-conversion.q.numbers`
-  EN: Roughly how many visitors, enquiries and sales do you have per month?
-  Say I will check if unsure.
-  AR: ما العدد التقريبي للزوّار والاستفسارات والمبيعات شهريًا؟ اكتب سأتحقق إن
-  لم تكن متأكدًا.
-- `intake-conversion.q.language`
-  EN: Which language should the work be in: English, Arabic or both? Arabic is
-  written in Modern Standard Arabic.
-  AR: بأي لغة يكون العمل: الإنجليزية أم العربية أم كلتاهما؟ تُكتب العربية
-  بالفصحى المعاصرة.
-- `intake-conversion.q.deliverables`
-  EN: Here is the exact list of what we will deliver. Please read it, then
-  press Approve or say yes.
-  AR: هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ثم الضغط على «موافقة»
-  أو كتابة: نعم.
-- `intake-conversion.stage.technical-launch`
-  EN: Technical and launch
-  AR: الجوانب التقنية والإطلاق
-- `intake-conversion.q.tools`
-  EN: Which analytics, form, chat or heatmap tools are on your pages, and who
-  has access?
-  AR: ما أدوات التحليلات والنماذج والدردشة وخرائط الحرارة الموجودة في صفحاتك،
-  ومن لديه صلاحية الوصول؟
-- `intake-conversion.q.editor`
-  EN: Who can change the pages, and how fast?
-  AR: من يستطيع تعديل الصفحات، وبأي سرعة؟
-- `intake-conversion.q.traffic`
-  EN: Where does your traffic come from (ads, search, social, word of mouth)?
-  AR: من أين يأتي زوّارك (إعلانات، محركات البحث، التواصل الاجتماعي، التوصية
-  الشفهية)؟
-- `intake-conversion.q.launch`
-  EN: By what date do you want the first changes live?
-  AR: في أي تاريخ تريد أن تُنشر أولى التغييرات؟
-- `intake-conversion.stage.local-details`
-  EN: Local details
-  AR: التفاصيل المحلية
-- `intake-conversion.q.licence`
-  EN: Does your sector need a licence, permit or approval number shown on your
-  pages (for example a trade licence or a sector permit)? We only show what
-  you give us and never claim compliance.
-  AR: هل يحتاج قطاعك إلى عرض رقم رخصة أو تصريح أو موافقة على صفحاتك (مثل
-  الرخصة التجارية أو تصريح قطاعي)؟ نعرض فقط ما تزوّدنا به ولا ندّعي الامتثال.
-- `intake-conversion.dir.trust-and-proof-first`
-  EN: Trust and proof first: reviews, numbers and guarantees up top.
-  AR: الثقة والإثباتات أولًا: التقييمات والأرقام والضمانات في الأعلى.
-- `intake-conversion.dir.short-path-one-action`
-  EN: Short path to one action: fewer fields, one clear button.
-  AR: مسار قصير نحو إجراء واحد: حقول أقل وزر واضح.
-- `intake-conversion.dir.detailed-and-reassuring`
-  EN: Detailed and reassuring: answers every doubt before the ask.
-  AR: مفصّلة وتبعث الطمأنينة: تجيب عن كل شك قبل الطلب.
-
-### intake-email-and-messaging (28 lines, waiting)
-
-- `intake-email-and-messaging.name`
-  EN: Email and messaging
-  AR: البريد والرسائل
-- `intake-email-and-messaging.stage.business-goal`
-  EN: Business and goal
-  AR: النشاط والهدف
-- `intake-email-and-messaging.q.contact`
-  EN: What is your name, and what is the best number or email to reach you on?
-  AR: ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟
-- `intake-email-and-messaging.q.offer`
-  EN: In one plain sentence, what do you sell and who is your ideal buyer?
-  AR: في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي لديك؟
-- `intake-email-and-messaging.q.goal`
-  EN: What should email and messages do for you: repeat sales, reminders, lead
-  follow-up or renewals?
-  AR: ما الذي تريد من البريد والرسائل أن يحققه لك: مبيعات متكررة، تذكيرات،
-  متابعة العملاء المحتملين أم تجديدات؟
-- `intake-email-and-messaging.q.whyUs`
-  EN: Why do your best customers choose you over your top two competitors?
-  Name them if you can.
-  AR: لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟ اذكرهما إن أمكن.
-- `intake-email-and-messaging.stage.taste-references`
-  EN: Taste and references
-  AR: الذوق والمراجع
-- `intake-email-and-messaging.q.references`
-  EN: Share two or three emails or messages you love, even from outside your
-  industry, and tell me in a few words what you like about each. No sites in
-  mind? Say: show me three directions.
-  AR: شاركنا رسالتين أو ثلاثًا بريدية أو نصية تعجبك، حتى من خارج مجالك،
-  وأخبرنا بكلمات قليلة ما يعجبك في كل منها. ولا شيء في بالك؟ قل: اعرض عليّ
-  ثلاثة اتجاهات.
-- `intake-email-and-messaging.q.feel`
-  EN: How should your messages sound to a customer?
-  AR: كيف تريد أن تبدو رسائلك للعميل؟
-- `intake-email-and-messaging.q.feel.c0`
-  EN: short, personal and plain
-  AR: قصيرة وشخصية وبسيطة
-- `intake-email-and-messaging.q.feel.c1`
-  EN: polished, like a premium newsletter
-  AR: أنيقة كنشرة بريدية راقية
-- `intake-email-and-messaging.q.feel.c2`
-  EN: clear, offer-led reminders
-  AR: تذكيرات واضحة تقودها العروض
-- `intake-email-and-messaging.q.assets`
-  EN: Do you already have a logo, brand colours, email templates and message
-  copy, or are we creating them from scratch?
-  AR: هل لديك شعار وألوان وقوالب بريدية ونصوص رسائل، أم سننشئها من الصفر؟
-- `intake-email-and-messaging.stage.scope`
-  EN: Scope
-  AR: النطاق
-- `intake-email-and-messaging.q.channels`
-  EN: Which channels do you want: email, WhatsApp, SMS?
-  AR: ما القنوات التي تريدها: البريد الإلكتروني، WhatsApp، الرسائل النصية؟
-- `intake-email-and-messaging.q.list`
-  EN: How many contacts do you have, where did they come from, and did they
-  agree to hear from you? We record what you tell us.
-  AR: ما عدد جهات الاتصال لديك، ومن أين جاءت، وهل وافقوا على تلقي رسائلك؟
-  نسجّل ما تخبرنا به.
-- `intake-email-and-messaging.q.flows`
-  EN: Which automatic messages do you need first: welcome, abandoned cart,
-  booking reminders, renewals?
-  AR: ما الرسائل الآلية التي تحتاجها أولًا: الترحيب، السلة المتروكة، تذكير
-  الحجز، التجديد؟
-- `intake-email-and-messaging.q.language`
-  EN: Which language should the work be in: English, Arabic or both? Arabic is
-  written in Modern Standard Arabic.
-  AR: بأي لغة يكون العمل: الإنجليزية أم العربية أم كلتاهما؟ تُكتب العربية
-  بالفصحى المعاصرة.
-- `intake-email-and-messaging.q.deliverables`
-  EN: Here is the exact list of what we will deliver. Please read it, then
-  press Approve or say yes.
-  AR: هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ثم الضغط على «موافقة»
-  أو كتابة: نعم.
-- `intake-email-and-messaging.stage.technical-launch`
-  EN: Technical and launch
-  AR: الجوانب التقنية والإطلاق
-- `intake-email-and-messaging.q.platform`
-  EN: Which email, CRM or messaging platform do you use today, and who holds
-  the login?
-  AR: ما منصة البريد أو إدارة العملاء أو الرسائل التي تستخدمها اليوم، ومن
-  يحتفظ ببيانات الدخول؟
-- `intake-email-and-messaging.q.domain`
-  EN: Which email address and domain will messages be sent from, and who can
-  change its settings?
-  AR: من أي عنوان بريد ونطاق سترسَل الرسائل، ومن يستطيع تعديل إعداداته؟
-- `intake-email-and-messaging.q.launch`
-  EN: By what date should the first message go out?
-  AR: في أي تاريخ يجب أن تُرسل أولى الرسائل؟
-- `intake-email-and-messaging.stage.local-details`
-  EN: Local details
-  AR: التفاصيل المحلية
-- `intake-email-and-messaging.q.licence`
-  EN: Does your sector need a licence, permit or approval number shown on your
-  messages (for example a trade licence or a sector permit)? We only show what
-  you give us and never claim compliance.
-  AR: هل يحتاج قطاعك إلى عرض رقم رخصة أو تصريح أو موافقة على رسائلك (مثل
-  الرخصة التجارية أو تصريح قطاعي)؟ نعرض فقط ما تزوّدنا به ولا ندّعي الامتثال.
-- `intake-email-and-messaging.dir.short-and-personal`
-  EN: Short and personal: a few lines, a name, one clear step.
-  AR: قصيرة وشخصية: أسطر قليلة واسم وخطوة واحدة واضحة.
-- `intake-email-and-messaging.dir.polished-newsletter`
-  EN: Polished newsletter: designed, with a story and one offer.
-  AR: نشرة أنيقة: تصميم مدروس وقصة وعرض واحد.
-- `intake-email-and-messaging.dir.offer-and-reminder-led`
-  EN: Offer and reminder led: timely, plain and useful.
-  AR: تقودها العروض والتذكيرات: في وقتها وبسيطة ومفيدة.
-
-### intake-logo-identity (28 lines, gated)
+### intake-logo-identity (23 lines, gated)
 
 - `intake-logo-identity.name`
   EN: Logo and identity
@@ -4746,23 +5042,9 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-logo-identity.q.feel.c2`
   EN: warm, trustworthy and approachable
   AR: دافئة وموثوقة وقريبة من الناس
-- `intake-logo-identity.q.assets`
-  EN: Do you have an old mark, brand colours, a tagline or photos of your sign
-  or cards, or are we starting from scratch?
-  AR: هل لديك شعار قديم أو ألوان للعلامة أو عبارة ترويجية أو صور للافتة أو
-  البطاقات، أم سنبدأ من الصفر؟
 - `intake-logo-identity.stage.scope`
   EN: Scope
   AR: النطاق
-- `intake-logo-identity.q.names`
-  EN: Write your business name in English and in Arabic exactly as you want it
-  to appear.
-  AR: اكتب اسم نشاطك بالإنجليزية وبالعربية تمامًا كما تريده أن يظهر.
-- `intake-logo-identity.q.usages`
-  EN: Where will the logo appear: sign, cards, vehicle, stamp, app icon,
-  social avatar, invoices?
-  AR: أين سيظهر الشعار: لافتة، بطاقات، مركبة، ختم، أيقونة تطبيق، صورة حساب
-  اجتماعي، فواتير؟
 - `intake-logo-identity.q.avoid`
   EN: Is there anything we must avoid: colours, symbols or styles you dislike?
   AR: هل هناك ما يجب أن نتجنبه: ألوان أو رموز أو أساليب لا تحبها؟
@@ -4783,22 +5065,12 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Does anyone besides the approver need to see the routes, and how fast do
   you answer?
   AR: هل يحتاج أحد غير المعتمِد إلى الاطلاع على المقترحات، وما سرعة ردّك؟
-- `intake-logo-identity.q.files`
-  EN: Which file types do you need at the end (print, screen, signage, stamp)?
-  AR: ما أنواع الملفات التي تحتاجها في النهاية (طباعة، شاشة، لافتات، ختم)؟
 - `intake-logo-identity.q.launch`
   EN: By what date do you need the final logo?
   AR: في أي تاريخ تحتاج إلى الشعار النهائي؟
 - `intake-logo-identity.stage.local-details`
   EN: Local details
   AR: التفاصيل المحلية
-- `intake-logo-identity.q.licence`
-  EN: Does the name on your trade licence match the name you gave, and have
-  you checked it can be registered as a mark? We do not give legal advice and
-  never claim a mark is registrable.
-  AR: هل يطابق الاسم في رخصتك التجارية الاسم الذي ذكرته، وهل تحققت من إمكانية
-  تسجيله علامة تجارية؟ لا نقدّم استشارة قانونية ولا ندّعي أن العلامة قابلة
-  للتسجيل.
 - `intake-logo-identity.dir.refined-wordmark`
   EN: Refined wordmark: the name drawn with care, English and Arabic.
   AR: علامة نصية راقية: الاسم مرسوم بعناية بالإنجليزية والعربية.
@@ -4810,7 +5082,7 @@ then add the group to `org/client-arabic/gated.json`.
   Latin.
   AR: خط عربي فني: أسلوب حروف عربية مرسومة يُقرن بالحروف اللاتينية.
 
-### intake-organic-social (29 lines, waiting)
+### intake-organic-social (22 lines, waiting)
 
 - `intake-organic-social.name`
   EN: Organic social
@@ -4859,32 +5131,14 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-organic-social.q.feel.c2`
   EN: warm, helpful and community-minded
   AR: دافئ ومفيد ومهتم بمجتمعه
-- `intake-organic-social.q.assets`
-  EN: Do you already have a logo, brand colours, photos or videos and written
-  captions we can use, or are we creating them from scratch?
-  AR: هل لديك شعار وألوان وصور أو مقاطع فيديو ونصوص منشورات يمكننا استخدامها،
-  أم سننشئها من الصفر؟
 - `intake-organic-social.stage.scope`
   EN: Scope
   AR: النطاق
-- `intake-organic-social.q.channels`
-  EN: Which platforms do you use or want (Instagram, TikTok, LinkedIn,
-  Facebook, YouTube, Snapchat), and what are your handles?
-  AR: ما المنصات التي تستخدمها أو تريدها (Instagram، TikTok، LinkedIn،
-  Facebook، YouTube، Snapchat)، وما أسماء حساباتك؟
-- `intake-organic-social.q.cadence`
-  EN: How many posts a week do you want, and in which formats: photos,
-  carousels, reels, stories, live?
-  AR: ما عدد المنشورات التي تريدها أسبوعيًا، وبأي صيغ: صور، منشورات متعددة
-  الصور، Reels، قصص، بث مباشر؟
 - `intake-organic-social.q.language`
   EN: Which language should the work be in: English, Arabic or both? Arabic is
   written in Modern Standard Arabic.
   AR: بأي لغة يكون العمل: الإنجليزية أم العربية أم كلتاهما؟ تُكتب العربية
   بالفصحى المعاصرة.
-- `intake-organic-social.q.community`
-  EN: Who answers comments and direct messages, and during which hours?
-  AR: من يردّ على التعليقات والرسائل المباشرة، وفي أي ساعات؟
 - `intake-organic-social.q.deliverables`
   EN: Here is the exact list of what we will deliver. Please read it, then
   press Approve or say yes.
@@ -4893,25 +5147,12 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-organic-social.stage.technical-launch`
   EN: Technical and launch
   AR: الجوانب التقنية والإطلاق
-- `intake-organic-social.q.access`
-  EN: Who holds the admin login of each account, and can they add us as a
-  partner?
-  AR: من يحتفظ بصلاحية الإدارة لكل حساب، وهل يمكنه إضافتنا شريكًا؟
-- `intake-organic-social.q.approvals`
-  EN: Who approves posts before they go live, and how fast can they answer?
-  AR: من يعتمد المنشورات قبل نشرها، وما سرعة ردّه؟
 - `intake-organic-social.q.launch`
   EN: By what date should the first posts go live?
   AR: في أي تاريخ يجب أن تُنشر أولى المنشورات؟
 - `intake-organic-social.stage.local-details`
   EN: Local details
   AR: التفاصيل المحلية
-- `intake-organic-social.q.licence`
-  EN: Does your sector need a licence, permit or approval number shown on your
-  posts (for example a trade licence or a sector permit)? We only show what
-  you give us and never claim compliance.
-  AR: هل يحتاج قطاعك إلى عرض رقم رخصة أو تصريح أو موافقة على منشوراتك (مثل
-  الرخصة التجارية أو تصريح قطاعي)؟ نعرض فقط ما تزوّدنا به ولا ندّعي الامتثال.
 - `intake-organic-social.dir.polished-premium-feed`
   EN: Polished premium feed: a calm grid, strong photography, few words.
   AR: حساب أنيق وراقٍ: شبكة هادئة وتصوير قوي وكلمات قليلة.
@@ -4922,7 +5163,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Warm community: people, behind the scenes and replies.
   AR: مجتمع دافئ: وجوه الناس وكواليس العمل والردود.
 
-### intake-paid-search (28 lines, waiting)
+### intake-paid-search (25 lines, waiting)
 
 - `intake-paid-search.name`
   EN: Paid search
@@ -4967,10 +5208,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-paid-search.q.feel.c2`
   EN: friendly, local and reassuring
   AR: ودود ومحلي يبعث الطمأنينة
-- `intake-paid-search.q.assets`
-  EN: Do you already have ad copy, a logo, and a landing page that is ready,
-  or must we write and build them?
-  AR: هل لديك نص إعلاني وشعار وصفحة هبوط جاهزة، أم يجب أن نكتبها ونبنيها؟
 - `intake-paid-search.stage.scope`
   EN: Scope
   AR: النطاق
@@ -4987,11 +5224,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-paid-search.q.budget`
   EN: What is your monthly ad budget in AED?
   AR: كم ميزانيتك الإعلانية الشهرية بالدرهم؟
-- `intake-paid-search.q.areas`
-  EN: Which emirates or areas should the ads cover, and in which languages do
-  your buyers search?
-  AR: ما الإمارات أو المناطق التي يجب أن تغطيها الإعلانات، وبأي لغات يبحث
-  مشتروك؟
 - `intake-paid-search.q.deliverables`
   EN: Here is the exact list of what we will deliver. Please read it, then
   press Approve or say yes.
@@ -5014,12 +5246,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-paid-search.stage.local-details`
   EN: Local details
   AR: التفاصيل المحلية
-- `intake-paid-search.q.licence`
-  EN: Does your sector need a licence, permit or approval number shown on your
-  ads (for example a trade licence or a sector permit)? We only show what you
-  give us and never claim compliance.
-  AR: هل يحتاج قطاعك إلى عرض رقم رخصة أو تصريح أو موافقة على إعلاناتك (مثل
-  الرخصة التجارية أو تصريح قطاعي)؟ نعرض فقط ما تزوّدنا به ولا ندّعي الامتثال.
 - `intake-paid-search.dir.offer-first-copy`
   EN: Offer-first copy: the deal and the action in the first line.
   AR: نص يبدأ بالعرض: الصفقة والإجراء في السطر الأول.
@@ -5030,7 +5256,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Local convenience copy: near you, open now, quick to book.
   AR: نص الراحة المحلية: قريب منك ومفتوح الآن وحجز سريع.
 
-### intake-paid-social (28 lines, waiting)
+### intake-paid-social (25 lines, waiting)
 
 - `intake-paid-social.name`
   EN: Paid social
@@ -5075,11 +5301,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-paid-social.q.feel.c2`
   EN: warm, human and proof-led
   AR: دافئة وإنسانية تعتمد على الإثباتات
-- `intake-paid-social.q.assets`
-  EN: Do you already have a logo, brand colours, product photos or videos and
-  ad copy, or are we creating them from scratch?
-  AR: هل لديك شعار وألوان وصور أو مقاطع للمنتجات ونصوص إعلانية، أم سننشئها من
-  الصفر؟
 - `intake-paid-social.stage.scope`
   EN: Scope
   AR: النطاق
@@ -5114,22 +5335,12 @@ then add the group to `org/client-arabic/gated.json`.
   tracking installed there?
   AR: إلى أين تقود الإعلانات الناس: صفحة، نموذج، WhatsApp أم متجر، وهل التتبع
   مثبّت هناك؟
-- `intake-paid-social.q.access`
-  EN: Who owns your business manager and ad account, and who holds the payment
-  card?
-  AR: من يملك حساب مدير الأعمال والحساب الإعلاني، ومن يحتفظ ببطاقة الدفع؟
 - `intake-paid-social.q.launch`
   EN: By what date should the first ads run?
   AR: في أي تاريخ يجب أن تظهر أولى الإعلانات؟
 - `intake-paid-social.stage.local-details`
   EN: Local details
   AR: التفاصيل المحلية
-- `intake-paid-social.q.licence`
-  EN: Does your sector need a licence, permit or approval number shown on your
-  ads (for example a trade licence or a sector permit)? We only show what you
-  give us and never claim compliance.
-  AR: هل يحتاج قطاعك إلى عرض رقم رخصة أو تصريح أو موافقة على إعلاناتك (مثل
-  الرخصة التجارية أو تصريح قطاعي)؟ نعرض فقط ما تزوّدنا به ولا ندّعي الامتثال.
 - `intake-paid-social.dir.offer-led-creative`
   EN: Offer-led creative: the price or deal first, a clear button.
   AR: إعلانات تقودها العروض: السعر أو الصفقة أولًا وزر واضح.
@@ -5140,7 +5351,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Clean product first: the product, plain background, few words.
   AR: المنتج أولًا بنظافة: المنتج وخلفية بسيطة وكلمات قليلة.
 
-### intake-paid (28 lines, gated)
+### intake-paid (23 lines, gated)
 
 - `intake-paid.name`
   EN: Paid media
@@ -5151,9 +5362,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-paid.q.contact`
   EN: What is your name, and what is the best number or email to reach you on?
   AR: ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟
-- `intake-paid.q.offer`
-  EN: In one plain sentence, what do you sell and who is your ideal buyer?
-  AR: في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي لديك؟
 - `intake-paid.q.goal`
   EN: What result must paid media deliver: leads, sales, bookings or
   awareness, and what is one worth to you in AED?
@@ -5184,11 +5392,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-paid.q.feel.c2`
   EN: friendly, proof-led and reassuring
   AR: ودودة تعتمد على الإثباتات وتبعث الطمأنينة
-- `intake-paid.q.assets`
-  EN: Do you already have a logo, brand colours, product photos or videos and
-  ad copy, or are we creating them from scratch?
-  AR: هل لديك شعار وألوان وصور أو مقاطع للمنتجات ونصوص إعلانية، أم سننشئها من
-  الصفر؟
 - `intake-paid.stage.scope`
   EN: Scope
   AR: النطاق
@@ -5197,11 +5400,6 @@ then add the group to `org/client-arabic/gated.json`.
   outdoor?
   AR: ما القنوات التي تريد دراستها: البحث، التواصل الاجتماعي، الفيديو،
   الإعلانات المصوّرة، الإعلانات الخارجية؟
-- `intake-paid.q.budget`
-  EN: What is your monthly media budget in AED, and is it fixed or can it move
-  with results?
-  AR: كم ميزانيتك الشهرية للإعلانات بالدرهم، وهل هي ثابتة أم تتغير بحسب
-  النتائج؟
 - `intake-paid.q.audience`
   EN: Where are your buyers (which emirates), what languages do they use, and
   who should we leave out?
@@ -5225,22 +5423,12 @@ then add the group to `org/client-arabic/gated.json`.
   and is tracking already installed?
   AR: أين يُحتسب النجاح: نموذج، مكالمات، WhatsApp أم صفحة دفع، وهل التتبع
   مثبّت بالفعل؟
-- `intake-paid.q.access`
-  EN: Who owns your ad accounts and the payment card, and can they add us as a
-  partner?
-  AR: من يملك حساباتك الإعلانية وبطاقة الدفع، وهل يمكنه إضافتنا شريكًا؟
 - `intake-paid.q.launch`
   EN: By what date should the first ads run?
   AR: في أي تاريخ يجب أن تظهر أولى الإعلانات؟
 - `intake-paid.stage.local-details`
   EN: Local details
   AR: التفاصيل المحلية
-- `intake-paid.q.licence`
-  EN: Does your sector need a licence, permit or approval number shown on your
-  ads (for example a trade licence or a sector permit)? We only show what you
-  give us and never claim compliance.
-  AR: هل يحتاج قطاعك إلى عرض رقم رخصة أو تصريح أو موافقة على إعلاناتك (مثل
-  الرخصة التجارية أو تصريح قطاعي)؟ نعرض فقط ما تزوّدنا به ولا ندّعي الامتثال.
 - `intake-paid.dir.search-led`
   EN: Search-led: catch people already looking, then widen.
   AR: يقوده البحث: نصل إلى من يبحث بالفعل ثم نوسّع.
@@ -5251,7 +5439,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Balanced mix: search and social share the budget.
   AR: مزيج متوازن: يتقاسم البحث والتواصل الاجتماعي الميزانية.
 
-### intake-search-keywords (27 lines, waiting)
+### intake-search-keywords (24 lines, waiting)
 
 - `intake-search-keywords.name`
   EN: Search keywords
@@ -5296,11 +5484,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-search-keywords.q.feel.c2`
   EN: near-me and local searches
   AR: عمليات البحث القريبة والمحلية
-- `intake-search-keywords.q.assets`
-  EN: Do you already have a keyword list, service pages and a logo to use, or
-  are we starting from scratch?
-  AR: هل لديك قائمة بالكلمات المفتاحية وصفحات خدمات وشعار للاستخدام، أم سنبدأ
-  من الصفر؟
 - `intake-search-keywords.stage.scope`
   EN: Scope
   AR: النطاق
@@ -5309,9 +5492,6 @@ then add the group to `org/client-arabic/gated.json`.
   never target.
   AR: اذكر منتجاتك أو خدماتك الرئيسية، وأي مصطلحات أو علامات تجارية يجب ألا
   نستهدفها أبدًا.
-- `intake-search-keywords.q.areas`
-  EN: Which emirates or areas matter, and do you serve one place or several?
-  AR: ما الإمارات أو المناطق المهمة، وهل تخدم مكانًا واحدًا أم عدة أماكن؟
 - `intake-search-keywords.q.language`
   EN: Which language should the work be in: English, Arabic or both? Arabic is
   written in Modern Standard Arabic.
@@ -5325,10 +5505,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-search-keywords.stage.technical-launch`
   EN: Technical and launch
   AR: الجوانب التقنية والإطلاق
-- `intake-search-keywords.q.site`
-  EN: What is your website address, and do you have Search Console and
-  analytics set up?
-  AR: ما عنوان موقعك، وهل لديك أداة Search Console والتحليلات مفعّلة؟
 - `intake-search-keywords.q.tools`
   EN: Which tools or reports do you already use for keywords?
   AR: ما الأدوات أو التقارير التي تستخدمها حاليًا للكلمات المفتاحية؟
@@ -5353,7 +5529,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Near-me and local: area names, opening hours, maps.
   AR: القريب والمحلي: أسماء المناطق وساعات العمل والخرائط.
 
-### intake-search-optimisation (28 lines, waiting)
+### intake-search-optimisation (22 lines, waiting)
 
 - `intake-search-optimisation.name`
   EN: SEO, GEO, AEO, AIO and SXO
@@ -5398,26 +5574,13 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-search-optimisation.q.feel.c2`
   EN: service and product pages that convert
   AR: صفحات خدمات ومنتجات تحقق التحويل
-- `intake-search-optimisation.q.assets`
-  EN: Do you already have page copy, case studies, reviews, photos and a logo
-  we can use, or must they be written or made?
-  AR: هل لديك نصوص صفحات ودراسات حالة وتقييمات وصور وشعار يمكننا استخدامها، أم
-  يجب كتابتها أو إنشاؤها؟
 - `intake-search-optimisation.stage.scope`
   EN: Scope
   AR: النطاق
-- `intake-search-optimisation.q.site`
-  EN: What is your website address? Say none if you have no site yet.
-  AR: ما عنوان موقعك الإلكتروني؟ اكتب لا يوجد إن لم يكن لديك موقع بعد.
 - `intake-search-optimisation.q.priorities`
   EN: Which services, products or pages matter most to rank, and which can
   wait?
   AR: ما الخدمات أو المنتجات أو الصفحات الأهم للظهور، وما التي يمكن تأجيلها؟
-- `intake-search-optimisation.q.locations`
-  EN: How many branches or areas do you serve, and do you have a Google
-  Business Profile for each?
-  AR: ما عدد فروعك أو المناطق التي تخدمها، وهل لكل منها ملف نشاط تجاري على
-  Google؟
 - `intake-search-optimisation.q.language`
   EN: Which language should the work be in: English, Arabic or both? Arabic is
   written in Modern Standard Arabic.
@@ -5431,26 +5594,12 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-search-optimisation.stage.technical-launch`
   EN: Technical and launch
   AR: الجوانب التقنية والإطلاق
-- `intake-search-optimisation.q.access`
-  EN: Who can give us Search Console, analytics and website editor access?
-  AR: من يستطيع منحنا صلاحية Search Console والتحليلات ومحرر الموقع؟
-- `intake-search-optimisation.q.developer`
-  EN: Who changes your website (an agency, a developer or you), and are any
-  redesigns or moves planned?
-  AR: من يعدّل موقعك (وكالة أم مطوّر أم أنت)، وهل هناك تصميم جديد أو نقل مخطط
-  له؟
 - `intake-search-optimisation.q.launch`
   EN: By what date should the work begin?
   AR: في أي تاريخ يجب أن يبدأ العمل؟
 - `intake-search-optimisation.stage.local-details`
   EN: Local details
   AR: التفاصيل المحلية
-- `intake-search-optimisation.q.licence`
-  EN: Does your sector need a licence, permit or approval number shown on your
-  pages (for example a trade licence or a sector permit)? We only show what
-  you give us and never claim compliance.
-  AR: هل يحتاج قطاعك إلى عرض رقم رخصة أو تصريح أو موافقة على صفحاتك (مثل
-  الرخصة التجارية أو تصريح قطاعي)؟ نعرض فقط ما تزوّدنا به ولا ندّعي الامتثال.
 - `intake-search-optimisation.dir.local-visibility-first`
   EN: Local visibility first: maps, reviews and area pages.
   AR: الظهور المحلي أولًا: الخرائط والتقييمات وصفحات المناطق.
@@ -5461,7 +5610,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Service pages first: fix the pages that earn the enquiry.
   AR: صفحات الخدمات أولًا: نحسّن الصفحات التي تجلب الاستفسارات.
 
-### intake-website (30 lines, waiting)
+### intake-website (27 lines, waiting)
 
 - `intake-website.name`
   EN: Website
@@ -5472,11 +5621,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-website.q.contact`
   EN: What is your name, and what is the best number or email to reach you on?
   AR: ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟
-- `intake-website.q.site`
-  EN: Do you have a website today? If yes, what is the address; if not, say
-  none.
-  AR: هل لديك موقع إلكتروني اليوم؟ إن كان لديك فما عنوانه، وإن لم يكن فاكتب لا
-  يوجد.
 - `intake-website.q.offer`
   EN: In one plain sentence, what do you sell and who is your ideal buyer?
   AR: في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي لديك؟
@@ -5510,20 +5654,9 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-website.q.feel.c2`
   EN: warm, trustworthy and approachable
   AR: دافئة وموثوقة وقريبة من الناس
-- `intake-website.q.assets`
-  EN: Do you already have a logo, brand colours (HEX codes), written text for
-  the pages, or product and team photos, or are we creating the visual
-  identity from scratch?
-  AR: هل لديك شعار أو ألوان للعلامة (برموز HEX) أو نصوص مكتوبة للصفحات أو صور
-  للمنتجات والفريق، أم سننشئ الهوية البصرية من الصفر؟
 - `intake-website.stage.scope`
   EN: Scope and practical logistics
   AR: النطاق والجوانب العملية
-- `intake-website.q.pages`
-  EN: Do you need a single high-converting landing page, or several pages
-  (services, about, case studies)?
-  AR: هل تحتاج إلى صفحة هبوط واحدة عالية التحويل، أم عدة صفحات (الخدمات، من
-  نحن، دراسات الحالة)؟
 - `intake-website.q.tools`
   EN: Which tools must the site connect to: WhatsApp, booking, CRM, payment,
   email? Say none if none.
@@ -5542,10 +5675,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-website.stage.technical-launch`
   EN: Technical and launch logistics
   AR: الجوانب التقنية والإطلاق
-- `intake-website.q.domain`
-  EN: Do you already own your domain name, and do you know who holds the
-  login?
-  AR: هل تملك اسم النطاق بالفعل، وهل تعرف من يحتفظ ببيانات الدخول إليه؟
 - `intake-website.q.traffic`
   EN: Where is your traffic coming from (ads, search, social, word of mouth)?
   AR: من أين يأتي زوّارك (إعلانات، محركات البحث، التواصل الاجتماعي، التوصية
@@ -5564,13 +5693,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-website.stage.local-details`
   EN: Local details
   AR: التفاصيل المحلية
-- `intake-website.q.licence`
-  EN: Does the footer need to show a UAE trade licence number, a TRN, or a
-  sector permit number (for example a RERA permit for property, a DHA licence
-  for a clinic)? We only display what you give us.
-  AR: هل يحتاج التذييل إلى عرض رقم الرخصة التجارية في الإمارات أو الرقم
-  الضريبي (TRN) أو رقم تصريح قطاعي (مثل تصريح RERA للعقار أو رخصة هيئة الصحة
-  بدبي للعيادة)؟ نعرض فقط ما تزوّدنا به.
 - `intake-website.dir.dark-editorial-luxury`
   EN: Dark editorial luxury: deep tones, large type, slow reveals.
   AR: فخامة تحريرية داكنة: ألوان عميقة وخطوط كبيرة وانتقالات هادئة.
@@ -5580,6 +5702,21 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-website.dir.warm-minimalist`
   EN: Warm minimalist: soft light tones, space and real photography.
   AR: بساطة دافئة: ألوان فاتحة ناعمة ومساحات واسعة وصور حقيقية.
+- `intake-website.q.testimonials`
+  EN: Has a customer said something we may show? Send their exact words in
+  quotation marks, then their name, then (agreed) if they agreed to it being
+  shown, like this: "words" - Name (agreed). Separate several with a
+  semicolon. Say none if none.
+  AR: هل قال أحد العملاء كلامًا يمكننا عرضه؟ أرسل كلماته كما قالها بين علامتي
+  تنصيص، ثم اسمه، ثم (وافق) إذا وافق على نشرها، هكذا: «الكلام» - الاسم (وافق).
+  افصل بين أكثر من رأي بفاصلة منقوطة. إذا لم يوجد فقل: لا يوجد.
+- `intake-website.q.prices`
+  EN: Should the site show any prices? Write each as the item, a colon, then
+  the price in AED, like this: Item: AED 100. Separate several with a
+  semicolon. Say none if you want none.
+  AR: هل تريد أن يعرض الموقع أسعارًا؟ اكتب كل سعر هكذا: اسم الخدمة ثم نقطتان
+  ثم السعر بالدرهم، مثل: الخدمة: 100 درهم. افصل بين الأسعار بفاصلة منقوطة. إذا
+  لم ترد عرضها فقل: لا يوجد.
 
 ### invoice (16 lines, gated)
 
@@ -5632,7 +5769,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Service
   AR: خدمة
 
-### logo-guide (41 lines, gated)
+### logo-guide (40 lines, gated)
 
 - `logo-guide.title`
   EN: Your {name} logo and business kit: how to use it
@@ -5662,9 +5799,6 @@ then add the group to `org/client-arabic/gated.json`.
   EN: stamp/: your company stamp as vector files, round and rectangular, in
   blue and in black
   AR: ‏stamp/: ختم الشركة بملفات متجهة، دائري ومستطيل، بالأزرق وبالأسود
-- `logo-guide.inside_5`
-  EN: card/ and vcard/: your digital card
-  AR: ‏card/ و vcard/: بطاقتك الرقمية
 - `logo-guide.inside_6`
   EN: data-sheet.json: the details we used, as you confirmed them
   AR: ‏data-sheet.json: البيانات التي استخدمناها كما أكدتها
@@ -5900,11 +6034,8 @@ then add the group to `org/client-arabic/gated.json`.
   EN: reply to our last question
   AR: الرد على سؤالنا الأخير
 
-### print-labels (50 lines, gated)
+### print-labels (33 lines, gated)
 
-- `print-labels.profile`
-  EN: Company profile
-  AR: ملف الشركة
 - `print-labels.about`
   EN: About us
   AR: من نحن
@@ -5944,54 +6075,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `print-labels.hours`
   EN: Opening hours
   AR: ساعات العمل
-- `print-labels.saveContact`
-  EN: Save contact
-  AR: حفظ جهة الاتصال
-- `print-labels.scanToSave`
-  EN: Scan to save
-  AR: امسح للحفظ
-- `print-labels.share`
-  EN: Share
-  AR: مشاركة
-- `print-labels.map`
-  EN: Map
-  AR: الخريطة
-- `print-labels.quote`
-  EN: Request a quote
-  AR: اطلب عرض سعر
-- `print-labels.book`
-  EN: Book an appointment
-  AR: احجز موعدًا
-- `print-labels.menu`
-  EN: See the menu
-  AR: تصفّح القائمة
-- `print-labels.consult`
-  EN: Book a consultation
-  AR: احجز استشارة
-- `print-labels.ourServices`
-  EN: What we do
-  AR: ما نقدمه
-- `print-labels.ourWork`
-  EN: Our work
-  AR: أعمالنا
-- `print-labels.viaMail`
-  EN: By email
-  AR: عبر البريد
-- `print-labels.viaWeb`
-  EN: Online
-  AR: عبر الموقع
-- `print-labels.viaWhatsApp`
-  EN: On WhatsApp
-  AR: عبر WhatsApp
-- `print-labels.viaPhone`
-  EN: By phone
-  AR: عبر الهاتف
-- `print-labels.mailAct`
-  EN: Email
-  AR: البريد
-- `print-labels.webAct`
-  EN: Website
-  AR: الموقع
 - `print-labels.quotation`
   EN: Quotation
   AR: عرض سعر
@@ -6169,6 +6252,138 @@ then add the group to `org/client-arabic/gated.json`.
   AR: المنشور «{id}» بانتظاركم. إن لم نسمع منكم قبل {by} فسيُنشر كما هو.
   ادخلوا للموافقة أو لطلب تعديل.
 
+### search-placements (36 lines, waiting)
+
+- `search-placements.match.food`
+  EN: food, restaurant, bakery, cafe, coffee, dining, catering
+  AR: طعام، مطعم، مخبز، مقهى، قهوة، تقديم الطعام
+- `search-placements.match.retail`
+  EN: shop, shops, retail, boutique, store, gifts
+  AR: متجر، متاجر، تجزئة، بوتيك، هدايا
+- `search-placements.match.health`
+  EN: health, clinic, dental, medical, wellbeing, pharmacy
+  AR: صحة، عيادة، أسنان، طبي، صيدلية
+- `search-placements.match.beauty`
+  EN: beauty, salon, spa, wellness, skincare, barber
+  AR: تجميل، صالون، سبا، عناية بالبشرة، حلاقة
+- `search-placements.match.property`
+  EN: property, real estate, rental, apartments, villas
+  AR: عقارات، عقار، إيجار، شقق، فلل
+- `search-placements.match.education`
+  EN: school, nursery, tutoring, education, training
+  AR: مدرسة، حضانة، دروس، تعليم، تدريب
+- `search-placements.match.hospitality`
+  EN: hotel, hotels, tourism, resort, stay, tours
+  AR: فندق، فنادق، سياحة، منتجع، جولات
+- `search-placements.match.automotive`
+  EN: car, cars, garage, workshop, tyres, automotive
+  AR: سيارات، سيارة، ورشة، إطارات
+- `search-placements.match.professional`
+  EN: consultancy, accounting, legal, advisory, agency
+  AR: استشارات، محاسبة، قانوني، وكالة
+- `search-placements.match.trades`
+  EN: cleaning, plumbing, maintenance, repairs, home services
+  AR: تنظيف، سباكة، صيانة، إصلاح، خدمات منزلية
+- `search-placements.match.technology`
+  EN: software, technology, it support, digital, apps
+  AR: برمجيات، تقنية، دعم تقني، تطبيقات
+- `search-placements.match.other`
+  EN: business, businesses, local, services
+  AR: أعمال، محلي، خدمات
+- `search-placements.match.uae`
+  EN: uae, emirates, united arab emirates
+  AR: الإمارات، دولة الإمارات
+- `search-placements.match.roundup`
+  EN: best, top, favourite, round-up, roundup, where to, guide
+  AR: أفضل، أبرز، قائمة، دليل
+- `search-placements.match.directory`
+  EN: directory, listings, listing, add your business
+  AR: دليل، قوائم، أضف نشاطك
+- `search-placements.match.association`
+  EN: association, chamber, council, federation, society
+  AR: جمعية، غرفة، مجلس، اتحاد
+- `search-placements.match.spam`
+  EN: buy links, paid links, link exchange, guest post
+  AR: شراء روابط، روابط مدفوعة، تبادل روابط
+- `search-placements.subject.roundup`
+  EN: A suggestion for "{title}": {client}
+  AR: اقتراح لصفحة "{title}": {client}
+- `search-placements.subject.directory`
+  EN: A listing request for {target}: {client}
+  AR: طلب إدراج لدى {target}: {client}
+- `search-placements.subject.association`
+  EN: A member's note for {target}: {client}
+  AR: رسالة من عضو محتمل إلى {target}: {client}
+- `search-placements.hello`
+  EN: Hello {target} team,
+  AR: السادة فريق {target}، تحية طيبة،
+- `search-placements.body.roundup`
+  EN: I read "{title}" and think your readers looking for {sector} in {area}
+  may find {full} useful. If it suits the page, we can send a short
+  description, photographs and a named contact.
+  AR: قرأتُ صفحة "{title}" وأرى أن قراءكم الباحثين عن {sector} في {area} قد
+  يجدون {full} مفيدًا. إن ناسب ذلك الصفحة فيسعدنا إرسال وصف قصير وصور وجهة
+  اتصال باسم شخص محدد.
+- `search-placements.body.directory`
+  EN: I would like to ask how {full} can be listed with {target} under
+  {sector} in {area}. Please tell us what you need from us: a description,
+  photographs, opening hours or a licence number that you check yourselves.
+  AR: أودّ أن أسأل كيف يمكن إدراج {full} لدى {target} ضمن {sector} في {area}.
+  نرجو إخبارنا بما تحتاجونه منا: وصف أو صور أو ساعات العمل أو رقم رخصة تتحققون
+  منه بأنفسكم.
+- `search-placements.body.association`
+  EN: I read "{title}" and would like to ask how {full}, a business in
+  {sector} in {area}, can take part in the work of {target}. We can send a
+  short description and a named contact.
+  AR: قرأتُ صفحة "{title}" وأودّ أن أسأل كيف يمكن لـ{full}، وهو نشاط في
+  {sector} في {area}، أن يشارك في عمل {target}. يمكننا إرسال وصف قصير وجهة
+  اتصال باسم شخص محدد.
+- `search-placements.close`
+  EN: Thank you for your time. If you would rather not hear from us, tell us
+  and we will not write again.
+  AR: شكرًا لوقتكم. وإن فضّلتم ألا تصلكم رسائل منا فأخبرونا ولن نكتب إليكم مرة
+  أخرى.
+- `search-placements.sign`
+  EN: Kind regards, {client}
+  AR: مع الشكر، {client}
+- `search-placements.note.unsent`
+  EN: Draft only. Nothing is sent until the client says yes to this one
+  target.
+  AR: مسودة فقط. لا يُرسل شيء قبل أن توافق على هذه الجهة بعينها.
+- `search-placements.note.links`
+  EN: We never ask for a link in return for a payment or a gift. Any paid or
+  sponsored link must say so in the page's own markup.
+  AR: لا نطلب رابطًا مقابل مال أو هدية. وأي رابط مدفوع أو برعاية يجب أن يُذكر
+  ذلك في وسم الصفحة نفسها.
+- `search-placements.file.title`
+  EN: Placements: places that may write about {client}
+  AR: الجهات التي قد تكتب عن {client}
+- `search-placements.file.lead`
+  EN: Each place below was read on the date shown. The pitch for it is a
+  draft. Nothing is sent to anyone without your yes for that place.
+  AR: قُرئت كل جهة أدناه في التاريخ المذكور. والرسالة الخاصة بها مسودة. لا
+  يُرسل شيء إلى أحد قبل موافقتك على تلك الجهة.
+- `search-placements.file.read`
+  EN: Read on {day}
+  AR: قُرئت بتاريخ {day}
+- `search-placements.file.state`
+  EN: Status: not sent
+  AR: الحالة: لم تُرسل
+- `search-placements.file.none`
+  EN: No public page was read for this order, so there is no place to pitch
+  yet. Nothing was made up in its place.
+  AR: لم تُقرأ أي صفحة عامة لهذا الطلب، فلا توجد جهة بعد لنراسلها. ولم نختلق
+  شيئًا مكانها.
+- `search-placements.file.kind.roundup`
+  EN: A round-up or list
+  AR: قائمة أو مقال ترشيحات
+- `search-placements.file.kind.directory`
+  EN: A directory
+  AR: دليل
+- `search-placements.file.kind.association`
+  EN: An association or chamber
+  AR: جمعية أو غرفة
+
 ### sectors (151 lines, gated)
 
 - `sectors.cafe`
@@ -6295,7 +6510,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Spa and massage
   AR: سبا ومساج
 - `sectors.hair-colour`
-  EN: Hair specialist and colour-grading
+  EN: Hair specialist and colourist
   AR: تلوين وعناية بالشعر
 - `sectors.makeup`
   EN: Make-up artist and bridal
@@ -6625,32 +6840,17 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Family and kids services
   AR: خدمات عائلية
 
-### service-chats (8 lines, gated)
+### service-chats (3 lines, gated)
 
 - `service-chats.name.website`
   EN: Website
   AR: الموقع الإلكتروني
-- `service-chats.name.logo`
-  EN: Logo and identity (business cards, email signatures, stamps)
-  AR: الشعار والهوية البصرية (بطاقات الأعمال وتوقيعات البريد والأختام)
 - `service-chats.name.social-content`
   EN: Social media content creation
   AR: إنشاء محتوى وسائل التواصل الاجتماعي
 - `service-chats.name.seo-geo`
   EN: SEO, GEO and related services
   AR: تحسين محركات البحث (SEO) و(GEO) والخدمات ذات الصلة
-- `service-chats.name.social-campaigns`
-  EN: Social media scheduling and campaign management
-  AR: جدولة المحتوى وإدارة الحملات على وسائل التواصل الاجتماعي
-- `service-chats.name.ugc`
-  EN: UGC
-  AR: محتوى صنّاع المحتوى (UGC)
-- `service-chats.name.photography`
-  EN: Photography
-  AR: التصوير الفوتوغرافي
-- `service-chats.name.videography`
-  EN: Videography
-  AR: التصوير بالفيديو
 
 ### service-names (1 line, gated)
 
@@ -6658,7 +6858,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Social media content and scheduling
   AR: محتوى وسائل التواصل الاجتماعي وجدولته
 
-### services (9 lines, waiting)
+### services (8 lines, waiting)
 
 - `services.search-optimisation.name`
   EN: SEO, GEO, AEO, AIO and SXO
@@ -6685,11 +6885,8 @@ then add the group to `org/client-arabic/gated.json`.
 - `services.website.name`
   EN: Website Design & Build
   AR: تصميم وبناء المواقع
-- `services.profile.name`
-  EN: Company Profile & Business Kit
-  AR: ملف الشركة وأدوات الأعمال
 
-### setup-choices (25 lines, waiting)
+### setup-choices (24 lines, waiting)
 
 - `setup-choices.offers.legend`
   EN: Prices or special offers in the campaign
@@ -6757,9 +6954,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `setup-choices.item.store-and-product-feed`
   EN: Store and product feed
   AR: المتجر وقائمة المنتجات
-- `setup-choices.item.customer-list-and-email`
-  EN: Customer list and email
-  AR: قائمة العملاء والبريد الإلكتروني
 - `setup-choices.item.crm-and-messaging`
   EN: CRM and messaging platforms
   AR: أنظمة إدارة العملاء ومنصات المراسلة
@@ -6767,7 +6961,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: The brand's own files
   AR: ملفات العلامة التجارية
 
-### social-report-roi (11 lines, gated)
+### social-report-roi (8 lines, gated)
 
 - `social-report-roi.reachNone`
   EN: reach: not measurable yet, the platforms have sent no count
@@ -6792,17 +6986,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `social-report-roi.clicksMany`
   EN: {n} link clicks
   AR: عدد النقرات على الروابط: {n}
-- `social-report-roi.enquiriesNone`
-  EN: Enquiries: not measurable yet. We only know the enquiries you tell us
-  about; send us the number you counted and we will add it.
-  AR: الاستفسارات: لا يمكن قياسها بعد، فنحن لا نعرف إلا ما تخبروننا به؛ أرسلوا
-  لنا العدد الذي سجلتموه ونضيفه.
-- `social-report-roi.enquiriesOne`
-  EN: What you told us: 1 enquiry.
-  AR: ما أخبرتمونا به: عدد الاستفسارات 1.
-- `social-report-roi.enquiriesMany`
-  EN: What you told us: {n} enquiries.
-  AR: ما أخبرتمونا به: عدد الاستفسارات {n}.
 - `social-report-roi.report`
   EN: Your report for {from} to {to}. What we posted: {posts}. What the
   platforms recorded: {reach}; {eng}; {clicks}. {enq} These are counts of
@@ -6812,18 +6995,13 @@ then add the group to `org/client-arabic/gated.json`.
   ما سجّلته المنصات: {reach}؛ عدد التفاعلات: {eng}؛ {clicks}. {enq} هذه أعداد
   للنشاط وليست مبالغ محصّلة، ولا تثبت أن منشورًا بعينه جلب استفسارًا.
 
-### social (42 lines, gated)
+### social (36 lines, gated)
 
 - `social.lines.intake`
   EN: Tell us about your business and what you want to post. Your brief is
   read back to you before anything is made.
   AR: أخبرنا عن نشاطك التجاري وما تريد نشره. نعرض عليك ملخص طلبك قبل البدء بأي
   عمل.
-- `social.lines.payment`
-  EN: Your brief is confirmed. Pay for your content package to start: your
-  first posts are ready minutes after payment.
-  AR: تم تأكيد طلبك. ادفع ثمن باقة المحتوى لنبدأ: تصلك أولى منشوراتك بعد دقائق
-  من الدفع.
 - `social.lines.making`
   EN: Payment received. We are writing and designing your first {count} posts
   now, in English and Arabic.
@@ -6856,17 +7034,6 @@ then add the group to `org/client-arabic/gated.json`.
   it. With no answer it is approved for you in {hours} hours.
   AR: منشورك المعدَّل ليوم {day} على {platform} جاهز. سجّل الدخول لاعتماده. إن
   لم يصلنا ردّ فسنعتمده نيابةً عنك بعد {hours} ساعة.
-- `social.lines.revision-used`
-  EN: This post has had its two revision rounds. We would be glad to make you
-  a new post instead.
-  AR: استُخدمت جولتا التعديل المشمولتان على هذا المنشور. يسعدنا أن نصنع لك
-  منشورًا جديدًا بدلًا منه.
-- `social.lines.delivery`
-  EN: All your posts are approved. Download your content package from your
-  order page. It holds every post, its pictures, a schedule and a short guide
-  on using them. We make your content; we do not post it.
-  AR: اعتُمدت جميع منشوراتك. حمّل باقة المحتوى من صفحة طلبك. تضم كل منشور
-  وصوره وجدولًا ودليلًا قصيرًا لاستخدامها. نحن نصنع المحتوى ولا ننشره.
 - `social.lines.done`
   EN: Your content order is complete. Thank you.
   AR: اكتمل طلب المحتوى الخاص بك. شكرًا لك.
@@ -6903,9 +7070,6 @@ then add the group to `org/client-arabic/gated.json`.
   captions, to load into any scheduling tool you use.
   AR: ‏schedule.csv: كل منشور مع يومه وشبكته ومجلده والنصّين، لتحميله في أي
   أداة جدولة تستخدمها.
-- `social.guide.steps_title`
-  EN: To use a post
-  AR: لاستخدام منشور
 - `social.guide.step1`
   EN: 1. Open the post's folder and copy the caption in the language you want
   to post.
@@ -6916,10 +7080,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `social.guide.step3`
   EN: 3. Post it on its day, or schedule it in your tool for that day.
   AR: 3. انشر المنشور في يومه، أو جدوله في أداتك لذلك اليوم.
-- `social.guide.own`
-  EN: We make your content; we do not post it. Every post is yours to use as
-  you wish.
-  AR: نحن نصنع المحتوى ولا ننشره. كل منشور ملك لك تستخدمه كما تشاء.
 - `social.guide.changes`
   EN: Want another post? Ask for it in your messages: we will make it for you.
   AR: تريد منشورًا آخر؟ اطلبه من صفحة الرسائل وسنصنعه لك.
@@ -6943,9 +7103,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `social.ui.change`
   EN: Ask for a change
   AR: اطلب تغييرًا
-- `social.ui.hint`
-  EN: Tell us what to change. Each post has two revision rounds.
-  AR: أخبرنا بما تريد تغييره. لكل منشور جولتا تعديل.
 - `social.ui.send`
   EN: Send the change
   AR: أرسل التعديل
@@ -7056,6 +7213,105 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Where a law gives you a right, the law applies.
   AR: وحيثما يمنحك القانون حقًّا، يسري القانون.
 
+### tiktok-choices (28 lines, waiting)
+
+- `tiktok-choices.ask`
+  EN: Before we can publish on TikTok ({account}), choose for each post who
+  can see it and what viewers can do. Open your account, then TikTok posts.
+  AR: قبل أن ننشر على TikTok ({account}) نحتاج إلى اختياركم لكل منشور: من
+  يمكنه مشاهدته وما يمكن للمشاهدين فعله. افتحوا حسابكم ثم «منشورات TikTok».
+- `tiktok-choices.title`
+  EN: TikTok posts
+  AR: منشورات TikTok
+- `tiktok-choices.lead`
+  EN: TikTok asks you to make these choices yourself for each post. We publish
+  a post only after you save its choices.
+  AR: يشترط TikTok أن تختاروا هذه الإعدادات بأنفسكم لكل منشور. لا ننشر أي
+  منشور إلا بعد حفظ اختياراتكم له.
+- `tiktok-choices.empty`
+  EN: No TikTok post is waiting for your choices.
+  AR: لا يوجد منشور على TikTok ينتظر اختياراتكم.
+- `tiktok-choices.when`
+  EN: Planned for {when}, UAE time
+  AR: موعد النشر {when} بتوقيت الإمارات
+- `tiktok-choices.who`
+  EN: Who can see this post
+  AR: من يمكنه مشاهدة هذا المنشور
+- `tiktok-choices.choose`
+  EN: Choose
+  AR: اختاروا
+- `tiktok-choices.levelPUBLIC`
+  EN: Everyone
+  AR: الجميع
+- `tiktok-choices.levelMUTUAL`
+  EN: Friends you follow back
+  AR: الأصدقاء المتابعون لبعضهم
+- `tiktok-choices.levelFOLLOWER`
+  EN: Your followers
+  AR: متابعوكم
+- `tiktok-choices.levelSELF`
+  EN: Only you
+  AR: أنتم فقط
+- `tiktok-choices.viewers`
+  EN: Viewers can
+  AR: يمكن للمشاهدين
+- `tiktok-choices.comment`
+  EN: Comment
+  AR: التعليق
+- `tiktok-choices.duet`
+  EN: Duet
+  AR: عمل دويتو
+- `tiktok-choices.stitch`
+  EN: Stitch
+  AR: عمل دمج للمقطع
+- `tiktok-choices.commercial`
+  EN: Commercial content
+  AR: المحتوى التجاري
+- `tiktok-choices.none`
+  EN: It promotes nothing
+  AR: لا يروّج لأي شيء
+- `tiktok-choices.own`
+  EN: It promotes our own business
+  AR: يروّج لنشاطنا التجاري
+- `tiktok-choices.partner`
+  EN: Paid partnership with another brand (cannot be seen by you only)
+  AR: شراكة مدفوعة مع علامة تجارية أخرى (لا يمكن أن يكون ظاهرًا لكم فقط)
+- `tiktok-choices.consent`
+  EN: I have seen this post, I agree to TikTok's Music Usage Confirmation (and
+  its Branded Content Policy for a paid partnership), and I ask you to publish
+  it.
+  AR: شاهدت هذا المنشور، وأوافق على تأكيد استخدام الموسيقى لدى TikTok (وعلى
+  سياسة المحتوى الخاص بالعلامات التجارية في حال الشراكة المدفوعة)، وأطلب منكم
+  نشره.
+- `tiktok-choices.save`
+  EN: Save choices
+  AR: حفظ الاختيارات
+- `tiktok-choices.saved`
+  EN: Saved. The post is published at its planned time.
+  AR: تم الحفظ. سيُنشر المنشور في موعده المحدد.
+- `tiktok-choices.chosen`
+  EN: Choices saved
+  AR: تم حفظ الاختيارات
+- `tiktok-choices.failed-who`
+  EN: Choose who can see the post. A paid partnership cannot be seen by you
+  only.
+  AR: اختاروا من يمكنه مشاهدة المنشور. لا يمكن أن تكون الشراكة المدفوعة ظاهرة
+  لكم فقط.
+- `tiktok-choices.failed-commercial`
+  EN: Say whether the post is commercial content.
+  AR: حددوا ما إذا كان المنشور محتوى تجاريًا.
+- `tiktok-choices.failed-consent`
+  EN: Tick the box to agree before saving.
+  AR: يرجى وضع علامة الموافقة قبل الحفظ.
+- `tiktok-choices.failed-no-post`
+  EN: That post is no longer waiting.
+  AR: لم يعد هذا المنشور في الانتظار.
+- `tiktok-choices.partly`
+  EN: Only part of your post "{id}" went out. Published: {went}. Not
+  published: {missed}. We are looking into it.
+  AR: لم يُنشر من منشوركم "{id}" إلا جزء. نُشر: {went}. لم يُنشر: {missed}.
+  نحن نعالج الأمر.
+
 ### watermark (1 line, gated)
 
 - `watermark.mark`
@@ -7064,14 +7320,14 @@ then add the group to `org/client-arabic/gated.json`.
 
 ## B. In the app messages (apps/web/src/messages/)
 
-160 lines sit in gated parts; 1289 lines sit in parts with no gate record at
+113 lines sit in gated parts; 1475 lines sit in parts with no gate record at
 all and are served as they are. Lines per part:
 
-- app: 62
+- app: 63
 - appBrief: 15
 - appConceptChat: 7
 - appConcepts: 28
-- appServiceChat: 3
+- appServiceChat: 1
 - client: 2
 - costs: 38
 - decide: 22
@@ -7079,40 +7335,44 @@ all and are served as they are. Lines per part:
 - firstShot: 24
 - health: 73
 - me.account: 6
-- me.adsFigures: 22
-- me.adsPreview: 28
-- me.agent: 2
+- me.adsFigures: 23
+- me.adsPreview: 30
+- me.adsRead: 9
+- me.agent: 1
 - me.ask: 6
 - me.chat: 18
-- me.connect: 19
-- me.figures: 117
+- me.connect: 23
+- me.figures: 131
+- me.googleAds: 5
 - me.home: 13
-- me.jobProgress: 33
+- me.jobProgress: 43
 - me.kept: 1
+- me.launch: 99
 - me.messages: 31
 - me.money: 24
 - me.orders: 16
-- me.piece: 30
+- me.piece: 32
 - me.plan: 13
 - me.questions: 14
 - me.revise: 20
-- me.setup: 84
+- me.setup: 91
 - me.tabs: 9
-- me.thread: 25
+- me.talk: 22
+- me.thread: 26
 - me.tier: 9
 - me.waiting: 11
-- operator: 84
+- operator: 77
 - orderConfirm: 32
 - payFirst: 9
-- refusal: 33
-- services: 3
+- refusal: 40
+- services: 2
 - shell: 9
 - signIn: 26
-- signup: 59
+- signup: 71
 - standing: 12
 - states: 8
 - support: 84
-- titles: 21
+- titles: 22
 - unsubscribe: 8
 
 ### B1. Named in apps/web/arabic-attest.md as awaiting the gate
@@ -7198,9 +7458,6 @@ all and are served as they are. Lines per part:
 - `me.jobProgress.done`
   EN: done
   AR: تم
-- `me.jobProgress.expected`
-  EN: Expected by {date}
-  AR: المتوقع بحلول {date}
 - `me.jobProgress.stage.paid`
   EN: Paid
   AR: تم الدفع
@@ -7291,6 +7548,336 @@ all and are served as they are. Lines per part:
 - `me.jobProgress.quality.check.access`
   EN: Works with a keyboard, zoom and screen readers
   AR: يعمل بلوحة المفاتيح والتكبير وقارئات الشاشة
+- `me.jobProgress.count`
+  EN: {done} of {total} steps done
+  AR: {done} من {total} خطوات مكتملة
+- `me.jobProgress.leftMinutes`
+  EN: About {n} minutes left
+  AR: الوقت المتبقي بالدقائق: نحو {n}
+- `me.jobProgress.leftHours`
+  EN: About {h} hours {m} minutes left
+  AR: الوقت المتبقي: نحو {h} س و{m} د
+- `me.jobProgress.slower`
+  EN: Taking a little longer than usual. We are on it.
+  AR: يستغرق وقتًا أطول قليلًا من المعتاد. نحن نعمل على ذلك.
+- `me.jobProgress.doing.paid`
+  EN: Waiting for your payment
+  AR: بانتظار الدفع
+- `me.jobProgress.doing.designing`
+  EN: Designing your pages, words and pictures
+  AR: نصمّم صفحات موقعك ونصوصه وصوره
+- `me.jobProgress.doing.building`
+  EN: Building your site
+  AR: نبني موقعك
+- `me.jobProgress.doing.checking`
+  EN: Testing your site on phones and computers
+  AR: نختبر موقعك على الهواتف والحواسيب
+- `me.jobProgress.doing.ready`
+  EN: Your site is ready
+  AR: موقعك جاهز
+- `me.jobProgress.doing.live`
+  EN: Your site is live
+  AR: موقعك يعمل الآن
+- `me.jobProgress.yourTurn`
+  EN: It is your turn. We carry on the moment you reply.
+  AR: حان دورك. نواصل العمل فور ردّك.
+- `me.launch.access.title`
+  EN: Access to your Cloudflare account
+  AR: الوصول إلى حسابك في Cloudflare
+- `me.launch.access.lead.1`
+  EN: Your website goes into your own Cloudflare account.
+  AR: يُنشر موقعك في حسابك الخاص في Cloudflare.
+- `me.launch.access.lead.2`
+  EN: To put it there and update it, we need one access
+  AR: ولنضعه هناك ونحدّثه نحتاج إلى مفتاح
+- `me.launch.access.lead.3`
+  EN: key with four permissions and nothing more.
+  AR: وصول واحد بأربع صلاحيات لا أكثر.
+- `me.launch.access.guideTitle`
+  EN: How to make the access key
+  AR: كيف تنشئ مفتاح الوصول
+- `me.launch.access.guide.signIn`
+  EN: Sign in to your own account at dash.cloudflare.com.
+  AR: سجّل الدخول إلى حسابك الخاص على dash.cloudflare.com.
+- `me.launch.access.guide.accountId.1`
+  EN: Open Workers & Pages once. Your Account ID
+  AR: افتح Workers & Pages مرة واحدة. ستجد معرّف
+- `me.launch.access.guide.accountId.2`
+  EN: is there, under Account Details. Copy it.
+  AR: الحساب هناك تحت Account Details. انسخه.
+- `me.launch.access.guide.tokens.1`
+  EN: Open My Profile, then API Tokens. Choose
+  AR: افتح My Profile ثم API Tokens. اختر
+- `me.launch.access.guide.tokens.2`
+  EN: Create Token, then Create Custom Token.
+  AR: Create Token ثم Create Custom Token.
+- `me.launch.access.guide.permissions`
+  EN: Add these four permissions, exactly as written:
+  AR: أضف هذه الصلاحيات الأربع كما هي مكتوبة:
+- `me.launch.access.guide.resources.1`
+  EN: Under Account Resources,
+  AR: تحت Account Resources
+- `me.launch.access.guide.resources.2`
+  EN: include your own account only.
+  AR: أضف حسابك وحده.
+- `me.launch.access.guide.copy.1`
+  EN: Create the token and copy it. Cloudflare
+  AR: أنشئ الرمز وانسخه. تعرضه Cloudflare
+- `me.launch.access.guide.copy.2`
+  EN: shows it only once. Paste it below.
+  AR: مرة واحدة فقط. ألصقه أدناه.
+- `me.launch.access.endDate.1`
+  EN: If you set an end date on the token, we
+  AR: إذا حدّدت تاريخ انتهاء للرمز فلن
+- `me.launch.access.endDate.2`
+  EN: cannot update your website after that date.
+  AR: نتمكن من تحديث موقعك بعد ذلك التاريخ.
+- `me.launch.access.accountId`
+  EN: Account ID
+  AR: معرّف الحساب
+- `me.launch.access.accountIdHint`
+  EN: 32 letters and numbers.
+  AR: 32 من الحروف والأرقام.
+- `me.launch.access.token`
+  EN: Access token
+  AR: رمز الوصول
+- `me.launch.access.tokenHint`
+  EN: Paste it here only. It is not shown again.
+  AR: ألصقه هنا فقط. لن يظهر مرة أخرى.
+- `me.launch.access.safe.1`
+  EN: We keep the token encrypted, and this page never shows
+  AR: نحفظ الرمز مشفّراً ولا تعرضه هذه الصفحة أبداً.
+- `me.launch.access.safe.2`
+  EN: it. Never send it by chat or email. Before we accept
+  AR: لا ترسله في المحادثة ولا بالبريد. وقبل قبوله
+- `me.launch.access.safe.3`
+  EN: it, we check that it opens each of the four parts.
+  AR: نتحقق من أنه يفتح كل جزء من الأجزاء الأربعة.
+- `me.launch.access.send`
+  EN: Check and save access
+  AR: تحقّق واحفظ الوصول
+- `me.launch.access.held`
+  EN: Access is held
+  AR: الوصول محفوظ لدينا
+- `me.launch.access.givenOn`
+  EN: Given on {date}.
+  AR: مُنح في {date}.
+- `me.launch.access.replace`
+  EN: Replace the access
+  AR: استبدال الوصول
+- `me.launch.access.remove`
+  EN: Remove access
+  AR: إزالة الوصول
+- `me.launch.access.removeWarn.1`
+  EN: Your website stays online, but we cannot update it or go back
+  AR: يبقى موقعك منشوراً، لكننا لن نتمكن من تحديثه أو الرجوع
+- `me.launch.access.removeWarn.2`
+  EN: to an earlier version until you give access again. Also delete
+  AR: إلى نسخة سابقة حتى تمنح الوصول مرة أخرى. احذف الرمز
+- `me.launch.access.removeWarn.3`
+  EN: the token in Cloudflare, under My Profile, API Tokens.
+  AR: أيضاً من Cloudflare تحت My Profile ثم API Tokens.
+- `me.launch.access.removeConfirm`
+  EN: Yes, remove access
+  AR: نعم، أزل الوصول
+- `me.launch.access.removedOn`
+  EN: Access removed on {date}.
+  AR: أُزيل الوصول في {date}.
+- `me.launch.access.ownerOnly`
+  EN: Only the account owner can give or remove this access.
+  AR: صاحب الحساب وحده يمنح هذا الوصول أو يزيله.
+- `me.launch.access.outcome.saved`
+  EN: Access checked and saved.
+  AR: تم التحقق من الوصول وحفظه.
+- `me.launch.access.outcome.removed`
+  EN: Access removed. We no longer hold the token.
+  AR: أُزيل الوصول. لم نعد نحتفظ بالرمز.
+- `me.launch.access.outcome.account-id.1`
+  EN: That is not an Account ID. It is 32 letters and
+  AR: هذا ليس معرّف حساب. المعرّف 32 من الحروف والأرقام،
+- `me.launch.access.outcome.account-id.2`
+  EN: numbers, under Account Details in Workers & Pages.
+  AR: تجده تحت Account Details في Workers & Pages.
+- `me.launch.access.outcome.token-missing`
+  EN: Paste the access token, with no spaces.
+  AR: ألصق رمز الوصول من دون مسافات.
+- `me.launch.access.outcome.token-rejected.1`
+  EN: Cloudflare did not accept the token. It may have expired,
+  AR: لم تقبل Cloudflare الرمز. ربما انتهت
+- `me.launch.access.outcome.token-rejected.2`
+  EN: or only part of it was copied. Nothing was changed.
+  AR: صلاحيته أو نُسخ جزء منه فقط. لم يتغيّر شيء.
+- `me.launch.access.outcome.scope-too-narrow.1`
+  EN: The token is missing a permission. Add {rights} with
+  AR: تنقص الرمز صلاحية. أضف {rights} بمستوى Edit
+- `me.launch.access.outcome.scope-too-narrow.2`
+  EN: Edit, then paste the token again. Nothing was changed.
+  AR: ثم ألصق الرمز مرة أخرى. لم يتغيّر شيء.
+- `me.launch.access.outcome.nothing-opens.1`
+  EN: The token opens none of the four parts of this account.
+  AR: لا يفتح الرمز أياً من الأجزاء الأربعة في هذا
+- `me.launch.access.outcome.nothing-opens.2`
+  EN: Check the Account ID, that the token includes your
+  AR: الحساب. تحقّق من معرّف الحساب ومن أن الرمز يشمل
+- `me.launch.access.outcome.nothing-opens.3`
+  EN: account, and the four permissions. Nothing was changed.
+  AR: حسابك ومن الصلاحيات الأربع. لم يتغيّر شيء.
+- `me.launch.access.outcome.not-found.1`
+  EN: Cloudflare does not know that Account ID for this
+  AR: لا تعرف Cloudflare معرّف الحساب هذا لهذا الرمز.
+- `me.launch.access.outcome.not-found.2`
+  EN: token. Check both and try again. Nothing was changed.
+  AR: تحقّق منهما وحاول مرة أخرى. لم يتغيّر شيء.
+- `me.launch.access.outcome.rate-limited.1`
+  EN: Cloudflare asked us to wait. Try again
+  AR: طلبت منا Cloudflare الانتظار. حاول
+- `me.launch.access.outcome.rate-limited.2`
+  EN: a little later. Nothing was changed.
+  AR: مرة أخرى بعد قليل. لم يتغيّر شيء.
+- `me.launch.access.outcome.host-error.1`
+  EN: Cloudflare had a problem just now.
+  AR: حدث خلل في Cloudflare الآن.
+- `me.launch.access.outcome.host-error.2`
+  EN: Try again. Nothing was changed.
+  AR: حاول مرة أخرى. لم يتغيّر شيء.
+- `me.launch.access.outcome.not-held`
+  EN: No access is held.
+  AR: لا يوجد وصول محفوظ.
+- `me.launch.access.outcome.other.1`
+  EN: We could not do that, and nothing was
+  AR: لم نتمكن من تنفيذ ذلك ولم يتغيّر
+- `me.launch.access.outcome.other.2`
+  EN: changed. Try again, or ask us for help.
+  AR: شيء. حاول مرة أخرى أو اطلب مساعدتنا.
+- `me.launch.domain.title`
+  EN: Your domain
+  AR: نطاقك
+- `me.launch.domain.beforeApproval.1`
+  EN: After you approve your website, we set it up in your
+  AR: بعد موافقتك على موقعك نُعدّه في
+- `me.launch.domain.beforeApproval.2`
+  EN: account. The steps for your domain then appear here.
+  AR: حسابك، ثم تظهر هنا خطوات النطاق.
+- `me.launch.domain.needAccess.1`
+  EN: Give access above first. We cannot
+  AR: امنح الوصول أعلاه أولاً. لا
+- `me.launch.domain.needAccess.2`
+  EN: set up your website without it.
+  AR: يمكننا إعداد موقعك من دونه.
+- `me.launch.domain.preparing.1`
+  EN: Your approval is in. The steps for your domain appear
+  AR: وصلتنا موافقتك. تظهر هنا خطوات
+- `me.launch.domain.preparing.2`
+  EN: here once your website is set up in your account.
+  AR: النطاق بعد إعداد موقعك في حسابك.
+- `me.launch.domain.state.waiting`
+  EN: Waiting for your record
+  AR: في انتظار سجلّك
+- `me.launch.domain.state.seen`
+  EN: Record seen
+  AR: ظهر السجلّ
+- `me.launch.domain.state.live`
+  EN: Website live
+  AR: الموقع منشور
+- `me.launch.domain.done`
+  EN: done
+  AR: تم
+- `me.launch.domain.current`
+  EN: now
+  AR: الآن
+- `me.launch.domain.next.waiting.1`
+  EN: Make the changes below where you manage your domain. We
+  AR: أجرِ التغييرات أدناه حيث تدير نطاقك. نعيد التحقق
+- `me.launch.domain.next.waiting.2`
+  EN: check again by ourselves, so there is nothing to press. A
+  AR: تلقائياً فلا حاجة إلى الضغط على شيء. وقد يستغرق
+- `me.launch.domain.next.waiting.3`
+  EN: change at a domain provider can take a while to be seen.
+  AR: ظهور التغيير لدى مزوّد النطاق بعض الوقت.
+- `me.launch.domain.next.seen.1`
+  EN: We can see your record. The website is not
+  AR: نرى سجلّك الآن. الموقع ليس منشوراً
+- `me.launch.domain.next.seen.2`
+  EN: live yet: we call it live only after we have
+  AR: بعد: لا نعدّه منشوراً إلا بعد
+- `me.launch.domain.next.seen.3`
+  EN: put it on your address and read it there.
+  AR: وضعه على عنوانك وقراءته هناك.
+- `me.launch.domain.next.live`
+  EN: Your website is live at your own address.
+  AR: موقعك منشور على عنوانك الخاص.
+- `me.launch.domain.signIn.1`
+  EN: Sign in to your {registrar} account yourself,
+  AR: سجّل الدخول بنفسك إلى حسابك لدى
+- `me.launch.domain.signIn.2`
+  EN: open your domain and then its DNS settings.
+  AR: {registrar}، وافتح نطاقك ثم إعدادات DNS.
+- `me.launch.domain.writeDown`
+  EN: Write down what is there now before you change anything.
+  AR: دوّن الموجود الآن قبل أن تغيّر أي شيء.
+- `me.launch.domain.record`
+  EN: Add or change this record:
+  AR: أضف هذا السجلّ أو عدّله:
+- `me.launch.domain.type`
+  EN: Type
+  AR: النوع
+- `me.launch.domain.name`
+  EN: Name
+  AR: الاسم
+- `me.launch.domain.value`
+  EN: Value
+  AR: القيمة
+- `me.launch.domain.nameHint`
+  EN: Some providers want only www in the Name box.
+  AR: يطلب بعض المزوّدين كتابة www فقط في خانة الاسم.
+- `me.launch.domain.forward`
+  EN: Forward {bare} to the address below.
+  AR: حوّل {bare} إلى العنوان أدناه.
+- `me.launch.domain.forwardTo`
+  EN: Forward to
+  AR: التحويل إلى
+- `me.launch.domain.apexDns.1`
+  EN: {host} without www needs its DNS at Cloudflare.
+  AR: يحتاج {host} من دون www إلى أن يكون DNS الخاص به
+- `me.launch.domain.apexDns.2`
+  EN: Add the domain to your Cloudflare account.
+  AR: في Cloudflare. أضف النطاق إلى حسابك في Cloudflare.
+- `me.launch.domain.apexCopy.1`
+  EN: Before you change name servers, copy every record you
+  AR: قبل تغيير خوادم الأسماء انسخ كل سجلّ لديك الآن
+- `me.launch.domain.apexCopy.2`
+  EN: have now to Cloudflare, the mail records above all.
+  AR: إلى Cloudflare، وسجلّات البريد قبل غيرها.
+- `me.launch.domain.apexRecord`
+  EN: Then add this record at Cloudflare:
+  AR: ثم أضف هذا السجلّ في Cloudflare:
+- `me.launch.domain.mail.1`
+  EN: Leave the mail records (MX, SPF, DKIM, DMARC) as they
+  AR: اترك سجلّات البريد (MX وSPF وDKIM وDMARC) كما
+- `me.launch.domain.mail.2`
+  EN: are, and do not turn on Email Routing: it replaces them.
+  AR: هي، ولا تفعّل Email Routing لأنه يستبدلها.
+- `me.launch.domain.never.1`
+  EN: Do not change the owner, contacts or transfer settings.
+  AR: لا تغيّر المالك ولا جهات الاتصال ولا إعدادات النقل.
+- `me.launch.domain.never.2`
+  EN: Never send us your registrar password or code.
+  AR: لا ترسل إلينا كلمة مرور المسجّل أو رمزه أبداً.
+- `me.launch.domain.used`
+  EN: The record used
+  AR: السجلّ المستخدم
+- `me.launch.domain.checked`
+  EN: Last checked: {time}
+  AR: آخر تحقّق: {time}
+- `me.launch.domain.copy`
+  EN: Copy
+  AR: نسخ
+- `me.launch.domain.copied`
+  EN: Copied
+  AR: تم النسخ
+- `me.launch.domain.copyFailed`
+  EN: Select and copy
+  AR: حدّد وانسخ
 - `titles.invoicesClient`
   EN: Invoices
   AR: الفواتير
@@ -7321,6 +7908,9 @@ all and are served as they are. Lines per part:
 - `titles.clientConnectId`
   EN: Connect
   AR: الربط
+- `titles.clientAdsAccount`
+  EN: TikTok ads account
+  AR: حساب إعلانات TikTok
 - `titles.adsPreview`
   EN: Your ads plan
   AR: خطة إعلاناتكم
@@ -7363,11 +7953,11 @@ the checkout form) were added after it. Run the gate on
 `messages:ar:signup.checkout` again; nothing else changed.
 
 - `signup.checkout.days`
-  EN: How many days it runs
-  AR: عدد أيام التنفيذ
+  EN: (none beside it)
+  AR: undefined
 - `signup.checkout.start`
-  EN: The day your plan starts
-  AR: اليوم الذي تبدأ فيه خطتك
+  EN: (none beside it)
+  AR: undefined
 
 ## C. Still written in code
 

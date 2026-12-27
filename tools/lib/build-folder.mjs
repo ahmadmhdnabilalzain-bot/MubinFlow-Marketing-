@@ -43,6 +43,11 @@ export function buildRecordOf(order) {
     stamp: `${all.length}|${rec.buildDir}|${rec.finished ?? ''}` } : null;
 }
 
+/** An approval is in force: it is of the newest build and no other. */
+export const approvalStands = (order) => Boolean(order.approved)
+  && (!buildRecordOf(order)
+    || order.approved.stamp === buildRecordOf(order).stamp);
+
 /** Why `version` cannot name the newest build record; [] when it can. A
  * record that states its version is named by that one alone. */
 export function versionFaults(order, version) {

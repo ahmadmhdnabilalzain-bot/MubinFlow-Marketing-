@@ -125,42 +125,92 @@ async function codeOnly() {
   return file;
 }
 
+/** A refused page that changed is reviewed whole; the repair's own
+ * question is asked besides, once. */
 for (const met of [true, false]) {
-  test(`code differs, nothing shows: the reviewer is asked once (${met})`,
-    async () => {
-      const file = await codeOnly();
-      const asked = [];
-      const { done } = await run(file, 9, refuses(met, asked));
-      assert.equal(done.ok, met, JSON.stringify(done));
-      assert.equal(asked.length, 1);
-      assert.match(asked[0].task, /\+ .*o\u200bne/);
-      assert.ok(asked[0].files.length >= 1);
-      await run(file, 9, refuses(met, asked));
-      assert.equal(asked.length, 1, 'asked twice');
-    });
+  test(`code differs, nothing shows: the whole review (${met})`, async () => {
+    const file = await codeOnly();
+    const before = read(file).visualFloor.length;
+    const asked = [];
+    const { done, filed, order: o } = await run(file, 9, refuses(met, asked));
+    assert.equal(done.ok, met, JSON.stringify(done));
+    assert.equal(o.visualFloor.length, before + 1, 'no new verdict');
+    assert.equal(o.visualFloor.at(-1).outcome, met ? 'pass' : 'fail');
+    assert.equal(filed.length, 1);
+    assert.equal(asked.length, 1);
+    assert.equal(pageReviewDue(o), !met);
+  });
 }
 
-test('a silent reviewer: one row, asked again only at its time', async () => {
-  const file = await codeOnly();
-  let calls = 0;
-  const mute = { door: async (q) => {
-    if (q.step !== 'met') return NO.door(q);
-    calls += 1;
-    return { costUsd: 0, model: 'judge-test', text: '...' };
-  } };
-  for (let i = 0; i < 3; i += 1) {
-    assert.equal((await run(file, 9, mute)).done.ok, false);
-  }
-  assert.equal(calls, 1);
-  assert.equal(rows(file).filter((r) => r.matter.endsWith(':code')).length, 1);
+const SAYS = 'Guaranteed 40% returns every year';
+const UNSEEN = {
+  'on-click text': (d) => onPage(d, (h) => `${h}<button onclick=`
+    + `"alert('${SAYS}')">More</button>`),
+  'a page script': (d) => onPage(d, (h) => `${h}<script>`
+    + `document.body.title = "${SAYS}";</script>`),
+  'a script file': (d) => fs.writeFileSync(path.join(d, 'app.js'),
+    `const note = '${SAYS}';`),
+};
+
+for (const [name, change] of Object.entries(UNSEEN)) {
+  test(`refused, then a claim in ${name}: read and caught`, async () => {
+    const { file, ruledDir } = await against();
+    copy(file, ruledDir, 'again');
+    change(path.join(path.dirname(file), 'again'));
+    const { done, order: o } = await run(file, 9, refuses(true));
+    assert.equal(done.ok, false, JSON.stringify(done));
+    const got = o.visualFloor.at(-1);
+    assert.equal(got.outcome, 'fail');
+    assert.ok(got.cd.piece.copy.includes(SAYS), got.cd.piece.copy.join());
+    assert.deepEqual(got.cd.counts.invented, ['40']);
+    // the builder is told why, not only the judge's note
+    assert.match(done.returns.join(' | '),
+      /creative director: the number 40 is not in the brief/);
+    assert.equal(pageReviewDue(o), true);
+  });
+}
+
+/** The stored silences moved `min` minutes into the past. */
+function age(file, min) {
   const o = read(file);
-  for (const ask of Object.values(o.pageAsks)) {
-    ask.silent = ask.silent.map((x) => new Date(Date.parse(x) - 11 * 60_000)
-      .toISOString());
-  }
+  o.pageWaits.silent = o.pageWaits.silent.map((x) =>
+    new Date(Date.parse(x) - min * 60_000).toISOString());
   fs.writeFileSync(file, JSON.stringify(o));
-  assert.deepEqual((await run(file, 9, refuses(true))).done, { ok: true });
-});
+}
+
+for (const met of [true, false]) {
+  test(`a silent repair question: held and asked again (${met})`, async () => {
+    const file = await codeOnly();
+    const before = read(file).visualFloor.length;
+    let calls = 0;
+    const mute = { door: async (q) => {
+      if (q.step !== 'met') return NO.door(q);
+      calls += 1;
+      return { costUsd: 0, model: 'judge-test', text: '...' };
+    } };
+    const silent = async (asked) => {
+      const { done, filed } = await run(file, 9, mute);
+      assert.equal(done.code, 'not-connected', JSON.stringify(done));
+      assert.deepEqual([calls, filed.length], [asked, 0]);
+      assert.equal(read(file).visualFloor.length, before, 'a verdict');
+      assert.equal(rows(file).filter((r) => /:met$/.test(r.matter)).length, 1);
+    };
+    await silent(3);
+    await silent(3); // not yet its time
+    for (const [n, min] of [11, 50, 300].entries()) {
+      age(file, min);
+      await silent(6 + 3 * n);
+    }
+    const judged = read(file).pageWaits.verdict.at;
+    age(file, 360);
+    const { done, order: o } = await run(file, 9, refuses(met));
+    assert.equal(done.ok, met, JSON.stringify(done));
+    assert.equal(o.visualFloor.length, before + 1);
+    assert.equal(o.visualFloor.at(-1).at, judged, 'judged twice');
+    assert.equal(o.pageWaits, undefined);
+    assert.deepEqual(rows(file).filter((r) => /:met$/.test(r.matter)), []);
+  });
+}
 
 test('ruled against: a changed build the reviewer says does not meet '
   + 'it goes back', async () => {

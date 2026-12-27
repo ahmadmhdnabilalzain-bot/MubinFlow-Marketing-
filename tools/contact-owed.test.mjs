@@ -286,7 +286,8 @@ test('a stopped finding: a changed page is checked afresh', async () => {
 
 test('a stopped finding: released, the manager rules: it stands', async () => {
   const w = await stoppedSite();
-  w.said['contact-rule'] = { stands: true, words: 'It may stay as it is.' };
+  w.said['contact-rule'] = { stands: false, takeBack: true,
+    words: 'It may stay as it is.' };
   await release(w);
   const rules = w.count('contact-rule');
   const sent = w.count('contact-check');
@@ -295,6 +296,14 @@ test('a stopped finding: released, the manager rules: it stands', async () => {
   assert.equal(passes(w).length, 1);
   assert.equal(w.count('contact-rule'), rules + 1);
   assert.equal(w.rows().length, 0);
+});
+
+test('a stopped finding: a bare "stands" lifts nothing', async () => {
+  const w = await stoppedSite();
+  w.said['contact-rule'] = { stands: true, words: 'It may stay as it is.' };
+  await release(w);
+  assert.notEqual((await w.run()).ok, true);
+  assert.deepEqual(passes(w), []);
 });
 
 test('a stopped finding: ruled against again, it is owed again', async () => {
@@ -343,11 +352,12 @@ test('after "does not stand" the specialist reads with the ruling',
       && c.task.includes(words)), 'the ruling never reached the reading');
   });
 
-test('a hard finding is not lifted by "stands": held with its row',
+test('a hard finding is not lifted by a take-back: held with its row',
   async () => {
     const w = await stoppedSite({ 'contact-check': { summary: 'Read.',
       leads: [], findings: [{ ...FAULT, kind: 'fact' }] } });
-    w.said['contact-rule'] = { stands: true, words: 'It may stay.' };
+    w.said['contact-rule'] = { stands: false, takeBack: true,
+      words: 'It may stay.' };
     await release(w);
     const out = await w.run();
     assert.notEqual(out.ok, true);
