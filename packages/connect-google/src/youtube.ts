@@ -104,6 +104,7 @@ async function uploadIds(read: Read, list: string, max: number) {
   const ids: string[] = [];
   let token = "";
   let more = true;
+  const seen = new Set<string>();
   while (more && ids.length < max) {
     const r = await read(`${API}/playlistItems?part=contentDetails`
       + `&playlistId=${q(list)}&maxResults=${Math.min(50,
@@ -116,6 +117,12 @@ async function uploadIds(read: Read, list: string, max: number) {
       }
     }
     token = r.json.nextPageToken ?? "";
+    // a token seen before reads the same pages for ever
+    if (seen.has(token)) {
+      return refuse("provider-error", "YouTube gave the same page token "
+        + "twice; no list of films is given");
+    }
+    if (token) seen.add(token);
     more = token !== "";
   }
   return { ok: true as const, ids, more };
