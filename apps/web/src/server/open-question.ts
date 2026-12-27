@@ -1,16 +1,19 @@
 // The team's open question a client can answer on the message thread
 // once the intake is signed: a logo brief waiting for the client's yes,
-// a logo order's missing fact, then the signed brief's unanswered
-// questions. The answer is kept with the business facts and its date;
-// more work is a new order, not an answer, and a thing we do not make
-// is said so.
+// a logo order's missing fact, what one of our agents asked them, then
+// the signed brief's unanswered questions. A brief answer is kept with
+// the business facts and its date; more work is a new order, not an
+// answer, and a thing we do not make is said so. An agent's answer goes
+// back to the agent.
 import { tooLong } from "@payroll/marketing-client-api/limits";
-import { marketingCardRefusal } from "@payroll/marketing/marketing";
+import { marketingAskAnswer, marketingAsks, marketingCardRefusal }
+  from "@payroll/marketing/marketing";
 import { asksNewWork, asksUnsold } from "../lib/new-work";
 import { withinScope } from "./scope-guard";
 import { saveAnswersOf } from "./data/mine-answers";
 import { questionsOf } from "./data/mine-questions";
 import { seatFor } from "./data/common";
+import { kit } from "./host";
 import { logoDo, orderAskingFact, orderAwaitingBrief }
   from "./logo-view";
 import { profileStoreForSeat } from "./profile-view";
@@ -21,7 +24,9 @@ export type OpenQuestion = { job: string;
   /** The words of the question; a logo fact is asked in the thread. */
   ask: string | null;
   /** `ask` is the logo brief itself, and the answer is their yes. */
-  brief?: true };
+  brief?: true;
+  /** An agent's own question: the answer goes back to its work. */
+  asked?: true };
 
 export async function openQuestionFor(seat: Seat, client: string):
 Promise<OpenQuestion | null> {
@@ -31,12 +36,17 @@ Promise<OpenQuestion | null> {
   if (brief) return { job: brief.order, ask: brief.text, brief: true };
   const order = await orderAskingFact(seat, client);
   if (order) return { job: order, ask: null };
+  const mine = (await marketingAsks((await kit()).ports.store, client))
+    .find((a) => a.to === "client");
+  if (mine) return { job: mine.id, ask: mine.words, asked: true };
   const qs = await questionsOf(seat, client);
   const next = qs.ok ? qs.value?.groups.flatMap((g) => g.questions)
     .find((q) => q.answer === "") : undefined;
   return next ? { job: next.field, ask: next.ask } : null;
 }
 
+/** What a task's todo has room for, beside the question. */
+const ASKED_MAX = 1200;
 /** What one profile line holds (the dossier contract's `say`). */
 const LINE_MAX = 4000;
 
@@ -52,6 +62,7 @@ export async function answerQuestion(seat: Seat, client: string,
     return logoDo(seat, client, job, { kind: "confirm-brief", text });
   }
   if (marketingCardRefusal(text)) return "card";
+  if (q.asked) return answerAgent(client, job, text);
   // outside the five services: said so, and nothing of it is kept
   let code = "not-offered";
   const r = await withinScope(job, text, async (words) => {
@@ -60,6 +71,13 @@ export async function answerQuestion(seat: Seat, client: string,
   });
   // the rest was kept, and the sentence is still owed
   return "note" in r ? "not-offered" : code;
+}
+
+async function answerAgent(client: string, id: string,
+  text: string): Promise<string> {
+  if (text.length > ASKED_MAX) return "too-long";
+  return await marketingAskAnswer((await kit()).ports.store, client, id,
+    text) ? "ok" : "not-open";
 }
 
 async function keepAnswer(seat: Seat, client: string, q: OpenQuestion,

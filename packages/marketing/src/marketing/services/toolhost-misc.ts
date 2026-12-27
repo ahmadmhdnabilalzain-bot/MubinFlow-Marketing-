@@ -11,6 +11,7 @@ import { marketingBriefAsks } from "@payroll/engine/marketing";
 import {
   marketingOk, marketingRefuse, type MarketingStore,
 } from "../ports";
+import { marketingAskPerson } from "./asked-person";
 import { marketingAuditNow, marketingKeyedId } from "./common";
 import { marketingPlatformsOf } from "./toolhost-leaders";
 import { marketingEscalationTodo } from "./orchestrator-todo";
@@ -123,24 +124,7 @@ async function tellOperator(env: MarketingToolEnv, ref: string) {
 }
 
 // engine: missing. Which agent a reason goes to, and which kind of
-// person, is the protocol's; no engine function says. A matter for a
-// person goes to the client owner when an input is missing, else to
-// the operator.
-async function toPerson(env: MarketingToolEnv, i: MarketingEscalateInput,
-  key: string) {
-  const { run, ports } = env;
-  const owner = await ports.store.get(run.client, "switch", run.client);
-  const client = i.reason === "missing-input" && owner.ok;
-  const to = client && owner.ok ? { kind: "user" as const,
-    userId: owner.record.changedBy.userId, role: "client-owner" as const }
-    : { kind: "operator" as const };
-  const r = await ports.notify.put(run.client, { to, kind: client
-    ? "to-read" : "operator-advice", refersTo: [key],
-  idempotencyKey: key });
-  return r.ok ? marketingOk({ output: { to: to.kind, item: r.item.id } })
-    : marketingToolNo("store-failed", r.message);
-}
-
+// person, is the protocol's; no engine function says.
 async function toAgent(env: MarketingToolEnv, i: MarketingEscalateInput,
   key: string) {
   const { run, ports } = env;
@@ -267,7 +251,7 @@ export async function marketingToolEscalate(env: MarketingToolEnv,
   }
   const key = await matterKey(env, [env.run.task.id, String(i.to), i.reason,
     i.ref ? `${i.ref.artifact}/${i.ref.version}` : "-"]);
-  return i.to === "person" ? toPerson(env, i, key)
+  return i.to === "person" ? marketingAskPerson(env, i)
     : toAgent(env, i, key);
 }
 

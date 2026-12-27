@@ -1,0 +1,70 @@
+// The questions agents ask a person, at each clock step. The team's are
+// on the team's queue, and the note a person ends the row with is the
+// answer. The client's are reminded after a day and reach the team's
+// queue after two.
+import { MARKETING_REMINDER_HOURS, MARKETING_FIRST_WINDOW_HOURS }
+  from "@payroll/engine/marketing";
+import { marketingAskAnswer, marketingAsks, type MarketingAsk }
+  from "@payroll/marketing/marketing";
+import type { ServiceRecords } from "./records";
+import type { ServicePorts } from "./types";
+
+type Row = { status: string; at: string };
+const HOUR = 3_600_000;
+
+async function remind(ports: ServicePorts, client: string,
+  ask: MarketingAsk): Promise<void> {
+  const sw = await ports.store.get(client, "switch", client);
+  if (!sw.ok) return;
+  await ports.notify.put(client, { to: { kind: "user",
+    userId: sw.record.changedBy.userId, role: "client-owner" },
+  kind: "to-read", refersTo: [ask.id],
+  idempotencyKey: `remind-${ask.id}` });
+}
+
+/** The team's row of one question, and the answer a person ended it
+ * with. */
+async function file(ports: ServicePorts, records: ServiceRecords,
+  client: string, ask: MarketingAsk, now: string): Promise<void> {
+  const key = `${client}/asked/${ask.id}`;
+  const row = await records.get<Row>("senior-queue", key);
+  if (row?.status !== "open") {
+    await records.put("senior-queue", key, { client,
+      order: ask.job ?? "-", seat: "account-manager", kind: "agent-asks",
+      status: "open", at: now, reasons: [ask.words],
+      by: { kind: "system", id: "asked-rows" } });
+    return;
+  }
+  const work = await records.get<{ of: string; done?: { note: string } }>(
+    "senior-queue-work", key);
+  if (work?.of === row.at && work.done) {
+    await marketingAskAnswer(ports.store, client, ask.id, work.done.note);
+  }
+}
+
+/** Closes the rows whose question no longer waits. */
+async function closeAnswered(ports: ServicePorts, records: ServiceRecords,
+  client: string): Promise<void> {
+  const waiting = new Set((await marketingAsks(ports.store, client))
+    .map((a) => `${client}/asked/${a.id}`));
+  for (const { key, value } of await records.list<Row>("senior-queue",
+    `${client}/asked/`)) {
+    if (value.status !== "open" || waiting.has(key)) continue;
+    await records.put("senior-queue", key, { ...value, status: "closed" });
+  }
+}
+
+/** One client's step. */
+export async function askedRows(ports: ServicePorts,
+  records: ServiceRecords, client: string, now: string): Promise<void> {
+  for (const ask of await marketingAsks(ports.store, client)) {
+    const hours = (Date.parse(now) - Date.parse(ask.at)) / HOUR;
+    if (ask.to === "client" && hours >= MARKETING_REMINDER_HOURS) {
+      await remind(ports, client, ask);
+    }
+    if (ask.to === "team" || hours >= MARKETING_FIRST_WINDOW_HOURS) {
+      await file(ports, records, client, ask, now);
+    }
+  }
+  await closeAnswered(ports, records, client);
+}

@@ -2,7 +2,12 @@
 import { describe, expect, it, vi } from "vitest";
 
 const h = vi.hoisted(() => ({ thread: null as unknown, down: false,
-  question: null as unknown }));
+  question: null as unknown,
+  asks: [] as { to: string }[] }));
+vi.mock("@payroll/marketing/marketing", () => ({
+  marketingAsks: async () => h.asks }));
+vi.mock("../src/server/host", () => ({
+  kit: async () => ({ ports: { store: {} } }) }));
 vi.mock("../src/server/open-question", () => ({
   openQuestionFor: async () => h.question }));
 vi.mock("../src/server/data/mine-thread", () => ({ threadOf: async () => {
@@ -36,5 +41,12 @@ describe("open questions on the home page", () => {
     expect(await count()).toBe(3);
     h.down = true;
     expect(await count()).toBe(3);
+  });
+  it("counts what an agent asked the client, whatever the chat", async () => {
+    h.down = false;
+    h.thread = chat(null);
+    h.asks = [{ to: "client" }, { to: "team" }];
+    expect(await count()).toBe(1);
+    h.asks = [];
   });
 });

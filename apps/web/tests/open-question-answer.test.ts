@@ -2,7 +2,15 @@ import { describe, expect, it, vi } from "vitest";
 
 // Owner rule 4za: a client's words are never cut. An answer longer
 // than a profile line holds is refused, and nothing of it is kept.
-const h = vi.hoisted(() => ({ said: [] as string[], saved: 0 }));
+const h = vi.hoisted(() => ({ said: [] as string[], saved: 0,
+  asks: [] as { id: string; words: string; to: string }[],
+  given: [] as string[] }));
+vi.mock("@payroll/marketing/marketing", async (real) => ({
+  ...await real<object>(), marketingAsks: async () => h.asks,
+  marketingAskAnswer: async (_s: unknown, _c: string, id: string,
+    text: string) => { h.given.push(`${id}: ${text}`); return true; } }));
+vi.mock("../src/server/host", () => ({
+  kit: async () => ({ ports: { store: {} } }) }));
 vi.mock("../src/server/data/common", () => ({
   seatFor: async () => ({ ok: true }) }));
 vi.mock("../src/server/logo-view", () => ({ logoDo: vi.fn(),
@@ -51,5 +59,31 @@ describe("a request on the thread", () => {
   it("for more of our work is a new order", async () => {
     expect(await answer("a letterhead please"))
       .toEqual({ code: "new-order", saved: 0, filed: undefined });
+  });
+});
+
+describe("a question one of our agents asked the client", () => {
+  const ask = async (text: string) => {
+    const { answerQuestion, openQuestionFor } =
+      await import("../src/server/open-question");
+    h.asks = [{ id: "a1", words: "Which logo?", to: "client" },
+      { id: "t1", words: "Ours.", to: "team" }];
+    h.given.length = 0;
+    h.saved = 0;
+    const q = await openQuestionFor({ client: "c1" } as never, "c1");
+    const code = await answerQuestion({ client: "c1" } as never, "c1",
+      "a1", text);
+    h.asks = [];
+    return { q, code, given: h.given.slice(), saved: h.saved };
+  };
+  it("is shown first and the words go to the agent", async () => {
+    expect(await ask("The blue one.")).toEqual({
+      q: { job: "a1", ask: "Which logo?", asked: true }, code: "ok",
+      given: ["a1: The blue one."], saved: 0 });
+  });
+  it("keeps no card number and no cut answer", async () => {
+    expect((await ask("4111 1111 1111 1111")).code).toBe("card");
+    const long = await ask("b".repeat(1201));
+    expect(long).toMatchObject({ code: "too-long", given: [] });
   });
 });
