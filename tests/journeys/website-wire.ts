@@ -28,6 +28,8 @@ const own = (lang: Lang) => [
   { field: "feel", value: "warm, trustworthy and approachable" },
   { field: "pages", value: "Home, shop, about, contact" },
   { field: "tools", value: "WhatsApp" },
+  // the walk's design is live 3D, so that is what they chose
+  { field: "motion", value: "live-3d" },
   { field: "domain", value: "None yet: we will buy demobakery.ae" },
   { field: "launch", value: "Sunday 3 January" },
   { field: "enquiries", value: "WhatsApp, answered by Noor" },

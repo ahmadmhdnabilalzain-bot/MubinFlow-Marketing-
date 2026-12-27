@@ -157,9 +157,26 @@ async function agentStep(task: Task, tools: Tools,
     assumed: "25000.00", basis: "stand-in", source: "a test, 2026",
     date: "2026-12-20" } } };
   const version = task.step === "start" ? task.version : task.version + 1;
-  return tools.call("artifact_submit", { as: "for-review", document: {
-    envelope: { ...envelope, client: task.client, version,
-      status: "in-review", reviews: [] }, body } });
+  const submit = (b: unknown) => tools.call("artifact_submit", {
+    as: "for-review", document: { envelope: { ...envelope,
+      client: task.client, version, status: "in-review", reviews: [] },
+    body: b } });
+  const first = await submit(body);
+  const known = [...(first.message ?? "").matchAll(
+    /snapshot\.(\w+): the client's own notes already answer/g)]
+    .map((m) => m[1]!);
+  return known.length === 0 ? first : submit(answered(body, known));
+}
+
+/** As the real agent does on that return: what the client has told is
+ * written down, and not asked for again. */
+function answered(body: any, fields: string[]) {
+  const told = Object.fromEntries(fields.map((f) =>
+    [f, "As the client gave it in the intake."]));
+  const asked = body.questionsForClient.questions.filter((q: any) =>
+    !fields.includes(q.field.replace("snapshot.", "")));
+  return { ...body, snapshot: { ...body.snapshot, ...told },
+    questionsForClient: { ...body.questionsForClient, questions: asked } };
 }
 
 /** One walk of the orchestrator over the client's brief steps. */
