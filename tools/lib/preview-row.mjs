@@ -3,6 +3,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { keptPaid } from './needed-file.mjs';
 
 /** What each row cost to learn: its calls and its best image. */
 export const DETAIL = new WeakMap();
@@ -54,6 +55,9 @@ function loopOf(c, i, k, s) {
   const png = path.join(k.dir, 'preview.png');
   const seen = k.verdicts.length > 0;
   const step = (name, status) => ({ name, status });
+  // the paid picture: only one that is not there is absent
+  const shown = s.passed ? keptPaid(png, 'preview picture',
+    { dir: k.dir }) : null;
   return { version: 1, job: `${i.job}:${c.id}`, kind: 'picture',
     service: 'website', pool: { segments: i.pool ?? [] },
     steps: [step('pool', 'done'), step('draft', k.calls.writer || seen
@@ -65,9 +69,8 @@ function loopOf(c, i, k, s) {
       + 'prompt', where: `round ${v.round}`, rule: 'the verdict',
       outcome: 'applied' })),
     status: s.passed ? 'final' : 'held',
-    ...(s.passed && fs.existsSync(png) ? { finalHash: crypto
-      .createHash('sha256').update(fs.readFileSync(png)).digest('hex') }
-      : {}) };
+    ...(shown ? { finalHash: crypto.createHash('sha256').update(shown)
+      .digest('hex') } : {}) };
 }
 
 /** The record row of one concept: how it stands. */
