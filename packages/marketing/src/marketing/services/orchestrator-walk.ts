@@ -83,9 +83,6 @@ async function loop(e: MarketingWalkEnv, client: string, period: string,
         await marketingTakeUp(ports, e.deps, client, period);
       }
       const v = await marketingReadView(ports, ports.store, client, period);
-      if (!v.ok && v.code === "nothing-yet") {
-        return marketingOk({ walk: w });
-      }
       if (!v.ok) return failClosed(e, client, period, v.message);
       const trig = await marketingTriggers(ports.store, v.view)
         .catch((x: Error) => x.message);
@@ -97,10 +94,13 @@ async function loop(e: MarketingWalkEnv, client: string, period: string,
       if (typeof trig === "string") {
         return failClosed(e, client, period, trig);
       }
-      const s = marketingStepsOf(v.view, trig);
+      // no set-up: nothing is planned, and the talks still run
+      const s = v.view.setupMissing
+        ? { ok: true as const, steps: [] as MarketingStep[] }
+        : marketingStepsOf(v.view, trig);
       if (!s.ok) return failClosed(e, client, period, s.message);
       const at = await ports.clock.now();
-      if (at.ok) {
+      if (at.ok && !v.view.setupMissing) {
         s.steps.push(...await marketingFigureSteps(ports.store, client,
           period, at.instant));
       }

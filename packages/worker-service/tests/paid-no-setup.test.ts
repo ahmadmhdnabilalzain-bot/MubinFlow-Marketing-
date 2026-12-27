@@ -1,0 +1,67 @@
+// A paid client whose set-up is not done: one row that says so, and the
+// talks of the order are still run.
+import { marketingFixture } from "@payroll/marketing/marketing";
+import { describe, expect, it } from "vitest";
+import { pilotHost } from "../src/pilot-host";
+import { memoryRecords } from "../src/records";
+import { createService } from "../src/service";
+import { addClient, open } from "./kit";
+import { readWork } from "../src/work";
+
+const NEW = "new-bakery";
+const AT = "2026-12-06T08:00:00Z";
+
+async function world() {
+  const p = await open();
+  const put = async (client: string, c: never, r: object) => {
+    const w = await p.ports.store.create(client, c, r as never);
+    if (!w.ok) throw new Error(`${c}: ${w.message}`);
+  };
+  await put("operator-own", "client-number" as never, {
+    client: "operator-own", n: 1, owner: NEW, at: AT });
+  await put(NEW, "signup-order" as never, {
+    ...marketingFixture("signup-order" as never) as object,
+    client: NEW, state: "paid" });
+  const s = createService({ host: pilotHost(p), records: memoryRecords() });
+  const rows = async () => {
+    const l = await p.ports.store.list(NEW, "alarm", () => true);
+    return l.ok ? l.records.map((x) => x.record) : [];
+  };
+  return { p, put, s, rows };
+}
+
+describe("paid, and no set-up", () => {
+  it("has one row that says the set-up is missing", async () => {
+    const w = await world();
+    for (let n = 0; n < 5; n += 1) await w.s.tick();
+    const rows = await w.rows();
+    expect(rows.map((r) => r.subject)).toEqual([`setup ${NEW}`]);
+    expect(rows[0]!.figures).toMatch(/set-up is missing/);
+    await addClient(w.p, NEW);
+    await w.s.tick();
+    expect((await w.rows()).find((r) => r.subject === `setup ${NEW}`)!
+      .closedAt).toBeDefined();
+  });
+
+  it("still gives the order's open talk to its agent", async () => {
+    const w = await world();
+    const ID = "00000000-0000-4000-8000-00000000000a";
+    const TASK = "00000000-0000-4000-8000-00000000000b";
+    const consult = { id: ID, client: NEW, asker: "copywriter",
+      to: "project-manager", askerTask: ID, consultTask: TASK, n: 1,
+      question: "Warm?", state: "open", askedAt: AT, channel: "consult",
+      turns: [{ by: "copywriter", kind: "ask", text: "Warm?", at: AT }] };
+    await w.put(NEW, "consult" as never, consult);
+    await w.put(NEW, "task" as never, {
+      ...marketingFixture("task" as never) as object, client: NEW,
+      id: consult.consultTask, agent: consult.to, artifact: "consult",
+      step: "start", state: "queued", key: ID, period: "2026-12-01-31d",
+      builtFrom: [] });
+    const r = await readWork(w.p.ports as never, NEW, "2026-12-01-31d");
+    expect(r.ok ? r.work.agent.map((a) => a.by) : r.message)
+      .toEqual([consult.to]);
+    const tick = await w.s.tick();
+    expect(tick.walks).toBe(1);
+    expect(tick.ran).toBeGreaterThan(0);
+  });
+});

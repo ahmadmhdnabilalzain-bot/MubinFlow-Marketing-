@@ -27,6 +27,7 @@ import { clientReads, WALK } from "./client-unread";
 import {
   periodOf, readWork, runsIn, runsOn, type ClientWork,
 } from "./work";
+import { setupRow } from "./setup-row";
 
 export type ServiceOptions = {
   host: ServiceHost; jobs?: JobPorts; records: ServiceRecords;
@@ -190,11 +191,6 @@ export function createService(o: ServiceOptions) {
     }
     await host.collect?.(client, period);
     let r = await readWork(host.ports, client, period);
-    if (!r.ok && r.nothing) {
-      await keep.client(client, now.at, { state: "idle",
-        why: "nothing is open", open: 0 });
-      return undefined;
-    }
     // an alert that cannot be filed never stops the client's turn
     await host.unreadable?.(client, r.ok ? null : r.message)
       .catch((x) => log(`${client}: ${String(x)}`));
@@ -202,6 +198,7 @@ export function createService(o: ServiceOptions) {
       await reads.lost(client, r.message, now.at);
       return null;
     }
+    await setupRow(host.ports.store, client, r.work.view, now.at);
     const freed = await talkHoldsStep(host.ports, records, client,
       r.work.view.today, now.at, {
         steps: [...r.work.agent, ...r.work.waiting],

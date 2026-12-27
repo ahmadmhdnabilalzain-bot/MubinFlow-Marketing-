@@ -31,6 +31,8 @@ export type MarketingFactsPorts = Pick<MarketingPorts, "clock" | "audit">
 export type MarketingView = {
   client: string; period: string; today: string; level: 0 | 1 | 2;
   hold?: "no-plan" | "paused"; scope: MarketingServiceId[];
+  /** The set-up records are not there yet: talks run, nothing planned. */
+  setupMissing?: boolean;
   /** True once the client has entered a budget: only then is the scope
    * the services bought, and an assessment of the rest is not made. */
   scopeKnown?: boolean;
@@ -52,8 +54,7 @@ export type MarketingView = {
 };
 
 /** Why the facts could not be read. */
-/** "nothing-yet": the client has only just signed up; not a failed read. */
-export type MarketingViewCode = "facts-unreadable" | "nothing-yet";
+export type MarketingViewCode = "facts-unreadable";
 type Doc = MarketingStoredDocument;
 
 const no = (what: string) => marketingRefuse("facts-unreadable" as const,
@@ -191,6 +192,21 @@ async function preload(ops: MarketingStoreOps, client: string,
   return over;
 }
 
+/** A client whose set-up is not done: no plan is made for them, and what
+ * could be released is held as the most careful case. Nothing is stored. */
+function bareView(client: string, period: string, today: string,
+  docs: Doc[], orders: readonly { id: string; state: string }[],
+  standing: MarketingView["standing"]): MarketingView {
+  return { client, period, today, setupMissing: true, level: 0,
+    hold: "no-plan", orders: orders.map((o) => ({ id: o.id,
+      paid: o.state === "paid" })), scope: [], scopeKnown: false,
+    conditions: [], major: majorOf(docs), standing, docs,
+    have: docs.map(haveOf), arabicCheck: true, replies: null,
+    regulated: true, paidAdvertising: "unknown",
+    briefUnknown: marketingBriefUnknownOf(docs),
+    ...marketingAssumedFactsOf(docs) };
+}
+
 /** Reads what the engine is asked about a client, for one period. The
  * reads are of `ops`: inside a transaction when the caller is in one. */
 export async function marketingReadView(ports: MarketingFactsPorts,
@@ -204,16 +220,16 @@ export async function marketingReadView(ports: MarketingFactsPorts,
     ops.list(client, "document")]);
   const book = await ops.list(client, "signup-order");
   if (!day.ok) return no("the date");
-  // only records not there yet, nothing filed and nothing paid: quiet. A
-  // read that fails, or a paid client without them, keeps its row
+  // records not there yet are no failed read: a bare view, nothing planned
   const own = [sw, st, pr,
     await ops.get(client, "content-choice", client)];
-  if (own.some((x) => !x.ok)
+  // the switch is the system's own: gone by itself, it was lost
+  if ([st, pr, own[3]!].some((x) => !x.ok)
     && own.every((x) => x.ok || x.code === "not-found")
-    && standing.ok && docs.ok && docs.records.length === 0
-    && book.ok && !book.records.some((x) => x.record.state === "paid")) {
-    return marketingRefuse("nothing-yet",
-      "the client has nothing to walk yet");
+    && standing.ok && docs.ok && book.ok) {
+    return marketingOk({ view: bareView(client, period, day.date,
+      docs.records.map((r) => r.record), book.records.map((x) => x.record),
+      standing.records.map((r) => r.record)) });
   }
   if (!sw.ok || !st.ok || !pr.ok || !standing.ok || !docs.ok) {
     return no("a record of the client");
