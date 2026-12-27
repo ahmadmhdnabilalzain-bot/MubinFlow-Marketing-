@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { writeAtomic } from './atomic-write.mjs';
 import { PNG } from './preview-testkit.mjs';
 
 export function websiteOrder() {
@@ -12,7 +13,7 @@ export function websiteOrder() {
     id: 'c1', centralIdea: 'one idea', palette: ['112233'],
     layout: ['hero'], heroTreatment: 'glass', lookAndFeel: 'calm' }] } }));
   const file = path.join(dir, 'order.json');
-  fs.writeFileSync(file, JSON.stringify({ client: 'c', orderId: 'o1',
+  writeAtomic(file, JSON.stringify({ client: 'c', orderId: 'o1',
     brand: { kind: 'existing' }, orderVersion: 1,
     signed: ['website-concept'], picks: [], spend: { cap: 3 },
     payments: [{ order: 'o1', paid: true }], records: [

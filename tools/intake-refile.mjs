@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { writeAtomic } from './lib/atomic-write.mjs';
 import { signedIntake } from './lib/client-pictures.mjs';
 import { realClock } from './lib/make-host.mjs';
 
@@ -49,7 +50,7 @@ export async function refileIntake(file, { looker, app, config }) {
       order: signed.order ?? order.orderId ?? order.client,
       service: signed.service ?? 'website', materials: signed.materials },
     new Date().toISOString(), signed.uploads);
-    fs.writeFileSync(path.resolve(order.intake.file),
+    writeAtomic(path.resolve(order.intake.file),
       `${JSON.stringify({ ...signed, uploads }, null, 2)}\n`);
     return uploads;
   } finally { await host.close(); }

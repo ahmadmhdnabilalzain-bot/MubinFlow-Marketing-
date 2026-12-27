@@ -242,7 +242,10 @@ export function paidFile(bin, sha, at) {
  * once, its record set aside as released. */
 export function releasePaid(gone = []) {
   for (const bin of gone) {
-    const record = bin.replace(/\.bin$/, '.json');
+    // a saved job file lies in paid/, its record one folder up
+    const record = bin.endsWith('.bin') ? bin.replace(/\.bin$/, '.json')
+      : path.join(path.dirname(path.dirname(bin)),
+        `${path.basename(bin).replace(/-\d+$/, '')}.json`);
     if (fs.existsSync(record)) fs.renameSync(record, `${record}.released`);
   }
 }
