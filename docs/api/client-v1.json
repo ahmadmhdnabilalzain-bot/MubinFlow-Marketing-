@@ -1708,7 +1708,8 @@
                               "enum": [
                                 "intake",
                                 "adjust",
-                                "readback"
+                                "readback",
+                                "order"
                               ]
                             },
                             "job": {
@@ -1897,7 +1898,8 @@
                     "enum": [
                       "intake",
                       "adjust",
-                      "readback"
+                      "readback",
+                      "order"
                     ]
                   },
                   "job": {

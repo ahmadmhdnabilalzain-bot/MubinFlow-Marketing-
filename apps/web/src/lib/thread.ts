@@ -68,6 +68,10 @@ function turnsOf(kind: "intake" | "adjust", job: string | null,
 
 /** What a queued message is, by the reason the flow gave it. */
 function kindOf(reason: string): ThreadKind {
+  // the order's own chat: what was asked there and what answers it
+  if (reason === "order-chat" || reason.startsWith("support-")) {
+    return "intake";
+  }
   return reason === "delivery" ? "delivery"
     : reason === "site-live" ? "site-live"
       : reason === "site-waiting" ? "site-waiting"

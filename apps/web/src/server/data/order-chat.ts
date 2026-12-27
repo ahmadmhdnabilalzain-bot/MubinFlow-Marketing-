@@ -1,0 +1,68 @@
+// A paid order's chat takes a client's message while the order is made
+// and for the days after it is delivered (LEDGER 4qp: the work is done
+// by agents, the client asks in the chat). The message goes the one
+// checked reply road, under the order, to the Account Manager.
+import type { HostKit } from "../kit";
+import { socialDeliveries } from "../social-view";
+import type { Seat } from "../seat";
+import { moneyOf } from "./mine-money";
+import { no, yes, type Result } from "./common";
+import { fileSupport } from "./support";
+import type { Said } from "./mine-thread";
+
+/** How long after a delivery the order's chat still takes a message. */
+export const CHAT_DAYS_AFTER = 30;
+const DAY = 86_400_000;
+
+/** When the order's work was last delivered, if it was. */
+async function deliveredAt(k: HostKit, client: string, order: string) {
+  const s = k.ports.store;
+  const [jobs, sent, social] = await Promise.all([
+    s.list(client, "job", (j) => j.order === order),
+    s.list(client, "job-delivery"), socialDeliveries(client)]);
+  const mine = new Set(jobs.ok
+    ? jobs.records.map((j) => j.record.number) : []);
+  return [...(sent.ok ? sent.records.map((d) => d.record)
+    .filter((d) => mine.has(d.jobNumber)) : []),
+  ...social.filter((d) => d.order === order)]
+    .map((d) => Date.parse(d.at)).sort((a, b) => b - a)[0];
+}
+
+/** The order of this service whose chat takes a message now. */
+export async function orderToAsk(k: HostKit, seat: Seat, client: string,
+  service: string, now = Date.now()): Promise<string | undefined> {
+  const m = await moneyOf(seat, client);
+  for (const o of m.ok ? m.value.orders : []) {
+    if (!o.paidAt || (o.service ?? "website") !== service) continue;
+    const done = await deliveredAt(k, client, o.id);
+    if (done === undefined || now - done <= CHAT_DAYS_AFTER * DAY) {
+      return o.id;
+    }
+  }
+  return undefined;
+}
+
+/** Where a reply goes when no other chat of the service is open. */
+export async function replyToOrder(k: HostKit, seat: Seat, client: string,
+  service: string): Promise<{ chat: "order"; job: string } | null> {
+  const order = await orderToAsk(k, seat, client, service);
+  return order ? { chat: "order", job: order } : null;
+}
+
+/** The client's words, filed under the order for the Account Manager. */
+export async function askOfOrder(seat: Seat, client: string,
+  order: string, text: string): Promise<Result<true>> {
+  const r = await fileSupport(seat, client, { topic: "other", order,
+    message: text, chat: true,
+    lang: /\p{Script=Arabic}/u.test(text) ? "ar" : "en" });
+  return r.ok ? yes(true) : no(r.code, r.message);
+}
+
+/** What the client wrote in an order's chat, for the thread. */
+export async function askedOfOrders(k: HostKit, client: string) {
+  const l = await k.ports.store.list(client, "support-entry",
+    (e) => e.signedIn && e.order !== undefined);
+  return (l.ok ? l.records : []).map(({ record: e }): Said => ({
+    id: e.id, reason: "order-chat", text: { en: e.message,
+      ar: e.message }, at: e.at, direction: "in" }));
+}
