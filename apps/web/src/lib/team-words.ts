@@ -87,6 +87,10 @@ export const KINDS: Record<string, L> = {
   "client-not-told": l("A message to a client has not been sent, so "
     + "nothing is approved by silence", "لم تُرسل رسالة إلى العميل، فلا "
     + "يُعتمد شيء بالسكوت"),
+  "alarm-unanswered": l("A held matter has had no answer from the account "
+    + "manager or the operations manager. A person must take it",
+    "مسألة محجوزة لم يرد عليها مدير الحساب ولا مدير العمليات. يجب أن "
+    + "يتولاها شخص"),
   "talk-holds-piece": l("A talk about this piece is not yet confirmed, so "
     + "it is held", "لم يُؤكد بعد نقاش حول هذه القطعة، فهي محجوزة"),
 };

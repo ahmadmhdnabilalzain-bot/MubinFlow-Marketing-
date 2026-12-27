@@ -23,6 +23,7 @@ import { wiringOf } from "./runner-wiring";
 import type { RunnerWiring } from "./runner-steps";
 import { serviceHost } from "./service-host";
 import { unitStopped } from "./stopped";
+import { queueUnanswered } from "./unanswered-alarms";
 
 const MIN = 60_000;
 
@@ -44,6 +45,7 @@ export async function putPasses(h: ProdHost, now = h.time.ms()) {
   const books = new Set([...BOOKS, h.config.holder]);
   const clients = all.clients.filter((c) => !books.has(c));
   for (const client of clients) {
+    await queueUnanswered(h, client, now);
     await h.queue.enqueue({ client, kind: "alarm-pass",
       key: `alarm:${slot.slice(0, 13)}` });
   }
