@@ -28678,11 +28678,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/changes.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "// a part that could not be read is told by that name, ",
-    "never as taken"
+    "// one that failed never went out: its closed action is no ",
+    "bar ⏎ // a part that could not be read is told by that ",
+    "name, never as taken"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -28904,11 +28905,12 @@
     "look; and whether ⏎ * of a manager never says yes for the ",
     "client. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/sent-back-re",
+     "leased.test.ts"
+    ]
    ]
   },
   {
