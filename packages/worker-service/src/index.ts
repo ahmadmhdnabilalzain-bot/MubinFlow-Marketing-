@@ -179,6 +179,7 @@ export {
 } from "./social-load";
 export type { Cap } from "./social-first-day";
 export type { Capacity } from "./social-window";
+export { adsClientWrote, adsWroteSubject } from "./ads-client-wrote";
 export { MONTH_MAX_RUNS, maxRunsFor, expectedRuns, worstRuns, PACKAGE_2_PIECES }
   from "./month-runs";
 export { cleanDisk, diskCleanJob, planClean, CLEAN_DEFAULTS }

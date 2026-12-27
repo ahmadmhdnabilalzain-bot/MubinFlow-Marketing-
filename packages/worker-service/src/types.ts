@@ -169,6 +169,8 @@ export type OrderState = {
   ahead?: string[];
   /** The order is finished. */
   done?: boolean;
+  /** Fixed lines the client is owed, told on every pass until written. */
+  owed?: { key: string; line: "asItWas" | "askInChat" }[];
   /** The order waits for this time, not for the client (the five
    * minutes in which a pick may be changed, LEDGER 4rn). */
   until?: string;
@@ -197,7 +199,8 @@ export interface WebsiteOrderPorts {
    * again with these words. Absent: the order keeps none. */
   release?(client: string, order: string,
     said: { matter: string; words: string; by: string;
-      clock?: boolean }): Promise<void>;
+      clock?: boolean; goOn?: boolean; goOns?: number; stop?: boolean;
+      settled?: boolean }): Promise<void>;
   /** Runs the step through the flow's function and records it. */
   run(client: string, order: string, step: string, at: string):
   Promise<JobResult>;

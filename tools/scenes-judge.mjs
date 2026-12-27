@@ -96,7 +96,8 @@ export async function main(argv) {
     theirs: rivalClip(a.id, cardClip(a.id, held)) });
   fs.writeFileSync(path.join(dir, `${a.id}--r${a.round}.json`),
     `${JSON.stringify(v, null, 1)}\n`);
-  holdJudged({ dir, job: JOB, kind: 'scene', subject: a.id }, v.talk);
+  await holdJudged({ dir, job: JOB, kind: 'scene', subject: a.id }, v.talk,
+    d.seats);
   console.log(`${a.id} r${a.round}: ${v.outcome}; ours ${v.oursOverall}; `
     + `falls ${v.falls.map((x) => `${x.criterion} ${x.ours}<${x.floor}`)
       .join(', ') || 'none'}; USD ${v.costUsd}`);

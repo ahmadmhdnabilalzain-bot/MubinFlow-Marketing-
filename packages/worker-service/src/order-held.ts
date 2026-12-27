@@ -26,6 +26,7 @@ export const dueAfter = (n: number) =>
 const note = (alarm: string, row: HeldResult["held"][number],
   at: string, was?: Noted): Noted => ({ alarm, matter: row.matter,
   ...(row.history ? { said: row.at } : {}),
+  ...(was?.goOns ? { goOns: was.goOns } : {}),
   ...(row.clock ? { clock: true, since: was?.since ?? at,
     tries: was?.tries ?? 0 } : {}) });
 
@@ -71,8 +72,10 @@ const paid = (row: HeldResult["held"][number]) => {
 
 /** A row closed because its step passed, or was stopped, is over for
  * good: a later fault is a new row. */
+const PASSED = ["the step ran", "the step ran past it",
+  "the piece passed", "stopped", "delivered", "settled"];
 const over = (a: MarketingAlarm) => a.answer?.reply?.do === "stop"
-  || (a.closedWhy !== undefined && a.closedWhy !== "answered");
+  || PASSED.includes(a.closedWhy ?? "");
 
 /** The newest row still standing for this whole matter of this job. */
 async function rowOfMatter(e: JobEnv, client: string, job: string,
@@ -97,9 +100,11 @@ async function newRow(e: JobEnv, client: string, name: string,
 
 /** The answers a row had that did not end its matter, and the last. */
 export function answersOf(a: MarketingAlarm | undefined) {
+  // a row that passed is never taken up again: every answer on a row
+  // still standing was one without success
   const all = [...(a?.history ?? []).flatMap((h) =>
-    h.answer && !h.closedAt ? [h.answer] : []),
-  ...(a?.answer && !a.closedWhy ? [a.answer] : [])];
+    h.answer ? [h.answer] : []),
+  ...(a?.answer && !PASSED.includes(a.closedWhy ?? "") ? [a.answer] : [])];
   return { times: all.length, said: all.at(-1)?.words };
 }
 
@@ -163,7 +168,13 @@ export async function holdRun(e: JobEnv, client: string, order: string,
 }
 
 type Said = { matter: string; words: string; by: string; clock?: boolean;
-  stop?: boolean; goOn?: boolean; remake?: boolean };
+  stop?: boolean; goOn?: boolean; remake?: boolean; goOns?: number;
+  settled?: boolean };
+
+/** The row of a website adjust round (consent-row.ts): answered by go on
+ * (one round each), stop, or settled. */
+const roundRow = (matter: string) =>
+  /^(build-review|change-picture)\//.test(matter);
 
 const due = (h: Noted, at: string) => h.clock === true
   && Date.parse(at) - Date.parse(h.since!) >= dueAfter(h.tries!) * 60_000;
@@ -185,6 +196,21 @@ async function saidOf(e: JobEnv, client: string, h: Noted, at: string):
   const answer = (await alarmOf(e, client, h.alarm))?.answer;
   const clock = () => due(h, at)
     ? { matter: h.matter, words: "", by: "clock", clock: true } : undefined;
+  if (roundRow(h.matter)) {
+    const a = await alarmOf(e, client, h.alarm);
+    const said = { matter: h.matter, words: "",
+      by: a?.answer?.by ?? "clock" };
+    if ((a?.goOns ?? 0) > (h.goOns ?? 0)) {
+      return { ...said, goOn: true, goOns: a!.goOns! };
+    }
+    if (a?.closedAt && !a.closedWhy && a.answer) {
+      return { ...said, settled: true };
+    }
+    if (a?.answer?.reply?.do === "stop" && !h.stopped) {
+      return { ...said, stop: true };
+    }
+    return h.stopped ? undefined : clock();
+  }
   if (!declaredRow(h.matter)) {
     return answer ? { matter: h.matter, words: answer.words, by: answer.by }
       : clock();
@@ -220,6 +246,10 @@ function after(h: Noted, said: Said, at: string): Noted[] {
   const { stopped: _s, ...plain } = h;
   if (said.clock) return [{ ...h, tries: h.tries! + 1, woken: true }];
   if (said.stop) return [{ ...h, stopped: true }];
+  // the row stays, told once, and the step runs once
+  if (said.goOns !== undefined) {
+    return [{ ...plain, goOns: said.goOns, woken: true }];
+  }
   return said.goOn ? [{ ...plain, clock: true, since: h.since ?? at,
     tries: h.tries ?? 0, released: true }] : [];
 }
@@ -264,7 +294,10 @@ export async function carried(e: JobEnv, client: string,
     rec.held = (rec.held ?? []).flatMap((x) => x !== h ? [x]
       : after(h, said, at));
     await keep();
-    if (said.stop) await closeRows(e, client, [h], "stopped", at);
+    // a round's stop keeps its row open: nothing is closed for it
+    if (said.stop && !roundRow(h.matter)) {
+      await closeRows(e, client, [h], "stopped", at);
+    }
     if (said.remake !== undefined) {
       await closeRows(e, client, [h], "answered", at);
     }

@@ -19,7 +19,8 @@ export function servicesOrRow(store: MarketingStore,
     } catch (e) {
       await marketingHeldAlarm(store, t.client, subject, "your work",
         `Task ${t.id} cannot run: ${String((e as Error).message ?? e)}`,
-        iso(), "run");
+        iso(), "run", undefined, undefined, undefined, undefined,
+        t.jobNumber);
       throw e;
     }
   };
