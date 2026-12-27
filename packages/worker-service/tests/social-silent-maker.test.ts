@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 import {
   marketingAnswerAlarm, marketingMemoryStore,
 } from "@payroll/marketing/marketing";
+import { runJobs } from "../src/jobs";
 import { rig, stub } from "./social-order-kit";
 import type { SocialPiece } from "../src/social-order-types";
 
@@ -29,6 +30,9 @@ function world(count = 2, how: "away" | "refused" = "away") {
     return art(p);
   };
   const r = rig(s);
+  // no published posts: the runner's other jobs find nothing to do
+  Object.assign((r.e as unknown as { ports: object }).ports,
+    { posts: async () => [] });
   const store = Object.assign(Object.create(marketingMemoryStore()), {
     acquireRunLease: async () => ({ ok: true }),
     renewRunLease: async () => ({ ok: true }),
@@ -51,7 +55,14 @@ function world(count = 2, how: "away" | "refused" = "away") {
         .toEqual({ ok: true });
     }
   };
-  return { r, rows, days, shown, goOn,
+  // every job the clock runs, slots and all: nobody answers anything
+  const clock = async (n: number) => {
+    for (let i = 0; i < n * 4; i++) {
+      await runJobs(r.e, "demo-bakery", r.now());
+      r.hours(6);
+    }
+  };
+  return { r, rows, days, clock, shown, goOn,
     back: () => { down = false; }, count: () => ({ buys, tries }) };
 }
 
@@ -70,6 +81,18 @@ describe("a silent picture maker, then back", () => {
     expect((await w.r.keys()).filter((k) => k.includes("/moved/")))
       .toEqual([]);
   });
+
+  it("comes back through the real job runner, nobody pressing",
+    async () => {
+      const w = world();
+      await w.clock(5);
+      expect(w.count().buys).toBe(0);
+      expect(await w.shown()).toBe(0);
+      w.back();
+      await w.clock(3);
+      expect(w.count().buys).toBe(2);
+      expect(await w.shown()).toBe(2);
+    });
 
   it("is made at a go on, one buy a piece; a failure is the same row",
     async () => {
