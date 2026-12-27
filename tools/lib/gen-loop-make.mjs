@@ -132,7 +132,10 @@ async function buy(ctx, shelf, at, steps) {
     let made;
     for (let tries = 1; !made?.made; tries += 1) {
       made = await attempt(ctx, shelf, at, steps);
-      if (made.error && tries >= MOST_TRIES) throw made.error;
+      // a render that gave nothing, and no error, is a try all the same
+      if (!made.made && tries >= MOST_TRIES) {
+        throw made.error ?? new Error('the render gave no make');
+      }
     }
     return made;
   });

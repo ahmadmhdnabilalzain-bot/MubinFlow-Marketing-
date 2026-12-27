@@ -8,7 +8,7 @@ import path from 'node:path';
 import { sources, treeOf } from './lib/talk-guard.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
-const ASKS = /^(claudeAsk|ask|askSeat|say|seat|sayAs|seatJson|rewrite)$/;
+const ASKS = /^(claudeAsk|ask|askSeat|asTalk|say|seat|sayAs|seatJson|rewrite)$/;
 const LOOPS = /^(For(Of|In)?|While)Statement$/;
 
 /** Loops that ask again about one piece only: retries and rounds. */
@@ -17,7 +17,7 @@ const ONE_PIECE = ['adjust-check', 'app-look/build', 'approval-asks',
   'gen-loop-answer', 'lettering-pick', 'lift-ask', 'live-run-exec',
   'logo-adjust', 'logo-correct', 'logo-routes', 'opening-talk',
   'page-review-talk', 'people-judge', 'people-read', 'unread-ask',
-  'pool-steps', 'preview-run', 'site-return-talk', 'site-ruled',
+  'pool-steps', 'site-return-talk', 'site-ruled',
   'site-seat', 'site-used', 'social-buyer', 'social-buyer-profile',
   'social-stranger',
   'social-directions', 'social-ideas-first', 'social-rehearsal',

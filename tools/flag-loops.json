@@ -1,4 +1,38 @@
 {
+ "packages/arabic-gate/src/talks.ts": [
+  {"loop": "n < most && !await this.shelf.claim(`${key}:${n}`)",
+   "ends": ["the count in its head rises each pass: n"]}
+ ],
+ "packages/connect-google/src/youtube.ts": [
+  {"loop": "more && ids.length < max",
+   "ends": ["NOT PROVEN: the list ends it; an empty page with a next token",
+     "would repeat"]}
+ ],
+ "packages/connect-meta/src/ig-posts.ts": [
+  {"loop": "page < MAX_PAGES && media.length < max",
+   "ends": ["the count in its head rises each pass: page"]}
+ ],
+ "packages/connect-meta/src/public.ts": [
+  {"loop": "page < 10 && out.length < max",
+   "ends": ["the count in its head rises each pass: page"]}
+ ],
+ "packages/connect-snapchat/src/ads-read.ts": [
+  {"loop": "url && n < MAX_PAGES",
+   "ends": ["the count in its head rises each pass: n"]}
+ ],
+ "packages/connect-x/src/read.ts": [
+  {"loop": "pages++ < MAX_PAGES && out.length < max",
+   "ends": ["the count in its head rises each pass: pages"]}
+ ],
+ "packages/connect-youtube/src/figures.ts": [
+  {"loop": "i < 4 && ids.length < max",
+   "ends": ["the count in its head rises each pass: i"]}
+ ],
+ "packages/connect-zernio/src/client.ts": [
+  {"loop": ["j && (j.status === \"queued\" || j.status === \"running\")",
+     "&& n < (o.tries ?? 30)"],
+   "ends": ["n rises each pass, to the tries allowed"]}
+ ],
  "packages/engine/src/marketing/talk-asked.ts": [
   {"loop": "open(t, by, mark)",
    "ends": ["each pass files the mark open() counts, up to the asking limit"]}
@@ -13,9 +47,30 @@
    "ends": ["each pass reads the next id of a finite list until one is",
      "missing"]}
  ],
+ "packages/eval-run/src/pairwise.ts": [
+  {"loop": "k < (o.n ?? 1) && !stopped",
+   "ends": ["the count in its head rises each pass: k"]}
+ ],
+ "packages/eval-run/src/run.ts": [
+  {"loop": "k < (o.n ?? 1) && !stop",
+   "ends": ["the count in its head rises each pass: k"]},
+  {"loop": "i < 2 && a.answer",
+   "ends": ["the count in its head rises each pass: i"]}
+ ],
  "packages/host-file/src/folder.ts": [
+  {"loop": "realish() awaits itself",
+   "ends": ["each call is on the parent path, and the root returns"]},
   {"loop": "!await claim(name)",
    "ends": ["each pass claims a longer name; a live holder returns"]}
+ ],
+ "packages/host-prod/src/ads-zernio-port.ts": [
+  {"loop": ["j && (j.status === \"queued\" || j.status === \"running\")",
+     "&& n < 30"],
+   "ends": ["n rises each pass, to the tries allowed"]}
+ ],
+ "packages/host-prod/src/job-temp-files.ts": [
+  {"loop": "walk() awaits itself",
+   "ends": ["a folder tree is finite and links are not followed"]}
  ],
  "packages/host-prod/src/runner.ts": [
   {"loop": "!signal.aborted",
@@ -25,10 +80,37 @@
   {"loop": "!signal.aborted",
    "ends": ["a service: it runs until it is told to stop"]}
  ],
+ "packages/marketing/src/marketing/services/council-refill.ts": [
+  {"loop": ["five.length < MARKETING_COUNCIL_PICKS && c.w.refills.length",
+     "< MARKETING_COUNCIL_REFILLS_MAX && await refill(c, all,",
+     "banned, five)"],
+   "ends": ["a refill that returns true files itself; refills are capped"]}
+ ],
+ "packages/marketing/src/marketing/services/council-round.ts": [
+  {"loop": "n < FIELD_ROUNDS && issues.length > 0",
+   "ends": ["the count in its head rises each pass: n"]}
+ ],
+ "packages/marketing/src/marketing/services/support-answer.ts": [
+  {"loop": "seat !== null && round <= 2",
+   "ends": ["each pass returns or raises the round, two at most"]}
+ ],
+ "packages/marketing/src/marketing/services/survey.ts": [
+  {"loop": "todo.length > 0 && seen.size < limit",
+   "ends": ["each pass takes one off the queue, or ends at its limit"]}
+ ],
  "packages/marketing/src/marketing/services/talks-c.ts": [
   {"loop": "t.state !== \"confirmed\"",
    "ends": ["a move adds a turn or is counted lost, and the count breaks; a",
      "last no breaks"]}
+ ],
+ "packages/marketing/src/marketing/services/talks-d.ts": [
+  {"loop": "seat",
+   "ends": ["a move files a turn; a seat that fails is noted and not asked",
+     "again"]}
+ ],
+ "packages/marketing/src/marketing/services/talks-n.ts": [
+  {"loop": "t !== undefined",
+   "ends": ["each pass reads the next id until one is missing"]}
  ],
  "packages/piece-make/src/takes.ts": [
   {"loop": "!bestOf(verdicts)",
@@ -38,7 +120,22 @@
   {"loop": "rd",
    "ends": ["it reads a stream: its end or the size cap breaks"]}
  ],
+ "packages/public-provider/src/page.ts": [
+  {"loop": "n < pages && !done",
+   "ends": ["the count in its head rises each pass: n"]}
+ ],
+ "packages/public-provider/src/trend-read.ts": [
+  {"loop": "n < pages && !end",
+   "ends": ["the count in its head rises each pass: n"]}
+ ],
+ "packages/queue/src/batch-find.ts": [
+  {"loop": "n < e.looks && !signal.aborted",
+   "ends": ["the count in its head rises each pass: n"]}
+ ],
  "packages/queue/src/sim/day.ts": [
+  {"loop": ["this.next < this.items.length && this.items[this.next]!.at",
+     "<= this.T"],
+   "ends": ["the count in its head rises each pass: this.next"]},
   {"loop": "await this.claims()",
    "ends": ["a simulation: every pass claims a job and the jobs are finite"]}
  ],
@@ -54,6 +151,67 @@
   {"loop": "!(release = tryLock(file))",
    "ends": ["a wait for a lock: tryLock takes it once the holder lets go or",
      "is gone"]}
+ ],
+ "packages/site-audit/src/crawl.ts": [
+  {"loop": "q.length > 0 && c.attempted.size < max",
+   "ends": ["each pass takes one off the queue, or ends at its limit"]}
+ ],
+ "packages/site-audit/src/fetch.ts": [
+  {"loop": "reader && n <= max",
+   "ends": ["the count in its head rises each pass: n"]}
+ ],
+ "packages/site-audit/src/sitemaps.ts": [
+  {"loop": "todo.length > 0 && maps.length < 6",
+   "ends": ["each pass adds a map, six at most"]}
+ ],
+ "packages/site-deploy/src/adapters/cpanel.ts": [
+  {"loop": "folder() awaits itself",
+   "ends": ["each call is on the parent folder, and the top returns"]}
+ ],
+ "packages/site-deploy/src/adapters/releases.ts": [
+  {"loop": "await host.cancelOurs(id, mark, to || undefined)",
+   "ends": ["n rises each pass and throws at the tries allowed"]}
+ ],
+ "packages/site-deploy/src/api.ts": [
+  {"loop": "n < 3 && r.status === 429",
+   "ends": ["the count in its head rises each pass: n"]}
+ ],
+ "packages/site-deploy/src/fileHost.ts": [
+  {"loop": "walk() awaits itself",
+   "ends": ["a folder tree is finite, and too many files throw"]}
+ ],
+ "packages/site-judge/src/a11y.ts": [
+  {"loop": "i < task.length && ok",
+   "ends": ["the count in its head rises each pass: i"]}
+ ],
+ "packages/site-look/src/audit-run.ts": [
+  {"loop": "todo.length > 0 && out.length < 10",
+   "ends": ["each pass takes one off the queue, or ends at its limit"]}
+ ],
+ "packages/site-runtime/src/web-b/loader/progress.ts": [
+  {"loop": "u !== undefined",
+   "ends": ["each pass takes one off the queue, or ends at its limit"]}
+ ],
+ "packages/studio/src/ordered.ts": [
+  {"loop": "failure === null && next < count",
+   "ends": ["the count in its head rises each pass: next"]},
+  {"loop": "failure === null && written < count",
+   "ends": ["the count in its head rises each pass: written"]}
+ ],
+ "packages/web-capture/src/scroll.ts": [
+  {"loop": ["y + vh < Math.min(h, p.maxHeight) && Date.now() - t0 <",
+     "p.maxMs"],
+   "ends": ["the time limit in its head ends it"]},
+  {"loop": "y < h && Date.now() - t0 < maxMs",
+   "ends": ["the time limit in its head ends it"]}
+ ],
+ "packages/web-read/src/crawl.ts": [
+  {"loop": "queue.length > 0 && pages.length < limit",
+   "ends": ["each pass takes one off the queue, or ends at its limit"]}
+ ],
+ "packages/web-read/src/map.ts": [
+  {"loop": "queue.length > 0 && done.size < MAX_FILES",
+   "ends": ["each pass takes one off the queue, or ends at its limit"]}
  ],
  "packages/web-read/src/safe.ts": [
   {"loop": "reader",
@@ -73,6 +231,10 @@
   {"loop": "(await take())?.owner !== owner",
    "ends": ["a lock with a lease: it is taken once the lease runs out"]}
  ],
+ "packages/worker-service/src/search-order.ts": [
+  {"loop": "n < 20 && !o.stuck && !o.closed",
+   "ends": ["the count in its head rises each pass: n"]}
+ ],
  "packages/worker-service/src/service.ts": [
   {"loop": "!signal.aborted",
    "ends": ["a service: it runs until it is told to stop"]}
@@ -81,6 +243,11 @@
   {"loop": "talks[i]!.state !== \"confirmed\"",
    "ends": ["move files a turn or throws; a ruling not had by both throws in",
      "up()"]}
+ ],
+ "tools/app-look.mjs": [
+  {"loop": "STEP[at]",
+   "ends": ["NOT PROVEN: a step that returns without moving the order would",
+     "be run again"]}
  ],
  "tools/health-while-checking.mjs": [
   {"loop": "!done",
@@ -92,6 +259,14 @@
    "ends": ["each pass files an unclear note that unclear() counts; a refused",
      "note returns"]}
  ],
+ "tools/lib/approval-run.mjs": [
+  {"loop": "seat !== null && hops < 8",
+   "ends": ["the count in its head rises each pass: hops"]}
+ ],
+ "tools/lib/brief-arabic-talk.mjs": [
+  {"loop": "n < 2 && overRefused(run, t)",
+   "ends": ["the count in its head rises each pass: n"]}
+ ],
  "tools/lib/cache-lead.mjs": [
   {"loop": "!isWarm(text, Date.now(), model) && pending.has(id)",
    "ends": ["it awaits the lead call, which removes its id as it starts"]}
@@ -99,6 +274,28 @@
  "tools/lib/capture-cache.mjs": [
   {"loop": "!lock(dir)",
    "ends": ["the holder finishes, or its lock is removed after ten minutes"]}
+ ],
+ "tools/lib/card-pictures.mjs": [
+  {"loop": "!last || (triesOf(i.out)[card.id] ?? 0) < tries()",
+   "ends": ["a card that neither passes nor stops counts a try in tries.json"]}
+ ],
+ "tools/lib/cards-review.mjs": [
+  {"loop": "passed.length < SHOW && rest.length",
+   "ends": ["each pass takes cards off rest, which only shrinks"]}
+ ],
+ "tools/lib/cards-run.mjs": [
+  {"loop": ["rec.rounds === 0 || (rec.rounds < MAX_ROUNDS &&",
+     "turned.length && (rec.rounds < 2 || ch.ranked.length <",
+     "SHOW))"],
+   "ends": ["rounds rises on every pass and is capped"]}
+ ],
+ "tools/lib/cast-of.mjs": [
+  {"loop": "n < 2 && !Object.keys(got).length",
+   "ends": ["the count in its head rises each pass: n"]}
+ ],
+ "tools/lib/contact-testkit.mjs": [
+  {"loop": "n < 5 && !ruled()",
+   "ends": ["the count in its head rises each pass: n"]}
  ],
  "tools/lib/film-bar-talk.mjs": [
   {"loop": "ruling && record.fresh && a.fault()",
@@ -109,9 +306,37 @@
    "ends": ["a wait for a lock: tryLock takes it once the holder lets go or",
      "is gone"]}
  ],
+ "tools/lib/gen-loop-make.mjs": [
+  {"loop": "!made?.made",
+   "ends": ["a make, else the third try throws, whether or not an error came"]}
+ ],
+ "tools/lib/held-roads-testkit.mjs": [
+  {"loop": ["i < 6 && !rowsAt(order).some((r) => r.why",
+     ".includes('ruling'))"],
+   "ends": ["the count in its head rises each pass: i"]},
+  {"loop": "i < 6 && !rowsAt(file).length",
+   "ends": ["the count in its head rises each pass: i"]}
+ ],
  "tools/lib/load-engine.mjs": [
+  {"loop": ["this.nextArrival < this.arrivals.length &&",
+     "this.arrivals[this.nextArrival].at <= this.T"],
+   "ends": ["the count in its head rises each pass: this.nextArrival"]},
   {"loop": "await this.claims()",
    "ends": ["a load test: every pass claims a job and the jobs are finite"]}
+ ],
+ "tools/lib/make-testkit.mjs": [
+  {"loop": "more",
+   "ends": ["a test kit: the page number rises to the last page"]},
+  {"loop": "more",
+   "ends": ["a test kit: the page number rises to the last page"]}
+ ],
+ "tools/lib/own-module-step.mjs": [
+  {"loop": "!made && n <= TRIES",
+   "ends": ["the count in its head rises each pass: n"]}
+ ],
+ "tools/lib/paid-call.mjs": [
+  {"loop": "open.busy && placeNow() && Date.now() < until",
+   "ends": ["the deadline in its head ends the wait"]}
  ],
  "tools/lib/paid-jobs.mjs": [
   {"loop": "!(release = tryLock(file))",
@@ -121,6 +346,71 @@
  "tools/lib/paid-lock.mjs": [
   {"loop": "!lockRun(file)",
    "ends": ["a time limit throws a held row"]}
+ ],
+ "tools/lib/parallel.mjs": [
+  {"loop": "!failed && next < items.length",
+   "ends": ["the count in its head rises each pass: next"]}
+ ],
+ "tools/lib/people-shoot.mjs": [
+  {"loop": "n <= CHANGES && !t.verdict.believed",
+   "ends": ["the count in its head rises each pass: n"]}
+ ],
+ "tools/lib/preview-kill-kit.mjs": [
+  {"loop": "more",
+   "ends": ["a test kit: the kill points are finite, a batch comes up short"]}
+ ],
+ "tools/lib/preview-release-kit.mjs": [
+  {"loop": "more",
+   "ends": ["a test kit: the kill points are finite, a batch comes up short"]}
+ ],
+ "tools/lib/rule-reader.mjs": [
+  {"loop": "n < TALK && toMend(state).length",
+   "ends": ["the count in its head rises each pass: n"]}
+ ],
+ "tools/lib/seo-geo-url.mjs": [
+  {"loop": "queue.length && seen.size < limit",
+   "ends": ["each pass takes one off the queue, or ends at its limit"]}
+ ],
+ "tools/lib/site-build/pages/unseen.mjs": [
+  {"loop": "y < root.scrollHeight && y < 40000",
+   "ends": ["the count in its head rises each pass: y"]}
+ ],
+ "tools/lib/site-qa-requests.mjs": [
+  {"loop": "due.size && Date.now() < end",
+   "ends": ["the deadline in its head ends the wait"]}
+ ],
+ "tools/lib/site-standins-testkit.mjs": [
+  {"loop": "more",
+   "ends": ["a test kit: the page number rises to the last page"]}
+ ],
+ "tools/lib/site-used.mjs": [
+  {"loop": "!kept.answer && kept.asked < ASKINGS",
+   "ends": ["the count in its head rises each pass: kept.asked"]}
+ ],
+ "tools/lib/social-genfilm-draw.mjs": [
+  {"loop": "may",
+   "ends": ["row.n rises each pass; mayTake refuses past the takes allowed"]}
+ ],
+ "tools/lib/social-ideas-first.mjs": [
+  {"loop": "tries < ROUNDS && good.length < WANTED",
+   "ends": ["the count in its head rises each pass: tries"]}
+ ],
+ "tools/lib/social-order-judge.mjs": [
+  {"loop": "j.why.length && tries < VERSIONS - 1",
+   "ends": ["the count in its head rises each pass: tries"]}
+ ],
+ "tools/lib/social-rehearsal.mjs": [
+  {"loop": "i < 60 && idle < 4",
+   "ends": ["the count in its head rises each pass: i"]}
+ ],
+ "tools/lib/social-storyboard.mjs": [
+  {"loop": "!got.ok && n < 2",
+   "ends": ["the count in its head rises each pass: n"]}
+ ],
+ "tools/lib/spend-fal.mjs": [
+  {"loop": "cursor",
+   "ends": ["NOT PROVEN: ends when the provider gives no cursor; a repeated",
+     "one would not"]}
  ],
  "tools/lib/talk-walks.mjs": [
   {"loop": "queue.length",
@@ -133,9 +423,76 @@
      "or held, or throws; seats asks are counted on the talk"]}
  ],
  "tools/lib/unread-ask.mjs": [
+  {"loop": "next",
+   "ends": ["claim() hands out asks that are counted on file, then nothing"]},
   {"loop": ["state()?.pending?.token === next.wait &&",
      "alive(state().pending.pid)"],
    "ends": ["it waits only while the process that asks is alive"]}
+ ],
+ "tools/lib/visit/agent/pageops.mjs": [
+  {"loop": ["m.clock() < end && await m.evaluate('document.readyState')",
+     "!== 'complete'"],
+   "ends": ["the deadline in its head ends the wait"]}
+ ],
+ "tools/lib/visit/agent/push.mjs": [
+  {"loop": "at === 0 || at < bytes",
+   "ends": ["the place in the file rises by one part each pass"]}
+ ],
+ "tools/lib/visit/client.mjs": [
+  {"loop": "go < 8 && have < whole",
+   "ends": ["the count in its head rises each pass: go"]}
+ ],
+ "tools/lib/visit/kept.mjs": [
+  {"loop": "go < 30 && (have < row.bytes || !go)",
+   "ends": ["go rises each pass, thirty at most"]}
+ ],
+ "tools/lib/visit/rental.mjs": [
+  {"loop": "!lockRun(file)",
+   "ends": ["a time limit in the loop throws"]}
+ ],
+ "tools/live/web-blocks/adapters-web-b.ts": [
+  {"loop": "i < 40 && !seen",
+   "ends": ["the count in its head rises each pass: i"]}
+ ],
+ "tools/live/web-gap-ban-fit-b/proof.mjs": [
+  {"loop": "t < 9000 && still < 600",
+   "ends": ["the count in its head rises each pass: t"]}
+ ],
+ "tools/logo-beat.mjs": [
+  {"loop": "t",
+   "ends": ["each pass takes one off the queue, or ends at its limit"]}
+ ],
+ "tools/pack-beat.mjs": [
+  {"loop": "t",
+   "ends": ["each pass takes one off the queue, or ends at its limit"]}
+ ],
+ "tools/site-build-run.mjs": [
+  {"loop": "BOUND.includes(step)",
+   "ends": ["a step that did not move the order returns"]}
+ ],
+ "tools/social-design-live.mjs": [
+  {"loop": "i < 4 && !(rec = await state()).done",
+   "ends": ["the count in its head rises each pass: i"]}
+ ],
+ "tools/social-film-live.mjs": [
+  {"loop": "i < 10 && !(rec = await state()).done",
+   "ends": ["the count in its head rises each pass: i"]}
+ ],
+ "tools/social-order-scenario.mjs": [
+  {"loop": "i < 12 && !(await state()).done",
+   "ends": ["the count in its head rises each pass: i"]}
+ ],
+ "tools/social-video-live.mjs": [
+  {"loop": "i < 10 && !(rec = await state()).done",
+   "ends": ["the count in its head rises each pass: i"]}
+ ],
+ "tools/talk-probes/picture-judge.mjs": [
+  {"loop": "n < 6 && !order.signed.includes(STEP)",
+   "ends": ["the count in its head rises each pass: n"]}
+ ],
+ "tools/talk-probes/stranger-buyer.mjs": [
+  {"loop": "run() awaits itself",
+   "ends": ["it calls itself only when its caller asks to run again"]}
  ],
  "tools/talk-row.mjs": [
   {"loop": "queue.length",

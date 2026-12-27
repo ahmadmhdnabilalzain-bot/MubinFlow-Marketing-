@@ -19,7 +19,7 @@ function files(dir, out = []) {
 }
 
 /** The text of the loop that starts at `at`: its braces, matched. */
-function bodyAt(src, at) {
+export function bodyAt(src, at) {
   let depth = 0;
   for (let i = src.indexOf('{', at); i >= 0 && i < src.length; i++) {
     if (src[i] === '{') depth += 1;
@@ -28,42 +28,19 @@ function bodyAt(src, at) {
   return src.slice(at);
 }
 
-const sources = (root) => ['tools', ...fs.readdirSync(path.join(root,
+export const sources = (root) => ['tools', ...fs.readdirSync(path.join(root,
   'packages')).map((p) => `packages/${p}/src`)]
   .filter((r) => fs.existsSync(path.join(root, r)))
   .flatMap((r) => files(path.join(root, r)));
 
 /** Where the parenthesis opened at `at` closes. */
-function closes(src, at) {
+export function closes(src, at) {
   let depth = 0;
   for (let i = at; i < src.length; i++) {
     if (src[i] === '(') depth += 1;
     if (src[i] === ')' && --depth === 0) return i;
   }
   return src.length;
-}
-
-/** The loop's work after its head: a braced body, else one statement. */
-const workAt = (src, at) => (/^\s*\{/.test(src.slice(at)) ? bodyAt(src, at)
-  : src.slice(at, src.indexOf(';', at) + 1));
-
-/** A `while` on a flag: no literal and no count compared in its head, so
- * only the work can end it, and may leave the flag as it was. Every one
- * that waits: { file, line, cond }. */
-export function flagLoops(root) {
-  return sources(root).flatMap((file) => {
-    const src = fs.readFileSync(file, 'utf8');
-    return [...src.matchAll(/\bwhile\s*\(/g)].flatMap((m) => {
-      const open = m.index + m[0].length - 1;
-      const end = closes(src, open);
-      const cond = src.slice(open + 1, end).replace(/\s+/g, ' ').trim();
-      const counted = /[<>]/.test(cond.replace(/=>/g, ''));
-      if (/^(true|1)$/.test(cond) || counted) return [];
-      if (!/\bawait\b/.test(`${cond} ${workAt(src, end + 1)}`)) return [];
-      return [{ file: path.relative(root, file),
-        line: src.slice(0, m.index).split('\n').length, cond }];
-    });
-  });
 }
 
 /** Every such loop under `root` that awaits: { file, line, body }. */

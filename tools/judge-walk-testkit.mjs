@@ -22,6 +22,8 @@ export const READ = {
   'wish-checks': thrown(async (t) => (await (await lib('wish-checks'))
     .judgeWishes({ ask: async () => ({ text: t }), model: 'm',
       wishes: [{ say: 'no red' }], piece: { design: {} } })).length === 0),
+  'prompt-write': thrown(async (t) =>
+    (await lib('prompt-write')).readingOf(t) !== null),
   'talk-say': returns('talk-say', 'verdictOf'),
   'talk-seat': returns('talk-seat', 'verdictOf'),
   talks: thrown(async (t) => {
@@ -121,6 +123,8 @@ const BLIND = [
 export const QUOTED = [...BLIND, ...BLIND.map((q) => (g) => q(signed(g)))];
 
 export const GOOD = {
+  'prompt-write': say({ prompt: 'a loaf on a table', followed: [],
+    adjustments: [] }),
   'chat-answered': say({ answered: { m1: true }, words: 'All are.' }),
   'page-review-talk': say({ met: true, words: 'It does.' }),
   'wish-checks': say({ kept: [1], broken: [] }),
