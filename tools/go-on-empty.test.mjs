@@ -7,6 +7,7 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { fileHeld } from './lib/held-file.mjs';
 import { openRows } from './lib/held-rows.mjs';
+import { freedTakes, noteLost } from './lib/lost-takes.mjs';
 import { releaseRow } from './lib/talk-release.mjs';
 
 const JOB = 'INT-empty';
@@ -46,5 +47,18 @@ test('paid: a lost send on file is freed and its row ends', async () => {
   fs.writeFileSync(record, JSON.stringify({ at: Date.now(), unknown: true }));
   await w.go();
   assert.equal(JSON.parse(fs.readFileSync(record)).released, true);
+  assert.deepEqual(w.rows(), []);
+});
+
+test('made: the takes its row names are freed, and only those', async () => {
+  const matter = 'made-0123456789abcdef';
+  const w = order(matter);
+  noteLost(w.dir, matter, { piece: 'p3', name: 'face.png', takes: [1, 2] });
+  noteLost(w.dir, 'made-other', { piece: 'p4', name: 'hands.png',
+    takes: [1] });
+  assert.deepEqual(freedTakes(w.dir, 'face.png'), []);
+  await w.go();
+  assert.deepEqual(freedTakes(w.dir, 'face.png'), [1, 2]);
+  assert.deepEqual(freedTakes(w.dir, 'hands.png'), []);
   assert.deepEqual(w.rows(), []);
 });

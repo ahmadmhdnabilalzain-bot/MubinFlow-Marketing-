@@ -14,6 +14,7 @@ import { ruledTake } from './people-brief.mjs';
 import { pictureKey } from './picture-identity.mjs';
 import { hearOnce, takeFiles, turnTake } from './people-shoot.mjs';
 import { pictureModel } from './people-render.mjs';
+import { freedTakes, noteLost } from './lost-takes.mjs';
 import { onlyKept } from './paid-place.mjs';
 
 /** A part that cannot be made: the film waits and says why. */
@@ -53,7 +54,7 @@ function mayTake(k, name, row) {
 /** No take is left: the manager rules on the talk. A picture ruled to
  * stand is given back; else why the film is held, the talk on file as the
  * one record. */
-async function spentOn(k, what, row, lost) {
+async function spentOn(k, what, row, lost, name) {
   const talk = k.d.parts.talk;
   await talk?.spent({ key: row.talk });
   const took = talk?.lifted(row.talk);
@@ -62,11 +63,16 @@ async function spentOn(k, what, row, lost) {
   const ruled = gate?.order && gate.order !== row.why
     ? `; the manager ruled: ${gate.order}` : '';
   // a picture paid for and never filed was not refused: it was lost
-  const gone = lost ? `${lost} paid picture(s) lost before filing` : '';
+  // the row names what it holds: the piece and its takes
+  const gone = lost.length ? `${lost.length} paid picture(s) lost before `
+    + `filing (${k.id}, take ${lost.join(' and ')})` : '';
   const why = row.why
     ? `${what} was refused: ${row.why}${ruled}${gone ? `; ${gone}` : ''}`
     : `${what}: ${gone || 'no take came back'}${ruled}`;
   const held = k.d.parts.talk?.told({ key: row.talk, why });
+  if (held && lost.length) {
+    noteLost(k.dir, held.matter, { piece: k.id, name, takes: lost });
+  }
   if (held) throw heldError(held, gate.how);
   throw new Held(gate?.how ? `${why}; ${gate.how}` : why);
 }
@@ -141,13 +147,16 @@ async function judgedPicture(k, what, name, { kind, prompt, entry,
     };
   };
   // files are read first; a released take never filed keeps its slot
-  let lost = 0;
+  const lost = [];
+  const freed = freedTakes(k.dir, name);
   for (let n = (row.from ?? 0) + 1; n <= row.n; n += 1) {
     const there = files.filed(`${n}`);
     const work = !there && parts.talk?.waiting?.(talk, `${name}#${n}`);
-    const t = there || work ? await look(n, there ? undefined : make(work))
+    // a take a person freed is bought once, under its own number
+    const buy = work || freed.includes(n);
+    const t = there || buy ? await look(n, there ? undefined : make(work))
       : await atDoor(() => look(n, make()));
-    if (!t) lost += 1;
+    if (!t) lost.push(n);
     else if (t.verdict.believed) return t.bytes;
   }
   for (let may = mayTake(k, name, row); may; may = mayTake(k, name, row)) {
@@ -158,7 +167,7 @@ async function judgedPicture(k, what, name, { kind, prompt, entry,
     const t = await look(row.n, next);
     if (t.verdict.believed) return t.bytes;
   }
-  return spentOn(k, what, row, lost);
+  return spentOn(k, what, row, lost, name);
 }
 
 /** The last door: what no ruling lifts is never filed for use. */

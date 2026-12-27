@@ -14,6 +14,7 @@ import { changeRows, heldDirs, openRows, teamRoot }
 import { askNow } from './first-judging.mjs';
 import { grant } from './paid-pictures.mjs';
 import { releaseSend, stands } from './paid-release.mjs';
+import { freeTakes } from './lost-takes.mjs';
 import { refreshTalks } from './talk-seat.mjs';
 import { talkShelf } from './talk-shelf.mjs';
 import { afterRelease } from './held-join.mjs';
@@ -280,6 +281,7 @@ export async function releaseRow(orderFile, job, said, seats) {
     }
   }
   const dirs = heldDirs(orderFile, job);
+  if (!said.clock) opened += freeTakes(dirs, matter);
   // a person asks at once: no clock holds a judging back after that
   if (!said.clock) {
     for (const d of [path.dirname(orderFile), ...dirs]) askNow(d, matter);
