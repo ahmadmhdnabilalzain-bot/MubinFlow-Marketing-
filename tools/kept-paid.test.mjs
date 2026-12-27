@@ -15,6 +15,7 @@ import { writeInTurn } from './lib/copy-pages-command.mjs';
 import { writerGate } from './lib/arabic-talk.mjs';
 import { confirmArabic } from './lib/site-arabic-confirm.mjs';
 import { openRows } from './lib/held-rows.mjs';
+import { keptJson } from './lib/needed-file.mjs';
 import { heldMake } from './lib/social-held.mjs';
 
 const world = () => {
@@ -170,3 +171,27 @@ test('a social make with no order anywhere still ends in one row',
     assert.equal(made.held.length, 1);
     assert.match(made.held[0].why, /p1-bed-cast\.json cannot be read/);
   });
+
+test('a file of the same name elsewhere never takes the row away', () => {
+  const dir = world();
+  const [a, b] = ['a', 'b'].map((d) => path.join(dir, d, 'releases.json'));
+  fs.mkdirSync(path.dirname(a));
+  fs.writeFileSync(a, '[{"cut"');
+  const look = (file) => keptJson(file, 'kept record', { dir });
+  assert.throws(() => look(a), /unreadable/);
+  assert.equal(look(b), null);
+  assert.equal(rows(dir).length, 1);
+  assert.throws(() => look(a), /unreadable/);
+  fs.writeFileSync(a, '[]');
+  look(a);
+  assert.deepEqual(rows(dir), []);
+});
+
+test('a kept answer that holds only null is not an absent one', () => {
+  const dir = world();
+  const file = path.join(dir, 'x.json');
+  fs.writeFileSync(file, 'null');
+  assert.throws(() => keptJson(file, 'kept record', { dir }),
+    /unreadable: the kept record .*holds nothing/);
+  assert.equal(rows(dir).length, 1);
+});

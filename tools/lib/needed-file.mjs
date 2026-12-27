@@ -158,7 +158,12 @@ export function keptPaid(file, what, at, read = (bytes) => bytes) {
 
 /** keptPaid() for a record kept as JSON. */
 export const keptJson = (file, what, at) => keptPaid(file, what, at,
-  (bytes) => parseJson(bytes.toString('utf8')));
+  (bytes) => {
+    const got = parseJson(bytes.toString('utf8'));
+    // null is what "not there" answers: a file holding it is not absent
+    if (got === null) throw new Error('it holds nothing');
+    return got;
+  });
 
 /** The order a kept file belongs to: the one named, else the nearest
  * above its folder, else the job folder itself. Null where neither says a
@@ -196,7 +201,9 @@ function keptRow(at, file, faults) {
   const found = orderOf(at);
   if (!found) return;
   try {
-    const matter = `kept:${path.basename(file)}`;
+    // the path below the order: two files of one name keep two rows
+    const home = found.file ? path.dirname(found.file) : found.dir;
+    const matter = `kept:${path.relative(home, path.resolve(file))}`;
     if (found.file) holdFor(found.file, found.job, faults, matter);
     else holdIn(found.dir, found.job, faults, matter);
   } catch {
