@@ -256,12 +256,18 @@ function passed(ctx, shelf) {
  * maker holds, is asked for again in its own place: the paid door waits
  * for it or collects it, never buys it twice. One the door has nothing of
  * never left: it was no make, so it is taken back and the cut counted.
- * (A take the door names by its piece is collected there all the same.) */
+ * One seen at the door once stays counted: a released take of the piece
+ * may since have gone out under its record. */
 function takeUp(ctx, shelf, at) {
-  if (underWay(ctx, at.n) || (at.open !== process.pid && alive(at.open))) {
+  const here = underWay(ctx, at.n);
+  if (here) {
+    at.seen = at.n;
+    ctx.part?.waiting?.put({ ...at });
+  }
+  if (here || (at.open !== process.pid && alive(at.open))) {
     at.owed = at.n;
     at.n -= 1;
-  } else {
+  } else if (at.seen !== at.n) {
     shelf.tried({ job: ctx.job.id, n: at.n, at: new Date().toISOString() });
     at.n -= 1;
     at.cuts = (at.cuts ?? 0) + 1;
