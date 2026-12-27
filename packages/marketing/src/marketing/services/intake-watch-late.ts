@@ -16,11 +16,11 @@ import { marketingChatRowName, marketingWatchInput }
   from "./intake-chat-watch";
 import { marketingWatchLang } from "./intake-watch-lang";
 import {
-  marketingSupportPassedBy, marketingSupportSay,
-  marketingSupportBlank, marketingSupportRead,
+  marketingSupportPassedBy, marketingSupportSay, marketingSupportBlank,
 } from "./support-words";
 import { marketingSupportLine } from "./support-asked";
 import { marketingHeldAlarm } from "./talks-held";
+import { marketingWatchSend } from "./intake-watch-sent";
 
 const PASSER = "account-manager";
 const WAITED = "The chat was handed to a person and the client still "
@@ -74,16 +74,6 @@ async function givingUp(env: Env, client: string, name: string,
   const w = await env.store.replace(client, "alarm",
     { ...got.record, figures }, got.version);
   if (!w.ok) throw new Error(w.message);
-}
-
-/** The person's own reply goes as written, and the hand-over is done. */
-async function ownWords(env: Env, c: Chat, words: string, by: string) {
-  const w = marketingSupportRead(words);
-  if (!w) return false;
-  const passed = marketingSupportPassedBy(w, marketingWatchLang(c.st), by);
-  const { late: _late, ...road } = c.st.safeRoad!;
-  return (await put(env, c, { ...road, passed },
-    passed[marketingWatchLang(c.st)])).ok;
 }
 
 /** A write the store would not take: told, and nothing more is bought. A
@@ -200,6 +190,7 @@ async function step(env: Env, ports: MarketingWatchAfter, c: Chat,
 export async function marketingWatchLate(env: Env,
   ports: MarketingWatchAfter, client: string,
   out: { acted: number; held: number; failed: number }) {
+  await marketingWatchSend(env, client, out);
   const l = await env.store.list(client, "intake-chat",
     (c) => !!c.safeRoad && !c.safeRoad.passed && !c.safeRoad.late?.stuck);
   if (!l.ok) throw new Error(l.message);
@@ -209,13 +200,8 @@ export async function marketingWatchLate(env: Env,
     // a declared end, or the person's own words, ends the matter
     const end = (await rowsOf(env, client, name))
       .map((x) => x.record.answer).find((a) => a?.reply !== undefined);
-    if (end?.reply?.do === "own-reply") {
-      if (await ownWords(env, c, end.words, end.by)) {
-        await mended(env, client, name, name);
-        out.acted += 1;
-      } else out.failed += 1;
-      continue;
-    }
+    // a person's own words are on their way, and ours are not wanted
+    if (end?.reply?.do === "own-reply") continue;
     if (end) {
       const road = st.safeRoad!;
       const done = await put(env, c, { ...road,

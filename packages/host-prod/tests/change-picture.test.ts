@@ -79,6 +79,23 @@ describe("a change that asks for a picture", () => {
     expect(t.counts()).toEqual([1, 1, 1]);
   }, 180_000);
 
+  it.each([
+    ["no JSON", { asks: undefined }],
+    ["an unknown ask", { asks: "maybe", pictures: ["hero.png"] }],
+  ] as const)("unusable (%s), then late: one row, no try burnt, one buy",
+    async (_n, pick) => {
+      const t = await world(pick);
+      await t.run(8);
+      expect(t.counts()).toEqual([0, 0, 0]);
+      expect(t.rows()).toEqual(["build-review/1"]);
+      // the good answer comes long after: nothing was used up meanwhile
+      t.s.say.pick = PICTURES;
+      await t.run(45);
+      expect((await t.w.rounds())[0]!.done).toBe(true);
+      expect(t.counts()).toEqual([1, 1, 1]);
+      expect(t.rows()).toEqual([]);
+    }, 180_000);
+
   it("go on, on a refused picture: one more buy", async () => {
     const t = await world(PICTURES);
     t.s.say.picture = "changes-asked";

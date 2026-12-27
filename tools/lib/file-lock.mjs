@@ -1,17 +1,25 @@
 // The one lock of every writer of a talk or order file (LEDGER 5dp), and of
 // a run. It is created already filled with its holder's mark: process id,
-// that process's start time and the machine's boot. A lock no living holder
-// is named by is free at once: dead, restarted, the pid now another
-// program's, or an empty or cut file. Never by age while the holder lives;
-// by age only for a holder on another host, who cannot be asked.
+// that process's start time, the machine's boot and the pid namespace. Only
+// a holder of this boot and namespace can be asked by its pid: it is never
+// robbed while it lives, and freed at once when it does not. Any other (a
+// second server, another container, a restart) is judged by its refresh,
+// freed only after its stamp is watched unchanged for `UNASKED_MS`:
+// the holder touches its lock every `BEAT_MS` for as long as it holds it,
+// from a thread of its own, so a run busy in a synchronous call keeps it.
+// An empty or cut file names nobody and is free.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { createHash, randomUUID } from 'node:crypto';
+import { Worker } from 'node:worker_threads';
 import { writeAtomic } from './atomic-write.mjs';
 
-/** How long a lock held on another host stands. */
-export const UNASKED_MS = 60_000;
+/** How often a holder touches its lock. */
+export const BEAT_MS = 15_000;
+/** How long a lock stands untouched before a holder that cannot be asked
+ * is taken for dead: several beats missed, never one. */
+export const UNASKED_MS = 4 * BEAT_MS;
 /** How long a writer waits for a lock before it says so and stops. */
 export const WAIT_MS = 30_000;
 
@@ -38,6 +46,14 @@ const BOOT = (() => {
   }
 })();
 
+const SPACE = (() => {
+  try {
+    return fs.readlinkSync('/proc/self/ns/pid');
+  } catch {
+    return undefined;
+  }
+})();
+
 const alive = (pid) => {
   try { process.kill(pid, 0); return true; } catch (e) {
     return e.code === 'EPERM';
@@ -56,22 +72,103 @@ function markIn(text) {
   }
 }
 
-/** True where the process of this host that left the mark still runs. */
-function living({ pid, start, boot }) {
-  if ((boot && BOOT && boot !== BOOT) || !alive(pid)) return false;
+/** True where a process here with the mark's pid and start still runs. */
+function living({ pid, start }) {
+  if (!alive(pid)) return false;
   const now = start && startOf(pid);
   return !now || now === start;
+}
+
+/** Whether the holder's pid means the same process here. A mark that names
+ * neither boot nor namespace is an older one of this host. */
+function askable({ host, boot, space }) {
+  const here = !host || host === os.hostname();
+  if (!boot && !space) return here;
+  return boot === BOOT && space === SPACE && (Boolean(BOOT) || here);
 }
 
 /** True where the lock at `file`, holding `text`, has no living holder. */
 function free(file, text) {
   const who = markIn(text);
   if (!who) return true;
-  if (who.host && who.host !== os.hostname()) {
-    const at = fs.statSync(file, { throwIfNoEntry: false })?.mtimeMs;
-    return at !== undefined && Date.now() - at > UNASKED_MS;
+  if (askable(who)) return !living(who);
+  // a mark from before namespaces, of a process seen living, is left alone
+  if (!who.space && who.boot === BOOT && who.start && living(who)) {
+    return false;
   }
-  return !living(who);
+  const at = fs.statSync(file, { throwIfNoEntry: false })?.mtimeMs;
+  return at !== undefined && unchangedMs(file, `${at}\n${text}`) > UNASKED_MS;
+}
+
+/** Where a watcher of this boot writes what it saw of `file`, and when. */
+export const seenBy = (file) => `${file}.seen-${(BOOT ?? 'here').slice(0, 8)}`;
+
+/** How long the stamp of `file` has stood unchanged while watched, on the
+ * machine's monotonic clock: no wall clock, the holder's or the watcher's,
+ * says anything of an age. Kept beside the lock, so that a watcher which
+ * runs once is followed by the next. */
+function unchangedMs(file, stamp) {
+  const now = process.hrtime.bigint();
+  let was;
+  try {
+    was = JSON.parse(fs.readFileSync(seenBy(file), 'utf8'));
+  } catch (e) {
+    if (e.code !== 'ENOENT' && !(e instanceof SyntaxError)) throw e;
+  }
+  if (was?.stamp === stamp && BigInt(was.at) <= now) {
+    return Number(now - BigInt(was.at)) / 1e6;
+  }
+  writeAtomic(seenBy(file), JSON.stringify({ stamp, at: String(now) }));
+  return 0;
+}
+
+// the refresh runs apart: a holder blocked in a synchronous call (a child
+// process, a long read) still touches its locks
+const BEATING = `const { parentPort, workerData }
+  = require('node:worker_threads');
+const fs = require('node:fs');
+const held = new Set();
+parentPort.on('message', ([on, file]) => (on ? held.add(file)
+  : held.delete(file)));
+// the first byte written over itself: the file system stamps the time
+const one = Buffer.alloc(1);
+setInterval(() => held.forEach((file) => {
+  try {
+    const fd = fs.openSync(file, 'r+');
+    try {
+      if (fs.readSync(fd, one, 0, 1, 0)) fs.writeSync(fd, one, 0, 1, 0);
+    } finally { fs.closeSync(fd); }
+  } catch { /* gone */ }
+}), workerData);`;
+let beater;
+const held = new Set();
+
+/** The refresher, started with every lock now held. One that ends unasked
+ * is started again: no lock is left unrefreshed. */
+function refresher() {
+  if (beater) return beater;
+  beater = new Worker(BEATING, { eval: true, workerData: BEAT_MS,
+    execArgv: [] });
+  beater.on('error', (e) => console.error(
+    `the lock refresher stopped, it is started again: ${e.message}`));
+  beater.on('exit', () => {
+    beater = undefined;
+    // a moment later, so that one that cannot start does not spin
+    if (held.size) setTimeout(refresher, 100).unref();
+  });
+  beater.unref();
+  for (const file of held) beater.postMessage([true, file]);
+  return beater;
+}
+
+/** For tests: ends the refresher as a fault would. */
+export const faultRefresher = () => beater?.terminate();
+
+function beat(on, file) {
+  const at = path.resolve(file);
+  if (on) held.add(at);
+  else held.delete(at);
+  refresher().postMessage([on, at]);
 }
 
 const beside = (file) => `${file}.${process.pid}.${randomUUID()}.new`;
@@ -106,6 +203,7 @@ function takeOver(file, mark) {
     const part = beside(file);
     fs.writeFileSync(part, mark);
     fs.renameSync(part, file);
+    fs.rmSync(seenBy(file), { force: true });
     console.error(`lock ${file} had no living holder: it is freed`);
     return true;
   } finally {
@@ -113,18 +211,31 @@ function takeOver(file, mark) {
   }
 }
 
-/** Takes the lock at `file` without waiting: its release, or null while
- * another holds it. A release gives back only its own lock. */
-export function tryLock(file) {
+/** The lock at `file` without waiting, not yet refreshed. */
+function take(file) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const token = randomUUID();
   const mark = JSON.stringify({ pid: process.pid, host: os.hostname(),
-    start: startOf(process.pid), boot: BOOT, token });
+    start: startOf(process.pid), boot: BOOT, space: SPACE, token });
   if (!create(file, mark) && !takeOver(file, mark)) return null;
   return () => {
     if (markIn(readOr(file))?.token === token) {
       fs.rmSync(file, { force: true });
     }
+  };
+}
+
+/** Takes the lock at `file` without waiting: its release, or null while
+ * another holds it. A release gives back only its own lock. The lock is
+ * refreshed for as long as it is held. */
+export function tryLock(file) {
+  const release = take(file);
+  if (!release) return null;
+  beat(true, file);
+  return () => {
+    beat(false, file);
+    fs.rmSync(seenBy(file), { force: true });
+    release();
   };
 }
 

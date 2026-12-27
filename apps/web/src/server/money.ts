@@ -4,7 +4,7 @@
 // with no tax line (LEDGER 4ru); a boosting line is passed on at cost
 // and carries a note that its tax treatment is for the accountant.
 // Nothing here says that anything is compliant with a tax rule.
-import { buildOrder, marketingPriceShown, storeBook, tierLinesFrom }
+import { buildOrder, marketingPriceShown, storeBook, tierLinesFrom, servicesOf }
   from "@payroll/marketing-signup";
 import type { MarketingPlanPeriod } from "@payroll/contract";
 import type { HostKit } from "./kit";
@@ -44,6 +44,8 @@ export type OrderView = { unpriced?: boolean; id: string;
   /** The service the order is for (sign-up's service id), where it
    * names one: the content order is `organic-social`. */
   service?: string; tier: string;
+  /** What it covers: that service, or those of its tier. */
+  services: readonly string[];
   state: string; lines: PricedLine[]; netFils: number;
   grossFils: number; creditFils: number; invoice?: string;
   paidAt?: string; cardInvoiceUrl?: string };
@@ -61,6 +63,7 @@ Promise<{ orders: OrderView[]; invoices: InvoiceView[] }> {
     orders: orders.filter((o) => !o.replacedBy).map((o) => ({ id: o.id,
       period: o.period, tier: o.tier,
       ...(o.service ? { service: o.service } : {}), state: o.state,
+      services: servicesOf(o),
       netFils: o.netFils,
       grossFils: o.grossFils, creditFils: o.creditFils,
       ...(marketingPriceShown(table, o) ? {} : { unpriced: true }),

@@ -6,6 +6,7 @@
 import { marketingClientLine } from "@payroll/contract";
 import { queueClientMessage } from "./client-messages";
 import { FREES, stoppedMatter } from "./team-matter";
+import { delayKey } from "./stops";
 import { timePhrase } from "./step-times";
 import type { JobEnv, JobState } from "./jobs";
 
@@ -54,7 +55,7 @@ export async function triage(e: JobEnv, client: string, s: JobState,
   await triageMatter(e, client, s, at);
   const w = wordsOf(s.job);
   await queueClientMessage(e, { client, kind: "delay", at,
-    key: `delay/${s.job}/${s.slot}`,
+    key: await delayKey(e, client, s.job, s.slot),
     en: marketingClientLine("delay.message-time",
       { what: w.en, time }).en,
     ar: marketingClientLine("delay.message-time",

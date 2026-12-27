@@ -76,6 +76,8 @@ export async function rewrite(r: AdsRun) {
         + "mark this done for one more try." : "";
       if (end) await tell(r, `rewrite-held/${id}/${c.rounds}`, say.held());
       // a matter of its own: an open one keeps its first words
+      // one row a stuck change: the last one takes the first's place
+      if (end) await clearMatter(r.e, key);
       await fileMatter(r.e, end ? `${key}/end` : key, { client: r.client,
         order: r.order, kind: "ads-held", at: r.at,
         reasons: [`The client asked for a `

@@ -18,6 +18,7 @@ import { inParallel } from './parallel.mjs';
 import { formOfWritten, PARALLEL } from './social-order-form.mjs';
 import { motionWords, takes } from './social-script-words.mjs';
 import { passedTakes } from './social-genfilm-prepared.mjs';
+import { pieceMade } from './social-order-design.mjs';
 import { fileApproval } from './social-script-approval.mjs';
 import { claimFaults } from './social-positioning.mjs';
 
@@ -106,7 +107,13 @@ async function month(k, c, o, n, at, firstDay, mix) {
     await k.keep(c, o, id, w);
     if (w.unmade) return { ...k.asPiece(id, w, { standIn: false },
       undefined), files: [], hook: hookOf(w) };
-    const r = await k.picture(c, o, id, w, people[i]);
+    const { got: r, failed } = await pieceMade(() => k.picture(c, o, id, w,
+      people[i]));
+    // it holds this piece alone: the others are made and shown
+    if (failed) {
+      return { ...k.asPiece(id, w, { standIn: false, files: [] }),
+        design: { failed }, hook: hookOf(w) };
+    }
     await k.samePicture(c, o, id);
     return { ...k.asPiece(id, w, r, undefined), hook: hookOf(w) };
   });
