@@ -2,7 +2,7 @@
 // loads tsx at its own entry, so plain `node` still runs it; the shared
 // files may not (tools/web-imports.test.mjs).
 import assert from 'node:assert/strict';
-import { execFile } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -52,16 +52,50 @@ test('every tool that reaches the talks loads tsx at its entry', () => {
   }
 });
 
-test('every such entry starts by hand', async () => {
+// the commands anyone is given: printed by a tool, or run by the flow, a
+// package script or CI
+const ROOT = path.join(TOOLS, '..');
+const SAID = /\bnode((?:[ \t]+--import[ =]tsx)?)[ \t]+tools\/([\w/.-]+\.mjs)/g;
+function commands() {
+  const out = new Map();
+  const files = execFileSync('git', ['ls-files', 'tools', 'packages', 'apps',
+    'org', '.github', 'docs/flow-map', 'package.json'], { cwd: ROOT,
+    encoding: 'utf8' }).split('\n').filter((f) => f
+    && !/\.test\.|\.(png|jpg|mp4|woff2?|ttf)$/.test(f));
+  for (const f of files) {
+    for (const m of read(path.join(ROOT, f)).matchAll(SAID)) {
+      const got = out.get(m[2]) ?? new Set();
+      out.set(m[2], got.add(m[1] ? 'tsx' : 'plain'));
+    }
+  }
+  return out;
+}
+
+/** 'tsx' or 'plain' as `f` is started, or '' where no command starts it.
+ * A plain command wins: whoever is given it must be able to run it. */
+function startedBy(f, said) {
+  if (BY_FLAG.includes(f) || f.startsWith('talk-probes/')) return 'tsx';
+  const got = said.get(f);
+  return got?.has('plain') ? 'plain' : got?.has('tsx') ? 'tsx' : '';
+}
+
+test('every entry starts by the command it is given', async (t) => {
+  const said = commands();
   const queue = entriesOf();
-  const dead = [];
+  const [dead, unstarted] = [[], []];
   await Promise.all(Array.from({ length: 8 }, async () => {
     while (queue.length) {
       const f = queue.shift();
-      const why = await dies(path.join(TOOLS, f), BY_FLAG.includes(f));
-      if (why) dead.push(`${f}: ${why.slice(0, 160)}`);
+      const how = startedBy(f, said);
+      if (!how) {
+        unstarted.push(f);
+        continue;
+      }
+      const why = await dies(path.join(TOOLS, f), how === 'tsx');
+      if (why) dead.push(`${f} (${how}): ${why.slice(0, 160)}`);
     }
   }));
+  t.diagnostic(`no command starts: ${unstarted.sort().join(' ')}`);
   assert.deepEqual(dead.sort(), []);
 });
 
