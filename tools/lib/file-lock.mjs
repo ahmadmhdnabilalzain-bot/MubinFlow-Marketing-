@@ -96,7 +96,19 @@ function free(file, text) {
     return false;
   }
   const at = fs.statSync(file, { throwIfNoEntry: false })?.mtimeMs;
-  return at !== undefined && Date.now() - at > UNASKED_MS;
+  return at !== undefined && nowBeside(file) - at > UNASKED_MS;
+}
+
+/** Now, as the file system of `file` stamps it: the clock of whoever looks
+ * may jump, and both ends of an age must be read off one clock. */
+function nowBeside(file) {
+  const probe = beside(file);
+  fs.writeFileSync(probe, '');
+  try {
+    return fs.statSync(probe).mtimeMs;
+  } finally {
+    fs.rmSync(probe, { force: true });
+  }
 }
 
 // the refresh runs apart: a holder blocked in a synchronous call (a child
@@ -107,8 +119,15 @@ const fs = require('node:fs');
 const held = new Set();
 parentPort.on('message', ([on, file]) => (on ? held.add(file)
   : held.delete(file)));
+// the first byte written over itself: the file system stamps the time
+const one = Buffer.alloc(1);
 setInterval(() => held.forEach((file) => {
-  try { fs.utimesSync(file, new Date(), new Date()); } catch { /* gone */ }
+  try {
+    const fd = fs.openSync(file, 'r+');
+    try {
+      if (fs.readSync(fd, one, 0, 1, 0)) fs.writeSync(fd, one, 0, 1, 0);
+    } finally { fs.closeSync(fd); }
+  } catch { /* gone */ }
 }), workerData);`;
 let beater;
 
@@ -164,8 +183,7 @@ function takeOver(file, mark) {
   }
 }
 
-/** The lock at `file` without waiting and without a refresh: for a hold
- * that waits for nothing. */
+/** The lock at `file` without waiting, not yet refreshed. */
 function take(file) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const token = randomUUID();
@@ -208,7 +226,7 @@ export function withFile(file, fn, wait = WAIT_MS) {
   if (mine.has(lock)) return fn();
   const until = Date.now() + wait;
   let release;
-  for (let ms = 2; !(release = take(lock)); ms = Math.min(ms * 2, 50)) {
+  for (let ms = 2; !(release = tryLock(lock)); ms = Math.min(ms * 2, 50)) {
     if (Date.now() >= until) {
       throw Object.assign(new Error(`${file} is held by process ${
         markIn(readOr(lock))?.pid ?? 'unknown'}: waited ${wait / 1000}s, `

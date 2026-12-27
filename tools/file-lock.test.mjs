@@ -123,3 +123,33 @@ test('a kill inside the lock lets the next one in', () => {
   assert.ok(fs.existsSync(`${file}.lock`), 'the dead one left its lock');
   assert.equal(withFile(file, () => 'in'), 'in');
 });
+
+test('a jump of the watcher\'s clock takes no refreshed lock', (t) => {
+  const file = at();
+  // a holder that cannot be asked, its lock just refreshed
+  fs.writeFileSync(file, JSON.stringify({ pid: 1, host: 'elsewhere',
+    boot: 'another', space: 'pid:[1]' }));
+  const real = Date.now;
+  t.after(() => { Date.now = real; });
+  Date.now = () => real() + 2 * UNASKED_MS;
+  assert.equal(tryLock(file), null);
+});
+
+test('a write lock held through a long call is refreshed too', async () => {
+  const file = at().replace('.lock', '.json');
+  const lock = `${file}.lock`;
+  const url = new URL('./lib/file-lock.mjs', import.meta.url).href;
+  const holder = spawn(process.execPath, ['--input-type=module', '-e',
+    `import { withFile } from '${url}';
+    import { spawnSync } from 'node:child_process';
+    withFile(${JSON.stringify(file)}, () => {
+      process.stdout.write('held');
+      spawnSync('sleep', ['60']);
+    });`], { detached: true });
+  await new Promise((r) => holder.stdout.once('data', r));
+  old(lock);
+  await new Promise((r) => setTimeout(r, BEAT_MS + 3000));
+  assert.ok(Date.now() - fs.statSync(lock).mtimeMs < BEAT_MS);
+  process.kill(-holder.pid, 'SIGKILL');
+  await new Promise((r) => holder.once('exit', r));
+});
