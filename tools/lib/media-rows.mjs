@@ -6,6 +6,7 @@ import { withFile } from './file-lock.mjs';
 import { byCommand, commandNow, handInWhy } from './hand-in.mjs';
 import { rowGone, rowOn } from './held-file.mjs';
 import { ruledStop } from './judge-talk.mjs';
+import { held } from './talk-ruling.mjs';
 import { atHome } from './talk-home.mjs';
 import { rowClosed } from './talk-row.mjs';
 import { ruledText } from './talk-state.mjs';
@@ -49,7 +50,7 @@ export function holdFor(a, talk, unlifted) {
     fileRow(a, talk.id, onFile(talk)
       ? `${talk.id} is held: ${fileSaid(talk)} ${byCommand(command(a))}`
       : handInWhy(talk, a.maker, command(a)), true);
-  } else if (talk && talk.state !== 'confirmed') {
+  } else if (talk && talk.state !== 'confirmed' && held(talk)) {
     fileRow(a, talk.id, `${talk.id} holds delivery: not yet confirmed`);
   }
 }
