@@ -46,7 +46,7 @@ useSpawn((_cmd, args) => {
   const file = args.indexOf('--system-prompt-file');
   const system = file >= 0 ? fs.readFileSync(args[file + 1], 'utf8')
     : args[args.indexOf('--system-prompt') + 1];
-  p.stdin = { end: (line) => {
+  p.stdin = Object.assign(new EventEmitter(), { end: (line) => {
     sent.push([system, ...JSON.parse(line).message.content
       .filter((b) => b.text).map((b) => b.text)].join('\n'));
     queueMicrotask(() => {
@@ -56,7 +56,7 @@ useSpawn((_cmd, args) => {
         modelUsage: { [alias]: {} } })}\n`);
       p.emit('close', 0);
     });
-  } };
+  } });
   return p;
 });
 

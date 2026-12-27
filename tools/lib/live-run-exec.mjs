@@ -21,7 +21,7 @@ export function standIn(state) {
     const p = new EventEmitter();
     p.stdout = new EventEmitter();
     p.stderr = new EventEmitter();
-    p.stdin = { end(sent) {
+    p.stdin = Object.assign(new EventEmitter(), { end(sent) {
       setImmediate(() => {
         p.stdout.emit("data", `${JSON.stringify({ type: "result",
           result: state.text + standInBar(sent),
@@ -30,7 +30,7 @@ export function standIn(state) {
           modelUsage: { [state.model]: {} } })}\n`);
         p.emit("close", 0);
       });
-    } };
+    } });
     return p;
   };
 }

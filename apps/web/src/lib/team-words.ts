@@ -28,6 +28,8 @@ export const KINDS: Record<string, L> = {
     + "اقرأوها وردوا عليها يدوياً"),
   "comment-unread": l("A client's comment could not be read",
     "تعذرت قراءة تعليق من العميل"),
+  "reading-missed": l("A reading of figures has failed for a day",
+    "قراءة الأرقام متعثرة منذ يوم كامل"),
   triage: l("A job gave up or ran slow. Read what was recorded",
     "مهمة توقفت أو تأخرت. اقرأوا ما سُجل"),
   "schedule-config-fault": l("The settings of a scheduling order cannot "
