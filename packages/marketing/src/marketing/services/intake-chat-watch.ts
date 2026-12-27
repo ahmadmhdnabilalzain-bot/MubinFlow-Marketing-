@@ -3,6 +3,7 @@
 // back to the chat agent once, with the reason; refused again, or a
 // client that is lost or angry, takes the safe road: one honest line,
 // nothing sold, nothing charged, a record and a notice to our team.
+import { marketingWatchLang } from "./intake-watch-lang";
 import {
   MARKETING_SIGNUP_SERVICES,
   type MarketingIntakeChatState, type MarketingIntakeService,
@@ -120,7 +121,9 @@ export function marketingSafeRoadRow(store: MarketingStore,
   const said = st.turns.filter((t) => t.from === "client").at(-1)?.text;
   const name = marketingChatRowName(st);
   return marketingHeldAlarm(store, st.client, name, "your chat with us",
-    marketingShown(`${name}: a person has this chat. Why: ${road.reason}. `
-      + `The client wrote: ${said ?? ""}`, 400), road.at, "chat", undefined,
+    marketingShown(`${name}: a person has this chat.`
+      + (marketingWatchLang(st) === "ar" ? " This client writes in Arabic."
+        : "") + ` Why: ${road.reason}. The client wrote: ${said ?? ""}`, 400),
+    road.at, "chat", undefined,
     undefined, undefined, undefined, st.order);
 }

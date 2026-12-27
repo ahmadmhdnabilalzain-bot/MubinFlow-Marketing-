@@ -28,11 +28,21 @@ const toSend = (a: MarketingAlarm) => a.kind === "talk-held"
 const ofChat = (a: MarketingAlarm, name: string) =>
   a.subject === name || a.subject.startsWith(`${name} `);
 
+const words2 = (words: string) => marketingSupportRead(words)
+  ?? { en: words.trim(), ar: words.trim() };
+
+/** Why these words cannot be a client's answer: they say nothing. */
+export function marketingAnswerUnsaid(words: string): string | undefined {
+  // each language written must say something
+  return words.split(/\r?\n\s*Arabic:/).every(marketingSpoken) ? undefined
+    : "this answer says nothing to the client: write the words they are "
+      + "to read; nothing was sent";
+}
+
 /** As typed: both languages where both were written, else the same words
  * to the client whatever their chat's language. */
 function said(st: MarketingIntakeChatState, words: string, by: string) {
-  const w = marketingSupportRead(words) ?? { en: words.trim(),
-    ar: words.trim() };
+  const w = words2(words);
   const passed = marketingSupportPassedBy(w, marketingWatchLang(st), by);
   return { passed, text: passed[marketingWatchLang(st)] };
 }
@@ -48,7 +58,7 @@ function stands(st: MarketingIntakeChatState, text: string, at: string) {
 async function send(env: Env, c: Chat, a: MarketingAlarm) {
   const { words, by, at } = a.answer!;
   const { passed, text } = said(c.record, words, by);
-  if (!marketingSpoken(text) || stands(c.record, text, at)) {
+  if (stands(c.record, text, at)) {
     return marketingOk({});
   }
   const road = c.record.safeRoad!;
@@ -72,6 +82,14 @@ async function close(env: Env, client: string, name: string) {
   }
 }
 
+async function reopen(env: Env, client: string, subject: string) {
+  const got = await env.store.get(client, "alarm", `talk-held/${subject}`);
+  if (!got.ok) throw new Error(got.message);
+  const { answer: _a, ...row } = got.record;
+  const w = await env.store.replace(client, "alarm", row, got.version);
+  if (!w.ok) throw new Error(w.message);
+}
+
 /** Every answered chat row of one client, sent and closed. */
 export async function marketingWatchSend(env: Env, client: string,
   out: Out): Promise<void> {
@@ -86,6 +104,11 @@ export async function marketingWatchSend(env: Env, client: string,
       ofChat(row, marketingChatRowName(c.record)));
     if (!chat) continue;
     try {
+      // never "sent": the row is opened to be answered again
+      if (marketingAnswerUnsaid(row.answer!.words)) {
+        await reopen(env, client, row.subject);
+        continue;
+      }
       const w = await send(env, chat, row);
       if (!w.ok) throw new Error(w.message);
       await close(env, client, marketingChatRowName(chat.record));

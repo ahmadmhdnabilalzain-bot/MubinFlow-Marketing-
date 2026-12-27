@@ -115,3 +115,46 @@ describe("a person's answer on a chat row", () => {
     expect(await x.got()).toBe(1);
   });
 });
+
+describe("an answer that says nothing", () => {
+  const NOTHING = ["...", "\u2014", "?", "false", '{"error":"x"}',
+    "?\nArabic: \u061F"];
+  it.each(NOTHING)("%s is refused, and the row waits", async (words) => {
+    const x = await handed();
+    const got = await x.press(words);
+    expect(got.ok).toBe(false);
+    expect(!got.ok && got.why).toContain("says nothing");
+    await x.tick();
+    const [row] = await x.rows();
+    expect(row!.closedAt).toBeUndefined();
+    expect(row!.answer).toBeUndefined();
+    expect((await x.press()).ok).toBe(true);
+    await x.tick();
+    expect(await x.got()).toBe(1);
+  });
+
+  it("already stored, it never closes the row", async () => {
+    const x = await handed();
+    await x.press();
+    const [row] = await x.rows();
+    const l = await x.store.get(C, "alarm", `talk-held/${row!.subject}`);
+    if (!l.ok) throw new Error(l.message);
+    await x.store.replace(C, "alarm", { ...l.record,
+      answer: { ...l.record.answer!, words: "..." } }, l.version);
+    await x.tick();
+    expect((await x.rows())[0]!.closedAt).toBeUndefined();
+  });
+});
+
+it("tells the person the client writes in Arabic", async () => {
+  const x = await handed();
+  const c = await x.chat();
+  const turns = [turn("client", "\u0643\u0645 \u0627\u0644\u0633\u0639\u0631"),
+    turn("agent", SAFE)];
+  const st = { ...c.record, turns, order: "o2" };
+  await marketingSafeRoadRow(x.store, st);
+  const row = (await x.rows()).find((r) => r.subject.includes("o2"));
+  expect(row!.figures).toContain("This client writes in Arabic.");
+  expect((await x.rows()).find((r) => r.subject.includes("o1"))!.figures)
+    .not.toContain("Arabic");
+});
