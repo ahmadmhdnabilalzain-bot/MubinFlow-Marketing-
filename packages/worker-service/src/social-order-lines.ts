@@ -4,7 +4,9 @@
 // shown once the group has its gate record (4me); until then the client
 // reads the English. A missing line or an unfilled slot throws, so no
 // message leaves with a hole in it.
-import { marketingClientLine } from "@payroll/contract";
+import {
+  MARKETING_ASK_IN_CHAT, marketingClientLine,
+} from "@payroll/contract";
 
 export type Words = { en: string; ar: string };
 
@@ -40,6 +42,14 @@ function dayIn(iso: string, lang: "en" | "ar"): string {
 
 const NAMED: Record<string, string> = { static: "post",
   carousel: "carousel", motion: "video", cinematic: "video" };
+
+/** A line about pieces left out, ending with where to ask (4qp). */
+export function leftOutLine(id: "not-included" | "delivery-missing",
+  gone: { form: string; day: string }[]): Words {
+  const line = socialLine(id, { list: missingNames(gone) });
+  const ask = marketingClientLine(MARKETING_ASK_IN_CHAT);
+  return { en: `${line.en} ${ask.en}`, ar: `${line.ar} ${ask.ar}` };
+}
 
 /** The pieces left out, as the client knows them. */
 export const missingNames = (gone: { form: string; day: string }[]) =>

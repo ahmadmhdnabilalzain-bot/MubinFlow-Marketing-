@@ -5,7 +5,8 @@ import { closeRows } from "./order-held";
 import { formOf } from "./social-calendar";
 import { endChange } from "./social-order-held";
 import { save, tell, type Ctx } from "./social-order-ctx";
-import { missingNames, socialLine } from "./social-order-lines";
+import { notWhole } from "./social-whole";
+import { leftOutLine } from "./social-order-lines";
 import type { PieceState, SocialPiece } from "./social-order-types";
 import type { HeldRow } from "./types";
 
@@ -25,6 +26,17 @@ export const partNote = (p: PieceState) =>
 export type Again = { plain: (p: PieceState) => SocialPiece;
   carry: (c: Ctx, p: PieceState) => Promise<unknown> };
 
+/** The piece's video job waits no longer: it is made, or left out. */
+async function videoJobOver(c: Ctx, piece: string) {
+  const at = `${c.client}/social-order:${c.order}:video:${piece}:`;
+  for (const { key, value } of await c.e.records.list<{ state: string }>(
+    "job-state", c.client)) {
+    if (key.startsWith(at) && value.state === "held") {
+      await c.e.records.put("job-state", key, { ...value, state: "done" });
+    }
+  }
+}
+
 /** The piece is not made: it leaves the set. The manager's reason stays
  * in the record; the client is told in our fixed words what is missing. */
 async function closeOff(c: Ctx, p: PieceState,
@@ -33,10 +45,11 @@ async function closeOff(c: Ctx, p: PieceState,
     day: p.day, why: p.reasons?.[0] ?? "", reason: a.words, by: a.by,
     at: c.at }];
   c.rec.pieces = c.rec.pieces.filter((x) => x.id !== p.id);
+  await videoJobOver(c, p.id);
   if (c.rec.stories) c.rec.stories = c.rec.stories.filter(
     (x) => x.id !== `${p.id}-story`);
-  await tell(c, `${p.id}/not-included`, "stage", socialLine("not-included",
-    { list: missingNames([{ form: formOf(p), day: p.day }]) }));
+  await tell(c, `${p.id}/not-included`, "stage", leftOutLine("not-included",
+    [{ form: formOf(p), day: p.day }]));
 }
 
 /** Acts on what was answered on the piece's row, if anything. */
@@ -72,6 +85,7 @@ export async function partAnswered(c: Ctx, p: PieceState, again: Again) {
     (e: unknown) => ({ film: { error: String((e as Error).message) } }));
   Object.assign(p, made, { check: "todo" });
   await again.carry(c, p);
+  if (!notWhole(p)) await videoJobOver(c, p.id);
   // a change that was held on it has now landed
   if (p.before && (p.check as string) === "passed") {
     delete p.before;

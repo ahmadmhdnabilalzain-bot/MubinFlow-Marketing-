@@ -24,14 +24,15 @@ import { resumeHeld, tellHold, carry, makeFirstSet, plain, releaseHeld, vetted }
 import { buyerSettled } from "./social-order-buyer";
 import { directionSettled } from "./social-direction";
 import { noted, readLeftOver } from "./social-order-comments";
-import { checkMade, makeNextPiece, makeScripted } from "./social-one-by-one";
+import { carryAndShow, checkMade, makeNextPiece, makeScripted }
+  from "./social-one-by-one";
 import {
   makeApproved, reopenScript, takeScriptAct, takeScriptComment, watchScripts,
   watchVideos,
 } from "./social-script";
 import { freeChange, hoursSince, reminderDue, silenceApproves }
   from "./social-order-rules";
-import { missingNames, socialLine } from "./social-order-lines";
+import { leftOutLine, socialLine } from "./social-order-lines";
 import { noteChange, promised } from "./social-promise";
 import {
   monthSilence, moveLate, showMonth, startMaking, watchWindow,
@@ -252,8 +253,7 @@ async function deliverAll(c: Ctx): Promise<JobResult> {
     ...(c.rec.notMade && { notMade: c.rec.notMade.map(({ id, form, day }) =>
       ({ id, form, day })) }) });
   await tell(c, "delivery", "stage", c.rec.notMade
-    ? socialLine("delivery-missing",
-      { list: missingNames(c.rec.notMade) })
+    ? leftOutLine("delivery-missing", c.rec.notMade)
     : socialLine("delivery"),
     `/client/messages/download/${encodeURIComponent(c.order)}/1`);
   await tell(c, "done", "stage", socialLine("done"));
@@ -346,8 +346,8 @@ async function one(c: Ctx) {
 /** The owner's test order (4wr): one piece, then the owner's word.
  * No month window, no silence, no slot moves. */
 async function oneByOne(c: Ctx, f: SocialFacts, was: boolean) {
-  await releaseHeld(c,
-    { change: async (p) => { await reviseOne(c, p); } });
+  await releaseHeld(c, { carry: carryAndShow,
+    change: async (p) => { await reviseOne(c, p); } });
   await checkMade(c);
   for (const a of await c.p.acts(c.client, c.order)) await takeAct(c, a);
   await makeScripted(c);
