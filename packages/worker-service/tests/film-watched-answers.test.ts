@@ -95,6 +95,42 @@ describe("watched, goes on", () => {
   });
 });
 
+describe("a held film never stays without an item", () => {
+  it("is open again after its action was away a moment", async () => {
+    const w = await held();
+    const a = await w.open();
+    const state = async (to: string) => {
+      const got: any = await w.s.get(w.client, "action", a.id);
+      await w.s.replace(w.client, "action",
+        { ...got.record, state: to } as never, got.version)
+        .then((r: any) => { if (!r.ok) throw new Error(r.message); });
+      await w.post();
+    };
+    await state("cancelled");
+    expect(await w.items()).toEqual([]);
+    await state("held");
+    expect(await w.items()).toHaveLength(1);
+  });
+
+  it("is not held by a render nobody released", async () => {
+    const w = await held();
+    expect(await w.answer("goes-on")).toBe("ok");
+    await w.final(2);
+    await w.pass(NEAR);
+    await w.pass(AFTER);
+    expect(await w.sent()).toBe(1);
+  });
+
+  it("can be watched though a newer render waits", async () => {
+    const w = await held();
+    await w.final(2);
+    await w.post();
+    expect(await w.answer("goes-on")).toBe("ok");
+    await w.pass(AFTER);
+    expect(await w.sent()).toBe(1);
+  });
+});
+
 describe("a second press, two at once, a stale page", () => {
   it("does nothing", async () => {
     const w = await held();

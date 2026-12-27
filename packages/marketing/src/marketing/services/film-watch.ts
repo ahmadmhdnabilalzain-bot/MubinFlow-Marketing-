@@ -153,6 +153,9 @@ export async function marketingFilmRounds(ports: Ports, client: string):
       }
       // already with its maker: the row only has to close
       const there = await marketingFilmVersion(tx, client, w.piece);
+      if (there === "unread") {
+        return marketingRefuse("failed", "the film cannot be read");
+      }
       if (there === w.version && !await toMaker(tx, client,
         { ...w, words: w.words! }, w.piece, day.date)) {
         return marketingRefuse("failed", "it could not be sent back");

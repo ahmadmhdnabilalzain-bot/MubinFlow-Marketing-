@@ -48,7 +48,15 @@ async function one(e: JobEnv, s: MarketingStoreOps, client: string,
     && await marketingAttentionHoldOf(s, client, a.item);
   const key = held ? `${prefix}${film.version}/${film.file}` : undefined;
   await closeOthers(e, prefix, key);
-  if (!key || await e.records.get(QUEUE, key)) return;
+  if (!key) return;
+  // one that was away comes back: a held film is never without its item
+  const was = await e.records.get<Item>(QUEUE, key);
+  if (was) {
+    if (was.status !== "open") {
+      await e.records.put(QUEUE, key, { ...was, status: "open" });
+    }
+    return;
+  }
   await e.records.put(QUEUE, key, { client, piece: a.id, ...film,
     seat: "account-manager", kind: "film-unwatched", status: "open", at,
     reasons: ["nobody has watched this film yet"],
