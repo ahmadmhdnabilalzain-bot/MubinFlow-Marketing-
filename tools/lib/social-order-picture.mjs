@@ -2,11 +2,10 @@
 // refusals: a carousel is not pictured without its slides, and a
 // stand-in is not a piece; a picture already paid for is used
 // again when the same prompt is asked, so a retry does not pay twice.
-import { writeAtomic } from './atomic-write.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { keptBytes } from './needed-file.mjs';
+import { boughtBytes, keepBought } from './needed-file.mjs';
 import { monitored } from './social-monitors.mjs';
 
 const BARE = 'the carousel was not made as slides';
@@ -30,17 +29,14 @@ const whole = (b) => (b.subarray(0, 4).toString('hex') === '89504e47'
 /** `paidFor(file, make)`: the real picture kept at `file`, else made and
  * kept; a stand-in is never kept. */
 async function paidFor(file, make) {
-  const had = keptBytes(file, 'kept picture');
+  const had = boughtBytes(file, 'kept picture', null);
   if (had && !whole(had)) {
     throw new Error(`unreadable: the kept picture ${file} cannot be read `
       + '(it is not whole)');
   }
   if (had) return { bytes: had, standIn: false };
   const r = await make();
-  if (!r.standIn) {
-    fs.mkdirSync(path.dirname(file), { recursive: true });
-    writeAtomic(file, r.bytes);
-  }
+  if (!r.standIn) keepBought(file, r.bytes);
   return r;
 }
 
@@ -52,11 +48,10 @@ function keptSeer(see, fileOf) {
   return see && (async (bytes, n, phone) => {
     const file = fileOf('screens', `${n} ${sha(bytes)}`)
       .replace(/png$/, 'json');
-    const had = keptBytes(file, 'kept screens record');
+    const had = boughtBytes(file, 'kept screens record', null);
     if (had) return JSON.parse(had);
     const found = await see(bytes, n, phone);
-    fs.mkdirSync(path.dirname(file), { recursive: true });
-    writeAtomic(file, JSON.stringify(found));
+    keepBought(file, JSON.stringify(found));
     return found;
   });
 }

@@ -13,27 +13,48 @@ const PARTS = [["design-deliverable", "video-deliverable"],
 
 type Part = typeof PARTS[number][number];
 
-/** Sends both parts back; empty where no maker can take either up. */
+/** The signed version that stands now, where the post's own has been
+ * replaced since. */
+async function current(s: MarketingStoreOps, client: string,
+  kinds: readonly string[], key: string | undefined) {
+  const l = await s.list(client, "document", (d) =>
+    kinds.includes(d.envelope.artifact) && d.key === key
+    && ["signed-off", "released"].includes(d.envelope.status));
+  return l.ok ? l.records.map((r) => r.record.envelope)
+    .sort((a, b) => b.version - a.version)[0] : undefined;
+}
+
+/** Sends both parts back; `lost` where a part of the post reached no
+ * maker. */
 export async function marketingPostToMaker(s: MarketingStoreOps,
   client: string, signer: MarketingSigner, today: string,
   post: { builtFrom: readonly { artifact: string; version: number }[] },
   key: string | undefined) {
-  const out = [];
-  for (const kinds of PARTS) {
-    const ref = post.builtFrom.find((b) =>
-      (kinds as readonly string[]).includes(b.artifact));
-    if (!ref) continue;
-    const of = { artifact: ref.artifact as Part, version: ref.version,
-      ...(key ? { key } : {}) };
+  const back = async (artifact: Part, version: number) => {
+    const of = { artifact, version, ...(key ? { key } : {}) };
     const had = await marketingFindDocument(s, client, of);
     const signOff = had.ok
       ? had.found.record.envelope.signOff : undefined;
     const r = await marketingReturnDocument(s, { client, signer, today,
       ...of, proof: "returned with a comment" });
-    if (r.ok) out.push({ ...of, ...(signOff ? { signOff } : {}) });
+    return r.ok ? { ...of, ...(signOff ? { signOff } : {}) } : undefined;
+  };
+  const returned = [];
+  let lost = false;
+  for (const kinds of PARTS) {
+    const ref = post.builtFrom.find((b) =>
+      (kinds as readonly string[]).includes(b.artifact));
+    if (!ref) continue;
+    let went = await back(ref.artifact as Part, ref.version);
+    if (!went) {
+      const now = await current(s, client, kinds, key);
+      if (now) went = await back(now.artifact as Part, now.version);
+    }
+    if (went) returned.push(went);
+    else lost = true;
   }
-  return out;
+  return { returned, lost };
 }
 
 export type MarketingGoneBack =
-  Awaited<ReturnType<typeof marketingPostToMaker>>;
+  Awaited<ReturnType<typeof marketingPostToMaker>>["returned"];

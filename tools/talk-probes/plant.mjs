@@ -261,7 +261,9 @@ export async function step(fn, read = () => '', again) {
     : String(await read(got) ?? '');
   if (again) {
     if (mode()?.startsWith('late')) seen.released += await released();
-    const due = quiet() || (stops() && process.argv[2] in ASKED_ON_CLOCK);
+    // TALK_NOWAIT: the list's own test leaves a listed kind unmoved
+    const due = quiet() || (stops() && !process.env.TALK_NOWAIT
+      && process.argv[2] in ASKED_ON_CLOCK);
     const back = due ? movedOn(11) : undefined;
     if (back) await swept();
     // where the tree has the clock's release (TALK_CLOCK=1), use it
