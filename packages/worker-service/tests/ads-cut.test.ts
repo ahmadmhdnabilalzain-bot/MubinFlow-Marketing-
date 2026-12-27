@@ -166,6 +166,23 @@ describe("a link or a plan failing on our side", () => {
       expect(later).toMatchObject({ waitingSince: back });
     });
 
+  it("a short outage takes only its own time from the client's days",
+    async () => {
+      const r = rig();
+      r.st.linked = [];
+      await r.pay();
+      await r.tick(START);
+      const real = r.ports.accounts.linked;
+      // down for one day, 25 days after the question
+      r.ports.accounts.linked = async () => { throw new Error("down"); };
+      await r.tick(at(25 * 24));
+      r.ports.accounts.linked = real;
+      await r.tick(at(26 * 24));
+      const [f] = await adsOrderWatch(r.records, async () => [ORDER])
+        .facts(C);
+      expect(f).toMatchObject({ waiting: true, waitingSince: at(24) });
+    });
+
   it("a plan with no specialist joined has its row too", async () => {
     const r = rig({ form: { ...FORM, platforms: [{ platform: "youtube",
       adAccount: null }] } as never });

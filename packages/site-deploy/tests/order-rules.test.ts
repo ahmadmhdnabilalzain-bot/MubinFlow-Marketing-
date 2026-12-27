@@ -68,7 +68,9 @@ describe("4rg: thirty days of silence after payment closes the order",
         // 4me: Arabic only once its group has a gate record; until then
         // the client reads the English in its place
         // 30 days counted from our question, never from the payment
-        expect(closing?.en).toContain("30 days since we asked");
+        expect(closing?.en).toMatch(new RegExp("We asked you to .+ on "
+          + "\\d{1,2} [A-Z][a-z]+ \\d{4} and have not heard back for 30 "
+          + "days, so we have closed this order"));
         expect(marketingClientArabicShown("order-notes")
           && !marketingClientLineHeld("order-notes.closed")
           ? /[\u0600-\u06FF]/.test(closing?.ar ?? "")

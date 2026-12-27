@@ -89,7 +89,8 @@ async function closeIfSilent(env: MarketingJobEnv, f: OrderFacts,
   // no order is closed while a talk between agents is not confirmed
   if (await marketingTalkHold(env.store, client, f.job) !== null) return s;
   const r = await note(env, f, client, `${f.order}/closed`,
-    "order-closed", NOTES.closed, "Order closed: 30 days of silence "
+    "order-closed", NOTES.closed(f.owes ?? OWES_WORDS, f.waitingSince),
+    "Order closed: 30 days of silence "
     + "since the client was asked, no refund");
   if (!r.ok) return s;
   if (f.job && !await closeJob(env, client, f.job)) return s;
