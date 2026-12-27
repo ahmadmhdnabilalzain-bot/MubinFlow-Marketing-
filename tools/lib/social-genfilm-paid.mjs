@@ -12,6 +12,7 @@ import { keptJson, paidFile, paidPrint } from './needed-file.mjs';
 import { openCall } from './paid-job.mjs';
 import { asking } from './paid-asks.mjs';
 import { NO_ANSWER } from './picture-identity.mjs';
+import { STOPPED, stoppedNow } from './stop-look.mjs';
 import { atPlace } from './paid-place.mjs';
 import { alone, letGo, saveWhole } from './paid-jobs.mjs';
 import { countDoor } from './social-genfilm-calls.mjs';
@@ -115,6 +116,7 @@ export function paidOnce(d, dir, id = 'film') {
         letGo(had.paidRecords);
         return answerOf(had);
       }
+      if (await stoppedNow()) throw new Error(STOPPED);
       // the same shot, whatever its words: they are rewritten on a retry
       // the real doors count their own sends (paid-call.mjs)
       const ask = d.counted ? NONE : asking(path.join(dir, 'paid'),
@@ -150,7 +152,9 @@ export function paidOnce(d, dir, id = 'film') {
         // a lost answer is looked up, not bought again
         // only a provider's no counts: a look, a wait and a lost send
         // are not tries of the ask (paid-call.mjs)
-        if (openCall(e)) ask.unsent(); else ask.failed(e);
+        if (openCall(e) || String(e?.message).includes(STOPPED)) {
+          ask.unsent();
+        } else ask.failed(e);
         const change = args.release
           && (e.state === 'lost' || NO_ANSWER.test(e.message))
           && memo.unmend(args.release);

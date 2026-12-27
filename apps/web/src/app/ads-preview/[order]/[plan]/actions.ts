@@ -66,7 +66,8 @@ export async function changeAd(f: FormData) {
 
 export async function approveBudget(f: FormData) {
   return act(f, "money", (plan) => ({ kind: "approve-money", plan,
-    totalAed: Number(text(f, "total")) }));
+    totalAed: Number(text(f, "total")),
+    ...(f.has("shown") ? { shown: text(f, "shown") } : {}) }));
 }
 
 /** Which of our own sentences says why the words were not taken. */

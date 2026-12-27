@@ -10,6 +10,10 @@ import type { MarketingClientMessage } from "@payroll/contract";
 import { marketingOk, type MarketingAnswer } from "../ports/common";
 import type { MarketingJobEnv } from "./job";
 import { marketingLogIn } from "./job";
+import { marketingSupportHash } from "./support-words";
+import {
+  MARKETING_LIVE_CHAT, marketingAboutMessage, marketingTalkShut,
+} from "./talk-door";
 
 /** What a channel is handed: one message, in both languages. */
 export type MarketingOutgoing = { id: string; client: string;
@@ -87,8 +91,15 @@ export async function marketingSendQueued(env: MarketingJobEnv,
   for (const { record: m } of all.records) {
     if (m.direction !== "out" || m.state !== "queued"
       || have.has(`${m.id}/sent`)) continue;
+    // the line that says the owner will answer, after they have
+    if (await answeredSince(env, m)) continue;
     const addr = m.to ?? to;
-    if (addr === null) { out.held.push(m.id); continue; }
+    if (addr === null || !await asPassed(env, m)
+      || (!MARKETING_LIVE_CHAT.includes(m.reason) && await marketingTalkShut(
+        env.store, client, marketingAboutMessage(m)))) {
+      out.held.push(m.id);
+      continue;
+    }
     const r = await channel.send({ id: m.id, client, to: addr,
       subject: SUBJECTS[m.reason] ?? SUBJECT, en: m.text.en, ar: m.text.ar,
       reason: m.reason });
@@ -98,6 +109,26 @@ export async function marketingSendQueued(env: MarketingJobEnv,
     out.sent.push(m.id);
   }
   return marketingOk(out);
+}
+
+async function answeredSince(env: MarketingJobEnv,
+  m: MarketingClientMessage) {
+  if (m.reason !== "support-reply") return false;
+  const r = await env.store.list(m.client, "support-reply",
+    (x) => x.message === m.id && x.passed?.decision !== undefined);
+  const od = r.ok ? r.records[0]?.record.passed?.decision : undefined;
+  return od !== undefined && (await env.store.get(m.client, "owner-answer",
+    od.replace(/^od-/, "oa-"))).ok;
+}
+
+/** A support reply is sent only in the very words a record passed,
+ * checked by their hash at the moment of sending. */
+async function asPassed(env: MarketingJobEnv, m: MarketingClientMessage) {
+  if (m.reason !== "support-reply") return true;
+  const hash = marketingSupportHash(m.text);
+  const r = await env.store.list(m.client, "support-reply",
+    (x) => x.message === m.id && x.passed?.hash === hash);
+  return r.ok && r.records.length > 0;
 }
 
 function fileSent(env: MarketingJobEnv, m: MarketingClientMessage):

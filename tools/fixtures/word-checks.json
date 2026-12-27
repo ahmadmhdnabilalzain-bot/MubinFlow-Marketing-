@@ -23,7 +23,9 @@
     "tools/lib/atomic-write.mjs: picks renders by their extension.",
     "tools/lib/card-preview.mjs: the words only name which screen a card",
     "promises; the refusal rests on whether that screen file is there:",
-    "a missing file is refused, never passed."
+    "a missing file is refused, never passed.",
+    "packages/contract/src/marketing-empty-words.ts: whether anything",
+    "was said at all (marks, markup, a bare value), not what it means."
   ],
   "files": [
     "tools/lib/page-review-talk.mjs",
@@ -47,6 +49,7 @@
     "packages/contract/src/marketing-art-creative-direction.ts",
     "packages/contract/src/marketing-art-website-brief.ts",
     "packages/contract/src/marketing-concept-card.ts",
+    "packages/contract/src/marketing-empty-words.ts",
     "packages/contract/src/marketing-motion-note.ts",
     "packages/contract/src/marketing-positioning-check.ts",
     "packages/contract/src/marketing-promises.ts",

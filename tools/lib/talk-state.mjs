@@ -26,7 +26,8 @@ export const passes = (v) => v.outcome === 'pass'
   && (v.talk === undefined || !unsettled(v.talk));
 
 /** The event filed where a manager takes a decision back. */
-export const TOOK_BACK = 'The manager took the earlier decision back.';
+// the engine's own words: only these let "stands" lift a ruling
+export const TOOK_BACK = 'the manager took the earlier decision back';
 
 /** Every word of the manager's in force, the answers to questions among
  * them. What was taken back, and the taking back, are left out once

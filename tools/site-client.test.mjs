@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import { approvalOrder, orderOf, WORD }
   from './fixtures/site-approval-order.mjs';
 import { openMakeHost, docOf } from './lib/make-host.mjs';
+import { file as filing } from './lib/visual-flow-filing.mjs';
 import { approveSiteDocs, askDocChange, siteDocsView }
   from './lib/site-client.mjs';
 
@@ -97,4 +98,33 @@ test('an empty note or a document not waiting is refused', async () => {
     { note: '  ', by, shown })).code, 'no-note');
   assert.equal((await askDocChange(file, 'measurement-plan',
     { note: 'x', by, shown })).code, 'not-ready');
+});
+
+test('under a new version the client reads what they signed, filed by '
+  + 'the flow', async () => {
+  const { file } = await approvalOrder();
+  const r = await approveSiteDocs(file,
+    { typed: WORD, by, shown: shownOf(siteDocsView(file)) });
+  assert.equal(r.ok, true);
+  const order = orderOf(file);
+  // the order's signed business read, which every make needs (4jz)
+  order.businessRead = { file: 'read.md', version: 1,
+    writtenBy: 'marketing-strategist', signedBy: 'account-manager' };
+  const w = await openMakeHost(file, order);
+  try {
+    const old = (await docOf(w, 'website-brief')).record;
+    const doc = { record: { envelope: { ...old.envelope, version: 2 },
+      body: { ...old.body, objective: 'NEW UNSEEN WORDS' } } };
+    const runs = [{ role: 'marketing-strategist', kind: 'make' },
+      { role: 'account-manager', kind: 'sign-off', status: 'signed-off' }];
+    await filing(w, file, order, 'website-brief', { doc, runs },
+      { row: { clientApproval: 'typed' } }, { agents: null,
+        write: (f, o) => fs.writeFileSync(f, JSON.stringify(o)) });
+  } finally { await w.close(); }
+  const d = siteDocsView(file).docs.find((x) =>
+    x.artifact === 'website-brief');
+  assert.equal(d.state, 'waiting');
+  assert.match(d.text, /NEW UNSEEN WORDS/);
+  assert.equal(d.approved.version, 1);
+  assert.doesNotMatch(d.approved.text, /NEW UNSEEN WORDS/);
 });

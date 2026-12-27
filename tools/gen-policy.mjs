@@ -156,6 +156,7 @@ function lifecycleRow(stage, a, id) {
     row.notLive = true;
   }
   row.cadence = a.cadence;
+  if (a.holds !== undefined) row.holds = a.holds;
   row.clientApproval = a.clientApproval;
   if (a.waivedBy !== undefined) row.waivedBy = a.waivedBy;
   row.release = a.release;

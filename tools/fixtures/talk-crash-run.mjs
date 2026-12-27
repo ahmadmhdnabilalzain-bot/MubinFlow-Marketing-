@@ -69,7 +69,8 @@ async function idea() {
     if (task.includes('<ideas>')) {
       paid(task.includes('again line') ? 'confirm' : 'open');
       return { text: JSON.stringify(task.includes('again line')
-        ? { pick: 1, why: 'true' } : { pick: 0, why: 'stale' }) };
+        ? { pick: 1, why: 'true', words: 'I take the first.' }
+          : { pick: 0, why: 'stale' }) };
     }
     const again = task.includes('took none');
     paid(again ? 'answer' : 'first');

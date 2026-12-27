@@ -5,7 +5,8 @@ import { MarketingEnvelope } from "./marketing-envelope";
 import { marketingSchemaFor } from "./marketing-registry";
 import { MarketingPeriod, MarketingWeek } from "./marketing-fields";
 import { MARKETING_LIFECYCLE } from "./marketing-lifecycle";
-import { MarketingClientId } from "./marketing-product-ids";
+import { MarketingClientId, MarketingSigner }
+  from "./marketing-product-ids";
 import { MarketingJobNumber } from "./marketing-product-job";
 import { marketingCopyByLanguage }
   from "./marketing-website-copy-languages";
@@ -87,6 +88,10 @@ export const MarketingStoredDocument = z.strictObject({
   key: z.string().regex(KEY).optional(),
   major: z.boolean().optional(),
   body: z.record(z.string(), z.unknown()),
+  /** The client's yes to a release held by an open talk: kept, never
+   * asked twice, and released by the next clock step once confirmed. */
+  releaseAsked: z.strictObject({ signer: MarketingSigner,
+    date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/) }).optional(),
 }).superRefine((d, ctx) => {
   const fail = (path: Path, message: string) =>
     ctx.addIssue({ code: "custom", path, message });

@@ -229,6 +229,9 @@ export function searchDoors(o: DoorOpts): SearchPorts {
       { role: talk.ruler!,
       system: RULING, task: JSON.stringify({ ...shown(set), seen,
         turns: turnsOf(talk) }) }))),
+    takeBack: marketingRuling(async (set, talk, question) => o.ask({
+      role: talk.ruler!, system: question,
+      task: JSON.stringify({ ...shown(set), turns: turnsOf(talk) }) })),
     have: async (who, talk) => receiptOf(await o.ask({ role: who,
       system: HAVE_FORM, task: talk.answer! })),
     store: async (order: SearchOrder, files) => {

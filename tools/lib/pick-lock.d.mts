@@ -1,13 +1,13 @@
 // Types of tools/lib/pick-lock.mjs, for the TypeScript that uses it.
 export type PickRecord = {
   client: string; jobNumber: string; pick: string; order: string[];
-  comments: string; by: { name: string; role: string };
+  comments: string; by: { name: string; role: string }; print?: string;
   firstAt: string; lockedAt: string; changes: number; at: string;
 };
 
 export type OrderPick = {
   pick: string; order: string[]; turnedDown: never[]; comments: string;
-  by: { name: string; role: "client" }; at: string;
+  by: { name: string; role: "client" }; at: string; print?: string;
 };
 
 export type TakenPick =

@@ -3,6 +3,7 @@
 // round, and a request outside the order is answered with the plain
 // line that it can be added as a new order. No price is set, quoted or
 // paid here. Loaded by file address.
+import { turnAnswers, turnSaying } from "../../../../tools/lib/turn-stop.mjs";
 import { secondSeat } from "./second-seat";
 import {
   marketingAdjustChat, marketingSceneChat, marketingSceneStateStore,
@@ -55,7 +56,7 @@ async function adjust(k: HostKit, seat: Seat, client: string,
   const g = await guardChange(k, seat, client, job, words);
   if (g) return g;
   const chat = marketingAdjustChat({ ports: k.ports,
-    agent: await agentOf(), heard,
+    agent: await agentOf(), heard, answers: turnAnswers, saying: turnSaying,
     second: await secondSeat() });
   // the call names its job, step and role: the door (4sk) needs them
   return withUsage({ job, step: "adjust-chat", role: "account-manager",
@@ -108,6 +109,7 @@ async function scene(k: HostKit, seat: Seat, client: string,
   const chat = marketingSceneChat({ ports: k.ports, agent,
     schema: marketingOrderSchema(order),
     state: marketingSceneStateStore(k.ports.store), heard,
+    answers: turnAnswers, saying: turnSaying,
     second: await secondSeat() });
   return withUsage({ job, step: "scene-chat", role: "account-manager",
     service: serviceOfJob(process.env["MF_JOBS_ROOT"], job) },
