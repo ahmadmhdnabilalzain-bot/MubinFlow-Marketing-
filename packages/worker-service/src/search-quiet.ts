@@ -20,6 +20,11 @@ export const unanswered = (e: unknown): boolean => {
   return f?.noAnswer === true || Boolean(f?.held);
 };
 
+/** True where our key or credit was refused (seat-silence.mjs
+ * `accountFault`): no try is counted, the team is told at once. */
+export const refused = (e: unknown): boolean =>
+  (e as { account?: unknown } | null)?.account === true;
+
 /** Counted from the first silence; a late run makes no missed asking up
  * (the job runner's rule, jobs.ts). */
 export function quieted(was: Quiet | undefined, step: string,

@@ -186,6 +186,18 @@ describe("a silent seat on a search order", () => {
     expect(await open(r)).toHaveLength(1);
   });
 
+  it("a refused key or credit is the team's item at once", async () => {
+    const r = rig("report", 40 * DAY, () => Object.assign(
+      new Error("credit balance is too low"), { account: true }));
+    await r.begin();
+    await r.run(0, 30 * MIN, MIN);
+    expect(r.asked).toHaveLength(1);
+    const o = await r.order();
+    expect(o.stuck).toContain("credit balance");
+    expect(o.attempts["monthly-report"]).toBeUndefined();
+    expect(await open(r)).toHaveLength(1);
+  });
+
   it("a real fault is still three tries and one matter", async () => {
     const r = rig("report", 40 * DAY, () => new Error("not a verdict"));
     await r.begin();
