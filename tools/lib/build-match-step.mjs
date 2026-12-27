@@ -24,6 +24,8 @@ import { buildAsked, buildRuled, buildTalks, matched, owedRuling,
   from './build-talk.mjs';
 import { loopConfig } from './gen-loop-config.mjs';
 import { fileHeld, rowGone } from './held-file.mjs';
+import { talksOn } from './order-talks.mjs';
+import { closeRefused } from './sent-back.mjs';
 import { unsettled } from './talk-state.mjs';
 import { ownerJudges } from './judge-by.mjs';
 import { unlisted } from './judged-runs.mjs';
@@ -354,6 +356,18 @@ async function stepped(ctx) {
   return compared(ctx);
 }
 
+/** A build that matches, and whose bytes no comparison refused, ends an
+ * older "stands" that lifted nothing, and takes its row. */
+function answeredBy(file, entry) {
+  const order = readOrder(file);
+  const refused = list(order.buildMatch).some((m) => m.verdict !== 'match'
+    && m.build?.sha256 === entry.build?.sha256);
+  if (entry.verdict !== 'match' || refused) return;
+  const { talks, save } = talksOn(file);
+  const ofBuild = (t) => t.id.startsWith('build-match/');
+  if (closeRefused(talks, ofBuild, entry.record, file)) save();
+}
+
 /** Compare, and repair what differs while a repair is left. */
 async function compared(ctx) {
   const { file, maker } = ctx;
@@ -361,6 +375,7 @@ async function compared(ctx) {
   for (;;) {
     const { entry, out } = await comparedOf(ctx);
     if (out) return { ...out, ...built };
+    answeredBy(file, entry);
     // nothing is left to buy: a build that differs is held as it stands
     if (spent(file) && entry.verdict !== 'match' && !passed(file)) {
       await anew(ctx);
