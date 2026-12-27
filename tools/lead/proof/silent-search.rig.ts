@@ -170,8 +170,9 @@ it("search order with one seat silent", async () => {
     const now = await order();
     if (now.done.includes("preview") && !now.done.includes(
       "client-approval")) {
-      await recordSearchAct(jobsEnv(h, w, "runner"), CLIENT, id,
+      const act = await recordSearchAct(jobsEnv(h, w, "runner"), CLIENT, id,
         h.time.iso(), { kind: "approve" });
+      if (!act.ok) say(`  approve refused: ${act.message}`);
     }
     const rows = (await listQueue(records)).filter((r: any) =>
       r.state === "open");
@@ -207,6 +208,8 @@ it("search order with one seat silent", async () => {
     delivered || "never"} paid-calls=${spawns}`);
   const end = await order();
   say(`DONE ${end.done.join(",")}`);
+  say(`CLOSED ${Boolean(end.closed)} log: ${end.log.filter((l: string) =>
+    l.startsWith("closed")).join("; ")}`);
   say(`FILES report=${Boolean(end.facts)} weekly=${
     end.weekly ? JSON.stringify(end.weekly).length : 0}`);
   for (const f of faults) say(`FAULT ${f}`);
