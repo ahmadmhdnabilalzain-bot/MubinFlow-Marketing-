@@ -29255,6 +29255,26 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/figures-learning.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** A piece held for a part that was never made: goOn ",
+    "makes it again. */"
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/intake-safe-road-row.",
+     "test.ts"
+    ],
+    [
+     "packages/marketing/tests/marketing/intake-watch-late-row",
+     "s.test.ts"
+    ]
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/finish-gate.ts",
    "rules": 1,
    "kinds": "all",
@@ -44726,7 +44746,7 @@
   },
   {
    "id": "packages/worker-service/src/social-order.ts",
-   "rules": 8,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "* so to the client, never dropped without a word. */ ⏎ * ",
@@ -44756,6 +44776,21 @@
    ]
   },
   {
+   "id": "packages/worker-service/src/social-remake.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// the answers come first: a long reason is cut, never ",
+    "they"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/worker-service/src/social-report-roi.ts",
    "rules": 2,
    "kinds": "all",
@@ -44770,7 +44805,7 @@
   },
   {
    "id": "packages/worker-service/src/social-script.ts",
-   "rules": 7,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "// days, 72 is 3; never for \"never\" or a regulated trade), ",
