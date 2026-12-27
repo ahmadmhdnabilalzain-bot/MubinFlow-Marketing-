@@ -8,6 +8,7 @@ set -o pipefail
   && node tools/pool.mjs ingest-generated \
   && node tools/pool.mjs ingest-changed) 2>&1 | tail -12 || echo "GENERATORS FAILED: read the lines above"
 npm run -s gen:text 2>&1 | tail -2 || echo "GEN:TEXT FAILED"
+node tools/arabic-queue.mjs 2>&1 | tail -1 || echo "ARABIC QUEUE FAILED"
 git add -A
 node tools/rules-register.mjs build 2>&1 | tail -1
 # the register writes a file the text generator also reads: once more
