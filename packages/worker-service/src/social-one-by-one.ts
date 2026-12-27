@@ -6,7 +6,8 @@
 import { runSlot } from "./jobs";
 import { save, tell, type Ctx } from "./social-order-ctx";
 import { makingLine, socialLine } from "./social-order-lines";
-import { closeRows } from "./order-held";
+import { closeRows, DONE }
+  from "./order-held";
 import { heldAnswered, piecePassed, raiseHeld }
   from "./social-order-held";
 import { carry } from "./social-order-make";
@@ -29,7 +30,7 @@ async function makeOne(c: Ctx, n: number, f: SocialFacts) {
   }
   if (!made.ok) return { ok: false as const, code: "failed" as const,
     message: made.message };
-  await closeRows(c.e, c.client, c.rec.talkHeld ?? [], "the step ran", c.at);
+  await closeRows(c.e, c.client, c.rec.talkHeld ?? [], DONE, c.at);
   delete c.rec.talkHeld;
   await piecePassed(c, c.rec);
   const p: PieceState = { ...made.piece, status: "held", stage: "first",

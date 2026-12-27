@@ -12,9 +12,11 @@ export const WHY = "A seat gave no confirmation.";
 /** The stand-in maker: held until released, then once as `after` says. */
 export function maker(after: After, order: string, matter: string) {
   const seen = { released: 0, tried: 0, made: 0 };
-  const held = () => ({ ok: false as const, code: "held" as const,
-    message: WHY, held: [{ order, matter, why: WHY,
-      at: "2026-12-07T09:00:00.000Z" }] });
+  /** Held; a seat silent again is asked on its clock. */
+  const held = (again = false) => ({ ok: false as const,
+    code: "held" as const, message: WHY, held: [{ order, matter, why: WHY,
+      at: again ? "2026-12-07T10:00:00.000Z" : "2026-12-07T09:00:00.000Z",
+      ...(again ? { clock: true } : {}) }] });
   const release = async () => { seen.released += 1; };
   /** `made` for a good run; else what the port answers or throws. */
   const run = <T>(made: () => T) => {
@@ -26,7 +28,7 @@ export function maker(after: After, order: string, matter: string) {
     if (seen.tried === 1 && after === "fails") {
       return { ok: false as const, message: "the maker failed" };
     }
-    if (seen.tried === 1 && after === "silent") return held();
+    if (after === "silent" && seen.released < 2) return held(true);
     seen.made += 1;
     return made();
   };

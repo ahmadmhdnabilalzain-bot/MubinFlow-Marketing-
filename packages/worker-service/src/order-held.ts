@@ -72,7 +72,9 @@ const paid = (row: HeldResult["held"][number]) => {
 
 /** A row closed because its step passed, or was stopped, is over for
  * good: a later fault is a new row. */
-const PASSED = ["the step ran", "the step ran past it",
+/** Why a row of work that ended well is closed. */
+export const DONE = "done: the new version was accepted";
+const PASSED = [DONE, "the step ran", "the step ran past it",
   "the piece passed", "stopped", "delivered", "settled"];
 const over = (a: MarketingAlarm) => a.answer?.reply?.do === "stop"
   || PASSED.includes(a.closedWhy ?? "");
@@ -263,23 +265,34 @@ export async function closeRows(e: JobEnv, client: string,
   }
 }
 
-/** A step of the order ran: an answered row that step held (or one that
- * names no step) is
- * over, so none stays open on work done. A failure leaves it for the next
- * step that runs; the step itself stands. */
+/** A step of the order ran: a row of that step (or one that names none)
+ * that a person ever answered is over, however often it was raised again,
+ * so none stays open on work done. A failure leaves it for the next step
+ * that runs; the step itself stands. */
 export async function closeAnswered(e: JobEnv, client: string,
   order: string, at: string, step?: string): Promise<void> {
   try {
     const l = await e.host.ports.store.list(client, "alarm", (a) =>
       a.order === order && a.subject.startsWith("run ")
-      && a.answer !== undefined && a.closedAt === undefined
+      && a.closedAt === undefined
+      && (a.answer !== undefined
+        || (a.history ?? []).some((h) => h.answer !== undefined))
       && (a.step === undefined || a.step === step));
     if (!l.ok) throw new Error(l.message);
     await closeRows(e, client, l.records.map((x) =>
-      ({ alarm: x.record.subject }) as Noted), "the step ran", at);
+      ({ alarm: x.record.subject }) as Noted), DONE, at);
   } catch (x) {
     logError(x, { client, job: "close-answered" });
   }
+}
+
+/** The one place a step that ended well closes its own rows: those it was
+ * held by, and those answered on the way. */
+export async function stepDone(e: JobEnv, client: string, order: string,
+  rec: Pick<OrderRecord, "held">, at: string, step: string): Promise<void> {
+  await closeRows(e, client, rec.held ?? [], DONE, at);
+  await closeAnswered(e, client, order, at, step);
+  delete rec.held;
 }
 
 /** Releases what was answered or is due, each once; true where nothing

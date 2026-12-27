@@ -5,13 +5,15 @@ import type { JobPorts } from "@payroll/marketing-worker-service";
 import { piece, stub } from "../../worker-service/tests/social-order-kit";
 import { AFTER, maker, walk, type After, type Wired }
   from "./answered-services-kit";
+import { CLIENT } from "./kit";
 
 vi.spyOn(console, "warn").mockImplementation(() => {});
 vi.spyOn(console, "error").mockImplementation(() => {});
 
 const logo = (after: After): Wired => async () => {
   const m = maker(after, "L-1", "logo");
-  const logoOrders = { orders: async () => ["L-1"],
+  const logoOrders = { orders: async (c: string) => (c === CLIENT
+    ? ["L-1"] : []),
     state: async () => (m.seen.made ? { step: "done", done: true }
       : { step: "concepts" }),
     maySpend: async () => ({ ok: true }), release: m.release,
@@ -27,6 +29,7 @@ const social = (month: boolean, after: After): Wired => async () => {
   const made = () => ({ ok: true as const,
     pieces: ["p1", "p2", "p3"].map((id) => piece(id)) });
   s.ports.release = m.release;
+  s.ports.orders = async (c) => (c === CLIENT ? ["o1"] : []);
   if (month) s.ports.makeSet = async () => m.run(made) as never;
   else s.ports.makeNext = async () => m.run(() => ({ ok: true as const,
     piece: piece("p1") })) as never;
@@ -43,8 +46,8 @@ describe.each(SERVICES)("%s: a released step", (name, service) => {
     process.stdout.write(`ROW ${name} | ${after} | first ${got.first} | `
       + `passes ${got.passes} | tried ${got.seen.tried} | made ${
         got.seen.made} | open ${got.open}\n`);
-    // it goes on by itself, or one open row says why not
+    // it goes on by itself, and work taken leaves no row open
     expect(got.first).toBe(1);
-    expect(got.seen.made ? got.open === 0 : got.open === 1).toBe(true);
+    expect([got.seen.made, got.open]).toEqual([1, 0]);
   }, 120_000);
 });

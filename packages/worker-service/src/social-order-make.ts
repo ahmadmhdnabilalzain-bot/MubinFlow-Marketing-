@@ -10,7 +10,8 @@ import {
   keepStory, save, show, tell, type Ctx,
 } from "./social-order-ctx";
 import { makingLine } from "./social-order-lines";
-import { closeRows, stopAsked, stoppedSince } from "./order-held";
+import { closeRows, stopAsked, stoppedSince, DONE }
+  from "./order-held";
 import {
   endChange, endedByStop, heldAnswered, piecePassed, raiseHeld,
 } from "./social-order-held";
@@ -199,7 +200,7 @@ export async function makeFirstSet(c: Ctx, f: SocialFacts):
       : await c.p.makeSet(c.client, c.order, count, c.at, c.rec.firstDay,
         c.rec.mix);
     if (!made.ok) return makeFailed(c, made);
-    await closeRows(c.e, c.client, c.rec.talkHeld ?? [], "the step ran",
+    await closeRows(c.e, c.client, c.rec.talkHeld ?? [], DONE,
       c.at);
     delete c.rec.talkHeld;
     await piecePassed(c, c.rec);

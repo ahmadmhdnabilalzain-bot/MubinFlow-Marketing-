@@ -23,7 +23,8 @@ import type { OrderState } from "./types";
 import {
   guarded, keep, tell, type OrderKind, type OrderRecord,
 } from "./order-kind";
-import { holdReleased, holdRun } from "./order-held";
+import { holdReleased, holdRun, stepDone }
+  from "./order-held";
 import { AFTER_TALK, unstuck, waitLasts } from "./order-stuck";
 export type { OrderKind, OrderRecord } from "./order-kind";
 
@@ -154,8 +155,8 @@ async function one(e: JobEnv, row: JobRow, k: OrderKind, client: string,
         await e.records.put(k.record, rk, rec);
         const r = await guarded(e, k, client, order, st.step, at,
           begin(e, k, client, order, st, at));
-        if (r.ok && rec.held) {
-          delete rec.held;
+        if (r.ok) {
+          await stepDone(e, client, order, rec, at, st.step);
           await e.records.put(k.record, rk, rec);
         }
         if (!r.ok) why = r.message;
