@@ -1,5 +1,6 @@
 // The guard of the legs that run one file at a time: a file over ten
-// minutes is named and fails the run.
+// minutes is named and fails the run, and files that share a kit are
+// each timed on their own.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -8,30 +9,37 @@ import path from 'node:path';
 import test from 'node:test';
 import { LONGEST_MS, tooLong } from './lib/long-files.mjs';
 
-const done = (file, ms, nesting = 0) => ({ type: 'test:complete',
-  data: { file, nesting, details: { duration_ms: ms } } });
+const summary = (file, ms) => ({ type: 'test:summary',
+  data: { file, duration_ms: ms } });
 
-test('a file is named by the sum of its tests, not by a subtest', () => {
+test('a file over ten minutes is named, the whole run is not', () => {
   assert.equal(LONGEST_MS, 600_000);
-  assert.deepEqual(tooLong([done('a', 400_000), done('a', 300_000),
-    done('b', 500_000), done('b', 500_000, 1)]), [['a', 700_000]]);
+  assert.deepEqual(tooLong([summary('a', 700_000), summary('b', 500_000),
+    summary(undefined, 1_200_000)]), [['a', 700_000]]);
 });
 
-test('the reporter names a long file and fails the run', () => {
+test('two files of one kit are each timed, and named by themselves', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'long-'));
-  const file = path.join(dir, 'slow.test.mjs');
-  fs.writeFileSync(file, "import t from 'node:test';\nt('w', () => "
-    + 'new Promise((r) => setTimeout(r, 50)));\n');
-  const reporter = path.join(dir, 'r.mjs');
+  const put = (name, text) => {
+    fs.writeFileSync(path.join(dir, name), text);
+    return path.join(dir, name);
+  };
+  put('kit.mjs', "import t from 'node:test';\nexport const k = (ms) => "
+    + "t('w', () => new Promise((r) => setTimeout(r, ms)));\n");
+  const slow = put('slow.test.mjs', "import { k } from './kit.mjs';\n"
+    + 'k(900);\n');
+  const quick = put('quick.test.mjs', "import { k } from './kit.mjs';\n"
+    + 'k(1);\n');
   const lib = new URL('./lib/long-files.mjs', import.meta.url).href;
-  fs.writeFileSync(reporter, `import { tooLong } from '${lib}';
+  const reporter = put('r.mjs', `import { tooLong } from '${lib}';
 export default async function* r(s) { const all = [];
-  for await (const e of s) if (e.type === 'test:complete') all.push(e);
-  yield tooLong(all, 10).map(([f]) => f).join(); }\n`);
+  for await (const e of s) if (e.type === 'test:summary') all.push(e);
+  yield tooLong(all, 800).map(([f]) => f).join(); }\n`);
   const env = { ...process.env };
   delete env.NODE_TEST_CONTEXT;
   const out = execFileSync(process.execPath, ['--test',
-    `--test-reporter=${reporter}`, '--test-reporter-destination=stdout',
-    file], { env, encoding: 'utf8' });
-  assert.equal(out, file);
+    '--test-concurrency=1', `--test-reporter=${reporter}`,
+    '--test-reporter-destination=stdout', quick, slow],
+  { env, encoding: 'utf8' });
+  assert.equal(out, slow);
 });
