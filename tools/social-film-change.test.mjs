@@ -1,0 +1,82 @@
+// A change or a repair of a video whose kept film cannot be read buys
+// nothing: the piece waits, one row names the file, the others go on.
+import { SEAT_YES } from './lib/seat-yes.mjs';
+import './lib/ts-load.mjs';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fakePorts, SPOKEN } from './lib/genfilm-fakes.mjs';
+
+const { socialSeams } = await import('./lib/social-order-seams.mjs');
+const { standInArabic } = await import('./lib/social-arabic.mjs');
+const { standInPng } = await import('./lib/social-pictures.mjs');
+const { rig, stub, act, piece } = await import(
+  '../packages/worker-service/tests/social-order-kit.ts');
+const AT = '2026-12-21T08:00:00Z';
+const film = { ...SPOKEN, shots: SPOKEN.shots.map((s) => ({ ...s,
+  seconds: 4 })) };
+const reel = (picture) => ({ kind: 'reel', platform: 'instagram',
+  day: '2026-12-24', picture, caption: { en: 'Coffee, ready by nine.' },
+  film });
+
+/** A made video, then its kept voice cast made unreadable. */
+async function broken() {
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'fc-'));
+  const log = [];
+  const asked = () => { log.push({ name: 'writer' });
+    return reel('Another counter at noon'); };
+  const seams = socialSeams({ arabicGate: standInArabic, base,
+    platform: 'instagram', jobsRoot: path.join(base, 'jobs'), job: 'gate',
+    genPorts: async () => fakePorts(log),
+    agents: { write: async () => [reel('A counter')], seat: async () =>
+      SEAT_YES, repair: async () => asked(), revise: async () => asked() },
+    pictures: async () => { log.push({ name: 'picture' });
+      return { bytes: standInPng(), standIn: false }; },
+    motion: { refusal: async () => [], render: async () => ({ ok: false }) },
+    describe: async () => ({ text: 'a film' }),
+    briefOf: async () => ({ languages: ['en'], business: 'K',
+      sector: 'cafe', goals: 'reach', tone: 'warm' }) });
+  const p = (await seams.makePlan('c', 'o1', 1, AT)).pieces[0];
+  const made = await seams.makeVideo('c', 'o1', p, p.script);
+  const file = path.join(base, 'pieces', 'c', 'o1', 'p1-voice-cast.json');
+  fs.rmSync(file);
+  fs.symlinkSync(file, file);
+  log.length = 0;
+  return { seams, log, p: { ...p, ...made } };
+}
+
+for (const [door, run] of [
+  ['a change', (s, p) => s.revise('c', 'o1', p, 'another counter')],
+  ['a repair', (s, p) => s.repair('c', 'o1', p, ['move it'])]]) {
+  test(`${door} of a video with an unreadable kept film buys nothing`,
+    async () => {
+      const { seams, log, p } = await broken();
+      const got = await run(seams, p);
+      assert.deepEqual(log, []);
+      assert.equal(got.film.unprepared, true);
+      assert.match(got.film.error, /unreadable: the kept film file .*cast/);
+      assert.deepEqual(got.files, p.files);
+    });
+}
+
+test('the host holds that piece on one row and shows the others',
+  async () => {
+    const s = stub({}, { count: 3 });
+    const r = rig(s);
+    await r.tick();
+    const held = 'unreadable: the kept film file /x/p1-voice-cast.json';
+    s.ports.revise = async (_c, _o, p) => ({ ...p,
+      film: { unprepared: true, error: held } });
+    act(s, { kind: 'comment', piece: 'p1', text: 'warmer' });
+    for (let n = 0; n < 4; n += 1) { r.hours(2); await r.tick(); }
+    const rows = (await Promise.all(['p1', 'p2', 'p3'].map((id) => r.rec.get(
+      'senior-queue', `demo-bakery/o1/${id}/held`)))).filter(Boolean);
+    assert.equal(rows.length, 1);
+    assert.deepEqual(rows[0].reasons, [held]);
+    const { pieces } = await r.state();
+    assert.equal(pieces[0].status, 'held');
+    assert.deepEqual(pieces.slice(1).map((x) => x.status),
+      [piece('p2'), piece('p3')].map(() => 'waiting'));
+  });
