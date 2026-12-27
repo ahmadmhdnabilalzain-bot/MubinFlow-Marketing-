@@ -318,7 +318,8 @@ test('a fault in any part is a fault', async () => {
     if (q.step !== 'met') return NO.door(q);
     const bad = /part 3 of 3/.test(q.task);
     return { costUsd: 0, model: 'judge-test', text: JSON.stringify({
-      met: !bad, words: bad ? 'The last price is wrong.' : 'Right.' }) };
+      met: !bad, seen: true,
+      words: bad ? 'The last price is wrong.' : 'Right.' }) };
   } };
   const { done } = await run(file, 9, last);
   assert.equal(done.ok, false);
@@ -344,7 +345,8 @@ test('the reader: 80 lines changed, the wrong one is line 70', async () => {
     if (q.step !== 'met') return NO.door(q);
     const bad = q.task.includes('+ Item 69 AED 999');
     return { costUsd: 0, model: 'judge-test', text: JSON.stringify({
-      met: !bad, words: bad ? 'Line 70 shows 999.' : 'Right.' }) };
+      met: !bad, seen: true,
+      words: bad ? 'Line 70 shows 999.' : 'Right.' }) };
   } };
   const { done } = await run(file, 9, finds);
   assert.equal(done.ok, false);

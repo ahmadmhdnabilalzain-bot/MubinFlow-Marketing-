@@ -27,7 +27,8 @@ async function eightPages(bad) {
     asks.push(shown);
     const met = !shown.some((n) => bad && n.includes(bad));
     return { costUsd: 0, model: 'judge-test',
-      text: JSON.stringify({ met, words: met ? 'Right.' : 'Page 7.' }) };
+      text: JSON.stringify({ met, seen: true,
+        words: met ? 'Right.' : 'Page 7.' }) };
   } };
   return { file, seats, asks };
 }
@@ -53,4 +54,63 @@ test('eight changed pages, all right: every one was shown', async () => {
       .filter(Boolean));
     assert.ok(views.size <= 6, [...views].join());
   }
+});
+
+/** Seats over `eightPages`: `say(names)` gives the reply to one ask. */
+const answering = (say) => ({ door: async (q) => (q.step !== 'met'
+  ? NO.door(q) : { costUsd: 0, model: 'judge-test',
+    text: say(q.files.map((f) => f.name), q) }) });
+const yes = (seen) => JSON.stringify({ met: true, seen, words: 'Right.' });
+const has = (names, page) => names.some((n) => n.includes(page));
+
+test('after a silence, the parts that passed are not paid again', async () => {
+  const { file } = await eightPages(null);
+  const asked = [];
+  let mute = true;
+  const seats = answering((names) => {
+    asked.push(names);
+    return mute && has(names, 'p7.html') ? '...' : yes(true);
+  });
+  assert.equal((await run(file, 9, seats)).done.code, 'not-connected');
+  const first = asked.filter((n) => has(n, 'p1.html')).length;
+  mute = false;
+  const o = read(file);
+  o.pageWaits.woken = true;
+  fs.writeFileSync(file, JSON.stringify(o));
+  assert.deepEqual((await run(file, 9, seats)).done, { ok: true });
+  assert.equal(asked.filter((n) => has(n, 'p1.html')).length, first);
+});
+
+test('no ask carries more than twenty pictures, none is left out', async () => {
+  const { file } = await eightPages(null);
+  const many = Array.from({ length: 25 }, (_, i) =>
+    `<details><summary>Q${i}</summary><p>A ${i}</p></details>`).join('');
+  fs.appendFileSync(path.join(path.dirname(file), 'build8', 'p1.html'), many);
+  const asks = [];
+  await run(file, 9, answering((names) => {
+    asks.push(names);
+    return yes(true);
+  }));
+  assert.ok(asks.length > 1);
+  assert.deepEqual(asks.map((n) => n.length).filter((n) => n > 20), []);
+  const opened = asks.flat().filter((n) => /p1\.html@1440 open /.test(n));
+  assert.equal(opened.length, 25);
+});
+
+test('every part met, none shows what was ruled on: not passed', async () => {
+  const { file } = await eightPages(null);
+  const tasks = [];
+  const { done } = await run(file, 9, answering((_n, q) => {
+    tasks.push(q.task);
+    return yes(false);
+  }));
+  assert.equal(done.ok, false, JSON.stringify(done));
+  assert.match(done.returns.join(), /no part shows what the ruling/);
+  assert.match(tasks[0], /part 1 of \d+/);
+});
+
+test('one part shows it, every part met: passed', async () => {
+  const { file } = await eightPages(null);
+  const seats = answering((names) => yes(has(names, 'p7.html')));
+  assert.deepEqual((await run(file, 9, seats)).done, { ok: true });
 });

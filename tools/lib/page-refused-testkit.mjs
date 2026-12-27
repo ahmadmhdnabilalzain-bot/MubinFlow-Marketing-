@@ -38,6 +38,7 @@ export const refuses = (met, asked = []) => ({ door: async (q) => {
   if (q.step === 'met') {
     asked.push(q);
     return { costUsd: 0, model: 'judge-test', text: JSON.stringify({ met,
+      seen: true,
       words: met ? 'The heading now says it.' : 'The same weakness.' }) };
   }
   return { costUsd: 0, model: 'judge-test',
