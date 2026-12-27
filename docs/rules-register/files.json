@@ -28339,6 +28339,22 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/ports/files-seal.ts",
+   "rules": 4,
+   "kinds": "all",
+   "words": [
+    "// profiles refuse one, so the file that is watched has to ",
+    "be the file ⏎ // that is sent. Picture and sound are ",
+    "copied, never encoded again. The"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/ports/files-use.ts",
    "rules": 1,
    "kinds": "all",
@@ -28361,11 +28377,9 @@
     "with room, so ⏎ /** The bytes of a file in pieces, so a ",
     "large file is never held"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/files-sealed.test.ts"
    ]
   },
   {
