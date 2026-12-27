@@ -187,6 +187,15 @@ for (const [name, spoil] of [
   });
 }
 
+for (const kind of ['fact', 'safety']) {
+  test(`one seat names ${kind}: nothing is lifted`, async () => {
+    const mood = [one(1, 'Flat', 'light')];
+    const got = await both('Flat.', mood, [one(1, 'Flat', kind)]);
+    assert.equal(got.lifted, false);
+    assert.equal(got.why, `a finding is ${kind}`);
+  });
+}
+
 const none = (n, quote) => ({ n, quote, faults: 'none' });
 for (const [lang, praise, flat] of [
   ['EN', 'The hook works well', 'The light is flat'],
