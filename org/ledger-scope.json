@@ -1290,6 +1290,9 @@
   "5eb": "lead",
   "5ee": "lead",
   "5eg": "lead",
+  "5ei": [
+   "website"
+  ],
   "5eh": "lead",
   "5ef": "lead",
   "5ed": "lead",
@@ -1832,6 +1835,10 @@
   ],
   "4ru": [
    "Show no VAT: no line, rate or wording."
+  ],
+  "5ei": [
+   "Give every website client the files and a PDF set-up guide for",
+   "every common host, whatever host they name; connect nothing."
   ],
   "4rx": [
    "Deliver the zip with the full delivery and a set-up guide for",

@@ -2877,3 +2877,5 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
 - 5ef: nothing new is started in step 2.
 - 5eg: nothing is added until each of the five tasks is confirmed to them.
 - 5eh: no new sub-session is opened until the owner says so.
+- 5ei: every website client gets the files and a PDF guide that covers every
+  common host, whatever host they name; we connect nothing.

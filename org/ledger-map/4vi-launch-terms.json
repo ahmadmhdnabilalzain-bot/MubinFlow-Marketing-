@@ -1834,6 +1834,15 @@
   "why": "done when each of the five tasks is confirmed with its proof"
  },
  {
+  "id": "5ei",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "packages/marketing/src/marketing/services/zip-guide.ts"
+  ],
+  "why": "the zip has the guide as pages; every host and the PDF are owed"
+ },
+ {
   "id": "5eh",
   "class": "rule",
   "grade": "partial",

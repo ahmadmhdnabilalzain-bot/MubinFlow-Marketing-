@@ -1660,6 +1660,19 @@
   "added": "2026-12-27"
  },
  {
+  "id": "5ei",
+  "grade": "partial",
+  "unit": "w-site-live",
+  "plan": [
+   "The zip goes to every client; then the guide in it is also a PDF."
+  ],
+  "files": [
+   "packages/marketing/src/marketing/services/zip-guide.ts"
+  ],
+  "due": "2026-12-29",
+  "added": "2026-12-27"
+ },
+ {
   "id": "5eh",
   "grade": "partial",
   "unit": "lead",

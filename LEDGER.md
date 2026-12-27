@@ -5833,3 +5833,13 @@ The owner's words are in
   allowance) and the opening of workers under 5eg. Step 2 is then closed
   from the written list with the fewest sessions.
   Rule: no new sub-session is opened until the owner says so.
+- **5ei** (2026-12-27) Owner, at 14:40 UTC, on a client with their own host:
+  "we said we won't connect with the host. What we will do is that we will
+  provide them the files and a PDF that is a guide of how to put it. And we
+  will cover all options. I mean, in the delivery, we will ask them, like,
+  where do you host it? If they have an existing website or not. If they
+  don't, then maybe we can do it on Cloudflare or something like that. I
+  mean, I don't want to get into that still, because that is just the last
+  part". Confirms 4qt, 4rz and 4rx; the Cloudflare thought is not decided.
+  Rule: every website client gets the files and a PDF guide that covers every
+  common host, whatever host they name; we connect nothing.
