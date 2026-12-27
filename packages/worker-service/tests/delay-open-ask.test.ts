@@ -42,10 +42,18 @@ const readBack = async (r: ReturnType<typeof rig>, order: string) =>
       corrections: [] });
 
 describe("an order with a question open to the client", () => {
-  it.each(Object.keys(ORDER_KINDS))("%s: our read-back waits", async (k) => {
+  it("website: nothing starts before the read-back is confirmed",
+    async () => {
+      const r = rig();
+      await readBack(r, "o1");
+      expect(await days(r, "website-order:o1")).toBe(0);
+    });
+
+  it.each(Object.keys(ORDER_KINDS).filter((k) => k !== "website-order"
+  ))("%s: work that runs is not silenced by the read-back", async (k) => {
     const r = rig();
     await readBack(r, "o1");
-    expect(await days(r, `${k}:o1`)).toBe(0);
+    expect(await days(r, `${k}:o1`)).toBeGreaterThan(0);
   });
 
   it("is found by its job number too", async () => {
