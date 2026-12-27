@@ -67,6 +67,7 @@ const picture = async ({ jobs }) => {
   const piece = path.join(dir, 'p1.png');
   const steps = pictureSteps({ dir: () => dir, standIns: false,
     make: (_c, _o, w) => pictureOrStandIn({ prompt: w.picture, job: JOB,
+      piece: 'p1',
       dir, ratio: '4:5', ask: seat, config: config(false),
       read: async () => ({ people: false, under21: false, why: '' }),
       look: async () => ({ ok: true }) }),

@@ -7,6 +7,8 @@
 // piece says so (`standIn`), the zip names the file `-standin`, and
 // the refusal is returned so the run can file it. `--pictures` of
 // tools/social-order-scenario.mjs runs this step again on its own.
+import { pieceAt } from './paid-piece.mjs';
+import { atPiece, placeNow } from './paid-place.mjs';
 import { paidJobsDir } from './paid-jobs.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -131,6 +133,9 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
     return peoplePicture({ prompt, ratio, job, dir, ...d });
   }
   let tooYoung;
+  const piece = d.piece ?? placeNow();
+  const open = [];
+  const filed = () => open.splice(0).forEach((p) => p.filed());
   try {
     const { claudeAsk } = await import('./claude-ask.mjs');
     const { withUsage } = await import('./usage.mjs');
@@ -148,9 +153,16 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
       // render is paid for (W-PLAN-TRACE, plan-picture.mjs)
       const bad = d.planCheck?.(plan) ?? [];
       if (bad.length) throw new Error(bad.join('; '));
-      return (d.render ?? render)({ prompt: plan, stage, ratio, job, dir,
-        planId, people: d.people, read: d.read })
-        .catch((e) => { if (e.underAge) tooYoung = e; throw e; });
+      const buy = () => (d.render ?? render)({ prompt: plan, stage, ratio,
+        job, dir, planId, people: d.people, read: d.read })
+        .catch((e) => { if (e.underAge) { tooYoung = e; filed(); }
+          throw e; });
+      if (!(piece && dir)) return buy();
+      // one name for the piece and make until it is filed (paid-piece.mjs)
+      const at = pieceAt(dir, `picture:${job}:${piece}:${ratio}:${
+        placeNow()?.split(':').at(-1)}`, prompt);
+      open.push(at);
+      return atPiece(at.place, buy, at.collecting);
     };
     const r = await generateWith({ actions: ACTIONS,
       id: `${job}:picture`, kind: 'picture',
@@ -168,6 +180,7 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
       d: { ...d, ask }, bytes: r.content });
     if (r.held) return { ok: false, why: 'review held (4ts)',
       record: r.record };
+    filed();
     // `asset(where)` is the made asset's record for the store
     // (marketingRecordAsset): model, route and this loop record's id
     return { ok: true, bytes: r.content, costUsd: r.costUsd,

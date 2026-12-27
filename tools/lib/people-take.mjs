@@ -1,7 +1,8 @@
 // One take through the five-step loop (LEDGER 4ty): draft (small),
 // review, adjust, final.
 import { createHash } from 'node:crypto';
-import { placeNow } from './paid-place.mjs';
+import { pieceAt } from './paid-piece.mjs';
+import { atPiece, placeNow } from './paid-place.mjs';
 import { unbanned } from './people-brief.mjs';
 import { ROLES } from './people-cast.mjs';
 import { meteredAsk } from './people-read.mjs';
@@ -27,16 +28,24 @@ export async function takeOf(o, { task, uploads, people = true,
   let sent;
   let refused;
   const open = [];
+  const piece = o.piece ?? placeNow();
+  const places = [];
+  const filed = () => places.splice(0).forEach((p) => p.filed());
   const render = async ({ plan, stage, planId }) => {
     const prompt = plan;
     // a final takes the size its largest use asks (people-size.mjs)
     const size = stage === 'final' ? o.finalSize ?? sizes.final
       : sizes[stage];
     sent = { prompt, size, model, planId };
-    const got = await renderPeople({ model, size, prompt,
+    const buy = () => renderPeople({ model, size, prompt,
       ratio, uploads, step: `social-people-${stage}`,
       planId: planId ?? o.planId, job, dir, d, work: o.work })
-      .catch((e) => { if (e.underAge) refused = e; throw e; });
+      .catch((e) => { if (e.underAge) { refused = e; filed(); } throw e; });
+    // one name for the piece and make until it is filed (paid-piece.mjs)
+    const at = piece && dir && pieceAt(dir, `take:${job}:${piece}:${ratio}:${
+      model}:${stage}:${placeNow()?.split(':').at(-1)}`, task);
+    if (at) places.push(at);
+    const got = await (at ? atPiece(at.place, buy, at.collecting) : buy());
     if (got.stored) open.push(got.stored);
     return { content: got.bytes, files: [{ name: 'picture.png',
       bytes: got.bytes }], note: 'the picture', costUsd: got.costUsd,
@@ -65,7 +74,10 @@ export async function takeOf(o, { task, uploads, people = true,
   const big = o.enlarge && { bytes: enlarge(r.content, o.enlarge),
     enlarged: { ...o.enlarge, from: sent.size, by: 'lanczos' } };
   // called once the take is on file: only then are its jobs let go
-  const stored = () => open.splice(0).forEach((done) => done());
+  const stored = () => {
+    open.splice(0).forEach((done) => done());
+    filed();
+  };
   return { ...sent, bytes: r.content, costUsd: r.costUsd,
     loop: r.record, stored, ...big };
 }
