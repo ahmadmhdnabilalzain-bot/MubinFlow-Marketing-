@@ -8,7 +8,7 @@ export const ROOT = new URL('../..', import.meta.url).pathname;
 const RUN = path.join(ROOT, 'tools/talk-probes/plant-run.mjs');
 const CASES = ['approval-seats', 'arabic-gate', 'hand-over', 'talk-shelf',
   'carried', 'brief-arabic', 'preview', 'field-repair', 'ideas',
-  'used'].map((n) => `ruled-${n}`);
+  'used', 'app-judging', 'copy-command'].map((n) => `ruled-${n}`);
 
 export const rows = () => [...JSON.parse(fs.readFileSync(path.join(ROOT,
   'org/talk-channels.json'), 'utf8')).channels
