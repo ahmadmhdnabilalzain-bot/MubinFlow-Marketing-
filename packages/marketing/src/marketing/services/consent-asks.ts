@@ -49,10 +49,11 @@ export async function marketingAskRow(store: MarketingStore,
   const whole = `${name}: asked twice. They wrote: ${said || "nothing"}. `
     + ask;
   const figures = whole.length <= MARKETING_ROW_ROOM ? whole
-    : `A picture: asked twice; their words are on the record. ${ask}`;
+    : `A picture: asked twice; their words are shown below. ${ask}`;
   const subject = marketingAskSubject(last);
   await marketingClientRow(store,
-      client, subject, figures, at);
+      client, subject, figures, at, said ? { words: said, at }
+        : undefined);
 }
 
 /** Files the row for every thing asked twice with no clear answer. */

@@ -7,8 +7,6 @@ import type { MarketingStore } from "../ports";
 /** `words` whole, where the client wrote some; `at`: when they acted. */
 export type MarketingAsked = { words?: string | undefined; at: string };
 
-const HISTORY = 50;
-
 function again(a: MarketingAlarm, figures: string,
   asked: MarketingAsked): MarketingAlarm {
   const { answer, closedAt, escalatedAt, escalatedTo, words, ...rest } = a;
@@ -18,7 +16,7 @@ function again(a: MarketingAlarm, figures: string,
   return { ...rest, figures, raisedAt: asked.at,
     answerBy: marketingAnswerBy(asked.at),
     ...asked.words ? { words: asked.words } : {},
-    askings: [earlier, ...a.askings ?? []].slice(0, HISTORY) };
+    askings: [earlier, ...a.askings ?? []] };
 }
 
 /** A settled row opens for what the client did after it was settled; an
@@ -26,7 +24,8 @@ function again(a: MarketingAlarm, figures: string,
 const isNew = (a: MarketingAlarm, figures: string, asked: MarketingAsked) =>
   a.closedAt !== undefined
     ? Date.parse(asked.at) > Date.parse(a.closedAt)
-    : a.words !== asked.words || a.figures !== figures;
+    : asked.words !== undefined
+      && (a.words !== asked.words || a.figures !== figures);
 
 /** False where there is no row yet: the caller files the first. */
 export async function marketingRowAsked(store: MarketingStore,

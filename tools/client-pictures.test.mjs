@@ -43,7 +43,8 @@ function standIn() {
   const up = (name, l) => ({ name, ref: put(name), read: true, look: l });
   const intake = path.join(dir, 'intake.json');
   fs.writeFileSync(intake, JSON.stringify({
-    signedAt: '2026-12-24T10:00:00.000Z', uploads: [
+    signedAt: '2026-12-24T10:00:00.000Z',
+    service: 'website', uploads: [
       up('roaster.png', look()),
       up('staff-list.png', look({ privateData: true,
         shows: 'names and pay of staff' })),
@@ -112,7 +113,8 @@ test('a look that cannot say of a face or a child files nothing',
     const made = standIn();
     const { dir, file, order } = made;
     fs.writeFileSync(order.intake.file, JSON.stringify({
-      signedAt: '2026-12-24T10:00:00.000Z', uploads: [
+      signedAt: '2026-12-24T10:00:00.000Z',
+    service: 'website', uploads: [
         { name: 'shop.png', ref: path.join(dir, 'roaster.png'),
           read: true, look: { shows: 'their shop front', own: true,
             sharp: true, privateData: false } }] }));
@@ -135,7 +137,8 @@ test('filing again reads the app\'s own store, and what was said there',
     const put = await r.host.ports.files.put(order.client,
       { purpose: 'other', bytes: new Uint8Array(PNG), extension: 'png' });
     await r.host.close();
-    fs.writeFileSync(order.intake.file, JSON.stringify({ uploads: [
+    fs.writeFileSync(order.intake.file, JSON.stringify({ service: 'website',
+      uploads: [
       { name: 'shop.png', ref: put.ref, read: true,
         at: '2026-12-24T09:00:00Z' }] }));
     const looker = async () => look();

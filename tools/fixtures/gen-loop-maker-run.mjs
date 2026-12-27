@@ -1,8 +1,13 @@
 // One process of the one-maker proof (gen-loop-one-maker.test.mjs): a
 // job's run whose judge never takes the thing, with random pauses. Each
 // vendor call is logged to `calls`. `hang`: the step it never returns
-// from, so that the test kills the run there.
+// from, so that the test kills the run there. The make is bought through
+// the paid door, as every real road's is: a job sent is collected.
 import fs from "node:fs";
+import path from "node:path";
+import { paidCall } from "../lib/paid-call.mjs";
+import { jobKey } from "../lib/paid-jobs.mjs";
+import { placeNow } from "../lib/paid-place.mjs";
 import { openGate } from "../lib/pre-make.mjs";
 import { generate } from "../lib/gen-loop.mjs";
 import { config, fakeModel, job } from "../lib/gen-loop-testkit.mjs";
@@ -35,12 +40,24 @@ const model = async (c) => {
   await stop(judged(c) ? "judge" : "seat");
   return fake(c);
 };
+// the vendor: `send` is the purchase, `look` the wait for its file
+const render = async () => {
+  const got = await paidCall({ jobs: path.join(dir, "paid-jobs"),
+    key: jobKey(placeNow()), piece: "the made thing", kind: "json",
+    send: async () => {
+      fs.appendFileSync(calls, `${process.pid}\n`);
+      return { job: `vendor-${process.pid}` };
+    },
+    look: async () => {
+      await stop("render");
+      return { state: "done", files: [Buffer.from("{}")] };
+    } });
+  if (got.state !== "done") throw new Error(got.why);
+  return { content: "made", model: "m", paidRecords: [got.record],
+    files: [{ name: "x.png", bytes: Buffer.from("x") }] };
+};
 await generate(job({ kind: "picture", madeBy: "web-developer",
   premakeConfig: openGate(), ...(words ? { task: words, place } : {}),
   ...(id ? { id } : {}) }), { config: config(false), model,
-  folder: { dir, job: "INT-one" }, render: async () => {
-    fs.appendFileSync(calls, `${process.pid}\n`);
-    await stop("render");
-    return { content: "made", model: "m",
-      files: [{ name: "x.png", bytes: Buffer.from("x") }] };
-  } }).then(() => console.log("delivered"), () => console.log("held"));
+  folder: { dir, job: "INT-one" }, render })
+  .then(() => console.log("delivered"), () => console.log("held"));

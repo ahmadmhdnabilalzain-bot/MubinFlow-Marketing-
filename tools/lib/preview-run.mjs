@@ -6,7 +6,7 @@
 // A prompt over the length is trimmed by code, never sent back; any
 // other refused prompt is written again once. A judge's fail is
 // remade once, the writer told only the two worst falls in plain
-// words. Two paid pictures ever, one more per express release
+// words. Two paid pictures ever, one more per person's own release
 // (paid-pictures.mjs); a passed one is kept by the print of all it was
 // made from and judged on. The last fail holds that concept with its
 // reasons and the run

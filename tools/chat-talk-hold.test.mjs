@@ -95,10 +95,38 @@ test('a silent checker: nothing sent until the clock asks it again',
     await assert.rejects(send(), /nothing is sent/);
     assert.equal(checker.calls, calls);
     age(dir, 11);
+    const before = checker.calls;
     assert.equal((await send()).text, 'the first answer');
-    assert.equal(checker.calls, calls + 1);
+    assert.equal(checker.calls, before + 1, 'a wake buys only the check');
     assert.equal(seen.checked.length, asked + 1);
   });
+
+test('ten wakes of a silent checker buy ten checks and nothing else',
+  async () => {
+    const { send, dir, checker } = await twice(true);
+    checker.silent = true;
+    await assert.rejects(send());
+    const before = checker.calls;
+    for (let n = 0; n < 10; n += 1) {
+      age(dir, 420);
+      await assert.rejects(send());
+    }
+    assert.equal(checker.calls, before + 10);
+  });
+
+test('a new message from the client is drafted anew', async () => {
+  const { dir, checker } = await twice(true);
+  const before = checker.calls;
+  const ask = async (a) => {
+    checker.calls += 1;
+    return { text: a.system?.startsWith('Review this') ? clean(a.task)
+      : 'a new answer', costUsd: 0, model: a.model };
+  };
+  const r = await chatAsk(ask, { ask, services: ['support'],
+    config: config(false), usage: { dir } })({ task: 'another question' });
+  assert.equal(r.text, 'a new answer');
+  assert.ok(checker.calls > before);
+});
 
 test('no folder to keep the talk in: nothing is bought or sent', async () => {
   let calls = 0;

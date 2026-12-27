@@ -46,7 +46,11 @@ export const MarketingClientChange = z.strictObject({
     z.strictObject({ type: z.literal("document"),
       artifact: MarketingArtifactId, version: z.number().int().min(1),
       period: MarketingPeriod.optional(),
-      key: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9-]{0,79}$/).optional() }),
+      key: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9-]{0,79}$/).optional(),
+      /** How it stood, to stand so again if a held maker's row is
+       * settled. */
+      was: z.strictObject({ status: MarketingEnvelope.shape.status,
+        signOff: MarketingEnvelope.shape.signOff }).optional() }),
   ]),
   /** What kind of revision a piece's change is (LEDGER 4ez, step 12):
    * a minor change, or a full rework. A document change has none. */

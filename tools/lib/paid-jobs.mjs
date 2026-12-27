@@ -12,6 +12,7 @@ import { crc32 } from 'node:zlib';
 import { tryLock } from './file-lock.mjs';
 import { heldRecord } from './paid-record.mjs';
 import { usageContext } from './usage.mjs';
+import { keptJson, keptPaid, paidFile } from './needed-file.mjs';
 
 /** How long a submit with no answer (so no job id) holds its work. */
 export const UNKNOWN_HOLD_MS = 24 * 3_600_000;
@@ -85,14 +86,6 @@ export function saveWhole(file, data) {
   const part = `${file}.${process.pid}.part`;
   fs.writeFileSync(part, data, { mode: 0o600 });
   fs.renameSync(part, file);
-}
-
-function read(file) {
-  try {
-    return JSON.parse(fs.readFileSync(file, 'utf8'));
-  } catch {
-    return null;
-  }
 }
 
 const NONE = { rec: null, held: false, busy: false, put() {}, drop() {},
@@ -191,11 +184,17 @@ const savedAt = (record, i) => path.join(path.dirname(record), 'paid',
 export const savePaid = (record, files) => files
   .forEach((f, i) => saveWhole(savedAt(record, i), f));
 
-/** The saved bytes, all `n` of them, or null. */
-export function savedPaid(record, n) {
-  const at = Array.from({ length: n }, (_v, i) => savedAt(record, i));
-  return at.every((f) => fs.existsSync(f))
-    ? at.map((f) => fs.readFileSync(f)) : null;
+/** The saved bytes, all `n` of them, or null. Null only where a file is
+ * not there; where the record says it was `bought`, gone is said aloud. A
+ * look that fails is thrown with its row: nothing is bought again. */
+export function savedPaid(record, n, bought = false) {
+  const at = { dir: path.dirname(record) };
+  const got = Array.from({ length: n }, (_v, i) => {
+    const file = savedAt(record, i);
+    return bought ? paidFile(file, undefined, at)
+      : keptPaid(file, 'saved paid file', at);
+  });
+  return got.includes(null) ? null : got;
 }
 
 /** Lets go of jobs whose bytes a piece's own record now holds: the record
@@ -204,7 +203,14 @@ export function savedPaid(record, n) {
  * run too, reads it, and the next take has its own name. */
 export function letGo(records = []) {
   for (const record of records) {
-    if (read(`${record}.json`)?.placed) continue;
+    // a record that cannot be read is kept, with its files
+    try {
+      if (keptJson(`${record}.json`, 'paid record',
+        { dir: path.dirname(record) })?.placed) continue;
+    } catch (e) {
+      if (!e.unreadable) throw e;
+      continue;
+    }
     fs.rmSync(`${record}.json`, { force: true });
     for (let i = 0; fs.existsSync(savedAt(record, i)); i += 1) {
       fs.rmSync(savedAt(record, i), { force: true });

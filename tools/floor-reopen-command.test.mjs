@@ -36,9 +36,14 @@ process.stdin.on('data', (d) => { got += d; }).on('end', () => {
   const at = a.indexOf('--system-prompt-file');
   const sys = (at > 0 ? fs.readFileSync(a[at + 1], 'utf8')
     : a[a.indexOf('--system-prompt') + 1]) + task;
-  const ids = [...sys.matchAll(/^- ([a-z0-9-]+-\\d+): /gm)].map((m) => m[1]);
+  const from = sys.lastIndexOf('### The points, by number');
+  const ids = [...(from < 0 ? '' : sys.slice(from))
+    .matchAll(/^- ([a-z0-9-]+-\\d+): /gm)].map((m) => m[1]);
   const bar = ids.length ? '\\n<bar>\\n' + ids.map((i) => i
-    + ': it does not apply to a confirmation').join('\\n') + '\\n</bar>' : '';
+    + (sys.includes('yes or no, and what you saw')
+      ? ': yes - nothing in a confirmation breaks it'
+      : ': it does not apply to a confirmation')).join('\\n')
+    + '\\n</bar>' : '';
   console.log(JSON.stringify({ type: 'result', result: text + bar, usage: {},
     is_error: false, total_cost_usd: 0, session_id: 's',
     modelUsage: { [model]: {} } }));

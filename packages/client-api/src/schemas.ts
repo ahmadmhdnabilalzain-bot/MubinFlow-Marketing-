@@ -139,6 +139,10 @@ export const Messages = z.strictObject({
 export type Messages = z.infer<typeof Messages>;
 export const MessageBody = z.strictObject({
   text: z.string().trim().min(1).max(WORDS_MAX.chat) });
+/** `shown`: the brief's `list`; left out, the list is asked again. */
+export const ApproveBody = z.strictObject({
+  shown: z.string().max(64).optional() });
+export const ConfirmBody = MessageBody.extend(ApproveBody.shape);
 /** A reply: `chat` and `job` name the chat; when absent, the chat
  * that takes a reply now. */
 export const ReplyBody = MessageBody.extend({
@@ -254,6 +258,8 @@ export const Brief = z.strictObject({
   make: z.array(z.string()), pages: z.array(z.string()),
   languages: z.array(z.string()), vision: z.string(),
   approvedAt: Stamp.nullable(),
+  /** The print of the list shown: confirm and approve send it back. */
+  list: z.string(),
 });
 export type Brief = z.infer<typeof Brief>;
 export const MoreBody = z.strictObject({

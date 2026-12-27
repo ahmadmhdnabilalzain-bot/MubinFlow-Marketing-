@@ -113,3 +113,15 @@ describe("a standing row", () => {
     expect(await marketingStandingRow(store, C, long, at(2))).toBe("rests");
   });
 });
+
+describe("a row's words", () => {
+  it("are never split inside a word", () => {
+    const text = "The client file is still missing from the order. "
+      .repeat(4).trim();
+    const shown = marketingShown(text, 80);
+    expect(shown.length).toBeLessThanOrEqual(80);
+    const kept = shown.split("…")[0]!;
+    expect(text.startsWith(`${kept} `)).toBe(true);
+    expect(shown).toContain("on record");
+  });
+});
