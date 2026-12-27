@@ -153,6 +153,12 @@ export function releaseTeamRow(matter, words, by) {
   });
 }
 
+/** A file that cannot be looked at holds no talk to reopen; its own
+ * reader says what is wrong with it. */
+const isFile = (file) => {
+  try { return fs.statSync(file).isFile(); } catch { return false; }
+};
+
 /** The talk files of `dir` a bare row of `matter` speaks for. */
 function filesFor(dir, matter) {
   const rows = new Set(openRows(path.join(dir, 'order.json'))
@@ -164,7 +170,7 @@ function filesFor(dir, matter) {
   };
   return fs.readdirSync(dir, { recursive: true })
     .map((name) => path.join(dir, String(name)))
-    .filter((file) => fs.statSync(file).isFile() && !theirs(file));
+    .filter((file) => isFile(file) && !theirs(file));
 }
 
 export function releaseHeld(dir, words, by, matter, clock) {
@@ -246,7 +252,7 @@ export async function releaseRow(orderFile, job, said, seats) {
   // a paid file released as gone may be bought once more
   if (!said.clock) {
     openRows(orderFile, job).filter((r) => r.matter === matter)
-      .forEach((r) => releasePaidFile(r.why ?? ''));
+      .forEach((r) => releasePaidFile(r.gone));
   }
   changeRows(orderFile, job, matter, (r) => {
     // a gate's row goes when the gate passes, never by words; the clock's

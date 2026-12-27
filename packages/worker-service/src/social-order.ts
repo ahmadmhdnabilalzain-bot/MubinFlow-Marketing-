@@ -119,6 +119,7 @@ async function reviseOne(c: Ctx, p: PieceState) {
   if (!("piece" in v)) throw new Error(`the change to ${p.id} did not `
     + `pass our own review: ${v.reasons.join("; ")}`);
   delete p.left;
+  delete p.talkHeld;
   Object.assign(p, next, v.piece, { status: "waiting", stage: "final",
     revised: roundsOf(p.revised) + 1 });
   keepStory(c.rec, p);
@@ -272,7 +273,7 @@ async function one(c: Ctx) {
     if (ran) c.out.push(ran);
     if (!c.rec.made) return;
   }
-  await releaseHeld(c);
+  await releaseHeld(c, { change: (p) => reviseOne(c, p) });
   // a piece made whose check never ended is checked again
   await checkMade(c, carry);
   await watchWindow(c);
@@ -294,7 +295,7 @@ async function one(c: Ctx) {
 /** The owner's test order (4wr): one piece, then the owner's word.
  * No month window, no silence, no slot moves. */
 async function oneByOne(c: Ctx, f: SocialFacts, was: boolean) {
-  await releaseHeld(c);
+  await releaseHeld(c, { change: (p) => reviseOne(c, p) });
   await checkMade(c);
   for (const a of await c.p.acts(c.client, c.order)) await takeAct(c, a);
   await makeScripted(c);

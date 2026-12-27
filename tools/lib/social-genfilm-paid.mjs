@@ -4,10 +4,10 @@
 // twice, however many runs. A new purchase needs a changed input, and the
 // call's record says which; the one exception is a shot the realism judge
 // refused, dropped to be made again (social-genfilm-refused.mjs).
+import { writeAtomic } from './atomic-write.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { writeAtomic } from './atomic-write.mjs';
 import { keptJson, paidFile, paidPrint } from './needed-file.mjs';
 import { openCall } from './paid-job.mjs';
 import { asking } from './paid-asks.mjs';

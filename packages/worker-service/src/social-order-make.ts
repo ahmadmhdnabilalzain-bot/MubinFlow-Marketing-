@@ -58,7 +58,9 @@ export async function vetted(c: Ctx, piece: SocialPiece): Promise<Verdict> {
   // a film held for its parts, from the first make, a change or a rework,
   // is held so: no seat is asked about it as an error
   const held = () => cur.film?.unprepared ? { unprepared: true,
-    reasons: [cur.film.error ?? "the film is not prepared"] } : undefined;
+    reasons: [cur.film.error ?? "the film is not prepared"],
+    // a kept file that cannot be read has rows: an alarm and a way out
+    ...(cur.film.rows ? { rows: cur.film.rows } : {}) } : undefined;
   for (let tries = 0; tries < 2; tries++) {
     const no = held();
     if (no) return no;
@@ -201,19 +203,31 @@ export async function resumeHeld(c: Ctx) {
 /** A held piece the seat now passes goes to the client. One held on a
  * talk waits for its alarm's answer and is then asked at once; any
  * other is asked again once a day, never every tick. */
-export async function releaseHeld(c: Ctx) {
+export async function releaseHeld(c: Ctx, again: {
+  change: (p: PieceState) => Promise<void> }) {
   for (const p of c.rec.pieces) {
+    const talk = p.talkHeld !== undefined;
+    // a film held for its parts waits for them; one with an alarm, on it
     const held = p.status === "held" && p.check !== "todo"
       && p.check !== "passed" && p.check !== "script"
-      && p.check !== "unprepared";
+      && (p.check !== "unprepared" || talk);
     if (!held) continue;
-    const talk = p.talkHeld !== undefined;
     if (talk && !await heldAnswered(c, p, () => save(c))) continue;
     if (!talk && p.checkedAt !== undefined
       && hoursSince(p.checkedAt, c.at) < RECHECK_HOURS) continue;
-    await rejudge(c, p);
+    if (p.check !== "unprepared") await rejudge(c, p);
+    else await remade(c, p, again);
     await save(c);
   }
+}
+
+/** A film whose kept file could not be read, answered or due: the change
+ * is made again, or the video is. */
+async function remade(c: Ctx, p: PieceState, again: {
+  change: (p: PieceState) => Promise<void> }) {
+  if (p.request !== undefined) return again.change(p);
+  delete p.talkHeld;
+  if (p.scripting) p.scripting.made = false;
 }
 
 async function rejudge(c: Ctx, p: PieceState) {
