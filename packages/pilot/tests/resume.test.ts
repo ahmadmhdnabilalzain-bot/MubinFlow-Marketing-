@@ -44,8 +44,15 @@ describe("a run killed and started again", () => {
       session: scripted() });
     if (!b.ok) throw new Error(b.message);
     const were = await running(b.pilot);
-    await drive(b.pilot, decisionsOf());
+    const first = await drive(b.pilot, decisionsOf());
     const held = await answerHeld(b.pilot, were);
+    // the operator is told who answers, not that nobody can
+    const said = first.lines.filter((l) => l.includes("is blocked"));
+    expect(said).toHaveLength(held.length);
+    for (const line of said) {
+      expect(line).toContain("waits for the Account Manager");
+      expect(line).not.toContain("Nobody on file can answer");
+    }
     const stop = await drive(b.pilot, decisionsOf());
     await ranOnce(b.pilot, held);
     await b.pilot.close();
