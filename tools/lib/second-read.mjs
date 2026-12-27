@@ -11,8 +11,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { modelOfAgent } from './seat-model.mjs';
-import { actOn, answered, finishTalks, judged, openOf, raise, readOpen,
-  waiting } from './approval-talks.mjs';
+import { actOn, answered, finishPiece, finishTalks, heldTalks, judged, openOf,
+  raise, readOpen, waiting } from './approval-talks.mjs';
+import { meetHandedBack } from './approval-back.mjs';
 import { handInWhy } from './hand-in.mjs';
 import { rowOn } from './held-file.mjs';
 
@@ -151,6 +152,34 @@ const runOf = (order, artifact, ask, save) => {
   atHome(run.talks, { on: order });
   return run;
 };
+
+/** The seat whose second read a released finding was met for: it reads the
+ * new piece. */
+export const secondReader = (order, artifact) => (order.talks ?? [])
+  .find((t) => t.id.startsWith(`second-read:${artifact}:`) && t.back
+    && t.acted)?.asker;
+
+/** The second read's talks as a `make` takes them up, before anything is
+ * bought: a finding a release handed back goes to the maker (`by`: `work()`
+ * is what stands, `make(words)` the maker's run), a silent seat is asked
+ * again where its time has come, and what still holds is said. */
+export async function takeUpRead(order, artifact, by, ask, save) {
+  if (!heldTalks(order.talks, artifact).length) return undefined;
+  const run = { ...runOf(order, artifact, ask, save), work: by.work,
+    rework: (_a, [words]) => by.make(words), rows: { on: order },
+    order: order.jobNumber ?? order.orderId,
+    now: () => new Date().toISOString() };
+  await meetHandedBack(run);
+  try {
+    await finishPiece(run);
+    return undefined;
+  } catch (e) {
+    if (e.name !== 'TalkHeld') throw e;
+    return `make-held: ${e.message}`;
+  } finally {
+    save();
+  }
+}
 
 /** Opens the talk: the seat waits to see its road taken. */
 export const openRead = (order, artifact, seat, maker, line, save) =>
