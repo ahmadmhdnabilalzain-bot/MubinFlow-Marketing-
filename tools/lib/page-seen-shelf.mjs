@@ -11,7 +11,7 @@ const here = (f) => fs.readFileSync(new URL(f, import.meta.url));
 export const LOOKER = ['./page-seen.mjs', './page-seen-read.mjs',
   './page-seen-states.mjs', './page-seen-code.mjs',
   './page-seen-effects.mjs', './page-seen-ground.mjs',
-  './page-seen-walled.mjs'];
+  './page-seen-walled.mjs', './page-seen-where.mjs'];
 const printOf = (files) => crypto.createHash('sha256')
   .update(files).update(LOOKER.map(here).join('\n')).digest('hex');
 
