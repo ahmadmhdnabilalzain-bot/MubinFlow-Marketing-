@@ -7,7 +7,7 @@ import { decideOnOrder } from '../lib/approval-gate.mjs';
 import { counted } from './calls.mjs';
 import { matrix } from './approval-kit.mjs';
 import fs from 'node:fs';
-import { reading, SAME, step } from './plant.mjs';
+import { makes, reading, SAME, step } from './plant.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { onDisk } from './shelf.mjs';
 
@@ -53,16 +53,18 @@ export default async function probe() {
   const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'seats-')),
     'order.json');
   fs.writeFileSync(file, '{"jobNumber":"J1"}');
+  let doc = 'The hero line.';
+  const rework = counted(async (_a, words) => { doc += makes(words); });
   const decide = async () => {
     const order = { ...JSON.parse(fs.readFileSync(file, 'utf8')), talks };
     const save = () => fs.writeFileSync(file, JSON.stringify(order));
     try {
       return await decideOnOrder(order, 'copy-deliverable', { matrix, agents,
-        save, ask: seatAsk({ root, docOf: () => 'The hero line.', call,
+        save, work: () => doc, ask: seatAsk({ root, docOf: () => doc, call,
           // a stand-in picture: a visual piece's seats must see one
           look: async () => [{ name: 'page.png', type: 'image/png',
             bytes: Buffer.from('png') }] }),
-        rework: async () => {} });
+        rework });
     } finally { save(); }
   };
   await step(decide, heldWords(talks), SAME);

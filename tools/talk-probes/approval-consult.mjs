@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { trailProblems } from '../lib/approval-gate.mjs';
 import { counted } from './calls.mjs';
 import { matrix, ok, run, seats } from './approval-kit.mjs';
-import { step } from './plant.mjs';
+import { makes, step, walking } from './plant.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 
 const ROW = { kind: 'sign-off', role: 'creative-director',
@@ -28,8 +28,11 @@ export default async function probe() {
   // four asks: the third unsettled answer goes up; told a ruling, the maker
   // of the document changes it
   let doc = 'the first draft';
-  const write = counted(async (_who, why) => (why.length
-    ? 'the draft, reworked' : 'the first draft'));
+  // walked to its end, only a maker told the ruling changes the document
+  const write = counted(async (_who, why) => {
+    if (!why.length) return 'the first draft';
+    return walking() ? doc + makes(why) : 'the draft, reworked';
+  });
   await write('copywriter', []);
   const never = [];
   const over = (says) => run({ talks: never, work: () => doc,

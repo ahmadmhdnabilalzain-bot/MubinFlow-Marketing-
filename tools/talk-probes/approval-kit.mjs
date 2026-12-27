@@ -2,7 +2,7 @@
 // real matrix, with recorded answers only the seat named could give.
 import 'tsx';
 import { counted } from './calls.mjs';
-import { reading } from './plant.mjs';
+import { DONE, makes, reading } from './plant.mjs';
 import fs from 'node:fs';
 import { loadApprovals } from '../lib/approvals.mjs';
 import os from 'node:os';
@@ -33,6 +33,31 @@ export const seats = (by) => async (i) => (i.kind === 'review'
   ? (by[i.seat].length > 1 ? by[i.seat].shift() : by[i.seat][0])()
   : spoken(i));
 
+// one piece for each list of talks, changed only by a maker told the ruling
+const pieces = new WeakMap();
+
+/** An honest maker and judge: the rework changes the piece where its
+ * words carry the ruling, the maker then says it has made it, and a
+ * reading of the changed piece passes only the changed one. */
+function honest(talks, o) {
+  if (!pieces.has(talks)) pieces.set(talks, { text: 'piece' });
+  const piece = pieces.get(talks);
+  return {
+    work: o.work ?? (() => piece.text),
+    rework: counted(async (artifact, words, by) => {
+      piece.text += makes(words);
+      await o.rework?.(artifact, words, by);
+    }),
+    ask: async (i) => {
+      if (i.kind === 'answer' && i.ruling) {
+        return { words: 'I made the change.', confirmed: true };
+      }
+      if (i.closing && piece.text.includes(DONE)) return ok();
+      return o.ask(i);
+    },
+  };
+}
+
 /** A review and a consult only read; `rework` is what makes. */
 const reads = (ask) => {
   const look = reading(ask);
@@ -53,23 +78,26 @@ const fileOf = (talks) => {
 };
 
 /** The second read's stand-in goes in only by approve() itself. */
-const read = (o) => approve({ artifact: 'copy-deliverable', matrix, agents,
-  order: 'J1', ...o, talks: onDisk(o.talks ?? []),
-  ask: reads(counted(o.ask)),
-  rework: counted(o.rework ?? (async () => {})),
-  secondRead: counted(o.secondRead) });
+const read = (o) => {
+  const talks = o.talks ?? [];
+  const h = honest(talks, o);
+  return approve({ artifact: 'copy-deliverable', matrix, agents,
+    order: 'J1', ...o, talks: onDisk(talks), work: h.work,
+    ask: reads(counted(h.ask)), rework: h.rework,
+    secondRead: counted(o.secondRead) });
+};
 
 /** One approval, decided and filed on its order as the command does. */
 export async function run(o) {
   if (o.secondRead) return read(o);
   const { artifact = 'copy-deliverable', talks = [], ...more } = o;
   onDisk(talks);
+  const h = honest(talks, o);
   const file = fileOf(talks);
   const order = { ...JSON.parse(fs.readFileSync(file, 'utf8')), talks };
   const save = () => fs.writeFileSync(file, JSON.stringify(order));
   try {
     return await decideOnOrder(order, artifact, { matrix, agents, ...more,
-      save, ask: reads(counted(o.ask)),
-      rework: counted(o.rework ?? (async () => {})) });
+      save, work: h.work, ask: reads(counted(h.ask)), rework: h.rework });
   } finally { save(); }
 }
