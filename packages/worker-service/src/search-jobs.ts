@@ -271,11 +271,17 @@ async function tellStop(e: JobEnv, o: SearchOrder, at: string) {
 const matterKey = (o: SearchOrder) =>
   `${o.client}/triage/search-order:${o.id}/stuck`;
 
+/** A report that went out without its AI-answer check says so to the
+ * client, and stands with the team. */
+const shortOf = (o: SearchOrder): string | null =>
+  (o.facts?.answers.state === "failed" ? `search-order:${o.id} report sent `
+    + `without its AI-answer check: ${o.facts.answers.why}` : null);
+
 /** What the team's matter says: why the order stands, or nothing where it
  * goes on. */
 function standing(o: SearchOrder): string | null {
   if (o.stuck) return `search-order:${o.id} stopped: ${o.stuck}`;
-  if (!o.quiet) return null;
+  if (!o.quiet) return shortOf(o);
   return `search-order:${o.id} waits at ${o.quiet.step}: the seat gave no `
     + "answer; the clock asks again";
 }

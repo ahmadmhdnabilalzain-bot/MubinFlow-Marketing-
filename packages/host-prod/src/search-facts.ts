@@ -6,7 +6,7 @@
 // door (no key of ours: 4us), recording whether the client was named.
 // No paid rank tool is used. Each part says plainly when it could not
 // be read, and the plan caps the questions in a month.
-import { isSilence } from "../../../tools/lib/seat-silence.mjs";
+import { unanswered } from "@payroll/marketing-worker-service";
 import { marketingClientLine, marketingPeriodOf } from "@payroll/contract";
 import type {
   AnswerFacts, ConsoleFacts, ReportFacts, SearchOrder,
@@ -100,7 +100,9 @@ Promise<AnswerFacts> {
         system: SYSTEM, task: question });
       questions.push({ question, named: namedIn(text, names) });
     } catch (e) {
-      if (isSilence(e)) throw e;
+      // a silent analyst is no failed check: the report step waits, the
+      // order's clock asks again and what was answered is kept by the door
+      if (unanswered(e)) throw e;
       why = (e as Error).message;
     }
   }
