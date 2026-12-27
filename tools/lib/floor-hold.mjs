@@ -17,7 +17,9 @@ import { askAgain, judgeSeats, plain, talkShelf }
   from './talk-shelf.mjs';
 import { held, reopen, silentHeld } from './talk-ruling.mjs';
 import { rowGoneIn } from './held-file.mjs';
-import { goesOn, waits } from './talk-state.mjs';
+import { goesOn, unasked, unlifted, waits } from './talk-state.mjs';
+import { refusedWhy } from './lift-words.mjs';
+import { liftFiled } from './talks.mjs';
 import { jobDir } from './usage.mjs';
 
 const shelfOf = (out) => talkShelf(path.dirname(path.resolve(out)));
@@ -48,8 +50,9 @@ function fileRow(file, a, t) {
   const rows = heldList(file, a.job) ?? [];
   if (rows.some((r) => r.matter === t.id)) return;
   const ruling = t.turns.findLast((x) => x.kind === 'ruling')?.text;
-  const why = ruling ? `${t.ruler} ruled against it: ${ruling}`
-    : t.turns.at(-1).text;
+  const why = unlifted(t) ? refusedWhy(t)
+    : ruling ? `${t.ruler} ${t.stands ? 'let it stand'
+      : 'ruled against it'}: ${ruling}` : t.turns.at(-1).text;
   // a silent manager has nobody above: the operations manager is told
   const top = t.turns.findLast((x) => x.refusal)?.by === t.ruler;
   const row = heldRow({ order: a.job, matter: t.id, seat: t.ruler ?? t.to,
@@ -71,13 +74,31 @@ function fileRow(file, a, t) {
   console.log(`  ${row.why}`);
 }
 
+/** The floor's "stands" is put to the two seats, as on every road, and
+ * what they said is filed on the talk. */
+export const liftFloor = (shelf, t, seats) => liftFiled(t, {
+  lift: seats.lift, work: t.question, put: (x) => shelf.put(x) });
+
+/** A verdict whose talk was let stand, once the seats have said what that
+ * lifts. `deps`: the judging's own shelf and seats. */
+export async function askedIfStands(v, { talks, seats }) {
+  const t = v.talk && (talks.get(v.talk.id) ?? v.talk);
+  if (!t || !unasked(t) || !seats.lift) return v;
+  return { ...v, talk: plain(await liftFloor(talks, t, seats)) };
+}
+
 /** The ruled talk `talk` of the verdict `a`: the row where it is held,
  * else the ruling for the maker of the next piece. A piece still waited
  * for keeps its row too: a floor job may have no clock to notice. Words
  * close nothing: the row goes when the piece is handed in. */
-export function holdRuled(a, talk) {
+export function holdRuled(a, talk, seats) {
   const t = shelfOf(a.out).get(talk.id) ?? talk;
-  if (held(t)) return standRow(a, t);
+  // a "stands" nothing lifted, or nobody has looked at, holds with a row
+  if (unasked(t) && seats) {
+    return liftFloor(shelfOf(a.out), t, seats)
+      .then((now) => holdRuled(a, now));
+  }
+  if (held(t) || unlifted(t) || unasked(t)) return standRow(a, t);
   // no longer held, so its row goes; a stopped ruling keeps it
   const root = a.root ?? process.env.MF_JOBS_ROOT;
   if (t.stopped === undefined && root && a.job) {

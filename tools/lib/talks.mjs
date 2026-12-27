@@ -316,6 +316,15 @@ async function kept(talks, i, spec) {
   await spec.save?.();
 }
 
+/** A "stands" on a talk filed outside this engine (the floor's), put to
+ * the seats by the one function that sets a lift. `put` files the talk. */
+export async function liftFiled(t, { lift, work, put }) {
+  const talks = [t];
+  await liftOn(talks, 0, { lift, material: () => work,
+    save: () => put(talks[0]) }, true);
+  return talks[0];
+}
+
 /** The answerer's turn. What the code knows of its act is an event line;
  * only words its seat returned are filed as its speech. */
 function answerOf(r, t, said, at) {

@@ -21,7 +21,7 @@ import { OWNER_ONLY } from './lib/judge-by.mjs';
 import fs from 'node:fs';
 import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
 import { floorRow } from './lib/floor-row.mjs';
-import { holdRuled, orderFileOf, underOrder }
+import { askedIfStands, holdRuled, orderFileOf, underOrder }
   from './lib/floor-hold.mjs';
 import { held } from './lib/talk-ruling.mjs';
 import { passes, unsettled, waits } from './lib/talk-state.mjs';
@@ -169,13 +169,14 @@ export async function floorVerdict(a, d = {}) {
         : Number(a.seed)), now,
     capture: (url) => referenceCapture(url, a.kind, cap, now()),
     judge: checkedSeat(withContext(judge, a.context), seat) };
-    return await m.marketingFloorJudge(deps, { job: a.job, kind: a.kind,
+    const v = await m.marketingFloorJudge(deps, { job: a.job, kind: a.kind,
       subject: a.subject, round, sector: a.sector, ours,
       ...(a.concept ? { concept: a.concept } : {}),
       ...(a.words ? { words: a.words } : {}),
       guidelines: m.marketingFloorGuidelinesInUse(
         (await import('../packages/contract/src/index.ts'))
           .marketingFloorSectorOf(a.sector) ?? 'all', a.kind, root) });
+    return await askedIfStands(v, deps);
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 }
 
