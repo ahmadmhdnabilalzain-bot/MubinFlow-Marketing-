@@ -75,7 +75,7 @@ function rig(seat: "approve" | "report", back: number,
   const run = async (from: number, to: number, every = 60 * MIN) => {
     for (let t = from; t <= to; t += every) await tick(t);
   };
-  return { asked, begin, run, order, records };
+  return { asked, begin, run, order, records, ports };
 }
 const open = async (r: ReturnType<typeof rig>) =>
   (await listQueue(r.records)).filter((i) => i.state === "open");
@@ -172,6 +172,18 @@ describe("a silent seat on a search order", () => {
     }
     expect((await r.order()).done).toContain("handover");
     expect((await r.order()).attempts["approval"]).toBeUndefined();
+  });
+
+  it("a report short of its answer check stands as one row", async () => {
+    const r = rig("report", 0);
+    r.ports.facts = async () => ({ searchConsole: { state:
+      "not-connected" }, answers: { state: "failed", why: "broken" } });
+    await r.begin();
+    await r.run(0, 2 * DAY);
+    const o = await r.order();
+    expect(o.done).toContain("monthly-report");
+    expect(o.log.join(" ")).toMatch(/AI/);
+    expect(await open(r)).toHaveLength(1);
   });
 
   it("a real fault is still three tries and one matter", async () => {
