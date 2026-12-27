@@ -22,6 +22,9 @@ export const BEAT_MS = 15_000;
 export const UNASKED_MS = 4 * BEAT_MS;
 /** How long a writer waits for a lock before it says so and stops. */
 export const WAIT_MS = 30_000;
+/** How long it waits where the holder cannot be asked: long enough to watch
+ * a dead one's stamp stand still, so no write fails for a killed server. */
+export const JUDGE_MS = UNASKED_MS + BEAT_MS;
 
 const readOr = (file) => {
   try { return fs.readFileSync(file, 'utf8'); } catch (e) {
@@ -253,12 +256,14 @@ export function withFile(file, fn, wait = WAIT_MS) {
   }
   const lock = `${path.resolve(file)}.lock`;
   if (mine.has(lock)) return fn();
-  const until = Date.now() + wait;
+  const began = performance.now();
   let release;
   for (let ms = 2; !(release = tryLock(lock)); ms = Math.min(ms * 2, 50)) {
-    if (Date.now() >= until) {
+    const who = markIn(readOr(lock));
+    const limit = who && !askable(who) ? Math.max(wait, JUDGE_MS) : wait;
+    if (performance.now() - began >= limit) {
       throw Object.assign(new Error(`${file} is held by process ${
-        markIn(readOr(lock))?.pid ?? 'unknown'}: waited ${wait / 1000}s, `
+        who?.pid ?? 'unknown'}: waited ${limit / 1000}s, `
         + 'nothing was written'), { lockWait: true });
     }
     pause(ms);
