@@ -12,7 +12,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileFor, serve } from './site-qa-serve.mjs';
-import { pictureAtRest } from './page-at-rest.mjs';
+import { pictureAtRest, STEADY } from './page-at-rest.mjs';
 import { readPage } from './page-seen-read.mjs';
 import { codeOf, otherwise } from './page-seen-code.mjs';
 import { statesOf } from './page-seen-states.mjs';
@@ -251,7 +251,7 @@ export async function seenOf(dir, { keep, lanes = LANES,
   let browser;
   try {
     const { chromium } = await import('playwright');
-    browser = await chromium.launch();
+    browser = await chromium.launch({ args: STEADY });
     const at = () => ({ browser, site, dir: root,
       shots: fs.mkdtempSync(path.join(os.tmpdir(), 'seen-shots-')) });
     const one = await takeAll(at(), pages, lanes, taking);

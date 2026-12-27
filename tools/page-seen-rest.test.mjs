@@ -26,3 +26,14 @@ test('a page that never comes to rest is cannot say', async () => {
   const got = await seenOf(moving(1e9));
   assert.match(got.cannot, /does not come to rest|differ/);
 });
+
+// steady painting must not blunt the eye: one line, one pixel over
+test('a hair line moved by one pixel is still seen', async () => {
+  const line = (x) => build({ 'about.html': null, 'ar/index.html': null,
+    'index.html': '<!doctype html><meta charset="utf-8"><div style="'
+      + `position:absolute;left:${x}px;top:40px;width:1px;height:200px;`
+      + 'background:#000"></div>' });
+  const [a, b] = [await seenOf(line(7)), await seenOf(line(8))];
+  assert.ok(a.mark, a.cannot);
+  assert.notEqual(a.mark, b.mark);
+});
