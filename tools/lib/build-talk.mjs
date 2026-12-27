@@ -22,6 +22,8 @@ import { RULE_FORM } from './judge-talk.mjs';
 import { FORM } from './talk-say.mjs';
 import { verdictOf } from './talk-seat.mjs';
 import { raiseNow, liftSeat } from './talk-seats.mjs';
+import { neverLifted } from './lift-ask.mjs';
+import { missingWords } from './build-words.mjs';
 import { readSaid } from './strict-answer.mjs';
 import { managerOwes } from './talk-manager.mjs';
 import { silentHeld, stopped } from './talk-ruling.mjs';
@@ -71,7 +73,13 @@ function seatsOf({ file, jobNumber, deps }) {
     channel: CHANNEL, model: deps.model ?? seatModel(), step: 'talk',
     task }))).text;
   // a ruling call that throws is an unanswered ask, as silence is
-  return { say, lift: liftSeat(say),
+  // other words than approved: hard by code, no seat is asked
+  const lift = (...a) => {
+    const lost = missingWords(readOrder(file), file);
+    return (lost ? neverLifted(`the built page does not show the approved `
+      + `words "${lost}"`) : liftSeat(say))(...a);
+  };
+  return { say, lift,
     rule: (t) => say(t.ruler, `${t.ruler === t.asker ? FINAL
     : RULE}${RULE_FORM}\n${shown(t)}`).catch(() => ''),
     have: (who, t) =>

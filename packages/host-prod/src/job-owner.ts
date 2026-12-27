@@ -6,6 +6,7 @@ import { jobNorm, orderJobNames }
   from "@payroll/marketing-worker-service";
 import { ownOrderClient }
   from "@payroll/marketing-worker-service/own-order";
+import { MarketingClientId } from "@payroll/contract";
 import type { ProdHost } from "./build";
 
 const OF_CLIENT = ["intake", "team", "read-back", "mail"];
@@ -29,6 +30,22 @@ async function holds(h: ProdHost, client: string, job: string) {
   const jobs = await read(h.ports.store.list(client, "job"));
   return jobs.some((j) => j.number === job
     || (j.order !== undefined && orderJobNames(j.order).includes(name)));
+}
+
+/** The client a folder is named for: by id, or by the client's number (a
+ * job's folder is `clients/C-0001/...`). Undefined where it is neither. */
+export async function clientNamed(h: ProdHost, name: string):
+  Promise<string | undefined> {
+  if (!/^C-\d{4,}$/.test(name)) {
+    return MarketingClientId.safeParse(name).data;
+  }
+  const all = await h.ports.store.operatorViewClientIds();
+  if (!all.ok) throw new Error("the clients could not be listed");
+  for (const client of all.clients) {
+    const file = await h.ports.store.get(client, "client-file", client);
+    if (file.ok && file.record.number === name) return client;
+  }
+  return undefined;
 }
 
 /** The one client whose job this is; undefined where none, or more than

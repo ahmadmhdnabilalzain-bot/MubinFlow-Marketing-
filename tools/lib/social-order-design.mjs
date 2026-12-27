@@ -152,17 +152,19 @@ export async function finishPost({ id, w, r, dir, draw, layout,
   ...ctx }) {
   const plain = () => { fs.writeFileSync(path.join(dir, `${id}.png`),
     r.bytes); return [`${id}.png`]; };
-  if (!w.design) return { files: plain(), standIn: r.standIn };
+  if (!w.design) return { files: plain(), standIn: r.standIn,
+      unsent: r.unsent };
   if (layout && usesLayout(w)) {
     const l = await layout({ id, w, art: r.bytes,
       scenes: r.scenes, dir });
-    return { files: l.files, standIn: r.standIn, design: l.design };
+    return { files: l.files, standIn: r.standIn, unsent: r.unsent,
+      design: l.design };
   }
   const d = await draw({ id, d: w.design, art: r.bytes, standIn:
     r.standIn, dir, ...ctx });
-  if (!d.ok) return { files: plain(), standIn: r.standIn,
+  if (!d.ok) return { files: plain(), standIn: r.standIn, unsent: r.unsent,
     design: { skipped: d.reasons } };
-  return { files: d.files, standIn: r.standIn, design: {
+  return { files: d.files, standIn: r.standIn, unsent: r.unsent, design: {
     ...d.design, ...(w.design.seed ? { seed: w.design.seed } : {}),
     ...(w.design.people ? { people: r.character ?? true } : {}) } };
 }
