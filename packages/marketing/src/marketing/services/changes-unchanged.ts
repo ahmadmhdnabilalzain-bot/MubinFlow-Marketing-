@@ -34,7 +34,7 @@ async function toldBoth(tx: MarketingStoreOps, c: MarketingClientChange,
   const fits = whole.length <= MARKETING_ROW_ROOM;
   const told = await marketingClientRow(tx as MarketingStore, c.client,
     `unchanged ${c.id}`, fits ? whole
-      : `${short} The makers' reasons and their words are below.`, at,
+      : `${short} The reasons are on the post's answer, and below.`, at,
     { words: fits ? c.wordsData : `${why}\n${c.wordsData}`, at });
   if (!told) throw new Error("the account manager could not be told");
 }
