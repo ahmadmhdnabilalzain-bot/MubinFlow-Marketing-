@@ -127,8 +127,8 @@ const FINDINGS = /^[\s>*_#`-]*findings\b.*$/gim;
 function firstMark(review) {
   const lists = review.match(FINDINGS);
   if (!lists) return { review };
-  // one list a reading: each is read on its own
-  const why = lists.map((l) => hardByReviewer(findingsOf(l))).find(Boolean);
+  // one list a reading: the last reading's own list counts
+  const why = hardByReviewer(findingsOf(lists.at(-1)));
   return why ? { why } : { review: review.replace(FINDINGS, '') };
 }
 

@@ -16,7 +16,8 @@ import { fileOf, newTake, noteTake, rulingsOf }
 import { accepted, returnedPrint, WITHDRAW_NOTE }
   from './media-withdrawal.mjs';
 import { whyRefused } from './lift-gate.mjs';
-import { FINDINGS_NOTE } from './may-lift.mjs';
+import { FINDINGS_NOTE, findingsOf, hardByReviewer }
+  from './may-lift.mjs';
 import { orderText, workRead } from './ruled-order.mjs';
 import { agentSeat } from './talk-seats.mjs';
 import { atHome } from './talk-home.mjs';
@@ -95,7 +96,9 @@ export async function mediaTalk({ a, text, returned, say }) {
   // the print of the bytes the judges are shown, taken before any ask
   const shown = a.shown ?? takeOf(a.media);
   dropRows(a, file, own);
-  const lines = text.trim();
+  // the manager is told, before ruling, what no word of theirs lifts
+  const hard = returned ? hardByReviewer(findingsOf(text)) : '';
+  const lines = hard ? `${text.trim()}\n${hard}` : text.trim();
   const files = a.media.map((f) => path.basename(f)).join(', ') || a.step;
   const old = nameless(talks, a);
   // whose an old talk is cannot be told: no pass goes beside it
