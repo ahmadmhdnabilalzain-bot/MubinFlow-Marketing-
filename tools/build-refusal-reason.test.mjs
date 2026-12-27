@@ -1,7 +1,9 @@
 // A repair our own flow refuses: the builder's next try is told why in
 // words, the log says it, and the hold names it, not only the page's fault.
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { test } from 'node:test';
+import { toBuilder } from './lib/build-refusal.mjs';
 import { builder, read, run, seat, world }
   from './lib/build-match-testkit.mjs';
 
@@ -39,3 +41,17 @@ test('the flow\'s reason reaches the builder, the log and the row',
     assert.ok(words.includes(WHY), words);
     assert.ok(rows.some((r) => r.why.includes(WHY)), JSON.stringify(rows));
   });
+
+test('a reason said about an older build is not told again', async () => {
+  const w = world();
+  const b = refusing(w, []);
+  await run(w, { ask: seat(['differs']) }, b);
+  const at = () => toBuilder(w.file, 'the headline differs');
+  assert.match(at(), /search gate/);
+  const o = read(w.file);
+  // another road files a newer build of the site
+  fs.writeFileSync(w.file, JSON.stringify({ ...o, records: [...o.records,
+    { ...o.records.find((r) => r.artifact === 'website-build'),
+      finished: 'later' }] }));
+  assert.equal(at(), 'the headline differs');
+});
