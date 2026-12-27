@@ -43,8 +43,9 @@ describe("a film refused for unprepared parts", () => {
     expect(made).toBe(1);
     expect(before).toBe(0);
     expect(asked).toBe(0);
-    const q = await r.rec.get<{ reasons: string[] }>("senior-queue",
-      "demo-bakery/o1/p9/held");
-    expect(q?.reasons).toEqual([error]);
+    // the reason is on the piece and on the one row that takes an answer
+    const p9 = (await r.state())!.pieces.find((p) => p.id === "p9")!;
+    expect(p9.reasons).toEqual([error]);
+    expect((await r.heldRow("p9")).figures).toContain(error);
   });
 });
