@@ -16,6 +16,8 @@ export const DAYS = ["2026-12-30", "2027-01-06", "2027-01-13"];
 /** A three-post order run to approval, each post answered `slow` hours
  * after it is shown, then booked by the real scheduling order. */
 export type Extra = { held?: string; regulated?: boolean;
+  /** The scheduler's own records, as it is built. */
+  books?: (ports: any) => void;
   /** Hours between ticks. */
   step?: number;
   setup?: (s: ReturnType<typeof stub>) => void;
@@ -50,6 +52,7 @@ export async function booked(oneByOne: boolean, slow: number, o: Extra = {}) {
   const e = { records: r.rec, settings: SERVICE_DEFAULTS, owner: "t",
     ports: {}, host: { run: {}, ports: clientRecords(() => {}).ports }
   } as never;
+  o.books?.((e as any).host.ports);
   const seen: Record<string, number> = {};
   const shown: Record<string, string> = {};
   let planned: Record<string, { publishAt: string }> = {};
@@ -85,7 +88,8 @@ export async function booked(oneByOne: boolean, slow: number, o: Extra = {}) {
   const msgs = await r.msgs();
   const shownAt = Object.fromEntries(at.pieces.map(
     (p: PieceState) => [p.id, p.shownAt]));
-  return { sched, msgs, r, shown, moves, shownAt, pieces: at.pieces,
+  const books = (e as any).host.ports;
+  return { sched, books, msgs, r, shown, moves, shownAt, pieces: at.pieces,
   deadline: at.making?.deadline, day: Object.fromEntries(Object.entries(planned)
     .map(([id, p]) => [id, gulfDay(p.publishAt)])) };
 }

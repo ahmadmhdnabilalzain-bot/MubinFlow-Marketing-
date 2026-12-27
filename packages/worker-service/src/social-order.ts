@@ -26,6 +26,7 @@ import { resumeHeld, tellHold, carry, makeFirstSet, plain, releaseHeld, vetted }
 import { buyerSettled } from "./social-order-buyer";
 import { directionSettled } from "./social-direction";
 import { noted, readLeftOver } from "./social-order-comments";
+import { silenceMay, tellNewDay } from "./social-film-watch";
 import { madeSoFar, unanswered } from "./social-turns";
 import { carryAndShow, checkMade, makeNextPiece, makeScripted }
   from "./social-one-by-one";
@@ -229,8 +230,11 @@ async function watchSilence(c: Ctx) {
     const heard = { ...p, shownAt: since };
     const v = silenceApproves(heard, c.regulated, c.at,
       held?.hours ?? "never");
+    if (v && !await silenceMay(c, p)) continue;
     if (v) {
+      const was = p.day;
       lateYes(c, p);
+      await tellNewDay(c, p, was);
       p.status = "approved"; p.approvedBy = "silence";
       p.approvedAt = c.at;
       if (month) {

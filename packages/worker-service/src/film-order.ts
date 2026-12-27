@@ -49,6 +49,11 @@ export async function filmItems(r: Run): Promise<void> {
       x.approval?.how === "client-signed-in");
     unpassed.set(x.id, left);
     if (r.s.sent[x.id]) continue;
+    // the content order's own item for the film is the one
+    if (left.length > 0 && (await r.e.records.list("senior-queue",
+      `${r.client}/film/order/${x.contentOrder}/${x.id}/`)).length > 0) {
+      continue;
+    }
     for (const f of films.filter((y) => left.includes(y.sha))) {
       const key = `${prefix}${x.id}/${f.sha}`;
       keep.add(key);

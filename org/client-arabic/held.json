@@ -917,6 +917,13 @@
    ]
   },
   "social": {
+   "lines.video-follows": [
+    "Your video for {day} on {platform} follows after our own last ",
+    "look. You do not need to do anything."
+   ],
+   "lines.video-day": [
+    "Your video for {day} on {platform} is ready. It goes out on {to}."
+   ],
    "lines.slot-waits": [
     "Your post for {day} on {platform} waits for your yes. It goes out ",
     "on the next free day after you answer."

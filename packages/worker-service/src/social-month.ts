@@ -173,7 +173,9 @@ export function lateYes(c: Ctx, p: PieceState) {
 export async function tellWaiting(c: Ctx) {
   for (const p of c.rec.pieces) {
     const script = p.scripting?.status === "open";
-    if (!(script || p.status === "waiting") || !p.publishAt
+    // a film waiting for our own look waits for no yes
+    if (!(script || p.status === "waiting" && !p.lookAwaited)
+      || !p.publishAt
       || Date.parse(p.publishAt) > Date.parse(c.at)) continue;
     await tell(c, `${p.id}/waits`, "stage", socialLine(script
       ? "slot-script-waits" : "slot-waits", { day: p.day,

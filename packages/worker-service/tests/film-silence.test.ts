@@ -1,0 +1,87 @@
+// Silence approves only what our team has let go (LEDGER 4ry): a film
+// nobody watched is left out of it and of every "all" or "complete" line,
+// with one item for the team, until a person has looked.
+import { marketingAnswerOrderFilm, marketingMemoryHost }
+  from "@payroll/marketing/marketing";
+import { createHash } from "node:crypto";
+import { describe, expect, it } from "vitest";
+import type { PieceState, SocialPiece } from "../src/social-order-types";
+import { booked, C } from "./booked-kit";
+import { piece } from "./social-order-kit";
+
+// the bytes the scheduler reads for every file of the order
+const SHA = createHash("sha256").update(new Uint8Array(8).fill(3))
+  .digest("hex");
+const COMPLETE = /\/(delivery|done)$/;
+
+async function run(look?: { day: number; verdict: "goes-on" | "not-good" }) {
+  const host = marketingMemoryHost({ start: "2026-12-21T08:00:00.000Z" });
+  let looked = false;
+  let e: any, books: any;
+  const t = await booked(false, 1e9, { books: (p) => { books = p; }, setup:
+    (s) => {
+    s.facts.perPeriod = { static: 2, motion: 1 };
+    const set = [1, 2, 3].map((i) => ({ ...piece(`p${i}`), ...(i === 2
+      ? { kind: "reel", form: "motion", script: { en: "a", ar: "ب" } }
+      : {}) }) as SocialPiece);
+    s.ports.makePlan = async () => ({ ok: true, pieces: set });
+    s.ports.makeVideo = async () => ({ ...set[1]!, files: ["p2.mp4"],
+      film: { file: "p2.mp4", frames: 90, uses: ["motion"] } }) as never;
+    s.ports.fileSha = async () => SHA;
+  }, each: async (r, day) => {
+    if (!e) {
+      e = r.e;
+      const st = host.ports.store;
+      Object.assign(e.host.ports.store, { get: st.get.bind(st),
+        list: st.list.bind(st), create: st.create.bind(st),
+        replace: st.replace.bind(st) });
+    }
+    if (!look || looked || day < look.day) return;
+    looked = true;
+    // one set of records in a real host; this kit has the scheduler's own
+    for (const store of [host.ports.store, books.store]) {
+      expect(await marketingAnswerOrderFilm({ ...host.ports, store }, C,
+        { order: "o1", piece: "p2", sha: SHA }, look.verdict,
+        { userId: "u", name: "Sara" }, "the logo is wrong")).toBe("ok");
+    }
+  } });
+  const p2 = t.pieces.find((p: PieceState) => p.id === "p2") as PieceState;
+  const items = await t.r.rec.list<{ status: string }>("senior-queue",
+    `${C}/film/`);
+  const key = (re: RegExp) => t.msgs.filter((m) => re.test(m.key));
+  return { t, p2, items, key };
+}
+
+describe("a silent client and a film nobody has watched", () => {
+  it("never looked at: one item, nothing approved or complete", async () => {
+    const x = await run();
+    expect(x.p2.status).toBe("waiting");
+    expect(x.items).toHaveLength(1);
+    expect(x.key(COMPLETE)).toEqual([]);
+    expect(x.key(/p2\/video-follows$/)).toHaveLength(1);
+    expect(x.key(/p2\/waits$/)).toEqual([]);
+    expect(x.t.msgs.map((m) => m.en).join(" ")).not.toContain("fixing");
+  }, 60_000);
+
+  it("looked at before its day: approved, its own day, complete", async () => {
+    const x = await run({ day: 6, verdict: "goes-on" });
+    expect([x.p2.status, x.p2.approvedBy]).toEqual(["approved", "silence"]);
+    expect(x.p2.moved).toBeUndefined();
+    expect(x.key(COMPLETE)).toHaveLength(2);
+    expect(x.items.map((i) => i.value.status)).toEqual(["released"]);
+  }, 60_000);
+
+  it("looked at after its day: the next free day, said once", async () => {
+    const x = await run({ day: 30, verdict: "goes-on" });
+    expect(x.p2.status).toBe("approved");
+    expect(x.p2.moved).toBe(1);
+    expect(x.key(/p2\/video-day$/)).toHaveLength(1);
+    expect(x.key(COMPLETE)).toHaveLength(2);
+  }, 60_000);
+
+  it("refused: it goes back to its maker, nothing complete yet", async () => {
+    const x = await run({ day: 6, verdict: "not-good" });
+    expect(x.p2.teamAsked).toEqual([SHA]);
+    expect(x.key(/p2\/video-day$/)).toEqual([]);
+  }, 60_000);
+});
