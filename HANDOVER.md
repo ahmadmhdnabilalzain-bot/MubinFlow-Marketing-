@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-27T00:27Z (lead). Owner: "Update handover every 30 minutes"
+Updated: 2026-12-27T00:59Z (lead). Owner: "Update handover every 30 minutes"
 and, at 06:08Z: "Update handover fully so that the next session continues
 directly without me repeating myself on any of the stuff we discussed".
 
@@ -91,27 +91,27 @@ typecheck are green and no reader's NO stands; check.yml on core; the tools
 reviewer reads the 58 once; the lead's proof on that exact version
 (decisions file, "Proof"); pull request; main; the same proof there.
 
-Rows, 00:27Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
-- core: closed-loop c1ac9799 (batch 3 in). In its gate: outcomes
-  9f8b64a8 YES, talks-d 25602107 YES, this branch's notes 05c2167f (12
-  ledger dates of 26 December are red on core and main without them).
-- Then work-returned eca205fb (YES; 0 clashes with core; one small end:
-  a writer's changed fields never dropped without a row).
-- Then talks-release 4d64408e (YES), now merging eca205fb, 5 clashes,
-  BEFORE paid-collected 61133601 (YES on 7f4e255a, 20 rounds running).
-- may-lift-b 033ad729: 116 tests red only there; its author reads 62,
-  may-lift-tests (new worker q12UHrcVEBZRqiRBam) 54. Rule unchanged.
-- contact-check ed0c974f YES, now merging eca205fb, 25 clashes; its
-  last two walks need may-lift-b.
-- client-yes-b e713221d NO: five points being built, then one run.
-- told-walk: next head local (04f96279), its runs going.
-- failed-reads 334410f3 (by hash) NO: read all kept files before the
-  first buy; a paid file gone holds. Never its branch tip f1e5588c.
-- no-paid-repeat: paid-collected merged locally, tests going.
-- App line: app-core-join next head due (two mends), then ads 7f2b4d8a,
-  names 24277d66, failed-reads-app 410d1f19, chat e5b57c77 (YES),
-  doors ab465928, core. wish-talk 3ed401ba YES on its last point.
-- After each join: `node --check` over every tools .mjs, tree scans.
+Rows, 00:59Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
+- NEW COURSE, 00:58Z: every part goes onto core at once; mends follow
+  as small commits ON core; tests run once, on the joined line. The
+  proof before main is unchanged.
+- core: closed-loop 52cca912 (batch 4; checked by the lead: types 0,
+  guards green but told-walk's three). It is joining in one batch:
+  outcomes 1a3ce52f, told-walk 04f96279, failed-reads 083193f9 (by
+  hash, never its tip f1e5588c), work-returned 7b2671ba, talks-release
+  40cb52fc, contact-check 8489f974, client-yes-b c9f5e72b.
+- When core pushes: send every author the hash. Then may-lift-b (30
+  clashes with contact), paid-collected 61133601 (YES), no-paid-repeat
+  and the app merge core themselves and hand back.
+- App: app-core-join 29f15a9a takes failed-reads-app 410d1f19, chat
+  d285ea2c (both YES), doors 329ec502 in one go, then core.
+- Open mends: client-yes points 5 and 6 (a client's new asking; a
+  returned single document); work-returned's reds; the Arabic gate:
+  "stands" holds (may-lift-b); loop-review and make-judge not confirmed
+  after a late yes since batch 3 (outcomes); does the chat desk start
+  on the server (chat); logo-remake.mjs (talks-d).
+- Ruled walk: 38 kinds need honest stand-ins: talks-d, one-lock-join
+  and outcomes share them. talks-d: take 10bcafe1, not its tip.
 - Main shows a client the team's rows on /client/figures: client-yes
   mends it. The app's address is /marketing/sign-in.
 - Void: 6e5da063, 73c30b2b, 531967a1, 4e1b5e06, 47ed28e7, 1d7890cc,
