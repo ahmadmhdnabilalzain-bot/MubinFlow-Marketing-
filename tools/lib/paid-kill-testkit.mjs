@@ -14,11 +14,9 @@ import { submits } from './paid-kill-fal.mjs';
 const RUN = new URL('./paid-kill-run.mjs', import.meta.url).pathname;
 const AT_ONCE = Math.max(2, Math.floor(os.availableParallelism() / 2));
 const LOST = /sent, answer lost/i;
-const CLOCK = /first judging is waiting for its clock/;
-// past the common clock's first times: 10 minutes, 1, 6 and 12 hours
-const LATER = [11, 72, 440, 1170].map((minutes) => minutes * 60_000);
 
-const run = (road, root, at = 0, env = {}) => new Promise((done, fail) => {
+export const run = (road, root, at = 0, env = {}) => new Promise((
+  done, fail) => {
   const p = spawn(process.execPath, ['--import', 'tsx', RUN, road, root,
     String(at)], { env: { ...process.env, ...env },
     stdio: ['ignore', 'pipe', 'pipe'] });
@@ -34,18 +32,7 @@ const run = (road, root, at = 0, env = {}) => new Promise((done, fail) => {
   });
 });
 
-/** A clean run, and the host's later ones while a judging waits for its
- * clock: a wait is no stuck point, one that never ends is. */
-async function settled(road, root) {
-  let out = await run(road, root);
-  for (const ahead of LATER) {
-    if (out.ok || !CLOCK.test(out.why)) break;
-    out = await run(road, root, 0, { CLOCK_AHEAD_MS: String(ahead) });
-  }
-  return out;
-}
-
-const fresh = () => {
+export const fresh = () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'paid-kill-'));
   seed(path.join(root, 'work'));
   return root;
@@ -53,17 +40,17 @@ const fresh = () => {
 const files = (dir) => fs.readdirSync(dir, { recursive: true,
   withFileTypes: true }).filter((e) => e.isFile())
   .map((e) => path.join(e.parentPath, e.name));
-const log = (root) => path.join(root, 'fal.log');
+export const log = (root) => path.join(root, 'fal.log');
 
 /** Whether what was bought can still be had without buying: the job's id
  * or the made bytes are saved (a part file not yet renamed saves nothing). */
-const known = (root) => files(path.join(root, 'work'))
+export const known = (root) => files(path.join(root, 'work'))
   .filter((f) => !/\.(part|tmp)$/.test(f)).some((f) => {
   const text = fs.readFileSync(f, 'latin1');
   return /"job":\s*\{/.test(text) || text.includes('made-');
 });
 
-const rows = (root) => files(path.join(root, 'work'))
+export const rows = (root) => files(path.join(root, 'work'))
   .filter((f) => /(held|order)\.json$/.test(f))
   .flatMap((f) => {
     const x = JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -83,7 +70,7 @@ async function fault(road, at, paid) {
   try {
     if (!(await run(road, root, at)).killed) return `${at}: not killed`;
     const had = { sent: submits(log(root)), known: known(root) };
-    let last = await settled(road, root);
+    let last = await run(road, root);
     const where = () => `${at}: sent ${had.sent} at death, ${
       submits(log(root))} in all`;
     let more = 0;
@@ -92,13 +79,13 @@ async function fault(road, at, paid) {
       if (had.sent === 0) return `${where()}; held, and nothing was sent`;
       if (had.known && paid === 1) return `${where()}; held though known`;
       const sent = submits(log(root));
-      await settled(road, root);
+      await run(road, root);
       if (submits(log(root)) !== sent) return `${where()}; sent by itself`;
       const held = rows(root);
       if (held.length !== 1) return `${where()}; ${held.length} rows`;
       release(root);
       more = 1;
-      last = await settled(road, root);
+      last = await run(road, root);
     }
     if (!last.ok) return `${where()}; stuck: ${last.why}`;
     if (submits(log(root)) > paid + more) return `${where()}; twice`;
@@ -113,7 +100,7 @@ async function fault(road, at, paid) {
   }
 }
 
-async function each(n, fn) {
+export async function each(n, fn) {
   const out = [];
   let next = 0;
   await Promise.all(Array.from({ length: AT_ONCE }, async () => {
@@ -147,7 +134,7 @@ export function killCases(road) {
       const die = () => run(road, root, 0, { DIE_ON_SUBMIT: '1' });
       const heldAt = async (sends) => {
         for (let i = 0; i < 2; i += 1) {
-          const out = await settled(road, root);
+          const out = await run(road, root);
           assert.equal(out.ok, false);
           assert.match(out.why, LOST);
         }
