@@ -54,6 +54,12 @@ const answer = (order: () => string) => async (q: { step: string;
     return { ...base, text: JSON.stringify({ sign: true, why: "" }) };
   }
   if (q.step === "rubric") return { ...base, text: rubric() };
+  // the reviewer is shown every page of the build before the client is
+  if (q.step === "pages") {
+    if (!q.files.length) throw new Error("asked of no page");
+    return { ...base, text: JSON.stringify({ met: true,
+      words: "Every page shown is whole and can be read." }) };
+  }
   // a seat's turn on a build talk carries no files: it confirms, and
   // says what it confirms
   if (q.step === "talk") {

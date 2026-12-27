@@ -5,12 +5,12 @@
 import { liftSeat } from './talk-seats.mjs';
 import { keptRefused } from './lift-gate.mjs';
 import { keepRefusal, refusedAgain } from './sent-back.mjs';
-import { buildRecordOf } from './build-folder.mjs';
+import { buildRecordOf, folderSha } from './build-folder.mjs';
 import path from 'node:path';
 import { folderWork } from './ruling-case.mjs';
-import { batchesOf } from './page-met-shown.mjs';
-import { answered } from './page-met-wait.mjs';
-import { textParts } from './page-seen-code.mjs';
+import { batchesOf, untriedNote } from './page-met-shown.mjs';
+import { answered, partSeen } from './page-met-wait.mjs';
+import { codeOf, textParts } from './page-seen-code.mjs';
 import { seenDiff, seenOf } from './page-seen.mjs';
 import { buildSystem } from '../media-review.mjs';
 import { readOrderFile as readOrder } from './hand-edit.mjs';
@@ -77,8 +77,13 @@ async function looked({ file, looks = new Map(), deps }, dir) {
       { keep: path.join(path.dirname(file), 'looks') }));
   }
   const seen = await looks.get(dir);
-  if (seen.cannot) throw new CannotSay(seen.cannot);
-  return { ...seen, dir };
+  if (!seen.cannot) return { ...seen, dir };
+  // a person's go-on for this build: judged with what could be seen
+  if (readOrder(file).pageGoOn?.print !== folderSha(dir)) {
+    throw new CannotSay(seen.cannot);
+  }
+  return { views: {}, unshown: [], ...seen, cannot: undefined,
+    mark: 'untold', code: codeOf(dir), note: seen.cannot, dir };
 }
 
 const PICTURE = /\.(png|jpe?g|webp|gif|avif|svg)$/i;
@@ -178,8 +183,10 @@ export async function pageRuleFirst({ file }, ask) {
     lift: liftSeat((role, task) => said(role, 'rule', task)), save });
 }
 
-const MET = 'Answer with JSON only: {"met": true or false, "words": "why, '
-  + 'in your own words"}.';
+const MET = 'Answer with JSON only: {"met": true or false, "seen": true or '
+  + 'false, "words": "why, in your own words"}. Say "met" only for what you '
+  + 'are shown here: false where it fails the ruling. "seen" is true only '
+  + 'where the thing the ruling speaks of, as it was or is, is among it.';
 
 /** What changed since that build, in words and in pictures. */
 async function sinceRuled(ctx, order) {
@@ -198,7 +205,8 @@ async function sinceRuled(ctx, order) {
     ? `\nNot in the pictures: ${now.unshown.join('; ')}.` : '';
   const read = was ? textParts(was.code.text, now.code.text)
     : { parts: [], files: [], tooLong: false };
-  return { batches, text: `${names}${unshown}`, read };
+  const note = untriedNote(now);
+  return { batches, note, text: `${names}${unshown}${note}`, read };
 }
 
 /** Whether the newest build meets the ruling still owed, in the
@@ -215,19 +223,27 @@ export async function pageMet(ctx, ask) {
   const lines = parts.map((x, i) => `\nText files, the lines that differ, `
     + `part ${i + 1} of ${parts.length}:\n${x}`);
   const { batches } = since;
+  const count = Math.max(batches.length, lines.length);
+  let seen = false;
   let got;
-  for (let i = 0; i < Math.max(batches.length, lines.length); i += 1) {
-    const which = batches.length > 1 && batches[i] ? `\nThe pictures are `
-      + `part ${i + 1} of ${batches.length} of what changed; judge these.` : '';
-    got = await answered(ask, REVIEWER, metOf, { step: 'met',
-      pieceId: talk.id, files: batches[i] ?? batches[0],
-      system: `${buildSystem(REVIEWER).text}\n\n${MET}`,
-      task: `--- the ruling ---\n${talk.answer}\n--- what a visitor can see `
-        + `changed ---\n${since.text}${which}${lines[i] ?? ''}\nDoes the `
-        + 'page as it now is meet the ruling?' });
-    if (!got?.met) break;
+  for (let i = 0; i < count; i += 1) {
+    const files = batches[i] ?? batches[0];
+    const part = lines[i] ?? '';
+    const about = ['met', talk.answer, part, since.note];
+    got = await partSeen(ctx.file, about, files,
+      () => answered(ask, REVIEWER, metOf, { step: 'met', pieceId: talk.id,
+        files, system: `${buildSystem(REVIEWER).text}\n\n${MET}`,
+        task: `--- the ruling ---\n${talk.answer}\n--- what a visitor can `
+          + `see changed ---\n${since.text}\nThis is part ${i + 1} of `
+          + `${count} of what changed.${part}\nDoes what you are shown meet `
+          + 'the ruling?' }));
+    if (!got.met) break;
+    seen ||= got.seen;
   }
-  return got?.silent ? { ...got, talk: talk.id } : got;
+  if (got.silent) return { ...got, talk: talk.id };
+  // parts that all lack the thing ruled on prove nothing about it
+  return got.met && !seen ? { met: false,
+    words: 'no part shows what the ruling speaks of' } : got;
 }
 
 /** More than can be read is never passed: the Account Manager is told. */
@@ -239,8 +255,9 @@ function unread({ file, jobNumber }, files) {
 }
 
 export function metOf(text) {
-  const read = readSaid(text, { key: 'met' });
-  return { met: read.kind === 'passed', words: read.words?.trim() ?? '' };
+  const read = readSaid(text, { key: 'met', keys: ['seen'] });
+  return { met: read.kind === 'passed', words: read.words?.trim() ?? '',
+    seen: read.value?.seen === true };
 }
 
 /** A page ruled on and not confirmed by both: the missing yes is asked in
