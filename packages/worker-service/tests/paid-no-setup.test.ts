@@ -1,18 +1,19 @@
 // A paid client whose set-up is not done: one row that says so, and the
 // talks of the order are still run.
-import { marketingFixture } from "@payroll/marketing/marketing";
+import { marketingFixture, type MarketingClock }
+  from "@payroll/marketing/marketing";
 import { describe, expect, it } from "vitest";
 import { pilotHost } from "../src/pilot-host";
 import { memoryRecords } from "../src/records";
 import { createService } from "../src/service";
-import { addClient, open } from "./kit";
+import { addClient, movingClock, open } from "./kit";
 import { readWork } from "../src/work";
 
 const NEW = "new-bakery";
 const AT = "2026-12-06T08:00:00Z";
 
-async function world() {
-  const p = await open();
+async function world(clock?: MarketingClock) {
+  const p = await open(clock ? { clock } : {});
   const put = async (client: string, c: never, r: object) => {
     const w = await p.ports.store.create(client, c, r as never);
     if (!w.ok) throw new Error(`${c}: ${w.message}`);
@@ -111,5 +112,24 @@ describe("paid, and no set-up", () => {
     expect(r.ok ? r.work.agent.map((a) => a.by) : r.message)
       .toEqual(["copywriter"]);
     expect((await w.s.tick()).ran).toBeGreaterThan(0);
+  });
+
+  it("goes to the team once its answer time has passed", async () => {
+    const clock = movingClock("2026-12-06T08:00:00Z");
+    const w = await world(clock.clock);
+    const told: string[] = [];
+    const service = () => createService({ records: memoryRecords(), host: {
+      ...pilotHost(w.p),
+      overdue: async (c: string, id: string) => {
+        if (c === NEW) told.push(id);
+      } } });
+    await service().tick();
+    expect(told).toEqual([]);
+    clock.hours(30);
+    await service().tick();
+    await service().tick();
+    expect(new Set(told).size).toBe(1);
+    const row = (await w.rows()).find((r) => r.subject === `setup ${NEW}`)!;
+    expect(row.toldUp?.map((t) => t.to)).toEqual(["operations-manager"]);
   });
 });

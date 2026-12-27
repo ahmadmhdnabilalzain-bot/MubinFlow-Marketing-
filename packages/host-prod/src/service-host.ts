@@ -15,7 +15,7 @@ import { ownerSiteGate, type OwnerSiteFile } from "./owner-site";
 import { assumptionReopens } from "./reopens";
 import { socialBookPorts } from "./social-ports";
 import { holdOrders } from "./outside-tools";
-import { readBlocked } from "./stopped";
+import { readBlocked, tellTeam } from "./stopped";
 import { studyJobs } from "./study";
 import { planHeld } from "./plan-held";
 
@@ -73,6 +73,8 @@ export function serviceHost(h: ProdHost, site?: OwnerSiteFile):
         : { ok: false, message: w.message };
     },
     unreadable: (client, why) => readBlocked(h, client, why),
+    overdue: (client, id, message) =>
+      tellTeam(h, id, client, "set-up", message),
     collect: async (client, period) => {
       await orchestrator(`collect-${process.pid}`, 1, 1)
         .takeUp({ client, period });
