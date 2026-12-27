@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-27T08:57Z (lead). Owner: "Update handover every 30 minutes"
+Updated: 2026-12-27T09:27Z (lead). Owner: "Update handover every 30 minutes"
 and, at 06:08Z: "Update handover fully so that the next session continues
 directly without me repeating myself on any of the stuff we discussed".
 
@@ -91,26 +91,27 @@ typecheck are green and no reader's NO stands; check.yml on core; the tools
 reviewer reads the 58 once; the lead's proof on that exact version
 (decisions file, "Proof"); pull request; main; the same proof there.
 
-Rows, 08:57Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
+Rows, 09:27Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
 - OWNER, 01:17Z: "expecting all 5 tasks to be done fully the way i
   requested" (5eg). Not met; told 07:21Z: task 1 done, 2 to 5 not. ASKED:
   one Fable session that only reads? No answer; don't act, don't repeat.
 - COURSE: a part goes onto core after its reader's YES; mends follow as
   small commits ON core; tests run once, on the joined line.
-- core: closed-loop 7e6728b2 (push K); typecheck 0, web build 0. GitHub's
-  run on J ended: 49 green, 16 red, 1 at its limit; all named and owned.
-- PUSH L in its gate: K + journey-legs 2477612f + ads-silent 2d31fdc1 +
-  two probes of f209b83a. Then GitHub's run on it, by the lead.
-- PUSH M, YES: talks-k-person 7444beec, chat-k 9f065f4a, may-lift-b
-  de0a48ac. Seen words f8a18b74 waits for its author's comparison.
-- WITH READERS: adjust-scans ec143c8e, silent-rows 08d85d31, silent-talks
-  57bcea13, one-row-n b699f394, settle-kept 46ec7f39, talks-release
-  39aa27d2, silent-social 01cc7779, silent-judge 0881bf16, silent-rig
-  599d42ef.
-- MENDING (a NO): app-core-join c989a10a, client-yes-b 2d34be42, approved-
-  stamp d6260fd5, ticket-promise 29ec33a6, page-fresh 07095ba5; told-walk,
-  lost-answer, film-parts-walk, page join (talks-d) still being built.
-- PROOF: w-prove d68e1629 on K; step2-tests-list edab0d6c; w-proof-rigs.
+- core: closed-loop 337695e7 (push L); typecheck 0, web build 0. GitHub's
+  run 52085371298 on it: 3 reds so far, all named and owned.
+- PUSH M in its gate: L + chat-k 9f065f4a, may-lift-b de0a48ac, adjust-
+  scans ec143c8e, contact-check 1b01acde. Then GitHub's run on it.
+- PUSH N, YES: client-yes-b a33ca79b; talks-k-person when its three scans
+  are green; piece-row (a test's round); ads' uncut client words.
+- WITH READERS: one-row-n 8c30886c, talks-release bbe5f9ba, ads-silent
+  e18547bd (NO, two reds), silent-rig cee604d7, silent-social 01cc7779.
+- MENDING: silent-judge fac08be0 (nothing silent joins before it), lost-
+  answer 588ed798 (carries told-walk 67b59c99 and the id-first mend),
+  approved-stamp f98adf7c (measured by stands-table b6edc975), settle-kept
+  2bbf7f4b (an answer kept before the database), app-core-join 4974b80b,
+  page-fresh 37162071, film-parts-walk, page join (talks-d), ticket-promise
+  79f81b6a, seen words (joins M, then one hash).
+- PROOF: w-prove ebc66d28 on K; step2-tests-list edab0d6c; w-proof-rigs.
 - GOING LIVE: a new client stops before the tiers, set-up done or not;
   every ready-made social design is held until judged again (4op); the
   server has no door yet for comments under ads or a shop's catalogue.
