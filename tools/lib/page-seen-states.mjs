@@ -97,6 +97,18 @@ const UNDO = {
   }),
 };
 
+/** Does `how` to the part; false where no pointer can get to it (parked
+ * off the screen, as a skip link is): a visitor's cannot either. */
+async function reached(how, page, h) {
+  try {
+    await DO[how](page, h);
+    return true;
+  } catch (e) {
+    if (/outside of the viewport/.test(e.message)) return false;
+    throw e;
+  }
+}
+
 /** { found: [{ name, hash, shot }], over }: each different thing a part
  * of the page brings up that the page at rest does not show, with how many
  * parts do it; `shot(n)` names the n-th file. */
@@ -126,7 +138,7 @@ export async function statesOf({ page, quiet }, shot) {
       tried.add(`${how} ${part.n}`);
       const rest = await page.evaluate(painted);
       const url = page.url();
-      await DO[how](page, h);
+      if (!await reached(how, page, h)) continue;
       await quiet();
       const got = effectOf(how, part, rest, await page.evaluate(painted));
       const known = groups.get(got.key);
