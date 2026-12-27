@@ -2,6 +2,7 @@
 //   node tools/team-release.mjs "<matter>" --words "<answer>" [--by <seat>]
 // The talk on the row's own file is opened with the words, and the row goes.
 // `--close` takes away a row whose talk is on no file any more.
+import 'tsx';
 import { parseArgs } from 'node:util';
 import { toolCommand } from './lib/hand-in.mjs';
 import { closeLostRow, releaseTeamRow } from './lib/talk-release.mjs';
@@ -18,6 +19,8 @@ const fail = (why) => {
 /** What the person is told where the row stayed. */
 const STAYED = {
   none: () => `no row ${matter} on the list of all jobs`,
+  gate: () => 'a gate holds this: no words open it; it closes when the gate '
+    + 'passes. Run the command the row names.',
   ruled: () => 'nothing to open: the ruling is being acted on; this closes '
     + 'by itself when the work is confirmed.\nIf nobody acts, run the road '
     + 'that owns the talk; unanswered, the row goes to the operations '

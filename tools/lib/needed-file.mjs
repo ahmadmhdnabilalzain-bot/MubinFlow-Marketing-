@@ -3,8 +3,9 @@
 // It never reads as "nothing there".
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { fileHeld, rowGone } from './held-file.mjs';
+import { fileHeld, fileHeldIn, rowGone, rowGoneIn } from './held-file.mjs';
 import { heldRow } from './held-row.mjs';
 import { parseJson } from './own-record.mjs';
 
@@ -63,25 +64,25 @@ export function featuresOf(order) {
 export const unreadFaults = (order) => neededFiles(order)
   .map(([what, f]) => unreadOf(what, f)).filter(Boolean);
 
-const rowsOn = (file) => (parseJson(fs.readFileSync(file, 'utf8'))
-  .approvals ?? []).filter((r) => r.kind === 'held' && r.matter === MATTER);
+const rowsOn = (file, matter) => (parseJson(fs.readFileSync(file, 'utf8'))
+  .approvals ?? []).filter((r) => r.kind === 'held' && r.matter === matter);
 
 /** One row on the order naming all of `faults`, renewed where they
  * changed; none left, the row goes. A run with no order file or no job
  * number only says it. */
-export function holdFor(orderFile, job, faults) {
+export function holdFor(orderFile, job, faults, matter = MATTER) {
   if (!fs.existsSync(orderFile)) return faults;
-  const had = rowsOn(orderFile);
+  const had = rowsOn(orderFile, matter);
   if (faults.length === 0) {
-    if (had.length) rowGone(orderFile, MATTER);
+    if (had.length) rowGone(orderFile, matter);
     return faults;
   }
-  const row = job && heldRow({ order: job, matter: MATTER,
+  const row = job && heldRow({ order: job, matter,
     seat: 'account-manager', why: faults.join('; '), at: '' });
   if (!row || had.some((r) => r.why === row.why)) return faults;
-  if (had.length) rowGone(orderFile, MATTER);
+  if (had.length) rowGone(orderFile, matter);
   // the clock starts the step again; the row stays until all of them read
-  fileHeld(orderFile, { order: job, matter: MATTER, clock: true, open: true,
+  fileHeld(orderFile, { order: job, matter, clock: true, open: true,
     seat: 'account-manager', why: faults.join('; ') });
   return faults;
 }
@@ -97,4 +98,147 @@ export function papersUnread(orderFile, job) {
     return [];
   }
   return holdFor(orderFile, job, unreadFaults(order));
+}
+
+/** The kept result at `file` (a paid one), null where none was kept. One
+ * that is there and cannot be read is thrown: it is never bought again. */
+export function keptBytes(file, what) {
+  try {
+    const bytes = fs.readFileSync(file);
+    if (!bytes.length) throw new Error('it is empty');
+    return bytes;
+  } catch (e) {
+    if (e.code === 'ENOENT') return null;
+    throw new Error(`unreadable: the ${what} ${file} cannot be read (${
+      e.message})`);
+  }
+}
+
+/** holdFor() for the job folder `dir`, which may hold no order: its row
+ * then lies on the folder's own list. */
+export function holdIn(dir, job, faults, matter) {
+  const order = path.join(dir, 'order.json');
+  if (fs.existsSync(order)) return holdFor(order, job, faults, matter);
+  rowGoneIn(dir, matter);
+  if (faults.length) {
+    fileHeldIn(dir, { order: job, matter, seat: 'account-manager',
+      clock: true, open: true, why: faults.join('; ') });
+  }
+  return faults;
+}
+
+/** keptBytes() for work that must wait for a person: the fault says so
+ * and is never repaired by asking a seat again. */
+export function keptOrWait(file, what) {
+  try {
+    return keptBytes(file, what);
+  } catch (e) {
+    throw Object.assign(new Error(`${e.message}: put it back; the film `
+      + 'waits until then'), { unprepared: true });
+  }
+}
+
+/** The one look at a kept paid result before anything is bought: only a
+ * file that is not there is absent (null). Any other fault is thrown, with
+ * one row on `at` ({ order } file or job { dir }) until the file reads. */
+export function keptPaid(file, what, at, read = (bytes) => bytes) {
+  try {
+    const bytes = keptBytes(file, what);
+    if (bytes === null) return null;
+    const got = read(bytes);
+    // only a good read of this very file takes its row away
+    keptRow(at, file, []);
+    return got;
+  } catch (e) {
+    const said = e.message.startsWith('unreadable: ') ? e.message
+      : `unreadable: the ${what} ${file} cannot be read (${e.message})`;
+    keptRow(at, file, [`${said}: put it back or mend it; nothing is bought `
+      + 'until then']);
+    throw Object.assign(new Error(said, { cause: e }),
+      { unreadable: true, unprepared: true });
+  }
+}
+
+/** keptPaid() for a record kept as JSON. */
+export const keptJson = (file, what, at) => keptPaid(file, what, at,
+  (bytes) => {
+    const got = parseJson(bytes.toString('utf8'));
+    // null is what "not there" answers: a file holding it is not absent
+    if (got === null) throw new Error('it holds nothing');
+    return got;
+  });
+
+/** The order a kept file belongs to: the one named, else the nearest
+ * above its folder, else the job folder itself. Null where neither says a
+ * number: the fault is then only thrown, to the caller's own row. */
+function orderOf({ order, dir }) {
+  let from = order ? path.dirname(order) : path.resolve(dir);
+  for (let n = 0; n < 6; n += 1, from = path.dirname(from)) {
+    const file = order ?? path.join(from, 'order.json');
+    try {
+      const o = parseJson(fs.readFileSync(file, 'utf8'));
+      const job = o.jobNumber ?? o.orderId;
+      if (job) return { file, job };
+    } catch { /* none here that reads */ }
+    if (order) return null;
+  }
+  return jobAbove(dir);
+}
+
+/** A job folder that holds no order says its number by its own name
+ * (usage.jobDir's two forms); no other folder's name is read. */
+function jobAbove(dir) {
+  let at = path.resolve(dir);
+  for (let n = 0; n < 6; n += 1, at = path.dirname(at)) {
+    const name = path.basename(at);
+    const client = /^(C-\d{4}-J\d{3})(-|$)/.exec(name)?.[1];
+    if (client) return { dir: at, job: client };
+    if (path.basename(path.dirname(at)) === 'internal'
+      && /^INT-[\w-]+$/.test(name)) return { dir: at, job: name };
+  }
+  return null;
+}
+
+function keptRow(at, file, faults) {
+  if (!at) return;
+  const found = orderOf(at);
+  if (!found) return;
+  try {
+    // the path below the order: two files of one name keep two rows
+    const home = found.file ? path.dirname(found.file) : found.dir;
+    const matter = `kept:${path.relative(home, path.resolve(file))}`;
+    if (found.file) holdFor(found.file, found.job, faults, matter);
+    else holdIn(found.dir, found.job, faults, matter);
+  } catch {
+    // a folder nobody may write in takes no row: the fault is still thrown
+  }
+}
+
+/** What a paid file's bytes were, kept in its record: a cut one is told. */
+export const paidPrint = (bytes) => createHash('sha256').update(bytes)
+  .digest('hex');
+
+/** The paid file at `bin`, whole. Its record says it was bought, so gone
+ * or cut it is never bought again by itself: one row, and the release of
+ * that row buys it once more (talk-release.mjs). */
+export function paidFile(bin, sha, at) {
+  const bytes = keptPaid(bin, 'paid file', at, (got) => {
+    if (sha && paidPrint(got) !== sha) throw new Error('it is not whole');
+    return got;
+  });
+  if (bytes !== null) return bytes;
+  const said = `unreadable: the paid file ${bin} cannot be read (it is gone)`;
+  keptRow(at, bin, [`${said}: releasing this row buys it once more`]);
+  throw Object.assign(new Error(said), { unreadable: true, unprepared: true });
+}
+
+/** A person released `why`: each paid file it says is gone may be bought
+ * once, its record set aside as released. */
+export function releasePaid(why) {
+  for (const [, stem] of why.matchAll(
+    /the paid file (\S+)\.bin cannot be read \(it is gone\)/gi)) {
+    if (fs.existsSync(`${stem}.json`)) {
+      fs.renameSync(`${stem}.json`, `${stem}.json.released`);
+    }
+  }
 }

@@ -209,6 +209,22 @@ export function fileRecord(record, { draws = 1 } = {}) {
   filed.push({ record, left: draws });
 }
 
+/** Puts the record a paid draw of `prompt` left in the job folder `dir`
+ * back in the register: a later run draws of the same reviewed prompt. */
+export function refileRecord(dir, prompt) {
+  const file = path.join(dir, RECORD_FILE);
+  if (!fs.existsSync(file)) return;
+  const last = fs.readFileSync(file, 'utf8').split('\n').filter(Boolean)
+    // a line a dying run left half written holds nothing
+    .flatMap((line) => {
+      try { return [JSON.parse(line)]; } catch { return []; }
+    })
+    .findLast((r) => r.promptSha === sha(prompt));
+  if (!last) return;
+  const { paidFor, ...record } = last;
+  fileRecord(record);
+}
+
 const keyOf = (call) => (call.kind === 'speech' ? spoken(call.prompt)
   : call.prompt);
 const keyOfRecord = (r) => (r.kind === 'speech' ? sha(spoken(r.script))

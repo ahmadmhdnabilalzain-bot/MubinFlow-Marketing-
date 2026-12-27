@@ -2,6 +2,7 @@
 // of Arabic reads what an agent or its gate made of it, the Arabic seat
 // answers what is open, and the manager above both rules after three
 // rounds. No work goes on while the talk is not confirmed.
+import { keptJson } from './needed-file.mjs';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -12,7 +13,7 @@ import { changeRows, openRows } from './held-rows.mjs';
 import { neverLifted } from './lift-ask.mjs';
 import { RULE_ASK, settle, talkProblems } from './talks.mjs';
 import { atHome } from './talk-home.mjs';
-import { onNewWork } from './talk-ruling.mjs';
+import { onNewWork, Refused } from './talk-ruling.mjs';
 import { holds } from './talk-say.mjs';
 import { unlifted } from './talk-state.mjs';
 import { superseded } from './talk-superseded.mjs';
@@ -81,7 +82,7 @@ async function readBy(run, t) {
   const got = parsed(await say(writer, 'read', `${kept.open.length
     ? CONFIRM : CHANGED}\n\n${JSON.stringify(due)}`, t));
   const bad = verdictFaults(got ?? {}, due.map((l) => l.id));
-  if (bad.length) throw new Error(`the writer's answer is not usable: ${
+  if (bad.length) throw new Refused(`the writer's answer is not usable: ${
     bad.map((b) => b.fault).join('; ')}`);
   kept.open = list(got.open);
   return { settled: got.settled, words: got.words };
@@ -97,7 +98,7 @@ async function mendBy(run, ruling, t) {
   const got = byId(parsed(await say(ARABIC_SEAT, 'mend',
     `${MEND}\n\n${JSON.stringify(task)}`, t))?.lines);
   const lost = task.filter((l) => !String(got.get(l.id) ?? '').trim());
-  if (lost.length) throw new Error(`the Arabic seat answered no line for ${
+  if (lost.length) throw new Refused(`the Arabic seat answered no line for ${
     lost.map((l) => l.id).join(', ')}`);
   const next = sent.map((l) => ({ ...l, ar: got.get(l.id) ?? now.get(l.id)
     ?? l.ar }));
@@ -199,8 +200,7 @@ export const writerGate = (gate, opts) => async (sent, ...rest) => {
   const held = placed(where, sent);
   const file = path.join(dir, `talk-arabic-gate-${shaOf([writer, sent])}`
     + '.json');
-  let kept = fs.existsSync(file)
-    ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
+  let kept = keptJson(file, 'kept Arabic talk', { dir });
   if (!kept) {
     const r = await gate(sent, ...rest);
     if (r.approved && (!changes || changed(sent, r).length === 0)) {

@@ -5,6 +5,8 @@ import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { marketingChatAddress, marketingPrint }
+  from "../../../src/marketing";
 import { startApp } from
   "../../../../web-capture/tests/fixtures/walk-app.mjs";
 import {
@@ -27,21 +29,24 @@ describe("walking through the host", () => {
       const keep = { do: "keep", name: "board", shows: "today's board" };
       const no = await t.call(keep);
       expect(no.output.why).toMatch(/contact details|email/);
-      // a yes the client never said is not a yes
-      const fake = await t.call({ ...keep, clientYes: YES });
-      expect(fake.output.why).toMatch(/client's yes is needed/);
+      // a question nobody answered gives no yes
+      const page = marketingChatAddress(app.url) ?? app.url;
+      const consent = await t.asked("page", page);
+      const open = await t.call({ ...keep, consent });
+      expect(open.output.why).toMatch(/answer is open/);
       expect(await t.filed()).toEqual([]);
-      await t.said(`Fine, ${YES} please.`);
-      const yes = await t.call({ ...keep, clientYes: YES });
+      const words = YES;
+      await t.said(words, "yes");
+      const yes = await t.call({ ...keep, consent });
       expect(yes.output.status, JSON.stringify(yes)).toBe("filed");
       const [m] = await t.filed();
       expect(m).toMatchObject({ name: "board", from: "walk",
-        shows: "today's board", permission: `client: ${YES}` });
+        shows: "today's board", permission: `client: ${words}` });
       expect(m!.source).toContain("127.0.0.1");
       expect(m!.covered).toContain("email address");
       // the same name again is a re-take: one record, the new picture
       await t.call({ do: "scroll" });
-      const again = await t.call({ ...keep, clientYes: YES,
+      const again = await t.call({ ...keep, consent,
         names: [{ x: 10, y: 10, w: 40, h: 20 }] });
       expect(again.output.picture).toBeTruthy();
       const now = await t.filed();
@@ -111,12 +116,14 @@ describe("uploads", () => {
 
   it("covers names only with the client's yes", async () => {
     const t = await rig();
-    const ref = await t.upload(picture("n.png", "testsrc", "900x600"));
+    const bytes = picture("n.png", "testsrc", "900x600");
+    const ref = await t.upload(bytes);
     const names = [{ x: 10, y: 10, w: 100, h: 30 }];
     expect((await t.call({ ...up, file: ref, names })).output.why)
-      .toMatch(/yes is needed/);
-    await t.said(YES);
-    const r = await t.call({ ...up, file: ref, names, clientYes: YES });
+      .toMatch(/not said yes/);
+    await t.asked("picture", marketingPrint(bytes));
+    await t.said(YES, "yes");
+    const r = await t.call({ ...up, file: ref, names });
     expect(r.output.covered).toEqual(["names or figures"]);
   });
 });
@@ -134,12 +141,14 @@ describe("store page", () => {
   it("needs the yes and a listing the client gave", async () => {
     const t = await rig("client-onboarding", { store: { get,
       allows: async () => true } });
-    expect((await t.call(ask1)).output.why).toMatch(/yes is needed/);
-    await t.said(`${YES}. Our app is ${listing}`);
-    const other = await t.call({ ...ask1, clientYes: YES,
-      address: "https://apps.apple.com/ae/app/y/id999" });
+    await t.said(`Our app is ${listing}`);
+    expect((await t.call(ask1)).output.why).toMatch(/not said yes/);
+    await t.asked("page", listing);
+    await t.said(YES, "yes");
+    const y = "https://apps.apple.com/ae/app/y/id999";
+    const other = await t.call({ ...ask1, address: y });
     expect(other.output.status).toBe("refused");
-    const r = await t.call({ ...ask1, clientYes: YES });
+    const r = await t.call(ask1);
     expect(r.output.status, JSON.stringify(r)).toBe("filed");
     expect((await t.filed()).map((m) => m.name))
       .toEqual(["store-1", "store-2"]);

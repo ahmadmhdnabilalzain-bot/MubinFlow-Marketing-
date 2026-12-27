@@ -1,5 +1,6 @@
 // Code writes no words for an agent: the app's look talks and the place
 // shot file what a seat itself said, or an event. Stand-ins only.
+import { wordsOf } from './lib/refused-testkit.mjs';
 import './lib/ts-load.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -268,7 +269,8 @@ test('heard gives the manager\'s ruling back to whoever makes the take',
       got.push(await talk.heard({ key: 'k', bytes: `${n}`,
         verdict: { believed: false, words: `Tell ${n}.` } }));
     }
-    assert.deepEqual(got, [undefined, undefined, 'Show hands only.']);
+    assert.deepEqual(got.map((x) => x && wordsOf(x)),
+      [undefined, undefined, 'Show hands only.']);
   });
 
 test('the film judge\'s turn is the judge\'s own, never the adults line',

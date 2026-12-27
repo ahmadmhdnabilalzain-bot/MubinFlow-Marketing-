@@ -18,7 +18,9 @@ import { bound, closedOn, modulesWaiting, owedModules, putBack }
 import { bundle, fileModule, inject, SHARED } from './own-module.mjs';
 import { NO_CODE_PICTURE, PASS } from './interaction-plan.mjs';
 import { onNewWork } from './talk-ruling.mjs';
-import { askerCheck } from './talk-seat.mjs';
+import { quiet } from './talk-quiet.mjs';
+import { ruledText } from './talk-state.mjs';
+import { askerCheck, checked } from './talk-seat.mjs';
 import { raiseNow } from './talk-seats.mjs';
 import { talkProblems } from './talks.mjs';
 import { withUsage } from './usage.mjs';
@@ -145,28 +147,24 @@ async function wordsOf({ ctx, deps, models, silence }, faults, made) {
 }
 
 /** The reviewer's own yes or no on the module written after a ruling. */
-const checked = ({ ctx, deps, models }, t, made, order, save) =>
-  askerCheck(t, async (task) => (await asked(ctx, deps, 'quality-reviewer',
-    models.review, ['judge:live-3d-scene'], `${task}\n${JSON.stringify({
-      ruling: order, need: made.need.what, module: made.code })}`)).text,
-  made.code, save);
+const readModule = ({ ctx, deps, models }, t, made, save) =>
+  askerCheck(t, (task) => quiet(async () => (await asked(ctx, deps,
+    'quality-reviewer', models.review, ['judge:live-3d-scene'],
+    `${task}\n${JSON.stringify({ ruling: ruledText(t),
+      need: made.need.what, module: made.code })}`)).text), made.code, save);
 
 /** A ruling against the module: the developer writes it again with the
  * ruling's words. Only a module that builds otherwise (comments are not
- * code) and that the reviewer confirms meets it. `box.now` is the module. */
-const onModule = (run, box, faults, save) => onNewWork(() => box.now.js,
-  async (order, t) => {
+ * code) and that the reviewer confirms meets it. One the reviewer has not
+ * read stays owed and is not written again. `box.now` is the module. */
+const onModule = (run, box, faults, save) => checked(
+  onNewWork(() => box.now.js, async (order) => {
     const told = [`The ruling, which you follow: ${order}`, ...faults()];
-    const before = box.now.js;
     box.now = await remade(run, box.now.need, told);
     const words = box.now.words || await wordsOf(run, told, box.now);
-    if (box.now.js !== before
-      && !await checked(run, t, box.now, order, save)) {
-      throw new Error(t.turns.at(-1).text);
-    }
     box.read = box.now.code;
     return words;
-  }, { free: true });
+  }, { free: true }), (t) => readModule(run, t, box.now, save));
 
 /** The reviewer's talk with the web developer over one module. */
 async function moduleTalk(run, first, kept) {

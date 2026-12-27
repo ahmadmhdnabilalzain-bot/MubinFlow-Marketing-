@@ -12,6 +12,8 @@ import { config, fakeModel } from './lib/gen-loop-testkit.mjs';
 import { ROOT } from './lib/craft-handover.mjs';
 import { jobDir } from './lib/usage.mjs';
 
+// a whole small sound: a cut or wrong answer is not filed
+const SOUND = new Uint8Array([73, 68, 51, 3, 0, 0, 0, 0, 0, 0, 255, 251]);
 const GUIDE = 'docs/benchmarks/makers/sound-elevenlabs.md';
 
 test('5aw: the film music prompt is written and judged', async () => {
@@ -44,10 +46,10 @@ test('5aw: the film music prompt is written and judged', async () => {
       http: async (r) => {
         sent.push(JSON.parse(r.body));
         return { status: 200, headers: { 'content-type': 'audio/mpeg' },
-          body: new Uint8Array([1, 2]) };
+          body: SOUND };
       } });
     const got = await d.music({ prompt: 'Calm oud', seconds: 8 });
-    assert.deepEqual([...got.bytes], [1, 2]);
+    assert.deepEqual([...got.bytes], [...SOUND]);
     assert.ok(got.costUsd > 0, 'the made music is counted');
   } finally {
     if (held === undefined) delete process.env.ELEVENLABS_API_KEY;

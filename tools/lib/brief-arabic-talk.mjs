@@ -10,11 +10,12 @@ import { answered, before, NOT_LIFTED, ourFault, refuse, ruledWork }
   from './brief-arabic-make.mjs';
 import { printOf, refusedPrint } from './brief-arabic-print.mjs';
 import { fileHeld } from './held-file.mjs';
+import { orderText } from './ruled-order.mjs';
 import { changeRows } from './held-rows.mjs';
 import { readSaid } from './strict-answer.mjs';
 import { askerCheck, checked, receipt } from './talk-seat.mjs';
 import { sinceRelease } from './talk-manager.mjs';
-import { silent, silentHeld } from './talk-ruling.mjs';
+import { Refused, silent, silentHeld } from './talk-ruling.mjs';
 import { talkSystem } from './talk-system.mjs';
 import { superseded } from './talk-superseded.mjs';
 import { noteTalk, unfinished } from './talk-unfinished.mjs';
@@ -138,8 +139,9 @@ const writerChecks = (run) => async (t) => {
     const text = await said(run, briefWriter(), 'confirm',
       `${task}\n${before(run)}${kept.refused.length ? DECLARE : ''}`);
     const got = readSaid(text, { keys: ['putRight'] });
+    // the declared word is read here; the yes goes on as its answer
     return got.kind === 'unreadable' || undeclared(run, got.value) ? ''
-      : text;
+      : got.value;
   }, { lines, ar }, run.save);
   if (!yes && !t.turns.at(-1).silent) {
     refuse(run, t.turns.at(-1).text);
@@ -206,9 +208,9 @@ async function oneMore(run, t, next, settled) {
 function noteOf(talks, run) {
   const hard = talks.filter((x) => x.turns.some((y) => y.hard));
   if (!hard.length) return {};
-  const ruling = hard.at(-1).turns.findLast((x) => x.kind === 'ruling').text;
   return { hold: hard.length > 1, note: `The ruling, which you follow: ${
-    ruling}. ${NOT_LIFTED}\nThe refused text: ${JSON.stringify(run.ar)}` };
+    orderText(hard.at(-1))}\n${NOT_LIFTED}\nThe refused text: ${
+    JSON.stringify(run.ar)}` };
 }
 
 /** `ar`, drafted where empty and mended in place until the writer
@@ -259,6 +261,6 @@ export async function confirmBrief({ id, lines, ar, kept, ask, translate,
   }
   await rowFor(run, t, rows);
   const open = talkProblems([t]);
-  if (open.length) throw new Error(`brief-arabic: ${open.join('; ')}`);
+  if (open.length) throw new Refused(`brief-arabic: ${open.join('; ')}`);
   return ar;
 }

@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { jobDir } from './social-pictures.mjs';
+import { unreadKeptFilm } from './social-film-kept.mjs';
 import { filesOf, isFilm, sameMotion } from './social-film.mjs';
 import { designerNotes } from './social-order-design.mjs';
 import { contentZip } from '../../apps/web/src/server/content-zip.ts';
@@ -34,6 +35,8 @@ export function clientSeams(k) {
   return {
     async repair(c, o, p, reasons) {
       const old = written(c, o, p.id);
+      const lost = isFilm(old) && unreadKeptFilm(dir(c, o), p.id);
+      if (lost) return { ...p, film: lost };
       const w = await tagged(c, o, await designed(c, o, await vetted(c, o,
         await gated(c, o, await door('social-repair', 'copywriter', c, o,
           async () => agents.repair(await briefOf(c, o),
@@ -104,6 +107,9 @@ export function clientSeams(k) {
       return w;
     },
     async revise(c, o, p, request) {
+      const lost = isFilm(written(c, o, p.id))
+        && unreadKeptFilm(dir(c, o), p.id);
+      if (lost) return { ...p, film: lost };
       const { old, w, resumed } = await rewritten(c, o, p, request);
       // what was asked reaches the designer, not only the writer
       if (lay && !resumed && DESIGNED.has(w.kind) && w.design) w.design = {

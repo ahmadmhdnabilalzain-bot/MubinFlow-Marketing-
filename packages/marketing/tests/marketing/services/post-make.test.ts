@@ -25,7 +25,7 @@ const exported = (r: R, n: number, profile: string, file: string,
   marketingRecordAct(S(r), { client: r.client, piece:
     marketingPieceIdOf(r.client, KEY, "slot"), pass: "video-deliverable", n,
   act: "export", engine: "resolve", device: "test", machineMs: 1, file,
-  profile, outcome: "done", at: "2026-12-06T09:00:00Z",
+  docVersion: 1, profile, outcome: "done", at: "2026-12-06T09:00:00Z",
   ...(rateClass ? { rateClass } : {}) });
 const posts = async (r: R) => ((await S(r).list(r.client, "post")) as any)
   .records.map((x: any) => x.record);
@@ -110,6 +110,7 @@ describe("a signed piece becomes a post", () => {
       marketingPieceIdOf(r.client, KEY, "slot"), pass: "video-deliverable",
     n: 1, act: "export", engine: "resolve", device: "test", machineMs: 1,
     file, profile: "instagram.reel", rateClass: "film", holds,
+    docVersion: 1,
     outcome: "done", at: "2026-12-06T09:00:00Z" });
     await marketingMakePosts(S(r) as any, r.client);
     expect((await posts(r))[0].holds).toEqual({ [file]: holds });

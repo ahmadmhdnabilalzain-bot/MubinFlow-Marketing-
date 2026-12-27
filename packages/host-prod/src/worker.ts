@@ -3,6 +3,7 @@
 // against one database: units are taken with a lease, and the service
 // holds a client with a lease of its own. The process also raises the
 // alarm and alert passes by the clock, each once for its slot.
+import { doorSession, runnerConsentReader } from "@payroll/marketing-runner";
 import {
   intervalBeat, releasePaidHeld, runWorker,
 } from "@payroll/marketing-queue";
@@ -65,6 +66,11 @@ export async function serveWorker(h: ProdHost, signal: AbortSignal,
     jobs: o.watch ? o.watch(ports) : ports, owner: id,
     single: oneAtATime(h, id),
     records: pgRecords(h.db, h.time.iso),
+    // a consent read that failed is read again by the clock
+    second: runnerConsentReader({ root,
+      session: doorSession(h.session, { estimateUsd: 0.12,
+        actions: ["client-message"] }), limits: { maxTurns: 4,
+        maxSeconds: 120, maxCostMicros: 150_000 } }),
     support: supportHook(host, { root, jobs: process.env["MF_JOBS_ROOT"]
       ?? path.join(root, "jobs") }),
     ...(o.log ? { log: o.log } : {}) });

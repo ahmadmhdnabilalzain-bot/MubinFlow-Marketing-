@@ -10,7 +10,8 @@ import { makeDirections } from '../lib/social-directions.mjs';
 import { fileTalks } from '../lib/talk-seat.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
-import { step } from './plant.mjs';
+import { step, makes, seesNew, walkingRuled }
+  from './plant.mjs';
 
 const THREE = JSON.stringify({ pick: 1, options: [
   { say: 'Bread arrives before the first guest sits down', why: 'Mornings' },
@@ -24,9 +25,13 @@ function run({ takes, lost },
   const file = path.join(dir, 'talks.json');
   fs.writeFileSync(path.join(dir, 'order.json'), '{"jobNumber":"J1"}');
   let reads = 0;
-  const say = async (_role, step) => {
+  const say = async (_role, step, ...more) => {
     if (step === 'have') return had('I have the ruling.');
     if (step === 'rule') return ruled('Work from the first direction.');
+    // under the walk: only directions with the change are taken
+    if (walkingRuled() && ['read', 'confirm'].includes(step)) {
+      return JSON.stringify({ settled: seesNew(...more), words: 'Read.' });
+    }
     if (step !== 'read') return 'Work from the first direction.';
     if (lost) throw new Error('the writer run failed');
     return JSON.stringify(reads++ >= takes
@@ -34,7 +39,9 @@ function run({ takes, lost },
       : { settled: false, words: 'Which buyer moment comes first?' });
   };
   const done = makeDirections({
-    ask: counted(async () => ({ text: THREE })),
+    // under the walk: new directions only where the ruling was told
+    ask: counted(async (q) => ({ text: walkingRuled() ? THREE.replace(
+      'sits down', `sits down${makes(q)}`) : THREE })),
     brief: {}, say: counted(say), order: 'J1', dir, ...fileTalks(file) });
   return { done, talks: () => JSON.parse(fs.readFileSync(file, 'utf8')),
     again: () => run({ takes, lost }, dir).done };

@@ -7,10 +7,12 @@ import { liftSeat } from './talk-seats.mjs';
 import fs from 'node:fs';
 import { LATER, settle, unsettled } from './talks.mjs';
 import { onNewWork } from './talk-ruling.mjs';
+import { later, sameWork } from './talk-outcome.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { askerCheck, checked } from './talk-seat.mjs';
 import { otherWork } from './talk-second.mjs';
 import { ruledText } from './talk-state.mjs';
+import { printsOf } from './work-print.mjs';
 
 const ROOT = new URL('../../', import.meta.url);
 let producers;
@@ -49,10 +51,18 @@ const log = (t) => (t.turns ?? []).map((x) => ({ seat: x.by, kind: x.kind,
 // the seat's answer comes back parsed
 const asText = (r) => (typeof r === 'string' ? r : JSON.stringify(r));
 
+/** What a ruling is asked about: the work, and its files where it has any,
+ * so their prints are kept at the ruling. */
+const materialOf = (run) => {
+  const files = run.files?.() ?? [];
+  const work = run.work?.() ?? run.artifact;
+  return files.length ? { text: work, files } : work;
+};
+
 const specOf = (run, t, over) => ({ id: t.id, channel: t.channel,
   handedOver: t.handedOver,
   opener: t.asker, answerer: t.to, about: t.question, save: run.save,
-  material: () => run.work?.() ?? run.artifact,
+  material: () => materialOf(run),
   read: async () => LATER, again: async () => LATER,
   rule: (now) => run.ask({ kind: 'rule', seat: now.ruler,
     artifact: run.artifact, positions: log(now) }),
@@ -124,7 +134,7 @@ export const finishPiece = (run) => unfinished({ talks: run.talks,
   rule: (x) => specOf(run, x).rule(x),
   have: (who, x) => specOf(run, x).have(who, x),
   lift: (x, work) => specOf(run, x).lift(x, work),
-  material: () => run.work?.() ?? run.artifact });
+  material: () => materialOf(run) });
 
 /** A ruled talk still open after its maker was asked, or nothing. */
 export const leftRuled = (run) => heldTalks(run.talks, run.artifact)
@@ -197,12 +207,27 @@ const changed = async (run, t) => JSON.stringify(verdict(await run.ask({
   positions: [...run.records, ...log(t)], consults: [],
   closing: true })) ?? null);
 
+const shas = (prints) => (prints ?? []).map((p) => p.sha).join();
+
+/** A piece no maker here makes: the ruling is met by other files than those
+ * ruled on, and nothing is tried or bought meanwhile. */
+const handedIn = (run, t) => step(run, t, { act: async () => {
+  const now = shas(printsOf({ files: run.files?.() ?? [] }));
+  return now && now !== shas(run.open(t.id).prints)
+    ? { event: 'A new piece was handed in.' } : LATER;
+} });
+
 /** A ruling's words go to the rework. It is acted only where the work
  * is new and the maker then says so: `confirmed`, asked three times. */
 export function actOn(run, t) {
-  // closing talks with no maker here (second-read.mjs): the ruled one stays
-  // held, never acted
-  if (!run.work) return undefined;
+  // no maker to call here: the ruled talk is said, never left in silence
+  if (!run.work) {
+    if (!run.nobody) {
+      throw new Error(`talk ${t.id}: ruled, and no maker or row to say so`);
+    }
+    return run.nobody(t);
+  }
+  if (run.handIn) return handedIn(run, t);
   let done = false;
   const maker = run.maker ?? t.to;
   const act = onNewWork(run.work, async (order, now) => {
@@ -223,7 +248,9 @@ export function actOn(run, t) {
   });
   const made = Object.assign(async (order, now) => {
     const got = await act(order, now);
-    return done ? got : { nothing: true, why: got?.why };
+    // new work whose maker has not confirmed it counts as the same
+    return done || got.outcome !== 'acted' ? got
+      : sameWork('');
   }, { counted: true });
   // one who consulted reads the changed piece; a no leaves it unmet
   return step(run, t, { act: t.channel !== 'approval-consult' ? made
@@ -244,7 +271,7 @@ export async function handUp(run, seat, up, why) {
  * points on the document, and each colleague's answer on its own; what it
  * is still not content with goes its rounds. */
 export async function finishTalks(run) {
-  const LATER_ACT = async () => LATER;
+  const LATER_ACT = async () => later();
   const seen = new Map();
   for (const t of heldTalks(run.talks, run.artifact)) {
     const key = t.channel === 'approval-consult' ? t.id : t.asker;

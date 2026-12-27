@@ -11,6 +11,7 @@ import { uaeToday } from './uae-today.mjs';
 import { buildRecordOf, builtSite } from './build-folder.mjs';
 import { deliveredCopy, releaseProblems } from './build-match.mjs';
 import { inboxOf } from './launch-print.mjs';
+import { heldInBuild } from './release-pictures.mjs';
 import { BACK, LIVE, STAGING, ownLaunch, pagesUp, unsettled }
   from './site-launch-due.mjs';
 import { keep, note, readJson, saveState, wait }
@@ -283,6 +284,12 @@ async function runStep({ file, step, jobNumber, deps }) {
   ctx.order = readJson(file);
   const at = await siteOf(order, file, jobNumber);
   if (!at) return wait('the order has no built site on disk');
+  const held = await heldInBuild(file, ctx.order, at.site.files);
+  if (held.length) {
+    return failed(ctx, step, { code: 'picture-held', next: 'triage',
+      message: `the site is held: it carries pictures the client has not `
+        + `left in use (${held.join(', ')}); build it again without them` });
+  }
   return step === STAGING ? stage(ctx, at) : live(ctx, at);
 }
 

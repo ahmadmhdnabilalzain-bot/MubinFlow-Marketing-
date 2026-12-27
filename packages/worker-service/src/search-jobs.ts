@@ -9,6 +9,8 @@ import {
   changeMark, restMinutes, tellDelay, tellStillTrying, talkAnswered,
   unchanged,
 } from "./stops";
+import { clearMatter, FREES, spendMark, stoppedMatter }
+  from "./team-matter";
 import { timePhrase } from "./step-times";
 import { marketingClientLine } from "@payroll/contract";
 import { queueClientMessage } from "./client-messages";
@@ -171,6 +173,7 @@ async function one(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
     o.stuckAt = at;
     o.mark = await changeMark(e, o.client);
   }
+  await matterOf(e, o, at);
   await e.records.put(COLLECTION, keyOf(o.client, o.id), o);
   if (o.stuck) {
     // the step alone names the slot; the whole reason is the why
@@ -211,13 +214,25 @@ async function tellStop(e: JobEnv, o: SearchOrder, at: string) {
       time: timePhrase(restMinutes(0)) });
 }
 
+const matterKey = (o: SearchOrder) =>
+  `${o.client}/triage/search-order:${o.id}/stuck`;
+
+/** The team's matter of a stuck order, cleared once it goes on. */
+const matterOf = (e: JobEnv, o: SearchOrder, at: string) => (o.stuck
+  ? stoppedMatter(e, matterKey(o), { client: o.client, order: o.id,
+    kind: "triage", at, reasons: [`search-order:${o.id} stopped: ${o.stuck}`,
+      FREES] })
+  : clearMatter(e, matterKey(o)));
+
 /** A stuck order rests, then has one more try by itself. */
 async function rested(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
   at: string): Promise<boolean> {
   // an order stuck before this rule starts its rest now
   const since = o.stuckAt ?? (o.stuckAt = at);
   const due = Date.parse(since) + restMinutes(o.stops ?? 0) * 60_000;
-  const answered = await talkAnswered(e, o.client, since);
+  // an answered talk, or the matter marked done, ends the rest
+  const answered = await talkAnswered(e, o.client, since)
+    || await spendMark(e, matterKey(o), at);
   let go = answered || Date.parse(at) >= due;
   // after a week of rest, only a change is worth paying for again
   if (go && !answered && await unchanged(e, o.client,

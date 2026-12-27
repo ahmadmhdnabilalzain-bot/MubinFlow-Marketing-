@@ -3,6 +3,7 @@
 // the maker back. One call a reader for all its waiting documents.
 // An order with a signed document not confirmed is not delivered.
 import { atHome } from './talk-home.mjs';
+import { later } from './talk-outcome.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { readAs, writeRead } from './file-lock.mjs';
@@ -224,7 +225,8 @@ async function talkOf(c, talks, h, first, hold) {
     // one road a talk: a website document is made again by make
     // the clock's next run is the maker's: waiting for it files no row
     nextRun: true,
-    act: PRODUCER[h.artifact] ? async () => LATER : nextRound(c, h, {
+    act: PRODUCER[h.artifact] ? async () => later('made again by make')
+      : nextRound(c, h, {
       record: textOf(c.dir, h, Infinity),
       silent: (id, who, text) => { mute = { who, text }; },
       write: (task) => seatCall(c, h.maker, task),

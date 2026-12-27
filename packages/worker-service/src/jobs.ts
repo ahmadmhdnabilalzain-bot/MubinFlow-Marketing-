@@ -7,8 +7,10 @@ import {
   changeMark, recordStops, restMinutes, talkAnswered, tellStillTrying,
   unchanged,
 } from "./stops";
-import { triage, wordsOf } from "./triage";
-import { clearMatter, readBackMatter } from "./team-matter";
+import { triage, wordsOf, triageKey, triageMatter }
+  from "./triage";
+import { clearMatter, readBackMatter, freed, spendMark }
+  from "./team-matter";
 import { logError } from "./error-log";
 import { portMatters } from "./port-matters";
 import { approvedPieces } from "./approved-job";
@@ -206,8 +208,11 @@ export async function runSlot(e: JobEnv, row: JobRow, client: string,
   if (was?.doneSlot === slot) return null;
   // a new slot (a newer build) does not sit out the old one's rest
   const rests = was?.state !== "gave-up" || was.slot === slot;
+  // an answered talk, or the matter marked done, ends the rest
   const answered = was?.nextTryAt !== undefined
-    && await talkAnswered(e, client, was.lastRunAt ?? "");
+    && (await talkAnswered(e, client, was.lastRunAt ?? "")
+      || (was.state === "gave-up" && await freed(e,
+        triageKey(client, name, slot))));
   if (!answered && rests && was?.nextTryAt !== undefined
     && was.nextTryAt > at) {
     return null;
@@ -228,6 +233,9 @@ export async function runSlot(e: JobEnv, row: JobRow, client: string,
     const again = await e.records.get<JobState>("job-state",
       key(client, name));
     if (again?.doneSlot === slot) return null;
+    if (again?.state === "gave-up") {
+      await spendMark(e, triageKey(client, name, slot), at);
+    }
     const r = work ? await work().catch((x): JobResult => ({ ok: false,
       code: "failed", message: String((x as Error)?.message ?? x) }))
       : await attempt(e, row, client, slot, at, zone);
@@ -238,6 +246,10 @@ export async function runSlot(e: JobEnv, row: JobRow, client: string,
     await e.records.put("job-state", key(client, name), next);
     await readBackMatter(e, next, again, at);
     if (next.state === "gave-up") await report(e, client, next, at);
+    // failed again after it was marked done: a new matter
+    if (next.state === "gave-up" && next.failures > 3) {
+      await triageMatter(e, client, next, at);
+    }
     // it works again: the matter filed when it gave up is cleared
     // a later day's run says nothing of the day that failed
     if (next.state === "done" && again && again.failures >= 3

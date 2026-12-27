@@ -61,11 +61,15 @@ test('the `next` command reads what the product store holds', async () => {
     { purpose: 'evidence', bytes: new Uint8Array([1, 2, 3]),
       extension: 'png' });
   assert.ok(put.ok);
+  const print = '0'.repeat(64);
+  assert.ok((await r.host.ports.store.create(bare.client, 'picture-look',
+    { client: bare.client, print, privateData: false, face: false,
+      child: false, at: '2026-12-24T10:00:00Z' })).ok);
   const made = await r.host.ports.store.create(bare.client, 'web-material',
     { client: bare.client, name: 'board', ref: put.ref, from: 'walk',
       source: 'https://client.example/', date: '2026-12-24T10:00:00Z',
       permission: 'client: yes, use it', shows: 'the board', product: LIVE,
-      width: 800, height: 600, covered: [] });
+      width: 800, height: 600, covered: [], print });
   assert.ok(made.ok, made.message);
   await r.host.close();
   const { runCommand } = await import('./lib/visual-flow-commands.mjs');

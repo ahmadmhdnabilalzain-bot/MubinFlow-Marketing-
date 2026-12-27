@@ -5,6 +5,7 @@
 // caller drafts once more, then holds with the reasons. The network
 // (`ask`) is passed in. The reader's task and verdict are the 4xt
 // ones of fresh-eyes.mjs, unchanged.
+import { judgingObject } from './judging-object.mjs';
 import fs from 'node:fs';
 import { fillCard, slotTable } from './concept-slots.mjs';
 import {
@@ -77,17 +78,15 @@ export function rankTask(cards, t, sheetText, notes = new Map()) {
 
 /** The scores out of the ranker's text: letter to { ...rubric, why }. */
 export function parseScores(text) {
-  const m = /\{[\s\S]*\}/.exec(String(text));
-  try { return JSON.parse(m ? m[0] : text).scores ?? {}; } catch {
-    throw new Error('the ranker did not answer in JSON');
-  }
+  const got = judgingObject(String(text));
+  if (!got) throw new Error('the ranker did not answer in JSON');
+  return got.scores ?? {};
 }
 
 /** The judge's answer for every pair of `n` cards: the pairs it calls
  * the same, each [i, j]. A pair left out is no answer. */
 export function samePairs(text, n) {
-  const m = /\{[\s\S]*\}/.exec(String(text));
-  const rows = JSON.parse(m ? m[0] : text).pairs;
+  const rows = judgingObject(String(text))?.pairs;
   const at = (l) => String(l ?? '').charCodeAt(0) - 65;
   const seen = new Map((Array.isArray(rows) ? rows : [])
     .filter((r) => typeof r?.same === 'boolean')

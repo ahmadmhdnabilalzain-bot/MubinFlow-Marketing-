@@ -26,7 +26,8 @@ test('a late yes buys no review and no take', async () => {
   const ask = async (q) => {
     const say = (text) => ({ text, costUsd: 0, model: 'claude-opus-5-6',
       units: { tokensIn: 1, tokensOut: 1 } });
-    if (q.files) {
+    // the review asked of the judge: talk turns show the work's files too
+    if (q.task.startsWith('Judge the pictures.')) {
       state.reviews += 1;
       return say('The cut drags.\nVerdict: returned');
     }
@@ -40,8 +41,8 @@ test('a late yes buys no review and no take', async () => {
   };
   const argv = ['--role', 'creative-director', '--maker', 'film-editor',
     '--task', at('task.md', 'Judge the pictures.'), '--out',
-    at('review.md'), '--job', 'J1', '--step', 'pictures',
-    '--piece', 'item-1', '--media',
+    at('review.md'), '--job', 'J1', '--step', 'pictures', '--piece', 'cut',
+    '--media',
     at('a.png', 'take one')];
   const run = async () => {
     await main(argv, { ask });
@@ -50,7 +51,11 @@ test('a late yes buys no review and no take', async () => {
     return code;
   };
   const open = () => reviewTalkFault(fs.readFileSync(at('review.md'), 'utf8'));
-  for (let i = 0; i < 4; i += 1) await run();
+  // each round brings a new take: the same file twice is no round
+  for (let i = 0; i < 4; i += 1) {
+    at('a.png', `round ${i}`);
+    await run();
+  }
   assert.match(open(), /not confirmed|stops/);
   const bought = state.reviews;
   state.asks = 0;
@@ -59,7 +64,9 @@ test('a late yes buys no review and no take', async () => {
   await run();
   assert.deepEqual([state.reviews, state.asks], [bought, 0]);
   // the clock comes back to it
-  const [{ id }] = JSON.parse(fs.readFileSync(at('J1-pictures.talks.json')));
+  // the matter the held row names: the piece's own talk
+  const [{ id }] = JSON.parse(fs.readFileSync(at('J1-pictures.talks.json'),
+    'utf8'));
   releaseFile(at('J1-pictures.talks.json'), '', 'clock', id, [], true);
   await run();
   assert.equal(state.reviews, bought, 'a review was bought again');
@@ -71,4 +78,27 @@ test('a late yes buys no review and no take', async () => {
   at('a.png', 'take two');
   await run();
   assert.equal(state.reviews, bought + 1);
+});
+
+test('a death inside the talk buys no second judgement', async () => {
+  let reviews = 0;
+  const talks = at('J2-pictures.talks.json');
+  const ask = async (q) => {
+    if (q.task.startsWith('Judge the pictures.')) {
+      reviews += 1;
+      // the talk cannot be filed while this folder stands in its place
+      if (reviews === 1) fs.mkdirSync(talks);
+    }
+    return { text: 'The cut drags.\nVerdict: returned', costUsd: 0,
+      model: 'claude-opus-5-6', units: { tokensIn: 1, tokensOut: 1 } };
+  };
+  const argv = ['--role', 'creative-director', '--maker', 'film-editor',
+    '--task', at('task.md', 'Judge the pictures.'), '--out',
+    at('review2.md'), '--job', 'J2', '--step', 'pictures', '--piece', 'cut',
+    '--media', at('b.png', 'take one')];
+  await assert.rejects(main(argv, { ask }));
+  fs.rmdirSync(talks);
+  await main(argv, { ask });
+  process.exitCode = 0;
+  assert.equal(reviews, 1, 'the judge was bought again');
 });

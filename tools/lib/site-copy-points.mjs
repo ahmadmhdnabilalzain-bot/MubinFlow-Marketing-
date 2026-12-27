@@ -3,7 +3,7 @@
 // cannot be. A part with no point is kept as it was, at no cost.
 import { isDeepStrictEqual } from 'node:util';
 import { LEGAL } from './site-facts.mjs';
-import { asksOf } from './site-remake.mjs';
+import { askedBy, askItems, asksOf } from './site-remake.mjs';
 import { seatRepaired } from './site-seat.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -18,11 +18,17 @@ const stands = (p, version) => p.state === 'open' && (p.kind !== 'note'
   || p.version === undefined || p.version === version);
 
 /** Every open point of the returned version, and the client's asks. */
-export const pointsOf = (envelope) => [
+export const pointsOf = (envelope, order) => [
   ...list(envelope.ledger).filter((p) => stands(p, envelope.version))
     .map((p) => ({ id: p.id, section: p.section, text: p.text })),
-  ...asksOf(envelope).map((text, i) => ({ id: `client-${i + 1}`,
-    text: `The client asks: ${text}` }))];
+  ...askPoints(envelope, order)];
+
+/** The asks as points, each under the name of who asked. */
+const askPoints = (envelope, order) => {
+  const from = askItems(envelope);
+  return asksOf(envelope, order).map((text, i) => ({ id: `client-${i + 1}`,
+    text: `${askedBy(from[i].ours)}${text}` }));
+};
 
 export const ROUTE_RULES = 'A reviewer returned website copy. For '
   + 'each point, name every '

@@ -6,6 +6,7 @@
 import { liftSeat } from './talk-seats.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
+import { keptJson } from './needed-file.mjs';
 import { CONFIRM, verdictFaults } from './arabic-verdict.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { wants } from './scope-languages.mjs';
@@ -158,9 +159,8 @@ export async function confirmArabic(ctx, f, body, was) {
   if (!wants(f, 'ar') || first.length === 0) return body;
   const key = keyOf(JSON.stringify(first));
   const file = path.join(ctx.cacheDir, `talk-arabic-${key}.json`);
-  const kept = fs.existsSync(file)
-    ? JSON.parse(fs.readFileSync(file, 'utf8'))
-    : { open: [], mended: {} };
+  const kept = keptJson(file, 'kept Arabic talk record',
+    { dir: ctx.cacheDir }) ?? { open: [], mended: {} };
   kept.talks ??= [];
   atHome(kept.talks, { ...(ctx.file ? { rows: ctx.file }
     : { dir: ctx.cacheDir }), job: ctx.jobNumber });

@@ -6,6 +6,7 @@
 // only when our set ranks first overall AND our best concept beats the
 // fresh best. The owner's judging hold applies exactly as in the floor
 // gate: assertJudgingOpen, then ensureReferences.
+import { judgingObject } from './judging-object.mjs';
 import fs from 'node:fs';
 import { EYE_QUESTION } from './eye-question.mjs';
 import { keptAsk } from './bar-keep.mjs';
@@ -97,9 +98,8 @@ export function judgeTask({ blind, vision, siteUrl }) {
 
 /** The judge's JSON, read; throws when it is not a full ranking. */
 export function readRanks(text, blind) {
-  const m = /\{[\s\S]*\}/.exec(text ?? '');
-  if (!m) throw new Error('the judge gave no JSON ranking');
-  const j = JSON.parse(m[0]);
+  const j = judgingObject(text ?? '');
+  if (!j) throw new Error('the judge gave no JSON ranking');
   const labels = blind.map((s) => s.label).sort().join();
   const ids = blind.flatMap((s) => s.concepts.map((_, i) =>
     `${s.label}${i + 1}`)).sort().join();

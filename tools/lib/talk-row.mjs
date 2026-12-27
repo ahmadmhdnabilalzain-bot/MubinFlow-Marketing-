@@ -124,7 +124,7 @@ function keepRow(file, talk, talkFile) {
   const row = { ...heldRow({ order: 'none', matter: talk.id, talk: talk.id,
     seat: waitsFor(talk), at: new Date().toISOString(),
     why: `talk ${talk.id} is held: ${talkProblems([talk])[0]}. To release `
-      + `it: ${release}` }),
+      + `it: ${release} #` }),
   order: null, talkFile: lies };
   writeList(file, [...rows, row]);
 }

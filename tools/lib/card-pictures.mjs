@@ -9,6 +9,7 @@ import { journaled } from './call-journal.mjs';
 import { cardFacts } from './card-preview.mjs';
 import { previewCard } from './card-preview-run.mjs';
 import { talksAt } from './talk-seats.mjs';
+import { given } from './paid-pictures.mjs';
 import { shownCards } from './card-preview-command.mjs';
 import { jobLines } from './card-preview-plan.mjs';
 import { writeAtomic } from './atomic-write.mjs';
@@ -39,14 +40,29 @@ const readable = (ask) => async (q) => {
 async function oneCard(card, i, c) {
   // check.json also keeps the lines read; the record's row does not
   const row = () => {
-    const { linesRead, ...r } = json(path.join(i.out, card.id,
-      'check.json'), {});
+    let kept;
+    try {
+      kept = json(path.join(i.out, card.id, 'check.json'), {});
+    } catch (e) {
+      // a half-written row is no row: the card is run again, and what was
+      // paid for is read from its ledger, never bought again
+      if (!(e instanceof SyntaxError)) throw e;
+      return null;
+    }
+    const { linesRead, ...r } = kept;
     return r.card ? r : null;
   };
   if (row()?.outcome === 'passed') return row();
   let last = row();
-  while ((triesOf(i.out)[card.id] ?? 0) < PICTURE_TRIES) {
+  // each release of the card, by either of its rows, opens one more try
+  const tries = () => PICTURE_TRIES + given(i.out, card.id,
+    [path.join(i.out, `talks-${card.id}.json`)]);
+  // with no row to show, the card is run once though its tries are spent:
+  // what was paid for is in its ledger, nothing more is bought, and that
+  // run is no try
+  while (!last || (triesOf(i.out)[card.id] ?? 0) < tries()) {
     const n = triesOf(i.out)[card.id] ?? 0;
+    const spent = n >= tries();
     const dir = path.join(c.journal, `${card.id}-${n}`);
     const image = (q) => inSlot(c.file, `card:${card.id}`,
       () => c.d.image(q));
@@ -56,7 +72,7 @@ async function oneCard(card, i, c) {
     if (last.outcome === 'passed') return last;
     // the next run of the step tries it again, with the same journal;
     // a ruled card is decided and bought no more
-    if (last.unjudged || last.ruled) return last;
+    if (last.unjudged || last.ruled || spent) return last;
     writeAtomic(path.join(i.out, 'tries.json'), JSON.stringify({
       ...triesOf(i.out), [card.id]: n + 1 }));
   }
@@ -64,11 +80,13 @@ async function oneCard(card, i, c) {
 }
 
 /** The run's inputs: the order, where the pictures go and the facts. */
-function inputs(order, file, deps) {
+function inputs(order, file, deps, job) {
   const out = path.join(docsDir(file), 'card-preview');
   fs.mkdirSync(out, { recursive: true });
-  return { order, out, facts: cardFacts(order), opts: {
-    'brand-dir': deps.brandDir, 'screens-dir': deps.screensDir } };
+  return { order, out, facts: cardFacts(order), jobsRoot: deps.jobsRoot,
+    orderFile: path.resolve(file),
+    opts: { 'job-number': job, 'brand-dir': deps.brandDir,
+      'screens-dir': deps.screensDir } };
 }
 
 const summaryOf = (rows) => ({ passed: rows.filter((r) => r.outcome
@@ -86,7 +104,9 @@ export async function cardPicturesStep({ file, deps, jobNumber }) {
   const lines = deps.live ? jobLines(deps.jobsRoot, jobNumber) : undefined;
   const cards = shownCards(path.join(docsDir(file), 'concept-cards.json'),
     lines);
-  const i = inputs(order, file, deps);
+  // the held row of an unread picture names this job and lies with it
+  const i = { ...inputs(order, file, deps, jobNumber), jobNumber,
+    home: path.dirname(path.resolve(file)) };
   const c = { file, journal: path.join(docsDir(file), 'journal'), d: {
     image: onRecord(i.out, deps.image),
     ask: deps.ask, model: deps.readerModel } };

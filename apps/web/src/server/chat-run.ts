@@ -6,6 +6,7 @@ import { tooLong } from "@payroll/marketing-client-api/limits";
 import type { ServiceRecords } from "@payroll/marketing-worker-service";
 import { loadServer } from "./load";
 import { startServiceOrder } from "./service-hooks";
+import type { MarketingShownList } from "@payroll/marketing/marketing";
 import { marketingChatKey, marketingChatRef,
   type MarketingIntakeService } from "@payroll/contract";
 import {
@@ -25,8 +26,10 @@ export type ChatAct =
   | ({ kind: "reply"; text: string } & Of)
   | ({ kind: "upload"; text: string;
     files: { name: string; bytes: Uint8Array }[] } & Of)
-  | ({ kind: "confirm"; text: string } & Of)
-  | ({ kind: "approve" } & Of)
+  | ({ kind: "confirm"; text: string;
+    shown?: MarketingShownList | undefined } & Of)
+  /** `shown`: the print of the list the client's page showed. */
+  | ({ kind: "approve"; shown?: MarketingShownList | undefined } & Of)
   | ({ kind: "resume" } & Of)
   | ({ kind: "reopen"; text: string } & Of)
   | ({ kind: "hand-over" } & Of);
@@ -51,6 +54,8 @@ export type ChatPeople = { agent: MarketingIntakeAgent;
   ruler?: NonNullable<MarketingIntakeChatDeps["ruler"]>;
   /** Looks at the pictures a client hands over. */
   looker?: NonNullable<MarketingIntakeChatDeps["looker"]>;
+  /** Reads the client's words alone, for consent. */
+  second?: MarketingIntakeChatDeps["second"];
   /** The service's records: the search order is filed here. */
   records?: ServiceRecords;
   /** The social form record's answers (the content order's chat is
@@ -82,8 +87,8 @@ async function run(chat: ReturnType<typeof marketingIntakeChat>,
       service: chatServiceOf(a) as MarketingIntakeService });
     case "reply": return chat.reply(ref, a.text);
     case "upload": return chat.upload(ref, a.files, a.text);
-    case "confirm": return chat.confirm(ref, a.text);
-    case "approve": return chat.approve(ref);
+    case "confirm": return chat.confirm(ref, a.text, false, a.shown);
+    case "approve": return chat.approve(ref, a.shown);
     case "resume": return chat.resume(ref);
     case "reopen": return chat.reopen(ref, a.text);
     default: return chat.handOver(ref);

@@ -7,6 +7,7 @@
 // frames, jobsRoot, loop, model }.
 import path from 'node:path';
 import { buildOf, buildRecordOf } from './build-folder.mjs';
+import { buildUnread } from './build-needs.mjs';
 import { rowGone } from './held-file.mjs';
 import { unsettled } from './talk-state.mjs';
 import { repair } from './build-match-step.mjs';
@@ -31,7 +32,7 @@ import { barFor } from './sector-bar.mjs';
 import { builtDepthProblems } from './sector-bar-depth.mjs';
 import { pageHeld } from './page-review-talk.mjs';
 import { pageReviewDue, pageReviewStep } from './page-review.mjs';
-import { contactDue, contactStep, lineOf } from './contact-check.mjs';
+import { contactDue, contactStep, linesOf } from './contact-check.mjs';
 import { barDue, blindSet, combineDuels, compareTask, enough, oursAlone,
   POINTS_TASK, readPoints, readRanking, verdictOf }
   from './sector-bar-compare.mjs';
@@ -227,7 +228,8 @@ async function sendBack(ctx, entry) {
     return failed(`${why}; it goes back to the seats named`);
   }
   note(ctx.file, 'repair');
-  const again = await repair(ctx, mine.map((r) => r.why).join('; '));
+  const again = await repair(ctx, mine.map((r) => r.why).join('; '),
+    entry.refused);
   if (!again.ok) {
     if (again.code !== 'not-connected') {
       await ruled(ctx, 'the repair was refused');
@@ -277,14 +279,20 @@ async function contacted(ctx) {
   const words = done.findings.filter((f) => f.owner === 'copywriter');
   if (words.length) {
     if (!ctx.copy) return failed('the copy goes back to its writer');
-    const revised = await ctx.copy(words.map(lineOf));
+    const revised = await ctx.copy(linesOf(words));
     if (!revised.ok) return revised;
   }
-  const returns = done.findings.map((f) => ({ seat: BUILD_SEATS[0],
-    why: lineOf(f) }));
+  const returns = linesOf(done.findings).map((why) => ({
+    seat: BUILD_SEATS[0], why }));
+  // a repair on a manager's ruling is shown the pages as they were built
+  const ruled = done.findings.some((f) => f.ruling);
   return sendBack(ctx, { why: `a page does not lead to contact or buy: ${
-    returns.map((r) => r.why).join(' | ')}`, returns });
+    returns.map((r) => r.why).join(' | ')}`, returns,
+  ...(ruled && { refused: builtDir(ctx.file) }) });
 }
+
+const builtDir = (file) => path.resolve(path.dirname(file),
+  buildOf(readOrder(file), file).dir);
 
 /** `ctx`: { file, flow, jobNumber, deps, maker, copy }. */
 export async function barCompareStep(ctx) {
@@ -295,11 +303,27 @@ export async function barCompareStep(ctx) {
   }
 }
 
+/** Why the references a due comparison needs cannot be shown. */
+function refsLost(order, file, deps) {
+  const bar = barDue(order, file) && barFor(order);
+  if (!bar?.ok) return [];
+  const why = enough((deps.frames ?? referenceSheets)(bar.row.id,
+    bar.studies));
+  return why ? [why] : [];
+}
+
 async function stepped(ctx) {
   const { file, deps = {} } = ctx;
   const order = readOrder(file);
   // checked first: a flat build is never worth a comparison
   const flat = builtDepthProblems(order, file);
+  // all of these can end in a paid build or call: what it needs is read
+  if (ctx.maker && (flat.length || contactDue(order)
+    || barDue(order, file))) {
+    const lost = buildUnread(file, ctx.jobNumber, refsLost(order, file,
+      deps));
+    if (lost.length) return wait(lost.join('; '));
+  }
   if (flat.length) {
     return sendBack(ctx, { why: flat.join('; '), returns: [
       { seat: BUILD_SEATS[0], why: flat.join('; ') }] });

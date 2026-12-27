@@ -11,7 +11,7 @@ import { spoken } from './seat-words.mjs';
 import { askUntil, SILENT, silentHeld } from './talk-ruling.mjs';
 import { LATER, settle, talkProblems, talksAt, unsettled }
   from './talks.mjs';
-import { onNewWork } from './talk-ruling.mjs';
+import { onNewWork, Refused } from './talk-ruling.mjs';
 import { askerCheck } from './talk-seat.mjs';
 import { jobDir } from './usage.mjs';
 
@@ -85,7 +85,7 @@ export async function replyTalk(o) {
     act: onNewWork(() => text, async (order, t) => {
       const was = text;
       if ((await adjust(order)).refused) {
-        throw new LoopRefusal('the ruling was not applied to the reply');
+        throw new Refused('the ruling was not applied to the reply');
       }
       if (text !== was && !await askerCheck(t, (task) => o.say(reviewer,
         cfg.models.review, TALK_FORM.confirm, task),

@@ -24,6 +24,8 @@ export const MarketingAlarmAnswerInput = z.strictObject({
   answer: z.strictObject({
     kind: z.enum(["action", "reason"]),
     words: marketingProse(600).min(10),
+    /** Closes a row nothing else can close; without it, only noted. */
+    settled: z.literal(true).optional(),
   }),
 });
 export type MarketingAlarmAnswerInput =

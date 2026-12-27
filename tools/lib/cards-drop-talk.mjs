@@ -3,6 +3,7 @@
 // dropper confirms an agreement, or takes the drop back, or holds it; held
 // for three rounds, the manager above both rules whether the drop stands.
 import { keptRefused } from './lift-gate.mjs';
+import { acted, later } from './talk-outcome.mjs';
 import { atJob } from './cards-talk.mjs';
 import { FRESH_SYSTEM } from './fresh-eyes.mjs';
 import { dataOf } from './talk-say.mjs';
@@ -90,7 +91,8 @@ function talkOn(d, { id, dropper, writer, mine }, talks) {
       const words = await receipt(t, () => say(writer.role, own, answerAsk(
         `The manager ruled that the drop does not stand: ${order}`, drops)),
       undefined, writer.role, answered);
-      return words === LATER ? LATER : { event: TAKEN_BACK, words };
+      return words === LATER ? later('the writer has not answered')
+        : acted({ event: TAKEN_BACK, words });
     }, { counted: true, free: true }), (t, said) => askerCheck(t,
       (task) => say(dropper, SEATS[dropper](d.models), task),
       { work: { back: drops }, said })) });

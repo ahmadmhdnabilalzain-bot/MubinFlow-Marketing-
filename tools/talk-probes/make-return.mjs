@@ -17,7 +17,8 @@ import {
 } from '../lib/make-testkit.mjs';
 import { had, lifting, ruled } from '../lib/had-testkit.mjs';
 import { TALK_FORM } from '../lib/gen-loop-talk.mjs';
-import { step } from './plant.mjs';
+import { makes, seesNew, step, walking }
+  from './plant.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname),
@@ -35,6 +36,15 @@ const round = (order, v) => [
     v > 1 ? [fixed(`s${v - 1}-1`)] : [])),
   signs('demo-bakery', 'client-brief', 'return', v,
     v > 1 ? [`s${v - 1}-1`] : [])];
+/** The maker on the ruling: its brief says the change asked for. */
+const onRuling = (input) => ({ run: (r) => {
+  input.document.body.sectorWords += makes(r);
+  return submits(input).run(r);
+} });
+/** The one who returned it, on the brief it is handed. */
+const onNew = () => ({ run: (r) => says(!walking() || seesNew(r)
+  ? '{"settled":true,"words":"Seen."}'
+  : '{"settled":false,"words":"the aim is not there"}').run(r) });
 const open = () => says('{"settled":false,"words":"the aim is not there"}');
 
 /** A talk's own questions are answered by what they ask, never by the
@@ -96,8 +106,8 @@ export default async function probe() {
     signs('demo-bakery', 'client-brief', 'pass', 4, ['s3-1']),
     open(),
     // a mended maker is run again on the ruling
-    submits(briefInput(o, 'for-review', 5)),
-    says('{"settled":true,"words":"Seen."}'),
+    onRuling(briefInput(o, 'for-review', 5)),
+    onNew(),
     signs('demo-bakery', 'client-brief', 'pass', 5)];
   const never = await step(async () =>
     (kept = await run('talk-make-up', up)), (n) => (n.exit

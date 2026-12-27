@@ -1,5 +1,6 @@
 // The task of a step: made once, run once, and never run again when
 // the step stayed open after its run.
+import type { MarketingStoreOps } from "../ports";
 import {
   marketingVisualKindOf,
   type MarketingAgentId,
@@ -18,6 +19,7 @@ import {
 import { marketingBriefLine } from "./orchestrator-brief";
 import { marketingFigureTodo } from "./orchestrator-figures";
 import type { MarketingView } from "./orchestrator-facts";
+import { marketingSentBackWait } from "./sent-back-wait";
 import {
   marketingTaskId, marketingTodoOf, type MarketingReturned,
 } from "./orchestrator-todo";
@@ -88,6 +90,22 @@ function returned(s: MarketingStep, v: MarketingView):
   return { status: d.envelope.status, by, notes, blocking };
 }
 
+/** `back` with what the client wrote in sending that version back. */
+async function withTheirs(tx: MarketingStoreOps, client: string,
+  s: MarketingStep, back: MarketingReturned | undefined) {
+  if (!back || s.kind !== "submit") return back;
+  const match = (of: { artifact: string; version: number;
+    key?: string | undefined }) => of.artifact === s.artifact
+    && of.version === s.version && of.key === s.key;
+  const sent = await tx.list(client, "client-change", (c) =>
+    c.about.type === "document" ? match(c.about)
+      : !!c.about.returned?.some(match));
+  const last = sent.ok ? sent.records.map((r) => r.record)
+    .sort((a, b) => a.at.localeCompare(b.at)).at(-1) : undefined;
+  return last ? { ...back, theirs: last.wordsData,
+    ofPost: last.about.type === "piece" } : back;
+}
+
 /** The floor sector of the order, for a step on a judged piece (LEDGER
  * 4pi): the sector the intake recorded on the client brief, never one
  * guessed from the facts; null for any other piece. */
@@ -121,6 +139,13 @@ export async function marketingEnsureTask(store: MarketingStore,
           || x.kind === "ruling").length + (c.cancelled ? 1 : 0)
         // a hand-over's first answer is the version itself
         - (c.channel === "hand-over" ? 1 : 0), 0) : 0;
+      const asked = await marketingSentBackWait(tx, client, got.record,
+        runs.records.map((r) => r.record), now);
+      if (asked) {
+        return say(asked === "due" ? { kind: "run", task: got.record }
+          : { kind: "stopped", task: id, first: false,
+            why: "it waits to be asked again" });
+      }
       return decide(tx, client, got.record, got.version,
         Math.max(0, runs.records.length - given), retries, now);
     }
@@ -128,7 +153,8 @@ export async function marketingEnsureTask(store: MarketingStore,
     const sector = sectorOf(s, v);
     const built = builtFrom(s, v);
     const todo = figures ?? marketingTodoOf(s, openItems(s, v),
-      returned(s, v), marketingBriefLine(s, v) + (lessons?.() ?? ""));
+      await withTheirs(tx, client, s, returned(s, v)),
+      marketingBriefLine(s, v) + (lessons?.() ?? ""));
     const of = marketingOneJob(v.docs.filter((d) => built.some((b) =>
       b.artifact === d.envelope.artifact
       && b.version === d.envelope.version)));

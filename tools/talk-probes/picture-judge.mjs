@@ -1,6 +1,7 @@
 // Runs the real judge of a made picture step (picture-judge): refused,
 // made again by the real remake road, read again by the director. The
 // seats are stand-ins; the flow is a small one with the real step gate.
+import { FOUND } from '../lib/refused-testkit.mjs';
 import 'tsx';
 import { counted } from './calls.mjs';
 import fs from 'node:fs';
@@ -10,7 +11,11 @@ import { judgeStep, signRecord } from '../lib/picture-judge.mjs';
 import { modelOfAgent } from '../lib/seat-model.mjs';
 import { doneProblems } from '../lib/step-loop.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
-import { SAME, reading, step } from './plant.mjs';
+import { DONE, MARK, reading, SAME, seen, seesNew, step, walking }
+  from './plant.mjs';
+import assert from 'node:assert/strict';
+import { FREES } from '../lib/picture-client.mjs';
+import { endsHeld } from './held-end.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 
 const STEP = 'website-visuals';
@@ -45,14 +50,15 @@ function setUp() {
 async function run(passes, t = setUp()) {
   let readings = 0;
   let pictures = 1;
-  const ask = async ({ task, model }) => {
+  const ask = async ({ task, model, files }) => {
     const units = { tokensIn: 0, tokensOut: 0 };
     let text = had('I have it.');
     if (task.startsWith('Judge the ')) {
       readings += 1;
       const version = /^Version: (\w+)$/m.exec(task)[1];
-      text = `VERDICT: ${passes(readings) ? 'approved' : 'changes-asked'}`
-        + `\nVersion: ${version}\n- the light is flat`;
+      text = `VERDICT: ${passes(readings) || seesNew(files)
+        ? 'approved' : 'changes-asked'}`
+        + `\nVersion: ${version}\n- the light is flat\n${FOUND}`;
     } else if (task.startsWith('The manager ruled that the picture')) {
       text = 'I will compose the step from the brand.';
     } else if (task.startsWith('Rule on this talk')) {
@@ -87,10 +93,33 @@ async function run(passes, t = setUp()) {
   }
 }
 
+/** By hand: both pictures are bought by the time the manager rules, so no
+ * maker is started. The row carries the ruling whole and says how new work
+ * comes in; it is then the client's own photo, on the signed intake. */
+function handPhoto({ dir, file }) {
+  const row = read(file).approvals
+    .find((r) => r.matter === `${STEP}/picture-refused`);
+  assert.ok(row.why.includes(MARK), 'the row lacks the ruling');
+  assert.ok(row.why.includes(FREES), 'the row lacks the way in');
+  // under `old` the photo is the refused picture over again
+  sendPhoto({ dir, file }, process.env.TALK_PLANT === 'old' ? 'picture 2'
+    : `the shop ${DONE}`);
+}
+
+/** Where the ruling's words go on this road. Before: into the prompt of
+ * a step composed on the ruling, a flow since removed. Now: both makes are
+ * bought before the manager rules, so no maker call follows; the words are
+ * on the held row, whole, for whoever sends the next picture. */
+function wordsOnRow({ file }) {
+  const rows = read(file).approvals ?? [];
+  if (rows.some((r) => r.matter === `${STEP}/picture-refused`
+    && r.why.includes(MARK))) seen.reached += 1;
+}
+
 /** The client's photo, sent by the upload road: on the signed intake. */
-function sendPhoto({ dir, file }) {
+function sendPhoto({ dir, file }, bytes = 'the shop') {
   const photo = path.join(dir, 'shop.png');
-  fs.writeFileSync(photo, 'the shop');
+  fs.writeFileSync(photo, bytes);
   const intake = path.join(dir, 'intake.json');
   fs.writeFileSync(intake, JSON.stringify({ uploads: [{ name: 'shop.png',
     ref: photo, look: { own: true, sharp: true, privateData: false,
@@ -99,23 +128,35 @@ function sendPhoto({ dir, file }) {
     intake: { kind: 'chat', file: intake } }));
 }
 
+// no make is left and no ruling lifts the refusal: the step's own row (no
+// talk's) says the client's photo frees it, and the director passes that
+const held = (asks) => ({ words: 'not signed', asks, open: 0, rows: [{
+  matter: `${STEP}/picture-refused`, talk: false,
+  says: 'freed by the client\'s own photo' }] });
+
 export default async function probe() {
   const good = await run((n) => n > 1);
   const kept = setUp();
-  // the refused step's own way out is the client's photo: where the row is
-  // released or the clock comes, it is sent, and the director reads it
-  const freed = () => {
-    sendPhoto(kept);
-    return run(() => true, kept);
-  };
-  const never = await step(() => run(() => false, kept), (o) => (o.signed
+  // the director refuses what was made and passes the client's own photo
+  let sent = false;
+  // a release asks both sides again; a stop or the clock, the missing one
+  endsHeld({ stop: held([2, 1]), late: held([2, 2]), quiet: held([2, 1]) },
+    () => {
+      sent = true;
+      sendPhoto(kept);
+    });
+  const never = await step(() => run(() => sent, kept), (o) => (o.signed
     .includes(STEP) ? '' : talkProblems(o.talks ?? []).join('; ')
-    || 'not signed'),
-  /^(late|quiet)/.test(process.env.TALK_PLANT ?? '') ? freed : SAME);
+    || 'not signed'), walking() ? () => {
+    handPhoto(kept);
+    return run(() => false, kept);
+  } : SAME);
+  wordsOnRow(kept);
   const open = { ...good, talks: good.talks.map((x) =>
     ({ ...x, state: 'answered' })) };
   const rec = signRecord(open, good.records.at(-1),
     { model: modelOfAgent('creative-director'), reviewFile: '/none' });
   return { block: doneProblems(rec), confirmed: good.talks[0],
-    third: never.talks[0] };
+    third: walking()
+      ? read(kept.file).talks[0] : never.talks[0] };
 }

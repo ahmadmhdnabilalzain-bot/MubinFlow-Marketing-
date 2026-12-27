@@ -9,6 +9,10 @@
 // only what was said back, one filing for each yes, and a turn that
 // files nothing asks a question, so a client who wants more is never
 // answered with a flat refusal.
+import { marketingPictureNames } from "./consent-pictures";
+import { marketingReadSaid, type MarketingSecondSeat }
+  from "./consent-said";
+import type { MarketingDeclared } from "@payroll/contract";
 import { marketingEarlierTalks } from "./intake-chat-history";
 import { marketingCardRefusal } from "./card-words";
 import { marketingUnread } from "./common";
@@ -31,6 +35,8 @@ export type MarketingConceptShown = { id: string; headline: string;
 
 /** What the agent is given at each turn. */
 export type MarketingConceptAgentInput = {
+  /** Pictures of theirs: `consent` speaks of every one. */
+  pictures?: string[] | undefined;
   /** The client's other talks, their own words (5bz). */
   earlier?: string | undefined;
   turns: { from: "client" | "agent"; text: string }[];
@@ -46,13 +52,16 @@ export type MarketingConceptAgentInput = {
 };
 export type MarketingConceptAgentTurn = { say: string;
   request?: { concept: string; change: string } | undefined;
-  confirmed?: boolean | undefined; withdrawn?: boolean | undefined };
+  confirmed?: boolean | undefined; withdrawn?: boolean | undefined;
+  consent?: MarketingDeclared | undefined };
 export type MarketingConceptAgent =
   (i: MarketingConceptAgentInput) => Promise<MarketingConceptAgentTurn>;
 
 type Ports = Pick<MarketingPorts, "store" | "clock">;
 export type MarketingConceptChatDeps = { ports: Ports;
   agent: MarketingConceptAgent; tries?: number;
+  /** Reads the client's words alone, for consent. */
+  second?: MarketingSecondSeat | undefined;
   /** The record already holds these words (a turn tried again): they
    * are not written a second time (5bz). */
   heard?: boolean; };
@@ -156,7 +165,14 @@ export function marketingConceptChat(d: MarketingConceptChatDeps) {
       : { client, jobNumber: job, turns: [] };
     const st: MarketingConceptChat = { ...base,
       turns: d.heard ? base.turns : [...base.turns, ...said] };
-    const version = had.ok ? had.version : null;
+    let version = had.ok ? had.version : null;
+    if (!d.heard) {
+      // on file before anything reads it
+      const w = await save(st, version);
+      if (w) return w;
+      const now = await store.get(client, "concept-chat", job);
+      version = now.ok ? now.version : version;
+    }
     let notice: string | undefined;
     const earlier = await marketingEarlierTalks(store,
       { client: client, own: `concepts, job ${job}` },
@@ -165,6 +181,7 @@ export function marketingConceptChat(d: MarketingConceptChatDeps) {
         .at(-1)?.text);
     for (let n = 0; n < (d.tries ?? 3); n++) {
       const t = await d.agent({ ...(earlier ? { earlier } : {}),
+        pictures: await marketingPictureNames(d.ports, st.client),
         turns: st.turns.map((x) => ({ from: x.from,
         text: x.text })), pending: st.pending
         ? { concept: st.pending.concept, change: st.pending.change }
@@ -178,6 +195,9 @@ export function marketingConceptChat(d: MarketingConceptChatDeps) {
       }
       const j = judge(t, st.pending, ctx.concepts, ctx.lockedTo);
       if (j !== null) { notice = j; continue; }
+      await marketingReadSaid({ ...d.ports, second: d.second },
+        { client: st.client, chat: `concept-chat/${st.jobNumber}`, at: at,
+          words: words, first: t.consent });
       return conclude(st, version, t, by, at, marketingSaidFor(words));
     }
     const held: MarketingConceptChat = { ...st,

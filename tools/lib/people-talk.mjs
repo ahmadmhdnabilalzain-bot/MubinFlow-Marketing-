@@ -4,6 +4,7 @@
 // shows a refused take.
 import { takeWork } from './ruling-case.mjs';
 import { goesOn, ruledText, waits } from './talk-state.mjs';
+import { orderText } from './ruled-order.mjs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { jsonOf } from './gen-loop-record.mjs';
@@ -52,7 +53,7 @@ const hash = (x) => createHash('sha256').update(x).digest('hex')
 /** The ruling's words where the work does not stand and no take has been
  * made under it yet: the next paid take does what they say. */
 const ordered = (t) => (t && waits(t)
-  ? ruledText(t) : undefined);
+  ? orderText(t) : undefined);
 /** As `ordered`, for the maker: a "stands" that could not lift says nothing
  * to the next take, which follows the judge. */
 const toMaker = (t) => (t?.notLifted ? undefined : ordered(t));
@@ -180,10 +181,10 @@ export function peopleTalks({ job, dir, ask }) {
     /** The ruling on this work, where there was one. */
     ruledOn(key) {
       const t = talksUnder(load().talks, idOf(key)).at(-1);
-      const words = t?.turns.findLast((x) => x.kind === 'ruling')?.text;
+      const all = t && ruledText(t);
       // only a no of taste both seats agree on is lifted (lift-ask.mjs)
-      return words && { stands: t.stands === true && t.lifted === true
-        && goesOn(t), words };
+      return all && { stands: t.stands === true && t.lifted === true
+        && goesOn(t), words: all };
     },
     /** What holds the next take of this work: the ruling's words still to
      * be carried out, the takes a person released, and how to release. */

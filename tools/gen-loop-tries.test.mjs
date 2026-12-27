@@ -78,7 +78,8 @@ test("through the real gate: a vendor's 422 is not counted", async () => {
       checklist: guidelinesOf().files },
     () => run(shelf, () => falCall(MESH, { input_image_url: "u" }))),
     /422 no such input/);
-    assert.equal(calls, 3);
+    // a request the provider refuses is held at once, and counts no make
+    assert.equal(calls, 1);
     assert.equal(readUsage(jobDir(root, "INT-try")).at(-1).status, 422);
   } finally {
     globalThis.fetch = real;

@@ -4,7 +4,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // images, a film as a few stills; sound cannot be heard by Claude.
 //   node --import tsx tools/media-review.mjs --role creative-director
 //     --job C-0001-J001 --step <artifact> --task task.md
-//     --maker <agent whose work this is>
+//     --maker <agent whose work this is> --piece <name of the piece>
 //     [--kit route|picture|render|film|sound|web]
 //     [--business read.md] [--frameworks a.md,b.md] [--media f1 f2 ...]
 //     [--refs r1 r2 r3 ...] --out review.md
@@ -26,16 +26,23 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // call (failed or not) is added to the job's usage.jsonl.
 // The judgement is a talk with the maker (lib/media-talk.mjs): a
 // returned work holds its step until a new version is passed.
+import { findingsOf } from './lib/may-lift.mjs';
+import { ASK_AGAIN, holdUnsaid, saysNothing, unsaidGone }
+  from './lib/media-unsaid.mjs';
+import { worded } from './lib/talks.mjs';
 import { writeAtomic } from './lib/atomic-write.mjs';
 import fs from "node:fs";
+import { createHash } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { claudeAsk } from "./lib/claude-ask.mjs";
 import { meteredSay } from "./lib/judge-talk.mjs";
 import { talkRules } from "./lib/talks.mjs";
-import { keepJudgement, keptJudgement, mediaTalk, returnedBy,
-  reviewTalkFault, VERDICT_NOTE }
+import { alreadyConfirmed, keepJudgement, keptJudgement, mediaTalk,
+  noNewTake, returnedBy, reviewTalkFault, VERDICT_NOTE, sameAsLast,
+  SAME_WORK }
   from "./lib/media-talk.mjs";
+import { takeOf } from "./lib/media-piece.mjs";
 import { orderAsk } from "./lib/order-context.mjs";
 import { ensureReferences } from "./lib/ensure-references.mjs";
 import { readHeld } from "./lib/references.mjs";
@@ -221,6 +228,41 @@ export function wrapLong(text) {
   }).join("\n");
 }
 
+/** Where the record of the review at `out` lies, beside it. */
+export const recordPath = (out) => `${out.replace(/\.md$/, '')}.record.json`;
+
+/** The record of the review at `out`, or undefined where there is none. */
+export const readRecord = (out) => (fs.existsSync(recordPath(out))
+  ? JSON.parse(fs.readFileSync(recordPath(out), 'utf8')) : undefined);
+
+// what `findingsOf` gives where a review declares none
+const UNDECLARED = findingsOf('')[0].finding;
+
+/** The findings the reviewer itself declared, each with words. */
+export const declared = (findings) => (findings ?? []).filter((f) =>
+  worded(f?.finding) && f.finding !== UNDECLARED);
+
+/** A filed review's text without the footer the code writes. */
+export const bodyOf = (text) => String(text).split('\n\n---\n\n')[0];
+
+/** Writes the record beside the review at `out`. */
+export const writeRecord = (out, record) => writeAtomic(recordPath(out),
+  `${JSON.stringify(record, null, 2)}\n`);
+
+/** Writes the review at `out` and, beside it, its raw answer whole and
+ * what it declares, as data: never read back out of the wrapped text.
+ * `tail` follows the
+ * review; gives back the review's text. */
+export function writeReview(out, r, model, usd, sent = [], tail = '') {
+  const record = { verdict: /^VERDICT:\s*([\w-]+)/im.exec(r.text)?.[1]
+    ?.toLowerCase() ?? null, answer: r.text,
+    findings: findingsOf(r.text) };
+  writeRecord(out, record);
+  const text = reviewFile(r, model, usd, sent) + tail;
+  fs.writeFileSync(out, text);
+  return text;
+}
+
 export function reviewFile(r, model, usd, sent = []) {
   const files = sent.length
     ? `Files sent (${sent.length}):\n${sent.map((f) => `- ${f}`)
@@ -230,6 +272,11 @@ export function reviewFile(r, model, usd, sent = []) {
     + `Tokens: ${r.inputTokens} in, ${r.outputTokens} out, `
     + `${r.thoughtTokens} thinking\nCost: USD ${usd}\n`;
 }
+
+/** The model of a review file: the footer's line is the last, the body
+ * may say "Model:" itself. */
+export const modelOf = (text) => [...String(text)
+  .matchAll(/^Model: (\S+)\s*$/gm)].at(-1)?.[1];
 
 const JUDGED = ["creative-director"];
 
@@ -244,8 +291,7 @@ export function judgementProblems(rec, read) {
   if (!rec.reviewFile) return [`${at} has no media-review file`];
   const text = read(rec.reviewFile);
   if (text === null) return [`${at}: ${rec.reviewFile} does not exist`];
-  // the footer's line is the last: the body may say "Model:" itself
-  const by = [...text.matchAll(/^Model: (\S+)\s*$/gm)].at(-1)?.[1] ?? '';
+  const by = modelOf(text) ?? '';
   const holds = by !== '' && seatRecordHolds(by, 'creative-director',
     REVIEW_MODEL);
   if (!holds || !/^Cost: USD /m.test(text)) {
@@ -279,19 +325,29 @@ async function bought(a, bar, ask) {
   const files = sendNames.map((f) => ({ name: path.basename(f),
     bytes: new Uint8Array(readHeld(ROOT,
       path.resolve(process.cwd(), f))) }));
-  let c;
-  try {
-    c = await withUsage({ actions: ACTIONS,
-      job: a.job, step: a.step, role: a.role },
-      () => ask({ channel: 'media-review',
-        model: REVIEW_MODEL, system,
-        task, files }));
-  } catch (e) {
-    const why = lastRefusal();
-    console.error(why ? `refused: usage refused: ${why} (not sent)`
-      : `refused: ${e.message}`);
-    process.exit(1);
-  }
+  // the print of what the judge is shown: a later change is not it
+  const shown = files.slice(0, a.media.length).reduce((h, f) => h
+    .update(f.bytes), createHash('sha256')).digest('hex');
+  const take = takeOf([a.task, ...a.media]);
+  const judge = async (again) => {
+    try {
+      return await withUsage({ actions: ACTIONS,
+        job: a.job, step: a.step, role: a.role },
+        () => ask({ channel: 'media-review',
+          model: REVIEW_MODEL, system,
+          task: task + again, files }));
+    } catch (e) {
+      const why = lastRefusal();
+      console.error(why ? `refused: usage refused: ${why} (not sent)`
+        : `refused: ${e.message}`);
+      process.exit(1);
+    }
+  };
+  const unsaid = (got) => !bar && returnedBy(got.text)
+    && saysNothing(got.text);
+  let c = await judge('');
+  if (unsaid(c)) c = await judge(ASK_AGAIN);
+  if (unsaid(c)) return { unsaid: true };
   const r = { text: c.text, costUsd: c.costUsd, model: c.model,
     inputTokens: c.units.tokensIn, outputTokens: c.units.tokensOut,
     thoughtTokens: 0 };
@@ -302,7 +358,7 @@ async function bought(a, bar, ask) {
     + `(${pv.verdicts.map(([n, v]) => `${n} ${v}`).join("; ")})\n` : "";
   const returned = pv ? pv.returned : returnedBy(r.text);
   return { text: r.text, returned, premium: pv?.returned,
-    review: r, sent, tail: wrapLong(tail),
+    review: r, sent, tail: wrapLong(tail), shown, take,
     paid: `cost USD ${usd} (${r.inputTokens} in, `
       + `${r.outputTokens + r.thoughtTokens} out)` };
 }
@@ -314,6 +370,17 @@ export async function main(argv = process.argv.slice(2), d = {}) {
     throw new Error(`run it with node --import tsx: ${e.message}`);
   });
   const a = parseArgs(argv);
+  const met = alreadyConfirmed(a);
+  if (met) {
+    console.log(`already confirmed (${met}): nothing was asked`);
+    return;
+  }
+  const waits = noNewTake(a);
+  if (waits) {
+    console.error(`RETURNED: ${waits}; nothing was asked`);
+    process.exitCode = 3;
+    return;
+  }
   const bar = checkPremium(a.kit, a.refs);
   await ensureReferences({ pack: [a.role],
     ...sentNeeds([...a.media, ...(bar ? a.refs : [])]) });
@@ -321,12 +388,27 @@ export async function main(argv = process.argv.slice(2), d = {}) {
   const ask = d.ask ? orderAsk(d.ask, a.order)
     : orderAsk(claudeAsk, a.order);
   const kept = keptJudgement(a);
+  if (sameAsLast(a, kept)) {
+    console.log(SAME_WORK);
+    process.exitCode = 3;
+    return;
+  }
   const judged = kept ?? await bought(a, bar, ask);
+  if (judged.unsaid) {
+    holdUnsaid(a);
+    console.error('the reviewer named nothing to change: asked again later');
+    process.exitCode = 1;
+    return;
+  }
+  unsaidGone(a);
+  // filed before the talk: a death inside it buys no second judgement
+  if (!kept) keepJudgement(a, { ...judged, talked: false });
+  a.shown = judged.shown;
   const { talk, line, unlifted } = await mediaTalk({ a, text: judged.text,
     returned: judged.returned,
     say: meteredSay({ job: a.job, step: a.step,
       door: ask }) });
-  if (!kept) keepJudgement(a, judged);
+  keepJudgement(a, { ...judged, talked: true });
   const { review: r } = judged;
   writeAtomic(a.out, reviewFile(r, r.model, r.costUsd.toFixed(4),
     judged.sent) + judged.tail + line);

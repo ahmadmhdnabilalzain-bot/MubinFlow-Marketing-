@@ -6,12 +6,13 @@ import { liftSeat } from './talk-seats.mjs';
 import fs from 'node:fs';
 import { jsonOf } from './gen-loop-record.mjs';
 import { rowsFor } from './gen-loop-part.mjs';
-import { readAnswer } from './gen-loop-answer.mjs';
 import { LoopRefusal } from './gen-loop-config.mjs';
-import { RULE_ASK, HAVE_ASK, onRoster, settle,
+import { answerOrFile, lastPoints, mendOrHold, quiet, readable }
+  from './talk-quiet.mjs';
+import { RULE_ASK, HAVE_ASK, LATER, onRoster, settle,
   talkProblems, unsettled } from './talks.mjs';
 import { ruledText } from './talk-state.mjs';
-import { onNewWork } from './talk-ruling.mjs';
+import { onNewWork, Refused } from './talk-ruling.mjs';
 import { askerCheck, checked } from './talk-seat.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { usageContext, withUsage } from './usage.mjs';
@@ -53,7 +54,7 @@ export const ruling = (id, body) => `--- you are ${id}, the manager above both `
 
 /** The talk `id` after the shared helper has filed its one held row, or
  * taken it away: in the job's folder, else on the record. */
-async function heldRowOf(ctx, id, seats) {
+export async function heldRowOf(ctx, id, seats) {
   try {
     await unfinished({ talks: ctx.record.talks, ...seats,
       ...rowsFor(ctx), matter: id, of: (t) => t.id === id });
@@ -83,11 +84,13 @@ export async function reviewTalk(ctx, review, first, tools) {
   const ruledDraft = () => checked(onNewWork(() => text, async (order) => {
     ctx.record.beforeRuled = text;
     if ((await mend(order)).outcome === 'refused') {
-      throw new LoopRefusal('the ruling was not applied');
+      // the maker's own "I cannot": an answer, so a try
+      throw new Refused('the ruling was not applied');
     }
   }, { free: true }), async (t) => {
-    const ok = await askerCheck(t, (task) => say(reviewer, 'confirm',
-      ctx.models.review, task), { ruling: ruledText(t), draft: text },
+    const ok = await askerCheck(t, (task) => quiet(() => say(reviewer,
+      'confirm', ctx.models.review, task)),
+    { ruling: ruledText(t), draft: text },
     () => save?.(text));
     if (!ok && t.turns.at(-1).kind === 'again') text = ctx.record.beforeRuled;
     return ok;
@@ -98,32 +101,42 @@ export async function reviewTalk(ctx, review, first, tools) {
   const say = (seat, step, model, task) => withUsage({ role: seat,
     step: `loop-talk-${step}`, service },
   () => ask(ctx, step, model, handed(ctx, 'judge', task)));
-  const rule = (t) => say(t.ruler, 'rule', ctx.models.review,
-    ruling(t.ruler, shown()));
-  const have = (who, t) => say(who, who === reviewer ? 'have' : 'ack',
-    who === reviewer ? ctx.models.review : ctx.models.draft,
-    `--- the ruling ---\n${t.answer}\n\n--- the text now ---\n${text}`);
+  // a seat that says nothing, or whose call breaks, is filed and asked
+  // again by the clock
+  const rule = (t) => quiet(() => say(t.ruler, 'rule', ctx.models.review,
+    ruling(t.ruler, shown())));
+  const have = (who, t) => quiet(() => say(who, who === reviewer ? 'have'
+    : 'ack', who === reviewer ? ctx.models.review : ctx.models.draft,
+  `--- the ruling ---\n${t.answer}\n\n--- the text now ---\n${text}`));
   const lift = liftSeat((seat, task) => say(seat, 'rule', ctx.models.review,
     task));
-  const done = await settle(ctx.record.talks, {
-    id: `${ctx.job.id}/review`, channel: 'loop-review', about: points,
+  const id = `${ctx.job.id}/review`;
+  const row = () => heldRowOf(ctx, id, { rule, have, lift,
+    save: () => save?.(text) });
+  await settle(ctx.record.talks, {
+    id, channel: 'loop-review', about: points,
     opener: reviewer, answerer: maker, material: shown,
     // taken up, the answer on file stands: nothing new is opened
     answer: ctx.record.talks.length ? undefined
       : JSON.stringify(ctx.record.adjustments),
-    read: () => readAnswer((t) => say(reviewer, 'confirm',
-      ctx.models.review, t), shown(), verdict),
-    again: async (what) => {
-      const row = await mend(what);
-      return `${row.outcome}: ${row.reason || what}`;
+    read: (t) => answerOrFile(t, reviewer, () => say(reviewer, 'confirm',
+      ctx.models.review, shown()), readable, () => save?.(text)),
+    again: async (_, t) => {
+      const what = lastPoints(t, reviewer);
+      const row = await mendOrHold(t, maker, () => mend(what),
+        () => save?.(text));
+      return row === LATER ? LATER
+        : `${row.outcome}: ${row.reason || what}`;
     },
     rule,
     act: ruledDraft(),
     have, lift,
     save: () => save?.(text),
+  }).catch(async (e) => {
+    await row();
+    throw e;
   });
-  const now = await heldRowOf(ctx, done.id, { rule, have, lift,
-    save: () => save?.(text) });
+  const now = await row();
   if (unsettled(now)) {
     throw new LoopRefusal(talkProblems([now]).join('; '));
   }

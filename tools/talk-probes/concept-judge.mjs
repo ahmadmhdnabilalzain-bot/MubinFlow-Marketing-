@@ -13,10 +13,17 @@ import { TALK_FORM } from '../lib/gen-loop-talk.mjs';
 import { inOrder, read, session } from '../lib/make-testkit.mjs';
 import { recordProblems } from '../lib/gen-loop-record.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
-import { reading, step } from './plant.mjs';
+import { makes, reading, seesNew, step, walking, walkingRuled }
+  from './plant.mjs';
 
 const maker = (input) => session(counted(async (r) => {
   const doc = input();
+  // under the walk: the new concepts carry the change only where their maker
+  // was told the ruling
+  const made = walkingRuled() ? makes(r) : '';
+  if (made) {
+    for (const c of doc.document.body.landingConcepts ?? []) c.message += made;
+  }
   await r.dispatch('artifact_check', doc);
   await r.dispatch('artifact_submit', doc);
   r.emit({ kind: 'message', text: 'Submitted for review.' });
@@ -31,6 +38,12 @@ function seats(verdicts, alike) {
         // the distinctness judge never finds the five unlike enough
         : alike && a.system.startsWith('You judge whether two')
           ? '{"difference": 2, "reason": "one story twice"}' : null;
+    // the judge finds them unlike enough only where it is shown the change
+    if (walkingRuled() && alike
+      && a.system.startsWith('You judge whether two') && seesNew(a.task)) {
+      return { text: '{"difference": 9, "reason": "two designs"}',
+        model: a.model, costUsd: 0, units: {} };
+    }
     return words ? { text: words, model: a.model, costUsd: 0, units: {} }
       : base.ask(a);
   };
@@ -90,7 +103,8 @@ export default async function probe() {
     'talk-up', ['approved'], true, kept))), (x) => (x.r.code ? x.r.out : ''),
   () => unchecked(() => kept.again()));
   // a side that withholds its yes holds the talk before the ruled stop
-  if (!/^(unhad|stop|late|quiet|twice)/.test(process.env.TALK_PLANT ?? '')) {
+  if (!walking() && !/^(unhad|stop|late|quiet|twice)/
+    .test(process.env.TALK_PLANT ?? '')) {
     assert.match(never.r.out, /make-ruled-out/);
   }
   return { block: recordProblems({ version: 1, talks: stuck.talks }),

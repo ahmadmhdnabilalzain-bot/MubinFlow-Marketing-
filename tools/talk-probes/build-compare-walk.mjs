@@ -2,17 +2,20 @@
 // step and the real website-build maker. The maker writes the change only
 // where told the ruling; the comparing seat passes only a page whose own
 // picture carries it. WALK_JUDGE=no: it passes nothing.
+import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { buildMatchStep } from '../lib/build-match-step.mjs';
-import { fileSha } from '../lib/build-folder.mjs';
 import { config, stepAsk } from '../lib/gen-loop-testkit.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
-import { openGate } from '../lib/pre-make.mjs';
-import { buildMaker } from '../lib/website-build-maker.mjs';
+import { modelOfAgent } from '../lib/seat-model.mjs';
 import { counted } from './calls.mjs';
 import { makes, seesNew } from './plant.mjs';
+
+// these reach TypeScript: loaded after tsx has registered
+const { buildMatchStep } = await import('../lib/build-match-step.mjs');
+const { fileSha } = await import('../lib/build-folder.mjs');
+const { buildMaker } = await import('../lib/website-build-maker.mjs');
 
 const put = (file, text) => {
   fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -47,7 +50,8 @@ const textOf = (f) => String(f.bytes ?? (f.path && fs.existsSync(f.path)
 
 /** The comparing seat. */
 const seat = async (q) => {
-  const say = (text) => ({ model: 'claude-opus-5-6', costUsd: 0, text });
+  const say = (text) => ({ model: modelOfAgent('creative-director'),
+    costUsd: 0, text });
   if (q.task.includes('Having seen the changed build')) return say('');
   if (q.task.includes('"stands"')) {
     return say(ruled('The page stays held.', false));
@@ -76,7 +80,7 @@ export default async function probe(told, SAME) {
   const w = site();
   const maker = buildMaker({ live: true, ask: asWritten(counted(builder)),
     read: () => ({ body: { landingConcepts: [concept] } }),
-    premake: openGate(), loop: config(false), jobsRoot: w.dir,
+    loop: config(false), jobsRoot: w.dir,
     harden: false, clip: async () => [], qa: async () => [],
     look: async ({ text }) => [{ name: 'page.png',
       bytes: Buffer.from(`SHOT ${text}`) }] });

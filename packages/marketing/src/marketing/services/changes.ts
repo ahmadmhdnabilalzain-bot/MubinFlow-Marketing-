@@ -3,6 +3,10 @@
 // client's queue; a document goes back through the status machine. The
 // comment is kept as a record the maker and the operator read, and an
 // audit entry says who asked.
+import {
+  marketingPostToMaker, type MarketingGoneBack,
+} from "./changes-post";
+import { marketingSentBackRow } from "./sent-back";
 import type { MarketingSigner } from "@payroll/contract";
 import { marketingOk, type MarketingStoreOps } from "../ports";
 import {
@@ -41,7 +45,8 @@ export type MarketingChanges = ReturnType<typeof marketingChanges>;
 type Go = { s: MarketingStoreOps; i: In; signer: MarketingSigner;
   now: string; today: string };
 
-type Moved = MarketingActAnswer<{ post: string }>;
+type Moved = MarketingActAnswer<{ post: string;
+  returned?: MarketingGoneBack }>;
 
 async function piece(g: Go, action: string): Promise<Moved> {
   const a = await g.s.get(g.i.client, "action", action);
@@ -66,7 +71,9 @@ async function piece(g: Go, action: string): Promise<Moved> {
       reason: g.i.wordsData, change: g.i.id } }, a.version);
   if (!w.ok || !x.ok) return marketingActRefuse("store-failed",
     "the piece could not be sent back");
-  return marketingOk({ post: act.payload.ref });
+  const returned = await marketingPostToMaker(g.s, g.i.client, g.signer,
+    g.today, p.record, act.item?.id);
+  return marketingOk({ post: act.payload.ref, returned });
 }
 
 async function document(g: Go, about: Extract<In["about"],
@@ -113,13 +120,22 @@ async function ask(p: Ports, input: unknown, allow?: Allow):
     if (!moved.ok) return moved;
     const w = await s.create(i.client, "client-change", { id: i.id,
       client: i.client, by: seat.signer, about: i.about.type === "piece"
-        ? { type: "piece", post: moved.post, action: i.about.action }
+        ? { type: "piece", post: moved.post, action: i.about.action,
+          ...(moved.returned?.length
+            ? { returned: moved.returned } : {}) }
         : i.about,
       ...(i.revision && i.about.type === "piece"
         ? { revision: i.revision } : {}),
       wordsData: i.wordsData, at: seat.now });
-    return w.ok || w.code === "exists" ? marketingOk({})
-      : marketingActRefuse("store-failed", w.message);
+    if (!w.ok && w.code !== "exists") {
+      return marketingActRefuse("store-failed", w.message);
+    }
+    // where no maker takes it, a person is told
+    if (i.about.type === "piece" && !moved.returned?.length) {
+      await marketingSentBackRow(s, i.client, `sent back ${i.id}`,
+        "The client asks a change on a post.", i.wordsData, seat.now);
+    }
+    return marketingOk({});
   });
   if (!tx.ok) return tx as never;
   const refers = i.about.type === "piece" ? i.about.action

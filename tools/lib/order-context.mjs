@@ -18,7 +18,7 @@ import {
 import { dossierOfOrder, orderProfileBlock } from './client-dossier.mjs';
 import { withoutGone } from './client-dossier-gone.mjs';
 import { lessonContext } from './lesson-context.mjs';
-import { mustRead } from './named-intake.mjs';
+import { intakeIn, mustRead } from './named-intake.mjs';
 
 const text = (v) => (typeof v === 'string' ? v : JSON.stringify(v ?? ''));
 const fileOf = (f) => {
@@ -68,7 +68,7 @@ export function patternLine(order) {
 export function intakeOf(order) {
   const file = order?.intake?.file;
   try {
-    return JSON.parse(fs.readFileSync(path.resolve(file ?? ''), 'utf8'));
+    return intakeIn(file ?? '');
   } catch (e) {
     mustRead(order, e);
     return {};

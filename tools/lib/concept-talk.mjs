@@ -2,6 +2,7 @@
 // judge or the creative director faulted, the maker makes again, and only
 // the same seat's reading of the new version confirms.
 import { keptRefused } from './lift-gate.mjs';
+import { orderText } from './ruled-order.mjs';
 import { ruledText, unsettled } from './talk-state.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { readOrderFile } from './hand-edit.mjs';
@@ -116,6 +117,8 @@ async function hearOne(c, j, name, base, deps) {
   return settleSoFar(c.talks.talks, { id, channel: 'concept-judge',
     opener: m.opener ?? c.seat, answerer: MAKER, save: c.talks.save,
     material: () => JSON.stringify(j),
+    // the manager is shown the verdict; the maker's work is the document
+    refused: () => JSON.stringify(c.doc.record.body),
     about: open ? undefined : said, fact: filedAs(version, file),
     // content: the words of the call that was read, else the seat is asked
     read: async (t) => {
@@ -153,7 +156,7 @@ async function hearMatters(c, j, base, deps) {
     // a ruling is on the version it was made on, not on a later one
     if (j.approved || !wasRuled(t) || t.state !== 'confirmed'
       || !spokeOf(t, version)) continue;
-    const ruling = ruledText(t);
+    const ruling = orderText(t);
     if (keptRefused(t, { file: c.orderFile,
       job: c.order.jobNumber ?? base.job })) return { reject: ruling };
     if (t.stands !== false) return { accept: true };

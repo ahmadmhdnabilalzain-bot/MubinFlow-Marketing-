@@ -32,6 +32,7 @@ const KNOWN = {
   'tools/social-film-board.mjs': 'a reel\'s storyboard shots',
   'tools/social-order-scenario.mjs': 'pictures with nobody asked for',
   'tools/fixtures/gen-loop-scenario.mjs': 'pictures with nobody asked for',
+  'tools/lib/paid-kill-roads.mjs': 'the paid tests\' own take',
   'tools/lib/preview-image.mjs': 'the table of models only',
   'tools/lib/social-genfilm-portrait.mjs': 'a film\'s speaker or guest',
   'tools/lib/social-order-design.mjs': 'a social post\'s frames',

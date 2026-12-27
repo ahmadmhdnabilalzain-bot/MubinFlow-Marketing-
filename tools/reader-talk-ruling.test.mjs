@@ -50,7 +50,8 @@ async function run({ takes, stands, changes, spaced, reads: answer, dir = fs
     }
     return { ...was, caption: { en: `${was.caption.en} Six.` } };
   };
-  const { designed } = judgingDoors({ dir: () => dir, talksOf,
+  const { designed } = judgingDoors({ dir: () => dir, jobOf: () => 'J-1',
+    talksOf,
     sidecar: () => path.join(dir, 'none.json'), filed: () => {},
     briefOf: async () => BRIEF, brandFor: async () => ({}),
     buyer: async () => {

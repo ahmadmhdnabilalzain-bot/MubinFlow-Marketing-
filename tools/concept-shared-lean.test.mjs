@@ -1,5 +1,6 @@
 // The concept maker reads the order context; its shared block carries
 // only what that context does not, never a whole file beside it.
+import { usableUploads } from './lib/client-pictures.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -28,8 +29,11 @@ test('the lean block keeps what only the intake holds', () => {
   const lean = sharedOf(order, read, false, true);
   assert.ok(lean.includes(JSON.stringify(intake.floor)));
   assert.ok(lean.includes(order.orderId));
+  const usable = usableUploads(intake.uploads);
   for (const u of intake.uploads.filter((x) => x.summary)) {
-    assert.ok(lean.includes(JSON.stringify(u.summary).slice(1, -1)), u.name);
+    // what was read of a picture the door has not marked is not used
+    const said = JSON.stringify([u.name, u.summary]);
+    assert.equal(lean.includes(said), usable.includes(u), u.name);
   }
 });
 
