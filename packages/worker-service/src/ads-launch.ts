@@ -11,8 +11,8 @@ import type { AdsBuilt, AdsPlatform } from "./ads-ports";
 import type { AdsGo } from "./ads-order-plan";
 import { renew } from "./ads-order-build";
 import {
-  countsLive, over, settle, SWITCH, switchBuilt, switchKey, wanted, want,
-  type Switch,
+  countsLive, over, settle, SWITCH, switchBuilt, switchKey, unsure,
+  wanted, want, type Switch,
 } from "./ads-switch";
 import {
   clearMatter, fileMatter, freed, spendMark,
@@ -50,12 +50,35 @@ async function mayStart(r: AdsRun, built: AdsBuilt) {
     + `/ads-${built.platform}/switch-${built.campaignId}`);
 }
 
-/** True only where the platform has said it runs, now or before. */
-async function running(r: AdsRun, built: AdsBuilt) {
+/** Live, or UNKNOWN: a start was sent and nothing definite has been
+ * said since. Its days are not moved then. */
+async function mayBeRunning(r: AdsRun, built: AdsBuilt) {
   const s = await r.e.records.get<Switch>(SWITCH,
     switchKey(r.client, r.order, built.campaignId));
-  return s?.ran !== undefined || await r.p.run.status?.(r.client, r.order,
-    built.platform, built.campaignId).catch(() => "unknown") === "live";
+  if (s?.ran !== undefined) return true;
+  const read = await r.p.run.status?.(r.client, r.order, built.platform,
+    built.campaignId).catch(() => "unknown") ?? "unknown";
+  return read === "live" || (s !== undefined && unsure(s)
+    && read !== "paused" && read !== "ended");
+}
+
+/** Unknown for a day: one row for a person. Marked done, it says the
+ * campaign is not running, and it is started with its full days. */
+async function askUnknown(r: AdsRun, built: AdsBuilt,
+  s: Switch | undefined) {
+  const x = built.platform, id = built.campaignId;
+  const key = `${r.client}/${r.order}/ads-${x}/unknown-${id}`;
+  if (!s || !unsure(s)) return clearMatter(r.e, key);
+  if (await bought(r, key)) {
+    await want(r.e, r.client, r.order, id, (w) => { delete w.sent; });
+    return;
+  }
+  if (Date.parse(r.at) - Date.parse(s.sent!) < 864e5) return;
+  await fileMatter(r.e, key, { client: r.client, order: r.order,
+    kind: "ads-held", at: r.at, reasons: [`A start of the ${x} campaign ${
+      id} was sent at ${s.sent!.slice(0, 16)} and the platform does not say `
+      + "whether it runs. Look it up in the ad account. Mark this done only "
+      + "if it is NOT running."] });
 }
 
 /** Counts a start that failed with nothing anyone else is asked to mend. */
@@ -65,6 +88,8 @@ function startTried(r: AdsRun, x: AdsPlatform, s: Switch | undefined) {
     delete r.s.asks?.[place];
     return;
   }
+  // no call was made now: nothing to count
+  if (s.sent !== r.at) return;
   if (wanted(s) !== "live" || s.refused || s.outside || s.unlinked
     || over(s) || r.s.overBudget) return;
   ((r.s.asks ??= {})[place] ??= { n: 0, go: 0 }).n += 1;
@@ -92,7 +117,7 @@ export async function launch(r: AdsRun): Promise<AdsGo> {
     const built = r.s.built[pp.platform]!;
     // "launched" may only mean a start was tried: the platform's own
     // answer says whether the days are already running
-    if (!await running(r, built) && !await fullDays(r, pp, built)) {
+    if (!await mayBeRunning(r, built) && !await fullDays(r, pp, built)) {
       all = false;
       r.s.held[pp.platform] = ["its days are not moved yet"];
       continue;
@@ -118,6 +143,7 @@ export async function launch(r: AdsRun): Promise<AdsGo> {
     // paused in the account, or its days run: the switch has said so
     if (s?.outside || (s && over(s))) { there = true; continue; }
     startTried(r, pp.platform, s);
+    await askUnknown(r, built, s);
     if (s?.observed === "live") continue;
     all = false;
     r.s.held[pp.platform] = [s?.refused?.why ?? "not started yet"];

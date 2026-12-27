@@ -98,6 +98,7 @@ it("a failed read of past figures says so", async () => {
 describe("a start that keeps failing", () => {
   const starts = (r: Rig) => r.log.filter((l) => l === "try:meta").length;
   const dead = (x: Rig) => {
+    x.ports.run.status = async () => "paused";
     x.ports.writers.meta!.start = async () => {
       x.log.push("try:meta");
       throw new Error("down");
