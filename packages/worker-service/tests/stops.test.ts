@@ -95,7 +95,7 @@ describe("a step that gives up", () => {
       expect(said[0]).toMatch(/back on track in about 1 hour/);
       expect(said[1])
         .toMatch(/write to you tomorrow at the latest.*do not need to do/);
-      expect(said[2]).toMatch(/holding your.*when it moves/);
+      expect(said[2]).toMatch(/holding your.*do not need to do anything\.$/);
     });
 
   it.each([...HELD_STEPS])("%s: the judge that gives up", async (step) => {

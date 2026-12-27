@@ -54,7 +54,9 @@ export type Trouble = {
 
 type Kept = { n: number; open: boolean; job: string; key?: string;
   since?: string; told?: true; until?: string; still?: true; team?: true;
-  what?: Words; promised?: true };
+  what?: Words; promised?: true; lines?: number };
+/** A matter's lines, the one saying it moves again included. */
+const MOST = 3;
 
 const WHAT: Record<string, string> = {
   "website-order": "delay.website", "logo-order": "delay.logo",
@@ -115,8 +117,13 @@ async function send(e: JobEnv, client: string, key: string, at: string,
 const withTeam = async (e: JobEnv, client: string, base: string,
   at: string, m: Kept) => {
   if (m.team) return;
-  await send(e, client, `${base}/team`, at, named("delay.team", m));
+  // the last line a matter has promises no further one
+  const last = (m.lines ?? 0) >= MOST - 1;
+  await send(e, client, `${base}/team`, at,
+    named(last ? "delay.team-last" : "delay.team", m));
   m.team = true;
+  m.lines = (m.lines ?? 0) + 1;
+  if (!last) m.promised = true;
 };
 
 /** A line that names its matter, so that no two matters read alike. */
@@ -135,6 +142,7 @@ const stillTrying = async (e: JobEnv, client: string, base: string,
     { what: m.what.ar });
   await send(e, client, `${base}/still`, at, { en: en.en, ar: ar.ar });
   m.still = m.promised = true;
+  m.lines = (m.lines ?? 0) + 1;
 };
 
 async function firstLine(e: JobEnv, client: string, base: string,
@@ -151,6 +159,7 @@ async function firstLine(e: JobEnv, client: string, base: string,
     en: marketingClientLine(id, slots(what)).en,
     ar: marketingClientLine(id, slots(ar)).ar });
   m.told = true;
+  m.lines = (m.lines ?? 0) + 1;
   if (t.promises || (!t.first && !timed)) m.promised = true;
   if (timed) {
     m.until = new Date(Date.parse(t.at) + minutes * 60_000).toISOString();
@@ -245,7 +254,7 @@ export async function delayPassed(e: JobEnv, client: string,
   }
   const m = await e.records.get<Kept>(COLLECTION, key);
   if (!m?.open) return;
-  if (m.team || m.promised) {
+  if (m.promised && (m.lines ?? 0) < MOST) {
     await send(e, client, `${baseOf(matter, m)}/on`, at,
       named("delay.moving", m));
   }

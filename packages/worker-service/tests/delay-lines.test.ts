@@ -2,11 +2,14 @@
 // line while the client is waited on, at most three for a matter, a time
 // named only with a try on the clock and followed once it is over, and a
 // promise to write again kept once.
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { queuedMessages } from "../src/client-messages";
 import { delayed, delayFollow, delayMatter, delayPassed, delayTimed,
   type Trouble } from "../src/delay-lines";
-import { memoryRecords } from "../src/records";
+import { fileRecords, memoryRecords } from "../src/records";
 import { sending } from "./sender-kit";
 
 const C = "cafe", HOUR = 3_600_000;
@@ -14,8 +17,7 @@ const BUILD = delayMatter("website-order:o1", "build");
 const START = Date.parse("2026-12-23T08:00:00Z");
 const at = (h: number) => new Date(START + h * HOUR).toISOString();
 
-function rig() {
-  const records = sending(memoryRecords());
+function rig(records = sending(memoryRecords())) {
   const e = { records, host: { ports: { notify: { put: async () =>
     ({ ok: true }) }, store: { get: async () => ({ ok: false }) } } } };
   const seen: { hour: number; text: string }[] = [];
@@ -66,13 +68,14 @@ describe("the delay lines of one matter", () => {
       expect(seen[1]!.hour).toBe(24);
     });
 
-  it("a silent maker has three lines, and one when it carries on",
+  it("a silent maker has three lines and never a fourth",
     async () => {
       const seen = await walk((h) => h === 900 ? "passed"
         : h < 900 && h % 2 === 0 ? trouble(h, h < 48
           ? { nextTry: at(h + 2) } : { team: true }) : null);
-      expect(kinds(seen)).toEqual(["short", "still", "team", "on"]);
-      expect(seen.at(-1)!.hour).toBe(900);
+      // three lines are all a matter has: the third promises no fourth
+      expect(kinds(seen)).toEqual(["short", "still", "team"]);
+      expect(seen.at(-1)!.text).not.toMatch(/will tell you/);
     });
 
   it("says nothing of carrying on where nothing was promised",
@@ -144,4 +147,19 @@ describe("the delay lines of one matter", () => {
     await r.read(0);
     expect(r.seen).toEqual([]);
   });
+
+  it("keeps tomorrow's promise over a restart, nothing changed",
+    async () => {
+      const dir = mkdtempSync(join(tmpdir(), "delay-"));
+      const boot = () => rig(sending(fileRecords(dir)));
+      const before = boot();
+      await delayed(before.e, C, trouble(0));
+      const after = boot();
+      for (let h = 1; h <= 40 * 24; h += 1) {
+        await delayFollow(after.e, C, at(h));
+        await after.read(h);
+      }
+      expect(after.seen.map((s) => [s.hour, kinds([s])[0]]))
+        .toEqual([[1, "short"], [24, "team"]]);
+    });
 });
