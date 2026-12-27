@@ -25,7 +25,7 @@ export const searchPreviewLink = (o: SearchOrder) =>
 
 /** Where the client opens the month's report, on their own page. */
 export const searchReportLink = (o: SearchOrder) =>
-  `${searchPreviewLink(o)}&view=report`;
+  `/client/messages/report/${encodeURIComponent(o.id)}`;
 
 const hoursSince = (from: string, now: string) =>
   (Date.parse(now) - Date.parse(from)) / 3_600_000;

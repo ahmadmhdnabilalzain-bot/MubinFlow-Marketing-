@@ -74,7 +74,7 @@ describe("the monthly report", () => {
       expect(await run(r)).toEqual([31]);
       const [m] = await r.sent();
       expect(m!.ar.length).toBeGreaterThan(0);
-      expect(m!.link).toContain("search%2FS1");
+      expect(m!.link).toBe("/client/messages/report/S1");
       const o = await r.order();
       expect(o.report?.text).toContain("steady");
       expect(o.done).toContain("monthly-report");
