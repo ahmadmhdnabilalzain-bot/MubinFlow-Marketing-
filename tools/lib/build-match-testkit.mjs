@@ -8,6 +8,7 @@ import path from 'node:path';
 import { buildMatchStep } from './build-match-step.mjs';
 import { fileSha } from './build-folder.mjs';
 import { config } from './gen-loop-testkit.mjs';
+import { onFile, shown } from './words-testkit.mjs';
 
 export const put = (file, text) => {
   fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -25,7 +26,8 @@ export function world(over = {}) {
   put(path.join(dir, 'build', 'index.html'), page(1));
   const file = put(path.join(dir, 'order.json'), JSON.stringify({
     orderId: 'o-1', client: 'demo', records: [{ artifact: 'website-build',
-      buildDir: 'build', finished: 'a' }],
+      buildDir: 'build', finished: 'a' },
+    onFile(dir)],
     keptPreviews: [{ concept: 'c-1', image: picture,
       sha256: fileSha(picture) }], ...over }));
   return { dir, file };
@@ -78,4 +80,5 @@ export function builder(w, told = [], refused = false) {
 }
 export const run = (w, deps, b = builder(w)) => buildMatchStep({ file: w.file,
   jobNumber: 'J1', ...b, deps: { capture, jobsRoot: w.dir,
+    seen: shown,
     loop: config(false), ...deps } });

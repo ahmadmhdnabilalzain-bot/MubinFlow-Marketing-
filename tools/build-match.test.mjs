@@ -37,7 +37,11 @@ const orderFile = path.join(tmp, 'order.json');
 const built = { artifact: 'website-build', buildDir: 'build' };
 const doc = { body: { fingerprint: 'f1', previews: [{ concept: 'c-1',
   image: preview, prompt: 'prompt.txt', outcome: 'awaiting-owner' }] } };
-const owned = () => ({ judgeBy: 'owner', records: [built],
+// the approved headline, on file as a real order holds it
+const headlines = { artifact: 'concept-preview', files: [put('concepts.json',
+  JSON.stringify({ body: { previews: [{ concept: 'c-1',
+    headline: 'Built page' }] } }))] };
+const owned = () => ({ judgeBy: 'owner', records: [built, headlines],
   keptPreviews: keptFrom(doc, ['c-1']) });
 const ok = { version: '2', by: 'Owner', verdict: 'match' };
 const shot = (_dir, to) => {
@@ -212,7 +216,7 @@ test('4qh: once a concept is picked, no other preview can stand in',
 // shown the phone and the Arabic first screen.
 const recorded = (over = {}) => ({ judgeBy: 'owner',
   keptPreviews: keptFrom(doc, ['c-1']),
-  records: [{ ...built, finished: 't1', ...over }] });
+  records: [{ ...built, finished: 't1', ...over }, headlines] });
 
 test('4qh: --version is tied to the build record', async () => {
   await assert.rejects(compare(recorded({ version: 3 }), ok),

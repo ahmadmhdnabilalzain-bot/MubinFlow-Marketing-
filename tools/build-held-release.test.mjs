@@ -9,6 +9,7 @@ import path from 'node:path';
 import './lib/ts-load.mjs';
 import './lib/open-hold-for-tests.mjs';
 import { buildMatchStep } from './lib/build-match-step.mjs';
+import { onFile, shown } from './lib/words-testkit.mjs';
 import { buildTalks } from './lib/build-talk.mjs';
 import { buildRecordOf, fileSha } from './lib/build-folder.mjs';
 import { config } from './lib/gen-loop-testkit.mjs';
@@ -32,7 +33,8 @@ function world(stands) {
   put(path.join(dir, 'build', 'index.html'), '<h1>build 1</h1>');
   const file = put(path.join(dir, 'order.json'), JSON.stringify({
     orderId: 'o-1', client: 'demo', records: [{ artifact: 'website-build',
-      buildDir: 'build', finished: 'a' }], keptPreviews: [{ concept: 'c-1',
+      buildDir: 'build', finished: 'a' },
+      onFile(dir)], keptPreviews: [{ concept: 'c-1',
       image, sha256: fileSha(image) }] }));
   return { dir, file, stands, yes: false, asked: [] };
 }
@@ -94,6 +96,7 @@ const deps = (w) => ({ jobsRoot: w.dir, loop: config(false),
       w.asked.push(q.step);
       return { model: 'claude-opus-5-6', costUsd: 0, text: answer(w, q) };
     },
+    seen: shown,
     capture: (_from, to) => { put(to, 'shot'); } });
 
 const release = async (w) => {
