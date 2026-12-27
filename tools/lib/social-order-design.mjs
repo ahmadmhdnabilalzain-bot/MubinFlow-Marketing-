@@ -17,6 +17,7 @@ import { standInPng } from './social-pictures.mjs';
 import { characterOf, makePeopleSet, falDoor }
   from './social-people.mjs';
 import { usesLayout } from './social-layout.mjs';
+import { boughtBytes, keepBought } from './needed-file.mjs';
 
 /** What the designer is told of a new round: what the client asked and
  * what our director faulted, neither pushing the other out. */
@@ -99,9 +100,10 @@ async function framesOf({ ws, business, order, job, dir, door,
   const doors = door ?? falDoor({ job, dir });
   // the set's one person, on file from the first frame made of it
   const onFile = path.join(dir, `set-person-${order}.png`);
-  if (!doors.person && fs.existsSync(onFile)) {
-    first = { bytes: fs.readFileSync(onFile), standIn: false };
-  }
+  // bought once: deleted, it is held as bought, never made anew
+  const had = doors.person ? null
+    : boughtBytes(onFile, 'set person picture', null);
+  if (had) first = { bytes: had, standIn: false };
   const set = await makePeopleSet({ character: { ...who,
     ...(written.sex ? written : {}) }, ratio,
     // a first frame already in hand is not bought again
@@ -113,8 +115,7 @@ async function framesOf({ ws, business, order, job, dir, door,
   if (!set.ok) throw new Error(set.why);
   const frames = set.frames.slice(first ? 1 : 0);
   if (!doors.person && !first && !frames[0].standIn) {
-    fs.mkdirSync(dir, { recursive: true });
-    writeAtomic(onFile, frames[0].bytes);
+    keepBought(onFile, frames[0].bytes);
   }
   return Object.fromEntries(want.map((i, k) => [i, { bytes:
     frames[k].bytes, standIn: frames[k].standIn,
@@ -129,7 +130,10 @@ const replaced = (dir, order) => (fs.existsSync(turnFile(dir, order))
 export function replacePerson(dir, order) {
   fs.mkdirSync(dir, { recursive: true });
   writeAtomic(turnFile(dir, order), String(replaced(dir, order) + 1));
-  fs.rmSync(path.join(dir, `set-person-${order}.png`), { force: true });
+  for (const end of ['', '.bought', '.released']) {
+    fs.rmSync(path.join(dir, `set-person-${order}.png${end}`),
+      { force: true });
+  }
 }
 
 // one set at a time: two late pieces make its person once

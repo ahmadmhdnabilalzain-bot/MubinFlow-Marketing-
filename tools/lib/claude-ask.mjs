@@ -8,6 +8,7 @@
 // and measured figures (tools/lib/motion-notes.mjs); a film with no
 // valid note is a gap and the call is not made. The one picture a film
 // may add (4ox, 4na): a crop of each Arabic caption Gemini marked.
+import { noteHanded } from './handed-files.mjs';
 import path from "node:path";
 import { spawnClaude } from "./claude-spawn.mjs";
 import { killOnStop, turnBeat } from "./turn-stop.mjs";
@@ -134,6 +135,7 @@ function warmth(k, system, model) {
  * after stable-mark.mjs's mark is cached the same way, and is not read
  * for the call's actions. */
 export function claudeAsk(o) {
+  noteHanded(o.files);
   const why = unnamedProblem(o);
   return why ? Promise.reject(new Error(why))
     : openAsk(asDecided(o), askOnce);

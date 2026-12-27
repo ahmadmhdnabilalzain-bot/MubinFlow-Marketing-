@@ -25,9 +25,14 @@
     "promises; the refusal rests on whether that screen file is there:",
     "a missing file is refused, never passed.",
     "packages/contract/src/marketing-empty-words.ts: whether anything",
-    "was said at all (marks, markup, a bare value), not what it means."
+    "was said at all (marks, markup, a bare value), not what it means.",
+    "figures-learning.ts counts a post's words to label its length;",
+    "it and order-held.ts read a row's kind from its own name. No",
+    "word of a text drops or refuses anything."
   ],
   "files": [
+    "packages/marketing/src/marketing/services/figures-learning.ts",
+    "packages/worker-service/src/order-held.ts",
     "tools/lib/page-review-talk.mjs",
     "tools/lib/page-seen-code.mjs",
     "tools/lib/page-seen-states.mjs",

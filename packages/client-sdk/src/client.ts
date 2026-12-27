@@ -114,8 +114,9 @@ export function createClient(o: ClientOptions) {
     reply: (text: string, to: { chat?: "intake" | "adjust";
       job?: string } = {}) => authed<Ok>("say", { body: { text, ...to } }),
     markThreadRead: () => authed<Marked>("read", { body: {} }),
-    confirmBrief: (text: string) =>
-      authed<Ok>("confirm", { body: { text } }),
+    // `shown`: the brief's `list`; without it the list is asked again
+    confirmBrief: (text: string, shown?: string) =>
+      authed<Ok>("confirm", { body: { text, shown } }),
 
     // — concepts and the brief —
     concepts: (order: string) =>
@@ -132,7 +133,8 @@ export function createClient(o: ClientOptions) {
       authed<ConceptsSaid>("concepts-say", { id: order,
         body: { text } }),
     brief: () => authed<Brief>("brief"),
-    approveBrief: () => authed<Ok>("brief-approve", { body: {} }),
+    approveBrief: (shown?: string) =>
+      authed<Ok>("brief-approve", { body: { shown } }),
 
     // — help from the team —
     supportForm: () => authed<SupportForm>("support-form"),

@@ -195,7 +195,9 @@ describe("the client's front on the real screens (made-up bakery)", () => {
     await p.click("button:has-text('Send')");
     await p.waitForSelector("main [role=status]");
     const text = await mainText(p);
-    expect(text).toContain("Sent back, with the maker");
+    // no maker takes this piece up, so a person has it
+    expect(text).toContain("Sent back, with our team");
+    expect(text).toContain("With our team. We will come back to you.");
     expect(text).toContain("Nothing is asked of you");
     expect(await has(p, "button:has-text('Approve')")).toBe(0);
     await shot(p, "piece-sent-back-en");

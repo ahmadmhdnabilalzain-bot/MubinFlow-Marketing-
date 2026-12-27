@@ -38,6 +38,7 @@ export async function refileIntake(file, { looker, app, config }) {
   const order = JSON.parse(fs.readFileSync(file, 'utf8'));
   const signed = signedIntake(order);
   if (!signed.uploads) throw new Error('no signed intake with uploads');
+  if (!signed.service) throw new Error('the signed intake names no service');
   const m = await import(pkg('marketing/src/marketing/index.ts'));
   const host = await openStore(file, { app, config });
   try {
@@ -49,7 +50,7 @@ export async function refileIntake(file, { looker, app, config }) {
       } },
     { client: order.client, uploads: signed.uploads,
       order: signed.order ?? order.orderId ?? order.client,
-      service: signed.service ?? 'website', materials: signed.materials },
+      service: signed.service, materials: signed.materials },
     new Date().toISOString(), signed.uploads);
     writeAtomic(path.resolve(order.intake.file),
       `${JSON.stringify({ ...signed, uploads }, null, 2)}\n`);

@@ -93,7 +93,7 @@ async function walk(s: typeof SERVICES[number]) {
   await p.waitForSelector('[data-testid="reply"]', { timeout: 60_000 });
   await shot(p, `${s.id}-3-first-question`);
   await p.fill("textarea[name=text]", "We are a home bakery in Dubai. "
-    + "I like https://example.com/ and @walkcafe");
+    + "Yes to all of these. I like https://example.com/ and @walkcafe");
   await p.locator('[data-testid="reply"] form button').first().click();
   await p.waitForSelector('[data-testid="approve"]', { timeout: 60_000 });
   // the brief read back: the list of what will be delivered
