@@ -1,6 +1,7 @@
-// The floor-guidelines step has no order and no clock: what comes back is
-// a re-run over the same parts. It buys only what was never said, asks
-// the silent seat once more, and that seat's words close the talk.
+// A floor talk is on no talk clock: what comes back is a re-run over the
+// same parts (its held row brings it, floor-guide-rows.mjs). It buys only
+// what was never said, asks the silent seat once more, and that seat's
+// words close the talk.
 import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";

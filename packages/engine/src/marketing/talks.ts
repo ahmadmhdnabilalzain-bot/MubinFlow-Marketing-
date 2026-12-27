@@ -115,20 +115,33 @@ export const marketingTalkNoDue = (t: MarketingTalk) => {
     .filter((x) => x.kind === "ruling").length < MARKETING_TALK_ROUNDS;
 };
 
-/** The agents whose move the talk waits for; [] when it has ended. */
+/** The sides still to give their word on the ruling in force. */
+export function marketingTalkSides(t: MarketingTalk): Agent[] {
+  const have = said(t, "confirm");
+  // one who opened the talk and decided it confirms nothing of their own
+  return [...new Set([t.asker, t.to])].filter((a) => !have.includes(a)
+    && !(a === t.asker && a === t.ruler));
+}
+
+/** The agents whose move the talk waits for; [] when it has ended. A no
+ * the manager owes an answer is the manager's move: a side's word on the
+ * old ruling is taken, but nobody is waited on for it. */
 export function marketingTalkWaits(t: MarketingTalk): Agent[] {
   if (t.state === "confirmed" || marketingTalkBefore(t)) return [];
   // nobody confirms past a take-back that is not answered
   if (marketingTalkTakeBackOwed(t)) return [t.ruler!];
   if (t.ruler !== undefined) {
-    if (!marketingTalkRuled(t)) return [t.ruler];
-    // one who opened the talk and decided it confirms nothing of their own
-    const have = said(t, "confirm");
-    return [...new Set([t.asker, t.to])].filter((a) => !have.includes(a)
-      && !(a === t.asker && a === t.ruler));
+    if (!marketingTalkRuled(t) || marketingTalkNoDue(t)) return [t.ruler];
+    return marketingTalkSides(t);
   }
   return t.state === "open" ? [t.to] : [t.asker];
 }
+
+/** Whether `by` may give its word, a yes or a no, on the talk as it is. */
+const mayReply = (t: MarketingTalk, by: Agent) =>
+  (marketingTalkRuled(t) && !marketingTalkTakeBackOwed(t)
+    && t.state !== "confirmed" && !marketingTalkBefore(t)
+    ? marketingTalkSides(t) : marketingTalkWaits(t)).includes(by);
 
 export function marketingTalkAnswer(t: MarketingTalk, by: string,
   text: string, at: string): MarketingTalkMove {
@@ -165,7 +178,7 @@ export function marketingTalkConfirm(t: MarketingTalk, by: string,
   line: string, at: string): MarketingTalkMove {
   if (t.state !== "answered") return no("nothing is answered to confirm");
   if (marketingTalkTakeBackOwed(t)) return no(OWED);
-  if (!marketingTalkWaits(t).includes(by as Agent)) {
+  if (!mayReply(t, by as Agent)) {
     return no(`this talk does not wait for ${by}`);
   }
   if (!marketingSpoken(line)) return no("a confirmation says something");
@@ -179,8 +192,7 @@ export function marketingTalkConfirm(t: MarketingTalk, by: string,
  * and the talk still waits for it. */
 export function marketingTalkRefused(t: MarketingTalk, by: string,
   text: string, at: string): MarketingTalkMove {
-  if (!marketingTalkRuled(t)
-    || !marketingTalkWaits(t).includes(by as Agent)) {
+  if (!marketingTalkRuled(t) || !mayReply(t, by as Agent)) {
     return no(`no ruling waits for ${by}`);
   }
   return yes(add(t, by as Agent, "again", text, at));

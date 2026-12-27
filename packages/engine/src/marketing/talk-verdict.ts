@@ -13,7 +13,7 @@ import {
   marketingTalkActStuck,
   marketingTalkDue, marketingTalkEvent, marketingTalkNoDue,
   marketingTalkNoes, marketingTalkOpen, marketingTalkRefused,
-  marketingTalkRule, marketingTalkRuled, marketingTalkRuler,
+  marketingTalkRule, marketingTalkRuled, marketingTalkSides, marketingTalkRuler,
   marketingTalkTakeBackOwed,
   marketingTalkSilenced, marketingTalkSilent,
   marketingTalkUnclear, marketingTalkUnheard,
@@ -363,7 +363,7 @@ export async function marketingTalkUp(was: MarketingTalk,
       t = await takeBack(t, by, seats, now, keep);
     }
     const noes = marketingTalkNoes(t);
-    for (const who of marketingTalkWaits(t)) {
+    for (const who of marketingTalkSides(t)) {
       if (noes.includes(who)) continue;
       const { talk, got } = await marketingTalkAsk(t, who,
         () => seats.have(who, t), (x) => spoke(x.words), now, keep);

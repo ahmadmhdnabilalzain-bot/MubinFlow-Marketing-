@@ -29,6 +29,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { register } from 'tsx/esm/api';
+import { floorGuideRows } from './lib/floor-guide-rows.mjs';
 import { floorLoopRecord } from './lib/gen-loop-floor.mjs';
 import { mendFloor } from './lib/floor-mend.mjs';
 
@@ -164,6 +165,7 @@ async function live(m, { root, job, seats, o }) {
   fs.writeFileSync(path.join(parts, 'loop.json'), JSON.stringify(
     floorLoopRecord(job, run, { writer: m.MARKETING_FLOOR_WRITER_MODEL,
       checker: m.MARKETING_FLOOR_CHECKER_MODEL }), null, 1));
+  await floorGuideRows(job, run);
   if (run.status !== 'accepted') {
     console.log(`HELD for the operator: ${run.why}`);
     for (const t of run.talks) console.log(`TALK ${t.id}: ${t.state}`);
