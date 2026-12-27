@@ -10,7 +10,7 @@ import { ruledOnQuestion, ruledOnWork, secondAsk, takeBack, takeBackOwed,
   tookBack } from './talk-second.mjs';
 import { FREE_TRIED, held, isTry, makerOwes, NOTHING_NEW, PAID_TRIED, reasked,
   reopen, silent, silentHeld, spent, TRIED } from './talk-held.mjs';
-import { askerNo } from './talk-state.mjs';
+import { askerNo, unasked, unlifted } from './talk-state.mjs';
 import { orderOf } from './ruled-order.mjs';
 import { missingFiles } from './work-read.mjs';
 import { changedSays, changedSince, heldOnFile, notRulable, printsOf,
@@ -32,6 +32,11 @@ export { against, AGREED, disowned, stopped, UNREAD }
   from './talk-against.mjs';
 export { held, makerOwes, NOTHING_NEW, reasked, reopen, silent, silentHeld,
   TRIED };
+
+/** A talk whose row stays: held, or ruled "stands" with nothing lifted or
+ * not yet looked at. Only a lift, work that goes on or a new piece closes
+ * it; any other answer is written on the same row. */
+export const keepsRow = (t) => held(t) || unlifted(t) || unasked(t);
 export { PERSON_ASKS } from './talk-manager.mjs';
 
 /** The manager's ruling, asked once more where it does not say whether

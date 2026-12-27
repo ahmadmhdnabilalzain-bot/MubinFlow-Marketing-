@@ -138,7 +138,7 @@ export async function machinesOf(h: ProdHost, w: RunnerWiring,
       await recordVerifiedPayment(h.db, p);
       const open = dir ? await openWebsiteOrder(h, w.order!, dir, p)
         : undefined;
-      await applyPayments(h.db, w.order!.files);
+      await applyPayments(h, w.order!.files);
       // not opened: the order stays open and is tried again
       if (open && !open.ok) {
         // another order's file has its own row, told above

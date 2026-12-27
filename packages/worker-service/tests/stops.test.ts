@@ -85,14 +85,17 @@ describe("a step that gives up", () => {
         .toMatchObject({ state: "done", failures: 0 });
     });
 
-  it("tells the client of the delay, then that we still try, once each",
+  it("says delay, still trying, then that it is with us, once each",
     async () => {
       const r = rig(() => ({ step: "build-match" }), () => false);
       await r.ticks(8);
       const said = await r.said();
-      expect(said).toHaveLength(2);
+      expect(said).toHaveLength(3);
       expect(said[0]).toMatch(/back on track in about 1 hour/);
       expect(said[1]).toMatch(/next in about 4 hours.*do not need to do/);
+      // after the sixth failure no try of ours is sure: no promise of one
+      expect(said[2]).toMatch(/is holding your work/);
+      expect(said[2]).not.toMatch(/next in/);
     });
 
   it.each([...HELD_STEPS])("%s: the judge that gives up", async (step) => {

@@ -1,6 +1,8 @@
 // The host, built from a configuration. One function; every part of
 // the product joined here and nowhere else. A part that is switched
 // off or has no secret is not made, and says so in the report.
+import { marketingUseUnreadRows } from "@payroll/marketing/marketing";
+import { unreadRows } from "./unread-rows";
 import { openShared, sharedFiles } from "./shared-file";
 import {
   marketingMemorySecrets, marketingRefuse, marketingOk,
@@ -308,6 +310,7 @@ async function core(config: HostConfig, d: Ctx, db: SqlRunner,
     Promise<{ ok: boolean; message?: string }> } = {};
   const model = await modelOf(config, d, vendors, parts, db);
   // a mail that states a sum is read before it is queued (5ca)
+  marketingUseUnreadRows(unreadRows(pgRecords(db, d.time.iso), d.time.iso));
   marketingUseMailReader(d.mailReader ?? runnerMailReader({
     root: d.root ?? "", session: model.session,
     limits: { maxTurns: 4, maxSeconds: 120, maxCostMicros: 150_000 } },

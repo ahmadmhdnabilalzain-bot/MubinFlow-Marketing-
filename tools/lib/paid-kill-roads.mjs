@@ -191,22 +191,6 @@ const reads = (people) => async () => {
   return { people, under21: false, why: '' };
 };
 
-/** One place of a film's parts, its counts on file as the film's are. */
-const parts = async ({ jobs }) => {
-  const dir = jobDir(jobs, JOB);
-  const file = path.join(dir, 'made.json');
-  const made = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8'))
-    : { places: [{ name: 'bakery', look: 'warm' }], shotList: [],
-      look: { light: 'soft', colour: 'warm' } };
-  const ports = partsPorts({ job: JOB, jobsRoot: jobs, dir, ask: seat,
-    doors: { config: config(false), premake: openGate(),
-      read: reads(false) } });
-  await drawPlaces({ dir, id: 'p1', film: {}, made,
-    keep: () => writeAtomic(file, JSON.stringify(made)),
-    pay: () => {}, d: { parts: { ...ports, price: 0.1,
-      judge: async () => ({ believed: true }) } } });
-};
-
 // the website's concept picture, made by the site's own maker on a made
 // order: what a run finds is the order as the run before left it
 const sitePicture = async ({ jobs, work, http }) => {
@@ -230,8 +214,27 @@ const sitePicture = async ({ jobs, work, http }) => {
   if (got.ok === false) throw new Error(got.message);
 };
 
-export const ROADS = { 'site-picture': sitePicture, parts, people, first, logo,
-  'film-direct': shot('direct'),
+/** One place of a film's parts, its counts on file as the film's are. */
+const parts = async ({ jobs }) => {
+  const dir = jobDir(jobs, JOB);
+  const file = path.join(dir, 'made.json');
+  // only an absent file is a first run: a failed read is never one
+  let made = { places: [{ name: 'bakery', look: 'warm' }], shotList: [],
+    look: { light: 'soft', colour: 'warm' } };
+  try { made = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) {
+    if (e.code !== 'ENOENT') throw e;
+  }
+  const ports = partsPorts({ job: JOB, jobsRoot: jobs, dir, ask: seat,
+    doors: { config: config(false), premake: openGate(),
+      read: reads(false) } });
+  await drawPlaces({ dir, id: 'p1', film: {}, made,
+    keep: () => writeAtomic(file, JSON.stringify(made)),
+    pay: () => {}, d: { parts: { ...ports, price: 0.1,
+      judge: async () => ({ believed: true }) } } });
+};
+
+export const ROADS = { 'site-picture': sitePicture, parts, people,
+  first, logo, 'film-direct': shot('direct'),
   'film-loop': shot('loop'), picture, model3d,
   restyle: door('restyle', { mode: 'restyle', prompt: 'At dusk',
     source: Buffer.from('\0\0\0\x18ftypisom-a-clip'), seconds: 5,
