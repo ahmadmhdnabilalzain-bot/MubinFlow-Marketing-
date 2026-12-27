@@ -88,7 +88,10 @@ describe("a chat with no order", () => {
       chat.config = config(true);
       for (let m = 30 * 60; m <= 43 * 60; m += 60) await tick(m);
       expect(asked).toBe(before);
-      expect((await alarms()).length).toBe(4);
+      // one row, saying how long it has been held
+      const lasted = await alarms();
+      expect(lasted.length).toBe(1);
+      expect(JSON.stringify(lasted)).toMatch(/held \d+ hours/);
       chat.config = config(false);
       speaks = true;
       await tick(48 * 60);
@@ -102,6 +105,6 @@ describe("a chat with no order", () => {
       expect(got).toEqual(["السعر يظهر قبل الدفع."]);
       expect((await tick(48 * 60 + 20)).open).toBe(0);
       expect(rows()).toEqual([]);
-      expect((await alarms()).length).toBe(4);
+      expect((await alarms()).length).toBe(1);
     });
 });
