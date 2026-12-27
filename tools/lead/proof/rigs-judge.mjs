@@ -1,0 +1,47 @@
+// The pass rules of the readers' rigs. A silent part is back after some
+// days, and then the order delivers, nobody acting or not; nothing is
+// sent to the seller twice.
+export const RIGS = {
+  media: { script: 'media.sh', runs: [['1'], ['2'], ['3']], cases: 12 },
+  social: { script: 'social.sh', runs: [[]], cases: 18 },
+  website: { script: 'website.sh', runs: [[]], cases: 12 },
+};
+
+const END = /^END case=(\S+) close=(\S+) delivered=(\d+)(?: sends=(\d+))?/gm;
+
+/** One row a run of the forty days: delivered, and no send over the
+ * clean run's count (a lost answer is asked once more). */
+function forty(text) {
+  const runs = [...text.matchAll(END)].map(([, c, m, day, sends]) =>
+    ({ c, m, day: +day, sends: sends === undefined ? undefined : +sends }));
+  const clean = runs.find((r) => r.c === 'clean' && r.m === 'none')?.sends;
+  return runs.map((r) => {
+    const over = r.sends !== undefined && r.sends > (clean ?? -1)
+      + (r.c === 'lost' ? 1 : 0);
+    return [r.day > 0 && !over, `${r.c}, ${r.m}: delivered day ${r.day}`
+      + (r.sends === undefined ? '' : `, ${r.sends} sends`)];
+  });
+}
+
+/** The four reports of one seed, held to its straight run. */
+function seed(text) {
+  const blocks = text.split(/^== /m).slice(1).map((b) => ({
+    title: b.split('\n')[0],
+    sends: +(/^sends (\d+)/m.exec(b)?.[1] ?? -1),
+    over: +(/ over1 (\d+)/.exec(b)?.[1] ?? -1),
+    pieces: (b.match(/delivered piece/g) ?? []).length,
+    rows: +(/^open rows: (\d+)/m.exec(b)?.[1] ?? -1),
+  }));
+  const [first] = blocks;
+  return blocks.map((b) => {
+    const rows = /first submit/.test(b.title) ? 1 : 0;
+    const ok = b.sends === first.sends && b.over === 0 && b.pieces > 0
+      && b.pieces === first.pieces && b.rows >= 0 && b.rows <= rows;
+    return [ok, `${b.title}: ${b.sends} sends, ${b.over} twice, `
+      + `${b.pieces} pieces, ${b.rows} open rows`];
+  });
+}
+
+/** `[passed, what]` of every case in the outputs of rig `name`. */
+export const judged = (name, outputs) =>
+  outputs.flatMap(name === 'media' ? seed : forty);

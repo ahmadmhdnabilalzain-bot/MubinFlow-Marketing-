@@ -86,6 +86,11 @@ export const PROOFS = [
     { list: true }),
   part('proof-social-forty', ['node', proof('social-forty.mjs')], 60,
     { list: true }),
+  // the media rig patches three seams into its own throwaway checkout
+  // and stops where one has moved
+  ...[['media', 45], ['social', 120], ['website', 300]].map(([n, limit]) =>
+    part(`proof-rig-${n}`, ['node', proof('rigs.mjs'), n], limit,
+      { list: true })),
 ];
 
 const legs = (files, n) => Array.from({ length: n }, (_, i) =>

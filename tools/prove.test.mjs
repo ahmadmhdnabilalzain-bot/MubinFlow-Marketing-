@@ -7,6 +7,7 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { argsOf, guarded, kept, PLANTS, prove } from './lead/prove.mjs';
 import { checked, toolParts } from './lead/prove-parts.mjs';
+import { judged } from './lead/proof/rigs-judge.mjs';
 import { countsOf, runPart, safeEnv } from './lead/prove-run.mjs';
 import { tableOf } from './lead/prove-table.mjs';
 
@@ -111,4 +112,17 @@ test('each walk named in the table has its own file', () => {
 test('six orders runs only where no real model client can start', () => {
   assert.equal(guarded(process.cwd(), 'HEAD'), true);
   assert.equal(guarded(process.cwd(), 'no-such-hash'), false);
+});
+
+test('a rig that delivered nothing, or sent twice, fails', () => {
+  const forty = 'END case=clean close=none delivered=3 sends=6\n'
+    + 'END case=writer close=none delivered=0 sends=0\n'
+    + 'END case=judge close=page delivered=6 sends=7\n';
+  assert.deepEqual(judged('social', [forty]).map(([ok]) => ok),
+    [true, false, false]);
+  const seed = '== straight\nsends 2 places 2 over1 0 {}\n'
+    + '  delivered piece p1\nopen rows: 0\n== cut\n'
+    + 'sends 3 places 2 over1 1 {}\n  delivered piece p1\nopen rows: 0\n';
+  assert.deepEqual(judged('media', [seed]).map(([ok]) => ok),
+    [true, false]);
 });
