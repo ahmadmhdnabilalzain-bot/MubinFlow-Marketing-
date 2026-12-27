@@ -80,7 +80,8 @@ describe("a film on the team's screen", () => {
   ])("takes no answer from %s", async (_n, who) => {
     const i = await world();
     expect(await answerFilm(who as never, { id: i.id, client: i.client,
-      ...i.film!, press: "goes-on", words: "" })).toBe("refused");
+      ...i.film as { action: string; version: number; file: string },
+      press: "goes-on", words: "" })).toBe("refused");
     expect(await state.w.rows("film-watch")).toEqual([]);
   });
 });

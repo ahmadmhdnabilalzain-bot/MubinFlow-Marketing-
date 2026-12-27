@@ -14,7 +14,9 @@ export type QueueSource = { client: string; order?: string;
   piece?: string; seat?: string; kind: string; status?: string;
   reasons?: string[]; at: string;
   /** A film nobody watched: the asking, its version and its file. */
-  version?: number; file?: string };
+  version?: number; file?: string;
+  /** A social order's film: `order` is the content order. */
+  film?: { name: string; sha: string } };
 export type Person = { id: string; name: string; owner?: boolean };
 export type WorkEntry = { at: string; by: string; name: string;
   act: "taken" | "given-back" | "done"; note?: string };
@@ -29,7 +31,10 @@ export type QueueItem = { id: string; client: string;
   takenBy: Stamp | null; done: (Stamp & { note: string }) | null;
   log: WorkEntry[];
   /** Answered by watching it, never by marking it done. */
-  film: { action: string; version: number; file: string } | null };
+  film: QueueFilm | null };
+export type QueueFilm =
+  | { action: string; version: number; file: string }
+  | { order: string; piece: string; name: string; sha: string };
 
 export type ActCode = "not-found" | "taken" | "done" | "note-needed"
   | "note-long" | "changed" | "watch-it";
@@ -41,9 +46,14 @@ const current = (w: Work | undefined, of: string): Work =>
   w?.of === of ? w : { of, log: w?.log ?? [] };
 
 const FILM = "film-unwatched";
-const filmOf = (s: QueueSource): QueueItem["film"] =>
-  s.kind === FILM && s.piece && s.version && s.file
+function filmOf(s: QueueSource): QueueFilm | null {
+  if (s.kind !== FILM || !s.piece) return null;
+  if (s.film && s.order) {
+    return { order: s.order, piece: s.piece, ...s.film };
+  }
+  return s.version && s.file
     ? { action: s.piece, version: s.version, file: s.file } : null;
+}
 
 function itemOf(id: string, s: QueueSource, kept?: Work): QueueItem {
   const w = current(kept, s.at);
@@ -136,6 +146,13 @@ export async function releaseItem(records: ServiceRecords, id: string) {
   if (src?.status === "open") {
     await records.put(TEAM_QUEUE, id, { ...src, status: "released" });
   }
+}
+
+/** Says on an open matter what was found, for whoever reads it next. */
+export async function sayOnItem(records: ServiceRecords, id: string,
+  reason: string) {
+  const src = await records.get<QueueSource>(TEAM_QUEUE, id);
+  if (src) await records.put(TEAM_QUEUE, id, { ...src, reasons: [reason] });
 }
 
 export type PieceFacts = { kind: string; platform: string; day: string;

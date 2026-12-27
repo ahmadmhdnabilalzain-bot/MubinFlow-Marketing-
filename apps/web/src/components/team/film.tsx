@@ -12,16 +12,21 @@ const src = (client: string, ref: string) => withBase(
 
 export function Film({ i, lang }: { i: QueueItem; lang: Lang }) {
   const f = i.film!;
+  const video = "sha" in f
+    ? withBase(`/api/team-film?id=${encodeURIComponent(i.id)}`)
+    : src(i.client, f.file);
   return <div className="mt-3" data-testid="film">
     <video controls playsInline preload="metadata"
-      src={src(i.client, f.file)} aria-label={say(FILM.film, lang)}
+      src={video} aria-label={say(FILM.film, lang)}
       className="max-h-96 w-full bg-ink" />
     <form action={film} className="mt-3 flex flex-wrap gap-2">
       <input type="hidden" name="id" value={i.id} />
       <input type="hidden" name="client" value={i.client} />
-      <input type="hidden" name="action" value={f.action} />
-      <input type="hidden" name="version" value={f.version} />
-      <input type="hidden" name="file" value={f.file} />
+      {"sha" in f ? null : <>
+        <input type="hidden" name="action" value={f.action} />
+        <input type="hidden" name="version" value={f.version} />
+        <input type="hidden" name="file" value={f.file} />
+      </>}
       <label className="app-t-label grid w-full gap-1">
         {say(FILM.words, lang)}
         <Input name="words" maxLength={600} dir="auto" /></label>

@@ -23,7 +23,7 @@ async function filmOf(s: MarketingStoreOps, client: string, a: Act) {
 }
 
 /** Closes each open item of the action but those that still stand. */
-async function closeOthers(e: JobEnv, prefix: string, keep: Set<string>) {
+export async function closeFilms(e: JobEnv, prefix: string, keep: Set<string>) {
   for (const { key } of await e.records.list(QUEUE, prefix)) {
     if (keep.has(key)) continue;
     const was = await e.records.get<Item>(QUEUE, key);
@@ -35,20 +35,21 @@ async function closeOthers(e: JobEnv, prefix: string, keep: Set<string>) {
 
 /** The item of one unpassed film: opened, opened again if it was away,
  * and marked once the day before its date, which tells the team again. */
-async function stands(e: JobEnv, key: string, a: Act, at: string,
-  film: { version: number; file: string }) {
-  const near = Date.parse(at) >= Date.parse(a.dueAt) - DAY
+export async function filmStands(e: JobEnv, key: string,
+  item: { client: string; due: string | undefined;
+    [field: string]: unknown },
+  at: string) {
+  const { due, ...what } = item;
+  const near = due !== undefined && Date.parse(at) >= Date.parse(due) - DAY
     ? { again: at } : {};
   const was = await e.records.get<Item>(QUEUE, key);
   if (!was) {
-    await e.records.put(QUEUE, key, { client: a.client, piece: a.id,
-      ...film, seat: "account-manager", kind: "film-unwatched",
-      status: "open", at, ...near,
-      reasons: ["nobody has watched this film yet"],
+    await e.records.put(QUEUE, key, { ...what,
+      seat: "account-manager", kind: "film-unwatched", status: "open", at,
+      ...near, reasons: ["nobody has watched this film yet"],
       by: { kind: "system", id: "piece-post" } });
   } else if (was.status !== "open" || (!was.again && near.again)) {
-    await e.records.put(QUEUE, key,
-      { ...near, ...was, status: "open" });
+    await e.records.put(QUEUE, key, { ...near, ...was, status: "open" });
   }
 }
 
@@ -78,9 +79,10 @@ async function one(e: JobEnv, s: MarketingStoreOps, client: string,
   const files = film ? await waiting(s, client, a, live) : [];
   const keys = new Map(files.map((f) =>
     [`${prefix}${film!.version}/${f}`, f]));
-  await closeOthers(e, prefix, new Set(keys.keys()));
+  await closeFilms(e, prefix, new Set(keys.keys()));
   for (const [key, file] of keys) {
-    await stands(e, key, a, at, { version: film!.version, file });
+    await filmStands(e, key, { client, piece: a.id, due: a.dueAt,
+      version: film!.version, file }, at);
   }
 }
 

@@ -235,3 +235,23 @@ export async function marketingFilmWords<B extends Back>(
   return said.length === 0 ? back
     : { ...back, notes: [...back.notes, ...said] };
 }
+
+/** A film of a social order, named by its bytes. Its record is the one
+ * place it is passed from: a second answer finds it there. */
+export type MarketingOrderFilm = { order: string; piece: string;
+  sha: string };
+
+export async function marketingAnswerOrderFilm(ports: Ports,
+  client: string, f: MarketingOrderFilm, verdict: "goes-on" | "not-good",
+  by: { userId: string; name: string }, words?: string):
+  Promise<MarketingFilmDone> {
+  if (verdict === "not-good" && !words?.trim()) return "no-words";
+  const now = await ports.clock.now();
+  if (!now.ok) return "failed";
+  const made = await ports.store.create(client, "film-watch", { client,
+    piece: marketingSlotKey(`${f.order}-${f.piece}`), version: 1,
+    file: f.sha, verdict, action: `${f.order}/${f.piece}`, by,
+    at: now.instant,
+    ...(verdict === "not-good" ? { words: words!.trim() } : {}) });
+  return made.ok ? "ok" : made.code === "exists" ? "moved" : "failed";
+}

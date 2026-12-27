@@ -23,7 +23,9 @@ export type ContentPiece = Omit<SchedulePiece, "accountId" | "publishAt">
     /** The slot the month's calendar gave the piece (4wm). */
     publishAt?: string;
     /** The client's page showing the piece's files and caption. */
-    page?: string };
+    page?: string;
+    /** The content order whose folder holds the files. */
+    contentOrder?: string };
 export type ScheduleConfig = { profileId: string; platforms: string[];
   /** The handle the client gave for each platform (lower case). */
   handles: Record<string, string>;

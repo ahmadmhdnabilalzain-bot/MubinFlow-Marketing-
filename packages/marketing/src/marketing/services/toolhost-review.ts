@@ -12,7 +12,7 @@ import {
 } from "@payroll/engine/marketing";
 import { marketingViewerFloorOf } from "./viewer-floor";
 import {
-  marketingFilmWatched, marketingIsFile,
+  marketingFilmWatched, marketingIsFile, marketingSentWatched,
 } from "./film-watch-record";
 import { marketingPieceIdFor, marketingSlotKey } from "./piece-id";
 import { marketingRefuse, type MarketingStoreOps } from "../ports";
@@ -164,6 +164,19 @@ async function unpassed(r: Reads, client: string, piece: string,
   return out;
 }
 
+/** Of the films sent from elsewhere, by SHA-256, those that have no
+ * clean viewer report and no watch of exactly those bytes. */
+export async function marketingUnpassedSent(r: Reads, client: string,
+  shas: readonly string[]): Promise<string[]> {
+  const floor = await marketingViewerFloorOf(r, client);
+  const out: string[] = [];
+  for (const sha of shas) {
+    if (!await marketingSentWatched(r, client, sha)
+      && doubted(await answersOf(r, client, sha), floor)) out.push(sha);
+  }
+  return out;
+}
+
 /** The films a service film's post sends that nothing has passed. Null
  * where the post is not a service film's; "unreadable" where unknown. */
 export async function marketingUnpassedFilms(r: Reads, client: string,
@@ -194,12 +207,13 @@ export async function marketingAttentionHoldOf(r: Reads, client: string,
     const left = await marketingUnpassedFilms(r, client, sent, slot);
     if (left !== null) return left === "unreadable" || left.length > 0;
   }
+  // the files sent are the test, never whether a render job exists
+  if (Array.isArray(sent) && sent.length > 0) {
+    return (await marketingUnpassedSent(r, client, sent)).length > 0;
+  }
   const seen = await seenOf(r, client, item);
   if (seen === null) return false;
   if (seen === "unreadable") return true;
-  if (Array.isArray(sent) && sent.length > 0 && slot !== undefined) {
-    return (await unpassed(r, client, slot, sent)).length > 0;
-  }
   if (slot !== undefined
     && await marketingFilmWatched(r, client, slot, seen.file)) {
     return false;
