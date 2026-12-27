@@ -15,6 +15,7 @@ import { releasePaid } from './paid-call.mjs';
 import { refreshTalks } from './talk-seat.mjs';
 import { talkShelf } from './talk-shelf.mjs';
 import { afterRelease } from './held-join.mjs';
+import { releasePaid as releasePaidFile } from './needed-file.mjs';
 import { heldList, writeList } from './held-list.mjs';
 import { held, reasked, reopen, silent } from './talk-ruling.mjs';
 import { superseded } from './talk-superseded.mjs';
@@ -38,9 +39,22 @@ function heard(t, how, done) {
     text: how.words, at: new Date().toISOString(), released: true }] };
 }
 
+/** A stopped finding asks the manager; a hard one let stand asks the
+ * checker. */
+const asksAgain = (t) => t.channel === 'contact-check' && (t.stopped
+  ? t.stands === false : Boolean(t.hard?.length) && t.stands === true
+    && t.state === 'confirmed');
+
 /** `value` with each held talk `wanted` in it reopened; ids to `done`. */
 function released(value, how, done) {
   if (!value || typeof value !== 'object') return value;
+  // a finding of the contact check that a release asks about again
+  if (isTalk(value) && asksAgain(value) && !how.clock
+    && how.wanted(value.id)) {
+    done.push(value.id);
+    return { ...value, turns: [...value.turns, { by: how.by, kind: 'event',
+      text: how.words, at: new Date().toISOString(), released: true }] };
+  }
   if (isTalk(value)) {
     if (how.clock) {
       if (!silent(value) || !how.wanted(value.id)) return value;
@@ -229,6 +243,11 @@ export async function releaseRow(orderFile, job, said, seats) {
   // a talk a dead run left open keeps its one row until it closes: the
   // clock only starts its step again, and its look never takes away a row
   // that waits on the spend gate
+  // a paid file released as gone may be bought once more
+  if (!said.clock) {
+    openRows(orderFile, job).filter((r) => r.matter === matter)
+      .forEach((r) => releasePaidFile(r.why ?? ''));
+  }
   changeRows(orderFile, job, matter, (r) => {
     // a gate's row goes when the gate passes, never by words; the clock's
     // look only notes its time

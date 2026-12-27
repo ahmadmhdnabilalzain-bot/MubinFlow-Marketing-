@@ -5810,3 +5810,8 @@ The owner's words are in
   cover everything. I dont a single useless line of code or file in repo".
   Told: 2,402 branches wholly on main have no use, the 233 old ones stay.
   Rule: the clean-up covers all files, code lines and spent branches.
+- **5ef** (2026-12-26) Owner, at 06:07 UTC: "Wrap up step 2". Read by the
+  lead as: finish it now. The scope is frozen; each worker closes only the
+  points already on its list, then stops; what is unfinished goes, written
+  down, to a later merge. The proof before main stays as ordered.
+  Rule: nothing new is started in step 2.

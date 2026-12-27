@@ -2,6 +2,7 @@
 // key names it for its talk, takes, refused work, verdict and releases: the
 // order (the talk's job), the film, the thing itself and all it is made
 // from. No decision passes from one key to another.
+import { keptJson } from './needed-file.mjs';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -28,8 +29,9 @@ export function pictureKey({ piece, who = '', model, ratio = '', words,
 export const ORDER_CAST = 'the cast of the order';
 
 const at = (dir, name) => path.join(dir, 'people', name);
-const read = (file, empty) => (fs.existsSync(file)
-  ? JSON.parse(fs.readFileSync(file, 'utf8')) : empty);
+// what a talk was released for and has used: never read as "nothing yet"
+const read = (file, empty) => keptJson(file, 'kept release record',
+  { dir: path.dirname(path.dirname(file)) }) ?? empty;
 const keep = (file, data) => {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   writeAtomic(file, data);

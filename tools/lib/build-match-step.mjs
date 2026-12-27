@@ -99,8 +99,9 @@ async function repaired(ctx, note, refused) {
     const made = await maker({ step: BUILD, order, file, jobNumber,
       limits: limitsOf(order), guidelines: guidelinesOf(premakeConfig()),
       differences: note,
-      // a ruled build is given the page the ruling refused
-      ...(refused ? { refused } : {}) });
+      // a ruled build is given the page the ruling refused: the copy
+      // kept before this repair, where the caller only says it is ruled
+      ...(refused ? { refused: refused === true ? keep : refused } : {}) });
     if (made?.ok === false) return made;
     // the new build is the next version of the job's build document
     if (made.doc) made.doc.envelope.version = rec.n + 1;
@@ -164,7 +165,8 @@ const ruled = (ctx, why, last = false) => (!last && !spent(ctx.file)
 const rebuild = (ctx, entry) => {
   const owed = owedRuling(readOrder(ctx.file), 'build-match');
   // a ruled repair shows the builder the page that was refused
-  return repair(ctx, withRuling(entry.note, owed), owed ? true : undefined,
+  return repair(ctx, withRuling(entry.note, owed),
+    owed ? keepRefused(ctx, 'build-match') : undefined,
     () => note(ctx.file, 'repair'));
 };
 /** True where the manager ruled that the build as it stands goes on. */

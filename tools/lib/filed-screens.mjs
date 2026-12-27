@@ -20,15 +20,17 @@ async function filedOf(file, order) {
   const client = order.client;
   try {
     await fileIntakePictures(r.host, order);
-    const l = await r.host.ports.store.list(client, 'web-material');
-    if (!l.ok) throw new Error(`filed pictures: ${l.message}`);
+    const { usable, held } = await (await import(
+      pkg('marketing/src/marketing/index.ts')))
+      .marketingUsableMaterial(r.host.ports.store, client);
     const out = [];
-    for (const { record } of l.records) {
+    for (const record of usable) {
       const b = await r.host.ports.files.read(client, record.ref);
       if (!b.ok) throw new Error(`${record.name}: ${b.message}`);
       out.push({ record, bytes: Buffer.from(b.bytes) });
     }
-    return out;
+    return { filed: out, held: held.map((h) => ({ name: h.record.name,
+      why: h.why })) };
   } finally { await r.host.close(); }
 }
 
@@ -39,6 +41,19 @@ function productOf(record, live, client) {
   if (record.product) return live.includes(record.product)
     ? record.product : null;
   return live.length === 1 ? live[0] : null;
+}
+
+/** The order without what may no longer be used: the file stays on
+ * disk, the order no longer names it. */
+export function withoutHeld(order, held) {
+  const gone = new Set(held.map((h) => h.name));
+  const lost = (order.screenAssets ?? []).filter((a) => gone.has(a.id));
+  if (!lost.length) return order;
+  const files = new Set(lost.map((a) => a.file));
+  return { ...order,
+    screenAssets: order.screenAssets.filter((a) => !gone.has(a.id)),
+    agencyCaptures: (order.agencyCaptures ?? [])
+      .filter((c) => !files.has(c.file)) };
 }
 
 /** The order with `filed` on it, and what could not be placed. Pure but
@@ -80,14 +95,15 @@ export async function syncFiledScreens(file, { read, write }) {
   if (!stored && !fs.existsSync(file)) return;
   const order = read(file);
   if (!stored && intakePictures(order).length === 0) return;
-  const filed = await filedOf(file, order);
-  if (filed.length === 0) return;
-  const { after, skipped } = withFiled(order, filed,
+  const { filed, held } = await filedOf(file, order);
+  if (filed.length === 0 && held.length === 0) return;
+  const { after, skipped } = withFiled(withoutHeld(order, held), filed,
     path.join(path.dirname(path.resolve(file)), 'material'));
+  for (const h of held) console.log(`HELD ${h.name}: ${h.why}`);
   for (const s of skipped) console.log(`NOT PLACED ${s}`);
   if (JSON.stringify(after) !== JSON.stringify(order)) {
     write(file, after);
     console.log(`SCREENS from the filed material: `
-      + `${after.screenAssets.map((a) => a.id).join(', ')}`);
+      + `${(after.screenAssets ?? []).map((a) => a.id).join(', ')}`);
   }
 }

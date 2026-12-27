@@ -253,8 +253,7 @@
     "tools/lib/made-talk.mjs",
     "tools/lib/talk-quiet.mjs",
     "tools/lib/gen-loop-make.mjs",
-    "tools/lib/gen-loop.mjs",
-    "tools/talk-probes/make-judge-take.mjs"
+    "tools/lib/gen-loop.mjs"
    ]
   },
   {
@@ -434,7 +433,11 @@
    "answerer": "the specialist, or who must mend the page",
    "confirm": "the opener's own yes on the audit or the mended page",
    "sites": [
+    "tools/lib/contact-ask.mjs",
     "tools/lib/contact-check.mjs",
+    "tools/lib/contact-hard.mjs",
+    "tools/lib/contact-hold.mjs",
+    "tools/lib/contact-ruled.mjs",
     "tools/lib/contact-talk.mjs",
     "tools/talk-probes/contact-check.mjs"
    ]
@@ -1176,6 +1179,10 @@
  ],
  "noTalk": [
   {
+    "why": "make-judge walked to its end: the real loop, stand-in seats",
+    "files": ["tools/talk-probes/make-judge-take.mjs"]
+  },
+  {
     "why": "the tests' harness for the step-record roads; stand-ins only",
     "files": ["tools/lib/told-testkit.mjs"]
    },
@@ -1470,6 +1477,8 @@
     "tools/talk-probes/app-look.mjs",
     "tools/talk-probes/comment-reading.mjs",
     "tools/talk-probes/copy-review.mjs",
+    "tools/talk-probes/ruled-app-judging.mjs",
+    "tools/talk-probes/ruled-copy-command.mjs",
     "tools/talk-probes/document-sheet.mjs",
     "tools/talk-probes/film-seats.mjs",
     "tools/talk-probes/page-review.mjs",
@@ -1496,6 +1505,7 @@
     "tools/talk-probes/ruled-hand-over.mjs",
     "tools/talk-probes/ruled-ideas.mjs",
     "tools/lib/concept-testkit.mjs",
+    "tools/lib/contact-testkit.mjs",
     "tools/lib/told-testkit.mjs",
     "tools/talk-probes/forever.mjs",
     "tools/lib/held-loops-testkit.mjs",
@@ -1504,6 +1514,7 @@
     "tools/lib/open-talk-testkit.mjs",
     "tools/lib/talk-bar-testkit.mjs",
     "tools/lib/talk-silent-testkit.mjs",
+    "tools/lib/told-testkit.mjs",
     "tools/lib/sector-bar-step-testkit.mjs",
     "tools/lib/social-layout-lift-cases.mjs",
     "tools/lib/social-motion-files-film-cases.mjs",

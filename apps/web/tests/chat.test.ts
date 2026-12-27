@@ -3,6 +3,8 @@
 // confirmed or handed over without the reviewer's recorded yes,
 // whatever the agent says; a host with no agent or no reviewer refuses
 // loudly; a full chat ends in the signed intake.
+import { MARKETING_NO_LIST_SHOWN }
+  from "@payroll/marketing/marketing";
 import { describe, expect, it } from "vitest";
 import {
   marketingMemoryHost, type MarketingIntakeAgent,
@@ -12,8 +14,11 @@ import {
   chatAct, chatView, noChatAgent, noChatReviewer,
 } from "../src/server/chat-run";
 import { ASKED, DIFFERENCE, POSITIONING } from "./positioning-fixture";
-import { allOf }
+import { allOf, holding }
   from "../../../packages/marketing/tests/marketing/services/intake-chat-kit";
+
+// no page here: the test declares that it shows no list
+const shownNone = { shown: MARKETING_NO_LIST_SHOWN };
 
 const C = "demo-bakery";
 // the made-up client answers the whole website list
@@ -40,7 +45,7 @@ const agentOf = (...turns: Awaited<ReturnType<MarketingIntakeAgent>>[]) => {
   let n = 0;
   const agent: MarketingIntakeAgent = async () =>
     turns[Math.min(n++, turns.length - 1)]!;
-  return agent;
+  return holding(agent);
 };
 const says = (enough: boolean): MarketingIntakeReviewer => async () =>
   ({ enough, gaps: enough ? [] : ["no photos"] });
@@ -62,7 +67,7 @@ describe("the chat page's hand-over gate", () => {
         text: "all, I like example.com" });
       const v = await chatView(ports, C);
       expect(v).toMatchObject({ status: "open", ready: false });
-      expect(await act(ports, who, { kind: "confirm", client: C,
+      expect(await act(ports, who, { kind: "confirm", ...shownNone, client: C,
         text: "Confirmed" })).toMatchObject({ ok: false,
         code: "not-ready" });
       expect(await act(ports, who, { kind: "hand-over", client: C }))
@@ -81,7 +86,7 @@ describe("the chat page's hand-over gate", () => {
       expect((await chatView(ports, C))?.ready).toBe(true);
       expect((await act(ports, who, { kind: "hand-over", client: C })).ok)
         .toBe(false);
-      expect((await act(ports, who, { kind: "confirm", client: C,
+      expect((await act(ports, who, { kind: "confirm", ...shownNone, client: C,
         text: "Confirmed" })).ok)
         .toBe(true);
       expect((await act(ports, who, { kind: "hand-over", client: C })).ok)
@@ -101,7 +106,8 @@ describe("the chat page's hand-over gate", () => {
       text: "all, I like example.com" });
     expect(await act(ports, who, { kind: "reopen", client: C,
       text: "x" })).toMatchObject({ ok: false, code: "not-confirmed" });
-    await act(ports, who, { kind: "confirm", client: C, text: "Confirmed" });
+    await act(ports, who, { kind: "confirm", ...shownNone, client: C,
+      text: "Confirmed" });
     await act(ports, who, { kind: "hand-over", client: C });
     expect((await act(ports, who, { kind: "reopen", client: C,
       text: "add horizonx.so" })).ok).toBe(true);

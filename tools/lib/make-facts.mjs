@@ -5,6 +5,7 @@
 // and against the rule on talk of its own tools (make-meta).
 import fs from 'node:fs';
 import path from 'node:path';
+import { sentFiles } from './client-pictures.mjs';
 import { metaFaults, textOf } from './make-meta.mjs';
 import { countedGroupProblems } from './counted-group.mjs';
 import { brandKeptFaults } from './brand-kept-text.mjs';
@@ -22,8 +23,7 @@ export function uploadsOf(order) {
   if (order.intake?.kind !== 'chat') return [];
   const s = JSON.parse(fs.readFileSync(path.resolve(order.intake.file),
     'utf8'));
-  return (s.uploads ?? []).map((u) => ({ name: u.name,
-    read: u.read === true }));
+  return sentFiles(s.uploads);
 }
 
 /** The distinct files of the sends (am-6): the client may send the same

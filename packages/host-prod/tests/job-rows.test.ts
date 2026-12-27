@@ -168,7 +168,9 @@ describe("a row that is gone", () => {
     // the list itself gone: what it told is closed with it
     fs.rmSync(path.join(root, "held.json"));
     await step();
-    expect((await alarms()).every((a) => a.closedAt)).toBe(true);
+    const closed = await alarms();
+    expect(closed).toHaveLength(2);
+    expect(closed.every((a) => a.closedAt)).toBe(true);
     await h.close();
   });
 });

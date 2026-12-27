@@ -9,12 +9,6 @@ export const NO_SECOND_RUN = {};
 
 // The ruled work is first made only once both have the ruling, so that one
 // make on the late yes is not a second purchase.
-/** Rows whose release orders new work: exactly so many calls are owed
- * after it, one more or fewer is a fault. */
-export const OWED_AFTER_RELEASE = {
-  'rule-read': { calls: 3, why: 'the writer and two reads of its new draft' },
-};
-
 export const MADE_ON_LATE_YES = {
   'wish-check': 'the piece is mended to the ruling once, after both have it',
 };

@@ -74,17 +74,41 @@ const fileOf = (talks) => {
   return files.get(talks);
 };
 
+/** The maker as the command has one: what it makes from its reasons is the
+ * work that stands after. */
+export function standMaker(rework) {
+  let doc = 'the first draft';
+  const make = counted(async (_a, why) => `reworked: ${why.join(' ')}`);
+  return { work: () => doc, rework: async (...a) => {
+    await rework?.(...a);
+    const made = await make(...a);
+    if (typeof made === 'string') doc = made;
+  } };
+}
+
+// one maker for each list of talks, as one order has
+const makers = new WeakMap();
+const makerFor = (talks, rework) => {
+  if (!makers.has(talks)) makers.set(talks, standMaker());
+  const m = makers.get(talks);
+  return { work: m.work, rework: async (...a) => {
+    await rework?.(...a);
+    await m.rework(...a);
+  } };
+};
+
 /** The second read's stand-in goes in only by approve() itself. */
 const read = (o) => approve({ artifact: 'copy-deliverable', matrix, agents,
   order: 'J1', ...o, talks: onDisk(o.talks ?? []),
   ask: reads(counted(o.ask)),
-  rework: counted(o.rework ?? (async () => {})),
+  ...(o.stand ? makerFor(o.talks, o.rework)
+    : { rework: counted(o.rework ?? (async () => {})) }),
   secondRead: counted(o.secondRead) });
 
 /** One approval, decided and filed on its order as the command does. */
 export async function run(o) {
   if (o.secondRead) return read(o);
-  const { artifact = 'copy-deliverable', talks = [], ...more } = o;
+  const { artifact = 'copy-deliverable', talks = [], stand, ...more } = o;
   onDisk(talks);
   const file = fileOf(talks);
   const order = { ...JSON.parse(fs.readFileSync(file, 'utf8')), talks };
@@ -92,6 +116,7 @@ export async function run(o) {
   try {
     return await decideOnOrder(order, artifact, { matrix, agents, ...more,
       save, ask: reads(counted(o.ask)),
-      rework: counted(o.rework ?? (async () => {})) });
+      ...(stand ? makerFor(talks, o.rework)
+        : { rework: counted(o.rework ?? (async () => {})) }) });
   } finally { save(); }
 }

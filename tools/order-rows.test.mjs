@@ -206,3 +206,16 @@ test('a talk its writer removed stays removed, one changed since stays', () => {
   writeOrderFile(file, mine);
   assert.deepEqual(onDisk(file).talks.map((t) => t.id), ['u']);
 });
+
+test('a list read before another removed a talk does not bring it back',
+  () => {
+    const file = order({ talks: [talk('start')] });
+    const old = readOrderFile(file);
+    const other = readOrderFile(file);
+    other.talks = [];
+    writeOrderFile(file, other);
+    old.note = 'late';
+    writeOrderFile(file, old);
+    assert.deepEqual(onDisk(file).talks, []);
+    assert.deepEqual(old.talks, []);
+  });

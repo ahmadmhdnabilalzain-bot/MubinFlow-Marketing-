@@ -38,7 +38,7 @@ type Made = { level: 0 | 1 | 2; records: MarketingStandingRelease[];
   approved: boolean };
 
 async function applied(s: MarketingStoreOps, a: MarketingDocumentArgs,
-  make: (d: Made) => MarketingMove[]):
+  make: (d: Made) => MarketingMove[], back = false):
   Promise<MarketingActAnswer<{ status: string }>> {
   const doc = await marketingFindDocument(s, a.client, a);
   if (a.via !== "plan" && marketingScreenOf(a.artifact as never)
@@ -46,7 +46,8 @@ async function applied(s: MarketingStoreOps, a: MarketingDocumentArgs,
     return marketingActRefuse("plan-only", `${a.artifact} is approved and `
       + "released by the plan approval, once the plan is in force");
   }
-  const floor = await marketingVisualDocProblems(s, a.client, a,
+  // the floor bars putting a piece to the client, not their sending back
+  const floor = back ? [] : await marketingVisualDocProblems(s, a.client, a,
     a.visualEvidence);
   if (floor.length > 0) {
     return marketingActRefuse("rule-refused", floor.join("; "));
@@ -205,4 +206,4 @@ async function rescope(s: MarketingStoreOps, a: MarketingDocumentArgs,
 export const marketingReturnDocument = (
   s: MarketingStoreOps, a: MarketingDocumentArgs,
 ) => applied(s, { ...a, via: "plan" }, () => [{ kind: "client-return",
-  name: a.signer.name, role: a.signer.role, date: a.today }]);
+  name: a.signer.name, role: a.signer.role, date: a.today }], true);

@@ -1,5 +1,6 @@
 // The adjust chat's reply carries the record's outside-order line; the
 // combo chat refuses a price said or set, not the word itself.
+import { marketingMemoryStore } from "../../src/marketing";
 import { describe, expect, it } from "vitest";
 import {
   marketingComboChat, type ComboAgentTurn, type ComboRecord,
@@ -26,7 +27,8 @@ async function reply(t: ComboAgentTurn) {
       by: me, at: "2026-12-20T09:00Z" } };
   await records.put("combo-order", `${C}/${ID}`, combo);
   const chat = marketingComboChat({ records, tries: 1,
-    ports: { clock: { now: async () => ({ ok: true as const,
+    ports: { store: marketingMemoryStore(),
+      clock: { now: async () => ({ ok: true as const,
       instant: "2026-12-20T09:01:00.000Z" }) } } as never,
     agent: async () => t });
   return chat.reply(C, ID, "hello", me, { concepts: [],

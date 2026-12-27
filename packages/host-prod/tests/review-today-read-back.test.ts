@@ -12,9 +12,10 @@ const orderDir = (more: object) => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "rbt-"));
   const file = path.join(dir, "c1", "order.json");
   fs.mkdirSync(path.dirname(file));
+  const intake = path.join(dir, "intake.json");
+  fs.writeFileSync(intake, "{}");
   fs.writeFileSync(file, JSON.stringify({ client: "c1",
-    intake: { kind: "chat", file: path.join(dir, "none.json") },
-    ...more }));
+    intake: { kind: "chat", file: intake }, ...more }));
   const read = () => JSON.parse(fs.readFileSync(file, "utf8"));
   return { dir, file, read };
 };

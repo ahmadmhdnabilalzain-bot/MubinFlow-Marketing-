@@ -5,6 +5,7 @@
 // silent shot starts from the last frame of the one before), the
 // shots joined, its mouth and face measured, or it says it could not.
 // Every call is a port of `d` (the real ones: ./social-genfilm-ports).
+import { keptJson } from './needed-file.mjs';
 import { cutToBar } from './film-assemble.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -86,9 +87,10 @@ async function previs({ plan, plate, id, dir, d, shape }) {
 }
 
 /** The speaker's voice, cast once for this film and held after. */
-async function castOf({ film, list, id, dir, d }) {
+export async function castOf({ film, list, id, dir, d }) {
   const file = at(dir, `${id}-voice-cast.json`);
-  if (fs.existsSync(file)) return JSON.parse(fs.readFileSync(file, 'utf8'));
+  const had = keptJson(file, 'kept voice cast', { dir });
+  if (had !== null) return had;
   const got = await d.castVoice({ film, list });
   fs.writeFileSync(file, `${JSON.stringify(got, null, 1)}\n`);
   return got;

@@ -4,6 +4,7 @@
 // named fault makes it again, two at most, and the judge who named it
 // reads the new one (made-talk.mjs). The count is written before
 // each call, and what is on file is judged or taken, never bought again.
+import { mostMakes } from "./make-count.mjs";
 import { judgedOnClock } from "./first-judging.mjs";
 import { gated } from "./make-gate.mjs";
 import { rowsFor } from "./gen-loop-part.mjs";
@@ -17,7 +18,6 @@ import { shelfOf } from "./gen-loop-shelf.mjs";
 import { jobKey, letGo } from "./paid-jobs.mjs";
 import { atPlace } from "./paid-place.mjs";
 import { askerOwes } from "./talk-asker.mjs";
-import { isTry } from "./talk-held.mjs";
 import { unsettled } from "./talk-state.mjs";
 import { neverAccepted, watch } from "./usage-watch.mjs";
 import { UsageRefusal } from "./usage.mjs";
@@ -60,25 +60,16 @@ function refusal(ctx, message, made) {
   return Object.assign(err, { made, record: ctx.record });
 }
 
-/** Two paid makes of a piece, and one more for each release a person has
- * put on its talk: a release read again before any try is the same one. */
-const mostMakes = (ctx) => {
-  let open = false;
-  let n = 0;
-  for (const x of ctx.record.talks
-    .find((t) => t.id === madeTalkId(ctx.job))?.turns ?? []) {
-    if (x.released && !open) n += 1;
-    open = x.released || (open && !isTry(x));
-  }
-  return MOST_MAKES + n;
-};
+/** The makes this job's piece may have (make-count.mjs). */
+const allowed = (ctx) => mostMakes(ctx.record.talks.filter((t) =>
+  `${t.id}#`.startsWith(`${madeTalkId(ctx.job)}#`)), MOST_MAKES);
 
 /** Counts make `at.n + 1`, then renders it. Null: the vendor never
  * accepted the call, so it is a try and the count is taken back. A make an
  * earlier run counted and never filed (`at.owed`) is not counted again:
  * its job is collected. Only where that try was lost is a new one. */
 async function attempt(ctx, shelf, at, steps) {
-  const entry = { job: ctx.job.id, n: at.n + 1, of: mostMakes(ctx),
+  const entry = { job: ctx.job.id, n: at.n + 1, of: allowed(ctx),
     at: new Date().toISOString() };
   const owed = at.owed === entry.n;
   if (!owed) shelf.count({ ...entry, plan: at.plan });
@@ -130,7 +121,7 @@ async function attempt(ctx, shelf, at, steps) {
 /** Buys the next make and files it; three tries in a row stop with the
  * vendor's own message, and a later run may try again. */
 async function buy(ctx, shelf, at, steps) {
-  if (at.n >= mostMakes(ctx)) {
+  if (at.n >= allowed(ctx)) {
     throw refusal(ctx, held(ctx, shelf,
       `${HELD_FOR}: bought ${at.n} times and nothing is on file`));
   }
@@ -176,7 +167,7 @@ export async function makeJudged(ctx, sheet, steps) {
 /** The maker's answer to the judge: mends the sheet and buys the next
  * make where one is left. { words, bought }, or NO_MAKE. */
 const remake = (ctx, shelf, at, steps) => async (points, was) => {
-  if (at.n >= mostMakes(ctx)) return NO_MAKE;
+  if (at.n >= allowed(ctx)) return NO_MAKE;
   let mended;
   let plan;
   try {
@@ -239,7 +230,7 @@ async function madeAndJudged(ctx, shelf, sheet, steps) {
     at.n -= 1;
   }
   // a release on the talk buys one more: the refusal no longer stands
-  if (at.status === "refused" && at.n < mostMakes(ctx)) at.status = "faulty";
+  if (at.status === "refused" && at.n < allowed(ctx)) at.status = "faulty";
   if (at.status === "refused") {
     throw refusal(ctx, held(ctx, shelf, `${HELD_FOR}: made ${at.n} times `
       + `and still faulty: ${named(at.faults)}`), at.made);
@@ -262,7 +253,7 @@ async function madeAndJudged(ctx, shelf, sheet, steps) {
   if (!open || at.status !== "made") keep("faulty");
   const talk = await madeTalk(ctx, at.faults, {
     made: () => at.made, sheet: () => steps.sheet(at.plan, at.made),
-    left: () => at.n < mostMakes(ctx), unread: () => at.status === "made",
+    left: () => at.n < allowed(ctx), unread: () => at.status === "made",
     replaced: () => at.was,
     read: (faults) => {
       at.faults = faults;
