@@ -11,7 +11,7 @@ import { fileHeldIn, rowGoneIn } from './held-file.mjs';
 import { LOST } from './paid-asks.mjs';
 import fs from 'node:fs';
 import { marking } from './paid-mark.mjs';
-import { placeNow } from './paid-place.mjs';
+import { placeNow, placeUnder } from './paid-place.mjs';
 import { badBytes } from './paid-bytes.mjs';
 import { claim, letGo, PAID_KEEP_MS, paidDirFor, paidJobsDir, savedPaid,
   savePaid }
@@ -272,7 +272,8 @@ export async function paidCall({ jobs, key, piece, limit = 900_000,
       // an ask with a place, whoever passed it, is kept after filing: a
       // death before the file, or a second run, finds it there
       ...((placeNow() || x.placed) && { placed: true }),
-      piece, ...(x.asked && { asked: x.asked }), ...next });
+      piece, ...(placeUnder() && { place: placeUnder() }),
+      ...(x.asked && { asked: x.asked }), ...next });
     const got = await ordered({ ...x, now, open: { ...open, put }, record,
       matter: `paid:${key}`, row });
     return { ...got, record };

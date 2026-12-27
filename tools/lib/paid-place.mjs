@@ -14,7 +14,12 @@ export const atPlace = (place, fn) => {
 
 /** As `atPlace`, for a piece that has one name whichever road asks for it:
  * the place it is already in is not put in front. */
-export const atPiece = (place, fn) => at.run({ name: place, asked: 0 }, fn);
+export const atPiece = (place, fn) => at.run({ name: place, asked: 0,
+  under: placeUnder() }, fn);
+
+/** The place whoever counts the takes is in: what a record is found by,
+ * whatever label its ask goes under. */
+export const placeUnder = () => at.getStore()?.under ?? at.getStore()?.name;
 
 export const placeNow = () => at.getStore()?.name;
 
