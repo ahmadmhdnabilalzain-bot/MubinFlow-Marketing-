@@ -10,7 +10,9 @@ import type {
 } from "./orchestrator";
 import { marketingSetTask } from "./orchestrator-tasks";
 import { marketingAskAgain, marketingCloseRun } from "./talks-confirm-wait";
-import { marketingHeldOver } from "./talks-held";
+import {
+  marketingHeldOver, marketingTalkHeldAlarm, marketingTalkHeldSubject,
+} from "./talks-held";
 import {
   marketingKept, marketingKeptAll, marketingUnreadTell,
 } from "./talks-read";
@@ -40,6 +42,32 @@ export async function marketingTellOnce(p: Ports, client: string,
     idempotencyKey: `${key}-${ref}` });
 }
 
+const UNKEPT = "Not kept";
+
+/** The one place for a talk whose run or start the store would not take:
+ * one row on it, filed at every failed keep until a write takes it, and
+ * closed by the first run that is kept. */
+async function talkKept(p: Ports, task: MarketingTask, kept: boolean) {
+  if (!marketingTalkTask(task) || !task.key) return;
+  // unread: counted, and told by the walk's own row
+  const t = await marketingKept(p.store, task.client, "consult", task.key);
+  if (t.is !== "found") return;
+  const at = await marketingRunInstant(p);
+  const subject = marketingTalkHeldSubject(t.record);
+  if (!kept) {
+    await marketingTalkHeldAlarm(p.store, task.client, t.record,
+      `${UNKEPT}: the run on talk ${t.record.id} could not be written; it `
+      + "is tried again", at, undefined, "talk-open");
+    return;
+  }
+  const row = await p.store.get(task.client, "alarm",
+    `talk-held/${subject}`);
+  if (row.ok && row.record.figures.startsWith(UNKEPT)) {
+    await marketingHeldOver(p.store, task.client, subject,
+      "the run is kept", at);
+  }
+}
+
 /** Writes the start of a paid run; false where one already stands or it
  * cannot be written: then nothing is bought. */
 export async function marketingRunStarted(p: Ports,
@@ -52,6 +80,7 @@ export async function marketingRunStarted(p: Ports,
     at: await marketingRunInstant(p) });
   if (!w.ok && w.code !== "exists") {
     await marketingTellOnce(p, task.client, task.id, "start-not-kept");
+    await talkKept(p, task, false);
   }
   return w.ok;
 }
@@ -86,8 +115,10 @@ export async function marketingBooked(p: Ports, d: Deps,
   if (!kept.ok
     && !(kept.code === "exists" && await onFile(p, run))) {
     await marketingTellOnce(p, task.client, run.id, "run-not-kept");
+    await talkKept(p, task, false);
     return false;
   }
+  await talkKept(p, task, true);
   if (run.actualCost <= 0) return true;
   // the cost of a run is a cost entry linked to its task, agent and
   // document, made once for the run's id
