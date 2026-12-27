@@ -11,15 +11,17 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { AsyncLocalStorage } from 'node:async_hooks';
 import { createHash, randomUUID } from 'node:crypto';
 import { Worker } from 'node:worker_threads';
 import { writeAtomic } from './atomic-write.mjs';
+import {
+  askable, BEAT_MS, BOOT, free, markIn, readOr, seenBy, SPACE, startOf,
+  UNASKED_MS,
+} from './file-lock-holder.mjs';
 
-/** How often a holder touches its lock. */
-export const BEAT_MS = 15_000;
-/** How long a lock stands untouched before a holder that cannot be asked
- * is taken for dead: several beats missed, never one. */
-export const UNASKED_MS = 4 * BEAT_MS;
+export { BEAT_MS, seenBy, UNASKED_MS };
+
 /** How long a writer waits for a lock before it says so and stops. */
 export const WAIT_MS = 30_000;
 /** How long it waits where the holder cannot be asked: long enough to watch
@@ -32,105 +34,6 @@ export const SERVING_MS = 2_000;
  * many such looks, and the process is free between them. */
 export const GLANCE_MS = 200;
 const serving = () => process.env.MF_LOCKS_SERVING === '1';
-
-const readOr = (file) => {
-  try { return fs.readFileSync(file, 'utf8'); } catch (e) {
-    if (e.code === 'ENOENT') return undefined;
-    throw e;
-  }
-};
-/** When process `pid` started, where the system tells it. */
-const startOf = (pid) => {
-  try {
-    const stat = fs.readFileSync(`/proc/${pid}/stat`, 'utf8');
-    return stat.slice(stat.lastIndexOf(')') + 2).split(' ')[19];
-  } catch {
-    return undefined;
-  }
-};
-const BOOT = (() => {
-  try {
-    return fs.readFileSync('/proc/sys/kernel/random/boot_id', 'utf8').trim();
-  } catch {
-    return undefined;
-  }
-})();
-
-const SPACE = (() => {
-  try {
-    return fs.readlinkSync('/proc/self/ns/pid');
-  } catch {
-    return undefined;
-  }
-})();
-
-const alive = (pid) => {
-  try { process.kill(pid, 0); return true; } catch (e) {
-    return e.code === 'EPERM';
-  }
-};
-
-/** Who a lock's text names: { pid, ... }, or undefined: nobody. */
-function markIn(text) {
-  try {
-    const got = JSON.parse(text);
-    // the older form: the process id alone
-    if (Number.isInteger(got)) return got > 0 ? { pid: got } : undefined;
-    return Number.isInteger(got?.pid) && got.pid > 0 ? got : undefined;
-  } catch {
-    return undefined;
-  }
-}
-
-/** True where a process here with the mark's pid and start still runs. */
-function living({ pid, start }) {
-  if (!alive(pid)) return false;
-  const now = start && startOf(pid);
-  return !now || now === start;
-}
-
-/** Whether the holder's pid means the same process here. A mark that names
- * neither boot nor namespace is an older one of this host. */
-function askable({ host, boot, space }) {
-  const here = !host || host === os.hostname();
-  if (!boot && !space) return here;
-  return boot === BOOT && space === SPACE && (Boolean(BOOT) || here);
-}
-
-/** True where the lock at `file`, holding `text`, has no living holder. */
-function free(file, text) {
-  const who = markIn(text);
-  if (!who) return true;
-  if (askable(who)) return !living(who);
-  // a mark from before namespaces, of a process seen living, is left alone
-  if (!who.space && who.boot === BOOT && who.start && living(who)) {
-    return false;
-  }
-  const at = fs.statSync(file, { throwIfNoEntry: false })?.mtimeMs;
-  return at !== undefined && unchangedMs(file, `${at}\n${text}`) > UNASKED_MS;
-}
-
-/** Where a watcher of this boot writes what it saw of `file`, and when. */
-export const seenBy = (file) => `${file}.seen-${(BOOT ?? 'here').slice(0, 8)}`;
-
-/** How long the stamp of `file` has stood unchanged while watched, on the
- * machine's monotonic clock: no wall clock, the holder's or the watcher's,
- * says anything of an age. Kept beside the lock, so that a watcher which
- * runs once is followed by the next. */
-function unchangedMs(file, stamp) {
-  const now = process.hrtime.bigint();
-  let was;
-  try {
-    was = JSON.parse(fs.readFileSync(seenBy(file), 'utf8'));
-  } catch (e) {
-    if (e.code !== 'ENOENT' && !(e instanceof SyntaxError)) throw e;
-  }
-  if (was?.stamp === stamp && BigInt(was.at) <= now) {
-    return Number(now - BigInt(was.at)) / 1e6;
-  }
-  writeAtomic(seenBy(file), JSON.stringify({ stamp, at: String(now) }));
-  return 0;
-}
 
 // the refresh runs apart: a holder blocked in a synchronous call (a child
 // process, a long read) still touches its locks
@@ -253,6 +156,23 @@ const pause = (ms) => Atomics.wait(new Int32Array(
   new SharedArrayBuffer(4)), 0, 0, ms);
 const mine = new Set();
 
+// one for the process: a copy loaded apart notes into the same place
+const noted = () => (globalThis.__mfLockNotes ??= new AsyncLocalStorage());
+
+/** `run()`, and whether a lock refused any write inside it: told so even
+ * where what ran caught the refusal and said something else. */
+export async function noting(run) {
+  const box = { refused: false };
+  const outer = noted().getStore();
+  try {
+    return { got: await noted().run(box, async () => run()), box };
+  } catch (e) {
+    throw Object.assign(e, { lockWait: e?.lockWait || box.refused });
+  } finally {
+    if (outer && box.refused) outer.refused = true;
+  }
+}
+
 /** Runs `fn`, which must not wait for anything, alone on `file` among all
  * processes. Re-entrant in one process. Waiting is no try; where the wait
  * ends it says who holds the file. */
@@ -271,6 +191,8 @@ export function withFile(file, fn, wait = WAIT_MS) {
     const limit = serving() ? Math.min(wait, far ? GLANCE_MS : SERVING_MS)
       : far ? Math.max(wait, JUDGE_MS) : wait;
     if (performance.now() - began >= limit) {
+      const box = noted().getStore();
+      if (box) box.refused = true;
       throw Object.assign(new Error(`${file} is held by process ${
         who?.pid ?? 'unknown'}: waited ${limit / 1000}s, `
         + 'nothing was written'), { lockWait: true });
@@ -290,20 +212,17 @@ export function withFile(file, fn, wait = WAIT_MS) {
   }
 }
 
-/** What a refused write says, where it reached its caller as words. */
-const HELD = /is held by process \S+: waited \S+, nothing was written/;
-
 /** `run()`, run again for as long as a lock refuses it, without holding the
- * process: its lock waits are the only thing retried. A refusal thrown and
- * one returned as `{ ok: false, message }` count alike. `run` must be safe
- * to run again, as a queued job's step is. */
+ * process: its lock waits are the only thing retried. A refusal thrown, and
+ * one the run caught and answered `{ ok: false }`, count alike. `run` must
+ * be safe to run again, as a queued job's step is. */
 export async function untilFree(run, limit = JUDGE_MS + WAIT_MS) {
   const began = performance.now();
   const over = () => performance.now() - began >= limit;
   for (;;) {
     try {
-      const got = await run();
-      if (got?.ok !== false || !HELD.test(got.message) || over()) return got;
+      const { got, box } = await noting(run);
+      if (got?.ok !== false || !box.refused || over()) return got;
     } catch (e) {
       if (!e?.lockWait || over()) throw e;
     }

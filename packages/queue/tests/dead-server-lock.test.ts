@@ -20,6 +20,8 @@ describe("a killed server's file lock", () => {
     const server = http.createServer((_q, res) => res.end("ok"));
     await new Promise<void>((ok) => server.listen(0, "127.0.0.1", ok));
     const port = (server.address() as { port: number }).port;
+    // the database starts first: its own start is no part of the wait
+    const db = await freshQueue(), now = hand();
     let answered = 0, slowest = 0, asked = Date.now();
     const ping = setInterval(() => {
       slowest = Math.max(slowest, Date.now() - asked - 1000);
@@ -39,7 +41,6 @@ describe("a killed server's file lock", () => {
         return { ok: true };
       },
     };
-    const db = await freshQueue(), now = hand();
     await enqueue(db, now, { id: "u1", client: "acme-co", kind: "work" });
     await workRound({ db, now, id: "w1", slots: 1,
       settings: QUEUE_DEFAULTS, handlers: { work } });
