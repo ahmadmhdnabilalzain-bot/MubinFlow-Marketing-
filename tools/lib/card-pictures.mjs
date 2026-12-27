@@ -58,9 +58,11 @@ async function oneCard(card, i, c) {
   const tries = () => PICTURE_TRIES + given(i.out, card.id,
     [path.join(i.out, `talks-${card.id}.json`)]);
   // with no row to show, the card is run once though its tries are spent:
-  // what was paid for is in its ledger, and nothing more is bought
+  // what was paid for is in its ledger, nothing more is bought, and that
+  // run is no try
   while (!last || (triesOf(i.out)[card.id] ?? 0) < tries()) {
     const n = triesOf(i.out)[card.id] ?? 0;
+    const spent = n >= tries();
     const dir = path.join(c.journal, `${card.id}-${n}`);
     const image = (q) => inSlot(c.file, `card:${card.id}`,
       () => c.d.image(q));
@@ -70,7 +72,7 @@ async function oneCard(card, i, c) {
     if (last.outcome === 'passed') return last;
     // the next run of the step tries it again, with the same journal;
     // a ruled card is decided and bought no more
-    if (last.unjudged || last.ruled) return last;
+    if (last.unjudged || last.ruled || spent) return last;
     writeAtomic(path.join(i.out, 'tries.json'), JSON.stringify({
       ...triesOf(i.out), [card.id]: n + 1 }));
   }

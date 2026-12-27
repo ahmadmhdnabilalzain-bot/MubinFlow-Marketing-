@@ -141,4 +141,11 @@ test('a half-written row on a card with no try left does not throw',
     for (let n = 0; n < 2; n += 1) await c.step('card-preview');
     assert.equal(c.images(), bought, 'nothing is bought again');
     assert.equal(c.filed().length, 1, JSON.stringify(c.filed()));
+    // that free run is no try: the next release still buys its one
+    const [left] = openRows(c.file, JOB);
+    await releaseRow(c.file, JOB, { matter: left.matter, words: WORDS,
+      by: 'account-manager' });
+    for (let n = 0; n < 2; n += 1) await c.step('card-preview');
+    assert.equal(c.images(), bought + 1, 'the release buys one');
+    assert.equal(c.filed().length, 1, JSON.stringify(c.filed()));
   });
