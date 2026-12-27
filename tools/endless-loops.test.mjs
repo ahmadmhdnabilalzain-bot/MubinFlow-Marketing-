@@ -47,16 +47,28 @@ test('a new loop with no stop is found, however it is written', () => {
 });
 
 // A `while` on a flag its work may leave unchanged spins for ever and asks
-// nobody (brief-arabic, a second "stands"). Each is listed by its head; a
-// new one fails here until its end has been looked at. A listed one is
-// known to the scan, not yet proven to end.
+// nobody (brief-arabic, a second "stands"). Each is listed by its head with
+// what ends it; a new one, or one with no reason, fails here. The reasons
+// are read from the code, not each proven by a run.
 const flags = JSON.parse(fs.readFileSync(path.join(root,
   'tools/flag-loops.json'), 'utf8'));
 
-test('each loop on a flag is listed by its head', () => {
+/** The listed loops that say nothing of what ends them. */
+const unsaid = (list) => Object.entries(list).flatMap(([file, rows]) => rows
+  .filter((r) => !r.ends?.join(' ').trim()).map((r) => `${file}: ${r.loop}`));
+
+test('each loop on a flag is listed by its head, with what ends it', () => {
   const got = {};
   for (const l of flagLoops(root)) (got[l.file] ??= []).push(l.cond);
-  assert.deepEqual(got, flags);
+  assert.deepEqual(got, Object.fromEntries(Object.entries(flags)
+    .map(([file, rows]) => [file, rows.map((r) => [r.loop].flat()
+      .join(' '))])));
+  assert.deepEqual(unsaid(flags), []);
+});
+
+test('planted: a listed loop with no reason is found', () => {
+  assert.deepEqual(unsaid({ a: [{ loop: 'x', ends: [' '] }, { loop: 'y' }] }),
+    ['a: x', 'a: y']);
 });
 
 test('planted: a while on a flag left unchanged is found', () => {
