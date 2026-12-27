@@ -90,6 +90,13 @@
    "an approved Arabic line, hidden until its set is judged again"
  },
  "files": {
+  "org/ledger-map/4vi-launch-terms.json": [
+    ["fixture", "\"tools/no-email-", "marketing.test.mjs\""]],
+  "tools/contact-reader.test.mjs": [
+    ["clientown", "'<body><button>Join our news",
+      "letter</button></body>');"],
+    ["clientown", "{ ...FAULT, problem: 'The only button opens a news",
+      "letter' }] };"]],
   "docs/briefs/attachments/intake-checklist.md": [
     ["subset",
      "an agency. Several brands or branches in one order. ",
