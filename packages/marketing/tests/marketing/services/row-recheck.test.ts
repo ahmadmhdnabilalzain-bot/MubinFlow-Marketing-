@@ -58,3 +58,44 @@ describe("a post's row", () => {
     expect(await stands(r.ports.store, "post-behind", "nothing")).toBeNull();
   });
 });
+
+const FLAT = { d30: 9000, d60: 9000, d90: 9000 };
+/** A target of 9000 reach in 30 days, from 1 December, held flat. */
+const reach = [{ period: "2026-12", startsOn: "2026-12-01",
+  chosen: "standard", tiers: [{ tier: "standard", rows: [{
+    platform: "instagram", measure: "Reach", baseline: { value: 9000 },
+    low: FLAT, high: FLAT }] }] }];
+/** A store with the targets and a reading of `reached` on each day. */
+const read = (days: string[], reached: number, standing: string) => ({
+  get: async () => ({ ok: true, record: { standing }, version: 1 }),
+  list: async (_c: string, kind: string) => ({ ok: true,
+    records: (kind === "targets" ? reach : days.map((day) => ({ day,
+      platform: "instagram", state: "read",
+      figures: { reach: reached } })))
+      .map((record) => ({ record, version: 1 })) }) });
+/** The days of the week after the row's own week 50 (7 to 13 Dec). */
+const NEXT = ["14", "15", "16", "17"].map((d) => `2026-12-${d}`);
+const WEEK = "instagram/Reach/2026-W50";
+const weekStands = (store: unknown, at: string) => marketingCauseStands(
+  store as never, row("week-behind", WEEK), at);
+
+describe("a week's row", () => {
+  it.each(["on-the-path", "not-read", "ahead"])(
+    "stands the next day, whatever the standing says (%s)",
+    async (standing) => {
+      expect(await weekStands(read(NEXT, 9000, standing),
+        "2026-12-15T06:00:00.000Z")).toContain("no later week");
+    });
+  it("is gone once a later finished week is on the line", async () => {
+    expect(await weekStands(read(NEXT, 9000, "behind"),
+      "2026-12-21T06:00:00.000Z")).toBeNull();
+  });
+  it("stands where the later week is behind too", async () => {
+    expect(await weekStands(read(NEXT, 10, "on-the-path"),
+      "2026-12-21T06:00:00.000Z")).toContain("behind too");
+  });
+  it("stands where the later week was not read", async () => {
+    expect(await weekStands(read(NEXT.slice(0, 2), 9000, "on-the-path"),
+      "2026-12-21T06:00:00.000Z")).toContain("could not be judged");
+  });
+});
