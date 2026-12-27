@@ -3,6 +3,7 @@
 // with a row and an alarm, is asked again on the clock, and stops nothing
 // else. Thirty hours of runs; calls, rows and alarms counted.
 // In parts, one test file each, so that every file ends within its limit.
+import { walkThrow } from './walk-throws.mjs';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -162,7 +163,7 @@ export async function world(answer, road, life = {}) {
       `${CLIENT}/o1`))?.pieces.find((p) => p.id === id),
     day: async (from = 0, to = 30 * 60, after = () => {}) => {
       for (let m = from; m <= to; m += 15) {
-        await run(m).catch(() => {});
+        await run(m).catch(walkThrow);
         after();
       }
     } };

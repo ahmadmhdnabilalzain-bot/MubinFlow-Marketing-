@@ -1,6 +1,7 @@
 // The step-record roads, stopped at every write in turn: the next runs leave
 // exactly one row under the job, lose no talk and buy no answer twice. In
 // parts, one test file each, so that every file ends within its limit.
+import { walkThrow } from './walk-throws.mjs';
 import 'tsx';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -27,14 +28,19 @@ async function driven(road, at) {
   mock.timers.enable({ apis: ['Date'],
     now: Date.parse('2026-12-26T00:00:00Z') });
   const write = dying(at);
-  await road.run().catch(() => {});
-  const writes = write.count.n;
-  write.restore();
-  for (const h of [15, 15]) {
-    mock.timers.tick(h * 3600_000);
-    await road.run().catch(() => {});
+  let writes;
+  try {
+    await road.run().catch(walkThrow);
+    writes = write.count.n;
+    write.restore();
+    for (const h of [15, 15]) {
+      mock.timers.tick(h * 3600_000);
+      await road.run().catch(walkThrow);
+    }
+  } finally {
+    write.restore();
+    mock.timers.reset();
   }
-  mock.timers.reset();
   return { writes, rows: road.rows(), calls: road.calls() };
 }
 

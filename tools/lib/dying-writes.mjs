@@ -1,5 +1,6 @@
 // A process that dies at its Nth write of a file, for walks that stop a
 // road at every write in turn.
+import { walkThrow } from './walk-throws.mjs';
 import fs from 'node:fs';
 import { mock } from 'node:test';
 
@@ -15,7 +16,7 @@ export async function dyingAt(at, run) {
       return real(...args);
     });
   });
-  try { await run().catch(() => {}); } finally {
+  try { await run().catch(walkThrow); } finally {
     mocks.forEach((m) => m.mock.restore());
   }
   return n;
