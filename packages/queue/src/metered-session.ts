@@ -32,6 +32,7 @@ import { batchRun, type BatchHttp, type BatchKeep }
 import { costOf, MODEL_MAX_OUTPUT, priceOf, type ModelPrice,
   type PriceTable } from "./vendor-data";
 import { gatedFetch } from "../../../tools/lib/usage.mjs";
+import { UNREADABLE, type AnswerKeep } from "./kept-answers";
 
 export const API_URL = "https://api.anthropic.com/v1/messages";
 export const API_VERSION = "2026-10-21";
@@ -72,6 +73,8 @@ export type MeteredConfig = {
   /** Asked before each call; false ends the run as limited. */
   gate?: (turn: number) => Promise<boolean>;
   maxTokens?: number;
+  /** Where each answer of a run is kept until its end is written. */
+  answers?: AnswerKeep;
   /** The seam of the batch path (LEDGER 4ma), `fetch` if unset, and
    * how it is looked at: every `everyMs`, at most `looks` times. */
   batch?: { http?: BatchHttp; everyMs?: number; looks?: number;
@@ -209,6 +212,13 @@ const waitSec = (after: number, tries: number): number => Math.max(
 async function post(http: MeteredHttp, sleep: (ms: number) => Promise<void>,
   c: MeteredConfig, key: string, r: SessionRequest, payload: string):
 Promise<{ json: Json } | { error: string }> {
+  const keep = r.runKey ? c.answers : undefined;
+  const had = await keep?.get(r.runKey!, payload);
+  if (had === UNREADABLE) {
+    return { error: "a kept answer of this run cannot be read: it waits, "
+      + "and nothing is asked again" };
+  }
+  if (had !== undefined) return { json: JSON.parse(had) as Json };
   for (let tries = 0, faults = 0; ; tries++) {
     let x;
     try {
@@ -218,7 +228,13 @@ Promise<{ json: Json } | { error: string }> {
     } catch (e) {
       return { error: words(String((e as Error).message), key) };
     }
-    if (x.status === 200) return { json: JSON.parse(x.body) as Json };
+    if (x.status === 200) {
+      // kept before anything is made of it; a disk that will not take it
+      // does not lose the answer in hand
+      await keep?.put(r.runKey!, payload, x.body).catch((e) =>
+        console.error(`[model] an answer could not be kept: ${String(e)}`));
+      return { json: JSON.parse(x.body) as Json };
+    }
     if (FAULTS.has(x.status) && faults < FAULT_TRIES && !r.signal.aborted) {
       await sleep(waitSec(Number(x.headers["retry-after"]), faults++) * 1000);
       continue;

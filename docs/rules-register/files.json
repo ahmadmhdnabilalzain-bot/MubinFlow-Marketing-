@@ -36173,6 +36173,21 @@
    ]
   },
   {
+   "id": "packages/queue/src/kept-answers.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** A file that is there and cannot be read: the run ",
+    "waits; it is never"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/queue/src/lease.ts",
    "rules": 1,
    "kinds": "all",
@@ -36247,7 +36262,7 @@
   },
   {
    "id": "packages/queue/src/settle.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// What a finished run leaves behind is never lost to a ",

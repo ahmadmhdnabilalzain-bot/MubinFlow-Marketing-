@@ -9,7 +9,7 @@ import { reserveBudget, settleBudget, DEFAULT_DAILY_MICROS } from
 import {
   complete, fail, heartbeat, hold, putBack,
 } from "./lease";
-import { settled } from "./settle";
+import { owedEnd, type Owed } from "./settle";
 import { tell } from "./tell";
 import { refund, reserve, slowDown, type Reserved, type Want } from
   "./limits";
@@ -41,6 +41,8 @@ export interface Handler {
    * so or its worker went silent too often: the one place that can
    * still write the unit's result for whoever waits on it. */
   gaveUp?(u: Unit, cause: string): Promise<void>;
+  /** Told once a unit's end is written and it will not run again. */
+  ended?(u: Unit): Promise<void>;
 }
 
 /** The payment gate's answer for a unit that would spend. */
@@ -52,17 +54,22 @@ export type ExecDeps = {
   maySpend?: (u: Unit) => Promise<SpendAnswer>;
   /** Told when a unit fails for good, with the cause, to alert. */
   onStopped?: (u: Unit, cause: string) => Promise<void>;
+  /** Told of a unit that has run and whose end cannot be written. */
+  onStuck?: (u: Unit, cause: string) => Promise<void>;
   db: SqlRunner; now: Clock; handlers: Record<string, Handler>;
   settings?: QueueSettings; budgetFallback?: number;
   /** How long to wait before a write is tried again. */
   sleep?: (ms: number) => Promise<void>;
+  /** Takes an end that could not be written, to try it later: the
+   * unit's slot is then free. Without it the run waits for the write. */
+  later?: (end: Owed) => void;
   /** Starts a heartbeat for a unit; returns the way to stop it. */
   beat?: (u: Unit) => () => void;
 };
 
 /** What happened to a unit, for the caller's tally. */
 export type Executed = "done" | "failed" | "retry" | "put-back" | "held"
-| "lost";
+| "lost" | "owed";
 
 async function takeAll(d: ExecDeps, needs: Need[]):
 Promise<{ got: { n: Need; r: Extract<Reserved, { ok: true }> }[];
@@ -141,9 +148,8 @@ async function finish(d: ExecDeps, u: Unit, h: Handler, plan: Plan,
     out = { ok: false, retryable: true,
       cause: e instanceof Error ? e.message : "threw" };
   }
-  const used = out.ok ? out.used : undefined;
-  const written = await settled(d, u, async (tx) => {
-    await giveBack({ ...d, db: tx }, got, used);
+  return settle(d, u, h, out, stop, async (tx) => {
+    await giveBack({ ...d, db: tx }, got, out.ok ? out.used : undefined);
     if (plan.costCeilingMicros > 0) {
       // the day it was reserved on; the real cost, over the figure too (4ys)
       await settleBudget(tx, u.client, day, plan.costCeilingMicros,
@@ -156,13 +162,36 @@ async function finish(d: ExecDeps, u: Unit, h: Handler, plan: Plan,
     return out.ok ? complete(tx, d.now, u, out.result)
       : fail(tx, d.now, u, out.cause, out.retryable ?? false, s);
   });
-  // the lease is held until the end is written
-  stop?.();
-  if (!written) return "lost";
-  if (out.ok) return "done";
-  if (out.retryable && u.attempts <= s.retryMs.length) return "retry";
-  await stopped(d, u, out.cause);
-  return "failed";
+}
+
+const pause = (ms: number) => new Promise<void>((f) => setTimeout(f, ms));
+
+/** Writes a run's end, now or later, and does what follows a written
+ * one. The lease is held until then. */
+async function settle(d: ExecDeps, u: Unit, h: Handler, out: Outcome,
+  stop: (() => void) | undefined,
+  write: (tx: SqlRunner) => Promise<boolean>): Promise<Executed> {
+  const s = d.settings ?? QUEUE_DEFAULTS;
+  let how: Executed = "lost";
+  const clear = () => h.ended?.(u).catch((e) =>
+    console.error(`[queue] unit ${u.id} is not cleared: ${String(e)}`));
+  const end = owedEnd(d, u, write, async (written) => {
+    stop?.();
+    if (!written) return;
+    if (out.ok) how = "done";
+    else if (out.retryable && u.attempts <= s.retryMs.length) how = "retry";
+    else how = "failed";
+    if (how !== "retry") await clear();
+    if (how === "failed" && !out.ok) await stopped(d, u, out.cause);
+  });
+  if (await end.attempt()) return how;
+  if (d.later) {
+    d.later(end);
+    return "owed";
+  }
+  do await (d.sleep ?? pause)(Math.max(0, end.nextAt - d.now()));
+  while (!await end.attempt());
+  return how;
 }
 
 /** A unit ended as failed: its handler writes what it must and the team

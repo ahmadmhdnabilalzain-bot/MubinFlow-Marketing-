@@ -25,7 +25,7 @@ import { wiringOf } from "./runner-wiring";
 import type { RunnerWiring } from "./runner-steps";
 import { serviceHost } from "./service-host";
 import { MARKETING_OPERATOR_BOOKS } from "@payroll/marketing/marketing";
-import { unitStopped } from "./stopped";
+import { unitStopped, unitStuck } from "./stopped";
 
 const MIN = 60_000;
 
@@ -91,7 +91,7 @@ export async function serveWorker(h: ProdHost, signal: AbortSignal,
     runWorker({ db: h.db, now, handlers: h.queue.handlers, id,
       slots: h.config.queue.slots, idleMs: h.config.queue.idleMs,
       budgetFallback: h.config.queue.dailyBudgetMicros,
-      onStopped: unitStopped(h),
+      onStopped: unitStopped(h), onStuck: unitStuck(h),
       maySpend: spendGates(h.ports.store, now).unit,
       settings: h.queue.settings, beat: intervalBeat(h.db, now,
         h.queue.settings) }, signal),

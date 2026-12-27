@@ -17,7 +17,7 @@ import { QUEUE_DEFAULTS } from "./types";
 const TAKE = `
 with run as (
   select client, kind, count(*) n from queue_units
-  where state = 'running' group by client, kind),
+  where state = 'running' and not end_owed group by client, kind),
 per_client as (select client, sum(n) n from run group by client),
 cand as (
   select distinct on (u.client, u.priority)
@@ -37,6 +37,7 @@ pick as (
   limit 1),
 taken as (
   update queue_units set state = 'running', attempts = attempts + 1,
+    end_owed = false,
     lease_token = $5, lease_owner = $6, lease_until_ms = $7,
     started_ms = coalesce(started_ms, $1)
   where id = (select id from queue_units
