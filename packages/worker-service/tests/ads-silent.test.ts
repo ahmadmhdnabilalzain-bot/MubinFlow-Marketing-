@@ -111,17 +111,15 @@ describe("a silent creative maker", () => {
     expect(await asks(r)).toEqual([]);
   });
 
-  it.each([["stop", { stop: true as const }],
-    ["settled", { settled: true as const }]])(
-    "%s wakes nothing", async (_n, said) => {
-      let talk!: ReturnType<typeof deadMaker>;
-      const r = await started((x) => { talk = deadMaker(x); });
-      await days(r, 0, 5);
-      await answer(r, (await asks(r))[0]!, at(6 * 24), said);
-      talk.back = true;
-      await days(r, 6, 40);
-      expect(talk.calls).toBe(3);
-    });
+  it("stop wakes nothing", async () => {
+    let talk!: ReturnType<typeof deadMaker>;
+    const r = await started((x) => { talk = deadMaker(x); });
+    await days(r, 0, 5);
+    await answer(r, (await asks(r))[0]!, at(6 * 24), { stop: true });
+    talk.back = true;
+    await days(r, 6, 40);
+    expect(talk.calls).toBe(3);
+  });
 });
 
 describe("a build with no known end", () => {

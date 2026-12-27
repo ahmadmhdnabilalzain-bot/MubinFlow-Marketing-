@@ -12,11 +12,13 @@ import {
 import {
   AnswerLost, StartRefused, type AdsBuildAnswer, type AdsBuilt,
   type AdsCampaignPort,
-  type AdsCreative, type AdsMend, type AdsMoneyApproval,
+  type AdsCreative, type AdsDates, type AdsMend, type AdsMoneyApproval,
+  type AdsRedated,
   type AdsPlatform, type AdsPlatformPlan, type ServiceRecords,
 } from "@payroll/marketing-worker-service";
 import type { MarketingAdsForm } from "@payroll/contract";
 import { findByName } from "./ads-zernio-find";
+import { BUILT, keepDates, move, REDATES } from "./ads-zernio-redate";
 import { planFault } from "./ads-ports-meta";
 import { ZERNIO_PLATFORM } from "./ads-run-door";
 import { partsOf } from "./ads-zernio-parts";
@@ -25,7 +27,7 @@ export { bodyOf } from "./ads-zernio-words";
 
 export const ZERNIO_WRITERS = ["meta", "tiktok", "youtube",
   "snapchat", "linkedin", "x", "reddit"] as const;
-const BUILT = "ads-zernio-built", SENT = "ads-zernio-send";
+const SENT = "ads-zernio-send";
 /** The service remembers a key for about a day: an unclear create is
  * sent again only well inside that, never after. [judgment] */
 export const RESEND_HOURS = 12;
@@ -49,8 +51,9 @@ export type ZernioPortDeps = { key: string; http: Http;
   Promise<string | undefined>;
   /** The client's own business name and website. */
   business(client: string): Promise<{ name: string; site?: string }> };
-type Record_ = { order: string; platform: AdsPlatform; endDate: string;
-  running?: boolean };
+export type Record_ = { order: string; platform: AdsPlatform; endDate: string;
+  /** The ad account it is in. */
+  ref?: string; running?: boolean };
 
 const no = (why: string, mend?: AdsMend): AdsBuildAnswer =>
   ({ ok: false, why, ...(mend ? { mend } : {}) });
@@ -243,7 +246,7 @@ Promise<AdsBuildAnswer> {
       ...(also.retry ? { retry: true } : {}) };
   }
   await d.records.put(BUILT, `${client}/${sent.id}`,
-    { order, platform: x, endDate } satisfies Record_);
+    { order, platform: x, endDate, ref: p.accountRef } satisfies Record_);
   return { ok: true, built: { platform: x, campaignId: sent.id,
     status: "paused", dailyAed: p.dailyAed, totalAed: p.totalAed,
     dailyOnly: true } };
@@ -277,6 +280,11 @@ export function zernioCampaignPort(d: ZernioPortDeps, x: AdsPlatform):
 AdsCampaignPort {
   return {
     looksFirst: true,
+    keepDates: (client, _order, built, to) =>
+      keepDates(d, client, built, to),
+    ...((REDATES as readonly string[]).includes(x) ? { redate: (
+      client: string, _order: string, built: AdsBuilt, to: AdsDates) =>
+      move(d, client, built, to) } : {}),
     build: (client, order, p, creatives) =>
       build(d, x, client, order, p, creatives),
     start: (client, _order, built, approval, intent) =>
