@@ -4,6 +4,7 @@
 // kept where that step looks, so no page is paid for twice.
 import fs from 'node:fs';
 import path from 'node:path';
+import { keptJson } from './needed-file.mjs';
 import { factsOf, factsProblems } from './site-facts.mjs';
 import { copyFacts, writePage } from './site-copy-doc.mjs';
 import { editFiled } from './copy-edits.mjs';
@@ -36,8 +37,9 @@ export function pageProblems(order, facts, names) {
  * and the pages not named stay as filed. */
 export async function writeInTurn(names, one, file) {
   const done = [];
-  const kept = fs.existsSync(file)
-    ? JSON.parse(fs.readFileSync(file, 'utf8')).pages : [];
+  // docs/ lies in the order's folder, where the row is filed
+  const kept = keptJson(file, 'filed copy pages',
+    { dir: path.dirname(path.dirname(file)) })?.pages ?? [];
   for (const name of names) {
     const page = await one(name);
     done.push(page);

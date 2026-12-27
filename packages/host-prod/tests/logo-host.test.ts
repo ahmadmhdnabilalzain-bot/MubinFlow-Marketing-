@@ -21,7 +21,9 @@ const floor = Object.fromEntries(Object.entries({
 }).map(([k, value]) => [k, { value }]));
 
 const hostWith = (chat: unknown) => ({ ports: {
-  store: { get: async (_c: string, kind: string, id: string) =>
+  // nothing of consent on record: nothing the client said refuses a file
+  store: { list: async () => ({ ok: true, records: [] }),
+    get: async (_c: string, kind: string, id: string) =>
     kind === "intake-chat" && id === marketingChatKey("cafe",
       "logo-identity") && chat ? { ok: true, record: chat }
       : { ok: false } },
@@ -35,7 +37,9 @@ const chat = (uploads: unknown[]) => ({ floor, sector: "hospitality",
 describe("the makers' facts on the host", () => {
   it("come from the intake, with the rival logos", async () => {
     const got = await sheetOfIntake(hostWith(chat([
-      { name: "rival.png", ref: "f1", field: "rivalLogos" },
+      { name: "rival.png", ref: "f1", field: "rivalLogos",
+        // looked at: a file never looked at goes to no road
+        look: { privateData: false, face: false, child: false } },
       { name: "menu.pdf", ref: "f2" }])), "cafe");
     expect(got.ok).toBe(true);
     if (got.ok) {

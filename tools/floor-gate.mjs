@@ -20,6 +20,7 @@ import 'tsx';
 import { OWNER_ONLY } from './lib/judge-by.mjs';
 import fs from 'node:fs';
 import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
+import { floorRow } from './lib/floor-row.mjs';
 import { holdRuled, orderFileOf, underOrder }
   from './lib/floor-hold.mjs';
 import { held } from './lib/talk-ruling.mjs';
@@ -186,8 +187,11 @@ export async function main(argv, d = {}) {
       fs.readFileSync(a.order, 'utf8')));
   }
   const order = orderFileOf(a);
-  const v = await underOrder(order, () => floorVerdict(a, d));
-  finish(a, order ? { ...v, orderFile: order } : v);
+  // a thrown call ends the command with its one row
+  await floorRow(a, async () => {
+    const v = await underOrder(order, () => floorVerdict(a, d));
+    finish(a, order ? { ...v, orderFile: order } : v);
+  });
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

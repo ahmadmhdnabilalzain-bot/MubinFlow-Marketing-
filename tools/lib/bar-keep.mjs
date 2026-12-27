@@ -1,5 +1,6 @@
 // What the bar test already paid for is kept by the hash of the model,
 // the prompt and the bytes judged: the same question is not bought twice.
+import { keptJson } from './needed-file.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -17,9 +18,8 @@ export function keptAsk(dir, ask, good = () => true) {
   if (!dir) return ask;
   return async (q) => {
     const file = path.join(dir, `${keyOf(q).slice(0, 32)}.json`);
-    if (fs.existsSync(file)) {
-      return { ...JSON.parse(fs.readFileSync(file, 'utf8')), costUsd: 0 };
-    }
+    const had = keptJson(file, 'kept reference answer', { dir });
+    if (had !== null) return { ...had, costUsd: 0 };
     const r = await ask(q);
     if (good(r)) {
       fs.mkdirSync(dir, { recursive: true });

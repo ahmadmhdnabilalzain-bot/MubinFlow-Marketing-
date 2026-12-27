@@ -93,6 +93,12 @@ function postsOf(l: Loaded, a: Audience, today: string,
   }).sort((x, y) => x.postedAt < y.postedAt ? 1 : -1);
 }
 
+/** The kinds of alarm a client may see: those about their own figures.
+ * Any other kind is the team's, a new one included until listed. */
+const CLIENT_KINDS = new Set(["post-behind", "week-behind",
+  "days-not-read", "grant-lapse", "spend-pace", "spend-daily-cap",
+  "spend-lifetime-cap", "spend-cost-rise", "spend-no-conversions"]);
+
 function alarmOf(m: MarketingAlarm, a: Audience, now: string,
   rivals: string[]): AlarmCard {
   const words = clean(a, m.clientWords, rivals) ?? "";
@@ -130,7 +136,9 @@ function readingRows(l: Loaded, today: string): ReadingRow[] {
 /** The whole figures view of one client for one audience. */
 export function buildFigures(l: Loaded, a: Audience, today: string,
   now: string, span: Span): FiguresView {
-  const alarms = l.alarms.map((m) => alarmOf(m, a, now, l.rivals))
+  const alarms = l.alarms
+    .filter((m) => a === "operator" || CLIENT_KINDS.has(m.kind))
+    .map((m) => alarmOf(m, a, now, l.rivals))
     .sort((x, y) => x.raisedAt < y.raisedAt ? 1 : -1);
   return { today, span, alarms,
     targets: l.rows.map((r) => targetCard(r, l, today, span)),

@@ -13,11 +13,19 @@ function seams(log) {
       return /nano/.test(model) ? { images: [{ url: "https://x/p.png" }] }
         : { model_glb: { url: "https://x/m.glb" } }; },
     get: async (url) => { log.push(`get:${url.split("/").pop()}`);
-      return Buffer.from(url); },
+      return glb(url); },
   };
 }
 
 // turned (24 December): no draft is bought; one picture and one mesh
+/** A whole model file, as far as its header says, ending in its name. */
+function glb(name) {
+  const head = Buffer.alloc(12);
+  head.write("glTF");
+  head.writeUInt32LE(12 + name.length, 8);
+  return Buffer.concat([head, Buffer.from(name)]);
+}
+
 const views = async () => [{ name: "f1.png", bytes: Buffer.from("v") }];
 
 test("sheet, review on Opus, adjusted, then one picture and mesh",

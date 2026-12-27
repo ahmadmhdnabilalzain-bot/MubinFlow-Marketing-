@@ -19,7 +19,7 @@ beforeAll(() => injectGate(openGate()));
 const audio: any = { bytes: new Uint8Array([1]), mime: "audio/mpeg",
   name: "a.mp3" };
 const ctx = (http: any, jobs: string): any => ({ client: CLIENT, key: "k",
-  http, jobs, timeoutMs: 100, sleep: async () => {}, planId: "p",
+  http, jobs, timeoutMs: 100, sleep: async () => {}, planId: "p", work: "piece",
   ceilings: {}, references: [], filmDelivery: "inline" });
 const film = (jobs: string) => path.join(jobs, "in.mov");
 

@@ -2,6 +2,7 @@
 //   node tools/team-release.mjs "<matter>" --words "<answer>" [--by <seat>]
 // The talk on the row's own file is opened with the words, and the row goes.
 // `--close` takes away a row whose talk is on no file any more.
+import 'tsx';
 import { parseArgs } from 'node:util';
 import { toolCommand } from './lib/hand-in.mjs';
 import { closeLostRow, releaseTeamRow } from './lib/talk-release.mjs';

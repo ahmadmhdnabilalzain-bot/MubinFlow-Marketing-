@@ -5,6 +5,10 @@
 // gates: a built site not yet approved, rounds left, one request for
 // each confirmed message, and a confirmation only of what was said
 // back. The form on the job page comes to the same recording function.
+import { marketingPictureNames } from "./consent-pictures";
+import { marketingReadSaid, type MarketingSecondSeat }
+  from "./consent-said";
+import type { MarketingDeclared } from "@payroll/contract";
 import { marketingEarlierTalks } from "./intake-chat-history";
 import { marketingCardRefusal } from "./card-words";
 import { marketingUnread } from "./common";
@@ -24,11 +28,15 @@ import {
   marketingRequestRoutingOpen, MARKETING_OUTSIDE_ORDER,
 } from "./job-request-routing";
 import { marketingAdjustmentAsked } from "./job-delivery";
-import { marketingWords, marketingWordTurns } from "./chat-words";
+import {
+  marketingSaidFor, marketingWords, marketingWordTurns,
+} from "./chat-words";
 import { marketingChatClean } from "./intake-chat-fields";
 
 /** What the agent is given at each turn. */
 export type MarketingAdjustAgentInput = {
+  /** Pictures of theirs: `consent` speaks of every one. */
+  pictures?: string[] | undefined;
   /** The client's other talks, their own words (5bz). */
   earlier?: string | undefined;
   turns: { from: "client" | "agent"; text: string }[];
@@ -49,13 +57,16 @@ export type MarketingAdjustAgentTurn = { say: string;
   points?: { target: string; change: string; kind?: string | undefined }[]
   | undefined; confirmed?: boolean | undefined;
   /** The client dropped the pending request. */
-  withdrawn?: boolean | undefined };
+  withdrawn?: boolean | undefined;
+  consent?: MarketingDeclared | undefined };
 export type MarketingAdjustAgent =
   (i: MarketingAdjustAgentInput) => Promise<MarketingAdjustAgentTurn>;
 
 type Ports = Pick<MarketingPorts, "store" | "clock">;
 export type MarketingAdjustChatDeps = { ports: Ports;
   agent: MarketingAdjustAgent; tries?: number;
+  /** Reads the client's words alone, for consent. */
+  second?: MarketingSecondSeat | undefined;
   /** The record already holds these words (a turn tried again): they
    * are not written a second time (5bz). */
   heard?: boolean;
@@ -81,6 +92,13 @@ type Route = { route: "revision" | "request-routing"; reason?: string };
 /** The code's judgement of one turn: why it is refused, or the route
  * its request takes (LEDGER 4qr): a revision round when the
  * feedback is clear and workable, else a paid new order. */
+/** The client's own words of the message that asked the change. */
+function askedIn(st: MarketingAdjustChat, at: string | undefined) {
+  const words = st.turns.filter((x) => x.from === "client" && x.at === at)
+    .map((x) => x.text).join(" ");
+  return words ? marketingSaidFor(words) : undefined;
+}
+
 function judge(t: MarketingAdjustAgentTurn, pending: string | undefined,
   delivered: readonly string[], left: number): string | Route | null {
   const say = marketingWords(t.say);
@@ -150,8 +168,16 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
       : { client, jobNumber: job, turns: [] };
     const st: MarketingAdjustChat = { ...base,
       turns: d.heard ? base.turns : [...base.turns, ...said] };
-    if (no) return used(st, had.ok ? had.version : null, at);
-    return advance(st, had.ok ? had.version : null, by, at, left);
+    let version = had.ok ? had.version : null;
+    if (!d.heard) {
+      // on file before anything reads it
+      const w = await save(st, version);
+      if (w) return w;
+      const now = await store.get(client, "adjust-chat", job);
+      version = now.ok ? now.version : version;
+    }
+    if (no) return used(st, version, at);
+    return advance(st, version, by, at, left);
   }
 
   /** A third request is not taken as a round (LEDGER 4qr): the client
@@ -177,6 +203,7 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
         .at(-1)?.text);
     for (let n = 0; n < (d.tries ?? 3); n++) {
       const t = await d.agent({ ...(earlier ? { earlier } : {}),
+        pictures: await marketingPictureNames(d.ports, st.client),
         turns: st.turns.map((x) => ({ from: x.from,
         text: x.text })), pending: st.pending?.request,
       roundsLeft: left,
@@ -190,6 +217,10 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
       const j = judge(t, st.pending?.request,
         d.delivered ?? MARKETING_WEBSITE_PARTS, left);
       if (typeof j === "string") { notice = j; continue; }
+      await marketingReadSaid({ ...d.ports, second: d.second },
+        { client: st.client, chat: `adjust-chat/${st.jobNumber}`, at: at,
+          words: st.turns.filter((x) => x.from === "client").at(-1)?.text
+            ?? "", first: t.consent });
       return conclude(st, version, t, j, by, at);
     }
     const held: MarketingAdjustChat = { ...st,
@@ -225,7 +256,8 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
         say += ` ${line}`;
       } else {
         const r = await marketingAdjustmentAsked(env, st.client,
-          st.jobNumber, by, st.pending.request, d.rounds);
+          st.jobNumber, by, st.pending.request, d.rounds, undefined,
+          askedIn(st, st.pending.at));
         if (!r.ok) return r;
         round = r.round;
         const l = marketingRoundLine(r.round);

@@ -253,8 +253,7 @@
     "tools/lib/made-talk.mjs",
     "tools/lib/talk-quiet.mjs",
     "tools/lib/gen-loop-make.mjs",
-    "tools/lib/gen-loop.mjs",
-    "tools/talk-probes/make-judge-take.mjs"
+    "tools/lib/gen-loop.mjs"
    ]
   },
   {
@@ -1188,6 +1187,10 @@
     "files": ["tools/talk-probes/forever.mjs"]
    },
    {
+    "why": "make-judge walked to its end: the real loop, stand-in seats",
+    "files": ["tools/talk-probes/make-judge-take.mjs"]
+  },
+  {
     "why": "asks a judge again through the caller's own door",
     "files": ["tools/lib/unread-ask.mjs",
       "tools/lib/social-order-judge.mjs", "tools/judge-walk-testkit.mjs"]
@@ -1279,6 +1282,7 @@
     "packages/intake-reader/src/sdk-see.ts",
     "packages/runner/src/sdk-session.ts",
     "tools/lib/bar-keep.mjs",
+    "tools/lib/paid-pictures.mjs",
     "tools/lib/cache-check-live.mjs",
     "tools/lib/cache-check-static.mjs",
     "tools/lib/call-size.mjs",
@@ -1473,6 +1477,8 @@
     "tools/talk-probes/app-look.mjs",
     "tools/talk-probes/comment-reading.mjs",
     "tools/talk-probes/copy-review.mjs",
+    "tools/talk-probes/ruled-app-judging.mjs",
+    "tools/talk-probes/ruled-copy-command.mjs",
     "tools/talk-probes/document-sheet.mjs",
     "tools/talk-probes/film-seats.mjs",
     "tools/talk-probes/page-review.mjs",

@@ -90,7 +90,7 @@ async function close(talks, id, o, save, at) {
 }
 
 /** Why the talk still holds the matter; undefined where it does not. */
-const stays = (t) => (held(t) || failing(t)
+export const stays = (t) => (held(t) || failing(t)
   || (t.state !== 'confirmed' && (ruled(t) || t.state !== 'open'))
   ? talkProblems([t])[0] : undefined);
 

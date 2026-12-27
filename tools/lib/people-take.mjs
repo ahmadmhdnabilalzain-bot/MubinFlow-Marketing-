@@ -1,6 +1,7 @@
 // One take through the five-step loop (LEDGER 4ty): draft (small),
 // review, adjust, final.
 import { createHash } from 'node:crypto';
+import { placeNow } from './paid-place.mjs';
 import { unbanned } from './people-brief.mjs';
 import { ROLES } from './people-cast.mjs';
 import { meteredAsk } from './people-read.mjs';
@@ -39,10 +40,12 @@ export async function takeOf(o, { task, uploads, people = true,
     if (got.stored) open.push(got.stored);
     return { content: got.bytes, files: [{ name: 'picture.png',
       bytes: got.bytes }], note: 'the picture', costUsd: got.costUsd,
-    model, route: 'fal' };
+    model, route: 'fal', paidRecords: got.paidRecords };
   };
   const r = await generateWith({ id: `${job}:people`, kind: 'picture',
     service: 'social', madeBy: 'gateway', premakeConfig: d.premake, task,
+    // the next take of a place is new work, whatever its words
+    place: placeNow(),
     people, model, edit: uploads.length > 0, planCheck: d.planCheck,
     // the role words of the references stand in the reviewed prompt, and
     // a banned word goes back to the writer: code edits nothing after

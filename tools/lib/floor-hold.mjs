@@ -20,7 +20,7 @@ import { goesOn } from './talk-state.mjs';
 const shelfOf = (out) => talkShelf(path.dirname(path.resolve(out)));
 
 /** The held row of the job, filed once a talk. */
-function tell(a, t) {
+export function standRow(a, t) {
   const root = a.root ?? process.env.MF_JOBS_ROOT;
   if (!root || !a.job) {
     console.log('  no jobs folder: the held row is not filed');
@@ -44,7 +44,8 @@ function fileRow(file, a, t) {
     at: new Date().toISOString() });
   // the release opens the talk by the verdict file (talk-release.mjs)
   // the order's clock asks a silent talk again (held-sweep.mjs)
-  const quiet = silentHeld(t)
+  // or one a stopped run left short of its confirmations
+  const quiet = silentHeld(t) || !held(t)
     || (t.ruler !== undefined && !t.turns.some((x) => x.kind === 'ruling'));
   writeList(file, [...rows, { ...row, verdict: path.resolve(a.out),
     ...(quiet && { clock: true }) }]);
@@ -55,7 +56,7 @@ function fileRow(file, a, t) {
  * else the ruling for the maker of the next piece. */
 export function holdRuled(a, talk) {
   const t = shelfOf(a.out).get(talk.id) ?? talk;
-  if (held(t)) return tell(a, t);
+  if (held(t)) return standRow(a, t);
   // no longer held, so its row goes; a stopped ruling keeps it
   const root = a.root ?? process.env.MF_JOBS_ROOT;
   if (t.stopped === undefined && root && a.job) {

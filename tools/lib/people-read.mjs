@@ -2,6 +2,7 @@
 // model, a small Claude seat says, in a fixed shape and in any language,
 // whether it asks for a person and whether anyone could be under 21.
 // Unclear or no answer counts as refused. Kept per prompt.
+import { keptJson } from './needed-file.mjs';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -98,8 +99,8 @@ export function makeReader({ job, dir, ask }) {
     const word = youngWord(words);
     const k = sha(words);
     const f = fileOf(k);
-    let got = f && fs.existsSync(f) ? JSON.parse(fs.readFileSync(f))
-      : await askReading(seat, words);
+    const had = f ? keptJson(f, 'kept age reading', { dir }) : null;
+    let got = had ?? await askReading(seat, words);
     if (got && f) {
       fs.mkdirSync(path.dirname(f), { recursive: true });
       fs.writeFileSync(f, JSON.stringify(got));

@@ -95,6 +95,8 @@ test('who the walk still waits for, printed for the merge', (t) => {
   const waiting = [...Object.keys(WAITS), ...Object.keys(WAITS_UNFED)];
   t.diagnostic(`WAITING: ${waiting.join(', ') || 'none'}`);
   t.diagnostic(`NOT FED: ${Object.keys(UNFED).length}`);
+  assert.deepEqual(Object.keys(WAITS_UNFED).filter((n) => n in WAITS), [],
+    'a name waits in one list only');
   for (const [name, branch] of Object.entries(WAITS_UNFED)) {
     const file = fs.readFileSync(path.join(LIB, `${name}.mjs`), 'utf8');
     assert.ok(!file.includes('strict-answer.mjs'),
