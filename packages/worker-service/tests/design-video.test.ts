@@ -8,9 +8,9 @@ describe("a video whose design fails for ever", () => {
     "%s (%s): the other videos are made", async (form) => {
       const r = monthRig({ mix: MIX1, firstDay: "2026-12-28", plan: true });
       await r.tick();
-      const videos = (await r.state()).pieces
+      const videos = (await r.state())!.pieces
         .filter((p: { kind: string }) => p.kind === "reel");
-      const bad = videos.find((p: { form: string }) => p.form === form)!.id;
+      const bad = videos.find((p) => p.form === form)!.id;
       const made = r.ports.makeVideo!;
       r.ports.makeVideo = async (c, o, p, s) => {
         if (p.id === bad) {
@@ -23,7 +23,7 @@ describe("a video whose design fails for ever", () => {
           at: "" });
       }
       for (let h = 0; h < 40; h += 1) { r.hours(6); await r.tick(); }
-      const after = await r.state();
+      const after = (await r.state())!;
       const done = after.pieces.filter((p: { kind: string; files: string[] }) =>
         p.kind === "reel" && p.files.length > 0).map((p: { id: string }) =>
         p.id);

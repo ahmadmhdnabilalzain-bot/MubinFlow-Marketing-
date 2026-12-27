@@ -6,11 +6,18 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { BEAT_MS, tryLock, UNASKED_MS, withFile }
+import { BEAT_MS, faultRefresher, seenBy, tryLock, UNASKED_MS, withFile }
   from './lib/file-lock.mjs';
 
 const at = () => path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'fl-')),
   'x.lock');
+/** A watcher first looked `ms` ago and the stamp has not changed since. */
+const watched = (file, ms = UNASKED_MS + 1000) => {
+  assert.equal(tryLock(file), null);
+  const seen = JSON.parse(fs.readFileSync(seenBy(file), 'utf8'));
+  seen.at = String(BigInt(seen.at) - BigInt(ms) * 1000000n);
+  fs.writeFileSync(seenBy(file), JSON.stringify(seen));
+};
 const old = (file) => {
   const past = new Date(Date.now() - 10 * UNASKED_MS);
   fs.utimesSync(file, past, past);
@@ -58,8 +65,12 @@ for (const [name, mark] of [['another boot', { boot: 'another boot' }],
     const { pid } = spawnSync(process.execPath, ['-e', '']);
     fs.writeFileSync(file, JSON.stringify({ pid, host: os.hostname(), boot,
       ...mark }));
-    assert.equal(tryLock(file), null);
+    // however old its stamp looks, it is watched before it is judged
     old(file);
+    watched(file, UNASKED_MS - 5000);
+    assert.equal(tryLock(file), null);
+    fs.utimesSync(file, new Date(), new Date());
+    watched(file);
     assert.equal(typeof tryLock(file), 'function');
   });
 }
@@ -122,4 +133,44 @@ test('a kill inside the lock lets the next one in', () => {
   assert.equal(child.signal, 'SIGKILL');
   assert.ok(fs.existsSync(`${file}.lock`), 'the dead one left its lock');
   assert.equal(withFile(file, () => 'in'), 'in');
+});
+
+test('a jump of the watcher\'s clock takes no refreshed lock', (t) => {
+  const file = at();
+  // a holder that cannot be asked, its lock just refreshed
+  fs.writeFileSync(file, JSON.stringify({ pid: 1, host: 'elsewhere',
+    boot: 'another', space: 'pid:[1]' }));
+  const real = Date.now;
+  t.after(() => { Date.now = real; });
+  Date.now = () => real() + 2 * UNASKED_MS;
+  assert.equal(tryLock(file), null);
+});
+
+test('a write lock held through a long call is refreshed too', async () => {
+  const file = at().replace('.lock', '.json');
+  const lock = `${file}.lock`;
+  const url = new URL('./lib/file-lock.mjs', import.meta.url).href;
+  const holder = spawn(process.execPath, ['--input-type=module', '-e',
+    `import { withFile } from '${url}';
+    import { spawnSync } from 'node:child_process';
+    withFile(${JSON.stringify(file)}, () => {
+      process.stdout.write('held');
+      spawnSync('sleep', ['60']);
+    });`], { detached: true });
+  await new Promise((r) => holder.stdout.once('data', r));
+  old(lock);
+  await new Promise((r) => setTimeout(r, BEAT_MS + 3000));
+  assert.ok(Date.now() - fs.statSync(lock).mtimeMs < BEAT_MS);
+  process.kill(-holder.pid, 'SIGKILL');
+  await new Promise((r) => holder.once('exit', r));
+});
+
+test('a refresher that dies is started again for what is held', async () => {
+  const file = at();
+  const release = tryLock(file);
+  await faultRefresher();
+  old(file);
+  await new Promise((r) => setTimeout(r, BEAT_MS + 3000));
+  assert.ok(Date.now() - fs.statSync(file).mtimeMs < BEAT_MS);
+  release();
 });
