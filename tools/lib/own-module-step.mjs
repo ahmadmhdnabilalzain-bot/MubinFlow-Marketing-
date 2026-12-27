@@ -188,7 +188,7 @@ async function moduleTalk(run, first, kept) {
     faults = seen.faults.map((f) => `interaction: ${f}`);
     box.read = box.now.code;
     // the talk holds the reviewer's own reply, never a line of ours
-    return { settled: !faults.length, words: seen.reply };
+    return { settled: !faults.length, words: seen.reply, json: true };
   };
   const up = upSeats(meteredSay({ job: ctx.jobNumber, root: deps.jobsRoot,
     step: 'website-interaction-module', door: deps.ask ?? claudeAsk }),

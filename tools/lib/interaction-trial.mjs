@@ -199,7 +199,7 @@ export function trialOf(ctx, deps, plan) {
       if (got.unread) throw new Error(got.unread);
       faults = got;
       looked = !got.length;
-      return { settled: !got.length, words: got.reply };
+      return { settled: !got.length, words: got.reply, json: true };
     };
     // the ruled work was made again: one look says whether it passes
     const after = async () => ((await look1()).settled ? [] : [TEAM]);

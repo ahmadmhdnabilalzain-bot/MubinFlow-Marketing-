@@ -279,7 +279,9 @@ async function move(r, t, spec, at, file) {
   let v = await spec.read(t, t.answer);
   // a reply with no words of its own is asked once more
   if (typeof v?.settled === 'boolean' && spokenOf(v) === undefined) {
-    v = await spec.read(t, t.answer, { wordsWanted: true });
+    const more = await spec.read(t, t.answer, { wordsWanted: true });
+    // a reader of one call a run: what it gave is what there is
+    if (more !== LATER) v = more;
   }
   if (v === LATER) return LATER;
   if (typeof v?.settled !== 'boolean') {

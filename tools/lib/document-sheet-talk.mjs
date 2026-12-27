@@ -32,7 +32,7 @@ export async function sheetTalk(held, id, name, io) {
     const got = await io.check(held.sheet,
       again?.wordsWanted ? `\n\n${WORDS_AGAIN}` : '');
     points = pointsOf(got);
-    return { settled: clean(points), words: got.said };
+    return { settled: clean(points), words: got.said, json: true };
   };
   const say = seatSay(io.ask, 'document-sheet');
   // the ruling says what the sheet must still gain

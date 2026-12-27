@@ -187,7 +187,7 @@ async function ideaTalk({ talks, save, say, id, work, pick, said, more }) {
       a = await pick(offered,
         again?.wordsWanted ? `\n\n${WORDS_AGAIN}` : '');
       const n = pickOf(a, offered.length);
-      return { settled: n > 0, words: said() };
+      return { settled: n > 0, words: said(), json: true };
     },
     again: async () => {
       await renew('');

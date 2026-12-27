@@ -9,6 +9,9 @@ import { chooseViews } from './lib/screen-choice.mjs';
 
 const RULED = 'Name the price in dirhams.';
 const no = '{"settled":false,"words":"still open"}';
+// the checker's finding, `said` being its reply as it came
+const FOUND = { lost: ['a date'], wrong: [],
+  said: '{"lost":["a date"],"wrong":[]}' };
 const ruling = JSON.stringify({ stands: false, words: RULED });
 const have = '{"confirmed":true,"words":"I have it."}';
 const moves = (step) => (step === 'rule' ? ruling
@@ -21,7 +24,7 @@ async function sheet(change) {
   const held = { talks: jobTalks(), sheet: ['one'], save: async () => {} };
   const asked = [];
   const run = sheetTalk(held, 's/1', 'the file', {
-    check: async () => ({ lost: ['a date'], wrong: [], said: 'a date' }),
+    check: async () => FOUND,
     mend: async (_, text) => {
       asked.push(text);
       return change && text.includes(RULED) ? ['one', 'two'] : ['one'];
@@ -177,7 +180,7 @@ test('sheet: a run that dies after the mend still acts', async () => {
   held.save = dies(() => held.sheet.length === 2);
   let mends = 0;
   const run = () => sheetTalk(held, 's/1', 'the file', {
-    check: async () => ({ lost: ['a date'], wrong: [], said: 'a date' }),
+    check: async () => FOUND,
     mend: async (_, text) => (text.includes(RULED)
       ? (mends += 1, ['one', 'two']) : ['one']),
     keep: (raw) => raw,

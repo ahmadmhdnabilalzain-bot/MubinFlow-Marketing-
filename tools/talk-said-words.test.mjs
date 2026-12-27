@@ -13,21 +13,30 @@ import { LATER, settle } from './lib/talks.mjs';
 
 const at = () => '2026-12-01T08:00:00.000Z';
 
-function talk(replies) {
+// `json`: the seat was asked for one JSON object; `once`: a reader that
+// answers one call a run (approval-talks, rule-talks)
+function talk(replies, { json = true, settled, once = false } = {}) {
   const w = { asked: 0, talks: [] };
+  let spent = false;
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'said-'));
   fs.writeFileSync(path.join(dir, 'order.json'), '{"approvals":[]}');
   const spec = { id: 'sheet:1', channel: 'document-sheet',
     opener: 'account-manager', answerer: 'client-onboarding', about: 'x',
     answer: 'y', again: async () => LATER,
     read: async () => {
+      if (once && spent) return LATER;
+      spent = true;
       const reply = replies[Math.min(w.asked, replies.length - 1)];
       w.asked += 1;
-      return { settled: !reply.includes('"lost":["'), words: reply };
+      return { settled: settled ?? !reply.includes('"lost":["'), words: reply,
+        ...(json ? { json } : {}) };
     } };
   atHome(w.talks, { file: path.join(dir, 'order.json'), job: 'C-0001-J001' });
-  w.run = (minutes = 0) => settle(w.talks, spec,
-    () => new Date(Date.parse(at()) + minutes * 60_000).toISOString());
+  w.run = (minutes = 0) => {
+    spent = false;
+    return settle(w.talks, spec,
+      () => new Date(Date.parse(at()) + minutes * 60_000).toISOString());
+  };
   w.rows = () => (JSON.parse(fs.readFileSync(path.join(dir, 'order.json'),
     'utf8')).approvals ?? []).length;
   w.said = () => w.talks[0].turns.map((x) => x.text).join('\n');
@@ -113,6 +122,38 @@ test('words with brackets of their own are still words', async () => {
   await w.run();
   assert.equal(w.talks[0].state, 'confirmed');
 });
+
+const PLAIN = ['The {} placeholder is still on the page.',
+  'The section ["Why us"] reads well.', 'It reads {amount: AED 50}, keep it.',
+  'السعر {"50 درهم"} صحيح.', 'The tag {"a":1} is shown as text.'];
+
+test('plain words asked for: brackets inside them are text', async () => {
+  for (const reply of PLAIN) {
+    for (const settled of [true, false]) {
+      const w = talk([reply], { json: false, settled });
+      await w.run().catch(() => {});
+      assert.ok(w.said().includes(reply), `${reply} ${settled}`);
+      assert.ok(!w.talks[0].turns.some((x) => x.silent), reply);
+    }
+  }
+});
+
+for (const [what, reply] of [['EN', '{"a":1}'], ['AR', '{"رد":"لا"}']]) {
+  test(`${what}: a reader of one call a run keeps to the clock`, async () => {
+    for (const settled of [true, false]) {
+      const w = talk([reply], { json: false, once: true, settled });
+      const read = [];
+      for (const m of [0, 1, 2, 5, 9, 10, 11]) {
+        const was = w.asked;
+        await w.run(m);
+        if (w.asked > was) read.push([m, w.asked - was]);
+      }
+      assert.deepEqual(read, [[0, 1], [10, 1]]);
+      assert.equal(w.rows(), 1);
+      assert.ok(w.talks[0].turns.some((x) => x.silent && x.refusal));
+    }
+  });
+}
 
 test('a refusal needs no words: its points are its words', async () => {
   const w = talk(['{"lost":["the price"]}']);

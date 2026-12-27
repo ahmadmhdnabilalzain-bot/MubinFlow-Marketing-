@@ -194,7 +194,7 @@ async function reviewed(ask, ctx, c, plan, record, { keep, ...which }) {
     const review = { score, adjustments, reply: text.trim() };
     record.reviews.push(review);
     // the talk holds the reviewer's own reply, never a line of ours
-    return { settled: score >= P.PASS, words: review.reply };
+    return { settled: score >= P.PASS, words: review.reply, json: true };
   };
   const remake = async (ruling) => {
     const { adjustments } = record.reviews.at(-1);
