@@ -151,3 +151,18 @@ test('red only for what the machine lacks is not run', async () => {
   assert.deepEqual([only.status, more.status], ['NOT RUN', 'FAIL']);
   assert.match(only.why, /GitHub's run, job j/);
 });
+
+test('a held media case passes only when one go-on finishes it', () => {
+  const block = (title, sends, over, pieces, more = '') => `== ${title}\n`
+    + `${more}sends ${sends} places ${sends} over1 ${over} {}\n`
+    + 'delivered piece p1 motion approved\n'.repeat(pieces)
+    + 'open rows: 0\n';
+  const straight = block('straight', 21, 0, 3);
+  const went = 'went on: 1 held rows, 2 lost\n';
+  const one = (b) => judged('media', [straight + b])[1][0];
+  assert.equal(one(block('cut', 23, 2, 3, went)), true);
+  assert.equal(one(block('cut', 6, 0, 2, went)), false);
+  assert.equal(one(block('cut', 24, 3, 3, went)), false);
+  assert.equal(one(block('cut', 23, 2, 3,
+    'went on: 2 held rows, 2 lost\n')), false);
+});

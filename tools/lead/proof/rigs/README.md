@@ -23,6 +23,10 @@ a seed. Read in each report: `sends` equal to the straight count,
 `over1 0`, every piece approved, `open rows: 0`. The cut at a send keeps
 one row, for the answer that was lost.
 
+A case held on lost paid pictures gets one go-on on its one row. It
+passes only if that finishes every piece and the sends are the straight
+count plus exactly the lost pictures, each bought once more.
+
 `KILL_SEAT=<part of a place>` ends the run twice inside that seat call;
 `FAIL=shot` or `FAIL=voice` makes the seller refuse that send.
 

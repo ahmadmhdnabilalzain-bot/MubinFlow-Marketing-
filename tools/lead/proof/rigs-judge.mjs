@@ -23,7 +23,9 @@ function forty(text) {
   });
 }
 
-/** The four reports of one seed, held to its straight run. */
+/** The four reports of one seed, held to its straight run. A case held
+ * on lost pictures passes only if one row held it and one go-on finished
+ * it, buying exactly those pictures once more. */
 function seed(text) {
   const blocks = text.split(/^== /m).slice(1).map((b) => ({
     title: b.split('\n')[0],
@@ -32,14 +34,18 @@ function seed(text) {
     // approved ones only: a held piece is listed too
     pieces: (b.match(/delivered piece \S+ \S+ approved/g) ?? []).length,
     rows: +(/^open rows: (\d+)/m.exec(b)?.[1] ?? -1),
+    went: /^went on: (\d+) held rows, (\d+) lost/m.exec(b),
   }));
   const [first] = blocks;
   return blocks.map((b) => {
     const rows = /first submit/.test(b.title) ? 1 : 0;
-    const ok = b.sends === first.sends && b.over === 0 && b.pieces > 0
-      && b.pieces === first.pieces && b.rows >= 0 && b.rows <= rows;
+    const [held, lost] = b.went ? [+b.went[1], +b.went[2]] : [1, 0];
+    const ok = held === 1 && b.sends === first.sends + lost
+      && b.over === lost && b.pieces > 0 && b.pieces === first.pieces
+      && b.rows >= 0 && b.rows <= rows;
     return [ok, `${b.title}: ${b.sends} sends, ${b.over} twice, `
-      + `${b.pieces} pieces, ${b.rows} open rows`];
+      + `${b.pieces} pieces, ${b.rows} open rows`
+      + (b.went ? `; ${held} row held it, ${lost} lost, one go-on` : '')];
   });
 }
 

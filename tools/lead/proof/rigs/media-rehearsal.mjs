@@ -147,6 +147,26 @@ function heldRows(folder, say) {
   }
 }
 
+/** A person's one go-on on every held row, as the runner carries it. */
+async function goOn(folder, say) {
+  const { releasePiece } = await import('./social-held.mjs');
+  const files = fs.readdirSync(folder, { recursive: true }).map(String)
+    .filter((f) => /(^|\/)(held|order)\.json$/.test(f));
+  for (const f of files) {
+    const file = path.join(folder, f);
+    const v = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const rows = Array.isArray(v) ? v : v.approvals ?? [];
+    // the folder a list speaks for, as the runner reads it
+    const own = path.dirname(file);
+    const dir = path.basename(own) === 'people' ? path.dirname(own) : own;
+    for (const r of rows.filter((x) => x?.kind === 'held')) {
+      say(`  go-on: ${r.matter}`);
+      await releasePiece(dir, r.order,
+        { matter: r.matter, words: 'Go on.', by: 'operator' });
+    }
+  }
+}
+
 /** Whether the whole order was delivered; `say` takes each line. */
 export async function rehearse(say) {
   const folder = process.env.ORDER_DIR
@@ -158,6 +178,7 @@ export async function rehearse(say) {
   say('Posts and carousels are laid out per order (stand-in designer,');
   say('real renderer); the held design families are not used.');
   say('No publisher or social account is configured.');
+  if (process.env.PRESS) await goOn(folder, say);
   const run = await setup(folder, fakes, say);
   const rec = await drive(run, say);
   await report(run, rec, fakes, say);

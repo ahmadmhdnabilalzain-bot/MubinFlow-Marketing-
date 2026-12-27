@@ -51,11 +51,23 @@ new_order() {
   echo "$d"
 }
 
+rows() { grep -c '^ *ROW ' "$1"; }
+
+# held with a row and not finished: one go-on, then the run again
 report() { # <title> <order dir> <log name>
+  local log=$3 held lost
+  held=$(rows "$2/$log.log")
+  if [ "$held" -gt 0 ] && ! grep -q "^delivered true" "$2/$log.log"; then
+    lost=$(grep '^ *ROW ' "$2/$log.log" \
+      | grep -o '[0-9]* paid picture(s) lost' | awk '{s+=$1} END {print s+0}')
+    PRESS=1 run "$2" goon
+    log=goon
+  fi
   echo "== $1"
+  [ "$log" = goon ] && echo "went on: $held held rows, $lost lost"
   python3 -I "$RIG/tally.py" "$2/places.log"
-  grep "delivered piece" "$2/$3.log" | cut -c1-100
-  echo "open rows: $(grep -c '^ *ROW ' "$2/$3.log")"
+  grep "delivered piece" "$2/$log.log" | cut -c1-100
+  echo "open rows: $(rows "$2/$log.log")"
 }
 
 assets
