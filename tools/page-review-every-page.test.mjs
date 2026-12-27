@@ -49,11 +49,10 @@ test('eight changed pages, all right: every one was shown', async () => {
   const { done } = await run(file, 9, seats);
   assert.deepEqual(done, { ok: true });
   assert.deepEqual([...pagesIn(asks.flat())].sort(), PAGES);
-  for (const shown of asks) {
-    const views = new Set(shown.map((n) => /[\w.]+@\w+/.exec(n)?.[0])
-      .filter(Boolean));
-    assert.ok(views.size <= 6, [...views].join());
-  }
+  // full asks: only the last may have room left
+  assert.ok(asks.length > 1);
+  assert.deepEqual(asks.slice(0, -1).map((n) => n.length)
+    .filter((n) => n < 19 || n > 20), []);
 });
 
 /** Seats over `eightPages`: `say(names)` gives the reply to one ask. */
