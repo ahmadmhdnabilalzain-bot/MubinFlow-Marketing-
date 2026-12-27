@@ -1,3 +1,5 @@
+import { EventEmitter } from "node:events";
+import { PassThrough, Writable } from "node:stream";
 // Every line a client gets over 40 days, with its day, on the runner, the
 // queue and the worker service of the host; only the model and the network
 // are stand-ins. A rig to run by hand, not a test of the suite:
@@ -42,6 +44,19 @@ const SESSION = { run: async (r: any) => {
     usage: { inputTokens: 0, outputTokens: 0, cachedTokens: 0 } };
 } };
 
+/** A command that fails ends with a failed exit, as a real one does:
+ * one that never ends leaves its caller waiting for ever. */
+function failingSpawn() {
+  const p = Object.assign(new EventEmitter(), { stdout: new PassThrough(),
+    stderr: new PassThrough(), stdin: new Writable({
+      write(_b, _e, cb) { cb(); },
+      final(cb) {
+        p.stderr.end("our fault: the call broke"); p.stdout.end();
+        setImmediate(() => p.emit("close", 1)); cb();
+      } }) });
+  return p;
+}
+
 beforeAll(() => {
   // invented amounts for every service: the repository's table prices
   // the social packages only, and an unpriced order stops at payment
@@ -52,12 +67,12 @@ beforeAll(() => {
   process.env["MARKETING_PRICES_FILE"] = prices;
   // the model command: never the real process. It takes what it is given
   // to work from, as a seat does, and refuses to make anything
-  useSpawn(fakeSeat((m: string) => { asked += 1;
+  const answering = fakeSeat((m: string) => { asked += 1;
     if (MODE === "silent") return "";
-    if (MODE === "fault") throw new Error("our fault: the call broke");
     return m.includes("Say whether you received it")
       ? '{"settled":true,"words":"I work from it."}'
-      : "I cannot do this in this run."; }));
+      : "I cannot do this in this run."; });
+  useSpawn(MODE === "fault" ? failingSpawn : answering);
   vi.stubGlobal("fetch", async () => {
     throw new Error("no network in the weekly run");
   });
