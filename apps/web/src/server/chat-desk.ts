@@ -37,7 +37,7 @@ export type DeskEngine = {
     step: OnStep, by: string, wanted: Wanted): Promise<DeskSaid>;
   upload(client: string, service: string, text: string,
     files: { name: string; ref: string }[],
-    step: OnStep, wanted: Wanted): Promise<DeskSaid>;
+    step: OnStep, wanted: Wanted, by: string): Promise<DeskSaid>;
 };
 
 export type DeskDeps = { records: ServiceRecords; engine: DeskEngine;

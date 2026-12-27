@@ -59,15 +59,16 @@ describe("the roads to a payment", () => {
       .toEqual(["apps/web/src/app/checkout/[client]/actions.ts"]);
   });
 
-  // the module's billing charges a stored card: plan approval and top-up
-  // only, each behind the list (billing.ts `owes`)
+  // the module's billing charges a stored card for a top-up only, behind
+  // the list (billing.ts `owes`). The plan approval's charge is gone: a
+  // period is paid once, at the order's payment page (callback.ts)
   it("no further road charges a stored card", () => {
     expect(having(/marketingTake\(/)).toEqual([
       "packages/marketing/src/marketing/services/billing-charge.ts",
       "packages/marketing/src/marketing/services/billing.ts"]);
     const billing = text(
       "packages/marketing/src/marketing/services/billing.ts");
-    expect(billing.match(/marketingTake\(/g)).toHaveLength(2);
-    expect(billing.match(/await owes\(/g)).toHaveLength(2);
+    expect(billing.match(/marketingTake\(/g)).toHaveLength(1);
+    expect(billing.match(/await owes\(/g)).toHaveLength(1);
   });
 });

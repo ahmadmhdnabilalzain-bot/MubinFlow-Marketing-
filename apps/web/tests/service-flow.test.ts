@@ -73,11 +73,11 @@ describe("sign-up takes each of the five services", () => {
         expect(kinds).toContain(s);
       }
     });
-  it("still refuses a service that is coming, and an unknown one",
+  it("refuses a service we no longer sell, and an unknown one",
     async () => {
       const a = await w.w.flow.choose(CLIENT, "lean",
         { start: "2027-09-01", days: 30 }, "conversion");
-      expect(a).toMatchObject({ ok: false, code: "service-coming" });
+      expect(a).toMatchObject({ ok: false, code: "bad-service" });
       const b = await w.w.flow.choose(CLIENT, "lean",
         { start: "2027-09-01", days: 30 }, "nonsense");
       expect(b).toMatchObject({ ok: false, code: "bad-service" });
@@ -97,15 +97,31 @@ describe("one chat for each service", () => {
       const v = await chatView(ports, "demo-bakery", s);
       expect(v).toMatchObject({ service: s, order: `o-${s}` });
     }
-    const again = await chatAct(ports, peopleFor("logo-identity"),
-      { kind: "start", client: "demo-bakery", order: "o-2",
-        service: "logo-identity" });
-    expect(again).toMatchObject({ ok: false, code: "exists" });
+    const start = (order: string) => chatAct(ports,
+      peopleFor("logo-identity"), { kind: "start", client: "demo-bakery",
+        order, service: "logo-identity" });
+    // the same order's chat is not opened twice
+    expect(await start("o-logo-identity"))
+      .toMatchObject({ ok: false, code: "exists" });
+    // the same service bought again opens for the new order: what was
+    // said stays, and no other service's chat moves
+    const before = await chatView(ports, "demo-bakery", "logo-identity");
+    expect(await start("o-2")).toMatchObject({ ok: true });
+    const next = await chatView(ports, "demo-bakery", "logo-identity");
+    expect(next).toMatchObject({ order: "o-2", status: "open" });
+    expect(next?.turns.slice(0, before?.turns.length))
+      .toEqual(before?.turns);
+    expect(await chatView(ports, "demo-bakery", "website"))
+      .toMatchObject({ order: "o-website" });
+    // a reply in one service's chat is heard there and nowhere else
+    const turns = async (s: string) =>
+      (await chatView(ports, "demo-bakery", s))!.turns.length;
+    const was = [await turns("organic-social"),
+      await turns("logo-identity")];
     await chatAct(ports, peopleFor("organic-social"), { kind: "reply",
       client: "demo-bakery", text: "hello", service: "organic-social" });
-    expect((await chatView(ports, "demo-bakery", "organic-social"))?.turns
-      .length).toBeGreaterThan(
-      (await chatView(ports, "demo-bakery", "logo-identity"))!.turns.length);
+    expect(await turns("organic-social")).toBeGreaterThan(was[0]!);
+    expect(await turns("logo-identity")).toBe(was[1]);
   });
 });
 

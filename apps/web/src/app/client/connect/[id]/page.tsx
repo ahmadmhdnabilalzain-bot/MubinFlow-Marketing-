@@ -63,7 +63,8 @@ async function adsPage(id: string, order: string | undefined) {
       <h1 className="text-3xl font-semibold tracking-tight">
         {t("title", { p: ADS_PLATFORM_NAMES[id]! })}</h1>
       <p role="status" data-testid="after-payment"
-        className={WAITS}>{afterPayment(await getLocale())}</p>
+        className={`${WAITS} empty:hidden`}>
+        {afterPayment(await getLocale())}</p>
     </div>;
   }
   const button = await adsButton(id, order, seat.client);
@@ -162,7 +163,8 @@ export default async function Connect({ params, searchParams }:
         <Button type="submit" variant="outline" size="sm">
           {t("disconnect")}</Button></form>
     </Card> : !paid ? <p role="status" data-testid="after-payment"
-      className={WAITS}>{afterPayment(await getLocale())}</p>
+      className={`${WAITS} empty:hidden`}>
+      {afterPayment(await getLocale())}</p>
       : why ? <p role="status" data-testid="not-available"
       className="mt-4 rounded-2xl bg-warn-wash p-3 text-sm text-warn">
       {t("notAvailable")}</p>

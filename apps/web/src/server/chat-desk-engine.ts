@@ -50,8 +50,16 @@ type Files = { name: string; ref: string }[];
  * own copy; the first copy then goes. */
 async function upload(client: string, talk: string, text: string,
   files: Files, step: (s: Step) => void,
-  wanted: Wanted): Promise<DeskSaid> {
+  wanted: Wanted, by: string): Promise<DeskSaid> {
   const k: HostKit = await kit();
+  const n = talkName(talk);
+  // an order's own chat reads words, not files: the words go to it with
+  // the files' names, and the files stay kept for our team
+  if (n.kind !== "intake") {
+    const sent = `[files sent: ${files.map((f) => f.name).join(", ")}]`;
+    return orderChat(guardedKit(k, wanted), seatOf(client, by), n,
+      [text, sent].filter(Boolean).join("\n"), false);
+  }
   const read = [];
   for (const f of files) {
     const r = await k.ports.files.read(client, f.ref);

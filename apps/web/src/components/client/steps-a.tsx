@@ -123,7 +123,8 @@ export async function Platforms({ v }: { v: SetupView }) {
       </div>;
     })}
     {shut ? <p role="status" data-testid="after-payment"
-      className="text-sm text-ink-2">{afterPayment(await getLocale())}</p>
+      className="text-sm text-ink-2 empty:hidden">
+      {afterPayment(await getLocale())}</p>
       : null}
     {SIGNED.filter(open).map((p) => <Link key={p} href={`/client/connect/${p}`}
       data-testid={`connect-${p}`} className={"inline-flex min-h-11 "

@@ -247,7 +247,8 @@ async function plan(h: ProdHost, svc: Parameters<typeof answerPeople>[1],
     best.set(e.artifact, Math.max(best.get(e.artifact) ?? 0, e.version));
   }
   if (best.size === 0) { refusals.push("plan: no plan documents"); return 0; }
-  const paid = await pilotPay({ ports: h.ports } as never,
+  const paid = await pilotPay({ ports: h.ports,
+    host: { capabilities: h.capabilities } } as never,
     { client, period, people: { owner: OWNER } } as never,
     "2026-12-06T09:00:00.000Z");
   if (!paid.ok) { refusals.push(`pay ${paid.why}`); return 0; }

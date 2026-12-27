@@ -327,6 +327,10 @@ describe("ninety thousand characters in a chat", () => {
       { text: `api: ${long}` });
     expect(p.status, JSON.stringify(p.body)).toBe(200);
     expect(await kept("api: ")).toBe(true);
+    // the file sent just before reached the adjust chat by name
+    const g = await w.kit.ports.store.get(CLIENT, "adjust-chat", w.job);
+    expect(g.ok && g.record.turns.some((t) =>
+      t.text.includes("note.txt"))).toBe(true);
   });
   it("is kept whole in the intake chat", async () => {
     const st = w.kit.ports.store;

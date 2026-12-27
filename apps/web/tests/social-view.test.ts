@@ -66,7 +66,8 @@ beforeAll(async () => {
   olive = (await seatOfAccess(t.accessToken))!.seat;
   const rec = fileRecords(path.join(folder, "service"));
   await openSocialOrder(rec, { client: CLIENT, order: ORDER,
-    business: "Kestrel Bakery", count: 2, regulated: false });
+    business: "Kestrel Bakery", count: 2, regulated: false,
+      perPeriod: { static: 2, carousel: 0, motion: 0, cinematic: 0 } });
   await confirmSocialBrief(rec, CLIENT, ORDER, { business: "K",
     sector: "food", goals: "orders", tone: "warm", days: [] });
   await markSocialPaid(rec, CLIENT, ORDER, paymentRecord(ORDER,

@@ -69,6 +69,8 @@ const jobEnv = (ports: object) => ({ records: records(),
   host: { run: {}, ports: {
     notify: { put: async () => ({ ok: true }) },
     store: { get: async () => ({ ok: false }),
+      list: async () => ({ ok: true, records: [] }),
+      transaction: async () => ({ ok: false, code: "not-found" }),
       acquireRunLease: async () => ({ ok: true }),
       releaseRunLease: async () => ({ ok: true }) } } } }) as never;
 /** The client's messages go out, as the sending job does: silence is
@@ -88,7 +90,8 @@ describe("a social order's records", () => {
   it("date the brief, a silence approval and all approved", async () => {
     const r = records(), doors = stub();
     await openSocialOrder(r, { client: C, order: "o1", count: 3,
-      business: "Kestrel Bakery", regulated: false });
+      business: "Kestrel Bakery", regulated: false,
+      perPeriod: { static: 3, carousel: 0, motion: 0, cinematic: 0 } });
     await confirmSocialBrief(r, C, "o1", { business: "Kestrel Bakery",
       sector: "bakery", goals: "orders", tone: "warm", days: [] }, at(1));
     await markSocialPaid(r, C, "o1", { order: "o1", paid: true,

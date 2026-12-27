@@ -2,6 +2,7 @@
 // only where a paid order names that platform for that use. Every
 // sign-in page, return address and save asks here before anything is
 // sent to a platform or kept.
+import { marketingClientArabicLines } from "@payroll/contract";
 import { appLine } from "../lib/app-lines";
 import { agreedPlatforms } from "./agreed-platforms";
 import { moneyOf } from "./data/mine-money";
@@ -57,6 +58,11 @@ Promise<(platform: string) => boolean> {
   return (platform) => opens(names, platform);
 }
 
-/** What a client reads where a sign-in is not open. */
-export const afterPayment = (locale: string): string =>
-  appLine("app-setup", "afterPayment", locale === "ar" ? "ar" : "en");
+/** What a client reads where a sign-in is not open. Held for the gate
+ * (4wa): an Arabic page says nothing, never the English. */
+export const afterPayment = (locale: string): string | null => {
+  if (locale !== "ar") return appLine("app-setup", "afterPayment", "en");
+  return marketingClientArabicLines("app-setup")
+    .some((l) => l.id === "afterPayment")
+    ? appLine("app-setup", "afterPayment", "ar") : null;
+};
