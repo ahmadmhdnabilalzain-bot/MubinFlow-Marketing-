@@ -401,8 +401,10 @@ export async function runJobs(e: JobEnv, client: string, at: string):
   for (const row of JOBS) {
     if (row.every === "tick") continue;
     try {
-      await runRow(e, row, client, at, zone, out);
-      await brokenRow(e, row, client, at);
+      // cleared only by the row's own good run, never by a pass it sat out
+      if (await runRow(e, row, client, at, zone, out)) {
+        await brokenRow(e, row, client, at);
+      }
     } catch (x) {
       out.push(jobFailed(row.id, client, at, x));
       await brokenRow(e, row, client, at, x);
@@ -413,7 +415,7 @@ export async function runJobs(e: JobEnv, client: string, at: string):
 }
 
 async function runRow(e: JobEnv, row: JobRow, client: string, at: string,
-  zone: string, out: JobRan[]): Promise<void> {
+  zone: string, out: JobRan[]): Promise<boolean> {
   if (row.every === "order") {
     const run = row.id === "logo-order" ? logoJobs
       : row.id === "search-order" ? searchJobs
@@ -421,18 +423,23 @@ async function runRow(e: JobEnv, row: JobRow, client: string, at: string,
           : row.id === "social-insights" ? insightsJobs
             : row.id === "schedule-order" ? scheduleJobs
             : ADS_JOBS[row.id] ?? orderJobs;
-    const ran = await oneHolder(e, client, `order-${row.id}`,
-      () => run(e, row, client, at, zone));
+    let worked = false;
+    const ran = await oneHolder(e, client, `order-${row.id}`, async () => {
+      const got = await run(e, row, client, at, zone);
+      worked = true;
+      return got;
+    });
     await recordStops(e, client, ran, at);
     out.push(...ran);
-    return;
+    return worked;
   }
   if (row.every === "after-post") {
     out.push(...await postJobs(e, row, client, at, zone));
-    return;
+    return true;
   }
   const slot = dueSlot(row, at, zone);
-  if (slot === null) return;
+  if (slot === null) return false;
   const ran = await runSlot(e, row, client, slot, row.id, at, zone);
   if (ran) out.push(ran);
+  return ran?.state === "done";
 }

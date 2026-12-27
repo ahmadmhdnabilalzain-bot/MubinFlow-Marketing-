@@ -102,6 +102,36 @@ describe("a broken clock job reaches its declared agent", () => {
   });
 });
 
+describe("a day row's matter waits for its own good run", () => {
+  it("stays open while the row is not due, closes once it ran", async () => {
+    let broken = true;
+    const kept = memoryRecords();
+    const records = { ...kept, get: async (c: string, k: string) => {
+      if (broken && k === "cafe/disk-clean") throw new Error("no state");
+      return kept.get(c, k);
+    } } as typeof kept;
+    const yes = async () => ({ ok: true, lease: {} });
+    const e = { records, owner: "o",
+      settings: { retryMinutes: [1, 1, 1], leaseSeconds: 60 },
+      ports: { posts: async () => [], platforms: async () => [],
+        cleanDisk: async () => ({ ok: true }) },
+      host: { run: {}, ports: { store: { acquireRunLease: yes,
+        renewRunLease: yes, releaseRunLease: yes,
+        list: async () => ({ ok: true, records: [] }) } } },
+    } as unknown as JobEnv;
+    const matter = async () => (await records.get<{ status: string }>(
+      "senior-queue", "cafe/step/disk-clean"))?.status;
+    await runJobs(e, "cafe", "2026-12-23T08:00:00.000Z");
+    expect(await matter()).toBe("open");
+    broken = false;
+    // 02:00 of the client's next day: before the row's hour, not run
+    await runJobs(e, "cafe", "2026-12-23T22:00:00.000Z");
+    expect(await matter()).toBe("open");
+    await runJobs(e, "cafe", "2026-12-24T08:00:00.000Z");
+    expect(await matter()).toBe("cleared");
+  });
+});
+
 describe("the declaration is who really runs the step", () => {
   const code = (rel: string) => readFileSync(new URL(
     `../../../${rel}`, import.meta.url), "utf8");
