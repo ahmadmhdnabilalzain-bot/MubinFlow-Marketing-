@@ -37,12 +37,16 @@ export async function askSeat(run, input, read) {
 }
 
 /** The answerer's own words, the askings counted on the talk and so held
- * across runs; after the last one the talk is held. */
+ * across runs; after the last one the talk is held. Words left empty are
+ * silence: '', which the talk refuses, and no try is counted. */
 export async function wordOf(run, was, input) {
   // the talk as it stands on file: the counts are filed on it
   const t = run.open?.(was.id) ?? was;
-  const got = await askUntil(t, t.to,
-    () => heard(run, input, saysWhy(run, t, t.to)),
-    (r) => String(r?.words ?? '').trim() || undefined, run.save);
+  const got = await askUntil(t, t.to, async () => {
+    const reply = await heard(run, input, saysWhy(run, t, t.to));
+    const empty = typeof reply?.words === 'string' && !reply.words.trim();
+    return empty ? LATER : reply;
+  }, (r) => String(r?.words ?? '').trim() || undefined, run.save);
+  if (got === LATER) return '';
   return got !== undefined ? got : heldSilent(t, t.to, run.save);
 }

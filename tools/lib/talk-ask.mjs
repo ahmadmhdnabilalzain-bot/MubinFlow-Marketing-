@@ -25,7 +25,13 @@ export async function askUntil(t, who, ask, read, save) {
     const was = askedOf(t, who);
     count(t, who, was + 1);
     await save?.();
-    const reply = await asTalk(ask, t);
+    let reply;
+    try { reply = await asTalk(ask, t); } catch (e) {
+      // silence is no try: thrown on, and the count is as it was
+      count(t, who, was);
+      await save?.();
+      throw e;
+    }
     if (reply === LATER) {
       count(t, who, was);
       await save?.();

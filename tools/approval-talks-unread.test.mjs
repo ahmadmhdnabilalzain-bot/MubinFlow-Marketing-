@@ -60,3 +60,32 @@ for (const bad of ['answer', 'rule', 'have']) {
       assert.equal(out.at(-1), 'held', `${out}`);
     });
 }
+
+// silence is no try: it is thrown on, and nothing is counted or closed
+const quiet = [['a broken call', () => { throw new Error('529'); }],
+  ['an empty reply', () => parseAnswer('  ')]];
+for (const bad of ['answer', 'have']) {
+  for (const [what, fail] of quiet) {
+    test(`${what} on "${bad}" is thrown on and never counted`, async () => {
+      const order = { jobNumber: 'J1' };
+      let version = 0;
+      let asked = 0;
+      const ok = side('none', []);
+      const run = () => decideOnOrder(order, A, { matrix,
+        ask: async (i) => {
+          if (i.kind !== bad) return ok(i);
+          asked += 1;
+          return fail();
+        }, work: () => version,
+        rework: async () => { version += 1; }, save: () => {} });
+      for (let n = 0; n < 4; n += 1) {
+        await assert.rejects(run(), /529|no JSON object/);
+      }
+      assert.equal(asked, 4);
+      const counts = order.talks.map((t) => t.asks ?? {});
+      assert.deepEqual(counts, counts.map(() => ({})));
+      assert.deepEqual(order.talks.flatMap((t) => t.turns)
+        .filter((x) => x.silent), []);
+    });
+  }
+}

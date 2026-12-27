@@ -87,8 +87,10 @@ export function taskOf(i, doc) {
 export function parseAnswer(text) {
   const got = aloneOf(text);
   if (got) return got;
+  // no words at all is silence, thrown on as it is; words that cannot be
+  // read are unusable and counted
   throw Object.assign(new Error('approval seat: no JSON object in the '
-    + 'answer'), { unusable: true });
+    + 'answer'), String(text ?? '').trim() ? { unusable: true } : {});
 }
 
 // a consult's moves are its own talk; the rest return to the maker
