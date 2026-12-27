@@ -56,6 +56,8 @@ export type MarketingOrchestratorOptions = {
   owner?: string;
   /** Most runs for one client and period; 100 if unset. */
   maxRuns?: number; leaseSeconds?: number;
+  /** A period's own ceiling, where `maxRuns` is one turn's share. */
+  periodRuns?: number;
   /** Times a failed run is tried again; 1 if unset. */
   retries?: number;
   /** Which of the steps open now to take first; the first if unset. */
