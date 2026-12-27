@@ -24,6 +24,8 @@ export const TALK_FORM = {
   rule: `Rule on this talk: the reviewer and the maker did not agree. ${
     RULE_ASK}`,
   have: `Say whether you have this ruling and what you now do. ${HAVE_ASK}`,
+  // the two seats' list of faults is no ruling: the message asks for it
+  lift: 'Answer what the message asks, with the one JSON object it names.',
 };
 TALK_FORM.ack = TALK_FORM.have;
 
@@ -108,7 +110,7 @@ export async function reviewTalk(ctx, review, first, tools) {
   const have = (who, t) => quiet(() => say(who, who === reviewer ? 'have'
     : 'ack', who === reviewer ? ctx.models.review : ctx.models.draft,
   `--- the ruling ---\n${t.answer}\n\n--- the text now ---\n${text}`));
-  const lift = liftSeat((seat, task) => say(seat, 'rule', ctx.models.review,
+  const lift = liftSeat((seat, task) => say(seat, 'lift', ctx.models.review,
     task));
   const id = `${ctx.job.id}/review`;
   const row = () => heldRowOf(ctx, id, { rule, have, lift,

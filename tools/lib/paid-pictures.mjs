@@ -143,7 +143,7 @@ export function grant(file, words, by) {
     { words, by, at: new Date().toISOString() }] });
 }
 
-const neverSent = (e) => /usage refused/.test(String(e?.message))
+export const neverSent = (e) => /usage refused/.test(String(e?.message))
   || e?.state === 'unsent' || openCall(e);
 
 /** A take counted and not yet in hand, which the paid door can still be
