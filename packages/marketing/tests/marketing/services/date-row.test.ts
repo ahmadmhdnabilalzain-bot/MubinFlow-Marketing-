@@ -2,7 +2,7 @@
 // plan's next free day and closes only when a date after now is stored.
 import { describe, expect, it } from "vitest";
 import {
-  marketingAnswerAlarm, marketingWorker,
+  marketingAnswerAlarm, marketingMakePosts, marketingWorker,
 } from "../../../src/marketing";
 import { marketingFreeSlot }
   from "../../../src/marketing/services/date-row";
@@ -135,4 +135,52 @@ describe("the day the row offers", () => {
     const p = await plan([]);
     expect(await p.offer(`${p.last}T23:00:00+04:00`)).toBeUndefined();
   });
+});
+
+describe("the remake of a post both makers left as it was", () => {
+  async function remade() {
+    const w = await world();
+    await w.S.create(w.C, "post-answer", { client: w.C, id: CH,
+      unchanged: [], givenBack: true, asItWas: { at: LATE } } as never);
+    await marketingMakePosts(w.S as never, w.C);
+    return w;
+  }
+
+  it("past its time: no date, one row, the planned time kept", async () => {
+    const w = await remade();
+    const s = await w.state();
+    expect(s.post).toMatchObject({ state: "ready", undated: true });
+    const [ask] = s.asks;
+    expect(ask!.dueAt).toBe(s.post!.dueAt);
+    expect(Date.parse(ask!.dueAt)).toBeLessThan(Date.parse(LATE));
+    expect(ask!.notAfter).toBeUndefined();
+    const row = await w.S.get(w.C, "alarm", `talk-held/${DATE_ROW}`);
+    expect(row.ok && !row.record.closedAt).toBe(true);
+  });
+
+  it("dated, a later remake keeps the date a person gave", async () => {
+    const w = await remade();
+    expect(await marketingAnswerAlarm(w.S, w.C, "talk-held", DATE_ROW,
+      LATER, "account-manager", { kind: "action", words: "Looked at it.",
+        date: SET })).toEqual({ ok: true });
+    const p = (await w.state()).post!;
+    const got = await w.S.get(w.C, "post", p.id);
+    if (!got.ok) throw new Error("no post");
+    await w.S.replace(w.C, "post",
+      { ...got.record, state: "changes-requested" }, got.version);
+    await marketingMakePosts(w.S as never, w.C);
+    expect((await w.state()).post).toMatchObject({ dueAt: SET_UTC,
+      dated: true, state: "ready" });
+  });
+});
+
+it("a plan that cannot be read says nothing about free days", async () => {
+  const w = await world();
+  const list = w.S.list.bind(w.S);
+  (w.S as any).list = async (c: string, k: string, f: never) =>
+    k === "document" ? { ok: false, code: "store-failed", message: "down" }
+      : (list as any)(c, k, f);
+  expect((await w.answer(LATE, { settled: true })).ok).toBe(false);
+  const row = await w.S.get(w.C, "alarm", `talk-held/${DATE_ROW}`);
+  expect(row.ok).toBe(false);
 });

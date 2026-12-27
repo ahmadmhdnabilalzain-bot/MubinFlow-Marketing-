@@ -26,7 +26,7 @@ async function planOf(s: MarketingStoreOps, post: MarketingPost) {
   const l = await s.list(post.client, "document", (d) =>
     d.envelope.artifact === "content-calendar"
     && d.envelope.status === "released");
-  if (!l.ok) return [];
+  if (!l.ok) return "unread" as const;
   for (const { record } of l.records) {
     const slots = (record.body as { postSlots?: Slot[] }).postSlots ?? [];
     if (slots.some((x) => marketingKeyedId("post", post.client, x.id,
@@ -38,12 +38,15 @@ async function planOf(s: MarketingStoreOps, post: MarketingPost) {
 /** The first day after now, inside the days the plan runs, on which its
  * platform has no other piece, at this post's planned hour. */
 export async function marketingFreeSlot(s: MarketingStoreOps,
-  post: MarketingPost, now: string): Promise<string | undefined> {
+  post: MarketingPost, now: string):
+  Promise<string | undefined | "unread"> {
   const slots = await planOf(s, post);
   const others = await s.list(post.client, "post", (p) =>
     p.platform === post.platform && p.id !== post.id && !p.undated
     && p.state !== "removed");
-  if (slots.length === 0 || !others.ok) return undefined;
+  // unread is never "no free day"
+  if (slots === "unread" || !others.ok) return "unread";
+  if (slots.length === 0) return undefined;
   const used = new Set([
     ...slots.filter((x) => x.platform === post.platform)
       .map((x) => x.slot.slice(0, 10)),
@@ -66,6 +69,7 @@ export async function marketingFreeSlot(s: MarketingStoreOps,
 export async function marketingNewDateRow(s: MarketingStoreOps,
   client: string, change: string, post: MarketingPost, now: string) {
   const free = await marketingFreeSlot(s, post, now);
+  if (free === "unread") return false;
   const subject = `${MARKETING_DATE_ROW}${change}`;
   const text = "A post waits for a date: its planned time has passed. "
     + (free ? `The plan's next free day: ${gulf(Date.parse(free))}, Dubai `
