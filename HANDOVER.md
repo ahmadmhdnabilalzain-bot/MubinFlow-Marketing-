@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-27T10:19Z (lead). Owner: "Update handover every 30 minutes"
+Updated: 2026-12-27T10:44Z (lead). Owner: "Update handover every 30 minutes"
 and, at 06:08Z: "Update handover fully so that the next session continues
 directly without me repeating myself on any of the stuff we discussed".
 
@@ -91,27 +91,28 @@ typecheck are green and no reader's NO stands; check.yml on core; the tools
 reviewer reads the 58 once; the lead's proof on that exact version
 (decisions file, "Proof"); pull request; main; the same proof there.
 
-Rows, 10:19Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
+Rows, 10:44Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
 - OWNER, 01:17Z: "expecting all 5 tasks to be done fully the way i
   requested" (5eg). 10:00Z: "Progress on step 2?": told what is done and
   the six open points. ASKED: one Fable session that only reads? No
   answer; don't act, don't repeat.
 - COURSE: a part goes onto core after its reader's YES; mends follow as
   small commits ON core; tests run once, on the joined line.
-- core: closed-loop 26e879d3 (push N): types 0, web build 0 by the lead;
-  GitHub's run 52092432642 is on it. L's run: 51 green, 15 red, each with
-  its owner. Run 52089831040 is on talks-d 8bc4fcf8: page takes green.
-- PUSH O in its gate: ads 07c1ab14, contact-check 5e55d748. PUSH P, both
-  YES: one-row-n 297c1e72 with its lock mend, then talks-d 8bc4fcf8.
-- WITH READERS: approved-stamp da4a7097, talks-release 9533f5de,
-  client-yes-b b5672104, app-core-join 6f325a2c, letter-ruled 79c2624e.
-- MENDING: silent-judge (nothing silent joins before it; 3fd320a5 NO, its
-  mend 6a632c5b, joined with N), lost-answer (carries told-walk 67b59c99;
-  goes on top of one-row-n), talks-k-person
-  728f26d0 (joins talks-release), settle-kept, page-fresh d55057f1 (NO,
-  one case), seen words (split off silent-rig), silent-social, film-
-  parts-walk, second-read, stands-table a3dc4f2b, ticket-promise 79f81b6a.
-- PROOF: w-prove 8d1da2ba on K; step2-tests-list edab0d6c; w-proof-rigs.
+- core: closed-loop b7c3b2fc (push O): types 0, web build 0 by the lead;
+  GitHub's run 52095181201 is on it.
+- PUSH P in its gate: one-row-n 297c1e72, talks-d 06b5f137, talks-release
+  9533f5de, approved-stamp e854a01f, told-walk 9a18ae72 + 2b9ed30c,
+  contact-check 7599db83 + 3ebca7c1, three list lines.
+- FOR Q, YES: one-row-n 4f0ba3ba, module-ruled a32d6a2c.
+- WITH READERS: talks-release e064d34a, seen-words 83e55fae, second-read
+  24e09573, app-core-join 1dd66929 (goes in with settle-kept), page-fresh
+  5856e048, chat-k 06a724f0.
+- MENDING: the money in ONE hash by the lost-answer worker (4f0ba3ba +
+  chat-k 06a724f0 + lost-answer 88740b02); silent-judge (its next hash is
+  what search, logo, social, second read and doors wait for); talks-k-
+  person 632f0338; settle-kept; film-parts-walk; ads whole orders.
+- TRACING: a website job with set-up records that never returns.
+- PROOF: w-prove e7054c9f; media rig on 88740b02, website orders on O.
 - GOING LIVE: a new client stops before the tiers, set-up done or not;
   every ready-made social design is held until judged again (4op); the
   server has no door yet for comments under ads or a shop's catalogue.
