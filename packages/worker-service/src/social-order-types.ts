@@ -19,6 +19,9 @@ export type PieceFilm = { file?: string; contactSheet?: string;
   frameTimesMs?: number[]; error?: string;
   /** A motion reel: what the studio made it of. */
   uses?: Record<string, unknown>;
+  /** Parts the film asks for and did not get, and those a manager
+   * settled that it goes without. */
+  missing?: string[]; without?: string[];
   /** The reel's spoken take, where it asks for one, and its failure. */
   steps?: { dialogue?: { made?: { error?: string } } };
   /** A generated (cinematic) film: how it was made. */
@@ -45,9 +48,9 @@ export type PieceDesign = { family?: string; shape?: string;
 export type Caption = Partial<Words>;
 
 /** A piece that was not made, as the record and the delivery name it. */
-export type NotMade = { id: string; form: "static" | "carousel" | "motion"
-  | "cinematic"; day: string; why: string; reason: string; by: string;
-  at: string };
+export type NotMade = { id: string; part?: string | undefined;
+  form: "static" | "carousel" | "motion" | "cinematic"; day: string;
+  why: string; reason: string; by: string; at: string };
 
 /** One post as the order carries it, its pictures. */
 export type SocialPiece = {

@@ -43,17 +43,19 @@ function dayIn(iso: string, lang: "en" | "ar"): string {
 const NAMED: Record<string, string> = { static: "post",
   carousel: "carousel", motion: "video", cinematic: "video" };
 
+type Gone = { form: string; day: string; part?: string | undefined };
+
 /** A line about pieces left out, ending with where to ask (4qp). */
 export function leftOutLine(id: "not-included" | "delivery-missing",
-  gone: { form: string; day: string }[]): Words {
+  gone: Gone[]): Words {
   const line = socialLine(id, { list: missingNames(gone) });
   const ask = marketingClientLine(MARKETING_ASK_IN_CHAT);
   return { en: `${line.en} ${ask.en}`, ar: `${line.ar} ${ask.ar}` };
 }
 
 /** The pieces left out, as the client knows them. */
-export const missingNames = (gone: { form: string; day: string }[]) =>
-  gone.map((g) => `the ${NAMED[g.form] ?? "piece"} of ${
+export const missingNames = (gone: Gone[]) => gone.map((g) =>
+  `${g.part ? `the ${g.part} of ` : ""}the ${NAMED[g.form] ?? "piece"} of ${
     dayIn(g.day, "en")}`).join(", ");
 
 const word = (n: string, v: string | number, lang: "en" | "ar") =>

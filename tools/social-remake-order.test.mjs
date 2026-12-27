@@ -20,6 +20,7 @@ const { openRun } = await import('./lib/social-run.mjs');
 const { standIns } = await import('./lib/social-rehearsal-standins.mjs');
 const { standInArabic } = await import('./lib/social-arabic.mjs');
 const { releasePiece } = await import('./lib/social-held.mjs');
+const { standInPng } = await import('./lib/social-pictures.mjs');
 const { marketingAnswerAlarm } = await import(
   '../packages/marketing/src/marketing/services/figures-learning.ts');
 const { client: C } = OWN;
@@ -27,9 +28,14 @@ const { client: C } = OWN;
 /** The film's doors, voice and shots through the real paid door; the
  * seller loses the answer of `lose` once. */
 function doors(fakes, seller, sent, counted) {
-  const d = { ...fakes.film };
-  for (const name of ['speech', 'shot']) {
-    const real = fakes.film[name];
+  const base = { ...fakes.film,
+    music: async () => ({ bytes: Buffer.from('mp3'), costUsd: 0.1 }),
+    mix: async () => {},
+    // the same film gives the same last frame, as a real reading does
+    lastFrame: async (_f, out) => fs.writeFileSync(out, standInPng()) };
+  const d = { ...base };
+  for (const name of ['speech', 'shot', 'music']) {
+    const real = base[name];
     d[name] = async (a) => {
       const what = `${name} ${a.shot ?? ''}`.trim();
       let got;
@@ -62,7 +68,7 @@ function doors(fakes, seller, sent, counted) {
 }
 
 /** The order driven until its film is held. */
-async function held(lose, counted) {
+async function held(lose, counted, score) {
   const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'rm-o-'));
   process.env.MARKETING_PAID_JOBS = path.join(folder, 'paid');
   const { fileRecords } = await import(
@@ -70,6 +76,11 @@ async function held(lose, counted) {
   const records = fileRecords(path.join(folder, 'records'));
   await openOwnOrder(records, ['en']);
   const fakes = standIns();
+  // the writer asks a score for its film
+  const write = fakes.agents.write;
+  if (score) fakes.agents.write = async (...a) => (await write(...a)).map(
+    (p) => (p.film ? { ...p, film: { ...p.film, score: {
+      prompt: 'A calm oud, unhurried' } } } : p));
   const seller = { lose };
   const sent = [];
   let now = Date.parse('2026-12-23T06:00:00Z');
@@ -168,5 +179,40 @@ for (const [lose, counted] of [['speech', true], ['shot s1', true],
     await releasePiece(row.dir, row.order, { matter: row.matter,
       words: 'Buy it again.', by: 'account-manager' });
     await finishes(t, lose, before);
+  });
+}
+
+const music = 'music';
+
+test('music lost: the film waits on its row, never handed in', async () => {
+  const t = await held(music, true, true);
+  for (let i = 0; i < 6; i += 1) { await t.answer(); await t.tick(); }
+  assert.deepEqual([(await t.film()).status, (await t.run.state()).delivered],
+    ['held', undefined]);
+  assert.equal((await t.rows()).length, 1);
+  assert.equal(count(t.sent, music), 1);
+});
+
+for (const [how, say] of [['goOn', { goOn: true }],
+  ['settled', { settled: true }]]) {
+  test(`music lost, ${how}`, async () => {
+    const t = await held(music, true, true);
+    const others = t.sent.filter((x) => x !== music).length;
+    const [row] = await t.rows();
+    await marketingAnswerAlarm(t.run.alarms, C, 'talk-held', row.subject,
+      t.now(), 'account-manager', { kind: 'action',
+        words: 'Internal: the oud can wait.', ...say });
+    for (let i = 0; i < 40 && !(await t.run.state()).delivered; i += 1) {
+      await t.tick();
+      await t.answer();
+    }
+    const rec = await t.run.state();
+    assert.equal(rec.delivered, true);
+    // one send of the music on goOn, none on settled, nothing else again
+    assert.equal(count(t.sent, music), how === 'goOn' ? 2 : 1);
+    assert.equal(t.sent.filter((x) => x !== music).length, others);
+    assert.deepEqual([await t.rows(), t.doorRows()], [[], []]);
+    const gone = (rec.notMade ?? []).map((x) => [x.id, x.part]);
+    assert.deepEqual(gone, how === 'goOn' ? [] : [['p3', 'music']]);
   });
 }

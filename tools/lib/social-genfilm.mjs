@@ -70,6 +70,16 @@ async function genFilm({ w, plate, id, dir, d: doors, files,
 }
 
 const at = (dir, name) => path.join(dir, name);
+/** The parts the film asks for and did not get. A film short of one is
+ * never handed in as whole. */
+export function missingParts(film, fin) {
+  const missing = [
+    film.score && fin?.score?.verdict !== 'laid' && 'music',
+    fin?.effects?.verdict === 'not run' && 'sound effects',
+    film.captions === true && fin?.captions?.verdict !== 'burned'
+      && 'captions'].filter(Boolean);
+  return missing.length ? { missing } : {};
+}
 const tried = async (fn) => {
   try { return await fn(); } catch (e) {
     return { verdict: 'not run', reason: String(e?.message ?? e) };
@@ -233,7 +243,8 @@ async function recordOf({ r, film, cut, id, dir, out, d }) {
     ...(extension ? { extension } : {}), ...r.rate,
     ...(r.title ? { title: r.title } : {}), bar: r.bar,
     ...await longRecord(film, cut),
-    checks: r.checks, ...(fin ? { finish: fin } : {}), spendUsd: spend };
+    checks: r.checks, ...(fin ? { finish: fin } : {}), spendUsd: spend,
+    ...missingParts(film, fin) };
 }
 
 async function run({ film, cut, plate, id, dir, d, models = {}, list }) {

@@ -144,7 +144,8 @@ const NAMED: Record<string, string> = { static: "post",
 export function contentZip(o: { paid: boolean; pieces: ContentPiece[];
   /** Pieces left out unmade: the package names them in fixed words,
    * never leaving them out silently. No team words go with them. */
-  notMade?: { day: string; form: string }[] | undefined }):
+  notMade?: { day: string; form: string; part?: string | undefined }[]
+    | undefined }):
 { ok: true; zip: Buffer } | { ok: false; reason: string } {
   if (!o.paid) return { ok: false, reason: "the order is not paid yet" };
   if (o.pieces.length === 0) return { ok: false,
@@ -157,8 +158,8 @@ export function contentZip(o: { paid: boolean; pieces: ContentPiece[];
   const entries = contentEntries(o.pieces);
   if (o.notMade?.length) entries.push({ name: "not-included.txt",
     data: Buffer.from(["Not included in this package:",
-      ...o.notMade.map((x) => `- the ${NAMED[x.form] ?? "piece"} of ${
-        x.day}`),
+      ...o.notMade.map((x) => `- ${x.part ? `the ${x.part} of ` : ""}the ${
+        NAMED[x.form] ?? "piece"} of ${x.day}`),
       marketingClientLine(MARKETING_ASK_IN_CHAT).en, ""].join("\n")) });
   const leak = contactLeakIn(entries.map((e) =>
     ({ name: e.name, bytes: e.data })));
