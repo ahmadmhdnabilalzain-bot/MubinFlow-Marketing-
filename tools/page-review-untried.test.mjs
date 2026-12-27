@@ -111,14 +111,21 @@ test('a rebuild in the same folder is a new build: asked again', async () => {
   assert.equal(rows(file).length, 1);
 });
 
-test('a drawing of the site in a frame that reacts is named', async () => {
+test('a drawing in a frame that reacts: named, held, one press', async () => {
   const { file, asks, seats } = build(
     '<iframe src="map.svg" width="200" height="80"></iframe>');
   fs.writeFileSync(path.join(path.dirname(file), 'build', 'map.svg'),
     '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="80">'
     + '<style>a:hover{fill:#fff}</style><a href="#x"><text y="20">Branch'
     + '</text></a></svg>');
+  const held = (await run(file, 9, seats)).done;
+  assert.equal(held.ok, false, JSON.stringify(held));
+  assert.match(held.message, /not looked at \(iframe: map\.svg\)/);
+  assert.equal(rows(file).length, 1);
+  assert.deepEqual(asks, []);
+  await releaseRow(file, 'C-1-J1', { matter: rows(file)[0].matter,
+    words: 'Go on.', by: 'account-manager' });
   assert.deepEqual((await run(file, 9, seats)).done, { ok: true });
-  assert.match(tasks(asks), /were not tried by the tool/);
+  assert.match(tasks(asks), /not looked at \(iframe: map\.svg\)/);
   assert.match(tasks(asks), /a frame in [^\n]*iframe[\s\S]*Branch/);
 });

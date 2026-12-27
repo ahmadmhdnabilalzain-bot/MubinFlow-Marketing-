@@ -51,7 +51,12 @@ function source() {
 const ownPage = (at) => /^chrome-error:|^https?:[^?#]*(\/|\.html?)([?#]|$)/i
   .test(at.documentURL ?? '');
 
-/** [{ kind, tag, source }] of what of the page cannot be tried. */
+// the name of the file a frame shows, where it is one the build serves
+const served = (at) => /^https?:[^?#]*\/([^/?#]+)/.exec(
+  at.documentURL ?? '')?.[1];
+
+/** [{ kind, tag, source, file? }] of what of the page cannot be tried;
+ * `file`: a file of the build a frame shows, which nothing looks at. */
 export async function walled(page) {
   const cdp = await page.context().newCDPSession(page);
   const call = async (objectId, fn) => (await cdp.send(
@@ -67,7 +72,8 @@ export async function walled(page) {
         { backendNodeId: at.backendNodeId });
       if (await call(object.objectId, reacts) !== false) {
         got.push({ kind, tag, source: await call(object.objectId, source)
-          ?? 'its source could not be read' });
+          ?? 'its source could not be read',
+          ...(served(at) && { file: served(at) }) });
       }
     }
     return got;
