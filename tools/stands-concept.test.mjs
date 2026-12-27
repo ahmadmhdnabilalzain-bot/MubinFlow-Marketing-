@@ -99,3 +99,21 @@ test('a second talk still held keeps its look and its row', async () => {
   assert.ok(w.rows().some((r) => r.matter === 'INT-c/concept-distinct'),
     JSON.stringify(w.rows()));
 });
+
+test('a later talk of the released matter keeps its look', async () => {
+  const w = world();
+  let why;
+  for (let n = 0; n < 5 && !why; n += 1) why = await w.run();
+  const file = path.join(path.dirname(w.orderFile), 'concept-talks.json');
+  const read = () => JSON.parse(fs.readFileSync(file, 'utf8'));
+  const [first] = read();
+  const [row] = w.rows();
+  await releaseRow(w.orderFile, 'INT-c', { matter: row.matter,
+    words: 'Lift the hero.', by: 'account-manager' });
+  const second = { ...structuredClone(first),
+    id: 'INT-c/concept-review#2' };
+  fs.writeFileSync(file, JSON.stringify([...read(), second]));
+  assert.match((await w.look()) ?? '', /concept-review#2/);
+  assert.ok(w.rows().some((r) => r.matter === second.id),
+    JSON.stringify(w.rows()));
+});
