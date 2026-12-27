@@ -128,6 +128,17 @@ export const piecePicture = async (dir, words, ask, loop, o) => {
   r.stored?.();
 };
 
+/** The cover as an order shoots it, asked in `words`. */
+export const coverShot = async (dir, words, ask, loop) => {
+  const steps = pictureSteps({ dir: () => dir, standIns: false,
+    make: (_c, _o, w) => pictureOrStandIn({ prompt: w.picture, job: JOB,
+      dir, piece: 'p1 cover', ask, config: loop,
+      look: async () => ({ ok: true }),
+      read: async () => ({ people: false, under21: false, why: '' }) }),
+    finish: async () => ({ files: [] }) });
+  await steps.pictured({}, {}, 'p1', { kind: 'post', picture: words });
+};
+
 /** One take of a named piece, asked in `words` (paid-piece.test.mjs). */
 export const pieceTake = async (dir, words, ask, loop, o) => {
   const got = await takeOf({ job: JOB, dir, ratio: '4:5', piece: o.piece,

@@ -86,10 +86,21 @@ const film = async () => {
     fn: 'text-to-video', prompt: WORDS, seconds: 3, model: 'happy_wan' });
 };
 
+// the order's own cover road: pictureSteps keeps the shot, then finishes
+const cover = async () => {
+  const { coverShot } = await import('./paid-kill-roads.mjs');
+  const dir = jobDir(jobs, JOB);
+  await coverShot(dir, WORDS, seat(dir), config(false));
+};
+
+// a number as `kill`: the run dies at that write
+const { killAt, writes } = await import('./paid-kill-fs.mjs');
+killAt(work, Number(kill) || 0);
 let out = { ok: true };
 try {
-  await { picture, take, film }[road]();
+  await { picture, take, film, cover }[road]();
 } catch (e) { if (process.env.DBG) console.log(e.stack);
   out = { ok: false, why: String(e?.message ?? e) }; }
-console.log(`@@${JSON.stringify(out)}`);
+console.log(`@@${JSON.stringify({ ...out,
+  ...(process.env.COUNT && { writes: writes() }) })}`);
 process.exit(0);
