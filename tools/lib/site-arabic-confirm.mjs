@@ -20,6 +20,7 @@ import { RULE_ASK, settle, talkProblems, unsettled }
   from './talks.mjs';
 import { onNewWork } from './talk-ruling.mjs';
 import { talkSystem } from './talk-system.mjs';
+import { quiet } from './talk-quiet.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const WRITER = 'copywriter';
@@ -143,8 +144,9 @@ function talkOf(run) {
     act: onNewWork(() => pieces(run.body), async (order, t) => {
       await mend(run, t, `The ruling, which you follow: ${order}`);
     }, { free: true }),
-    have: (who, t) => answered(ctx, f, who, 'have',
-      `--- the ruling ---\n${t.answer}`),
+    // a side that says nothing is filed so, and its row can be released
+    have: (who, t) => quiet(() => answered(ctx, f, who, 'have',
+      `--- the ruling ---\n${t.answer}`)),
     lift: liftSeat(async (role, task) => JSON.stringify(await seatRepaired(
       ctx, { role, step: `arabic-talk-lift-${role}`, facts: f, task,
         system: '' }, () => []))) };

@@ -43,6 +43,13 @@ function strings(v: unknown, into: string[] = []): string[] {
 /** What the client wrote in saying no to the pictures named, quoted. */
 export async function marketingRefusedWords(store: MarketingStore,
   client: string, names: readonly string[]): Promise<string> {
+  return marketingClientQuote(await marketingRefusedSaid(store, client,
+    names));
+}
+
+/** The words of the newest no on any of these pictures, whole. */
+export async function marketingRefusedSaid(store: MarketingStore,
+  client: string, names: readonly string[]): Promise<string> {
   const all = await store.list(client, "client-consent");
   if (!all.ok) throw new Error(all.message);
   const no = all.records.map((x) => x.record).filter((r) =>
@@ -51,9 +58,8 @@ export async function marketingRefusedWords(store: MarketingStore,
   if (!no) return "";
   const said = await store.list(client, "consent-said");
   if (!said.ok) throw new Error(said.message);
-  return marketingClientQuote(marketingNoWords(
-    await marketingClientChats(store, client),
-    said.records.map((x) => x.record), no));
+  return marketingNoWords(await marketingClientChats(store, client),
+    said.records.map((x) => x.record), no);
 }
 
 /** A new piece without the refused picture: its row is done. */
@@ -81,11 +87,13 @@ export async function marketingPieceHeld(store: MarketingStore,
       `${piece} ${names.join(" ")}`))}`;
     const figures = `${begins} the client has not left in use. Make it `
       + "again without it.";
-    const theirs = await marketingRefusedWords(store, client, names);
+    const words = await marketingRefusedSaid(store, client, names);
+    const theirs = marketingClientQuote(words);
     const whole = `${figures} ${theirs}`.trim();
     await marketingClientRow(store,
       client, subject, whole.length <= MARKETING_ROW_ROOM ? whole
-        : `${figures} Their words are on the record.`, at);
+        : `${figures} Their words are shown whole with this row.`, at,
+      words ? { words, at } : undefined);
   } else await closed(store, client, begins, at);
   return names;
 }

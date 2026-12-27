@@ -6,6 +6,7 @@ import { liftSeat } from './talk-seats.mjs';
 import { LoopRefusal, reviewHeld } from './gen-loop-config.mjs';
 import { ruling, seatsOf, TALK_FORM, verdict } from './gen-loop-talk.mjs';
 import { spoken } from './seat-words.mjs';
+import { quiet } from './talk-quiet.mjs';
 import { askUntil, onNewWork, Refused, SILENT, silent, silentHeld }
   from './talk-ruling.mjs';
 import { LATER, settle, talkProblems, talksAt, unsettled }
@@ -87,8 +88,9 @@ export async function replyTalk(o) {
         cfg.models.review, TALK_FORM.confirm, task),
       { ruling: order, reply: text }, save)) text = was;
     }, { free: true }),
-    have: (who, t) => say(who, TALK_FORM.have,
-      `--- the ruling ---\n${t.answer}\n\n--- the reply now ---\n${text}`),
+    // a side that says nothing is filed so, and its row can be released
+    have: (who, t) => quiet(() => say(who, TALK_FORM.have,
+      `--- the ruling ---\n${t.answer}\n\n--- the reply now ---\n${text}`)),
     save,
   };
   let done;

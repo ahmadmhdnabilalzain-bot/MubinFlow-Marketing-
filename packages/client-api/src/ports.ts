@@ -73,7 +73,8 @@ export type ClientApiPorts = {
   /** Sends one word of the chat: a reply, or the confirming word. */
   say(seat: ApiSeat, client: string,
     kind: "reply" | "confirm" | "approve", text: string,
-    service?: string): Promise<{ ok: boolean; code?: string | undefined;
+    service?: string, shown?: string):
+    Promise<{ ok: boolean; code?: string | undefined;
     message?: string | undefined }>;
   /** The one thread: every entry in time order, where a reply may
    * go, and the chat's own state. */

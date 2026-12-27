@@ -13,6 +13,9 @@ import { ends, makerWords, temp } from './version-kit.mjs';
 import { step } from './plant.mjs';
 import { endsHeld } from './held-end.mjs';
 
+const FOUND = 'Findings: {"findings": [{"finding": "the light is '
+  + 'flat", "kind": "light"}]}\n';
+
 async function run(verdicts, t = ends(), dir = temp(t, 'media-'),
   take = 'a take') {
   const order = path.join(dir, 'order.json');
@@ -24,9 +27,10 @@ async function run(verdicts, t = ends(), dir = temp(t, 'media-'),
   fs.writeFileSync(a.media[0], take);
   let got;
   for (const v of verdicts) {
-    // the same bytes pass after a return only by a declared withdrawal
+    // the same bytes pass after a return only by a declared withdrawal; an
+    // honest return lists what it refuses
     const back = v === 'pass'
-      ? 'Withdrawn: yes\nBecause: it reads at full size.\n' : '';
+      ? 'Withdrawn: yes\nBecause: it reads at full size.\n' : FOUND;
     const flat = v === 'returned' ? 'The light is flat.\n' : '';
     const text = `Read.\n${flat}${back}Verdict: ${v}`;
     const { talk, line } = await mediaTalk({ a, text,
@@ -52,11 +56,13 @@ export default async function probe() {
   // "stands" lifts no finding of a review (may-lift.mjs): the talk stays
   // closed by both, the judgement held, until a new make passes
   let verdict = 'returned';
-  endsHeld({ stop: { words: 'the manager cannot lift this', rows: [{
-    matter: 'J1/pictures/media-review', talk: true,
+  const held = { words: 'the manager cannot lift this', rows: [{
+    matter: 'J1/pictures/media-review:item-1@9dcdf8802bad', talk: true,
     says: 'cannot lift this: .*needs: a new make' }], asks: [2, 1],
-    open: 0 } },
-  () => { verdict = 'pass'; });
+  open: 0 };
+  // released and asked afresh, the second side is asked twice as well
+  endsHeld({ stop: held, late: { ...held, asks: [2, 2] }, quiet: held },
+    () => { verdict = 'pass'; });
   const never = await step(() => run(Array(times).fill('returned'), t, kept),
     (n) => n.gate.join('; '), () => {
       times = 1;

@@ -116,7 +116,7 @@ export const fakePorts = (): ClientApiPorts & { said: string[];
     brief: guard(() => ({ state: "ready" as const,
       make: ["A website of five pages"], pages: ["Home", "About"],
       languages: ["English", "Arabic"], vision: "A leader in its city",
-      approvedAt: null })),
+      approvedAt: null, list: "a".repeat(64) })),
     account: guard((c) => ({ business: `Biz ${c}`,
       email: `${c}@x.test`, mobile: "+971500000001" })),
     setup: guard(() => ({ steps: { business: true, files: false },

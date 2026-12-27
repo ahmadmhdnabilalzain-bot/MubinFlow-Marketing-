@@ -6,9 +6,19 @@ import { withFile } from './file-lock.mjs';
 import { ruledStop, talksAt } from './judge-talk.mjs';
 import { keepJson, readKept } from './talks.mjs';
 
+/** A media file's bytes: only one that is not there counts as none. */
+function mediaBytes(file) {
+  try {
+    return fs.readFileSync(file);
+  } catch (e) {
+    if (e.code === 'ENOENT') return '';
+    throw Object.assign(new Error(`unreadable: the media file ${file} cannot `
+      + `be read (${e.message})`), { unreadable: true, unprepared: true });
+  }
+}
+
 export const takeOf = (media) => media.reduce((h, f) => h.update(
-  fs.existsSync(f) ? fs.readFileSync(f) : ''), createHash('sha256'))
-  .digest('hex');
+  mediaBytes(f)), createHash('sha256')).digest('hex');
 
 /** The piece judged is what the order asked for, the step and the item's
  * id, never its files: a new take under a new name is the same piece. */

@@ -108,7 +108,9 @@ function alarmOf(m: MarketingAlarm, a: Audience, now: string,
     escalated: m.escalatedAt !== undefined,
     ...(m.answer && ans ? { answer: { kind: m.answer.kind, words: ans,
       at: m.answer.at } } : {}),
-    ...(a === "operator" ? { figures: m.figures } : {}) };
+    ...(a === "operator" ? { figures: m.figures,
+      theirWords: [m.words, ...(m.askings ?? []).map((x) => x.words)]
+        .filter((x): x is string => !!x) } : {}) };
 }
 
 function noteOf(l: Loaded, a: Audience) {

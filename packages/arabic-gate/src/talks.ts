@@ -17,6 +17,7 @@ import {
   marketingTalkUp, marketingTalkVerdict, type MarketingTalk,
   type MarketingTalkRuling, type MarketingTalkShelf,
 } from "@payroll/engine/marketing";
+import { createHash } from "node:crypto";
 import type { MarketingSeat } from "./approve";
 import { parseReceipt, receiptTask } from "./protocol";
 
@@ -40,21 +41,35 @@ export class ArabicTalks {
     }
   }
 
-  private id(role: ArabicRole) {
-    return `${this.subject.slice(0, 100)}:${role}`;
+  /** The subject whole: short as it is, else its print. */
+  private key(): string {
+    return this.subject.length <= 100 ? this.subject
+      : createHash("sha256").update(this.subject).digest("hex");
+  }
+
+  /** The reader's talk of this subject; one still open that an earlier
+   * run filed by the subject's start is found under that name. */
+  private async id(role: ArabicRole): Promise<string> {
+    const now = `${this.key()}:${role}`;
+    if (this.key() === this.subject
+      || (await marketingTalkLine(this.shelf, now)).length) return now;
+    const old = `${this.subject.slice(0, 100)}:${role}`;
+    const had = await marketingTalkLine(this.shelf, old);
+    return had.some((t) => t.state !== "confirmed") ? old : now;
+  }
+
+  private async lines(): Promise<MarketingTalk[][]> {
+    return Promise.all((["editor", "second"] as const).map(async (r) =>
+      marketingTalkLine(this.shelf, await this.id(r))));
   }
 
   async all(): Promise<MarketingTalk[]> {
-    const got = await Promise.all((["editor", "second"] as const).map((r) =>
-      marketingTalkLine(this.shelf, this.id(r))));
-    return got.flat();
+    return (await this.lines()).flat();
   }
 
   /** What the record keeps: each reader's last two talks. */
   async kept(): Promise<MarketingTalk[]> {
-    const got = await Promise.all((["editor", "second"] as const).map((r) =>
-      marketingTalkLine(this.shelf, this.id(r))));
-    return got.flatMap((line) => line.slice(-2));
+    return (await this.lines()).flatMap((line) => line.slice(-2));
   }
 
   /** A run that takes up a talk held by silence asks that side afresh:
@@ -117,8 +132,9 @@ export class ArabicTalks {
 
   /** One reader's verdict on the text it was shown, in its words. */
   async verdict(role: ArabicRole, open: string | null, words: string) {
-    const line = await marketingTalkLine(this.shelf, this.id(role));
-    const id = marketingTalkNextId(line, this.id(role));
+    const mine = await this.id(role);
+    const line = await marketingTalkLine(this.shelf, mine);
+    const id = marketingTalkNextId(line, mine);
     const t = marketingTalkVerdict(line.at(-1), {
       id, client: "mubinflow-arabic", channel: "arabic-approve",
       opener: READER, answerer: WRITER, open, words, at: this.now() });
@@ -148,7 +164,7 @@ export class ArabicTalks {
   private async put(ruler: MarketingSeat, t: MarketingTalk,
     question: string): Promise<string> {
     const most = await this.allowed();
-    const key = `${this.subject.slice(0, 100)}:${this.print}`;
+    const key = `${this.key()}:${this.print}`;
     let n = 0;
     while (n < most && !await this.shelf.claim(`${key}:${n}`)) n += 1;
     if (n >= most) {
@@ -168,9 +184,10 @@ export class ArabicTalks {
     writer: MarketingSeat; ruler?: MarketingSeat }): Promise<void> {
     const { ruler } = seats;
     if (ruler === undefined) return;
+    const second = await this.id("second");
     for (const t of await this.all()) {
       if (t.state === "confirmed") continue;
-      const role = t.id.startsWith(this.id("second")) ? "second" : "editor";
+      const role = t.id.startsWith(second) ? "second" : "editor";
       let up: MarketingTalk;
       try {
         up = await marketingTalkUp(marketingTalkForced(t), {

@@ -1,6 +1,6 @@
 // The pictures paid for one preview piece (a card or a concept), filed
 // beside the run (LEDGER 4k): two paid makes a piece ever, whatever its
-// words, and exactly one more per express release of a person. Only a
+// words, and exactly one more per release, a person's own. Only a
 // change the client declared on the order, one that changes what is drawn,
 // is new work. A call that
 // may have been sent is counted before it is made; one that was never
@@ -19,6 +19,7 @@ import { openCall } from './paid-job.mjs';
 import { fileRecord } from './prompt-record.mjs';
 import { claim, inProgress } from './paid-jobs.mjs';
 import { keepJson, readKept } from './talks.mjs';
+import { heldList } from './held-list.mjs';
 
 export const TRIES = 2;
 
@@ -44,7 +45,7 @@ export function paidOf(dir, piece) {
   } };
 }
 
-/** Every express release filed on a talk under `values`. */
+/** Every release of a person's own on a talk under `values`. */
 function releasesIn(values, found = new Set()) {
   for (const v of values) {
     if (!v || typeof v !== 'object') continue;
@@ -266,8 +267,7 @@ export async function onShown(file, ask) {
 function fileRow(a, row, more) {
   const at = rowsAt(a);
   const file = path.join(at, 'held.json');
-  const rows = fs.existsSync(file)
-    ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
+  const rows = heldList(file) ?? [];
   if (rows.some((r) => r.matter === row.matter)) return;
   fs.mkdirSync(at, { recursive: true });
   writeAtomic(file, `${JSON.stringify([...rows, { ...heldRow({
