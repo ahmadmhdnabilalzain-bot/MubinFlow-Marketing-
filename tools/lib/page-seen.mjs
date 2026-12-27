@@ -11,9 +11,10 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { launchQuiet } from '../../packages/site-look/src/quiet-build.mjs';
+import { launchQuiet, STEADY }
+  from '../../packages/site-look/src/quiet-build.mjs';
 import { fileFor, serve } from './site-qa-serve.mjs';
-import { pictureAtRest, STEADY } from './page-at-rest.mjs';
+import { pictureAtRest } from './page-at-rest.mjs';
 import { readPage } from './page-seen-read.mjs';
 import { codeOf, otherwise } from './page-seen-code.mjs';
 import { stillness } from './page-still.mjs';

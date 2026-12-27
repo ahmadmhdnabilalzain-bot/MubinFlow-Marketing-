@@ -52,16 +52,27 @@ test('a browser that does not open is tried three times', async () => {
   assert.equal(n, -6);
 });
 
-const TAKERS = ['packages/site-look/src', 'packages/site-check/src',
-  'packages/site-judge/src', 'packages/arabic-check/src',
-  'tools/lib/page-seen.mjs', 'tools/lib/page-seen-states.mjs'];
+const STARTS = new RegExp(['(chromium|\\))\\s*\\.launch\\(',
+  '\\bchromium\\s*\\.launchPersistentContext', 'launch\\(chromium,',
+  '\\.launch\\(\\{\\s*(executablePath|args|\\.\\.\\.)',
+  '\\.launch\\(options\\)'].join('|'));
+const SKIP = /\.test\.|testkit|quiet-build/;
 
-test('no file that takes a page launches a browser itself', () => {
-  const files = TAKERS.flatMap((t) => (/\.mjs$/.test(t) ? [t]
-    : fs.readdirSync(path.join(ROOT, t), { recursive: true })
-      .map((f) => `${t}/${f}`).filter((f) => /\.(ts|mjs)$/.test(f))));
-  const own = files.filter((f) => !f.endsWith('/quiet-build.mjs')
-    && /(chromium|\)\s*)\.launch\(/.test(fs.readFileSync(path.join(ROOT, f),
-      'utf8')));
-  assert.deepEqual(own, []);
+const sources = (top) => fs.readdirSync(path.join(ROOT, top),
+  { withFileTypes: true }).flatMap((e) => {
+  const at = `${top}/${e.name}`;
+  if (e.isDirectory()) {
+    return /^(node_modules|tests|dist|\.next)$/.test(e.name) ? []
+      : sources(at);
+  }
+  return /\.(mjs|ts|js)$/.test(e.name) && !SKIP.test(e.name) ? [at] : [];
+});
+
+test('every browser start is the one launch, or named with why', () => {
+  const found = [...sources('tools'), ...sources('packages')].filter((f) =>
+    STARTS.test(fs.readFileSync(path.join(ROOT, f), 'utf8'))).sort();
+  const named = JSON.parse(fs.readFileSync(path.join(ROOT,
+    'tools/fixtures/browser-starts.json'), 'utf8')).groups
+    .flatMap((g) => g.files).sort();
+  assert.deepEqual(found, named);
 });

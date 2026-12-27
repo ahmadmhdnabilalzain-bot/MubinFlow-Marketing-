@@ -3,6 +3,14 @@
 import { existsSync, readdirSync, statSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 
+/** A browser that paints the same way each time: in software, one raster
+ * thread, no part repainted on its own, no late decode, one colour. */
+export const STEADY = ['--disable-gpu', '--disable-partial-raster',
+  '--num-raster-threads=1', '--disable-checker-imaging',
+  '--disable-image-animation-resync', '--disable-threaded-animation',
+  '--disable-threaded-scrolling', '--disable-lcd-antialiasing',
+  '--disable-skia-runtime-opts', '--force-color-profile=srgb'];
+
 const SHELL = /^(chrome-headless-shell|headless_shell)$/;
 const TRIES = 3;
 
