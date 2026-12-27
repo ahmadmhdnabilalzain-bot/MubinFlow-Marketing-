@@ -3,13 +3,13 @@
 // `senior-queue-work`, so a job that writes its matter again never
 // writes over who has it. Taking and finishing are one compare-and-set
 // each: of two people at once, one gets it and the other is told.
-import type { ServiceRecords } from "@payroll/marketing-worker-service";
+import {
+  CLOSES_ITSELF, type ServiceRecords,
+} from "@payroll/marketing-worker-service";
 
 export const TEAM_QUEUE = "senior-queue";
 export const TEAM_WORK = "senior-queue-work";
 export const NOTE_MAX = 500;
-/** Kinds no person or seat closes: only the thing itself does. */
-export const CLOSES_ITSELF: ReadonlySet<string> = new Set(["ads-door"]);
 
 /** A matter as a job filed it. */
 export type QueueSource = { client: string; order?: string;

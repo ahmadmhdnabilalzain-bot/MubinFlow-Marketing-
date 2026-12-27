@@ -11,6 +11,7 @@ import { PLAN_DAYS, type AdsState } from "./ads-core";
 import { logError } from "./error-log";
 import type { JobEnv, JobState } from "./jobs";
 import type { OrderRecord } from "./order-kind";
+import { CLOSES_ITSELF } from "./queue-kinds";
 import { isClientStep } from "./order-steps";
 import {
   COLL as SCHEDULE, type ScheduleState,
@@ -121,7 +122,7 @@ const names = (text: string, order: string) =>
 const rowOf = (order: string) => `stands-still ${order}`;
 
 type Matter = { order?: string; client?: string; status?: string;
-  at: string; reasons?: string[] };
+  kind?: string; at: string; reasons?: string[] };
 
 /** A row or a matter about the order still asks somebody, or was answered
  * within the hour. Null where the rows cannot be read. */
@@ -138,6 +139,7 @@ async function asked(e: JobEnv, client: string, order: string, now: number) {
   let matter = false;
   for (const { key, value: m } of await e.records.list<Matter>(
     "senior-queue", `${client}/`)) {
+    if (CLOSES_ITSELF.has(m.kind ?? "")) continue;
     if (m.status !== "open" || m.order !== order
       && !names(`${key} ${m.reasons?.join(" ")}`, order)) continue;
     const work = await e.records.get<{ of?: string; done?: { at: string } }>(
