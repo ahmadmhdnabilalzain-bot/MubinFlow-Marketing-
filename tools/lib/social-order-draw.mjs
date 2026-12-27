@@ -39,7 +39,7 @@ export function drawingDoors(k) {
       .edit(a) });
   // the cover: who it shows is cast from written fields; a refusal for
   // age rewrites the scene and never stops the order
-  const coverShot = async (c, o, w, words, id) => {
+  const coverShot = async (c, o, w, words, id, take) => {
     const base = isFilm(w) ? null : personOf(w, await whoOf(c, o));
     const mend = mendOf(w, jobDir(jobsRoot, jobOf(o)));
     // a test's own picture maker asks no seat
@@ -58,7 +58,7 @@ export function drawingDoors(k) {
         ratio: isFilm(w) ? '9:16' : '4:5', job: jobOf(o),
         planCheck: (full) => picturePromptFaults({ ...w, picture: scene },
           full),
-        dir: jobDir(jobsRoot, jobOf(o)), piece: `${id} cover` });
+        dir: jobDir(jobsRoot, jobOf(o)), piece: `${id} cover`, take });
         if (r.underAge) throw new AgeRefused(r.why);
         return r;
       } });
@@ -76,7 +76,8 @@ export function drawingDoors(k) {
       who: await whoOf(c, o),
       doors: doorsOf(doorOf(o), jobDir(jobsRoot, jobOf(o))),
       doorFor: () => doorOf(o, { blankScreens: true }) }),
-    make: (c, o, w, words = '', id) => coverShot(c, o, w, words, id),
+    make: (c, o, w, words = '', id, take) => coverShot(c, o, w, words, id,
+      take),
     finish: async (c, o, id, w, r) => finishPost({ id, w, r,
       dir: dir(c, o), draw, brand: await brandFor(c, o), proof,
       business: (await briefOf(c, o)).business,

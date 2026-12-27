@@ -330,7 +330,10 @@ export function plant(fn) {
     const again = rerun && made && (had.get(given) ?? 0) < (paid.get(given)
       ?? 0);
     if (rerun && made) add(had, given);
-    if (rerun && made && (!stops() || again)) {
+    // the two seats of a "stands" are asked when the ruled talk ends, so a
+    // first asking here is no second purchase; the same one again is
+    const seats = given.includes('--- the sentences ---');
+    if (rerun && made && (again || (!stops() && !seats))) {
       seen.remade += 1;
       seen.made.push(given.slice(0, 160));
       if (given.includes(MARK)) seen.ruledMade += 1;
