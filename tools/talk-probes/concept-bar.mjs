@@ -74,6 +74,8 @@ export async function run({ lifts, stands = true, over = () => null,
   process.env.MF_JUDGING_HOLD_FILE = path.join(root, 'hold.json');
   fs.writeFileSync(process.env.MF_JUDGING_HOLD_FILE,
     JSON.stringify({ held: false, needs: [] }));
+  // the talks have a folder, as the real five's do: a hold files its row
+  held.dir = root;
   try {
     return await runWire({ ask: counted(ask), jobsRoot: root,
       ensure: async () => {} }, ctx,

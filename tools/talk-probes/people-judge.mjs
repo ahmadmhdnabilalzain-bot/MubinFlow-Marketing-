@@ -63,8 +63,16 @@ export default async function probe() {
   const stuck = await run(() => false, 1);
   const kept = fs.mkdtempSync(path.join(os.tmpdir(), 'talk-people-'));
   // once more: the last take judged again, as it is on disk
+  // where the hold is lifted later, one new take is made and believed
+  const lifted = /^(late|quiet|stop|twice)/
+    .test(process.env.TALK_PLANT ?? '');
+  const mended = () => {
+    fs.rmSync(path.join(kept, 's1.mp4'), { force: true });
+    return run(() => true, 5, kept, 5);
+  };
   const never = await step(() => run(() => false, 4, kept),
-    (r) => r.open.join('; '), () => run(() => false, 4, kept, 4));
+    (r) => r.open.join('; '),
+    lifted ? mended : () => run(() => false, 4, kept, 4));
   // no seat is called after the ruling: a take is bought only on a person's
   // release, and the words go back to the film road in its own sentence
   if (never.said.some((x) => String(x).includes(MARK))) seen.reached += 1;

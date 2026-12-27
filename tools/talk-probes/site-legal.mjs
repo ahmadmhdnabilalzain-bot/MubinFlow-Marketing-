@@ -42,6 +42,8 @@ const verdict = (settled) => (items) => ({ verdicts: items.map(({ id }) =>
 async function run(read) {
   const ctx = { order: { talks: onDisk([]) }, seat: counted(seat(read)),
     cacheDir: fs.mkdtempSync(path.join(os.tmpdir(), 'talk-legal-')) };
+  ctx.save = () => fs.writeFileSync(path.join(ctx.cacheDir, 'order.json'),
+    JSON.stringify(ctx.order));
   return { ctx, done: legalChanges(ctx, facts) };
 }
 

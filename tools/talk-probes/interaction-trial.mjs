@@ -34,9 +34,12 @@ async function run(score, builds, ruling = upWords, keep = {}) {
         rule: 'idea' }],
       words: 'My verdict on the opening.' }) : ruling(q.task) }) };
   deps.ask = counted(deps.ask);
-  const order = path.join(dir, 'order.json');
-  fs.writeFileSync(order, '{"jobNumber":"INT-p"}');
-  const check = trialOf({ jobNumber: 'INT-p', order: {}, file: order },
+  // the trial of a real build has its order file: a hold files its row
+  const orderFile = path.join(dir, 'order.json');
+  if (!fs.existsSync(orderFile)) {
+    fs.writeFileSync(orderFile, '{"jobNumber":"INT-p"}');
+  }
+  const check = trialOf({ jobNumber: 'INT-p', order: {}, file: orderFile },
     deps, PLAN);
   // as the build loop does: the web developer makes each page, told the
   // last faults, and the trial reads it
