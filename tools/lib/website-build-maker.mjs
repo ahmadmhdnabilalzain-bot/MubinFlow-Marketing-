@@ -320,8 +320,6 @@ export function buildMaker(deps = {}) {
       step: `website-build-${c.step}`, role: ROLE, service: 'website',
       root: deps.jobsRoot,
       spend: ctx.order.spend }, () => (deps.ask ?? claudeAsk)({ ...c,
-      ...(c.step === 'draft' && refused.files.length
-        ? { files: [...c.files ?? [], ...refused.files] } : {}),
       system: `${SYSTEM}\n\n${c.system}` }));
     const asked = paid.ask(metered);
     let n = 0;
@@ -348,6 +346,8 @@ export function buildMaker(deps = {}) {
     const gen = (t) => generateWith({ actions,
       id: `${ctx.jobNumber}:website-build:`
       + `${n += 1}`, kind: 'website', service: 'website', task: t,
+    // what was refused is shown to the draft, and declared as such
+    ...(refused.files.length && { seen: refused.files }),
     visual: true }, asked, { config: deps.loop, look,
       folder: { job: ctx.jobNumber, root: deps.jobsRoot } });
     const final = path.join(dirOf(ctx.file), 'build');
