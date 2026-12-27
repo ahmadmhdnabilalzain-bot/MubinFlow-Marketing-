@@ -64,7 +64,7 @@ const WHAT: Record<string, string> = {
   "website-order": "delay.website", "logo-order": "delay.logo",
   "ads-order": "delay.ads", "search-order": "delay.search",
   "social-order": "delay.posts", "schedule-order": "delay.schedule",
-  "read-day": "delay.report" };
+  "read-day": "delay.report", "rival-study": "delay.rivals" };
 
 /** What a job's lines are about, in the client's words. */
 export const wordsOf = (job: string): Words => {
