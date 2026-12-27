@@ -289,13 +289,15 @@ describe("what counts as cared for", () => {
     }
   });
 
-  it("a made step waiting its turn with the judge raises no row for two "
-    + "hours, then one", async () => {
+  it("a made step's judge has its own job: its near run counts", async () => {
     const r = rig();
-    await r.put("website-order", { step: "ready-to-judge", since: at(0) });
+    await r.put("website-order", { step: "ready-to-judge", since: at(0),
+      waiting: { who: "team", why: "the director's review" } });
+    await r.records.put("job-state", `${C}/website-order:o1:judge:1`, {
+      job: "website-order:o1:judge:1", nextTryAt: at(2 / 24) });
     await r.day(0.04);
     expect(await r.rows()).toHaveLength(0);
-    await r.day(0.1);
+    await r.day(1);
     expect(await r.rows()).toHaveLength(1);
   });
 });

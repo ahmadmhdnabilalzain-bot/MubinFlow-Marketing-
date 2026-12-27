@@ -25,7 +25,11 @@ const post = (view: string) => ({ kind: "post", platform: "instagram",
   picture: `Loaves on marble, ${view}`, caption: {
     en: "Fresh bread every morning.", ar: "نخبز لكم كل صباح." } });
 
-async function made(fails: (id: string, nth: number) => boolean) {
+const slide = { en: { headline: "Baked today" },
+  ar: { headline: "خبز اليوم" } };
+
+async function made(fails: (id: string, nth: number) => boolean,
+  first: object = {}) {
   const base = fs.mkdtempSync(path.join(os.tmpdir(), "design-road-"));
   const tries: Record<string, number> = {};
   const draw = async ({ id, dir }: { id: string; dir: string }) => {
@@ -38,7 +42,8 @@ async function made(fails: (id: string, nth: number) => boolean) {
     standInArabic, base, platform: "instagram", draw, proof: true,
   pictures: async () => ({ bytes: standInPng(), standIn: false }),
   jobsRoot: path.join(base, "jobs"), job: () => "INT-social-o1",
-  agents: { write: async () => [post("from above"), post("close"),
+  agents: { write: async () => [{ ...post("from above"), ...first },
+    post("close"),
     post("by a window")],
     repair: async (_b: unknown, p: unknown) => p,
     revise: async (_b: unknown, p: unknown) => p,
@@ -67,4 +72,13 @@ describe("a design that fails", () => {
       "p2-designed.png", "p3-designed.png"]);
     expect(tries.p1).toBe(2);
   }, 60_000);
+
+  it.each([["post", {}], ["carousel", { kind: "carousel", design: { family: "poster",
+      shape: "4:5", copy, slides: [slide, slide] } }]])(
+    "of a %s holds only that piece", async (_kind, first) => {
+      const { pieces } = await made((id) => id === "p1", first);
+      expect(pieces.map((p) => p.files)).toEqual([[], ["p2-designed.png"],
+        ["p3-designed.png"]]);
+    }, 60_000);
 });
+

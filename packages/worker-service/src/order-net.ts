@@ -49,10 +49,6 @@ const website: Kind = { ...flow, held: (r, now) => {
   const o = r as unknown as OrderRecord;
   // the pick lock
   if (o.until && Date.parse(o.until) > now) return clear;
-  // a made step is taken to its judge by the next ticks' own turn
-  if (o.step === "ready-to-judge" && now - Date.parse(o.since) < 2 * HOUR) {
-    return clear;
-  }
   return o.waiting?.who === "client" || !o.waiting && isClientStep(o.step)
     ? client(o.since) : stuck(o.step);
 } };
@@ -108,7 +104,7 @@ const ads: Kind = { ...flow, unpaid: () => false, held: (r, now) => {
 
 const search: Kind = { ...flow,
   unpaid: (r) => (r as unknown as SearchOrder).paid === false,
-  ended: (r) => r.closed === true
+  ended: (r) => r.closed === true || r.done === true
     || nextStep(r as unknown as SearchOrder) === null,
   held: (r) => {
     const o = r as unknown as SearchOrder, next = nextStep(o)!;
@@ -160,11 +156,16 @@ async function asked(e: JobEnv, client: string, order: string, now: number) {
     || own.some((a) => fresh(a.answer?.at)) };
 }
 
+/** A job of the order, whatever follows its name: the judge of a made
+ * step has a job of its own (`website-order:<order>:judge:2`). */
+const ofOrder = (job: string, order: string) =>
+  job.split(":").includes(order);
+
 /** The order's own job runs again by itself within the day. */
 async function retried(e: JobEnv, client: string, order: string,
   now: number) {
   const jobs = await e.records.list<JobState>("job-state", `${client}/`);
-  return jobs.some(({ value: j }) => j.job.endsWith(`:${order}`)
+  return jobs.some(({ value: j }) => ofOrder(j.job, order)
     && j.nextTryAt !== undefined && Date.parse(j.nextTryAt) > now
     && Date.parse(j.nextTryAt) - now <= DAY);
 }
@@ -251,7 +252,7 @@ async function unbegun(e: JobEnv, client: string, at: string) {
       || now - Date.parse(o.paidAt) < HOUR) continue;
     const ids = orderIds(o.id, jobs.records);
     let begun = states.some((s) => ids.some((id) =>
-      s.value.job.endsWith(`:${id}`)));
+      ofOrder(s.value.job, id)));
     for (const c of RECORDS) {
       for (const id of ids) {
         begun ||= await e.records.get(c, `${client}/${id}`) !== undefined;
