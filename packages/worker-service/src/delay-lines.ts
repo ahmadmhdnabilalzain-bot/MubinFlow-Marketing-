@@ -77,6 +77,12 @@ export async function delayOpen(e: JobEnv, client: string, job: string) {
   return all.some((m) => m.value.open);
 }
 
+/** Whether the client reads that this job is with our team, still. */
+export async function delayWithTeam(e: JobEnv, client: string, job: string) {
+  const all = await e.records.list<Kept>(COLLECTION, `${client}/${job}/`);
+  return all.some((m) => m.value.open && m.value.team);
+}
+
 const rk = (client: string, x: DelayMatter) =>
   `${client}/${x.job}/${x.step}`;
 

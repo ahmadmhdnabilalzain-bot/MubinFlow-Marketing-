@@ -7,7 +7,7 @@
 // stops a closed order's flow by marking its record `closed`. Every
 // change of stage queues one plain message. Paid steps ask the spend
 // rule first; a refusal holds the step and asks the client to pay.
-import { delayed, delayMatter, delayTimed } from "./delay-lines";
+import { delayed, delayMatter, delayTimed, delayWithTeam } from "./delay-lines";
 import { loadTable, minutesFor } from "./step-times";
 import { readLeftOver } from "./social-order-comments";
 import { recordStops } from "./stops";
@@ -65,6 +65,8 @@ async function announce(e: JobEnv, k: OrderKind, client: string,
 const begin = (e: JobEnv, k: OrderKind, client: string, order: string,
   st: OrderState, at: string) => async () => {
   const steps = stretch([st.step, ...(st.ahead ?? [])]);
+  // held with our team: the client is promised no new time
+  if (await delayWithTeam(e, client, `${k.record}:${order}`)) return;
   const time = await timeLeft(e, steps);
   await tell(e, client, `order/${order}/${st.step}`, at, "stage",
     (k.words ?? say).working(st.step, time));
