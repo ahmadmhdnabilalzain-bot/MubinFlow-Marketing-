@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { jsonOf } from './gen-loop-record.mjs';
 import { isSilence } from './seat-silence.mjs';
+import { saidSettled } from './talk-said.mjs';
 import { TALK_FORM } from './gen-loop-talk.mjs';
 import { laid, markOf } from './really-changed.mjs';
 import { onNewWork, stopped, Refused } from './talk-ruling.mjs';
@@ -127,11 +128,8 @@ const askOpener = (c) => async (t) => {
   const by = t.asker === c.signedBy ? 'You have' : 'The seat above you has';
   const task = `${TALK_FORM.confirm}\n\n--- your points ---\n${t.question}`
     + `\n\n${by} since signed the document given above.`;
-  const j = jsonOf(await seatsOf(c)(t.asker, task), 'the confirmation');
-  if (typeof j.settled !== 'boolean' || !String(j.words ?? '').trim()) {
-    throw new Error('the confirmation says neither settled nor open');
-  }
-  return j;
+  return saidSettled(t, t.asker,
+    (why) => seatsOf(c)(t.asker, `${task}${why}`));
 };
 
 /** The document is signed: every talk about it is ended by its opener.
@@ -149,6 +147,11 @@ export async function signed(c) {
       again: async () => ({ event: signer === c.signer
         ? 'A mended version was handed over.'
         : 'The seat above signed the document as it stands.' }) });
+    // no answer that could be read is no sign-off: held on its row
+    if (ended.state !== 'confirmed' && !wasRuled(ended)) {
+      throw new Error(`make-held: ${signer} gave no answer that could be `
+        + `read on ${c.artifact}; it waits on its row`);
+    }
     if (rejected(ended)) bad ??= ended;
   }
   return bad ?? talks.find(rejected);

@@ -5,6 +5,7 @@
 // and reads the answer), and a free layout fingerprint compares ours
 // with every floor site before any paid call (the verdict it files is
 // built here). Everything paid or live is a port elsewhere.
+import { aloneOf } from "../../../../../tools/lib/strict-answer.mjs";
 import {
   MARKETING_FLOOR_CRITERIA, MARKETING_FLOOR_SITES_SHOWN,
   MarketingFloorVerdict, marketingFloorCompare, marketingFloorOutcome,
@@ -37,9 +38,8 @@ export function marketingFloorReskinAsk(ours: string, floor: string[]):
  * a slip, asked again once by the judge. A "yes" needs its reason. */
 export function marketingFloorReskins(answer: string,
   sites: { letter: string; url: string }[]): MarketingFloorReskin[] {
-  const m = /\{[\s\S]*\}/.exec(answer);
-  const got = (JSON.parse(m?.[0] ?? "{}") as { reskin?: Record<string,
-    { yes?: unknown; reason?: unknown }> }).reskin ?? {};
+  const got = (aloneOf(answer) as { reskin?: Record<string,
+    { yes?: unknown; reason?: unknown }> } | null)?.reskin ?? {};
   const out: MarketingFloorReskin[] = [];
   for (const s of sites) {
     const x = got[s.letter];

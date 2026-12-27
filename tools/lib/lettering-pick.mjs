@@ -1,6 +1,7 @@
 // The designer seat picks the one change that belongs to the name; code
 // performs it; the craft gate and then the judge must pass it. Anything
 // unclear fails: no lettering, no lockup.
+import { aloneOf } from './strict-answer.mjs';
 import { keptRefused, whyRefused } from './lift-gate.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -31,10 +32,8 @@ const taskOf = (name, about, offered, notes, symbol) => `The name `
   + 'Reply with JSON only: {"choice":"<id>","why":"..."}'
   + (notes.length ? `\nRefused so far:\n${notes.join('\n')}` : '');
 
-const jsonOf = (text) => {
-  try { return JSON.parse(/\{[\s\S]*\}/.exec(text)[0]); }
-  catch { return null; }
-};
+/** The designer's choice, said alone. */
+export const choiceSaid = (text) => aloneOf(text);
 
 class NoDrawing extends TriesSpent {}
 
@@ -43,8 +42,8 @@ class NoDrawing extends TriesSpent {}
 async function drawing(run) {
   const { name, face, about, symbol, ask, offered, notes } = run;
   while (run.bad < TRIES) {
-    const got = jsonOf(await ask(taskOf(name, about, offered, notes, symbol),
-      { symbol }));
+    const asked = taskOf(name, about, offered, notes, symbol);
+    const got = choiceSaid(await ask(asked, { symbol }));
     const pick = offered.find((o) => o.id === got?.choice);
     if (!pick || String(got.why ?? '').length < 12) {
       notes.push('that was not one of the ids with its reason');
@@ -109,6 +108,8 @@ async function judged(run, { judge, talks, save, up, made }) {
   const look = async () => {
     const verdict = await judge({ name, svg: now.made.svg,
       change: now.change, symbol });
+    // no words: asked once more, then held on the talk's row
+    if (verdict?.unread) return { settled: false, words: '' };
     const settled = verdict?.ok === true;
     // the judge's reasons, else its whole reply: never a line of ours
     const why = (verdict?.reasons ?? []).join('; ') || verdict?.said;

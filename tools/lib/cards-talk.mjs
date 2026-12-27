@@ -2,13 +2,13 @@
 // note on a card, the writer's adjustment, and only the ranker's own
 // score of the adjusted card confirms. One adjust run and one score serve
 // every card still open in a round.
+import { saidSettled } from './talk-said.mjs';
 import { saidWords } from './strict-answer.mjs';
 import path from 'node:path';
 import { keptRefused } from './lift-gate.mjs';
 import { atHome } from './talk-home.mjs';
 import { ruledText } from './talk-state.mjs';
 import { KEEP } from './concept-select.mjs';
-import { jsonOf } from './gen-loop-record.mjs';
 import { batched, doorSeats, settleSoFar, TalkWaits, wasRuled }
   from './talk-seats.mjs';
 import { onNewWork } from './talk-ruling.mjs';
@@ -76,9 +76,10 @@ function talkOn({ state, mend, d, talks }, id, note) {
     material: answer,
     read: async (t) => {
       if (state.gone.has(id)) {
-        return jsonOf((await door(d)({ agent: RANKER, model: d.models.cd,
+        return saidSettled(t, RANKER, async (why) => (await door(d)({
+          agent: RANKER, model: d.models.cd,
           system: 'You ranked concept cards. Answer JSON only.',
-          task: GONE(note) })).text, 'the ranker\'s word');
+          task: `${GONE(note)}${why}` })).text);
       }
       // no score is no reading: the talk waits, open, and holds the step
       if (scoreless(state, id)) {

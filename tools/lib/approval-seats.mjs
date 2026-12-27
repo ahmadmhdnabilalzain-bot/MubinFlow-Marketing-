@@ -8,6 +8,7 @@ import { orderAsk } from './order-context.mjs';
 import { assertSees, isVisual } from './seat-eyes.mjs';
 import { modelOfSeat } from './talk-say.mjs';
 import { RULE_ASK, HAVE_ASK } from './talks.mjs';
+import { AGAIN, aloneOf } from './strict-answer.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ['judge:strategy'];
@@ -74,16 +75,22 @@ export function taskOf(i, doc) {
     ?? [`You are ${i.seat}. Review ${i.artifact} and decide.`, REVIEW];
   const ways = i.closing === true ? ' This is your closing reading of '
     + 'it: approve, or return it with what is still open.' : '';
-  const again = i.unclear === true ? ' Your last answer gave no reason. '
+  const bare = i.unclear === true ? ' Your last answer gave no reason. '
     + 'Give it in "reasons": what is wrong, or why it passes.' : '';
+  const again = i.unreadable === true ? ` ${AGAIN}` : bare;
   return `${head}${ways}${again}\n\nDocument:\n${doc}\n\nEarlier positions:\n`
     + `${seen || 'none'}${whom(i)}\n\n${form}`;
 }
 
+/** The seat's one object, said alone: an approval quoted is none, and
+ * no refusal either: it is unusable, and asked again. */
 export function parseAnswer(text) {
-  const m = /\{[\s\S]*\}/.exec(text);
-  if (!m) throw new Error('approval seat: no JSON in the answer');
-  return JSON.parse(m[0]);
+  const got = aloneOf(text);
+  if (got) return got;
+  // no words at all is silence, thrown on as it is; words that cannot be
+  // read are unusable and counted
+  throw Object.assign(new Error('approval seat: no JSON object in the '
+    + 'answer'), String(text ?? '').trim() ? { unusable: true } : {});
 }
 
 // a consult's moves are its own talk; the rest return to the maker

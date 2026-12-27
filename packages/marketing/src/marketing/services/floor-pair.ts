@@ -6,6 +6,7 @@
 // The effect wins only when code, not the judge, finds no point and no
 // summary short of the rival's (marketingFloorCompare). Everything paid
 // is a port: the judge is given in.
+import { aloneOf } from "../../../../../tools/lib/strict-answer.mjs";
 import { z } from "zod";
 import {
   MARKETING_FLOOR_CRITERIA, MarketingConsult, MarketingFloorScores,
@@ -112,9 +113,9 @@ export function marketingEffectPairTask(files: Record<"A" | "B", string[]>):
 
 /** The answer, read; throws on a missing or out-of-range score. */
 export function marketingEffectPairParse(text: string): Answer {
-  const m = /\{[\s\S]*\}/.exec(text);
-  if (!m) throw new Error("effect judge: the answer had no scores");
-  const j = JSON.parse(m[0]) as Answer;
+  const got = aloneOf(text);
+  if (!got) throw new Error("effect judge: the answer had no scores");
+  const j = got as unknown as Answer;
   for (const l of ["A", "B"] as const) {
     for (const p of [...MARKETING_EFFECT_POINTS, "originality"] as const) {
       const v = j[l]?.[p];

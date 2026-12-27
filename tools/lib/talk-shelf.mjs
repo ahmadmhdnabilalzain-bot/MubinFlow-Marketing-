@@ -16,7 +16,7 @@ import { asTalk } from './paid-held.mjs';
 import { HAVE_ASK, haveOf, keepJson, readKept }
   from './talks.mjs';
 import { RULE_ASK, ruleOf } from './talks.mjs';
-import { TAKE_ASK, workOf } from './talk-take.mjs';
+import { TAKE_ASK, takeWhy, workOf } from './talk-take.mjs';
 import { liftSeat } from './talk-seats.mjs';
 import { orderOf } from './ruled-order.mjs';
 import { aloneOf } from './strict-answer.mjs';
@@ -198,7 +198,7 @@ export function judgeSeats({ job, ask, models, service }) {
       + `closed. ${HAVE_ASK}\nThe talk, as data:\n${said(t)}`, t.channel)),
     take: async (t) => workOf(await seat(t.to,
       `${TAKE_ASK}\n\nThe ruling and what followed it, as data:\n${
-        orderOf(t)}`, t.channel)),
+        orderOf(t)}${takeWhy(t)}`, t.channel)),
   };
   // a talk with no order has no row, and nobody to come back for
   return job ? { ...seats, back: back(job, seats) } : seats;

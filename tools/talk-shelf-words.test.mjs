@@ -20,3 +20,23 @@ test('words quoted beside other text are not taken', async () => {
     assert.equal(await said(reply), '', reply);
   }
 });
+
+test('an unreadable take is asked again saying why', async () => {
+  const tasks = [];
+  const seats = judgeSeats({ job: 'INT-x', ask: async (role, task) => {
+    tasks.push(task);
+    return 'I could not see it: {"takes": true, "words": "Done."}';
+  } });
+  const at = '2026-12-27T10:00:00.000Z';
+  let t = { ...talk, ruler: 'managing-director', turns: [] };
+  const engine = await import(
+    '../packages/engine/src/marketing/talk-asked.ts');
+  const got = await engine.marketingTalkAsked(t, t.to,
+    'its work on the ruling', at, async () => {}, seats.take,
+    (x) => x.words !== '');
+  assert.equal(got.got, null);
+  assert.equal(tasks.length, 3);
+  assert.doesNotMatch(tasks[0], /could not be read/);
+  assert.match(tasks[1], /could not be read/);
+  assert.match(tasks[2], /could not be read/);
+});

@@ -7,7 +7,8 @@ import { goesOn, ruledText, waits } from './talk-state.mjs';
 import { orderText } from './ruled-order.mjs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
-import { jsonOf } from './gen-loop-record.mjs';
+import { aloneOf } from './strict-answer.mjs';
+import { saidSettled } from './talk-said.mjs';
 import { meteredAsk } from './people-read.mjs';
 import { modelOfAgent } from './seat-model.mjs';
 import { agentSeat, askedTwice, doorSeats, filedAs, settleSoFar, spokeOf,
@@ -43,7 +44,7 @@ export const CLASS = `In the same object give "taste": ${TASTE_IS}`;
 const lookOf = (text) => {
   const v = verdictOf(text);
   return { believed: v.settled, words: v.words,
-    taste: JSON.parse(/\{[\s\S]*\}/.exec(text)[0]).taste === true };
+    taste: aloneOf(text)?.taste === true };
 };
 const refusal = (t) => t.turns.findLast((x) => x.kind === 'again'
   || x.kind === 'ask')?.text ?? t.question;
@@ -310,11 +311,11 @@ export function peopleTalks({ job, dir, ask }) {
       };
       return settle(store.talks, { ...spec(store, id, had.question),
         act: async (order, t) => ({ event, words: await say(t, order) }),
-        read: async (t) => jsonOf((await door({ model:
-          modelOfAgent(JUDGE), task: `You refused a take: ${refusal(t)}\n${
+        read: (t) => saidSettled(t, JUDGE, async (why) => (await door({
+          model: modelOfAgent(JUDGE),
+          task: `You refused a take: ${refusal(t)}\n${
             event}\nAnswer one JSON object: {"settled":true|false,"words":`
-          + `"…"}. ${holds('approval', 'change')}` })).text,
-          'the judge\'s word'),
+          + `"…"}. ${holds('approval', 'change')}${why}` })).text),
         again: (_, now) => say(now) });
     },
   };

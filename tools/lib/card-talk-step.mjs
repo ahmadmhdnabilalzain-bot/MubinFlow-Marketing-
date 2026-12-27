@@ -1,12 +1,11 @@
 // What the card step does for its talks (cards-talk.mjs): which replies its
 // journal keeps, and the held row of each talk that waits.
-import { jsonOf } from './gen-loop-record.mjs';
 import { TALK_FORM } from './gen-loop-talk.mjs';
 import { DROP_READ } from './cards-drop-talk.mjs';
 import { cardSeats } from './cards-talk.mjs';
 import { readingOf } from './talk-seats.mjs';
 import { unfinished } from './talk-unfinished.mjs';
-import { HAVE_ASK, haveOf, talkProblems } from './talks.mjs';
+import { HAVE_ASK, haveOf, ruleOf, talkProblems } from './talks.mjs';
 import { fileHeld } from './held-file.mjs';
 import { heldRow } from './held-row.mjs';
 import { openRows } from './held-rows.mjs';
@@ -22,7 +21,7 @@ export function talkReply(q, text) {
       : got.confirmed === true;
   }
   if (q.task.startsWith(TALK_FORM.rule)) {
-    return typeof jsonOf(text, 'the ruling').stands === 'boolean';
+    return ruleOf(text) !== null;
   }
   const read = readingOf(q.task);
   if (read) return Boolean(read(text));

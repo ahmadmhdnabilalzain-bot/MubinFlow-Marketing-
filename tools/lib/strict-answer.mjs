@@ -12,8 +12,6 @@
 // nothing was seen ("The image did not load" beside a clear pass: the
 // prompt's {"unable"} is the way; for the fourth merge), and a row that
 // says "nothing wrong" in some other way than NOTHING's.
-import { worded } from './talks.mjs';
-
 /** Added to what every judge is asked: an honest way out. */
 export const HONEST = 'Answer with the object alone, and put in it '
   + '"verdict": "pass | fault". If you could not see or read the piece, '
@@ -23,6 +21,12 @@ export const AGAIN = 'Your answer could not be read. Send the object '
   + 'alone, nothing beside it.';
 
 const unreadable = (why) => ({ kind: 'unreadable', why });
+
+/** Words hold a letter or a figure in some script: marks, dashes and
+ * invisible characters alone say nothing (LEDGER 5dp). */
+const BLANK = /[\p{Default_Ignorable_Code_Point}\u2800]/gu;
+export const worded = (s) => typeof s === 'string'
+  && /[\p{L}\p{N}]/u.test(s.replace(BLANK, ''));
 const plain = (v) => v !== null && typeof v === 'object'
   && !Array.isArray(v);
 const FENCE = /^```[a-z]*\s*|\s*```$/gi;
@@ -179,6 +183,25 @@ export function objectOf(answer, { piece } = {}) {
 export function aloneOf(answer) {
   const got = objectOf(answer);
   return got.value && !got.beside ? got.value : null;
+}
+
+/** `ask(why)` -> { text }, asked until `read(object)` takes it, saying why
+ * on a later asking. What cannot be read is neither a yes nor a no. */
+export async function askedWhole(ask, read, times = 3) {
+  for (let n = 0; n < times; n += 1) {
+    const reply = await ask(n ? `\n\n${AGAIN}` : '');
+    const got = read(aloneOf(reply.text) ?? {});
+    if (got !== undefined) return { reply, got };
+  }
+  throw Object.assign(new Error(`no answer could be read in ${times} `
+    + 'askings'), { unusable: true });
+}
+
+/** `{"settled": true|false, "words": "..."}` said alone, else null. */
+export function settledOf(answer) {
+  const o = aloneOf(answer);
+  return typeof o?.settled === 'boolean'
+    && saidWords(o.words) !== undefined ? o : null;
 }
 
 /** Why `got` (from objectOf) is no verdict of `kind` ('pass' | 'fault'),

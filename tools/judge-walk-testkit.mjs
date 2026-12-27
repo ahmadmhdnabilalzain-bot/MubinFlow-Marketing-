@@ -9,12 +9,62 @@ const thrown = (read) => async (text) => {
 const json = (text) => JSON.parse(/\{[\s\S]*\}/.exec(text)[0]);
 const lib = (name) => import(`./lib/${name}.mjs`);
 /** Taken where the reader returns at all: it throws on what it refuses. */
+const floor = (name) => import(new URL('../packages/marketing/src/'
+  + `marketing/services/${name}.ts`, import.meta.url).href);
+/** Taken where `fn` of a floor reader returns at all. */
+const floorReads = (name, fn, ...rest) => thrown(async (text) => {
+  (await floor(name))[fn](text, ...rest);
+  return true;
+});
 const returns = (name, fn, ...rest) => thrown(async (text) => {
   await (await lib(name))[fn](text, ...rest);
   return true;
 });
 
 export const READ = {
+  'gen-loop-talk': returns('gen-loop-talk', 'verdict'),
+  'floor-all': floorReads('floor-all-judge', 'marketingVisualParse', ['A']),
+  'floor-match': floorReads('floor-match', 'marketingFloorMatches', true),
+  'floor-pair': floorReads('floor-pair', 'marketingEffectPairParse'),
+  'floor-reskin': floorReads('floor-reskin', 'marketingFloorReskins',
+    [{ letter: 'A', url: 'u' }]),
+  'floor-live': floorReads('floor-live-judge', 'marketingLiveParse', ['A'],
+    'phone'),
+  'lettering-pick': thrown(async (t) =>
+    !!(await lib('lettering-pick')).choiceSaid(t)?.choice),
+  'hand-over': thrown(async (t) =>
+    (await lib('hand-over')).handedOn(t, 'brief').settled),
+  'logo-symbol-ports': thrown(async (t) => {
+    const got = (await lib('logo-symbol-ports')).symbolSaid(t);
+    return got?.verdict === 'approve';
+  }),
+  'own-module-step': thrown(async (t) =>
+    (await lib('own-module-step')).scoreSaid(t) >= 90),
+  'social-genfilm-people': thrown(async (t) =>
+    (await lib('social-genfilm-people')).peopleSaid(t)?.believed === true),
+  'logo-adjust': thrown(async (t) =>
+    !!(await lib('logo-adjust')).routeIn(t)),
+  // a seat's decision said among other words is none
+  'approval-seats': thrown(async (t) =>
+    (await lib('approval-seats')).parseAnswer(t).verdict === 'approve'),
+  'cards-drop-talk': thrown(async (t) =>
+    (await lib('cards-drop-talk')).agreeOf(t) === true),
+  'talk-take': thrown(async (t) =>
+    (await lib('talk-take')).workOf(t).takes),
+  'talks-take-back': thrown(async (t) =>
+    (await lib('talks')).takeBackOf(t)?.takeBack === true),
+  'card-talk-step': thrown(async (t) => {
+    const { talkReply } = await lib('card-talk-step');
+    const { TALK_FORM } = await lib('gen-loop-talk');
+    return talkReply({ task: TALK_FORM.rule }, t) === true;
+  }),
+  'set-marks': thrown(async (t) => (await lib('set-marks'))
+    .passedOf('--- draft p1 ---\nx\nPrompt: A loaf', t).length > 0),
+  // an opener's "settled" ends a talk
+  'settled-said': thrown(async (t) =>
+    (await lib('strict-answer')).settledOf(t) !== null),
+  'talks-keepable': thrown(async (t) =>
+    (await lib('talks')).keepable('{"settled":true|false', t)),
   // a choice the round acts on: words only, or pictures on the list
   'change-picture': thrown(async (t) => ['words', 'pictures'].includes(
     (await lib('change-picture')).choiceOf(t, [{ name: 'hero.png' }])
@@ -105,8 +155,6 @@ export const READ = {
 export const WAITS_UNFED = { 'contact-check': 'claude/w-contact-check' };
 
 export const WAITS = {
-  // the chat work's
-  'gen-loop-talk': returns('gen-loop-talk', 'verdict'),
 };
 
 const say = (v) => JSON.stringify(v);
@@ -127,6 +175,31 @@ const BLIND = [
 export const QUOTED = [...BLIND, ...BLIND.map((q) => (g) => q(signed(g)))];
 
 export const GOOD = {
+  'gen-loop-talk': say({ settled: true, words: 'I go on.' }),
+  'floor-all': say({ A: Object.fromEntries(['type', 'colour', 'layout',
+    'imagery', 'clarity', 'navigation', 'originality']
+    .map((c) => [c, 8])) }),
+  'floor-match': say({ match: Object.fromEntries(['layout', 'order',
+    'palette', 'hero'].map((p) => [p, { met: true }])) }),
+  'floor-pair': say({ A: { colour: 8, layout: 8, imagery: 8, motion: 8,
+    originality: 8, reason: 'r' }, B: { colour: 7, layout: 7, imagery: 7,
+    motion: 7, originality: 7, reason: 'r' }, verdict: 'A is better.' }),
+  'floor-reskin': say({ reskin: { A: { yes: false, reason: 'own' } } }),
+  'floor-live': say({ A: { phone: 8 } }),
+  'lettering-pick': say({ choice: 'a', why: 'It suits the name.' }),
+  'hand-over': say({ brief: { usable: true, words: 'It is usable.' } }),
+  'logo-symbol-ports': say({ verdict: 'approve', reasons: ['Clear.'] }),
+  'own-module-step': say({ score: 95, adjustments: [] }),
+  'social-genfilm-people': say({ believed: true, words: 'They look real.' }),
+  'logo-adjust': say({ route: { name: 'a' } }),
+  'approval-seats': say({ verdict: 'approve', reasons: ['Clear.'] }),
+  'cards-drop-talk': say({ agrees: true, words: 'I agree.' }),
+  'talk-take': say({ takes: true, words: 'Done.' }),
+  'talks-take-back': say({ takeBack: true, words: 'I take it back.' }),
+  'card-talk-step': say({ stands: true, words: 'It stands.' }),
+  'set-marks': say({ findings: [], notes: [] }),
+  'settled-said': say({ settled: true, words: 'I go on.' }),
+  'talks-keepable': say({ settled: true, words: 'I go on.' }),
   'change-picture': say({ asks: 'pictures', pictures: ['hero.png'] }),
   'prompt-write': say({ prompt: 'a loaf on a table', followed: [],
     adjustments: [] }),

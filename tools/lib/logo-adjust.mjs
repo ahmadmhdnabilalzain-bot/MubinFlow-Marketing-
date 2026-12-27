@@ -1,5 +1,6 @@
 // A client's change to one route (LEDGER 4rq, 4rl): the agent adjusts
 // that route only, from their words, under the same checks as a made one.
+import { aloneOf } from './strict-answer.mjs';
 import { ROUNDS } from './logo-rounds.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -10,11 +11,9 @@ import { newIdea, redesigner, shownRoute, SYMBOL_CHANGE } from
 import { lowerSpec, onlyPantone, pantoneProblems } from
   './logo-pantone.mjs';
 
-const routeIn = (text) => {
-  try {
-    const r = JSON.parse(/\{[\s\S]*\}/.exec(text)[0]).route;
-    return r && typeof r === 'object' ? r : null;
-  } catch { return null; }
+export const routeIn = (text) => {
+  const r = aloneOf(String(text))?.route;
+  return r && typeof r === 'object' ? r : null;
 };
 
 /** The agent adjusts the one route in question from the client's words

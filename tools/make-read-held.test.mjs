@@ -16,7 +16,7 @@ const root = path.resolve('.');
 const agents = read(path.join(root, 'org', 'org.json')).agents
   .map((a) => a.id);
 
-test('a held business read run again is not written again', async () => {
+test('a held business read run again is not written again', async (t) => {
   const w = workdir('read-held');
   const before = process.env.MF_JOBS_ROOT;
   const log = console.log;
@@ -33,6 +33,8 @@ test('a held business read run again is not written again', async () => {
       says('VERDICT: approved\nSCORE: 95/100\nOk.'), says('no answer'));
     assert.equal(read(file).businessRead, undefined);
     process.exitCode = 0;
+    // an answer that cannot be read holds the talk until its clock asks
+    t.mock.timers.enable({ apis: ['Date'], now: Date.now() + 3_600_000 });
     await make(says('{"settled":true,"words":"my points are met"}'));
     assert.ok(read(file).businessRead, 'the filed read is taken');
     assert.ok(fs.existsSync(path.join(w.dir, 'docs', 'business-read.md')));

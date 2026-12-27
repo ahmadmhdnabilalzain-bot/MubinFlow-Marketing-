@@ -202,7 +202,7 @@ test('4rd: an unknown verdict or stance is refused', async () => {
 
 test('4rd: the seat call checks the model and parses the answer', async () => {
   const call = async () => ({ model: 'claude-opus-5-6', costUsd: 0.01,
-    text: 'sure {"verdict":"approve","reasons":["ok"]}' });
+    text: '```json\n{"verdict":"approve","reasons":["ok"]}\n```' });
   const ask = seatAsk({ root, docOf: () => 'doc', call });
   const r = await ask({ kind: 'review', seat: 'creative-director',
     artifact: A, positions: [] });
@@ -212,6 +212,8 @@ test('4rd: the seat call checks the model and parses the answer', async () => {
   await assert.rejects(wrong({ kind: 'review', seat: 'creative-director',
     artifact: A }), /answered by/);
   assert.throws(() => parseAnswer('no json'), /no JSON/);
+  // an approval among other words is none
+  assert.throws(() => parseAnswer('sure {"verdict":"approve"}'), /no JSON/);
   assert.match(taskOf({ kind: 'consult', seat: 'copywriter',
     asker: 'creative-director', question: 'tone?', positions: [] }, 'd'),
   /tone\?/);

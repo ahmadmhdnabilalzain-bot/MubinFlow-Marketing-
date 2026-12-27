@@ -2,9 +2,9 @@
 // a tools talk. The reviewer asked for changes; after the maker's
 // answer the same reviewer reads the result and says it is settled, or
 // what is still open. The words are the seat's own each time.
+import { settledOf } from './strict-answer.mjs';
 import { liftSeat } from './talk-seats.mjs';
 import fs from 'node:fs';
-import { jsonOf } from './gen-loop-record.mjs';
 import { rowsFor } from './gen-loop-part.mjs';
 import { LoopRefusal } from './gen-loop-config.mjs';
 import { answerOrFile, lastPoints, mendOrHold, quiet, readable }
@@ -31,9 +31,8 @@ TALK_FORM.ack = TALK_FORM.have;
 
 /** A seat's own yes or no, or nothing. */
 export function verdict(text) {
-  const j = jsonOf(text, 'the confirmation');
-  if (typeof j.settled !== 'boolean' || typeof j.words !== 'string'
-    || !j.words.trim()) {
+  const j = settledOf(text);
+  if (!j) {
     throw new LoopRefusal('the confirmation says neither settled nor open');
   }
   return j;

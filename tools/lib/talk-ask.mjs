@@ -25,7 +25,13 @@ export async function askUntil(t, who, ask, read, save) {
     const was = askedOf(t, who);
     count(t, who, was + 1);
     await save?.();
-    const reply = await asTalk(ask, t);
+    let reply;
+    try { reply = await asTalk(ask, t); } catch (e) {
+      // silence is no try: thrown on, and the count is as it was
+      count(t, who, was);
+      await save?.();
+      throw e;
+    }
     if (reply === LATER) {
       count(t, who, was);
       await save?.();
@@ -49,7 +55,11 @@ export async function askOrSilent(t, who, ask, read, save) {
   const got = await askUntil(t, who, async () => {
     try { return await ask(); } catch { return ''; }
   }, read, save);
-  if (got !== undefined) return got;
+  return got !== undefined ? got : heldSilent(t, who, save);
+}
+
+/** Files `who`'s silence as a fact, so the talk is held: LATER. */
+export async function heldSilent(t, who, save) {
   t.turns.push({ by: who, kind: 'event', text: `${who} gave no words.`,
     at: new Date().toISOString(), refusal: true, silent: true });
   await save?.();
