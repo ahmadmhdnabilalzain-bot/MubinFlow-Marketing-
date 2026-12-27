@@ -183,13 +183,18 @@ async function takeAll(at, pages, lanes, taking) {
   const jobs = pages.flatMap((name) => SIZES.map((size) => ({ name, size })));
   const got = [];
   let next = 0;
+  const one = async (i) => taking(take, at, jobs[i].name, jobs[i].size);
+  const dropped = [];
   const lane = async () => {
     while (next < jobs.length) {
       const i = next++;
-      got[i] = await taking(take, at, jobs[i].name, jobs[i].size);
+      // a capture lost under the load of the others is not the page's fault
+      got[i] = await one(i).catch(() => { dropped.push(i); });
     }
   };
   await Promise.all(Array.from({ length: lanes }, lane));
+  // again alone, once: what fails with nothing else running cannot be said
+  for (const i of dropped) got[i] = await one(i);
   return Object.fromEntries(jobs.map((j, i) =>
     [keyOf(j.name, j.size), got[i]]));
 }
