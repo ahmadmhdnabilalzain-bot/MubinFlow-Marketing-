@@ -164,6 +164,7 @@ describe("the ads plan page the client is mailed to (phone screen, "
     expect(acts.find((a) => a.kind === "approve-money")?.totalAed)
       .toBe(12000);
     expect(acts.filter((a) => a.kind === "revise")).toHaveLength(2);
+    expect(acts.length).toBe(6);
     expect(acts.every((a) => a.by !== "")).toBe(true);
     expect(kept.log.indexOf("start:meta"))
       .toBeGreaterThan(kept.log.indexOf("build:meta"));

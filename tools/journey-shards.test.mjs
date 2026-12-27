@@ -28,6 +28,7 @@ test('no time is kept for a journey that is not there', () => {
 test('no shard is more than ten minutes over the longest journey', () => {
   const sum = (s) => s.reduce((n, f) => n + (times[f] ?? 60), 0);
   const longest = Math.max(...files.map((f) => times[f] ?? 60));
+  assert.equal(shards.length, Number(count));
   for (const s of shards) assert.ok(sum(s) <= longest + 600, `${sum(s)}s`);
 });
 test('longest first, each to the lightest shard', () => {

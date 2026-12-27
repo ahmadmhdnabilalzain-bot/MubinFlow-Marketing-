@@ -39,8 +39,9 @@ describe("a website concept screen while the site is not yet built", () => {
     const text = await opened(p, `/client/job/${job}/concepts`);
     expect(await has(p, "input[name=concept]")).toBe(5);
     await allLoaded(p);
-    expect((await loaded(p)).length).toBeGreaterThanOrEqual(5);
-    expect((await loaded(p)).every(Boolean)).toBe(true);
+    const seen = await loaded(p);
+    expect(seen.length).toBeGreaterThanOrEqual(5);
+    expect(seen.every(Boolean)).toBe(true);
     expect(text.length).toBeGreaterThan(40);
     await shot(p, "concepts-en");
     await opened(p, `/client/job/${job}`);
