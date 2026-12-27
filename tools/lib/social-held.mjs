@@ -73,9 +73,12 @@ function paperRow(dir, job, said, made) {
   const had = unreadKept(dir);
   const now = Object.fromEntries(Object.entries(had).filter(([key]) => (
     key === 'brief' ? !made : unreadOf('file', key) !== null)));
-  const lost = LOST.exec(said)?.[0];
+  const found = LOST.exec(said)?.[0];
+  const key = found
+    && /^unreadable: [^\n]*? (\/.*?) cannot be read/.exec(found)?.[1];
+  // an unreadable .json has its one row from the sweep
+  const lost = key?.endsWith('.json') ? undefined : found;
   if (lost) {
-    const key = /^unreadable: [^\n]*? (\/.*?) cannot be read/.exec(lost)?.[1];
     now[key ?? 'brief'] = `${lost}: put it back or mend it; nothing is `
       + 'bought until then';
   }

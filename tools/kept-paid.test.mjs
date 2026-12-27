@@ -15,6 +15,7 @@ import { writeInTurn } from './lib/copy-pages-command.mjs';
 import { writerGate } from './lib/arabic-talk.mjs';
 import { confirmArabic } from './lib/site-arabic-confirm.mjs';
 import { openRows } from './lib/held-rows.mjs';
+import { heldMake } from './lib/social-held.mjs';
 
 const world = () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kp-'));
@@ -123,4 +124,49 @@ test('the site\'s Arabic talk record unreadable: no seat is asked again',
     fs.symlinkSync(f, f);
     await assert.rejects(run, /unreadable: the kept Arabic talk record/);
     assert.equal(asks, before);
+  });
+
+// who hears of it where the kept file lies in a folder with no order
+for (const [how, folder, job] of [
+  ['our own job folder', ['internal', 'INT-x', 'docs'], 'INT-x'],
+  ['a client job folder', ['clients', 'C-0001', 'jobs',
+    'C-0001-J002-cafe', 'docs'], 'C-0001-J002'],
+]) {
+  test(`with no order, ${how} holds the row`, async () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'nf-'));
+    const dir = path.join(root, ...folder);
+    fs.mkdirSync(dir, { recursive: true });
+    const go = () => paid({ dir, used: new Set() }, { q: 1 },
+      async () => '{"value":1}');
+    await go();
+    const [file] = files(dir);
+    fs.rmSync(file);
+    fs.symlinkSync(file, file);
+    await assert.rejects(go, /unreadable: the kept answer/);
+    const held = path.join(path.dirname(dir), 'held.json');
+    const [row, ...more] = JSON.parse(fs.readFileSync(held, 'utf8'))
+      .approvals ?? JSON.parse(fs.readFileSync(held, 'utf8'));
+    assert.equal(more.length, 0);
+    assert.equal(row.order, job);
+    assert.equal(row.to, 'account-manager');
+  });
+}
+
+test('a social make with no order anywhere still ends in one row',
+  async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'so-'));
+    const pick = () => libraryBed({ film: { shots: [] }, seconds: 9,
+      id: 'p1', dir, d: { castBed: async () => ({ id: null }) } });
+    await pick();
+    const [file] = fs.readdirSync(dir).map((f) => path.join(dir, f));
+    fs.rmSync(file);
+    fs.symlinkSync(file, file);
+    const made = await heldMake(dir, 'J-1', async () => {
+      try { await pick(); return { ok: true }; } catch (e) {
+        return { ok: false, message: e.message };
+      }
+    });
+    assert.equal(made.code, 'held');
+    assert.equal(made.held.length, 1);
+    assert.match(made.held[0].why, /p1-bed-cast\.json cannot be read/);
   });

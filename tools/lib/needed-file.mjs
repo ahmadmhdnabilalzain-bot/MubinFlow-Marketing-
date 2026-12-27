@@ -161,8 +161,8 @@ export const keptJson = (file, what, at) => keptPaid(file, what, at,
   (bytes) => parseJson(bytes.toString('utf8')));
 
 /** The order a kept file belongs to: the one named, else the nearest
- * above its folder; null where none says its number, so no row is filed
- * that nobody could tie to an order. */
+ * above its folder, else the job folder itself. Null where neither says a
+ * number: the fault is then only thrown, to the caller's own row. */
 function orderOf({ order, dir }) {
   let from = order ? path.dirname(order) : path.resolve(dir);
   for (let n = 0; n < 6; n += 1, from = path.dirname(from)) {
@@ -174,6 +174,20 @@ function orderOf({ order, dir }) {
     } catch { /* none here that reads */ }
     if (order) return null;
   }
+  return jobAbove(dir);
+}
+
+/** A job folder that holds no order says its number by its own name
+ * (usage.jobDir's two forms); no other folder's name is read. */
+function jobAbove(dir) {
+  let at = path.resolve(dir);
+  for (let n = 0; n < 6; n += 1, at = path.dirname(at)) {
+    const name = path.basename(at);
+    const client = /^(C-\d{4}-J\d{3})(-|$)/.exec(name)?.[1];
+    if (client) return { dir: at, job: client };
+    if (path.basename(path.dirname(at)) === 'internal'
+      && /^INT-[\w-]+$/.test(name)) return { dir: at, job: name };
+  }
   return null;
 }
 
@@ -182,7 +196,9 @@ function keptRow(at, file, faults) {
   const found = orderOf(at);
   if (!found) return;
   try {
-    holdFor(found.file, found.job, faults, `kept:${path.basename(file)}`);
+    const matter = `kept:${path.basename(file)}`;
+    if (found.file) holdFor(found.file, found.job, faults, matter);
+    else holdIn(found.dir, found.job, faults, matter);
   } catch {
     // a folder nobody may write in takes no row: the fault is still thrown
   }
