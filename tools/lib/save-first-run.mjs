@@ -52,7 +52,8 @@ const image = async () => {
   fileStandIn('a red jug', 'nano_banana_3');
   // the website's card carries its order, so the call opens its sector's bar
   const order = path.join(dir, 'order.json');
-  fs.writeFileSync(order, JSON.stringify({ orderId: 'INT-kill',
+  const { writeAtomic } = await import('./atomic-write.mjs');
+  writeAtomic(order, JSON.stringify({ orderId: 'INT-kill',
     sector: 'software', services: ['website'] }));
   process.env.MF_ORDER_FILE = order;
   await withUsage({ job: 'INT-kill', step: 'card-preview', root: jobs, dir,

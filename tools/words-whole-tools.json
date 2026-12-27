@@ -215,5 +215,9 @@
     "files": [
       "lib/make-concept-run.mjs"
     ]
+  },
+  {
+    "who": ["the tail of a floor run's last line, its log; the team reads"],
+    "files": ["lib/floor-guide-rows.mjs"]
   }
 ]
