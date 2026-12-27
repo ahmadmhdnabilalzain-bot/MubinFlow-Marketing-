@@ -32,9 +32,12 @@ export async function periodOf(ports: ServicePorts, client: string,
 /** Reads one client's open work, or says why it cannot be read. */
 export async function readWork(ports: ServicePorts, client: string,
   period: string): Promise<{ ok: true; work: ClientWork }
-  | { ok: false; message: string }> {
+  | { ok: false; message: string; nothing?: boolean }> {
   const v = await marketingReadView(ports, ports.store, client, period);
-  if (!v.ok) return { ok: false, message: v.message };
+  if (!v.ok) {
+    return { ok: false, message: v.message,
+      nothing: v.code === "nothing-yet" };
+  }
   const trig = await marketingTriggers(ports.store, v.view);
   const s = marketingStepsOf(v.view, trig);
   if (!s.ok) return { ok: false, message: s.message };

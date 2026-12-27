@@ -83,6 +83,9 @@ async function loop(e: MarketingWalkEnv, client: string, period: string,
         await marketingTakeUp(ports, e.deps, client, period);
       }
       const v = await marketingReadView(ports, ports.store, client, period);
+      if (!v.ok && v.code === "nothing-yet") {
+        return marketingOk({ walk: w });
+      }
       if (!v.ok) return failClosed(e, client, period, v.message);
       const trig = await marketingTriggers(ports.store, v.view)
         .catch((x: Error) => x.message);

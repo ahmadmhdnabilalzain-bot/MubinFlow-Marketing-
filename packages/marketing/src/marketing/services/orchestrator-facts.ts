@@ -52,7 +52,8 @@ export type MarketingView = {
 };
 
 /** Why the facts could not be read. */
-export type MarketingViewCode = "facts-unreadable";
+/** "nothing-yet": the client has only just signed up; not a failed read. */
+export type MarketingViewCode = "facts-unreadable" | "nothing-yet";
 type Doc = MarketingStoredDocument;
 
 const no = (what: string) => marketingRefuse("facts-unreadable" as const,
@@ -203,6 +204,17 @@ export async function marketingReadView(ports: MarketingFactsPorts,
     ops.list(client, "document")]);
   const book = await ops.list(client, "signup-order");
   if (!day.ok) return no("the date");
+  // only records not there yet, nothing filed and nothing paid: quiet. A
+  // read that fails, or a paid client without them, keeps its row
+  const own = [sw, st, pr,
+    await ops.get(client, "content-choice", client)];
+  if (own.some((x) => !x.ok)
+    && own.every((x) => x.ok || x.code === "not-found")
+    && standing.ok && docs.ok && docs.records.length === 0
+    && book.ok && !book.records.some((x) => x.record.state === "paid")) {
+    return marketingRefuse("nothing-yet",
+      "the client has nothing to walk yet");
+  }
   if (!sw.ok || !st.ok || !pr.ok || !standing.ok || !docs.ok) {
     return no("a record of the client");
   }

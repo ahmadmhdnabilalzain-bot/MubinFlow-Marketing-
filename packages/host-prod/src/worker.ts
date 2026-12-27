@@ -17,19 +17,15 @@ import { pgRecords } from "./kv";
 import { pause } from "./pause";
 import { oneAtATime } from "./tick-lease";
 import { renewPass } from "./threads-renew";
-import { OPERATOR } from "./operator";
 import { jobPorts } from "./job-ports";
 import { wiringOf } from "./runner-wiring";
 import type { RunnerWiring } from "./runner-steps";
 import { serviceHost } from "./service-host";
+import { OPERATOR_BOOKS } from "@payroll/marketing-worker-service";
 import { unitStopped } from "./stopped";
 
 const MIN = 60_000;
 
-/** The store lists every holder of a record. These are the operator's
- * own books (its settings, the invoice numbers), never a client, so no
- * client's pass is queued for them. */
-const BOOKS = [OPERATOR, "operator-own"];
 
 /** Puts the passes that come by the clock: an alert pass each minute
  * (for the whole host), an alarm pass each hour for every client. */
@@ -41,7 +37,7 @@ export async function putPasses(h: ProdHost, now = h.time.ms()) {
     key: `alert:${slot.slice(0, 16)}` });
   const all = await h.ports.store.operatorViewClientIds();
   if (!all.ok) return 0;
-  const books = new Set([...BOOKS, h.config.holder]);
+  const books = new Set([...OPERATOR_BOOKS, h.config.holder]);
   const clients = all.clients.filter((c) => !books.has(c));
   for (const client of clients) {
     await h.queue.enqueue({ client, kind: "alarm-pass",

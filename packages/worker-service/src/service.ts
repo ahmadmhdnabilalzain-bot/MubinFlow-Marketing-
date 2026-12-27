@@ -65,6 +65,10 @@ export type TickReport = {
 
 type Slots = { free: number; active: Set<Promise<void>> };
 
+/** The operator's own books hold records, but are never a client. */
+export const OPERATOR_BOOKS: readonly string[] = ["operator",
+  "operator-own"];
+
 export function createService(o: ServiceOptions) {
   const settings = serviceSettings(o.settings);
   const owner = o.owner ?? `svc-${process.pid}-${randomUUID().slice(0, 8)}`;
@@ -186,6 +190,11 @@ export function createService(o: ServiceOptions) {
     }
     await host.collect?.(client, period);
     let r = await readWork(host.ports, client, period);
+    if (!r.ok && r.nothing) {
+      await keep.client(client, now.at, { state: "idle",
+        why: "nothing is open", open: 0 });
+      return undefined;
+    }
     // an alert that cannot be filed never stops the client's turn
     await host.unreadable?.(client, r.ok ? null : r.message)
       .catch((x) => log(`${client}: ${String(x)}`));
@@ -252,10 +261,11 @@ export function createService(o: ServiceOptions) {
       await keep.beat(now.at, { state: "idle", lastError: all.message });
       return report;
     }
-    report.clients = all.clients.length;
+    const clients = all.clients.filter((c) => !OPERATOR_BOOKS.includes(c));
+    report.clients = clients.length;
     const work: ClientWork[] = [];
     const busy = new Set(await host.busy?.().catch(() => []) ?? []);
-    for (const c of await order(all.clients)) {
+    for (const c of await order(clients)) {
       try {
         const period = await periodOf(host.ports, c, now.date);
         const w = await perClient(c, period, now, report, busy);
