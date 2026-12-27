@@ -1,0 +1,62 @@
+// The way out of a piece held for a missing part: the Account Manager's
+// answer on its row. goOn makes it once more by the piece's own road; a
+// stop or "settled" buys nothing and the piece stays held.
+import { closeRows } from "./order-held";
+import { endChange } from "./social-order-held";
+import { save, type Ctx } from "./social-order-ctx";
+import type { PieceState, SocialPiece } from "./social-order-types";
+import type { HeldRow } from "./types";
+
+const MATTER = "part-missing/";
+
+export const partHeld = (p: PieceState, why: string, at: string):
+  HeldRow => ({ order: null, matter: `${MATTER}${p.id}`, at,
+  // the answers come first: a long reason is cut, never they
+  why: `${p.id} is held. goOn makes it once more, stop buys nothing, `
+    + `settled closes the row and it stays held: ${why}` });
+
+export const partNote = (p: PieceState) =>
+  p.talkHeld?.find((h) => h.matter.startsWith(MATTER));
+
+/** The order's own steps a piece is made again by. */
+export type Again = { change: (p: PieceState) => Promise<void>;
+  plain: (p: PieceState) => SocialPiece;
+  carry: (c: Ctx, p: PieceState) => Promise<unknown> };
+
+/** Acts on what was answered on the piece's row, if anything. */
+export async function partAnswered(c: Ctx, p: PieceState, again: Again) {
+  const note = partNote(p)!;
+  const got = await c.e.host.ports.store.get(c.client, "alarm",
+    `talk-held/${note.alarm}`);
+  if (!got.ok) return;
+  const row = got.record;
+  const reply = row.answer?.reply?.do;
+  if (reply === "stop") {
+    if (p.before) return endChange(c, p);
+    return closeRows(c.e, c.client, [note], "stopped", c.at);
+  }
+  if (!row.goOns && reply !== "go-on") return;
+  // the row goes first: one answer buys one making, however it ends
+  await closeRows(c.e, c.client, [note], "made again", c.at);
+  delete p.talkHeld;
+  await save(c);
+  if (p.request !== undefined) return again.change(p);
+  if (p.scripting) {
+    Object.assign(p.scripting, { made: false,
+      resumed: (p.scripting.resumed ?? 0) + 1 });
+    return;
+  }
+  const made = await c.p.repair(c.client, c.order, again.plain(p),
+    p.reasons ?? []);
+  Object.assign(p, made, { check: "todo" });
+  await again.carry(c, p);
+}
+
+/** A film whose kept file could not be read, answered or due: the change
+ * is made again, or the video is. */
+export async function remade(c: Ctx, p: PieceState, again: {
+  change: (p: PieceState) => Promise<void> }) {
+  if (p.request !== undefined) return again.change(p);
+  delete p.talkHeld;
+  if (p.scripting) p.scripting.made = false;
+}

@@ -16,6 +16,8 @@ import {
 import { calendarize } from "./social-month";
 import { captionFaults } from "./social-caption-gate";
 import { notMade, notWhole } from "./social-whole";
+import { partAnswered, partHeld, partNote, remade }
+  from "./social-remake";
 import {
   announceScripts, isVideo, planned, scripted, scriptWindow,
 } from "./social-script";
@@ -48,7 +50,8 @@ type Verdict = { piece: SocialPiece }
 async function judge(c: Ctx, p: SocialPiece): Promise<SeniorAnswer> {
   // the daily asking passes no piece that lacks a part either
   const gone = notMade(p) ? null : notWhole(p);
-  if (gone) return { ok: false, reasons: [gone] };
+  if (gone) return { ok: false, reasons: [gone], held: true,
+    rows: [partHeld(p as PieceState, gone, c.at)] };
   const rules = await c.p.captionRules?.(c.client, c.order);
   const before = await captionFaults(p, rules);
   if (before.length) return { ok: false, reasons: before };
@@ -73,7 +76,8 @@ export async function vetted(c: Ctx, piece: SocialPiece): Promise<Verdict> {
       ...(cur.film.rows ? { rows: cur.film.rows } : {}) };
     // any other missing part holds it too: no seat, no making again
     const gone = notMade(cur) ? null : notWhole(cur);
-    return gone ? { held: true, reasons: [gone] } : undefined;
+    return gone ? { held: true, reasons: [gone],
+      rows: [partHeld(cur as PieceState, gone, c.at)] } : undefined;
   };
   for (let tries = 0; tries < 2; tries++) {
     const no = held();
@@ -240,6 +244,11 @@ export async function releaseHeld(c: Ctx, again: {
       && p.check !== "passed" && p.check !== "script"
       && (p.check !== "unprepared" || talk);
     if (!held) continue;
+    if (partNote(p)) {
+      await partAnswered(c, p, { change: again.change, plain, carry });
+      await save(c);
+      continue;
+    }
     const waits = talk && !await heldAnswered(c, p, () => save(c));
     if (await endedByStop(c, p)) continue;
     if (waits) continue;
@@ -249,15 +258,6 @@ export async function releaseHeld(c: Ctx, again: {
     else await remade(c, p, again);
     await save(c);
   }
-}
-
-/** A film whose kept file could not be read, answered or due: the change
- * is made again, or the video is. */
-async function remade(c: Ctx, p: PieceState, again: {
-  change: (p: PieceState) => Promise<void> }) {
-  if (p.request !== undefined) return again.change(p);
-  delete p.talkHeld;
-  if (p.scripting) p.scripting.made = false;
 }
 
 /** A stop said while the piece was being made is looked at right before
