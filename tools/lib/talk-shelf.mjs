@@ -176,7 +176,7 @@ export function judgeSeats({ job, ask, models, service }) {
   // the take is work; every other ask is a talk's own question
   const call = (t, ...a) => asTalk(() => seat(...a), t);
   const seats = {
-    lift: liftSeat(call),
+    lift: (t, o) => liftSeat((...q) => call(t, ...q))(t, o),
     // words without the flag are no ruling, and are not silence either:
     // the engine counts them and asks once more
     rule: async (t) => {
