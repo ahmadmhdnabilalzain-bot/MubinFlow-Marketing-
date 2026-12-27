@@ -19,6 +19,7 @@ const TALK = 'arabic-pass:gate:talk-arabic-gate-67c460affdb133e2';
 const heldBy = (words, says, asks) => ({ words, asks, open: 0,
   rows: [{ matter: TALK, talk: true, says }] });
 const LATE = heldBy('not lifted', 'is ruled', [2, 2]);
+const STOP = heldBy('not lifted', 'is ruled', [2, 1]);
 const QUIET = heldBy('nothing new came', 'is ruled', [2, 1]);
 
 export default async function probe() {
@@ -29,7 +30,8 @@ export default async function probe() {
   fs.writeFileSync(order, JSON.stringify({ jobNumber: 'J1' }));
   // the new wording the writer brings once the hold is closed
   let anew = '';
-  endsHeld({ late: LATE, quiet: QUIET }, async () => {
+  // `stop` kills the run: the yes comes on the next one, as when late
+  endsHeld({ stop: STOP, late: LATE, quiet: QUIET }, async () => {
     anew = ' DONE';
     await released();
   });

@@ -11,7 +11,6 @@ import { findingsOf } from '../lib/may-lift.mjs';
 import { modelOfAgent } from '../lib/seat-model.mjs';
 import { ends, makerWords, temp } from './version-kit.mjs';
 import { step } from './plant.mjs';
-import { endsHeld } from './held-end.mjs';
 
 const FOUND = 'Findings: {"findings": [{"finding": "the light is '
   + 'flat", "kind": "light"}]}\n';
@@ -53,15 +52,8 @@ export default async function probe() {
   const t = ends();
   const kept = temp(t, 'media-');
   let times = 3;
-  // where the yes is there at once, "stands" on a review that stopped lifts
-  // nothing; released or clocked later, the two seats lift its taste finding
-  // and the work goes on
-  let verdict = 'returned';
-  const held = { words: 'the manager cannot lift this', rows: [{
-    matter: 'J1/pictures/media-review:item-1@9dcdf8802bad', talk: true,
-    says: 'cannot lift this: .*needs: a new make' }], asks: [2, 1],
-  open: 0 };
-  endsHeld({ stop: held }, () => { verdict = 'pass'; });
+  // "stop" kills the run, no manager says it: the yes comes on the next run,
+  // and the two seats lift the taste finding, so the work goes on
   // once the review passes, the command asks nothing more about an unchanged
   // take (media-judged.mjs sameAsLast); mediaTalk alone would judge it anew
   let passed;
@@ -78,7 +70,7 @@ export default async function probe() {
       if (process.env.TALK_PLANT === 'fresh') {
         return same(['returned'], 'another take');
       }
-      return same([verdict]);
+      return same(['returned']);
     });
   if (!late) assert.match(never.gate.join(), /ruling of talk .* stops/);
   // the talk as the last command left it
