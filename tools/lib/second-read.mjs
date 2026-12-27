@@ -11,11 +11,13 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { modelOfAgent } from './seat-model.mjs';
+import { SILENT_EXIT } from './claude-run.mjs';
+import { killDescendants } from './kill-tree.mjs';
+import { noAnswer, quietLimit } from './seat-silence.mjs';
 import { actOn, answered, finishPiece, finishTalks, heldTalks, judged, openOf,
   raise, readOpen, waiting } from './approval-talks.mjs';
 import { meetHandedBack } from './approval-back.mjs';
 import { handInWhy } from './hand-in.mjs';
-import { noAnswer } from './seat-silence.mjs';
 import { rowOn } from './held-file.mjs';
 
 export const ROADS = ['another-road', 'smaller-scope', 'ask-client'];
@@ -63,8 +65,27 @@ export function choiceOf(text) {
     ...(c.road === 'ask-client' ? { ar: c.ar.trim() } : {}) };
 }
 
-/** The seat child's exit where its client gave nothing. */
-export const SILENT_EXIT = 75;
+export { SILENT_EXIT };
+
+/** The seat command as its own process: it prints nothing until it has
+ * its answer, so the seat's quiet limit bounds the whole run, and past it
+ * all it started is killed too. */
+function seatRun(args, cwd) {
+  return new Promise((done, fail) => {
+    const p = spawn('node', args, { cwd, stdio: ['ignore', 'ignore', 'pipe'],
+      detached: true });
+    const limit = quietLimit(p, (e) => { killDescendants(p.pid); fail(e); });
+    let err = '';
+    p.stderr.on('data', (d) => { err += d; limit.heard(); });
+    p.on('error', (e) => { limit.off(); fail(e); });
+    p.on('close', (c) => {
+      limit.off();
+      if (c === 0) return done();
+      const why = err.slice(-300) || `the seat command ended with ${c}`;
+      fail(c === SILENT_EXIT ? noAnswer(why) : new Error(why));
+    });
+  });
+}
 
 /** One metered call of the seat through tools/claude-seat.mjs. */
 export async function askSenior({ root, seat, job, artifact, task }) {
@@ -73,24 +94,11 @@ export async function askSenior({ root, seat, job, artifact, task }) {
     const at = (f) => path.join(dir, f);
     fs.writeFileSync(at('system.md'), secondReadSystem(seat));
     fs.writeFileSync(at('task.md'), task);
-    await new Promise((done, fail) => {
-      const p = spawn('node', [path.join(root, 'tools/claude-seat.mjs'),
-        '--model', modelOfAgent(seat), '--system', at('system.md'), '--task',
-        at('task.md'), '--out', at('out.md'), '--job', job, '--step',
-        `second-read-${artifact}`, '--role', seat, '--read',
-        'second-read'], { cwd: root,
-        stdio: ['ignore', 'ignore', 'pipe'], timeout: 300_000 });
-      let err = '';
-      p.stderr.on('data', (d) => (err += d));
-      p.on('error', fail);
-      p.on('close', (c) => {
-        if (c === 0) return done();
-        const words = err.slice(-300) || 'the call ran out of time';
-        // no code: it was stopped at the time limit, with no answer
-        return fail(c === null || c === SILENT_EXIT
-          ? noAnswer(words) : new Error(words));
-      });
-    });
+    await seatRun([path.join(root, 'tools/claude-seat.mjs'),
+      '--model', modelOfAgent(seat), '--system', at('system.md'), '--task',
+      at('task.md'), '--out', at('out.md'), '--job', job, '--step',
+      `second-read-${artifact}`, '--role', seat, '--read', 'second-read'],
+    root);
     return choiceOf(fs.readFileSync(at('out.md'), 'utf8'));
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 }

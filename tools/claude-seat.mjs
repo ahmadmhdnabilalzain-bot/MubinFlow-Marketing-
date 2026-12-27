@@ -7,7 +7,8 @@
 //   node tools/claude-seat.mjs --model <id> --system s.md
 //     --task t.md --out answer.md --job INT-w-arabic --step gate-x
 import 'tsx';
-import { LEAN, spawnClaude } from "./lib/claude-spawn.mjs";
+import { LEAN } from "./lib/claude-spawn.mjs";
+import { runClaude, SILENT_EXIT } from "./lib/claude-run.mjs";
 import { takenFrom } from "./lib/claude-pair.mjs";
 export { LEAN };
 import fs from "node:fs";
@@ -21,7 +22,7 @@ import { estimateSeatTokens, estimateSeatUsd } from
 import { withKnowledge, withPassages } from "./lib/model-door.mjs";
 import { gatedCommand, jobDir, withUsage } from "./lib/usage.mjs";
 import { accepts, answered, doorIn } from "./lib/paid-answers.mjs";
-import { choiceOf, SILENT_EXIT } from "./lib/second-read.mjs";
+import { choiceOf } from "./lib/second-read.mjs";
 import { faultOf, isSilence, noAnswer } from "./lib/seat-silence.mjs";
 import { withScope } from "./lib/judging-hold.mjs";
 import { loopConfig } from "./lib/gen-loop-config.mjs";
@@ -61,18 +62,10 @@ export function claudeArgs(model, system) {
   return args;
 }
 
-function claude(model, system, task) {
-  return new Promise((resolve, reject) => {
-    const args = claudeArgs(model, system);
-    const p = spawnClaude(args);
-    let out = ""; let err = "";
-    p.stdout.on("data", (d) => (out += d));
-    p.stderr.on("data", (d) => (err += d));
-    p.on("error", reject);
-    p.on("close", (c) => c === 0 && out.trim() ? resolve(out)
-      : reject(endedBy(c, out, err)));
-    p.stdin.end(task);
-  });
+async function claude(model, system, task) {
+  const { code, out, err } = await runClaude(claudeArgs(model, system), task);
+  if (code === 0 && out.trim()) return out;
+  throw endedBy(code, out, err);
 }
 
 /** A client that gave no result, as its error: nothing at all, or typed

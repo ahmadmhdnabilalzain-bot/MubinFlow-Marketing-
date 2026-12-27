@@ -11,7 +11,8 @@ import { command } from './lib/paid-answers.mjs';
 import { writeCap, withUsage } from './lib/usage.mjs';
 import { tempDir } from './lib/cards-test-kit.mjs';
 
-const SENDS = new RegExp('(?<![.\\w])(spawnClaude|gatedFetch|gatedHttp|'
+const SENDS = new RegExp('(?<![.\\w])(spawnClaude|runClaude|'
+  + 'gatedFetch|gatedHttp|'
   + 'geminiFetch)\\(|\\brunFalOp\\b|=\\s*gatedFetch\\b|'
   + '\\?\\?\\s*gatedHttp\\b|'
   + '\\.generate\\(\\{ \\.\\.\\.');
@@ -25,6 +26,7 @@ const SKIP = /testkit|standin|-scan\.mjs|\.test\.|-live\.|scenario|\.d\.mts$/;
 const NAMED = {
   // starts or carries a call for another file, which is walked itself
   'lib/claude-spawn.mjs': 'transport',
+  'lib/claude-run.mjs': 'transport',
   'lib/usage.mjs': 'transport',
   'lib/gemini-door.mjs': 'transport',
   // asks only a service on this machine: nothing is paid
@@ -88,7 +90,8 @@ test('every name is a file that still sends', () => {
 });
 
 test('transport: every file that takes one is walked itself', () => {
-  const takes = new RegExp('import[^;]*\\b(spawnClaude|gatedFetch|gatedHttp'
+  const takes = new RegExp('import[^;]*\\b(spawnClaude|runClaude|'
+    + 'gatedFetch|gatedHttp'
     + '|geminiFetch)\\b[^;]*from', 's');
   const walked = senders();
   const unseen = files(import.meta.dirname).filter((f) => takes.test(

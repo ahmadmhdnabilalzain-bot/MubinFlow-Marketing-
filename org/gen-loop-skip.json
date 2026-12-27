@@ -62,7 +62,8 @@
   {
    "why": "starts the process; the loop's seat ports call it",
    "files": [
-    "tools/lib/claude-spawn.mjs"
+    "tools/lib/claude-spawn.mjs",
+    "tools/lib/claude-run.mjs"
    ]
   },
   {

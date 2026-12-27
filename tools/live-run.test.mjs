@@ -133,6 +133,7 @@ test('a live step with the hold open is one door call and a usage line',
 // A call that goes round the door (a process of its own, a raw fetch
 // to a model host, the Claude command outside the gateway) is found.
 const AROUND = [/child_process/, /(?<![.\w])fetch\(/, /spawnClaude\(/,
+  /runClaude\(/,
   /\bspawn(Sync)?\(|\bexec(File)?(Sync)?\(/, /api\.anthropic\.com/,
   /generativelanguage\.googleapis/, /claude-agent-sdk/];
 const code = (t) => t.split('\n').filter((l) => !/^\s*(\/\/|\*)/
