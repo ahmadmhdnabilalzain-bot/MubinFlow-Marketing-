@@ -117,6 +117,16 @@ const first = async ({ jobs }) => {
   writeAtomic(path.join(dir, 'first.png'), got.bytes);
 };
 
+/** One take of a named piece, asked in `words` (paid-piece.test.mjs). */
+export const pieceTake = async (dir, words, ask, loop) => {
+  const got = await takeOf({ job: JOB, dir, ratio: '4:5', piece: 'p1',
+    model: pictureModel('cast', { width: 1024, height: 1280 }),
+    d: { ask, config: loop,
+      read: async () => ({ people: true, under21: false, why: '' }) } },
+  { task: `Write the prompt of ${words}.`, uploads: [] });
+  got.stored();
+};
+
 /** Two candidates of a cast member: the same words, two takes. */
 const people = async ({ jobs }) => {
   const dir = jobDir(jobs, JOB);

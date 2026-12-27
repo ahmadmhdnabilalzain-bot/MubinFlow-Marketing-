@@ -53,15 +53,9 @@ const picture = async () => {
 };
 
 const take = async () => {
-  const { takeOf } = await import('./people-take.mjs');
-  const { pictureModel } = await import('./people-render.mjs');
+  const { pieceTake } = await import('./paid-kill-roads.mjs');
   const dir = jobDir(jobs, JOB);
-  const got = await takeOf({ job: JOB, dir, ratio: '4:5', piece: 'p1',
-    model: pictureModel('cast', { width: 1024, height: 1280 }),
-    d: { ask: seat(dir), config: config(false),
-      read: async () => ({ people: true, under21: false, why: '' }) } },
-  { task: `Write the prompt of ${WORDS}.`, uploads: [] });
-  got.stored();
+  await pieceTake(dir, WORDS, seat(dir), config(false));
 };
 
 const film = async () => {
