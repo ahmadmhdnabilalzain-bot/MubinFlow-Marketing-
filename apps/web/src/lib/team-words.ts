@@ -3,6 +3,8 @@
 import { l, type Lang, type L } from "../owner/model";
 
 export const KINDS: Record<string, L> = {
+  "waits-for-yes": l("Waiting for the client's yes",
+    "بانتظار موافقة العميل"),
   "piece-held": l("A post is held and the client is waiting for it",
     "منشور محجوز والعميل بانتظاره"),
   "piece-left": l("A post went out with a remark still open",
@@ -95,6 +97,8 @@ export const kindWords = (kind: string, lang: Lang): string =>
 
 export const WORDS = {
   title: l("Team queue", "قائمة الفريق"),
+  openRows: l("Open matters of the agents", "مسائل الوكلاء المفتوحة"),
+  toAnswer: l("To answer", "المطلوب منه الرد"),
   lead: l("What is waiting for one of us, the longest first.",
     "ما ينتظر أحدنا، الأقدم أولاً."),
   open: l("Waiting", "بانتظارنا"), closed: l("Closed", "مغلقة"),

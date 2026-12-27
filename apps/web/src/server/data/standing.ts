@@ -2,6 +2,7 @@
 // open alarms and their age; and one client's page.
 import { overall, type Standing } from "../../client/figures";
 import { kit } from "../host";
+import { isOpenRow } from "../open-row";
 import type { Seat } from "../seat";
 import { no, yes, type Result } from "./common";
 
@@ -22,7 +23,7 @@ async function rowOf(client: string, now: string): Promise<StandingRow> {
     platform: x.record.platform, measure: x.record.measure,
     standing: x.record.standing, day: x.record.day }));
   const open = (al.ok ? al.records : []).map((x) => x.record)
-    .filter((a) => !a.answer);
+    .filter(isOpenRow);
   const oldest = open.reduce((m, a) =>
     Math.min(m, Date.parse(a.raisedAt)), Date.parse(now));
   return { client, nameEn: p.ok ? p.record.names.en : client,
