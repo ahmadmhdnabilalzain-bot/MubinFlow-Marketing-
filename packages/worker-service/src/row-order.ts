@@ -1,15 +1,10 @@
-// Which alarm rows are one order's own: the row names the order or one of
-// its jobs, carries such a job's number, or is of a talk asked from such a
-// job. A row of no order is nobody's: an answer on it wakes no order.
-import { createHash } from "node:crypto";
-import { ADS_PLATFORMS, type MarketingAlarm } from "@payroll/contract";
+// Which alarm rows are one order's own, by what the row carries: its order
+// (or a name of one of its jobs), such a job's number, or the talk asked
+// from such a job. A row that carries none is nobody's: an answer on it
+// wakes no order. The subject is never read.
+import type { MarketingAlarm } from "@payroll/contract";
 import { jobNorm, orderJobNames } from "./job-names";
 import type { JobEnv } from "./jobs";
-
-/** The subject of an order's ads budget row, on a platform or closed. */
-export const budgetSubject = (order: string, x: string) => "ads budget "
-  + createHash("sha256").update(`${order}/${x}`).digest("hex")
-    .slice(0, 16);
 
 /** The job number of the task a talk was asked from. */
 async function talkJob(e: JobEnv, client: string, talk: string) {
@@ -29,10 +24,8 @@ export async function rowsOfOrder(e: JobEnv, client: string,
   const numbers = new Set(jobs.records.map((j) => j.record.number));
   const names = new Set([jobNorm(order), ...orderJobNames(order),
     ...[...numbers].map(jobNorm)]);
-  const budgets = new Set([...ADS_PLATFORMS, "closed"]
-    .map((x) => budgetSubject(order, x)));
-  return async (a: MarketingAlarm) => budgets.has(a.subject)
-    || a.subject.split(/[ /]+/).some((w) => names.has(jobNorm(w)))
+  return async (a: MarketingAlarm) =>
+    (a.order !== undefined && names.has(jobNorm(a.order)))
     || (a.jobNumber !== undefined && numbers.has(a.jobNumber))
     || (a.ofTalk !== undefined
       && numbers.has(await talkJob(e, client, a.ofTalk) ?? ""));

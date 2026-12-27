@@ -12,7 +12,9 @@ import {
   type PostResult, type Run, type ScheduleState, type SchedulePorts,
 } from "./schedule-core";
 import type { JobEnv } from "./jobs";
-import { attach, tiktokReady, type Uploaded } from "./schedule-media";
+import {
+  attach, filmsOf, tiktokReady, type Uploaded,
+} from "./schedule-media";
 import { postHolds } from "./schedule-post-release";
 import { deliveryHold } from "./talk-hold";
 import { choiceOf, choiceRefused } from "./schedule-post-tiktok";
@@ -127,7 +129,7 @@ export async function runPostUnit(e: JobEnv, p: SchedulePorts,
   if (!gate.clear) return refuse(gate.findings.map((f) => f.code));
   const holds = await postHolds(e, { client, order, piece: body.piece,
     platform: body.platform, words: x.caption, fingerprint: x.fingerprint,
-    how: s.approvals[body.piece]!.how, at });
+    how: s.approvals[body.piece]!.how, at, films: filmsOf(x.media) });
   if (holds.length) return refuse(holds, "held");
   const m = await attach(e.records, p.zernio, client, x.media ?? []);
   // the key names the order too: two orders may number a piece alike.

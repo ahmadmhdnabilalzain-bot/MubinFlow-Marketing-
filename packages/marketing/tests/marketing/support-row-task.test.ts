@@ -1,10 +1,12 @@
-// The row of a held reply through the task the seat really gets: it shows
-// the draft and the four answers; an answer that declares none records
-// nothing and buys no new step; the clock asks three times at most.
+// The row of a held reply through the task the seat really gets: it shows the
+// draft and the four answers; an answer that declares none records nothing and
+// buys no new step; the agents are asked at the clock's slots until a person
+// has it.
 import { randomUUID } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import {
-  marketingAnswerSupport, marketingFigureSteps, marketingFileSupport,
+  marketingAnswerAlarm, marketingAnswerSupport, marketingFigureSteps,
+  marketingFileSupport,
 } from "../../src/marketing";
 import { marketingEnsureTask } from
   "../../src/marketing/services/orchestrator-tasks";
@@ -92,7 +94,7 @@ async function held(en = DRAFT, ar = "تمت الموافقة على الاست�
     return true;
   };
   await tick();
-  return { r, tick, open, sent, due, task, call, ran,
+  return { r, tick, open, sent, due, task, call, ran, now,
     at: (m: number) => { minute = m; } };
 }
 
@@ -119,18 +121,27 @@ describe("the task of a held reply's row", () => {
     expect(await x.sent()).toEqual([]);
   });
 
-  it("is asked at its slots without end, on one row", async () => {
+  it("is asked at its slots until a person has it", async () => {
     const x = await held();
     const [row] = await x.open();
     const runs: number[] = [];
-    for (let m = 0; m <= 30 * 60; m += 5) {
+    for (let m = 0; m <= 40 * 24 * 60; m += m < 30 * 60 ? 5 : 360) {
       x.at(m);
       await x.tick();
       if ((await x.due()).length && await x.ran()) runs.push(m);
     }
-    expect(runs).toEqual([0, 10, 60, 360, 720, 1080, 1440, 1800]);
-    expect(await x.open()).toEqual([row]);
-  });
+    // until its deadline, then a person's: no agent is asked again
+    expect(runs).toEqual([0, 10, 60, 360, 720, 1080]);
+    expect((await x.open()).map((a) => a.subject)).toEqual([row!.subject]);
+    // a person's answer still sends the reply
+    const got = await marketingAnswerAlarm(x.r.ports.store, CLIENT,
+      "talk-held", row!.subject, x.now(), "account-manager",
+      { kind: "action", words: "I read it and it is right.",
+        reply: { do: "send-draft", print: row!.draft!.print } });
+    expect(got).toEqual({ ok: true });
+    await x.tick();
+    expect(await x.sent()).toEqual([DRAFT]);
+  }, 60_000);
 
   it("sends on the declared yes given through the tool", async () => {
     const x = await held();
