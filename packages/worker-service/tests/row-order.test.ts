@@ -22,6 +22,16 @@ describe("an order's own rows", () => {
     "consult/t-2": { askerTask: "task-2" },
     "task/task-2": { jobNumber: "C-0007-J009" } };
 
+  it("reads what a row carries, never its subject", async () => {
+    const mine = await rowsOfOrder(env({}), "a", "o-1");
+    for (const order of ["o-1", "INT-social-o-1", "C-0007-J001"]) {
+      expect(await mine(row({ order }))).toBe(true);
+    }
+    expect(await mine(row({ order: "o-2", subject: "run o-1 x" })))
+      .toBe(false);
+    expect(await mine(row({ subject: "run o-1 x" }))).toBe(false);
+  });
+
   it("has a talk asked from its job, and no other", async () => {
     const mine = await rowsOfOrder(env(kept), "a", "o-1");
     expect(await mine(row({ ofTalk: "t-1" }))).toBe(true);

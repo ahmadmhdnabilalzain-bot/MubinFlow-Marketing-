@@ -73,7 +73,7 @@ export async function holdRun(e: JobEnv, client: string, order: string,
     if (!await marketingHeldAlarm(e.host.ports.store, client, subject,
       `job ${job}`, figures(`job ${job}: ${row.why}`, spent
         ? answer.words : undefined), spent ? at : row.at, "run",
-        row.to)) {
+        row.to, undefined, undefined, undefined, order)) {
       throw new Error(`no alarm could be raised on order ${order}`);
     }
     rec.held.push(note(subject, row, at, spent ? was : undefined));
@@ -153,6 +153,18 @@ export async function closeRows(e: JobEnv, client: string,
     if (!await marketingHeldOver(e.host.ports.store, client, h.alarm, why,
       at)) throw new Error(`talk-held/${h.alarm} could not be closed`);
   }
+}
+
+/** A step of the order ran: a row of its runs that a person answered is
+ * over, so none stays open on work done. */
+export async function closeAnswered(e: JobEnv, client: string,
+  order: string, at: string): Promise<void> {
+  const l = await e.host.ports.store.list(client, "alarm", (a) =>
+    a.order === order && a.subject.startsWith("run ")
+    && a.answer !== undefined && a.closedAt === undefined);
+  if (!l.ok) throw new Error(l.message);
+  await closeRows(e, client, l.records.map((x) =>
+    ({ alarm: x.record.subject }) as Noted), "the step ran", at);
 }
 
 /** Releases what was answered or is due, each once; true where nothing
