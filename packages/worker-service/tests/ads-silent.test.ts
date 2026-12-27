@@ -1,4 +1,4 @@
-// A failing creative maker, or a silent campaign writer, over 40 days (LEDGER 4un,
+// A failing ad maker or a silent campaign writer over 40 days (LEDGER 4un,
 // 5dg): at most three asks, then one stored row with the order's id; an
 // unanswered build is never sent again by itself; goOn buys one more
 // try, stop buys none. Stand-in doors and memory stores only.
