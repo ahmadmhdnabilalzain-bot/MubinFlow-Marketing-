@@ -28,7 +28,9 @@ const site = (n) => ({ originality: n, points: Object.fromEntries(
     page: 'home', seen: 'the first screen as it was walked' }])) });
 
 /** One made-up order; `run(ours)` steps it, `build()` adds a new build. */
-function world() {
+export function world({ stands = false } = {}) {
+  // set, the builder is asked and hands back the pages unchanged
+  const idle = { on: false };
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'page-talk-'));
   fs.mkdirSync(path.join(dir, 'build'));
   fs.writeFileSync(path.join(dir, 'build', 'index.html'), '<h1>Words.</h1>');
@@ -50,7 +52,9 @@ function world() {
   const builds = [];
   const maker = async (q) => {
     builds.push(q.differences);
-    fs.writeFileSync(path.join(dir, 'build', 'index.html'), await page(q));
+    if (!idle.on) {
+      fs.writeFileSync(path.join(dir, 'build', 'index.html'), await page(q));
+    }
     return { records: [{ ...record, finished: `r${builds.length}` }],
       doc: { envelope: { version: 1 }, body: {} } };
   };
@@ -72,7 +76,7 @@ function world() {
       return { text: rubric, costUsd: 0, model: 'judge-probe' };
     }
     if (q.step === 'rule') return {
-      text: ruled('Mend the first screen.', false) };
+      text: ruled('Mend the first screen.', stands) };
     if (q.step === 'have') return { text: had('I have it and act on it.') };
     // whether the page as it stands built meets the ruling
     if (q.step === 'met') {
@@ -97,7 +101,7 @@ function world() {
   const run = (ours, lost) => pageReviewStep(ctx(ours, lost));
   // in the walk to `acted` the repair passes the score: `met` alone decides
   const back = () => reviewed(ctx(walking() ? 9 : 3));
-  return { run, back, build, builds, read, calls, file };
+  return { run, back, build, builds, read, calls, file, idle };
 }
 
 const talk = (w) => w.read().talks[0];

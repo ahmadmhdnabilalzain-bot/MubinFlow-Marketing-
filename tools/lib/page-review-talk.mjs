@@ -15,6 +15,7 @@ import { buildOf } from './build-folder.mjs';
 import { fileHeld, rowGone } from './held-file.mjs';
 import { keptBytes } from './needed-file.mjs';
 import { settle, talkProblems, unsettled } from './talks.mjs';
+import { readSaid } from './strict-answer.mjs';
 import { talkSystem } from './talk-system.mjs';
 import { wasRuled } from './talk-ruled.mjs';
 import { goesOn, waits } from './talk-state.mjs';
@@ -37,13 +38,22 @@ export function waitingReview(order, stamp) {
   return list(order.pageReviews).findLast((r) => r.record === stamp);
 }
 
+/** The ruled talk this build was already judged in: the same bytes are
+ * not judged twice, whatever was ruled. */
+export const ruledBuild = (order, mark) => pageTalks(order).findLast((t) =>
+  wasRuled(t) && t.turns.some((x) => x.text.includes(mark)));
+
 /** No repair is left: the Account Manager is told of a page ruled not to
  * stand. */
 export function pageHeld(file, jobNumber) {
-  for (const t of pageTalks(readOrder(file))) {
-    if (t.stands !== false || t.acted) continue;
+  const order = readOrder(file);
+  // a ruling that let the page stand passes no page the review refuses
+  const refused = list(order.pageReviews).at(-1)?.outcome !== 'pass';
+  for (const t of pageTalks(order)) {
+    if (!wasRuled(t) || t.acted || (t.stands !== false && !refused)) continue;
     fileHeld(file, { order: jobNumber, matter: t.id, seat: MAKER,
-      why: `the page is held: ${t.ruler} ruled it does not stand` });
+      why: `the page is held: ${t.ruler} ruled ${t.stands === false
+        ? 'it does not stand' : 'and the review still refuses it'}` });
   }
 }
 
@@ -88,7 +98,8 @@ const marked = (seen) => `[build sha256:${seen.mark}+${seen.code.print}]`;
 
 /** Each build a page was refused on, with what it was refused for. */
 export const refusedMarks = (order) => pageTalks(order)
-  .filter((t) => t.state !== 'confirmed' || t.stands === false)
+  .filter((t) => t.state !== 'confirmed' || t.stands === false
+    || (wasRuled(t) && !t.acted))
   .flatMap((t) => t.turns.flatMap((x) => x.text.match(BUILDS) ?? [])
     .map((mark) => ({ mark, why: t.answer ?? t.question })));
 
@@ -217,11 +228,9 @@ function unread({ file, jobNumber }, files) {
   return { met: false, words };
 }
 
-function metOf(text) {
-  let o;
-  try { o = JSON.parse(/\{[\s\S]*\}/.exec(text)[0]); } catch { o = {}; }
-  const words = typeof o.words === 'string' ? o.words.trim() : '';
-  return { met: o.met === true && words !== '', words };
+export function metOf(text) {
+  const read = readSaid(text, { key: 'met' });
+  return { met: read.kind === 'passed', words: read.words?.trim() ?? '' };
 }
 
 /** A page ruled on and not confirmed by both: the missing yes is asked in
@@ -265,6 +274,9 @@ export async function pageTalk(ctx, seen, ask) {
   if (at < 0 && seen.outcome === 'pass') return passed();
   // the built files, so the same files built again are no new build
   const stamp = await buildMark(ctx, order);
+  // that build waits for its repair: no second talk on it
+  const before = at < 0 ? ruledBuild(order, stamp) : undefined;
+  if (before) return before.turns.find((x) => x.kind === 'ruling')?.text;
   const id = at >= 0 ? talks[at].id
     : `page-review:${jobNumber}:${pageTalks(order).length + 1}`;
   const said = saying(ask);

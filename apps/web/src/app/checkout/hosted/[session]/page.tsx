@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Button } from "../../../../components/ui/button";
 import { Card, Frame } from "../../../../components/signup/frame";
-import { signupWorld } from "../../../../server/signup";
+import { clientWorld } from "../../../../server/signup";
 import { seatForClient } from "../../../../server/signup-seat";
 import { settle } from "./actions";
 import { pageTitle } from "../../../../lib/page-title";
@@ -15,7 +15,7 @@ export const generateMetadata = pageTitle("checkoutHostedSession");
 export default async function Hosted({ params }:
   { params: Promise<{ session: string }> }) {
   const { session } = await params;
-  const w = await signupWorld();
+  const w = await clientWorld();
   const p = w.pending.get(session);
   if (!p) notFound();
   await seatForClient(p.client);

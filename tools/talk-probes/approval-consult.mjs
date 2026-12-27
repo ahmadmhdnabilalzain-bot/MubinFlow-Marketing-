@@ -21,6 +21,11 @@ export default async function probe() {
     if (i.kind === 'consult') throw new Error('the consulted run failed');
     return ask2();
   } }), /consulted run failed/);
+  const block = trailProblems({ talks: open }, ROW, matrix);
+  // the seat is back: the same command ends the talk it left open
+  await run({ talks: open,
+    ask: seats({ 'creative-director': [ask2, ok] }) });
+  assert.deepEqual(open.filter((t) => t.state !== 'confirmed'), []);
   const good = [];
   await run({ talks: good,
     ask: seats({ 'creative-director': [ask2, ok] }) });
@@ -33,6 +38,5 @@ export default async function probe() {
   // on the next run the director, with the ruling had, passes the document
   await step(() => over((yes) => [ask2, ask2, ask2, ask2, yes]),
     heldWords(never), () => over((yes) => [yes]));
-  return { block: trailProblems({ talks: open }, ROW, matrix),
-    confirmed: good[0], third: never[0] };
+  return { block, confirmed: good[0], third: never[0] };
 }

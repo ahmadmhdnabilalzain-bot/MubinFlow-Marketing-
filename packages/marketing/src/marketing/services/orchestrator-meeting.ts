@@ -3,6 +3,7 @@
 // tasks of meetings (rounds, closes and the actions agreed). Meeting
 // tasks count in the period's run bound like any other task.
 import type { MarketingMeeting, MarketingTask } from "@payroll/contract";
+import { marketingCeilingStops } from "./run-ceiling";
 import { marketingKeyedId } from "./common";
 import type { MarketingWalk } from "./orchestrator";
 import {
@@ -100,8 +101,14 @@ export async function marketingMeetingTurn(e: MarketingWalkEnv,
   const batchOf: MarketingReady[] = [];
   let bound = false;
   for (const t of todo.slice(0, most)) {
-    if (await countRuns(e.ports, client, period) + batchOf.length
-      >= limit) { bound = true; break; }
+    const counted = await countRuns(e.ports, client, period);
+    // uncountable is not full: nothing runs, the unread row tells
+    if (counted === "unread") break;
+    const used = counted + batchOf.length;
+    const ceiling = e.options.periodRuns;
+    if (used >= limit || ceiling !== undefined
+      && await marketingCeilingStops(e.ports.store, client, period, used,
+        ceiling, t.artifact, now.instant)) { bound = true; break; }
     if (await marketingStepPaid(e.ports, e.deps, t, period, w,
       now.instant)) batchOf.push(ready(t));
   }

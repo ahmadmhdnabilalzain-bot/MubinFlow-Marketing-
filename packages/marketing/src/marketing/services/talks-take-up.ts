@@ -1,7 +1,8 @@
 // A talk whose turn sits in a task that has ended is given a new task:
 // an ended, cancelled or finished task never ends or strands a talk.
 import {
-  marketingHeldOver, marketingTalkHeldAlarm, marketingTalkRowsOver,
+  marketingAboutHeld, marketingHeldOver, marketingTalkHeldAlarm,
+  marketingTalkRowsOver,
 } from "./talks-held";
 import { type MarketingTask } from "@payroll/contract";
 import {
@@ -207,20 +208,28 @@ async function takeUp(ops: MarketingStore, client: string,
           && who === c.asker && !c.turns.some((x) => x.by === who)))) {
         continue;
       }
-      // a failed read is never "nothing to do": told, and asked again
-      if (!t.ok && !await marketingTalkHeldAlarm(ops, client, c,
-        `talk ${c.id}: the task of ${who} ${t.code === "not-found"
-          ? "is gone" : "cannot be read"}; it is asked again`, now,
-        undefined, "talk-open")) {
-        throw new Error(`talk ${c.id}: nobody was told`);
-      }
-      if (t.ok ? t.record.agent !== who || t.record.artifact === "consult"
+      // a task not found is asked for first: only where one is placed is
+      // silence right, for a talk just opened or one about a held row
+      const quiet = !t.ok && t.code === "not-found"
+        && (!c.turns.some((x) => x.by === who)
+          && c.channel === "escalation"
+          || await marketingAboutHeld(ops, c));
+      const stays = t.ok ? t.record.agent !== who
+        || t.record.artifact === "consult"
         || !(["done", "cancelled"].includes(t.record.state)
           || t.record.blockedNote === MARKETING_TALK_WAIT)
-        : t.code !== "not-found") continue;
-      const r = await again(ops, client, c.id,
+        : t.code !== "not-found";
+      const r = stays ? undefined : await again(ops, client, c.id,
         { now, period: t.ok ? t.record.period!
           : (await whereAsked(ops as Tx, c, now)).period! });
+      // a failed read is never "nothing to do": told, and asked again
+      if (!t.ok && (!quiet || r !== true)
+        && !await marketingTalkHeldAlarm(ops, client, c,
+          `talk ${c.id}: the task of ${who} ${t.code === "not-found"
+            ? "is gone" : "cannot be read"}; it is asked again`, now,
+          undefined, "talk-open")) {
+        throw new Error(`talk ${c.id}: nobody was told`);
+      }
       if (r === true) taken += 1;
     }
   }

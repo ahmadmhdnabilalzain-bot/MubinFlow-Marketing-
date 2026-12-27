@@ -9,7 +9,7 @@ import { closeOpenPage } from "../pay-page";
 import { loadServer } from "../load";
 import type { HostKit } from "../kit";
 import type { Seat } from "../seat";
-import { signupWorld } from "../signup";
+import { clientWorld } from "../signup";
 import { moneyOf } from "./mine-money";
 import { no, seatFor, yes, type Result } from "./common";
 
@@ -83,7 +83,7 @@ export async function ordersOf(seat: Seat): Promise<string[]> {
  * logged and refused: no form is filed beside an unstamped order. */
 async function stamp(client: string, order: string, pkg: 1 | 2) {
   try {
-    const r = await (await signupWorld()).stampPackage(client, order, pkg);
+    const r = await (await clientWorld()).stampPackage(client, order, pkg);
     return r.ok ? undefined : r;
   } catch (e) {
     console.error("package not put on the order", client, order,

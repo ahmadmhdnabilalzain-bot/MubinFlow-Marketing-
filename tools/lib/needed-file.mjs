@@ -145,7 +145,8 @@ export function keptOrWait(file, what) {
 /** The one look at a kept paid result before anything is bought: only a
  * file that is not there is absent (null). Any other fault is thrown, with
  * one row on `at` ({ order } file or job { dir }) until the file reads. */
-export function keptPaid(file, what, at, read = (bytes) => bytes) {
+export function keptPaid(file, what, at, read = (bytes) => bytes,
+  paid = false) {
   try {
     const bytes = keptBytes(file, what);
     if (bytes === null) return null;
@@ -156,10 +157,14 @@ export function keptPaid(file, what, at, read = (bytes) => bytes) {
   } catch (e) {
     const said = e.message.startsWith('unreadable: ') ? e.message
       : `unreadable: the ${what} ${file} cannot be read (${e.message})`;
-    keptRow(at, file, [`${said}: put it back or mend it; nothing is bought `
-      + 'until then']);
+    // a cut paid file may be released to be bought once more
+    const gone = paid && e.message === 'it is not whole' ? [file] : undefined;
+    keptRow(at, file, [`${said}: ${gone
+      ? 'put it back, or releasing this row buys it once more'
+      : 'put it back or mend it; nothing is bought until then'}`],
+    gone && { gone });
     throw Object.assign(new Error(said, { cause: e }),
-      { unreadable: true, unprepared: true });
+      { unreadable: true, unprepared: true, ...(gone && { gone }) });
   }
 }
 
@@ -226,11 +231,14 @@ export const paidPrint = (bytes) => createHash('sha256').update(bytes)
 /** The paid file at `bin`, whole. Its record says it was bought, so gone
  * or cut it is never bought again by itself: one row, and the release of
  * that row buys it once more (talk-release.mjs). */
-export function paidFile(bin, sha, at) {
-  const bytes = keptPaid(bin, 'paid file', at, (got) => {
-    if (sha && paidPrint(got) !== sha) throw new Error('it is not whole');
+export function paidFile(bin, sha, at, what = 'paid file',
+  whole = () => true) {
+  const bytes = keptPaid(bin, what, at, (got) => {
+    if ((sha && paidPrint(got) !== sha) || !whole(got)) {
+      throw new Error('it is not whole');
+    }
     return got;
-  });
+  }, true);
   if (bytes !== null) return bytes;
   const said = `unreadable: the paid file ${bin} cannot be read (it is gone)`;
   // the row names the file in a field: a path may hold any character
@@ -243,22 +251,29 @@ export function paidFile(bin, sha, at) {
 /** The ONE "bought before?" look for a file that is itself what was
  * bought: its bytes, or null where it was never bought. keepBought() notes
  * the buy beside it: noted and gone or not whole, it is held, never null. */
-export function boughtBytes(file, what, at) {
+export function boughtBytes(file, what, at, whole = () => true) {
   const sha = keptPaid(`${file}.bought`, 'record of the buy', at);
-  if (sha) return paidFile(file, sha.toString('utf8'), at);
-  return keptPaid(file, what, at);
+  if (sha) return paidFile(file, sha.toString('utf8'), at, what, whole);
+  return keptPaid(file, what, at, (got) => {
+    if (!whole(got)) throw new Error('it is not whole');
+    return got;
+  }, true);
 }
 
 export function keepBought(file, bytes) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   writeAtomic(file, bytes);
   writeAtomic(`${file}.bought`, paidPrint(Buffer.from(bytes)));
+  // bought: the release that allowed it is used up
+  fs.rmSync(`${file}.released`, { force: true });
 }
 
 /** A person released a row: each paid file it names as gone may be bought
  * once, its record set aside as released. */
 export function releasePaid(gone = []) {
   for (const bin of gone) {
+    // a cut one is set aside, never thrown away
+    if (fs.existsSync(bin)) fs.renameSync(bin, `${bin}.cut`);
     if (fs.existsSync(`${bin}.bought`)) {
       fs.renameSync(`${bin}.bought`, `${bin}.released`);
       continue;
