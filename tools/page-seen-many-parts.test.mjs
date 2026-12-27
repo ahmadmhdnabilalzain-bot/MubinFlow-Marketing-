@@ -78,6 +78,29 @@ test('a script effect on a part no style rule names: seen', async () => {
   assert.equal(got.length, 1, got.map((s) => s.name).join());
 });
 
+test('one of twelve links on a dark box: its own picture', async () => {
+  const got = await hovers('<style>a:hover{color:#222}'
+    + '.d{background:#111}</style>' + links(11)
+    + '<div class="d"><a href="#d">Dark</a></div>');
+  assert.equal(got.length, 2, got.map((s) => s.name).join());
+});
+
+test('the same link over a picture is never merged', async () => {
+  const got = await hovers('<style>a:hover{color:red}.g{background:'
+    + 'linear-gradient(90deg,#fff,#f00)}</style><div class="g">'
+    + links(3) + '</div>');
+  assert.equal(got.length, 3, got.map((s) => s.name).join());
+});
+
+for (const [name, rule] of [['moves it away', 'margin-left:2000px'],
+  ['only spaces its letters', 'letter-spacing:8px']]) {
+  test(`a hover that ${name}: captured`, async () => {
+    const got = await hovers(`<style>.m{display:inline-block}`
+      + `.m:hover{${rule}}</style><a class="m" href="#m">Offer now</a>`);
+    assert.equal(got.length, 1, got.map((s) => s.name).join());
+  });
+}
+
 test('two equal reveals, one off the screen: two pictures', async () => {
   const card = '<div class="c">Card<span>Call us</span></div>';
   const got = await hovers('<style>.c span{display:none;position:absolute}'

@@ -66,8 +66,35 @@ function targetsOf() {
     [...found[how]].map((selector) => ({ how, selector })))];
 }
 
+const sessions = new WeakMap();
+
+/** Holds `:hover` on the part (or lets it go): a part that a hover moves
+ * from under the pointer would else snap back before it is seen. */
+async function hold(page, h, states) {
+  if (!sessions.has(page)) {
+    const made = await page.context().newCDPSession(page);
+    await made.send('DOM.enable');
+    await made.send('CSS.enable');
+    sessions.set(page, made);
+  }
+  const cdp = sessions.get(page);
+  await h.evaluate((el) => el.setAttribute('data-mf-held', ''));
+  const { root } = await cdp.send('DOM.getDocument', { depth: 0 });
+  const { nodeId } = await cdp.send('DOM.querySelector', {
+    nodeId: root.nodeId, selector: '[data-mf-held]' });
+  await h.evaluate((el) => el.removeAttribute('data-mf-held'));
+  // none for a part inside a shadow tree: the pointer alone tries it
+  if (nodeId) {
+    await cdp.send('CSS.forcePseudoState', { nodeId,
+      forcedPseudoClasses: states });
+  }
+}
+
 const DO = {
-  hover: async (page, h) => h.hover({ force: true, timeout: 2000 }),
+  hover: async (page, h) => {
+    await h.hover({ force: true, timeout: 2000 });
+    await hold(page, h, ['hover']);
+  },
   focus: async (page, h) => h.evaluate((el) =>
     el.focus({ preventScroll: true })),
   active: async (page, h) => {
@@ -83,7 +110,10 @@ const DO = {
 };
 
 const UNDO = {
-  hover: async (page) => page.mouse.move(-1, -1),
+  hover: async (page, h) => {
+    await hold(page, h, []);
+    await page.mouse.move(-1, -1);
+  },
   focus: async (page, h) => h.evaluate((el) => el.blur()),
   active: async (page) => {
     await page.mouse.move(-1, -1);
