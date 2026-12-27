@@ -9,6 +9,8 @@
 // `keep`: the new passage follows `from`. An agent named in `by` reads
 // the new passage and confirms it before it is filed; a person who asks
 // is the client's own talk.
+import { homed } from './lib/talk-home.mjs';
+import { rowClosed } from './lib/talk-row.mjs';
 import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -187,6 +189,8 @@ async function confirmed(file, ask, ctx) {
   });
   stuck(talk);
   rowGone(file, talk.id);
+  // a stopped run left the talk's own row on the order: it leaves with it
+  rowClosed(homed(talk, file, ctx.jobNumber));
   return parted(passage);
 }
 
