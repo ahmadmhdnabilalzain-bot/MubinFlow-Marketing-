@@ -30647,11 +30647,9 @@
     "of that is ⏎ // done. What was paid for is booked once, by ",
     "the run's id, and is never"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/services/tell-again.test.ts"
    ]
   },
   {
@@ -31963,8 +31961,8 @@
      ".test.ts"
     ],
     [
-     "packages/marketing/tests/marketing/services/talk-failed-",
-     "read.test.ts"
+     "packages/marketing/tests/marketing/services/held-reopen.",
+     "test.ts"
     ]
    ]
   },
