@@ -149,3 +149,27 @@ test('a half-written row on a card with no try left does not throw',
     assert.equal(c.images(), bought + 1, 'the release buys one');
     assert.equal(c.filed().length, 1, JSON.stringify(c.filed()));
   });
+
+// the two counts at once: a spent row and a ruled talk on the same card
+test('one release is one picture, whichever of the two counts it',
+  async () => {
+    const c = await faulted(true);
+    for (let n = 0; n < 2; n += 1) await c.step('card-preview');
+    const [talk] = openRows(c.file, JOB);
+    const order = JSON.parse(fs.readFileSync(c.file, 'utf8'));
+    const ledger = path.join(path.dirname(c.file), 'docs', 'card-preview',
+      `pictures-${talk.matter.split('card-preview-')[1]}.json`);
+    const spent = { ...order.approvals.find((r) => r.matter === talk.matter),
+      matter: `preview-makes:${talk.matter}`, talk: undefined,
+      owner: undefined, makes: ledger };
+    order.approvals.push(spent);
+    fs.writeFileSync(c.file, JSON.stringify(order));
+    let bought = c.images();
+    for (const matter of [talk.matter, spent.matter]) {
+      await releaseRow(c.file, JOB, { matter, words: WORDS,
+        by: 'account-manager' });
+      for (let n = 0; n < 3; n += 1) await c.step('card-preview');
+      assert.equal(c.images(), bought + 1, `release of ${matter}`);
+      bought = c.images();
+    }
+  });

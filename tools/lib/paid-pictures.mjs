@@ -54,6 +54,8 @@ function releasesIn(values, found = new Set()) {
   return found;
 }
 
+// A preview's own count, on purpose (not make-count.mjs): a release buys one
+// there even before any ruling, as for a silent reader.
 /** The releases a person gave on the talks filed at `files`. */
 export const releases = (files) => releasesIn(files.filter((f) =>
   fs.existsSync(f)).map((f) => readKept(f, null))).size;
