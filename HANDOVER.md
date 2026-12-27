@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-27T17:23Z (lead). Owner: "Update handover every 30 minutes"
+Updated: 2026-12-27T18:29Z (lead). Owner: "Update handover every 30 minutes"
 and, at 06:08Z: "Update handover fully so that the next session continues
 directly without me repeating myself on any of the stuff we discussed".
 
@@ -91,22 +91,26 @@ typecheck are green and no reader's NO stands; check.yml on core; the tools
 reviewer reads the 58 once; the lead's proof on that exact version
 (decisions file, "Proof"); pull request; main; the same proof there.
 
-Rows, 17:23Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
+Rows, 18:29Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
 - OWNER, 17:22Z (5ej): "You will finish step 2 fully then stop. And then
   create a deep detailed handover". So: no fourth merge, no task 4, no
   clean-up, nothing new until their word; the hand-over is the last work.
-- OWNER, 12:56Z (5eh): no new sub-session; 28 of 30 closed; open: core
-  (closes last) and one that stands still. ASKED: a check every 30
-  minutes, not 5? No answer.
+- OWNER, 12:56Z (5eh): no new sub-session; 28 of 30 closed; core closes
+  last. ASKED: a check every 30 minutes, not 5? No answer.
 - OWNER, 14:40Z (5ei): every website client gets the files and a PDF
   guide; we connect nothing; hosting is the last part, not now.
 - core: closed-loop 46ec479c = push U, 17:20Z, all listed parts inside
   (checked by the lead). By core: types 137/137, web build, six journey
-  shards, 156 of 156 screens (on next dev). Running on it: GitHub
-  52144172254 and the lead's own types, build and host-prod.
+  shards, 156 of 156 screens (on next dev). By the lead: types 0, build
+  0, host-prod running. GitHub 52144172254 at 18:29Z: 58 green, 14 red, 1
+  to go; all read, five causes, with core since 18:24Z:
+  (1) ten legs: marketingTalkWaits names the manager while a no is owed,
+  tools/lib/talk-ruling.mjs took from it who confirms; (2) three unlisted
+  cuts; (3) two download doors not in ways-out; (4) guide-build has no
+  agent; (5) package-suites 10 and 14 timed out: new weights, same limit.
 - Reds of it are mended on core only; then again types, build, host-prod,
   GitHub. No red, no test loosened, before the merge.
-- BEFORE THE PROOF: compare every w-* branch of 27 Dec with it.
+- Compared 17:27Z with every w-* branch since 26 Dec: nothing left out.
 - NEVER to core: what carries 9b9953d2 without its undoing; one-row-n
   80ecf4b7, a32916cb; page-fresh 70d3af48, talks-d 081140ba.
 - PROOF: w-prove a15e6052 (real server inside), the forty-day rig
