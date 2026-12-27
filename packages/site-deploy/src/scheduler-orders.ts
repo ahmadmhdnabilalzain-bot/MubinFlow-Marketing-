@@ -90,12 +90,12 @@ async function closeIfSilent(env: MarketingJobEnv, f: OrderFacts,
   if (await marketingTalkHold(env.store, client, f.job) !== null) return s;
   const r = await note(env, f, client, `${f.order}/closed`,
     "order-closed", NOTES.closed, "Order closed: 30 days of silence "
-    + "after payment, no refund");
+    + "since the client was asked, no refund");
   if (!r.ok) return s;
   if (f.job && !await closeJob(env, client, f.job)) return s;
   await records.put("order-close", `${client}/${f.order}`, { client,
     order: f.order, at, by: SYSTEM, refund: false,
-    reason: "30 days without the client after payment" });
+    reason: "30 days without the client since they were asked" });
   await w.close?.(client, f.order, at);
   return { ...s, closedAt: at };
 }
