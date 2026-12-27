@@ -4,12 +4,12 @@
 // A piece the seat returns is made again once with its reasons, then
 // held: the agency is told why, and the seat judges it again each day
 // until it passes, when the piece is released to the client.
-import { marketingClientLine } from "@payroll/contract";
 import { hoursSince } from "./social-order-rules";
+import { delayKey, delayOver, tellWithTeam } from "./stops";
 import {
-  keepStory, save, show, slots, tell, type Ctx,
+  keepStory, save, show, tell, type Ctx,
 } from "./social-order-ctx";
-import { makingLine, socialLine } from "./social-order-lines";
+import { makingLine } from "./social-order-lines";
 import { closeRows, stopAsked, stoppedSince } from "./order-held";
 import {
   endChange, endedByStop, heldAnswered, piecePassed, raiseHeld,
@@ -106,14 +106,19 @@ const heldVerdict = (a: SeniorAnswer & { ok: false }): Verdict =>
 const queueKey = (c: Ctx, p: PieceState) =>
   `${c.client}/${c.order}/${p.id}/held`;
 
-/** The client is told once. A talk's hold has its alarm; any other
- * hold's reasons go on the agency's queue. */
+const delayed = (c: Ctx, p: PieceState) =>
+  [`social-order:${c.order}`, `post:${p.id}`] as const;
+
+/** The piece came, or will not: its delay matter is over. */
+export const holdOver = (c: Ctx, p: PieceState) =>
+  delayOver(c.e, c.client, ...delayed(c, p));
+
+/** The client is told of the delay once, with no time promised. A
+ * talk's hold has its alarm; any other hold's reasons go on the
+ * agency's queue. */
 export async function tellHold(c: Ctx, p: PieceState) {
-  // a failed design will not "reach you shortly": the true line instead
-  const failed = (p.design as { failed?: string } | undefined)?.failed;
-  await tell(c, `${p.id}/hold`, "stage", failed
-    ? marketingClientLine("order.looking-into-it")
-    : socialLine("hold", slots(p)));
+  await tellWithTeam(c.e, c.client,
+    await delayKey(c.e, c.client, ...delayed(c, p)), c.at);
   if (p.talkHeld) return;
   if (await c.e.records.get(QUEUE, queueKey(c, p)) !== undefined) return;
   await c.e.records.put(QUEUE, queueKey(c, p), { client: c.client,
@@ -158,6 +163,7 @@ export async function carry(c: Ctx, p: PieceState) {
   }
   if (p.left) await tellLeft(c, p);
   if (p.check === "passed" && p.status === "held") {
+    await holdOver(c, p);
     keepStory(c.rec, p);
     // the month is shown whole (4wm); a piece passing after that is
     // shown by itself
@@ -311,6 +317,7 @@ async function rejudge(c: Ctx, p: PieceState) {
   }
   if (await stoppedBeforePass(c, p, a.piece ?? {})) return;
   Object.assign(p, a.piece ?? {}, { check: "passed" });
+  await holdOver(c, p);
   keepStory(c.rec, p);
   if (c.rec.making?.shownAt) await show(c, p);
   const q = await c.e.records.get<object>(QUEUE, queueKey(c, p));

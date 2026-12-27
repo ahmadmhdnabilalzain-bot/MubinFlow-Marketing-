@@ -26,6 +26,7 @@ import { resumeHeld, tellHold, carry, makeFirstSet, plain, releaseHeld, vetted }
 import { buyerSettled } from "./social-order-buyer";
 import { directionSettled } from "./social-direction";
 import { noted, readLeftOver } from "./social-order-comments";
+import { madeSoFar, unanswered } from "./social-turns";
 import { carryAndShow, checkMade, makeNextPiece, makeScripted }
   from "./social-one-by-one";
 import {
@@ -168,6 +169,11 @@ async function reviseOne(c: Ctx, p: PieceState) {
       socialLine("ours-changed"));
   }
   keepStory(c.rec, p);
+  // one at a time, a change released late waits its turn
+  if (c.oneByOne && c.rec.pieces.some((x) => x !== p && unanswered(x))) {
+    p.status = "held";
+    return;
+  }
   await show(c, p);
 }
 
@@ -330,6 +336,7 @@ async function one(c: Ctx) {
     // no silence on the owner's test order, so no message says so
     c.hours = null;
     c.rec.answerHours = null;
+    c.oneByOne = true;
     return oneByOne(c, f, was);
   }
   await startMaking(c, f);
@@ -374,7 +381,7 @@ async function oneByOne(c: Ctx, f: SocialFacts, was: boolean) {
   await reviseDue(c);
   await makeNextPiece(c, f);
   await finish(c, was,
-    c.rec.pieces.length >= f.count && allApproved(c));
+    madeSoFar(c) >= f.count && allApproved(c));
 }
 
 /** Keeps the tick's work; delivers once every piece is approved. */

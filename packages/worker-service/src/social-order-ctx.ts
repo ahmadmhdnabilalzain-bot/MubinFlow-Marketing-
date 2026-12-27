@@ -43,7 +43,9 @@ export type Ctx = { e: JobEnv; p: SocialOrderPorts; row: JobRow;
   window: MarketingSilenceWindow; hours: number | null;
   /** True when the setting could not be read on this tick: nothing
    * that states a window is sent until it can. */
-  unread: boolean };
+  unread: boolean;
+  /** Pieces go to the client one at a time. */
+  oneByOne?: boolean };
 
 export const tell = (c: Ctx, key: string, kind: string, w: Words,
   link?: string) => queueClientMessage(c.e, { client: c.client,
