@@ -79,3 +79,26 @@ describe("the delivery door itself", () => {
       expect(s.calls.deliver).toBe(sent);
     });
 });
+
+describe("an order whose film never came, by the order's own steps", () => {
+  it("delivers nothing on one row; the film on file, delivers once",
+    async () => {
+      const { s, r, order } = await run(video({ error: "no render" }), 6);
+      const rows = async () => (await r.rec.list("senior-queue"))
+        .map((x: any) => x.value ?? x)
+        .filter((x: any) => x.kind === "piece-held");
+      expect([s.calls.deliver, (await rows()).length]).toEqual([0, 1]);
+      delete s.facts.perPeriod;
+      // the film is put on the record, as a made-again take would be
+      await r.rec.put("social-order", "demo-bakery/o1", { ...order,
+        pieces: [{ ...order.pieces[0], files: ["p1.mp4", "p1.png"],
+          film: { file: "p1.mp4", frames: 90 } }] });
+      for (let day = 0; day < 6; day += 1) {
+        r.hours(25);
+        await r.tick();
+      }
+      expect(s.calls.deliver).toBe(1);
+      expect((await rows()).map((x: any) => x.status))
+        .toEqual(["released"]);
+    });
+});
