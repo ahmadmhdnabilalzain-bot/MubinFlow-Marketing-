@@ -19,6 +19,7 @@ import { openCall } from './paid-job.mjs';
 import { fileRecord } from './prompt-record.mjs';
 import { claim, inProgress } from './paid-jobs.mjs';
 import { keepJson, readKept } from './talks.mjs';
+import { heldList } from './held-list.mjs';
 
 export const TRIES = 2;
 
@@ -266,8 +267,7 @@ export async function onShown(file, ask) {
 function fileRow(a, row, more) {
   const at = rowsAt(a);
   const file = path.join(at, 'held.json');
-  const rows = fs.existsSync(file)
-    ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
+  const rows = heldList(file) ?? [];
   if (rows.some((r) => r.matter === row.matter)) return;
   fs.mkdirSync(at, { recursive: true });
   writeAtomic(file, `${JSON.stringify([...rows, { ...heldRow({

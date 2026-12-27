@@ -87,10 +87,12 @@ function paperRow(dir, job, said, made) {
   const key = found
     && /^unreadable: [^\n]*? (\/.*?) cannot be read/.exec(found)?.[1];
   // an unreadable .json has its one row from the sweep
-  const lost = key?.endsWith('.json') ? undefined : found;
+  const lost = key?.endsWith('.json') && !found.includes('(it is gone)')
+    ? undefined : found;
   if (lost) {
-    now[key ?? 'brief'] = `${lost}: put it back or mend it; nothing is `
-      + 'bought until then';
+    now[key ?? 'brief'] = lost.includes('(it is gone)')
+      ? `${lost}: releasing this row buys it once more`
+      : `${lost}: put it back or mend it; nothing is bought until then`;
   }
   if (!lost && Object.keys(had).length === 0) return;
   if (Object.keys(now).length) {

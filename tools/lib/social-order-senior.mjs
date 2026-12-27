@@ -6,6 +6,7 @@ import { approve } from './approval-run.mjs';
 import { talkProblems, talksAt } from './talks.mjs';
 import { receiptFaults } from './social-receipt.mjs';
 import { jobDir } from './social-pictures.mjs';
+import { heldKeptFilm } from './social-film-kept.mjs';
 import { dropRows, heldAt, pieceRows, releasePiece }
   from './social-held.mjs';
 import {
@@ -48,6 +49,12 @@ export function seniorSeam(k) {
       const waits = () => (cur.design?.people
         ? faceHeld(dir(c, o), jobOf(o)) : null);
       if (waits()) return waits();
+      // a kept film file that cannot be read is held before any remake
+      const lost = isFilm(p) && heldKeptFilm(dir(c, o), jobOf(o), p.id);
+      if (lost) {
+        return { ok: false, held: true, reasons: [lost.error],
+          rows: lost.rows };
+      }
       // judged again as drawn: a wish may be newer than the piece
       let broken;
       try { broken = await wishFaults?.(c, o, cur, p.id) ?? []; } catch (e) {
