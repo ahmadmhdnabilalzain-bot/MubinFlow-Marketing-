@@ -54,6 +54,18 @@ test('an approval never binds a build finished after it', () => {
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
+test('the row that asks again names the job its caller knows', () => {
+  const stale = () => orderIn({ signed: ['website-build'],
+    records: [record('t2')], approved: { version: 1, at: 't1' } });
+  const { dir, file } = stale();
+  takeClientActs(file, {}, 'C-0001-J001');
+  const rows = JSON.parse(fs.readFileSync(file, 'utf8')).approvals;
+  assert.deepStrictEqual(rows.map((r) => r.order), ['C-0001-J001']);
+  // with no job anywhere it says so aloud: no row for nobody
+  assert.throws(() => takeClientActs(stale().file, {}), /names its job/);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
 // WOFF2: a table directory, then one Brotli stream; cmap is stored plain
 const TAGS = ['cmap', 'head', 'hhea', 'hmtx', 'maxp', 'name', 'OS/2',
   'post', 'cvt ', 'fpgm', 'glyf', 'loca'];
