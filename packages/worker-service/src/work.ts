@@ -36,10 +36,13 @@ export async function readWork(ports: ServicePorts, client: string,
   const v = await marketingReadView(ports, ports.store, client, period);
   if (!v.ok) return { ok: false, message: v.message };
   const trig = await marketingTriggers(ports.store, v.view);
-  const s = marketingStepsOf(v.view, trig);
+  const s = v.view.setupMissing
+    ? { ok: true as const, steps: [] as MarketingStep[] }
+    : marketingStepsOf(v.view, trig);
   if (!s.ok) return { ok: false, message: s.message };
   // a talk still open is work, whatever period it began in
-  const talks = await marketingConsultSteps(ports.store, client, period);
+  const talks = await marketingConsultSteps(ports.store, client, period,
+    v.view.setupMissing);
   return { ok: true, work: { client, period, view: v.view,
     agent: [...s.steps.filter(isAgent), ...talks.filter(isAgent)],
     waiting: s.steps.filter((x) => !isAgent(x)) } };

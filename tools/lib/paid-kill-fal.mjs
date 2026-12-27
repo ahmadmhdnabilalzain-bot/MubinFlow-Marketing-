@@ -73,6 +73,9 @@ export const fakeFal = (log) => async (r) => {
     real.appendFileSync(log, `${url.pathname}\n`);
     // the run dies after the provider took it, before anything is known
     if (process.env.DIE_ON_SUBMIT) process.kill(process.pid, 'SIGKILL');
+    if (process.env.REFUSE_SUBMIT) {
+      return { ...json({ detail: 'not taken' }), status: 422 };
+    }
     if (url.host === 'api.elevenlabs.io') {
       return bytes('audio/mpeg', madeBytes(submits(log), 'mp3'));
     }

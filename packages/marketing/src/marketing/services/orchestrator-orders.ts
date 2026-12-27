@@ -55,7 +55,8 @@ export async function marketingOrdersUnstarted(store: MarketingStore,
     const head = `order ${job.number} of this client`;
     if (await marketingStandingRow(store, client, { what: head,
       head: `${head}:`,
-      subject: subjectOf(job.number), why: "no step starts by itself" },
+      subject: subjectOf(job.number), why: "no step starts by itself",
+      order: job.order },
     now) === "failed") {
       throw new Error(`no row could be raised for ${job.number}`);
     }
