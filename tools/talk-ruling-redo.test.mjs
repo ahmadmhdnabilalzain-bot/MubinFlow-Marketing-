@@ -9,6 +9,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { CONFIRM } from './lib/arabic-verdict.mjs';
+import { onFile, shown } from './lib/words-testkit.mjs';
 import { briefArabic } from './lib/brief-arabic.mjs';
 import { buildMatchStep } from './lib/build-match-step.mjs';
 import { fileSha } from './lib/build-folder.mjs';
@@ -45,7 +46,8 @@ function site() {
     orderId: 'o-1', client: 'demo', spend: null,
     picks: [{ concept: 'c1' }],
     records: [{ artifact: 'website-concept', files: ['c.json'] },
-      { artifact: 'website-build', buildDir: 'build', finished: 'a' }],
+      { artifact: 'website-build', buildDir: 'build', finished: 'a' },
+      onFile(dir, 'c1')],
     keptPreviews: [{ concept: 'c1', image: picture,
       sha256: fileSha(picture) }] }));
   return { dir, file };
@@ -103,7 +105,8 @@ test('build-compare: the builder gets the words, the refused page and its '
       records: [...o.records, read(rec)] }));
   } };
   const out = await buildMatchStep({ file: w.file, jobNumber: 'J1', maker,
-    flow, deps: { ask: seats(compared), capture: shot, jobsRoot: w.dir,
+    flow, deps: { ask: seats(compared), seen: shown, capture: shot,
+      jobsRoot: w.dir,
       loop: config(false) } });
   assert.ok(prompts.length, `the builder was never asked: ${out.message}`);
   const ruledAsk = prompts.find((p) => p.task.includes('RULED-START'));

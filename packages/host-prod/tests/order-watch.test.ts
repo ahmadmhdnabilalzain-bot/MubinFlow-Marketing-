@@ -80,6 +80,45 @@ describe("the search order is watched", () => {
   });
 });
 
+describe("the client's wait is counted from when they were asked", () => {
+  it("our own silence before the preview is none of their 30 days",
+    async () => {
+      const x = await world({ search: { ports: {} as never, rules: {} as
+        never, open: async () => [{ order: "q3", since: AT }] } });
+      const o = newSearchOrder("q3", CLIENT, "https://x.example/", false);
+      o.paid = true;
+      o.done.push("brief", "readback", "payment", "audit-technical",
+        "audit-onpage", "audit-local", "audit-geo", "themes",
+        "change-set", "approval", "preview");
+      // the preview was shown only on the 31st day: we were late
+      o.shownAt = "2027-01-20T08:00:00.000Z";
+      await x.records.put("search-order", `${CLIENT}/q3`, o);
+      const f = await x.watch()!.facts(CLIENT);
+      expect(f[0]).toMatchObject({ waiting: true,
+        waitingSince: o.shownAt, lastClientActionAt: o.shownAt });
+      await x.h.close();
+    });
+});
+
+describe("a fix offered later is a new wait", () => {
+  it("counts from the offer, not from the preview", async () => {
+    const x = await world({ search: { ports: {} as never, rules: {} as
+      never, open: async () => [{ order: "q4", since: AT }] } });
+    const o = newSearchOrder("q4", CLIENT, "https://x.example/", false);
+    o.paid = true;
+    o.done.push("brief", "readback", "payment", "audit-technical",
+      "audit-onpage", "audit-local", "audit-geo", "themes", "change-set",
+      "approval", "preview", "client-approval", "handover",
+      "fix-proposal");
+    o.shownAt = "2026-12-22T08:00:00.000Z";
+    o.fix = { status: "offered", at: "2027-02-05T08:00:00.000Z" };
+    await x.records.put("search-order", `${CLIENT}/q4`, o);
+    const f = await x.watch()!.facts(CLIENT);
+    expect(f[0]).toMatchObject({ waiting: true, waitingSince: o.fix.at });
+    await x.h.close();
+  });
+});
+
 describe("another machine adds its watch", () => {
   it("is read with the rest", async () => {
     const x = await world({ watches: [{ facts: async () => [{ order: "l1",

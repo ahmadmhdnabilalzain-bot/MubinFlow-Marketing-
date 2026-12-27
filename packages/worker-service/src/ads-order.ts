@@ -233,8 +233,10 @@ async function failed(r: AdsRun, x: unknown): Promise<JobRan> {
   const { s } = r, n = (s.failures[s.step] ?? 0) + 1;
   // a stranger's account is told at the first refusal: waiting for the
   // third would leave the client without the one thing they can do
-  if (x instanceof StrangerAccount) await tell(r,
-    `not-yours/${x.platform}`, say.notYours(x.platform));
+  if (x instanceof StrangerAccount) {
+    await tell(r, `not-yours/${x.platform}`, say.notYours(x.platform));
+    r.s.linkAsked ??= r.at;
+  }
   s.failures[s.step] = n;
   s.held[s.step] = [String((x as Error).message)];
   if (n === MAX_TRIES) await tell(r, `gave-up/${s.step}`, say.held());

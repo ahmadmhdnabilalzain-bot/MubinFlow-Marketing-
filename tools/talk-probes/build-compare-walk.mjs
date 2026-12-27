@@ -9,6 +9,7 @@ import path from 'node:path';
 import { config, stepAsk } from '../lib/gen-loop-testkit.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 import { modelOfAgent } from '../lib/seat-model.mjs';
+import { onFile, shown } from '../lib/words-testkit.mjs';
 import { counted } from './calls.mjs';
 import { makes, seesNew } from './plant.mjs';
 
@@ -36,7 +37,8 @@ function site() {
     orderId: 'o-1', client: 'demo', spend: null,
     picks: [{ concept: 'c1' }],
     records: [{ artifact: 'website-concept', files: ['c.json'] },
-      { artifact: 'website-build', buildDir: 'build', finished: 'a' }],
+      { artifact: 'website-build', buildDir: 'build', finished: 'a' },
+      onFile(dir, 'c1')],
     keptPreviews: [{ concept: 'c1', image: picture,
       sha256: fileSha(picture) }] }));
   return { dir, file };
@@ -92,7 +94,8 @@ export default async function probe(told, SAME) {
       records: [...o.records, read(rec)] }));
   } };
   const run = () => buildMatchStep({ file: w.file, jobNumber: 'J1', maker,
-    flow, deps: { ask: counted(seat), capture: shot, jobsRoot: w.dir,
+    flow, deps: { ask: counted(seat), seen: shown,
+      capture: shot, jobsRoot: w.dir,
       loop: config(false) } });
   await told(run, (r) => (r.ok ? '' : r.message), SAME);
   return { block: [], confirmed: undefined,

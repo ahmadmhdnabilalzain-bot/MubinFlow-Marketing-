@@ -13,6 +13,7 @@ import { buildMatchProblems } from '../lib/build-match.mjs';
 import { config } from '../lib/gen-loop-testkit.mjs';
 import { modelOfAgent } from '../lib/seat-model.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
+import { onFile, shown } from '../lib/words-testkit.mjs';
 import { SAME, step as told, walking } from './plant.mjs';
 import walked from './build-compare-walk.mjs';
 
@@ -29,7 +30,8 @@ function world() {
   put(path.join(dir, 'build', 'index.html'), '<h1>build 1</h1>');
   const file = put(path.join(dir, 'order.json'), JSON.stringify({
     orderId: 'o-1', client: 'demo', records: [{ artifact: 'website-build',
-      buildDir: 'build', finished: 'a' }], keptPreviews: [{ concept: 'c-1',
+      buildDir: 'build', finished: 'a' }, onFile(dir)],
+    keptPreviews: [{ concept: 'c-1',
       image: picture, sha256: fileSha(picture) }] }));
   return { dir, file };
 }
@@ -66,7 +68,7 @@ function step(w, verdict, maker) {
   return buildMatchStep({ file: w.file, jobNumber: 'J1', flow,
     maker: counted(maker ?? built),
     deps: { ask: counted(seat(verdict)), jobsRoot: w.dir,
-      loop: config(false), capture: (from, to) => {
+      loop: config(false), seen: shown, capture: (from, to) => {
         put(to, `shot of ${fs.readFileSync(path.join(from,
           'index.html'))}`);
       } } });

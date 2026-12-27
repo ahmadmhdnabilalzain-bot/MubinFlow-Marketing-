@@ -92,6 +92,8 @@ export type AdsState = { step: AdsStep; since: string;
   moneyAgain?: number;
   /** When the money was asked; only an act after it counts. */
   moneyAsked?: string; money?: AdsMoneyApproval;
+  /** When the client was last asked for their ad accounts. */
+  linkAsked?: string;
   /** Paused campaigns of an earlier plan, kept (never deleted): the
    * client's view shows them as stopped, replaced by the new plan. */
   retired?: AdsRetired[];
@@ -188,15 +190,27 @@ export function makePlan(order: string, form: MarketingAdsForm,
  * our side is open, so silence closes no order for our own fault. */
 function owedByClient(s: AdsState | undefined): boolean {
   const step = s?.step ?? "link";
-  if (step === "link") return !s?.asks?.link;
+  if (step === "link") {
+    return !s?.asks?.link && Boolean(s?.linkAsked || s?.asked.length);
+  }
   if (step === "money") return !!s!.moneyAsked && !s!.money;
   return step === "creatives" && !!s!.link && !s!.asks?.make
     && Object.values(s!.creatives).some((c) => c.status === "shown");
 }
 
+/** When the question the client is asked now was put to them: the 30 days
+ * count from it, never from the payment or an earlier step (4rg). */
+function askedAt(s: AdsState): string {
+  const put = s.step === "link" ? s.linkAsked
+    : s.step === "money" ? s.moneyAsked
+    : Object.values(s.creatives).filter((c) => c.status === "shown")
+      .map((c) => c.shownAt).sort().at(-1);
+  return put ?? s.since;
+}
+
 /** What the scheduler's order rules read of an ads order (the shape of
  * `OrderFacts`): it waits on the client at the link, at ads shown and at
- * the money asked; `since` is when the present step began. The reminder
+ * the money asked; `since` is when that question was put. The reminder
  * every 24 hours, the 7-day question and the 30-day close follow from
  * these facts once the host joins this watch with `combineWatches`. */
 export function adsOrderWatch(records: ServiceRecords,
@@ -213,8 +227,8 @@ export function adsOrderWatch(records: ServiceRecords,
         const rec = await records.get<AdsOrderRecord>(ORDERS, key);
         if (!rec || rec.closed) continue;
         const s = await records.get<AdsState>(COLL, key);
-        const step = s?.step ?? "link", since = s?.since ?? rec.paidAt;
-        const waits = owedByClient(s);
+        const step = s?.step ?? "link", waits = owedByClient(s);
+        const since = s ? (waits ? askedAt(s) : s.since) : rec.paidAt;
         out.push({ order, paid: true, waiting: waits,
           ...(waits ? { owes: OWES[step]! } : {}), waitingSince: since,
           lastClientActionAt: s?.lastClientAt ?? since,

@@ -11,6 +11,7 @@ import {
   buildOf, buildRecordOf, captureBuild, versionFaults,
 } from './build-folder.mjs';
 import { approvedPictures, pictureFaults } from './build-match.mjs';
+import { missingWords } from './build-words.mjs';
 import { ownerJudges } from './judge-by.mjs';
 import { seatModel } from './floor-run.mjs';
 
@@ -88,6 +89,23 @@ async function captured(order, orderFile, version, deps) {
     arabic: beside?.arabic ?? null };
 }
 
+/** The approved headline the built page does not show. The owner comparing
+ * looks for themselves. */
+async function lostWords(order, orderFile, concept, read) {
+  if (ownerJudges(order)) return undefined;
+  try {
+    return await missingWords(order, orderFile, { concept, read });
+  } catch (e) {
+    throw new Error('build match: cannot say whether the approved words are '
+      + `on the page: ${e.message}`);
+  }
+}
+
+/** Words not shown are a difference, whatever the seat calls the page. */
+const withLost = (said, lost) => (!lost ? said : { ...said, verdict: 'differs',
+  note: [`the approved words "${lost}" are not seen on the built page`,
+    ...(said.verdict === 'differs' ? [said.note] : [])].join('; ') });
+
 /** The entry of one comparison. `deps.ask` is the model call and
  * `deps.capture(dir, to)` the capture (a test's fakes). */
 export async function compareBuild(order, orderFile, opts, deps = {}) {
@@ -104,6 +122,8 @@ export async function compareBuild(order, orderFile, opts, deps = {}) {
     throw new Error('build match: the capture is the approved picture '
       + 'itself, not the built page');
   }
+  // read first: a page that cannot be read costs no seat
+  const lost = await lostWords(order, orderFile, picked.concept, deps.seen);
   let said;
   try {
     said = ownerJudges(order) ? ownerVerdict(opts)
@@ -115,5 +135,5 @@ export async function compareBuild(order, orderFile, opts, deps = {}) {
   return { version, concept: picked.concept, picture: picked.sha256,
     capture: shot, build, record: buildRecordOf(order).stamp,
     seen: { phone: seenPhone, arabic: seenArabic },
-    ...said, at: new Date().toISOString() };
+    ...withLost(said, lost), at: new Date().toISOString() };
 }

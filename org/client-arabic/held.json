@@ -8,6 +8,13 @@
   "store: group, then key. English only, never Arabic letters."
  ],
  "lines": {
+  "order-notes": {
+   "closed": [
+    "Your order is now closed: we have not heard from you for ",
+    "30 days since we asked. As the terms say, there is no refund. ",
+    "To go ahead, please place a new order."
+   ]
+  },
   "support-entry": {
    "ackChat": [
     "We have your message and will reply here."

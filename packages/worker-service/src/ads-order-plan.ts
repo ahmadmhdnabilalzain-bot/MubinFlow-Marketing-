@@ -29,6 +29,9 @@ export async function link(r: AdsRun): Promise<AdsGo> {
     r.p.accounts.linked(r.client, r.order));
   const bad = all.find((a) => !a.owned);
   if (bad) throw new StrangerAccount(bad.platform);
+  // the check had been failing on our side: none of that time is the
+  // client's, so their days start again
+  if (r.s.asks?.link && r.s.linkAsked) r.s.linkAsked = r.at;
   r.s.linked = all;
   const ticked = r.cfg.form.platforms.map((x) => x.platform);
   const missing = ticked.filter((x) => !all.some((a) => a.platform === x));
@@ -42,6 +45,7 @@ export async function link(r: AdsRun): Promise<AdsGo> {
     const links = await Promise.all(ask.map((m) =>
       r.p.accounts.connectUrl(r.client, r.order, m)));
     r.s.asked.push(...ask);
+    r.s.linkAsked = r.at;
     await tell(r, `link/${ask.join("-")}`, say.linkAccounts(links));
   }
   return "wait";
