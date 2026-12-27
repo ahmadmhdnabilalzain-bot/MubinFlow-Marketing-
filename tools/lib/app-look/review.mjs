@@ -30,7 +30,10 @@ async function orHeld(ctx, t, seat, ask) {
     return await ask();
   } catch (e) {
     if (!(e instanceof NoWords)) throw e;
-    throw heldError(tellHeld(dir, matter, e.message, ctx.order.job, seat));
+    // a command a person runs: no clock would fire, so the row says so
+    throw heldError(tellHeld(dir, matter, `${e.message}. Answer this row, `
+      + 'then run it again: node --import tsx '
+      + 'tools/app-look.mjs run <order.json>', ctx.order.job, seat));
   }
 }
 

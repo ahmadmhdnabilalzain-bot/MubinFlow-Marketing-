@@ -41,6 +41,8 @@ test('a thrown business read: one row, and the retry reads again',
       assert.equal(rows().length, 1, JSON.stringify([rows(), said]));
       assert.equal(rows()[0].matter, 'make-read/business-read');
       assert.ok(rows()[0].why.includes('the seat is down'), rows()[0].why);
+      // a silent seat: the order's clock asks again, nobody need act
+      assert.equal(rows()[0].clock, true);
       await make(inOrder(writesRead(readText()),
         says('VERDICT: approved\nSCORE: 95/100\nOk.')));
       assert.ok(read(file).businessRead, said.join('\n'));
@@ -74,6 +76,8 @@ for (const answer of ['-', '{}', '']) {
       assert.ok(said.join('\n').includes('REFUSED'), said.join('\n'));
       assert.equal(rows().length, 1, JSON.stringify([rows(), said]));
       assert.equal(rows()[0].matter, 'make-read/business-read');
+      // the writer answered, wrongly: that one is a person's
+      assert.equal(rows()[0].clock, undefined);
       await make(inOrder(writesRead(readText()),
         says('VERDICT: approved\nSCORE: 95/100\nOk.')));
       assert.deepEqual(rows(), []);

@@ -25,8 +25,6 @@
   "tools/lib/contact-hold.mjs": 1,
   "tools/lib/contact-ruled.mjs": 3,
   "tools/lib/copy-review.mjs": 1,
-  "tools/lib/film-bar-talk.mjs": 1,
-  "tools/lib/first-judging.mjs": 1,
   "tools/lib/floor-row.mjs": 1,
   "tools/lib/gate-row.mjs": 2,
   "tools/lib/gen-loop-make.mjs": 1,
@@ -37,7 +35,6 @@
   "tools/lib/logo-held.mjs": 1,
   "tools/lib/logo-rounds.mjs": 1,
   "tools/lib/make-gate.mjs": 1,
-  "tools/lib/make-read.mjs": 1,
   "tools/lib/open-talk-versions.mjs": 3,
   "tools/lib/opening-row.mjs": 2,
   "tools/lib/page-review-talk.mjs": 3,
@@ -58,5 +55,8 @@
   "tools/lib/visit/rental.mjs": 1,
   "tools/lib/wish-judge.mjs": 1,
   "tools/site-field-repair.mjs": 2
+ },
+ "handRun": {
+  "tools/lib/app-look/review.mjs": "tools/app-look.mjs run <order.json>"
  }
 }
