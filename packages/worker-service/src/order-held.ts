@@ -65,13 +65,26 @@ const paid = (row: HeldResult["held"][number]) => {
     || /\/age-[0-9a-f]+$/.test(row.matter);
 };
 
-/** The newest row of a matter that no "stop" ended. */
-async function rowOfMatter(e: JobEnv, client: string, name: string) {
+/** A row closed because its step passed, or was stopped, is over for
+ * good: a later fault is a new row. */
+const over = (a: MarketingAlarm) => a.answer?.reply?.do === "stop"
+  || (a.closedWhy !== undefined && a.closedWhy !== "answered");
+
+/** The newest row still standing for this whole matter of this job. */
+async function rowOfMatter(e: JobEnv, client: string, job: string,
+  matter: string) {
   const l = await e.host.ports.store.list(client, "alarm", (a) =>
-    a.subject.startsWith(name) && a.answer?.reply?.do !== "stop");
+    a.matter === matter && a.subject.startsWith(`run ${job} `) && !over(a));
   if (!l.ok) throw new Error(l.message);
   return l.records.map((x) => x.record)
     .sort((x, y) => x.raisedAt < y.raisedAt ? 1 : -1)[0]?.subject;
+}
+
+/** The subject of a matter's new row: never one that is over. */
+async function newRow(e: JobEnv, client: string, name: string,
+  raised: string, at: string) {
+  const had = await alarmOf(e, client, name + raised);
+  return name + (had && over(had) ? at : raised);
 }
 
 /** The answers a row had that did not end its matter, and the last. */
@@ -96,8 +109,8 @@ export async function holdRun(e: JobEnv, client: string, order: string,
     const job = row.order ?? order;
     const name = `run ${job} ${row.matter} `;
     // one standing matter is one row: the one it had, note or no note
-    const subject = known ?? await rowOfMatter(e, client, name)
-      ?? name + row.at;
+    const subject = known ?? await rowOfMatter(e, client, job, row.matter)
+      ?? await newRow(e, client, name, row.at, at);
     const had = await alarmOf(e, client, subject);
     const answer = had?.answer;
     // an answer that was used up and the step held again, or a declared
@@ -119,7 +132,7 @@ export async function holdRun(e: JobEnv, client: string, order: string,
       `job ${job}`, figures(
         `job ${job}: ${row.why}${paid(row) ? GO_ON : ""}`, said, times),
       spent ? at : row.at, "run", row.to, undefined, undefined, undefined,
-      order)) {
+      order, row.matter)) {
       throw new Error(`no alarm could be raised on order ${order}`);
     }
     await marketingRowByWords(e.host.ports.store, client, subject,
@@ -130,6 +143,8 @@ export async function holdRun(e: JobEnv, client: string, order: string,
   // a matter no longer held closes its row by itself
   await closeRows(e, client, before.filter((h) => !rec.held!.some((x) =>
     x.alarm === h.alarm)), "the step ran past it", at);
+  // an answered row whose note was used up, and not held again: passed
+  await closeAnswered(e, client, order, at, rec.held, "the step ran past it");
 }
 
 type Said = { matter: string; words: string; by: string; clock?: boolean;
@@ -207,14 +222,16 @@ export async function closeRows(e: JobEnv, client: string,
  * over, so none stays open on work done. A failure leaves it for the next
  * step that runs; the step itself stands. */
 export async function closeAnswered(e: JobEnv, client: string,
-  order: string, at: string): Promise<void> {
+  order: string, at: string, held: readonly Noted[] = [],
+  why = "the step ran"): Promise<void> {
   try {
     const l = await e.host.ports.store.list(client, "alarm", (a) =>
       a.order === order && a.subject.startsWith("run ")
-      && a.answer !== undefined && a.closedAt === undefined);
+      && a.answer !== undefined && a.closedAt === undefined
+      && !held.some((h) => h.alarm === a.subject));
     if (!l.ok) throw new Error(l.message);
     await closeRows(e, client, l.records.map((x) =>
-      ({ alarm: x.record.subject }) as Noted), "the step ran", at);
+      ({ alarm: x.record.subject }) as Noted), why, at);
   } catch (x) {
     logError(x, { client, job: "close-answered" });
   }
