@@ -1,5 +1,7 @@
-// Studies-choice on the server's road (website-build-maker's opening
-// receipt): the manager's "stands" with one of the two seats silent.
+// Studies-choice (website-build-maker's opening receipt): the manager's
+// "stands" with one of the two seats silent, as the job runner drives it.
+// A held step runs again only when its row is answered, or on the clock
+// where the row carries it.
 import 'tsx';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -8,11 +10,19 @@ import path from 'node:path';
 import { test } from 'node:test';
 import './lib/ts-load.mjs';
 import { had, lifting, ruled } from './lib/had-testkit.mjs';
+import { openRows } from './lib/held-rows.mjs';
 import { openingReceipt } from './lib/opening-receipt.mjs';
+import { releaseRow } from './lib/talk-release.mjs';
 import { judgeSeats } from './lib/talk-shelf.mjs';
-import { LATE, silent, SILENCES, walkClock } from './lib/stands-clock.mjs';
 
 const JOB = 'INT-p';
+const SILENCES = ['none', 'hung', 'empty'];
+
+function silent(mode) {
+  if (mode === 'empty') return '';
+  throw new Error(mode === 'none' ? 'no such seat is available'
+    : 'the run timed out');
+}
 
 function world(mode) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'st-'));
@@ -21,70 +31,62 @@ function world(mode) {
   fs.mkdirSync(dir, { recursive: true });
   const file = path.join(dir, 'order.json');
   fs.writeFileSync(file, JSON.stringify({ jobNumber: JOB }));
-  let lists = 0;
-  let second = 0;
-  let answers = false;
+  const was = { second: 0, reworked: false };
   const ask = async ({ task }) => {
     const mark = lifting(task, 'mood');
     if (mark) {
-      lists += 1;
       // the reviewer's own list is in; the second seat is the silent one
       if (task.startsWith('Below is a review you wrote')) {
         return { text: mark, costUsd: 0 };
       }
-      second += 1;
-      return { text: answers ? mark : silent(mode), costUsd: 0 };
+      was.second += 1;
+      return { text: silent(mode), costUsd: 0 };
     }
     let text = had('I have the ruling.');
     if (task.includes('did not agree')) text = ruled('Keep it as it is.');
-    else if (task.includes('You are about to build')) {
-      text = '{"settled":false,"words":"Which moment comes first?"}';
+    else if (task.includes('Your record:')) {
+      was.reworked = true;
+      text = 'the concept and moments, the first moment first';
+    } else if (task.includes('Do what the manager ruled')) {
+      text = '{"confirmed":true,"words":"Moved as ruled."}';
+    } else if (task.includes('You are about to build')
+      || task.includes('Confirm or not')) {
+      // the builder takes only a record with the change made
+      text = JSON.stringify({ settled: was.reworked,
+        words: was.reworked ? 'I can build it.' : 'Which moment first?' });
     } else if (task.includes('cannot yet build')) text = 'The first one.';
     return { text, costUsd: 0 };
   };
-  const step = async () => {
-    const got = await openingReceipt({ jobNumber: JOB, order: {}, file },
-      { ask, jobsRoot: root }, { actions: ['website-studies'],
-        material: 'the concept and moments' });
-    return { goesOn: got.refusal === undefined };
-  };
-  let makes = 0;
-  return { file, job: JOB, seats: judgeSeats({ job: JOB, ask }),
-    step: async () => {
-      const out = await step();
-      if (out.goesOn) makes += 1;
-      return out;
-    },
-    asked: () => second, lists: () => lists, makes: () => makes,
-    late: () => { answers = true; } };
+  const step = () => openingReceipt({ jobNumber: JOB, order: {}, file },
+    { ask, jobsRoot: root }, { actions: ['website-studies'],
+      material: 'the concept and moments' });
+  return { file, step, seats: judgeSeats({ job: JOB, ask }),
+    rows: () => openRows(file, JOB), asked: () => was.second };
 }
 
-test('studies-choice, a person answers the row on day 3', async (t) => {
-  t.mock.timers.enable({ apis: ['Date'],
-    now: Date.parse('2026-12-01T06:00:00Z') });
-  const road = world('empty');
-  await road.step();
-  const seen = await walkClock(t, road, road.late, 'Ask the seat again.');
-  assert.ok(seen.slice(5).some((s) => s.goesOn), 'the step never goes on');
-});
-
 for (const mode of SILENCES) {
-  for (const late of [false, true]) {
-    test(`studies-choice, seat ${mode}${late ? `, answers ${LATE}` : ''}`,
-      async (t) => {
-        t.mock.timers.enable({ apis: ['Date'],
-          now: Date.parse('2026-12-01T06:00:00Z') });
-        const road = world(mode);
-        await road.step();
-        assert.ok(road.lists() > 0, 'no "stands" reached the two seats');
-        const seen = await walkClock(t, road, late ? road.late : undefined);
-        const held = late ? seen.slice(0, 5) : seen;
-        for (const s of held) assert.equal(s.rows, 1, `${s.moment}: rows`);
-        if (late) {
-          const after = seen.slice(5);
-          assert.ok(after.some((s) => s.goesOn), 'the step never goes on');
-          assert.equal(after.at(-1).rows, 0);
-        }
-      });
-  }
+  test(`${mode}: one open row, and the clock asks the silent seat again`,
+    async () => {
+      const road = world(mode);
+      await road.step();
+      assert.ok(road.asked() > 0, 'no "stands" reached the two seats');
+      const rows = road.rows();
+      assert.equal(rows.length, 1);
+      assert.equal(rows[0].clock, true, 'no clock will ask that seat again');
+    });
+
+  test(`${mode}: a person answers on day 3, the step goes on once`,
+    async (t) => {
+      t.mock.timers.enable({ apis: ['Date'],
+        now: Date.parse('2026-12-01T06:00:00Z') });
+      const road = world(mode);
+      await road.step();
+      const [row] = road.rows();
+      t.mock.timers.setTime(Date.parse('2026-12-04T06:00:00Z'));
+      await releaseRow(road.file, JOB, { matter: row.matter,
+        words: 'Make the change.', by: 'account-manager' }, road.seats);
+      const out = await road.step();
+      assert.equal(out.refusal, undefined, out.refusal?.message);
+      assert.equal(road.rows().length, 0);
+    });
 }
