@@ -70,7 +70,8 @@ for (const reply of UNREAD) {
       const held = () => assert.rejects(j.run(PIECE, [WISH], at(0)),
         /no readable answer/);
       await held();
-      assert.equal(j.calls.length, 3);
+      // two askings at once, then the row's clock
+      assert.equal(j.calls.length, 2);
       const dir = path.dirname(path.dirname(j.file));
       const kept = (name) => JSON.parse(fs.readFileSync(path.join(dir,
         'people', name), 'utf8'));
@@ -80,11 +81,15 @@ for (const reply of UNREAD) {
       assert.equal(kept('held.json').length, 1);
       // nothing is bought before the slot
       await assert.rejects(j.run(PIECE, [WISH], at(9)), /no readable/);
+      assert.equal(j.calls.length, 2);
+      // the third comes at its due time, ten minutes after the hold
+      await assert.rejects(j.run(PIECE, [WISH], at(10)), /no readable/);
       assert.equal(j.calls.length, 3);
       await assert.rejects(j.run(PIECE, [WISH], at(11)), /no readable/);
-      assert.equal(j.calls.length, 4);
+      assert.equal(j.calls.length, 3);
       text = KEPT;
       assert.deepEqual(await j.run(PIECE, [WISH], at(75)), []);
+      assert.equal(j.calls.length, 4);
       assert.deepEqual(kept('held.json'), []);
       assert.equal(passed().length, 1);
     });
