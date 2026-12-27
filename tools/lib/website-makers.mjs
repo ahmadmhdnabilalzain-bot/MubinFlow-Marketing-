@@ -153,8 +153,9 @@ function pictureMaker(step, deps) {
     // prompt, the final is rendered from it
     let pics = 0;
     // the picture's place in the order: the words of its task hold a
-    // model's notes, so they name nothing
-    const place = (id) => JSON.stringify([id, c.id,
+    // model's notes, so they name nothing. The filed concept is named whole:
+    // a rework amends it under the same id and order version
+    const place = (id) => JSON.stringify([id, c,
       ctx.order.orderVersion ?? 1, ctx.remake ?? null]);
     const made = (asked, id) => generateWith({ actions: ACTIONS,
       place: place(id), id:

@@ -31638,9 +31638,9 @@
    ]
   },
   {
-   "id": "org/gen-loop-skip.json:361",
+   "id": "org/gen-loop-skip.json:369",
    "file": "org/gen-loop-skip.json",
-   "line": 361,
+   "line": 369,
    "words": [
     "\"why\": \"a test baseline, never delivered\","
    ],
@@ -36868,9 +36868,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1190",
+   "id": "org/talk-channels.json:1192",
    "file": "org/talk-channels.json",
-   "line": 1190,
+   "line": 1192,
    "words": [
     "\"why\": \"the walk's planted kind that never ends; the walk ",
     "goes red\","
@@ -36886,9 +36886,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1199",
+   "id": "org/talk-channels.json:1205",
    "file": "org/talk-channels.json",
-   "line": 1199,
+   "line": 1205,
    "words": [
     "\"why\": \"the walks' stand-in for the model: it refuses or ",
     "passes a call\","
@@ -36904,9 +36904,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1207",
+   "id": "org/talk-channels.json:1213",
    "file": "org/talk-channels.json",
-   "line": 1207,
+   "line": 1213,
    "words": [
     "\"why\": \"what a message must hold; its caller's channel ",
     "does the asking\","
