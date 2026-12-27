@@ -68,13 +68,14 @@ export const YES: MarketingIntakeVerdict = { enough: true, gaps: [] };
 
 export async function chatRig(steps: Script[],
   v: (MarketingIntakeVerdict | Error)[] = [YES],
-  o: { reader?: boolean; logos?: Parameters<typeof worldAnswers>[1] } = {}) {
+  o: { reader?: boolean; logos?: Parameters<typeof worldAnswers>[1];
+    saying?: () => string[] | undefined } = {}) {
   const r = await t9Rig({ site: { world: worldAnswers(worldPages(),
     o.logos ?? {}) } });
   const s = scripted(...steps);
   const rv = verdicts(...v);
   const base = marketingIntakeChat({ ports: r.ports, agent: s.agent,
-    reviewer: rv.reviewer,
+    reviewer: rv.reviewer, saying: o.saying,
     ...(o.reader ? { reader: async ({ bytes }) => ({ ok: true as const,
       text: new TextDecoder().decode(bytes) }) } : {}) });
   /** The client always names its favourite page, so the references the

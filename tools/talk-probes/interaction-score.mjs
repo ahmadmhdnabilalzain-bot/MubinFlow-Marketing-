@@ -9,6 +9,7 @@ import { interactionStep } from '../lib/website-interaction.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { ends } from './version-kit.mjs';
 import { SAME, step } from './plant.mjs';
+import { forget } from './shelf.mjs';
 
 async function run(review, rule, { ctx, dir } = scratch(ends())) {
   const d = deps(entries(), { review, ...(rule ? { rule } : {}) });
@@ -16,13 +17,15 @@ async function run(review, rule, { ctx, dir } = scratch(ends())) {
   const got = await interactionStep(ctx, d);
   const doc = JSON.parse(fs.readFileSync(
     `${dir}/docs/interaction-plan.json`, 'utf8'));
-  return { got, talk: doc.record.talks?.[0], talks: doc.record.talks };
+  return { got, dir, talk: doc.record.talks?.[0], talks: doc.record.talks };
 }
 const low = () => ({ score: 70, adjustments: [{ what: 'x', where: 'y',
   rule: 'z' }] });
 
 export default async function probe() {
   const lost = await run(low, () => ({ words: 'no verdict' }));
+  // that run stays held: its row is not the planted step's
+  forget(lost.dir);
   assert.equal(lost.got.ok, false);
   const good = await run(() => ({ score: 95, adjustments: [],
     words: 'It holds up.' }));

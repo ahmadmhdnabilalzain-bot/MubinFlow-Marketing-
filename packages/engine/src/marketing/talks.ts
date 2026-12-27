@@ -219,6 +219,7 @@ export function marketingTalkRule(t: MarketingTalk, by: string,
     return no("no ruling is due");
   }
   if (by !== t.ruler) return no(`only ${t.ruler} rules this talk`);
+  if (!marketingSpoken(text)) return no("a ruling says something");
   // "does not stand" stays in force: a "stands" given to another question
   // is filed as an answer, and the take-back is asked as its own
   if (t.stands === false && stands === true) {

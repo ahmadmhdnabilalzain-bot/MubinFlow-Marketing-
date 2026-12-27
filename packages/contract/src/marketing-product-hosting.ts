@@ -5,6 +5,7 @@
 // recorded approval, and the job closes only once the site is live on
 // the client's own domain: handing over files alone does not close it.
 import { z } from "zod";
+import { MarketingAnswersTo } from "./marketing-intake-chat";
 import { Timestamp, text } from "./primitives";
 import { MarketingClientId } from "./marketing-product-ids";
 import {
@@ -59,6 +60,8 @@ export const MarketingAdjustmentRound = z.strictObject({
   /** The paid new order this round was opened by (LEDGER 4ea); a
    * round with none is an included round. */
   paidBy: text(1, 100).optional(),
+  /** The client messages whose yes filed it: filed once for them. */
+  answers: MarketingAnswersTo,
   change: text(1, 600).optional(),
   done: z.boolean(),
   doneAt: Timestamp.optional(),

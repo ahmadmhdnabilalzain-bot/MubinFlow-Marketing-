@@ -50,7 +50,8 @@ async function session(how, root, sent) {
   } };
   const s = chatSession(inner, { services: ['support'], ask: seat(how),
     config: config(false) });
-  await withUsage({ root, job: 'J', step: 'chat',
+  // a session reply names the client message it answers
+  await withUsage({ root, job: 'J', step: 'chat', message: 'm1',
     role: 'account-manager' }, () => s.run({ first: 'hello', model: 'x',
     emit: (e) => sent.push(e.text) }));
 }

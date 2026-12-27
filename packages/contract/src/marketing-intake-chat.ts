@@ -87,9 +87,16 @@ export const MarketingWebsiteStudy = z.discriminatedUnion("read", [
 ]);
 export type MarketingWebsiteStudy = z.infer<typeof MarketingWebsiteStudy>;
 
+/** The client messages an agent's turn answers: a chat record takes a
+ * reply to the same ones once. Older turns have none. */
+export const MarketingAnswersTo = z.array(marketingData(200)).min(1)
+  .max(MARKETING_RUNAWAY_ITEMS).optional();
+
 const Turn = z.strictObject({
   from: z.enum(["agent", "client"]), text: marketingData(4000),
-  at: Timestamp });
+  at: Timestamp,
+  /** The client messages this client's turn holds, by their ids. */
+  ids: MarketingAnswersTo, answers: MarketingAnswersTo });
 export type MarketingIntakeTurn = z.infer<typeof Turn>;
 
 /** A file the client handed over in the chat, read to text. */

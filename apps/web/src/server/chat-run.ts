@@ -69,7 +69,11 @@ export type ChatPeople = { agent: MarketingIntakeAgent;
   /** The client's one profile (4zq). */
   profile?: MarketingIntakeChatDeps["profile"];
   /** Told what a turn is doing, as it starts. */
-  step?: MarketingIntakeChatDeps["step"] };
+  step?: MarketingIntakeChatDeps["step"];
+  /** The messages this turn's words are. */
+  saying?: MarketingIntakeChatDeps["saying"];
+  /** The messages this turn's reply answers. */
+  answers?: MarketingIntakeChatDeps["answers"] };
 
 /** The one place that says it: an act naming no service is the
  * website's chat. */
@@ -164,6 +168,20 @@ async function startOf(ports: ChatPorts, client: string, service: string) {
 }
 
 /** What the page shows of a client's chat: null when none is open. */
+export async function chatAnswered(ports: ChatPorts, client: string,
+  service: string) {
+  const r = await ports.store.get(client, "intake-chat",
+    marketingChatKey(client, service));
+  return r.ok ? r.record.turns.flatMap((t) => t.answers ?? []) : [];
+}
+
+export async function chatTurns(ports: ChatPorts, client: string,
+  service: string) {
+  const r = await ports.store.get(client, "intake-chat",
+    marketingChatKey(client, service));
+  return r.ok ? r.record.turns : [];
+}
+
 export async function chatView(ports: ChatPorts, client: string,
   service?: string) {
   const r = await ports.store.get(client, "intake-chat",

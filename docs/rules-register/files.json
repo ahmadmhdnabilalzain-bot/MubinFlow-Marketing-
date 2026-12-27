@@ -21384,6 +21384,22 @@
    ]
   },
   {
+   "id": "packages/contract/src/marketing-internals.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// What is ours is never sent to a client: a fenced block, ",
+    "raw data, a ⏎ /** A path or file name of ours, or of the ",
+    "machine: never a web one. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/contract/src/marketing-landing-concepts.ts",
    "rules": 2,
    "kinds": "all",
@@ -28470,7 +28486,7 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/adjust-chat.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// and the request is recorded only when the client ",
@@ -28663,7 +28679,7 @@
    "check": "code",
    "evidence": [
     "packages/marketing/tests/limits/allowed-cuts.json",
-    "packages/marketing/tests/marketing/combo-chat.test.ts"
+    "packages/marketing/tests/marketing/chat-answers.test.ts"
    ]
   },
   {
@@ -29838,11 +29854,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-held-line.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// A reply that was refused never ends in silence: the ",
-    "client who spoke"
+    "client who spoke ⏎ /** True for the held line, which is ",
+    "never the answer to a message: the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -35870,6 +35887,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/runner/tests/chat-say.test.ts",
     "packages/runner/tests/review-services-scope.test.ts"
    ]
   },
@@ -35983,6 +36001,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/runner/tests/chat-say.test.ts",
     "packages/runner/tests/review-services-scope.test.ts"
    ]
   },

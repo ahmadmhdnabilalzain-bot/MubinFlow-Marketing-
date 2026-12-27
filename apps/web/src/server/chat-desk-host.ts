@@ -64,7 +64,7 @@ async function make(): Promise<ChatDesk> {
       loadServer<typeof import("./earlier-lines")>("earlier-lines.ts"))
       .findLines(asked, lines, client));
   }
-  return chatDesk({ records: await deskRecords(), engine: deskEngine(),
+  return chatDesk({ records: await deskRecords(), engine: await deskEngine(),
     id: `chat-${process.pid}-${randomUUID().slice(0, 8)}`,
     now: () => Date.now(), judge: (t) => judge(t, ""), team,
     log: (line) => console.error(line) });

@@ -8,6 +8,7 @@ const UPLOADS_HELD = 40;
 // own site for an upgrade, a second agent's recorded yes on the brief
 // as it now stands (its gaps go back to the first agent, which asks in
 // its own words), and the client's confirmation before the signing.
+import { marketingHolding } from "./chat-once";
 import { marketingLogoHoldsOf } from "./intake-logo";
 import { marketingCardRefusal } from "./card-words";
 import {
@@ -101,8 +102,8 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       const at = await stamp(d.ports);
       if (!held.ok) return held;
       const safe = marketingScrubbed(words);
-      const said = at
-        ? marketingWordTurns("client" as const, safe.words, at) : [];
+      const said = at ? marketingHolding(marketingWordTurns(
+        "client" as const, safe.words, at), d.saying?.()) : [];
       if (said.length === 0) {
         return marketingRefuse("empty", "say something");
       }
@@ -144,8 +145,9 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       const st = held.record;
       await marketingProfileLinks(d.profile, st, safe.words);
       return advance({ ...st, uploads: [...st.uploads, ...ups],
-        turns: [...st.turns, ...texts.map((text) =>
-          ({ from: "client" as const, text, at }))] }, st, safe.seen);
+        turns: [...st.turns, ...marketingHolding(texts.map((text) =>
+          ({ from: "client" as const, text, at })), d.saying?.())] }, st,
+      safe.seen);
     },
     /** The agent tries again after it was refused. */
     async resume(client: string) {

@@ -1,7 +1,6 @@
 // The asking of a support seat, shared by the pass and the re-ask.
-import {
-  marketingSpoken,
-} from "@payroll/contract";
+import { marketingShowsInternals, marketingSpoken }
+  from "@payroll/contract";
 import type {
   MarketingSupportAsk, MarketingSupportDrafter,
 } from "./support-answer";
@@ -16,7 +15,9 @@ export const marketingSupportLine = (s: string) =>
   s.replace(TURNS, "").replace(BREAKS, " ").trim();
 
 export const marketingSupportSaid = (d: { en: string; ar: string }) =>
-  marketingSpoken(d.en) && marketingSpoken(d.ar);
+  marketingSpoken(d.en) && marketingSpoken(d.ar)
+  // words that show our workings are not an answer
+  && !marketingShowsInternals(`${d.en}\n${d.ar}`);
 
 /** One asking; one that throws is a failed answer like any other. */
 export async function marketingSupportAsked(draft: MarketingSupportDrafter,

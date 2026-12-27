@@ -5,6 +5,10 @@
 // gates: a built site not yet approved, rounds left, one request for
 // each confirmed message, and a confirmation only of what was said
 // back. The form on the job page comes to the same recording function.
+import {
+  marketingAnsweringTurns, marketingHolding, marketingRepliedWith,
+}
+  from "./chat-once";
 import { marketingEarlierTalks } from "./intake-chat-history";
 import { marketingCardRefusal } from "./card-words";
 import { marketingUnread } from "./common";
@@ -59,6 +63,12 @@ export type MarketingAdjustChatDeps = { ports: Ports;
   /** The record already holds these words (a turn tried again): they
    * are not written a second time (5bz). */
   heard?: boolean;
+  /** The client messages the turn's reply answers, when the host
+   * names them: one reply to them is stored. */
+  /** The client messages the turn's words are, when the host names
+   * them: the client's turns are marked with them. */
+  saying?: (() => string[] | undefined) | undefined;
+  answers?: (() => string[] | undefined) | undefined;
   /** The rounds the order includes; the shared default (two,
    * LEDGER 4qr) when absent, and never more than two. */
   rounds?: number;
@@ -118,7 +128,9 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
     const n = await d.ports.clock.now();
     return n.ok ? n.instant : null;
   };
-  const save = async (c: MarketingAdjustChat, had: number | null) => {
+  const save = async (chat: MarketingAdjustChat, had: number | null) => {
+    const c = { ...chat, turns: marketingAnsweringTurns(chat.turns,
+      d.answers?.()) };
     const w = had === null ? await store.create(c.client, "adjust-chat", c)
       : await store.replace(c.client, "adjust-chat", c, had);
     return w.ok ? null : marketingRefuse("store-failed", w.message);
@@ -135,8 +147,13 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
     if (!at || said.length === 0) {
       return marketingRefuse("empty", "say something");
     }
-    const no = await marketingAdjustmentRefusal(store, client, job,
-      d.rounds);
+    // a round these words filed already does not refuse their own reply
+    const filed = await store.list(client, "job-adjustment",
+      (x) => x.jobNumber === job);
+    const mine = filed.ok && filed.records.some((x) => x.record.answers
+      ?.some((a) => d.answers?.()?.includes(a)));
+    const no = mine ? null : await marketingAdjustmentRefusal(store,
+      client, job, d.rounds);
     if (no && no.code !== "rounds-used") {
       return marketingRefuse(no.code, no.message);
     }
@@ -148,8 +165,11 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
     }
     const base: MarketingAdjustChat = had.ok ? had.record
       : { client, jobNumber: job, turns: [] };
+    const given = marketingRepliedWith(base.turns, d.answers?.());
+    if (given) return marketingOk({ say: given });
     const st: MarketingAdjustChat = { ...base,
-      turns: d.heard ? base.turns : [...base.turns, ...said] };
+      turns: d.heard ? base.turns
+        : [...base.turns, ...marketingHolding(said, d.saying?.())] };
     if (no) return used(st, had.ok ? had.version : null, at);
     return advance(st, had.ok ? had.version : null, by, at, left);
   }
@@ -215,6 +235,7 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
       if (st.pending.route === "request-routing") {
         const r = await marketingRequestRoutingOpen(env, by, {
           client: st.client, job: st.jobNumber,
+          answers: d.answers?.(),
           request: st.pending.request, reason: st.pending.reason
             === "not a revision" ? "not-a-revision" : "second-adjustment" });
         if (!r.ok) return r;
@@ -225,7 +246,8 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
         say += ` ${line}`;
       } else {
         const r = await marketingAdjustmentAsked(env, st.client,
-          st.jobNumber, by, st.pending.request, d.rounds);
+          st.jobNumber, by, st.pending.request, d.rounds, undefined,
+          d.answers?.());
         if (!r.ok) return r;
         round = r.round;
         const l = marketingRoundLine(r.round);

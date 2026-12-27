@@ -20,8 +20,13 @@ const { MarketingConsult } = await import(
 
 const read = (f) => JSON.parse(fs.readFileSync(new URL(`../${f}`,
   import.meta.url), 'utf8'));
+// marked for the app, and opened by the tools on a client's work too
+// (talk-roads-opened.test)
+const ALSO_TOOLS = ['hand-over', 'floor-judge', 'build-review',
+  'arabic-approve'];
 const tools = read('org/talk-channels.json').channels
-  .filter((c) => c.gate === 'tools').map((c) => c.id);
+  .filter((c) => c.gate === 'tools' || ALSO_TOOLS.includes(c.id))
+  .map((c) => c.id);
 const { roads, noRoad } = read('org/talk-roads.json');
 const TEMPLATE = await heldTalk('t:1');
 
