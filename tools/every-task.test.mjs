@@ -13,7 +13,7 @@ import {
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
 const roster = rosterOf(root);
-const runtime = await runtimeOf();
+const runtime = await runtimeOf(root);
 const tasks = everyTask(root, runtime);
 
 /** The faults of the planted task `name`, the source `rel` changed. */
@@ -92,9 +92,8 @@ test('planted: a tool nobody holds is found', () => {
 });
 
 test('planted: a tool held by an unknown agent is found', () => {
-  const rules = { ...runtime.rules,
-    web_read: { kinds: ['start'], roles: ['ghost-agent'] } };
-  const found = everyTask(root, { ...runtime, rules })
+  const holders = { ...runtime.holders, web_read: ['ghost-agent'] };
+  const found = everyTask(root, { ...runtime, holders })
     .filter((t) => t.name === 'web_read' && t.kind === 'tool');
   assert.deepEqual(faults(found, roster).map((f) => f.why),
     ['unknown agent ghost-agent']);
@@ -114,7 +113,7 @@ test('every kind of source is read', () => {
   for (const k of ['document-make', 'website-step', 'clock-job', 'talk',
     'runner-step', 'queue-kind', 'order-machine', 'tool', 'seat-call',
     'held-row', 'seat-matter', 'client-message', 'person-step',
-    'support-topic']) {
+    'support-topic', 'web-action', 'web-route', 'billing']) {
     assert.ok(kinds.has(k), `no task of kind ${k}`);
   }
 });

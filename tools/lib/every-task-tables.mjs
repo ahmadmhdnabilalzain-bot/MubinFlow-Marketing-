@@ -158,7 +158,7 @@ export function talkKinds(src, runtime) {
     const sound = who.values.length && !who.lost.length;
     return task('talk', c.id, file, line, [], !sound
       ? `cannot be read: ${who.lost.join('; ') || answerer}` : who.open.length
-        ? `any agent: the code only bounds ${who.open.join(', ')} by the roster`
+        ? `any agent: ${who.open.join(', ')} takes every roster id`
         : 'every value the code can pass', sound
       ? { per: answerer, choices: who.values } : {});
   });
@@ -176,21 +176,15 @@ export function supportRoutes(src) {
   });
 }
 
-/** A tool is held by the roles its rule names, or by every agent where
- * it names none (tool-rules.ts, which the runner shows tools by). */
+/** A tool is held by the agents the runner hands it to. */
 export function tools(src, runtime) {
   const file = 'packages/contract/src/marketing-tools.ts';
   const text = bare(src.read(file));
   const b = constBlock(text, 'MARKETING_TOOLS');
-  const roster = src.json('org/org.json').agents.map((a) => a.id);
   return [...b.all.matchAll(/\n {2}(\w+): \{/g)].map((m) => {
-    const rule = runtime.rules[m[1]];
-    const holders = !rule ? [] : [...new Set([...(rule.roles ?? roster),
-      ...(rule.also ?? []).flatMap((x) => x.roles),
-      ...(rule.roles?.length && runtime.chat.includes(m[1])
-        ? ['client-onboarding'] : [])])].sort();
+    const holders = runtime.holders[m[1]] ?? [];
     return task('tool', m[1], file, lineAt(text, b.at + m.index + 1), [],
-      rule ? 'holders by tool-rules.ts' : 'no rule shows it to anyone',
+      holders.length ? 'handed by the runner' : 'the runner hands it to none',
       { holders });
   });
 }

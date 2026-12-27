@@ -16,7 +16,11 @@ export function sourceOf(root, overlay = {}) {
   const has = (rel) => overlay[rel] !== undefined
     || (fs.existsSync(path.join(root, rel))
       && fs.statSync(path.join(root, rel)).isFile());
-  return { root, read, json, files, has };
+  const walk = (dir) => fs.readdirSync(path.join(root, dir),
+    { withFileTypes: true }).flatMap((e) => (e.isDirectory()
+    ? walk(`${dir}/${e.name}`) : [`${dir}/${e.name}`]))
+    .filter((f) => !f.includes('.test.')).sort();
+  return { root, read, json, files, has, walk };
 }
 
 export const lineAt = (text, at) => text.slice(0, at).split('\n').length;

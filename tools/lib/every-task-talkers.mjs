@@ -13,6 +13,11 @@ const at = (file, expr, from) => [file, expr, from];
 const lib = (name, expr, from) => at(`${L}/${name}.mjs`, expr, from);
 const svc = (name, expr, from) => at(`${S}/${name}.ts`, expr, from);
 
+const CARD_WRITERS = ['creative-director', 'marketing-strategist',
+  'copywriter'].map((id) => lib('concept-cards', `'${id}'`));
+const RESEARCHERS = ['quality-reviewer', 'generation-specialist']
+  .map((id) => lib('gap-handover', `'${id}'`));
+
 export const TALKERS = {
   consult: [svc('toolhost-consult', 'p.to', 'roster')],
   escalation: [svc('toolhost-misc', 'i.to', 'roster')],
@@ -23,7 +28,9 @@ export const TALKERS = {
   return: [svc('talks-b', 'by', 'producers')],
   'meeting-decisions': [svc('talks-c', 'm.chair', 'chairs')],
   'meeting-action': [svc('talks-c', 'a.owner', 'roster')],
-  council: [svc('talks-c', 'chair', 'roster')],
+  // judgeOf: the creative director, else the first who sits
+  council: ['creative-director', 'marketing-strategist', 'web-developer']
+    .map((id) => at('packages/runner/src/council-members.ts', `"${id}"`)),
   'team-queue': [at('packages/host-prod/src/team-decide.ts', 'SEATS')],
   'open-talk': [lib('open-talk', 'talk.to', 'roster')],
   'make-judge': [lib('made-talk', 'maker', 'producers')],
@@ -42,8 +49,8 @@ export const TALKERS = {
   'arabic-pass': [lib('arabic-talk', 'ARABIC_SEAT')],
   'site-legal': [lib('site-legal-talk', 'ANSWERER')],
   'concept-judge': [lib('concept-talk', 'MAKER')],
-  'cards-review': [lib('cards-talk', 'role', 'roster')],
-  'cards-drop': [lib('cards-drop-talk', 'writer.role', 'roster')],
+  'cards-review': CARD_WRITERS,
+  'cards-drop': CARD_WRITERS,
   'picture-judge': [lib('preview-talk', 'MAKER'),
     lib('picture-talk', 'made.role', 'producers')],
   'people-judge': [lib('people-talk', 'MAKER')],
@@ -56,9 +63,8 @@ export const TALKERS = {
     lib('screen-choice', 'SEATS.read')],
   'document-sheet': [lib('document-sheet-talk', 'SEATS.writer')],
   'study-sheet': [lib('study-talk', "'film-editor'")],
-  'guide-dropped': [lib('gap-handover', "'quality-reviewer'"),
-    lib('gap-handover', 'researcher', 'roster')],
-  'guide-research': [lib('action-gaps', 'guide-research', 'roster')],
+  'guide-dropped': RESEARCHERS,
+  'guide-research': RESEARCHERS,
   'media-review': [lib('media-talk', 'a.maker', 'roster')],
   'ad-reading': [at('packages/worker-service/src/ads-talk.ts', 'WRITER')],
   'intake-watch': [svc('intake-watch-talk', 'CHAT')],

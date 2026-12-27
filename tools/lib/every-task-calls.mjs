@@ -23,17 +23,27 @@ function askedOf(block, text) {
     ?? (expr[1] ?? 'seat').trim();
 }
 
+/** Where the row is filed; openRows (held-rows.mjs) reads both. */
+const roadOf = (before) => (/fileHeld(In)?\(/.test(before) ? 'held.json'
+  : /records\.push\(|approvals/.test(before) ? 'order.approvals'
+    : 'filed by its caller');
+
 /** A held row goes `to` one agent, which held-row.mjs sets; `seat` is
  * the one who was asked. */
 export function heldRows(src) {
   const rule = 'tools/lib/held-row.mjs';
   const to = /\bto:\s*'([\w-]+)'/.exec(bare(src.read(rule)))?.[1];
+  // who is told: the owner of the alarm both roads raise
+  const alarm = 'packages/marketing/src/marketing/services/talks-held.ts';
+  const told = /\bowner:\s*"([\w-]+)"/.exec(bare(src.read(alarm)))?.[1];
   return sources(src).filter((f) => f !== rule).flatMap((file) => {
     const text = bare(src.read(file));
     return [...text.matchAll(/(?<![\w.])heldRow\(\{/g)].map((m) => task(
       'held-row', `${under(file)}:${lineAt(text, m.index)}`, file,
-      lineAt(text, m.index), to ? [to] : [], `answered by \`to\` of ${rule}`,
-      { asked: askedOf(blockAt(text, m.index + 'heldRow('.length), text) }));
+      lineAt(text, m.index), [...new Set([to, told].filter(Boolean))],
+      'told by the held alarm (order-held.ts, job-rows-step.ts)',
+      { asked: askedOf(blockAt(text, m.index + 'heldRow('.length), text),
+        road: roadOf(text.slice(Math.max(0, m.index - 80), m.index)) }));
   });
 }
 
