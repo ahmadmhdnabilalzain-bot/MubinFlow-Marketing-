@@ -43,9 +43,10 @@ export const unsettled = (t) => replaced(t) || t.state !== 'confirmed'
 const piece = (id) => String(id).split('#')[0];
 
 /** True where a settled talk of `talks` came after the replaced `t`. */
-const succeeded = (t, talks) => replaced(t) && talks.some((s, i) => (
+const succeeded = (t, talks) => replaced(t) && (t.judged
+  || talks.some((s, i) => (
   !unsettled(s) && (piece(s.id) === piece(t.replacedBy)
-    || (piece(s.id) === piece(t.id) && i > talks.indexOf(t)))));
+    || (piece(s.id) === piece(t.id) && i > talks.indexOf(t))))));
 
 /** The talks of `talks` that still hold their matter. */
 export const stillHolds = (talks) => (talks ?? [])
