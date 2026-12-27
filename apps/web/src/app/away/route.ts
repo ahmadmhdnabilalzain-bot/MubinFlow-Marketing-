@@ -8,7 +8,9 @@ import { currentSeat, SeatUnreadable } from "../../server/seat";
 
 export const dynamic = "force-dynamic";
 
-const BACK = /^\/client(\/[\w\-./?=&%:]*)?$/;
+const BACK = /^\/client(\/[\w\-./?=&%:+]*)?$/;
+/** A path that climbs out of the client's pages, spelt either way. */
+const CLIMBS = /(\/|^)(\.|%2e){2}(\/|\?|$)/i;
 const AGAIN_SECONDS = 15;
 
 const safe = (text: string) => text.replace(/[&<>"]/g, (c) =>
@@ -16,7 +18,8 @@ const safe = (text: string) => text.replace(/[&<>"]/g, (c) =>
 
 export async function GET(req: NextRequest) {
   const asked = req.nextUrl.searchParams.get("to") ?? "";
-  const to = BACK.test(asked) ? asked : "/client";
+  const to = BACK.test(asked) && !CLIMBS.test(asked) ? asked
+    : "/client";
   try {
     const seat = await currentSeat();
     return new NextResponse(null, { status: 303,

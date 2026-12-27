@@ -46,6 +46,13 @@ describe("the page said meanwhile", () => {
         .toBe("/marketing/client/chat");
       expect((await ask("https://evil.example")).headers.get("location"))
         .toBe("/marketing/client");
+      expect((await ask("/client/chat?q=a+b")).headers.get("location"))
+        .toBe("/marketing/client/chat?q=a+b");
+      for (const out of ["/client/../team", "/client/%2e%2e/team",
+        "/client/.."]) {
+        expect((await ask(out)).headers.get("location"))
+          .toBe("/marketing/client");
+      }
       seat.now = "out";
       expect((await ask("/client")).headers.get("location"))
         .toBe("/marketing/sign-in");
