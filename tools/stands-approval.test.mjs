@@ -21,6 +21,7 @@ const base = { artifact: A, matrix, agents: agentsOf(root),
  * behaves: 'throws', 'changes nothing', or else works. */
 function world() {
   let back = false, reviews = 0, page = 1, how;
+  let calls = 0;
   const ask = async (i) => {
     if (i.kind === 'lift') {
       const m = lifting(i.task, 'mood');
@@ -47,6 +48,7 @@ function world() {
     const r = await approve({ ...base, heldAt: { file }, ask,
       talks: (talks = read().talks ?? []), work: () => page,
       rework: async () => {
+        if (back) calls += 1;
         if (back && how === 'throws') throw new Error('the maker broke');
         if (!back || how !== 'changes nothing') page += 1;
       },
@@ -62,7 +64,8 @@ function world() {
       words: 'Cut the second act.', by: 'account-manager' });
   };
   return { go, read, release, made: () => page,
-    rework: (v) => { how = v; } };
+    rework: (v) => { how = v; },
+    calls: () => calls };
 }
 
 test('a held "stands", a person answers, the maker reworks once',
@@ -93,3 +96,24 @@ for (const fails of ['throws', 'changes nothing']) {
     });
 }
 
+
+test('a maker that threw once is asked again after the go-on',
+  async (t) => {
+    t.mock.timers.enable({ apis: ['Date'],
+      now: Date.parse('2026-12-01T06:00:00Z') });
+    const w = world();
+    await w.go();
+    await w.release(w.read().approvals[0]);
+    w.rework('throws');
+    await w.go().catch(() => {});
+    w.rework(undefined);
+    assert.equal((await w.go()).status, 'held');
+    await w.release(w.read().approvals[0]);
+    const [asked, made] = [w.calls(), w.made()];
+    // a thrown make waits ten minutes, go-on or not
+    t.mock.timers.setTime(Date.parse('2026-12-01T06:11:00Z'));
+    assert.equal((await w.go()).status, 'signed-off');
+    assert.equal(w.calls(), asked + 1, 'the maker is asked again');
+    assert.equal(w.made(), made + 1);
+    assert.deepEqual(w.read().approvals, []);
+  });
