@@ -12,6 +12,7 @@ export const FAL_USAGE = "https://api.fal.ai/v1/models/usage";
 export async function fetchUsage(from, f = gatedFetch) {
   const out = [];
   let cursor = null;
+  const seen = new Set();
   do {
     const q = new URLSearchParams({ timeframe: "day",
       ...(from ? { start: `${from}T00:00:00Z` } : {}),
@@ -26,6 +27,11 @@ export async function fetchUsage(from, f = gatedFetch) {
     }
     out.push(...(body.time_series ?? []));
     cursor = body.has_more ? body.next_cursor : null;
+    // part of the usage is never shown as the whole of it
+    if (cursor && seen.has(cursor)) {
+      throw new Error('fal usage: the same cursor twice; no sum is given');
+    }
+    seen.add(cursor);
   } while (cursor);
   return out;
 }
