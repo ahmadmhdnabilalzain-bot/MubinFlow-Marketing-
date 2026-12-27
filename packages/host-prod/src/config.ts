@@ -45,6 +45,9 @@ const KindRow = z.strictObject({
   priority: z.number().int().min(0).max(9),
   /** Units of this kind running at once for one client. */
   perClient: z.number().int().min(1).max(50),
+  /** Who is told when a unit of this kind is out of tries; `agent-run`
+   * names none: the task has its own agent. */
+  agent: z.string().max(40).optional(),
 });
 
 export const HostConfigSchema = z.strictObject({
@@ -188,18 +191,29 @@ export type HostConfigInput = z.input<typeof HostConfigSchema>;
  * caps. A configuration may replace the table. */
 export const DEFAULT_KINDS: readonly z.infer<typeof KindRow>[] = [
   { kind: "agent-run", priority: 3, perClient: 6 },
-  { kind: "due-action", priority: 6, perClient: 4 },
-  { kind: "daily-read", priority: 1, perClient: 2 },
-  { kind: "post-read", priority: 1, perClient: 2 },
-  { kind: "alarm-pass", priority: 3, perClient: 1 },
-  { kind: "alert-pass", priority: 3, perClient: 1 },
-  { kind: "grant-renewal", priority: 3, perClient: 2 },
-  { kind: "payment-callback", priority: 6, perClient: 2 },
-  { kind: "website-order-start", priority: 6, perClient: 2 },
+  { kind: "due-action", priority: 6, perClient: 4,
+    agent: "project-manager" },
+  { kind: "daily-read", priority: 1, perClient: 2,
+    agent: "marketing-analyst" },
+  { kind: "post-read", priority: 1, perClient: 2,
+    agent: "marketing-analyst" },
+  { kind: "alarm-pass", priority: 3, perClient: 1,
+    agent: "account-manager" },
+  { kind: "alert-pass", priority: 3, perClient: 1,
+    agent: "operations-manager" },
+  { kind: "grant-renewal", priority: 3, perClient: 2,
+    agent: "client-onboarding" },
+  { kind: "payment-callback", priority: 6, perClient: 2,
+    agent: "account-manager" },
+  { kind: "website-order-start", priority: 6, perClient: 2,
+    agent: "project-manager" },
   // pictures, takes and joins of one order go side by side (W-CAPACITY)
-  { kind: "finish-act", priority: 3, perClient: 6 },
-  { kind: "profile-study", priority: 3, perClient: 2 },
-  { kind: "social-post", priority: 6, perClient: 2 },
+  { kind: "finish-act", priority: 3, perClient: 6,
+    agent: "film-editor" },
+  { kind: "profile-study", priority: 3, perClient: 2,
+    agent: "social-media-manager" },
+  { kind: "social-post", priority: 6, perClient: 2,
+    agent: "social-media-manager" },
 ];
 
 /** Most a client may be lent: three quarters of the slots. */

@@ -3,6 +3,8 @@
 // record of what it did, and always queues a plain message to the
 // client that there is a delay and when to expect the work. No person
 // is asked: nothing is addressed to an operator.
+import { jobAgent } from "./jobs-table";
+import { seatOfSlot } from "./step-seats";
 import { FREES, stoppedMatter } from "./team-matter";
 import { delayMatter, delayed, wordsOf } from "./delay-lines";
 import type { JobEnv, JobState } from "./jobs";
@@ -28,7 +30,9 @@ export const triageKey = (client: string, job: string, slot: string) =>
 export const triageMatter = (e: JobEnv, client: string,
   s: Pick<JobState, "job" | "slot" | "lastError">,
   at: string) => stoppedMatter(e, triageKey(client, s.job, s.slot), {
-  client, kind: "triage", at, reasons: [`${s.job} gave up at ${s.slot}: `
+  client, kind: "triage", at,
+  seat: seatOfSlot(s.job, s.slot) ?? jobAgent(s.job),
+  reasons: [`${s.job} gave up at ${s.slot}: `
     + String(s.lastError ?? "no error was recorded"), FREES] });
 
 /** Handles a job that gave up: one alternative try, then the message. */

@@ -75,7 +75,8 @@ function lineOf(o: Order, d: NonNullable<Order["differs"]>[number]) {
 export function paymentsStep(h: ProdHost, o: SignupOptions = {}):
 RunnerStep {
   let world: Promise<SignupWorld> | undefined;
-  return { id: "payments", everyMs: 10 * MIN, run: async () => {
+  return { id: "payments", agent: "account-manager",
+    everyMs: 10 * MIN, run: async () => {
     const w = await (world ??= signupOf(h, o));
     const out = await fromProvider(h, w);
     const ids = await h.ports.store.operatorViewClientIds();

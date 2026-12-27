@@ -87,7 +87,8 @@ export function barPorts(load: BarLoad = LOAD): BarPorts {
 
 /** Runs the bar on every approved build that has no record of it. */
 export function siteBarStep(h: ProdHost, w: RunnerWiring): RunnerStep {
-  return { id: "site-bar", everyMs: 5 * 60_000, run: async () => {
+  return { id: "site-bar", agent: "quality-reviewer",
+    everyMs: 5 * 60_000, run: async () => {
     const d = w.order;
     if (!d || !w.bar) return [];
     const port = websiteOrders(h, d), out: string[] = [];

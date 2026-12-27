@@ -28,64 +28,53 @@ export function documents(src) {
   });
 }
 
-/** The website order: a step that is a document is its producer's; a
- * step of step-agents.ts is the agent named there. */
-export function websiteSteps(src) {
+const stepTask = (kind, step, file, text, at, runtime, order) => {
+  const seat = runtime.seatOf(order, step);
+  return task(kind, step, file, lineAt(text, at), seat ? [seat] : [],
+    seat ? 'step-seats.ts seatOf' : 'no seat is declared');
+};
+
+export function websiteSteps(src, runtime) {
   const file = `${WS}/order-steps.ts`;
   const text = bare(src.read(file));
-  const made = Object.fromEntries(src.json('org/artifacts.json').artifacts
-    .map((a) => [a.id, a.producer]));
-  const named = bare(src.read('packages/marketing/src/marketing/services/'
-    + 'step-agents.ts'));
-  const table = constBlock(named, 'MARKETING_STEP_AGENTS').all;
-  const agentOf = (step) => made[step] ?? new RegExp(
-    `["\\s]${step}"?:\\s*\\{[^}]*agent:\\s*"([^"]+)"`).exec(table)?.[1];
-  const rows = (table_, kind) => {
-    const b = constBlock(text, table_);
-    const re = table_ === 'HELD_STEPS' ? /"([\w-]+)"/g
+  const rows = (table, kind) => {
+    const b = constBlock(text, table);
+    const re = table === 'HELD_STEPS' ? /"([\w-]+)"/g
       : /"([\w-]+)":\s*say\(/g;
-    return [...b.all.matchAll(re)].map((m) => {
-      const who = agentOf(m[1]);
-      return task(kind, m[1], file, lineAt(text, b.at + m.index),
-        who ? [who] : [], who ? (made[m[1]] ? 'producer of the document'
-          : 'step-agents.ts') : 'no document and no step agent');
-    });
+    return [...b.all.matchAll(re)].map((m) => stepTask(kind, m[1], file,
+      text, b.at + m.index, runtime, 'website'));
   };
   return [...rows('CLIENT_STEPS', 'website-client-step'),
     ...rows('AUTO_STEPS', 'website-step'),
     ...rows('HELD_STEPS', 'website-held-step')];
 }
 
-function agentsOf(text, name, step) {
-  if (!text.includes(`const ${name}_AGENTS`)) return [];
-  const table = constBlock(text, `${name}_AGENTS`).all;
-  const re = new RegExp(`(?<![\\w-])"?${step}"?:\\s*"([^"]+)"`, 'g');
-  return [...table.matchAll(re)].map((m) => m[1]);
+/** The step the ladder ends on. */
+function pushed(src, runtime) {
+  const file = `${WS}/logo-order.ts`;
+  const text = bare(src.read(file));
+  return [...text.matchAll(/ladder\.push\("([\w-]+)"\)/g)].map((m) =>
+    stepTask('logo-step', m[1], file, text, m.index, runtime, 'logo'));
 }
 
-/** The step tables of the other orders. */
-export function orderSteps(src) {
-  const out = [];
-  const each = (rel, name, kind, re) => {
+/** The step tables of the other orders; the logo order's steps are the
+ * ladder of `logoState`. */
+export function orderSteps(src, runtime) {
+  const each = (order, rel, name, re) => {
     const file = `${WS}/${rel}`;
     const text = bare(src.read(file));
     const b = constBlock(text, name);
-    for (const m of b.all.matchAll(re)) {
-      const at = b.at + m.index;
-      // a list of bare names declares its agents in `<name>_AGENTS`
-      const owners = m[0].startsWith('{')
-        ? declared(blockAt(text, at), text) : agentsOf(text, name, m[1]);
-      out.push(task(kind, m[1], file, lineAt(text, at), owners,
-        owners.length ? `seat in ${name}` : `${name} names no agent`));
-    }
+    return [...b.all.matchAll(re)].map((m) => stepTask(`${order}-step`,
+      m[1], file, text, b.at + m.index, runtime, order));
   };
-  each('search-order.ts', 'SEARCH_STEPS', 'search-step',
-    /\{\s*id:\s*"([\w-]+)"[^}]*\}/g);
-  each('logo-order.ts', 'CLIENT_STEPS', 'logo-step', /"([\w-]+)"/g);
-  each('logo-order.ts', 'PAID_STEPS', 'logo-step', /"([\w-]+)"/g);
-  each('schedule-order.ts', 'STEPS', 'schedule-step', /\["([\w-]+)"/g);
-  each('ads-order.ts', 'STEPS', 'ads-step', /\["([\w-]+)"/g);
-  return out;
+  return [
+    ...each('search', 'search-order.ts', 'SEARCH_STEPS',
+      /\{\s*id:\s*"([\w-]+)"/g),
+    ...each('logo', 'logo-order.ts', 'need', /,\s*"([\w-]+)"\]/g),
+    ...pushed(src, runtime),
+    ...each('schedule', 'schedule-order.ts', 'STEPS', /\["([\w-]+)"/g),
+    ...each('ads', 'ads-order.ts', 'STEPS', /\["([\w-]+)"/g),
+  ];
 }
 
 export function clockJobs(src) {
@@ -104,7 +93,10 @@ export function clockJobs(src) {
 export function runnerSteps(src) {
   return src.files(HP, '.ts').flatMap((file) => {
     const text = bare(src.read(file));
-    return [...text.matchAll(/\{\s*id:\s*"([\w-]+)",\s*(everyMs|owns)/g)]
+    // an `agent:` may stand between a step's id and its pace
+    const step = new RegExp('\\{\\s*id:\\s*"([\\w-]+)",\\s*'
+      + '(?:agent:\\s*"[\\w-]+",\\s*)?(everyMs|owns)', 'g');
+    return [...text.matchAll(step)]
       .map((m) => {
         const owners = declared(blockAt(text, m.index), text);
         return task(m[2] === 'owns' ? 'order-machine' : 'runner-step', m[1],

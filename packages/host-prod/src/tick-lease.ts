@@ -89,7 +89,8 @@ async function tell(h: ProdHost, since: string, to: string | undefined) {
 /** The runner's step that watches the service tick. */
 export function tickWatchStep(h: ProdHost,
   env: Record<string, string | undefined> = process.env): RunnerStep {
-  return { id: "tick-watch", everyMs: PERIOD_MS, run: async () => {
+  return { id: "tick-watch", agent: "operations-manager",
+    everyMs: PERIOD_MS, run: async () => {
     const now = h.time.ms();
     const held = await row(h.db, "tick-until");
     const running = !!held && Date.parse(held.split(" ")[0]!) > now;

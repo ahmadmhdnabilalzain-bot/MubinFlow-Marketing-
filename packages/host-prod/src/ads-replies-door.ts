@@ -116,7 +116,8 @@ export function briefGated(port: AdsRepliesPort,
 /** The step: every started order's inbox, each fifteen minutes. */
 export function repliesStep(h: ProdHost, ports: AdsPorts,
   dark: (on: AdsPlatform[]) => AdsPlatform[] = () => []): RunnerStep {
-  return { id: "ads-replies", everyMs: 15 * MIN, run: async () => {
+  return { id: "ads-replies", agent: "social-media-manager",
+    everyMs: 15 * MIN, run: async () => {
     const rec = pgRecords(h.db, h.time.iso), out: unknown[] = [];
     const all = await h.ports.store.operatorViewClientIds();
     await eachClient(all.ok ? all.clients : [], async (client) => {

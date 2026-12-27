@@ -75,13 +75,20 @@ test('planted: a document with two producers is found', () => {
   ['two owners copywriter, web-developer']);
 });
 
-test('planted: a step list given an agent table is read', () => {
-  const at = 'export const PAID_STEPS = ';
-  const rel = 'packages/worker-service/src/logo-order.ts';
-  const table = (who) => `const PAID_STEPS_AGENTS = { kit: "${who}" };\n`;
-  assert.deepEqual(plant(rel, at, table('logo-designer') + at, 'kit'), []);
-  assert.deepEqual(plant(rel, at, table('ghost-agent') + at, 'kit'),
+test('planted: a step declared for an unknown agent is found', () => {
+  const seatOf = (order, step) => (step === 'kit' ? 'ghost-agent'
+    : runtime.seatOf(order, step));
+  const found = everyTask(root, { ...runtime, seatOf })
+    .filter((t) => t.kind === 'logo-step' && t.name === 'kit');
+  assert.deepEqual(faults(found, roster).map((f) => f.why),
     ['unknown agent ghost-agent']);
+});
+
+test('planted: a step nobody declared is found', () => {
+  assert.deepEqual(plant('packages/worker-service/src/logo-order.ts',
+    '[!has(ev, "intake"), "intake"],',
+    '[!has(ev, "intake"), "intake"],\n    [true, "planted"],', 'planted'),
+  ['no agent']);
 });
 
 test('planted: a tool nobody holds is found', () => {

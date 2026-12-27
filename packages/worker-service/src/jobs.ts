@@ -13,7 +13,7 @@ import {
 } from "./stops";
 import { triage, triageKey, triageMatter }
   from "./triage";
-import { clearMatter, readBackMatter, freed, spendMark }
+import { clearMatter, readBackMatter, freed, spendMark, stoppedMatter }
   from "./team-matter";
 import { logError } from "./error-log";
 import { isSilence } from "../../../tools/lib/seat-silence.mjs";
@@ -378,6 +378,18 @@ export function jobFailed(job: string, client: string, at: string,
     why: String((x as Error)?.message ?? x) };
 }
 
+/** A row that throws is not triaged: its agent's matter is filed, and
+ * cleared once it runs again. */
+async function brokenRow(e: JobEnv, row: JobRow, client: string,
+  at: string, x?: unknown): Promise<void> {
+  if (row.agent === undefined) return;
+  const key = `${client}/step/${row.id}`;
+  if (x === undefined) return clearMatter(e, key);
+  await stoppedMatter(e, key, { client, kind: "triage", at,
+    seat: row.agent, reasons: [`${row.id} broke: `
+      + String((x as Error).message ?? x)] });
+}
+
 /** Every job of the table that is due for one client now. */
 export async function runJobs(e: JobEnv, client: string, at: string):
   Promise<JobRan[]> {
@@ -390,7 +402,11 @@ export async function runJobs(e: JobEnv, client: string, at: string):
     if (row.every === "tick") continue;
     try {
       await runRow(e, row, client, at, zone, out);
-    } catch (x) { out.push(jobFailed(row.id, client, at, x)); }
+      await brokenRow(e, row, client, at);
+    } catch (x) {
+      out.push(jobFailed(row.id, client, at, x));
+      await brokenRow(e, row, client, at, x);
+    }
   }
   await approvedPieces(e, client, at, out);
   return out;

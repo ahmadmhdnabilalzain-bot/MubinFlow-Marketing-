@@ -55,7 +55,7 @@ async function main() {
   const r = await runPanel({
     session: doorSession(sdkSession(
       process.env["MARKETING_RUNNER_CLAUDE"]), { estimateUsd: 0.2,
-      actions: ACTIONS }),
+      actions: ACTIONS, role: "quality-reviewer" }),
     model: flag("--model") ?? SONNET, out,
     task: { words, goal: g, ...(flag("--start")
       ? { startPath: flag("--start")! } : {}) },

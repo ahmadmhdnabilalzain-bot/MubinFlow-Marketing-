@@ -7,6 +7,8 @@ export const TEAM_MATTERS = "senior-queue";
 
 export type Matter = { client: string; order?: string; kind: string;
   at: string; reasons: string[];
+  /** Who is told; none: the operations manager. */
+  seat?: string | undefined;
   /** Worse than a wait: a team already told is told again. */
   grave?: boolean };
 type Filed = Matter & { seat: string; status: string };
@@ -39,7 +41,7 @@ export async function fileMatter(e: JobEnv, key: string, m: Matter):
     return;
   }
   await e.records.put(TEAM_MATTERS, key,
-    { ...m, seat: "operations-manager", status: "open" });
+    { ...m, seat: m.seat ?? "operations-manager", status: "open" });
 }
 
 const HELD_READ_BACK = "held-by-read-back";
@@ -104,5 +106,5 @@ export async function stoppedMatter(e: JobEnv, key: string, m: Matter):
   const done = await doneAt(e, key);
   if (done === undefined || m.at <= done) return fileMatter(e, key, m);
   await e.records.put(TEAM_MATTERS, key,
-    { ...m, seat: "operations-manager", status: "open" });
+    { ...m, seat: m.seat ?? "operations-manager", status: "open" });
 }

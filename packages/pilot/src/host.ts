@@ -196,7 +196,7 @@ function build(o: PilotOptions, host: Hosted, clock: MarketingClock,
     files: base.files, clock,
       session: o.viewerSession ?? doorSession(sdkSession(o.claude),
         { estimateUsd: 0.12,
-          actions: ["judge:film-shot"] }),
+          actions: ["judge:film-shot"], role: "quality-reviewer" }),
       model: defaultViewerModel(o.root),
       sink: { event: (e: ViewerEvent) => noteViewer(o.folder, e) } }));
   const site = pick(o.site, base.site, () =>

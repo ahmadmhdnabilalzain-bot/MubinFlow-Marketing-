@@ -7,7 +7,8 @@ import { eachClient } from "./each-client";
 import type { RunnerStep } from "./runner-steps";
 
 export function gateTalksStep(h: ProdHost): RunnerStep {
-  return { id: "gate-talks", everyMs: 10 * 60_000, run: async () => {
+  return { id: "gate-talks", agent: "operations-manager",
+    everyMs: 10 * 60_000, run: async () => {
     const all = await h.ports.store.operatorViewClientIds();
     if (!all.ok) throw new Error(all.message);
     const seats = panelRuler(h.session, h.config.vendors.model.name);

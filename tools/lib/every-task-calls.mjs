@@ -87,6 +87,13 @@ export function seatCalls(src) {
     if (named.length) {
       return named.map((m) => at(m, 'role constant of the file'));
     }
+    // a generation with no role of its own takes its kind's maker
+    const made = /generateWith\(\{[^}]*?kind: ["'](\w+)["']/.exec(text);
+    if (made) {
+      const who = src.json('org/gen-loop.json').talk.makers[made[1]];
+      return [task('seat-call', under(file), file, lineAt(text, made.index),
+        who ? [who] : [], 'maker of the kind in org/gen-loop.json')];
+    }
     const passed = /\b(role|seat)\b/.exec(text);
     return [task('seat-call', under(file), file,
       passed ? lineAt(text, passed.index) : 1, [],

@@ -4,10 +4,11 @@
 // are alerted to our team once, with the reason; and a client who waits
 // for the work reads that we are on it, never that it goes on.
 import { marketingPeriodAt } from "@payroll/marketing/marketing";
-import { delayed, delayMatter, delayPassed }
+import { delayed, delayMatter, delayPassed, fileMatter }
   from "@payroll/marketing-worker-service";
 import type { Unit } from "@payroll/marketing-queue";
 import type { ProdHost } from "./build";
+import { DEFAULT_KINDS } from "./config";
 import { pgRecords } from "./kv";
 import { serviceHost } from "./service-host";
 
@@ -134,6 +135,16 @@ export async function readBlocked(h: ProdHost, client: string,
     `stopped/unreadable/${t.since}`);
 }
 
+/** The row on the team's queue for the agent a stopped step or kind of
+ * unit declares; `client` is "host" where it is no one client's. */
+async function toAgent(h: ProdHost, key: string, client: string,
+  seat: string | undefined, why: string): Promise<void> {
+  if (seat === undefined) return;
+  await fileMatter({ records: pgRecords(h.db, h.time.iso) } as never,
+    `${client}/stopped/${key}`, { client, kind: "triage",
+      at: h.time.iso(), seat, reasons: [why] });
+}
+
 /** A unit that is out of tries: told once a day for each client, kind
  * and reason (ids and dates left out of the reason's name). */
 export const unitStopped = (h: ProdHost) =>
@@ -145,6 +156,9 @@ export const unitStopped = (h: ProdHost) =>
     await tellTeam(h, `work-stopped:${u.kind}:${u.client}:${day}:${reason}`,
       client, u.kind, `Work of the kind ${u.kind} for ${u.client} stopped `
       + `after its last try: ${cause}`);
+    await toAgent(h, u.kind, u.client,
+      DEFAULT_KINDS.find((k) => k.kind === u.kind)?.agent,
+      `Work of the kind ${u.kind} stopped after its last try: ${cause}`);
     if (client && (WAITED_FOR.includes(u.kind) || /no scope/.test(cause))) {
       await tellClient(h, client, `stopped-unit-${u.kind}-${day}`,
         `stopped/${u.kind}/${day}`);
@@ -163,7 +177,8 @@ export const unitStuck = (h: ProdHost) =>
   };
 
 /** What a clock step came to: the third failure in a row is alerted. */
-export async function stepRan(h: ProdHost, step: string, error?: string) {
+export async function stepRan(h: ProdHost, step: string, error?: string,
+  agent?: string) {
   if (error === undefined) {
     await pgRecords(h.db, h.time.iso).put("step-fails", step, { n: 0 });
     return;
@@ -173,5 +188,7 @@ export async function stepRan(h: ProdHost, step: string, error?: string) {
     await tellTeam(h, `work-stopped:step:${step}:${t.since}`, null, step,
       `The clock step ${step} failed ${STEP_TRIES} times in a row: `
       + error);
+    await toAgent(h, step, "host", agent,
+      `The clock step ${step} keeps failing: ${error}`);
   }
 }
