@@ -65,8 +65,9 @@ function floor() {
     stop: async () => judge({ ...await one(),
       stands: false, stopped: { at: 'now' } }),
     hold: async () => judge(await one()),
+    // let stand, and the seats said it is taste
     close: async () => judge({ ...await one(),
-      stands: true }),
+      stands: true, lifted: true }),
     rows: () => rowsAt(path.join(jobs, 'J1', 'people', 'held.json')) };
 }
 

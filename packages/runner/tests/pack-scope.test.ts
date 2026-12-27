@@ -117,7 +117,8 @@ describe("packs follow the job's services (LEDGER 4on)", () => {
       : { ok: false as const, message: "no" } };
     expect(await storedServices(store as never)(TASK)).toEqual(WEBSITE);
     const none = { get: async () => ({ ok: false as const,
-      message: "not found" }) };
+      message: "not found" }),
+    list: async () => ({ ok: true as const, records: [] }) };
     await expect(storedServices(none as never)(TASK)).rejects
       .toThrow(/no scope stored/);
   });

@@ -23,10 +23,6 @@ import { paidOnce } from './social-genfilm-paid.mjs';
 import { pictureOrStandIn } from './social-pictures.mjs';
 import { pictureSteps } from './social-order-picture.mjs';
 import { standInReading } from './prompt-write.mjs';
-import { stepAsk } from './gen-loop-testkit.mjs';
-import { websiteOrder } from './paid-two-order.mjs';
-import { makersFor } from './website-makers.mjs';
-import { makeImage } from './preview-image.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { jobDir, withUsage, writeCap } from './usage.mjs';
 
@@ -185,6 +181,12 @@ const logo = async ({ jobs }) => {
 // the website's concept picture, made by the site's own maker on a made
 // order: what a run finds is the order as the run before left it
 const sitePicture = async ({ jobs, work, http }) => {
+  // loaded here: the website's makers bring the sector bar with them, and
+  // the other roads run with no order file
+  const [{ stepAsk }, { websiteOrder }, { makersFor }, { makeImage }] =
+    await Promise.all([import('./gen-loop-testkit.mjs'),
+      import('./paid-two-order.mjs'), import('./website-makers.mjs'),
+      import('./preview-image.mjs')]);
   const dir = path.join(work, 'site');
   const file = path.join(dir, 'order.json');
   if (!fs.existsSync(file)) websiteOrder(dir);

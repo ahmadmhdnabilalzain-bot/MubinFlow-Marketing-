@@ -11,6 +11,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { launchQuiet } from '../../packages/site-look/src/quiet-build.mjs';
 import { fileFor, serve } from './site-qa-serve.mjs';
 import { pictureAtRest, STEADY } from './page-at-rest.mjs';
 import { readPage } from './page-seen-read.mjs';
@@ -265,7 +266,7 @@ async function lookOnce({ site, root, pages, files, keep, lanes, taking }) {
   let browser;
   try {
     const { chromium } = await import('playwright');
-    browser = await chromium.launch({ args: STEADY });
+    browser = await launchQuiet(chromium, { args: STEADY });
     const at = () => ({ browser, site, dir: root,
       shots: fs.mkdtempSync(path.join(os.tmpdir(), 'seen-shots-')) });
     const one = await takeAll(at(), pages, lanes, taking);

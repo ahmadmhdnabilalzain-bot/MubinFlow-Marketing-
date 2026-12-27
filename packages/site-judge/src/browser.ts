@@ -1,6 +1,7 @@
 import { chromium, type Browser, type BrowserContext, type Page }
   from "playwright-core";
 import { findChromium } from "../../site-look/src/chromium";
+import { launchQuiet } from "../../site-look/src/quiet-build.mjs";
 import { NAME_SHIM } from "../../site-look/src/name-shim.mjs";
 import { INIT_SCRIPT } from "./inpage";
 import { PHONE_PROFILE as PP, type Locale, type Viewport }
@@ -23,7 +24,7 @@ export async function launch(path?: string, extra: string[] = [])
   : Promise<Browser> {
   const exe = path ?? findChromium();
   if (!exe) throw new Error("no Chromium found; set MARKETING_SITE_CHROMIUM");
-  return chromium.launch({ executablePath: exe,
+  return launchQuiet(chromium, { executablePath: exe,
     args: [...BASE_ARGS, ...extra] });
 }
 

@@ -5,7 +5,8 @@
 // filed on the order, where the door tells that seat on its next call.
 // The judging holds stand as they are (4oj, 4ua). `deps`: { ask, shoot,
 // frames, jobsRoot, loop, model }.
-import { named } from './build-refusal.mjs';
+import { settleBuild } from './build-refusal.mjs';
+import { named } from './build-told.mjs';
 import path from 'node:path';
 import { buildOf, buildRecordOf } from './build-folder.mjs';
 import { buildUnread } from './build-needs.mjs';
@@ -300,6 +301,8 @@ export async function barCompareStep(ctx) {
   try {
     return await stepped(ctx);
   } finally {
+    // the last judging of a build: its old refusal may now be answered
+    settleBuild(ctx.file, ctx.jobNumber);
     rowFiled(ctx, BAR);
   }
 }

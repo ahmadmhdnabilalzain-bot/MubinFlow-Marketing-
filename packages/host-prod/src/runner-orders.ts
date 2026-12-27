@@ -130,6 +130,10 @@ WebsiteOrderPorts {
       return why ? { ok: false, reason: why }
         : of(c).maySpend(c, id, step);
     },
+    // the answer to a held row reaches the order's own tools
+    release: (c, id, said) => alone(c, async () => {
+      await of(c).release?.(c, id, said);
+    }),
     judge: (c, id, step) => alone(c, async () => {
       await jobFolder(c, id);
       return of(c).judge!(c, id, step);

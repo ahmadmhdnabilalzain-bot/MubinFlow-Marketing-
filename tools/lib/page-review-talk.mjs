@@ -4,6 +4,7 @@
 // asks again. No build, no answer: the talk stays open.
 import { liftSeat } from './talk-seats.mjs';
 import { keptRefused } from './lift-gate.mjs';
+import { keepRefusal, refusedAgain } from './sent-back.mjs';
 import { buildRecordOf } from './build-folder.mjs';
 import path from 'node:path';
 import { folderWork } from './ruling-case.mjs';
@@ -273,10 +274,32 @@ export async function pageUnended({ file, jobNumber }, ask) {
 const saying = (ask) => async (role, move, task) => (await ask(role, {
   step: move, system: talkSystem(role, move), task, files: [] })).text;
 
+/** What a "stands" still refuses of the page as it is now; closes, from
+ * the stored review, what a page that passed has answered. */
+export async function pageRefusal(ctx) {
+  const { file, jobNumber } = ctx;
+  const order = readOrder(file);
+  const held = (t) => t.channel === 'page-review'
+    && (t.lifted === false || t.back === true);
+  if (!buildRecordOf(order) || !pageTalks(order).some(held)) return undefined;
+  const mark = await buildMark(ctx, order);
+  const { stamp } = buildRecordOf(order);
+  const last = list(order.pageReviews).findLast((r) => r.record === stamp);
+  // named by its record, never its mark: a mark in the talk is a refused one
+  const piece = { by: stamp, passed: last?.outcome === 'pass' && !owed(order),
+    refused: (t) => t.turns.some((x) => x.text.includes(mark)) };
+  const { talks, save } = talksOn(file);
+  if (keepRefusal(talks, held, piece, file, jobNumber)) save();
+  return refusedAgain(talks, held, piece, file, jobNumber);
+}
+
 /** Moves the page's talk by the review `seen` of one build; returns the
  * ruling when the talk went up. `ask(role, q)`: one metered seat call. */
 export async function pageTalk(ctx, seen, ask) {
   const { file, jobNumber } = ctx;
+  // before the talk is moved: a page that passed is no turn of the
+  // refusal it answers
+  if (seen.outcome === 'pass') await pageRefusal(ctx);
   const order = readOrder(file);
   const { talks, save } = talksOn(file);
   const at = talks.findIndex((t) => t.channel === 'page-review'

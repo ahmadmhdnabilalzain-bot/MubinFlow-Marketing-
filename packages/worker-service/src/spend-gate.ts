@@ -5,6 +5,7 @@
 // period's plan and its charge.
 import {
   marketingFreeTalkTurn, marketingPeriodAt, marketingSpendGate,
+  marketingSubjectPeriod, marketingOwnTalk,
   type MarketingStore,
 } from "@payroll/marketing/marketing";
 
@@ -30,10 +31,14 @@ export function spendGates(store: MarketingStore, now: () => number):
   return { walk, unit: async (u) => {
     const task = (u.payload as { task?: { id?: string } } | null
       | undefined)?.task?.id;
-    if (task && await marketingFreeTalkTurn(store, u.client, task)) {
+    if (task && (await marketingOwnTalk(store, u.client, task)
+      || await marketingFreeTalkTurn(store, u.client, task))) {
       return { ok: true };
     }
-    const period = await marketingPeriodAt(store, u.client, gulfDay(now()));
+    const today = await marketingPeriodAt(store, u.client, gulfDay(now()));
+    // a talk pays as the work it is about
+    const period = task ? await marketingSubjectPeriod(store, u.client,
+      task, today ?? "") || null : today;
     return period === null ? { ok: false, reason: "payment: the client "
       + "has no period today; the unit waits for an order and its payment" }
       : walk(u.client, period);

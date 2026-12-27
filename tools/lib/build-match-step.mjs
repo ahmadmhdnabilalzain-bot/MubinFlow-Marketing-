@@ -17,7 +17,7 @@ import {
   rowFiled, shownNow, spentRound, takeRelease, unchanged
 } from './build-release.mjs';
 import { buildUnread } from './build-needs.mjs';
-import { named, noted, toBuilder } from './build-refusal.mjs';
+import { named, noted, toBuilder } from './build-told.mjs';
 import { noteTry, repairsSince, triedCount } from './build-tries.mjs';
 import { ruledOn } from './build-ruled.mjs';
 import { buildAsked, buildRuled, buildTalks, matched, owedRuling,
@@ -25,6 +25,7 @@ import { buildAsked, buildRuled, buildTalks, matched, owedRuling,
   from './build-talk.mjs';
 import { loopConfig } from './gen-loop-config.mjs';
 import { fileHeld, rowGone } from './held-file.mjs';
+import { settleBuild } from './build-refusal.mjs';
 import { unsettled } from './talk-state.mjs';
 import { ownerJudges } from './judge-by.mjs';
 import { unlisted } from './judged-runs.mjs';
@@ -336,6 +337,8 @@ export async function buildMatchStep(ctx) {
 
 async function stepped(ctx) {
   const { file, maker } = ctx;
+  const refused = settleBuild(ctx.file, ctx.jobNumber);
+  if (refused) return still(refused);
   const order = readOrder(file);
   if (!matchDue(order, file)) {
     // a passed and confirmed build is never opened again
@@ -363,6 +366,8 @@ async function compared(ctx) {
   for (;;) {
     const { entry, out } = await comparedOf(ctx);
     if (out) return { ...out, ...built };
+    const held = settleBuild(file, ctx.jobNumber);
+    if (held) return { ...still(held), ...built };
     // nothing is left to buy: a build that differs is held as it stands
     if (spent(file) && entry.verdict !== 'match' && !passed(file)) {
       await anew(ctx);
