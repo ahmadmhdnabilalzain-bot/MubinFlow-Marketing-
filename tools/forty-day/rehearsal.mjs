@@ -1219,7 +1219,8 @@ useSpawn(
     if (/"boxes"/.test(t.slice(-1500)))
       return '{"boxes":[],"words":"Nothing to crop."}';
     if (/"believed"/.test(t.slice(-4000)))
-      return '{"believed":true,"youngest":40,"tells":[],"change":"","words":"The take holds."}';
+      return '{"believed":true,"youngest":40,"tells":[],' +
+        '"change":"","words":"The take holds."}';
     if (t.startsWith('--- the draft ---')) return '{"findings":[]}';
     if (/under21|"people"/.test(t))
       return '{"people":false,"under21":false,"why":""}';
