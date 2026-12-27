@@ -8,7 +8,7 @@ import { onNewWork } from './talk-ruling.mjs';
 import { dataOf, modelOfSeat, ruleAndHave, seatTalk }
   from './talk-say.mjs';
 import { unfinished } from './talk-unfinished.mjs';
-import { unsettled, stillHolds }
+import { sentBack, stillHolds, unsettled }
   from './talk-state.mjs';
 
 export const ASKER = 'account-manager';
@@ -47,7 +47,9 @@ export async function pageTalk(io, deps, state) {
   const owed = () => io.order && unfinished({ talks: state.talks,
     save: hold, order: io.order, matter: 'read-back',
     ...(io.rows ?? { on: {} }),
-    of: (t) => t.channel === 'read-back',
+    // a released talk is carried on by the page's own talk below, which
+    // seats the writer: this look leaves that one alone
+    of: (t) => t.channel === 'read-back' && !sentBack(t),
     material: () => state.got?.summary, ...ruleAndHave(sayOf(deps)) });
   await owed();
   // each change of facts is a new reading: its page is confirmed on its
