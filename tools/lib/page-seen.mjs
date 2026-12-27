@@ -266,7 +266,10 @@ async function lookOnce({ site, root, pages, files, keep, lanes, taking }) {
   let browser;
   try {
     const { chromium } = await import('playwright');
-    browser = await launchQuiet(chromium, { args: STEADY });
+    browser = await launchQuiet(chromium, { args: STEADY }).catch((e) => {
+      // tried three times already: no new look asks for it again
+      throw Object.assign(e, { unopened: true });
+    });
     const at = () => ({ browser, site, dir: root,
       shots: fs.mkdtempSync(path.join(os.tmpdir(), 'seen-shots-')) });
     const one = await takeAll(at(), pages, lanes, taking);

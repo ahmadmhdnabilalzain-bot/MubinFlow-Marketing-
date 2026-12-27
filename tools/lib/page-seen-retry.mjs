@@ -13,6 +13,7 @@ export async function looked(once) {
       const said = e.message.split('\n')[0];
       // a page that never comes to rest is the page's own answer
       if (e.unrested) return { cannot: said };
+      if (e.unopened) return { cannot: `the browser did not open: ${said}` };
       if (!BROKE.test(said)) {
         return { cannot: `a page would not open: ${said}` };
       }
