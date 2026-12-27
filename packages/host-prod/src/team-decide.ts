@@ -12,7 +12,7 @@ import {
   plainProblems, queueClientMessage, type ServiceRecords,
 } from "@payroll/marketing-worker-service";
 import type { Seat } from "./read-back-website";
-import { TEAM_QUEUE, TEAM_WORK, type QueueSource, type Work }
+import { TEAM_QUEUE, TEAM_WORK, type QueueSource, type Work, CLOSES_ITSELF }
   from "./team-queue";
 import { openTeamTalk, runTeamTalks } from "./team-talk";
 
@@ -162,7 +162,10 @@ export async function decideMatters(d: DecideDeps) {
   const out: { key: string; seat: string; act: Act }[] = [];
   const queue = await d.records.list<QueueSource>(TEAM_QUEUE);
   for (const { key, value: m } of queue) {
-    if ((m.status ?? "open") !== "open") continue;
+    // what no one closes by words, no seat is asked about
+    if ((m.status ?? "open") !== "open" || CLOSES_ITSELF.has(m.kind)) {
+      continue;
+    }
     try {
       const done = await one(d, key, m);
       if (done) out.push(done);

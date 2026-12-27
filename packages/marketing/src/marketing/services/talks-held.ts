@@ -112,8 +112,7 @@ async function firstHold(store: MarketingStore, client: string,
   return got.ok ? got.record : undefined;
 }
 
-/** `what` is null on a team's own row: the client is told nothing. */
-type Held = [what: string | null, figures: string, at: string];
+type Held = [what: string, figures: string, at: string];
 type Rest = [owner?: MarketingAlarm["owner"] | undefined,
   waitsOn?: WaitsOn | undefined, cause?: string | undefined,
   asked?: MarketingAlarm["asked"], order?: string | undefined,
@@ -136,8 +135,7 @@ Promise<boolean> {
     raisedAt: first?.raisedAt ?? at,
     answerBy: first?.answerBy ?? marketingAnswerBy(at),
     figures,
-    ...what === null ? {}
-      : { clientWords: marketingAlarmWords("talk-held", what) },
+    clientWords: marketingAlarmWords("talk-held", what),
     owner, ...shelf ? { shelf } : {}, ...ofTalk ? { ofTalk } : {},
     ...waitsOn ? { waitsOn } : {}, ...cause ? { cause } : {},
     ...asked ? { asked } : {}, ...order ? { order } : {},

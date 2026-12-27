@@ -29,20 +29,21 @@ const Facts = ({ i, lang }: { i: QueueItem; lang: Lang }) =>
 function Moves({ i, me, lang, from }: { i: QueueItem; me: TeamPerson;
   lang: Lang; from: string }) {
   const mine = i.takenBy?.id === me.id;
-  // a film is answered by watching it, never marked done
-  const isFilm = i.kind === "film-unwatched";
+  // a film is answered by watching it, and some matters close only by
+  // themselves: neither is marked done
+  const noDone = i.kind === "film-unwatched" || i.closesItself;
   const free = !i.takenBy || mine;
   const field = `note-${i.id.replace(/\W+/g, "-")}`;
   return <form action={move} className="mt-4 grid gap-3">
     <input type="hidden" name="id" value={i.id} />
     <input type="hidden" name="at" value={i.at} />
     <input type="hidden" name="from" value={from} />
-    {free && !isFilm ? <Field id={field} label={say(WORDS.note, lang)}>
+    {free && !noDone ? <Field id={field} label={say(WORDS.note, lang)}>
       <Textarea name="note" dir="auto" maxLength={500} /></Field> : null}
     <div className="flex flex-wrap gap-2">
       {!i.takenBy ? <Submit name="move" value="take">
         {say(WORDS.take, lang)}</Submit> : null}
-      {free && !isFilm ? <Submit name="move" value="done"
+      {free && !noDone ? <Submit name="move" value="done"
         variant="secondary">
         {say(WORDS.done, lang)}</Submit> : null}
       {i.takenBy && (mine || me.owner) ? <Submit name="move"

@@ -249,8 +249,7 @@ const AlarmRow = z.strictObject({
   figures: text(1, 400),
   /** What broke, as it was raised; no part of the row's print. */
   detail: text(1, 2000).optional(),
-  /** Absent on a row of the team's own: nothing of the client's waits. */
-  clientWords: marketingProse(400).optional(),
+  clientWords: marketingProse(400),
   /** What the client wrote in the newest asking, whole. */
   words: z.string().min(1).optional(),
   /** The runs the manager allowed past a held maker's three. */

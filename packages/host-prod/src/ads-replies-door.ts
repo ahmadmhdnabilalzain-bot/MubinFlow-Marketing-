@@ -126,7 +126,7 @@ export function repliesStep(h: ProdHost, ports: AdsPorts,
         const on = Object.keys(s?.launched ?? {}) as AdsPlatform[];
         const lost = s?.step === "running" ? dark(on) : [];
         // an order that no longer runs has nothing left unread
-        await adsDoorRow(h.ports.store, client, order, lost.length > 0
+        await adsDoorRow(rec, client, order, lost.length > 0
           && !(await ports.order.config(client, order)).closed ? lost : [],
         at);
         if (!s || s.step !== "running") continue;
