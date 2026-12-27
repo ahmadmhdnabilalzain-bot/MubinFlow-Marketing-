@@ -7,6 +7,7 @@
 // Everything here is computed by code from the scores; a stored
 // verdict whose figures do not follow from its scores is refused, never
 // trusted (LEDGER 4lc).
+import { marketingSameValues } from "./marketing-same";
 import { z } from "zod";
 import { Timestamp, text } from "./primitives";
 import { MarketingClientId } from "./marketing-product-ids";
@@ -260,15 +261,13 @@ export function marketingFloorAbsentProblems(ours: MarketingFloorScores,
 export function marketingFloorFigureProblems(v: Shape): string[] {
   const c = marketingFloorCompare(v.ours, v.floor.map((f) => f.scores),
     { ours: v.oursOriginality, floor: v.floor.map((f) => f.originality) });
-  const same = (a: unknown, b: unknown) =>
-    JSON.stringify(a) === JSON.stringify(b);
   const out: string[] = [];
-  if (!same(c.best, v.best)) out.push("best is not the highest");
-  if (!same(c.summary, v.summary)) out.push("summary is not what the "
+  if (!marketingSameValues(c.best, v.best)) out.push("best is not the highest");
+  if (!marketingSameValues(c.summary, v.summary)) out.push("summary is not what the "
     + "scores give");
   if (c.oursOverall !== v.oursOverall) out.push("overall is not the mean");
-  if (!same(c.falls, v.falls)) out.push("falls are not what falls short");
-  if (!same(c.skipped, v.skipped)) out.push("skipped is not what was "
+  if (!marketingSameValues(c.falls, v.falls)) out.push("falls are not what falls short");
+  if (!marketingSameValues(c.skipped, v.skipped)) out.push("skipped is not what was "
     + "not judged");
   // the outcome comes from what was measured and nothing else: a hard
   // rule held by code stands above a manager's ruling on the floor talk
@@ -292,7 +291,7 @@ export function marketingFloorFigureProblems(v: Shape): string[] {
     out.push("a guideline is listed twice");
   }
   const want = ["ours", ...v.floor.map((f) => f.url)].sort();
-  if (!same([...v.shown].sort(), want) || new Set(v.shown).size !== 4) {
+  if (!marketingSameValues([...v.shown].sort(), want) || new Set(v.shown).size !== 4) {
     out.push("shown is ours and the three floor sites, each once");
   }
   return out;

@@ -7,6 +7,7 @@
 // unreachable. Nothing is shown to the owner or a client, or delivered,
 // without a passing verdict of that piece's own version. Figures are
 // computed by code, never trusted (LEDGER 4lc).
+import { marketingSameValues } from "./marketing-same";
 import { z } from "zod";
 import { Timestamp, text } from "./primitives";
 import {
@@ -185,9 +186,6 @@ const shape = {
 };
 type Shape = z.infer<z.ZodObject<typeof shape>>;
 
-const same = (a: unknown, b: unknown) =>
-  JSON.stringify(a) === JSON.stringify(b);
-
 /** Why a verdict skipped one of the four live aspects of its kind: ours
  * or a reference has no score on one and it is neither a named gap
  * ("ours:<aspect>", "<id>:<aspect>") nor excused by the evidence. Any
@@ -229,15 +227,15 @@ export function marketingVisualFigureProblems(v: Shape): string[] {
     { ours: v.oursOriginality, floor: v.references.map((r) =>
       r.originality) });
   const out: string[] = [];
-  if (!same(c.best, v.best)) out.push("best is not the highest");
-  if (!same(c.summary, v.summary)) out.push("summary is not what the "
+  if (!marketingSameValues(c.best, v.best)) out.push("best is not the highest");
+  if (!marketingSameValues(c.summary, v.summary)) out.push("summary is not what the "
     + "scores give");
   if (c.oursOverall !== v.oursOverall) out.push("overall is not the mean");
-  if (!same(c.falls, v.falls)) out.push("falls are not what falls short");
-  if (!same(c.skipped, v.skipped)) out.push("skipped is not what was "
+  if (!marketingSameValues(c.falls, v.falls)) out.push("falls are not what falls short");
+  if (!marketingSameValues(c.skipped, v.skipped)) out.push("skipped is not what was "
     + "not judged");
   const af = marketingAspectFalls(v.aspects);
-  if (!same(af, v.aspectFalls)) out.push("aspect falls are not what "
+  if (!marketingSameValues(af, v.aspectFalls)) out.push("aspect falls are not what "
     + "falls short");
   const live = marketingVisualLiveProblems(v);
   out.push(...live);

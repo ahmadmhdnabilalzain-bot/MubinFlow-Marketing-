@@ -4,6 +4,7 @@
 // math and the pass are computed by code from the piece's own words and
 // the scores; a stored verdict whose figures do not follow from them is
 // refused, never trusted (LEDGER 4lc).
+import { marketingSameValues } from "./marketing-same";
 import { z } from "zod";
 import { text } from "./primitives";
 import {
@@ -67,9 +68,6 @@ export const marketingCdFaultsOf = (p: PieceT, template: boolean):
   focal: p.focal?.count ?? null, hasResult: p.results.length > 0,
   ...(p.signedHeadlines ? { signed: p.signedHeadlines } : {}) });
 
-const same = (a: unknown, b: unknown) =>
-  JSON.stringify(a) === JSON.stringify(b);
-
 /** Why a verdict's figures do not follow from its piece and scores. */
 export function marketingCdFigureProblems(v: Pick<MarketingCdVerdict,
   "kind" | "piece" | "critique" | "template" | "counts" | "math"
@@ -96,11 +94,11 @@ export function marketingCdFigureProblems(v: Pick<MarketingCdVerdict,
   }
   if (out.length > 0) return out;
   const counts = marketingCdCount(faults);
-  if (!same(counts, v.counts)) out.push("the counts are not what the "
+  if (!marketingSameValues(counts, v.counts)) out.push("the counts are not what the "
     + "piece's words and layout give");
   const math = marketingCdMath(v.kind, faults.hasResult, scores, counts,
     v.template.yes, marketingCdSigned(v.piece.headline, faults.signed));
-  if (!same(math, v.math)) out.push("the score math does not follow from "
+  if (!marketingSameValues(math, v.math)) out.push("the score math does not follow from "
     + "the scores and the counts");
   if (v.pass !== math.pass) out.push("pass does not follow from the "
     + "total and the hard fails");
