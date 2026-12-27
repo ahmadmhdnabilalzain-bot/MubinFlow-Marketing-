@@ -167,14 +167,21 @@ describe("the records", () => {
     expect((await s.remove(t.client, "arabic-check", r.id, 1)).ok)
       .toBe(false);
   });
-  it("tells the operator once what only they can supply", async () => {
-    const t = await arabicRig({ transcript: null });
-    await Promise.all([ask(t), ask(t), ask(t)]);
-    const l = await t.host.ports.notify.list(t.client,
-      { kind: "operator" });
-    expect((l as any).items.filter((i: any) =>
-      i.kind === "operator-advice")).toHaveLength(1);
-  });
+  it("tells the operator once of each file what only they can supply",
+    async () => {
+      const t = await arabicRig({ transcript: null });
+      const advice = async () => {
+        await Promise.all([ask(t), ask(t), ask(t)]);
+        const l = await t.host.ports.notify.list(t.client,
+          { kind: "operator" });
+        return (l as any).items.filter((i: any) =>
+          i.kind === "operator-advice").length;
+      };
+      expect(await advice()).toBe(1);
+      // a new render that still lacks it is a new opening
+      await file(t, HASH2, 7);
+      expect(await advice()).toBe(2);
+    });
 });
 
 describe("another client's piece", () => {

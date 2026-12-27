@@ -12,7 +12,7 @@ import { clearCarried } from './lib/app-look/carried.mjs';
 import { upSeats } from './lib/talk-seats.mjs';
 import { standinSeat } from './lib/talk-standin.mjs';
 import { talkProblems } from './lib/talks.mjs';
-import { toTalk } from './lib/had-testkit.mjs';
+import { lifting, toTalk } from './lib/had-testkit.mjs';
 
 test('mended faults do not close a talk nobody confirmed', async () => {
   let moved = false;
@@ -39,6 +39,10 @@ test('mended faults do not close a talk nobody confirmed', async () => {
   assert.equal(closed, null, `closed anyway: ${JSON.stringify(closed)}`);
 });
 
+/** A clipped ring is a fault of the crop; a request is no fault. */
+const CLIPPED = { 'the ring is clipped': 'crop', 'The ring is clipped': 'crop',
+  'Say it again': 'none' };
+
 test('held with one row; after the late yes a rerun makes nothing',
   async () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'carried-'));
@@ -48,11 +52,14 @@ test('held with one row; after the late yes a rerun makes nothing',
     let yes = false;
     let makes = 0;
     const seat = async (agent, task) => {
+      const lift = lifting(task, CLIPPED);
+      if (lift) return lift;
       if (/"confirmed"/.test(task) && !yes) {
         return '{"confirmed":false,"words":"Say it again."}';
       }
       if (/"settled":true\|false/.test(task)) {
-        return JSON.stringify({ settled: yes, words: 'My word on it.' });
+        return JSON.stringify({ settled: yes,
+          words: yes ? 'My word on it.' : 'The ring is clipped.' });
       }
       return /"stands"|"confirmed"/.test(task) ? toTalk(task, 'Agreed.')
         : standinSeat('Understood.')(agent, task);

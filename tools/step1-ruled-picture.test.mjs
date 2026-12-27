@@ -1,5 +1,6 @@
 // A picture talk ruled and not yet confirmed by both neither signs the step
 // nor remakes it, whatever the next review says.
+import { lifting } from './lib/had-testkit.mjs';
 import { FOUND } from './lib/refused-testkit.mjs';
 import './lib/ts-load.mjs';
 import assert from 'node:assert/strict';
@@ -33,6 +34,9 @@ function world(t, verdict) {
   delete process.env.MF_JUDGED_RUNS_FILE;
   const w = { file, made, signed: [], makes: 0 };
   const answer = (task) => {
+    // the two seats of a "stands": flat light is taste
+    const lift = lifting(task, 'light');
+    if (lift) return lift;
     if (/^Version: \w+$/m.test(task)) {
       return `VERDICT: ${verdict}\n- The light is flat.\n${FOUND}\n${
         /^Version: \w+$/m.exec(task)[0]}`;

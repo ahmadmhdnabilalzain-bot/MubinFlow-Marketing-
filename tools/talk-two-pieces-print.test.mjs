@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import { sweepHeld } from './lib/held-sweep.mjs';
 import { withActions } from './lib/actions.mjs';
 import { had, ruled } from './lib/had-testkit.mjs';
 import './lib/open-hold-for-tests.mjs';
@@ -121,7 +122,9 @@ test('open-talk: a later run with other work replaces the old talk',
     await w.run(seats, 'web-copy', 'PIECE-B');
     const [a] = w.talks();
     assert.equal(a.replacedBy, 'a new version of this piece');
-    assert.deepEqual(rowsOf(w), []);
+    // the old talk's row goes; nobody has judged the new work, so one row
+    assert.equal(rowsOf(w).length, 1);
+    assert.match(rowsOf(w)[0].why, /eplaced, not yet judged/);
   });
 
 test('open-talk: the release of a "which piece" row ends the hold',
@@ -310,7 +313,12 @@ test('media-review: a run that died leaves no row for a closed talk',
   async () => {
     const w = reviews();
     await w.run('dark', 'Too dark to read.\nVerdict: returned');
+    // the take goes back to its maker: the sweep files the row if left
+    const real = Date.now;
+    Date.now = () => real() + 11 * 60_000;
+    try { sweepHeld(w.order, 'J1'); } finally { Date.now = real; }
     const [row] = w.rows();
+    assert.match(row.why, /is open, not confirmed/);
     await w.run('light', 'Reads well.\nVerdict: pass');
     // the talk was saved confirmed; the run died before the row went
     fs.writeFileSync(w.order, JSON.stringify({ approvals: [row] }));

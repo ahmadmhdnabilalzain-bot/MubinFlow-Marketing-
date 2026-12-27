@@ -8,7 +8,7 @@ import path from 'node:path';
 import { runCardStep } from './lib/card-steps.mjs';
 import { cardOrder, standInDeps } from './lib/card-steps-testkit.mjs';
 import { rankSystem } from './lib/concept-select.mjs';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, lifting, ruled } from './lib/had-testkit.mjs';
 import { TALK_FORM } from './lib/gen-loop-talk.mjs';
 import { releaseAll } from './lib/card-release-testkit.mjs';
 import { talksOf } from './lib/card-talk-step.mjs';
@@ -17,6 +17,10 @@ import { HAVE_ASK } from './lib/talks.mjs';
 /** One order. `seat.yes`: what a side asked to have a ruling replies;
  * `seat.low`: a headline the ranker fails once it reviews; `seat.miss`: the
  * ranker leaves one card unscored. */
+/** The card's fault is its low rank: a matter of composition. */
+const LOOK = { 'stand-in score A': 'composition',
+  'This fault still stands': 'composition' };
+
 function order(seat) {
   const file = cardOrder();
   const { deps } = standInDeps(file);
@@ -39,6 +43,8 @@ function order(seat) {
     const have = q.task.includes(HAVE_ASK);
     calls.push(have ? 'have' : q.task.slice(0, 40));
     if (have) return { text: seat.yes, costUsd: 0 };
+    const lift = lifting(q.task, LOOK);
+    if (lift) return { text: lift, costUsd: 0 };
     if (q.task.startsWith('Confirm or not.')) {
       return { text: had('Closed.'), costUsd: 0 };
     }

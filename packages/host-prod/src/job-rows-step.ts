@@ -8,6 +8,7 @@ import path from "node:path";
 import { marketingHeldAlarm }
   from "@payroll/marketing/marketing";
 import type { ProdHost } from "./build";
+import { ownerOfJob } from "./job-owner";
 import type { RunnerStep } from "./runner-steps";
 
 type Row = { kind?: string; order?: string | null; matter?: string;
@@ -124,11 +125,15 @@ async function tell(h: ProdHost, root: string, file: string,
     if (r.kind !== "held" || !r.at) continue;
     const job = r.order ?? "job unknown";
     const subject = `${rowsPrefix(file)}${job} ${r.matter} ${r.at}`;
-    live.add(subject);
-    await raise(h, client, subject, `job ${job}`, `job ${job}: ${r.why}`,
-      r.at);
+    // a folder of no client: the order says whose the row is
+    const found = client === OWN && r.order
+      ? await ownerOfJob(h, r.order) : client;
+    const owner = found ?? OWN;
+    live.add(`${owner} ${subject}`);
+    await raise(h, owner, subject, `job ${job}`, `job ${job}: ${found
+      ? "" : "owner not found: "}${r.why}`, r.at);
     if (r.order && r.matter) {
-      await carry(h, client, subject, folderOf(path.join(root, file)),
+      await carry(h, owner, subject, folderOf(path.join(root, file)),
         r.order, r.matter);
     }
   }
@@ -143,7 +148,7 @@ async function closeGone(h: ProdHost, live: Set<string>) {
   for (const client of all.clients) {
     const got = await h.ports.store.list(client, "alarm", (a) =>
       a.kind === "talk-held" && !a.closedAt && /^(list|unread) /
-        .test(a.subject) && !live.has(a.subject)
+        .test(a.subject) && !live.has(`${client} ${a.subject}`)
       && !kept.some((p) => a.subject.startsWith(p)));
     if (!got.ok) throw new Error(got.message);
     for (const { record, version } of got.records) {

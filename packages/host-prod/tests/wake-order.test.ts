@@ -1,0 +1,175 @@
+// A person's answer on a held row of an order wakes that order at the next
+// tick, however long it rested: the row is told under the order's client,
+// and the give-up count starts anew (LEDGER 5ef). The real job-rows pass,
+// release road and job slot.
+import { describe, expect, it } from "vitest";
+import { MarketingAlarmKind } from "@payroll/contract";
+import { budgetSubject } from "../../worker-service/src/row-order";
+import { CLIENT } from "./kit";
+import { ORDER, world, type Kind } from "./wake-kit";
+
+describe("a given-up order whose held row is answered", () => {
+  it.each([["social", "INT-social-"], ["comments", "INT-comments-"],
+    ["website and pictures", "INT-"]])(
+    "is found from the order for a %s job", async (_name, start) => {
+      const w = await world((o) => `${start}${o.toLowerCase()}`);
+      w.hold("talk-1");
+      await w.gaveUp();
+      expect((await w.open()).client).toBe(CLIENT);
+    }, 60_000);
+
+  it("is never our own where no order has the job", async () => {
+    const w = await world(() => "INT-social-gone");
+    w.hold("talk-1");
+    await w.gaveUp();
+    const got = await w.open();
+    expect(got.client).toBe("us");
+    expect(got.figures).toContain("owner not found");
+  }, 60_000);
+  it("closes the copy under our name once the order is there",
+    async () => {
+      const w = await world(() => "INT-social-o-late");
+      w.hold("talk-1");
+      await w.rows();
+      await w.order("o-late");
+      await w.rows();
+      expect((await w.open()).client).toBe(CLIENT);
+      expect(await w.openOf("us")).toBe(0);
+    }, 60_000);
+
+  it.each([24, 72, 240])("runs at the next tick, %i hours later",
+    async (hours) => {
+      const w = await world();
+      w.hold("talk-1");
+      await w.gaveUp();
+      const before = w.count().ran;
+      await w.tick(hours);
+      const answered = await w.answer();
+      expect(answered.client).toBe(CLIENT);
+      await w.restart();
+      await w.rows();
+      await w.tick();
+      expect(w.count()).toEqual({ ran: expect.any(Number), sent: 1 });
+      expect(w.count().ran).toBeLessThanOrEqual(before + 2);
+    }, 60_000);
+
+  it("wakes once for each of two answers, with no hot loop", async () => {
+    const w = await world();
+    w.hold("talk-1");
+    await w.gaveUp();
+    await w.tick(240);
+    await w.answer();
+    // the tick may come before the row is released: it wakes again after
+    await w.tick();
+    await w.rows();
+    await w.tick();
+    expect(w.count().sent).toBe(1);
+    const ran = w.count().ran;
+    await w.tick();
+    await w.tick();
+    expect(w.count().ran).toBe(ran);
+  }, 60_000);
+
+  it("is not woken by a stop", async () => {
+    const w = await world();
+    w.hold("talk-1");
+    await w.gaveUp();
+    await w.tick(240);
+    // a held row takes no "stop": it is noted, and wakes nothing
+    expect((await w.answer(true)).got).toMatchObject({ ok: false });
+    const ran = w.count().ran;
+    await w.rows();
+    await w.tick();
+    expect(w.count()).toEqual({ ran, sent: 0 });
+  }, 60_000);
+
+  it("is woken by each of two lost takes, answered in turn", async () => {
+    const w = await world();
+    w.hold("talk-1");
+    await w.gaveUp();
+    await w.tick(72);
+    await w.answer();
+    w.hold("talk-2");
+    await w.rows();
+    for (let i = 0; i < 9; i++) await w.tick(200);
+    expect(w.count().sent).toBe(0);
+    await w.answer();
+    await w.rows();
+    await w.tick();
+    expect(w.count().sent).toBe(1);
+  }, 60_000);
+
+  it("is one try for an answer, and the count is not set anew",
+    async () => {
+      const w = await world();
+      w.hold("talk-1");
+      await w.gaveUp();
+      await w.tick(72);
+      await w.answer();
+      const ran = w.count().ran;
+      // before the release, at it, and 30 hours of ticks after
+      await w.tick();
+      await w.rows();
+      w.hold("talk-2");
+      for (let i = 0; i < 30; i++) await w.tick(1);
+      expect(w.count().ran).toBe(ran + 1);
+    }, 60_000);
+
+  const rows: [Kind, string][] = [
+    ["talk-held", budgetSubject(ORDER, "meta")],
+    ["talk-held", `run ${ORDER} talk-9 x`],
+    ["talk-held", `stuck ${ORDER} make`],
+    ["talk-held", `list abc INT-social-${ORDER} talk-1 x`],
+  ];
+  it.each(rows)("takes one try for an answered %s row (%s)",
+    async (kind, subject) => {
+      const w = await world();
+      w.hold("talk-1");
+      await w.gaveUp();
+      const ran = w.count().ran;
+      await w.answerRow(kind, subject);
+      // a listed row counts from its release, which this one has not had
+      const woken = subject.startsWith("list ") ? 0 : 1;
+      for (let i = 0; i < 9; i++) await w.tick(1);
+      expect(w.count().ran).toBe(ran + woken);
+    }, 60_000);
+
+  it.each(["stuck o-other make", "run INT-social-o-other talk-9 x"])(
+    "takes no try for an answer on another order's row (%s)",
+    async (subject) => {
+      const w = await world();
+      w.hold("talk-1");
+      await w.gaveUp();
+      await w.order("o-other");
+      const ran = w.count().ran;
+      await w.answerRow("talk-held", subject);
+      for (let i = 0; i < 9; i++) await w.tick(1);
+      expect(w.count().ran).toBe(ran);
+    }, 60_000);
+
+  it("takes no try for an answer on a row of no order", async () => {
+    const w = await world();
+    w.hold("talk-1");
+    await w.gaveUp();
+    const ran = w.count().ran;
+    await w.unrelated();
+    await w.answerRow("grant-lapse", "meta/2026-12-07");
+    for (let i = 0; i < 9; i++) await w.tick(200);
+    // the clock's own weekly tries are not the answer's
+    expect(w.count().ran).toBe(ran);
+  }, 60_000);
+
+  it.each(MarketingAlarmKind.options)(
+    "takes one try for an answered %s row of the order's job",
+    async (kind) => {
+      const w = await world();
+      w.hold("talk-1");
+      await w.gaveUp();
+      const number = await w.jobNumber();
+      const ran = w.count().ran;
+      await w.answerRow(kind, "x", { jobNumber: number });
+      for (let i = 0; i < 9; i++) await w.tick(1);
+      expect(w.count().ran).toBe(ran + 1);
+    }, 60_000);
+
+});

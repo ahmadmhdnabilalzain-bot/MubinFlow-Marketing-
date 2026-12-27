@@ -143,7 +143,10 @@ Promise<boolean> {
     if (!got.ok) return false;
     const was = got.record;
     const open = was.closedAt === undefined && was.answer === undefined;
-    if (was.answer !== undefined && !opensAgain(was, alarm)) return true;
+    // closed by the code, the matter was over: its return is a new
+    // opening. One a person settled stays so until something new comes
+    if (was.closedWhy === undefined && was.answer !== undefined
+      && !opensAgain(was, alarm)) return true;
     if (open && was.figures === alarm.figures && was.waitsOn === waitsOn
       && was.cause === alarm.cause) {
       return true;
@@ -286,4 +289,16 @@ export async function marketingTalkRowsOver(store: MarketingStoreOps,
       throw new Error(`talk-held/${row.subject} could not be closed`);
     }
   }
+}
+
+/** Marks a row known to buy nothing (`free`): words alone release it. A
+ * row that has since come to buy loses the mark. */
+export async function marketingRowByWords(store: MarketingStoreOps,
+  client: string, subject: string, free = true): Promise<void> {
+  const got = await store.get(client, "alarm", `talk-held/${subject}`);
+  if (!got.ok || !!got.record.byWords === free) return;
+  const { byWords: _was, ...rest } = got.record;
+  const w = await store.replace(client, "alarm",
+    { ...rest, ...(free && { byWords: true as const }) }, got.version);
+  if (!w.ok) throw new Error(`talk-held/${subject}: ${w.message}`);
 }

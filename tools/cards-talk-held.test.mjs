@@ -7,7 +7,7 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { talkCards } from './lib/cards-talk.mjs';
 import { rankTask } from './lib/concept-select.mjs';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, lifting, ruled } from './lib/had-testkit.mjs';
 import { HOLDS } from './lib/talk-seats.mjs';
 import { noes } from './lib/talk-standin.mjs';
 
@@ -18,6 +18,7 @@ async function talked(below, talks = []) {
   const got = { kept: [], below };
   const say = (task) => {
     if (task.startsWith(HOLDS)) return noes(task, 'The hero still is flat.');
+    if (lifting(task)) return lifting(task);
     return task.includes('"stands"') ? ruled('Show it.')
       : had('I have it.');
   };

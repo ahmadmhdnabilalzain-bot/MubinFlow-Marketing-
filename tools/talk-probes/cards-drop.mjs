@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { counted } from './calls.mjs';
+import { lifting } from '../lib/had-testkit.mjs';
 import { readOrder } from '../lib/card-record.mjs';
 import { runCardStep } from '../lib/card-steps.mjs';
 import { cardOrder, standInDeps } from '../lib/card-steps-testkit.mjs';
@@ -41,6 +42,9 @@ export async function run({ silent = false, ...say } = {},
   const asked = [];
   const ask = async (q) => {
     if (q.channel !== 'cards-drop') return stand(q);
+    // a card nobody could read is no matter of taste
+    const lift = lifting(q.task, { 'I hold my drop': 'none' });
+    if (lift) return { text: lift, costUsd: 0, model: q.model };
     asked.push(q);
     return { text: silent ? '' : JSON.stringify(reply(q, say)), costUsd: 0,
       model: q.model };
