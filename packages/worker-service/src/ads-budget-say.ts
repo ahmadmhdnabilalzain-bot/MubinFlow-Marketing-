@@ -1,7 +1,7 @@
 // What the budget row of one running campaign says: the figure the
 // client asks beside the figure set, and the spend beside both. Words
 // only; nothing here reads or writes a store.
-import { addDays, gulfDate, type AdsRun } from "./ads-core";
+import { addDays, firstDay, gulfDate, type AdsRun } from "./ads-core";
 import type { AdsPlatform, AdsPlatformPlan } from "./ads-ports";
 import type { RunState } from "./ads-run";
 import { PLATFORM_NAMES } from "./platform-names";
@@ -71,9 +71,7 @@ export const unpausedSays = (r: AdsRun, x: AdsPlatform) =>
 
 /** The last day the plan runs a campaign, as the daily run counts it. */
 export function plannedEnd(r: AdsRun, was: AdsPlatformPlan) {
-  const began = gulfDate(r.s.launched[was.platform]!.at);
-  const start = r.s.plan!.startDate;
-  return addDays(began < start ? began : start, was.days - 1);
+  return addDays(firstDay(r.s, was.platform), was.days - 1);
 }
 
 /** A raise while a crisis hold keeps every campaign still. */

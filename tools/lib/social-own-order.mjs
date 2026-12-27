@@ -115,6 +115,10 @@ export function oneProduct(read, name = OWN.business) {
       + 'screen may show it'] };
 }
 
+/** True where a test run would write a job filed in this checkout. */
+const filedUnderTest = (at) => Boolean(process.env.NODE_TEST_CONTEXT
+  || process.env.VITEST) && at.startsWith(path.join(root, 'jobs', path.sep));
+
 /** Our own client's one profile (4zq), as the order of one product reads
  * it: the file the signed website order names, under this order's client
  * id. What a comment teaches is written back to that one file. */
@@ -127,6 +131,9 @@ export function ownProfile(records, file) {
       ? { ...held(), client: OWN.client } : records?.get(kind, key),
     put: async (kind, key, value) => {
       if (kind !== DOSSIER || key !== OWN.client) return;
+      if (filedUnderTest(at)) {
+        throw new Error(`a test may not write ${at}: give it a copy`);
+      }
       const tmp = `${at}.${process.pid}.tmp`;
       fs.writeFileSync(tmp, `${JSON.stringify({ ...value,
         client: named.client }, null, 1)}\n`);

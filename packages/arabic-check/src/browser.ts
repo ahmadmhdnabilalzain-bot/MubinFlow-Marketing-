@@ -2,6 +2,7 @@
 // the local machine are opened: the check never reaches the internet.
 import { existsSync, readdirSync, statSync } from "node:fs";
 import type { Browser } from "playwright-core";
+import { launchQuiet } from "../../site-look/src/quiet-build.mjs";
 
 const CANDIDATES = [process.env["MARKETING_SITE_CHROMIUM"] ?? "",
   "/opt/pw-browsers/chromium", "/opt/pw-browsers/chromium_headless_shell"];
@@ -40,7 +41,7 @@ export async function launch(): Promise<Browser> {
   // the driver is loaded when a page is first opened: whoever imports
   // the package (the flow tool, for one) does not wait for it
   const { chromium } = await import("playwright-core");
-  return chromium.launch({ executablePath: exe,
+  return launchQuiet(chromium, { executablePath: exe,
     args: ["--no-sandbox", "--font-render-hinting=none"] });
 }
 

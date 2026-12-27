@@ -12,6 +12,7 @@ import { approvalStands, buildOf, buildRecordOf, versionFaults }
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileHeldIn, rowGoneIn } from './held-file.mjs';
+import { jobName } from './job-name.mjs';
 import { heldRow } from './held-row.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { keepShown } from './option-keep.mjs';
@@ -104,7 +105,9 @@ function sayStale(file) {
   const dir = path.dirname(file);
   if (!order.approved || order.delivered || order.live === true
     || approvalStands(order)) return rowGoneIn(dir, AGAIN);
-  return fileHeldIn(dir, heldRow({ order: order.jobNumber ?? order.orderId,
+  // a file that names no job yet is named by its folder, as other rows are
+  return fileHeldIn(dir, heldRow({ order: order.jobNumber ?? order.orderId
+    ?? jobName(dir),
     matter: AGAIN, seat: 'account-manager', at: new Date().toISOString(),
     why: 'the client\'s approval does not name the newest build: ask them '
       + 'to approve this version again' }));
