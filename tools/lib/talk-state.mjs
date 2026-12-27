@@ -1,12 +1,12 @@
 // What a talk's state means, apart from the engine that moves it: it
 // loads no code, so a tool that only asks this needs no TypeScript.
-import { readFileSync } from 'node:fs';
+// imported, not read: a bundled app has no org folder beside this file
+import talkChannels from '../../org/talk-channels.json' with { type: 'json' };
+import talkLifts from '../../org/talk-lifts.json' with { type: 'json' };
 
-const org = (name) => JSON.parse(readFileSync(new URL(`../../org/${name}`,
-  import.meta.url), 'utf8'));
-const { roads } = org('talk-lifts.json');
+const { roads } = talkLifts;
 // the channels of the app's own engines: they set no lift mark
-const APP_ONLY = new Set(org('talk-channels.json').channels
+const APP_ONLY = new Set(talkChannels.channels
   .filter((c) => c.road === 'app' && !roads[c.id]).map((c) => c.id));
 
 /** Confirmed, ruled "does not stand", and neither acted on nor stopped. */

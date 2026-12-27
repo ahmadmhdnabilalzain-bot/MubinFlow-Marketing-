@@ -77,7 +77,7 @@ export const ruledCase = (t) => ({ about: t.question,
  * "stands", asked of the seats. */
 export const ruleAndHave = (say) => ({
   // loaded when asked: talk-seats reads this file's forms as it loads
-  lift: async (talk, held) => (await import('./talk-seats.mjs'))
+  lift: async (talk, held) => (await import('./lift-seat.mjs'))
     .liftSeat((seat, task) => say(seat, DATA, task))(talk, held),
   rule: (t) => say(t.ruler, `${DATA} ${FORM.rule}`, dataOf(ruledCase(t))),
   have: (who, t) => say(who, `${DATA} ${FORM.have}`,
