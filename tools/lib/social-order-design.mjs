@@ -128,7 +128,7 @@ const replaced = (dir, order) => (fs.existsSync(turnFile(dir, order))
 /** The set's person is not used again: the next frame makes another. */
 export function replacePerson(dir, order) {
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(turnFile(dir, order), String(replaced(dir, order) + 1));
+  writeAtomic(turnFile(dir, order), String(replaced(dir, order) + 1));
   fs.rmSync(path.join(dir, `set-person-${order}.png`), { force: true });
 }
 

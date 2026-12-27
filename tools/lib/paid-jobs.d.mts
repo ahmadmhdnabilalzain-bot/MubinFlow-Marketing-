@@ -7,6 +7,8 @@ export function paidJobsDir(env?: Record<string, string | undefined>):
   string;
 export function paidDirFor(orderDir?: string | null, other?: string):
   string;
+export function askedAt(place: string, orderDir?: string | null):
+  boolean;
 export function jobsRootDir(env?: Record<string, string | undefined>):
   string;
 export function jobKey(...parts: unknown[]): string;

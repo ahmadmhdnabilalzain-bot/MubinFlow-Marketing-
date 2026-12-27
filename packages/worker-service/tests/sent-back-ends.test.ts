@@ -3,7 +3,7 @@
 import { randomUUID } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import {
-  marketingPeriodAt, marketingRequestRevision,
+  marketingAnswerAlarm, marketingPeriodAt, marketingRequestRevision,
 } from "@payroll/marketing/marketing";
 import { CLIENT, month, type Makers, type Month } from "./sent-back-rig";
 
@@ -55,31 +55,45 @@ describe("both makers say their part stays", () => {
     }, 300_000);
 });
 
+const runsOf = async (m: Month, artifact: string) => {
+  const t = await m.store.list(CLIENT, "task", (x) =>
+    x.artifact === artifact && x.step === "submit");
+  const ids = new Set(t.ok ? t.records.map((x) => x.record.id) : []);
+  const r = await m.store.list(CLIENT, "agent-run", (x) => ids.has(x.task));
+  return r.ok ? r.records.length : 0;
+};
+
+const days = async (m: Month, n: number) => {
+  for (let i = 0; i < n; i += 1) { m.clock.hours(24); await m.ticks(); }
+};
+
+const answer = async (m: Month, how: "goOn" | "settled") =>
+  marketingAnswerAlarm(m.store, CLIENT, "talk-held",
+    (await rows(m, "maker "))[0]!.subject, m.clock.at(),
+    "account-manager", { kind: "action", words: "Spoke to them.",
+      ...how === "goOn" ? { goOn: true } : { settled: true } });
+
 describe("a maker's run ends with nothing handed in", () => {
-  it.each(WORDS)("it is asked again, with a row: %s", async (words) => {
-    const { m, own, first, makers } = await returned(words, "copy-silent");
-    const runs = async () => {
-      const t = await m.store.list(CLIENT, "task",
-        (x) => x.artifact === "copy-deliverable" && x.step === "submit"
-          && x.key === own.key);
-      const id = t.ok ? t.records[0]!.record.id : "";
-      const r = await m.store.list(CLIENT, "agent-run",
-        (x) => x.task === id);
-      return r.ok ? r.records.length : 0;
-    };
-    const early = await runs();
-    expect(early).toBeGreaterThanOrEqual(3);
-    expect(await rows(m, "maker ")).toHaveLength(1);
-    expect((await rows(m, "maker "))[0]!.figures)
-      .toContain("copy is not signed");
-    // days on: still asked, on the clock, and still the one row
-    for (let i = 0; i < 4; i += 1) { m.clock.hours(24); await m.ticks(); }
-    expect(await runs()).toBeGreaterThan(early);
-    expect(await rows(m, "maker ")).toHaveLength(1);
-    makers.does = "submit";
-    await m.files(own.key, 2);
-    for (let i = 0; i < 3; i += 1) { m.clock.hours(6); await m.ticks(); }
-    expect((await postOf(m, first.post)).state).toBe("ready");
-    expect((await rows(m, "maker "))[0]!.closedAt).toBeDefined();
-  }, 300_000);
+  it.each(WORDS)("three runs, then held until answered: %s",
+    async (words) => {
+      const { m, own, first } = await returned(words, "silent");
+      await days(m, 4);
+      expect(await runsOf(m, "copy-deliverable")).toBe(3);
+      const held = await rows(m, "maker ");
+      expect(held).toHaveLength(1);
+      expect(held[0]!.figures).toContain("held");
+      expect(held[0]!.words).toBe(words);
+      expect(await answer(m, "goOn")).toEqual({ ok: true });
+      await days(m, 2);
+      expect(await runsOf(m, "copy-deliverable")).toBe(4);
+      expect(await rows(m, "maker ")).toHaveLength(1);
+      // settled: what was there goes back to the client, asked again
+      await m.files(own.key, 2);
+      expect(await answer(m, "settled")).toEqual({ ok: true });
+      await m.ticks();
+      expect((await postOf(m, first.post)).state).toBe("ready");
+      expect((await own.asked())!.action).not.toBe(first.action);
+      expect(await runsOf(m, "copy-deliverable")).toBe(4);
+      expect((await rows(m, "maker "))[0]!.closedAt).toBeDefined();
+    }, 300_000);
 });

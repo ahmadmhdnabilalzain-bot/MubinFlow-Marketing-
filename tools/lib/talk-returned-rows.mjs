@@ -25,7 +25,7 @@ const TAKE = /The manager ruled on your piece/;
 const WRITER = /your document cannot stay as it is/;
 
 export const ROADS = {
-  'approval-consult': road(/"copywriter",\[/, 'the first draft'),
+  'approval-consult': road(/"copy-deliverable",\[/, 'the first draft'),
   'approval-return': road(/"copy-deliverable",\[/, 'I cut what I could'),
   'cards-drop': road(/Your cards below were dropped/,
     'See the work before you read'),
@@ -76,7 +76,9 @@ export const ROADS = {
   'ruled-arabic-gate': road(/does not accept what was done/, 'حدّثنا عن'),
   'ruled-field-repair': road(/You repair one passage/, 'approved UAE'),
   'ruled-ideas': road(/Start from the buyer/, 'set 1 line 1'),
-  'ruled-used': road(WRITER, 'The refused line of the document.'),
+  'ruled-used': road(/what you wrote cannot stay/, 'the menu is hidden'),
+  'ruled-app-judging': road(/"job":"APP-1"\}/, '"screen":"states"'),
+  'ruled-copy-command': road(/^\["Home",/, '"heading":"H"'),
   'screen-choice': road(/"seat":"choose"/, 'The views home'),
   'site-legal': road(/The writer is not content with your edit/, 'edit'),
   'site-return': road(WRITER, 'The refused line of the document.'),

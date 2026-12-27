@@ -46,18 +46,22 @@ export function unreadKeptFilm(dir, id) {
     return null;
   } catch (e) {
     if (!e.unreadable) throw e;
-    return { unprepared: true, error: `${e.message}: put it back or mend `
-      + 'it; nothing is bought until then' };
+    // gone, the release of the row buys it once; else it is to be mended
+    return { unprepared: true, ...(e.gone && { gone: e.gone }),
+      error: e.gone ? `${e.message}: releasing this row buys it once more`
+        : `${e.message}: put it back or mend it; nothing is bought until `
+          + 'then' };
   }
 }
 
 /** unreadKeptFilm() as the order's seams hold it: one row in the pieces
  * folder, carried to the host with the film, gone once all of it reads. */
 export function heldKeptFilm(dir, job, id) {
-  const lost = unreadKeptFilm(dir, id);
+  const { gone, ...lost } = unreadKeptFilm(dir, id) ?? {};
   const matter = `social-kept:${id}`;
-  holdIn(dir, job, lost ? [lost.error] : [], matter);
-  if (!lost) return null;
+  holdIn(dir, job, lost.error ? [lost.error] : [], matter,
+    gone && { gone });
+  if (!lost.error) return null;
   const rows = openRows(path.join(dir, 'order.json'), job)
     .filter((r) => r.matter === matter)
     .map(({ order, why, at, clock }) => ({ order, matter, why, at,
