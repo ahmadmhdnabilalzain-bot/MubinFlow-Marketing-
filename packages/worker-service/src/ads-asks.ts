@@ -7,7 +7,7 @@
 import { createHash } from "node:crypto";
 import { MARKETING_TALK_ASKS } from "@payroll/contract";
 import {
-  marketingHeldAlarm, marketingHeldOver,
+  marketingHeldAlarm, marketingHeldOver, type MarketingStore,
 } from "@payroll/marketing/marketing";
 import { COLL, type AdsRun } from "./ads-core";
 import type { JobEnv } from "./jobs";
@@ -120,15 +120,28 @@ export async function noAnswer(r: AdsRun, place: string, why: string,
       + "when it works." : "Nothing is asked again by itself: answer goOn "
       + "for one more try, or stop.");
   const head = `order ${r.order}: ${what(place)}: `;
-  const room = 400 - head.length - tail.length - 2;
-  if (!await marketingHeldAlarm(r.e.host.ports.store, r.client,
-    adsAskSubject(r.order, place), "your ads",
-    `${head}${why.slice(0, room)}. ${tail}`, r.at, "run",
+  const whole = `${head}${why}. ${tail}`;
+  const subject = adsAskSubject(r.order, place);
+  if (!await marketingHeldAlarm(r.e.host.ports.store, r.client, subject,
+    "your ads", whole.length <= 400 ? whole
+      : `${head}the whole reason is on this row. ${tail}`, r.at, "run",
     "account-manager", undefined, undefined, undefined, r.order)) {
     throw new Error(`no row could be raised on order ${r.order}`);
   }
+  await rowWords(r.e.host.ports.store, r.client, subject, why);
   a.row = true;
   a.go = (await rowOf(r, place))?.goOns ?? 0;
+}
+
+/** The whole text stands on the row, whatever its short line holds. */
+export async function rowWords(store: MarketingStore, client: string,
+  subject: string, words: string): Promise<void> {
+  const got = await store.get(client, "alarm", `talk-held/${subject}`);
+  if (!got.ok) throw new Error(`the row ${subject} could not be read`);
+  if (got.record.words === words) return;
+  const w = await store.replace(client, "alarm",
+    { ...got.record, words }, got.version);
+  if (!w.ok) throw new Error(`the row ${subject} could not be written`);
 }
 
 /** An answer came: the count starts over and the row closes. */

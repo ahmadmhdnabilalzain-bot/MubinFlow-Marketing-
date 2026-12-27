@@ -70,14 +70,17 @@ const heldIndex = (root) => {
 };
 
 /** A listed file on disk: here, or copied from the references clone
- * after its hash is checked. Null when it is neither. */
+ * after its hash is checked. Null when it is neither. A file here that
+ * does not match its list (a copy cut half way) is copied again. */
 export function heldFile(rel, root = root0, refDir = refsDir()) {
   const here = path.join(root, rel);
-  if (fs.existsSync(here)) return here;
   const hash = heldIndex(root).get(path.posix.normalize(rel));
+  if (fs.existsSync(here) && (!hash || sha256(here) === hash)) return here;
   const from = path.join(refDir, rel);
   if (!hash || !fs.existsSync(from) || sha256(from) !== hash) return null;
   fs.mkdirSync(path.dirname(here), { recursive: true });
-  fs.copyFileSync(from, here);
+  // renamed into place, so it is never there half written
+  fs.copyFileSync(from, `${here}.part`);
+  fs.renameSync(`${here}.part`, here);
   return here;
 }

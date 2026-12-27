@@ -8,6 +8,7 @@ import { createHash } from "node:crypto";
 import {
   marketingHeldAlarm, marketingHeldOver, type MarketingStore,
 } from "@payroll/marketing/marketing";
+import { rowWords } from "./ads-asks";
 import { tell, type AdsRun } from "./ads-core";
 import { notPausedWords, stoppedNowWords } from "./ads-mend-words";
 import { countsLive, settle, switches, want } from "./ads-switch";
@@ -24,15 +25,22 @@ export async function adsClientWrote(store: MarketingStore, client: string,
   order: string, words: string, at: string): Promise<void> {
   const line = words.replace(/[\s\u0000-\u001f\u007f-\u009f]+/g, " ")
     .trim();
-  const shown = line.length <= 180 ? line : `${line.slice(0, 180)}…`;
-  const figures = `order ${order}, ${at.slice(0, 16)}: the client wrote: "${
-    shown}". If they ask to stop or lower the budget, pause it (done, `
+  const head = `order ${order}, ${at.slice(0, 16)}: the client wrote`;
+  const tail = "If they ask to stop or lower the budget, pause it (done, "
     + "dailyAed 0) and tell them; if nothing changes, settled with why.";
-  if (!await marketingHeldAlarm(store, client, adsWroteSubject(order),
-    "your message", figures, at, "run", "account-manager", undefined,
+  const whole = `${head}: "${line}". ${tail}`;
+  const subject = adsWroteSubject(order);
+  const had = await store.get(client, "alarm", `talk-held/${subject}`);
+  const before = had.ok && !had.record.closedAt ? had.record.words : undefined;
+  if (!await marketingHeldAlarm(store, client, subject, "your message",
+    whole.length <= 400 ? whole : `${head}; their words are on this row, `
+      + `whole. ${tail}`, at, "run", "account-manager", undefined,
     undefined, undefined, order)) {
     throw new Error(`no row for what the client wrote on order ${order}`);
   }
+  const again = before?.split("\n").at(-1) === words;
+  await rowWords(store, client, subject, before && !again
+    ? `${before}\n${words}` : before ?? words);
 }
 
 /** Each support entry of this client not yet put on the order's row. */

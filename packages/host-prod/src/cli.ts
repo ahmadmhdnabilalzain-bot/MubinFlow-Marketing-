@@ -1,7 +1,6 @@
 // The commands: `migrate`, `app` and `worker`, each with one
 // configuration file (the argument, or MARKETING_HOST_CONFIG). Nothing
 // here deploys anything.
-import { spawn } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { parseConfig } from "./config";
@@ -47,6 +46,10 @@ if (cmd !== "migrate") {
     "../../../tools/lib/search-health.mjs");
   search = searchHealth(root);
   if (!search.ok) console.warn(`[retrieval] ${search.note}`);
+  const { adsGoingLive } = await import("./ads-missing-doors");
+  const { ADS_WIRED_DOORS } = await import("./ads-accounts");
+  const dark = adsGoingLive(ADS_WIRED_DOORS);
+  if (dark) console.warn(dark);
 }
 const stop = new AbortController();
 for (const sig of ["SIGINT", "SIGTERM"] as const) {
@@ -65,6 +68,7 @@ if (cmd === "migrate") {
 }
 
 const { buildHost } = await import("./build");
+const { startWebChild } = await import("./web-child");
 const { startHealth } = await import("./serve");
 const { serveWorker } = await import("./worker");
 const { serveRunner } = await import("./runner");
@@ -98,14 +102,13 @@ const ticker = (id: string) => serveRunner(host, stop.signal, { id,
 const stopped: string[] = [];
 const health = await startHealth(host, port, cmd!, stopped);
 console.log(`${cmd} up; health on :${health.port}`);
-let child: ReturnType<typeof spawn> | undefined;
+let web: ReturnType<typeof startWebChild> | undefined;
 if (cmd === "app") {
   const run = process.env.MARKETING_APP_COMMAND;
   if (run) {
-    child = spawn(run, { shell: true, stdio: "inherit",
-      env: { ...process.env, MARKETING_HOST: "prod",
-        MARKETING_HOST_CONFIG: path } });
-    child.on("exit", () => stop.abort());
+    web = startWebChild(run, { ...process.env, MARKETING_HOST: "prod",
+      MARKETING_HOST_CONFIG: path });
+    web.child.on("exit", () => stop.abort());
   }
   // the runner and the worker start with the app's host: nothing that is
   // timed may wait for a person, or for a second process to be set up
@@ -114,7 +117,7 @@ if (cmd === "app") {
     stopped: (name) => stopped.push(name) });
   await new Promise<void>((done) => stop.signal.addEventListener("abort",
     () => done(), { once: true }));
-  child?.kill("SIGTERM");
+  web?.stop();
   await tick;
 } else if (cmd === "runner") {
   await ticker(hostId("runner"));

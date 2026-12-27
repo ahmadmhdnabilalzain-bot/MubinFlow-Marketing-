@@ -1,7 +1,6 @@
 // A step held because a seat gave no answer asks again by itself. Every
 // place that files a held row without the order's clock is listed with its
-// count; a new one fails here until it takes the clock (a silent seat's by
-// lib/silent-row.mjs) or is listed.
+// count; a new one fails here until it takes the clock or is listed.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -19,7 +18,7 @@ function unclocked(code, file) {
     const name = node.callee?.name ?? node.callee?.property?.name ?? '';
     if (node.type === 'CallExpression' && FILES.test(name)) {
       const said = code.slice(node.start, node.end);
-      if (!/\b(clock|silentRow)\b/.test(said)) n += 1;
+      if (!/\bclock\b/.test(said)) n += 1;
     }
     for (const c of Object.values(node).flat()) {
       if (typeof c?.type === 'string') walk(c);
@@ -36,7 +35,7 @@ const sources = (dir) => fs.readdirSync(path.join(ROOT, dir),
 
 test('a planted row with no clock is counted', () => {
   assert.equal(unclocked('tellHeld(dir, m, why, job); gateRow({ clock: '
-    + 'true }); fileHeld(f, silentRow(r));', 'x.mjs'), 1);
+    + 'true });', 'x.mjs'), 1);
 });
 
 test('every held row without a clock is one that is listed', () => {

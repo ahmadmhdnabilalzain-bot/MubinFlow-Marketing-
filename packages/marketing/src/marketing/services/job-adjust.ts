@@ -8,7 +8,7 @@ import {
   MARKETING_REVISION_ROUNDS,
   MARKETING_ROUNDS_USED_MESSAGE, marketingModelOf, marketingStepRecordKey,
   type MarketingJobBy,
-  MARKETING_ARTIFACTS,
+  MARKETING_ARTIFACTS, marketingRoundKey,
 } from "@payroll/contract";
 import { marketingOk, marketingRefuse, type MarketingAnswer }
   from "../ports/common";
@@ -214,4 +214,25 @@ export async function marketingAdjustmentReviewed(env: MarketingJobEnv,
   const done = await marketingDoneAdjustment(env, by,
     { client: k.client, jobNumber: k.job, round: k.round }, made);
   return done.ok ? marketingOk({ backToClient: true }) : done;
+}
+
+/** A round the Account Manager settled: closed with nothing changed, no
+ * pass claimed, the site as the client had it. */
+export async function marketingAdjustmentSettled(env: MarketingJobEnv,
+  k: K): A {
+  return env.store.transaction(k.client, async (tx) => {
+    const got = await tx.get(k.client, "job-adjustment", marketingRoundKey(
+      { jobNumber: k.job, round: k.round }));
+    if (!got.ok) return marketingRefuse("no-round", "no such round");
+    if (got.record.done) return marketingOk();
+    const put = await tx.replace(k.client, "job-adjustment", { ...got.record,
+      change: "Not made: the site stays as it was.", done: true,
+      doneAt: env.now() }, got.version);
+    if (!put.ok) return put;
+    const ev = await marketingLogIn(tx, env.now, { client: k.client,
+      job: k.job, by: { kind: "agent", id: "account-manager" },
+      kind: "adjustment", ref: `round ${k.round}`,
+      what: `Round ${k.round} settled: not made` });
+    return ev.ok ? marketingOk() : ev;
+  });
 }
