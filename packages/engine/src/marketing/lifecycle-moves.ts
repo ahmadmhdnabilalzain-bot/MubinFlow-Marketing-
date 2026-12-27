@@ -28,7 +28,7 @@ import type { MarketingMove } from "./status";
  * kind of person. */
 export type MarketingStep = {
   kind: Exclude<MarketingMove["kind"],
-    "client-return" | "source-corrected"> | "start";
+    "client-return" | "post-return" | "source-corrected"> | "start";
   artifact: MarketingArtifactId;
   version: number;
   /** The period of the document the step is on or starts. */

@@ -31,6 +31,8 @@ function world(clients: string[], page: (c: string) => string) {
     keys.add(p[0]!);
     return { rows };
   } }, ports: { store: {
+    get: async () => ({ ok: false, code: "not-found" }),
+    create: async () => ({ ok: true }),
     operatorViewClientIds: async () => ({ ok: true, clients }),
     list: async () => ({ ok: true, records: [] }) },
   notify: { put: async (c: string) => { told.push(c); } } } };
