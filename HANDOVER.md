@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-27T07:35Z (lead). Owner: "Update handover every 30 minutes"
+Updated: 2026-12-27T07:59Z (lead). Owner: "Update handover every 30 minutes"
 and, at 06:08Z: "Update handover fully so that the next session continues
 directly without me repeating myself on any of the stuff we discussed".
 
@@ -91,29 +91,28 @@ typecheck are green and no reader's NO stands; check.yml on core; the tools
 reviewer reads the 58 once; the lead's proof on that exact version
 (decisions file, "Proof"); pull request; main; the same proof there.
 
-Rows, 07:35Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
+Rows, 07:59Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
 - OWNER, 01:17Z: "expecting all 5 tasks to be done fully the way i
   requested" (5eg). Not met. Table of five given 07:21Z: task 1 done, 2 to
   5 not. ASKED ONCE MORE 07:21Z: one Fable session that only reads? No
   answer yet; do not act on it, do not repeat it.
 - COURSE: a part goes onto core after its reader's YES; mends follow as
   small commits ON core; tests run once, on the joined line.
-- core: closed-loop 1161cee3 (push I): typecheck 0, web build 0, by the
-  lead. Reader's runs on it: website orders en, ar and refused-until-ruled
-  delivered. GitHub: 52073410789 on I.
-- PUSH J (list closes 07:40Z), all YES: told-walk 0a799878, no-paid-repeat
-  008173c2, talks-d eadbda30, talks-release e70cc612, seen-words 33d02699,
-  talks-k-person 41434eea, client-yes-b 11132525, ads-silent 50dae241,
-  film-watched a01b34a3. Tests: core-reds e6b7de36, h-reds 99a75efd,
-  journey-legs f15232a7, paid-collected ce0bc64c.
-- PUSH K, with readers: app-core-join 24cb436a (the team's page), told-walk
-  4a31aa1f, may-lift-b 1f93dfd2 (outcomes inside), one-row-n 1554e1df,
-  silent-judge 8a773c67, silent-talks 417724ab, contact-check aa689831.
-- MENDING: silent seats (website; logo, search, ads being measured),
-  lost-answer f3c16104, adjust-round, ads dates, page-fresh, client lines
-  about a delay, team notices in Postgres, a card bought twice when cut.
-- PROOF runner: w-prove f125876f. Tests changed: step2-tests-list
-  edab0d6c.
+- core: closed-loop 285c24d4 (push J): 13 parts in, ancestors checked by
+  the lead; its typecheck, web build and GitHub run 52077960785 going.
+- PUSH K merged, in its gate, all YES: may-lift-b 1f93dfd2, told-walk
+  4a31aa1f, client-yes-b f18a3fc1, adjust-round e21b3606 + adjust-reds
+  e8d64df7, journey-legs 4a34764b.
+- WITH READERS: silent-judge 4a3d5085 (silent seat, website), one-row-n
+  1554e1df, lost-answer 11d4cfd7, talks-release cb560bff, talks-k-person
+  95ce25fd, silent-talks 5b57820f, page-fresh 20d2475f, ads-silent
+  0b44932b (13046d5e was a NO).
+- MENDING: runner gives up on a seat without an answer (worker-service
+  jobs.ts, search-jobs.ts), silent-social, app-core-join f421bb53, page
+  join (talks-d + contact-check a02ec84f + page-fresh), doors on J, seen
+  words, core-reds (Postgres restart, job id first), one row per picture.
+- PROOF runner: w-prove 1011a76f. Tests changed: step2-tests-list
+  edab0d6c. Rigs: w-proof-rigs.
 - GOING LIVE: a new client stops before the tiers, set-up done or not;
   every ready-made social design is held until judged again (4op).
 - fourth: fourth-join c96d7307, after step 2 is on main; add
