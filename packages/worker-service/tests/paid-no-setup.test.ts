@@ -90,4 +90,26 @@ describe("paid, and no set-up", () => {
       expect((await w.rows()).map((r) => r.subject)).toContain(`lost ${NEW}`);
       expect(told).toContain("records of the client are gone");
     });
+
+  it("gives an answered question back to its maker to run", async () => {
+    const w = await world();
+    const ID = "00000000-0000-4000-8000-00000000000a";
+    const TASK = "00000000-0000-4000-8000-00000000000b";
+    await w.put(NEW, "consult" as never, { id: ID, client: NEW,
+      asker: "copywriter", to: "account-manager", askerTask: ID,
+      consultTask: TASK, n: 1, question: "Warm?", state: "answered",
+      answer: "Warm and short.", answeredAt: AT, askedAt: AT,
+      channel: "consult", turns: [
+        { by: "copywriter", kind: "ask", text: "Warm?", at: AT },
+        { by: "account-manager", kind: "answer",
+          text: "Warm and short.", at: AT }] });
+    await w.put(NEW, "task" as never, {
+      ...marketingFixture("task" as never) as object, client: NEW, id: ID,
+      agent: "copywriter", artifact: "consult", step: "start",
+      state: "queued", key: ID, period: "2026-12-01-31d", builtFrom: [] });
+    const r = await readWork(w.p.ports as never, NEW, "2026-12-01-31d");
+    expect(r.ok ? r.work.agent.map((a) => a.by) : r.message)
+      .toEqual(["copywriter"]);
+    expect((await w.s.tick()).ran).toBeGreaterThan(0);
+  });
 });
