@@ -93,14 +93,17 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        walk: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+        # the one number of kill legs: add here when a leg nears 30 min
+        walk: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
       - uses: ./.github/actions/checks-setup
       - run: npm run pool
-      - run: node tools/test-leg.mjs ${{ matrix.walk }}/10 --kills
+      - run: >-
+          node tools/test-leg.mjs
+          ${{ matrix.walk }}/${{ strategy.job-total }} --kills
         if: ${{ !cancelled() }}
   check-parts:
     runs-on: ubuntu-latest

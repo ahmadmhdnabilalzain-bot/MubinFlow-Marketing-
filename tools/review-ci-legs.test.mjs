@@ -2,24 +2,30 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { isKillWalk, legOf, testsOf, toolsTests }
-  from './test-leg.mjs';
+import { byTime, filesOf, isKillWalk, killSeconds, legOf, testsOf,
+  toolsTests } from './test-leg.mjs';
 
 const ci = fs.readFileSync(new URL('../.github/workflows/check.yml',
   import.meta.url), 'utf8');
 
-/** The files each job of the workflow runs, by its own matrix and line. */
-const held = (matrix, kills) => {
+/** The files each job of the workflow runs, by its own matrix and line.
+ * `count`: how the line names the number of legs. */
+const held = (matrix, kills, count) => {
   const legs = JSON.parse(new RegExp(`${matrix}: (\\[[\\d, ]+\\])`)
     .exec(ci)[1]);
-  const n = Number(new RegExp(`test-leg\\.mjs \\$\\{\\{ matrix\\.${
-    matrix} \\}\\}/(\\d+)${kills ? ' --kills' : ''}\n`).exec(ci)[1]);
+  const said = new RegExp(`test-leg\\.mjs\\s+\\$\\{\\{ matrix\\.${
+    matrix} \\}\\}/${count}${kills ? ' --kills' : ''}\n`).exec(ci);
+  const n = said[1] ? Number(said[1]) : legs.length;
   assert.deepEqual(legs, Array.from({ length: n }, (_, i) => i + 1));
-  return legs.flatMap((i) => legOf(testsOf(kills), i, n));
+  return legs.flatMap((i) => filesOf(kills, i, n));
 };
+const unit = () => held('leg', false, '(\\d+)');
+// the kill legs' number is the matrix's own, written once
+const walks = () => held('walk', true,
+  '\\$\\{\\{ strategy\\.job-total \\}\\}');
 
 test('every test file is in exactly one job', () => {
-  const all = [...held('leg', false), ...held('walk', true)];
+  const all = [...unit(), ...walks()];
   assert.equal(all.length, toolsTests().length);
   assert.deepEqual(all.sort(), toolsTests());
   assert.ok(all.includes('tools/review-ci-legs.test.mjs'));
@@ -32,6 +38,15 @@ test('every kill walk runs in the kill job, one file at a time', () => {
   assert.ok(walks.length > 40, `${walks.length} walks found`);
   assert.deepEqual(walks.filter((f) => !isKillWalk(f)), []);
   assert.equal(isKillWalk('tools/skill-matrix.test.mjs'), false);
+});
+
+// GitHub stops a job at 50 minutes; setup takes some, runners differ
+test('no kill leg is measured over 25 minutes of walks', () => {
+  const n = JSON.parse(/walk: (\[[\d, ]+\])/.exec(ci)[1]).length;
+  const loads = byTime(testsOf(true), n).map((l) => l.seconds);
+  assert.ok(Math.max(...loads) <= 1500, `${n} legs: ${loads.join(' ')}`);
+  const listed = Object.keys(killSeconds());
+  assert.deepEqual(listed.filter((f) => !testsOf(true).includes(f)), []);
 });
 
 test('a leg outside the split is refused', () => {
