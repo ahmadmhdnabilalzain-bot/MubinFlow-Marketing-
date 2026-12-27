@@ -9,8 +9,15 @@ import { config, emptyReview, withFixed }
 import { makeModel3d } from './asset-3d/photo-model.mjs';
 import { openGate } from './pre-make.mjs';
 import { approvedScript } from './prompt-record-testkit.mjs';
+import './logo-tsx.mjs';
+import { picturePort } from './logo-symbol-ports.mjs';
+import { buildSymbolRequest } from './logo-symbol.mjs';
+import { standInGuide, standInIdea } from './logo-symbol-sample.mjs';
 import { standInPng } from './social-pictures.mjs';
 import { ffmpeg } from './social-genfilm-ffmpeg.mjs';
+import { atPlace } from './paid-place.mjs';
+import { takeOf } from './people-take.mjs';
+import { pictureModel } from './people-render.mjs';
 import { genFilmPorts } from './social-genfilm-ports.mjs';
 import { paidOnce } from './social-genfilm-paid.mjs';
 import { pictureOrStandIn } from './social-pictures.mjs';
@@ -98,7 +105,46 @@ const model3d = async ({ jobs, http }) => {
   writeAtomic(path.join(dir, 'cot.glb'), made.content);
 };
 
-export const ROADS = { 'film-direct': shot('direct'),
+/** One made picture of a loop that counts no takes on a shelf. */
+const first = async ({ jobs }) => {
+  const dir = jobDir(jobs, JOB);
+  const got = await takeOf({ job: JOB, dir, ratio: '4:5',
+    model: pictureModel('cast', { width: 1024, height: 1280 }),
+    d: { ask: seat, config: config(false), premake: openGate(),
+      read: async () => ({ people: true, under21: false, why: '' }) } },
+  { task: 'Write the prompt of a portrait.', uploads: [] });
+  writeAtomic(path.join(dir, 'first.png'), got.bytes);
+};
+
+/** Two candidates of a cast member: the same words, two takes. */
+const people = async ({ jobs }) => {
+  const dir = jobDir(jobs, JOB);
+  const o = { job: JOB, dir, ratio: '4:5',
+    model: pictureModel('cast', { width: 1024, height: 1280 }),
+    d: { ask: seat, config: config(false), premake: openGate(),
+      read: async () => ({ people: true, under21: false, why: '' }) } };
+  for (const n of [0, 1]) {
+    const got = await atPlace(`cast/face/${n}`, () => takeOf(o, {
+      task: 'Write the prompt of a portrait.', uploads: [] }));
+    writeAtomic(path.join(dir, `candidate-${n}.png`), got.bytes);
+  }
+};
+
+/** The logo's symbol port: two candidates of one idea, the second drawn
+ * from the prompt the first one passed. */
+const logo = async ({ jobs }) => {
+  const dir = jobDir(jobs, JOB);
+  const { request } = buildSymbolRequest(standInIdea(0), 'nano_banana_3',
+    standInGuide(path.join(dir, 'guide')));
+  const port = picturePort({ job: JOB, dir, maxUsd: 3,
+    model: 'nano_banana_3', d: { premake: openGate(), loop: config(false),
+      ask: async (c) => (c.step === 'review' && c.carried ? seat(c)
+        : { ...await seat(c), text: request.body.prompt }) } });
+  const drawn = [await port(request), await port(request)];
+  writeAtomic(path.join(dir, 'symbol.png'), drawn.at(-1).bytes);
+};
+
+export const ROADS = { people, first, logo, 'film-direct': shot('direct'),
   'film-loop': shot('loop'), picture, model3d,
   restyle: door('restyle', { mode: 'restyle', prompt: 'At dusk',
     source: Buffer.from('\0\0\0\x18ftypisom-a-clip'), seconds: 5,
@@ -114,6 +160,7 @@ export const ROADS = { 'film-direct': shot('direct'),
 export const PIECE = { 'film-direct': 'film/piece.mp4',
   'film-loop': 'film/piece.mp4',
   model3d: `jobs/internal/${JOB}/cot.glb`, restyle: 'film/piece.mp4',
+  logo: `jobs/internal/${JOB}/symbol.png`,
   speech: 'film/piece.mp4', music: 'film/piece.mp4',
   words: 'film/piece.mp4',
   picture: `jobs/internal/${JOB}/p1.png` };

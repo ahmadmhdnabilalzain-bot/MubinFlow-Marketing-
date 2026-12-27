@@ -38,7 +38,7 @@ async function json(res, what) {
  * `fetchFn`) until the caller lets go of what `onRecord` names. */
 export async function falCall(model, input, { every = 4000,
   limit = 100, fetchFn = gatedFetch,
-  jobs = fetchFn === gatedFetch ? paidJobsDir() : undefined,
+  jobs = paidJobsDir(),
   onRecord } = {}) {
   const url = `${QUEUE}/${model}`;
   const body = JSON.stringify(input);
@@ -123,10 +123,15 @@ export async function makeModel3d(what, job, d) {
       ? withUsage({ ...at, planId, checklist }, fn) : fn());
     prompt = plan;
     const pic = await inPlan(paid);
-    const glb = await get(await inPlan(() => makeMesh(pic, kept)));
+    const at3d = await inPlan(() => makeMesh(pic, kept));
+    // bought by here: what fails now is collected again, never made anew
+    const owed = (e) => {
+      throw Object.assign(e, { state: e.state ?? 'unknown' });
+    };
+    const glb = await get(at3d).catch(owed);
     // a cut or wrong file is fetched again from the job, never filed
     const bad = badBytes(glb, 'mesh');
-    if (bad) throw new Error(`the mesh is not the whole file: ${bad}`);
+    if (bad) owed(new Error(`the mesh is not the whole file: ${bad}`));
     return { content: glb, files: await d.views(glb),
       note: 'renders of the cleaned model, all round',
     model: 'hunyuan-3d-v3.1', route: 'fal', paidRecords, after };

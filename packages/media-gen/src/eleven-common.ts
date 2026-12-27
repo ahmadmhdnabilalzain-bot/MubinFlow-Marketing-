@@ -4,9 +4,11 @@
 // /music/compose and /docs/eleven-api/resources/errors, read on
 // 2026-12-06. The key goes in the `xi-api-key` header alone. The
 // pages state no billed figure in an answer, so cost is by table.
-import { inProgress, jobKey, letGo, mayHaveBeenTaken, scope }
+import { inProgress, jobKey, letGo, mayHaveBeenTaken, paidJobsDir,
+  scope }
   from "../../../tools/lib/paid-jobs.mjs";
 import { paidCall } from "../../../tools/lib/paid-call.mjs";
+import { nextSlot } from "../../../tools/lib/paid-place.mjs";
 import { marked } from "../../../tools/lib/paid-mark.mjs";
 import {
   noPlan, errorWords, keyRefused, providerWords, notSent, unknownCharge,
@@ -21,9 +23,12 @@ export async function postAudio(c: CallContext, path: string, body: object):
 Promise<{ ok: true; bytes: Uint8Array; record?: string } | Failure> {
   const unplanned = noPlan(c.planId);
   if (unplanned) return unplanned;
-  const key = c.jobs ? jobKey("eleven", scope(c.client), c.work ?? "",
-    path, body) : "";
-  const got = await paidCall({ jobs: c.jobs, key, kind: "sound",
+  const slot = nextSlot();
+  const jobs = c.jobs ?? paidJobsDir();
+  const key = jobKey("eleven", scope(c.client), c.work ?? "",
+    path, slot ?? body);
+  const got = await paidCall({ jobs, key, kind: "sound",
+    piece: slot ?? c.work, limit: c.timeoutMs, asked: jobKey(path, body),
     how: { by: "answer", kind: "sound" },
     look: async () => ({ state: "unknown" }),
     send: async () => {
@@ -66,7 +71,8 @@ Promise<{ ok: true; bytes: Uint8Array } | Failure> {
     return { ...keyRefused("elevenlabs", "the elevenlabs key"),
       state: "unsent" };
   }
-  if (res.status === 429) {
+  // out of credit, or too many at once: the account's, not the request's
+  if (res.status === 402 || res.status === 429) {
     return { ...providerWords(`elevenlabs ${errorWords(res, c.key)}`),
       state: "unsent" };
   }

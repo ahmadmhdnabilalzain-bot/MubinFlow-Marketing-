@@ -58,7 +58,7 @@ function lines(dir, key) {
 
 /** Makes counted for `key`, less those that turned out to be tries. */
 const counted = (dir, key) => lines(dir, key)
-  .reduce((n, l) => n + (l.tried ? -1 : 1), 0);
+  .reduce((n, l) => n + (l.spent ? 0 : l.tried ? -1 : 1), 0);
 
 /** The shelf of one job: { take, count(entry), last(), put(n, entry) }. */
 export function shelfOf(job) {
@@ -81,6 +81,8 @@ export function shelfOf(job) {
     /** Where one run at a time is held; null where each run buys. */
     lock: take ? path.join(dir, "locks", `${key}.lock`) : null,
     count: log,
+    /** The counted make failed for good: nothing of it is collected. */
+    spent: (entry) => log({ ...entry, spent: true }),
     /** The counted call was never accepted: it is taken back. */
     tried: (entry) => log({ ...entry, tried: true }),
     /** { n bought over every run, filed: the newest filed thing }. */
@@ -89,8 +91,10 @@ export function shelfOf(job) {
       let filed = null;
       for (let i = n; i > 0 && !filed; i -= 1) filed = read(at, i);
       // a make counted and never filed: paid, perhaps, and still owed
-      const owed = n > (filed?.n ?? 0) ? lines(dir, key)
-        .findLast((l) => l.n === n && !l.tried && l.plan) : undefined;
+      const last = n > (filed?.n ?? 0)
+        ? lines(dir, key).findLast((l) => l.n === n) : undefined;
+      const owed = last && !last.tried && !last.spent && last.plan
+        ? last : undefined;
       return { n, filed, owed };
     },
     put(n, entry) {

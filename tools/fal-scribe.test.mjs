@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import {
   inputProblems, MAX_AUDIO_BYTES, SCRIBE_ENDPOINT, SCRIBE_SCHEMA,
   scribeInput, scribeOutput, scribeRun,
@@ -17,6 +19,8 @@ const example = () => {
   return j;
 };
 const SOUND = new Uint8Array([1, 2, 3, 4]);
+// each call keeps its paid record in a folder of its own
+const own = () => fs.mkdtempSync(path.join(os.tmpdir(), 'scribe-'));
 
 test('the snapshot names the endpoint and the schema parts used', () => {
   assert.equal(SCRIBE_ENDPOINT,
@@ -90,7 +94,8 @@ test('one submit, a poll to COMPLETED, one read', async () => {
   const { send, calls } = fakeSend([{ body: q },
     { body: { status: 'IN_QUEUE' } }, { body: { status: 'COMPLETED' } },
     { body: example() }]);
-  const out = await scribeRun(SOUND, { send, sleep: async () => {} });
+  const out = await scribeRun(SOUND, { send, jobs: own(),
+    sleep: async () => {} });
   assert.equal(out.language_code, 'eng');
   assert.deepEqual(calls.map((c) => c.method),
     ['POST', 'GET', 'GET', 'GET']);
@@ -101,15 +106,16 @@ test('one submit, a poll to COMPLETED, one read', async () => {
 test('a refusal or a timeout is an error, never a quiet null', async () => {
   const locked = fakeSend([{ status: 403,
     body: { detail: 'User is locked. Reason: Exhausted balance.' } }]);
-  await assert.rejects(scribeRun(SOUND, { send: locked.send }),
+  await assert.rejects(scribeRun(SOUND, { send: locked.send, jobs: own() }),
     /submit 403.*Exhausted balance/);
   const q = { request_id: 'r2', status_url: 's', response_url: 'r' };
   const slow = fakeSend([{ body: q }, ...Array(5).fill(
     { body: { status: 'IN_PROGRESS' } })]);
-  await assert.rejects(scribeRun(SOUND, { send: slow.send, waitMs: 4000,
-    sleep: async () => {} }), /not done in 4000 ms \(request r2\)/);
+  await assert.rejects(scribeRun(SOUND, { send: slow.send, jobs: own(),
+    waitMs: 4000, sleep: async () => {} }),
+  /not done in 4000 ms \(request r2\)/);
   const bad = fakeSend([{ body: { request_id: 'r3' } }]);
-  await assert.rejects(scribeRun(SOUND, { send: bad.send }),
+  await assert.rejects(scribeRun(SOUND, { send: bad.send, jobs: own() }),
     /no status or response address/);
 });
 

@@ -1,17 +1,17 @@
-// A run killed at any file write of a paid road never pays twice for a
-// job it knows, never leaves its piece stuck, and files or holds it. Real
-// processes are killed; the number of writes is the clean run's own.
+// Every write of a paid road is a place to die: the cases of one road, for
+// the paid-kill-<road> test files (one file a road, so each ends in time).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { PIECE, seed } from './lib/paid-kill-roads.mjs';
-import { releasePaid } from './lib/paid-call.mjs';
-import { submits } from './lib/paid-kill-fal.mjs';
+import { PIECE, seed } from './paid-kill-roads.mjs';
+import { releasePaid } from './paid-call.mjs';
+import { paidDirFor } from './paid-jobs.mjs';
+import { submits } from './paid-kill-fal.mjs';
 
-const RUN = new URL('./lib/paid-kill-run.mjs', import.meta.url).pathname;
+const RUN = new URL('./paid-kill-run.mjs', import.meta.url).pathname;
 const AT_ONCE = Math.max(2, Math.floor(os.availableParallelism() / 2));
 const LOST = /sent, answer lost/i;
 
@@ -53,11 +53,13 @@ const rows = (root) => files(path.join(root, 'work'))
   .filter((f) => /(held|order)\.json$/.test(f))
   .flatMap((f) => {
     const x = JSON.parse(fs.readFileSync(f, 'utf8'));
-    return Array.isArray(x) ? x : x.approvals ?? [];
+    return (Array.isArray(x) ? x : x.approvals ?? [])
+      .map((r) => ({ ...r, dir: path.dirname(f) }));
   }).filter((r) => r.kind === 'held');
 
+// a release looks where the door filed: the order's folder, else the run's
 const release = (root) => rows(root).forEach((r) => releasePaid(r.matter,
-  path.join(root, 'work', 'paid-jobs')));
+  paidDirFor(r.dir, path.join(root, 'work', 'paid-jobs'))));
 
 /** What is wrong after a kill at write `at` and clean reruns, or ''. A send
  * whose id was never saved is held with one row, never sent again by
@@ -109,14 +111,15 @@ async function each(n, fn) {
   return out;
 }
 
-for (const road of Object.keys(PIECE)) {
+export function killCases(road) {
   test(`${road}: a kill at every write, then clean reruns`, async () => {
     const root = fresh();
     const clean = await run(road, root);
     assert.equal(clean.ok, true, clean.why);
     const paid = submits(log(root));
-    // the 3D model is a picture and then its mesh
-    assert.equal(paid, road === 'model3d' ? 2 : 1);
+    // the 3D model is a picture and then its mesh; the logo road draws
+    // two candidates
+    assert.equal(paid, ['model3d', 'logo'].includes(road) ? 2 : 1);
     assert.ok(clean.writes > 5);
     fs.rmSync(root, { recursive: true, force: true });
     const bad = (await each(clean.writes, (at) => fault(road, at, paid)))
@@ -150,18 +153,21 @@ for (const road of Object.keys(PIECE)) {
     });
 }
 
-test('film-direct: two runs at once buy once, every time', async () => {
-  const pairs = Number(process.env.PAID_PAIRS ?? 6);
-  const bad = [];
-  for (let i = 0; i < pairs; i += 1) {
-    const root = fresh();
-    const both = await Promise.all([run('film-direct', root),
-      run('film-direct', root)]);
-    const sent = submits(log(root));
-    if (sent !== 1 || !both.every((x) => x.ok)) {
-      bad.push(`${i}: sent ${sent} ${JSON.stringify(both.map((x) => x.why))}`);
+export function twoAtOnce() {
+  test('film-direct: two runs at once buy once, every time', async () => {
+    const pairs = Number(process.env.PAID_PAIRS ?? 6);
+    const bad = [];
+    for (let i = 0; i < pairs; i += 1) {
+      const root = fresh();
+      const both = await Promise.all([run('film-direct', root),
+        run('film-direct', root)]);
+      const sent = submits(log(root));
+      if (sent !== 1 || !both.every((x) => x.ok)) {
+        const whys = JSON.stringify(both.map((x) => x.why));
+        bad.push(`${i}: sent ${sent} ${whys}`);
+      }
+      fs.rmSync(root, { recursive: true, force: true });
     }
-    fs.rmSync(root, { recursive: true, force: true });
-  }
-  assert.deepEqual(bad, [], `${pairs} pairs`);
-});
+    assert.deepEqual(bad, [], `${pairs} pairs`);
+  });
+}

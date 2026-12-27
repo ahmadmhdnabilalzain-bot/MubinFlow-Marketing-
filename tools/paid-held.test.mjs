@@ -52,7 +52,7 @@ function world() {
     { prompt: 'a loaf' }, { check: { notes: [], sections: [] } });
   const ask = (s) => withUsage({ job: JOB, step: 'held', root },
     () => media.runFalOp({ client: 'agency', planId: 'p', key: 'k',
-      http: s.http, jobs, timeoutMs: 10, filmDelivery: 'inline',
+      http: s.http, jobs, work: 'piece', timeoutMs: 10, filmDelivery: 'inline',
       sleep: async () => {}, ceilings: {}, references: [] }, op));
   const rows = () => {
     const f = path.join(jobDir(root, JOB), 'held.json');

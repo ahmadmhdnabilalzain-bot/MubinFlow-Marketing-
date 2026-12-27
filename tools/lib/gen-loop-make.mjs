@@ -15,13 +15,17 @@ import { locked } from "./gen-loop-lock.mjs";
 import { HELD_FOR, madeTalk, madeTalkId, NO_MAKE, stopped }
   from "./made-talk.mjs";
 import { shelfOf } from "./gen-loop-shelf.mjs";
-import { letGo } from "./paid-jobs.mjs";
+import { jobKey, letGo } from "./paid-jobs.mjs";
+import { atPlace } from "./paid-place.mjs";
 import { askerOwes } from "./talk-asker.mjs";
 import { unsettled } from "./talk-state.mjs";
 import { neverAccepted, watch } from "./usage-watch.mjs";
 import { UsageRefusal } from "./usage.mjs";
 
 export const MOST_MAKES = 2;
+/** What the thing is made from, apart from any drafted words. */
+const tagOf = (job) => jobKey(job.task, job.model ?? null,
+  (job.files ?? []).map((f) => jobKey(String(f.bytes ?? f))));
 /** Calls in a row the vendor never accepted before the run stops. */
 export const MOST_TRIES = 3;
 const ASK = "Judge the made thing below against the same segments and its "
@@ -78,7 +82,11 @@ async function attempt(ctx, shelf, at, steps) {
   ctx.ports.making?.(entry);
   const sent = [];
   try {
-    const made = await watch(sent, () => steps.render(at.plan));
+    // the piece, place and take this make is: what its paid asks are
+    // named by, whatever words were drafted for it
+    const made = await watch(sent, () => atPlace(`${ctx.ports.folder?.dir
+      ?? ''}:${ctx.job.id}:${ctx.job.place ?? ''}:${tagOf(ctx.job)}:${
+      entry.n}`, () => steps.render(at.plan)));
     at.n = entry.n;
     at.owed = undefined;
     if (owed && made.after) {
@@ -87,7 +95,13 @@ async function attempt(ctx, shelf, at, steps) {
     }
     return { made };
   } catch (e) {
-    if (!neverAccepted(e, sent)) throw e;
+    // held or unsent by the paid layer: nothing was bought, it is a try
+    const unbought = ['refused', 'unsent'].includes(e.state);
+    if (!unbought && !neverAccepted(e, sent)) {
+      // a failure with no paid job behind it: the make is used, not owed
+      if (!e.state) shelf.spent(entry);
+      throw e;
+    }
     shelf.tried(entry);
     if (!shelf.take) ctx.part?.waiting?.put(prior || { ...at });
     ctx.record.makes.pop();

@@ -213,6 +213,14 @@
  ],
  "notGeneration": [
   {
+   "why": "the paid sweep reads a job already bought: it makes nothing",
+   "files": ["tools/lib/paid-sweep.mjs"]
+  },
+  {
+   "why": "the paid tests' stand-in provider: nothing is sent",
+   "files": ["tools/lib/paid-kill-fal.mjs"]
+  },
+  {
    "why": "a reader confirms a document it was handed: it makes nothing",
    "files": [
       "tools/lib/hand-over.mjs",

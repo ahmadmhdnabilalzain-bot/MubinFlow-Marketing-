@@ -6,14 +6,15 @@
 // from the supplied SVG, never redrawn) and the concept's screens, sent
 // as data addresses by the `/edit` function. Run under `node --import
 // tsx`; every part that reaches the network is replaceable (`d`).
+import { paidJobsDir } from './paid-jobs.mjs';
+import { placeNow } from './paid-place.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import { logoFiles } from './brand-source.mjs';
-import { paidImage } from './paid-job.mjs';
-import { paidJobsDir } from './paid-jobs.mjs';
+import { paidImage, slotPlace } from './paid-job.mjs';
 import { MODELS } from './people-door.mjs';
 import { FIRST_MODEL } from './picture-models.mjs';
 import { screenFolders } from './preview-screens.mjs';
@@ -191,8 +192,12 @@ export async function makeImage(i, d = {}) {
     facts: { inputPictures: i.refs.length } });
   if (op.ok === false) throw new Error(`image plan refused: ${op.message}`);
   const seen = { refusal: null };
+  // the piece is the place and take, never the words; the paid key holds
+  // the order as well, so a worded place is enough
+  const piece = i.place ?? placeNow() ?? slotPlace();
   const ctx = { ...await contextOf(d, seen), planId: i.planId,
-    ...(i.work ? { jobs: paidJobsDir(), work: i.work } : {}) };
+    jobs: paidJobsDir(), ...(piece ? { piece } : {}),
+    ...(i.work ? { work: i.work } : {}) };
   let stored;
   // the caller's context stays whole: its job, step and service (4tz)
   const u = await import('./usage.mjs');
@@ -207,8 +212,13 @@ export async function makeImage(i, d = {}) {
   };
   // a purchase whose answer was lost is looked up, never made again
   const out = await paidImage({
-    buy: async () => ({ png: asPng(answer(await metered(() => (d.run
-      ?? m.runFalOp)(ctx, op))).files[0]), costUsd: op.cost / 1e6 }),
+    buy: async () => {
+      const got = answer(await metered(() => (d.run ?? m.runFalOp)(ctx, op)));
+      const png = asPng(got.files[0]);
+      // the preview roads file it: this ask may be made again after
+      got.stored?.();
+      return { png, costUsd: op.cost / 1e6 };
+    },
     look: async (had) => {
       const got = await metered(() => (d.resume ?? m.resumeFalJob)(ctx,
         { endpoint: had.endpoint, job: had.job }));

@@ -93,6 +93,7 @@
   "tools/lib/make-count.mjs",
   "tools/lib/make-talk.mjs",
   "tools/lib/order-rows.mjs",
+  "tools/lib/paid-call.mjs",
   "tools/lib/people-shoot.mjs",
   "tools/lib/people-store.mjs",
   "tools/lib/rule-talks.mjs",
