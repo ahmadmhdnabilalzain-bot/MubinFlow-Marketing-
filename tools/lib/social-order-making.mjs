@@ -16,7 +16,8 @@ export function makingDoors(k) {
     platform, jobsRoot, catalogue, motion, performanceOf, peopleDoor, metric,
     agents, jobOf, catFor, door, written, mem, briefOf, tagged, picture, dir,
     pictured, keep, asPiece, resume, sortOf, saidBefore, chooseIdea,
-    designed, vetted, madeFilm, fresh, samePicture, wished, clientFiles,
+    designed, vetted, madeFilm, stillOf, fresh, samePicture, wished,
+    clientFiles,
     artOf
   } = k;
   const writeMonth = monthWriter({ saidBefore, performanceOf, metric, keep,
@@ -98,7 +99,7 @@ export function makingDoors(k) {
     await picture(c, o, id, w, await latePerson(c, o, id));
     return passed;
   };
-  const script = scriptSeams({ writeMonth, picture, pictured, madeFilm,
+  const script = scriptSeams({ writeMonth, picture, stillOf, madeFilm,
     keep, forPiece,
     written, asPiece, door, agents, briefOf, catalogue, motion,
     samePicture, dir, clientFiles, jobOf });

@@ -150,8 +150,7 @@ export function scriptSeams(k) {
       fileApproval(k.dir(c, o), p.id, w);
       const lost = heldKeptFilm(k.dir(c, o), k.jobOf(o), p.id);
       if (lost) return { ...p, film: lost };
-      const r = await k.pictured(c, o, p.id, w);
-      await k.samePicture(c, o, p.id);
+      const r = await k.stillOf(c, o, p.id, w);
       const m = await k.madeFilm(c, o, p.id, w, r.bytes);
       // a render that needed the plan changed is not the approved video
       if (m.changed || scriptOf(m.w).en !== script.en) throw new Error(

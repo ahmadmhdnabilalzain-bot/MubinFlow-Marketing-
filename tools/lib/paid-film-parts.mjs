@@ -1,17 +1,19 @@
-// What the paid door holds for one film of one order, for the piece's own
-// row: one matter, one answer. A goOn on that row frees each refused send
-// (releasePaid: one more take) and closes the door's row for it; a release
-// given on the door's row instead is seen here. A picture outside a film
-// is never touched.
+// What the paid door holds for a film of one order and its still,
+// for the piece's own row: one matter, one answer. A goOn on that row
+// frees each refused send (releasePaid: one more take) and closes the
+// door's row for it; a release given on the door's row instead is seen
+// here. A picture of a piece that is no film is never touched.
 import fs from 'node:fs';
 import path from 'node:path';
 import { rowGoneIn } from './held-file.mjs';
 import { releaseRow } from './talk-release.mjs';
 import { claim, paidDirFor, paidJobsDir } from './paid-jobs.mjs';
 
+// the still of a film is the piece's cover in the film's 9:16
 const ofFilm = (rec, id) => {
   const at = String(rec.place ?? rec.piece ?? '');
   return String(rec.piece ?? '').startsWith(`${id} `)
+    || String(rec.piece ?? '').includes(`:${id} cover:9:16:`)
     || [`film/${id}`, `film/${id}-dialogue`]
       .some((f) => at === f || at.startsWith(`${f}/`));
 };

@@ -48,8 +48,19 @@ export function vettingDoors(k) {
           await catFor(c, o))));
     }
   };
-  const platePng = (c, o, id) => fs.readFileSync(path.join(dir(c, o),
-    `${id}.png`));
+  // a film's still: the kept or late-arrived take first, else one buy
+  const stillOf = async (c, o, id, w) => {
+    const r = await k.pictured(c, o, id, w);
+    await samePicture(c, o, id);
+    return r;
+  };
+  // the still on disk is used again; one lost on the way is got as a new
+  // video's is
+  const plateOf = async (c, o, id, w) => {
+    const file = path.join(dir(c, o), `${id}.png`);
+    return fs.existsSync(file) ? fs.readFileSync(file)
+      : (await stillOf(c, o, id, w)).bytes;
+  };
   // a `film` ask is made by the generated film (soc-film): its doors
   // are the real ones unless `genPorts(c, o, dir)` gives a test's own
   // `filmOf` has already asserted the script's approval
@@ -65,7 +76,7 @@ export function vettingDoors(k) {
     assertWritten(id, w);
     assertApproved(dir(c, o), id, w);
     return makeFilm({ w, id, mp: motion, plate: plate
-      ?? platePng(c, o, id), dir: dir(c, o), gen: gen(c, o),
+      ?? await plateOf(c, o, id, w), dir: dir(c, o), gen: gen(c, o),
     files: await clientFiles(c, o) });
   };
   // a render the studio refuses (a contrast the page cannot show) goes
@@ -119,7 +130,7 @@ export function vettingDoors(k) {
     }
   };
   return {
-    vetted, platePng, gen, realPorts, filmOf, madeFilm, fresh, samePicture,
+    vetted, stillOf, gen, realPorts, filmOf, madeFilm, fresh, samePicture,
     wished
   };
 }
