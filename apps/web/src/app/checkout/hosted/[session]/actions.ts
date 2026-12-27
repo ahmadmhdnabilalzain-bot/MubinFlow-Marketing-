@@ -1,13 +1,13 @@
 "use server";
 import { notFound, redirect } from "next/navigation";
-import { signupWorld } from "../../../../server/signup";
+import { clientWorld } from "../../../../server/signup";
 import { seatForClient } from "../../../../server/signup-seat";
 
 /** The scripted provider calls back, signed, then sends the person
  * to where the order says. The call-back goes through the same
  * handler the provider's real one would. */
 export async function settle(form: FormData) {
-  const w = await signupWorld();
+  const w = await clientWorld();
   const session = String(form.get("session") ?? "");
   const input = w.pending.get(session);
   if (!input) notFound();

@@ -1,7 +1,7 @@
 "use server";
 import { redirect } from "next/navigation";
 import { seatForClient } from "../../../server/signup-seat";
-import { signupWorld } from "../../../server/signup";
+import { clientWorld } from "../../../server/signup";
 import { chatRouteOf } from "../../../lib/service-chats";
 
 const changedOf = (v: string) => v === "" || v === "new" ? undefined : v;
@@ -11,7 +11,7 @@ const changedOf = (v: string) => v === "" || v === "new" ? undefined : v;
 export async function chooseTier(form: FormData) {
   const client = String(form.get("client") ?? "");
   await seatForClient(client);
-  const w = await signupWorld();
+  const w = await clientWorld();
   const service = String(form.get("service") ?? "") || undefined;
   const r = await w.flow.choose(client, String(form.get("tier") ?? ""),
     { start: String(form.get("start") ?? ""),
@@ -35,7 +35,7 @@ export async function chooseTier(form: FormData) {
 export async function startPayment(form: FormData) {
   const client = String(form.get("client") ?? "");
   await seatForClient(client);
-  const w = await signupWorld();
+  const w = await clientWorld();
   const r = await w.flow.pay(client, String(form.get("order") ?? ""),
     { success: `/invoices/${client}`, cancel: `/checkout/${client}` });
   if (!r.ok) redirect(`/checkout/${client}?error=${r.code}`);
