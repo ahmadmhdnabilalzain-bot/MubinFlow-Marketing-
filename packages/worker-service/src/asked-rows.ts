@@ -12,6 +12,12 @@ import type { ServicePorts } from "./types";
 type Row = { status: string; at: string };
 const HOUR = 3_600_000;
 
+/** Null where the tasks cannot be read: the walk holds the client and
+ * tells of it, and nothing here is opened or closed on the strength of
+ * it. */
+const asksOf = (ports: ServicePorts, client: string) =>
+  marketingAsks(ports.store, client).catch(() => null);
+
 async function remind(ports: ServicePorts, client: string,
   ask: MarketingAsk): Promise<void> {
   const sw = await ports.store.get(client, "switch", client);
@@ -45,8 +51,9 @@ async function file(ports: ServicePorts, records: ServiceRecords,
 /** Closes the rows whose question no longer waits. */
 async function closeAnswered(ports: ServicePorts, records: ServiceRecords,
   client: string): Promise<void> {
-  const waiting = new Set((await marketingAsks(ports.store, client))
-    .map((a) => `${client}/asked/${a.id}`));
+  const asks = await asksOf(ports, client);
+  if (asks === null) return;
+  const waiting = new Set(asks.map((a) => `${client}/asked/${a.id}`));
   for (const { key, value } of await records.list<Row>("senior-queue",
     `${client}/asked/`)) {
     if (value.status !== "open" || waiting.has(key)) continue;
@@ -57,7 +64,7 @@ async function closeAnswered(ports: ServicePorts, records: ServiceRecords,
 /** One client's step. */
 export async function askedRows(ports: ServicePorts,
   records: ServiceRecords, client: string, now: string): Promise<void> {
-  for (const ask of await marketingAsks(ports.store, client)) {
+  for (const ask of await asksOf(ports, client) ?? []) {
     const hours = (Date.parse(now) - Date.parse(ask.at)) / HOUR;
     if (ask.to === "client" && hours >= MARKETING_REMINDER_HOURS) {
       await remind(ports, client, ask);
