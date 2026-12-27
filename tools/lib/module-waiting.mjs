@@ -10,7 +10,8 @@ import { waitingAt } from './waiting-work.mjs';
 import { bundle, filedCode, inject } from './own-module.mjs';
 import { latestTalk, ruledMet, ruledStop, talksAt } from './judge-talk.mjs';
 import { talksUnder } from './talk-seats.mjs';
-import { unsettled } from './talk-state.mjs';
+import { unsettled, stillHolds }
+  from './talk-state.mjs';
 
 /** The kept modules of this plan, filed beside `talkFile`. */
 export function modulesWaiting(talkFile, plan) {
@@ -61,7 +62,7 @@ export async function putBack(at, waiting, talks) {
   const faults = await deps.interact(file, { ...plan, needsModule: [] },
     { root });
   const anew = faults.length && !made.some((m) => m.edited)
-    && !talks.some(unsettled);
+    && stillHolds(talks).length === 0;
   return anew ? { faults: [] } : { made, faults };
 }
 

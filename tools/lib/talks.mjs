@@ -41,7 +41,8 @@ import { spokenOf, unsaid } from './said-words.mjs';
 import { carryOut, confirmHad, failedTries, ruling, silentHeld }
   from './talk-ruling.mjs';
 import { due, woken } from './talk-due.mjs';
-import { ruledText, unsettled, waits } from './talk-state.mjs';
+import { ruledText, unsettled, waits, replaced, stillHolds }
+  from './talk-state.mjs';
 
 const ORG = new URL('../../org/org.json', import.meta.url);
 export const onRoster = (id) => JSON.parse(fs.readFileSync(ORG, 'utf8'))
@@ -90,8 +91,9 @@ const heldBy = (t) => {
 /** Why talks still hold the work; [] when every one is confirmed. */
 export const talkProblems = (talks) => (!Array.isArray(talks)
   ? ['no talks on the record: nothing was confirmed']
-  : talks.filter(unsettled)
-    .map((t) => `talk ${t.id}: ${t.asker} with ${t.to} is ${heldBy(t)}`));
+  : stillHolds(talks).map((t) => (replaced(t)
+    ? `replaced, not yet judged: ${t.id}`
+    : `talk ${t.id}: ${t.asker} with ${t.to} is ${heldBy(t)}`)));
 
 /** What `file` keeps; `empty` where there is none. A file that cannot
  * be read may hold a talk, so nothing starts over on it. */
@@ -267,7 +269,9 @@ async function opened(r, talks, spec, at) {
   const same = talks.filter((t) => t.id === spec.id
     || t.id.startsWith(`${spec.id}#`));
   const last = same.at(-1);
-  if (last && !moved(last, spec)) return talks.indexOf(last);
+  if (last && !replaced(last) && !moved(last, spec)) {
+    return talks.indexOf(last);
+  }
   for (const id of [spec.opener, spec.answerer]) {
     if (!onRoster(id)) {
       throw new Error(`talk ${spec.id}: ${id} is not on the roster`);
@@ -331,7 +335,8 @@ async function move(r, t, spec, at, file) {
   }
   if (t.ruler) return confirmHad(r, t, spec, at, file);
   if (t.state === 'open') {
-    const said = await spec.again(t.turns.at(-1).text, t);
+    const said = await asTalk(() => spec.again(t.turns.at(-1).text, t),
+      t);
     return said === LATER ? LATER : answerOf(r, t, said, at);
   }
   // a silent asker is read again only when the clock has woken it
@@ -374,6 +379,8 @@ export async function settle(talks, spec,
   } finally { free(); }
 }
 
+const sameTalk = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
 async function settled(talks, spec, at) {
   const r = await talkRules();
   const i = await opened(r, talks, spec, at);
@@ -411,6 +418,10 @@ async function settled(talks, spec, at) {
         talks[i], spec, at, file);
       if (m === LATER) break;
       if (!m.ok) throw new Error(`talk ${spec.id}: ${m.why}`);
+      // the same talk would ask the same move again, and pay for it
+      if (!m.stop && !m.held && sameTalk(talks[i], m.talk)) {
+        throw new Error(`talk ${spec.id}: a move changed nothing`);
+      }
       talks[i] = m.talk;
       // where a client waits, the matter goes up before the third round
       const again = m.talk.turns.filter((x) => x.kind === 'again').length;

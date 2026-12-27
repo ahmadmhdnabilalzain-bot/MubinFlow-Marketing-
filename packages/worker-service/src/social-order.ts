@@ -105,12 +105,19 @@ async function reviseOne(c: Ctx, p: PieceState) {
     await raiseHeld(c, p, changed.held);
     return changed.held;
   }
-  // it was read: its row and alarm are over
-  await closeRows(c.e, c.client, p.talkHeld ?? [], "the change was read",
-    c.at);
-  delete p.talkHeld;
+  // it was read: a row not filed again is over, with its alarm; one that
+  // comes back keeps its alarm, so a person's answer still reaches it
+  const over = async (still: { matter: string }[] = []) => {
+    const again = new Set([...(changed.film?.rows ?? []), ...still]
+      .map((r) => r.matter));
+    await closeRows(c.e, c.client, (p.talkHeld ?? [])
+      .filter((h) => !again.has(h.matter)), "the change was read", c.at);
+    p.talkHeld = p.talkHeld?.filter((h) => again.has(h.matter));
+    if (!p.talkHeld?.length) delete p.talkHeld;
+  };
   const { rescript, ...next } = changed;
   if (rescript) {
+    await over();
     await reopenScript(c, Object.assign(p, next), rescript);
     return;
   }
@@ -121,6 +128,8 @@ async function reviseOne(c: Ctx, p: PieceState) {
     revised: roundsOf(p.revised) });
   // a change that waits for parts, a take or a talk is a hold, not a
   // failure: a retry would buy the change again
+  const waits = !("piece" in v) && (v.unprepared || v.held);
+  await over(waits ? v.rows : []);
   if (!("piece" in v) && (v.unprepared || v.held)) {
     Object.assign(p, next, { status: "held",
       check: v.unprepared ? "unprepared" : "returned",
@@ -301,7 +310,8 @@ async function one(c: Ctx) {
     if (ran) c.out.push(ran);
     if (!c.rec.made) return;
   }
-  await releaseHeld(c, { change: (p) => reviseOne(c, p) });
+  await releaseHeld(c,
+    { change: async (p) => { await reviseOne(c, p); } });
   // a piece made whose check never ended is checked again
   await checkMade(c, carry);
   await watchWindow(c);
@@ -323,7 +333,8 @@ async function one(c: Ctx) {
 /** The owner's test order (4wr): one piece, then the owner's word.
  * No month window, no silence, no slot moves. */
 async function oneByOne(c: Ctx, f: SocialFacts, was: boolean) {
-  await releaseHeld(c, { change: (p) => reviseOne(c, p) });
+  await releaseHeld(c,
+    { change: async (p) => { await reviseOne(c, p); } });
   await checkMade(c);
   for (const a of await c.p.acts(c.client, c.order)) await takeAct(c, a);
   await makeScripted(c);

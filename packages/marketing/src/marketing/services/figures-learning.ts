@@ -11,7 +11,10 @@ import {
 import type { MarketingStoreOps } from "../ports";
 import { marketingActAgain } from "./talks-acted";
 import { marketingTalkPeriod } from "./talks-s";
-import { marketingClosedByHand } from "./consent-row";
+import {
+  marketingClosedByHand, marketingHeldByTwo,
+} from "./consent-row";
+import { marketingSentBackSettled } from "./sent-back-settled";
 import { marketingTalkHeldRelease } from "./talks-held";
 import {
   marketingReplyRefusal, marketingReplyRow, marketingSilentRow,
@@ -94,6 +97,9 @@ function budgetRefusal(a: MarketingAlarm, by: string,
       + "with that figure once it is set, or say in words why not";
 }
 
+const NOT_BOUGHT = "Nothing was bought. The piece is still waiting: "
+  + "release it, or change the work.";
+
 /** What an alarm's answer holds (the contract's ceiling). */
 const ANSWER_HELD = 600;
 
@@ -106,7 +112,8 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
   client: string, kind: MarketingAlarmKind, subject: string, at: string,
   by: "account-manager" | "operations-manager",
   a: { kind: "action" | "reason"; words: string;
-    reply?: MarketingAlarmReply | undefined; settled?: true | undefined }):
+    reply?: MarketingAlarmReply | undefined; settled?: true | undefined;
+    goOn?: true | undefined }):
   Promise<{ ok: true } | { ok: false; why: string }> {
   const key = marketingAlarmKey({ kind, subject });
   const got = await store.get(client, "alarm", key);
@@ -121,13 +128,35 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     && got.record.escalatedAt === undefined) {
     return { ok: false, why: "the alarm closed itself: its cause went away" };
   }
-  const { settled, ...answer } = a;
+  const { settled, goOn, ...answer } = a;
+  const maker = got.record.subject.startsWith("maker ");
+  const two = marketingHeldByTwo(got.record.subject);
+  // a job folder's row holds work too: only `goOn` releases it
+  const listed = subject.startsWith("list ");
+  if (goOn && (!(two || listed) || settled)) {
+    return { ok: false, why: "goOn is for a held row, and not with "
+      + "settled; nothing was recorded" };
+  }
+  const no = ["stop", "do-not-send"].includes(a.reply?.do ?? "");
+  if (listed && (!goOn || no)) {
+    const w = await store.replace(client, "alarm", { ...got.record,
+      noted: [...got.record.noted ?? [], { by, at, words: a.words }] },
+    got.version);
+    return { ok: false, why: w.ok ? NOT_BOUGHT : "the alarm changed" };
+  }
+  // noted only would leave the work held with nothing to prompt anyone
+  if (two && !goOn && !settled) {
+    return { ok: false, why: "this row holds work: answer with goOn: true "
+      + "(one run more) or settled: true (" + (maker
+      ? "what was there goes back to the client" : "close the row, work "
+      + "waits for the next period") + "); nothing was recorded" };
+  }
   if (settled && !marketingClosedByHand(got.record.subject)) {
     return { ok: false, why: "this row closes by itself: answer without "
       + "settled; nothing was recorded" };
   }
   // a row only noted may still be settled later
-  if (got.record.answer !== undefined && !settled
+  if (got.record.answer !== undefined && !settled && !goOn
     && !(declared && a.reply)) {
     return { ok: false, why: "the alarm is already answered" };
   }
@@ -175,8 +204,16 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     return { ok: false,
       why: "no shelf keeps this talk; nothing was recorded" };
   }
+  // settling one nobody makes gives it back to the client too
+  const back = maker || got.record.subject.startsWith("unmade ");
+  if (settled && back && !await marketingSentBackSettled(store, client,
+    got.record.subject, at)) {
+    return { ok: false,
+      why: "nothing could be given back; nothing was recorded" };
+  }
   const { closedAt, closedWhy, ...rest } = got.record;
   const w = await store.replace(client, "alarm", { ...rest,
+    ...goOn ? { goOns: (got.record.goOns ?? 0) + 1 } : {},
     ...(takenBack ? {} : { ...closedAt && { closedAt },
       ...closedWhy && { closedWhy } }),
     answer: { by, at, ...answer },

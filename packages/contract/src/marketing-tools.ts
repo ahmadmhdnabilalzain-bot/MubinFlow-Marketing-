@@ -164,7 +164,7 @@ export const MarketingArtifactSubmitInput = z.strictObject({
   as: SubmitAs,
   /** Only for a part of a post the client sent back: why their words
    * are not about your part. The version on file then stands. */
-  unchanged: z.string().trim().min(1).max(300).optional(),
+  unchanged: z.string().trim().min(1).optional(),
 }).superRefine(checkSubmit);
 export type MarketingArtifactSubmitInput =
   z.infer<typeof MarketingArtifactSubmitInput>;

@@ -31,6 +31,15 @@ test('a run with no talk of its own is red, with nothing open', () => {
   assert.equal(walkFault({ ...run, channels: ['x'] }, 'quiet1'), '');
 });
 
+test('work that goes on with a talk open, or stops after, is red', () => {
+  const run = { id: 'x', refused: 1, step: 'held', again: '', third: '',
+    left: [], open: [], told: 1, channels: ['x'] };
+  assert.equal(walkFault(run, 'quiet1'), '');
+  assert.match(walkFault({ ...run, open: ['t1'] }, 'quiet1'), /talk open/);
+  assert.match(walkFault({ ...run, third: 'held again' }, 'quiet1'),
+    /the run after it stops/);
+});
+
 test('a release, or the clock alone, moves every held talk: half one',
   async () => {
     assert.deepEqual(await releaseFaults(half(0)), []);

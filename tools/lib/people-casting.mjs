@@ -51,7 +51,8 @@ async function viewOf(o, { bible, id, view, before, scene }) {
       talk.gate(key).refused) : { task, uploads: before };
     last = await turnTake({ turn, files, carried,
       failed: (e) => talk.unanswered(key, turn, e),
-      make: () => takeOf({ ...own, work }, { ...asked, sizes: VIEW_SIZES,
+      make: () => takeOf({ ...own, work, paidPiece: `cast ${id} ${view.id}` },
+        { ...asked, sizes: VIEW_SIZES,
         role: before.length ? 'The same person as image 1, unchanged: '
           : '' }),
       judge: (bytes) => judgeOf(o, bytes, { question: acceptView(bible),

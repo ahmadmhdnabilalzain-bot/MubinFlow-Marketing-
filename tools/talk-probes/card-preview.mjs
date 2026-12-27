@@ -40,7 +40,8 @@ const printOf = (files) => (files ?? []).map((f) => Buffer.from(f.bytes)
 const first = new Map();
 
 async function run(ok, dies = false, stands = false, seen = [],
-  dir = fs.mkdtempSync(path.join(os.tmpdir(), 'talk-card-'))) {
+  dir = fs.mkdtempSync(path.join(os.tmpdir(), 'talk-card-')),
+  seat = counted) {
   for (const f of ['client-home.png', 'company-fleet.png', MARK]) {
     fs.writeFileSync(path.join(dir, f), PNG);
   }
@@ -92,16 +93,18 @@ async function run(ok, dies = false, stands = false, seen = [],
   const opts = { 'screens-dir': dir, 'brand-dir': dir };
   const row = await previewCard(card, { out: dir, opts, facts,
     order: { brand: { logo: { file: MARK } } } },
-  { model: 'm', ask: counted(ask), image: counted(image) });
+  { model: 'm', ask: seat(ask), image: seat(image) });
   const talk = JSON.parse(fs.readFileSync(
     path.join(dir, `talks-${card.id}.json`), 'utf8'))[0];
   return { row, talk };
 }
 
-/** A card beside the step: its folder, held row and all, goes with it. */
+/** A card beside the step, with its own seats that the plant does not
+ * touch: a stop planted there would end the probe before its step. Its
+ * folder, held row and all, goes with it. */
 async function apart(ok, dies) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'talk-card-'));
-  const got = await run(ok, dies, false, [], dir);
+  const got = await run(ok, dies, false, [], dir, (fn) => fn);
   fs.rmSync(dir, { recursive: true, force: true });
   return got;
 }

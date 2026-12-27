@@ -63,6 +63,12 @@ export async function releasePiece(dir, job, said) {
 }
 
 const PAPER = 'social-paper';
+// a paid file gone or cut: what the row's release does
+const BUY_AGAIN = [
+  [/\(it is gone\)/, 'releasing this row buys it once more'],
+  [/the (paid file|kept picture|kept screens record) .*\(it is not whole\)/,
+    'put it back, or releasing this row buys it once more'],
+];
 // a broken talk file has its row from the sweep
 const LOST = /unreadable: .*/s;
 
@@ -87,10 +93,11 @@ function paperRow(dir, job, said, made) {
   const key = found
     && /^unreadable: [^\n]*? (\/.*?) cannot be read/.exec(found)?.[1];
   // an unreadable .json has its one row from the sweep
-  const lost = key?.endsWith('.json') ? undefined : found;
+  const lost = key?.endsWith('.json') && !found.includes('(it is gone)')
+    ? undefined : found;
   if (lost) {
-    now[key ?? 'brief'] = `${lost}: put it back or mend it; nothing is `
-      + 'bought until then';
+    now[key ?? 'brief'] = `${lost}: ${BUY_AGAIN.find(([is]) => is.test(lost))
+      ?.[1] ?? 'put it back or mend it; nothing is bought until then'}`;
   }
   if (!lost && Object.keys(had).length === 0) return;
   if (Object.keys(now).length) {
@@ -98,7 +105,7 @@ function paperRow(dir, job, said, made) {
     writeAtomic(unreadAt(dir), `${JSON.stringify(now, null, 1)}\n`);
   } else fs.rmSync(unreadAt(dir), { force: true });
   const gone = Object.entries(now)
-    .filter(([, why]) => why.includes('(it is gone)')).map(([key]) => key);
+    .filter(([, why]) => why.includes('buys it once more')).map(([key]) => key);
   holdIn(dir, job, Object.values(now), PAPER,
     gone.length ? { gone } : {});
 }

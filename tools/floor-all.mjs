@@ -163,21 +163,23 @@ async function rubricStep(a, seat, judge) {
 export async function main(argv) {
   // a thrown call ends the command with its one row
   const a = parseArgs(argv);
-  return floorRow(a, () => judged(a));
+  return floorRow(a, async () => {
+    const ev = evidenceNow();
+    await ensureReferences({ pack: ['creative-director'],
+      guidelines: true, evidence: true, pictures: splitRefused(
+        evidencePictures(ev, referencesOf(a.kind, a.sector), root)).reach,
+      ...(a.sector ? { videoNotes: { sector: a.sector, job: a.job } }
+        : {}) });
+    const { claudeAsk } = await import('./lib/claude-ask.mjs');
+    return judged(a, ev, claudeAsk);
+  });
 }
 
-async function judged(a) {
-  const ev = evidenceNow();
-  await ensureReferences({ pack: ['creative-director'],
-    guidelines: true, evidence: true, pictures: splitRefused(
-      evidencePictures(ev, referencesOf(a.kind, a.sector), root)).reach,
-    ...(a.sector ? { videoNotes: { sector: a.sector, job: a.job } }
-      : {}) });
+async function judged(a, ev, asked) {
   const order = orderFileOf(a);
   const m = await import('../packages/marketing/src/marketing/index.ts');
   const { withUsage } = await import('./lib/usage.mjs');
-  const { claudeAsk: raw } = await import('./lib/claude-ask.mjs');
-  const claudeAsk = orderAsk(raw, a.order);
+  const claudeAsk = orderAsk(asked, a.order);
   const { buildSystem } = await import('./media-review.mjs');
   const { text: system } = buildSystem('creative-director');
   const c = await import('../packages/contract/src/index.ts');

@@ -11,7 +11,7 @@ import {
 } from "../../../server/data/social-form-write";
 import { appLine } from "../../../lib/app-lines";
 import { requireSeat } from "../../../server/seat";
-import { signupWorld } from "../../../server/signup";
+import { clientWorld } from "../../../server/signup";
 import { startPayment } from "../../checkout/[client]/actions";
 import { firstDayOffer } from "../../../server/social-view";
 import {
@@ -126,7 +126,7 @@ export default async function SocialStart({ searchParams }:
   const last = order ? await lastLanguages(seat, orders, order) : undefined;
   const ticked = q["l"]
     ?? (last && (last.length > 1 ? "both" : last[0]));
-  const world = await signupWorld();
+  const world = await clientWorld();
   const cost = (n: number) => { const f = world.socialPrice(n);
     return f === null ? null : world.showAed(f); };
   const picked = Number(filed?.ok && filed.value ? filed.value.package

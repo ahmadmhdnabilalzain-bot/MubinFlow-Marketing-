@@ -15,7 +15,7 @@ describe("the locked browser", () => {
       socket.destroy(); });
     await new Promise<void>((ok) => door.listen(0, "127.0.0.1", ok));
     const { port } = door.address() as AddressInfo;
-    const browser = await launch({}, { address:
+    const browser = await launch({} as never, { address:
       `http://127.0.0.1:${port}` } as never);
     const page = await (await browser.newContext()).newPage();
     await page.goto("http://demo.example/");

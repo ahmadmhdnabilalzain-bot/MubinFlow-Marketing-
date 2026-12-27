@@ -18,4 +18,5 @@ export const MADE_ON_LATE_YES = {
 export const ASKED_ON_CLOCK = {
   'loop-review': 'the loop files a broken call and asks on the clock',
   'make-judge': 'the made piece files a broken call and asks on the clock',
+  'arabic-pass': 'the Arabic talk files a silent side and asks on the clock',
 };

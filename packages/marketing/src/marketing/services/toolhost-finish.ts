@@ -61,6 +61,10 @@ async function begin(env: MarketingToolEnv, i: Input):
     return old.act === i.act ? answer(old, true) : marketingToolNo(
       "key-used", "the key made another call");
   }
+  if (i.act.startsWith("export") && !madeFrom(env).docVersion) {
+    return marketingToolNo("not-your-task", "an export is made in its "
+      + "design's or video's own task, so it says which version it shows");
+  }
   const no = await marketingFinishGate(env, i.act as never, i.piece);
   if (no) return no;
   const run = env.opts.finish?.runner;

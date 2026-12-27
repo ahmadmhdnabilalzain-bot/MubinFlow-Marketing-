@@ -5,7 +5,7 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { marketingHeldAlarm, marketingShown }
+import { marketingHeldAlarm }
   from "@payroll/marketing/marketing";
 import type { ProdHost } from "./build";
 import type { RunnerStep } from "./runner-steps";
@@ -25,17 +25,21 @@ const OWN = "us";
 
 const clientOf = (at: string): string => {
   const parts = at.split(path.sep);
-  const i = parts.indexOf("clients");
+  // a client's folder, or its social pieces' (`pieces/<client>/<order>`)
+  const i = parts.findIndex((x) => x === "clients" || x === "pieces");
   return i < 0 ? OWN : parts[i + 1] ?? OWN;
 };
 
-/** True where the folder of the list, or the one a `people` folder lies
- * in, holds an order: that order's run tells of it. */
-function ordered(file: string): boolean {
+/** The folder a list speaks for: its own, or the one a `people` folder
+ * lies in. */
+const folderOf = (file: string) => {
   const dir = path.dirname(file);
-  const own = path.basename(dir) === "people" ? path.dirname(dir) : dir;
-  return fs.existsSync(path.join(own, "order.json"));
-}
+  return path.basename(dir) === "people" ? path.dirname(dir) : dir;
+};
+
+/** True where that folder holds an order: the order's run tells of it. */
+const ordered = (file: string) =>
+  fs.existsSync(path.join(folderOf(file), "order.json"));
 
 /** Every held list under `root` that no order's run reads. */
 const lists = (root: string): string[] => fs.existsSync(root)
@@ -68,9 +72,32 @@ async function unreadOf(h: ProdHost, client: string, file: string) {
 async function raise(h: ProdHost, client: string, subject: string,
   what: string, figures: string, at: string) {
   if (!await marketingHeldAlarm(h.ports.store, client, subject, what,
-    marketingShown(figures, 400), at, "run")) {
+    figures, at, "run")) {
     throw new Error(`no alarm could be raised: ${figures}`);
   }
+}
+
+type Release = (dir: string, job: string, said: { matter: string;
+  words: string; by: string }) => Promise<unknown>;
+
+/** A person's answer on a row's alarm releases the row, once: the alarm
+ * is closed with it, so no later pass releases (or buys) again. A "do
+ * not" releases nothing. */
+async function carry(h: ProdHost, client: string, subject: string,
+  dir: string, job: string, matter: string) {
+  const got = await h.ports.store.get(client, "alarm",
+    `talk-held/${subject}`);
+  if (!got.ok) return;
+  const { answer, closedAt } = got.record;
+  const no = ["stop", "do-not-send"].includes(answer?.reply?.do ?? "");
+  if (!answer || closedAt || no) return;
+  const { releasePiece } = await import(path.join(REPO,
+    "tools/lib/social-held.mjs")) as { releasePiece: Release };
+  await releasePiece(dir, job, { matter, words: answer.words,
+    by: answer.by });
+  const w = await h.ports.store.replace(client, "alarm",
+    { ...got.record, closedAt: h.time.iso() }, got.version);
+  if (!w.ok) throw new Error(w.message);
 }
 
 /** Raises each row's alarm; their subjects go into `live`. A list that
@@ -100,6 +127,10 @@ async function tell(h: ProdHost, root: string, file: string,
     live.add(subject);
     await raise(h, client, subject, `job ${job}`, `job ${job}: ${r.why}`,
       r.at);
+    if (r.order && r.matter) {
+      await carry(h, client, subject, folderOf(path.join(root, file)),
+        r.order, r.matter);
+    }
   }
 }
 

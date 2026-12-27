@@ -9,6 +9,8 @@ import { had } from './lib/had-testkit.mjs';
 
 const LINE = { area: 'product', say: 'It sorts post', page: '1' };
 const LOST = { area: 'product', say: 'It files post too', page: '1' };
+// the reader answers in its own words, as it is asked to
+const CLEAN = '{"lost":[],"wrong":[],"words":"Nothing is lost now."}';
 const text = '[Page 1, text layer]\nIt sorts post and files it.';
 
 test('the writer and the mend declare work; the reader is asked by its '
@@ -17,15 +19,16 @@ test('the writer and the mend declare work; the reader is asked by its '
   const ask = async (q) => {
     const writer = q.role === 'client-onboarding';
     seen.push([writer, q.work, q.channel]);
-    if (`${q.system} ${q.task}`.includes('you have this ruling')
-      || q.task.includes('"ruling"')) return { text: had('I have it.') };
+    // a ruling and a confirmation are each the seat's own words
+    if (/"confirmed"|"ruling"|you have this ruling/
+      .test(`${q.system} ${q.task}`)) return { text: had('I have it.') };
     if (writer) {
       return { text: JSON.stringify({ facts: q.task.includes('[THE SHEET]')
         ? [LINE, LOST] : [LINE] }) };
     }
     const mended = q.task.includes('files post too');
-    return { text: mended ? '{"lost":[],"wrong":[]}'
-      : JSON.stringify({ lost: [LOST], wrong: [] }) };
+    return { text: mended ? CLEAN : JSON.stringify({ lost: [LOST],
+      wrong: [], words: 'One point is lost.' }) };
   };
   await sheetOf({ ask, name: 'a.pdf', text, doc: 'doc-1',
     keep: { state: {} } });

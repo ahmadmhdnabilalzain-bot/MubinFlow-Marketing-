@@ -31,10 +31,15 @@ describe("senders", () => {
     const files = execFileSync("git", ["ls-files", "-co",
       "--exclude-standard", "packages/*/src/*.ts", "apps/*.ts"],
     { cwd: ROOT, encoding: "utf8", maxBuffer: 2 ** 26 }).trim()
-      .split("\n").filter((f) => !f.includes(".test.")
-        && made.test(readFileSync(path.join(ROOT, f), "utf8")));
-    expect(files.length).toBeGreaterThanOrEqual(3);
-    expect(files.filter((f) => !(f in SENDERS))).toEqual([]);
+      .split("\n");
+    const senders = (all: string[], read: (f: string) => string) => all
+      .filter((f) => !f.includes(".test.") && made.test(read(f)));
+    expect(senders(["new.ts"], () => "f(): MarketingSendChannel {"))
+      .toEqual(["new.ts"]);
+    const found = senders(files,
+      (f) => readFileSync(path.join(ROOT, f), "utf8"));
+    expect(found.length).toBeGreaterThanOrEqual(3);
+    expect(found.filter((f) => !(f in SENDERS))).toEqual([]);
   });
   it("the test double keeps an id once", async () => {
     const c = marketingMemoryChannel();

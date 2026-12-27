@@ -2,11 +2,12 @@
 // refusals: a carousel is not pictured without its slides, and a
 // stand-in is not a piece; a picture already paid for is used
 // again when the same prompt is asked, so a retry does not pay twice.
-import { writeAtomic } from './atomic-write.mjs';
+import { keeping } from './paid-piece.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { keptBytes } from './needed-file.mjs';
+import { crc32 } from 'node:zlib';
+import { boughtBytes, keepBought } from './needed-file.mjs';
 import { monitored } from './social-monitors.mjs';
 
 const BARE = 'the carousel was not made as slides';
@@ -20,26 +21,38 @@ export const bareCarousel = (w) => w.kind !== 'carousel'
 export const dropsSlides = (old, w) => bareCarousel(old) === ''
   && bareCarousel(w) !== '';
 
+const PNG = '89504e47';
+
+/** Each chunk up to IEND is there with its own check sum; what a maker
+ * puts after IEND is no part of the picture. */
+function wholePng(b) {
+  for (let at = 8; at + 12 <= b.length;) {
+    const end = at + 8 + b.readUInt32BE(at);
+    if (end + 4 > b.length
+      || crc32(b.subarray(at + 4, end)) !== b.readUInt32BE(end)) return false;
+    if (b.toString('latin1', at + 4, at + 8) === 'IEND') return true;
+    at = end + 4;
+  }
+  return false;
+}
+
 /** A PNG or a JPEG that was cut lacks its closing mark: a run killed
  * before writes were whole may have left one. */
-const whole = (b) => (b.subarray(0, 4).toString('hex') === '89504e47'
-  ? b.subarray(-8).toString('hex') === '49454e44ae426082'
+const whole = (b) => (b.subarray(0, 4).toString('hex') === PNG
+  ? wholePng(b)
   : b.subarray(0, 2).toString('hex') !== 'ffd8'
     || b.subarray(-2).toString('hex') === 'ffd9');
 
 /** `paidFor(file, make)`: the real picture kept at `file`, else made and
  * kept; a stand-in is never kept. */
 async function paidFor(file, make) {
-  const had = keptBytes(file, 'kept picture');
-  if (had && !whole(had)) {
-    throw new Error(`unreadable: the kept picture ${file} cannot be read `
-      + '(it is not whole)');
-  }
+  const had = boughtBytes(file, 'kept picture', null, whole);
   if (had) return { bytes: had, standIn: false };
-  const r = await make();
+  const r = await keeping(file, make);
   if (!r.standIn) {
-    fs.mkdirSync(path.dirname(file), { recursive: true });
-    writeAtomic(file, r.bytes);
+    keepBought(file, r.bytes);
+    // its own file is on disk: the paid piece is filed (paid-piece.mjs)
+    r.stored?.();
   }
   return r;
 }
@@ -52,11 +65,10 @@ function keptSeer(see, fileOf) {
   return see && (async (bytes, n, phone) => {
     const file = fileOf('screens', `${n} ${sha(bytes)}`)
       .replace(/png$/, 'json');
-    const had = keptBytes(file, 'kept screens record');
+    const had = boughtBytes(file, 'kept screens record', null);
     if (had) return JSON.parse(had);
     const found = await see(bytes, n, phone);
-    fs.mkdirSync(path.dirname(file), { recursive: true });
-    writeAtomic(file, JSON.stringify(found));
+    keepBought(file, JSON.stringify(found));
     return found;
   });
 }

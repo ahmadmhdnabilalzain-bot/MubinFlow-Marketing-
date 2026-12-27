@@ -4,6 +4,7 @@
 // only to the hosts the spec names, never to the film's address. One
 // submit; the status reads are not paid. A call that is not ready
 // when the time is up is cancelled, never submitted again.
+import { STOPPED, stoppedNow } from "../../../tools/lib/stop-look.mjs";
 import {
   errorWords, keyRefused, providerWords, scrub, unknownCharge,
 } from "./answer";
@@ -128,6 +129,10 @@ Promise<Sent> {
   if (no) {
     return { state: "unsent", no: { ok: false, code: "render-refused",
       message: no } as Failure };
+  }
+  // a declared stop is looked for last, before the send is marked
+  if (await stoppedNow()) {
+    return { state: "unsent", no: providerWords(STOPPED) };
   }
   return once(c, s, name, join, auth);
 }

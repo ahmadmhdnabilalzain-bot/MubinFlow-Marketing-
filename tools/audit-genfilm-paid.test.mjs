@@ -68,7 +68,7 @@ test('a new purchase needs a changed input and says which', async () => {
   for (const f of fs.readdirSync(path.join(dir, 'paid'))) {
     if (f.endsWith('.bin')) fs.rmSync(path.join(dir, 'paid', f));
   }
-  await assert.rejects(buy(ask), /already paid for with these inputs/);
+  await assert.rejects(buy(ask), /the paid file .* cannot be read/);
   fs.rmSync(dir, { recursive: true });
 });
 
