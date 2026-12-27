@@ -224,7 +224,7 @@ RunnerStep {
   return { id: "paid", everyMs: MIN, run: async () => {
     if (!w.order) return [];
     const env = jobsEnv(h, w, owner), out: unknown[] = [];
-    await eachClient(await applyPayments(h.db, w.order.files),
+    await eachClient(await applyPayments(h, w.order.files),
       async (c) => {
         out.push(...await ranOrThrow(env, c, h.time.iso()));
       });
