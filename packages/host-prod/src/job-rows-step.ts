@@ -12,6 +12,7 @@ import type { ProdHost } from "./build";
 import { ownOrderClient }
   from "@payroll/marketing-worker-service/own-order";
 import { clientNamed, ownerOfJob } from "./job-owner";
+import type { OrderDeps } from "./runner-orders";
 import type { RunnerStep } from "./runner-steps";
 
 type Row = { kind?: string; order?: string | null; matter?: string;
@@ -45,12 +46,29 @@ const folderOf = (file: string) => {
 const ordered = (file: string) =>
   fs.existsSync(path.join(folderOf(file), "order.json"));
 
-/** Every held list under `root` that no order's run reads. */
-const lists = (root: string): string[] => fs.existsSync(root)
-  ? fs.readdirSync(root, { recursive: true }).map(String)
-    .filter((f) => path.basename(f) === "held.json")
-    .filter((f) => !ordered(path.join(root, f)))
-  : [];
+/** Every held list under `root` that no order's run reads: not one
+ * beside an order, nor one of a job an order of the host runs (`run`). */
+const lists = (root: string, run: ReadonlySet<string>): string[] =>
+  fs.existsSync(root)
+    ? fs.readdirSync(root, { recursive: true }).map(String)
+      .filter((f) => path.basename(f) === "held.json")
+      .filter((f) => !ordered(path.join(root, f))
+        && !run.has(path.basename(folderOf(path.join(root, f)))))
+    : [];
+
+/** The job numbers the host's own order files run. */
+async function runJobNumbers(h: ProdHost, order: OrderDeps | undefined):
+Promise<Set<string>> {
+  const out = new Set<string>();
+  const all = await h.ports.store.operatorViewClientIds();
+  for (const c of order && all.ok ? all.clients : []) {
+    for (const [id, file] of Object.entries(order!.files(c))) {
+      // a file that names no job yet runs none
+      try { out.add(order!.tools.jobNumberOf(file, id)); } catch { continue; }
+    }
+  }
+  return out;
+}
 
 function rowsIn(file: string): Row[] {
   const rows = JSON.parse(fs.readFileSync(file, "utf8")) as unknown;
@@ -195,7 +213,8 @@ async function closeGone(h: ProdHost, live: Set<string>) {
   }
 }
 
-export function jobRowsStep(h: ProdHost, env: Env = process.env): RunnerStep {
+export function jobRowsStep(h: ProdHost, env: Env = process.env,
+  order?: OrderDeps): RunnerStep {
   return { id: "job-rows", everyMs: 10 * 60_000, run: async () => {
     const root = jobsRoot(env);
     const failed: string[] = [];
@@ -207,7 +226,7 @@ export function jobRowsStep(h: ProdHost, env: Env = process.env): RunnerStep {
       failed.push(`ended rows: ${String((e as Error)?.message ?? e)}`);
     }
     // one list that fails silences no other
-    for (const file of lists(root)) {
+    for (const file of lists(root, await runJobNumbers(h, order))) {
       await tell(h, root, file, live).catch((e) => {
         live.add(rowsPrefix(file)).add(prefixOf(file));
         failed.push(`${file}: ${String((e as Error)?.message ?? e)}`);

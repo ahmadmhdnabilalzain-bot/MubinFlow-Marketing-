@@ -13,7 +13,8 @@ import { judgedFaults, parseRead, readFaults, readerTask, smallOf, SYSTEM }
   from './card-preview-read.mjs';
 import { handIn, READER } from './card-preview-talk.mjs';
 import { bought, fitting, gated, mayBuy, noGateRow, pendingOf, refile,
-  refuseGate, refusedWork, releaserSays, takeBytes }
+  refuseGate, refusedWork, releaserSays, releasedSeat,
+  takeBytes }
   from './paid-pictures.mjs';
 
 /** The reading of one picture: an answer that cannot be read is kept in
@@ -54,8 +55,9 @@ async function written(card, k, d, fix, no) {
     bytes: fs.readFileSync(k.screenFiles[n]) }));
   const files = [...screens, ...no?.files ?? []];
   const faults = no ? [...fix, no.text] : fix;
+  const ask = releasedSeat(k.writer, k.paid, [k.talks]);
   const got = await writePrompt(card, briefOf(card, k.facts, k.ids), {
-    ask: k.writer, cost: (c) => { k.cost += c; },
+    ask, cost: (c) => { k.cost += c; },
     keep: (e) => fs.appendFileSync(path.join(k.dir, 'drafts.jsonl'),
       `${JSON.stringify(e)}\n`) }, files, faults);
   if (got.faults) return got;
@@ -112,7 +114,7 @@ async function fresh(card, k, d, paid, fix, forced) {
   const faults = w.faults ?? recordFaults(w.record, w.prompt);
   if (faults.length) {
     k.writer.drop();
-    refuseGate(paid, k.drawn, faults);
+    refuseGate(paid, k.drawn, faults, [k.talks]);
     throw stop(faults);
   }
   writeAtomic(recordPath(k.dir), `${JSON.stringify(w.record,
