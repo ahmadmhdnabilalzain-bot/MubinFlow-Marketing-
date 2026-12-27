@@ -51,8 +51,8 @@ const versionNow = (file, step) => (readOrder(file).records ?? [])
 
 /** A ruling against the picture buys a new picture where one is left,
  * told the ruling's words; with none left, nothing comes of it. */
-const ruledAct = (ctx) => onNewWork(() => versionNow(ctx.file, ctx.step),
-  async (order) => {
+const ruledAct = (ctx) => Object.assign(onNewWork(() => versionNow(
+  ctx.file, ctx.step), async (order) => {
     const now = readOrder(ctx.file);
     // looked for once more right before the act: held, nothing bought
     if (fileGone(ctx.file, ctx.step, ctx.made, ctx.jobNumber)) return LATER;
@@ -62,7 +62,13 @@ const ruledAct = (ctx) => onNewWork(() => versionNow(ctx.file, ctx.step),
       await remake({ ...ctx, order: now }, [order]);
     } else await filePhoto(ctx);
     return 'A new picture is made on the ruling.';
-  }, { free: true });
+  }, { free: true }), {
+  // no make left and no photo of the client's: the step's row says how it
+  // is freed, and nothing is tried meanwhile
+  idle: () => (makeLeft(readOrder(ctx.file), ctx.step, ctx.deps)
+    || photoWaits(ctx.file, ctx.step, ctx.jobNumber) ? ''
+    : 'No make is left and no photo of the client\'s waits.'),
+});
 
 /** The director refuses the picture made on the ruling: the ruling is not
  * met, whatever was filed as done when it was made. The talk as it is. */
