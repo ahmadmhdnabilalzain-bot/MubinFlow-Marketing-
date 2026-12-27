@@ -5,13 +5,14 @@
 // held: the agency is told why, and the seat judges it again each day
 // until it passes, when the piece is released to the client.
 import { hoursSince } from "./social-order-rules";
+import { delayKey, delayOver, tellWithTeam } from "./stops";
 import {
-  keepStory, save, show, slots, tell, type Ctx,
+  keepStory, save, show, tell, type Ctx,
 } from "./social-order-ctx";
-import { makingLine, socialLine } from "./social-order-lines";
+import { makingLine } from "./social-order-lines";
 import { closeRows, stopAsked, stoppedSince } from "./order-held";
 import {
-  endChange, endedByStop, heldAnswered, raiseHeld,
+  endChange, endedByStop, heldAnswered, piecePassed, raiseHeld,
 } from "./social-order-held";
 import { calendarize } from "./social-month";
 import { captionFaults } from "./social-caption-gate";
@@ -35,6 +36,7 @@ const SEAT = "account-manager";
 export const plain = (p: SocialPiece): SocialPiece => ({ id: p.id, kind: p.kind,
   platform: p.platform, day: p.day, caption: { ...p.caption },
   files: [...p.files], standIn: p.standIn,
+  unsent: p.unsent,
   ...(p.film ? { film: { ...p.film } } : {}),
   ...(p.design ? { design: { ...p.design } } : {}),
   ...(p.hashtags ? { hashtags: [...p.hashtags] } : {}),
@@ -104,10 +106,19 @@ const heldVerdict = (a: SeniorAnswer & { ok: false }): Verdict =>
 const queueKey = (c: Ctx, p: PieceState) =>
   `${c.client}/${c.order}/${p.id}/held`;
 
-/** The client is told once. A talk's hold has its alarm; any other
- * hold's reasons go on the agency's queue. */
+const delayed = (c: Ctx, p: PieceState) =>
+  [`social-order:${c.order}`, `post:${p.id}`] as const;
+
+/** The piece came, or will not: its delay matter is over. */
+export const holdOver = (c: Ctx, p: PieceState) =>
+  delayOver(c.e, c.client, ...delayed(c, p));
+
+/** The client is told of the delay once, with no time promised. A
+ * talk's hold has its alarm; any other hold's reasons go on the
+ * agency's queue. */
 export async function tellHold(c: Ctx, p: PieceState) {
-  await tell(c, `${p.id}/hold`, "stage", socialLine("hold", slots(p)));
+  await tellWithTeam(c.e, c.client,
+    await delayKey(c.e, c.client, ...delayed(c, p)), c.at);
   if (p.talkHeld) return;
   if (await c.e.records.get(QUEUE, queueKey(c, p)) !== undefined) return;
   await c.e.records.put(QUEUE, queueKey(c, p), { client: c.client,
@@ -152,6 +163,7 @@ export async function carry(c: Ctx, p: PieceState) {
   }
   if (p.left) await tellLeft(c, p);
   if (p.check === "passed" && p.status === "held") {
+    await holdOver(c, p);
     keepStory(c.rec, p);
     // the month is shown whole (4wm); a piece passing after that is
     // shown by itself
@@ -190,6 +202,7 @@ export async function makeFirstSet(c: Ctx, f: SocialFacts):
     await closeRows(c.e, c.client, c.rec.talkHeld ?? [], "the step ran",
       c.at);
     delete c.rec.talkHeld;
+    await piecePassed(c, c.rec);
     // the picture pipe (4vy): two ports, off unless the ports carry them
     const pipe = (c.p as { pipe?: PicturePipe }).pipe;
     let set = made.pieces;
@@ -269,7 +282,11 @@ export async function releaseHeld(c: Ctx, again: {
  * that does pass closes its rows. */
 async function stoppedBeforePass(c: Ctx, p: PieceState,
   made: Partial<SocialPiece>): Promise<boolean> {
-  if (!p.talkHeld) return false;
+  // answered rows whose note was used up end with the piece's own pass
+  if (!p.talkHeld) {
+    await piecePassed(c, p);
+    return false;
+  }
   const rec = { held: p.talkHeld };
   if (await stoppedSince(c.e, c.client, rec, c.at,
     async (said) => c.p.release?.(c.client, c.order, said))) {
@@ -283,6 +300,7 @@ async function stoppedBeforePass(c: Ctx, p: PieceState,
   }
   await closeRows(c.e, c.client, p.talkHeld, "the piece passed", c.at);
   delete p.talkHeld;
+  await piecePassed(c, p);
   if (p.before) delete p.awaitsYes;
   delete p.before;
   return false;
@@ -299,6 +317,7 @@ async function rejudge(c: Ctx, p: PieceState) {
   }
   if (await stoppedBeforePass(c, p, a.piece ?? {})) return;
   Object.assign(p, a.piece ?? {}, { check: "passed" });
+  await holdOver(c, p);
   keepStory(c.rec, p);
   if (c.rec.making?.shownAt) await show(c, p);
   const q = await c.e.records.get<object>(QUEUE, queueKey(c, p));

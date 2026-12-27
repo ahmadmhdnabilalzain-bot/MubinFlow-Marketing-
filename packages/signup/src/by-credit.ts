@@ -2,6 +2,7 @@
 // at once, the only path to paid besides the verified event (LEDGER
 // 4qx); no person can reach it. The money was taken with the study
 // fee, so the credit is its payment on record.
+import { servicesOf } from "./list-door";
 import { finishPaid } from "./callback";
 import type { Order } from "./book";
 import type { FlowDeps } from "./flow";
@@ -38,7 +39,7 @@ export const settleCovered = (d: FlowDeps) =>
 export async function stillOwed(d: FlowDeps, o: Order):
 Promise<{ code: string; message: string; short?: number;
   missing?: string[] } | undefined> {
-  const services = o.service ? [o.service] : o.orderedServices;
+  const services = servicesOf(o) as typeof o.orderedServices;
   const wait = await d.readyToPay?.(o.client, o);
   if (typeof wait === "string") {
     return { code: "form-not-filled", message: wait };

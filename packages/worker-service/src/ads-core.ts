@@ -15,6 +15,7 @@ import type {
 import * as say from "./ads-order-texts";
 import { adsLine } from "./ads-lines";
 import { forecastPlan } from "./ads-forecast";
+import type { AdsAsk } from "./ads-asks";
 
 export const ORDERS = "ads-order-config";
 export const COLL = "ads-order";
@@ -29,8 +30,9 @@ export const PLAN_DAYS = 30;
 export type AdsOrderRecord = { paid: true; paidAt: string;
   event?: string; closed?: boolean };
 
-export type AdsStep = "link" | "plan" | "creatives" | "build" | "money"
-  | "launch" | "running";
+export const ADS_STEPS = ["link", "plan", "creatives", "build", "money",
+  "launch", "running"] as const;
+export type AdsStep = (typeof ADS_STEPS)[number];
 export type CreativeState = { creative: AdsCreative; shownAt: string;
   status: "shown" | "approved" | "rewriting";
   how?: "client-signed-in" | "silence"; rounds: number;
@@ -75,6 +77,16 @@ export type AdsState = { step: AdsStep; since: string;
   agreed?: Partial<Record<AdsPlatform, { aed: number; at: string }>>;
   /** The prints a build was sent with, until it is recorded. */
   building?: Partial<Record<AdsPlatform, string>>;
+  /** The client's support entries already on the order's row, and when a
+   * manager paused on their word: nothing is started after it. */
+  wrote?: string[];
+  clientStop?: string;
+  /** The first day of a campaign whose days were moved at its start. */
+  starts?: Partial<Record<AdsPlatform, string>>;
+  /** The plan the campaigns were built for, and its first day then. */
+  builtFor?: { plan: string; start: string };
+  /** The askings of the maker and writers that brought nothing. */
+  asks?: Record<string, AdsAsk>;
   remakes?: Partial<Record<AdsPlatform, number>>;
   /** How often the money is asked again for changed files. */
   moneyAgain?: number;
@@ -89,6 +101,8 @@ export type AdsState = { step: AdsStep; since: string;
    * often without an answer, and the answer. */
   bids?: Record<string, { key: string; mark: string; tries: number;
     at?: string;
+    /** Since when the seat has given no answer, and how often. */
+    silent?: { since: string; n: number };
     said?: { aed: number; why: string } }>;
   held: Record<string, string[]>;
   /** When each step was passed; only steps passed while watched. */
@@ -105,6 +119,13 @@ export const fresh = (at: string): AdsState => ({ step: "link", since: at,
 export type AdsRun = { e: JobEnv; p: AdsPorts; client: string;
   order: string; at: string; cfg: AdsConfig & { form: MarketingAdsForm };
   s: AdsState };
+
+/** The first of a launched campaign's days: the plan's own, the day it
+ * began where that was earlier, or the day its dates were moved to. */
+export function firstDay(s: AdsState, x: AdsPlatform): string {
+  const began = gulfDate(s.launched[x]!.at), start = s.plan!.startDate;
+  return s.starts?.[x] ?? (began < start ? began : start);
+}
 
 /** Dates a step passed now: not one already behind the step the order
  * stood at (`began`), nor a later one whose result was there already
@@ -163,11 +184,21 @@ export function makePlan(order: string, form: MarketingAdsForm,
     forecast: forecastPlan(plan, at) };
 }
 
+/** Whether the client is what the order waits for: never while a step of
+ * our side is open, so silence closes no order for our own fault. */
+function owedByClient(s: AdsState | undefined): boolean {
+  const step = s?.step ?? "link";
+  if (step === "link") return !s?.asks?.link;
+  if (step === "money") return !!s!.moneyAsked && !s!.money;
+  return step === "creatives" && !!s!.link && !s!.asks?.make
+    && Object.values(s!.creatives).some((c) => c.status === "shown");
+}
+
 /** What the scheduler's order rules read of an ads order (the shape of
- * `OrderFacts`): it waits on the client at the link, creatives and money
- * steps; `since` is when the present step began. The reminder every 24
- * hours, the 7-day question and the 30-day close follow from these facts
- * once the host joins this watch with `combineWatches`. */
+ * `OrderFacts`): it waits on the client at the link, at ads shown and at
+ * the money asked; `since` is when the present step began. The reminder
+ * every 24 hours, the 7-day question and the 30-day close follow from
+ * these facts once the host joins this watch with `combineWatches`. */
 export function adsOrderWatch(records: ServiceRecords,
   orders: (client: string) => Promise<string[]>) {
   const OWES: Record<string, say.Words> = {
@@ -183,8 +214,7 @@ export function adsOrderWatch(records: ServiceRecords,
         if (!rec || rec.closed) continue;
         const s = await records.get<AdsState>(COLL, key);
         const step = s?.step ?? "link", since = s?.since ?? rec.paidAt;
-        const waits = step === "link" || step === "creatives"
-          || step === "money";
+        const waits = owedByClient(s);
         out.push({ order, paid: true, waiting: waits,
           ...(waits ? { owes: OWES[step]! } : {}), waitingSince: since,
           lastClientActionAt: s?.lastClientAt ?? since,

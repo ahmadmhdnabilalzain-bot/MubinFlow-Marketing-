@@ -47,10 +47,15 @@ export const limited = (args) => args.flatMap((a) => a === '--test'
  * the exit code once the folder is gone. The name is short, because a
  * browser puts a socket inside it and socket paths are limited. */
 export function withTmp(cmd, args, { base = os.tmpdir(), env = process.env,
-  stdio = 'inherit' } = {}) {
+  stdio = 'inherit', test = false } = {}) {
   const dir = fs.mkdtempSync(path.join(base, 'mf-'));
   // paid records stay in this folder too, never the home folder's
-  const child = spawn(cmd, args, { stdio, env: { ...env, TMPDIR: dir,
+  // and a test run's spend lines, also from a child that dropped the
+  // test runner's own mark: never the checkout's spend/
+  const spend = test ? { MF_SPEND_ROOT: env.MF_SPEND_ROOT
+    ?? path.join(dir, 'spend') } : {};
+  const child = spawn(cmd, args, { stdio, env: { ...env, ...spend,
+    TMPDIR: dir,
     MARKETING_PAID_JOBS: env.MARKETING_PAID_JOBS
       ?? path.join(dir, 'paid-jobs') } });
   const pass = (s) => child.kill(s);
@@ -72,7 +77,7 @@ export function withTmp(cmd, args, { base = os.tmpdir(), env = process.env,
 export async function checked(cmd, args, { root = ROOT, ...opts } = {}) {
   const held = args.some((a) => TEST_RUN.test(a));
   const before = held ? dirty(root) : new Map();
-  const code = await withTmp(cmd, args, opts);
+  const code = await withTmp(cmd, args, { ...opts, test: held });
   const after = held ? dirty(root) : new Map();
   const changed = [...new Set([...before.keys(), ...after.keys()])]
     .filter((n) => before.get(n) !== after.get(n));

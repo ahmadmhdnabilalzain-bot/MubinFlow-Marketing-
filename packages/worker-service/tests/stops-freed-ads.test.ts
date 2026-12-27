@@ -25,9 +25,9 @@ describe("a click cap asked twice and never given", () => {
   it("has one row; done asks once more, then a new row", async () => {
     const r = rig({ form: structuredClone(form), writes: ["youtube"] });
     r.st.linked = [own("youtube")];
-    const asked = vi.fn(async (): Promise<{ aed: number; why: string }> => {
-      throw new Error("no answer");
-    });
+    // an answer that cannot be used: a seat that gives none is asked on
+    // the clock instead, and uses no try (ads-bid-silent.test.ts)
+    const asked = vi.fn(async () => ({ aed: 0, why: "" }));
     r.ports.bid = asked;
     await r.pay();
     for (let h = 0; h < 8; h++) await r.tick(at(h));

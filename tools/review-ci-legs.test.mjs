@@ -26,7 +26,7 @@ test('every test file is in exactly one job', () => {
 });
 
 test('every kill walk runs in the kill job, one file at a time', () => {
-  const walk = /^(killCases|killTests|releaseKill)\(/m;
+  const walk = /^(killCases|killTests|releaseKill|yesCases)\(/m;
   const walks = toolsTests().filter((f) => walk.test(fs.readFileSync(
     new URL(`../${f}`, import.meta.url), 'utf8')));
   assert.ok(walks.length > 40, `${walks.length} walks found`);

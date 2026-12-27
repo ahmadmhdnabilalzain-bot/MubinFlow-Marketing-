@@ -60,6 +60,8 @@ export type SocialPiece = {
   files: string[];
   /** True when a labelled stand-in is in place of a made picture. */
   standIn: boolean;
+  /** Its stand-in cost nothing: the ask never left. */
+  unsent?: boolean | undefined;
   /** A reel or a story only: its film, or why it was not made. */
   film?: PieceFilm;
   /** A post only: the design the step laid, or why it did not. */
@@ -88,7 +90,11 @@ export type SocialPiece = {
   timeSource?: "account-insights" | "default";
 };
 
-export type PieceStatus = "held" | "waiting" | "revising" | "approved";
+export const PIECE_STATUSES = ["held", "waiting", "revising",
+  "approved"] as const;
+export type PieceStatus = (typeof PIECE_STATUSES)[number];
+export const PIECE_CHECKS = ["todo", "passed", "returned", "script",
+  "unprepared"] as const;
 
 /** A piece and where it stands with the client. */
 export type PieceState = SocialPiece & { status: PieceStatus;
@@ -97,6 +103,10 @@ export type PieceState = SocialPiece & { status: PieceStatus;
   told?: number | null; from?: string | undefined;
   /** The piece as it was before the change now asked for. */
   before?: PieceState;
+  /** The change now asked is our team's: its words are ours. */
+  ours?: true;
+  /** The films of this piece sent back to their maker by our team. */
+  teamAsked?: string[];
   /** A change was asked and ended: only the client's yes approves. */
   awaitsYes?: true;
   /** The act that asked for that change. */
@@ -110,10 +120,11 @@ export type PieceState = SocialPiece & { status: PieceStatus;
   /** Where the first set's check stands: not yet judged, passed, or
    * returned by the senior seat (held, with its reasons). A piece is
    * kept as it is made, so a crash and a retry never remake it. */
-  check?: "todo" | "passed" | "returned" | "script"
-    | "unprepared";
+  check?: (typeof PIECE_CHECKS)[number];
   reasons?: string[]; checkedAt?: string;
   /** The alarms of the talk that holds it, until answered. */
+  /** Makes of this piece that bought a picture (three at most). */
+  bought?: number | undefined;
   talkHeld?: OrderRecord["held"];
   /** What we answered to the client's comments on this piece (4zh). */
   answers?: Words[];
@@ -127,6 +138,8 @@ export type ScriptState = { text: Words;
   status: "open" | "approved"; openedAt: string; deadline: string;
   by?: "client" | "edited" | "silence"; approvedAt?: string;
   edits: number;
+  /** When its video's making last threw: held on our side till made. */
+  failed?: string;
   /** The window the client was told for it (promise.ts). */
   told?: number | null; from?: string | undefined;
   /** Why the last edit was returned, in words, until it is replaced. */

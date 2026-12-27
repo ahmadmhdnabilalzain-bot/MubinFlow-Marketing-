@@ -7,6 +7,7 @@ import { DESK, PHONE } from "../../contract/src/site-widths.mjs";
 import type { MarketingFiles } from "@payroll/marketing/marketing";
 import { chromium, type Browser, type Page } from "playwright-core";
 import { findChromium } from "./chromium";
+import { launchQuiet } from "./quiet-build.mjs";
 import { type GuardOptions } from "./guard";
 import { type Net } from "./net";
 import type { Door } from "./proxy";
@@ -71,7 +72,7 @@ export async function window(browser: Browser, view: MarketingSiteView) {
 export async function launch(o: SiteLookOptions, door: Door) {
   const exe = o.chromium ?? findChromium();
   if (!exe) throw new Failed("no Chromium was found on this machine");
-  return chromium.launch({ executablePath: exe,
+  return launchQuiet(chromium, { executablePath: exe,
     args: lock(door.address) });
 }
 
@@ -93,6 +94,11 @@ export async function load(page: Page, url: string, net: Net, ms: number) {
     throw new Failed(`the page did not load: ${String(
       (e as Error).message).split("\n")[0]}`.slice(0, 300));
   }
+  // the door's own 403 comes back as a page in some builds: its reason is
+  // the answer, never "behind a sign-in"
+  const shut = status === 403
+    ? net.refused.get(new URL(page.url()).hostname.toLowerCase()) : undefined;
+  if (shut !== undefined) throw new Refused(shut);
   await page.waitForLoadState("networkidle", { timeout: 4000 })
     .catch(() => undefined);
   return status;

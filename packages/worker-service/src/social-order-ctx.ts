@@ -7,6 +7,7 @@ import { queueClientMessage } from "./client-messages";
 import type { JobEnv, JobRan } from "./jobs";
 import type { JobRow } from "./jobs-table";
 import { isSocialClosed, SOCIAL_ORDER } from "./social-order-close";
+import { nextFreeSlot, slotOn } from "./social-calendar";
 import { socialLine, type Words } from "./social-order-lines";
 import type {
   PieceState, SocialOrderPorts, SocialPiece, SocialRecord,
@@ -24,6 +25,7 @@ export type Kept = SocialRecord & { stories?: SocialPiece[] };
 export const storyOf = (p: SocialPiece): SocialPiece => ({
   id: `${p.id}-story`, kind: "story", platform: p.platform, day: p.day,
   caption: { ...p.caption }, files: [...p.files], standIn: p.standIn,
+  unsent: p.unsent,
   ...(p.time ? { time: p.time } : {}),
   ...(p.storyAt ? { publishAt: p.storyAt } : {}),
   ...(p.film ? { film: { ...p.film } } : {}) });
@@ -42,7 +44,9 @@ export type Ctx = { e: JobEnv; p: SocialOrderPorts; row: JobRow;
   window: MarketingSilenceWindow; hours: number | null;
   /** True when the setting could not be read on this tick: nothing
    * that states a window is sent until it can. */
-  unread: boolean };
+  unread: boolean;
+  /** Pieces go to the client one at a time. */
+  oneByOne?: boolean };
 
 export const tell = (c: Ctx, key: string, kind: string, w: Words,
   link?: string) => queueClientMessage(c.e, { client: c.client,
@@ -96,9 +100,21 @@ export const slots = (p: PieceState) =>
 export const previewOf = (c: Ctx, p: PieceState) =>
   `/client/chat?piece=${c.order}/${p.id}`;
 
+/** The day the client is shown is the day the post is booked for: it
+ * has that day's slot, and one new day when that slot has passed. */
+export function booked(c: Ctx, p: PieceState) {
+  if (!p.publishAt) Object.assign(p, slotOn(p,
+    c.rec.pieces.indexOf(p), c.rec.best));
+  if (Date.parse(p.publishAt!) > Date.parse(c.at)) return;
+  Object.assign(p, nextFreeSlot(p, c.rec.pieces, c.at, c.rec.best),
+    { moved: (p.moved ?? 0) + 1 });
+  keepStory(c.rec, p);
+}
+
 /** Shows a piece to the client: the preview mail, at once (4ry). */
 export async function show(c: Ctx, p: PieceState, line?: Line) {
   if (p.standIn) return;
+  booked(c, p);
   p.status = "waiting"; p.shownAt = c.at; p.reminded = false;
   delete p.told;
   delete p.from;

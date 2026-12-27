@@ -88,9 +88,10 @@ const bought = (order, step) => Math.max(roundOf(order, step), 1
 
 /** True while one more picture may be bought (make-count.mjs). */
 export const makeLeft = (order, step, deps) => Boolean(deps.make)
-  && !makeSpent(order, step);
-export const makeSpent = (order, step) => bought(order, step)
-  >= mostMakes(talksOn(order, step));
+  && !makeSpent(order, step, deps.extra);
+/** `extra`: buys a person has released on top of the order's own. */
+export const makeSpent = (order, step, extra = 0) => bought(order, step)
+  >= mostMakes(talksOn(order, step)) + extra;
 /** True once the two normal makes are bought, releases aside. */
 export const normalSpent = (order, step) => bought(order, step) >= 2;
 

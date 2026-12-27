@@ -4,17 +4,16 @@
 // is shown as its script first and made only once that is approved
 // (4xa); no step waits on a clock.
 import { runSlot } from "./jobs";
-import { save, show, tell, type Ctx } from "./social-order-ctx";
+import { save, tell, type Ctx } from "./social-order-ctx";
 import { makingLine, socialLine } from "./social-order-lines";
 import { closeRows } from "./order-held";
-import { heldAnswered, raiseHeld } from "./social-order-held";
+import { heldAnswered, piecePassed, raiseHeld }
+  from "./social-order-held";
 import { carry } from "./social-order-make";
 import { makeApproved, planned, tellScript } from "./social-script";
 import type { PieceState, SocialFacts } from "./social-order-types";
 import { settleFirstDay } from "./social-first-day";
-
-const answered = (p: PieceState | undefined) => p === undefined
-  || p.status === "approved" || p.request !== undefined;
+import { madeSoFar, showNext, turnTaken } from "./social-turns";
 
 async function makeOne(c: Ctx, n: number, f: SocialFacts) {
   const comments = c.rec.pieces.flatMap((p) => p.request ?? []);
@@ -32,6 +31,7 @@ async function makeOne(c: Ctx, n: number, f: SocialFacts) {
     message: made.message };
   await closeRows(c.e, c.client, c.rec.talkHeld ?? [], "the step ran", c.at);
   delete c.rec.talkHeld;
+  await piecePassed(c, c.rec);
   const p: PieceState = { ...made.piece, status: "held", stage: "first",
     reminded: false, revised: 0,
     ...planned(made.piece, c.at, c.at) };
@@ -42,14 +42,10 @@ async function makeOne(c: Ctx, n: number, f: SocialFacts) {
   return { ok: true as const };
 }
 
-/** The senior seat's check, then the piece is shown to the owner. */
+/** The senior seat's check, then the piece takes its turn. */
 export async function carryAndShow(c: Ctx, p: PieceState) {
   await carry(c, p);
-  if (p.check === "passed" && p.status === "held") {
-    // a video made again is a new message, not the first one repeated
-    await show(c, p, p.revised > 0 ? "revised" : "preview");
-    await save(c);
-  }
+  await showNext(c);
 }
 
 /** A piece made and kept whose check never ended (the seat failed)
@@ -70,12 +66,14 @@ export async function checkMade(c: Ctx, take = carryAndShow) {
 /** Makes each video whose script the owner approved, then shows it. */
 export const makeScripted = (c: Ctx) => makeApproved(c, carryAndShow);
 
-/** Makes the next piece when the last one has the owner's word. With
- * no one-piece maker the order waits: it is never made in bulk. */
+/** Makes the next piece once the client's word is in on every piece
+ * shown. With no one-piece maker the order waits: it is never made in
+ * bulk. */
 export async function makeNextPiece(c: Ctx, f: SocialFacts) {
-  const n = c.rec.pieces.length;
+  await showNext(c);
+  const n = madeSoFar(c);
   const { count } = f;
-  if (n >= count || !answered(c.rec.pieces[n - 1]) || !c.p.makeNext) return;
+  if (n >= count || turnTaken(c.rec.pieces) || !c.p.makeNext) return;
   if (c.rec.talkHeld && !await heldAnswered(c, c.rec, () => save(c))) return;
   if (n === 0) await tell(c, "making", "stage",
     makingLine(f, count));

@@ -178,6 +178,7 @@ export {
 } from "./social-load";
 export type { Cap } from "./social-first-day";
 export type { Capacity } from "./social-window";
+export { adsClientWrote, adsWroteSubject } from "./ads-client-wrote";
 export { MONTH_MAX_RUNS, maxRunsFor, expectedRuns, worstRuns, PACKAGE_2_PIECES }
   from "./month-runs";
 export { cleanDisk, diskCleanJob, planClean, CLEAN_DEFAULTS }
@@ -212,3 +213,4 @@ export { BASELINE_DAYS, crisisBaseline, recordedNegative }
   from "./ads-crisis-signals";
 export type { AdsFilled, AdsTakeBack } from "./ads-talk";
 export { jobNorm, orderJobNames } from "./job-names";
+export { answersOf } from "./order-held";

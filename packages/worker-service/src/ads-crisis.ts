@@ -62,6 +62,8 @@ export type CrisisDeps = {
   voice?(m: AdsInbound): SpikeVoice | undefined;
   /** The post or page a comment sits on: the cause key. */
   subject?(m: AdsInbound): string;
+  /** Platforms of `on` whose comments cannot be read at all. */
+  blind?(on: AdsPlatform[]): AdsPlatform[];
 };
 
 export type CrisisState = { alarms: SpikeAlarm[];
@@ -325,7 +327,12 @@ async function one(e: JobEnv, p: AdsPorts, d: CrisisDeps, client: string,
   if (order_s) await syncLaunched(e, client, order, order_s);
   const c: Ctx = { e, p, d, client, order, at, s,
     ...(order_s ? { order_s } : {}) };
-  return pass(c, cfg.form.platforms.map((x) => x.platform));
+  const on = cfg.form.platforms.map((x) => x.platform);
+  const ran = await pass(c, on);
+  const dark = d.blind?.(on) ?? [];
+  // an empty inbox nobody can read is never "nothing found"
+  return dark.length > 0 && ran.state === "done" ? { ...ran, state: "held",
+    why: `cannot see the comments on ${dark.join(", ")}` } : ran;
 }
 
 /** Watches every open ads order of a client for a comment crisis. */

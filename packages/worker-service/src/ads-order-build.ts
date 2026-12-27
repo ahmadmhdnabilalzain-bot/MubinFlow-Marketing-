@@ -1,7 +1,7 @@
 // The ads order's campaigns: each built paused, what only the client
 // can mend, days that pass, and a regulated business's release.
 import { createHash } from "node:crypto";
-import { mendWords } from "./ads-mend-words";
+import { endedTeamWords, mendWords } from "./ads-mend-words";
 import { clearMatter, fileMatter, TEAM_MATTERS } from "./team-matter";
 import {
   addDays, COLL, gulfDate, makePlan, MAX_TRIES, tell, type AdsRetired,
@@ -11,6 +11,8 @@ import { printOf } from "./ads-mark";
 import * as say from "./ads-order-texts";
 import { type AdsMend, type AdsPlatform } from "./ads-ports";
 import { settle, switchBuilt, want } from "./ads-switch";
+import { heard } from "./ads-asks";
+import { dropAsks, sent } from "./ads-build-send";
 import type { AdsGo } from "./ads-order-plan";
 
 /** Every platform's campaign is built paused; a platform with no writer
@@ -22,8 +24,9 @@ export async function build(r: AdsRun): Promise<AdsGo> {
     return "wait";
   }
   delete r.s.held.release;
+  await dropAsks(r);
   for (const pp of r.s.plan!.platforms) {
-    const x = pp.platform, want = printOf(r.s, x);
+    const x = pp.platform, want = printOf(r.s, x), place = `build-${x}`;
     const had = r.s.built[x];
     if (had && want !== undefined && had.print !== want
       && !r.s.launched[x]) await stale(r, x, had.campaignId);
@@ -44,27 +47,23 @@ export async function build(r: AdsRun): Promise<AdsGo> {
       + "platform yet"]; waiting = true; continue; }
     const cut = r.s.building?.[x];
     if (cut !== undefined && cut !== want) await stale(r, x);
-    if (want !== undefined) {
-      // kept before anything is sent: a run that dies leaves its trace
-      (r.s.building ??= {})[x] = want;
-      await r.e.records.put(COLL, `${r.client}/${r.order}`, r.s);
+    if (want !== undefined) (r.s.building ??= {})[x] = want;
+    const a = await sent(r, w, pp);
+    if (!a) {
+      r.s.held[x] = ["the campaign's build waits for an answer"];
+      waiting = true;
+      continue;
     }
-    const n = r.s.remakes?.[x];
-    const a = await w.build(r.client, r.order, { ...pp,
-      ...(n ? { remake: n } : {}),
-      startDate: r.s.plan!.startDate, accountRef: r.s.linked.find((l) =>
-        l.platform === pp.platform && l.accountId === pp.adAccountId)
-        ?.adAccountId ?? "" }, Object.values(r.s.creatives)
-      .filter((c) => c.creative.platform === x).map((c) => ({
-        ...c.creative, ...(c.print ? { print: c.print } : {}) })));
     if (!a.ok) {
       r.s.held[pp.platform] = [a.why]; waiting = true;
       if (a.retry) delete r.s.building?.[x];
       if (a.mend === "ended") { await renew(r, pp.platform); break; }
       const n = `build-${pp.platform}`;
       const tries = r.s.failures[n] = (r.s.failures[n] ?? 0) + 1;
-      if (!a.retry || tries >= MAX_TRIES) await askToMend(r, pp.platform,
-        a.mend ?? "other", a.why);
+      if (a.mend === "unknown") await tellMend(r, x, "unknown");
+      else if (!a.retry || tries >= MAX_TRIES) {
+        await askToMend(r, pp.platform, a.mend ?? "other", a.why);
+      }
       continue;
     }
     const b = a.built;
@@ -81,6 +80,9 @@ export async function build(r: AdsRun): Promise<AdsGo> {
   return waiting ? "wait" : "next";
 }
 
+const tellMend = (r: AdsRun, x: AdsPlatform, mend: AdsMend) =>
+  tell(r, `mend/${r.s.plan!.id}/${x}/${mend}`, mendWords(x, mend));
+
 const MENDS: AdsMend[] = ["words", "uae", "currency", "timezone",
   "refused", "unknown", "goal", "media", "site", "long", "account",
   "other"];
@@ -89,11 +91,19 @@ const MENDS: AdsMend[] = ["words", "uae", "currency", "timezone",
  * words, and put on the team's queue. */
 async function askToMend(r: AdsRun, x: AdsPlatform, mend: AdsMend,
   why = "") {
-  await tell(r, `mend/${r.s.plan!.id}/${x}/${mend}`,
-    mendWords(x, mend));
+  await tellMend(r, x, mend);
   await fileMatter(r.e, `${r.client}/${r.order}/ads-${x}/${mend}`,
     { client: r.client, order: r.order, kind: "ads-held", at: r.at,
       reasons: [mendWords(x, mend).en, ...(why ? [why] : [])] });
+}
+
+/** The team plans these days anew: said once, with its row. */
+async function teamPlans(r: AdsRun, x: AdsPlatform) {
+  const words = endedTeamWords(x);
+  await tell(r, `mend/${r.s.plan!.id}/${x}/ended-team`, words);
+  await fileMatter(r.e, `${r.client}/${r.order}/ads-${x}/ended`,
+    { client: r.client, order: r.order, kind: "ads-held", at: r.at,
+      reasons: [words.en] });
 }
 
 /** A platform that is built has nothing left to mend. */
@@ -110,6 +120,8 @@ async function stale(r: AdsRun, x: AdsPlatform, id?: string) {
   const n = (r.s.remakes ??= {})[x] = (r.s.remakes[x] ?? 0) + 1;
   delete r.s.built[x];
   delete r.s.building?.[x];
+  // other bytes make another campaign: the old one's asking is over
+  await heard(r, `build-${x}`);
   if (id === undefined) {
     return staleRow(r, x, n, `A paused ${x} campaign of order ${r.order} `
       + "may have been made that holds an earlier picture or film. It is "
@@ -155,8 +167,11 @@ export const retire = (r: AdsRun, campaignId: string) => want(r.e, r.client,
  * tomorrow, the campaigns made again and the sum asked for again. With a
  * platform already running, the team takes it up instead. */
 export async function renew(r: AdsRun, x: AdsPlatform) {
+  // another platform runs (this one may only have been tried): nothing
+  // here plans anew, so no ask is promised
+  if (Object.keys(r.s.launched).some((y) => y !== x)) return teamPlans(r, x);
+  if (r.s.launched[x]) return teamPlans(r, x);
   await askToMend(r, x, "ended");
-  if (Object.keys(r.s.launched).length > 0) return;
   const old = r.s.plan!, no = (r.s.planNo ?? 1) + 1;
   const next = makePlan(r.order, r.cfg.form, r.s.linked,
     addDays(gulfDate(r.at), 1), r.at, no);

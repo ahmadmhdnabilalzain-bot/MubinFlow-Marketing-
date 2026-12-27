@@ -30,7 +30,9 @@ export default async function probe() {
     return { text, costUsd: 0, model: q.model };
   });
   const ctx = { ask, jobNumber: 'J-1', jobsRoot: path.join(dir, 'jobs') };
-  const io = { save: (record) => fs.writeFileSync(kept,
+  fs.writeFileSync(file, '{"orderId":"o-1","records":[]}\n');
+  const io = { home: { rows: file, job: ctx.jobNumber },
+    save: (record) => fs.writeFileSync(kept,
     JSON.stringify(record)),
   ask: counted(async () => `## Home\nSCORE: 60/100\n1. ${tasteCase()
     ? 'The opening feels heavy.' : 'It claims no proof.'}`),

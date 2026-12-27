@@ -146,23 +146,45 @@ export function peopleFrames(i) {
   return run.finally(() => { if (turns.get(key) === run) turns.delete(key); });
 }
 
+// a design the order asks for that fails is a failure: tried again and
+// then held, never sent as the plain picture
+const failed = (why) => new Error(`the design asked for failed: ${why}`);
+/** `make()`, whatever it throws said as a failed design; a file that
+ * cannot be read keeps its own words and its row. */
+const designed = async (make) => {
+  try { return await make(); } catch (e) {
+    throw e?.unreadable || e?.unprepared ? e : failed(String(e?.message ?? e));
+  }
+};
+
+/** `make()`, a failed design tried twice more (its picture is kept, so a
+ * retry buys nothing): `{ got }`, or `{ failed }` with why. Every road
+ * that makes a piece asks through here, so the piece alone is held. */
+export async function pieceMade(make, tries = 3) {
+  try { return { got: await make() }; } catch (e) {
+    if (!/^the design asked for failed/.test(e?.message)) throw e;
+    return tries > 1 ? pieceMade(make, tries - 1) : { failed: e.message };
+  }
+}
+
 /** A post's finished files: designed (through `draw`), or the plain
  * picture. Returns { files, design?, standIn }. */
 export async function finishPost({ id, w, r, dir, draw, layout,
   ...ctx }) {
   const plain = () => { fs.writeFileSync(path.join(dir, `${id}.png`),
     r.bytes); return [`${id}.png`]; };
-  if (!w.design) return { files: plain(), standIn: r.standIn };
+  if (!w.design) return { files: plain(), standIn: r.standIn,
+      unsent: r.unsent };
   if (layout && usesLayout(w)) {
-    const l = await layout({ id, w, art: r.bytes,
-      scenes: r.scenes, dir });
-    return { files: l.files, standIn: r.standIn, design: l.design };
+    const l = await designed(() => layout({ id, w, art: r.bytes,
+      scenes: r.scenes, dir }));
+    return { files: l.files, standIn: r.standIn, unsent: r.unsent,
+      design: l.design };
   }
-  const d = await draw({ id, d: w.design, art: r.bytes, standIn:
-    r.standIn, dir, ...ctx });
-  if (!d.ok) return { files: plain(), standIn: r.standIn,
-    design: { skipped: d.reasons } };
-  return { files: d.files, standIn: r.standIn, design: {
+  const d = await designed(() => draw({ id, d: w.design, art: r.bytes,
+    standIn: r.standIn, dir, ...ctx }));
+  if (!d.ok) throw failed(d.reasons.join('; '));
+  return { files: d.files, standIn: r.standIn, unsent: r.unsent, design: {
     ...d.design, ...(w.design.seed ? { seed: w.design.seed } : {}),
     ...(w.design.people ? { people: r.character ?? true } : {}) } };
 }

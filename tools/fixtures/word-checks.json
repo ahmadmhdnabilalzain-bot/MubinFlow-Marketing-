@@ -28,16 +28,21 @@
     "figures-learning.ts counts a post's words to label its length;",
     "it and order-held.ts read a row's kind from its own name. No",
     "word of a text drops or refuses anything.",
+    "tools/lib/lift-seat.mjs: cuts whole lines of marks code asked a",
+    "review to carry (verdict, version, taste). No word drops a fault.",
     "tools/lib/social-held.mjs: reads this code's own error lines (which",
     "paid file or kept record is not whole); no word of a person's.",
     "tools/lib/lift-seat.mjs: cuts whole lines of marks code asked a",
-    "review to carry (verdict, version, taste). No word drops a fault."
+    "review to carry (verdict, version, taste). No word drops a fault.",
+    "tools/lib/page-seen-retry.mjs: reads the browser's error words to",
+    "try a fresh browser; no word of a page or a person."
   ],
   "files": [
     "packages/marketing/src/marketing/services/figures-learning.ts",
     "packages/worker-service/src/order-held.ts",
     "tools/lib/page-review-talk.mjs",
     "tools/lib/page-seen-code.mjs",
+    "tools/lib/page-seen-retry.mjs",
     "tools/lib/page-seen-states.mjs",
     "tools/lib/social-film-kept.mjs",
     "tools/lib/social-held.mjs",

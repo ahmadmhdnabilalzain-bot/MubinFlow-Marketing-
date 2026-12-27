@@ -1,4 +1,5 @@
 {
+  "tools/lib/change-picture.mjs": ["!makeLeft(order, step, deps)"],
   "packages/marketing/src/marketing/services/toolhost-misc.ts": [
     "if (!t.ok || t.record.state !== \"confirmed\""
   ],
@@ -46,8 +47,6 @@
   ["r.records.length < 1000"],
  "packages/marketing/src/marketing/services/orchestrator-walk.ts":
   ["!== \"went\""],
- "packages/marketing/src/marketing/services/talk-seen.ts":
-  ["if (!got.ok || !got.record.answer) return subject"],
  "packages/marketing/src/marketing/services/toolhost-release.ts":
   ["return id;"],
  "packages/media-gen/src/matte-runpod.ts": ["if (spent >= until)"],
@@ -115,5 +114,7 @@
   ],
  "tools/lib/paid-call.mjs": ["x.failed >= MOST_FAILED"],
  "tools/lib/preview-run.mjs":
-  ["if (no || !mayBuy(k.paid, k.drawn, k.talks())) break;"]
+  ["if (no || !mayBuy(k.paid, k.drawn, k.talks())) break;"],
+  "tools/lib/page-seen-retry.mjs": ["if (n === TRIES)"],
+  "packages/site-look/src/quiet-build.mjs": ["if (n >= TRIES)"]
 }

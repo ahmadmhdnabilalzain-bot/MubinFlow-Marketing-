@@ -8,6 +8,10 @@ import type { SocialPiece } from "./social-order-types";
 /** Why the piece is not whole, or null. No seat can pass what is not
  * there. */
 export function notWhole(p: SocialPiece): string | null {
+  const failed = (p.design as { failed?: string } | undefined)?.failed;
+  if (failed) return failed;
+  // a placeholder is not the picture: its maker did not deliver
+  if (p.standIn) return "the picture is not made: its maker did not deliver";
   const form = formOf(p);
   if (form === "motion" || form === "cinematic") {
     const f = p.film;

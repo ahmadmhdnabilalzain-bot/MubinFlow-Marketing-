@@ -1188,6 +1188,10 @@
   }
  ],
  "noTalk": [
+  {
+   "why": "one reading of a client's change against a closed list of pictures",
+   "files": ["tools/lib/change-picture.mjs"]
+  },
 {
  "why": "the clock asks a talk already filed again; its channel is its row",
  "files": [

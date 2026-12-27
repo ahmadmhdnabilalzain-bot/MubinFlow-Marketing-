@@ -13,6 +13,10 @@ import {
 } from "./ads-switch";
 import { budgetClosed, closedRaise, raisedAfterClose } from "./ads-budget-row";
 import { queueClientMessage } from "./client-messages";
+import { lastUnreadWords } from "./ads-mend-words";
+import { dueAfter } from "./order-held";
+import { PLATFORM_NAMES } from "./platform-names";
+import { clearMatter, fileMatter } from "./team-matter";
 import { adsLine } from "./ads-lines";
 import type { Words } from "./ads-order-texts";
 import type { AdsPlatform, AdsPorts } from "./ads-ports";
@@ -22,8 +26,13 @@ export const CLOSED = "ads-closed";
 export type ClosedRecord = { at: string; paused: AdsPlatform[];
   /** The lowest month's budget seen since the order closed. */
   lowest?: number;
-  /** Platforms read a last time (or given up on after MAX_TRIES). */
-  read?: AdsPlatform[]; tries?: number };
+  /** Platforms read a last time: only those the figures came from. */
+  read?: AdsPlatform[]; tries?: number;
+  /** While some cannot be read: since when, the last try, and whether
+   * the client and the team have been told. */
+  unreadSince?: string; triedAt?: string; told?: true };
+/** How long the missing figures are waited for before it is said. */
+const SAID_AFTER_DAYS = 7;
 
 /** What the client hears when a closed order's ads are paused. */
 export const closedWords = (): Words => adsLine("ads-close.closed");
@@ -76,20 +85,61 @@ export async function pauseClosed(e: JobEnv, p: AdsPorts, client: string,
   return lastRead(e, p, { client, order, at, key, job }, s, done, unread);
 }
 
-/** The last read of a closed order's campaigns, a few tries at most. */
+/** The last read of a closed order's campaigns. One not read is never
+ * written as read: it is tried again on the slow clock for as long as it
+ * takes, and after a week the client is told which figures are missing. */
 async function lastRead(e: JobEnv, p: AdsPorts, w: { client: string;
   order: string; at: string; key: string; job: string }, s: AdsState,
 done: ClosedRecord, unread: AdsPlatform[]): Promise<JobRan> {
-  const ok = await readLast(e, p, w.client, w.order, w.at, s, unread);
+  // the first tries at each pass, then on the slow clock
+  const slow = (done.tries ?? 0) - MAX_TRIES;
+  const waits = slow >= 0 && Date.parse(w.at)
+    - Date.parse(done.triedAt!) < dueAfter(slow) * 60_000;
+  const ok = waits ? []
+    : await readLast(e, p, w.client, w.order, w.at, s, unread);
   done.read = [...(done.read ?? []), ...ok];
   const left = unread.filter((x) => !ok.includes(x));
-  if (left.length > 0) done.tries = (done.tries ?? 0) + 1;
-  const gaveUp = left.length > 0 && (done.tries ?? 0) >= MAX_TRIES;
-  if (gaveUp) done.read.push(...left);
+  const row = `${w.client}/${w.order}/ads-close/unread`;
+  if (left.length === 0) await clearMatter(e, row);
+  else if (!waits) {
+    done.unreadSince ??= w.at;
+    done.triedAt = w.at;
+    done.tries = (done.tries ?? 0) + 1;
+  }
+  // by the third miss the team has its one row; the client hears only
+  // what the closing report lacks, after a week
+  if (left.length > 0 && !done.told && (done.tries ?? 0) >= MAX_TRIES) {
+    await teamRow(e, w, row, `The closed order's last figures from ${
+      names(left)} are not read yet. They are still being tried.`);
+    if (Date.parse(w.at) - Date.parse(done.unreadSince!)
+      >= SAID_AFTER_DAYS * 864e5) {
+      await missing(e, w, left, row);
+      done.told = true;
+    }
+  }
   await e.records.put(CLOSED, w.key, done);
   return { job: w.job, slot: "closed", state: left.length === 0 ? "done"
-    : gaveUp ? "gave-up" : "retrying",
-    ...(gaveUp ? { why: `not read: ${left.join(", ")}` } : {}) };
+    : done.told ? "held" : "retrying",
+    ...(left.length ? { why: `not read yet: ${left.join(", ")}` } : {}) };
+}
+
+const names = (xs: AdsPlatform[]) =>
+  xs.map((x) => PLATFORM_NAMES[x].en).join(", ");
+
+type Closed = { client: string; order: string; at: string };
+
+const teamRow = (e: JobEnv, w: Closed, row: string, why: string) =>
+  fileMatter(e, row, { client: w.client, order: w.order, kind: "ads-held",
+    at: w.at, reasons: [why] });
+
+/** Said plainly, once: which platforms' last figures are missing. */
+async function missing(e: JobEnv, w: Closed, left: AdsPlatform[],
+  row: string) {
+  await queueClientMessage(e, { client: w.client, kind: "stage", at: w.at,
+    key: `ads/${w.order}/closed-unread`, ...lastUnreadWords(names(left)) });
+  await teamRow(e, w, row, `The closed order's last figures from ${
+    names(left)} are not read and the client was told so. Read them in the `
+    + "ad account.");
 }
 
 /** Every closed ads order of a client, paused where it still runs. */

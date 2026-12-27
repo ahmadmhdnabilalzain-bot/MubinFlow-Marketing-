@@ -190,6 +190,12 @@ test('a build two takes of which differ: held, none judged', async () => {
   assert.match(done.message, /cannot say what a visitor sees.*two takes/);
   assert.deepEqual(none, []);
   assert.equal(rows(file).length, 1);
+  // looked at again on the clock, and closed by itself once it can say
+  assert.equal(rows(file)[0].clock, true);
+  fs.writeFileSync(path.join(dir, 'build', 'index.html'), '<meta '
+    + 'charset="utf-8"><h1>Run your brokerage</h1><p>Words.</p>');
+  await run(file, 9, NO);
+  assert.deepEqual(rows(file).filter((r) => /:seen$/.test(r.matter)), []);
 });
 
 /** Weak builds until the manager rules; neither side has confirmed. */

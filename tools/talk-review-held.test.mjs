@@ -10,7 +10,7 @@ import path from 'node:path';
 import { generate } from './lib/gen-loop.mjs';
 import { config, fakeModel, fakeRender, job }
   from './lib/gen-loop-testkit.mjs';
-import { had } from './lib/had-testkit.mjs';
+import { had, lifting } from './lib/had-testkit.mjs';
 import { openRows } from './lib/held-rows.mjs';
 import { jobDir } from './lib/usage.mjs';
 
@@ -46,6 +46,11 @@ for (const how of ['dir', 'job and root']) {
     const got = await run();
     assert.ok(got.content, 'held though both now confirm');
     assert.deepEqual(rows(), []);
+    // no second ruling: the two seats of a "stands" are asked at their own
+    // step, once each
     assert.deepEqual(calls.filter((c) => c.step === 'rule'), []);
+    const lifts = calls.filter((c) => c.step === 'lift');
+    assert.equal(lifts.length, 2);
+    assert.ok(lifts.every((c) => lifting(String(c.task))));
   });
 }

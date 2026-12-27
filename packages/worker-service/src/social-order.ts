@@ -1,4 +1,5 @@
 import { deliveredFault } from "./social-mix-delivered";
+import { makerGaveUp, teamChanges } from "./social-team-change";
 import { roundsOf } from "@payroll/engine/marketing";
 import { isOwnOrder } from "./own-order";
 import { jobFailed, runSlot, type JobEnv, type JobRan } from "./jobs";
@@ -17,13 +18,15 @@ import {
   slots, storyOf, tell, tellShown, type Ctx, type Kept,
 } from "./social-order-ctx";
 import { closeRows } from "./order-held";
-import { endedByStop, heldAnswered, raiseHeld } from "./social-order-held";
+import { endedByStop, heldAnswered, piecePassed, raiseHeld }
+  from "./social-order-held";
 import { waitForYes, yesGiven } from "./social-order-yes";
 import { resumeHeld, tellHold, carry, makeFirstSet, plain, releaseHeld, vetted }
   from "./social-order-make";
 import { buyerSettled } from "./social-order-buyer";
 import { directionSettled } from "./social-direction";
 import { noted, readLeftOver } from "./social-order-comments";
+import { madeSoFar, unanswered } from "./social-turns";
 import { carryAndShow, checkMade, makeNextPiece, makeScripted }
   from "./social-one-by-one";
 import {
@@ -35,7 +38,7 @@ import { freeChange, hoursSince, reminderDue, silenceApproves }
 import { leftOutLine, socialLine } from "./social-order-lines";
 import { noteChange, promised } from "./social-promise";
 import {
-  monthSilence, moveLate, showMonth, startMaking, watchWindow,
+  monthSilence, moveIfLate, moveLate, showMonth, startMaking, watchWindow,
 } from "./social-month";
 import type {
   ClientAct, PieceState, SocialFacts, SocialOrderPorts, SocialPiece,
@@ -74,6 +77,7 @@ async function takeAct(c: Ctx, a: ClientAct) {
     && x.status === "waiting");
   if (!p) await busy(c, a);
   if (p && a.kind === "approve") {
+    await moveIfLate(c, p);
     p.status = "approved"; p.approvedBy = "client";
     p.approvedAt = c.at;
     if (p.awaitsYes) await yesGiven(c, p);
@@ -146,12 +150,31 @@ async function reviseOne(c: Ctx, p: PieceState) {
     + `pass our own review: ${v.reasons.join("; ")}`);
   delete p.left;
   delete p.talkHeld;
+  await piecePassed(c, p);
   delete p.before;
+  // a change our team asked uses none of the client's rounds
+  const ours = p.ours;
+  const used = roundsOf(p.revised) + (ours ? 0 : 1);
   Object.assign(p, next, v.piece, { status: "waiting", stage: "final",
-    revised: roundsOf(p.revised) + 1 });
+    revised: used });
+  if (ours) {
+    delete p.request;
+    delete p.ours;
+  }
   // the change landed: nothing waits on the one that was ended
   delete p.awaitsYes;
+  if (ours) {
+    // a film we changed ourselves goes on the client's yes alone
+    p.awaitsYes = true;
+    await tell(c, `${p.id}/${p.asked}`, "stage",
+      socialLine("ours-changed"));
+  }
   keepStory(c.rec, p);
+  // one at a time, a change released late waits its turn
+  if (c.oneByOne && c.rec.pieces.some((x) => x !== p && unanswered(x))) {
+    p.status = "held";
+    return;
+  }
   await show(c, p);
 }
 
@@ -166,7 +189,8 @@ async function reviseDue(c: Ctx) {
     await save(c);
     const ran = await runSlot(c.e, c.row, c.client,
       `${c.order}:revise:${p.asked ?? ""}`,
-      `social-order:${c.order}:revise:${p.id}:${roundsOf(p.revised)}`, c.at,
+      `social-order:${c.order}:revise:${p.id}:${roundsOf(p.revised)}${
+        p.ours ? `:${p.asked}` : ""}`, c.at,
       c.zone, async () => {
         const held = await reviseOne(c, p);
         await save(c);
@@ -175,6 +199,7 @@ async function reviseDue(c: Ctx) {
           message: held[0]!.why } : { ok: true };
       });
     if (ran) c.out.push(ran);
+    if (ran?.state === "gave-up" && p.ours) await makerGaveUp(c, p);
   }
 }
 
@@ -294,6 +319,7 @@ async function one(c: Ctx) {
   c.unread = rules.unread === true;
   await noteUnread(c.e.records, c.client, c.unread, c.at);
   c.rec.answerHours = answerOf(c);
+  await teamChanges(c);
   if (c.rec.closed || c.rec.done
     || await isSocialClosed(c.e.records, c.client, c.order)) return;
   if (!f.briefConfirmed) return waitsOnClient(c, "intake");
@@ -311,6 +337,7 @@ async function one(c: Ctx) {
     // no silence on the owner's test order, so no message says so
     c.hours = null;
     c.rec.answerHours = null;
+    c.oneByOne = true;
     return oneByOne(c, f, was);
   }
   await startMaking(c, f);
@@ -345,7 +372,7 @@ async function one(c: Ctx) {
 }
 
 /** The owner's test order (4wr): one piece, then the owner's word.
- * No month window, no silence, no slot moves. */
+ * No month window and no silence; a yes after the slot moves it once. */
 async function oneByOne(c: Ctx, f: SocialFacts, was: boolean) {
   await releaseHeld(c, { carry: carryAndShow,
     change: async (p) => { await reviseOne(c, p); } });
@@ -355,7 +382,7 @@ async function oneByOne(c: Ctx, f: SocialFacts, was: boolean) {
   await reviseDue(c);
   await makeNextPiece(c, f);
   await finish(c, was,
-    c.rec.pieces.length >= f.count && allApproved(c));
+    madeSoFar(c) >= f.count && allApproved(c));
 }
 
 /** Keeps the tick's work; delivers once every piece is approved. */

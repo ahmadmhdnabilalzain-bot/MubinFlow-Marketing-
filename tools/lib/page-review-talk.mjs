@@ -136,11 +136,19 @@ export async function buildOfMark(ctx, order, is) {
 export const buildMark = async (ctx, order) =>
   marked(await looked(ctx, newest(order, ctx.file)));
 
+const seenMatter = (jobNumber) => `page-review:${jobNumber}:seen`;
+
+/** The build was looked at: its "cannot say" row is over. */
+export const seenAgain = ({ file, jobNumber }) =>
+  rowGone(file, seenMatter(jobNumber));
+
 /** Held, and the Account Manager told, where a build cannot be read. */
 export function pageCannot({ file, jobNumber }, why) {
   const said = `cannot say what a visitor sees of the build: ${why}`;
-  fileHeld(file, { order: jobNumber, matter: `page-review:${jobNumber}:seen`,
-    seat: MAKER, why: `the page is held: ${said}` });
+  // the clock looks again (10 min, 1 h, then every 6 h); a look that can
+  // say takes the row off (seenAgain)
+  fileHeld(file, { order: jobNumber, matter: seenMatter(jobNumber),
+    seat: MAKER, clock: true, open: true, why: `the page is held: ${said}` });
   return { ok: false, code: 'failed', told: true,
     message: `page review: held: ${said}` };
 }

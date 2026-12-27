@@ -24,6 +24,7 @@ import { rulesOf } from "./silence";
 import type { UnitGate } from "./spend-gate";
 import type { ServicePorts } from "./types";
 import type { SocialRecord } from "./social-order-types";
+import { slotOn } from "./social-calendar";
 
 export const ORDERS = "schedule-order-config";
 
@@ -65,7 +66,9 @@ export interface ScheduleDoors {
   enqueue(u: NewUnit): Promise<unknown>;
   /** The bytes of a file of the content order, by its name; null when
    * it cannot be read. Absent: no piece with files can be sent. */
-  files?: { read(client: string, order: string, name: string):
+  /** `theirs`: the SHA-256 of each file the client attached. */
+  files?: { theirs?(client: string, order: string): Promise<string[]>;
+    read(client: string, order: string, name: string):
     Promise<Uint8Array | null>;
     /** The local path of the file, so a film is sent from disk in
      * pieces and never held whole; when given, it is used for a film. */
@@ -182,7 +185,8 @@ async function content(d: ScheduleDoors, rec: ScheduleOrderRecord,
   if (!sr) return [];
   const { regulated } = await d.socialFacts(client, rec.contentOrder);
   const out: ContentPiece[] = [];
-  for (const p of sr.pieces) {
+  const theirs = await d.files?.theirs?.(client, rec.contentOrder) ?? [];
+  for (const [i, p] of sr.pieces.entries()) {
     if (!(p.status === "waiting" || p.status === "approved")
       || p.shownAt === undefined || !PLATFORMS.has(p.platform)) continue;
     const names = posted(p);
@@ -194,9 +198,11 @@ async function content(d: ScheduleDoors, rec: ScheduleOrderRecord,
     const fingerprint = fault && media.length < names.length
       ? sha([p.caption, p.files]) : contentFingerprint(caption, media);
     const page = `/client/month/${rec.contentOrder}`;
-    out.push({ page, id: p.id, platform: p.platform as ContentPiece["platform"],
+    out.push({ page, theirs, contentOrder: rec.contentOrder,
+      id: p.id, platform: p.platform as ContentPiece["platform"],
       caption, fingerprint, shownAt: p.shownAt, regulated, aiMade: true,
-      ...(p.publishAt ? { publishAt: p.publishAt } : {}),
+      // one on file with a day and no time is read by that day
+      publishAt: p.publishAt ?? slotOn(p, i, sr.best).publishAt,
       aiLabelSet: sendsAiLabel(p.platform), media,
       ...(fault ? { mediaFault: fault } : {}),
       approval: p.approvedBy === "client"

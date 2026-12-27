@@ -92,13 +92,13 @@ describe("a change asked on a built website", () => {
     expect(s.n.made.at(-1)).toContain(WORDS);
   }, 90_000);
 
-  it("refused without end stops at its makes, under one row", async () => {
+  it("refused without end stops at three makes, under one row", async () => {
     const { s, w } = await world();
     s.say.judge = "refuse";
     await w.ask(WORDS);
     for (let i = 0; i < 20; i += 1) await w.tick();
     expect((await w.rounds())[0]!.done).toBe(false);
-    expect(s.n.made.length).toBeLessThanOrEqual(4);
+    expect(s.n.made).toHaveLength(3);
     expect(rowsNow(w).filter((m) => m === "build-review/1"))
       .toHaveLength(1);
   }, 120_000);
