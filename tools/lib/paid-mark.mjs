@@ -7,11 +7,28 @@ const at = new AsyncLocalStorage();
 
 /** Runs `send` with `mark` to be written as its call goes out, and `keep`
  * to be given the job's id the moment an answer names one. Resolves to
- * { got, marked }. */
+ * { got, marked, owed, log }: an answer that names no job leaves its log
+ * line `owed`, for the record, and `log()` to write it once that is kept. */
 export async function marking(mark, send, keep) {
   const slot = { mark, keep, marked: false };
-  const got = await at.run(slot, send);
-  return { got, marked: slot.marked };
+  try {
+    const got = await at.run(slot, send);
+    return { got, marked: slot.marked, owed: slot.owed, log: slot.log };
+  } catch (e) {
+    slot.log?.();
+    throw e;
+  }
+}
+
+/** The gate's line of an answer: `write` logs it at once, unless the answer
+ * is the file of a paid send, which is kept first. */
+export function unlogged(line, write) {
+  const slot = at.getStore();
+  if (!slot?.marked || slot.named) return write();
+  slot.log?.();
+  slot.owed = line;
+  slot.log = AsyncLocalStorage.bind(write);
+  return undefined;
 }
 
 const noting = new AsyncLocalStorage();
@@ -45,7 +62,9 @@ export function answered(status, text, owed) {
   const slot = at.getStore();
   let job;
   try { job = slot?.read?.(status, text); } catch { return; }
-  if (job) slot.keep?.(job, owed?.());
+  if (!job) return;
+  slot.named = true;
+  slot.keep?.(job, owed?.());
 }
 
 /** `send` as it marks its own call: a gate marks itself, any other is

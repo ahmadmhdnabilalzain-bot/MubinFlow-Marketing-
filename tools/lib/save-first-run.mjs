@@ -1,6 +1,7 @@
 // One clean run of one paid kind through the real gate (usage.mjs), over a
 // stand-in fetch, logging every write: `node --import tsx
-// save-first-run.mjs <kind> <root>`. Each send is a SEND line in the log.
+// save-first-run.mjs <kind> <root>`. Each send is a SEND line in the log;
+// `KILL_AT` kills it at that write.
 import fs from 'node:fs';
 import path from 'node:path';
 import './gate-testkit.mjs';
@@ -21,7 +22,8 @@ globalThis.fetch = async (url, o = {}) => {
   return new Response(got.body, { status: got.status, headers: got.headers });
 };
 const { ROADS, seed } = await import('./paid-kill-roads.mjs');
-seed(work);
+// a rerun finds the world as the last run left it
+if (!fs.existsSync(work)) seed(work);
 
 /** The card's and the website's picture: the one image maker. */
 const image = async () => {
@@ -56,7 +58,7 @@ if (kind.startsWith('film')) {
   standInCalls(path.join(jobs, 'internal', 'INT-kill'));
   fileStandIn('Flour on a marble counter', 'happy_wan');
 }
-killAt(work, 0);
+killAt(work, Number(process.env.KILL_AT ?? 0));
 let out = { ok: true };
 try {
   if (kind === 'image') await image();

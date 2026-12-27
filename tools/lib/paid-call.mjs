@@ -137,6 +137,7 @@ const OUTCOME = {
 /** The saved files of a record, or null. An answer with no job id has one
  * file, written whole the moment it came: it is proof on its own. */
 function keptFiles(record, rec) {
+  if (rec.inline) return rec.inline.map((b) => Buffer.from(b, 'base64'));
   if (rec.saved) return savedPaid(record, rec.saved, true);
   return record && rec.unknown ? savedPaid(record, 1) : null;
 }
@@ -144,6 +145,11 @@ function keptFiles(record, rec) {
 /** Files what came, whole. */
 function arrived(x, got, more) {
   if (x.record) {
+    // an answer that owes its log line is kept whole with it, in one write
+    if (more.owed) {
+      x.open.put({ unknown: true, failed: x.failed, owed: more.owed,
+        inline: got.files.map((f) => f.toString('base64')) });
+    }
     savePaid(x.record, got.files);
     x.open.put({ ...more, saved: got.files.length, keepMs: PAID_KEEP_MS });
   }
@@ -176,8 +182,16 @@ async function sendOnce(x, rec) {
     ...clock({}, x.now()), keepMs: PAID_KEEP_MS });
   const out = await marking(() => x.open.put({ unknown: true,
     failed: x.failed }), x.send, named);
-  const sent = out.got;
-  if (sent.state === 'lost' && out.marked) return OUTCOME.lost(x, sent);
+  try {
+    return await came(x, rec, out);
+  } finally {
+    out.log?.();
+  }
+}
+
+/** What a send came to: kept before its answer's line is logged. */
+async function came(x, rec, { got: sent, marked, owed }) {
+  if (sent.state === 'lost' && marked) return OUTCOME.lost(x, sent);
   if (sent.no) {
     const state = sent.state === 'refused' ? 'refused' : 'unsent';
     return OUTCOME[state](x, { ...sent, state,
@@ -187,11 +201,12 @@ async function sendOnce(x, rec) {
     // paid, and there is no job to fetch it from again
     const bad = sent.done.map((f) => badBytes(f, x.kind)).find(Boolean);
     if (bad) return OUTCOME.lost(x, { why: bad });
-    return arrived(x, { state: 'done', files: sent.done }, {});
+    return arrived(x, { state: 'done', files: sent.done },
+      owed ? { owed } : {});
   }
   // sent: the host's sweep looks at it from ten minutes on
-  x.open.put({ job: sent.job, failed: x.failed, ...clock({}, x.now()),
-    keepMs: PAID_KEEP_MS });
+  x.open.put({ job: sent.job, ...(owed && { owed }), failed: x.failed,
+    ...clock({}, x.now()), keepMs: PAID_KEEP_MS });
   return looked(x, sent.job, {});
 }
 
@@ -202,6 +217,9 @@ async function sendOnce(x, rec) {
  * (sent after a release) }. */
 async function ordered(x) {
   let rec = x.open.rec ?? {};
+  // a line a run died owing is booked, once, however the record goes on
+  const at = rec.owed && (rec.home?.dir ?? home()?.dir);
+  if (at) bookOwed(at, rec.owed);
   // one name, one request: another's answer is never served for it
   // (other words collect what was bought and is not filed yet)
   const changed = rec.asked && x.asked && rec.asked !== x.asked;
@@ -221,8 +239,6 @@ async function ordered(x) {
     return { state: 'done', files: kept, units: rec.units, job: rec.job };
   }
   if (rec.job) {
-    const dir = rec.home?.dir ?? home()?.dir;
-    if (rec.owed && dir) bookOwed(dir, rec.owed);
     // the sweep looks when due, and never sends
     if (x.due && x.now() < Date.parse(rec.nextAt)) {
       return { state: 'working' };
