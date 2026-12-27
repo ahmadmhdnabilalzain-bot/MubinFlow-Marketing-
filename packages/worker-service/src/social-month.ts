@@ -5,12 +5,11 @@
 // is not published but moves to the next free slot.
 import { faceAsked } from "./social-order-held";
 import {
-  answerOf, heardAt, keepStory, lineFor, save, tell, type Ctx,
+  answerOf, booked, heardAt, keepStory, lineFor, save, tell, type Ctx,
 } from "./social-order-ctx";
 import { socialLine } from "./social-order-lines";
 import {
-  addDays, type Best, floorOf, gulfDay, gulfInstant, mixOf, planMonth,
-  WINDOWS,
+  floorOf, mixOf, nextFreeSlot, planMonth,
 } from "./social-calendar";
 import { settleFirstDay } from "./social-first-day";
 import { progressOf, queueMonth } from "./social-window";
@@ -108,6 +107,7 @@ export async function showMonth(c: Ctx) {
   if (ready.length === 0 || (!all && Date.parse(c.at)
     < Date.parse(showBy(c)))) return;
   for (const p of ready) {
+    booked(c, p);
     p.status = "waiting"; p.shownAt = c.at; p.reminded = false;
     keepStory(c.rec, p);
   }
@@ -151,42 +151,24 @@ export async function monthSilence(c: Ctx, due: {
     socialLine("month-silence", { count: a, hours: due.window }));
 }
 
-/** The next free slot for a piece after `now`: a window of its
- * platform on a day when that platform has no other post. */
-export function nextFreeSlot(p: PieceState, all: readonly PieceState[],
-  now: string, best?: Best): { day: string; time: string;
-    publishAt: string } {
-  const b = best?.[p.platform];
-  const w = b && b.length >= 2 ? b : WINDOWS[p.platform]
-    ?? WINDOWS["instagram"]!;
-  const used = (d: string) => all.some((x) => x.id !== p.id
-    && x.platform === p.platform && x.day === d);
-  for (let n = 0; n < 60; n++) {
-    const day = addDays(gulfDay(now), n);
-    const t = w.find((x) => Date.parse(gulfInstant(day, x))
-      > Date.parse(now) + HOUR);
-    if (t && !used(day)) return { day, time: t,
-      publishAt: gulfInstant(day, t) };
-  }
-  throw new Error("no free slot in 60 days");
+/** A piece shown and not approved by its slot is not published: it
+ * moves to the next free slot, and the client is told. A yes that comes
+ * after the slot moves it first. One held by us is given its day once,
+ * when it is shown. */
+export async function moveIfLate(c: Ctx, p: PieceState) {
+  if (p.status === "approved" || p.status === "held" || !p.publishAt
+    || Date.parse(p.publishAt) > Date.parse(c.at)) return;
+  const was = p.day;
+  const s = nextFreeSlot(p, c.rec.pieces, c.at, c.rec.best);
+  p.moved = (p.moved ?? 0) + 1;
+  Object.assign(p, s);
+  keepStory(c.rec, p);
+  if (!p.shownAt) return;
+  await tell(c, `${p.id}/moved/${p.moved}`, "stage", socialLine(
+    "slot-moved", { day: was, platform: p.platform, to: s.day,
+      time: s.time }), monthLink(c));
 }
 
-/** A piece not approved by its slot is not published: it moves to the
- * next free slot. The client is told only of a post they were shown: one
- * never made was never theirs to approve. */
 export async function moveLate(c: Ctx) {
-  for (const p of c.rec.pieces) {
-    if (p.status === "approved" || !p.publishAt
-      || Date.parse(p.publishAt) > Date.parse(c.at)) continue;
-    const was = p.day;
-    const s = nextFreeSlot(p, c.rec.pieces, c.at, c.rec.best);
-    p.moved = (p.moved ?? 0) + 1;
-    Object.assign(p, s, { storyAt: new Date(Date.parse(s.publishAt)
-      + 120 * 60_000).toISOString() });
-    keepStory(c.rec, p);
-    if (!p.shownAt) continue;
-    await tell(c, `${p.id}/moved/${p.moved}`, "stage", socialLine(
-      "slot-moved", { day: was, platform: p.platform, to: s.day,
-        time: s.time }), monthLink(c));
-  }
+  for (const p of c.rec.pieces) await moveIfLate(c, p);
 }

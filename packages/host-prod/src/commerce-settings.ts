@@ -9,7 +9,7 @@ import {
 import type { Hours } from "@payroll/marketing-site-booking";
 import { z } from "zod";
 import type { ProdHost } from "./build";
-import { pgRecords } from "./kv";
+import { pgKeyValue, pgRecords } from "./kv";
 
 const Words = z.string().trim().min(1).max(200);
 const Both = z.strictObject({ en: Words, ar: Words });
@@ -63,8 +63,9 @@ Promise<Saved | undefined> {
 }
 
 /** Every client who has a booking page or a shop. */
-export const commerceClients = async (h: ProdHost): Promise<string[]> =>
-  (await records(h).list("commerce-settings")).map((x) => x.key);
+/** By key alone: one client's unreadable settings stop no other's sweep. */
+export const commerceClients = (h: ProdHost): Promise<string[]> =>
+  pgKeyValue(h.db, "svc/commerce-settings", () => h.time.iso()).keys("");
 
 export async function saveSettings(h: ProdHost, client: string,
   input: unknown): Promise<{ ok: true } | { ok: false; field: string }> {

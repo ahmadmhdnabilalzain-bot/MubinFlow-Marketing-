@@ -46,7 +46,11 @@ async function closed() {
 describe("a closed order's figures that cannot be read", () => {
   it("are never written as read, and told after 7 days", async () => {
     const t = await closed();
-    await t.run(DAY * 3, DAY * 9);
+    await t.run(DAY * 3, DAY * 4);
+    // one open row by the third miss, and no word to the client
+    expect(await t.team()).toHaveLength(1);
+    expect(await t.told()).toEqual([]);
+    await t.run(DAY * 4, DAY * 9);
     expect((await t.done())!.read).not.toContain("meta");
     expect(await t.told()).toEqual([]);
     expect(t.net.reads).toBeLessThan(20);
