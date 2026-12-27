@@ -30,6 +30,11 @@ const alive = (pid) => {
     return e.code === 'EPERM';
   }
 };
+// the askings this process has under way: one of its own that is not here
+// ended without an answer, as one of a dead process does
+const under = new Set();
+const underWay = (p) => (p.pid === process.pid ? under.has(p.token)
+  : alive(p.pid));
 const pause = (ms) => new Promise((done) => setTimeout(done, ms));
 
 /** A judge that cannot be reached takes a turn on the same clock: the next
@@ -87,8 +92,8 @@ export async function askRead({ root, order, matter, seat, ask, read, print,
   // the next move: wait for the asking under way, ask, or stop
   const claim = () => change((t) => {
     if (t.pending) {
-      if (alive(t.pending.pid)) return { wait: t.pending.token };
-      // its process died with it: it ended without an answer
+      if (underWay(t.pending)) return { wait: t.pending.token };
+      // it ended without an answer
       t.asks += 1;
       delete t.pending;
     }
@@ -104,13 +109,18 @@ export async function askRead({ root, order, matter, seat, ask, read, print,
       t.wakes += 1;
     } else if (t.asks >= AT_ONCE) return undefined;
     t.pending = { pid: process.pid, token: randomUUID() };
+    under.add(t.pending.token);
     return { token: t.pending.token };
   });
   /** An asking ended: counted only where nothing readable came. */
-  const ended = (token, fn) => change((t) => {
-    if (t.pending?.token === token) delete t.pending;
-    return fn(t);
-  });
+  const ended = (token, fn) => {
+    // over even where the file cannot be written
+    under.delete(token);
+    return change((t) => {
+      if (t.pending?.token === token) delete t.pending;
+      return fn(t);
+    });
+  };
   let why = state()?.why ?? 'no readable answer';
   /** The one row of a judge that cannot be reached. */
   const downRow = () => {
@@ -132,7 +142,7 @@ export async function askRead({ root, order, matter, seat, ask, read, print,
     }
     if (next.wait) {
       while (state()?.pending?.token === next.wait
-        && alive(state().pending.pid)) await pause(50);
+        && underWay(state().pending)) await pause(50);
       const last = state()?.last;
       if (last?.token === next.wait) return readable(read(last.answer));
       why = state()?.why ?? why;
