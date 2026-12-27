@@ -128,6 +128,13 @@ async function eachPlatform(e: JobEnv, client: string, at: string,
     message: bad.join("; ") };
 }
 
+/** What a thrown error says of the run (tools/lib/seat-silence.mjs). */
+function codeOf(x: unknown) {
+  const e = x as { noAnswer?: boolean; unstartable?: boolean } | undefined;
+  if (e?.noAnswer) return "no-answer" as const;
+  return e?.unstartable ? "unstartable" as const : "failed" as const;
+}
+
 /** The state after a result: done, waiting to retry, or given up. An
  * order's step (`again`) is never closed by giving up: it rests and is
  * tried again, or the order would wait for a person for good. */
@@ -159,12 +166,15 @@ function settle(e: JobEnv, was: JobState | undefined, base: JobState,
       `not connected: ${r.message}`, nextTryAt: after(at, wait),
     state: "not-connected" };
   }
-  const failures = (was?.slot === base.slot ? was.failures : 0) + 1;
+  const counted = (was?.slot === base.slot ? was.failures : 0) + 1;
+  // a seat that cannot start is our fault: the team's item at once
+  const failures = r.code === "unstartable" ? Math.max(3, counted) : counted;
   const wait = e.settings.retryMinutes[Math.min(failures - 1,
     e.settings.retryMinutes.length - 1)]!;
   if (failures >= 3) return { ...base, failures, lastError: r.message,
     state: "gave-up", ...(again ? { nextTryAt:
-      after(at, restMinutes(failures - 3)) } : { doneSlot: base.slot }) };
+      after(at, restMinutes(r.code === "unstartable" ? Infinity
+        : failures - 3)) } : { doneSlot: base.slot }) };
   return { ...base, failures, lastError: r.message,
       nextTryAt: after(at, wait), state: "retrying" };
 }
@@ -254,8 +264,7 @@ export async function runSlot(e: JobEnv, row: JobRow, client: string,
       await spendMark(e, triageKey(client, name, slot), at);
     }
     const r = work ? await work().catch((x): JobResult => ({ ok: false,
-      code: (x as { noAnswer?: boolean })?.noAnswer ? "no-answer"
-        : "failed", message: String((x as Error)?.message ?? x) }))
+      code: codeOf(x), message: String((x as Error)?.message ?? x) }))
       : await attempt(e, row, client, slot, at, zone);
     const next = settle(e, again, { job: name, client, slot,
       failures: again?.failures ?? 0, lastRunAt: at, state: "retrying" },
