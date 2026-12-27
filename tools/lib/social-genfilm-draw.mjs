@@ -2,6 +2,7 @@
 // judged before it is on file, two takes of one in all runs, the second with
 // the fault named. A lead is chosen by the judge from three. The client's own
 // product and any real person come from their photograph only.
+import { writeAtomic } from './atomic-write.mjs';
 import { keptOrWait } from './needed-file.mjs';
 import { shapeOfFilm } from './social-genfilm-shape.mjs';
 import fs from 'node:fs';
@@ -150,7 +151,7 @@ const put = (k, name, bytes) => {
   if (k.d.parts.talk?.barred?.(bytes)) {
     throw new Held(`${name} was refused for what no ruling lifts`);
   }
-  fs.writeFileSync(path.join(k.dir, name), bytes);
+  writeAtomic(path.join(k.dir, name), bytes);
   return name;
 };
 

@@ -4,6 +4,7 @@
 // twice, however many runs. A new purchase needs a changed input, and the
 // call's record says which; the one exception is a shot the realism judge
 // refused, dropped to be made again (social-genfilm-refused.mjs).
+import { writeAtomic } from './atomic-write.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -33,7 +34,7 @@ function keep(file, got) {
   const { bytes, content, files: _f, ...rest } = got;
   const body = bytes ?? content;
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  if (body) fs.writeFileSync(`${file}.bin`, body);
+  if (body) writeAtomic(`${file}.bin`, body);
   fs.writeFileSync(`${file}.json`, JSON.stringify({
     bytes: Boolean(body), ...(body ? { sha: paidPrint(body) } : {}), rest }));
   fs.rmSync(`${file}.json.released`, { force: true });

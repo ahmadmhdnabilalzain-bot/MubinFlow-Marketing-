@@ -13,6 +13,7 @@
 // cost it already had. Every part that reaches a
 // model or the network is passed in (`d`), so a test runs the whole
 // loop with fakes.
+import { writeAtomic } from './atomic-write.mjs';
 import { held as talkHeld } from './talk-ruling.mjs';
 import { passes } from './talk-state.mjs';
 import { recordMade } from './picture-record.mjs';
@@ -234,7 +235,7 @@ async function make(c, i, d, k) {
   k.calls.image += 1;
   spend(i, k, img.costUsd ?? 0);
   const png = path.join(k.dir, 'preview.png');
-  fs.writeFileSync(png, img.png);
+  writeAtomic(png, img.png);
   recordMade(png, { model: img.plan?.endpoint ?? 'picture seat',
     costUsd: img.costUsd });
   return { png, prompt: w.prompt };
