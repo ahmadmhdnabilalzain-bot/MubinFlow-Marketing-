@@ -96,7 +96,11 @@ export const stays = (t) => (held(t) || failing(t)
 
 function talksOf(o) {
   if (!o.shelf) return { talks: o.talks ?? [], save: o.save };
-  const talks = [o.shelf.get(o.id)].filter(Boolean);
+  // the matter's talks are a line: the newest is the one in hand
+  const line = [o.shelf.get(o.id)].filter(Boolean);
+  for (let t; line.length
+    && (t = o.shelf.get(`${o.id}:${line.length + 1}`));) line.push(t);
+  const talks = line.slice(-1);
   return { talks, save: () => o.shelf.put(talks[0]) };
 }
 

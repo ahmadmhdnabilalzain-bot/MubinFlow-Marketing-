@@ -2,9 +2,13 @@
 // gate reads it as done. Only a newer, settled talk on the piece does.
 import 'tsx';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { test } from 'node:test';
 import { briefTalkProblems } from './lib/brief-arabic-talk.mjs';
 import { passed } from './lib/chat-kept.mjs';
+import { copyReviewProblems } from './lib/copy-review-talk.mjs';
 import { pageTalkProblems } from './lib/page-review-talk.mjs';
 import { valueTalkProblems } from './lib/talk-gate.mjs';
 import { goesOn, openRuled, passes, unsettled } from './lib/talk-state.mjs';
@@ -45,4 +49,13 @@ test('a later confirmed talk on the piece settles it', () => {
     1);
   assert.equal(talkProblems([gone('open-talk'), { ...later('open-talk'),
     id: 'y/1' }]).length, 1);
+});
+
+test('copy review does not go out on a replaced talk', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'replaced-'));
+  fs.mkdirSync(path.join(dir, 'docs'));
+  fs.writeFileSync(path.join(dir, 'docs', 'website-copy-pages-review.json'),
+    JSON.stringify({ talks: [gone('copy-review')] }));
+  assert.deepEqual(copyReviewProblems(path.join(dir, 'order.json')),
+    ['replaced, not yet judged: x/1']);
 });
