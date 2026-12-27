@@ -10,7 +10,6 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { isFilm } from './social-film.mjs';
-import { filmParts } from './paid-film-parts.mjs';
 import { withUsage } from './usage.mjs';
 import { REAL } from './social-film.mjs';
 import { pictureOrStandIn } from './social-pictures.mjs';
@@ -28,7 +27,7 @@ import { judgingDoors } from './social-order-judge.mjs';
 import { vettingDoors } from './social-order-vet.mjs';
 import { makingDoors } from './social-order-making.mjs';
 import { changeDoors } from './social-order-changes.mjs';
-import { heldMake } from './social-held.mjs';
+import { heldMake, heldVideo, unlessLost } from './social-held.mjs';
 import { seniorSeam } from './social-order-senior.mjs';
 import { clientSeams } from './social-order-client.mjs';
 import { claimFolders } from './social-folder-owner.mjs';
@@ -102,19 +101,19 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
       if (name === 'makeSet' || name === 'makePlan') {
         return heldMake(k.dir(c, o), jobOf(o), run);
       }
+      if (name === 'makeNext') return unlessLost(k.dir(c, o), jobOf(o), run);
+      if (name === 'makeVideo') return heldVideo(k.dir(c, o), jobOf(o), run);
       // a change whose comment cannot be read yet waits under its row
-      return name === 'revise' ? run().catch((e) => {
-        if (e.unread !== 'comment-sort') throw e;
-        return { held: [e.held] };
-      }) : run();
+      return name === 'revise' ? unlessLost(k.dir(c, o), jobOf(o), () =>
+        run().catch((e) => {
+          if (e.unread !== 'comment-sort') throw e;
+          return { held: [e.held] };
+        }), (held) => ({ held })) : run();
     }]));
   const kept = clientSeams(k);
   return asJob(ofItsPiece({
     ...script,
     ...nextSeam(writeMonth, next, forPiece),
-    // the paid door's own rows of a held piece: answered, freed, dropped
-    parts: (c, o, id, how) => filmParts({ folder: k.dir(c, o),
-      job: jobOf(o), id, how }),
     // a file of the order by its bytes, for the films door
     fileSha: async (c, o, name) => {
       const at = path.join(k.dir(c, o), path.basename(name));

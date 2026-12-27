@@ -289,7 +289,7 @@ export interface SocialOrderPorts {
   | { ok: false; message: string; code?: "held"; held?: HeldRow[] }>;
   /** Makes a video from its approved script, and only then (4xa). */
   makeVideo?(client: string, order: string, p: SocialPiece,
-    script: Words): Promise<SocialPiece>;
+    script: Words): Promise<SocialPiece | { held: HeldRow[] }>;
   /** How many test takes of the piece's film are judged once its last
    * has passed, else 0: a film held for its take is then made. */
   filmPassed?(client: string, order: string, p: SocialPiece):
@@ -347,7 +347,8 @@ export interface SocialOrderPorts {
   /** What the paid door holds for a film: was its own row answered,
    * free what is held for one more take, or drop its rows. */
   parts?(client: string, order: string, piece: string,
-    how: "released?" | "free" | "drop"): Promise<boolean>;
+    how: "released?" | "free" | "drop" | "covered",
+    answer?: string): Promise<boolean>;
   deliver(client: string, order: string, pieces: SocialPiece[],
     at: string, notMade?: NotMade[]): Promise<{ ok: true; ref: string;
     sha256: string; bytes?: number }

@@ -117,6 +117,71 @@ function paperRow(dir, job, said, made) {
     gone.length ? { gone } : {});
 }
 
+const heldAs = (rows) => ({ ok: false, code: 'held', held: rows,
+  message: rows.map((r) => r.why).join('; ') });
+
+/** The rows of the order's sends that went out and got no answer. */
+export const lostSends = (dir, job) => orderRows(orderFile(dir), job)
+  .filter((r) => r.lost);
+
+/** `run`, whatever it made or threw, is `as(rows)` while a send of the
+ * order has no answer: a stand-in is never passed over it. */
+export async function unlessLost(dir, job, run, as = heldAs) {
+  let made;
+  try {
+    made = await run();
+  } catch (e) {
+    const rows = lostSends(dir, job);
+    if (!rows.length) throw e;
+    return as(rows);
+  }
+  const rows = lostSends(dir, job);
+  return rows.length ? as(rows) : made;
+}
+
+/** A video's make: held by a lost send or by its film, it answers with
+ * the row, so a held piece always has one. */
+export const heldVideo = (dir, job, run) => unlessLost(dir, job,
+  () => run().catch((e) => {
+    if (!e.held) throw e;
+    return { held: [e.held] };
+  }), (held) => ({ held }));
+
+/** The sends a piece's redraw lost, kept until it is drawn again. */
+const redrawAt = (dir, id) => path.join(dir, `redraw-${id}.json`);
+const heldPiece = (rows) => ({ ok: false, held: true, rows,
+  reasons: rows.map((r) => r.why) });
+
+/** Where piece `id` stands on such a redraw: the held answer while its
+ * send has none, 'due' once answered (it is drawn again), else null. */
+export function redrawOwed(dir, job, id) {
+  if (!fs.existsSync(redrawAt(dir, id))) return null;
+  const kept = JSON.parse(fs.readFileSync(redrawAt(dir, id), 'utf8'));
+  const rows = lostSends(dir, job).filter((r) => kept.includes(r.matter));
+  return rows.length ? heldPiece(rows) : 'due';
+}
+
+export const redrawDone = (dir, id) =>
+  fs.rmSync(redrawAt(dir, id), { force: true });
+
+/** `run`, the judging of piece `id` with the redraws it asks for: a send
+ * it loses holds that piece, whatever was judged meanwhile. */
+export async function holdingRedraw(dir, job, id, run) {
+  const before = new Set(lostSends(dir, job).map((r) => r.matter));
+  const lost = () => lostSends(dir, job)
+    .filter((r) => !before.has(r.matter));
+  let got;
+  try {
+    got = await run();
+  } catch (e) {
+    if (!lost().length) throw e;
+  }
+  const rows = lost();
+  if (!rows.length) return got;
+  writeAtomic(redrawAt(dir, id), JSON.stringify(rows.map((r) => r.matter)));
+  return heldPiece(rows);
+}
+
 /** The make step: a held talk anywhere in the order's folder has its row
  * before the step says it could not go on. */
 export async function heldMake(dir, job, run) {
@@ -132,15 +197,13 @@ export async function heldMake(dir, job, run) {
   if (made?.ok) {
     // a talk file that reads again ends its row on a good make too
     liftRead(dir, talkFiles(dir));
-    return made;
+    const lost = lostSends(dir, job);
+    return lost.length ? heldAs(lost) : made;
   }
   const marked = sweepHeld(orderFile(dir), job, { key: keyed });
   const rows = marked(orderRows(orderFile(dir), job));
   // a silence is no hold: the order's clock runs the make again by itself
-  if (rows.length && !fault?.noAnswer) {
-    return { ok: false, code: 'held', held: rows,
-      message: rows.map((r) => r.why).join('; ') };
-  }
+  if (rows.length && !fault?.noAnswer) return heldAs(rows);
   if (fault) throw fault;
   return made;
 }

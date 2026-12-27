@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { makeFilm, motionReasons } from './social-film.mjs';
+import { lostSends } from './social-held.mjs';
 import { makeGenFilm } from './social-genfilm.mjs';
 import { titleRuleFaults } from './social-genfilm-title.mjs';
 import {
@@ -81,8 +82,10 @@ export function vettingDoors(k) {
     let w = w0;
     for (let tries = 0; ; tries++) {
       const film = await filmOf(c, o, id, w, plate);
-      // an unprepared film is not the writer's render fault: no repair
-      if (!film?.error || film.unprepared || tries === 2) return { w, film };
+      // an unprepared film is not the writer's render fault: no repair,
+      // and nothing is mended over a send that has no answer
+      if (!film?.error || film.unprepared || tries === 2
+        || lostSends(dir(c, o), jobOf(o)).length) return { w, film };
       const next = await mend(c, o, w, film);
       if (!sameScript(w0, next)) return { w, changed: true,
         film: { error: 'the render needs a change to the approved script: '

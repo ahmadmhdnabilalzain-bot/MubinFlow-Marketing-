@@ -119,8 +119,9 @@ async function worked(card, i, d) {
 function failed(card, k, e) {
   if (e.stop) return fileRow(card, k, e.stop, true);
   // a call that was never sent leaves nothing spent, and is tried again
+  // a send with no answer is not settled: nothing was judged, no try
   const free = !k.sending || gateSaidNo(e)
-    || openCall(e);
+    || e.state === 'lost' || openCall(e);
   // a talk the failure left open says so beside it
   return fileRow(card, k, [...openTalk(card, k), `the call failed: ${
     String(e.message)}`], free);

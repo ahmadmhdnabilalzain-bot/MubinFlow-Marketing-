@@ -27419,8 +27419,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/review-social-language.test.ts",
-    "packages/host-prod/tests/review-social-unsigned.test.ts"
+    "packages/host-prod/tests/lost-answer-social-kit.ts",
+    "packages/host-prod/tests/review-social-language.test.ts"
    ]
   },
   {

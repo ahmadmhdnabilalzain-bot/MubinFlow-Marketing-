@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { withFile } from './file-lock.mjs';
 import { readOrderFile, writeOrderFile } from './hand-edit.mjs';
-import { NO_JOB } from './job-name.mjs';
+import { jobDir, NO_JOB } from './job-name.mjs';
 import { heldList, writeList } from './held-list.mjs';
 import { repoRoot } from './repo-root.mjs';
 
@@ -23,11 +23,14 @@ const teamLists = () => [...new Set([process.env.MF_JOBS_ROOT, allJobs()]
   .filter(Boolean).map((d) => path.resolve(d, 'held.json')))]
   .filter((f) => fs.existsSync(f));
 
-/** The order's own folder and, where there is one, its job's. */
+/** The order's own folder and, where there is one, its job's: under the
+ * root by its number, and where the usage gateway keeps it (jobDir), which
+ * is where the paid door files its rows. */
 export function heldDirs(orderFile, job) {
   const root = process.env.MF_JOBS_ROOT;
   const dirs = [path.dirname(path.resolve(orderFile)),
-    ...(root && job ? [path.resolve(root, job)] : [])];
+    ...(root && job ? [path.resolve(root, job), jobDir(root, job)] : [])]
+    .filter(Boolean).map((d) => path.resolve(d));
   return [...new Set(dirs)].filter((d) => fs.existsSync(d));
 }
 

@@ -20,11 +20,12 @@
 import { STOPPED, stoppedNow } from './stop-look.mjs';
 import { noteLine } from "./usage-watch.mjs";
 import { writeAtomic } from "./atomic-write.mjs";
-import { sending } from "./paid-mark.mjs";
+import { answered, sending, unlogged } from "./paid-mark.mjs";
 import { AsyncLocalStorage } from "node:async_hooks";
 import fs from "node:fs";
 import path from "node:path";
 import { papersUnread } from "./needed-file.mjs";
+import { jobDir } from "./job-name.mjs";
 import { orderFileInHand } from "./sector-bar-door.mjs";
 import { parseJson } from "./own-record.mjs";
 import { answeredBy, pinned, pinnedBody, servedExact, takenFrom }
@@ -53,7 +54,8 @@ import { takeRecord } from "./prompt-record.mjs";
 import { isUncapped } from "./claude-uncapped.mjs";
 import { withFlag } from "./cost-flag.mjs";
 import { heldReason } from "./usage-vendors.mjs";
-import { assertClaude, recordSpend, withTruth } from "./spend.mjs";
+import { assertClaude, importLines, recordSpend, withTruth }
+  from "./spend.mjs";
 import {
   assemble, checkOutput, DoorRefusal, inject, recordOf, RuleBreach,
 } from "./model-door.mjs";
@@ -121,15 +123,7 @@ export function usageContext() {
     ...defined(store.getStore()) };
 }
 
-/** The job folder of a job number under a jobs root, or null. */
-export function jobDir(root, job) {
-  const c = /^(C-\d{4})-J\d{3}$/.exec(job);
-  if (!c) return path.join(root, "internal", job);
-  const base = path.join(root, "clients", c[1], "jobs");
-  if (!fs.existsSync(base)) return null;
-  const hit = fs.readdirSync(base).find((n) => n.startsWith(`${job}-`));
-  return hit ? path.join(base, hit) : null;
-}
+export { jobDir };
 
 /** The time, in the UAE's +04:00. */
 export function nowUae(d = new Date()) {
@@ -719,6 +713,10 @@ export async function gatedFetch(url, init = {}) {
     try {
       res = await fetch(url, init);
       buf = Buffer.from(await res.arrayBuffer());
+      answered(res.status, buf.toString("utf8"), () => toLine(c, r, e, {
+        ...readAnswer(r, e, res.status, Object.fromEntries(res.headers),
+          buf), status: res.status, order, callId, door,
+        outcome: res.ok ? "ok" : "error" }));
     } catch (err) {
       append(dir, toLine(c, r, e, { ...failed(err, e, r), order, callId,
         door }));
@@ -757,11 +755,21 @@ export async function gatedFetch(url, init = {}) {
     await judged(dir, c, r, e, k, { ...a, costUsd,
       text: textOfAnswer(r.provider, buf) }, callId, order);
   }
-  append(dir, toLine(c, r, e, { ...a, status: res.status, order, callId,
+  const line = toLine(c, r, e, { ...a, status: res.status, order, callId,
     door, outcome: good ? "ok" : "error",
     ...(good ? {} : { ...lost(e, r, res.status),
-      reason: `HTTP ${res.status} ${buf.toString("utf8", 0, 200)}` }) }));
+      reason: `HTTP ${res.status} ${buf.toString("utf8", 0, 200)}` }) });
+  unlogged(line, () => append(dir, line));
   return new Response(buf, { status: res.status, headers: res.headers });
+}
+
+/** The line a run died owing, after its answer and before its log: booked
+ * in the usage log and the spend ledger, each once, however often asked. */
+export function bookOwed(dir, owed) {
+  const had = readUsage(dir).find((l) => l.callId === owed.callId
+    && l.outcome !== "pending" && !l.corrects);
+  if (had) importLines([{ line: had, source: path.join(dir, USAGE_FILE) }]);
+  else append(dir, owed);
 }
 
 /** A job or machine that was paid for by an earlier call has ended: the

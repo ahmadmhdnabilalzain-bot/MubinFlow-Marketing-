@@ -173,6 +173,7 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
     };
     const r = await generateWith({ actions: ACTIONS,
       id: `${job}:picture`, kind: 'picture',
+      ...(d.piece && { talkPiece: talkName(d.piece) }),
       service: 'social', madeBy: 'gateway', premakeConfig: d.premake,
       planCheck: d.planCheck,
       fixed: [d.people ? PEOPLE_TAIL : TAIL],
@@ -200,6 +201,9 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
     return failed(tooYoung ?? e);
   }
 }
+
+/** A piece's name as a talk's id may hold it. */
+export const talkName = (piece) => piece.replace(/[^\w-]+/g, '-');
 
 /** Why no picture came. A held run is thrown on: no stand-in covers it. */
 const failed = (e) => {
