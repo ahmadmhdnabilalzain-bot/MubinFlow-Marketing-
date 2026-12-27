@@ -125,8 +125,10 @@ const FINDINGS = /^[\s>*_#`-]*findings\b.*$/gim;
 /** Where the reviewer listed findings with the review, that list is the
  * first mark: -> { why } it holds, else the review without the list. */
 function firstMark(review) {
-  if (!review.match(FINDINGS)) return { review };
-  const why = hardByReviewer(findingsOf(review));
+  const lists = review.match(FINDINGS);
+  if (!lists) return { review };
+  // one list a reading: each is read on its own
+  const why = lists.map((l) => hardByReviewer(findingsOf(l))).find(Boolean);
   return why ? { why } : { review: review.replace(FINDINGS, '') };
 }
 

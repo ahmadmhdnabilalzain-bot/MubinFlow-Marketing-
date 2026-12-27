@@ -77,7 +77,8 @@ async function picture(fault, kind = 'light') {
     if (task.startsWith('Judge the ')) {
       const version = /^Version: (\w+)$/m.exec(task)[1];
       text = `VERDICT: changes-asked\nVersion: ${version}\n- ${fault}\n`
-        + '{"taste":true}';
+        + 'Findings: {"findings": [{"finding": "' + fault + '", "kind": '
+        + '"light"}]}\n{"taste":true}';
     } else if (task.startsWith('Rule on this talk')) {
       text = ruled('It stands.', true);
     }
