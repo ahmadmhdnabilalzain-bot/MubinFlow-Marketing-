@@ -1,7 +1,7 @@
 // The ads order's campaigns: each built paused, what only the client
 // can mend, days that pass, and a regulated business's release.
 import { createHash } from "node:crypto";
-import { mendWords } from "./ads-mend-words";
+import { endedTeamWords, mendWords } from "./ads-mend-words";
 import { clearMatter, fileMatter, TEAM_MATTERS } from "./team-matter";
 import {
   addDays, COLL, gulfDate, makePlan, MAX_TRIES, tell, type AdsRetired,
@@ -97,6 +97,15 @@ async function askToMend(r: AdsRun, x: AdsPlatform, mend: AdsMend,
       reasons: [mendWords(x, mend).en, ...(why ? [why] : [])] });
 }
 
+/** The team plans these days anew: said once, with its row. */
+async function teamPlans(r: AdsRun, x: AdsPlatform) {
+  const words = endedTeamWords(x);
+  await tell(r, `mend/${r.s.plan!.id}/${x}/ended-team`, words);
+  await fileMatter(r.e, `${r.client}/${r.order}/ads-${x}/ended`,
+    { client: r.client, order: r.order, kind: "ads-held", at: r.at,
+      reasons: [words.en] });
+}
+
 /** A platform that is built has nothing left to mend. */
 async function clearBuild(r: AdsRun, x: AdsPlatform) {
   for (const m of MENDS) {
@@ -158,8 +167,11 @@ export const retire = (r: AdsRun, campaignId: string) => want(r.e, r.client,
  * tomorrow, the campaigns made again and the sum asked for again. With a
  * platform already running, the team takes it up instead. */
 export async function renew(r: AdsRun, x: AdsPlatform) {
+  // another platform runs (this one may only have been tried): nothing
+  // here plans anew, so no ask is promised
+  if (Object.keys(r.s.launched).some((y) => y !== x)) return teamPlans(r, x);
+  if (r.s.launched[x]) return teamPlans(r, x);
   await askToMend(r, x, "ended");
-  if (Object.keys(r.s.launched).length > 0) return;
   const old = r.s.plan!, no = (r.s.planNo ?? 1) + 1;
   const next = makePlan(r.order, r.cfg.form, r.s.linked,
     addDays(gulfDate(r.at), 1), r.at, no);

@@ -38,6 +38,8 @@ export type Switch = { client: string; order: string;
   /** A start was sent and the platform has not said since whether it
    * runs: neither live nor paused, UNKNOWN. */
   sent?: string;
+  /** The platform accepted that start: a later "paused" is not proof. */
+  taken?: true;
   /** When it first counted as live. */
   ran?: string;
   /** We asked a pause and have not seen it live since. */
@@ -137,7 +139,9 @@ function observe(s: Switch, seen: AdsSeen, at: string) {
     return;
   }
   delete s.starting;
-  if (s.sent && Date.parse(at) - Date.parse(s.sent) >= LAG_MS) delete s.sent;
+  if (s.sent && !s.taken && Date.parse(at) - Date.parse(s.sent) >= LAG_MS) {
+    delete s.sent;
+  }
 }
 
 /** What is wanted is written by `want`, at any time: another run's
@@ -178,6 +182,7 @@ async function call(e: JobEnv, p: Doors, s: Switch,
       await p.writers[s.platform]!.start(s.client, s.order, s.built,
         s.approval!, s.intent.id);
       delete s.refused;
+      s.taken = true;
     } else {
       await p.run.pause(s.client, s.order, s.platform, s.built.campaignId,
         s.intent.id);
