@@ -10,6 +10,9 @@ import { signedWithSite } from './site-approval.mjs';
 import { approvalStands, buildOf, buildRecordOf, versionFaults }
   from './build-folder.mjs';
 import fs from 'node:fs';
+import path from 'node:path';
+import { fileHeldIn, rowGoneIn } from './held-file.mjs';
+import { heldRow } from './held-row.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { keepShown } from './option-keep.mjs';
 import { pickProblems } from './step-loop.mjs';
@@ -95,12 +98,31 @@ const newer = (a, was) => !was || a.version > was.version
 const takenBack = (order, a) => (order.remakes ?? []).some((r) =>
   r.artifact === 'website-build' && Date.parse(a.at) <= Date.parse(r.at));
 
+/** An approval that no longer counts is never a silent stop: one row. */
+function sayStale(file) {
+  const order = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const dir = path.dirname(file);
+  if (!order.approved || order.delivered || order.live === true
+    || approvalStands(order)) return rowGoneIn(dir, AGAIN);
+  return fileHeldIn(dir, heldRow({ order: order.jobNumber ?? order.orderId,
+    matter: AGAIN, seat: 'account-manager', at: new Date().toISOString(),
+    why: 'the client\'s approval does not name the newest build: ask them '
+      + 'to approve this version again' }));
+}
+const AGAIN = 'approve-again';
+
 /** The client's final approval and hand-over choice reach the order
  * file (WL-10): `approved` from the job's approval record, `hosting`
  * from its hosting record unless it says "no host yet" (that order
  * waits at the hosting step and is handed over as a zip). Records the
  * file already carries are left as they are. */
 export function takeClientActs(file, acts) {
+  const taken = takeActs(file, acts);
+  sayStale(file);
+  return taken;
+}
+
+function takeActs(file, acts) {
   const order = JSON.parse(fs.readFileSync(file, 'utf8'));
   // one of an older build gives way to any later one
   const fresh = acts.approval && (newer(acts.approval, order.approved)

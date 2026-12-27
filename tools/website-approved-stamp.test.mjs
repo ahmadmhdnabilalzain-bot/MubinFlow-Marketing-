@@ -62,3 +62,23 @@ test('the client\'s later approval replaces one of an older build', () => {
   assert.equal(got.approved.stamp, stamp({ records }));
   fs.rmSync(dir, { recursive: true });
 });
+
+test('an approval naming no build says so in one row, not in silence', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'stamp-'));
+  const file = path.join(dir, 'order.json');
+  fs.mkdirSync(path.join(dir, 'build'));
+  fs.writeFileSync(path.join(dir, 'build', 'index.html'), 'one');
+  const at = (n) => `2026-12-0${n}T10:00:00Z`;
+  const old = { at: at(2), version: 1, approvedBy: { name: 'Client' } };
+  fs.writeFileSync(file, JSON.stringify({ ...order, records:
+    [built(at(1))], approved: { at: at(2), version: 1 } }));
+  const rows = () => (JSON.parse(fs.readFileSync(file, 'utf8')).approvals
+    ?? []).filter((r) => r.kind === 'held');
+  takeClientActs(file, { approval: old });
+  takeClientActs(file, { approval: old });
+  assert.equal(rows().length, 1);
+  assert.match(rows()[0].why, /approve this version again/);
+  takeClientActs(file, { approval: { ...old, at: at(3) } });
+  assert.deepEqual(rows(), []);
+  fs.rmSync(dir, { recursive: true });
+});
