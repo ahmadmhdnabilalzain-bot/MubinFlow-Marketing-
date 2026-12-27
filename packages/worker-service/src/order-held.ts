@@ -2,10 +2,12 @@
 // held row and the order rests. An answer to the alarm starts it again,
 // once; a silent talk's hold is also asked again by the clock. No other
 // hold is ever started by time.
+import { logError } from "./error-log";
 import {
   marketingHeldAlarm, marketingHeldOver, marketingHeldToldUp,
   marketingRowByWords,
 } from "@payroll/marketing/marketing";
+import type { MarketingAlarm } from "@payroll/contract";
 import type { JobEnv } from "./jobs";
 import type { OrderKind, OrderRecord } from "./order-kind";
 import type { JobResult } from "./types";
@@ -37,10 +39,12 @@ const toldUp = async (e: JobEnv, client: string, alarm: string,
 const shown = (text: string, max: number) => text.length <= max ? text
   : `${text.slice(0, max - 30)}… (+${text.length - max + 30} characters)`;
 
-/** A row's words; one that comes back quotes what was answered. */
-function figures(why: string, answered?: string): string {
+/** A row's words; one that comes back says how often it was answered
+ * without success, and quotes the last answer. */
+function figures(why: string, answered?: string, times = 1): string {
   const quote = answered === undefined ? ""
-    : ` Answered before: "${shown(answered, 90)}".`;
+    : ` Answered ${times > 1 ? `${times} times, last` : "before"}: "${
+      shown(answered, 90)}".`;
   return shown(why, 400 - quote.length) + quote;
 }
 
@@ -61,6 +65,23 @@ const paid = (row: HeldResult["held"][number]) => {
     || /\/age-[0-9a-f]+$/.test(row.matter);
 };
 
+/** The newest row of a matter that no "stop" ended. */
+async function rowOfMatter(e: JobEnv, client: string, name: string) {
+  const l = await e.host.ports.store.list(client, "alarm", (a) =>
+    a.subject.startsWith(name) && a.answer?.reply?.do !== "stop");
+  if (!l.ok) throw new Error(l.message);
+  return l.records.map((x) => x.record)
+    .sort((x, y) => x.raisedAt < y.raisedAt ? 1 : -1)[0]?.subject;
+}
+
+/** The answers a row had that did not end its matter, and the last. */
+export function answersOf(a: MarketingAlarm | undefined) {
+  const all = [...(a?.history ?? []).flatMap((h) =>
+    h.answer && !h.closedAt ? [h.answer] : []),
+  ...(a?.answer && !a.closedWhy ? [a.answer] : [])];
+  return { times: all.length, said: all.at(-1)?.words };
+}
+
 /** Raises one alarm a held row and notes them on the order's record. */
 export async function holdRun(e: JobEnv, client: string, order: string,
   rec: Pick<OrderRecord, "held">, r: HeldResult,
@@ -74,13 +95,17 @@ export async function holdRun(e: JobEnv, client: string, order: string,
       ? was.alarm : undefined;
     const job = row.order ?? order;
     const name = `run ${job} ${row.matter} `;
-    let subject = known ?? name + row.at;
-    const answer = (await alarmOf(e, client, subject))?.answer;
-    // a declared row whose answer settled nothing ("go on", or one
-    // carried before it was held again) comes back: one row a matter
+    // one standing matter is one row: the one it had, note or no note
+    const subject = known ?? await rowOfMatter(e, client, name)
+      ?? name + row.at;
+    const had = await alarmOf(e, client, subject);
+    const answer = had?.answer;
+    // an answer that was used up and the step held again, or a declared
+    // row whose answer settled nothing ("go on"): the row comes back
     const spent = answer !== undefined && !was?.stopped
-      && declaredRow(row.matter)
-      && (was === undefined || answer.reply?.do === "go-on");
+      && answer.reply?.do !== "stop"
+      && (was === undefined || was.released === true
+        || (declaredRow(row.matter) && answer.reply?.do === "go-on"));
     if (known && !spent) {
       // the same alarm may now be a row that buys
       await marketingRowByWords(e.host.ports.store, client, known,
@@ -89,13 +114,12 @@ export async function holdRun(e: JobEnv, client: string, order: string,
       await toldUp(e, client, known, row, at);
       continue;
     }
-    // any other row that outlived its answer is a new hold
-    if (!known && answer !== undefined && !spent) subject = name + at;
+    const { times, said } = answersOf(had);
     if (!await marketingHeldAlarm(e.host.ports.store, client, subject,
       `job ${job}`, figures(
-        `job ${job}: ${row.why}${paid(row) ? GO_ON : ""}`,
-        spent ? answer.words : undefined), spent ? at : row.at, "run",
-        row.to)) {
+        `job ${job}: ${row.why}${paid(row) ? GO_ON : ""}`, said, times),
+      spent ? at : row.at, "run", row.to, undefined, undefined, undefined,
+      order)) {
       throw new Error(`no alarm could be raised on order ${order}`);
     }
     await marketingRowByWords(e.host.ports.store, client, subject,
@@ -167,7 +191,7 @@ function after(h: Noted, said: Said, at: string): Noted[] {
   if (said.clock) return [{ ...h, tries: h.tries! + 1, woken: true }];
   if (said.stop) return [{ ...h, stopped: true }];
   return said.goOn ? [{ ...plain, clock: true, since: h.since ?? at,
-    tries: h.tries ?? 0 }] : [];
+    tries: h.tries ?? 0, released: true }] : [];
 }
 
 /** Closes the rows of notes that are over: each alarm by itself. */
@@ -176,6 +200,23 @@ export async function closeRows(e: JobEnv, client: string,
   for (const h of held) {
     if (!await marketingHeldOver(e.host.ports.store, client, h.alarm, why,
       at)) throw new Error(`talk-held/${h.alarm} could not be closed`);
+  }
+}
+
+/** A step of the order ran: a row of its runs that a person answered is
+ * over, so none stays open on work done. A failure leaves it for the next
+ * step that runs; the step itself stands. */
+export async function closeAnswered(e: JobEnv, client: string,
+  order: string, at: string): Promise<void> {
+  try {
+    const l = await e.host.ports.store.list(client, "alarm", (a) =>
+      a.order === order && a.subject.startsWith("run ")
+      && a.answer !== undefined && a.closedAt === undefined);
+    if (!l.ok) throw new Error(l.message);
+    await closeRows(e, client, l.records.map((x) =>
+      ({ alarm: x.record.subject }) as Noted), "the step ran", at);
+  } catch (x) {
+    logError(x, { client, job: "close-answered" });
   }
 }
 

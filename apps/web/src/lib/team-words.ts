@@ -29,6 +29,13 @@ export const KINDS: Record<string, L> = {
     + "paused. Join the maker, then the order runs on",
     "طلب مدفوع ينتظر لأن أداة الصنع اللازمة له متوقفة. أعيدوا ربطها "
     + "فيستمر الطلب"),
+  "tried-three-times": l("Answered three times and still not done. A "
+    + "person takes it from here",
+    "تم الرد ثلاث مرات ولم يُنجز بعد. يتولاه شخص من الآن"),
+  "reply-waits": l("A reply to a client waits for a person: no agent is "
+    + "asked again. Read the draft and answer it",
+    "رد على عميل ينتظر شخصاً ولن يُسأل أي وكيل مرة أخرى. اقرأوا "
+    + "المسودة وأجيبوا"),
   "read-back-waiting": l("A paid website order waits for the page "
     + "that reads its brief back to the client. Make that page",
     "طلب موقع مدفوع ينتظر صفحة تعيد قراءة موجزه على العميل. أعدوا "

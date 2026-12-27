@@ -4,7 +4,6 @@
 // release road and job slot.
 import { describe, expect, it } from "vitest";
 import { MarketingAlarmKind } from "@payroll/contract";
-import { budgetSubject } from "../../worker-service/src/row-order";
 import { CLIENT } from "./kit";
 import { ORDER, world, type Kind } from "./wake-kit";
 
@@ -115,34 +114,49 @@ describe("a given-up order whose held row is answered", () => {
       expect(w.count().ran).toBe(ran + 1);
     }, 60_000);
 
-  const rows: [Kind, string][] = [
-    ["talk-held", budgetSubject(ORDER, "meta")],
-    ["talk-held", `run ${ORDER} talk-9 x`],
-    ["talk-held", `stuck ${ORDER} make`],
-    ["talk-held", `list abc INT-social-${ORDER} talk-1 x`],
-  ];
-  it.each(rows)("takes one try for an answered %s row (%s)",
-    async (kind, subject) => {
+  it("takes no try for words alone on a run row, which are noted",
+    async () => {
       const w = await world();
       w.hold("talk-1");
       await w.gaveUp();
       const ran = w.count().ran;
-      await w.answerRow(kind, subject);
+      await w.answerRow("talk-held", `run ${ORDER} talk-7 x`,
+        { order: ORDER }, false).catch(() => undefined);
+      for (let n = 0; n < 9; n++) await w.tick(1);
+      expect(w.count().ran).toBe(ran);
+    }, 60_000);
+
+  const rows: [Kind, string, string][] = [
+    ["talk-held", `run ${ORDER} talk-8 x`, ORDER],
+    ["talk-held", "run C-0007-J002 talk-9 x", ORDER],
+    ["talk-held", `chat ${ORDER}-website`, ORDER],
+    ["talk-held", "ads budget 0123456789abcdef", ORDER],
+    ["talk-held", `list abc INT-social-${ORDER} talk-1 x`,
+      `INT-social-${ORDER}`],
+  ];
+  it.each(rows)("takes one try for an answered %s row (%s)",
+    async (kind, subject, order) => {
+      const w = await world();
+      w.hold("talk-1");
+      await w.gaveUp();
+      const ran = w.count().ran;
+      await w.answerRow(kind, subject, { order });
       // a listed row counts from its release, which this one has not had
       const woken = subject.startsWith("list ") ? 0 : 1;
       for (let i = 0; i < 9; i++) await w.tick(1);
       expect(w.count().ran).toBe(ran + woken);
     }, 60_000);
 
-  it.each(["stuck o-other make", "run INT-social-o-other talk-9 x"])(
+  it.each(["o-other", "INT-social-o-other"])(
     "takes no try for an answer on another order's row (%s)",
-    async (subject) => {
+    async (other) => {
       const w = await world();
       w.hold("talk-1");
       await w.gaveUp();
       await w.order("o-other");
       const ran = w.count().ran;
-      await w.answerRow("talk-held", subject);
+      // its name says this order; what it carries decides
+      await w.answerRow("talk-held", `stuck ${ORDER} x`, { order: other });
       for (let i = 0; i < 9; i++) await w.tick(1);
       expect(w.count().ran).toBe(ran);
     }, 60_000);
