@@ -101,3 +101,47 @@ for (const fails of ['throws', 'says nothing']) {
         .clientQueue ?? [], []);
     });
 }
+
+/** `fn` run by a process that dies at its write number `n`: that write and
+ * every later one fail. False where `fn` made fewer writes. */
+async function cutAt(n, fn) {
+  const real = { writeFileSync: fs.writeFileSync,
+    renameSync: fs.renameSync };
+  let at = 0;
+  for (const [name, call] of Object.entries(real)) {
+    fs[name] = (...args) => {
+      at += 1;
+      if (at >= n) throw new Error('cut');
+      return call(...args);
+    };
+  }
+  try { await fn(); } catch { /* the run died */ } finally {
+    Object.assign(fs, real);
+  }
+  return at >= n;
+}
+
+test('cut at every write after the release, the old page never leaves',
+  async () => {
+    let cut = true;
+    for (let n = 1; cut && n < 60; n += 1) {
+      const w = world();
+      await w.run();
+      w.seats.back = true;
+      const [row] = w.rows();
+      await releaseRow(w.file, 'INT-rb', { matter: row.matter,
+        words: WORDS, by: 'account-manager' });
+      const old = w.seats.pages;
+      cut = await cutAt(n, w.run);
+      for (let k = 0; k < 2; k += 1) await w.run().catch(() => {});
+      const queued = JSON.parse(fs.readFileSync(w.file, 'utf8'))
+        .clientQueue ?? [];
+      for (const m of queued) {
+        const page = Number(/Page (\d+)\.$/.exec(m.body.en)?.[1]);
+        assert.ok(page > old, `cut ${n}: page ${page} left, old ${old}`);
+      }
+      assert.ok(queued.length > 0 || w.rows().length > 0,
+        `cut ${n}: nothing sent and nobody told`);
+    }
+    assert.equal(cut, false, 'every write was cut');
+  });
