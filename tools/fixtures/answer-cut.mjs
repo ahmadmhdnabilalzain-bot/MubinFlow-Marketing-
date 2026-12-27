@@ -13,7 +13,8 @@ const pay = async () => {
 };
 let out;
 try {
-  await withUsage({ job: 'INT-cut', step: 'one', role: 'logo-designer', root },
+  await withUsage({ job: 'INT-cut', step: 'one', role: 'logo-designer',
+    service: 'logo-and-identity', root },
     async () => {
       const got = await answered({ task: 'Name one bakery.' }, pay,
         () => true);

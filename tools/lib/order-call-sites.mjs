@@ -3,6 +3,8 @@
 // a test fails if a file asks Claude and is in neither list. `needle`:
 // the text that proves the site reads the context.
 export const ORDER_CALL_SITES = [
+  { file: 'tools/lib/change-picture.mjs', call: 'change picture pick',
+    needle: 'orderAsk(c.judge.ask ?? claudeAsk, c.file)' },
   { file: 'tools/lib/opening-talk.mjs', call: 'opening talk',
     needle: 'orderAsk(deps.ask ?? claudeAsk' },
   { file: 'tools/lib/adjust-check.mjs',
