@@ -5,6 +5,7 @@ import { marketingMemoryStore } from "@payroll/marketing/marketing";
 import { describe, expect, it } from "vitest";
 import { finishItem, listQueue } from "../../host-prod/src/team-queue";
 import { queuedMessages } from "../src/client-messages";
+import { delayFollow } from "../src/delay-lines";
 import { JOBS } from "../src/jobs-table";
 import { memoryRecords } from "../src/records";
 import {
@@ -18,6 +19,7 @@ import type { JobPorts } from "../src/types";
 import { sending } from "./sender-kit";
 
 const DAY = 86_400_000, MIN = 60_000, START = Date.UTC(2026, 11, 20, 8);
+const MONTH = Date.UTC(2027, 0, 20, 8) - START;
 const none = () => Object.assign(new Error("no line"), { noAnswer: true });
 const rules = { seat: "performance-lead" };
 const ev = [{ url: "https://client.example/" }];
@@ -26,11 +28,13 @@ const ev = [{ url: "https://client.example/" }];
 function rig(seat: "approve" | "report", back: number,
   fault: () => Error = none) {
   let now = START;
+  // the month report is asked only once its month is over
+  const lead = seat === "report" ? MONTH : 0;
   const asked: number[] = [];
   const gate = gateApprover();
   const speak = () => {
     asked.push(now - START);
-    if (now - START < back) throw fault();
+    if (now - START < lead + back) throw fault();
   };
   const records = sending(memoryRecords());
   const ports: SearchJobPorts = { rules,
@@ -39,15 +43,16 @@ function rig(seat: "approve" | "report", back: number,
     audit: async (s) => (s === "audit-onpage" ? [{ id: "title-missing",
       level: "high", owner: "seo-specialist", count: 1, evidence: ev }]
       : []),
-    approve: async (...a) => {
+    approve: async (set, senior) => {
       if (seat === "approve") speak();
-      return gate(...a);
+      return gate(set, senior);
     },
     report: async () => {
       if (seat === "report") speak();
       return "The month in words.";
     },
-    store: async () => undefined };
+    store: async () => undefined,
+    storeZip: async () => "zips/c1/pack.zip" };
   const e = { records, settings: SERVICE_DEFAULTS, owner: "t",
     ports: { searchOrders: ports } as unknown as JobPorts,
     host: { run: {}, ports: { notify: { put: async () => ({ ok: true }) },
@@ -59,6 +64,8 @@ function rig(seat: "approve" | "report", back: number,
     now = START + ms;
     const at = new Date(now).toISOString();
     await searchJobs(e, job, "c1", at);
+    // the service follows the delay lines at each of its ticks
+    await delayFollow(e, "c1", at);
     if ((await order()).shownAt && !(await order()).done.includes(
       "client-approval")) {
       await recordClientAct(e, "c1", "S1", at, { kind: "approve" });
@@ -72,10 +79,16 @@ function rig(seat: "approve" | "report", back: number,
       await recordClientStep(records, "c1", "S1", s, p);
     }
   };
+  /** Ticks from `from` to `to`, counted from the report's month end
+   * where the report is the silent seat (the hand-over runs first). */
   const run = async (from: number, to: number, every = 60 * MIN) => {
-    for (let t = from; t <= to; t += every) await tick(t);
+    // one tick shows the set and takes the yes, the next hands over
+    for (let i = 0; lead && i < 2; i += 1) {
+      if (!(await order()).done.includes("handover")) await tick(0);
+    }
+    for (let t = from; t <= to; t += every) await tick(lead + t);
   };
-  return { asked, begin, run, order, records, ports };
+  return { asked, begin, run, order, records, ports, lead };
 }
 const open = async (r: ReturnType<typeof rig>) =>
   (await listQueue(r.records)).filter((i) => i.state === "open");
@@ -87,6 +100,11 @@ describe("a silent seat on a search order", () => {
       const r = rig(seat, days * DAY);
       await r.begin();
       await r.run(0, (days + 2) * DAY);
+      // and once its month is over, the report is filed too
+      if (!r.lead) {
+        const due = Date.parse((await r.order()).handedAt!) - START + MONTH;
+        await r.run(due + DAY, due + DAY);
+      }
       const o = await r.order();
       expect(o.done).toContain("handover");
       expect(o.done).toContain("monthly-report");
@@ -127,7 +145,7 @@ describe("a silent seat on a search order", () => {
       const before = r.asked.length;
       const [item] = await open(r);
       await finishItem(r.records, item!.id, { id: "amal", name: "Amal" },
-        "go on", new Date(START + 121 * MIN).toISOString());
+        "go on", new Date(START + r.lead + 121 * MIN).toISOString());
       await r.run(130 * MIN, 130 * MIN);
       expect(r.asked.length).toBe(before + 1);
     });

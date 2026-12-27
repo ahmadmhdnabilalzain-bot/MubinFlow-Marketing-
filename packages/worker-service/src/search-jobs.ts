@@ -298,12 +298,13 @@ const matterOf = (e: JobEnv, o: SearchOrder, at: string) => {
 const wokenByHand = async (e: JobEnv, o: SearchOrder, at: string) =>
   Boolean(o.quiet) && await spendMark(e, matterKey(o), at);
 
-/** The client hears once, when a second asking went unanswered too, that
- * the work is still on: no time is promised. */
+/** The client hears once, when a second asking went unanswered too,
+ * that the work is still on; the one place of delay lines says it, and
+ * after a day that it is with our team. */
 async function tellQuiet(e: JobEnv, o: SearchOrder, at: string) {
   if ((o.quiet?.tries ?? 0) < 2) return;
-  await tellStillTrying(e, o.client, `delay/search/${o.id}/quiet`, at,
-    marketingClientLine("delay.work").en);
+  await delayed(e, o.client, { matter: delayMatter(delayJob(o), ""), at,
+    key: `delay/search/${o.id}/quiet` });
 }
 
 /** A stuck order rests, then has one more try by itself. */
