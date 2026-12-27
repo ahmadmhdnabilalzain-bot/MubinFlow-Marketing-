@@ -30,6 +30,21 @@ const clientOf = (at: string): string => {
   return i < 0 ? OWN : parts[i + 1] ?? OWN;
 };
 
+/** The client whose order this job is: its row is told there, so the
+ * answer wakes that order. A job of no client stays with `fallback`. */
+async function ownerOfJob(h: ProdHost, job: string, fallback: string) {
+  if (fallback !== OWN) return fallback;
+  const all = await h.ports.store.operatorViewClientIds();
+  if (!all.ok) throw new Error("the clients could not be listed");
+  for (const client of all.clients) {
+    const got = await h.ports.store.list(client, "job",
+      (j) => j.number === job);
+    if (!got.ok) throw new Error(got.message);
+    if (got.records.length) return client;
+  }
+  return fallback;
+}
+
 /** The folder a list speaks for: its own, or the one a `people` folder
  * lies in. */
 const folderOf = (file: string) => {
@@ -125,10 +140,11 @@ async function tell(h: ProdHost, root: string, file: string,
     const job = r.order ?? "job unknown";
     const subject = `${rowsPrefix(file)}${job} ${r.matter} ${r.at}`;
     live.add(subject);
-    await raise(h, client, subject, `job ${job}`, `job ${job}: ${r.why}`,
+    const owner = r.order ? await ownerOfJob(h, r.order, client) : client;
+    await raise(h, owner, subject, `job ${job}`, `job ${job}: ${r.why}`,
       r.at);
     if (r.order && r.matter) {
-      await carry(h, client, subject, folderOf(path.join(root, file)),
+      await carry(h, owner, subject, folderOf(path.join(root, file)),
         r.order, r.matter);
     }
   }

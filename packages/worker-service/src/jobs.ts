@@ -209,10 +209,11 @@ export async function runSlot(e: JobEnv, row: JobRow, client: string,
   // a new slot (a newer build) does not sit out the old one's rest
   const rests = was?.state !== "gave-up" || was.slot === slot;
   // an answered talk, or the matter marked done, ends the rest
-  const answered = was?.nextTryAt !== undefined
-    && (await talkAnswered(e, client, was.lastRunAt ?? "")
-      || (was.state === "gave-up" && await freed(e,
-        triageKey(client, name, slot))));
+  const woken = was?.nextTryAt !== undefined
+    && await talkAnswered(e, client, was.lastRunAt ?? "");
+  const answered = woken || (was?.nextTryAt !== undefined
+    && was.state === "gave-up" && await freed(e,
+    triageKey(client, name, slot)));
   if (!answered && rests && was?.nextTryAt !== undefined
     && was.nextTryAt > at) {
     return null;
@@ -239,8 +240,10 @@ export async function runSlot(e: JobEnv, row: JobRow, client: string,
     const r = work ? await work().catch((x): JobResult => ({ ok: false,
       code: "failed", message: String((x as Error)?.message ?? x) }))
       : await attempt(e, row, client, slot, at, zone);
-    const next = settle(e, again, { job: name, client, slot,
-      failures: again?.failures ?? 0, lastRunAt: at, state: "retrying" },
+    // a person's answer starts the give-up count anew
+    const counted = woken ? undefined : again;
+    const next = settle(e, counted, { job: name, client, slot,
+      failures: counted?.failures ?? 0, lastRunAt: at, state: "retrying" },
     r, at, row.every === "order");
     if (next.state === "gave-up") next.mark = await changeMark(e, client);
     await e.records.put("job-state", key(client, name), next);
