@@ -207,6 +207,12 @@ async function start(d: GadsPortDeps, client: string, order: string,
 export function googleCampaignPort(d: GadsPortDeps): AdsCampaignPort {
   return {
     looksFirst: true,
+    // days a person set in the account: the start reads our last one
+    keepDates: async (client, _order, built, to) => {
+      const at = `${client}/${built.campaignId}`;
+      const made = await d.records.get<GadsBuiltRecord>(BUILT, at);
+      if (made) await d.records.put(BUILT, at, { ...made, ...to });
+    },
     build: (client, order, p, creatives) =>
       build(d, client, order, p, creatives),
     start: (client, order, built, approval) =>

@@ -1,6 +1,7 @@
 // The one way a browser is started to take a page: the headless shell
 // wherever it stands, and a browser that does not open is tried again.
-import { existsSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readdirSync, realpathSync, statSync }
+  from "node:fs";
 import { basename, dirname, join } from "node:path";
 
 /** A browser that paints the same way each time: in software, one raster
@@ -24,8 +25,15 @@ function shellIn(at) {
 
 /** The headless shell for the full build at `path`: of the same revision
  * beside it, or beside a lone `chromium`; else `path` itself. The full
- * build has its maker's services, which call out. */
+ * build has its maker's services, which call out. A link is read as the
+ * build it names, where that is the one that has a shell. */
 export function quietExe(path) {
+  const named = existsSync(path) ? realpathSync(path) : path;
+  const got = shellFor(named);
+  return got === named ? shellFor(path) : got;
+}
+
+function shellFor(path) {
   const m = /^(.*)\/chromium-(\d+)\//.exec(path);
   if (m) return shellIn(`${m[1]}/chromium_headless_shell-${m[2]}`) ?? path;
   if (basename(path) !== "chromium") return path;
