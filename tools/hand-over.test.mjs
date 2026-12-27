@@ -10,7 +10,8 @@ import { handOverProblems, handOvers, runHandOvers }
 import { later } from './lib/hand-over-later-testkit.mjs';
 import { orderTalkProblems } from './lib/talk-gate.mjs';
 import { useSpawn } from './lib/claude-spawn.mjs';
-import { barSaid, fakeCommand } from './lib/open-talk-testkit.mjs';
+import { fakeCommand } from './lib/open-talk-testkit.mjs';
+import { standInBar } from './lib/sector-bar-standin.mjs';
 import { jobDir, readUsage } from './lib/usage.mjs';
 import { directorSignOff } from './lib/visual-flow-records.mjs';
 
@@ -90,14 +91,14 @@ test('a website order goes past the sector bar on the real door',
     fs.writeFileSync(w.file, JSON.stringify({ ...w.order(),
       services: ['website'], sector: 'software' }));
     const seen = [];
-    useSpawn(fakeCommand((c) => usable() + barSaid(c.system + c.task), seen,
+    useSpawn(fakeCommand((c) => usable() + standInBar(c.system + c.task), seen,
       'reader'));
     try {
       assert.deepEqual(await runHandOvers(w.file, { 'job-number': 'INT-w',
         'jobs-root': path.dirname(w.file) }), []);
     } finally { useSpawn(null); }
     assert.equal(seen.length, 1);
-    assert.ok(barSaid(seen[0].system + seen[0].task), 'the bar was told');
+    assert.ok(standInBar(seen[0].system + seen[0].task), 'the bar was told');
     const [line] = readUsage(jobDir(path.dirname(w.file), 'INT-w'))
       .filter((l) => l.outcome === 'ok');
     assert.equal(line.service, 'website');

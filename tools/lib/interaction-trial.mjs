@@ -112,7 +112,8 @@ export async function look(ctx, deps, plan, file, n, round, more = '') {
     order: ctx.jobNumber,
     matter: `${ctx.jobNumber}/unread-interaction-trial`,
     seat: 'creative-director', ask: asked, read: readReview,
-    print: `${round}:${more}:${frames.reduce(
+    // another reviewing model has not looked: its own answer is asked
+    print: `${loopModels(cfg).review}:${round}:${more}:${frames.reduce(
       (h, f) => h.update(fs.readFileSync(f)),
       createHash('sha256')).update(JSON.stringify(plan.plan ?? null))
       .digest('hex')}` });
