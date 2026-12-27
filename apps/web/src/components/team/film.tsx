@@ -1,0 +1,34 @@
+// The film a team member watches, and the two answers it takes.
+import { FILM } from "../../lib/team-words";
+import { withBase } from "../../lib/base-path";
+import { say, type Lang } from "../../owner/model";
+import type { QueueItem } from "../../server/team/queue";
+import { film } from "../../app/team/queue/actions";
+import { Button, Input } from "../app";
+
+const src = (client: string, ref: string) => withBase(
+  `/api/file/${encodeURIComponent(client)}/${ref.split("/")
+    .map(encodeURIComponent).join("/")}`);
+
+export function Film({ i, lang }: { i: QueueItem; lang: Lang }) {
+  const f = i.film!;
+  return <div className="mt-3" data-testid="film">
+    <video controls playsInline preload="metadata"
+      src={src(i.client, f.file)} aria-label={say(FILM.film, lang)}
+      className="max-h-96 w-full bg-ink" />
+    <form action={film} className="mt-3 flex flex-wrap gap-2">
+      <input type="hidden" name="id" value={i.id} />
+      <input type="hidden" name="client" value={i.client} />
+      <input type="hidden" name="action" value={f.action} />
+      <input type="hidden" name="version" value={f.version} />
+      <input type="hidden" name="file" value={f.file} />
+      <label className="app-t-label grid w-full gap-1">
+        {say(FILM.words, lang)}
+        <Input name="words" maxLength={600} dir="auto" /></label>
+      <Button type="submit" size="sm" name="press" value="goes-on">
+        {say(FILM.goesOn, lang)}</Button>
+      <Button type="submit" size="sm" variant="secondary" name="press"
+        value="not-good">{say(FILM.notGood, lang)}</Button>
+    </form>
+  </div>;
+}
