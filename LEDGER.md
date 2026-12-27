@@ -5815,3 +5815,36 @@ The owner's words are in
   points already on its list, then stops; what is unfinished goes, written
   down, to a later merge. The proof before main stays as ordered.
   Rule: nothing new is started in step 2.
+- **5eg** (2026-12-27) Owner, at 00:54 to 01:17 UTC: "I need a confirmation
+  that the 5 tasks are done fully the way i requested first. Otherwise no
+  point of adding more"; "You have 2 hours max to solve step 2"; then, going
+  to sleep: "When i wake up after 6 hours. I am expecting all 5 tasks to be
+  done fully the way i requested". Read by the lead as: 5ed's stop ends for
+  the newer orders, task 4 and the clean-up; the order and the proof before
+  and after each merge stay. Told at once that all five in 6 hours is not
+  expected.
+  Rule: nothing is added until each of the five tasks is confirmed to them.
+- **5eh** (2026-12-27) Owner, at 12:56 UTC: "Start wrapping up the sub
+  sessions running one by one and dont open new ones"; then: "I am really
+  frustrated. Almost 65% of my weekly usage is gone and you were not able
+  to finish one step." Read by the lead as: each worker finishes only what
+  it has in hand, pushes, reports once and is closed; what is not begun is
+  written down as open. It ends 5eb (no worker waits for the weekly
+  allowance) and the opening of workers under 5eg. Step 2 is then closed
+  from the written list with the fewest sessions.
+  Rule: no new sub-session is opened until the owner says so.
+- **5ei** (2026-12-27) Owner, at 14:40 UTC, on a client with their own host:
+  "we said we won't connect with the host. What we will do is that we will
+  provide them the files and a PDF that is a guide of how to put it. And we
+  will cover all options. I mean, in the delivery, we will ask them, like,
+  where do you host it? If they have an existing website or not. If they
+  don't, then maybe we can do it on Cloudflare or something like that. I
+  mean, I don't want to get into that still, because that is just the last
+  part". Confirms 4qt, 4rz and 4rx; the Cloudflare thought is not decided.
+  Rule: every website client gets the files and a PDF guide that covers every
+  common host, whatever host they name; we connect nothing.
+- **5ej** (2026-12-27) Owner, at 17:22 UTC: "You will finish step 2 fully
+  then stop. And then create a deep detailed handover". The rest of the five
+  tasks (the fourth merge, task 4, the clean-up) waits for their word.
+  Rule: the lead finishes step 2 fully, starts nothing after it, then writes
+  a deep, detailed hand-over and stops.

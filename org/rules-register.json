@@ -31958,6 +31958,99 @@
    "kinds": "all"
   },
   {
+   "id": "L-5eg",
+   "source": {
+    "ledger": "5eg",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"I need a confirmation that the 5 tasks are done fully the ",
+    "way i requested first. Otherwise no point of adding more\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Merge and prove each of the five tasks; then confirm each ",
+    "to the owner."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5eh",
+   "source": {
+    "ledger": "5eh",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Start wrapping up the sub sessions running one by one and ",
+    "dont open new ones\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Close each running worker after its last report; open no ",
+    "new one."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5ei",
+   "source": {
+    "ledger": "5ei",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"we said we won't connect with the host. What we will do ",
+    "is that we will provide them the files and a PDF that is a ",
+    "guide of how to put it. And we will cover all options. I ",
+    "mean, in the delivery, we will ask them, like, where do ",
+    "you host it? If they have an existing website or not. If ",
+    "they don't, then maybe we can do it on Cloudflare or ",
+    "something like that. I mean, I don't want to get into that ",
+    "still, because that is just the last part\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The zip goes to every client; then the guide in it is also ",
+    "a PDF."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5ej",
+   "source": {
+    "ledger": "5ej",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"You will finish step 2 fully then stop. And then create a ",
+    "deep detailed handover\""
+   ],
+   "applies": [
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Step 2 proven on main; then the deep hand-over; then stop."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

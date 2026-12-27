@@ -1289,6 +1289,12 @@
   "5du": "lead",
   "5eb": "lead",
   "5ee": "lead",
+  "5eg": "lead",
+  "5ej": "lead",
+  "5ei": [
+   "website"
+  ],
+  "5eh": "lead",
   "5ef": "lead",
   "5ed": "lead",
   "5ec": "lead",
@@ -1830,6 +1836,10 @@
   ],
   "4ru": [
    "Show no VAT: no line, rate or wording."
+  ],
+  "5ei": [
+   "Give every website client the files and a PDF set-up guide for",
+   "every common host, whatever host they name; connect nothing."
   ],
   "4rx": [
    "Deliver the zip with the full delivery and a set-up guide for",
@@ -3723,6 +3733,7 @@
   "4tq"
  ],
  "why": {
+  "5ej": "the order of the lead's work; no order's agent acts on it",
   "4wo": "server capacity and set-up; no seat makes or says anything by it",
   "4wp": "which past test verdicts count; a matter of our own test runs",
   "4wq": "how our own test of the website service is run",
@@ -4184,6 +4195,8 @@
   "5dq": "the checklist files, the chat and the payment door carry it",
   "5dr": "how the lead applies an order; a test over the rows holds it",
   "5ee": "what the clean-up takes out; a check holds it after",
+  "5eg": "when the lead may add work; no order's agent does it",
+  "5eh": "how many workers the lead runs; no order's agent does it",
   "5ef": "how step 2 ends; no agent of the agency acts on it",
   "5ed": "which workers the lead runs; no order's agent does it",
   "5eb": "how the lead runs the workers; no order's agent does it",

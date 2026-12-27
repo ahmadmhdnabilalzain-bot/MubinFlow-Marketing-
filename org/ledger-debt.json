@@ -1647,6 +1647,58 @@
   "added": "2026-12-26"
  },
  {
+  "id": "5eg",
+  "grade": "partial",
+  "unit": "lead",
+  "plan": [
+   "Merge and prove each of the five tasks; then confirm each to the owner."
+  ],
+  "files": [
+   "docs/owner-orders.md"
+  ],
+  "due": "2026-12-29",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "5ej",
+  "grade": "partial",
+  "unit": "lead",
+  "plan": [
+   "Step 2 proven on main; then the deep hand-over; then stop."
+  ],
+  "files": [
+   "HANDOVER.md"
+  ],
+  "due": "2026-12-29",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "5ei",
+  "grade": "partial",
+  "unit": "w-site-live",
+  "plan": [
+   "The zip goes to every client; then the guide in it is also a PDF."
+  ],
+  "files": [
+   "packages/marketing/src/marketing/services/zip-guide.ts"
+  ],
+  "due": "2026-12-29",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "5eh",
+  "grade": "partial",
+  "unit": "lead",
+  "plan": [
+   "Close each running worker after its last report; open no new one."
+  ],
+  "files": [
+   "HANDOVER.md"
+  ],
+  "due": "2026-12-29",
+  "added": "2026-12-27"
+ },
+ {
   "id": "5ef",
   "grade": "partial",
   "unit": "lead",

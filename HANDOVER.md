@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-26T23:53Z (lead). Owner: "Update handover every 30 minutes"
+Updated: 2026-12-27T20:42Z (lead). Owner: "Update handover every 30 minutes"
 and, at 06:08Z: "Update handover fully so that the next session continues
 directly without me repeating myself on any of the stuff we discussed".
 
@@ -13,7 +13,7 @@ what stands here or in the decisions.
 
 1. CLAUDE.md, this file, then `docs/handover/2026-12-26-decisions.md`: every
    order since 25 December in their words, what was promised, what is open,
-   the rulings, how to talk to them. Then LEDGER.md 5db to 5ef.
+   the rulings, how to talk to them. Then LEDGER.md 5db to 5ej.
 2. The PRIVATE file, sent to them in the chat on 26 December
    (mubinflow-private-handover-FINAL.zip): the lead's whole memory,
    the open faults with their places, proof notes, private word list, the
@@ -42,8 +42,8 @@ SIX MERGES in all, two are in:
 - second: step 1 of loops and services, main 030b8e90, pull request 70.
 - third: step 2 of the loops. NOW ("Wrap up step 2", 5ef).
 - fourth: the newer orders of 25 December, called "merge 3" in the
-  private file. Stopped.
-- fifth: the clean-up. Stopped. Sixth: task 4. Not begun.
+  private file. Being joined apart, since 01:19Z.
+- fifth: the clean-up, last (5eg). Sixth: task 4, begun 01:19Z.
 Tasks 2 and 3 are whole only when the fourth is on main.
 
 ## STEP 1: PROVEN ON MAIN
@@ -91,41 +91,39 @@ typecheck are green and no reader's NO stands; check.yml on core; the tools
 reviewer reads the 58 once; the lead's proof on that exact version
 (decisions file, "Proof"); pull request; main; the same proof there.
 
-Rows, 23:53Z, claude/w-. YES = a reader's. Rulings: 2026-12-26-rulings*.md.
-- core: closed-loop c1ac9799 (batch 3 in: outcomes, one-lock-join,
-  strict; checked by the lead on 7616244d: types 0, 123 of 124 tests,
-  the loop list mended since). In its gate now: outcomes 9f8b64a8 YES.
-  Then work-returned (e3806c15 YES; its author merges core himself).
-- Then previews (talks-release 40775bcf, at the tools reader) BEFORE
-  paid-collected (70db3588 plus one name per logo symbol, owed),
-  may-lift-b 9e0ef8d9 (sorting its reds), contact ed0c974f (after
-  work-returned and may-lift-b), no-paid-repeat (11 files clash),
-  client-yes-b (76668436; post's way back built, next head due).
-- outcomes owes: lock and count named by job, not by task words.
-- told-walk 8917adb7 at reader 2 tools; one small head follows.
-- talks-d a3a8a43b at the builds reader; finds out why talk-ruled 69
-  calls nearly every kind "a ruling whose change nothing starts".
-- App line: app-core-join 95b3f171 at reader 2 app; merges ads
-  d30adb38, names 24277d66, core, failed-reads-app 410d1f19 (YES, whole
-  suites open). Doors ab465928 and chat bc37798b join it themselves;
-  wish-talk ccc6523d at the app reader.
-- Last of all: failed-reads' one look-up helper before every buy.
-- After each join first `node --check` over every tools .mjs and the
-  tree scans. The app's address is /marketing/sign-in.
-- Main shows a client the team's rows on /client/figures: client-yes
-  mends it (read YES on 76668436).
-- Void: 6e5da063, 73c30b2b, 531967a1, 4e1b5e06, 47ed28e7, 1d7890cc,
-  ac1f38f1, 4996eae0; w-held-answers; failed-reads 0b17e16a, faba1bda.
-  Nine test files unsaved in q1oYhPWu9C1qiboFwj until the owner allows.
-- About 30 machines at once. A stop sent to a worker halts it wholly.
-
+Rows, 20:42Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
+- OWNER, 17:22Z (5ej): "You will finish step 2 fully then stop. And then
+  create a deep detailed handover". So: no fourth merge, no task 4, no
+  clean-up, nothing new until their word; the hand-over is the last work.
+- OWNER, 12:56Z (5eh): no new sub-session; 29 of 30 closed; core closes
+  last. ASKED: a check every 30 minutes, not 5? No answer.
+- OWNER, 14:40Z (5ei): every website client gets the files and a PDF
+  guide; we connect nothing; hosting is the last part, not now.
+- core: closed-loop 9b0640b4b = push V. By the lead types 0, build 0,
+  host-prod 1338 pass, 0 fail. GitHub 52155699797 ended: 77 green,
+  1 never ran (GitHub's own checkout hung).
+- PROOF on V: talk-table, random pauses, media rig PASS; website orders 5
+  of 6 PASS so far. social-forty FAIL 2 of 10: a reel's still whose answer
+  was lost was never bought again after goOn. Mended by core, tests being
+  re-run; push W = the mend + this branch. rig-social FAIL 5 of 18: the rig
+  is behind the rules, no product fault; its mend goes to w-prove-2.
+- Reds of it are mended on core only; then again types, build, host-prod,
+  GitHub. No red, no test loosened, before the merge.
+- Compared 17:27Z with every w-* branch since 26 Dec: nothing left out.
+- NEVER to core: what carries 9b9953d2 without its undoing; one-row-n
+  80ecf4b7, a32916cb; page-fresh 70d3af48, talks-d 081140ba.
+- PROOF: w-prove a15e6052 (real server inside), the forty-day rig
+  f421deaf, silent-rig 1c73f71a (search), lines-rig d1fa8e49; by the
+  lead alone. Look at: a second preview mail; an ad writer silent.
+- After their word: fourth-join 2d2dcba2 (clash map; w-road-documents and
+  w-two-lanes 54b4740e with it); task 4, every-task 4c2ae234.
 Never `w-talks-d` 8a7df82c, never talks-l9 e6a5ca43 (it breaks the
 late-photo ruling: fourth merge, its last words say how).
 Fourth merge, new: the adjustment calls of build-review have no caller.
 Also: consent of a person pictured (the OWNER decides how it is asked);
 "Kept" said when nothing was kept (rulings file, end).
 
-## THE FOURTH MERGE (stopped by 5ed; begin only on their word)
+## THE FOURTH MERGE (5eg gave their word; main only after step 2)
 
 `w-old-pool-join` d5e6e047 has much joined (reds: no-ceiling 3,
 no-count-end 1, ads-door 5, order-machines logo). Then in this order:
@@ -144,7 +142,7 @@ sizes (docs/verification/tiers-readers.md); no limits 820ca445 (revert
 8389c2de; 41f764b9, 7e30ea37, 17ae19aa; `w-made-up-order` e131a1d1 and
 -b b4c0cab7; `w-old-ways` de78aa8b LAST, once; the file map made anew.
 
-## THE CLEAN-UP (stopped by 5ed; their rules in the decisions file)
+## THE CLEAN-UP (last of the five; their rules in the decisions file)
 
 `w-clean-lab` 4413a3a9, `w-clean-docs` fee5435a, `w-red-lists` 3e1fabd2,
 never `w-clear-out`. KEPT: app screens of Insurance Brokers (59 files) and
