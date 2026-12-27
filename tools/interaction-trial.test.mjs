@@ -204,6 +204,20 @@ test('ruled "stands" and unconfirmed: the trial does not go on, one row',
       [['held', talksOf(dir)[0].id]]);
   });
 
+test('a page let through by a ruling is not looked at again', async (t) => {
+  const { file } = built(t);
+  const looks = [];
+  const deps = seats(true, looks);
+  const run = () => trialOf({ jobNumber: 'INT-t', order: {} }, deps,
+    PLAN)(file);
+  await run();
+  await run();
+  assert.deepEqual(await run(), [], 'the ruling lets it through');
+  const bought = looks.length;
+  assert.deepEqual(await run(), []);
+  assert.equal(looks.length, bought, 'the same page was looked at again');
+});
+
 test('a run killed after the answer reads it back, and pays nothing',
   async (t) => {
     const { dir, file } = built(t);

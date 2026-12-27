@@ -1,0 +1,63 @@
+w-no-paid-repeat: the paid doors keep accepted answers
+
+Stand-ins only: the model command, fetch and renders are local fakes.
+No real model, film or voice was called; a live run is still owed.
+
+Command:
+  node --import tsx --test tools/paid-*.test.mjs
+Output:
+✔ held at the end, run again three times on the clock: nothing
+✔ a crash in the second of three: the first is kept
+✔ a piece refused after the loop is bought again exactly once
+✔ a talk asks anew: it is not work
+✔ two pieces at once: neither is kept before it has finished
+✔ the same accepted request is bought once; any changed part again
+✔ two asks of the same words in one step stay two
+✔ a command that fails keeps nothing of its failing piece
+✔ a finished loop run again buys nothing; a changed file buys
+✔ an answer the loop cannot read is bought again, its repair is not
+✔ a picture or a sound already paid for is read back; a changed shape, picture or word is bought
+✔ a render that failed is bought again
+✔ an ask held in the old form stays held, with its reason
+✔ one send counted in the old form leaves one more
+✔ processes asking at once get two sends of an ask
+✔ speech: two failed asks, then held with the reason
+✔ voiceCheck: two failed asks, then held with the reason
+✔ shot: two failed asks, then held with the reason
+✔ restyle: two failed asks, then held with the reason
+✔ music: two failed asks, then held with the reason
+✔ one that then answers starts its count again
+✔ a lost answer still being looked up is not a failed ask
+✔ a send the spend gate refused is not counted
+✔ every paid render a script sends is recorded
+✔ with a job id the job is looked up, not bought again
+✔ a job still open is looked up, then filed for a person
+✔ with no job id it waits for a person, and nothing is bought
+✔ a job that ended with no picture and no charge is bought anew
+✔ a refused look-up counts no look; an ordinary failure files none
+✔ the real picture seam: a lost answer is looked up by its job, and nothing more is submitted
+✔ a second caller is told it is in progress, before any put
+✔ done releases it, to this process and to another
+✔ a holder that died does not keep it
+✔ a record past the provider's keeping time is not read
+✔ the key of one client is never the key of another
+✔ the same film and question are watched once
+ℹ tests 36
+ℹ pass 36
+ℹ fail 0
+
+Rules in force
+- Same request, same name in the order, accepted: read back, nothing paid.
+- A command that ends well or held keeps every accepted answer.
+- A command that ends in an error keeps only its finished pieces.
+- A talk's own asks (confirm, ruling) are always asked anew.
+- A call with no order folder pays.
+
+Known limits
+- A killed process (no exit) loses the unfinished piece's answers.
+- A request built from a fresh screen capture can differ byte for byte
+  and is then bought again.
+- A text search found no caller putting a clock time or a random id into
+  a request; the search reads lines, not data flow.
+- The reel study (social-study-read) works in a new temporary folder each
+  run, so it still pays each time.
