@@ -3,8 +3,8 @@ import { OrderWaits } from "../client/order-waits";
 import { Button } from "../ui/button";
 
 /** LEDGER 4re: where payment is asked. It says, in plain words, that
- * payment opens the design work; the button shows only once the brief
- * is confirmed and a price is set, else the reason it waits. */
+ * payment opens the design work; the button shows only when nothing
+ * holds the order, else the reason it waits. */
 export async function PayStep({ client, order, waiting, missing, service,
   action }: {
   client: string; order: string;
@@ -17,8 +17,6 @@ export async function PayStep({ client, order, waiting, missing, service,
   service?: string | undefined;
   action: (form: FormData) => void | Promise<void> }) {
   const t = await getTranslations("payFirst");
-  // held in English until its Arabic passes the gate (4wa)
-  const held = await getTranslations("signup.checkoutHeld");
   return <section data-testid="pay-step" className="mt-3 grid gap-2">
     <h3 className="font-semibold">{t("title")}</h3>
     <p className="text-sm">{t("why")} {t("opens")}</p>
@@ -32,8 +30,7 @@ export async function PayStep({ client, order, waiting, missing, service,
       ? <OrderWaits service={service} words={missing} />
       : <p className="text-sm text-ink-3" role="status"
         data-testid="pay-waiting" data-code={waiting}>
-        {waiting === "list-not-complete"
-          ? missing ?? held("listNotComplete")
+        {waiting === "list-not-complete" && missing ? missing
           : t.has(waiting as never) ? t(waiting as never)
             : t("payments-off")} {t("waits")}</p>}
   </section>;

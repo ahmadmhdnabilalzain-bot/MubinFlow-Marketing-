@@ -41,8 +41,8 @@ export type FlowDeps = {
    * of a job names its job (LEDGER 4ki). Off by default, until the
    * ongoing work opens a job as well. */
   strictJobs?: boolean;
-  /** LEDGER 4re: whether the client of a job order has finished the
-   * intake and confirmed the brief. Absent: not confirmed. */
+  /** LEDGER 5dp: what the client still owes each ordered service
+   * before money is taken. Absent: the order stays shut. */
   listMissing?: ListMissing;
   /** WLA-06: a reason the order cannot be paid yet (a form that is
    * not filled), in plain words for the client, with its own code
@@ -84,8 +84,8 @@ export function createFlow(d: FlowDeps) {
    * name the proof, so no one finishes for an address another proved. */
   const verified = new Map<string, string>();
   const openFree = settleFree(d);
-  /** LEDGER 4re: a job order is asked for only after the brief is
-   * confirmed, and for its full price from the table (no deposit):
+  /** LEDGER 4re, 5dp: a job order is asked for only when nothing is
+   * owed, and for its full price from the table (no deposit):
    * the order is rewritten to that one line. Other orders: as is. */
   async function priceOfJob(o: Order): Promise<R<{ order: Order }>> {
     const owed = await stillOwed(d, o);

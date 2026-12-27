@@ -38,25 +38,22 @@ export async function payableNow(client: string, order: string,
 
 /** Why the checkout refuses a payment now, and where the client mends
  * it; nothing when it would take one. */
-export async function payNeed(seat: Seat, client: string,
-  order: string): Promise<{ code: string; href: string | null;
+export async function payNeed(client: string, order: string):
+Promise<{ code: string; href: string | null;
   /** The till's words and the service, for an order that waits. */
   words?: string; service?: string } | undefined> {
   const w = await signupWorld();
   const r = await w.flow.payState(client, order);
   if (r.ok) return undefined;
-  const service = (await w.book.order(client, order))?.service;
+  const o = await w.book.order(client, order);
+  const service = o?.service ?? o?.orderedServices?.[0];
   if (r.code === "order-waits" && service) {
     return { code: r.code, href: null, service,
       words: (r as { message?: string }).message ?? "" };
   }
-  if (r.code !== "list-not-complete") {
-    return { code: r.code, href: null };
-  }
-  const brief = service === "website" ? await briefOf(seat, client) : null;
-  return { code: r.code,
-    href: brief?.ok && brief.value.state === "ready" ? "/client/brief"
-      : chatOf(service ?? "website") };
+  if (r.code !== "list-not-complete") return { code: r.code, href: null };
+  // the list is finished in the chat of the order's own service
+  return { code: r.code, href: service ? chatOf(service) : null };
 }
 
 async function adsFacts(client: string, order: string) {
