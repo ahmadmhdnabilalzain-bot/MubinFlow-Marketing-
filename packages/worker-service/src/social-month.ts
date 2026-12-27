@@ -99,8 +99,9 @@ export async function watchWindow(c: Ctx) {
   }
   if (g.status === "late" && !m.lateTold) {
     m.lateTold = c.at;
+    // every post bought is counted, the videos with the rest
     await tell(c, "month/late", "stage", socialLine("month-late",
-      { made: m.made, total: m.total }));
+      { made: passed(c).length, total: c.rec.pieces.length || m.total }));
   }
 }
 

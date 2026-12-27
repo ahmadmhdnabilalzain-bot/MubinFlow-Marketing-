@@ -14,7 +14,9 @@ const SHA = createHash("sha256").update(new Uint8Array(8).fill(3))
   .digest("hex");
 const COMPLETE = /\/(delivery|done)$/;
 
-async function run(look?: { day: number; verdict: "goes-on" | "not-good" }) {
+type Look = { day: number; verdict: "goes-on" | "not-good" };
+
+async function run(look?: Look, yesOn?: number) {
   const host = marketingMemoryHost({ start: "2026-12-21T08:00:00.000Z" });
   let looked = false;
   let e: any, books: any;
@@ -35,6 +37,10 @@ async function run(look?: { day: number; verdict: "goes-on" | "not-good" }) {
       Object.assign(e.host.ports.store, { get: st.get.bind(st),
         list: st.list.bind(st), create: st.create.bind(st),
         replace: st.replace.bind(st) });
+    }
+    if (yesOn !== undefined && day === yesOn) {
+      r.s.acts.push({ id: "yes", piece: "p2", kind: "approve",
+        at: r.now() } as never);
     }
     if (!look || looked || day < look.day) return;
     looked = true;
@@ -83,5 +89,21 @@ describe("a silent client and a film nobody has watched", () => {
     const x = await run({ day: 6, verdict: "not-good" });
     expect(x.p2.teamAsked).toEqual([SHA]);
     expect(x.key(/p2\/video-day$/)).toEqual([]);
+  }, 60_000);
+
+  it("refused: one line for the new one, promising no silence", async () => {
+    const x = await run({ day: 6, verdict: "not-good" });
+    const after = x.key(/p2\/(revised|team:)/);
+    expect(after.map((m) => m.en.includes("only with your yes")))
+      .toEqual([true]);
+    expect(after[0]!.link).toContain("piece=o1/p2");
+  }, 60_000);
+
+  it("the client's own yes stands, and the item says why", async () => {
+    const x = await run(undefined, 3);
+    expect([x.p2.status, x.p2.approvedBy]).toEqual(["approved", "client"]);
+    expect(x.items.map((i) => [(i.value as { why?: string }).why,
+      i.value.status])).toEqual([["the client watched it and said yes",
+      "released"]]);
   }, 60_000);
 });

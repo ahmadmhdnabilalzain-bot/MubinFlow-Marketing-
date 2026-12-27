@@ -12,7 +12,7 @@ const itemsOf = (c: Ctx, p: PieceState) =>
   `${c.client}/film/order/${c.order}/${p.id}/`;
 
 /** Whether our team has let this piece's film go. */
-async function letGo(c: Ctx, p: PieceState): Promise<boolean> {
+export async function letGo(c: Ctx, p: PieceState): Promise<boolean> {
   const name = isVideo(p) ? p.film?.file : undefined;
   if (!name || !c.p.fileSha) return true;
   const sha = await c.p.fileSha(c.client, c.order, name);
@@ -50,4 +50,18 @@ export async function tellNewDay(c: Ctx, p: PieceState, was: string) {
   if (!p.lookAwaited || p.day === was) return;
   await tell(c, `${p.id}/video-day`, "stage", socialLine("video-day",
     { day: was, platform: p.platform, to: p.day }), previewOf(c, p));
+}
+
+/** The client watched it and said yes: their yes stands, and the team's
+ * item closes saying so. */
+export async function clientSaidYes(c: Ctx, p: PieceState) {
+  if (!isVideo(p)) return;
+  for (const { key, value } of await c.e.records.list<{ order?: string;
+    piece?: string; status: string }>("senior-queue",
+    `${c.client}/film/order/`)) {
+    if (value.order !== c.order || value.piece !== p.id
+      || value.status !== "open") continue;
+    await c.e.records.put("senior-queue", key, { ...value,
+      status: "released", why: "the client watched it and said yes" });
+  }
 }

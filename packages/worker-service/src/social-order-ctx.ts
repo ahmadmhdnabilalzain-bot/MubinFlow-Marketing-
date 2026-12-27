@@ -88,10 +88,10 @@ export const shownKey = (p: PieceState, line: Line = lineOf(p)) => {
 
 /** The preview mail of a shown piece; queued once. */
 export async function tellShown(c: Ctx, p: PieceState,
-  line: Line = lineOf(p)) {
+  line: Line = lineOf(p), waits = false) {
   if (c.unread) return;
   if (await tell(c, shownKey(p, line), "preview",
-    lineFor(answerOf(c), line, slots(p)), previewOf(c, p))) {
+    lineFor(waits ? null : answerOf(c), line, slots(p)), previewOf(c, p))) {
     p.told = answerOf(c);
   }
 }
@@ -113,13 +113,16 @@ export function booked(c: Ctx, p: PieceState) {
 }
 
 /** Shows a piece to the client: the preview mail, at once (4ry). */
-export async function show(c: Ctx, p: PieceState, line?: Line) {
+export async function show(c: Ctx, p: PieceState, line?: Line,
+  /** `quiet`: another line shows it; `waits`: silence approves nothing. */
+  how: { quiet?: boolean; waits?: boolean } = {}) {
   if (p.standIn) return;
   booked(c, p);
   p.status = "waiting"; p.shownAt = c.at; p.reminded = false;
   delete p.told;
   delete p.from;
-  await tellShown(c, p, line);
+  delete p.lookAwaited;
+  if (!how.quiet) await tellShown(c, p, line, how.waits);
 }
 
 /** A line that says the month is being made, by when. */
