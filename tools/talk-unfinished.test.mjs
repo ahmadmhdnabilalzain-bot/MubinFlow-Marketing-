@@ -151,7 +151,7 @@ test('unruled work the asker never confirmed: only its yes is asked, from '
   const kept = new Map([['gate:p1', talks[0]]]);
   const shelf = { get: (id) => kept.get(id), put: (t) => kept.set(t.id, t) };
   const asked = [];
-  const got = await unfinished({ shelf, id: 'gate:p1', order: 'J1',
+  const got = await unfinished({ lift, shelf, id: 'gate:p1', order: 'J1',
     matter: 'p1', on: {},
     confirm: async (t) => { asked.push(t.asker); return YES; } });
   assert.equal(got, 'closed');
@@ -179,7 +179,7 @@ test('an asker silent on unruled work: held with a row, asked again in time',
     const order = {};
     let says = { words: '' };
     let asks = 0;
-    const go = (minute) => unfinished({ talks, order: 'J1', matter: 'p1',
+    const go = (minute) => unfinished({ lift, talks, order: 'J1', matter: 'p1',
       on: order, at: atMinute(minute),
       confirm: async () => { asks += 1; return says; } });
     await assert.rejects(go(0), { name: 'TalkHeld' });
@@ -262,7 +262,7 @@ test('a door that gives no material resumes with the work filed on the talk',
     delete t.answer;
     t.state = 'open';
     const seen = [];
-    await unfinished({ talks, channel: 'copy-review', order: 'J1',
+    await unfinished({ lift, talks, channel: 'copy-review', order: 'J1',
       matter: 'p1', of: () => true, on: {}, at: atMinute(11), have: silent,
       rule: async (x) => { seen.push(x); return rule(true)(); } })
       .catch((e) => { if (e.name !== 'TalkHeld') throw e; });

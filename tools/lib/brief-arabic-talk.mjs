@@ -73,7 +73,7 @@ const undeclared = (run, value) => run.kept.refused.length > 0
 
 /** The writer's reading of the draft, strictly read; else undefined. */
 const readingOf = (run, ids) => (text) => {
-  const got = readSaid(text, { key: 'settled', also: ['open', 'putRight'] });
+  const got = readSaid(text, { key: 'settled', keys: ['open', 'putRight'] });
   if (got.kind === 'unreadable' || verdictFaults(got.value, ids).length
     || undeclared(run, got.value)) return undefined;
   return { settled: got.value.settled, words: got.words,
@@ -137,7 +137,7 @@ const writerChecks = (run) => async (t) => {
   const yes = await askerCheck(t, async (task) => {
     const text = await said(run, briefWriter(), 'confirm',
       `${task}\n${before(run)}${kept.refused.length ? DECLARE : ''}`);
-    const got = readSaid(text, { also: ['putRight'] });
+    const got = readSaid(text, { keys: ['putRight'] });
     return got.kind === 'unreadable' || undeclared(run, got.value) ? ''
       : text;
   }, { lines, ar }, run.save);
