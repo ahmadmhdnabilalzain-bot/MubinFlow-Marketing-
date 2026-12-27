@@ -23,6 +23,10 @@ import { paidOnce } from './social-genfilm-paid.mjs';
 import { pictureOrStandIn } from './social-pictures.mjs';
 import { pictureSteps } from './social-order-picture.mjs';
 import { standInReading } from './prompt-write.mjs';
+import { stepAsk } from './gen-loop-testkit.mjs';
+import { websiteOrder } from './paid-two-order.mjs';
+import { makersFor } from './website-makers.mjs';
+import { makeImage } from './preview-image.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { jobDir, withUsage, writeCap } from './usage.mjs';
 
@@ -144,7 +148,23 @@ const logo = async ({ jobs }) => {
   writeAtomic(path.join(dir, 'symbol.png'), drawn.at(-1).bytes);
 };
 
-export const ROADS = { people, first, logo, 'film-direct': shot('direct'),
+// the website's concept picture, made by the site's own maker on a made
+// order: what a run finds is the order as the run before left it
+const sitePicture = async ({ jobs, work, http }) => {
+  const dir = path.join(work, 'site');
+  const file = path.join(dir, 'order.json');
+  if (!fs.existsSync(file)) websiteOrder(dir);
+  const make = makersFor({ live: true, jobsRoot: jobs, loop: config(false),
+    wordmark: path.join(dir, 'wm.png'), premake: openGate(),
+    ask: stepAsk(seat), image: (a) => makeImage(a, { http,
+      check: { notes: [], sections: [] } }) })['website-concept-pictures'];
+  const got = await make({ file, jobNumber: JOB,
+    order: JSON.parse(fs.readFileSync(file, 'utf8')) });
+  if (got.ok === false) throw new Error(got.message);
+};
+
+export const ROADS = { 'site-picture': sitePicture, people, first, logo,
+  'film-direct': shot('direct'),
   'film-loop': shot('loop'), picture, model3d,
   restyle: door('restyle', { mode: 'restyle', prompt: 'At dusk',
     source: Buffer.from('\0\0\0\x18ftypisom-a-clip'), seconds: 5,
@@ -163,7 +183,8 @@ export const PIECE = { 'film-direct': 'film/piece.mp4',
   logo: `jobs/internal/${JOB}/symbol.png`,
   speech: 'film/piece.mp4', music: 'film/piece.mp4',
   words: 'film/piece.mp4',
-  picture: `jobs/internal/${JOB}/p1.png` };
+  picture: `jobs/internal/${JOB}/p1.png`,
+  'site-picture': 'site/pictures/website-concept-pictures-c1.png' };
 
 /** What a run finds before it starts: the order's own answered writer
  * call, which a film render names. */
