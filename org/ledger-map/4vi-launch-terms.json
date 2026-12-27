@@ -1570,7 +1570,7 @@
    "tools/lib/card-preview.mjs",
    "tools/prompt-door.test.mjs",
    "packages/media-gen/tests/written-prompt.test.ts",
-    "tools/prompt-set.test.mjs",
+   "tools/prompt-set.test.mjs",
    "docs/verification/prompt-door.md"
   ],
   "why": "no exact reviewed words, no payment; media_make and art scripts wait"
@@ -1768,38 +1768,43 @@
  {
   "id": "5de",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "docs/briefs/w-org-23.md"
+   "tools/org-23.test.mjs",
+   "tools/review-org-23.test.mjs"
   ],
-  "why": "being built; the test comes with it"
+  "why": "on main; the tests hold it"
  },
  {
   "id": "5di",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "docs/briefs/w-services-only-five.md"
+   "tools/five-services.test.mjs",
+   "tools/no-email-marketing.test.mjs"
   ],
-  "why": "being built; the tests come with it"
+  "why": "on main; the tests hold it"
  },
  {
   "id": "5dj",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "org/packages.json"
+   "packages/package-plan/tests/sizes.test.ts",
+   "packages/host-prod/tests/social-package-sizes.test.ts",
+   "packages/worker-service/tests/review-logo-kit.test.ts"
   ],
-  "why": "being built; the tests come with it"
+  "why": "on main; the tests hold it"
  },
  {
   "id": "5dk",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "org/service-chats.json"
+   "packages/host-prod/tests/ads-platforms.test.ts",
+   "packages/host-prod/tests/ads-new-writers.test.ts"
   ],
-  "why": "being built; the tests come with it"
+  "why": "on main; the tests hold it"
  },
  {
   "id": "5ec",
@@ -1818,6 +1823,15 @@
    "HANDOVER.md"
   ],
   "why": "how the lead runs the workers; no code acts on it"
+ },
+ {
+  "id": "5ef",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/owner-orders.md"
+  ],
+  "why": "step 2 is being closed; done when it is on main with its proof"
  },
  {
   "id": "5ee",
@@ -1985,11 +1999,13 @@
  {
   "id": "5dh",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "org/runtime.json"
+   "tools/runtime-models.test.mjs",
+   "packages/contract/tests/ruling-model.test.ts",
+   "tools/talk-ruling-model.test.mjs"
   ],
-  "why": "on its worker's branch with the test; joins with the 23 agents"
+  "why": "on main; the tests hold it"
  },
  {
   "id": "5dg",
