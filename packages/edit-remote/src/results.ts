@@ -28,7 +28,8 @@ export async function again<T>(o: { sleep?: (ms: number) => Promise<void> },
 }
 
 export async function fetchResults(gw: Gateway, ro: RenderOptions, id: string,
-  stills: number[], remote: Record<string, unknown>): Promise<Ran> {
+  stills: number[], remote: Record<string, unknown>,
+  fetched?: (ran: Ran) => void): Promise<Ran> {
   const grab = async (name: string) => {
     const d = await gw.get(`jobs/${id}/out/${name}`);
     if (!d) throw new Error(`result ${name} is missing`);
@@ -41,7 +42,9 @@ export async function fetchResults(gw: Gateway, ro: RenderOptions, id: string,
   const names = stills.map((f) => `still-${String(f).padStart(5, "0")}.png`);
   const files = await Promise.all(names.map(grab));
   const film = stills.length ? null : await grab("film.mp4");
-  return { ok: true, report: rep, film, stills: files, remote };
+  const ran: Ran = { ok: true, report: rep, film, stills: files, remote };
+  fetched?.(ran);
+  return ran;
 }
 
 export async function finish(t: Timeline, ro: RenderOptions, a: Ran, x: {

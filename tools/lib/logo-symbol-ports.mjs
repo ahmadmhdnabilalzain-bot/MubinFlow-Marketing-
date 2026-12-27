@@ -7,7 +7,7 @@
 // answers in its place. `d` replaces the network seams (tests).
 import { writeAtomic } from './atomic-write.mjs';
 import { refileRecord } from './prompt-record.mjs';
-import { atPlace } from './paid-place.mjs';
+import { atPiece } from './paid-place.mjs';
 import './logo-tsx.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -263,7 +263,7 @@ export function picturePort({ job, dir, maxUsd, model, d = {} }) {
         { check, uploads: [] });
         if (op.ok === false) throw new Error(`plan refused: ${op.message}`);
         const planId = sha(`${request.id}:${seed}:${plan}`).slice(0, 32);
-        const got = await atPlace(place, () => (d.run ?? falRun)({ job, dir,
+        const got = await atPiece(place, () => (d.run ?? falRun)({ job, dir,
           maxUsd, op, planId, files, call: calls.get(request.id) }));
         paidRecords.push(...got.paidRecords ?? []);
         costUsd += got.costUsd;

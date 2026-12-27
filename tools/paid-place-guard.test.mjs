@@ -32,3 +32,34 @@ function unplaced(road) {
 test('no paid road asks by its words alone', () => {
   assert.deepEqual([...new Set(Object.keys(ROADS).flatMap(unplaced))], []);
 });
+
+// Every file that can send for money imports the door or its records. Each
+// is listed with what proves it; a new one is red until it is seeded too.
+const PROVED = {
+  'tools/lib/paid-call.mjs': 'the door',
+  'tools/lib/paid-queue-door.mjs': 'the queue shape of the door',
+  'tools/lib/paid-sweep.mjs': 'looks only, never sends',
+  'tools/lib/asset-3d/photo-model.mjs': 'road model3d',
+  'tools/lib/fal-scribe.mjs': 'road words',
+  'packages/media-gen/src/queue-film.ts': 'roads of fal pictures and film',
+  'packages/media-gen/src/eleven-common.ts': 'roads speech and music',
+  'packages/media-gen/src/matte-runpod.ts':
+    'keyed by the source: media-gen/tests/matte.test.ts',
+  'packages/media-gen/src/runpod-studio-film.ts':
+    'keyed by the page: media-gen/tests/runpod-studio-film.test.ts',
+  'packages/edit-remote/src/remote.ts':
+    'keyed by the timeline: edit-remote/tests/remote.test.ts',
+  'packages/edit-remote/src/open-pods.ts': 'ends pods only, never sends',
+};
+const DOOR = /\b(paidCall|queuedOnce|claim)\b[^;]*?from\s*['"][^'"]*paid-/;
+
+test('every file that imports the door is listed with its proof', () => {
+  const dirs = ['tools/lib', ...fs.readdirSync('packages')
+    .map((p) => `packages/${p}/src`).filter((d) => fs.existsSync(d))];
+  const found = dirs.flatMap((d) => fs.readdirSync(d, { recursive: true })
+    .map((n) => `${d}/${n}`))
+    .filter((f) => /\.(mjs|ts)$/.test(f) && !/paid-(kill|folder|two)|testkit/
+      .test(f))
+    .filter((f) => DOOR.test(fs.readFileSync(f, 'utf8')));
+  assert.deepEqual(found.filter((f) => !PROVED[f]).sort(), []);
+});

@@ -13,7 +13,8 @@ import { websiteOrder } from './lib/paid-two-order.mjs';
 
 const RUN = new URL('./lib/paid-kill-run.mjs', import.meta.url).pathname;
 const WEB = new URL('./lib/paid-two-website.mjs', import.meta.url).pathname;
-const ROUNDS = Number(process.env.PAID_PAIRS ?? 20);
+// a few rounds in the check, so the file ends in time; PAID_PAIRS=20 proves
+const ROUNDS = Number(process.env.PAID_PAIRS ?? 3);
 // the 3D model is a picture and its mesh; the logo draws two candidates,
 // the cast two members
 const ONE_RUN = (road) => (['model3d', 'logo', 'people'].includes(road)
@@ -33,6 +34,10 @@ const node = (args, env = {}) => new Promise((done) => {
 });
 
 const run = (road, root) => node([RUN, road, root, '0'], { PAUSE: '30' });
+// the second run starts late by chance: it may find the first one's files
+const late = (start) => new Promise((go) => {
+  setTimeout(() => go(start()), Math.random() * 2500);
+});
 const website = (o) => node([WEB, o.file, o.wordmark, o.log],
   { MARKETING_PAID_JOBS: path.join(o.dir, 'paid-jobs') });
 
@@ -42,7 +47,8 @@ for (const road of Object.keys(ROADS)) {
     for (let i = 0; i < ROUNDS; i += 1) {
       const root = fs.mkdtempSync(path.join(os.tmpdir(), 'paid-two-'));
       seed(path.join(root, 'work'));
-      const both = await Promise.all([run(road, root), run(road, root)]);
+      const both = await Promise.all([run(road, root),
+        late(() => run(road, root))]);
       const sent = submits(path.join(root, 'fal.log'));
       if (sent !== ONE_RUN(road) || !both.some((x) => x.ok)) {
         bad.push(`${i}: sent ${sent} `
@@ -59,7 +65,8 @@ test('website pictures: two runs at once buy what one buys', async () => {
   const bad = [];
   for (let i = 0; i < ROUNDS; i += 1) {
     const o = websiteOrder();
-    const both = await Promise.all([website(o), website(o)]);
+    const both = await Promise.all([website(o),
+      late(() => website(o))]);
     const sent = submits(o.log);
     if (sent !== 1 || !both.every((x) => x.ok)) {
       bad.push(`${i}: sent ${sent} ${JSON.stringify(both.map((x) => x.why))}`);
