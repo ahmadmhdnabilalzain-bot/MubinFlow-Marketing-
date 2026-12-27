@@ -123,6 +123,23 @@ test('a counted take the door has nothing of is lost, and nothing is sent '
   assert.equal(w.sends(), 2, 'take 1 is lost, take 2 is bought');
 });
 
+test('the film row says only what is known of such a take', async (t) => {
+  const w = world(t);
+  Object.assign(w.state, { die: 1, refuse: 9 });
+  await assert.rejects(drawPlaces(w.k), /killed/);
+  for (const d of [process.env.MARKETING_PAID_JOBS,
+    path.join(w.k.dir, '.paid-jobs'), path.join(w.k.dir, 'talks')]) {
+    fs.rmSync(d, { recursive: true, force: true });
+  }
+  w.state.die = 0;
+  await assert.rejects(drawPlaces(w.k), (e) => {
+    assert.match(e.message,
+      /we can't tell whether 1 picture\(s\) were bought \(p1, take 1\)/);
+    assert.doesNotMatch(e.message, /lost before/);
+    return true;
+  });
+});
+
 test('a send whose end is not known holds with one row, and no new take',
   async (t) => {
     const w = world(t);

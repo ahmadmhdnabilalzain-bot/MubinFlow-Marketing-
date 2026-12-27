@@ -17,6 +17,17 @@ function holding(orderFile, job, matter) {
     .filter((d) => fs.existsSync(path.join(d, name)));
 }
 
-export function releaseSend(orderFile, job, matter) {
-  holding(orderFile, job, matter).forEach((d) => releasePaid(matter, d));
+/** `found`: the records of the send; none is nothing to release. `let`:
+ * whether this call let one more go (`answer`: releasePaid). */
+export function releaseSend(orderFile, job, matter, answer) {
+  const found = holding(orderFile, job, matter);
+  const went = found.map((d) => releasePaid(matter, d, answer));
+  return { found: found.length, let: went.includes(true) };
 }
+
+export const NOTHING = 'Nothing could be released.';
+
+/** A row whose release found nothing: kept, saying so, and handed up. */
+export const stands = (r) => ({ ...r, at: new Date().toISOString(),
+  handUp: (r.handUp ?? 0) + 1,
+  why: r.why.includes(NOTHING) ? r.why : `${r.why} ${NOTHING}` });

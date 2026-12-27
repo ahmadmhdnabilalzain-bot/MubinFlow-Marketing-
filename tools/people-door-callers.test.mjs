@@ -29,6 +29,8 @@ const DOOR = new RegExp('(from\\s+|import\\()\\s*[\'"][^\'"]*people-door'
 
 /** Each module that reaches the door, and why it may. */
 const KNOWN = {
+  'packages/host-prod/tests/lost-answer-social-kit.ts':
+    'a test kit: a stand-in maker behind the picture road',
   'tools/social-film-board.mjs': 'a reel\'s storyboard shots',
   'tools/social-order-scenario.mjs': 'pictures with nobody asked for',
   'tools/fixtures/gen-loop-scenario.mjs': 'pictures with nobody asked for',

@@ -24,7 +24,7 @@ import { judgingDoors } from './social-order-judge.mjs';
 import { vettingDoors } from './social-order-vet.mjs';
 import { makingDoors } from './social-order-making.mjs';
 import { changeDoors } from './social-order-changes.mjs';
-import { heldMake, unlessLost } from './social-held.mjs';
+import { heldMake, heldVideo, unlessLost } from './social-held.mjs';
 import { seniorSeam } from './social-order-senior.mjs';
 import { clientSeams } from './social-order-client.mjs';
 import { claimFolders } from './social-folder-owner.mjs';
@@ -99,9 +99,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
         return heldMake(k.dir(c, o), jobOf(o), run);
       }
       if (name === 'makeNext') return unlessLost(k.dir(c, o), jobOf(o), run);
-      if (name === 'makeVideo') {
-        return unlessLost(k.dir(c, o), jobOf(o), run, (held) => ({ held }));
-      }
+      if (name === 'makeVideo') return heldVideo(k.dir(c, o), jobOf(o), run);
       // a change whose comment cannot be read yet waits under its row
       return name === 'revise' ? unlessLost(k.dir(c, o), jobOf(o), () =>
         run().catch((e) => {

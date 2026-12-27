@@ -18,7 +18,7 @@ import { claim, letGo, PAID_KEEP_MS, paidDirFor, paidJobsDir, savedPaid,
   savePaid }
   from './paid-jobs.mjs';
 import { dueAfter } from './talk-due.mjs';
-import { jobDir, usageContext } from './usage.mjs';
+import { bookOwed, jobDir, usageContext } from './usage.mjs';
 
 /** Failures the provider names before the work is held. */
 export const MOST_FAILED = 2;
@@ -53,16 +53,21 @@ const freed = (matter, at = home()) => at && rowGoneIn(at.dir, matter);
 /** A person's release, whatever held the send: exactly one more may go,
  * and if that one fails too it is held again. A job already sent is only
  * looked at, so there is nothing to release. */
-export function releasePaid(matter, dir = paidJobsDir()) {
+/** True where this call let one more send go. With `answer`, the record
+ * keeps it through every send: the same answer lets no second one go. */
+export function releasePaid(matter, dir = paidJobsDir(), answer) {
   const open = claim(dir, matter.replace(/^paid:/, ''));
   try {
     const rec = open.rec;
-    if (rec && !rec.job && !rec.saved) {
-      // whose it is stays on the record: it is found by it, take and all
-      const { home: of, how, place, piece, placed, asked } = rec;
-      open.put({ home: of, how, place, piece, placed, asked,
-        released: true, failed: MOST_FAILED - 1 });
-    }
+    if (!rec || rec.job || rec.saved
+      || answer && rec.freedBy === answer) return false;
+    // whose it is stays on the record: it is found by it, take and all
+    const { home: of, how, place, piece, placed, asked } = rec;
+    const freedBy = answer ?? rec.freedBy;
+    open.put({ home: of, how, place, piece, placed, asked,
+      ...(freedBy && { freedBy }), released: true,
+      failed: MOST_FAILED - 1 });
+    return true;
   } finally {
     open.done();
   }
@@ -132,6 +137,7 @@ const OUTCOME = {
 /** The saved files of a record, or null. An answer with no job id has one
  * file, written whole the moment it came: it is proof on its own. */
 function keptFiles(record, rec) {
+  if (rec.inline) return rec.inline.map((b) => Buffer.from(b, 'base64'));
   if (rec.saved) return savedPaid(record, rec.saved, true);
   return record && rec.unknown ? savedPaid(record, 1) : null;
 }
@@ -139,6 +145,11 @@ function keptFiles(record, rec) {
 /** Files what came, whole. */
 function arrived(x, got, more) {
   if (x.record) {
+    // an answer that owes its log line is kept whole with it, in one write
+    if (more.owed) {
+      x.open.put({ unknown: true, failed: x.failed, owed: more.owed,
+        inline: got.files.map((f) => f.toString('base64')) });
+    }
     savePaid(x.record, got.files);
     x.open.put({ ...more, saved: got.files.length, keepMs: PAID_KEEP_MS });
   }
@@ -166,10 +177,21 @@ async function looked(x, job, rec) {
 
 /** One send, marked as it leaves, and what it came to. */
 async function sendOnce(x, rec) {
+  // the id first, before any log; the line still owed stays with it
+  const named = (job, owed) => x.open.put({ job, owed, failed: x.failed,
+    ...clock({}, x.now()), keepMs: PAID_KEEP_MS });
   const out = await marking(() => x.open.put({ unknown: true,
-    failed: x.failed }), x.send);
-  const sent = out.got;
-  if (sent.state === 'lost' && out.marked) return OUTCOME.lost(x, sent);
+    failed: x.failed }), x.send, named);
+  try {
+    return await came(x, rec, out);
+  } finally {
+    out.log?.();
+  }
+}
+
+/** What a send came to: kept before its answer's line is logged. */
+async function came(x, rec, { got: sent, marked, owed }) {
+  if (sent.state === 'lost' && marked) return OUTCOME.lost(x, sent);
   if (sent.no) {
     const state = sent.state === 'refused' ? 'refused' : 'unsent';
     return OUTCOME[state](x, { ...sent, state,
@@ -179,11 +201,12 @@ async function sendOnce(x, rec) {
     // paid, and there is no job to fetch it from again
     const bad = sent.done.map((f) => badBytes(f, x.kind)).find(Boolean);
     if (bad) return OUTCOME.lost(x, { why: bad });
-    return arrived(x, { state: 'done', files: sent.done }, {});
+    return arrived(x, { state: 'done', files: sent.done },
+      owed ? { owed } : {});
   }
   // sent: the host's sweep looks at it from ten minutes on
-  x.open.put({ job: sent.job, failed: x.failed, ...clock({}, x.now()),
-    keepMs: PAID_KEEP_MS });
+  x.open.put({ job: sent.job, ...(owed && { owed }), failed: x.failed,
+    ...clock({}, x.now()), keepMs: PAID_KEEP_MS });
   return looked(x, sent.job, {});
 }
 
@@ -194,6 +217,9 @@ async function sendOnce(x, rec) {
  * (sent after a release) }. */
 async function ordered(x) {
   let rec = x.open.rec ?? {};
+  // a line a run died owing is booked, once, however the record goes on
+  const at = rec.owed && (rec.home?.dir ?? home()?.dir);
+  if (at) bookOwed(at, rec.owed);
   // one name, one request: another's answer is never served for it
   // (other words collect what was bought and is not filed yet)
   const changed = rec.asked && x.asked && rec.asked !== x.asked;
@@ -296,6 +322,7 @@ export async function paidCall({ jobs, key, piece, limit = 900_000,
       // death before the file, or a second run, finds it there
       ...((placeNow() || x.placed) && { placed: true }),
       piece, ...(placeUnder() && { place: placeUnder() }),
+      ...(open.rec?.freedBy && { freedBy: open.rec.freedBy }),
       ...(x.asked && { asked: x.asked }), ...next });
     const got = await ordered({ ...x, now, open: { ...open, put }, record,
       matter: `paid:${key}`, row });

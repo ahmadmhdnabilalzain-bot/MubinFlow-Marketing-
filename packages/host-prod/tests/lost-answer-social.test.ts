@@ -39,4 +39,28 @@ describe("a social picture sent, its answer lost", () => {
     expect(await w.delivered()).toBe(1);
     expect(w.paid.sends()).toBe(sent + 1);
   }, 600_000);
+
+  it("keeps a press over a restart and never asks that row again",
+    async () => {
+      const w = await socialWorld([1, 2]);
+      await run(w);
+      const [first, second] = await w.paidRows();
+      expect(await w.answer(first!.subject)).toEqual({ ok: true });
+      await run(w);
+      await w.restart();
+      await run(w);
+      // nothing bought yet: the month's make waits for the other row
+      expect(w.paid.sends()).toBe(2);
+      const told = async () => (await w.paidRows())
+        .filter((r) => !r.answer).map((r) => r.subject);
+      expect(await told()).toEqual([second!.subject]);
+      expect(await w.answer(first!.subject)).toMatchObject({ ok: false,
+        why: expect.stringContaining("answered already") });
+      expect(await w.answer(second!.subject)).toEqual({ ok: true });
+      await run(w);
+      expect(w.paid.sends()).toBe(4);
+      expect((await w.record()).pieces.map((p) => p.standIn))
+        .toEqual([false, false]);
+      expect(await told()).toEqual([]);
+    }, 600_000);
 });

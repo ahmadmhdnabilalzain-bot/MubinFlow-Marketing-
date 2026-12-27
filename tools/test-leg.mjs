@@ -23,7 +23,7 @@ export const toolsTests = (root = ROOT) =>
     .filter((f) => f.endsWith('.test.mjs')).sort().map((f) => `tools/${f}`);
 
 // and the walks that run a process per write
-const KILL_WALK = /(^|[/-])kill(ed)?[-.]|^tools\/paid-(yes-|walk\.)/;
+const KILL_WALK = /(^|[/-])kill(ed)?[-.]|^tools\/paid-(yes|walk)-/;
 export const isKillWalk = (file) => KILL_WALK.test(file);
 export const testsOf = (kills, root = ROOT) =>
   toolsTests(root).filter((f) => isKillWalk(f) === kills);

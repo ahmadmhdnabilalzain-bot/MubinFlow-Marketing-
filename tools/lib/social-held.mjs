@@ -134,6 +134,14 @@ export async function unlessLost(dir, job, run, as = heldAs) {
   return rows.length ? as(rows) : made;
 }
 
+/** A video's make: held by a lost send or by its film, it answers with
+ * the row, so a held piece always has one. */
+export const heldVideo = (dir, job, run) => unlessLost(dir, job,
+  () => run().catch((e) => {
+    if (!e.held) throw e;
+    return { held: [e.held] };
+  }), (held) => ({ held }));
+
 /** The sends a piece's redraw lost, kept until it is drawn again. */
 const redrawAt = (dir, id) => path.join(dir, `redraw-${id}.json`);
 const heldPiece = (rows) => ({ ok: false, held: true, rows,

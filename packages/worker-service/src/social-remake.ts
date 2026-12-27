@@ -109,6 +109,7 @@ async function byItself(c: Ctx, p: PieceState, again: Again) {
 /** What was made goes on the piece's own road. */
 async function landed(c: Ctx, p: PieceState, made: object, again: Again) {
   Object.assign(p, made, { check: "todo" });
+  await save(c);
   await again.carry(c, p);
   if (!notWhole(p)) await videoJobOver(c, p.id);
 }
@@ -124,8 +125,11 @@ export async function partAnswered(c: Ctx, p: PieceState, again: Again) {
   const settled = row.closedAt !== undefined && row.closedWhy === "settled";
   // a held change is ended either way: the piece is what it was
   if (p.before && (settled || reply === "stop")) return endChange(c, p);
+  // which answer this is: it frees each refused or lost send once
+  const answered = `${row.subject}#${row.goOns ?? 0}#${
+    row.answer?.at ?? ""}`;
   const door = (how: "released?" | "free" | "drop" | "covered") =>
-    c.p.parts?.(c.client, c.order, p.id, how);
+    c.p.parts?.(c.client, c.order, p.id, how, answered);
   if (row.closedAt === undefined) await door("covered");
   if (settled) {
     // one matter, one row: the paid door's own goes with it
@@ -140,13 +144,13 @@ export async function partAnswered(c: Ctx, p: PieceState, again: Again) {
   const go = row.goOns || reply === "go-on" || await door("released?");
   // a stop buys nothing: the row stays, for goOn or settled
   if (!go) return reply === "stop" ? undefined : byItself(c, p, again);
-  // the row goes first: one answer buys one making, however it ends
-  await closeRows(c.e, c.client, [note], "made again", c.at);
-  delete p.talkHeld;
-  await save(c);
+  // the row stands until the making is done: a run that dies here comes
+  // back to it, frees nothing twice and buys nothing twice
   await door("free");
   const made = await makeOne(c, p, again).catch(
     (e: unknown) => ({ film: { error: String((e as Error).message) } }));
+  await closeRows(c.e, c.client, [note], "made again", c.at);
+  delete p.talkHeld;
   await landed(c, p, made, again);
   // a change that was held on it has now landed
   if (p.before && (p.check as string) === "passed") {

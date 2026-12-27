@@ -125,18 +125,23 @@ export async function socialWorld(lose: number[], video = false,
     return new Response(g.body, { status: g.status, headers: g.headers });
   });
   const w = await world();
-  const film = video ? await filmDoors(jobs, paid.http) : undefined;
-  const seams = await seamsAt(path.join(root, "pieces"), jobs, film,
-    returned);
-  const env = jobsEnv(w.h, { env: {}, social: seams }, "w");
-  await pay(w.h, w.s, w.order);
-  // two still posts stand for the month: no film or slides to stand in
-  const social = env.ports.socialOrders!;
-  const facts = social.facts;
-  social.facts = async (c, o) => {
-    return { ...await facts(c, o), count: video ? 1 : 2,
-      perPeriod: video ? { cinematic: 1 } : { static: 2 } };
+  // what a process holds of the order: built anew after a restart
+  const build = async () => {
+    const film = video ? await filmDoors(jobs, paid.http) : undefined;
+    const seams = await seamsAt(path.join(root, "pieces"), jobs, film,
+      returned);
+    const env = jobsEnv(w.h, { env: {}, social: seams }, "w");
+    // two still posts stand for the month: no film or slides
+    const social = env.ports.socialOrders!;
+    const facts = social.facts;
+    social.facts = async (c, o) => ({ ...await facts(c, o),
+      count: video ? 1 : 2,
+      perPeriod: video ? { cinematic: 1 } : { static: 2 } });
+    return env;
   };
+  await pay(w.h, w.s, w.order);
+  let env = await build();
+  const restart = async () => { env = await build(); };
   let at = Date.now();
   const ran: unknown[] = [];
   const tick = async () => {
@@ -153,7 +158,7 @@ export async function socialWorld(lose: number[], video = false,
     marketingAnswerAlarm(w.h.ports.store, CLIENT, "talk-held", subject,
       new Date(at).toISOString(), "account-manager",
       { kind: "action", words: "Buy it once more.", ...more });
-  return { ...w, root, paid, tick, alarms, answer, ran, film,
+  return { ...w, root, paid, tick, alarms, answer, ran, restart,
     record: async () => JSON.parse(String((await w.h.db.query("select value "
       + "from host_kv where area = 'svc/social-order'")).rows[0]!.value)) as {
       pieces: { id: string; standIn: boolean; status: string }[] },

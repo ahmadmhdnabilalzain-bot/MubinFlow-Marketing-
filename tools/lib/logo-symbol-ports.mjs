@@ -25,7 +25,6 @@ import { roundMeter, ROUNDS } from './logo-rounds.mjs';
 import { letterName } from './lettering-pick.mjs';
 import { atHome } from './talk-home.mjs';
 import { talksAt, upSeats } from './judge-talk.mjs';
-import { orderRows } from './held-rows.mjs';
 import { keepJson, readKept } from './talks.mjs';
 
 const ACTIONS = ['logo-mark'];
@@ -221,14 +220,6 @@ async function falRun({ job, dir, maxUsd, op, planId, files, call }) {
     paidRecords: got.record ? [got.record] : [] };
 }
 
-/** A send of this order with no answer ends the set being made: no
- * symbol is chosen without the picture that was paid for. */
-function noneLost(dir, job) {
-  const row = dir && orderRows(path.join(dir, 'order.json'), job)
-    .find((r) => r.lost);
-  if (row) throw new Error(row.why);
-}
-
 /** One candidate: the loop writes the prompt from the built request,
  * the render port is the fal call. One seed a candidate, so a prompt
  * the review leaves as it was is not paid for twice. */
@@ -258,6 +249,8 @@ export function picturePort({ job, dir, maxUsd, model, d = {} }) {
     const check = await motionNoteCheck()('agency');
     if (!check) throw new Error('the reference notes are not on disk');
     const drawn = new Map();
+    // a send with no answer: no symbol is chosen without its picture
+    let lost;
     // the jobs behind the drawings, let go once the loop files them
     const paidRecords = [];
     let costUsd = 0;
@@ -278,7 +271,8 @@ export function picturePort({ job, dir, maxUsd, model, d = {} }) {
         if (op.ok === false) throw new Error(`plan refused: ${op.message}`);
         const planId = sha(`${request.id}:${seed}:${plan}`).slice(0, 32);
         const got = await atPiece(place, () => (d.run ?? falRun)({ job, dir,
-          maxUsd, op, planId, files, call: calls.get(request.id) }));
+          maxUsd, op, planId, files, call: calls.get(request.id) }))
+          .catch((e) => { if (e.state === 'lost') lost = e; throw e; });
         paidRecords.push(...got.paidRecords ?? []);
         costUsd += got.costUsd;
         fs.mkdirSync(path.join(dir, 'symbols'), { recursive: true });
@@ -308,7 +302,7 @@ export function picturePort({ job, dir, maxUsd, model, d = {} }) {
         words = x?.words;
         if (x?.call) calls.set(request.id, x.call);
       } });
-    noneLost(dir, job);
+    if (lost) throw lost;
     const last = [...drawn.keys()].at(-1) ?? words;
     if (last) passed.set(request.id, last);
     return { bytes: r.content, costUsd };
