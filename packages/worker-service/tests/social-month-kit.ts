@@ -37,7 +37,7 @@ export function monthPieces(mix: Mix): SocialPiece[] {
         caption: { en: `Fresh bread ${id}`, ar: `خبز طازج ${id}` },
         standIn: false,
         // a made video has its film, and lists it among its files
-        ...(f === "motion" || f === "cinematic" ? {
+        ...(f === "motion" || f === "cinematic" ? { form: f,
           files: [`${id}.mp4`, `${id}.png`], film: { file: `${id}.mp4` } }
           // a carousel records the frames drawn and has a file for each
           : f === "carousel" ? { files: [`${id}.png`, `${id}-2.png`],
