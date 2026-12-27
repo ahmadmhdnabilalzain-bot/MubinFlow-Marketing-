@@ -29,8 +29,12 @@ describe("a server started with no loader", () => {
   it("sets it up as it starts, before the desk does", () => {
     const start = readFileSync(path.join(APP, "src/instrumentation.ts"),
       "utf8");
-    expect(start.indexOf("await ensureTsLoader()")).toBeGreaterThan(-1);
-    expect(start.indexOf("await ensureTsLoader()"))
-      .toBeLessThan(start.indexOf("startChatDesk()"));
+    const inOrder = (text: string) => {
+      const loader = text.indexOf("await ensureTsLoader()");
+      return loader > -1 && loader < text.indexOf("startChatDesk()");
+    };
+    expect(inOrder("startChatDesk(); await ensureTsLoader();")).toBe(false);
+    expect(inOrder("startChatDesk();")).toBe(false);
+    expect(inOrder(start)).toBe(true);
   });
 });
