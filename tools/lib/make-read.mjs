@@ -22,20 +22,27 @@ import { MARKETING_TALK_ROUNDS as ROUNDS }
 
 const rowOf = (file) => ({ file, matter: 'make-read/business-read' });
 
+const tell = (fileName, base, seat, why) => gateRow({ ...rowOf(fileName),
+  job: base.order.jobNumber, seat, why: `the business read was not made: ${
+    seat}: ${why}. Once it can run, make it again: ${commandNow()} #` });
+
+/** A read the writer could not give right: said, and on the order's row. */
+function unusable(fileName, base, faults) {
+  tell(fileName, base, READ_WRITER, faults.join(' | '));
+  return refuse(faults);
+}
+
 /** `run`, a seat's call for the read: where it fails or throws, the order
  * has one row that says so; what it gave, or threw, goes on as it is. */
 async function seatRun(fileName, base, seat, run) {
-  const tell = (why) => gateRow({ ...rowOf(fileName), job:
-    base.order.jobNumber, seat, why: `the business read was not made: ${seat
-  }: ${why}. Once it can run, make it again: ${commandNow()} #` });
   let r;
   try {
     r = await run();
   } catch (e) {
-    tell(e.message);
+    tell(fileName, base, seat, e.message);
     throw e;
   }
-  if (!r.ok) tell(r.why);
+  if (!r.ok) tell(fileName, base, seat, r.why);
   return r;
 }
 
@@ -84,14 +91,16 @@ async function writeRead(w, fileName, base, deps, back) {
     r.costUsd = (r.costUsd ?? 0) + (first.costUsd ?? 0);
     bad = readFaults(w, base, r.text);
     if (bad.content.length > 0) {
-      return refuse([outOfStep(READ, bad.content, []).why]);
+      return unusable(fileName, base,
+        [outOfStep(READ, bad.content, []).why]);
     }
   }
   const text = r.text.trim();
   const draft = path.join(dirOf(fileName), 'docs', 'business-read.draft.md');
   fs.mkdirSync(path.dirname(draft), { recursive: true });
   fs.writeFileSync(draft, `${text}\n`);
-  return bad.shape.length > 0 ? refuse(bad.shape) : { run: r, text, draft };
+  return bad.shape.length > 0 ? unusable(fileName, base, bad.shape)
+    : { run: r, text, draft };
 }
 
 /** A read made again (am-7): the old read is kept in the order's
