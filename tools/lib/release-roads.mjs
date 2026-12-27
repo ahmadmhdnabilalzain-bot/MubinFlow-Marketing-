@@ -10,6 +10,8 @@ const APP = 'apps/web/src/app';
 // Routes that send no agency work.
 const NOT_WORK = {
   'api/pay/callback/route.ts': 'a payment answer',
+  'client/messages/report/[order]/route.ts':
+    'a redirect to the client\'s own report, with no body',
   'away/route.ts': 'a line saying the service is away, no file',
   'api/v1/[...path]/route.ts': 'data, no file bytes of its own',
   'invoices/[client]/[number]/route.ts': 'the invoice',

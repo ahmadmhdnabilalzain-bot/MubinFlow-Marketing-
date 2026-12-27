@@ -501,6 +501,10 @@
   {"loop": "run() awaits itself",
    "ends": ["it calls itself only when its caller asks to run again"]}
  ],
+ "tools/lib/lost-cut-testkit.mjs": [
+  {"loop": "writes.length",
+   "ends": ["each pass takes one off the list"]}
+ ],
  "tools/talk-row.mjs": [
   {"loop": "queue.length",
    "ends": ["each pass takes one off the queue"]}

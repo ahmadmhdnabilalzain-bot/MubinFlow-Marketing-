@@ -13,7 +13,7 @@ const LOOPS = /^(For(Of|In)?|While)Statement$/;
 
 /** Loops that ask again about one piece only: retries and rounds. */
 const ONE_PIECE = ['adjust-check', 'app-look/build', 'approval-asks',
-  'approval-talks', 'cast-of', 'cd-judge', 'contact-talk',
+  'cast-of', 'cd-judge', 'contact-talk',
   'gen-loop-answer', 'lettering-pick', 'lift-ask', 'live-run-exec',
   'logo-adjust', 'logo-correct', 'logo-routes', 'opening-talk',
   'people-judge', 'people-read', 'unread-ask',

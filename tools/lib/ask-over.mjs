@@ -10,8 +10,16 @@ import { rowGoneIn } from './held-file.mjs';
 export const DELIVERED_WITHOUT = 'the work was delivered without this '
   + 'answer';
 
-const json = (file, or) => (fs.existsSync(file)
-  ? JSON.parse(fs.readFileSync(file, 'utf8')) : or);
+/** The file's value; `or` only where there is no file: any other failed
+ * read is thrown, never taken as nothing kept. */
+const json = (file, or) => {
+  try {
+    return JSON.parse(fs.readFileSync(file, 'utf8'));
+  } catch (e) {
+    if (e.code === 'ENOENT') return or;
+    throw e;
+  }
+};
 
 export const ANSWERED_SINCE = 'the answer came in since';
 

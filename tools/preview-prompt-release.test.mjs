@@ -80,11 +80,15 @@ test('refused again: held, one row, and not asked on its own', async () => {
   assert.equal(p.rows().length, 1, JSON.stringify(p.rows()));
 });
 
+const takesGate = (file) => /delete \w+(\.paid)?\.gate\b/.test(
+  fs.readFileSync(file, 'utf8'));
+
 test('the ledger keeps the release until it buys or is refused', () => {
   const lib = new URL('./lib/', import.meta.url);
   // only the gate's own file may take a release or lift a refusal
   const takes = fs.readdirSync(lib).filter((x) => x.endsWith('.mjs')
-    && x !== 'paid-pictures.mjs').filter((x) => /delete \w+(\.paid)?\.gate\b/
-    .test(fs.readFileSync(new URL(x, lib), 'utf8')));
+    && x !== 'paid-pictures.mjs' && takesGate(new URL(x, lib)));
+  // the pattern still finds the gate's own file
+  assert.ok(takesGate(new URL('paid-pictures.mjs', lib)));
   assert.deepEqual(takes, []);
 });

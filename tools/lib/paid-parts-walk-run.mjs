@@ -4,6 +4,7 @@
 // paid-parts-walk-run.mjs <seed|walk> <root> <killAt>`.
 import fs from 'node:fs';
 import path from 'node:path';
+import { writeAtomic } from './atomic-write.mjs';
 import { killAt, real, writes } from './paid-kill-fs.mjs';
 
 const [mode, root, at] = process.argv.slice(2);
@@ -66,10 +67,10 @@ const KEY = 'c1/o1';
 
 async function seed() {
   fs.mkdirSync(folder, { recursive: true });
-  fs.writeFileSync(path.join(folder, 'order.json'),
+  writeAtomic(path.join(folder, 'order.json'),
     JSON.stringify({ orderId: JOB, sector: 'software', signed: [] }));
   for (const part of Object.keys(FIRST)) await buy(part);
-  fs.writeFileSync(rowFile, JSON.stringify({ 'talk-held/film p1': {
+  writeAtomic(rowFile, JSON.stringify({ 'talk-held/film p1': {
     subject: 'film p1', goOns: 1, figures: 'held' } }));
   await records.put('social-order', KEY, { step: 'x', pieces: [{ id: 'p1',
     status: 'held', check: 'unprepared', reasons: ['a part is missing'],

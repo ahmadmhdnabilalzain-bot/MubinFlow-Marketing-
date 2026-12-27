@@ -831,6 +831,8 @@
    "why": "reads a seat's answer against the listed pictures; shows nothing"},
   {"dir": "tools/lib", "file": "words-testkit.mjs", "export": "shown",
    "why": "a test stand-in that returns an empty list; it shows nothing"},
+  {"dir": "tools/lib", "file": "lettering-pick.mjs", "export": "choiceSaid",
+   "why": "reads the designer's own reply; shows nothing to pick"},
   {"dir": "packages/marketing/src/marketing/services",
    "file": "consent-row.ts", "export": "marketingRowChoices",
    "why": "tells which answers a held row takes; offers no work to pick"}

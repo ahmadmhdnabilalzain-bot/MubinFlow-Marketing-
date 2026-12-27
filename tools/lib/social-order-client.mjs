@@ -12,7 +12,7 @@ import { filmParts } from './paid-film-parts.mjs';
 import { filesOf, isFilm, sameMotion } from './social-film.mjs';
 import { designerNotes } from './social-order-design.mjs';
 import { contentZip } from '../../apps/web/src/server/content-zip.ts';
-import { keepZip } from '../../apps/web/src/server/zip-store.ts';
+import { keepZip } from '../../packages/worker-service/src/zip-store.ts';
 import { lostCaptions, namesOf } from './social-languages.mjs';
 import { usesLayout } from './social-layout-seam.mjs';
 import { bareCarousel, dropsSlides } from './social-order-picture.mjs';

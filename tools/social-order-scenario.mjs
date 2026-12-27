@@ -25,7 +25,7 @@ import { SERVICE_DEFAULTS }
 import { queuedMessages }
   from '../packages/worker-service/src/client-messages.ts';
 import { contentZip } from '../apps/web/src/server/content-zip.ts';
-import { keepZip, readZip } from '../apps/web/src/server/zip-store.ts';
+import { keepZip, readZip } from '../packages/worker-service/src/zip-store.ts';
 import { approve } from './lib/approval-run.mjs';
 import { loadApprovals } from './lib/approvals.mjs';
 import { confirmPayment, fakeEvent, testPayment }

@@ -251,6 +251,7 @@ test('a seat with no answer keeps its mark: asked twice, then its clock',
       now: Date.parse('2026-12-01T06:00:00Z') });
     const asks = ['SILENT bakery.'].map((task) =>
       () => command(() => ask({ task })));
+    assert.equal(asks.length, 1);
     for (const one of asks) {
       for (let n = 0; n < 4; n += 1) {
         await assert.rejects(one(), { noAnswer: true });

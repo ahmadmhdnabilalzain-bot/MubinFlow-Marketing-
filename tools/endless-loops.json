@@ -105,7 +105,7 @@
  "tools/lib/social-order-memory.mjs": ["if (tries === 2) throw"],
  "tools/lib/social-order-terms.mjs": ["if (tries === TRIES) throw"],
  "tools/lib/social-order-vet.mjs":
-  ["if (tries === 2) throw", "tries === 2) return"],
+  ["if (tries === 2) throw", "|| film.unprepared || tries === 2"],
  "tools/lib/usage.mjs": ["asks > 0) break"],
  "tools/lib/visit/agent/push.mjs": ["if (go >= 4 ||"],
  "tools/lib/visual-flow-make.mjs": ["runs.length >= limit"],

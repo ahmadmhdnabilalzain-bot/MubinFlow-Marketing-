@@ -76,11 +76,13 @@ const tsSources = () => ['host-prod', 'worker-service', 'site-deploy']
     { recursive: true }).map(String).filter((f) => f.endsWith('.ts'))
     .map((f) => `packages/${p}/src/${f}`));
 
+const namesSilentRow = (f) => /\bsilentRow\b/.test(
+  fs.readFileSync(path.join(ROOT, f), 'utf8'));
+
 test('a clock flag stands only where the runner comes to fire it', () => {
   const reach = runnerReach();
   const flagged = sources('tools').filter((f) =>
-    f !== 'tools/lib/silent-row.mjs' && /\bsilentRow\b/.test(
-      fs.readFileSync(path.join(ROOT, f), 'utf8')));
+    f !== 'tools/lib/silent-row.mjs' && namesSilentRow(f));
   assert.ok(flagged.length > 0);
   assert.deepEqual(flagged.filter((f) => !reach.has(f)), []);
 });
@@ -88,6 +90,7 @@ test('a clock flag stands only where the runner comes to fire it', () => {
 test('a row of a command run by hand says the command', () => {
   const { handRun } = JSON.parse(fs.readFileSync(path.join(ROOT,
     'tools/fixtures/rows-without-clock.json'), 'utf8'));
+  assert.ok(Object.keys(handRun).length > 0);
   for (const [file, command] of Object.entries(handRun)) {
     const code = fs.readFileSync(path.join(ROOT, file), 'utf8');
     assert.ok(code.includes(command), `${file} names "${command}"`);
