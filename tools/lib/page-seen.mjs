@@ -19,7 +19,7 @@ import { readPage } from './page-seen-read.mjs';
 import { codeOf, otherwise } from './page-seen-code.mjs';
 import { looked } from './page-seen-retry.mjs';
 import { stillness } from './page-still.mjs';
-import { statesOf } from './page-seen-states.mjs';
+import { LISTENED, statesOf } from './page-seen-states.mjs';
 import { keepLook, keptLook } from './page-seen-shelf.mjs';
 import { whereDiffers } from './page-seen-where.mjs';
 
@@ -69,6 +69,7 @@ async function opened(browser, origin, { width, height, scheme }, still) {
     return url.startsWith('data:') ? route.continue() : route.abort();
   });
   await context.addInitScript(DICE);
+  await context.addInitScript(LISTENED);
   const page = await context.newPage();
   const busy = new Set();
   page.on('request', (r) => busy.add(r));
@@ -286,8 +287,8 @@ async function lookOnce({ site, root, pages, files, keep, lanes, taking }) {
       .map((k) => [k, agreed(one[k], two[k])]));
     // a part of a page nobody can be shown is no pass
     const over = Object.keys(views).find((k) => views[k].over);
-    if (over) return { cannot: `${over} holds more parts that open or react `
-      + 'than can be shown' };
+    if (over) return { cannot: `${over} holds more different effects than `
+      + 'can be shown' };
     const unshown = [...new Set(Object.values(views)
       .flatMap((v) => v.unshown))].sort();
     const look = { mark: sha(JSON.stringify(marks(views))), files, views,
