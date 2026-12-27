@@ -1,4 +1,4 @@
-// Preloaded into a walked command (paid-walk.test.mjs): counts every file
+// Preloaded into a walked command (lib/paid-walk-kit.mjs): counts every file
 // write under WALK_ROOT and kills the process at write number WALK_KILL,
 // before it is made. A run that ends files how many it counted.
 import fs from 'node:fs';
