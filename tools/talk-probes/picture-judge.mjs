@@ -64,6 +64,8 @@ async function run(passes, t = setUp()) {
       text = 'I will compose the step from the brand.';
     } else if (task.startsWith('Rule on this talk')) {
       text = ruled('the step is made without it.', false);
+    } else if (task.includes('"settled"')) {
+      text = '{"settled":false,"words":"The light is flat."}';
     }
     return { text, model, costUsd: 0, units };
   };

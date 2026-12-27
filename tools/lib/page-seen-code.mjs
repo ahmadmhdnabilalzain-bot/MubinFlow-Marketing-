@@ -1,7 +1,7 @@
 // The code of a built folder as it matters: comments, white space and the
 // order of attributes taken out. Two builds of the same code are
-// unchanged; where the code differs, these are the lines shown to whoever
-// refused the page (page-review-code.mjs).
+// unchanged; the text files' differing lines go to whoever refused the page
+// (page-review-talk.mjs).
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -102,8 +102,7 @@ export function assetsOf(text) {
 export const otherwise = (was, now) => readOf(was) !== readOf(now)
   || assetsOf(was) !== assetsOf(now);
 
-// lines shown, characters of one, and how large a file is still compared
-const MOST = 60;
+// characters of one line, and how large a file is still compared
 const WIDE = 300;
 const CELLS = 4e6;
 
@@ -146,49 +145,6 @@ function hunks(a, b) {
   }
   close();
   return out;
-}
-
-/** `line` cut to the room around where it differs from `other`; `whole`
- * false where the difference itself does not fit. */
-function around(line, other) {
-  if (line.length <= WIDE) return { shown: line, whole: true };
-  if (other === undefined) return { shown: line.slice(0, WIDE), whole: false };
-  let p = 0;
-  while (p < line.length && line[p] === other[p]) p += 1;
-  let q = 0;
-  while (q < Math.min(line.length, other.length) - p
-    && line[line.length - 1 - q] === other[other.length - 1 - q]) q += 1;
-  const from = Math.max(0, p - 80);
-  return { shown: `…${line.slice(from, from + WIDE)}…`,
-    whole: line.length - q <= from + WIDE };
-}
-
-/** { text, complete }: the lines that differ, file by file; `complete`
- * false where anything of them is left out. */
-export function codeLines(was, now) {
-  const out = [];
-  let complete = true;
-  for (const f of new Set([...Object.keys(was), ...Object.keys(now)])) {
-    if (was[f] === now[f]) continue;
-    const got = hunks(...[was, now].map((x) => (x[f] ?? '').split('\n')));
-    if (!got) {
-      complete = false;
-      continue;
-    }
-    out.push(`--- ${f}`);
-    for (const { gone, came } of got) {
-      for (const [mark, lines, others] of [['-', gone, came],
-        ['+', came, gone]]) {
-        lines.forEach((l, i) => {
-          const cut = around(l, others[i]);
-          complete &&= cut.whole;
-          out.push(`${mark} ${cut.shown}`);
-        });
-      }
-    }
-  }
-  return { text: out.slice(0, MOST).join('\n'),
-    complete: complete && out.length <= MOST };
 }
 
 // what is read in one asking, and how many askings at most

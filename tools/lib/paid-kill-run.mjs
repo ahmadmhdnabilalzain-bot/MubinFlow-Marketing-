@@ -6,6 +6,10 @@ import { killAt, real, writes } from './paid-kill-fs.mjs';
 import { fakeFal } from './paid-kill-fal.mjs';
 
 const [road, root, at] = process.argv.slice(2);
+// the host's clock, moved on for a run that comes later (paid-kill-testkit)
+const now = Date.now;
+const ahead = Number(process.env.CLOCK_AHEAD_MS ?? 0);
+Date.now = () => now() + ahead;
 const http = fakeFal(path.join(root, 'fal.log'));
 globalThis.fetch = async (url, o = {}) => {
   const got = await http({ url: String(url), method: o.method ?? 'GET' });

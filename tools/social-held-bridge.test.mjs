@@ -2,7 +2,8 @@
 // the talk-held alarm, the answer in words, the talk, and the piece's step
 // running by itself (real job runner, alarm store and senior seat; the
 // models are stood in).
-import { jobTalks } from './lib/had-testkit.mjs';
+import { jobTalks, lifting } from './lib/had-testkit.mjs';
+import { liftSeat } from './lib/talk-seats.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -42,6 +43,7 @@ function seats() {
   s.talkAsk = async (i) => {
     s.asked.push(i.kind);
     if (i.kind === 'rule') return { stands: true, words: 'It stands.' };
+    if (i.kind === 'lift') return lifting(i.task);
     if (i.kind !== 'have') return standInTalk(i);
     return s.fixed ? { confirmed: true, words: 'I have it.' }
       : { confirmed: false, words: 'Say what?' };
@@ -211,6 +213,7 @@ test('a silent talk holds the month: the clock asks again on the order\'s '
     await unfinished({ talks: kept.talks, save: () => keepJson(file, kept),
       order: 'INT-social-o1', matter: 'p1', dir: x.dir,
       material: () => 'the page',
+      lift: liftSeat(async (_seat, task) => lifting(task)),
       rule: async () => ({ stands: true, words: 'Cut it.' }),
       have: async () => { asked += 1; return says; } });
     made += 1;

@@ -18,6 +18,7 @@ import { blindSet } from './sector-bar-compare.mjs';
 import { walkSite } from './sector-bar-record.mjs';
 import { referenceSheets } from './sector-bar-sheets.mjs';
 import { pageWords } from './page-review-words.mjs';
+import { endMet, holdMet, waitingMet } from './page-met-wait.mjs';
 import { nothingShows } from './page-review-code.mjs';
 import { buildMark, CannotSay, pageCannot, pageMet, pageOwed, pageRuleFirst,
   pageTalk, pageTalkProblems, pageUnended, ruledBuild, waitingReview }
@@ -128,19 +129,27 @@ const seatOf = (ctx) => {
   return (role, q) => ask(q, role);
 };
 
-/** A new review of the build, kept; else why it waits. */
+const tooFew = (n) => ({ ok: false, code: 'not-connected', message: 'page '
+  + `review: the pictures of ${n} reference(s) are on file, `
+  + `at least ${LEAST} are needed (MF_BAR_FRAMES; tools/bar-sheets.mjs)` });
+
+/** A new review of the build, kept; else why it waits. A build judged
+ * already, its repair question unanswered, is not judged again. */
 async function review(ctx, order) {
-  const got = pageReferences(barFor(order), ctx.deps);
-  if (got.got.length < LEAST) {
-    return { wait: { ok: false, code: 'not-connected', message: 'page '
-      + `review: the pictures of ${got.got.length} reference(s) are on file, `
-      + `at least ${LEAST} are needed (MF_BAR_FRAMES; tools/bar-sheets.mjs)`
-    } };
+  const { stamp } = buildRecordOf(order);
+  const had = waitingMet(order, stamp);
+  if (had?.held) return { wait: had.held };
+  let verdict = had?.verdict;
+  if (!verdict) {
+    const got = pageReferences(barFor(order), ctx.deps);
+    if (got.got.length < LEAST) return { wait: tooFew(got.got.length) };
+    verdict = await judge(ctx, got, metered(ctx));
   }
-  let verdict = await judge(ctx, got, metered(ctx));
   // a ruling owed is met only when the reviewer says so of this build
   const ruled = verdict.outcome === 'pass'
     ? await pageMet(ctx, seatOf(ctx)) : null;
+  if (ruled?.silent) return { wait: holdMet(ctx, stamp, verdict, had) };
+  endMet(ctx);
   if (ruled && !ruled.met) {
     verdict = { ...verdict, outcome: 'fail', notes: [...verdict.notes,
       `ruling not met: ${ruled.words || 'the reviewer did not say'}`] };
@@ -174,16 +183,11 @@ async function reviewed(ctx, order) {
   let seen = waitingReview(order, stamp) ?? (ruledBuild(readOrder(ctx.file),
     mark) && list(order.pageReviews).findLast((r) => r.record === stamp));
   if (!seen) {
-    const same = await nothingShows(ctx, order, seat);
-    if (same?.result) return same.result;
-    const made = same ?? await review(ctx, order);
+    const same = await nothingShows(ctx, order);
+    if (same) return same;
+    const made = await review(ctx, order);
     if (made.wait) return made.wait;
     seen = made.seen;
-    if (same) {
-      const now = readOrder(ctx.file);
-      writeOrder(ctx.file, { ...now,
-        pageReviews: [...list(now.pageReviews), seen] });
-    }
   }
   const ruling = await pageTalk(ctx, seen, seat);
   const held = await pageUnended(ctx, seat);

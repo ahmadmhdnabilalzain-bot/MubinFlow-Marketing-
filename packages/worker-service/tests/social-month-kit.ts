@@ -35,8 +35,13 @@ export function monthPieces(mix: Mix): SocialPiece[] {
         platform: PLATFORMS[out.length % PLATFORMS.length]!,
         day: "2026-12-24", hashtags: ["#bakery", "#Dubai"],
         caption: { en: `Fresh bread ${id}`, ar: `خبز طازج ${id}` },
-        files: [`${id}.png`], standIn: false,
-        ...(f === "cinematic" ? { film: { file: `${id}.mp4` } } : {}) });
+        standIn: false,
+        // a made video has its film, and lists it among its files
+        ...(f === "motion" || f === "cinematic" ? { form: f,
+          files: [`${id}.mp4`, `${id}.png`], film: { file: `${id}.mp4` } }
+          // a carousel records the frames drawn and has a file for each
+          : f === "carousel" ? { files: [`${id}.png`, `${id}-2.png`],
+            design: { slides: 2 } } : { files: [`${id}.png`] }) });
     }
   }
   return out;

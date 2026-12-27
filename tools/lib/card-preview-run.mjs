@@ -3,6 +3,7 @@
 // (card-preview-talk.mjs) of remakes, ruled after three rounds. Every
 // part that reaches a model or the network is passed in (`d`):
 // { image, ask, model, rasterise? }.
+import { keptRefused } from './lift-gate.mjs';
 import { recordMade } from './picture-record.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -217,11 +218,13 @@ async function shownRow(card, k, d, paid, mine) {
   // a ruling that stands lifts judgement, never what code holds, and only
   // once both sides have confirmed it
   const open = openTalk(card, k);
+  const last = lastTalk(card, k);
   // a ruling counts for the bytes it was given on, and no other
   const ruled = (p) => (paid.verdict?.on?.includes(p.print)
     ? paid.verdict : undefined);
   // a handed picture that was judged is the card, over any ruling
-  const lifted = (p) => p.judged || ruled(p)?.stands;
+  const lifted = (p) => p.judged
+    || (ruled(p)?.stands && !keptRefused(last));
   const against = (p) => (lifted(p) && !open.length ? heldOf(p)
     : [...open, ...p.faults,
       ...(ruled(p) && !p.judged ? [`ruled: ${ruled(p).words}`] : [])]);
@@ -258,8 +261,12 @@ async function shownRow(card, k, d, paid, mine) {
   return fileRow(card, k, why);
 }
 
+const talksOfCard = (card, k) => talksAt(path.join(k.out,
+  `talks-${card.id}.json`)).talks;
+const lastTalk = (card, k) => talksOfCard(card, k).at(-1);
+
 const openTalk = (card, k) => {
-  const { talks } = talksAt(path.join(k.out, `talks-${card.id}.json`));
+  const talks = talksOfCard(card, k);
   return talks.some((t) => t.state !== 'confirmed') ? talkProblems(talks) : [];
 };
 

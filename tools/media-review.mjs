@@ -299,11 +299,7 @@ export function judgementProblems(rec, read) {
     return [`${at}: ${rec.reviewFile} is not a ${REVIEW_MODEL} review `
       + 'with its cost'];
   }
-  let record;
-  try { record = JSON.parse(read(recordPath(rec.reviewFile))); } catch {
-    record = undefined;
-  }
-  const open = reviewTalkFault(text, record);
+  const open = reviewTalkFault(text);
   return open ? [`${at}: ${open}`] : [];
 }
 
@@ -423,8 +419,8 @@ export async function main(argv = process.argv.slice(2), d = {}) {
       door: ask }) });
   keepJudgement(a, { ...judged, talked: true });
   const { review: r } = judged;
-  writeReview(a.out, r, r.model, r.costUsd.toFixed(4), judged.sent,
-    judged.tail + line);
+  writeAtomic(a.out, reviewFile(r, r.model, r.costUsd.toFixed(4),
+    judged.sent) + judged.tail + line);
   console.log(`wrote ${a.out}; ${judged.paid}; ${line.trim()}`);
   if (unlifted) console.log(unlifted);
   if (talk.state !== "confirmed" || unlifted || line.includes(" stopped")) {

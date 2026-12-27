@@ -16,15 +16,6 @@ function clock() {
     off: () => mock.timers.reset() };
 }
 
-/** The later runs that end a talk once both sides speak again. */
-async function ended(run, time) {
-  for (let n = 0; n < 4; n += 1) {
-    time.hours(48);
-    try { return await run(); } catch (e) { if (n === 3) throw e; }
-  }
-  return undefined;
-}
-
 /** One row for the Account Manager, naming the job; `own`: the road's. */
 const oneRow = (road, own = false) => {
   const rows = road.rows();
@@ -46,21 +37,28 @@ async function held30(road, own) {
   return time;
 }
 
-const closes = async (road) => {
+/** A ruling lifts no Arabic the writer refused: the talk that ends by it
+ * leaves the one row that names it. */
+const staysHeld = async (road) => {
   const time = await held30(road);
   Object.assign(road.o, { silent: false, fine: true });
-  await ended(road.run, time);
-  assert.deepEqual(road.rows(), []);
+  for (let n = 0; n < 4; n += 1) {
+    time.hours(48);
+    await assert.rejects(road.run(), /not confirmed|not lifted/);
+    oneRow(road);
+  }
+  await assert.rejects(road.run(), /is ruled "stands", not lifted/);
   time.off();
 };
 
 for (const where of ['order', 'folder']) {
-  test(`Arabic gate, ${where}: a silent talk has one row, gone when it `
-    + 'ends', () => closes(gateRoad({ where, silent: true })));
+  test(`Arabic gate, ${where}: a silent talk has one row, which stays when `
+    + 'its ruling lifts nothing', () => staysHeld(gateRoad({ where,
+    silent: true })));
 }
 
-test('site copy: a silent Arabic talk has one row under the job',
-  () => closes(siteCopyRoad()));
+test('site copy: a silent Arabic talk has one row under the job, which '
+  + 'stays when its ruling lifts nothing', () => staysHeld(siteCopyRoad()));
 
 test('film bar: a silent talk tells the Account Manager once', async () => {
   (await held30(filmBarRoad(), true)).off();

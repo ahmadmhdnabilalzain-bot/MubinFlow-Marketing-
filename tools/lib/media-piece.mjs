@@ -48,9 +48,11 @@ export const holding = (t) => t.state !== 'confirmed'
  * piece's talk is never taken up. */
 export function baseOf(talks, a) {
   const own = ownOf(a);
-  const had = talks.findLast((t) => t.id.startsWith(own) && holding(t));
-  return had ? had.id.split('#')[0]
-    : `${own}${takeOf(a.media).slice(0, 12)}`;
+  // a take held unlifted: its talk is taken up for those bytes alone
+  const print = `${own}${takeOf(a.media).slice(0, 12)}`;
+  const had = talks.findLast((t) => t.id.startsWith(own)
+    && (holding(t) || (t.lifted === false && t.id.startsWith(print))));
+  return had ? had.id.split('#')[0] : print;
 }
 
 /** The talk on file from before talks named their piece that still holds

@@ -87,11 +87,7 @@ export const hasArabic = (l: MarketingArabicLine) =>
 export async function evaluate(n: number, all: readonly MarketingArabicLine[],
   drift: MarketingArabicFinding[], known0: readonly string[],
   kept: MarketingKeptBrand | undefined, earlier: readonly string[],
-  d: MarketingApprovalDeps, now: () => string,
-  /** Readers whose refusal a ruling lifted: their reading is kept, not
-   * asked again, and stops nothing unless it leaves a checker's finding
-   * uncleared. */
-  lifted: ReadonlyMap<ArabicRole, MarketingArabicReview> = new Map()):
+  d: MarketingApprovalDeps, now: () => string):
   Promise<{ round: Round;
   faults: Fault[]; unreadable?: string }> {
   // A line with no Arabic letter (an "@") is in the hash, not in review.
@@ -124,7 +120,7 @@ export async function evaluate(n: number, all: readonly MarketingArabicLine[],
   const found = tools.flatMap((t) => t.findings);
   for (const [role, seat] of [["editor", d.editor],
     ["second", d.second]] as const) {
-    const v = lifted.get(role) ?? await review(role, seat, lines, found,
+    const v = await review(role, seat, lines, found,
       now, earlier)
       .catch((e: unknown) => {
         if (e instanceof SeatDown) e.round = round;
@@ -132,9 +128,7 @@ export async function evaluate(n: number, all: readonly MarketingArabicLine[],
       });
     if (typeof v === "string") return { round, faults: [], unreadable: v };
     round.reviews.push(v);
-    const cleared = new Set(v.clears.map((c) => c.ref));
-    if (v.verdict === "faults" && !(lifted.has(role)
-      && found.every((f) => cleared.has(f.ref)))) {
+    if (v.verdict === "faults") {
       return { round, faults: v.faults };
     }
   }

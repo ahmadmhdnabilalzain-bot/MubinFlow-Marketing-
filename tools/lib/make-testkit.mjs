@@ -2,6 +2,7 @@
 // UAE order opened through `init`, and scripted model sessions that
 // act through the real tool host and the real product store, so that
 // nothing is paid and every gate is the real one.
+import { lifting } from './had-testkit.mjs';
 import { plantBrief } from './brief-fixture.mjs';
 import './gate-testkit.mjs';
 import './sector-bar-testkit.mjs';
@@ -210,6 +211,11 @@ export const says = (text) => session(async (r) => {
 export function inOrder(...sessions) {
   const left = [...sessions];
   return { async run(r) {
+    // the two seats of a "stands" answer beside the scripted runs
+    const asked = Object.values(r).find((v) => typeof v === 'string'
+      && v.includes('--- the review ---'));
+    const both = asked && lifting(asked);
+    if (both) return says(both).run(r);
     const next = left.shift();
     if (!next) throw new Error('a run came with no scripted session');
     return next.run(r);

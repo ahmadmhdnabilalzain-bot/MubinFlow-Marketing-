@@ -6,6 +6,7 @@
 // platform; where none exists the post is not made and the reason is
 // named. A returned piece's new version replaces the post's content and
 // asks the client again.
+import { marketingSlotKey } from "./piece-id";
 import { marketingClientRow } from "./consent-row";
 import {
   marketingPayloadHash, type MarketingAction, type MarketingPost,
@@ -37,7 +38,6 @@ export type MarketingMadePost = { slot: string; platform: string;
   /** No file was exported: the post waits for one. */
   noFile?: true };
 
-const keyOf = (id: string) => id.replace(/_/g, "-");
 const gulf = (t: string) => new Date(Date.parse(`${t.replace(" ", "T")}:00Z`)
   - 4 * HOUR).toISOString();
 const rows = (b: unknown, k: string): Record<string, any>[] =>
@@ -125,7 +125,8 @@ function build(client: string, slot: Slot, cal: Doc, parts: Parts,
     slot.platform, due, version), client, classId: CLASS,
   agent: "social-media-manager", payload: { type: "post", ref: id,
     hash: marketingPayloadHash("post", body as never) },
-  platform: slot.platform, item: { type: "calendar-slot", id: keyOf(slot.id) },
+  platform: slot.platform,
+  item: { type: "calendar-slot", id: marketingSlotKey(slot.id) },
   carriesArabic: marketingCarriesArabic(post.words), dueAt: due,
   notAfter: new Date(Date.parse(due) + 168 * HOUR).toISOString(),
   idempotencyKey: `mk-${id}-${version}`,
@@ -136,7 +137,7 @@ function build(client: string, slot: Slot, cal: Doc, parts: Parts,
 async function one(s: MarketingStoreOps, client: string, cal: Doc,
   docs: Doc[], slot: Slot): Promise<MarketingMadePost> {
   const out = { slot: slot.id, platform: slot.platform };
-  const key = keyOf(slot.id);
+  const key = marketingSlotKey(slot.id);
   const content = rows(cal.body, "postContent").find((r) => r["id"]
     === slot.id);
   const video = content?.["contentType"] === "video"
@@ -217,7 +218,7 @@ async function place(s: MarketingStoreOps, client: string, cal: Doc,
 async function waitingOnFiles(store: Pick<
   import("../ports").MarketingStore, "get">, client: string, cal: Doc,
 slot: Slot, made: MarketingMadePost | undefined) {
-  if (!made?.why?.startsWith("no file")) return;
+  if (!made?.noFile || !made.why) return;
   const id = marketingKeyedId("post", client, slot.id, slot.platform);
   const post = await store.get(client, "post", id);
   const back = post.ok && post.record.state === "changes-requested";

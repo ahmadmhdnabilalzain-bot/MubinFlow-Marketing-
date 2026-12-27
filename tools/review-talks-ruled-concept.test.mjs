@@ -8,7 +8,7 @@ import { good, keptOf, make, prepare, versioned }
   from './lib/concept-flow-kit.mjs';
 import { scriptedAsk } from './lib/concept-testkit.mjs';
 import { TALK_FORM } from './lib/gen-loop-talk.mjs';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, ruled, liftingText } from './lib/had-testkit.mjs';
 import { inOrder, read, session } from './lib/make-testkit.mjs';
 import { reopenHeld } from './talk-reopen.mjs';
 import { releaseRow } from './lib/talk-release.mjs';
@@ -19,6 +19,7 @@ const ORDER = 'tell it as five stories';
 function seats(stands = false, confirms = true) {
   const base = scriptedAsk(['approved']);
   return async (a) => {
+    if (liftingText(a)) return liftingText(a);
     const words = a.task.startsWith(TALK_FORM.rule) ? ruled(ORDER, stands)
       : a.task.startsWith(TALK_FORM.have) ? (confirms ? had('I have it.')
         : '{"confirmed":false,"words":"Say it again."}')

@@ -107,6 +107,12 @@
   }
  ],
  "exempt": [
+  {"dir": "tools/lib", "file": "build-match.mjs",
+    "export": "pickedFaults",
+    "why": ["says why the client's picture is not known; no set is shown"]},
+  {"dir": "apps/web/src/server", "file": "talk-shut.ts",
+    "export": "adsShown",
+    "why": ["takes off what a shut talk may not show; offers no options"]},
   {"dir": "tools/lib", "file": "media-rows.mjs",
     "export": "dropRows",
     "why": ["takes off the rows of a talk that is closed; no options"]},

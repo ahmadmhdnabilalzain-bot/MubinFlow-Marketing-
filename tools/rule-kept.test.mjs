@@ -9,7 +9,7 @@ import { test } from 'node:test';
 import { generate, PieceBlocked } from './lib/gen-loop.mjs';
 import { config, fakeModel, fakeRender, job }
   from './lib/gen-loop-testkit.mjs';
-import { had, ruled, ruleFolder } from './lib/had-testkit.mjs';
+import { had, ruled, ruleFolder, lifting } from './lib/had-testkit.mjs';
 import { writeSet } from './lib/prompt-set.mjs';
 import { mendRound } from './lib/rule-reader.mjs';
 import { releaseHeld } from './lib/talk-release.mjs';
@@ -51,6 +51,7 @@ test('every caller of the rule read files its round', () => {
 const reader = (yes, seen, mark, file = 'a.md') => (r) => {
   seen.push(r.system.startsWith('Talk.') ? 'talk' : 'read');
   const words = 'It stands as it is.';
+  if (lifting(r.task)) return lifting(r.task);
   if (r.system.startsWith('Talk.')) {
     return JSON.stringify(r.system.includes('"confirmed"')
       ? { confirmed: yes, words } : { stands: true, words });

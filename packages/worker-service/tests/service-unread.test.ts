@@ -38,3 +38,32 @@ describe.each(["callback-event", "client-request", "task", "consult"])(
         expect(r.good).toBeGreaterThan(0);
       }, 280_000);
   });
+
+describe("the tasks can be read again", () => {
+  it("closes the row, and the run goes", async () => {
+    const p = await open({ session: scripted() });
+    await addClient(p, BAD);
+    const s: any = p.ports.store;
+    const list = s.list.bind(s);
+    let down = true;
+    s.list = (c: string, k: string, f?: unknown) => down && k === "task"
+      ? Promise.resolve({ ok: false, code: "transaction-failed",
+        message: "down" }) : list(c, k, f);
+    const svc = createService({ host: pilotHost(p), jobs: fakeJobs().ports,
+      records: memoryRecords() } as never);
+    for (let i = 0; i < 5; i += 1) await svc.tick();
+    const rows = async () => {
+      const l: any = await list(BAD, "alarm");
+      return l.records.map((r: any) => r.record)
+        .filter((r: any) => r.kind === "talk-held");
+    };
+    expect((await rows()).map((r: any) => r.subject)
+      .filter((x: string) => x.startsWith("ceiling "))).toEqual([]);
+    down = false;
+    for (let i = 0; i < 5; i += 1) await svc.tick();
+    expect((await rows()).filter((r: any) => !r.closedAt)).toEqual([]);
+    expect(((await list(BAD, "agent-run")) as any).records.length)
+      .toBeGreaterThan(0);
+    await p.close();
+  }, 280_000);
+});

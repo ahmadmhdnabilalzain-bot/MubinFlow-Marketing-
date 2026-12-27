@@ -127,9 +127,11 @@ test('two ruled documents: one passing leaves the other held', async () => {
   assert.equal(rowsAt(file).length, 1, 'the first document is still held');
 });
 
-test('a floor row goes when its silent side comes back', async () => {
-  const road = await ROADS.floor();
-  await road.hold();
-  await road.back();
-  assert.equal(road.rows().length, 0);
-});
+test('a floor row stays when its silent side only says it will',
+  async () => {
+    const road = await ROADS.floor();
+    await road.hold();
+    await road.back();
+    // words close nothing: the piece is not handed in
+    assert.equal(road.rows().length, 1);
+  });

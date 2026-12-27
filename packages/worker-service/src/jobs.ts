@@ -209,10 +209,11 @@ export async function runSlot(e: JobEnv, row: JobRow, client: string,
   // a new slot (a newer build) does not sit out the old one's rest
   const rests = was?.state !== "gave-up" || was.slot === slot;
   // an answered talk, or the matter marked done, ends the rest
-  const answered = was?.nextTryAt !== undefined
-    && (await talkAnswered(e, client, was.lastRunAt ?? "")
-      || (was.state === "gave-up" && await freed(e,
-        triageKey(client, name, slot))));
+  const woken = was?.nextTryAt !== undefined
+    && await talkAnswered(e, client, was.lastRunAt ?? "");
+  const answered = woken || (was?.nextTryAt !== undefined
+    && was.state === "gave-up" && await freed(e,
+    triageKey(client, name, slot)));
   if (!answered && rests && was?.nextTryAt !== undefined
     && was.nextTryAt > at) {
     return null;
@@ -242,6 +243,10 @@ export async function runSlot(e: JobEnv, row: JobRow, client: string,
     const next = settle(e, again, { job: name, client, slot,
       failures: again?.failures ?? 0, lastRunAt: at, state: "retrying" },
     r, at, row.every === "order");
+    // the try an answer bought failed where it stood: the one row says so
+    if (woken && next.state === "gave-up") {
+      next.lastError = `the last answer did not help: ${next.lastError}`;
+    }
     if (next.state === "gave-up") next.mark = await changeMark(e, client);
     await e.records.put("job-state", key(client, name), next);
     await readBackMatter(e, next, again, at);

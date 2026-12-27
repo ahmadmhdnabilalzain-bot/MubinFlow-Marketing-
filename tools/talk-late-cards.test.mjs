@@ -8,7 +8,7 @@ import path from 'node:path';
 import { runCardStep } from './lib/card-steps.mjs';
 import { cardOrder, standInDeps } from './lib/card-steps-testkit.mjs';
 import { rankSystem } from './lib/concept-select.mjs';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, lifting, ruled } from './lib/had-testkit.mjs';
 import { releaseAll } from './lib/card-release-testkit.mjs';
 import { openRows } from './lib/held-rows.mjs';
 import { releaseRow } from './lib/talk-release.mjs';
@@ -16,6 +16,10 @@ import { TALK_FORM } from './lib/gen-loop-talk.mjs';
 import { HAVE_ASK } from './lib/talks.mjs';
 
 const no = JSON.stringify({ confirmed: false, words: 'Say it again.' });
+
+/** The card's fault is its low rank: a matter of composition. */
+const LOOK = { 'stand-in score A': 'composition',
+  'This fault still stands': 'composition' };
 
 /** One order. `seat.yes`: what a side asked to have a ruling replies;
  * `seat.low`: a headline the ranker fails once it reviews, until that card
@@ -44,6 +48,8 @@ function order(seat) {
     calls.push(have ? 'have' : rework ? 'rework'
       : `${q.channel} ${q.task.slice(0, 60)}`);
     if (have) return { text: seat.yes, costUsd: 0 };
+    const lift = lifting(q.task, LOOK);
+    if (lift) return { text: lift, costUsd: 0 };
     // the dropper's check of its own taken-back drop
     if (q.task.startsWith('Confirm or not.')) {
       const text = JSON.stringify({ settled: true, words: 'Closed.' });
@@ -100,8 +106,18 @@ for (const [name, yes] of [['a no', no], ['prose', 'Not yet, I cannot.']]) {
         seat.yes = had('I have it.');
         release();
         const late = await run();
-        assert.equal(late.ok, true, late.message);
-        assert.deepEqual(late.rows, []);
+        if (yes === no && !stands) {
+          // the manager overrules a drop for a sector nobody could read:
+          // no matter of taste, so it stays held with that talk's one row
+          assert.equal(late.ok, false);
+          assert.match(late.message, /is ruled "stands", not lifted/);
+          assert.equal(late.rows.length, 1, JSON.stringify(late.rows));
+          assert.match(late.rows[0].matter, /\/drops-1-/);
+          assert.equal(late.rows[0].talk, late.rows[0].matter);
+        } else {
+          assert.equal(late.ok, true, late.message);
+          assert.deepEqual(late.rows, []);
+        }
         const after = await run();
         assert.deepEqual(after.calls, []);
       });

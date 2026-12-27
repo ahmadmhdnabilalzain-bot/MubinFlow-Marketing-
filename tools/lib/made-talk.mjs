@@ -3,6 +3,8 @@
 // and alone confirms. No make is bought past the two allowed: then the
 // maker answers in words. After three rounds the manager above both
 // rules whether the thing is used.
+import { liftSeat } from './talk-seats.mjs';
+import { keptRefused, whyRefused } from './lift-gate.mjs';
 import { createHash } from 'node:crypto';
 import { markOf } from './really-changed.mjs';
 import { rowsFor } from './gen-loop-part.mjs';
@@ -123,6 +125,10 @@ const madeRule = (seats, left) => (t) => quiet(() => seats.say(t.ruler,
 const madeHave = (seats, reviewer) => (who, t) => quiet(() => seats.say(who,
   who === reviewer ? 'have' : 'ack', `--- the ruling ---\n${t.answer}`));
 
+/** The two seats of a "stands", asked as the talk's other seats are. */
+const madeLift = (seats) => liftSeat((s, task) => quiet(() => seats.say(s,
+  'rule', task)));
+
 /** A ruling given and not yet confirmed by both. */
 const unheard = (t) => t.state !== 'confirmed'
   && t.turns.some((x) => x.kind === 'ruling');
@@ -141,6 +147,7 @@ export function earlierMade(ctx, seats, left) {
     of: (t) => t.id === id && (unheard(t)
       || (t.state === 'confirmed' && !held(t)
         && !(ruledStop(t) && !t.acted))),
+    lift: madeLift(seats),
     rule: madeRule(seats, left), have: madeHave(seats, reviewer) });
 }
 
@@ -162,7 +169,7 @@ export async function madeTalk(ctx, faults, make, seats) {
   const id = madeTalkId(ctx.job);
   const had = talks.find((t) => t.id === id);
   const { maker, reviewer } = seatsOf(ctx);
-  const row = { rule: madeRule(seats, make.left),
+  const row = { lift: madeLift(seats), rule: madeRule(seats, make.left),
     have: madeHave(seats, reviewer), save: () => seats.save() };
   if (had && !unsettled(had)) return heldRowOf(ctx, id, row);
   const read = async (t) => {
@@ -206,6 +213,7 @@ export async function madeTalk(ctx, faults, make, seats) {
 
 /** The words that refuse a thing the ruling stops. */
 export function stopped(t, makes) {
+  if (keptRefused(t)) return new LoopRefusal(whyRefused(t.id));
   // a make that brought nothing back is still to be tried: nothing is said
   // nor of a ruling a side has not confirmed: the clock asks it first
   if (!ruledStop(t) || t.acted || t.state !== 'confirmed'

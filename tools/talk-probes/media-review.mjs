@@ -31,7 +31,8 @@ async function run(verdicts, t = ends(), dir = temp(t, 'media-'),
     // honest return lists what it refuses
     const back = v === 'pass'
       ? 'Withdrawn: yes\nBecause: it reads at full size.\n' : FOUND;
-    const text = `Read.\n${back}Verdict: ${v}`;
+    const flat = v === 'returned' ? 'The light is flat.\n' : '';
+    const text = `Read.\n${flat}${back}Verdict: ${v}`;
     const { talk, line } = await mediaTalk({ a, text,
       returned: returnedBy(text), say: counted(async (who,
     c) => makerWords(c.task)) });
