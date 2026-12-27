@@ -5,6 +5,7 @@ import { checkoutHolds } from "../src/checkout-holds";
 import { searchFormRecords, writeSearchForm } from "../src/search-form";
 import { socialFormRecords, writeSocialForm } from "../src/social-form";
 import { CLIENT, freshDb, host } from "./kit";
+import { joinReplyDoors } from "./reply-doors-kit";
 
 const order = (service: string) => ({ id: "o-1", service,
   createdAt: "2026-12-24T09:00:00.000Z" });
