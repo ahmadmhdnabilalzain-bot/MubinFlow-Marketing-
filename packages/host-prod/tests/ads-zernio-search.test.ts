@@ -58,8 +58,10 @@ const media = { meta: { kind: "image", file: "a/bread.jpg" },
   linkedin: { kind: "image", file: "a/bread.jpg" },
   reddit: { kind: "image", file: "a/bread.jpg" } };
 
-function builder(w: ReturnType<typeof world>, x: keyof typeof media) {
+function builder(w: ReturnType<typeof world>, x: keyof typeof media,
+  goOn?: true) {
   return () => zernioCampaignPort(w.d, x).build(C, "o1", {
+    ...(goOn ? { goOn } : {}),
     platform: x, adAccountId: "conn-1", accountRef: "zad-1",
     startDate: "2026-12-08", dailyAed: 100, days: 30, totalAed: 3000 },
   [{ id: `cr-${x}`, platform: x, text: { en: "Fresh bread daily",
@@ -103,4 +105,38 @@ it("searches before it sends again within the key's life", async () => {
   expect(await build()).toMatchObject({ ok: true });
   expect(w.searches).toHaveLength(1);
   expect(w.creates).toHaveLength(2);
+});
+
+it.each(["x", "snapchat", "linkedin", "reddit"] as const)(
+  "%s: an empty stored list sends again only on goOn", async (x) => {
+    const w = world(), build = builder(w, x);
+    await build();
+    w.script.create = 202;
+    expect(await build()).toMatchObject({ ok: false, mend: "unknown" });
+    expect(w.creates).toHaveLength(1);
+    w.clock.ms += 20 * HOUR;
+    expect(await builder(w, x, true)()).toMatchObject({ ok: true });
+    expect(w.creates).toHaveLength(2);
+  });
+
+it("an ad inside a campaign is sent again only on goOn", async () => {
+  const w = world(), build = builder(w, "tiktok");
+  w.script.create = 202;
+  w.d.form = async () => ({ ...FORM as object,
+    languages: ["english", "emirati-arabic"] }) as never;
+  let ads = 0;
+  const http = w.d.http;
+  w.d.http = async (r) => {
+    if (r.method === "POST" && String(r.body).includes("adSetId")
+      && ++ads === 1) throw new Error("no answer");
+    const out = await http(r);
+    return r.method === "POST" ? { status: 202, body: { id: "j1",
+      status: "succeeded", errors: [], result: { platformCampaignId:
+        "camp-9", platformAdSetId: "set-1" } } } : out;
+  };
+  expect(await build()).toMatchObject({ ok: false, mend: "unknown" });
+  expect(await build()).toMatchObject({ ok: false, mend: "unknown" });
+  expect(ads).toBe(1);
+  expect(await builder(w, "tiktok", true)()).toMatchObject({ ok: true });
+  expect(ads).toBe(2);
 });

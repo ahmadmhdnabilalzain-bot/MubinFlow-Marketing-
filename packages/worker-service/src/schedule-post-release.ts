@@ -13,6 +13,7 @@ import {
   marketingScriptedClassifier,
   type MarketingPorts,
 } from "@payroll/marketing/marketing";
+import { signedFilms } from "./film-order";
 import type { JobEnv } from "./jobs";
 
 const CLASS = "publish-post-made-after-calendar-release";
@@ -123,6 +124,7 @@ export async function postHolds(e: JobEnv, x: PostToRelease):
   Promise<string[]> {
   const f = await factsOf(e.host.ports, x.client);
   if (!f) return ["no-switch"];
+  await signedFilms(e, x);
   const d = await judge(e.host.ports, x, f);
   const why = [
     ...(f.level.why?.reason === "paused" ? ["client-paused"] : []),
