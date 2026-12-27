@@ -15,6 +15,10 @@ const returns = (name, fn, ...rest) => thrown(async (text) => {
 });
 
 export const READ = {
+  // a choice the round acts on: words only, or pictures on the list
+  'change-picture': thrown(async (t) => ['words', 'pictures'].includes(
+    (await lib('change-picture')).choiceOf(t, [{ name: 'hero.png' }])
+      ?.asks)),
   'chat-answered': thrown(async (t) =>
     (await lib('chat-answered')).readAll(['m1'])(t) !== undefined),
   'page-review-talk': thrown(async (t) =>
@@ -123,6 +127,7 @@ const BLIND = [
 export const QUOTED = [...BLIND, ...BLIND.map((q) => (g) => q(signed(g)))];
 
 export const GOOD = {
+  'change-picture': say({ asks: 'pictures', pictures: ['hero.png'] }),
   'prompt-write': say({ prompt: 'a loaf on a table', followed: [],
     adjustments: [] }),
   'chat-answered': say({ answered: { m1: true }, words: 'All are.' }),
