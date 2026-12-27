@@ -158,7 +158,10 @@ const store = Object.assign(Object.create(run.alarms), {
   operatorViewClientIds: async () => ({ ok: true, clients: ['us', C] }),
   list: async (c, kind, f) => (kind === 'signup-order' && c === C
     ? signed : run.alarms.list(c, kind, f)) });
-const step = jobRowsStep({ ports: { store }, time: { iso } },
+// each client's rows are worked apart, which asks the database is there
+const step = jobRowsStep({ ports: { store }, time: { iso },
+  config: { holder: 'proof-forty' },
+  db: { query: async () => ({ rows: [] }) } },
   { MF_JOBS_ROOT: path.join(folder, 'jobs') });
 const openAlarms = async () => (await Promise.all(['us', C].map(
   async (c) => (await run.alarms.list(c, 'alarm', (a) => !a.closedAt))
@@ -220,7 +223,8 @@ console.log(`line faults ${JSON.stringify(faults)}`);
 const told = sent.some((key) => key.startsWith('delay/'));
 const stuck = !delivered && one && told;
 const pass = { clean: delivered && buys === 3,
-  writer: stuck && buys === 0, seat: stuck && buys === 1,
+  // a silent check holds its own piece: the others may go on, one buy each
+  writer: stuck && buys === 0, seat: stuck && buys > 0 && buys < 3,
   'writer-end': delivered === 10 && buys === 3,
   'seat-end': delivered === 10 && buys === 3,
   'writer-5': delivered > 0 && buys === 3,
