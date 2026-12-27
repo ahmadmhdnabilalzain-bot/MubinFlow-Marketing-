@@ -20,7 +20,9 @@ export function marketingShown(text: string, max: number): string {
 
 export type MarketingStanding = { subject: string; what: string;
   /** The row's words: `head`, then the answer given, then `why`. */
-  head: string; why: string };
+  head: string; why: string;
+  /** The order the row is about, or its job: an answer wakes that one. */
+  order?: string | undefined };
 
 /** What a caller with much to say puts in one row's `why`. */
 export const MARKETING_STANDING_WHY = 240;
@@ -56,7 +58,7 @@ export async function marketingStandingRow(store: MarketingStore,
     - Date.parse(row!.raisedAt)) / DAY_MS) : 0;
   const figures = figuresOf(s.head, s.why, days, said?.words);
   return await marketingHeldAlarm(store, client, s.subject, s.what,
-    figures, at, "run", undefined, "step-stuck", cause)
+    figures, at, "run", undefined, "step-stuck", cause, undefined, s.order)
     ? "stands" : "failed";
 }
 
