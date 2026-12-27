@@ -130,6 +130,12 @@ export function releaseTeamRow(matter, words, by) {
   });
 }
 
+/** A file that cannot be looked at holds no talk to reopen; its own
+ * reader says what is wrong with it. */
+const isFile = (file) => {
+  try { return fs.statSync(file).isFile(); } catch { return false; }
+};
+
 /** The talk files of `dir` a bare row of `matter` speaks for. */
 function filesFor(dir, matter) {
   const rows = new Set(openRows(path.join(dir, 'order.json'))
@@ -141,7 +147,7 @@ function filesFor(dir, matter) {
   };
   return fs.readdirSync(dir, { recursive: true })
     .map((name) => path.join(dir, String(name)))
-    .filter((file) => fs.statSync(file).isFile() && !theirs(file));
+    .filter((file) => isFile(file) && !theirs(file));
 }
 
 export function releaseHeld(dir, words, by, matter, clock) {
