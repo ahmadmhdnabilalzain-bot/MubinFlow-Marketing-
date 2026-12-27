@@ -86,6 +86,10 @@ export function readReview(text) {
   const got = objectOf(text);
   if (!got.value) return got;
   const no = (why) => ({ kind: 'unreadable', why });
+  const said = got.value.words;
+  if (said !== undefined && typeof said !== 'string') {
+    return no('"words" is not text');
+  }
   const score = scoreOf(got.value.score);
   if (score === undefined) return no('"score" is not 0 to 100');
   let adjustments;
