@@ -7,7 +7,8 @@ import type { SocialPiece } from "../src/social-order-types";
 import { piece, rig, stub } from "./social-order-kit";
 
 const C = "demo-bakery";
-const WHY = "The render cannot be made for this order.";
+// the manager's answer: internal, never the client's to read
+const WHY = "Internal: client is slow to pay";
 const failed = (id: string): SocialPiece => ({ ...piece(id),
   kind: "reel", form: "motion", film: { error: "the render failed" } });
 
@@ -91,8 +92,28 @@ describe("settled on a held film", () => {
     expect(t.sent[0]!.ids).not.toContain("p1");
     const named = [{ id: "p1", form: "motion", reason: WHY }];
     expect(t.sent[0]!.notMade).toMatchObject(named);
-    expect(await t.r.rec.get("social-delivery", `${C}/o1`))
-      .toMatchObject({ notMade: named });
+    // the manager's words stay in the order's record and go no further
+    expect((await t.r.state())!.notMade).toMatchObject(named);
+    const sent = await t.r.rec.get("social-delivery", `${C}/o1`);
+    expect(sent).toMatchObject({ notMade: [{ id: "p1", form: "motion" }] });
+    const msgs = await t.r.msgs();
+    // nor in any part of the record the client's pages read
+    const { notMade: _ours, ...shown } = (await t.r.state())!;
+    expect(JSON.stringify([msgs, sent, shown]))
+      .not.toContain("slow to pay");
+    // the client is told what is missing, when it is left out and at
+    // delivery; never that all is there
+    const day = new Intl.DateTimeFormat("en-GB", { day: "numeric",
+      month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(
+      `${(await t.r.state())!.notMade![0]!.day}T00:00:00Z`));
+    const said = (key: string) => msgs.filter((m) => m.key.endsWith(key))
+      .map((m) => JSON.stringify(m));
+    for (const [key] of [["p1/not-included"], ["/delivery"]]) {
+      expect(said(key!)).toHaveLength(1);
+      expect(said(key!)[0]).toContain(`video of ${day}`);
+      expect(said(key!)[0]).toMatch(/not included/i);
+      expect(said(key!)[0]).toContain("Our team can tell you more");
+    }
     expect([t.remade(), (await t.open()).length]).toEqual([0, 0]);
   });
   it("every piece: no empty delivery, one row", async () => {

@@ -4,7 +4,8 @@
 import { closeRows } from "./order-held";
 import { formOf } from "./social-calendar";
 import { endChange } from "./social-order-held";
-import { save, type Ctx } from "./social-order-ctx";
+import { save, tell, type Ctx } from "./social-order-ctx";
+import { missingNames, socialLine } from "./social-order-lines";
 import type { PieceState, SocialPiece } from "./social-order-types";
 import type { HeldRow } from "./types";
 
@@ -13,8 +14,9 @@ const MATTER = "part-missing/";
 export const partHeld = (p: PieceState, why: string, at: string):
   HeldRow => ({ order: null, matter: `${MATTER}${p.id}`, at,
   // the answers come first: a long reason is cut, never they
-  why: `${p.id} is held. goOn makes it once more, stop buys nothing, `
-    + `settled closes the row and it stays held: ${why}` });
+  why: `${p.id} is held. goOn makes it anew; stop buys nothing and keeps `
+    + "this row; settled leaves it out and delivers the rest (your words "
+    + `are never sent to the client): ${why}` });
 
 export const partNote = (p: PieceState) =>
   p.talkHeld?.find((h) => h.matter.startsWith(MATTER));
@@ -23,14 +25,18 @@ export const partNote = (p: PieceState) =>
 export type Again = { plain: (p: PieceState) => SocialPiece;
   carry: (c: Ctx, p: PieceState) => Promise<unknown> };
 
-/** The piece is not made: it leaves the set, named with the reason. */
-function closeOff(c: Ctx, p: PieceState, a: { words: string; by: string }) {
+/** The piece is not made: it leaves the set. The manager's reason stays
+ * in the record; the client is told in our fixed words what is missing. */
+async function closeOff(c: Ctx, p: PieceState,
+  a: { words: string; by: string }) {
   c.rec.notMade = [...(c.rec.notMade ?? []), { id: p.id, form: formOf(p),
     day: p.day, why: p.reasons?.[0] ?? "", reason: a.words, by: a.by,
     at: c.at }];
   c.rec.pieces = c.rec.pieces.filter((x) => x.id !== p.id);
   if (c.rec.stories) c.rec.stories = c.rec.stories.filter(
     (x) => x.id !== `${p.id}-story`);
+  await tell(c, `${p.id}/not-included`, "stage", socialLine("not-included",
+    { list: missingNames([{ form: formOf(p), day: p.day }]) }));
 }
 
 /** Acts on what was answered on the piece's row, if anything. */
