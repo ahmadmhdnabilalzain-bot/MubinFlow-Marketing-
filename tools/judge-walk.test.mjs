@@ -11,8 +11,11 @@ import { GOOD, QUOTED, READ, WAITS, WAITS_UNFED }
   from './judge-walk-testkit.mjs';
 
 const LIB = new URL('./lib/', import.meta.url).pathname;
-const DOOR = new RegExp(['step: [\'"](review|judge|read)[\'"]',
-  'judging: true', 'channel: [\'"][a-z-]+[\'"]'].join('|'));
+// a channel or step named by a constant or a variable is a door too
+const DOOR = new RegExp(['step: [^,\\n}]*[\'"](review|judge|read)[\'"]',
+  'judging: true', 'channel: [\'"][a-z-]+[\'"]',
+  '[{,]\\s*channel: [A-Za-z_][\\w.]*\\s*[,}]',
+  '[{,]\\s*channel\\s*[,}]'].join('|'));
 const ANSWER = new RegExp(['JSON\\.parse\\(', 'jsonOf\\(', 'jsonIn\\(',
   'parseDoc\\(', 'verdictOf\\(', 'readSaid\\(', 'readFault', 'ruleOf\\(',
   'haveOf\\('].join('|'));

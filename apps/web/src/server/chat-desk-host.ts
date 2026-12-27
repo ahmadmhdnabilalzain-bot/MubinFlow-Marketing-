@@ -57,8 +57,8 @@ async function heldRow(client: string, talk: string, cause: string,
   if (open.ok && open.records.length > 0) return;
   if (!await marketingHeldAlarm(store, client, `chat ${talk} @${now}`,
     "your chat with us",
-    // the row's most; what it leaves out is counted aloud, and in the log
-    marketingShown(`chat ${client}/${talk} keeps failing: ${cause}`, 400), now,
+    marketingShown(`chat ${client}/${talk} keeps failing: ${cause}`, 400),
+    now,
     "run")) console.error(`no held row for chat ${client}/${talk}`);
 }
 
