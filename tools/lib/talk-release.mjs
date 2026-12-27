@@ -25,6 +25,7 @@ import { unlifted } from './talk-state.mjs';
 import { keepJson, readKept } from './talks.mjs';
 import { talkAt } from './team-rows.mjs';
 import { talkMatter } from './picture-client.mjs';
+import { clockDue } from './silent-judge.mjs';
 import { refuseAnswered } from './release-guard.mjs';
 
 const isTalk = (v) => typeof v.id === 'string' && Array.isArray(v.turns)
@@ -291,6 +292,7 @@ export async function releaseRow(orderFile, job, said, seats) {
     openRows(orderFile, job).filter((r) => r.matter === matter)
       .forEach((r) => releasePaidFile(r.gone));
   }
+  if (said.clock) clockDue(orderFile, matter);
   changeRows(orderFile, job, matter, (r) => {
     // a gate's row goes when the gate passes, never by words; the clock's
     // look only notes its time

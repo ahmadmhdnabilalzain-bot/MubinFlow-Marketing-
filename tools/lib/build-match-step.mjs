@@ -25,6 +25,7 @@ import { buildAsked, buildRuled, buildTalks, matched, owedRuling,
   from './build-talk.mjs';
 import { loopConfig } from './gen-loop-config.mjs';
 import { fileHeld, rowGone } from './held-file.mjs';
+import { askJudge } from './silent-judge.mjs';
 import { settleBuild } from './build-refusal.mjs';
 import { unsettled } from './talk-state.mjs';
 import { ownerJudges } from './judge-by.mjs';
@@ -181,7 +182,8 @@ export function standing(order, file) {
 }
 
 /** The comparison of the build as it stands, made now if none stands:
- * { entry }, or { out } when nothing more can be tried. */
+ * { entry }, or { out }. A silent judge is no try (silent-judge.mjs); an
+ * answer that cannot be used is one. */
 async function comparedOf({ file, jobNumber, deps }) {
   const have = standing(readOrder(file), file);
   if (have) return { entry: have };
@@ -190,10 +192,15 @@ async function comparedOf({ file, jobNumber, deps }) {
   const failed = (why) => `the build could not be compared in ${COMPARES} `
     + `tries: ${why}`;
   if (left() <= 0) return { out: give(file, failed('each try failed')) };
-  note(file, 'compare');
   try {
-    return { entry: await compare(file, jobNumber, deps) };
+    const got = await askJudge({ file, job: jobNumber,
+      matter: `build-match:silent:${stamp}`, seat: 'creative-director',
+      what: 'build-match' }, (heard) => compare(file, jobNumber,
+      { ...deps, ask: heard(deps.ask) }));
+    return got.silent ? { out: { ok: false, code: 'failed',
+      message: `build-match: ${got.silent}` } } : { entry: got.got };
   } catch (e) {
+    note(file, 'compare');
     return { out: left() > 0 ? { ok: false, code: 'failed',
       message: e.message } : give(file, failed(e.message)) };
   }

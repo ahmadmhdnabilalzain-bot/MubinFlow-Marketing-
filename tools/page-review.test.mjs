@@ -7,7 +7,10 @@ import assert from 'node:assert/strict';
 import { pageReferences, pageReviewDue, pageReviewStep }
   from './lib/page-review.mjs';
 import { barFor } from './lib/sector-bar.mjs';
-import { frames, order, run } from './lib/page-review-testkit.mjs';
+import fs from 'node:fs';
+import { openRows } from './lib/held-rows.mjs';
+import { contextFor, frames, order, run }
+  from './lib/page-review-testkit.mjs';
 
 test('software has at least three references', () => {
   assert.ok(pageReferences(barFor({ sector: 'software' }),
@@ -51,3 +54,21 @@ test('on our own site the owner looks: no review', () => {
   assert.equal(pageReviewDue({ judgeBy: 'owner', ownSite: true,
     records: [{ artifact: 'website-build', buildDir: 'b' }] }), false);
 });
+
+test('a silent reviewer: one row, no try; the page passes once it answers',
+  async (t) => {
+    t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2027-01-01') });
+    const file = order();
+    const good = contextFor(file, 9);
+    const down = { ...good, deps: { ...good.deps,
+      ask: async () => { throw new Error('seat down'); } } };
+    for (let h = 0; h < 240; h += 6) {
+      const got = await pageReviewStep(down);
+      assert.match(got.message, /gave no answer/);
+      assert.equal(openRows(file, 'C-1-J1').length, 1);
+      t.mock.timers.tick(6 * 3_600_000);
+    }
+    assert.deepEqual(await pageReviewStep(good), { ok: true });
+    assert.deepEqual(openRows(file, 'C-1-J1'), []);
+    assert.equal(JSON.parse(fs.readFileSync(file)).visualFloor.length, 1);
+  });

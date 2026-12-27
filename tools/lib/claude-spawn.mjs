@@ -90,7 +90,7 @@ export function spawnClaude(args, opts = {}, start = standIn ?? spawn) {
   if (start === spawn) refuseRealClient(onPath("claude"));
   const p = start("claude", made.args, { stdio: ["pipe", "pipe", "pipe"],
     cwd: dir, env: testEnv({ ...process.env, ...CACHE_ENV,
-      ...PIN_ENV }) });
+      ...PIN_ENV }), ...(opts.group && { detached: true }) });
   const clean = () => {
     if (temp) fs.rmSync(dir, { recursive: true, force: true });
     for (const f of made.files) {
