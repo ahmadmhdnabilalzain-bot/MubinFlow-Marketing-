@@ -416,6 +416,39 @@ for (const [name, build] of ROADS) {
   });
 }
 
+/** A new piece that is as bad as the refused one. */
+const changeBad = (road) => {
+  road.change();
+  road.clean = false;
+  if (road.says) road.caption = 'Come and see more';
+};
+
+for (const [name, build] of ROADS) {
+  for (const first of [true, false]) {
+    const when = first ? 'after a run' : 'at once';
+    test(`changed ${when}, still bad: ${name}`, async () => {
+      const road = build();
+      const rows = await releasedOnce(road);
+      if (first) await road.run();
+      changeBad(road);
+      assert.equal(await road.run(), false, 'a bad piece never goes out');
+      assert.equal(await road.run(), false);
+      assert.equal(rows().length, 1,
+        JSON.stringify(rows().map((r) => `${r.matter} @ ${r.talk} : ${r.why.slice(0, 70)}`)));
+    });
+  }
+}
+
+test('the refused words still on a changed page: held, one row', async () => {
+  const road = copyReviewRoad();
+  const rows = await releasedOnce(road);
+  road.text = 'Still UAE number one, said again';
+  road.clean = true;
+  assert.equal(await road.run(), false, 'never out');
+  assert.equal(await road.run(), false);
+  assert.equal(rows().length, 1, JSON.stringify(rows().map((r) => r.matter)));
+});
+
 test('a refusal with no listed finding, released: held, one row', async () => {
   const road = pictureRoad();
   road.unlisted = true;

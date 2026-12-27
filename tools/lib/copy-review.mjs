@@ -66,9 +66,17 @@ async function resumed(pages, had, io) {
  * director's reading of those; `io.rule` and `io.have` the talk that
  * goes up; `io.save(record, pages)` files both as they come. `had`: the
  * record of an earlier review. */
+/** True where a page still says, word for word, what a finding of it
+ * quoted: it stands without asking. */
+const stillSays = (open, pages) => pages.some((p) => (open?.[p.name]?.faults
+  ?? []).some((f) => [...String(f).matchAll(/"([^"]{3,})"/g)]
+  .some(([, words]) => Object.values(p.en ?? {})
+    .some((v) => String(v).includes(words)))));
+
 /** True where all that holds the pages is work handed back, and each page
- * it was found on is another now. The same pages stay held on it. */
-function changedSince(talks, pages) {
+ * it was found on is another now, the refused words gone. */
+function changedSince({ talks = [], open }, pages) {
+  if (stillSays(open, pages)) return false;
   const back = talks.filter(sentBack);
   const other = (t) => JSON.parse(t.turns.find((x) => x.kind === 'answer')
     ?.text ?? '[]').every((p) => JSON.stringify(p) !== JSON.stringify(
@@ -85,7 +93,7 @@ const rowOf = (t, order) => ({ kind: 'held', order, matter: t.id,
 export async function reviewPages(pages, had, io) {
   const holding = stillHolds(had.talks);
   // handed back, and the pages it was found on are changed: judged fresh
-  const fresh = changedSince(had.talks ?? [], pages);
+  const fresh = changedSince(had, pages);
   if (!fresh && holding.some((t) => !t.replacedBy)) {
     return resumed(pages, had, io);
   }
@@ -109,7 +117,8 @@ export async function reviewPages(pages, had, io) {
   const next = [...pages];
   io.save?.(record, next);
   for (const [i, row] of rows.entries()) {
-    if (row.score >= SCORE_FLOOR) continue;
+    // after a handed back finding only the judge's "mended" ends it
+    if (row.score >= SCORE_FLOOR && !(fresh && row.open?.length)) continue;
     // a fault a ruling settled opens no talk; a new one reaches the writer
     const asked = askedOf(row, io.baseline);
     const faults = asked.faults.filter((f) => !isSettled(record, row.name, f));

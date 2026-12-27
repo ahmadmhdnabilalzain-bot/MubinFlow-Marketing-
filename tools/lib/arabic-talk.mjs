@@ -15,7 +15,8 @@ import { RULE_ASK, settle, talkProblems } from './talks.mjs';
 import { atHome } from './talk-home.mjs';
 import { onNewWork, Refused } from './talk-ruling.mjs';
 import { holds } from './talk-say.mjs';
-import { sentBack, unlifted } from './talk-state.mjs';
+import { sentBack, unlifted, waits }
+  from './talk-state.mjs';
 import { superseded } from './talk-superseded.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -126,6 +127,7 @@ async function talked(run, file) {
   // and the Account Manager is told
   const stop = (why, cause) => {
     run.tell(spec.id, why);
+    run.renew(spec.id);
     return new Error(why, cause && { cause });
   };
   let t;
@@ -140,19 +142,24 @@ async function talked(run, file) {
 
 /** New wording passed: an earlier talk held on these lines is replaced by
  * it, and its row ends (no ruling ever lifted it). */
-function replace({ dir, file, piece, same }) {
+function replace({ dir, file, piece, same, by }) {
   for (const row of openRows(file)) {
     const name = /^arabic-pass:gate:([\w-]+)/.exec(row.talk ?? '')?.[1];
     const at = name && path.join(dir, `${name}.json`);
     if (row.piece !== piece || !row.places?.some(same)
-      || !fs.existsSync(at)) continue;
+      || row.talk === by || !fs.existsSync(at)) continue;
     const kept = JSON.parse(fs.readFileSync(at, 'utf8'));
     const i = kept.talks.findIndex((t) => t.id === row.talk);
-    if (i < 0 || !(unlifted(kept.talks[i])
-      || sentBack(kept.talks[i]))) continue;
-    kept.talks[i] = superseded(kept.talks[i], 'new wording that passed');
+    const t = kept.talks[i];
+    if (i < 0 || !(unlifted(t) || sentBack(t) || (by && waits(t)))) continue;
+    kept.talks[i] = superseded(t, by ?? 'new wording that passed');
     writeAtomic(at, `${JSON.stringify(kept, null, 2)}\n`);
     changeRows(file, row.order, row.matter, () => null);
+    // the place's one row is the newer talk's, with how often renewed
+    if (by) {
+      changeRows(file, row.order, by, (r) => (
+        { ...r, again: (row.again ?? 0) + 1 }));
+    }
   }
 }
 
@@ -179,6 +186,10 @@ function placed({ dir, order, job = null, piece, places, whole }, sent) {
       const row = { order: job, matter, seat: ARABIC_SEAT, piece,
         places: at, why: `${why}. Lines: ${lines}` };
       return order ? fileHeld(order, row) : fileHeldIn(dir, row);
+    },
+    /** Refused again: this talk's row takes over the place's. */
+    renew: (by) => {
+      if (dir) replace({ dir, file, piece, same, by });
     },
     /** The gate closed well here: a piece read whole holds nothing. */
     passed: () => {
@@ -214,7 +225,7 @@ export const writerGate = (gate, opts) => async (sent, ...rest) => {
   if (!say) throw new Error('the Arabic gate changed or refused words and '
     + 'no writer seat is there to confirm it: nothing goes on');
   const out = await talked({ gate, rest, sent, writer, say, kept,
-    tell: held.tell, passed: held.passed, home: held.home }, file);
+    tell: held.tell, renew: held.renew, passed: held.passed, home: held.home }, file);
   // a refusal the writer accepted stays on record, and is not replayed:
   // a later run asks the gate again
   if (!out.approved) fs.renameSync(file, file.replace(/json$/, 'refused.json'));
