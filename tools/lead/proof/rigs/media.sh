@@ -68,16 +68,16 @@ go_on() { # <order dir>
 
 # held with a row and not finished: one go-on, then the run again
 report() { # <title> <order dir> <log name>
-  local log=$3 held lost
+  local log=$3 held seller
   held=$(rows "$2/$log.log")
   if [ "$held" -gt 0 ] && ! grep -q "^delivered true" "$2/$log.log"; then
-    lost=$(grep '^ *ROW ' "$2/$log.log" \
-      | grep -o '[0-9]* paid picture(s) lost' | awk '{s+=$1} END {print s+0}')
+    # read before the go-on: the seller's log as the order was held
+    seller=$(python3 -I "$RIG/unfiled.py" "$2" "$2/$log.log")
     go_on "$2"
     log=goon
   fi
   echo "== $1"
-  [ "$log" = goon ] && echo "went on: $held held rows, $lost lost"
+  [ "$log" = goon ] && echo "went on: $held held rows; $seller"
   python3 -I "$RIG/tally.py" "$2/places.log"
   grep "delivered piece" "$2/$log.log" | cut -c1-100
   echo "open rows: $(rows "$2/$log.log")"

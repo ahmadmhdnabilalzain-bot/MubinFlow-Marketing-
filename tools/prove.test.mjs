@@ -152,22 +152,23 @@ test('red only for what the machine lacks is not run', async () => {
   assert.match(only.why, /GitHub's run, job j/);
 });
 
-test('a held media case passes only when one go-on finishes it', () => {
+test('a held media case is judged by the seller\'s own log', () => {
   const block = (title, sends, over, pieces, more = '') => `== ${title}\n`
     + `${more}sends ${sends} places ${sends} over1 ${over} {}\n`
     + 'delivered piece p1 motion approved\n'.repeat(pieces)
     + 'open rows: 0\n';
   const straight = block('straight', 21, 0, 3);
-  const went = 'went on: 1 held rows, 2 lost\n';
+  const went = (unfiled, said, seen, held = 1) => `went on: ${held} held `
+    + `rows; seller shows ${unfiled} unfiled; rows say ${said} lost, `
+    + `seller has ${seen}\n`;
   const one = (b) => judged('media', [straight + b])[1][0];
-  assert.equal(one(block('cut', 23, 2, 3, went)), true);
-  // counted lost, but never at the seller: sent once, after the go-on
-  assert.equal(one(block('cut', 21, 0, 3, went)), true);
-  assert.equal(one(block('cut', 23, 0, 3, went)), false);
-  assert.equal(one(block('cut', 6, 0, 2, went)), false);
-  assert.equal(one(block('cut', 24, 3, 3, went)), false);
-  assert.equal(one(block('cut', 23, 2, 3,
-    'went on: 2 held rows, 2 lost\n')), false);
+  assert.equal(one(block('cut', 23, 2, 3, went(2, 2, 2))), true);
+  assert.equal(one(block('cut', 21, 0, 3, went(0, 0, 0))), true);
+  // the row says lost what the seller never got
+  assert.equal(one(block('cut', 21, 0, 3, went(0, 2, 0))), false);
+  assert.equal(one(block('cut', 6, 0, 2, went(0, 0, 0))), false);
+  assert.equal(one(block('cut', 24, 3, 3, went(2, 2, 2))), false);
+  assert.equal(one(block('cut', 23, 2, 3, went(2, 2, 2, 2))), false);
 });
 
 test('each one-yes road is its own part, with no default limit', () => {

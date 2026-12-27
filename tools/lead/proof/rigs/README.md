@@ -24,8 +24,9 @@ a seed. Read in each report: `sends` equal to the straight count,
 one row, for the answer that was lost.
 
 A case held on lost paid pictures gets one go-on on its one row. It
-passes only if that finishes every piece and nothing is sent twice but,
-at most, the pictures counted lost, each once more.
+passes only if that finishes every piece, the sends are the straight
+count plus what the seller's own log shows was bought and never filed,
+and the row says "lost" only of sends that log has.
 
 `KILL_SEAT=<part of a place>` ends the run twice inside that seat call;
 `FAIL=shot` or `FAIL=voice` makes the seller refuse that send.
