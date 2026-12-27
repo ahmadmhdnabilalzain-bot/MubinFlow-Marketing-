@@ -28,8 +28,9 @@ const budget = async (h: H, period: string) => {
 };
 const alerts = async (h: H) => (await h.alerts.book.list())
   .filter((a) => a.rule === "work-stopped");
-const told = async (h: H) => (await queuedMessages(
-  pgRecords(h.db, h.time.iso), C)).length;
+const said = async (h: H) => (await queuedMessages(
+  pgRecords(h.db, h.time.iso), C)).map((m) => m.en);
+const told = async (h: H) => (await said(h)).length;
 
 describe("a missing scope", () => {
   it("is alerted again when it goes missing after a recovery", async () => {
@@ -50,7 +51,9 @@ describe("a missing scope", () => {
     await walkBlocked(h, C, PERIOD);
     await stuck("2027-01-06-30d");
     expect(await alerts(h)).toHaveLength(2);
-    expect(await told(h)).toBe(2);
+    // two stops, and between them that the work moves again
+    expect((await said(h)).map((t) => /moving again/.test(t)).sort())
+      .toEqual([false, false, true]);
     await h.close();
   });
   it("raises nothing before the client's own period starts", async () => {
@@ -104,7 +107,9 @@ describe("a client missing a record the walk needs", () => {
     expect(await alerts(h)).toHaveLength(1);
     await missing("the level or scope cannot be read");
     expect(await alerts(h)).toHaveLength(2);
-    expect(await told(h)).toBe(2);
+    // two stops, and between them that the work moves again
+    expect((await said(h)).map((t) => /moving again/.test(t)).sort())
+      .toEqual([false, false, true]);
     await h.close();
   });
 });
