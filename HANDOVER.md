@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-27T20:12Z (lead). Owner: "Update handover every 30 minutes"
+Updated: 2026-12-27T20:42Z (lead). Owner: "Update handover every 30 minutes"
 and, at 06:08Z: "Update handover fully so that the next session continues
 directly without me repeating myself on any of the stuff we discussed".
 
@@ -91,7 +91,7 @@ typecheck are green and no reader's NO stands; check.yml on core; the tools
 reviewer reads the 58 once; the lead's proof on that exact version
 (decisions file, "Proof"); pull request; main; the same proof there.
 
-Rows, 20:12Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
+Rows, 20:42Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
 - OWNER, 17:22Z (5ej): "You will finish step 2 fully then stop. And then
   create a deep detailed handover". So: no fourth merge, no task 4, no
   clean-up, nothing new until their word; the hand-over is the last work.
@@ -100,14 +100,13 @@ Rows, 20:12Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
 - OWNER, 14:40Z (5ei): every website client gets the files and a PDF
   guide; we connect nothing; hosting is the last part, not now.
 - core: closed-loop 9b0640b4b = push V. By the lead types 0, build 0,
-  host-prod 1338 pass, 0 fail. GitHub 52155699797 at 20:11Z: 77 green, 0
-  red, 1 to go.
-- PROOF on V: talk-table, random pauses, media rig PASS; website orders,
-  social and website rigs run. social-forty FAIL 2 of 10: a reel's still
-  whose answer was lost was never bought again after goOn (remake read a
-  file that is not there). Core mends it, with this branch merged in, as
-  push W; then types, build, host-prod, GitHub, the social and film parts
-  again; the other parts stand if W does not touch their code.
+  host-prod 1338 pass, 0 fail. GitHub 52155699797 ended: 77 green,
+  1 never ran (GitHub's own checkout hung).
+- PROOF on V: talk-table, random pauses, media rig PASS; website orders 5
+  of 6 PASS so far. social-forty FAIL 2 of 10: a reel's still whose answer
+  was lost was never bought again after goOn. Mended by core, tests being
+  re-run; push W = the mend + this branch. rig-social FAIL 5 of 18: the rig
+  is behind the rules, no product fault; its mend goes to w-prove-2.
 - Reds of it are mended on core only; then again types, build, host-prod,
   GitHub. No red, no test loosened, before the merge.
 - Compared 17:27Z with every w-* branch since 26 Dec: nothing left out.
