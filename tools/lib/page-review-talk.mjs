@@ -5,6 +5,7 @@ import fs from 'node:fs';
 // asks again. No build, no answer: the talk stays open.
 import { liftSeat } from './talk-seats.mjs';
 import { keptRefused } from './lift-gate.mjs';
+import { closeRefused } from './sent-back.mjs';
 import { buildRecordOf } from './build-folder.mjs';
 import path from 'node:path';
 import { folderWork } from './ruling-case.mjs';
@@ -271,6 +272,13 @@ export async function pageTalk(ctx, seen, ask) {
   const { file, jobNumber } = ctx;
   const order = readOrder(file);
   const { talks, save } = talksOn(file);
+  if (seen.outcome === 'pass') {
+    const mark = await buildMark(ctx, order);
+    // another build than the refused one passed: the refusal is answered
+    const other = (t) => t.channel === 'page-review'
+      && !t.turns.some((x) => x.text.includes(mark));
+    if (closeRefused(talks, other, mark, file)) save();
+  }
   const at = talks.findIndex((t) => t.channel === 'page-review'
     && unsettled(t));
   // a page that passes takes away what an earlier build was held for

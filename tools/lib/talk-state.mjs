@@ -15,7 +15,8 @@ export const waits = (t) => t.state === 'confirmed' && t.stands === false
 
 /** Ruled "stands" and nothing lifted (lift-ask.mjs): the piece is held,
  * whatever road asks. */
-export const unlifted = (t) => t.state === 'confirmed' && t.lifted === false;
+export const unlifted = (t) => t.state === 'confirmed' && t.lifted === false
+  && !t.acted;
 
 /** Released after a "stands" lifted nothing and not yet met: the refused
  * piece waits for one that puts it right, and a new piece replaces it. */

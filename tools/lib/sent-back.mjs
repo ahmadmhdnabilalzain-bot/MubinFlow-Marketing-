@@ -8,10 +8,20 @@ import { superseded } from './talk-superseded.mjs';
  * the new piece `by`, which a judge has passed; true where one was. `file`:
  * the order the rows lie on, where there is one; `held`: the copy of it a
  * caller keeps and writes later. */
-export function closeSentBack(talks, ofMatter, by, file, held) {
+export const closeSentBack = (talks, ofMatter, by, file, held) =>
+  closeMet(sentBack, talks, ofMatter, by, file, held);
+
+/** As `closeSentBack`, and each "stands" that lifted nothing too: the one
+ * way a new piece that passed ends the old refusal. `ofMatter` must leave
+ * out the refused piece itself, which stays held. */
+export const closeRefused = (talks, ofMatter, by, file, held) =>
+  closeMet((t) => sentBack(t) || unlifted(t), talks, ofMatter, by, file,
+    held);
+
+function closeMet(over, talks, ofMatter, by, file, held) {
   let any = false;
   talks.forEach((t, i) => {
-    if (!sentBack(t) || !ofMatter(t)) return;
+    if (!over(t) || !ofMatter(t)) return;
     const at = new Date().toISOString();
     talks[i] = { ...t, acted: at, turns: [...t.turns, { by: t.to,
       kind: 'event', text: `A new piece passed: ${by}.`, at }] };
