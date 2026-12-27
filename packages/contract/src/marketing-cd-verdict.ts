@@ -4,7 +4,7 @@
 // math and the pass are computed by code from the piece's own words and
 // the scores; a stored verdict whose figures do not follow from them is
 // refused, never trusted (LEDGER 4lc).
-import { marketingSameValues } from "./marketing-same";
+import { marketingSameValues as same } from "./marketing-same";
 import { z } from "zod";
 import { text } from "./primitives";
 import {
@@ -94,11 +94,11 @@ export function marketingCdFigureProblems(v: Pick<MarketingCdVerdict,
   }
   if (out.length > 0) return out;
   const counts = marketingCdCount(faults);
-  if (!marketingSameValues(counts, v.counts)) out.push("the counts are not what the "
+  if (!same(counts, v.counts)) out.push("the counts are not what the "
     + "piece's words and layout give");
   const math = marketingCdMath(v.kind, faults.hasResult, scores, counts,
     v.template.yes, marketingCdSigned(v.piece.headline, faults.signed));
-  if (!marketingSameValues(math, v.math)) out.push("the score math does not follow from "
+  if (!same(math, v.math)) out.push("the score math does not follow from "
     + "the scores and the counts");
   if (v.pass !== math.pass) out.push("pass does not follow from the "
     + "total and the hard fails");

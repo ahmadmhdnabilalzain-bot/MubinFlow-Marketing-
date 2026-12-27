@@ -7,7 +7,7 @@
 // unreachable. Nothing is shown to the owner or a client, or delivered,
 // without a passing verdict of that piece's own version. Figures are
 // computed by code, never trusted (LEDGER 4lc).
-import { marketingSameValues } from "./marketing-same";
+import { marketingSameValues as same } from "./marketing-same";
 import { z } from "zod";
 import { Timestamp, text } from "./primitives";
 import {
@@ -227,15 +227,15 @@ export function marketingVisualFigureProblems(v: Shape): string[] {
     { ours: v.oursOriginality, floor: v.references.map((r) =>
       r.originality) });
   const out: string[] = [];
-  if (!marketingSameValues(c.best, v.best)) out.push("best is not the highest");
-  if (!marketingSameValues(c.summary, v.summary)) out.push("summary is not what the "
+  if (!same(c.best, v.best)) out.push("best is not the highest");
+  if (!same(c.summary, v.summary)) out.push("summary is not what the "
     + "scores give");
   if (c.oursOverall !== v.oursOverall) out.push("overall is not the mean");
-  if (!marketingSameValues(c.falls, v.falls)) out.push("falls are not what falls short");
-  if (!marketingSameValues(c.skipped, v.skipped)) out.push("skipped is not what was "
+  if (!same(c.falls, v.falls)) out.push("falls are not what falls short");
+  if (!same(c.skipped, v.skipped)) out.push("skipped is not what was "
     + "not judged");
   const af = marketingAspectFalls(v.aspects);
-  if (!marketingSameValues(af, v.aspectFalls)) out.push("aspect falls are not what "
+  if (!same(af, v.aspectFalls)) out.push("aspect falls are not what "
     + "falls short");
   const live = marketingVisualLiveProblems(v);
   out.push(...live);
