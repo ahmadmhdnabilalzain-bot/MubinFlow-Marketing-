@@ -17,7 +17,7 @@ const { answerAlarm, memoryRecords, runJobs, SERVICE_DEFAULTS } =
   await import('../packages/worker-service/src/index.ts');
 const { stub } = await import(
   '../packages/worker-service/tests/social-order-kit.ts');
-const WORDS = 'Try once more.';
+const WORDS = 'Noted. Do not buy it yet.';
 
 /** An order still being made: `make` is what its make step does. */
 function making() {
@@ -50,9 +50,10 @@ function making() {
     alarms: async () => (await store.list('demo-bakery', 'alarm',
       () => true)).records.map((r) => r.record)
       .filter((a) => a.kind === 'talk-held'),
-    answer: (subject) => answerAlarm({ store,
+    answer: (subject, goOn) => answerAlarm({ store,
       now: async () => now.replace('T08', 'T09') }, 'demo-bakery',
-    'talk-held', subject, { kind: 'action', words: WORDS }) };
+    'talk-held', subject, { kind: 'action', words: WORDS,
+      ...(goOn && { goOn }) }) };
 }
 
 
@@ -72,7 +73,13 @@ test('refused every time: one row, one alarm; an answer buys one', async () => {
   assert.equal(buys, 4, 'no buy without an answer');
   const told = await x.alarms();
   assert.equal(told.length, 1);
+  // words alone buy nothing and leave the row and its alarm
   await x.answer(told[0].subject);
+  await x.tick(2);
+  assert.equal(buys, 4);
+  assert.equal((await x.alarms())
+    .filter((a) => !a.closedAt && !a.answer).length, 1);
+  await x.answer(told[0].subject, true);
   await x.tick(2);
   assert.equal(buys, 5);
   // refused again: held again, one new alarm for it

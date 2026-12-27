@@ -97,6 +97,9 @@ function budgetRefusal(a: MarketingAlarm, by: string,
       + "with that figure once it is set, or say in words why not";
 }
 
+/** An order's held row whose release buys a picture (adult-shot.mjs). */
+const BUYS = /^run \S+ \S+\/age-[0-9a-f]+ /;
+
 const NOT_BOUGHT = "Nothing was bought. The piece is still waiting: "
   + "release it, or change the work.";
 
@@ -131,8 +134,9 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
   const { settled, goOn, ...answer } = a;
   const maker = got.record.subject.startsWith("maker ");
   const two = marketingHeldByTwo(got.record.subject);
-  // a job folder's row holds work too: only `goOn` releases it
-  const listed = subject.startsWith("list ");
+  // a job folder's row holds work too, and a row whose release buys: only
+  // `goOn` releases either
+  const listed = subject.startsWith("list ") || BUYS.test(subject);
   if (goOn && (!(two || listed) || settled)) {
     return { ok: false, why: "goOn is for a held row, and not with "
       + "settled; nothing was recorded" };
