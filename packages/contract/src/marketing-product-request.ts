@@ -72,12 +72,19 @@ export const MarketingPostAnswer = z.strictObject({
   client: MarketingClientId,
   id: MarketingId,
   unchanged: z.array(z.strictObject({ artifact: MarketingArtifactId,
-    reason: marketingData(300) }))
+    reason: z.string().min(1) }))
     // bound: rule: the piece and its copy
     .max(2),
   givenBack: z.boolean(),
+  /** The manager settled it: the post stands, and the client reads why. */
+  asItWas: z.strictObject({ reason: z.string().min(1), at: Timestamp })
+    .optional(),
 });
 export type MarketingPostAnswer = z.infer<typeof MarketingPostAnswer>;
+
+/** What a client reads over the reason a change was not made. */
+export const MARKETING_AS_IT_WAS_LINE =
+  marketingClientLine("request-routing.asItWas");
 
 /** What a client reads when a change is past the allowance: the page
  * shows this line, and the account manager is told they read it. */

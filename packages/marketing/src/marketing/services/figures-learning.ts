@@ -18,7 +18,7 @@ import {
   MARKETING_HELD, marketingHeldBack, marketingHeldQueued,
 } from "./held-again";
 import {
-  marketingPostGivenBack, marketingSentBackSettled,
+  marketingPostGivenBack, marketingReasonUnfit, marketingSentBackSettled,
 } from "./sent-back-settled";
 import { marketingTalkHeldRelease } from "./talks-held";
 import {
@@ -214,8 +214,11 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
   }
   const held = goOn && stopped
     && await marketingHeldQueued(store, client, subject);
-  if (settled && subject.startsWith("sent back ")
-    && !await marketingPostGivenBack(store, client, subject)) {
+  const stands = settled && subject.startsWith("sent back ");
+  const unfit = stands ? marketingReasonUnfit(a.words) : undefined;
+  if (unfit) return { ok: false, why: unfit };
+  if (stands && !await marketingPostGivenBack(store, client, subject,
+    { reason: a.words.trim(), at })) {
     return { ok: false,
       why: "nothing could be given back; nothing was recorded" };
   }

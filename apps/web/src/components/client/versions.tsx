@@ -3,6 +3,7 @@
 // shown as written.
 import { getLocale, getTranslations } from "next-intl/server";
 import { MessageSquareQuote } from "lucide-react";
+import { MARKETING_AS_IT_WAS_LINE } from "@payroll/contract";
 import { dateTime, DOT } from
   "../../lib/format";
 import { isLocale } from "../../i18n/config";
@@ -19,7 +20,8 @@ export async function Versions({ post }: { post: PostView }) {
     <div className="mb-2 flex flex-wrap items-center gap-2">
       <Badge tone={back ? "warn" : "accent"} data-testid="version">
         {t("version", { n: post.version })}</Badge>
-      {post.version > 1 && !back ? <Badge tone="accent">{t("isNew")}
+      {post.version > 1 && !back && !post.returned.at(-1)?.asItWas
+        ? <Badge tone="accent">{t("isNew")}
       </Badge> : null}
       {back ? <span className="text-sm text-ink-2" data-testid="with-maker">
         {t(post.withMaker ? "withMaker" : "withTeam")}</span> : null}
@@ -32,6 +34,11 @@ export async function Versions({ post }: { post: PostView }) {
           {t("yourComment", { n: i + 1 })}{DOT}{dateTime(locale, r.at)}</p>
         <p dir="auto" className="mt-1 whitespace-pre-line text-sm">
           {r.words}</p>
+        {r.asItWas ? <div className="mt-2 border-t border-line pt-2 text-sm"
+          data-testid="as-it-was">
+          <p className="text-ink-2">{MARKETING_AS_IT_WAS_LINE[locale]}</p>
+          <p dir="auto" className="whitespace-pre-line">{r.asItWas}</p>
+        </div> : null}
       </li>)}</ol>
   </section>;
 }
