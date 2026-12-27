@@ -37009,6 +37009,66 @@
    ]
   },
   {
+   "id": "org/talk-lifts.json:11",
+   "file": "org/talk-lifts.json",
+   "line": 11,
+   "words": [
+    "\"rule finding, which is hard and never cleared by ",
+    "\\\"stands\\\"; the brief's\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/hand-over-stands.test.mjs",
+    "tools/lift-walk.test.mjs"
+   ]
+  },
+  {
+   "id": "org/talk-lifts.json:12",
+   "file": "org/talk-lifts.json",
+   "line": 12,
+   "words": [
+    "\"Arabic is never lifted over its writer's no; ",
+    "picture-judge.mjs leaves\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/hand-over-stands.test.mjs",
+    "tools/lift-walk.test.mjs"
+   ]
+  },
+  {
+   "id": "org/talk-lifts.json:11",
+   "file": "org/talk-lifts.json",
+   "line": 11,
+   "words": [
+    "\"rule finding, which is hard and never cleared by ",
+    "\\\"stands\\\"; the brief's\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/hand-over-stands.test.mjs",
+    "tools/lift-walk.test.mjs"
+   ]
+  },
+  {
+   "id": "org/talk-lifts.json:12",
+   "file": "org/talk-lifts.json",
+   "line": 12,
+   "words": [
+    "\"Arabic is never lifted over its writer's no; ",
+    "picture-judge.mjs leaves\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/hand-over-stands.test.mjs",
+    "tools/lift-walk.test.mjs"
+   ]
+  },
+  {
    "id": "org/template-verdicts.json:305",
    "file": "org/template-verdicts.json",
    "line": 305,
