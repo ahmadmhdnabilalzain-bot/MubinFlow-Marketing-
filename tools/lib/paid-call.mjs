@@ -34,17 +34,19 @@ function home() {
   return dir && { dir, job: c.job, service: c.service };
 }
 
-/** One row a matter for the Account Manager, where the job has a folder. */
-export function holdRow(matter, why, at = home()) {
+/** One row a matter for the Account Manager, where the job has a folder.
+ * `lost` marks a send with no answer: its step is held until answered. */
+export function holdRow(matter, why, at = home(), lost = false) {
   if (at) {
-    fileHeldIn(at.dir, { order: at.job, matter, seat: SEAT, why });
+    fileHeldIn(at.dir, { order: at.job, matter, seat: SEAT, why,
+      ...(lost && { lost }) });
   }
 }
 
 /** The row of a send that went out with no known end, where whoever is
  * refused beside it finds none: its release is the only way on. */
 export const unknownRow = ({ key, home: at }) =>
-  holdRow(`paid:${key}`, LOST, at);
+  holdRow(`paid:${key}`, LOST, at, true);
 
 const freed = (matter, at = home()) => at && rowGoneIn(at.dir, matter);
 
@@ -111,7 +113,7 @@ const OUTCOME = {
   },
   // out, and no id came back: never sent again by itself
   lost(x, got) {
-    x.row(LOST);
+    x.row(LOST, true);
     return { state: 'lost', why: `${got.why ? `${got.why}; ` : ''}${LOST}` };
   },
   // at the provider and not here yet: asked again, told from the third
@@ -255,7 +257,8 @@ export async function paidCall({ jobs, key, piece, limit = 900_000,
       + 'was sent');
   }
   jobs = paidDirFor(home()?.dir, jobs);
-  const row = (why) => holdRow(`paid:${key}`, `${why}${named(piece)}`);
+  const row = (why, lost) => holdRow(`paid:${key}`,
+    `${why}${named(piece)}`, home(), lost);
   // only the folder: a record that cannot be read has its own row
   try {
     fs.mkdirSync(jobs, { recursive: true });

@@ -20,3 +20,13 @@ export function jobName(dir) {
   if (kind === 'clients' && /^C-\d+$/.test(name)) return name;
   return kind === 'internal' && /^INT-[\w-]+$/.test(name) ? name : NO_JOB;
 }
+
+/** The job folder of a job number under a jobs root, or null. */
+export function jobDir(root, job) {
+  const c = /^(C-\d{4})-J\d{3}$/.exec(job);
+  if (!c) return path.join(root, 'internal', job);
+  const base = path.join(root, 'clients', c[1], 'jobs');
+  if (!fs.existsSync(base)) return null;
+  const hit = fs.readdirSync(base).find((n) => n.startsWith(`${job}-`));
+  return hit ? path.join(base, hit) : null;
+}
