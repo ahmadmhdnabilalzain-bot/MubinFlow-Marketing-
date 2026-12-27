@@ -39,7 +39,7 @@ const kill = (pid) => {
 };
 
 /** `{status: 'PASS'|'FAIL'|'NOT RUN', code, seconds, ...counts}`. */
-export async function runPart(part, tree, out) {
+export async function runPart(part, tree, out, env = {}) {
   if (!part.cmd) return { status: 'NOT RUN', why: part.why, seconds: 0 };
   const log = path.join(out, `${part.name.replace(/:/g, '-')}.log`);
   const fd = fs.openSync(log, 'w');
@@ -47,7 +47,7 @@ export async function runPart(part, tree, out) {
   let cut = false;
   const code = await new Promise((done) => {
     const child = spawn(part.cmd[0], part.cmd.slice(1), {
-      cwd: path.join(tree, part.cwd), env: safeEnv(),
+      cwd: path.join(tree, part.cwd), env: { ...safeEnv(), ...env },
       stdio: ['ignore', fd, fd], detached: true });
     const timer = setTimeout(() => { cut = true; kill(child.pid); },
       part.limit * 1000);

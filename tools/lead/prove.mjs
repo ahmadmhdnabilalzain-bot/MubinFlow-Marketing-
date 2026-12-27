@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Proves one exact hash, before and after a merge:
 //   node tools/lead/prove.mjs <hash> [--out dir] [--only a,b]
-//     [--plant red,hang] [--base origin/main] [--background]
+//     [--plant red,hang] [--base origin/main] [--jobs 3] [--background]
 // A fresh work tree, an install, then every part with its own log and exit
 // code. A verdict is kept, so the same command goes on after a restart; a
 // part cut by its limit is NOT RUN and is run again. Exit 0 only where
@@ -10,7 +10,8 @@ import { execFileSync, spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { partsOf } from './prove-parts.mjs';
+import { browserEnv, MACHINE, mayLiftNote, partsOf, PER_TREE }
+  from './prove-parts.mjs';
 import { runPart } from './prove-run.mjs';
 import { tableOf, todoDrift } from './prove-table.mjs';
 
@@ -27,6 +28,7 @@ export function argsOf(argv) {
     out: flag('out'), only: flag('only')?.split(','),
     plant: flag('plant')?.split(',') ?? [],
     base: flag('base') ?? 'origin/main',
+    jobs: Number(flag('jobs') ?? 3),
     background: argv.includes('--background') };
 }
 
@@ -48,30 +50,43 @@ export function kept(out, name) {
   } catch { return undefined; }
 }
 
-export async function prove(parts, tree, out, say = console.log) {
+/** `parts` over the `lanes` ({tree, env}), each lane one part at a time;
+ * `row` hears every verdict as it comes. */
+export async function prove(parts, lanes, out, say = console.log,
+  row = () => {}) {
   fs.mkdirSync(path.join(out, 'results'), { recursive: true });
+  const all = typeof lanes === 'string' ? [{ tree: lanes }] : lanes;
+  const queue = [...parts.entries()];
   const rows = [];
-  for (const part of parts) {
-    const had = kept(out, part.name);
-    const got = had ?? await runPart(part, tree, out);
-    if (!had) {
-      fs.writeFileSync(resultFile(out, part.name), JSON.stringify(got));
+  const lane = async ({ tree, env }) => {
+    for (let next; (next = queue.shift());) {
+      const [at, part] = next;
+      const had = kept(out, part.name);
+      const got = had ?? await runPart(part, tree, out, env);
+      if (!had) {
+        fs.writeFileSync(resultFile(out, part.name), JSON.stringify(got));
+      }
+      say(`${part.name}: ${got.status}${had ? ' (kept)' : ''}`);
+      rows[at] = { name: part.name, ...got };
+      row(rows.filter(Boolean));
     }
-    say(`${part.name}: ${got.status}${had ? ' (kept)' : ''}`);
-    rows.push({ name: part.name, ...got });
-  }
+  };
+  await Promise.all(all.map(lane));
   return rows;
 }
 
-/** The work tree of `hash` under `out`, made once. */
-function treeOf(root, hash, out) {
-  const tree = path.join(out, 'tree');
+/** The work tree of one lane under `out`, made once and set up. */
+async function laneOf(root, hash, out, n) {
+  const tree = path.join(out, `tree-${n}`);
   if (!fs.existsSync(path.join(tree, '.git'))) {
-    git(root, 'worktree', 'add', '--detach', tree, hash);
+    git(root, 'worktree', 'add', '--quiet', '--detach', tree, hash);
   }
   const at = git(tree, 'rev-parse', 'HEAD');
   if (at !== hash) throw new Error(`${tree} is at ${at}, not ${hash}`);
-  return tree;
+  const setup = [...(n === 1 ? MACHINE : []),
+    ...PER_TREE.map((p) => ({ ...p, name: `${p.name}@${n}` }))];
+  const rows = await prove(setup, tree, out);
+  return { tree, env: browserEnv(tree), rows };
 }
 
 const holds = (root, older, hash) => {
@@ -89,24 +104,29 @@ export async function main(argv, root = process.cwd()) {
     ?? path.join(root, '..', `prove-${hash.slice(0, 10)}`));
   fs.mkdirSync(out, { recursive: true });
   if (a.background) return detach(argv, out);
-  const tree = treeOf(root, hash, out);
-  const install = { name: 'install', cwd: '.', limit: 900,
-    cmd: ['pnpm', 'install', '--frozen-lockfile'] };
-  const first = await prove([install], tree, out);
+  const lanes = [await laneOf(root, hash, out, 1)];
+  for (let n = 2; n <= a.jobs; n += 1) {
+    lanes.push(await laneOf(root, hash, out, n));
+  }
+  const { tree } = lanes[0];
   const all = [...partsOf(tree,
     { sixOrders: holds(root, '7eaf52c2', hash) }),
   ...a.plant.map((p) => PLANTS[p])];
   const asked = a.only ? all.filter((p) => a.only.includes(p.name)
     || p.name.startsWith('planted-')) : all;
-  const rows = first[0].status === 'PASS'
-    ? [...first, ...await prove(asked, tree, out)]
-    : [...first, ...asked.map((p) => ({ name: p.name,
-      status: 'NOT RUN', why: 'the install did not pass' }))];
-  const table = `${tableOf(hash, rows, all.length + 1)}\n\n${
-    todoDrift(root, a.base, hash)}\n`;
-  fs.writeFileSync(path.join(out, 'table.md'), table);
-  console.log(table);
-  return rows.every((r) => r.status === 'PASS') ? 0 : 1;
+  const setup = lanes.flatMap((l) => l.rows);
+  const drift = todoDrift(root, a.base, hash);
+  const write = (rows) => {
+    const table = [tableOf(hash, [...setup, ...rows],
+      setup.length + all.length), mayLiftNote(all), drift]
+      .filter(Boolean).join('\n\n');
+    fs.writeFileSync(path.join(out, 'table.md'), `${table}\n`);
+    return table;
+  };
+  write([]);
+  const rows = await prove(asked, lanes, out, console.log, write);
+  console.log(write(rows));
+  return [...setup, ...rows].every((r) => r.status === 'PASS') ? 0 : 1;
 }
 
 function detach(argv, out) {

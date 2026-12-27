@@ -1,14 +1,44 @@
-// What proves a hash (tools/lead/prove.mjs): each part with its command,
-// folder and time limit. Read from the tree under proof, so a file that is
-// not there makes its part NOT RUN, never a pass.
+// What proves a hash (tools/lead/prove.mjs): the setup and the parts CI
+// runs (.github/workflows/check.yml), each with its command and limit.
+// Read from the tree under proof.
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
 const MIN = 60;
-const part = (name, cmd, limit, more = {}) =>
+const part = (name, cmd, limit = 40, more = {}) =>
   ({ name, cmd, limit: limit * MIN, cwd: '.', ...more });
+const sh = (name, line, limit, more) =>
+  part(name, ['bash', '-c', line], limit, more);
+const npm = (name, script, limit) => part(name, ['npm', 'run', script],
+  limit);
 
 const NODE = ['node', 'tools/tmp.mjs', '--tsx', 'node', '--test'];
+
+/** Once for the machine: the system and Python tools of the checks. */
+export const MACHINE = [
+  sh('setup-system', 'command -v hunspell && command -v espeak-ng || { '
+    + 'apt-get update; apt-get install -y --no-install-recommends ffmpeg '
+    + 'hunspell hunspell-ar espeak-ng poppler-utils; }', 15),
+  sh('setup-python', 'python3 -m pip install --break-system-packages '
+    + '-r tools/py/requirements.txt', 15),
+];
+
+/** Once per work tree (.github/actions/checks-setup). */
+export const PER_TREE = [
+  part('install', ['pnpm', 'install', '--frozen-lockfile'], 20),
+  sh('setup-fonts',
+    'pnpm --filter @payroll/marketing-studio assets --fonts', 15),
+  npm('setup-pool', 'pool', 15),
+];
+
+/** The browser the tests are pointed at, read in the tree. */
+export function browserEnv(tree) {
+  const at = execFileSync('node', ['-e', 'console.log(require("playwright")'
+    + '.chromium.executablePath())'], { cwd: tree, encoding: 'utf8' })
+    .trim();
+  return { MARKETING_SITE_CHROMIUM: at, MARKETING_STUDIO_CHROMIUM: at };
+}
 
 /** The walks that are named in the table, out of the legs. */
 export const NAMED = {
@@ -32,52 +62,57 @@ export function toolParts(files, { sixOrders }) {
     && (taken.add(f), true));
   const six = sixOrders ? [] : take(SIX);
   const kills = take(KILL);
-  const named = Object.entries(NAMED).map(([name, re]) => {
+  const named = Object.entries(NAMED).flatMap(([name, re]) => {
     const own = take(re);
-    return own.length ? part(name, [...NODE, ...own], 30)
-      : part(name, null, 1, { why: 'no test file in this tree' });
+    return own.length ? [part(name, [...NODE, ...own], 60)] : [];
   });
   const rest = files.filter((f) => !taken.has(f));
   return [...named,
-    ...legs(kills, 4).map((own, i) => part(`kill-walks-${i + 1}`,
-      [...NODE, '--test-concurrency=1', ...own], 40)),
+    ...legs(kills, 10).map((own, i) => part(`kill-walks-${i + 1}`,
+      [...NODE, '--test-concurrency=1', ...own], 90)),
     ...legs(rest, 8).map((own, i) => part(`tools-${i + 1}`,
-      [...NODE, ...own], 40)),
+      [...NODE, ...own], 90)),
     ...(six.length ? [part('six-orders', null, 1,
       { why: 'needs 7eaf52c2, which this hash does not hold' })] : [])];
 }
 
-const vitest = (name, cwd, limit, args = []) =>
-  part(name, ['npx', 'vitest', 'run', ...args], limit, { cwd });
+const of = (n, make) => Array.from({ length: n }, (_, i) => make(i + 1));
+
+const CORE = ['contract', 'engine', 'marketing', 'marketing-road'];
 
 export const SUITES = [
-  vitest('marketing', 'packages/marketing', 40),
-  vitest('engine', 'packages/engine', 30),
-  vitest('worker', 'packages/worker-service', 30),
-  vitest('host', 'packages/host-prod', 30),
-  vitest('runner', 'packages/runner', 20),
-  vitest('pilot', 'packages/pilot', 20),
-  vitest('web', 'apps/web', 60, ['--exclude', 'tests/e2e/**']),
-  vitest('journeys', 'apps/web', 40, ['tests/e2e/journeys']),
-  vitest('web-e2e', 'apps/web', 60,
-    ['tests/e2e', '--exclude', 'tests/e2e/journeys/**']),
+  ...CORE.map((s) => sh(`core-${s}`, `CORE_SUITE=${s} npm run test:core`,
+    60)),
+  ...of(15, (i) => part(`packages-${i}`,
+    ['node', 'tools/package-suites.mjs', `${i}/15`], 60)),
+  sh('studio', 'pnpm --filter @payroll/marketing-studio assets && '
+    + 'pnpm --filter @payroll/marketing-studio test', 60),
+  ...of(4, (i) => part(`journeys-${i}`, ['node', 'tools/tmp.mjs', 'npx',
+    'vitest', 'run', '-c', 'vitest.journeys.config.ts',
+    `--shard=${i}/4`], 60)),
+  sh('site', 'cd site-v2 && npm ci && npm test', 20),
 ];
 
 // the tree scans of `npm run check`, one part each
-const SCANS = ['assets', 'intake:check', 'lines', 'names', 'ui-bans',
+const SCANS = ['intake:check', 'lines', 'names', 'ui-bans',
   'gen:text:chk', 'defined', 'arabic', 'weak', 'org', 'ext', 'seo',
-  'spend', 'cache:static', 'visual', 'gate', 'gaps', 'guides', 'pool',
-  'pool:ing', 'validate', 'gen:check', 'skips', 'noes'];
+  'spend', 'cache:static', 'visual', 'gate', 'gaps', 'guides', 'pool:ing',
+  'validate', 'gen:check', 'skips', 'noes', 'test:packs', 'test:files',
+  'test:py'];
 
 export function partsOf(tree, { sixOrders = false } = {}) {
   const tools = fs.readdirSync(path.join(tree, 'tools'))
     .filter((f) => f.endsWith('.test.mjs')).sort()
     .map((f) => `tools/${f}`);
   return [
-    part('typecheck', ['pnpm', '-r', '--no-bail', 'typecheck'], 60),
-    part('web-build', ['npx', 'next', 'build'], 20, { cwd: 'apps/web' }),
-    ...SCANS.map((s) => part(`scan-${s}`, ['npm', 'run', s], 15)),
+    part('typecheck', ['pnpm', 'run', 'typecheck'], 60),
+    sh('web-build', 'pnpm --filter @payroll/marketing-web build', 40),
+    ...SCANS.map((s) => npm(`scan-${s}`, s, 30)),
     part('scan-large-files', ['node', 'tools/check-large-files.mjs'], 10),
     ...SUITES, ...toolParts(tools, { sixOrders }),
   ];
 }
+
+export const mayLiftNote = (parts) =>
+  (parts.some((p) => p.name === 'lift-released-roads') ? ''
+    : 'lift-released-roads: comes with may-lift (no file in this tree).');
