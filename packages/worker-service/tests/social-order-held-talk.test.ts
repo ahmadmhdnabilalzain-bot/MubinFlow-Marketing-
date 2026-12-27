@@ -2,8 +2,9 @@
 // again, on this run or a later one, and it is filed held once.
 import { describe, expect, it } from "vitest";
 import {
-  marketingAnswerAlarm, marketingMemoryStore,
+  marketingAnswerAlarm, marketingHeldAlarm, marketingMemoryStore,
 } from "@payroll/marketing/marketing";
+import { talkAnswered } from "../src/stops";
 import { act, rig, stub } from "./social-order-kit";
 
 const WHY = "social:p1 is held: copywriter gave no confirmation.";
@@ -113,5 +114,41 @@ describe("a held talk buys no make", () => {
     for (let n = 0; n < 4; n++) { r.hours(2); await r.tick(); }
     expect((await r.state())!.pieces[0]!.status).not.toBe("revising");
     expect(await open()).toEqual([]);
+  });
+
+  it("buys nothing on an answered row while another paid row of the order "
+    + "stands open", async () => {
+    const s = stub({}, { count: 1 });
+    const r = rig(s);
+    const store = Object.assign(Object.create(marketingMemoryStore()), {
+      acquireRunLease: async () => ({ ok: true }),
+      renewRunLease: async () => ({ ok: true }),
+      releaseRunLease: async () => ({ ok: true }) });
+    (r.e as unknown as { host: { ports: { store: unknown } } }).host.ports
+      .store = store;
+    await r.tick();
+    const asked: string[] = [];
+    s.ports.revise = async (...a) => {
+      const id = String((a[2] as { id?: string }).id ?? a[2]);
+      asked.push(id);
+      return { held: [{ order: "o1", matter: `revise/${id}`, why: WHY,
+        at: "2026-12-21T08:00:00Z" }] } as never;
+    };
+    act(s, { kind: "comment", piece: "p1", text: "warmer" } as never);
+    for (let n = 0; n < 3; n++) { r.hours(2); await r.tick(); }
+    expect(asked).toHaveLength(1);
+    const paid = { ...s.calls }, since = r.now();
+    r.hours(1);
+    await marketingHeldAlarm(store, "demo-bakery", "stuck o1 make",
+      "order o1", "another matter", r.now(), "run", undefined, undefined,
+      undefined, undefined, "o1");
+    await marketingAnswerAlarm(store, "demo-bakery", "talk-held",
+      "stuck o1 make", r.now(), "account-manager",
+      { kind: "action", words: "Go again." });
+    // the answer does wake the order; the open row still holds its work
+    expect(await talkAnswered(r.e, "demo-bakery", since, "o1")).toBe(true);
+    for (let n = 0; n < 6; n++) { r.hours(30); await r.tick(); }
+    expect(asked).toHaveLength(1);
+    expect(s.calls).toEqual(paid);
   });
 });
