@@ -2,6 +2,7 @@
 // designed (LEDGER 4zh): three truly different ideas in plain words,
 // each with one line on why it would catch their buyer, and the one we
 // would pick. The client taps one or says what they would rather.
+import { sentBack } from './talk-state.mjs';
 import { keptRefused, whyRefused } from './lift-gate.mjs';
 import { gateClientText } from './owner-terms-gate.mjs';
 import { bossTalk, received } from './talk-seat.mjs';
@@ -58,9 +59,11 @@ export async function makeDirections({ ask, model, brief, say, talks = [],
   const key = JSON.stringify(brief);
   const file = beside?.('direction') ?? waitingAt();
   // the talk on file comes before new directions: only its word is asked
+  // a talk a person released is carried on by its own round below, which
+  // seats the maker: this look, which seats none, leaves that one alone
   const owed = () => unfinished({ talks, save, order, matter:
     'direction/campaign', ...(dir ? { dir } : { on: {} }),
-    of: (t) => t.id.startsWith('direction/campaign#'),
+    of: (t) => t.id.startsWith('direction/campaign#') && !sentBack(t),
     material: () => 'the three directions on the talk', ...bossTalk(say) });
   const closed = await owed();
   const three = async (asked) => {

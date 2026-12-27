@@ -11,6 +11,11 @@ import { config, fakeModel, job } from './lib/gen-loop-testkit.mjs';
 import { openGate } from './lib/pre-make.mjs';
 import { had, ruled } from './lib/had-testkit.mjs';
 import { dropper } from './lib/drop-testkit.mjs';
+import { noteLine } from './lib/usage-watch.mjs';
+
+/** The line the paid door writes as a send leaves (usage.mjs). */
+const PAID = { provider: 'fal', model: 'm', callId: 'sent-1',
+  outcome: 'pending', status: null };
 
 const judged = (c) => c.task.includes('--- the made thing ---');
 const review = (c) => JSON.stringify({ adjustments: judged(c)
@@ -18,8 +23,9 @@ const review = (c) => JSON.stringify({ adjustments: judged(c)
 checked: c.segments.map((s) => ({ segment: s.id, reason: 'read' })) });
 
 /** One job whose sheet stays as it was until the ruling (`same`) or is
- * remade before it; `answer`: the judge on what was made on the ruling. */
-function world({ same, answer }, at) {
+ * remade before it; `answer`: the judge on what was made on the ruling.
+ * `sent`: a render that is dropped dies after its send has left. */
+function world({ same, answer }, at, sent = false) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-drop-'));
   const { calls, may } = dropper(at);
   const made = [];
@@ -48,7 +54,10 @@ function world({ same, answer }, at) {
     premakeConfig: openGate(), shelf: { dir, take: true } }), {
     config: config(false), folder: { dir }, model,
     render: async ({ plan }) => {
-      may('render');
+      try { may('render'); } catch (e) {
+        if (sent) noteLine(PAID);
+        throw e;
+      }
       const bytes = plan.includes('on the ruling') ? 'on the ruling' : 'x';
       made.push(bytes);
       return { content: bytes, model: 'm',
@@ -81,6 +90,11 @@ async function reruns(w) {
   return { end: 'never ended', made: w.made };
 }
 
+const end = (w) => toEnd(w).catch((e) => ({ end: `${e.name}: ${e.message}`,
+  made: w.made }));
+const said = (at, w, got, want) => `call ${at} (${w.calls.dropped}): ${
+  got.end}, made ${got.made.length} for ${want.made.length}`;
+
 for (const [name, way] of Object.entries({
   'a make left, taken': { same: true, answer: true },
   'a make left, refused': { same: true, answer: false },
@@ -92,17 +106,31 @@ for (const [name, way] of Object.entries({
     const bad = [];
     for (let at = 1; at <= clean.calls.n; at += 1) {
       const w = world(way, at);
-      const got = await toEnd(w).catch((e) => ({ end: `${e.name}: ${
-        e.message}`, made: w.made }));
-      // a make that died may be charged: it counts as one of the two
-      const paid = w.calls.dropped === 'render'
-        ? got.made.length < 2 && /^(held|passed)/.test(got.end)
-        : got.end === want.end && got.made.length <= want.made.length;
-      if (!paid) {
-        bad.push(`call ${at} (${w.calls.dropped}): ${got.end}, made ${
-          got.made.length} for ${want.made.length}`);
+      const got = await end(w);
+      // nothing sent is no make: the run ends as with no drop at all
+      if (got.end !== want.end || got.made.length !== want.made.length) {
+        bad.push(said(at, w, got, want));
       }
     }
     assert.deepEqual(bad, [], `clean: ${want.end}`);
+  });
+
+  test(`made thing, ${name}: a send that left counts as a make`, async () => {
+    const clean = world(way, 0);
+    await toEnd(clean);
+    let renders = 0;
+    const bad = [];
+    for (let at = 1; at <= clean.calls.n; at += 1) {
+      if (clean.calls.names[at - 1] !== 'render') continue;
+      renders += 1;
+      const w = world(way, at, true);
+      const got = await end(w);
+      // the one that left may be charged: one more buy at most, never two
+      if (got.made.length > 1 || !/^(held|passed)/.test(got.end)) {
+        bad.push(said(at, w, got, clean));
+      }
+    }
+    assert.ok(renders > 0);
+    assert.deepEqual(bad, []);
   });
 }
