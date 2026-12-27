@@ -25,7 +25,8 @@ const stop = async (step) => {
 };
 const judged = (c) => String(c.task).includes("--- the made thing ---");
 const fake = fakeModel({
-  review: (c) => JSON.stringify({ adjustments: judged(c)
+  // ACCEPT: the judge takes the thing
+  review: (c) => JSON.stringify({ adjustments: judged(c) && !process.env.ACCEPT
     ? [{ what: "bent", where: "left", rule: "bar" }] : [],
   checked: c.segments.map((s) => ({ segment: s.id, reason: "read" })) }),
   adjust: () => JSON.stringify({ outcomes: [{ index: 0, status:

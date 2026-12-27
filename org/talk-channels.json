@@ -413,8 +413,7 @@
    "opener": "the page reviewer",
    "answerer": "the maker of the site",
    "confirm": "the reviewer re-reads each faulted page",
-   "sites": ["tools/lib/page-review.mjs", "tools/lib/page-review-talk.mjs",
-    "tools/lib/page-review-code.mjs"]
+   "sites": ["tools/lib/page-review.mjs", "tools/lib/page-review-talk.mjs"]
   },
   {
    "id": "copy-review",
@@ -1220,6 +1219,10 @@
     "why": "the walks' stand-in for the model: it refuses or passes a call",
     "files": ["tools/lib/stand-in-ask.mjs",
       "tools/lib/told-testkit.mjs"]
+  },
+  {
+    "why": "a test kit: the paid roads a kill walk drives; stand-ins only",
+    "files": ["tools/lib/paid-kill-roads.mjs"]
   },
   {
     "why": "marks a call as a ruling for the model door; it carries no words",

@@ -19,6 +19,8 @@ export type PieceFilm = { file?: string; contactSheet?: string;
   frameTimesMs?: number[]; error?: string;
   /** A motion reel: what the studio made it of. */
   uses?: Record<string, unknown>;
+  /** The reel's spoken take, where it asks for one, and its failure. */
+  steps?: { dialogue?: { made?: { error?: string } } };
   /** A generated (cinematic) film: how it was made. */
   route?: string;
   /** Held for parts or a take, not failed: no seat judges it. */

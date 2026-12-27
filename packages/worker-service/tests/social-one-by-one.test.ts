@@ -146,7 +146,8 @@ describe("a comment on a made video (4xa)", () => {
     const r = videoRig();
     r.ports.revise = async (_c, _o, p) => changes
       ? { ...p, rescript: { en: "new words", ar: "new words" } }
-      : { ...p, files: ["p1-warmer.mp4"] };
+      : { ...p, files: ["p1-warmer.mp4"],
+        film: { file: "p1-warmer.mp4" } };
     await r.tick();
     r.act("script-approve");
     await r.tick();

@@ -11,7 +11,8 @@ import { fileHeldIn, rowGoneIn } from './held-file.mjs';
 import { LOST } from './paid-asks.mjs';
 import fs from 'node:fs';
 import { marking } from './paid-mark.mjs';
-import { collecting, placeNow, placeUnder } from './paid-place.mjs';
+import { collecting, lookingOnly, placeNow, placeUnder }
+  from './paid-place.mjs';
 import { badBytes } from './paid-bytes.mjs';
 import { claim, letGo, PAID_KEEP_MS, paidDirFor, paidJobsDir, savedPaid,
   savePaid }
@@ -50,7 +51,10 @@ export function releasePaid(matter, dir = paidJobsDir()) {
   try {
     const rec = open.rec;
     if (rec && !rec.job && !rec.saved) {
-      open.put({ released: true, failed: MOST_FAILED - 1 });
+      // whose it is stays on the record: it is found by it, take and all
+      const { home: of, how, place, piece, placed, asked } = rec;
+      open.put({ home: of, how, place, piece, placed, asked,
+        released: true, failed: MOST_FAILED - 1 });
     }
   } finally {
     open.done();
@@ -218,6 +222,12 @@ async function ordered(x) {
   } else if (x.failed >= MOST_FAILED && !rec.released) {
     x.row(rec.why);
     return refusal('failed', rec.why);
+  }
+  const look = lookingOnly();
+  if (look) {
+    look.none = true;
+    return refusal('unsent', 'nothing is on file for this take, and it was '
+      + 'only looked for');
   }
   for (;;) {
     const got = await sendOnce(x, rec);
