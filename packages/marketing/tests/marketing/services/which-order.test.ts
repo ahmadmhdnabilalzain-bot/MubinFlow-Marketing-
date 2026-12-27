@@ -8,13 +8,15 @@ import { marketingAnswerAlarm }
 import { marketingTalksTakeUp } from
   "../../../src/marketing/services/talks-take-up";
 import { CLIENT, PERIOD, m2aRig, storeDoc, type M2aRig } from "./m2a-kit";
+import { closeJob } from "./which-order-kit";
 
 const DOC = "copy-deliverable";
 const AT = "2026-12-06T09:00:00.000Z";
 const J = ["C-0001-J001", "C-0001-J002"] as const;
 
-async function twoOrders(status: string) {
-  const r = await m2aRig();
+async function twoOrders(status: string,
+  more: Parameters<typeof m2aRig>[0] = {}) {
+  const r = await m2aRig(more);
   for (const [i, job] of J.entries()) {
     await r.ports.store.create(CLIENT, "job", { client: CLIENT, number: job,
       n: i + 1, kind: "other", title: job, openedAt: AT,
@@ -71,7 +73,7 @@ describe("which order is meant", () => {
         "design-deliverable");
       expect((await call("artifact_read", { artifact: DOC })).ok)
         .toBe(false);
-      await answer(r, `it is ${J[1]} that is meant`);
+      await answer(r, `${J[1]}.`);
       for (let n = 0; n < 2; n++) {
         const a = await call("artifact_read", { artifact: DOC });
         expect(a.ok, a.message).toBe(true);
@@ -79,13 +81,27 @@ describe("which order is meant", () => {
       expect(await jobsRead(r)).toEqual([J[1]]);
       expect(await rows(r)).toHaveLength(1);
     });
+  it("asks again where the order written on the task closed since",
+    async () => {
+      const r = await twoOrders("signed-off");
+      const call = await runner(r, "graphic-designer", "start",
+        "design-deliverable");
+      await call("artifact_read", { artifact: DOC });
+      await answer(r, J[1]);
+      expect((await call("artifact_read", { artifact: DOC })).ok)
+        .toBe(true);
+      await closeJob(r, J[1]);
+      const a = await call("artifact_read", { artifact: DOC });
+      expect(a.message).toContain("answer with the number only");
+      expect(await rows(r)).toHaveLength(2);
+    });
   it("asks again, saying why, for an answer naming no open order of it",
     async () => {
       const r = await twoOrders("signed-off");
       const call = await runner(r, "graphic-designer", "start",
         "design-deliverable");
       await call("artifact_read", { artifact: DOC });
-      await answer(r, "it is C-0001-J009 that is meant");
+      await answer(r, "C-0001-J009");
       const a = await call("artifact_read", { artifact: DOC });
       expect(a.ok).toBe(false);
       const [, second] = await rows(r);
@@ -100,7 +116,7 @@ describe("which order is meant", () => {
       expect((await move()).message).toContain(J.join(", "));
       await move();
       expect(await rows(r)).toHaveLength(1);
-      await answer(r, `it is ${J[0]} that is meant`);
+      await answer(r, J[0].toLowerCase());
       expect((await move()).message).not.toContain("which order");
       expect(await rows(r)).toHaveLength(1);
     });
@@ -118,7 +134,7 @@ describe("which order is meant", () => {
     const [row] = await rows(r);
     expect(row!.answer).toBeUndefined();
     expect(row!.figures).toContain('answered: "the second one"');
-    await answer(r, `it is ${J[1]} that is meant`);
+    await answer(r, `${J[1]}.`);
     await pass("2026-12-09T10:00:00.000Z");
     expect((await rows(r))[0]!.answer).toBeDefined();
   });
@@ -135,7 +151,7 @@ describe("which order is meant", () => {
     await marketingTalksTakeUp(r.ports.store, CLIENT, AT);
     expect((await rows(r))[0]!.closedAt).toBeDefined();
   });
-  it("keeps its row when the task's run ended at the question", async () => {
+  it("closes the row of a task that finished unanswered", async () => {
     const r = await twoOrders("signed-off");
     const call = await runner(r, "graphic-designer", "start",
       "design-deliverable");
@@ -146,6 +162,7 @@ describe("which order is meant", () => {
         { ...record, state: "done" } as never, version);
     }
     await marketingTalksTakeUp(r.ports.store, CLIENT, AT);
-    expect((await rows(r))[0]!.closedAt).toBeUndefined();
+    expect((await rows(r))[0]).toMatchObject({ closedAt: AT,
+      closedWhy: "the task finished without this answer" });
   });
 });

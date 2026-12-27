@@ -253,6 +253,9 @@ const AlarmRow = z.strictObject({
   agreedAed: z.number().min(0).optional(),
   /** Why no "done" can name a running figure now. */
   noRun: z.enum(["stopped", "crisis"]).optional(),
+  /** The orders a which-order row asks about: an answer is tested
+   * against these, never against the row's words. */
+  asked: z.array(MarketingJobNumber).optional(),
   answer: z.strictObject({ by: MarketingAgentId, at: Timestamp,
     kind: z.enum(["action", "reason"]), words: marketingProse(600),
     reply: MarketingAlarmReply.optional() }).optional(),

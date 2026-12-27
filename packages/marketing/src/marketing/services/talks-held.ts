@@ -91,7 +91,8 @@ function broughtUp(was: MarketingAlarm, now: MarketingAlarm) {
   return { ...kept, figures: now.figures, clientWords: now.clientWords,
     ...history.length ? { history } : {},
     ...now.waitsOn ? { waitsOn: now.waitsOn } : {},
-    ...now.cause ? { cause: now.cause } : {} };
+    ...now.cause ? { cause: now.cause } : {},
+    ...now.asked ? { asked: now.asked } : {} };
 }
 
 /** The row of a talk's first hold, where `subject` names a later one: the
@@ -106,7 +107,8 @@ async function firstHold(store: MarketingStore, client: string,
 
 type Held = [what: string, figures: string, at: string];
 type Rest = [owner?: MarketingAlarm["owner"] | undefined,
-  waitsOn?: WaitsOn | undefined, cause?: string | undefined];
+  waitsOn?: WaitsOn | undefined, cause?: string | undefined,
+  asked?: MarketingAlarm["asked"]];
 
 /** Who takes the answer is part of the call: a shelf, or the talk whose
  * own row it is. A call with neither does not typecheck. */
@@ -117,7 +119,7 @@ export async function marketingHeldAlarm(store: MarketingStore,
   | [subject: string, ...held: Held, shelf: Shelf, ...rest: Rest]):
 Promise<boolean> {
   const [named, what, figures, at, shelf,
-    owner = "account-manager", waitsOn, cause] = row;
+    owner = "account-manager", waitsOn, cause, asked] = row;
   const subject = typeof named === "string" ? named : named.subject;
   const ofTalk = typeof named === "string" ? undefined : named.talk.id;
   const first = await firstHold(store, client, subject);
@@ -127,7 +129,8 @@ Promise<boolean> {
     figures,
     clientWords: marketingAlarmWords("talk-held", what),
     owner, ...shelf ? { shelf } : {}, ...ofTalk ? { ofTalk } : {},
-    ...waitsOn ? { waitsOn } : {}, ...cause ? { cause } : {} });
+    ...waitsOn ? { waitsOn } : {}, ...cause ? { cause } : {},
+    ...asked ? { asked } : {} });
   const w = await store.create(client, "alarm", alarm);
   if (w.ok) return true;
   if (w.code !== "exists") return false;
