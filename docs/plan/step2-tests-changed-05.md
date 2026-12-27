@@ -1,11 +1,52 @@
 # Step 2: changed assertions, part 5 of 9
 
-Compared: main 030b8e90ab with c4ca9bc561. Old and new show the
+Compared: main 030b8e90ab with 7504760691. Old and new show the
 first assertion that left and the first that came.
 
-##  tools/concept-preview.test.mjs (continued)
+##  tools/concept-preview-run.test.mjs (continued)
 
-87. am-33: a call the gateway refused is held as "usage refused", never as a
+87. 4qf: the summary counts calls and cost, names every held concept with why,
+  and is written beside the record
+
+```
+old:
+    assert.deepEqual(sum.calls, {writer: 3, image: 3, judge: 3}) (+1 more)
+new:
+    assert.deepEqual(sum.calls, {writer: 2, image: 2, judge: 2}) (+1 more)
+```
+-  why (commit): 02585b37e Previews: two paid makes a piece, held talks always
+  have their row
+
+##  tools/concept-preview.test.mjs
+
+88. 4qf: a judge fail remakes once with the whole verdict, then holds
+
+```
+old:
+    assert.equal(row.rounds, 3) (+4 more)
+new:
+    assert.equal(row.rounds, 2) (+4 more)
+```
+-  why (commit): 02585b37e Previews: two paid makes a piece, held talks always
+  have their row
+
+89. 4qf: the image call is the typed fal edit, 16:9 at 2K, with the references
+  as data addresses, through the metered seam
+
+```
+old:
+    assert.rejects(makeImage({prompt: 'x', refs: [{label: 'bad', bytes:
+    Buffer.from('not a picture')}]}, {check: {notes: [], sections: []}}),
+    /reference r…
+new:
+    assert.rejects(makeImage({place: 'preview-test/2', prompt: 'x', refs:
+    [{label: 'bad', bytes: Buffer.from('not a picture')}]}, {check: {notes: [],
+    sect…
+```
+-  why (commit): 54a794836 Paid door: a preview picture is named by place and
+  take, not words; a second ask under way leaves one row
+
+90. am-33: a call the gateway refused is held as "usage refused", never as a
   submit that went out
 
 ```
@@ -23,7 +64,7 @@ new:
 
 ##  tools/concept-shared-lean.test.mjs
 
-88. the lean block keeps what only the intake holds
+91. the lean block keeps what only the intake holds
 
 ```
 old:
@@ -35,7 +76,7 @@ new:
 
 ##  tools/copy-review.test.mjs
 
-89. a page under 90 goes to its writer; again when it falls again,\nand the
+92. a page under 90 goes to its writer; again when it falls again,\nand the
   third time the manager rules
 
 ```
@@ -49,7 +90,7 @@ new:
 
 ##  tools/copy-ruled.test.mjs
 
-90. eight pages of five long faults: the fourth review runs
+93. eight pages of five long faults: the fourth review runs
 
 ```
 old:
@@ -58,7 +99,7 @@ new: (nothing)
 ```
 -  why (commit): 2d4a10756 Lift tests: stand-ins answer the two seats honestly
 
-91. after a ruling a new fault reaches the writer, the ruled one not
+94. after a ruling a new fault reaches the writer, the ruled one not
 
 ```
 old:
@@ -70,7 +111,7 @@ new:
 
 ##  tools/fal-scribe.test.mjs
 
-92. a refusal or a timeout is an error, never a quiet null
+95. a refusal or a timeout is an error, never a quiet null
 
 ```
 old:
@@ -85,7 +126,7 @@ new:
 
 ##  tools/film-music-writer.test.mjs
 
-93. 5aw: the film music prompt is written and judged
+96. 5aw: the film music prompt is written and judged
 
 ```
 old:
@@ -98,7 +139,7 @@ new:
 
 ##  tools/film-speech-direct.test.mjs
 
-94. speech goes straight to ElevenLabs with the guide
+97. speech goes straight to ElevenLabs with the guide
 
 ```
 old:
@@ -111,7 +152,7 @@ new:
 
 ##  tools/floor-ruled-held.test.mjs
 
-95. still bad: held with one row, reopened by a person, tried again
+98. still bad: held with one row, reopened by a person, tried again
 
 ```
 old:
@@ -124,7 +165,7 @@ new:
 
 ##  tools/floor-social.test.mjs
 
-96. social floor: a score that is missing or out of range is refused
+99. social floor: a score that is missing or out of range is refused
 
 ```
 old:
@@ -138,7 +179,7 @@ new:
 
 ##  tools/gen-loop-shelf.test.mjs
 
-97. a make the spend gate refused is not counted
+100. a make the spend gate refused is not counted
 
 ```
 old:
@@ -151,7 +192,7 @@ new:
 
 ##  tools/gen-loop-talk.test.mjs
 
-98. the talk is saved after each move
+101. the talk is saved after each move
 
 ```
 old:
@@ -164,7 +205,7 @@ new:
 
 ##  tools/gen-loop-tries.test.mjs
 
-99. through the real gate: a vendor's 422 is not counted
+102. through the real gate: a vendor's 422 is not counted
 
 ```
 old:
@@ -176,7 +217,7 @@ new:
 
 ##  tools/hand-over-clock.test.mjs
 
-100. the line drops at the one who asked: a try left, no row
+103. the line drops at the one who asked: a try left, no row
 
 ```
 old:
@@ -189,7 +230,7 @@ new:
 
 ##  tools/hand-over.test.mjs
 
-101. a website order goes past the sector bar on the real door
+104. a website order goes past the sector bar on the real door
 
 ```
 old:
@@ -202,7 +243,7 @@ new:
 
 ##  tools/held-row.test.mjs
 
-102. 4k: the stand-in picture never takes a held run for finished
+105. 4k: the stand-in picture never takes a held run for finished
 
 ```
 old:
@@ -219,7 +260,7 @@ new:
 
 ##  tools/judge-talk-held.test.mjs
 
-103. a rework passed as 'act' is run on the ruling
+106. a rework passed as 'act' is run on the ruling
 
 ```
 old:
@@ -232,7 +273,7 @@ new:
 
 ##  tools/people-path.test.mjs
 
-104. a prompt the reading refuses is never sent to a model
+107. a prompt the reading refuses is never sent to a model
 
 ```
 old:
@@ -244,44 +285,3 @@ new:
 ```
 -  why (commit): 0335f0c81 Film: a picture made under a ruling carries the
   refused one
-
-##  tools/people-picture.test.mjs
-
-105. a scene of a person with nobody accepted on file is refused
-
-```
-old:
-    assert.rejects(door.make({prompt: 'a desk', ratio: '4:5'}), /no cast id was
-    given/) (+1 more)
-new:
-    assert.rejects(door.make({prompt: 'a desk', ratio: '4:5', piece: 'p1
-    cover'}), /no cast id was given/) (+1 more)
-```
--  why (commit): 3d8d887bb People: a held talk's row is handed the step's own
-  reason
-
-106. under age is refused in words or numbers, before any call
-
-```
-old:
-    assert.rejects(door.make({prompt: 'a child', ratio: '4:5', character: 'x'}),
-    /adults only/)
-new:
-    assert.rejects(door.make({prompt: 'a child', ratio: '4:5', piece: 'p1
-    cover', character: 'x'}), /adults only/)
-```
--  why (commit): 0335f0c81 Film: a picture made under a ruling carries the
-  refused one
-
-##  tools/people-rerun.test.mjs
-
-107. a take whose writer never had the ruling is not its act
-
-```
-old:
-    assert.equal(talk.gate('k').order, ORDER) (+1 more)
-new:
-    assert.equal(wordsOf(talk.gate('k').order), ORDER) (+1 more)
-```
--  why (commit): c7b89d36d Film script, direction, loop review and lettering
-  pass only by the change

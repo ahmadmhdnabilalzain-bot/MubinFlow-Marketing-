@@ -1,10 +1,58 @@
 # Step 2: changed assertions, part 8 of 9
 
-Compared: main 030b8e90ab with c4ca9bc561. Old and new show the
+Compared: main 030b8e90ab with 7504760691. Old and new show the
 first assertion that left and the first that came.
 
-##  tools/talk-holds-d.test.mjs (continued)
-152. rich media are not taken on
+##  tools/talk-channels.test.mjs (continued)
+152. only the named rows differ from three rounds, each by name
+
+```
+old:
+    assert.deepEqual(LIST.channels.filter((r) => r.rounds !== undefined)
+    .map((r) => [r.id, r.rounds]), [['override', 0], ['chat-reply', 2],
+    ['intake-watc…
+new:
+    assert.deepEqual(LIST.channels.filter((r) => r.rounds !== undefined)
+    .map((r) => [r.id, r.rounds]), [['override', 0], ['chat-reply', 2],
+    ['picture-jud…
+```
+-  why (commit): 3e6c96738 Merge core c46823f838: one card hold, rule talks kept
+  across rounds
+
+##  tools/talk-fails-closed.test.mjs
+
+153. the campaign directions stop on a silent writer
+
+```
+old:
+    assert.rejects(makeDirections({model: 'm', brief: {}, talks: [], say:
+    silent, ask: async () => ({text: JSON.stringify({pick: 1, options:
+    [option('Morn…
+new:
+    assert.rejects(makeDirections({model: 'm', brief: {}, talks: jobTalks(),
+    say: silent, ask: async () => ({text: JSON.stringify({pick: 1, options:
+    [opti…
+```
+-  why (commit): 24f149735 Talks: media review and loop rows go to the order
+  they name
+
+##  tools/talk-guard.test.mjs
+
+154. no turn in ${name} is written by code
+
+```
+old:
+    assert.deepEqual(found(name, saidByCode), [])
+new:
+    assert.deepEqual([...found(name, saidByCode), ...found(name, turnsByCode)],
+    [])
+```
+-  why (commit): 2cecf3fb1 Probes: a held row must name a held talk before the
+  release sweep
+
+##  tools/talk-holds-d.test.mjs
+
+155. rich media are not taken on
 
 ```
 old:
@@ -18,7 +66,7 @@ new:
 -  why (commit): 24f149735 Talks: media review and loop rows go to the order
   they name
 
-153. the scenes directed again are not taken on
+156. the scenes directed again are not taken on
 
 ```
 old:
@@ -33,7 +81,7 @@ new:
 -  why (commit): 24f149735 Talks: media review and loop rows go to the order
   they name
 
-154. the campaign directions are not taken on
+157. the campaign directions are not taken on
 
 ```
 old:
@@ -48,7 +96,7 @@ new:
 
 ##  tools/talk-holds-doors.test.mjs
 
-155. rich media are not taken on
+158. rich media are not taken on
 
 ```
 old:
@@ -63,7 +111,7 @@ new:
 -  why (commit): 24f149735 Talks: media review and loop rows go to the order
   they name
 
-156. the scenes directed again are not taken on
+159. the scenes directed again are not taken on
 
 ```
 old:
@@ -78,7 +126,7 @@ new:
 -  why (commit): 24f149735 Talks: media review and loop rows go to the order
   they name
 
-157. the campaign directions are not taken on
+160. the campaign directions are not taken on
 
 ```
 old:
@@ -94,7 +142,7 @@ new:
 
 ##  tools/talk-maker.test.mjs
 
-158. a dropped guide still unconfirmed holds a second run
+161. a dropped guide still unconfirmed holds a second run
 
 ```
 old:
@@ -107,7 +155,7 @@ new:
 
 ##  tools/talk-new-work.test.mjs
 
-159. new work carries the ruling out; code states only that fact
+162. new work carries the ruling out; code states only that fact
 
 ```
 old:
@@ -120,7 +168,7 @@ new:
 
 ##  tools/talk-own-words.test.mjs
 
-160. a judge\'s no on the last take goes to the manager, no third take
+163. a judge\'s no on the last take goes to the manager, no third take
 
 ```
 old:
@@ -132,7 +180,7 @@ new:
 -  why (commit): 3d8d887bb People: a held talk's row is handed the step's own
   reason
 
-161. heard gives the manager\'s ruling back to whoever makes the take
+164. heard gives the manager\'s ruling back to whoever makes the take
 
 ```
 old:
@@ -144,7 +192,7 @@ new:
 -  why (commit): c7b89d36d Film script, direction, loop review and lettering
   pass only by the change
 
-162. a no that is not of taste is never lifted by a ruling
+165. a no that is not of taste is never lifted by a ruling
 
 ```
 old:
@@ -157,7 +205,7 @@ new:
 
 ##  tools/talk-received.test.mjs
 
-163. one ruling buys one redo, told that it is a ruling
+166. one ruling buys one redo, told that it is a ruling
 
 ```
 old:
@@ -171,7 +219,7 @@ new:
 
 ##  tools/talk-reopen.test.mjs
 
-164. held after ${name}: reopens, and holds at the same limits
+167. held after ${name}: reopens, and holds at the same limits
 
 ```
 old:
@@ -184,7 +232,7 @@ new:
 
 ##  tools/talk-ruled-again.test.mjs
 
-165. "stands" after one question: nothing is reworked
+168. "stands" after one question: nothing is reworked
 
 ```
 old:
@@ -195,7 +243,7 @@ new:
 -  why (commit): 3124f4af0 A take-back has its own field, and lifted words are
   not ordered
 
-166. "does not stand" to "stands" and back: the whole ruling is followed
+169. "does not stand" to "stands" and back: the whole ruling is followed
 
 ```
 old:
@@ -208,7 +256,7 @@ new:
 
 ##  tools/talk-ruled-consult.test.mjs
 
-167. the maker gets the ruling; the asker takes the changed one
+170. the maker gets the ruling; the asker takes the changed one
 
 ```
 old:
@@ -221,7 +269,7 @@ new:
 
 ##  tools/talk-ruled-makers.test.mjs
 
-168. approve: the seat on the record remakes it and the asker reads it
+171. approve: the seat on the record remakes it and the asker reads it
 
 ```
 old:
@@ -231,62 +279,3 @@ new:
 ```
 -  why (commit): c7b89d36d Film script, direction, loop review and lettering
   pass only by the change
-
-##  tools/talk-ruled-rows.test.mjs
-
-169. comment reading, ${silent} never confirms: held
-
-```
-old:
-    assert.rejects(readComment({ask, model: 'm', service: 'social', comment:
-    'bigger photo', keep: {talks: [], id: 'c/a1/reading'}}), /the reading is
-    held…
-new:
-    assert.rejects(readComment({ask, model: 'm', service: 'social', comment:
-    'bigger photo', keep: {talks: jobTalks(), id: 'c/a1/reading'}}), /the
-    reading…
-```
--  why (commit): ebfd5ad7c Talks: a job's people folder is inside the job
-
-##  tools/talk-unfinished-bridge.test.mjs
-
-170. held talk, alarm, answer in words: the step runs again, asks only the
-  confirmation, and goes on
-
-```
-old:
-    assert.equal(w.runs(), runs)
-new:
-    assert.equal(w.runs(), runs + 1) (+2 more)
-```
--  why (commit): eaae5ed74 An unanswered maker is held with its row; tests take
-  the new rule
-
-##  tools/talk-unfinished.test.mjs
-
-171. two released talks, a side still silent, a save that reads again: held
-  again, no crash
-
-```
-old:
-    assert.rejects(unfinished({talks, save, order: 'J1', matter: 'p1', of: () =>
-    true, on: order, at: atMinute(1), rule: rule(true), have: silent}), {name…
-new:
-    assert.rejects(unfinished({talks, save, lift, order: 'J1', matter: 'p1', of:
-    () => true, on: order, at: atMinute(1), material: () => 'the page', rule:…
-```
--  why (commit): 2d4a10756 Lift tests: stand-ins answer the two seats honestly
-
-##  tools/talk-words.test.mjs
-
-172. the buyer's choice of idea is filed in its own reply
-
-```
-old:
-    assert.deepEqual(texts(talks[0], 'confirm'), [one]) (+1 more)
-new:
-    assert.deepEqual(texts(talks[0], 'confirm'), ['I take this line.']) (+1
-    more)
-```
--  why (commit): dee93ff66 A confirmation is the seat's own words; an unchanged
-  build asks nobody

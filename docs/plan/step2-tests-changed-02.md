@@ -1,11 +1,39 @@
 # Step 2: changed assertions, part 2 of 9
 
-Compared: main 030b8e90ab with c4ca9bc561. Old and new show the
+Compared: main 030b8e90ab with 7504760691. Old and new show the
 first assertion that left and the first that came.
 
-##  packages/intake-reader/tests/svg.test.ts (continued)
+##  packages/intake-reader/tests/read.test.ts (continued)
 
-22. calls bytes that are not an SVG unreadable
+22. stops on time and on size
+
+```
+old:
+    expect(await a.reader({bytes: pngOf(), extension: "png", purpose:
+    "other"})).toEqual({ok: false, reason: "image-only"}) (+1 more)
+new:
+    expect(await a.reader({client: "demo", bytes: pngOf(), extension: "png",
+    purpose: "other"})).toEqual({ok: false, reason: "image-only"}) (+1 more)
+```
+-  why (commit): e9398c0a5 One kept answer for every paid reading in the app;
+  unreadable files set aside
+
+##  packages/intake-reader/tests/svg.test.ts
+
+23. refuses a script, a handler and a link out, with the reason
+
+```
+old:
+    expect(await reader({bytes: bad(inner), extension: "svg", purpose:
+    "other"})).toEqual({ok: false, reason: "unreadable"})
+new:
+    expect(await reader({client: "demo", bytes: bad(inner), extension: "svg",
+    purpose: "other"})).toEqual({ok: false, reason: "unreadable"})
+```
+-  why (commit): e9398c0a5 One kept answer for every paid reading in the app;
+  unreadable files set aside
+
+24. calls bytes that are not an SVG unreadable
 
 ```
 old:
@@ -18,7 +46,7 @@ new:
 -  why (commit): e9398c0a5 One kept answer for every paid reading in the app;
   unreadable files set aside
 
-23. reads json, js, ts and css
+25. reads json, js, ts and css
 
 ```
 old:
@@ -31,7 +59,7 @@ new:
 -  why (commit): e9398c0a5 One kept answer for every paid reading in the app;
   unreadable files set aside
 
-24. keeps the size cap on text
+26. keeps the size cap on text
 
 ```
 old:
@@ -46,7 +74,7 @@ new:
 
 ##  packages/marketing/tests/marketing/floor-all-judge.test.ts
 
-25. asks a judge with no sentence twice, then stops
+27. asks a judge with no sentence twice, then stops
 
 ```
 old:
@@ -62,7 +90,7 @@ new:
 
 ##  packages/marketing/tests/marketing/services/arabic-more.test.ts
 
-26. tells the operator once what only they can supply
+28. tells the operator once what only they can supply
 
 ```
 old:
@@ -76,7 +104,7 @@ new:
 
 ##  packages/marketing/tests/marketing/services/intake-needs.test.ts
 
-27. files an upload that passed the look, with its source
+29. files an upload that passed the look, with its source
 
 ```
 old:
@@ -92,7 +120,7 @@ new:
 
 ##  packages/marketing/tests/marketing/services/order-pictures.test.ts
 
-28. files a screen with source, date, permission and what it shows
+30. files a screen with source, date, permission and what it shows
 
 ```
 old:
@@ -102,7 +130,7 @@ new:
 ```
 -  why (commit): c9f5fd5bf Uploads and filed pictures pass the same door
 
-29. covers names only with the client's yes
+31. covers names only with the client's yes
 
 ```
 old:
@@ -114,7 +142,7 @@ new:
 ```
 -  why (commit): c9f5fd5bf Uploads and filed pictures pass the same door
 
-30. needs the yes and a listing the client gave
+32. needs the yes and a listing the client gave
 
 ```
 old:
@@ -126,7 +154,7 @@ new:
 
 ##  packages/marketing/tests/marketing/services/people-fuzz.test.ts
 
-31. walks every method of the three services with arbitrary values
+33. walks every method of the three services with arbitrary values
 
 ```
 old:
@@ -138,7 +166,7 @@ new:
 
 ##  packages/marketing/tests/marketing/services/talk-held-shelves-d.test.ts
 
-32. asks that seat once more, with the words, and is confirmed by the opener
+34. asks that seat once more, with the words, and is confirmed by the opener
 
 ```
 old:
@@ -150,7 +178,7 @@ new:
 -  why (commit): 1ea123ea1 Support: one ask a slot; at the third silence the
   line, the row, the talk
 
-33. is held with a new alarm when the seat again drafts nothing
+35. is held with a new alarm when the seat again drafts nothing
 
 ```
 old:
@@ -163,19 +191,20 @@ new:
 
 ##  packages/marketing/tests/marketing/services/talk-loop.test.ts
 
-34. goes up after three rounds, and both confirm the ruling
+36. goes up after three rounds, and both confirm the ruling
 
 ```
 old:
     expect(no.ok).toBe(false)
-new: (nothing)
+new:
+    expect((await answer(r, id, ruler, "It stands.")).ok).toBe(true)
 ```
--  why (commit): 60d201d61 Talk: a no to a ruling that stands is filed, the
-  manager answers
+-  why (commit): fb46f9c23 Tests made firm again: results asserted by value, no
+  todo left
 
 ##  packages/marketing/tests/marketing/services/talk-own-words-d.test.ts
 
-35. waits for the maker's own act where it does not stand
+37. waits for the maker's own act where it does not stand
 
 ```
 old:
@@ -189,17 +218,19 @@ new:
 
 ##  packages/marketing/tests/marketing/services/talk-share-a.test.ts
 
-36. goes up after three rounds and ends on both confirming
+38. goes up after three rounds and ends on both confirming
 
 ```
 old:
     expect((await close(asker.host, id, false, "Still no.")).ok) .toBe(false)
-new: (nothing)
+new:
+    expect((await call((await moveOf(r, id, ruler)).host, "consult_answer",
+    {consult: id, answer: "It stands.", stands: true})).ok).toBe(true)
 ```
--  why (commit): 60d201d61 Talk: a no to a ruling that stands is filed, the
-  manager answers
+-  why (commit): fb46f9c23 Tests made firm again: results asserted by value, no
+  todo left
 
-37. still holds after a ruling a side has not confirmed
+39. still holds after a ruling a side has not confirmed
 
 ```
 old:
@@ -213,19 +244,20 @@ new:
 
 ##  packages/marketing/tests/marketing/services/talk-share-c.test.ts
 
-38. goes up after three rounds, ends on the ruling
+40. goes up after three rounds, ends on the ruling
 
 ```
 old:
     expect((await close(host, t.id, false)).ok).toBe(false)
-new: (nothing)
+new:
+    expect((await answer(r, t.id, ruler, "It stands.")).ok).toBe(true)
 ```
--  why (commit): 60d201d61 Talk: a no to a ruling that stands is filed, the
-  manager answers
+-  why (commit): fb46f9c23 Tests made firm again: results asserted by value, no
+  todo left
 
 ##  packages/marketing/tests/marketing/services/talk-share-s.test.ts
 
-39. to management: the answer is the seat's draft, not the code's line
+41. to management: the answer is the seat's draft, not the code's line
 
 ```
 old:
@@ -236,7 +268,7 @@ new:
 -  why (commit): de2da4002 Support: one record of the passed words, checked by
   hash at sending
 
-40. asks a seat with no words three times, then holds
+42. asks a seat with no words three times, then holds
 
 ```
 old:
@@ -247,7 +279,7 @@ new:
 -  why (commit): 1ea123ea1 Support: one ask a slot; at the third silence the
   line, the row, the talk
 
-41. tells it once, and only after a matter is passed up
+43. tells it once, and only after a matter is passed up
 
 ```
 old:
@@ -258,26 +290,3 @@ new:
 ```
 -  why (commit): b9d2b1298 Support and intake watch: no seat passes its own
   words
-
-42. the seat above asked again answers again
-
-```
-old:
-    expect((await answer(x.r, t.id, t.to, "Yes.")).ok).toBe(true)
-new:
-    expect((await answer(x.r, t.id, t.to, "Yes.\nArabic: نعم.")).ok).toBe(true)
-```
--  why (commit): de2da4002 Support: one record of the passed words, checked by
-  hash at sending
-
-##  packages/marketing/tests/marketing/services/talk-stands.test.ts
-
-43. on a document is met by its next version, filed in the walk
-
-```
-old:
-    expect(owed.map((c) => c.id)).toContain(id)
-new:
-    expect(owed!.map((c) => c.id)).toContain(id)
-```
--  why (commit): 77c3ef6f6 Keep the earlier call shape of the intake asking

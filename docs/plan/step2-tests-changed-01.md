@@ -1,6 +1,6 @@
 # Step 2: changed assertions, part 1 of 9
 
-Compared: main 030b8e90ab with c4ca9bc561. Old and new show the
+Compared: main 030b8e90ab with 7504760691. Old and new show the
 first assertion that left and the first that came.
 
 ##  apps/web/tests/audit-standin.test.ts
@@ -179,9 +179,35 @@ new:
 -  why (commit): e559482b6 A chat reply waits for its checker: no send past an
   open talk
 
+##  packages/host-prod/tests/settings.test.ts
+
+14. names every required one at once on a production host
+
+```
+old:
+    expect(r.required).toEqual(["DATABASE_URL", "MARKETING_SECRETS_KEY",
+    "MARKETING_ORDERS_DIR", "MF_JOBS_ROOT"])
+new:
+    expect(r.required).toEqual(["DATABASE_URL", "MF_JOBS_ROOT",
+    "MARKETING_SECRETS_KEY", "MARKETING_ORDERS_DIR"])
+```
+-  why (commit): eefac3a26 The start has a jobs folder, or the host does not
+  start
+
+15. uses the variables the configuration names
+
+```
+old:
+    expect(r.required).toEqual(["MY_DB"])
+new:
+    expect(r.required).toEqual(["MY_DB", "MF_JOBS_ROOT"])
+```
+-  why (commit): eefac3a26 The start has a jobs folder, or the host does not
+  start
+
 ##  packages/host-prod/tests/talk-silent-seat.test.ts
 
-14. is asked afresh each turn, then the task stops
+16. is asked afresh each turn, then the task stops
 
 ```
 old:
@@ -192,7 +218,7 @@ new:
 -  why (commit): f85aa9349 NOT FOR JOINING yet: a silent talk never leaves a
   dead task
 
-15. buys no run again after a crash that follows its record
+17. buys no run again after a crash that follows its record
 
 ```
 old:
@@ -203,7 +229,7 @@ new:
 -  why (commit): f85aa9349 NOT FOR JOINING yet: a silent talk never leaves a
   dead task
 
-16. closes no talk on a spent run taken again
+18. closes no talk on a spent run taken again
 
 ```
 old:
@@ -216,7 +242,7 @@ new:
 
 ##  packages/intake-reader/tests/read.test.ts
 
-17. reads plain text and refuses what is not text
+19. reads plain text and refuses what is not text
 
 ```
 old:
@@ -231,7 +257,7 @@ new:
 -  why (commit): e9398c0a5 One kept answer for every paid reading in the app;
   unreadable files set aside
 
-18. sees the picture in a Word file that has no text
+20. sees the picture in a Word file that has no text
 
 ```
 old:
@@ -244,7 +270,7 @@ new:
 -  why (commit): e9398c0a5 One kept answer for every paid reading in the app;
   unreadable files set aside
 
-19. says image-only with no model, and when the model fails
+21. says image-only with no model, and when the model fails
 
 ```
 old:
@@ -253,34 +279,6 @@ old:
 new:
     expect(await a.reader({client: "demo", bytes: pngOf(), extension: "png",
     purpose: "other"})).toEqual({ok: false, reason: "image-only"}) (+2 more)
-```
--  why (commit): e9398c0a5 One kept answer for every paid reading in the app;
-  unreadable files set aside
-
-20. stops on time and on size
-
-```
-old:
-    expect(await a.reader({bytes: pngOf(), extension: "png", purpose:
-    "other"})).toEqual({ok: false, reason: "image-only"}) (+1 more)
-new:
-    expect(await a.reader({client: "demo", bytes: pngOf(), extension: "png",
-    purpose: "other"})).toEqual({ok: false, reason: "image-only"}) (+1 more)
-```
--  why (commit): e9398c0a5 One kept answer for every paid reading in the app;
-  unreadable files set aside
-
-##  packages/intake-reader/tests/svg.test.ts
-
-21. refuses a script, a handler and a link out, with the reason
-
-```
-old:
-    expect(await reader({bytes: bad(inner), extension: "svg", purpose:
-    "other"})).toEqual({ok: false, reason: "unreadable"})
-new:
-    expect(await reader({client: "demo", bytes: bad(inner), extension: "svg",
-    purpose: "other"})).toEqual({ok: false, reason: "unreadable"})
 ```
 -  why (commit): e9398c0a5 One kept answer for every paid reading in the app;
   unreadable files set aside

@@ -1,11 +1,36 @@
 # Step 2: changed assertions, part 3 of 9
 
-Compared: main 030b8e90ab with c4ca9bc561. Old and new show the
+Compared: main 030b8e90ab with 7504760691. Old and new show the
 first assertion that left and the first that came.
 
+##  packages/marketing/tests/marketing/services/talk-share-s.test.ts (continued)
+
+44. the seat above asked again answers again
+
+```
+old:
+    expect((await answer(x.r, t.id, t.to, "Yes.")).ok).toBe(true)
+new:
+    expect((await answer(x.r, t.id, t.to, "Yes.\nArabic: نعم.")).ok).toBe(true)
+```
+-  why (commit): de2da4002 Support: one record of the passed words, checked by
+  hash at sending
+
+##  packages/marketing/tests/marketing/services/talk-stands.test.ts
+
+45. on a document is met by its next version, filed in the walk
+
+```
+old:
+    expect(owed.map((c) => c.id)).toContain(id)
+new:
+    expect(owed!.map((c) => c.id)).toContain(id)
+```
+-  why (commit): 77c3ef6f6 Keep the earlier call shape of the intake asking
+
 ##  packages/marketing/tests/marketing/services/talk-unclosed.test.ts
-(continued)
-44. is given three turns, told once by name, and stays held
+
+46. is given three turns, told once by name, and stays held
 
 ```
 old:
@@ -18,7 +43,7 @@ new:
 
 ##  packages/marketing/tests/marketing/support-answer.test.ts
 
-45. leaves the entry open when the drafter fails, and retries
+47. leaves the entry open when the drafter fails, and retries
 
 ```
 old:
@@ -31,7 +56,7 @@ new:
 
 ##  packages/media-gen/tests/lock.test.ts
 
-46. refuses a reading with no pictures and a name for a model
+48. refuses a reading with no pictures and a name for a model
 
 ```
 old:
@@ -47,7 +72,7 @@ new:
 
 ##  packages/media-gen/tests/paid-asks.test.ts
 
-47. lists every door that sends, each under the limit
+49. lists every door that sends, each under the limit
 
 ```
 old:
@@ -61,7 +86,7 @@ new:
 
 ##  packages/media-gen/tests/paid-jobs.test.ts
 
-48. lets go of a job that ended with an error
+50. lets go of a job that ended with an error
 
 ```
 old:
@@ -76,7 +101,7 @@ new:
 
 ##  packages/reader-panel/tests/blind.test.ts
 
-49. offers pictures through view_picture only when given
+51. offers pictures through view_picture only when given
 
 ```
 old:
@@ -89,7 +114,7 @@ new:
 
 ##  packages/worker-service/tests/ads-cap-talk.test.ts
 
-50. %s: once a pass, 3 in all, then held with its alarm
+52. %s: once a pass, 3 in all, then held with its alarm
 
 ```
 old:
@@ -100,7 +125,7 @@ new:
 -  why (commit): 44aff483e Click-cap talk: a silent seat is asked again at the
   talk's wake times
 
-51. is opened anew by the answer to its alarm, and shown
+53. is opened anew by the answer to its alarm, and shown
 
 ```
 old:
@@ -113,7 +138,7 @@ new:
 
 ##  packages/worker-service/tests/ads-crisis.test.ts
 
-52. retries a pause that failed, and says so
+54. retries a pause that failed, and says so
 
 ```
 old:
@@ -127,7 +152,7 @@ new:
 
 ##  packages/worker-service/tests/ads-mend.test.ts
 
-53. is said to the client and the team, never silent
+55. is said to the client and the team, never silent
 
 ```
 old:
@@ -142,7 +167,7 @@ new:
 
 ##  packages/worker-service/tests/ads-switch.test.ts
 
-54. says so, files it, and still stops the other
+56. says so, files it, and still stops the other
 
 ```
 old:
@@ -153,9 +178,22 @@ new:
 -  why (commit): 6700274e1 Ads: a stopped campaign's row follows its state
   whoever stopped it; a failed pause is told to the team alone
 
+##  packages/worker-service/tests/film-rehearsal.test.ts
+
+57. stops and names it without %s
+
+```
+old:
+    expect(q!.reasons.join(" ")).toContain(part)
+new:
+    expect(piece.reasons!.join(" ")).toContain(part) (+1 more)
+```
+-  why (commit): b26a4aa00 The social order's send road judges the films it
+  sends; held film tests read the film's row
+
 ##  packages/worker-service/tests/round2-posts.test.ts
 
-55. becomes a post at its slot, held for the client
+58. becomes a post at its slot, held for the client
 
 ```
 old:
@@ -170,7 +208,7 @@ new:
 
 ##  packages/worker-service/tests/support-answer.test.ts
 
-56. a tick answers an open entry and records the job state
+59. a tick answers an open entry and records the job state
 
 ```
 old:
@@ -182,7 +220,7 @@ new:
 -  why (commit): b9d2b1298 Support and intake watch: no seat passes its own
   words
 
-57. reads the JSON object out of the answer
+60. reads the JSON object out of the answer
 
 ```
 old:
@@ -196,7 +234,7 @@ new:
 
 ##  packages/worker-service/tests/talk-held-search-d.test.ts
 
-58. is asked again after the answer and confirmed
+61. is asked again after the answer and confirmed
 
 ```
 old:
@@ -208,7 +246,7 @@ new:
 -  why (commit): 899358df1 NOT FOR JOINING yet: one row that opens, on the other
   app channels
 
-59. is held again with a second alarm when still silent
+62. is held again with a second alarm when still silent
 
 ```
 old:
@@ -222,7 +260,7 @@ new:
 
 ##  tests/journeys/front-walk.test.ts
 
-60. takes a comment on a post and sends it back; a member cannot answer
+63. takes a comment on a post and sends it back; a member cannot answer
   (English)
 
 ```
@@ -235,7 +273,7 @@ new:
 
 ##  tools/adjust-check.test.mjs
 
-61. a pass hands on the reviewer\'s own words
+64. a pass hands on the reviewer\'s own words
 
 ```
 old:
@@ -247,45 +285,3 @@ new:
 ```
 -  why (commit): 973097599 Build review: the code hands over the build and keeps
   its hash
-
-##  tools/approval-ruled.test.mjs
-
-62. 4rd: a crash in the ruled rework stops the run, and the rerun takes the
-  ruling up before anything is signed
-
-```
-old:
-    assert.rejects(approve({...base, talks, ask: s.ask, work: () => 1, rework:
-    async (_a, reasons) => {if (reasons[0] === ORDER) throw new Error('crashed'…
-    (+1 more)
-new:
-    assert.rejects(approve({...base, talks, ask: s.ask, now: at(0), work: () =>
-    1, rework: async (_a, reasons) => {if (ruled(reasons[0])) throw new Error(…
-    (+1 more)
-```
--  why (commit): 2a3e9393e A failed make is said aloud and counts no try; a
-  maker's no is declared, not thrown bare
-
-63. 4rd: the confirmation comes on a rerun: the ruled work goes on
-
-```
-old:
-    assert.deepEqual(u.m.sent.slice(made), [[ORDER]])
-new:
-    assert.deepEqual(u.m.sent.slice(made).map((r) => r.map(ruled)), [[true]])
-```
--  why (commit): c7b89d36d Film script, direction, loop review and lettering
-  pass only by the change
-
-##  tools/arabic-talks-bind.test.mjs
-
-64. gate: a ruling that stands lifts no hold of the gate
-
-```
-old:
-    assert.equal(r.approved, false)
-new:
-    assert.rejects(gateRun({stands: true, confirmed: true, approved: false,
-    dir}), /is ruled "stands", not lifted/) (+4 more)
-```
--  why (commit): 2d4a10756 Lift tests: stand-ins answer the two seats honestly

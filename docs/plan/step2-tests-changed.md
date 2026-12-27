@@ -1,12 +1,12 @@
 # Step 2: what changed in the tests
 
-Compared: main `030b8e90ab` with core `c4ca9bc561`
+Compared: main `030b8e90ab` with core `7504760691`
 (`claude/w-closed-loop`). Later heads add to these files.
 
 ## Method
 
-- `git diff --find-renames` over test files, kits and fixtures: 1164
-  files, 754 new and 410 changed; none deleted or renamed as a file.
+- `git diff --find-renames` over test files, kits and fixtures: 1232
+  files, 811 new and 421 changed; none deleted or renamed as a file.
 - Every `test()` and `it()` of main in a changed file was matched to one
   in core by title, then by likeness of its body.
 - Only assertions were compared (`expect`, `assert`), plus constants in
@@ -20,12 +20,12 @@ Compared: main `030b8e90ab` with core `c4ca9bc561`
 |---|---|---|
 | a | tests of main with no match in core | 23 |
 | b | existing tests newly skipped or todo | 0 |
-| b | new tests that carry skip, todo or a run condition | 3 |
-| c | tests with an assertion changed or gone | 170 |
+| b | new tests that carry skip, todo or a run condition | 2 |
+| c | tests with an assertion changed or gone | 173 |
 | c | files whose shared helper assertion changed | 4 |
-| d | renamed with the same assertions | 8 |
+| d | renamed with the same assertions | 9 |
 | d | moved to another file with the same assertions | 0 |
-| new | tests in core with no match in main | 2468 |
+| new | tests in core with no match in main | 2588 |
 
 Class c is in `step2-tests-changed-01.md` to
 `step2-tests-changed-09.md`.
@@ -41,9 +41,6 @@ follow the rule of commit 436c45759: no composed step after two pictures.
 
 -  packages/site-look/tests/launch-quiet.test.ts:20 "calls no host of its own"
   runIf (a new test)
--  tools/talk-clock-kinds.test.mjs:101 "floor-guide is on the app clock" {todo:
-  'the clock for it is ' + 'built by another worker (8ec0cc298c and a read-back
-  of ta (a new test)
 -  tools/talk-one-clock.test.mjs:17 "engine and tools name the same minute for
   every wake" {skip} (a new test)
 
@@ -56,7 +53,7 @@ follow the rule of commit 436c45759: no composed step after two pictures.
 
 2. packages/marketing/tests/marketing/services/intake-needs.test.ts
   captures a public page only on the client's own yes
-  -  why (commit): 94a71ce92 Two seats read a client's words; both must say yes
+  -  why (commit): no commit found
 
 3. packages/worker-service/tests/website-waiting.test.ts
   goes on without a refused picture and tells the client once
@@ -80,18 +77,15 @@ follow the rule of commit 436c45759: no composed step after two pictures.
 
 7. tools/picture-remake.test.mjs
   the points are what the review lists
-  -  why (commit): 436c45759 Picture spend rule: one new picture, then held,
-    never composed
+  -  why (commit): no commit found
 
 8. tools/picture-remake.test.mjs
   refused every time, the order goes on without the picture
-  -  why (commit): 436c45759 Picture spend rule: one new picture, then held,
-    never composed
+  -  why (commit): no commit found
 
 9. tools/picture-remake.test.mjs
   asking for another picture reopens the part, once
-  -  why (commit): 436c45759 Picture spend rule: one new picture, then held,
-    never composed
+  -  why (commit): no commit found
 
 10. tools/picture-remake.test.mjs
   a remake that fails or is not connected is paid once, then the other ways
@@ -100,28 +94,23 @@ follow the rule of commit 436c45759: no composed step after two pictures.
 
 11. tools/picture-remake.test.mjs
   with no maker at all the step is composed at once
-  -  why (commit): 436c45759 Picture spend rule: one new picture, then held,
-    never composed
+  -  why (commit): no commit found
 
 12. tools/picture-remake.test.mjs
   only a composition with no picture is signed without a review
-  -  why (commit): 436c45759 Picture spend rule: one new picture, then held,
-    never composed
+  -  why (commit): no commit found
 
 13. tools/picture-remake.test.mjs
   5dg: the picture step\'s second read ends on a confirmed talk
-  -  why (commit): 436c45759 Picture spend rule: one new picture, then held,
-    never composed
+  -  why (commit): no commit found
 
 14. tools/picture-remake.test.mjs
   the director\'s no is filed as the review says it, whole
-  -  why (commit): 436c45759 Picture spend rule: one new picture, then held,
-    never composed
+  -  why (commit): no commit found
 
 15. tools/picture-remake.test.mjs
   5dg: with no seat to end its talk the second read is not bought
-  -  why (commit): 436c45759 Picture spend rule: one new picture, then held,
-    never composed
+  -  why (commit): no commit found
 
 16. tools/review-ci-legs.test.mjs
   the matrix names every leg of the split, and no other
@@ -173,6 +162,10 @@ follow the rule of commit 436c45759: no composed step after two pictures.
 -  packages/engine/tests/marketing/talk-cancel-ruled.test.ts
   old: keeps no verdict (stands %s)
   new: keeps no verdict where the work stood
+
+-  packages/host-prod/tests/settings.test.ts
+  old: needs only the database elsewhere, and prints no value
+  new: needs only those two, and prints no value
 
 -  packages/marketing/tests/marketing/services/talk-build-stands.test.ts
   old: that does not stand is owed until the next change

@@ -1,10 +1,51 @@
 # Step 2: changed assertions, part 6 of 9
 
-Compared: main 030b8e90ab with c4ca9bc561. Old and new show the
+Compared: main 030b8e90ab with 7504760691. Old and new show the
 first assertion that left and the first that came.
 
-##  tools/people-ruled-take.test.mjs (continued)
-108. a take the judge still refuses does not act the ruling
+##  tools/people-picture.test.mjs (continued)
+108. a scene of a person with nobody accepted on file is refused
+
+```
+old:
+    assert.rejects(door.make({prompt: 'a desk', ratio: '4:5'}), /no cast id was
+    given/) (+1 more)
+new:
+    assert.rejects(door.make({prompt: 'a desk', ratio: '4:5', piece: 'p1
+    cover'}), /no cast id was given/) (+1 more)
+```
+-  why (commit): 3d8d887bb People: a held talk's row is handed the step's own
+  reason
+
+109. under age is refused in words or numbers, before any call
+
+```
+old:
+    assert.rejects(door.make({prompt: 'a child', ratio: '4:5', character: 'x'}),
+    /adults only/)
+new:
+    assert.rejects(door.make({prompt: 'a child', ratio: '4:5', piece: 'p1
+    cover', character: 'x'}), /adults only/)
+```
+-  why (commit): 0335f0c81 Film: a picture made under a ruling carries the
+  refused one
+
+##  tools/people-rerun.test.mjs
+
+110. a take whose writer never had the ruling is not its act
+
+```
+old:
+    assert.equal(talk.gate('k').order, ORDER) (+1 more)
+new:
+    assert.equal(wordsOf(talk.gate('k').order), ORDER) (+1 more)
+```
+-  why (commit): c7b89d36d Film script, direction, loop review and lettering
+  pass only by the change
+
+##  tools/people-ruled-take.test.mjs
+
+111. a take the judge still refuses does not act the ruling
 
 ```
 old:
@@ -15,7 +56,7 @@ new:
 -  why (commit): c7b89d36d Film script, direction, loop review and lettering
   pass only by the change
 
-109. shared helper of the file
+112. shared helper of the file
 
 ```
 old:
@@ -28,7 +69,7 @@ new:
 
 ##  tools/people-ruled.test.mjs
 
-110. 4k: does not stand: the released take carries the ruling
+113. 4k: does not stand: the released take carries the ruling
 
 ```
 old:
@@ -41,7 +82,7 @@ new:
 
 ##  tools/people-two-takes.test.mjs
 
-111. 4k: one release buys exactly one more take, of the kind its row names, with
+114. 4k: one release buys exactly one more take, of the kind its row names, with
   the ruling\'s words
 
 ```
@@ -53,7 +94,7 @@ new:
 -  why (commit): c7b89d36d Film script, direction, loop review and lettering
   pass only by the change
 
-112. 4k: a film shot buys two takes over five restarts; one release buys one
+115. 4k: a film shot buys two takes over five restarts; one release buys one
   more, made under the ruling
 
 ```
@@ -67,7 +108,7 @@ new:
 
 ##  tools/picture-outage.test.mjs
 
-113. round ${rounds.length}: an outage is neither a try nor a ' + 'composition
+116. round ${rounds.length}: an outage is neither a try nor a ' + 'composition
 
 ```
 old:
@@ -77,7 +118,7 @@ new: (nothing)
 -  why (commit): c7b89d36d Film script, direction, loop review and lettering
   pass only by the change
 
-114. the third outage of one model counts it as tried
+117. the third outage of one model counts it as tried
 
 ```
 old:
@@ -88,7 +129,7 @@ new:
 -  why (commit): c7b89d36d Film script, direction, loop review and lettering
   pass only by the change
 
-115. a paid picture not settled: no try counted, no other model asked
+118. a paid picture not settled: no try counted, no other model asked
 
 ```
 old:
@@ -100,7 +141,7 @@ new: (nothing)
 
 ##  tools/picture-remake.test.mjs
 
-116. the first changes-asked remakes once, from the points
+119. the first changes-asked remakes once, from the points
 
 ```
 old:
@@ -111,7 +152,7 @@ new:
 -  why (commit): c7b89d36d Film script, direction, loop review and lettering
   pass only by the change
 
-117. a model that is not joined or fails is passed over, once
+120. a model that is not joined or fails is passed over, once
 
 ```
 old:
@@ -122,7 +163,7 @@ new:
 -  why (commit): c7b89d36d Film script, direction, loop review and lettering
   pass only by the change
 
-118. the maker is told to change only what the points name
+121. the maker is told to change only what the points name
 
 ```
 old:
@@ -135,7 +176,7 @@ new:
 
 ##  tools/prompt-set.test.mjs
 
-119. a set over twenty is refused before any call
+122. a set over twenty is refused before any call
 
 ```
 old:
@@ -149,7 +190,7 @@ new:
 
 ##  tools/read-carry.test.mjs
 
-120. a stand-in brief carries nothing
+123. a stand-in brief carries nothing
 
 ```
 old:
@@ -162,7 +203,7 @@ new:
 
 ##  tools/review-ci-legs.test.mjs
 
-121. a leg runs like the usual command: with the TypeScript loader
+124. a leg runs like the usual command: with the TypeScript loader
 
 ```
 old:
@@ -176,7 +217,7 @@ new:
 
 ##  tools/review-picture-models.test.mjs
 
-122. the models come from the table, its default first
+125. the models come from the table, its default first
 
 ```
 old:
@@ -188,7 +229,7 @@ new: (nothing)
 
 ##  tools/review-talks-oneway.test.mjs
 
-123. a rerun of a chat keeps the open talk on its record
+126. a rerun of a chat keeps the open talk on its record
 
 ```
 old:
@@ -202,7 +243,7 @@ new:
 
 ##  tools/review-talks-ruled-rows.test.mjs
 
-124. concept edit: a ruling buys one edit, told the ruling
+127. concept edit: a ruling buys one edit, told the ruling
 
 ```
 old:
@@ -215,7 +256,7 @@ new:
 
 ##  tools/review-talks-ruling.test.mjs
 
-125. a page talk files no words under a seat that did not say them
+128. a page talk files no words under a seat that did not say them
 
 ```
 old:
@@ -230,7 +271,7 @@ new:
 
 ##  tools/rule-step-flows.test.mjs
 
-126. the senior review of a post is in the design step, a film is not
+129. the senior review of a post is in the design step, a film is not
 
 ```
 old:
@@ -241,54 +282,3 @@ new:
     () => ({}), written: () => ({kind}), asWritten: async () => ({}), dir: () =…
 ```
 -  why (commit): 2af5e8e3b Strict yes or no takes other keys where asked
-
-127. the design of a post is in the design step
-
-```
-old:
-    assert.equal(await named(async (note) => {const {designed} =
-    judgingDoors({dir: () => '/none', talksOf: () => ({save: () => {}}),
-    sidecar: () => '/non…
-new:
-    assert.equal(await named(async (note) => {const {designed} =
-    judgingDoors({dir: () => '/none', jobOf: () => 'J-1', talksOf: () => ({save:
-    () => {}}), …
-```
--  why (commit): 2af5e8e3b Strict yes or no takes other keys where asked
-
-##  tools/ruling-acted-website.test.mjs
-
-128. a legal ruling that does not stand is carried out
-
-```
-old:
-    assert.equal((await legal(true)).acted.length, 0)
-new:
-    assert.rejects(legal(true, acted, ctx), /is ruled "stands", not lifted/) (+2
-    more)
-```
--  why (commit): 2d4a10756 Lift tests: stand-ins answer the two seats honestly
-
-129. an Arabic gate ruling that does not stand is carried out
-
-```
-old:
-    assert.equal((await gate(true)).length, 0)
-new:
-    assert.rejects(gate(true, orders, dir), /is ruled "stands", not lifted/) (+3
-    more)
-```
--  why (commit): 2d4a10756 Lift tests: stand-ins answer the two seats honestly
-
-##  tools/ruling-build-again.test.mjs
-
-130. no builder yet: once one is connected it gets the ruling
-
-```
-old:
-    assert.deepEqual(w.rows(), [])
-new:
-    assert.match(w.rows()[0]?.why, /no builder is connected/)
-```
--  why (commit): 80330bb1e Talks: an outage is no try; one current version for a
-  source; a ruled talk keeps its row

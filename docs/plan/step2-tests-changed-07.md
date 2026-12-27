@@ -1,11 +1,62 @@
 # Step 2: changed assertions, part 7 of 9
 
-Compared: main 030b8e90ab with c4ca9bc561. Old and new show the
+Compared: main 030b8e90ab with 7504760691. Old and new show the
 first assertion that left and the first that came.
 
-##  tools/ruling-build-again.test.mjs (continued)
+##  tools/rule-step-flows.test.mjs (continued)
 
-131. both repairs spent: held once, and nothing more is built
+130. the design of a post is in the design step
+
+```
+old:
+    assert.equal(await named(async (note) => {const {designed} =
+    judgingDoors({dir: () => '/none', talksOf: () => ({save: () => {}}),
+    sidecar: () => '/non…
+new:
+    assert.equal(await named(async (note) => {const {designed} =
+    judgingDoors({dir: () => '/none', jobOf: () => 'J-1', talksOf: () => ({save:
+    () => {}}), …
+```
+-  why (commit): 2af5e8e3b Strict yes or no takes other keys where asked
+
+##  tools/ruling-acted-website.test.mjs
+
+131. a legal ruling that does not stand is carried out
+
+```
+old:
+    assert.equal((await legal(true)).acted.length, 0)
+new:
+    assert.rejects(legal(true, acted, ctx), /is ruled "stands", not lifted/) (+2
+    more)
+```
+-  why (commit): 2d4a10756 Lift tests: stand-ins answer the two seats honestly
+
+132. an Arabic gate ruling that does not stand is carried out
+
+```
+old:
+    assert.equal((await gate(true)).length, 0)
+new:
+    assert.rejects(gate(true, orders, dir), /is ruled "stands", not lifted/) (+3
+    more)
+```
+-  why (commit): 2d4a10756 Lift tests: stand-ins answer the two seats honestly
+
+##  tools/ruling-build-again.test.mjs
+
+133. no builder yet: once one is connected it gets the ruling
+
+```
+old:
+    assert.deepEqual(w.rows(), [])
+new:
+    assert.match(w.rows()[0]?.why, /no builder is connected/)
+```
+-  why (commit): 80330bb1e Talks: an outage is no try; one current version for a
+  source; a ruled talk keeps its row
+
+134. both repairs spent: held once, and nothing more is built
 
 ```
 old:
@@ -18,7 +69,7 @@ new:
 
 ##  tools/ruling-made-thing.test.mjs
 
-132. a maker whose thing was made again is not told none was bought
+135. a maker whose thing was made again is not told none was bought
 
 ```
 old:
@@ -32,7 +83,7 @@ new:
 ```
 -  why (commit): ff904c5c8 Join e70531064e
 
-133. an unreadable confirmation is asked again of the judge itself
+136. an unreadable confirmation is asked again of the judge itself
 
 ```
 old:
@@ -42,7 +93,7 @@ new:
 ```
 -  why (commit): ff904c5c8 Join e70531064e
 
-134. shared helper of the file
+137. shared helper of the file
 
 ```
 old:
@@ -54,7 +105,7 @@ new: (nothing)
 
 ##  tools/ruling-new-work.test.mjs
 
-135. loop review: the same text after a ruling holds
+138. loop review: the same text after a ruling holds
 
 ```
 old:
@@ -67,7 +118,7 @@ new:
 -  why (commit): 24f149735 Talks: media review and loop rows go to the order
   they name
 
-136. chat reply: the same reply after a ruling is not sent
+139. chat reply: the same reply after a ruling is not sent
 
 ```
 old:
@@ -84,7 +135,7 @@ new:
 
 ##  tools/run-lock-race.test.mjs
 
-137. one that arrives while it is taken over does not either
+140. one that arrives while it is taken over does not either
 
 ```
 old:
@@ -95,7 +146,7 @@ new:
 -  why (commit): f7173204c The run lock's tests, from the commit its lock comes
   from
 
-138. a takeover that stopped half-way does not hold the lock
+141. a takeover that stopped half-way does not hold the lock
 
 ```
 old:
@@ -108,7 +159,7 @@ new:
 
 ##  tools/run-lock.test.mjs
 
-139. a live run keeps its lock; one that died is taken over
+142. a live run keeps its lock; one that died is taken over
 
 ```
 old:
@@ -119,7 +170,7 @@ new:
 -  why (commit): f7173204c The run lock's tests, from the commit its lock comes
   from
 
-140. a lock that names nobody is kept
+143. a lock that names nobody is kept
 
 ```
 old:
@@ -132,7 +183,7 @@ new:
 
 ##  tools/sector-bar.test.mjs
 
-141. planted: no comparison, or a weaker one, never reaches approve
+144. planted: no comparison, or a weaker one, never reaches approve
 
 ```
 old:
@@ -144,7 +195,7 @@ new:
 
 ##  tools/site-launch-hosts.test.mjs
 
-142. cPanel: stuck, live by one switch, and back
+145. cPanel: stuck, live by one switch, and back
 
 ```
 old:
@@ -159,7 +210,7 @@ new:
 
 ##  tools/site-launch.test.mjs
 
-143. no launch step without the staging account set
+146. no launch step without the staging account set
 
 ```
 old:
@@ -170,7 +221,7 @@ new:
 -  why (commit): 536b30f0b Match due: the order file is required, so no caller
   misses a rewrite
 
-144. staging comes first, live only after that build is approved
+147. staging comes first, live only after that build is approved
 
 ```
 old:
@@ -181,7 +232,7 @@ new:
 -  why (commit): 536b30f0b Match due: the order file is required, so no caller
   misses a rewrite
 
-145. a build taken down by hand is not put up again
+148. a build taken down by hand is not put up again
 
 ```
 old:
@@ -194,7 +245,7 @@ new:
 
 ##  tools/social-buyer-fix.test.mjs
 
-146. a buyer who says no is heard, then it goes on, marked
+149. a buyer who says no is heard, then it goes on, marked
 
 ```
 old:
@@ -206,7 +257,7 @@ new:
 
 ##  tools/social-monitors.test.mjs
 
-147. nothing is locked while the maker has no confirmed direction
+150. nothing is locked while the maker has no confirmed direction
 
 ```
 old:
@@ -221,7 +272,7 @@ new:
 
 ##  tools/social-positioning.test.mjs
 
-148. an answer out of shape is asked again, then is no pass
+151. an answer out of shape is asked again, then is no pass
 
 ```
 old:
@@ -231,51 +282,3 @@ new:
 ```
 -  why (commit): 0fb7ee5ca A silent reader holds the order; it is no fault for
   the writer
-
-##  tools/talk-channels.test.mjs
-
-149. only the named rows differ from three rounds, each by name
-
-```
-old:
-    assert.deepEqual(LIST.channels.filter((r) => r.rounds !== undefined)
-    .map((r) => [r.id, r.rounds]), [['override', 0], ['chat-reply', 2],
-    ['intake-watc…
-new:
-    assert.deepEqual(LIST.channels.filter((r) => r.rounds !== undefined)
-    .map((r) => [r.id, r.rounds]), [['override', 0], ['chat-reply', 2],
-    ['picture-jud…
-```
--  why (commit): 3e6c96738 Merge core c46823f838: one card hold, rule talks kept
-  across rounds
-
-##  tools/talk-fails-closed.test.mjs
-
-150. the campaign directions stop on a silent writer
-
-```
-old:
-    assert.rejects(makeDirections({model: 'm', brief: {}, talks: [], say:
-    silent, ask: async () => ({text: JSON.stringify({pick: 1, options:
-    [option('Morn…
-new:
-    assert.rejects(makeDirections({model: 'm', brief: {}, talks: jobTalks(),
-    say: silent, ask: async () => ({text: JSON.stringify({pick: 1, options:
-    [opti…
-```
--  why (commit): 24f149735 Talks: media review and loop rows go to the order
-  they name
-
-##  tools/talk-guard.test.mjs
-
-151. no turn in ${name} is written by code
-
-```
-old:
-    assert.deepEqual(found(name, saidByCode), [])
-new:
-    assert.deepEqual([...found(name, saidByCode), ...found(name, turnsByCode)],
-    [])
-```
--  why (commit): 2cecf3fb1 Probes: a held row must name a held talk before the
-  release sweep

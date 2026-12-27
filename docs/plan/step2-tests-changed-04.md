@@ -1,11 +1,50 @@
 # Step 2: changed assertions, part 4 of 9
 
-Compared: main 030b8e90ab with c4ca9bc561. Old and new show the
+Compared: main 030b8e90ab with 7504760691. Old and new show the
 first assertion that left and the first that came.
 
-##  tools/arabic-talks-bind.test.mjs (continued)
+##  tools/approval-ruled.test.mjs (continued)
+65. 4rd: a crash in the ruled rework stops the run, and the rerun takes the
+  ruling up before anything is signed
 
-65. legal: a refused ruling proposes nothing and holds the talk until it is
+```
+old:
+    assert.rejects(approve({...base, talks, ask: s.ask, work: () => 1, rework:
+    async (_a, reasons) => {if (reasons[0] === ORDER) throw new Error('crashed'…
+    (+1 more)
+new:
+    assert.rejects(approve({...base, talks, ask: s.ask, now: at(0), work: () =>
+    1, rework: async (_a, reasons) => {if (ruled(reasons[0])) throw new Error(…
+    (+1 more)
+```
+-  why (commit): 2a3e9393e A failed make is said aloud and counts no try; a
+  maker's no is declared, not thrown bare
+
+66. 4rd: the confirmation comes on a rerun: the ruled work goes on
+
+```
+old:
+    assert.deepEqual(u.m.sent.slice(made), [[ORDER]])
+new:
+    assert.deepEqual(u.m.sent.slice(made).map((r) => r.map(ruled)), [[true]])
+```
+-  why (commit): c7b89d36d Film script, direction, loop review and lettering
+  pass only by the change
+
+##  tools/arabic-talks-bind.test.mjs
+
+67. gate: a ruling that stands lifts no hold of the gate
+
+```
+old:
+    assert.equal(r.approved, false)
+new:
+    assert.rejects(gateRun({stands: true, confirmed: true, approved: false,
+    dir}), /is ruled "stands", not lifted/) (+4 more)
+```
+-  why (commit): 2d4a10756 Lift tests: stand-ins answer the two seats honestly
+
+68. legal: a refused ruling proposes nothing and holds the talk until it is
   reopened
 
 ```
@@ -19,7 +58,7 @@ new:
 
 ##  tools/audit-genfilm-paid.test.mjs
 
-66. a new purchase needs a changed input and says which
+69. a new purchase needs a changed input and says which
 
 ```
 old:
@@ -32,7 +71,7 @@ new:
 
 ##  tools/audit-picture-remake.test.mjs
 
-67. round ${n}: a refused call is neither a try nor a composition
+70. round ${n}: a refused call is neither a try nor a composition
 
 ```
 old:
@@ -43,7 +82,7 @@ new: (nothing)
 
 ##  tools/brief-arabic.test.mjs
 
-68. 4ta talks: a lost reading keeps the draft; a writer never content goes to
+71. 4ta talks: a lost reading keeps the draft; a writer never content goes to
   the seat above
 
 ```
@@ -58,7 +97,7 @@ new:
 
 ##  tools/build-held-release.test.mjs
 
-69. a confirmed ruling against the build keeps its row
+72. a confirmed ruling against the build keeps its row
 
 ```
 old:
@@ -71,7 +110,7 @@ new:
 
 ##  tools/build-match-step.test.mjs
 
-70. after ${REPAIRS} repairs it tells once and pays no more
+73. after ${REPAIRS} repairs it tells once and pays no more
 
 ```
 old:
@@ -82,7 +121,7 @@ new:
 -  why (commit): b308937e5 Talks: the bar step under a kill at every write;
   shared testkit
 
-71. a comparison is due until the newest build matches (4lc)
+74. a comparison is due until the newest build matches (4lc)
 
 ```
 old:
@@ -93,7 +132,7 @@ new:
 -  why (commit): 536b30f0b Match due: the order file is required, so no caller
   misses a rewrite
 
-72. a repair that is never connected is tried twice, then told
+75. a repair that is never connected is tried twice, then told
 
 ```
 old:
@@ -106,7 +145,7 @@ new:
 
 ##  tools/build-rehearsal.test.mjs
 
-73. 4xe: owner-judged, the made steps run straight to the build, no judge
+76. 4xe: owner-judged, the made steps run straight to the build, no judge
   called, and the order then stops at the owner
 
 ```
@@ -119,7 +158,7 @@ new:
 
 ##  tools/card-hold.test.mjs
 
-74. shared helper of the file
+77. shared helper of the file
 
 ```
 old:
@@ -132,7 +171,7 @@ new:
 
 ##  tools/card-preview.test.mjs
 
-75. a refusal is a talk the reader confirms in its words
+78. a refusal is a talk the reader confirms in its words
 
 ```
 old:
@@ -145,7 +184,7 @@ new:
 
 ##  tools/cards-drop-talk.test.mjs
 
-76. a writer who objects and wins gets the card judged again
+79. a writer who objects and wins gets the card judged again
 
 ```
 old:
@@ -158,7 +197,7 @@ new:
 
 ##  tools/cd-judge.test.mjs
 
-77. an answer with a score missing or out of range is refused
+80. an answer with a score missing or out of range is refused
 
 ```
 old:
@@ -172,7 +211,7 @@ new:
 
 ##  tools/client-pictures.test.mjs
 
-78. every file is in the profile with whether it may be used
+81. every file is in the profile with whether it may be used
 
 ```
 old:
@@ -184,7 +223,7 @@ new:
 
 ##  tools/comment-wishes.test.mjs
 
-79. the judge refuses a numbered breach and an empty answer
+82. the judge refuses a numbered breach and an empty answer
 
 ```
 old:
@@ -197,7 +236,7 @@ new:
 
 ##  tools/concept-preview-flow.test.mjs
 
-80. 4qf: one concept the judge fails twice is held and the other four pass; the
+83. 4qf: one concept the judge fails twice is held and the other four pass; the
   next step is the director\'s sign-off, never a person\'s go
 
 ```
@@ -209,7 +248,7 @@ new:
 -  why (commit): 02585b37e Previews: two paid makes a piece, held talks always
   have their row
 
-81. shared helper of the file
+84. shared helper of the file
 
 ```
 old:
@@ -221,7 +260,7 @@ new: (nothing)
 
 ##  tools/concept-preview-run.test.mjs
 
-82. 4qh: a fail has three rounds, and the writer is told the two worst falls in
+85. 4qh: a fail has three rounds, and the writer is told the two worst falls in
   plain words, not the verdict\'s JSON
 
 ```
@@ -233,7 +272,7 @@ new:
 -  why (commit): 02585b37e Previews: two paid makes a piece, held talks always
   have their row
 
-83. 4qh: no money figure stops the run; at three times the estimate the team is
+86. 4qh: no money figure stops the run; at three times the estimate the team is
   told once
 
 ```
@@ -244,44 +283,3 @@ new:
 ```
 -  why (commit): 02585b37e Previews: two paid makes a piece, held talks always
   have their row
-
-84. 4qf: the summary counts calls and cost, names every held concept with why,
-  and is written beside the record
-
-```
-old:
-    assert.deepEqual(sum.calls, {writer: 3, image: 3, judge: 3}) (+1 more)
-new:
-    assert.deepEqual(sum.calls, {writer: 2, image: 2, judge: 2}) (+1 more)
-```
--  why (commit): 02585b37e Previews: two paid makes a piece, held talks always
-  have their row
-
-##  tools/concept-preview.test.mjs
-
-85. 4qf: a judge fail remakes once with the whole verdict, then holds
-
-```
-old:
-    assert.equal(row.rounds, 3) (+4 more)
-new:
-    assert.equal(row.rounds, 2) (+4 more)
-```
--  why (commit): 02585b37e Previews: two paid makes a piece, held talks always
-  have their row
-
-86. 4qf: the image call is the typed fal edit, 16:9 at 2K, with the references
-  as data addresses, through the metered seam
-
-```
-old:
-    assert.rejects(makeImage({prompt: 'x', refs: [{label: 'bad', bytes:
-    Buffer.from('not a picture')}]}, {check: {notes: [], sections: []}}),
-    /reference r…
-new:
-    assert.rejects(makeImage({place: 'preview-test/2', prompt: 'x', refs:
-    [{label: 'bad', bytes: Buffer.from('not a picture')}]}, {check: {notes: [],
-    sect…
-```
--  why (commit): 54a794836 Paid door: a preview picture is named by place and
-  take, not words; a second ask under way leaves one row
