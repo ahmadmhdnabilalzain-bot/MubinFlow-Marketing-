@@ -47,7 +47,7 @@ function world() {
   const base = { job: 'INT-c' };
   const run = async () => {
     const now = c();
-    const early = await heldBefore(now, base, deps);
+    const early = await heldBefore(now, base, deps, true);
     if (early) return early;
     await hearConcept(now, review, base, { ...deps,
       remake: async () => {
@@ -56,8 +56,9 @@ function world() {
       } });
     return heldBefore(now, base, deps);
   };
-  const look = () => heldBefore(c(), base, deps);
-  return { run, look, seats, made: () => made,
+  const look = () => heldBefore(c(), base, deps, true);
+  const after = () => heldBefore(c(), base, deps);
+  return { run, look, after, seats, made: () => made,
     rows: () => openRows(orderFile, 'INT-c') , orderFile };
 }
 
@@ -116,4 +117,16 @@ test('a later talk of the released matter keeps its look', async () => {
   assert.match((await w.look()) ?? '', /concept-review#2/);
   assert.ok(w.rows().some((r) => r.matter === second.id),
     JSON.stringify(w.rows()));
+});
+
+test('a released talk whose round did not run holds after it', async () => {
+  const w = world();
+  let why;
+  for (let n = 0; n < 5 && !why; n += 1) why = await w.run();
+  const [row] = w.rows();
+  await releaseRow(w.orderFile, 'INT-c', { matter: row.matter,
+    words: 'Lift the hero.', by: 'account-manager' });
+  // the run's judgement does not read this matter: no round, no maker
+  assert.match((await w.after()) ?? '', /not acted on/);
+  assert.equal(w.rows().length, 1, JSON.stringify(w.rows()));
 });

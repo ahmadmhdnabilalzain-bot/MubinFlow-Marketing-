@@ -54,7 +54,7 @@ const door = (base, deps) => ({ agent, ...q }) => withUsage({
 /** Only the confirmation a ruled talk still misses is asked, before
  * anything is made or reviewed again and after the talk's own round. The
  * refusal where it stays missing; the helper files and removes its row. */
-export async function heldBefore(c, base, deps) {
+export async function heldBefore(c, base, deps, before = false) {
   const { rule, have, lift } = doorSeats(door(base, deps), RULING);
   try {
     for (const name of Object.keys(MATTERS)) {
@@ -62,9 +62,9 @@ export async function heldBefore(c, base, deps) {
       await unfinished({ talks: c.talks.talks, save: c.talks.save,
         order: c.order.jobNumber ?? base.job,
         matter, file: c.orderFile, channel: 'concept-judge', rule, have,
-        // a talk a person released is carried on by the run's own round,
-        // which seats the maker: that talk alone is left to that round
-        of: (t) => t.channel === 'concept-judge' && !sentBack(t)
+        // `before` the run's round, a released talk is left to it, which
+        // seats the maker; after it, one still unacted holds
+        of: (t) => t.channel === 'concept-judge' && !(before && sentBack(t))
           && t.id.split(/[:#]/).includes(matter), lift });
     }
   } catch (e) {
