@@ -90,6 +90,9 @@ describe("a promised day is kept by a clock", () => {
     const lines = await r.lines();
     expect(lines.map((m) => m.id)).toEqual([1, 2, 3].map((n) =>
       `msg-wait-${r.id}-${n}`));
+    // nothing follows the last line, so it promises no day
+    expect(lines.map((m) => / by \d+ /.test(m.text.en)))
+      .toEqual([true, true, false]);
   });
 
   it("answered on the desk: all closed, told once, no line after",

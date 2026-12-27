@@ -1,7 +1,7 @@
 // The day a client was promised is kept by a clock (LEDGER 4td): half
 // way the operations manager has a row; a passed day puts the matter on
-// a person's row and tells the client one honest line with a new day,
-// three lines at most. An answer, on the desk or on a row, ends it all.
+// a person's row and tells the client one honest line, three at most;
+// the last names no day. An answer, on the desk or on a row, ends it.
 import {
   marketingClientLine, type MarketingOwnerDecision,
   type MarketingSupportEntry,
@@ -48,7 +48,8 @@ async function row(env: Env, e: MarketingSupportEntry,
   const had = await env.store.get(e.client, "alarm", `talk-held/${subject}`);
   if (had.ok) return;
   await marketingHeldAlarm(env.store, e.client, subject, "your message",
-    `support entry ${e.id}: ${why}`, env.now(), "run", undefined, undefined,
+    `support entry ${e.id}: ${why}. Answer on /decide/support.`,
+    env.now(), "run", undefined, undefined,
     undefined, undefined, e.order);
   await marketingHeldToldUp(env.store, e.client, subject, 1, env.now());
 }
@@ -77,9 +78,12 @@ async function line(env: Env, e: MarketingSupportEntry, passed: number,
   while (sent < LINES && (await env.store.get(e.client, "client-message",
     `msg-wait-${e.id}-${sent + 1}`)).ok) sent += 1;
   if (sent >= Math.min(LINES, passed)) return;
-  await marketingSupportQueue(env, e, `msg-wait-${e.id}-${sent + 1}`,
-    marketingClientLine("support-answer.stillWorking",
-      { date: named(next) }));
+  // nothing is sent after the last line: it promises no day
+  const words = sent + 1 < LINES
+    ? marketingClientLine("support-answer.stillWorking",
+      { date: named(next) })
+    : marketingClientLine("support-answer.stillWorkingLast");
+  await marketingSupportQueue(env, e, `msg-wait-${e.id}-${sent + 1}`, words);
 }
 
 async function one(env: Env, draft: MarketingSupportDrafter,
