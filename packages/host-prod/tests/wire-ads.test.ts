@@ -8,7 +8,6 @@ import { queuedMessages } from "@payroll/marketing-worker-service";
 import {
   adsDoorsOf, adsFormStore, liftAds, metaInputsOf, wiringOf,
 } from "../src";
-import { joinReplyDoors } from "./reply-doors-kit";
 import { keptProfile } from "../src/ads-accounts";
 import { adsMaker, creativesFrom } from "../src/ads-maker";
 import { pgRecords } from "../src/kv";
@@ -126,7 +125,6 @@ describe("WLA-06 and WLA-05: the form at the till, and on a renewal", () => {
   it("refuses an unfilled ads order with a line that says what to fill",
     async () => {
       const w = await world();
-      await joinReplyDoors(w.h);
       const c = await w.choose("2026-12-21");
       const r = await w.s.flow.payState(CLIENT, c.order.id);
       expect(r).toMatchObject({ ok: false, code: "form-not-filled" });
@@ -152,7 +150,6 @@ describe("WLA-06 and WLA-05: the form at the till, and on a renewal", () => {
   });
   it("begins a renewal with the earlier order's form", async () => {
     const w = await world();
-    await joinReplyDoors(w.h);
     const first = await w.choose("2026-12-21");
     await w.forms.save(CLIENT, first.order.id, FORM);
     const next = await w.choose("2027-01-20");

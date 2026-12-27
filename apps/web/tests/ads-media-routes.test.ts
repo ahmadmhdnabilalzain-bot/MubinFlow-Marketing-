@@ -14,8 +14,6 @@ import { adsMaker } from "../../../packages/host-prod/src/ads-maker";
 import { clientAssets } from
   "../../../packages/host-prod/src/ads-assets";
 import { freshDb, host } from "../../../packages/host-prod/tests/kit";
-import { joinReplyDoors }
-  from "../../../packages/host-prod/tests/reply-doors-kit";
 import { giveWebsite } from
   "../../../packages/host-prod/tests/ads-files-kit";
 import { marketingAdsFormFields } from "@payroll/contract";
@@ -38,8 +36,6 @@ beforeAll(async () => {
   vi.spyOn(base.vault, "open").mockResolvedValue("test-key" as never);
   h = { ...base, ports: { ...base.ports, store: w.kit.ports.store,
     files: w.kit.ports.files } };
-  // this server can read the comments it sells answers to
-  await joinReplyDoors(h);
 }, 120_000);
 afterAll(async () => { await w?.kit.close(); await h?.close(); });
 

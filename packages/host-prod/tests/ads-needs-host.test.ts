@@ -3,7 +3,6 @@
 // writer's record holds the ids the client typed.
 import { describe, expect, it, vi } from "vitest";
 import { adsBuildable, adsFormGate } from "../src/ads-checkout";
-import { joinReplyDoors } from "./reply-doors-kit";
 import { adsFormStore } from "../src/ads-form";
 import { pgRecords } from "../src/kv";
 import { giveAdFiles, giveWebsite } from "./ads-files-kit";
@@ -25,7 +24,6 @@ async function world(zernio: boolean) {
     keySecret?: string };
   z.on = zernio; z.live = zernio; z.keySecret = "k";
   vi.spyOn(h.vault, "open").mockResolvedValue("test-key" as never);
-  await joinReplyDoors(h);
   return { h, forms: adsFormStore(h.db, h.time.iso) };
 }
 

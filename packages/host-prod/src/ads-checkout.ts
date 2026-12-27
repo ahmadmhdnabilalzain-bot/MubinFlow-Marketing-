@@ -13,7 +13,6 @@ import {
 } from "@payroll/contract";
 import type { ProdHost } from "./build";
 import { adsDoorsOf } from "./ads-doors";
-import { adsUnreadWords } from "./ads-missing-doors";
 import { clientAssets } from "./ads-assets";
 import { adsAnswerLost, adsFormStore } from "./ads-form";
 
@@ -74,13 +73,6 @@ export function adsFormGate(h: ProdHost) {
       if (o.service !== ADS_SERVICE) return undefined;
       const f = await forms.read(o.id);
       if (f?.client !== client) return FILL_THE_FORM;
-      // never sold on a promise this server cannot keep
-      const dark = (await adsDoorsOf(h))
-        .unread(f.platforms.map((p) => p.platform));
-      if (dark.length > 0) {
-        return `We cannot take this ads order yet: ${adsUnreadWords(dark)}. `
-          + "Nothing is charged.";
-      }
       return adsPayFault(h, client, f);
     },
     opened: async (client: string, o: Opened): Promise<void> => {

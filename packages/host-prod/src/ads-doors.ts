@@ -80,9 +80,6 @@ export type AdsDoors = { ports: AdsPorts; watch: OrderWatch; step: Step;
   env: () => JobEnv;
   /** The ads jobs' own doors, for the worker's and the runner's job
    * ports: the order's, and each of the others that is joined. */
-  /** Platforms of `on` whose comments this server cannot read. */
-  unread(on: Parameters<typeof adsUnread>[1]):
-    ReturnType<typeof adsUnread>;
   jobs: Pick<JobPorts, "adsOrders" | "adsListen" | "adsCommerce"
     | "adsCrisis"> };
 
@@ -388,8 +385,7 @@ async function build(h: ProdHost, s: AdsSeams): Promise<AdsDoors> {
       blind: (on) => adsUnread(replyDoors, on) } };
   const edit = editOver(h, rec, s.read);
   return { ports, watch, env, step: repliesStep(h, ports,
-    (on) => adsUnread(replyDoors, on)), jobs, edit,
-    unread: (on) => adsUnread(replyDoors, on) };
+    (on) => adsUnread(replyDoors, on)), jobs, edit };
 }
 
 const KEPT = new WeakMap<ProdHost, Promise<AdsDoors>>();

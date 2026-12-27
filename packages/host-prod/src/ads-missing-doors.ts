@@ -1,7 +1,8 @@
 // An ads order is sold on a promise that comments and messages under its
 // ads are read and answered (LEDGER 4uo). Where this server has no door
-// for a platform that has them, that is said by name: at the till, on
-// the team's row and by the crisis watch.
+// for a platform that has them, that is said by name: by the start-up
+// check read before going live, on the team's row and by the crisis
+// watch. Nothing is refused here: what is sold is the owner's choice.
 import {
   ADS_REPLY_DOORS, type MarketingAdsForm,
 } from "@payroll/contract";
@@ -24,6 +25,17 @@ export const adsUnread = (doors: Partial<Record<Platform, unknown>>,
 export const adsUnreadWords = (ps: readonly Platform[]) =>
   "comments and messages under ads on "
   + `${ps.map((p) => NAMES[p]).join(", ")} cannot be read on this server`;
+
+/** The line read before going live; null once every promise can be
+ * kept. It blocks nothing. */
+export function adsGoingLive(
+  doors: Partial<Record<Platform, unknown>>): string | null {
+  const dark = adsUnread(doors,
+    Object.keys(ADS_REPLY_DOORS) as Platform[]);
+  return dark.length === 0 ? null : "before going live: an ads order "
+    + "promises that comments are read and answered, and "
+    + `${adsUnreadWords(dark)}.`;
+}
 
 /** One open team row for a running order whose promise cannot be kept;
  * it closes by itself once the door is there, or the order is closed. */

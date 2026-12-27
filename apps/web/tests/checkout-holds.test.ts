@@ -7,8 +7,6 @@ import { adsFormStore } from "../../../packages/host-prod/src/ads-form";
 import { giveAdFiles } from
   "../../../packages/host-prod/tests/ads-files-kit";
 import { freshDb, host } from "../../../packages/host-prod/tests/kit";
-import { joinReplyDoors }
-  from "../../../packages/host-prod/tests/reply-doors-kit";
 import en from "../src/messages/en.json";
 import { world } from "../src/server/signup-world";
 import { CLIENT, jobWorld } from "./job-world";
@@ -36,7 +34,6 @@ describe("an ads order on the app", () => {
       keySecret: "k" });
     vi.spyOn(h.vault, "open").mockResolvedValue("test-key" as never);
     delete (globalThis as { __signup?: unknown }).__signup;
-    await joinReplyDoors(h);
     await giveAdFiles(h, CLIENT);
     const app = await world({ ...w.kit, prod: h });
     const c = await app.flow.choose(CLIENT, "lean",

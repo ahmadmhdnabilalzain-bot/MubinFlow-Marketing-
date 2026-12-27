@@ -1,33 +1,24 @@
-// A paid promise whose door this server lacks is not sold.
+// A promise whose door this server lacks is said by name: in the line
+// read before going live, and on the team's row. No order is refused.
 import { describe, expect, it } from "vitest";
-import { adsFormGate } from "../src/ads-checkout";
-import { adsDoorRow, adsUnread } from "../src/ads-missing-doors";
-import { adsFormStore } from "../src/ads-form";
-import { adsDoorsOf } from "../src";
+import { ADS_WIRED_DOORS } from "../src/ads-accounts";
+import {
+  adsDoorRow, adsGoingLive, adsUnread,
+} from "../src/ads-missing-doors";
 import { CLIENT, freshDb, host } from "./kit";
-import { joinReplyDoors } from "./reply-doors-kit";
 
-const FIELDS = { platforms: [{ platform: "meta", adAccount: null }],
-  goal: "enquiries", emirates: ["dubai"], languages: ["english"],
-  monthlyAdBudgetAed: 3000, tier: null, accounts: { "meta-page": "yes" },
-  destination: { kind: "instant-form", pageId: "100200300",
-    formId: "400500600", link: "https://bakery.example/enquire" } };
-const ORDER = { id: "o1", service: "paid-social" };
+const door = {};
 
-async function till(joined: boolean) {
-  const h = await host(await freshDb());
-  if (joined) await joinReplyDoors(h); else await adsDoorsOf(h);
-  await adsFormStore(h.db, h.time.iso).save(CLIENT, ORDER.id, FIELDS);
-  return adsFormGate(h).readyToPay(CLIENT, ORDER);
-}
-
-describe("the till and the comment doors", () => {
-  it("names the promise it cannot keep, and takes nothing", async () => {
-    expect(await till(false)).toContain("comments and messages under ads "
-      + "on Meta cannot be read on this server");
+describe("the line read before going live", () => {
+  it("names each promised platform without a wired door", () => {
+    expect(adsGoingLive(ADS_WIRED_DOORS)).toContain("comments and messages "
+      + "under ads on Meta, TikTok, Google, LinkedIn, X cannot be read");
+    expect(adsGoingLive({ meta: door, tiktok: door, google: door,
+      linkedin: door })).toContain("under ads on X cannot");
   });
-  it("says nothing of doors where the server can read", async () => {
-    expect(await till(true) ?? "").not.toContain("cannot be read");
+  it("is silent once every one is wired", () => {
+    expect(adsGoingLive({ meta: door, tiktok: door, google: door,
+      linkedin: door, x: door })).toBeNull();
   });
   it("promises nothing for a platform with no comments", () => {
     expect(adsUnread({}, ["youtube", "snapchat", "reddit"])).toEqual([]);

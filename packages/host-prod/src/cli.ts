@@ -47,6 +47,10 @@ if (cmd !== "migrate") {
     "../../../tools/lib/search-health.mjs");
   search = searchHealth(root);
   if (!search.ok) console.warn(`[retrieval] ${search.note}`);
+  const { adsGoingLive } = await import("./ads-missing-doors");
+  const { ADS_WIRED_DOORS } = await import("./ads-accounts");
+  const dark = adsGoingLive(ADS_WIRED_DOORS);
+  if (dark) console.warn(dark);
 }
 const stop = new AbortController();
 for (const sig of ["SIGINT", "SIGTERM"] as const) {
