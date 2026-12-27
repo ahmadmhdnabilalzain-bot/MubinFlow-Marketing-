@@ -82,8 +82,10 @@ test('the talk is saved after each move', async () => {
   const { saved, talk } = await ruled();
   // one a move after the opening, and one before each asking of the
   // reviewer and of each side: the asking is on file before it is made
-  assert.equal(saved.length, talk.turns.length - 1 + 2 + 3);
+  // and, of the two seats of the "stands", each answer and their verdict
+  assert.equal(saved.length, talk.turns.length - 1 + 2 + 3 + 3);
   assert.equal(saved.at(-1)[0].state, 'confirmed');
+  assert.equal(saved.at(-1)[0].lifted, true);
 });
 
 test('no version number or missing field lets a record through', async () => {
