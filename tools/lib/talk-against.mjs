@@ -22,7 +22,8 @@ export function disowned(t) {
 }
 
 /** Ruled against, and the maker has not acted on it yet. */
-const due = (t) => t.stands === false && t.state === 'confirmed' && !t.acted;
+const due = (t) => t.stands === false && t.state === 'confirmed' && !t.acted
+  && t.replacedBy === undefined;
 
 /** A version a ruling still waits on: the one ruled on where a reviewer
  * or the maker was on the point, and any later one once the maker has had
