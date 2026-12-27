@@ -44,12 +44,24 @@ export async function runnerTick(h: ProdHost, steps: RunnerStep[],
   return out;
 }
 
-/** Ticks every `tickMs` until told to stop. */
-export async function serveRunner(h: ProdHost, signal: AbortSignal,
-  o: { wiring?: RunnerWiring; id?: string; tickMs?: number;
-    log?: (l: string) => void } = {}): Promise<void> {
-  const owner = o.id ?? hostId("runner");
-  const steps = runnerSteps(h, o.wiring, owner);
+/** The steps that spend money or wait on a model: they stay in one
+ * lane, one after another, under one owner's leases. */
+const LONG: ReadonlySet<string> = new Set(["paid", "jobs", "tool-wait",
+  "read-back", "team-decide", "site-bar"]);
+
+/** The long steps together; every other step by itself, so that none
+ * waits for a long one. */
+export function lanesOf(steps: RunnerStep[]): RunnerStep[][] {
+  const long = steps.filter((s) => LONG.has(s.id));
+  return [...long.length ? [long] : [],
+    ...steps.filter((s) => !LONG.has(s.id)).map((s) => [s])];
+}
+
+type Serve = { id?: string; tickMs?: number; log?: (l: string) => void };
+
+/** One lane: ticks every `tickMs` until told to stop. */
+async function lane(h: ProdHost, steps: RunnerStep[], owner: string,
+  signal: AbortSignal, o: Serve): Promise<void> {
   while (!signal.aborted) {
     const from = Date.now();
     const r = await runnerTick(h, steps, owner).catch((x) => {
@@ -60,4 +72,20 @@ export async function serveRunner(h: ProdHost, signal: AbortSignal,
     await pause(Math.max(0, (o.tickMs ?? 60_000) - (Date.now() - from)),
       signal);
   }
+}
+
+/** Every lane of `steps`; ends when all have, each after its step. */
+export async function serveSteps(h: ProdHost, steps: RunnerStep[],
+  signal: AbortSignal, o: Serve = {}): Promise<void> {
+  const owner = o.id ?? hostId("runner");
+  await Promise.all(lanesOf(steps).map((l) =>
+    lane(h, l, owner, signal, o)));
+}
+
+/** Ticks the host's steps until told to stop. */
+export async function serveRunner(h: ProdHost, signal: AbortSignal,
+  o: Serve & { wiring?: RunnerWiring } = {}): Promise<void> {
+  const owner = o.id ?? hostId("runner");
+  await serveSteps(h, runnerSteps(h, o.wiring, owner), signal,
+    { ...o, id: owner });
 }

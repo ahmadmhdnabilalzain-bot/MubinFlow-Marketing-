@@ -12,11 +12,10 @@ import { clearMatter, FREES, spendMark, ORDER_READ_BACK, queueClientMessage,
   from "@payroll/marketing-worker-service";
 import type { MarketingTalk } from "@payroll/engine/marketing";
 import type { ProdHost } from "./build";
-import { eachClient } from "./each-client";
 import { pgRecords } from "./kv";
 import type { OrderMachine } from "./order-machines";
 import type { RunnerStep } from "./runner-steps";
-import { underOrderFile } from "./order-file-lock";
+import { eachFreeClient, underOrderFile } from "./order-file-lock";
 import { websiteConfirm, websiteInputs, websitePage, type Seat }
   from "./read-back-website";
 
@@ -181,7 +180,7 @@ RunnerStep {
     const done: unknown[] = [];
     const ids = await h.ports.store.operatorViewClientIds();
     // one client's fault never stops the next client's order
-    await eachClient(ids.ok ? ids.clients : [], async (client) => {
+    await eachFreeClient(h.db, ids.ok ? ids.clients : [], async (client) => {
       const paid = await h.ports.store.list(client, "signup-payment",
         (x) => x.kind === "paid");
       const orders = new Set((paid.ok ? paid.records : [])

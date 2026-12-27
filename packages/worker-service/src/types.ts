@@ -49,6 +49,9 @@ export interface ServiceHost {
   /** The clients whose agent runs are still in the queue, which a tick
    * leaves alone until they end; absent when the host cannot say. */
   busy?(): Promise<string[]>;
+  /** A step holds the client's order file now: the walk takes the client
+   * up at a later tick, and never waits for it. */
+  fileBusy?(client: string): Promise<boolean>;
   /** Told each turn whether a client's work could be read: why not,
    * or null. A client never read is never walked, so it is alerted. */
   unreadable?(client: string, why: string | null): Promise<void>;

@@ -20,7 +20,7 @@ import {
   type SocialOrderPorts,
 } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
-import { eachClient } from "./each-client";
+import { eachFreeClient } from "./order-file-lock";
 import type { OrderMachine, SearchWiring } from "./order-machines";
 import {
   applyPayments, deliverDue, loadTools, websiteOrders, type Deliver,
@@ -199,7 +199,7 @@ function jobsStep(h: ProdHost, w: RunnerWiring, owner: string):
 RunnerStep {
   return { id: "jobs", everyMs: 5 * MIN, run: async () => {
     const env = jobsEnv(h, w, owner), out: unknown[] = [];
-    await eachClient(await clientsOf(h)(), async (c) => {
+    await eachFreeClient(h.db, await clientsOf(h)(), async (c) => {
       out.push(...await ranOrThrow(env, c, h.time.iso()));
     });
     return out;
@@ -225,7 +225,7 @@ RunnerStep {
   return { id: "paid", everyMs: MIN, run: async () => {
     if (!w.order) return [];
     const env = jobsEnv(h, w, owner), out: unknown[] = [];
-    await eachClient(await applyPayments(h, w.order.files),
+    await eachFreeClient(h.db, await applyPayments(h, w.order.files),
       async (c) => {
         out.push(...await ranOrThrow(env, c, h.time.iso()));
       });
@@ -239,7 +239,7 @@ function toolWaitStep(h: ProdHost, w: RunnerWiring, owner: string):
 RunnerStep {
   return { id: "tool-wait", everyMs: MIN, run: async () => {
     const env = jobsEnv(h, w, owner), out: unknown[] = [];
-    await eachClient(await clientsOf(h)(), async (c) => {
+    await eachFreeClient(h.db, await clientsOf(h)(), async (c) => {
       const held = await env.records.list<{ waits: boolean }>("tool-wait",
         `${c}/`);
       const jobs = await env.records.list<{ lastError?: string }>(
