@@ -20,7 +20,8 @@ const TABLE = [
   ['10 : 30', '1030', 'new'], ['2 030', '2030', 'new'],
   ['9:30', '930', 'new'], ['1/2', '12', 'new'], ['٥٠٪', '50', 'new'],
   ['١.٥', '15', 'new'], ['well-made', 'wellmade', 'new'],
-  ['عَلَم', 'علم', 'new'],
+  ['عَلَم', 'علم', 'new'], ['Pizza 12"', 'Pizza 12', 'new'],
+  ["5'", '5', 'new'], ['say "yes"', 'say "yes', 'refused'],
 ];
 
 test('each pair is the refused words again, or new words', () => {

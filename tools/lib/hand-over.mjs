@@ -14,7 +14,7 @@ import { roleText } from './lean-door.mjs';
 import { withOrderFile } from './sector-bar-door.mjs';
 import { keptRefused } from './lift-gate.mjs';
 import { closeSentBack } from './sent-back.mjs';
-import { roundOf, saidPrint, sameRefused, sameRows }
+import { saidPrint, sameRefused, sameRows }
   from './hand-over-same.mjs';
 import { liftSeat } from './talk-seats.mjs';
 import { paid, spentOf } from './hand-over-paid.mjs';
@@ -132,7 +132,6 @@ async function talkOf(c, talks, h, first, hold) {
   if (mute) await unanswered(c, talk, mute);
   if (!talk.said) {
     talk.said = saidPrint(c.dir, h);
-    talk.round = roundOf(c.order, h.artifact);
     await c.save();
   }
   if (!PRODUCER[h.artifact]) {
@@ -180,7 +179,7 @@ async function run(file, opts, deps) {
   const had = hadOf(order);
   const open = handOvers(order).filter((h) => !had(h, h.reader)
     && (!deps.only || deps.only.has(idOf(h, h.reader))));
-  const repeats = open.map((h) => ({ h, old: sameRefused(order, c.dir,
+  const repeats = open.map((h) => ({ h, old: sameRefused(order.talks, c.dir,
     h, idOf(h, h.reader)) })).filter((x) => x.old);
   const again = new Set(repeats.map((x) => x.h));
   const waiting = open.filter((h) => !again.has(h));
