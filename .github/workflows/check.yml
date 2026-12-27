@@ -77,14 +77,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        leg: [1, 2, 3, 4, 5, 6, 7, 8]
+        leg: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
       - uses: ./.github/actions/checks-setup
       - run: npm run pool
-      - run: node tools/test-leg.mjs ${{ matrix.leg }}/8
+      - run: node tools/test-leg.mjs ${{ matrix.leg }}/14
         if: ${{ !cancelled() }}
   # the kill walks, one file at a time on a machine of their own
   kill-walks:
@@ -329,14 +329,15 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium webkit
       - run: node tools/device-run.mjs
-  # every journey, sharded by vitest so that none can be left out
+  # every journey, sharded by vitest so that none can be left out; the
+  # shards are even by measured time (tests/journeys/sequencer.ts)
   journeys:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4]
+        shard: [1, 2, 3, 4, 5, 6]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -345,7 +346,7 @@ jobs:
       - run: npm run pool
       - run: >-
           node tools/tmp.mjs npx vitest run -c vitest.journeys.config.ts
-          --shard=${{ matrix.shard }}/4 --reporter=default --reporter=json
+          --shard=${{ matrix.shard }}/6 --reporter=default --reporter=json
           --outputFile=.check/journeys.json
       - name: Every skipped journey test, with its reason
         if: ${{ !cancelled() }}
