@@ -24,6 +24,10 @@ export type OpenRow = { client: string; subject: string;
   tells: boolean; round: number;
   /** Words kept on it that answered nothing, with who and when. */
   noted: { by: string; at: string; words: string }[];
+  /** The reply that waits on a yes, whole. */
+  draft: { en: string; ar: string } | null;
+  /** An own reply here needs its Arabic too. */
+  both: boolean;
   /** A stop here would only be noted. */
   stopNoted: boolean;
   /** A date row's offered slot, as its field takes it. */
@@ -44,6 +48,8 @@ const shown = (client: string, a: MarketingAlarm,
   presses: marketingRowButtons(a), tells: marketingRowTells(a),
   round: marketingRound(a), noted: a.noted ?? [],
   stopNoted: marketingStopNoted(a),
+  draft: a.draft ? { en: a.draft.en, ar: a.draft.ar } : null,
+  both: a.shelf !== "chat",
   offered: a.offered ? new Date(Date.parse(a.offered) + 4 * 3_600_000)
     .toISOString().slice(0, 16) : "" });
 

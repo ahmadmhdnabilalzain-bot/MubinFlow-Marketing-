@@ -16,10 +16,12 @@ export type RowPress = { client: string; subject: string; press: string;
   forClient?: string;
   /** A "new date" row: `YYYY-MM-DDTHH:mm`, Gulf time. */
   date?: string;
+  /** The Arabic of the person's own reply. */
+  arabic?: string;
   /** The row's round as it was shown. */
   round?: number };
 export type Answered = { is: "ok" | "noted" | "refused" | "moved"
-  | "no-words" | "no-date"
+  | "no-words" | "no-date" | "no-arabic"
   | "unfit" | "failed";
   /** The tool's own reason for a refusal. */
   why?: string };
@@ -47,10 +49,17 @@ export async function answerRow(seat: Seat, p: RowPress):
       const press = marketingRowButtons(row)
         .find((b) => b.press === p.press)?.press as MarketingRowPress;
       if (!press) { said.is = "refused"; return marketingOk({}); }
+      // an own reply to a support entry goes out in both languages
+      const both = press === "own-reply" && row.shelf !== "chat";
+      const arabic = p.arabic?.trim() ?? "";
+      if (both && !arabic) { said.is = "no-arabic"; return marketingOk({}); }
+      const line = both ? `${p.words.trim()}\nArabic: ${arabic}`
+        : p.words.trim();
       const by = row.escalatedAt ? "operations-manager" as const
         : "account-manager" as const;
       const w = await marketingAnswerRow(tx, p.client, row, now.instant, by,
-        marketingPressAnswer(press, { words: p.words.trim(),
+        marketingPressAnswer(press, { words: line,
+          print: row.draft?.print,
           forClient: theirs, round: p.round,
           date: p.date ? `${p.date}:00+04:00` : undefined }));
       if (w.ok && !w.refused) { said.is = "ok"; return w; }

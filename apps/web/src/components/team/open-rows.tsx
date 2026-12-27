@@ -24,6 +24,12 @@ export function OpenRows({ all, lang, client, refusal }:
       <p className="app-t-body" dir="auto">{r.why}</p>
       {r.words.map((w) => <blockquote key={w} dir="auto"
         className="app-t-body mt-2">{w}</blockquote>)}
+      {r.draft ? <div className="mt-2 grid gap-1" data-testid="draft">
+        <p className="app-t-label">{say(WORDS.draft, lang)}</p>
+        <p className="app-t-body whitespace-pre-wrap" lang="en" dir="ltr">
+          {r.draft.en}</p>
+        <p className="app-t-body whitespace-pre-wrap" lang="ar" dir="rtl">
+          {r.draft.ar}</p></div> : null}
       {r.said ? <p className="app-t-small mt-2" dir="auto">
         {say(WORDS.saidOnIt, lang)}: {r.said}</p> : null}
       {r.noted.map((n) => <p key={`${n.at}${n.words}`} dir="auto"
@@ -59,6 +65,11 @@ function RowAnswer({ row, lang, typed }:
       {say(WORDS.reasonLine, lang)}
       <Input name="words" required maxLength={600} dir="auto"
         defaultValue={typed} /></label>
+    {row.both && row.presses.some((b) => b.press === "own-reply")
+      ? <label className="app-t-label grid w-full gap-1">
+        {say(WORDS.arabicReply, lang)}
+        <Input name="arabic" maxLength={600} dir="rtl" lang="ar" /></label>
+      : null}
     {row.tells ? <label className="app-t-label grid w-full gap-1">
       {say(WORDS.forClient, lang)}
       <Input name="forClient" maxLength={600} dir="auto" /></label> : null}

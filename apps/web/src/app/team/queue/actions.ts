@@ -58,7 +58,7 @@ export async function answer(f: FormData) {
   const done = await answerRow(seat, { client: at("client"),
     subject: at("subject"), press: at("press"), words: at("words"),
     seen: at("seen"), forClient: at("forClient"), date: at("date"),
-    round: Number(at("round")) || 0 });
+    arabic: at("arabic"), round: Number(at("round")) || 0 });
   if (done.why) {
     await keepRefusal({ subject: at("subject"), words: at("words"),
       why: plainWhy(done.why) });

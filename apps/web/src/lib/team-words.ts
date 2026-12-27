@@ -116,6 +116,8 @@ export const WORDS = {
   aPerson: held("a person of the team"),
   saidOnIt: held("Said on it"),
   noted: held("Noted, not an answer"),
+  draft: held("The reply that waits"),
+  arabicReply: held("Your reply in Arabic"),
   stopNoted: held("A stop is only noted here: the order is not delivered, "
     + "so this row stays open."),
   notices: held("Come to the team"),
@@ -180,6 +182,7 @@ export const REFUSED: Record<string, L> = {
   noted: held("Your words are noted. The row stays open."),
   "no-words": held("Write your reason first."),
   "no-date": held("Choose the date first."),
+  "no-arabic": held("Write the Arabic of your reply too."),
   unfit: held("The line for the client holds a word of ours. Put it in "
     + "their words."),
   failed: l("That was not saved. Try again.", "لم يُحفظ. أعيدوا المحاولة."),
@@ -213,7 +216,11 @@ export const PRESSES = {
   stop: held("Stop: buy nothing"),
   "go-on": held("Let it go on"),
   remake: held("Make them again"),
-  words: held("Send your answer"),
+  words: held("Record these words"),
+  "send-draft": held("Send the draft as it is"),
+  change: held("Have it redone as my words say"),
+  "own-reply": held("Send my own reply"),
+  "no-answer-needed": held("No answer needed"),
   "do-not-send": held("Decide not to send"),
   date: held("Set this date"),
 };
