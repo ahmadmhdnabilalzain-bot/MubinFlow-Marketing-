@@ -83,6 +83,7 @@ test('--dry files a proof through the real door, spending nothing',
   async () => {
     const out = tmp();
     const before = spendNow();
+    const root0 = process.env.MF_SPEND_ROOT;
     const ids = ['WEB-02', 'LOGO-AR', 'WEB-17'];
     const r = await run(pick(...ids), { root, out, dry: true });
     assert.deepEqual(r.refused, []);
@@ -98,7 +99,7 @@ test('--dry files a proof through the real door, spending nothing',
     assert.match(fs.readFileSync(path.join(out, 'live-WEB-17.txt'),
       'utf8'), /WAITS FOR: the owner sets the price table/);
     assert.equal(spendNow(), before, 'a dry run leaves no spend line');
-    assert.equal(process.env.MF_SPEND_ROOT, undefined);
+    assert.equal(process.env.MF_SPEND_ROOT, root0);
   });
 
 test('a live step with the hold open is one door call and a usage line',
