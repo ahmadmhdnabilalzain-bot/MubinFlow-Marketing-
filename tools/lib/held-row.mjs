@@ -2,6 +2,8 @@
 // the people road (people/held.json). The host reads it and tells the
 // Account Manager; the run itself ends with the record's sentence.
 
+import { HELD_TO } from './held-to.mjs';
+
 const sentence = (why) => {
   const s = String(why).replace(/\s+/g, ' ').trim().replace(/\.+$/, '');
   return `${s[0].toUpperCase()}${s.slice(1)}.`;
@@ -19,7 +21,7 @@ export const heldRow = ({ order, matter, seat, why, at, piece, places,
   if (more.owner && !talk) {
     throw new Error(`the held row for ${matter} is a talk's and names none`);
   }
-  return { kind: 'held', order, matter, seat, to: 'account-manager',
+  return { kind: 'held', order, matter, seat, to: HELD_TO,
     why: sentence(why), at, ...(handUp && { handUp }),
     ...(piece && { piece, places }),
     // the order's clock asks it again (order-held.ts)

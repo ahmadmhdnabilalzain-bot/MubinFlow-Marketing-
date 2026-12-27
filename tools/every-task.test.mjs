@@ -1,6 +1,9 @@
 // The owner's order (task 4): no task without a specific agent. The list
 // is derived from the code (tools/lib/every-task.mjs); a planted task
 // with no agent, an unknown agent or two owners turns it red.
+// A talk answered "by any agent" (consult, escalation, ...) is bounded
+// by the roster alone: an id off it is refused when the talk is run
+// (talks.mjs, the tool's input type), so the roster is its whole list.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
