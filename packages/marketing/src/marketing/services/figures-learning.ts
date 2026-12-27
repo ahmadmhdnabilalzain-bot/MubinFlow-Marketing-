@@ -12,6 +12,7 @@ import type { MarketingStoreOps } from "../ports";
 import { marketingActAgain } from "./talks-acted";
 import { marketingTalkPeriod } from "./talks-s";
 import { marketingClosedByHand } from "./consent-row";
+import { marketingSentBackSettled } from "./sent-back-settled";
 import { marketingTalkHeldRelease } from "./talks-held";
 import {
   marketingReplyRefusal, marketingReplyRow, marketingSilentRow,
@@ -106,7 +107,8 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
   client: string, kind: MarketingAlarmKind, subject: string, at: string,
   by: "account-manager" | "operations-manager",
   a: { kind: "action" | "reason"; words: string;
-    reply?: MarketingAlarmReply | undefined; settled?: true | undefined }):
+    reply?: MarketingAlarmReply | undefined; settled?: true | undefined;
+    goOn?: true | undefined }):
   Promise<{ ok: true } | { ok: false; why: string }> {
   const key = marketingAlarmKey({ kind, subject });
   const got = await store.get(client, "alarm", key);
@@ -121,13 +123,18 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     && got.record.escalatedAt === undefined) {
     return { ok: false, why: "the alarm closed itself: its cause went away" };
   }
-  const { settled, ...answer } = a;
+  const { settled, goOn, ...answer } = a;
+  const maker = got.record.subject.startsWith("maker ");
+  if (goOn && (!maker || settled)) {
+    return { ok: false, why: "goOn is for a held maker's row, and not "
+      + "with settled; nothing was recorded" };
+  }
   if (settled && !marketingClosedByHand(got.record.subject)) {
     return { ok: false, why: "this row closes by itself: answer without "
       + "settled; nothing was recorded" };
   }
   // a row only noted may still be settled later
-  if (got.record.answer !== undefined && !settled
+  if (got.record.answer !== undefined && !settled && !goOn
     && !(declared && a.reply)) {
     return { ok: false, why: "the alarm is already answered" };
   }
@@ -175,8 +182,14 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     return { ok: false,
       why: "no shelf keeps this talk; nothing was recorded" };
   }
+  if (settled && maker && !await marketingSentBackSettled(store, client,
+    got.record.subject, at)) {
+    return { ok: false,
+      why: "nothing could be given back; nothing was recorded" };
+  }
   const { closedAt, closedWhy, ...rest } = got.record;
   const w = await store.replace(client, "alarm", { ...rest,
+    ...goOn ? { goOns: (got.record.goOns ?? 0) + 1 } : {},
     ...(takenBack ? {} : { ...closedAt && { closedAt },
       ...closedWhy && { closedWhy } }),
     answer: { by, at, ...answer },

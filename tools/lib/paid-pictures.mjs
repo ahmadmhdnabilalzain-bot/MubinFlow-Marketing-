@@ -1,6 +1,6 @@
 // The pictures paid for one preview piece (a card or a concept), filed
 // beside the run (LEDGER 4k): two paid makes a piece ever, whatever its
-// words, and exactly one more per express release of a person. Only a
+// words, and exactly one more per release, a person's own. Only a
 // change the client declared on the order, one that changes what is drawn,
 // is new work. A call that
 // may have been sent is counted before it is made; one that was never
@@ -45,7 +45,7 @@ export function paidOf(dir, piece) {
   } };
 }
 
-/** Every express release filed on a talk under `values`. */
+/** Every release of a person's own on a talk under `values`. */
 function releasesIn(values, found = new Set()) {
   for (const v of values) {
     if (!v || typeof v !== 'object') continue;

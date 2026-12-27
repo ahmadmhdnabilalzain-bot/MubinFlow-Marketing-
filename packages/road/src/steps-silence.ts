@@ -5,7 +5,7 @@ import { marketingPayloadHash } from "@payroll/contract";
 import { openService } from "./figures";
 import { enterPiece, stateVerdict } from "./pieces";
 import type { Road } from "./road";
-import { twoWorkers } from "./steps-pieces";
+import { takeUp, twoWorkers } from "./steps-pieces";
 
 const ID = "00000000-0000-4000-8000-";
 
@@ -39,6 +39,7 @@ async function unsureAfter(r: Road, p: { action: { id: string } }) {
     client, id: `${ID}0000000000f2`, about: { type: "piece",
       action: p.action.id }, wordsData: "Not now." });
   expect(back.ok, JSON.stringify(back)).toBe(true);
+  await takeUp(r, `${ID}0000000000f2`);
   await stateVerdict(w, client, "not-regulated");
 }
 
