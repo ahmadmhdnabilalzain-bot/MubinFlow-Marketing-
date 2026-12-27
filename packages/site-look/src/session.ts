@@ -26,6 +26,11 @@ export type SiteLookOptions = GuardOptions & {
   isPrivate?: (ip: string) => boolean;
 };
 
+const OFF = ["PrivateNetworkAccessChecks", "NetworkTimeServiceQuerying",
+  "OptimizationHints", "MediaRouter", "DialMediaRouteProvider", "Translate",
+  "AutofillServerCommunication", "InterestFeedContentSuggestions",
+  "HttpsUpgrades"];
+
 /** What the browser is started with: it can reach the door and
  * nothing else, resolves no name itself, and sends nothing in the
  * background. */
@@ -36,7 +41,11 @@ export const lock = (door: string) => ["--no-sandbox", "--hide-scrollbars",
   "--disable-component-update", "--disable-sync",
   // background networking off still leaves the sign-in check
   "--gaia-url=http://127.0.0.1:1",
-  "--disable-features=PrivateNetworkAccessChecks",
+  "--no-first-run", "--disable-default-apps", "--disable-domain-reliability",
+  "--disable-client-side-phishing-detection",
+  // the last such switch is the only one read, so it replaces the driver's
+  // own list: every background caller is named here
+  `--disable-features=${OFF.join(",")}`,
   "--force-webrtc-ip-handling-policy",
   "--webrtc-ip-handling-policy=disable_non_proxied_udp"];
 
