@@ -27,6 +27,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // call (failed or not) is added to the job's usage.jsonl.
 // The judgement is a talk with the maker (lib/media-talk.mjs): a
 // returned work holds its step until a new version is passed.
+import { isSilence } from './lib/seat-silence.mjs';
 import { findingsOf } from './lib/may-lift.mjs';
 import { ASK_AGAIN, holdUnsaid, saysNothing, unsaidGone }
   from './lib/media-unsaid.mjs';
@@ -338,6 +339,7 @@ async function bought(a, bar, ask) {
           model: REVIEW_MODEL, system,
           task: task + again, files }));
     } catch (e) {
+      if (isSilence(e)) throw e;
       const why = lastRefusal();
       console.error(why ? `refused: usage refused: ${why} (not sent)`
         : `refused: ${e.message}`);

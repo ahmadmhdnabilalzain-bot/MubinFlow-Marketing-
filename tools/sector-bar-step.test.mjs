@@ -2,6 +2,7 @@
 // recorded walks beside the references', blind; it passes only at or
 // above their middle with no point answered no; each failing goes back
 // to its seat. Scripted seats; the judging hold stands.
+import { noAnswer } from './lib/seat-silence.mjs';
 import './lib/open-hold-for-tests.mjs';
 import { STAND_IN } from './lib/sector-bar-testkit.mjs';
 import test, { mock } from 'node:test';
@@ -341,9 +342,10 @@ for (const plan of [['refuse', 'new'], ['new', 'new']]) {
 test('a build that cannot be compared is held with one row, gone once a '
   + 'new build is compared', async () => {
   const w = world();
-  const away = async () => { throw new Error('the seat run failed'); };
+  // answered, and the answer cannot be used
+  const away = async () => ({ text: 'no', costUsd: 0, model: 'x' });
   for (let n = 0; n < 3; n += 1) {
-    await assert.rejects(step(w, away), /seat run failed/);
+    await assert.rejects(step(w, away));
   }
   const rows = () => (read(w.file).approvals ?? []).map((r) => [r.kind,
     r.matter]);
@@ -360,3 +362,18 @@ test('a build that cannot be compared is held with one row, gone once a '
   assert.deepEqual(await step(w, judge(2)), { ok: true });
   assert.deepEqual(rows(), []);
 });
+
+test('a silent judge of the comparison: one row, no try, goes on when back',
+  async (t) => {
+    t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2027-01-01') });
+    const w = world();
+    const down = async () => { throw noAnswer('seat down'); };
+    const rows = () => (read(w.file).approvals ?? []).map((r) => r.matter);
+    for (let h = 0; h < 240; h += 6) {
+      assert.match((await step(w, down)).message, /gave no answer/);
+      assert.deepEqual(rows(), ['bar-compare:silent:1|build|a']);
+      t.mock.timers.tick(6 * 3_600_000);
+    }
+    assert.deepEqual(await step(w, judge(2)), { ok: true });
+    assert.deepEqual(rows(), []);
+  });

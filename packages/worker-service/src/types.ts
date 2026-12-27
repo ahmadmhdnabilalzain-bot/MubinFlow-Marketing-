@@ -64,6 +64,11 @@ export interface ServiceHost {
 export type JobResult =
   | { ok: true; note?: string }
   | { ok: false; code: "not-connected" | "failed"; message: string }
+  /** A seat gave no answer: no try is counted, and the step is run again
+   * by the order's clock for as long as the order is open. */
+  | { ok: false; code: "no-answer"; message: string }
+  /** Key or credit refused: the team's item at once, no try counted. */
+  | { ok: false; code: "account"; message: string }
   /** The run ended held: it is not tried again until answered. */
   | { ok: false; code: "held"; message: string; held: HeldRow[] };
 

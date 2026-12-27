@@ -22,6 +22,7 @@ import { randomUUID } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { printOf } from './ask-print.mjs';
+import { isSilence } from './seat-silence.mjs';
 import { diedAsking, fileRow, later, refuse, released, rowOff, sentMark }
   from './paid-row.mjs';
 import { due, entryOf, nextAt, onFile, save } from './paid-answer-record.mjs';
@@ -148,7 +149,7 @@ function filed(s, dir, print, free, renew, c) {
     && released(dir, c.job, rec.matter)) return null;
   if (rec.state === 'held') {
     if (due(rec)) return null;
-    throw later(c, rec.matter);
+    throw later(c, rec.matter, rec.silent);
   }
   const entry = { ...entryOf(file, s.run, rec), dir, c };
   if (rec.state === 'accepted') {
@@ -206,9 +207,9 @@ async function asked(s, dir, print, pay, how, question, task) {
   const entry = sentMark(file, s.run, dir, how.c);
   let got;
   try { got = await pay(); } catch (e) {
-    // a held run sent nothing
-    if (e.held || question) entry.undo();
-    else refuse(entry);
+    // a held run sent nothing; a refused key or credit bought nothing
+    if (e.held || e.account || question) entry.undo();
+    else refuse(Object.assign(entry, { silent: isSilence(e) || undefined }));
     throw e;
   }
   // an answer that came and is refused counts, whether the check says no

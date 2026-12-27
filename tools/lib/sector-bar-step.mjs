@@ -11,6 +11,7 @@ import path from 'node:path';
 import { buildOf, buildRecordOf } from './build-folder.mjs';
 import { buildUnread } from './build-needs.mjs';
 import { fileHeld, rowGone } from './held-file.mjs';
+import { askJudge } from './silent-judge.mjs';
 import { unsettled } from './talk-state.mjs';
 import { repair } from './build-match-step.mjs';
 import {
@@ -319,6 +320,8 @@ function refsLost(order, file, deps) {
 /** No comparison came of the tries: held, and the Account Manager told. */
 function uncompared({ file, jobNumber }, stamp) {
   const why = `the build could not be compared in ${COMPARES} tries`;
+  // given up for good: that is the one row from here
+  rowGone(file, `${BAR}:silent:`);
   fileHeld(file, { order: jobNumber, matter: `${BAR}:compare:${stamp}`,
     seat: 'creative-director',
     why: `${BAR} is held: ${why}; a new build is compared anew` });
@@ -365,8 +368,19 @@ async function stepped(ctx) {
   }
   const got = await shown(order, file, deps);
   if (got.lack) return wait(got.lack);
-  note(file, 'compare');
-  const entry = await compare(ctx, got);
+  let asked;
+  try {
+    asked = await askJudge({ file, job: ctx.jobNumber,
+      matter: `${BAR}:silent:${stamp}`, seat: 'creative-director',
+      what: BAR }, () => compare(ctx, got));
+  } catch (e) {
+    // an answer that cannot be used is a try; a held door asked nothing
+    if (e.held || e.account) throw e;
+    note(file, 'compare');
+    throw e;
+  }
+  if (asked.silent) return failed(asked.silent);
+  const entry = asked.got;
   writeOrder(file, fileCompare(readOrder(file), entry));
   // compared at last: a row that said it could not be is over
   rowGone(file, `${BAR}:compare:`);

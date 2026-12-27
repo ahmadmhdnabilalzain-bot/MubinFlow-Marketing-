@@ -26,6 +26,7 @@ import { buildAsked, buildRuled, buildTalks, matched, owedRuling,
   from './build-talk.mjs';
 import { loopConfig } from './gen-loop-config.mjs';
 import { fileHeld, rowGone } from './held-file.mjs';
+import { askJudge } from './silent-judge.mjs';
 import { settleBuild } from './build-refusal.mjs';
 import { unsettled } from './talk-state.mjs';
 import { ownerJudges } from './judge-by.mjs';
@@ -182,7 +183,8 @@ export function standing(order, file) {
 }
 
 /** The comparison of the build as it stands, made now if none stands:
- * { entry }, or { out } when nothing more can be tried. */
+ * { entry }, or { out }. A silent judge is no try (silent-judge.mjs); an
+ * answer that cannot be used is one. */
 async function comparedOf({ file, jobNumber, deps }) {
   const have = standing(readOrder(file), file);
   if (have) return { entry: have };
@@ -193,12 +195,22 @@ async function comparedOf({ file, jobNumber, deps }) {
   const failed = (why) => `the build could not be compared in ${COMPARES} `
     + `tries: ${why}`;
   if (left() <= 0) return { out: give(file, failed('each try failed')) };
-  note(file, 'compare');
   try {
-    return { entry: await compare(file, jobNumber, deps) };
+    const got = await askJudge({ file, job: jobNumber,
+      matter: `build-match:silent:${stamp}`, seat: 'creative-director',
+      what: 'build-match' }, () => compare(file, jobNumber, deps));
+    return got.silent ? { out: { ok: false, code: 'failed',
+      message: `build-match: ${got.silent}` } } : { entry: got.got };
   } catch (e) {
-    return { out: left() > 0 ? { ok: false, code: 'failed',
-      message: e.message } : give(file, failed(e.message)) };
+    // a held door asked nothing: no try
+    if (e.held || e.account) throw e;
+    note(file, 'compare');
+    if (left() > 0) {
+      return { out: { ok: false, code: 'failed', message: e.message } };
+    }
+    // given up for good: that is the one row from here
+    rowGone(file, 'build-match:silent:');
+    return { out: give(file, failed(e.message)) };
   }
 }
 

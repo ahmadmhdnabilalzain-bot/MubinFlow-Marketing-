@@ -11,6 +11,7 @@
 import { noteHanded } from './handed-files.mjs';
 import path from "node:path";
 import { spawnClaude } from "./claude-spawn.mjs";
+import { faultOf, noAnswer, quietLimit } from "./seat-silence.mjs";
 import { killOnStop, turnBeat } from "./turn-stop.mjs";
 import { takenFrom } from "./claude-pair.mjs";
 import { arabicCrops, isFilmName } from "./motion-crops.mjs";
@@ -94,24 +95,41 @@ function run(model, system, content, started = () => {}) {
       "--disable-slash-commands", "--strict-mcp-config",
       "--setting-sources", "local"];
     if (system) args.push("--system-prompt", system);
-    const p = spawnClaude(args);
+    // its own process group: a hung seat is killed with all it started
+    const p = spawnClaude(args, { group: true });
     killOnStop(p);
+    const limit = quietLimit(p, reject);
     const beat = turnBeat();
     let out = ""; let err = "";
     p.stdout.on("data", (d) => {
       out += d;
       beat();
+      limit.heard();
       if (out.includes('"type":"assistant"')) started();
     });
     p.stderr.on("data", (d) => (err += d));
-    p.on("error", reject);
-    p.on("close", (c) => {
-      const line = out.split("\n").filter((l) => l.includes('"result"'))
-        .map((l) => { try { return JSON.parse(l); } catch { return null; } })
-        .findLast((j) => j?.type === "result");
-      if (line) return resolve(line);
-      reject(new Error(`claude exited ${c}: ${(err || out).slice(-300)}`));
+    p.on("error", (e) => {
+      limit.off();
+      reject(e);
     });
+    p.on("close", (c) => {
+      limit.off();
+      const lines = out.split("\n").map((l) => {
+        try { return JSON.parse(l); } catch { return null; }
+      });
+      const line = lines.findLast((j) => j?.type === "result");
+      if (!line) {
+        return reject(new Error(
+          `claude exited ${c}: ${(err || out).slice(-300)}`));
+      }
+      if (!line.is_error) return resolve(line);
+      reject(faultOf(`claude failed: ${line.result}`, {
+        status: line.api_error_status,
+        type: lines.findLast((j) => j?.type === "assistant")?.error }));
+    });
+    // a seat that ended before reading leaves the pipe broken: its close
+    // says what happened, and nothing else here ends with it
+    p.stdin.on("error", () => {});
     p.stdin.end(`${JSON.stringify({ type: "user", message: { role: "user",
       content } })}\n`);
   });
@@ -194,9 +212,12 @@ ${acted}`,
     (got) => Boolean(takenFrom(model, Object.keys(got.modelUsage ?? {}))));
     const j = door.got;
     ({ accept, reject, returned } = door);
-    if (j.is_error) throw new Error(`claude failed: ${j.result}`);
     const served = Object.keys(j.modelUsage ?? {});
     const at = takenFrom(model, served);
+    // nothing but space is no answer
+    if (!String(j.result ?? "").trim()) {
+      throw noAnswer("claude gave an empty answer");
+    }
     const text = rules ? findingsOnly(j.result) : j.result;
     return { text, costUsd: j.total_cost_usd ?? null, model: at,
       requestId: j.session_id, units: { ...claudeUnits(j.usage),
