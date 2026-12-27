@@ -19,6 +19,6 @@ export async function helpRaise(seat: Seat, client: string,
   const filed = await fileSupport(seat, client, {
     topic: f.get("kind") === "complaint" ? "complaint" : "other",
     message: String(f.get("words") ?? "").trim(),
-    lang: f.get("lang") === "ar" ? "ar" : "en" });
+    lang: f.get("lang") === "ar" ? "ar" : "en", ticket: r.ticket });
   return filed.ok ? yes({}) : no(filed.code, filed.message);
 }

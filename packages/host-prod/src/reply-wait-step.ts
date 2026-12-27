@@ -23,6 +23,11 @@ function waits(a: MarketingAlarm, now: string) {
     return { kind: KIND, at: a.answerBy,
       why: "waits for a person, no agent is asked again" };
   }
+  // the day a client was told has passed: a person's matter now
+  if (a.subject.startsWith("support person ")) {
+    return { kind: KIND, at: a.raisedAt,
+      why: "the day promised to the client has passed" };
+  }
   if (answersOf(a).times >= TRIES) {
     return { kind: STUCK, at: a.raisedAt,
       why: "answered three times without success" };

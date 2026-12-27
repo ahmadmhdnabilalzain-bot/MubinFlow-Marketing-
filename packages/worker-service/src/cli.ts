@@ -26,7 +26,8 @@ if (!o.ok) {
 const host = pilotHost(o.pilot);
 const s = createService({ host,
   records: fileRecords(path.join(folder, "service")),
-  support: supportHook(host, { root, jobs: path.join(folder, "jobs") }),
+  support: supportHook(host, { root, jobs: path.join(folder, "jobs"),
+    promises: true }),
   watched: watchAfterHook(host,
     claudeWatchAfter(root, path.join(folder, "jobs"))),
   log: (l) => console.log(l) });

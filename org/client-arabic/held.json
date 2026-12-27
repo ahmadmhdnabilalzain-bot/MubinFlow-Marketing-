@@ -8,6 +8,12 @@
   "store: group, then key. English only, never Arabic letters."
  ],
  "lines": {
+  "support-answer": {
+   "stillWorking": [
+    "We are still working on your message. We will write to you by ",
+    "{date}."
+   ]
+  },
   "support-entry": {
    "ackChat": [
     "We have your message and will reply here."
