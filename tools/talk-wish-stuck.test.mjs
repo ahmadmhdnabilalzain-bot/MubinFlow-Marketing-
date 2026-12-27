@@ -6,7 +6,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { settleWishes, wishFaults } from './lib/wish-checks.mjs';
 import { talkProblems } from './lib/talks.mjs';
-import { had, jobTalks, ruled } from './lib/had-testkit.mjs';
+import { atHome } from './lib/talk-home.mjs';
+import { had, jobTalks, lifting, ruled }
+  from './lib/had-testkit.mjs';
 
 const SEE = { say: 'Never use see.', ban: ['see'] };
 const BAD = { caption: 'Come and see it' };
@@ -40,7 +42,10 @@ test('a ruled, unconfirmed wish talk can still end', async () => {
     `no seat asked again and no held talk: ${second?.message}`);
 });
 
-const seats = (o) => async (_seat, system) => {
+const seats = (o) => async (_seat, system, task = '') => {
+  // a client's wish is no matter of taste
+  const lift = lifting(task, 'client-no');
+  if (lift) return lift;
   if (system.includes('did not agree')) {
     return ruled('Drop the word.', o.stands);
   }
@@ -55,39 +60,47 @@ const pass = (o, held, mend) => settleWishes(BAD, { id: 'o1/wish', held,
   say: seats(o), mend, check: (w) => wishFaults([SEE], w) })
   .then((piece) => ({ piece }), (error) => ({ error }));
 
+/** A talk list at home on an order in memory, and its held rows. */
+function homed(talks = []) {
+  const order = {};
+  atHome(talks, { on: order, job: 'J-test' });
+  return { talks, rows: () => (order.approvals ?? []).map((x) => x.talk) };
+}
+
 test('held, then asked again by the run after a crash', async () => {
   const o = { willing: false, asked: 0, stands: true };
   const held = { talks: jobTalks() };
   const first = await pass(o, held, async () => BAD);
   assert.equal(first.error?.name, 'TalkHeld');
   // only what was filed comes back after the crash
-  const filed = JSON.parse(JSON.stringify(held));
-  jobTalks(filed.talks);
+  const home = homed(JSON.parse(JSON.stringify(held)).talks);
   o.willing = true;
   o.asked = 0;
   const told = [];
-  const second = await pass(o, filed, async (_p, why) => {
+  const second = await pass(o, home, async (_p, why) => {
     told.push(why.join(' | '));
     return GOOD;
   });
   assert.ok(o.asked > 0, 'the missing confirmation is asked');
-  // the ruling lets the draft stand; the client's wish does not
-  assert.match(told.at(-1), /standing wish.*Drop the word/);
-  assert.deepEqual(second.piece, GOOD);
+  // the ruling lifts no wish of the client: held, and nothing is mended
+  assert.match(second.error?.message ?? '', /is ruled "stands", not lifted/);
+  assert.deepEqual(told, []);
+  assert.deepEqual(home.rows(), [home.talks[0].id]);
 });
 
-test('a ruling never lifts a wish; the work goes back each run', async () => {
+test('a ruling never lifts a wish; it stays held with one row', async () => {
   const o = { willing: true, asked: 0, stands: true };
-  const held = {};
+  const held = homed();
   let made = 0;
   const mend = async () => {
     made += 1;
     return BAD;
   };
   const first = await pass(o, held, mend);
-  assert.match(first.error?.message ?? '', /breaks a standing wish/);
+  assert.match(first.error?.message ?? '', /is ruled "stands", not lifted/);
   const before = made;
   const second = await pass(o, held, mend);
-  assert.ok(second.error, 'still refused');
-  assert.ok(made > before, 'the writer is asked again');
+  assert.match(second.error?.message ?? '', /is ruled "stands", not lifted/);
+  assert.equal(made, before, 'nothing is made again until a new make');
+  assert.deepEqual(held.rows(), [held.talks[0].id]);
 });

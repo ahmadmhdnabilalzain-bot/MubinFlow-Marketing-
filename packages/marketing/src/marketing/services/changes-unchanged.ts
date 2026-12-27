@@ -78,7 +78,7 @@ export async function marketingUnchanged(tx: MarketingStoreOps, a: Of) {
       + "a part of a post the client sent back");
   }
   const envelope = { ...doc.record.envelope, status: "signed-off" as const,
-    ...(part.signOff ? { signOff: part.signOff } : {}) };
+    ...(part.signOff ? { signOff: part.signOff } : {}), ...part.stood };
   const w = await tx.replace(a.client, "document",
     { ...doc.record, envelope }, doc.version);
   if (!w.ok) return marketingRefuse("store-failed", w.message);

@@ -16,7 +16,8 @@ for (const p of [PAGE, 'home']) fs.writeFileSync(path.join(dir, p), p);
 const finding = { page: PAGE, owner: 'copywriter', evidence: 'Go',
   problem: 'Button text is long' };
 const talk = { id: 'contact-check:copywriter@1', state: 'confirmed',
-  stands: true, asker: 'cro-specialist', to: 'copywriter', turns: [],
+  stands: true, lifted: true,
+  asker: 'cro-specialist', to: 'copywriter', turns: [],
   question: `[build 1] ${PAGE}: Button text is long. Shorten it.`,
   judged: [{ page: PAGE, words: 'go', fault: 'button text is long',
     print: printOf(dir, PAGE) }] };

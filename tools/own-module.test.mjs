@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, ruled, liftingText } from './lib/had-testkit.mjs';
 import { interactionFaults } from './lib/interaction-check.mjs';
 import { bundle, catalogue, sourceFaults } from './lib/own-module.mjs';
 import { checkWithModules } from './lib/own-module-step.mjs';
@@ -148,6 +148,7 @@ const noted = (t, rewrite, ruling = '', silent = 0) => {
   const ask = async (c) => {
     tasks.push(c.task);
     const say = (x) => ({ costUsd: 0, text: JSON.stringify(x) });
+    if (liftingText(c)) return liftingText(c);
     if (c.task.startsWith('Rule on')) {
       return { costUsd: 0, text: ruled(ruling || 'Keep it.') };
     }

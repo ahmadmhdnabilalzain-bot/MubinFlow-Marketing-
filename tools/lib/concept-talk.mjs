@@ -1,6 +1,7 @@
 // The concept-judge talks (org/talk-channels.json): what the distinctness
 // judge or the creative director faulted, the maker makes again, and only
 // the same seat's reading of the new version confirms.
+import { keptRefused } from './lift-gate.mjs';
 import { orderText } from './ruled-order.mjs';
 import { ruledText, unsettled, stillHolds }
   from './talk-state.mjs';
@@ -54,13 +55,13 @@ const door = (base, deps) => ({ agent, ...q }) => withUsage({
  * anything is made or reviewed again and after the talk's own round. The
  * refusal where it stays missing; the helper files and removes its row. */
 export async function heldBefore(c, base, deps) {
-  const { rule, have } = doorSeats(door(base, deps), RULING);
+  const { rule, have, lift } = doorSeats(door(base, deps), RULING);
   try {
     for (const name of Object.keys(MATTERS)) {
       await unfinished({ talks: c.talks.talks, save: c.talks.save,
         order: c.order.jobNumber ?? base.job,
         matter: `${base.job}/concept-${name}`, file: c.orderFile,
-        channel: 'concept-judge', rule, have });
+        channel: 'concept-judge', rule, have, lift });
     }
   } catch (e) {
     if (!e.held) throw e;
@@ -157,6 +158,8 @@ async function hearMatters(c, j, base, deps) {
     if (j.approved || !wasRuled(t) || t.state !== 'confirmed'
       || !spokeOf(t, version)) continue;
     const ruling = orderText(t);
+    if (keptRefused(t, { file: c.orderFile,
+      job: c.order.jobNumber ?? base.job })) return { reject: ruling };
     if (t.stands !== false) return { accept: true };
     return t.acted ? { remade: true } : { reject: ruling };
   }

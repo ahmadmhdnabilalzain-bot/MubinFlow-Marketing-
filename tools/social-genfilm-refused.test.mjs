@@ -238,5 +238,6 @@ test('a replaced shot whose talk is not confirmed holds the film', async () => {
   assert.equal(rows[0].why, `Talk ${matter} is held: talk ${matter}: `
     + 'quality-reviewer with generation-specialist is answered, not '
     + 'confirmed (quality-reviewer still asks: I do not have it.). shot s2 is '
-    + 'left out, but its talk is not confirmed.');
+    + 'left out, but its talk is not confirmed; a manager cannot lift this; '
+    + 'ways out: release one more take, or another person.');
 });

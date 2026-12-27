@@ -8,7 +8,7 @@ import path from 'node:path';
 import { runWire } from './concept-wire.mjs';
 import { JUDGE_SYSTEM } from './bar-judge.mjs';
 import { EDIT_SYSTEM } from './edit-pass.mjs';
-import { had } from './had-testkit.mjs';
+import { ALIKE, had, lifting } from './had-testkit.mjs';
 
 const five = [1, 2, 3, 4, 5].map((n) => ({
   headline: `Bread number ${n} of the morning`, lead: 'Fresh each day',
@@ -56,7 +56,7 @@ export async function run({ lifts, stands = true, over = () => null,
     } else if (!task.includes('--- the ruling ---')) {
       text = fresh;
     }
-    text = over({ system, task }) ?? text;
+    text = lifting(task, ALIKE) ?? over({ system, task }) ?? text;
     return { text, model, costUsd: 0,
       units: { tokensIn: 0, tokensOut: 0 } };
   };
