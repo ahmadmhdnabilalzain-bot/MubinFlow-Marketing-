@@ -46,6 +46,8 @@ export type Trouble = {
   minutes?: number; what?: Words;
   /** A step's own first line, in place of the short delay's. */
   first?: Words;
+  /** A time the client was told has just passed. */
+  over?: true;
   /** The first line says we will write again when it carries on. */
   promises?: true;
   /** The key the matter's lines are sent under, where it has its own. */
@@ -145,6 +147,14 @@ const stillTrying = async (e: JobEnv, client: string, base: string,
   m.lines = (m.lines ?? 0) + 1;
 };
 
+async function notDone(e: JobEnv, client: string, base: string,
+  at: string, m: Kept) {
+  if (m.still || (m.lines ?? 0) >= MOST) return;
+  await send(e, client, `${base}/not-done`, at, named("delay.not-done", m));
+  m.still = true;
+  m.lines = (m.lines ?? 0) + 1;
+}
+
 async function firstLine(e: JobEnv, client: string, base: string,
   t: Trouble, m: Kept) {
   const what = m.what!.en, ar = m.what!.ar;
@@ -178,6 +188,8 @@ export async function delayed(e: JobEnv, client: string, t: Trouble) {
   m.what = t.what ?? m.what ?? wordsOf(job);
   if (t.team) await withTeam(e, client, base, t.at, m);
   else if (t.quiet) { /* only the day is counted */ }
+  // a time told after "with our team" is followed too, once
+  else if (t.over && m.team) await notDone(e, client, base, t.at, m);
   else if (!m.told) {
     if (!m.team) await firstLine(e, client, base, t, m);
   } else if (t.again) await stillTrying(e, client, base, t.at, m);
@@ -215,7 +227,8 @@ async function timesOver(e: JobEnv, client: string, at: string) {
     if (d.until === null || Date.parse(d.until) > Date.parse(at)) continue;
     await e.records.put(DUE, key, { ...d, until: null });
     if (await turnOf(e, client, d.job, at) !== "ours") continue;
-    await delayed(e, client, { matter: delayMatter(d.job, d.step), at });
+    await delayed(e, client, { matter: delayMatter(d.job, d.step), at,
+      over: true });
   }
 }
 

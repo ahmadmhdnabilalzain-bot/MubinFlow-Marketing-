@@ -162,4 +162,18 @@ describe("the delay lines of one matter", () => {
       expect(after.seen.map((s) => [s.hour, kinds([s])[0]]))
         .toEqual([[1, "short"], [24, "team"]]);
     });
+
+  it("follows a time told after the team line, once", async () => {
+    const r = rig();
+    await (r.records as { put: Function }).put("website-order", `${C}/o1`,
+      { step: "build" });
+    await delayed(r.e, C, trouble(0, { team: true }));
+    for (let h = 0; h <= 200; h += 1) {
+      if (h === 60) await delayTimed(r.e, C, BUILD, at(70));
+      await delayFollow(r.e, C, at(h));
+      await r.read(h);
+    }
+    expect(r.seen.map((s) => s.hour)).toEqual([0, 70]);
+    expect(r.seen[1]!.text).toContain("It is with our team");
+  });
 });

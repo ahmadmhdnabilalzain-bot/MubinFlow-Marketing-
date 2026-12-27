@@ -1579,6 +1579,10 @@
     "Something on our side is holding {what}. We are working on it and ",
     "you do not need to do anything."
    ],
+   "not-done": [
+    "We have not been able to finish {what} yet. It is with our team ",
+    "and you do not need to do anything."
+   ],
    "moving": [
     "Good news: {what} is moving again."
    ],
