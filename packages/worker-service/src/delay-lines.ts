@@ -6,6 +6,7 @@
 // time: with one line a day nothing could follow it.
 import { marketingClientLine } from "@payroll/contract";
 import { queueClientMessage } from "./client-messages";
+import { askOpen } from "./delay-asks";
 import { ORDER_KINDS } from "./order-net";
 import type { JobEnv } from "./jobs";
 
@@ -93,10 +94,12 @@ function baseOf({ job, step }: DelayMatter, m: Pick<Kept, "n" | "key">) {
     + (m.n ? `#${m.n}` : "");
 }
 
-/** Whether only the client is waited on: the order's own record says. */
+/** Whether only the client is waited on: a question of ours to them is
+ * open on the order, or the order's own record says it is their turn. */
 async function clientsTurn(e: JobEnv, client: string, job: string,
   at: string): Promise<boolean> {
-  return await turnOf(e, client, job, at) === "client";
+  return await askOpen(e, client, job)
+    || await turnOf(e, client, job, at) === "client";
 }
 
 /** Whose turn the order's own record says it is; undefined where there
