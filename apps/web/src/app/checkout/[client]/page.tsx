@@ -108,7 +108,7 @@ export default async function Checkout({ params, searchParams }: {
         <legend>{held("servicePick")}</legend>
         {SERVICE_CHATS.filter((x) => x.launch && x.intake).map((x) =>
           <label key={x.id} className="flex min-h-11 items-center gap-2">
-            <input type="radio" name="service" value={x.intake!}
+            <input type="radio" name="service" value={x.intake!} required
               defaultChecked={x.intake === chosen} />
             {x.name[locale === "ar" ? "ar" : "en"]}</label>)}
       </fieldset>
