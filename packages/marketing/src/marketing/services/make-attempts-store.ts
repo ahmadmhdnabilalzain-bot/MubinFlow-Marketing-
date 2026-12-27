@@ -35,6 +35,7 @@ function toRow(a: MakeAttempt, piece: string, plan: string): unknown {
     ...(a.replaces ? { replaces: a.replaces } : {}),
     ...(a.why ? { reason: a.why } : {}),
     ...(a.note ? { note: a.note } : {}),
+    ...(a.said ? { said: a.said } : {}),
     ...(a.looked && a.looked !== "not-available"
       ? { looked: LOOK[a.looked] } : {}) };
 }
@@ -48,6 +49,7 @@ function fromRow(r: Row, piece: string): MakeAttempt {
     ...(r.replaces ? { replaces: r.replaces } : {}),
     ...(r.reason ? { why: r.reason } : {}),
     ...(r.note ? { note: r.note } : {}),
+    ...(r.said ? { said: r.said } : {}),
     ...(r.looked ? { looked: r.looked === "usable" ? "usable" as const
       : "problem" as const } : {}) };
 }

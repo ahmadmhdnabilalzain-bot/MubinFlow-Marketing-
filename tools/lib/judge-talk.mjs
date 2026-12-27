@@ -71,7 +71,7 @@ function nextId(talks, base) {
  * { settled, words } is the opener's reading of the version that stands;
  * `up` is upSeats(). */
 export async function judgeTalk(talks, { base, look, remake, up, handed,
-  atOpen, reopen, ...spec }) {
+  atOpen, reopen, found, ...spec }) {
   const had = latestTalk(talks, base);
   // `reopen`: the caller holds points no ruling has seen
   if (!reopen && had && !unsettled(had) && ruledStop(had)
@@ -88,7 +88,7 @@ export async function judgeTalk(talks, { base, look, remake, up, handed,
   };
   // what is judged was handed over: the maker may hand over a new one
   const whole = { handedOver: true, ...spec, ...up, id, handed: atOpen,
-    read: look, again };
+    read: look, again, found: Boolean(reopen || found) };
   try { return await settle(talks, whole); } catch (e) {
     if (!(e instanceof TriesSpent)) throw e;
     return settle(talks, { ...whole, spent: true });

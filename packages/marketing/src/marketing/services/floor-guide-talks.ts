@@ -10,7 +10,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { z } from "zod";
 import {
-  MARKETING_SAY_FULL, type MarketingFloorDraft,
+  MARKETING_SAY_FULL, MARKETING_SAY_TAKE_BACK, type MarketingFloorDraft,
   type MarketingFloorGuideline,
 } from "@payroll/contract";
 import {
@@ -18,11 +18,16 @@ import {
   marketingTalkActed, marketingTalkAgain,
   marketingTalkDue, marketingTalkAnswer, marketingTalkConfirm,
   marketingTalkOpen, marketingTalkRefused, marketingTalkRule,
-  marketingTalkRuler,
-  marketingTalkWaits, type MarketingTalk, type MarketingTalkMove,
+  marketingTakeBackRead, marketingTalkTakeBack, marketingTalkTakeBackOwed,
+  marketingTalkTakeBackQuestion,
+  marketingTalkRuler, marketingTalkUnheard, marketingTalkWaits,
+  type MarketingTalk, type MarketingTalkMove,
 } from "@payroll/engine/marketing";
 import { floorAllGuidelines } from "./floor-guide-check";
 import type { FloorVerdict } from "./floor-guide-prompts";
+import {
+  FLOOR_TALKS_FILE, floorFiledTalks, floorResumed,
+} from "./floor-guide-resume";
 import {
   MARKETING_FLOOR_CHECKER, MARKETING_FLOOR_WRITER,
 } from "./floor-guide-seats";
@@ -52,7 +57,12 @@ export class FloorTalks {
   /** What code itself found on a refusal: the ruler is told it. */
   private readonly found = new Map<string, string | undefined>();
 
-  constructor(private readonly now: () => string) {}
+  /** The talks a stopped run left on file. */
+  private readonly filed: Map<string, MarketingTalk>;
+
+  constructor(private readonly now: () => string, dir?: string) {
+    this.filed = floorFiledTalks(dir);
+  }
 
   all(): MarketingTalk[] { return [...this.talks.values()]; }
   open(): MarketingTalk[] {
@@ -65,13 +75,27 @@ export class FloorTalks {
   }
   refusedOpen(id: string): boolean { return !this.ruled.has(id); }
 
+  /** Every talk as it is on record: the filed one gone on with. */
+  record(): MarketingTalk[] {
+    return this.all().map((t) => floorResumed(this.filed.get(t.id), t));
+  }
+  /** A seat gave no words: on each talk that waits for it. */
+  unheard(): void {
+    for (const t of this.open()) {
+      for (const who of marketingTalkWaits(t)) {
+        this.talks.set(t.id,
+          marketingTalkUnheard(this.talks.get(t.id)!, who, this.now()));
+      }
+    }
+  }
+
   /** The talks, filed beside the kept answers, so a stopped run shows
    * them by name. */
   file(dir: string | undefined): void {
     if (dir === undefined || this.talks.size === 0) return;
     mkdirSync(dir, { recursive: true });
-    writeFileSync(path.join(dir, "talks.json"),
-      `${JSON.stringify(this.all(), null, 1)}\n`);
+    writeFileSync(path.join(dir, FLOOR_TALKS_FILE),
+      `${JSON.stringify(this.record(), null, 1)}\n`);
   }
 
   /** A ruling is final: a kept guideline is as it stood, a dropped one
@@ -196,7 +220,28 @@ export class FloorTalks {
         FLOOR_TALK_RULER, marketingSaid(r.why), this.now(),
           keep));
     }
+    await this.takeBacks(ids, ask);
     await this.confirmRuled(ids, ask);
+  }
+
+  /** A "keep" after a "drop" lifts it only on the ruler's own yes to
+   * the take-back. */
+  private async takeBacks(ids: string[], ask: FloorTalkAsk):
+    Promise<void> {
+    for (const id of ids) {
+      const t = this.talks.get(id)!;
+      if (!marketingTalkTakeBackOwed(t)) continue;
+      const back = await marketingAsRuling(() => ask("ruler",
+        marketingTalkTakeBackQuestion(t), MARKETING_SAY_TAKE_BACK,
+        (text) => {
+          const got = marketingTakeBackRead(text);
+          if (got === null) throw new Error("no takeBack true or false");
+          return got;
+        }));
+      this.ruled.set(id, back.takeBack && this.stands.has(id));
+      this.put(id, marketingTalkTakeBack(t, FLOOR_TALK_RULER, back,
+        this.now()));
+    }
   }
 
   /** Each side confirms the ruling; a no leaves its talk open, and an

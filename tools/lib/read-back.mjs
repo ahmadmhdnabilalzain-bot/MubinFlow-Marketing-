@@ -7,6 +7,7 @@
 // page in the client's language is what the client confirms; until then
 // the order's steps are held. The model call is `deps.ask` (stubbed in
 // tests); the order's record is `order.readBack`.
+import { printOf } from './ask-print.mjs';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import { languagesOf, launchDateOf } from './visual-flow-amend.mjs';
@@ -197,7 +198,7 @@ export async function readBack(order, deps) {
   }
   const { system, task } = taskOf(order);
   // the same brief already read, with no talk open: nothing is asked
-  const of = hashOf([system, task]);
+  const of = printOf(system, task, ACTIONS);
   if (order.readBack?.of === of && !order.readBackTalk
     && !talkProblems(order.readBack.talks).length) {
     return { order, readBack: order.readBack };

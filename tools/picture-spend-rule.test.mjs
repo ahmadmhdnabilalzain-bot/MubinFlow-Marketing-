@@ -40,10 +40,13 @@ function world(t, seat) {
     const version = task.startsWith('Judge ')
       ? /^Version: \w+$/m.exec(task)[0] : undefined;
     if (version) {
-      // a finding of taste is listed as one; unlisted, nothing is lifted
-      const found = seat.taste ? 'Findings: {"findings":[{"finding":'
-        + '"The light is flat.","kind":"light"}]}\n' : '';
-      return `${found}VERDICT: ${seat.verdict()}\n- The light is flat.\n${
+      // a returned picture lists its finding; unlisted, the reviewer is
+      // asked again and nothing is bought meanwhile
+      const verdict = seat.verdict();
+      const found = verdict === 'approved' ? '' : `${seat.taste
+        ? 'Findings: {"findings":[{"finding":"The light is flat.",'
+          + '"kind":"light"}]}' : FOUND}\n`;
+      return `${found}VERDICT: ${verdict}\n- The light is flat.\n${
         version}`;
     }
     if (task.includes('"confirmed"')) {

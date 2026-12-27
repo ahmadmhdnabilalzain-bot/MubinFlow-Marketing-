@@ -1,5 +1,6 @@
 // The finished screens' review (app-look's approved()), so that a planted
 // ruling reaches the talk it holds. Run by app-look.mjs.
+import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

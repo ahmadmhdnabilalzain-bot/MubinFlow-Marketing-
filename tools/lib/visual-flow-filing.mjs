@@ -28,7 +28,7 @@ function filed(order, artifact, made, life, recs, docFile, text) {
   }
   order.awaiting = [...(order.awaiting ?? []), { artifact,
     version: made.doc.record.envelope.version, since: uae(Date.now()),
-    doc: rel(docFile) }];
+    doc: rel(docFile), ...(made.inputs && { inputs: made.inputs }) }];
   return 'awaiting';
 }
 

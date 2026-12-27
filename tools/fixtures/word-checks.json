@@ -20,9 +20,12 @@
     "page-review-talk, page-seen-code, social-film-kept and work-read",
     "(tools/lib): pick files by their extension. page-seen-states: reads",
     "the :hover and :focus names of a style rule. No word of a text.",
+    "tools/lib/atomic-write.mjs: picks renders by their extension.",
     "tools/lib/card-preview.mjs: the words only name which screen a card",
     "promises; the refusal rests on whether that screen file is there:",
-    "a missing file is refused, never passed."
+    "a missing file is refused, never passed.",
+    "packages/contract/src/marketing-empty-words.ts: whether anything",
+    "was said at all (marks, markup, a bare value), not what it means."
   ],
   "files": [
     "tools/lib/page-review-talk.mjs",
@@ -46,6 +49,7 @@
     "packages/contract/src/marketing-art-creative-direction.ts",
     "packages/contract/src/marketing-art-website-brief.ts",
     "packages/contract/src/marketing-concept-card.ts",
+    "packages/contract/src/marketing-empty-words.ts",
     "packages/contract/src/marketing-motion-note.ts",
     "packages/contract/src/marketing-positioning-check.ts",
     "packages/contract/src/marketing-promises.ts",
@@ -133,6 +137,7 @@
     "tools/lib/bar-judge.mjs",
     "tools/lib/brand-rules.mjs",
     "tools/lib/build-needs.mjs",
+    "tools/lib/atomic-write.mjs",
     "tools/lib/build-release.mjs",
     "tools/lib/business-read.mjs",
     "tools/lib/cache-check-static.mjs",
@@ -255,8 +260,6 @@
     "tools/lib/social-piece-faults.mjs",
     "tools/lib/social-positioning.mjs",
     "tools/lib/talk-channels.mjs",
-    "tools/lib/strict-answer.mjs",
-    "tools/lib/hard-words.mjs",
     "tools/lib/media-talk.mjs",
     "tools/lib/talk-guard.mjs",
     "tools/lib/ui-bans-rules-a.mjs",

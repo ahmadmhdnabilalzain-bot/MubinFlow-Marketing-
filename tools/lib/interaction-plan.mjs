@@ -77,7 +77,8 @@ export const REVIEW_TASK = 'You did not write this plan. Score it from 0 to '
   + 'it when any picture, ground or object is made by code or has no '
   + 'stated source, or when it makes a claim nothing on file holds. '
   + 'Answer JSON: {"score":0,"adjustments":[{"what",'
-  + '"where","rule"}]} ' + HONEST;
+  + '"where","rule"}],"words":"your verdict, in your own words"} '
+  + HONEST;
 
 /** A scored review read strictly: a score from 0 to 100 and a real list;
  * -> { kind, score, adjustments, reply } or unreadable. */
@@ -94,7 +95,7 @@ export function readReview(text) {
     return no(e.message);
   }
   return judged(got, score >= PASS ? 'pass' : 'fault',
-    ['score', 'adjustments', 'checked'])
+    ['score', 'adjustments', 'checked', 'words'])
     ?? { kind: 'passed', score, adjustments, reply: text.trim() };
 }
 

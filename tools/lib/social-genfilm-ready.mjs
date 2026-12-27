@@ -1,9 +1,9 @@
 // What a film has in hand before its first paid shot: its parts made and
 // judged, the gate passed, every shot's made files bound, and the person
 // taken from the cast sheet.
+import { writeAtomic } from './atomic-write.mjs';
 import { keptOrWait } from './needed-file.mjs';
 import { shapeOfFilm } from './social-genfilm-shape.mjs';
-import fs from 'node:fs';
 import path from 'node:path';
 import { makeParts } from './social-genfilm-parts.mjs';
 import { madeFile, preparedGate, readMade }
@@ -52,7 +52,7 @@ export async function speakerOf({ film, id, dir, d, list }) {
   const p = made ?? await d.portrait({ look: film.speaker.look,
     shape: shapeOfFilm(film), piece: `${id} speaker` });
   const file = at(dir, `${id}-speaker.png`);
-  fs.writeFileSync(file, p.bytes);
+  writeAtomic(file, p.bytes);
   // before the voice is made or bound: a picture that is not one face
   // cannot hold a face from shot to shot (the face measure refuses it)
   const faces = await d.faces(file);

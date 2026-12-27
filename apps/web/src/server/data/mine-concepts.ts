@@ -5,10 +5,12 @@
 // order shows none. "None of these" asks for one more set, once for an
 // order, never a revision round (4rf). The Identity port decides who
 // may read (the client's owner or member) and who may act (the owner).
+import { loadServer } from "../load";
 import { releaseTool } from "../release-load";
+import { conceptsWait } from "../talk-shut";
 import { marketingCardRefusal } from "@payroll/marketing/marketing";
 import { tooLong } from "@payroll/marketing-client-api/limits";
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import {
   marketingKeepShownOptions, type MarketingStoreOps,
 } from "@payroll/marketing/marketing";
@@ -32,10 +34,14 @@ type Preview = { concept: string; headline: string; image?: string;
 export type More = "available" | "asked" | "used" | "unavailable";
 export type ConceptsView = { order: string; job: string | null;
   more: More;
+  /** A talk holds them: what was not yet picked waits. */
+  finishing: boolean;
+  /** The picked picture is no longer the file that was picked. */
+  checking?: true;
   /** The card path: five ideas, each with one first screen. */
   cards: boolean;
   concepts: { id: string; headline: { en: string; ar: string };
-    image: string }[];
+    image: string; print?: string }[];
   pick: { concept: string; comments: string; at: string;
     by: string; changeUntil: string; secondsLeft: number } | null };
 
@@ -111,15 +117,24 @@ export async function conceptsOf(seat: Seat, client: string,
   const nowAt = now.ok ? now.instant : new Date().toISOString();
   // a pick already filed stands, whatever was asked beside it
   const waiting = !p && more !== null && more.seenVersion >= shown.version;
-  const show = paid && !waiting ? shown.rows : [];
-  return yes({ order, job, cards: shown.cards === true,
+  const finishing = paid && await conceptsWait(s, client, job, order);
+  // the concept the client picked stays theirs to see, as that file
+  const moved = paid && p !== null && !await pickedStands(k.value, client,
+    p, shown.rows, finishing);
+  const may = !paid || waiting ? [] : (!finishing ? shown.rows
+    : shown.rows.filter((r) => r.concept === p?.pick))
+    .filter((r) => !moved || r.concept !== p?.pick);
+  const show = await readable(k.value, client, job, may);
+  return yes({ order, job, finishing,
+    ...(moved ? { checking: true as const } : {}), cards: shown.cards === true,
     pick: paid && p ? { concept: p.pick,
     comments: p.comments, at: p.at, by: p.by.name,
     changeUntil: p.lockedAt,
     secondsLeft: secondsLeft(p.firstAt, nowAt) } : null,
-  more: !paid || p ? "unavailable" : waiting ? "asked" : more ? "used"
+  more: !paid || p || finishing ? "unavailable"
+    : waiting ? "asked" : more ? "used"
     : show.length > 0 ? "available" : "unavailable",
-  concepts: show.map((r) => ({ id: r.concept,
+  concepts: show.map((r) => ({ id: r.concept, print: r.print,
     headline: splitHeadline(r.headline),
     image: `/client/job/${job}/concepts/image/${r.concept}` })) });
 }
@@ -132,8 +147,15 @@ export async function conceptImage(seat: Seat, client: string,
   const s = k.value.ports.store;
   const order = await orderOfJob(seat, client, job);
   if (!order || !(await isPaid(s, client, order))) return null;
-  const row = (await previewsOf(s, client, job)).rows
-    .find((r) => r.concept === concept);
+  const shut = await conceptsWait(s, client, job, order);
+  const picked = await readPick(s, client, job);
+  if (shut && picked?.pick !== concept) return null;
+  const rows = (await previewsOf(s, client, job)).rows;
+  if (picked?.pick === concept
+    && !await pickedStands(k.value, client, picked, rows, shut)) {
+    return null;
+  }
+  const row = rows.find((r) => r.concept === concept);
   if (!row?.image) return null;
   const f = await k.value.ports.files.read(client, row.image);
   if (!f.ok) return null;
@@ -142,6 +164,45 @@ export async function conceptImage(seat: Seat, client: string,
   const out = await release({ bytes: Buffer.from(f.bytes),
     type: "image/jpeg", id: job }, { approved: false, paid: true });
   return out?.bytes ?? null;
+}
+
+async function printOf(kit: import("../kit").HostKit, client: string,
+  ref: string | undefined): Promise<string | undefined> {
+  const f = ref ? await kit.ports.files.read(client, ref) : null;
+  return f?.ok ? createHash("sha256").update(f.bytes).digest("hex")
+    : undefined;
+}
+
+/** The previews that can be read, each with its print. One that cannot
+ * is not offered, and a person is told. */
+async function readable(kit: import("../kit").HostKit, client: string,
+  job: string, rows: Preview[]) {
+  const out: (Preview & { print: string })[] = [];
+  for (const r of rows) {
+    const print = await printOf(kit, client, r.image);
+    if (print) out.push({ ...r, print });
+    else await unprinted(client, job, r.concept, `the preview of `
+      + `${r.concept} cannot be read, so it is not offered`);
+  }
+  return out;
+}
+
+async function unprinted(client: string, job: string, concept: string,
+  why: string) {
+  const row = await loadServer<typeof import("../team-row-node")>(
+    "team-row-node.ts");
+  await row.fileRow(`${client}/concept-print/${job}/${concept}`, { client,
+    order: "-", kind: "concept-print", at: new Date().toISOString(),
+    reasons: [why] });
+}
+
+/** Whether the picked concept's picture is the file that was picked. A
+ * pick with no print cannot be told, so it waits while a talk is open. */
+async function pickedStands(kit: import("../kit").HostKit, client: string,
+  p: MarketingConceptPick, rows: Preview[], shut: boolean) {
+  if (p.print === undefined) return !shut;
+  const row = rows.find((r) => r.concept === p.pick);
+  return await printOf(kit, client, row?.image) === p.print;
 }
 
 type Ground = { s: MarketingStoreOps; job: string; at: string;
@@ -158,6 +219,9 @@ Promise<Result<Ground>> {
   if (!(await isPaid(s, client, order))) {
     return no("unpaid", "concepts start once the order is paid");
   }
+  if (await conceptsWait(s, client, job, order)) {
+    return no("finishing", "your team is still finishing this");
+  }
   const at = await k.value.ports.clock.now();
   if (!at.ok) return no("unavailable", "no clock");
   return yes({ s, job, at: at.instant, kit: k.value });
@@ -165,8 +229,8 @@ Promise<Result<Ground>> {
 
 /** Files the client's own pick: one per job, never changed. */
 export async function pickConcept(seat: Seat, client: string,
-  order: string, i: { concept: string; comments: string }):
-Promise<Result<true>> {
+  order: string, i: { concept: string; comments: string;
+    print?: string }): Promise<Result<true>> {
   const g = await groundOf(seat, client, order);
   if (!g.ok) return g;
   const { s, job, at } = g.value;
@@ -182,8 +246,18 @@ Promise<Result<true>> {
   const seen = marketingCardRefusal(i.comments);
   if (seen) return no(seen.code, seen.message);
   const held = await readPickV(s, client, job);
-  const rec = pickRecord(held?.record ?? null, { client, job, at,
-    seat, shown, i });
+  const print = await printOf(g.value.kit, client,
+    set.rows.find((r) => r.concept === i.concept)?.image);
+  // the yes covers the picture the page showed, and no other
+  if (!print || !i.print) {
+    await unprinted(client, job, i.concept, `a pick of ${i.concept} came `
+      + "without the print of its picture: it is held");
+  }
+  if (!print || i.print !== print) {
+    return no("changed", "a new version is being checked");
+  }
+  const rec = { ...pickRecord(held?.record ?? null, { client, job, at,
+    seat, shown, i }), print };
   if (held) {
     const bad2 = changeProblem(held.record, i.concept, at);
     if (bad2) return bad2.code === "same" ? yes(true as const)

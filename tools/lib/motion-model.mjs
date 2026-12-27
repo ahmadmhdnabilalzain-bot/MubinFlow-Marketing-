@@ -88,7 +88,7 @@ async function raw(o, at) {
   const meta = { prompt: got.prompt, loop: got.record.job,
     call: lines().findLast((l) => l.model === MESH && l.outcome === 'ok')
       ?.callId, costUsd: spentUsd(paid) };
-  fs.writeFileSync(at.raw, got.content);
+  writeAtomic(at.raw, got.content);
   fs.writeFileSync(at.meta, JSON.stringify(meta, null, 1));
   return meta;
 }

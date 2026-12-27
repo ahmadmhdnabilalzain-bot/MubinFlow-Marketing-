@@ -7,6 +7,7 @@ import { bookFromFolder, briefWith, confirmFact, keepReading, liveFacts,
   liveWishes, readBook, removeLine, wishContext }
   from './lib/client-wishes.mjs';
 import { lessonContext } from './lib/lesson-context.mjs';
+import { readComment } from './lib/comment-reading.mjs';
 import { judgeWishes, refuseByWishes, wishFaults }
   from './lib/wish-checks.mjs';
 import { memory } from './lib/comment-kit.mjs';
@@ -107,7 +108,7 @@ test('the judge refuses a numbered breach and an empty answer', async () => {
   assert.match(found[0], /dancing key/);
   const none = await judgeWishes({ ask: ask('no idea'), wishes,
     piece: piece('x') });
-  assert.match(none[0], /not shown unchecked/);
+  assert.equal(none, undefined);
 });
 
 test('the judge is not paid for a piece code refuses', async () => {
@@ -131,4 +132,13 @@ test('a website order reads the open lessons of its service', () => {
   const line = lessonContext(root, 'website');
   assert.match(line, /\["Do often\.","Do once\."\]/);
   assert.equal(lessonContext(root, 'logo'), '');
+});
+
+test('a reader answer that says nothing is no reading', async () => {
+  for (const text of ['{}', '{"error":"I cannot"}',
+    '{"changes_piece":"false"}', '{"changes_piece":"no","wishes":"x"}']) {
+    await assert.rejects(readComment({ ask: ask(text), model: 'm',
+      comment: 'No more puns, please.', piece: {}, told: {} }),
+    /gave no answer/, text);
+  }
 });
