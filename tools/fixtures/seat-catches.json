@@ -65,10 +65,6 @@
    1,
    "a talk seat: no words is an unanswered ask, held on the clock"
   ],
-  "tools/lib/lift-ask.mjs": [
-   1,
-   "asked again on its own clock, counted on its row"
-  ],
   "tools/lib/make-read.mjs": [
    1,
    "queueing client questions after the read: never a failed step"

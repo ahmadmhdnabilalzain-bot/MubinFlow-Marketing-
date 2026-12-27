@@ -6,7 +6,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import { finishPost, pieceMade } from './lib/social-order-design.mjs';
-import { keptAnswer, noTry } from './lib/social-order-terms.mjs';
+import { noTry } from './lib/kept-try.mjs';
+import { keptAnswer } from './lib/social-order-terms.mjs';
 
 test('silences use up none of a kept answer', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kept-'));

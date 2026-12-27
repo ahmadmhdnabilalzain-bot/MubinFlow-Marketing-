@@ -175,7 +175,13 @@ describe.each(LANGS)("seo-geo after sign-up (%s)", (lang: Lang) => {
     expect(r.waitingFor).toBeNull();
     expect(o.done).toEqual(expect.arrayContaining(["audit-technical",
       "audit-onpage", "audit-local", "audit-geo", "change-set", "approval",
-      "handover", "monthly-report"]));
+      "handover"]));
+    // the report is of the month after the hand-over: not made in it
+    await tick(o, portsOf(), "2027-01-20", rules);
+    expect(o.done).not.toContain("monthly-report");
+    await tick(o, portsOf(), "2027-01-21", rules);
+    await tick(o, portsOf(), "2027-01-22", rules);
+    expect(o.done.filter((d) => d === "monthly-report")).toHaveLength(1);
     expect(o.set?.approval?.seat).toBe(rules.seat);
     const pack = o.pack ?? {};
     expect(Object.keys(pack)).toEqual(expect.arrayContaining([

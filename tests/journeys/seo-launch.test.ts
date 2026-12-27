@@ -32,6 +32,10 @@ import {
 import { LANGS, Trail, appHasRoute, type Lang } from "./kit";
 import { payAndStart, signUp, world } from "./world";
 
+// the pack zip is kept where the client can download it
+process.env["MARKETING_ZIPS_DIR"] = fs.mkdtempSync(path.join(
+  os.tmpdir(), "seo-zips-"));
+
 // which groups' Arabic the gate approved: the walks say, never the file
 const { gated } = vi.hoisted(() => ({ gated: [] as string[] }));
 vi.mock("../../org/client-arabic/gated.json",
@@ -169,42 +173,19 @@ const walk = (lang: Lang, approved: boolean) => async () => {
   expect(mail.filter((m) => m.kind === "preview")).toHaveLength(2);
   say(`revision round used: ${o.revised}; second preview mailed`);
   t.did("revision");
-  // 8. the client approves: hand-over and the month report
+  // 8. the client approves: hand-over; the month report waits its month
   expect(await recordSearchAct(env as never, client, order.id,
     w.h.time.iso(), { kind: "approve" })).toEqual({ ok: true });
   await runJobs(env as never, client, w.h.time.iso());
   o = (await get())!;
-  expect(o.done).toEqual(expect.arrayContaining(["handover",
-    "monthly-report"]));
+  expect(o.done).toContain("handover");
+  expect(o.done).not.toContain("monthly-report");
   expect(o.approvedBy).toBe("client");
   expect(o.zip?.paths).toEqual(expect.arrayContaining(["guide.en.md",
     "guide.ar.md", "change-set.en.md", "change-set.ar.md"]));
   say(`approved by the client; pack of ${Object.keys(o.pack ?? {}).length}`
     + ` files, zip ${o.zip?.name}`);
   t.did("approved");
-  // 9. the month report (SEO-L3): the writer is told the brief and the
-  // figures that were read. Search Console is not connected for this
-  // client, so the report says so and shows no figure; the AI-answer
-  // check put the agreed questions (one for each area) to the model.
-  const rep = asked.filter((a) => a.role === "marketing-analyst").at(-1)!;
-  expect(JSON.parse(rep.task).brief).toMatchObject({ sector: "food" });
-  expect(o.log).toContain(REPORT);
-  expect(JSON.parse(rep.task).searchConsole).toEqual({
-    state: "not-connected" });
-  expect(o.facts?.answers).toMatchObject({ state: "checked", asked: 2,
-    cap: 5 });
-  const figures = o.log.at(-1)!;
-  expect(figures).toContain("not connected");
-  expect(figures.split("\n")[0]).not.toMatch(/\d/);
-  say("month report: Search Console not connected, said plainly with no "
-    + `figure; AI-answer check ${o.facts?.answers.state === "checked"
-      ? `${o.facts.answers.asked} questions asked, named in ${
-        o.facts.answers.named}` : "not made"}`);
-  t.did("report");
-  mail = await queuedMessages(rec, client);
-  for (const m of mail) t.line(m.key, m);
-  say(`every one of ${mail.length} lines the client was sent reads in ${
-    lang}`);
   // 10. the renewal notice (SEO-L4): the runner's own step sends it
   // seven days before the period ends (2 Feb), once, to the owner
   const step = runnerSteps(w.h, w.wiring, "journey")
@@ -228,6 +209,42 @@ const walk = (lang: Lang, approved: boolean) => async () => {
     + `${early} 22 days before the end, ${ren} 7 days before it (once)`);
   expect(early).toBe(0);
   expect(ren).toBe(1);
+  // 9. the month report (SEO-L3): the writer is told the brief and the
+  // figures that were read. Search Console is not connected for this
+  // client, so the report says so and shows no figure; the AI-answer
+  // check put the agreed questions (one for each area) to the model.
+  const due = new Date((await get())!.handedAt!);
+  due.setUTCMonth(due.getUTCMonth() + 1);
+  w.clock.set(due.getTime() + 60_000);
+  await runJobs(env as never, client, w.h.time.iso());
+  await runJobs(env as never, client, w.h.time.iso());
+  o = (await get())!;
+  expect(o.done.filter((d) => d === "monthly-report")).toHaveLength(1);
+  expect((await queuedMessages(rec, client)).filter((m) =>
+    m.key.endsWith("/report"))).toHaveLength(1);
+  const rep = asked.filter((a) => a.role === "marketing-analyst").at(-1)!;
+  expect(JSON.parse(rep.task).brief).toMatchObject({ sector: "food" });
+  expect(o.log).toContain(REPORT);
+  expect(JSON.parse(rep.task).searchConsole).toEqual({
+    state: "not-connected" });
+  expect(o.facts?.answers).toMatchObject({ state: "checked", asked: 2,
+    cap: 5 });
+  const figures = o.log.at(-1)!;
+  expect(figures).toContain("not connected");
+  expect(figures.split("\n")[0]).not.toMatch(/\d/);
+  say("month report: Search Console not connected, said plainly with no "
+    + `figure; AI-answer check ${o.facts?.answers.state === "checked"
+      ? `${o.facts.answers.asked} questions asked, named in ${
+        o.facts.answers.named}` : "not made"}`);
+  t.did("report");
+  mail = await queuedMessages(rec, client);
+  // the weekly notes that fell due with the month are not this walk's:
+  // their lines still wait for gated Arabic
+  for (const m of mail.filter((x) => !x.key.includes("/weekly/"))) {
+    t.line(m.key, m);
+  }
+  say(`every one of ${mail.length} lines the client was sent reads in ${
+    lang}`);
   const watch = allOrderWatch(w.h, w.wiring)!;
   const rules = await runOrderRules({ store: w.h.ports.store,
     now: w.h.time.iso } as never, client, watch, rec as never);

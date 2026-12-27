@@ -1,7 +1,7 @@
 // A video's cover or shot sent, its answer lost: one row the host reads,
 // and "go on" buys exactly one more and the video reaches the client.
 import { describe, expect, it, vi } from "vitest";
-import { socialWorld } from "./lost-answer-social-kit";
+import { socialWorld } from "./lost-answer-social-world";
 
 vi.spyOn(console, "warn").mockImplementation(() => {});
 

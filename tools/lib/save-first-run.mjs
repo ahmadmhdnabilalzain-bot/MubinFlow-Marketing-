@@ -51,6 +51,7 @@ const image = async () => {
   standInCalls(dir);
   fileStandIn('a red jug', 'nano_banana_3');
   await withUsage({ job: 'INT-kill', step: 'card-preview', root: jobs, dir,
+    service: 'website',
     role: 'generation-specialist' }, () => makeImage({ prompt: 'a red jug',
     refs: [{ label: 'w', bytes: PNG }], planId: 'call-image',
     place: 'o1/card-1#1' }, { check: { notes: [], sections: [] } }));

@@ -37,6 +37,10 @@ import {
   world, type World,
 } from "./world";
 
+// the pack zip is kept where the client can download it
+process.env["MARKETING_ZIPS_DIR"] = mkdtempSync(path.join(
+  tmpdir(), "seo-zips-"));
+
 const RULES = { seat: "performance-lead", escalateTo: "creative-director" };
 const REPORT = "Month report. تقرير الشهر.";
 
@@ -199,13 +203,18 @@ describe("seo-geo: report, revision, next month", () => {
     say("the client's words in the new set: "
       + `${JSON.stringify(o.set).includes("title wording")}`);
     t.did("revision-run");
-    // the client approves: hand-over, then the monthly report
+    // the client approves: hand-over; the report follows its month
     expect(await recordClientAct(env as never, client, id,
       w.h.time.iso(), { kind: "approve" })).toEqual({ ok: true });
     await runJobs(env as never, client, w.h.time.iso());
     o = (await get())!;
-    expect(o.done).toEqual(expect.arrayContaining(["handover",
-      "monthly-report"]));
+    expect(o.done).toContain("handover");
+    expect(o.done).not.toContain("monthly-report");
+    w.clock.add(31 * 86_400_000);
+    await runJobs(env as never, client, w.h.time.iso());
+    await runJobs(env as never, client, w.h.time.iso());
+    o = (await get())!;
+    expect(o.done.filter((d) => d === "monthly-report")).toHaveLength(1);
     expect(o.log).toContain(REPORT);
     expect(calls.filter((c) => c === "marketing-analyst")).toHaveLength(1);
     expect(o.approvedBy).toBe("client");
@@ -215,7 +224,6 @@ describe("seo-geo: report, revision, next month", () => {
     t.did("month-1-report");
     // the next month: the client orders again (the sprint cadence);
     // the site is read again, and a report of its own follows
-    w.clock.add(30 * 86_400_000);
     const m2 = await fileOrder(w, t, site.url, 2, { client,
       start: "2027-01-20" });
     const id2 = m2.up.order.id;
@@ -230,8 +238,12 @@ describe("seo-geo: report, revision, next month", () => {
     expect(await recordClientAct(env as never, client, id2,
       w.h.time.iso(), { kind: "approve" })).toEqual({ ok: true });
     await runJobs(env as never, client, w.h.time.iso());
+    expect((await get2())?.done).not.toContain("monthly-report");
+    w.clock.add(31 * 86_400_000);
+    await runJobs(env as never, client, w.h.time.iso());
+    await runJobs(env as never, client, w.h.time.iso());
     const next = (await get2())!;
-    expect(next.done).toContain("monthly-report");
+    expect(next.done.filter((d) => d === "monthly-report")).toHaveLength(1);
     expect(next.log).toContain(REPORT);
     expect(calls.filter((c) => c === "marketing-analyst")).toHaveLength(2);
     // month one is left as it was: one report, not rewritten

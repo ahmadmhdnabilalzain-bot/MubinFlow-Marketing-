@@ -22,7 +22,7 @@ import { randomUUID } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { printOf } from './ask-print.mjs';
-import { noTry } from './social-order-terms.mjs';
+import { noTry } from './kept-try.mjs';
 import { isSilence } from './seat-silence.mjs';
 import { diedAsking, fileRow, later, refuse, released, rowOff, sentMark }
   from './paid-row.mjs';
