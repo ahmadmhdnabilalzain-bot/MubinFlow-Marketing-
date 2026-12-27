@@ -38,8 +38,6 @@ export const AUTO_STEPS: Readonly<Record<string, Words>> = {
   "website-design": say("auto.website-design"),
   "website-motion": say("auto.website-motion"),
   "website-build": say("auto.website-build"),
-  // the client's change is a build of their site again
-  "change-round": say("auto.website-build"),
   "build-match": say("auto.build-match"),
   // one client line for both checks: a new one waits on the Arabic gate
   "bar-compare": say("auto.build-match"),

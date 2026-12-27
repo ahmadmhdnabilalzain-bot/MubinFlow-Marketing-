@@ -11,6 +11,7 @@ import { loadTools, runnerSteps, runnerTick, type OrderDeps }
 import { CLIENT, freshDb, hand, host } from "./kit";
 
 export const JOB = "C-0012-J001";
+export const CHANGE_CLIENT = CLIENT;
 const was = process.env["MF_JOBS_ROOT"];
 const jobs = fs.mkdtempSync(path.join(os.tmpdir(), "cj-"));
 process.env["MF_JOBS_ROOT"] = jobs;
@@ -73,5 +74,6 @@ export async function changeWorld(makers: object = {}, flow?: unknown,
     const r = await s.list(CLIENT, "job-adjustment");
     return r.ok ? r.records.map((x) => x.record) : [];
   };
-  return { h, s, file, tick, ask, held, rounds };
+  const readOrder = () => JSON.parse(fs.readFileSync(file, "utf8"));
+  return { h, s, file, tick, ask, held, rounds, order: readOrder };
 }
