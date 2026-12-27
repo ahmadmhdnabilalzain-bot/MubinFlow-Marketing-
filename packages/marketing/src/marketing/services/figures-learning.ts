@@ -123,6 +123,23 @@ export const marketingDeclaredRow = (subject: string) =>
 /** A piece held for a part that was never made: goOn makes it again. */
 const partRow = (subject: string) => / part-missing\//.test(subject);
 
+/** How often the row was answered and came back: the round a go-on names. */
+export const marketingRound = (a: Pick<MarketingAlarm, "history">) =>
+  (a.history ?? []).filter((h) => h.answer && !h.closedAt).length;
+
+/** What an answer for a row already answered is told: the row open now,
+ * of the same matter, where there is one. */
+async function answeredRound(store: MarketingStoreOps, client: string,
+  subject: string): Promise<string> {
+  const matter = subject.slice(0, subject.lastIndexOf(" ") + 1);
+  const got = await store.list(client, "alarm", (a) =>
+    a.kind === "talk-held" && a.subject.startsWith(matter)
+    && a.subject !== subject && !a.answer && !a.closedAt);
+  const open = got.ok ? got.records[0]?.record.subject : undefined;
+  return "This row is answered already; nothing was bought."
+    + (open ? ` The open row is: ${open}` : "");
+}
+
 /** Keeps `words` on an open row, by whom and when; nothing else moves. */
 export async function marketingNoteAlarm(store: MarketingStoreOps,
   client: string, kind: MarketingAlarmKind, subject: string, at: string,
@@ -200,7 +217,7 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
   a: { kind: "action" | "reason"; words: string;
     reply?: MarketingAlarmReply | undefined; settled?: true | undefined;
     goOn?: true | undefined; forClient?: string | undefined;
-    date?: string | undefined }):
+    date?: string | undefined; round?: number | undefined }):
   /** `noted`: the words are kept on the open row and nothing else moved;
    * a caller in a transaction commits, not refuses. */
   Promise<{ ok: true; note?: string }
@@ -225,7 +242,7 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     && got.record.escalatedAt === undefined) {
     return { ok: false, why: "the alarm closed itself: its cause went away" };
   }
-  const { settled, goOn, ...answer } = a;
+  const { settled, goOn, round: saw = 0, ...answer } = a;
   const maker = got.record.subject.startsWith("maker ");
   const two = marketingHeldByTwo(got.record.subject);
   // a round's row is one of two: it also takes settled and stop
@@ -247,6 +264,18 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
       + "goOn: true (its maker runs once more); nothing was recorded" };
   }
   const no = ["stop", "do-not-send"].includes(a.reply?.do ?? "");
+  // a go-on answers one row of one round; a stop may still be followed
+  const paid = marketingNeedsGoOn(got.record);
+  if (paid && got.record.answer !== undefined
+    && got.record.answer.reply === undefined) {
+    return { ok: false, why: await answeredRound(store, client, subject) };
+  }
+  // a go-on carries the round it saw: an older sight of the row buys nothing
+  if (paid && goOn && saw !== marketingRound(got.record)) {
+    return { ok: false, why: "The row has changed since it was read; "
+      + "nothing was bought. Read it and answer again with round: "
+      + `${marketingRound(got.record)}.` };
+  }
   // a stop on a held piece is an answer: taken once, and not asked again
   const stop = listed && no && !goOn && !settled;
   if (listed && !stop && (!goOn || no)) {

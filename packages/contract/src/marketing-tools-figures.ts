@@ -34,6 +34,8 @@ export const MarketingAlarmAnswerInput = z.strictObject({
     goOn: z.literal(true).optional(),
     /** A "new date" row: the date the post goes out, after now. */
     date: Timestamp.optional(),
+    /** The row's round as it was read, for a go-on on a row come back. */
+    round: z.int().min(0).optional(),
   }),
 });
 export type MarketingAlarmAnswerInput =

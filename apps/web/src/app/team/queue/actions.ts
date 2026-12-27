@@ -47,7 +47,7 @@ export async function film(f: FormData) {
 export async function release(f: FormData) {
   const seat = await requireTeam();
   const done = await buyNewTake(seat, String(f.get("client") ?? ""),
-    String(f.get("subject") ?? ""));
+    String(f.get("subject") ?? ""), Number(f.get("round") ?? 0));
   redirect(`/team/queue?${done === "allowed" ? "r=ok"
     : done === "closed" ? "e=month-closed" : "e=failed"}`);
 }

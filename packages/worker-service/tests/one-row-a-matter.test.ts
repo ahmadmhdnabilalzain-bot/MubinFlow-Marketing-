@@ -3,7 +3,7 @@
 // answered and the newest reason. Never a second row.
 import { describe, expect, it } from "vitest";
 import {
-  marketingAnswerAlarm, marketingMemoryStore,
+  marketingAnswerAlarm, marketingMemoryStore, marketingRound,
 } from "@payroll/marketing/marketing";
 import { carried, holdRun } from "../src/order-held";
 import type { OrderRecord } from "../src/order-kind";
@@ -28,7 +28,8 @@ function world() {
     const [row] = await rows();
     expect(await marketingAnswerAlarm(store, C, "talk-held", row!.subject,
       at(day), "account-manager", { kind: "action", words: "Go on.",
-        goOn: true })).toEqual({ ok: true });
+        // the round of the row as it is read
+        goOn: true, round: marketingRound(row!) })).toEqual({ ok: true });
     await carried(e, C, rec, at(day), async () => undefined,
       async () => undefined);
   };
