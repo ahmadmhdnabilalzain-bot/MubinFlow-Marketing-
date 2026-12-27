@@ -6,7 +6,6 @@
 import { wakeMet } from './page-met-wait.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
-import { paidDirFor } from './paid-jobs.mjs';
 import { withFile } from './file-lock.mjs';
 import { reopenAny } from '../talk-reopen.mjs';
 import { changeRows, heldDirs, openRows, teamRoot }
@@ -248,8 +247,11 @@ export async function releaseRow(orderFile, job, said, seats) {
   refuseAnswered(orderFile, job, said);
   if (!said.clock) wakeMet(orderFile, matter);
   // a paid send with no answer: the release lets one more go
-  const sent = matter?.startsWith('paid:')
-    && releaseSend(orderFile, job, matter);
+  const paid = matter?.startsWith('paid:')
+    ? releaseSend(orderFile, job, matter, said.answer) : undefined;
+  // an answer already acted on frees nothing and touches no row
+  if (paid && said.answer && !paid.let) return false;
+  const sent = paid?.found;
   const mine = openRows(orderFile, job).filter((r) => r.matter === matter);
   const verdicts = mine.filter((r) => r.verdict).map((r) => r.verdict);
   // a person's release of spent makes gives one more (paid-pictures.mjs)
@@ -308,4 +310,5 @@ export async function releaseRow(orderFile, job, said, seats) {
     if (stillHeld) return { ...r, at: new Date().toISOString() };
     return said.clock && r.open ? r : rowAfter(dirs, matter, r);
   });
+  return undefined;
 }

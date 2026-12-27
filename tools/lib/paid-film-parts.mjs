@@ -40,8 +40,10 @@ function taken({ dir, key }) {
 }
 
 /** `how`: 'released?' (was the door's own row answered), 'free' (release
- * what is held) or 'drop' (close its rows and buy nothing). */
-export async function filmParts({ folder, job, id, how }) {
+ * what is held) or 'drop' (close its rows and buy nothing). `answer`
+ * names the answer being acted on: it frees each send once, however
+ * often it is acted on. */
+export async function filmParts({ folder, job, id, how, answer }) {
   const all = held({ folder, job, id });
   if (how === 'released?') {
     return all.some(({ rec }) => rec.released && !rec.acted);
@@ -49,11 +51,17 @@ export async function filmParts({ folder, job, id, how }) {
   for (const one of all) {
     const matter = `paid:${one.key}`;
     const open = !one.rec.job && !one.rec.saved;
-    if (!open) continue;
+    // already freed by this answer: what has happened since keeps its row
+    if (!open || how === 'free' && answer && one.rec.freedBy === answer) {
+      continue;
+    }
     // the one release every paid row has: one more take, its row closed
     if (how === 'free') {
-      await releaseRow(path.join(one.rec.home.dir, 'order.json'), job,
-        { matter, words: 'go on: the piece\'s row', by: 'account-manager' });
+      const freed = await releaseRow(path.join(one.rec.home.dir,
+        'order.json'), job, { matter, words: 'go on: the piece\'s row',
+        by: 'account-manager', answer });
+      // another run has it, or had it: its row is that run's to close
+      if (freed === false) continue;
       taken(one);
     }
     rowGoneIn(one.rec.home.dir, matter);

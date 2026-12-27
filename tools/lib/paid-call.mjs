@@ -53,16 +53,21 @@ const freed = (matter, at = home()) => at && rowGoneIn(at.dir, matter);
 /** A person's release, whatever held the send: exactly one more may go,
  * and if that one fails too it is held again. A job already sent is only
  * looked at, so there is nothing to release. */
-export function releasePaid(matter, dir = paidJobsDir()) {
+/** True where this call let one more send go. With `answer`, the record
+ * keeps it through every send: the same answer lets no second one go. */
+export function releasePaid(matter, dir = paidJobsDir(), answer) {
   const open = claim(dir, matter.replace(/^paid:/, ''));
   try {
     const rec = open.rec;
-    if (rec && !rec.job && !rec.saved) {
-      // whose it is stays on the record: it is found by it, take and all
-      const { home: of, how, place, piece, placed, asked } = rec;
-      open.put({ home: of, how, place, piece, placed, asked,
-        released: true, failed: MOST_FAILED - 1 });
-    }
+    if (!rec || rec.job || rec.saved
+      || answer && rec.freedBy === answer) return false;
+    // whose it is stays on the record: it is found by it, take and all
+    const { home: of, how, place, piece, placed, asked } = rec;
+    const freedBy = answer ?? rec.freedBy;
+    open.put({ home: of, how, place, piece, placed, asked,
+      ...(freedBy && { freedBy }), released: true,
+      failed: MOST_FAILED - 1 });
+    return true;
   } finally {
     open.done();
   }
@@ -301,6 +306,7 @@ export async function paidCall({ jobs, key, piece, limit = 900_000,
       // death before the file, or a second run, finds it there
       ...((placeNow() || x.placed) && { placed: true }),
       piece, ...(placeUnder() && { place: placeUnder() }),
+      ...(open.rec?.freedBy && { freedBy: open.rec.freedBy }),
       ...(x.asked && { asked: x.asked }), ...next });
     const got = await ordered({ ...x, now, open: { ...open, put }, record,
       matter: `paid:${key}`, row });

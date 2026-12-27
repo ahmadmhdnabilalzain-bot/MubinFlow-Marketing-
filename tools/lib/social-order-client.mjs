@@ -37,7 +37,7 @@ export function clientSeams(k) {
   } = k;
   return {
     // what the paid door holds for this film goes by the piece's own row
-    async parts(c, o, id, how) {
+    async parts(c, o, id, how, answer) {
       const at = { folder: jobDir(jobsRoot, jobOf(o)), job: jobOf(o), id };
       // the row's go-on also reopens the judge's talk on this picture
       if (how === 'free') await freeTalk(at);
@@ -45,7 +45,7 @@ export function clientSeams(k) {
         coverTalk(at);
         return true;
       }
-      return filmParts({ ...at, how });
+      return filmParts({ ...at, how, answer });
     },
     // a piece held for a missing part is made again as written: no writer
     // is asked, and what is kept and paid for is used again

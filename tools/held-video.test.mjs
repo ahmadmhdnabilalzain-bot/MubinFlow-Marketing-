@@ -11,7 +11,7 @@ import { heldError, heldRow } from './lib/held-row.mjs';
 const dir = () => fs.mkdtempSync(path.join(os.tmpdir(), 'held-video-'));
 const row = () => heldRow({ order: 'INT-v', matter: 'INT-v/made-0011',
   seat: 'quality-reviewer', at: '2026-12-27T00:00:00Z',
-  why: 'two pictures were lost before filing' });
+  why: "we can't tell whether 2 picture(s) were bought" });
 
 test('a film that holds its video answers with its row', async () => {
   const held = row();

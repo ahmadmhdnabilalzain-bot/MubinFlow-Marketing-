@@ -62,10 +62,10 @@ async function spentOn(k, what, row, lost, name) {
   const gate = k.d.parts.talk?.gate(row.talk);
   const ruled = gate?.order && gate.order !== row.why
     ? `; the manager ruled: ${gate.order}` : '';
-  // a picture paid for and never filed was not refused: it was lost
-  // the row names what it holds: the piece and its takes
-  const gone = lost.length ? `${lost.length} paid picture(s) lost before `
-    + `filing (${k.id}, take ${lost.join(' and ')})` : '';
+  // a take sent and nowhere to be found is not a refusal, and not known
+  // to be bought either: the row names the piece and its takes
+  const gone = lost.length ? `we can't tell whether ${lost.length} `
+    + `picture(s) were bought (${k.id}, take ${lost.join(' and ')})` : '';
   const why = row.why
     ? `${what} was refused: ${row.why}${ruled}${gone ? `; ${gone}` : ''}`
     : `${what}: ${gone || 'no take came back'}${ruled}`;
