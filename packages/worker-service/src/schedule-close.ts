@@ -7,8 +7,9 @@ const DAY = 24 * HOUR;
 
 export async function closeWhenOver(r: Run): Promise<void> {
   const pieces = await r.p.content(r.client, r.order);
-  const out = pieces.length > 0 && pieces.every((x) =>
-    r.s.sent[x.id]?.seen || spent(r.s, x.id));
+  // one with no yes is the content order's wait; its yes opens this again
+  const out = pieces.length > 0 && pieces.every((x) => !x.approval
+    && !r.s.sent[x.id] || r.s.sent[x.id]?.seen || spent(r.s, x.id));
   const told = r.s.reports.includes(r.cfg.periodStart)
     && Object.keys(r.s.sent).every((id) =>
       r.s.reported?.includes(id) ?? true);

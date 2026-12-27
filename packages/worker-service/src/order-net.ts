@@ -66,11 +66,21 @@ function shownFor(o: SocialRecord, shownAt: string | undefined,
 const social: Kind = { ...flow, held: (r, now) => {
   const o = r as unknown as SocialRecord;
   const out: Held = { stuck: [], client: null };
+  // passed and waiting its turn behind one with the client or changing
+  const asked = (o.pieces ?? []).some((p) => p.status === "waiting"
+    || p.status === "revising");
   for (const p of o.pieces ?? []) {
     if (p.status === "approved") continue;
+    if (asked && p.status === "held" && p.check === "passed") continue;
     const script = p.check === "script" && o.scripts
       && Date.parse(o.scripts.deadline) > now;
     if (script) continue;
+    if (p.check === "script" && p.scripting?.status === "open"
+      && !o.scripts) {
+      out.client = [out.client, p.scripting.openedAt].filter(Boolean)
+        .sort()[0]!;
+      continue;
+    }
     const shown = p.status === "waiting"
       ? shownFor(o, p.shownAt, now) : null;
     if (shown === "waits") continue;
@@ -117,8 +127,10 @@ const search: Kind = { ...flow,
 const schedule: Kind = { ...flow, unpaid: () => false, held: (r, now) => {
   const o = r as unknown as ScheduleState;
   const posts = Object.entries(o.planned ?? {});
-  const due = posts.some(([id, p]) => (o.sent?.[id] ? !o.sent[id].seen
-    : o.approvals?.[id]) && Date.parse(p.publishAt) > now);
+  // the publisher is given an hour past the time to say it is out
+  const due = posts.some(([id, p]) => o.sent?.[id]
+    ? !o.sent[id].seen && Date.parse(p.publishAt) + HOUR > now
+    : o.approvals?.[id] && Date.parse(p.publishAt) > now);
   if (due) return clear;
   const asked = posts.find(([id]) => !o.sent?.[id] && !o.approvals?.[id]
     && o.shownAt?.[id]);

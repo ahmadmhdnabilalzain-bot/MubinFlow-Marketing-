@@ -14,7 +14,7 @@ const IDS = ["intake", "payment", "making",
   "making-one", "preview", "reminder",
   "silence", "revising", "revised", "revision-used", "delivery", "done",
   "hold", "busy-revising", "busy-approved", "month-making", "month-ready",
-  "month-reminder", "month-silence", "month-late", "slot-moved",
+  "month-reminder", "month-silence", "month-late",
   "first-day-moved", "scripts-open", "scripts-closed", "script-returned",
   "script-approved", "script-settled", "script-ready",
   "month-making-plan", "direction-choose", "direction-reminder",
@@ -24,7 +24,8 @@ const IDS = ["intake", "payment", "making",
   "month-reminder-wait", "direction-choose-wait",
   "direction-reminder-wait", "window-changed",
   "window-changed-wait", "not-changed", "not-included",
-  "delivery-missing", "ours-changed"] as const;
+  "delivery-missing", "ours-changed", "slot-waits",
+  "slot-script-waits"] as const;
 
 const NAMES: Record<string, string> = { instagram: "Instagram",
   tiktok: "TikTok", facebook: "Facebook", linkedin: "LinkedIn",
