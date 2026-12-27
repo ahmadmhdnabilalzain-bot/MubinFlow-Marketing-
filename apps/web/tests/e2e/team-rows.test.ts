@@ -32,6 +32,19 @@ describe("an open row on the team's page", () => {
     expect(await mainText(p)).toContain("a person of the team");
     const listed = rows.filter({ hasText: "social-paper" });
     expect(await listed.innerText()).toContain("buys the piece once more");
+    // Enter in the reason box presses nothing: the first button buys
+    const box = listed.locator("input[name=words]");
+    await box.fill("Do NOT run it again, I am checking.");
+    await box.press("Enter");
+    await p.waitForTimeout(4_000);
+    expect(p.url()).not.toMatch(/[?&](r|e)=/);
+    await p.reload();
+    await mainText(p);
+    expect(await listed.innerText()).not.toContain("I am checking");
+    // only a row that gives something back says so
+    const dealtRow = rows.filter({ hasText: "picture J-3" });
+    expect(await dealtRow.innerText()).toContain("Dealt with: close");
+    expect(await dealtRow.innerText()).not.toContain("give it back");
     await listed.locator("input[name=words]").fill("Do not buy it.");
     await listed.locator("button[value=stop]").click();
     await p.waitForURL(/r=ok/, { timeout: 90_000 });

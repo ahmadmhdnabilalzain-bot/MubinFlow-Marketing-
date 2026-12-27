@@ -186,6 +186,8 @@ export function ago(at: string, now: number, lang: Lang): string {
 export const PRESSES = {
   goOn: held("Run it again"),
   settled: held("Dealt with: give it back as it was"),
+  /** Settling a row that gives nothing back. */
+  close: held("Dealt with: close the row"),
   stop: held("Stop: buy nothing"),
   "go-on": held("Let it go on"),
   remake: held("Make them again"),

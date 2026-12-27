@@ -39,6 +39,9 @@ export function OpenRows({ all, lang, client }:
 function RowAnswer({ row, lang }: { row: OpenRow; lang: Lang }) {
   if (row.presses.length === 0) return null;
   return <form action={answer} className="mt-3 flex flex-wrap gap-2">
+    {/* Enter presses a form's first button, and one here buys: a disabled
+        one first means Enter presses nothing */}
+    <button type="submit" disabled hidden aria-hidden />
     <input type="hidden" name="client" value={row.client} />
     <input type="hidden" name="subject" value={row.subject} />
     <input type="hidden" name="seen" value={row.seen} />
@@ -50,7 +53,8 @@ function RowAnswer({ row, lang }: { row: OpenRow; lang: Lang }) {
       <Input name="forClient" maxLength={600} dir="auto" /></label> : null}
     {row.presses.map((b) => <Button key={b.press} type="submit" size="sm"
       variant="secondary" name="press" value={b.press}>
-      {say(PRESSES[b.press], lang)}
+      {say(b.press === "settled" && !row.tells ? PRESSES.close
+        : PRESSES[b.press], lang)}
       {b.paid ? ` (${say(WORDS.buysOnce, lang)})` : ""}
     </Button>)}
   </form>;
