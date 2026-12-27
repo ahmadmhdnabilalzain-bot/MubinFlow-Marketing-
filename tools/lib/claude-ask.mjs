@@ -127,6 +127,9 @@ function run(model, system, content, started = () => {}) {
         status: line.api_error_status,
         type: lines.findLast((j) => j?.type === "assistant")?.error }));
     });
+    // a seat that ended before reading leaves the pipe broken: its close
+    // says what happened, and nothing else here ends with it
+    p.stdin.on("error", () => {});
     p.stdin.end(`${JSON.stringify({ type: "user", message: { role: "user",
       content } })}\n`);
   });

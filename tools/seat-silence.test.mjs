@@ -21,7 +21,7 @@ const MODEL = 'claude-sonnet-5-6';
 const root = () => tempDir('silence-');
 
 /** One claudeAsk whose command is the shell script `script`. */
-async function ask(script, cmd = 'sh') {
+async function ask(script, cmd = 'sh', screen = 'A drawing sheet.') {
   useSpawn((_c, _args, opts) => spawn(cmd, ['-c', script], opts));
   try {
     return await withUsage({ job: 'INT-silent', step: 'review',
@@ -29,7 +29,7 @@ async function ask(script, cmd = 'sh') {
       actions: ['judge:strategy'] },
     () => claudeAsk({ model: MODEL, step: 'review', channel: 'concept-judge',
       system: FRESH_SYSTEM, task: freshTask([{ id: 'a',
-        firstScreen: 'A drawing sheet.' }]) }));
+        firstScreen: screen }]) }));
   } finally {
     useSpawn(null);
     useQuietLimit();
@@ -101,6 +101,13 @@ test('a program that is not there is a failure, tried and then told',
     await assert.rejects(ask('', '/no/such/program'),
       (e) => kindOf(e) === 'failed');
   });
+
+test('a seat that ends without reading its input fails, and ends nothing '
+  + 'else', async () => {
+  // more than a pipe holds, so the write is still out when the seat ends
+  await assert.rejects(ask('exit 2', 'sh', 'A drawing sheet. '.repeat(2e4)),
+    (e) => kindOf(e) === 'failed');
+});
 
 test('silent at the paid door: two sends, then the clock, one buy',
   async () => {
