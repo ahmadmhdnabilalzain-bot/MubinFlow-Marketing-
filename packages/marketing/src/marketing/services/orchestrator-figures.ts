@@ -4,7 +4,8 @@
 // one task each, made once, and closed when the record says it is done.
 import { marketingAskedMatter, marketingAskedTodo } from "./asked-client";
 import { createHash } from "node:crypto";
-import { marketingAlarmKey, type MarketingAlarm } from "@payroll/contract";
+import { marketingAlarmKey, type MarketingAlarm }
+  from "@payroll/contract";
 import {
   marketingIsoWeekOf, type MarketingStep,
 } from "@payroll/engine/marketing";
@@ -22,23 +23,46 @@ const day = (iso: string) =>
 /** A step key is a task key of 80 at most; an asking adds `-askN`. */
 const KEY_ROOM = 72;
 
-/** The step key of an alarm: its key made safe. A longer one keeps its
- * start and ends in a hash of the whole name, so no two rows share one. */
-export const marketingAlarmStepKey = (a: Pick<MarketingAlarm,
-  "kind" | "subject" | "askings" | "history">) => {
-  const name = marketingAlarmKey(a);
-  // opened again after it was closed: a step of its own, told anew
+type Keyed = Pick<MarketingAlarm,
+  "kind" | "subject" | "askings" | "history">;
+
+const safe = (x: string) => x.replace(/[^A-Za-z0-9]+/g, "-")
+  .replace(/-$/, "");
+
+/** Opened again after it was closed, or asked again: each is a new matter
+ * for its owner, with a step of its own. */
+const tailOf = (a: Keyed) => {
   const opened = a.history?.filter((h) => h.closedAt !== undefined).length;
-  // asked again is a new matter for its owner
-  const tail = (opened ? `-o${opened}` : "")
+  return (opened ? `-o${opened}` : "")
     + (a.askings?.length ? `-a${a.askings.length}` : "");
-  const safe = `alarm-${name}`.replace(/[^A-Za-z0-9]+/g, "-")
-    .replace(/-$/, "");
-  if (safe.length + tail.length <= KEY_ROOM) return safe + tail;
-  const hash = createHash("sha256").update(name).digest("hex").slice(0, 12);
-  const head = safe.slice(0, KEY_ROOM - tail.length - hash.length - 1);
-  return `${head.replace(/-$/, "")}-${hash}${tail}`;
 };
+
+/** The step key of an alarm. A name that cannot be written as it is, or is
+ * too long, ends in a hash of the whole name, so no two rows share one. */
+export const marketingAlarmStepKey = (a: Keyed) => {
+  const tail = tailOf(a), head = `alarm-${a.kind}-${safe(a.subject)}`;
+  if (safe(a.subject) === a.subject && head.length + tail.length
+    <= KEY_ROOM) return head + tail;
+  const hash = createHash("sha256").update(marketingAlarmKey(a))
+    .digest("hex").slice(0, 12);
+  const cut = head.slice(0, KEY_ROOM - tail.length - hash.length - 1);
+  return `${cut.replace(/-$/, "")}-${hash}${tail}`;
+};
+
+/** The form stored before: the name made safe and cut. */
+const storedKey = (a: Keyed) =>
+  safe(`alarm-${marketingAlarmKey(a)}`).slice(0, 74).replace(/-$/, "")
+    + tailOf(a);
+
+/** The row of `rows` a step key speaks of: by its key now, else by the
+ * form stored before, where only one row had that form. */
+export function marketingAlarmOfStep<T extends Keyed>(rows: readonly T[],
+  key: string | undefined): T | undefined {
+  const now = rows.find((a) => marketingKeyOf(marketingAlarmStepKey(a), key));
+  if (now) return now;
+  const then = rows.filter((a) => marketingKeyOf(storedKey(a), key));
+  return then.length === 1 ? then[0] : undefined;
+}
 
 /** The ISO week before the one that holds `at`. */
 export function marketingWeekBefore(at: string): string {
@@ -63,11 +87,19 @@ export async function marketingFigureSteps(ops: MarketingStoreOps,
   const made = await ops.list(client, "task", (t) =>
     t.artifact === "escalation" && marketingAlarmTask(t));
   if (!made.ok) return out;
-  for (const { record: a } of alarms.ok ? alarms.records : []) {
+  const open = alarms.ok ? alarms.records.map((x) => x.record) : [];
+  for (const a of open) {
     // told not to send: the client waits and nobody is asked; a lost
     // take waits for a person, never for an agent
     if (a.waits || marketingRunRow(a.subject)) continue;
-    let key = marketingAlarmStepKey(a);
+    // a step already made under the form stored before is that step
+    const before = made.records.find((t) =>
+      marketingAlarmOfStep(open, t.record.key) === a);
+    let key = before?.record.key?.replace(/-ask\d+$/, "")
+      ?? marketingAlarmStepKey(a);
+    // a held reply is never sent up: past its deadline it is a person's,
+    // no agent is asked again and the row stays open for them
+    if (a.draft && now >= a.answerBy) continue;
     if (a.draft) {
       const n = await marketingAskDue(ops, client, key, now);
       if (n === null) continue;
@@ -109,9 +141,9 @@ export async function marketingFigureTodo(ops: MarketingStoreOps,
   }
   if (s.artifact !== "escalation" || s.key === undefined
     || !s.key.startsWith("alarm-")) return undefined;
-  const l = await ops.list(client, "alarm", (a) =>
-    marketingKeyOf(marketingAlarmStepKey(a), s.key));
-  const a = l.ok ? l.records[0]?.record : undefined;
+  const l = await ops.list(client, "alarm");
+  const a = l.ok ? marketingAlarmOfStep(l.records.map((x) => x.record),
+    s.key) : undefined;
   if (!a) return undefined;
   if (a.draft) return marketingReplyTodo(a);
   const up = a.escalatedAt === undefined ? ""

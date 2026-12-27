@@ -10,6 +10,7 @@ import type { QueueItem } from "../../server/team/queue";
 import type { TeamPerson } from "../../server/team/access";
 import { Button, Card, Field, Status, Textarea } from "../app";
 import { Submit } from "../client/submit";
+import { Film } from "./film";
 
 const TONE = { open: "warn", taken: "info", done: "ok",
   released: "neutral" } as const;
@@ -34,12 +35,13 @@ function Moves({ i, me, lang, from }: { i: QueueItem; me: TeamPerson;
     <input type="hidden" name="id" value={i.id} />
     <input type="hidden" name="at" value={i.at} />
     <input type="hidden" name="from" value={from} />
-    {free ? <Field id={field} label={say(WORDS.note, lang)}>
+    {free && !i.film ? <Field id={field} label={say(WORDS.note, lang)}>
       <Textarea name="note" dir="auto" maxLength={500} /></Field> : null}
     <div className="flex flex-wrap gap-2">
       {!i.takenBy ? <Submit name="move" value="take">
         {say(WORDS.take, lang)}</Submit> : null}
-      {free ? <Submit name="move" value="done" variant="secondary">
+      {free && !i.film ? <Submit name="move" value="done"
+        variant="secondary">
         {say(WORDS.done, lang)}</Submit> : null}
       {i.takenBy && (mine || me.owner) ? <Submit name="move"
         value="give-back" variant="quiet">{say(WORDS.giveBack, lang)}
@@ -66,6 +68,7 @@ export function Item({ i, me, lang, from, open, children }: {
         <li key={r} dir="auto" className="break-words">{r}</li>)}</ul>
     </div> : null}
     {children}
+    {i.film && live ? <Film i={i} lang={lang} /> : null}
     {open ? null : <Button asChild variant="quiet" size="sm"
       className="-ms-3 mt-2"><Link data-testid="open-item"
         href={`/team/queue/item?id=${encodeURIComponent(i.id)}`}>

@@ -7,7 +7,9 @@ export * from "./settings";
 export * from "./sync";
 export * from "./arabic";
 export * from "./toolhost";
-export { marketingAttentionHoldOf } from "./toolhost-review";
+export {
+  marketingAttentionHoldOf, marketingUnpassedFilms,
+} from "./toolhost-review";
 export * from "./toolhost-parts-types";
 export * from "./make-attempts";
 export * from "./make-attempts-store";
@@ -123,6 +125,8 @@ export * from "./creator-score";
 export * from "./creator-store";
 export * from "./lesson-concept";
 export * from "./shown-options";
+export * from "./film-watch";
+export * from "./film-watch-record";
 export * from "./lesson-store";
 export * from "./lesson-match";
 export * from "./orchestrator-lesson";
@@ -176,6 +180,8 @@ export * from "./scene-chat";
 export * from "./help-ticket";
 export * from "./support-entry";
 export * from "./support-answer";
+export * from "./operator-books";
+export * from "./own-order";
 export * from "./talks-held";
 export * from "./talks-read";
 export * from "./standing-row";

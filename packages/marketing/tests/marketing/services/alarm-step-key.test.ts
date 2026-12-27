@@ -69,8 +69,20 @@ describe("the step key of a row", () => {
     expect(await w.tasks()).toEqual([true, true]);
   });
 
-  it("is left as it was for a short name", async () => {
-    const w = await world(1, ["talk J1/x"]);
-    expect(w.keys).toEqual(["alarm-talk-held-talk-J1-x-o1"]);
+  it("is the name itself where nothing of it has to change", async () => {
+    const w = await world(1, ["talk-J1"]);
+    expect(w.keys).toEqual(["alarm-talk-held-talk-J1-o1"]);
+  });
+
+  it.each([["a b", "a-b"], ["صورة المحل", "صورة المطعم"]])(
+    "is not shared by %s and %s", async (one, two) => {
+      const w = await world(0, [one, two]);
+      expect(new Set(w.keys).size).toBe(2);
+      expect(await w.tasks()).toEqual([true, true]);
+    });
+
+  it("is not made twice for one name", async () => {
+    const w = await world(0, [LONG, LONG]);
+    expect(w.keys).toHaveLength(1);
   });
 });

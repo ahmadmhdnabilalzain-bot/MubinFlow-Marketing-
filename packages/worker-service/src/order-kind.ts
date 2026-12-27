@@ -17,10 +17,14 @@ export type OrderRecord = {
   ahead?: string[];
   /** Who the order waits for, and why; absent while it works. */
   waiting?: Waiting;
+  /** A pick may still be changed until then (4rn): the order waits. */
+  until?: string;
   /** The alarm a held run waits on; absent: not held. */
   held?: { alarm: string; matter: string; clock?: boolean;
     since?: string; tries?: number; woken?: boolean; stopped?: boolean;
-    said?: string }[];
+    said?: string;
+    /** Released by a "go on": held again, its row opens again. */
+    released?: boolean }[];
   /** Closed by the scheduler after 30 silent days: no step runs. */
   closed?: boolean;
 };
