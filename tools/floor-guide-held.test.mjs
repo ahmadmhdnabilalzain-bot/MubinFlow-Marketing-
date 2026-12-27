@@ -14,37 +14,18 @@ import { orderRows } from './lib/held-rows.mjs';
 import { releasePiece } from './lib/social-held.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
-const KIT = pathToFileURL(path.join(ROOT,
-  'packages/marketing/tests/marketing/floor-guide-kit.ts')).href;
+const SEATS = path.join(ROOT, 'tools/lib/floor-seats-testkit.mts');
 const JOB = 'INT-floor-held';
-
-/** The checker says nothing from its call number `QUIET` on; it refuses
- * one guideline once. */
-const SEATS = `globalThis.__dirname = ${JSON.stringify(path.join(ROOT,
-  'packages/marketing/tests/marketing'))};
-const kit = await import(${JSON.stringify(KIT)});
-export const root = () => kit.floorRoot();
-export function floorSeats() {
-  const sites = kit.studyOf(process.env.FG_ROOT).sites;
-  return { writer: kit.writerOn(() => JSON.stringify(kit.goodDraft(sites))),
-    checker: kit.checkerOn((n, k) => n >= Number(process.env.QUIET) ? ''
-      : kit.verdicts(k.prompt, k.prompt.includes('general-colour')
-        ? { 'general-type': 'no site shows that size' } : {})),
-    ruler: kit.rulerOn() };
-}
-`;
 
 async function world() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'floor-held-'));
-  const seats = path.join(dir, 'seats.mts');
-  fs.writeFileSync(seats, SEATS);
   const jobs = path.join(dir, 'jobs');
   const order = path.join(jobs, JOB, 'order.json');
   fs.mkdirSync(path.dirname(order), { recursive: true });
   fs.writeFileSync(order, JSON.stringify({ jobNumber: JOB }));
-  const floor = (await import(pathToFileURL(seats).href)).root();
+  const floor = (await import(pathToFileURL(SEATS).href)).root();
   const run = (quiet) => spawnSync(process.execPath, ['--import', 'tsx',
-    'tools/floor-guidelines.mjs', '--members', seats, '--root', floor,
+    'tools/floor-guidelines.mjs', '--members', SEATS, '--root', floor,
     '--parts-dir', path.join(dir, 'parts'), '--job', JOB], { cwd: ROOT,
     encoding: 'utf8', env: { ...process.env, MF_JOBS_ROOT: jobs,
       FG_ROOT: floor, ANTHROPIC_BASE_URL: 'http://127.0.0.1:9',

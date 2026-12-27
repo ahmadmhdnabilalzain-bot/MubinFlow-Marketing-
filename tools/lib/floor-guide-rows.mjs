@@ -3,9 +3,11 @@
 // row in the job's folder: an order's run reads it and runs the step
 // again on its clock, else the runner reads it (job-rows-step.ts); either
 // way the account manager is told. A run that ends the talk takes it away.
+// With no order, a person's go-on starts the one new run here.
 import fs from 'node:fs';
 import path from 'node:path';
 import { withFile } from './file-lock.mjs';
+import { runFloor } from './floor-preflight.mjs';
 import { heldList, writeList } from './held-list.mjs';
 import { heldRow } from './held-row.mjs';
 import { teamRoot } from './held-rows.mjs';
@@ -49,4 +51,23 @@ function rowOf(job, t, m) {
       + `${silent ? ', who gave no words' : `: ${last?.text}`}. Run `
       + 'floor-guidelines again for it to go on',
     at: new Date().toISOString(), ...(silent && { clock: true }) });
+}
+
+/** The one new run a go-on starts: the rehearsal (free) a live run asks
+ * for, then the run. One that stops without filing a row files why. */
+export async function floorGoOn(job, run = runFloor) {
+  let r = await run(['--rehearse']);
+  if (r.code === 0) r = await run(['--job', job]);
+  if (r.code === 0) return;
+  const root = teamRoot();
+  const file = path.join(peopleOf(root, job), 'held.json');
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  withFile(file, () => {
+    const rows = heldList(file, job) ?? [];
+    if (rows.some((x) => x.matter.startsWith(MATTER))) return;
+    writeList(file, [...rows, heldRow({ order: job, matter: `${MATTER}run`,
+      seat: 'web-developer', at: new Date().toISOString(),
+      why: `floor-guidelines of ${job} did not run after the go-on: ${
+        r.out.trim().split('\n').at(-1)?.slice(0, 160)}` })]);
+  });
 }

@@ -34,6 +34,10 @@ export const KINDS: Record<string, L> = {
     + "asked again. Read the draft and answer it",
     "رد على عميل ينتظر شخصاً ولن يُسأل أي وكيل مرة أخرى. اقرأوا "
     + "المسودة وأجيبوا"),
+  "row-waits": l("A matter is still unanswered a day after it went to "
+    + "the operations manager. Read it and answer it",
+    "مسألة لم يُجب عنها بعد يوم من رفعها إلى مدير العمليات. اقرأوها "
+    + "وأجيبوا عنها"),
   "read-back-waiting": l("A paid website order waits for the page "
     + "that reads its brief back to the client. Make that page",
     "طلب موقع مدفوع ينتظر صفحة تعيد قراءة موجزه على العميل. أعدوا "

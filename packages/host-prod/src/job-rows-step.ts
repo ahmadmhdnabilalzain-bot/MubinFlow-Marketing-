@@ -16,6 +16,9 @@ import type { RunnerStep } from "./runner-steps";
 type Row = { kind?: string; order?: string | null; matter?: string;
   why?: string; at?: string };
 type Env = Record<string, string | undefined>;
+/** The floor-guidelines command, as `floor-preflight.mjs` runs it. */
+export type FloorRun = (args: string[]) =>
+  Promise<{ code: number; out: string }>;
 
 const REPO = path.resolve(import.meta.dirname, "../../..");
 
@@ -97,7 +100,7 @@ type Release = (dir: string, job: string, said: { matter: string;
  * is closed with it, so no later pass releases (or buys) again. A "do
  * not" releases nothing. */
 async function carry(h: ProdHost, client: string, subject: string,
-  dir: string, job: string, matter: string) {
+  dir: string, job: string, matter: string, floorRun?: FloorRun) {
   const got = await h.ports.store.get(client, "alarm",
     `talk-held/${subject}`);
   if (!got.ok) return;
@@ -111,12 +114,18 @@ async function carry(h: ProdHost, client: string, subject: string,
   const w = await h.ports.store.replace(client, "alarm",
     { ...got.record, closedAt: h.time.iso() }, got.version);
   if (!w.ok) throw new Error(w.message);
+  // no order runs a floor talk of such a folder again: the go-on does
+  if (!matter.startsWith("floor-guide/")) return;
+  const { floorGoOn } = await import(path.join(REPO,
+    "tools/lib/floor-guide-rows.mjs")) as
+    { floorGoOn: (job: string, run?: FloorRun) => Promise<void> };
+  await floorGoOn(job, floorRun);
 }
 
 /** Raises each row's alarm; their subjects go into `live`. A list that
  * cannot be read keeps what it told: its prefix goes into `live`. */
 async function tell(h: ProdHost, root: string, file: string,
-  live: Set<string>) {
+  live: Set<string>, floorRun?: FloorRun) {
   const client = clientOf(file), open = await unreadOf(h, client, file);
   let rows: Row[];
   try { rows = rowsIn(path.join(root, file)); } catch (e) {
@@ -147,7 +156,7 @@ async function tell(h: ProdHost, root: string, file: string,
       ownOrderClient(job) !== undefined), r.at, r.order ?? undefined);
     if (r.order && r.matter) {
       await carry(h, owner, subject, folderOf(path.join(root, file)),
-        r.order, r.matter);
+        r.order, r.matter, floorRun);
     }
   }
 }
@@ -172,7 +181,8 @@ async function closeGone(h: ProdHost, live: Set<string>) {
   }
 }
 
-export function jobRowsStep(h: ProdHost, env: Env = process.env): RunnerStep {
+export function jobRowsStep(h: ProdHost, env: Env = process.env,
+  floorRun?: FloorRun): RunnerStep {
   return { id: "job-rows", everyMs: 10 * 60_000, run: async () => {
     const root = jobsRoot(env);
     const failed: string[] = [];
@@ -185,7 +195,7 @@ export function jobRowsStep(h: ProdHost, env: Env = process.env): RunnerStep {
     }
     // one list that fails silences no other
     for (const file of lists(root)) {
-      await tell(h, root, file, live).catch((e) => {
+      await tell(h, root, file, live, floorRun).catch((e) => {
         live.add(rowsPrefix(file)).add(prefixOf(file));
         failed.push(`${file}: ${String((e as Error)?.message ?? e)}`);
       });
