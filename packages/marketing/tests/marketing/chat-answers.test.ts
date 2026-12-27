@@ -142,7 +142,8 @@ describe("a round filed before the chat save failed", () => {
     let n = 0;
     const agent = async () => turns[Math.min(n++, 1)]!;
     const chat = marketingAdjustChat({ ports: w.ports, agent,
-      answers: () => ids, rounds: route === "request" ? 0 : undefined });
+      answers: () => ids,
+      ...(route === "request" ? { rounds: 0 } : {}) });
     const down = failing(w.store, "adjust-chat");
     await chat.reply(C, w.job, "make the number larger", ME);
     ids = ["website/m2"];
