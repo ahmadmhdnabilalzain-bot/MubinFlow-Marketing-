@@ -17,7 +17,7 @@ import { ownerSiteGate, type OwnerSiteFile } from "./owner-site";
 import { assumptionReopens } from "./reopens";
 import { socialBookPorts } from "./social-ports";
 import { holdOrders } from "./outside-tools";
-import { readBlocked, tellTeam } from "./stopped";
+import { readBlocked, tellTeam, walkEnded } from "./stopped";
 import { studyJobs } from "./study";
 import { planHeld } from "./plan-held";
 
@@ -89,8 +89,9 @@ export function serviceHost(h: ProdHost, site?: OwnerSiteFile):
         "../../../tools/lib/paid-answers.mjs");
       const w = await command(() =>
         o.runClient({ client: r.client, period: r.period }));
-      return w.ok ? { ok: true, walk: w.walk }
-        : { ok: false, message: w.message };
+      if (!w.ok) return { ok: false, message: w.message };
+      await walkEnded(h, r.client);
+      return { ok: true, walk: w.walk };
     },
     unreadable: (client, why) => readBlocked(h, client, why),
     overdue: (client, id, message) =>

@@ -218,11 +218,14 @@ const NOTIFY = await import(new URL('../packages/notify/src/words.ts',
 // terms; the TypeScript senders cannot call the gate, so this scan is
 // the check that a sent text is one the gate would pass
 test('the order mail texts keep the owner terms, in both languages', () => {
+  const post = { en: 'your post for 4 Jan 2027 on Instagram',
+    ar: 'your post for 4 Jan 2027 on Instagram' };
   const words = [TXT.linkAccounts(['Instagram', 'Facebook']),
     TXT.payFirst(), TXT.calendarReady(6, '2027-01-03'),
-    TXT.silenceReminder('post-2', '2027-01-05'),
-    TXT.posted('post-2', '2027-01-04 10:00'),
-    TXT.held('post-2', 'the account was not linked'),
+    TXT.posted('2027-01-04', 'instagram'),
+    TXT.held(post, 'it did not pass our checks'),
+    TXT.postYourself(post), TXT.slotMoved(post, '2027-01-05 10:00'),
+    TXT.partly(post, 'instagram', 'facebook'),
     TXT.campaignAsk(50, 5), TXT.campaignNear(150, 250),
     TXT.campaignStopped(250),
     TXT.report({ from: '2027-01-01', to: '2027-01-31' },

@@ -3,9 +3,9 @@
 // tries and a clock step that keeps failing
 // are alerted to our team once, with the reason; and a client who waits
 // for the work reads that we are on it, never that it goes on.
-import { marketingClientLine } from "@payroll/contract";
 import { marketingPeriodAt } from "@payroll/marketing/marketing";
-import { queueClientMessage } from "@payroll/marketing-worker-service";
+import { delayed, delayMatter, delayPassed }
+  from "@payroll/marketing-worker-service";
 import type { Unit } from "@payroll/marketing-queue";
 import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
@@ -25,12 +25,16 @@ export async function tellTeam(h: ProdHost, id: string, client: string | null,
     client, subject, message, raisedAt: h.time.iso(), sends: {} });
 }
 
-/** One message for each `key`, in the client's own message store. */
-async function tellClient(h: ProdHost, client: string, key: string) {
-  const line = marketingClientLine("order.looking-into-it");
-  await queueClientMessage({ host: serviceHost(h),
-    records: pgRecords(h.db, h.time.iso) },
-  { client, key, kind: "delay", at: h.time.iso(), ...line });
+const jobEnv = (h: ProdHost) => ({ host: serviceHost(h),
+  records: pgRecords(h.db, h.time.iso) }) as never;
+
+/** Work of ours that stopped: the client's line is chosen where every
+ * delay line is. */
+async function tellClient(h: ProdHost, client: string, job: string,
+  key: string) {
+  await delayed(jobEnv(h), client, {
+    matter: delayMatter(job, ""), at: h.time.iso(),
+    team: true, key });
 }
 
 type Tries = { n: number; since: number };
@@ -65,11 +69,20 @@ const overdue = async (h: ProdHost, client: string, t: Tries) =>
   t.n >= STUCK_TRIES && h.time.ms() - t.since >= STUCK_AFTER_MS
   && await expectsWork(h, client);
 
+/** A walk has run to its end: a stop the client was told of is over. */
+export async function walkEnded(h: ProdHost, client: string) {
+  for (const job of ["stopped-scope", "stopped-read"]) {
+    await delayPassed(jobEnv(h), client, delayMatter(job, ""),
+      h.time.iso());
+  }
+}
+
 /** Why a walk must not place a run: no scope is stored for the period,
  * so every run would fail. Null when it may walk. */
 export async function walkBlocked(h: ProdHost, client: string,
   period: string): Promise<string | null> {
   if ((await h.ports.store.get(client, "scope", period)).ok) {
+    // the block is lifted; nothing has run yet, so nothing is said
     await pgRecords(h.db, h.time.iso).put("stuck-walk", client, { n: 0 });
     return null;
   }
@@ -81,7 +94,8 @@ export async function walkBlocked(h: ProdHost, client: string,
       "no scope",
       `No work runs for ${client}: no scope is stored for ${period} `
       + `after ${t.n} tries. The set-up of this client needs a look.`);
-    await tellClient(h, client, `stopped/no-scope/${t.since}`);
+    await tellClient(h, client, "stopped-scope",
+      `stopped/no-scope/${t.since}`);
   }
   return why;
 }
@@ -113,7 +127,11 @@ export async function readBlocked(h: ProdHost, client: string,
     "unreadable", `No work runs for ${client}: its records cannot be read `
     + `(${gone.length ? `missing: ${gone.join(", ")}` : why}) after ${t.n} `
     + "tries. The set-up of this client needs a look.");
-  await tellClient(h, client, `stopped/unreadable/${t.since}`);
+  // one who never set up and was never opened is not kept waiting by us:
+  // the set-up is theirs, and the alert above is the team's
+  if (gone.includes("switch") && gone.includes("profile")) return;
+  await tellClient(h, client, "stopped-read",
+    `stopped/unreadable/${t.since}`);
 }
 
 /** A unit that is out of tries: told once a day for each client, kind
@@ -128,7 +146,8 @@ export const unitStopped = (h: ProdHost) =>
       client, u.kind, `Work of the kind ${u.kind} for ${u.client} stopped `
       + `after its last try: ${cause}`);
     if (client && (WAITED_FOR.includes(u.kind) || /no scope/.test(cause))) {
-      await tellClient(h, client, `stopped/${u.kind}/${day}`);
+      await tellClient(h, client, `stopped-unit-${u.kind}-${day}`,
+        `stopped/${u.kind}/${day}`);
     }
   };
 

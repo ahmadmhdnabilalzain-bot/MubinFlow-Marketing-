@@ -1,5 +1,6 @@
 // What the social order's steps share: the context of one order in one
 // tick, the mail to the client, the record's save, the preview.
+import { delayMatter, delayPromise } from "./delay-lines";
 import { roundsOf, type MarketingSilenceWindow }
   from "@payroll/engine/marketing";
 import { toldAt } from "./answer-window";
@@ -119,4 +120,13 @@ export async function show(c: Ctx, p: PieceState, line?: Line) {
   delete p.told;
   delete p.from;
   await tellShown(c, p, line);
+}
+
+/** A line that says the month is being made, by when. */
+export async function tellPromise(c: Ctx, key: string, w: Words) {
+  const until = c.rec.making?.deadline
+    ?? new Date(Date.parse(c.at) + 24 * 3_600_000).toISOString();
+  await delayPromise(c.e, c.client,
+    delayMatter(`social-order:${c.order}`, "make"), until,
+    () => tell(c, key, "stage", w));
 }

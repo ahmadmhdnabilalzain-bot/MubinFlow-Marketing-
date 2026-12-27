@@ -2,14 +2,15 @@
 // a lease of its own (one holder at a time across processes), its state
 // is a record the console reads, a failure is tried again after a
 // growing wait, and the third failure goes to the auto-triage seat.
+import { delayMatter, wordsOf, delayed, delayHeld, delayPassed }
+  from "./delay-lines";
 import { closeAnswered } from "./order-held";
 import { randomUUID } from "node:crypto";
 import {
-  changeMark, recordStops, restMinutes, talkAnswered, tellStillTrying,
-  tellWithTeam, WEEK_AT, delayKey, delayOver,
+  changeMark, recordStops, restMinutes, talkAnswered, WEEK_AT,
   unchanged,
 } from "./stops";
-import { triage, wordsOf, triageKey, triageMatter }
+import { triage, triageKey, triageMatter }
   from "./triage";
 import { clearMatter, readBackMatter, freed, spendMark }
   from "./team-matter";
@@ -159,18 +160,17 @@ function settle(e: JobEnv, was: JobState | undefined, base: JobState,
 const after = (at: string, minutes: number) =>
   new Date(Date.parse(at) + minutes * 60_000).toISOString();
 
-/** The third failure is triaged; the fourth tells the client that we
- * are still trying. Later ones add nothing the client has not heard. */
+/** The third failure is triaged; each later one says how the step
+ * stands, and the one place for delay lines decides what is heard. */
 async function report(e: JobEnv, client: string, s: JobState,
   at: string) {
   if (s.failures === 3) await triage(e, client, s, at);
-  else if (s.failures === WEEK_AT && s.nextTryAt !== undefined) {
-    await tellWithTeam(e, client,
-      await delayKey(e, client, s.job, s.slot), at);
-  } else if (s.failures === 4) {
-    await tellStillTrying(e, client,
-      `${await delayKey(e, client, s.job, s.slot)}/still`, at,
-      wordsOf(s.job).en);
+  else if (s.failures > 3) {
+    const week = s.failures >= WEEK_AT;
+    await delayed(e, client, {
+      matter: delayMatter(s.job, s.slot), at, again: true,
+      what: wordsOf(s.job),
+      ...(week || !s.nextTryAt ? { team: true } : {}) });
   }
 }
 
@@ -257,7 +257,12 @@ export async function runSlot(e: JobEnv, row: JobRow, client: string,
     if (next.state === "gave-up") next.mark = await changeMark(e, client);
     await e.records.put("job-state", key(client, name), next);
     await readBackMatter(e, next, again, at);
-    if (next.state === "done") await delayOver(e, client, name, slot);
+    if (next.state === "held" && row.every === "order") {
+      await delayHeld(e, client, delayMatter(name, slot), at);
+    }
+    if (next.state === "done") {
+      await delayPassed(e, client, delayMatter(name, slot), at);
+    }
     // an order's step ran: the answered rows of its runs are over
     const order = name.split(":")[1];
     if (next.state === "done" && row.every === "order" && order) {

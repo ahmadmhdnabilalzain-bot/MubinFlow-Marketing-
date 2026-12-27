@@ -4,11 +4,11 @@
 // A piece the seat returns is made again once with its reasons, then
 // held: the agency is told why, and the seat judges it again each day
 // until it passes, when the piece is released to the client.
+import { postWords } from "./delay-late";
+import { delayed, delayMatter, delayPassed } from "./delay-lines";
 import { hoursSince } from "./social-order-rules";
-import { delayKey, delayOver, tellWithTeam } from "./stops";
-import {
-  keepStory, save, show, tell, type Ctx,
-} from "./social-order-ctx";
+import { keepStory, save, show, type Ctx, tellPromise }
+  from "./social-order-ctx";
 import { makingLine } from "./social-order-lines";
 import { closeRows, stopAsked, stoppedSince } from "./order-held";
 import {
@@ -106,19 +106,19 @@ const heldVerdict = (a: SeniorAnswer & { ok: false }): Verdict =>
 const queueKey = (c: Ctx, p: PieceState) =>
   `${c.client}/${c.order}/${p.id}/held`;
 
-const delayed = (c: Ctx, p: PieceState) =>
-  [`social-order:${c.order}`, `post:${p.id}`] as const;
+const postMatter = (c: Ctx, p: PieceState) =>
+  delayMatter(`social-order:${c.order}`, `post:${p.id}`);
 
 /** The piece came, or will not: its delay matter is over. */
 export const holdOver = (c: Ctx, p: PieceState) =>
-  delayOver(c.e, c.client, ...delayed(c, p));
+  delayPassed(c.e, c.client, postMatter(c, p), c.at);
 
-/** The client is told of the delay once, with no time promised. A
+/** The client is told of the held post once, with no time promised. A
  * talk's hold has its alarm; any other hold's reasons go on the
  * agency's queue. */
 export async function tellHold(c: Ctx, p: PieceState) {
-  await tellWithTeam(c.e, c.client,
-    await delayKey(c.e, c.client, ...delayed(c, p)), c.at);
+  await delayed(c.e, c.client, { matter: postMatter(c, p), at: c.at,
+    team: true, what: postWords(p) });
   if (p.talkHeld) return;
   if (await c.e.records.get(QUEUE, queueKey(c, p)) !== undefined) return;
   await c.e.records.put(QUEUE, queueKey(c, p), { client: c.client,
@@ -189,7 +189,7 @@ export async function makeFirstSet(c: Ctx, f: SocialFacts):
   // pieces kept by an earlier try are not made again
   if (c.rec.pieces.length === 0) {
     // the month's own message said it already (4wm)
-    if (!c.rec.making) await tell(c, "making", "stage",
+    if (!c.rec.making) await tellPromise(c, "making",
       makingLine(f, count));
     // script-first (4xa): the plan, with a script for every video and
     // no video made; otherwise the whole set as before

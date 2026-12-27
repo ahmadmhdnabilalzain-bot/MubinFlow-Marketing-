@@ -95,6 +95,8 @@ export const KINDS: Record<string, L> = {
   "client-not-told": l("A message to a client has not been sent, so "
     + "nothing is approved by silence", "لم تُرسل رسالة إلى العميل، فلا "
     + "يُعتمد شيء بالسكوت"),
+  // both lines are the queue's own lead, until its Arabic is checked
+  "agent-asks": l("What is waiting for one of us", "ما ينتظر أحدنا"),
   "waits-for-yes": l("We did not make a change the client asked for, and "
     + "they have not approved the piece. Ask them",
     "لم نُجرِ تعديلاً طلبه العميل، ولم يعتمد القطعة بعد. اسألوه"),
