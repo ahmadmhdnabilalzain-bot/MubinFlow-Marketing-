@@ -58,7 +58,8 @@ describe("search follows the chosen languages", () => {
       seen: async (_o: unknown, work: string) =>
         ({ brief: "b", client: "c", work }),
       approve: async () => { throw new Error("not reached"); },
-      store: async () => {} } as SearchPorts;
+      store: async () => {},
+    storeZip: async () => "zips/c1/stand-in.zip" } as SearchPorts;
     await tick(o, ports, "2026-12-24", { seat: "performance-lead" });
     expect(o.log.join()).toMatch(/no language answer/);
     expect(o.set).toBeUndefined();

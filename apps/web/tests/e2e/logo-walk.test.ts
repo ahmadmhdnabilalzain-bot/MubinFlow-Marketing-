@@ -11,7 +11,7 @@ import {
 } from "@payroll/marketing-worker-service";
 import { CLIENT, jobWorld } from "../job-world";
 import { payOrder } from "../concept-seed";
-import { keepZip } from "../../src/server/zip-store";
+import { keepZip } from "@payroll/marketing-worker-service";
 import { chromium, mainText, signInAs, startApp, type Server }
   from "./kit";
 

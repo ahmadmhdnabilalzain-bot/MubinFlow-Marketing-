@@ -31,6 +31,7 @@ function rig(report = async () => "Your month in search: steady.") {
       evidence: [{ url: "https://x.example/" }] }] : []),
     approve: gateApprover(),
     store: async () => undefined,
+    storeZip: async () => "zip-ref",
     report: async () => { asked += 1; return report(); } };
   const e = { records, settings: SERVICE_DEFAULTS, owner: "t",
     ports: { searchOrders: ports } as unknown as JobPorts,

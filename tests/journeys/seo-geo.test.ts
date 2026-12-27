@@ -56,6 +56,7 @@ const portsOf = (said: Said[] = [], zips: string[] = []): SearchPorts => ({
   approve: async (_s, seat): Promise<Approval> => ({ seat,
     verdict: "approved", at: "", notes: [] }),
   store: async () => undefined,
+    storeZip: async () => "zips/c1/stand-in.zip",
   storeZip: async (_o, name) => { zips.push(name); },
   tell: async (_o, key, kind, _line, _at, link) => {
     if (!said.some((m) => m.key === key)) said.push({ key, kind,

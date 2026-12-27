@@ -2,7 +2,7 @@
 // 4sy): approve it, or send comments for a revision round. The
 // items come in the client's language; nothing here is about us.
 import { getTranslations } from "next-intl/server";
-import { Check } from "lucide-react";
+import { Check, Download } from "lucide-react";
 import { approveSearch, commentSearch } from
   "../../app/client/search-actions";
 import type { SearchView } from "../../server/search-doors-node";
@@ -13,6 +13,7 @@ import { Area } from "./form";
 import { SearchFix } from "./search-fix";
 import { WordGuard }
   from "./word-guard";
+import { withBase } from "../../lib/base-path";
 import { DOT } from "../../lib/format";
 
 type Found = Extract<SearchView, { found: true }>;
@@ -31,6 +32,10 @@ export async function SearchPreview({ v }: { v: Found }) {
       </Badge>
     </div>
     <p className={MUTED} dir="auto">{t("intro", { site: v.site })}</p>
+    {v.report ? <Card><div data-testid="search-report">
+      {v.report.split("\n\n").map((part, i) => <p key={i} dir="auto"
+        className={`mt-2 whitespace-pre-line first:mt-0 ${SM}`}>{part}</p>)}
+    </div></Card> : null}
     {v.state === "preparing" ? <p role="status" className={SM}>
       {t("preparing")}</p> : <ol className="grid gap-3">
       {v.items.map((i) => <li key={i.id}><Card>
@@ -49,6 +54,11 @@ export async function SearchPreview({ v }: { v: Found }) {
       {v.approvedBy === "silence"
         ? t("approvedBySilence", { hours: v.hours })
         : t("approvedByClient")}</p> : null}
+    {v.pack ? <Button asChild className="w-full leading-relaxed">
+      <a data-testid="search-pack" href={withBase(
+        `/client/messages/pack/${encodeURIComponent(v.id)}`)}>
+        <Download size={18} aria-hidden />{t("downloadPack")}</a>
+    </Button> : null}
     {v.state === "waiting" ? <div className="grid gap-3">
       <form action={approveSearch}>
         <input type="hidden" name="order" value={v.id} />

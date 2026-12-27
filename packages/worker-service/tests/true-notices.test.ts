@@ -61,7 +61,8 @@ describe("the notices of a step that gives up", () => {
         seen: async () => ({ brief: "b", client: "c", work: "w" }),
         audit: async () => { throw new Error("silent writer"); },
         approve: async () => ({ words: "ok", drop: [] }),
-        store: async () => undefined } },
+        store: async () => undefined,
+    storeZip: async () => "zips/c1/stand-in.zip" } },
       host: { run: {}, ports: {
         notify: { put: async () => ({ ok: true }) },
         store: { get: async () => ({ ok: false }),

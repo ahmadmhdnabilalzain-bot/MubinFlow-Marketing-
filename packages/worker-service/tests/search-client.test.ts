@@ -36,7 +36,8 @@ function rig() {
     approve: async (_s, seat): Promise<Approval> => ({ seat,
       verdict: "approved", at: "", notes: [] }),
     store: async () => undefined,
-    storeZip: async (_o, name, bytes) => { zips.push({ name, bytes }); },
+    storeZip: async (_o, name, bytes) => { zips.push({ name, bytes });
+      return "zips/c1/stand-in.zip"; },
     revise: async (set: ChangeSet, notes) => { revised.push(notes);
       return changeSetOf(set.site, set.at, [...F["audit-onpage"]!,
         ...F["audit-geo"]!], undefined, ["en", "ar"]); },

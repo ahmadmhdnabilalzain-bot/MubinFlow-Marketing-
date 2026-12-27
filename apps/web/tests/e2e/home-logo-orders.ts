@@ -6,7 +6,7 @@ import {
 } from "@payroll/marketing-worker-service";
 import { payOrder } from "../concept-seed";
 import { CLIENT, type jobWorld } from "../job-world";
-import { keepZip } from "../../src/server/zip-store";
+import { keepZip } from "@payroll/marketing-worker-service";
 
 type World = Awaited<ReturnType<typeof jobWorld>>;
 
