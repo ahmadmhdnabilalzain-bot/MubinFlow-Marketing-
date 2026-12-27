@@ -14,8 +14,13 @@ import { makeApproved, planned, tellScript } from "./social-script";
 import type { PieceState, SocialFacts } from "./social-order-types";
 import { settleFirstDay } from "./social-first-day";
 
+/** A piece whose design failed is never shown to be answered: it is held
+ * alone, and the next one is made. */
+const failedDesign = (p: PieceState) => p.status === "held"
+  && (p.design as { failed?: string } | undefined)?.failed !== undefined;
+
 const answered = (p: PieceState | undefined) => p === undefined
-  || p.status === "approved" || p.request !== undefined;
+  || p.status === "approved" || p.request !== undefined || failedDesign(p);
 
 async function makeOne(c: Ctx, n: number, f: SocialFacts) {
   const comments = c.rec.pieces.flatMap((p) => p.request ?? []);

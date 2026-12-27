@@ -16,6 +16,7 @@ import { SEAT_YES } from "../../../tools/lib/seat-yes.mjs";
 // @ts-expect-error the tool has no types
 import { standInPng } from "../../../tools/lib/social-pictures.mjs";
 import { notWhole } from "../src/social-whole";
+import { act, rig, stub } from "./social-order-kit";
 
 const copy = { en: { headline: "Fresh bread every morning",
   kicker: "Dubai", cta: "Visit us" }, ar: { headline: "خبز طازج كل صباح",
@@ -66,7 +67,7 @@ async function made(fails: (id: string, nth: number) => boolean,
   }
   expect(set.ok, set.message).toBe(true);
   return { pieces: set.pieces as never[] as { id: string; files: string[];
-    standIn: boolean; form?: string }[], tries };
+    standIn: boolean; form?: string }[], tries, seams };
 }
 
 describe("a design that fails", () => {
@@ -101,5 +102,31 @@ describe("a design that fails", () => {
       expect(pieces.map((p) => p.files)).toEqual([[], ["p2-designed.png"],
         ["p3-designed.png"]]);
     }, 60_000);
+
+  it("on the order's own tick, one at a time: the others are asked for and "
+    + "shown, and nothing promises the held one soon", async () => {
+    const { seams } = await made((id) => id === "p1");
+    const s = stub({}, { oneByOne: true, count: 3,
+      perPeriod: { static: 3 } });
+    // the folder of o1 is the maker's client's: it was made first for "c"
+    s.ports.makeNext = async (_c, ...a) => seams.makeNext("c", ...a);
+    const r = rig(s);
+    for (let h = 0; h < 24 * 40; h += 6) {
+      await r.tick();
+      const rec = await r.state();
+      for (const p of rec.pieces) {
+        if (p.status === "waiting") {
+          act(s, { piece: p.id, kind: "approve" });
+        }
+      }
+      r.hours(6);
+    }
+    const rec = await r.state();
+    expect(rec.pieces.map((p: { id: string; status: string }) =>
+      [p.id, p.status])).toEqual([["p1", "held"], ["p2", "approved"],
+      ["p3", "approved"]]);
+    const hold = (await r.msgs()).find((m) => m.key.endsWith("p1/hold"));
+    expect(hold?.en).not.toContain("shortly");
+  }, 120_000);
 });
 

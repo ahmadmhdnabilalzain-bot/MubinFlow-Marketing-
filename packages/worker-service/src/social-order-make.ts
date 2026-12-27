@@ -4,6 +4,7 @@
 // A piece the seat returns is made again once with its reasons, then
 // held: the agency is told why, and the seat judges it again each day
 // until it passes, when the piece is released to the client.
+import { marketingClientLine } from "@payroll/contract";
 import { hoursSince } from "./social-order-rules";
 import {
   keepStory, save, show, slots, tell, type Ctx,
@@ -108,7 +109,11 @@ const queueKey = (c: Ctx, p: PieceState) =>
 /** The client is told once. A talk's hold has its alarm; any other
  * hold's reasons go on the agency's queue. */
 export async function tellHold(c: Ctx, p: PieceState) {
-  await tell(c, `${p.id}/hold`, "stage", socialLine("hold", slots(p)));
+  // a failed design will not "reach you shortly": the true line instead
+  const failed = (p.design as { failed?: string } | undefined)?.failed;
+  await tell(c, `${p.id}/hold`, "stage", failed
+    ? marketingClientLine("order.looking-into-it")
+    : socialLine("hold", slots(p)));
   if (p.talkHeld) return;
   if (await c.e.records.get(QUEUE, queueKey(c, p)) !== undefined) return;
   await c.e.records.put(QUEUE, queueKey(c, p), { client: c.client,
