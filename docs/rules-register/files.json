@@ -26778,6 +26778,21 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/held-row.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// A matter our team must act on has a row on its list, ",
+    "which a restart"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/job-owner.ts",
    "rules": 1,
    "kinds": "all",
@@ -30640,10 +30655,12 @@
     "packages/marketing/src/marketing/services/orchestrator-f",
     "igures.ts"
    ],
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "// take waits for a person, never for an agent"
+    "/** A step key is a task key of 80 at most; an asking adds ",
+    "`-askN`. */ ⏎ // take waits for a person, never for an ",
+    "agent"
    ],
    "check": "code",
    "evidence": [
@@ -30816,11 +30833,11 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/marketing/tests/marketing/services/m2a-return.test.ts",
     [
-     "packages/marketing/tests/marketing/services/review-talks",
-     ".test.ts"
-    ]
+     "packages/marketing/tests/marketing/services/alarm-step-k",
+     "ey.test.ts"
+    ],
+    "packages/marketing/tests/marketing/services/m2a-return.test.ts"
    ]
   },
   {
@@ -31974,12 +31991,12 @@
    "check": "code",
    "evidence": [
     [
-     "packages/marketing/tests/marketing/services/alarm-writer",
-     ".test.ts"
+     "packages/marketing/tests/marketing/services/alarm-step-k",
+     "ey.test.ts"
     ],
     [
-     "packages/marketing/tests/marketing/services/held-reopen.",
-     "test.ts"
+     "packages/marketing/tests/marketing/services/alarm-writer",
+     ".test.ts"
     ]
    ]
   },
