@@ -74,6 +74,24 @@ function clientBack(c: Ctx, m: Back): Out {
   return { ok: true, envelope: { ...rest, status: "changes-requested" } };
 }
 
+type PostBack = Extract<MarketingMove, { kind: "post-return" }>;
+
+/** The one way released work goes back: the client sent back a post made
+ * from it, and that post has not gone out (the caller has seen the post).
+ * Its sign-off, approvals and release are dropped: a yes to this version
+ * never counts for the next. */
+export function marketingPostReturn(c: Ctx, m: PostBack): Out {
+  if (!readable(c, m)) return asRefusal();
+  if (c.env.status !== "released") {
+    return wrongStatus(c, "be returned with its post");
+  }
+  const bad = badDate(c, m.date);
+  if (bad) return bad;
+  const { signOff: _s, clientApproval: _a, approval: _p, release: _r,
+    ...rest } = c.env;
+  return { ok: true, envelope: { ...rest, status: "changes-requested" } };
+}
+
 function needsClient(c: Ctx, m: Release): boolean {
   const word = c.row.clientApproval;
   return word === "always"

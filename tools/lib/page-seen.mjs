@@ -16,6 +16,7 @@ import { readPage } from './page-seen-read.mjs';
 import { codeOf, otherwise } from './page-seen-code.mjs';
 import { statesOf } from './page-seen-states.mjs';
 import { keepLook, keptLook } from './page-seen-shelf.mjs';
+import { whereDiffers } from './page-seen-where.mjs';
 
 const sha = (v) => crypto.createHash('sha256').update(v).digest('hex');
 export const SIZES = [{ width: 1440, height: 900 },
@@ -182,13 +183,18 @@ async function takeAll(at, pages, lanes, taking) {
   const jobs = pages.flatMap((name) => SIZES.map((size) => ({ name, size })));
   const got = [];
   let next = 0;
+  const one = async (i) => taking(take, at, jobs[i].name, jobs[i].size);
+  const dropped = [];
   const lane = async () => {
     while (next < jobs.length) {
       const i = next++;
-      got[i] = await taking(take, at, jobs[i].name, jobs[i].size);
+      // a capture lost under the load of the others is not the page's fault
+      got[i] = await one(i).catch(() => { dropped.push(i); });
     }
   };
   await Promise.all(Array.from({ length: lanes }, lane));
+  // again alone, once: what fails with nothing else running cannot be said
+  for (const i of dropped) got[i] = await one(i);
   return Object.fromEntries(jobs.map((j, i) =>
     [keyOf(j.name, j.size), got[i]]));
 }
@@ -205,7 +211,10 @@ async function settledAlone(at, pages, { one, two }, taking) {
       one[k] = await taking(take, at(), name, size);
       two[k] = await taking(take, at(), name, size);
       const what = differs(one[k], two[k]);
-      if (what) return `two takes of the same build differ: ${k} (${what})`;
+      if (!what) continue;
+      const where = what === 'picture'
+        ? await whereDiffers(at().browser, one[k].shot, two[k].shot) : '';
+      return `two takes of the same build differ: ${k} (${what})${where}`;
     }
   }
   return undefined;

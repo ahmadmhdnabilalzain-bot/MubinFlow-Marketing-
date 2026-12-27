@@ -167,13 +167,47 @@ for (const [name, change] of Object.entries(UNSEEN)) {
   });
 }
 
-test('a silent repair question never passes the page', async () => {
-  const file = await codeOnly();
-  const mute = { door: async (q) => (q.step !== 'met' ? NO.door(q)
-    : { costUsd: 0, model: 'judge-test', text: '...' }) };
-  assert.equal((await run(file, 9, mute)).done.ok, false);
-  assert.equal(pageReviewDue(read(file)), true);
-});
+/** The stored silences moved `min` minutes into the past. */
+function age(file, min) {
+  const o = read(file);
+  o.pageWaits.silent = o.pageWaits.silent.map((x) =>
+    new Date(Date.parse(x) - min * 60_000).toISOString());
+  fs.writeFileSync(file, JSON.stringify(o));
+}
+
+for (const met of [true, false]) {
+  test(`a silent repair question: held and asked again (${met})`, async () => {
+    const file = await codeOnly();
+    const before = read(file).visualFloor.length;
+    let calls = 0;
+    const mute = { door: async (q) => {
+      if (q.step !== 'met') return NO.door(q);
+      calls += 1;
+      return { costUsd: 0, model: 'judge-test', text: '...' };
+    } };
+    const silent = async (asked) => {
+      const { done, filed } = await run(file, 9, mute);
+      assert.equal(done.code, 'not-connected', JSON.stringify(done));
+      assert.deepEqual([calls, filed.length], [asked, 0]);
+      assert.equal(read(file).visualFloor.length, before, 'a verdict');
+      assert.equal(rows(file).filter((r) => /:met$/.test(r.matter)).length, 1);
+    };
+    await silent(3);
+    await silent(3); // not yet its time
+    for (const [n, min] of [11, 50, 300].entries()) {
+      age(file, min);
+      await silent(6 + 3 * n);
+    }
+    const judged = read(file).pageWaits.verdict.at;
+    age(file, 360);
+    const { done, order: o } = await run(file, 9, refuses(met));
+    assert.equal(done.ok, met, JSON.stringify(done));
+    assert.equal(o.visualFloor.length, before + 1);
+    assert.equal(o.visualFloor.at(-1).at, judged, 'judged twice');
+    assert.equal(o.pageWaits, undefined);
+    assert.deepEqual(rows(file).filter((r) => /:met$/.test(r.matter)), []);
+  });
+}
 
 test('ruled against: a changed build the reviewer says does not meet '
   + 'it goes back', async () => {
