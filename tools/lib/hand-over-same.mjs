@@ -15,13 +15,22 @@ export const saidPrint = (dir, h) => printOf(bare(h.files.map((f) =>
   fs.readFileSync(fs.existsSync(path.resolve(f)) ? path.resolve(f)
     : path.resolve(dir, f), 'utf8')).join('\n')));
 
+/** The latest round of `artifact` its maker filed. */
+export const roundOf = (order, artifact) => Math.max(0, ...(order.records
+  ?? []).filter((r) => r.kind === 'make' && r.artifact === artifact)
+  .map((r) => r.round ?? 0));
+
 const refused = (t) => sentBack(t) || unlifted(t) || keptRefused(t)
   || Boolean(t.stopped && t.stands === false);
 
-/** The refused talk of `h`'s reader whose words `h` says again. */
-export function sameRefused(talks, dir, h, id) {
+/** The refused talk of `h`'s reader whose words `h` says again, as a round
+ * made since. A version that moved with no new round is read anew. */
+export function sameRefused(order, dir, h, id) {
+  const { talks } = order;
+  const round = roundOf(order, h.artifact);
   const own = (t) => t.id !== id && t.id.endsWith(`>${h.reader}`)
-    && t.id.startsWith(`hand-over/${h.artifact}@`) && t.said && refused(t);
+    && t.id.startsWith(`hand-over/${h.artifact}@`) && t.said && refused(t)
+    && round > t.round;
   const held = talks.filter(own);
   if (!held.length || talks.some((t) => t.id === id)) return undefined;
   const said = saidPrint(dir, h);
