@@ -434,7 +434,8 @@ for (const [name, build] of ROADS) {
       assert.equal(await road.run(), false, 'a bad piece never goes out');
       assert.equal(await road.run(), false);
       assert.equal(rows().length, 1,
-        JSON.stringify(rows().map((r) => `${r.matter} @ ${r.talk} : ${r.why.slice(0, 70)}`)));
+        JSON.stringify(rows().map((r) => `${r.matter} @ ${r.talk} :
+          ${r.why.slice(0, 70)}`)));
     });
   }
 }
