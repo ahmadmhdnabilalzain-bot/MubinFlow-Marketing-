@@ -56,12 +56,14 @@ export async function answer(f: FormData) {
   const seat = await requireTeam();
   const at = (k: string) => String(f.get(k) ?? "");
   const done = await answerRow(seat, { client: at("client"),
-    subject: at("subject"), press: at("press"), words: at("words"),
+    subject: at("subject"), key: at("key"), press: at("press"),
+    words: at("words"),
     seen: at("seen"), forClient: at("forClient"), date: at("date"),
     arabic: at("arabic"), round: Number(at("round")) || 0 });
-  if (done.why) {
+  // whatever was not done, the typed words stay in their box
+  if (done.is !== "ok") {
     await keepRefusal({ subject: at("subject"), words: at("words"),
-      why: plainWhy(done.why) });
+      why: plainWhy(done.why ?? "") });
   }
   redirect(`/team/queue?${done.is === "ok" ? "r=ok" : `e=${done.is}`}`);
 }

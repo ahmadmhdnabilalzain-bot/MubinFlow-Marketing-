@@ -1,5 +1,5 @@
 // The agents' open rows, each with its words, client, order and age.
-import { ago, PRESSES, WORDS } from "../../lib/team-words";
+import { ago, CLOSES, PRESSES, WORDS } from "../../lib/team-words";
 import { say, type Lang } from "../../owner/model";
 import type { OpenRow } from "../../server/team/open-rows";
 import type { Refusal } from "../../server/team/refusal";
@@ -24,6 +24,8 @@ export function OpenRows({ all, lang, client, refusal }:
       <p className="app-t-body" dir="auto">{r.why}</p>
       {r.words.map((w) => <blockquote key={w} dir="auto"
         className="app-t-body mt-2">{w}</blockquote>)}
+      {r.kind !== "talk-held" ? <p className="app-t-small mt-1">
+        {say(CLOSES[r.kind] ?? CLOSES.other!, lang)}</p> : null}
       {r.draft ? <div className="mt-2 grid gap-1" data-testid="draft">
         <p className="app-t-label">{say(WORDS.draft, lang)}</p>
         <p className="app-t-body whitespace-pre-wrap" lang="en" dir="ltr">
@@ -40,8 +42,9 @@ export function OpenRows({ all, lang, client, refusal }:
         <span>{say(WORDS.client, lang)}: <bdi>{r.client}</bdi></span>
         {r.order ? <span>{say(WORDS.order, lang)}: <bdi>{r.order}</bdi>
         </span> : null}
-        <span>{say(WORDS.toAnswer, lang)}: <bdi>
-          {r.to ?? say(WORDS.aPerson, lang)}</bdi></span>
+        {r.carried ? <span>{say(WORDS.carried, lang)}</span>
+          : <span>{say(WORDS.toAnswer, lang)}: <bdi>
+            {r.to ?? say(WORDS.aPerson, lang)}</bdi></span>}
         <time dateTime={r.at}>{ago(r.at, Date.now(), lang)}</time>
       </p>
       <RowAnswer row={r} lang={lang}
@@ -59,6 +62,7 @@ function RowAnswer({ row, lang, typed }:
     <button type="submit" disabled hidden aria-hidden />
     <input type="hidden" name="client" value={row.client} />
     <input type="hidden" name="subject" value={row.subject} />
+    <input type="hidden" name="key" value={row.key} />
     <input type="hidden" name="seen" value={row.seen} />
     <input type="hidden" name="round" value={row.round} />
     <label className="app-t-label grid w-full gap-1">

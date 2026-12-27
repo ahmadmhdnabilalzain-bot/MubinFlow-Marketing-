@@ -2,7 +2,7 @@
 // the account manager's answer takes. A team seat only; a press on a row
 // that moved since it was shown does nothing.
 import {
-  marketingAnswerRow, marketingNoteAlarm, marketingOk,
+  marketingAnswerRow, marketingCauseStands, marketingNoteAlarm, marketingOk,
   marketingPressAnswer, marketingReasonUnfit,
   marketingRowButtons, marketingRowSeen, type MarketingRowPress,
 } from "@payroll/marketing/marketing";
@@ -11,6 +11,8 @@ import type { Seat } from "../seat";
 import { isTeamSeat } from "./access";
 
 export type RowPress = { client: string; subject: string; press: string;
+  /** `<kind>/<subject>`, where the row is not a held one. */
+  key?: string;
   words: string; seen: string;
   /** What the client reads; empty for the usual line. */
   forClient?: string;
@@ -30,7 +32,6 @@ export async function answerRow(seat: Seat, p: RowPress):
   Promise<Answered> {
   if (!isTeamSeat(seat)) return { is: "refused" };
   if (!p.words.trim()) return { is: "no-words" };
-  if (p.press === "date" && !p.date) return { is: "no-date" };
   const theirs = p.forClient?.trim() ?? "";
   // a word of ours never reaches a client
   if (theirs && marketingReasonUnfit(theirs)) return { is: "unfit" };
@@ -40,7 +41,8 @@ export async function answerRow(seat: Seat, p: RowPress):
     if (!now.ok) return { is: "failed" };
     const said: Answered = { is: "failed" };
     const r = await ports.store.transaction(p.client, async (tx) => {
-      const got = await tx.get(p.client, "alarm", `talk-held/${p.subject}`);
+      const got = await tx.get(p.client, "alarm", p.key
+        ?? `talk-held/${p.subject}`);
       if (!got.ok) { said.is = "refused"; return marketingOk({}); }
       const row = got.record;
       if (marketingRowSeen(row) !== p.seen) {
@@ -51,10 +53,34 @@ export async function answerRow(seat: Seat, p: RowPress):
       if (!press) { said.is = "refused"; return marketingOk({}); }
       // an own reply to a support entry goes out in both languages
       const both = press === "own-reply" && row.shelf !== "chat";
+      // nothing is done with a field missing, and the words stay
+      const missing = press === "date" && !p.date ? "no-date"
+        : both && !p.arabic?.trim() ? "no-arabic" : null;
+      if (missing) {
+        said.is = missing;
+        await marketingNoteAlarm(tx, p.client, row.kind, row.subject,
+          now.instant, "account-manager", p.words.trim());
+        return marketingOk({});
+      }
       const arabic = p.arabic?.trim() ?? "";
-      if (both && !arabic) { said.is = "no-arabic"; return marketingOk({}); }
       const line = both ? `${p.words.trim()}\nArabic: ${arabic}`
         : p.words.trim();
+      if (press === "dealt") {
+        const why = await marketingCauseStands(tx, row, now.instant);
+        if (why === null) {
+          const w = await tx.replace(p.client, "alarm", { ...row,
+            closedAt: now.instant, closedWhy: "dealt with and checked",
+            answer: { by: "account-manager", at: now.instant,
+              kind: "action", words: p.words.trim() } }, got.version);
+          said.is = w.ok ? "ok" : "failed";
+          return marketingOk({});
+        }
+        said.is = "refused";
+        said.why = `It still stands: ${why}.`;
+        await marketingNoteAlarm(tx, p.client, row.kind, row.subject,
+          now.instant, "account-manager", p.words.trim());
+        return marketingOk({});
+      }
       const by = row.escalatedAt ? "operations-manager" as const
         : "account-manager" as const;
       const w = await marketingAnswerRow(tx, p.client, row, now.instant, by,

@@ -3,7 +3,7 @@
 // agent cannot answer.
 import type { MarketingAlarm } from "@payroll/contract";
 import {
-  marketingRowAtPerson, marketingRowOpen,
+  marketingRowAtPerson, marketingRowOpen, marketingRowWaits,
 } from "@payroll/engine/marketing";
 import {
   marketingRound, marketingRowButtons, marketingRowSeen,
@@ -24,6 +24,10 @@ export type OpenRow = { client: string; subject: string;
   tells: boolean; round: number;
   /** Words kept on it that answered nothing, with who and when. */
   noted: { by: string; at: string; words: string }[];
+  /** `<kind>/<subject>`, and the kind alone. */
+  key: string; kind: string;
+  /** Answered and not closed: being carried out, nothing to press. */
+  carried: boolean;
   /** The reply that waits on a yes, whole. */
   draft: { en: string; ar: string } | null;
   /** An own reply here needs its Arabic too. */
@@ -37,6 +41,9 @@ const ORDER = /\b(C-\d{4}-J\d{3}|INT-[\w-]+|J-[\w-]+)/;
 /** Our own matters are filed under this client. */
 const OWN = "us";
 
+const carried = (a: MarketingAlarm) =>
+  a.answer !== undefined && !marketingRowWaits(a);
+
 const shown = (client: string, a: MarketingAlarm,
   now: string): OpenRow => ({ client,
   subject: a.subject, at: a.raisedAt, why: a.figures,
@@ -45,7 +52,9 @@ const shown = (client: string, a: MarketingAlarm,
   words: [a.words, ...(a.askings ?? []).map((x) => x.words)]
     .filter((x): x is string => Boolean(x)),
   said: a.answer?.words ?? null, seen: marketingRowSeen(a),
-  presses: marketingRowButtons(a), tells: marketingRowTells(a),
+  presses: carried(a) ? [] : marketingRowButtons(a),
+  tells: marketingRowTells(a), key: `${a.kind}/${a.subject}`,
+  kind: a.kind, carried: carried(a),
   round: marketingRound(a), noted: a.noted ?? [],
   stopNoted: marketingStopNoted(a),
   draft: a.draft ? { en: a.draft.en, ar: a.draft.ar } : null,
@@ -68,6 +77,8 @@ export async function openRows(seat: Seat): Promise<OpenRow[] | null> {
       if (!rows.ok) return null;
       out.push(...rows.records.map((r) => shown(client, r.record, now)));
     }
-    return out.sort((a, b) => a.at.localeCompare(b.at));
+    // what waits for someone first, then what is being carried out
+    return out.sort((a, b) => Number(a.carried) - Number(b.carried)
+      || a.at.localeCompare(b.at));
   } catch { return null; }
 }

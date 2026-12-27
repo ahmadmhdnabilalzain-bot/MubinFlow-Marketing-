@@ -23,7 +23,7 @@ export default async function TeamQueue({ searchParams }:
   const lang = await screenLang();
   const all = await teamQueue(seat);
   const notices = await teamNotices();
-  const refusal = q["e"] === "refused" ? await refusalKept() : null;
+  const refusal = q["e"] ? await refusalKept() : null;
   const closed = q["view"] === "closed";
   const takes = closed ? [] : await lostTakes(seat);
   const rows = closed ? [] : await openRows(seat);

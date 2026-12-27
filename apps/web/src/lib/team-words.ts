@@ -117,6 +117,7 @@ export const WORDS = {
   saidOnIt: held("Said on it"),
   noted: held("Noted, not an answer"),
   draft: held("The reply that waits"),
+  carried: held("Answered, being carried out"),
   arabicReply: held("Your reply in Arabic"),
   stopNoted: held("A stop is only noted here: the order is not delivered, "
     + "so this row stays open."),
@@ -217,10 +218,22 @@ export const PRESSES = {
   "go-on": held("Let it go on"),
   remake: held("Make them again"),
   words: held("Record these words"),
+  dealt: held("Dealt with: check again"),
   "send-draft": held("Send the draft as it is"),
   change: held("Have it redone as my words say"),
   "own-reply": held("Send my own reply"),
   "no-answer-needed": held("No answer needed"),
   "do-not-send": held("Decide not to send"),
   date: held("Set this date"),
+};
+
+/** What closes a row about a client's figures. */
+export const CLOSES: Record<string, L> = {
+  "days-not-read": held("Closes by itself when a day is read again."),
+  "grant-lapse": held("Closes by itself when the access is renewed."),
+  "week-behind": held("Closes by itself when the measure is back on its "
+    + "path."),
+  "post-behind": held("A post's result does not change: close it once it "
+    + "is dealt with."),
+  other: held("Nothing in the product closes this row yet."),
 };

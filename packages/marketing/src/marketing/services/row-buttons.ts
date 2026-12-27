@@ -9,11 +9,12 @@ import {
 } from "./consent-row";
 import { MARKETING_DATE_ROW } from "./date-row";
 import { marketingTakeRow } from "./orchestrator-keep";
+import { marketingRowChecked } from "./row-recheck";
 import { marketingReplyRow, marketingSilentRow } from "./support-row";
 
 export type MarketingRowPress = "goOn" | "settled" | "stop" | "go-on"
   | "remake" | "do-not-send" | "date" | "words" | "send-draft" | "change"
-  | "own-reply" | "no-answer-needed";
+  | "own-reply" | "no-answer-needed" | "dealt";
 export type MarketingRowButton = { press: MarketingRowPress;
   /** Pressing buys the piece once more. */
   paid: boolean };
@@ -71,8 +72,15 @@ function choices(a: MarketingAlarm): MarketingRowButton[] {
 }
 
 export const marketingRowButtons = (a: MarketingAlarm):
-  MarketingRowButton[] => a.kind !== "talk-held" || a.closedAt !== undefined
-  ? [] : [...choices(a), button("words")];
+  MarketingRowButton[] => {
+  if (a.closedAt !== undefined) return [];
+  // a row about figures: a real check again, where one can be made
+  if (a.kind !== "talk-held") {
+    return [...marketingRowChecked(a) ? [button("dealt")] : [],
+      button("words")];
+  }
+  return [...choices(a), button("words")];
+};
 
 export type MarketingPressed = { words: string;
   /** The draft a yes is to. */
@@ -93,7 +101,8 @@ export function marketingPressAnswer(press: MarketingRowPress,
   }
   if (press === "settled") return { ...said, settled: true as const };
   if (press === "date") return { ...said, date: p.date };
-  if (press === "words") return said;
+  // "dealt" answers nothing: it asks for the check of the cause
+  if (press === "words" || press === "dealt") return said;
   if (press === "send-draft") {
     return { ...said, reply: { do: press, print: p.print ?? "" } };
   }
