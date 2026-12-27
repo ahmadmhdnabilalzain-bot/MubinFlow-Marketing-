@@ -158,6 +158,36 @@ function slotAt(day: string, time: string, floor: string,
     .toISOString(), storyAt: story, timeSource: from };
 }
 
+/** The slot of a day a piece already has: the month's own times. */
+export function slotOn(p: { day: string; platform: string }, i: number,
+  best?: Best): Slot {
+  return slotAt(p.day, timeFor(p.platform, p.day, i, best),
+    "1970-01-01T00:00:00Z", best?.[p.platform]
+    && best[p.platform]!.length >= 2 ? "account-insights" : "default");
+}
+
+/** The next free slot for a piece after `now`: a window of its
+ * platform on a day when that platform has no other post. */
+export function nextFreeSlot(p: { id: string; platform: string },
+  all: readonly { id: string; platform: string; day: string }[],
+  now: string, best?: Best) {
+  const b = best?.[p.platform];
+  const w = b && b.length >= 2 ? b : WINDOWS[p.platform]
+    ?? WINDOWS["instagram"]!;
+  const used = (d: string) => all.some((x) => x.id !== p.id
+    && x.platform === p.platform && x.day === d);
+  for (let n = 0; n < 60; n++) {
+    const day = addDays(gulfDay(now), n);
+    const t = w.find((x) => Date.parse(gulfInstant(day, x))
+      > Date.parse(now) + HOUR);
+    if (!t || used(day)) continue;
+    const publishAt = gulfInstant(day, t);
+    return { day, time: t, publishAt, storyAt: new Date(Date.parse(
+      publishAt) + STORY_AFTER_MINUTES * 60_000).toISOString() };
+  }
+  throw new Error("no free slot in 60 days");
+}
+
 const FORM_WORDS: Record<Form, string> = { static: "a post (kind post)",
   carousel: "a carousel (kind carousel)",
   motion: "a reel with `motion` (kind reel)",

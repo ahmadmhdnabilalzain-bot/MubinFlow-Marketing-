@@ -4,7 +4,8 @@ import path from 'node:path';
 import { jobDir } from './social-pictures.mjs';
 import { isFilm } from './social-film.mjs';
 import { monthWriter } from './social-order-next.mjs';
-import { peopleFrames, replacePerson } from './social-order-design.mjs';
+import { peopleFrames, pieceMade, replacePerson }
+  from './social-order-design.mjs';
 import { inPiece } from './generation-lift.mjs';
 import { withActions } from './actions.mjs';
 import { scriptPiece, scriptSeams } from './social-order-script.mjs';
@@ -37,8 +38,11 @@ export function makingDoors(k) {
   // wish check is kept and nothing is paid for it yet
   const whole = async (c, o, w, id, person, take = picture) => {
     await keep(c, o, id, w);
-    return w.unmade ? { ...asPiece(id, w, { standIn: false }), files: [] }
-      : make(c, o, w, id, person, take);
+    const held = { ...asPiece(id, w, { standIn: false }), files: [] };
+    if (w.unmade) return held;
+    const { got, failed } = await pieceMade(() => make(c, o, w, id, person,
+      take));
+    return failed ? { ...held, design: { failed } } : got;
   };
   // that piece, made when the judge has passed it (made again from the
   // kept pictures, which are never paid twice)

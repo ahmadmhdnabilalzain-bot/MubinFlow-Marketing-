@@ -39,10 +39,10 @@ describe("a payment while a step runs", () => {
     await recordVerifiedPayment(db, { client: "c1", order: "c1", at,
       event: { id: "evt_1", amountFils: 100 } });
     // busy: not written, not dropped, and the caller is not held up
-    expect(await applyPayments(db, filesIn(dir))).toEqual([]);
+    expect(await applyPayments(h, filesIn(dir))).toEqual([]);
     release();
     await step;
-    expect(await applyPayments(db, filesIn(dir))).toEqual(["c1"]);
+    expect(await applyPayments(h, filesIn(dir))).toEqual(["c1"]);
     expect(read(f)).toMatchObject({ built: true,
       payments: [{ paid: true }] });
   });
