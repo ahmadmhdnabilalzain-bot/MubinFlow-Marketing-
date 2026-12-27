@@ -41,7 +41,8 @@ async function readAgain(o: MarketingApart, client: string,
   for (const book of new Set([client, o.holder])) {
     const got = await o.store.get(book, "alarm",
       `talk-held/${subjectOf(r)}`);
-    if (got.ok && !got.record.closedAt) {
+    if (got.ok && got.record.subject === subjectOf(r)
+      && !got.record.closedAt) {
       await marketingHeldOver(o.store, book, subjectOf(r), "it reads again",
         o.now());
     }
