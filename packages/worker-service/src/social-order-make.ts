@@ -245,7 +245,7 @@ export async function releaseHeld(c: Ctx, again: {
       && (p.check !== "unprepared" || talk);
     if (!held) continue;
     if (partNote(p)) {
-      await partAnswered(c, p, { change: again.change, plain, carry });
+      await partAnswered(c, p, { plain, carry });
       await save(c);
       continue;
     }

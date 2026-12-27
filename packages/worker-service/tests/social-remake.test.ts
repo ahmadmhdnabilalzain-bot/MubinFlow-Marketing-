@@ -21,9 +21,7 @@ async function held(again: boolean, scripted = false) {
       status: "approved", made: true, openedAt: "", deadline: "" } } : {}),
   } as SocialPiece] });
   let remade = 0;
-  if (scripted) s.ports.makeVideo = async () => { remade += 1;
-    return reel(again); };
-  s.ports.repair = async () => { remade += 1; return reel(again); };
+  s.ports.remake = async () => { remade += 1; return reel(again); };
   const r = rig(s);
   const host = marketingMemoryHost({ start: "2026-12-21T08:00:00.000Z" });
   // the records are the real store's; the run leases stay the kit's
@@ -74,12 +72,12 @@ describe("a held film's row", () => {
     expect(t.s.calls.senior).toBe(1);
   });
 
-  it("goOn on a scripted video: its own maker, once", async () => {
+  it("goOn on a scripted video: no writer, made once", async () => {
     const t = await held(true, true);
     await t.answer({ goOn: true });
     for (let day = 0; day < 8; day += 1) await t.tick();
-    expect([t.remade(), t.s.calls.repair, t.s.calls.deliver,
-      (await t.open()).length]).toEqual([1, 0, 1, 0]);
+    expect([t.remade(), t.s.calls.repair, t.s.calls.revise,
+      t.s.calls.deliver, (await t.open()).length]).toEqual([1, 0, 0, 1, 0]);
   });
 
   it("goOn and it fails again: one row again, one try", async () => {
