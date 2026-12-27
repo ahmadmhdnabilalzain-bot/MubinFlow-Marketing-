@@ -5,15 +5,12 @@ export const TAKE_ASK = 'The manager ruled on your piece, and you follow '
   + '{"takes": true or false, "words": "what you are changing, or why you '
   + 'will not"}.';
 
-import { objectOf } from './strict-answer.mjs';
-/** The maker's report on the ruled work; no readable one is no work. An
- * object among other words is read as silence, which is asked again. */
+import { aloneOf } from './strict-answer.mjs';
+/** The maker's report on the ruled work: only a whole yes or no is one.
+ * Anything else is silence, which is asked again and never a refusal. */
 export function workOf(reply) {
-  const got = objectOf(String(reply));
-  if (got.value) {
-    return got.beside ? { takes: false, words: '' }
-      : { takes: got.value.takes === true,
-        words: String(got.value.words ?? '').trim() };
-  }
-  return { takes: false, words: String(reply ?? '').trim() };
+  const o = aloneOf(String(reply));
+  return typeof o?.takes === 'boolean'
+    ? { takes: o.takes, words: String(o.words ?? '').trim() }
+    : { takes: false, words: '' };
 }

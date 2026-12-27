@@ -19,6 +19,7 @@ import { askerCheck } from './talk-seat.mjs';
 import { agentSeat } from './talk-seats.mjs';
 import { keepJson, LATER, readKept, unsettled } from './talks.mjs';
 import { TAKE_ASK, workOf } from './talk-take.mjs';
+import { AGAIN } from './strict-answer.mjs';
 
 
 const COMMENTS = /<!--[\s\S]*?-->|\/\*[\s\S]*?\*\//g;
@@ -41,11 +42,14 @@ function onNewPiece({ rec, base, version, maker, say, check, save,
     // each release of a hold brings words the maker has not yet heard
     const freed = t.turns.filter((x) => x.released).length;
     if (first || had.freed !== freed) {
+      // an answer that could not be read is asked again saying why
+      const why = t.turns.some((x) => x.silent && x.by === maker)
+        ? `\n\n${AGAIN}` : '';
       const got = workOf(await say(maker, { ...await agentSeat(maker),
         channel: t.channel, files: pictures,
         task: `${TAKE_ASK}\n\n${order}${pictures.length ? '\n\nThe '
           + `refused piece is attached: ${pictures.map((p) => p.name)
-            .join(', ')}` : ''}` }));
+            .join(', ')}` : ''}${why}` }));
       // a refusal or silence is filed and holds the talk until reopened
       if (!got.takes || !got.words) {
         t.turns.push({ by: maker, kind: 'event', refusal: true,
