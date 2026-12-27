@@ -155,10 +155,16 @@ export async function marketingNoteAlarm(store: MarketingStoreOps,
     : { ok: false, why: "the alarm changed" };
 }
 
+/** A queued unit or a mail a machine gave up on (host-prod held-doors):
+ * words are a note, goOn wakes it, stop ends it. */
+const doorRow = (subject: string) => subject.startsWith("queue-unit ")
+  || subject.startsWith("mail-failed ");
+
 /** A job folder's row holds work, and so does an order's row unless it is
  * known to buy nothing: only `goOn` releases either. */
 export const marketingNeedsGoOn = (a: Pick<MarketingAlarm,
   "subject" | "byWords">) => a.subject.startsWith("list ")
+  || doorRow(a.subject)
   || (a.subject.startsWith("run ") && !marketingDeclaredRow(a.subject)
     && !a.byWords);
 
@@ -268,7 +274,8 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
       + "nothing was bought. Read it and answer again with round: "
       + `${marketingRound(got.record)}.` };
   }
-  if (listed && (!goOn || no)) {
+  if (listed && (!goOn || no)
+    && !(doorRow(got.record.subject) && a.reply?.do === "stop")) {
     const w = await store.replace(client, "alarm", { ...got.record,
       noted: [...got.record.noted ?? [], { by, at, words: a.words }] },
     got.version);

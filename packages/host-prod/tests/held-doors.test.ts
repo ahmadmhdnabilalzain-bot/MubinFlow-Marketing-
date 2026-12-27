@@ -13,13 +13,15 @@ async function rig() {
     return l.ok ? l.records.map((r) => r.record)
       .filter((a) => !a.closedAt) : [];
   };
-  const answer = async (client: string) => {
+  const answer = async (client: string, more: object = { goOn: true,
+    round: 0 }) => {
+    const said = [];
     for (const a of await rows(client)) {
-      const r = await marketingAnswerAlarm(h.ports.store, client, a.kind,
+      said.push(await marketingAnswerAlarm(h.ports.store, client, a.kind,
         a.subject, h.time.iso(), "account-manager",
-        { kind: "action", words: "go on" });
-      expect(r.ok, r.ok ? "" : r.why).toBe(true);
+        { kind: "action", words: "seen", ...more }));
     }
+    return said;
   };
   return { db, h, rows, answer };
 }
@@ -65,4 +67,26 @@ describe("the doors of what was given up", () => {
         + "'mail-done' and key = 'm1'")).rows).toHaveLength(0);
       expect(await r.rows(r.h.config.holder)).toHaveLength(0);
     });
+
+  it("words are kept as a note and wake nothing; stop ends it for good",
+    async () => {
+      const r = await rig();
+      await r.h.queue.enqueue({ client: CLIENT, kind: "agent-run",
+        key: "k3", payload: {} });
+      await r.db.query("update queue_units set state = 'held', "
+        + "held_reason = 'no seat is left' where unique_key = 'k3'");
+      const state = async () => (await r.db.query("select state from "
+        + "queue_units where unique_key = 'k3'")).rows[0]!.state;
+      await heldDoors(r.h);
+      await r.answer(CLIENT, {});
+      await heldDoors(r.h);
+      expect(await state()).toBe("held");
+      const [row] = await r.rows(CLIENT);
+      expect(row!.noted?.map((n) => n.words)).toEqual(["seen"]);
+      await r.answer(CLIENT, { reply: { do: "stop" } });
+      for (let i = 0; i < 2; i += 1) await heldDoors(r.h);
+      expect(await state()).toBe("held");
+      expect(await r.rows(CLIENT)).toHaveLength(0);
+    });
 });
+
