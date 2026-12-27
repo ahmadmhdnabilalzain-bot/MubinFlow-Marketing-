@@ -72,8 +72,9 @@
     "5dv"],
    "file": "packages/runner/src/intake-stages.ts",
    "words": [
-    "Ask in every chat for examples they like",
-    "record it in `benchmarks`"
+    "Ask in every chat for examples they like, in this service's",
+    "own words; it is never a must, and \"none\" or \"you decide\"",
+    "closes it. A name is enough: record it in `benchmarks`"
    ]},
   {"ids": [
     "4pj"],
