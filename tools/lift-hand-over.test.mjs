@@ -78,6 +78,25 @@ for (const [name, both] of [
     assert.match(rows(file)[0].why, /same words came back/);
     assert.notDeepEqual(handOverProblems(read(file)), []);
   });
+  test(`${name}: the same words filed anew at round 1 stay held`, async () => {
+    const file = order();
+    await run(file, both);
+    // as the make flow files a remake: the old records go, rounds restart
+    const next = read(file);
+    for (const r of next.records) {
+      if (r.artifact === 'website-copy') r.round = 1;
+      if (r.kind === 'sign-off') r.version = 2;
+    }
+    fs.writeFileSync(file, JSON.stringify(next));
+    let asked = 0;
+    await run(file, (_t, lift) => {
+      asked += 1;
+      return lift;
+    });
+    assert.equal(asked, 0, 'nobody is asked');
+    assert.equal(rows(file).length, 1, 'held with its one row');
+    assert.notDeepEqual(handOverProblems(read(file)), []);
+  });
 }
 
 test('one taste and one hard fault: both stay, and the row says so',

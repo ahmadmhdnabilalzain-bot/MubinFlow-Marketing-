@@ -168,6 +168,8 @@
   "tools/lib/social-genfilm-paid.mjs",
   "tools/lib/build-release.mjs",
   "tools/lib/hand-over-round.mjs",
+  "tools/lib/hand-over-docs.mjs",
+  "tools/lib/hand-over-same.mjs",
   "tools/lib/site-used-remake.mjs",
   "tools/lib/talk-rework.mjs",
   "tools/lib/adjust-check.mjs",

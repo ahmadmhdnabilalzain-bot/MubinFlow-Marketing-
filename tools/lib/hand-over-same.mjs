@@ -1,7 +1,8 @@
-// The refused words handed over again as a new round are the refused words:
-// nobody is asked, and one row says so (same-words.mjs). Only new words, or
-// a manager's lift where the finding may be lifted, take them further; a
-// release asks the maker for new words and passes none.
+// The refused words handed over again are the refused words, whatever the
+// version, round or record: nobody is asked, and one row says so
+// (same-words.mjs). Only other words, or a manager's lift where the finding
+// may be lifted, take them further; a release asks the maker for new words
+// and passes none.
 import fs from 'node:fs';
 import path from 'node:path';
 import { printOf } from './ask-print.mjs';
