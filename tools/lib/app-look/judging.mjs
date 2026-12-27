@@ -9,7 +9,6 @@ import { captureShots, screenList, shotsOf } from './capture.mjs';
 import { clearCarried, heldFaults } from './carried.mjs';
 import { baselineOf, faultsOf, measure, returnsOf } from './checks.mjs';
 import { directionsOf } from './directions.mjs';
-import { markOf } from '../really-changed.mjs';
 import { dirOf, fileRecord, guideFaults, lastOf, load, sha }
   from './order.mjs';
 import { readOf, workOf, worldsOf } from './read.mjs';
@@ -65,7 +64,9 @@ export async function approved(ctx, rows, make = remade) {
     material: () => JSON.stringify(now),
     remake: async (list) => {
       now = await make(ctx, part, ids, list);
-      return { version: markOf(now), file: `screens ${part}` };
+      // the work is the stylesheets: the capture's rows hold no picture,
+      // so a change of look alone would read as nothing new
+      return { version: lookShas(ctx.file).join(), file: `screens ${part}` };
     } });
     const talk = await passed(o, mended);
     returned.push(part);
