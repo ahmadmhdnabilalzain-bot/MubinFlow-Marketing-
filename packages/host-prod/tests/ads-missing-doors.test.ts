@@ -14,7 +14,7 @@ import { repliesStep } from "../src/ads-replies-door";
 import { pgRecords } from "../src/kv";
 import { serviceHost } from "../src/service-host";
 import { decideMatters } from "../src/team-decide";
-import { listQueue } from "../src/team-queue";
+import { listQueue, takeItem } from "../src/team-queue";
 import { CLIENT, freshDb, host } from "./kit";
 
 const door = {};
@@ -69,6 +69,21 @@ describe("a running order with no door", () => {
     const alarms = await h.ports.store.list(CLIENT, "alarm");
     expect(alarms.ok && alarms.records).toEqual([]);
   });
+  it("stays the same matter, still taken, as platforms change",
+    async () => {
+      const h = await host(await freshDb());
+      const rec = pgRecords(h.db, h.time.iso);
+      await adsDoorRow(rec, CLIENT, "o1", ["meta"], "2026-12-01T09:00:00Z");
+      const [was] = await open(rec);
+      await takeItem(rec, was!.id, { id: "u1", name: "U" },
+        "2026-12-01T10:00:00Z", was!.at);
+      await adsDoorRow(rec, CLIENT, "o1", ["meta", "tiktok"],
+        "2026-12-01T11:00:00Z");
+      const [now] = await open(rec);
+      expect(now).toMatchObject({ id: was!.id, at: was!.at,
+        state: "taken", takenBy: { id: "u1" } });
+      expect(now!.reasons.join(" ")).toContain("Meta, TikTok");
+    });
   it("is a person's: no seat is asked and no client is told", async () => {
     const h = await host(await freshDb());
     const rec = pgRecords(h.db, h.time.iso);
