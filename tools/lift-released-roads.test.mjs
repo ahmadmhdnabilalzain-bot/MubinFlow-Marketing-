@@ -633,6 +633,23 @@ for (const [how, words] of [['identical', FINDING],
   }
 }
 
+test('hand-over, the words of a stopped talk again: held, one row, no ask',
+  async () => {
+    const road = handOverRoad();
+    assert.equal(await road.run(), false);
+    const order = read(road.file);
+    const { lifted, ...talk } = order.talks[0];
+    order.talks[0] = { ...talk, stands: false,
+      stopped: new Date().toISOString() };
+    fs.writeFileSync(road.file, JSON.stringify(order));
+    road.round(FINDING, 2);
+    road.clean = true;
+    const asked = road.asked.length;
+    assert.equal(await road.run(), false, 'a stop ends it');
+    assert.equal(road.asked.length, asked, 'nobody is asked');
+    assert.equal(openRows(road.file, JOB).length, 1, 'one row');
+  });
+
 test('a refusal with no listed finding, released: held, one row', async () => {
   const road = pictureRoad();
   road.unlisted = true;
