@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { argsOf, kept, PLANTS, prove } from './lead/prove.mjs';
+import { argsOf, guarded, kept, PLANTS, prove } from './lead/prove.mjs';
 import { checked, toolParts } from './lead/prove-parts.mjs';
 import { countsOf, runPart, safeEnv } from './lead/prove-run.mjs';
 import { tableOf } from './lead/prove-table.mjs';
@@ -106,4 +106,9 @@ test('each walk named in the table has its own file', () => {
   assert.equal(own('lift-released-roads'),
     'tools/lift-released-roads.test.mjs');
   assert.equal(own('release-walks'), 'tools/talk-release-x.test.mjs');
+});
+
+test('six orders runs only where no real model client can start', () => {
+  assert.equal(guarded(process.cwd(), 'HEAD'), true);
+  assert.equal(guarded(process.cwd(), 'no-such-hash'), false);
 });

@@ -98,6 +98,22 @@ const holds = (root, older, hash) => {
   } catch { return false; }
 };
 
+const GUARDED = ['packages/intake-reader/src/sdk-see.ts',
+  'packages/runner/src/council-member.ts',
+  'packages/runner/src/sdk-session.ts', 'packages/runner/src/sorter.ts',
+  'tools/lib/claude-spawn.mjs'];
+
+/** True where no test of `hash` can start a real model client: it holds
+ * the commit that made it so, or every road to one imports the guard. */
+export function guarded(root, hash) {
+  if (holds(root, '7eaf52c2', hash)) return true;
+  return GUARDED.every((f) => {
+    try {
+      return git(root, 'show', `${hash}:${f}`).includes('no-live-model');
+    } catch { return false; }
+  });
+}
+
 export async function main(argv, root = process.cwd()) {
   const a = argsOf(argv);
   if (!a.hash) throw new Error('usage: prove.mjs <hash> [--out dir]');
@@ -111,7 +127,7 @@ export async function main(argv, root = process.cwd()) {
     lanes.push(await laneOf(root, hash, out, n));
   }
   const { tree } = lanes[0];
-  const sixOrders = holds(root, '7eaf52c2', hash);
+  const sixOrders = guarded(root, hash);
   // without that guard the host's six orders is not run either: it is
   // taken out of the runner's own trees, and the table says so
   if (!sixOrders) {
@@ -120,7 +136,7 @@ export async function main(argv, root = process.cwd()) {
   }
   const all = [...partsOf(tree, { sixOrders }),
   ...sixOrders ? [] : [{ name: 'host-six-orders', cmd: null,
-    why: `needs 7eaf52c2: ${HOST_SIX} is left out` }],
+    why: `no model guard: ${HOST_SIX} is left out` }],
   ...a.plant.map((p) => PLANTS[p])];
   const asked = a.only ? all.filter((p) => a.only.includes(p.name)
     || p.name.startsWith('planted-')) : all;

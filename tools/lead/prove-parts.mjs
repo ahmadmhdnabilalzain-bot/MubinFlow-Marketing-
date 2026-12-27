@@ -111,7 +111,7 @@ export function toolParts(files, { sixOrders }) {
     ...legs(rest, 8).map((own, i) => listPart(`tools-${i + 1}`,
       own.length ? [...NODE, ...own] : null, 90)),
     ...(six.length ? [part('six-orders', null, 1,
-      { why: 'needs 7eaf52c2, which this hash does not hold' })] : [])];
+      { why: 'no guard against a real model client (7eaf52c2)' })] : [])];
 }
 
 const of = (n, make) => Array.from({ length: n }, (_, i) => make(i + 1));
