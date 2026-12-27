@@ -28669,11 +28669,12 @@
     "// a returned document takes. Code never decides by the ",
     "client's words: ⏎ * to every post and never goes back. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/reads-that-f",
+     "ail.test.ts"
+    ]
    ]
   },
   {
@@ -31710,11 +31711,12 @@
     "/** \"I do not know the order\": held by a talk of any ",
     "order. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/reads-that-f",
+     "ail.test.ts"
+    ]
    ]
   },
   {
@@ -32904,11 +32906,12 @@
    "words": [
     "* in either case, with at most one full stop after it. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/reads-that-f",
+     "ail.test.ts"
+    ]
    ]
   },
   {

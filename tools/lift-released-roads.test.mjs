@@ -323,7 +323,8 @@ function copyReviewRoad() {
       return page();
     },
     confirm: async (pages, open) => pages.map((p) => `## ${p.name}\n${
-      open[p.name].faults.map((_, i) => `${i + 1}: mended`).join('\n')}`)
+      open[p.name].faults.map((_, i) => `${i + 1}: ${road.clean ? 'mended'
+        : 'not, the claim is still there'}`).join('\n')}`)
       .join('\n'),
     rule: async (_who, task) => {
       road.asked.push(task);

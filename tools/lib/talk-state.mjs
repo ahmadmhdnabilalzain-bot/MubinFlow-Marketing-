@@ -31,15 +31,30 @@ export const goesOn = (t) => t.state === 'confirmed' && !waits(t)
   && !(t.stands === false && t.stopped);
 
 
-/** Still this matter's talk: not confirmed, or ruled and not acted on.
- * Nothing new opens on the matter while it is. */
-export const unsettled = (t) => t.state !== 'confirmed' || waits(t)
+/** Closed because its work was replaced: nobody has judged what stands. */
+export const replaced = (t) => Boolean(t.replacedBy);
+
+/** Still this matter's talk: replaced, not confirmed, or ruled and not
+ * acted on. A replaced one is never taken up again: a newer talk is. */
+export const unsettled = (t) => replaced(t) || t.state !== 'confirmed'
+  || waits(t)
   || unlifted(t) || unasked(t);
+
+const piece = (id) => String(id).split('#')[0];
+
+/** True where a settled talk of `talks` came after the replaced `t`. */
+const succeeded = (t, talks) => replaced(t) && talks.some((s, i) => (
+  !unsettled(s) && (piece(s.id) === piece(t.replacedBy)
+    || (piece(s.id) === piece(t.id) && i > talks.indexOf(t)))));
+
+/** The talks of `talks` that still hold their matter. */
+export const stillHolds = (talks) => (talks ?? [])
+  .filter((t) => unsettled(t) && !succeeded(t, talks));
 
 /** True where a talk of `talks` went to a manager and is still unsettled:
  * nothing is filed or counted on the matter it was about. */
-export const openRuled = (talks) => (talks ?? [])
-  .some((t) => t.ruler && unsettled(t));
+export const openRuled = (talks) => stillHolds(talks)
+  .some((t) => t.ruler);
 
 /** A judge's verdict a gate may exit 0 on: a pass whose talk with the
  * maker, where it has one, holds nothing. */

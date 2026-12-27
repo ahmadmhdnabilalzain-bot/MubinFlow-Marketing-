@@ -3,6 +3,7 @@
 // director reads them against their own named faults, all in one call,
 // and confirms only when none is left.
 import { liftSeat } from './talk-seats.mjs';
+import { stillHolds } from './talk-state.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { namedFaults, verdictsOf } from './copy-faults.mjs';
@@ -118,7 +119,7 @@ const spent = (record) => Object.keys(record.open ?? {}).some((name) =>
   record.rounds?.[name] >= PAGE_ROUNDS);
 
 export async function copyTalk(record, next, io) {
-  const waiting = record.talks.find(unsettled);
+  const waiting = stillHolds(record.talks)[0];
   if (Object.keys(record.open).some((n) => pick(next, n) < 0)) {
     throw new Error('review: a page with an open talk was not named: '
       + Object.keys(record.open).join(', '));

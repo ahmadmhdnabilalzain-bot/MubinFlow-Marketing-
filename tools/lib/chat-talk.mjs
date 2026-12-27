@@ -42,7 +42,8 @@ export async function replyTalk(o) {
   const { talks, save } = o.book;
   // an unsettled talk is taken up with what is on file; after a settled
   // one, this answer is new and is read
-  const open = talks.length && unsettled(talks.at(-1));
+  const open = talks.length && unsettled(talks.at(-1))
+    && !talks.at(-1).replacedBy;
   let text = o.reply;
   const points = JSON.stringify(o.points);
   const covers = o.covers?.length > 1 ? `\n\n--- it answers the client `

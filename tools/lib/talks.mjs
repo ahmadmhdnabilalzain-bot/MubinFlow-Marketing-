@@ -41,8 +41,8 @@ import { spokenOf, unsaid } from './said-words.mjs';
 import { carryOut, confirmHad, failedTries, ruling, silentHeld }
   from './talk-ruling.mjs';
 import { due, woken } from './talk-due.mjs';
-import { ruledText, unasked, unlifted, unsettled, waits }
-  from './talk-state.mjs';
+import { ruledText, unasked, unlifted, unsettled, waits, replaced,
+  stillHolds } from './talk-state.mjs';
 
 const ORG = new URL('../../org/org.json', import.meta.url);
 export const onRoster = (id) => JSON.parse(fs.readFileSync(ORG, 'utf8'))
@@ -93,8 +93,9 @@ const heldBy = (t) => {
 /** Why talks still hold the work; [] when every one is confirmed. */
 export const talkProblems = (talks) => (!Array.isArray(talks)
   ? ['no talks on the record: nothing was confirmed']
-  : talks.filter(unsettled)
-    .map((t) => `talk ${t.id}: ${t.asker} with ${t.to} is ${heldBy(t)}`));
+  : stillHolds(talks).map((t) => (replaced(t)
+    ? `replaced, not yet judged: ${t.id}`
+    : `talk ${t.id}: ${t.asker} with ${t.to} is ${heldBy(t)}`)));
 
 /** What `file` keeps; `empty` where there is none. A file that cannot
  * be read may hold a talk, so nothing starts over on it. */
@@ -270,7 +271,9 @@ async function opened(r, talks, spec, at) {
   const same = talks.filter((t) => t.id === spec.id
     || t.id.startsWith(`${spec.id}#`));
   const last = same.at(-1);
-  if (last && !moved(last, spec)) return talks.indexOf(last);
+  if (last && !replaced(last) && !moved(last, spec)) {
+    return talks.indexOf(last);
+  }
   for (const id of [spec.opener, spec.answerer]) {
     if (!onRoster(id)) {
       throw new Error(`talk ${spec.id}: ${id} is not on the roster`);
