@@ -40,6 +40,8 @@ function world() {
     if (seat === 'quality-reviewer' && /ruling/.test(system)) {
       return { text: had('I write it as ruled.') };
     }
+    if (seats.writer === 'throws') throw new Error('the writer broke');
+    if (seats.writer) return { text: '' };
     seats.pages += 1;
     seats.told.push(task);
     const page = pageOf(facts);
@@ -77,3 +79,25 @@ test('a held "stands", a person answers, a new page is written once',
     assert.equal(w.seats.pages, pages + 1, 'one new page');
     assert.equal(w.rows().length, 0, JSON.stringify(w.rows()));
   });
+
+for (const fails of ['throws', 'says nothing']) {
+  test(`a released page whose writer ${fails} never reaches the client`,
+    async () => {
+      const w = world();
+      await w.run();
+      w.seats.back = true;
+      const [row] = w.rows();
+      await releaseRow(w.file, 'INT-rb', { matter: row.matter,
+        words: WORDS, by: 'account-manager' });
+      w.seats.writer = fails;
+      const first = await w.run().catch((e) => e.message);
+      w.seats.writer = undefined;
+      const again = await w.run().catch((e) => e.message);
+      for (const said of [first, again]) {
+        assert.notEqual(said, 'awaiting-client');
+      }
+      assert.equal(w.rows().length, 1, JSON.stringify([again, w.rows()]));
+      assert.deepEqual(JSON.parse(fs.readFileSync(w.file, 'utf8'))
+        .clientQueue ?? [], []);
+    });
+}

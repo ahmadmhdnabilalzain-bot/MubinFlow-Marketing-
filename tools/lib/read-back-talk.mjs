@@ -44,14 +44,14 @@ export async function pageTalk(io, deps, state) {
   const hold = () => deps.hold?.(state);
   // the talk on file comes before the page: only its word is asked
   // no job number, no row to file: a talk is then only the seats' matter
-  const owed = () => io.order && unfinished({ talks: state.talks,
+  const owed = (before) => io.order && unfinished({ talks: state.talks,
     save: hold, order: io.order, matter: 'read-back',
     ...(io.rows ?? { on: {} }),
-    // a released talk is carried on by the page's own talk below, which
-    // seats the writer: this look leaves that one alone
-    of: (t) => t.channel === 'read-back' && !sentBack(t),
+    // before the round, a released talk is left to the page's own talk
+    // below, which seats the writer; after it, one still unacted holds
+    of: (t) => t.channel === 'read-back' && !(before && sentBack(t)),
     material: () => state.got?.summary, ...ruleAndHave(sayOf(deps)) });
-  await owed();
+  await owed(true);
   // each change of facts is a new reading: its page is confirmed on its
   // own, also where the facts are ones seen before
   if (state.key !== io.key) Object.assign(state, { key: io.key,
