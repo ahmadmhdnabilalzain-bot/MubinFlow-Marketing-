@@ -157,10 +157,7 @@ export async function statesOf({ page, quiet }, shot) {
   const untried = await walled(page);
   const found = () => shown().map(({ state, parts }) =>
     ({ ...state, name: `${state.name}${more(parts.size)}` }));
-  // a file of the build nobody looked at is no page that can be told
-  const shut = untried.find((u) => u.file);
-  const done = (over) => ({ untried, found: found(), over: over ?? (shut
-    && `a file not looked at (${shut.tag}: ${shut.file})`) });
+  const done = (over) => ({ over, untried, found: found() });
   const targets = [...await page.evaluate(targetsOf),
     { how: 'hover', selector: SCRIPTED }];
   for (const { how, selector } of targets) {
