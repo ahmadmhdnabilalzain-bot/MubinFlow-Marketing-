@@ -12,6 +12,7 @@ import { changeRows, heldDirs, openRows, teamRoot }
 import { refreshTalks } from './talk-seat.mjs';
 import { talkShelf } from './talk-shelf.mjs';
 import { afterRelease } from './held-join.mjs';
+import { releasePaid } from './needed-file.mjs';
 import { heldList, writeList } from './held-list.mjs';
 import { held, reasked, reopen, silent } from './talk-ruling.mjs';
 import { keepJson, readKept } from './talks.mjs';
@@ -208,6 +209,11 @@ export async function releaseRow(orderFile, job, said, seats) {
   const dirs = heldDirs(orderFile, job);
   // a talk a dead run left open keeps its one row until it closes: the
   // clock only starts its step again
+  // a paid file released as gone may be bought once more
+  if (!said.clock) {
+    openRows(orderFile, job).filter((r) => r.matter === matter)
+      .forEach((r) => releasePaid(r.why ?? ''));
+  }
   changeRows(orderFile, job, matter, (r) => {
     // a gate's row goes when the gate passes, never by words
     if (r.gate || shut.has(r.talkFile)) return r;
