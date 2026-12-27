@@ -119,6 +119,40 @@ describe("a fix offered later is a new wait", () => {
   });
 });
 
+describe("each watch names what was asked, as a thing to do", () => {
+  const steps = ["brief", "readback", "payment", "audit-technical",
+    "audit-onpage", "audit-local", "audit-geo", "themes", "change-set",
+    "approval", "preview", "client-approval", "handover", "fix-proposal"];
+  it("search, at every step of the client's", async () => {
+    for (const [next, words] of [["brief", /form/], ["readback", /read back/],
+      ["payment", /payment/], ["client-approval", /change set/],
+      ["fix-approval", /fixes/]] as const) {
+      const x = await world({ search: { ports: {} as never, rules: {} as
+        never, open: async () => [{ order: "q5", since: AT }] } });
+      const o = newSearchOrder("q5", CLIENT, "https://x.example/", false);
+      o.done.push(...next === "fix-approval" ? steps
+        : steps.slice(0, steps.indexOf(next)));
+      if (next === "fix-approval") o.fix = { status: "offered", at: AT };
+      await x.records.put("search-order", `${CLIENT}/q5`, o);
+      const [f] = await x.watch()!.facts(CLIENT);
+      expect(f!.owes?.en, next).toMatch(words);
+      await x.h.close();
+    }
+  });
+  it("social, the chat and the payment", async () => {
+    for (const [brief, words] of [[false, /short chat/],
+      [true, /payment/]] as const) {
+      const x = await world({ social: social({ briefConfirmed: brief,
+        paid: false }) });
+      await x.records.put("social-order", `${CLIENT}/s1`, { step: "x",
+        since: AT, pieces: [] });
+      const [f] = await x.watch()!.facts(CLIENT);
+      expect(f!.owes?.en).toMatch(words);
+      await x.h.close();
+    }
+  });
+});
+
 describe("another machine adds its watch", () => {
   it("is read with the rest", async () => {
     const x = await world({ watches: [{ facts: async () => [{ order: "l1",

@@ -92,8 +92,11 @@ export type AdsState = { step: AdsStep; since: string;
   moneyAgain?: number;
   /** When the money was asked; only an act after it counts. */
   moneyAsked?: string; money?: AdsMoneyApproval;
-  /** When the client was last asked for their ad accounts. */
-  linkAsked?: string;
+  /** When the client was last asked for their ad accounts, and since when
+   * our own check of them has been failing. */
+  linkAsked?: string; linkDownAt?: string;
+  /** Milliseconds since then that our check was failing. */
+  linkAway?: number;
   /** Paused campaigns of an earlier plan, kept (never deleted): the
    * client's view shows them as stopped, replaced by the new plan. */
   retired?: AdsRetired[];
@@ -201,7 +204,8 @@ function owedByClient(s: AdsState | undefined): boolean {
 /** When the question the client is asked now was put to them: the 30 days
  * count from it, never from the payment or an earlier step (4rg). */
 function askedAt(s: AdsState): string {
-  const put = s.step === "link" ? s.linkAsked
+  const put = s.step === "link" ? s.linkAsked && new Date(
+      Date.parse(s.linkAsked) + (s.linkAway ?? 0)).toISOString()
     : s.step === "money" ? s.moneyAsked
     : Object.values(s.creatives).filter((c) => c.status === "shown")
       .map((c) => c.shownAt).sort().at(-1);
@@ -232,6 +236,8 @@ export function adsOrderWatch(records: ServiceRecords,
         out.push({ order, paid: true, waiting: waits,
           ...(waits ? { owes: OWES[step]! } : {}), waitingSince: since,
           lastClientActionAt: s?.lastClientAt ?? since,
+          ...(waits && step === "link" && s?.linkAsked
+            ? { askedAt: s.linkAsked } : {}),
           approved: step === "running",
           ...(s?.lastRoundAt ? { lastRoundAt: s.lastRoundAt } : {}),
           roundsUsed: Object.values(s?.creatives ?? {}).reduce(
