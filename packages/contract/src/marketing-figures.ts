@@ -194,8 +194,9 @@ export const MarketingAlarmKind = z.enum(["post-behind", "week-behind",
   "talk-held"]);
 export type MarketingAlarmKind = z.infer<typeof MarketingAlarmKind>;
 
-/** What an answer says of a held reply, as a field of its own beside the
- * words: nothing is read out of the words. `print` names the draft. */
+/** What an answer says of a held reply or piece, as a field of its own
+ * beside the words: nothing is read out of the words. `print` names the
+ * draft. */
 export const MarketingAlarmReply = z.discriminatedUnion("do", [
   z.strictObject({ do: z.literal("send-draft"), print: text(1, 64) }),
   z.strictObject({ do: z.literal("do-not-send") }),
@@ -208,8 +209,18 @@ export const MarketingAlarmReply = z.discriminatedUnion("do", [
   z.strictObject({ do: z.literal("done"), dailyAed: z.number().min(0) }),
   /** A draft was stopped and nothing else is to be said to the client. */
   z.strictObject({ do: z.literal("no-answer-needed") }),
+  // a held piece or comment: stop it, or let it go on
+  z.strictObject({ do: z.literal("stop") }),
+  z.strictObject({ do: z.literal("go-on") }),
+  // a set's two faces: the named posts are made again
+  z.strictObject({ do: z.literal("remake") }),
 ]);
 export type MarketingAlarmReply = z.infer<typeof MarketingAlarmReply>;
+
+/** What a person answered; a row that comes back keeps it in history. */
+const AlarmAnswer = z.strictObject({ by: MarketingAgentId, at: Timestamp,
+  kind: z.enum(["action", "reason"]), words: marketingProse(600),
+  reply: MarketingAlarmReply.optional() });
 
 /** An alarm: one for each kind and subject, raised once. The account
  * manager answers within a business day with an action or a reason; an
@@ -259,9 +270,7 @@ const AlarmRow = z.strictObject({
   /** The orders a which-order row asks about: an answer is tested
    * against these, never against the row's words. */
   asked: z.array(MarketingJobNumber).optional(),
-  answer: z.strictObject({ by: MarketingAgentId, at: Timestamp,
-    kind: z.enum(["action", "reason"]), words: marketingProse(600),
-    reply: MarketingAlarmReply.optional() }).optional(),
+  answer: AlarmAnswer.optional(),
   escalatedAt: Timestamp.optional(),
   escalatedTo: MarketingAgentId.optional(),
   /** Closed by itself: the cause went away (a day was read). */
@@ -282,9 +291,7 @@ const AlarmRow = z.strictObject({
    * answer kept here is never read as an answer to a later hold. */
   history: z.array(z.strictObject({ figures: text(1, 400),
     raisedAt: Timestamp, closedAt: Timestamp.optional(),
-    answer: z.strictObject({ by: MarketingAgentId, at: Timestamp,
-      kind: z.enum(["action", "reason"]), words: marketingProse(600),
-      reply: MarketingAlarmReply.optional() }).optional() })).optional(),
+    answer: AlarmAnswer.optional() })).optional(),
 });
 /** Checked at every write. A held row nothing would take the answer of
  * is filed with the shelf "run": never refused, never lost. */

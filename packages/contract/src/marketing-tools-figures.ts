@@ -26,6 +26,7 @@ export const MarketingAlarmAnswerInput = z.strictObject({
   answer: z.strictObject({
     kind: z.enum(["action", "reason"]),
     words: marketingProse(600).min(10),
+    /** For a held piece: stop it, or let it go on. */
     reply: MarketingAlarmReply.optional(),
   }),
 });

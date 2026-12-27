@@ -13,7 +13,9 @@ import {
   answerOf, heardAt, keepStory, lineFor, previewOf, save, show, shownKey,
   slots, storyOf, tell, tellShown, type Ctx, type Kept,
 } from "./social-order-ctx";
-import { heldAnswered, raiseHeld } from "./social-order-held";
+import { closeRows } from "./order-held";
+import { endedByStop, heldAnswered, raiseHeld } from "./social-order-held";
+import { waitForYes, yesGiven } from "./social-order-yes";
 import { resumeHeld, tellHold, carry, makeFirstSet, plain, releaseHeld, vetted }
   from "./social-order-make";
 import { buyerSettled } from "./social-order-buyer";
@@ -70,12 +72,14 @@ async function takeAct(c: Ctx, a: ClientAct) {
   if (p && a.kind === "approve") {
     p.status = "approved"; p.approvedBy = "client";
     p.approvedAt = c.at;
+    if (p.awaitsYes) await yesGiven(c, p);
   } else if (p && a.kind === "comment" && read?.changesPiece === false) {
     // a question only: answered in words, and no round is used
   } else if (p && a.kind === "comment") {
     const d = freeChange(c.rec.pieces, p, a.text);
     if (d.ok) {
-      p.status = "revising"; p.request = a.text;
+      p.before = structuredClone(p);
+      p.status = "revising"; p.request = a.text; p.asked = a.id;
       const n = roundsOf(p.revised);
       await tell(c, `${p.id}/revising${n > 0 ? `-${n + 1}` : ""}`, "stage",
         socialLine("revising", slots(p)));
@@ -95,8 +99,17 @@ async function taken(c: Ctx, a: ClientAct) {
 }
 
 async function reviseOne(c: Ctx, p: PieceState) {
-  const { rescript, ...next } = await c.p.revise(c.client, c.order, p,
-    p.request ?? "");
+  const changed = await c.p.revise(c.client, c.order, p, p.request ?? "");
+  // the comment could not be read yet: its row, and the change waits
+  if ("held" in changed) {
+    await raiseHeld(c, p, changed.held);
+    return changed.held;
+  }
+  // it was read: its row and alarm are over
+  await closeRows(c.e, c.client, p.talkHeld ?? [], "the change was read",
+    c.at);
+  delete p.talkHeld;
+  const { rescript, ...next } = changed;
   if (rescript) {
     await reopenScript(c, Object.assign(p, next), rescript);
     return;
@@ -119,8 +132,11 @@ async function reviseOne(c: Ctx, p: PieceState) {
   if (!("piece" in v)) throw new Error(`the change to ${p.id} did not `
     + `pass our own review: ${v.reasons.join("; ")}`);
   delete p.left;
+  delete p.before;
   Object.assign(p, next, v.piece, { status: "waiting", stage: "final",
     revised: roundsOf(p.revised) + 1 });
+  // the change landed: nothing waits on the one that was ended
+  delete p.awaitsYes;
   keepStory(c.rec, p);
   await show(c, p);
 }
@@ -129,13 +145,20 @@ async function reviseOne(c: Ctx, p: PieceState) {
  * failure is tried again after a wait, and the third tells the client. */
 async function reviseDue(c: Ctx) {
   for (const p of c.rec.pieces.filter((x) => x.status === "revising")) {
+    const waits = p.talkHeld !== undefined
+      && !await heldAnswered(c, p, () => save(c));
+    if (await endedByStop(c, p)) continue;
+    if (waits) continue;
     await save(c);
-    const ran = await runSlot(c.e, c.row, c.client, `${c.order}:revise`,
+    const ran = await runSlot(c.e, c.row, c.client,
+      `${c.order}:revise:${p.asked ?? ""}`,
       `social-order:${c.order}:revise:${p.id}:${roundsOf(p.revised)}`, c.at,
       c.zone, async () => {
-        await reviseOne(c, p);
+        const held = await reviseOne(c, p);
         await save(c);
-        return { ok: true };
+        // held work is not done: its slot stays open for the next asking
+        return held ? { ok: false, code: "held", held,
+          message: held[0]!.why } : { ok: true };
       });
     if (ran) c.out.push(ran);
   }
@@ -151,6 +174,11 @@ async function watchSilence(c: Ctx) {
     since: c.at, window: 0, hours: undefined as number | undefined };
   for (const p of c.rec.pieces) {
     if (p.status !== "waiting" || p.shownAt === undefined) continue;
+    // its change was ended: nothing but the client's yes approves it
+    if (p.awaitsYes) {
+      await waitForYes(c, p);
+      continue;
+    }
     const month = p.shownAt === at && p.stage === "first";
     const told = await heardAt(c, month ? "month/preview" : shownKey(p));
     if (told === null) {

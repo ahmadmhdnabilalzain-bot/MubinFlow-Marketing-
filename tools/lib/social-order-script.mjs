@@ -100,8 +100,11 @@ async function month(k, c, o, n, at, firstDay, mix) {
     mix);
   const pieces = await inParallel(made, PARALLEL, async (w, i) => {
     const id = `p${i + 1}`;
-    if (isFilm(w)) return scriptPiece(c, o, id, w, k.keep);
+    // a video held at the wish check shows no script until it passed
+    if (isFilm(w) && !w.unmade) return scriptPiece(c, o, id, w, k.keep);
     await k.keep(c, o, id, w);
+    if (w.unmade) return { ...k.asPiece(id, w, { standIn: false },
+      undefined), files: [], hook: hookOf(w) };
     const r = await k.picture(c, o, id, w, people[i]);
     await k.samePicture(c, o, id);
     return { ...k.asPiece(id, w, r, undefined), hook: hookOf(w) };

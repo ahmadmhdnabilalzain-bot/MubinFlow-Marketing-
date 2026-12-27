@@ -6,7 +6,7 @@ import {
   marketingAlarmsToEscalate, marketingAlarmWords, marketingAnswerBy,
 } from "@payroll/engine/marketing";
 import {
-  marketingAlarmUp, marketingAnswerAlarm,
+  marketingAlarmUp, marketingAnswerAlarm, marketingDeclaredRow,
   marketingOk, marketingRefuse,
 } from "@payroll/marketing/marketing";
 import type { FigureDeps } from "./figures-deps";
@@ -34,12 +34,17 @@ export async function answerAlarm(d: FigureDeps, client: string,
     reply?: MarketingAlarmReply },
   by: "account-manager" | "operations-manager" = "account-manager"):
   Promise<boolean> {
-  if (a.words.trim().length < 10) return false;
+  // a held piece's declared reply counts with or without words; free
+  // words on its row are filed at any length
+  const declared = ["stop", "go-on", "remake"].includes(a.reply?.do ?? "");
+  if (a.words.trim().length < 10 && !declared
+    && !marketingDeclaredRow(subject)) return false;
   const at = await d.now();
   // the answer and the release of a held talk are stored together
   const r = await d.store.transaction(client, async (tx) => {
     const w = await marketingAnswerAlarm(tx, client, kind, subject, at,
-      by, { ...a, words: a.words.trim() });
+      by, { ...a,
+        words: a.words.trim() || a.reply?.do || "-" });
     return w.ok ? marketingOk({})
       : marketingRefuse("already-decided", w.why);
   });

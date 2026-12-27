@@ -94,8 +94,14 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
       const run = () => withUsage({ job: jobOf(o), order: o,
         service: 'social-content', root: jobsRoot, spend },
       () => f(c, o, ...a));
-      return name === 'makeSet' || name === 'makePlan'
-        ? heldMake(k.dir(c, o), jobOf(o), run) : run();
+      if (name === 'makeSet' || name === 'makePlan') {
+        return heldMake(k.dir(c, o), jobOf(o), run);
+      }
+      // a change whose comment cannot be read yet waits under its row
+      return name === 'revise' ? run().catch((e) => {
+        if (e.unread !== 'comment-sort') throw e;
+        return { held: [e.held] };
+      }) : run();
     }]));
   return asJob(ofItsPiece({
     ...script,

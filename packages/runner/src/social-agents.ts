@@ -91,7 +91,9 @@ export type FilmFacts = { file?: string; lengthMs?: number;
   error?: string };
 /** One picture a seat is shown: the post's own picture, a still. */
 export type SeatPicture = { path: string; mediaType: string };
-export type SeatAnswer = { ok: boolean; reasons: string[] };
+export type SeatAnswer = { ok: boolean; reasons: string[];
+  /** Declared by the seat: the person's face is what is wrong. */
+  face?: true };
 
 const FRAME = /(contact-?sheet|^[a-z]*\d+-sheet\.|(^|[-_.])frames?[-_.]?\d)/i;
 const str = { type: "string" };
@@ -174,10 +176,12 @@ const oneTool = (langs: Lang[]): SessionTool => ({ name: "piece",
   inputSchema: piece(langs) as never });
 const VERDICT: SessionTool = { name: "verdict", description: "Your "
   + "judgement of the post: approve it, or return it. Give your reasons "
-  + "in your own words either way. Call it once.", inputSchema: {
-  type: "object", required: ["verdict", "reasons"], properties: { verdict: {
-    enum: ["approve", "return"] }, reasons: { type: "array",
-    items: str } } } };
+  + "in your own words either way. `face` is true only when the person's "
+  + "face itself is what is wrong: not believable, or not the person of "
+  + "the other posts. Call it once.", inputSchema: {
+  type: "object", required: ["verdict", "reasons", "face"], properties: {
+    verdict: { enum: ["approve", "return"] }, reasons: { type: "array",
+      items: str }, face: { type: "boolean" } } } };
 
 const Step = z.unknown().optional();
 const Motion = z.object({ family: z.string().min(1),
@@ -309,8 +313,12 @@ applied: Applied.optional(), design: designOf(langs).optional() })
 // never more pieces than were asked: each is made and paid for
 const piecesOf = (langs: Lang[], asked: number) => z.object({
   pieces: z.array(pieceOf(langs)).min(1).max(asked) });
-const Verdict = z.object({ verdict: z.enum(["approve", "return"]),
-  reasons: z.array(z.string()) });
+// a return that does not declare the face is unread, and asked again
+const Verdict = z.discriminatedUnion("verdict", [
+  z.object({ verdict: z.literal("approve"), reasons: z.array(z.string()),
+    face: z.boolean().optional() }),
+  z.object({ verdict: z.literal("return"), reasons: z.array(z.string()),
+    face: z.boolean() })]);
 
 const FORMAL = { en: "English",
   ar: "formal Modern Standard Arabic" };
@@ -501,6 +509,8 @@ export function runnerSocialAgents(cfg: IntakeAgentsConfig,
           : [])].join("\n\n"),
         { tools: [], call: async () => undefined, firstImages: pictures });
       if (!r.value) throw new Error(r.error ?? "the seat gave nothing");
-      return { ok: r.value.verdict === "approve", reasons: r.value.reasons };
+      const { verdict, reasons, face } = r.value;
+      return { ok: verdict === "approve", reasons,
+        ...(verdict === "return" && face ? { face } : {}) };
     }, stats };
 }

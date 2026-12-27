@@ -9,11 +9,14 @@ import {
   keepStory, save, show, slots, tell, type Ctx,
 } from "./social-order-ctx";
 import { makingLine, socialLine } from "./social-order-lines";
-import { heldAnswered, raiseHeld } from "./social-order-held";
+import { closeRows, stopAsked, stoppedSince } from "./order-held";
+import {
+  endChange, endedByStop, heldAnswered, raiseHeld,
+} from "./social-order-held";
 import { calendarize } from "./social-month";
 import { captionFaults } from "./social-caption-gate";
 import {
-  announceScripts, planned, scripted, scriptWindow,
+  announceScripts, isVideo, planned, scripted, scriptWindow,
 } from "./social-script";
 import type { PicturePipe } from "./social-look";
 import type { MadeSet, PieceState, SeniorAnswer, SocialFacts, SocialPiece }
@@ -45,7 +48,9 @@ async function judge(c: Ctx, p: SocialPiece): Promise<SeniorAnswer> {
   const rules = await c.p.captionRules?.(c.client, c.order);
   const before = await captionFaults(p, rules);
   if (before.length) return { ok: false, reasons: before };
-  const a = await c.p.senior(c.client, c.order, p);
+  const rows = c.rec.pieces.find((x) => x.id === p.id)?.talkHeld ?? [];
+  const a = await c.p.senior(c.client, c.order, p,
+    () => stopAsked(c.e, c.client, rows));
   if (!a.ok || !a.piece) return a;
   const after = await captionFaults(a.piece, rules);
   return after.length ? { ok: false, reasons: after } : a;
@@ -109,6 +114,18 @@ async function tellLeft(c: Ctx, p: PieceState) {
 export async function carry(c: Ctx, p: PieceState) {
   if (p.check === "todo") {
     const v = await vetted(c, plain(p));
+    if ("piece" in v && await stoppedBeforePass(c, p, v.piece)) {
+      return save(c);
+    }
+    // a video held until now comes with its script: the client reads it
+    // and approves it before anything is made
+    if ("piece" in v && !p.scripting && isVideo(v.piece) && v.piece.script) {
+      c.rec.scripts ??= { ...scriptWindow(c.at, c.hours) };
+      Object.assign(p, v.piece, planned(v.piece, c.at,
+        c.rec.scripts.deadline));
+      await save(c);
+      return announceScripts(c);
+    }
     if ("piece" in v) Object.assign(p, v.piece, { check: "passed" });
     else Object.assign(p, { check: v.unprepared ? "unprepared"
       : "returned", reasons: v.reasons,
@@ -153,6 +170,8 @@ export async function makeFirstSet(c: Ctx, f: SocialFacts):
       : await c.p.makeSet(c.client, c.order, count, c.at, c.rec.firstDay,
         c.rec.mix);
     if (!made.ok) return makeFailed(c, made);
+    await closeRows(c.e, c.client, c.rec.talkHeld ?? [], "the step ran",
+      c.at);
     delete c.rec.talkHeld;
     // the picture pipe (4vy): two ports, off unless the ports carry them
     const pipe = (c.p as { pipe?: PicturePipe }).pipe;
@@ -208,12 +227,38 @@ export async function releaseHeld(c: Ctx) {
       && p.check !== "unprepared";
     if (!held) continue;
     const talk = p.talkHeld !== undefined;
-    if (talk && !await heldAnswered(c, p, () => save(c))) continue;
+    const waits = talk && !await heldAnswered(c, p, () => save(c));
+    if (await endedByStop(c, p)) continue;
+    if (waits) continue;
     if (!talk && p.checkedAt !== undefined
       && hoursSince(p.checkedAt, c.at) < RECHECK_HOURS) continue;
     await rejudge(c, p);
     await save(c);
   }
+}
+
+/** A stop said while the piece was being made is looked at right before
+ * it passes: what was made is kept and the piece is stopped. A piece
+ * that does pass closes its rows. */
+async function stoppedBeforePass(c: Ctx, p: PieceState,
+  made: Partial<SocialPiece>): Promise<boolean> {
+  if (!p.talkHeld) return false;
+  const rec = { held: p.talkHeld };
+  if (await stoppedSince(c.e, c.client, rec, c.at,
+    async (said) => c.p.release?.(c.client, c.order, said))) {
+    if (p.before) {
+      await endChange(c, p);
+      return true;
+    }
+    Object.assign(p, made, { check: "returned", talkHeld: rec.held,
+      reasons: ["stopped by our team"], checkedAt: c.at });
+    return true;
+  }
+  await closeRows(c.e, c.client, p.talkHeld, "the piece passed", c.at);
+  delete p.talkHeld;
+  if (p.before) delete p.awaitsYes;
+  delete p.before;
+  return false;
 }
 
 async function rejudge(c: Ctx, p: PieceState) {
@@ -225,6 +270,7 @@ async function rejudge(c: Ctx, p: PieceState) {
     if (p.talkHeld) return;
     return tellHold(c, p);
   }
+  if (await stoppedBeforePass(c, p, a.piece ?? {})) return;
   Object.assign(p, a.piece ?? {}, { check: "passed" });
   keepStory(c.rec, p);
   if (c.rec.making?.shownAt) await show(c, p);

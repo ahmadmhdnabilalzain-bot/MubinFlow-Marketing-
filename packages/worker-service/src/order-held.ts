@@ -3,7 +3,7 @@
 // once; a silent talk's hold is also asked again by the clock. No other
 // hold is ever started by time.
 import {
-  marketingHeldAlarm, marketingHeldToldUp,
+  marketingHeldAlarm, marketingHeldOver, marketingHeldToldUp,
 } from "@payroll/marketing/marketing";
 import type { JobEnv } from "./jobs";
 import type { OrderKind, OrderRecord } from "./order-kind";
@@ -33,6 +33,16 @@ const toldUp = async (e: JobEnv, client: string, alarm: string,
   }
 };
 
+const shown = (text: string, max: number) => text.length <= max ? text
+  : `${text.slice(0, max - 30)}… (+${text.length - max + 30} characters)`;
+
+/** A row's words; one that comes back quotes what was answered. */
+function figures(why: string, answered?: string): string {
+  const quote = answered === undefined ? ""
+    : ` Answered before: "${shown(answered, 90)}".`;
+  return shown(why, 400 - quote.length) + quote;
+}
+
 /** Raises one alarm a held row and notes them on the order's record. */
 export async function holdRun(e: JobEnv, client: string, order: string,
   rec: Pick<OrderRecord, "held">, r: HeldResult,
@@ -42,45 +52,106 @@ export async function holdRun(e: JobEnv, client: string, order: string,
   for (const row of r.held) {
     const was = before.find((h) => h.matter === row.matter);
     // a row whose words changed since its alarm is told again
-    if (was && !(row.history && was.said !== row.at)) {
-      rec.held.push(note(was.alarm, row, at, was));
-      await toldUp(e, client, was.alarm, row, at);
+    const known = was && !(row.history && was.said !== row.at)
+      ? was.alarm : undefined;
+    const job = row.order ?? order;
+    const name = `run ${job} ${row.matter} `;
+    let subject = known ?? name + row.at;
+    const answer = (await alarmOf(e, client, subject))?.answer;
+    // a declared row whose answer settled nothing ("go on", or one
+    // carried before it was held again) comes back: one row a matter
+    const spent = answer !== undefined && !was?.stopped
+      && declaredRow(row.matter)
+      && (was === undefined || answer.reply?.do === "go-on");
+    if (known && !spent) {
+      rec.held.push(note(known, row, at, was));
+      await toldUp(e, client, known, row, at);
       continue;
     }
-    const job = row.order ?? order;
-    // the row's own time: an old answer releases no later hold, and the
-    // same row read twice raises one alarm
-    const name = `run ${job} ${row.matter} `;
-    const old = await e.host.ports.store.get(client, "alarm",
-      `talk-held/${name}${row.at}`);
-    // a row that outlived its answer is a new hold, never the old one
-    const subject = name + (old.ok && old.record.answer ? at : row.at);
+    // any other row that outlived its answer is a new hold
+    if (!known && answer !== undefined && !spent) subject = name + at;
     if (!await marketingHeldAlarm(e.host.ports.store, client, subject,
-      `job ${job}`, `job ${job}: ${row.why}`, row.at, "run", row.to)) {
+      `job ${job}`, figures(`job ${job}: ${row.why}`, spent
+        ? answer.words : undefined), spent ? at : row.at, "run",
+        row.to)) {
       throw new Error(`no alarm could be raised on order ${order}`);
     }
-    rec.held.push(note(subject, row, at));
+    rec.held.push(note(subject, row, at, spent ? was : undefined));
     await toldUp(e, client, subject, row, at);
   }
+  // a matter no longer held closes its row by itself
+  await closeRows(e, client, before.filter((h) => !rec.held!.some((x) =>
+    x.alarm === h.alarm)), "the step ran past it", at);
 }
 
-type Said = { matter: string; words: string; by: string; clock?: boolean };
+type Said = { matter: string; words: string; by: string; clock?: boolean;
+  stop?: boolean; goOn?: boolean; remake?: boolean };
 
 const due = (h: Noted, at: string) => h.clock === true
   && Date.parse(at) - Date.parse(h.since!) >= dueAfter(h.tries!) * 60_000;
 
-/** Each noted alarm of `held` that was answered in words, and each silent
- * hold the clock has come to (`at`): nobody's words, only "ask again". */
+/** A row decided by a declared reply only: free words are filed on its
+ * alarm and change nothing. */
+const declaredRow = (matter: string) =>
+  /^(wish-judge|comment-sort|set-face)\//.test(matter);
+
+async function alarmOf(e: JobEnv, client: string, alarm: string) {
+  const got = await e.host.ports.store.get(client, "alarm",
+    `talk-held/${alarm}`);
+  return got.ok ? got.record : undefined;
+}
+
+/** What a noted row has to be told now, if anything. */
+async function saidOf(e: JobEnv, client: string, h: Noted, at: string):
+  Promise<Said | undefined> {
+  const answer = (await alarmOf(e, client, h.alarm))?.answer;
+  const clock = () => due(h, at)
+    ? { matter: h.matter, words: "", by: "clock", clock: true } : undefined;
+  if (!declaredRow(h.matter)) {
+    return answer ? { matter: h.matter, words: answer.words, by: answer.by }
+      : clock();
+  }
+  const stop = answer?.reply?.do === "stop";
+  // two faces in a set: its own two answers, and no clock
+  if (h.matter.startsWith("set-face/")) {
+    const reply = answer?.reply?.do;
+    return answer && (reply === "remake" || reply === "go-on")
+      ? { matter: h.matter, words: answer.words, by: answer.by,
+        remake: reply === "remake" } : undefined;
+  }
+  if (answer && stop !== !!h.stopped) {
+    return { matter: h.matter, words: answer.words, by: answer.by,
+      ...(stop ? { stop } : { goOn: true }) };
+  }
+  return h.stopped ? undefined : clock();
+}
+
+/** Each noted alarm of `held` that was answered, and each silent hold the
+ * clock has come to (`at`): nobody's words, only "ask again". */
 async function answered(e: JobEnv, client: string, held: Noted[],
   at: string, take: (said: Said, h: Noted) => Promise<void>) {
   for (const h of [...held]) {
-    const got = await e.host.ports.store.get(client, "alarm",
-      `talk-held/${h.alarm}`);
-    const said = got.ok ? got.record.answer : undefined;
-    if (said) await take({ matter: h.matter, words: said.words,
-      by: said.by }, h);
-    else if (due(h, at)) await take({ matter: h.matter, words: "",
-      by: "clock", clock: true }, h);
+    const said = await saidOf(e, client, h, at);
+    if (said) await take(said, h);
+  }
+}
+
+/** The note after what was said: the clock's stays, a stop waits for a
+ * reply that takes it back, an answer ends it. */
+function after(h: Noted, said: Said, at: string): Noted[] {
+  const { stopped: _s, ...plain } = h;
+  if (said.clock) return [{ ...h, tries: h.tries! + 1, woken: true }];
+  if (said.stop) return [{ ...h, stopped: true }];
+  return said.goOn ? [{ ...plain, clock: true, since: h.since ?? at,
+    tries: h.tries ?? 0 }] : [];
+}
+
+/** Closes the rows of notes that are over: each alarm by itself. */
+export async function closeRows(e: JobEnv, client: string,
+  held: readonly Noted[], why: string, at: string): Promise<void> {
+  for (const h of held) {
+    if (!await marketingHeldOver(e.host.ports.store, client, h.alarm, why,
+      at)) throw new Error(`talk-held/${h.alarm} could not be closed`);
   }
 }
 
@@ -94,13 +165,47 @@ export async function carried(e: JobEnv, client: string,
   await answered(e, client, rec.held ?? [], at, async (said, h) => {
     await release(said);
     rec.held = (rec.held ?? []).flatMap((x) => x !== h ? [x]
-      : said.clock ? [{ ...x, tries: x.tries! + 1, woken: true }] : []);
+      : after(h, said, at));
     await keep();
+    if (said.stop) await closeRows(e, client, [h], "stopped", at);
+    if (said.remake !== undefined) {
+      await closeRows(e, client, [h], "answered", at);
+    }
   });
   if ((rec.held ?? []).some((h) => !h.woken)) return false;
   if (!rec.held?.length) delete rec.held;
   await keep();
   return true;
+}
+
+/** Has a person declared a stop on any of these rows? */
+export async function stopAsked(e: JobEnv, client: string,
+  held: readonly Noted[]): Promise<boolean> {
+  for (const h of held.filter((x) => declaredRow(x.matter))) {
+    const answer = (await alarmOf(e, client, h.alarm))?.answer;
+    if (answer?.reply?.do === "stop") return true;
+  }
+  return false;
+}
+
+/** True where a person stopped the work while it was being made: looked
+ * at right before it passes on. */
+export async function stoppedSince(e: JobEnv, client: string,
+  rec: Pick<OrderRecord, "held">, at: string,
+  release: (said: Said) => Promise<unknown>): Promise<boolean> {
+  let stopped = false;
+  for (const h of [...rec.held ?? []]) {
+    if (!declaredRow(h.matter)) continue;
+    const answer = (await alarmOf(e, client, h.alarm))?.answer;
+    if (answer?.reply?.do !== "stop") continue;
+    const said = { matter: h.matter, words: answer.words, by: answer.by,
+      stop: true };
+    await release(said);
+    rec.held = rec.held!.map((x) => x === h ? { ...h, stopped: true } : x);
+    await closeRows(e, client, [h], "stopped", at);
+    stopped = true;
+  }
+  return stopped;
 }
 
 /** `carried` for an order's own record. */

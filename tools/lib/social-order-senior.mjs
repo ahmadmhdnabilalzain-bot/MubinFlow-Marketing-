@@ -23,27 +23,39 @@ import { bareCarousel, dropsSlides } from './social-order-picture.mjs';
 import { sameScript } from './social-order-script.mjs';
 import { SCRIPT_KEPT, DESIGNED, roundOf } from './social-order-kept.mjs';
 import { inRuleStep } from './rule-binding.mjs';
+import { STOPPED, withStopLook } from './stop-look.mjs';
+import { askFace, faceHeld } from './social-set-face.mjs';
 
 export function seniorSeam(k) {
   const {
     jobsRoot, catalogue, motion, describe, describePicture, wishFaults,
-    watchFor, agents, jobOf, door, matrix, names, dir, written, briefOf,
+    watchFor, late, agents, jobOf, door, matrix, names, dir, written, briefOf,
     langsOf, gated, lay, redesign, asWritten, keep, seenBy, designed,
-    madeFilm, clientFiles,
+    madeFilm, clientFiles, newFace,
   } = k;
   // a post's review is part of its design; a film's is not (4vc)
   const bounded = (c, o, p, fn) => inRuleStep(
     isFilm(written(c, o, p.id)) ? 'film' : 'social-design', fn);
   const seams = {
-    async senior(c, o, p) {
+    async senior(c, o, p, stopped) {
       const b = await briefOf(c, o);
       let cur = { ...written(c, o, p.id), caption: p.caption };
       let now = await asWritten(c, o, cur, p);
       let film = p.film;
       let reasons = [];
       let sheet;
+      // a set that waits on its two faces buys nothing
+      const waits = () => (cur.design?.people
+        ? faceHeld(dir(c, o), jobOf(o)) : null);
+      if (waits()) return waits();
       // judged again as drawn: a wish may be newer than the piece
-      const broken = await wishFaults?.(c, o, cur) ?? [];
+      let broken;
+      try { broken = await wishFaults?.(c, o, cur, p.id) ?? []; } catch (e) {
+        // no answer on this piece holds it alone, by its row
+        if (e.unread !== 'wish-judge') throw e;
+        return { ok: false, held: true, reasons: [e.message],
+          rows: [e.held] };
+      }
       const at = path.join(dir(c, o), `talks-${p.id}.json`);
       const { talks, save } = talksAt(at);
       atHome(talks, { ...heldAt(dir(c, o), p.id), job: jobOf(o) });
@@ -53,6 +65,18 @@ export function seniorSeam(k) {
         return { ok: false, reasons: broken, ...held(),
           ...(held().held ? { rows: pieceRows(dir(c, o), jobOf(o), p.id,
             'account-manager', broken.join('; ')) } : {}) };
+      }
+      // held at the wish check, it was not made yet: now it is
+      if (cur.unmade) {
+        const made = await late(c, o, p, stopped);
+        // stopped before anything was paid: handed back as it is, and
+        // held by the look right before it passes
+        if (!made) return { ok: true, piece: p };
+        // only its script is new: the client reads it first
+        if (made.script) return { ok: true, piece: made };
+        p = made;
+        now = await asWritten(c, o, cur, p);
+        film = p.film;
       }
       const notes = await watchFor?.() ?? [];
       const seatBrief = notes.length ? { ...b, watchFor: notes } : b;
@@ -78,6 +102,10 @@ export function seniorSeam(k) {
         const a = await door('social-seat', i.seat, c, o,
           () => agents.seat(seatBrief, read, i.seat, facts, pics));
         if (!a.ok) reasons = a.reasons;
+        if (!a.ok && a.face === true) {
+          const passed = await newFace(c, o, p.id, cur);
+          if (passed.length) askFace(dir(c, o), passed);
+        }
         return { verdict: a.ok ? 'approve' : 'return', reasons: a.reasons };
       };
       // a returned post goes back to the writer before the seat reads it
@@ -140,6 +168,10 @@ export function seniorSeam(k) {
         return stop(reasons.length ? reasons : [`${r.by} did not pass it`]);
       }
       dropRows(dir(c, o), jobOf(o), p.id);
+      // still marked unmade while the set waits: it is drawn after
+      if (waits()) return waits();
+      // passed: what was made late is made, and no longer marked unmade
+      if (cur.unmade) await keep(c, o, p.id, { ...cur, unmade: undefined });
       return { ok: true, piece: { ...now, caption: cur.caption,
         ...(cur.left ? { left: cur.left } : {}),
         files: film ? filesOf(p.id, film) : now.files,
@@ -147,7 +179,13 @@ export function seniorSeam(k) {
           : film } : {}) } };
     },
   };
-  return { senior: (c, o, p) => bounded(c, o, p,
-    () => seams.senior(c, o, p)),
+  // everything paid for under the seat looks for a stop first; one that
+  // meets it hands the piece back, to be held by the look before it passes
+  const judged = (c, o, p, stopped) => withStopLook(stopped, () => bounded(
+    c, o, p, () => seams.senior(c, o, p, stopped))).catch((e) => {
+    if (String(e?.message).includes(STOPPED)) return { ok: true, piece: p };
+    throw e;
+  });
+  return { senior: judged,
   release: async (c, o, said) => releasePiece(dir(c, o), jobOf(o), said) };
 }
