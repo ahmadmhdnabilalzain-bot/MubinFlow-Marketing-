@@ -17,6 +17,8 @@
     "tools/lib/unjudged.mjs: a judge's own words that it saw nothing; a",
     "hit makes its point no answer. It holds, and drops no work (5af).",
     "tools/lib/build-needs.mjs: picks files by their extension.",
+    "tools/lib/social-film-kept.mjs: picks files by their extension.",
+    "tools/lib/atomic-write.mjs: picks renders by their extension.",
     "tools/lib/card-preview.mjs: the words only name which screen a card",
     "promises; the refusal rests on whether that screen file is there:",
     "a missing file is refused, never passed."
@@ -125,6 +127,8 @@
     "tools/lib/bar-judge.mjs",
     "tools/lib/brand-rules.mjs",
     "tools/lib/build-needs.mjs",
+    "tools/lib/social-film-kept.mjs",
+    "tools/lib/atomic-write.mjs",
     "tools/lib/build-release.mjs",
     "tools/lib/business-read.mjs",
     "tools/lib/cache-check-static.mjs",
