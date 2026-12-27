@@ -347,6 +347,7 @@ jobs:
       - run: >-
           node tools/tmp.mjs npx vitest run -c vitest.journeys.config.ts
           --shard=${{ matrix.shard }}/6 --reporter=default --reporter=json
+          --reporter=./tests/journeys/at-once.ts
           --outputFile=.check/journeys.json
       - name: Every skipped journey test, with its reason
         if: ${{ !cancelled() }}
