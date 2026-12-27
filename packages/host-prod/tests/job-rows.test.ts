@@ -266,7 +266,8 @@ describe("a social piece's row, and the answer to it", () => {
       const said = await marketingAnswerAlarm(h.ports.store, CLIENT,
         "talk-held", alarm!.subject, h.time.iso(), "account-manager",
         { kind: "reason", words });
-      expect(said).toEqual({ ok: false, why: "Nothing was bought. The piece "
+      expect(said).toEqual({ ok: false, noted: true,
+        why: "Nothing was bought. The piece "
         + "is still waiting: release it, or change the work. Answer goOn: "
         + "true (buys this piece once more) or reply stop (nothing is "
         + "bought, it stays held)." });
