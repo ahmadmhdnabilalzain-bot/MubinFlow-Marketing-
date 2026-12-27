@@ -19,6 +19,8 @@ it("tells a changed row once more, and only once", async () => {
     history: [{ why: first.why, at: first.at }] };
   for (const row of [first, first, next, next]) await run(row);
   const all = await store.list("cafe", "alarm", () => true);
-  expect(all.ok && all.records).toHaveLength(2);
+  // the same row, brought up to the new words
+  expect(all.ok && all.records.map((x) => x.record.figures))
+    .toEqual([expect.stringContaining("The take was lost.")]);
   expect(rec.held).toHaveLength(1);
 });
