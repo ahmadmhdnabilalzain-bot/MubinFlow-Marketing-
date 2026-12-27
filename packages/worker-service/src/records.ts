@@ -114,8 +114,10 @@ export function fileRecords(folder: string): ServiceRecords {
     },
     list: async <T>(c: string, prefix = "") => {
       let names: string[] = [];
-      try { names = readdirSync(path.join(folder, safe(c))); } catch {
-        return [];
+      try { names = readdirSync(path.join(folder, safe(c))); } catch (e) {
+        // not there yet is empty; a folder that cannot be read is not
+        if ((e as { code?: string }).code === "ENOENT") return [];
+        throw e;
       }
       const out: { key: string; value: T }[] = [];
       for (const n of names.filter((x) => x.endsWith(".json")).sort()) {
