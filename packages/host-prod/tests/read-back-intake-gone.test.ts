@@ -1,6 +1,6 @@
-// A website order whose named intake is gone: no seat is asked, nothing
-// is bought, the team has one row that says why, and the next client's
-// order goes on.
+// A website order whose named intake is gone, or holds no record: no
+// seat is asked, nothing is bought, the team has one row that says why,
+// and the next client's order goes on.
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -14,23 +14,28 @@ let now = "2026-12-07T09:00:00.000Z";
 const iso = () => now;
 const who = { id: "p1", name: "A person" };
 
-/** Two paid website orders on signed chats; only c2's intake is there. */
-function orders() {
+/** Two paid website orders on signed chats; c2's intake is there, c1's
+ * holds `c1`, or is not there at all. */
+function orders(c1: string | undefined) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "gone-"));
   for (const c of ["c1", "c2"]) {
     const intake = path.join(dir, c, "intake.json");
     fs.mkdirSync(path.join(dir, c));
-    if (c === "c2") fs.writeFileSync(intake, "{}");
+    const text = c === "c2" ? "{}" : c1;
+    if (text !== undefined) fs.writeFileSync(intake, text);
     fs.writeFileSync(path.join(dir, c, "order.json"), JSON.stringify({
       client: c, intake: { kind: "chat", file: intake } }));
   }
   return dir;
 }
 
-describe("a website order whose named intake is gone", () => {
+describe.each([["is gone", undefined], ["holds []", "[]"],
+  ["holds a bare word", '"yes"']])("a website order whose intake %s",
+(_name, holds) => {
   it("buys nothing, has one row and stops no other client", async () => {
+    now = "2026-12-07T09:00:00.000Z";
     const { db } = await host(await freshDb());
-    const dir = orders();
+    const dir = orders(holds);
     const asked: string[] = [];
     const h = { db, time: { iso }, ports: {
       notify: { put: async () => ({ ok: true }) },

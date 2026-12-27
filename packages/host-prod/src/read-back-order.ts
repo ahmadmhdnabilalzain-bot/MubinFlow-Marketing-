@@ -7,7 +7,7 @@ import { marketingClientWords } from "@payroll/marketing/marketing";
 import { createHash } from "node:crypto";
 import { marketingChatKey, marketingClientLine }
   from "@payroll/contract";
-import { clearMatter, freed, FREES, ORDER_READ_BACK, queueClientMessage,
+import { clearMatter, FREES, spendMark, ORDER_READ_BACK, queueClientMessage,
   stoppedMatter, unconfirmed, type OrderReadBack, type PageDraft }
   from "@payroll/marketing-worker-service";
 import type { MarketingTalk } from "@payroll/engine/marketing";
@@ -80,16 +80,6 @@ async function ask(h: ProdHost, make: ReadBack, a: ReadBackAsk,
     under: (fn) => underOrderFile(h.db, a.client, fn) }) ?? null;
 }
 
-/** True where a person marked the page's row done. The mark is spent
- * before anything is asked, so one mark buys one try (LEDGER 5ef). */
-async function askedAgain(env: never, matter: string, client: string,
-  at: string) {
-  if (!await freed(env, matter, "")) return false;
-  await stoppedMatter(env, matter, { client, kind: "read-back-waiting", at,
-    reasons: ["no read-back page: asked again after it was marked done"] });
-  return true;
-}
-
 /** How often a lost call of an unconfirmed talk is taken up before it
  * waits for the team, who were told of it by the talk's name. */
 const TRIES = 3;
@@ -108,7 +98,7 @@ async function makePage(h: ProdHost, make: ReadBack, client: string,
   // row is marked done, and a lost call of an open talk is taken up only
   // so often
   if (same && !(open && tries < TRIES)
-    && !await askedAgain(env, matter, client, at)) return false;
+    && !await spendMark(env, matter, at)) return false;
   const talks = was?.talks ?? [];
   let draft = was?.draft;
   const kept = () => ({ order, version: version - 1, corrections,

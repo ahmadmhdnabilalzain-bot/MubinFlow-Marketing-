@@ -201,7 +201,7 @@ export type { AdsSearchWords, AdsSeen } from "./ads-ports";
 export { adWordsWhy } from "./ads-words-gate";
 export type { AdWords, ClaimProof } from "./ads-words-gate";
 export { GATE } from "./ads-preflight";
-export { fileMatter, clearMatter, freed, stoppedMatter, FREES,
+export { fileMatter, clearMatter, spendMark, stoppedMatter, FREES,
   TEAM_MATTERS, type Matter }
   from "./team-matter";
 export { BASELINE_DAYS, crisisBaseline, recordedNegative }

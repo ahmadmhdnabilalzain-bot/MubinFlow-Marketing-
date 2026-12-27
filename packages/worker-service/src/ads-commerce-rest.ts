@@ -3,7 +3,7 @@
 import type { CatalogueRecord } from "./ads-commerce";
 import type { JobEnv } from "./jobs";
 import { changeMark } from "./stops";
-import { clearMatter, freed } from "./team-matter";
+import { clearMatter, spendMark } from "./team-matter";
 import { triageKey, triageMatter } from "./triage";
 
 export const CATALOGUES = "ads-commerce";
@@ -26,8 +26,8 @@ export async function rests(e: JobEnv, client: string, order: string,
   if (was.failures < MAX_TRIES) return false;
   const key = `${client}/${order}`, since = was.stoppedAt ?? at;
   const same = await changeMark(e, client) === was.mark;
-  const done = same && await freed(e,
-    triageKey(client, jobOf(order), "error"), since);
+  const done = same && await spendMark(e,
+    triageKey(client, jobOf(order), "error"), at);
   if (same && !done) {
     const kept = { ...was, stoppedAt: since };
     if (!was.stoppedAt) await e.records.put(CATALOGUES, key, kept);

@@ -76,14 +76,25 @@ async function doneAt(e: JobEnv, key: string) {
   const had = await e.records.get<Filed>(TEAM_MATTERS, key);
   const w = await e.records.get<{ of?: string; done?: { at: string } }>(
     "senior-queue-work", key);
-  return had && w?.of === had.at ? w.done?.at : undefined;
+  return had?.status === "open" && w?.of === had.at ? w.done?.at
+    : undefined;
 }
 
-/** True where a person marked the matter done since `since`: the job it
- * is about runs at this pass, whatever rest it has. */
-export async function freed(e: JobEnv, key: string, since: string):
+/** True where an open matter is marked done and the mark is not spent:
+ * the job it is about runs at this pass, whatever rest it has. */
+export async function freed(e: JobEnv, key: string): Promise<boolean> {
+  return await doneAt(e, key) !== undefined;
+}
+
+/** Spends the mark as the run it buys starts: the matter is opened anew
+ * at `at`, so one mark frees once, whatever time it carries. False where
+ * there was none. */
+export async function spendMark(e: JobEnv, key: string, at: string):
   Promise<boolean> {
-  return (await doneAt(e, key) ?? "") > since;
+  if (!await freed(e, key)) return false;
+  const had = await e.records.get<Filed>(TEAM_MATTERS, key);
+  await e.records.put(TEAM_MATTERS, key, { ...had!, at });
+  return true;
 }
 
 /** Files the matter of a job that rests. One already marked done that

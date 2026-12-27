@@ -6,7 +6,7 @@
 import type { AdsPlan, AdsPlatformPlan } from "./ads-ports";
 import type { AdsRun } from "./ads-core";
 import { changeMark } from "./stops";
-import { clearMatter, freed } from "./team-matter";
+import { clearMatter, spendMark } from "./team-matter";
 import { triageKey, triageMatter } from "./triage";
 
 /** The platforms whose writer takes a click cap. */
@@ -58,7 +58,7 @@ async function triesLeft(r: AdsRun, job: string, step: string,
   was: { tries: number; at?: string } | undefined) {
   if (!was || was.tries < ASKS) return was?.tries ?? 0;
   const since = was.at ?? r.at;
-  if (await freed(r.e, triageKey(r.client, job, step), since)) {
+  if (await spendMark(r.e, triageKey(r.client, job, step), r.at)) {
     return ASKS - 1;
   }
   const why = `the ads specialist was asked ${ASKS} times and gave no `
