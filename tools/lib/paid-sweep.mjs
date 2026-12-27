@@ -95,7 +95,7 @@ export async function sweepPaid({ dir = paidJobsDir(), now = Date.now,
       await told(at, key, file, []);
     } catch (e) {
       await told(at, key, file, [`unreadable: the paid record ${file} `
-        + `cannot be taken up (${String(e?.message ?? e).slice(0, 200)}): `
+        + `cannot be taken up (${String(e?.message ?? e)}): `
         + 'what it bought is not collected; a person looks at it']);
       out.push({ key, state: 'unread' });
     }

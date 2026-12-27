@@ -9,5 +9,7 @@ export type Host = Pick<ProdHost, "db" | "ports" | "time" | "config">;
 export const apart = (h: Host, client: string | undefined,
   record: MarketingRecordName, work: () => Promise<unknown>) =>
   marketingApart({ store: h.ports.store, now: h.time.iso,
-    holder: h.config.holder, up: () => h.db.query("select 1") },
+    // a host opened without settings has no book of its own
+    holder: h.config?.holder ?? client ?? "",
+    up: () => h.db.query("select 1") },
   client, record, work);

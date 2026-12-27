@@ -50,7 +50,7 @@ export async function adsDoorRow(store: MarketingStore, client: string,
   const figures = `order ${order}: it promises that comments are read and `
     + `answered, and ${adsUnreadWords(dark)}.`;
   if (!await marketingHeldAlarm(store, client, subject, "your ads",
-    figures.slice(0, 400), at, "run", "account-manager", undefined,
+    figures, at, "run", "account-manager", undefined,
     undefined, undefined, order)) {
     throw new Error(`no row could be raised on order ${order}`);
   }
