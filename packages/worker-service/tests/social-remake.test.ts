@@ -88,15 +88,13 @@ describe("a held film's row", () => {
       (await t.rows()).length]).toEqual([1, 0, 1, 2]);
   });
 
-  it.each([["stop", { reply: { do: "stop" } }],
-    ["settled", { settled: true }]])("%s: nothing bought, stays held",
-    async (_n, a) => {
-      const t = await held(true);
-      expect(await t.answer(a)).toEqual({ ok: true });
-      for (let day = 0; day < 4; day += 1) await t.tick();
-      expect([t.remade(), t.s.calls.deliver, (await t.state()).status])
-        .toEqual([0, 0, "held"]);
-    });
+  it("stop: nothing bought, stays held, the row open", async () => {
+    const t = await held(true);
+    expect(await t.answer({ reply: { do: "stop" } })).toEqual({ ok: true });
+    for (let day = 0; day < 4; day += 1) await t.tick();
+    expect([t.remade(), t.s.calls.deliver, (await t.state()).status,
+      (await t.open()).length]).toEqual([0, 0, "held", 1]);
+  });
 
   it("words alone are noted and change nothing", async () => {
     const t = await held(true);

@@ -221,7 +221,8 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     ...(takenBack ? {} : { ...closedAt && { closedAt },
       ...closedWhy && { closedWhy } }),
     answer: { by, at, ...answer },
-    ...(settled ? { closedAt: at } : {}) }, got.version);
+    ...(settled ? { closedAt: at,
+      ...(part && { closedWhy: "settled" }) } : {}) }, got.version);
   if (!w.ok) return { ok: false, why: "the alarm changed" };
   if (reply && kind === "talk-held") await release();
   // recorded first, so it is placed once; both doors come through here

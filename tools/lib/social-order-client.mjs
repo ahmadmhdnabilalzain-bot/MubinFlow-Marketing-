@@ -152,7 +152,7 @@ export function clientSeams(k) {
       if (!usesLayout(w)) throw new Error(`${p.id} has no kept design`);
       return { files: (await pictured(c, o, p.id, w)).files };
     },
-    async deliver(c, o, pieces) {
+    async deliver(c, o, pieces, _at, notMade) {
       const [main, second] = await langsOf(c, o);
       const lost = pieces.flatMap((p) => lostCaptions(p.caption,
         second ? [main, second] : [main]).map((l) =>
@@ -168,7 +168,7 @@ export function clientSeams(k) {
         arabic: p.caption.ar !== undefined,
         files: p.files.map((f) => ({ name: f,
           bytes: fs.readFileSync(path.join(dir(c, o), f)),
-          standIn: p.standIn })) })) });
+          standIn: p.standIn })) })), notMade });
       if (!z.ok) return { ok: false, message: z.reason };
       await mem.delivered(c, o, pieces);
       return { ok: true, ref: keepZip(c, z.zip), sha256: createHash(

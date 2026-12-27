@@ -2,6 +2,7 @@
 // answer on its row. goOn makes it once more by the piece's own road; a
 // stop or "settled" buys nothing and the piece stays held.
 import { closeRows } from "./order-held";
+import { formOf } from "./social-calendar";
 import { endChange } from "./social-order-held";
 import { save, type Ctx } from "./social-order-ctx";
 import type { PieceState, SocialPiece } from "./social-order-types";
@@ -22,6 +23,16 @@ export const partNote = (p: PieceState) =>
 export type Again = { plain: (p: PieceState) => SocialPiece;
   carry: (c: Ctx, p: PieceState) => Promise<unknown> };
 
+/** The piece is not made: it leaves the set, named with the reason. */
+function closeOff(c: Ctx, p: PieceState, a: { words: string; by: string }) {
+  c.rec.notMade = [...(c.rec.notMade ?? []), { id: p.id, form: formOf(p),
+    day: p.day, why: p.reasons?.[0] ?? "", reason: a.words, by: a.by,
+    at: c.at }];
+  c.rec.pieces = c.rec.pieces.filter((x) => x.id !== p.id);
+  if (c.rec.stories) c.rec.stories = c.rec.stories.filter(
+    (x) => x.id !== `${p.id}-story`);
+}
+
 /** Acts on what was answered on the piece's row, if anything. */
 export async function partAnswered(c: Ctx, p: PieceState, again: Again) {
   const note = partNote(p)!;
@@ -30,11 +41,12 @@ export async function partAnswered(c: Ctx, p: PieceState, again: Again) {
   if (!got.ok) return;
   const row = got.record;
   const reply = row.answer?.reply?.do;
-  if (reply === "stop") {
-    if (p.before) return endChange(c, p);
-    return closeRows(c.e, c.client, [note], "stopped", c.at);
-  }
-  if (!row.goOns && reply !== "go-on") return;
+  const settled = row.closedAt !== undefined && row.closedWhy === "settled";
+  // a held change is ended either way: the piece is what it was
+  if (p.before && (settled || reply === "stop")) return endChange(c, p);
+  if (settled) return closeOff(c, p, row.answer!);
+  // a stop buys nothing: the row stays, for goOn or settled
+  if (reply === "stop" || (!row.goOns && reply !== "go-on")) return;
   const make = c.p.remake;
   if (!make) return;
   // the row goes first: one answer buys one making, however it ends
