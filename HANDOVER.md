@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-27T01:31Z (lead). Owner: "Update handover every 30 minutes"
+Updated: 2026-12-27T02:02Z (lead). Owner: "Update handover every 30 minutes"
 and, at 06:08Z: "Update handover fully so that the next session continues
 directly without me repeating myself on any of the stuff we discussed".
 
@@ -91,33 +91,33 @@ typecheck are green and no reader's NO stands; check.yml on core; the tools
 reviewer reads the 58 once; the lead's proof on that exact version
 (decisions file, "Proof"); pull request; main; the same proof there.
 
-Rows, 01:31Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
+Rows, 02:02Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
 - OWNER, 01:15Z: "You have 2 hours max to solve step 2"; 01:17Z, going
   to sleep for 6 hours: "expecting all 5 tasks to be done fully the way i
-  requested" (5eg). So fourth merge and task 4 have workers again.
-- NEW COURSE, 00:58Z: every part goes onto core at once; mends follow
-  as small commits ON core; tests run once, on the joined line.
-- core: closed-loop 5c267965 holds outcomes 4b2fac46, talks-release,
-  contact-check 8489f974, work-returned 9f2aef15, talks-d 1310b375,
-  client-yes-b c20ec4dc, failed-reads 083193f9 (by hash, never its tip
-  f1e5588c), paid-collected b5e24506. Asked for next: told-walk
-  04f96279 (only 8917adb7 is in), contact-check 7b6c22b8 (YES).
-- Then no-paid-repeat, may-lift-b (36 clashes), app-core-join (54; takes
-  chat-reply a670f9d6, talks-k 329ec502, talk-ids 568e3cc0): each merges
-  core itself and hands back a head, 01:50Z; last mend 02:00Z.
-- GitHub's check 52036861522 runs on 472f929f, to find reds early; the
-  final head gets its own. Its part "quick": weak-tests, eight tests
-  (told-walk's author). Red scans: talks-release's author.
-- Open mends: client-yes-b points 6 to 10; failed-reads four points;
-  paid-race (paid-collected); chat a670f9d6 has a NO (health).
-- fourth: fourth-join joins the newer orders with each other; it takes
-  core only after step 2 is on main.
-- task 4: every-task 76830277 has the test and the list (709 tasks, 213
-  without an agent); its part 2 assigns them. To core after step 2.
+  requested" (5eg). Told: 03:15Z won't be met. Table of five on waking.
+- Nobody asks them anything while they sleep; nothing is waiting on them.
+- COURSE: every part goes onto core at once; mends follow as small
+  commits ON core; tests run once, on the joined line.
+- core: closed-loop 9d519d5d holds all parts and the app (00ceba06).
+  Asked for next, one push: paid-collected 51a30156, no-paid-repeat
+  82e87333, outcomes 1dd062a8, consent-reds f7e61773, client-yes-b
+  e788c61c, failed-reads 3854080c (by hash, never its tip), talks-d
+  0aa0bd68, one-row-n 3b330ab5, talks-k-corefix b7b07b88, told-walk
+  d5b3e049, contact 3f8f4835, talks-release 19daae85 + 98a37abb.
+- Then GitHub's whole check on that push; the old run 52036861522
+  (472f929f): every red has an owner.
+- may-lift-b 3633aa46: NO, two roots being mended; its author joins
+  may-lift-tests 9344421a. chat-reply eedd29ce at its reader.
+- OPEN MONEY: a buy that names no place (picture, people, film shot);
+  the place on the door's record; a deleted bought picture; a judged
+  held question asked again at each wake; renders after a death.
+- fourth: fourth-join 5e26cae4, apart; core only after step 2 is on
+  main; add the marketing road's documents (sent-back walk).
+- task 4: every-task ebc0ac4e, 711 tasks, 112 without an agent (doors
+  and billing). To core after step 2.
 - Void: 6e5da063, 73c30b2b, 531967a1, 4e1b5e06, 47ed28e7, 1d7890cc,
   ac1f38f1, 4996eae0; w-held-answers; failed-reads 0b17e16a, faba1bda.
   Nine test files unsaved in q1oYhPWu9C1qiboFwj until the owner allows.
-- About 30 machines at once. A stop sent to a worker halts it wholly.
 
 Never `w-talks-d` 8a7df82c, never talks-l9 e6a5ca43 (it breaks the
 late-photo ruling: fourth merge, its last words say how).
