@@ -6,16 +6,31 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { buildOf } from './build-folder.mjs';
-import { cardPickOf } from './concept-set.mjs';
+import { cardFiles } from './card-pick.mjs';
+import { pickedIdOf } from './concept-set.mjs';
 import { headlinesOf, previewOf } from './preview-flow.mjs';
 import { unseenIn } from './seen-text.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
+/** The picked card's headlines: the pick names the card, the card file
+ * holds its words. A card with none to be had is no answer. */
+function cardWords(file, id) {
+  let card;
+  try {
+    card = JSON.parse(fs.readFileSync(cardFiles(file, id).cards, 'utf8'))
+      .kept.find((k) => k.id === id)?.filled;
+  } catch (e) {
+    throw new Error(`the headline of ${id} cannot be read: ${e.message}`);
+  }
+  if (!card?.headline) throw new Error(`no headline is on file for ${id}`);
+  return [card.headline, card.headlineAr].filter(Boolean);
+}
+
 /** The headlines approved for `concept`: the picked card's, else those of
  * its preview, English and Arabic apart. None on file: none. */
-export function approvedWords(order, concept) {
-  const card = cardPickOf(order);
-  if (card) return [card.headline, card.headlineAr].filter(Boolean);
+export function approvedWords(order, concept, file) {
+  const card = pickedIdOf(order);
+  if (card) return cardWords(file, card);
   const row = list(previewOf(order)?.doc?.body?.previews)
     .find((p) => p.concept === concept);
   const { english, arabic } = headlinesOf({ headline: row?.headline });
@@ -31,7 +46,7 @@ const ARABIC = /\p{Script=Arabic}/u;
 export async function missingWords(order, file,
   { concept = list(order.buildMatch).at(-1)?.concept,
     read = unseenIn } = {}) {
-  const words = approvedWords(order, concept);
+  const words = approvedWords(order, concept, file);
   if (!words.length) return undefined;
   const build = buildOf(order, file);
   if (!build) throw new Error('the order has no built page');

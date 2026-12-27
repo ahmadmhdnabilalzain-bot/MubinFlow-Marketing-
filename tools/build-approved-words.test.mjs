@@ -8,6 +8,7 @@ import './lib/ts-load.mjs';
 import { put, read, run, seat, TIGHTER, world }
   from './lib/build-match-testkit.mjs';
 import { missingWords } from './lib/build-words.mjs';
+import { cardFiles, cardPickRecord } from './lib/card-pick.mjs';
 
 /** A world whose preview `c-1` was approved with `headline`. */
 function approved(headline, shows) {
@@ -208,6 +209,43 @@ test('English is read on en/ where the root only sends on', async () => {
   assert.equal(await lost(HEAD, { 'index.html': h1(HEAD),
     'en/index.html': h1('Warm bread') }), HEAD);
 });
+
+/** A card order as the pick files it: the record names the card only. */
+function carded(filled, shows) {
+  const w = approved('', shows);
+  const { cards, picture } = cardFiles(w.file, 'card-s-3');
+  put(picture, 'card picture');
+  if (filled) {
+    put(cards, JSON.stringify({ kept: [{ id: 'card-s-3', filled }],
+      shown: ['card-s-3'] }));
+  }
+  const ownerPick = cardPickRecord(w.file, { ids: ['card-s-3'],
+    words: 'this one' }, 'owner', '2026-12-27T00:00:00Z');
+  return { w, order: { ...read(w.file), ownerPick } };
+}
+
+for (const [name, order] of [
+  ['a picked card', (o) => o],
+  ['an app pick in the older form', ({ ownerPick: _, ...o }) => ({ ...o,
+    conceptPath: 'cards', picks: [{ pick: 'card-s-3' }] })]]) {
+  test(`the headline of ${name} is held against the page`, async () => {
+    const card = { headline: HEAD, headlineAr: AR };
+    const both = carded(card, `${HEAD}</h1><h1>${AR}`);
+    assert.equal(await missingWords(order(both.order), both.w.file),
+      undefined);
+    const english = carded(card, HEAD);
+    assert.equal(await missingWords(order(english.order), english.w.file),
+      AR);
+  });
+}
+
+test('a picked card whose headline cannot be had is never a pass',
+  async () => {
+    const none = carded({ lead: 'no headline' }, HEAD);
+    await assert.rejects(missingWords(none.order, none.w.file), /headline/);
+    const gone = carded(null, HEAD);
+    await assert.rejects(missingWords(gone.order, gone.w.file), /headline/);
+  });
 
 test('a page that cannot be read is never a pass', async () => {
   const w = approved(HEAD, HEAD);
