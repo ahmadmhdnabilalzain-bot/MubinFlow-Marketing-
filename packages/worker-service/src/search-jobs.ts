@@ -6,7 +6,7 @@
 import { delayMatter, delayed, delayPassed } from "./delay-lines";
 import {
   marketingTalkReleased,
-  marketingTalksHeldTold, marketingTalkWoken, marketingHeldOver,
+  marketingTalksHeldTold, marketingTalkWoken, marketingTalkRowsDone,
 } from "@payroll/marketing/marketing";
 import {
   changeMark, restMinutes, talkAnswered, WEEK_AT,
@@ -176,26 +176,6 @@ async function woke(e: JobEnv, o: SearchOrder, at: string) {
   return true;
 }
 
-/** An answered row of the order's talk is over once the talk is
- * confirmed, or once it is held again on a row of its own. */
-async function answeredOver(e: JobEnv, o: SearchOrder, at: string) {
-  if (!o.talks?.length) return;
-  const store = e.host.ports.store;
-  const talks = new Map(o.talks.map((t) => [t.id, t.state]));
-  const l = await store.list(o.client, "alarm", (a) => a.kind
-    === "talk-held" && !a.closedAt && talks.has(a.ofTalk ?? ""));
-  if (!l.ok) throw new Error(l.message);
-  const open = l.records.map((x) => x.record);
-  for (const a of open.filter((x) => x.answer)) {
-    const again = open.some((x) => !x.answer && x.ofTalk === a.ofTalk);
-    if ((again || talks.get(a.ofTalk!) === "confirmed")
-      && !await marketingHeldOver(store, o.client, a.subject,
-        again ? "held again on a new row" : "the talk is confirmed", at)) {
-      throw new Error(`talk-held/${a.subject} could not be closed`);
-    }
-  }
-}
-
 async function one(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
   at: string, out: JobRan[], again: boolean) {
   const was = o.done.length;
@@ -210,7 +190,8 @@ async function one(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
     p.rules);
   await marketingTalksHeldTold(e.host.ports.store, o.client, o.talks ?? [],
     `search order ${o.id}`, at, "search", o.id);
-  await answeredOver(e, o, at);
+  await marketingTalkRowsDone(e.host.ports.store, o.client, o.talks ?? [],
+    at);
   const rec = (state: JobRan["state"], slot: string) =>
     out.push({ job: `search-order:${o.id}`, slot, state });
   // the preview mail already tells the client what to do

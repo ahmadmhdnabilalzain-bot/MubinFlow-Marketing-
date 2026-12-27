@@ -44,9 +44,12 @@ async function walk(throws: number) {
     "order.json");
   fs.writeFileSync(file, JSON.stringify({ orderId: ORDER }));
   const p = port(throws);
-  const order = { files: () => ({ [ORDER]: file }), tools: {
-    port: () => p, picks: () => null, jobNumberOf: () => ORDER,
-    flow: null } } as unknown as OrderDeps;
+  // one client holds the order; the others have none
+  const order = { files: (c: string) => (c === CLIENT
+    ? { [ORDER]: file } : {}), tools: {
+    port: (c: string) => (c === CLIENT ? p
+      : { ...p, orders: async () => [] }), picks: () => null,
+    jobNumberOf: () => ORDER, flow: null } } as unknown as OrderDeps;
   const tick = async () => {
     clock.add(10 * 60_000);
     await runnerTick(h, runnerSteps(h, { order, env: {} }, "w")

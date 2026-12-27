@@ -189,6 +189,7 @@ export * from "./support-answer";
 export * from "./operator-books";
 export * from "./own-order";
 export * from "./talks-held";
+export * from "./talk-rows";
 export * from "./talks-read";
 export * from "./standing-row";
 export * from "./support-decide";

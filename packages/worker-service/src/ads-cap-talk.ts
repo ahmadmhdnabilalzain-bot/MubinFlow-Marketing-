@@ -14,7 +14,8 @@ import {
   marketingTalkUp, marketingTalkWaits, type MarketingTalk,
   type MarketingTalkMove,
 } from "@payroll/engine/marketing";
-import { marketingTalkWoken } from "@payroll/marketing/marketing";
+import { marketingTalkRowsDone, marketingTalkWoken }
+  from "@payroll/marketing/marketing";
 import { ASKS as SPECIALIST_ASKS, bidOf } from "./ads-bid";
 import type { AdsRun } from "./ads-core";
 import type { AdsBid, AdsPlan, AdsPlatformPlan, CapAsk }
@@ -313,5 +314,7 @@ Promise<void> {
     }
     throw e;
   }
+  await marketingTalkRowsDone(r.e.host.ports.store, r.client, [kept.talk],
+    r.at);
   for (const l of lines) l.bid = kept.caps[l.platform]!;
 }

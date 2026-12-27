@@ -10,7 +10,7 @@ import type { OrderState } from "./types";
 import {
   guarded, keep, tell, type OrderKind, type OrderRecord,
 } from "./order-kind";
-import { holdRun } from "./order-held";
+import { holdRun, stepDone } from "./order-held";
 import { waitLasts } from "./order-stuck";
 
 /** Once for each set of versions: a changed document asks again. */
@@ -43,6 +43,7 @@ export async function heldStep(h: Held): Promise<boolean> {
           run: () => judge.call(k.ports, client, order, of) } }, client,
         order, of, at);
         if (r.ok) {
+          await stepDone(e, client, order, rec, at, st.step);
           return r;
         }
         why = r.message;
