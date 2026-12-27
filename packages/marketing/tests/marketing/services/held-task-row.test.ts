@@ -59,12 +59,17 @@ describe("a held returned document tells the account manager", () => {
       expect(rows).toHaveLength(1);
       expect(rows[0]!.owner).toBe("account-manager");
       expect(rows[0]!.figures).toContain(art);
-      // settled: the same task, one run more, and the row rises again
+      // our own return: nothing of the client's to give back
       const [tasks, runs] = await x.made();
-      expect(await marketingAnswerAlarm(x.r.ports.store, CLIENT,
-        "talk-held", rows[0]!.subject, "2026-12-07T09:00:00.000Z",
-        "account-manager", { kind: "action", words: "Give it back.",
-          settled: true })).toEqual({ ok: true });
+      const answer = (more: { goOn?: true; settled?: true }) =>
+        marketingAnswerAlarm(x.r.ports.store, CLIENT, "talk-held",
+          rows[0]!.subject, "2026-12-07T09:00:00.000Z",
+          "account-manager", { kind: "action", words: "Looked at it.",
+            ...more });
+      const no = await answer({ settled: true });
+      expect(no.ok ? "" : no.why).toContain("goOn");
+      // goOn: the same task, one run more, and the row rises again
+      expect(await answer({ goOn: true })).toEqual({ ok: true });
       await walkAll(x.r, {}, false);
       await walkAll(x.r, {}, false);
       expect(await x.made()).toEqual([tasks, runs! + 1]);

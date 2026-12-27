@@ -100,4 +100,29 @@ describe("a change the client asks", () => {
       "Their words are shown whole with this row.");
     expect(row?.words).toBe(long);
   }, 300_000);
+
+  it("is given back as it was only by settled", async () => {
+    const m = await month();
+    const one = await m.post(1);
+    expect(await ask2(m, "say oat milk", one)).toMatchObject({ ok: true });
+    const row = async () => {
+      const l = await m.store.list(CLIENT, "alarm",
+        (a) => a.subject.startsWith("sent back "));
+      return (l.ok ? l.records : [])[0]!.record;
+    };
+    const answer = async (more: { settled?: true }) =>
+      marketingAnswerAlarm(m.store, CLIENT, "talk-held",
+        (await row()).subject, m.clock.at(), "account-manager",
+        { kind: "action", words: "It stands.", ...more });
+    expect(await answer({})).toEqual({ ok: true });
+    expect((await row()).closedAt).toBeUndefined();
+    expect(await answer({ settled: true })).toEqual({ ok: true });
+    expect((await row()).closedAt).toBeDefined();
+    const post = await m.store.get(CLIENT, "post", one.post);
+    expect(post.ok && post.record.state).toBe("ready");
+    const asked = await m.store.list(CLIENT, "action", (a) =>
+      a.payload.type === "post" && a.payload.ref === one.post
+      && a.state === "held");
+    expect(asked.ok && asked.records).toHaveLength(1);
+  }, 300_000);
 });

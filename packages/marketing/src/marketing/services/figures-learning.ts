@@ -14,8 +14,12 @@ import { marketingTalkPeriod } from "./talks-s";
 import {
   marketingClosedByHand, marketingHeldByTwo,
 } from "./consent-row";
-import { MARKETING_HELD, marketingHeldQueued } from "./held-again";
-import { marketingSentBackSettled } from "./sent-back-settled";
+import {
+  MARKETING_HELD, marketingHeldBack, marketingHeldQueued,
+} from "./held-again";
+import {
+  marketingPostGivenBack, marketingSentBackSettled,
+} from "./sent-back-settled";
 import { marketingTalkHeldRelease } from "./talks-held";
 import {
   marketingReplyRefusal, marketingReplyRow, marketingSilentRow,
@@ -129,9 +133,17 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
   const { settled, goOn, ...answer } = a;
   const maker = got.record.subject.startsWith("maker ");
   const two = marketingHeldByTwo(got.record.subject);
-  if (goOn && (!two || settled)) {
+  const stopped = got.record.subject.startsWith(MARKETING_HELD);
+  if (goOn && (settled || !two && !stopped
+    && !got.record.subject.startsWith("sent back "))) {
     return { ok: false, why: "goOn is for a held row, and not with "
       + "settled; nothing was recorded" };
+  }
+  // our own return: there is nothing of the client's to give back
+  if (stopped && !goOn && (!settled
+    || await marketingHeldBack(store, client, got.record.subject))) {
+    return { ok: false, why: "this row holds our own return: answer with "
+      + "goOn: true (its maker runs once more); nothing was recorded" };
   }
   // noted only would leave the work held with nothing to prompt anyone
   if (two && !goOn && !settled) {
@@ -200,13 +212,19 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     return { ok: false,
       why: "nothing could be given back; nothing was recorded" };
   }
-  const held = settled && subject.startsWith(MARKETING_HELD)
+  const held = goOn && stopped
     && await marketingHeldQueued(store, client, subject);
-  // the ceiling's row stays while what it holds back still waits
-  const closes = settled && !subject.startsWith("ceiling ");
+  if (settled && subject.startsWith("sent back ")
+    && !await marketingPostGivenBack(store, client, subject)) {
+    return { ok: false,
+      why: "nothing could be given back; nothing was recorded" };
+  }
+  // the ceiling's row stays while what it holds back still waits; a held
+  // one closes on goOn and opens again if the run hands nothing in
+  const closes = held || settled && !subject.startsWith("ceiling ");
   const { closedAt, closedWhy, ...rest } = got.record;
   const w = await store.replace(client, "alarm", { ...rest,
-    ...goOn || held ? { goOns: (got.record.goOns ?? 0) + 1 } : {},
+    ...goOn ? { goOns: (got.record.goOns ?? 0) + 1 } : {},
     ...(takenBack ? {} : { ...closedAt && { closedAt },
       ...closedWhy && { closedWhy } }),
     answer: { by, at, ...answer },
