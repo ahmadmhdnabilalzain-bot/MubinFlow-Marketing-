@@ -15,12 +15,14 @@ const SENT = createHash("sha256").update(BYTES).digest("hex").slice(0, 24);
 const file = (hash: string) => `${C}/media/${hash}.mp4`;
 
 async function world(render: string | null, report: boolean,
-  how: "client-signed-in" | "silence" = "silence") {
+  how: "client-signed-in" | "silence" = "silence",
+  more: object = {}, before?: (r: ReturnType<typeof rig>) => unknown) {
   const r = rig({ pieces: [piece({ approval: { how,
     at: "2026-12-20T09:00:00Z", fingerprint: "f1" },
   media: [{ name: "a.mp4", contentType: "video/mp4", bytes: BYTES }],
-  shownAt: "2026-12-17T08:00:00Z" })] });
+  shownAt: "2026-12-17T08:00:00Z", ...more })] });
   await r.seeded;
+  await before?.(r);
   const s = r.market.ports.store;
   // the social tool renders its films itself: usually no job at all
   if (render !== null) {
@@ -114,5 +116,35 @@ describe("the film's item and its way out", () => {
     await r.tick("2026-12-22T06:00:00.000Z");
     await r.drain("2026-12-22T06:10:00.000Z").catch(() => "held");
     expect(sends(r)).toBe(0);
+  });
+});
+
+describe("our not good, and a client's own footage", () => {
+  const sha = createHash("sha256").update(BYTES).digest("hex");
+  const open = async (r: Awaited<ReturnType<typeof world>>) => {
+    const out: any[] = [];
+    for (const { key } of await r.records.list("senior-queue",
+      `${C}/film/order/`)) {
+      const v = await r.records.get<any>("senior-queue", key);
+      if (v.status === "open") out.push(v);
+    }
+    return out;
+  };
+
+  it("outranks the client's yes: never sent, the item stays", async () => {
+    const r = await world(null, false, "client-signed-in", {}, (x) =>
+      marketingAnswerOrderFilm(x.market.ports, C,
+        { order: "o1", piece: "s1", sha }, "not-good",
+        { userId: "u1", name: "u1" }, "soft focus"));
+    await r.drain(AT).catch(() => "held");
+    await r.tick("2026-12-22T06:00:00.000Z");
+    expect(sends(r)).toBe(0);
+    expect(await open(r)).toHaveLength(1);
+  });
+
+  it("asks no watch of a film the client attached", async () => {
+    const r = await world(null, false, "silence", { theirs: [sha] });
+    expect(await r.drain(AT)).toEqual(["posted"]);
+    expect(await open(r)).toEqual([]);
   });
 });

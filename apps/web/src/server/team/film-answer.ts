@@ -27,15 +27,18 @@ async function orderFilm(seat: Seat, id: string, verdict: Verdict,
     verdict, by, words);
   if (done === "ok" && verdict === "goes-on") await teamRelease(seat, id);
   if (done === "ok" && verdict === "not-good") {
-    await teamSay(seat, id, `not good: ${words.trim()}`);
+    await teamSay(seat, id, `turned down, its maker is asked: ${
+      words.trim()}`);
   }
   return done;
 }
 
 export async function answerFilm(seat: Seat, p: FilmPress):
-  Promise<MarketingFilmDone | "refused"> {
+  Promise<MarketingFilmDone | "refused" | "words-with-yes"> {
   if (!isTeamSeat(seat)) return "refused";
   if (p.press !== "goes-on" && p.press !== "not-good") return "refused";
+  // words in the box say something is wrong: they never pass a film
+  if (p.press === "goes-on" && p.words.trim()) return "words-with-yes";
   try {
     const who = personOf(seat);
     const by = { userId: who.id, name: who.name };

@@ -16,7 +16,9 @@ export type QueueSource = { client: string; order?: string;
   /** A film nobody watched: the asking, its version and its file. */
   version?: number; file?: string;
   /** A social order's film: `order` is the content order. */
-  film?: { name: string; sha: string } };
+  film?: { name: string; sha: string };
+  /** Turned down: it waits for a new film and takes no answer. */
+  turned?: boolean };
 export type Person = { id: string; name: string; owner?: boolean };
 export type WorkEntry = { at: string; by: string; name: string;
   act: "taken" | "given-back" | "done"; note?: string };
@@ -47,7 +49,7 @@ const current = (w: Work | undefined, of: string): Work =>
 
 const FILM = "film-unwatched";
 function filmOf(s: QueueSource): QueueFilm | null {
-  if (s.kind !== FILM || !s.piece) return null;
+  if (s.kind !== FILM || !s.piece || s.turned) return null;
   if (s.film && s.order) {
     return { order: s.order, piece: s.piece, ...s.film };
   }
@@ -152,7 +154,10 @@ export async function releaseItem(records: ServiceRecords, id: string) {
 export async function sayOnItem(records: ServiceRecords, id: string,
   reason: string) {
   const src = await records.get<QueueSource>(TEAM_QUEUE, id);
-  if (src) await records.put(TEAM_QUEUE, id, { ...src, reasons: [reason] });
+  if (src) {
+    await records.put(TEAM_QUEUE, id,
+      { ...src, turned: true, reasons: [reason] });
+  }
 }
 
 export type PieceFacts = { kind: string; platform: string; day: string;

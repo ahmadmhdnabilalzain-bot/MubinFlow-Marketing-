@@ -15,13 +15,17 @@ const MEDIA = "schedule-media";
 export type Uploaded = { name: string; sha256: string; key: string };
 
 /** The SHA-256 of each film among a post's files. */
-export const filmsOf = (files: readonly MediaFile[] = []) =>
-  filmFiles(files).map((f) => f.sha);
+export const filmsOf = (files: readonly MediaFile[] = [],
+  theirs: readonly string[] = []) =>
+  filmFiles(files, theirs).map((f) => f.sha);
 
-/** Each film among a post's files, by name and SHA-256. */
-export const filmFiles = (files: readonly MediaFile[] = []) =>
+/** Each film of ours among a post's files, by name and SHA-256. A file
+ * the client's own order record holds is theirs, not ours to watch. */
+export const filmFiles = (files: readonly MediaFile[] = [],
+  theirs: readonly string[] = []) =>
   files.filter((f) => f.contentType.startsWith("video/"))
-    .map((f) => ({ name: f.name, sha: shaOf(f) }));
+    .map((f) => ({ name: f.name, sha: shaOf(f) }))
+    .filter((f) => !theirs.includes(f.sha));
 
 /** Uploads what has not been uploaded; the items to attach. */
 export async function attach(records: ServiceRecords, z: Zernio,

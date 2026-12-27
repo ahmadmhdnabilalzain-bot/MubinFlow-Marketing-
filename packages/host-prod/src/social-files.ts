@@ -9,7 +9,18 @@ import type { ScheduleDoors } from "@payroll/marketing-worker-service";
  * order's folder. */
 export function socialFiles(base: string): NonNullable<
   ScheduleDoors["files"]> {
-  return { read: async (client, order, name) => {
+  return { theirs: async (client, order) => {
+    // the order form's own index of what the client attached
+    if (![client, order].every((s) => /^[A-Za-z0-9][A-Za-z0-9._-]*$/
+      .test(s))) return [];
+    try {
+      const l = JSON.parse(await readFile(path.join(base, "files", client,
+        order, "index.json"), "utf8")) as { sha256?: unknown }[];
+      return l.flatMap((f) => typeof f.sha256 === "string"
+        ? [f.sha256] : []);
+    } catch { return []; }
+  },
+  read: async (client, order, name) => {
     const ok = (s: string) => /^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(s);
     if (![client, order, name].every(ok)) return null;
     try {

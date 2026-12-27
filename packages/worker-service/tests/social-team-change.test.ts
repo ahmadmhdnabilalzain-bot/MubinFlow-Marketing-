@@ -28,7 +28,8 @@ async function world() {
     at: `2026-12-2${n}T09:00:00.000Z` });
   await r.tick();
   r.acts.push({ id: "a1", piece: "p9", kind: "script-approve", at: "" });
-  for (let i = 0; i < 3; i++) { r.hours(1); await r.tick(); }
+  // the other scripts close on their own; the month is then shown
+  for (let i = 0; i < 6; i++) { r.hours(30); await r.tick(); }
   const p9 = async () => (await r.state())!.pieces
     .find((p) => p.id === "p9")!;
   const tick = async () => { r.hours(1); await r.tick(); };
@@ -48,6 +49,10 @@ describe("a film of a social order our team turned down", () => {
     expect([p.files, p.status, p.revised ?? 0, p.request])
       .toEqual([["p9-1.mp4"], "waiting", 0, undefined]);
     expect(JSON.stringify(await w.r.msgs())).not.toContain(WHY);
+    // the new film goes on the client's yes alone, and they are told why
+    expect(p.awaitsYes).toBe(true);
+    expect((await w.r.keys()).filter((k) => k.startsWith("p9/team:")))
+      .toHaveLength(1);
   });
 
   it("turned down again waits on one row; goOn buys one", async () => {
@@ -67,6 +72,16 @@ describe("a film of a social order our team turned down", () => {
     await w.tick();
     expect(w.asked).toHaveLength(2);
     expect((await w.row()).closedAt).toBeDefined();
+  });
+
+  it("that its maker cannot make stands on a row", async () => {
+    const w = await world();
+    w.r.ports.revise = async () => {
+      throw new Error("the model is down");
+    };
+    w.turnDown(1);
+    for (let i = 0; i < 12; i++) { w.r.hours(30); await w.r.tick(); }
+    expect((await w.row()).words).toBe(WHY);
   });
 
   it("of an order that takes no change stands on a row", async () => {

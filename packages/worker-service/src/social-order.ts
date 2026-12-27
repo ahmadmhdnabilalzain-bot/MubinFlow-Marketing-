@@ -1,5 +1,5 @@
 import { deliveredFault } from "./social-mix-delivered";
-import { teamChanges } from "./social-team-change";
+import { makerGaveUp, teamChanges } from "./social-team-change";
 import { roundsOf } from "@payroll/engine/marketing";
 import { isOwnOrder } from "./own-order";
 import { jobFailed, runSlot, type JobEnv, type JobRan } from "./jobs";
@@ -159,6 +159,12 @@ async function reviseOne(c: Ctx, p: PieceState) {
   }
   // the change landed: nothing waits on the one that was ended
   delete p.awaitsYes;
+  if (ours) {
+    // a film we changed ourselves goes on the client's yes alone
+    p.awaitsYes = true;
+    await tell(c, `${p.id}/${p.asked}`, "stage",
+      socialLine("ours-changed"));
+  }
   keepStory(c.rec, p);
   await show(c, p);
 }
@@ -184,6 +190,7 @@ async function reviseDue(c: Ctx) {
           message: held[0]!.why } : { ok: true };
       });
     if (ran) c.out.push(ran);
+    if (ran?.state === "gave-up" && p.ours) await makerGaveUp(c, p);
   }
 }
 

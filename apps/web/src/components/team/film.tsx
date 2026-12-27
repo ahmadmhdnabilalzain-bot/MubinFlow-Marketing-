@@ -20,6 +20,9 @@ export function Film({ i, lang }: { i: QueueItem; lang: Lang }) {
       src={video} aria-label={say(FILM.film, lang)}
       className="max-h-96 w-full bg-ink" />
     <form action={film} className="mt-3 flex flex-wrap gap-2">
+      {/* Enter presses a form's first button: a disabled one first means
+          Enter presses nothing */}
+      <button type="submit" disabled hidden aria-hidden />
       <input type="hidden" name="id" value={i.id} />
       <input type="hidden" name="client" value={i.client} />
       {"sha" in f ? null : <>

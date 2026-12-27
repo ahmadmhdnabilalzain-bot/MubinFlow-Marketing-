@@ -161,6 +161,7 @@ export const REFUSED: Record<string, L> = {
     + "الصفحة؛ لم يُنفذ شيء إضافي."),
   "watch-it": clientLine("team-film.watchIt"),
   "film-no-words": clientLine("team-film.noWords"),
+  "words-with-yes": clientLine("team-film.wordsWithYes"),
 };
 
 /** The film's own answers; their Arabic waits on the held list. */

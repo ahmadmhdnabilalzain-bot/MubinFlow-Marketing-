@@ -24,6 +24,8 @@ export type ContentPiece = Omit<SchedulePiece, "accountId" | "publishAt">
     publishAt?: string;
     /** The client's page showing the piece's files and caption. */
     page?: string;
+    /** The SHA-256 of each file the client attached themselves. */
+    theirs?: string[];
     /** The content order whose folder holds the files. */
     contentOrder?: string };
 export type ScheduleConfig = { profileId: string; platforms: string[];

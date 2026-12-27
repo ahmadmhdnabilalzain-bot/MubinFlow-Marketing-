@@ -65,7 +65,9 @@ export interface ScheduleDoors {
   enqueue(u: NewUnit): Promise<unknown>;
   /** The bytes of a file of the content order, by its name; null when
    * it cannot be read. Absent: no piece with files can be sent. */
-  files?: { read(client: string, order: string, name: string):
+  /** `theirs`: the SHA-256 of each file the client attached. */
+  files?: { theirs?(client: string, order: string): Promise<string[]>;
+    read(client: string, order: string, name: string):
     Promise<Uint8Array | null>;
     /** The local path of the file, so a film is sent from disk in
      * pieces and never held whole; when given, it is used for a film. */
@@ -182,6 +184,7 @@ async function content(d: ScheduleDoors, rec: ScheduleOrderRecord,
   if (!sr) return [];
   const { regulated } = await d.socialFacts(client, rec.contentOrder);
   const out: ContentPiece[] = [];
+  const theirs = await d.files?.theirs?.(client, rec.contentOrder) ?? [];
   for (const p of sr.pieces) {
     if (!(p.status === "waiting" || p.status === "approved")
       || p.shownAt === undefined || !PLATFORMS.has(p.platform)) continue;
@@ -194,7 +197,7 @@ async function content(d: ScheduleDoors, rec: ScheduleOrderRecord,
     const fingerprint = fault && media.length < names.length
       ? sha([p.caption, p.files]) : contentFingerprint(caption, media);
     const page = `/client/month/${rec.contentOrder}`;
-    out.push({ page, contentOrder: rec.contentOrder,
+    out.push({ page, theirs, contentOrder: rec.contentOrder,
       id: p.id, platform: p.platform as ContentPiece["platform"],
       caption, fingerprint, shownAt: p.shownAt, regulated, aiMade: true,
       ...(p.publishAt ? { publishAt: p.publishAt } : {}),

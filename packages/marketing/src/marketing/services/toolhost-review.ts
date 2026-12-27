@@ -12,7 +12,8 @@ import {
 } from "@payroll/engine/marketing";
 import { marketingViewerFloorOf } from "./viewer-floor";
 import {
-  marketingFilmWatched, marketingIsFile, marketingSentWatched,
+  marketingFilmRefused, marketingFilmWatched, marketingIsFile,
+  marketingSentWatched,
 } from "./film-watch-record";
 import { marketingPieceIdFor, marketingSlotKey } from "./piece-id";
 import { marketingRefuse, type MarketingStoreOps } from "../ports";
@@ -158,20 +159,23 @@ async function unpassed(r: Reads, client: string, piece: string,
   const floor = await marketingViewerFloorOf(r, client);
   const out: string[] = [];
   for (const file of films) {
-    if (!await marketingFilmWatched(r, client, piece, file)
+    if (await marketingFilmRefused(r, client, file)
+      || !await marketingFilmWatched(r, client, piece, file)
       && doubted(await answersOf(r, client, file), floor)) out.push(file);
   }
   return out;
 }
 
-/** Of the films sent from elsewhere, by SHA-256, those that have no
- * clean viewer report and no watch of exactly those bytes. */
+/** Of the films sent from elsewhere, by SHA-256, those our team turned
+ * down, and those with no clean viewer report and no watch of exactly
+ * those bytes. `signed`: the client's own yes covers these bytes. */
 export async function marketingUnpassedSent(r: Reads, client: string,
-  shas: readonly string[]): Promise<string[]> {
+  shas: readonly string[], signed = false): Promise<string[]> {
   const floor = await marketingViewerFloorOf(r, client);
   const out: string[] = [];
   for (const sha of shas) {
-    if (!await marketingSentWatched(r, client, sha)
+    if (await marketingFilmRefused(r, client, sha)
+      || !signed && !await marketingSentWatched(r, client, sha)
       && doubted(await answersOf(r, client, sha), floor)) out.push(sha);
   }
   return out;

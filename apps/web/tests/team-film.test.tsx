@@ -66,6 +66,17 @@ describe("a film on the team's screen", () => {
     expect(await state.w.rows("film-watch")).toHaveLength(1);
   });
 
+  it("is passed by no Enter, and never with words", async () => {
+    const i = await world();
+    const form1 = (await screen()).split("<form").find((f) =>
+      f.includes("value=\"goes-on\""))!;
+    const first = /<button[^>]*>/.exec(form1)![0];
+    expect(first).toContain("disabled=\"\"");
+    await film(form(i, "goes-on", "NOT GOOD: do not publish"));
+    expect(state.to).toBe("/team/queue?e=words-with-yes");
+    expect(await state.w.rows("film-watch")).toEqual([]);
+  });
+
   it("needs words for not good", async () => {
     const i = await world();
     await film(form(i, "not-good"));
