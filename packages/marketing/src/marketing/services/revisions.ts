@@ -147,7 +147,7 @@ async function orderFor(d: Deps, a: RevisionAsk,
     await marketingSentBackRow(d.store, a.client, `past allowance ${same}`,
       "The client asks a change past what the package includes.", a.words,
       (d.now ?? (() => new Date().toISOString()))(),
-      MARKETING_PAST_ALLOWANCE_LINE.en);
+      MARKETING_PAST_ALLOWANCE_LINE.en, true);
   }
   return w.ok || w.code === "exists" ? { ok: false, code: "request-routing",
     message: v.message, order: a.id,
