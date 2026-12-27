@@ -39,6 +39,10 @@ export const marketingTakeRow = (subject: string) =>
   marketingRunRow(subject) && !subject.includes("/")
   && subject.split(" ").length === 2;
 
+/** A row no agent is asked about: a yes on it may buy twice. */
+export const marketingPersonRow = (subject: string) =>
+  marketingTakeRow(subject) || subject.includes(" paid:");
+
 export const marketingRunInstant = async (p: Ports) => {
   const now = await p.clock.now();
   return now.ok ? now.instant : "1970-01-01T00:00:00.000Z";

@@ -265,7 +265,8 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
   }
   const no = ["stop", "do-not-send"].includes(a.reply?.do ?? "");
   // a go-on answers one row of one round; a stop may still be followed
-  const paid = marketingNeedsGoOn(got.record);
+  // an adjust round's row takes goOn again: each is one round more
+  const paid = listed;
   if (paid && got.record.answer !== undefined
     && got.record.answer.reply === undefined) {
     return { ok: false, why: await answeredRound(store, client, subject) };

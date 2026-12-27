@@ -4,6 +4,7 @@
 // one task each, made once, and closed when the record says it is done.
 import { createHash } from "node:crypto";
 import { marketingRowChoices } from "./consent-row";
+import { marketingNeedsGoOn, marketingRound } from "./figures-learning";
 import { marketingAlarmKey, type MarketingAlarm }
   from "@payroll/contract";
 import {
@@ -15,7 +16,7 @@ import {
   marketingAskDue, marketingAskKey, marketingKeyOf, marketingLateTodo,
   marketingReplyTodo,
 } from "./support-row";
-import { marketingRunRow } from "./orchestrator-keep";
+import { marketingPersonRow } from "./orchestrator-keep";
 
 const GULF_MS = 4 * 3_600_000;
 const day = (iso: string) =>
@@ -97,7 +98,7 @@ export async function marketingFigureSteps(ops: MarketingStoreOps,
   for (const a of open) {
     // told not to send: the client waits and nobody is asked; a lost
     // take waits for a person, never for an agent
-    if (a.waits || marketingRunRow(a.subject)) continue;
+    if (a.waits || marketingPersonRow(a.subject)) continue;
     // a step already made under the form stored before is that step
     const before = made.records.find((t) =>
       marketingAlarmOfStep(open, t.record.key) === a);
@@ -166,10 +167,15 @@ export async function marketingFigureTodo(ops: MarketingStoreOps,
   const done = a.waitsOn === "ads-over-budget" ? "This row ends only when "
     + "the campaign is lowered or paused: then add \"reply\":{\"do\":"
     + "\"done\",\"dailyAed\":<the daily figure now set, 0 if paused>}. " : "";
+  // an order's own row moves on a go on naming the round it saw
+  const goOn = a.kind === "talk-held" && a.subject.startsWith("run ")
+    && marketingNeedsGoOn(a) ? `"goOn": true with "round": ${
+      marketingRound(a)} buys one more run; words alone are noted and the `
+      + "row stays open. " : "";
   return `An alarm stands on the client's figures: ${a.kind}, subject `
     + `"${a.subject}", raised ${a.raisedAt}, to be answered by `
     + `${a.answerBy}.${up} What it rests on, as data: ${a.figures}.`
-    + `${whole} ${done}${marketingRowChoices(a.subject).trim()} `
+    + `${whole} ${done}${goOn}${marketingRowChoices(a.subject).trim()} `
     + "Call alarm_answer with kind, subject and an answer: an action "
     + "(what is being done) or a reason (why nothing is), in plain "
     + "words. A row that says your answer with settled closes it stays "
