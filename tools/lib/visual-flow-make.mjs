@@ -33,7 +33,8 @@ import { councilOf } from './make-concept-council.mjs';
 import { makePreview } from './make-preview.mjs';
 import { guidelinesOf } from './website-steps.mjs';
 import { escalation, heldWhy } from './make-escalate.mjs';
-import { readHeard, secondRead } from './second-read.mjs';
+import { readHeard, secondRead, secondReader, takeUpRead }
+  from './second-read.mjs';
 import { makeSiteDoc, SITE_DOCS } from './make-site-docs.mjs';
 import { signedWithSources, unmetLines } from './need-sources.mjs';
 import { inRuleStep } from './rule-binding.mjs';
@@ -141,6 +142,25 @@ const readAgain = (artifact, life, doc, base, deps) => {
     reasons: [...back.notes, ...back.blocking] });
 };
 
+/** The maker's fix of the returned version, so its returns stay with it
+ * and the second reader may decide on what comes of it. */
+const fixOn = (w, artifact, base, deps, now) => async (words) => {
+  const doc = await docOf(w, artifact);
+  const { life, runs } = now();
+  const r = await runOne(w, artifact, life, { agent: life.prod,
+    kind: 'submit', version: doc.record.envelope.version, fix: [words] },
+  doc, base, deps);
+  runs.push(r);
+  if (!r.ok) throw new Error(`${life.prod}: ${r.why}`);
+};
+
+const takenUp = (w, artifact, remake, base, deps, now) => deps.talkAsk
+  ? takeUpRead(base.order, artifact, { work: remake.work,
+    make: fixOn(w, artifact, base, deps, now) }, async (i) => deps.talkAsk(i,
+    JSON.stringify(await remake.work())),
+  () => deps.write(deps.file, base.order))
+  : undefined;
+
 /** The maker's runs and the signer's, over the product store; the
  * store's own state decides each (a made document is not made again,
  * so a run that stopped early is carried on, and a document the signer
@@ -154,12 +174,17 @@ export async function makeDoc(w, artifact, first, base, deps) {
   let limit = MAX_RUNS;
   let raised = false;
   const talk = makeTalks(w, artifact, life.prod, base, deps);
-  talk.remakes(remakeOn(w, artifact, base, deps, () => ({ life, runs })));
+  const remake = remakeOn(w, artifact, base, deps, () => ({ life, runs }));
+  talk.remakes(remake);
   // the maker's `artifact_check` runs the gates applied below (am-40)
   w.gates?.set(artifact, (body) => gateFaults(artifact, { m: w.m,
     order: base.order, body }));
-  const unmet = await talk.finish();
+  const unmet = await talk.finish()
+    ?? await takenUp(w, artifact, remake, base, deps,
+      () => ({ life, runs }));
   if (unmet) return { runs, why: unmet };
+  const reader = secondReader(base.order, artifact);
+  if (reader) life = { ...life, signer: reader };
   for (;;) {
     const doc = currentOf(await docOf(w, artifact), life);
     const at = doc?.record.envelope.status;
