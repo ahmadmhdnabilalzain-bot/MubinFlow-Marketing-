@@ -30,15 +30,17 @@ const rowOf = (task: MarketingTask, id: string, to: string, why: string,
   version: 1, key: marketingAskRowKey(to, id), builtFrom,
   period: task.period, state: "waiting-for-person", createdAt: now });
 
-/** The row of this matter: the same agent, order and words are one row,
- * and once answered it keeps the answer. */
+/** The row of this matter: the same agent, order, document and words are one row,
+ * and it keeps the answer until the work on it has ended. */
 async function stored(env: MarketingToolEnv, i: MarketingEscalateInput,
   to: MarketingAsk["to"], now: string): Promise<Stored | null> {
   const { run, ports } = env;
   const words = i.summary.trim().replace(/\s+/g, " ").toLowerCase();
   for (let n = 1; ; n += 1) {
+    // about another document or version it is another question
     const id = marketingKeyedId("asked", run.client, run.agent,
-      run.task.jobNumber ?? "-", words, String(n));
+      run.task.jobNumber ?? "-", words,
+      i.ref ? `${i.ref.artifact}/${i.ref.version}` : "-", String(n));
     const r = await ports.store.transaction(run.client, async (tx) => {
       const was = await tx.get(run.client, "task", id);
       if (was.ok) return askedToo(tx, was.record, was.version, run.task.id);
@@ -60,6 +62,8 @@ async function stored(env: MarketingToolEnv, i: MarketingEscalateInput,
  * once. Still open, or its work failed: the asker is named on the row. */
 async function askedToo(tx: Tx, row: MarketingTask, version: number,
   asker: string) {
+  // once the work on it has ended the matter is over: ask anew
+  if (row.state === "done") return marketingOk({ full: true });
   const given = marketingAskGiven(row);
   if (given !== null && marketingAskKind(row) !== "failed") {
     const t = await tx.get(row.client, "task", asker);

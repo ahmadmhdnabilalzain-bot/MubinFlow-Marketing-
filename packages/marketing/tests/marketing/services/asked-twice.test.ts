@@ -126,3 +126,29 @@ describe("a question already answered", () => {
     expect((await t.tasks()).length).toBe(before);
   });
 });
+
+describe("the same words about another thing", () => {
+  it("is a new question with its own row", async () => {
+    const t = await rig();
+    const ask = async (h: typeof t.b, version: number) => await h.host.call(
+      "escalate", { client: CLIENT, to: "person", reason: "other",
+        summary: Q, urgent: false,
+        ref: { artifact: "client-brief", version } }) as Ans;
+    await ask(t.b, 1);
+    await t.endAll();
+    const got = await ask(t.b, 2);
+    expect(got.output).toMatchObject({ to: "operator" });
+  });
+});
+
+describe("the same question long after the work on it ended", () => {
+  it("is asked of a person again", async () => {
+    const t = await rig();
+    await t.events.askA();
+    await t.endAll();
+    t.r.host.test.clock.advance(60 * 86_400_000);
+    const got = await t.b.host.call("escalate", { client: CLIENT,
+      to: "person", reason: "other", summary: Q, urgent: false }) as Ans;
+    expect(got.output).toMatchObject({ to: "operator" });
+  });
+});
