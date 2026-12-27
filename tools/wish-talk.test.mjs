@@ -5,14 +5,16 @@ import 'tsx';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { settleWishes, wishFaults } from './lib/wish-checks.mjs';
-import { had } from './lib/had-testkit.mjs';
+import { had, lifting } from './lib/had-testkit.mjs';
 
 const SEE = { say: 'Never use see.', ban: ['see'] };
 const check = (w) => wishFaults([SEE], w);
 const DIRECTOR = 'It keeps the wish now.';
 // the manager rules that the wish holds, in the shape a ruling must have
 const RULING = { stands: true, words: 'The wish holds: take the word out.' };
-const say = async (seat, system) => {
+const say = async (seat, system, task = '') => {
+  const lift = lifting(task, 'client-no');
+  if (lift) return lift;
   if (system.includes('Confirm or not')) {
     return JSON.stringify({ settled: true, words: DIRECTOR });
   }
@@ -39,6 +41,6 @@ test('a director who accepts a piece code still refuses ends nothing',
     const held = { talks: jobTalks() };
     const bad = { caption: 'Come and see it' };
     await assert.rejects(settleWishes(bad, { id: 'o1/wish', check, held,
-      say, mend: async () => bad }), /breaks a standing wish/);
+      say, mend: async () => bad }), /is ruled "stands", not lifted/);
     assert.ok(held.talks[0].turns.some((x) => x.kind === 'ruling'));
   });

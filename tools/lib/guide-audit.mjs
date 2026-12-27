@@ -66,6 +66,8 @@ async function verdictTalk(id, first, guide, page, results, o) {
   let got = first;
   const file = fileTalks(path.join(o.dir, "talks", "audit.json"));
   const talk = await received(file.talks, {
+    // no made piece: the ruling is the answer
+    lift: 'own',
     prefix: `guide-research/audit/${id}`,
     channel: "guide-research", maker: "generation-specialist",
     director: "quality-reviewer", save: file.save,

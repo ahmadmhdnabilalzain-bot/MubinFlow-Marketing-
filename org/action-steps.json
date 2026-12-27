@@ -421,6 +421,7 @@
   ["^arabic-headlines", "arabic-headlines"],
   ["^gloss-", "gloss"],
   ["^arabic-talk-", "arabic-talk"],
+  ["^talk-lift-", "talk-have-x"],
   ["^legal-", "legal-pages"],
   ["(^|-)talk-[a-z]+$", "agent-talk"],
   ["^social-script-(rule|have|answer|confirm)$", "agent-talk"],

@@ -10,6 +10,9 @@ import {
   countRuns, marketingAll, marketingExecuteStep, marketingStepPaid,
   stepGate, type MarketingReady,
 } from "./orchestrator-run";
+import {
+  marketingFailuresOf, marketingOpeningOver, marketingTellBound,
+} from "./orchestrator-opening";
 import { marketingResumePaid } from "./pay-period";
 import { marketingSetTask } from "./orchestrator-tasks";
 import type { MarketingWalkEnv } from "./orchestrator-walk";
@@ -64,6 +67,8 @@ async function waiting(e: MarketingWalkEnv, client: string,
     const at = await e.ports.clock.now();
     await marketingSetTask(e.ports.store, client, x.id, "blocked",
       { reason: "failed-run", at: at.ok ? at.instant : x.createdAt });
+    await marketingOpeningOver(e.ports.store, client,
+      marketingFailuresOf(x.id));
     w.stopped.push({ task: x.id, why: "it was run and did not finish" });
   }
   return out;
@@ -73,14 +78,6 @@ const ready = (t: MarketingTask): MarketingReady => ({ task: t,
   paid: false, step: { kind: "start", artifact: "meeting-notes",
     version: 1, period: t.period, by: t.agent,
     ...(t.key === undefined ? {} : { key: t.key }) } });
-
-async function tellBound(e: MarketingWalkEnv, client: string,
-  period: string) {
-  if (e.options.quietBound === true) return;
-  await e.ports.notify.put(client, { to: { kind: "operator" },
-    kind: "operator-advice", refersTo: [marketingKeyedId("bound",
-      client, period)], idempotencyKey: `bound-${client}-${period}` });
-}
 
 /** One turn for the meetings of a client and period: "went" if any
  * task ran, "bound" if the bound of runs stopped it, else "none". */
@@ -99,7 +96,7 @@ export async function marketingMeetingTurn(e: MarketingWalkEnv,
     ?? MARKETING_PARALLEL_DEFAULT);
   const limit = e.options.maxRuns ?? 100;
   const batchOf: MarketingReady[] = [];
-  let bound = false;
+  let bound = false, hit = 0;
   for (const t of todo.slice(0, most)) {
     const counted = await countRuns(e.ports, client, period);
     // uncountable is not full: nothing runs, the unread row tells
@@ -108,11 +105,16 @@ export async function marketingMeetingTurn(e: MarketingWalkEnv,
     const ceiling = e.options.periodRuns;
     if (used >= limit || ceiling !== undefined
       && await marketingCeilingStops(e.ports.store, client, period, used,
-        ceiling, t.artifact, now.instant)) { bound = true; break; }
+        ceiling, t.artifact, now.instant)) { bound = true; hit = used; break; }
     if (await marketingStepPaid(e.ports, e.deps, t, period, w,
       now.instant)) batchOf.push(ready(t));
   }
-  if (bound) { w.boundReached = true; await tellBound(e, client, period); }
+  if (bound) {
+    w.boundReached = true;
+    if (e.options.quietBound !== true) {
+      await marketingTellBound(e.ports, client, period, hit);
+    }
+  }
   await marketingAll(batchOf.map((r) => marketingExecuteStep(e.ports,
     e.deps, r, w, batch)));
   return batchOf.length > 0 && !bound ? "went" : bound ? "bound" : "none";

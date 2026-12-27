@@ -5,6 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { marketingSaveVersion } from "@payroll/marketing/marketing";
 import type { ProdHost } from "./build";
+import { heldRow, rowOver } from "./held-row";
 import { publishSite } from "./site-publish";
 
 export type Doc = { envelope: object; body: object };
@@ -80,10 +81,15 @@ export async function syncBuild(h: ProdHost, s: Sync): Promise<void> {
   if (doc && refused) {
     // not marked done: the next pass files it again from this copy
     keepDoc(s, built.n, doc);
+    await heldRow(h, s.client, `build-filing ${s.job}`, "your website",
+      `Build ${s.job} is not filed for review.`, refused);
     await tellOnce(h, s.client, `filing:${key}:${built.stamp}`,
       ["build-not-filed", s.job.toLowerCase()],
       `build not filed for review, ${key}: ${refused}`);
     return;
+  }
+  if (doc) {
+    await rowOver(h, s.client, `build-filing ${s.job}`, "the build is filed");
   }
   publishSite(s.builds, s.job, path.dirname(s.file));
   await h.db.query("insert into host_kv values ('runner-built', $1, $2, "
@@ -106,8 +112,13 @@ export async function tellOnce(h: Teller, client: string, mark: string,
     kind: "to-read", refersTo });
 }
 
+/** How many builds stand on the order file. */
+export const buildsOn = (file: string) => newestBuild(file)?.n ?? 1;
+
+/** A later build that still differs is a new opening, and told as one. */
 export const tellDiffers = (h: Teller, client: string, job: string,
-  why: string) => tellOnce(h, client, `match:${client}:${job}:${why}`,
+  why: string, builds: number) => tellOnce(h, client,
+  `match:${client}:${job}:${why}${builds > 1 ? `-o${builds - 1}` : ""}`,
   ["build-differs", job.toLowerCase()],
   `build differs for ${client} ${job}: ${why}`);
 

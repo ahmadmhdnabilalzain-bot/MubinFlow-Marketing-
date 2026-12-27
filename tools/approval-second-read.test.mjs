@@ -1,5 +1,6 @@
 // The second read is bought once (LEDGER 4er, 5dg): a run after the stop
 // buys nothing, and only the answer to its hold lets the seat read again.
+import { lifting } from './lib/had-testkit.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -26,6 +27,8 @@ function world() {
   const w = { file, calls: [], good: false, read: 0, dies: 0 };
   const note = (kind, got) => { w.calls.push(kind); return got; };
   const ask = async (i) => {
+    // the two seats of a "stands" find only taste
+    if (i.kind === 'lift') return note('lift', lifting(i.task));
     if (i.kind === 'answer') return note('answer', { words: 'Mended.' });
     if (i.kind === 'confirm') {
       return note('confirm', { settled: true, words: 'Taken.' });

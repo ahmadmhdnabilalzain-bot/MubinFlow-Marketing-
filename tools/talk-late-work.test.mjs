@@ -12,7 +12,7 @@ import { config, fakeModel, fakeRender, job }
 import { pictureJob } from './lib/judge-probe-job.mjs';
 import { runWire } from './lib/concept-wire.mjs';
 import { EDIT_SYSTEM } from './lib/edit-pass.mjs';
-import { had, ruled, jobTalks } from './lib/had-testkit.mjs';
+import { had, ruled, lifting, jobTalks } from './lib/had-testkit.mjs';
 import { run as barRun } from './lib/talk-bar-testkit.mjs';
 
 const dir = (name) => fs.mkdtempSync(path.join(os.tmpdir(), name));
@@ -102,6 +102,7 @@ function wire(held, root, yes = false, stands = false) {
         made.push('create');
         text = JSON.stringify({ concepts: five('Baked before the city') });
       }
+      text = lifting(task) ?? text;
       if (!yes && confirms(text)) text = silent;
       return { text, model, costUsd: 0,
         units: { tokensIn: 0, tokensOut: 0 } };

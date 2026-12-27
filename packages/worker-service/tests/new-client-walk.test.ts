@@ -85,7 +85,9 @@ describe("a client with no record yet", () => {
     w.up();
     await w.ticks(3);
     const l = await w.store.list(NEW, "alarm", () => true);
-    expect(l.ok && l.records.every((x) => x.record.closedAt)).toBe(true);
+    const rows = l.ok ? l.records.map((x) => x.record) : [];
+    expect(rows).toHaveLength(1);
+    expect(rows.filter((x) => !x.closedAt)).toEqual([]);
     const status = await w.records.get("client-status", NEW);
     expect((status as { state: string }).state).not.toBe("unreadable");
   });

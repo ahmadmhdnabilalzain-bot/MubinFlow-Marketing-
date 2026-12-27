@@ -2,6 +2,7 @@
 // frame by frame, and judged by the creative director against the plan
 // and what was opened. A build that fails is looked at again when it is
 // remade; a third failure is ruled by the manager above both.
+import { keptRefused } from './lift-gate.mjs';
 import { WORDS_AGAIN } from './said-words.mjs';
 import { acted, later, sameWork } from './talk-outcome.mjs';
 import { createHash } from 'node:crypto';
@@ -169,7 +170,7 @@ const waits = (t, file) => `interaction: the ruling stops the trial until `
 /** No further page is due and none met the ruling: the trial's own row, on
  * the order and its file. An unconfirmed ruling's row is the door's. */
 function holdFor(ctx, talk) {
-  if (goesOn(talk)) {
+  if (goesOn(talk) && !keptRefused(talk)) {
     rowGone(ctx.file, talk.id.split('#')[0], ctx.order);
     return;
   }
@@ -256,7 +257,8 @@ export function trialOf(ctx, deps, plan) {
       return (judged = [held(talk) ? TEAM : waits(talk, file)]);
     }
     holdFor(ctx, talk);
-    judged = talk.state === 'confirmed' ? []
+    judged = talk.state === 'confirmed'
+      ? (keptRefused(talk) ? [TEAM] : [])
       : [...faults, ...talkProblems([talk])];
     return judged;
   };
@@ -299,7 +301,7 @@ export function trialOf(ctx, deps, plan) {
         material: () => `The page: ${why}` }, save: kept.save,
       fact: `No further page will be generated: ${why}` });
       holdFor(ctx, talk);
-      return talk.stands === true && goesOn(talk);
+      return !keptRefused(talk) && talk.stands === true && goesOn(talk);
     },
   });
 }

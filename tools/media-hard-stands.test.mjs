@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { mediaTalk } from './lib/media-talk.mjs';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, lifting, ruled } from './lib/had-testkit.mjs';
 import { releaseRow } from './lib/talk-release.mjs';
 import { doorSeats } from './lib/talk-seats.mjs';
 
@@ -23,6 +23,9 @@ test('a hard stands: asked once more, the row says who, a make closes',
     let yes = false;
     const asked = [];
     const say = async (who, c) => {
+      // the two seats of the "stands" are no side: the fault is a hard one
+      const lift = lifting(c.task, 'defect');
+      if (lift) return lift;
       asked.push(`${who}: ${c.task.slice(0, 40)}`);
       if (c.task.startsWith('Rule on')) return ruled('It stands.', true);
       if (/ruling/.test(c.task)) {

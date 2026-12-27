@@ -76,7 +76,7 @@ export * from "./post-make";
 export * from "./publishing-log";
 export { marketingGateActions, type MarketingGateConfig }
   from "./gate-queue";
-export { marketingPieceIdOf } from "./piece-id";
+export { marketingPieceIdOf, marketingSlotKey } from "./piece-id";
 export * from "./records-price";
 export * from "./machine-rates";
 export * from "./records-cost";

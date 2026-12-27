@@ -1,6 +1,7 @@
 // What the website documents' talks share (org/talk-channels.json,
 // site-return and site-legal): each seat's own call, the ruling of the
 // manager above both, and the record on the order file.
+import { liftSeat } from './talk-seats.mjs';
 import { seatRepaired } from './site-seat.mjs';
 import { atHome } from './talk-home.mjs';
 import { RULE_ASK, HAVE_ASK, talkProblems } from './talks.mjs';
@@ -41,6 +42,9 @@ export const managerOf = (ctx, facts) => ({
   have: (who, t) => sayAs(ctx, facts, { role: who,
     step: `talk-have-${who}`, system: HAVE, task: shown(t) },
   ['words']),
+  lift: liftSeat(async (seat, task) => JSON.stringify(await sayAs(ctx,
+    facts, { role: seat, step: `talk-lift-${seat}`, system: '', task },
+    []))),
 });
 
 const verdictFaults = (items) => (a) => items.flatMap(({ id }) => {
