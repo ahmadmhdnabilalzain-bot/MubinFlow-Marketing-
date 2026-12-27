@@ -11,6 +11,7 @@ const CLIENT_LEVEL: Record<string, string> = {
   "talks-read.ts": "the client's records cannot be read",
   "talks-take-up.ts": "a talk under an old name, closed by the code",
   "standing-row.ts": "a verdict that found no talk",
+  "record-apart.ts": "a record that cannot be read, of no one order",
   "consent-row.ts": "a client's words and pictures, for every order",
   "worker-finish.ts": "a post's send: its action names no order",
   "talk-seen.ts": "no words of the client on record",

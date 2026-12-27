@@ -30,7 +30,8 @@ function rig() {
 }
 
 const PASSES: [string, (env: never) => Promise<unknown>][] = [
-  ["support", (env) => marketingAnswerSupport(env, (async () => null))],
+  ["support", (env) => marketingAnswerSupport(env,
+    async () => ({ ok: false, message: "no draft" }))],
   ["watch", (env) => marketingWatchAfter(env, {} as never)],
 ];
 
