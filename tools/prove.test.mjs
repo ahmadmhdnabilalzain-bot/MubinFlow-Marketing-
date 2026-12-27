@@ -98,3 +98,12 @@ test('a named file or script that is not there is loud', () => {
   assert.equal(script.why, 'MISSING: npm script b');
   assert.ok(fine.cmd);
 });
+
+test('each walk named in the table has its own file', () => {
+  const parts = toolParts(['tools/lift-released-roads.test.mjs',
+    'tools/talk-release-x.test.mjs'], { sixOrders: true });
+  const own = (n) => parts.find((p) => p.name === n).cmd.at(-1);
+  assert.equal(own('lift-released-roads'),
+    'tools/lift-released-roads.test.mjs');
+  assert.equal(own('release-walks'), 'tools/talk-release-x.test.mjs');
+});

@@ -44,9 +44,10 @@ export function browserEnv(tree) {
 export const NAMED = {
   'told-walk': /(^|\/)talk-told-walk\./,
   'late-yes': /late-yes[^/]*\.test\.mjs$/,
+  // before the release walks, whose pattern takes its name too
+  'lift-released-roads': /(^|\/)lift-released-roads/,
   'release-walks': /release[^/]*\.test\.mjs$/,
   'judge-walk': /(^|\/)judge-walk\./,
-  'lift-released-roads': /(^|\/)lift-released-roads/,
 };
 const KILL = /(^|[/-])kill(ed)?[-.]/;
 const SIX = /(^|\/)six-orders/;
