@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-27T19:40Z (lead). Owner: "Update handover every 30 minutes"
+Updated: 2026-12-27T20:12Z (lead). Owner: "Update handover every 30 minutes"
 and, at 06:08Z: "Update handover fully so that the next session continues
 directly without me repeating myself on any of the stuff we discussed".
 
@@ -91,21 +91,23 @@ typecheck are green and no reader's NO stands; check.yml on core; the tools
 reviewer reads the 58 once; the lead's proof on that exact version
 (decisions file, "Proof"); pull request; main; the same proof there.
 
-Rows, 19:40Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
+Rows, 20:12Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
 - OWNER, 17:22Z (5ej): "You will finish step 2 fully then stop. And then
   create a deep detailed handover". So: no fourth merge, no task 4, no
   clean-up, nothing new until their word; the hand-over is the last work.
-- OWNER, 12:56Z (5eh): no new sub-session; 28 of 30 closed; core closes
+- OWNER, 12:56Z (5eh): no new sub-session; 29 of 30 closed; core closes
   last. ASKED: a check every 30 minutes, not 5? No answer.
 - OWNER, 14:40Z (5ei): every website client gets the files and a PDF
   guide; we connect nothing; hosting is the last part, not now.
-- core: closed-loop 9b0640b4b = push V, 18:54Z: the five causes of the 14
-  reds of U mended. Read whole by the lead; by the lead types 0, build 0,
-  host-prod 1338 pass, 0 fail, 4 skipped (live paid files). By core four
-  suites green (worker-service, marketing, contract, engine); it stands
-  by. GitHub 52155699797 at 19:40Z: 56 green, 0 red, 22 to go.
-- PROOF on V begun 19:26Z (prove.mjs, the seven parts GitHub does not
-  run): talk-table PASS; website orders, random pauses run now.
+- core: closed-loop 9b0640b4b = push V. By the lead types 0, build 0,
+  host-prod 1338 pass, 0 fail. GitHub 52155699797 at 20:11Z: 77 green, 0
+  red, 1 to go.
+- PROOF on V: talk-table, random pauses, media rig PASS; website orders,
+  social and website rigs run. social-forty FAIL 2 of 10: a reel's still
+  whose answer was lost was never bought again after goOn (remake read a
+  file that is not there). Core mends it, with this branch merged in, as
+  push W; then types, build, host-prod, GitHub, the social and film parts
+  again; the other parts stand if W does not touch their code.
 - Reds of it are mended on core only; then again types, build, host-prod,
   GitHub. No red, no test loosened, before the merge.
 - Compared 17:27Z with every w-* branch since 26 Dec: nothing left out.
