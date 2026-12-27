@@ -73,8 +73,12 @@ export const ruledCase = (t) => ({ about: t.question,
     ?? 'no work is filed on this talk',
   turns: (t.turns ?? []).map((x) => ({ by: x.by, said: x.text })) });
 
-/** The ruling and each side's word that it has it, asked of the seats. */
+/** The ruling, each side's word that it has it, and the two seats of a
+ * "stands", asked of the seats. */
 export const ruleAndHave = (say) => ({
+  // loaded when asked: talk-seats reads this file's forms as it loads
+  lift: async (talk, held) => (await import('./lift-seat.mjs'))
+    .liftSeat((seat, task) => say(seat, DATA, task))(talk, held),
   rule: (t) => say(t.ruler, `${DATA} ${FORM.rule}`, dataOf(ruledCase(t))),
   have: (who, t) => say(who, `${DATA} ${FORM.have}`,
     dataOf({ ruling: t.answer })) });
@@ -89,7 +93,8 @@ export function seatTalk(talks, { say, again, read, rule, save, ...spec }) {
     read: read ?? (async (t, answer) => verdictOf(await say(spec.opener,
       `${DATA} ${FORM.confirm}`, shown(t, spec.shown?.() ?? answer)))),
     rule: rule ?? ruleAndHave(say).rule,
-    have: ruleAndHave(say).have });
+    have: ruleAndHave(say).have,
+    lift: spec.lift ?? ruleAndHave(say).lift });
 }
 
 /** What one piece of work's talk keeps in a file, written after every

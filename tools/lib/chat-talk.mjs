@@ -2,6 +2,7 @@
 // points changed a reply to a client reads the changed reply before it
 // is sent. The client waits, so after two rounds the manager above both
 // rules; the maker applies the ruling and both sides confirm having it.
+import { liftSeat } from './talk-seats.mjs';
 import { LoopRefusal, reviewHeld } from './gen-loop-config.mjs';
 import { ruling, seatsOf, TALK_FORM, verdict } from './gen-loop-talk.mjs';
 import { spoken } from './seat-words.mjs';
@@ -41,7 +42,8 @@ export async function replyTalk(o) {
   const { talks, save } = o.book;
   // an unsettled talk is taken up with what is on file; after a settled
   // one, this answer is new and is read
-  const open = talks.length && unsettled(talks.at(-1));
+  const open = talks.length && unsettled(talks.at(-1))
+    && !talks.at(-1).replacedBy;
   let text = o.reply;
   const points = JSON.stringify(o.points);
   const covers = o.covers?.length > 1 ? `\n\n--- it answers the client `
@@ -73,6 +75,8 @@ export async function replyTalk(o) {
     read: (t) => checkerRead(t, () => o.say(reviewer, cfg.models.review,
       TALK_FORM.confirm, shown(t)), save),
     again: async (what) => (await adjust(what)).words,
+    lift: liftSeat((seat, task) => o.say(seat, cfg.models.review,
+      TALK_FORM.rule, task)),
     rule: (t) => say(t.ruler, TALK_FORM.rule, ruling(t.ruler, shown(t))),
     // the reviewer reads the ruled reply; on a no the earlier one stands
     act: onNewWork(() => text, async (order, t) => {

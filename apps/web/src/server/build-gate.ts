@@ -53,6 +53,19 @@ export async function shownLaunch(client: string, job: string) {
 export const standsNow = async (client: string, job: string) =>
   (await shownLaunch(client, job))?.fingerprint;
 
+/** Where the order's approval no longer counts for its newest build, the
+ * time it was given: one no later than that is to be given again. */
+export async function voidedAt(client: string) {
+  const { order } = orderOf(client);
+  const approved = (order as { approved?: { at?: string } }).approved;
+  if (!approved) return undefined;
+  const folder = await import(/* webpackIgnore: true */
+    /* turbopackIgnore: true */ pathToFileURL(path.join(repo(),
+      "tools/lib/build-folder.mjs")).href) as {
+    approvalStands(order: object): boolean };
+  return folder.approvalStands(order) ? undefined : approved.at;
+}
+
 export const HELD = { ok: false as const, code: "final-check",
   message: "our final checks are not finished" };
 

@@ -8,7 +8,7 @@
 import path from 'node:path';
 import { buildOf, buildRecordOf } from './build-folder.mjs';
 import { buildUnread } from './build-needs.mjs';
-import { rowGone } from './held-file.mjs';
+import { fileHeld, rowGone } from './held-file.mjs';
 import { unsettled } from './talk-state.mjs';
 import { repair } from './build-match-step.mjs';
 import {
@@ -312,6 +312,15 @@ function refsLost(order, file, deps) {
   return why ? [why] : [];
 }
 
+/** No comparison came of the tries: held, and the Account Manager told. */
+function uncompared({ file, jobNumber }, stamp) {
+  const why = `the build could not be compared in ${COMPARES} tries`;
+  fileHeld(file, { order: jobNumber, matter: `${BAR}:compare:${stamp}`,
+    seat: 'creative-director',
+    why: `${BAR} is held: ${why}; a new build is compared anew` });
+  return failed(why);
+}
+
 async function stepped(ctx) {
   const { file, deps = {} } = ctx;
   const order = readOrder(file);
@@ -348,13 +357,15 @@ async function stepped(ctx) {
     return sendBack(ctx, have);
   }
   if (tries(order, 'compare', stamp) >= COMPARES) {
-    return failed(`the build could not be compared in ${COMPARES} tries`);
+    return uncompared(ctx, stamp);
   }
   const got = await shown(order, file, deps);
   if (got.lack) return wait(got.lack);
   note(file, 'compare');
   const entry = await compare(ctx, got);
   writeOrder(file, fileCompare(readOrder(file), entry));
+  // compared at last: a row that said it could not be is over
+  rowGone(file, `${BAR}:compare:`);
   if (entry.weaker) {
     await unlessRound(ctx);
     return sendBack(ctx, entry);

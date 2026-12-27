@@ -41,7 +41,8 @@ import { spokenOf, unsaid } from './said-words.mjs';
 import { carryOut, confirmHad, failedTries, ruling, silentHeld }
   from './talk-ruling.mjs';
 import { due, woken } from './talk-due.mjs';
-import { ruledText, unsettled, waits } from './talk-state.mjs';
+import { ruledText, unasked, unlifted, unsettled, waits, replaced,
+  stillHolds } from './talk-state.mjs';
 
 const ORG = new URL('../../org/org.json', import.meta.url);
 export const onRoster = (id) => JSON.parse(fs.readFileSync(ORG, 'utf8'))
@@ -76,6 +77,8 @@ export const FULL = 'Give everything the other needs to do the work: each '
 export { unsettled };
 
 const heldBy = (t) => {
+  if (unlifted(t)) return 'ruled "stands", not lifted';
+  if (unasked(t)) return 'ruled "stands", not yet looked at';
   if (!waits(t)) {
     const why = silentHeld(t) ? ` (${t.turns.findLast((x) => x.refusal)
       .text})` : '';
@@ -90,8 +93,9 @@ const heldBy = (t) => {
 /** Why talks still hold the work; [] when every one is confirmed. */
 export const talkProblems = (talks) => (!Array.isArray(talks)
   ? ['no talks on the record: nothing was confirmed']
-  : talks.filter(unsettled)
-    .map((t) => `talk ${t.id}: ${t.asker} with ${t.to} is ${heldBy(t)}`));
+  : stillHolds(talks).map((t) => (replaced(t)
+    ? `replaced, not yet judged: ${t.id}`
+    : `talk ${t.id}: ${t.asker} with ${t.to} is ${heldBy(t)}`)));
 
 /** What `file` keeps; `empty` where there is none. A file that cannot
  * be read may hold a talk, so nothing starts over on it. */
@@ -267,7 +271,9 @@ async function opened(r, talks, spec, at) {
   const same = talks.filter((t) => t.id === spec.id
     || t.id.startsWith(`${spec.id}#`));
   const last = same.at(-1);
-  if (last && !moved(last, spec)) return talks.indexOf(last);
+  if (last && !replaced(last) && !moved(last, spec)) {
+    return talks.indexOf(last);
+  }
   for (const id of [spec.opener, spec.answerer]) {
     if (!onRoster(id)) {
       throw new Error(`talk ${spec.id}: ${id} is not on the roster`);
@@ -375,9 +381,13 @@ export async function settle(talks, spec,
   } finally { free(); }
 }
 
+const sameTalk = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
 async function settled(talks, spec, at) {
   const r = await talkRules();
   const i = await opened(r, talks, spec, at);
+  // a talk confirmed before this run is not held anew by a missing seat
+  const before = talks[i].state === 'confirmed';
   // a talk held by silence whose time has come is asked before anything;
   // a call that only opens a talk has no one to ask
   if ((spec.have || spec.read) && due(talks[i], at())) {
@@ -395,6 +405,8 @@ async function settled(talks, spec, at) {
   };
   try {
     await moves();
+    // before the row is looked at: what a "stands" did not lift has one
+    await liftOn(talks, i, spec, !before);
   } finally {
     // however the road then stops (a throw, an exit code, a printed
     // line): a talk left ruled or silent has told, a closed one is off
@@ -412,6 +424,10 @@ async function settled(talks, spec, at) {
         talks[i], spec, at, file);
       if (m === LATER) break;
       if (!m.ok) throw new Error(`talk ${spec.id}: ${m.why}`);
+      // the same talk would ask the same move again, and pay for it
+      if (!m.stop && !m.held && sameTalk(talks[i], m.talk)) {
+        throw new Error(`talk ${spec.id}: a move changed nothing`);
+      }
       talks[i] = m.talk;
       // where a client waits, the matter goes up before the third round
       const again = m.talk.turns.filter((x) => x.kind === 'again').length;
@@ -431,4 +447,41 @@ function told(t, { nextRun }) {
   if (t.ruler === undefined && !silentHeld(t)) return false;
   talkRow(t, { nextRun });
   return Boolean(homeOf(t)?.on);
+}
+
+/** A confirmed "stands": whether it lifts is asked once, on the talk, on
+ * every road. A road that has no seats to ask lets nothing through;
+ * `lift: 'own'` is a road whose own judge alone takes a finding back, and
+ * `liftsOn` the ruling that lifts, where "does not stand" is the one. */
+async function liftOn(talks, i, spec, fresh) {
+  const t = talks[i];
+  // where a "stands" is not what lifts, the talk says it was seen
+  if (unasked(t) && (spec.lift === 'own' || spec.liftsOn === false)) {
+    talks[i] = { ...t, lifted: 'own' };
+    await kept(talks, i, spec);
+    return;
+  }
+  if (spec.lift === 'own' || t.state !== 'confirmed'
+    || t.stands !== (spec.liftsOn ?? true)
+    || (t.lifted !== undefined && !t.liftWaits)) return;
+  if (!spec.lift) {
+    if (!fresh) return;
+    talks[i] = { ...t, lifted: false,
+      notLifted: 'no two seats can be asked on this road' };
+    await kept(talks, i, spec);
+    return;
+  }
+  const work = await (spec.material ?? spec.work ?? spec.shown)?.();
+  const got = await spec.lift(t, { work, save: () => kept(talks, i, spec) });
+  // while a seat is silent the piece is held all the same
+  if (got.waiting) {
+    talks[i] = { ...talks[i], lifted: false, liftWaits: true };
+    await kept(talks, i, spec);
+    return;
+  }
+  const { liftWaits: _, ...now } = talks[i];
+  talks[i] = { ...now, lifted: got.lifted,
+    ...(got.lifted ? { liftedBy: got.by, liftedWhat: got.what }
+      : { notLifted: got.why }) };
+  await kept(talks, i, spec);
 }

@@ -2,6 +2,8 @@
 // is one talk of the step: the writer answers with the new pages, the
 // director reads them against their own named faults, all in one call,
 // and confirms only when none is left.
+import { liftSeat } from './talk-seats.mjs';
+import { stillHolds } from './talk-state.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { namedFaults, verdictsOf } from './copy-faults.mjs';
@@ -10,6 +12,7 @@ import { atHome } from './talk-home.mjs';
 import { onNewWork } from './talk-ruling.mjs';
 import { askerCheck, checked } from './talk-seat.mjs';
 import { RULE_ASK, settle, talkProblems, unsettled } from './talks.mjs';
+import { unasked, unlifted } from './talk-state.mjs';
 
 const DIRECTOR = 'creative-director';
 const WRITER = 'copywriter';
@@ -62,10 +65,12 @@ export const isSettled = (record, page, fault) => (record.settled ?? [])
   .some((s) => s.page === page && same(s.fault) === same(fault));
 
 /** Once a talk holds its ruling, the faults it was about are settled: kept
- * in full here, since a talk's question is cut short. */
+ * in full here, since a talk's question is cut short. A "stands" that
+ * lifted nothing settles none: a fault that survives is read again. */
 function noteSettled(record, id) {
   const t = record.talks.find((x) => x.id === id);
-  if (!t?.turns.some((x) => x.kind === 'ruling')) return;
+  if (!t?.turns.some((x) => x.kind === 'ruling') || unlifted(t)
+    || unasked(t)) return;
   for (const [page, { faults }] of Object.entries(record.open)) {
     for (const fault of faults) {
       if (!isSettled(record, page, fault)) {
@@ -114,7 +119,7 @@ const spent = (record) => Object.keys(record.open ?? {}).some((name) =>
   record.rounds?.[name] >= PAGE_ROUNDS);
 
 export async function copyTalk(record, next, io) {
-  const waiting = record.talks.find(unsettled);
+  const waiting = stillHolds(record.talks)[0];
   if (Object.keys(record.open).some((n) => pick(next, n) < 0)) {
     throw new Error('review: a page with an open talk was not named: '
       + Object.keys(record.open).join(', '));
@@ -148,6 +153,7 @@ export async function copyTalk(record, next, io) {
       await mend(record, next, io, `The ruling, which you follow: ${order}`);
     }, { free: true }), passes(record, next, io, save)),
     have: (who, t) => io.have(who, `--- the ruling ---\n${t.answer}`),
+    lift: liftSeat((seat, task) => io.rule(seat, task)),
     save,
   });
 }

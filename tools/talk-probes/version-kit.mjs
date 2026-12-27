@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { had } from '../lib/had-testkit.mjs';
+import { had, lifting } from '../lib/had-testkit.mjs';
 
 /** A test context's `after`, run by `done`. */
 export function ends() {
@@ -17,7 +17,7 @@ export const temp = (t, name) => {
 };
 
 /** A seat's words in a ruling: the ruling itself, or having it. */
-export const upWords = (task) => (task.startsWith('Rule on')
+export const upWords = (task) => lifting(task) ?? (task.startsWith('Rule on')
   ? '{"stands":false,"words":"stop it here"}' : had('I have the ruling.'));
 
 /** As upWords; a maker told of the ruling takes it on in its own words,

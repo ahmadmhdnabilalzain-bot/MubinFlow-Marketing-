@@ -166,6 +166,14 @@ describe("the task of a held reply's row", () => {
     expect(await x.sent()).toEqual([]);
   });
 
+  it("gives a draft of marks alone one row, on the third ask", async () => {
+    const x = await held("...", "...");
+    // the clock past each silent ask's wait
+    for (let n = 1; n <= 4; n++) { x.at(n * 400); await x.tick(); }
+    expect(await x.open()).toHaveLength(1);
+    expect((await x.sent()).join()).not.toContain("...");
+  });
+
   it("keeps the management line on the person's own reply", async () => {
     const line = "Management will decide within 2 working days.";
     const { marketingManagementLine } = await import(

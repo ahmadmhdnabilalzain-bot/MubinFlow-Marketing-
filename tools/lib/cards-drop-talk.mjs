@@ -2,6 +2,7 @@
 // dropped cards, and their writer agrees or objects in its own words. The
 // dropper confirms an agreement, or takes the drop back, or holds it; held
 // for three rounds, the manager above both rules whether the drop stands.
+import { keptRefused } from './lift-gate.mjs';
 import { acted, later } from './talk-outcome.mjs';
 import { atJob } from './cards-talk.mjs';
 import { FRESH_SYSTEM } from './fresh-eyes.mjs';
@@ -84,7 +85,7 @@ function talkOn(d, { id, dropper, writer, mine }, talks) {
     read: (t, answer) => receipt(t, () => say(dropper,
       SEATS[dropper](d.models), readAsk(answer, agreeOf(answer))),
     undefined, dropper, confirmed),
-    rule: seats.rule, have: seats.have,
+    rule: seats.rule, have: seats.have, lift: seats.lift, liftsOn: false,
     // the drop does not stand: the writer is told, and the cards come back
     act: checked(Object.assign(async (order, t) => {
       const words = await receipt(t, () => say(writer.role, own, answerAsk(
@@ -101,7 +102,10 @@ function talkOn(d, { id, dropper, writer, mine }, talks) {
  * by the dropper to an objecting writer. */
 function overturned(t) {
   if (t?.state !== 'confirmed') return false;
-  if (typeof t.stands === 'boolean') return !t.stands;
+  // inverted: "does not stand" lifts the drop, and it lifts nothing
+  if (typeof t.stands === 'boolean') {
+    return !t.stands && !keptRefused(t, undefined, true);
+  }
   return agreeOf(t.turns.findLast((x) => x.kind === 'answer')?.text)
     === false;
 }

@@ -3,9 +3,12 @@ import fs from 'node:fs';
 // refused is a talk with the maker of the site. The maker answers with
 // the next build; the reviewer's own verdict on that build confirms or
 // asks again. No build, no answer: the talk stays open.
+import { liftSeat } from './talk-seats.mjs';
+import { keptRefused } from './lift-gate.mjs';
 import { buildRecordOf } from './build-folder.mjs';
 import path from 'node:path';
 import { folderWork } from './ruling-case.mjs';
+import { answered } from './page-met-wait.mjs';
 import { textParts } from './page-seen-code.mjs';
 import { seenDiff, seenOf } from './page-seen.mjs';
 import { buildSystem } from '../media-review.mjs';
@@ -46,10 +49,15 @@ export const ruledBuild = (order, mark) => pageTalks(order).findLast((t) =>
 /** No repair is left: the Account Manager is told of a page ruled not to
  * stand. */
 export function pageHeld(file, jobNumber) {
-  for (const t of pageTalks(readOrder(file))) {
-    if (t.stands !== false || t.acted) continue;
+  const order = readOrder(file);
+  // a ruling that let the page stand passes no page the review refuses
+  const refused = list(order.pageReviews).at(-1)?.outcome !== 'pass';
+  for (const t of pageTalks(order)) {
+    if (keptRefused(t, { file, job: jobNumber })) continue;
+    if (!wasRuled(t) || t.acted || (t.stands !== false && !refused)) continue;
     fileHeld(file, { order: jobNumber, matter: t.id, seat: MAKER,
-      why: `the page is held: ${t.ruler} ruled it does not stand` });
+      why: `the page is held: ${t.ruler} ruled ${t.stands === false
+        ? 'it does not stand' : 'and the review still refuses it'}` });
   }
 }
 
@@ -94,7 +102,8 @@ const marked = (seen) => `[build sha256:${seen.mark}+${seen.code.print}]`;
 
 /** Each build a page was refused on, with what it was refused for. */
 export const refusedMarks = (order) => pageTalks(order)
-  .filter((t) => t.state !== 'confirmed' || t.stands === false)
+  .filter((t) => t.state !== 'confirmed' || t.stands === false
+    || (wasRuled(t) && !t.acted))
   .flatMap((t) => t.turns.flatMap((x) => x.text.match(BUILDS) ?? [])
     .map((mark) => ({ mark, why: t.answer ?? t.question })));
 
@@ -157,7 +166,7 @@ export async function pageRuleFirst({ file }, ask) {
       folderOf(file, built)),
     rule: (x) => said(x.ruler, 'rule', JSON.stringify(x.turns)),
     have: (who, x) => said(who, 'have', `--- the ruling ---\n${x.answer}`),
-    save });
+    lift: liftSeat((role, task) => said(role, 'rule', task)), save });
 }
 
 const MET = 'Answer with JSON only: {"met": true or false, "words": "why, '
@@ -204,13 +213,13 @@ export async function pageMet(ctx, ask) {
     + `that differ, part ${i + 1} of ${parts.length}:\n${x}`) : [''];
   let got;
   for (const part of lines) {
-    const reply = await ask(REVIEWER, { step: 'met', files: since.files,
+    got = await answered(ask, REVIEWER, metOf, { step: 'met',
+      files: since.files,
       system: `${buildSystem(REVIEWER).text}\n\n${MET}`,
       task: `--- the ruling ---\n${talk.answer}\n--- what a visitor can see `
         + `changed ---\n${since.text}${part}\nDoes the page as it now is meet `
         + 'the ruling?' });
-    got = metOf(reply.text);
-    if (!got.met) break;
+    if (!got?.met) break;
   }
   return got;
 }
@@ -243,6 +252,7 @@ export async function pageUnended({ file, jobNumber }, ask) {
     await unfinished({ talks, file, order: jobNumber, matter: 'the page',
       of: (t) => ids.has(t.id), nextRun: true,
       save,
+      lift: liftSeat((s, task) => said(s, 'rule', task)),
       rule: (t) => said(t.ruler, 'rule', JSON.stringify(t.turns)),
       have: (who, t) => said(who, 'have', `--- the ruling ---\n${
         t.answer}`) });
@@ -284,6 +294,7 @@ export async function pageTalk(ctx, seen, ask) {
     read: () => ({ settled: seen.outcome === 'pass', words: seen.words }),
     again: (_open, t) => (t.turns.some((x) => x.text.includes(stamp)) ? null
       : { event: `New ${stamp}.` }),
+    lift: liftSeat((s, task) => said(s, 'rule', task)),
     // on a ruled page only a changed build the reviewer says meets it
     act: async () => (seen.met ? { event: `New ${stamp}.` } : null),
     rule: (t) => said(t.ruler, 'rule', JSON.stringify(t.turns)),
@@ -292,7 +303,8 @@ export async function pageTalk(ctx, seen, ask) {
     // with no repair left, pageHeld files the row
     nextRun: true,
   });
-  const stands = talk.stands !== false || talk.acted;
+  const stands = !keptRefused(talk) && (talk.stands !== false
+    || talk.acted);
   if (talk.state === 'confirmed' && stands) passed();
   return talk.turns.find((x) => x.kind === 'ruling')?.text;
 }

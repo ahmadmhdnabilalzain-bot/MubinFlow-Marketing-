@@ -2,6 +2,7 @@
 // them, and no later run writes them again. Each talk carries the hash of
 // the code judged in it: its yes is that code's alone, and a module whose
 // filed code changed on disk is judged anew.
+import { keptRefused } from './lift-gate.mjs';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -10,7 +11,8 @@ import { waitingAt } from './waiting-work.mjs';
 import { bundle, filedCode, inject } from './own-module.mjs';
 import { latestTalk, ruledMet, ruledStop, talksAt } from './judge-talk.mjs';
 import { talksUnder } from './talk-seats.mjs';
-import { unsettled } from './talk-state.mjs';
+import { unsettled, stillHolds }
+  from './talk-state.mjs';
 
 /** The kept modules of this plan, filed beside `talkFile`. */
 export function modulesWaiting(talkFile, plan) {
@@ -61,12 +63,13 @@ export async function putBack(at, waiting, talks) {
   const faults = await deps.interact(file, { ...plan, needsModule: [] },
     { root });
   const anew = faults.length && !made.some((m) => m.edited)
-    && !talks.some(unsettled);
+    && stillHolds(talks).length === 0;
   return anew ? { faults: [] } : { made, faults };
 }
 
 const codeKey = (code) => createHash('sha256').update(code).digest('hex');
-const against = (talk) => ruledStop(talk) && !ruledMet(talk);
+const against = (talk) => (ruledStop(talk) && !ruledMet(talk))
+  || keptRefused(talk);
 
 /** A closed talk on `base` that says this module needs no asking: its
  * ruling ends the module (`dropped`), or its yes was about this `code`. */
@@ -97,10 +100,10 @@ export async function bound({ talks, save }, base, judged, run) {
 
 /** The modules' talks on file: only a missing confirmation is asked, and
  * each one still held has its row; TalkHeld where one is. */
-export async function owedModules(talkFile, ctx, file, { rule, have }) {
+export async function owedModules(talkFile, ctx, file, { rule, have, lift }) {
   const kept = talksAt(talkFile);
   await unfinished({ talks: kept.talks, save: kept.save,
-    order: ctx.jobNumber, matter: 'interaction module', rule, have,
+    order: ctx.jobNumber, matter: 'interaction module', rule, have, lift,
     ...(ctx.file ? { file: ctx.file } : { dir: path.dirname(file) }),
     of: (t) => t.channel === 'module-review',
     material: () => fs.readFileSync(file, 'utf8') });

@@ -3,11 +3,12 @@
 import 'tsx';
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, lifting, ruled } from './lib/had-testkit.mjs';
 import { COMMENTS, MOST_TRIES, fileComment, takeComment,
   unreadComments } from './lib/comment-take.mjs';
 
 const RULING = 'Enlarge the hero photo.';
+const HANDED = 'The reading of this comment was handed on: bigger photo';
 
 /** A comment whose reading fails to the last try; `down` says whether
  * the ruling call fails when first made. */
@@ -26,6 +27,9 @@ async function spent(down, stands = true) {
     }
     if (q.system.includes('Rule on')) state.asked += 1;
     if (state.down && q.system.includes('Rule on')) throw new Error('503');
+    // a bigger photo is a matter of the crop
+    const lift = lifting(q.task, { [HANDED]: 'crop' });
+    if (lift) return { text: lift };
     return { text: q.system.includes('Rule on') ? ruled(RULING, stands)
       : q.system.includes('this ruling') ? had('I have the ruling.')
         : '{"changes_piece":true,"about_piece":["bigger"]}' };

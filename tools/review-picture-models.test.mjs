@@ -28,7 +28,8 @@ test('each model is asked at its own edit door', async () => {
     let endpoint;
     await makeImage({ model, prompt: 'A warm bakery counter at dawn, soft '
       + 'window light from the left, shallow focus.', refs: [{
-      label: 'wordmark', bytes: PNG }] }, { check: { notes: [],
+      label: 'wordmark', bytes: PNG }],
+      place: `picture-models-test:${model}` }, { check: { notes: [],
       sections: [] }, run: async (_c, op) => {
       endpoint = op.endpoint;
       return { ok: true, files: [PNG], cost: 1 };

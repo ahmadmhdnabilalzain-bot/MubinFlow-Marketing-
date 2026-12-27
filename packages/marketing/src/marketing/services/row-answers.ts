@@ -74,5 +74,6 @@ export function marketingPressAnswer(press: MarketingRowPress,
 
 /** What a person saw when they pressed: a second press finds it moved. */
 export const marketingRowSeen = (a: MarketingAlarm) => [a.closedAt ?? "",
-  a.answer?.at ?? "", a.goOns ?? 0, a.askings?.length ?? 0].join("|");
+  a.answer?.at ?? "", a.goOns ?? 0, a.askings?.length ?? 0,
+  a.raisedAt].join("|");
 

@@ -179,12 +179,11 @@ export class ArabicTalks {
 
   /** At the end of a text given up on: what is open goes up, is ruled
    * and both sides say they have it. Without the ruler's seat, the
-   * talks stay open, by name. Gives the readers ruled against. */
+   * talks stay open, by name. No ruling lifts a reader's fault. */
   async finish(seats: { editor: MarketingSeat; second: MarketingSeat;
-    writer: MarketingSeat; ruler?: MarketingSeat }): Promise<ArabicRole[]> {
+    writer: MarketingSeat; ruler?: MarketingSeat }): Promise<void> {
     const { ruler } = seats;
-    const lifted: ArabicRole[] = [];
-    if (ruler === undefined) return lifted;
+    if (ruler === undefined) return;
     const second = await this.id("second");
     for (const t of await this.all()) {
       if (t.state === "confirmed") continue;
@@ -208,9 +207,17 @@ export class ArabicTalks {
         continue;
       }
       await this.shelf.put(up);
-      if (up.state === "confirmed" && up.stands === true) lifted.push(role);
     }
-    return lifted;
+  }
+
+  /** What a held record says of the talks ruled "stands": a fault about
+   * Arabic words is hard, so the words that free it. "" where none. */
+  async stood(): Promise<string> {
+    const ids = (await this.all()).filter((t) => t.state === "confirmed"
+      && t.stands === true).map((t) => t.id);
+    return ids.length === 0 ? "" : `; talk ${ids.join(", ")} was ruled `
+      + "\"stands\", which lifts no fault about Arabic words: it is freed "
+      + "by new wording that the readers pass";
   }
 }
 
@@ -222,7 +229,8 @@ const NO_RULING = /gave no words|did not say the work stands/u;
 const RULE = "A reader and the writer did not agree on a text. Rule. "
   + "Reply with one JSON object only: {\"stands\": true or false, "
   + "\"words\": \"your ruling, two sentences\"}. stands true: the text "
-  + "goes on as it is. stands false: the writer changes it as you say.";
+  + "is not changed, and stays held until new wording passes. stands false: "
+  + "the writer changes it as you say.";
 
 /** The ruling as the seat gave it. Without the flag the engine reads it
  * as no ruling, asks once more, and holds. */

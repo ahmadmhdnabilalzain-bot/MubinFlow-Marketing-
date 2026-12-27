@@ -4,6 +4,7 @@
 // A ruling against the piece is handed to the maker. It is met only when
 // the maker takes it on, a version not judged before comes (`v.version`),
 // and the judge confirms that version; else the piece stays held.
+import { keptRefused } from './lift-gate.mjs';
 import { fileWork } from './ruling-case.mjs';
 import path from 'node:path';
 import { handInWhy } from './hand-in.mjs';
@@ -113,7 +114,8 @@ export function noNewPiece(file, { piece, version, pictures = [] }) {
 
 /** A ruling against the piece fails the command that judged it. */
 export function stopIfRuled(talk) {
-  if (ruledStop(talk) || (talk?.ruler && unsettled(talk))) {
+  if (ruledStop(talk) || (talk?.ruler && unsettled(talk))
+    || keptRefused(talk)) {
     if (ruledMet(talk) && !unsettled(talk)) return talk;
     console.log('STOPPED by the manager\'s ruling: nothing more goes on');
     process.exitCode = 1;

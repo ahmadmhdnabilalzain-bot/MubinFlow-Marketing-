@@ -21,10 +21,13 @@ const day = (iso: string) =>
 /** The step key of an alarm: its key made safe, cut to 74, which leaves
  * room for the number of an asking. */
 export const marketingAlarmStepKey = (a: Pick<MarketingAlarm,
-  "kind" | "subject" | "askings">
+  "kind" | "subject" | "askings" | "history">
   & Partial<Pick<MarketingAlarm, "answer" | "escalatedAt">>) => {
-  const key = `alarm-${marketingAlarmKey(a)}`
+  let key = `alarm-${marketingAlarmKey(a)}`
     .replace(/[^A-Za-z0-9]+/g, "-").slice(0, 74).replace(/-$/, "");
+  // opened again after it was closed: a step of its own, told anew
+  const opened = a.history?.filter((h) => h.closedAt !== undefined).length;
+  if (opened) key = `${key}-o${opened}`;
   // asked again is a new matter for its owner
   const asked = a.askings?.length ? `${key}-a${a.askings.length}` : key;
   // and so is a row that went up after words said on it

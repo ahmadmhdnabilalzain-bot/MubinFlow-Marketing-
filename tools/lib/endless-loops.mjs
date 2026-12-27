@@ -19,7 +19,7 @@ function files(dir, out = []) {
 }
 
 /** The text of the loop that starts at `at`: its braces, matched. */
-function bodyAt(src, at) {
+export function bodyAt(src, at) {
   let depth = 0;
   for (let i = src.indexOf('{', at); i >= 0 && i < src.length; i++) {
     if (src[i] === '{') depth += 1;
@@ -28,17 +28,29 @@ function bodyAt(src, at) {
   return src.slice(at);
 }
 
+export const sources = (root) => ['tools', ...fs.readdirSync(path.join(root,
+  'packages')).map((p) => `packages/${p}/src`)]
+  .filter((r) => fs.existsSync(path.join(root, r)))
+  .flatMap((r) => files(path.join(root, r)));
+
+/** Where the parenthesis opened at `at` closes. */
+export function closes(src, at) {
+  let depth = 0;
+  for (let i = at; i < src.length; i++) {
+    if (src[i] === '(') depth += 1;
+    if (src[i] === ')' && --depth === 0) return i;
+  }
+  return src.length;
+}
+
 /** Every such loop under `root` that awaits: { file, line, body }. */
 export function endlessLoops(root) {
-  const roots = ['tools', ...fs.readdirSync(path.join(root, 'packages'))
-    .map((p) => `packages/${p}/src`)];
-  return roots.filter((r) => fs.existsSync(path.join(root, r)))
-    .flatMap((r) => files(path.join(root, r))).flatMap((file) => {
-      const src = fs.readFileSync(file, 'utf8');
-      return [...src.matchAll(HEAD)].map((m) => ({
-        file: path.relative(root, file),
-        line: src.slice(0, m.index).split('\n').length,
-        body: bodyAt(src, m.index) }))
+  return sources(root).flatMap((file) => {
+    const src = fs.readFileSync(file, 'utf8');
+    return [...src.matchAll(HEAD)].map((m) => ({
+      file: path.relative(root, file),
+      line: src.slice(0, m.index).split('\n').length,
+      body: bodyAt(src, m.index) }))
         .filter((l) => /\bawait\b/.test(l.body));
-    });
+  });
 }

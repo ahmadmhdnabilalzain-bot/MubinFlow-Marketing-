@@ -1,8 +1,5 @@
-[{"id": "card-preview",
-  "file": "tools/lib/card-preview-talk.mjs",
-  "line": "return await handed() ? 'A picture was handed in.' : LATER;",
-  "reason": "By hand: both takes spent, a new picture is handed in."},
- {"id": "ruled-talk-shelf",
-  "file": "packages/engine/src/marketing/talk-verdict.ts",
-  "line": "let t = was?.state === \"confirmed\" ? undefined : was;",
-  "reason": "A ruled talk is never reused: the next judgement ends it."}]
+[{"id": "make-judge",
+  "file": "tools/lib/gen-loop-make.mjs",
+  "line": "throw Object.assign(why, { made: at.made, record: ctx.record });",
+  "reason": "Both takes spent: only a person's release buys one more.",
+  "release": "tools/talk-make-judge-acted.test.mjs"}]

@@ -4,7 +4,8 @@
 import { withAsides } from "../lib/thread";
 import { randomUUID } from "node:crypto";
 import {
-  marketingHeldAlarm, marketingKeyedId, marketingUseLineFinder,
+  marketingHeldAlarm, marketingKeyedId, marketingShown,
+  marketingUseLineFinder,
 } from "@payroll/marketing/marketing";
 import { chatStandIn } from "./chat-standin";
 import { chatDesk, type ChatDesk } from "./chat-desk";
@@ -56,7 +57,8 @@ async function heldRow(client: string, talk: string, cause: string,
   if (open.ok && open.records.length > 0) return;
   if (!await marketingHeldAlarm(store, client, `chat ${talk} @${now}`,
     "your chat with us",
-    `chat ${client}/${talk} keeps failing: ${cause}`, now,
+    marketingShown(`chat ${client}/${talk} keeps failing: ${cause}`, 400),
+    now,
     "run")) console.error(`no held row for chat ${client}/${talk}`);
 }
 

@@ -1,6 +1,8 @@
-// What a manager's "stands" may lift of a review: for now nothing. A kind of
-// taste named by the reviewer alone, with a word net under it, let hard
-// findings through; it takes a second seat that agrees, which is not built.
+// What a manager's "stands" may lift of a review: matters of taste, by two
+// marks. The reviewer's list names a taste kind, with no word of a hard
+// matter; and a second seat, shown the whole review (lift-ask.mjs),
+// finds only taste in it. Everything else is hard, an odd shape and a
+// review that lists nothing among it.
 import { hardSaid, HARD_WORDS } from './hard-words.mjs';
 import { objectOf, saidWords } from './strict-answer.mjs';
 
@@ -16,8 +18,12 @@ export const FINDINGS_NOTE = 'When you return it, list every finding on a '
   + 'after it there. kind is one of: '
   + `${[...TASTE_KINDS, ...HARD_KINDS].join(', ')}.`;
 
-/** The one question every lifting place asks. */
-export const mayLift = () => false;
+const taste = (x) => TASTE_KINDS.includes(x?.kind);
+
+/** The one question every lifting place asks: the reviewer's finding and
+ * the second seat's faults of the same review. */
+export const mayLift = (finding, second) => taste(finding)
+  && Array.isArray(second) && second.length > 0 && second.every(taste);
 
 const UNLISTED = [{ finding: 'the review lists no finding that may be '
   + 'lifted' }];
@@ -43,6 +49,17 @@ function listed(line) {
   return got.length && got.every(Boolean) ? got : null;
 }
 
+// the footer code writes (media-review.mjs reviewFile) and its own tail
+const FOOTER = new RegExp('\\n\\n---\\n\\n(?:Files sent \\(\\d+\\):\\n'
+  + '(?:- .*\\n)+)?Model: \\S+\\nTokens: \\d+ in, \\d+ out, \\d+ thinking'
+  + '\\nCost: USD \\S+\\n(?=(?:Version: .*\\n|Talk: \\S+ \\S+\\n?|\\n)*$)');
+
+/** `review` with that footer cut by its exact form, never by "---". */
+export const withoutFooter = (review) => {
+  const at = FOOTER.exec(review)?.index;
+  return at === undefined ? review : review.slice(0, at);
+};
+
 /** The findings a returned review lists, each hard one without its taste
  * kind; where they cannot be read, the one hard finding that says so. */
 export function findingsOf(review) {
@@ -50,8 +67,7 @@ export function findingsOf(review) {
   const named = lines.filter((l) => NAMES.test(l));
   const got = named.length === 1 ? listed(named[0]) : null;
   if (!got) return UNLISTED;
-  // the body, without the list and the footer the code writes
-  const body = String(review).split('\n---\n')[0].split('\n')
+  const body = withoutFooter(String(review)).split('\n')
     .filter((l) => !NAMES.test(l)).join('\n');
   return got.map((f) => (hardSaid(`${f.finding}\n${body}`)
     ? { finding: f.finding } : f));
@@ -67,11 +83,24 @@ const needsOf = (hard) => {
   return found.join(' and ') || 'a new make';
 };
 
-/** Why "stands" lifts not all of a review's `findings`, as its record
- * holds them; '' where it does. No record is a hard one. */
-export function cannotLift(findings) {
-  const hard = (findings?.length ? findings : UNLISTED)
-    .filter((f) => !mayLift(f));
-  return hard.length ? `the manager cannot lift this: ${hard
-    .map((f) => f.finding).join('; ')}; needs: ${needsOf(hard)}` : '';
+const refused = (hard) => (hard.length ? `the manager cannot lift this: ${
+  hard.map((f) => f.finding).join('; ')}; needs: ${needsOf(hard)}` : '');
+const listedOr = (findings) => (findings?.length ? findings : UNLISTED);
+
+/** The first mark alone: why the reviewer's list already holds it; ''
+ * where only the second seat is still to be heard. */
+export const hardByReviewer = (findings) => refused(listedOr(findings)
+  .filter((f) => !taste(f)));
+
+/** Why "stands" lifts not all of a review, by the reviewer's `findings`, as
+ * its record holds them, and the second seat's `faults`; '' where it does.
+ * No record, and no second seat's answer, are hard. */
+export function cannotLift(findings, second) {
+  const first = hardByReviewer(findings);
+  if (first) return first;
+  if (listedOr(findings).every((f) => mayLift(f, second))) return '';
+  const found = (second ?? []).filter((x) => !taste(x))
+    .map((x) => ({ finding: x.fault, kind: x.kind }));
+  return refused(found.length ? found : [{ finding: 'no second seat found '
+    + 'every fault of the review a matter of taste' }]);
 }

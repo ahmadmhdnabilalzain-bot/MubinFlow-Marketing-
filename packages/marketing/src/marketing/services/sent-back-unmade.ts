@@ -6,6 +6,7 @@ import type { MarketingStep } from "@payroll/engine/marketing";
 import {
   marketingClientQuote, marketingClientRow, MARKETING_ROW_ROOM,
 } from "./consent-row";
+import { marketingKeptAll } from "./talks-read";
 import type { MarketingStore } from "../ports";
 
 /** Each document a change sent back, a post's parts included. */
@@ -46,8 +47,9 @@ async function tell(store: MarketingStore, c: MarketingClientChange,
 /** Files the rows the open steps of this walk call for. */
 export async function marketingUnmadeTold(store: MarketingStore,
   client: string, steps: readonly MarketingStep[], at: string) {
-  const l = await store.list(client, "client-change");
-  if (!l.ok) return;
+  // unread, it is noted and its own row tells the manager
+  const l = await marketingKeptAll(store, client, "client-change");
+  if (l.is === "unread") return;
   for (const { record: c } of l.records) {
     for (const p of sent(c)) {
       if (!made(steps, p) && await stillBack(store, client, p)) {
