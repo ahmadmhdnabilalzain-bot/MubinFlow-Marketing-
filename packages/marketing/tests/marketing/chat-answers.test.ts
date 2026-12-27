@@ -104,7 +104,8 @@ describe("one reply for one message in the order chats", () => {
     await records.put("combo-order", `${C}/c1`, combo);
     const agent = counted<ComboAgentTurn>({ say: "Which half?" });
     const chat = marketingComboChat({ records, agent,
-      ports: { clock, store: marketingMemoryStore() } as never, answers: () => IDS });
+      ports: { clock, store: marketingMemoryStore() } as never,
+      answers: () => IDS });
     const ctx = { concepts: [], limits: { logo: 2, website: 2 } };
     await chat.reply(C, "c1", "change it", ME as never, ctx);
     await chat.reply(C, "c1", "change it", ME as never, ctx);
@@ -204,7 +205,8 @@ describe("a round filed before the chat save failed", () => {
       change: { half: "logo", matter: "taste", text: "warmer" } },
     { say: "Done.", confirmed: true }];
     let n = 0, ids = ["website/m1"];
-    const chat = marketingComboChat({ records, ports: { clock, store: marketingMemoryStore() } as never,
+    const ports = { clock, store: marketingMemoryStore() } as never;
+    const chat = marketingComboChat({ records, ports,
       agent: async () => turns[Math.min(n++, 1)]!, answers: () => ids });
     const ctx = { concepts: [], limits: { logo: 2 } as never };
     await chat.reply(C, "c1", "warmer please", ME as never, ctx);
