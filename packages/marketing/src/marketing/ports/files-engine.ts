@@ -12,6 +12,7 @@ import { MarketingFileRef } from "@payroll/contract";
 import { marketingOk, marketingRefuse } from "./common";
 import { marketingCloseStream } from "./files-use";
 import type { MarketingClock } from "./clock";
+import { marketingSealedFilm } from "./files-seal";
 import {
   MARKETING_FILE_PURPOSES, marketingFileLimit, type MarketingByteStream,
   type MarketingFiles,
@@ -139,8 +140,15 @@ export function marketingStreamFiles(b: FileBackend, clock: MarketingClock,
     if (!s?.isFile()) return no("there is no file at that path");
     const ext = i.extension ?? (i.path.split(".").pop() ?? "bin")
       .toLowerCase();
-    return putStream(client, { purpose: i.purpose, extension: ext,
-      stream: marketingFileStream(i.path) });
+    // a path is a file made here; what is sent in comes as bytes
+    const sealed = i.purpose === "media" && ext === "mp4"
+      ? await marketingSealedFilm(i.path) : null;
+    try {
+      return await putStream(client, { purpose: i.purpose, extension: ext,
+        stream: marketingFileStream(sealed?.path ?? i.path) });
+    } finally {
+      await sealed?.drop();
+    }
   };
   const readStream: Stream["readStream"] = async (client, ref, range) => {
     if (!own(client, ref)) return marketingRefuse(
