@@ -26,6 +26,10 @@ export const stoppedNowWords = (): Words => line("stoppedNow");
 export const lastUnreadWords = (names: string): Words =>
   line("lastUnread", { name: names });
 
+/** The days are over and the team, not the machine, plans anew. */
+export const endedTeamWords = (x: AdsPlatform): Words =>
+  on("endedTeam", x);
+
 /** A start that did not go through: said as it is, no more. */
 export const notStartedWords = (x: AdsPlatform): Words =>
   on("notStarted", x);

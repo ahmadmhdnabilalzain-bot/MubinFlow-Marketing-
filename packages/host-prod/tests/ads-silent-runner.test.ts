@@ -101,9 +101,9 @@ describe.each(["make", "link", "plan"] as const)(
       }
       expect(silent).toEqual([]);
       expect(await closed()).toBe(false);
-      expect(await matters()).toEqual([fails === "plan"
-        ? `${CLIENT}/triage/ads-order:${ORDER}/bid:youtube`
-        : `ads-ask ${fails} ${ORDER}`]);
+      // a silent click-cap seat (no model here) has the plan's own row
+      // and is asked on the clock
+      expect(await matters()).toEqual([`ads-ask ${fails} ${ORDER}`]);
       expect(talk.calls).toBe(fails === "make" ? 3 : 0);
     }, 600_000);
   });
