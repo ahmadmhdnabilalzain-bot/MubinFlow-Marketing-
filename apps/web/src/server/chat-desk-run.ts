@@ -6,6 +6,7 @@ import {
   type Msg, type Step, type Talk,
 } from "./chat-desk-state";
 import { marketingIsHeldLine } from "@payroll/marketing/marketing";
+import { untilFree } from "../../../../tools/lib/file-lock.mjs";
 import { inTurn } from "../../../../tools/lib/turn-stop.mjs";
 import type {
   DeskDeps, DeskSaid, DeskTurn, Held, Wanted, Why,
@@ -277,7 +278,9 @@ function attempt(d: DeskDeps, client: string, service: string,
   turn.messages = messages;
   const done = inTurn(Object.assign(turn, { signal: ctl.signal, beat,
     texts: mine.map((m) => m.text), message: messages.at(-1)! }), () =>
-    perform(d, client, service, mine, step, () => live, turn)).catch(
+    // a lock left by a killed server is waited out: no try is counted
+    untilFree(async () => live ? perform(d, client, service, mine, step,
+      () => live, turn) : { ok: false, code: "hung" })).catch(
     (e: unknown): DeskSaid => ({ ok: false, code: "thrown",
       message: e instanceof Error ? e.message : String(e) }));
   return Promise.race([done, stopped]);

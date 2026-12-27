@@ -19,7 +19,7 @@ const talk = { id: 'f1', client: 'c', channel: 'floor-judge',
 
 /** A floor "stands" one seat leaves unanswered for two days, then `answer`;
  * ten days of the clock. */
-async function tenDays(t, answer) {
+async function tenDays(t, answer, { name = 'v.json', kept = {} } = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'silent-'));
   const was = process.env.MF_JOBS_ROOT;
   process.env.MF_JOBS_ROOT = root;
@@ -33,9 +33,9 @@ async function tenDays(t, answer) {
   const dir = path.join(root, 'INT-x', 'verdicts');
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(order, '{"jobNumber":"INT-x"}');
-  const out = path.join(dir, 'v.json');
+  const out = path.join(dir, name);
   fs.writeFileSync(out, JSON.stringify({ jobNumber: 'INT-x',
-    orderFile: order, talk }));
+    orderFile: order, talk: { ...talk, ...kept } }));
   talkShelf(dir).put(structuredClone(talk));
   let asked = 0;
   const seats = { lift: async () => {
@@ -53,7 +53,8 @@ async function tenDays(t, answer) {
         by: 'clock', clock: true }, seats);
     }
   }
-  return { asked, rows: rows(), talk: talkShelf(dir).get('f1') };
+  return { asked, rows: rows(), talk: talkShelf(dir).get('f1'), order, dir,
+    seats };
 }
 
 test('a seat silent for ten days: one row, asked each day, held',
@@ -76,3 +77,29 @@ test('a silent seat, then taste: the row goes', async (t) => {
     'creative-director'], what: ['composition'] });
   assert.deepEqual([got.rows, got.talk.lifted], [[], true]);
 });
+
+test('a person releases the refused talk: the row goes', async (t) => {
+  const got = await tenDays(t, { lifted: false, why: 'a finding is claim' });
+  await releaseRow(got.order, 'INT-x', { matter: got.rows[0].matter,
+    words: 'A new piece follows.', by: 'account-manager' }, got.seats);
+  assert.equal(talkShelf(got.dir).get('f1').back, true);
+  assert.deepEqual(openRows(got.order, 'INT-x'), []);
+});
+
+// the judging keeps the talk in its verdict file as it then stood, and that
+// file may be read before the shelf or after it
+for (const name of ['a-home.json', 'z-home.json']) {
+  const kept = { lifted: false, liftWaits: true };
+  test(`${name}: silent then taste, no row is left`, async (t) => {
+    const got = await tenDays(t, { lifted: true, by: ['managing-director',
+      'creative-director'], what: ['composition'] }, { name, kept });
+    assert.deepEqual(got.rows, []);
+  });
+  test(`${name}: silent then a hard no, the row says it`, async (t) => {
+    const got = await tenDays(t, { lifted: false, why: 'a finding is claim' },
+      { name, kept });
+    assert.equal(got.rows.length, 1);
+    assert.match(got.rows[0].why, /a finding is claim/);
+    assert.doesNotMatch(got.rows[0].why, /opened no talk/);
+  });
+}

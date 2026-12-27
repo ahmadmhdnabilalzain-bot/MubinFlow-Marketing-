@@ -1,10 +1,5 @@
 {
   "en": {
-    "closed": [
-      "Your order is now closed: we have not heard from you for ",
-      "30 days since you paid. As the terms say, there is no refund. ",
-      "To go ahead, please place a new order."
-    ],
     "issue": [
       "You have used both rounds of changes and we have not ",
       "received your approval. What exactly is the issue? Please ",
@@ -19,11 +14,6 @@
     "owes": "reply to our last question"
   },
   "ar": {
-    "closed": [
-      "تم إغلاق طلبك: لم نتلقَّ ردًّا منك منذ 30 يومًا من ",
-      "تاريخ الدفع. وكما تنص الشروط، لا يوجد استرداد للمبلغ. ",
-      "للمتابعة، يرجى تقديم طلب جديد."
-    ],
     "issue": [
       "لقد استخدمتَ جولتَي التعديل ولم يصلنا اعتمادك. ما ",
       "المشكلة بالتحديد؟ نرجو أن تردّ علينا وتخبرنا بها. وسيقرأ ",

@@ -174,3 +174,21 @@ test('a refresher that dies is started again for what is held', async () => {
   assert.ok(Date.now() - fs.statSync(file).mtimeMs < BEAT_MS);
   release();
 });
+
+test('locks a dead holder left together are waited for once', () => {
+  const mark = (start) => JSON.stringify({ pid: 1, host: 'elsewhere',
+    boot: 'gone', space: 'pid:[1]', start });
+  const [first, second, alive, other] = [at(), at(), at(), at()];
+  for (const [file, start] of [[first, '7'], [second, '7'], [alive, '7'],
+    [other, '8']]) {
+    fs.writeFileSync(file, mark(start));
+    old(file);
+  }
+  // one refreshed since: whoever touches it is not the holder judged dead
+  fs.utimesSync(alive, new Date(), new Date());
+  watched(first);
+  assert.equal(typeof tryLock(first), 'function');
+  assert.equal(typeof tryLock(second), 'function');
+  assert.equal(tryLock(alive), null);
+  assert.equal(tryLock(other), null);
+});

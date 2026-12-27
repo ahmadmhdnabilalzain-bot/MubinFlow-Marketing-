@@ -6008,14 +6008,8 @@ then add the group to `org/client-arabic/gated.json`.
   EN: United Arab Emirates
   AR: الإمارات العربية المتحدة
 
-### order-notes (5 lines, gated)
+### order-notes (4 lines, gated)
 
-- `order-notes.closed`
-  EN: Your order is now closed: we have not heard from you for 30 days since
-  you paid. As the terms say, there is no refund. To go ahead, please place a
-  new order.
-  AR: تم إغلاق طلبك: لم نتلقَّ ردًّا منك منذ 30 يومًا من تاريخ الدفع. وكما تنص
-  الشروط، لا يوجد استرداد للمبلغ. للمتابعة، يرجى تقديم طلب جديد.
 - `order-notes.issue`
   EN: You have used both rounds of changes and we have not received your
   approval. What exactly is the issue? Please reply and tell us. A senior

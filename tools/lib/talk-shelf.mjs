@@ -19,6 +19,7 @@ import { RULE_ASK, ruleOf } from './talks.mjs';
 import { TAKE_ASK, workOf } from './talk-take.mjs';
 import { liftSeat } from './talk-seats.mjs';
 import { orderOf } from './ruled-order.mjs';
+import { aloneOf } from './strict-answer.mjs';
 
 /** One file a key, made only by the first who asks, over processes. They
  * lie beside the talks' folder: whoever reads talks never meets one. */
@@ -152,14 +153,10 @@ async function dropFreed(root, job, dir) {
 const said = (t) => (t.turns ?? [])
   .map((x) => `${x.by} (${x.kind}): ${x.text}`).join('\n');
 
-/** The words of a `{"words": ...}` reply, or none. */
+/** The words of a `{"words": ...}` reply said alone, or none. */
 function wordsOf(reply) {
-  try {
-    const got = JSON.parse(/\{[\s\S]*\}/.exec(reply)[0]).words;
-    return typeof got === 'string' ? got.trim() : '';
-  } catch {
-    return '';
-  }
+  const got = aloneOf(reply)?.words;
+  return typeof got === 'string' ? got.trim() : '';
 }
 
 const ACTIONS = ['judge:page-layout'];

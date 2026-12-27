@@ -1,0 +1,8 @@
+[
+  "tests/browser.test.ts",
+  "tests/context.test.ts",
+  "tests/export-ids.test.ts",
+  "tests/liquid.test.ts",
+  "tests/looks-browser.test.ts",
+  "tests/shader-frames.test.ts"
+]

@@ -475,7 +475,7 @@ export async function makeConcept(w, fileName, order, life, base, deps,
     talks: talksAt(path.join(dir, `${ART}-talks.json`)) };
   c.benchRel = rel(c.benchAbs);
   c.distinctRel = rel(c.distinctAbs);
-  const stuck = await heldBefore(c, base, deps);
+  const stuck = await heldBefore(c, base, deps, true);
   if (stuck) return refuse([stuck]);
   const rule = await import('../../packages/contract/src/index.ts');
   if (cardPickOf(order)) {

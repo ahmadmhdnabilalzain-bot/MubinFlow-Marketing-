@@ -103,6 +103,9 @@ export {
   logoOrderPorts, logoJobs, type LogoEvents, type LogoMakers,
 } from "./logo-ports";
 export { logoOrderWatch } from "./logo-watch";
+// every step only the client can take, for the scan of the closing line
+export { CLIENT_STEPS } from "./order-steps";
+export { CLIENT_STEPS as LOGO_CLIENT_STEPS } from "./logo-order";
 export {
   logoEvents, logoFileOf, markLogoPaid, openLogoOrder, type LogoFile,
   type LogoIntake,
