@@ -49,7 +49,8 @@ async function dropped(x, { talks, save, say, maker, researcher }) {
     act: rework({ record: blockOf(x), save,
       write: (task) => say(researcher, 'answer', task, 'guide-dropped'),
       check: (task) => say(maker, 'confirm', task, 'guide-dropped') }),
-    ...bossTalk(say) });
+    // no made piece: the ruling is the answer
+    ...bossTalk(say), lift: 'own' });
   cleared(talk);
   const now = latest(talk, blockOf(x));
   return now !== blockOf(x) ? { record: now }
@@ -94,6 +95,8 @@ export async function handedOver(done, { talks, save, say, maker: named }) {
   const talk = await received(talks, { channel: 'guide-research',
     prefix, act,
     maker, director: researcher, material: () => block, say, save,
+    // no made piece: the ruling is the answer
+    lift: 'own',
     redo: async (q) => {
       block += `\n\n### the research seat answers: ${q}\n${await say(
         researcher, 'answer', `From these notes only, answer: ${q} ${

@@ -26779,6 +26779,21 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/job-owner.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// owner not found is never our own client by default ",
+    "(LEDGER 5ef)."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/job-temp-files.ts",
    "rules": 2,
    "kinds": "all",

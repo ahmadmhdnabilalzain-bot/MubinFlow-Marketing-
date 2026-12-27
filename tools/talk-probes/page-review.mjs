@@ -12,7 +12,7 @@ import { pageReviewDue, pageReviewStep } from '../lib/page-review.mjs';
 import { pageTalkProblems } from '../lib/page-review-talk.mjs';
 import { POINTS } from '../lib/page-review-verdict.mjs';
 import { config } from '../lib/gen-loop-testkit.mjs';
-import { had, ruled } from '../lib/had-testkit.mjs';
+import { had, lifting, ruled } from '../lib/had-testkit.mjs';
 import { reviewed } from '../lib/sector-bar-step.mjs';
 import { makes, SAME, seesNew, step, walking } from './plant.mjs';
 
@@ -70,6 +70,9 @@ export function world({ stands = false } = {}) {
   };
   const calls = [];
   const ask = (ours, lost) => async (q) => {
+    // the two seats of a "stands" find only taste
+    const lift = lifting(q.task);
+    if (lift) return { text: lift, costUsd: 0, model: 'judge-probe' };
     calls.push(q.step);
     if (q.step === lost) throw new Error('the seat run failed');
     if (q.step === 'rubric') {
