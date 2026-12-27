@@ -1,7 +1,6 @@
 // The creative director's review of made work (the regular review, not
 // the bar judge). Only the parts it faults go back to their maker; the
 // words of a fault are kept under private/, never in the pushed order.
-import { silentRow } from '../silent-row.mjs';
 import { heldError } from '../held-row.mjs';
 import { heldFor, releasesOf, tellHeld } from '../people-takes.mjs';
 import { AGAIN, HONEST, readFaultsById } from '../strict-answer.mjs';
@@ -31,8 +30,10 @@ async function orHeld(ctx, t, seat, ask) {
     return await ask();
   } catch (e) {
     if (!(e instanceof NoWords)) throw e;
-    throw heldError(tellHeld(dir, matter, e.message, ctx.order.job, seat,
-      undefined, silentRow({})));
+    // a command a person runs: no clock would fire, so the row says so
+    throw heldError(tellHeld(dir, matter, `${e.message}. Answer this row, `
+      + 'then run it again: node --import tsx '
+      + 'tools/app-look.mjs run <order.json>', ctx.order.job, seat));
   }
 }
 

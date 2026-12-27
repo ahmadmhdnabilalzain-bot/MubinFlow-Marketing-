@@ -8,6 +8,7 @@
   "tools/fixtures/lock-writer.mjs": 2,
   "tools/lib/adjust-check.mjs": 2,
   "tools/lib/adult-shot.mjs": 1,
+  "tools/lib/app-look/review.mjs": 1,
   "tools/lib/arabic-row.mjs": 1,
   "tools/lib/arabic-talk.mjs": 2,
   "tools/lib/brief-arabic-talk.mjs": 1,
@@ -54,5 +55,8 @@
   "tools/lib/visit/rental.mjs": 1,
   "tools/lib/wish-judge.mjs": 1,
   "tools/site-field-repair.mjs": 2
+ },
+ "handRun": {
+  "tools/lib/app-look/review.mjs": "tools/app-look.mjs run <order.json>"
  }
 }
