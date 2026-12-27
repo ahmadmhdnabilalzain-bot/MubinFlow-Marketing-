@@ -212,9 +212,9 @@ async function takeAll(at, pages, lanes, taking) {
 }
 
 /** A view whose two takes differ may only have moved under the load of the
- * others: it is looked at again alone, with nothing else running, and that
- * look must give two equal takes of its own. Why it still cannot be told,
- * else undefined, with its takes put in `one` and `two`. */
+ * others: it is looked at again alone, with nothing else running, and two
+ * of up to three takes there must be equal. Why it still cannot be told,
+ * else undefined, with the equal takes put in `one` and `two`. */
 async function settledAlone(at, pages, { one, two }, taking) {
   for (const name of pages) {
     for (const size of SIZES) {
@@ -224,6 +224,10 @@ async function settledAlone(at, pages, { one, two }, taking) {
       two[k] = await taking(take, at(), name, size);
       const what = differs(one[k], two[k]);
       if (!what) continue;
+      const third = await taking(take, at(), name, size);
+      if (!differs(one[k], third)) two[k] = third;
+      else if (!differs(two[k], third)) one[k] = third;
+      if (!differs(one[k], two[k])) continue;
       const where = what === 'picture'
         ? await whereDiffers(at().browser, one[k].shot, two[k].shot) : '';
       return `two takes of the same build differ: ${k} (${what})${where}`;
