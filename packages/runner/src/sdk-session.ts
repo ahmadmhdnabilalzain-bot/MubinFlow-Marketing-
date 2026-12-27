@@ -9,6 +9,7 @@ import path from "node:path";
 import {
   query, type Options, type SDKUserMessage,
 } from "@anthropic-ai/claude-agent-sdk";
+import { heardFrom } from "../../../tools/lib/seat-silence.mjs";
 import { onStop, turnBeat } from "../../../tools/lib/turn-stop.mjs";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import {
@@ -225,7 +226,7 @@ export function sdkSession(exe?: string,
       ...heldStart(exe, env) } });
     const beat = turnBeat();
     try {
-      for await (const m of q) {
+      for await (const m of heardFrom(q, o.abortController!)) {
         beat();
         const t = (m as Msg)["type"];
         if (t === "assistant") {

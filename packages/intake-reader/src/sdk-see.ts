@@ -8,6 +8,7 @@ import path from "node:path";
 import {
   query, type SDKUserMessage,
 } from "@anthropic-ai/claude-agent-sdk";
+import { heardFrom } from "../../../tools/lib/seat-silence.mjs";
 import { randomUUID } from "node:crypto";
 import { cleanEnv, knowledgeMessage, knowledgeSystem }
   from "@payroll/marketing-runner";
@@ -85,7 +86,7 @@ export function sdkSee(model: string = SONNET, exe?: string): See {
         env,
         ...(exe ? { pathToClaudeCodeExecutable: exe } : {}),
         ...heldStart(exe, env) } });
-      for await (const m of q) {
+      for await (const m of heardFrom(q, abort)) {
         const x = m as Record<string, any>;
         if (x["type"] !== "result") continue;
         cost = Math.round(Number(x["total_cost_usd"] ?? 0) * 1_000_000);

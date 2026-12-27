@@ -11,6 +11,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { query } from "@anthropic-ai/claude-agent-sdk";
+import { heardFrom } from "../../../tools/lib/seat-silence.mjs";
 import {
   marketingDayPeriodKey, type MarketingAgentId, type MarketingTask,
 } from "@payroll/contract";
@@ -184,7 +185,7 @@ async function asked(c: MarketingClaudeMemberConfig,
       env,
       ...(c.exe ? { pathToClaudeCodeExecutable: c.exe } : {}),
       ...heldStart(c.exe, env) } });
-    for await (const m of q) {
+    for await (const m of heardFrom(q, ctl)) {
       const x = m as Record<string, any>;
       if (x["type"] === "result" && x["subtype"] === "success") {
         takenFrom(model, Object.keys(x["modelUsage"] ?? {}));

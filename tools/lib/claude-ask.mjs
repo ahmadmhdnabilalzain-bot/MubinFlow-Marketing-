@@ -11,6 +11,7 @@
 import { noteHanded } from './handed-files.mjs';
 import path from "node:path";
 import { spawnClaude } from "./claude-spawn.mjs";
+import { noAnswer, quietLimit, unstartable } from "./seat-silence.mjs";
 import { killOnStop, turnBeat } from "./turn-stop.mjs";
 import { takenFrom } from "./claude-pair.mjs";
 import { arabicCrops, isFilmName } from "./motion-crops.mjs";
@@ -94,18 +95,25 @@ function run(model, system, content, started = () => {}) {
       "--disable-slash-commands", "--strict-mcp-config",
       "--setting-sources", "local"];
     if (system) args.push("--system-prompt", system);
-    const p = spawnClaude(args);
+    // its own process group: a hung seat is killed with all it started
+    const p = spawnClaude(args, { group: true });
     killOnStop(p);
+    const limit = quietLimit(p, reject);
     const beat = turnBeat();
     let out = ""; let err = "";
     p.stdout.on("data", (d) => {
       out += d;
       beat();
+      limit.heard();
       if (out.includes('"type":"assistant"')) started();
     });
     p.stderr.on("data", (d) => (err += d));
-    p.on("error", reject);
+    p.on("error", (e) => {
+      limit.off();
+      reject(unstartable(e));
+    });
     p.on("close", (c) => {
+      limit.off();
       const line = out.split("\n").filter((l) => l.includes('"result"'))
         .map((l) => { try { return JSON.parse(l); } catch { return null; } })
         .findLast((j) => j?.type === "result");
@@ -116,10 +124,6 @@ function run(model, system, content, started = () => {}) {
       content } })}\n`);
   });
 }
-
-/** A seat that gave no answer: the job runner counts no try for it. */
-export const noAnswer = (message) => Object.assign(new Error(message),
-  { noAnswer: true });
 
 /** The text of this call the API's cache holds now: the whole system
  * text, or the rules prefix alone, or nothing. */
@@ -201,6 +205,10 @@ ${acted}`,
     if (j.is_error) throw noAnswer(`claude failed: ${j.result}`);
     const served = Object.keys(j.modelUsage ?? {});
     const at = takenFrom(model, served);
+    // nothing but space is no answer
+    if (!String(j.result ?? "").trim()) {
+      throw noAnswer("claude gave an empty answer");
+    }
     const text = rules ? findingsOnly(j.result) : j.result;
     return { text, costUsd: j.total_cost_usd ?? null, model: at,
       requestId: j.session_id, units: { ...claudeUnits(j.usage),

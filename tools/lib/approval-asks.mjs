@@ -9,9 +9,11 @@ export const STANCES = ['approve', 'return'];
 
 /** A seat that gave no reason in any asking. */
 export class Unclear extends Error {
-  constructor(seat, why = `gave no words of its own in ${ASKINGS} askings`) {
-    super(`${seat} ${why}`);
+  constructor(seat, why) {
+    super(`${seat} ${why ?? `gave no words of its own in ${ASKINGS} askings`}`);
     this.seat = seat;
+    // no words at all is silence; words that decide nothing are not
+    if (why === undefined) this.noAnswer = true;
   }
 }
 

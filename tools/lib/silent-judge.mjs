@@ -6,8 +6,11 @@
 import { fileHeld, rowGone } from './held-file.mjs';
 import { heldRow } from './held-row.mjs';
 import { openRows } from './held-rows.mjs';
+import { silentRow } from './silent-row.mjs';
 import { readOrderFile, writeOrderFile } from './hand-edit.mjs';
 import { dueAfter } from './talk-due.mjs';
+import { isSilence } from './seat-silence.mjs';
+import fs from 'node:fs';
 
 const KEY = 'silentJudges';
 
@@ -19,18 +22,19 @@ const keep = (file, matter, state) => {
 };
 
 /** The order's clock says `matter` is due: its seat is asked at the next
- * run, whatever this machine's time. */
+ * run, whatever this machine's time. A folder with no order file keeps no
+ * clock here, and one that cannot be read waits for the next look. */
 export function clockDue(file, matter) {
-  const state = readOrderFile(file)[KEY]?.[matter];
+  if (!fs.existsSync(file)) return;
+  let state;
+  try { state = readOrderFile(file)[KEY]?.[matter]; } catch { return; }
   if (state) keep(file, matter, { ...state, clock: true });
 }
 
-/** Asks `ask(heard)` unless this judge's silence is not yet due again;
- * `heard(seat)` wraps the seat's call, so an answer is known from none:
- * the last call decides.
+/** Asks `ask()` unless this judge's silence is not yet due again.
  * `q`: { file, job, matter, seat, what (the step, in words) }. Returns
- * { got }, or { silent: why } with nothing counted; a failure after the
- * judge answered is thrown, for the caller's own count. */
+ * { got }, or { silent: why } with nothing counted; any other throw is
+ * thrown on, for the caller's own count. */
 export async function askJudge(q, ask) {
   const { file, job, matter, seat, what } = q;
   const state = readOrderFile(file)[KEY]?.[matter];
@@ -40,23 +44,18 @@ export async function askJudge(q, ask) {
     + dueAfter(state.n - 1) * 60_000) {
     return { silent: row.why };
   }
-  let answered = false;
-  const heard = (call) => async (...args) => {
-    answered = false;
-    const said = await call(...args);
-    answered = true;
-    return said;
-  };
   const over = () => {
     if (state) keep(file, matter, null);
     rowGone(file, matter);
   };
   try {
-    const got = await ask(heard);
+    const got = await ask();
     over();
     return { got };
   } catch (e) {
-    if (answered) {
+    // a held run asked nothing: the holder's row stands, not a second one
+    if (e.held) throw e;
+    if (!isSilence(e)) {
       over();
       throw e;
     }
@@ -64,8 +63,8 @@ export async function askJudge(q, ask) {
     keep(file, matter, { since, n: (state?.n ?? 0) + 1 });
     const why = `${what} is held: the seat gave no answer (${e.message}); `
       + 'the clock asks again, and the order goes on once it answers';
-    fileHeld(file, heldRow({ order: job, matter, seat, why, clock: true,
-      open: true, at: new Date().toISOString() }));
+    fileHeld(file, silentRow(heldRow({ order: job, matter, seat, why,
+      at: new Date().toISOString() })));
     return { silent: why };
   }
 }

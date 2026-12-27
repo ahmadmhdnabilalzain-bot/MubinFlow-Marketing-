@@ -13,7 +13,8 @@ const H = 3_600_000;
 const START = Date.parse("2026-12-21T06:00:00Z");
 
 /** One order at a paid step; the seat answers from `back` hours on. */
-function order(back: number, silent = true) {
+function order(back: number, silent = true,
+  fault: object = silent ? { noAnswer: true } : {}) {
   const records = memoryRecords();
   const runs: number[] = [];
   let step = "website-build";
@@ -25,8 +26,7 @@ function order(back: number, silent = true) {
     run: async () => {
       runs.push(now);
       if (now < back) {
-        throw Object.assign(new Error("the seat gave no answer"),
-          silent ? { noAnswer: true } : {});
+        throw Object.assign(new Error("the seat gave no answer"), fault);
       }
       step = "pick";
       return { ok: true };
@@ -48,7 +48,7 @@ function order(back: number, silent = true) {
     await orderJobs(e, row, "demo-bakery",
       new Date(START + hours * H).toISOString(), "Asia/Dubai");
   };
-  return { tick, runs, done: () => step === "pick" };
+  return { tick, runs, records, done: () => step === "pick" };
 }
 
 describe("a seat with no answer", () => {
@@ -70,5 +70,29 @@ describe("a seat with no answer", () => {
     for (let h = 0; h < 72; h += 0.5) await o.tick(h);
     // today's rule, unchanged: three tries, then only now and then
     expect(o.runs).toEqual([0, 0.5, 1.5, 2.5, 6.5, 30.5]);
+  });
+
+  const items = async (o: ReturnType<typeof order>) =>
+    (await o.records.list<{ done?: unknown }>("senior-queue", "")).length;
+
+  it("after a real failure leaves an item whose done wakes one more run",
+    async () => {
+      const o = order(1e9, false);
+      for (let h = 0; h <= 1.5; h += 0.5) await o.tick(h);
+      expect(o.runs.length).toBe(3);
+      expect(await items(o)).toBe(1);
+      const [m] = await o.records.list<{ at: string }>("senior-queue", "");
+      await o.records.put("senior-queue-work", m!.key,
+        { of: m!.value.at, done: { at: m!.value.at } });
+      await o.tick(1.6);
+      await o.tick(1.7);
+      expect(o.runs).toEqual([0, 0.5, 1.5, 1.6]);
+    });
+  it("that cannot start is the team's item at once", async () => {
+    const o = order(1e9, false, { unstartable: true });
+    await o.tick(0);
+    expect(await items(o)).toBe(1);
+    for (let h = 0.5; h < 24; h += 0.5) await o.tick(h);
+    expect(o.runs).toEqual([0]);
   });
 });

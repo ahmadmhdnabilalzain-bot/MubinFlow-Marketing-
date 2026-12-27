@@ -1,6 +1,7 @@
 // The reviewer before approval: one planted weak page is refused with the
 // page, the point and what was seen; one as good as the references passes
 // and its verdict is filed. The judge and the walks are stand-ins.
+import { noAnswer } from './lib/seat-silence.mjs';
 import './lib/open-hold-for-tests.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -61,7 +62,7 @@ test('a silent reviewer: one row, no try; the page passes once it answers',
     const file = order();
     const good = contextFor(file, 9);
     const down = { ...good, deps: { ...good.deps,
-      ask: async () => { throw new Error('seat down'); } } };
+      ask: async () => { throw noAnswer('seat down'); } } };
     for (let h = 0; h < 240; h += 6) {
       const got = await pageReviewStep(down);
       assert.match(got.message, /gave no answer/);

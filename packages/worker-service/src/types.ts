@@ -67,6 +67,8 @@ export type JobResult =
   /** A seat gave no answer: no try is counted, and the step is run again
    * by the order's clock for as long as the order is open. */
   | { ok: false; code: "no-answer"; message: string }
+  /** A seat that cannot be started: our fault, the team's item at once. */
+  | { ok: false; code: "unstartable"; message: string }
   /** The run ended held: it is not tried again until answered. */
   | { ok: false; code: "held"; message: string; held: HeldRow[] };
 
