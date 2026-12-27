@@ -91,7 +91,7 @@ const seatFake = (spawn) => (cmd, args) => {
   const end = p.stdout.end.bind(p.stdout);
   p.stdout.end = (line) => end(String(line).includes('\\u0000silent')
     ? `${JSON.stringify({ ...JSON.parse(line), is_error: true,
-      result: 'no answer' })}\n` : line);
+      api_error_status: 529, result: 'no answer' })}\n` : line);
   return p;
 };
 useSpawn(seatFake(fakeSeat((m) => {
@@ -172,13 +172,8 @@ let recut = false;
 let saidBack = 0;
 const barLines = (pass) => Object.fromEntries(readBar().aspects.map((a) =>
   [a.id, { pass, seen: pass ? `${a.id} is met` : `${a.id} is missing` }]));
-const barred = (d) => (who !== 'film.bar' ? d : { ...d, job: 'INT-social-' + C,
+const barred = (d) => (who !== 'film.bar' ? d : { ...d,
   compareBar: async () => ({ aspects: barLines(recut) }),
-  join: async (files, out, shape) => {
-    const r = await d.join(files, out, shape);
-    if (recut) fs.appendFileSync(out, 'recut');
-    return r;
-  },
   barSay: async (_role, step) => {
     if (!back) {
       calls['film.bar!'] = 1 + (calls['film.bar!'] ?? 0);
@@ -275,14 +270,6 @@ if (process.env.DUMP) {
   console.log('STATE', JSON.stringify((await run.state())?.pieces?.map((p) =>
     [p.id, p.kind, p.status, p.film?.error, p.scripting?.status])));
   console.log('CALLS', JSON.stringify(calls));
-  console.log('ITEMS', JSON.stringify(await matters()));
-  const rec = (await run.state())?.pieces?.find((p) => p.id === 'p3');
-  console.log('P3', JSON.stringify({ check: rec?.check, reasons: rec?.reasons,
-    held: rec?.talkHeld, err: rec?.film?.error }));
-  for (const f of fs.readdirSync(folder, { recursive: true })
-    .filter((x) => /bar\.json$|held\.json$|order\.json$|job-state/.test(x)))
-    console.log('FILE', f, fs.readFileSync(path.join(folder, f), 'utf8')
-      .replace(/\s+/g, ' ').slice(0, 900));
 }
 const late = (await records.list('client-message', `${C}/`))
   .map((x) => x.value.key).filter((k) => /delay|waiting|stuck|still/i
