@@ -163,6 +163,7 @@ async function keepDomain(store, client, record) {
  * the job's own. */
 export const storePicks = (store, now) => ({
   now,
+  world: { store, now },
   read: async (client, jobNumber) => {
     const g = await store.get(client, 'concept-pick', jobNumber);
     return g.ok ? g.record : null;

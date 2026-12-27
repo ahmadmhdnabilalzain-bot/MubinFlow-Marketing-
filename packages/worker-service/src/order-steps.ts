@@ -38,6 +38,8 @@ export const AUTO_STEPS: Readonly<Record<string, Words>> = {
   "website-design": say("auto.website-design"),
   "website-motion": say("auto.website-motion"),
   "website-build": say("auto.website-build"),
+  // the client's change is a build of their site again
+  "change-round": say("auto.website-build"),
   "build-match": say("auto.build-match"),
   // one client line for both checks: a new one waits on the Arabic gate
   "bar-compare": say("auto.build-match"),
@@ -48,7 +50,7 @@ export const PAID_STEPS: readonly string[] = ["council-record",
   "concept-cards", "card-preview",
   "website-concept", "concept-preview", "website-concept-pictures",
   "website-visuals", "website-design", "website-motion", "website-build",
-  "build-match", "bar-compare"];
+  "change-round", "build-match", "bar-compare"];
 
 /** Steps nobody takes yet (4sm): the maker's work is filed and waits
  * for the judging the owner has held. No person, no client message. */

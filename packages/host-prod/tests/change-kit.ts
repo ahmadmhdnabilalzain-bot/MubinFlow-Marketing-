@@ -22,7 +22,7 @@ afterAll(() => {
 const BUILD = { artifact: "website-build", kind: "make", by: "web-developer",
   round: 1, buildDir: "site", finished: "2026-12-07T08:00:00Z" };
 
-function orderFile() {
+function orderFile(paid: boolean) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "co-"));
   const file = path.join(dir, "order.json");
   fs.mkdirSync(path.join(dir, "site"));
@@ -30,11 +30,12 @@ function orderFile() {
     "<h1>Demo Bakery</h1><p>Fresh bread.</p>");
   fs.writeFileSync(file, JSON.stringify({ client: CLIENT, orderId: "o-1",
     jobNumber: JOB, records: [BUILD], signed: ["website-build"],
-    payments: [] }));
+    payments: paid ? [{ order: "o-1", paid: true }] : [] }));
   return file;
 }
 
-export async function changeWorld(makers: object = {}) {
+export async function changeWorld(makers: object = {}, flow?: unknown,
+  paid = true) {
   const clock = hand();
   const h = await host(await freshDb(), { now: clock });
   const s = h.ports.store, at = h.time.iso();
@@ -53,9 +54,9 @@ export async function changeWorld(makers: object = {}) {
       version: 1, builtFrom: [{ artifact: "client-brief", version: 1 }] },
     body: f["body"] } as never);
   if (!put.ok) throw new Error(put.message);
-  const file = orderFile();
+  const file = orderFile(paid);
   const tools = (await loadTools())!;
-  const order: OrderDeps = { tools, jobsRoot: jobs, makers,
+  const order: OrderDeps = { tools, jobsRoot: jobs, makers, flow,
     files: (c) => (c === CLIENT ? { [JOB]: file } : {}) };
   const steps = () => runnerSteps(h, { order, env: {} }, "w")
     .filter((x) => x.id === "jobs");
@@ -64,7 +65,8 @@ export async function changeWorld(makers: object = {}) {
     return runnerTick(h, steps(), "w");
   };
   const ask = async (words: string) => marketingAdjustmentAsked({ store: s,
-    now: h.time.iso }, CLIENT, JOB, { kind: "client", id: "noor" }, words);
+    now: h.time.iso }, CLIENT, JOB, { kind: "client", id: "noor" }, words,
+    undefined, undefined, [`say-${words}`]);
   const held = () => (JSON.parse(fs.readFileSync(file, "utf8")).approvals
     ?? []) as { matter: string; to: string; why: string }[];
   const rounds = async () => {
