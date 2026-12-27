@@ -6,10 +6,11 @@ export const TAKE_ASK = 'The manager ruled on your piece, and you follow '
   + 'will not"}.';
 
 import { aloneOf } from './strict-answer.mjs';
-/** The maker's report on the ruled work; no readable one is no work. */
+/** The maker's report on the ruled work: only a whole yes or no is one.
+ * Anything else is silence, which is asked again and never a refusal. */
 export function workOf(reply) {
   const o = aloneOf(String(reply));
-  return o ? { takes: o.takes === true,
-    words: String(o.words ?? '').trim() }
-    : { takes: false, words: String(reply ?? '').trim() };
+  return typeof o?.takes === 'boolean'
+    ? { takes: o.takes, words: String(o.words ?? '').trim() }
+    : { takes: false, words: '' };
 }
