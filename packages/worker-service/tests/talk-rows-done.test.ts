@@ -42,7 +42,8 @@ function world() {
     return got.records.map((x) => x.record);
   };
   const open = async () => (await rows()).filter((a) => !a.closedAt);
-  const answer = async (at = ANSWERED) => expect((await marketingAnswerAlarm(store, C,
+  const answer = async (at = ANSWERED) => expect((await
+    marketingAnswerAlarm(store, C,
     "talk-held", (await open())[0]!.subject, at, "account-manager",
     { kind: "action", words: "The reader is back." })).ok).toBe(true);
   const show = () => preview.show(C, ORDER, PLAN);
