@@ -87,6 +87,9 @@ export const KINDS: Record<string, L> = {
   "client-not-told": l("A message to a client has not been sent, so "
     + "nothing is approved by silence", "لم تُرسل رسالة إلى العميل، فلا "
     + "يُعتمد شيء بالسكوت"),
+  "waits-for-yes": l("We did not make a change the client asked for, and "
+    + "they have not approved the piece. Ask them",
+    "لم نُجرِ تعديلاً طلبه العميل، ولم يعتمد القطعة بعد. اسألوه"),
   "alarm-unanswered": l("A held matter has had no answer from the account "
     + "manager or the operations manager. A person must take it",
     "مسألة محجوزة لم يرد عليها مدير الحساب ولا مدير العمليات. يجب أن "
