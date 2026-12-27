@@ -1,6 +1,6 @@
 // A reader's objection to a handed document, ruled "stands": it goes only
 // for taste by both seats; else the talk stays unsettled with one row,
-// until the document's next version.
+// until a next version with other words. The same words stay held.
 import 'tsx';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -24,6 +24,13 @@ function order() {
     directorSignOff({}, { ...made, role: 'creative-director' },
       { version: 1, model: 'stand-in' })] }));
   return file;
+}
+/** Version 2 of the copy, saying `words`. */
+function nextVersion(file, words) {
+  fs.writeFileSync(path.join(path.dirname(file), 'copy.md'), words);
+  const next = read(file);
+  next.records.find((r) => r.kind === 'sign-off').version = 2;
+  fs.writeFileSync(file, JSON.stringify(next));
 }
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const rows = (f) => (read(f).approvals ?? []).filter((r) => r.kind === 'held');
@@ -57,12 +64,38 @@ for (const [name, both] of [
     await run(file, both);
     assert.equal(rows(file).length, 1);
     assert.match(rows(file)[0].why, /lifts nothing/);
-    const next = read(file);
-    next.records.find((r) => r.kind === 'sign-off').version = 2;
-    fs.writeFileSync(file, JSON.stringify(next));
+    nextVersion(file, 'A plainer hero line.');
     await run(file, (_t, lift) => lift);
     assert.equal(rows(file).length, 0, 'the next version clears it');
     assert.deepEqual(handOverProblems(read(file)), []);
+  });
+  test(`${name}: the same words as a next version stay held`, async () => {
+    const file = order();
+    await run(file, both);
+    nextVersion(file, 'The hero line.');
+    await run(file, (_t, lift) => lift);
+    assert.equal(rows(file).length, 1, 'held with its row');
+    assert.match(rows(file)[0].why, /same words came back/);
+    assert.notDeepEqual(handOverProblems(read(file)), []);
+  });
+  test(`${name}: the same words filed anew at round 1 stay held`, async () => {
+    const file = order();
+    await run(file, both);
+    // as the make flow files a remake: the old records go, rounds restart
+    const next = read(file);
+    for (const r of next.records) {
+      if (r.artifact === 'website-copy') r.round = 1;
+      if (r.kind === 'sign-off') r.version = 2;
+    }
+    fs.writeFileSync(file, JSON.stringify(next));
+    let asked = 0;
+    await run(file, (_t, lift) => {
+      asked += 1;
+      return lift;
+    });
+    assert.equal(asked, 0, 'nobody is asked');
+    assert.equal(rows(file).length, 1, 'held with its one row');
+    assert.notDeepEqual(handOverProblems(read(file)), []);
   });
 }
 

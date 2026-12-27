@@ -16,6 +16,7 @@ const sent = (c: MarketingClientChange) => c.about.type === "document"
 
 type Part = ReturnType<typeof sent>[number];
 
+/** Still waiting on a maker: returned, and no newer version filed. */
 async function stillBack(store: MarketingStore, client: string, p: Part) {
   const l = await store.list(client, "document", (d) =>
     d.envelope.artifact === p.artifact && d.key === p.key);

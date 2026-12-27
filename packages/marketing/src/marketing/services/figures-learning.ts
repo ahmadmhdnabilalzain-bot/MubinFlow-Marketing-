@@ -118,6 +118,23 @@ export const marketingDeclaredRow = (subject: string) =>
 /** A piece held for a part that was never made: goOn makes it again. */
 const partRow = (subject: string) => / part-missing\//.test(subject);
 
+/** How often the row was answered and came back: the round a go-on names. */
+export const marketingRound = (a: Pick<MarketingAlarm, "history">) =>
+  (a.history ?? []).filter((h) => h.answer && !h.closedAt).length;
+
+/** What an answer for a row already answered is told: the row open now,
+ * of the same matter, where there is one. */
+async function answeredRound(store: MarketingStoreOps, client: string,
+  subject: string): Promise<string> {
+  const matter = subject.slice(0, subject.lastIndexOf(" ") + 1);
+  const got = await store.list(client, "alarm", (a) =>
+    a.kind === "talk-held" && a.subject.startsWith(matter)
+    && a.subject !== subject && !a.answer && !a.closedAt);
+  const open = got.ok ? got.records[0]?.record.subject : undefined;
+  return "This row is answered already; nothing was bought."
+    + (open ? ` The open row is: ${open}` : "");
+}
+
 /** Keeps `words` on an open row, by whom and when; nothing else moves. */
 export async function marketingNoteAlarm(store: MarketingStoreOps,
   client: string, kind: MarketingAlarmKind, subject: string, at: string,
@@ -195,7 +212,7 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
   a: { kind: "action" | "reason"; words: string;
     reply?: MarketingAlarmReply | undefined; settled?: true | undefined;
     goOn?: true | undefined; forClient?: string | undefined;
-    date?: string | undefined }):
+    date?: string | undefined; round?: number | undefined }):
   /** `noted`: the words are kept on the open row and nothing else moved;
    * a caller in a transaction commits, not refuses. */
   Promise<{ ok: true } | { ok: false; why: string; noted?: true }> {
@@ -219,7 +236,7 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     && got.record.escalatedAt === undefined) {
     return { ok: false, why: "the alarm closed itself: its cause went away" };
   }
-  const { settled, goOn, ...answer } = a;
+  const { settled, goOn, round = 0, ...answer } = a;
   const maker = got.record.subject.startsWith("maker ");
   const two = marketingHeldByTwo(got.record.subject);
   // a round's row is one of two: it also takes settled and stop
@@ -241,6 +258,16 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
       + "goOn: true (its maker runs once more); nothing was recorded" };
   }
   const no = ["stop", "do-not-send"].includes(a.reply?.do ?? "");
+  // a go-on answers one row of one round
+  if (listed && got.record.answer !== undefined) {
+    return { ok: false, why: await answeredRound(store, client, subject) };
+  }
+  // a go-on carries the round it saw: an older sight of the row buys nothing
+  if (listed && goOn && round !== marketingRound(got.record)) {
+    return { ok: false, why: "The row has changed since it was read; "
+      + "nothing was bought. Read it and answer again with round: "
+      + `${marketingRound(got.record)}.` };
+  }
   if (listed && (!goOn || no)) {
     const w = await store.replace(client, "alarm", { ...got.record,
       noted: [...got.record.noted ?? [], { by, at, words: a.words }] },
@@ -253,11 +280,11 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
       + "settled: true or reply stop; nothing was recorded" };
   }
   // noted only would leave the work held with nothing to prompt anyone
-  const round = marketingRoundRow(got.record.subject);
-  if (two && !goOn && !settled && !(round && a.reply?.do === "stop")) {
+  const ofRound = marketingRoundRow(got.record.subject);
+  if (two && !goOn && !settled && !(ofRound && a.reply?.do === "stop")) {
     return { ok: false, why: "this row holds work: answer with goOn: true "
       + "(one run more) or settled: true (" + (maker
-      ? "what was there goes back to the client" : round
+      ? "what was there goes back to the client" : ofRound
         ? "closed, nothing is bought; reply stop keeps it held"
         : "close the row, work waits for the next period")
       + "); nothing was recorded" };

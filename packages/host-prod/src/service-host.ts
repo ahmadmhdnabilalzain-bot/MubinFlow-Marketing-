@@ -24,7 +24,10 @@ import { planHeld } from "./plan-held";
 /** The export's own checks on a finished film, before it becomes a post.
  * The class is a film's (a reel, an ad, a talking piece): the file's
  * measured frames must fit it. */
-function filmCheckOf(h: ProdHost): FilmCheck {
+export function filmCheckOf(h: {
+  time: Pick<ProdHost["time"], "day">;
+  ports: { files: Pick<ProdHost["ports"]["files"], "read"> };
+}): FilmCheck {
   const check = profileCheck(h.time.day);
   return async (client, file, platform, kind) => {
     const f = await h.ports.files.read(client, file);
