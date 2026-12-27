@@ -7,8 +7,7 @@ import {
   marketingRowByWords,
 } from "@payroll/marketing/marketing";
 import type { JobEnv } from "./jobs";
-import { asItWas } from "./order-texts";
-import { tell, type OrderKind, type OrderRecord } from "./order-kind";
+import type { OrderKind, OrderRecord } from "./order-kind";
 import type { JobResult } from "./types";
 
 type HeldResult = Extract<JobResult, { code: "held" }>;
@@ -266,12 +265,5 @@ export async function stoppedSince(e: JobEnv, client: string,
 export const holdReleased = (e: JobEnv, k: OrderKind, client: string,
   order: string, rk: string, rec: OrderRecord, at: string) =>
   carried(e, client, rec, at,
-    async (said) => {
-      await k.ports.release?.(client, order, said);
-      // the client reads the fixed line, never a manager's words
-      if (said.settled) {
-        await tell(e, client, `order/${order}/settled/${said.matter}`, at,
-          "stage", asItWas);
-      }
-    },
+    async (said) => k.ports.release?.(client, order, said),
     () => e.records.put(k.record, rk, rec));

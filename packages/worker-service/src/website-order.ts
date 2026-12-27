@@ -70,12 +70,22 @@ const begin = (e: JobEnv, k: OrderKind, client: string, order: string,
 /** Why a step did not start for a reason on our side. */
 const OUR_SIDE = /^(missing-tool|premake)/;
 
+/** The fixed lines the order still owes; the same key is one message. */
+async function tellOwed(e: JobEnv, client: string, order: string,
+  st: OrderState, at: string) {
+  for (const o of st.owed ?? []) {
+    await tell(e, client, `order/${order}/${o.key}`, at, "stage",
+      say[o.line]);
+  }
+}
+
 async function one(e: JobEnv, row: JobRow, k: OrderKind, client: string,
   order: string, at: string, zone: string, out: JobRan[]) {
   const p = k.ports;
   const rk = `${client}/${order}`;
   for (let n = 0; n < MAX_STEPS; n++) {
     const st = await p.state(client, order);
+    await tellOwed(e, client, order, st, at);
     let rec = await e.records.get<OrderRecord>(k.record, rk);
     if (rec?.closed) return unstuck(e, client, order, at);
     // another step than the one told: that wait is over
@@ -151,11 +161,7 @@ async function one(e: JobEnv, row: JobRow, k: OrderKind, client: string,
         if (!r.ok && r.code === "held") {
           await holdRun(e, client, order, rec, r, at);
           await e.records.put(k.record, rk, rec);
-          // a picture we will not make by ourselves: say where to ask
-          if (r.held.some((h) => h.matter.startsWith("change-picture/"))) {
-            await tell(e, client, `order/${order}/waiting/${st.step}`, at,
-              "stage", say.askInChat);
-          }
+          await tellOwed(e, client, order, await p.state(client, order), at);
         }
         if (!r.ok && OUR_SIDE.test(r.message)) {
           await tell(e, client, `order/${order}/waiting/${st.step}`, at,

@@ -24,7 +24,7 @@ import { allowance, BOUND, JUDGE, judgeStep, runBound }
 import { takeClientActs, takeLockedPick } from './pick-lock.mjs';
 import { takeAdjustments } from './concept-adjust-bridge.mjs';
 import { changeStep, meetChangeAsks } from './change-asks.mjs';
-import { changeRoundStep } from './change-round.mjs';
+import { changeRoundStep, finish } from './change-round.mjs';
 import { answerRound, ROUND_ROW } from './change-answer.mjs';
 import { isCardStep, runCardStep } from './card-steps.mjs';
 import { MATCH } from './build-match-key.mjs';
@@ -166,7 +166,13 @@ export function websiteOrderPort(client, files, flow, dry = false,
   const takeChanges = async (c, id) => {
     if (!picks?.changeAsks) return;
     const job = jobNumberOf(files[id], id);
-    meetChangeAsks(files[id], job, await picks.changeAsks(c, job));
+    const rounds = await picks.changeAsks(c, job);
+    meetChangeAsks(files[id], job, rounds);
+    // a death between a round's close and the order file's is mended here
+    const cr = readJson(files[id]).changeRound;
+    if (cr && rounds?.some((r) => r.round === cr.round && r.done)) {
+      finish({ file: files[id] }, cr.round);
+    }
   };
   /** The answer to a question the senior seat asked joins the order. */
   const takeWords = async (c, id) => {
@@ -215,9 +221,11 @@ export function websiteOrderPort(client, files, flow, dry = false,
       await watchLaunch({ file: files[id], deps: makers[LAUNCH],
         jobNumber: jobNumberOf(files[id], id) });
       await reportDomain(c, id);
-      return waiting ? { step: 'pick-lock', until: waiting }
+      const owed = readJson(files[id]).changeOwed;
+      const st = waiting ? { step: 'pick-lock', until: waiting }
         : changeStep(readJson(files[id]))
           ?? standing(readJson(files[id]), files[id]);
+      return owed ? { ...st, owed } : st;
     },
     maySpend: async (c, id, step) => allowance(readJson(files[id]), step),
     judge: async (c, id, step) => (dry

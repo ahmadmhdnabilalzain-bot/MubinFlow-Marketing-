@@ -19,11 +19,15 @@ export function stand() {
   const n = { made: [] as string[], judged: 0, picked: 0,
     drawn: [] as string[], pictureJudged: 0 };
   const say = { pick: { asks: "words" } as object, picture: "approved",
-    maker: "ok" as "ok" | "silent" | "throws",
+    maker: "ok" as "ok" | "silent" | "throws" | "refuses",
+    flow: "files" as "files" | "refuses",
     judge: "pass" as "pass" | "refuse" | "once" | "silent" };
   const maker = async (c: { file: string; differences: string }) => {
     n.made.push(c.differences);
     if (say.maker === "throws") throw new Error("the maker broke");
+    if (say.maker === "refuses") {
+      return { ok: false, code: "render-refused", message: "I cannot" };
+    }
     if (say.maker === "silent") {
       return { ok: false, code: "not-connected", message: "no answer" };
     }
@@ -70,6 +74,10 @@ export function stand() {
       model: "claude-test", costUsd: 0 };
   };
   const flow = { main: async (a: string[]) => {
+    if (say.flow === "refuses") {
+      process.exitCode = 1;
+      return;
+    }
     const [, file, rec] = a as [string, string, string];
     const o = JSON.parse(fs.readFileSync(file, "utf8"));
     o.records.push(JSON.parse(fs.readFileSync(rec, "utf8")));

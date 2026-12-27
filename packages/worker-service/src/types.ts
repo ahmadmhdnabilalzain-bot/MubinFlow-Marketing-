@@ -157,6 +157,8 @@ export type OrderState = {
   ahead?: string[];
   /** The order is finished. */
   done?: boolean;
+  /** Fixed lines the client is owed, told on every pass until written. */
+  owed?: { key: string; line: "asItWas" | "askInChat" }[];
   /** The order waits for this time, not for the client (the five
    * minutes in which a pick may be changed, LEDGER 4rn). */
   until?: string;

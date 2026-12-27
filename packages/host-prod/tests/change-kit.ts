@@ -65,6 +65,10 @@ export async function changeWorld(makers: object = {}, flow?: unknown,
     clock.add(10 * 60_000);
     return runnerTick(h, steps(), "w");
   };
+  const day = async () => {
+    clock.add(24 * 3_600_000);
+    return runnerTick(h, steps(), "w");
+  };
   const ask = async (words: string) => marketingAdjustmentAsked({ store: s,
     now: h.time.iso }, CLIENT, JOB, { kind: "client", id: "noor" }, words,
     undefined, undefined, [`say-${words}`]);
@@ -76,5 +80,5 @@ export async function changeWorld(makers: object = {}, flow?: unknown,
     return r.ok ? r.records.map((x) => x.record) : [];
   };
   const readOrder = () => JSON.parse(fs.readFileSync(file, "utf8"));
-  return { h, s, file, tick, ask, held, rounds, order: readOrder };
+  return { h, s, file, tick, day, ask, held, rounds, order: readOrder };
 }
