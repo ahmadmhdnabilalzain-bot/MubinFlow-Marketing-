@@ -5,7 +5,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
-import { endlessLoops, flagLoops } from './lib/endless-loops.mjs';
+import { endlessLoops } from './lib/endless-loops.mjs';
+import { flagLoops } from './lib/flag-loops.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const listed = JSON.parse(fs.readFileSync(path.join(root,
@@ -71,15 +72,29 @@ test('planted: a listed loop with no reason is found', () => {
     ['a: x', 'a: y']);
 });
 
-test('planted: a while on a flag left unchanged is found', () => {
-  const dir = fs.mkdtempSync(path.join(root, 'tools', '.loops-'));
-  try {
-    fs.writeFileSync(path.join(dir, 'a.mjs'), 'export async function f(t, '
-      + 'more) { while (more(t)) { t = await t.next(); } }\n');
-    fs.writeFileSync(path.join(dir, 'b.mjs'), 'export async function f(ask) '
-      + '{ for (let n = 0; n < 2; n += 1) await ask(); }\n');
-    const under = `${path.relative(root, dir)}${path.sep}`;
-    assert.deepEqual(flagLoops(root).filter((l) => l.file.startsWith(under))
-      .map((l) => l.cond), ['more(t)']);
-  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
-});
+/** Each shape a flag may hide in, and a counted loop that is none. */
+const PLANTED = {
+  'a while': ['while (more(t)) { t = await t.next(); }', 'more(t)'],
+  'a do … while': ['do { await ask(); } while (again);', 'again'],
+  'a for on a flag': ['for (; go;) { go = await ask(); }', 'go'],
+  'a for that sets its flag': ['for (let go = true; go;) { await ask(); }',
+    'go'],
+  'a function that awaits itself': ['await f(ask);', 'f() awaits itself'],
+  'a flag beside a count': ['while (x.left > 0 || x.go) { await ask(); }',
+    'x.left > 0 || x.go'],
+};
+
+for (const [name, [body, cond]] of Object.entries(PLANTED)) {
+  test(`planted: ${name} is found`, () => {
+    const dir = fs.mkdtempSync(path.join(root, 'tools', '.loops-'));
+    try {
+      fs.writeFileSync(path.join(dir, 'a.mjs'), 'export async function f(ask)'
+        + ` { ${body} }\n`);
+      fs.writeFileSync(path.join(dir, 'b.mjs'), 'export async function g(ask) '
+        + '{ for (let n = 0; n < 2; n += 1) await ask(); }\n');
+      const under = `${path.relative(root, dir)}${path.sep}`;
+      assert.deepEqual(flagLoops(root).filter((l) => l.file.startsWith(under))
+        .map((l) => l.cond), [cond]);
+    } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+  });
+}
