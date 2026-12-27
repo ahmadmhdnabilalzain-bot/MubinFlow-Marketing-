@@ -125,7 +125,7 @@ export const ThreadEntry = z.strictObject({
 export type ThreadEntry = z.infer<typeof ThreadEntry>;
 export const ReplyTo = z.strictObject({
   chat: z.enum(["intake", "adjust", "readback", "order"]),
-  job: z.string().nullable() });
+  job: z.string().nullable(), jobs: z.array(z.string()).optional() });
 export const Messages = z.strictObject({
   /** The one thread, oldest first. */
   entries: z.array(ThreadEntry), unread: z.number().int(),

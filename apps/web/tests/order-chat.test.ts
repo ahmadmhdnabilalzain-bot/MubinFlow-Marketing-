@@ -2,10 +2,13 @@
 // its days after delivery, on every service (LEDGER 4qp): the words go
 // the checked reply road, under the order, to the Account Manager.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { marketingAnswerSupport } from "@payroll/marketing/marketing";
+import { confirmed } from
+  "../../../packages/marketing/tests/marketing/support-confirm-kit";
 import { SERVICE_CHATS } from "../src/lib/service-chats";
-import { openingChat, threadOf, threadSay }
+import { elsewhereChat, openingChat, threadOf, threadSay }
   from "../src/server/data/mine-thread";
-import { CHAT_DAYS_AFTER, openingService, orderToAsk }
+import { CHAT_DAYS_AFTER, openingService, ordersToAsk }
   from "../src/server/data/order-chat";
 import { CLIENT, jobWorld, markPaid } from "./job-world";
 
@@ -45,7 +48,7 @@ describe.each(SERVICES)("the chat of a %s order", (service) => {
     await markPaid(w.kit, orders.get(service)!);
     const id = orders.get(service)!;
     expect((await reply(service)).reply)
-      .toEqual({ chat: "order", job: id });
+      .toMatchObject({ chat: "order", job: id });
     const words = `How far is my ${service} work?`;
     expect(await threadSay(w.owner, CLIENT, { chat: "order", job: id },
       words, service)).toMatchObject({ ok: true });
@@ -112,8 +115,77 @@ it("closes the days after the work was delivered", async () => {
     name: "site.zip", stored: "z", sha256: "a".repeat(64), bytes: 1,
     files: [{ path: "index.html", bytes: 1 }], at } as never);
   expect(put.ok ? "" : put.message).toBe("");
-  const open = (days: number) => orderToAsk(w.kit, w.owner, CLIENT,
+  const open = (days: number) => ordersToAsk(w.kit, w.owner, CLIENT,
     "website", Date.parse(at) + days * DAY);
-  expect(await open(CHAT_DAYS_AFTER - 1)).toBe(id);
-  expect(await open(CHAT_DAYS_AFTER + 1)).not.toBe(id);
+  expect(await open(CHAT_DAYS_AFTER - 1)).toContain(id);
+  expect(await open(CHAT_DAYS_AFTER + 1)).not.toContain(id);
+});
+
+it("answers in the same chat what the Account Manager's seat drafts",
+  async () => {
+    const id = orders.get("search-optimisation")!;
+    await threadSay(w.owner, CLIENT, { chat: "order", job: id },
+      "Which pages do you start with?", "search-optimisation");
+    const env = { store: w.kit.ports.store,
+      now: () => new Date().toISOString() };
+    const seats: string[] = [];
+    await marketingAnswerSupport(env, async (a) => {
+      seats.push(a.seat);
+      return { ok: true, settled: true, en: "We start with your home page.",
+        ar: "نبدأ بالصفحة الرئيسية." };
+    });
+    expect(seats).toContain("account-manager");
+    await confirmed(env, CLIENT);
+    const texts = (await reply("search-optimisation")).entries
+      .map((e) => e.text.en);
+    expect(texts).toContain("We start with your home page.");
+    expect(texts).toContain("We have your message and will reply here.");
+    expect(texts.join(" ")).not.toContain("by e-mail");
+  });
+
+it("a silent seat: one row, and it goes up", async () => {
+  const id = orders.get("paid-social")!;
+  await threadSay(w.owner, CLIENT, { chat: "order", job: id },
+    "Is my ad running yet?", "paid-social");
+  const start = Date.now();
+  let hours = 0;
+  const env = { store: w.kit.ports.store,
+    now: () => new Date(start + hours * 3_600_000).toISOString() };
+  const asked: string[] = [];
+  for (; hours <= 48; hours += 1) {
+    await marketingAnswerSupport(env, async (a) => {
+      if (a.message.startsWith("Is my ad")) asked.push(a.seat);
+      return { ok: false, message: "down" };
+    });
+  }
+  const rows = await w.kit.ports.store.list(CLIENT, "alarm",
+    (x) => x.kind === "talk-held" && x.closedAt === undefined);
+  const mine = rows.ok ? rows.records.map((x) => x.record)
+    .filter((x) => x.figures.includes("sp-")) : [];
+  expect(asked.length).toBeGreaterThan(0);
+  expect(mine).toMatchObject([{ owner: "account-manager",
+    escalatedTo: "operations-manager" }]);
+});
+
+it("names both where a service has two open orders, and takes either",
+  async () => {
+    const start = new Date(Date.now() + 500 * DAY).toISOString()
+      .slice(0, 10);
+    const second = await w.w.flow.choose(CLIENT, "lean",
+      { start, days: 45 }, "logo-identity");
+    if (!second.ok) throw new Error("no second order");
+    await markPaid(w.kit, second.order.id);
+    const first = orders.get("logo-identity")!;
+    const r = (await reply("logo-identity")).reply;
+    expect(r?.chat === "order" && [...r.jobs].sort())
+      .toEqual([first, second.order.id].sort());
+    for (const job of [first, second.order.id]) {
+      expect(await threadSay(w.owner, CLIENT, { chat: "order", job },
+        `About ${job}`, "logo-identity")).toMatchObject({ ok: true });
+    }
+  });
+
+it("offers the order to write about on a tab that takes none", async () => {
+  expect(await elsewhereChat(w.owner, CLIENT, "website"))
+    .toMatchObject({ service: { intake: "logo-identity" } });
 });

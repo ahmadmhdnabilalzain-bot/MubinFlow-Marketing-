@@ -67,6 +67,7 @@ export async function fileSupport(seat: Seat | null, client: string | null,
     limit },
   { client: seat ? client : null, topic, email, order,
     visitor: seat?.signer.userId ?? i.visitor ?? "local",
-    message: i.message.trim(), lang: i.lang });
+    message: i.message.trim(), lang: i.lang,
+    ...(i.chat ? { chat: true as const } : {}) });
   return r.ok ? yes({ ref: r.entry.id }) : no(r.code, r.message);
 }

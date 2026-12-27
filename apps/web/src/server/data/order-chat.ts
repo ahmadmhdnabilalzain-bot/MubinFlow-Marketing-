@@ -29,25 +29,27 @@ async function deliveredAt(k: HostKit, client: string, order: string) {
     .map((d) => Date.parse(d.at)).sort((a, b) => b - a)[0];
 }
 
-/** The order of this service whose chat takes a message now. */
-export async function orderToAsk(k: HostKit, seat: Seat, client: string,
-  service: string, now = Date.now()): Promise<string | undefined> {
+/** The orders of this service whose chat takes a message now. */
+export async function ordersToAsk(k: HostKit, seat: Seat, client: string,
+  service: string, now = Date.now()): Promise<string[]> {
   const m = await moneyOf(seat, client);
+  const open: string[] = [];
   for (const o of m.ok ? m.value.orders : []) {
     if (!o.paidAt || (o.service ?? "website") !== service) continue;
     const done = await deliveredAt(k, client, o.id);
     if (done === undefined || now - done <= CHAT_DAYS_AFTER * DAY) {
-      return o.id;
+      open.push(o.id);
     }
   }
-  return undefined;
+  return open;
 }
 
 /** Where a reply goes when no other chat of the service is open. */
 export async function replyToOrder(k: HostKit, seat: Seat, client: string,
-  service: string): Promise<{ chat: "order"; job: string } | null> {
-  const order = await orderToAsk(k, seat, client, service);
-  return order ? { chat: "order", job: order } : null;
+  service: string):
+  Promise<{ chat: "order"; job: string; jobs: string[] } | null> {
+  const jobs = await ordersToAsk(k, seat, client, service);
+  return jobs.length ? { chat: "order", job: jobs[0]!, jobs } : null;
 }
 
 /** The client's words, filed under the order for the Account Manager. */
@@ -75,7 +77,18 @@ export async function openingService(k: HostKit, seat: Seat,
   if (websiteTakes) return "website";
   for (const s of SERVICE_CHATS.filter((x) => x.launch && x.route)) {
     const id = s.intake ?? s.id;
-    if (await orderToAsk(k, seat, client, id)) return id;
+    if ((await ordersToAsk(k, seat, client, id)).length) return id;
   }
   return "website";
+}
+
+/** Where else the client may write, offered on a tab that takes none. */
+export async function elsewhereToAsk(k: HostKit, seat: Seat,
+  client: string, not: string) {
+  for (const s of SERVICE_CHATS.filter((x) => x.launch && x.route)) {
+    if ((s.intake ?? s.id) === not) continue;
+    const [job] = await ordersToAsk(k, seat, client, s.intake ?? s.id);
+    if (job) return { service: s, job };
+  }
+  return null;
 }

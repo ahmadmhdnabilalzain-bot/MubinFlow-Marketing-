@@ -1717,6 +1717,12 @@
                                 "string",
                                 "null"
                               ]
+                            },
+                            "jobs": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
                             }
                           },
                           "required": [

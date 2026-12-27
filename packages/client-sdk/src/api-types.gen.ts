@@ -174,6 +174,7 @@ export interface Responses {
       | {
       chat: "intake" | "adjust" | "readback" | "order";
       job: string | null;
+      jobs?: Array<string>;
     }
       | null;
     chat: 
