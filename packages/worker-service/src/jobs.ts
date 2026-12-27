@@ -2,7 +2,7 @@
 // a lease of its own (one holder at a time across processes), its state
 // is a record the console reads, a failure is tried again after a
 // growing wait, and the third failure goes to the auto-triage seat.
-import { closeAnswered } from "./order-held";
+import { closeAnswered, dueAfter } from "./order-held";
 import { randomUUID } from "node:crypto";
 import {
   changeMark, recordStops, restMinutes, talkAnswered, tellStillTrying,
@@ -40,6 +40,8 @@ export type JobState = {
   lastError?: string; lastOk?: string; reported?: boolean;
   /** What stood when a stopped job last failed (stops.ts). */
   mark?: string;
+  /** Times running a seat of this slot gave no answer. */
+  silent?: number; silentSince?: string;
   state: "done" | "retrying" | "not-connected" | "gave-up" | "held";
 };
 
@@ -136,6 +138,18 @@ function settle(e: JobEnv, was: JobState | undefined, base: JobState,
   // held is no failure: it counts none and sets no next try
   if (r.code === "held") {
     return { ...base, failures: 0, lastError: r.message, state: "held" };
+  }
+  // silence is neither a failure nor a reason to give up
+  if (r.code === "no-answer") {
+    const same = was?.slot === base.slot ? was : undefined;
+    const n = same?.silent ?? 0;
+    const since = same?.silentSince ?? at;
+    // counted from the first silence; a late run does not make one up
+    const due = after(since, dueAfter(n));
+    return { ...base, failures: was?.failures ?? 0, silent: n + 1,
+      silentSince: since, lastError: r.message,
+      nextTryAt: due > at ? due : after(at, dueAfter(0)),
+      state: "retrying" };
   }
   if (r.code === "not-connected") {
     // a tool of ours that is missing may be back at any moment
@@ -240,7 +254,8 @@ export async function runSlot(e: JobEnv, row: JobRow, client: string,
       await spendMark(e, triageKey(client, name, slot), at);
     }
     const r = work ? await work().catch((x): JobResult => ({ ok: false,
-      code: "failed", message: String((x as Error)?.message ?? x) }))
+      code: (x as { noAnswer?: boolean })?.noAnswer ? "no-answer"
+        : "failed", message: String((x as Error)?.message ?? x) }))
       : await attempt(e, row, client, slot, at, zone);
     const next = settle(e, again, { job: name, client, slot,
       failures: again?.failures ?? 0, lastRunAt: at, state: "retrying" },
