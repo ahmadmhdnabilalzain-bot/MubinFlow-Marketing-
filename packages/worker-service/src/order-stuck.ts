@@ -102,7 +102,8 @@ async function told(e: JobEnv, s: Stuck): Promise<void> {
 
 const raise = (e: JobEnv, s: Stuck, row: string, said: string) =>
   marketingHeldAlarm(e.host.ports.store, s.client, row,
-    `order ${s.order}`, said, s.at, "run", undefined, "step-stuck");
+    `order ${s.order}`, said, s.at, "run", undefined, "step-stuck",
+    undefined, undefined, s.order);
 
 const DAY_MS = 86_400_000;
 

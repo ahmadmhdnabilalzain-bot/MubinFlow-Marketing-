@@ -85,6 +85,9 @@ import { MarketingHeldPayment } from "../services/billing-held";
 import {
   MarketingShownOptions, marketingShownOptionsKey,
 } from "../services/shown-options";
+import {
+  MarketingFilmWatch, marketingFilmWatchKey,
+} from "../services/film-watch-record";
 
 function def<S extends z.ZodType>(
   schema: S, key: (r: z.infer<S>) => string, createOnly = false,
@@ -337,6 +340,8 @@ export const MARKETING_COLLECTIONS = {
   // The options a step showed and the pick (LEDGER 4nz): only added to.
   "shown-options": def(MarketingShownOptions, marketingShownOptionsKey,
     true),
+  // What our team said of one film (its file and version): once.
+  "film-watch": def(MarketingFilmWatch, marketingFilmWatchKey, true),
 } as const;
 
 /** The name of a collection. */

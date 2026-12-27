@@ -8,7 +8,8 @@ export function paidJobsDir(env?: Record<string, string | undefined>):
 export function paidDirFor(orderDir?: string | null, other?: string):
   string;
 export function openAtSlot(slot: string, take: string,
-  orderDir?: string | null): boolean;
+  orderDir?: string | null):
+  { key: string; home?: { dir: string; job: string } } | null;
 export function askedAt(place: string, orderDir?: string | null):
   boolean;
 export function jobsRootDir(env?: Record<string, string | undefined>):

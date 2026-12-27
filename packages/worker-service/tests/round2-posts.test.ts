@@ -72,3 +72,20 @@ describe("an approved piece", () => {
     expect(x.all["post"]!.size).toBe(0);
   });
 });
+
+describe("a film that fails the export's own checks", () => {
+  it("is no post, and is named at once", async () => {
+    const x = store([calendar, film("rim-202612-001")]);
+    const seen: unknown[] = [];
+    const got = await storeApprovedPosts(x.s, "acme", AT,
+      async (...a) => {
+        seen.push(a.slice(2));
+        return "the length is 0.7 s; the profile needs at least 3";
+      });
+    expect(got).toEqual([{ piece: "rim-202612-001", state: "left",
+      why: "its film fails its check: the length is 0.7 s; the profile "
+        + "needs at least 3" }]);
+    expect(x.all["post"]!.size).toBe(0);
+    expect(seen).toEqual([["instagram", "short-video"]]);
+  });
+});

@@ -42,7 +42,7 @@ export async function releaseHeld(h: Teller, r: Release): Promise<boolean> {
     return false;
   }
   await heldRow(h, r.client, subject, "your website",
-    `The zip of ${r.job} is held.`, bad.join("; "));
+    `The zip of ${r.job} is held.`, bad.join("; "), r.job);
   await tellHeld(h, r.client, r.job, bad.join("; "));
   return true;
 }
