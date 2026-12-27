@@ -11,7 +11,7 @@ import { repoRoot } from './repo-root.mjs';
 
 /** The folder of all jobs a live run tells on; in a test none. */
 export const allJobs = (env = process.env) => !env.NODE_TEST_CONTEXT
-  && (env.MF_JOBS_ROOT || path.join(repoRoot(), 'jobs'));
+  && !env.VITEST && (env.MF_JOBS_ROOT || path.join(repoRoot(), 'jobs'));
 
 /** The folder whose list every order reads; none in a test that names
  * none. */
