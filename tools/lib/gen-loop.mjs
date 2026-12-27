@@ -116,7 +116,8 @@ async function draftStep(ctx, media) {
   const job = jobWords(ctx);
   const task = bans ? `${bans}\n\n--- job ---\n${job}` : job;
   const first = await readAnswer((t) => ask(ctx, "draft",
-    ctx.models.draft, t, ctx.job.files ?? []), handed(ctx, "write", task),
+    ctx.models.draft, t, ctx.job.seen ?? ctx.job.files ?? []),
+  handed(ctx, "write", task),
   (text) => text);
   mark(ctx.record, "pool", "done");
   mark(ctx.record, "draft", "done");

@@ -207,14 +207,17 @@ async function briefArabicCmd(file, order, opts, deps) {
     'utf8'));
   const names = JSON.parse(readFileSync(new URL(
     '../../org/product-names.json', import.meta.url), 'utf8'));
+  // held rows are filed on the order meanwhile: a save keeps them
+  const keep = (o) => deps.write(file,
+    { ...o, approvals: deps.read(file).approvals });
   const r = await briefArabic(order, linesOfBody(doc.body),
-    wait.version ?? 1, { ...withAsk(opts, deps), names,
-      keep: (o) => deps.write(file, o) });
+    wait.version ?? 1, { ...withAsk(opts, deps), names, file, keep });
   if (r.problems) return refuse(r.problems);
+  if (r.already) return say('BRIEF-ARABIC already drafted and confirmed');
   await (deps.log ?? hostLog)(file, r.order, { kind: 'agent',
     id: r.briefArabic.seat }, 'brief-arabic', 'brief-arabic-drafted',
   'the Arabic draft of the brief is filed, awaiting the Arabic check');
-  deps.write(file, r.order);
+  keep(r.order);
   say('BRIEF-ARABIC drafted: awaiting-arabic-check (the gate is held)');
 }
 

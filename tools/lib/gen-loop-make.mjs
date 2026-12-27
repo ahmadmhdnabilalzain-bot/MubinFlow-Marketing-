@@ -4,6 +4,7 @@
 // named fault makes it again, two at most, and the judge who named it
 // reads the new one (made-talk.mjs). The count is written before
 // each call, and what is on file is judged or taken, never bought again.
+import { mostMakes } from "./make-count.mjs";
 import { judgedOnClock } from "./first-judging.mjs";
 import { gated } from "./make-gate.mjs";
 import { rowsFor } from "./gen-loop-part.mjs";
@@ -15,7 +16,6 @@ import { HELD_FOR, madeTalk, madeTalkId, NO_MAKE, stopped }
   from "./made-talk.mjs";
 import { shelfOf } from "./gen-loop-shelf.mjs";
 import { askerOwes } from "./talk-asker.mjs";
-import { mostMakes } from "./make-count.mjs";
 import { unsettled } from "./talk-state.mjs";
 import { neverAccepted, watch } from "./usage-watch.mjs";
 import { UsageRefusal } from "./usage.mjs";

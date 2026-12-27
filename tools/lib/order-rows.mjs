@@ -88,6 +88,19 @@ const refusedWords = (mine, was) => (mine.turns ?? [])
   .slice(was?.turns?.length ?? 0).map((t) => t.text).join(' / ')
   || 'no words';
 
+/** True where the filed talk already says all this writer adds, turn for
+ * turn, and stands the same: two runs did the one thing, nothing is lost. */
+function saidAlready(was, mine, there) {
+  if (!was || mine.state !== there.state || mine.stands !== there.stands
+    || Boolean(mine.acted) !== Boolean(there.acted)) return false;
+  const said = (t) => JSON.stringify([t.by, t.kind, t.text]);
+  const filed = (there.turns ?? []).slice(was.turns?.length ?? 0).map(said);
+  return (mine.turns ?? []).slice(was.turns?.length ?? 0).every((t) => {
+    const at = filed.indexOf(said(t));
+    return at >= 0 && filed.splice(at, 1).length > 0;
+  });
+}
+
 const byId = (talks) => new Map(talks.map((t) => [t.id, t]));
 
 /** One talk both may have changed. Where this writer's change no longer
@@ -97,6 +110,7 @@ function talkNow(was, mine, there, lost) {
   if (same(mine, was) || same(mine, there)) return there;
   const notes = notesOnly(was, there);
   if (notes) return { ...mine, turns: [...mine.turns, ...notes] };
+  if (saidAlready(was, mine, there)) return there;
   lost(mine, refusedWords(mine, was));
   return there;
 }

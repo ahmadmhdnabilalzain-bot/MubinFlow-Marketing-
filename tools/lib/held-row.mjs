@@ -21,7 +21,9 @@ export const heldRow = ({ order, matter, seat, why, at, piece, places,
   }
   return { kind: 'held', order, matter, seat, to: 'account-manager',
     why: sentence(why), at, ...(handUp && { handUp }),
-    ...(piece && { piece, places }), ...(clock && { clock }),
+    ...(piece && { piece, places }),
+    // the order's clock asks it again (order-held.ts)
+    ...(clock && { clock }),
     ...(open && { open }), ...(unread && { unread }),
     ...(settled && { settled }), ...(reason && { reason }),
     ...(talk && { talk }), ...more };

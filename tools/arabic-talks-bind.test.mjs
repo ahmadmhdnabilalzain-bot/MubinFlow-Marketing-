@@ -46,19 +46,23 @@ test('gate: a ruling that stands lifts no hold of the gate', async () => {
 });
 
 const briefRun = (confirmed) => {
+  let n = 0;
   const kept = { talks: [], open: [] };
   const ask = async ({ system }) => ({ text: system.includes('Rule on')
     ? ruled(true) : system.includes('you have this ruling') ? had(confirmed)
       : no('line-1') });
   atHome(kept.talks, { on: {}, job: 'J1' });
   return confirmBrief({ id: 'x', lines: ['Offer'], ar: ['عرض'], kept, ask,
-    translate: async () => ({ ar: ['نص'] }), save: () => {},
+    // a new text each round: the same one twice holds the talk
+    translate: async () => ({ ar: [`نص${'ا'.repeat(n += 1)}`] }),
+    save: () => {},
     seat: 'arabic-editor' });
 };
 
 test('brief: a ruling a side does not confirm stops the draft', async () => {
   await assert.rejects(briefRun(false), /not confirmed/);
-  await briefRun(true);
+  // confirmed: still no filing of the Arabic the writer refused
+  await assert.rejects(briefRun(true), /a new Arabic text/);
 });
 
 const siteRun = (confirmed) => {

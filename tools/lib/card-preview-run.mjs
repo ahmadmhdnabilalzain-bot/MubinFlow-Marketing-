@@ -3,6 +3,7 @@
 // (card-preview-talk.mjs) of remakes, ruled after three rounds. Every
 // part that reaches a model or the network is passed in (`d`):
 // { image, ask, model, rasterise? }.
+import { withActions } from './actions.mjs';
 import { AGAIN } from './strict-answer.mjs';
 import { recordMade } from './picture-record.mjs';
 import { askRead, Unreadable } from './unread-ask.mjs';
@@ -39,10 +40,10 @@ async function readPicture(card, k, d, small) {
   const files = [small, ...named(k.sent)];
   const ask = async (again) => {
     const task = readerTask(k.facts, k.ids);
-    const r = await d.ask({ channel: 'picture-judge',
-      model: d.model, system: SYSTEM,
+    const r = await withActions({ pieceId: card.id }, () => d.ask({
+      channel: 'picture-judge', model: d.model, system: SYSTEM,
       task: again ? `${task}\n\n${AGAIN}` : task, files, step: 'review',
-      card: card.id });
+      card: card.id }));
     k.cost += r.costUsd ?? 0;
     k.said = r.text;
     const read = parseRead(r.text, k.ids);

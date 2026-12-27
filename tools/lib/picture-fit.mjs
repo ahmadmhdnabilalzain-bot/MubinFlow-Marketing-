@@ -3,6 +3,7 @@
 // Claude seat is shown one picture with the business and the copy it sits
 // with and answers yes or no with a reason. A "no" fails the piece, and
 // no other score can outweigh it.
+import { withActions } from './actions.mjs';
 import path from 'node:path';
 import { assertJudgingOpen } from './judging-hold.mjs';
 
@@ -38,7 +39,8 @@ export async function pictureFit({ business, copy, copies, files, ask }) {
     + 'and the copy');
   const out = [];
   for (const [i, f] of files.entries()) {
-    const v = parseFit(await ask(fitTask(business, own(i)), f));
+    const v = parseFit(await withActions({ pieceId: path.basename(f) },
+      () => ask(fitTask(business, own(i)), f)));
     out.push({ file: f.split(path.sep).slice(-4).join('/'), ...v });
   }
   return out;

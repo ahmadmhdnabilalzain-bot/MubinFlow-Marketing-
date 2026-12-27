@@ -1,12 +1,12 @@
 // When a ruled talk is held and by whose silence, what releases it, and
 // how many tries the ruled work has had.
+import { onFile, TRIED } from './work-print.mjs';
 import { askerOwes } from './talk-asker.mjs';
 import { askManagerAgain, managerOwes, sinceRelease }
   from './talk-manager.mjs';
 import { askerNo, waits } from './talk-state.mjs';
 
-/** What every try's mark starts with. */
-export const TRIED = 'A try at the ruled work';
+export { TRIED };
 export const PAID_TRIED = `${TRIED} begins.`;
 export const FREE_TRIED = `${TRIED}, which costs no make, begins.`;
 
@@ -74,7 +74,7 @@ export const silent = (t) => (silentHeld(t)
 
 /** True where nothing more is asked or bought on the talk by itself. */
 export const held = (t) => silentHeld(t) || managerOwes(t)
-  || (waits(t) && spent(t));
+  || (waits(t) && (spent(t) || onFile(t)));
 
 /** The talk with its hold released: fresh tries under the same limits,
  * `words` filed as `by`'s own turn. Called by the answer to the talk-held

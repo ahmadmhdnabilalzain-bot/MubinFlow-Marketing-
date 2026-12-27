@@ -8,7 +8,7 @@ import { dataOf, FORM, seatTalk, verdictOf } from './talk-say.mjs';
 import { cleared, realWork } from './talk-maker.mjs';
 import { woken } from './talk-due.mjs';
 import { silentHeld, Refused } from './talk-ruling.mjs';
-import { ruledText } from './talk-state.mjs';
+import { orderText } from './ruled-order.mjs';
 import { talkProblems } from './talks.mjs';
 
 export const WISH_SEATS = { judge: 'creative-director',
@@ -88,7 +88,7 @@ export async function judgeWishes({ ask, model, wishes, piece }) {
 /** What the manager last ruled on these talks, for the writer. */
 const ruledBefore = (talks) => {
   const t = talks.findLast((x) => x.turns.some((y) => y.kind === 'ruling'));
-  return t ? [ruledText(t)] : [];
+  return t ? [orderText(t)] : [];
 };
 
 /** Code first; the judge only for a piece code passes. */

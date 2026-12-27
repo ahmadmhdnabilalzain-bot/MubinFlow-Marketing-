@@ -9,6 +9,7 @@ import { approve } from './lib/approval-run.mjs';
 import { agentsOf } from './lib/approval-gate.mjs';
 import { makerOf } from './lib/approval-talks.mjs';
 import { taskOf } from './lib/approval-seats.mjs';
+import { REFUSED } from './lib/ruled-order.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
 const matrix = loadApprovals(root);
@@ -16,6 +17,8 @@ const A = 'website-design';
 const base = { artifact: A, matrix, agents: agentsOf(root),
   order: 'J1', heldAt: { on: {} } };
 const ORDER = 'Cut the second act.';
+/** What the maker is sent: the ruling, then the work it refused. */
+const ruled = (x) => !!x?.startsWith(`${ORDER}\n\n${REFUSED}\n`);
 
 /** The seat sends it back three times, then approves; the manager rules
  * against the work. `maker` answers what the maker is asked. */
@@ -38,8 +41,8 @@ function seats(maker = {}) {
       return i.seat === makerOf(A) && maker.have ? maker.have(i)
         : { confirmed: true, words: 'I have it.' };
     }
-    if (i.question === ORDER && maker.act) return maker.act(i);
-    return i.question === ORDER ? { confirmed: true, words: 'Cut.' }
+    if (ruled(i.question) && maker.act) return maker.act(i);
+    return ruled(i.question) ? { confirmed: true, words: 'Cut.' }
       : { words: 'Mended.' };
   };
   return { ask, asked };
@@ -64,7 +67,7 @@ test('4rd: a maker that refuses the ruling: held, never signed off',
 function shop(change) {
   const sent = [];
   let page = 1;
-  return { sent, orders: () => sent.filter((r) => r[0] === ORDER).length,
+  return { sent, orders: () => sent.filter((r) => ruled(r[0])).length,
     work: () => page, rework: async (_a, reasons) => {
       sent.push(reasons);
       if (change) page += 1;
@@ -140,14 +143,14 @@ test('4rd: a crash in the ruled rework stops the run, and the '
     + min * 60_000).toISOString();
   await assert.rejects(approve({ ...base, talks, ask: s.ask, now: at(0),
     work: () => 1, rework: async (_a, reasons) => {
-      if (reasons[0] === ORDER) throw new Error('crashed');
+      if (ruled(reasons[0])) throw new Error('crashed');
     } }), /crashed/);
   const m = shop(true);
   // a failed make comes back on the clock, ten minutes on
   const r = await approve({ ...base, talks, stopOnReturn: true, now: at(10),
     work: m.work, rework: m.rework, ask: seats().ask });
   assert.equal(r.status, 'returned');
-  assert.deepEqual(m.sent, [[ORDER]]);
+  assert.deepEqual(m.sent.map((r) => r.map(ruled)), [[true]]);
 });
 
 /** The maker never confirms the ruling until `later` says so. */
@@ -194,7 +197,8 @@ test('4rd: the confirmation comes on a rerun: the ruled work goes on',
     const r = await u.run();
     assert.equal(u.since(at)[0], 'have');
     assert.ok(ruledTalk(u.talks).acted);
-    assert.deepEqual(u.m.sent.slice(made), [[ORDER]]);
+    assert.deepEqual(u.m.sent.slice(made).map((r) => r.map(ruled)),
+      [[true]]);
     assert.equal(r.status, 'signed-off');
   });
 

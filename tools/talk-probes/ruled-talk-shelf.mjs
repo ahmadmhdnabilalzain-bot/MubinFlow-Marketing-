@@ -6,7 +6,7 @@ import path from 'node:path';
 import { judgeSeats, talkShelf } from '../lib/talk-shelf.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 import { counted } from './calls.mjs';
-import { step } from './plant.mjs';
+import { step, walking } from './plant.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { holdRuled } from '../lib/floor-hold.mjs';
 import { due } from '../lib/talk-due.mjs';
@@ -25,8 +25,11 @@ export default async function probe() {
   fs.writeFileSync(out, JSON.stringify({ talk: { id: 'f1' },
     orderFile: order, jobNumber: 'INT-x' }));
   const shelf = talkShelf(path.dirname(out));
-  const ask = counted(async (role, task) => (task.includes('"confirmed"')
-    ? had('I have it.') : ruled('Cut the second panel.')));
+  const ask = counted(async (role, task) => {
+    if (task.includes('"takes"')) return '{"takes":true,"words":"I cut it."}';
+    return task.includes('"confirmed"') ? had('I have it.')
+      : ruled('Cut the second panel.');
+  });
   const seats = judgeSeats({ job: 'INT-x', ask });
   floor.seats = seats;
   const about = { out, root, job: 'INT-x', kind: 'page', subject: 'home' };
@@ -62,5 +65,8 @@ export default async function probe() {
     for (let n = 1; n <= 4; n += 1) third = await judge(n);
     return third;
   }, (t) => talkProblems([t]).join('; '), () => judge(4, true));
+  // This road asks the maker to say what it changes (talk-take.mjs) and
+  // never for the work: no new piece exists for the judge to pass
+  if (walking()) return { third: await judge(6) };
   return { third };
 }
