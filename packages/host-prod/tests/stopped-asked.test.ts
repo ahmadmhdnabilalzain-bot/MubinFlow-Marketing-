@@ -8,6 +8,9 @@ import { jobsEnv } from "../src/runner-steps";
 import { stepRan } from "../src/stopped";
 import { teamDecideStep } from "../src/team-decide-step";
 import { freshDb, host } from "./kit";
+import { DOOR_SEATS, doorSeat } from
+  "../../../apps/web/src/server/door-seats";
+import { tellDoor } from "../../../apps/web/src/server/door-told";
 
 const decide = JSON.stringify({ act: "hold",
   words: "the record shows it clears by itself" });
@@ -33,6 +36,28 @@ describe("a row of no client reaches the agent it declares", () => {
     const work = await pgRecords(h.db, h.time.iso).get<{ takenBy?: unknown }>(
       "senior-queue-work", "host/stopped/s");
     expect(work?.takenBy).toBeTruthy();
+    await h.close();
+  });
+});
+
+// one route for each agent the doors declare
+const DOORS = [...new Map(Object.keys(DOOR_SEATS)
+  .map((r) => [doorSeat(r)!, r])).entries()];
+
+describe("a door's row reaches the agent of its route", () => {
+  it.each(DOORS)("%s", async (agent, route) => {
+    const h = await host(await freshDb());
+    await tellDoor({ routePath: route },
+      async () => pgRecords(h.db, h.time.iso), h.time.iso);
+    const asked: string[] = [];
+    const step = teamDecideStep(h, () => jobsEnv(h, {}, "t"),
+      async () => async (a) => {
+        asked.push(a.seat);
+        return { text: asked.length === 1 ? decide : yes };
+      });
+    await step.run();
+    await step.run();
+    expect(asked).toContain(agent);
     await h.close();
   });
 });
