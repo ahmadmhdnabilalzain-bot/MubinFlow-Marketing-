@@ -138,8 +138,12 @@ export async function runTalk(talks: MarketingTalk[], start: TalkStart,
       } else await up(t, seats, at, file);
     } catch (e) {
       const now = talks[i]!;
-      throw new Error(`talk ${now.id} is not confirmed, it waits for ${
-        marketingTalkWaits(now).join(" and ")}: ${(e as Error).message}`);
+      // what was wrong with the asking stays on the error: a silent
+      // seat is no failed try (search-quiet.ts)
+      const { noAnswer, held, account } = e as Record<string, unknown>;
+      throw Object.assign(new Error(`talk ${now.id} is not confirmed, `
+        + `it waits for ${marketingTalkWaits(now).join(" and ")}: ${
+          (e as Error).message}`), { noAnswer, held, account });
     }
   }
   return talks[i]!;

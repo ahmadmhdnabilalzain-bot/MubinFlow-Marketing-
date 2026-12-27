@@ -22,7 +22,7 @@ const rules = searchRules(JSON.parse(readFileSync(new URL(
 
 async function world() {
   const calls: string[] = [];
-  const seats = { silent: true };
+  const seats = { silent: true, dead: false };
   const ports: SearchJobPorts = { rules,
     seen: async (_o, work) => ({ brief: "b", client: "c", work }),
     audit: async (s) => (s === "audit-onpage" ? [{ id: "title-missing",
@@ -36,6 +36,9 @@ async function world() {
     },
     answer: async () => {
       calls.push("maker");
+      if (seats.dead) {
+        throw Object.assign(new Error("no line"), { noAnswer: true });
+      }
       return { words: seats.silent ? "" : "Mended.", drop: [] };
     },
     store: async () => undefined,
@@ -72,14 +75,19 @@ describe("the search order's talk", () => {
     }
     const due = marketingTalkWakeAt(await talk())!;
     expect(due).toBe("2026-12-20T09:10:00.000Z");
-    const told = async () => (await queuedMessages(w.records, "c1")).length;
+    const told = async () => (await queuedMessages(w.records, "c1"))
+      .map((m) => m.key).sort();
     const before = await told();
     w.calls.length = 0;
     await w.tick(plus(due, -1));
     expect(w.calls).toEqual([]);
     await w.tick(plus(due, 1));
     expect(w.calls).toEqual(["maker"]);
-    expect(await told()).toBe(before);
+    // a second silence: the one line that the work is still on
+    const quiet = [...before, "delay/search/S1/quiet"].sort();
+    expect(await told()).toEqual(quiet);
+    await w.tick(plus(due, 51));
+    expect(await told()).toEqual(quiet);
     w.seats.silent = false;
     await w.tick(plus(marketingTalkWakeAt(await talk())!, 1));
     expect((await talk()).state).toBe("confirmed");
@@ -87,4 +95,19 @@ describe("the search order's talk", () => {
     // work goes on past the approval
     expect((await w.order()).done).toContain("preview");
   });
+
+  it("a talk's own wake does not ask ahead of the quiet clock",
+    async () => {
+      const w = await world();
+      w.seats.dead = true;
+      const asked: number[] = [];
+      let seen = 0;
+      for (let m = 0; m <= 120; m += 1) {
+        await w.tick(plus("2026-12-20T09:00:00Z", m));
+        const makers = w.calls.filter((c) => c === "maker").length;
+        if (makers > seen) asked.push(m);
+        seen = makers;
+      }
+      expect(asked).toEqual([0, 10, 60]);
+    });
 });
