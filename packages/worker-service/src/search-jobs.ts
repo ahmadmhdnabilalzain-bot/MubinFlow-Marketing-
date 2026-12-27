@@ -170,8 +170,9 @@ async function woke(e: JobEnv, o: SearchOrder, at: string) {
 /** An answered row of the order's talk is over once the talk is
  * confirmed, or once it is held again on a row of its own. */
 async function answeredOver(e: JobEnv, o: SearchOrder, at: string) {
+  if (!o.talks?.length) return;
   const store = e.host.ports.store;
-  const talks = new Map((o.talks ?? []).map((t) => [t.id, t.state]));
+  const talks = new Map(o.talks.map((t) => [t.id, t.state]));
   const l = await store.list(o.client, "alarm", (a) => a.kind
     === "talk-held" && !a.closedAt && talks.has(a.ofTalk ?? ""));
   if (!l.ok) throw new Error(l.message);
