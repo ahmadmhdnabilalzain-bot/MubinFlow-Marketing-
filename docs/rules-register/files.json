@@ -31372,6 +31372,20 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/sent-back-unmade.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// with their words, so they never vanish."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/sent-back-wait.ts",
    "rules": 1,
    "kinds": "all",

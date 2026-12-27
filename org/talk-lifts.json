@@ -141,13 +141,13 @@
   ]
  },
  "none": [
+  "tools/lib/talk-superseded.mjs",
   "tools/lib/people-store.mjs",
   "tools/lib/picture-judge.mjs",
   "tools/lib/rule-filed.mjs",
   "tools/lib/film-bar-talk.mjs",
   "tools/lib/judge-talk.mjs",
   "tools/lib/lift-gate.mjs",
-  "tools/lib/talk-shelf.mjs",
     "tools/lib/needed-file.mjs",
     "tools/lib/social-genfilm-paid.mjs",
   "tools/lib/build-release.mjs",
