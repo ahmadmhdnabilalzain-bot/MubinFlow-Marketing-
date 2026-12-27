@@ -551,6 +551,29 @@ for (const [name, build, respace] of RESPACED) {
   });
 }
 
+/** A corrected figure, handed in after the release: judged, and out. */
+const FIGURE = [['hand-over of the copy', handOverRoad, (road, n) => {
+  road.change(n);
+  fs.writeFileSync(path.join(path.dirname(road.file), 'copy.md'), n);
+}], ['the Arabic gate', gateRoad, (road, n) => {
+  road.line = { ...road.line, ar: `خصم ${n}` };
+}], ['the site copy', siteRoad, (road, n) => { road.ar = `خصم ${n}`; }],
+['the legal edit', legalRoad, (road, n) => { road.to = `خصم ${n}`; }]];
+
+for (const [name, build, put] of FIGURE) {
+  test(`a corrected figure is judged, not held unasked: ${name}`, async () => {
+    const road = build();
+    put(road, '1.5');
+    road.clean = false;
+    const rows = await releasedOnce(road);
+    await road.run();
+    put(road, '15');
+    road.clean = true;
+    assert.equal(await road.run(), true, 'judged and out');
+    assert.equal(rows().length, 0, 'no row is left');
+  });
+}
+
 test('a refusal with no listed finding, released: held, one row', async () => {
   const road = pictureRoad();
   road.unlisted = true;

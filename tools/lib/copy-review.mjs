@@ -80,8 +80,8 @@ function changedSince({ talks = [], open }, pages) {
   if (stillSays(open, pages)) return false;
   const back = talks.filter(sentBack);
   const other = (t) => JSON.parse(t.turns.find((x) => x.kind === 'answer')
-    ?.text ?? '[]').every((p) => bare(JSON.stringify(p)) !== bare(
-    JSON.stringify(pages.find((q) => q.name === p.name) ?? null)));
+    ?.text ?? '[]').every((p) => bare(p)
+    !== bare(pages.find((q) => q.name === p.name)));
   return back.length > 0 && back.every(other)
     && talkProblems(talks.filter((t) => !sentBack(t))).length === 0;
 }

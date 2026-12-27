@@ -210,7 +210,7 @@ function refusedFile(dir, writer, sent) {
     const file = path.join(dir, name);
     const kept = keptJson(file, 'kept Arabic talk', { dir });
     if (kept?.sent && kept.writer === writer && holding(kept.talks)
-      && bare(JSON.stringify(kept.sent)) === bare(JSON.stringify(sent))) {
+      && bare(kept.sent) === bare(sent)) {
       return file;
     }
   }
