@@ -90,7 +90,8 @@ export function parseAnswer(text) {
   // no words at all is silence, thrown on as it is; words that cannot be
   // read are unusable and counted
   throw Object.assign(new Error('approval seat: no JSON object in the '
-    + 'answer'), String(text ?? '').trim() ? { unusable: true } : {});
+    + 'answer'), String(text ?? '').trim() ? { unusable: true }
+    : { noAnswer: true });
 }
 
 // a consult's moves are its own talk; the rest return to the maker

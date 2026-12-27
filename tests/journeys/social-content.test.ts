@@ -25,7 +25,7 @@ import {
 } from "../../packages/worker-service/src";
 import { jobsEnv } from "../../packages/host-prod/src/runner-steps";
 import { pgRecords } from "../../packages/host-prod/src/kv";
-import { readZip } from "../../apps/web/src/server/zip-store";
+import { readZip } from "../../packages/worker-service/src/zip-store";
 import { contentZip } from "../../apps/web/src/server/content-zip";
 import { stripePay } from "../../packages/pay-stripe/src";
 import { serviceJobs } from "../../packages/host-prod/src";

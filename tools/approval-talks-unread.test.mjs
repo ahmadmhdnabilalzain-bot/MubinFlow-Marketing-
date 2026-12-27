@@ -10,6 +10,7 @@ import test from 'node:test';
 import { decideOnOrder } from './lib/approval-gate.mjs';
 import { loadApprovals } from './lib/approvals.mjs';
 import { parseAnswer } from './lib/approval-seats.mjs';
+import { faultOf } from './lib/seat-silence.mjs';
 import { openRows } from './lib/held-rows.mjs';
 import { unsettled } from './lib/talk-state.mjs';
 
@@ -62,7 +63,9 @@ for (const bad of ['answer', 'rule', 'have']) {
 }
 
 // silence is no try: it is thrown on, and nothing is counted or closed
-const quiet = [['a broken call', () => { throw new Error('529'); }],
+// (a busy service, marked as the call itself marks it: seat-silence.mjs)
+const quiet = [['a broken call',
+  () => { throw faultOf('529', { status: 529 }); }],
   ['an empty reply', () => parseAnswer('  ')]];
 for (const bad of ['answer', 'have']) {
   for (const [what, fail] of quiet) {

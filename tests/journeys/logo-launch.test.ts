@@ -23,7 +23,7 @@ import {
 import {
   MARKETING_CLIENT_ARABIC_GATED as gated,
 } from "../../packages/contract/src";
-import { readZip } from "../../apps/web/src/server/zip-store";
+import { readZip } from "../../packages/worker-service/src/zip-store";
 import { ARABIC, LANGS, Trail, appHasRoute, type Lang } from "./kit";
 import { confirmLogoBrief, payAndStart, signUp, world, type World }
   from "./world";

@@ -2,6 +2,7 @@
 // counted on the talk before it is made.
 import { asTalk } from './paid-held.mjs';
 import { LATER } from './talks.mjs';
+import { isSilence } from './seat-silence.mjs';
 
 /** How often a seat that answers nothing readable is asked, in all. H's
  * ASKS in the contract takes this constant's place once it is joined. */
@@ -27,9 +28,11 @@ export async function askUntil(t, who, ask, read, save) {
     await save?.();
     let reply;
     try { reply = await asTalk(ask, t); } catch (e) {
-      // silence is no try: thrown on, and the count is as it was
-      count(t, who, was);
-      await save?.();
+      // silence is no try: the count is as it was; a failure keeps it
+      if (isSilence(e)) {
+        count(t, who, was);
+        await save?.();
+      }
       throw e;
     }
     if (reply === LATER) {
