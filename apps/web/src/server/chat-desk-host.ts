@@ -78,6 +78,20 @@ export function desk(): Promise<ChatDesk> {
   }));
 }
 
+/** A stopped desk, in the alert book our screens list, as a stopped half
+ * of the host is. A host that keeps files has no book: the log and the
+ * health address say it. */
+async function alertStopped(cause: string) {
+  const book = (await kit()).prod?.alerts.book;
+  if (!book) return;
+  const at = new Date().toISOString();
+  await book.put({ id: `work-stopped:chat-desk:${at}`,
+    rule: "work-stopped", severity: "critical", client: null,
+    subject: "chat desk stopped", raisedAt: at, sends: {},
+    message: `The chat desk cannot move talks, so held replies wait: ${
+      cause}` });
+}
+
 /** Keeps every open talk moving, from the server's start: a restart
  * takes up what was running. Safe to call again. A desk that stops or
  * hangs is told to the team once, until a tick ends well again. */
@@ -90,7 +104,7 @@ export function startChatDesk(): void {
     if (told) return;
     told = true;
     console.error(`chat desk stopped: ${cause}`);
-    void team("team", "chat desk", cause).catch((e) => {
+    void alertStopped(cause).catch((e) => {
       told = false;
       console.error(`chat desk alert not sent: ${String(e)}`);
     });

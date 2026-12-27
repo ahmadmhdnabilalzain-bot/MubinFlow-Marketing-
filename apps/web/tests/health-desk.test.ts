@@ -9,6 +9,13 @@ vi.mock("../src/server/chat-desk-engine", () => ({
   deskEngine: () => Promise.reject(new Error("Cannot find module")),
 }));
 
+// the host's alert book, the one the owner's screen lists
+const alerts: { subject: string; client: string | null }[] = [];
+vi.mock("../src/server/host", () => ({
+  kit: async () => ({ prod: { alerts: { book: {
+    put: async (a: (typeof alerts)[number]) => { alerts.push(a); } } } } }),
+}));
+
 const { GET } = await import("../src/app/health/route");
 const { startChatDesk } = await import("../src/server/chat-desk-host");
 
@@ -26,5 +33,9 @@ describe("a chat desk that cannot load", () => {
         .toMatchObject({ stopped: ["chat desk"] });
     }, { timeout: 20_000, interval: 500 });
     expect(GET().status).toBe(200);
-  }, 30_000);
+    // one alert, however many ticks fail after it
+    await new Promise((r) => setTimeout(r, 6_000));
+    expect(alerts).toMatchObject([
+      { subject: "chat desk stopped", client: null }]);
+  }, 40_000);
 });
