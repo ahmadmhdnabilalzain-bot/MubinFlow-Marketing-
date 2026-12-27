@@ -13,6 +13,7 @@ import { talkFiles } from './talk-files.mjs';
 import { liftRead } from './talk-gate.mjs';
 import { afterRelease } from './held-join.mjs';
 import { releaseFile, releaseRow } from './talk-release.mjs';
+import { refuseAnswered } from './release-guard.mjs';
 import { goOn, stopWish } from './wish-judge.mjs';
 
 const orderFile = (dir) => path.join(dir, 'order.json');
@@ -57,6 +58,7 @@ export async function releasePiece(dir, job, said) {
   if (!talk.length || !fs.existsSync(pieceFile(dir, piece))) {
     return releaseRow(orderFile(dir), job, said);
   }
+  refuseAnswered(orderFile(dir), job, said);
   releaseFile(pieceFile(dir, piece), said.words, said.by, talk.join('/'),
     [], said.clock);
   changeRows(orderFile(dir), job, said.matter, afterRelease);
