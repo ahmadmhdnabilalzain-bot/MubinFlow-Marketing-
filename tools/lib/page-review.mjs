@@ -85,10 +85,7 @@ async function judge(ctx, got, ask) {
   const said = await ask({ channel: 'page-review',
     step: 'score', files: set.files,
     task: v.scoreTask(set.labels, arabic) });
-  let words;
-  try { words = (deps.words ?? pageWords)(dir, order); } catch (e) {
-    throw e.rebuild ? new CannotSay(e.message) : e;
-  }
+  const words = (deps.words ?? pageWords)(dir, order);
   const rubric = await cd.judgeCd({ kind: 'page', lang: 'en',
     judge: said.model, piece: words.piece, brief: words.brief,
     files: set.files, ask: (task, files) => ask({ channel: 'page-review',
