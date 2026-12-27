@@ -38,6 +38,7 @@ async function lane(connected = true) {
     approve: async (_s, seat): Promise<Approval> => ({ seat,
       verdict: "approved", at: "", notes: [] }),
     store: async () => undefined,
+    storeZip: async () => "zips/c1/stand-in.zip",
     tell: async (_o, key, _k, line) => { told.push({ key, en: line.en }); },
     ...(connected ? { fixes: async () => tools } : {}),
   };

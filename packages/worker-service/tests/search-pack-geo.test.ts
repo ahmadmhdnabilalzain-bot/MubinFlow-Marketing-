@@ -123,7 +123,8 @@ const ports = (geo?: GeoRead): SearchPorts => ({
   ...(geo ? { geoRead: async () => geo } : {}),
   approve: async (_s, seat): Promise<Approval> => ({ seat,
     verdict: "approved", at: "", notes: [] }),
-  store: async () => undefined });
+  store: async () => undefined,
+    storeZip: async () => "zips/c1/stand-in.zip" });
 async function order(p: SearchPorts): Promise<SearchOrder> {
   const o = newOrder("G-1", "c1", SITE, false, BRIEF, ["en", "ar"]);
   for (const [s, proof] of [["brief"], ["readback", "yes"],
@@ -166,7 +167,8 @@ describe("the real adapters", () => {
       const read = siteAuditPort({ allowLocal: true, gapMs: 0,
         maxPages: 6, maxChecks: 5, out: path.join(dir, "audit") });
       const p: SearchPorts = { ...ports(), audit: read,
-        geoRead: read.geoRead, store: folderStore(dir) };
+        geoRead: read.geoRead, store: folderStore(dir),
+        storeZip: async () => "zips/c1/stand-in.zip" };
       const o = newOrder("G-2", "c1", site.url, false, BRIEF, ["en", "ar"]);
       for (const [s, proof] of [["brief"], ["readback", "yes"],
         ["payment", "evt"]] as const) clientStep(o, s, proof);

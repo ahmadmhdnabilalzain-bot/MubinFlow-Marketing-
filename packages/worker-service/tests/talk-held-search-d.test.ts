@@ -30,6 +30,7 @@ async function world(throws = false, first = false) {
   const records = sending(memoryRecords()), store = marketingMemoryStore();
   let speaks = false, asked = 0, approvals = 0;
   const ports: SearchJobPorts = { rules, store: async () => undefined,
+    storeZip: async () => "zips/c1/stand-in.zip",
     seen: async (_o: unknown, work: string) =>
       ({ brief: "b", client: "c", work }),
     audit: async (s) => (s === "audit-onpage" ? [{ id: "title-missing",

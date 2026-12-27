@@ -32,6 +32,7 @@ SearchPorts => ({
     verdict: verdicts[0] ?? "approved", at: "",
     notes: verdicts.shift() === "returned" ? ["Mend the title."] : [] }),
   store: async () => undefined,
+    storeZip: async () => "zips/c1/stand-in.zip",
   report: async () => "report made",
 });
 /** Runs to the client's preview, approves it, and runs on. */

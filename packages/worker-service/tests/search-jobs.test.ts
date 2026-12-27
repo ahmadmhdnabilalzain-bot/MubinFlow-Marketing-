@@ -17,8 +17,9 @@ import {
 } from "../src/search-jobs";
 import type { SearchOrder } from "../src/search-order";
 import {
-  folderStore, folderZip, gateApprover, searchRules,
+  folderStore, gateApprover, keepSearchZip, searchRules,
 } from "../src/search-adapters";
+import { readZip } from "../src/zip-store";
 import type { FindingIn } from "../src/search-set";
 import { fixture } from "../../site-audit/tests/site";
 import { siteAuditPort } from "../src/search-adapters";
@@ -38,7 +39,8 @@ function rig(over: Partial<SearchJobPorts> = {}) {
       ({ brief: "b", client: "c", work }),
     audit: async (s) => (s === "audit-onpage"
       ? [fx("title-missing", "high")] : []),
-    approve: gateApprover(), store: async () => undefined, ...over };
+    approve: gateApprover(), store: async () => undefined,
+    storeZip: async () => "zips/c1/stand-in.zip", ...over };
   const e = { records, settings: SERVICE_DEFAULTS, owner: "t",
     ports: { searchOrders: ports } as unknown as JobPorts,
     host: { run: {}, ports: { notify: { put: async (_c: string,
@@ -210,7 +212,7 @@ describe("the real adapters", () => {
     try {
       const r = rig({ audit: siteAuditPort({ allowLocal: true, gapMs: 0,
         maxPages: 6, maxChecks: 5, out: path.join(dir, "audit") }),
-      store: folderStore(dir), storeZip: folderZip(dir) });
+      store: folderStore(dir), storeZip: keepSearchZip });
       await startSearchOrder(r.records, "c1", "S1", site.url, false, undefined,
         ["en", "ar"]);
       await r.tick(); await pay(r); await r.tick();
@@ -221,7 +223,7 @@ describe("the real adapters", () => {
       expect(o.set!.items.length).toBeGreaterThan(3);
       const files = readdirSync(path.join(dir, "c1", "S1")).sort();
       expect(files).toContain("change-set.ar.md");
-      expect(files).toContain("search-pack.zip");
+      expect(readZip("c1", o.zip!.ref!)).not.toBeNull();
       expect(site.hits.every((h) => ["GET", "HEAD"].includes(h.method)))
         .toBe(true);
     } finally { await site.close(); }

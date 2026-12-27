@@ -157,6 +157,7 @@ const ports = (pages?: PageRead[]): SearchPorts => ({
   approve: async (_s, seat): Promise<Approval> => ({ seat,
     verdict: "approved", at: "", notes: [] }),
   store: async () => undefined,
+    storeZip: async () => "zips/c1/stand-in.zip",
   ...(pages ? { placementPages: async () => pages } : {}),
 });
 async function handedOver(p: SearchPorts): Promise<SearchOrder> {

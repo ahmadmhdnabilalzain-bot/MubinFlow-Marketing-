@@ -189,7 +189,8 @@ describe("an open talk stops delivery", () => {
     const e = jobEnv({ searchOrders: { rules, approve: gateApprover(),
       audit: async (step: string) =>
         step === "audit-onpage" ? found : [],
-      store: async () => undefined } } as never);
+      store: async () => undefined,
+    storeZip: async () => "zips/c1/stand-in.zip" } } as never);
     const tick = () => searchJobs(e as never, row("search-order"), "c1", T);
     const done = async () => (await e.records.get<SearchOrder>(
       "search-order", "c1/S1"))!.done;

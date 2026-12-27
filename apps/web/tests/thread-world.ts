@@ -14,7 +14,7 @@ import {
 import { marketingDeliveryKey } from "@payroll/contract";
 import { loadFixture } from
   "../../../packages/contract/tests/marketing-fixture";
-import { keepZip } from "../src/server/zip-store";
+import { keepZip } from "@payroll/marketing-worker-service";
 import { chatAct, noChatReviewer } from "../src/server/chat-run";
 import { CLIENT, jobWorld } from "./job-world";
 import { payOrder } from "./concept-seed";

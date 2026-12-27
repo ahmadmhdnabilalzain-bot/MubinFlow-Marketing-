@@ -108,6 +108,7 @@ function rig(week?: SearchJobPorts["week"]) {
       ? [{ id: "title-missing", level: "high", owner: "seo-specialist",
         count: 1, evidence: [{ url: "https://client.example/" }] }] : []),
     approve: gateApprover(), store: async () => undefined,
+    storeZip: async () => "zips/c1/stand-in.zip",
     report: async () => "report", ...(week ? { week } : {}) };
   const e = { records, settings: SERVICE_DEFAULTS, owner: "t",
     ports: { searchOrders: ports } as unknown as JobPorts,
