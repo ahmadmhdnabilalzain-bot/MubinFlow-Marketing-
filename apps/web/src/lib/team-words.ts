@@ -118,6 +118,7 @@ export const WORDS = {
   noted: held("Noted, not an answer"),
   draft: held("The reply that waits"),
   carried: held("Answered, being carried out"),
+  toRow: held("Answer on its row"),
   arabicReply: held("Your reply in Arabic"),
   stopNoted: held("A stop is only noted here: the order is not delivered, "
     + "so this row stays open."),
