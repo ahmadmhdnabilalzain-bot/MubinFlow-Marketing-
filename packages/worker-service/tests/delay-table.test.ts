@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { queuedMessages } from "../src/client-messages";
 import { delayFollow } from "../src/delay-lines";
-import { runSlot, type JobEnv, type JobResult } from "../src/jobs";
+import { runSlot, type JobEnv } from "../src/jobs";
 import { memoryRecords } from "../src/records";
 import { sending } from "./sender-kit";
 
@@ -37,10 +37,10 @@ function rig(kind: string) {
   const step = `o1:make`;
   const run = (at: string, way: Way) => runSlot(e, { id: kind,
     every: "order" } as never, C, step, `${kind}:o1`, at, "Asia/Dubai",
-  async (): Promise<JobResult> => way === "healthy" ? { ok: true }
+  async () => (way === "healthy" ? { ok: true }
     : way === "waiting client" ? { ok: false, code: "held",
       message: "your answer" }
-      : { ok: false, code: "failed", message: way });
+      : { ok: false, code: "failed", message: way }) as never);
   return { e, records, run };
 }
 
