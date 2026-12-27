@@ -15,6 +15,13 @@ const returns = (name, fn, ...rest) => thrown(async (text) => {
 });
 
 export const READ = {
+  'chat-answered': thrown(async (t) =>
+    (await lib('chat-answered')).readAll(['m1'])(t) !== undefined),
+  'page-review-talk': thrown(async (t) =>
+    (await lib('page-review-talk')).metOf(t).met),
+  'wish-checks': thrown(async (t) => (await (await lib('wish-checks'))
+    .judgeWishes({ ask: async () => ({ text: t }), model: 'm',
+      wishes: [{ say: 'no red' }], piece: { design: {} } })).length === 0),
   'talk-say': returns('talk-say', 'verdictOf'),
   'talk-seat': returns('talk-seat', 'verdictOf'),
   talks: thrown(async (t) => {
@@ -94,10 +101,6 @@ export const WAITS_UNFED = { 'contact-check': 'claude/w-contact-check' };
 export const WAITS = {
   // the chat work's
   'gen-loop-talk': returns('gen-loop-talk', 'verdict'),
-  // the engine work's
-  'wish-checks': thrown(async (t) => (await (await lib('wish-checks'))
-    .judgeWishes({ ask: async () => ({ text: t }), model: 'm',
-      wishes: [{ say: 'no red' }], piece: { design: {} } })).length === 0),
 };
 
 const say = (v) => JSON.stringify(v);
@@ -118,6 +121,9 @@ const BLIND = [
 export const QUOTED = [...BLIND, ...BLIND.map((q) => (g) => q(signed(g)))];
 
 export const GOOD = {
+  'chat-answered': say({ answered: { m1: true }, words: 'All are.' }),
+  'page-review-talk': say({ met: true, words: 'It does.' }),
+  'wish-checks': say({ kept: [1], broken: [] }),
   'interaction-plan': '{"score":95,"adjustments":[]}',
   'people-judge': say({ believed: true, youngest: 30, words: 'ok' }),
   'build-match-compare': say({ verdict: 'match' }),
