@@ -63,7 +63,9 @@ describe.each([["a lost send", "paid:abc123"], ["a file gone", "social-paper"],
       await raise(2);
       expect((await row()).answer).toBeUndefined();
       expect(marketingRound(await row())).toBe(1);
-      expect((await press(0)).ok).toBe(false);
+      // refused, and told the round to answer with: no dead end
+      const old = await press(0);
+      expect(old.ok ? "" : old.why).toContain("answer again with round: 1");
       expect((await row()).answer).toBeUndefined();
       // two tabs on the new round: one buys, the other does not
       expect((await press(1)).ok).toBe(true);

@@ -194,7 +194,8 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
   // a go-on carries the round it saw: an older sight of the row buys nothing
   if (listed && goOn && round !== marketingRound(got.record)) {
     return { ok: false, why: "The row has changed since it was read; "
-      + `nothing was bought. It is at round ${marketingRound(got.record)}.` };
+      + "nothing was bought. Read it and answer again with round: "
+      + `${marketingRound(got.record)}.` };
   }
   if (listed && (!goOn || no)) {
     const w = await store.replace(client, "alarm", { ...got.record,
