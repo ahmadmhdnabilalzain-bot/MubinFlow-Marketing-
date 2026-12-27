@@ -3,6 +3,8 @@
 export type PostView = {
   id: string; platform: string; kind: string; words: string;
   media: string[]; dueAt: string; state: string;
+  /** Said in place of a date, while the post waits for one. */
+  noDate?: string;
   /** Which version this is: one more than the times the client has
    * sent it back. */
   version: number;

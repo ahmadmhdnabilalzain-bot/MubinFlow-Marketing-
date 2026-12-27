@@ -1,17 +1,14 @@
 // A post no maker changed is asked of the client again. Its reason for
-// them is the one the manager wrote for them, and only that; a planned
-// time that has passed is lifted and nothing goes out until a new one.
+// them is the one the manager wrote for them, and only that; past its
+// planned time it waits for a date.
 import {
   MARKETING_MODEL_NAME, marketingClientWordIn, marketingPayloadHash,
   type MarketingAction,
   type MarketingClientChange, type MarketingPost,
 } from "@payroll/contract";
 import { marketingKeyedId } from "./common";
-import { marketingClientRow } from "./consent-row";
-import type { MarketingStore, MarketingStoreOps } from "../ports";
-
-/** How far off an undated post is held, so no clock sends it. */
-const UNDATED_DAYS = 365;
+import { marketingNewDateRow } from "./date-row";
+import type { MarketingStoreOps } from "../ports";
 
 export type MarketingGiven = { at: string; forClient?: string | undefined };
 
@@ -23,11 +20,10 @@ export function marketingReasonUnfit(words: string): string | undefined {
     + `"${named}" is a word of ours: say it without; nothing was recorded`;
 }
 
-/** When to hold a post whose planned time has passed, else undefined. */
-export const marketingLiftedDate = (due: string, now: string,
-  from: string): string | undefined => Date.parse(due) > Date.parse(now)
-  ? undefined : new Date(Date.parse(from) + UNDATED_DAYS * 86_400_000)
-    .toISOString();
+/** Its planned time has passed: it waits for a date, and no new one is
+ * made up. */
+export const marketingDatePassed = (due: string, now: string): boolean =>
+  Date.parse(due) <= Date.parse(now);
 
 /** The reason goes where the client's page reads it. */
 export async function marketingStandsKept(tx: MarketingStoreOps,
@@ -43,12 +39,14 @@ export async function marketingStandsKept(tx: MarketingStoreOps,
   return w.ok;
 }
 
-/** The post and its new ask, undated where its time has passed. */
+/** The post and its new ask. Where its time has passed it keeps the
+ * planned time it had and is marked undated: it goes out only once a
+ * date is stored. */
 function again(change: MarketingClientChange, post: MarketingPost,
   old: MarketingAction, now: string) {
-  const due = marketingLiftedDate(old.dueAt, now, change.at);
+  const lifted = marketingDatePassed(old.dueAt, now);
   const next = { ...post, state: "ready" as const,
-    ...due ? { dueAt: due, undated: true as const } : {} };
+    ...lifted ? { undated: true as const } : {} };
   const { state: _s, ...body } = next;
   const { answerData: _a, notAfter, silenceUntil, ...kept } = old;
   const ask = { ...kept,
@@ -57,15 +55,12 @@ function again(change: MarketingClientChange, post: MarketingPost,
     allowedBy: { by: "awaiting" as const, person: "client" as const },
     payload: { ...old.payload,
       hash: marketingPayloadHash("post", body as never) },
-    ...due ? { dueAt: due, silenceUntil: "never" as const }
+    ...lifted ? { silenceUntil: "never" as const }
       : { ...notAfter ? { notAfter } : {},
         ...silenceUntil ? { silenceUntil } : {} },
     attempts: 0 } as MarketingAction;
-  return { next, ask, lifted: !!due };
+  return { next, ask, lifted };
 }
-
-const DATELESS = "The client is asked about a post whose planned time has "
-  + "passed, with no date: it needs a new one before it can go out.";
 
 /** Asks first, moves the post last: a cut leaves the row open and the
  * next "settled" finishes. False where nothing could be finished. */
@@ -86,7 +81,7 @@ export async function marketingPostGivenBack(tx: MarketingStoreOps,
   }
   const w = await tx.create(client, "action", made.ask);
   if (!w.ok && w.code !== "exists") return false;
-  if (made.lifted && !await marketingClientRow(tx as MarketingStore, client,
-    `new date ${change.record.id}`, DATELESS, why.at)) return false;
+  if (made.lifted && !await marketingNewDateRow(tx, client,
+    change.record.id, made.next, why.at)) return false;
   return (await tx.replace(client, "post", made.next, p.version)).ok;
 }

@@ -71,7 +71,7 @@ const SETTLES = [["consent words ", "a new yes from the client on it"],
   ["maker ", "the maker handing in, or your answer goOn or settled"],
   ["not taken ", BY_HAND],
   ["held ", "your answer with goOn"], ["unmade ", BY_HAND],
-  ["new date ", BY_HAND],
+  ["new date ", "a date stored on the post"],
   ["unread ", "their words being read"],
   ["ceiling ", "your answer goOn or settled, or the next period"]] as const;
 

@@ -31,7 +31,9 @@ export async function raiseAlarm(d: FigureDeps, client: string,
 export async function answerAlarm(d: FigureDeps, client: string,
   kind: MarketingAlarmKind, subject: string,
   a: { kind: "action" | "reason"; words: string;
-    reply?: MarketingAlarmReply },
+    reply?: MarketingAlarmReply; goOn?: true;
+    /** A "new date" row: when the post goes out. */
+    date?: string },
   by: "account-manager" | "operations-manager" = "account-manager"):
   Promise<boolean> {
   // a held piece's declared reply counts with or without words; free

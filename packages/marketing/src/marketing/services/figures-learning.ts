@@ -1,5 +1,6 @@
 // The week's learning note and the answer to an alarm, as the store
 // keeps them. The tools and the worker service both come here.
+import { MARKETING_DATE_ROW, marketingDatePost } from "./date-row";
 import {
   marketingAlarmKey, MarketingAlarmReply, type MarketingAlarm,
   type MarketingAlarmKind,
@@ -114,17 +115,46 @@ const ANSWER_HELD = 600;
 export const marketingDeclaredRow = (subject: string) =>
   / (wish-judge|comment-sort|set-face)\//.test(subject);
 
+/** A "new date" row: a date closes it, words alone are only noted. */
+async function dateAnswer(store: MarketingStoreOps,
+  got: { record: MarketingAlarm; version: number }, at: string,
+  by: "account-manager" | "operations-manager", a: { words: string;
+    date?: string | undefined; settled?: true | undefined;
+    goOn?: true | undefined }) {
+  const { client, subject } = got.record;
+  if (a.settled || a.goOn) {
+    return { ok: false as const, why: "this row closes on a date: answer "
+      + "with date; nothing was recorded" };
+  }
+  if (a.date !== undefined) {
+    return marketingDatePost(store, client, subject, a.date, at);
+  }
+  const w = await store.replace(client, "alarm", { ...got.record,
+    noted: [...got.record.noted ?? [], { by, at, words: a.words }] },
+  got.version);
+  return w.ok ? { ok: true as const }
+    : { ok: false as const, why: "the alarm changed" };
+}
+
 /** Records an answer on an alarm: once, but for a declared reply. */
 export async function marketingAnswerAlarm(store: MarketingStoreOps,
   client: string, kind: MarketingAlarmKind, subject: string, at: string,
   by: "account-manager" | "operations-manager",
   a: { kind: "action" | "reason"; words: string;
     reply?: MarketingAlarmReply | undefined; settled?: true | undefined;
-    goOn?: true | undefined; forClient?: string | undefined }):
+    goOn?: true | undefined; forClient?: string | undefined;
+    date?: string | undefined }):
   Promise<{ ok: true } | { ok: false; why: string }> {
   const key = marketingAlarmKey({ kind, subject });
   const got = await store.get(client, "alarm", key);
   if (!got.ok) return { ok: false, why: "no such alarm" };
+  if (kind === "talk-held" && subject.startsWith(MARKETING_DATE_ROW)) {
+    return dateAnswer(store, got, at, by, a);
+  }
+  if (a.date !== undefined) {
+    return { ok: false, why: "date is for a post's new date row; nothing "
+      + "was recorded" };
+  }
   // a held piece's row: decided by a declared reply only
   const declared = marketingDeclaredRow(subject);
   // a stop is taken back even where it had closed the row

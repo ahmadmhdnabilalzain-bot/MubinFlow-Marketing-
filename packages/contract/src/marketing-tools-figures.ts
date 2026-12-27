@@ -4,7 +4,7 @@
 // by which the marketing analyst has the week's note written from the
 // 72-hour judgements. The caller and the client are the host's.
 import { z } from "zod";
-import { text } from "./primitives";
+import { Timestamp, text } from "./primitives";
 import { MarketingWeek, marketingProse } from "./marketing-fields";
 import {
   MarketingAlarmKind, MarketingAlarmReply,
@@ -32,6 +32,8 @@ export const MarketingAlarmAnswerInput = z.strictObject({
     settled: z.literal(true).optional(),
     /** One more run of a held maker. */
     goOn: z.literal(true).optional(),
+    /** A "new date" row: the date the post goes out, after now. */
+    date: Timestamp.optional(),
   }),
 });
 export type MarketingAlarmAnswerInput =

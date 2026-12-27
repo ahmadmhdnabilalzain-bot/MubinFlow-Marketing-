@@ -1,0 +1,135 @@
+// A post whose planned time passed waits for a date. Its row offers the
+// next free day of the order's own plan and closes only when a date
+// after now is stored on the post; no date is ever made up.
+import {
+  marketingPayloadHash, type MarketingAction, type MarketingPost,
+} from "@payroll/contract";
+import { marketingClientRow } from "./consent-row";
+import { marketingKeyedId } from "./common";
+import type { MarketingStore, MarketingStoreOps } from "../ports";
+import { marketingHeldOver } from "./talks-held";
+
+export const MARKETING_DATE_ROW = "new date ";
+
+const HOUR = 3_600_000;
+/** A post still to be released this long after its date is not sent. */
+const LATE_HOURS = 168;
+/** Gulf time of an instant, as `YYYY-MM-DD HH:mm`. */
+const gulf = (at: number) => new Date(at + 4 * HOUR).toISOString()
+  .slice(0, 16).replace("T", " ");
+const instant = (g: string) => Date.parse(`${g.replace(" ", "T")}+04:00`);
+
+type Slot = { id: string; slot: string; platform: string };
+
+/** The plan's slots that hold this post's own. */
+async function planOf(s: MarketingStoreOps, post: MarketingPost) {
+  const l = await s.list(post.client, "document", (d) =>
+    d.envelope.artifact === "content-calendar"
+    && d.envelope.status === "released");
+  if (!l.ok) return [];
+  for (const { record } of l.records) {
+    const slots = (record.body as { postSlots?: Slot[] }).postSlots ?? [];
+    if (slots.some((x) => marketingKeyedId("post", post.client, x.id,
+      x.platform) === post.id)) return slots;
+  }
+  return [];
+}
+
+/** The first day after now, inside the days the plan runs, on which its
+ * platform has no other piece, at this post's planned hour. */
+export async function marketingFreeSlot(s: MarketingStoreOps,
+  post: MarketingPost, now: string): Promise<string | undefined> {
+  const slots = await planOf(s, post);
+  const others = await s.list(post.client, "post", (p) =>
+    p.platform === post.platform && p.id !== post.id && !p.undated
+    && p.state !== "removed");
+  if (slots.length === 0 || !others.ok) return undefined;
+  const used = new Set([
+    ...slots.filter((x) => x.platform === post.platform)
+      .map((x) => x.slot.slice(0, 10)),
+    ...others.records.map((r) => gulf(Date.parse(r.record.dueAt))
+      .slice(0, 10))]);
+  const days = slots.map((x) => x.slot.slice(0, 10)).sort();
+  const time = gulf(Date.parse(post.dueAt)).slice(11);
+  const from = [days[0]!, gulf(Date.parse(now)).slice(0, 10)].sort()[1]!;
+  for (let d = Date.parse(`${from}T00:00:00Z`); ; d += 24 * HOUR) {
+    const day = new Date(d).toISOString().slice(0, 10);
+    if (day > days.at(-1)!) return undefined;
+    const at = instant(`${day} ${time}`);
+    if (!used.has(day) && at > Date.parse(now) + HOUR) {
+      return new Date(at).toISOString();
+    }
+  }
+}
+
+/** Raises the row of an undated post, with the day it offers. */
+export async function marketingNewDateRow(s: MarketingStoreOps,
+  client: string, change: string, post: MarketingPost, now: string) {
+  const free = await marketingFreeSlot(s, post, now);
+  const subject = `${MARKETING_DATE_ROW}${change}`;
+  const text = "A post waits for a date: its planned time has passed. "
+    + (free ? `The plan's next free day: ${gulf(Date.parse(free))}, Dubai `
+      + "time. Answer with that date, or another."
+      : "No free day is left in the plan: answer with a date.");
+  if (!await marketingClientRow(s as MarketingStore, client, subject, text,
+    now)) return false;
+  const got = await s.get(client, "alarm", `talk-held/${subject}`);
+  if (!got.ok) return false;
+  const { offered: _o, ...row } = got.record;
+  return (await s.replace(client, "alarm",
+    { ...row, ...free ? { offered: free } : {} }, got.version)).ok;
+}
+
+const WAITS = ["held", "stored", "leased"];
+
+/** The date on the post's own publishing, which stays one action. */
+async function dated(s: MarketingStoreOps, post: MarketingPost) {
+  const l = await s.list(post.client, "action", (a) =>
+    a.payload.type === "post" && a.payload.ref === post.id
+    && WAITS.includes(a.state));
+  if (!l.ok) return false;
+  const { state: _s, platformPostId: _p, ...body } = post;
+  for (const { record, version } of l.records) {
+    const next = { ...record, dueAt: post.dueAt,
+      notAfter: new Date(Date.parse(post.dueAt) + LATE_HOURS * HOUR)
+        .toISOString(),
+      payload: { ...record.payload,
+        hash: marketingPayloadHash("post", body as never) } };
+    const w = await s.replace(post.client, "action",
+      next as MarketingAction, version);
+    if (!w.ok) return false;
+  }
+  return true;
+}
+
+/** Stores `date` on the row's post and closes the row. A cut leaves the
+ * row open, and the same answer again finishes it. */
+export async function marketingDatePost(s: MarketingStoreOps,
+  client: string, subject: string, date: string, now: string):
+  Promise<{ ok: true } | { ok: false; why: string }> {
+  const no = (why: string) => ({ ok: false as const,
+    why: `${why}; nothing was recorded` });
+  const at = Date.parse(date);
+  if (!(at > Date.parse(now))) {
+    return no("that date has passed: give one after now");
+  }
+  const change = await s.get(client, "client-change",
+    subject.slice(MARKETING_DATE_ROW.length));
+  if (!change.ok || change.record.about.type !== "piece") {
+    return no("the post of this row could not be read");
+  }
+  const p = await s.get(client, "post", change.record.about.post);
+  if (!p.ok) return no("the post of this row could not be read");
+  const { undated, ...post } = p.record;
+  if (undated) {
+    const next = { ...post, dueAt: new Date(at).toISOString(),
+      dated: true as const };
+    // the action first: until the post says it is dated, nothing sends
+    if (!await dated(s, next)) return no("the date could not be stored");
+    if (!(await s.replace(client, "post", next, p.version)).ok) {
+      return no("the date could not be stored");
+    }
+  }
+  return await marketingHeldOver(s, client, subject, "a date is stored", now)
+    ? { ok: true } : no("the row could not be closed");
+}
