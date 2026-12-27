@@ -6,8 +6,7 @@ const CANDIDATES = [
   "/opt/pw-browsers/chromium",
   "/opt/pw-browsers/chromium_headless_shell",
 ];
-const NAMES = ["chrome", "headless_shell", "chrome-headless-shell",
-  "chromium"];
+const NAMES = ["chrome", "headless_shell", "chromium"];
 
 function binaryIn(dir: string): string | null {
   const stack = [dir];
@@ -35,13 +34,4 @@ export function findChromium(): string | null {
     if (found) return found;
   }
   return null;
-}
-
-/** The headless shell installed beside a full build of the same revision,
- * else `path`: the full build has its maker's services, which call out. */
-export function quietBuild(path: string): string {
-  const m = /^(.*)\/chromium-(\d+)\//.exec(path);
-  if (!m) return path;
-  const shell = `${m[1]}/chromium_headless_shell-${m[2]}`;
-  return (existsSync(shell) ? binaryIn(shell) : null) ?? path;
 }

@@ -1,6 +1,8 @@
 // Orchestrates the bar checks: one pass per width, then the results.
 // The caller gives the browser (a locked one in production, a plain
 // one for the CLI); nothing here launches or closes it.
+import { launchQuiet }
+  from '../../../site-look/src/quiet-build.mjs';
 import { DESK, isPhoneWidth, pageHeight, SITE_WIDTHS, someWidths }
   from '../../../contract/src/site-widths.mjs';
 import { tour } from './tour.mjs';
@@ -141,7 +143,7 @@ export async function runBar(browser, opts) {
 export async function runChecks(opts) {
   const { createRequire } = await import('node:module');
   const { chromium } = createRequire(import.meta.url)('playwright-core');
-  const browser = await chromium.launch();
+  const browser = await launchQuiet(chromium);
   try {
     const widths = opts.widths || TWO;
     return (await runBar(browser, { ...opts, widths })).results;
