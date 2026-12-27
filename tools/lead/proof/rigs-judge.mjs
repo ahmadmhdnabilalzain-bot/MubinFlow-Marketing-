@@ -29,7 +29,8 @@ function seed(text) {
     title: b.split('\n')[0],
     sends: +(/^sends (\d+)/m.exec(b)?.[1] ?? -1),
     over: +(/ over1 (\d+)/.exec(b)?.[1] ?? -1),
-    pieces: (b.match(/delivered piece/g) ?? []).length,
+    // approved ones only: a held piece is listed too
+    pieces: (b.match(/delivered piece \S+ \S+ approved/g) ?? []).length,
     rows: +(/^open rows: (\d+)/m.exec(b)?.[1] ?? -1),
   }));
   const [first] = blocks;

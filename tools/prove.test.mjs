@@ -122,10 +122,12 @@ test('a rig that delivered nothing, or sent twice, fails', () => {
   assert.deepEqual(judged('social', [forty]).map(([ok]) => ok),
     [true, false, false]);
   const seed = '== straight\nsends 2 places 2 over1 0 {}\n'
-    + '  delivered piece p1\nopen rows: 0\n== cut\n'
-    + 'sends 3 places 2 over1 1 {}\n  delivered piece p1\nopen rows: 0\n';
+    + '  delivered piece p1 reel approved\nopen rows: 0\n== cut\n'
+    + 'sends 3 places 2 over1 1 {}\n  delivered piece p1 reel approved\n'
+    + 'open rows: 0\n== held\nsends 2 places 2 over1 0 {}\n'
+    + '  delivered piece p1 reel held, script approved\nopen rows: 0\n';
   assert.deepEqual(judged('media', [seed]).map(([ok]) => ok),
-    [true, false]);
+    [true, false, false]);
 });
 
 test('the delay lines rule', () => {
