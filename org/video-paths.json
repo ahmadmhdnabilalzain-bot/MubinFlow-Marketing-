@@ -487,6 +487,11 @@
    "path": "tools/clean-pool-pictures.mjs",
    "status": "owner-5cn",
    "why": "still sheets of the reference website cases; seats see them"
+  },
+  {
+   "path": "tools/talk-probes/card-preview.mjs",
+   "status": "not-claude",
+   "why": "draws a one-colour stand-in picture with ffmpeg; no model call"
   }
  ]
 }
