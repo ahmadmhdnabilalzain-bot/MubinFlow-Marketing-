@@ -46,6 +46,9 @@ for (const how of ['dir', 'job and root']) {
     const got = await run();
     assert.ok(got.content, 'held though both now confirm');
     assert.deepEqual(rows(), []);
-    assert.deepEqual(calls.filter((c) => c.step === 'rule'), []);
+    // no ruling is bought again; the two seats' first asking of the
+    // ruling (its sentences listed) is no ruling
+    assert.deepEqual(calls.filter((c) => c.step === 'rule'
+      && !String(c.task).includes('--- the sentences ---')), []);
   });
 }
