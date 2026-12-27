@@ -8,6 +8,7 @@ import { applyPayments, filesIn, recordVerifiedPayment } from "../src";
 import { recorderTransport } from "../src";
 import { drainOutbox } from "../src/runner-mail";
 import { apart } from "../src/each-record";
+import { pgRecords } from "../src/kv";
 import { freshDb, hand, host } from "./kit";
 
 const at = "2026-12-07T09:00:00.000Z";
@@ -15,11 +16,10 @@ const at = "2026-12-07T09:00:00.000Z";
 async function rig() {
   const db = await freshDb();
   const h = await host(db, { now: hand(undefined, 50) });
-  const open = async (client: string) => {
-    const l = await h.ports.store.list(client, "alarm");
-    return l.ok ? l.records.map((r) => r.record)
-      .filter((a) => !a.closedAt) : [];
-  };
+  // the rows are on the team's page, for a person
+  const open = async (client: string) => (await pgRecords(db, h.time.iso)
+    .list<{ status: string }>("senior-queue", `${client}/cannot-read/`))
+    .filter((x) => x.value.status === "open");
   const put = (area: string, key: string, value: string) => db.query(
     "insert into host_kv values ($1, $2, $3, $4) on conflict (area, key) "
     + "do update set value = excluded.value", [area, key, value, at]);

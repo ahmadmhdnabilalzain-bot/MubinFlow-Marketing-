@@ -5,6 +5,7 @@ import { commerceSweep } from "../src/commerce-shop";
 import { replyWaitStep } from "../src/reply-wait-step";
 import { jobRowsStep } from "../src/job-rows-step";
 import { renewPass } from "../src/threads-renew";
+import { pgRecords } from "../src/kv";
 import { freshDb, hand, host } from "./kit";
 
 const A = "demo-a";
@@ -32,11 +33,10 @@ async function rig() {
       ? async () => ({ ok: true, clients: [A, "demo-b"] })
       : (t as never)[k] });
   const h = { ...real, ports: { ...real.ports, store } } as typeof real;
-  const rows = async () => {
-    const l = await own.list(A, "alarm");
-    return l.ok ? l.records.map((r) => r.record)
-      .filter((a) => !a.closedAt) : [];
-  };
+  const rows = async () => (await pgRecords(db, real.time.iso)
+    .list<{ status: string; reasons: string[] }>("senior-queue",
+      `${A}/cannot-read/`)).map((x) => x.value)
+    .filter((x) => x.status === "open");
   return { h, state, rows };
 }
 
@@ -56,7 +56,7 @@ describe("one client's bad record", () => {
       expect(r.state.read.some((x) => x.startsWith("demo-b "))).toBe(true);
       const rows = await r.rows();
       expect(rows).toHaveLength(1);
-      expect(rows[0]!.figures).toContain("does not parse");
+      expect(rows[0]!.reasons[0]).toContain("does not parse");
       r.state.broken = false;
       r.state.read.length = 0;
       await pass(r.h);

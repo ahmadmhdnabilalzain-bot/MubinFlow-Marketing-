@@ -17,6 +17,17 @@ export type MarketingApart = {
   up?: () => Promise<unknown>;
 };
 
+/** Where the host puts these rows: straight on the team's page, for a
+ * person. A record that cannot be read is nothing an agent can settle. */
+export type MarketingUnreadRows = {
+  file(client: string, r: MarketingRecordName, why: string): Promise<void>;
+  clear(client: string, r: MarketingRecordName): Promise<void>;
+};
+let team: MarketingUnreadRows | null = null;
+export const marketingUseUnreadRows = (rows: MarketingUnreadRows | null) => {
+  team = rows;
+};
+
 const SUBJECT_ROOM = 80;
 const subjectOf = ({ kind, id }: MarketingRecordName) => {
   // never "unread ": the job rows' own rows start so and are swept
@@ -27,6 +38,7 @@ const subjectOf = ({ kind, id }: MarketingRecordName) => {
 
 async function told(o: MarketingApart, client: string,
   r: MarketingRecordName, why: string) {
+  if (team) return team.file(client, r, why);
   const file = (book: string) => marketingStandingRow(o.store, book,
     { subject: subjectOf(r), what: "a record can't be read",
       head: `${r.kind} ${r.id}:`, why }, o.now());
@@ -38,6 +50,7 @@ async function told(o: MarketingApart, client: string,
 
 async function readAgain(o: MarketingApart, client: string,
   r: MarketingRecordName) {
+  if (team) return team.clear(client, r);
   for (const book of new Set([client, o.holder])) {
     const got = await o.store.get(book, "alarm",
       `talk-held/${subjectOf(r)}`);

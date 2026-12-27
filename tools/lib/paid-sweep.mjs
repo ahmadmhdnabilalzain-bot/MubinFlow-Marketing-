@@ -70,8 +70,9 @@ async function takeUp(at, key, file, { now, reads }) {
   return got.state;
 }
 
-/** The record's row, filed in the job its folder belongs to. */
-function told(at, key, file, faults) {
+/** The record's row, filed in the job its folder belongs to (the host
+ * files it on the team's page instead). */
+function heldInJob(at, key, file, faults) {
   const home = parsedOrNull(file)?.home;
   const folder = home?.dir ?? at;
   const job = home?.job ?? path.basename(path.dirname(at));
@@ -81,7 +82,7 @@ function told(at, key, file, faults) {
 /** One pass. Returns { key, state } of every record it took up. `now` and
  * `http` stand in for the clock and the network in tests. */
 export async function sweepPaid({ dir = paidJobsDir(), now = Date.now,
-  http, root = jobsRootDir() } = {}) {
+  http, root = jobsRootDir(), told = heldInJob } = {}) {
   const out = [];
   const reads = http ?? gatedHttp;
   for (const [at, key] of folders(dir, root)
@@ -91,11 +92,11 @@ export async function sweepPaid({ dir = paidJobsDir(), now = Date.now,
     try {
       const got = await takeUp(at, key, file, { now, reads });
       if (got) out.push({ key, state: got });
-      told(at, key, file, []);
+      await told(at, key, file, []);
     } catch (e) {
-      told(at, key, file, [`unreadable: the paid record ${file} cannot be `
-        + `taken up (${String(e?.message ?? e).slice(0, 200)}): what it `
-        + 'bought is not collected; a person looks at it']);
+      await told(at, key, file, [`unreadable: the paid record ${file} `
+        + `cannot be taken up (${String(e?.message ?? e).slice(0, 200)}): `
+        + 'what it bought is not collected; a person looks at it']);
       out.push({ key, state: 'unread' });
     }
   }
