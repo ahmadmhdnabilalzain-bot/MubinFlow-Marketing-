@@ -119,6 +119,35 @@ export async function recordStops(e: JobEnv, client: string,
   }
 }
 
+// one matter is one job at one step, whatever day its slot names
+const DAY_IN_SLOT = /:?\d{4}-\d{2}-\d{2}$/;
+type Matter = { n: number; open: boolean };
+const matterAt = (client: string, job: string, slot: string) =>
+  `${client}/${job}/${slot.replace(DAY_IN_SLOT, "")}`;
+
+/** The key the lines of this matter are sent under: each kind once. */
+export async function delayKey(e: JobEnv, client: string, job: string,
+  slot: string): Promise<string> {
+  const rk = matterAt(client, job, slot);
+  const had = await e.records.get<Matter>("delay-matter", rk);
+  const n = had?.n ?? 0;
+  if (!had?.open) {
+    await e.records.put("delay-matter", rk, { n, open: true });
+  }
+  const step = slot.replace(DAY_IN_SLOT, "");
+  return `delay/${job}${step ? `/${step}` : ""}${n ? `#${n}` : ""}`;
+}
+
+/** The step passed: a later fault is a new matter. */
+export async function delayOver(e: JobEnv, client: string, job: string,
+  slot: string): Promise<void> {
+  const rk = matterAt(client, job, slot);
+  const had = await e.records.get<Matter>("delay-matter", rk);
+  if (had?.open) {
+    await e.records.put("delay-matter", rk, { n: had.n + 1, open: false });
+  }
+}
+
 /** Tells the client once, in the store's own line, when we try again. */
 export async function tellDelay(e: JobEnv, client: string, key: string,
   at: string, id: string, vars: Record<string, string> = {}) {

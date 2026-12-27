@@ -84,5 +84,36 @@ describe("the notices of a step that gives up", () => {
     const k = "delay/search/S1";
     expect(sent).toEqual([k, `${k}/still`, `${k}/team`]);
   }, 120_000);
+
+  it("a day job that fails each day is one matter, not one a day",
+    async () => {
+      const records = sending(memoryRecords());
+      const yes = async () => ({ ok: true, lease: {} });
+      const e = { records, owner: "o", ports: {},
+        settings: { retryMinutes: [1, 1, 1], leaseSeconds: 60 },
+        host: { ports: { store: { acquireRunLease: yes, renewRunLease: yes,
+          releaseRunLease: yes, get: async () => ({ ok: false }),
+          create: async () => ({ ok: true }),
+          list: async () => ({ ok: true, records: [] }) },
+          notify: { put: async () => ({ ok: true }) } } },
+      } as unknown as JobEnv;
+      const lines = async () => (await queuedMessages(records, "cafe"))
+        .filter((m) => m.kind === "delay").length;
+      const day = async (d: number, ok: boolean) => {
+        const date = new Date(START + d * 86_400_000).toISOString();
+        for (let n = 0; n < 8; n += 1) {
+          await runSlot(e, { id: "ads-figures", every: "day" } as never,
+            "cafe", date.slice(0, 10), "ads-figures",
+            new Date(Date.parse(date) + n * 3_600_000).toISOString(),
+            "Asia/Dubai", async () => ok ? { ok: true }
+              : { ok: false, code: "failed", message: "no answer" });
+        }
+      };
+      for (let d = 0; d < 40; d += 1) await day(d, false);
+      expect(await lines()).toBe(1);
+      await day(40, true);
+      for (let d = 41; d < 45; d += 1) await day(d, false);
+      expect(await lines()).toBe(2);
+    });
 });
 
