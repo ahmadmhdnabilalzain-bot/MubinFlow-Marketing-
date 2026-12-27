@@ -155,6 +155,8 @@ const overRefused = (run, t) => Boolean(t && !unsettled(t) && t.ruler
   && t.stands !== false && run.kept.no?.print === refusedPrint(run.ar));
 
 const spec = (run, id, fresh = !run.ar.length) => ({
+  // the writer's no is never lifted here: its own judge alone
+  lift: 'own',
   id: `${PREFIX}${id}`, channel: CHANNEL, opener: briefWriter(),
   answerer: run.seat, about: 'the Arabic of the brief says what was meant',
   save: run.save, handedOver: true,

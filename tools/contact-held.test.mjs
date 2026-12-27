@@ -1,6 +1,7 @@
 // A contact-check talk that is not confirmed holds the order with the one
 // common row; its release reaches the talk and the check goes on. Each run
 // goes through the host's own wrapper (run-outcome.mjs).
+import { liftingText } from './lib/had-testkit.mjs';
 import './lib/open-hold-for-tests.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -28,7 +29,9 @@ function world(mode) {
   put(file, { orderId: 'o1', client: 'Sample', ownSite: true,
     records: [{ artifact: 'website-build', buildDir: 'b' }] });
   const seat = { answers: false };
-  const ask = async ({ step }) => {
+  const ask = async (q) => {
+    const { step } = q;
+    if (liftingText(q)) return liftingText(q);
     if (step === 'contact-sign') {
       return said(seat.answers ? { sign: true }
         : { sign: false, why: 'a page was missed' });

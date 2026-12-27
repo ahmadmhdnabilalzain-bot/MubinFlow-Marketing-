@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { openTalkWorld } from './lib/open-talk-testkit.mjs';
 import { had, ruled } from './lib/had-testkit.mjs';
 
-const ask = JSON.stringify({ ask: { to: 'web-developer',
+const ask = JSON.stringify({ ask: { to: 'web-developer', refuses: false,
   question: 'How long may it be?' } });
 
 test('an open talk\'s ruling carries the brief, the client\'s words and '

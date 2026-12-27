@@ -13,6 +13,8 @@ import { askerCheck, checked } from './lib/talk-seat.mjs';
 import { unfinished } from './lib/talk-unfinished.mjs';
 import { unsettled } from './lib/talk-state.mjs';
 import { LATER, settle } from './lib/talks.mjs';
+import { lifting } from './lib/had-testkit.mjs';
+import { liftSeat } from './lib/talk-seats.mjs';
 
 const T0 = Date.parse('2026-12-01T08:00:00Z');
 const at = (m) => () => new Date(T0 + m * 60_000).toISOString();
@@ -32,6 +34,7 @@ function world() {
     answer: 'y', spent: true, read: async () => LATER,
     again: async () => LATER, act, material: () => 'the page',
     have: async () => ({ confirmed: true, words: 'I have it.' }),
+    lift: liftSeat(async (_seat, task) => lifting(task, 'light')),
     rule: async () => { w.rules += 1;
       return w.rules === 1 ? { stands: false, words: 'Mend it.' }
         : { stands: true, takeBack: true, words: 'It will do.' }; } };

@@ -6,7 +6,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import './lib/ts-load.mjs';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, lifting, ruled } from './lib/had-testkit.mjs';
+import { liftSeat } from './lib/talk-seats.mjs';
 import { LATER, settle, talksAt } from './lib/talks.mjs';
 import { unfinished } from './lib/talk-unfinished.mjs';
 
@@ -31,6 +32,7 @@ test('held talk, alarm, answer in words: the step runs again, asks only '
     const kept = talksAt(file);
     await unfinished({ talks: kept.talks, save: kept.save, order: 'WL-15',
       matter: 'p1', file: w.order, material: () => 'the page',
+      lift: liftSeat(async (_seat, task) => lifting(task)),
       material: () => 'the page',
       rule: async () => ruled('Cut it.', true),
       have: async (who) => { asked.push(who); return says; } });

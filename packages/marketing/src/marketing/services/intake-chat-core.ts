@@ -60,7 +60,8 @@ import type {
 import { marketingKeepRecord } from "./survey-keep";
 import { marketingTheirs } from "./consent-unread";
 import {
-  MARKETING_SAFE_ROAD, marketingSafeRoad, marketingWatchInput,
+  MARKETING_SAFE_ROAD, marketingSafeRoad, marketingSafeRoadRow,
+  marketingWatchInput,
   type MarketingWatchVerdict,
 } from "./intake-chat-watch";
 import { marketingHeldLine } from "./intake-held-line";
@@ -346,6 +347,11 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     const why = r.notice ?? "";
     const st = await marketingSafeRoad(d.watch!, r.cur,
       why.replace(/^your reply was not sent: |\. Answer again\.$/g, ""), at);
+    // the line says a person has it: true only once the row is filed
+    if (!await marketingSafeRoadRow(d.ports.store, st)) {
+      return marketingRefuse("store-failed",
+        "no one could be told of this chat; the message is tried again");
+    }
     return keep(st, base);
   }
 

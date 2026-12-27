@@ -8,7 +8,8 @@ import { recordProblems } from './lib/gen-loop-record.mjs';
 import { usageContext } from './lib/usage.mjs';
 import { config, fakeModel, fakeRender, job }
   from './lib/gen-loop-testkit.mjs';
-import { ruled as stands } from './lib/had-testkit.mjs';
+import { liftingText, ruled as stands }
+  from './lib/had-testkit.mjs';
 
 const read = (f) => JSON.parse(fs.readFileSync(
   new URL(`../org/${f}`, import.meta.url), 'utf8'));
@@ -18,7 +19,9 @@ const never = () => JSON.stringify({ settled: false, words: 'Still.' });
 async function ruled(over = {}, extra = {}) {
   const seen = [];
   const saved = [];
-  const model = fakeModel({ confirm: never, ...over });
+  const fake = fakeModel({ confirm: never, ...over });
+  // the two seats of a "stands" answer as real ones would
+  const model = (c) => liftingText(c) ?? fake(c);
   const out = await generate(job(extra), { config: config(false),
     render: fakeRender(), part: { had: null, done: () => {},
       save: (p) => saved.push(structuredClone(p.record.talks)) },
@@ -79,8 +82,10 @@ test('the talk is saved after each move', async () => {
   const { saved, talk } = await ruled();
   // one a move after the opening, and one before each asking of the
   // reviewer and of each side: the asking is on file before it is made
-  assert.equal(saved.length, talk.turns.length - 1 + 2 + 3);
+  // and, of the two seats of the "stands", each answer and their verdict
+  assert.equal(saved.length, talk.turns.length - 1 + 2 + 3 + 3);
   assert.equal(saved.at(-1)[0].state, 'confirmed');
+  assert.equal(saved.at(-1)[0].lifted, true);
 });
 
 test('no version number or missing field lets a record through', async () => {

@@ -211,3 +211,4 @@ export { fileMatter, clearMatter, spendMark, stoppedMatter, FREES,
 export { BASELINE_DAYS, crisisBaseline, recordedNegative }
   from "./ads-crisis-signals";
 export type { AdsFilled, AdsTakeBack } from "./ads-talk";
+export { jobNorm, orderJobNames } from "./job-names";

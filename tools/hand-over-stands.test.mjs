@@ -13,7 +13,9 @@ const order = (talks) => ({ talks, records: [design,
   made('website-build', 'web-developer'),
   directorSignOff({}, { ...design, role: 'creative-director' },
     { version: 1, model: 'stand-in' })] });
+// a "stands" ends its talk only once two marks said taste (lifted)
 const ruled = (id, stands) => ({ id, state: 'confirmed', stands,
+  ...(stands && { lifted: true }),
   asker: 'web-developer', to: 'graphic-designer', turns: [
     { by: 'managing-director', kind: 'ruling', text: 'So.' }] });
 const ofDesign = (o) => handOverProblems(o)

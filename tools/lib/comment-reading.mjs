@@ -206,6 +206,8 @@ export async function readComment({ ask, model, comment, piece, told,
     about: `The reading of this comment was handed on: ${str(comment)}`,
     answer: JSON.stringify(reading), shown: () => reading,
     say: seatSay(named, 'comment-reading'),
+    // no made piece: the ruling is the answer
+    lift: 'own',
     save: keep.save,
     act: ruledWork({ before: ruledOn, now: () => JSON.stringify(reading),
       make: async (order) => {

@@ -22,7 +22,7 @@ export function owedOn(talks, matter) {
  * the order file and job of that row. */
 export const asked = ({ matter, talks, save, up, row }) => row
   && unfinished({ talks, save, ...row, matter, of: under(matter),
-    rule: up.rule, have: up.have });
+    rule: up.rule, have: up.have, lift: up.lift });
 
 /** The mended talk `talk`; TalkHeld where the work may not go on, whatever
  * the mend itself did. */
