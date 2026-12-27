@@ -263,6 +263,6 @@ export * from "./consent-job";
 export { marketingClientRow } from "./consent-row";
 export { marketingAskAnswer, marketingAskGoOn, marketingAsks,
   type MarketingAsk }
-  from "./asked-person";
+  from "./asked-row";
 export { marketingMessageKey } from "./consent-state";
 export * from "./consent-pictures";

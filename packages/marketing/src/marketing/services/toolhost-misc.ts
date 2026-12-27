@@ -3,7 +3,7 @@
 import { marketingFirstPart, marketingNextPart, type MarketingPart }
   from "@payroll/contract";
 import type {
-  MarketingEscalateInput, MarketingPlatformReadInput,
+  MarketingEscalateInput, MarketingPlatformReadInput, MarketingTask,
   MarketingTaskUpdateInput,
 } from "@payroll/contract";
 import { marketingTalkDue, marketingTalkOpen } from "@payroll/engine/marketing";
@@ -11,7 +11,8 @@ import { marketingBriefAsks } from "@payroll/engine/marketing";
 import {
   marketingOk, marketingRefuse, type MarketingStore,
 } from "../ports";
-import { marketingAskPerson } from "./asked-person";
+import { marketingAskBlocked, marketingAskPerson } from "./asked-person";
+import { marketingAskFirstDone } from "./asked-row";
 import { marketingAuditNow, marketingKeyedId } from "./common";
 import { marketingPlatformsOf } from "./toolhost-leaders";
 import { marketingEscalationTodo } from "./orchestrator-todo";
@@ -70,11 +71,30 @@ async function setOwn(env: MarketingToolEnv, tx: Tx,
   if (t.record.state === "cancelled") {
     return marketingRefuse("already-decided", GONE);
   }
-  const state = STATE[i.status as keyof typeof STATE];
-  const w = await tx.replace(run.client, "task",
-    { ...t.record, state }, t.version);
-  return w.ok ? marketingOk({ state })
-    : marketingRefuse("store-failed", w.message);
+  let state: MarketingTask["state"] =
+    STATE[i.status as keyof typeof STATE];
+  let next = t.record;
+  if (state === "waiting-for-person") {
+    const now = await env.ports.clock.now();
+    if (!now.ok) return marketingRefuse("store-failed", "no clock");
+    const b = await marketingAskBlocked(tx, t.record, i.note ?? "",
+      now.instant);
+    if (!b.ok) return b;
+    const said = (b as unknown as { goesOn: string | false }).goesOn;
+    if (said) {
+      const todo = `${t.record.todo} ${said}`;
+      next = todo.length > 2000 ? next : { ...next, todo };
+      state = "queued";
+    }
+  }
+  const w = await tx.replace(run.client, "task", { ...next, state },
+    t.version);
+  if (!w.ok) return marketingRefuse("store-failed", w.message);
+  if (state === "done") {
+    const too = await marketingAskFirstDone(tx, run.client, t.record.id);
+    if (!too.ok) return too;
+  }
+  return marketingOk({ state });
 }
 
 async function cancelTask(env: MarketingToolEnv, tx: Tx,

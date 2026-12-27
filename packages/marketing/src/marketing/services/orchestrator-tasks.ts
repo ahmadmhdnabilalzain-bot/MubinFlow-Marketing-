@@ -23,7 +23,7 @@ import { marketingSentBackWait } from "./sent-back-wait";
 import { MARKETING_WORDS_UNREAD, marketingWordsRead }
   from "./words-unread";
 import { marketingClientRow } from "./consent-row";
-import { marketingAskReopen, marketingAskTask } from "./asked-person";
+import { marketingAskReopen, marketingAskTask } from "./asked-row";
 import {
   marketingTaskId, marketingTodoOf, type MarketingReturned,
 } from "./orchestrator-todo";

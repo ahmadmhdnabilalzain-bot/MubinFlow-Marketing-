@@ -6,7 +6,7 @@ import {
   type MarketingStep,
 } from "@payroll/engine/marketing";
 import type { MarketingStoreOps } from "../ports";
-import { marketingAskAnswered } from "./asked-person";
+import { marketingAskAnswered } from "./asked-row";
 import { marketingTalkTask } from "./talks-unclosed";
 import { marketingKept, marketingKeptAll } from "./talks-read";
 
