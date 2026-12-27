@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-27T14:30Z (lead). Owner: "Update handover every 30 minutes"
+Updated: 2026-12-27T14:58Z (lead). Owner: "Update handover every 30 minutes"
 and, at 06:08Z: "Update handover fully so that the next session continues
 directly without me repeating myself on any of the stuff we discussed".
 
@@ -91,30 +91,28 @@ typecheck are green and no reader's NO stands; check.yml on core; the tools
 reviewer reads the 58 once; the lead's proof on that exact version
 (decisions file, "Proof"); pull request; main; the same proof there.
 
-Rows, 14:30Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
+Rows, 14:58Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
 - OWNER, 12:56Z (5eh): wrap up the sub-sessions one by one, open no new
   ones: 26 of 30 closed; open: core, proof, the builds reader, one that
   stands still. ASKED: a check every 30 minutes, not 5? No answer.
+- OWNER, 14:40Z (5ei): every website client gets the files and a PDF
+  guide; we connect nothing; hosting is the last part, not now.
 - COURSE: finished, read parts onto core; one version; proof; main.
-- core: closed-loop 522d092e (push S; a555baf1 adds seen-words). The
-  lead's host-prod: 1287 passed, 1 red (a scan's list, mended in T).
-  GitHub's 52119563582 on it: road step 16 and website journeys red,
-  both mended after it. Closes last.
-- T, assembled (d556edbd, not pushed), all YES: lost-answer ae42f90d,
-  told-walk bcba7025, site-film-row 612ba820, silent-judge 65189a6c,
-  second-read 10b43b4e, silent-rig's 6b5cd4a2 and 89a2d0e1, spawn-limit
-  e8e739c6, silent-social 30f16378, card-release 8ca65b7c, search-report
-  f0dc3493, ads-silent e1f779b3, the YouTube preview's line, and the
-  week's warning (it closes only when a later week is good).
-- WITH ITS READER: approved-stamp bb329a25; the website zip's download.
-- IN HAND: site-live (proof's hand): live = the approved pages and HTTPS;
-  no address, since we never host (4qt).
+- core: closed-loop c6953f89 (push T, every listed part inside, checked
+  by the lead; types 137/137 by core). Running on it: the lead's
+  host-prod and GitHub's 52126348395. Closes last.
+- GitHub on push S (52119563582, stopped by the lead): 62 green, 7 red,
+  all read; mended in T but two: schedule-order's Arabic record (back as
+  on main, push U) and the card kill walk from write 62 (core runs it).
+- PUSH U, the last planned: site-live 84b1bbdc (YES) and, on the same
+  branch, the zip for a client who names a host; approved-stamp bb329a25
+  when its reader ends; the Arabic record.
 - NEVER to core: what carries 9b9953d2 without its undoing; one-row-n
   80ecf4b7, a32916cb; page-fresh 70d3af48.
-- PROOF: w-prove cd2d854c, the forty-day rig f421deaf, silent-rig
-  1c73f71a (search), lines-rig d1fa8e49, the real-server run (being
-  filed); by the lead alone at the end. Look at: a second preview mail
-  after a silent analyst; an ad writer silent after a go-on.
+- PROOF: w-prove a15e6052 (real server inside), the forty-day rig
+  f421deaf, silent-rig 1c73f71a (search), lines-rig d1fa8e49; by the
+  lead alone at the end. Look at: a second preview mail after a silent
+  analyst; an ad writer silent after a go-on; a host named by a client.
 - After step 2: fourth-join 2d2dcba2 (clash map; add w-road-documents and
   w-two-lanes 54b4740e); task 4, every-task 4c2ae234.
 Never `w-talks-d` 8a7df82c, never talks-l9 e6a5ca43 (it breaks the
