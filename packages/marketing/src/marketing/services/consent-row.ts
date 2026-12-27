@@ -41,7 +41,8 @@ const BY_HAND = "your answer with settled, once it is dealt with";
 /** A row that holds work until one of two answers: goOn or settled. */
 export const marketingHeldByTwo = (subject: string): boolean =>
   subject.startsWith("maker ") || subject.startsWith("ceiling ")
-  || marketingRoundRow(subject);
+  || marketingRoundRow(subject)
+  || subject.startsWith("ads-ask ");
 
 /** The row of a website adjust round that is held. It may also be
  * answered with "stop", which keeps it held. */
@@ -111,7 +112,8 @@ const SETTLES = [["consent words ", "a new yes from the client on it"],
   ["held ", "your answer with goOn"], ["unmade ", BY_HAND],
   ["new date ", "a date stored on the post"],
   ["unread ", "their words being read"],
-  ["ceiling ", "your answer goOn or settled, or the next period"]] as const;
+  ["ceiling ", "your answer goOn or settled, or the next period"],
+  ["ads-ask ", "your answer goOn, settled or stop"]] as const;
 
 const settled = (subject: string) => {
   const by = SETTLES.find(([start]) => subject.startsWith(start))?.[1];

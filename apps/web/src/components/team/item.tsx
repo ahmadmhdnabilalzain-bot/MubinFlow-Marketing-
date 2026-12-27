@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { move } from "../../app/team/queue/actions";
 import {
-  ACTS, ago, kindWords, STATES, WORDS,
+  ACTS, ago, FILM, kindWords, STATES, WORDS,
 } from "../../lib/team-words";
 import { say, type Lang } from "../../owner/model";
 import type { QueueItem } from "../../server/team/queue";
@@ -29,18 +29,20 @@ const Facts = ({ i, lang }: { i: QueueItem; lang: Lang }) =>
 function Moves({ i, me, lang, from }: { i: QueueItem; me: TeamPerson;
   lang: Lang; from: string }) {
   const mine = i.takenBy?.id === me.id;
+  // a film is answered by watching it, never marked done
+  const isFilm = i.kind === "film-unwatched";
   const free = !i.takenBy || mine;
   const field = `note-${i.id.replace(/\W+/g, "-")}`;
   return <form action={move} className="mt-4 grid gap-3">
     <input type="hidden" name="id" value={i.id} />
     <input type="hidden" name="at" value={i.at} />
     <input type="hidden" name="from" value={from} />
-    {free && !i.film ? <Field id={field} label={say(WORDS.note, lang)}>
+    {free && !isFilm ? <Field id={field} label={say(WORDS.note, lang)}>
       <Textarea name="note" dir="auto" maxLength={500} /></Field> : null}
     <div className="flex flex-wrap gap-2">
       {!i.takenBy ? <Submit name="move" value="take">
         {say(WORDS.take, lang)}</Submit> : null}
-      {free && !i.film ? <Submit name="move" value="done"
+      {free && !isFilm ? <Submit name="move" value="done"
         variant="secondary">
         {say(WORDS.done, lang)}</Submit> : null}
       {i.takenBy && (mine || me.owner) ? <Submit name="move"
@@ -50,13 +52,14 @@ function Moves({ i, me, lang, from }: { i: QueueItem; me: TeamPerson;
   </form>;
 }
 
-export function Item({ i, me, lang, from, open, children }: {
+export function Item({ i, me, lang, from, open, typed, children }: {
   i: QueueItem; me: TeamPerson; lang: Lang; from: string;
-  open?: boolean; children?: React.ReactNode }) {
+  open?: boolean; typed?: string; children?: React.ReactNode }) {
   const live = i.state === "open" || i.state === "taken";
   return <Card data-testid="queue-item" data-state={i.state}>
     <div className="flex flex-wrap items-start justify-between gap-3">
-      <h2 className="app-t-h3 min-w-0">{kindWords(i.kind, lang)}</h2>
+      <h2 className="app-t-h3 min-w-0">{i.turned ? say(FILM.turned, lang)
+        : kindWords(i.kind, lang)}</h2>
       <Status tone={TONE[i.state]}>{say(STATES[i.state]!, lang)}
         {i.takenBy && i.state === "taken"
           ? <bdi className="ms-1">{i.takenBy.name}</bdi> : null}</Status>
@@ -68,7 +71,8 @@ export function Item({ i, me, lang, from, open, children }: {
         <li key={r} dir="auto" className="break-words">{r}</li>)}</ul>
     </div> : null}
     {children}
-    {i.film && live ? <Film i={i} lang={lang} /> : null}
+    {i.film && live
+      ? <Film i={i} lang={lang} typed={typed ?? ""} /> : null}
     {open ? null : <Button asChild variant="quiet" size="sm"
       className="-ms-3 mt-2"><Link data-testid="open-item"
         href={`/team/queue/item?id=${encodeURIComponent(i.id)}`}>

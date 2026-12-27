@@ -292,13 +292,17 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     return { ok: false, why: "this row holds a film: answer goOn: true, "
       + "settled: true or reply stop; nothing was recorded" };
   }
-  // noted only would leave the work held with nothing to prompt anyone
-  const round = marketingRoundRow(got.record.subject);
-  if (two && !goOn && !settled && !(round && a.reply?.do === "stop")) {
+  // noted only would leave the work held with nothing to prompt anyone; a
+  // stop on a round's row or an ads order's row is the decision, and the
+  // row stands
+  const roundRow = marketingRoundRow(got.record.subject);
+  const stopStands = a.reply?.do === "stop"
+    && (roundRow || subject.startsWith("ads-ask "));
+  if (two && !goOn && !settled && !stopStands) {
     return { ok: false, why: "this row holds work: answer with goOn: true "
       + (maker ? "(the maker works on it again) or settled: true ("
         + `${MARKETING_GIVES_BACK})` : "(one run more) or settled: true ("
-        + (round ? "closed, nothing is bought; reply stop keeps it held"
+        + (roundRow ? "closed, nothing is bought; reply stop keeps it held"
           : "close the row, work waits for the next period") + ")")
       + "; nothing was recorded" };
   }
@@ -316,6 +320,7 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     && got.record.escalatedAt !== undefined
     && marketingRowWaits(got.record);
   if (got.record.answer !== undefined && !settled && !goOn && !stop && !up
+    && !stopped
     && !(declared && a.reply)) {
     return { ok: false, why: "the alarm is already answered" };
   }

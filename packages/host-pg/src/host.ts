@@ -5,8 +5,7 @@
 import {
   marketingDemoConnector, marketingDemoPayments, marketingDemoRates,
   marketingFinanceOff, marketingMediaOff, marketingMemoryHost,
-  marketingMemoryIdentity, marketingMemoryNotify, marketingMemorySecrets,
-  type MarketingNotify,
+  marketingMemoryIdentity, marketingMemorySecrets,
   marketingOk, marketingPeopleOff, marketingPublicOff, marketingRefuse,
   marketingScriptedRunner,
   marketingSiteOff, marketingTestClock, marketingViewerOff,
@@ -20,13 +19,12 @@ import { dbBlobs } from "./blobs-db";
 import { pgFiles } from "./files";
 import { pgIds } from "./ids";
 import { migrate } from "./migrate";
+import { pgNotify } from "./notify";
 import type { SqlRunner } from "./sql";
 import { pgStore } from "./store";
 
 /** What a caller may choose. */
 export type PgHostOptions = MarketingHostOptions & {
-  /** The inboxes; the memory form, for tests only, when not given. */
-  notify?: (clock: MarketingClock, ids: () => string) => MarketingNotify;
   /** The clock; the hand-set test clock if none. */
   clock?: MarketingClock;
   /** Where the bytes of files are kept; the database if none. */
@@ -56,11 +54,6 @@ const untouchable = () => {
  * run that stopped anywhere carries on from the same database. */
 export async function openPgHost(db: SqlRunner, options: PgHostOptions = {}):
 Promise<MarketingAnswer<{ host: PgHost }, "unusable">> {
-  // an inbox in one process's memory reaches no page and dies with it
-  if (!options.notify && process.env["NODE_ENV"] === "production") {
-    return marketingRefuse("unusable",
-      "a production host needs a stored inbox: none was given");
-  }
   const hand = marketingTestClock(options.start);
   const clock = options.clock ?? hand.port;
   let migrated: string[], ids: () => string;
@@ -76,12 +69,13 @@ Promise<MarketingAnswer<{ host: PgHost }, "unusable">> {
     ? {} : { transactionMs: options.transactionMs }) });
   const host = build(options, clock, hand, capabilities, ids, {
     store, audit: pgAudit(db), files: pgFiles(db,
-      options.blobs ?? dbBlobs(db), clock) });
+      options.blobs ?? dbBlobs(db), clock),
+    notify: pgNotify(db, clock, ids) });
   return marketingOk({ host: { ...host, migrated,
     close: async () => undefined } });
 }
 
-type Own = Pick<MarketingPorts, "store" | "audit" | "files">;
+type Own = Pick<MarketingPorts, "store" | "audit" | "files" | "notify">;
 
 function build(options: PgHostOptions, clock: MarketingClock,
   hand: ReturnType<typeof marketingTestClock>,
@@ -99,7 +93,6 @@ function build(options: PgHostOptions, clock: MarketingClock,
   const ports: MarketingPorts = {
     ...own, secrets, clock, rates: marketingDemoRates(),
     identity: identity.port,
-    notify: (options.notify ?? marketingMemoryNotify)(clock, ids),
     payments: payments.port,
     finance: marketingFinanceOff(), people: marketingPeopleOff(),
     runner: marketingScriptedRunner({ clock, ids, scriptFor }),

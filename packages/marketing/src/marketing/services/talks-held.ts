@@ -82,6 +82,8 @@ function broughtUp(was: MarketingAlarm, now: MarketingAlarm) {
       : {}, ...was.answer ? { answer: was.answer } : {} }];
   const { answer: _a, closedAt: _c, closedWhy: _w, waitsOn: _o,
     ...kept } = was;
+  // a go on that was used buys nothing again
+  if (was.closedWhy === "made again") delete kept.goOns;
   // reopened, it has not been sent up: the sweep sends it up again
   if (!open) {
     delete kept.escalatedAt;
@@ -199,6 +201,15 @@ export async function marketingAboutHeld(ops: MarketingStoreOps,
   const got = await ops.get(t.client, "task", t.askerTask);
   return got.ok && got.record.artifact === "escalation"
     && (got.record.key ?? "").startsWith("alarm-talk-held-talk-");
+}
+
+/** Writes on a row the order step that holds it now. */
+export async function marketingRowStep(store: MarketingStoreOps,
+  client: string, subject: string, step: string): Promise<void> {
+  const got = await store.get(client, "alarm", `talk-held/${subject}`);
+  if (!got.ok || got.record.step === step) return;
+  await store.replace(client, "alarm",
+    { ...got.record, step }, got.version);
 }
 
 /** `figures` states what happened to `t`. */

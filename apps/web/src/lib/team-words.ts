@@ -189,6 +189,7 @@ export const REFUSED: Record<string, L> = {
   failed: l("That was not saved. Try again.", "لم يُحفظ. أعيدوا المحاولة."),
   "watch-it": clientLine("team-film.watchIt"),
   "film-no-words": clientLine("team-film.noWords"),
+  "words-with-yes": clientLine("team-film.wordsWithYes"),
 };
 
 /** The film's own answers; their Arabic waits on the held list. */
@@ -196,6 +197,7 @@ export const FILM = {
   film: clientLine("team-film.film"), words: clientLine("team-film.words"),
   goesOn: clientLine("team-film.goesOn"),
   notGood: clientLine("team-film.notGood"),
+  turned: clientLine("team-film.turned"),
 };
 
 /** How long ago, in whole days, hours or minutes. */

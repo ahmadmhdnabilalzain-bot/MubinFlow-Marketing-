@@ -187,3 +187,20 @@ describe("a given-up order whose held row is answered", () => {
     }, 60_000);
 
 });
+
+describe("a matter held again after its release", () => {
+  it("keeps one row, saying it was answered", async () => {
+    const w = await world();
+    w.hold("talk-1");
+    await w.gaveUp();
+    for (let n = 1; n <= 3; n++) {
+      await w.answer();
+      await w.tick();
+      await w.rows();
+      w.hold("talk-1");
+      await w.rows();
+    }
+    expect(await w.openOf(CLIENT)).toBe(1);
+    expect((await w.open()).figures).toContain("answered 3 time(s)");
+  }, 60_000);
+});

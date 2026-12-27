@@ -10,7 +10,7 @@ import { marketingHeldAlarm, marketingShown }
 import type { ProdHost } from "./build";
 import { ownOrderClient }
   from "@payroll/marketing-worker-service/own-order";
-import { ownerOfJob } from "./job-owner";
+import { clientNamed, ownerOfJob } from "./job-owner";
 import type { RunnerStep } from "./runner-steps";
 
 type Row = { kind?: string; order?: string | null; matter?: string;
@@ -62,6 +62,18 @@ const printOf = (file: string) => createHash("sha256").update(file)
 const prefixOf = (file: string) => `unread ${printOf(file)} `;
 /** How the alarm of a row of the list `file` begins. */
 const rowsPrefix = (file: string) => `list ${printOf(file)} `;
+
+/** How often the row was answered and released, held again since. */
+async function answered(h: ProdHost, client: string, subject: string) {
+  const got = await h.ports.store.get(client, "alarm",
+    `talk-held/${subject}`);
+  if (!got.ok) return 0;
+  // an answer not yet released is still the row's own: it counts once it
+  // was carried out and the row closed
+  const { history, ...now } = got.record;
+  return (history ?? []).filter((x) => x.answer).length
+    + (now.answer && now.closedAt ? 1 : 0);
+}
 
 /** The open alarms of a list that could not be read. */
 async function unreadOf(h: ProdHost, client: string, file: string) {
@@ -117,7 +129,12 @@ async function carry(h: ProdHost, client: string, subject: string,
  * cannot be read keeps what it told: its prefix goes into `live`. */
 async function tell(h: ProdHost, root: string, file: string,
   live: Set<string>) {
-  const client = clientOf(file), open = await unreadOf(h, client, file);
+  const named = clientOf(file);
+  // a folder of no known client is ours to see, and says which it is
+  const client = named === OWN ? OWN
+    : await clientNamed(h, named) ?? OWN;
+  const lost = client === OWN && named !== OWN;
+  const open = await unreadOf(h, client, file);
   let rows: Row[];
   try { rows = rowsIn(path.join(root, file)); } catch (e) {
     live.add(rowsPrefix(file)).add(prefixOf(file));
@@ -136,13 +153,16 @@ async function tell(h: ProdHost, root: string, file: string,
   for (const r of rows) {
     if (r.kind !== "held" || !r.at) continue;
     const job = r.order ?? "job unknown";
-    const subject = `${rowsPrefix(file)}${job} ${r.matter} ${r.at}`;
+    const subject = `${rowsPrefix(file)}${job} ${r.matter}`;
     // a folder of no client: the order says whose the row is
     const found = client === OWN && r.order
-      ? await ownerOfJob(h, r.order) : client;
+      ? await ownerOfJob(h, r.order) : lost ? undefined : client;
     const owner = found ?? OWN;
     live.add(`${owner} ${subject}`);
-    const words = `job ${job}: ${found ? "" : "owner not found: "}${r.why}`;
+    const times = await answered(h, owner, subject);
+    const none = found ? "" : `owner not found (${path.dirname(file)}): `;
+    const words = `job ${job}: ${none}${r.why}${
+      times ? ` (answered ${times} time(s))` : ""}`;
     await raise(h, owner, subject, `job ${job}`, saying(words,
       ownOrderClient(job) !== undefined), r.at, r.order ?? undefined);
     if (r.order && r.matter) {

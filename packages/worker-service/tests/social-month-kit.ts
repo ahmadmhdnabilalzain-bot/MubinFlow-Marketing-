@@ -139,7 +139,7 @@ export function monthRig(o: Kit) {
     return got.record as { subject: string; figures: string;
       closedAt?: string };
   };
-  return { heldRow, rec, facts, calls, acts, ports,
+  return { store, heldRow, rec, facts, calls, acts, ports,
     now: () => new Date(t).toISOString(),
     tick: () => socialOrderJobs(e, row, "demo-bakery",
       new Date(t).toISOString(), "Asia/Dubai"),

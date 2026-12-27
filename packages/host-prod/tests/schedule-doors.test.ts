@@ -327,3 +327,22 @@ describe("a held scheduling order on the owner's Health view", () => {
     vi.unstubAllGlobals();
   });
 });
+
+describe("the files a client attached to a content order", () => {
+  it("are named by their bytes from the order form's index", async () => {
+    const { mkdtempSync, mkdirSync, writeFileSync } =
+      await import("node:fs");
+    const os = await import("node:os");
+    const path = await import("node:path");
+    const { socialFiles } = await import("../src/social-files");
+    const base = mkdtempSync(path.join(os.tmpdir(), "own-"));
+    const dir = path.join(base, "files", "c1", "o1");
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(path.join(dir, "index.json"),
+      JSON.stringify([{ id: "promo", sha256: "a".repeat(64) }]));
+    const f = socialFiles(base);
+    expect(await f.theirs!("c1", "o1")).toEqual(["a".repeat(64)]);
+    expect(await f.theirs!("c1", "o2")).toEqual([]);
+    expect(await f.theirs!("..", "o1")).toEqual([]);
+  });
+});

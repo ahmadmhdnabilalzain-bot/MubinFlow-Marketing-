@@ -39,6 +39,16 @@ export const S = {
     + "hashtextextended('marketing-audit:' || $1::text, 0))"),
   lockFile: lock("lockFile", "select pg_advisory_xact_lock("
     + "hashtextextended('marketing-file:' || $1::text || $2::text, 0))"),
+  inboxPut: client("inboxPut", `insert into inbox (client, id, idem, item)
+    values ($1, $2, $3, $4::json) on conflict do nothing returning id`),
+  inboxByKey: client("inboxByKey", `select item from inbox
+    where client = $1 and idem = $2`),
+  inboxList: client("inboxList", `select item from inbox
+    where client = $1 order by seq`),
+  inboxGet: client("inboxGet", `select item from inbox
+    where client = $1 and id = $2 for update`),
+  inboxSet: client("inboxSet", `update inbox set item = $3::json
+    where client = $1 and id = $2`),
   recGet: client("recGet", `select version, record from records
     where client = $1 and collection = $2 and key = $3`),
   recList: client("recList", `select key, version, record from records

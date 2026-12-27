@@ -49,7 +49,7 @@ function again(change: MarketingClientChange, post: MarketingPost,
     ...lifted ? { undated: true as const } : {} };
   const { state: _s, ...body } = next;
   const { answerData: _a, notAfter, silenceUntil, ...kept } = old;
-  const ask = { ...kept,
+  const renewed = { ...kept,
     id: marketingKeyedId("action", change.client, old.id, "again"),
     idempotencyKey: `mk-again-${change.id}`, state: "held" as const,
     allowedBy: { by: "awaiting" as const, person: "client" as const },
@@ -59,7 +59,7 @@ function again(change: MarketingClientChange, post: MarketingPost,
       : { ...notAfter ? { notAfter } : {},
         ...silenceUntil ? { silenceUntil } : {} },
     attempts: 0 } as MarketingAction;
-  return { next, ask, lifted };
+  return { next, renewed, lifted };
 }
 
 /** Asks first, moves the post last: a cut leaves the row open and the
@@ -79,7 +79,7 @@ export async function marketingPostGivenBack(tx: MarketingStoreOps,
   if (!await marketingStandsKept(tx, client, change.record.id, why, true)) {
     return false;
   }
-  const w = await tx.create(client, "action", made.ask);
+  const w = await tx.create(client, "action", made.renewed);
   if (!w.ok && w.code !== "exists") return false;
   if (made.lifted && !await marketingNewDateRow(tx, client,
     change.record.id, made.next, why.at)) return false;

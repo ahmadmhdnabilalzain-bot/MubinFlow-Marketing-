@@ -11,6 +11,7 @@ import { screenLang } from "../../../server/owner/page";
 import { personOf, requireTeam } from "../../../server/team/access";
 import { teamNotices } from "../../../server/team/notices";
 import { openRows } from "../../../server/team/open-rows";
+import { typedKept } from "../../../server/team/film-typed";
 import { lostTakes } from "../../../server/team/lost-takes";
 import { refusalKept } from "../../../server/team/refusal";
 import { teamQueue } from "../../../server/team/queue";
@@ -24,6 +25,7 @@ export default async function TeamQueue({ searchParams }:
   const all = await teamQueue(seat);
   const notices = await teamNotices();
   const refusal = q["e"] ? await refusalKept() : null;
+  const typed = q["e"] ? await typedKept() : null;
   const closed = q["view"] === "closed";
   const takes = closed ? [] : await lostTakes(seat);
   const rows = closed ? [] : await openRows(seat);
@@ -66,6 +68,7 @@ export default async function TeamQueue({ searchParams }:
       : <EmptyState className="mt-6" title={say(
         closed ? WORDS.noneClosed : WORDS.none, lang)} />
       : <div className="mt-6 grid gap-4">{list.map((i) => <Item key={i.id}
-        i={i} me={personOf(seat)} lang={lang} from="list" />)}</div>}
+        i={i} me={personOf(seat)} lang={lang} from="list"
+        typed={typed?.id === i.id ? typed.words : ""} />)}</div>}
   </>;
 }
