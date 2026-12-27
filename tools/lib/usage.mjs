@@ -25,6 +25,7 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import fs from "node:fs";
 import path from "node:path";
 import { papersUnread } from "./needed-file.mjs";
+import { jobDir } from "./job-name.mjs";
 import { orderFileInHand } from "./sector-bar-door.mjs";
 import { parseJson } from "./own-record.mjs";
 import { answeredBy, pinned, pinnedBody, servedExact, takenFrom }
@@ -121,15 +122,7 @@ export function usageContext() {
     ...defined(store.getStore()) };
 }
 
-/** The job folder of a job number under a jobs root, or null. */
-export function jobDir(root, job) {
-  const c = /^(C-\d{4})-J\d{3}$/.exec(job);
-  if (!c) return path.join(root, "internal", job);
-  const base = path.join(root, "clients", c[1], "jobs");
-  if (!fs.existsSync(base)) return null;
-  const hit = fs.readdirSync(base).find((n) => n.startsWith(`${job}-`));
-  return hit ? path.join(base, hit) : null;
-}
+export { jobDir };
 
 /** The time, in the UAE's +04:00. */
 export function nowUae(d = new Date()) {

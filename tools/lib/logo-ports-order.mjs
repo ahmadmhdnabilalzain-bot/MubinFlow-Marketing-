@@ -19,6 +19,7 @@ import { READER } from './people-read.mjs';
 import { writeBrief } from './logo-brief.mjs';
 import { talksAt } from './talks.mjs';
 import { writeSignedBrief } from './logo-run.mjs';
+import { gateJob } from './job-name.mjs';
 
 const ACTIONS = ['logo-mark', 'colour-type'];
 const ROOT = new URL('../..', import.meta.url).pathname;
@@ -125,11 +126,7 @@ function briefWriter({ dir, job, order, orderFile, facts, call = raw }) {
     } });
 }
 
-/** The job number the gateway takes (4la): an agency job number as it
- * is, else an internal one; the order id in the folder keeps it order
- * work (4ys). */
-export const gateJob = (job) => (/^C-\d{4}-J\d{3}$/.test(job) ? job
-  : `INT-${job.toLowerCase().replace(/[^a-z0-9-]+/g, '-')}`);
+export { gateJob };
 
 /** { ask, seatAsk, readBack, symbols } of one order's folder. */
 export function orderPorts({ dir, job, order = job, brief, sheet, signed,

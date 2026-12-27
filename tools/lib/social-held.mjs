@@ -112,6 +112,28 @@ function paperRow(dir, job, said, made) {
     gone.length ? { gone } : {});
 }
 
+const heldAs = (rows) => ({ ok: false, code: 'held', held: rows,
+  message: rows.map((r) => r.why).join('; ') });
+
+/** The rows of the order's sends that went out and got no answer. */
+const lostSends = (dir, job) => orderRows(orderFile(dir), job)
+  .filter((r) => r.lost);
+
+/** `run`, whatever it made or threw, is `as(rows)` while a send of the
+ * order has no answer: a stand-in is never passed over it. */
+export async function unlessLost(dir, job, run, as = heldAs) {
+  let made;
+  try {
+    made = await run();
+  } catch (e) {
+    const rows = lostSends(dir, job);
+    if (!rows.length) throw e;
+    return as(rows);
+  }
+  const rows = lostSends(dir, job);
+  return rows.length ? as(rows) : made;
+}
+
 /** The make step: a held talk anywhere in the order's folder has its row
  * before the step says it could not go on. */
 export async function heldMake(dir, job, run) {
@@ -127,14 +149,12 @@ export async function heldMake(dir, job, run) {
   if (made?.ok) {
     // a talk file that reads again ends its row on a good make too
     liftRead(dir, talkFiles(dir));
-    return made;
+    const lost = lostSends(dir, job);
+    return lost.length ? heldAs(lost) : made;
   }
   const marked = sweepHeld(orderFile(dir), job, { key: keyed });
   const rows = marked(orderRows(orderFile(dir), job));
-  if (rows.length) {
-    return { ok: false, code: 'held', held: rows,
-      message: rows.map((r) => r.why).join('; ') };
-  }
+  if (rows.length) return heldAs(rows);
   if (fault) throw fault;
   return made;
 }

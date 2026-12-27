@@ -13,7 +13,7 @@ import { changeRows, heldDirs, openRows, teamRoot }
   from './held-rows.mjs';
 import { askNow } from './first-judging.mjs';
 import { grant } from './paid-pictures.mjs';
-import { releasePaid } from './paid-call.mjs';
+import { releaseSend } from './paid-release.mjs';
 import { refreshTalks } from './talk-seat.mjs';
 import { talkShelf } from './talk-shelf.mjs';
 import { afterRelease } from './held-join.mjs';
@@ -247,9 +247,7 @@ export async function releaseRow(orderFile, job, said, seats) {
   refuseAnswered(orderFile, job, said);
   if (!said.clock) wakeMet(orderFile, matter);
   // a paid send with no answer: the release lets one more go
-  if (matter?.startsWith('paid:')) {
-    releasePaid(matter, paidDirFor(path.dirname(orderFile)));
-  }
+  if (matter?.startsWith('paid:')) releaseSend(orderFile, job, matter);
   const mine = openRows(orderFile, job).filter((r) => r.matter === matter);
   const verdicts = mine.filter((r) => r.verdict).map((r) => r.verdict);
   // a person's release of spent makes gives one more (paid-pictures.mjs)
