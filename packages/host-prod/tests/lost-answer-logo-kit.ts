@@ -7,7 +7,8 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { vi } from "vitest";
 import { marketingAnswerAlarm } from "@payroll/marketing/marketing";
-import { logoEvents, logoState, openLogoOrder } from "@payroll/marketing-worker-service";
+import { logoEvents, logoState, openLogoOrder }
+  from "@payroll/marketing-worker-service";
 import { pgRecords, runnerSteps, runnerTick } from "../src";
 import { logoWiring } from "../src/logo-wiring";
 import { CLIENT, freshDb, hand, host } from "./kit";
