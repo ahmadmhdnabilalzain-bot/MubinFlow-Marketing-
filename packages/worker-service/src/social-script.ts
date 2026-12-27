@@ -304,13 +304,19 @@ export async function makeApproved(c: Ctx, after: Made) {
         c.zone, async () => {
           const s = p.scripting!;
           const m = await c.p.makeVideo!(c.client, c.order,
-            { ...p, script: s.text }, s.text);
+            { ...p, script: s.text }, s.text).catch((e: unknown) => {
+              s.failed = c.at;
+              throw e;
+            });
           if ("held" in m) {
+            // held on our side: nothing waits for the client's word
+            s.failed = c.at;
             await raiseHeld(c, p, m.held);
             await save(c);
             return { ok: false, code: "held", held: m.held,
               message: m.held[0]!.why };
           }
+          delete s.failed;
           Object.assign(p, { files: m.files, standIn: m.standIn,
             ...(m.film ? { film: m.film } : {}),
             ...(m.design ? { design: m.design } : {}),

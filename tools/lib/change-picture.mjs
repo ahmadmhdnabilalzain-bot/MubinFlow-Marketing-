@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { buildOf } from './build-folder.mjs';
 import { claudeAsk } from './claude-ask.mjs';
-import { jsonOf } from './gen-loop-record.mjs';
+import { objectOf } from './strict-answer.mjs';
 import { readOrderFile, writeOrderFile } from './hand-edit.mjs';
 import { intakePictures } from './client-pictures.mjs';
 import { orderAsk } from './order-context.mjs';
@@ -90,8 +90,14 @@ async function pick(c, request, shown) {
     step: 'change-picture', system: PICK, files: [],
     task: JSON.stringify({ theClientWrote: request, pictures: shown.map(
       ({ name, page, shows }) => ({ name, page, shows })) }) }));
-  let got;
-  try { got = jsonOf(said.text); } catch { return null; }
+  return choiceOf(said.text, shown);
+}
+
+/** The seat's answer read against the list; null where it gave none. */
+export function choiceOf(text, shown) {
+  const { value: got, beside } = objectOf(text);
+  // the whole answer is the choice: one quoted among words is none
+  if (!got || beside) return null;
   if (got?.asks === 'words') return { asks: 'words', names: [] };
   const names = Array.isArray(got?.pictures) ? [...new Set(got.pictures)]
     : [];

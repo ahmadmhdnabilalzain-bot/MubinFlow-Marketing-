@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
+import { chromium } from 'playwright';
 import { seenOf } from './lib/page-seen.mjs';
 
 const site = () => {
@@ -40,4 +41,15 @@ test('a browser that always dies: three tries, then it is named',
     const got = await seenOf(site(), { taking: k.taking });
     assert.match(got.cannot, /the browser failed 3 times/);
     assert.equal(k.seen.size, 3);
+  });
+
+test('a browser that will not open is asked three times, not nine',
+  async (t) => {
+    const launch = t.mock.method(chromium, 'launch', async () => {
+      throw new Error('browserType.launch: Target page, context or browser '
+        + 'has been closed');
+    });
+    const got = await seenOf(site());
+    assert.match(got.cannot, /the browser did not open/);
+    assert.equal(launch.mock.callCount(), 3);
   });

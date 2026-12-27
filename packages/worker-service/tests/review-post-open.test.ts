@@ -24,8 +24,8 @@ const setStatus = (r: Rig, status: string) => {
   }
 };
 
-describe("a post is told as posted once read back", () => {
-  it("says nothing on acceptance, then posted when published", async () => {
+describe("a post read back as out", () => {
+  it("says nothing on acceptance, nor once published", async () => {
     const r = await made();
     await r.drain("2026-12-21T06:20:00.000Z");
     await r.tick("2026-12-21T06:30:00.000Z");
@@ -33,7 +33,8 @@ describe("a post is told as posted once read back", () => {
     expect(await messages(r, "posted/")).toHaveLength(0);
     setStatus(r, "published");
     await r.tick("2026-12-23T16:10:00.000Z");
-    expect(await messages(r, "posted/")).toHaveLength(1);
+    // the only line we had named the post by its id, as still to come
+    expect(await messages(r, "posted/")).toHaveLength(0);
   });
 
   it("retries a failed publish once, then hands it over", async () => {
