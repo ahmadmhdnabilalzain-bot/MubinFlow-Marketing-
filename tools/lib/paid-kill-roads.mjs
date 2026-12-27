@@ -80,7 +80,7 @@ const picture = async ({ jobs }) => {
     make: (_c, _o, w) => pictureOrStandIn({ prompt: w.picture, job: JOB,
       piece: 'p1',
       dir, ratio: '4:5', ask: seat, config: config(false),
-      read: async () => ({ people: false, under21: false, why: '' }),
+      read: reads(false),
       look: async () => ({ ok: true }) }),
     finish: async (_c, _o, _id, _w, r) => {
       writeAtomic(piece, r.bytes);
@@ -123,7 +123,7 @@ const first = async ({ jobs }) => {
   const got = await takeOf({ job: JOB, dir, ratio: '4:5',
     model: pictureModel('cast', { width: 1024, height: 1280 }),
     d: { ask: seat, config: config(false), premake: openGate(),
-      read: async () => ({ people: true, under21: false, why: '' }) } },
+      read: reads(true) } },
   { task: 'Write the prompt of a portrait.', uploads: [] });
   writeAtomic(path.join(dir, 'first.png'), got.bytes);
 };
@@ -167,7 +167,7 @@ const people = async ({ jobs }) => {
   const o = { job: JOB, dir, ratio: '4:5',
     model: pictureModel('cast', { width: 1024, height: 1280 }),
     d: { ask: seat, config: config(false), premake: openGate(),
-      read: async () => ({ people: true, under21: false, why: '' }) } };
+      read: reads(true) } };
   for (const n of [0, 1]) {
     const got = await atPlace(`cast/face/${n}`, () => takeOf(o, {
       task: 'Write the prompt of a portrait.', uploads: [] }));
@@ -187,6 +187,12 @@ const logo = async ({ jobs }) => {
         : { ...await seat(c), text: request.body.prompt }) } });
   const drawn = [await port(request), await port(request)];
   writeAtomic(path.join(dir, 'symbol.png'), drawn.at(-1).bytes);
+};
+
+// DIE_READING: the run dies inside a make, at the age reader's call, unsent
+const reads = (people) => async () => {
+  if (process.env.DIE_READING) process.kill(process.pid, 'SIGKILL');
+  return { people, under21: false, why: '' };
 };
 
 // the website's concept picture, made by the site's own maker on a made
@@ -222,7 +228,7 @@ const parts = async ({ jobs }) => {
   }
   const ports = partsPorts({ job: JOB, jobsRoot: jobs, dir, ask: seat,
     doors: { config: config(false), premake: openGate(),
-      read: async () => ({ people: false, under21: false, why: '' }) } });
+      read: reads(false) } });
   await drawPlaces({ dir, id: 'p1', film: {}, made,
     keep: () => writeAtomic(file, JSON.stringify(made)),
     pay: () => {}, d: { parts: { ...ports, price: 0.1,
