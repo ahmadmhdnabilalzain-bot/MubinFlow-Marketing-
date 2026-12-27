@@ -33,5 +33,5 @@ export function proofRow(kind, runs) {
     buysOnce: all.every((r) => !(r.remade && madeAgain(r)))
       ? 'yes' : 'release orders more',
     faults: WALK_MODES.filter((m) => runs[m].fault)
-      .map((m) => `${m}: ${runs[m].fault.slice(0, 160)}`) };
+      .map((m) => `${m}: ${runs[m].fault}`) };
 }
