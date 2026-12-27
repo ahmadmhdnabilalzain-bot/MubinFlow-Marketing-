@@ -210,7 +210,8 @@ export async function runSlot(e: JobEnv, row: JobRow, client: string,
   const rests = was?.state !== "gave-up" || was.slot === slot;
   // an answered talk, or the matter marked done, ends the rest
   const woken = was?.nextTryAt !== undefined
-    && await talkAnswered(e, client, was.lastRunAt ?? "");
+    && await talkAnswered(e, client, was.lastRunAt ?? "",
+      row.every === "order" ? name.split(":")[1] : undefined);
   const answered = woken || (was?.nextTryAt !== undefined
     && was.state === "gave-up" && await freed(e,
     triageKey(client, name, slot)));

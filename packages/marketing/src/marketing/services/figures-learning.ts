@@ -131,8 +131,10 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
   const { settled, goOn, ...answer } = a;
   const maker = got.record.subject.startsWith("maker ");
   const two = marketingHeldByTwo(got.record.subject);
-  // a job folder's row holds work too: only `goOn` releases it
-  const listed = subject.startsWith("list ");
+  // a job folder's row holds work too, and so does an order's row unless
+  // it is known to buy nothing: only `goOn` releases either
+  const listed = subject.startsWith("list ") || (subject.startsWith("run ")
+    && !declared && !got.record.byWords);
   if (goOn && (!(two || listed) || settled)) {
     return { ok: false, why: "goOn is for a held row, and not with "
       + "settled; nothing was recorded" };
