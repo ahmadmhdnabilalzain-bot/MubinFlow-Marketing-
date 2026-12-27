@@ -47,6 +47,11 @@ export type MarketingChanges = ReturnType<typeof marketingChanges>;
 type Go = { s: MarketingStoreOps; i: In; signer: MarketingSigner;
   now: string; today: string };
 
+/** The key a piece's documents are filed under: a calendar slot's id is
+ * written with hyphens there, whichever way the action writes it. */
+const documentKey = (item: { type: string; id: string } | undefined) =>
+  item?.type === "calendar-slot" ? item.id.replace(/_/g, "-") : item?.id;
+
 type Moved = MarketingActAnswer<{ post: string;
   returned?: MarketingGoneBack; lost?: boolean; unread?: boolean;
   /** How a returned document stood before. */
@@ -76,7 +81,7 @@ async function piece(g: Go, action: string): Promise<Moved> {
   if (!w.ok || !x.ok) return marketingActRefuse("store-failed",
     "the piece could not be sent back");
   const went = await marketingPostToMaker(g.s, g.i.client, g.signer,
-    g.today, p.record, act.item?.id);
+    g.today, p.record, documentKey(act.item));
   return marketingOk({ post: act.payload.ref, ...went });
 }
 
