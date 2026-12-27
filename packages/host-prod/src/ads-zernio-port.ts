@@ -12,11 +12,13 @@ import {
 import {
   AnswerLost, StartRefused, type AdsBuildAnswer, type AdsBuilt,
   type AdsCampaignPort,
-  type AdsCreative, type AdsMend, type AdsMoneyApproval,
+  type AdsCreative, type AdsDates, type AdsMend, type AdsMoneyApproval,
+  type AdsRedated,
   type AdsPlatform, type AdsPlatformPlan, type ServiceRecords,
 } from "@payroll/marketing-worker-service";
 import type { MarketingAdsForm } from "@payroll/contract";
 import { findByName } from "./ads-zernio-find";
+import { redate, REDATES } from "./ads-zernio-redate";
 import { planFault } from "./ads-ports-meta";
 import { ZERNIO_PLATFORM } from "./ads-run-door";
 import { partsOf } from "./ads-zernio-parts";
@@ -50,7 +52,8 @@ export type ZernioPortDeps = { key: string; http: Http;
   /** The client's own business name and website. */
   business(client: string): Promise<{ name: string; site?: string }> };
 type Record_ = { order: string; platform: AdsPlatform; endDate: string;
-  running?: boolean };
+  /** The ad account it is in. */
+  ref?: string; running?: boolean };
 
 const no = (why: string, mend?: AdsMend): AdsBuildAnswer =>
   ({ ok: false, why, ...(mend ? { mend } : {}) });
@@ -243,10 +246,23 @@ Promise<AdsBuildAnswer> {
       ...(also.retry ? { retry: true } : {}) };
   }
   await d.records.put(BUILT, `${client}/${sent.id}`,
-    { order, platform: x, endDate } satisfies Record_);
+    { order, platform: x, endDate, ref: p.accountRef } satisfies Record_);
   return { ok: true, built: { platform: x, campaignId: sent.id,
     status: "paused", dailyAed: p.dailyAed, totalAed: p.totalAed,
     dailyOnly: true } };
+}
+
+/** Its days moved; the start is refused after the last one we keep. */
+async function move(d: ZernioPortDeps, client: string, built: AdsBuilt,
+  to: AdsDates): Promise<AdsRedated> {
+  const at = `${client}/${built.campaignId}`;
+  const made = await d.records.get<Record_>(BUILT, at);
+  if (!made?.ref) return { ok: false, why: "Its ad account is not kept." };
+  const got = await redate(d, made.ref, built.campaignId, to);
+  if (got.ok && got.read.endDate === to.endDate) {
+    await d.records.put(BUILT, at, { ...made, endDate: to.endDate });
+  }
+  return got;
 }
 
 async function start(d: ZernioPortDeps, x: AdsPlatform, client: string,
@@ -277,6 +293,9 @@ export function zernioCampaignPort(d: ZernioPortDeps, x: AdsPlatform):
 AdsCampaignPort {
   return {
     looksFirst: true,
+    ...((REDATES as readonly string[]).includes(x) ? { redate: (
+      client: string, _order: string, built: AdsBuilt, to: AdsDates) =>
+      move(d, client, built, to) } : {}),
     build: (client, order, p, creatives) =>
       build(d, x, client, order, p, creatives),
     start: (client, _order, built, approval, intent) =>
