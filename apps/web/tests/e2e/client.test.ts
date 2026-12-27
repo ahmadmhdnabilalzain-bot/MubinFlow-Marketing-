@@ -77,7 +77,10 @@ describe("the client's side", () => {
       await p.click("button:has-text('Send')");
       await p.waitForSelector("main [role=status]");
       expect(await main(p)).toContain("Nothing is asked of you");
-      expect(await main(p)).toContain("Sent back, with the maker");
+      // no maker takes this piece up, so a person has it
+      expect(await main(p)).toContain("Sent back, with our team");
+      expect(await main(p))
+        .toContain("With our team. We will come back to you.");
       const m = await as("member");
       await m.p.goto(`${app.url}/client/piece/${PIECE2}`);
       await m.p.click("summary:has-text('Say no')");
