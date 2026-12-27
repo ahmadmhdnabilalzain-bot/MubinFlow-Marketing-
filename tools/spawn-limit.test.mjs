@@ -83,6 +83,16 @@ test('output resets the limit: a slow seat that speaks is let finish',
     } finally { useSpawn(null); useQuietLimit(); }
   });
 
+test('a command that ends without reading its input is told by its exit',
+  async () => {
+    useSpawn((_c, _args, opts) => spawn('sh', ['-c', 'exit 2'], opts));
+    try {
+      const r = await runClaude(['-p', '--model', MODEL],
+        'x'.repeat(8 * 1024 * 1024));
+      assert.equal(r.code, 2);
+    } finally { useSpawn(null); }
+  });
+
 /** A stand-in seat command: it starts its own group, as the real one
  * does for its Claude command, then does `end`. */
 function seatCommand(dir, end) {

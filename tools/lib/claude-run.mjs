@@ -53,6 +53,8 @@ export function runClaude(args, input) {
     p.stderr.on('data', hear('err'));
     p.on('error', (e) => { end(); reject(e); });
     p.on('close', (code) => { end(); resolve({ code, ...got }); });
+    // a command that ends unread breaks the pipe: its exit says why
+    p.stdin.on('error', () => {});
     p.stdin.end(input);
   });
 }
