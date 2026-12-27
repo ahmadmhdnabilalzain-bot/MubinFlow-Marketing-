@@ -2,7 +2,8 @@
 // the account manager's answer takes. A team seat only; a press on a row
 // that moved since it was shown does nothing.
 import {
-  marketingAnswerRow, marketingCauseStands, marketingNoteAlarm, marketingOk,
+  marketingAnswerRow, marketingAnswerUnsaid, marketingCauseStands,
+  marketingNoteAlarm, marketingOk,
   marketingPressAnswer, marketingReasonUnfit,
   marketingRowButtons, marketingRowSeen, type MarketingRowPress,
 } from "@payroll/marketing/marketing";
@@ -41,6 +42,11 @@ export async function answerRow(seat: Seat, p: RowPress):
   const theirs = p.forClient?.trim() ?? "";
   // a word of ours never reaches a client
   if (theirs && marketingReasonUnfit(theirs)) return { is: "unfit" };
+  // words that say nothing do nothing, whatever the press: they stay
+  // typed in the form
+  const unsaid = [typed, p.arabic?.trim(), theirs]
+    .map((w) => w ? marketingAnswerUnsaid(w) : undefined).find(Boolean);
+  if (unsaid) return { is: "refused", why: unsaid };
   try {
     const { ports } = await kit();
     const now = await ports.clock.now();

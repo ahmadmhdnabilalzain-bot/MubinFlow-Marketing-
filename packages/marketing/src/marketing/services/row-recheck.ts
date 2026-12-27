@@ -21,10 +21,27 @@ const notRead: Check = async (store, a) => {
     : `no day of ${platform} has been read since ${start}`;
 };
 
+/** Whether the client's plan (the chosen tier of the newest targets)
+ * still has the platform; true where that cannot be told. */
+async function planned(store: MarketingStoreOps, client: string,
+  platform: string) {
+  const l = await store.list(client, "targets");
+  if (!l.ok) return true;
+  const t = l.records.map((r) => r.record).filter((g) => g.chosen)
+    .sort((a, b) => a.period < b.period ? 1 : -1)[0];
+  return !t || t.tiers.some((x) => x.tier === t.chosen
+    && x.rows.some((r) => r.platform === platform));
+}
+
 const lapse: Check = async (store, a, at) => {
   const [platform, on] = a.subject.split("/");
   const got = await store.get(a.client, "connection", platform!);
-  if (!got.ok) return got.code === "not-found" ? null : UNREAD;
+  if (!got.ok && got.code !== "not-found") return UNREAD;
+  // not linked is not mended, while the plan still needs the platform
+  if (!got.ok || got.record.state !== "linked") {
+    return await planned(store, a.client, platform!)
+      ? `${platform} is not linked` : null;
+  }
   const now = got.record.lapsesOn;
   const soon = day(new Date(Date.parse(at)
     + MARKETING_GRANT_WARNING_DAYS * 86_400_000).toISOString());
@@ -41,8 +58,13 @@ const week: Check = async (store, a) => {
     ? `${measure} on ${platform} is still behind` : null;
 };
 
-/** A post's own result is a fact: it is dealt with once a person has. */
-const post: Check = async () => null;
+/** A post's row is dealt with once the post is out or taken off. */
+const post: Check = async (store, a) => {
+  const got = await store.get(a.client, "post", a.subject);
+  if (!got.ok) return got.code === "not-found" ? null : UNREAD;
+  return ["public", "removed"].includes(got.record.state) ? null
+    : "the post is neither out nor taken off the plan";
+};
 
 const CHECKS: Partial<Record<MarketingAlarm["kind"], Check>> = {
   "days-not-read": notRead, "grant-lapse": lapse, "week-behind": week,

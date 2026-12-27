@@ -33,6 +33,7 @@ import {
   marketingSupportClose as closeAll, marketingSupportDeclared as declared,
   marketingSupportEnd as end,
   marketingSupportNo as no, marketingSupportFinish as finish,
+  marketingSupportUnsay as unsay,
   type MarketingSupportDeclared,
 } from "./support-matter";
 import {
@@ -96,7 +97,10 @@ export async function marketingAnswerSupport(env: Env,
       // unread replies are not no replies: the next pass looks again
       if (!rs.ok) continue;
       const prior = rs.records.map((x) => x.record);
-      if (!await finish(env.store, e)) { out.failed += 1; continue; }
+      if (!await unsay(env.store, e) || !await finish(env.store, e)) {
+        out.failed += 1;
+        continue;
+      }
       // one matter on all its rows: what was declared counts first
       const said = await declared(env.store, e);
       if (no(said)) {

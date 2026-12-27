@@ -226,6 +226,10 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
   const key = marketingAlarmKey({ kind, subject });
   const got = await store.get(client, "alarm", key);
   if (!got.ok) return { ok: false, why: "no such alarm" };
+  // no door keeps words that say nothing as an answer
+  const unsaid = marketingAnswerUnsaid(a.words)
+    ?? (a.forClient ? marketingAnswerUnsaid(a.forClient) : undefined);
+  if (unsaid) return { ok: false, why: unsaid };
   if (kind === "talk-held" && subject.startsWith(MARKETING_DATE_ROW)) {
     return dateAnswer(store, got, at, by, a);
   }
@@ -356,15 +360,6 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     }
     const no = marketingReplyRefusal(got.record, a);
     if (no) return { ok: false, why: no };
-  }
-  // nothing is sent, and no line shown to a client, on words that say
-  // nothing
-  const sends = ["send-draft", "own-reply", "change"]
-    .includes(a.reply?.do ?? "");
-  if (sends || a.forClient !== undefined) {
-    const unsaid = sends && marketingAnswerUnsaid(a.words)
-      || a.forClient !== undefined && marketingAnswerUnsaid(a.forClient);
-    if (unsaid) return { ok: false, why: unsaid };
   }
   // a late line's row ends by the line reaching the client, or a declared
   // no; any other words are noted on it and it stays
