@@ -14,7 +14,7 @@ import { locked } from "./gen-loop-lock.mjs";
 import { HELD_FOR, madeTalk, madeTalkId, NO_MAKE, stopped }
   from "./made-talk.mjs";
 import { shelfOf } from "./gen-loop-shelf.mjs";
-import { alive, askedAt, jobKey, letGo } from "./paid-jobs.mjs";
+import { alive, askedAt, jobKey, letGo, openAtSlot } from "./paid-jobs.mjs";
 import { atPlace, placeUnder } from "./paid-place.mjs";
 import { askerOwes } from "./talk-asker.mjs";
 import { mostMakes } from "./make-count.mjs";
@@ -73,6 +73,15 @@ function refusal(ctx, message, made) {
 const allowed = (ctx) => mostMakes(ctx.record.talks.filter((t) =>
   `${t.id}#`.startsWith(`${madeTalkId(ctx.job)}#`)), MOST_MAKES);
 
+/** A send of this piece's slot that has no known end stops every other
+ * one of the slot: the task's words name a take, never a new purchase
+ * beside an unknown one. */
+function unknownBeside(ctx, n) {
+  const under = (place) => [placeUnder(), place].filter(Boolean).join("/");
+  return openAtSlot(under(`${ctx.ports.folder?.dir ?? ""}:${ctx.job.id}:${
+    ctx.job.place ?? ""}:`), under(placeOf(ctx, n)), ctx.ports.folder?.dir);
+}
+
 /** Counts make `at.n + 1`, then renders it. Null: the vendor never
  * accepted the call, so it is a try and the count is taken back. A make an
  * earlier run counted and never filed (`at.owed`) is not counted again:
@@ -81,6 +90,10 @@ async function attempt(ctx, shelf, at, steps) {
   const entry = { job: ctx.job.id, n: at.n + 1, of: allowed(ctx),
     at: new Date().toISOString() };
   const owed = at.owed === entry.n;
+  if (unknownBeside(ctx, entry.n)) {
+    throw refusal(ctx, "a send for this piece has no known end: nothing "
+      + "else is sent for it until it is released");
+  }
   if (!owed) shelf.count({ ...entry, plan: at.plan });
   // counted before the call: a run that dies in it has spent this make
   const prior = !shelf.take && ctx.part?.waiting?.get();
