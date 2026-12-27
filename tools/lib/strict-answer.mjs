@@ -185,6 +185,18 @@ export function aloneOf(answer) {
   return got.value && !got.beside ? got.value : null;
 }
 
+/** `ask(why)` -> { text }, asked until `read(object)` takes it, saying why
+ * on a later asking. What cannot be read is neither a yes nor a no. */
+export async function askedWhole(ask, read, times = 3) {
+  for (let n = 0; n < times; n += 1) {
+    const reply = await ask(n ? `\n\n${AGAIN}` : '');
+    const got = read(aloneOf(reply.text) ?? {});
+    if (got !== undefined) return { reply, got };
+  }
+  throw Object.assign(new Error(`no answer could be read in ${times} `
+    + 'askings'), { unusable: true });
+}
+
 /** `{"settled": true|false, "words": "..."}` said alone, else null. */
 export function settledOf(answer) {
   const o = aloneOf(answer);

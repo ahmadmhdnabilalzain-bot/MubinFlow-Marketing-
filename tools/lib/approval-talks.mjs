@@ -13,6 +13,7 @@ import { askerCheck, checked } from './talk-seat.mjs';
 import { otherWork } from './talk-second.mjs';
 import { ruledText } from './talk-state.mjs';
 import { printsOf } from './work-print.mjs';
+import { heard, spoken } from './approval-heard.mjs';
 
 const ROOT = new URL('../../', import.meta.url);
 let producers;
@@ -36,15 +37,6 @@ export const waiting = (run) => heldTalks(run.talks, run.artifact)
 /** A seat's reasons as one line; '' where it gave none. */
 export const said = (reasons) => (reasons ?? []).join('; ').trim();
 
-/** No words are silence: the seat is asked three times in all, then the
- * talk is held. Code never gives a seat a view. */
-async function spoken(ask) {
-  for (let n = 0; n < 3; n += 1) {
-    const got = await ask();
-    if (got) return got;
-  }
-  return LATER;
-}
 const log = (t) => (t.turns ?? []).map((x) => ({ seat: x.by, kind: x.kind,
   reasons: [x.text] }));
 
@@ -71,9 +63,9 @@ const specOf = (run, t, over) => ({ id: t.id, channel: t.channel,
   opener: t.asker, answerer: t.to, about: t.question, save: run.save,
   material: () => materialOf(run),
   read: async () => LATER, again: async () => LATER,
-  rule: (now) => run.ask({ kind: 'rule', seat: now.ruler,
-    artifact: run.artifact, positions: log(now) }),
-  have: (who, now) => run.ask({ kind: 'have', seat: who,
+  rule: (now) => heard(run, now, now.ruler, { kind: 'rule',
+    seat: now.ruler, artifact: run.artifact, positions: log(now) }),
+  have: (who, now) => heard(run, now, who, { kind: 'have', seat: who,
     artifact: run.artifact, positions: log(now) }),
   lift: liftSeat(async (seat, task) => asText(seatsOwn(await run.ask({
     kind: 'lift', seat, artifact: run.artifact, task })))),
@@ -176,30 +168,28 @@ const heardFrom = (t, records) => (t.channel === 'approval-consult'
 /** The opener reads the work once more, with the answer before it. */
 async function readingOf(run, t) {
   if (t.id.startsWith('approval-consult:') && t.id.includes(':up:')) {
-    return spoken(async () => {
-      const c = await run.ask({ kind: 'confirm', seat: t.asker,
-        artifact: run.artifact, question: t.question, decision: t.answer });
-      return c?.words?.trim() && c;
-    });
+    return spoken(run, t, t.asker, { kind: 'confirm', seat: t.asker,
+      artifact: run.artifact, question: t.question, decision: t.answer },
+    (c) => c?.words?.trim() && c);
   }
-  return spoken(async () => verdict(await run.ask({ kind: 'review',
-    seat: t.asker, artifact: run.artifact,
-    positions: heardFrom(t, run.records), consults: [], closing: true })));
+  return spoken(run, t, t.asker, { kind: 'review', seat: t.asker,
+    artifact: run.artifact, positions: heardFrom(t, run.records),
+    consults: [], closing: true }, verdict);
 }
 
 /** The opener's own reading of an open talk, asked of its seat. */
 export const readOpen = async (run, t) => judged(run, t,
   await readingOf(run, t));
 
-/** A colleague's words, asked for as long as it is silent. */
-const consulted = (run, t, open) => spoken(async () => said((await run.ask(
-  { kind: 'consult', seat: t.to, asker: t.asker, artifact: run.artifact,
-    question: open, positions: run.records })).reasons));
-
-const answerTo = async (run, t, open) => (t.channel === 'approval-consult'
-  && !t.id.includes(':up:') ? consulted(run, t, open)
-  : (await run.ask({ kind: 'answer', seat: t.to, asker: t.asker,
-    artifact: run.artifact, question: open })).words);
+const answerTo = (run, t, open) => (t.channel === 'approval-consult'
+  && !t.id.includes(':up:')
+  // a colleague's words are its reasons
+  ? spoken(run, t, t.to, { kind: 'consult', seat: t.to, asker: t.asker,
+    artifact: run.artifact, question: open, positions: run.records },
+  (r) => said(r?.reasons))
+  : spoken(run, t, t.to, { kind: 'answer', seat: t.to, asker: t.asker,
+    artifact: run.artifact, question: open },
+  (r) => String(r?.words ?? '').trim()));
 
 /** An open talk is answered by its answerer's own call; a silent one
  * holds or refuses it, and nothing is written for it. */
@@ -209,10 +199,10 @@ export async function answerOpen(run, t) {
 }
 
 /** The asker's reading of the piece the maker changed. */
-const changed = async (run, t) => JSON.stringify(verdict(await run.ask({
-  kind: 'review', seat: t.asker, artifact: run.artifact,
-  positions: [...run.records, ...log(t)], consults: [],
-  closing: true })) ?? null);
+const changed = async (run, t) => JSON.stringify(verdict(await heard(run, t,
+  t.asker, { kind: 'review', seat: t.asker, artifact: run.artifact,
+    positions: [...run.records, ...log(t)], consults: [],
+    closing: true })) || null);
 
 const shas = (prints) => (prints ?? []).map((p) => p.sha).join();
 
@@ -239,16 +229,16 @@ export function actOn(run, t) {
   const maker = run.maker ?? t.to;
   const act = onNewWork(run.work, async (order, now) => {
     await run.rework(run.artifact, [order], t.asker);
-    const got = await spoken(async () => {
-      const r = await run.ask({ kind: 'answer', ruling: true, seat: maker,
-        asker: t.asker, artifact: run.artifact, question: order });
+    const got = await spoken(run, now, maker, { kind: 'answer',
+      ruling: true, seat: maker, asker: t.asker, artifact: run.artifact,
+      question: order }, (r) => {
       const words = String(r?.words ?? '').trim();
       return typeof r?.confirmed === 'boolean' && words
         && { confirmed: r.confirmed, words };
     });
     done = got?.confirmed === true;
     // words are filed under who said them, never under the answerer
-    if (maker === t.to || !got) return got?.words ?? '';
+    if (maker === t.to || !got.words) return got.words ?? '';
     now.turns.push({ by: maker, kind: 'answer', text: got.words,
       at: run.now() });
     return '';
@@ -287,7 +277,7 @@ export async function finishTalks(run) {
       await actOn(run, t);
       continue;
     }
-    await step(run, t, { again: (open) => answerTo(run, t, open),
+    await step(run, t, { again: (open, now) => answerTo(run, now, open),
       act: LATER_ACT,
       read: async () => {
         const read = () => readingOf(run, run.open(t.id));

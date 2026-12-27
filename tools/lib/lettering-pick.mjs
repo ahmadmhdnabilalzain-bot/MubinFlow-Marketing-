@@ -108,6 +108,8 @@ async function judged(run, { judge, talks, save, up, made }) {
   const look = async () => {
     const verdict = await judge({ name, svg: now.made.svg,
       change: now.change, symbol });
+    // no words: asked once more, then held on the talk's row
+    if (verdict?.unread) return { settled: false, words: '' };
     const settled = verdict?.ok === true;
     // the judge's reasons, else its whole reply: never a line of ours
     const why = (verdict?.reasons ?? []).join('; ') || verdict?.said;

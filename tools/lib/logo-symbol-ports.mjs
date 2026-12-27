@@ -5,7 +5,7 @@
 // (4ty). Every call is under the order's job and its usage gateway.
 // While judging or picture making is held the port refuses: nothing
 // answers in its place. `d` replaces the network seams (tests).
-import { aloneOf } from './strict-answer.mjs';
+import { aloneOf, askedWhole } from './strict-answer.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { refileRecord } from './prompt-record.mjs';
 import { atPiece } from './paid-place.mjs';
@@ -69,15 +69,17 @@ async function made(ctx, spec, step, role, ports = {}) {
 /** The judge's answer, where it gave one. */
 export const symbolSaid = (text) => aloneOf(text);
 
-/** A reply with no clear verdict is a refusal. */
+const VERDICT = (o) => (['approve', 'reject'].includes(o.verdict) ? o
+  : undefined);
+
+/** Only a whole verdict is one; else asked again, never a refusal. */
 export const judgePort = (ctx) => async ({ idea, rubric }) => {
-  const r = await seat(ctx, 'logo-symbol-idea', 'creative-director', {
-    model: loopConfig().models.review, step: 'review', system: rubric,
-    task: `The symbol idea:\n${JSON.stringify(idea)}\n\nReply with JSON `
-      + 'only: {"verdict":"approve"|"reject","reasons":["..."]}' });
-  const got = symbolSaid(r.text);
-  return got?.verdict === 'approve' || got?.verdict === 'reject' ? got
-    : { verdict: 'reject', reasons: ['the judge gave no clear verdict'] };
+  const task = `The symbol idea:\n${JSON.stringify(idea)}\n\nReply with `
+    + 'JSON only: {"verdict":"approve"|"reject","reasons":["..."]}';
+  return (await askedWhole((why) => seat(ctx, 'logo-symbol-idea',
+    'creative-director', { model: loopConfig().models.review,
+      step: 'review', system: rubric, task: `${task}${why}` }),
+  VERDICT)).got;
 };
 
 /** The letters seen in a picture; an unclear reply is an error. */
@@ -176,19 +178,23 @@ export const letterPort = (ctx) => async (
       id: `${ctx.job}:lettering:${face}:${n += 1}` }, 'logo-lettering-pick',
     'graphic-designer')).content,
     judge: async ({ svg, change, symbol: beside }) => {
-      const r = await seat(ctx, 'logo-lettering', 'creative-director', {
-        model: review, step: 'review', system,
-        task: `The name "${name}" drawn as lettering with one change: `
-          + `${change.what}. ${beside ? 'The symbol stands beside it: judge '
-            + 'the two as one drawing. ' : ''}Does it read at once, look `
-          + 'drawn with care and belong to the name? Reply with JSON only: '
-          + '{"verdict":'
-          + '"approve"|"reject","reasons":["..."]}. reasons: why, in your '
-          + 'own words, on either verdict.',
-        files: [await pictured('lettering.png', svg, beside)] });
-      const got = symbolSaid(r.text);
-      return { ok: got?.verdict === 'approve',
-        reasons: got?.reasons ?? [], said: r.text.trim() };
+      const task = `The name "${name}" drawn as lettering with one change: `
+        + `${change.what}. ${beside ? 'The symbol stands beside it: judge '
+          + 'the two as one drawing. ' : ''}Does it read at once, look `
+        + 'drawn with care and belong to the name? Reply with JSON only: '
+        + '{"verdict":"approve"|"reject","reasons":["..."]}. reasons: why, '
+        + 'in your own words, on either verdict.';
+      const drawn = await pictured('lettering.png', svg, beside);
+      // unread is neither: the talk then holds on its row, as for silence
+      return askedWhole((why) => seat(ctx, 'logo-lettering',
+        'creative-director', { model: review, step: 'review', system,
+          task: `${task}${why}`, files: [drawn] }), VERDICT, 2)
+        .then(({ reply, got }) => ({ ok: got.verdict === 'approve',
+          reasons: got.reasons ?? [], said: reply.text.trim() }))
+        .catch((e) => {
+          if (!e.unusable) throw e;
+          return { unread: true };
+        });
     } });
 };
 

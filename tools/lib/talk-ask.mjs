@@ -49,7 +49,11 @@ export async function askOrSilent(t, who, ask, read, save) {
   const got = await askUntil(t, who, async () => {
     try { return await ask(); } catch { return ''; }
   }, read, save);
-  if (got !== undefined) return got;
+  return got !== undefined ? got : heldSilent(t, who, save);
+}
+
+/** Files `who`'s silence as a fact, so the talk is held: LATER. */
+export async function heldSilent(t, who, save) {
   t.turns.push({ by: who, kind: 'event', text: `${who} gave no words.`,
     at: new Date().toISOString(), refusal: true, silent: true });
   await save?.();
