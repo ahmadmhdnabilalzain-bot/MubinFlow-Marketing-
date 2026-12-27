@@ -205,8 +205,13 @@ Paths the app writes and reads (set to a persistent disk):
   written by **one machine at a time**: never two hosts on one volume,
   and never a second copy of it in use. The compose file names the
   volume `jobs`.
-- `MARKETING_BUILDS_DIR`, `MARKETING_ZIPS_DIR`,
-  `MARKETING_SERVICE_FOLDER`, `MARKETING_PUSH_FILE`, `MF_REPO_ROOT`,
+- `MARKETING_ZIPS_DIR` and `MARKETING_BUILDS_DIR`: the delivered zips
+  and the built sites. One program writes them and another reads them, so
+  both take the same absolute path; nothing is guessed where it is unset.
+  **ready**: the start script sets `/var/lib/marketing/zips` and
+  `/var/lib/marketing/builds` and does not start on a folder it cannot
+  write; mount a volume on each and back them up with the database.
+- `MARKETING_SERVICE_FOLDER`, `MARKETING_PUSH_FILE`, `MF_REPO_ROOT`,
   `MARKETING_OPERATOR_CLIENT`. **missing**: choose the folders.
 - `MARKETING_PAID_JOBS`: the record of paid renders not yet collected,
   so none is bought twice after a deploy. **ready**: the image sets it to

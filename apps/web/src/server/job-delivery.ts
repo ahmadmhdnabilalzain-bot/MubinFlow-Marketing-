@@ -2,8 +2,9 @@
 // what the client's job page shows and what its acts do. The rules
 // are the packages' own functions; this file only reads the book and
 // the Store and hands them over. Loaded by file address (load.ts).
+import { keptFolder }
+  from "@payroll/marketing-worker-service/kept-folder";
 import { tooLong } from "@payroll/marketing-client-api/limits";
-import path from "node:path";
 import {
   marketingAdjustmentAsked, marketingBuildFactsOf, marketingPeriodAt,
   marketingKeptAll, marketingUnreadTell,
@@ -59,8 +60,7 @@ const operatorClient = () => process.env["MARKETING_OPERATOR_CLIENT"]
 
 /** The folder the deploy step writes a job's built files to. */
 export const buildName = (job: string) => job.toLowerCase();
-const buildsRoot = () => process.env["MARKETING_BUILDS_DIR"]
-  ?? path.join(process.cwd(), "builds");
+const buildsRoot = () => keptFolder("MARKETING_BUILDS_DIR");
 
 /** What connecting a domain needs from the host: the site host's
  * records and our operations address; null when they are not set. */

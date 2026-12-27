@@ -3,6 +3,8 @@
 // build-match.mjs), read from the order's own record. The client is
 // told only that our checks are not finished; the reason is logged for
 // our team.
+import { keptFolder }
+  from "@payroll/marketing-worker-service/kept-folder";
 import { untilFree } from "../../../../tools/lib/file-lock.mjs";
 import fs from "node:fs";
 import path from "node:path";
@@ -90,8 +92,7 @@ async function readFor(g: Gate, k: HostKit, client: string,
       + "compare the build with");
   }
   // the same folder the job page deploys from (job-delivery.ts)
-  const copy = g.deliveredCopy(job, process.env["MARKETING_BUILDS_DIR"]
-    ?? path.join(process.cwd(), "builds"));
+  const copy = g.deliveredCopy(job, keptFolder("MARKETING_BUILDS_DIR"));
   return { file, order, pictured, copy };
 }
 

@@ -1,4 +1,6 @@
 import { configDefaults, defineConfig } from "vitest/config";
+import { keptFolders }
+  from "../../tools/lib/test-kept-folders.mjs";
 
 // The browser tests each start the application from this folder, and
 // Next allows one development server for a folder: files run in turn.
@@ -12,5 +14,7 @@ export default defineConfig({
     testTimeout: 30_000,
     exclude: [...configDefaults.exclude, ".claude/**"],
     globalSetup: "tests/root-clean.ts",
-    fileParallelism: false },
+    fileParallelism: false,
+    // the folders the server and the web app share
+    env: keptFolders() },
 });

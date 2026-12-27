@@ -2,7 +2,7 @@
 // 4sy): approve it, or send comments for a revision round. The
 // items come in the client's language; nothing here is about us.
 import { getTranslations } from "next-intl/server";
-import { Check, Download } from "lucide-react";
+import { Check } from "lucide-react";
 import { approveSearch, commentSearch } from
   "../../app/client/search-actions";
 import type { SearchView } from "../../server/search-doors-node";
@@ -13,8 +13,8 @@ import { Area } from "./form";
 import { SearchFix } from "./search-fix";
 import { WordGuard }
   from "./word-guard";
-import { withBase } from "../../lib/base-path";
 import { DOT } from "../../lib/format";
+import { DownloadButton } from "./download-button";
 
 type Found = Extract<SearchView, { found: true }>;
 // Arabic needs a roomier line and 14 px at least (the app's standard)
@@ -50,11 +50,8 @@ export async function SearchPreview({ v }: { v: Found }) {
       {v.approvedBy === "silence"
         ? t("approvedBySilence", { hours: v.hours })
         : t("approvedByClient")}</p> : null}
-    {v.pack ? <Button asChild className="w-full leading-relaxed">
-      <a data-testid="search-pack" href={withBase(
-        `/client/messages/pack/${encodeURIComponent(v.id)}`)}>
-        <Download size={18} aria-hidden />{t("downloadPack")}</a>
-    </Button> : null}
+    {v.pack ? <DownloadButton href={
+      `/client/messages/pack/${encodeURIComponent(v.id)}`} /> : null}
     {v.state === "waiting" ? <div className="grid gap-3">
       <form action={approveSearch}>
         <input type="hidden" name="order" value={v.id} />

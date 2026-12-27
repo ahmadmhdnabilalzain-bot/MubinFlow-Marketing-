@@ -58,8 +58,11 @@ const HOST = rows("optional", [
   ["LANGUAGETOOL_PORT", "port of LanguageTool on this machine", "8081"],
   ["ARABIC_CAMEL_AT_ONCE", "Arabic word checks run at once", "1"],
   ["LANGUAGETOOL_HEAP_MB", "memory limit of LanguageTool", "768 MB"],
-  ["MARKETING_BUILDS_DIR", "folder of the built sites",
-    "no live check and no zip delivery"],
+  ["MARKETING_ZIPS_DIR", "folder of the delivery zips; the start script "
+    + "sets /var/lib/marketing/zips", "no delivery can be filed or read"],
+  ["MARKETING_BUILDS_DIR", "folder of the built sites; the start script "
+    + "sets /var/lib/marketing/builds",
+  "no live check and no zip delivery"],
   ["MARKETING_HOST_IP", "address a live site must point at",
     "no live check"],
   ["MARKETING_BRAND_DIR", "folder of the brand files for the makers",
@@ -86,8 +89,6 @@ const HOST = rows("optional", [
   ["MARKETING_WRITING_METHODS", "writing methods switched on",
     "the defaults"],
   ["MARKETING_VIDEO_INFLIGHT", "video renders at once", "the default"],
-  ["MARKETING_ZIPS_DIR", "folder of the delivery zips",
-    "under the run folder"],
   ["MARKETING_OWNER_REPLY_DAYS", "days the owner has to reply to support",
     "the default"],
   ["SUPPORT_FORWARD_TO", "where support entries are forwarded",

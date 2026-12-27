@@ -26,7 +26,7 @@ import {
   from "../social-view";
 import { releaseFacts, releaseTool } from "../release-load";
 import { orderOfJob } from "./mine-concepts";
-import { readZip } from "@payroll/marketing-worker-service";
+import { readZip } from "@payroll/marketing-worker-service/zip-store";
 import { releaseGate } from "../build-gate";
 import { no, seatFor, yes, type Result } from "./common";
 

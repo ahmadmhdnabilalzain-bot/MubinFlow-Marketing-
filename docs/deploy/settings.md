@@ -52,8 +52,10 @@ own (its value); the part that uses it is "not connected" without it.
 - `LANGUAGETOOL_PORT`: port of LanguageTool on this machine. Without it: 8081.
 - `ARABIC_CAMEL_AT_ONCE`: Arabic word checks run at once. Without it: 1.
 - `LANGUAGETOOL_HEAP_MB`: memory limit of LanguageTool. Without it: 768 MB.
-- `MARKETING_BUILDS_DIR`: folder of the built sites. Without it: no live check
-  and no zip delivery.
+- `MARKETING_ZIPS_DIR`: folder of the delivery zips; the start script sets
+  /var/lib/marketing/zips. Without it: no delivery can be filed or read.
+- `MARKETING_BUILDS_DIR`: folder of the built sites; the start script sets
+  /var/lib/marketing/builds. Without it: no live check and no zip delivery.
 - `MARKETING_HOST_IP`: address a live site must point at. Without it: no live
   check.
 - `MARKETING_BRAND_DIR`: folder of the brand files for the makers. Without it:
@@ -81,8 +83,6 @@ own (its value); the part that uses it is "not connected" without it.
 - `MARKETING_WRITING_METHODS`: writing methods switched on. Without it: the
   defaults.
 - `MARKETING_VIDEO_INFLIGHT`: video renders at once. Without it: the default.
-- `MARKETING_ZIPS_DIR`: folder of the delivery zips. Without it: under the run
-  folder.
 - `MARKETING_OWNER_REPLY_DAYS`: days the owner has to reply to support.
   Without it: the default.
 - `SUPPORT_FORWARD_TO`: where support entries are forwarded. Without it:
