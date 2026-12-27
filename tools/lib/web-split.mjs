@@ -17,13 +17,17 @@ export const sri = (buf) => `sha256-${crypto.createHash('sha256')
 export const lateName = (file) => file.replace(/\.js$/, '.late.js');
 
 /** The builder's own record of the runtime bytes it wrote, kept outside
- * every build: nothing handed in with a folder can add to it. */
-const LIST = fileURLToPath(new URL('../../.cache/engine/', import.meta.url));
-const mark = (buf) => path.join(LIST, crypto.createHash('sha256')
+ * every build (nothing handed in with a folder adds to it) and beside the
+ * jobs, so it lives as long as they do: a restart or a deploy keeps it. */
+const REPO = fileURLToPath(new URL('../../', import.meta.url));
+const list = () => (process.env.MF_JOBS_ROOT
+  ? path.resolve(REPO, process.env.MF_JOBS_ROOT, '.engine')
+  : path.join(REPO, '.cache', 'engine'));
+const mark = (buf) => path.join(list(), crypto.createHash('sha256')
   .update(buf).digest('hex'));
 export const builtByUs = (buf) => fs.existsSync(mark(buf));
 function record(...written) {
-  fs.mkdirSync(LIST, { recursive: true });
+  fs.mkdirSync(list(), { recursive: true });
   for (const code of written) fs.writeFileSync(mark(code), '');
 }
 

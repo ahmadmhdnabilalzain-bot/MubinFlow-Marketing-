@@ -2,6 +2,7 @@
 // runtime our builder wrote is known by its bytes, never by its name: the
 // engine's error lines are not claims, a maker's file under any name is.
 import { test } from 'node:test';
+import { execFileSync } from 'node:child_process';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -34,6 +35,25 @@ test('a maker\'s own file is read whatever its name', () => {
   put(dir, 'mf-own.late.js', claim(50));
   assert.deepEqual(codeWords(dir), [claim(50), claim(40)]
     .map((c) => c.slice(11, -2)));
+});
+
+test('the record is kept under the jobs root, across restarts', () => {
+  const jobs = fs.mkdtempSync(path.join(os.tmpdir(), 'jobs-'));
+  const was = process.env.MF_JOBS_ROOT;
+  process.env.MF_JOBS_ROOT = jobs;
+  try {
+    const dir = built();
+    assert.ok(fs.readdirSync(path.join(jobs, '.engine')).length > 0);
+    // another process, as after a restart or a new deploy
+    const got = execFileSync(process.execPath, ['--input-type=module', '-e',
+      `const { codeWords } = await import(${JSON.stringify(new URL(
+        './lib/page-code-words.mjs', import.meta.url).href)});`
+      + `console.log(codeWords(${JSON.stringify(dir)}).length)`]);
+    assert.equal(String(got).trim(), '0');
+  } finally {
+    if (was === undefined) delete process.env.MF_JOBS_ROOT;
+    else process.env.MF_JOBS_ROOT = was;
+  }
 });
 
 test('a list handed in with the build skips nothing', () => {
