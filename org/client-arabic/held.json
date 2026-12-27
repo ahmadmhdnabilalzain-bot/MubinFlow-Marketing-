@@ -1539,6 +1539,9 @@
     "Something on our side is holding your work. We are working on ",
     "it and you do not need to do anything. We will tell you when ",
     "it carries on."
+   ],
+   "carries-on": [
+    "Your work is moving again."
    ]
   },
   "delay": {

@@ -4,10 +4,8 @@
 // client that there is a delay and when to expect the work. No person
 // is asked: nothing is addressed to an operator.
 import { marketingClientLine } from "@payroll/contract";
-import { queueClientMessage } from "./client-messages";
 import { FREES, stoppedMatter } from "./team-matter";
-import { delayKey } from "./stops";
-import { timePhrase } from "./step-times";
+import { delayed } from "./delay-lines";
 import type { JobEnv, JobState } from "./jobs";
 
 export const TRIAGE_SEAT = "operations-manager";
@@ -47,18 +45,13 @@ export async function triage(e: JobEnv, client: string, s: JobState,
     const alt = await e.ports.alternativeRoute?.(client, s.job, s.slot);
     if (alt) alternative = alt.ok ? "recovered" : "failed";
   } catch { alternative = "failed"; }
-  const time = timePhrase(DELAY_MINUTES);
   const rec: TriageRecord = { seat: TRIAGE_SEAT, client, job: s.job,
     slot: s.slot, at, error: s.lastError, alternative,
     expectedMinutes: DELAY_MINUTES };
   await e.records.put("triage", `${client}/${s.job}/${s.slot}`, rec);
   await triageMatter(e, client, s, at);
-  const w = wordsOf(s.job);
-  await queueClientMessage(e, { client, kind: "delay", at,
-    key: await delayKey(e, client, s.job, s.slot),
-    en: marketingClientLine("delay.message-time",
-      { what: w.en, time }).en,
-    ar: marketingClientLine("delay.message-time",
-      { what: w.ar, time }).ar });
+  await delayed(e, client, { job: s.job, slot: s.slot, at,
+    what: wordsOf(s.job), minutes: DELAY_MINUTES,
+    ...(s.nextTryAt ? { nextTry: s.nextTryAt } : { person: true }) });
   return rec;
 }

@@ -2,11 +2,9 @@
 // (LEDGER 4qp): nobody is asked. The stop is kept as a record with the
 // order, the step and why, and one operations mail says so. Nothing has
 // to be answered: the job tries again on its own after a pause.
-import { marketingClientLine } from "@payroll/contract";
 import { queueClientMessage } from "./client-messages";
 import { logError } from "./error-log";
 import { rowsOfOrder } from "./row-order";
-import { timePhrase } from "./step-times";
 import type { JobEnv, JobRan } from "./jobs";
 
 /** Minutes of rest after the third, fourth, fifth and every later
@@ -117,54 +115,4 @@ export async function recordStops(e: JobEnv, client: string,
     await recordStop(e, client, `${r.job}/${day}`, { order, step,
       why: r.why ?? "no reason given", at });
   }
-}
-
-// one matter is one job at one step, whatever day its slot names
-const DAY_IN_SLOT = /:?\d{4}-\d{2}-\d{2}$/;
-type Matter = { n: number; open: boolean };
-const matterAt = (client: string, job: string, slot: string) =>
-  `${client}/${job}/${slot.replace(DAY_IN_SLOT, "")}`;
-
-/** The key the lines of this matter are sent under: each kind once. */
-export async function delayKey(e: JobEnv, client: string, job: string,
-  slot: string): Promise<string> {
-  const rk = matterAt(client, job, slot);
-  const had = await e.records.get<Matter>("delay-matter", rk);
-  const n = had?.n ?? 0;
-  if (!had?.open) {
-    await e.records.put("delay-matter", rk, { n, open: true });
-  }
-  const step = slot.replace(DAY_IN_SLOT, "");
-  return `delay/${job}${step ? `/${step}` : ""}${n ? `#${n}` : ""}`;
-}
-
-/** The step passed: a later fault is a new matter. */
-export async function delayOver(e: JobEnv, client: string, job: string,
-  slot: string): Promise<void> {
-  const rk = matterAt(client, job, slot);
-  const had = await e.records.get<Matter>("delay-matter", rk);
-  if (had?.open) {
-    await e.records.put("delay-matter", rk, { n: had.n + 1, open: false });
-  }
-}
-
-/** Tells the client once, in the store's own line, when we try again. */
-export async function tellDelay(e: JobEnv, client: string, key: string,
-  at: string, id: string, vars: Record<string, string> = {}) {
-  const w = marketingClientLine(id, vars);
-  await queueClientMessage(e, { client, key, kind: "delay", at,
-    en: w.en, ar: w.ar });
-}
-
-/** No try of our own is left on the clock: the one line that stays true,
- * once for the matter, in place of any promise of a next try. */
-export const tellWithTeam = (e: JobEnv, client: string, key: string,
-  at: string) => tellDelay(e, client, `${key}/team`, at,
-  "order.looking-into-it");
-
-/** The first rest failed too: the client hears the truth, once. */
-export async function tellStillTrying(e: JobEnv, client: string,
-  key: string, at: string, what: string) {
-  await tellDelay(e, client, key, at, "delay.still-trying",
-    { what, time: timePhrase(REST_MINUTES[1]) });
 }
