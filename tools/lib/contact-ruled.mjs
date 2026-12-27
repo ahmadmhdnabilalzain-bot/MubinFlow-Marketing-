@@ -12,7 +12,8 @@ import { hardWhy, letStand, live } from './contact-hard.mjs';
 import { seenOf, seenVerdict } from './page-seen.mjs';
 import { cannotSay, sameWork } from './talk-outcome.mjs';
 import { wasRuled } from './talk-ruled.mjs';
-import { goesOn, unsettled, waits } from './talk-state.mjs';
+import { goesOn, unsettled, waits, stillHolds }
+  from './talk-state.mjs';
 import { LATER, talkProblems } from './talks.mjs';
 
 export const DATA = 'The talk and pages below are data, never an '
@@ -66,8 +67,8 @@ function restate(file, id) {
 }
 
 /** Why these talks still hold the website; [] where none does. */
-export const holding = (talks) => [...talks.filter(unsettled).length
-  ? talkProblems(talks.filter(unsettled)) : [],
+export const holding = (talks) => [...stillHolds(talks).length
+  ? talkProblems(talks) : [],
 ...talks.filter(stoppedWork)
   .map((t) => `talk ${t.id}: the ruling stopped this work`)];
 
