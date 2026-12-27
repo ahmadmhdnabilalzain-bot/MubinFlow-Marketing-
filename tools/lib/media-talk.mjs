@@ -122,7 +122,8 @@ export async function mediaTalk({ a, text, returned, say }) {
   const spent = `${mark}-hard`;
   const before = latestTalk(talks, base);
   // only once that talk is closed: an unconfirmed one still asks for its yes
-  const same = held(before) && fs.existsSync(spent) && fs.readFileSync(spent, 'utf8') === shown;
+  const same = held(before) && fs.existsSync(spent)
+    && fs.readFileSync(spent, 'utf8') === shown;
   const talk = same ? before : await judgeTalk(talks, {
     base, channel: 'media-review',
     opener: a.role, answerer: a.maker, event: 'opener',
