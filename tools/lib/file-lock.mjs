@@ -25,6 +25,10 @@ export const WAIT_MS = 30_000;
 /** How long it waits where the holder cannot be asked: long enough to watch
  * a dead one's stamp stand still, so no write fails for a killed server. */
 export const JUDGE_MS = UNASKED_MS + BEAT_MS;
+/** The longest a process that serves others sleeps on a lock: a longer
+ * wait is its caller's, and asynchronous (`untilFree`). */
+export const SERVING_MS = 2_000;
+const serving = () => process.env.MF_LOCKS_SERVING === '1';
 
 const readOr = (file) => {
   try { return fs.readFileSync(file, 'utf8'); } catch (e) {
@@ -260,7 +264,8 @@ export function withFile(file, fn, wait = WAIT_MS) {
   let release;
   for (let ms = 2; !(release = tryLock(lock)); ms = Math.min(ms * 2, 50)) {
     const who = markIn(readOr(lock));
-    const limit = who && !askable(who) ? Math.max(wait, JUDGE_MS) : wait;
+    const judged = who && !askable(who) ? Math.max(wait, JUDGE_MS) : wait;
+    const limit = serving() ? Math.min(wait, SERVING_MS) : judged;
     if (performance.now() - began >= limit) {
       throw Object.assign(new Error(`${file} is held by process ${
         who?.pid ?? 'unknown'}: waited ${limit / 1000}s, `
@@ -278,6 +283,21 @@ export function withFile(file, fn, wait = WAIT_MS) {
   } finally {
     mine.delete(lock);
     release();
+  }
+}
+
+/** `run()`, run again for as long as a lock refuses it, without holding the
+ * process: its lock waits are the only thing retried. `run` must be safe
+ * to run again, as a queued job's step is. */
+export async function untilFree(run, limit = JUDGE_MS + WAIT_MS) {
+  const began = performance.now();
+  for (;;) {
+    try {
+      return await run();
+    } catch (e) {
+      if (!e?.lockWait || performance.now() - began >= limit) throw e;
+    }
+    await new Promise((done) => setTimeout(done, SERVING_MS));
   }
 }
 

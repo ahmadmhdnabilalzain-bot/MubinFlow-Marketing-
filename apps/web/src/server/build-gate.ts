@@ -3,6 +3,7 @@
 // build-match.mjs), read from the order's own record. The client is
 // told only that our checks are not finished; the reason is logged for
 // our team.
+import { untilFree } from "../../../../tools/lib/file-lock.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -129,8 +130,11 @@ export const buildGate = (k: HostKit, client: string, job: string,
 
 /** The refusal of the zip (made or downloaded), or null: the folder must
  * still be the approved one. A refusal is told to our team. */
-export async function releaseGate(k: HostKit, client: string,
-  job: string) {
+/** The gate, run again while a dead server's file lock stands. */
+export const releaseGate = (k: HostKit, client: string, job: string) =>
+  untilFree(() => releaseOnce(k, client, job));
+
+async function releaseOnce(k: HostKit, client: string, job: string) {
   const no = await held(k, client, job, "release", (g, r) =>
     g.releaseProblems(r.order, r.file, r))
     ?? await outdated(k, client, job);
