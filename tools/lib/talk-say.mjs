@@ -87,7 +87,8 @@ export function seatTalk(talks, { say, again, read, rule, save, ...spec }) {
     read: read ?? (async (t, answer) => verdictOf(await say(spec.opener,
       `${DATA} ${FORM.confirm}`, shown(t, spec.shown?.() ?? answer)))),
     rule: rule ?? ruleAndHave(say).rule,
-    have: ruleAndHave(say).have, lift: ruleAndHave(say).lift });
+    have: ruleAndHave(say).have,
+    lift: spec.lift ?? ruleAndHave(say).lift });
 }
 
 /** What one piece of work's talk keeps in a file, written after every

@@ -65,7 +65,9 @@ export async function studyReport({ dir, sheets, task, stills, claude }) {
       report = got.report;
     }),
     ...bossTalk(async (role, step, said, channel) =>
-      (await claude({ task: said, role, channel })).text) });
+      (await claude({ task: said, role, channel })).text),
+    // no made piece: the ruling is the answer
+    lift: 'own' });
   cleared(talk);
   const ruled = talk.turns.some((x) => x.kind === 'ruling');
   // taken up after a stop, a ruled talk ends with no report call made:

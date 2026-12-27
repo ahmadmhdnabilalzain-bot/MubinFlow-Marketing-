@@ -150,7 +150,7 @@ export const readBy = async (say, who, material, channel) => verdictOf(
  * left held throws TalkHeld; `handlesHeld` is a caller's reason for taking
  * it instead, and dealing with it itself. */
 export async function received(talks, { prefix, channel, maker, director,
-  material, say, redo, act, save, handlesHeld }) {
+  material, say, redo, act, save, handlesHeld, lift }) {
   // one ruling buys one redo, and only new material carries it out
   const made = act ?? onNewWork(material, async (order) => {
     await redo(order, true);
@@ -166,7 +166,7 @@ export async function received(talks, { prefix, channel, maker, director,
     act: checked(made, (t, said) => askerCheck(t,
       (task) => say(maker, 'confirm', task, channel),
       { work: material(), said }, save)),
-    ...bossTalk(say) }));
+    ...bossTalk(say), ...(lift && { lift }) }));
   // a caller that handles it keeps the row, not the throw
   if (handlesHeld && unsettled(talk)) talkRow(talk);
   return handlesHeld ? talk : unheld(talk);
