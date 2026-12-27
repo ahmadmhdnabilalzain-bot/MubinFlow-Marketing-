@@ -53,7 +53,8 @@ async function tenDays(t, answer) {
         by: 'clock', clock: true }, seats);
     }
   }
-  return { asked, rows: rows(), talk: talkShelf(dir).get('f1') };
+  return { asked, rows: rows(), talk: talkShelf(dir).get('f1'), order, dir,
+    seats };
 }
 
 test('a seat silent for ten days: one row, asked each day, held',
@@ -75,4 +76,12 @@ test('a silent seat, then taste: the row goes', async (t) => {
   const got = await tenDays(t, { lifted: true, by: ['managing-director',
     'creative-director'], what: ['composition'] });
   assert.deepEqual([got.rows, got.talk.lifted], [[], true]);
+});
+
+test('a person releases the refused talk: the row goes', async (t) => {
+  const got = await tenDays(t, { lifted: false, why: 'a finding is claim' });
+  await releaseRow(got.order, 'INT-x', { matter: got.rows[0].matter,
+    words: 'A new piece follows.', by: 'account-manager' }, got.seats);
+  assert.equal(talkShelf(got.dir).get('f1').back, true);
+  assert.deepEqual(openRows(got.order, 'INT-x'), []);
 });

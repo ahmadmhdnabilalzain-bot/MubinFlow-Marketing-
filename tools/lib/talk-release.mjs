@@ -200,9 +200,12 @@ export function releaseHeld(dir, words, by, matter, clock) {
   return done;
 }
 
-/** The talk `id` as a file the row speaks for has it, where it still
- * keeps its row (talk-ruling.mjs keepsRow). A copy that says it was lifted
- * settles it: a verdict file keeps the talk as it was before. */
+/** How much a copy of a talk says: its turns, then what the two seats said.
+ * A verdict file keeps the talk as it was; its shelf goes on. */
+const says = (t) => t.turns.length * 2 + (t.lifted === undefined ? 0 : 1);
+
+/** The talk `id` as the fullest copy under the row has it, where it still
+ * keeps its row (talk-ruling.mjs keepsRow). */
 function stillShut(dirs, matter, id) {
   const copies = [];
   const has = (v) => {
@@ -216,8 +219,8 @@ function stillShut(dirs, matter, id) {
       // an unreadable file holds its own row
     }
   });
-  return copies.some((t) => t.lifted === true || t.lifted === 'own')
-    ? undefined : copies.find(keepsRow);
+  const full = copies.sort((a, b) => says(b) - says(a))[0];
+  return full && keepsRow(full) ? full : undefined;
 }
 
 const SHUT = 'The release opened no talk.';
