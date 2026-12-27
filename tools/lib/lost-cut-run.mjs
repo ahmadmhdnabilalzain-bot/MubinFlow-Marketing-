@@ -4,9 +4,14 @@
 // manager's go-on to every row and runs, 'run' only runs.
 import fs from 'node:fs';
 import path from 'node:path';
-import './gate-testkit.mjs';
+import { standInRecords } from './guide-gate.mjs';
+import { injectGate, openGate } from './pre-make.mjs';
 import { killAt, real, writes } from './paid-kill-fs.mjs';
 import { fakeFal, submits } from './paid-kill-fal.mjs';
+
+// stand-ins only: the pre-make gate is opened here by name (4tr)
+injectGate(openGate());
+standInRecords(true);
 
 const [root, mode, at] = process.argv.slice(2);
 const work = path.join(root, 'work');
