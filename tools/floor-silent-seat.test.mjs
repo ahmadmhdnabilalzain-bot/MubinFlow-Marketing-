@@ -17,41 +17,62 @@ const talk = { id: 'f1', client: 'c', channel: 'floor-judge',
   answer: 'Keep it.', turns: [turn('creative-director', 'question',
     'Still crowded.'), turn('managing-director', 'ruling', 'Keep it.')] };
 
-test('ten days of a silent seat: one row, asked by the clock, held',
-  async (t) => {
-    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'silent-'));
-    const was = process.env.MF_JOBS_ROOT;
-    process.env.MF_JOBS_ROOT = root;
-    t.after(() => {
-      if (was === undefined) delete process.env.MF_JOBS_ROOT;
-      else process.env.MF_JOBS_ROOT = was;
-      fs.rmSync(root, { recursive: true, force: true });
-    });
-    t.mock.timers.enable({ apis: ['Date'], now: Date.parse(at) });
-    const order = path.join(root, 'INT-x', 'order.json');
-    const dir = path.join(root, 'INT-x', 'verdicts');
-    fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(order, '{"jobNumber":"INT-x"}');
-    const out = path.join(dir, 'v.json');
-    fs.writeFileSync(out, JSON.stringify({ jobNumber: 'INT-x',
-      orderFile: order, talk }));
-    talkShelf(dir).put(talk);
-    let asked = 0;
-    const seats = { lift: async () => { asked += 1;
-      return { waiting: true }; } };
-    const a = { out, job: 'INT-x', kind: 'page', subject: 'home' };
-    await holdRuled(a, talk, seats);
-    const rows = () => openRows(order, 'INT-x')
-      .filter((r) => r.kind === 'held');
-    for (let day = 1; day <= 10; day++) {
-      t.mock.timers.tick(86_400_000);
-      for (const r of rows()) {
-        await releaseRow(order, 'INT-x', { matter: r.matter, words: '',
-          by: 'clock', clock: true }, seats);
-      }
-    }
-    const now = talkShelf(dir).get('f1');
-    assert.equal(rows().length, 1);
-    assert.equal(now.lifted, false);
-    assert.equal(asked, 11, 'the clock asks the silent seat each time');
+/** A floor "stands" one seat leaves unanswered for two days, then `answer`;
+ * ten days of the clock. */
+async function tenDays(t, answer) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'silent-'));
+  const was = process.env.MF_JOBS_ROOT;
+  process.env.MF_JOBS_ROOT = root;
+  t.after(() => {
+    if (was === undefined) delete process.env.MF_JOBS_ROOT;
+    else process.env.MF_JOBS_ROOT = was;
+    fs.rmSync(root, { recursive: true, force: true });
   });
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse(at) });
+  const order = path.join(root, 'INT-x', 'order.json');
+  const dir = path.join(root, 'INT-x', 'verdicts');
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(order, '{"jobNumber":"INT-x"}');
+  const out = path.join(dir, 'v.json');
+  fs.writeFileSync(out, JSON.stringify({ jobNumber: 'INT-x',
+    orderFile: order, talk }));
+  talkShelf(dir).put(structuredClone(talk));
+  let asked = 0;
+  const seats = { lift: async () => {
+    asked += 1;
+    return asked > 2 && answer ? answer : { waiting: true };
+  } };
+  const a = { out, job: 'INT-x', kind: 'page', subject: 'home' };
+  await holdRuled(a, structuredClone(talk), seats);
+  const rows = () => openRows(order, 'INT-x')
+    .filter((r) => r.kind === 'held');
+  for (let day = 1; day <= 10; day++) {
+    t.mock.timers.tick(86_400_000);
+    for (const r of rows()) {
+      await releaseRow(order, 'INT-x', { matter: r.matter, words: '',
+        by: 'clock', clock: true }, seats);
+    }
+  }
+  return { asked, rows: rows(), talk: talkShelf(dir).get('f1') };
+}
+
+test('a seat silent for ten days: one row, asked each day, held',
+  async (t) => {
+    const got = await tenDays(t);
+    assert.deepEqual([got.rows.length, got.talk.lifted, got.asked],
+      [1, false, 11]);
+  });
+
+test('a silent seat, then a hard no: the one row says the refusal',
+  async (t) => {
+    const got = await tenDays(t, { lifted: false, why: 'a finding is claim' });
+    assert.equal(got.rows.length, 1);
+    assert.match(got.rows[0].why, /is held: .*a finding is claim/);
+    assert.equal(got.talk.lifted, false);
+  });
+
+test('a silent seat, then taste: the row goes', async (t) => {
+  const got = await tenDays(t, { lifted: true, by: ['managing-director',
+    'creative-director'], what: ['composition'] });
+  assert.deepEqual([got.rows, got.talk.lifted], [[], true]);
+});

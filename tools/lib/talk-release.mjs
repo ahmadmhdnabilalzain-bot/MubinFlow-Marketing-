@@ -19,7 +19,9 @@ import { talkShelf } from './talk-shelf.mjs';
 import { afterRelease } from './held-join.mjs';
 import { releasePaid as releasePaidFile } from './needed-file.mjs';
 import { heldList, writeList } from './held-list.mjs';
-import { held, reasked, reopen, silent } from './talk-ruling.mjs';
+import { held, keepsRow, reasked, reopen, silent }
+  from './talk-ruling.mjs';
+import { refusedWhy } from './lift-words.mjs';
 import { handedBack, superseded } from './talk-superseded.mjs';
 import { unlifted } from './talk-state.mjs';
 import { keepJson, readKept } from './talks.mjs';
@@ -198,26 +200,44 @@ export function releaseHeld(dir, words, by, matter, clock) {
   return done;
 }
 
-/** True where the talk `id` is still held in a file the row speaks for,
- * a "stands" one seat has not answered among them: its row never goes. */
+/** The talk `id` as a file the row speaks for has it, where it still
+ * keeps its row (talk-ruling.mjs keepsRow). A copy that says it was lifted
+ * settles it: a verdict file keeps the talk as it was before. */
 function stillShut(dirs, matter, id) {
-  const has = (v) => Boolean(v) && typeof v === 'object' && (v.id === id
-    && Array.isArray(v.turns) ? held(v) || Boolean(v.liftWaits)
-    : Object.values(v).some(has));
-  return dirs.flatMap((d) => filesFor(d, matter)).some((file) => {
-    if (!file.endsWith('.json')) return false;
-    try { return has(JSON.parse(fs.readFileSync(file, 'utf8'))); } catch {
-      return false;
+  const copies = [];
+  const has = (v) => {
+    if (!v || typeof v !== 'object') return;
+    if (v.id === id && Array.isArray(v.turns)) copies.push(v);
+    else Object.values(v).forEach(has);
+  };
+  dirs.flatMap((d) => filesFor(d, matter)).forEach((file) => {
+    if (!file.endsWith('.json')) return;
+    try { has(JSON.parse(fs.readFileSync(file, 'utf8'))); } catch {
+      // an unreadable file holds its own row
     }
   });
+  return copies.some((t) => t.lifted === true || t.lifted === 'own')
+    ? undefined : copies.find(keepsRow);
 }
 
 const SHUT = 'The release opened no talk.';
 
-/** The row after a release: kept, saying so, where its talk stayed shut. */
-const rowAfter = (dirs, matter, r) => (r.talk
-  && stillShut(dirs, matter, r.talk) ? { ...r, why: r.why.includes(SHUT)
-    ? r.why : `${r.why} ${SHUT}` } : afterRelease(r));
+/** A kept row as it now reads: a refusal both seats have answered is
+ * written on it, with nothing left for the clock. */
+function shutRow(r, t) {
+  if (!unlifted(t) || t.liftWaits) {
+    return { ...r, why: r.why.includes(SHUT) ? r.why : `${r.why} ${SHUT}` };
+  }
+  const { clock: _, ...row } = r;
+  return { ...row, at: new Date().toISOString(),
+    why: `${r.why.split(' is held: ')[0]} is held: ${refusedWhy(t)}` };
+}
+
+/** The row after a release: the one place that takes away a talk's row. */
+function rowAfter(dirs, matter, r) {
+  const t = r.talk && stillShut(dirs, matter, r.talk);
+  return t ? shutRow(r, t) : afterRelease(r);
+}
 
 /** The talk a floor verdict's row is about, as its shelf has it now. */
 const floorTalk = (verdict) => talkShelf(path.dirname(verdict))
