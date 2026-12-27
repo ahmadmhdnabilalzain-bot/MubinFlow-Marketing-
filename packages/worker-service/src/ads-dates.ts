@@ -16,7 +16,7 @@ const byHand = (d: AdsDates, why: string) => `Set its first day ${
   + `that same day. ${why}`;
 
 /** Asks a person to set these days, and keeps which were asked. */
-async function ask(r: AdsRun, place: string, d: AdsDates, why: string) {
+async function askPerson(r: AdsRun, place: string, d: AdsDates, why: string) {
   askOf(r, place).dates = d;
   await noAnswer(r, place, byHand(d, why), true);
 }
@@ -52,7 +52,7 @@ export async function fullDays(r: AdsRun, pp: AdsPlatformPlan,
       return true;
     }
     askOf(r, place).n += 1;
-    await ask(r, place, d, may === "goOn"
+    await askPerson(r, place, d, may === "goOn"
       ? "The days asked before have passed." : "No door moves them.");
     return false;
   }
@@ -65,6 +65,6 @@ export async function fullDays(r: AdsRun, pp: AdsPlatformPlan,
     return true;
   }
   const why = got.ok ? "The platform reads other days back." : got.why;
-  await ask(r, place, d, why);
+  await askPerson(r, place, d, why);
   return false;
 }
