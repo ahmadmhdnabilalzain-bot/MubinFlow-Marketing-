@@ -16,10 +16,10 @@ const HELD = { ok: false, code: 'not-connected', message: 'page review: '
 
 /** `role`'s answer read by `read`, asked at once up to ASKINGS times; else
  * { silent: true }: a call that fails or says nothing readable is none. */
-export async function answered(ask, role, read, q) {
+export async function answered(ask, role, read, { pieceId, ...q }) {
   for (let n = 0; n < ASKINGS; n += 1) {
     try {
-      const { text } = await ask(role, q);
+      const { text } = await ask(role, { ...q, pieceId });
       if (readSaid(text, { key: 'met' }).kind !== 'unreadable') {
         return read(text);
       }
