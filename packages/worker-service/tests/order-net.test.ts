@@ -268,5 +268,25 @@ describe("what counts as cared for", () => {
       await r.day(41);
       expect(await r.open()).toHaveLength(0);
     });
+
+  it("finds a launched order by its job number too", async () => {
+    for (const kind of ["website-order", "logo-order", "social-order",
+      "search-order", "ads-order", "schedule-order", "logo-order-file"]) {
+      const r = rig();
+      const lists: Record<string, object[]> = {
+        "signup-order": [{ id: "ord_1", state: "paid", paidAt: at(0) }],
+        job: [{ number: "C-0001-J001", order: "ord_1" }] };
+      const real = r.store.list.bind(r.store);
+      Object.assign(r.store, { list: async (c: string, k: string,
+        f?: never) => lists[k] ? { ok: true, records: lists[k]!.map(
+        (record) => ({ record, version: 1 })) }
+        : real(c, k as never, f) });
+      await r.records.put(kind, `${C}/C-0001-J001`, { step: "pick",
+        since: at(0), done: true });
+      await r.day(0.2);
+      await r.day(2);
+      expect(await r.rows(), kind).toHaveLength(0);
+    }
+  });
 });
 

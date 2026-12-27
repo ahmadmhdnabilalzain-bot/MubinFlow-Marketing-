@@ -226,6 +226,15 @@ async function one(e: JobEnv, client: string, order: string,
 
 const RECORDS = [...Object.keys(ORDER_KINDS), "logo-order-file"];
 
+/** The one answer to "what is this order called": its sign-up id, and the
+ * number of each job opened for it (a website's and a logo's records and
+ * jobs are filed by job number). */
+export const orderIds = (order: string,
+  jobs: readonly { record: { number: string;
+    order?: string | undefined } }[]) =>
+  [order, ...jobs.filter((j) => j.record.order === order)
+    .map((j) => j.record.number)];
+
 /** A paid order no machine has begun an hour after its payment. */
 async function unbegun(e: JobEnv, client: string, at: string) {
   const store = e.host.ports.store, now = Date.parse(at);
@@ -236,16 +245,25 @@ async function unbegun(e: JobEnv, client: string, at: string) {
   for (const { record: o } of paid.records) {
     if (o.state !== "paid" || !o.paidAt
       || now - Date.parse(o.paidAt) < HOUR) continue;
-    let begun = states.some((s) => s.value.job.endsWith(`:${o.id}`));
+    const ids = orderIds(o.id, jobs.records);
+    let begun = states.some((s) => ids.some((id) =>
+      s.value.job.endsWith(`:${id}`)));
     for (const c of RECORDS) {
-      begun ||= await e.records.get(c, `${client}/${o.id}`) !== undefined;
+      for (const id of ids) {
+        begun ||= await e.records.get(c, `${client}/${id}`) !== undefined;
+      }
     }
-    if (begun) continue;
+    if (begun) {
+      // a row filed before its machine began is over
+      await marketingHeldOver(store, client, rowOf(o.id),
+        "a machine has begun it", at);
+      continue;
+    }
     const got = await asked(e, client, o.id, now);
     // a row that names the order by its job number asks of it too
     let told = false;
-    for (const j of jobs.records.filter((x) => x.record.order === o.id)) {
-      told ||= (await asked(e, client, j.record.number, now))?.cared ?? true;
+    for (const id of ids.slice(1)) {
+      told ||= (await asked(e, client, id, now))?.cared ?? true;
     }
     if (got === null || got.cared || told) continue;
     const [row] = got.own;

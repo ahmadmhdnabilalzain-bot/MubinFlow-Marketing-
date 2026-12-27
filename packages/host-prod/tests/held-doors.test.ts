@@ -88,5 +88,30 @@ describe("the doors of what was given up", () => {
       expect(await state()).toBe("held");
       expect(await r.rows(CLIENT)).toHaveLength(0);
     });
+
+  it("held again, the round goes on: an old press wakes nothing",
+    async () => {
+      const r = await rig();
+      await r.h.queue.enqueue({ client: CLIENT, kind: "agent-run",
+        key: "k4", payload: {} });
+      const hold = () => r.db.query("update queue_units set state = "
+        + "'held', held_reason = 'no seat' where unique_key = 'k4'");
+      const state = async () => (await r.db.query("select state from "
+        + "queue_units where unique_key = 'k4'")).rows[0]!.state;
+      for (const round of [0, 1]) {
+        await hold();
+        await heldDoors(r.h);
+        const [said] = await r.answer(CLIENT, { goOn: true, round });
+        expect(said, `round ${round}`).toEqual({ ok: true });
+        await heldDoors(r.h);
+        expect(await state()).toBe("queued");
+      }
+      await hold();
+      await heldDoors(r.h);
+      const [old] = await r.answer(CLIENT, { goOn: true, round: 0 });
+      expect(old!.ok).toBe(false);
+      await heldDoors(r.h);
+      expect(await state()).toBe("held");
+    });
 });
 

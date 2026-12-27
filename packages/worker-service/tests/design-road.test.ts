@@ -1,69 +1,70 @@
-// The social order's own job with the real picture and finish steps: a
-// design that fails once is tried again and goes out designed, once; one
-// that always fails is held with one matter, and nothing plain is sent.
+// The social order's own job on the real seams, three designed posts: one
+// design that always fails holds its own piece alone, and nothing plain is
+// sent for it; one that fails once goes out designed.
 import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 // @ts-expect-error the tool has no types
-import { pictureSteps } from "../../../tools/lib/social-order-picture.mjs";
+import { socialSeams } from "../../../tools/lib/social-approved-seams.mjs";
 // @ts-expect-error the tool has no types
-import { finishPost } from "../../../tools/lib/social-order-design.mjs";
-import { piece, rig, stub } from "./social-order-kit";
+import { standInTalk } from "../../../tools/lib/social-talk-standin.mjs";
+// @ts-expect-error the tool has no types
+import { standInArabic } from "../../../tools/lib/social-arabic.mjs";
+// @ts-expect-error the tool has no types
+import { SEAT_YES } from "../../../tools/lib/seat-yes.mjs";
+// @ts-expect-error the tool has no types
+import { standInPng } from "../../../tools/lib/social-pictures.mjs";
+import { notWhole } from "../src/social-whole";
 
-function road(fails: number) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "design-road-"));
-  const s = stub({}, { count: 1 });
-  let draws = 0;
-  const draw = async ({ id }: { id: string }) => {
-    draws += 1;
-    if (draws <= fails) return { ok: false, reasons: ["no browser"] };
+const copy = { en: { headline: "Fresh bread every morning",
+  kicker: "Dubai", cta: "Visit us" }, ar: { headline: "خبز طازج كل صباح",
+  kicker: "دبي", cta: "زورونا" } };
+const post = (view: string) => ({ kind: "post", platform: "instagram",
+  day: "2026-12-28", design: { family: "poster", shape: "4:5", copy },
+  picture: `Loaves on marble, ${view}`, caption: {
+    en: "Fresh bread every morning.", ar: "نخبز لكم كل صباح." } });
+
+async function made(fails: (id: string, nth: number) => boolean) {
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), "design-road-"));
+  const tries: Record<string, number> = {};
+  const draw = async ({ id, dir }: { id: string; dir: string }) => {
+    const nth = tries[id] = (tries[id] ?? 0) + 1;
+    if (fails(id, nth)) return { ok: false, reasons: ["no browser"] };
     fs.writeFileSync(path.join(dir, `${id}-designed.png`), "designed");
     return { ok: true, files: [`${id}-designed.png`], design: {} };
   };
-  const steps = pictureSteps({ dir: () => dir, standIns: true,
-    make: async () => ({ bytes: Buffer.from("plain"), standIn: true }),
-    finish: async (_c: unknown, _o: unknown, id: string, w: object,
-      r: object) => finishPost({ id, w, r, dir, draw }) });
-  const made: string[][] = [];
-  s.ports.makeSet = async () => {
-    try {
-      const got = await steps.pictured("c", "o1", "p1",
-        { kind: "post", picture: "a loaf", design: {} });
-      made.push(got.files);
-      return { ok: true, pieces: [{ ...piece("p1"), files: got.files }] };
-    } catch (e) {
-      return { ok: false, message: String((e as Error).message) };
-    }
-  };
-  const r = rig(s);
-  const run = async (hours: number) => {
-    for (let h = 0; h < hours; h += 1) { await r.tick(); r.hours(1); }
-  };
-  const queue = async () => (await r.rec.list<{ status: string }>(
-    "senior-queue")).filter((x) => x.value.status === "open");
-  return { run, r, made, queue, dir, draws: () => draws };
+  const seams = socialSeams({ talkAsk: standInTalk, arabicGate:
+    standInArabic, base, platform: "instagram", draw, proof: true,
+  pictures: async () => ({ bytes: standInPng(), standIn: false }),
+  jobsRoot: path.join(base, "jobs"), job: () => "INT-social-o1",
+  agents: { write: async () => [post("from above"), post("close"),
+    post("by a window")],
+    repair: async (_b: unknown, p: unknown) => p,
+    revise: async (_b: unknown, p: unknown) => p,
+    seat: async () => SEAT_YES },
+  briefOf: async () => ({ languages: ["en", "ar"], business: "K",
+    sector: "bakery", offer: "bread", goals: "orders", tone: "warm" }) });
+  const set = await seams.makeSet("c", "o1", 3, "2026-12-21T08:00:00Z");
+  expect(set.ok, set.message).toBe(true);
+  return { pieces: set.pieces as never[] as { id: string; files: string[];
+    standIn: boolean; form?: string }[], tries };
 }
 
-describe("a design that fails, on the order's own job", () => {
-  it("fails once: the designed picture goes out, once", async () => {
-    const t = road(1);
-    await t.run(48);
-    expect(t.made).toEqual([["p1-designed.png"]]);
-    const rec = await t.r.state();
-    expect(rec.pieces[0].files).toEqual(["p1-designed.png"]);
-    expect(await t.queue()).toHaveLength(0);
+describe("a design that fails", () => {
+  it("always: that piece alone is held, the others are made", async () => {
+    const { pieces, tries } = await made((id) => id === "p1");
+    expect(pieces.map((p) => p.files)).toEqual([[], ["p2-designed.png"],
+      ["p3-designed.png"]]);
+    expect(notWhole(pieces[0] as never)).toContain("design asked for");
+    expect(notWhole(pieces[1] as never)).toBeNull();
+    expect(tries.p1).toBe(3);
   }, 60_000);
 
-  it("fails for ever: held, one matter, nothing plain goes out",
-    async () => {
-      const t = road(1e9);
-      await t.run(24 * 40);
-      expect(t.made).toEqual([]);
-      expect((await t.r.state()).pieces).toEqual([]);
-      expect(await t.queue()).toHaveLength(1);
-      expect(t.draws()).toBeGreaterThan(2);
-      const sent = await t.r.msgs();
-      expect(sent.filter((m) => m.kind === "preview")).toEqual([]);
-    }, 120_000);
+  it("once: it is tried again and goes out designed", async () => {
+    const { pieces, tries } = await made((id, nth) => nth === 1);
+    expect(pieces.map((p) => p.files[0])).toEqual(["p1-designed.png",
+      "p2-designed.png", "p3-designed.png"]);
+    expect(tries.p1).toBe(2);
+  }, 60_000);
 });

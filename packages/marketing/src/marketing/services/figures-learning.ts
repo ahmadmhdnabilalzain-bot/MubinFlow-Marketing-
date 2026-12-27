@@ -119,8 +119,10 @@ export const marketingDeclaredRow = (subject: string) =>
 const partRow = (subject: string) => / part-missing\//.test(subject);
 
 /** How often the row was answered and came back: the round a go-on names. */
-export const marketingRound = (a: Pick<MarketingAlarm, "history">) =>
-  (a.history ?? []).filter((h) => h.answer && !h.closedAt).length;
+export const marketingRound = (a: Pick<MarketingAlarm, "history">
+  & { subject?: string }) => (a.history ?? []).filter((h) => h.answer
+  // a machine's row counts per matter: closed rounds too, never back to 0
+  && (!h.closedAt || doorRow(a.subject ?? ""))).length;
 
 /** What an answer for a row already answered is told: the row open now,
  * of the same matter, where there is one. */

@@ -95,6 +95,16 @@ export async function scriptPiece(c, o, id, w, keep) {
 }
 
 // the month as planned: statics and carousels made whole, a video as
+const DESIGN_FAILED = /^the design asked for failed/;
+/** A design that failed is tried again twice; its picture is kept, so a
+ * retry buys nothing. */
+async function drawn(make, tries = 3) {
+  try { return await make(); } catch (e) {
+    if (tries <= 1 || !DESIGN_FAILED.test(e.message)) throw e;
+    return drawn(make, tries - 1);
+  }
+}
+
 // its script only
 async function month(k, c, o, n, at, firstDay, mix) {
   const { made, people, win } = await k.writeMonth(c, o, n, at, firstDay,
@@ -106,7 +116,15 @@ async function month(k, c, o, n, at, firstDay, mix) {
     await k.keep(c, o, id, w);
     if (w.unmade) return { ...k.asPiece(id, w, { standIn: false },
       undefined), files: [], hook: hookOf(w) };
-    const r = await k.picture(c, o, id, w, people[i]);
+    let r;
+    try {
+      r = await drawn(() => k.picture(c, o, id, w, people[i]));
+    } catch (e) {
+      if (!DESIGN_FAILED.test(e.message)) throw e;
+      // it holds this piece alone: the others are made and shown
+      return { ...k.asPiece(id, w, { standIn: false, files: [] }),
+        design: { failed: e.message }, hook: hookOf(w) };
+    }
     await k.samePicture(c, o, id);
     return { ...k.asPiece(id, w, r, undefined), hook: hookOf(w) };
   });
