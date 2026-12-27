@@ -1,13 +1,13 @@
 # The owner's orders, point by point
 
-LEDGER 5ds. Updated 2026-12-27T22:06Z by the lead. Each point has four marks, in
+LEDGER 5ds. Updated 2026-12-27T22:24Z by the lead. Each point has four marks, in
 this order: in the code, tested, nothing goes against it, on main and green.
 
 - `y` confirmed by the lead's own check, with file, test and search,
 - `o` passed on its own version by a worker's or GitHub's check,
 - `-` not yet.
 
-The owner's live page is made from this file every 30 minutes. A new order
+The owner's live page is made from this file when a line changes. A new order
 is added here the moment it comes.
 
 ## 1 Task 1: the 23 agents
@@ -40,9 +40,9 @@ is added here the moment it comes.
 - **2.5** The old way is removed or replaced fully
   `----` All 23 agents read whole; the old lines found are being removed
 - **2.6** Proof before the merge and again on main
-  `----` Step 1: both proofs passed on main, GitHub's 48 of 48; step 2 open
+  `----` Step 1 proven on main, 48 of 48; step 2: last checks run
 - **2.7** Merge 2 goes to main in two steps (your word, 26 December)
-  `----` Step 1 on main and proven; step 2: 7 parts joined, 28 in work
+  `----` Step 1 on main and proven; step 2 joined, in its last checks
 
 ## 3 Why an order stops, and how it never does
 
@@ -97,15 +97,15 @@ is added here the moment it comes.
 - **5.1** Exactly five services, nothing else in the code
   `yo--` I ran it: 74 of 75 checks pass; dead lines out, not joined yet
 - **5.2** Letterhead and presentation are in service 2
-  `yyy-` Checked by me on the saved version; on main, check running
+  `yyyy` On main, in the logo service; main is green
 - **5.3** Social media packages of 12 and 24 a month
-  `yyy-` Checked by me: 3 or 6 of each kind; no 16 or 30 left
+  `yyyy` On main: 12 and 24, 3 or 6 of each kind; main is green
 - **5.4** Paid ads on all platforms, Meta added
-  `yyy-` Checked by me: eight platforms, Meta first; on main, check running
+  `yyyy` On main: eight platforms, Meta first; main is green
 - **5.5** No Pinterest ads
-  `yyy-` Checked by me: not one of the ad platforms; on main, check running
+  `yyyy` On main: not one of the ad platforms; main is green
 - **5.6** No email marketing, no email campaigns, no billboards
-  `yyy-` Checked by me: none in product or agents; on main, check running
+  `yyyy` On main: none offered anywhere; main is green
 - **5.7** Proved by the code only, no service is tested
   `y---` My own run is by code and tests only; no service was started
 - **5.8** Proof before the merge and again on main
@@ -215,7 +215,7 @@ is added here the moment it comes.
 - **9.5** No agent can meet an old way in a later test
   `----` The 23 agents' instructions are being read whole
 - **9.6** Each point confirmed and proved to you
-  `----` This list, updated every 30 minutes
+  `----` This list; a line changes only when its proof does
 - **9.7** No answer or work goes against what you decided
   `----` Checked before each merge
 - **9.8** Old paused work is kept, never touched, never joined
