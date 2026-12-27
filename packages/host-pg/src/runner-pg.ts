@@ -49,6 +49,25 @@ export function pgRunner(pool: PgPoolLike): SqlRunner {
   };
 }
 
+/** A connection the database drops (a restart) says so on its
+ * connection and on the pool; unheard, either ends the process. It is
+ * said loudly, once: the pool drops the connection, the call that used
+ * it fails, and the next call connects again. */
+function heard(pool: {
+  on(event: string, hear: (x: any) => void): unknown;
+}): void {
+  const said = new WeakSet<Error>();
+  const lost = (e: Error) => {
+    if (said.has(e)) return;
+    said.add(e);
+    console.error(`[database] connection lost: ${e.message}; `
+      + "the next call connects again");
+  };
+  pool.on("error", lost);
+  pool.on("connect", (c: { on(e: string, f: typeof lost): unknown }) =>
+    c.on("error", lost));
+}
+
 /** Opens a pool on a connection string taken from the environment.
  * `searchPath` puts every connection in one schema (the live proof
  * gives each test its own). The pool needs two connections at least:
@@ -56,7 +75,9 @@ export function pgRunner(pool: PgPoolLike): SqlRunner {
 export async function connectPg(connectionString: string,
   o: { max?: number; searchPath?: string } = {}): Promise<SqlRunner> {
   const { default: pg } = await import("pg");
-  return pgRunner(new pg.Pool({ connectionString, max: o.max ?? 10,
+  const pool = new pg.Pool({ connectionString, max: o.max ?? 10,
     ...(o.searchPath ? { options: `-c search_path=${o.searchPath}` } : {}),
-  }) as unknown as PgPoolLike);
+  });
+  heard(pool);
+  return pgRunner(pool as unknown as PgPoolLike);
 }

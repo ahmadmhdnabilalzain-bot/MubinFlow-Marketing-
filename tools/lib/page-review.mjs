@@ -21,7 +21,7 @@ import { pageWords } from './page-review-words.mjs';
 import { endMet, holdMet, waitingMet } from './page-met-wait.mjs';
 import { nothingShows } from './page-review-code.mjs';
 import { buildMark, CannotSay, pageCannot, pageMet, pageOwed, pageRuleFirst,
-  pageRefusal, pageTalk, pageTalkProblems, pageUnended, ruledBuild,
+  pageRefusal, pageTalk, pageTalkProblems, seenAgain, pageUnended, ruledBuild,
   waitingReview }
   from './page-review-talk.mjs';
 import { withUsage } from './usage.mjs';
@@ -196,6 +196,7 @@ export async function pageReviewStep(given) {
 async function reviewed(ctx, order) {
   // no seat is paid to judge a build nobody can read
   const mark = buildRecordOf(order) && await buildMark(ctx, order);
+  if (mark) seenAgain(ctx);
   const seat = seatOf(ctx);
   await pageRuleFirst(ctx, seat);
   const { stamp } = buildRecordOf(order);

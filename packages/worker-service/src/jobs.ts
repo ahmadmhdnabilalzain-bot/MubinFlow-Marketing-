@@ -136,8 +136,8 @@ async function eachPlatform(e: JobEnv, client: string, at: string,
 /** What a thrown error says of the run (tools/lib/seat-silence.mjs). */
 function codeOf(x: unknown) {
   if (isSilence(x)) return "no-answer" as const;
-  return (x as { unstartable?: boolean } | undefined)?.unstartable
-    ? "unstartable" as const : "failed" as const;
+  return (x as { account?: boolean } | undefined)?.account
+    ? "account" as const : "failed" as const;
 }
 
 /** The state after a result: done, waiting to retry, or given up. An
@@ -171,9 +171,12 @@ function settle(e: JobEnv, was: JobState | undefined, base: JobState,
       `not connected: ${r.message}`, nextTryAt: after(at, wait),
     state: "not-connected" };
   }
-  const counted = (was?.slot === base.slot ? was.failures : 0) + 1;
-  // a seat that cannot start is our fault: the team's item at once
-  const failures = r.code === "unstartable" ? Math.max(3, counted) : counted;
+  // key or credit refused: no try is counted, the team is told at once
+  if (r.code === "account") {
+    return { ...base, failures: was?.failures ?? 0, lastError: r.message,
+      nextTryAt: after(at, restMinutes(Infinity)), state: "gave-up" };
+  }
+  const failures = (was?.slot === base.slot ? was.failures : 0) + 1;
   const wait = e.settings.retryMinutes[Math.min(failures - 1,
     e.settings.retryMinutes.length - 1)]!;
   if (isReading(base.job)) {
@@ -184,8 +187,7 @@ function settle(e: JobEnv, was: JobState | undefined, base: JobState,
   }
   if (failures >= 3) return { ...base, failures, lastError: r.message,
     state: "gave-up", ...(again ? { nextTryAt:
-      after(at, restMinutes(r.code === "unstartable" ? Infinity
-        : failures - 3)) } : { doneSlot: base.slot }) };
+      after(at, restMinutes(failures - 3)) } : { doneSlot: base.slot }) };
   return { ...base, failures, lastError: r.message,
       nextTryAt: after(at, wait), state: "retrying" };
 }
@@ -295,7 +297,11 @@ export async function runSlot(e: JobEnv, row: JobRow, client: string,
     if (next.state === "done" && row.every === "order" && order) {
       await closeAnswered(e, client, order, at, slot.split(":")[1]);
     }
-    if (next.state === "gave-up") await report(e, client, next, at);
+    if (next.state === "gave-up") {
+      if (r.ok === false && r.code === "account") {
+        await triage(e, client, next, at);
+      } else await report(e, client, next, at);
+    }
     // failed again after it was marked done: a new matter
     if (next.state === "gave-up" && next.failures > 3) {
       await triageMatter(e, client, next, at);

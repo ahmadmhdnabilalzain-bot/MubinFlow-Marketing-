@@ -14,6 +14,8 @@
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
+import { launchQuiet }
+  from '../../packages/site-look/src/quiet-build.mjs';
 import { pageHeight, SITE_WIDTHS }
   from '../../packages/contract/src/site-widths.mjs';
 import { CONTROLS, a11yRead, clickAll, focusProbe, readControls,
@@ -198,7 +200,7 @@ export function launchQa() {
   const { chromium } = createRequire(import.meta.url)('playwright');
   const exe = process.env.MARKETING_SITE_CHROMIUM
     || (fs.existsSync(CHROMIUM) ? CHROMIUM : undefined);
-  return chromium.launch({ ...(exe ? { executablePath: exe } : {}),
+  return launchQuiet(chromium, { ...(exe ? { executablePath: exe } : {}),
     args: ['--no-sandbox'] });
 }
 

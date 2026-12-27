@@ -9,6 +9,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import { openRows } from './lib/held-rows.mjs';
+import { ownSite } from './lib/own-site.mjs';
 import { paidCall } from './lib/paid-call.mjs';
 import { sending } from './lib/paid-mark.mjs';
 import { paidJobsDir } from './lib/paid-jobs.mjs';
@@ -88,6 +89,10 @@ async function held(lose, counted, score) {
     '../packages/worker-service/src/records.ts');
   const records = fileRecords(path.join(folder, 'records'));
   await openOwnOrder(records, ['en']);
+  // the run teaches a copy of our profile, never the filed one
+  const profile = path.join(folder, 'profile.json');
+  fs.copyFileSync(new URL(`../${ownSite()}/client-profile.json`,
+    import.meta.url), profile);
   const fakes = standIns();
   // the writer asks a score for its film
   const write = fakes.agents.write;
@@ -99,8 +104,8 @@ async function held(lose, counted, score) {
   let now = Date.parse('2026-12-23T06:00:00Z');
   const run = await openRun({ records, folder, say: () => {},
     clock: () => now, wiring: { model: 'stand-in', agents: fakes.agents,
-      profile: ownProfile(records), pictures: fakes.pictures,
-      motion: fakes.motion,
+      profile: ownProfile(records, profile),
+      pictures: fakes.pictures, motion: fakes.motion,
       genPorts: async () => doors(fakes, seller, sent, counted),
       describe: fakes.describe, arabicGate: standInArabic,
       catalogue: 'CATALOGUE', designer: fakes.designer,

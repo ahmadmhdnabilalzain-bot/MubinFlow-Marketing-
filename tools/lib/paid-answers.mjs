@@ -9,8 +9,7 @@
 //   suspect   refused or unproved: the next ask buys and writes over it;
 //             a refusal counts like an answer that broke a run
 //   held      broken and not yet due: the ask is later (paid-row.mjs)
-//   sent      written before the ask goes out
-//   cut       its run died with it out: nothing was read, no try (paid-row)
+//   sent      written before the ask goes out: it counts whatever comes back
 // A run goes on when it makes a later door call after the answer returned,
 // or ends well or held. What was taken stays through an error. Two runs in
 // a row that end in one and buy nothing mark suspect the answers handed
@@ -207,26 +206,16 @@ async function asked(s, dir, print, pay, how, question, task) {
   const entry = sentMark(file, s.run, dir, how.c);
   let got;
   try { got = await pay(); } catch (e) {
-    // a held run sent nothing
-    if (e.held || question) entry.undo();
+    // a held run sent nothing; a refused key or credit bought nothing
+    if (e.held || e.account || question) entry.undo();
     else refuse(Object.assign(entry, { silent: isSilence(e) || undefined }));
     throw e;
   }
-  if (got?.is_error) {
-    // ended in error: a silence, marked as the thrown one is
-    refuse(Object.assign(entry, { silent: true }));
+  if (!how.good(got)) {
+    if (question) entry.undo();
+    else refuse(entry);
     return plain(got);
   }
-  // an answer that came and is refused counts, whether the check says no
-  // or throws: only a run that died is left as sent
-  let good = false;
-  try { good = how.good(got); } finally {
-    if (!good) {
-      if (question) entry.undo();
-      else refuse(entry);
-    }
-  }
-  if (!good) return plain(got);
   // a talk's question its talk does not keep: the talk counts it
   if (question && !mayKeep(task, got.result)) {
     entry.undo();

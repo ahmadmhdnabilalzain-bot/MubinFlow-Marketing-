@@ -79,7 +79,12 @@ export function rig(o: Opt = {}) {
         dailyAed: p.dailyAed, totalAed: p.totalAed } satisfies AdsBuilt;
       return { ok: true as const, built };
     },
-    start: async () => { log.push(`start:${platform}`); } });
+    start: async () => { log.push(`start:${platform}`); },
+    redate: async (_c: string, _o: string, _b: AdsBuilt,
+      read: { startDate: string; endDate: string }) => {
+      log.push(`redate:${platform}:${read.startDate}:${read.endDate}`);
+      return { ok: true as const, read };
+    } });
   const writers: AdsPorts["writers"] = {};
   for (const x of o.writes ?? ["meta", "tiktok"]) writers[x] = writer(x);
   const ports: AdsPorts = {

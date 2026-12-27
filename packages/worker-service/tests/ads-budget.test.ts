@@ -93,9 +93,14 @@ async function halfStarted() {
     (platform) => ({ platform, adAccount: null })) };
   const r = rig({ form, writes: ["meta", "tiktok"] });
   const t = { down: true, tries: 0 };
+  // the platform says what runs: a throw with no read would be UNKNOWN
+  const live = new Set<string>();
+  r.ports.run.status = async (_c, _o, x) => live.has(x) ? "live" : "paused";
+  r.ports.writers.meta!.start = async () => { live.add("meta"); };
   r.ports.writers.tiktok!.start = async () => {
     t.tries += 1;
     if (t.down) throw new Error("the platform is down");
+    live.add("tiktok");
   };
   r.st.linked = [own("meta"), own("tiktok")];
   await r.pay();
