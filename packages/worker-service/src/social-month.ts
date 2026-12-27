@@ -6,7 +6,8 @@
 import { pieceTurn } from "./social-turn";
 import { faceAsked } from "./social-order-held";
 import {
-  answerOf, booked, heardAt, keepStory, lineFor, save, tell, type Ctx,
+  answerOf, booked, heardAt, keepStory, lineFor, save, tell, tellPromise,
+  type Ctx,
 } from "./social-order-ctx";
 import { socialLine } from "./social-order-lines";
 import {
@@ -36,7 +37,7 @@ export async function startMaking(c: Ctx, f: SocialFacts) {
   const d = settleFirstDay(f.firstDay, paidAt);
   c.rec.firstDay = d.day;
   c.rec.mix = mix;
-  await tell(c, "month/making", "stage", socialLine(c.p.makePlan
+  await tellPromise(c, "month/making", socialLine(c.p.makePlan
     ? "month-making-plan" : "month-making", {
     count: f.count, by: stamp(c.rec.making.deadline), first: d.day }));
   if (d.moved) await tell(c, "month/first-day", "stage",

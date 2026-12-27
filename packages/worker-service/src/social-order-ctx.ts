@@ -1,5 +1,6 @@
 // What the social order's steps share: the context of one order in one
 // tick, the mail to the client, the record's save, the preview.
+import { delayWithTeam } from "./delay-lines";
 import { roundsOf, type MarketingSilenceWindow }
   from "@payroll/engine/marketing";
 import { toldAt } from "./answer-window";
@@ -119,4 +120,11 @@ export async function show(c: Ctx, p: PieceState, line?: Line) {
   delete p.told;
   delete p.from;
   await tellShown(c, p, line);
+}
+
+/** A line that promises when the work will be ready: not sent to a
+ * client who reads that the order is with our team. */
+export async function tellPromise(c: Ctx, key: string, w: Words) {
+  if (await delayWithTeam(c.e, c.client, `social-order:${c.order}`)) return;
+  await tell(c, key, "stage", w);
 }

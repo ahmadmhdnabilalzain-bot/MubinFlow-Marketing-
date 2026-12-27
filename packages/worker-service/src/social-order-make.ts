@@ -7,9 +7,8 @@
 import { postWords } from "./delay-late";
 import { delayed, delayMatter, delayPassed } from "./delay-lines";
 import { hoursSince } from "./social-order-rules";
-import {
-  keepStory, save, show, tell, type Ctx,
-} from "./social-order-ctx";
+import { keepStory, save, show, type Ctx, tellPromise }
+  from "./social-order-ctx";
 import { makingLine } from "./social-order-lines";
 import { closeRows, stopAsked, stoppedSince } from "./order-held";
 import {
@@ -190,7 +189,7 @@ export async function makeFirstSet(c: Ctx, f: SocialFacts):
   // pieces kept by an earlier try are not made again
   if (c.rec.pieces.length === 0) {
     // the month's own message said it already (4wm)
-    if (!c.rec.making) await tell(c, "making", "stage",
+    if (!c.rec.making) await tellPromise(c, "making",
       makingLine(f, count));
     // script-first (4xa): the plan, with a script for every video and
     // no video made; otherwise the whole set as before
