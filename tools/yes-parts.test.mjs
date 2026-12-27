@@ -30,6 +30,7 @@ test('every road is walked, each part of it once', () => {
 });
 
 test('the parts together cut at every write once', () => {
+  assert.ok(walked.length > 0, 'no yes walk was found');
   for (const of of new Set(walked.map((w) => w.of))) {
     for (const writes of [1, 7, 40, 331]) {
       const all = [...Array(of).keys()]
