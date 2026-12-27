@@ -150,10 +150,12 @@ export function peopleFrames(i) {
 // then held, never sent as the plain picture
 const failed = (why) => new Error(`the design asked for failed: ${why}`);
 /** `make()`, whatever it throws said as a failed design; a file that
- * cannot be read keeps its own words and its row. */
+ * cannot be read, or gets no answer, keeps its own words and its row. */
 const designed = async (make) => {
   try { return await make(); } catch (e) {
-    throw e?.unreadable || e?.unprepared ? e : failed(String(e?.message ?? e));
+    // silence is no failed design: it is asked again by the clock
+    if (e?.unreadable || e?.unprepared || e?.noAnswer) throw e;
+    throw failed(String(e?.message ?? e));
   }
 };
 
