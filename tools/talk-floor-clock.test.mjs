@@ -77,8 +77,12 @@ test('the maker takes it: the hold ends and the row goes', async () => {
   assert.deepEqual(f.rows(), []);
 });
 
+/** What the two seats say of a "stands": whether it lifts. */
+const LIFTS = async () => ({ lifted: true, by: [], what: [] });
+const REFUSES = async () => ({ lifted: false, why: 'a hard matter' });
+
 /** Three refusals take it up; the manager then says nothing. */
-async function muteRuler() {
+async function muteRuler(lift = LIFTS) {
   const w = world({});
   const out = path.join(w.jobs, 'WL-15', 'floor', 'logo.verdict.json');
   const shelf = talkShelf(path.dirname(out));
@@ -86,7 +90,7 @@ async function muteRuler() {
   const seats = { rule: async (t) => { asked.push(t.ruler); return ''; },
     have: async () => ({ confirmed: true, words: 'I have it.' }),
     take: async () => ({ takes: true, words: 'I do it.' }),
-    answer: async () => 'I changed it.' };
+    answer: async () => 'I changed it.', lift };
   let talk;
   for (let n = 1; n <= 3; n += 1) {
     talk = await marketingFloorTalk({ talks: shelf, seats }, { id: ID,
@@ -122,6 +126,16 @@ test('nobody is above: the clock asks the same manager each time',
     await f.clock({ stands: true, words: 'It stands.' });
     assert.equal(f.talk().state, 'confirmed');
     assert.deepEqual(f.rows(), []);
+  });
+
+test('a "stands" the two seats do not lift keeps the row, and says why',
+  async () => {
+    const f = await muteRuler(REFUSES);
+    await f.clock({ stands: true, words: 'It stands.' });
+    assert.equal(f.talk().state, 'confirmed');
+    assert.equal(f.rows().length, 1);
+    assert.match(f.rows()[0].why, /a hard matter/);
+    assert.doesNotMatch(f.rows()[0].why, /gave no ruling|opened no talk/);
   });
 
 test('a maker silent on a ruling, 30 h: asked on the clock, one row',
