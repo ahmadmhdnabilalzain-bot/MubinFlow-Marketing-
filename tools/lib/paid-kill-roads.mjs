@@ -23,6 +23,10 @@ import { paidOnce } from './social-genfilm-paid.mjs';
 import { pictureOrStandIn } from './social-pictures.mjs';
 import { pictureSteps } from './social-order-picture.mjs';
 import { standInReading } from './prompt-write.mjs';
+import { stepAsk } from './gen-loop-testkit.mjs';
+import { websiteOrder } from './paid-two-order.mjs';
+import { makersFor } from './website-makers.mjs';
+import { makeImage } from './preview-image.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { jobDir, withUsage, writeCap } from './usage.mjs';
 
