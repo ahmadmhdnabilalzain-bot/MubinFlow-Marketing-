@@ -68,8 +68,7 @@ export function holdMet({ file, jobNumber }, matter, record, verdict, had) {
     silent: [...(had?.silent ?? []), new Date().toISOString()] });
   fileHeld(file, { order: jobNumber, matter,
     seat: 'creative-director', clock: true, open: true, why: 'the page is '
-      + 'held: the reviewer has not answered whether this build meets the '
-      + 'ruling' });
+      + 'held: the reviewer has not answered on the pages of this build' });
   return HELD;
 }
 

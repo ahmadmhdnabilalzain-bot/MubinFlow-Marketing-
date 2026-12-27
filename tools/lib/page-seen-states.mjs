@@ -8,7 +8,7 @@ import crypto from 'node:crypto';
 
 const sha = (v) => crypto.createHash('sha256').update(v).digest('hex');
 /** Parts tried on one view; past this the rest are not looked at. */
-export const TRIES = 16;
+export const TRIES = 200;
 const kindOf = (el) => [el.tagName, el.className?.baseVal ?? el.className,
   el.parentElement?.tagName, el.parentElement?.className].join('|');
 

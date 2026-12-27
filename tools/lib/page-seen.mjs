@@ -169,8 +169,8 @@ async function take({ browser, site, dir, shots }, name, size) {
     // what was asked of elsewhere and refused shows, or not, in the pictures
     return { words: sha(JSON.stringify([read.words, films])),
     picture: rest, shot,
-    states: states.found.filter((x) => x.hash), unshown: [...read.unshown,
-      ...(states.over ? ['some parts that open or react'] : [])] };
+    states: states.found.filter((x) => x.hash), over: states.over,
+      unshown: read.unshown };
   } finally { await context.close(); }
 }
 
@@ -259,6 +259,10 @@ export async function seenOf(dir, { keep, lanes = LANES,
     if (why) return { cannot: why };
     const views = Object.fromEntries(Object.keys(one)
       .map((k) => [k, agreed(one[k], two[k])]));
+    // a part of a page nobody can be shown is no pass
+    const over = Object.keys(views).find((k) => views[k].over);
+    if (over) return { cannot: `${over} holds more parts that open or react `
+      + 'than can be shown' };
     const unshown = [...new Set(Object.values(views)
       .flatMap((v) => v.unshown))].sort();
     const look = { mark: sha(JSON.stringify(marks(views))), files, views,
