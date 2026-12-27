@@ -155,7 +155,7 @@ import InvoicesLayout from "../src/app/invoices/layout";
 import { POST as callback } from "../src/app/api/pay/callback/route";
 import { GET as invoicePdf } from
   "../src/app/invoices/[client]/[number]/route";
-vi.mock("../src/server/signup", () => ({ signupWorld: async () => ({}) }));
+vi.mock("../src/server/signup", () => ({ clientWorld: async () => ({}) }));
 vi.mock("../src/server/signup-seat", () => ({
   seatOrNull: async () => ({ why: "none" }) }));
 vi.mock("../src/components/shell", () => ({ Shell: () => null }));

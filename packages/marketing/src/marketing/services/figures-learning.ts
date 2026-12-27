@@ -97,6 +97,9 @@ function budgetRefusal(a: MarketingAlarm, by: string,
       + "with that figure once it is set, or say in words why not";
 }
 
+const NOT_BOUGHT = "Nothing was bought. The piece is still waiting: "
+  + "release it, or change the work.";
+
 /** What an alarm's answer holds (the contract's ceiling). */
 const ANSWER_HELD = 600;
 
@@ -128,9 +131,18 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
   const { settled, goOn, ...answer } = a;
   const maker = got.record.subject.startsWith("maker ");
   const two = marketingHeldByTwo(got.record.subject);
-  if (goOn && (!two || settled)) {
+  // a job folder's row holds work too: only `goOn` releases it
+  const listed = subject.startsWith("list ");
+  if (goOn && (!(two || listed) || settled)) {
     return { ok: false, why: "goOn is for a held row, and not with "
       + "settled; nothing was recorded" };
+  }
+  const no = ["stop", "do-not-send"].includes(a.reply?.do ?? "");
+  if (listed && (!goOn || no)) {
+    const w = await store.replace(client, "alarm", { ...got.record,
+      noted: [...got.record.noted ?? [], { by, at, words: a.words }] },
+    got.version);
+    return { ok: false, why: w.ok ? NOT_BOUGHT : "the alarm changed" };
   }
   // noted only would leave the work held with nothing to prompt anyone
   if (two && !goOn && !settled) {
@@ -192,7 +204,9 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     return { ok: false,
       why: "no shelf keeps this talk; nothing was recorded" };
   }
-  if (settled && maker && !await marketingSentBackSettled(store, client,
+  // settling one nobody makes gives it back to the client too
+  const back = maker || got.record.subject.startsWith("unmade ");
+  if (settled && back && !await marketingSentBackSettled(store, client,
     got.record.subject, at)) {
     return { ok: false,
       why: "nothing could be given back; nothing was recorded" };

@@ -8,6 +8,7 @@ import { seatsOf } from './gen-loop-talk.mjs';
 import { checkerRead, rows } from './chat-talk.mjs';
 import { copied, tagOf } from './chat-kept.mjs';
 import { settle, talkProblems, unsettled } from './talks.mjs';
+import { objectOf } from './strict-answer.mjs';
 
 const FORM = 'For each client message below, say whether the reply answers '
   + 'it, one by one. Answer one JSON object only: {"answered":{"<id>":true '
@@ -16,11 +17,10 @@ const FORM = 'For each client message below, say whether the reply answers '
 
 /** The checker's yes or no in its own words; undefined where an id is not
  * answered for, it gives no words, or the answer cannot be read. */
-const readAll = (ids) => (reply) => {
-  let got;
-  try { got = JSON.parse(/\{[\s\S]*\}/.exec(reply)[0]); } catch {
-    return undefined;
-  }
+export const readAll = (ids) => (reply) => {
+  // the object alone: a form quoted beside other words is no answer
+  const { value: got, beside } = objectOf(reply);
+  if (beside) return undefined;
   const said = got?.words;
   if (!ids.every((id) => typeof got?.answered?.[id] === 'boolean')
     || typeof said !== 'string' || !/[\p{L}\p{N}]/u.test(said)) {

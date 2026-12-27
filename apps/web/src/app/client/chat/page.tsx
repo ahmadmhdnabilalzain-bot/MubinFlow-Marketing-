@@ -18,7 +18,7 @@ import { withBase } from "../../../lib/base-path";
 import { pageTitle } from "../../../lib/page-title";
 import { markThreadRead, threadOf } from "../../../server/data/mine-thread";
 import { requireClientPerson } from "../../../server/seat";
-import { signupWorld } from "../../../server/signup";
+import { clientWorld } from "../../../server/signup";
 import Link from "next/link";
 import { SERVICE_CHATS, serviceChat } from
   "../../../lib/service-chats";
@@ -56,7 +56,7 @@ export default async function Messages({ searchParams }: {
   const teamQ = await openQuestionFor(seat, seat.client);
   // what was unread is shown as new now, and is read from here on
   if (th && th.unread > 0) await markThreadRead(seat, seat.client);
-  const orders = await (await signupWorld()).book.orders(seat.client);
+  const orders = await (await clientWorld()).book.orders(seat.client);
   const website = orders
     .filter((o) => o.service === sid && !o.replacedBy).at(-1);
   // a content order files its form (SOC-17) before its chat opens

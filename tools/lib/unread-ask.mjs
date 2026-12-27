@@ -3,6 +3,7 @@
 // hours ...) tells the Account Manager, and each waking asks once more.
 // Nothing is passed or filed meanwhile.
 import { randomUUID } from 'node:crypto';
+import fs from 'node:fs';
 import path from 'node:path';
 import { heldError } from './held-row.mjs';
 import { rowGoneIn } from './held-file.mjs';
@@ -44,6 +45,10 @@ const pieceOf = (matter, order) => matter.replace(`${order}/`, '')
 const comeBack = (root, matter, t, now) => !heldFor(root, matter)
   || (Date.parse(now) - Date.parse(t.told)) / 60_000 >= dueAfter(t.wakes);
 
+const RUNTIME = new URL('../../org/runtime.json', import.meta.url);
+const modelOf = (seat) =>
+  JSON.parse(fs.readFileSync(RUNTIME, 'utf8')).models?.[seat] ?? '';
+
 /** `ask()`'s answer as `read(answer)` takes it (strict-answer.mjs), or a
  * held run. `ask(again)` may itself throw Unreadable; `again` is true where
  * an answer was already unread. `root`: the job folder;
@@ -64,8 +69,20 @@ export async function askRead({ root, order, matter, seat, ask, read, print,
     keepJson(file, { ...all, [matter]: t });
     return got;
   });
-  const kept = print && state()?.kept;
-  if (kept && kept.print === print) return readable(read(kept.answer));
+  // the key names the seat's model: another model has not answered
+  const key = print && `${modelOf(seat)}:${print}`;
+  const kept = key && state()?.kept;
+  // one filed before the key named a model counts as this model's, once
+  if (kept && kept.print === print) {
+    withFile(file, () => {
+      const all = readKept(file, {});
+      all[matter].kept.print = key;
+      keepJson(file, all);
+    });
+  }
+  if (kept && (kept.print === key || kept.print === print)) {
+    return readable(read(kept.answer));
+  }
   let woken = false;
   // the next move: wait for the asking under way, ask, or stop
   const claim = () => change((t) => {
@@ -153,7 +170,7 @@ export async function askRead({ root, order, matter, seat, ask, read, print,
       delete t.out;
       Object.assign(t, { asks: 0, told: undefined, why: undefined,
         last: { token: next.token, answer } },
-      print && { kept: { print, answer } });
+      key && { kept: { print: key, answer } });
       return was || down;
     });
     if (told) {

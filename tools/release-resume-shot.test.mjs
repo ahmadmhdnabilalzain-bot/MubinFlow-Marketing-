@@ -45,11 +45,11 @@ function world() {
         job.put({ job: { id: state.sent } });
       }
       const id = job.rec?.job.id ?? state.sent;
+      // as the real port: the record is let go once the take is kept
+      state.record = path.join(process.env.MARKETING_PAID_JOBS,
+        jobKey(a.release ?? '', a.prompt));
       return { costUsd: 0.2, bytes: Buffer.from(`shot ${id}`),
-        stored: () => {
-          job.drop();
-          state.dead = state.fault === 'after';
-        } };
+        paidRecords: [state.record] };
     } finally { job.done(); }
   };
   const run = () => makeGenFilm({ w: { film: SHOT }, id: 'p1', dir,
@@ -99,6 +99,14 @@ test('a film shot: killed at the first write after the job is let go, it is '
       return real(...a);
     });
   });
+  const rm = fs.rmSync;
+  mocks.push(t.mock.method(fs, 'rmSync', (file, ...more) => {
+    const out = rm(file, ...more);
+    // the record's removal is the job let go: dead from the next write
+    w.state.dead ||= w.state.fault === 'after'
+      && file === `${w.state.record}.json`;
+    return out;
+  }));
   await w.run();
   for (const m of mocks) m.mock.restore();
   assert.ok(w.state.dead, 'the job is let go once the take is kept');

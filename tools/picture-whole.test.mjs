@@ -9,6 +9,9 @@ import path from 'node:path';
 import './lib/ts-load.mjs';
 import { pictureSteps } from './lib/social-order-picture.mjs';
 import { standInPng } from './lib/social-pictures.mjs';
+import { heldMake } from './lib/social-held.mjs';
+import { openRows } from './lib/held-rows.mjs';
+import { releaseRow } from './lib/talk-release.mjs';
 
 const PNG = standInPng();
 
@@ -44,7 +47,9 @@ test('bytes after IEND are used, and nothing is bought again', async () => {
 });
 
 test('a picture cut at any chunk edge or inside IEND is not used', async () => {
-  for (const n of cuts()) {
+  const points = cuts();
+  assert.ok(points.length > 8, 'every chunk edge is cut at');
+  for (const n of points) {
     const got = await found(PNG.subarray(0, n));
     assert.deepEqual(got, { used: false, bought: 1 }, `cut at ${n}`);
   }
@@ -54,4 +59,35 @@ test('a picture with a broken chunk is not used', async () => {
   const bad = Buffer.from(PNG);
   bad[20] ^= 1;
   assert.deepEqual(await found(bad), { used: false, bought: 1 });
+});
+
+test('a cut picture has one row, and its release buys one more', async () => {
+  for (const noted of [true, false]) {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pw-'));
+    fs.writeFileSync(path.join(dir, 'order.json'), '{"orderId":"J-1"}\n');
+    const bought = [];
+    const { picture } = pictureSteps({ dir: () => dir, standIns: true,
+      make: async () => { bought.push(1); return { bytes: PNG }; },
+      finish: async () => ({}) });
+    const run = () => heldMake(dir, 'J-1', async () => {
+      try {
+        await picture('c', 'o', 'p1', { kind: 'post', picture: 'a cup' });
+        return { ok: true };
+      } catch (e) { return { ok: false, message: String(e.message) }; }
+    });
+    const rows = () => openRows(path.join(dir, 'order.json'), 'J-1');
+    await run();
+    const file = path.join(dir, fs.readdirSync(dir)
+      .find((f) => f.endsWith('.png')));
+    if (!noted) fs.rmSync(`${file}.bought`);
+    fs.writeFileSync(file, PNG.subarray(0, 40));
+    for (let n = 0; n < 2; n += 1) assert.equal((await run()).code, 'held');
+    assert.equal(rows().length, 1, `noted ${noted}`);
+    assert.match(rows()[0].why, /releasing this row buys it once more/);
+    await releaseRow(path.join(dir, 'order.json'), 'J-1',
+      { matter: rows()[0].matter, words: 'Again.', by: 'account-manager' });
+    for (let n = 0; n < 2; n += 1) assert.equal((await run()).ok, true);
+    assert.equal(bought.length, 2, `noted ${noted}`);
+    assert.deepEqual(rows(), []);
+  }
 });

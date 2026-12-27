@@ -20,7 +20,7 @@ import { referenceSheets } from './sector-bar-sheets.mjs';
 import { pageWords } from './page-review-words.mjs';
 import { nothingShows } from './page-review-code.mjs';
 import { buildMark, CannotSay, pageCannot, pageMet, pageOwed, pageRuleFirst,
-  pageTalk, pageTalkProblems, pageUnended, waitingReview }
+  pageTalk, pageTalkProblems, pageUnended, ruledBuild, waitingReview }
   from './page-review-talk.mjs';
 import { withUsage } from './usage.mjs';
 
@@ -167,10 +167,12 @@ export async function pageReviewStep(given) {
 
 async function reviewed(ctx, order) {
   // no seat is paid to judge a build nobody can read
-  if (buildRecordOf(order)) await buildMark(ctx, order);
+  const mark = buildRecordOf(order) && await buildMark(ctx, order);
   const seat = seatOf(ctx);
   await pageRuleFirst(ctx, seat);
-  let seen = waitingReview(order, buildRecordOf(order).stamp);
+  const { stamp } = buildRecordOf(order);
+  let seen = waitingReview(order, stamp) ?? (ruledBuild(readOrder(ctx.file),
+    mark) && list(order.pageReviews).findLast((r) => r.record === stamp));
   if (!seen) {
     const same = await nothingShows(ctx, order, seat);
     if (same?.result) return same.result;

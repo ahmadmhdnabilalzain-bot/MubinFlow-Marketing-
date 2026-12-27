@@ -16,7 +16,7 @@ import { PayStep } from "../../../components/signup/pay-step";
 import { SeoGeoNote } from "../../../components/client/seo-geo-note";
 import { lineNamer } from "../../../lib/line-text";
 import { waitingFor } from "../../../server/data/waiting";
-import { signupWorld } from "../../../server/signup";
+import { clientWorld } from "../../../server/signup";
 import { seatForClient } from "../../../server/signup-seat";
 import { chooseTier, startPayment } from "./actions";
 import { pageTitle } from "../../../lib/page-title";
@@ -43,7 +43,7 @@ export default async function Checkout({ params, searchParams }: {
   const { client } = await params;
   const seat = await seatForClient(client);
   const q = await searchParams;
-  const w = await signupWorld();
+  const w = await clientWorld();
   const t = await getTranslations("signup.checkout");
   // held in English until their Arabic passes the gate (4wa)
   const held = await getTranslations("signup.checkoutHeld");

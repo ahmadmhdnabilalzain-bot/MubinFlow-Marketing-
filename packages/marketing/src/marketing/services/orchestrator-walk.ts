@@ -21,6 +21,7 @@ import {
 import { marketingConsultSteps } from "./orchestrator-consult";
 import { marketingFigureSteps } from "./orchestrator-figures";
 import { marketingStepsOf, marketingTriggers } from "./orchestrator-steps";
+import { marketingUnmadeTold } from "./sent-back-unmade";
 import { marketingKeptAll, marketingUnreadTell } from "./talks-read";
 
 /** What a walk is made of. */
@@ -102,6 +103,9 @@ async function loop(e: MarketingWalkEnv, client: string, period: string,
       }
       s.steps.push(...await marketingConsultSteps(ports.store, client,
         period));
+      if (at.ok) {
+        await marketingUnmadeTold(ports.store, client, s.steps, at.instant);
+      }
       const only = options.only;
       const inside = (x: { artifact: string }) =>
         only === undefined || only.includes(x.artifact);
