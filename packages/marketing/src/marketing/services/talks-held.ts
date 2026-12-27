@@ -215,21 +215,22 @@ export async function marketingRowStep(store: MarketingStoreOps,
 /** `figures` states what happened to `t`. */
 export async function marketingTalkHeldAlarm(store: MarketingStore,
   client: string, t: MarketingTalk, figures: string, at: string,
-  shelf?: Shelf, waitsOn?: WaitsOn): Promise<boolean> {
+  shelf?: Shelf, waitsOn?: WaitsOn, order?: string): Promise<boolean> {
   const name = marketingTalkHeldSubject(t);
   return marketingHeldAlarm(store, client, { talk: t, subject: name }, name,
     figures, at, shelf,
-    "account-manager", waitsOn);
+    "account-manager", waitsOn, undefined, undefined, order);
 }
 
-/** Every talk of `talks` that waits for a person, told once each. */
+/** Every talk of `talks` that waits for a person, told once each. A row
+ * names the `order` it holds, so that its answer wakes that order. */
 export async function marketingTalksHeldTold(store: MarketingStore,
   client: string, talks: readonly MarketingTalk[], what: string,
-  at: string, shelf?: Shelf): Promise<void> {
+  at: string, shelf?: Shelf, order?: string): Promise<void> {
   for (const t of talks.filter(marketingTalkNeedsPerson)) {
     const why = `${what}: ${t.asker} with ${t.to} is held`;
     if (!await marketingTalkHeldAlarm(store, client, t, why, at, shelf,
-      "talk-open")) {
+      "talk-open", order)) {
       throw new Error(`no alarm could be raised on talk ${t.id}`);
     }
   }

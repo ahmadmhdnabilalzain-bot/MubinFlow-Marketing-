@@ -51,7 +51,7 @@ export async function firstAsk<T>(o: FirstAsk, call: () => Promise<T>,
   }
   let last = t;
   const told = () => marketingTalksHeldTold(o.store, o.client, [last],
-    `${o.what}, order ${o.order}`, o.now(), o.shelf);
+    `${o.what}, order ${o.order}`, o.now(), o.shelf, o.order);
   try {
     const { got } = await marketingTalkAsk(t, o.reader, call, spoken,
       o.now, async (x) => {
