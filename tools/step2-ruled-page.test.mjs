@@ -204,7 +204,7 @@ async function ruled() {
 }
 
 test('ruled, not confirmed: a passing build does not go on', async () => {
-  seats.yes = false;
+  Object.assign(seats, { yes: false, kind: 'mood' });
   const file = await ruled();
   rebuild(file, 8);
   for (let i = 0; i < 2; i += 1) {
@@ -221,6 +221,20 @@ test('ruled, not confirmed: a passing build does not go on', async () => {
   assert.deepEqual(done, { ok: true });
   assert.equal(pageReviewDue(read(file)), false);
   assert.deepEqual(rows(file), []);
+  seats.kind = 'defect';
+});
+
+test('stands, confirmed, with a hard fault named: still held', async () => {
+  seats.yes = false;
+  const file = await ruled();
+  rebuild(file, 8);
+  await run(file, 9, seats);
+  seats.yes = true;
+  await releaseRow(file, 'C-1-J1', { matter: rows(file)[0].matter,
+    words: 'Ask again.', by: 'account-manager' }, doorSeats(seats.door));
+  const { done } = await run(file, 9, seats);
+  assert.equal(done.ok, false, JSON.stringify(done));
+  assert.equal(rows(file).length, 1);
 });
 
 test('a picture no view holds reaches the reviewer, old and new', async () => {
