@@ -73,3 +73,24 @@ test('a page that cannot be read: cannot say, no seat paid, then told',
     assert.equal(read(w.file).buildMatch, undefined);
     assert.ok(read(w.file).buildMatchTold);
   });
+
+test('no headline on file: cannot say, one row at once, no seat paid',
+  async () => {
+    const w = world();
+    const order = read(w.file);
+    fs.writeFileSync(w.file, JSON.stringify({ ...order, records: order.records
+      .filter((r) => r.artifact !== 'concept-preview') }));
+    const asked = [];
+    const r = await run(w, { ask: seat(['match'], asked) });
+    assert.equal(r.ok, false);
+    assert.match(r.message, /cannot say whether the approved words/);
+    await run(w, { ask: seat(['match'], asked) });
+    assert.equal(rows(w).length, 1, JSON.stringify(rows(w)));
+    assert.equal(asked.length, 0);
+    assert.equal(read(w.file).buildMatchTries, undefined);
+    // the headline filed: the row goes and the page is compared
+    fs.writeFileSync(w.file, JSON.stringify({ ...read(w.file),
+      records: order.records }));
+    assert.equal((await run(w, { ask: seat(['match']) })).ok, true);
+    assert.equal(rows(w).length, 0, JSON.stringify(rows(w)));
+  });

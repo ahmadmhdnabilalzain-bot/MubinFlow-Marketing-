@@ -15,6 +15,7 @@ const flow = await import('../visual-flow.mjs');
 const { makeDispatch } = await import('./visual-flow-make.mjs');
 const { config } = await import('./gen-loop-testkit.mjs');
 const stand = await import('./site-standins-testkit.mjs');
+const { lifting } = await import('./had-testkit.mjs');
 const { signs } = await import('./make-testkit.mjs');
 const { standInPageGate } = await import('./site-arabic-gate.mjs');
 
@@ -48,6 +49,9 @@ const seat = async (s) => {
   // what each seat was handed, for a test that reads it
   if (process.env.ROAD_TASKS) fs.appendFileSync(process.env.ROAD_TASKS,
     `${say({ step: s.step, role: s.role, task: s.task })}\n`);
+  // the two seats of a "stands": "reads as translated" is a matter of taste
+  const lift = lifting(s.task);
+  if (lift) return lift;
   if (s.step.startsWith('edits-')) {
     const obeys = process.env.ROAD_MEND && s.task.includes('- ruled:');
     return say(obeys ? mended : kept(s.task));

@@ -311,7 +311,10 @@ export async function makeApproved(c: Ctx, after: Made) {
           if (!p.film?.unprepared && !notWhole(p)) keepStory(c.rec, p);
           await save(c);
           await after(c, p);
-          return { ok: true };
+          // never done while the piece it made lacks its film
+          return p.status === "held" && notWhole(p) ? { ok: false,
+            code: "held", message: `${p.id}: ${notWhole(p)}`, held: [] }
+            : { ok: true };
         });
       if (ran) c.out.push(ran);
     }));

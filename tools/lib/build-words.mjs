@@ -9,6 +9,9 @@ import { buildOf } from './build-folder.mjs';
 import { approvedPictures } from './build-match.mjs';
 import { cardFiles } from './card-pick.mjs';
 import { pickedIdOf } from './concept-set.mjs';
+import { readOrderFile } from './hand-edit.mjs';
+import { fileHeld, rowGone } from './held-file.mjs';
+import { ownerJudges } from './judge-by.mjs';
 import { headlinesOf, previewOf } from './preview-flow.mjs';
 import { unseenIn } from './seen-text.mjs';
 
@@ -71,4 +74,33 @@ export async function missingWords(order, file,
   }
   const unseen = await read(dir, wanted);
   return words.find((w) => unseen.includes(w));
+}
+
+/** Why the approved design's headline cannot be told before any page is
+ * read; null where it is on file, or the comparison names no design. */
+function notOnFile(order, file) {
+  const [only, more] = approvedPictures(order);
+  if (!only || more) return null;
+  try {
+    return approvedWords(order, only.concept, file).length ? null
+      : 'no approved headline is on file for the approved design';
+  } catch (e) { return e.message; }
+}
+
+const ROW = 'build-match/words';
+
+/** Headline not on file: cannot say, one row at once, nothing asked or
+ * counted until it is. Returns why, or null and takes the row away. An
+ * owner who judges looks for themselves. */
+export function holdUnsaid(file, jobNumber) {
+  const order = readOrderFile(file);
+  const none = ownerJudges(order) ? null : notOnFile(order, file);
+  if (!none) {
+    rowGone(file, ROW);
+    return null;
+  }
+  const why = `cannot say whether the approved words are on the page: ${none}`;
+  fileHeld(file, { order: jobNumber, matter: ROW, seat: 'account-manager',
+    why: `build-match is held: ${why}` });
+  return why;
 }

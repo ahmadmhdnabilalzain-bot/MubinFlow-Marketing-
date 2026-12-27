@@ -17,6 +17,7 @@ import { onNewWork, Refused } from './talk-ruling.mjs';
 import { holds } from './talk-say.mjs';
 import { sentBack, unlifted, waits }
   from './talk-state.mjs';
+import { bare, holding } from './same-words.mjs';
 import { superseded } from './talk-superseded.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -200,6 +201,22 @@ function placed({ dir, order, job = null, piece, places, whole }, sent) {
   };
 }
 
+/** The kept talk of `writer` that still holds these very lines but for
+ * spaces, case and punctuation; its lines are the ones judged. */
+function refusedFile(dir, writer, sent) {
+  if (!fs.existsSync(dir)) return null;
+  for (const name of fs.readdirSync(dir)) {
+    if (!/^talk-arabic-gate-[0-9a-f]+\.json$/.test(name)) continue;
+    const file = path.join(dir, name);
+    const kept = keptJson(file, 'kept Arabic talk', { dir });
+    if (kept?.sent && kept.writer === writer && holding(kept.talks)
+      && bare(kept.sent) === bare(sent)) {
+      return file;
+    }
+  }
+  return null;
+}
+
 /** `gate(lines, ...rest)` with the writer's own word on whatever it
  * changed or refused. `opts(...rest)` -> { writer, dir, say?, changes?,
  * order?, job? }, `order` the order's file:
@@ -210,8 +227,8 @@ export const writerGate = (gate, opts) => async (sent, ...rest) => {
   const { writer = 'copywriter', dir, say = gate.say?.(...rest),
     changes = true } = where;
   const held = placed(where, sent);
-  const file = path.join(dir, `talk-arabic-gate-${shaOf([writer, sent])}`
-    + '.json');
+  const file = refusedFile(dir, writer, sent) ?? path.join(dir,
+    `talk-arabic-gate-${shaOf([writer, sent])}.json`);
   let kept = keptJson(file, 'kept Arabic talk', { dir });
   if (!kept) {
     const r = await gate(sent, ...rest);
@@ -219,12 +236,14 @@ export const writerGate = (gate, opts) => async (sent, ...rest) => {
       held.passed();
       return r;
     }
-    kept = { first: r, r, open: [] };
+    kept = { first: r, r, open: [], writer, sent };
   }
   kept.talks ??= [];
+  // the judged lines stand: a respaced copy of them is them
+  const judged = kept.sent ?? sent;
   if (!say) throw new Error('the Arabic gate changed or refused words and '
     + 'no writer seat is there to confirm it: nothing goes on');
-  const out = await talked({ gate, rest, sent, writer, say, kept,
+  const out = await talked({ gate, rest, sent: judged, writer, say, kept,
     tell: held.tell, renew: held.renew, passed: held.passed,
       home: held.home }, file);
   // a refusal the writer accepted stays on record, and is not replayed:

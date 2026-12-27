@@ -21,7 +21,8 @@ import { pageWords } from './page-review-words.mjs';
 import { endMet, holdMet, waitingMet } from './page-met-wait.mjs';
 import { nothingShows } from './page-review-code.mjs';
 import { buildMark, CannotSay, pageCannot, pageMet, pageOwed, pageRuleFirst,
-  pageTalk, pageTalkProblems, pageUnended, ruledBuild, waitingReview }
+  pageRefusal, pageTalk, pageTalkProblems, pageUnended, ruledBuild,
+  waitingReview }
   from './page-review-talk.mjs';
 import { withUsage } from './usage.mjs';
 
@@ -150,7 +151,9 @@ async function review(ctx, order) {
   // a ruling owed is met only when the reviewer says so of this build
   const ruled = verdict.outcome === 'pass'
     ? await pageMet(ctx, seatOf(ctx)) : null;
-  if (ruled?.silent) return { wait: holdMet(ctx, stamp, verdict, had) };
+  if (ruled?.silent) {
+    return { wait: holdMet(ctx, ruled.talk, stamp, verdict, had) };
+  }
   endMet(ctx);
   if (ruled && !ruled.met) {
     verdict = { ...verdict, outcome: 'fail', notes: [...verdict.notes,
@@ -166,9 +169,14 @@ async function review(ctx, order) {
  * returns } with the reasons for the builder; else why it waits. */
 export async function pageReviewStep(given) {
   const ctx = { ...given, looks: new Map() };
-  const order = readOrder(ctx.file);
-  if (!pageReviewDue(order)) return { ok: true };
   try {
+    const refused = await pageRefusal(ctx);
+    if (refused) {
+      return { ok: false, code: 'not-connected',
+        message: `page review: held: ${refused}` };
+    }
+    const order = readOrder(ctx.file);
+    if (!pageReviewDue(order)) return { ok: true };
     return await reviewed(ctx, order);
   } catch (e) {
     if (e instanceof CannotSay) return pageCannot(ctx, e.message);

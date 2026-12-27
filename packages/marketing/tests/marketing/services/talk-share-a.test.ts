@@ -20,6 +20,7 @@ import {
   CLIENT, PERIOD, askAsClient, m2aRig, storeDoc, submission, walkAll,
   type M2aRig,
 } from "./m2a-kit";
+import { filedNo } from "./no-after-ruling";
 
 const DOC = "creative-direction";
 const MAKER = "creative-director";
@@ -252,6 +253,10 @@ describe("hand-over: no end without the receiver's word", () => {
       { consult: id, answer: "Warm, final.", stands: true })).ok)
       .toBe(true);
     const asker = await moveOf(r, id, "copywriter");
+    await filedNo(r.ports.store, CLIENT, id, "copywriter", "Still no.",
+      await close(asker.host, id, false, "Still no."));
+    expect((await call((await moveOf(r, id, ruler)).host, "consult_answer",
+      { consult: id, answer: "It stands.", stands: true })).ok).toBe(true);
     expect((await close(asker.host, id, true)).ok).toBe(true);
     expect((await talkOf(r, "copywriter")).state).toBe("answered");
     const maker = await moveOf(r, id, MAKER);

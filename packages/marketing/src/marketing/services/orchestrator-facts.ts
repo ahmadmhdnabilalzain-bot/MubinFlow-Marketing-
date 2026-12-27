@@ -22,6 +22,7 @@ import {
   marketingOk, marketingRefuse, type MarketingAnswer, type MarketingPorts,
   type MarketingCollection, type MarketingStoreOps,
 } from "../ports";
+import { marketingOwnClient } from "./own-order";
 
 /** The ports the facts are read through. */
 export type MarketingFactsPorts = Pick<MarketingPorts, "clock" | "audit">
@@ -31,6 +32,10 @@ export type MarketingFactsPorts = Pick<MarketingPorts, "clock" | "audit">
 export type MarketingView = {
   client: string; period: string; today: string; level: 0 | 1 | 2;
   hold?: "no-plan" | "paused"; scope: MarketingServiceId[];
+  /** The set-up records are not there yet: talks run, nothing planned. */
+  setupMissing?: boolean;
+  /** With work on file, so a record of theirs is gone. */
+  setupLost?: boolean;
   /** True once the client has entered a budget: only then is the scope
    * the services bought, and an assessment of the rest is not made. */
   scopeKnown?: boolean;
@@ -190,6 +195,39 @@ async function preload(ops: MarketingStoreOps, client: string,
   return over;
 }
 
+/** Why records are not there: a client who signed up and was never worked
+ * for is in set-up; with work on file they were lost. False: neither. */
+async function without(ops: MarketingStoreOps, client: string,
+  orders: number, docs: readonly Doc[]):
+  Promise<"set-up" | "lost" | false> {
+  // our own order's client never signs up and never pays
+  if (marketingOwnClient(client)) return "set-up";
+  const account = await ops.get(client, "signup-account", client);
+  if (!account.ok && orders === 0) return false;
+  const tasks = await ops.list(client, "task");
+  if (!tasks.ok) return false;
+  // the brief is the chat's own, filed before any set-up
+  const worked = docs.some((d) => d.envelope.artifact !== "client-brief")
+    || tasks.records.some((t) =>
+      !["consult", "escalation"].includes(t.record.artifact));
+  return worked ? "lost" : "set-up";
+}
+
+/** A client whose set-up is not done: no plan is made for them, and what
+ * could be released is held as the most careful case. Nothing is stored. */
+function bareView(client: string, period: string, today: string,
+  docs: Doc[], orders: readonly { id: string; state: string }[],
+  standing: MarketingView["standing"]): MarketingView {
+  return { client, period, today, setupMissing: true, level: 0,
+    hold: "no-plan", orders: orders.map((o) => ({ id: o.id,
+      paid: o.state === "paid" })), scope: [], scopeKnown: false,
+    conditions: [], major: majorOf(docs), standing, docs,
+    have: docs.map(haveOf), arabicCheck: true, replies: null,
+    regulated: true, paidAdvertising: "unknown",
+    briefUnknown: marketingBriefUnknownOf(docs),
+    ...marketingAssumedFactsOf(docs) };
+}
+
 /** Reads what the engine is asked about a client, for one period. The
  * reads are of `ops`: inside a transaction when the caller is in one. */
 export async function marketingReadView(ports: MarketingFactsPorts,
@@ -203,6 +241,22 @@ export async function marketingReadView(ports: MarketingFactsPorts,
     ops.list(client, "document")]);
   const book = await ops.list(client, "signup-order");
   if (!day.ok) return no("the date");
+  // records not there yet are no failed read: a bare view, nothing planned
+  const own = [sw, st, pr,
+    await ops.get(client, "content-choice", client)];
+  // the switch is the system's own: gone by itself, it was lost
+  if ([st, pr, own[3]!].some((x) => !x.ok)
+    && own.every((x) => x.ok || x.code === "not-found")
+    && standing.ok && docs.ok && book.ok) {
+    const filed = docs.records.map((r) => r.record);
+    const why = await without(ops, client, book.records.length, filed);
+    if (why) {
+      return marketingOk({ view: { ...bareView(client, period, day.date,
+        filed, book.records.map((x) => x.record),
+        standing.records.map((r) => r.record)),
+      ...(why === "lost" ? { setupLost: true } : {}) } });
+    }
+  }
   if (!sw.ok || !st.ok || !pr.ok || !standing.ok || !docs.ok) {
     return no("a record of the client");
   }

@@ -139,7 +139,9 @@ async function told(card, k, d, row) {
   try {
     await unfinished({ talks: store.talks, save: store.save, dir: k.out,
       order: k.job,
-      matter: `the card preview of ${card.id}${refusedToo(k.paid)}`,
+      matter: `the card preview of ${card.id}`,
+      // what changes from try to try is a reason, never the name
+      note: refusedToo(k.paid),
       // a ruled card waiting on its new picture keeps the talk's row
       of: (t) => !owesPicture(t), rule: seats.rule, have: seats.have,
       ...(k.orderFile && { file: k.orderFile }) });
