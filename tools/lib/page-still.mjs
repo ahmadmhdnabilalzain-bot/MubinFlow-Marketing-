@@ -69,8 +69,9 @@ export function stillness(dir) {
       cover.push(pathname);
       return r.continue();
     }
-    const got = await r.fetch();
-    return r.fulfill({ response: got, body: stop(body) });
+    // answered from the file itself: nothing is asked of any server
+    return r.fulfill({ status: 200, body: stop(body),
+      contentType: /\.gif$/i.test(file) ? 'image/gif' : 'image/png' });
   };
   /** After the page settled: drawings stand; what to mask. */
   const freeze = async (page) => {
