@@ -26,3 +26,12 @@ test('4yu: the order opens through the flow with its named pieces',
     // files are handed over: no publisher is asked for at opening
     assert.equal(await records.get('social-publisher', key), undefined);
   });
+
+test('a test run never writes the filed profile', async () => {
+  const { ownProfile, OWN } = await import('./lib/social-own-order.mjs');
+  const records = ownProfile();
+  const had = await records.get('client-dossier', OWN.client);
+  const { DOSSIER } = await import('./lib/client-dossier.mjs');
+  await assert.rejects(records.put(DOSSIER, OWN.client, had ?? {}),
+    /a test may not write/);
+});

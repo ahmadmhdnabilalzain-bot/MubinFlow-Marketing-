@@ -20,7 +20,7 @@ import { unknownRow } from "./paid-call.mjs";
 import { askerOwes } from "./talk-asker.mjs";
 import { mostMakes } from "./make-count.mjs";
 import { unsettled } from "./talk-state.mjs";
-import { neverAccepted, watch } from "./usage-watch.mjs";
+import { neverAccepted, paidSent, watch } from "./usage-watch.mjs";
 import { UsageRefusal } from "./usage.mjs";
 
 export const MOST_MAKES = 2;
@@ -38,6 +38,9 @@ const underWay = (ctx, n) => askedAt([placeUnder(), placeOf(ctx, n)]
   .filter(Boolean).join("/"), ctx.ports.folder?.dir);
 /** Calls in a row the vendor never accepted before the run stops. */
 export const MOST_TRIES = 3;
+/** Makes cut before their send, at one place, before it waits for a person. */
+const CUTS = 3;
+const CUT = "stopped three times before anything was bought";
 const ASK = "Judge the made thing below against the same segments and its "
   + "approved sheet. An adjustment is a fault that needs it made again; "
   + "none found needs a reason per segment.";
@@ -99,7 +102,7 @@ async function attempt(ctx, shelf, at, steps) {
       + "else is sent for it until it is released");
   }
   if (!owed) shelf.count({ ...entry, plan: at.plan });
-  // counted before the call: a run that dies in it has spent this make
+  // counted before the call; it stays counted only where the door has it
   const prior = !shelf.take && ctx.part?.waiting?.get();
   if (!shelf.take) {
     // `open`: under way. A run that finds it so asks this same take again
@@ -123,14 +126,10 @@ async function attempt(ctx, shelf, at, steps) {
     // held or unsent by the paid layer: nothing was bought, it is a try
     const unbought = ['refused', 'unsent'].includes(e.state);
     if (!unbought && !neverAccepted(e, sent)) {
-      // spent only when its end is known: with something of it at the
-      // door the take is still under way, and is asked again
+      // with something of it at the door the take is still under way, and
+      // is asked again; with nothing there its end is known
       if (!e.state && !underWay(ctx, entry.n)) {
-        shelf.spent(entry);
-        if (!shelf.take) {
-          ctx.part?.waiting?.put({ ...(prior || { plan: at.plan }),
-            n: entry.n });
-        }
+        ended(ctx, shelf, at, { entry, prior, left: paidSent(e, sent) });
       }
       throw e;
     }
@@ -144,9 +143,27 @@ async function attempt(ctx, shelf, at, steps) {
   }
 }
 
+/** A make that failed with nothing at the door: spent where a call left,
+ * else no make at all (a silent maker, a fault before the send). */
+function ended(ctx, shelf, at, { entry, prior, left }) {
+  if (left) shelf.spent(entry);
+  else {
+    shelf.tried(entry);
+    ctx.record.makes.pop();
+  }
+  if (!shelf.take) {
+    ctx.part?.waiting?.put(left ? { ...(prior || { plan: at.plan }),
+      n: entry.n } : prior || { ...at });
+  }
+}
+
 /** Buys the next make and files it; three tries in a row stop with the
  * vendor's own message, and a later run may try again. */
 async function buy(ctx, shelf, at, steps) {
+  // a release allows one more make, and it starts the run of cuts again
+  if (at.cuts >= CUTS && allowed(ctx) === MOST_MAKES) {
+    throw refusal(ctx, held(ctx, shelf, `${HELD_FOR}: ${CUT}`));
+  }
   if (at.n >= allowed(ctx)) {
     throw refusal(ctx, held(ctx, shelf,
       `${HELD_FOR}: bought ${at.n} times and nothing is on file`));
@@ -253,21 +270,35 @@ function passed(ctx, shelf) {
   else rowsOff(on, [madeTalkId(ctx.job)]);
 }
 
+/** What an earlier run left under way. A take at the door, or one a live
+ * maker holds, is asked for again in its own place: the paid door waits
+ * for it or collects it, never buys it twice. One the door has nothing of
+ * never left: it was no make, so it is taken back and the cut counted.
+ * One seen at the door once stays counted: a released take of the piece
+ * may since have gone out under its record. */
+function takeUp(ctx, shelf, at) {
+  const here = underWay(ctx, at.n);
+  if (here) {
+    at.seen = at.n;
+    ctx.part?.waiting?.put({ ...at });
+  }
+  if (here || (at.open !== process.pid && alive(at.open))) {
+    at.owed = at.n;
+    at.n -= 1;
+  } else if (at.seen !== at.n) {
+    shelf.tried({ job: ctx.job.id, n: at.n, at: new Date().toISOString() });
+    at.n -= 1;
+    at.cuts = (at.cuts ?? 0) + 1;
+    ctx.part.waiting.put({ ...at, open: undefined });
+  }
+  delete at.open;
+}
+
 async function madeAndJudged(ctx, shelf, sheet, steps) {
   // a shelf that takes files every make itself, and counts them
   const at = (shelf.take ? null : ctx.part?.waiting?.get())
     ?? await start(ctx, shelf, sheet, steps);
-  // a take counted and still under way: its place is asked again, so the
-  // paid door waits for it or collects it, and never buys it twice
-  if (at.open) {
-    // (a maker alive elsewhere may not have reached the door yet)
-    if (underWay(ctx, at.n)
-      || (at.open !== process.pid && alive(at.open))) {
-      at.owed = at.n;
-      at.n -= 1;
-    }
-    delete at.open;
-  }
+  if (at.open) takeUp(ctx, shelf, at);
   // a release on the talk buys one more: the refusal no longer stands
   if (at.status === "refused" && at.n < allowed(ctx)) at.status = "faulty";
   if (at.status === "refused") {

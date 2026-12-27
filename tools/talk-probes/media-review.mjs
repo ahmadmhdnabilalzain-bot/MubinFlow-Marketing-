@@ -11,10 +11,19 @@ import { findingsOf } from '../lib/may-lift.mjs';
 import { modelOfAgent } from '../lib/seat-model.mjs';
 import { ends, makerWords, temp } from './version-kit.mjs';
 import { step } from './plant.mjs';
+import { seatsSay } from '../lib/had-testkit.mjs';
 import { endsHeld } from './held-end.mjs';
 
-const FOUND = 'Findings: {"findings": [{"finding": "the light is '
-  + 'flat", "kind": "light"}]}\n';
+// Under the lift walk, and where MEDIA_FINDING=taste, the finding is one of
+// taste, so the seats are asked. Elsewhere it is hard: no "stands" lifts it,
+// and only a new make ends it.
+const tasted = () => process.env.MEDIA_FINDING === 'taste';
+const found = (finding, kind) => `Findings: {"findings": [{"finding": "${
+  finding}", "kind": "${kind}"}]}\n`;
+const said = () => (seatsSay.walk || tasted()
+  ? [found('the light is flat', 'light'), 'The light is flat.\n']
+  : [found('a hand with six fingers', 'defect'),
+    'The hand has six fingers.\n']);
 
 async function run(verdicts, t = ends(), dir = temp(t, 'media-'),
   take = 'a take') {
@@ -29,9 +38,10 @@ async function run(verdicts, t = ends(), dir = temp(t, 'media-'),
   for (const v of verdicts) {
     // the same bytes pass after a return only by a declared withdrawal; an
     // honest return lists what it refuses
+    const [listed, line0] = said();
     const back = v === 'pass'
-      ? 'Withdrawn: yes\nBecause: it reads at full size.\n' : FOUND;
-    const flat = v === 'returned' ? 'The light is flat.\n' : '';
+      ? 'Withdrawn: yes\nBecause: it reads at full size.\n' : listed;
+    const flat = v === 'returned' ? line0 : '';
     const text = `Read.\n${flat}${back}Verdict: ${v}`;
     const { talk, line } = await mediaTalk({ a, text,
       returned: returnedBy(text), say: counted(async (who,
@@ -53,22 +63,28 @@ export default async function probe() {
   const t = ends();
   const kept = temp(t, 'media-');
   let times = 3;
-  // where the yes is there at once, "stands" on a review that stopped lifts
-  // nothing; released or clocked later, the two seats lift its taste finding
-  // and the work goes on
+  // "stands" lifts no hard finding (may-lift.mjs): the talk stays
+  // closed by both, the judgement held, until a new make passes
   let verdict = 'returned';
-  const held = { words: 'the manager cannot lift this', rows: [{
+  let take = 'a take';
+  const held = { words: 'unlifted|ruling of talk .* stops|cannot lift this'
+    + '|not acted on',
+    rows: [{
     matter: 'J1/pictures/media-review:item-1@9dcdf8802bad', talk: true,
-    says: 'cannot lift this: .*needs: a new make' }], asks: [2, 1],
+    says: 'lifts nothing here|was not lifted and is to be met' }], asks: [2, 1],
   open: 0 };
-  endsHeld({ stop: held }, () => { verdict = 'pass'; });
-  // once the review passes, the command asks nothing more about an unchanged
-  // take (media-judged.mjs sameAsLast); mediaTalk alone would judge it anew
+  // released and asked afresh, the second side is asked twice as well
+  if (!tasted()) {
+    endsHeld({ stop: held, late: { ...held, asks: [2, 2] }, quiet: held },
+      () => { verdict = 'pass'; take = 'a new make'; });
+  }
+  // once a taste finding is lifted, the command asks nothing more about an
+  // unchanged take (media-judged.mjs sameAsLast); mediaTalk alone would
   let passed;
-  const same = async (verdicts, ...take) => {
+  const again = async (...args) => {
     if (passed) return passed;
-    const got = await run(verdicts, t, kept, ...take);
-    if (!got.gate.length) passed = got;
+    const got = await run(...args);
+    if (tasted() && !got.gate.length) passed = got;
     return got;
   };
   const never = await step(() => run(Array(times).fill('returned'), t, kept),
@@ -76,9 +92,9 @@ export default async function probe() {
       times = 1;
       // `fresh`: the maker's new take is handed in by the same command
       if (process.env.TALK_PLANT === 'fresh') {
-        return same(['returned'], 'another take');
+        return again(['returned'], t, kept, 'another take');
       }
-      return same([verdict]);
+      return again([verdict], t, kept, take);
     });
   if (!late) assert.match(never.gate.join(), /ruling of talk .* stops/);
   // the talk as the last command left it

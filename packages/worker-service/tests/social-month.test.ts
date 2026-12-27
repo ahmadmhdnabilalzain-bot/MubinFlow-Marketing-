@@ -153,7 +153,7 @@ describe("a piece not approved by its slot moves", () => {
     const story = (await r.state())!.stories!.find((s) => s.id === "p1-story")!;
     expect(story.publishAt).toBe(now.storyAt);
   });
-  it("moves a post never shown without telling of an approval", async () => {
+  it("gives a post held by us no new day until it is shown", async () => {
     const r = monthRig({ mix: MIX1, firstDay: "2026-12-28" });
     r.facts.regulated = true;
     await r.tick();
@@ -163,9 +163,10 @@ describe("a piece not approved by its slot moves", () => {
     await r.rec.put("social-order", "demo-bakery/o1", rec);
     const told = async () => (await r.keys())
       .filter((k) => k.startsWith("p1/moved/"));
+    const was = rec.pieces[0]!.publishAt;
     for (let n = 0; n < 8; n++) { r.hours(200); await r.tick(); }
     const now = (await r.state())!.pieces[0]!;
-    expect(Date.parse(now.publishAt!)).toBeGreaterThan(Date.parse(r.now()));
+    expect([now.publishAt, now.moved]).toEqual([was, undefined]);
     expect(await told()).toEqual([]);
   });
   it("an approved piece is left to its slot", async () => {

@@ -1,6 +1,7 @@
 // A client's shop in the live host. Money is taken online only through
 // the client's own payment account: with none connected the order is
 // paid on delivery, and ours is never used.
+import { apart } from "./each-record";
 import {
   buyerFromForm, checkDoor, expireOrders, fail, inStock,
   markDelivered, placeOrder, releaseStock, startPayment,
@@ -113,12 +114,14 @@ async function afterSweep(h: ProdHost, client: string,
 /** One pass of the runner over every client's bookings and shop. */
 export async function commerceSweep(h: ProdHost, deps: CommerceDeps = {}) {
   for (const client of await commerceClients(h)) {
-    const s = await readSettings(h, client);
-    if (!s) continue;
-    await lapse(h, client, s);
-    if (!s.shop) continue;
-    await expireOrders(ordersOf(h, client), doorOf(deps, client, s),
-      h.time.iso());
-    await afterSweep(h, client, process.env);
+    await apart(h, client, { kind: "shop", id: client }, async () => {
+      const s = await readSettings(h, client);
+      if (!s) return;
+      await lapse(h, client, s);
+      if (!s.shop) return;
+      await expireOrders(ordersOf(h, client), doorOf(deps, client, s),
+        h.time.iso());
+      await afterSweep(h, client, process.env);
+    });
   }
 }

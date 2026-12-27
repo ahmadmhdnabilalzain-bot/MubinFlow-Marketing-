@@ -1,9 +1,10 @@
 // What the client does while the ads order waits for them: approving,
 // changing and writing the words, and approving the money.
-import { clearMatter, fileMatter } from "./team-matter";
+import { clearMatter, fileMatter, spendMark } from "./team-matter";
 import { adWordsWhy } from "./ads-words-gate";
 import { marketingAdLanguages } from "@payroll/contract";
-import { MAX_TRIES, type AdsRun, type AdsState } from "./ads-core";
+import { MAX_TRIES, tell, type AdsRun, type AdsState } from "./ads-core";
+import * as say from "./ads-order-texts";
 import { type AdsAct } from "./ads-ports";
 import { adShown, approve, moneyShown } from "./ads-mark";
 
@@ -54,8 +55,10 @@ export async function rewrite(r: AdsRun) {
     if (c.status !== "rewriting") continue;
     // each try is a paid model call: after a few, the team writes it
     const n = `rewrite/${id}/${c.rounds}`;
-    if ((r.s.failures[n] ?? 0) >= MAX_TRIES) continue;
     const key = `${r.client}/${r.order}/ads-rewrite/${id}/${c.rounds}`;
+    // after the last try, only the team's matter marked done buys one
+    if ((r.s.failures[n] ?? 0) >= MAX_TRIES
+      && !await spendMark(r.e, `${key}/end`, r.at)) continue;
     try {
       if (!r.p.preview.rewrite) throw new Error("no writer is joined");
       c.creative = await r.p.preview.rewrite(r.client, r.order, c.creative,
@@ -65,12 +68,16 @@ export async function rewrite(r: AdsRun) {
       delete c.print;
       delete c.note; delete r.s.held[id];
       await clearMatter(r.e, key);
+      await clearMatter(r.e, `${key}/end`);
     } catch (e) {
       r.s.held[id] ??= ["the change asked for is not made yet"];
       const tries = r.s.failures[n] = (r.s.failures[n] ?? 0) + 1;
-      const end = tries >= MAX_TRIES ? ` It failed ${tries} times and is `
-        + "not tried again: please write it." : "";
+      const end = tries >= MAX_TRIES ? " It is not tried again by itself: "
+        + "mark this done for one more try." : "";
+      if (end) await tell(r, `rewrite-held/${id}/${c.rounds}`, say.held());
       // a matter of its own: an open one keeps its first words
+      // one row a stuck change: the last one takes the first's place
+      if (end) await clearMatter(r.e, key);
       await fileMatter(r.e, end ? `${key}/end` : key, { client: r.client,
         order: r.order, kind: "ads-held", at: r.at,
         reasons: [`The client asked for a `

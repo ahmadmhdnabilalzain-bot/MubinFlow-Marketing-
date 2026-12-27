@@ -26,6 +26,7 @@ import { resumeHeld, tellHold, carry, makeFirstSet, plain, releaseHeld, vetted }
 import { buyerSettled } from "./social-order-buyer";
 import { directionSettled } from "./social-direction";
 import { noted, readLeftOver } from "./social-order-comments";
+import { madeSoFar, unanswered } from "./social-turns";
 import { carryAndShow, checkMade, makeNextPiece, makeScripted }
   from "./social-one-by-one";
 import {
@@ -37,7 +38,7 @@ import { freeChange, hoursSince, reminderDue, silenceApproves }
 import { leftOutLine, socialLine } from "./social-order-lines";
 import { noteChange, promised } from "./social-promise";
 import {
-  monthSilence, moveLate, showMonth, startMaking, watchWindow,
+  monthSilence, moveIfLate, moveLate, showMonth, startMaking, watchWindow,
 } from "./social-month";
 import type {
   ClientAct, PieceState, SocialFacts, SocialOrderPorts, SocialPiece,
@@ -76,6 +77,7 @@ async function takeAct(c: Ctx, a: ClientAct) {
     && x.status === "waiting");
   if (!p) await busy(c, a);
   if (p && a.kind === "approve") {
+    await moveIfLate(c, p);
     p.status = "approved"; p.approvedBy = "client";
     p.approvedAt = c.at;
     if (p.awaitsYes) await yesGiven(c, p);
@@ -168,6 +170,11 @@ async function reviseOne(c: Ctx, p: PieceState) {
       socialLine("ours-changed"));
   }
   keepStory(c.rec, p);
+  // one at a time, a change released late waits its turn
+  if (c.oneByOne && c.rec.pieces.some((x) => x !== p && unanswered(x))) {
+    p.status = "held";
+    return;
+  }
   await show(c, p);
 }
 
@@ -330,6 +337,7 @@ async function one(c: Ctx) {
     // no silence on the owner's test order, so no message says so
     c.hours = null;
     c.rec.answerHours = null;
+    c.oneByOne = true;
     return oneByOne(c, f, was);
   }
   await startMaking(c, f);
@@ -364,7 +372,7 @@ async function one(c: Ctx) {
 }
 
 /** The owner's test order (4wr): one piece, then the owner's word.
- * No month window, no silence, no slot moves. */
+ * No month window and no silence; a yes after the slot moves it once. */
 async function oneByOne(c: Ctx, f: SocialFacts, was: boolean) {
   await releaseHeld(c, { carry: carryAndShow,
     change: async (p) => { await reviseOne(c, p); } });
@@ -374,7 +382,7 @@ async function oneByOne(c: Ctx, f: SocialFacts, was: boolean) {
   await reviseDue(c);
   await makeNextPiece(c, f);
   await finish(c, was,
-    c.rec.pieces.length >= f.count && allApproved(c));
+    madeSoFar(c) >= f.count && allApproved(c));
 }
 
 /** Keeps the tick's work; delivers once every piece is approved. */

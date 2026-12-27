@@ -111,29 +111,18 @@ const NONE = { rec: null, held: false, busy: false, put() {}, drop() {},
   done() {} };
 const TAKEN = { ...NONE, busy: true };
 
-/** The holder touches its lock this often: a holder on another host
- * cannot be asked whether it lives, so file-lock.mjs judges it by age. */
-export const BEAT_MS = 15_000;
-
 /** Runs `fn` alone on the lock at `file`: a second run waits for it. */
 export async function alone(file, fn, every = 200) {
   let release;
   while (!(release = tryLock(file))) {
     await new Promise((done) => setTimeout(done, every));
   }
-  const beat = setInterval(() => touch(file), BEAT_MS);
-  beat.unref();
   try {
     return await fn();
   } finally {
-    clearInterval(beat);
     release();
   }
 }
-
-const touch = (file) => {
-  try { fs.utimesSync(file, new Date(), new Date()); } catch { /* gone */ }
-};
 
 /** Takes the record of one piece of work before anything is done for it.
  * While another caller holds it the answer is `busy`: in progress, and
@@ -146,11 +135,8 @@ export function claim(dir, key) {
   fs.mkdirSync(dir, { recursive: true });
   const release = tryLock(lock);
   if (!release) return TAKEN;
-  const beat = setInterval(() => touch(lock), BEAT_MS);
-  beat.unref();
   let found;
   try { found = heldRecord(file) ?? null; } catch (e) {
-    clearInterval(beat);
     release();
     throw e;
   }
@@ -162,10 +148,7 @@ export function claim(dir, key) {
     put: (next) => saveWhole(file, JSON.stringify(
       { at: Date.now(), ...next, pid: process.pid })),
     drop: () => fs.rmSync(file, { force: true }),
-    done: () => {
-      clearInterval(beat);
-      release();
-    },
+    done: release,
   };
 }
 

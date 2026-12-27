@@ -2,6 +2,7 @@
 // team once, and leaves it when the row is answered or closed: a held
 // reply past its deadline (no agent is asked again), and a matter answered
 // three times without success.
+import { apart } from "./each-record";
 import {
   answersOf, clearMatter, fileMatter, TEAM_MATTERS,
 } from "@payroll/marketing-worker-service";
@@ -57,13 +58,15 @@ export function replyWaitStep(h: ProdHost): RunnerStep {
     const all = await h.ports.store.operatorViewClientIds();
     if (!all.ok) throw new Error("the clients could not be listed");
     const waiting = new Set<string>();
+    const unread: string[] = [];
     for (const client of all.clients) {
-      await ofClient(h, env, client, waiting);
+      if (!await apart(h, client, { kind: "reply-waits", id: client },
+        () => ofClient(h, env, client, waiting))) unread.push(`${client}/`);
     }
     for (const { key, value } of await env.records.list<{ kind: string }>(
       TEAM_MATTERS)) {
       if ((value.kind === KIND || value.kind === STUCK)
-        && !waiting.has(key)) {
+        && !waiting.has(key) && !unread.some((c) => key.startsWith(c))) {
         await clearMatter(env, key);
       }
     }
