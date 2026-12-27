@@ -30981,6 +30981,20 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/post-make.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// unread is never \"nothing was sent back\": the post waits"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/pre-payment.ts",
    "rules": 1,
    "kinds": "all",
@@ -31288,6 +31302,21 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/run-ceiling.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// A period's ceiling of runs stops work, never silently: ",
+    "one row to the"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/sampling-pick.ts",
    "rules": 1,
    "kinds": "all",
@@ -31334,6 +31363,20 @@
    "kinds": "all",
    "words": [
     "// again, and the client is asked again. Never silent."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/sent-back-wait.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// unread is never \"nothing was sent back\": the task waits"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -32912,6 +32955,21 @@
      "packages/marketing/tests/marketing/services/reads-that-f",
      "ail.test.ts"
     ]
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/words-unread.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// What the client wrote could not be read: that is never ",
+    "\"they wrote"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
