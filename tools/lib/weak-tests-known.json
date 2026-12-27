@@ -987,9 +987,7 @@
   "source-search:355d184cff"
  ],
  "tests/journeys/front-walk.test.ts": [
-  "every:d1ed021c8b",
-  "every:b834df0187",
-  "every:f8f9942f2f"
+  "every:b834df0187"
  ],
  "tests/journeys/logo.test.ts": [
   "no-assertion:33a0c717e6",

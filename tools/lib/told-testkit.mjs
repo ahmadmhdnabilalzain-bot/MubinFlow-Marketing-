@@ -142,7 +142,8 @@ export function pictureRoad() {
   return { job: JOB, calls: () => calls, rows: () => openRows(file),
     run: async () => {
       for (const version of [1, 2, 3, 4]) {
-        await reviewTalk(ctx, { version: `${version}`.repeat(64), ok: false,
+        // a picture's version is the print of its bytes, a text
+        await reviewTalk(ctx, { version: `print-${version}`, ok: false,
           points: ['soft'] })
           .catch(walkThrow);
       }

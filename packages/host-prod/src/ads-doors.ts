@@ -9,6 +9,7 @@
 import { marketingTalkHeldAlarm, marketingTalkReleased }
   from "@payroll/marketing/marketing";
 import { fieldsOf } from "./ads-checkout";
+import { adsUnread } from "./ads-missing-doors";
 import { holdOrders } from "./outside-tools";
 import { createHash } from "node:crypto";
 import { createZernio } from "@payroll/marketing-connect-zernio";
@@ -335,8 +336,9 @@ async function build(h: ProdHost, s: AdsSeams): Promise<AdsDoors> {
     ? offAccounts(over.off) : over!);
   const gate = spendGates(h.ports.store, h.time.ms).unit;
   const facts = replyFactsOf(h);
+  const replyDoors = s.doors ?? ADS_WIRED_DOORS;
   const replies = guardReplies(briefGated(adsReplies({
-    doors: s.doors ?? ADS_WIRED_DOORS,
+    doors: replyDoors,
     now: h.time.iso, model: s.model ?? recordedReplyModel,
     facts: async (c, o): Promise<ReplyFacts> => (await facts(c, o))
       ?? { approved: [], never: [], regulated: true } }), facts), rec);
@@ -379,9 +381,11 @@ async function build(h: ProdHost, s: AdsSeams): Promise<AdsDoors> {
   const jobs: AdsDoors["jobs"] = { adsOrders: ports,
     ...(s.listen ? { adsListen: s.listen } : {}),
     ...(s.commerce ? { adsCommerce: s.commerce } : {}),
-    adsCrisis: s.crisis ?? crisisDoors(h, ports) };
+    adsCrisis: s.crisis ?? { ...crisisDoors(h, ports),
+      blind: (on) => adsUnread(replyDoors, on) } };
   const edit = editOver(h, rec, s.read);
-  return { ports, watch, env, step: repliesStep(h, ports), jobs, edit };
+  return { ports, watch, env, step: repliesStep(h, ports,
+    (on) => adsUnread(replyDoors, on)), jobs, edit };
 }
 
 const KEPT = new WeakMap<ProdHost, Promise<AdsDoors>>();

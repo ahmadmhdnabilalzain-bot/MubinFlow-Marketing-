@@ -31,7 +31,11 @@ const DECLARED_NEEDS = "your words are noted and the row stays open until "
 const GO_NEEDS = "noted, still open; press Go on to run it again "
   + "(goOn: true)";
 
-const neededOn = (a: MarketingAlarm) => a.shelf === "chat" ? CHAT_NEEDS
+const DATE_NEEDS = "noted, still open; answer with date: when the post "
+  + "goes out";
+
+const neededOn = (a: MarketingAlarm) => a.subject.startsWith("new date ")
+  ? DATE_NEEDS : a.shelf === "chat" ? CHAT_NEEDS
   : marketingNeedsGoOn(a) ? GO_NEEDS : DECLARED_NEEDS;
 
 /** `alarm_answer`: only the account manager, or the operations manager
@@ -73,7 +77,7 @@ export async function marketingToolAlarm(env: MarketingToolEnv,
         now.instant, by, i.answer);
     if (!w.ok && !w.noted) return marketingRefuse("already-decided", w.why);
     // words kept on the open row: committed, and said so below
-    if (!w.ok) return marketingOk({});
+    if (!w.ok) return marketingOk({ refused: w.why });
     const at = { now: now.instant, period: run.task.period! };
     // a reply's row is answered by its declared field: no talk of its own
     const bad = by === "operations-manager" && !marketingReplyRow(got.record)
@@ -82,6 +86,10 @@ export async function marketingToolAlarm(env: MarketingToolEnv,
     return bad ?? marketingOk({});
   });
   if (!r.ok) return marketingToolNo("already-decided", r.message);
+  // a refused date is said with its reason; the words are kept
+  if (i.answer.date && "refused" in r && typeof r.refused === "string") {
+    return marketingToolNo("bad-input", r.refused);
+  }
   // words a row only noted are no answer: say so, and what is needed
   const after = await ports.store.get(run.client, "alarm",
     marketingAlarmKey(i));

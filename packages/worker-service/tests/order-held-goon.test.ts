@@ -18,7 +18,10 @@ function world() {
   const create = async (c: string, col: string, rec: Alarm) =>
     kept.has(`talk-held/${rec.subject}`)
       ? { ok: false, code: "exists" } : put(c, col, rec);
-  const e = { host: { ports: { store: { create, replace: put,
+  const list = async (_c: string, _col: string, of: (a: Alarm) => boolean) =>
+    ({ ok: true, records: [...kept.values()].filter(of)
+      .map((record) => ({ record, version: 1 })) });
+  const e = { host: { ports: { store: { create, replace: put, list,
     get: async (_c: string, _col: string, id: string) => kept.has(id)
       ? { ok: true, version: 1, record: kept.get(id) }
       : { ok: false, code: "not-found" } } } } } as never;

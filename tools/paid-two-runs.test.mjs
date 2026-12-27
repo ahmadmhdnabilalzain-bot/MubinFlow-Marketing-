@@ -34,6 +34,7 @@ await command(() => withUsage({ job: 'INT-two', step: 's',
 `);
 const env = { ...process.env, MF_JOBS_ROOT: jobs,
   MF_WARM_FILE: path.join(dir, 'warm.json'),
+  MF_SPEND_ROOT: path.join(dir, 'spend'),
   PATH: `${path.join(dir, 'bin')}${path.delimiter}${process.env.PATH}` };
 delete env.NODE_TEST_CONTEXT;
 const bought = () => fs.readFileSync(calls, 'utf8').length;

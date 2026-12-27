@@ -22031,11 +22031,12 @@
   },
   {
    "id": "packages/contract/src/marketing-product-post.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "/** Platform fields: scalars only, at most 20, safe names. ",
-    "*/"
+    "*/ ⏎ /** Its planned time passed: shown with no date and ",
+    "never sent until"
    ],
    "check": "code",
    "evidence": [
@@ -26251,11 +26252,9 @@
     "* gives each test its own). The pool needs two connections ",
     "at least:"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/host-pg/tests/pg-restart-child.ts"
    ]
   },
   {
@@ -26463,17 +26462,29 @@
   },
   {
    "id": "packages/host-prod/src/ads-zernio-port.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "* sent again only well inside that, never after. ",
-    "[judgment] */ ⏎ * is searched first, and only when it ",
-    "holds no such campaign is it sent"
+    "[judgment] */ ⏎ /** What a clear answer made: taken as it ",
+    "is, never looked for. */"
    ],
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/ads-goal-table.test.ts",
     "packages/host-prod/tests/ads-new-writers.test.ts"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/ads-zernio-redate.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// back decides: days not taken are never called moved."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/ads-zernio-redate.test.ts"
    ]
   },
   {
@@ -27176,12 +27187,12 @@
   },
   {
    "id": "packages/host-prod/src/schedule-doors.ts",
-   "rules": 3,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// must release a piece, the configuration's switch. Off, ",
-    "unnamed or ⏎ * read by the file's own name only, never a ",
-    "path, and nothing outside the"
+    "unnamed or ⏎ /** Whether a client's pieces must be ",
+    "released by a person: unless the"
    ],
    "check": "code",
    "evidence": [
@@ -27271,8 +27282,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/logo-host.test.ts",
-    "packages/host-prod/tests/review-join-scope.test.ts"
+    "packages/host-prod/tests/film-check.test.ts",
+    "packages/host-prod/tests/logo-host.test.ts"
    ]
   },
   {
@@ -27354,6 +27365,19 @@
    "evidence": [
     "packages/host-prod/tests/review-wire-green.test.ts",
     "packages/host-prod/tests/website-wire.test.ts"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/social-files.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* read by the file's own name only, never a path, and ",
+    "nothing outside the"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/schedule-doors.test.ts"
    ]
   },
   {
@@ -27514,6 +27538,19 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/web-child.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// The web app a host starts beside itself. It never ",
+    "outlives the host:"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/web-child.test.ts"
    ]
   },
   {
@@ -28356,6 +28393,22 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/ports/files-seal.ts",
+   "rules": 4,
+   "kinds": "all",
+   "words": [
+    "// profiles refuse one, so the file that is watched has to ",
+    "be the file ⏎ // that is sent. Picture and sound are ",
+    "copied, never encoded again. The"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/ports/files-use.ts",
    "rules": 1,
    "kinds": "all",
@@ -28378,11 +28431,9 @@
     "with room, so ⏎ /** The bytes of a file in pieces, so a ",
     "large file is never held"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/files-sealed.test.ts"
    ]
   },
   {
@@ -29239,6 +29290,19 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/date-row.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// next free day of the order's own plan and closes only ",
+    "when a date ⏎ // unread is never \"no free day\""
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/services/date-row.test.ts"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/effort.ts",
    "rules": 1,
    "kinds": "all",
@@ -29274,10 +29338,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/film-watch-record.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "/** The team's own words: never shown to a client. */"
+    "/** The team's own words: never shown to a client. */ ⏎ ",
+    "/** True where our team turned this file down: it never ",
+    "goes out, whatever"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -30062,6 +30128,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/marketing/tests/marketing/intake-watch-sent.test.ts",
     [
      "packages/marketing/tests/marketing/services/intake-watch",
      "-figures.test.ts"
@@ -30367,6 +30434,21 @@
     "// one more line in the client's language, sent only if ",
     "the watch ⏎ // passes it and recorded on the safe road. ",
     "Once per alarm, never after"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/intake-watch-sent.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// each language written must say something ⏎ // never ",
+    "\"sent\": the row is opened to be answered again"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -31459,11 +31541,12 @@
    "words": [
     "// with their words, so they never vanish."
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/ceiling-row.",
+     "test.ts"
+    ]
    ]
   },
   {
@@ -31492,7 +31575,8 @@
     [
      "packages/marketing/tests/marketing/services/row-long-wor",
      "ds.test.ts"
-    ]
+    ],
+    "packages/marketing/tests/marketing/services/sent-back-world.ts"
    ]
   },
   {
@@ -32710,7 +32794,7 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/toolhost-review.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "/** Refuses a review decision whose viewer or platform ",
@@ -38757,6 +38841,19 @@
    ]
   },
   {
+   "id": "packages/site-look/src/session.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// the answer, never \"behind a sign-in\""
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-look/tests/launch-quiet.test.ts",
+    "packages/site-look/tests/review-frame-post.test.ts"
+   ]
+  },
+  {
    "id": "packages/site-look/src/tags-report.ts",
    "rules": 1,
    "kinds": "website",
@@ -43188,6 +43285,22 @@
    ]
   },
   {
+   "id": "packages/worker-service/src/ads-asks.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// 4un, 5dg): made at most `MARKETING_TALK_ASKS` times in ",
+    "all, then one ⏎ // before it is made, so one a dead ",
+    "process never heard of still counts."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/worker-service/src/ads-bid.ts",
    "rules": 1,
    "kinds": "all",
@@ -43207,6 +43320,22 @@
    "words": [
     "/** The spend of two days running was not read: unknown, ",
     "never 0. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/ads-build-send.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// answer, or the writer cannot tell) is never sent again ",
+    "by itself: only ⏎ // a writer that looks first is called ",
+    "again, at most as often as any"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -43276,7 +43405,7 @@
   },
   {
    "id": "packages/worker-service/src/ads-core.ts",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "/** Spreading the month: the days a plan covers at most. ",
@@ -43285,8 +43414,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-forecast.test.ts",
-    "packages/worker-service/tests/ads-order-proof.test.ts"
+    "packages/worker-service/tests/ads-cut.test.ts",
+    "packages/worker-service/tests/ads-dates-cut.test.ts"
    ]
   },
   {
@@ -43318,7 +43447,7 @@
   },
   {
    "id": "packages/worker-service/src/ads-crisis.ts",
-   "rules": 8,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "// the hold by a signed-in act; silence and a quiet ",
@@ -43356,6 +43485,21 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/ads-forecast.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/ads-launch.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// start that keeps failing is made at most ",
+    "`MARKETING_TALK_ASKS` times;"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -43462,7 +43606,7 @@
   },
   {
    "id": "packages/worker-service/src/ads-ports.ts",
-   "rules": 13,
+   "rules": 14,
    "kinds": "all",
    "words": [
     "/** The client's own silence window in hours, or never. */ ",
@@ -43851,6 +43995,22 @@
    ]
   },
   {
+   "id": "packages/worker-service/src/film-order.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// client's own signed yes on those exact bytes passes it, ",
+    "silence never, ⏎ // and a file our team turned down never ",
+    "goes out."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/worker-service/src/jobs.ts",
    "rules": 4,
    "kinds": "all",
@@ -43990,6 +44150,21 @@
    ]
   },
   {
+   "id": "packages/worker-service/src/order-held.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "/** The subject of a matter's new row: never one that is ",
+    "over. */ ⏎ // a row that passed is never taken up again: ",
+    "every answer on a row"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/one-row-a-matter.test.ts",
+    "packages/worker-service/tests/order-held-changed.test.ts"
+   ]
+  },
+  {
    "id": "packages/worker-service/src/order-holding.ts",
    "rules": 1,
    "kinds": "all",
@@ -44012,8 +44187,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/order-held-changed.test.ts",
-    "packages/worker-service/tests/order-held-goon.test.ts"
+    "packages/worker-service/tests/one-row-a-matter.test.ts",
+    "packages/worker-service/tests/order-held-changed.test.ts"
    ]
   },
   {
@@ -44028,6 +44203,20 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/round2-locks.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/order-net.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// account manager: the same row again, never a second, ",
+    "closed once cared for. ⏎ /** Each piece by itself: a ready ",
+    "one never covers a stuck one, and its"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/order-net.test.ts"
    ]
   },
   {
@@ -44401,7 +44590,7 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/audit-search.test.ts",
-    "packages/worker-service/tests/review-seo-ads.test.ts"
+    "packages/worker-service/tests/order-net.test.ts"
    ]
   },
   {
@@ -44635,11 +44824,12 @@
   },
   {
    "id": "packages/worker-service/src/social-month.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "/** A stand-in never counts as made: it is neither shown ",
-    "nor told. */"
+    "nor told. */ ⏎ * never made was never theirs to approve. ",
+    "*/"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -44703,8 +44893,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/social-buyer-wait.test.ts",
-    "packages/worker-service/tests/social-month-kit.ts"
+    "packages/worker-service/tests/piece-row-own.test.ts",
+    "packages/worker-service/tests/social-buyer-wait.test.ts"
    ]
   },
   {
@@ -44752,17 +44942,17 @@
   },
   {
    "id": "packages/worker-service/src/social-order-types.ts",
-   "rules": 5,
+   "rules": 7,
    "kinds": "all",
    "words": [
-    "* kept as it is made, so a crash and a retry never remake ",
-    "it. */ ⏎ * only once the script is approved, never before. ",
-    "*/"
+    "/** Its stand-in cost nothing: the ask never left. */ ⏎ * ",
+    "kept as it is made, so a crash and a retry never remake ",
+    "it. */"
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/review-cap-social-pipe.test.ts",
-    "packages/worker-service/tests/schedule-ports.test.ts"
+    "packages/worker-service/tests/order-net.test.ts",
+    "packages/worker-service/tests/piece-row-own.test.ts"
    ]
   },
   {

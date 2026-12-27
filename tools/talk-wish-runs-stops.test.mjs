@@ -15,7 +15,8 @@ test('free words decide nothing: filed, the row open, nothing out',
     const [alarm] = await x.alarms();
     const calls = x.calls.p1;
     for (const [n, words] of FREE.entries()) {
-      assert.equal(await x.answer(alarm.subject, words), true, words);
+      // noted on the open row, so not an answer
+      assert.equal(await x.answer(alarm.subject, words), false, words);
       await x.run(31 + n);
     }
     assert.equal(x.calls.p1, calls);
@@ -197,7 +198,10 @@ for (const road of ['make', 'senior']) {
         assert.equal(now.subject, alarm.subject);
         assert.equal(now.answer, undefined, 'open again');
         assert.equal(open(now), true);
-        assert.match(now.figures, /Answered before: "go on with it"/);
+        // the row says how often it was answered to no end
+        assert.match(now.figures, day === 1
+          ? /Answered before: "go on with it"/
+          : /Answered 2 times, last: "go on with it"/);
         assert.ok(now.history.some((h) => h.answer), 'the answer is kept');
         assert.equal(now.answerBy, alarm.answerBy, 'its deadline stands');
         assert.equal(now.escalatedAt, undefined, 'it can be sent up again');

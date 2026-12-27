@@ -7320,7 +7320,7 @@ then add the group to `org/client-arabic/gated.json`.
 
 ## B. In the app messages (apps/web/src/messages/)
 
-113 lines sit in gated parts; 1475 lines sit in parts with no gate record at
+113 lines sit in gated parts; 1476 lines sit in parts with no gate record at
 all and are served as they are. Lines per part:
 
 - app: 63
@@ -7368,7 +7368,7 @@ all and are served as they are. Lines per part:
 - services: 2
 - shell: 9
 - signIn: 26
-- signup: 71
+- signup: 72
 - standing: 12
 - states: 8
 - support: 84

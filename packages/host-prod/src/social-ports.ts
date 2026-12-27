@@ -177,6 +177,8 @@ SocialOrderPorts {
     ...(seams.filmPassed ? { filmPassed: seams.filmPassed } : {}),
     ...(seams.checkScript ? { checkScript: seams.checkScript } : {}),
     ...(seams.makeNext ? { makeNext: seams.makeNext } : {}),
+    ...(seams.remake ? { remake: seams.remake } : {}),
+    ...(seams.parts ? { parts: seams.parts } : {}),
     ...(seams.comments ? { comments: seams.comments } : {}),
     ...(seams.directions ? { directions: seams.directions } : {}),
     ...(seams.buyerGaps ? { buyerGaps: seams.buyerGaps } : {}),

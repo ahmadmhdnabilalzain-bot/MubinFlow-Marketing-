@@ -77,6 +77,12 @@ export async function month(makers: Makers = { does: "submit" }) {
         return { reason: "finished", turns: 1, costMicros: 1000, usage: {
           inputTokens: 1, outputTokens: 1, cachedTokens: 0 } };
       }
+      // a judge of an answer to the client says the change is made
+      if (String(t.todo).includes("changeMade: true")) {
+        return s.run({ ...q, dispatch: (n: string, i: unknown) =>
+          q.dispatch(n, n === "signoff_decide"
+            ? { ...i as object, changeMade: true } : i) });
+      }
       const part = String(t.todo).includes("`unchanged`");
       if (!part || makers.does !== "unchanged") return s.run(q);
       return s.run({ ...q, dispatch: (n: string, i: unknown) =>

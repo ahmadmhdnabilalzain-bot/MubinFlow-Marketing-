@@ -6,6 +6,7 @@
 // The judging holds stand as they are (4oj, 4ua). `deps`: { ask, shoot,
 // frames, jobsRoot, loop, model }.
 import { settleBuild } from './build-refusal.mjs';
+import { named } from './build-said.mjs';
 import path from 'node:path';
 import { buildOf, buildRecordOf } from './build-folder.mjs';
 import { buildUnread } from './build-needs.mjs';
@@ -164,7 +165,7 @@ const passed = (ctx, entry) => ruledOn(readOrder(ctx.file), 'bar-compare',
 function heldOut(ctx, why) {
   const talk = latestMaker(readOrder(ctx.file), BAR);
   endRound(ctx, BAR, { matter: talk?.id, seat: talk?.to,
-    why: `${BAR} is held: ${why}` });
+    why: `${BAR} is held: ${named(ctx.file, why)}` });
   pageHeld(ctx.file, ctx.jobNumber);
   return failed(`${why}; it goes back to the seats named`);
 }
@@ -234,7 +235,7 @@ async function sendBack(ctx, entry) {
     entry.refused);
   if (!again.ok) {
     if (again.code !== 'not-connected') {
-      await ruled(ctx, 'the repair was refused');
+      await ruled(ctx, named(ctx.file, 'the repair was refused'));
       if (!repairsLeft(ctx)) pageHeld(ctx.file, ctx.jobNumber);
       if (passed(ctx, entry)) return { ok: true };
     }

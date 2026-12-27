@@ -11,9 +11,13 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { launchQuiet, STEADY }
+  from '../../packages/site-look/src/quiet-build.mjs';
 import { fileFor, serve } from './site-qa-serve.mjs';
+import { pictureAtRest } from './page-at-rest.mjs';
 import { readPage } from './page-seen-read.mjs';
 import { codeOf, otherwise } from './page-seen-code.mjs';
+import { stillness } from './page-still.mjs';
 import { statesOf } from './page-seen-states.mjs';
 import { keepLook, keptLook } from './page-seen-shelf.mjs';
 import { whereDiffers } from './page-seen-where.mjs';
@@ -29,7 +33,8 @@ const LANES = 4;
 const DAY = new Date('2026-01-01T08:00:00Z');
 // and letters placed one by one, so an invisible mark between two of them
 // does not move the next by a part of a pixel
-const STILL = '*,*::before,*::after{animation:none!important;'
+// animations are ended or set aside one by one (page-still.mjs)
+const STILL = '*,*::before,*::after{'
   + 'transition:none!important;caret-color:transparent!important;'
   + 'font-kerning:none!important;font-variant-ligatures:none!important;'
   + 'text-rendering:geometricprecision!important}'
@@ -53,14 +58,14 @@ const filesOf = (dir) => sha(JSON.stringify(fs.readdirSync(dir,
   .sort().map((f) => [f, sha(fs.readFileSync(path.join(dir, f)))])));
 
 /** A page of this build alone: nothing from elsewhere is fetched. */
-async function opened(browser, origin, { width, height, scheme }) {
+async function opened(browser, origin, { width, height, scheme }, still) {
   const context = await browser.newContext({ viewport: { width, height },
     reducedMotion: 'reduce', deviceScaleFactor: 1,
     ...(scheme && { colorScheme: scheme }) });
   await context.route('**/*', (route) => {
     const url = route.request().url();
-    return url.startsWith(origin) || url.startsWith('data:')
-      ? route.continue() : route.abort();
+    if (url.startsWith(origin)) return still.route(route);
+    return url.startsWith('data:') ? route.continue() : route.abort();
   });
   await context.addInitScript(DICE);
   const page = await context.newPage();
@@ -146,7 +151,8 @@ async function take({ browser, site, dir, shots }, name, size) {
     return { words: sha(`on to ${onward[1].trim()}`), picture: '',
       states: [], unshown: [] };
   }
-  const at = await opened(browser, site.origin, size);
+  const still = stillness(dir);
+  const at = await opened(browser, site.origin, size, still);
   const { context, page } = at;
   try {
     const url = `${site.origin}/${encodeURI(name)}`;
@@ -161,17 +167,22 @@ async function take({ browser, site, dir, shots }, name, size) {
     });
     const shot = path.join(shots,
       `${name.replaceAll('/', '_')}-${size.name ?? size.width}.png`);
-    const rest = sha(await page.screenshot({ fullPage: true,
-      animations: 'disabled', path: shot }));
+    const mask = await still.freeze(page);
+    const rest = sha(await pictureAtRest(page, () => page.screenshot({
+      fullPage: true, animations: 'disabled', path: shot, mask })));
     const states = size.rest ? { found: [] }
       : await statesOf({ page, quiet: () => quiet(at) },
         (n) => shot.replace(/png$/, `state${n}.png`));
     // what was asked of elsewhere and refused shows, or not, in the pictures
-    return { words: sha(JSON.stringify([read.words, films])),
+    const by = await still.sources(page);
+    return { words: sha(JSON.stringify([read.words, films, by])),
     picture: rest, shot,
     states: states.found.filter((x) => x.hash), unshown: [...read.unshown,
       ...(states.over ? ['some parts that open or react'] : [])] };
-  } finally { await context.close(); }
+  } finally {
+    // a view already taken stands even where its context will not close
+    await context.close().catch(() => undefined);
+  }
 }
 
 /** One take of every page at every width: { "page@width": … }. */
@@ -247,10 +258,44 @@ export async function seenOf(dir, { keep, lanes = LANES,
   const had = keep && keptLook(keep, files);
   if (had) return had;
   const site = await serve(root);
+  try {
+    return await looked({ site, root, pages, files, keep, lanes, taking });
+  } finally {
+    await site.close();
+  }
+}
+
+/** A browser that failed, not a page: a fresh one may well answer. */
+const BROKE = new RegExp('Protocol error|(page|context|browser) has been '
+  + 'closed|Timeout|crash', 'i');
+const TRIES = 3;
+
+/** The look, with a fresh browser each time the last one failed. */
+async function looked(job) {
+  for (let n = 1; ; n += 1) {
+    try {
+      return await lookOnce(job);
+    } catch (e) {
+      const said = e.message.split('\n')[0];
+      // a page that never came to rest is the page's own, not the browser's
+      if (e.unrested) return { cannot: said };
+      if (!BROKE.test(said)) {
+        return { cannot: `a page would not open: ${said}` };
+      }
+      if (n === TRIES) {
+        return { cannot: `the browser failed ${TRIES} times: ${said}` };
+      }
+      console.log(`the browser failed (${n} of ${TRIES}), a new one: ${said}`);
+    }
+  }
+}
+
+/** One browser's look at every page: the look, or { cannot }. */
+async function lookOnce({ site, root, pages, files, keep, lanes, taking }) {
   let browser;
   try {
     const { chromium } = await import('playwright');
-    browser = await chromium.launch();
+    browser = await launchQuiet(chromium, { args: STEADY });
     const at = () => ({ browser, site, dir: root,
       shots: fs.mkdtempSync(path.join(os.tmpdir(), 'seen-shots-')) });
     const one = await takeAll(at(), pages, lanes, taking);
@@ -264,11 +309,9 @@ export async function seenOf(dir, { keep, lanes = LANES,
     const look = { mark: sha(JSON.stringify(marks(views))), files, views,
       code: codeOf(root), unshown };
     return keep ? keepLook(keep, look) : look;
-  } catch (e) {
-    return { cannot: `a page would not open: ${e.message.split('\n')[0]}` };
   } finally {
-    await browser?.close();
-    await site.close();
+    // a browser already gone has nothing to close
+    await browser?.close().catch(() => undefined);
   }
 }
 

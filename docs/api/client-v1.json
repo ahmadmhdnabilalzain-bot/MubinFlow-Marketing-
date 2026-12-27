@@ -1708,7 +1708,8 @@
                               "enum": [
                                 "intake",
                                 "adjust",
-                                "readback"
+                                "readback",
+                                "order"
                               ]
                             },
                             "job": {
@@ -1716,6 +1717,12 @@
                                 "string",
                                 "null"
                               ]
+                            },
+                            "jobs": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
                             }
                           },
                           "required": [
@@ -1897,7 +1904,8 @@
                     "enum": [
                       "intake",
                       "adjust",
-                      "readback"
+                      "readback",
+                      "order"
                     ]
                   },
                   "job": {

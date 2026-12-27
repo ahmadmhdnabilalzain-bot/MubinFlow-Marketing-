@@ -8,7 +8,7 @@ export * from "./sync";
 export * from "./arabic";
 export * from "./toolhost";
 export {
-  marketingAttentionHoldOf, marketingUnpassedFilms,
+  marketingAttentionHoldOf, marketingUnpassedFilms, marketingUnpassedSent,
 } from "./toolhost-review";
 export * from "./toolhost-parts-types";
 export * from "./make-attempts";
@@ -41,6 +41,7 @@ export * from "./intake-chat-sign";
 export * from "./intake-chat-watch";
 export * from "./intake-watch-after";
 export * from "./intake-watch-rules";
+export * from "./intake-watch-sent";
 export * from "./intake-release";
 export * from "./intake-chat-sets";
 export * from "./intake-lines";

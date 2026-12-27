@@ -8,9 +8,22 @@
   "store: group, then key. English only, never Arabic letters."
  ],
  "lines": {
+  "support-entry": {
+   "ackChat": [
+    "We have your message and will reply here."
+   ]
+  },
+  "post": {
+   "dateToBeSet": [
+    "Date to be set"
+   ]
+  },
   "request-routing": {
    "pastAllowance": [
     "Your changes are used up. Our team has your request."
+   ],
+   "asItWas": [
+    "We have not made this change, so it stays as it was."
    ]
   },
   "brand-guide": {
@@ -1287,7 +1300,11 @@
    "guide.own": [
     "Once you approve a post, we schedule it on the accounts ",
     "you connect. Every post is yours to use as you wish."
-   ]
+   ],
+    "lines.ours-changed": [
+      "We changed one of your videos after our own check. ",
+      "Please look at the new one: it goes out only with your yes."
+    ]
   },
   "ads-order": {
    "belowMinimum": [
@@ -2779,6 +2796,15 @@
     "each campaign whose name starts “MubinFlow - Marketing” and ",
     "press Pause."
    ],
+   "lastUnread": [
+    "Your ads order is closed. The last figures from {name} could ",
+    "not be read, so they are not in what we showed you. Our team ",
+    "has been told."
+   ],
+   "stoppedNow": [
+    "Your ads are stopped: the platform has confirmed it. Nothing ",
+    "more is spent on them."
+   ],
    "daysOver": [
     "{name}: the days of this campaign are over, so we did not ",
     "start it again. Our team has been told."
@@ -3216,6 +3242,12 @@
     ],
     "noWords": [
       "Write what is wrong with it first."
+    ],
+    "wordsWithYes": [
+      "Clear the box to pass the film, or press Not good."
+    ],
+    "turned": [
+      "Turned down: waiting for the new film"
     ]
   }
  }

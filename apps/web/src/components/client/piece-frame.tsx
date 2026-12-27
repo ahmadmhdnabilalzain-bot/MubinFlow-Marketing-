@@ -41,8 +41,11 @@ export async function PieceFrame({ post, client }:
     }>
       <span className="font-semibold">{t(`platform.${post.platform}`)}
       </span>
-      <time dateTime={post.dueAt} className="text-ink-2">
-        {dateTime(locale, post.dueAt)}</time>
+      {post.noDate
+        ? <span className="text-ink-2" lang="en" dir="ltr">
+          {post.noDate}</span>
+        : <time dateTime={post.dueAt} className="text-ink-2">
+          {dateTime(locale, post.dueAt)}</time>}
     </figcaption>
     {post.media.length === 0 ? <div className={
       "grid min-h-40 place-items-center bg-wash p-6 text-center "

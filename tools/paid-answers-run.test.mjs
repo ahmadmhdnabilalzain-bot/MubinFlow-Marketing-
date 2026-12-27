@@ -27,6 +27,7 @@ echo '{"type":"result","result":"ok","total_cost_usd":0.01,'\\
   writeCap(path.join(jobs, 'internal', 'INT-run'), 100);
   const env = { ...process.env, MF_JOBS_ROOT: jobs,
     MF_WARM_FILE: path.join(dir, 'warm.json'),
+    MF_SPEND_ROOT: path.join(dir, 'spend'),
     PATH: `${path.join(dir, 'bin')}${path.delimiter}${process.env.PATH}` };
   delete env.NODE_TEST_CONTEXT;
   return (ends) => {

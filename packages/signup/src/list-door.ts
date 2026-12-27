@@ -22,6 +22,12 @@ export function tierServices(t: TierLines):
   return out.size ? { orderedServices: [...out] } : {};
 }
 
+/** The services an order is for: the one it names, else those its tier
+ * sells; empty where neither is on record. */
+export const servicesOf = (o: { service?: string | undefined;
+  orderedServices?: readonly string[] | undefined }): readonly string[] =>
+  o.service ? [o.service] : o.orderedServices ?? [];
+
 /** What the client still has to bring, in words; empty opens the door. */
 export type ListMissing = (client: string, order: { id: string;
   service?: string | undefined },

@@ -44,7 +44,7 @@ export const markOf = (v) => createHash('sha256').update(String(laid(v)))
 
 // A mark is punctuation that is no part of a number or an amount: a point
 // or comma before a digit, a minus and a per cent sign all count as words.
-const MARK = /(?![%‰‱٪])\p{P}(?!\p{N})/gu;
+export const MARK = /(?![%‰‱٪])\p{P}(?!\p{N})/gu;
 
 const unmarked = (v) => {
   if (typeof v === 'string') {

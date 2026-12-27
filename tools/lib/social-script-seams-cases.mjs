@@ -96,6 +96,7 @@ const env = { records: recs, settings: SERVICE_DEFAULTS, owner: 'dry',
   ports: { socialOrders: wired.ports }, host: { run: {}, ports: {
     notify: { put: async () => ({ ok: true }) },
     store: { get: async () => ({ ok: false }),
+      list: async () => ({ ok: true, records: [] }),
       acquireRunLease: async () => ({ ok: true }),
       renewRunLease: async () => ({ ok: true }),
       releaseRunLease: async () => ({ ok: true }) } } } };

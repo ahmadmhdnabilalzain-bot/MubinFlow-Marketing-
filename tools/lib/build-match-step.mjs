@@ -17,6 +17,7 @@ import {
   rowFiled, shownNow, spentRound, takeRelease, unchanged
 } from './build-release.mjs';
 import { buildUnread } from './build-needs.mjs';
+import { named, noted, toBuilder } from './build-said.mjs';
 import { noteTry, repairsSince, triedCount } from './build-tries.mjs';
 import { ruledOn } from './build-ruled.mjs';
 import { buildAsked, buildRuled, buildTalks, matched, owedRuling,
@@ -100,16 +101,16 @@ async function repaired(ctx, note, refused) {
   try {
     const made = await maker({ step: BUILD, order, file, jobNumber,
       limits: limitsOf(order), guidelines: guidelinesOf(premakeConfig()),
-      differences: note,
+      differences: toBuilder(file, note),
       // a ruled build is given the page the ruling refused: the copy
       // kept before this repair, where the caller only says it is ruled
       ...(refused ? { refused: refused === true ? keep : refused } : {}) });
-    if (made?.ok === false) return made;
+    if (made?.ok === false) return noted(file, made);
     // the new build is the next version of the job's build document
     if (made.doc) made.doc.envelope.version = rec.n + 1;
     const filed = await fileMade(BUILD, made, { file, flow });
     done = filed.ok;
-    return filed.ok ? { ok: true, doc: made.doc } : filed;
+    return noted(file, filed.ok ? { ok: true, doc: made.doc } : filed);
   } finally {
     if (!done) {
       fs.rmSync(dir, { recursive: true, force: true });
@@ -227,7 +228,7 @@ async function oneRepair(ctx, entry) {
   if (!again.ok) {
     // not connected: the repair may still be made later
     if (again.code !== 'not-connected') {
-      await ruled(ctx, 'the repair was refused');
+      await ruled(ctx, named(file, 'the repair was refused'));
       if (passed(file)) return { out: { ok: true } };
     }
     return { out: again };
@@ -244,10 +245,11 @@ const made = (again) => ({ rebuilt: true,
  * builder's talk, the order told. Nothing is asked or bought again. */
 function heldOut(ctx, entry, why = differsStill(entry.note)) {
   const talk = latestMaker(readOrder(ctx.file), 'build-match');
+  const all = named(ctx.file, why);
   endRound(ctx, 'build-match', { matter: talk?.id, seat: talk?.to,
-    why: `build-match is held: ${why}` },
-  toldOf(readOrder(ctx.file), why));
-  return still(why);
+    why: `build-match is held: ${all}` },
+  toldOf(readOrder(ctx.file), all));
+  return still(all);
 }
 
 /** A difference after the builder's talk is finished is a new matter: it
