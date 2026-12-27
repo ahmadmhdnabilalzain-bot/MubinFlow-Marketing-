@@ -2,6 +2,7 @@
 // not decide it, so it confirms the decision, or says what is still open
 // and is answered again; the third round goes to the manager above both.
 // Matters nobody raised, or decided by their own seat, open no talk.
+import { marketingApart } from "@payroll/marketing/marketing";
 import { marketingRuling } from "@payroll/contract/ruling";
 import {
   marketingKeyedId, marketingTeamTalkId, marketingTeamTalkOpen,
@@ -127,14 +128,13 @@ export async function runTeamTalks(d: DecideDeps, queue: Matter[]):
   const byTalk = new Map(queue.map((q) => [marketingTeamTalkId(
     q.value.client, q.key, q.value.at), q]));
   for (const client of new Set(queue.map((q) => q.value.client))) {
-    try {
+    await marketingApart({ store: d.store, now: () => d.at,
+      holder: client }, client, { kind: "talks", id: client }, async () => {
       const ask = await d.seat(client);
       if (ask) {
         await marketingTeamTalkRun(d.store, client,
           seats(d, client, ask, byTalk), d.at);
       }
-    } catch (x) {
-      console.error(`talks not moved: ${client}: ${String(x)}`);
-    }
+    });
   }
 }

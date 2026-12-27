@@ -8,6 +8,7 @@
 // and the matter is filed in the owner's queue. Nothing is ever held
 // with only a plain line, and no person is waited for in between. A
 // drafter that fails leaves the entry open for the next pass.
+import { marketingApart } from "./record-apart";
 import {
   type MarketingSupportEntry, type MarketingSupportReply,
 } from "@payroll/contract";
@@ -87,19 +88,24 @@ export async function marketingAnswerSupport(env: Env,
   const all = await env.store.operatorViewClientIds();
   if (!all.ok) return out;
   let left = MAX_PER_PASS;
+  const at = (client: string, id: string, work: () => Promise<unknown>) =>
+    marketingApart({ store: env.store, now: env.now, holder: client },
+      client, { kind: "support", id }, work);
   for (const client of all.clients) {
+    await at(client, client, async () => {
     const es = await env.store.list(client, "support-entry");
-    if (!es.ok) continue;
+    if (!es.ok) throw new Error(es.message);
     for (const { record: e } of es.records) {
-      if (left <= 0) return out;
+      if (left <= 0) return;
+      await at(client, e.id, async () => {
       const rs = await env.store.list(client, "support-reply",
         (x) => x.entry === e.id);
       // unread replies are not no replies: the next pass looks again
-      if (!rs.ok) continue;
+      if (!rs.ok) return;
       const prior = rs.records.map((x) => x.record);
       if (!await unsay(env.store, e) || !await finish(env.store, e)) {
         out.failed += 1;
-        continue;
+        return;
       }
       // one matter on all its rows: what was declared counts first
       const said = await declared(env.store, e);
@@ -109,23 +115,25 @@ export async function marketingAnswerSupport(env: Env,
           ? await release(env, draft, e, prior) && await closeAll(env, e)
           : await end(env, e, said!);
         if (!ok) out.failed += 1;
-        continue;
+        return;
       }
       if (said?.silent && said.reply?.do === "own-reply") {
         if (!await ownReply(env, e, prior, said)) out.failed += 1;
-        continue;
+        return;
       }
       await marketingSupportReask(env, draft, e);
       await marketingSupportRewrite(env, draft, e, prior);
       if (!await release(env, draft, e, prior)) out.failed += 1;
       if (prior.some((r) => ["answered", "held", "owner"]
-        .includes(r.outcome))) continue;
+        .includes(r.outcome))) return;
       const waits = prior.filter((r) => r.outcome === "deferred")
         .map((r) => r.until ?? "").sort().at(-1);
-      if (waits && waits > env.now()) continue;
+      if (waits && waits > env.now()) return;
       left -= 1;
       await settle(env, draft, e, prior, out);
+      });
     }
+    });
   }
   return out;
 }

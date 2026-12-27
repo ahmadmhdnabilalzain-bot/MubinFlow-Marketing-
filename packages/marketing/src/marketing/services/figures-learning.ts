@@ -125,8 +125,10 @@ export const marketingDeclaredRow = (subject: string) =>
 const partRow = (subject: string) => / part-missing\//.test(subject);
 
 /** How often the row was answered and came back: the round a go-on names. */
-export const marketingRound = (a: Pick<MarketingAlarm, "history">) =>
-  (a.history ?? []).filter((h) => h.answer && !h.closedAt).length;
+export const marketingRound = (a: Pick<MarketingAlarm, "history">
+  & { subject?: string }) => (a.history ?? []).filter((h) => h.answer
+  // a machine's row counts per matter: closed rounds too, never back to 0
+  && (!h.closedAt || doorRow(a.subject ?? ""))).length;
 
 /** What an answer for a row already answered is told: the row open now,
  * of the same matter, where there is one. */
@@ -161,10 +163,16 @@ export async function marketingNoteAlarm(store: MarketingStoreOps,
     : { ok: false, why: "the alarm changed" };
 }
 
+/** A queued unit or a mail a machine gave up on (host-prod held-doors):
+ * words are a note, goOn wakes it, stop ends it. */
+const doorRow = (subject: string) => subject.startsWith("queue-unit ")
+  || subject.startsWith("mail-failed ");
+
 /** A job folder's row holds work, and so does an order's row unless it is
  * known to buy nothing: only `goOn` releases either. */
 export const marketingNeedsGoOn = (a: Pick<MarketingAlarm,
   "subject" | "byWords">) => a.subject.startsWith("list ")
+  || doorRow(a.subject)
   || (a.subject.startsWith("run ") && !marketingDeclaredRow(a.subject)
     && !a.byWords);
 
@@ -286,7 +294,8 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
   // On an order's own row it is only noted: undelivered work stays open
   const stop = listed && no && !goOn && !settled
     && subject.startsWith("list ");
-  if (listed && !stop && (!goOn || no)) {
+  if (listed && !stop && (!goOn || no)
+    && !(doorRow(got.record.subject) && a.reply?.do === "stop")) {
     const w = await store.replace(client, "alarm", { ...got.record,
       noted: [...got.record.noted ?? [], { by, at, words: a.words }] },
     got.version);

@@ -1,12 +1,13 @@
 // The one lock: a dead holder frees it, a live one never by age, an empty
 // one by age; waiting ends and says so. A kill inside lets the next in.
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { tryLock, UNASKED_MS, withFile } from './lib/file-lock.mjs';
+import { BEAT_MS, tryLock, UNASKED_MS, withFile }
+  from './lib/file-lock.mjs';
 
 const at = () => path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'fl-')),
   'x.lock');
@@ -45,10 +46,40 @@ test('a pid now used by another program holds nothing', () => {
   assert.equal(typeof tryLock(file), 'function');
 });
 
-test('a lock from before a restart holds nothing', () => {
+// a holder that cannot be asked by its pid: judged by its refresh alone
+for (const [name, mark] of [['another boot', { boot: 'another boot' }],
+  ['another pid namespace', { space: 'pid:[1]' }],
+  ['another host', { host: 'elsewhere', space: 'pid:[1]' }]]) {
+  test(`${name}: held while refreshed, freed once the beats stop`, () => {
+    const file = at();
+    const boot = fs.readFileSync('/proc/sys/kernel/random/boot_id', 'utf8')
+      .trim();
+    // a pid with no process here: it says nothing of the holder
+    const { pid } = spawnSync(process.execPath, ['-e', '']);
+    fs.writeFileSync(file, JSON.stringify({ pid, host: os.hostname(), boot,
+      ...mark }));
+    assert.equal(tryLock(file), null);
+    old(file);
+    assert.equal(typeof tryLock(file), 'function');
+  });
+}
+
+test('a holder busy in a synchronous child still refreshes', async () => {
   const file = at();
-  fs.writeFileSync(file, JSON.stringify({ pid: process.pid,
-    host: os.hostname(), boot: 'another boot' }));
+  const url = new URL('./lib/file-lock.mjs', import.meta.url).href;
+  const holder = spawn(process.execPath, ['--input-type=module', '-e',
+    `import { tryLock } from '${url}';
+    import { spawnSync } from 'node:child_process';
+    tryLock(${JSON.stringify(file)});
+    process.stdout.write('held');
+    spawnSync('sleep', ['60']);`], { detached: true });
+  await new Promise((r) => holder.stdout.once('data', r));
+  old(file);
+  await new Promise((r) => setTimeout(r, BEAT_MS + 3000));
+  assert.ok(Date.now() - fs.statSync(file).mtimeMs < BEAT_MS);
+  // killed outright: the beats stop with it, and it is freed at once
+  process.kill(-holder.pid, 'SIGKILL');
+  await new Promise((r) => holder.once('exit', r));
   assert.equal(typeof tryLock(file), 'function');
 });
 

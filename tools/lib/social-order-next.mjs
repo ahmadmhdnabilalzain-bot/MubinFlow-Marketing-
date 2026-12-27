@@ -157,7 +157,8 @@ export const nextSeam = (writeMonth, whole, forPiece) => ({
         return whole(c, o, made[0], `p${n + 1}`, people[0]);
       });
       // one held at the wish check is checked when it is made
-      const why = unmade ? '' : kindFault(piece);
+      // one whose design failed is handed back held, the next is asked
+      const why = unmade || piece.design?.failed ? '' : kindFault(piece);
       return why ? { ok: false, message: why } : { ok: true, piece };
     } catch (e) {
       // a comment not read yet holds the piece: no failed make

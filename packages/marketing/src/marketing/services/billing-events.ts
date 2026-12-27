@@ -2,6 +2,7 @@
 // port, applied once by its own id (a stored record, written in the
 // same transaction as its effect), and never trusted for an amount.
 // The stored charge is the truth; a disagreement is a notice.
+import { marketingApart } from "./record-apart";
 import { MarketingCharge, MarketingPaymentEventKind }
   from "@payroll/contract";
 import {
@@ -31,13 +32,20 @@ type Out = MarketingBillingAnswer<{ applied: boolean;
 async function locate(e: Env, ref: string): Promise<Found | null> {
   const all = await e.ports.store.operatorViewClientIds();
   if (!all.ok) return null;
+  let found: Found | null = null;
+  // another client's unreadable charge never hides this payment
   for (const client of all.clients) {
-    const l = await e.ports.store.list(client, "charge",
-      (c) => c.providerRef === ref);
-    const hit = l.ok ? l.records[0] : undefined;
-    if (hit) return { client, charge: hit.record, version: hit.version };
+    await marketingApart({ store: e.ports.store, holder: client,
+      now: () => new Date().toISOString() }, client,
+    { kind: "charge", id: client }, async () => {
+      const l = await e.ports.store.list(client, "charge",
+        (c) => c.providerRef === ref);
+      const hit = l.ok ? l.records[0] : undefined;
+      if (hit) found = { client, charge: hit.record, version: hit.version };
+    });
+    if (found) break;
   }
-  return null;
+  return found;
 }
 
 /** Applies a signed provider event once. */
