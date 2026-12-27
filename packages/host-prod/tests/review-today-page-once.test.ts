@@ -19,8 +19,10 @@ describe("a website client's correction", () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "cr-"));
     const file = path.join(dir, "c1", "order.json");
     fs.mkdirSync(path.dirname(file));
+    // a named intake must be there to be read
+    fs.writeFileSync(path.join(dir, "intake.json"), "{}");
     fs.writeFileSync(file, JSON.stringify({ client: "c1",
-      intake: { kind: "chat", file: path.join(dir, "none.json") } }));
+      intake: { kind: "chat", file: path.join(dir, "intake.json") } }));
     const tasks: string[] = [];
     const ask = async (a: { task: string; system: string }) => {
       // asked to take the page, the account manager says so
