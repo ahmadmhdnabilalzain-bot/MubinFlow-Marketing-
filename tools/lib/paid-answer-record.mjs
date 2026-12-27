@@ -18,12 +18,14 @@ export const save = (entry, state) => {
   entry.state = state;
   write(entry.file, { state, run: entry.run, refused: entry.refused,
     renewals: entry.renewals, renewedAt: entry.renewedAt, quiet: entry.quiet,
-    done: entry.done, matter: entry.matter, got: entry.got });
+    done: entry.done, matter: entry.matter, cuts: entry.cuts,
+    silent: entry.silent, got: entry.got });
 };
 export const entryOf = (file, run, rec) => ({ file, run, got: rec.got,
   state: rec.state, refused: rec.refused,
   renewals: rec.renewals, renewedAt: rec.renewedAt,
-  quiet: rec.quiet, done: rec.done, matter: rec.matter });
+  quiet: rec.quiet, done: rec.done, matter: rec.matter, cuts: rec.cuts,
+  silent: rec.silent });
 
 /** How long after its last renewal an answer is not bought anew again. */
 const WAITS = [0, 10, 60, 360].map((minutes) => minutes * 60_000);

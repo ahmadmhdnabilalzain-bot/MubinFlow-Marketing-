@@ -1,6 +1,7 @@
 // The comparison with the approved picture as the runner's own step
 // (LEDGER 4qh, 4lc): it matches, repairs named differences a bounded
 // number of times, tells once, and waits where a person or a hold must.
+import { noAnswer } from './lib/seat-silence.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -13,6 +14,8 @@ import { matchDue } from './lib/build-match.mjs';
 import { buildOf } from './lib/build-folder.mjs';
 import { launchDue } from './lib/site-launch-due.mjs';
 import { stateOf } from './lib/website-state.mjs';
+import { openRows } from './lib/held-rows.mjs';
+import { releaseRow } from './lib/talk-release.mjs';
 import { builder, capture, page, put, read, run, seat, TIGHTER, world }
   from './lib/build-match-testkit.mjs';
 
@@ -130,7 +133,7 @@ test('a repair whose comparison then throws still reports the new build',
     const first = seat(['differs']);
     const r = await run(w, { ask: async (q) => {
       n += 1;
-      if (n > 1) throw new Error('seat down');
+      if (n > 1) throw noAnswer('seat down');
       return first(q);
     } });
     assert.equal(r.ok, false);
@@ -138,19 +141,77 @@ test('a repair whose comparison then throws still reports the new build',
     assert.equal(r.doc.envelope.version, 2);
   });
 
-test('a comparison that keeps failing is paid three times, then told',
+test('a comparison answered unusably is paid three times, then told',
   async () => {
     const w = world();
     let paid = 0;
     const deps = { ask: async () => {
       paid += 1;
-      throw new Error('seat down');
+      return { text: 'no verdict here', costUsd: 0 };
     } };
     const all = [];
     for (let i = 0; i < 6; i += 1) all.push(await run(w, deps));
     assert.equal(paid, 3);
     assert.equal(all.at(-1).told, true);
-    assert.match(all.at(-1).message, /could not be compared.*seat down/);
+    assert.match(all.at(-1).message, /could not be compared/);
+  });
+
+/** The judge silent for ten days, run by the clock each six hours; `done`:
+ * a person marks the row done half way. */
+async function silentTenDays(t, done) {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2027-01-01') });
+  const w = world();
+  let silent = true;
+  let paid = 0;
+  const built = [];
+  const match = seat(['match']);
+  const deps = { ask: async (q) => {
+    paid += 1;
+    if (silent) throw noAnswer('seat down');
+    return match(q);
+  } };
+  const step = () => run(w, deps, builder(w, built));
+  const rows = () => openRows(w.file, 'J1');
+  for (let h = 0; h < 240; h += 6) {
+    assert.equal((await step()).ok, false);
+    assert.equal(rows().length, 1, `one row at hour ${h}`);
+    if (done && h === 120) {
+      const asked = paid;
+      await releaseRow(w.file, 'J1', { matter: rows()[0].matter,
+        words: 'Done.', by: 'account-manager' });
+      await step();
+      assert.equal(paid, asked + 1, 'a done buys one real ask');
+    }
+    t.mock.timers.tick(6 * 3_600_000);
+  }
+  silent = false;
+  assert.equal((await step()).ok, true, 'goes on once the judge answers');
+  assert.deepEqual(rows(), [], 'the row closes');
+  assert.equal(built.length, 0, 'no new build');
+}
+
+for (const done of [false, true]) {
+  test(`a judge silent ten days, then back${done ? ', with a done' : ''}`,
+    (t) => silentTenDays(t, done));
+}
+
+test('a silent judge is asked at 10 minutes, 1 hour, then every 6',
+  async (t) => {
+    t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2027-01-01') });
+    const w = world();
+    let paid = 0;
+    const deps = { ask: async () => {
+      paid += 1;
+      throw noAnswer('seat down');
+    } };
+    const at = async (min) => {
+      t.mock.timers.setTime(Date.parse('2027-01-01') + min * 60_000);
+      await run(w, deps);
+      return paid;
+    };
+    assert.deepEqual([await at(0), await at(9), await at(10), await at(59),
+      await at(60), await at(359), await at(360), await at(719),
+      await at(720)], [1, 1, 2, 2, 3, 3, 4, 4, 5]);
   });
 
 test('never connected: two repairs and two tries of the ruled build',

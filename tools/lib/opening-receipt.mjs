@@ -12,6 +12,7 @@ import { agentSeat } from './talk-seats.mjs';
 import { bossTalk, fileTalks, nextTalkId, verdictOf } from './talk-seat.mjs';
 import { cleared } from './talk-maker.mjs';
 import { openingRow, openingRowsOff } from './opening-row.mjs';
+import { isSilence } from './seat-silence.mjs';
 import { atHome } from './talk-home.mjs';
 import { latest, rework } from './talk-rework.mjs';
 import { settle, unsettled } from './talks.mjs';
@@ -68,7 +69,12 @@ export const handed = (concept, notes, got) => (got.record === undefined
  * again. */
 export async function openingReceipt(ctx, deps, { actions, material }) {
   const spent = { usd: 0 };
-  const say = seats(ctx, deps, actions, spent);
+  const ask = seats(ctx, deps, actions, spent);
+  let silent = false;
+  const say = (...a) => ask(...a).catch((e) => {
+    silent = isSilence(e);
+    throw e;
+  });
   const hash = crypto.createHash('sha256').update(material).digest('hex');
   const prefix = `${ctx.jobNumber}/website-build/opening/${
     hash.slice(0, 12)}`;
@@ -99,7 +105,7 @@ export async function openingReceipt(ctx, deps, { actions, material }) {
       .filter((id) => id.startsWith(`${prefix}#`)));
   } catch (e) {
     openingRow(ctx, talks.findLast((t) => t.id.startsWith(`${prefix}#`)),
-      'website-build', talk?.to ?? DIRECTOR, e.message);
+      'website-build', talk?.to ?? DIRECTOR, e.message, silent);
     return { refusal: { ok: false, code: 'failed', message: 'website-build: '
       + `the opening talk is not confirmed: ${e.message}` } };
   }
