@@ -4,7 +4,6 @@
 // named fault makes it again, two at most, and the judge who named it
 // reads the new one (made-talk.mjs). The count is written before
 // each call, and what is on file is judged or taken, never bought again.
-import { mostMakes } from "./make-count.mjs";
 import { judgedOnClock } from "./first-judging.mjs";
 import { gated } from "./make-gate.mjs";
 import { rowsFor } from "./gen-loop-part.mjs";
@@ -16,6 +15,7 @@ import { HELD_FOR, madeTalk, madeTalkId, NO_MAKE, stopped }
   from "./made-talk.mjs";
 import { shelfOf } from "./gen-loop-shelf.mjs";
 import { askerOwes } from "./talk-asker.mjs";
+import { mostMakes } from "./make-count.mjs";
 import { unsettled } from "./talk-state.mjs";
 import { neverAccepted, watch } from "./usage-watch.mjs";
 import { UsageRefusal } from "./usage.mjs";
@@ -55,10 +55,9 @@ function refusal(ctx, message, made) {
   return Object.assign(err, { made, record: ctx.record });
 }
 
-/** The piece's paid makes by the one count (make-count.mjs), over every
- * talk this job's made work has had. */
+/** The makes this job's piece may have (make-count.mjs). */
 const allowed = (ctx) => mostMakes(ctx.record.talks.filter((t) =>
-  t.id.split('#')[0] === madeTalkId(ctx.job)), MOST_MAKES);
+  `${t.id}#`.startsWith(`${madeTalkId(ctx.job)}#`)), MOST_MAKES);
 
 /** Counts make `at.n + 1`, then renders it. Null: the vendor never
  * accepted the call, so it is a try and the count is taken back. */
