@@ -81,6 +81,7 @@ export async function clientWrote(r: AdsRun, paidAt: string):
     `talk-held/${adsWroteSubject(r.order)}`);
   if (!got.ok) return;
   const { closedAt, answer } = got.record;
-  if (!closedAt && answer?.reply?.do === "done"
-    && answer.reply.dailyAed === 0) await pause(r, answer.at);
+  const stop = answer?.reply?.do === "stop" || (answer?.reply?.do === "done"
+    && answer.reply.dailyAed === 0);
+  if (!closedAt && stop) await pause(r, answer!.at);
 }

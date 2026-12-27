@@ -93,3 +93,51 @@ describe("the money approved on day 20", () => {
       expect(await rows(r)).toEqual([]);
     });
 });
+
+describe("days set by hand and answered later", () => {
+  async function byHand(r: Rig, when: string) {
+    for (const row of await rows(r)) {
+      expect(await marketingAnswerAlarm(r.e.host.ports.store, C,
+        "talk-held", row.subject, when, "account-manager",
+        { kind: "action", words: "set", goOn: true })).toEqual({ ok: true });
+    }
+    await r.tick(when);
+  }
+
+  it("on another day nothing starts: the new days are asked", async () => {
+    const kept: string[] = [];
+    const { r } = await approvedOn(20, (x) => each(x, (w) => {
+      delete w.redate;
+      w.keepDates = async (_c, _o, _b, d) => { kept.push(d.endDate); };
+    }));
+    const late = at(29 * DAY + 3), today = gulfDate(late);
+    await byHand(r, late);
+    expect(starts(r)).toEqual([]);
+    const got = await rows(r);
+    expect(got).toHaveLength(2);
+    expect(got[0]!.figures).toContain(today);
+    expect(got[0]!.figures).toContain(addDays(today, 29));
+    await byHand(r, at(29 * DAY + 4));
+    expect(starts(r)).toHaveLength(2);
+    // the writer is told the days a person set, or it refuses the start
+    expect(kept).toEqual([addDays(today, 29), addDays(today, 29)]);
+    expect((await r.state()).plan!.startDate).toBe(today);
+  });
+});
+
+it("a manager's stop on the client's row pauses too", async () => {
+  const { r } = await approvedOn(0);
+  await r.e.host.ports.store.create(C, "support-entry", { id: "sp-1",
+    client: C, signedIn: true, topic: "other", email: "o@demo.example",
+    message: "stop", lang: "en", at: at(5), matter: "client-comms",
+    seat: "account-manager", escalatesTo: "managing-director",
+    forward: "no-address", state: "open" } as never);
+  const paused: string[] = [];
+  r.ports.run.pause = async (_c, _o, x) => { paused.push(x); };
+  await r.tick(at(6));
+  expect(await marketingAnswerAlarm(r.e.host.ports.store, C, "talk-held",
+    "ads-wrote o1", at(7), "account-manager", { kind: "action",
+      words: "stop", reply: { do: "stop" } })).toEqual({ ok: true });
+  await r.tick(at(8));
+  expect(paused.sort()).toEqual(["meta", "tiktok"]);
+});

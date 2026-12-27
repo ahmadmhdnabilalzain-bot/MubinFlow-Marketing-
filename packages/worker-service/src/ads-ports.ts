@@ -186,6 +186,10 @@ export interface AdsCampaignPort {
    * unless it is known not there or `goOn` says so. A writer without it
    * is never called again by itself after an unanswered send. */
   looksFirst?: true;
+  /** A person set these days by hand: what the writer keeps of the
+   * campaign is brought to them. */
+  keepDates?(client: string, order: string, built: AdsBuilt,
+    dates: AdsDates): Promise<void>;
   /** Moves a built, paused campaign's first and last day, on the same
    * campaign, and reads them back from the platform. A writer without
    * it leaves a late start to a person. */

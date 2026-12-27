@@ -15,7 +15,9 @@ import type { JobEnv } from "./jobs";
 /** `place` is `link`, `plan`, `make` or `build-<platform>`. */
 export type AdsAsk = { n: number; go: number; row?: true;
   /** A call begun and not heard of: the process may have died in it. */
-  open?: true };
+  open?: true;
+  /** The days the row asks a person to set by hand. */
+  dates?: { startDate: string; endDate: string } };
 
 const START = "ads-ask ";
 

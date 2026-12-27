@@ -18,7 +18,7 @@ import {
 } from "@payroll/marketing-worker-service";
 import type { MarketingAdsForm } from "@payroll/contract";
 import { findByName } from "./ads-zernio-find";
-import { redate, REDATES } from "./ads-zernio-redate";
+import { BUILT, keepDates, move, REDATES } from "./ads-zernio-redate";
 import { planFault } from "./ads-ports-meta";
 import { ZERNIO_PLATFORM } from "./ads-run-door";
 import { partsOf } from "./ads-zernio-parts";
@@ -27,7 +27,7 @@ export { bodyOf } from "./ads-zernio-words";
 
 export const ZERNIO_WRITERS = ["meta", "tiktok", "youtube",
   "snapchat", "linkedin", "x", "reddit"] as const;
-const BUILT = "ads-zernio-built", SENT = "ads-zernio-send";
+const SENT = "ads-zernio-send";
 /** The service remembers a key for about a day: an unclear create is
  * sent again only well inside that, never after. [judgment] */
 export const RESEND_HOURS = 12;
@@ -51,7 +51,7 @@ export type ZernioPortDeps = { key: string; http: Http;
   Promise<string | undefined>;
   /** The client's own business name and website. */
   business(client: string): Promise<{ name: string; site?: string }> };
-type Record_ = { order: string; platform: AdsPlatform; endDate: string;
+export type Record_ = { order: string; platform: AdsPlatform; endDate: string;
   /** The ad account it is in. */
   ref?: string; running?: boolean };
 
@@ -252,19 +252,6 @@ Promise<AdsBuildAnswer> {
     dailyOnly: true } };
 }
 
-/** Its days moved; the start is refused after the last one we keep. */
-async function move(d: ZernioPortDeps, client: string, built: AdsBuilt,
-  to: AdsDates): Promise<AdsRedated> {
-  const at = `${client}/${built.campaignId}`;
-  const made = await d.records.get<Record_>(BUILT, at);
-  if (!made?.ref) return { ok: false, why: "Its ad account is not kept." };
-  const got = await redate(d, made.ref, built.campaignId, to);
-  if (got.ok && got.read.endDate === to.endDate) {
-    await d.records.put(BUILT, at, { ...made, endDate: to.endDate });
-  }
-  return got;
-}
-
 async function start(d: ZernioPortDeps, x: AdsPlatform, client: string,
   built: AdsBuilt, approval: AdsMoneyApproval,
   intent: string = randomUUID()) {
@@ -293,6 +280,8 @@ export function zernioCampaignPort(d: ZernioPortDeps, x: AdsPlatform):
 AdsCampaignPort {
   return {
     looksFirst: true,
+    keepDates: (client, _order, built, to) =>
+      keepDates(d, client, built, to),
     ...((REDATES as readonly string[]).includes(x) ? { redate: (
       client: string, _order: string, built: AdsBuilt, to: AdsDates) =>
       move(d, client, built, to) } : {}),

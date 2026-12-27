@@ -10,9 +10,16 @@ import type {
   AdsBuilt, AdsDates, AdsPlatformPlan, AdsRedated,
 } from "./ads-ports";
 
-const byHand = (d: AdsDates, why: string) => `${why} Set its first day ${
-  d.startDate} and last day ${d.endDate} in the ad account, then answer `
-  + "goOn: it is switched on";
+/** The days first: a row's words are cut at their end. */
+const byHand = (d: AdsDates, why: string) => `Set its first day ${
+  d.startDate} and last day ${d.endDate} in the ad account and answer goOn `
+  + `that same day. ${why}`;
+
+/** Asks a person to set these days, and keeps which were asked. */
+async function ask(r: AdsRun, place: string, d: AdsDates, why: string) {
+  askOf(r, place).dates = d;
+  await noAnswer(r, place, byHand(d, why), true);
+}
 
 /** The new days are on the plan and the client's page. */
 async function moved(r: AdsRun, pp: AdsPlatformPlan, d: AdsDates) {
@@ -36,14 +43,17 @@ export async function fullDays(r: AdsRun, pp: AdsPlatformPlan,
   const place = `dates-${x}`, w = r.p.writers[x];
   const may = await mayAsk(r, place, !!w?.redate);
   if (may === "held") return false;
-  // a person set them by hand and said so: there is no door to ask
-  if (may === "goOn" && !w?.redate) {
-    await moved(r, pp, d);
-    return true;
-  }
   if (!w?.redate) {
+    // their word counts for the days asked, on the day they were for
+    if (may === "goOn"
+      && r.s.asks?.[place]?.dates?.startDate === d.startDate) {
+      await w?.keepDates?.(r.client, r.order, built, d);
+      await moved(r, pp, d);
+      return true;
+    }
     askOf(r, place).n += 1;
-    await noAnswer(r, place, byHand(d, "No door moves them."), true);
+    await ask(r, place, d, may === "goOn"
+      ? "The days asked before have passed." : "No door moves them.");
     return false;
   }
   await begin(r, place);
@@ -55,6 +65,6 @@ export async function fullDays(r: AdsRun, pp: AdsPlatformPlan,
     return true;
   }
   const why = got.ok ? "The platform reads other days back." : got.why;
-  await noAnswer(r, place, byHand(d, why), true);
+  await ask(r, place, d, why);
   return false;
 }

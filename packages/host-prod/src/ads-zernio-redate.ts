@@ -9,9 +9,12 @@
 // back decides: days not taken are never called moved.
 import { auth, ZERNIO_API, type Http } from
   "@payroll/marketing-connect-zernio";
-import type { AdsDates, AdsRedated } from
+import type { AdsBuilt, AdsDates, AdsRedated } from
   "@payroll/marketing-worker-service";
+import type { Record_, ZernioPortDeps } from "./ads-zernio-port";
 
+/** What this writer keeps of each campaign it made. */
+export const BUILT = "ads-zernio-built";
 export const REDATES = ["meta", "tiktok"] as const;
 const MAX_PAGES = 10;
 type AdSet = { platformAdSetId?: unknown; platformCampaignId?: unknown;
@@ -75,4 +78,26 @@ export async function redate(d: Door, ref: string, campaign: string,
   return other ? { ok: true, read: {
     startDate: day(other.schedule?.startDate),
     endDate: day(other.schedule?.endDate) } } : { ok: true, read: to };
+}
+
+/** Days a person set in the ad account: kept, so a start is not refused
+ * after the old last one. */
+export async function keepDates(d: ZernioPortDeps, client: string,
+  built: AdsBuilt, to: AdsDates) {
+  const at = `${client}/${built.campaignId}`;
+  const made = await d.records.get<Record_>(BUILT, at);
+  if (made) await d.records.put(BUILT, at, { ...made, endDate: to.endDate });
+}
+
+/** Its days moved; the start is refused after the last one we keep. */
+export async function move(d: ZernioPortDeps, client: string,
+  built: AdsBuilt, to: AdsDates): Promise<AdsRedated> {
+  const made = await d.records.get<Record_>(BUILT,
+    `${client}/${built.campaignId}`);
+  if (!made?.ref) return { ok: false, why: "Its ad account is not kept." };
+  const got = await redate(d, made.ref, built.campaignId, to);
+  if (got.ok && got.read.endDate === to.endDate) {
+    await keepDates(d, client, built, to);
+  }
+  return got;
 }
