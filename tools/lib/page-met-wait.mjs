@@ -3,6 +3,7 @@
 // again on the talks' clock (talk-due.mjs): 10 and 60 minutes, then 360.
 // The row is the clock's (order-held.ts wakes it), and a person's release
 // of it asks at once.
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import { fileHeld, rowGone } from './held-file.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
@@ -20,7 +21,8 @@ export async function answered(ask, role, read, { pieceId, ...q }) {
   for (let n = 0; n < ASKINGS; n += 1) {
     try {
       const { text } = await ask(role, { ...q, pieceId });
-      if (readSaid(text, { key: 'met' }).kind !== 'unreadable') {
+      if (readSaid(text, { key: 'met', keys: ['seen'] }).kind
+        !== 'unreadable') {
         return read(text);
       }
     } catch (e) {
@@ -58,8 +60,25 @@ export function wakeMet(file, matter) {
   if (wait?.matter === matter) keepWait(file, { ...wait, woken: true });
 }
 
-const keepWait = (file, pageWaits) =>
-  writeOrder(file, { ...readOrder(file), pageWaits });
+const keep = (file, more) =>
+  writeOrder(file, { ...readOrder(file), ...more });
+const keepWait = (file, pageWaits) => keep(file, { pageWaits });
+
+const sha = (v) => crypto.createHash('sha256').update(v).digest('hex');
+
+/** One part's answer. A part met is kept by what it was shown and asked
+ * about (`about`), and is not asked again while those stay the same. */
+export async function partSeen(file, about, files, ask) {
+  const key = sha(JSON.stringify([about,
+    files.map((f) => [f.name, sha(f.bytes)])]));
+  const had = readOrder(file).pageParts?.[key];
+  if (had) return had;
+  const got = await ask();
+  if (got.met) {
+    keep(file, { pageParts: { ...readOrder(file).pageParts, [key]: got } });
+  }
+  return got;
+}
 
 /** Keeps the judged `verdict` unfiled and files the one row, on the matter
  * of the ruled talk, so the two are one row. */
@@ -68,8 +87,7 @@ export function holdMet({ file, jobNumber }, matter, record, verdict, had) {
     silent: [...(had?.silent ?? []), new Date().toISOString()] });
   fileHeld(file, { order: jobNumber, matter,
     seat: 'creative-director', clock: true, open: true, why: 'the page is '
-      + 'held: the reviewer has not answered whether this build meets the '
-      + 'ruling' });
+      + 'held: the reviewer has not answered on the pages of this build' });
   return HELD;
 }
 

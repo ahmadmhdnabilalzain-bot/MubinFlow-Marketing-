@@ -32,6 +32,11 @@ const site = (n) => ({ originality: n, points: Object.fromEntries(
 
 /** A judge scoring our letter `ours` and every other one 6. */
 const asker = (ours, set, talk) => async (q) => {
+  // every page shown: all right, unless the test's own seat says else
+  if (q.step === 'pages') {
+    return talk?.pages ? talk.pages(q) : { costUsd: 0, model: 'judge-test',
+      text: '{"met":true,"words":"Right."}' };
+  }
   if (talk && ['rule', 'have', 'met'].includes(q.step)) {
     return talk.door(q);
   }
