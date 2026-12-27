@@ -6,16 +6,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { paidCall } from './paid-call.mjs';
+import { holdIn } from './needed-file.mjs';
 import { jobFolders } from './order-usage.mjs';
 import { jobsRootDir, paidDirFor, paidJobsDir } from './paid-jobs.mjs';
 import { gatedHttp, withUsage } from './usage.mjs';
 
-const read = (file) => {
-  try {
-    return JSON.parse(fs.readFileSync(file, 'utf8'));
-  } catch {
-    return null;
-  }
+const parsed = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
+const parsedOrNull = (file) => {
+  try { return parsed(file); } catch { return null; }
 };
 
 /** A fal answer that is data, not a file: speech to text, the 3D steps. */
@@ -56,6 +54,30 @@ const keys = (dir) => (fs.existsSync(dir) ? fs.readdirSync(dir)
 const folders = (dir, root) => [...new Set([dir,
   ...jobFolders(root).map((f) => paidDirFor(f, null)).filter(Boolean)])];
 
+/** The one record's look: its state, or nothing where none is due. */
+async function takeUp(at, key, file, { now, reads }) {
+  const rec = parsed(file);
+  if (!rec?.home || rec.saved || !(rec.job || rec.unknown)) return undefined;
+  if (rec.job && now() < Date.parse(rec.nextAt)) return undefined;
+  const look = rec.job && LOOKERS[rec.how?.by];
+  if (rec.job && !look) throw new Error(`no look for "${rec.how?.by}"`);
+  const { job, dir: folder, service = 'website' } = rec.home;
+  const got = await withUsage({ job, dir: folder, service,
+    step: 'paid-sweep' }, () => paidCall({ jobs: at, key, now,
+    // the record is the piece: the sweep only looks, and never sends
+    piece: rec.piece ?? key, how: rec.how, kind: rec.how.kind, due: true,
+    send: never, look: (j) => look(rec.how, j, reads) }));
+  return got.state;
+}
+
+/** The record's row, filed in the job its folder belongs to. */
+function told(at, key, file, faults) {
+  const home = parsedOrNull(file)?.home;
+  const folder = home?.dir ?? at;
+  const job = home?.job ?? path.basename(path.dirname(at));
+  holdIn(folder, job, faults, `paid-record:${key}`);
+}
+
 /** One pass. Returns { key, state } of every record it took up. `now` and
  * `http` stand in for the clock and the network in tests. */
 export async function sweepPaid({ dir = paidJobsDir(), now = Date.now,
@@ -64,17 +86,18 @@ export async function sweepPaid({ dir = paidJobsDir(), now = Date.now,
   const reads = http ?? gatedHttp;
   for (const [at, key] of folders(dir, root)
     .flatMap((f) => keys(f).map((k) => [f, k]))) {
-    const rec = read(path.join(at, `${key}.json`));
-    if (!rec?.home || rec.saved || !(rec.job || rec.unknown)) continue;
-    if (rec.job && now() < Date.parse(rec.nextAt)) continue;
-    const { job, dir: folder, service = 'website' } = rec.home;
-    const got = await withUsage({ job, dir: folder, service,
-      step: 'paid-sweep' }, () => paidCall({ jobs: at, key, now,
-      // the record is the piece: the sweep only looks, and never sends
-      piece: rec.piece ?? key, how: rec.how, kind: rec.how.kind, due: true,
-      send: never,
-      look: (job) => LOOKERS[rec.how.by](rec.how, job, reads) }));
-    out.push({ key, state: got.state });
+    const file = path.join(at, `${key}.json`);
+    // one record that throws is one row for a person; the next is taken up
+    try {
+      const got = await takeUp(at, key, file, { now, reads });
+      if (got) out.push({ key, state: got });
+      told(at, key, file, []);
+    } catch (e) {
+      told(at, key, file, [`unreadable: the paid record ${file} cannot be `
+        + `taken up (${String(e?.message ?? e).slice(0, 200)}): what it `
+        + 'bought is not collected; a person looks at it']);
+      out.push({ key, state: 'unread' });
+    }
   }
   return out;
 }
