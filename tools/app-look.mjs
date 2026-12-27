@@ -10,6 +10,7 @@
 import 'tsx';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { walk } from './lib/app-look/walk.mjs';
 import { apply, restore, sayYes } from './lib/app-look/apply.mjs';
 import { makeScreens, makeSystem } from './lib/app-look/build.mjs';
 import { ROOT } from './lib/app-look/capture.mjs';
@@ -49,10 +50,11 @@ async function run(file, argv, log) {
   const ctx = contextOf(file, load(file), { log,
     ...(live ? {} : { ask: scriptedAsk(standinAnswer) }) });
   ctx.only = only;
-  for (let at = stepOf(load(file)); STEP[at]; at = stepOf(load(file))) {
-    await STEP[at](ctx);
-    if (PAGED.includes(at)) log(`page: ${await writePage(file)}`);
-  }
+  await walk({ at: () => stepOf(load(file)), steps: STEP,
+    run: async (at) => {
+      await STEP[at](ctx);
+      if (PAGED.includes(at)) log(`page: ${await writePage(file)}`);
+    } });
   log(`seat calls ${ctx.spent.calls}, USD ${ctx.spent.usd.toFixed(2)}; `
     + `the order stands at ${stepOf(load(file))}`);
 }

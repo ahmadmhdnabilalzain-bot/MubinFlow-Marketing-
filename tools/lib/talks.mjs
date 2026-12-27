@@ -379,6 +379,8 @@ export async function settle(talks, spec,
   } finally { free(); }
 }
 
+const sameTalk = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
 async function settled(talks, spec, at) {
   const r = await talkRules();
   const i = await opened(r, talks, spec, at);
@@ -416,6 +418,10 @@ async function settled(talks, spec, at) {
         talks[i], spec, at, file);
       if (m === LATER) break;
       if (!m.ok) throw new Error(`talk ${spec.id}: ${m.why}`);
+      // the same talk would ask the same move again, and pay for it
+      if (!m.stop && !m.held && sameTalk(talks[i], m.talk)) {
+        throw new Error(`talk ${spec.id}: a move changed nothing`);
+      }
       talks[i] = m.talk;
       // where a client waits, the matter goes up before the third round
       const again = m.talk.turns.filter((x) => x.kind === 'again').length;

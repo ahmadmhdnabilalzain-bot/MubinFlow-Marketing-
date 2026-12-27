@@ -90,16 +90,15 @@ export async function takeUp(t, { list, going, keep, run }) {
       continue;
     }
     keep(t, { ...superseded(x, 'a new version of this piece'),
-      newBytes: true });
+      latest: version });
     rowGoneIn(jobOf(t), x.id);
     unjudged(t, x);
   }
   // one replaced earlier and still unjudged, by a release too, keeps a row
   for (const x of list.filter((z) => z.replacedBy && z.piece === name
     && !succeeded(z, list))) {
-    if (x.content !== version && !x.newBytes) {
-      keep(t, { ...x, newBytes: true });
-    }
+    // the bytes the piece last ran with: what a release would pass
+    if (x.latest !== version) keep(t, { ...x, latest: version });
     unjudged(t, x);
   }
   return r;
