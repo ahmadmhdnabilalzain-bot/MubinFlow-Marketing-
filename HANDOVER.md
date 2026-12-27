@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-27T06:09Z (lead). Owner: "Update handover every 30 minutes"
+Updated: 2026-12-27T06:38Z (lead). Owner: "Update handover every 30 minutes"
 and, at 06:08Z: "Update handover fully so that the next session continues
 directly without me repeating myself on any of the stuff we discussed".
 
@@ -91,32 +91,33 @@ typecheck are green and no reader's NO stands; check.yml on core; the tools
 reviewer reads the 58 once; the lead's proof on that exact version
 (decisions file, "Proof"); pull request; main; the same proof there.
 
-Rows, 06:09Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
+Rows, 06:38Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
 - OWNER, 01:15Z: "You have 2 hours max to solve step 2"; 01:17Z, going
   to sleep for 6 hours: "expecting all 5 tasks to be done fully the way i
   requested" (5eg). 03:15Z was not met. Table of five on waking.
 - Nobody asks them anything while they sleep; nothing is waiting on them.
 - COURSE: a part goes onto core after its reader's YES; mends follow as
   small commits ON core; tests run once, on the joined line.
-- core: closed-loop 1887e8a4 (push G): typecheck 0, web build 0 by the
-  lead. GitHub run 52065651607 is on it. Push H (11 parts) in its gate.
-- FOR I: work-returned (joined with G), talks-d 536be9c1, core-reds
-  8387fe4b, journey-legs b8642bac, core-jobsroot 21dfb26c.
-- With readers: one-row-n 38410bed, told-walk 43d5d7cc, client-yes-b
-  e3cbe70c, slot-key 7c270703, talks-k-person 6b476b54, seen-words
-  63706eb0, adjust-round ef44aad2, app-core-join 76b69206.
-- MENDING: paid-collected (one yes, one send), no-paid-repeat, may-lift-b,
-  contact-check, talks-release, ads-silent, film-watched, page-fresh.
+- core: closed-loop 75047606 (push H): web build 0, typecheck 2 errors,
+  both in tests, by the lead. GitHub: 52065651607 on G, 52068555619 on H
+  waits behind it. Push I (7 parts) is in its gate.
+- FOR J: told-walk 0a799878 YES, then no-paid-repeat f80d212a,
+  journey-legs 954b039f, client-yes-b e3cbe70c YES (its author joins it).
+- With readers: paid-collected 895c5e1e, page-fresh, may-lift-b 7c159f35,
+  film-watched 6804e231, contact-check 91b5c008, talks-d eadbda30,
+  people/lock 098777ab, talks-k-person 536fe641, told-walk a5248b00.
+- MENDING: talks-release, adjust-round, ads-silent, seen-words, outcomes,
+  app-core-join.
+- PROVEN in parts: a website refused once and delivered; web e2e 28 of 28
+  files on c4ca9bc5; both again on the last head.
 - Tests changed by step 2: step2-tests-list b6b24c98.
 - GOING LIVE: a new client stops before the tiers, set-up done or not;
   every ready-made social design is held until judged again (4op).
-- fourth: fourth-join c96d7307, apart; core only after step 2 is on
-  main; add claude/w-road-documents (sent-back walk).
-- task 4: every-task 4c2ae234, 712 tasks, 0 without an agent, by its
-  report. To core after step 2.
+- fourth: fourth-join c96d7307, apart, after step 2 is on main; add
+  claude/w-road-documents. task 4: every-task 4c2ae234, by its report
+  712 tasks, 0 without an agent; after step 2.
 - Void: 6e5da063, 73c30b2b, 531967a1, 4e1b5e06, 47ed28e7, 1d7890cc,
   4996eae0, f6a1dea5 alone; w-held-answers; failed-reads 0b17e16a.
-
 Never `w-talks-d` 8a7df82c, never talks-l9 e6a5ca43 (it breaks the
 late-photo ruling: fourth merge, its last words say how).
 Fourth merge, new: the adjustment calls of build-review have no caller.
