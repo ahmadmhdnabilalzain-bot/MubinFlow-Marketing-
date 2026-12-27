@@ -253,6 +253,8 @@ export function keepBought(file, bytes) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   writeAtomic(file, bytes);
   writeAtomic(`${file}.bought`, paidPrint(Buffer.from(bytes)));
+  // bought: the release that allowed it is used up
+  fs.rmSync(`${file}.released`, { force: true });
 }
 
 /** A person released a row: each paid file it names as gone may be bought
