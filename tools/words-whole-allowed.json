@@ -1,4 +1,7 @@
 { "cuts": [
+  { "file": "marketing/src/marketing/services/orchestrator-figures.ts",
+    "has": "safe(`alarm-${marketingAlarmKey(a)}`).slice(0, 74)",
+    "why": "a step key, not a text: the form stored before is read by it" },
   { "file": "arabic-gate/src/record.ts",
     "has": "const base = `${r.subject.slice(0, 100)}:${role}`;",
     "why": "a meter subject: the usage ledger groups a judge role by it" },
