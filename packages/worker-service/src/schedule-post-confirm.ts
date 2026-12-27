@@ -1,6 +1,7 @@
 // An accepted post is not yet a published one: its state is read back
 // once its time has come; a publish that failed is tried once more, then
 // handed to the client.
+import { postOf } from "./schedule-post-words";
 import { externalIdOf } from "./schedule-post-once";
 import { handOver } from "./schedule-post-handover";
 import { clearMatter, fileMatter } from "./schedule-post-matter";
@@ -43,7 +44,8 @@ async function told(r: Run, id: string, row: {
     .join(", ") || "-";
   await fileMatter(r.e, r.client, r.order, id,
     `partial: not published: ${named(true)}`, r.at);
-  await tell(r, `partly/${id}`, say.partly(id, named(false), named(true)));
+  await tell(r, `partly/${id}`, say.partly(postOf(r.s, id), named(false),
+    named(true)));
 }
 
 async function publishFailed(r: Run, id: string) {

@@ -2963,15 +2963,19 @@
    ]
   },
   "schedule-order": {
+   "partlyPost": [
+    "Only part of {post} went out. Published: {went}. Not published: ",
+    "{missed}. We are looking into it."
+   ],
    "heldPost": [
     "We did not send {post}: {why}. We are fixing it."
    ],
    "postYourself": [
-    "The post \"{id}\" could not be published. Please post it ",
-    "yourself: the files and the caption are on your page."
+    "We could not publish {post}. Please post it yourself: the files ",
+    "and the caption are on your page."
    ],
    "slotMoved": [
-    "The post \"{id}\" has a new time: {when} (Gulf time)."
+    "We moved {post}: the new time is {when} (Gulf time)."
    ]
   },
   "platforms": {

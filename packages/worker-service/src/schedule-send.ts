@@ -2,6 +2,7 @@
 // with a post unit, and how the order takes its result in. The send
 // writes only the post's own record, never the order's, so a tick and a
 // send cannot overwrite each other.
+import { postOf } from "./schedule-post-words";
 import { heldLine, heldPost } from "./schedule-post-holds";
 import {
   postTimeFault, zernioPlatform,
@@ -86,7 +87,8 @@ export async function recorded(e: JobEnv, p: SchedulePorts, client: string,
   await fileMatter(e, client, order, body.piece,
     `partial: not published: ${named(false)}`, at);
   await tell(r, `partly/${body.piece}`,
-    say.partly(body.piece, named(true), named(false)));
+    say.partly(postOf(s, body.piece, { at: when, platform: body.platform }),
+      named(true), named(false)));
   return "posted";
 }
 

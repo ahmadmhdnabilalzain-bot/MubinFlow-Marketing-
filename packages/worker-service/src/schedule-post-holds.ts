@@ -1,14 +1,13 @@
 // A hold is not a try: the post is judged before it is queued, waits while
 // the cause stands, and goes on by itself once it clears. The client is
 // told once for each cause and the team has the matter.
-import { marketingClientLine } from "@payroll/contract";
-import { gulfDate } from "./ads-core";
 import { delayMatter, delayed, delayPassed, type Words } from "./delay-lines";
 import { tell, type ContentPiece, type Run } from "./schedule-core";
 import { clearMatter, fileMatter } from "./schedule-post-matter";
 import { filmsOf } from "./schedule-media";
 import { postHolds } from "./schedule-post-release";
-import { postWords } from "./delay-late";
+import { postOf } from "./schedule-post-words";
+import * as say from "./schedule-order-texts";
 
 // each sentence is said only of what did happen
 const WHY: readonly [RegExp, string][] = [
@@ -32,14 +31,7 @@ export function heldPost(r: Run, piece: string,
   reasons: readonly string[]): Words {
   // only one of our own sentences: never an error's or a seat's words
   const why = heldWhy(reasons);
-  const slot = r.s.planned[piece];
-  const on = r.s.linked.find((a) => a.accountId === slot?.accountId);
-  const post = postWords({ id: piece, ...(slot ? {
-    day: gulfDate(slot.publishAt) } : {}),
-  ...(on ? { platform: on.platform } : {}) });
-  const line = (w: string) => marketingClientLine(
-    "schedule-order.heldPost", { post: w, why });
-  return { en: line(post.en).en, ar: line(post.ar).ar };
+  return say.held(postOf(r.s, piece), why);
 }
 
 /** Whether the post waits; said and filed when it does. */

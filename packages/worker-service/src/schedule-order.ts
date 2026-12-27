@@ -8,6 +8,7 @@
 // monitor, report. Everything outside is a port; tests and live runs on
 // fakes stand in for the real ones.
 import { heldLine, heldPost } from "./schedule-post-holds";
+import { postOf } from "./schedule-post-words";
 import { delayMatter, delayed, delayPassed } from "./delay-lines";
 import { deliveryHold } from "./talk-hold";
 import { withOrderLock } from "./order-lock";
@@ -112,7 +113,7 @@ async function calendar(r: Run): Promise<"next" | "wait"> {
     if (was !== undefined && was !== t.toISOString()) {
       delete r.s.was![x.id];
       await tell(r, `moved/${x.id}/${t.toISOString()}`,
-        say.slotMoved(x.id, gulf(t.toISOString())));
+        say.slotMoved(postOf(r.s, x.id), gulf(t.toISOString())));
     }
   }
   if (made > 0) {

@@ -636,6 +636,7 @@
   "request-routing.asItWas",
   "request-routing.pastAllowance",
   "schedule-order.heldPost",
+  "schedule-order.partlyPost",
   "schedule-order.postYourself",
   "schedule-order.slotMoved",
   "search.fix.cro-cta-below-fold",
