@@ -76,7 +76,7 @@ it (ruling 20:12Z); on main the whole proof is run.
 |---|---|---|
 | the table of all 60 kinds of talk | V | passed, 60 |
 | six website orders, start to end | V | passed, 6 of 6 |
-| the same six | X | see the folder; first 4 passed at 23:05Z |
+| the same six | X | passed, 6 of 6 |
 | kills at random moments, 200 | V, X | passed, 10 of 10 tests |
 | ten social orders, 40 days | X | passed, 10 of 10 |
 | the same | V | failed in one case; mended in W |

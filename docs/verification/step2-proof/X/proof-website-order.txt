@@ -41,3 +41,21 @@ ok 4 - website-launch-ar.test.ts: matches at once
 
  RUN  v5.1.2 /tmp/claude-0/s/308519991903/scratchpad/proofX/tree-1
 
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  22:56:49
+   Duration  713.65s (tests 98%, transform 1%, import 1%)
+
+ok 5 - website-launch-ar.test.ts: refused once
+
+ RUN  v5.1.2 /tmp/claude-0/s/308519991903/scratchpad/proofX/tree-1
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  23:08:44
+   Duration  1251.81s (tests 99%)
+
+ok 6 - website-launch-ar.test.ts: refused until released
+ORDER CASES 6, FAILED 0
