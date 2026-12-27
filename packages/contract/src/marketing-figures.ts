@@ -240,6 +240,8 @@ const AlarmRow = z.strictObject({
   /** The held matter's whole name: what tells one matter's row from
    * another's. */
   matter: text(1, 200).optional(),
+  /** The order step that holds it: only that step, passing, ends it. */
+  step: text(1, 100).optional(),
   raisedAt: Timestamp,
   answerBy: Timestamp,
   figures: text(1, 400),
