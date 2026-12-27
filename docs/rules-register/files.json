@@ -27271,6 +27271,21 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/serve.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// a process that answers here never sleeps long on a ",
+    "file's lock: its"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/service-host.ts",
    "rules": 2,
    "kinds": "all",
