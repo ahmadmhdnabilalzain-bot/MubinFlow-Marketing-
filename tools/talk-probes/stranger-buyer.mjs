@@ -9,7 +9,7 @@ import path from 'node:path';
 import { judgingDoors } from '../lib/social-order-judge.mjs';
 import { fileTalks } from '../lib/talk-seat.mjs';
 import { talkProblems } from '../lib/talks.mjs';
-import { had, lifting, seatsSay, ruled } from '../lib/had-testkit.mjs';
+import { had, lifting, tasteCase, ruled } from '../lib/had-testkit.mjs';
 import { makes, reading as looking, seesNew, step }
   from './plant.mjs';
 
@@ -74,7 +74,7 @@ async function run({ takes, lost },
       });
       // a buyer who does not take it is no matter of taste: outside the
       // walk this stand-in's seats answer for themselves (calls.mjs)
-      return async (role, step, task) => (!seatsSay.walk && task
+      return async (role, step, task) => (!tasteCase() && task
         && lifting(task, {})) || say(role, step, task);
     } });
   const done = designed('c', 'o', PIECE, '', 'p1', '', true);
