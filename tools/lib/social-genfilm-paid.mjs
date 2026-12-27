@@ -142,7 +142,9 @@ export function paidOnce(d, dir, id = 'film') {
       try {
         // the take: how often this shot of this film was bought before
         const got = await atPlace(`film/${id}/${slot}/${past.takes(slot)}`,
-          () => d[name](args));
+          () => d[name](args),
+        // a shot bought and not on file is collected, whatever its words
+          name === 'shot');
         keep(entry(key), got);
         past.add(slot, key, args);
         ask.done();

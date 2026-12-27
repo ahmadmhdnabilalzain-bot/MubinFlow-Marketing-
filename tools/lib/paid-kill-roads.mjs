@@ -67,6 +67,7 @@ const picture = async ({ jobs }) => {
   const piece = path.join(dir, 'p1.png');
   const steps = pictureSteps({ dir: () => dir, standIns: false,
     make: (_c, _o, w) => pictureOrStandIn({ prompt: w.picture, job: JOB,
+      piece: 'p1',
       dir, ratio: '4:5', ask: seat, config: config(false),
       read: async () => ({ people: false, under21: false, why: '' }),
       look: async () => ({ ok: true }) }),
@@ -114,6 +115,39 @@ const first = async ({ jobs }) => {
       read: async () => ({ people: true, under21: false, why: '' }) } },
   { task: 'Write the prompt of a portrait.', uploads: [] });
   writeAtomic(path.join(dir, 'first.png'), got.bytes);
+};
+
+/** One picture of a named piece, asked in `words` (as above), filed as
+ * its caller files it; `young`: the age look refuses it. */
+export const piecePicture = async (dir, words, ask, loop, o) => {
+  const r = await pictureOrStandIn({ prompt: words, job: JOB, dir,
+    piece: o.piece, ask, config: loop, look: async () => ({ ok: !o.young }),
+    read: async () => ({ people: false, under21: false, why: '' }) });
+  if (r.standIn) throw new Error(r.why);
+  o.filing();
+  r.stored?.();
+};
+
+/** The cover as an order shoots it, asked in `words`. */
+export const coverShot = async (dir, words, ask, loop) => {
+  const steps = pictureSteps({ dir: () => dir, standIns: false,
+    make: (_c, _o, w) => pictureOrStandIn({ prompt: w.picture, job: JOB,
+      dir, piece: 'p1 cover', ask, config: loop,
+      look: async () => ({ ok: true }),
+      read: async () => ({ people: false, under21: false, why: '' }) }),
+    finish: async () => ({ files: [] }) });
+  await steps.pictured({}, {}, 'p1', { kind: 'post', picture: words });
+};
+
+/** One take of a named piece, asked in `words` (paid-piece.test.mjs). */
+export const pieceTake = async (dir, words, ask, loop, o) => {
+  const got = await takeOf({ job: JOB, dir, ratio: '4:5', piece: o.piece,
+    model: pictureModel('cast', { width: 1024, height: 1280 }),
+    d: { ask, config: loop,
+      read: async () => ({ people: true, under21: false, why: '' }) } },
+  { task: `Write the prompt of ${words}.`, uploads: [] });
+  o.filing();
+  got.stored();
 };
 
 /** Two candidates of a cast member: the same words, two takes. */
