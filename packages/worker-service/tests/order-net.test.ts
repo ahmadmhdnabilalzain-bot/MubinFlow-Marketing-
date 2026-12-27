@@ -269,6 +269,23 @@ describe("what counts as cared for", () => {
       expect(await r.open()).toHaveLength(0);
     });
 
+  it.each([["a tier order, worked by the team", undefined, 0],
+    ["a service order, its machine not begun", "social-content", 1]])(
+    "%s", async (_n, service, rows) => {
+      const r = rig();
+      const order = { id: "o1", state: "paid", paidAt: at(0), service,
+        period: { start: "2026-12-07", end: "2027-01-05", days: 30 } };
+      const task = { period: "2026-12-07-30d", createdAt: at(0) };
+      const real = r.store.list.bind(r.store);
+      const listed = (records: unknown[]) => ({ ok: true,
+        records: records.map((record) => ({ record, version: 1 })) });
+      Object.assign(r.store, { list: async (c: string, kind: string,
+        f?: never) => kind === "signup-order" ? listed([order])
+        : kind === "task" ? listed([task]) : real(c, kind as never, f) });
+      await r.day(1);
+      expect(await r.open()).toHaveLength(rows);
+    });
+
   it("finds a launched order by its job number too", async () => {
     for (const kind of ["website-order", "logo-order", "social-order",
       "search-order", "ads-order", "schedule-order", "logo-order-file"]) {
