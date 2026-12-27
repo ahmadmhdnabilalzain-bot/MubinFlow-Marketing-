@@ -42,7 +42,35 @@ async function pictureSeat(jobs: () => string) {
   };
 }
 
-async function seamsAt(base: string, jobs: string) {
+/** A one-video month's doors: every film step a stand-in but the shot,
+ * which is the real door over the fake paid server. */
+async function filmDoors(jobs: string, http: unknown) {
+  const { fakePorts, SPOKEN } = await tool("genfilm-fakes.mjs");
+  const { genFilmPorts } = await tool("social-genfilm-ports.mjs");
+  const { config } = await tool("gen-loop-testkit.mjs");
+  const { madeBytes } = await tool("paid-kill-fal.mjs");
+  const seat = await pictureSeat(() => jobs);
+  const name = "INT-social-film";
+  return { write: async (_b: unknown, days: string[]) => days.map((day) =>
+    ({ kind: "reel", platform: "instagram", day, film: SPOKEN,
+      picture: "Loaves on marble", caption: { en: "Bread by 3 pm." } })),
+    describe: async () => ({ text: "WRITTEN DESCRIPTION" }),
+    genPorts: async (_c: string, o: string, dir: string) => {
+      const real = await genFilmPorts({ job: jobOf(o), jobsRoot: jobs, dir,
+        brief: {}, via: "direct", http, config: config(false),
+        ask: seat(name) });
+      // the voice is a whole sound file: the shot door reads its bytes
+      const speech = async () => ({ bytes: madeBytes(1, "mp3"),
+        costUsd: 0.0016 });
+      return { ...fakePorts([]), speech, shot: real.shot };
+    } };
+}
+
+const jobOf = (o: string) => `INT-social-${o.toLowerCase()
+  .replace(/[^a-z0-9]+/g, "-")}`;
+
+async function seamsAt(base: string, jobs: string, film?:
+  Awaited<ReturnType<typeof filmDoors>>) {
   await tool("gate-testkit.mjs");
   const { socialSeams } = await tool("social-order-seams.mjs");
   const { pictureOrStandIn } = await tool("social-pictures.mjs");
@@ -57,7 +85,10 @@ async function seamsAt(base: string, jobs: string) {
     caption: { en: "We bring freshly baked goodness your way.",
       ar: "" } }) as unknown as SocialPiece;
   return socialSeams({ talkAsk: standInTalk, arabicGate: standInArabic,
-    agents: { write: async (_b: unknown, days: string[]) => days.map(post),
+    ...(film ? { describe: film.describe, genPorts: film.genPorts,
+      catalogue: "CAT" } : {}),
+    agents: { write: film?.write ?? (async (_b: unknown, days: string[]) =>
+      days.map(post)),
       seat: async () => SEAT_YES, repair: async (_b: unknown, p: object) => p,
       revise: async (_b: unknown, p: object) => p },
     base, platform: "instagram", jobsRoot: jobs, standIns: false,
@@ -68,11 +99,10 @@ async function seamsAt(base: string, jobs: string) {
     briefOf: async () => ({ languages: ["en"], business: "Demo Bakery",
       sector: "bakery", offer: "bread ready by 3 pm", goals: "orders",
       tone: "warm" }),
-    job: (o: string) => `INT-social-${o.toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")}` });
+    job: jobOf });
 }
 
-export async function socialWorld(lose: number[]) {
+export async function socialWorld(lose: number[], video = false) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "lost-social-"));
   const jobs = path.join(root, "jobs");
   Object.assign(process.env, { MF_JOBS_ROOT: jobs, FAL_KEY: "stand-in",
@@ -84,15 +114,16 @@ export async function socialWorld(lose: number[]) {
     return new Response(g.body, { status: g.status, headers: g.headers });
   });
   const w = await world();
-  const seams = await seamsAt(path.join(root, "pieces"), jobs);
+  const film = video ? await filmDoors(jobs, paid.http) : undefined;
+  const seams = await seamsAt(path.join(root, "pieces"), jobs, film);
   const env = jobsEnv(w.h, { env: {}, social: seams }, "w");
   await pay(w.h, w.s, w.order);
   // two still posts stand for the month: no film or slides to stand in
   const social = env.ports.socialOrders!;
   const facts = social.facts;
   social.facts = async (c, o) => {
-    return { ...await facts(c, o), count: 2,
-      perPeriod: { static: 2 } };
+    return { ...await facts(c, o), count: video ? 1 : 2,
+      perPeriod: video ? { cinematic: 1 } : { static: 2 } };
   };
   let at = Date.now();
   const ran: unknown[] = [];
@@ -110,7 +141,7 @@ export async function socialWorld(lose: number[]) {
     marketingAnswerAlarm(w.h.ports.store, CLIENT, "talk-held", subject,
       new Date(at).toISOString(), "account-manager",
       { kind: "action", words: "Buy it once more.", ...more });
-  return { ...w, root, paid, tick, alarms, answer, ran,
+  return { ...w, root, paid, tick, alarms, answer, ran, film,
     record: async () => JSON.parse(String((await w.h.db.query("select value "
       + "from host_kv where area = 'svc/social-order'")).rows[0]!.value)) as {
       pieces: { id: string; standIn: boolean; status: string }[] },
@@ -118,7 +149,8 @@ export async function socialWorld(lose: number[]) {
       x.subject.includes("paid:") && x.closedAt === undefined),
     delivered: async () => (await w.h.db.query("select key from host_kv "
       + "where area = 'svc/social-delivery'")).rows.length,
-    approve: (piece: string) => recordSocialAct(socialActRecords(w.h),
-      CLIENT, w.order, { piece, kind: "approve" },
+    approve: (piece: string, kind: "approve" | "script-approve" = "approve") =>
+      recordSocialAct(socialActRecords(w.h), CLIENT, w.order,
+      { piece, kind },
       new Date(at).toISOString()) };
 }
