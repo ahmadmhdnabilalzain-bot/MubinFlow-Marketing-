@@ -13,8 +13,9 @@ import { ends, makerWords, temp } from './version-kit.mjs';
 import { step } from './plant.mjs';
 import { endsHeld } from './held-end.mjs';
 
-const FOUND = 'Findings: {"findings": [{"finding": "the light is '
-  + 'flat", "kind": "light"}]}\n';
+// a hard finding: no "stands" lifts it, so only a new make ends the hold
+const FOUND = 'Findings: {"findings": [{"finding": "a hand with six '
+  + 'fingers", "kind": "defect"}]}\n';
 
 async function run(verdicts, t = ends(), dir = temp(t, 'media-'),
   take = 'a take') {
@@ -31,7 +32,7 @@ async function run(verdicts, t = ends(), dir = temp(t, 'media-'),
     // honest return lists what it refuses
     const back = v === 'pass'
       ? 'Withdrawn: yes\nBecause: it reads at full size.\n' : FOUND;
-    const flat = v === 'returned' ? 'The light is flat.\n' : '';
+    const flat = v === 'returned' ? 'The hand has six fingers.\n' : '';
     const text = `Read.\n${flat}${back}Verdict: ${v}`;
     const { talk, line } = await mediaTalk({ a, text,
       returned: returnedBy(text), say: counted(async (who,
@@ -53,16 +54,18 @@ export default async function probe() {
   const t = ends();
   const kept = temp(t, 'media-');
   let times = 3;
-  // "stands" lifts no finding of a review (may-lift.mjs): the talk stays
+  // "stands" lifts no hard finding (may-lift.mjs): the talk stays
   // closed by both, the judgement held, until a new make passes
   let verdict = 'returned';
-  const held = { words: 'the manager cannot lift this', rows: [{
+  let take = 'a take';
+  const held = { words: 'unlifted|ruling of talk .* stops|cannot lift this',
+    rows: [{
     matter: 'J1/pictures/media-review:item-1@9dcdf8802bad', talk: true,
-    says: 'cannot lift this: .*needs: a new make' }], asks: [2, 1],
+    says: 'a ruling of "stands" lifts nothing here' }], asks: [2, 1],
   open: 0 };
   // released and asked afresh, the second side is asked twice as well
   endsHeld({ stop: held, late: { ...held, asks: [2, 2] }, quiet: held },
-    () => { verdict = 'pass'; });
+    () => { verdict = 'pass'; take = 'a new make'; });
   const never = await step(() => run(Array(times).fill('returned'), t, kept),
     (n) => n.gate.join('; '), () => {
       times = 1;
@@ -70,7 +73,7 @@ export default async function probe() {
       if (process.env.TALK_PLANT === 'fresh') {
         return run(['returned'], t, kept, 'another take');
       }
-      return run([verdict], t, kept);
+      return run([verdict], t, kept, take);
     });
   if (!late) assert.match(never.gate.join(), /ruling of talk .* stops/);
   // the talk as the last command left it
