@@ -801,7 +801,7 @@ tools:
   - stage execution; cadence quarterly
   - reviewed by: none
   - signed off by: `performance-lead`
-  - client approval: always
+  - client approval: none
   - needs first: `budget-allocation` (signed-off); `marketing-strategy`
     (signed-off); `measurement-plan` (signed-off); `research-dossier`
     (signed-off)
@@ -811,7 +811,8 @@ tools:
     Hand-off row for each, and no other; the signer and reviewers are reached by
     the sign-off route, not a Hand-off row)
   - feeds: none
-  - released: yes, by the client's own release
+  - released: yes, by the `performance-lead` seat; no person of ours is waited
+    for
 - `campaign-build`: Campaign build sheet ready to upload
   - stage execution; cadence per-campaign
   - reviewed by: `marketing-analyst`

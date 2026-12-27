@@ -813,7 +813,7 @@ tools:
   - stage production; cadence monthly
   - reviewed by: none
   - signed off by: `account-manager`
-  - client approval: always
+  - client approval: none
   - needs first: `marketing-strategy` (signed-off); `content-pillars`
     (signed-off); `research-dossier` (signed-off); `brand-guidelines`
     (signed-off)
@@ -825,7 +825,8 @@ tools:
     `film-producer` (one Hand-off row for each, and no other; the signer and
     reviewers are reached by the sign-off route, not a Hand-off row)
   - feeds: none
-  - released: yes, by the client's own release
+  - released: yes, by the `account-manager` seat; no person of ours is waited
+    for
 - `creative-brief`: Creative brief for one asset or campaign
   - stage production; cadence per-campaign
   - reviewed by: none

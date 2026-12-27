@@ -147,9 +147,10 @@
       ],
       "needsFields": ["budget.mediaMonthly"],
       "cadence": "monthly",
-      "clientApproval": "always",
+      "clientApproval": "none",
       "release": true,
-      "releasedBy": "client",
+      "releasedBy": "agent",
+      "releaseSeat": "managing-director",
       "feeds": ["performance-report"]
     },
     "roadmap-90d": {

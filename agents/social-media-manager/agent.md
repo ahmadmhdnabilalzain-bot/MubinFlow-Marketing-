@@ -801,7 +801,7 @@ tools:
   - stage production; cadence monthly
   - reviewed by: `creative-director`
   - signed off by: `account-manager`
-  - client approval: always
+  - client approval: none
   - needs first: `content-pillars` (signed-off); `marketing-strategy`
     (signed-off); `brand-guidelines` (signed-off)
   - needs first when the piece carries Arabic: `arabic-brand-sheet` (signed-off)
@@ -810,7 +810,8 @@ tools:
     Hand-off row for each, and no other; the signer and reviewers are reached by
     the sign-off route, not a Hand-off row)
   - feeds: `social-report`
-  - released: yes, by the client's own release
+  - released: yes, by the `account-manager` seat; no person of ours is waited
+    for
 - `trend-watch`: Weekly watch of what is rising, with fit and risk
   - stage execution; cadence weekly
   - reviewed by: `marketing-strategist`
@@ -840,7 +841,7 @@ tools:
   - stage execution; cadence quarterly
   - reviewed by: `arabic-editor`
   - signed off by: `account-manager`
-  - client approval: always
+  - client approval: none
   - needs first: `brand-guidelines` (signed-off); `marketing-strategy`
     (signed-off)
   - needs first when the piece carries Arabic: `arabic-brand-sheet` (signed-off)
@@ -848,7 +849,8 @@ tools:
     the signer and reviewers are reached by the sign-off route, not a Hand-off
     row)
   - feeds: none
-  - released: yes, by the client's own release
+  - released: yes, by the `account-manager` seat; no person of ours is waited
+    for
 - `publishing-log`: Log of published posts
   - stage execution; cadence on-event
   - reviewed by: none

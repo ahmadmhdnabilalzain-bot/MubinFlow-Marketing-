@@ -16,7 +16,7 @@ Needs: none.
 
 #### `content-calendar`
 Service: organic-social. Cadence: monthly.
-Client approval: always. Release: yes, by client.
+Client approval: none. Release: yes, by agent (account-manager).
 Screen: plan.
 Needs: content-pillars, marketing-strategy, brand-guidelines, arabic-brand-sheet
 (piece-carries-arabic), arabic-brand-sheet (client-writes-arabic).
@@ -54,7 +54,7 @@ Needs: client-brief.
 
 #### `paid-media-plan`
 Service: paid. Cadence: quarterly.
-Client approval: always. Release: yes, by client.
+Client approval: none. Release: yes, by agent (performance-lead).
 Screen: plan.
 Needs: budget-allocation, marketing-strategy, measurement-plan,
 research-dossier, keyword-map (campaign-is-search).
@@ -74,7 +74,7 @@ Needs: measurement-plan.
 
 #### `community-rules`
 Service: paid. Cadence: quarterly.
-Client approval: always. Release: yes, by client.
+Client approval: none. Release: yes, by agent (account-manager).
 Screen: plan.
 Needs: brand-guidelines, marketing-strategy, arabic-brand-sheet
 (piece-carries-arabic).

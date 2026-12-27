@@ -1,12 +1,12 @@
 {
- "date": "2026-12-26",
+ "date": "2026-12-27",
  "cap": 1320,
  "lines": {
   "account-manager": 1264,
   "arabic-editor": 1083,
   "client-onboarding": 1092,
   "copywriter": 1106,
-  "creative-director": 1206,
+  "creative-director": 1207,
   "cro-specialist": 1033,
   "film-editor": 1085,
   "film-producer": 1027,
@@ -18,12 +18,12 @@
   "marketing-analyst": 1123,
   "marketing-strategist": 1159,
   "operations-manager": 1105,
-  "performance-lead": 1098,
-  "ppc-specialist": 1141,
+  "performance-lead": 1099,
+  "ppc-specialist": 1142,
   "project-manager": 1114,
   "quality-reviewer": 1070,
   "seo-specialist": 1107,
-  "social-media-manager": 1205,
+  "social-media-manager": 1207,
   "web-developer": 1157
  }
 }

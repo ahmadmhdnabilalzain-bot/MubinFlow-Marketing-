@@ -787,13 +787,14 @@ tools:
   - stage strategy; cadence monthly
   - reviewed by: none
   - signed off by: `managing-director`
-  - client approval: always
+  - client approval: none
   - needs first: `marketing-strategy` (signed-off, client approved)
   - hands off to: `ppc-specialist`, `seo-specialist`, `account-manager`,
     `marketing-analyst` (one Hand-off row for each, and no other; the signer and
     reviewers are reached by the sign-off route, not a Hand-off row)
   - feeds: `performance-report`
-  - released: yes, by the client's own release
+  - released: yes, by the `managing-director` seat; no person of ours is waited
+    for
 - `optimisation-plan`: Weekly optimisation decisions across channels
   - stage optimisation; cadence weekly
   - reviewed by: none

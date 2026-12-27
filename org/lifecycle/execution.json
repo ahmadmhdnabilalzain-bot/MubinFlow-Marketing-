@@ -74,9 +74,10 @@
         }
       ],
       "cadence": "quarterly",
-      "clientApproval": "always",
+      "clientApproval": "none",
       "release": true,
-      "releasedBy": "client"
+      "releasedBy": "agent",
+      "releaseSeat": "account-manager"
     },
     "engagement-log": {
       "needs": [{ "artifact": "community-rules", "status": "signed-off" }],
@@ -152,9 +153,10 @@
         "budget.platformPayer"
       ],
       "cadence": "quarterly",
-      "clientApproval": "always",
+      "clientApproval": "none",
       "release": true,
-      "releasedBy": "client"
+      "releasedBy": "agent",
+      "releaseSeat": "performance-lead"
     },
     "campaign-build": {
       "needs": [

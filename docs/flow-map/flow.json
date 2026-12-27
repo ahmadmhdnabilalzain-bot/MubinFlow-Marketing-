@@ -669,7 +669,7 @@
             "brand-guidelines (signed-off)"
           ],
           "needsRecords": [],
-          "clientApproval": "always",
+          "clientApproval": "none",
           "release": true
         },
         {
