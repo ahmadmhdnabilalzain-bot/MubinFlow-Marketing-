@@ -25,6 +25,7 @@ import { unlifted } from './talk-state.mjs';
 import { keepJson, readKept } from './talks.mjs';
 import { talkAt } from './team-rows.mjs';
 import { talkMatter } from './picture-client.mjs';
+import { refuseAnswered } from './release-guard.mjs';
 
 const isTalk = (v) => typeof v.id === 'string' && Array.isArray(v.turns)
   && typeof v.state === 'string';
@@ -243,6 +244,7 @@ async function chatHeld(dir, matter, chat) {
  * `seats.chat` what a chat talk is asked with. */
 export async function releaseRow(orderFile, job, said, seats) {
   const { matter, words, by } = said;
+  refuseAnswered(orderFile, job, said);
   if (!said.clock) wakeMet(orderFile, matter);
   // a paid send with no answer: the release lets one more go
   if (matter?.startsWith('paid:')) {

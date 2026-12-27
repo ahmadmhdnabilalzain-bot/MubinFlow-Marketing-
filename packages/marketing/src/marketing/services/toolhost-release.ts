@@ -50,7 +50,8 @@ export async function judge(env: MarketingToolEnv, tx: MarketingStoreOps,
       `${i.standingRelease}/${v.period}`);
   const kind = MARKETING_ACTION_CLASSES.find((c) => c.id === i.action)?.kind;
   const holds = await heldPlatforms(tx, client, b.platform);
-  const attention = await marketingAttentionHoldOf(tx, client, b.item);
+  const attention = await marketingAttentionHoldOf(tx, client, b.item,
+    b.type === "post" ? b.ref : undefined);
   return marketingDecideAction({ holds,
     ...(attention ? { attentionHold: true } : {}), action: i.action,
     agent, client,

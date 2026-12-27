@@ -157,7 +157,7 @@ export function talkRow(talk, { nextRun = false } = {}) {
   const mine = ours(talk, matter);
   const [had, ...more] = rowsHad(at, mine);
   // a run that brings no reason keeps the one the row has
-  const reason = unlifted(talk) ? refusedWhy(talk)
+  const reason = unlifted(talk) && !talk.judging ? refusedWhy(talk)
     : home.reason ?? had?.reason;
   // what the step hands over with the hold: its release data and piece
   // seats of a "stands" still silent: the order's clock comes back to it

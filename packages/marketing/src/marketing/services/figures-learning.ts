@@ -182,7 +182,9 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
   const two = marketingHeldByTwo(got.record.subject);
   const listed = marketingNeedsGoOn(got.record);
   const part = partRow(got.record.subject);
-  if (goOn && (!(two || listed || part) || settled)) {
+  // a film turned down twice: goOn, settled or stop, and nothing else
+  const film = subject.startsWith("film ");
+  if (goOn && (!(two || listed || part || film) || settled)) {
     return { ok: false, why: "goOn is for a held row, and not with "
       + "settled; nothing was recorded" };
   }
@@ -203,6 +205,10 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     got.version);
     return w.ok ? { ok: false, why: NOT_BOUGHT, noted: true }
       : { ok: false, why: "the alarm changed" };
+  }
+  if (film && !goOn && !settled && a.reply?.do !== "stop") {
+    return { ok: false, why: "this row holds a film: answer goOn: true, "
+      + "settled: true or reply stop; nothing was recorded" };
   }
   // noted only would leave the work held with nothing to prompt anyone
   if (two && !goOn && !settled) {

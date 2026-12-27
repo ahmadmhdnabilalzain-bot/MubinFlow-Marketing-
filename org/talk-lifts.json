@@ -14,6 +14,7 @@
  "social-order-design.mjs reads no ruling: its released is a file name's",
  "end."
  ],
+ "app": ["floor-judge"],
  "roads": {
   "hand-over": ["two-marks"],
   "open-talk": ["two-marks"],

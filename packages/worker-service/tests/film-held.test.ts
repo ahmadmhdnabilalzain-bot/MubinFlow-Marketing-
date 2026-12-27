@@ -107,9 +107,11 @@ describe("a film a shot of which looks made", () => {
     // no talk row came with it, so the clock makes nothing again
     expect(o.made()).toBe(1);
     expect((await o.piece()).status).toBe("held");
-    const row = await o.r.rec.get("senior-queue",
-      "demo-bakery/o1/p9/held");
-    expect(row).toMatchObject({ kind: "piece-held", status: "open",
-      piece: "p9", reasons: [why] });
+    // one row, the film's own: it takes the answer and carries the reason
+    expect((await o.piece()).talkHeld).toHaveLength(1);
+    const row = await o.r.heldRow("p9");
+    expect(row.subject).toContain("part-missing/p9");
+    expect(row.figures).toContain(why);
+    expect(row.closedAt).toBeUndefined();
   });
 });
