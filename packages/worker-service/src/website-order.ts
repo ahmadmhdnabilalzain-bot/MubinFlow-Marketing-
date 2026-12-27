@@ -7,6 +7,7 @@
 // stops a closed order's flow by marking its record `closed`. Every
 // change of stage queues one plain message. Paid steps ask the spend
 // rule first; a refusal holds the step and asks the client to pay.
+import { delayed } from "./delay-lines";
 import { readLeftOver } from "./social-order-comments";
 import { recordStops } from "./stops";
 import { jobFailed, runSlot, type JobEnv, type JobRan } from "./jobs";
@@ -154,8 +155,10 @@ async function one(e: JobEnv, row: JobRow, k: OrderKind, client: string,
           await e.records.put(k.record, rk, rec);
         }
         if (!r.ok && OUR_SIDE.test(r.message)) {
-          await tell(e, client, `order/${order}/waiting/${st.step}`, at,
-            "stage", say.waitingOnUs);
+          await delayed(e, client, { job: `website-order:${order}`,
+            slot: `${order}:${st.step}`, at, person: true, promises: true,
+            first: say.waitingOnUs,
+            key: `order/${order}/waiting/${st.step}` });
         }
         return r;
       }, !k.paid.includes(st.step));
