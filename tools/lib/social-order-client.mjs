@@ -1,6 +1,6 @@
 // What a client's word, or a person of our team, does to a kept piece:
 // repaired, reworded, directed, changed, drawn again and delivered.
-import { freeTalk } from './social-talk-free.mjs';
+import { coverTalk, freeTalk } from './social-talk-free.mjs';
 import { folderTalkProblems } from './talk-gate.mjs';
 import { doorsOf, personOf } from './social-scenes.mjs';
 import fs from 'node:fs';
@@ -41,6 +41,10 @@ export function clientSeams(k) {
       const at = { folder: jobDir(jobsRoot, jobOf(o)), job: jobOf(o), id };
       // the row's go-on also reopens the judge's talk on this picture
       if (how === 'free') await freeTalk(at);
+      if (how === 'covered') {
+        coverTalk(at);
+        return true;
+      }
       return filmParts({ ...at, how });
     },
     // a piece held for a missing part is made again as written: no writer

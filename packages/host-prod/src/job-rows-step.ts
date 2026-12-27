@@ -14,7 +14,7 @@ import { clientNamed, ownerOfJob } from "./job-owner";
 import type { RunnerStep } from "./runner-steps";
 
 type Row = { kind?: string; order?: string | null; matter?: string;
-  why?: string; at?: string };
+  why?: string; at?: string; covered?: boolean };
 type Env = Record<string, string | undefined>;
 
 const REPO = path.resolve(import.meta.dirname, "../../..");
@@ -151,7 +151,8 @@ async function tell(h: ProdHost, root: string, file: string,
     if (!w.ok) throw new Error(w.message);
   }
   for (const r of rows) {
-    if (r.kind !== "held" || !r.at) continue;
+    // a covered row is told by the row that covers it
+    if (r.kind !== "held" || !r.at || r.covered) continue;
     const job = r.order ?? "job unknown";
     const subject = `${rowsPrefix(file)}${job} ${r.matter}`;
     // a folder of no client: the order says whose the row is

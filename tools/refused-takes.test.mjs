@@ -11,8 +11,9 @@ import { fakeFal, submits } from './lib/paid-kill-fal.mjs';
 import { seed } from './lib/paid-kill-roads.mjs';
 import { pictureOrStandIn } from './lib/social-pictures.mjs';
 import { refusingSeat } from './lib/refusing-seat-testkit.mjs';
-import { freeTalk } from './lib/social-talk-free.mjs';
+import { coverTalk, freeTalk } from './lib/social-talk-free.mjs';
 import { config } from './lib/gen-loop-testkit.mjs';
+import { openRows } from './lib/held-rows.mjs';
 import { jobDir } from './lib/usage.mjs';
 
 const JOB = 'INT-kill';
@@ -36,6 +37,7 @@ function order() {
     read: async () => ({ people: false, under21: false, why: '' }),
     look: async () => ({ ok: true }) });
   return { root, dir, make, sends: () => submits(log),
+    cover: (id) => coverTalk({ folder: dir, job: JOB, id }),
     press: (id) => freeTalk({ folder: dir, job: JOB, id }) };
 }
 
@@ -48,6 +50,10 @@ test('refused every time: two takes, one more a go-on', async () => {
   await o.make('p2');
   assert.equal(o.sends(), 4);
   for (const press of [1, 2, 3]) {
+    // the piece's own row is the one row open while it is held
+    o.cover('p1');
+    assert.equal(openRows(path.join(o.dir, 'order.json'), JOB)
+      .filter((r) => r.matter.includes('p1') && !r.covered).length, 0);
     await o.press('p1');
     for (let day = 0; day < 3; day += 1) await o.make('p1');
     await o.make('p2');
