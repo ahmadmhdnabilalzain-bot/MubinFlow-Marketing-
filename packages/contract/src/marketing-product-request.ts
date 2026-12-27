@@ -40,7 +40,14 @@ export const MarketingClientChange = z.strictObject({
         version: z.number().int().min(1),
         key: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9-]{0,79}$/)
           .optional(),
-        signOff: MarketingEnvelope.shape.signOff }))
+        signOff: MarketingEnvelope.shape.signOff,
+        /** A released part's standing, kept: it stands again, whole, if
+         * the maker changes nothing, and stays as history if it does. */
+        stood: z.strictObject({
+          status: MarketingEnvelope.shape.status,
+          release: MarketingEnvelope.shape.release,
+          clientApproval: MarketingEnvelope.shape.clientApproval,
+        }).optional() }))
         // bound: rule: the piece and its copy
         .max(2).optional() }),
     z.strictObject({ type: z.literal("document"),

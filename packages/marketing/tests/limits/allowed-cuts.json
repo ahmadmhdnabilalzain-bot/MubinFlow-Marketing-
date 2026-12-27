@@ -81,7 +81,7 @@
   "packages/marketing/src/marketing/services/intake-chat-scope.ts": [2, "s"],
   "packages/marketing/src/marketing/services/lesson-concept.ts": [1, "d"],
   "packages/marketing/src/marketing/services/lesson-match.ts": [1, "s"],
-  "packages/marketing/src/marketing/services/orchestrator-figures.ts": [1, "i"],
+  "packages/marketing/src/marketing/services/orchestrator-figures.ts": [2, "i"],
   "packages/marketing/src/marketing/services/orchestrator-run.ts": [1, "d"],
   "packages/marketing/src/marketing/services/public-route.ts": [1, "d"],
   "packages/marketing/src/marketing/services/publishing-log.ts": [1, "i"],

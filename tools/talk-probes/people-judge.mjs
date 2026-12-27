@@ -10,7 +10,8 @@ import { peopleTalks, storeOf } from '../lib/people-talk.mjs';
 import { looksRealDoor, shotsLookMade }
   from '../lib/social-genfilm-people.mjs';
 import { FORM } from '../lib/talk-say.mjs';
-import { had, ruled, seatsSay } from '../lib/had-testkit.mjs';
+import { had, ruled, tasteCase }
+  from '../lib/had-testkit.mjs';
 import { makes, reading, seesNew, step, MARK, seen }
   from './plant.mjs';
 
@@ -36,7 +37,7 @@ async function run(real, takes, kept, from = 1) {
   // walk needs the picture judge's no of taste on the same road
   const taste = async () => ({ believed: real(take), taste: true,
     change: 'the light is flat', words: 'the light is flat' });
-  const d = { looksReal: seatsSay.walk ? taste : look,
+  const d = { looksReal: tasteCase() ? taste : look,
     talk: peopleTalks({ job: 'J-1', dir, ask }) };
   const file = path.join(dir, 's1.mp4');
   const said = [];

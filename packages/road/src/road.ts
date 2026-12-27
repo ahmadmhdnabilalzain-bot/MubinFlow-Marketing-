@@ -9,6 +9,7 @@ import {
 } from "./vendors";
 import type { HostConfigInput } from "@payroll/marketing-host-prod";
 import { openWorld, ROAD_CONFIG, ROAD_WITH_META } from "./world";
+import type { RoadOptions } from "./world";
 
 export const START = "2026-12-07T05:00:00.000Z";
 /** An order is for a period that has not begun: the day of sign-up. */
@@ -46,7 +47,8 @@ export function needFootage(file: URL = FOOTAGE) {
     + "pnpm --filter @payroll/marketing-studio assets");
 }
 
-export async function openRoad(config: HostConfigInput = ROAD_CONFIG) {
+export async function openRoad(config: HostConfigInput = ROAD_CONFIG,
+  viewer?: RoadOptions["viewer"]) {
   needFootage();
   const db = await freshDb();
   const clock = { followers: 120, metaMs: 0 };
@@ -62,19 +64,19 @@ export async function openRoad(config: HostConfigInput = ROAD_CONFIG) {
   const http = () => ({ x: x.http, tiktok: tiktok.http,
     stripe: stripe.http, meta: meta.http });
   const w = await openWorld({ db, start: START,
-    config: { ...config, app: APP }, http: http() });
+    config: { ...config, app: APP }, http: http(), viewer });
   const r = { db, w, s: await w.services.signup(), acct: accountBook(), clock,
     x, stripe, tiktok, meta, period: PERIOD, client: "", owner: undefined as
       Person | undefined, session: "", waiting: [] as any[],
     pieces: [] as any[], answered: [] as string[], floored: [] as string[],
-    refs: { picture: "", film: "" },
+    refs: { picture: "", film: "" }, watched: viewer !== undefined,
     /** The operator turns Meta on: a second host over the same
      * database, the same clock. */
     async reopenWithMeta() {
       const at = r.w.time.iso();
       await r.w.stop();
       r.w = await openWorld({ db, start: at,
-        config: { ...ROAD_WITH_META, app: APP }, http: http() });
+        config: { ...ROAD_WITH_META, app: APP }, http: http(), viewer });
       r.s = await r.w.services.signup();
       r.session = r.w.signIn(r.owner!, r.client);
     },

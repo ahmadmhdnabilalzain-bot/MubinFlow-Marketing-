@@ -59,6 +59,13 @@ function handOverRoad() {
     await runHandOvers(file, { 'job-number': JOB }, { ask });
     return handOverProblems(read(file)).length === 0;
   };
+  // a new round of the copy with these words, signed
+  road.round = (words, n) => {
+    const order = read(file);
+    fs.writeFileSync(path.join(dir, 'copy.md'), words);
+    order.records.push({ ...made, round: n, kind: 'make' }, signed(n));
+    fs.writeFileSync(file, JSON.stringify(order));
+  };
   road.change = (n = 0) => {
     const order = read(file);
     fs.writeFileSync(path.join(dir, 'copy.md'), `Bread by six.${n || ''}`);
@@ -525,6 +532,122 @@ test('the refused wish piece back after a clean one: one row, no more buys',
     for (let i = 0; i < 3; i += 1) assert.equal(await road.run(), false);
     assert.equal(rows().length, 1, 'held with one row');
     assert.equal(road.made.length, made, 'nothing more is bought');
+  });
+
+/** The refused words again, one space and a full stop more. */
+const RESPACED = [['hand-over of the copy', handOverRoad, (road) => {
+  fs.writeFileSync(path.join(path.dirname(road.file), 'copy.md'),
+    `${FINDING} .`);
+}], ['the Arabic gate', gateRoad, (road) => {
+  road.line = { ...road.line, ar: `${road.line.ar} .` };
+}], ['the site copy', siteRoad, (road) => { road.ar = `${road.ar} .`; }],
+['the legal edit', legalRoad, (road) => { road.to = `${road.to} .`; }]];
+
+for (const [name, build, respace] of RESPACED) {
+  test(`the refused words respaced stay held: ${name}`, async () => {
+    const road = build();
+    const rows = await releasedOnce(road);
+    await road.run();
+    respace(road);
+    road.clean = true;
+    const paid = road.asked.length;
+    assert.equal(await road.run(), false, 'never out');
+    assert.equal(road.asked.length, paid, 'nobody is asked');
+    assert.equal(rows().length, 1,
+      JSON.stringify(rows().map((r) => r.matter)));
+  });
+}
+
+/** A corrected figure, handed in after the release: judged, and out. */
+const FIGURE = [['hand-over of the copy', handOverRoad, (road, n) => {
+  road.change(n);
+  fs.writeFileSync(path.join(path.dirname(road.file), 'copy.md'), n);
+}], ['the Arabic gate', gateRoad, (road, n) => {
+  road.line = { ...road.line, ar: `خصم ${n}` };
+}], ['the site copy', siteRoad, (road, n) => { road.ar = `خصم ${n}`; }],
+['the legal edit', legalRoad, (road, n) => { road.to = `خصم ${n}`; }]];
+
+for (const [name, build, put] of FIGURE) {
+  test(`a corrected figure is judged, not held unasked: ${name}`, async () => {
+    const road = build();
+    put(road, '1.5');
+    road.clean = false;
+    const rows = await releasedOnce(road);
+    await road.run();
+    put(road, '15');
+    road.clean = true;
+    assert.equal(await road.run(), true, 'judged and out');
+    assert.equal(rows().length, 0, 'no row is left');
+  });
+}
+
+for (const [name, build, respace] of RESPACED.slice(1)) {
+  test(`refused again, held, then released: asked, one row: ${name}`,
+    async () => {
+      const road = build();
+      const rows = await releasedOnce(road);
+      await road.run();
+      respace(road);
+      assert.equal(await road.run(), false, 'held, unasked');
+      assert.equal(rows().length, 1, 'with one row');
+      await releaseRow(road.file, JOB, { matter: rows()[0].matter,
+        words: 'Look again.', by: 'account-manager' });
+      const made = road.made.length;
+      const asked = road.asked.length;
+      assert.equal(await road.run(), false, 'never out as refused');
+      assert.ok(road.asked.length > asked, 'somebody is asked');
+      assert.equal(road.made.length - made, 1, 'the maker, once');
+      assert.equal(rows().length, 1, 'still one row');
+      road.change(7);
+      assert.equal(await road.run(), true, 'a changed piece is judged');
+      assert.equal(rows().length, 0, 'and no row is left');
+    });
+}
+
+for (const [how, words] of [['identical', FINDING],
+  ['respaced', `${FINDING} `], ['in capitals', FINDING.toUpperCase()]]) {
+  for (const released of [false, true]) {
+    test(`hand-over, a new round ${how}${released ? ' after a release'
+      : ''}: held, one row, nobody asked`, async () => {
+      const road = handOverRoad();
+      assert.equal(await road.run(), false);
+      const rows = () => openRows(road.file, JOB);
+      if (released) {
+        await releaseRow(road.file, JOB, { matter: rows()[0].matter,
+          words: 'Write it again.', by: 'account-manager' });
+        await road.run();
+      }
+      road.round(words, 2);
+      road.clean = true;
+      const asked = road.asked.length;
+      assert.equal(await road.run(), false, 'never out');
+      assert.equal(await road.run(), false);
+      assert.equal(road.asked.length, asked, 'nobody is asked');
+      assert.equal(rows().length, 1,
+        JSON.stringify(rows().map((r) => r.matter)));
+      assert.match(rows()[0].why, /same words came back/i);
+      road.round('Bread by seven.', 3);
+      assert.equal(await road.run(), true, 'new words go out');
+      assert.equal(rows().length, 0, 'and no row is left');
+    });
+  }
+}
+
+test('hand-over, the words of a stopped talk again: held, one row, no ask',
+  async () => {
+    const road = handOverRoad();
+    assert.equal(await road.run(), false);
+    const order = read(road.file);
+    const { lifted, ...talk } = order.talks[0];
+    order.talks[0] = { ...talk, stands: false,
+      stopped: new Date().toISOString() };
+    fs.writeFileSync(road.file, JSON.stringify(order));
+    road.round(FINDING, 2);
+    road.clean = true;
+    const asked = road.asked.length;
+    assert.equal(await road.run(), false, 'a stop ends it');
+    assert.equal(road.asked.length, asked, 'nobody is asked');
+    assert.equal(openRows(road.file, JOB).length, 1, 'one row');
   });
 
 test('a refusal with no listed finding, released: held, one row', async () => {

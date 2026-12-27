@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import type { ProdHost } from "./build";
+import { heldRow, rowOver } from "./held-row";
 
 type BuildMatch = { releaseProblems(order: unknown, file: string,
   o: { copy: string }): string[] };
@@ -35,7 +36,13 @@ export async function releaseHeld(h: Teller, r: Release): Promise<boolean> {
   const g = await buildMatch();
   const bad = g.releaseProblems(JSON.parse(fs.readFileSync(r.file, "utf8")),
     r.file, { copy: path.join(r.builds, r.job.toLowerCase()) });
-  if (bad.length === 0) return false;
+  const subject = `zip-held ${r.job}`;
+  if (bad.length === 0) {
+    await rowOver(h, r.client, subject, "the zip may go");
+    return false;
+  }
+  await heldRow(h, r.client, subject, "your website",
+    `The zip of ${r.job} is held.`, bad.join("; "), r.job);
   await tellHeld(h, r.client, r.job, bad.join("; "));
   return true;
 }

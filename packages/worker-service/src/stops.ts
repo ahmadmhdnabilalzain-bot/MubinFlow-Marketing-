@@ -5,6 +5,7 @@
 import { marketingClientLine } from "@payroll/contract";
 import { queueClientMessage } from "./client-messages";
 import { logError } from "./error-log";
+import { rowsOfOrder } from "./row-order";
 import { timePhrase } from "./step-times";
 import type { JobEnv, JobRan } from "./jobs";
 
@@ -33,14 +34,27 @@ export const unchanged = async (e: JobEnv, client: string,
   was: { failures: number; mark?: string }) => was.failures >= WEEK_AT
   && await changeMark(e, client) === was.mark;
 
-/** A held talk of the client was answered after `since`: whatever rests
- * on it is tried now. A read that fails leaves the rest standing. */
+const NO = ["stop", "do-not-send"];
+
+/** A person answered a row since `since`: what rests on it is tried now,
+ * once; an order only on a row of its own. A listed row counts from its
+ * release, not from the answer, so one answer is one try. A "stop" wakes
+ * nothing. A read that fails leaves the rest standing. */
 export async function talkAnswered(e: JobEnv, client: string,
-  since: string): Promise<boolean> {
+  since: string, order?: string): Promise<boolean> {
   try {
     const l = await e.host.ports.store.list(client, "alarm",
-      (a) => a.kind === "talk-held" && (a.answer?.at ?? "") > since);
-    return l.ok && l.records.length > 0;
+      (a) => a.answer !== undefined
+        && !NO.includes(a.answer.reply?.do ?? "")
+        && ((a.subject.startsWith("list ") ? a.closedAt : a.answer.at)
+          ?? "") > since);
+    if (!l.ok || !l.records.length) return false;
+    if (order === undefined) return true;
+    const mine = await rowsOfOrder(e, client, order);
+    for (const { record } of l.records) {
+      if (await mine(record)) return true;
+    }
+    return false;
   } catch (x) {
     logError(x, { client, job: "talk-answered" });
     return false;

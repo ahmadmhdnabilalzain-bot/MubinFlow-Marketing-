@@ -45,7 +45,7 @@ export async function marketingCloseTake(store: MarketingStoreOps,
  * the month is closed, or nothing was recorded. */
 export async function marketingPressTake(store: MarketingStoreOps,
   client: string, subject: string, id: string, at: string,
-  words: string): Promise<"allowed" | "closed" | "refused"> {
+  words: string, round = 0): Promise<"allowed" | "closed" | "refused"> {
   const row = await store.get(client, "alarm", `talk-held/${subject}`);
   if (!row.ok || row.record.closedAt !== undefined
     || row.record.answer !== undefined) return "refused";
@@ -58,6 +58,8 @@ export async function marketingPressTake(store: MarketingStoreOps,
     return "closed";
   }
   const w = await marketingAnswerAlarm(store, client, "talk-held", subject,
-    at, "account-manager", { kind: "action", words });
+    at, "account-manager",
+    // the button says it buys one more take: the press is the go-on
+    { kind: "action", words, goOn: true, round });
   return w.ok ? "allowed" : "refused";
 }

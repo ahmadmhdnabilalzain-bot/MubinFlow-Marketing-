@@ -12,7 +12,8 @@ import {
 import { marketingOk, marketingRefuse, type MarketingStore } from "../ports";
 import type { MarketingWatchAfter } from "./intake-watch-after";
 import { marketingWordTurns } from "./chat-words";
-import { marketingWatchInput } from "./intake-chat-watch";
+import { marketingChatRowName, marketingWatchInput }
+  from "./intake-chat-watch";
 import { marketingWatchLang } from "./intake-watch-lang";
 import {
   marketingSupportPassedBy, marketingSupportSay,
@@ -56,14 +57,15 @@ async function put(env: Env, c: Chat, road: Road, said?: string) {
 
 /** Two drafts and the client may be giving up: the chat's one row says
  * so and names the ways on. Said from what is stored, every pass. */
-async function givingUp(env: Env, client: string, name: string) {
+async function givingUp(env: Env, client: string, name: string,
+  order: string) {
   const figures = `${name}: the client may be giving up. Answer with words `
     + 'or reply {"do":"change"} for one new round; {"do":"own-reply"} with '
     + 'both languages to send your own; {"do":"no-answer-needed"} or '
     + '{"do":"do-not-send"} to end it';
   const got = await env.store.get(client, "alarm", `talk-held/${name}`);
   if (!got.ok) {
-    if (!await row(env, client, name, name, figures)) {
+    if (!await row(env, client, name, name, figures, order)) {
       throw new Error(`nobody was told of ${name}`);
     }
     return;
@@ -91,7 +93,8 @@ async function refused(env: Env, c: Chat, name: string,
   if (w.code === "invalid-record") {
     const road = c.st.safeRoad!;
     const why = `the line for ${name} could not be kept: ${w.message}`;
-    if (!await row(env, c.st.client, `${name} line`, name, why)) {
+    if (!await row(env, c.st.client, `${name} line`, name, why,
+      c.st.order)) {
       throw new Error(`nobody was told: ${why}`);
     }
     const marked = await put(env, c, { ...road,
@@ -102,10 +105,12 @@ async function refused(env: Env, c: Chat, name: string,
 }
 
 /** The fault row names the matter; what broke is kept beside it. */
-async function fault(env: Env, client: string, name: string, raw: string) {
+async function fault(env: Env, client: string, name: string, raw: string,
+  order: string) {
   const subject = `${name} fault`;
   await row(env, client, subject, name,
-    `${name}: the watcher cannot run: the line failed twice running`);
+    `${name}: the watcher cannot run: the line failed twice running`,
+    order);
   const got = await env.store.get(client, "alarm", `talk-held/${subject}`);
   if (got.ok && got.record.detail !== raw) {
     await env.store.replace(client, "alarm",
@@ -115,8 +120,9 @@ async function fault(env: Env, client: string, name: string, raw: string) {
 
 /** A row of this road: the chat shelf takes its answer. */
 const row = (env: Env, client: string, subject: string, name: string,
-  figures: string) => marketingHeldAlarm(env.store, client, subject, name,
-  figures, env.now(), "chat");
+  figures: string, order: string) => marketingHeldAlarm(env.store, client,
+  subject, name, figures, env.now(), "chat", undefined, undefined,
+  undefined, undefined, order);
 
 const rowsOf = async (env: Env, client: string, name: string) => {
   const l = await env.store.list(client, "alarm", (a) =>
@@ -179,7 +185,7 @@ async function step(env: Env, ports: MarketingWatchAfter, c: Chat,
     // a client who may be giving up is a refusal too
     await tried(env, c, true, false, !v.ok || v.lost, v.lost);
     if (v.lost && (c.st.safeRoad!.late?.noes ?? 0) >= 2) {
-      await givingUp(env, c.st.client, name);
+      await givingUp(env, c.st.client, name, c.st.order);
     }
     return false;
   }
@@ -195,10 +201,10 @@ export async function marketingWatchLate(env: Env,
   ports: MarketingWatchAfter, client: string,
   out: { acted: number; held: number; failed: number }) {
   const l = await env.store.list(client, "intake-chat",
-    (c) => due(c, env.now()));
+    (c) => !!c.safeRoad && !c.safeRoad.passed && !c.safeRoad.late?.stuck);
   if (!l.ok) throw new Error(l.message);
   for (const { record: st, version } of l.records) {
-    const name = `chat ${st.order}-${st.service}`.replace(/[^\w. -]/g, "-");
+    const name = marketingChatRowName(st);
     const c = { st, version };
     // a declared end, or the person's own words, ends the matter
     const end = (await rowsOf(env, client, name))
@@ -218,11 +224,13 @@ export async function marketingWatchLate(env: Env,
       else out.failed += 1;
       continue;
     }
+    // a person's answer is taken at once; our own line waits its time
+    if (!due(st, env.now())) continue;
     // two refused drafts hold it until words on its row open a round
     const late = st.safeRoad!.late;
     let said: string | undefined;
     if ((late?.noes ?? 0) >= 2) {
-      if (late!.lost) await givingUp(env, client, name);
+      if (late!.lost) await givingUp(env, client, name, st.order);
       const since = late!.tries.at(-1)!;
       said = (await rowsOf(env, client, name)).flatMap((x) =>
         x.record.noted ?? []).filter((n) => n.at > since).at(-1)?.words;
@@ -233,7 +241,7 @@ export async function marketingWatchLate(env: Env,
       if (!opened.ok) { out.failed += 1; continue; }
     }
     const told = await row(env, client, name, name,
-      "a chat handed to a person still waits");
+      "a chat handed to a person still waits", st.order);
     try {
       if (!told) throw new Error(`nobody was told of ${name}`);
       if (await step(env, ports, c, name, said)) out.acted += 1;
@@ -246,7 +254,7 @@ export async function marketingWatchLate(env: Env,
       if (c.st.safeRoad?.late?.stuck) continue;
       // one failed pass is waited out; the second in a row is told
       if (c.st.safeRoad?.late?.faulted) {
-        await fault(env, client, name, String(e));
+        await fault(env, client, name, String(e), st.order);
       }
       await tried(env, c, false, true);
     }

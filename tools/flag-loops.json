@@ -315,6 +315,10 @@
   {"loop": "i < 6 && !rowsAt(file).length",
    "ends": ["the count in its head rises each pass: i"]}
  ],
+ "tools/lib/lift-ask.mjs": [
+  {"loop": "n < 2 && !rows",
+   "ends": ["two asks at once, the count in its head; then the clock"]}
+ ],
  "tools/lib/load-engine.mjs": [
   {"loop": ["this.nextArrival < this.arrivals.length &&",
      "this.arrivals[this.nextArrival].at <= this.T"],
@@ -423,8 +427,8 @@
   {"loop": "next",
    "ends": ["claim() hands out asks that are counted on file, then nothing"]},
   {"loop": ["state()?.pending?.token === next.wait &&",
-     "alive(state().pending.pid)"],
-   "ends": ["it waits only while the process that asks is alive"]}
+     "asking(state().pending)"],
+   "ends": ["it waits only while that asking is under way in a live process"]}
  ],
  "tools/lib/visit/agent/pageops.mjs": [
   {"loop": ["m.clock() < end && await m.evaluate('document.readyState')",
