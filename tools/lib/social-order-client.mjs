@@ -30,9 +30,22 @@ export function clientSeams(k) {
     jobsRoot, catalogue, directAsk, lockSeat, agents, jobOf, door, dir,
     written, mem, briefOf, brandFor, langsOf, gated, lay, tagged, whoOf,
     doorOf, pictured, redesign, keep, asPiece, buyerLook, designed, vetted,
-    madeFilm, rewritten, reviewed, talksOf, talkSay,
+    madeFilm, rewritten, reviewed, talksOf, talkSay, filmOf,
+    picture, artOf, designOf,
   } = k;
   return {
+    // a piece held for a missing part is made again as written: no writer
+    // is asked, and what is kept and paid for is used again
+    async remake(c, o, p) {
+      const w = written(c, o, p.id);
+      if (!isFilm(w)) {
+        // every slide is drawn again over the kept art: nothing bought
+        const r = await picture(c, o, p.id, w, artOf(c, o, p.id, p));
+        return { ...p, files: r.files, design: designOf(w, r) };
+      }
+      const film = await filmOf(c, o, p.id, w);
+      return { ...p, film, files: filesOf(p.id, film) };
+    },
     async repair(c, o, p, reasons) {
       const lost = isFilm(p) && heldKeptFilm(dir(c, o), jobOf(o), p.id);
       if (lost) return { ...p, film: lost };

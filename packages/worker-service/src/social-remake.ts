@@ -18,9 +18,8 @@ export const partHeld = (p: PieceState, why: string, at: string):
 export const partNote = (p: PieceState) =>
   p.talkHeld?.find((h) => h.matter.startsWith(MATTER));
 
-/** The order's own steps a piece is made again by. */
-export type Again = { change: (p: PieceState) => Promise<void>;
-  plain: (p: PieceState) => SocialPiece;
+/** The order's own steps a remade piece goes through. */
+export type Again = { plain: (p: PieceState) => SocialPiece;
   carry: (c: Ctx, p: PieceState) => Promise<unknown> };
 
 /** Acts on what was answered on the piece's row, if anything. */
@@ -36,20 +35,22 @@ export async function partAnswered(c: Ctx, p: PieceState, again: Again) {
     return closeRows(c.e, c.client, [note], "stopped", c.at);
   }
   if (!row.goOns && reply !== "go-on") return;
+  const make = c.p.remake;
+  if (!make) return;
   // the row goes first: one answer buys one making, however it ends
   await closeRows(c.e, c.client, [note], "made again", c.at);
   delete p.talkHeld;
   await save(c);
-  if (p.request !== undefined) return again.change(p);
-  if (p.scripting) {
-    Object.assign(p.scripting, { made: false,
-      resumed: (p.scripting.resumed ?? 0) + 1 });
-    return;
-  }
-  const made = await c.p.repair(c.client, c.order, again.plain(p),
-    p.reasons ?? []);
+  const made = await make(c.client, c.order, again.plain(p)).catch(
+    (e: unknown) => ({ film: { error: String((e as Error).message) } }));
   Object.assign(p, made, { check: "todo" });
   await again.carry(c, p);
+  // a change that was held on it has now landed
+  if (p.before && (p.check as string) === "passed") {
+    delete p.before;
+    delete p.awaitsYes;
+    Object.assign(p, { stage: "final", revised: (p.revised ?? 0) + 1 });
+  }
 }
 
 /** A film whose kept file could not be read, answered or due: the change

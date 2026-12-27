@@ -307,6 +307,10 @@ export interface SocialOrderPorts {
   acts(client: string, order: string): Promise<ClientAct[]>;
   settle(client: string, order: string, act: string): Promise<void>;
   /** Builds and keeps the package: zip, guide, hash. */
+  /** A piece held for a missing part, made again as written: no writer
+   * is asked and nothing already paid for is bought again. */
+  remake?(client: string, order: string, piece: SocialPiece):
+    Promise<SocialPiece>;
   deliver(client: string, order: string, pieces: SocialPiece[],
     at: string): Promise<{ ok: true; ref: string; sha256: string;
     bytes?: number }
