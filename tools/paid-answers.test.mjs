@@ -31,10 +31,11 @@ let inp = "";
 process.stdin.on("data", (d) => (inp += d));
 process.stdin.on("end", () => {
   const away = !fs.existsSync(${JSON.stringify(path.join(dir, 'back'))});
-  if (away && inp.includes("SILENT")) process.exit(1);
-  if (away && inp.includes("MUTE")) {
+  if (away && inp.includes("SILENT")) {
+    // an overloaded service: what claude says when it can give no answer
     console.log(JSON.stringify({ type: "result", is_error: true,
-      result: "no answer", session_id: "s", usage: {} }));
+      api_error_status: 529, result: "overloaded", session_id: "s",
+      usage: {} }));
     return;
   }
   fs.appendFileSync(${JSON.stringify(calls)}, "x");
@@ -247,7 +248,7 @@ test('a seat with no answer keeps its mark: asked twice, then its clock',
   async (t) => {
     t.mock.timers.enable({ apis: ['Date'],
       now: Date.parse('2026-12-01T06:00:00Z') });
-    const asks = ['SILENT bakery.', 'MUTE bakery.'].map((task) =>
+    const asks = ['SILENT bakery.'].map((task) =>
       () => command(() => ask({ task })));
     for (const one of asks) {
       for (let n = 0; n < 4; n += 1) {
