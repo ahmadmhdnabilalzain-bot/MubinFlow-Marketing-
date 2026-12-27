@@ -20,6 +20,7 @@ import {
 } from "./social-order-ctx";
 import { socialLine } from "./social-order-lines";
 import { notWhole } from "./social-whole";
+import { heldAnswered, raiseHeld } from "./social-order-held";
 import type {
   ClientAct, PieceState, SocialPiece,
 } from "./social-order-types";
@@ -294,6 +295,8 @@ export async function makeApproved(c: Ctx, after: Made) {
     === "approved" && !p.scripting.made);
   for (let i = 0; i < todo.length; i += 4) {
     await Promise.all(todo.slice(i, i + 4).map(async (p) => {
+      // held on a send: the row's answer first, then it is made
+      if (p.talkHeld && !await heldAnswered(c, p, () => save(c))) return;
       const ran = await runSlot(c.e, c.row, c.client, `${c.order}:video`,
         `social-order:${c.order}:video:${p.id}:${p.scripting!.edits}`
           + `:${p.scripting!.resumed ?? 0}`, c.at,
@@ -301,6 +304,12 @@ export async function makeApproved(c: Ctx, after: Made) {
           const s = p.scripting!;
           const m = await c.p.makeVideo!(c.client, c.order,
             { ...p, script: s.text }, s.text);
+          if ("held" in m) {
+            await raiseHeld(c, p, m.held);
+            await save(c);
+            return { ok: false, code: "held", held: m.held,
+              message: m.held[0]!.why };
+          }
           Object.assign(p, { files: m.files, standIn: m.standIn,
             ...(m.film ? { film: m.film } : {}),
             ...(m.design ? { design: m.design } : {}),

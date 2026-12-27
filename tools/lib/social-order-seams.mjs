@@ -98,6 +98,9 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
         return heldMake(k.dir(c, o), jobOf(o), run);
       }
       if (name === 'makeNext') return unlessLost(k.dir(c, o), jobOf(o), run);
+      if (name === 'makeVideo') {
+        return unlessLost(k.dir(c, o), jobOf(o), run, (held) => ({ held }));
+      }
       // a change whose comment cannot be read yet waits under its row
       return name === 'revise' ? unlessLost(k.dir(c, o), jobOf(o), () =>
         run().catch((e) => {

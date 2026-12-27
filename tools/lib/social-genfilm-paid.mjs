@@ -155,7 +155,8 @@ export function paidOnce(d, dir, id = 'film') {
         // a lost answer is looked up, not bought again
         // only a provider's no counts: a look, a wait and a lost send
         // are not tries of the ask (paid-call.mjs)
-        if (openCall(e) || String(e?.message).includes(STOPPED)) {
+        if (e?.state === 'lost' || openCall(e)
+          || String(e?.message).includes(STOPPED)) {
           ask.unsent();
         } else ask.failed(e);
         const change = args.release

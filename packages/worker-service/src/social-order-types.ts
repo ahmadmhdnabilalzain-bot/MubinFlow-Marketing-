@@ -272,7 +272,7 @@ export interface SocialOrderPorts {
   | { ok: false; message: string; code?: "held"; held?: HeldRow[] }>;
   /** Makes a video from its approved script, and only then (4xa). */
   makeVideo?(client: string, order: string, p: SocialPiece,
-    script: Words): Promise<SocialPiece>;
+    script: Words): Promise<SocialPiece | { held: HeldRow[] }>;
   /** How many test takes of the piece's film are judged once its last
    * has passed, else 0: a film held for its take is then made. */
   filmPassed?(client: string, order: string, p: SocialPiece):
