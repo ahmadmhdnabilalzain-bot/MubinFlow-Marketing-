@@ -32,8 +32,8 @@ async function toldBoth(tx: MarketingStoreOps, c: MarketingClientChange,
   unchanged: readonly { artifact: string; reason: string }[], at: string) {
   const why = unchanged.map((u) => `${u.artifact}: ${shortly(u.reason)}`)
     .join("; ");
-  const head = `Both makers say their part stays (${why}). The client is `
-    + "asked again.";
+  const head = `Both parts of a post stay as they were (${why}). The `
+    + "client is asked again.";
   const whole = `${head} ${marketingClientQuote(c.wordsData)}`;
   const told = await marketingClientRow(tx as MarketingStore, c.client,
     `unchanged ${c.id}`, whole.length <= MARKETING_ROW_ROOM ? whole

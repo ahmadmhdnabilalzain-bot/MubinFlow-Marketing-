@@ -26,6 +26,8 @@ export const MarketingAlarmAnswerInput = z.strictObject({
     words: marketingProse(600).min(10),
     /** Closes a row nothing else can close; without it, only noted. */
     settled: z.literal(true).optional(),
+    /** One more run of a held maker. */
+    goOn: z.literal(true).optional(),
   }),
 });
 export type MarketingAlarmAnswerInput =

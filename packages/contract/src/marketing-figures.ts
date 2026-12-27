@@ -210,6 +210,8 @@ export const MarketingAlarm = z.strictObject({
   clientWords: marketingProse(400),
   /** What the client wrote in the newest asking, whole. */
   words: marketingData(2000).optional(),
+  /** The runs the manager allowed past a held maker's three. */
+  goOns: z.int().min(1).optional(),
   /** What the row held before the client asked again, newest first. */
   // bound: rule: the newest fifty; each asking is also its own record
   askings: z.array(z.strictObject({ at: Timestamp, until: Timestamp,
