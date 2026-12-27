@@ -110,8 +110,8 @@ async () => {
   assert.ok(row.reasons.length > 0);
 });
 
-// The title is the one org/ledger-map names; it now remakes twice, in
-// plain words (three rounds), as the run's audit asked.
+// The title is the one org/ledger-map names: two paid pictures ever, so
+// one remake, in plain words (lead's ruling on 5ef).
 test('4qf: a judge fail remakes once with the whole verdict, then '
   + 'holds', async () => {
   const s = seams({ verdicts: [verdict('back'), verdict('back', 2),
@@ -119,9 +119,9 @@ test('4qf: a judge fail remakes once with the whole verdict, then '
   const f = facts({}, { m });
   const row = await previewOne(concept(), f, s.d);
   assert.equal(row.outcome, 'held');
-  assert.equal(row.rounds, 3);
-  assert.equal(s.calls.image, 3);
-  assert.equal(s.calls.floor, 3);
+  assert.equal(row.rounds, 2);
+  assert.equal(s.calls.image, 2);
+  assert.equal(s.calls.floor, 2);
   assert.match(s.calls.tasks[1], /fell short of the reference list on type/);
   assert.doesNotMatch(s.calls.tasks[1], /"criterion":"type"/);
   assert.match(row.reasons.join(' '), /fell short .* on type/);
@@ -129,11 +129,11 @@ test('4qf: a judge fail remakes once with the whole verdict, then '
   const dir = path.join(f.docs, 'concept-preview', 'council-1');
   const log = JSON.parse(fs.readFileSync(path.join(dir, 'verdict.json'),
     'utf8'));
-  assert.deepEqual(log.map((x) => x.round), [1, 2, 3]);
+  assert.deepEqual(log.map((x) => x.round), [1, 2]);
   const said = fs.readFileSync(path.join(dir, 'prompt.txt'), 'utf8');
   assert.match(said, /=== round 1, attempt 1 ===/);
   assert.match(said, /=== round 2, attempt 1 ===/);
-  assert.match(said, /=== round 3, attempt 1 ===/);
+  assert.doesNotMatch(said, /=== round 3/);
 });
 
 test('4qf: a fail then a pass is passed after one remake, with the '

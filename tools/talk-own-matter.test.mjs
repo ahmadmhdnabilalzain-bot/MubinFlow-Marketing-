@@ -88,6 +88,7 @@ test('two processes putting at once: the first stays, 20 of 20', async () => {
       PUT, JSON.stringify(dirs), words, at], { stdio: 'inherit' })
       .on('exit', (code) => (code ? no(new Error(`exit ${code}`)) : done()));
   })));
+  assert.equal(dirs.length, 20);
   for (const dir of dirs) assert.equal(fs.readdirSync(dir).length, 1);
 });
 

@@ -18,8 +18,6 @@ const why = text(3, 300);
 const slug = z.string().regex(/^[a-z0-9][a-z0-9-]{0,60}$/,
   "lower-case words joined by hyphens");
 const shows = text(3, 300);
-/** The client's own words saying yes, quoted from the chat. */
-const clientYes = text(4, 600);
 /** A box over a person's name or a figure, in the pixels of the
  * picture you were shown. */
 const box = z.strictObject({ x: z.number().int().min(0).max(20000),
@@ -50,7 +48,9 @@ export const MarketingOrderPicturesInput = z.strictObject({
   name: slug.optional(), shows: shows.optional(),
   /** Which of the order's products it shows, as the order names it. */
   product: text(1, 120).optional(),
-  clientYes: clientYes.optional(), names,
+  /** The id of our question about this very thing. */
+  // bound: id: the record id of a question
+  consent: z.string().max(60).optional(), names,
 });
 export type MarketingOrderPicturesInput =
   z.infer<typeof MarketingOrderPicturesInput>;
@@ -71,6 +71,10 @@ export const MarketingWebMaterial = z.strictObject({
   shows,
   product: text(0, 120).nullable(),
   width: z.number().int().min(1), height: z.number().int().min(1),
+  /** The print of its bytes, and the question its yes answered. */
+  // bound: id: a sha-256 in hex, and a question's record id
+  print: z.string().max(64).optional(),
+  consent: z.string().max(60).optional(),
   // bound: guard: one entry for each kind of thing covered
   covered: z.array(text(0, 60)).max(12),
 });

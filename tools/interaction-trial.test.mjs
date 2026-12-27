@@ -217,3 +217,19 @@ test('a page let through by a ruling is not looked at again', async (t) => {
   assert.deepEqual(await run(), []);
   assert.equal(looks.length, bought, 'the same page was looked at again');
 });
+
+test('a run killed after the answer reads it back, and pays nothing',
+  async (t) => {
+    const { dir, file } = built(t);
+    let asked = 0;
+    const deps = seats(false, []);
+    const { ask } = deps;
+    deps.ask = async (c) => { if (c.files) asked += 1; return ask(c); };
+    const check = () => trialOf({ jobNumber: 'INT-t', order: {} }, deps,
+      PLAN)(file);
+    await check();
+    const talks = path.join(dir, 'interaction-trial', 'talks.json');
+    fs.rmSync(talks, { force: true });
+    await check();
+    assert.equal(asked, 1);
+  });

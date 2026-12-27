@@ -2,6 +2,7 @@
 // and restarts. Past them one more is bought only for one row a person
 // writes in the order's `people/releases.json`, and the Account Manager is
 // told once, in `people/held.json`, why the work is held.
+import { keptJson } from './needed-file.mjs';
 import { heldList, writeList } from './held-list.mjs';
 import { heldRow } from './held-row.mjs';
 import { writeAtomic } from './atomic-write.mjs';
@@ -19,8 +20,8 @@ const { MARKETING_MAKE_LIMITS } = await import(
 /** The contract's own attempts of one asset. */
 export const TAKES = MARKETING_MAKE_LIMITS.attemptsMax;
 const fileIn = (dir, name) => path.join(dir, 'people', name);
-const rowsIn = (file) => (fs.existsSync(file)
-  ? JSON.parse(fs.readFileSync(file, 'utf8')) : []);
+const rowsIn = (file) => keptJson(file, 'kept record of refused takes',
+  { dir: path.dirname(path.dirname(file)) }) ?? [];
 
 export { releasesOf } from './picture-identity.mjs';
 

@@ -4,7 +4,9 @@
 // facts, the chosen idea and what the writer casts for it. The owner
 // approves the script before the film is made.
 import { adultsOnly, MIN_AGE } from './people-age.mjs';
+import { createHash } from 'node:crypto';
 import { buyerReader } from './social-buyer.mjs';
+import { askRead, Unreadable } from './unread-ask.mjs';
 import { drinkFault } from './scene-drink.mjs';
 import { ideaChooser } from './social-ideas-first.mjs';
 
@@ -130,18 +132,34 @@ export const read = (text) => JSON.parse(/\{[\s\S]*\}/.exec(String(text))[0]);
 export const bare = (_step, _role, fn) => fn();
 
 /** The buyer's reading of a script, as of any piece. */
-export const readScript = ({ ask, brief, script, door = bare }) => door(
-  'social-script-read', 'creative-director', () => buyerReader(ask)({
-  positioning: brief.positioning, w: { picture: script.shots[0].action,
+export async function readScript({ ask, brief, script, door = bare, hold }) {
+  const w = { picture: script.shots[0].action,
     film: { shots: script.shots.map((x) => ({ scene: `${x.hour}, ${
       x.place}: ${x.action}. Sound: ${x.sound}`,
     line: [x.words, x.text].filter(Boolean).join(' / ') })) },
-    caption: { en: script.caption } } }));
+    caption: { en: script.caption } };
+  const asked = async (tries, again) => {
+    const got = await door('social-script-read', 'creative-director',
+      () => buyerReader(ask)({ positioning: brief.positioning, w, tries,
+        again }));
+    // a silent buyer faults nothing and passes nothing
+    if (got?.unread !== undefined) throw new Unreadable(got.unread);
+    return got;
+  };
+  // without a folder for the row, the step stops aloud
+  if (!hold) return asked(2);
+  return (await askRead({ ...hold, seat: 'creative-director',
+    matter: `${hold.order}/unread-film-script`,
+    print: createHash('sha256').update(JSON.stringify(w)).digest('hex'),
+    ask: (again) => asked(1, again),
+    read: (value) => ({ kind: 'passed', value }) })).value;
+}
 
 /** `ask` the seat, `write(task)` the loop's text, `onFile` an idea filed
  * to start from, if any. Returns { ideas, script, reading, base }. */
 export async function writeFilmScript({ ask, write, brief, onFile,
-  door = bare, kept = {} }) {
+  door = bare, kept = {},
+  hold }) {
   const f = filmOrder(brief);
   let ideas;
   const chosen = await ideaChooser(ask)({ brief, kind: 'cinematic reel of '
@@ -160,14 +178,14 @@ export async function writeFilmScript({ ask, write, brief, onFile,
   }
   if (why.length) throw new Error(`the script was not accepted: ${why}`);
   for (const x of script.shots) adultsOnly(x.still ?? '');
-  const reading = await readScript({ ask, brief, script, door });
+  const reading = await readScript({ ask, brief, script, door, hold });
   return { ideas, script, reading, base };
 }
 
 /** A reviewer's changes, written by the writer and held to the same
  * checks, then read by the buyer's seat again. */
 export async function reviseScript({ ask, write, brief, got, notes,
-  door }) {
+  door, hold }) {
   const f = filmOrder(brief);
   let script = got.script, why = [];
   for (let n = 0; n < 3; n += 1) {
@@ -185,7 +203,7 @@ export async function reviseScript({ ask, write, brief, got, notes,
     script.person = { ...script.person, id: was.id };
   }
   for (const x of script.shots) adultsOnly(x.still ?? '');
-  const reading = await readScript({ ask, brief, script, door });
+  const reading = await readScript({ ask, brief, script, door, hold });
   return { ...got, script, reading, before: got.script, unread: true };
 }
 

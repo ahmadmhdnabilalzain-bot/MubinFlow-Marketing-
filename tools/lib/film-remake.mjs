@@ -4,10 +4,12 @@
 // line, the generation specialist writes that shot again, inside its two
 // paid takes over all runs. What they changed is kept in the bar record as
 // `recut`, so a later run assembles the same film.
+import { withActions } from './actions.mjs';
 import { paidCalls } from './social-genfilm-calls.mjs';
 import { lookOf, lookRefusal } from './social-genfilm-look.mjs';
 import { sceneFaults } from './social-people.mjs';
 import { TAKES } from './people-takes.mjs';
+import { mostMakes } from './make-count.mjs';
 
 export const EDITOR = 'film-editor';
 export const PAINTER = 'generation-specialist';
@@ -60,12 +62,13 @@ function freeOf(got, shots, recut) {
     was(v) !== was(k === 'order' ? recut.order ?? ids : recut[k])));
 }
 
-async function reshot({ points, shots, asked, say }) {
+async function reshot({ points, shots, asked, say, most }) {
   const scenes = {};
   const words = [];
   for (const s of shots.filter((x) => asked.includes(x.id)
-    && x.takes < TAKES)) {
-    const got = parsed(await say(PAINTER, 'shot', SHOOT(points, s)));
+    && x.takes < most)) {
+    const got = parsed(await withActions({ pieceId: s.id },
+      () => say(PAINTER, 'shot', SHOOT(points, s))));
     const scene = got.scene?.trim();
     if (!scene || scene === s.scene
       || sceneFaults(scene).length || lookRefusal(scene).length) continue;
@@ -77,11 +80,13 @@ async function reshot({ points, shots, asked, say }) {
 
 /** What the makers say to `points`, and the new recut where they change
  * something. */
-export async function remade({ points, shots, recut, say }) {
+export async function remade({ points, shots, recut, say, talk }) {
   const got = parsed(await say(EDITOR, 'answer', EDIT(points, shots, recut)));
   const free = freeOf(got, shots, recut);
   const asked = [got.reshoot ?? []].flat();
-  const shot = await reshot({ points, shots, asked, say });
+  // a release of a ruling against the film buys a shot one more take
+  const shot = await reshot({ points, shots, asked, say,
+    most: mostMakes(talk, TAKES) });
   const scenes = Object.keys(shot.scenes);
   const words = [String(got.words ?? '').trim(), ...shot.words]
     .filter(Boolean).join(' ');

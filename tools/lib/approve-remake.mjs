@@ -2,7 +2,7 @@
 // carried out: the seat named on the piece's own record writes it anew.
 import fs from 'node:fs';
 import path from 'node:path';
-import { documentMark, documentOf } from './approval-gate.mjs';
+import { documentOf } from './approval-gate.mjs';
 import { isVisual } from './seat-eyes.mjs';
 
 /** The pieces another order makes and approves on its own road. */
@@ -38,22 +38,19 @@ function fileNew(order, artifact, maker, words) {
     files: [next] });
 }
 
-/** `maker`, `rework`, `work` and `docMark` of the approval of `subject`. A
+/** `maker`, `rework` and `work` of the approval of `subject`. A
  * picture or a piece with no filed document cannot be written anew here,
  * so it gets no `work` and its ruled talk stays held. */
 export function remaker({ order, subject, ask, text }) {
   const maker = makerOnRecord(order, subject);
-  let mark = documentMark(order, subject);
-  const docMark = () => mark;
   if (!maker || isVisual(subject) || !documentOf(order, subject)) {
-    return { maker, docMark };
+    return { maker };
   }
-  return { maker, docMark, work: text, rework: async (artifact, why) => {
+  return { maker, work: text, rework: async (artifact, why) => {
     const r = await ask({ kind: 'remake', seat: maker, artifact,
       question: why.join(' '), positions: [] });
     const words = r?.words?.trim();
     if (!words) return;
     fileNew(order, artifact, maker, words);
-    mark = documentMark(order, artifact);
   } };
 }

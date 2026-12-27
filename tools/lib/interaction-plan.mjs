@@ -2,6 +2,8 @@
 // what each agent of the step is asked. Pure: no model, no file.
 export const PASS = 90;
 
+import { parseReview } from './gen-loop-record.mjs';
+import { HONEST, judged, objectOf, scoreOf } from './strict-answer.mjs';
 import { holds } from './talk-say.mjs';
 
 export const PLAN_FIELDS = ['rest', 'pointer', 'press', 'scroll', 'enter',
@@ -75,7 +77,26 @@ export const REVIEW_TASK = 'You did not write this plan. Score it from 0 to '
   + 'it when any picture, ground or object is made by code or has no '
   + 'stated source, or when it makes a claim nothing on file holds. '
   + 'Answer JSON: {"score":0,"adjustments":[{"what",'
-  + '"where","rule"}]}';
+  + '"where","rule"}]} ' + HONEST;
+
+/** A scored review read strictly: a score from 0 to 100 and a real list;
+ * -> { kind, score, adjustments, reply } or unreadable. */
+export function readReview(text) {
+  const got = objectOf(text);
+  if (!got.value) return got;
+  const no = (why) => ({ kind: 'unreadable', why });
+  const score = scoreOf(got.value.score);
+  if (score === undefined) return no('"score" is not 0 to 100');
+  let adjustments;
+  try {
+    ({ adjustments } = parseReview(JSON.stringify(got.value), []));
+  } catch (e) {
+    return no(e.message);
+  }
+  return judged(got, score >= PASS ? 'pass' : 'fault',
+    ['score', 'adjustments', 'checked'])
+    ?? { kind: 'passed', score, adjustments, reply: text.trim() };
+}
 
 export const ADJUST_TASK = 'Apply every adjustment to the plan. Answer the '
   + 'whole revised plan as one JSON object of the same shape. Add "answer": '

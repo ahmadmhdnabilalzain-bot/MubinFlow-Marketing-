@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest";
 import { JOBS } from "../src/jobs-table";
 import { memoryRecords } from "../src/records";
 import { sending } from "./sender-kit";
+import { finishItem, listQueue } from "../../host-prod/src/team-queue";
 import { plainProblems, queuedMessages } from "../src/client-messages";
 import { SERVICE_DEFAULTS } from "../src/settings";
 import type { JobPorts } from "../src/types";
@@ -225,4 +226,42 @@ describe("the real adapters", () => {
         .toBe(true);
     } finally { await site.close(); }
   }, 60_000);
+});
+
+describe("a stuck search order whose matter is marked done", () => {
+  const day = (n: number) => new Date(Date.parse("2026-12-20T08:00:00Z")
+    + n * 86_400_000).toISOString();
+
+  it("runs once at the next pass, and rests anew with a new matter",
+    async () => {
+      let asked = 0;
+      const r = rig({ audit: async () => {
+        asked += 1;
+        throw new Error("the crawler is down");
+      } });
+      await startSearchOrder(r.records, "c1", "S1", "https://x.example/",
+        false);
+      await pay(r);
+      // past the sixth try the rest is a week and nothing is asked
+      for (let n = 0; n < 12; n++) await r.tick(day(n * 8));
+      const open = async () => (await listQueue(r.records))
+        .filter((i) => i.state === "open");
+      const [first] = await open();
+      expect(first!.reasons.join(" ")).toContain("the crawler is down");
+      expect(first!.reasons.join(" ")).toContain("Mark this done when");
+      await r.tick(day(97));
+      const before = asked;
+      await r.tick(day(97.1));
+      expect(asked).toBe(before);
+      await finishItem(r.records, first!.id, { id: "p1", name: "A" },
+        "The crawler is back.", day(97.2));
+      await r.tick(day(97.3));
+      const once = asked - before;
+      expect(once).toBeGreaterThan(0);
+      await r.tick(day(97.4));
+      await r.tick(day(99));
+      expect(asked - before).toBe(once);
+      const [second] = await open();
+      expect(second!.at > first!.at).toBe(true);
+    });
 });

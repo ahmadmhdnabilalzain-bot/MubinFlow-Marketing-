@@ -27,7 +27,9 @@ export async function readAnswer(ask, task, read) {
       continue;
     }
     try { return read(text); } catch (e) {
-      if (!(e instanceof LoopRefusal) || n === ANSWER_REPAIRS) throw e;
+      if (!(e instanceof LoopRefusal)) throw e;
+      // what arrived goes with the refusal: it was an answer
+      if (n === ANSWER_REPAIRS) throw Object.assign(e, { answer: text });
       now = `${task}\n\n--- your last answer ---\n${text}\n\n--- it `
         + `cannot be used ---\n${e.message}\nAnswer again, whole: the one `
         + "JSON object only, no words around it, every quote and line "

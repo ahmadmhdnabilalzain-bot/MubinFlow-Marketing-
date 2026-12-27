@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import { FULL, RULE_ASK, HAVE_ASK, keepJson, readKept, settle }
   from './talks.mjs';
 import { CONTENT, pointsOf } from './talk-content.mjs';
+import { HONEST, readSaid } from './strict-answer.mjs';
 
 export { FULL };
 
@@ -24,7 +25,7 @@ export const holds = (yes, no) => (no
 export const FORM = {
   confirm: 'Confirm or not. You opened this matter; read the answer. '
     + 'Answer one JSON object: {"settled":true|false,"words":"what you now '
-    + `do, or what is still open"}. ${FULL}`,
+    + `do, or what is still open"}. ${FULL} ${HONEST}`,
   rule: `Rule on this talk: the two seats did not agree. ${RULE_ASK}`,
   have: `Say whether you have this ruling and what you now do. ${HAVE_ASK}`,
 };
@@ -38,12 +39,16 @@ export const seatSystem = (seat) => `You are the ${seat} of a UAE `
 
 export const dataOf = (v) => `<data>${JSON.stringify(v)}</data>`;
 
+/** A seat's confirmation: a real yes or no in words of its own, else a
+ * throw, so it is an unanswered ask. */
 export function verdictOf(text) {
-  let j;
-  try { j = JSON.parse(/\{[\s\S]*\}/.exec(String(text))[0]); } catch {
-    throw new Error('talk: the confirmation is not the JSON asked');
+  // "points" and "open" are asked beside the yes by some prompts
+  const got = readSaid(text, { keys: ['points', 'open'] });
+  if (got.kind === 'unreadable') {
+    throw new Error(`talk: the confirmation is not the JSON asked: ${
+      got.why}`);
   }
-  return j;
+  return { settled: got.kind === 'passed', words: got.words };
 }
 
 const RUNTIME = new URL('../../org/runtime.json', import.meta.url);

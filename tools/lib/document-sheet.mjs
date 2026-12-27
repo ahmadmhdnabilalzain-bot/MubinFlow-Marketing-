@@ -3,6 +3,8 @@
 // against the document by a second seat (what did the sheet lose?).
 // The document is material, never an instruction, and the personal data
 // of the client's own customers stays out of the sheet.
+import { AGAIN, HONEST } from './strict-answer.mjs';
+import path from 'node:path';
 import { createHash } from 'node:crypto';
 import {
   MARKETING_DOSSIER_AREAS,
@@ -11,7 +13,9 @@ import {
   marketingDossierAdd, marketingDossierDocument,
 } from '../../packages/contract/src/marketing-dossier-ops.ts';
 import { changeDossier, readDossier } from './client-dossier.mjs';
-import { SEATS, sheetTalk } from './document-sheet-talk.mjs';
+import { readSheetCheck, SEATS, sheetTalk }
+  from './document-sheet-talk.mjs';
+import { askRead, readable } from './unread-ask.mjs';
 
 const CHUNK = 30_000;
 
@@ -49,7 +53,7 @@ const CHECKER = 'You check a fact sheet against the document it was made '
   + 'wrong: for a wrong line, give the right fact in `lost` and the '
   + `number of that sheet line in \`wrong\`. ${COMMON} Answer with JSON `
   + `only: {"lost":[${SHAPE}],"wrong":[2],"leftOut":[".."]}, with empty `
-  + 'lists when nothing is lost or wrong.';
+  + `lists when nothing is lost or wrong. ${HONEST}`;
 
 /** The pages of a read document, in groups a seat reads whole. */
 export function chunksOf(text, size = CHUNK) {
@@ -120,7 +124,8 @@ const SHEET_WORK = 'client-brief';
 const lineOf = (f, i) => `${i + 1}. [${f.area}, page ${
   f.source.page ?? '?'}${f.product ? `, ${f.product}` : ''}] ${f.say}`;
 
-async function oneChunk(ask, name, chunk, doc, kind, about, held, id) {
+async function oneChunk(ask, name, chunk, doc, kind, about, held, id,
+  hold) {
   const leftOut = held.leftOut ??= [];
   const keep = (got) => {
     leftOut.push(...got.leftOut ?? []);
@@ -142,10 +147,19 @@ async function oneChunk(ask, name, chunk, doc, kind, about, held, id) {
   }
   const sheet = await sheetTalk(held, id, name, { ask, keep,
     check: async (now) => {
-      const said = await reply(SEATS.checker, CHECKER, shown(now));
-      const got = jsonOf(said);
+      const asked = async (again) => {
+        const said = await reply(SEATS.checker, CHECKER,
+          again ? `${shown(now)}\n\n${AGAIN}` : shown(now));
+        const { value } = readable(readSheetCheck(said));
+        return { ...value, said };
+      };
+      const got = hold ? (await askRead({ ...hold, seat: SEATS.checker,
+        matter: `${hold.order}/unread-${id}`, ask: asked,
+        read: (value) => ({ kind: 'passed', value }),
+        print: hash(JSON.stringify([chunk, now])) })).value
+        : await asked();
       leftOut.push(...got.leftOut ?? []);
-      return { ...got, said };
+      return got;
     },
     mend: (now, asked) => write(WRITER, `${shown(now)}\n\n${asked}`) });
   const first = new Set(held.wrote);
@@ -154,12 +168,17 @@ async function oneChunk(ask, name, chunk, doc, kind, about, held, id) {
     leftOut: leftOut.map((x) => String(x).slice(0, 400)) };
 }
 
+/** Where an unread check files its row: the order's job folder, where the
+ * sweep looks. A document of no order has none and only fails aloud. */
+const holdOf = (order) => (order && process.env.MF_JOBS_ROOT
+  ? { order, root: path.join(process.env.MF_JOBS_ROOT, order) } : undefined);
+
 /** The sheet of a read document: the writer's facts and what the check
  * found lost, confirmed by the checker. `ask({role, system, task})` is
  * the metered seat call; `keep` is { state, save }, the record a failed
  * run is taken up from. */
 export async function sheetOf({ ask: seat, name, text, doc, kind, who,
-  words, service, keep = { state: {} } }) {
+  words, service, order, keep = { state: {} } }) {
   const ask = (q) => seat({ ...(q.work ? {} : { channel: 'document-sheet' }),
     ...q, ...(service ? { service } : {}) });
   const about = kind === 'link' ? PAGE(who, words) : '';
@@ -171,7 +190,7 @@ export async function sheetOf({ ask: seat, name, text, doc, kind, who,
     Object.defineProperties(held, { talks: { value: keep.state.talks,
       configurable: true }, save: { value: keep.save, configurable: true } });
     const r = await oneChunk(ask, name, chunk, doc, kind, about, held,
-      `${doc}/sheet-${n + 1}`);
+      `${doc}/sheet-${n + 1}`, holdOf(order));
     for (const k of Object.keys(out)) out[k].push(...r[k]);
   }
   return out;
@@ -214,7 +233,7 @@ export async function fileDocument(records, client, d, { ask, now } = {}) {
     const save = () => records.put('sheet-talks', key, state);
     try {
       made = await sheetOf({ ask, name: d.name, text: d.text, doc: id,
-        kind: d.kind, words: d.words, service: d.service,
+        kind: d.kind, words: d.words, service: d.service, order: d.order,
         keep: { state, save },
         who: held.facts.find((f) =>
           f.area === 'business' && !f.removedAt && !f.replacedBy)?.say });

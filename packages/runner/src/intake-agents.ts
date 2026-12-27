@@ -6,7 +6,10 @@
 // Nothing is scripted here beyond how the answer is handed back.
 import { fiveServicesRule } from "./five-services";
 import { z } from "zod";
-import type { MarketingIntakeChatState } from "@payroll/contract";
+import {
+  MarketingDeclared, type MarketingIntakeChatState,
+} from "@payroll/contract";
+import { consentProp } from "./consent-prop";
 import type {
   MarketingIntakeAgent, MarketingIntakeAgentInput,
   MarketingIntakeReviewer, MarketingIntakeReviewerInput,
@@ -75,7 +78,9 @@ const READ: SessionTool[] = [
 
 const Turn = z.object({
   say: z.string().min(1), words: z.string().optional(),
-  floor: z.array(z.object({ field: z.string(), value: z.string() }))
+  floor: z.array(z.object({ field: z.string(), value: z.string(),
+    answer: z.enum(["yes", "no", "unclear"]).optional(),
+    question: z.string().optional() }))
     .optional(),
   brief: z.array(z.object({ heading: z.string(), text: z.string() }))
     .optional(),
@@ -93,8 +98,11 @@ const Turn = z.object({
   positioning: z.unknown().optional(),
   needs: z.unknown().optional(),
   materials: z.array(z.object({ need: z.string(), name: z.string(),
-    address: z.string().optional(), permission: z.string().optional() }))
+    address: z.string().optional(), consent: z.string().optional() }))
     .optional(),
+  consent: MarketingDeclared.optional(),
+  asks: z.object({ kind: z.enum(["page", "picture", "list"]),
+    of: z.string() }).optional(),
   secretSeen: z.boolean().optional(),
 });
 const Verdict = z.object({ enough: z.boolean(),
@@ -133,7 +141,7 @@ const replyTool = (st: MarketingIntakeChatState): SessionTool => ({
     noLogo: { type: "boolean", description: "True when the client has "
       + "said, in the chat, that it has no logo." },
     ready: { type: "boolean" }, positioning: positioningProp,
-    ...needsProps } } });
+    ...needsProps, consent: consentProp } } });
 
 const VERDICT: SessionTool = { name: "verdict", description: "Your "
   + "judgement: is the brief enough to write concepts and build, yes or "
@@ -248,7 +256,7 @@ export function runnerIntakeAgent(cfg: IntakeAgentsConfig,
     const s = i.state;
     const first = ["The chat so far and what you hold:", dataOf("chat", {
       scenario: s.scenario, questionSet: stagedSetData(s),
-      sectorsWeHold: i.sectors,
+      sectorsWeHold: i.sectors, picturesOfTheirs: i.pictures ?? [],
       sectorRecorded: s.sector === undefined ? null : { words:
         s.sectorWords, id: s.sector, isNew: s.sectorNew === true },
       answersGiven: Object.fromEntries(Object.entries(

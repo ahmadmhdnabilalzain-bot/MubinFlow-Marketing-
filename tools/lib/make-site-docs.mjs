@@ -3,7 +3,7 @@
 // Built once, filed once: a restart carries on from the product store
 // and the kept seat answers, so nothing is paid twice. A wait (a held
 // review, a client's approval) is recorded on the order under `waits`.
-import { asksOf, REASON, reopenStored, staleFile }
+import { askItems, asksOf, REASON, reopenStored, staleFile }
   from './site-remake.mjs';
 import { oneRowPerMatter } from './site-matters.mjs';
 import fs from 'node:fs';
@@ -53,6 +53,16 @@ export const seatContext = (order, base, deps) => ({ order, jobNumber: base.job,
     jobNumber: base.job, jobsRoot: deps.jobsRoot,
     brand: order.names?.en }) });
 
+/** The facts with what was asked, each under who asked it. */
+export function withAsks(facts, back, order) {
+  const from = askItems(back);
+  const asks = asksOf(back, order);
+  const theirs = asks.filter((_, i) => !from[i].ours);
+  const ours = asks.filter((_, i) => from[i].ours);
+  return { ...facts, ...(theirs.length && { clientAsks: theirs }),
+    ...(ours.length && { ourContactCheckAsks: ours }) };
+}
+
 function waits(order, fileName, deps, artifact, why) {
   order.waits = { ...order.waits, [artifact]: why };
   deps.write(fileName, order);
@@ -75,8 +85,7 @@ async function ensureBuilt(w, order, artifact, base, deps, words) {
   let facts = factsOf(order);
   const bad = factsProblems(facts);
   if (bad.length > 0) return { bad };
-  const asks = back ? asksOf(back) : [];
-  if (asks.length) facts = { ...facts, clientAsks: asks };
+  if (back) facts = withAsks(facts, back, order);
   const ctx = seatContext(order, base, deps);
   if (words) {
     return ruledBuild(w, order, artifact, { base, ctx, facts, had, words });

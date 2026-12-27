@@ -4,6 +4,7 @@
 import crypto from 'node:crypto';
 import path from 'node:path';
 import v8 from 'node:v8';
+import { locked } from './gen-loop-lock.mjs';
 import { keepJson, readKept } from './talks.mjs';
 import { jobDir, usageContext } from './usage.mjs';
 import { waitingAt } from './waiting-work.mjs';
@@ -30,12 +31,16 @@ export function rowsFor(ctx) {
 }
 
 /** What the job is made from: its task, its reference files' bytes, and
- * `of`, what a maker makes it from that neither says (size, references);
- * and the place and take it is for, where its caller counts takes. */
-const madeFrom = (job) => tag(job.files?.length || job.of || job.place
-  ? JSON.stringify([job.task, (job.files ?? [])
-    .map((f) => tag(f.bytes ?? String(f))), ...(job.of ? [job.of] : []),
-  ...(job.place ? [job.place] : [])]) : job.task);
+ * `of`, what a maker makes it from that neither says (size, references).
+ * A job that names its `place` is told by that and never by the words of
+ * its task, which a model may draft anew in each run. */
+const madeFrom = (job) => {
+  const what = job.place ?? job.task;
+  return tag(job.files?.length || job.of
+    ? JSON.stringify([what, (job.files ?? [])
+      .map((f) => tag(f.bytes ?? String(f))), ...(job.of ? [job.of] : [])])
+    : what);
+};
 
 /** The finished part, where it was made of the same `of` (the input the
  * file's name does not carry): { record, content, extra }, else null. */
@@ -58,6 +63,7 @@ export function partOf(job, folder) {
     save: (part) => keepJson(file, part), waiting,
     kept: path.join(dir, 'talks', `rules-${name}-${tag(job.task)}`),
     // a job's folder is named by its number
+    lock: file.replace(/\.json$/, '.lock'),
     rows: dir, job: folder?.job ?? usageContext().job ?? path.basename(dir),
     finished: (of) => finished(kept, of),
     done: (talks, { content, ...made } = {}) => {
@@ -67,3 +73,9 @@ export function partOf(job, folder) {
       waiting.drop();
     } };
 }
+
+/** `run()`, the one maker of the job at that time: a second run waits,
+ * reads what the first filed and buys nothing of its own. With no folder
+ * there is no file to lock by. */
+export const alone = (part, run) => (part?.lock ? locked(part.lock, run)
+  : run());

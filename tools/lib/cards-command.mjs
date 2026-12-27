@@ -10,6 +10,7 @@ import { claudeAsk } from './claude-ask.mjs';
 import { loopConfig, loopModels } from './gen-loop-config.mjs';
 import { standInAsk } from './cards-standin.mjs';
 import { preflight, runCards } from './cards-run.mjs';
+import { papersUnread } from './needed-file.mjs';
 
 const RUNTIME = JSON.parse(fs.readFileSync(new URL(
   '../../org/runtime.json', import.meta.url), 'utf8')).models;
@@ -62,6 +63,13 @@ export async function cardsCommand(orderFile, opts, io) {
   }
   if (paid && !opts['job-number']) {
     console.log('REFUSED: a paid run needs --job-number (its spend line)');
+    process.exitCode = 1;
+    return;
+  }
+  // nothing is asked for money on papers that cannot all be read
+  const unread = paid ? papersUnread(orderFile, opts['job-number']) : [];
+  if (unread.length) {
+    console.log(`REFUSED: ${unread.join('; ')}`);
     process.exitCode = 1;
     return;
   }

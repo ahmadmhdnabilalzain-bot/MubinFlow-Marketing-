@@ -2,6 +2,8 @@
 // the client's change request in the chat, says it back, and records it
 // only when the client confirms. Its words are its own; the host's
 // gates are in `marketingAdjustChat`.
+import { MarketingDeclared } from "@payroll/contract";
+import { consentProp } from "./consent-prop";
 import { fiveServicesRule } from "./five-services";
 import { z } from "zod";
 import type {
@@ -24,12 +26,14 @@ const REPLY: SessionTool = { name: "reply", description: "Your turn in "
   + "Set `confirmed` true only when the client's last message clearly "
   + "agrees to the pending request. Set `withdrawn` true when the "
   + "client drops it. Call it once.", inputSchema: { type: "object",
-  required: ["say"], properties: { say: str, request: str,
+  required: ["say"], properties: { say: str, consent: consentProp,
+    request: str,
     points: { type: "array", items: { type: "object", required: [
       "target", "change"], properties: { target: str, change: str,
       kind: { enum: ["new-direction"] } } } },
     confirmed: { type: "boolean" }, withdrawn: { type: "boolean" } } } };
 const Turn = z.object({ say: z.string().min(1),
+  consent: MarketingDeclared.optional(),
   request: z.string().optional(),
   points: z.array(z.object({ target: z.string(), change: z.string(),
     kind: z.string().optional() })).optional(),
@@ -69,7 +73,8 @@ export function runnerAdjustAgent(cfg: IntakeAgentsConfig,
   return async (i: MarketingAdjustAgentInput) => {
     const first = ["The chat so far:", asData("chat", JSON.stringify({
       ...(i.earlier ? { earlierTalks: i.earlier } : {}),
-      transcript: i.turns, pendingRequest: i.pending ?? null,
+      transcript: i.turns,
+      picturesOfTheirs: i.pictures ?? [], pendingRequest: i.pending ?? null,
       roundsOfChangeLeft: i.roundsLeft, deliveredItems: i.delivered,
       ...(i.notice ? { refusedBecause: i.notice } : {}) }, null, 1)),
     "Take your next turn."].join("\n\n");

@@ -43,11 +43,14 @@ test('copy review: a new page meets the ruling', async () => {
 });
 
 async function brief(again) {
+  let n = 0;
+  let last = 'old';
   const kept = { talks: jobTalks(), open: [] };
   const ask = async (q) => {
     // the writer checks the changed Arabic on the ruling and takes it
     if (q.task.includes('"new"')) {
-      return { text: '{"settled":true,"words":"meant now"}' };
+      return { text:
+        '{"settled":true,"putRight":true,"words":"meant now"}' };
     }
     if (/"stands"/.test(q.system + q.task)) return { text: await rule() };
     if (/"confirmed"/.test(q.system)) return { text: had('I have it.') };
@@ -56,8 +59,11 @@ async function brief(again) {
   };
   // a held brief stops its caller
   await confirmBrief({ id: 'c1', lines: ['Open daily.'], ar: ['old'], kept,
-    ask, seat: BRIEF_ARABIC_SEAT, translate: async (_, why) => ({
-      ar: [why.includes(ORDER) ? again : 'old'] }) }).catch((e) => {
+    ask, seat: BRIEF_ARABIC_SEAT, translate: async (_, why) => {
+      // a new text each round; `again` of 'old' repeats the ruled one
+      if (!why.includes(ORDER)) last = `old${n += 1}`;
+      return { ar: [why.includes(ORDER) && again !== 'old' ? again : last] };
+    } }).catch((e) => {
     if (!/ruled and not acted on/.test(e.message)) throw e;
   });
   return kept.talks;
@@ -77,9 +83,14 @@ test('brief Arabic: new Arabic meets the ruling', async () => {
 test('a held brief files nothing and later runs buy nothing', async () => {
   let order = {};
   const bought = [];
+  let takes = 0;
   const ask = async (q) => {
     bought.push(q.seat);
-    if (q.task.startsWith('["')) return { text: '["مرحبا"]' };
+    if (q.task.startsWith('["')) {
+      // new each round; on the ruling, the refused one again
+      if (!q.system.includes('The ruling, which you follow')) takes += 1;
+      return { text: `["مرحبا${'ا'.repeat(takes)}"]` };
+    }
     if (/"stands"/.test(q.system + q.task)) return { text: await rule() };
     if (/"confirmed"/.test(q.system)) return { text: had('I have it.') };
     return { text: JSON.stringify({ settled: false, words: 'not meant',

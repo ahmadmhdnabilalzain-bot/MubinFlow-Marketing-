@@ -2,6 +2,7 @@
 // (work-cache.mjs); a held review keeps the draft, so the draft is
 // never paid for twice; a repair names every fault at once and shows the
 // seat its own answer. What stays refused is kept beside the order.
+import { withActions } from '../actions.mjs';
 import { jsonOf } from './design.mjs';
 
 const ROUNDS = 3;
@@ -22,8 +23,9 @@ export async function seatDesign(unit, { ask, cache }) {
     if (!said) {
       // kept the moment it arrives: a review that then fails never loses it
       const onDraft = (draft) => cache.write(unit.unit, task, { draft });
-      said = await ask({ task, unit: unit.unit, files: unit.files ?? [],
-        draft: have.draft, onDraft });
+      said = await withActions({ pieceId: unit.unit }, () => ask({ task,
+        unit: unit.unit, files: unit.files ?? [], draft: have.draft,
+        onDraft }));
       cost += said.costUsd ?? 0;
       cache.write(unit.unit, task, { draft: said.draft ?? said.content,
         ...(said.held ? {} : { content: said.content }) });

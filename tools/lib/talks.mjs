@@ -26,12 +26,14 @@
 // as it stands, holding the work, and a later run goes on. Where the
 // answer is itself a later act, `answer` is left out.
 import { asTalk, setKeepable } from './paid-held.mjs';
+import { objectOf } from './strict-answer.mjs';
 import { fromList, homed, homeOf, atHome } from './talk-home.mjs';
 import { rowClosed, talkRow } from './talk-row.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { printOf } from './ask-print.mjs';
 import { writeAtomic } from './atomic-write.mjs';
+import { fileSaid, onFile } from './work-print.mjs';
 import { readAs, writeRead } from './file-lock.mjs';
 import { leaseTalk } from './talk-lease.mjs';
 import { parseJson } from './own-record.mjs';
@@ -78,6 +80,7 @@ const heldBy = (t) => {
       .text})` : '';
     return `${t.state}, not confirmed${why}`;
   }
+  if (onFile(t)) return `held: ${fileSaid(t)}`;
   const tries = failedTries(t);
   return `ruled and not acted on${tries ? ` (${tries})` : ''}: the ruling is "${
     t.turns ? ruledText(t) : ''}"`;
@@ -135,12 +138,9 @@ export const worded = (s) => typeof s === 'string'
 
 /** The ruling as the seat gave it, text or object; null without a flag. */
 export function ruleOf(reply) {
-  let o = reply;
-  if (typeof reply === 'string') {
-    try { o = JSON.parse(/\{[\s\S]*\}/.exec(reply)[0]); } catch {
-      return null;
-    }
-  }
+  // stands or not, a ruling counts only alone: its words send work on
+  const got = typeof reply === 'string' ? objectOf(reply) : undefined;
+  const o = got ? !got.beside && got.value : reply;
   const said = worded(o?.words) ? o.words.trim() : '';
   return typeof o?.stands === 'boolean' && said
     ? { stands: o.stands, words: said } : null;
@@ -165,9 +165,12 @@ export function takeBackOf(reply) {
 export function haveOf(reply) {
   let o = reply;
   if (typeof reply === 'string') {
-    try { o = JSON.parse(/\{[\s\S]*\}/.exec(reply)[0]); } catch {
-      return { confirmed: false, words: reply.trim(), unread: true };
-    }
+    const got = objectOf(reply);
+    // a yes counts only alone; a no may stand by words and say "fault"
+    const no = got.value?.confirmed === false
+      && String(got.value.verdict ?? '').toLowerCase() === 'fault';
+    o = got.value && (!got.beside || no) ? got.value : undefined;
+    if (!o) return { confirmed: false, words: reply.trim(), unread: true };
   }
   return { confirmed: o?.confirmed === true,
     // marks alone are no words

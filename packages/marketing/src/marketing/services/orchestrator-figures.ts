@@ -14,8 +14,12 @@ const day = (iso: string) =>
 
 /** The step key of an alarm: its key made safe, cut to 80. */
 export const marketingAlarmStepKey = (a: Pick<MarketingAlarm,
-  "kind" | "subject">) => `alarm-${marketingAlarmKey(a)}`
-  .replace(/[^A-Za-z0-9]+/g, "-").slice(0, 80).replace(/-$/, "");
+  "kind" | "subject" | "askings">) => {
+  const key = `alarm-${marketingAlarmKey(a)}`
+    .replace(/[^A-Za-z0-9]+/g, "-").slice(0, 76).replace(/-$/, "");
+  // asked again is a new matter for its owner
+  return a.askings?.length ? `${key}-a${a.askings.length}` : key;
+};
 
 /** The ISO week before the one that holds `at`. */
 export function marketingWeekBefore(at: string): string {
@@ -76,6 +80,8 @@ export async function marketingFigureTodo(ops: MarketingStoreOps,
     + `${a.answerBy}.${up} What it rests on, as data: ${a.figures}. `
     + "Call alarm_answer with kind, subject and an answer: an action "
     + "(what is being done) or a reason (why nothing is), in plain "
-    + "words. The client sees the alarm in these words: "
+    + "words. A row that says your answer with settled closes it stays "
+    + "open until you send settled: true with it. "
+    + "The client sees the alarm in these words: "
     + `"${a.clientWords}"`;
 }

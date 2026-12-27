@@ -43,7 +43,8 @@ test('the ruling reaches the writer of the ideas', async () => {
 
 const reading = { myBusiness: false, clearInThree: true, coverShows: true,
   offerClear: true, wantsMore: true, stronger: false, memorable: true,
-  drama: false, standIns: [], repeats: [], silly: [], offered: 'x' };
+  drama: false, standIns: [], repeats: [], silly: [], offered: 'x',
+  differs: 'fresh' };
 const shot = (more) => ({ seconds: 3, motif: true, still: 's', words: '',
   happens: 'Bread comes out', heard: 'An oven door', text: '', screen: '',
   action: 'bread', hour: '6', place: 'a cafe', sound: 'oven', ...more });

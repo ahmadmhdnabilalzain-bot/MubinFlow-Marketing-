@@ -7,8 +7,8 @@
 import { dataOf, FORM, seatTalk, verdictOf } from './talk-say.mjs';
 import { cleared, realWork } from './talk-maker.mjs';
 import { woken } from './talk-due.mjs';
-import { silentHeld } from './talk-ruling.mjs';
-import { ruledText } from './talk-state.mjs';
+import { silentHeld, Refused } from './talk-ruling.mjs';
+import { orderText } from './ruled-order.mjs';
 import { talkProblems } from './talks.mjs';
 
 export const WISH_SEATS = { judge: 'creative-director',
@@ -88,7 +88,7 @@ export async function judgeWishes({ ask, model, wishes, piece }) {
 /** What the manager last ruled on these talks, for the writer. */
 const ruledBefore = (talks) => {
   const t = talks.findLast((x) => x.turns.some((y) => y.kind === 'ruling'));
-  return t ? [ruledText(t)] : [];
+  return t ? [orderText(t)] : [];
 };
 
 /** Code first; the judge only for a piece code passes. */
@@ -157,7 +157,7 @@ export async function settleWishes(piece, { check, mend, say, held = {},
     await set(await mend(cur, [...why, ...ruledBefore(held.talks)]));
     why = await check(cur);
   }
-  if (why.length) throw new Error(`the piece breaks a standing wish: ${
+  if (why.length) throw new Refused(`the piece breaks a standing wish: ${
     why.join('; ')}`);
   return cur;
 }

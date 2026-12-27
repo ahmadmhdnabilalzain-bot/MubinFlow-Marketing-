@@ -3,6 +3,7 @@
 // that disagrees takes the document to the next senior seat; the final one
 // decides, and every decision is filed with its reasons. A seat is always
 // an agent (4qp); the model call is injected (`ask`).
+import { handInWhy } from './hand-in.mjs';
 import { atHome } from './talk-home.mjs';
 import { heldRow } from './held-row.mjs';
 import { asksClient, freshRead, roadLine } from './second-read.mjs';
@@ -68,7 +69,8 @@ async function atSeat(run, seat) {
       return { up: escalate(run, seat, why) };
     }
     if (r.verdict === 'approve') {
-      file(run, { kind: 'approval', verdict: 'approve', ...base });
+      file(run, { kind: 'approval', verdict: 'approve', ...base,
+        ...(r.handed && { handed: r.handed }) });
       await passed(run, seat, said(base.reasons));
       return { signed: seat };
     }
@@ -201,6 +203,8 @@ export async function approve(opts) {
   const run = { artifact, matrix, ask, matter,
     agents: new Set(agents),
     rework: rework ?? (async () => {}), work: opts.work ?? (() => null),
+    // no maker here: a ruled piece waits for its maker to hand it in
+    handIn: !rework, files: opts.files,
     records: [], consults: [], asked: new Set(), closing: new Set(),
     stopOnReturn: opts.stopOnReturn === true,
     prior: opts.prior ?? (() => 0),
@@ -243,6 +247,20 @@ async function talkHeld(run) {
 
 const heldBy = (run, by) => ({ status: 'held', by, records: run.records });
 
+/** The one row of each ruled piece the program cannot make: the maker, the
+ * ruling whole and the command that hands the new piece in, on the clock. */
+function handRows(run, opts) {
+  if (!run.handIn) return [];
+  const ruledOn = waiting(run).filter((t) => t.stands === false);
+  for (const t of ruledOn) {
+    if (run.records.some((x) => x.matter === t.id)) continue;
+    run.records.push(heldRow({ order: opts.order, matter: t.id,
+      seat: run.maker, at: run.now(), clock: true,
+      why: handInWhy(t, run.maker) }));
+  }
+  return ruledOn;
+}
+
 /** A ruled talk an earlier run left unfinished is taken up first, and
  * nothing else is bought until it is finished: the missing confirmation is
  * asked, then the maker acts. Where the run stops at a return it stops
@@ -252,6 +270,10 @@ async function ruledBefore(run, opts) {
   if (first) return heldBy(run, first);
   const due = waiting(run);
   await actOnAll(run);
+  const owed = handRows(run, opts);
+  if (owed.length) return heldBy(run, run.maker);
+  // handed in: the same judge reads the new piece in this run
+  if (run.handIn && due.length) return undefined;
   const left = leftRuled(run);
   if (left) {
     const by = await talkHeld(run);
@@ -279,6 +301,7 @@ function withRow(run, opts, r) {
 /** Nothing is signed off while a talk on it is unfinished. */
 async function finished(run, opts, r) {
   const by = await talkHeld(run);
+  if (!by && handRows(run, opts).length) return heldBy(run, run.maker);
   const [left] = heldTalks(run.talks, run.artifact);
   const unread = against(run) > (run.read ?? 0);
   const signed = r.status === 'signed-off';

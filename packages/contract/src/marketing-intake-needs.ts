@@ -44,6 +44,10 @@ export const MarketingUploadLook = z.strictObject({
   sharp: z.boolean(),
   /** Holds real people's names, figures or other private data. */
   privateData: z.boolean(),
+  /** A real person's face; a child, or what could be one. Absent: the
+   * look cannot say, and the picture is looked at again before use. */
+  face: z.boolean().optional(),
+  child: z.boolean().optional(),
   note: marketingData(400, 0).optional(),
 });
 export type MarketingUploadLook = z.infer<typeof MarketingUploadLook>;

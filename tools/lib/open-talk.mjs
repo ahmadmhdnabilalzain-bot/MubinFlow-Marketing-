@@ -12,6 +12,8 @@ import { fileURLToPath } from 'node:url';
 import { roleText } from './lean-door.mjs';
 import { asDecided } from './ruling-case.mjs';
 import { actionContext } from './actions.mjs';
+import { rowGoneIn } from './held-file.mjs';
+import { stillOpen, takeUp, workMarks } from './open-talk-versions.mjs';
 import { agentOf } from './model-door.mjs';
 import { isBlindRead, isRuleRead } from './rule-door.mjs';
 import { keepJson, readKept, FULL, settle, talkRules, unsettled, whole }
@@ -88,8 +90,11 @@ function seatOf(o) {
 const load = (file) => readKept(file, []);
 
 function keep(t, talk) {
-  const all = load(t.seat.file).filter((x) => x.id !== talk.id);
-  keepJson(t.seat.file, [...all, talk]);
+  const was = load(t.seat.file);
+  // the run holding the talk does not know another found it unclear
+  const unclear = was.some((x) => x.id === talk.id && x.unclear);
+  keepJson(t.seat.file, [...was.filter((x) => x.id !== talk.id),
+    unclear && talk.unclear === undefined ? { ...talk, unclear } : talk]);
 }
 
 const said = (talk, me) => talk.turns.map((x) =>
@@ -159,12 +164,15 @@ async function verdict(t, talk) {
     }
     const ask = askedIn(r.text);
     if (ask?.to === talk.to) return { settled: false, words: ask.question };
-    if (ask && !refusal(t, ask)) r = (await talkWith(t, ask))
-      ?? await turn(t, want);
+    const why = ask && refusal(t, ask);
+    if (ask && !why) r = (await talkWith(t, ask)) ?? await turn(t, want);
     else if (reminded++) {
       throw new Error(`talk ${talk.id}: ${t.seat.id} did not say SETTLED `
         + 'or ask again');
-    } else r = await turn(t, want);
+    } else {
+      if (why) t.notes.push(`Your question was not put: ${why}.`);
+      r = await turn(t, want);
+    }
   }
 }
 
@@ -200,6 +208,10 @@ async function run(t, talk) {
   try {
     await settle(list, { ...spec(t, talk, list), save });
     cleared(list[0]);
+    // a "which piece" row on this talk goes when the talk ends
+    if (list[0].state === 'confirmed') {
+      rowGoneIn(path.dirname(path.dirname(t.seat.file)), talk.id);
+    }
   } finally { running.delete(key); }
   return t.next;
 }
@@ -226,12 +238,13 @@ async function talkWith(t, ask) {
   const talk = marketingTalkOpen({ channel: 'open-talk', opener: t.seat.id,
     id, client: t.seat.client, to: ask.to, question,
     jobNumber: t.seat.job }, new Date().toISOString());
-  keep(t, talk);
+  const named = { ...talk, ...workMarks(t) };
+  keep(t, named);
   if ((t.talks.size + 1) % MANY_TALKS === 0) {
     console.warn(`MANY TALKS ${talk.id}: talk ${t.talks.size + 1} of this `
       + `call, USD ${t.spent.toFixed(4)} spent in it so far`);
   }
-  return run(t, talk);
+  return run(t, named);
 }
 
 /** Why a question cannot be put; null when it can. */
@@ -242,25 +255,17 @@ function refusal(t, ask) {
     && x.to === ask.to
     && x.question === ask.question.trim());
   if (had) return `you asked that already and have ${ask.to}'s answer`;
+  if (stillOpen(t, load(t.seat.file), ask.to)) {
+    return `your talk with ${ask.to} on this work is still open`;
+  }
   return agents().some((a) => a.id === ask.to) ? null
     : `"${ask.to}" is no agent of the agency (a person is not asked here)`;
 }
 
-/** Talks this seat opened on this piece or request and never confirmed
- * (a lost run) are taken up before anything else. */
-async function takeUp(t) {
-  let r = null;
-  for (const x of load(t.seat.file)) {
-    if (x.id.includes(`@${t.seat.about}#`) && unsettled(x)
-      && !running.has(`${t.seat.file}#${x.id}`)) {
-      r = await run(t, x);
-    }
-  }
-  return r;
-}
-
 async function converse(t) {
-  let r = await takeUp(t) ?? await turn(t);
+  const open = { list: load(t.seat.file), keep, run,
+    going: (x) => running.has(`${t.seat.file}#${x.id}`) };
+  let r = await takeUp(t, open) ?? await turn(t);
   for (let refused = 0; ;) {
     const ask = askedIn(r.text);
     if (!ask) return r;

@@ -7,7 +7,6 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { writeAtomic } from "./atomic-write.mjs";
-import { fileHeldIn, rowGoneIn } from "./held-file.mjs";
 import { jobDir, usageContext } from "./usage.mjs";
 
 const sha = (v) => crypto.createHash("sha256").update(v).digest("hex");
@@ -18,14 +17,14 @@ function folder(job) {
   return c.dir ?? (c.root && c.job ? jobDir(c.root, c.job) : null);
 }
 
-/** One thing: its id, the task its sheet is written from, the model and
- * the reference files. */
-const keyOf = (job) => sha(JSON.stringify([job.id, job.task,
+/** One thing: its id, its place (with none, the task its sheet is written
+ * from), the model and the reference files. */
+const keyOf = (job) => sha(JSON.stringify([job.id, job.place ?? job.task,
   job.model ?? null, job.shelf?.refs ?? null,
   (job.files ?? []).map((f) => sha(f.bytes ?? String(f)))])).slice(0, 24);
 
 /** Writes one made thing into `at` as `<n>.json` and its bytes. */
-function file(at, n, { plan, made, faults, status }) {
+function file(at, n, { plan, made, faults, status, was }) {
   fs.mkdirSync(at, { recursive: true });
   const to = (end) => path.join(at, `${n}.${end}`);
   writeAtomic(to("content"), made.content);
@@ -34,7 +33,8 @@ function file(at, n, { plan, made, faults, status }) {
     return f.name;
   });
   const { content, files: _, ...rest } = made;
-  writeAtomic(to("json"), JSON.stringify({ n, plan, status, faults,
+  // the one write that files it: a reader meets the old entry or this one
+  writeAtomic(to("json"), JSON.stringify({ n, plan, status, faults, was,
     text: typeof content === "string", files, made: rest }, null, 1));
 }
 
@@ -75,13 +75,12 @@ export function shelfOf(job) {
   };
   return {
     take,
+    dir,
+    /** The one piece: what the thing is and all it is made from. */
+    key,
     /** Where one run at a time is held; null where each run buys. */
     lock: take ? path.join(dir, "locks", `${key}.lock`) : null,
     count: log,
-    /** The Account Manager's row for a thing held, beside what was made. */
-    held: (row) => dir && fileHeldIn(dir, row),
-    /** The thing passed: no row holds it any more. */
-    passed: (matter) => dir && rowGoneIn(dir, matter),
     /** The counted make failed for good: nothing of it is collected. */
     spent: (entry) => log({ ...entry, spent: true }),
     /** The counted call was never accepted: it is taken back. */

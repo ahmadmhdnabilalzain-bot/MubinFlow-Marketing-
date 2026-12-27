@@ -10,14 +10,18 @@ import { withFile } from './file-lock.mjs';
 import { reopenAny } from '../talk-reopen.mjs';
 import { changeRows, heldDirs, openRows, teamRoot }
   from './held-rows.mjs';
+import { grant } from './paid-pictures.mjs';
 import { releasePaid } from './paid-call.mjs';
 import { refreshTalks } from './talk-seat.mjs';
 import { talkShelf } from './talk-shelf.mjs';
 import { afterRelease } from './held-join.mjs';
+import { releasePaid as releasePaidFile } from './needed-file.mjs';
 import { heldList, writeList } from './held-list.mjs';
 import { held, reasked, reopen, silent } from './talk-ruling.mjs';
+import { superseded } from './talk-superseded.mjs';
 import { keepJson, readKept } from './talks.mjs';
 import { talkAt } from './team-rows.mjs';
+import { talkMatter } from './picture-client.mjs';
 
 const isTalk = (v) => typeof v.id === 'string' && Array.isArray(v.turns)
   && typeof v.state === 'string';
@@ -35,9 +39,22 @@ function heard(t, how, done) {
     text: how.words, at: new Date().toISOString(), released: true }] };
 }
 
+/** A stopped finding asks the manager; a hard one let stand asks the
+ * checker. */
+const asksAgain = (t) => t.channel === 'contact-check' && (t.stopped
+  ? t.stands === false : Boolean(t.hard?.length) && t.stands === true
+    && t.state === 'confirmed');
+
 /** `value` with each held talk `wanted` in it reopened; ids to `done`. */
 function released(value, how, done) {
   if (!value || typeof value !== 'object') return value;
+  // a finding of the contact check that a release asks about again
+  if (isTalk(value) && asksAgain(value) && !how.clock
+    && how.wanted(value.id)) {
+    done.push(value.id);
+    return { ...value, turns: [...value.turns, { by: how.by, kind: 'event',
+      text: how.words, at: new Date().toISOString(), released: true }] };
+  }
   if (isTalk(value)) {
     if (how.clock) {
       if (!silent(value) || !how.wanted(value.id)) return value;
@@ -46,6 +63,11 @@ function released(value, how, done) {
     }
     if (value.readStopped !== undefined
       && value.id.split(':')[1] === how.matter) return heard(value, how, done);
+    // two works under one name: the release ends the older talk
+    if (value.unclear && how.wanted(value.id)) {
+      done.push(value.id);
+      return superseded(value, `the release of ${how.by}`);
+    }
     // a run that died while asking again left neither hold nor answer
     const shut = held(value) || value.turns.at(-1)?.reasked;
     if (!(shut || (how.matter && againstOwed(value)))
@@ -93,7 +115,7 @@ export function closeLostRow(matter) {
   const file = path.join(teamRoot(), 'held.json');
   return withFile(file, () => {
     const rows = heldList(file) ?? [];
-    const left = rows.filter((r) => r.matter !== matter
+    const left = rows.filter((r) => r.matter !== matter || r.gate
       || (r.talkFile && talkAt(r.talkFile, r.talk)));
     if (left.length === rows.length) return false;
     writeList(file, left);
@@ -113,13 +135,14 @@ function openedAt({ talkFile, talk }, words, by, matter, clock) {
 /** The release of a row of the list of all jobs: its talk is opened first,
  * and only then the row goes. 'none' where there is no row; where nothing
  * opened the row stays: 'ruled' (its talk waits on work), 'lost' (no talk
- * on its file). */
+ * on its file), 'gate' (a gate's own row). */
 export function releaseTeamRow(matter, words, by) {
   const file = path.join(teamRoot(), 'held.json');
   return withFile(file, () => {
     const rows = heldList(file) ?? [];
     const mine = rows.filter((r) => r.matter === matter);
     if (!mine.length) return 'none';
+    if (mine.some((r) => r.gate)) return 'gate';
     const opened = mine.filter((r) => openedAt(r, words, by, matter));
     if (!opened.length) {
       return mine.some((r) => r.talkFile && talkAt(r.talkFile, r.talk))
@@ -192,6 +215,12 @@ export async function releaseRow(orderFile, job, said, seats) {
   }
   const mine = openRows(orderFile, job).filter((r) => r.matter === matter);
   const verdicts = mine.filter((r) => r.verdict).map((r) => r.verdict);
+  // a person's release of spent makes gives one more (paid-pictures.mjs)
+  const spent = said.clock ? [] : mine.filter((r) => r.makes);
+  if (spent.length && !(words?.trim() && by)) {
+    throw new Error(`${matter}: a release names who releases it and why`);
+  }
+  for (const f of new Set(spent.map((r) => r.makes))) grant(f, words, by);
   // a row of the team's list names the file its talk lies in: one that
   // opens nothing keeps its row
   const shut = new Set(mine.filter((r) => r.talkFile
@@ -207,13 +236,24 @@ export async function releaseRow(orderFile, job, said, seats) {
   }
   if (!stillHeld) {
     for (const d of heldDirs(orderFile, job)) {
-      releaseHeld(d, words, by, matter, said.clock);
+      releaseHeld(d, words, by, talkMatter(matter), said.clock);
     }
   }
   const dirs = heldDirs(orderFile, job);
   // a talk a dead run left open keeps its one row until it closes: the
-  // clock only starts its step again
+  // clock only starts its step again, and its look never takes away a row
+  // that waits on the spend gate
+  // a paid file released as gone may be bought once more
+  if (!said.clock) {
+    openRows(orderFile, job).filter((r) => r.matter === matter)
+      .forEach((r) => releasePaidFile(r.why ?? ''));
+  }
   changeRows(orderFile, job, matter, (r) => {
+    // a gate's row goes when the gate passes, never by words; the clock's
+    // look only notes its time
+    if (r.gate) {
+      return said.clock ? { ...r, at: new Date().toISOString() } : r;
+    }
     if (shut.has(r.talkFile)) return r;
     if (stillHeld) return { ...r, at: new Date().toISOString() };
     return said.clock && r.open ? r : rowAfter(dirs, matter, r);

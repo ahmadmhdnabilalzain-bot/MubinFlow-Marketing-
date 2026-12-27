@@ -10,6 +10,9 @@
 // Either half can stand alone: a change for a service the order does
 // not hold is refused in plain words. The order's records are a plain
 // door (a record under a collection and a key), as the service keeps.
+import type { MarketingDeclared } from "@payroll/contract";
+import { marketingReadSaid, type MarketingSecondSeat }
+  from "./consent-said";
 import { marketingCardRefusal } from "./card-words";
 import {
   marketingSaidFor, marketingWords, marketingWordTurns,
@@ -58,15 +61,18 @@ export type ComboAgentInput = {
   left: Partial<Record<ComboHalf, number>>;
   notice?: string | undefined;
 };
-export type ComboAgentTurn = { say: string; concept?: string | undefined;
+export type ComboAgentTurn = {
+  /** What the client's message said of pictures or pages. */
+  consent?: MarketingDeclared | undefined;
+  say: string; concept?: string | undefined;
   change?: { half: ComboHalf; matter: "taste" | "fact"; text: string }
   | undefined; confirmed?: boolean | undefined;
   withdrawn?: boolean | undefined };
 export type ComboAgent = (i: ComboAgentInput) => Promise<ComboAgentTurn>;
 
 export type ComboChatDeps = { records: ComboRecords;
-  ports: Pick<MarketingPorts, "clock">; agent: ComboAgent;
-  tries?: number };
+  ports: Pick<MarketingPorts, "clock" | "store">; agent: ComboAgent;
+  tries?: number; second?: MarketingSecondSeat | undefined };
 type Answer = MarketingAnswer<{ say: string; filed?: "concept" | "change" },
   string>;
 const MAX_CHANGE = 600;
@@ -203,6 +209,9 @@ export function marketingComboChat(d: ComboChatDeps) {
       `${client}/${id}`)) ?? { turns: [] };
     const turns = [...st.turns,
       ...marketingWordTurns("client" as const, said, at)];
+    // on file before anything reads it
+    await d.records.put("combo-chat", `${client}/${id}`,
+      { ...st, turns });
     return turn({ combo, st: { ...st, turns }, by, at,
       said: marketingSaidFor(said), ctx });
   }
@@ -221,6 +230,11 @@ export function marketingComboChat(d: ComboChatDeps) {
       const t = await d.agent(input).catch((e: unknown) =>
         e instanceof Error ? e : new Error(String(e)));
       if (t instanceof Error) { notice = t.message; break; }
+      // a no said here counts like one said anywhere
+      await marketingReadSaid({ ...d.ports, second: d.second },
+        { client: combo.client, chat: `combo-chat/${combo.id}`, at: x.at,
+          words: st.turns.filter((l) => l.from === "client").at(-1)?.text
+            ?? "", first: t.consent });
       const j = judge(t, input);
       if (j !== null) { notice = j; continue; }
       return conclude({ ...x, t });

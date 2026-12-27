@@ -102,15 +102,15 @@ export async function approveCommand(file, subject, opts, deps) {
   if (matterOf(matrix, subject) !== undefined) {
     order.signed = (order.signed ?? []).filter((x) => x !== subject);
   }
-  const ask = deps.ask ?? seatAsk({ root, order: file,
+  const ask = deps.ask ?? seatAsk({ root, order: file, call: deps.call,
     docOf: () => docText(order, subject, opts),
     look: (artifact) => orderLook(order, artifact) });
   const remake = remaker({ order, subject, ask,
     text: () => docText(order, subject, opts) });
   const r = await decideOnOrder(order, subject, { root, matrix, ask,
     ...remake,
-    // read after the run: the maker may have changed the text in it
-    docMark: () => documentMark(order, subject),
+    // the seats are handed the filed document itself
+    filed: true,
     stopOnReturn: true, prior: priorOf(order, subject),
     save: () => deps.write(file, order),
     now: () => new Date().toISOString() });
@@ -124,6 +124,7 @@ export async function approveCommand(file, subject, opts, deps) {
       + `${x.verdict ? ` (${x.verdict})` : ''}`);
     if (x.kind === 'held') console.error(x.why);
   }
+  if (r.why) console.error(r.why);
   console.log(`${r.status.toUpperCase()} ${subject} by ${r.by}`);
   if (r.status !== 'signed-off') process.exitCode = 1;
 }

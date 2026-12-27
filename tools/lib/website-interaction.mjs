@@ -5,6 +5,9 @@
 // planned and one picked, a second agent scores it to 90 and it is
 // adjusted. Nothing here asks the client. Every call is metered under the
 // order's spend rule, its answer kept, and held by 4ts like any review.
+import { Refused } from './talk-ruling.mjs';
+import { askRead } from './unread-ask.mjs';
+import { AGAIN } from './strict-answer.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -65,7 +68,7 @@ export async function adjusted(call, task) {
 function caller(ctx, deps, record) {
   const dir = path.join(dirOf(ctx.file), 'docs', 'interaction-calls');
   return async (name, { role, model, actions, task, review, read,
-    system = SYSTEM }) => {
+    system = SYSTEM, sound }) => {
     const kept = path.join(dir, `${name}-${sha(`${model}\n${task}`)}.txt`);
     const guides = forCall({ declared: actions, review }).record;
     const row = { step: `website-interaction-${name}`, role, model,
@@ -81,7 +84,9 @@ function caller(ctx, deps, record) {
       actions, step: review ? 'review' : 'draft' }));
     const said = await adjusted(meter, task);
     row.costUsd = said.costUsd ?? 0;
-    if (!talk && await accepts(read, said.text)) {
+    // an answer nobody can read is not kept: asking again reaches the seat
+    if (!talk && sound?.(said.text).kind !== 'unreadable'
+      && await accepts(read, said.text)) {
       fs.mkdirSync(dir, { recursive: true });
       writeAtomic(kept, said.text);
     }
@@ -111,7 +116,9 @@ async function gated(ask, name, spec, check) {
         .join('\n- ')}\nAnswer the whole corrected JSON.` });
     ({ out, bad } = parsed(text, name, check));
   }
-  if (bad.length) throw new Error(`${name} does not stand: ${bad.join('; ')}`);
+  if (bad.length) {
+    throw new Refused(`${name} does not stand: ${bad.join('; ')}`);
+  }
   return out;
 }
 
@@ -189,15 +196,19 @@ async function reviewed(ask, ctx, c, plan, record, { keep, ...which }) {
     `${ctx.jobNumber}/interaction-score`, which);
   let now = record.plan ??= plan;
   const look = async () => {
-    const text = await ask(`review-${record.reviews.length + 1}`, {
-      read: (t) => Number.isFinite(Number(jsonOf(t, 'the review').score)),
-      role: 'quality-reviewer', model: ctx.models.review, review: true,
-      actions: ['judge:opening-interaction', 'judge:live-3d-scene'],
-      task: `${P.REVIEW_TASK}\n\n${c.known}\n\n${data('the plan',
-        JSON.stringify(now))}${noted(now)}` });
-    const score = Number(jsonOf(text, 'the review').score);
-    const { adjustments } = parseReview(text, []);
-    const review = { score, adjustments, reply: text.trim() };
+    const name = `review-${record.reviews.length + 1}`;
+    const task = `${P.REVIEW_TASK}\n\n${c.known}\n\n${data('the plan',
+      JSON.stringify(now))}${noted(now)}`;
+    // the score decides a pass: read strictly, else asked on the clock
+    const { score, adjustments, reply } = await askRead({
+      root: path.dirname(path.resolve(ctx.file)), order: ctx.jobNumber,
+      matter: `${ctx.jobNumber}/unread-interaction-score`,
+      seat: 'quality-reviewer', read: P.readReview,
+      ask: (again) => ask(name, { role: 'quality-reviewer',
+        model: ctx.models.review, review: true, sound: P.readReview,
+        actions: ['judge:opening-interaction', 'judge:live-3d-scene'],
+        task: again ? `${task}\n\n${AGAIN}` : task }) });
+    const review = { score, adjustments, reply };
     record.reviews.push(review);
     // the talk holds the reviewer's own reply, never a line of ours
     return { settled: score >= P.PASS, words: review.reply };

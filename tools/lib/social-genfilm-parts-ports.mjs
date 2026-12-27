@@ -86,9 +86,9 @@ export function partsPorts(o, judges = filmJudges(o)) {
       return { bytes: got.bytes, costUsd: got.costUsd, prompt: got.prompt,
         stored: got.stored };
     },
-    async judge({ kind, bytes }) {
+    async judge({ kind, bytes, name }) {
       return judgeOf(own, bytes, { question: `${kind === 'cast'
-        ? SHEET_QUESTION : ''}${NONE}${QUESTION} ${CLASS}` });
+        ? SHEET_QUESTION : ''}${NONE}${QUESTION} ${CLASS}`, item: name });
     },
     async choose({ entry, look, pictures }) {
       const r = await seat({ work: 'production-plan',

@@ -11,13 +11,19 @@ import path from 'node:path';
 import { legalChanges } from '../lib/site-legal-offer.mjs';
 import { siteTalkProblems } from '../lib/site-talk.mjs';
 import { ruled } from '../lib/had-testkit.mjs';
-import { step } from './plant.mjs';
+import { makes, PASSED, step, walking }
+  from './plant.mjs';
 import { onDisk } from './shelf.mjs';
 
 const facts = { legal: { terms: { ar: GONE } }, live: ['Flow - Brokers'],
   products: [], offerWords: 'Brokerage work.' };
 
-const seat = (read) => async ({ step, task }) => {
+// an edit here may only cut: the change asked for is one cut more
+const MORE = CUT.replace(' و ', ' ');
+const carries = (x) => walking() && String(x).includes(MORE);
+
+const seat = (read) => async ({ step, task, system = '' }) => {
+  if (step.startsWith('talk-legal-check') && carries(task)) return PASSED;
   if (step === 'talk-legal-read') return JSON.stringify(read(JSON
     .parse(task)));
   if (step.startsWith('talk-have') || step === 'talk-rule') {
@@ -26,10 +32,11 @@ const seat = (read) => async ({ step, task }) => {
       : { confirmed: true, words });
   }
   if (step.startsWith('legal-language')) return '{"changes":[]}';
-  return JSON.stringify({ to: CUT });
+  return JSON.stringify({ to: makes(system, task) ? MORE : CUT });
 };
 const verdict = (settled) => (items) => ({ verdicts: items.map(({ id }) =>
-  ({ id, settled, words: settled ? 'It does what I asked.'
+  ({ id, settled: settled || carries(JSON.stringify(items)),
+    words: settled || carries(JSON.stringify(items)) ? 'It does what I asked.'
     : 'The sentence does not read well yet.' })) });
 
 async function run(read) {

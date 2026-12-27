@@ -3,6 +3,7 @@
 // and the verdict built through the contract (which counts the faults
 // itself: the judge is told the counts and may not change them). The
 // model call is given in by the tool that judges, never made here.
+import { judgingObject } from './judging-object.mjs';
 import fs from 'node:fs';
 import { judgeText } from './ui-bans.mjs';
 import { register } from 'tsx/esm/api';
@@ -119,9 +120,8 @@ const text = (v, at) => {
 /** The judge's answer as scores, critiques, template and notes; throws
  * on anything missing or out of range (never read as zero). */
 export function parseCd(answer, aspects) {
-  const m = /\{[\s\S]*\}/.exec(answer);
-  if (!m) throw new Error('rubric: the answer had no JSON');
-  const j = JSON.parse(m[0]);
+  const j = judgingObject(answer);
+  if (!j) throw new Error('rubric: the answer had no JSON');
   const scores = {};
   const critique = {};
   for (const a of aspects) {

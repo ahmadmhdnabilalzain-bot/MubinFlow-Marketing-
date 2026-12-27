@@ -9,7 +9,8 @@ import fs from 'node:fs';
 import { TALK_FORM } from './gen-loop-talk.mjs';
 import { caseText, verdictOf } from './talk-seat.mjs';
 import { FORM } from './talk-say.mjs';
-import { FULL, settle, talkRules, unsettled } from './talks.mjs';
+import { FULL, keepable, settle, talkRules, unsettled }
+  from './talks.mjs';
 
 export { talksAt } from './talks.mjs';
 import { wasRuled } from './talk-ruled.mjs';
@@ -121,6 +122,28 @@ export function readingOf(task) {
   if (!task.startsWith(HOLDS)) return undefined;
   const points = task.split('--- the points ---')[1].match(/^\d+\. /gm);
   return (text) => covering(text, points);
+}
+
+/** New work that passed meets every ruling still waiting on it, so no
+ * talk goes on holding a piece that is good. `what` states what passed. */
+export async function metByWork(talks, save, what) {
+  const r = await talkRules();
+  let met = false;
+  for (const [n, t] of talks.entries()) {
+    if (!r.marketingTalkDue(t)) continue;
+    const got = r.marketingTalkActed(t, { event: what },
+      new Date().toISOString());
+    if (got.ok) talks[n] = got.talk;
+    met ||= got.ok;
+  }
+  if (met) await save();
+}
+
+/** A talk seat's answer that may be kept: one the talk can take. */
+export function takable(r, q) {
+  if (!keepable(q.task, r.text)) return false;
+  try { readingOf(q.task)?.(r.text); } catch { return false; }
+  return true;
 }
 
 /** `ask(agent, task, channel)` -> the words of that agent's seat. `form`

@@ -72,6 +72,9 @@ export default async function Messages({ searchParams }: {
   meta: (name: string, size: string) => t("downloadMeta", { name, size }),
   job: (job: string) => t("job", { job }) };
   const intake = th?.intake;
+  // the list the client reads: a yes counts for this one alone
+  const listField = <input type="hidden" name="list"
+    value={intake?.list ?? ""} />;
   const [order, pid] = (q["piece"] ?? "").split("/");
   const shown = order && pid ? await pieceOf(seat, seat.client, order,
     pid) : null;
@@ -196,9 +199,10 @@ export default async function Messages({ searchParams }: {
         card={{ ...scene.value, turns: sceneTurns }} lang={lang}
         live={sceneLive} /> : null}
       {intake?.status === "open" && intake.ready ? <>
-        <form action={approveChat}>{svcField}<Button type="submit"
+        <form action={approveChat}>{svcField}{listField}<Button type="submit"
           data-testid="approve">{c("approve")}</Button></form>
         <form action={confirmChat} className="grid gap-2">{svcField}
+          {listField}
           <p className="app-t-small" data-testid="rounds-included">
             {MARKETING_ROUNDS_TEXT.included[lang]}</p>
           <Input name="text" dir="auto" maxLength={40} required

@@ -2,6 +2,7 @@
 // the talk is saved, by the print of the whole request: the words asked
 // about. Work read again after another hand wrote takes the kept one; it is
 // let go as soon as the work ends, so a later asking is a new one.
+import { keptJson } from './needed-file.mjs';
 import { AsyncLocalStorage } from 'node:async_hooks';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -20,9 +21,9 @@ export async function answered(dir, request, ask) {
   // asked twice in one pass is a second asking, never the first's answer
   const again = used.has(file);
   used.add(file);
-  if (!again && fs.existsSync(file)) {
-    return JSON.parse(fs.readFileSync(file, 'utf8'));
-  }
+  const had = again ? null
+    : keptJson(file, 'kept person answer', { dir });
+  if (had !== null) return had;
   const got = await ask();
   if (got.text?.trim()) {
     fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -39,7 +40,8 @@ export async function onePass(fn) {
   try {
     return await passes.run(used, fn);
   } catch (e) {
-    moved = Boolean(e.moved);
+    // an unreadable answer stays: it was bought once
+    moved = Boolean(e.moved || e.unreadable);
     throw e;
   } finally {
     if (!moved) used.forEach((file) => fs.rmSync(file, { force: true }));

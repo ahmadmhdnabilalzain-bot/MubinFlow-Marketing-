@@ -5,8 +5,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { jobDir } from './usage.mjs';
 import { receiptFaults } from './social-receipt.mjs';
-import { dirOf, json, logEvent, refuse, rel, uae } from './make-util.mjs';
-import { documentMark, trailOf } from './approval-gate.mjs';
+import { dirOf, json, logEvent, markOf, refuse, rel, uae }
+  from './make-util.mjs';
+import { trailOf } from './approval-gate.mjs';
 import {
   recordProblems, recordsOf,
 } from './visual-flow-records.mjs';
@@ -14,13 +15,13 @@ import { writeAtomic } from './atomic-write.mjs';
 
 /** Puts the made document and its records on the order; the client's
  * approval, where the row asks for it, leaves the artifact awaiting. */
-function filed(order, artifact, made, life, recs, docFile) {
+function filed(order, artifact, made, life, recs, docFile, text) {
   order.records.push(...recs);
   const at = uae(Date.now());
   order.approvals = [...(order.approvals ?? []), ...(made.escalations ?? [])
     .map((e) => ({ ...e, at })), ...recs.filter((r) => r.kind === 'sign-off'
     && r.verdict === 'approved').map((r) => trailOf(artifact, r.role, at,
-      documentMark(order, artifact)))];
+      markOf(text)))];
   if (life.row.clientApproval === 'none') {
     order.signed.push(artifact);
     return 'signed';
@@ -103,8 +104,10 @@ export async function file(w, fileName, order, artifact, made, life, deps) {
   fs.mkdirSync(path.dirname(docFile), { recursive: true });
   await supersede(w, fileName, order, artifact, docFile);
   const { envelope, body } = made.doc.record;
-  writeAtomic(docFile, json({ envelope, body }));
-  const state = filed(order, artifact, made, life, recs, docFile);
+  // the print is of the signed text itself, never of the file read back
+  const text = json({ envelope, body });
+  writeAtomic(docFile, text);
+  const state = filed(order, artifact, made, life, recs, docFile, text);
   await logRuns(w, artifact, recs, made.runs);
   deps.write(fileName, order);
   for (const r of recs) {

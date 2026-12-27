@@ -6,6 +6,7 @@
 // the bar is sent back to be remade. The call is metered (the usage
 // gateway); here it is `ask`, injected, so tests stub it. The record is
 // a file the gate reads and recomputes, never trusts.
+import { judgingObject } from './judging-object.mjs';
 import { seatRecordHolds } from './past-seats.mjs';
 import { readFileSync } from 'node:fs';
 import { norm } from './concept-breadth.mjs';
@@ -55,13 +56,13 @@ export function pairTask(a, b, swap = false) {
 
 /** The rating from the judge's answer; throws when it has none. */
 export function parseDifference(answer) {
-  const m = /\{[\s\S]*\}/.exec(String(answer));
-  if (!m) throw new Error('the judge gave no rating');
-  const v = JSON.parse(m[0]).difference;
+  const j = judgingObject(String(answer));
+  if (!j) throw new Error('the judge gave no rating');
+  const v = j.difference;
   if (!Number.isFinite(v) || v < 0 || v > 10) {
     throw new Error('the rating is missing or not 0 to 10');
   }
-  return { difference: v, reason: String(JSON.parse(m[0]).reason ?? '') };
+  return { difference: v, reason: String(j.reason ?? '') };
 }
 
 const pairs = (items) => items.flatMap((a, i) => items.slice(i + 1)
