@@ -2,6 +2,7 @@
 // held row and the order rests. An answer to the alarm starts it again,
 // once; a silent talk's hold is also asked again by the clock. No other
 // hold is ever started by time.
+import { logError } from "./error-log";
 import {
   marketingHeldAlarm, marketingHeldOver, marketingHeldToldUp,
 } from "@payroll/marketing/marketing";
@@ -156,15 +157,20 @@ export async function closeRows(e: JobEnv, client: string,
 }
 
 /** A step of the order ran: a row of its runs that a person answered is
- * over, so none stays open on work done. */
+ * over, so none stays open on work done. A failure leaves it for the next
+ * step that runs; the step itself stands. */
 export async function closeAnswered(e: JobEnv, client: string,
   order: string, at: string): Promise<void> {
-  const l = await e.host.ports.store.list(client, "alarm", (a) =>
-    a.order === order && a.subject.startsWith("run ")
-    && a.answer !== undefined && a.closedAt === undefined);
-  if (!l.ok) throw new Error(l.message);
-  await closeRows(e, client, l.records.map((x) =>
-    ({ alarm: x.record.subject }) as Noted), "the step ran", at);
+  try {
+    const l = await e.host.ports.store.list(client, "alarm", (a) =>
+      a.order === order && a.subject.startsWith("run ")
+      && a.answer !== undefined && a.closedAt === undefined);
+    if (!l.ok) throw new Error(l.message);
+    await closeRows(e, client, l.records.map((x) =>
+      ({ alarm: x.record.subject }) as Noted), "the step ran", at);
+  } catch (x) {
+    logError(x, { client, job: "close-answered" });
+  }
 }
 
 /** Releases what was answered or is due, each once; true where nothing

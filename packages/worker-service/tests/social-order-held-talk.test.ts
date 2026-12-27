@@ -1,6 +1,9 @@
 // A piece held on a talk is not a piece that did not pass: nothing is made
 // again, on this run or a later one, and it is filed held once.
 import { describe, expect, it } from "vitest";
+import {
+  marketingAnswerAlarm, marketingMemoryStore,
+} from "@payroll/marketing/marketing";
 import { act, rig, stub } from "./social-order-kit";
 
 const WHY = "social:p1 is held: copywriter gave no confirmation.";
@@ -79,5 +82,36 @@ describe("a held talk buys no make", () => {
     await r.tick();
     expect(asked).toBe(2);
     expect((await r.state())!.pieces[0]!.status).not.toBe("revising");
+  });
+
+  it("leaves no answered row open once the step has run", async () => {
+    const s = stub({}, { count: 1 });
+    const r = rig(s), real = s.ports.revise;
+    const store = Object.assign(Object.create(marketingMemoryStore()), {
+      acquireRunLease: async () => ({ ok: true }),
+      renewRunLease: async () => ({ ok: true }),
+      releaseRunLease: async () => ({ ok: true }) });
+    (r.e as unknown as { host: { ports: { store: unknown } } }).host.ports
+      .store = store;
+    type Row = { subject: string; closedAt?: string };
+    const open = async (): Promise<Row[]> =>
+      (await store.list("demo-bakery", "alarm")).records
+        .map((x: { record: Row }) => x.record)
+        .filter((a: Row) => !a.closedAt);
+    await r.tick();
+    let ready = false;
+    s.ports.revise = async (...a) => ready ? real(...a) : { held: [{
+      order: "o1", matter: "revise/x", why: WHY,
+      at: "2026-12-21T08:00:00Z" }] } as never;
+    act(s, { kind: "comment", piece: "p1", text: "warmer" } as never);
+    await r.tick();
+    const [row] = await open();
+    expect(await marketingAnswerAlarm(store, "demo-bakery", "talk-held",
+      row!.subject, r.now(), "account-manager",
+      { kind: "action", words: "Seen to, go again." })).toEqual({ ok: true });
+    ready = true;
+    for (let n = 0; n < 4; n++) { r.hours(2); await r.tick(); }
+    expect((await r.state())!.pieces[0]!.status).not.toBe("revising");
+    expect(await open()).toEqual([]);
   });
 });
