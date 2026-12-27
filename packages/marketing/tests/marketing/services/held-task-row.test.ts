@@ -2,6 +2,7 @@
 // the account manager has one row for it, not only the operator.
 import { describe, expect, it } from "vitest";
 import type { MarketingTask } from "@payroll/contract";
+import { marketingAnswerAlarm } from "../../../src/marketing";
 import { CLIENT, m2aRig, scriptOf, walkAll } from "./m2a-kit";
 
 const ART = "access-checklist";
@@ -35,18 +36,41 @@ async function run(art: string, point: boolean) {
   const r = await m2aRig({ script });
   await walkAll(r);
   await walkAll(r, {}, false);
-  const rows = await r.ports.store.list(CLIENT, "alarm",
-    (a) => a.subject.startsWith("held "));
-  return rows.ok ? rows.records.map((x) => x.record) : [];
+  return { r, rows: async () => {
+    const l = await r.ports.store.list(CLIENT, "alarm",
+      (a) => a.subject.startsWith("held "));
+    return l.ok ? l.records.map((x) => x.record) : [];
+  }, made: async () => {
+    const t = await r.ports.store.list(CLIENT, "task",
+      (x) => x.artifact === art && x.step === "submit");
+    const ids = new Set(t.ok ? t.records.map((x) => x.record.id) : []);
+    const runs = await r.ports.store.list(CLIENT, "agent-run",
+      (x) => ids.has(x.task));
+    return [ids.size, runs.ok ? runs.records.length : 0];
+  } };
 }
 
 describe("a held returned document tells the account manager", () => {
   it.each([["a signer's return", ART, false],
     ["a reviewer's change, then the return", BG, true]] as const)(
     "%s: one row", async (_, art, point) => {
-      const rows = await run(art, point);
+      const x = await run(art, point);
+      const rows = await x.rows();
       expect(rows).toHaveLength(1);
       expect(rows[0]!.owner).toBe("account-manager");
       expect(rows[0]!.figures).toContain(art);
+      // settled: the same task, one run more, and the row rises again
+      const [tasks, runs] = await x.made();
+      expect(await marketingAnswerAlarm(x.r.ports.store, CLIENT,
+        "talk-held", rows[0]!.subject, "2026-12-07T09:00:00.000Z",
+        "account-manager", { kind: "action", words: "Give it back.",
+          settled: true })).toEqual({ ok: true });
+      await walkAll(x.r, {}, false);
+      await walkAll(x.r, {}, false);
+      expect(await x.made()).toEqual([tasks, runs! + 1]);
+      const [again, ...more] = await x.rows();
+      expect(more).toEqual([]);
+      expect(again!.closedAt).toBeUndefined();
+      expect(again!.answer).toBeUndefined();
     }, 120_000);
 });

@@ -18,6 +18,17 @@ const BACK = "sent back ";
 const FILES = "export ";
 const MAKER = "maker ";
 const UNMADE = "unmade ";
+const CEILING = "ceiling ";
+
+/** Something the client sent back still waits to be worked. */
+async function waits(store: MarketingStore, client: string) {
+  const docs = await store.list(client, "document",
+    (d) => d.envelope.status === "changes-requested");
+  const posts = await store.list(client, "post",
+    (p) => p.state === "changes-requested");
+  return !docs.ok || !posts.ok
+    || docs.records.length + posts.records.length > 0;
+}
 
 async function made(store: MarketingStore, client: string, id: string) {
   const post = await store.get(client, "post", id);
@@ -89,8 +100,8 @@ export async function marketingConsentLift(store: MarketingStore,
   client: string, at: string): Promise<void> {
   const open = await store.list(client, "alarm", (a: MarketingAlarm) =>
     a.kind === "talk-held" && !a.closedAt
-    && [WORDS, ASKS, ORDER, PIECE, MARKS, BACK, FILES, MAKER, UNMADE].some(
-      (s) =>
+    && [WORDS, ASKS, ORDER, PIECE, MARKS, BACK, FILES, MAKER, UNMADE, CEILING]
+      .some((s) =>
       a.subject.startsWith(s)));
   if (!open.ok || !open.records.length) return;
   const all = await marketingConsentSettle(store, client);
@@ -98,7 +109,9 @@ export async function marketingConsentLift(store: MarketingStore,
   const none = await marketingPicturesHeld(store, client) === 0;
   for (const { record, version } of open.records) {
     const s = record.subject;
-    const lifted = [ORDER, PIECE, MARKS].some((x) => s.startsWith(x))
+    const lifted = s.startsWith(CEILING)
+      ? !!record.answer && !await waits(store, client)
+      : [ORDER, PIECE, MARKS].some((x) => s.startsWith(x))
       ? none : s.startsWith(BACK) ? await remade(store, client, s)
       : s.startsWith(MAKER) || s.startsWith(UNMADE)
         ? await handedIn(store, client, s)

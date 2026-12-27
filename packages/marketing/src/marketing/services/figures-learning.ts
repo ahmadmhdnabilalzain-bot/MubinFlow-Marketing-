@@ -14,6 +14,7 @@ import { marketingTalkPeriod } from "./talks-s";
 import {
   marketingClosedByHand, marketingHeldByTwo,
 } from "./consent-row";
+import { MARKETING_HELD, marketingHeldQueued } from "./held-again";
 import { marketingSentBackSettled } from "./sent-back-settled";
 import { marketingTalkHeldRelease } from "./talks-held";
 import {
@@ -199,13 +200,17 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     return { ok: false,
       why: "nothing could be given back; nothing was recorded" };
   }
+  const held = settled && subject.startsWith(MARKETING_HELD)
+    && await marketingHeldQueued(store, client, subject);
+  // the ceiling's row stays while what it holds back still waits
+  const closes = settled && !subject.startsWith("ceiling ");
   const { closedAt, closedWhy, ...rest } = got.record;
   const w = await store.replace(client, "alarm", { ...rest,
-    ...goOn ? { goOns: (got.record.goOns ?? 0) + 1 } : {},
+    ...goOn || held ? { goOns: (got.record.goOns ?? 0) + 1 } : {},
     ...(takenBack ? {} : { ...closedAt && { closedAt },
       ...closedWhy && { closedWhy } }),
     answer: { by, at, ...answer },
-    ...(settled ? { closedAt: at } : {}) }, got.version);
+    ...(closes ? { closedAt: at } : {}) }, got.version);
   if (!w.ok) return { ok: false, why: "the alarm changed" };
   if (reply && kind === "talk-held") await release();
   // recorded first, so it is placed once; both doors come through here

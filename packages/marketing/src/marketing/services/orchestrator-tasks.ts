@@ -23,6 +23,7 @@ import { marketingSentBackWait } from "./sent-back-wait";
 import { MARKETING_WORDS_UNREAD, marketingWordsRead }
   from "./words-unread";
 import { marketingClientRow } from "./consent-row";
+import { marketingHeldMore, marketingHeldReopened } from "./held-again";
 import {
   marketingTaskId, marketingTodoOf, type MarketingReturned,
 } from "./orchestrator-todo";
@@ -163,8 +164,10 @@ export async function marketingEnsureTask(store: MarketingStore,
       const which = await tx.list(client, "alarm", (a) =>
         a.answer !== undefined && a.subject.startsWith(`which-order ${id} `));
       if (!which.ok) return marketingRefuse("store-failed", which.message);
+      const more = await marketingHeldMore(tx, client, id);
       return decide(tx, client, got.record, got.version, Math.max(0,
-        runs.records.length - given - which.records.length), retries, now);
+        runs.records.length - given - which.records.length),
+      retries + more, now);
     }
     const figures = await marketingFigureTodo(tx, client, s);
     const sector = sectorOf(s, v);
@@ -243,6 +246,7 @@ retries: number, now: string): Promise<Step> {
     const why = open ? `it was run ${runs} times and did not finish`
       : "it ran and the step is still open";
     // a returned document that is held is the account manager's too
+    await marketingHeldReopened(tx, client, task.id);
     if (await sentBackStill(tx, client, task) && !await marketingClientRow(
       tx as MarketingStore, client, `held ${task.id}`,
       `The returned ${task.artifact} is held: ${why}.`, now)) {
