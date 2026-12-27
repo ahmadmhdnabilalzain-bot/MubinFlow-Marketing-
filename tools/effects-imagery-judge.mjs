@@ -147,8 +147,8 @@ export async function main(argv) {
       version: `round ${a.firstRound + a.runs - 1}`,
       words: run.at(-1)?.reasons.verdict.join(' '), made: a.words,
       at: new Date().toISOString() });
-    holdJudged({ dir: OUT, job: JOB, kind: 'imagery', subject: p.effect },
-      talk);
+    await holdJudged({ dir: OUT, job: JOB, kind: 'imagery', subject: p.effect },
+      talk, judgeSeats({ job: JOB }));
     rec.runs = rec.runs.filter((x) => x.pair !== name);
     rec.runs.push({ pair: name, runs: run, medians: medians(run),
       ahead: ahead(run), holds: holds(run) });

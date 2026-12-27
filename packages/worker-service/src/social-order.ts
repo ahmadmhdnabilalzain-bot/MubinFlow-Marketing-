@@ -18,7 +18,8 @@ import {
   slots, storyOf, tell, tellShown, type Ctx, type Kept,
 } from "./social-order-ctx";
 import { closeRows } from "./order-held";
-import { endedByStop, heldAnswered, raiseHeld } from "./social-order-held";
+import { endedByStop, heldAnswered, piecePassed, raiseHeld }
+  from "./social-order-held";
 import { waitForYes, yesGiven } from "./social-order-yes";
 import { resumeHeld, tellHold, carry, makeFirstSet, plain, releaseHeld, vetted }
   from "./social-order-make";
@@ -147,6 +148,7 @@ async function reviseOne(c: Ctx, p: PieceState) {
     + `pass our own review: ${v.reasons.join("; ")}`);
   delete p.left;
   delete p.talkHeld;
+  await piecePassed(c, p);
   delete p.before;
   // a change our team asked uses none of the client's rounds
   const ours = p.ours;

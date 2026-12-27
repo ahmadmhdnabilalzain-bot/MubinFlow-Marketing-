@@ -32,7 +32,7 @@ const PLANT = process.env["SOC_GUARD_PLANT"] === "1";
  * checked against. Nothing else. */
 const ALLOWED_DOORS = ["acts", "bestHours", "captionRules", "deliver",
   "facts", "makeSet",
-  "orders", "repair", "revise", "senior", "settle"];
+  "orders", "parts", "remake", "repair", "revise", "senior", "settle"];
 /** A door name that reads or answers what the public wrote. */
 const REPLY_DOOR = new RegExp("reply|replies|respond|moderat|inbox|"
   + "conversation|directmessage|mention|comment", "i");
@@ -56,6 +56,7 @@ const seams = (): SocialSeams => ({
     pieces: made(n, mix, piece) }),
   senior: async () => ({ ok: true }),
   repair: async (_c, _o, p) => p, revise: async (_c, _o, p) => p,
+  remake: async (_c, _o, p) => p, parts: async () => false,
   deliver: async () => ({ ok: true, ref: "zips/x.zip",
     sha256: "a".repeat(64) }) });
 

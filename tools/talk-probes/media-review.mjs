@@ -53,24 +53,32 @@ export default async function probe() {
   const t = ends();
   const kept = temp(t, 'media-');
   let times = 3;
-  // "stands" lifts no finding of a review (may-lift.mjs): the talk stays
-  // closed by both, the judgement held, until a new make passes
+  // where the yes is there at once, "stands" on a review that stopped lifts
+  // nothing; released or clocked later, the two seats lift its taste finding
+  // and the work goes on
   let verdict = 'returned';
   const held = { words: 'the manager cannot lift this', rows: [{
     matter: 'J1/pictures/media-review:item-1@9dcdf8802bad', talk: true,
     says: 'cannot lift this: .*needs: a new make' }], asks: [2, 1],
   open: 0 };
-  // released and asked afresh, the second side is asked twice as well
-  endsHeld({ stop: held, late: { ...held, asks: [2, 2] }, quiet: held },
-    () => { verdict = 'pass'; });
+  endsHeld({ stop: held }, () => { verdict = 'pass'; });
+  // once the review passes, the command asks nothing more about an unchanged
+  // take (media-judged.mjs sameAsLast); mediaTalk alone would judge it anew
+  let passed;
+  const same = async (verdicts, ...take) => {
+    if (passed) return passed;
+    const got = await run(verdicts, t, kept, ...take);
+    if (!got.gate.length) passed = got;
+    return got;
+  };
   const never = await step(() => run(Array(times).fill('returned'), t, kept),
     (n) => n.gate.join('; '), () => {
       times = 1;
       // `fresh`: the maker's new take is handed in by the same command
       if (process.env.TALK_PLANT === 'fresh') {
-        return run(['returned'], t, kept, 'another take');
+        return same(['returned'], 'another take');
       }
-      return run([verdict], t, kept);
+      return same([verdict]);
     });
   if (!late) assert.match(never.gate.join(), /ruling of talk .* stops/);
   // the talk as the last command left it

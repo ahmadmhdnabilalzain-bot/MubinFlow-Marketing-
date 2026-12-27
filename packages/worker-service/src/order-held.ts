@@ -71,8 +71,10 @@ const paid = (row: HeldResult["held"][number]) => {
 
 /** A row closed because its step passed, or was stopped, is over for
  * good: a later fault is a new row. */
+const PASSED = ["the step ran", "the step ran past it",
+  "the piece passed", "stopped", "delivered", "settled"];
 const over = (a: MarketingAlarm) => a.answer?.reply?.do === "stop"
-  || (a.closedWhy !== undefined && a.closedWhy !== "answered");
+  || PASSED.includes(a.closedWhy ?? "");
 
 /** The newest row still standing for this whole matter of this job. */
 async function rowOfMatter(e: JobEnv, client: string, job: string,
@@ -97,9 +99,11 @@ async function newRow(e: JobEnv, client: string, name: string,
 
 /** The answers a row had that did not end its matter, and the last. */
 export function answersOf(a: MarketingAlarm | undefined) {
+  // a row that passed is never taken up again: every answer on a row
+  // still standing was one without success
   const all = [...(a?.history ?? []).flatMap((h) =>
-    h.answer && !h.closedAt ? [h.answer] : []),
-  ...(a?.answer && !a.closedWhy ? [a.answer] : [])];
+    h.answer ? [h.answer] : []),
+  ...(a?.answer && !PASSED.includes(a.closedWhy ?? "") ? [a.answer] : [])];
   return { times: all.length, said: all.at(-1)?.words };
 }
 
