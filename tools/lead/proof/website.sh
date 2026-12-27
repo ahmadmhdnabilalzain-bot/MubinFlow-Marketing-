@@ -16,9 +16,9 @@ python3 "$RIG/website.py" || exit 1
 
 for c in ${CASES:-none judge maker builder}; do
   for m in ${CLOSES:-none goon page}; do
-    PLANT=$c CLOSE=$m OUT=$OUT/$c-$m.txt timeout 1500 \
+    PLANT=$c CLOSE=$m OUT=$OUT/$c-$m.txt timeout 3500 \
       vitest run -c vitest.journeys.config.ts \
-      tests/journeys/proof-40.test.ts --testTimeout=1450000 \
+      tests/journeys/proof-40.test.ts --testTimeout=3400000 \
       > "$OUT/$c-$m.log" 2>&1
     grep '^END' "$OUT/$c-$m.txt" || echo "no result: $c $m"
   done

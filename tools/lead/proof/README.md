@@ -46,6 +46,15 @@ none, judge, maker, builder, each with nobody answering, a go-on and the
 team page: 12 runs. `CASES` and `CLOSES` narrow a run. The output reads
 as above.
 
+Silent days and other conditions are set by environment names listed at
+the top of `website-days.ts`. The END line also counts the maker's
+pictures and the builder's asks, and the `.txt` file ends with how often
+each seat was asked. A long silence takes hours: each silent day renders
+the page again.
+
+`RESTART` works only for a day after the pictures of the order are made:
+earlier, the new host has no stand-in for the prompt writer.
+
 ## Limits
 
 The seats are stand-ins, so no run says anything about the quality of
