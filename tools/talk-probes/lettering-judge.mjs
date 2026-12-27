@@ -11,7 +11,7 @@ import { upSeats } from '../lib/judge-talk.mjs';
 import { letterName } from '../lib/lettering-pick.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { upWords } from './version-kit.mjs';
-import { SAME, step } from './plant.mjs';
+import { SAME, makes, step, walking } from './plant.mjs';
 import { onDisk } from './shelf.mjs';
 
 // the drawings kept beside a list of talks, as the logo flow keeps them
@@ -38,7 +38,9 @@ async function run(judge, talks = [], dir = orderDir()) {
       made: drawings(talks),
       judge: counted(judge),
       up: upSeats(counted(async (who, c) => upWords(c.task))),
-      ask: counted(async () => JSON.stringify({ choice: pick.id,
+      // an honest designer draws another change only where told the ruling
+      ask: counted(async (task) => JSON.stringify({
+        choice: makes(task) ? options('inter', 'Zaytoon')[1].id : pick.id,
         why: 'the cut leans like a leaf' })) });
   } catch (e) { got = { ok: false, faults: [e.message] }; }
   return { got, talks };
@@ -57,9 +59,17 @@ export default async function probe() {
   assert.equal(good.got.ok, true, good.got.faults?.join());
   const kept = onDisk([]);
   const folder = orderDir();
-  const never = await step(() => run(no, kept, folder),
+  // the judge passes only a drawing other than the one first handed over
+  let first;
+  const honest = async ({ svg }) => {
+    first ??= svg;
+    return svg === first ? no() : { ok: true, reasons: ['it is moved'] };
+  };
+  const judge = walking() ? honest : no;
+  const never = await step(() => run(judge, kept, folder),
     (n) => (n.got.ok ? '' : n.got.faults?.join('; ') || n.got.message), SAME);
-  assert.equal(never.got.ok, false);
+  // on the walk the new drawing is passed; nowhere else is any
+  if (!walking()) assert.equal(never.got.ok, false);
   return { block: talkProblems(lost.talks), confirmed: good.talks[0],
     third: never.talks[0] };
 }

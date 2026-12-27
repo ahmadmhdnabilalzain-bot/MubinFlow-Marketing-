@@ -9,7 +9,6 @@ const KEYS = new Set(('verdict status severity id rule ref kind step seat '
   + 'confirmed settled stands to').split(' '));
 /** For each probe whose new work is one of set values: [from, to]. */
 const SWAPPED = { 'ruled-brief-arabic': ['التجاري.', 'التجاري الآن.'],
-  'lettering-judge': ['"cut-3"', '"cut-6"'],
   'stranger-buyer': ['by six', 'by seven'],
   'module-review': ["'x'", "'y'"] };
 
