@@ -71,8 +71,18 @@ function noteOf(request, talk) {
 function sendNotes(c) {
   const dir = jobDir(process.env.MF_JOBS_ROOT ?? '', c.jobNumber);
   const file = dir && path.join(dir, USAGE_FILE);
-  return file && fs.existsSync(file)
-    ? fs.readFileSync(file, 'utf8').split('\n').filter(Boolean).length : 0;
+  if (!file) return 0;
+  try {
+    return fs.readFileSync(file, 'utf8').split('\n').filter(Boolean).length;
+  } catch (e) {
+    if (e.code === 'ENOENT') return 0;
+    throw e;
+  }
+}
+
+/** True only where the record reads and says no send was added. */
+function noneSince(c, notes) {
+  try { return sendNotes(c) === notes; } catch { return false; }
 }
 
 /** True where nothing reached the maker: out of reach, the door shut, or
@@ -90,10 +100,13 @@ async function make(c, w, cr, request) {
   if (!c.maker) return { ok: false, why: 'no web developer is connected' };
   const talk = await talkOf(c, w, cr.round);
   if (cr.makes >= limitOf(cr, talk)) return { ok: false, spent: true };
+  let notes;
+  try { notes = sendNotes(c); } catch (e) {
+    return { ok: false, why: `the usage record cannot be read: ${e.message}` };
+  }
   cr.from = stamp;
   cr.makes += 1;
   save(c, { from: stamp, makes: cr.makes });
-  const notes = sendNotes(c);
   let failed;
   try {
     const made = await repair({ file: c.file, maker: c.maker, flow: c.flow,
@@ -101,7 +114,7 @@ async function make(c, w, cr, request) {
     if (made.ok) return made;
     failed = { why: made.message, code: made.code };
   } catch (e) { failed = { why: e.message }; }
-  if (sendNotes(c) === notes && unsent(String(failed.why), failed.code)) {
+  if (noneSince(c, notes) && unsent(String(failed.why), failed.code)) {
     cr.makes -= 1;
     save(c, { makes: cr.makes });
   }

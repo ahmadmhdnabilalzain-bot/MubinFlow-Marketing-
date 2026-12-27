@@ -25,9 +25,20 @@ const STEPS = ['website-concept-pictures', 'website-visuals',
 const IMG = /<img\b[^>]*>/gi;
 const attr = (tag, name) => tag.match(new RegExp(`\\b${name}="([^"]*)"`,
   'i'))?.[1] ?? '';
-const print = (f) => (fs.existsSync(f)
-  ? crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex')
-  : null);
+// what a page or a record can name that is no file there
+const NO_FILE = ['ENOENT', 'ENOTDIR', 'EISDIR', 'ENAMETOOLONG'];
+
+/** The hash of the file at `f`, null where there is none. A look that
+ * fails otherwise throws: the round waits, and nothing reads as absent. */
+function print(f) {
+  try {
+    return crypto.createHash('sha256').update(fs.readFileSync(f))
+      .digest('hex');
+  } catch (e) {
+    if (NO_FILE.includes(e.code)) return null;
+    throw e;
+  }
+}
 
 /** The make record a shown file is a picture of, the newest first. */
 function madeBy(order, hash) {
@@ -51,8 +62,7 @@ export function picturesShown(order, file) {
     const html = fs.readFileSync(path.join(dir, page), 'utf8');
     for (const tag of html.match(IMG) ?? []) {
       const at = path.join(dir, path.dirname(page), attr(tag, 'src'));
-      const hash = fs.existsSync(at) && fs.statSync(at).isFile()
-        && print(at);
+      const hash = print(at);
       const name = path.relative(dir, at);
       if (!hash || out.some((p) => p.name === name)) continue;
       out.push({ name, page, shows: attr(tag, 'alt'),

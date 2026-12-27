@@ -29,6 +29,7 @@ describe("a held round nobody answers", () => {
       seen.push(`${l.records.length}:${a?.escalatedTo ?? "-"}`);
     }
     expect([...new Set(seen.slice(3))]).toEqual(["1:operations-manager"]);
+    expect(seen).toHaveLength(40);
     expect(seen.every((x) => x.startsWith("1:"))).toBe(true);
     expect([s.n.made.length, s.n.judged]).toEqual(bought);
   }, 300_000);
