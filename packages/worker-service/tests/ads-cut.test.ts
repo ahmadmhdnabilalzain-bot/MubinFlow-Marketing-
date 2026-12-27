@@ -127,6 +127,23 @@ describe("a link or a plan failing on our side", () => {
       expect(await open(r)).toEqual([]);
     });
 
+  it("the client's days count from when the link was first asked for",
+    async () => {
+      const r = rig();
+      const real = r.ports.accounts.linked;
+      r.ports.accounts.linked = async () => { throw new Error("down"); };
+      await r.pay();
+      await ticks(r);
+      r.ports.accounts.linked = real;
+      r.st.linked = [];
+      const back = at(35 * 24);
+      await r.tick(back);
+      const [f] = await adsOrderWatch(r.records, async () => [ORDER])
+        .facts(C);
+      expect(f).toMatchObject({ waiting: true, waitingSince: back,
+        lastClientActionAt: back });
+    });
+
   it("a plan with no specialist joined has its row too", async () => {
     const r = rig({ form: { ...FORM, platforms: [{ platform: "youtube",
       adAccount: null }] } as never });

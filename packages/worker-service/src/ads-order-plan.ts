@@ -42,6 +42,7 @@ export async function link(r: AdsRun): Promise<AdsGo> {
     const links = await Promise.all(ask.map((m) =>
       r.p.accounts.connectUrl(r.client, r.order, m)));
     r.s.asked.push(...ask);
+    r.s.linkAsked = r.at;
     await tell(r, `link/${ask.join("-")}`, say.linkAccounts(links));
   }
   return "wait";
