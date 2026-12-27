@@ -415,6 +415,12 @@ for (const [name, build] of ROADS) {
     assert.equal(road.made.length - made, 1, 'the maker is asked once more');
     assert.equal(await road.run(), false, 'nor on the run after');
     assert.equal(rows().length, 1, 'held with one row');
+    await releaseRow(road.file, JOB, { matter: rows()[0].matter,
+      words: 'A third time.', by: 'account-manager' });
+    const before = road.made.length;
+    assert.equal(await road.run(), false, 'not out after the third');
+    assert.equal(road.made.length - before, 1, 'asked once on the third');
+    assert.equal(rows().length, 1, 'still one row');
   });
 }
 
@@ -450,6 +456,15 @@ test('the refused words still on a changed page: held, one row', async () => {
   assert.equal(await road.run(), false, 'never out');
   assert.equal(await road.run(), false);
   assert.equal(rows().length, 1, JSON.stringify(rows().map((r) => r.matter)));
+});
+
+test('a refused page back with other spacing and case: held', async () => {
+  const road = copyReviewRoad();
+  const rows = await releasedOnce(road);
+  road.text = 'B .';
+  road.clean = true;
+  assert.equal(await road.run(), false, 'never out');
+  assert.equal(rows().length, 1, 'one row');
 });
 
 test('a refusal with no listed finding, released: held, one row', async () => {

@@ -66,12 +66,15 @@ async function resumed(pages, had, io) {
  * director's reading of those; `io.rule` and `io.have` the talk that
  * goes up; `io.save(record, pages)` files both as they come. `had`: the
  * record of an earlier review. */
+/** Words compared without spaces, case and punctuation. */
+const bare = (x) => String(x).toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+
 /** True where a page still says, word for word, what a finding of it
  * quoted: it stands without asking. */
 const stillSays = (open, pages) => pages.some((p) => (open?.[p.name]?.faults
   ?? []).some((f) => [...String(f).matchAll(/"([^"]{3,})"/g)]
   .some(([, words]) => Object.values(p.en ?? {})
-    .some((v) => String(v).includes(words)))));
+    .some((v) => bare(v).includes(bare(words))))));
 
 /** True where all that holds the pages is work handed back, and each page
  * it was found on is another now, the refused words gone. */
@@ -79,8 +82,8 @@ function changedSince({ talks = [], open }, pages) {
   if (stillSays(open, pages)) return false;
   const back = talks.filter(sentBack);
   const other = (t) => JSON.parse(t.turns.find((x) => x.kind === 'answer')
-    ?.text ?? '[]').every((p) => JSON.stringify(p) !== JSON.stringify(
-    pages.find((q) => q.name === p.name)));
+    ?.text ?? '[]').every((p) => bare(JSON.stringify(p)) !== bare(
+    JSON.stringify(pages.find((q) => q.name === p.name) ?? null)));
   return back.length > 0 && back.every(other)
     && talkProblems(talks.filter((t) => !sentBack(t))).length === 0;
 }
