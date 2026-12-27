@@ -42,8 +42,8 @@ async function rig() {
 
 const PASSES: [string, (h: Awaited<ReturnType<typeof host>>) =>
 Promise<unknown>][] = [
-  ["replies that wait", (h) => replyWaitStep(h).run(h as never)],
-  ["job rows", (h) => jobRowsStep(h, {}).run(h as never)],
+  ["replies that wait", (h) => replyWaitStep(h).run()],
+  ["job rows", (h) => jobRowsStep(h, {}).run()],
   ["grant renewals", (h) => renewPass(h)],
 ];
 
