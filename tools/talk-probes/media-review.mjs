@@ -11,11 +11,17 @@ import { findingsOf } from '../lib/may-lift.mjs';
 import { modelOfAgent } from '../lib/seat-model.mjs';
 import { ends, makerWords, temp } from './version-kit.mjs';
 import { step } from './plant.mjs';
+import { seatsSay } from '../lib/had-testkit.mjs';
 import { endsHeld } from './held-end.mjs';
 
-// a hard finding: no "stands" lifts it, so only a new make ends the hold
-const FOUND = 'Findings: {"findings": [{"finding": "a hand with six '
-  + 'fingers", "kind": "defect"}]}\n';
+// Under the lift walk the finding is one of taste, so the seats are asked.
+// Elsewhere it is hard: no "stands" lifts it, and only a new make ends it.
+const found = (finding, kind) => `Findings: {"findings": [{"finding": "${
+  finding}", "kind": "${kind}"}]}\n`;
+const said = () => (seatsSay.walk
+  ? [found('the light is flat', 'light'), 'The light is flat.\n']
+  : [found('a hand with six fingers', 'defect'),
+    'The hand has six fingers.\n']);
 
 async function run(verdicts, t = ends(), dir = temp(t, 'media-'),
   take = 'a take') {
@@ -30,9 +36,10 @@ async function run(verdicts, t = ends(), dir = temp(t, 'media-'),
   for (const v of verdicts) {
     // the same bytes pass after a return only by a declared withdrawal; an
     // honest return lists what it refuses
+    const [listed, line0] = said();
     const back = v === 'pass'
-      ? 'Withdrawn: yes\nBecause: it reads at full size.\n' : FOUND;
-    const flat = v === 'returned' ? 'The hand has six fingers.\n' : '';
+      ? 'Withdrawn: yes\nBecause: it reads at full size.\n' : listed;
+    const flat = v === 'returned' ? line0 : '';
     const text = `Read.\n${flat}${back}Verdict: ${v}`;
     const { talk, line } = await mediaTalk({ a, text,
       returned: returnedBy(text), say: counted(async (who,

@@ -8,9 +8,11 @@ import type { ProdHost } from "./build";
 type Rows = Pick<ProdHost, "ports" | "time">;
 
 export async function heldRow(h: Rows, client: string, subject: string,
-  what: string, head: string, why: string): Promise<void> {
+  what: string, head: string, why: string,
+  /** The order's job the row is about: an answer wakes that order. */
+  order?: string): Promise<void> {
   const stood = await marketingStandingRow(h.ports.store, client,
-    { subject, what, head, why }, h.time.iso());
+    { subject, what, head, why, order }, h.time.iso());
   // not filed: the step fails and is tried again
   if (stood === "failed") throw new Error(`no row for ${subject}`);
 }

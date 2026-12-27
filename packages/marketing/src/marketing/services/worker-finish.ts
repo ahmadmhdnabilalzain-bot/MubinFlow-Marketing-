@@ -52,12 +52,13 @@ const AUDITED = ["done", "awaiting-holder", "held", "refused", "expired"];
  * with nobody knowing. */
 const UNSENT = ["held", "refused", "expired"];
 
-async function unsentRow(c: MarketingWorkerCtx, a: MarketingAction,
-  code: string) {
-  if (!await marketingHeldAlarm(c.deps.store, a.client, `send ${a.id}`,
+export async function marketingUnsentRow(
+  store: MarketingWorkerDeps["store"], a: MarketingAction, code: string,
+  at: string) {
+  if (!await marketingHeldAlarm(store, a.client, `send ${a.id}`,
     "a post of yours", `A post was not sent at its date (${code}). Take `
     + "it up: put right what stopped it, or agree a new date with the "
-    + "client.", c.now, "run")) {
+    + "client.", at, "run")) {
     throw new Error(`action ${a.id}: not sent, and nobody was told`);
   }
 }
@@ -95,7 +96,7 @@ export async function marketingWorkerFinish(
       marketingWorkerWhom(code, e.persons));
   }
   if (!again && UNSENT.includes(e.outcome) && a.payload.type === "post") {
-    await unsentRow(c, a, code);
+    await marketingUnsentRow(c.deps.store, a, code, c.now);
   }
   return { ...base, outcome: e.outcome, ...(e.code ? { code: e.code } : {}) };
 }

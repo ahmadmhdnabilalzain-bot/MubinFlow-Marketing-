@@ -89,6 +89,7 @@ describe("the host command", () => {
       "worker", file], { encoding: "utf8", timeout: 60_000,
       env: { PATH: process.env["PATH"]!, ...PROD,
         DATABASE_URL: "postgres://nobody@127.0.0.1:1/none",
+        MF_JOBS_ROOT: tmpdir(),
         MARKETING_SECRETS_KEY: "ab".repeat(32) } });
     expect(r.status).toBe(2);
     expect(r.stderr).toContain(NO_PAY_KEYS);

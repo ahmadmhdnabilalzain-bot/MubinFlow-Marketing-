@@ -3,5 +3,5 @@
 // no seat: the seat checks stay in team/queue.ts.
 export { serviceRecords } from "./social-view-node";
 export {
-  finishItem, giveBack, listQueue, queueDetail, takeItem,
+  finishItem, giveBack, listQueue, queueDetail, releaseItem, takeItem,
 } from "@payroll/marketing-host-prod/team-queue";
