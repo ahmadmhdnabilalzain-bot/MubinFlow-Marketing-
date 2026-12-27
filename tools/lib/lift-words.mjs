@@ -2,7 +2,8 @@
 // row and how long its seats have been silent. It loads nothing, so the
 // one door for held rows can use it.
 
-/** The first asking of a seat and three by the clock. */
+/** The first asking of a seat and three by the clock: from then on the row
+ * is raised daily, and only a seat that gives nothing is still asked. */
 export const ASKS = 4;
 
 export const WAY_OUT = 'hand over a changed piece, or a person releases it '
@@ -20,7 +21,7 @@ const DAY = 86_400_000;
 export const refusedWhy = (talk) => `${whyRefused(talk.id)}${talk.notLifted
   ? `. Every fault stays, any of taste too: ${talk.notLifted}` : ''}`;
 
-/** Once the seats are no longer asked, the days since the first asking:
+/** Once a seat has been asked that often, the days since the first asking:
  * the row is raised for each, so it never goes quiet. */
 export function silentDays(talk) {
   const stopped = [talk.lifting?.own, talk.lifting?.second]

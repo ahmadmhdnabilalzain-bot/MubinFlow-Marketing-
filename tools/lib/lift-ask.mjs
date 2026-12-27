@@ -102,21 +102,29 @@ function judged(review, own, second) {
  * clock. -> the rows, or undefined while none is in. */
 async function kept(row, save, { seat, task, read, ask, now }) {
   if (row.rows) return row.rows;
-  // 10 min, 1 h, 6 h after the first: then the row stays and no one is asked
-  if (row.asked >= ASKS) return undefined;
+  // 10 min, 1 h, 6 h after the first, then every 6 h while the seat gives
+  // nothing; one that answers unreadably, or fails, is asked no more after
+  // ASKS askings
+  if (row.asked >= ASKS && !row.quiet) return undefined;
   if (row.since !== undefined
     && now() - row.since < dueAfter(row.asked - 1) * 60_000) return undefined;
   let rows;
+  let quiet = false;
   // an unreadable answer is asked once more, then left to the clock
   for (let n = 0; n < 2 && !rows; n += 1) {
     let answer;
-    try { answer = await ask(seat, task); } catch { answer = ''; }
+    let failed = false;
+    try { answer = await ask(seat, task); } catch (e) {
+      answer = '';
+      failed = !e.noAnswer;
+    }
     if (answer === LATER) return undefined;
+    quiet = !failed && !String(answer ?? '').trim();
     rows = read(answer);
   }
   if (rows) Object.assign(row, { rows, seat });
   else {
-    Object.assign(row, { seat, since: row.since ?? now(),
+    Object.assign(row, { seat, quiet, since: row.since ?? now(),
       asked: (row.asked ?? 0) + 1 });
   }
   await save?.();

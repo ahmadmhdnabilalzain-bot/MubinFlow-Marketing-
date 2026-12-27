@@ -10,6 +10,7 @@ import { test } from 'node:test';
 import { handOverProblems, runHandOvers } from './lib/hand-over.mjs';
 import { had, lifting, ruled } from './lib/had-testkit.mjs';
 import { clockHandOvers } from './lib/hand-over-clock.mjs';
+import { releaseFile } from './lib/talk-release.mjs';
 import { directorSignOff } from './lib/visual-flow-records.mjs';
 
 function order() {
@@ -133,25 +134,54 @@ test('silent, then answers: the clock asks, it lifts and no row stays',
     assert.equal(rows(file).length, 0);
   });
 
-test('silent for ever: one row, four askings, then nobody is asked',
+test('silent for ever: asked at 10 min, 1 h, 6 h, 12 h, 18 h; one row; a '
+  + "person's ruling stops it", async () => {
+  const file = order();
+  let asked = 0;
+  const silent = () => {
+    asked += 1;
+    return '';
+  };
+  await run(file, silent);
+  // the time since the first asking at each look, and whether it is due
+  let at = 0;
+  const look = async (minutes) => {
+    later(file, minutes - at);
+    at = minutes;
+    const before = asked;
+    await clockHandOvers(file, 'J-1', { ask: asks(silent) });
+    return asked - before;
+  };
+  for (const due of [10, 60, 360, 720, 1080, 1440]) {
+    assert.equal(await look(due - 1), 0, `not yet at ${due - 1} min`);
+    // two tries an asking
+    assert.equal(await look(due + 1), 2, `asked at ${due} min`);
+  }
+  assert.equal(rows(file).length, 1);
+  releaseFile(file, 'Use a new line.', 'account-manager');
+  const before = asked;
+  await look(at + 2880);
+  assert.equal(asked, before, 'no seat is asked after the ruling');
+});
+
+test('a seat that fails is asked three times more, then no more',
   async () => {
     const file = order();
     let asked = 0;
-    const silent = () => {
+    const fails = () => {
       asked += 1;
-      return '';
+      throw new Error('the run crashed');
     };
-    await run(file, silent);
+    await run(file, fails);
     for (const minutes of [11, 61, 361, 1500, 3000]) {
       later(file, minutes);
-      await clockHandOvers(file, 'J-1', { ask: asks(silent) });
+      await clockHandOvers(file, 'J-1', { ask: asks(fails) });
     }
-    // two tries an asking: the first, then 10 min, 1 h, 6 h
     assert.equal(asked, 8);
     assert.equal(rows(file).length, 1);
   });
 
-test('after the asks stop the row is told again each day, way out on it',
+test('after the fourth asking the row is told again each day, way out on it',
   async () => {
     const file = order();
     await run(file, () => '');
