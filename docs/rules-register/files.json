@@ -28677,6 +28677,21 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/changes.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// a part that could not be read is told by that name, ",
+    "never as taken"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/chat-words.ts",
    "rules": 3,
    "kinds": "all",

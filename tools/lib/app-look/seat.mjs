@@ -12,6 +12,7 @@ import { generateWith } from '../gen-loop-ports.mjs';
 import { loopConfig } from '../gen-loop-config.mjs';
 import { jsonOf } from '../gen-loop-record.mjs';
 import { withUsage } from '../usage.mjs';
+import { withOrderFile } from '../sector-bar-door.mjs';
 import { dirOf, sha } from './order.mjs';
 
 export const MAKER = 'graphic-designer';
@@ -72,7 +73,8 @@ export async function askSeat(ctx, spec) {
   const held = path.join(ctx.cacheDir, `${spec.step}-${keyOf(ctx, spec)}.txt`);
   if (fs.existsSync(held)) return fs.readFileSync(held, 'utf8');
   ctx.log(`call ${spec.step} (${spec.role})`);
-  const text = await (spec.judging ? judge : make)(ctx, spec, held);
+  const text = await withOrderFile(ctx.file, () => (spec.judging ? judge
+    : make)(ctx, spec, held));
   fs.mkdirSync(ctx.cacheDir, { recursive: true });
   try { spec.check?.(text); } catch (e) {
     writeAtomic(`${held}.refused`, text);

@@ -58,10 +58,19 @@ export default async function probe() {
   await assert.rejects(closeReturns(lost, {}, artifact, signed('recorded')),
     /run failed/);
   assert.equal(lost.order.talks[0].state, 'answered');
+  // the reviewer is back: the same command ends the talk it left open
+  lost.seat = counted(seat((task) => verdicts(task, true)));
+  await closeReturns(lost, {}, artifact, signed('recorded'));
+  assert.equal(lost.order.talks[0].state, 'confirmed');
   const never = await answered((task) => verdicts(task, false));
   await step(() => closeReturns(never, {}, artifact, signed('recorded')),
     () => siteTalkProblems(never.order, artifact).join('; '), SAME);
   await writerStep(never, artifact);
+  // the work is right: the run after it simply goes on
+  if (process.env.TALK_PLANT === 'fresh') {
+    await closeReturns(never, {}, artifact, signed('recorded'));
+    assert.deepEqual(siteTalkProblems(never.order, artifact), []);
+  }
   return { block, confirmed: good.order.talks[0],
     third: never.order.talks[0] };
 }
