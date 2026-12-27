@@ -12,7 +12,8 @@ import { type AdsPlan, type AdsPlatform, type AdsTotals } from "./ads-ports";
 import { want } from "./ads-switch";
 import { retire } from "./ads-order-build";
 
-export type AdsGo = "next" | "wait";
+/** `held`: our side waits, not the client. */
+export type AdsGo = "next" | "wait" | "held";
 
 /** An ad account that is not the client's own (WLA-07). */
 export class StrangerAccount extends Error {

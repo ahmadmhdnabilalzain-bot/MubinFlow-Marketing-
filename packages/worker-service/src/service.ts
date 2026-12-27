@@ -10,6 +10,7 @@ import { joinedJobs } from "./joined";
 import { idFrom, logError } from "./error-log";
 import { idle } from "./idle";
 import { tellUnstarted } from "./order-begun";
+import { orderNet } from "./order-net";
 import { runJobs, type JobRan } from "./jobs";
 import type { ServiceRecords } from "./records";
 import {
@@ -24,6 +25,9 @@ import { spendGates, type WalkGate } from "./spend-gate";
 import { serviceSettings, type ServiceSettings } from "./settings";
 import { statusKeeper } from "./status";
 import type { JobPorts, ServiceHost } from "./types";
+import {
+  marketingKeptAll, marketingUnreadTell,
+} from "@payroll/marketing/marketing";
 import { clientReads, WALK } from "./client-unread";
 import {
   periodOf, readWork, runsIn, runsOn, type ClientWork,
@@ -97,8 +101,15 @@ export function createService(o: ServiceOptions) {
 
   async function walkOne(w: ClientWork, slots: Slots, p: number,
     report: TickReport, now: { at: string; date: string }) {
-    const today = (await runsOn(host.ports, w.client, now.date))
-      ?? settings.runsPerDay;
+    const today = await runsOn(host.ports, w.client, now.date);
+    // uncountable is not the day's limit: its own row tells the manager
+    if (today === null) {
+      const store = host.ports.store;
+      await marketingKeptAll(store, w.client, "agent-run");
+      await marketingUnreadTell(store, w.client, now.at);
+      report.waiting.push({ client: w.client, why: "runs-unread" });
+      return;
+    }
     const left = settings.runsPerDay - today;
     if (left <= 0) {
       report.waiting.push({ client: w.client, why: "daily-runs" });
@@ -230,6 +241,9 @@ export function createService(o: ServiceOptions) {
     for (const j of ran) report.jobs.push({ ...j, client });
     // after the machines had their turn: what none of them began
     await tellUnstarted(host.ports.store, records, client, now.at);
+    // and what none of them moves and nobody is asked about
+    await orderNet({ host, ports: jobs, records, settings, owner }, client,
+      now.at);
     await o.timed?.(client, now.at).catch((x) => {
       logError(x, { correlationId: idFrom(client, "timed", now.at),
         client, job: "timed", ts: now.at });

@@ -24,7 +24,7 @@ export async function heldBeforeQueue(r: Run, x: ContentPiece):
     why = await postHolds(r.e, { client: r.client, order: r.order,
       piece: x.id, platform: x.platform, words: x.caption,
       fingerprint: x.fingerprint, how: r.s.approvals[x.id]!.how, at: r.at,
-      films: filmsOf(x.media) });
+      films: filmsOf(x.media, x.theirs) });
   } catch {
     return true; // a read failed: judged again at the next tick
   }

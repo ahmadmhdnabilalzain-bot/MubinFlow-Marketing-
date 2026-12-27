@@ -66,3 +66,21 @@ export async function marketingFilmWatched(r: Reads, client: string,
     && marketingIsFile(w.file, file));
   return l.ok && l.records.length > 0;
 }
+
+/** True where someone passed exactly these bytes, named by their
+ * SHA-256: a film sent from outside the store. */
+export async function marketingSentWatched(r: Reads, client: string,
+  sha: string): Promise<boolean> {
+  const l = await r.list(client, "film-watch",
+    (w) => w.file === sha && w.verdict === "goes-on");
+  return l.ok && l.records.length > 0;
+}
+
+/** True where our team turned this file down: it never goes out, whatever
+ * anyone else says of it. Unread counts as refused. */
+export async function marketingFilmRefused(r: Reads, client: string,
+  file: string): Promise<boolean> {
+  const l = await r.list(client, "film-watch",
+    (w) => w.verdict === "not-good" && marketingIsFile(w.file, file));
+  return !l.ok || l.records.length > 0;
+}
