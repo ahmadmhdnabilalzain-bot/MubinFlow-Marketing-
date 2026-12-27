@@ -14,7 +14,9 @@ import { describe, expect, it } from "vitest";
 import { CLIENT, m2aRig } from
   "../../marketing/tests/marketing/services/m2a-kit";
 import { planHeld } from "../src/plan-held";
-import { servicesOrRow } from "../src/services-held";
+import {
+  servicesOrRow, servicesRowsOver,
+} from "../src/services-held";
 import { tellRowsAtPerson } from "../src/team-notice";
 
 const C = CLIENT;
@@ -82,4 +84,26 @@ describe("words do not end a fault's row", () => {
       expect(marketingRowAtPerson(a, day(10))).toBe(true);
       expect(told).toBe(1);
     });
+});
+
+describe("a services row ends with its task", () => {
+  const open = async (store: any) => {
+    const got = await store.get(C, "alarm", "talk-held/services t1");
+    return got.ok && got.record.closedAt === undefined;
+  };
+  const after = async (task: object | undefined) => {
+    const store = marketingMemoryStore();
+    await RAISERS["services t1"](store, day(0));
+    await servicesRowsOver({ ...store, get: async (c: string, k: never,
+      id: string) => k !== "task" ? store.get(c, k, id) : task
+      ? { ok: true, record: task, version: 1 }
+      : { ok: false, code: "not-found" } } as never, C, day(1));
+    return open(store);
+  };
+  it.each(["cancelled", "delivered", "signed-off"])("closes when %s",
+    async (state) => expect(await after({ state })).toBe(false));
+  it("closes when the task is gone", async () =>
+    expect(await after(undefined)).toBe(false));
+  it.each(["queued", "in-progress", "blocked"])("stands while %s",
+    async (state) => expect(await after({ state })).toBe(true));
 });
