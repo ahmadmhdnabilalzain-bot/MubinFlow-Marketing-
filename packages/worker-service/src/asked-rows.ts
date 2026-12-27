@@ -22,45 +22,45 @@ const asksOf = (ports: ServicePorts, client: string) =>
 
 /** One inbox line to the client owner, made once for each `key`. */
 async function tell(ports: ServicePorts, client: string,
-  ask: MarketingAsk, key: string): Promise<void> {
+  question: MarketingAsk, key: string): Promise<void> {
   const sw = await ports.store.get(client, "switch", client);
   if (!sw.ok) return;
   await ports.notify.put(client, { to: { kind: "user",
     userId: sw.record.changedBy.userId, role: "client-owner" },
-  kind: "to-read", refersTo: [ask.id], idempotencyKey: key });
+  kind: "to-read", refersTo: [question.id], idempotencyKey: key });
 }
 
 /** Nothing is told before the account manager's words are there. */
 async function remind(ports: ServicePorts, client: string,
-  ask: MarketingAsk, now: string): Promise<void> {
-  if (!ask.say) return;
-  await tell(ports, client, ask, `asked-${ask.id}`);
-  const hours = (Date.parse(now) - Date.parse(ask.say.at)) / HOUR;
+  question: MarketingAsk, now: string): Promise<void> {
+  if (!question.say) return;
+  await tell(ports, client, question, `asked-${question.id}`);
+  const hours = (Date.parse(now) - Date.parse(question.say.at)) / HOUR;
   if (hours >= MARKETING_REMINDER_HOURS) {
-    await tell(ports, client, ask, `remind-${ask.id}`);
+    await tell(ports, client, question, `remind-${question.id}`);
   }
 }
 
 /** The team's row of one question, and the answer a person ended it
  * with. */
 async function file(ports: ServicePorts, records: ServiceRecords,
-  client: string, ask: MarketingAsk, now: string): Promise<void> {
-  const key = `${client}/asked/${ask.id}`;
+  client: string, question: MarketingAsk, now: string): Promise<void> {
+  const key = `${client}/asked/${question.id}`;
   const row = await records.get<Row>("senior-queue", key);
-  if (row?.status !== "open" || row.reasons[0] !== ask.words) {
+  if (row?.status !== "open" || row.reasons[0] !== question.words) {
     await records.put("senior-queue", key, { client,
-      order: ask.job ?? "-", seat: "account-manager", kind: "agent-asks",
-      status: "open", at: now, reasons: [ask.words],
+      order: question.job ?? "-", seat: "account-manager", kind: "agent-asks",
+      status: "open", at: now, reasons: [question.words],
       by: { kind: "system", id: "asked-rows" } });
     return;
   }
   const work = await records.get<{ of: string; done?: { note: string } }>(
     "senior-queue-work", key);
   if (work?.of !== row.at || !work.done) return;
-  if (ask.failed) {
-    await marketingAskGoOn(ports.store, client, ask.id, now);
+  if (question.failed) {
+    await marketingAskGoOn(ports.store, client, question.id, now);
   } else {
-    await marketingAskAnswer(ports.store, client, ask.id, work.done.note);
+    await marketingAskAnswer(ports.store, client, question.id, work.done.note);
   }
 }
 
@@ -82,11 +82,11 @@ export async function askedRows(ports: ServicePorts,
   records: ServiceRecords, client: string, now: string): Promise<void> {
   // an unread store closes nothing
   await marketingAskClose(ports.store, client).catch(() => false);
-  for (const ask of await asksOf(ports, client) ?? []) {
-    const hours = (Date.parse(now) - Date.parse(ask.at)) / HOUR;
-    if (ask.to === "client") await remind(ports, client, ask, now);
-    if (ask.to === "team" || hours >= MARKETING_FIRST_WINDOW_HOURS) {
-      await file(ports, records, client, ask, now);
+  for (const question of await asksOf(ports, client) ?? []) {
+    const hours = (Date.parse(now) - Date.parse(question.at)) / HOUR;
+    if (question.to === "client") await remind(ports, client, question, now);
+    if (question.to === "team" || hours >= MARKETING_FIRST_WINDOW_HOURS) {
+      await file(ports, records, client, question, now);
     }
   }
   await closeAnswered(ports, records, client);

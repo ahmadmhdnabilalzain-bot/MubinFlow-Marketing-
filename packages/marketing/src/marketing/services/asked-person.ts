@@ -36,7 +36,11 @@ async function stored(env: MarketingToolEnv, i: MarketingEscalateInput,
   to: MarketingAsk["to"], now: string): Promise<Stored | null> {
   const { run, ports } = env;
   const words = i.summary.trim().replace(/\s+/g, " ").toLowerCase();
-  for (let n = 1; ; n += 1) {
+  const had = await ports.store.list(run.client, "task", (t) =>
+    marketingAskTask(t) && marketingAskers(t).includes(run.task.id));
+  if (!had.ok) return null;
+  // every id already taken is one of those rows: one more is always free
+  for (let n = 1; n <= had.records.length + 1; n += 1) {
     // about another document or version it is another question
     const id = marketingKeyedId("asked", run.client, run.agent,
       run.task.id, words,
@@ -56,6 +60,7 @@ async function stored(env: MarketingToolEnv, i: MarketingEscalateInput,
     const got = r as unknown as { full: boolean; answer?: string };
     if (!got.full) return { id, ...(got.answer ? { answer: got.answer } : {}) };
   }
+  return null;
 }
 
 /** The task asks its own question again: it has the answer while the
@@ -93,16 +98,18 @@ export async function marketingAskBlocked(tx: Tx, task: MarketingTask,
     const said = marketingAskSaid(row, given);
     if (!task.todo.includes(said)) return marketingOk({ goesOn: said });
   }
-  for (let n = 1; ; n += 1) {
+  // every id already taken is one of `rows`: one more is always free
+  for (let n = 1; n <= rows.length + 1; n += 1) {
     const id = marketingKeyedId("asked-blocked", task.client, task.id,
       note, String(n));
-    const w = await tx.create(task.client, "task", rowOf(task, id, "team",
+    const w = await tx.create(task.client, "task", rowOf(task, id, "blocked",
       "blocked", note, now, []));
     if (w.ok) return marketingOk({ goesOn: false });
     if (w.code !== "exists") {
       return marketingRefuse("store-failed", w.message);
     }
   }
+  return marketingRefuse("store-failed", "no free row id");
 }
 
 /** `escalate` to a person: the row, then what brings a person to it,

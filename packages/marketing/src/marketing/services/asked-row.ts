@@ -15,16 +15,17 @@ export type MarketingAsk = { id: string; agent: string; job?: string;
   /** The answer came and the work on it failed: a go-on is asked. */
   failed?: true };
 
-const ASK = /^ask-(client|team|failed)-/;
+/** The row's kind, a code in its key: who answers, or how it was made. */
+const KINDS = ["client", "team", "failed", "blocked"];
+const kindOf = (key = "") => key.startsWith("ask-")
+  ? key.split("-")[1]! : "";
 const ANSWERED = "\nThe answer ";
 const CARRY = " Carry on from it";
-const BLOCKED = /^Asked a person for task [^(]+ \(blocked\): /;
 const ENDED = ["done", "cancelled"];
 const FAILED = "Your answer arrived, the work on it failed: ";
 export const marketingAskTask = (t: MarketingTask) =>
-  t.artifact === "escalation" && ASK.test(t.key ?? "");
-export const marketingAskKind = (t: MarketingTask) =>
-  ASK.exec(t.key!)![1]!;
+  t.artifact === "escalation" && KINDS.includes(kindOf(t.key));
+export const marketingAskKind = (t: MarketingTask) => kindOf(t.key);
 export const marketingAskRowKey = (kind: string, id: string) =>
   `ask-${kind}-${id.slice(0, 36)}`;
 /** The answer kept with the question, or null while there is none. */
@@ -53,7 +54,7 @@ async function askOf(store: MarketingStoreOps, t: MarketingTask):
     words: (kind === "failed" ? FAILED : "") + marketingAskWords(t),
     ...(t.jobNumber === undefined ? {} : { job: t.jobNumber }) };
   if (kind === "failed") return { ...base, to: "team", failed: true };
-  if (kind === "team") return { ...base, to: "team" };
+  if (kind !== "client") return { ...base, to: "team" };
   const say = await marketingAskedSay(store, t.client, t.id);
   return say === "kept-back" ? { ...base, to: "team" }
     : { ...base, to: "client", ...(say ? { say } : {}) };
@@ -171,7 +172,8 @@ export async function marketingAskClose(store: MarketingStore,
   client: string): Promise<boolean> {
   const r = await store.transaction(client, async (tx) => {
     const l = await tx.list(client, "task", (t) => marketingAskTask(t)
-      && t.state === "waiting-for-person" && BLOCKED.test(t.todo));
+      && t.state === "waiting-for-person"
+      && marketingAskKind(t) === "blocked");
     if (!l.ok) return marketingRefuse("store-failed", l.message);
     for (const { record: row } of l.records) {
       const who = await tx.get(client, "task", marketingAskers(row)[0]!);
