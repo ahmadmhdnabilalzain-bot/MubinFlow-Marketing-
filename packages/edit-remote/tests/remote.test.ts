@@ -192,3 +192,31 @@ describe("the remote Blender engine, two runs at once", () => {
       .toHaveLength(1);
   });
 });
+
+describe("the remote Blender engine pays once for one content", () => {
+  const pods = (seen: Seen) =>
+    seen.calls.filter((c) => c === "POST /v2/pods").length;
+
+  it("answers a repeat from the film kept in its work folder",
+    async () => {
+      const env = await fakeEnv();
+      const { seen, http } = rig(env, true);
+      const jobs = fs.mkdtempSync(path.join(dir, "paid-"));
+      const work = path.join(dir, "again");
+      const run = async (t: ReturnType<typeof timeline>) =>
+        (await engine(env, http, { jobs })).render(t,
+          { base: "/", work, mode: "final" });
+      const first: any = await run(timeline());
+      // a caller may change the film it was given: the kept one is served
+      fs.writeFileSync(first.file, "changed by the caller");
+      const second: any = await run(timeline());
+      expect(second.ok).toBe(true);
+      expect(second.measures.sha256).toBe(first.measures.sha256);
+      expect(second.report.remote.costUsd).toBe(0);
+      expect(pods(seen)).toBe(1);
+      const other = timeline();
+      other.canvas.width = 640;
+      await run(other);
+      expect(pods(seen)).toBe(2);
+    });
+});

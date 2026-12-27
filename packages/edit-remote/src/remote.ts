@@ -21,6 +21,7 @@ import { KIND, reapPods } from "./open-pods";
 import { cleared, collect, refuse, waitFor, workKey, type Ctx, type Done }
   from "./collect";
 import { again, fetchResults, finish, type Ran } from "./results";
+import { keep, kept } from "./kept";
 import { costOf, PodMayRun, startPod, terminatePod,
   type Gpu }
   from "./runpod";
@@ -74,8 +75,13 @@ async function render(t: Timeline, ro: RenderOptions, o: RemoteOptions,
   const draft = ro.mode === "draft";
   const stills = ro.mode === "stills" ? (ro.times ?? []).map((s) =>
     Math.min(totalFrames(t), Math.round(s * t.canvas.fps) + 1)) : [];
-  const ran = await onPod(t, ro, o, ctx, { draft, stills });
+  const key = workKey(t, o, ctx, { draft, stills });
+  // where nothing is recorded (a stand-in), nothing is kept either
+  const paid = !!o.jobs || !o.http;
+  const had = paid ? kept(ro.work, key) : null;
+  const ran = had ?? await onPod(t, ro, o, ctx, { draft, stills });
   if (!ran.ok) return ran;
+  if (paid && !had) keep(ro.work, key, ran);
   return finish(t, ro, ran, { draft, stills, info });
 }
 
