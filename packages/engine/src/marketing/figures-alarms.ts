@@ -53,11 +53,15 @@ export function marketingAnswerBy(raisedAt: string): string {
 export const marketingRowOpen = (a: MarketingAlarm) =>
   a.closedAt === undefined;
 
+/** Rows only the thing they name ends: the records, the set-up, the chat. */
+const STANDS_UNTIL_MENDED = /^(setup|lost|chat|order-file) /;
+
 /** A held row words do not finish: a budget's needs its figure, a
- * client's row its answer. */
+ * client's row its answer, a fault its mending. */
 const wordsEndNothing = (a: MarketingAlarm) => a.agreedAed !== undefined
-  || (a.kind === "talk-held" && a.shelf === "client-words"
-    && !/^(maker|ceiling) /.test(a.subject));
+  || (a.kind === "talk-held" && ((a.shelf === "client-words"
+    && !/^(maker|ceiling) /.test(a.subject))
+    || STANDS_UNTIL_MENDED.test(a.subject)));
 
 /** Whether the row still waits for someone. On a held row the account
  * manager's words alone end nothing (a figures alarm is answered by its
