@@ -3,6 +3,7 @@
 // meant goes back to the Arabic seat and through the Arabic gate, until
 // the copywriter confirms. No copy is delivered before that, first time
 // or on a return.
+import { liftSeat } from './talk-seats.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { keptJson } from './needed-file.mjs';
@@ -15,6 +16,8 @@ import { LEGAL } from './site-facts.mjs';
 import { gateGroups, splitPage } from './site-gate-lines.mjs';
 import { keyOf, seatRepaired } from './site-seat.mjs';
 import { atHome } from './talk-home.mjs';
+import { renewPlace } from './sent-back.mjs';
+import { stillHolds } from './talk-state.mjs';
 import { RULE_ASK, settle, talkProblems, unsettled }
   from './talks.mjs';
 import { onNewWork } from './talk-ruling.mjs';
@@ -145,7 +148,25 @@ function talkOf(run) {
     }, { free: true }),
     // a side that says nothing is filed so, and its row can be released
     have: (who, t) => quiet(() => answered(ctx, f, who, 'have',
-      `--- the ruling ---\n${t.answer}`)) };
+      `--- the ruling ---\n${t.answer}`)),
+    lift: liftSeat(async (role, task) => JSON.stringify(await seatRepaired(
+      ctx, { role, step: `arabic-talk-lift-${role}`, facts: f, task,
+        system: '' }, () => []))) };
+}
+
+/** Each other kept talk of this step, filed again where `close` changes
+ * it: a confirmed reading replaces the copy sent back before it, and a
+ * refused one takes over its row. */
+function others(ctx, mine, close) {
+  for (const name of fs.readdirSync(ctx.cacheDir)) {
+    if (!/^talk-arabic-.*\.json$/.test(name) || name === mine) continue;
+    const at = path.join(ctx.cacheDir, name);
+    const kept = keptJson(at, 'kept Arabic talk record',
+      { dir: ctx.cacheDir });
+    if (kept?.talks && close(kept.talks)) {
+      writeAtomic(at, `${JSON.stringify(kept, null, 2)}\n`);
+    }
+  }
 }
 
 /** `body` with its Arabic confirmed by the writer; with `was`, the
@@ -172,7 +193,14 @@ export async function confirmArabic(ctx, f, body, was) {
     const done = await settle(kept.talks, talkOf({ ctx, f, kept, save, key,
       first, body: next }));
     if (unsettled(done)) throw new Error('the Arabic talk holds');
+    // a clean pass: no older talk of the step keeps a row
+    others(ctx, path.basename(file), (talks) => renewPlace(talks,
+      () => true, done.id, ctx.file, undefined, true));
   } catch (e) {
+    for (const t of stillHolds(kept.talks)) {
+      others(ctx, path.basename(file), (talks) => renewPlace(talks,
+        () => true, t.id, ctx.file));
+    }
     const held = talkProblems(kept.talks).join('; ');
     throw new Error(`${e.message}; ${held}`, { cause: e });
   }

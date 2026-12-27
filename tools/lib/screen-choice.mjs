@@ -7,6 +7,7 @@
 // next choice, and only the checker confirms; after three the manager
 // rules. The director takes the reading, or asks again
 // (org/talk-channels.json).
+import { keptRefused } from './lift-gate.mjs';
 import { alike, ruledWork } from './talk-baseline.mjs';
 import { ruledStop, upSeats } from './judge-talk.mjs';
 import { filedAs } from './talk-seats.mjs';
@@ -71,7 +72,8 @@ const checkId = (name) => `screen-check/${name}`;
 /** The manager's ruling to go on over a reading not passed. */
 const passedByRuling = (talks, name) => list(talks).some((t) =>
   t.id === checkId(name) && t.state === 'confirmed'
-  && t.turns.some((x) => x.kind === 'ruling') && !ruledStop(t))
+  && t.turns.some((x) => x.kind === 'ruling') && !ruledStop(t)
+  && !keptRefused(t))
   && !list(talks).some((t) => t.id === `screen-choice/${name}`
     && ruledStop(t));
 

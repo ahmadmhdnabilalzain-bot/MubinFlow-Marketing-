@@ -2,6 +2,7 @@
 // designed (LEDGER 4zh): three truly different ideas in plain words,
 // each with one line on why it would catch their buyer, and the one we
 // would pick. The client taps one or says what they would rather.
+import { keptRefused, whyRefused } from './lift-gate.mjs';
 import { gateClientText } from './owner-terms-gate.mjs';
 import { bossTalk, received } from './talk-seat.mjs';
 import { unfinished } from './talk-unfinished.mjs';
@@ -78,7 +79,8 @@ export async function makeDirections({ ask, model, brief, say, talks = [],
   const keep = (g) => file.put({ key, got: g });
   // a late yes goes on with the same three, unless the ruling is against
   const last = talks.findLast((t) => t.id.startsWith('direction/campaign#'));
-  if (had && closed === 'closed' && last.stands !== false) {
+  if (had && closed === 'closed' && last.stands !== false
+    && !keptRefused(last, { dir, job: order })) {
     file.drop();
     return had;
   }
@@ -94,7 +96,8 @@ export async function makeDirections({ ask, model, brief, say, talks = [],
         got = await three(`\nThe writer asks: ${q}`);
         keep(got);
       } });
-    const [open] = talkProblems([talk]);
+    const [open] = keptRefused(talk, { dir, job: order })
+      ? [whyRefused(talk.id)] : talkProblems([talk]);
     if (open) throw new Error(`the campaign is not taken on: ${open}`);
   } finally {
     if (order) await owed();

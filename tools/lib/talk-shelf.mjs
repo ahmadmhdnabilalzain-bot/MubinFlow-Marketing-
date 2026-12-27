@@ -17,6 +17,7 @@ import { HAVE_ASK, haveOf, keepJson, readKept }
   from './talks.mjs';
 import { RULE_ASK, ruleOf } from './talks.mjs';
 import { TAKE_ASK, workOf } from './talk-take.mjs';
+import { liftSeat } from './talk-seats.mjs';
 import { orderOf } from './ruled-order.mjs';
 
 /** One file a key, made only by the first who asks, over processes. They
@@ -180,6 +181,7 @@ export function judgeSeats({ job, ask, models, service }) {
   // the take is work; every other ask is a talk's own question
   const call = (t, ...a) => asTalk(() => seat(...a), t);
   const seats = {
+    lift: (t, o) => liftSeat((...q) => call(t, ...q))(t, o),
     // words without the flag are no ruling, and are not silence either:
     // the engine counts them and asks once more
     rule: async (t) => {
@@ -237,6 +239,7 @@ export const askAgain = (job, seats) => async (t, at) => {
   try {
     await unfinished({ talks, order: job, matter: t.id,
       of: (x) => x.id === t.id, rule: seats.rule, have: seats.have,
+      lift: seats.lift,
       on: { approvals: [] }, at: () => at });
   } catch (e) {
     if (e.name !== 'TalkHeld') throw e;
