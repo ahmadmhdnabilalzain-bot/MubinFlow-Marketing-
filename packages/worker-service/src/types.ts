@@ -61,6 +61,8 @@ export type JobResult =
 /** One open held row of a tool's run (tools/lib/held-row.mjs). */
 export type HeldRow = { order: string | null; matter: string; why: string;
   at: string; clock?: boolean;
+  /** A talk's own row names its talk; `makes` and `gone` rows buy. */
+  talk?: string; makes?: string; gone?: string[];
   /** How often its matter went up past a silent manager. */
   handUp?: number;
   /** Where not the account manager: a manager with nobody above. */

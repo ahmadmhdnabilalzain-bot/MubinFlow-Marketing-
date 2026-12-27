@@ -112,7 +112,10 @@ const ANSWER_HELD = 600;
 
 /** A row of a held piece or comment: only a declared reply decides it. */
 export const marketingDeclaredRow = (subject: string) =>
-  / (wish-judge|comment-sort|set-face)\//.test(subject);
+  / (wish-judge|comment-sort|set-face|part-missing)\//.test(subject);
+
+/** A piece held for a part that was never made: goOn makes it again. */
+const partRow = (subject: string) => / part-missing\//.test(subject);
 
 /** Records an answer on an alarm: once, but for a declared reply. */
 export async function marketingAnswerAlarm(store: MarketingStoreOps,
@@ -138,10 +141,14 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
   const { settled, goOn, ...answer } = a;
   const maker = got.record.subject.startsWith("maker ");
   const two = marketingHeldByTwo(got.record.subject);
-  // a job folder's row holds work too: only `goOn` releases it
-  const listed = subject.startsWith("list ");
+  // a job folder's row holds work too, and so does an order's row unless
+  // it is known to buy nothing: only `goOn` releases either; a website
+  // round's row has its own answers
+  const listed = subject.startsWith("list ") || (subject.startsWith("run ")
+    && !declared && !got.record.byWords && !marketingRoundRow(subject));
+  const part = partRow(got.record.subject);
   const stopped = got.record.subject.startsWith(MARKETING_HELD);
-  if (goOn && (settled || !(two || stopped || listed
+  if (goOn && (settled || !(two || stopped || listed || part
     || got.record.subject.startsWith("sent back ")))) {
     return { ok: false, why: "goOn is for a held row, and not with "
       + "settled; nothing was recorded" };
@@ -169,7 +176,7 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
         : "close the row, work waits for the next period")
       + "); nothing was recorded" };
   }
-  if (settled && !marketingClosedByHand(got.record.subject)) {
+  if (settled && !part && !marketingClosedByHand(got.record.subject)) {
     return { ok: false, why: "this row closes by itself: answer without "
       + "settled; nothing was recorded" };
   }
@@ -184,7 +191,7 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
   }
   const unfit = a.forClient && marketingReasonUnfit(a.forClient);
   if (unfit) return { ok: false, why: unfit };
-  if (declared && a.reply === undefined) {
+  if (declared && a.reply === undefined && !(part && (goOn || settled))) {
     const w = await store.replace(client, "alarm", { ...got.record,
       noted: [...got.record.noted ?? [], { by, at, words: a.words }] },
     got.version);
@@ -255,7 +262,9 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     ...(takenBack ? {} : { ...closedAt && { closedAt },
       ...closedWhy && { closedWhy } }),
     answer: { by, at, ...answer },
-    ...(closes ? { closedAt: at } : {}) }, got.version);
+    ...(closes ? { closedAt: at,
+      ...(settled && part && { closedWhy: "settled" }) } : {}) },
+    got.version);
   if (!w.ok) return { ok: false, why: "the alarm changed" };
   if (reply && kind === "talk-held") await release();
   // recorded first, so it is placed once; both doors come through here
