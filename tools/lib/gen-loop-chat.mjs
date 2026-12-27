@@ -199,9 +199,10 @@ export function chatAsk(ask, o = {}) {
     stillHeld(book);
     // a request that names its channel is not also named as own work
     const own = (work) => (a.channel ? {} : { work });
-    // a ruled talk still open holds the reply already bought
-    const last = book.talks.at(-1);
-    const had = last?.ruler && unsettled(last) ? book.last() : null;
+    // a talk still open holds the reply already bought: the same message
+    // again, or the clock, buys no new one; only the checker is asked
+    const open = book.talks.length && unsettled(book.talks.at(-1));
+    const had = open ? book.last() : null;
     let r = had?.r ?? await ask({ ...own("draft"), ...a,
       model: cfg.models.draft, task: base });
     let paid = had ? 0 : r.costUsd ?? 0;
@@ -222,6 +223,7 @@ export function chatAsk(ask, o = {}) {
       book.keep({ r, adj, reviewed });
     };
     if (!had && adj.length > 0) await mend(adj);
+    if (!had) book.keep({ r, adj, reviewed });
     const talk = () => ({ ctx, cfg, book, reply: r.text, words: r.text,
       say: talkSay(o, ctx, cost), adjust: async (what) => {
         await mend([{ what, where: "answer", rule: "the review talk" }]);
