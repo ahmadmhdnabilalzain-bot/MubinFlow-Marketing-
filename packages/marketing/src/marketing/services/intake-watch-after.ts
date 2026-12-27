@@ -7,6 +7,7 @@
 // a line is bought once, a seat that gave nothing is asked again on the
 // common clock, and one talk's fault stops no other. A hand-over with no
 // ruling to take is woken from here too (intake-watch-late.ts).
+import { marketingApart } from "./record-apart";
 import { marketingSpoken } from "@payroll/contract";
 import {
   MARKETING_TALK_ROUNDS, type MarketingIntakeChatState,
@@ -51,21 +52,24 @@ export async function marketingWatchAfter(env: Env,
   const all = await env.store.operatorViewClientIds();
   if (!all.ok) throw new Error(all.message);
   for (const client of all.clients) {
-    const l = await env.store.list(client, "consult", (c) =>
-      c.channel === "intake-watch" && marketingTalkDue(c));
-    if (!l.ok) throw new Error(l.message);
-    for (const r of l.records) {
-      const talk = r.record;
-      if (!marketingWatchDue(talk, env.now())) continue;
-      try {
-        const got = await step(env, ports, { talk, version: r.version });
-        if (got) out[got] += 1;
-      } catch (e) {
-        out.failed += 1;
-        await failed(env, talk, e);
+    await marketingApart({ ...env, holder: client }, client,
+      { kind: "watch", id: client }, async () => {
+      const l = await env.store.list(client, "consult", (c) =>
+        c.channel === "intake-watch" && marketingTalkDue(c));
+      if (!l.ok) throw new Error(l.message);
+      for (const r of l.records) {
+        const talk = r.record;
+        if (!marketingWatchDue(talk, env.now())) continue;
+        try {
+          const got = await step(env, ports, { talk, version: r.version });
+          if (got) out[got] += 1;
+        } catch (e) {
+          out.failed += 1;
+          await failed(env, talk, e);
+        }
       }
-    }
-    await marketingWatchLate(env, ports, client, out);
+      await marketingWatchLate(env, ports, client, out);
+      });
   }
   return out;
 }

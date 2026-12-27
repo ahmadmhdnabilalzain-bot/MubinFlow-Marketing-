@@ -45,16 +45,14 @@ const alive = (pid) => {
 };
 
 test('a hung seat is killed with what it started, and is no answer',
-  async () => {
+  { timeout: 60_000 }, async () => {
     const pid = path.join(root(), 'pid');
-    useQuietLimit(500);
-    await assert.rejects(ask(`sleep 30 & echo $! > ${pid}; wait`),
+    useQuietLimit(5000);
+    await assert.rejects(ask(`sleep 600 & echo $! > ${pid}; wait`),
       (e) => e.noAnswer === true && /no output/.test(e.message));
     const child = Number(fs.readFileSync(pid, 'utf8'));
-    for (let i = 0; i < 100 && alive(child); i += 1) {
-      await new Promise((r) => setImmediate(r));
-    }
-    assert.equal(alive(child), false, 'its own child still runs');
+    // waits for the fact; a child that outlives the minute was not killed
+    while (alive(child)) await new Promise((r) => setTimeout(r, 20));
   });
 
 test('an empty answer is no answer', async () => {

@@ -119,11 +119,19 @@ test('preflight lists every call and a worst case of three rounds', () => {
     p.oneRoundUsd * 3e3));
 });
 
+// the command opens a store beside the order it is given: a copy's
+const filed = () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cr-order-'));
+  const file = path.join(dir, 'order.json');
+  fs.copyFileSync(path.join(ROOT, 'jobs/mubinflow-ae-site/order.json'), file);
+  return file;
+};
+
 const cli = (...a) => {
   try {
     return execFileSync(process.execPath, ['tools/visual-flow.mjs',
-      'cards', 'jobs/mubinflow-ae-site/order.json', ...a],
-    // the repo's order is read; what the run files goes to a temp folder
+      'cards', filed(), ...a],
+    // a copy of our order is read; what the run files goes to a temp folder
     { cwd: ROOT, encoding: 'utf8', env: { ...process.env,
       MF_JOBS_ROOT: jobsRoot() } });
   } catch (e) { return String(e.stdout); }

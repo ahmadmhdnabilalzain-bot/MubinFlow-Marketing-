@@ -120,21 +120,34 @@ export async function monitor(r: Run): Promise<"next" | "wait"> {
 }
 
 /** The period's report, once, 48 hours after its last day ended (Gulf
- * midnight). The client chose the period: a start and a number of days. */
+ * midnight). The client chose the period: a start and a number of days.
+ * A post that went out after it (one we held) is reported 48 hours after
+ * its own time. */
 export async function report(r: Run): Promise<void> {
   const { periodStart: start, periodDays: days } = r.cfg;
   const ends = Date.parse(`${start}T00:00:00+04:00`) + days * 864e5;
-  if (r.s.reports.includes(start) || !r.s.baseline
-    || Date.parse(r.at) < ends + 48 * HOUR) return;
-  const range = periodRange(start, days);
+  const first = !r.s.reports.includes(start);
+  if (first) r.s.reportAt = new Date(ends + 48 * HOUR).toISOString();
+  const late = first ? [] : Object.keys(r.s.sent).filter((id) =>
+    r.s.reported !== undefined && !r.s.reported.includes(id));
+  if (!first && late.length === 0) return;
+  const last = Math.max(ends - 864e5, ...late.map((id) =>
+    Date.parse(r.s.planned[id]!.publishAt)));
+  if (!r.s.baseline || Date.parse(r.at) < (first ? ends : last)
+    + 48 * HOUR) return;
+  const key = first ? start : `${start}/${late.join("-")}`;
+  const range = periodRange(start,
+    first ? days : Math.ceil((last - ends) / 864e5) + days);
   const now = await r.p.zernio.totals({ profileId: r.cfg.profileId,
     ...range });
   const d = change(r.s.baseline, now);
-  await r.e.records.put("schedule-report", `${r.client}/${r.order}/${start}`,
+  await r.e.records.put("schedule-report", `${r.client}/${r.order}/${key}`,
     { ...range, before: r.s.baseline, after: now, change: d.reach, at: r.at });
-  await tell(r, `report/${start}`, roiReport(range, now, d));
+  await tell(r, `report/${key}`, roiReport(range, now, d));
   // marked once the client is told, so a failed message is sent again
-  r.s.reports.push(start);
+  if (first) r.s.reports.push(start);
+  r.s.reported = Object.keys(r.s.sent ?? {});
+  delete r.s.reportAt;
   // the month's results teach the agents (4wl); never fails the report
   await lessonsNote(r.e, r.client, "social", start.slice(0, 7), r.at,
     r.s.linked.map((a) => a.platform));

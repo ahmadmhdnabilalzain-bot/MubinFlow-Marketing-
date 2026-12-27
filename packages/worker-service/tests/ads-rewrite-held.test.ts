@@ -23,6 +23,9 @@ describe("a change that cannot be written", () => {
       x.key.endsWith("/end") && x.value.status === "open");
     expect(net.calls).toBe(3);
     expect(await rows()).toHaveLength(1);
+    expect((await r.records.list<{ status: string }>("senior-queue"))
+      .filter((x) => x.key.includes("ads-rewrite")
+        && x.value.status === "open")).toHaveLength(1);
     const told = (await r.msgs()).filter((m) =>
       m.en.includes("could not finish"));
     expect(told).toHaveLength(1);
