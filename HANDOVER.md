@@ -237,11 +237,10 @@ Prefix claude/w-, session prefix session_013JoX; each session is idle.
 - Render: staging web service srv-dckg603l550s739hvk20
   (mubinflow-marketing-staging, Standard plan, deploys the former
   integration branch; health /marketing/health, sign-in
-  /marketing/sign-in) and
-  Postgres dpg-dckg556q1p3s738v3fj0-a (basic_256mb). Env vars on the
-  service: SUPABASE_URL, SUPABASE_ANON_KEY, NODE_OPTIONS
-  --max-old-space-size=768. The new account's session needs Render
-  connected to read or deploy.
+  /marketing/sign-in) and Postgres dpg-dckg556q1p3s738v3fj0-a (basic_256mb).
+  Env vars on the service: SUPABASE_URL, SUPABASE_ANON_KEY, NODE_OPTIONS
+  --max-old-space-size=768. The new account's session needs Render connected
+  to read or deploy.
 - Supabase project "mubinflow-marketing": sign-in only; the owner set
   the staging URL in its URL configuration (4xv).
 - Keys are injected by the environment of the former account for:
