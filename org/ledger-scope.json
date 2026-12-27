@@ -1291,9 +1291,7 @@
   "5ee": "lead",
   "5eg": "lead",
   "5ej": "lead",
-  "5ei": [
-   "website"
-  ],
+  "5ei": "lead",
   "5eh": "lead",
   "5ef": "lead",
   "5ed": "lead",
@@ -1837,13 +1835,9 @@
   "4ru": [
    "Show no VAT: no line, rate or wording."
   ],
-  "5ei": [
-   "Give every website client the files and a PDF set-up guide for",
-   "every common host, whatever host they name; connect nothing."
-  ],
   "4rx": [
-   "Deliver the zip with the full delivery and a set-up guide for",
-   "every common registrar and host."
+   "Deliver the zip and a PDF set-up guide for every common registrar",
+   "and host; connect nothing."
   ],
   "4ry": [
    "Email every content piece at once to the sign-up address with a",
@@ -4196,6 +4190,7 @@
   "5dr": "how the lead applies an order; a test over the rows holds it",
   "5ee": "what the clean-up takes out; a check holds it after",
   "5eg": "when the lead may add work; no order's agent does it",
+  "5ei": "said on 4rx's card: the PDF guide, every host, nothing connected",
   "5eh": "how many workers the lead runs; no order's agent does it",
   "5ef": "how step 2 ends; no agent of the agency acts on it",
   "5ed": "which workers the lead runs; no order's agent does it",

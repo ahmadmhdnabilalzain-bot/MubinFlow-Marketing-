@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-27T22:06Z (lead). Owner: "Update handover every 30 minutes"
+Updated: 2026-12-27T22:48Z (lead). Owner: "Update handover every 30 minutes"
 and, at 06:08Z: "Update handover fully so that the next session continues
 directly without me repeating myself on any of the stuff we discussed".
 
@@ -91,7 +91,7 @@ typecheck are green and no reader's NO stands; check.yml on core; the tools
 reviewer reads the 58 once; the lead's proof on that exact version
 (decisions file, "Proof"); pull request; main; the same proof there.
 
-Rows, 22:06Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
+Rows, 22:48Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
 - OWNER, 17:22Z (5ej): "You will finish step 2 fully then stop. And then
   create a deep detailed handover". So: no fourth merge, no task 4, no
   clean-up, nothing new until their word; the hand-over is the last work.
@@ -99,13 +99,13 @@ Rows, 22:06Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
   last. ASKED: a check every 30 minutes, not 5? No answer.
 - OWNER, 14:40Z (5ei): every website client gets the files and a PDF
   guide; we connect nothing; hosting is the last part, not now.
-- core: closed-loop ec167fe44 = push X (W + the comparison mend + a test
-  of all 13 paid steps). GitHub 52175403867: one red, a test fixture with
-  random picture colours (ig-study), mended: push Y = 275d00a47, on
-  which the whole check runs.
-- PROOF: rig-website judge PASS on X (nobody: held, told; go-on: day 11).
-  Running on X: social-forty, rig-social, website-order, rig-media, the
-  other website cases, host-prod. Y changes a fixture only: they stand.
+- core: Y 275d00a47 has six reds on GitHub (52178547237), all lists and
+  guards; Z2 comes: those six, the still that could not be read, and
+  site-used.mjs, whose three askings no go-on gave back (a paid website
+  stuck). Core read every try counter: only comment-take is left (later).
+- Z2 goes into the pull request to main; its check is the whole check.
+- PROOF on X ec167fe44: random pauses, social-forty 10 of 10 PASS; real
+  server, website orders, rigs run. The website parts again on Z2.
 - Reds of it are mended on core only; then again types, build, host-prod,
   GitHub. No red, no test loosened, before the merge.
 - Compared 17:27Z with every w-* branch since 26 Dec: nothing left out.

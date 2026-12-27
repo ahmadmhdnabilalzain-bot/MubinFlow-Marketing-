@@ -700,7 +700,7 @@
   },
   "website/order-steps": {
    "files": 54,
-   "bytes": 394906
+   "bytes": 394773
   },
   "logo-and-identity/order-steps": {
    "files": 29,
@@ -10899,7 +10899,7 @@
      "Generated from LEDGER.md by tools/build-pool.mj...",
      "dbb934231c3337f5",
      "order-steps",
-     33031
+     32898
     ]
    },
    "references": {
