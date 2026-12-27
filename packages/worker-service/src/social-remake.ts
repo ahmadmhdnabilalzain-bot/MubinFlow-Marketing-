@@ -84,8 +84,11 @@ export async function partAnswered(c: Ctx, p: PieceState, again: Again) {
   const settled = row.closedAt !== undefined && row.closedWhy === "settled";
   // a held change is ended either way: the piece is what it was
   if (p.before && (settled || reply === "stop")) return endChange(c, p);
+  // which answer this is: it frees each refused or lost send once
+  const answered = `${row.subject}#${row.goOns ?? 0}#${
+    row.answer?.at ?? ""}`;
   const door = (how: "released?" | "free" | "drop") =>
-    c.p.parts?.(c.client, c.order, p.id, how);
+    c.p.parts?.(c.client, c.order, p.id, how, answered);
   if (settled) {
     // one matter, one row: the paid door's own goes with it
     await door("drop");
@@ -100,14 +103,15 @@ export async function partAnswered(c: Ctx, p: PieceState, again: Again) {
   if (!go) return;
   const make = c.p.remake;
   if (!make) return;
-  // the row goes first: one answer buys one making, however it ends
-  await closeRows(c.e, c.client, [note], "made again", c.at);
-  delete p.talkHeld;
-  await save(c);
+  // the row stands until the making is done: a run that dies here comes
+  // back to it, frees nothing twice and buys nothing twice
   await door("free");
   const made = await make(c.client, c.order, again.plain(p)).catch(
     (e: unknown) => ({ film: { error: String((e as Error).message) } }));
+  await closeRows(c.e, c.client, [note], "made again", c.at);
+  delete p.talkHeld;
   Object.assign(p, made, { check: "todo" });
+  await save(c);
   await again.carry(c, p);
   if (!notWhole(p)) await videoJobOver(c, p.id);
   // a change that was held on it has now landed
