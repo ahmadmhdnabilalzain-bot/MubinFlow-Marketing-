@@ -54,10 +54,10 @@ const NO_TALK = 'none nothing-refused';
 /** Ruled "stands" and nothing lifted (lift-ask.mjs): still held. */
 const unlifted = (t) => t?.stands === true && t.lifted !== true;
 
-const stateOf = (t) => {
-  if (!t.acted && ruledStop(t)) return 'stopped';
-  return unlifted(t) ? 'unlifted' : t.state;
+const stateOf = (talk) => {
+  return !talk.acted && ruledStop(talk) ? 'stopped' : marked(talk);
 };
+const marked = (t) => (unlifted(t) ? 'unlifted' : t.state);
 
 /** The footer line that says where the review's talk stands. */
 export const talkLine = (talk) => (talk

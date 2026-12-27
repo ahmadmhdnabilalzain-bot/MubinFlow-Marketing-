@@ -10,7 +10,7 @@ import { TAKES, tellHeld } from './people-takes.mjs';
 import { EDITOR, remade, takesOf } from './film-remake.mjs';
 import path from 'node:path';
 import { LATER, settle, talkProblems } from './talks.mjs';
-import { ruledText } from './talk-state.mjs';
+import { ruledText, unasked } from './talk-state.mjs';
 import { atHome } from './talk-home.mjs';
 import { held as heldTalk } from './talk-ruling.mjs';
 import { fileWork } from './ruling-case.mjs';
@@ -153,6 +153,11 @@ export async function barTalk(a) {
   const over = last?.state === 'confirmed' && last.ruler
     && last.stands !== false;
   let talk = last;
+  // one ruled before the marks is not settled again: seen here, by 'own'
+  if (over && unasked(last)) {
+    last.lifted = 'own';
+    await save();
+  }
   if (!over) {
     try {
       talk = await settle(record.talks,
