@@ -8,12 +8,27 @@ import type { SignupWorld } from "./signup-world";
 
 export type { SignupWorld };
 
+/** The door for someone signing up: it needs an e-mail provider, and in
+ * production nobody is signed up without one, nor can payment keys be
+ * missing while payments are on. */
 export async function signupWorld(): Promise<SignupWorld> {
   if (process.env.NODE_ENV === "production"
     && process.env.MARKETING_SIGNUP !== "scripted") {
     throw new ConfigError("Sign-up has no real e-mail provider wired yet: "
       + "the scripted one is off in production.");
   }
+  const w = await clientWorld();
+  // the keys named may still not open: then no real provider was chosen
+  if (w.provider !== "stripe" && standInRefused()) {
+    throw new ConfigError(NO_PAY_KEYS);
+  }
+  return w;
+}
+
+/** What a signed-in client's pages read and do: the same service over
+ * the store. In production it sends no scripted code, and without Stripe
+ * nobody takes money (`livePayOnly`). */
+export async function clientWorld(): Promise<SignupWorld> {
   const mod = await loadServer<{ world(k: Awaited<ReturnType<
     typeof kit>>): Promise<SignupWorld> }>("signup-world.ts")
     .catch((e: unknown) => {
@@ -24,10 +39,5 @@ export async function signupWorld(): Promise<SignupWorld> {
       }
       throw e;
     });
-  const w = await mod.world(await kit());
-  // the keys named may still not open: then no real provider was chosen
-  if (w.provider !== "stripe" && standInRefused()) {
-    throw new ConfigError(NO_PAY_KEYS);
-  }
-  return w;
+  return mod.world(await kit());
 }
