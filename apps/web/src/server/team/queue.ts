@@ -60,6 +60,12 @@ export async function teamMove(seat: Seat, id: string, move: Move,
   } catch { return { ok: false, code: "failed" }; }
 }
 
+/** A film answered: its matter closes at once, not at the next pass. */
+export async function teamRelease(seat: Seat, id: string): Promise<void> {
+  const r = await open(seat);
+  if (r) await (await node()).releaseItem(r, id);
+}
+
 export async function teamLaunchHeld(seat: Seat, client: string,
   job: string): Promise<boolean> {
   return isTeamSeat(seat) && (await launch()).launchHeld(client, job);

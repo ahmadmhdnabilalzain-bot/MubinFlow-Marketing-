@@ -95,7 +95,8 @@ function broughtUp(was: MarketingAlarm, now: MarketingAlarm) {
     ...history.length ? { history } : {},
     ...now.waitsOn ? { waitsOn: now.waitsOn } : {},
     ...now.cause ? { cause: now.cause } : {},
-    ...now.asked ? { asked: now.asked } : {} };
+    ...now.asked ? { asked: now.asked } : {},
+    ...now.order ? { order: now.order } : {} };
 }
 
 /** The row of a talk's first hold, where `subject` names a later one: the

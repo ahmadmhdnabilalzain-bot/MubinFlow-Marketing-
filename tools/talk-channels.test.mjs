@@ -111,7 +111,7 @@ test('a probe that shows nothing is refused', () => {
 // lines named here that reach an agent
 const STAND_INS = {
   'tools/lib/told-testkit.mjs': ['deps: { ask, jobsRoot: dir }, '
-    + 'made: { role: \'graphic-designer\' } };'],
+    + 'made: MADE };'],
   'tools/talk-probes/forever.mjs': ['await ask({ step: \'rule\' });',
     'await ask({ channel: \'open-talk\', step: \'have\','],
 };

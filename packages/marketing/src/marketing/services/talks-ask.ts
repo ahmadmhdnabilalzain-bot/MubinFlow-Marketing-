@@ -9,6 +9,7 @@ import { marketingTalkTodo } from "./orchestrator-todo";
 import { marketingExecuteStep, marketingStepPaid } from "./orchestrator-run";
 import type { MarketingWalk } from "./orchestrator";
 import type { MarketingWalkEnv } from "./orchestrator-walk";
+import { marketingDayPeriodKey } from "@payroll/contract";
 import { marketingGulfDay, marketingPeriodAt } from "./period-at";
 import { marketingFreeTalkTurn } from "./talk-before-payment";
 import { marketingTalkMoveTask } from "./talks";
@@ -34,9 +35,11 @@ async function periodOf(store: Store, client: string, t: MarketingTalk,
     const got = await store.get(client, "task", id);
     if (got.ok && got.record.period) return got.record.period;
   }
-  const p = await marketingPeriodAt(store, client, marketingGulfDay(now));
-  if (!p) throw new Error(`talk ${t.id}: no period to ask it in`);
-  return p;
+  const day = marketingGulfDay(now);
+  // with no plan, budget or order holding the day, the day alone (4nr):
+  // a paid order's talk never waits for a month
+  return await marketingPeriodAt(store, client, day)
+    ?? marketingDayPeriodKey(day);
 }
 
 /** Places the talk task of `who` and notes it on the talk. */

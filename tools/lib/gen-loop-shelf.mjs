@@ -56,9 +56,11 @@ function lines(dir, key) {
     .map((l) => JSON.parse(l)).filter((l) => l.key === key);
 }
 
-/** Makes counted for `key`, less those that turned out to be tries. */
-const counted = (dir, key) => lines(dir, key)
-  .reduce((n, l) => n + (l.spent ? 0 : l.tried ? -1 : 1), 0);
+/** Makes counted for `key`: each number once, as its last word on it
+ * says (a try takes it back once, however often it is asked and tried). */
+const counted = (dir, key) => [...new Map(lines(dir, key)
+  .filter((l) => !l.spent).map((l) => [l.n, !l.tried])).values()]
+  .filter(Boolean).length;
 
 /** The shelf of one job: { take, count(entry), last(), put(n, entry) }. */
 export function shelfOf(job) {

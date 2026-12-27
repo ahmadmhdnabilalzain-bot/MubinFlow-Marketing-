@@ -103,7 +103,7 @@ async function deliverOne(h: ProdHost, d: Due, c: string, id: string,
     } });
   const refused = async (why: string) => {
     await heldRow(h, c, `zip-refused ${job}`, "your website",
-      `The zip of ${job} did not go out.`, why);
+      `The zip of ${job} did not go out.`, why, job);
     await tellHeld(h, c, job, why);
     return null;
   };
