@@ -369,10 +369,10 @@ async function stepped(ctx) {
   try {
     asked = await askJudge({ file, job: ctx.jobNumber,
       matter: `${BAR}:silent:${stamp}`, seat: 'creative-director',
-      what: BAR }, (heard) => compare({ ...ctx,
-      deps: { ...deps, ask: heard(deps.ask) } }, got));
+      what: BAR }, () => compare(ctx, got));
   } catch (e) {
-    // an answer that cannot be used is a try
+    // an answer that cannot be used is a try; a held door asked nothing
+    if (e.held) throw e;
     note(file, 'compare');
     throw e;
   }

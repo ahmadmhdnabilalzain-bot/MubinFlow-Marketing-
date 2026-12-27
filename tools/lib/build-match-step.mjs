@@ -194,11 +194,12 @@ async function comparedOf({ file, jobNumber, deps }) {
   try {
     const got = await askJudge({ file, job: jobNumber,
       matter: `build-match:silent:${stamp}`, seat: 'creative-director',
-      what: 'build-match' }, (heard) => compare(file, jobNumber,
-      { ...deps, ask: heard(deps.ask) }));
+      what: 'build-match' }, () => compare(file, jobNumber, deps));
     return got.silent ? { out: { ok: false, code: 'failed',
       message: `build-match: ${got.silent}` } } : { entry: got.got };
   } catch (e) {
+    // a held door asked nothing: no try
+    if (e.held) throw e;
     note(file, 'compare');
     return { out: left() > 0 ? { ok: false, code: 'failed',
       message: e.message } : give(file, failed(e.message)) };

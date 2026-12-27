@@ -110,7 +110,7 @@ export async function compareBuild(order, orderFile, opts, deps = {}) {
       : await seatVerdict(sent, deps.ask, deps.model ?? seatModel());
   } catch (e) {
     throw new Error(`${e.message}. Compare ${approved} with ${[to, phone,
-      arabic].filter(Boolean).join(', ')}`);
+      arabic].filter(Boolean).join(', ')}`, { cause: e });
   }
   return { version, concept: picked.concept, picture: picked.sha256,
     capture: shot, build, record: buildRecordOf(order).stamp,

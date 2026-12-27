@@ -2,6 +2,7 @@
 // recorded walks beside the references', blind; it passes only at or
 // above their middle with no point answered no; each failing goes back
 // to its seat. Scripted seats; the judging hold stands.
+import { noAnswer } from './lib/seat-silence.mjs';
 import './lib/open-hold-for-tests.mjs';
 import { STAND_IN } from './lib/sector-bar-testkit.mjs';
 import test, { mock } from 'node:test';
@@ -366,7 +367,7 @@ test('a silent judge of the comparison: one row, no try, goes on when back',
   async (t) => {
     t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2027-01-01') });
     const w = world();
-    const down = async () => { throw new Error('seat down'); };
+    const down = async () => { throw noAnswer('seat down'); };
     const rows = () => (read(w.file).approvals ?? []).map((r) => r.matter);
     for (let h = 0; h < 240; h += 6) {
       assert.match((await step(w, down)).message, /gave no answer/);
