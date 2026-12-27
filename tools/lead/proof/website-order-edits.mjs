@@ -66,7 +66,10 @@ const EDITS = {
       + '            words: "Put the headline as the picture has it." });\n'
       + '      }\n      built = await s.advance(30);\n    }'],
     ['expect(matched.map((m) => [m.verdict, m.picture]))',
-      'expect(matched.slice(-1).map((m) => [m.verdict, m.picture]))'],
+      // every verdict of the case was asked for, or the case is not its name
+      'expect(matched.length).toBeGreaterThanOrEqual(\n'
+      + '      JSON.parse(process.env["WL_MATCH"]!).length);\n'
+      + '    expect(matched.slice(-1).map((m) => [m.verdict, m.picture]))'],
   ],
 };
 
