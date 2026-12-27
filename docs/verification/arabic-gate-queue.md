@@ -6182,7 +6182,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: This scene has no {word} setting I can move.
   AR: ليس في هذا المشهد إعداد {word} يمكنني تغييره.
 
-### schedule-order (14 lines, gated)
+### schedule-order (13 lines, gated)
 
 - `schedule-order.calendarReady`
   EN: Your posting calendar is ready: {n} posts, the first on {first}. Each
@@ -6225,9 +6225,6 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Your scheduling service starts once the payment is made. Nothing is
   posted before then.
   AR: تبدأ خدمة الجدولة بعد إتمام الدفع. لن يُنشر شيء قبل ذلك.
-- `schedule-order.posted`
-  EN: The post "{id}" is scheduled for {when} (Gulf time) on your own account.
-  AR: المنشور «{id}» مجدول في {when} (بتوقيت الخليج) على حسابكم.
 - `schedule-order.report`
   EN: Your report for {from} to {to}: {posts} posts, reach {reach},
   {engagements} engagements; reach changed by {reachChange} per cent against

@@ -14534,7 +14534,7 @@
   },
   {
    "id": "org/client-arabic/held.json",
-   "rules": 50,
+   "rules": 51,
    "kinds": "all",
    "words": [
     "\"store: group, then key. English only, never Arabic ",
@@ -27425,7 +27425,7 @@
   },
   {
    "id": "packages/host-prod/src/stopped.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// for the work reads that we are on it, never that it ",
@@ -44031,6 +44031,34 @@
    ]
   },
   {
+   "id": "packages/worker-service/src/delay-asks.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// work that runs or is late on our side is never ",
+    "silenced), and any work"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/delay-late.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// it: a seat that refuses or is silent, a talk never ",
+    "confirmed, a part"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/client-words.test.ts"
+   ]
+  },
+  {
    "id": "packages/worker-service/src/disk-clean.ts",
    "rules": 2,
    "kinds": "all",
@@ -44214,6 +44242,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/worker-service/tests/client-words.test.ts",
     "packages/worker-service/tests/no-days-promised.test.ts"
    ]
   },
@@ -44309,8 +44338,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/order-net.test.ts",
-    "packages/worker-service/tests/schedule-close.test.ts"
+    "packages/worker-service/tests/delay-late.test.ts",
+    "packages/worker-service/tests/delay-open-ask.test.ts"
    ]
   },
   {
@@ -44323,6 +44352,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/worker-service/tests/delay-open-ask.test.ts",
     "packages/worker-service/tests/review-today-which-page.test.ts"
    ]
   },
@@ -44507,7 +44537,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/arabic-moved.test.ts"
+    "packages/worker-service/tests/arabic-moved.test.ts",
+    "packages/worker-service/tests/schedule-lines-named.test.ts"
    ]
   },
   {
@@ -44554,6 +44585,20 @@
    ]
   },
   {
+   "id": "packages/worker-service/src/schedule-post-holds.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "/** Why a post waits, as one of our own sentences; a ",
+    "reason we do not ⏎ // only one of our own sentences: never ",
+    "an error's or a seat's words"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/schedule-held-words.test.ts"
+   ]
+  },
+  {
    "id": "packages/worker-service/src/schedule-post-once.ts",
    "rules": 2,
    "kinds": "all",
@@ -44581,6 +44626,19 @@
    "evidence": [
     "packages/worker-service/tests/schedule-order.test.ts",
     "packages/worker-service/tests/schedule-ports.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/schedule-post-words.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// A post as the client is told of it: by its day and ",
+    "platform, never by"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/schedule-lines-named.test.ts"
    ]
   },
   {
@@ -44992,6 +45050,19 @@
    ]
   },
   {
+   "id": "packages/worker-service/src/social-order-lines.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// one post is \"was\" and \"is\", never \"were\" and \"are\""
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/arabic-moved.test.ts",
+    "packages/worker-service/tests/client-words.test.ts"
+   ]
+  },
+  {
    "id": "packages/worker-service/src/social-order-make.ts",
    "rules": 2,
    "kinds": "all",
@@ -45276,6 +45347,18 @@
    ]
   },
   {
+   "id": "packages/worker-service/src/unapproved-rows.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// the money is never only a notice."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/unapproved-rows.test.ts"
+   ]
+  },
+  {
    "id": "packages/worker-service/src/unjoined.ts",
    "rules": 1,
    "kinds": "all",
@@ -45301,8 +45384,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/review-talk-hold.test.ts",
-    "packages/worker-service/tests/round2-steps.test.ts"
+    "packages/worker-service/tests/delay-website-judge.test.ts",
+    "packages/worker-service/tests/review-talk-hold.test.ts"
    ]
   },
   {
