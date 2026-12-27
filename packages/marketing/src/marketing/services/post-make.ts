@@ -232,7 +232,7 @@ async function place(s: MarketingStoreOps, client: string, cal: Doc,
 async function waitingOnFiles(store: Pick<
   import("../ports").MarketingStore, "get">, client: string, cal: Doc,
 slot: Slot, made: MarketingMadePost | undefined) {
-  if (!made?.why?.startsWith("no file")) return;
+  if (!made?.noFile || !made.why) return;
   const id = marketingKeyedId("post", client, slot.id, slot.platform);
   const post = await store.get(client, "post", id);
   const back = post.ok && post.record.state === "changes-requested";

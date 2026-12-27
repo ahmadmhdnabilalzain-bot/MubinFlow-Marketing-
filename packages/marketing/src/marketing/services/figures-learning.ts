@@ -104,6 +104,9 @@ function budgetRefusal(a: MarketingAlarm, by: string,
       + "with that figure once it is set, or say in words why not";
 }
 
+const NOT_BOUGHT = "Nothing was bought. The piece is still waiting: "
+  + "release it, or change the work.";
+
 /** What an alarm's answer holds (the contract's ceiling). */
 const ANSWER_HELD = 600;
 
@@ -135,9 +138,11 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
   const { settled, goOn, ...answer } = a;
   const maker = got.record.subject.startsWith("maker ");
   const two = marketingHeldByTwo(got.record.subject);
+  // a job folder's row holds work too: only `goOn` releases it
+  const listed = subject.startsWith("list ");
   const stopped = got.record.subject.startsWith(MARKETING_HELD);
-  if (goOn && (settled || !two && !stopped
-    && !got.record.subject.startsWith("sent back "))) {
+  if (goOn && (settled || !(two || stopped || listed
+    || got.record.subject.startsWith("sent back ")))) {
     return { ok: false, why: "goOn is for a held row, and not with "
       + "settled; nothing was recorded" };
   }
@@ -146,6 +151,13 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     || await marketingHeldBack(store, client, got.record.subject))) {
     return { ok: false, why: "this row holds our own return: answer with "
       + "goOn: true (its maker runs once more); nothing was recorded" };
+  }
+  const no = ["stop", "do-not-send"].includes(a.reply?.do ?? "");
+  if (listed && (!goOn || no)) {
+    const w = await store.replace(client, "alarm", { ...got.record,
+      noted: [...got.record.noted ?? [], { by, at, words: a.words }] },
+    got.version);
+    return { ok: false, why: w.ok ? NOT_BOUGHT : "the alarm changed" };
   }
   // noted only would leave the work held with nothing to prompt anyone
   if (two && !goOn && !settled) {
@@ -167,6 +179,8 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     return { ok: false, why: `an answer is ${ANSWER_HELD} characters or `
       + "less; nothing was recorded" };
   }
+  const unfit = a.forClient && marketingReasonUnfit(a.forClient);
+  if (unfit) return { ok: false, why: unfit };
   if (declared && a.reply === undefined) {
     const w = await store.replace(client, "alarm", { ...got.record,
       noted: [...got.record.noted ?? [], { by, at, words: a.words }] },
@@ -218,8 +232,6 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
   const held = goOn && stopped
     && await marketingHeldQueued(store, client, subject);
   const stands = settled && subject.startsWith("sent back ");
-  const unfit = a.forClient && marketingReasonUnfit(a.forClient);
-  if (unfit) return { ok: false, why: unfit };
   if (goOn && subject.startsWith("sent back ")
     && !await marketingRunAsked(store, client, subject,
       (got.record.goOns ?? 0) + 1, at)) {
