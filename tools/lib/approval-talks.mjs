@@ -50,13 +50,6 @@ const log = (t) => (t.turns ?? []).map((x) => ({ seat: x.by, kind: x.kind,
 
 // the seat's answer comes back parsed
 const asText = (r) => (typeof r === 'string' ? r : JSON.stringify(r));
-/** A seat's answer without what the code adds to it (approval-seats.mjs):
- * the two seats of a "stands" are read key by key. */
-const seatsOwn = (r) => {
-  if (typeof r !== 'object' || r === null) return r;
-  const { costUsd: _cost, handed: _print, ...said } = r;
-  return said;
-};
 
 /** What a ruling is asked about: the work, and its files where it has any,
  * so their prints are kept at the ruling. */
@@ -75,8 +68,8 @@ const specOf = (run, t, over) => ({ id: t.id, channel: t.channel,
     artifact: run.artifact, positions: log(now) }),
   have: (who, now) => run.ask({ kind: 'have', seat: who,
     artifact: run.artifact, positions: log(now) }),
-  lift: liftSeat(async (seat, task) => asText(seatsOwn(await run.ask({
-    kind: 'lift', seat, artifact: run.artifact, task })))),
+  lift: liftSeat(async (seat, task) => asText(await run.ask({
+    kind: 'lift', seat, artifact: run.artifact, task }))),
   ...over });
 
 const step = async (run, t, over) => settle(run.talks, specOf(run, t, over),

@@ -3,6 +3,7 @@
 // both say taste for the same quote and no sentence is left out.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { seatAsk } from './lib/approval-seats.mjs';
 import { liftAsk } from './lib/lift-ask.mjs';
 
 const REVIEW = 'The light is flat. The crop is tight.';
@@ -195,6 +196,20 @@ for (const kind of ['fact', 'safety']) {
     assert.equal(got.why, `a finding is ${kind}`);
   });
 }
+
+// what the road's own code adds is no word of the seat: a new such key of
+// the real approval road turns this red
+test('the approval road\'s real answer is read, both seats', async () => {
+  const root = new URL('..', import.meta.url).pathname;
+  const call = async (a) => ({ model: a.model, costUsd: 0.1,
+    text: given('', [one(1, 'Flat', 'light')]) });
+  const ask = seatAsk({ root, docOf: () => 'the work', call });
+  const got = await liftAsk({}, { review: 'Flat.',
+    reviewer: 'creative-director', taken: [],
+    ask: async (seat, task) => JSON.stringify(await ask({ kind: 'lift',
+      seat, artifact: 'copy-deliverable', task })) });
+  assert.equal(got.lifted, true, got.why);
+});
 
 const none = (n, quote) => ({ n, quote, faults: 'none' });
 for (const [lang, praise, flat] of [
