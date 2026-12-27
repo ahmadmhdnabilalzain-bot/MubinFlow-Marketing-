@@ -5,6 +5,9 @@ import {
   marketingAnswerAlarm, marketingClientRow, marketingConsentDue,
 } from "../../../src/marketing";
 import { CLIENT, rig } from "./order-pictures-rig";
+import {
+  marketingUnmadeTold,
+} from "../../../src/marketing/services/sent-back-unmade";
 import { storeDoc } from "./m2a-kit";
 
 const AT = "2026-12-06T09:00:00.000Z";
@@ -32,12 +35,27 @@ describe("the ceiling row", () => {
         settled: true })).toEqual({ ok: true });
     await marketingConsentDue(t.r.ports as never, CLIENT, t.stamp(), 24);
     expect((await row()).closedAt).toBeUndefined();
-    const l = await store.list(CLIENT, "document",
-      (d) => d.envelope.artifact === "marketing-strategy");
-    const { record, version } = (l.ok ? l.records : [])[0]!;
-    await store.replace(CLIENT, "document", { ...record, envelope:
-      { ...record.envelope, status: "draft" } }, version);
+    // as every road does it: a new version, the old one left as it was
+    await storeDoc(t.r as never, "marketing-strategy", 2, "draft");
     await marketingConsentDue(t.r.ports as never, CLIENT, t.stamp(), 24);
     expect((await row()).closedAt).toBeDefined();
+  });
+});
+
+describe("a version handed in since", () => {
+  it("files no row for the old one that nothing takes up", async () => {
+    const t = await rig();
+    const store = t.r.ports.store;
+    await storeDoc(t.r as never, "website-copy", 1, "changes-requested");
+    await storeDoc(t.r as never, "website-copy", 2, "draft");
+    await store.create(CLIENT, "client-change", {
+      id: "22222222-2222-4222-8222-222222222222", client: CLIENT,
+      by: { userId: "u-owner-1", name: "Sam Owner", role: "client-owner" },
+      about: { type: "document", artifact: "website-copy", version: 1 },
+      wordsData: "change it", at: AT } as never);
+    await marketingUnmadeTold(store, CLIENT, [], AT);
+    const l = await store.list(CLIENT, "alarm",
+      (a) => a.subject.startsWith("unmade "));
+    expect(l.ok && l.records).toEqual([]);
   });
 });

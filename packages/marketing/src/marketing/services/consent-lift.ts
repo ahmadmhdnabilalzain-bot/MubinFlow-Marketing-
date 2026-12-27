@@ -6,6 +6,7 @@ import { marketingPicturesHeld } from "./consent-order";
 import { marketingConsentSettle } from "./consent-record";
 import { marketingMessageKey, MARKETING_STANDING }
   from "./consent-state";
+import { marketingNewestBack } from "./newest-back";
 import type { MarketingStore } from "../ports";
 
 const WORDS = "consent words ";
@@ -22,12 +23,12 @@ const CEILING = "ceiling ";
 
 /** Something the client sent back still waits to be worked. */
 async function waits(store: MarketingStore, client: string) {
-  const docs = await store.list(client, "document",
-    (d) => d.envelope.status === "changes-requested");
+  const docs = await store.list(client, "document");
   const posts = await store.list(client, "post",
     (p) => p.state === "changes-requested");
   return !docs.ok || !posts.ok
-    || docs.records.length + posts.records.length > 0;
+    || posts.records.length > 0
+    || marketingNewestBack(docs.records.map((r) => r.record)).length > 0;
 }
 
 async function made(store: MarketingStore, client: string, id: string) {
