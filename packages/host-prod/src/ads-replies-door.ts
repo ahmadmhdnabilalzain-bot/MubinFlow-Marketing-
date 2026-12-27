@@ -4,6 +4,7 @@
 // comments and messages, answers what the written limits allow, and
 // tells the client of every message it held, within the hour. With no
 // confirmed brief every reply is held: nothing is said for the client.
+import { adsDoorRow } from "./ads-missing-doors";
 import { marketingTalkShut } from "@payroll/marketing/marketing";
 import { talkHoldRow } from "@payroll/marketing-worker-service/talk-holds";
 import {
@@ -113,7 +114,8 @@ export function briefGated(port: AdsRepliesPort,
 }
 
 /** The step: every started order's inbox, each fifteen minutes. */
-export function repliesStep(h: ProdHost, ports: AdsPorts): RunnerStep {
+export function repliesStep(h: ProdHost, ports: AdsPorts,
+  dark: (on: AdsPlatform[]) => AdsPlatform[] = () => []): RunnerStep {
   return { id: "ads-replies", everyMs: 15 * MIN, run: async () => {
     const rec = pgRecords(h.db, h.time.iso), out: unknown[] = [];
     const all = await h.ports.store.operatorViewClientIds();
@@ -123,6 +125,10 @@ export function repliesStep(h: ProdHost, ports: AdsPorts): RunnerStep {
         const s = await rec.get<AdsState>(ADS_ORDER_STATE, key);
         if (!s || s.step !== "running") continue;
         const on = Object.keys(s.launched) as AdsPlatform[];
+        const lost = dark(on);
+        await adsDoorRow(h.ports.store, client, order, lost.length > 0
+          && !(await ports.order.config(client, order)).closed ? lost : [],
+        at);
         const since = await rec.get<string>(SINCE, key)
           ?? Object.values(s.launched)[0]?.at ?? at;
         // not read while a talk is open: the window stays, so each

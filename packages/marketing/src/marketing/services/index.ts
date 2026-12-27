@@ -41,6 +41,7 @@ export * from "./intake-chat-sign";
 export * from "./intake-chat-watch";
 export * from "./intake-watch-after";
 export * from "./intake-watch-rules";
+export * from "./intake-watch-sent";
 export * from "./intake-release";
 export * from "./intake-chat-sets";
 export * from "./intake-lines";
