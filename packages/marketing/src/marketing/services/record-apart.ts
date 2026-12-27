@@ -4,7 +4,7 @@
 // store that is away is no bad record: that still ends the whole pass.
 import { createHash } from "node:crypto";
 import type { MarketingStore } from "../ports/store";
-import { marketingStandingRow } from "./standing-row";
+import { marketingShown, marketingStandingRow } from "./standing-row";
 import { marketingHeldOver } from "./talks-held";
 
 export type MarketingRecordName = { kind: string; id: string };
@@ -82,7 +82,7 @@ export async function marketingApart(o: MarketingApart,
     // a disk or a database that is away: the pass fails and is tried again
     if ((e as { away?: boolean }).away) throw e;
     await storeUp(o, e);
-    const why = String((e as Error)?.message ?? e).slice(0, 300);
+    const why = marketingShown(String((e as Error)?.message ?? e), 300);
     console.warn(`cannot read ${record.kind} ${record.id}: ${why}`);
     await told(o, book, record, why);
     return false;

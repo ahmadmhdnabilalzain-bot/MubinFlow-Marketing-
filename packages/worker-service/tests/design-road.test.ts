@@ -73,7 +73,8 @@ describe("a design that fails", () => {
     expect(tries.p1).toBe(2);
   }, 60_000);
 
-  it.each([["post", {}], ["carousel", { kind: "carousel", design: { family: "poster",
+  it.each([["post", {}], ["carousel", { kind: "carousel", design: { family:
+    "poster",
       shape: "4:5", copy, slides: [slide, slide] } }]])(
     "of a %s holds only that piece", async (_kind, first) => {
       const { pieces } = await made((id) => id === "p1", first);
