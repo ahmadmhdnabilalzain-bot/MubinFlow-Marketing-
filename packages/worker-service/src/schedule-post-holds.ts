@@ -10,20 +10,28 @@ import { filmsOf } from "./schedule-media";
 import { postHolds } from "./schedule-post-release";
 import { postWords } from "./delay-late";
 
-export const heldWhy = (why: string[]) => why.includes("send-failed")
-  || why.includes("talk-not-confirmed")
-  ? "we could not send it yet"
-  : why.includes("client-paused")
-    ? "your account is paused, and it goes once the pause ends"
-    : why.includes("tiktok-choices-missing")
-    ? "your TikTok choices for it are missing"
-    : "it did not pass our checks";
+// each sentence is said only of what did happen
+const WHY: readonly [RegExp, string][] = [
+  [/^(send-failed|talk-not-confirmed)$/, "we could not send it yet"],
+  [/^client-paused$/,
+    "your account is paused, and it goes once the pause ends"],
+  [/^tiktok-choices-missing$/, "your TikTok choices for it are missing"],
+  [/^zernio-/, "the platform refused it"],
+  [/^(check-refused$|policy-|release-|flagged-)/,
+    "it did not pass our checks"],
+];
+
+/** Why a post waits, as one of our own sentences; a reason we do not
+ * know says only that it was stopped on our side. */
+export const heldWhy = (why: readonly string[]): string =>
+  WHY.find(([code]) =>
+  why.some((w) => code.test(w)))?.[1] ?? "something on our side stopped it";
 
 /** The line of a post that waits, naming it by its day and platform. */
 export function heldPost(r: Run, piece: string,
   reasons: readonly string[]): Words {
   // only one of our own sentences: never an error's or a seat's words
-  const why = heldWhy([...reasons]);
+  const why = heldWhy(reasons);
   const slot = r.s.planned[piece];
   const on = r.s.linked.find((a) => a.accountId === slot?.accountId);
   const post = postWords({ id: piece, ...(slot ? {
