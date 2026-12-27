@@ -39,7 +39,8 @@ const parsed = (text) => {
  * is the seat's own call; `mend(ruling)` changes the open lines. */
 export function arabicSpec({ id, writer, about, shown, save, read, mend,
   say, open, work }) {
-  return { id, channel: 'arabic-pass', opener: writer,
+  // no ruling lifts the gate: "stands" ends the talk and its hold stays
+  return { id, channel: 'arabic-pass', opener: writer, lift: 'own',
     answerer: ARABIC_SEAT, event: 'opener', about, handed: shown, save, read,
     material: work,
     again: (_w, t) => mend('', t),

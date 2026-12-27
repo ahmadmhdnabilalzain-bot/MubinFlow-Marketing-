@@ -16,6 +16,7 @@ import { HAVE_ASK, haveOf, keepJson, readKept }
   from './talks.mjs';
 import { RULE_ASK, ruleOf } from './talks.mjs';
 import { TAKE_ASK, workOf } from './talk-take.mjs';
+import { liftSeat } from './talk-seats.mjs';
 
 const safe = (s) => s.replace(/[^a-z0-9.-]+/gi, '_');
 const printOf = (s, n) => createHash('sha256').update(s).digest('hex')
@@ -160,6 +161,7 @@ export function judgeSeats({ job, ask, models, service }) {
     return r.text;
   });
   const seats = {
+    lift: liftSeat(call),
     // words without the flag are no ruling, and are not silence either:
     // the engine counts them and asks once more
     rule: async (t) => {

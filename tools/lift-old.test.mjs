@@ -106,3 +106,11 @@ test('a piece run again takes up its old talk and asks', async () => {
   assert.equal(talks[0].lifted, true);
   assert.equal(goesOn(talks[0]), true);
 });
+
+test('a talk of the app\'s own engine waits for no mark', () => {
+  const t = { channel: 'arabic-approve', state: 'confirmed', stands: true,
+    ruler: 'managing-director' };
+  assert.equal(unsettled(t), false);
+  assert.equal(unsettled({ ...t, channel: 'hand-over' }), true);
+  assert.equal(unsettled({ ...t, channel: undefined }), true);
+});

@@ -114,7 +114,7 @@ async function kept(row, save, { seat, task, read, ask, now }) {
 }
 
 /** { lifted } | { lifted: false, why } | { lifted: false, waiting, why }.
- * `talk.lifting` keeps both answers; `ask(seat, task)` is one call. */
+ * The talk keeps both answers (`lifting`); `ask(seat, task)` is one call. */
 export async function liftAsk(talk, { review, work = '', reviewer, taken,
   ask, save, now = Date.now }) {
   if (hardSaid(review)) {

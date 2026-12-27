@@ -1,5 +1,13 @@
 // What a talk's state means, apart from the engine that moves it: it
-// loads nothing, so a tool that only asks this needs no TypeScript.
+// loads no code, so a tool that only asks this needs no TypeScript.
+import { readFileSync } from 'node:fs';
+
+const org = (name) => JSON.parse(readFileSync(new URL(`../../org/${name}`,
+  import.meta.url), 'utf8'));
+const { roads } = org('talk-lifts.json');
+// the channels of the app's own engines: they set no lift mark
+const APP_ONLY = new Set(org('talk-channels.json').channels
+  .filter((c) => c.road === 'app' && !roads[c.id]).map((c) => c.id));
 
 /** Confirmed, ruled "does not stand", and neither acted on nor stopped. */
 export const waits = (t) => t.state === 'confirmed' && t.stands === false
@@ -13,7 +21,8 @@ export const unlifted = (t) => t.state === 'confirmed' && t.lifted === false;
  * or its seats not reached. Asked at its next run; it passes nothing
  * meanwhile. */
 export const unasked = (t) => t.state === 'confirmed' && t.stands === true
-  && t.ruler !== undefined && t.lifted === undefined;
+  && t.ruler !== undefined && t.lifted === undefined
+  && !APP_ONLY.has(t.channel);
 
 /** May the work go on? Only on a talk both sides confirmed, whose ruling
  * does not say no; a "no" since met with new work says it no longer. */
