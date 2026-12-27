@@ -114,6 +114,7 @@ export function createService(o: ServiceOptions) {
     const r = await host.walk({ client: w.client, period: w.period, owner,
       parallel: p, maxRuns: Math.min(settings.runsPerPeriod,
         used + Math.min(settings.runsPerTurn, left)),
+      periodRuns: settings.runsPerPeriod,
       maySpend: gate });
     keep.hb.running = keep.hb.running.filter((x) => x.client !== w.client);
     await records.put("served", w.client, { at: since });

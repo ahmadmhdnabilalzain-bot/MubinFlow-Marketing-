@@ -334,7 +334,8 @@ async function move(r, t, spec, at, file) {
   }
   if (t.ruler) return confirmHad(r, t, spec, at, file);
   if (t.state === 'open') {
-    const said = await spec.again(t.turns.at(-1).text, t);
+    const said = await asTalk(() => spec.again(t.turns.at(-1).text, t),
+      t);
     return said === LATER ? LATER : answerOf(r, t, said, at);
   }
   // a silent asker is read again only when the clock has woken it

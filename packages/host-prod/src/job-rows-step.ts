@@ -5,8 +5,7 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { marketingHeldAlarm, marketingShown }
-  from "@payroll/marketing/marketing";
+import { marketingHeldAlarm } from "@payroll/marketing/marketing";
 import type { ProdHost } from "./build";
 import type { RunnerStep } from "./runner-steps";
 
@@ -68,7 +67,7 @@ async function unreadOf(h: ProdHost, client: string, file: string) {
 async function raise(h: ProdHost, client: string, subject: string,
   what: string, figures: string, at: string) {
   if (!await marketingHeldAlarm(h.ports.store, client, subject, what,
-    marketingShown(figures, 400), at, "run")) {
+    figures, at, "run")) {
     throw new Error(`no alarm could be raised: ${figures}`);
   }
 }
