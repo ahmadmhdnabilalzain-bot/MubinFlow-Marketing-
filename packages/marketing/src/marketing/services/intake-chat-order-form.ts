@@ -17,6 +17,10 @@ export type MarketingFormPort = {
   /** Why the fields would be refused, in words; none when they file. */
   fault(service: MarketingIntakeService, form: MarketingOrderForm):
     string | undefined;
+  /** The fields of a form already on file that the client's yes must
+   * cover, so the brief shows them (the ads form and its budget). */
+  held?(client: string, order: string, service: MarketingIntakeService):
+    Promise<MarketingOrderForm | undefined>;
   filed(client: string, order: string, service: MarketingIntakeService):
     Promise<boolean>;
   file(client: string, order: string, service: MarketingIntakeService,

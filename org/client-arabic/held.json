@@ -8,12 +8,6 @@
   "store: group, then key. English only, never Arabic letters."
  ],
  "lines": {
-    "payment": {
-      "card-failed": [
-        "Your card payment did not go through, so no work has started; ",
-        "you can try again with the same link."
-      ]
-    },
   "brand-guide": {
    "t045": [
     "Backgrounds and panels"
@@ -75,6 +69,25 @@
    "filmAgain": [
     "Please answer again whether your film file and your YouTube ",
     "link are the same film."
+   ],
+   "standing.agreed": [
+    "Monthly ad budget agreed: AED {aed}. Nothing is spent before ",
+    "you pay."
+   ],
+   "standing.notAgreed": [
+    "AED {aed} a month is not agreed yet: say yes to your brief in ",
+    "your ads chat, then pay."
+   ],
+   "standing.inForce": [
+    "Monthly ad budget in force: AED {aed} a month."
+   ],
+   "standing.higher": [
+    "The budget in force stays AED {aed}. To spend AED {typed} a ",
+    "month, say yes to your updated brief in your ads chat."
+   ],
+   "standing.none": [
+    "No ad budget is in force yet: nothing is spent until you say ",
+    "yes to your brief in your ads chat."
    ],
    "filmAdd": [
     "Add the film file your YouTube link plays"
@@ -3361,6 +3374,36 @@
     "Who will create your business e-mail address, in whose ",
     "name and on which domain? Or give the one you already ",
     "use."
+   ]
+  },
+  "payment": {
+   "held-changed": [
+    "We have your payment. Your order changed after the payment page ",
+    "opened, so our team is checking it before work starts."
+   ],
+   "held-no-service": [
+    "We have your payment. Your order names no service yet, so no ",
+    "work has started: our team will write to you."
+   ],
+   "held-missing": [
+    "We have your payment. Work starts by itself once we have: ",
+    "{missing}."
+   ],
+   "held-needed": [
+    "We have your payment. Work starts by itself once what your ",
+    "order still needs is in."
+   ],
+   "held-see-order": [
+    "We have your payment. Work starts by itself once your order has ",
+    "what it still needs: see your order."
+   ],
+   "second": [
+    "We received a second payment for this order. Our team will ",
+    "write to you about it."
+   ],
+   "card-failed": [
+    "Your card payment did not go through, so no work has started; ",
+    "you can try again with the same link."
    ]
   }
  }

@@ -10,6 +10,7 @@ import { adsCauseView, adsDoorsOf, adsFormStore, fileAdsCause, liftAds }
   from "../src";
 import { CLIENT_WORDS_MAX } from "../../client-api/src/limits";
 import { pgRecords } from "../src/kv";
+import { agreedYes } from "./ads-agreed";
 import { CLIENT, freshDb, host } from "./kit";
 
 const ORDER = "o1";
@@ -26,6 +27,7 @@ async function world() {
     at: h.time.iso(), event: { id: "evt-1" } }, false);
   expect(await adsFormStore(h.db, h.time.iso).save(CLIENT, ORDER, FORM))
     .toMatchObject({ ok: true });
+  await agreedYes(h, ORDER, FORM.monthlyAdBudgetAed);
   const said: AdsInbound[] = Array.from({ length: 5 }, (_, i) => ({
     id: `m${i}`, platform: "meta", kind: "comment", from: `u${i}`,
     text: "boycott them", at: h.time.iso() }));

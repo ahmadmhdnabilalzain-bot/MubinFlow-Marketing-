@@ -69,6 +69,11 @@ const SignupOrderBase = z.strictObject({
      * may connect. Absent when the form was filed from a page. */
     // bound: rule: the platforms of one form
     platforms: z.array(text(1, 40)).max(20).optional() }).optional(),
+  /** The monthly ad budget of a paid ads order, as the client last said
+   * yes to it (4gr, 4hn). Kept when the brief is reopened. */
+  adYes: z.strictObject({ aed: z.number().int().positive(),
+    at: Timestamp, by: text(1, 120),
+    hash: z.string().regex(/^[0-9a-f]{64}$/) }).optional(),
   session: text(1, 200).optional(),
   paidAt: Timestamp.optional(),
   /** When the work the payment starts was handed to the host: empty on

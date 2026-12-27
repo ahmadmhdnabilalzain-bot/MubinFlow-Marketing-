@@ -20,8 +20,11 @@ type Service = (typeof MARKETING_SIGNUP_SERVICES)[number];
 async function unasked(service: Service) {
   let record: any;
   const store = {
-    get: async (_c: string, _n: string, key: string) =>
-      record && key === marketingChatKey("c", service)
+    get: async (_c: string, n: string, key: string) =>
+      // an ads order's budget yes is a must of its own (4gr)
+      n === "signup-order"
+        ? { ok: true as const, record: { adYes: { aed: 1000 } } }
+        : record && key === marketingChatKey("c", service)
         ? { ok: true as const, record, version: 1 }
         : { ok: false as const },
     create: async (_c: string, _n: string, r: unknown) => {

@@ -23,6 +23,9 @@ async function world(service: (typeof SERVICES)[number]) {
   } as never;
   await giveList(store, "c", "o-1", service);
   delete rec.briefYes;
+  // this store answers for the signed-up order too: an ads order has
+  // the client's yes to its monthly budget
+  if (service === "paid-social") rec.adYes = { aed: 3000 };
   const missing = () => marketingListMissing(store, "c", service, "o-1");
   const yes = (order = "o-1") => {
     rec.briefYes = { order, at: rec.confirmedAt, by: "c",

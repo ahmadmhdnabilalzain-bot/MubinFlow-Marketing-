@@ -2,7 +2,7 @@
 // real host: calendar, pieces and the money read one and the same key.
 import { describe, expect, it } from "vitest";
 import {
-  marketingPeriodAt, marketingRecordPaidBudget, marketingSpendGate,
+  marketingPeriodAt, marketingSpendGate,
 } from "@payroll/marketing/marketing";
 import { hostServices } from "../src";
 import { CLIENT, FULL, freshDb, hand, host } from "./kit";
@@ -37,19 +37,13 @@ async function world(budgets: string[]) {
 }
 
 describe("a start moved at payment, on the host", () => {
-  it("keeps the plan's key for days, money and budget", async () => {
+  it("keeps the plan's key for days and money", async () => {
     const w = await world([PLANNED]);
     const store = w.h.ports.store;
     expect(w.order.planned).toBe(PLANNED);
     for (const day of ["2026-12-08", "2027-01-09"]) {
       expect(await marketingPeriodAt(store, CLIENT, day)).toBe(PLANNED);
     }
-    await store.create(CLIENT, "signup-payment", { id: "evt-1", client:
-      CLIENT, order: w.order.id, kind: "paid", amountFils: 80000,
-      at: w.h.time.iso() });
-    expect(await marketingRecordPaidBudget(store, { client: CLIENT,
-      order: w.order.id, at: w.h.time.iso(), event: { id: "evt-1",
-        amountFils: 80000 } })).toEqual(expect.objectContaining({ ok: true }));
     const gate = marketingSpendGate(store);
     expect((await gate(CLIENT, PLANNED)).ok).toBe(true);
     expect((await gate(CLIENT, PAID)).ok).toBe(false);

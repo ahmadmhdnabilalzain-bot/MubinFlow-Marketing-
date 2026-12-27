@@ -39,6 +39,18 @@ describe("the yes kept on the order", () => {
     await marketingYesOnOrder(s.port, "c", "o-2", yes("b".repeat(64)));
     expect(s.kept.get("o-2").briefYes).not.toHaveProperty("platforms");
   });
+
+  it("keeps the last agreed ad budget until a new yes", async () => {
+    const s = store();
+    await marketingYesOnOrder(s.port, "c", "o-1", yes("a".repeat(64)),
+      undefined, 6000);
+    await marketingYesOnOrder(s.port, "c", "o-1", null);
+    expect(s.kept.get("o-1").adYes).toMatchObject({ aed: 6000 });
+    await marketingYesOnOrder(s.port, "c", "o-1", yes("b".repeat(64)),
+      undefined, 4000);
+    expect(s.kept.get("o-1").adYes).toEqual({ aed: 4000,
+      ...yes("b".repeat(64)) });
+  });
   it("says so when the order is not on file", async () => {
     expect(await marketingYesOnOrder(store().port, "c", "o-9", null))
       .toBe(true);

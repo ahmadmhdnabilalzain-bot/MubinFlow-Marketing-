@@ -38,6 +38,7 @@ import { marketingBriefHash } from "./intake-chat-brief";
 import { marketingSiteKept } from "./intake-chat-study";
 import { marketingSocialOpen } from "./intake-chat-social";
 import { marketingSignIntake } from "./intake-chat-sign";
+import { marketingReopenedState } from "./intake-chat-reopened";
 import {
   marketingUnconfirmed, marketingYesOnOrder,
 } from "./intake-chat-yes";
@@ -207,10 +208,12 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       await marketingSiteKept(d.ports, st, at);
       const list = st.deliverables;
       const yes = { at, by: who.by ?? client, hash };
+      const ad = st.service === "paid-social"
+        ? Number(st.orderForm?.["monthlyAdBudgetAed"]) : 0;
+      const agreed = ad > 0 && Number.isInteger(ad) ? ad : undefined;
       if (!await marketingYesOnOrder(d.ports.store, st.client, st.order,
-        yes, st.orderForm)) return marketingRefuse("store-failed",
-        "your yes was not "
-        + "kept: say yes again");
+        yes, st.orderForm, agreed)) return marketingRefuse("store-failed",
+        "your yes was not kept: say yes again");
       return keep({ ...st, status: "confirmed", confirmedAt: at,
         briefYes: { order: st.order, ...yes },
         deliverables: { ...list, confirmedAt: at,
@@ -239,13 +242,11 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       }
       const why = marketingWords(reason);
       if (why === "" || !at) return marketingRefuse("empty", "say why");
+      const { review: _r, ...open } = marketingReopenedState(st, why, at,
+        `[the client reopened the confirmed intake: ${why}]`);
       if (!await marketingYesOnOrder(d.ports.store, st.client, st.order,
         null)) return marketingRefuse("store-failed", "not reopened");
-      return advance({ ...marketingUnconfirmed(st),
-        reopenings: [...(st.reopenings ?? []), { at, reason: why,
-          ...(st.signedRef ? { supersededRef: st.signedRef } : {}) }],
-        turns: [...st.turns, { from: "client" as const, at,
-          text: `[the client reopened the confirmed intake: ${why}]` }] }, st);
+      return advance({ ...open, ready: false }, st);
     },
     /** Signs the intake of a confirmed chat and keeps it as a file. */
     async handOver(ref: string) {

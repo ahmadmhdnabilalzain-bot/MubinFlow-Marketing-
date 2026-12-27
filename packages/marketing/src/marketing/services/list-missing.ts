@@ -14,6 +14,15 @@ const RECORD: Record<string, string> = {
   assets: "which words, photos and logo you already have",
   deliverables: "your yes to the list of what you will get" };
 
+/** An ads order's must: the client's yes to its monthly ad budget. A
+ * read that fails is thrown, never taken as agreed or as missing. */
+async function budgetAgreed(s: Pick<MarketingStore, "get">,
+  client: string, order: string): Promise<boolean> {
+  const r = await s.get(client, "signup-order", order);
+  if (!r.ok && r.code !== "not-found") throw new Error(r.message);
+  return r.ok && r.record.adYes !== undefined;
+}
+
 /** The missing things in words; empty when all is in hand. With an
  * order named, a list filed for another one does not count. */
 export async function marketingListMissing(
@@ -40,6 +49,9 @@ export async function marketingListMissing(
   } else if (out.length === 0 && (yes?.order !== r.record.order
     || yes.hash !== marketingBriefHash(r.record))) {
     out.push(`your yes to the whole ${name} brief as it is now`);
+  } else if (out.length === 0 && service === "paid-social"
+    && order !== undefined && !await budgetAgreed(s, client, order)) {
+    out.push("your yes to the monthly ad budget");
   }
   return out;
 }

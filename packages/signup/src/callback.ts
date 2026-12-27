@@ -158,7 +158,8 @@ export async function finishPaid(d: CallbackDeps, client: string,
 const paid = (o: Order, at: string, invoice?: PayEvent["invoice"]):
   Order => ({ ...o, state: "paid", paidAt: at,
   ...(invoice ? { providerInvoice: invoice } : {}),
-  notices: [...o.notices, { kind: "paid", at,
+  // money has landed: no line saying none did stays on the page
+  notices: [...o.notices.filter((n) => n.kind === "paid"), { kind: "paid", at,
     text: "Payment received. Your work has opened." }] });
 
 /** A declined card leaves its page open (`card-declined`); a page

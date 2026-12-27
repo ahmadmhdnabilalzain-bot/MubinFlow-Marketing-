@@ -28,7 +28,7 @@ export const CHOOSE_PACKAGE = "Choose your package on your ads form, "
   + "save it, then pay.";
 
 /** A saved form as the fields that would save it again. */
-const fieldsOf = (f: MarketingAdsForm) => ({ platforms: f.platforms,
+export const adsFieldsOf = (f: MarketingAdsForm) => ({ platforms: f.platforms,
   goal: f.goal, emirates: f.emirates, languages: f.languages,
   monthlyAdBudgetAed: f.adBudget.monthlyAed, tier: f.package.tier,
   destination: f.destination ?? null,
@@ -74,7 +74,7 @@ export function adsFormGate(h: ProdHost) {
         const f = await forms.read(x.id);
         if (f?.client !== client) continue;
         // an earlier form that no longer fits is left: the client fills
-        await forms.save(client, o.id, fieldsOf(f));
+        await forms.save(client, o.id, adsFieldsOf(f));
         return;
       }
     },

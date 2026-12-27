@@ -24,8 +24,8 @@ vi.mock("../src/server/host", () => ({ kit: async () => ({ prod: {
   db: {}, time: { iso: () => "2026-12-23T00:00:00Z" },
   ports: { store: { get: async () => ({ ok: true }) } } } }) }));
 vi.mock("../src/server/load", () => ({ loadServer: async () => ({
-  adsFormStore: () => ({ save: async () =>
-    ({ ok: false, code: "bad-input", why: "budget" }) }) }) }));
+  adsFormSaved: async () =>
+    ({ ok: false, code: "bad-input", why: "budget" }) }) }));
 
 describe("where the site lives", () => {
   it("opens with what was recorded", async () => {
