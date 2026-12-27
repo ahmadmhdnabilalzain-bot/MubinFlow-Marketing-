@@ -16,6 +16,8 @@ import { standInGuide, standInIdea } from './logo-symbol-sample.mjs';
 import { standInPng } from './social-pictures.mjs';
 import { ffmpeg } from './social-genfilm-ffmpeg.mjs';
 import { atPlace } from './paid-place.mjs';
+import { drawPlaces } from './social-genfilm-draw.mjs';
+import { partsPorts } from './social-genfilm-parts-ports.mjs';
 import { takeOf } from './people-take.mjs';
 import { pictureModel } from './people-render.mjs';
 import { genFilmPorts } from './social-genfilm-ports.mjs';
@@ -44,7 +46,12 @@ const read = async (c) => {
     { draft: '', maker: 'nano_banana_3' }).text);
   return JSON.stringify({ ...got, followed });
 };
-const seat = async (c) => (note(c.step), {
+// DIE_WRITING=k: the run dies while its k-th prompt is being written
+let writings = 0;
+const die = (c) => c.step !== 'review'
+  && (writings += 1) === Number(process.env.DIE_WRITING)
+  && process.kill(process.pid, 'SIGKILL');
+const seat = async (c) => (die(c), note(c.step), {
   text: c.step === 'review' ? await read(c)
     // the voice writer may add delivery tags only
     : withFixed(c.task, String(c.task).includes('this spoken line') ? LINE
@@ -69,7 +76,7 @@ const picture = async ({ jobs }) => {
     make: (_c, _o, w) => pictureOrStandIn({ prompt: w.picture, job: JOB,
       piece: 'p1',
       dir, ratio: '4:5', ask: seat, config: config(false),
-      read: async () => ({ people: false, under21: false, why: '' }),
+      read: reads(false),
       look: async () => ({ ok: true }) }),
     finish: async (_c, _o, _id, _w, r) => {
       writeAtomic(piece, r.bytes);
@@ -112,7 +119,7 @@ const first = async ({ jobs }) => {
   const got = await takeOf({ job: JOB, dir, ratio: '4:5',
     model: pictureModel('cast', { width: 1024, height: 1280 }),
     d: { ask: seat, config: config(false), premake: openGate(),
-      read: async () => ({ people: true, under21: false, why: '' }) } },
+      read: reads(true) } },
   { task: 'Write the prompt of a portrait.', uploads: [] });
   writeAtomic(path.join(dir, 'first.png'), got.bytes);
 };
@@ -156,7 +163,7 @@ const people = async ({ jobs }) => {
   const o = { job: JOB, dir, ratio: '4:5',
     model: pictureModel('cast', { width: 1024, height: 1280 }),
     d: { ask: seat, config: config(false), premake: openGate(),
-      read: async () => ({ people: true, under21: false, why: '' }) } };
+      read: reads(true) } };
   for (const n of [0, 1]) {
     const got = await atPlace(`cast/face/${n}`, () => takeOf(o, {
       task: 'Write the prompt of a portrait.', uploads: [] }));
@@ -176,6 +183,28 @@ const logo = async ({ jobs }) => {
         : { ...await seat(c), text: request.body.prompt }) } });
   const drawn = [await port(request), await port(request)];
   writeAtomic(path.join(dir, 'symbol.png'), drawn.at(-1).bytes);
+};
+
+// DIE_READING: the run dies inside a make, at the age reader's call, unsent
+const reads = (people) => async () => {
+  if (process.env.DIE_READING) process.kill(process.pid, 'SIGKILL');
+  return { people, under21: false, why: '' };
+};
+
+/** One place of a film's parts, its counts on file as the film's are. */
+const parts = async ({ jobs }) => {
+  const dir = jobDir(jobs, JOB);
+  const file = path.join(dir, 'made.json');
+  const made = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8'))
+    : { places: [{ name: 'bakery', look: 'warm' }], shotList: [],
+      look: { light: 'soft', colour: 'warm' } };
+  const ports = partsPorts({ job: JOB, jobsRoot: jobs, dir, ask: seat,
+    doors: { config: config(false), premake: openGate(),
+      read: reads(false) } });
+  await drawPlaces({ dir, id: 'p1', film: {}, made,
+    keep: () => writeAtomic(file, JSON.stringify(made)),
+    pay: () => {}, d: { parts: { ...ports, price: 0.1,
+      judge: async () => ({ believed: true }) } } });
 };
 
 // the website's concept picture, made by the site's own maker on a made
@@ -201,7 +230,7 @@ const sitePicture = async ({ jobs, work, http }) => {
   if (got.ok === false) throw new Error(got.message);
 };
 
-export const ROADS = { 'site-picture': sitePicture, people, first, logo,
+export const ROADS = { 'site-picture': sitePicture, parts, people, first, logo,
   'film-direct': shot('direct'),
   'film-loop': shot('loop'), picture, model3d,
   restyle: door('restyle', { mode: 'restyle', prompt: 'At dusk',
@@ -215,7 +244,8 @@ export const ROADS = { 'site-picture': sitePicture, people, first, logo,
   (got) => Buffer.from(got.heard ?? '')) };
 
 /** Where each road files its piece. */
-export const PIECE = { 'film-direct': 'film/piece.mp4',
+export const PIECE = { parts: `jobs/internal/${JOB}/p1-place-1.png`,
+  'film-direct': 'film/piece.mp4',
   'film-loop': 'film/piece.mp4',
   model3d: `jobs/internal/${JOB}/cot.glb`, restyle: 'film/piece.mp4',
   logo: `jobs/internal/${JOB}/symbol.png`,
