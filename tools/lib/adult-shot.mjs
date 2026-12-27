@@ -47,13 +47,20 @@ function stopped(dir, place, at) {
   const mark = path.join(dir, 'age', `stopped-${id}.json`);
   const matter = at ? `${at.piece}/age-${id}` : `age:${id}`;
   const rows = at?.dir ?? dir;
-  return { before: fs.existsSync(mark),
+  const before = fs.existsSync(mark);
+  const say = (state) => { fs.mkdirSync(path.dirname(mark),
+    { recursive: true }); writeAtomic(mark, JSON.stringify({ state })); };
+  const hold = () => { fileHeldIn(rows, { order: at?.order
+    ?? path.basename(dir), matter, seat: 'account-manager',
+  why: 'every picture of one scene was refused for age: nothing more is '
+    + 'bought until a release' }); say('held'); };
+  // 'armed' with no row is a death before the row, never a release
+  const cut = () => before
+    && JSON.parse(fs.readFileSync(mark, 'utf8')).state === 'armed';
+  return { before, cut, hold,
     open: () => openRow(rows, matter),
-    arm: () => { fs.mkdirSync(path.dirname(mark), { recursive: true });
-      writeAtomic(mark, '{}'); },
-    hold: () => fileHeldIn(rows, { order: at?.order ?? path.basename(dir),
-      matter, seat: 'account-manager', why: 'every picture of one scene '
-        + 'was refused for age: nothing more is bought until a release' }),
+    arm: () => say('armed'),
+    heal: () => say('held'),
     lift: () => fs.rmSync(mark, { force: true }) };
 }
 
@@ -65,7 +72,9 @@ export async function adultShot({ scene, people, read, rewrite, dir,
   let shown = people;
   // held by the piece, whatever words its scene is written in today
   const hold = stopped(dir, piece ?? scene, at);
-  if (hold.open?.()) {
+  const open = hold.open?.();
+  if (open || hold.cut?.()) {
+    if (open) hold.heal(); else hold.hold();
     throw new AgeRefused('held: the picture was refused for age every time');
   }
   // after a release, one try and no other way round
@@ -74,7 +83,7 @@ export async function adultShot({ scene, people, read, rewrite, dir,
     try {
       const got = await read(words);
       if (got.under21) throw new AgeRefused(got.why);
-      if (!next) hold.arm?.();
+      if (!next && !hold.before) hold.arm?.();
       const made = await shot(words, shown && got.people);
       hold.lift?.();
       return made;

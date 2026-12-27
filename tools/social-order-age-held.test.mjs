@@ -76,3 +76,27 @@ test('held by the piece: a scene worded anew buys nothing', async () => {
   await ask('a counter');
   assert.equal(buys, 4);
 });
+
+test('a death after the last buy, before its row, buys nothing', async () => {
+  const { adultShot } = await import('./lib/adult-shot.mjs');
+  const { AgeRefused } = await import('./lib/people-age.mjs');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'age-cut-'));
+  let buys = 0;
+  const ask = () => assert.rejects(adultShot({ scene: 'a counter',
+    people: true, dir, read: async () => ({ under21: false }),
+    rewrite: async () => 'again',
+    shot: async () => { buys += 1; throw new AgeRefused('x'); } }));
+  await ask();
+  // as the death leaves it: the last way armed, no row yet
+  const age = path.join(dir, 'age');
+  const mark = fs.readdirSync(age).find((f) => f.startsWith('stopped-'));
+  fs.writeFileSync(path.join(age, mark), '{"state":"armed"}');
+  fs.rmSync(path.join(dir, 'held.json'));
+  await ask();
+  assert.equal(buys, 4, 'bought with nobody told');
+  assert.ok(fs.existsSync(path.join(dir, 'held.json')));
+  // and the row then released buys exactly one
+  fs.rmSync(path.join(dir, 'held.json'));
+  await ask();
+  assert.equal(buys, 5);
+});
