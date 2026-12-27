@@ -174,8 +174,9 @@ function pictureMaker(step, deps) {
       const draft = promptOf(plan);
       const pic = await paid.render([id, stage, draft, null,
         refsKey(refs)], () => inSlot(ctx.file, `${id}-${stage}`, async () => {
-        const prompt = await reviewed(draft, planId, asked, (q) => meter(
-          () => ask(q), `${id}-reading-${stage}`));
+        const prompt = await paid.reading([id, stage, draft, planId,
+          refsKey(refs)], () => reviewed(draft, planId, asked, (q) => meter(
+          () => ask(q), `${id}-reading-${stage}`)));
         return meter(() => image({ prompt, refs, planId }),
           `${id}-render-${stage}`);
       }));
