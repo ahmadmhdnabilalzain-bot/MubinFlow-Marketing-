@@ -1,7 +1,9 @@
 export const MOST_FAILED: number;
 export const ROW_FROM: number;
-export function holdRow(matter: string, why: string): void;
-export function releasePaid(matter: string, dir?: string): void;
+export function holdRow(matter: string, why: string,
+  at?: { dir: string; job: string; service?: string } | null): void;
+export function releasePaid(matter: string, dir?: string,
+  answer?: string): boolean;
 export type PaidAnswer = { state: 'done' | 'working' | 'unknown' | 'failed'
   | 'lost' | 'busy' | 'unsent' | 'refused'; files?: Uint8Array[];
   lengths?: (string | undefined)[]; units?: string; why?: string;

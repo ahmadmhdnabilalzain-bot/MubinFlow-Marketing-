@@ -11,6 +11,8 @@ export type Ask = {
   jobs?: string | undefined; client?: string | undefined;
   work?: string | undefined;
   url: string; body: unknown;
+  /** A person released this send: exactly one, past the count. */
+  released?: boolean | undefined;
 };
 
 /** A send that cost nothing is not counted. */
@@ -24,7 +26,7 @@ export async function limited<T extends { ok: boolean }, H>(a: Ask,
   send: () => Promise<T>, held: (why: string) => H): Promise<T | H> {
   // a declared stop is looked for last, before the send is marked
   if (await stoppedNow()) return held(STOPPED);
-  if (!a.jobs) return send();
+  if (!a.jobs || a.released) return send();
   const ask = asking(a.jobs, jobKey("ask", scope(a.client), a.work ?? "",
     a.url, JSON.stringify(a.body, hashed)));
   if (ask.refused !== undefined) return held(ask.refused);
