@@ -18,6 +18,8 @@ import { marketingKeyedId } from "./common";
 import { marketingActsOf } from "./records-act";
 import { marketingPieceIdOf } from "./piece-id";
 import { marketingKeptAll } from "./talks-read";
+import { MARKETING_WORDS_UNREAD, marketingWordsRead }
+  from "./words-unread";
 
 const CLASS = "publish-post-made-after-calendar-release";
 const HOUR = 3_600_000;
@@ -170,10 +172,13 @@ async function keptBoth(s: MarketingStoreOps, client: string,
   post: string) {
   const l = await s.list(client, "client-change", (c) =>
     c.about.type === "piece" && c.about.post === post);
-  const last = l.ok ? l.records.map((r) => r.record)
-    .sort((a, b) => a.at.localeCompare(b.at)).at(-1) : undefined;
+  // unread is never "nothing was sent back": the post waits
+  if (!l.ok) return "unread" as const;
+  const last = l.records.map((r) => r.record)
+    .sort((a, b) => a.at.localeCompare(b.at)).at(-1);
   if (!last) return undefined;
   const answer = await s.get(client, "post-answer", last.id);
+  if (!answer.ok && answer.code !== "not-found") return "unread" as const;
   return answer.ok && answer.record.givenBack ? last.id : undefined;
 }
 
@@ -190,7 +195,9 @@ async function place(s: MarketingStoreOps, client: string, cal: Doc,
       `${b.artifact}${b.version}`).join("-");
     const back = have.record.state === "changes-requested";
     // both makers kept their part: the answer is new, not the version
-    again = back ? await keptBoth(s, client, id) : undefined;
+    const kept = back ? await keptBoth(s, client, id) : undefined;
+    if (kept === "unread") return { ...out, why: MARKETING_WORDS_UNREAD };
+    again = kept;
     if (!back || !again && was.includes(v) && v !== "") {
       return { ...out, post: id };
     }
@@ -240,6 +247,13 @@ client: string): Promise<MarketingMadePost[]> {
       });
       void r;
       await waitingOnFiles(store, client, cal, slot, out.at(-1));
+      // outside the making, which a refusal rolls back
+      const made = out.at(-1);
+      if (made && (!made.why || made.why === MARKETING_WORDS_UNREAD)) {
+        await marketingWordsRead(store as never, client,
+          marketingKeyedId("post", client, slot.id, slot.platform),
+          !made.why, `${cal.envelope.date}T00:00:00Z`);
+      }
     }
   }
   return out;

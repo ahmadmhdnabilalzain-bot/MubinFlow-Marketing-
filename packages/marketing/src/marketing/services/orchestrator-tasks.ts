@@ -20,6 +20,8 @@ import { marketingBriefLine } from "./orchestrator-brief";
 import { marketingFigureTodo } from "./orchestrator-figures";
 import type { MarketingView } from "./orchestrator-facts";
 import { marketingSentBackWait } from "./sent-back-wait";
+import { MARKETING_WORDS_UNREAD, marketingWordsRead }
+  from "./words-unread";
 import { marketingClientRow } from "./consent-row";
 import {
   marketingTaskId, marketingTodoOf, type MarketingReturned,
@@ -168,12 +170,12 @@ export async function marketingEnsureTask(store: MarketingStore,
     const sector = sectorOf(s, v);
     const built = builtFrom(s, v);
     const back = await withTheirs(tx, client, s, returned(s, v));
+    if (!await marketingWordsRead(tx, client, id, back !== "unread", now)) {
+      return marketingRefuse("store-failed", "the row could not be filed");
+    }
     if (back === "unread") {
-      const why = "the client's words could not be read: the task waits";
-      return await marketingClientRow(tx as MarketingStore, client,
-        `unread ${id}`, `The ${s.artifact} is held: ${why}.`, now)
-        ? say({ kind: "stopped", task: id, first: false, why })
-        : marketingRefuse("store-failed", "the row could not be filed");
+      return say({ kind: "stopped", task: id, first: false,
+        why: MARKETING_WORDS_UNREAD });
     }
     const todo = figures ?? marketingTodoOf(s, openItems(s, v), back,
       marketingBriefLine(s, v) + (lessons?.() ?? ""));
