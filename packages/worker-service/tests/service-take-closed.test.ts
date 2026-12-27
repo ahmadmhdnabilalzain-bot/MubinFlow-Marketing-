@@ -59,7 +59,7 @@ async function allowedLater(artifact: string) {
   x.m.to("2027-03-10T06:00:00.000Z");
   await marketingAnswerAlarm(x.good, CLIENT, "talk-held", row.subject,
     x.m.at(), "account-manager",
-    { kind: "action", words: "Run it again." });
+    { kind: "action", words: "Run it again.", goOn: true });
   for (let n = 0; n < 3; n += 1) await x.svc.tick();
   const after = (await x.rows()).find((a: any) =>
     a.subject === row.subject);

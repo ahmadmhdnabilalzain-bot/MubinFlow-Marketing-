@@ -22,9 +22,13 @@ import { withOrderFile } from './sector-bar-door.mjs';
 import { allowance, BOUND, JUDGE, judgeStep, runBound }
   from './website-steps.mjs';
 import { takeClientActs, takeLockedPick } from './pick-lock.mjs';
+import { settleBuild } from './build-refusal.mjs';
 import { takeAdjustments } from './concept-adjust-bridge.mjs';
+import { changeStep, meetChangeAsks } from './change-asks.mjs';
+import { changeRoundStep } from './change-round.mjs';
 import { isCardStep, runCardStep } from './card-steps.mjs';
 import { MATCH } from './build-match-key.mjs';
+export const CHANGE = 'change-round';
 import { buildMatchStep } from './build-match-step.mjs';
 import { returnCopy } from './contact-copy-road.mjs';
 import { BAR, barCompareStep } from './sector-bar-step.mjs';
@@ -158,6 +162,12 @@ export function websiteOrderPort(client, files, flow, dry = false,
     const locked = readJson(files[id]).picks?.[0]?.pick ?? null;
     await takeAdjustments(files[id], list, locked);
   };
+  /** A change asked of the built site is met, or held. */
+  const takeChanges = async (c, id) => {
+    if (!picks?.changeAsks) return;
+    const job = jobNumberOf(files[id], id);
+    meetChangeAsks(files[id], job, await picks.changeAsks(c, job));
+  };
   /** The answer to a question the senior seat asked joins the order. */
   const takeWords = async (c, id) => {
     if (!picks?.words) return;
@@ -195,13 +205,19 @@ export function websiteOrderPort(client, files, flow, dry = false,
       }
       const waiting = await lockPick(c, id);
       await takeAdjusts(c, id);
+      if (!dry) await takeChanges(c, id);
       await takeWords(c, id);
       await takeActs(c, id);
+      // a refusal another build has answered in full is closed by any tick
+      if (readJson(files[id]).signed?.includes('website-build')) {
+        settleBuild(files[id], jobNumberOf(files[id], id));
+      }
       await watchLaunch({ file: files[id], deps: makers[LAUNCH],
         jobNumber: jobNumberOf(files[id], id) });
       await reportDomain(c, id);
       return waiting ? { step: 'pick-lock', until: waiting }
-        : standing(readJson(files[id]), files[id]);
+        : changeStep(readJson(files[id]))
+          ?? standing(readJson(files[id]), files[id]);
     },
     maySpend: async (c, id, step) => allowance(readJson(files[id]), step),
     judge: async (c, id, step) => (dry
@@ -223,6 +239,11 @@ export function websiteOrderPort(client, files, flow, dry = false,
       if (isCardStep(readJson(files[id]), step)) {
         return runCardStep(step, { file: files[id], deps: makers[CARDS],
           jobNumber, flow });
+      }
+      if (step === 'change-round') {
+        return changeRoundStep({ file: files[id], jobNumber, client: c,
+          world: picks.world, flow,
+          maker: makers['website-build'], judge: makers[CHANGE] });
       }
       // the built pages against the approved picture (4qh)
       if (step === 'build-match') {

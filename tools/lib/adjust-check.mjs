@@ -16,6 +16,7 @@ import { pageWords } from './page-review-words.mjs';
 import { oursAlone } from './sector-bar-compare.mjs';
 import { walkSite } from './sector-bar-record.mjs';
 import { jsonOf } from './gen-loop-record.mjs';
+import { oneBuild } from './site-build/swap.mjs';
 import { withUsage } from './usage.mjs';
 import { HAVE_ASK, haveOf } from './talks.mjs';
 
@@ -181,12 +182,18 @@ function tell(c, who, said) {
  * seat call that throws has its row too, and the throw stands. */
 export async function checkRound(w, i, opts) {
   const c = { w, opts, job: w.job, ...i };
-  try {
-    await checked(c);
-  } catch (e) {
-    tell(c, c.asked?.who ?? w.m.MARKETING_BUILD_REVIEWER, e.message);
-    throw e;
-  }
+  let ran = false;
+  // the one lock of a build: the order's step and the command share it
+  const busy = await oneBuild(c.file, async () => {
+    ran = true;
+    try {
+      await checked(c);
+    } catch (e) {
+      tell(c, c.asked?.who ?? w.m.MARKETING_BUILD_REVIEWER, e.message);
+      throw e;
+    }
+  });
+  if (!ran) refuse(busy.message);
 }
 
 async function checked(c) {

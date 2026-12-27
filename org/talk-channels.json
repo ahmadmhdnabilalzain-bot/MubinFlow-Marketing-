@@ -413,7 +413,8 @@
    "opener": "the page reviewer",
    "answerer": "the maker of the site",
    "confirm": "the reviewer re-reads each faulted page",
-   "sites": ["tools/lib/page-review.mjs", "tools/lib/page-review-talk.mjs"]
+   "sites": ["tools/lib/page-review.mjs", "tools/lib/page-review-talk.mjs",
+    "tools/lib/page-met-wait.mjs"]
   },
   {
    "id": "copy-review",
@@ -1194,7 +1195,8 @@
 },
   {
     "why": "the second seat's one reading of a review before a ruling lifts",
-    "files": ["tools/lib/lift-ask.mjs", "tools/lib/unread-ask.mjs"]
+    "files": ["tools/lib/lift-ask.mjs", "tools/lib/lift-seat.mjs",
+      "tools/lib/unread-ask.mjs"]
   },
   {
     "why": "a client is asked; a second seat reads their words once",
