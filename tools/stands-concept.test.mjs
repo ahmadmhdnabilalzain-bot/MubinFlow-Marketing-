@@ -56,7 +56,8 @@ function world() {
       } });
     return heldBefore(now, base, deps);
   };
-  return { run, seats, made: () => made,
+  const look = () => heldBefore(c(), base, deps);
+  return { run, look, seats, made: () => made,
     rows: () => openRows(orderFile, 'INT-c') , orderFile };
 }
 
@@ -75,4 +76,26 @@ test('a held "stands", a person answers, the maker works once', async () => {
   assert.equal(after, undefined, after);
   assert.equal(w.made(), made + 1);
   assert.equal(w.rows().length, 0, JSON.stringify(w.rows()));
+});
+
+test('a second talk still held keeps its look and its row', async () => {
+  const w = world();
+  let why;
+  for (let n = 0; n < 5 && !why; n += 1) why = await w.run();
+  const file = path.join(path.dirname(w.orderFile), 'concept-talks.json');
+  const talks = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const list = talks.talks ?? talks;
+  list.push({ ...structuredClone(list[0]), id: 'INT-c/concept-distinct' });
+  fs.writeFileSync(file, JSON.stringify(talks));
+  const [row] = w.rows();
+  await releaseRow(w.orderFile, 'INT-c', { matter: row.matter,
+    words: 'Lift the hero.', by: 'account-manager' });
+  // only the released one: the other was copied after its row's filing
+  const now = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const other = (now.talks ?? now).find((t) => t.id.endsWith('distinct'));
+  assert.notEqual(other.back, true);
+  const said = await w.look();
+  assert.match(said ?? '', /concept-distinct/);
+  assert.ok(w.rows().some((r) => r.matter === 'INT-c/concept-distinct'),
+    JSON.stringify(w.rows()));
 });
