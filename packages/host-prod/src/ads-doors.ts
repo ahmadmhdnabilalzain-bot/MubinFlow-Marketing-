@@ -360,8 +360,8 @@ async function build(h: ProdHost, s: AdsSeams): Promise<AdsDoors> {
     bid: bidderOf(decide, (o) => forms.read(o)),
     ...(seat ? { capSeat: capSeatOf(seat) } : {}),
     capDoor: {
-      held: (c, t, f, at) => marketingTalkHeldAlarm(h.ports.store, c, t,
-        f, at, "ads"),
+      held: (c, t, f, at, order) => marketingTalkHeldAlarm(h.ports.store,
+        c, t, f, at, "ads", undefined, order),
       released: (c, t) => marketingTalkReleased(h.ports.store, c, t),
     },
     preview: adsPreviewOver(env(), await makerOf(h, s, env()),
