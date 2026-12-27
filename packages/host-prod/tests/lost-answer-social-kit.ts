@@ -70,7 +70,7 @@ const jobOf = (o: string) => `INT-social-${o.toLowerCase()
   .replace(/[^a-z0-9]+/g, "-")}`;
 
 async function seamsAt(base: string, jobs: string, film?:
-  Awaited<ReturnType<typeof filmDoors>>) {
+  Awaited<ReturnType<typeof filmDoors>>, returned = false) {
   await tool("gate-testkit.mjs");
   const { socialSeams } = await tool("social-order-seams.mjs");
   const { pictureOrStandIn } = await tool("social-pictures.mjs");
@@ -84,12 +84,22 @@ async function seamsAt(base: string, jobs: string, film?:
       "#DemoBakery"], picture: `Loaf ${i + 1} on marble`,
     caption: { en: "We bring freshly baked goodness your way.",
       ar: "" } }) as unknown as SocialPiece;
+  // `returned`: the judge sends the first post back once, and the writer
+  // answers with another picture
+  let asked = 0;
+  const judge = async () => returned && (asked += 1) === 1
+    ? { ok: false, reasons: ["show another loaf"] } : SEAT_YES;
+  // a video's writer keeps the words and scenes and moves the look (4xa)
+  const mended = async (_b: unknown, p: { film?: { speaker: {
+    look: string } } }) => returned && p.film ? { ...p, film: { ...p.film,
+      speaker: { ...p.film.speaker, look:
+        `${p.film.speaker.look}, warmer` } } } : p;
   return socialSeams({ talkAsk: standInTalk, arabicGate: standInArabic,
     ...(film ? { describe: film.describe, genPorts: film.genPorts,
       catalogue: "CAT" } : {}),
     agents: { write: film?.write ?? (async (_b: unknown, days: string[]) =>
       days.map(post)),
-      seat: async () => SEAT_YES, repair: async (_b: unknown, p: object) => p,
+      seat: judge, repair: mended,
       revise: async (_b: unknown, p: object) => p },
     base, platform: "instagram", jobsRoot: jobs, standIns: false,
     pictures: (a: { job: string }) => pictureOrStandIn({ ...a,
@@ -102,7 +112,8 @@ async function seamsAt(base: string, jobs: string, film?:
     job: jobOf });
 }
 
-export async function socialWorld(lose: number[], video = false) {
+export async function socialWorld(lose: number[], video = false,
+  returned = false) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "lost-social-"));
   const jobs = path.join(root, "jobs");
   Object.assign(process.env, { MF_JOBS_ROOT: jobs, FAL_KEY: "stand-in",
@@ -115,7 +126,8 @@ export async function socialWorld(lose: number[], video = false) {
   });
   const w = await world();
   const film = video ? await filmDoors(jobs, paid.http) : undefined;
-  const seams = await seamsAt(path.join(root, "pieces"), jobs, film);
+  const seams = await seamsAt(path.join(root, "pieces"), jobs, film,
+    returned);
   const env = jobsEnv(w.h, { env: {}, social: seams }, "w");
   await pay(w.h, w.s, w.order);
   // two still posts stand for the month: no film or slides to stand in

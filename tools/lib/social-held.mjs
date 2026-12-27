@@ -116,7 +116,7 @@ const heldAs = (rows) => ({ ok: false, code: 'held', held: rows,
   message: rows.map((r) => r.why).join('; ') });
 
 /** The rows of the order's sends that went out and got no answer. */
-const lostSends = (dir, job) => orderRows(orderFile(dir), job)
+export const lostSends = (dir, job) => orderRows(orderFile(dir), job)
   .filter((r) => r.lost);
 
 /** `run`, whatever it made or threw, is `as(rows)` while a send of the
@@ -132,6 +132,41 @@ export async function unlessLost(dir, job, run, as = heldAs) {
   }
   const rows = lostSends(dir, job);
   return rows.length ? as(rows) : made;
+}
+
+/** The sends a piece's redraw lost, kept until it is drawn again. */
+const redrawAt = (dir, id) => path.join(dir, `redraw-${id}.json`);
+const heldPiece = (rows) => ({ ok: false, held: true, rows,
+  reasons: rows.map((r) => r.why) });
+
+/** Where piece `id` stands on such a redraw: the held answer while its
+ * send has none, 'due' once answered (it is drawn again), else null. */
+export function redrawOwed(dir, job, id) {
+  if (!fs.existsSync(redrawAt(dir, id))) return null;
+  const kept = JSON.parse(fs.readFileSync(redrawAt(dir, id), 'utf8'));
+  const rows = lostSends(dir, job).filter((r) => kept.includes(r.matter));
+  return rows.length ? heldPiece(rows) : 'due';
+}
+
+export const redrawDone = (dir, id) =>
+  fs.rmSync(redrawAt(dir, id), { force: true });
+
+/** `run`, the judging of piece `id` with the redraws it asks for: a send
+ * it loses holds that piece, whatever was judged meanwhile. */
+export async function holdingRedraw(dir, job, id, run) {
+  const before = new Set(lostSends(dir, job).map((r) => r.matter));
+  const lost = () => lostSends(dir, job)
+    .filter((r) => !before.has(r.matter));
+  let got;
+  try {
+    got = await run();
+  } catch (e) {
+    if (!lost().length) throw e;
+  }
+  const rows = lost();
+  if (!rows.length) return got;
+  writeAtomic(redrawAt(dir, id), JSON.stringify(rows.map((r) => r.matter)));
+  return heldPiece(rows);
 }
 
 /** The make step: a held talk anywhere in the order's folder has its row
