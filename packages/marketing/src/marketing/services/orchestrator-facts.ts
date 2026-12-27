@@ -22,6 +22,7 @@ import {
   marketingOk, marketingRefuse, type MarketingAnswer, type MarketingPorts,
   type MarketingCollection, type MarketingStoreOps,
 } from "../ports";
+import { marketingOwnClient } from "./own-order";
 
 /** The ports the facts are read through. */
 export type MarketingFactsPorts = Pick<MarketingPorts, "clock" | "audit">
@@ -199,6 +200,8 @@ async function preload(ops: MarketingStoreOps, client: string,
 async function without(ops: MarketingStoreOps, client: string,
   orders: number, docs: readonly Doc[]):
   Promise<"set-up" | "lost" | false> {
+  // our own order's client never signs up and never pays
+  if (marketingOwnClient(client)) return "set-up";
   const account = await ops.get(client, "signup-account", client);
   if (!account.ok && orders === 0) return false;
   const tasks = await ops.list(client, "task");

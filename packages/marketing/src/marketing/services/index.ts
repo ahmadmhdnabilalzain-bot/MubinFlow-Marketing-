@@ -177,6 +177,7 @@ export * from "./help-ticket";
 export * from "./support-entry";
 export * from "./support-answer";
 export * from "./operator-books";
+export * from "./own-order";
 export * from "./talks-held";
 export * from "./talks-read";
 export * from "./standing-row";

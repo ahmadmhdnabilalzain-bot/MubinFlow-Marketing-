@@ -13,6 +13,7 @@ import {
 import type { MarketingStore } from "../ports";
 import { marketingFreeBeforePayment } from "./pre-payment";
 import { marketingTalkTask } from "./talks-unclosed";
+import { marketingOwnClient } from "./own-order";
 import { marketingKeyedId } from "./common";
 
 /** The state of one client's period (its key), read from the store. A
@@ -51,6 +52,19 @@ async function paidOrder(store: MarketingStore, client: string,
   return l.ok && l.records.length > 0;
 }
 
+/** A talk of our own order's client, or the maker it hands back to: no
+ * payment is waited for. Its release gates stand as for any other. */
+export async function marketingOwnTalk(store: MarketingStore,
+  client: string, task: string): Promise<boolean> {
+  if (!marketingOwnClient(client)) return false;
+  const t = await store.get(client, "task", task);
+  if (!t.ok) return false;
+  if (marketingTalkTask(t.record)) return true;
+  const told = await store.list(client, "consult",
+    (c) => c.askerTask === task && c.state !== "open");
+  return told.ok && told.records.length > 0;
+}
+
 /** A talk pays as the work it is about: its asker's task's period; so does
  * the maker it hands back to. Else, and where unread, `period`. */
 export async function marketingSubjectPeriod(store: MarketingStore,
@@ -82,6 +96,9 @@ export async function marketingStepGate(store: MarketingStore,
   const period = s.task ? await marketingSubjectPeriod(store, s.client,
     s.task, s.period) : s.period;
   if ((await gate(s.client, period)).ok) return { ok: true };
+  if (s.task && await marketingOwnTalk(store, s.client, s.task)) {
+    return { ok: true };
+  }
   if (s.task && await marketingFreeTalkTurn(store, s.client, s.task)) {
     return { ok: true };
   }
