@@ -1,0 +1,54 @@
+// A review that sends the work back and names nothing is no verdict: asked
+// once more, then one row on the clock. Nothing is held for good: a later
+// run asks again, and a review that names a finding is taken. USD 0.
+import 'tsx';
+import './lib/open-hold-for-tests.mjs';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { test } from 'node:test';
+import { main } from './media-review.mjs';
+
+test('a return that names nothing is asked again, one row', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'unsaid-'));
+  process.env.MF_JOBS_ROOT = dir;
+  process.env.MF_SPEND_ROOT = path.join(dir, 'spend');
+  const at = (n, body) => {
+    const f = path.join(dir, n);
+    if (body !== undefined) fs.writeFileSync(f, body);
+    return f;
+  };
+  let answer = 'Verdict: returned';
+  let reviews = 0;
+  const ask = async (q) => {
+    if (q.files) reviews += 1;
+    return { text: answer, costUsd: 0, model: 'claude-opus-5-6',
+      units: { tokensIn: 1, tokensOut: 1 } };
+  };
+  const argv = ['--role', 'creative-director', '--maker', 'film-editor',
+    '--task', at('task.md', 'Judge the pictures.'), '--out',
+    at('review.md'), '--job', 'J1', '--step', 'pictures', '--piece', 'p1',
+    '--order', at('order.json', '{"jobNumber":"J1"}'), '--media',
+    at('a.png', 'take one')];
+  const run = async () => {
+    await main(argv, { ask });
+    const code = process.exitCode;
+    process.exitCode = 0;
+    return code;
+  };
+  const rows = () => (JSON.parse(fs.readFileSync(at('order.json'), 'utf8'))
+    .approvals ?? []).filter((r) => r.kind === 'held');
+  for (const n of [1, 2]) {
+    assert.equal(await run(), 1, `run ${n}`);
+    assert.equal(reviews, 2 * n, `run ${n}: asked`);
+    assert.equal(rows().length, 1, `run ${n}: rows`);
+    assert.equal(rows()[0].clock, true);
+    assert.ok(!fs.existsSync(at('review.md')), 'filed as a verdict');
+  }
+  answer = 'The cut drags in the middle.\nVerdict: returned';
+  await run();
+  assert.equal(reviews, 5);
+  assert.ok(fs.existsSync(at('review.md')));
+  assert.ok(!rows().some((r) => r.matter.includes('unsaid')), 'row stays');
+});
