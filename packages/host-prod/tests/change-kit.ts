@@ -80,5 +80,5 @@ export async function changeWorld(makers: object = {}, flow?: unknown,
     return r.ok ? r.records.map((x) => x.record) : [];
   };
   const readOrder = () => JSON.parse(fs.readFileSync(file, "utf8"));
-  return { h, s, file, tick, day, ask, held, rounds, order: readOrder };
+  return { h, s, file, tick, day, clock, ask, held, rounds, order: readOrder };
 }
