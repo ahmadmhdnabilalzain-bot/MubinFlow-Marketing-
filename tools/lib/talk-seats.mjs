@@ -7,6 +7,7 @@ import { changed } from './really-changed.mjs';
 import { ruledText } from './talk-state.mjs';
 import fs from 'node:fs';
 import { TALK_FORM } from './gen-loop-talk.mjs';
+import { liftSeat, reviewOf } from './lift-seat.mjs';
 import { caseText, verdictOf } from './talk-seat.mjs';
 import { FORM } from './talk-say.mjs';
 import { FULL, keepable, settle, talkRules, unsettled }
@@ -14,6 +15,8 @@ import { FULL, keepable, settle, talkRules, unsettled }
 
 export { talksAt } from './talks.mjs';
 import { wasRuled } from './talk-ruled.mjs';
+
+export { liftSeat, reviewOf };
 
 /** The answer is not there yet: the talk stays open and on file. */
 export class TalkWaits extends Error {}
@@ -34,7 +37,8 @@ export function talkFor(talks, id, version) {
   const mine = talksUnder(talks, id);
   const last = mine.at(-1);
   if (!last) return { id, open: false };
-  return unsettled(last) || spokeOf(last, version)
+  // a held one is its own version's: other bytes open a new talk
+  return (unsettled(last) && last.lifted !== false) || spokeOf(last, version)
     ? { id: last.id, open: true }
     : { id: `${id}#${mine.length + 1}`, open: false };
 }
@@ -151,6 +155,7 @@ export function takable(r, q) {
 export const upSeats = (ask, form = '') => ({
   rule: (t) => ask(t.ruler, `${TALK_FORM.rule}${form}\n\n${caseText(t)}`,
     t.channel),
+  lift: liftSeat(ask),
   have: (who, t) => ask(who, `${TALK_FORM.have}\n\n--- the ruling ---\n${
     t.answer}`, t.channel),
   // the opener's own word on work that nothing of its reading faults

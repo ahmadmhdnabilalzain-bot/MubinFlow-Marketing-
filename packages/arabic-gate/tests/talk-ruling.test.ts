@@ -36,37 +36,33 @@ const run = (d: MarketingApprovalDeps) =>
   marketingArabicApproved({ subject: "t", lines: LINES }, d);
 
 describe("a ruling that the text stands", () => {
-  it("lets it go on, read by the other reader, with a record that "
-    + "passes", async () => {
+  // a reader's fault is about Arabic words: hard, whatever it is called
+  it("lifts nothing: held, naming the talk and what frees it", async () => {
     const d = deps(true);
     const r = await run(d);
-    expect(r.approved).toBe(true);
-    expect(d.second.asked).toHaveLength(1);
-    // the reader ruled against is not paid to read the same text again
-    expect(d.editor.asked).toHaveLength(4);
-    expect(r.record.rounds).toHaveLength(4);
+    expect(r.approved).toBe(false);
+    expect(r.record.heldBecause).toContain("t:editor");
+    expect(r.record.heldBecause).toContain("new wording");
     expect(await d.talks.get("t:editor"))
       .toMatchObject({ state: "confirmed", stands: true });
-    expect(marketingArabicRecordProblems(r.record, r.lines)).toEqual([]);
+    // nothing is paid for beyond the three rewrites' readings
+    expect(d.editor.asked).toHaveLength(4);
+    expect(d.second.asked).toHaveLength(0);
   });
-  it("lifts no checker's finding the reader did not clear", async () => {
-    const found = CLEAN.map((t, i) => i ? t : { ...t, findings: [{
-      tool: t.tool, line: "a", excerpt: "x", message: "misspelt" }] });
-    const r = await run(deps(true, { runTools: async () => found as never }));
-    expect(r.approved).toBe(false);
-  });
-});
-
-describe("a ruling holds for the text it was made on", () => {
-  it("asks a lifted reader again once the writer changes it", async () => {
-    const d = deps(true);
-    d.editor = seat("arabic-editor", "sonnet", [...fails, PASS]);
-    d.second = seat("second", "opus", [failing("a"), PASS]);
-    d.ruler = seat("ruler", "opus", [ruled(true), ruled(false)]);
-    const r = await run(d);
-    expect(r.approved).toBe(true);
-    expect([d.editor.asked.length, d.second.asked.length]).toEqual([5, 2]);
-  });
+  it("holds a second run of the same wording and passes new wording",
+    async () => {
+      const first = deps(true);
+      await run(first);
+      const again = deps(true);
+      again.talks = first.talks;
+      again.editor = seat("arabic-editor", "sonnet",
+        Array.from({ length: 6 }, () => failing("a")));
+      expect((await run(again)).approved).toBe(false);
+      const fresh = deps(true);
+      fresh.talks = first.talks;
+      fresh.editor = seat("arabic-editor", "sonnet", [PASS]);
+      expect((await run(fresh)).approved).toBe(true);
+    });
 });
 
 describe("the one return a ruling makes, over restarts", () => {
@@ -165,8 +161,9 @@ describe("a \"stands\" given to the writer's question", () => {
     const editor = seat("arabic-editor", "sonnet",
       ["CONFIRMED: yes\nSAID: I have it."]);
     editor.ask = async () => "CONFIRMED: yes\nSAID: I have it.";
+    // no ruling lifts: finish gives nothing back
     expect(await talks.finish({ editor, second: editor, writer, ruler }))
-      .toEqual([]);
+      .toBeUndefined();
     expect(ruler.asked).toHaveLength(3);
     expect(ruler.asked[2]).toContain("take your earlier decision back");
   });

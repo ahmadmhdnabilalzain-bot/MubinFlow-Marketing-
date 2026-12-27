@@ -16,6 +16,8 @@ import { rowGoneIn } from './held-file.mjs';
 import { clearJudged, stillOpen, takeUp, workMarks }
   from './open-talk-versions.mjs';
 import { agentOf } from './model-door.mjs';
+import { bareQuestion } from './lift-ask.mjs';
+import { liftSeat } from './talk-seats.mjs';
 import { isBlindRead, isRuleRead } from './rule-door.mjs';
 import { keepJson, readKept, FULL, settle, talkRules, unsettled, whole }
   from './talks.mjs';
@@ -35,7 +37,9 @@ const running = new Set();
 /** What a seat is told, once, so that it knows it may ask. */
 export const inviteText = (me) => 'Ask whoever knows before you guess. '
   + 'Instead of the work you may answer with only this JSON: '
-  + '{"ask":{"to":"<agent id>","question":"..."}}. Agents: '
+  + '{"ask":{"to":"<agent id>","question":"...","refuses":false}}, '
+  + '"refuses" true where you find fault with work made, not where you only '
+  + 'need to know something. Agents: '
   + `${agents().map((a) => a.id).filter((a) => a !== me).join(', ')}.`;
 
 /** The question in an answer, or null when the answer is the work. */
@@ -164,7 +168,10 @@ async function verdict(t, talk) {
       return { settled: true, words: line[1] };
     }
     const ask = askedIn(r.text);
-    if (ask?.to === talk.to) return { settled: false, words: ask.question };
+    if (ask?.to === talk.to) {
+      if (ask.refuses !== false) talk.bare = false;
+      return { settled: false, words: ask.question };
+    }
     const why = ask && refusal(t, ask);
     if (ask && !why) r = (await talkWith(t, ask)) ?? await turn(t, want);
     else if (reminded++) {
@@ -185,6 +192,9 @@ const spec = (t, talk, list) => ({ id: talk.id, channel: 'open-talk',
   read: (x) => verdict(t, x),
   again: (words, x) => colleague(t, x.to,
     brief(t, x, `Answer it. ${FULL}`)),
+  // a bare question refused nothing: the ruling is its answer
+  lift: (x, o) => (x.bare ? bareQuestion()
+    : liftSeat((seat, task) => colleague(t, seat, task))(x, o)),
   rule: (x) => colleague(t, x.ruler, brief(t, x, 'You are above both: '
     + `rule on it. ${RULE_ASK}`)),
   act: newWords({ first: talk.answer,
@@ -240,7 +250,9 @@ async function talkWith(t, ask) {
   const talk = marketingTalkOpen({ channel: 'open-talk', opener: t.seat.id,
     id, client: t.seat.client, to: ask.to, question,
     jobNumber: t.seat.job }, new Date().toISOString());
-  const named = { ...talk, ...workMarks(t) };
+  // only the seat's own "refuses": false; anything else is marked as usual
+  const named = { ...talk, ...workMarks(t),
+    ...(ask.refuses === false && { bare: true }) };
   keep(t, named);
   if ((t.talks.size + 1) % MANY_TALKS === 0) {
     console.warn(`MANY TALKS ${talk.id}: talk ${t.talks.size + 1} of this `

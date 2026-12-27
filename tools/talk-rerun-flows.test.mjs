@@ -8,7 +8,7 @@ import path from 'node:path';
 import { clientCommand } from './lib/client-flow-commands.mjs';
 import { handedOver } from './lib/gap-handover.mjs';
 import { loopConfig } from './lib/gen-loop-config.mjs';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, ruled, lifting, liftingText } from './lib/had-testkit.mjs';
 import { checkWithModules } from './lib/own-module-step.mjs';
 import { factsOf } from './lib/read-back.mjs';
 import { pageOf } from './lib/readback-testkit.mjs';
@@ -82,7 +82,8 @@ test('the campaign direction run again is not written again', async (t) => {
     { say: 'One baker answers when an order must change', why: 'Trust' },
     { say: 'Every loaf shows the hour it left the oven', why: 'Fresh' }] });
   let yes = false;
-  const say = async (_role, step) => {
+  const say = async (_role, step, task) => {
+    if (task && lifting(task)) return lifting(task);
     if (step === 'have') return yes ? had('I have it.') : AGAIN;
     if (step === 'rule') return ruled('Work from the first.');
     return step === 'read' ? NO('Which moment comes first?') : 'The first.';
@@ -114,6 +115,7 @@ test('a module held on its talk is not written again', async (t) => {
   const deps = { catalogueRoot: dir, jobsRoot: dir, interact: async () => [],
     loop: { ...c, reviewHold: { ...c.reviewHold, held: false, lifts: [] } },
     ask: async (q) => {
+      if (liftingText(q)) return liftingText(q);
       if (q.task.includes('this ruling')) {
         return { costUsd: 0, text: yes ? had('I have it.') : AGAIN };
       }

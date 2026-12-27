@@ -3,6 +3,7 @@
 // it, and the reviewer (Opus 5.6) reads it in one talk with the
 // developer: what the reviewer (or a ruling) confirms is filed. Every
 // call is metered under the order's spend rule.
+import { keptRefused } from './lift-gate.mjs';
 import { WORDS_AGAIN } from './said-words.mjs';
 import { atHome } from './talk-home.mjs';
 import path from 'node:path';
@@ -255,6 +256,8 @@ async function reviewedAll(run, made) {
     if (ruledStop(got.talk)) {
       if (!ruledMet(got.talk)) return droppedBy(first);
     }
+    if (keptRefused(got.talk, { file: run.ctx.file,
+      job: run.ctx.jobNumber })) return droppedBy(first);
     passed.push(got.made);
   }
   for (const m of passed) {

@@ -38,7 +38,7 @@ const seats = (usable) => async (q) => {
 
 async function run(usable) {
   const file = order();
-  await runHandOvers(file, {}, { ask: seats(usable) });
+  await runHandOvers(file, {}, { ask: counted(seats(usable)) });
   return read(file).talks[0];
 }
 

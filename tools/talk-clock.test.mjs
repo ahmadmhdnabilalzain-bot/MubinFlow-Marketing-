@@ -1,7 +1,8 @@
 // The come-back clock: a held talk with a silent side is asked again 10
 // minutes, 1 hour and then every 6 hours after it was held, by the order's
 // own run; nobody answers by hand. Only the missing confirmation is asked.
-import { jobTalks } from './lib/had-testkit.mjs';
+import { liftSeat } from './lib/talk-seats.mjs';
+import { jobTalks, lifting } from './lib/had-testkit.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -53,6 +54,7 @@ async function held(channel) {
     const kept = readKept(file);
     await unfinished({ talks: kept.talks, save: () => keepJson(file, kept),
       order: 'WL-15', matter: 'p1', file: w.order, at: w.now, rule, material,
+      lift: liftSeat(async (_seat, task) => lifting(task)),
       have: async () => { s.asked += 1; return s.say(); } });
     s.made += 1;
     return { ok: true };

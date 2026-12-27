@@ -1,13 +1,37 @@
 // What a talk's state means, apart from the engine that moves it: it
-// loads nothing, so a tool that only asks this needs no TypeScript.
+// loads no code, so a tool that only asks this needs no TypeScript.
+// imported, not read: a bundled app has no org folder beside this file
+import talkChannels from '../../org/talk-channels.json' with { type: 'json' };
+import talkLifts from '../../org/talk-lifts.json' with { type: 'json' };
+
+const { roads } = talkLifts;
+// the channels of the app's own engines: they set no lift mark
+const APP_ONLY = new Set(talkChannels.channels
+  .filter((c) => c.road === 'app' && !roads[c.id]).map((c) => c.id));
 
 /** Confirmed, ruled "does not stand", and neither acted on nor stopped. */
 export const waits = (t) => t.state === 'confirmed' && t.stands === false
   && !t.acted && !t.stopped;
 
+/** Ruled "stands" and nothing lifted (lift-ask.mjs): the piece is held,
+ * whatever road asks. */
+export const unlifted = (t) => t.state === 'confirmed' && t.lifted === false;
+
+/** Released after a "stands" lifted nothing and not yet met: the refused
+ * piece waits for one that puts it right, and a new piece replaces it. */
+export const sentBack = (t) => t.back === true && !t.acted;
+
+/** Ruled "stands" and not yet looked at: filed before lifting was asked,
+ * or its seats not reached. Asked at its next run; it passes nothing
+ * meanwhile. */
+export const unasked = (t) => t.state === 'confirmed' && t.stands === true
+  && t.ruler !== undefined && t.lifted === undefined
+  && !APP_ONLY.has(t.channel);
+
 /** May the work go on? Only on a talk both sides confirmed, whose ruling
  * does not say no; a "no" since met with new work says it no longer. */
 export const goesOn = (t) => t.state === 'confirmed' && !waits(t)
+  && !unlifted(t) && !unasked(t)
   && !(t.stands === false && t.stopped);
 
 
@@ -17,7 +41,8 @@ export const replaced = (t) => Boolean(t.replacedBy);
 /** Still this matter's talk: replaced, not confirmed, or ruled and not
  * acted on. A replaced one is never taken up again: a newer talk is. */
 export const unsettled = (t) => replaced(t) || t.state !== 'confirmed'
-  || waits(t);
+  || waits(t)
+  || unlifted(t) || unasked(t);
 
 const piece = (id) => String(id).split('#')[0];
 
