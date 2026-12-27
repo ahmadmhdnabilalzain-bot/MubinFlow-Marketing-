@@ -28,7 +28,7 @@ function piece(road) {
 for (const road of ['picture', 'take', 'film']) {
   test(`${road}: died unfiled, asked in other words: collected`, () => {
     const p = piece(road);
-    assert.equal(p.run('a loaf on a counter', '1').killed, true);
+    assert.equal(p.run('a loaf on a counter', 'fetch').killed, true);
     assert.deepEqual(p.run('a date cake in a bowl'), { ok: true });
     assert.equal(p.sends(), 1);
   });
@@ -47,3 +47,10 @@ for (const road of ['picture', 'take', 'film']) {
     assert.equal(p.sends(), 2);
   });
 }
+
+test('film: died after the door returned, asked in other words', () => {
+  const p = piece('film');
+  assert.equal(p.run('a loaf on a shelf', 'after').killed, true);
+  assert.deepEqual(p.run('a loaf in a basket'), { ok: true });
+  assert.equal(p.sends(), 1);
+});

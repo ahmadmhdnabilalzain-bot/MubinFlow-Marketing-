@@ -8,7 +8,9 @@ import { fakeFal } from './paid-kill-fal.mjs';
 const [road, root, kill] = process.argv.slice(2);
 const fal = fakeFal(path.join(root, 'fal.log'));
 const http = async (o) => {
-  if (kill === 'fetch' && o.url.includes('files.fal.media')) process.kill(process.pid, 9);
+  if (kill === 'fetch' && o.url.includes('files.fal.media')) {
+    process.kill(process.pid, 9);
+  }
   // REFUSE: the vendor turns this run's ask down: nothing is bought
   if (process.env.REFUSE && o.method === 'POST') {
     return { status: 422, headers: { 'content-type': 'application/json' },
