@@ -196,7 +196,7 @@ export {
   storeApprovedPosts, type ApprovedPost,
 } from "./approved-posts";
 // A start refused for a reason the client is told (the writers).
-export { AnswerLost, StartRefused } from "./ads-ports";
+export { AdsSilent, AnswerLost, StartRefused } from "./ads-ports";
 export { adActRefusal } from "./ads-act-gate";
 export { adChanging, adMark, adShown, approvedStill, moneyShown,
   type MediaRead }
