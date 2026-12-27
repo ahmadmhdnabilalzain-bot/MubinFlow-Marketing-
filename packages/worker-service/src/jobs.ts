@@ -2,7 +2,7 @@
 // a lease of its own (one holder at a time across processes), its state
 // is a record the console reads, a failure is tried again after a
 // growing wait, and the third failure goes to the auto-triage seat.
-import { delayed, delayPassed } from "./delay-lines";
+import { delayed, delayHeld, delayPassed } from "./delay-lines";
 import { closeAnswered } from "./order-held";
 import { randomUUID } from "node:crypto";
 import {
@@ -256,6 +256,9 @@ export async function runSlot(e: JobEnv, row: JobRow, client: string,
     if (next.state === "gave-up") next.mark = await changeMark(e, client);
     await e.records.put("job-state", key(client, name), next);
     await readBackMatter(e, next, again, at);
+    if (next.state === "held" && row.every === "order") {
+      await delayHeld(e, client, name, slot, at);
+    }
     if (next.state === "done") {
       await delayPassed(e, client, name, slot, at);
     }

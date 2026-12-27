@@ -21,7 +21,8 @@ const WAITING: Record<string, object> = {
   "schedule-order": { step: "link", planned: {}, sent: {} },
 };
 
-type Way = "silent maker" | "failing job" | "waiting client" | "healthy";
+type Way = "silent maker" | "failing job" | "waiting client" | "healthy"
+  | "silent judge";
 
 function rig(kind: string) {
   const records = sending(memoryRecords());
@@ -38,7 +39,8 @@ function rig(kind: string) {
   const run = (at: string, way: Way) => runSlot(e, { id: kind,
     every: "order" } as never, C, step, `${kind}:o1`, at, "Asia/Dubai",
   async () => (way === "healthy" ? { ok: true }
-    : way === "waiting client" ? { ok: false, code: "held",
+    : way === "waiting client" || way === "silent judge"
+      ? { ok: false, code: "held",
       message: "your answer" }
       : { ok: false, code: "failed", message: way }) as never);
   return { e, records, run };
@@ -48,6 +50,9 @@ async function forty(kind: string, way: Way) {
   const r = rig(kind);
   if (way === "waiting client") {
     await r.records.put(kind, `${C}/o1`, WAITING[kind]!);
+  }
+  if (way === "silent judge") {
+    await r.records.put(kind, `${C}/o1`, OURS[kind]!);
   }
   const lines: { day: number; text: string }[] = [], seen = new Set<string>();
   for (let h = 0; h <= 40 * 24; h += 1) {
@@ -66,7 +71,25 @@ async function forty(kind: string, way: Way) {
 const SERVICES = Object.keys(WAITING);
 const THREE = [/short delay/, /try again on our own/, /holding your work/];
 
+/** The order's record while the step waits on us. */
+const OURS: Record<string, object> = {
+  "website-order": { step: "build-match" },
+  "logo-order": { step: "routes" },
+  "social-order": { step: "make" },
+  "ads-order": { step: "build", failures: {}, held: {} },
+  "search-order": { paid: true, monthly: false, findings: [], done:
+    ["brief", "readback", "payment"] },
+  "schedule-order": { step: "post", planned: {}, sent: {} },
+};
+
 describe("forty days of one step, service by service", () => {
+  it.each(SERVICES)("%s: held by a silent judge, one line after a day",
+    async (kind) => {
+      const lines = await forty(kind, "silent judge");
+      expect(lines.map((l) => [l.day, THREE[2]!.test(l.text)]))
+        .toEqual([[1, true]]);
+    }, 60_000);
+
   it.each(SERVICES)("%s: healthy and waiting say nothing", async (kind) => {
     expect(await forty(kind, "healthy")).toEqual([]);
     expect(await forty(kind, "waiting client")).toEqual([]);

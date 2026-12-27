@@ -30,6 +30,8 @@ export type Trouble = {
   team?: boolean;
   /** Held for a person as of now; the team line follows after a day. */
   person?: boolean;
+  /** Nothing is said yet: only the day with a person is counted. */
+  quiet?: true;
   /** Minutes the first line names, and what it is about. */
   minutes?: number; what?: Words;
   /** A step's own first line, in place of the short delay's. */
@@ -56,14 +58,24 @@ function baseOf(job: string, slot: string, m: Pick<Matter, "n" | "key">) {
 /** Whether only the client is waited on: the order's own record says. */
 async function clientsTurn(e: JobEnv, client: string, job: string,
   at: string): Promise<boolean> {
+  return await turnOf(e, client, job, at) === "client";
+}
+
+/** Whose turn the order's own record says it is; undefined where there
+ * is no record to say. */
+async function turnOf(e: JobEnv, client: string, job: string,
+  at: string): Promise<"client" | "ours" | "date" | undefined> {
   const [kind, order] = job.split(":");
   const rule = order ? ORDER_KINDS[kind!] : undefined;
-  if (!rule) return false;
-  const rec = await e.records.get<Record<string, unknown>>(kind!,
+  const rec = rule && await e.records.get<Record<string, unknown>>(kind!,
     `${client}/${order}`);
-  if (!rec) return false;
-  const held = rule.held(rec, Date.parse(at));
-  return held.client !== null && held.stuck.length === 0;
+  if (!rec) return undefined;
+  // linking their own accounts is the client's, which the net counts
+  // as a step that stands still
+  if (kind === "schedule-order" && rec["step"] === "link") return "client";
+  const held = rule!.held(rec, Date.parse(at));
+  return held.stuck.length ? "ours"
+    : held.client !== null ? "client" : "date";
 }
 
 async function send(e: JobEnv, client: string, key: string, at: string,
@@ -120,7 +132,7 @@ export async function delayed(e: JobEnv, client: string, t: Trouble) {
   else delete m.nextTry;
   if (t.person || t.team) m.personSince ??= t.at;
   if (t.team) await withTeam(e, client, base, t.at, m);
-  else if (!had?.open) await firstLine(e, client, base, t, m);
+  else if (!t.quiet && !had?.open) await firstLine(e, client, base, t, m);
   else if (t.again) await stillTrying(e, client, base, t.at, m);
   await e.records.put(COLLECTION, key, m);
 }
@@ -129,6 +141,15 @@ const marketingBoth = (id: string): Words => {
   const w = marketingClientLine(id);
   return { en: w.en, ar: w.ar };
 };
+
+/** A step held on our side, with no failure to report: a silent judge,
+ * say. A day of it and the client hears it is with our team. Where the
+ * record says the client or a date is waited for, nothing is counted. */
+export async function delayHeld(e: JobEnv, client: string, job: string,
+  slot: string, at: string) {
+  if (await turnOf(e, client, job, at) !== "ours") return;
+  await delayed(e, client, { job, slot, at, person: true, quiet: true });
+}
 
 /** Each tick: what a time told, or a day with a person, now calls for. */
 export async function delayFollow(e: JobEnv, client: string, at: string) {
