@@ -44,7 +44,7 @@ export async function run({ silent = false, ...say } = {},
     if (q.channel !== 'cards-drop') return stand(q);
     // a card nobody could read is no matter of taste
     const lift = lifting(q.task, { 'I hold my drop': 'none' });
-    if (lift) return { text: lift, ownLift: true, costUsd: 0, model: q.model };
+    if (lift) return { text: lift, costUsd: 0, model: q.model };
     asked.push(q);
     return { text: silent ? '' : JSON.stringify(reply(q, say)), costUsd: 0,
       model: q.model };
