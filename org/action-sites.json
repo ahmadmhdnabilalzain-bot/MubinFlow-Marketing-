@@ -141,10 +141,14 @@
   "a read or a sort of the client's own files: it makes nothing": [
    "packages/intake-reader/src/sdk-see.ts",
    "packages/runner/src/sorter.ts",
-   "tools/lib/document-read.mjs"
+   "tools/lib/document-read.mjs",
+   "tools/intake-refile.mjs"
   ],
   "a dry run, paid services stood in: makes nothing for an order": [
    "tools/lib/motion-model-kit.mjs"
+  ],
+  "it hands the runner its session, the actions declared on it": [
+   "packages/host-prod/src/worker.ts"
   ],
   "it asks through the seam social-pictures declares": [
    "tools/lib/social-people.mjs"
