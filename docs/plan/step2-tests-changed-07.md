@@ -1,11 +1,50 @@
 # Step 2: changed assertions, part 7 of 9
 
-Compared: main 030b8e90ab with 7504760691. Old and new show the
+Compared: main 030b8e90ab with 1161cee3ea. Old and new show the
 first assertion that left and the first that came.
 
-##  tools/rule-step-flows.test.mjs (continued)
+##  tools/review-talks-ruled-rows.test.mjs (continued)
+130. concept edit: a ruling buys one edit, told the ruling
 
-130. the design of a post is in the design step
+```
+old:
+    assert.deepEqual(told, ['The ruling to follow: ${ORDER}'])
+new:
+    assert.deepEqual(told.map(wordsOf), ['The ruling to follow: ${ORDER}'])
+```
+-  why (commit): c7b89d36d8 Film script, direction, loop review and lettering
+  pass only by the change
+
+##  tools/review-talks-ruling.test.mjs
+
+131. a page talk files no words under a seat that did not say them
+
+```
+old:
+    assert.ok(talk.turns.some((x) => x.kind === 'event' && /^New \[build
+    sha256:[0-9a-f]+\]\.$/.test(x.text)))
+new:
+    assert.ok(talk.turns.some((x) => x.kind === 'event' && /^New \[build
+    sha256:[0-9a-f]+\+[0-9a-f]+\]\.$/.test(x.text)))
+```
+-  why (commit): c7b89d36d8 Film script, direction, loop review and lettering
+  pass only by the change
+
+##  tools/rule-step-flows.test.mjs
+
+132. the senior review of a post is in the design step, a film is not
+
+```
+old:
+    assert.equal(await named(async (note) => {await seniorSeam({briefOf: async
+    () => ({}), written: () => ({kind}), asWritten: async () => ({}), dir: () =…
+new:
+    assert.equal(await named(async (note) => {await seniorSeam({briefOf: async
+    () => ({}), written: () => ({kind}), asWritten: async () => ({}), dir: () =…
+```
+-  why (commit): 2af5e8e3bf Strict yes or no takes other keys where asked
+
+133. the design of a post is in the design step
 
 ```
 old:
@@ -17,11 +56,11 @@ new:
     judgingDoors({dir: () => '/none', jobOf: () => 'J-1', talksOf: () => ({save:
     () => {}}), …
 ```
--  why (commit): 2af5e8e3b Strict yes or no takes other keys where asked
+-  why (commit): 2af5e8e3bf Strict yes or no takes other keys where asked
 
 ##  tools/ruling-acted-website.test.mjs
 
-131. a legal ruling that does not stand is carried out
+134. a legal ruling that does not stand is carried out
 
 ```
 old:
@@ -30,9 +69,9 @@ new:
     assert.rejects(legal(true, acted, ctx), /is ruled "stands", not lifted/) (+2
     more)
 ```
--  why (commit): 2d4a10756 Lift tests: stand-ins answer the two seats honestly
+-  why (commit): 2d4a10756f Lift tests: stand-ins answer the two seats honestly
 
-132. an Arabic gate ruling that does not stand is carried out
+135. an Arabic gate ruling that does not stand is carried out
 
 ```
 old:
@@ -41,11 +80,11 @@ new:
     assert.rejects(gate(true, orders, dir), /is ruled "stands", not lifted/) (+3
     more)
 ```
--  why (commit): 2d4a10756 Lift tests: stand-ins answer the two seats honestly
+-  why (commit): 2d4a10756f Lift tests: stand-ins answer the two seats honestly
 
 ##  tools/ruling-build-again.test.mjs
 
-133. no builder yet: once one is connected it gets the ruling
+136. no builder yet: once one is connected it gets the ruling
 
 ```
 old:
@@ -53,10 +92,10 @@ old:
 new:
     assert.match(w.rows()[0]?.why, /no builder is connected/)
 ```
--  why (commit): 80330bb1e Talks: an outage is no try; one current version for a
-  source; a ruled talk keeps its row
+-  why (commit): 80330bb1ea Talks: an outage is no try; one current version for
+  a source; a ruled talk keeps its row
 
-134. both repairs spent: held once, and nothing more is built
+137. both repairs spent: held once, and nothing more is built
 
 ```
 old:
@@ -64,12 +103,12 @@ old:
 new:
     assert.equal(w.asked.length, 3)
 ```
--  why (commit): b308937e5 Talks: the bar step under a kill at every write;
+-  why (commit): b308937e5e Talks: the bar step under a kill at every write;
   shared testkit
 
 ##  tools/ruling-made-thing.test.mjs
 
-135. a maker whose thing was made again is not told none was bought
+138. a maker whose thing was made again is not told none was bought
 
 ```
 old:
@@ -81,9 +120,9 @@ new:
     premakeConfig: openGate()}), {config: config(false), model:
     fakeModel({review, confir…
 ```
--  why (commit): ff904c5c8 Join e70531064e
+-  why (commit): ff904c5c8f Join e70531064e
 
-136. an unreadable confirmation is asked again of the judge itself
+139. an unreadable confirmation is asked again of the judge itself
 
 ```
 old:
@@ -91,21 +130,21 @@ old:
 new:
     assert.equal(out.content, 'made ${drawn}')
 ```
--  why (commit): ff904c5c8 Join e70531064e
+-  why (commit): ff904c5c8f Join e70531064e
 
-137. shared helper of the file
+140. shared helper of the file
 
 ```
 old:
     assert.rejects(run(), /the judge run failed/)
 new: (nothing)
 ```
--  why (commit): 57aa79c9f Silent seats: the probes and tests say what a broken
+-  why (commit): 57aa79c9fa Silent seats: the probes and tests say what a broken
   call now does
 
 ##  tools/ruling-new-work.test.mjs
 
-138. loop review: the same text after a ruling holds
+141. loop review: the same text after a ruling holds
 
 ```
 old:
@@ -115,10 +154,10 @@ new:
     assert.rejects(generate(job(), {config: config(false), render: fakeRender(),
     model, part: {had: null, done: () => {}, job: 'J-test', rows: fs.mkdtempS…
 ```
--  why (commit): 24f149735 Talks: media review and loop rows go to the order
+-  why (commit): 24f1497352 Talks: media review and loop rows go to the order
   they name
 
-139. chat reply: the same reply after a ruling is not sent
+142. chat reply: the same reply after a ruling is not sent
 
 ```
 old:
@@ -130,12 +169,12 @@ new:
     config(false), onRecord: (r) => records.push(r)})({task: 'a question'}),
     HOLDS…
 ```
--  why (commit): 92fc60169 WIP: Talks: the door's reds mended; ruled talks wait
+-  why (commit): 92fc601694 WIP: Talks: the door's reds mended; ruled talks wait
   for the next run
 
 ##  tools/run-lock-race.test.mjs
 
-140. one that arrives while it is taken over does not either
+143. one that arrives while it is taken over does not either
 
 ```
 old:
@@ -143,10 +182,10 @@ old:
 new:
     assert.equal(race(t, 'renameSync', stale(), false, 1), 1)
 ```
--  why (commit): f7173204c The run lock's tests, from the commit its lock comes
+-  why (commit): f7173204c6 The run lock's tests, from the commit its lock comes
   from
 
-141. a takeover that stopped half-way does not hold the lock
+144. a takeover that stopped half-way does not hold the lock
 
 ```
 old:
@@ -154,12 +193,12 @@ old:
 new:
     assert.equal(lockRun(file), true)
 ```
--  why (commit): f7173204c The run lock's tests, from the commit its lock comes
+-  why (commit): f7173204c6 The run lock's tests, from the commit its lock comes
   from
 
 ##  tools/run-lock.test.mjs
 
-142. a live run keeps its lock; one that died is taken over
+145. a live run keeps its lock; one that died is taken over
 
 ```
 old:
@@ -167,10 +206,10 @@ old:
 new:
     assert.equal(JSON.parse(fs.readFileSync(file, 'utf8')).pid, process.pid)
 ```
--  why (commit): f7173204c The run lock's tests, from the commit its lock comes
+-  why (commit): f7173204c6 The run lock's tests, from the commit its lock comes
   from
 
-143. a lock that names nobody is kept
+146. a lock that names nobody is kept
 
 ```
 old:
@@ -178,12 +217,12 @@ old:
 new:
     assert.equal(lockRun(file), true)
 ```
--  why (commit): f7173204c The run lock's tests, from the commit its lock comes
+-  why (commit): f7173204c6 The run lock's tests, from the commit its lock comes
   from
 
 ##  tools/sector-bar.test.mjs
 
-144. planted: no comparison, or a weaker one, never reaches approve
+147. planted: no comparison, or a weaker one, never reaches approve
 
 ```
 old:
@@ -191,11 +230,11 @@ old:
 new:
     assert.equal(stateOf(BUILT, 'o/order.json').step !== 'approve', true)
 ```
--  why (commit): 7dd40ace7 Tests of the state pass the order file
+-  why (commit): 7dd40ace71 Tests of the state pass the order file
 
 ##  tools/site-launch-hosts.test.mjs
 
-145. cPanel: stuck, live by one switch, and back
+148. cPanel: stuck, live by one switch, and back
 
 ```
 old:
@@ -205,12 +244,12 @@ new:
     assert.equal(launchDue(read(), file, {MARKETING_SITE_STAGING_ACCOUNT_ID:
     'o'}), 'site-live')
 ```
--  why (commit): 536b30f0b Match due: the order file is required, so no caller
+-  why (commit): 536b30f0b5 Match due: the order file is required, so no caller
   misses a rewrite
 
 ##  tools/site-launch.test.mjs
 
-146. no launch step without the staging account set
+149. no launch step without the staging account set
 
 ```
 old:
@@ -218,10 +257,10 @@ old:
 new:
     assert.strictEqual(launchDue(order(), FILE, {}), null)
 ```
--  why (commit): 536b30f0b Match due: the order file is required, so no caller
+-  why (commit): 536b30f0b5 Match due: the order file is required, so no caller
   misses a rewrite
 
-147. staging comes first, live only after that build is approved
+150. staging comes first, live only after that build is approved
 
 ```
 old:
@@ -229,10 +268,10 @@ old:
 new:
     assert.strictEqual(launchDue(order(), FILE, env), 'site-staging') (+4 more)
 ```
--  why (commit): 536b30f0b Match due: the order file is required, so no caller
+-  why (commit): 536b30f0b5 Match due: the order file is required, so no caller
   misses a rewrite
 
-148. a build taken down by hand is not put up again
+151. a build taken down by hand is not put up again
 
 ```
 old:
@@ -240,45 +279,5 @@ old:
 new:
     assert.strictEqual(launchDue(back, FILE, env), null)
 ```
--  why (commit): 536b30f0b Match due: the order file is required, so no caller
+-  why (commit): 536b30f0b5 Match due: the order file is required, so no caller
   misses a rewrite
-
-##  tools/social-buyer-fix.test.mjs
-
-149. a buyer who says no is heard, then it goes on, marked
-
-```
-old:
-    assert.match(p.left.join(), /not understood[\s\S]*gone on/)
-new:
-    assert.equal(got.ok, false, 'the refused piece does not go on') (+3 more)
-```
--  why (commit): 2d4a10756 Lift tests: stand-ins answer the two seats honestly
-
-##  tools/social-monitors.test.mjs
-
-150. nothing is locked while the maker has no confirmed direction
-
-```
-old:
-    assert.rejects(lockStep({w: {picture: 'A man aged 50 walks.', design: {}},
-    dir: tmp, take: '0123456789ab', character: who, ask, say}), /nothing is loc…
-new:
-    assert.rejects(lockStep({w: {picture: 'A man aged 50 walks.', design: {}},
-    dir: tmp, take: '0123456789ab', character: who, ask, say, talks: jobTalks()…
-```
--  why (commit): 2a4e384f1 Talks: make-talk does not take the door's row for its
-  own
-
-##  tools/social-positioning.test.mjs
-
-151. an answer out of shape is asked again, then is no pass
-
-```
-old:
-    assert.match(buyerFaults(a).join(), /not passed/)
-new:
-    assert.throws(() => buyerFaults(a), /no readable answer/)
-```
--  why (commit): 0fb7ee5ca A silent reader holds the order; it is no fault for
-  the writer

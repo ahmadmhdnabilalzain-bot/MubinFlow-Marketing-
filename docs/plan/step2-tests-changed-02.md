@@ -1,6 +1,6 @@
 # Step 2: changed assertions, part 2 of 9
 
-Compared: main 030b8e90ab with 7504760691. Old and new show the
+Compared: main 030b8e90ab with 1161cee3ea. Old and new show the
 first assertion that left and the first that came.
 
 ##  packages/intake-reader/tests/read.test.ts (continued)
@@ -15,7 +15,7 @@ new:
     expect(await a.reader({client: "demo", bytes: pngOf(), extension: "png",
     purpose: "other"})).toEqual({ok: false, reason: "image-only"}) (+1 more)
 ```
--  why (commit): e9398c0a5 One kept answer for every paid reading in the app;
+-  why (commit): e9398c0a59 One kept answer for every paid reading in the app;
   unreadable files set aside
 
 ##  packages/intake-reader/tests/svg.test.ts
@@ -30,7 +30,7 @@ new:
     expect(await reader({client: "demo", bytes: bad(inner), extension: "svg",
     purpose: "other"})).toEqual({ok: false, reason: "unreadable"})
 ```
--  why (commit): e9398c0a5 One kept answer for every paid reading in the app;
+-  why (commit): e9398c0a59 One kept answer for every paid reading in the app;
   unreadable files set aside
 
 24. calls bytes that are not an SVG unreadable
@@ -43,7 +43,7 @@ new:
     expect(await reader({client: "demo", bytes: enc("not a drawing"), extension:
     "svg", purpose: "other"})).toEqual({ok: false, reason: "unreadable"})
 ```
--  why (commit): e9398c0a5 One kept answer for every paid reading in the app;
+-  why (commit): e9398c0a59 One kept answer for every paid reading in the app;
   unreadable files set aside
 
 25. reads json, js, ts and css
@@ -56,7 +56,7 @@ new:
     expect(await reader({client: "demo", bytes: enc(src), extension: ext,
     purpose: "other"})).toEqual({ok: true, text: src, fields: []})
 ```
--  why (commit): e9398c0a5 One kept answer for every paid reading in the app;
+-  why (commit): e9398c0a59 One kept answer for every paid reading in the app;
   unreadable files set aside
 
 26. keeps the size cap on text
@@ -69,7 +69,7 @@ new:
     expect(await reader({client: "demo", bytes: enc("x".repeat(50)), extension:
     "js", purpose: "other"})).toEqual({ok: false, reason: "too-large"})
 ```
--  why (commit): e9398c0a5 One kept answer for every paid reading in the app;
+-  why (commit): e9398c0a59 One kept answer for every paid reading in the app;
   unreadable files set aside
 
 ##  packages/marketing/tests/marketing/floor-all-judge.test.ts
@@ -86,7 +86,7 @@ new:
     "2026-12-17T09:00:00.000Z", judge: async () => {calls += 1; return {text:
     silent, cost…
 ```
--  why (commit): ff904c5c8 Join e70531064e
+-  why (commit): ff904c5c8f Join e70531064e
 
 ##  packages/marketing/tests/marketing/services/arabic-more.test.ts
 
@@ -99,7 +99,7 @@ old:
 new:
     expect(await advice()).toBe(1) (+1 more)
 ```
--  why (commit): 63b731003 A later build or file that still fails is told as a
+-  why (commit): 63b7310038 A later build or file that still fails is told as a
   new opening
 
 ##  packages/marketing/tests/marketing/services/intake-needs.test.ts
@@ -115,7 +115,7 @@ new:
     JSON.stringify(r)).toMatchObject({need: "screens", name: "booking.png",
     source: "client-upload"})
 ```
--  why (commit): 89ec32c0e One reading of a yes for consent lines too; reader's
+-  why (commit): 89ec32c0e2 One reading of a yes for consent lines too; reader's
   page cases
 
 ##  packages/marketing/tests/marketing/services/order-pictures.test.ts
@@ -128,7 +128,7 @@ old:
 new:
     expect(open.output.why).toMatch(/answer is open/) (+1 more)
 ```
--  why (commit): c9f5fd5bf Uploads and filed pictures pass the same door
+-  why (commit): c9f5fd5bfb Uploads and filed pictures pass the same door
 
 31. covers names only with the client's yes
 
@@ -140,7 +140,7 @@ new:
     expect((await t.call({...up, file: ref, names})).output.why) .toMatch(/not
     said yes/)
 ```
--  why (commit): c9f5fd5bf Uploads and filed pictures pass the same door
+-  why (commit): c9f5fd5bfb Uploads and filed pictures pass the same door
 
 32. needs the yes and a listing the client gave
 
@@ -150,7 +150,7 @@ old:
 new:
     expect((await t.call(ask1)).output.why).toMatch(/not said yes/)
 ```
--  why (commit): c9f5fd5bf Uploads and filed pictures pass the same door
+-  why (commit): c9f5fd5bfb Uploads and filed pictures pass the same door
 
 ##  packages/marketing/tests/marketing/services/people-fuzz.test.ts
 
@@ -162,7 +162,7 @@ old:
 new:
     expect(methods.length).toBe(18)
 ```
--  why (commit): 1be6379cd The fuzz walks the new billing method too
+-  why (commit): 1be6379cda The fuzz walks the new billing method too
 
 ##  packages/marketing/tests/marketing/services/talk-held-shelves-d.test.ts
 
@@ -175,7 +175,7 @@ new:
     expect((await answer(w.s, (await alarms(w.s))[0]!.subject,
     LATER)).ok).toBe(true)
 ```
--  why (commit): 1ea123ea1 Support: one ask a slot; at the third silence the
+-  why (commit): 1ea123ea15 Support: one ask a slot; at the third silence the
   line, the row, the talk
 
 35. is held with a new alarm when the seat again drafts nothing
@@ -186,7 +186,7 @@ old:
 new:
     expect(w.asked()).toHaveLength(1)
 ```
--  why (commit): 1ea123ea1 Support: one ask a slot; at the third silence the
+-  why (commit): 1ea123ea15 Support: one ask a slot; at the third silence the
   line, the row, the talk
 
 ##  packages/marketing/tests/marketing/services/talk-loop.test.ts
@@ -199,7 +199,7 @@ old:
 new:
     expect((await answer(r, id, ruler, "It stands.")).ok).toBe(true)
 ```
--  why (commit): fb46f9c23 Tests made firm again: results asserted by value, no
+-  why (commit): fb46f9c239 Tests made firm again: results asserted by value, no
   todo left
 
 ##  packages/marketing/tests/marketing/services/talk-own-words-d.test.ts
@@ -213,7 +213,7 @@ new:
     expect((await marketingIntakeAsked(no.store, {...at, work:
     1})).silent).toBe(true) (+1 more)
 ```
--  why (commit): 7ccbd5d74 Talk: a brief ruled not to stand waits for a change
+-  why (commit): 7ccbd5d74b Talk: a brief ruled not to stand waits for a change
   and a pass
 
 ##  packages/marketing/tests/marketing/services/talk-share-a.test.ts
@@ -227,7 +227,7 @@ new:
     expect((await call((await moveOf(r, id, ruler)).host, "consult_answer",
     {consult: id, answer: "It stands.", stands: true})).ok).toBe(true)
 ```
--  why (commit): fb46f9c23 Tests made firm again: results asserted by value, no
+-  why (commit): fb46f9c239 Tests made firm again: results asserted by value, no
   todo left
 
 39. still holds after a ruling a side has not confirmed
@@ -240,7 +240,7 @@ new:
     expect((await move(r, id, "copywriter", "talk_close", {talk: id, settled:
     false, words: "No."})).ok).toBe(true)
 ```
--  why (commit): bf8260b13 Merge commit 'a89b84f289' into claude/w-talks-k
+-  why (commit): bf8260b132 Merge commit 'a89b84f289' into claude/w-talks-k
 
 ##  packages/marketing/tests/marketing/services/talk-share-c.test.ts
 
@@ -252,7 +252,7 @@ old:
 new:
     expect((await answer(r, t.id, ruler, "It stands.")).ok).toBe(true)
 ```
--  why (commit): fb46f9c23 Tests made firm again: results asserted by value, no
+-  why (commit): fb46f9c239 Tests made firm again: results asserted by value, no
   todo left
 
 ##  packages/marketing/tests/marketing/services/talk-share-s.test.ts
@@ -265,7 +265,7 @@ old:
 new:
     expect(said).toMatch(/^We have sent it again\..*management/) (+1 more)
 ```
--  why (commit): de2da4002 Support: one record of the passed words, checked by
+-  why (commit): de2da40026 Support: one record of the passed words, checked by
   hash at sending
 
 42. asks a seat with no words three times, then holds
@@ -276,7 +276,7 @@ old:
 new:
     expect([asked, await rows()]).toEqual([1, []]) (+3 more)
 ```
--  why (commit): 1ea123ea1 Support: one ask a slot; at the third silence the
+-  why (commit): 1ea123ea15 Support: one ask a slot; at the third silence the
   line, the row, the talk
 
 43. tells it once, and only after a matter is passed up
@@ -288,5 +288,5 @@ new:
     expect([await talks(y.r).then((l) => l.length), own!.asker !== own!.to])
     .toEqual([1, true])
 ```
--  why (commit): b9d2b1298 Support and intake watch: no seat passes its own
+-  why (commit): b9d2b12989 Support and intake watch: no seat passes its own
   words

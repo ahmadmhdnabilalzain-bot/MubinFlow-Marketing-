@@ -1,6 +1,6 @@
 # Step 2: changed assertions, part 1 of 9
 
-Compared: main 030b8e90ab with 7504760691. Old and new show the
+Compared: main 030b8e90ab with 1161cee3ea. Old and new show the
 first assertion that left and the first that came.
 
 ##  apps/web/tests/audit-standin.test.ts
@@ -15,7 +15,7 @@ new:
     expect(await chatAct(ports, who, {kind: "confirm", client: C, service, text:
     "Confirmed", shown} as never)).toMatchObject({ok: true})
 ```
--  why (commit): ff904c5c8 Join e70531064e
+-  why (commit): ff904c5c8f Join e70531064e
 
 ##  apps/web/tests/chat.test.ts
 
@@ -29,8 +29,8 @@ new:
     expect(await act(ports, who, {kind: "confirm", ...shownNone, client: C,
     text: "Confirmed"})).toMatchObject({ok: false, code: "not-ready"})
 ```
--  why (commit): 0a65b5d9a The walk over every reader; web fixtures declare what
-  they show
+-  why (commit): 0a65b5d9ae The walk over every reader; web fixtures declare
+  what they show
 
 3. hands over a chat the reviewer passed and the client confirmed
 
@@ -42,8 +42,8 @@ new:
     expect((await act(ports, who, {kind: "confirm", ...shownNone, client: C,
     text: "Confirmed"})).ok) .toBe(true)
 ```
--  why (commit): 0a65b5d9a The walk over every reader; web fixtures declare what
-  they show
+-  why (commit): 0a65b5d9ae The walk over every reader; web fixtures declare
+  what they show
 
 ##  apps/web/tests/e2e/client.test.ts
 
@@ -55,7 +55,7 @@ old:
 new:
     expect(await main(p)).toContain("Sent back, with our team") (+1 more)
 ```
--  why (commit): b7b07b886 A piece no maker takes up reads as with our team
+-  why (commit): b7b07b886c A piece no maker takes up reads as with our team
 
 ##  apps/web/tests/search-chat.test.ts
 
@@ -69,8 +69,8 @@ new:
     expect((await act({kind: "confirm", ...shownNone, client: "c9", service:
     "search-optimisation", text: "Confirmed"})).ok).toBe(true)
 ```
--  why (commit): 0a65b5d9a The walk over every reader; web fixtures declare what
-  they show
+-  why (commit): 0a65b5d9ae The walk over every reader; web fixtures declare
+  what they show
 
 ##  packages/arabic-gate/tests/talk-limits.test.ts
 
@@ -84,7 +84,7 @@ new:
     expect(await most(false)).toEqual({total: 42, editor: 5, second: 5, writer:
     4, ruler: 13, receipts: 18, rewrites: 4}) (+1 more)
 ```
--  why (commit): f1b06d8b8 Join claude/w-closed-loop 9d519d5dcd
+-  why (commit): f1b06d8b8b Join claude/w-closed-loop 9d519d5dcd
 
 ##  packages/arabic-gate/tests/talk-ruling.test.ts
 
@@ -96,7 +96,7 @@ old:
 new:
     expect(r.approved).toBe(false) (+3 more)
 ```
--  why (commit): f7c47d09d Arabic gate: a "stands" lifts no reader's fault; new
+-  why (commit): f7c47d09d2 Arabic gate: a "stands" lifts no reader's fault; new
   wording frees it
 
 8. asks a lifted reader again once the writer changes it
@@ -107,7 +107,7 @@ old:
 new:
     expect((await run(again)).approved).toBe(false) (+1 more)
 ```
--  why (commit): f7c47d09d Arabic gate: a "stands" lifts no reader's fault; new
+-  why (commit): f7c47d09d2 Arabic gate: a "stands" lifts no reader's fault; new
   wording frees it
 
 ##  packages/host-prod/tests/ads-cap-door.test.ts
@@ -120,7 +120,7 @@ old:
 new:
     expect(r.pass(3)).rejects.toThrow("service down:") (+4 more)
 ```
--  why (commit): 44aff483e Click-cap talk: a silent seat is asked again at the
+-  why (commit): 44aff483e2 Click-cap talk: a silent seat is asked again at the
   talk's wake times
 
 ##  packages/host-prod/tests/build-record.test.ts
@@ -135,7 +135,7 @@ new:
     expect([...seen]).toEqual(["match:demo:C-0001-J001:the headline",
     "match:demo:C-0001-J001:the headline-o1"]) (+1 more)
 ```
--  why (commit): 63b731003 A later build or file that still fails is told as a
+-  why (commit): 63b7310038 A later build or file that still fails is told as a
   new opening
 
 ##  packages/host-prod/tests/review-today-locks.test.ts
@@ -148,7 +148,7 @@ old:
 new:
     expect(r.early).toBe(STANDS)
 ```
--  why (commit): 5669dfa2d A second website order is held and told, not passed
+-  why (commit): 5669dfa2d0 A second website order is held and told, not passed
   as started
 
 12. waits to mark it delivered
@@ -159,7 +159,7 @@ old:
 new:
     expect(r.early).toBe(STANDS)
 ```
--  why (commit): 5669dfa2d A second website order is held and told, not passed
+-  why (commit): 5669dfa2d0 A second website order is held and told, not passed
   as started
 
 ##  packages/host-prod/tests/runner.test.ts
@@ -176,7 +176,7 @@ new:
     "lessons-export", "site-bar", "delivery", "mail-outbox", "commerce-release",
     …
 ```
--  why (commit): e559482b6 A chat reply waits for its checker: no send past an
+-  why (commit): e559482b62 A chat reply waits for its checker: no send past an
   open talk
 
 ##  packages/host-prod/tests/settings.test.ts
@@ -191,7 +191,7 @@ new:
     expect(r.required).toEqual(["DATABASE_URL", "MF_JOBS_ROOT",
     "MARKETING_SECRETS_KEY", "MARKETING_ORDERS_DIR"])
 ```
--  why (commit): eefac3a26 The start has a jobs folder, or the host does not
+-  why (commit): eefac3a262 The start has a jobs folder, or the host does not
   start
 
 15. uses the variables the configuration names
@@ -202,7 +202,7 @@ old:
 new:
     expect(r.required).toEqual(["MY_DB", "MF_JOBS_ROOT"])
 ```
--  why (commit): eefac3a26 The start has a jobs folder, or the host does not
+-  why (commit): eefac3a262 The start has a jobs folder, or the host does not
   start
 
 ##  packages/host-prod/tests/talk-silent-seat.test.ts
@@ -215,7 +215,7 @@ old:
 new:
     expect(await consults(h)).toEqual([["blocked", "consult"]]) (+3 more)
 ```
--  why (commit): f85aa9349 NOT FOR JOINING yet: a silent talk never leaves a
+-  why (commit): f85aa93495 NOT FOR JOINING yet: a silent talk never leaves a
   dead task
 
 17. buys no run again after a crash that follows its record
@@ -226,7 +226,7 @@ old:
 new:
     expect(await consults(h)).toEqual([["blocked", "consult"]])
 ```
--  why (commit): f85aa9349 NOT FOR JOINING yet: a silent talk never leaves a
+-  why (commit): f85aa93495 NOT FOR JOINING yet: a silent talk never leaves a
   dead task
 
 18. closes no talk on a spent run taken again
@@ -237,7 +237,7 @@ old:
 new:
     expect(await consults(h)).toEqual([["blocked", "consult"]])
 ```
--  why (commit): f85aa9349 NOT FOR JOINING yet: a silent talk never leaves a
+-  why (commit): f85aa93495 NOT FOR JOINING yet: a silent talk never leaves a
   dead task
 
 ##  packages/intake-reader/tests/read.test.ts
@@ -254,7 +254,7 @@ new:
     TextEncoder().encode("a,b\n1,2"), extension: "csv", purpose:
     "other"})).toMatchObject({ok: true, text:… (+3 more)
 ```
--  why (commit): e9398c0a5 One kept answer for every paid reading in the app;
+-  why (commit): e9398c0a59 One kept answer for every paid reading in the app;
   unreadable files set aside
 
 20. sees the picture in a Word file that has no text
@@ -267,7 +267,7 @@ new:
     expect(await reader({client: "demo", bytes: docxPicture(), extension:
     "docx", purpose: "other"})).toMatchObject({ok: true, text: "Seen in Word"})
 ```
--  why (commit): e9398c0a5 One kept answer for every paid reading in the app;
+-  why (commit): e9398c0a59 One kept answer for every paid reading in the app;
   unreadable files set aside
 
 21. says image-only with no model, and when the model fails
@@ -280,5 +280,5 @@ new:
     expect(await a.reader({client: "demo", bytes: pngOf(), extension: "png",
     purpose: "other"})).toEqual({ok: false, reason: "image-only"}) (+2 more)
 ```
--  why (commit): e9398c0a5 One kept answer for every paid reading in the app;
+-  why (commit): e9398c0a59 One kept answer for every paid reading in the app;
   unreadable files set aside

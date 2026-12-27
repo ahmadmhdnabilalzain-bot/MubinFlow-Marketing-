@@ -1,10 +1,50 @@
 # Step 2: changed assertions, part 8 of 9
 
-Compared: main 030b8e90ab with 7504760691. Old and new show the
+Compared: main 030b8e90ab with 1161cee3ea. Old and new show the
 first assertion that left and the first that came.
 
-##  tools/talk-channels.test.mjs (continued)
-152. only the named rows differ from three rounds, each by name
+##  tools/social-buyer-fix.test.mjs (continued)
+152. a buyer who says no is heard, then it goes on, marked
+
+```
+old:
+    assert.match(p.left.join(), /not understood[\s\S]*gone on/)
+new:
+    assert.equal(got.ok, false, 'the refused piece does not go on') (+3 more)
+```
+-  why (commit): 2d4a10756f Lift tests: stand-ins answer the two seats honestly
+
+##  tools/social-monitors.test.mjs
+
+153. nothing is locked while the maker has no confirmed direction
+
+```
+old:
+    assert.rejects(lockStep({w: {picture: 'A man aged 50 walks.', design: {}},
+    dir: tmp, take: '0123456789ab', character: who, ask, say}), /nothing is loc…
+new:
+    assert.rejects(lockStep({w: {picture: 'A man aged 50 walks.', design: {}},
+    dir: tmp, take: '0123456789ab', character: who, ask, say, talks: jobTalks()…
+```
+-  why (commit): 2a4e384f18 Talks: make-talk does not take the door's row for
+  its own
+
+##  tools/social-positioning.test.mjs
+
+154. an answer out of shape is asked again, then is no pass
+
+```
+old:
+    assert.match(buyerFaults(a).join(), /not passed/)
+new:
+    assert.throws(() => buyerFaults(a), /no readable answer/)
+```
+-  why (commit): 0fb7ee5ca4 A silent reader holds the order; it is no fault for
+  the writer
+
+##  tools/talk-channels.test.mjs
+
+155. only the named rows differ from three rounds, each by name
 
 ```
 old:
@@ -16,12 +56,12 @@ new:
     .map((r) => [r.id, r.rounds]), [['override', 0], ['chat-reply', 2],
     ['picture-jud…
 ```
--  why (commit): 3e6c96738 Merge core c46823f838: one card hold, rule talks kept
-  across rounds
+-  why (commit): 3e6c967387 Merge core c46823f838: one card hold, rule talks
+  kept across rounds
 
 ##  tools/talk-fails-closed.test.mjs
 
-153. the campaign directions stop on a silent writer
+156. the campaign directions stop on a silent writer
 
 ```
 old:
@@ -33,12 +73,12 @@ new:
     say: silent, ask: async () => ({text: JSON.stringify({pick: 1, options:
     [opti…
 ```
--  why (commit): 24f149735 Talks: media review and loop rows go to the order
+-  why (commit): 24f1497352 Talks: media review and loop rows go to the order
   they name
 
 ##  tools/talk-guard.test.mjs
 
-154. no turn in ${name} is written by code
+157. no turn in ${name} is written by code
 
 ```
 old:
@@ -47,12 +87,12 @@ new:
     assert.deepEqual([...found(name, saidByCode), ...found(name, turnsByCode)],
     [])
 ```
--  why (commit): 2cecf3fb1 Probes: a held row must name a held talk before the
+-  why (commit): 2cecf3fb1c Probes: a held row must name a held talk before the
   release sweep
 
 ##  tools/talk-holds-d.test.mjs
 
-155. rich media are not taken on
+158. rich media are not taken on
 
 ```
 old:
@@ -63,10 +103,10 @@ new:
     undefined, {say, talks: jobTalks()}), /talk direction\/rich-media#1: .*not
     co…
 ```
--  why (commit): 24f149735 Talks: media review and loop rows go to the order
+-  why (commit): 24f1497352 Talks: media review and loop rows go to the order
   they name
 
-156. the scenes directed again are not taken on
+159. the scenes directed again are not taken on
 
 ```
 old:
@@ -78,10 +118,10 @@ new:
     'Warmer light.', brief: {}, c: 'c', o: 'o', ask, // the owner's review hold
     (4t…
 ```
--  why (commit): 24f149735 Talks: media review and loop rows go to the order
+-  why (commit): 24f1497352 Talks: media review and loop rows go to the order
   they name
 
-157. the campaign directions are not taken on
+160. the campaign directions are not taken on
 
 ```
 old:
@@ -91,12 +131,12 @@ new:
     assert.rejects(makeDirections({ask, model: 'm', brief: {}, say, talks:
     jobTalks()}), /talk direction\/campaign#1: .*not confirmed/)
 ```
--  why (commit): 24f149735 Talks: media review and loop rows go to the order
+-  why (commit): 24f1497352 Talks: media review and loop rows go to the order
   they name
 
 ##  tools/talk-holds-doors.test.mjs
 
-158. rich media are not taken on
+161. rich media are not taken on
 
 ```
 old:
@@ -108,10 +148,10 @@ new:
     undefined, {say, talks: jobTalks()}), held('direction/rich-media#1',
     'film-ed…
 ```
--  why (commit): 24f149735 Talks: media review and loop rows go to the order
+-  why (commit): 24f1497352 Talks: media review and loop rows go to the order
   they name
 
-159. the scenes directed again are not taken on
+162. the scenes directed again are not taken on
 
 ```
 old:
@@ -123,10 +163,10 @@ new:
     jobTalks(), review: 'Warmer light.', brief: {}, c: 'c', o: 'o', ask, // the
     owne…
 ```
--  why (commit): 24f149735 Talks: media review and loop rows go to the order
+-  why (commit): 24f1497352 Talks: media review and loop rows go to the order
   they name
 
-160. the campaign directions are not taken on
+163. the campaign directions are not taken on
 
 ```
 old:
@@ -137,12 +177,12 @@ new:
     jobTalks()}), held('direction/campaign#1', 'copywriter',
     'creative-director'))
 ```
--  why (commit): 24f149735 Talks: media review and loop rows go to the order
+-  why (commit): 24f1497352 Talks: media review and loop rows go to the order
   they name
 
 ##  tools/talk-maker.test.mjs
 
-161. a dropped guide still unconfirmed holds a second run
+164. a dropped guide still unconfirmed holds a second run
 
 ```
 old:
@@ -150,12 +190,12 @@ old:
 new:
     assert.rejects(run('research failed lately', good), HELD)
 ```
--  why (commit): c7b89d36d Film script, direction, loop review and lettering
+-  why (commit): c7b89d36d8 Film script, direction, loop review and lettering
   pass only by the change
 
 ##  tools/talk-new-work.test.mjs
 
-162. new work carries the ruling out; code states only that fact
+165. new work carries the ruling out; code states only that fact
 
 ```
 old:
@@ -163,12 +203,12 @@ old:
 new:
     assert.deepEqual(w.asked.map(wordsOf), ['Say the hour.'])
 ```
--  why (commit): c7b89d36d Film script, direction, loop review and lettering
+-  why (commit): c7b89d36d8 Film script, direction, loop review and lettering
   pass only by the change
 
 ##  tools/talk-own-words.test.mjs
 
-163. a judge\'s no on the last take goes to the manager, no third take
+166. a judge\'s no on the last take goes to the manager, no third take
 
 ```
 old:
@@ -177,10 +217,10 @@ old:
 new:
     assert.equal(said(got), why) (+1 more)
 ```
--  why (commit): 3d8d887bb People: a held talk's row is handed the step's own
+-  why (commit): 3d8d887bb4 People: a held talk's row is handed the step's own
   reason
 
-164. heard gives the manager\'s ruling back to whoever makes the take
+167. heard gives the manager\'s ruling back to whoever makes the take
 
 ```
 old:
@@ -189,10 +229,10 @@ new:
     assert.deepEqual(got.map((x) => x && wordsOf(x)), [undefined, undefined,
     'Show hands only.'])
 ```
--  why (commit): c7b89d36d Film script, direction, loop review and lettering
+-  why (commit): c7b89d36d8 Film script, direction, loop review and lettering
   pass only by the change
 
-165. a no that is not of taste is never lifted by a ruling
+168. a no that is not of taste is never lifted by a ruling
 
 ```
 old:
@@ -201,11 +241,11 @@ new:
     assert.match(got.error?.message ?? '', /is ruled "stands", not lifted/) (+1
     more)
 ```
--  why (commit): 2d4a10756 Lift tests: stand-ins answer the two seats honestly
+-  why (commit): 2d4a10756f Lift tests: stand-ins answer the two seats honestly
 
 ##  tools/talk-received.test.mjs
 
-166. one ruling buys one redo, told that it is a ruling
+169. one ruling buys one redo, told that it is a ruling
 
 ```
 old:
@@ -214,12 +254,12 @@ new:
     assert.deepEqual(ruledRedos.map(([q, ruled]) => [wordsOf(q), ruled]), [['Say
     the hour.', true]])
 ```
--  why (commit): c7b89d36d Film script, direction, loop review and lettering
+-  why (commit): c7b89d36d8 Film script, direction, loop review and lettering
   pass only by the change
 
 ##  tools/talk-reopen.test.mjs
 
-167. held after ${name}: reopens, and holds at the same limits
+170. held after ${name}: reopens, and holds at the same limits
 
 ```
 old:
@@ -227,12 +267,12 @@ old:
 new:
     assert.deepEqual([w.orders.length, w.asks], after)
 ```
--  why (commit): eaae5ed74 An unanswered maker is held with its row; tests take
+-  why (commit): eaae5ed74a An unanswered maker is held with its row; tests take
   the new rule
 
 ##  tools/talk-ruled-again.test.mjs
 
-168. "stands" after one question: nothing is reworked
+171. "stands" after one question: nothing is reworked
 
 ```
 old:
@@ -240,42 +280,5 @@ old:
 new:
     assert.equal(t.stands, false)
 ```
--  why (commit): 3124f4af0 A take-back has its own field, and lifted words are
+-  why (commit): 3124f4af01 A take-back has its own field, and lifted words are
   not ordered
-
-169. "does not stand" to "stands" and back: the whole ruling is followed
-
-```
-old:
-    assert.ok(acted[0].includes(part), part)
-new:
-    assert.ok(acted[0].includes('No: say the hour.')) (+1 more)
-```
--  why (commit): 3124f4af0 A take-back has its own field, and lifted words are
-  not ordered
-
-##  tools/talk-ruled-consult.test.mjs
-
-170. the maker gets the ruling; the asker takes the changed one
-
-```
-old:
-    assert.deepEqual(r.given, [RULING])
-new:
-    assert.deepEqual(r.given.map(wordsOf), [RULING])
-```
--  why (commit): c7b89d36d Film script, direction, loop review and lettering
-  pass only by the change
-
-##  tools/talk-ruled-makers.test.mjs
-
-171. approve: the seat on the record remakes it and the asker reads it
-
-```
-old:
-    assert.equal(remake.question, RULING)
-new:
-    assert.equal(wordsOf(remake.question), RULING)
-```
--  why (commit): c7b89d36d Film script, direction, loop review and lettering
-  pass only by the change

@@ -1,12 +1,12 @@
 # Step 2: what changed in the tests
 
-Compared: main `030b8e90ab` with core `7504760691`
+Compared: main `030b8e90ab` with core `1161cee3ea`
 (`claude/w-closed-loop`). Later heads add to these files.
 
 ## Method
 
-- `git diff --find-renames` over test files, kits and fixtures: 1232
-  files, 811 new and 421 changed; none deleted or renamed as a file.
+- `git diff --find-renames` over test files, kits and fixtures: 1243
+  files, 819 new and 424 changed; none deleted or renamed as a file.
 - Every `test()` and `it()` of main in a changed file was matched to one
   in core by title, then by likeness of its body.
 - Only assertions were compared (`expect`, `assert`), plus constants in
@@ -21,11 +21,11 @@ Compared: main `030b8e90ab` with core `7504760691`
 | a | tests of main with no match in core | 23 |
 | b | existing tests newly skipped or todo | 0 |
 | b | new tests that carry skip, todo or a run condition | 2 |
-| c | tests with an assertion changed or gone | 173 |
+| c | tests with an assertion changed or gone | 176 |
 | c | files whose shared helper assertion changed | 4 |
 | d | renamed with the same assertions | 9 |
 | d | moved to another file with the same assertions | 0 |
-| new | tests in core with no match in main | 2588 |
+| new | tests in core with no match in main | 2613 |
 
 Class c is in `step2-tests-changed-01.md` to
 `step2-tests-changed-09.md`.
@@ -48,7 +48,7 @@ follow the rule of commit 436c45759: no composed step after two pictures.
 
 1. packages/arabic-gate/tests/talk-ruling.test.ts
   lifts no checker's finding the reader did not clear
-  -  why (commit): f7c47d09d Arabic gate: a "stands" lifts no reader's fault;
+  -  why (commit): f7c47d09d2 Arabic gate: a "stands" lifts no reader's fault;
     new wording frees it
 
 2. packages/marketing/tests/marketing/services/intake-needs.test.ts
@@ -57,22 +57,22 @@ follow the rule of commit 436c45759: no composed step after two pictures.
 
 3. packages/worker-service/tests/website-waiting.test.ts
   goes on without a refused picture and tells the client once
-  -  why (commit): 436c45759 Picture spend rule: one new picture, then held,
+  -  why (commit): 436c45759b Picture spend rule: one new picture, then held,
     never composed
 
 4. tools/cards-drop-talk.test.mjs
   a silent writer is asked twice, then the run stops
-  -  why (commit): 0a61acca5 Five silent kinds come back with nothing made
+  -  why (commit): 0a61acca52 Five silent kinds come back with nothing made
     twice; cards drop holds silence
 
 5. tools/picture-maker-words.test.mjs
   a composed step is answered by the maker seat
-  -  why (commit): 436c45759 Picture spend rule: one new picture, then held,
+  -  why (commit): 436c45759b Picture spend rule: one new picture, then held,
     never composed
 
 6. tools/picture-maker-words.test.mjs
   a maker seat that says nothing is refused
-  -  why (commit): 436c45759 Picture spend rule: one new picture, then held,
+  -  why (commit): 436c45759b Picture spend rule: one new picture, then held,
     never composed
 
 7. tools/picture-remake.test.mjs
@@ -89,7 +89,7 @@ follow the rule of commit 436c45759: no composed step after two pictures.
 
 10. tools/picture-remake.test.mjs
   a remake that fails or is not connected is paid once, then the other ways
-  -  why (commit): c7b89d36d Film script, direction, loop review and lettering
+  -  why (commit): c7b89d36d8 Film script, direction, loop review and lettering
     pass only by the change
 
 11. tools/picture-remake.test.mjs
@@ -114,22 +114,22 @@ follow the rule of commit 436c45759: no composed step after two pictures.
 
 16. tools/review-ci-legs.test.mjs
   the matrix names every leg of the split, and no other
-  -  why (commit): 66a122286 Kill walks have their own CI job, one file at a
+  -  why (commit): 66a122286b Kill walks have their own CI job, one file at a
     time, in smaller parts
 
 17. tools/review-picture-models.test.mjs
   the website maker has a door for every listed model
-  -  why (commit): 436c45759 Picture spend rule: one new picture, then held,
+  -  why (commit): 436c45759b Picture spend rule: one new picture, then held,
     never composed
 
 18. tools/review-talks-ruled-rows.test.mjs
   the maker is given the ruling before the step is composed
-  -  why (commit): 24f149735 Talks: media review and loop rows go to the order
+  -  why (commit): 24f1497352 Talks: media review and loop rows go to the order
     they name
 
 19. tools/review-talks-ruled-rows.test.mjs
   a composition the director turns down holds, and is read once
-  -  why (commit): 24f149735 Talks: media review and loop rows go to the order
+  -  why (commit): 24f1497352 Talks: media review and loop rows go to the order
     they name
 
 20. tools/talk-maker.test.mjs
@@ -142,12 +142,13 @@ follow the rule of commit 436c45759: no composed step after two pictures.
 
 22. tools/talk-ruling-acted.test.mjs
   a composed step ruled not to stand stops, and stops again
-  -  why (commit): 24f149735 Talks: media review and loop rows go to the order
+  -  why (commit): 24f1497352 Talks: media review and loop rows go to the order
     they name
 
 23. tools/website-talks.test.mjs
   R16: a ruling to go on lets the step and the approval pass
-  -  why (commit): 2d4a10756 Lift tests: stand-ins answer the two seats honestly
+  -  why (commit): 2d4a10756f Lift tests: stand-ins answer the two seats
+    honestly
 
 ## d. Renamed, same assertions
 

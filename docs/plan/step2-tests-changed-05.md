@@ -1,11 +1,23 @@
 # Step 2: changed assertions, part 5 of 9
 
-Compared: main 030b8e90ab with 7504760691. Old and new show the
+Compared: main 030b8e90ab with 1161cee3ea. Old and new show the
 first assertion that left and the first that came.
 
 ##  tools/concept-preview-run.test.mjs (continued)
 
-87. 4qf: the summary counts calls and cost, names every held concept with why,
+87. 4qh: no money figure stops the run; at three times the estimate the team is
+  told once
+
+```
+old:
+    assert.equal(row.rounds, 3, 'the bounded remakes end it')
+new:
+    assert.equal(row.rounds, 2, 'the bounded remakes end it')
+```
+-  why (commit): 02585b37e6 Previews: two paid makes a piece, held talks always
+  have their row
+
+88. 4qf: the summary counts calls and cost, names every held concept with why,
   and is written beside the record
 
 ```
@@ -14,12 +26,12 @@ old:
 new:
     assert.deepEqual(sum.calls, {writer: 2, image: 2, judge: 2}) (+1 more)
 ```
--  why (commit): 02585b37e Previews: two paid makes a piece, held talks always
+-  why (commit): 02585b37e6 Previews: two paid makes a piece, held talks always
   have their row
 
 ##  tools/concept-preview.test.mjs
 
-88. 4qf: a judge fail remakes once with the whole verdict, then holds
+89. 4qf: a judge fail remakes once with the whole verdict, then holds
 
 ```
 old:
@@ -27,10 +39,10 @@ old:
 new:
     assert.equal(row.rounds, 2) (+4 more)
 ```
--  why (commit): 02585b37e Previews: two paid makes a piece, held talks always
+-  why (commit): 02585b37e6 Previews: two paid makes a piece, held talks always
   have their row
 
-89. 4qf: the image call is the typed fal edit, 16:9 at 2K, with the references
+90. 4qf: the image call is the typed fal edit, 16:9 at 2K, with the references
   as data addresses, through the metered seam
 
 ```
@@ -43,10 +55,10 @@ new:
     [{label: 'bad', bytes: Buffer.from('not a picture')}]}, {check: {notes: [],
     sect…
 ```
--  why (commit): 54a794836 Paid door: a preview picture is named by place and
+-  why (commit): 54a794836f Paid door: a preview picture is named by place and
   take, not words; a second ask under way leaves one row
 
-90. am-33: a call the gateway refused is held as "usage refused", never as a
+91. am-33: a call the gateway refused is held as "usage refused", never as a
   submit that went out
 
 ```
@@ -59,12 +71,12 @@ new:
     prompt(), refs: [{label: 'w', bytes: PNG}]}, {check: {notes: [], sections…
     (+1 more)
 ```
--  why (commit): 54a794836 Paid door: a preview picture is named by place and
+-  why (commit): 54a794836f Paid door: a preview picture is named by place and
   take, not words; a second ask under way leaves one row
 
 ##  tools/concept-shared-lean.test.mjs
 
-91. the lean block keeps what only the intake holds
+92. the lean block keeps what only the intake holds
 
 ```
 old:
@@ -72,11 +84,11 @@ old:
 new:
     assert.equal(lean.includes(said), usable.includes(u), u.name)
 ```
--  why (commit): 8a40389f6 Test what is read of uploads against the door
+-  why (commit): 8a40389f68 Test what is read of uploads against the door
 
 ##  tools/copy-review.test.mjs
 
-92. a page under 90 goes to its writer; again when it falls again,\nand the
+93. a page under 90 goes to its writer; again when it falls again,\nand the
   third time the manager rules
 
 ```
@@ -85,21 +97,21 @@ old:
 new:
     assert.equal(last.turns.filter((x) => x.kind === 'confirm').length, 3)
 ```
--  why (commit): 0a6856c26 A held direction goes on with what its maker gave;
+-  why (commit): 0a6856c26f A held direction goes on with what its maker gave;
   nothing bought again
 
 ##  tools/copy-ruled.test.mjs
 
-93. eight pages of five long faults: the fourth review runs
+94. eight pages of five long faults: the fourth review runs
 
 ```
 old:
     assert.equal(after.record.talks.length, 3) (+1 more)
 new: (nothing)
 ```
--  why (commit): 2d4a10756 Lift tests: stand-ins answer the two seats honestly
+-  why (commit): 2d4a10756f Lift tests: stand-ins answer the two seats honestly
 
-94. after a ruling a new fault reaches the writer, the ruled one not
+95. after a ruling a new fault reaches the writer, the ruled one not
 
 ```
 old:
@@ -107,11 +119,11 @@ old:
 new:
     assert.equal(w.sent.length, paid)
 ```
--  why (commit): 2d4a10756 Lift tests: stand-ins answer the two seats honestly
+-  why (commit): 2d4a10756f Lift tests: stand-ins answer the two seats honestly
 
 ##  tools/fal-scribe.test.mjs
 
-95. a refusal or a timeout is an error, never a quiet null
+96. a refusal or a timeout is an error, never a quiet null
 
 ```
 old:
@@ -121,12 +133,12 @@ new:
     assert.rejects(scribeRun(SOUND, {send: locked.send, jobs: own()}), /submit
     403.*Exhausted balance/) (+2 more)
 ```
--  why (commit): 785b7c8bc Paid door: a folder and a piece for every ask, a slot
-  for each, no hang
+-  why (commit): 785b7c8bc2 Paid door: a folder and a piece for every ask, a
+  slot for each, no hang
 
 ##  tools/film-music-writer.test.mjs
 
-96. 5aw: the film music prompt is written and judged
+97. 5aw: the film music prompt is written and judged
 
 ```
 old:
@@ -134,12 +146,12 @@ old:
 new:
     assert.deepEqual([...got.bytes], [...SOUND])
 ```
--  why (commit): 785b7c8bc Paid door: a folder and a piece for every ask, a slot
-  for each, no hang
+-  why (commit): 785b7c8bc2 Paid door: a folder and a piece for every ask, a
+  slot for each, no hang
 
 ##  tools/film-speech-direct.test.mjs
 
-97. speech goes straight to ElevenLabs with the guide
+98. speech goes straight to ElevenLabs with the guide
 
 ```
 old:
@@ -147,12 +159,12 @@ old:
 new:
     assert.deepEqual([...got.bytes], [...SOUND])
 ```
--  why (commit): 785b7c8bc Paid door: a folder and a piece for every ask, a slot
-  for each, no hang
+-  why (commit): 785b7c8bc2 Paid door: a folder and a piece for every ask, a
+  slot for each, no hang
 
 ##  tools/floor-ruled-held.test.mjs
 
-98. still bad: held with one row, reopened by a person, tried again
+99. still bad: held with one row, reopened by a person, tried again
 
 ```
 old:
@@ -160,12 +172,12 @@ old:
 new:
     assert.equal(JSON.parse(fs.readFileSync(row, 'utf8')).length, 1)
 ```
--  why (commit): 0aa0bd682 Floor: a piece still waited for keeps its row from
+-  why (commit): 0aa0bd6826 Floor: a piece still waited for keeps its row from
   the ruling on
 
 ##  tools/floor-social.test.mjs
 
-99. social floor: a score that is missing or out of range is refused
+100. social floor: a score that is missing or out of range is refused
 
 ```
 old:
@@ -174,12 +186,12 @@ new:
     assert.equal(parseScores('\'\'\'json\n${JSON.stringify(ok)}\n\'\'\'', ['A',
     'B']).B.type, 6) (+1 more)
 ```
--  why (commit): 79c9f9763 A judging answer is read one way: no quoted form is a
-  verdict
+-  why (commit): 79c9f9763d A judging answer is read one way: no quoted form is
+  a verdict
 
 ##  tools/gen-loop-shelf.test.mjs
 
-100. a make the spend gate refused is not counted
+101. a make the spend gate refused is not counted
 
 ```
 old:
@@ -187,12 +199,12 @@ old:
 new:
     assert.rejects(refused, /cap is/) (+1 more)
 ```
--  why (commit): 0b39e7f37 Red: silence in the judge rounds, the spend gate's
+-  why (commit): 0b39e7f377 Red: silence in the judge rounds, the spend gate's
   row, a silent module reviewer
 
 ##  tools/gen-loop-talk.test.mjs
 
-101. the talk is saved after each move
+102. the talk is saved after each move
 
 ```
 old:
@@ -200,12 +212,12 @@ old:
 new:
     assert.equal(saved.length, talk.turns.length - 1 + 2 + 3 + 3) (+1 more)
 ```
--  why (commit): 1d5c4d500 Lift tests: a dropped card nobody could read stays
+-  why (commit): 1d5c4d5007 Lift tests: a dropped card nobody could read stays
   held; lift asks save
 
 ##  tools/gen-loop-tries.test.mjs
 
-102. through the real gate: a vendor's 422 is not counted
+103. through the real gate: a vendor's 422 is not counted
 
 ```
 old:
@@ -213,11 +225,11 @@ old:
 new:
     assert.equal(calls, 1)
 ```
--  why (commit): db9a85e1d Paid calls: an ask is named by its place and take
+-  why (commit): db9a85e1d1 Paid calls: an ask is named by its place and take
 
 ##  tools/hand-over-clock.test.mjs
 
-103. the line drops at the one who asked: a try left, no row
+104. the line drops at the one who asked: a try left, no row
 
 ```
 old:
@@ -225,12 +237,12 @@ old:
 new:
     assert.equal(rows().length, 1) (+3 more)
 ```
--  why (commit): e8240d5f9 Hand-overs: closed answers, silence on one clock
+-  why (commit): e8240d5f96 Hand-overs: closed answers, silence on one clock
   without end
 
 ##  tools/hand-over.test.mjs
 
-104. a website order goes past the sector bar on the real door
+105. a website order goes past the sector bar on the real door
 
 ```
 old:
@@ -238,50 +250,29 @@ old:
 new:
     assert.ok(standInBar(seen[0].system + seen[0].task), 'the bar was told')
 ```
--  why (commit): 8780de316 Old reds: stand-ins answer the bar as asked; two gate
-  openers named
+-  why (commit): 8780de3164 Old reds: stand-ins answer the bar as asked; two
+  gate openers named
 
-##  tools/held-row.test.mjs
+##  tools/held-bridge-d.test.mjs
 
-105. 4k: the stand-in picture never takes a held run for finished
-
-```
-old:
-    assert.rejects(pictureOrStandIn({prompt: 'a baker', ratio: '4:5', job:
-    'INT-held', dir: tmp(), people: true, ...stands(), small: async () =>
-    ({text: J…
-new:
-    assert.rejects(pictureOrStandIn({prompt: 'a baker', ratio: '4:5', job:
-    'INT-held', dir: tmp(), people: true, piece: 'p1 cover', ...stands(), small:
-    as…
-```
--  why (commit): 0335f0c81 Film: a picture made under a ruling carries the
-  refused one
-
-##  tools/judge-talk-held.test.mjs
-
-106. a rework passed as 'act' is run on the ruling
+106. held again is a new alarm; two rows are two alarms
 
 ```
 old:
-    assert.deepEqual(given, ['Cut it.'])
+    assert.equal((await w.alarms()).length, 3)
 new:
-    assert.equal(given.length, 1) (+1 more)
+    assert.equal(after.length, 2) (+3 more)
 ```
--  why (commit): c7b89d36d Film script, direction, loop review and lettering
-  pass only by the change
+-  why (commit): 1261f55134 Three expectations follow one row a matter and noted
+  words
 
-##  tools/people-path.test.mjs
-
-107. a prompt the reading refuses is never sent to a model
+107. a floor piece its maker still refuses raises a new alarm
 
 ```
 old:
-    assert.rejects(door.edit({prompt: 'a counter', ratio: '4:5', people:
-    false}), (e) => e.underAge)
+    assert.equal((await w.alarms()).length, 2)
 new:
-    assert.rejects(door.edit({prompt: 'a counter', ratio: '4:5', piece: 'p1
-    cover', people: false}), (e) => e.underAge)
+    assert.equal(more.length, 0) (+3 more)
 ```
--  why (commit): 0335f0c81 Film: a picture made under a ruling carries the
-  refused one
+-  why (commit): 1261f55134 Three expectations follow one row a matter and noted
+  words
