@@ -38,7 +38,8 @@ export function adsGoingLive(
 }
 
 /** One open team row for a running order whose promise cannot be kept;
- * it closes by itself once the door is there, or the order is closed. */
+ * it closes by itself once the door is there, or the order no longer
+ * runs, and comes back if it runs again. */
 export async function adsDoorRow(store: MarketingStore, client: string,
   order: string, dark: readonly Platform[], at: string): Promise<void> {
   const subject = `ads-door ${order}`.slice(0, 80);
@@ -49,7 +50,7 @@ export async function adsDoorRow(store: MarketingStore, client: string,
   }
   const figures = `order ${order}: it promises that comments are read and `
     + `answered, and ${adsUnreadWords(dark)}.`;
-  if (!await marketingHeldAlarm(store, client, subject, "your ads",
+  if (!await marketingHeldAlarm(store, client, subject, null,
     figures.slice(0, 400), at, "run", "account-manager", undefined,
     undefined, undefined, order)) {
     throw new Error(`no row could be raised on order ${order}`);

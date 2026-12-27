@@ -1,10 +1,15 @@
 // A promise whose door this server lacks is said by name: in the line
 // read before going live, and on the team's row. No order is refused.
-import { describe, expect, it } from "vitest";
+import {
+  ADS_ORDER_STATE, type AdsPorts,
+} from "@payroll/marketing-worker-service";
+import { describe, expect, it, vi } from "vitest";
 import { ADS_WIRED_DOORS } from "../src/ads-accounts";
 import {
   adsDoorRow, adsGoingLive, adsUnread,
 } from "../src/ads-missing-doors";
+import { repliesStep } from "../src/ads-replies-door";
+import { pgRecords } from "../src/kv";
 import { CLIENT, freshDb, host } from "./kit";
 
 const door = {};
@@ -44,4 +49,39 @@ describe("a running order with no door", () => {
     await adsDoorRow(h.ports.store, CLIENT, "o1", ["meta"], at);
     expect(await rows()).toHaveLength(1);
   });
+});
+
+describe("the row of an order that no longer runs", () => {
+  it("closes, comes back on reopening, and holds nothing of the client's",
+    async () => {
+      const h = await host(await freshDb());
+      vi.spyOn(h.ports.store, "operatorViewClientIds")
+        .mockResolvedValue({ ok: true, clients: [CLIENT] } as never);
+      let closed = false;
+      const ports = { replies: {}, order: { orders: async () => ["o1"],
+        config: async () => ({ closed }) } } as unknown as AdsPorts;
+      const step = repliesStep(h, ports, () => ["meta"]);
+      const state = (at: string) => pgRecords(h.db, h.time.iso)
+        .put(ADS_ORDER_STATE, `${CLIENT}/o1`,
+          { step: at, launched: {}, creatives: {} });
+      const row = async () => {
+        const r = await h.ports.store.get(CLIENT, "alarm",
+          "talk-held/ads-door o1");
+        if (!r.ok) throw new Error(r.message);
+        return r.record;
+      };
+      const pass = async (at: string, shut = false) => {
+        closed = shut;
+        await state(at);
+        await step.run();
+        return (await row()).closedAt === undefined;
+      };
+      expect(await pass("running")).toBe(true);
+      expect((await row()).clientWords).toBeUndefined();
+      expect(await pass("money")).toBe(false);
+      expect(await pass("running")).toBe(true);
+      expect(await pass("running", true)).toBe(false);
+      expect(await pass("running")).toBe(true);
+      expect((await row()).clientWords).toBeUndefined();
+    });
 });
