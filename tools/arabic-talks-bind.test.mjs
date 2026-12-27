@@ -18,13 +18,17 @@ const no = (id) => JSON.stringify({ settled: false, words: 'Not meant.',
   open: [{ id, why: 'says another thing' }] });
 const ruled = (stands) => JSON.stringify({ stands,
   words: 'Say the offer, nothing more.' });
+const yes = JSON.stringify({ settled: true, words: 'It is fine.', open: [] });
 const had = (confirmed) => JSON.stringify({ confirmed,
   words: confirmed ? 'I have it.' : 'I do not take it.' });
 
 /** A writer never content; `o.stands` and `o.confirmed` as given. */
 const gateRun = (o) => {
-  const say = async (role, move) => ({ read: no('h1'),
-    mend: JSON.stringify({ lines: [{ id: 'h1', ar: 'نص' }] }),
+  let mends = 0;
+  const mended = () => JSON.stringify({ lines: [{ id: 'h1',
+    ar: `نص ${'ا'.repeat(mends += 1)}` }] });
+  const say = async (role, move) => ({ read: o.content ? yes : no('h1'),
+    mend: move === 'mend' ? mended() : '',
     rule: ruled(o.stands), have: had(o.confirmed) })[move];
   const gate = async (lines) => ({ approved: o.approved,
     heldBecause: o.approved ? undefined : 'licence line',
@@ -32,7 +36,7 @@ const gateRun = (o) => {
   const dir = o.dir ?? tmp();
   return writerGate(gate, () => ({ writer: 'copywriter', dir, say,
     piece: 'p' }))(
-    [{ id: 'h1', en: 'Offer', ar: 'عرض' }]);
+    [{ id: 'h1', en: 'Offer', ar: o.ar ?? 'عرض' }]);
 };
 
 test('gate: a ruling a side does not confirm stops the work', async () => {
@@ -47,7 +51,19 @@ test('gate: a ruling that stands lifts no hold of the gate', async () => {
   const rows = openRows(path.join(dir, 'order.json'));
   assert.equal(rows.length, 1, JSON.stringify(rows));
   assert.equal(rows[0].talk, rows[0].matter);
+  assert.match(rows[0].why, /new wording that passes/);
+  // the road out: new wording passes, and the row is closed
+  await gateRun({ stands: true, confirmed: true, approved: true, dir,
+    ar: 'عرض اليوم', content: true });
+  assert.deepEqual(openRows(path.join(dir, 'order.json')), []);
 });
+
+test('gate: the ruling "change it" mends, passes and leaves no row',
+  async () => {
+    const dir = tmp();
+    await gateRun({ stands: false, confirmed: true, approved: true, dir });
+    assert.deepEqual(openRows(path.join(dir, 'order.json')), []);
+  });
 
 const briefRun = (confirmed) => {
   let n = 0;

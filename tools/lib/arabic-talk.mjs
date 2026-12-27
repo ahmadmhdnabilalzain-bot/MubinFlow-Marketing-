@@ -8,11 +8,14 @@ import path from 'node:path';
 import { CONFIRM, verdictFaults } from './arabic-verdict.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { fileHeld, fileHeldIn, placeGone } from './held-file.mjs';
-import { openRows } from './held-rows.mjs';
+import { changeRows, openRows } from './held-rows.mjs';
+import { neverLifted } from './lift-ask.mjs';
 import { RULE_ASK, settle, talkProblems } from './talks.mjs';
 import { atHome } from './talk-home.mjs';
 import { onNewWork } from './talk-ruling.mjs';
 import { holds } from './talk-say.mjs';
+import { unlifted } from './talk-state.mjs';
+import { superseded } from './talk-superseded.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const ARABIC_SEAT = 'arabic-editor';
@@ -39,8 +42,9 @@ const parsed = (text) => {
  * is the seat's own call; `mend(ruling)` changes the open lines. */
 export function arabicSpec({ id, writer, about, shown, save, read, mend,
   say, open, work }) {
-  // no ruling lifts the gate: "stands" ends the talk and its hold stays
-  return { id, channel: 'arabic-pass', opener: writer, lift: 'own',
+  return { id, channel: 'arabic-pass', opener: writer,
+    lift: neverLifted('a fault about Arabic words is hard; new wording '
+      + 'that passes frees it, or the ruling "change it"'),
     answerer: ARABIC_SEAT, event: 'opener', about, handed: shown, save, read,
     material: work,
     again: (_w, t) => mend('', t),
@@ -133,6 +137,23 @@ async function talked(run, file) {
   return kept.r;
 }
 
+/** New wording passed: an earlier talk held on these lines is replaced by
+ * it, and its row ends (no ruling ever lifted it). */
+function replace({ dir, file, piece, same }) {
+  for (const row of openRows(file)) {
+    const name = /^arabic-pass:gate:([\w-]+)/.exec(row.talk ?? '')?.[1];
+    const at = name && path.join(dir, `${name}.json`);
+    if (row.piece !== piece || !row.places?.some(same)
+      || !fs.existsSync(at)) continue;
+    const kept = JSON.parse(fs.readFileSync(at, 'utf8'));
+    const i = kept.talks.findIndex((t) => t.id === row.talk);
+    if (i < 0 || !unlifted(kept.talks[i])) continue;
+    kept.talks[i] = superseded(kept.talks[i], 'new wording that passed');
+    writeAtomic(at, `${JSON.stringify(kept, null, 2)}\n`);
+    changeRows(file, row.order, row.matter, () => null);
+  }
+}
+
 /** Where the gate's row lies, and what its lines are of: the words may
  * change before the hold is over, the place in the piece does not. */
 function placed({ dir, order, job = null, piece, places, whole }, sent) {
@@ -144,9 +165,10 @@ function placed({ dir, order, job = null, piece, places, whole }, sent) {
   const same = (p) => at.includes(p);
   const rows = order ? { rows: order } : { dir };
   const file = order ?? path.join(dir, 'order.json');
+  const home = { ...rows, job, piece, data: { places: at },
+    reason: `Lines: ${lines}` };
   return {
-    home: { ...rows, job, piece, data: { places: at },
-      reason: `Lines: ${lines}` },
+    home,
     /** Files the row, in the place of one for the same lines' place. */
     tell(matter, why) {
       placeGone(where, piece, same, matter);
@@ -157,7 +179,11 @@ function placed({ dir, order, job = null, piece, places, whole }, sent) {
       return order ? fileHeld(order, row) : fileHeldIn(dir, row);
     },
     /** The gate closed well here: a piece read whole holds nothing. */
-    passed: () => placeGone(where, piece, whole ? () => true : same),
+    passed: () => {
+      const over = whole ? () => true : same;
+      if (dir) replace({ dir, file, piece, same: over });
+      placeGone(where, piece, over);
+    },
   };
 }
 
