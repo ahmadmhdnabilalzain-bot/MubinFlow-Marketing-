@@ -37,6 +37,9 @@ describe("an approved piece", () => {
       [...x.all["action"]!.values()][0]);
     expect(action).toMatchObject({ state: "held", carriesArabic: true,
       allowedBy: { by: "awaiting", person: "client" } });
+    // the slot is written as its documents are filed: one spelling
+    expect(action.item).toEqual({ type: "calendar-slot",
+      id: "rim-202612-001" });
     expect(await storeApprovedPosts(x.s, "acme", AT)).toEqual([]);
     expect(x.all["post"]!.size).toBe(1);
   });
