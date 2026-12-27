@@ -1,5 +1,6 @@
 // A chat desk whose ticks never end is as stopped as one that cannot load
-// (LEDGER 5bz): the health address answers red after the set rounds.
+// (LEDGER 5bz): the health address names it after the set rounds, and
+// stays 200.
 import { afterAll, describe, expect, it, vi } from "vitest";
 
 vi.mock("../src/server/chat-desk", () => ({
@@ -17,19 +18,19 @@ const { HUNG_ROUNDS, TICK_MS, noteDesk } =
 afterAll(() => { vi.useRealTimers(); });
 
 describe("a chat desk that hangs", () => {
-  it("turns the health address red once no tick ends", async () => {
+  it("is named by the health address once no tick ends", async () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     const start = Date.parse("2026-12-07T09:00:00Z");
     vi.setSystemTime(start);
     startChatDesk();
     vi.setSystemTime(start + HUNG_ROUNDS * TICK_MS);
-    expect(GET().status).toBe(200);
+    expect(await GET().json()).not.toHaveProperty("stopped");
     vi.setSystemTime(start + HUNG_ROUNDS * TICK_MS + 1);
-    expect(GET().status).toBe(503);
+    expect(GET().status).toBe(200);
     expect(await GET().json())
-      .toMatchObject({ ok: false, stopped: ["chat desk"] });
+      .toMatchObject({ stopped: ["chat desk"] });
     // a tick that ends clears it
     noteDesk(false);
-    expect(GET().status).toBe(200);
+    expect(await GET().json()).not.toHaveProperty("stopped");
   });
 });

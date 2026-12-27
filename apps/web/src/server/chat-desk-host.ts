@@ -9,7 +9,7 @@ import {
 import { chatStandIn } from "./chat-standin";
 import { chatDesk, type ChatDesk } from "./chat-desk";
 import { deskEngine } from "./chat-desk-engine";
-import { noteDesk, TICK_MS } from "./desk-health";
+import { deskIsDown, noteDesk, TICK_MS } from "./desk-health";
 import { kit } from "./host";
 import { talkStoreRefusal } from "./talk-store-start";
 import { loadServer } from "./load";
@@ -79,16 +79,32 @@ export function desk(): Promise<ChatDesk> {
 }
 
 /** Keeps every open talk moving, from the server's start: a restart
- * takes up what was running. Safe to call again. */
+ * takes up what was running. Safe to call again. A desk that stops or
+ * hangs is told to the team once, until a tick ends well again. */
 export function startChatDesk(): void {
   if (slot.timer) return;
   noteDesk(false);
+  let told = false;
+  let cause = "no tick has ended";
+  const say = () => {
+    if (told) return;
+    told = true;
+    console.error(`chat desk stopped: ${cause}`);
+    void team("team", "chat desk", cause).catch((e) => {
+      told = false;
+      console.error(`chat desk alert not sent: ${String(e)}`);
+    });
+  };
   slot.timer = setInterval(() => {
-    void desk().then((d) => d.sweep()).then(() => noteDesk(false),
-      (e) => {
-        noteDesk(true);
-        console.error(`chat desk: ${String(e)}`);
-      });
+    if (deskIsDown()) say();
+    void desk().then((d) => d.sweep()).then(() => {
+      noteDesk(false);
+      told = false;
+    }, (e) => {
+      cause = String(e);
+      noteDesk(true);
+      say();
+    });
   }, TICK_MS);
   slot.timer.unref();
 }
