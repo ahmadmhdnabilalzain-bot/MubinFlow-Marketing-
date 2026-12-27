@@ -15,6 +15,7 @@
     "catalogue": "tsx live/catalogue.ts"
   },
   "dependencies": {
+    "esbuild": "0.28.2",
     "@payroll/marketing-site-shaders": "workspace:*"
   },
   "peerDependencies": {
@@ -24,7 +25,6 @@
     "@types/node": "22.20.7",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "esbuild": "0.28.2",
     "playwright-core": "1.63.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
