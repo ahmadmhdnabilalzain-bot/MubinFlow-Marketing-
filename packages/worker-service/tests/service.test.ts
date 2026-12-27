@@ -69,6 +69,17 @@ describe("the service takes every client forward", () => {
     await p.close();
   }, 240_000);
 
+  it("past a period's runs nothing more is started", async () => {
+    const { p, t } = await twoClients();
+    const s = createService({ host: pilotHost(p), jobs: fakeJobs().ports,
+      records: memoryRecords(),
+      settings: { runsPerPeriod: 4, runsPerTurn: 2 } });
+    await tickUntilQuiet(s, 12);
+    for (const c of CLIENTS) expect((await held(p, c)).runs).toBe(4);
+    expect(t.w.runs).toBe(8);
+    await p.close();
+  }, 240_000);
+
   it("a client whose runs are in the queue is left alone, the rest "
     + "are asked to keep what ended", async () => {
     const { p } = await twoClients();

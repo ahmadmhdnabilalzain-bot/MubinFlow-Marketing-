@@ -52,7 +52,7 @@ export const apiPorts: ClientApiPorts = {
   figures: w(figuresOf), orders: w(orderRows),
   jobs: w(jobsOf), history: w(historyOf),
   chat: async (_s, c, service) => viewChat(c, service),
-  say: async (s, c, kind, text, service) => {
+  say: async (s, c, kind, text, service, shown) => {
     try {
       // words for the agent go through the desk, kept before it runs
       if (kind === "reply") {
@@ -61,8 +61,9 @@ export const apiPorts: ClientApiPorts = {
           service ?? "website", text);
       }
       return await runChat(kind === "approve"
-        ? { kind, client: c, ...(service ? { service } : {}) }
-        : { kind, client: c, text, ...(service ? { service } : {}) });
+        ? { kind, client: c, shown, ...(service ? { service } : {}) }
+        : { kind, client: c, text, shown,
+          ...(service ? { service } : {}) });
     } catch {
       return { ok: false, code: "unavailable",
         message: "the agency's chat is not available just now" };

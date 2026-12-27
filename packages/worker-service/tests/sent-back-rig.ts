@@ -61,7 +61,9 @@ async function madePost() {
 
 /** What the makers of a returned post do: hand a new version in, say
  * theirs stays, or (the copy's maker) end without handing anything in. */
-export type Makers = { does: "submit" | "unchanged" | "copy-silent" };
+export type Makers = { does: "submit" | "unchanged" | "silent";
+  /** Whose maker stays silent. */
+  of?: string; };
 
 export async function month(makers: Makers = { does: "submit" }) {
   const prompts: string[] = [];
@@ -70,13 +72,13 @@ export async function month(makers: Makers = { does: "submit" }) {
     const s = inner(t);
     return { run: async (q: any) => {
       prompts.push(`${q.system}\n${q.first}`);
-      const part = String(t.todo).includes("`unchanged`");
-      if (!part || makers.does === "submit") return s.run(q);
-      if (makers.does === "copy-silent") {
-        if (t.artifact !== "copy-deliverable") return s.run(q);
+      if (makers.does === "silent" && t.step === "submit"
+        && t.artifact === (makers.of ?? "copy-deliverable")) {
         return { reason: "finished", turns: 1, costMicros: 1000, usage: {
           inputTokens: 1, outputTokens: 1, cachedTokens: 0 } };
       }
+      const part = String(t.todo).includes("`unchanged`");
+      if (!part || makers.does !== "unchanged") return s.run(q);
       return s.run({ ...q, dispatch: (n: string, i: unknown) =>
         q.dispatch(n, n === "artifact_submit" ? { ...i as object,
           unchanged: `${t.artifact} already reads right` } : i) });
