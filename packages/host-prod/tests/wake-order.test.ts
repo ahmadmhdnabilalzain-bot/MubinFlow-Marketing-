@@ -6,6 +6,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { MarketingAlarmKind } from "@payroll/contract";
 import { marketingAnswerAlarm, marketingHeldAlarm }
   from "@payroll/marketing/marketing";
 import { runSlot } from "../../worker-service/src/jobs";
@@ -16,6 +17,7 @@ import { jobRowsStep } from "../src/job-rows-step";
 import { CLIENT, freshDb, hand, host } from "./kit";
 
 const HOUR = 3_600_000;
+type Kind = MarketingAlarmKind;
 const ORDER = "o-9f3a";
 const SLOT = "make:0", NAME = `social-order:${ORDER}`;
 
@@ -103,6 +105,20 @@ async function world(jobOf = (o: string) =>
     if (!got.ok) throw new Error(got.message);
     return got.records.length;
   };
+  /** A row of any kind, raised and answered by the Account Manager. */
+  const answerRow = async (kind: Kind, subject: string) => {
+    const at = h.time.iso();
+    const made = await h.ports.store.create(CLIENT, "alarm", { client: CLIENT,
+      kind, subject, raisedAt: at, answerBy: at, figures: "x",
+      clientWords: "x", owner: "account-manager" });
+    if (!made.ok) throw new Error(made.message);
+    now.add(60_000);
+    const got = await marketingAnswerAlarm(h.ports.store, CLIENT, kind,
+      subject, h.time.iso(), "account-manager",
+      { kind: "action", words: "looked at it",
+        ...(subject.startsWith("list ") ? { goOn: true as const } : {}) });
+    if (!got.ok) throw new Error(got.why);
+  };
   const restart = async () => { h = await host(db, { now }); };
   /** The step gives up and rests a week, nothing changed. */
   const gaveUp = async () => {
@@ -111,7 +127,7 @@ async function world(jobOf = (o: string) =>
     await tick();
   };
   return { hold, rows, tick, answer, open, restart, gaveUp, unrelated,
-    order, openOf,
+    order, openOf, answerRow,
     count: () => ({ ran, sent }) };
 }
 
@@ -220,6 +236,38 @@ describe("a given-up order whose held row is answered", () => {
       w.hold("talk-2");
       for (let i = 0; i < 30; i++) await w.tick(1);
       expect(w.count().ran).toBe(ran + 1);
+    }, 60_000);
+
+  const rows: [Kind, string][] = [
+    ...MarketingAlarmKind.options.map((k): [Kind, string] => [k, "x"]),
+    ["talk-held", `run ${ORDER} talk-9 x`],
+    ["talk-held", `stuck ${ORDER} make`],
+    ["talk-held", `list abc INT-social-${ORDER} talk-1 x`],
+  ];
+  it.each(rows)("takes one try for an answered %s row (%s)",
+    async (kind, subject) => {
+      const w = await world();
+      w.hold("talk-1");
+      await w.gaveUp();
+      const ran = w.count().ran;
+      await w.answerRow(kind, subject);
+      // a listed row counts from its release, which this one has not had
+      const woken = subject.startsWith("list ") ? 0 : 1;
+      for (let i = 0; i < 9; i++) await w.tick(1);
+      expect(w.count().ran).toBe(ran + woken);
+    }, 60_000);
+
+  it.each(["stuck o-other make", "run INT-social-o-other talk-9 x"])(
+    "takes no try for an answer on another order's row (%s)",
+    async (subject) => {
+      const w = await world();
+      w.hold("talk-1");
+      await w.gaveUp();
+      await w.order("o-other");
+      const ran = w.count().ran;
+      await w.answerRow("talk-held", subject);
+      for (let i = 0; i < 9; i++) await w.tick(1);
+      expect(w.count().ran).toBe(ran);
     }, 60_000);
 
   it("takes one try for an unrelated answer", async () => {
