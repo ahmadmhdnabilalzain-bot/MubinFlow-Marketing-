@@ -44,17 +44,20 @@ export function listOf(answer, review) {
   if (!got.value || got.beside || got.value.verdict !== 'fault') {
     return undefined;
   }
+  // any other key is a word this reading would drop: unread
+  const only = (o, keys) => Object.keys(o ?? {}).every((k) => keys
+    .includes(k));
+  if (!only(got.value, ['verdict', 'sentences'])) return undefined;
   const cut = sentencesOf(review);
   const fault = (x) => {
     const words = saidWords(x?.fault);
-    const odd = Object.keys(x ?? {}).some((k) => !['fault', 'kind']
-      .includes(k));
-    return !odd && words && KINDS.includes(x.kind)
+    return only(x, ['fault', 'kind']) && words && KINDS.includes(x.kind)
       ? { fault: words, kind: x.kind } : undefined;
   };
   const row = (x) => {
     const at = cut[x?.n - 1];
-    if (!at || typeof x.quote !== 'string' || bare(x.quote) !== bare(at)) {
+    if (!at || !only(x, ['n', 'quote', 'faults'])
+      || typeof x.quote !== 'string' || bare(x.quote) !== bare(at)) {
       return undefined;
     }
     // "none" is said on purpose; an empty list says nothing

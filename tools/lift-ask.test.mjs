@@ -173,6 +173,20 @@ for (const [name, entry] of [
   });
 }
 
+for (const [name, spoil] of [
+  ['beside the sentences', (a) => ({ ...a, note: 'the price is wrong' })],
+  ['beside a sentence', (a) => ({ ...a,
+    sentences: a.sentences.map((r) => ({ ...r, hard: true })) })]]) {
+  test(`an extra key ${name} is unread, held`, async () => {
+    const good = JSON.parse(given('', [one(1, 'Flat', 'light')]));
+    const got = await liftAsk({}, { review: 'Flat.',
+      reviewer: 'creative-director', taken: [],
+      ask: async () => JSON.stringify(spoil(good)) });
+    assert.equal(got.lifted, false);
+    assert.equal(got.waiting, true);
+  });
+}
+
 const none = (n, quote) => ({ n, quote, faults: 'none' });
 for (const [lang, praise, flat] of [
   ['EN', 'The hook works well', 'The light is flat'],
