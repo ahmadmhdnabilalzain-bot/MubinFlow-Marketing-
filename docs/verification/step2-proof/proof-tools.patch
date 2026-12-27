@@ -1,0 +1,358 @@
+diff --git a/tools/lead/proof/rigs-judge.mjs b/tools/lead/proof/rigs-judge.mjs
+index 06d5bcda45..92f47bc1f8 100644
+--- a/tools/lead/proof/rigs-judge.mjs
++++ b/tools/lead/proof/rigs-judge.mjs
+@@ -7,22 +7,48 @@ export const RIGS = {
+   website: { script: 'website.sh', runs: [[]], cases: 12 },
+ };
+ 
+-const END = /^END case=(\S+) close=(\S+) delivered=(\d+)(?: sends=(\d+))?/gm;
++const END = new RegExp('^END case=(\\S+) close=(\\S+) delivered=(\\d+)'
++  + '(?: sends=(\\d+))?(?: alarms=(\\d+))?(?: failed=(\\d+))?'
++  + '(?: told=(\\d+))?', 'gm');
++const num = (x) => (x === undefined ? undefined : +x);
+ 
+-/** One row a run of the forty days: delivered, and no send over the
+- * clean run's count (a lost answer is asked once more). */
+-function forty(text) {
+-  const runs = [...text.matchAll(END)].map(([, c, m, day, sends]) =>
+-    ({ c, m, day: +day, sends: sends === undefined ? undefined : +sends }));
+-  const clean = runs.find((r) => r.c === 'clean' && r.m === 'none')?.sends;
+-  return runs.map((r) => {
+-    const over = r.sends !== undefined && r.sends > (clean ?? -1)
+-      + (r.c === 'lost' ? 1 : 0);
+-    return [r.day > 0 && !over, `${r.c}, ${r.m}: delivered day ${r.day}`
+-      + (r.sends === undefined ? '' : `, ${r.sends} sends`)];
+-  });
++/** A lost or refused picture is bought again only by a go-on on its row:
++ * words alone buy nothing. */
++const PAID_PART = ['picture', 'lost'];
++
++/** One run held to its rule. A paid part with no go-on stays held: its
++ * rows open, the client told, nothing bought over the clean run. With
++ * one it delivers, buying once more what each released send did not.
++ * Every other case delivers, nothing sent twice. */
++function passes(r, clean) {
++  const paid = PAID_PART.includes(r.c);
++  if (paid && r.m !== 'tool') {
++    return r.day === 0 && r.sends === clean && r.alarms > 0 && r.told > 0;
++  }
++  const extra = paid ? r.failed ?? (r.c === 'lost' ? 1 : 0) : 0;
++  return r.day > 0 && !(r.sends > (clean ?? -1) + extra);
++}
++
++/** A website run: with a seat silent and nobody answering, it may stay
++ * held on a row with the client told. Every other run delivers. */
++function sitePasses(r) {
++  return r.day > 0 || (r.c !== 'none' && r.m === 'none' && r.alarms > 0
++    && r.told > 0);
+ }
+ 
++/** One row a run of the forty days, held to the rule `ok`. */
++const forty = (ok) => (text) => {
++  const runs = [...text.matchAll(END)].map(
++    ([, c, m, day, sends, alarms, failed, told]) => ({ c, m, day: +day,
++      sends: num(sends), alarms: num(alarms), failed: num(failed),
++      told: num(told) }));
++  const clean = runs.find((r) => r.c === 'clean' && r.m === 'none')?.sends;
++  return runs.map((r) => [ok(r, clean),
++    `${r.c}, ${r.m}: delivered day ${r.day}`
++    + (r.sends === undefined ? '' : `, ${r.sends} sends`)
++    + (r.told === undefined ? '' : `, ${r.alarms} rows, told ${r.told}`)]);
++};
++
+ /** One report of a seed, as its numbers. */
+ const blockOf = (b) => ({
+   title: b.split('\n')[0],
+@@ -60,4 +86,5 @@ function seed(text) {
+ 
+ /** `[passed, what]` of every case in the outputs of rig `name`. */
+ export const judged = (name, outputs) =>
+-  outputs.flatMap(name === 'media' ? seed : forty);
++  outputs.flatMap({ media: seed, social: forty(passes),
++    website: forty(sitePasses) }[name]);
+diff --git a/tools/lead/proof/rigs/README.md b/tools/lead/proof/rigs/README.md
+index 8b132be61e..9d1e25314d 100644
+--- a/tools/lead/proof/rigs/README.md
++++ b/tools/lead/proof/rigs/README.md
+@@ -38,9 +38,13 @@ and the row says "lost" only of sends that log has.
+ Forty days of one social order through every step of the runner. Cases
+ clean, writer, judge, picture, down (seller out of reach), lost (one
+ answer lost), each with nobody answering, the team page and a go-on: 18
+-runs. The part is silent on days 1 to 4. `CASES`, `CLOSES` and `DAYS`
+-narrow a run. Each run prints `END case= close= delivered=<day or 0>`;
+-its `.txt` file lists each day and every client notice.
++runs. The part is silent on days 1 to 4. Each round also runs the
++worker's half of the server (`orderNet`, `delayFollow`). `CASES`,
++`CLOSES` and `DAYS` narrow a run. Each run prints `END case= close=
++delivered=<day or 0> sends= alarms= failed= told=`; its `.txt` file
++lists each day and every client notice. `picture` and `lost` with no
++go-on pass only if held, rows open, the client told and no send over the
++clean run; with the go-on they deliver, one more send a failed one.
+ 
+ ## website.sh
+ 
+@@ -48,8 +52,11 @@ its `.txt` file lists each day and every client notice.
+ 
+ Forty days of one website order, from the tree's own launch walk. Cases
+ none, judge, maker, builder, each with nobody answering, a go-on and the
+-team page: 12 runs. `CASES` and `CLOSES` narrow a run. The output reads
+-as above.
++team page (the row's own go-on button, pressed as the page does): 12
++runs. Each round also runs `orderNet` and `delayFollow`. `CASES` and
++`CLOSES` narrow a run. Each run prints `END case= close= delivered=
++alarms= told= at=`. A silent seat with nobody answering passes if held
++on a row with the client told; every other run must deliver.
+ 
+ ## Limits
+ 
+diff --git a/tools/lead/proof/rigs/social-40.test.ts b/tools/lead/proof/rigs/social-40.test.ts
+index 7a51409336..3cbb94c722 100644
+--- a/tools/lead/proof/rigs/social-40.test.ts
++++ b/tools/lead/proof/rigs/social-40.test.ts
+@@ -11,6 +11,10 @@ import { listQueue, finishItem } from "../src/team-queue";
+ import { answerAlarm } from "../../worker-service/src/figures-alarm";
+ import { pgRecords } from "../src/kv";
+ import { runnerSteps } from "../src/runner-steps";
++import { jobPorts } from "../src/job-ports";
++import { serviceHost } from "../src/service-host";
++import { delayFollow } from "../../worker-service/src/delay-lines";
++import { orderNet } from "../../worker-service/src/order-net";
+ import { socialActRecords } from "../src/social-ports";
+ import { CLIENT } from "./kit";
+ import { socialWorld, tool } from "./proof-social-order";
+@@ -20,7 +24,8 @@ const CLOSE = process.env.CLOSE ?? "none";
+ const BACK = Number(process.env.BACK ?? 5);
+ const DAYS = Number(process.env.DAYS ?? 40);
+ const H = 3_600_000, DAY = 24 * H;
+-const seen = { day: 1, sends: 0, lost: CASE === "lost" ? 1 : 0 };
++const seen = { day: 1, sends: 0, failed: 0,
++  lost: CASE === "lost" ? 1 : 0 };
+ const silent = (who: string) => CASE === who && seen.day < BACK;
+ type World = Awaited<ReturnType<typeof socialWorld>>;
+ 
+@@ -38,10 +43,14 @@ async function seller(root: string) {
+     if (post && silent("down")) throw cut("ECONNREFUSED");
+     if (post) seen.sends++;
+     if (post && silent("picture")) {
++      seen.failed++;
+       return new Response("busy", { status: 503 });
+     }
+     const g = await fal({ url: u, method });
+-    if (post && seen.lost-- > 0) throw cut("ECONNRESET");
++    if (post && seen.lost-- > 0) {
++      seen.failed++;
++      throw cut("ECONNRESET");
++    }
+     const png = /files\.fal\.media.*\.png/.test(u);
+     return new Response(png ? standInPng(1080) : g.body,
+       { status: g.status, headers: g.headers });
+@@ -86,6 +95,15 @@ async function teamTurn(x: World) {
+   }
+ }
+ 
++/** The worker's half of the server, as service.ts runs it each round. */
++async function serverHalf(x: World) {
++  const env = { host: serviceHost(x.h), ports: jobPorts(x.h, x.w),
++    records: pgRecords(x.h.db, x.h.time.iso), settings: {},
++    owner: "runner" } as never;
++  await orderNet(env, CLIENT, x.h.time.iso());
++  await delayFollow(env, CLIENT, x.h.time.iso());
++}
++
+ async function oneDay(x: World, steps: any[], day: number) {
+   seen.day = day;
+   for (let t = 0; t < 3; t++) {
+@@ -93,6 +111,7 @@ async function oneDay(x: World, steps: any[], day: number) {
+       // one step that throws never stops the others
+       try { await step.run(); } catch { /* seen in the order's state */ }
+     }
++    await serverHalf(x);
+     x.clock.add(H);
+   }
+   await clientTurn(x, day);
+@@ -105,7 +124,7 @@ async function oneDay(x: World, steps: any[], day: number) {
+ async function notices(x: World) {
+   const q = await x.h.db.query("select value from host_kv where area = "
+     + "'svc/client-message'");
+-  return (q.rows as any[]).map((r) => JSON.parse(r.value).en as string);
++  return (q.rows as any[]).map((r) => JSON.parse(r.value));
+ }
+ 
+ it(`40 days: ${CASE} ${CLOSE}`, async () => {
+@@ -126,9 +145,12 @@ it(`40 days: ${CASE} ${CLOSE}`, async () => {
+     lines.push(`d${day} sends=${seen.sends} step=${rec?.step} pieces=`
+       + (rec?.pieces ?? []).map((p: any) => p.status).join());
+   }
++  const said = await notices(x);
++  const told = said.filter((n) => String(n.key).startsWith("delay/"));
+   lines.push(`END case=${CASE} close=${CLOSE} delivered=${delivered} `
+-    + `sends=${seen.sends} alarms=${(await openAlarms(x)).length}`);
+-  for (const n of await notices(x)) lines.push(`NOTICE ${n}`);
++    + `sends=${seen.sends} alarms=${(await openAlarms(x)).length} `
++    + `failed=${seen.failed} told=${told.length}`);
++  for (const n of said) lines.push(`NOTICE ${n.en}`);
+   fs.writeFileSync(process.env.OUT!, lines.join("\n") + "\n");
+   await x.h.close();
+ }, 3_000_000);
+diff --git a/tools/lead/proof/rigs/website-days.ts b/tools/lead/proof/rigs/website-days.ts
+index 27830dad33..f26e85df9c 100644
+--- a/tools/lead/proof/rigs/website-days.ts
++++ b/tools/lead/proof/rigs/website-days.ts
+@@ -5,10 +5,17 @@
+ import fs from "node:fs";
+ import { queuedMessages } from "../../packages/worker-service/src";
+ import { jobRowsStep } from "../../packages/host-prod/src/job-rows-step";
+-import { finishItem, listQueue } from
+-  "../../packages/host-prod/src/team-queue";
+-import { marketingAnswerAlarm } from
++import { jobPorts } from "../../packages/host-prod/src/job-ports";
++import { serviceHost } from "../../packages/host-prod/src/service-host";
++import { delayFollow } from
++  "../../packages/worker-service/src/delay-lines";
++import { orderNet } from "../../packages/worker-service/src/order-net";
++import { marketingAnswerAlarm, marketingRound } from
+   "../../packages/marketing/src/marketing/services/figures-learning";
++import { marketingAnswerRow } from
++  "../../packages/marketing/src/marketing/services/row-answers";
++import { marketingPressAnswer, marketingRowButtons } from
++  "../../packages/marketing/src/marketing/services/row-buttons";
+ import { shownCards } from "./website-cards";
+ 
+ const DAY = 24 * 3_600_000;
+@@ -70,24 +77,42 @@ async function openAlarms({ w, client }: Order) {
+   return al.ok ? al.records.map((x: any) => x.record) : [];
+ }
+ 
++const WORDS = "The seat is back: go on with it.";
++
++/** The row's own go-on button pressed on the team's page, by the road of
++ * apps/web/src/server/team/answer-row.ts. */
++async function pressGoOn({ w, client }: Order, row: any) {
++  const press = marketingRowButtons(row).map((b: any) => b.press)
++    .find((p: string) => p === "goOn" || p === "go-on");
++  if (!press) return;
++  const by = row.escalatedAt ? "operations-manager" : "account-manager";
++  await w.h.ports.store.transaction(client, (tx: any) =>
++    marketingAnswerRow(tx, client, row, w.h.time.iso(), by,
++      marketingPressAnswer(press, { words: WORDS,
++        round: marketingRound(row) })));
++}
++
+ async function teamTurn(o: Order, day: number, alarms: any[]) {
+-  const { w, client, rec } = o;
++  const { w, client } = o;
+   if (CLOSE === "page") {
+-    for (const it of await listQueue(rec)) {
+-      if (it.state !== "open") continue;
+-      if (/client-not-told|port-missing/.test(it.kind)) continue;
+-      await finishItem(rec, it.id, { id: "amal", name: "Amal" }, "go on",
+-        w.h.time.iso(), it.at);
+-    }
++    for (const a of alarms) await pressGoOn(o, a);
+   }
+   if (CLOSE !== "goon" || day % 3 !== 0) return;
+   for (const a of alarms) {
+     await marketingAnswerAlarm(w.h.ports.store, client, a.kind, a.subject,
+       w.h.time.iso(), "operations-manager", { kind: "action", goOn: true,
+-        words: "The seat is back: go on with it." });
++        words: WORDS });
+   }
+ }
+ 
++/** The worker's half of the server, as service.ts runs it each round. */
++async function serverHalf({ w, client, rec }: Order) {
++  const env = { host: serviceHost(w.h), ports: jobPorts(w.h, w.wiring),
++    records: rec, settings: {}, owner: "runner" } as never;
++  await orderNet(env, client, w.h.time.iso());
++  await delayFollow(env, client, w.h.time.iso());
++}
++
+ async function oneDay(o: Order, day: number, lines: string[]) {
+   let at: string;
+   try {
+@@ -101,6 +126,11 @@ async function oneDay(o: Order, day: number, lines: string[]) {
+   } catch (e) {
+     lines.push(`rows ${String((e as Error).message).slice(0, 80)}`);
+   }
++  try {
++    await serverHalf(o);
++  } catch (e) {
++    lines.push(`server ${String((e as Error).message).slice(0, 80)}`);
++  }
+   const alarms = await openAlarms(o);
+   let done = false;
+   try {
+@@ -127,10 +157,11 @@ export async function fortyDays(o: Order) {
+     if (r.done) delivered = day;
+     else await o.s.tick(24);
+   }
++  const said = await queuedMessages(o.rec, o.client);
++  const told = said.filter((m) => String(m.key).startsWith("delay/"));
+   lines.push(`END case=${PLANT} close=${CLOSE} delivered=${delivered} `
++    + `alarms=${(await openAlarms(o)).length} told=${told.length} `
+     + `at=${last}`);
+-  for (const m of await queuedMessages(o.rec, o.client)) {
+-    lines.push(`NOTICE ${m.en}`);
+-  }
++  for (const m of said) lines.push(`NOTICE ${m.en}`);
+   fs.writeFileSync(process.env.OUT!, lines.join("\n") + "\n");
+ }
+diff --git a/tools/lead/proof/social-forty-walk.mjs b/tools/lead/proof/social-forty-walk.mjs
+index fcfb3558ef..6a65aacbff 100644
+--- a/tools/lead/proof/social-forty-walk.mjs
++++ b/tools/lead/proof/social-forty-walk.mjs
+@@ -198,7 +198,8 @@ for (let d = 1; d <= 40 && !delivered; d += 1) {
+     for (const a of (await openAlarms()).filter((x) => !x.answer)) {
+       await marketingAnswerAlarm(run.alarms, a.c, a.kind, a.subject, iso(),
+         'account-manager', { kind: 'action', words: 'Send it again.',
+-          ...(a.subject.startsWith('list ') ? { goOn: true } : {}) });
++          ...(a.subject.startsWith('list ')
++            || a.matter?.startsWith('part-missing/') ? { goOn: true } : {}) });
+     }
+   }
+   if ((await run.state())?.delivered) {
+diff --git a/tools/prove.test.mjs b/tools/prove.test.mjs
+index ce9c5945c9..c10cd9acfa 100644
+--- a/tools/prove.test.mjs
++++ b/tools/prove.test.mjs
+@@ -152,6 +152,39 @@ test('red only for what the machine lacks is not run', async () => {
+   assert.match(only.why, /GitHub's run, job j/);
+ });
+ 
++test('a lost or refused picture waits for a go-on, the client told', () => {
++  const end = (c, m, day, sends, rows, told) => `END case=${c} close=${m} `
++    + `delivered=${day} sends=${sends} alarms=${rows} failed=1 `
++    + `told=${told}\n`;
++  const ok = (...runs) => judged('social', [end('clean', 'none', 3, 6, 0, 0)
++    + runs.map((r) => end(...r)).join('')]).slice(1).map(([p]) => p);
++  assert.deepEqual(ok(['lost', 'none', 0, 6, 1, 1],
++    ['picture', 'page', 0, 6, 2, 2], ['lost', 'tool', 4, 7, 0, 1]),
++  [true, true, true]);
++  // delivered on words alone, not told, no row, or bought over
++  assert.deepEqual(ok(['lost', 'none', 5, 7, 0, 1],
++    ['lost', 'none', 0, 6, 1, 0], ['picture', 'page', 0, 6, 0, 1],
++    ['picture', 'none', 0, 7, 1, 1], ['lost', 'tool', 4, 8, 0, 1],
++    ['lost', 'tool', 0, 6, 1, 1]), [false, false, false, false, false,
++    false]);
++});
++
++test('a silent website seat may hold with nobody, never with a go-on',
++  () => {
++    const end = (c, m, day, rows, told) => `END case=${c} close=${m} `
++      + `delivered=${day} alarms=${rows} told=${told} at=x\n`;
++    const ok = (...runs) => judged('website', [runs.map((r) => end(...r))
++      .join('')]).map(([p]) => p);
++    assert.deepEqual(ok(['builder', 'none', 0, 1, 2],
++      ['judge', 'goon', 11, 0, 1], ['maker', 'page', 11, 0, 1],
++      ['none', 'none', 3, 0, 0], ['judge', 'none', 9, 0, 1]),
++    [true, true, true, true, true]);
++    assert.deepEqual(ok(['builder', 'none', 0, 0, 2],
++      ['builder', 'none', 0, 1, 0], ['judge', 'goon', 0, 1, 1],
++      ['maker', 'page', 0, 1, 1], ['none', 'none', 0, 1, 1]),
++    [false, false, false, false, false]);
++  });
++
+ test('a held media case is judged by the seller\'s own log', () => {
+   const block = (title, sends, over, pieces, more = '') => `== ${title}\n`
+     + `${more}sends ${sends} places ${sends} over1 ${over} {}\n`

@@ -1834,6 +1834,15 @@
   "why": "done when each of the five tasks is confirmed with its proof"
  },
  {
+  "id": "5ek",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "HANDOVER.md"
+  ],
+  "why": "the order of the lead's work; no code acts on it"
+ },
+ {
   "id": "5ej",
   "class": "rule",
   "grade": "partial",

@@ -1,6 +1,6 @@
 # The owner's orders, point by point
 
-LEDGER 5ds. Updated 2026-12-27T22:24Z by the lead. Each point has four marks, in
+LEDGER 5ds. Updated 2026-12-27T23:18Z by the lead. Each point has four marks, in
 this order: in the code, tested, nothing goes against it, on main and green.
 
 - `y` confirmed by the lead's own check, with file, test and search,
@@ -34,34 +34,34 @@ is added here the moment it comes.
 - **2.2** No talk ends without a final confirmation
   `----` 12 of 58 kinds whole at last count; new count on the last version
 - **2.3** The manager's approval after checking the work is the confirmation
-  `----` In the tools a reader says yes; the same in the app is in work
+  `----` In step 2: built and tested there, not on main yet
 - **2.4** Talks are open, like in a real company
   `o---` The last limits are being removed, see below
 - **2.5** The old way is removed or replaced fully
   `----` All 23 agents read whole; the old lines found are being removed
 - **2.6** Proof before the merge and again on main
-  `----` Step 1 proven on main, 48 of 48; step 2: last checks run
+  `----` Step 1 proven on main, 48 of 48; step 2 is not merged
 - **2.7** Merge 2 goes to main in two steps (your word, 26 December)
-  `----` Step 1 on main and proven; step 2 joined, in its last checks
+  `----` Step 1 on main and proven; step 2 built, goes on next week
 
 ## 3 Why an order stops, and how it never does
 
 - **3.1** No "no usable answer": its cause found and mended
-  `----` Being built
+  `----` Most of it in step 2, not on main; the rest after it
 - **3.2** An agent does not disagree with its manager
   `o---` Written: a question or "I am stopped by", never a no
 - **3.3** The manager has the whole brief and chat history
-  `o---` No decision without the work shown, by report; app in work
+  `o---` No decision without the work shown, by report; in step 2
 - **3.4** Managers run on the higher model
   `o---` Opus for decisions written for all three; comes with merge 2
 - **3.5** The chat cannot end with something still missing
-  `----` Being built
+  `----` Not finished: its work is saved, waits until after step 2
 - **3.6** Nothing assumed, nothing left to sort out later
   `----` A guess can no longer be stored as a fact, by report; merge 3
 - **3.7** Missing: no payment, no link, order on hold
   `o---` Payment reads the list; the study fee and old roads go out
 - **3.8** "Later": chat saved, on hold, told to come back
-  `----` Being built
+  `----` Not finished: its work is saved, waits until after step 2
 - **3.9** A manager's change reaches the maker as a task
   `o---` 11 more kinds in the app by report, with their reader; step 2
 - **3.10** The maker does it, the manager checks it
@@ -75,7 +75,7 @@ is added here the moment it comes.
 - **3.14** Every skill and tool our services need is there
   `----` Later, in the knowledge pool, by your word
 - **3.15** No limit anywhere can end or shorten a talk
-  `o---` Built by report; the last test files are being mended
+  `o---` Built, by report; in step 2, not on main yet
 
 ## 4 What a conversation between agents holds
 
@@ -88,7 +88,7 @@ is added here the moment it comes.
 - **4.4** A manager says exactly what changes, and how
   `----` Refused when a part is missing, on two kinds; others follow
 - **4.5** A vague wish ("more luxurious") is not accepted
-  `----` Reader got 23 vague ones through; being repaired by meaning
+  `----` Not finished: 23 vague wishes got through; after step 2
 - **4.6** It holds for every craft and case, not examples
   `----` By kind of message, no trade named; not wired yet
 
@@ -116,7 +116,7 @@ is added here the moment it comes.
 - **6.1** Accounts are connected only after payment
   `o---` Shut until that service is paid; a reader said yes
 - **6.2** One full checklist for each of the five services
-  `o---` Weak answers closed a point; being mended
+  `o---` Not finished: weak answers closed a point; after step 2
 - **6.3** Every possible scenario thought of in the list
   `----` 500 invented clients played; harder cases looked for now
 - **6.4** No line closed by a bare yes or no
@@ -134,13 +134,13 @@ is added here the moment it comes.
 - **6.10** It says what it checked, then what is missing
   `o---` Written; tried on made-up pages only
 - **6.11** It asks what is missing one after the other
-  `----` Being built
+  `----` Not finished: its work is saved, waits until after step 2
 - **6.12** It confirms the list is complete, 100%
-  `----` Client sees the whole brief and says yes before the link; in work
+  `----` Whole brief shown, one yes before the link; after step 2
 - **6.13** Only then can payment be asked
   `o---` Link and payment read the list; study fee is out, by report
 - **6.14** The same for every service, the logo included
-  `----` Being built
+  `----` Not finished: its work is saved, waits until after step 2
 - **6.15** No website yet: a longer brief, the client tells us all
   `o---` Nothing left unasked for clients with nothing, by report
 - **6.16** Logical order: logo first, then website, then search
@@ -158,11 +158,11 @@ is added here the moment it comes.
 - **6.22** A partial answer: it goes deeper until it is whole
   `o---` Half answer keeps payment shut in all five, by report
 - **6.23** The payment link comes only when the whole list is covered
-  `----` Two ways to pay with a list not whole; the mend is being tested
+  `----` Not finished: two ways to pay with a list not whole
 - **6.24** No concept and no other work before payment, in every service
   `----` No AI call and no work unpaid in all five, by report
 - **6.25** He pays, and the concepts start by themselves
-  `----` Works nowhere by itself yet: found, being built and timed
+  `----` Not finished: works nowhere by itself yet; after step 2
 
 ## 7 Task 4: an agent for every task
 

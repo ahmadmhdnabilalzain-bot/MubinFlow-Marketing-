@@ -5848,3 +5848,12 @@ The owner's words are in
   tasks (the fourth merge, task 4, the clean-up) waits for their word.
   Rule: the lead finishes step 2 fully, starts nothing after it, then writes
   a deep, detailed hand-over and stops.
+- **5ek** (2026-12-27) Owner, at 23:05 UTC, told that the lead would close
+  step 2 to new finds: "no dont close the door. save the results of the test
+  and update the handover. next week i will open another account of claude
+  and continue this step and pending steps so make sure the handover is
+  extremely detailed". Step 2 is not merged now: it goes on next week, from
+  the saved state, in a new account; the other steps follow it. It moves the
+  days of 5df, 5dg, 5ea to 5eb and 5ed to 5ej to 10 January 2027.
+  Rule: results and state are saved in the repository, step 2 stays open, and
+  the next account goes on from the hand-over.

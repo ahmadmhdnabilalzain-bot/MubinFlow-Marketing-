@@ -1,0 +1,35 @@
+building the web app
+PASS a plain chat turn (asked 1, answered 1)
+PASS PROOF-HOLDA: the turn is in the middle
+PASS kill -9 mid turn (asked 1, answered 1, 58s)
+PASS PROOF-HOLDB: the turn is in the middle
+PASS a dead server's lock was left (1)
+PASS kill -9, lock of another boot (asked 1, answered 1, 116s)
+PASS /health through the lock wait (36 polls, slowest 12ms)
+PASS /health with the database down answers
+PASS Postgres restart, app stays up (asked 1, answered 1)
+PASS PROOF-HOLDC: the turn is in the middle
+PASS server and database killed together (asked 1, answered 1, 58s)
+PASS signed in: /client/messages
+PASS signed in: /client/orders
+PASS signed in: /client/messages?q=a+b
+PASS database down: /client/messages -> the outage page (503)
+PASS database down: /client/orders -> the outage page (503)
+PASS database down: /client/messages?q=a+b -> the outage page (503)
+PASS the open page comes back by itself (http://127.0.0.1:3111/marketing/client/messages)
+PASS back to /client/messages (/marketing/client/messages)
+PASS back to /client/orders (/marketing/client/orders)
+PASS back to /client/messages?q=a+b (/marketing/client/messages?q=a+b)
+PASS away?to=//evil.example stays (/marketing/client)
+PASS away?to=/client/../sign-in stays (/marketing/client)
+PASS away?to=/client/%2e%2E/x stays (/marketing/client)
+PASS away?to=https://evil.example/client stays (/marketing/client)
+PASS PROOF-HOLDD: the turn is in the middle
+PASS both answer /health
+PASS the old one stops on SIGTERM (2s)
+PASS two servers on one database (asked 1, answered 1)
+PASS two servers on one database (asked 1, answered 1)
+PASS two servers on one database (asked 1, answered 1)
+PASS no notice or row twice
+0 FAIL; logs in /var/tmp/rs-jIozu1
+ORDER CASES 32, FAILED 0

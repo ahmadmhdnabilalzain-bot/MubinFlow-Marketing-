@@ -1643,8 +1643,9 @@
   "files": [
    "HANDOVER.md"
   ],
-  "due": "2026-12-28",
-  "added": "2026-12-26"
+  "due": "2027-01-10",
+  "added": "2026-12-26",
+  "redatedBy": "5ek"
  },
  {
   "id": "5eg",
@@ -1656,8 +1657,24 @@
   "files": [
    "docs/owner-orders.md"
   ],
-  "due": "2026-12-29",
-  "added": "2026-12-27"
+  "due": "2027-01-10",
+  "added": "2026-12-27",
+  "redatedBy": "5ek"
+ },
+ {
+  "id": "5ek",
+  "grade": "partial",
+  "unit": "lead",
+  "plan": [
+   "The next account finishes step 2 from the saved state, then the",
+   "fourth merge, task 4 and the clean-up, each on their word."
+  ],
+  "files": [
+   "HANDOVER.md"
+  ],
+  "due": "2027-01-10",
+  "added": "2026-12-27",
+  "redatedBy": "5ek"
  },
  {
   "id": "5ej",
@@ -1669,8 +1686,9 @@
   "files": [
    "HANDOVER.md"
   ],
-  "due": "2026-12-29",
-  "added": "2026-12-27"
+  "due": "2027-01-10",
+  "added": "2026-12-27",
+  "redatedBy": "5ek"
  },
  {
   "id": "5ei",
@@ -1682,8 +1700,9 @@
   "files": [
    "packages/marketing/src/marketing/services/zip-guide.ts"
   ],
-  "due": "2026-12-29",
-  "added": "2026-12-27"
+  "due": "2027-01-10",
+  "added": "2026-12-27",
+  "redatedBy": "5ek"
  },
  {
   "id": "5eh",
@@ -1695,8 +1714,9 @@
   "files": [
    "HANDOVER.md"
   ],
-  "due": "2026-12-29",
-  "added": "2026-12-27"
+  "due": "2027-01-10",
+  "added": "2026-12-27",
+  "redatedBy": "5ek"
  },
  {
   "id": "5ef",
@@ -1708,8 +1728,9 @@
   "files": [
    "docs/owner-orders.md"
   ],
-  "due": "2026-12-28",
-  "added": "2026-12-26"
+  "due": "2027-01-10",
+  "added": "2026-12-26",
+  "redatedBy": "5ek"
  },
  {
   "id": "5ee",
@@ -1721,8 +1742,9 @@
   "files": [
    "docs/owner-orders.md"
   ],
-  "due": "2026-12-28",
-  "added": "2026-12-26"
+  "due": "2027-01-10",
+  "added": "2026-12-26",
+  "redatedBy": "5ek"
  },
  {
   "id": "5eb",
@@ -1734,8 +1756,9 @@
   "files": [
    "HANDOVER.md"
   ],
-  "due": "2026-12-28",
-  "added": "2026-12-26"
+  "due": "2027-01-10",
+  "added": "2026-12-26",
+  "redatedBy": "5ek"
  },
  {
   "id": "5ea",
@@ -1747,8 +1770,9 @@
   "files": [
    "docs/owner-orders.md"
   ],
-  "due": "2026-12-28",
-  "added": "2026-12-26"
+  "due": "2027-01-10",
+  "added": "2026-12-26",
+  "redatedBy": "5ek"
  },
  {
   "id": "5dz",
@@ -1964,9 +1988,9 @@
   "files": [
    "org/agent-talks.json"
   ],
-  "due": "2026-12-29",
+  "due": "2027-01-10",
   "added": "2026-12-25",
-  "redatedBy": "5ef"
+  "redatedBy": "5ek"
  },
  {
   "id": "5df",
@@ -1978,9 +2002,9 @@
   "files": [
    "org/agent-talks.json"
   ],
-  "due": "2026-12-29",
+  "due": "2027-01-10",
   "added": "2026-12-25",
-  "redatedBy": "5ef"
+  "redatedBy": "5ek"
  },
  {
   "id": "5da",

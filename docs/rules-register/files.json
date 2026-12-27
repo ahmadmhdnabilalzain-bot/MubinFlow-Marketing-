@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 14,
+   "rules": 13,
    "kinds": "all",
    "words": [
-    "`claude/adoring-rubin-ijyjx6` whole). The owner is \"they\". ",
-    "Never ask again ⏎ chat of 23 to 26 December. Never any ",
-    "part of it in git: this"
+    "holds every earlier lead's branch whole). The owner is ",
+    "\"they\". Never ask ⏎ December). They attach it to the first ",
+    "message. Never any part of it in"
    ],
    "check": "review",
    "reasonKey": "guidance",

@@ -31739,6 +31739,31 @@
    "kinds": "all"
   },
   {
+   "id": "L-5ek",
+   "source": {
+    "ledger": "5ek",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"no dont close the door. save the results of the test and ",
+    "update the handover. next week i will open another account ",
+    "of claude and continue this step and pending steps so make ",
+    "sure the handover is extremely detailed\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The next account finishes step 2 from the saved state, ",
+    "then the fourth merge, task 4 and the clean-up, each on ",
+    "their word."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

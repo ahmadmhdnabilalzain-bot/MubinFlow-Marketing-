@@ -1,0 +1,43 @@
+
+ RUN  v5.1.2 /tmp/claude-0/s/308519991903/scratchpad/proofX/tree-1
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  21:42:50
+   Duration  965.08s (tests 95%, transform 4%, import 1%)
+
+ok 1 - website-launch.test.ts: matches at once
+
+ RUN  v5.1.2 /tmp/claude-0/s/308519991903/scratchpad/proofX/tree-1
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  21:58:56
+   Duration  1279.05s (tests 96%, transform 3%, import 1%)
+
+ok 2 - website-launch.test.ts: refused once
+
+ RUN  v5.1.2 /tmp/claude-0/s/308519991903/scratchpad/proofX/tree-1
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  22:20:17
+   Duration  1606.13s (tests 99%, transform 1%)
+
+ok 3 - website-launch.test.ts: refused until released
+
+ RUN  v5.1.2 /tmp/claude-0/s/308519991903/scratchpad/proofX/tree-1
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  22:47:04
+   Duration  584.66s (tests 98%, transform 1%, import 1%)
+
+ok 4 - website-launch-ar.test.ts: matches at once
+
+ RUN  v5.1.2 /tmp/claude-0/s/308519991903/scratchpad/proofX/tree-1
+

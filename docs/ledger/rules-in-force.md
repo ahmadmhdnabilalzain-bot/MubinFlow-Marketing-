@@ -2881,3 +2881,5 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   common host, whatever host they name; we connect nothing.
 - 5ej: the lead finishes step 2 fully, starts nothing after it, then writes a
   deep, detailed hand-over and stops.
+- 5ek: results and state are saved in the repository, step 2 stays open, and the
+  next account goes on from the hand-over.
