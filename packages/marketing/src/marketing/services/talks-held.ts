@@ -82,6 +82,8 @@ function broughtUp(was: MarketingAlarm, now: MarketingAlarm) {
       : {}, ...was.answer ? { answer: was.answer } : {} }];
   const { answer: _a, closedAt: _c, closedWhy: _w, waitsOn: _o,
     ...kept } = was;
+  // a go on that was used buys nothing again
+  if (was.closedWhy === "made again") delete kept.goOns;
   // reopened, it has not been sent up: the sweep sends it up again
   if (!open) {
     delete kept.escalatedAt;

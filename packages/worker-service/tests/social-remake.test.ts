@@ -85,7 +85,7 @@ describe("a held film's row", () => {
     await t.answer({ goOn: true });
     for (let day = 0; day < 4; day += 1) await t.tick();
     expect([t.remade(), t.s.calls.deliver, (await t.open()).length,
-      (await t.rows()).length]).toEqual([1, 0, 1, 2]);
+      (await t.rows()).length]).toEqual([1, 0, 1, 1]);
   });
 
   it("stop: nothing bought, stays held, the row open", async () => {
