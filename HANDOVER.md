@@ -110,8 +110,7 @@ Rows, 04:15Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
 - MENDING: slot-key (film's rate class, late film, sent-back post),
   client-yes-b, consent-reds, adjust-round (picture asks), app-core-join
   (core first, then open rows on /team/queue), a safe-road chat's row.
-- GOING LIVE: a new client stops before the tiers, set-up done or not;
-  the table for the owner names each lock and each gap.
+- GOING LIVE: a new client stops before the tiers, set-up done or not.
 - fourth: fourth-join c96d7307, apart; core only after step 2 is on
   main; add claude/w-road-documents (sent-back walk).
 - task 4: every-task 4c2ae234, 712 tasks, 0 without an agent, by its
