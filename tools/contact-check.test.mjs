@@ -1,5 +1,6 @@
 // The contact and buy check of a built site: code finds dead ends, the
 // specialist reads the rest, the director signs, faults go to who mends.
+import { liftingText } from './lib/had-testkit.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -46,6 +47,7 @@ const seat = (findings, { sign = [], fixed = [], have = [],
   return { calls, jobsRoot: fs.mkdtempSync(path.join(os.tmpdir(), 'jobs-')),
     ask: async (a) => {
       calls.push(a);
+      if (liftingText(a)) return liftingText(a);
       if (a.step === 'contact-sign') {
         return json(take(q[0], { sign: true }));
       }

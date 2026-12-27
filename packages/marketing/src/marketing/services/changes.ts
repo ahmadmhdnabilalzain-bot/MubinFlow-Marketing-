@@ -3,6 +3,7 @@
 // client's queue; a document goes back through the status machine. The
 // comment is kept as a record the maker and the operator read, and an
 // audit entry says who asked.
+import { marketingSlotKey } from "./piece-id";
 import {
   marketingPostToMaker, type MarketingGoneBack,
 } from "./changes-post";
@@ -28,6 +29,11 @@ type In = NonNullable<ReturnType<typeof MarketingChangesIn.parse>>;
 const OWNER = ["client-owner"] as const;
 const OPEN = ["stored", "held", "awaiting-holder"];
 const SENDABLE = ["draft", "ready", "scheduled"];
+const OUT = "this post has already gone out, so it cannot be changed; "
+  + "your account manager has your words";
+const DOWN = "this post was taken down, so there is nothing to change; "
+  + "your account manager has your words";
+const PAST = [OUT, DOWN];
 
 /** A rule read inside the write itself: why not, or null. */
 type Allow = (s: MarketingStoreOps) => Promise<string | null>;
@@ -58,14 +64,26 @@ async function piece(g: Go, action: string): Promise<Moved> {
   const act = a.record;
   const asked = act.allowedBy.by === "awaiting"
     && act.allowedBy.person === "client";
-  if (!OPEN.includes(act.state) || act.payload.type !== "post"
+  // only a post truly out, or going out this moment, is past changing
+  const sent = act.payload.type === "post"
+    ? await g.s.get(g.i.client, "post", act.payload.ref) : undefined;
+  const stands = sent?.ok ? sent.record.state : undefined;
+  if (stands === "public" || stands === "publishing") {
+    return marketingActRefuse("action-closed", OUT);
+  }
+  if (stands === "removed") {
+    return marketingActRefuse("action-closed", DOWN);
+  }
+  // one that failed never went out: its closed action is no bar
+  const failed = stands === "failed";
+  if (!(failed || OPEN.includes(act.state)) || act.payload.type !== "post"
     || !(asked || act.allowedBy.by === "person")) {
     return marketingActRefuse("not-asked", "this piece is not asked of "
       + "the client now");
   }
   const p = await g.s.get(g.i.client, "post", act.payload.ref);
   if (!p.ok) return marketingActRefuse("not-found", "no such piece");
-  if (!SENDABLE.includes(p.record.state)) {
+  if (!(failed || SENDABLE.includes(p.record.state))) {
     return marketingActRefuse("action-closed", "the piece has gone on");
   }
   const w = await g.s.replace(g.i.client, "post",
@@ -76,7 +94,8 @@ async function piece(g: Go, action: string): Promise<Moved> {
   if (!w.ok || !x.ok) return marketingActRefuse("store-failed",
     "the piece could not be sent back");
   const went = await marketingPostToMaker(g.s, g.i.client, g.signer,
-    g.today, p.record, act.item?.id);
+    g.today, p.record, act.item?.type === "calendar-slot"
+      ? marketingSlotKey(act.item.id) : act.item?.id);
   return marketingOk({ post: act.payload.ref, ...went });
 }
 
@@ -157,6 +176,14 @@ async function ask(p: Ports, input: unknown, allow?: Allow):
     }
     return marketingOk({});
   });
+  // their words still reach a person, though the change cannot be made
+  if (!tx.ok && i.about.type === "piece" && PAST.includes(tx.message)) {
+    await marketingSentBackRow(p.store, i.client, `too late ${i.id}`,
+      tx.message === OUT
+        ? "The client asks a change on a post that has already gone out."
+        : "The client asks a change on a post that was taken down.",
+      i.wordsData, seat.now);
+  }
   if (!tx.ok) return tx as never;
   const refers = i.about.type === "piece" ? i.about.action
     : marketingKeyedId("document", i.client, i.about.artifact,

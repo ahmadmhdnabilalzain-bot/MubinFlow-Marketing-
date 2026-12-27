@@ -27,7 +27,8 @@ import {
 } from "./queue-types";
 import { marketingAttentionShown } from "./toolhost-review";
 import {
-  marketingRegulatedOf, marketingSilenceNote, marketingSilenceSettingOf,
+  marketingHeldFilmNote, marketingRegulatedOf, marketingSilenceNote,
+  marketingSilenceSettingOf,
 } from "./queue-silence";
 import {
   marketingActionEntry, marketingDocumentEntry, marketingTaskEntry,
@@ -154,8 +155,9 @@ async function actionEntries(r: Reads, client: string, seat: Seat,
         g.facts.items.get(a.id)!.flags },
       ...(item.facts.attentionHold === true ? { attention:
         await marketingAttentionShown(r, client, a.item) } : {}),
-      silence: marketingSilenceNote(a, { ...sil,
-        persons: ans.persons ?? [] }) }));
+      silence: marketingHeldFilmNote(item.facts.attentionHold === true)
+        ?? marketingSilenceNote(a, { ...sil,
+          persons: ans.persons ?? [] }) }));
   }));
 }
 
