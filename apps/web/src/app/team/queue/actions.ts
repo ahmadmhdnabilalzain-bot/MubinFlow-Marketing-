@@ -4,6 +4,7 @@
 import { redirect } from "next/navigation";
 import { requireTeam } from "../../../server/team/access";
 import { answerFilm } from "../../../server/team/film-answer";
+import { keepTyped } from "../../../server/team/film-typed";
 import { buyNewTake } from "../../../server/team/lost-takes";
 import { teamMove, teamRetryLaunch, type Move }
   from "../../../server/team/queue";
@@ -38,6 +39,8 @@ export async function film(f: FormData) {
   const done = await answerFilm(seat, { id: at("id"), client: at("client"),
     action: at("action"), version: Number(at("version")), file: at("file"),
     press: at("press"), words: at("words") });
+  // a refused press keeps the line
+  if (done !== "ok") await keepTyped({ id: at("id"), words: at("words") });
   redirect(`/team/queue?${done === "ok" ? "r=ok" : `e=${
     done === "no-words" ? "film-no-words" : done}`}`);
 }

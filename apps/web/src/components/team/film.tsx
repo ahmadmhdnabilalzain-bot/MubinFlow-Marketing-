@@ -10,7 +10,8 @@ const src = (client: string, ref: string) => withBase(
   `/api/file/${encodeURIComponent(client)}/${ref.split("/")
     .map(encodeURIComponent).join("/")}`);
 
-export function Film({ i, lang }: { i: QueueItem; lang: Lang }) {
+export function Film({ i, lang, typed }:
+  { i: QueueItem; lang: Lang; typed: string }) {
   const f = i.film!;
   const video = "sha" in f
     ? withBase(`/api/team-film?id=${encodeURIComponent(i.id)}`)
@@ -32,7 +33,8 @@ export function Film({ i, lang }: { i: QueueItem; lang: Lang }) {
       </>}
       <label className="app-t-label grid w-full gap-1">
         {say(FILM.words, lang)}
-        <Input name="words" maxLength={600} dir="auto" /></label>
+        <Input name="words" maxLength={600} dir="auto"
+          defaultValue={typed} /></label>
       <Button type="submit" size="sm" name="press" value="goes-on">
         {say(FILM.goesOn, lang)}</Button>
       <Button type="submit" size="sm" variant="secondary" name="press"

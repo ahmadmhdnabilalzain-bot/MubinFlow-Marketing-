@@ -21,6 +21,13 @@ vi.mock("../src/server/team/access", async (real) => ({
   ...await real<object>(), requireTeam: async () => seat }));
 vi.mock("../src/server/team/lost-takes", () => ({
   lostTakes: async () => [] }));
+vi.mock("next/headers", () => {
+  const jar = new Map<string, string>();
+  return { cookies: async () => ({
+    set: (k: string, v: string) => jar.set(k, v),
+    get: (k: string) => jar.has(k) ? { value: jar.get(k) } : undefined,
+  }) };
+});
 vi.mock("next/navigation", () => ({
   redirect: (to: string) => { state.to = to; } }));
 vi.mock("../src/components/client/submit", () => ({
@@ -75,6 +82,25 @@ describe("a film on the team's screen", () => {
     await film(form(i, "goes-on", "NOT GOOD: do not publish"));
     expect(state.to).toBe("/team/queue?e=words-with-yes");
     expect(await state.w.rows("film-watch")).toEqual([]);
+  });
+
+  it("keeps the line a refused press typed", async () => {
+    const i = await world();
+    await film(form(i, "goes-on", "the pour is soft"));
+    const page = renderToStaticMarkup(await TeamQueue({
+      searchParams: Promise.resolve({ e: "words-with-yes" }) }));
+    expect(page).toContain("value=\"the pour is soft\"");
+  });
+
+  it("turned down, says so and offers no done", async () => {
+    const i = await world();
+    await state.w.records.put("senior-queue", i.id, {
+      ...await state.w.records.get("senior-queue", i.id), turned: true,
+      reasons: ["turned down"] });
+    const html = await screen();
+    expect(html).toContain("Turned down: waiting for the new film");
+    expect(html).not.toContain("Nobody has watched this film yet");
+    expect(html).not.toContain("value=\"done\"");
   });
 
   it("needs words for not good", async () => {

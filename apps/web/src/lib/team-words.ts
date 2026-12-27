@@ -172,6 +172,7 @@ export const FILM = {
   film: clientLine("team-film.film"), words: clientLine("team-film.words"),
   goesOn: clientLine("team-film.goesOn"),
   notGood: clientLine("team-film.notGood"),
+  turned: clientLine("team-film.turned"),
 };
 
 /** How long ago, in whole days, hours or minutes. */

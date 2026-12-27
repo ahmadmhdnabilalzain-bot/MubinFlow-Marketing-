@@ -33,7 +33,9 @@ export type QueueItem = { id: string; client: string;
   takenBy: Stamp | null; done: (Stamp & { note: string }) | null;
   log: WorkEntry[];
   /** Answered by watching it, never by marking it done. */
-  film: QueueFilm | null };
+  film: QueueFilm | null;
+  /** A film turned down, waiting for the new one. */
+  turned: boolean };
 export type QueueFilm =
   | { action: string; version: number; file: string }
   | { order: string; piece: string; name: string; sha: string };
@@ -65,7 +67,8 @@ function itemOf(id: string, s: QueueSource, kept?: Work): QueueItem {
   return { id, client: s.client, order: s.order ?? null,
     piece: s.piece ?? null, kind: s.kind, at: s.at,
     reasons: s.reasons ?? [], state, takenBy: w.takenBy ?? null,
-    done: w.done ?? null, log: w.log, film: filmOf(s) };
+    done: w.done ?? null, log: w.log, film: filmOf(s),
+    turned: s.turned === true };
 }
 
 /** Every matter, the longest waiting first. */
