@@ -26251,11 +26251,9 @@
     "* gives each test its own). The pool needs two connections ",
     "at least:"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/host-pg/tests/pg-restart-child.ts"
    ]
   },
   {
@@ -27514,6 +27512,19 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/web-child.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// The web app a host starts beside itself. It never ",
+    "outlives the host:"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/web-child.test.ts"
    ]
   },
   {
