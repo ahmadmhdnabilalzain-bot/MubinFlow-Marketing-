@@ -7,7 +7,7 @@
 // touches a campaign the machine did not start.
 import {
   addDays, COLL, gulfDate, HOUR, MAX_TRIES, ORDERS, type AdsOrderRecord,
-  type AdsState,
+  type AdsState, firstDay,
 } from "./ads-core";
 import { queueClientMessage } from "./client-messages";
 import { PLATFORM_NAMES } from "./platform-names";
@@ -131,9 +131,7 @@ function costWhy(c: Ctx, x: AdsPlatform): boolean {
 function reason(c: Ctx, x: AdsPlatform, pp: AdsPlatformPlan): Why | null {
   const spent = spentOn(c.rs, x);
   if (spent >= pp.totalAed || spentAll(c.rs) >= c.cap) return "total";
-  const began = gulfDate(c.s.launched[x]!.at);
-  const first = began < c.plan.startDate ? began : c.plan.startDate;
-  if (c.today > addDays(first, pp.days - 1)) return "days";
+  if (c.today > addDays(firstDay(c.s, x), pp.days - 1)) return "days";
   // One more day may spend as much as the biggest day so far.
   const day = Math.max(pp.dailyAed, ...Object.values(c.rs.days[x] ?? {}));
   const early = NO_TOTAL.includes(x) || c.s.built[x]!.dailyOnly === true;

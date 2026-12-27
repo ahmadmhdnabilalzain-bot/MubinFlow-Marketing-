@@ -2,6 +2,8 @@
 // (names resolved and judged once, there), every request judged, only
 // reads sent, forms never submitted, nothing clicked or typed. The
 // wait for the network is capped. A sign-in wall is reported.
+import { launchQuiet }
+  from "../../site-look/src/quiet-build.mjs";
 import { marketingSiteAddressCheck } from "@payroll/contract";
 import {
   findChromium, lock, signInWall, startDoor, watch, WALL_WORDS,
@@ -25,7 +27,7 @@ export async function render(url: string, o: ReadOptions):
   if (!exe) throw new Error("no Chromium was found on this machine");
   const door = await startDoor({ ...(o.allowLocal ? { allowLocal: true }
     : {}), ...(o.upstream ? { upstream: o.upstream } : {}) });
-  const browser = await chromium.launch({ executablePath: exe,
+  const browser = await launchQuiet(chromium, { executablePath: exe,
     args: lock(door.address) });
   try {
     const context = await browser.newContext({ userAgent: AGENT,

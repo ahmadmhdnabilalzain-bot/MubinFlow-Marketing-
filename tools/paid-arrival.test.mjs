@@ -37,6 +37,7 @@ await command(() => withUsage({ job: 'INT-arrival', step: 's',
 `);
 const env = { ...process.env, MF_JOBS_ROOT: jobs,
   MF_WARM_FILE: path.join(dir, 'warm.json'),
+  MF_SPEND_ROOT: path.join(dir, 'spend'),
   PATH: `${path.join(dir, 'bin')}${path.delimiter}${process.env.PATH}` };
 delete env.NODE_TEST_CONTEXT;
 /** One run of its own; how many it paid for. */
