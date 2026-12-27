@@ -29907,12 +29907,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-chat-core.ts",
-   "rules": 6,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "* try again, give up the loop, refuse for the facts, or go ",
-    "on. */ ⏎ * null: there was none), so a slow call never ",
-    "undoes a newer one. */"
+    "on. */ ⏎ * is ours to try again: the client is never told ",
+    "it is not there. */"
    ],
    "check": "code",
    "evidence": [

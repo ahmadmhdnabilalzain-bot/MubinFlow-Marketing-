@@ -122,6 +122,10 @@ async function gather(k: HostKit, seat: Seat, client: string,
     s.get(client, "intake-chat", marketingChatKey(client, service)),
     s.list(client, "job", (j) => j.kind === "website"),
     s.list(client, "client-message"), s.list(client, "job-delivery")]);
+  // an unreadable chat is not an empty thread: the page says it failed
+  if (!chat.ok && chat.code !== "not-found") {
+    throw new Error(`the chat could not be read: ${chat.message}`);
+  }
   const numbers = jobs.ok ? jobs.records.map((j) => j.record.number) : [];
   const adjust: ThreadInput["adjust"] = [];
   // the adjustment chat belongs to the website's jobs (LEDGER 4lo)
