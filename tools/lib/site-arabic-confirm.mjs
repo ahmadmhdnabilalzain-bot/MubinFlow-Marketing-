@@ -16,6 +16,7 @@ import { LEGAL } from './site-facts.mjs';
 import { gateGroups, splitPage } from './site-gate-lines.mjs';
 import { keyOf, seatRepaired } from './site-seat.mjs';
 import { atHome } from './talk-home.mjs';
+import { closeSentBack } from './sent-back.mjs';
 import { RULE_ASK, settle, talkProblems, unsettled }
   from './talks.mjs';
 import { onNewWork } from './talk-ruling.mjs';
@@ -152,6 +153,20 @@ function talkOf(run) {
         system: '' }, () => []))) };
 }
 
+/** A confirmed reading replaces the copy sent back before it. */
+function closeReturned(ctx, mine, by) {
+  for (const name of fs.readdirSync(ctx.cacheDir)) {
+    if (!/^talk-arabic-.*\.json$/.test(name) || name === mine) continue;
+    const at = path.join(ctx.cacheDir, name);
+    const kept = keptJson(at, 'kept Arabic talk record',
+      { dir: ctx.cacheDir });
+    if (kept?.talks && closeSentBack(kept.talks, () => true, by,
+      ctx.file)) {
+      writeAtomic(at, `${JSON.stringify(kept, null, 2)}\n`);
+    }
+  }
+}
+
 /** `body` with its Arabic confirmed by the writer; with `was`, the
  * version that came back, only what differs from it is read. The talk is
  * kept in the step's cache, so a run that fails goes on where it
@@ -176,6 +191,7 @@ export async function confirmArabic(ctx, f, body, was) {
     const done = await settle(kept.talks, talkOf({ ctx, f, kept, save, key,
       first, body: next }));
     if (unsettled(done)) throw new Error('the Arabic talk holds');
+    closeReturned(ctx, path.basename(file), done.id);
   } catch (e) {
     const held = talkProblems(kept.talks).join('; ');
     throw new Error(`${e.message}; ${held}`, { cause: e });

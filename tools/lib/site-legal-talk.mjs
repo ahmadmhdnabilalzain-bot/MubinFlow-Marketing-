@@ -4,6 +4,7 @@
 import { createHash } from 'node:crypto';
 import { managerOf, readerOf, sayAs, talksOf } from './site-talk.mjs';
 import { askerCheck } from './talk-seat.mjs';
+import { closeSentBack } from './sent-back.mjs';
 import { onNewWork, Refused } from './talk-ruling.mjs';
 import { settle, talkProblems } from './talks.mjs';
 
@@ -103,6 +104,14 @@ export async function confirmEdits(ctx, f, changes, check) {
     if (open.length) throw new Refused(`legal edit: ${open.join('; ')}`);
     out.push({ ...c, to: lastAnswer(t) });
   }
+  // every edit of a page passed: returned ones are replaced by them
+  let closed = false;
+  for (const id of ids) {
+    const page = id.replace(/[^:]*$/, '');
+    closed = closeSentBack(talks, (t) => !ids.has(t.id)
+      && t.id.startsWith(page), id, ctx.file, ctx.order) || closed;
+  }
+  if (closed) await ctx.save?.();
   return out;
 }
 

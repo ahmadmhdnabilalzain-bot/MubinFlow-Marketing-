@@ -17,6 +17,10 @@ export const waits = (t) => t.state === 'confirmed' && t.stands === false
  * whatever road asks. */
 export const unlifted = (t) => t.state === 'confirmed' && t.lifted === false;
 
+/** Released after a "stands" lifted nothing and not yet met: the refused
+ * piece waits for one that puts it right, and a new piece replaces it. */
+export const sentBack = (t) => t.back === true && !t.acted;
+
 /** Ruled "stands" and not yet looked at: filed before lifting was asked,
  * or its seats not reached. Asked at its next run; it passes nothing
  * meanwhile. */

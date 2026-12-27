@@ -2,6 +2,7 @@
 // director's judgement of a maker's work is one talk, kept beside the
 // review files. A returned work stays open until the director passes a
 // new version, or the ruling after three returns settles it.
+import { closeSentBack } from './sent-back.mjs';
 import { fileWork } from './ruling-case.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -135,6 +136,12 @@ export async function mediaTalk({ a, text, returned, say }) {
   // only once that talk is closed: an unconfirmed one still asks for its yes
   const same = held(before)
     && textAt(spent, 'lifted-nothing mark') === shown;
+  // handed back, and another take that the judge passes: judged fresh
+  if (before && !returned
+    && textAt(spent, 'lifted-nothing mark') !== shown) {
+    closeSentBack(talks, (t) => t.id === before.id, 'a new take',
+      a.order);
+  }
   const talk = same ? before : await judgeTalk(talks, {
     base, channel: 'media-review',
     opener: a.role, answerer: a.maker, event: 'opener',

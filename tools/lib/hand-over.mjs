@@ -3,7 +3,7 @@
 // the maker back. One call a reader for all its waiting documents.
 // An order with a signed document not confirmed is not delivered.
 import { atHome } from './talk-home.mjs';
-import { later } from './talk-outcome.mjs';
+import { later, sameWork } from './talk-outcome.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { readAs, writeRead } from './file-lock.mjs';
@@ -17,6 +17,7 @@ import { withOrderFile } from './sector-bar-door.mjs';
 import { loadLifecycle } from './split.mjs';
 import { against } from './talk-ruling.mjs';
 import { keptRefused } from './lift-gate.mjs';
+import { closeSentBack } from './sent-back.mjs';
 import { liftSeat } from './talk-seats.mjs';
 import { paid, spentOf } from './hand-over-paid.mjs';
 import { followRows, heldBy, heard, quietly, unanswered }
@@ -74,6 +75,19 @@ function hadOf(order) {
   return (h, reader) => ids.has(idOf(h, reader))
     && !ruledAgainst(`${h.artifact}@${h.version}`)
     && !against(order.talks, `${h.artifact}@${h.version}`).length;
+}
+
+/** A version its reader took replaces the one sent back before it. */
+function closeReturned(order) {
+  let any = false;
+  for (const h of handOvers(order)) {
+    const now = order.talks.find((t) => t.id === idOf(h, h.reader));
+    if (!now || unsettled(now) || keptRefused(now)) continue;
+    any = closeSentBack(order.talks, (t) => t.id !== now.id
+      && t.id.startsWith(`hand-over/${h.artifact}@`)
+      && t.id.endsWith(`>${h.reader}`), now.id, undefined, order) || any;
+  }
+  return any;
 }
 
 /** The latest made, not yet signed, document of each artifact. */
@@ -225,8 +239,15 @@ async function talkOf(c, talks, h, first, hold) {
     // one road a talk: a website document is made again by make
     // the clock's next run is the maker's: waiting for it files no row
     nextRun: true,
-    act: PRODUCER[h.artifact] ? async () => later('made again by make')
-      : nextRound(c, h, {
+    act: PRODUCER[h.artifact] ? async (order, x) => {
+      // released work goes back to its maker, once: the same words are
+      // answered from the file, and make writes the new version
+      if (!x.back) return later('made again by make');
+      // that is the release's one try: nothing new until make hands it in
+      await seatCall(c, h.maker,
+        `${about(x)}\n\n${order}\n\nAnswer the open question.`);
+      return sameWork('');
+    } : nextRound(c, h, {
       record: textOf(c.dir, h, Infinity),
       silent: (id, who, text) => { mute = { who, text }; },
       write: (task) => seatCall(c, h.maker, task),
@@ -285,10 +306,11 @@ async function run(file, opts, deps) {
       await handTo(c, reader, waiting.filter((h) => h.reader === reader));
     }
   } finally {
+    const closed = closeReturned(order);
     // however the run ends, a held talk has told
     const job = c.job ?? order.jobNumber ?? order.orderId
       ?? path.basename(c.dir);
-    if (followRows(order, job, handedOver(order))) c.save();
+    if (followRows(order, job, handedOver(order)) || closed) c.save();
   }
   // every save went through: the order holds what was paid for
   spentOf(c);

@@ -15,7 +15,7 @@ import { RULE_ASK, settle, talkProblems } from './talks.mjs';
 import { atHome } from './talk-home.mjs';
 import { onNewWork, Refused } from './talk-ruling.mjs';
 import { holds } from './talk-say.mjs';
-import { unlifted } from './talk-state.mjs';
+import { sentBack, unlifted } from './talk-state.mjs';
 import { superseded } from './talk-superseded.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -148,7 +148,8 @@ function replace({ dir, file, piece, same }) {
       || !fs.existsSync(at)) continue;
     const kept = JSON.parse(fs.readFileSync(at, 'utf8'));
     const i = kept.talks.findIndex((t) => t.id === row.talk);
-    if (i < 0 || !unlifted(kept.talks[i])) continue;
+    if (i < 0 || !(unlifted(kept.talks[i])
+      || sentBack(kept.talks[i]))) continue;
     kept.talks[i] = superseded(kept.talks[i], 'new wording that passed');
     writeAtomic(at, `${JSON.stringify(kept, null, 2)}\n`);
     changeRows(file, row.order, row.matter, () => null);

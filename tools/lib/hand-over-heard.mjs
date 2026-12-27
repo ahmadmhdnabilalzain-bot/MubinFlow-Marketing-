@@ -12,7 +12,7 @@ import { filed } from './talk-rework.mjs';
 import { failedTries, held, reasked, silentHeld }
   from './talk-ruling.mjs';
 import { wasRuled } from './talk-seats.mjs';
-import { unlifted, unsettled, waits } from './talk-state.mjs';
+import { sentBack, unlifted, unsettled, waits } from './talk-state.mjs';
 import { LATER } from './talks.mjs';
 import { noteTalk } from './talk-unfinished.mjs';
 
@@ -87,18 +87,20 @@ export function followRows(order, job, now) {
   const before = JSON.stringify(order.approvals ?? []);
   const mine = (order.talks ?? [])
     .filter((t) => t.id.startsWith('hand-over/'));
+  // returned work whose version is gone was replaced by the new one
+  const gone = (t) => sentBack(t) && !has(t);
   // a finding handed back at a release is owed until new work meets it
   const owed = (t) => t.back && waits(t);
-  const stays = (t) => held(t) || owed(t)
-    || (has(t) && (unlifted(t) || keptRefused(t)));
+  const stays = (t) => !gone(t) && (held(t) || owed(t)
+    || (has(t) && (unlifted(t) || keptRefused(t))));
   // a ruling filed before lifting was asked holds, and its row says so
   for (const t of mine.filter((x) => stays(x) && !held(x) && !owed(x)
     && !unlifted(x))) {
     rowOn(order, { order: job, matter: t.id, seat: t.to,
       why: refusedWhy(t) });
   }
-  for (const t of mine.filter((x) => held(x) || owed(x)
-    || (stays(x) && unlifted(x)))) {
+  for (const t of mine.filter((x) => !gone(x) && (held(x) || owed(x)
+    || (stays(x) && unlifted(x))))) {
     const own = () => order.approvals?.find((r) => r.matter === t.id
       && r.talk === t.id);
     const spoken = wasRuled(t) && waits(t);
@@ -113,7 +115,7 @@ export function followRows(order, job, now) {
     }
   }
   const closed = mine.filter((t) => !stays(t) && (!unsettled(t)
-    || unlifted(t))).map((t) => t.id);
+    || unlifted(t) || gone(t))).map((t) => t.id);
   if (order.approvals?.some((r) => closed.includes(r.talk))) {
     order.approvals = order.approvals.flatMap((r) =>
       (closed.includes(r.talk) ? afterTalk(r) ?? [] : [r]));

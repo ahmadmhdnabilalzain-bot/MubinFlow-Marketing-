@@ -1,6 +1,8 @@
 // The picture-judge talk (org/talk-channels.json): the director refused a
 // made picture step, the maker makes it again, and only the director's own
 // reading of the new version confirms. The talk is kept on the order.
+import { closeSentBack } from './sent-back.mjs';
+import { unlifted } from './talk-state.mjs';
 import { fileWork } from './ruling-case.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -92,6 +94,12 @@ const held = (step, why) => ({ ok: false, code: 'not-connected',
 export async function reviewTalk(ctx, { version, ok, points, taste }) {
   const { file, step, made } = ctx;
   const store = onOrder(file, ctx.jobNumber);
+  // handed back, and the director's yes to a picture it never saw: closed.
+  // The same picture stays held on it
+  const seen = `[v ${version.slice(0, 12)}]`;
+  if (ok && closeSentBack(store.talks, (t) => t.id.split('#')[0]
+    === talkId(step) && !t.turns.some((x) => x.text.startsWith(seen)),
+  `picture ${version.slice(0, 12)}`, file)) store.save();
   const { id, open } = talkFor(store.talks, talkId(step), version);
   if (ok && !open) return null;
   const said = points.join('; ');
@@ -153,7 +161,8 @@ export async function holdPicture(ctx, talk, said) {
   const byTalk = why !== undefined;
   why ??= talkProblems([talk])[0] ?? said ?? `talk ${talk.id} is not confirmed`;
   // the talk's hold has its row; the step's own hold has another
-  if (!byTalk || makeSpent(readOrder(file), step)) {
+  // a "stands" that lifted nothing has its one row: the talk's
+  if (!byTalk || (makeSpent(readOrder(file), step) && !unlifted(talk))) {
     fileHeld(file, heldRow({ order: jobNumber, matter: refusedMatter(step),
       seat: talk.to, why: `${step} is held: ${said ?? why}. ${FREES}`,
       at: new Date().toISOString() }));
