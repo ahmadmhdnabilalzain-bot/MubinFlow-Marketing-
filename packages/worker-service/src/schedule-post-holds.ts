@@ -20,7 +20,10 @@ export const heldWhy = (why: string[]) => why.includes("send-failed")
     : "it did not pass our checks";
 
 /** The line of a post that waits, naming it by its day and platform. */
-export function heldPost(r: Run, piece: string, why: string): Words {
+export function heldPost(r: Run, piece: string,
+  reasons: readonly string[]): Words {
+  // only one of our own sentences: never an error's or a seat's words
+  const why = heldWhy([...reasons]);
   const slot = r.s.planned[piece];
   const on = r.s.linked.find((a) => a.accountId === slot?.accountId);
   const post = postWords({ id: piece, ...(slot ? {
@@ -51,7 +54,7 @@ export async function heldBeforeQueue(r: Run, x: ContentPiece):
   }
   r.s.held[x.id] = why;
   await fileMatter(r.e, r.client, r.order, x.id, why.join(", "), r.at);
-  await heldLine(r, x.id, why, heldPost(r, x.id, heldWhy(why)));
+  await heldLine(r, x.id, why, heldPost(r, x.id, why));
   return true;
 }
 

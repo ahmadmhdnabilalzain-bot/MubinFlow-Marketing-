@@ -18,8 +18,8 @@ const DAYS = ["2026-12-30", "2027-01-06", "2027-01-13"];
  * after it is shown, then booked by the real scheduling order. */
 async function booked(oneByOne: boolean, slow: number,
   held = "") {
-  const s = stub({ senior: (p) => p.id === held ? ["too plain"] : [] }, { oneByOne, count: 3, perPeriod: { static: 3 },
-    firstDay: DAYS[0]! });
+  const s = stub({ senior: (p) => p.id === held ? ["too plain"] : [] },
+    { oneByOne, count: 3, perPeriod: { static: 3 }, firstDay: DAYS[0]! });
   const make = (i: number) => ({ ...piece(`p${i + 1}`), day: DAYS[i]! });
   s.ports.makeNext = async (_c, _o, n) => ({ ok: true, piece: make(n) });
   const r = rig(s);

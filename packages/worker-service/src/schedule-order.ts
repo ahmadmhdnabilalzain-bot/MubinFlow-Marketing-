@@ -166,7 +166,7 @@ async function post(r: Run): Promise<"next" | "wait"> {
     if (!x.clear) {
       r.s.held[piece.id] = x.findings.map((f) => f.code);
       await heldLine(r, piece.id, r.s.held[piece.id]!,
-        heldPost(r, piece.id, "it did not pass our checks"));
+        heldPost(r, piece.id, []));
       continue;
     }
     if (await heldBeforeQueue(r, piece)) continue;

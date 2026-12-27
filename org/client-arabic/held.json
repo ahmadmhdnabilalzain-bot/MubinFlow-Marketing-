@@ -2964,7 +2964,7 @@
   },
   "schedule-order": {
    "heldPost": [
-    "{post} was not sent: {why}. We are fixing it."
+    "We did not send {post}: {why}. We are fixing it."
    ],
    "postYourself": [
     "The post \"{id}\" could not be published. Please post it ",

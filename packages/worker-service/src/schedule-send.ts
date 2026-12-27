@@ -58,7 +58,7 @@ async function notSent(r: Run, id: string, got: PostResult) {
   if (spent(r.s, id) && why.some((w) => w === "send-failed"
     || w.startsWith("zernio-"))) return handOver(r, id);
   await heldLine(r, id, held ? why : [String(r.s.attempts[id])],
-    heldPost(r, id, heldWhy(why)));
+    heldPost(r, id, why));
 }
 
 /** A post that went out, whole or in part: its record, the store's, and
