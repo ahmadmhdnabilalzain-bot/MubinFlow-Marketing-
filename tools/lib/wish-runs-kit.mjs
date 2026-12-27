@@ -37,10 +37,13 @@ const org = JSON.parse(fs.readFileSync(`${root}/org/org.json`, 'utf8'));
 const CLIENT = 'demo-bakery';
 export const JOB = 'INT-social-o1';
 const T0 = Date.parse('2026-12-21T08:00:00Z');
+// an Arabic line the gate has passed, so the kit writes none of its own
+const AR = JSON.parse(fs.readFileSync(`${root}/org/client-arabic/ar.json`,
+  'utf8')).zip.inside;
 export const KEPT = '{"broken":[],"kept":[1]}';
 const post = (id) => ({ kind: 'post', day: '2026-12-23',
   platform: 'instagram', caption: { en: `Fresh bread ${id}`,
-    ar: `خبز طازج ${id}` }, seat: 'copywriter' });
+    ar: `${AR} ${id}` }, seat: 'copywriter' });
 
 /** `answer(n)`: the judge on piece p1; p2 is always kept. */
 export async function world(answer, road, life = {}) {
@@ -145,8 +148,16 @@ export async function world(answer, road, life = {}) {
     life.min = min;
     return runJobs(env, CLIENT, new Date(T0 + min * 60_000).toISOString());
   };
-  const rows = () => { const f = path.join(dir, 'people', 'held.json');
-    return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : []; };
+  // no file, no row yet; a file that cannot be read is never "none"
+  const rows = () => {
+    try {
+      return JSON.parse(fs.readFileSync(path.join(dir, 'people',
+        'held.json'), 'utf8'));
+    } catch (e) {
+      if (e.code === 'ENOENT') return [];
+      throw e;
+    }
+  };
   const reply = async (subject, words, declared) => answerAlarm({ store,
     now: async () => new Date(T0 + 3_600_000).toISOString() }, CLIENT,
   'talk-held', subject, { kind: 'action', words,
@@ -203,7 +214,9 @@ export async function diesAt(n, landed, road) {
   let seen = 0;
   fs.renameSync = (a, b) => {
     if (life.dead) throw new Error('process died');
-    const mine = /(wish-passed|unread|held)\.json$/.test(String(b));
+    // the files the run keeps its own state in
+    const mine = ['wish-passed', 'unread', 'held']
+      .some((name) => String(b).endsWith(`${name}.json`));
     if (mine && ++seen === n) {
       life.dead = true;
       if (landed) real(a, b);

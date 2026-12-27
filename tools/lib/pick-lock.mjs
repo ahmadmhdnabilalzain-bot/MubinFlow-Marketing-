@@ -163,6 +163,7 @@ async function keepDomain(store, client, record) {
  * the job's own. */
 export const storePicks = (store, now) => ({
   now,
+  world: { store, now },
   read: async (client, jobNumber) => {
     const g = await store.get(client, 'concept-pick', jobNumber);
     return g.ok ? g.record : null;
@@ -186,6 +187,16 @@ export const storePicks = (store, now) => ({
     const l = await store.list(client, 'support-entry', (r) => r.signedIn
       && r.topic !== 'complaint' && r.topic !== 'payment');
     return l.ok ? l.records.map((x) => x.record) : [];
+  },
+  // null: unread, never "none". The failed reads' one row tells it
+  changeAsks: async (client, jobNumber) => {
+    const m = await import(new URL('../../packages/marketing/src/marketing/'
+      + 'index.ts', import.meta.url).href);
+    const l = await m.marketingKeptAll(store, client, 'job-adjustment',
+      (r) => r.jobNumber === jobNumber);
+    await m.marketingUnreadTell(store, client, now(), (what) =>
+      what === 'the job-adjustment records');
+    return l.is === 'found' ? l.records.map((x) => x.record) : null;
   },
   adjustments: async (client, jobNumber) => {
     const l = await store.list(client, 'concept-adjustment',

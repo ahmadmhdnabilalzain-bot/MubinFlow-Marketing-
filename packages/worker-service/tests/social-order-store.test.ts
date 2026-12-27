@@ -1,6 +1,7 @@
 // The social order's records (LEDGER 4re, 4qx, 4ry): the job, the
 // payment call-back and the client's screen are three holders of the
 // same files. A planted fault for each rule.
+import { alarmStore } from "./social-alarm-store";
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -34,11 +35,11 @@ function host(dir: string, owner = "job") {
   const e = { records: rec, settings: SERVICE_DEFAULTS, owner,
     ports: { socialOrders: recordsPorts(rec, seams()) } as JobPorts,
     host: { run: {}, ports: { notify: { put: async () => ({ ok: true }) },
-      store: { get: async () => ({ ok: false }),
+      store: alarmStore({
         list: async () => ({ ok: true, records: [] }),
         acquireRunLease: async () => ({ ok: true }),
         renewRunLease: async () => ({ ok: true }),
-        releaseRunLease: async () => ({ ok: true }) } } } } as never;
+        releaseRunLease: async () => ({ ok: true }) }) } } } as never;
   const row = JOBS.find((j) => j.id === "social-order")!;
   return { rec, tick: (at = AT) => socialOrderJobs(e, row, "dune", at,
     "Asia/Dubai") };

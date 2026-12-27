@@ -50,7 +50,8 @@ function world(result: () => JobResult = () => HELD) {
   const answer = async (subject: string) => marketingAnswerAlarm(store,
     "cafe", "talk-held", subject, "2026-12-22T08:00:00Z",
     "account-manager",
-    { kind: "action", words: "The brief is fixed; build it again." });
+    { kind: "action", words: "The brief is fixed; build it again.",
+      goOn: true });
   return { tick, alarms, answer, records, released, told,
     runs: () => runs };
 }
