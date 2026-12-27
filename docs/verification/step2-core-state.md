@@ -24,20 +24,16 @@ worker, so that nothing depends on a session staying open.
 
 ## In
 
-- Up to a127b16acb (base).
-- 24df487ed0, 709b6ed6c4, c81db510d7, 1fb6cb6d06, 129d6c81ee, e3da7a4af9,
-  9e165ce4f1 and be19fa7761 (both picked), 12fb1979e7.
+- Up to a555baf145 (the pushes before).
+- Then 65189a6c36, 10b43b4ed0, e8e739c65b, 30f16378fd, 8ca65b7c33,
+  f0dc34933b, ae42f90df0, bcba7025e4, 612ba8208b, e1f779b31b, and
+  6b5cd4a226 with 89a2d0e189 (both picked).
 
 ## Waits
 
-- ae42f90df0 (claude/w-lost-answer, the paid work): after its reader; it
-  meets the silent-seat line in tools/lib/talk-release.mjs.
-- 612ba8208b (claude/w-site-film-row): after its reader.
-- e299188dbd (claude/w-approved-stamp): after its reader.
-- The seen-words journey mend (approved-words check on the stand-in
-  page): after it is pushed.
-- 65189a6c36 (claude/w-silent-judge): after its readers.
-- e8e739c65b (claude/w-spawn-limit, on the silent-seat line): after its
-  reader.
-- claude/w-silent-social, w-silent-rig, w-silent-rows: only once
-  approved.
+- claude/w-site-live (live pages over HTTPS, and the zip for a client
+  who names a host): one hash for both, to come from its author.
+- bb329a2574: after its reader, with the line above.
+- Restoring two client-arabic groups' files to the last gated text.
+- claude/w-silent-rig, w-silent-rows: only the two commits above were
+  asked for.
