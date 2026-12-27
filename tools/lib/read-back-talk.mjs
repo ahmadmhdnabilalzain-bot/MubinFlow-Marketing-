@@ -8,7 +8,8 @@ import { onNewWork } from './talk-ruling.mjs';
 import { dataOf, modelOfSeat, ruleAndHave, seatTalk }
   from './talk-say.mjs';
 import { unfinished } from './talk-unfinished.mjs';
-import { unsettled } from './talk-state.mjs';
+import { unsettled, stillHolds }
+  from './talk-state.mjs';
 
 export const ASKER = 'account-manager';
 
@@ -27,7 +28,7 @@ const askedAgain = (task, why) => (why ? `${task}\n${dataOf({
   theAccountManagerSays: why })}` : task);
 
 /** The state a finished run filed, where its talk is still owed. */
-export const owedState = (r) => (r?.talks?.some(unsettled) && r.factsHash
+export const owedState = (r) => (stillHolds(r?.talks).length > 0 && r.factsHash
   ? { key: r.factsHash, talks: r.talks,
     got: { summary: r.summary, facts: r.facts } } : {});
 
@@ -75,7 +76,7 @@ export async function pageTalk(io, deps, state) {
     return { event: 'The page is written again.' };
   };
   // an open talk, or a ruled one not acted on, goes on over this page
-  const open = state.talks.find(unsettled);
+  const open = stillHolds(state.talks)[0];
   // a talk left held files its row on the run that leaves it
   try {
     await seatTalk(state.talks, { id: open?.id ?? fresh,

@@ -2,6 +2,7 @@
 // the generation loop (LEDGER 5bq, 4ty, 4tz). Both calls are handed the
 // maker's guide pages whole; the second reading's words are the ones sent,
 // and they are filed for the usage gateway (lib/prompt-record.mjs).
+import { objectOf } from './strict-answer.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -66,6 +67,14 @@ const json = (text) => {
   }
 };
 
+/** The second reading's object, alone: words beside it may be a form
+ * quoted by a seat that read nothing. Null where it is none. */
+export const readingOf = (text) => {
+  const { value, beside } = objectOf(String(text));
+  return !beside && typeof value?.prompt === 'string' && value.prompt.trim()
+    ? value : null;
+};
+
 /** The second reading of a drafted prompt: { prompt, record, costUsd }
  * filed for payment, or { faults, costUsd }. `hold(prompt)`: the road's
  * own checks on the reviewed words. */
@@ -75,9 +84,9 @@ export async function secondReading({ ask, maker, prompt, writerCallId,
     + `\n\nRead the draft against the guides and the brief. ${SHAPE}`;
   const r = await ask({ work: 'generation-plan', system, task, review: true,
     draft: prompt, maker });
-  const got = json(r.text);
+  const got = readingOf(r.text);
   const costUsd = r.costUsd ?? 0;
-  if (typeof got?.prompt !== 'string' || !got.prompt.trim()) {
+  if (!got) {
     return { faults: ['the second reading gave no readable answer'],
       costUsd };
   }

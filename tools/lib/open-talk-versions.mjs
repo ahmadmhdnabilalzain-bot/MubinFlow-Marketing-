@@ -7,6 +7,7 @@ import { actionContext } from './actions.mjs';
 import { fileHeldIn, rowGoneIn } from './held-file.mjs';
 import { heldRow } from './held-row.mjs';
 import { printOf, versionOf } from './talk-piece.mjs';
+import { succeeded } from './talk-state.mjs';
 import { superseded } from './talk-superseded.mjs';
 import { unsettled } from './talks.mjs';
 
@@ -25,7 +26,7 @@ const jobOf = (t) => path.dirname(path.dirname(t.seat.file));
 /** True where this version's talk with `to` is on file and not confirmed:
  * the seat is told, and no second ask is paid. */
 export const stillOpen = (t, list, to) => list.some((x) => unsettled(x)
-  && x.to === to && x.piece === pieceName(t)
+  && !x.replacedBy && x.to === to && x.piece === pieceName(t)
   && x.content === versionOf(t.o));
 
 /** Nothing is guessed: that talk is held with its row and the run goes on
@@ -63,6 +64,11 @@ function adopted(t, talk, keep) {
   return undefined;
 }
 
+/** Nobody has judged the piece since `x` was replaced: its one row. */
+const unjudged = (t, x) => fileHeldIn(jobOf(t), heldRow({ order: t.seat.job,
+  matter: x.id, seat: 'operations-manager', at: new Date().toISOString(),
+  why: `replaced, not yet judged: ${x.id}` }));
+
 /** Takes up what a run left open on this piece. `list`: the talks on file;
  * `going(talk)`: true where this process still runs it; `keep`, `run`:
  * the road's own. Gives back the reply that came with a confirmation. */
@@ -70,7 +76,8 @@ export async function takeUp(t, { list, going, keep, run }) {
   let r = null;
   const name = pieceName(t);
   const version = versionOf(t.o);
-  for (const y of list.filter(unsettled)) {
+  // a replaced talk is never taken up or replaced again
+  for (const y of list.filter((z) => unsettled(z) && !z.replacedBy)) {
     const x = y.piece === undefined ? adopted(t, y, keep) : y;
     if (x?.piece !== name) continue;
     const other = x.content !== version;
@@ -82,8 +89,25 @@ export async function takeUp(t, { list, going, keep, run }) {
       r = await run(t, x);
       continue;
     }
-    keep(t, superseded(x, 'a new version of this piece'));
+    keep(t, { ...superseded(x, 'a new version of this piece'),
+      newBytes: true });
     rowGoneIn(jobOf(t), x.id);
+    unjudged(t, x);
+  }
+  // one replaced earlier and still unjudged, by a release too, keeps a row
+  for (const x of list.filter((z) => z.replacedBy && z.piece === name
+    && !succeeded(z, list))) {
+    if (x.content !== version && !x.newBytes) {
+      keep(t, { ...x, newBytes: true });
+    }
+    unjudged(t, x);
   }
   return r;
+}
+
+/** The rows of replaced talks a later talk on the work has cleared. */
+export function clearJudged(t, list) {
+  for (const x of list) {
+    if (succeeded(x, list)) rowGoneIn(jobOf(t), x.id);
+  }
 }

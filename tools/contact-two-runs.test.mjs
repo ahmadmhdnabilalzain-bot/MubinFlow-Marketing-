@@ -10,6 +10,7 @@ import { test } from 'node:test';
 const root = new URL('..', import.meta.url).pathname;
 const lib = (name) => new URL(`./lib/${name}`, import.meta.url).href;
 const RUN = `
+import fs from 'node:fs';
 import '${lib('open-hold-for-tests.mjs')}';
 import { contactStep } from '${lib('contact-check.mjs')}';
 import { withOutcome } from '${lib('run-outcome.mjs')}';

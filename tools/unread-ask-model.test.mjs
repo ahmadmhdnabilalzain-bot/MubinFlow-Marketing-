@@ -21,3 +21,40 @@ test('the kept key names the seat\'s model', async () => {
   assert.equal(all['J/one'].kept.print,
     `${models['creative-director']}:p`);
 });
+
+const room = () => fs.mkdtempSync(path.join(os.tmpdir(), 'kept-model-'));
+const gate = (root, asked) => askRead({ root, order: 'J', matter: 'J/one',
+  print: 'p', seat: 'creative-director',
+  ask: async () => { asked.push(1); return 'yes'; },
+  read: (a) => ({ kind: 'passed', a }) });
+const file = (root) => path.join(root, 'people', 'unread.json');
+const rekey = (root, key) => {
+  const all = JSON.parse(fs.readFileSync(file(root), 'utf8'));
+  all['J/one'].kept.print = key;
+  fs.writeFileSync(file(root), JSON.stringify(all));
+};
+
+test('the same model is not asked again; another is asked once',
+  async () => {
+    const root = room();
+    const asked = [];
+    await gate(root, asked);
+    await gate(root, asked);
+    assert.equal(asked.length, 1);
+    rekey(root, 'claude-opus-before:p'); // the seat's model changed
+    await gate(root, asked);
+    await gate(root, asked);
+    assert.equal(asked.length, 2);
+  });
+
+test('a verdict kept before the key named a model stays, once',
+  async () => {
+    const root = room();
+    const asked = [];
+    await gate(root, asked);
+    rekey(root, 'p');
+    await gate(root, asked);
+    assert.equal(asked.length, 1);
+    const all = JSON.parse(fs.readFileSync(file(root), 'utf8'));
+    assert.match(all['J/one'].kept.print, /^claude-[a-z0-9-]+:p$/);
+  });

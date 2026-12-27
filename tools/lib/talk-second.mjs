@@ -44,10 +44,10 @@ const difference = (was, now) => {
     ...only(now, was).map((x) => `+ ${x}`)].join('\n');
 };
 
-const TAKE_BACK_SHAPE = 'This replaces the reply shape asked above. Reply '
-  + 'with one JSON object only: {"stands": false, "takeBack": true or false, '
-  + '"words": "why"}. takeBack is true only where you take your earlier '
-  + 'decision back; "stands" is not read.';
+export const TAKE_BACK_SHAPE = 'This replaces the reply shape asked above. '
+  + 'Reply with one JSON object only: {"stands": false, "takeBack": true or '
+  + 'false, "words": "why"}. takeBack is true only where you take your '
+  + 'earlier decision back; "stands" is not read.';
 
 /** True where `work` is known and is not what the ruling was given on. */
 export const otherWork = (t, work) => {
