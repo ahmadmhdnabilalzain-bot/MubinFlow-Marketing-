@@ -15,7 +15,7 @@ import { withOrderFile } from './sector-bar-door.mjs';
 import { judgeSeats, plain, talkShelf } from './talk-shelf.mjs';
 import { held, reopen, silentHeld } from './talk-ruling.mjs';
 import { rowGoneIn } from './held-file.mjs';
-import { goesOn } from './talk-state.mjs';
+import { goesOn, waits } from './talk-state.mjs';
 
 const shelfOf = (out) => talkShelf(path.dirname(path.resolve(out)));
 
@@ -53,7 +53,8 @@ function fileRow(file, a, t) {
 }
 
 /** The ruled talk `talk` of the verdict `a`: the row where it is held,
- * else the ruling for the maker of the next piece. */
+ * else the ruling for the maker of the next piece. A piece still waited
+ * for keeps its row too: a floor job may have no clock to notice. */
 export function holdRuled(a, talk) {
   const t = shelfOf(a.out).get(talk.id) ?? talk;
   if (held(t)) return standRow(a, t);
@@ -68,6 +69,7 @@ export function holdRuled(a, talk) {
     ? { MF_ORDER_FILE: a.order } : {}));
   console.log(`  ruled against: ${t.answer}\n  hand the piece the maker `
     + 'works again to the next judgement');
+  return waits(t) ? standRow(a, t) : undefined;
 }
 
 /** The order a judging is for: the one named, else the job's own. */
