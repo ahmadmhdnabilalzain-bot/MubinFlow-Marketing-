@@ -89,6 +89,13 @@ export const KINDS: Record<string, L> = {
     + "يُعتمد شيء بالسكوت"),
   // both lines are the queue's own lead, until its Arabic is checked
   "agent-asks": l("What is waiting for one of us", "ما ينتظر أحدنا"),
+  "waits-for-yes": l("We did not make a change the client asked for, and "
+    + "they have not approved the piece. Ask them",
+    "لم نُجرِ تعديلاً طلبه العميل، ولم يعتمد القطعة بعد. اسألوه"),
+  "film-unwatched": l("Nobody has watched this film yet. Watch it, then "
+    + "ask the client to release it: it will not go out by itself",
+    "لم يشاهد أحد هذا الفيلم بعد. شاهدوه ثم اطلبوا من العميل اعتماده، "
+    + "فلن يُنشر من تلقاء نفسه"),
   "talk-holds-piece": l("A talk about this piece is not yet confirmed, so "
     + "it is held", "لم يُؤكد بعد نقاش حول هذه القطعة، فهي محجوزة"),
 };

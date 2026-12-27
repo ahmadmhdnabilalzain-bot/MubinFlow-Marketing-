@@ -1,6 +1,7 @@
 // The words a built site holds in its code and can put on the screen:
 // what its scripts and on-click text spell out. The review reads them
-// beside the page's own words.
+// beside the page's own words. Our runtime bundle (web-assemble.mjs) and
+// vendor files are engine code: their lines are not the site's words.
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -12,6 +13,7 @@ const HANDLER = /\son[a-z]+\s*=\s*(?:"([^"]*)"|'([^']*)')/gi;
 const JSURL = new RegExp('\\s(?:href|action)=(?:"javascript:([^"]*)"|'
   + "'javascript:([^']*)')", 'gi');
 const CONTENT = /\bcontent\s*:\s*(?:"([^"]*)"|'([^']*)')/g;
+const ENGINE = /(^|\/)(mf-[\w-]+(\.late)?\.js$|vendor\/)/;
 const ENTITY = { '&quot;': '"', '&#34;': '"', '&#39;': "'", '&apos;': "'",
   '&amp;': '&' };
 
@@ -35,7 +37,8 @@ const READ = { '.html': inPage, '.htm': inPage, '.svg': inPage,
 /** Each sentence the code of the built folder holds, once. */
 export function codeWords(dir) {
   const files = fs.readdirSync(dir, { recursive: true }).map(String)
-    .filter((f) => READ[path.extname(f).toLowerCase()]
+    .filter((f) => !ENGINE.test(f.split(path.sep).join('/'))
+      && READ[path.extname(f).toLowerCase()]
       && fs.statSync(path.join(dir, f)).isFile()).sort();
   const said = files.flatMap((f) => READ[path.extname(f).toLowerCase()](
     fs.readFileSync(path.join(dir, f), 'utf8')));

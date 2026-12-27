@@ -254,6 +254,10 @@ export function makersFor(deps = {}) {
   if (deps.judgeLive || deps.matchAsk) out[MATCH] = { capture: deps.capture,
     ask: deps.matchAsk ?? deps.ask ?? claudeAsk, jobsRoot: deps.jobsRoot,
     loop: deps.loop };
+  // the reviewer's check of a change the client asked for (4lc)
+  if (deps.judgeLive || deps.changeAsk) out['change-round'] = {
+    ask: deps.changeAsk ?? deps.ask ?? claudeAsk, walk: deps.walk,
+    'jobs-root': deps.jobsRoot };
   // the finished site blind beside the sector's references (5af)
   if (deps.judgeLive || deps.barAsk) out[BAR] = { walk: deps.walk,
     frames: deps.frames, ask: deps.barAsk ?? deps.ask ?? claudeAsk,

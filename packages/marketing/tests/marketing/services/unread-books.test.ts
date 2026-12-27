@@ -106,7 +106,7 @@ describe("a result that never reaches the file", () => {
     const [row] = await rows(x);
     expect(await marketingAnswerAlarm(x.good, CLIENT, "talk-held",
       row.subject, "2026-12-06T10:00:00.000Z", "account-manager",
-      { kind: "action", words: "Make it again." })).toBeTruthy();
+      { kind: "action", words: "Make it again.", goOn: true })).toBeTruthy();
     for (let n = 0; n < 3; n += 1) await x.walk();
     const id = row.subject.slice(4);
     expect(x.state.runs.filter((t) => t === id)).toHaveLength(2);
@@ -127,7 +127,7 @@ describe("a released take that is lost again", () => {
     x.r.ports.clock = later(x.r.ports.clock) as never;
     await marketingAnswerAlarm(x.good, CLIENT, "talk-held", row.subject,
       "2026-12-06T10:00:00.000Z", "account-manager",
-      { kind: "action", words: "Make it again." });
+      { kind: "action", words: "Make it again.", goOn: true });
     x.state.cut = ["create agent-run", "replace run-start"];
     await x.walk();
     x.state.cut = [];

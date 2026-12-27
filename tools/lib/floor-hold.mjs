@@ -67,29 +67,19 @@ function fileRow(file, a, t) {
     || (t.ruler !== undefined && !t.turns.some((x) => x.kind === 'ruling'));
   writeList(file, [...rows, { ...row, verdict: path.resolve(a.out),
     ...(top && { to: 'operations-manager' }),
-    // a row for a side that gave no answer: it goes when the side does
-    ...(held(t) && { shut: true }),
     ...(quiet && { clock: true }) }]);
   console.log(`  ${row.why}`);
 }
 
-/** True where the row of talk `id` stood for a side that gave no answer. */
-function stoodShut(root, job, id) {
-  if (!root || !job) return false;
-  const file = path.join(peopleOf(root, job), 'held.json');
-  return (heldList(file, job) ?? []).some((r) => r.matter === id && r.shut);
-}
-
 /** The ruled talk `talk` of the verdict `a`: the row where it is held,
  * else the ruling for the maker of the next piece. A piece still waited
- * for keeps its row too: a floor job may have no clock to notice. A side
- * that comes back takes its row with it. */
+ * for keeps its row too: a floor job may have no clock to notice. Words
+ * close nothing: the row goes when the piece is handed in. */
 export function holdRuled(a, talk) {
   const t = shelfOf(a.out).get(talk.id) ?? talk;
   if (held(t)) return standRow(a, t);
   // no longer held, so its row goes; a stopped ruling keeps it
   const root = a.root ?? process.env.MF_JOBS_ROOT;
-  const back = stoodShut(root, a.job, t.id);
   if (t.stopped === undefined && root && a.job) {
     rowGoneIn(peopleOf(root, a.job), t.id.split('#')[0]);
   }
@@ -99,7 +89,7 @@ export function holdRuled(a, talk) {
     ? { MF_ORDER_FILE: a.order } : {}));
   console.log(`  ruled against: ${t.answer}\n  hand the piece the maker `
     + 'works again to the next judgement');
-  return waits(t) && !back ? standRow(a, t) : undefined;
+  return waits(t) ? standRow(a, t) : undefined;
 }
 
 /** The order a judging is for: the one named, else the job's own. */

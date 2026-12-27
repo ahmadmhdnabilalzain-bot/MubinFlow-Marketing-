@@ -130,10 +130,13 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
   // a picture with people goes through the judged door (4zi); `render`
   // is a test's stand-in for the whole network
   if (d.people && !d.render) {
-    return peoplePicture({ prompt, ratio, job, dir, ...d });
+    return peoplePicture({ prompt, ratio, job, dir, ...d,
+      ...(d.take && { piece: `${d.piece} take ${d.take}` }) });
   }
   let tooYoung;
   const piece = d.piece ?? placeNow();
+  // a retake is wanted on purpose, in the same words or not: its own
+  const retake = d.take ? [`take ${d.take}`] : [];
   const open = [];
   // told by the caller once its own file is on disk, never from here
   const stored = () => open.forEach((p) => p.filed());
@@ -160,8 +163,9 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
         .catch((e) => { if (e.underAge) tooYoung = e; throw e; });
       if (!(piece && dir)) return buy();
       // one name for the piece and make until it is filed (paid-piece.mjs)
-      const at = pieceAt(dir, `picture:${job}:${piece}:${ratio}:${
-        placeNow()?.split(':').at(-1)}`, prompt, placeNow());
+      const at = pieceAt(dir, [`picture:${job}:${piece}:${ratio}:${
+        placeNow()?.split(':').at(-1)}`, ...retake].join(' '), prompt,
+      placeNow());
       open.push(at);
       return asPiece(at, buy);
     };
@@ -170,7 +174,9 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
       service: 'social', madeBy: 'gateway', premakeConfig: d.premake,
       planCheck: d.planCheck,
       fixed: [d.people ? PEOPLE_TAIL : TAIL],
-      shelf: { dir, take: true, refs: [ratio, d.people ?? null] },
+      shelf: { dir, take: true,
+        refs: [ratio, d.people ?? null, ...retake] },
+      ...(d.take && { of: retake }),
       task: 'Write the full prompt of one picture for this art direction. '
         + `Answer with the prompt only.\n\n${prompt}` }, ask,
     { config: d.config, folder: dir && { dir, job },
