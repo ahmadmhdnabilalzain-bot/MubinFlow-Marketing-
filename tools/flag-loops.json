@@ -5,8 +5,7 @@
  ],
  "packages/connect-google/src/youtube.ts": [
   {"loop": "more && ids.length < max",
-   "ends": ["NOT PROVEN: the list ends it; an empty page with a next token",
-     "would repeat"]}
+   "ends": ["the last page ends it, and a page token seen before is an error"]}
  ],
  "packages/connect-meta/src/ig-posts.ts": [
   {"loop": "page < MAX_PAGES && media.length < max",
@@ -244,11 +243,6 @@
    "ends": ["move files a turn or throws; a ruling not had by both throws in",
      "up()"]}
  ],
- "tools/app-look.mjs": [
-  {"loop": "STEP[at]",
-   "ends": ["NOT PROVEN: a step that returns without moving the order would",
-     "be run again"]}
- ],
  "tools/health-while-checking.mjs": [
   {"loop": "!done",
    "ends": ["a measuring tool: done is set when the checked run ends"]}
@@ -258,6 +252,10 @@
      "=== 'boolean')"],
    "ends": ["each pass files an unclear note that unclear() counts; a refused",
      "note returns"]}
+ ],
+ "tools/lib/app-look/walk.mjs": [
+  {"loop": "steps[step]",
+   "ends": ["a step that leaves the order where it stood three times throws"]}
  ],
  "tools/lib/approval-run.mjs": [
   {"loop": "seat !== null && hops < 8",
@@ -409,8 +407,7 @@
  ],
  "tools/lib/spend-fal.mjs": [
   {"loop": "cursor",
-   "ends": ["NOT PROVEN: ends when the provider gives no cursor; a repeated",
-     "one would not"]}
+   "ends": ["no cursor ends it, and a cursor seen before throws"]}
  ],
  "tools/lib/talk-walks.mjs": [
   {"loop": "queue.length",

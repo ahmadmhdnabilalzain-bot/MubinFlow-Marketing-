@@ -14,7 +14,8 @@ export const fix = () => ({ draft: '', answers: [
   { has: 'Write one TypeScript module',
     say: JSON.stringify({ code: CODE, words: 'Changed.' }) },
   { has: 'You did not write this module',
-    say: '{"score":95,"adjustments":[]}' }] });
+    // the talk's yes is read from the reviewer's own words
+    say: '{"score":95,"adjustments":[],"words":"It holds as written."}' }] });
 
 export default async function site({ root }) {
   const dir = path.join(root, 'site');

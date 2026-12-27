@@ -241,7 +241,8 @@ describe("a social piece's row, and the answer to it", () => {
       expect(alarm?.client).toBe(CLIENT);
       const said = await marketingAnswerAlarm(h.ports.store, CLIENT,
         "talk-held", alarm!.subject, h.time.iso(), "account-manager",
-        { kind: "action", words: "Release it: buy it once more." });
+        { kind: "action", words: "Release it: buy it once more.",
+          goOn: true });
       expect(said.ok).toBe(true);
       const after = await open(root, h);
       expect(JSON.parse(fs.readFileSync(path.join(root, at), "utf8")))
@@ -252,4 +253,27 @@ describe("a social piece's row, and the answer to it", () => {
       expect((await open(root, h)).length).toBe(after.length);
       await h.close();
     });
+
+  it.each([
+    ["a do-not reply", { kind: "reason", words: "Do not buy it again.",
+      reply: { do: "stop" } }],
+    ["words with no release", { kind: "reason",
+      words: "Do not buy it again, please." }],
+  ] as const)("notes %s, buys nothing, and says so", async (_n, answer) => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "job-rows-"));
+    put(root, at, LOST);
+    const h = await host(await freshDb());
+    const [alarm] = await open(root, h);
+    const said = await marketingAnswerAlarm(h.ports.store, CLIENT,
+      "talk-held", alarm!.subject, h.time.iso(), "account-manager",
+      { ...answer });
+    expect(said).toEqual({ ok: false, why: "Nothing was bought. The piece "
+      + "is still waiting: release it, or change the work." });
+    const [after] = await open(root, h);
+    expect([after!.closedAt, after!.answer]).toEqual([undefined, undefined]);
+    expect(after!.noted?.map((n) => n.words)).toEqual([answer.words]);
+    expect(JSON.parse(fs.readFileSync(path.join(root, at), "utf8")))
+      .toHaveLength(1);
+    await h.close();
+  });
 });
