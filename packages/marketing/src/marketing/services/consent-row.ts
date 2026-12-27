@@ -41,11 +41,19 @@ const BY_HAND = "your answer with settled, once it is dealt with";
 /** A row that holds work until one of two answers: goOn or settled. */
 export const marketingHeldByTwo = (subject: string): boolean =>
   subject.startsWith("maker ") || subject.startsWith("ceiling ")
+  || marketingRoundRow(subject)
   || subject.startsWith("ads-ask ");
+
+/** The row of a website adjust round that is held. It may also be
+ * answered with "stop", which keeps it held. */
+export const marketingRoundRow = (subject: string): boolean =>
+  subject.startsWith("run ")
+  && / (build-review|change-picture)\//.test(subject);
 
 /** A row no later event can close: the manager's "settled" does. */
 export const marketingClosedByHand = (subject: string): boolean =>
-  marketingHeldByTwo(subject) || SETTLES.some(([start, by]) =>
+  marketingHeldByTwo(subject) || subject.startsWith("held ")
+  || subject.startsWith("sent back ") || SETTLES.some(([start, by]) =>
     by === BY_HAND && subject.startsWith(start));
 
 /** What settles each kind of row, by how its subject begins. The answer
@@ -57,14 +65,15 @@ const SETTLES = [["consent words ", "a new yes from the client on it"],
   ["pictures ", "filing the intake again once they may be used"],
   ["picture ", BY_HAND],
   ["film ", BY_HAND],
-  ["sent back ", "a new version of the post"],
+  ["sent back ", "a new version of the post, goOn, or your settled"],
   ["too late ", BY_HAND], ["send ", BY_HAND],
   ["export ", "the new files being exported"],
   ["past allowance ", BY_HAND],
   ["unchanged ", BY_HAND],
   ["maker ", "the maker handing in, or your answer goOn or settled"],
   ["not taken ", BY_HAND],
-  ["held ", BY_HAND], ["unmade ", BY_HAND],
+  ["held ", "your answer with goOn"], ["unmade ", BY_HAND],
+  ["new date ", "a date stored on the post"],
   ["unread ", "their words being read"],
   ["ceiling ", "your answer goOn or settled, or the next period"],
   ["ads-ask ", "your answer goOn, settled or stop"],

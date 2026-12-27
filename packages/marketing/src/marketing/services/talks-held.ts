@@ -201,6 +201,15 @@ export async function marketingAboutHeld(ops: MarketingStoreOps,
     && (got.record.key ?? "").startsWith("alarm-talk-held-talk-");
 }
 
+/** Writes on a row the order step that holds it now. */
+export async function marketingRowStep(store: MarketingStoreOps,
+  client: string, subject: string, step: string): Promise<void> {
+  const got = await store.get(client, "alarm", `talk-held/${subject}`);
+  if (!got.ok || got.record.step === step) return;
+  await store.replace(client, "alarm",
+    { ...got.record, step }, got.version);
+}
+
 /** `figures` states what happened to `t`. */
 export async function marketingTalkHeldAlarm(store: MarketingStore,
   client: string, t: MarketingTalk, figures: string, at: string,

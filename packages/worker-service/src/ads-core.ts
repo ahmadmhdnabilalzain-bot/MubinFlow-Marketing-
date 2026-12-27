@@ -30,8 +30,9 @@ export const PLAN_DAYS = 30;
 export type AdsOrderRecord = { paid: true; paidAt: string;
   event?: string; closed?: boolean };
 
-export type AdsStep = "link" | "plan" | "creatives" | "build" | "money"
-  | "launch" | "running";
+export const ADS_STEPS = ["link", "plan", "creatives", "build", "money",
+  "launch", "running"] as const;
+export type AdsStep = (typeof ADS_STEPS)[number];
 export type CreativeState = { creative: AdsCreative; shownAt: string;
   status: "shown" | "approved" | "rewriting";
   how?: "client-signed-in" | "silence"; rounds: number;
