@@ -173,7 +173,13 @@ let saidBack = 0;
 const barLines = (pass) => Object.fromEntries(readBar().aspects.map((a) =>
   [a.id, { pass, seen: pass ? `${a.id} is met` : `${a.id} is missing` }]));
 const barred = (d) => (who !== 'film.bar' ? d : { ...d,
+  job: 'INT-social-' + C,
   compareBar: async () => ({ aspects: barLines(recut) }),
+  join: async (files, out, shape) => {
+    const r = await d.join(files, out, shape);
+    if (recut) fs.appendFileSync(out, 'recut');
+    return r;
+  },
   barSay: async (_role, step) => {
     if (!back) {
       calls['film.bar!'] = 1 + (calls['film.bar!'] ?? 0);
@@ -220,7 +226,8 @@ const store = Object.assign(Object.create(run.alarms), {
   operatorViewClientIds: async () => ({ ok: true, clients: ['us', C] }),
   list: async (c, kind, f) => (kind === 'signup-order' && c === C
     ? signed : run.alarms.list(c, kind, f)) });
-const step = jobRowsStep({ ports: { store }, time: { iso } },
+const step = jobRowsStep({ ports: { store }, time: { iso },
+  config: { holder: 'rig' }, db: { query: async () => ({ rows: [] }) } },
   { MF_JOBS_ROOT: path.join(folder, 'jobs') });
 const openAlarms = async () => (await Promise.all(['us', C].map(
   async (c) => (await run.alarms.list(c, 'alarm', (a) => !a.closedAt))
