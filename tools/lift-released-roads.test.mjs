@@ -574,6 +574,29 @@ for (const [name, build, put] of FIGURE) {
   });
 }
 
+for (const [name, build, respace] of RESPACED.slice(1)) {
+  test(`refused again, held, then released: asked, one row: ${name}`,
+    async () => {
+      const road = build();
+      const rows = await releasedOnce(road);
+      await road.run();
+      respace(road);
+      assert.equal(await road.run(), false, 'held, unasked');
+      assert.equal(rows().length, 1, 'with one row');
+      await releaseRow(road.file, JOB, { matter: rows()[0].matter,
+        words: 'Look again.', by: 'account-manager' });
+      const made = road.made.length;
+      const asked = road.asked.length;
+      assert.equal(await road.run(), false, 'never out as refused');
+      assert.ok(road.asked.length > asked, 'somebody is asked');
+      assert.equal(road.made.length - made, 1, 'the maker, once');
+      assert.equal(rows().length, 1, 'still one row');
+      road.change(7);
+      assert.equal(await road.run(), true, 'a changed piece is judged');
+      assert.equal(rows().length, 0, 'and no row is left');
+    });
+}
+
 test('a refusal with no listed finding, released: held, one row', async () => {
   const road = pictureRoad();
   road.unlisted = true;
