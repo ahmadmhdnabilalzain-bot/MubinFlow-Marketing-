@@ -206,8 +206,8 @@ async function asked(s, dir, print, pay, how, question, task) {
   const entry = sentMark(file, s.run, dir, how.c);
   let got;
   try { got = await pay(); } catch (e) {
-    // a held run sent nothing
-    if (e.held || question) entry.undo();
+    // a held run sent nothing; a seat with no answer gave none to count
+    if (e.held || e.noAnswer || question) entry.undo();
     else refuse(entry);
     throw e;
   }

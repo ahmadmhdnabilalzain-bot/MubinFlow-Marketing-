@@ -30,6 +30,8 @@ const model = a[a.indexOf("--model") + 1];
 let inp = "";
 process.stdin.on("data", (d) => (inp += d));
 process.stdin.on("end", () => {
+  if (inp.includes("SILENT") && !fs.existsSync(${JSON.stringify(path.join(
+    dir, 'back'))})) process.exit(1);
   fs.appendFileSync(${JSON.stringify(calls)}, "x");
   const n = fs.readFileSync(${JSON.stringify(calls)}, "utf8").length;
   const said = JSON.parse(inp).message.content.at(-1).text;
@@ -234,4 +236,15 @@ test('two asks at once: what one refuses is its own, not the other\'s',
     const [n] = await spent(() => command(() => ask({ task: 'Kept.' },
       at('s'))));
     assert.equal(n, 0);
+  });
+
+test('a seat with no answer is no try: no row, asked again, then read',
+  async () => {
+    const one = () => command(() => ask({ task: 'SILENT bakery.' }));
+    for (let n = 0; n < 4; n += 1) {
+      await assert.rejects(one(), { noAnswer: true });
+    }
+    fs.writeFileSync(path.join(dir, 'back'), '');
+    const [n] = await spent(one);
+    assert.equal(n, 1);
   });
