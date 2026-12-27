@@ -145,8 +145,8 @@ export async function main(argv) {
       ours, theirs: bytesOf(dir, theirs) });
     fs.writeFileSync(VERDICTS, `${JSON.stringify(fileVerdict(
       readVerdicts(), v), null, 1)}\n`);
-    holdJudged({ dir: path.dirname(VERDICTS), job: JOB, kind: 'effect',
-      subject: p.effect }, v.talk);
+    await holdJudged({ dir: path.dirname(VERDICTS), job: JOB, kind: 'effect',
+      subject: p.effect }, v.talk, d.seats);
     console.log(`${p.effect} vs ${rival.id}/${piece.key} r${a.round}: `
       + `${v.outcome}; ours ${v.oursOverall} originality `
       + `${v.oursOriginality} vs ${v.rivalOriginality}; falls `

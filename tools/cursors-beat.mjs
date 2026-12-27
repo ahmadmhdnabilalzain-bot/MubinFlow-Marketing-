@@ -96,8 +96,8 @@ export async function main(argv) {
       ours: bytesOf(dir, mine), theirs: bytesOf(rdir, theirs) });
     fs.writeFileSync(VERDICTS, `${JSON.stringify(fileVerdict(
       readVerdicts(), v), null, 1)}\n`);
-    holdJudged({ dir: path.dirname(VERDICTS), job: JOB, kind: 'cursor',
-      subject: p.cursor }, v.talk);
+    await holdJudged({ dir: path.dirname(VERDICTS), job: JOB, kind: 'cursor',
+      subject: p.cursor }, v.talk, d.seats);
     console.log(`${p.cursor} r${a.round}: ${v.outcome}; ours `
       + `${v.oursOverall} originality ${v.oursOriginality} vs `
       + `${v.rivalOriginality}; falls ${v.falls.map((f) =>
