@@ -22,6 +22,10 @@ export const notPausedWords = (x: AdsPlatform): Words =>
 /** The pause the client asked for is confirmed. */
 export const stoppedNowWords = (): Words => line("stoppedNow");
 
+/** A closed order's last figures that could not be read. */
+export const lastUnreadWords = (names: string): Words =>
+  line("lastUnread", { name: names });
+
 /** A start that did not go through: said as it is, no more. */
 export const notStartedWords = (x: AdsPlatform): Words =>
   on("notStarted", x);
