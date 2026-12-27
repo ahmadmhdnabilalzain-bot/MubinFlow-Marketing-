@@ -1,8 +1,8 @@
 // A seat that gives nothing back is silent, on a real process: hung, it is
 // killed with all it started; empty, it is no answer. Only trouble that
 // passes by itself is silence; a refusal or a crash is a failure, and a
-// refused key or credit is the team's at once. A silent seat at the paid door is sent twice,
-// then by the clock, and bought once when it answers.
+// refused key or credit is the team's at once. A silent seat at the paid
+// door is sent twice, then by the clock, and bought once when it answers.
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
