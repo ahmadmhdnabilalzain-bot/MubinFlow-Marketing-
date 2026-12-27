@@ -40,8 +40,11 @@ function seed(text) {
   return blocks.map((b) => {
     const rows = /first submit/.test(b.title) ? 1 : 0;
     const [held, lost] = b.went ? [+b.went[1], +b.went[2]] : [1, 0];
-    const ok = held === 1 && b.sends === first.sends + lost
-      && b.over === lost && b.pieces > 0 && b.pieces === first.pieces
+    // a send counted lost may never have reached the seller: then nothing
+    // is sent twice; where it did, that one place is sent once more
+    const ok = held === 1 && b.over <= lost
+      && b.sends === first.sends + b.over
+      && b.pieces > 0 && b.pieces === first.pieces
       && b.rows >= 0 && b.rows <= rows;
     return [ok, `${b.title}: ${b.sends} sends, ${b.over} twice, `
       + `${b.pieces} pieces, ${b.rows} open rows`
