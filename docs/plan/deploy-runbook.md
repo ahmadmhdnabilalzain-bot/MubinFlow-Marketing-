@@ -198,7 +198,13 @@ Paths the app writes and reads (set to a persistent disk):
 
 - `MF_JOBS_ROOT`: the jobs folder, where model calls are metered; every
   chat turn is refused without it. **ready**: the image's start script
-  sets `/var/lib/marketing/jobs`; mount a volume there.
+  sets `/var/lib/marketing/jobs`; mount a volume there. On it: each
+  job's folder, with its cost cap, its line for every model call
+  (`usage.jsonl`), the refused calls and the work files. **Back it up**
+  with the database: a lost folder loses what the job has spent. It is
+  written by **one machine at a time**: never two hosts on one volume,
+  and never a second copy of it in use. The compose file names the
+  volume `jobs`.
 - `MARKETING_BUILDS_DIR`, `MARKETING_ZIPS_DIR`,
   `MARKETING_SERVICE_FOLDER`, `MARKETING_PUSH_FILE`, `MF_REPO_ROOT`,
   `MARKETING_OPERATOR_CLIENT`. **missing**: choose the folders.

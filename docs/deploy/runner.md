@@ -61,6 +61,9 @@ sender takes; nothing is mailed from the runner.
 - `MARKETING_BUILDS_DIR`, `MARKETING_HOST_IP`: where built sites are
   kept, and the address a live site must point at; without them no live
   check runs.
+- `MF_JOBS_ROOT`: the jobs folder, where every model call is metered;
+  without it every chat turn is refused and the host does not start. The
+  image's start script sets `/var/lib/marketing/jobs`.
 - `MARKETING_ORDERS_DIR`: `<dir>/<client>/order.json`, the order files
   the order rules read; without it the order rules do not run, and the
   host's report says so by this name.
