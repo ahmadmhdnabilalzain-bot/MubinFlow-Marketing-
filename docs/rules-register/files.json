@@ -43593,11 +43593,9 @@
     "/** Once for each piece and reason, never at every tick. ",
     "*/"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/film-watch.test.ts"
    ]
   },
   {

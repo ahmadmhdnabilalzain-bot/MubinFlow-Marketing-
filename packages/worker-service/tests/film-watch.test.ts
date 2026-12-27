@@ -16,7 +16,8 @@ function world() {
   result: "acme/media/x.mp4" };
   const s = { ...base,
     get: async (c: string, col: string, id: string) =>
-    w.all[col] ? base.get(c, col, id) : { ok: false }, list: async (c: string, col: string,
+      w.all[col] ? base.get(c, col, id) : { ok: false },
+    list: async (c: string, col: string,
     f?: (r: any) => boolean) => {
     const got = col === "document" || col === "media-job"
       || w.all[col] ? await base.list(c, col) : { records: [] };
