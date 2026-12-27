@@ -30,7 +30,9 @@ async function orHeld(ctx, t, seat, ask) {
     return await ask();
   } catch (e) {
     if (!(e instanceof NoWords)) throw e;
-    throw heldError(tellHeld(dir, matter, e.message, ctx.order.job, seat));
+    // no words from a seat: the order's clock asks again by itself
+    throw heldError(tellHeld(dir, matter, e.message, ctx.order.job, seat,
+      undefined, { clock: true }));
   }
 }
 

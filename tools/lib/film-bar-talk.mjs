@@ -13,7 +13,7 @@ import path from 'node:path';
 import { LATER, settle, talkProblems } from './talks.mjs';
 import { ruledText, unasked } from './talk-state.mjs';
 import { atHome } from './talk-home.mjs';
-import { held as heldTalk } from './talk-ruling.mjs';
+import { held as heldTalk, silent } from './talk-ruling.mjs';
 import { fileWork } from './ruling-case.mjs';
 import { askerCheck, bossTalk, checked, nextTalkId }
   from './talk-seat.mjs';
@@ -34,8 +34,10 @@ function holdRow({ record, dir, id, job, shots, fault, held }, ruling,
   const why = [held(unmet).message, ruling && `ruled: ${ruling}`,
     `changed: ${JSON.stringify(record.recut)}`, takes].filter(Boolean)
     .join('; ');
+  // held only because a seat said nothing: the order's clock asks again
+  const last = record.talks?.at(-1);
   return heldError(tellHeld(dir, `film-bar/${id}`, why, job, OPENER,
-    record.talks));
+    record.talks, { clock: Boolean(last && silent(last)) }));
 }
 
 /** One go of the makers at `points`: their words, and `what` they changed

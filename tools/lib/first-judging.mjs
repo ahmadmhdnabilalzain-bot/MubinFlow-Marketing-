@@ -21,8 +21,9 @@ function row(ctx, why) {
   const { order, dir, on } = rowsFor(ctx);
   const held = { order, matter: madeTalkId(ctx.job), seat: seatsOf(ctx)
     .reviewer, why };
-  if (dir) fileHeldIn(dir, held);
-  else rowOn(on, held);
+  // nobody need act: the order's clock runs the step again
+  if (dir) fileHeldIn(dir, { ...held, clock: true });
+  else rowOn(on, { ...held, clock: true });
 }
 
 function rowGone(ctx) {
