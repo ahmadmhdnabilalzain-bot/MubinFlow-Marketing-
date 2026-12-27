@@ -36,7 +36,9 @@ const HOST = rows("optional", [
     + "on", "the voice check is off"],
   ["MARKETING_HOST_CONFIG", "the host's configuration file (absolute)",
     "give the file as the command's argument instead"],
-  ["MARKETING_APP_COMMAND", "command that runs the web app as a child",
+  ["MARKETING_APP_COMMAND", "command that runs the web app as a child; "
+    + "use exactly `cd ../../apps/web && NODE_OPTIONS=\"$NODE_OPTIONS "
+    + "--import=tsx\" exec node_modules/.bin/next start`",
     "no web pages are served, only /health and the clock"],
   ["MARKETING_RUNNER", "`off` keeps the runner out of `app`",
     "the runner runs"],

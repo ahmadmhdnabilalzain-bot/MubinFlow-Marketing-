@@ -26478,7 +26478,8 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "* that fails is logged and never stops the other. */"
+    "* that fails is logged, told to `stopped`, and never stops ",
+    "the other. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
