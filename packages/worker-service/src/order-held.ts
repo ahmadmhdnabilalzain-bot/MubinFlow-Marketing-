@@ -4,6 +4,7 @@
 // hold is ever started by time.
 import {
   marketingHeldAlarm, marketingHeldOver, marketingHeldToldUp,
+  marketingRowByWords,
 } from "@payroll/marketing/marketing";
 import type { JobEnv } from "./jobs";
 import type { OrderKind, OrderRecord } from "./order-kind";
@@ -43,6 +44,23 @@ function figures(why: string, answered?: string): string {
   return shown(why, 400 - quote.length) + quote;
 }
 
+const GO_ON = " Answer with goOn: true to release it; "
+  + "words alone buy nothing.";
+
+/** Known to buy nothing: a talk's own row, whose answer is words to the
+ * talk. Any other kind counts as buying. */
+const free = (row: HeldResult["held"][number]) => {
+  const r = row as { talk?: unknown; makes?: unknown; gone?: unknown };
+  return !!r.talk && !r.makes && !r.gone && !row.matter.startsWith("paid:");
+};
+
+/** A release of these spends on a picture: the row says how to give it. */
+const paid = (row: HeldResult["held"][number]) => {
+  const r = row as { makes?: unknown; gone?: unknown };
+  return !!r.makes || !!r.gone || row.matter.startsWith("paid:")
+    || /\/age-[0-9a-f]+$/.test(row.matter);
+};
+
 /** Raises one alarm a held row and notes them on the order's record. */
 export async function holdRun(e: JobEnv, client: string, order: string,
   rec: Pick<OrderRecord, "held">, r: HeldResult,
@@ -71,10 +89,14 @@ export async function holdRun(e: JobEnv, client: string, order: string,
     // any other row that outlived its answer is a new hold
     if (!known && answer !== undefined && !spent) subject = name + at;
     if (!await marketingHeldAlarm(e.host.ports.store, client, subject,
-      `job ${job}`, figures(`job ${job}: ${row.why}`, spent
-        ? answer.words : undefined), spent ? at : row.at, "run",
+      `job ${job}`, figures(
+        `job ${job}: ${row.why}${paid(row) ? GO_ON : ""}`,
+        spent ? answer.words : undefined), spent ? at : row.at, "run",
         row.to)) {
       throw new Error(`no alarm could be raised on order ${order}`);
+    }
+    if (free(row)) {
+      await marketingRowByWords(e.host.ports.store, client, subject);
     }
     rec.held.push(note(subject, row, at, spent ? was : undefined));
     await toldUp(e, client, subject, row, at);

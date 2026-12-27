@@ -287,3 +287,13 @@ export async function marketingTalkRowsOver(store: MarketingStoreOps,
     }
   }
 }
+
+/** Marks a row known to buy nothing: words alone release it. */
+export async function marketingRowByWords(store: MarketingStoreOps,
+  client: string, subject: string): Promise<void> {
+  const got = await store.get(client, "alarm", `talk-held/${subject}`);
+  if (!got.ok || got.record.byWords) return;
+  const w = await store.replace(client, "alarm",
+    { ...got.record, byWords: true }, got.version);
+  if (!w.ok) throw new Error(`talk-held/${subject}: ${w.message}`);
+}
