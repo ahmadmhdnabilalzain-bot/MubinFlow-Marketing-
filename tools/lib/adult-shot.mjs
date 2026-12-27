@@ -26,41 +26,45 @@ export function recordRefusal(dir, entry) {
     `${JSON.stringify({ at: new Date().toISOString(), ...entry })}\n`);
 }
 
-/** The scene refused every way it was tried: the job's folder keeps a
- * mark and one held row. Open, nothing is shot; released (the row gone),
- * one new try is bought. */
-function stopped(dir, place) {
+/** A held row under `matter` in the folder `dir`; a released one is
+ * gone, whatever line about it is left. */
+const openRow = (dir, matter) => ['order.json', 'held.json'].some((f) => {
+  const at = path.join(dir, f);
+  if (!fs.existsSync(at)) return false;
+  const x = JSON.parse(fs.readFileSync(at, 'utf8'));
+  return (Array.isArray(x) ? x : x.approvals ?? [])
+    .some((r) => r.kind === 'held' && r.matter === matter);
+});
+
+/** The piece refused every way it was tried: one held row, where `at`
+ * says ({ dir, order, piece }: the order's folder, which the host reads)
+ * or in the job's folder. The job's folder keeps a mark, written before the
+ * last way is bought: after it, a release buys one try, never the ways
+ * again. */
+function stopped(dir, place, at) {
   if (!dir) return {};
   const id = createHash('sha256').update(place).digest('hex').slice(0, 12);
   const mark = path.join(dir, 'age', `stopped-${id}.json`);
-  const matter = `age:${id}`;
-  const row = () => fileHeldIn(dir, { order: path.basename(dir), matter,
-    seat: 'account-manager', why: 'every picture of one scene was refused '
-      + 'for age: nothing more is bought until a release' });
-  // the held row itself, never a line about it that a release leaves
-  const open = () => ['order.json', 'held.json'].some((f) => {
-    const at = path.join(dir, f);
-    if (!fs.existsSync(at)) return false;
-    const x = JSON.parse(fs.readFileSync(at, 'utf8'));
-    return (Array.isArray(x) ? x : x.approvals ?? [])
-      .some((r) => r.kind === 'held' && r.matter === matter);
-  });
-  return { before: fs.existsSync(mark), open,
-    // the row first: a mark says a row was there, so its absence is a
-    // release
-    hold: () => { row(); fs.mkdirSync(path.dirname(mark),
-      { recursive: true }); writeAtomic(mark, '{}'); },
+  const matter = at ? `${at.piece}/age-${id}` : `age:${id}`;
+  const rows = at?.dir ?? dir;
+  return { before: fs.existsSync(mark),
+    open: () => openRow(rows, matter),
+    arm: () => { fs.mkdirSync(path.dirname(mark), { recursive: true });
+      writeAtomic(mark, '{}'); },
+    hold: () => fileHeldIn(rows, { order: at?.order ?? path.basename(dir),
+      matter, seat: 'account-manager', why: 'every picture of one scene '
+        + 'was refused for age: nothing more is bought until a release' }),
     lift: () => fs.rmSync(mark, { force: true }) };
 }
 
 /** `shot(words, people)` makes the picture or throws AgeRefused. `people`
  * is whether the order shows its person in this scene at all. */
 export async function adultShot({ scene, people, read, rewrite, dir,
-  piece, shot }) {
+  piece, at, shot }) {
   let words = scene;
   let shown = people;
   // held by the piece, whatever words its scene is written in today
-  const hold = stopped(dir, piece ?? scene);
+  const hold = stopped(dir, piece ?? scene, at);
   if (hold.open?.()) {
     throw new AgeRefused('held: the picture was refused for age every time');
   }
@@ -70,11 +74,14 @@ export async function adultShot({ scene, people, read, rewrite, dir,
     try {
       const got = await read(words);
       if (got.under21) throw new AgeRefused(got.why);
+      if (!next) hold.arm?.();
       const made = await shot(words, shown && got.people);
       hold.lift?.();
       return made;
     } catch (e) {
       if (e.underAge && !next) hold.hold?.();
+      // no refusal: the last way was not used up
+      if (!e.underAge && !hold.before) hold.lift?.();
       if (!e.underAge || !next) throw e;
       recordRefusal(dir, { scene: words, reason: e.message, then: next });
       shown = next === 'adults' && shown;

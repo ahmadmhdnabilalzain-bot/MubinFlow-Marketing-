@@ -35,14 +35,17 @@ test('a cover refused every time: held, one row, no buy again', async () => {
   assert.equal(buys, 4);
   const again = await run();
   assert.equal(again.ok, false);
-  assert.match(again.message, /held/);
+  assert.equal(again.code, 'held');
   assert.equal(buys, 4, 'bought again by itself');
-  const rows = JSON.parse(fs.readFileSync(path.join(jobsRoot, 'internal',
-    'held', 'held.json'), 'utf8'));
+  // the row lies in the order's own folder, which the host reads
+  const file = path.join(base, fs.readdirSync(base, { recursive: true })
+    .find((f) => String(f).endsWith('held.json')));
+  assert.doesNotMatch(file, /jobs/);
+  const rows = JSON.parse(fs.readFileSync(file, 'utf8'));
   const list = Array.isArray(rows) ? rows : rows.approvals;
   assert.equal(list.filter((r) => r.kind === 'held').length, 1);
   // the row released: one new try, not four
-  fs.rmSync(path.join(jobsRoot, 'internal', 'held', 'held.json'));
+  fs.rmSync(file);
   await run();
   assert.equal(buys, 5);
 });
@@ -55,7 +58,14 @@ test('held by the piece: a scene worded anew buys nothing', async () => {
   const ask = (scene) => assert.rejects(adultShot({ scene, people: true,
     dir, piece: 'p1 cover', read: async () => ({ under21: false }),
     rewrite: async () => 'again',
-    shot: async () => { buys += 1; throw new AgeRefused('x'); } }));
+    shot: async () => {
+      buys += 1;
+      // the mark is on disk before the last way is bought
+      if (buys === 4) {
+        assert.ok(fs.readdirSync(path.join(dir, 'age'))
+          .some((f) => f.startsWith('stopped-')));
+      }
+      throw new AgeRefused('x'); } }));
   await ask('a counter');
   await ask('a counter in other words');
   assert.equal(buys, 4);

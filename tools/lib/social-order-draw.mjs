@@ -47,6 +47,7 @@ export function drawingDoors(k) {
       jobDir(jobsRoot, jobOf(o)));
     return adultShot({ ...doors, scene: w.picture, people: !!base,
       piece: `${id} cover`,
+      at: { dir: dir(c, o), order: jobOf(o), piece: id },
       shot: async (scene, people) => {
         const who = people && base ? await doors.cast(base, { scene,
           fields: w.design.people }) : null;
