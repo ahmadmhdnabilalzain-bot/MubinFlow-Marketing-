@@ -45,7 +45,8 @@ async function world() {
     return args[0] === "--rehearse" ? { code: 0, out: "" }
       : command(args, 99);
   };
-  const step = (run: Run = good) => jobRowsStep(h, process.env, undefined, run).run();
+  const step = (run: Run = good) =>
+    jobRowsStep(h, process.env, undefined, run).run();
   const open = async () => {
     const got = await h.ports.store.list("us", "alarm",
       (a) => a.kind === "talk-held" && !a.closedAt);
