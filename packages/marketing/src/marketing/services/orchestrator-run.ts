@@ -22,6 +22,7 @@ import {
 } from "./orchestrator-tasks";
 import {
   marketingKeepRun, marketingRunInstant, marketingRunStarted,
+  marketingTalkUnpaid,
   marketingTellOnce as tellOnce,
 } from "./orchestrator-keep";
 import {
@@ -233,6 +234,7 @@ export async function marketingStepPaid(p: Ports, d: Deps,
     "payment", at);
   w.stopped.push({ task: task.id, why: g.reason });
   await tellOnce(p, task.client, task.id, "unpaid", since);
+  await marketingTalkUnpaid(p, task, g.reason);
   return false;
 }
 
