@@ -2,6 +2,7 @@
 // a lease of its own (one holder at a time across processes), its state
 // is a record the console reads, a failure is tried again after a
 // growing wait, and the third failure goes to the auto-triage seat.
+import { untilFree } from "../../../tools/lib/file-lock.mjs";
 import { closeAnswered } from "./order-held";
 import { randomUUID } from "node:crypto";
 import {
@@ -86,10 +87,12 @@ async function attempt(e: JobEnv, row: JobRow, client: string,
     }
     return { ok: false, code: "failed", message: `no reader for ${row.id}` };
   } catch (x) {
-    return { ok: false, code: "failed", message: String(
-      (x as Error)?.message ?? x) };
+    return failed(x);
   }
 }
+
+const failed = (x: unknown): JobResult => ({ ok: false, code: "failed",
+  message: String((x as Error)?.message ?? x) });
 
 async function pacingWatch(e: JobEnv, client: string, at: string,
   zone: string): Promise<JobResult> {
@@ -239,9 +242,9 @@ export async function runSlot(e: JobEnv, row: JobRow, client: string,
     if (again?.state === "gave-up") {
       await spendMark(e, triageKey(client, name, slot), at);
     }
-    const r = work ? await work().catch((x): JobResult => ({ ok: false,
-      code: "failed", message: String((x as Error)?.message ?? x) }))
-      : await attempt(e, row, client, slot, at, zone);
+    // a killed server's lock is waited out here, the lease kept: no try
+    const r = await untilFree(() => work ? work()
+      : attempt(e, row, client, slot, at, zone)).catch(failed);
     const next = settle(e, again, { job: name, client, slot,
       failures: again?.failures ?? 0, lastRunAt: at, state: "retrying" },
     r, at, row.every === "order");

@@ -28,6 +28,9 @@ export const JUDGE_MS = UNASKED_MS + BEAT_MS;
 /** The longest a process that serves others sleeps on a lock: a longer
  * wait is its caller's, and asynchronous (`untilFree`). */
 export const SERVING_MS = 2_000;
+/** The same where the holder cannot be asked: a dead one is waited out in
+ * many such looks, and the process is free between them. */
+export const GLANCE_MS = 200;
 const serving = () => process.env.MF_LOCKS_SERVING === '1';
 
 const readOr = (file) => {
@@ -264,8 +267,9 @@ export function withFile(file, fn, wait = WAIT_MS) {
   let release;
   for (let ms = 2; !(release = tryLock(lock)); ms = Math.min(ms * 2, 50)) {
     const who = markIn(readOr(lock));
-    const judged = who && !askable(who) ? Math.max(wait, JUDGE_MS) : wait;
-    const limit = serving() ? Math.min(wait, SERVING_MS) : judged;
+    const far = Boolean(who) && !askable(who);
+    const limit = serving() ? Math.min(wait, far ? GLANCE_MS : SERVING_MS)
+      : far ? Math.max(wait, JUDGE_MS) : wait;
     if (performance.now() - began >= limit) {
       throw Object.assign(new Error(`${file} is held by process ${
         who?.pid ?? 'unknown'}: waited ${limit / 1000}s, `
@@ -286,16 +290,22 @@ export function withFile(file, fn, wait = WAIT_MS) {
   }
 }
 
+/** What a refused write says, where it reached its caller as words. */
+const HELD = /is held by process \S+: waited \S+, nothing was written/;
+
 /** `run()`, run again for as long as a lock refuses it, without holding the
- * process: its lock waits are the only thing retried. `run` must be safe
+ * process: its lock waits are the only thing retried. A refusal thrown and
+ * one returned as `{ ok: false, message }` count alike. `run` must be safe
  * to run again, as a queued job's step is. */
 export async function untilFree(run, limit = JUDGE_MS + WAIT_MS) {
   const began = performance.now();
+  const over = () => performance.now() - began >= limit;
   for (;;) {
     try {
-      return await run();
+      const got = await run();
+      if (got?.ok !== false || !HELD.test(got.message) || over()) return got;
     } catch (e) {
-      if (!e?.lockWait || performance.now() - began >= limit) throw e;
+      if (!e?.lockWait || over()) throw e;
     }
     await new Promise((done) => setTimeout(done, SERVING_MS));
   }
