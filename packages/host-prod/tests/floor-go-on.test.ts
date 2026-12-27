@@ -108,17 +108,24 @@ it.each([
   } finally { await w.end(); }
 }, 180_000);
 
-it("asks again where the process died in the run", async () => {
+it("leaves a run under way alone", async () => {
   const w = await world();
   try {
     await w.answer(true);
-    let begun = () => {};
+    let begun = () => {}, end = () => {};
     const started = new Promise<void>((done) => { begun = done; });
-    // never comes back, as a killed process does not
-    void w.step(() => { begun(); return new Promise(() => {}); });
+    const first = w.step(() => {
+      begun();
+      return new Promise((done) => {
+        end = () => done({ code: 1, out: "stopped" });
+      });
+    });
     await started;
     await w.step();
-    expect(await waiting(w)).toEqual([["account-manager", undefined]]);
     expect(w.ran).toEqual([]);
+    expect((await w.open()).map((a) => Boolean(a.answer))).toEqual([true]);
+    end();
+    await first;
+    expect(await waiting(w)).toEqual([["account-manager", undefined]]);
   } finally { await w.end(); }
 }, 180_000);

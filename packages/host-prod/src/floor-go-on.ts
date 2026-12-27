@@ -1,7 +1,8 @@
 // The go-on of a floor talk held in a folder with no order: one new run.
-// The row's alarm closes only once that run has ended the talk. A run that
-// throws, stops or never comes back leaves the same alarm open again, so a
-// person can answer it anew.
+// The row's alarm closes only once that run has ended the talk. The run is
+// claimed by a living process (the talks' own lock): a later pass leaves a
+// live run alone and takes a dead one once. A run that throws, stops or
+// dies twice leaves the same alarm open again, for a person's new answer.
 import fs from "node:fs";
 import path from "node:path";
 import type { MarketingAlarm } from "@payroll/contract";
@@ -45,21 +46,28 @@ const stillHeld = (r: FloorRow) => [r.dir, path.join(r.dir, "people")]
   .some((f) => (JSON.parse(fs.readFileSync(f, "utf8")) as
     { matter?: string }[]).some((x) => x.matter === r.matter));
 
-/** Carries the answer on the alarm of `r`, where it is a go-on. */
-export async function floorAnswered(h: ProdHost, r: FloorRow,
-  run?: FloorRun) {
+/** Marks on the row that a run of this answer begins; false where two of
+ * them never came back. Only the holder of the claim asks. */
+async function marked(h: ProdHost, r: FloorRow) {
   const { record, version } = await read(h, r);
-  const { answer, closedAt, noted = [] } = record;
-  if (!answer || closedAt) return;
+  const { answer, noted = [] } = record;
   // the answers before this one are in the history: one mark an answer
-  const mark = `a new run was started for go-on ${
-    (record.history ?? []).length + 1}, of ${answer.at}`;
-  // started before and never closed: that run did not come back
-  if (noted.some((n) => n.words === mark)) {
+  const first = `a new run was started for go-on ${
+    (record.history ?? []).length + 1}, of ${answer!.at}`;
+  const second = `${first}, taken again`;
+  if (noted.some((n) => n.words === second)) return false;
+  const words = noted.some((n) => n.words === first) ? second : first;
+  await put(h, r, { ...record, noted: [...noted,
+    { by: answer!.by, at: h.time.iso(), words }] }, version);
+  return true;
+}
+
+async function claimed(h: ProdHost, r: FloorRow, run?: FloorRun) {
+  const { record } = await read(h, r);
+  if (!record.answer || record.closedAt) return;
+  if (!await marked(h, r)) {
     return reopen(h, r, "The new run did not come back.");
   }
-  await put(h, r, { ...record, noted: [...noted,
-    { by: answer.by, at: h.time.iso(), words: mark }] }, version);
   try {
     const { floorGoOn } = await import(path.join(REPO,
       "tools/lib/floor-guide-rows.mjs")) as
@@ -73,4 +81,18 @@ export async function floorAnswered(h: ProdHost, r: FloorRow,
   }
   const now = await read(h, r);
   await put(h, r, { ...now.record, closedAt: h.time.iso() }, now.version);
+}
+
+/** Carries the answer on the alarm of `r`, where it is a go-on. */
+export async function floorAnswered(h: ProdHost, r: FloorRow,
+  run?: FloorRun) {
+  const { tryLock } = await import(path.join(REPO,
+    "tools/lib/file-lock.mjs")) as
+    { tryLock: (file: string) => (() => void) | null };
+  const release = tryLock(path.join(r.dir, "floor-run.lock"));
+  // another living process holds it: its run is under way
+  if (!release) return;
+  try {
+    await claimed(h, r, run);
+  } finally { release(); }
 }
