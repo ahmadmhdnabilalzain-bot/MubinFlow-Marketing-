@@ -7,7 +7,7 @@
 // stops a closed order's flow by marking its record `closed`. Every
 // change of stage queues one plain message. Paid steps ask the spend
 // rule first; a refusal holds the step and asks the client to pay.
-import { delayed, delayMatter, delayTimed, delayWithTeam } from "./delay-lines";
+import { delayed, delayMatter, delayPromise } from "./delay-lines";
 import { loadTable, minutesFor } from "./step-times";
 import { readLeftOver } from "./social-order-comments";
 import { recordStops } from "./stops";
@@ -65,15 +65,13 @@ async function announce(e: JobEnv, k: OrderKind, client: string,
 const begin = (e: JobEnv, k: OrderKind, client: string, order: string,
   st: OrderState, at: string) => async () => {
   const steps = stretch([st.step, ...(st.ahead ?? [])]);
-  // held with our team: the client is promised no new time
-  if (await delayWithTeam(e, client, `${k.record}:${order}`)) return;
   const time = await timeLeft(e, steps);
-  await tell(e, client, `order/${order}/${st.step}`, at, "stage",
-    (k.words ?? say).working(st.step, time));
   const minutes = minutesFor(steps, await loadTable(e.records));
-  await delayTimed(e, client,
+  await delayPromise(e, client,
     delayMatter(`${k.record}:${order}`, `${order}:${st.step}`),
-    new Date(Date.parse(at) + minutes * 60_000).toISOString());
+    new Date(Date.parse(at) + minutes * 60_000).toISOString(),
+    () => tell(e, client, `order/${order}/${st.step}`, at, "stage",
+      (k.words ?? say).working(st.step, time)));
 };
 
 /** Why a step did not start for a reason on our side. */
@@ -176,7 +174,7 @@ async function one(e: JobEnv, row: JobRow, k: OrderKind, client: string,
         if (!r.ok && OUR_SIDE.test(r.message)) {
           await delayed(e, client, {
             matter: delayMatter(`website-order:${order}`,
-              `${order}:${st.step}`), at, promises: true,
+              `${order}:${st.step}`), at, promises: true, waits: true,
             first: say.waitingOnUs,
             key: `order/${order}/waiting/${st.step}` });
         }

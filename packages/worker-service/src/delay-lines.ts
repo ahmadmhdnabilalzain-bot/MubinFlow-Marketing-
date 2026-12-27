@@ -43,6 +43,8 @@ export type Trouble = {
   what?: Words;
   /** A step's own first line, in place of the short delay's. */
   first?: Words;
+  /** The work waits to start: no hold, once it starts. */
+  waits?: true;
   /** The first line says we will write again when it carries on. */
   promises?: true;
   /** The key the matter's lines are sent under, where it has its own. */
@@ -55,6 +57,8 @@ type Kept = { n: number; open: boolean; job: string; key?: string;
 /** What the client of one order has read since it last moved. */
 type Heard = { said: string[]; last?: string; team?: true;
   promised?: true;
+  /** A line said that our work is late (not merely waiting to start). */
+  held?: true;
   /** What the first line was about: what is said to move again. */
   what?: Words };
 const HEARD = "delay-heard";
@@ -81,9 +85,21 @@ export async function delayOpen(e: JobEnv, client: string, job: string) {
   return all.some((m) => m.value.open);
 }
 
-/** Whether the client reads that this job is with our team, still. */
-export async function delayWithTeam(e: JobEnv, client: string, job: string) {
-  return (await heardOf(e, client, job)).team === true;
+/** Whether the client reads of a delay of ours on this job, still. */
+export async function delayHeldSaid(e: JobEnv, client: string,
+  job: string) {
+  const h = await heardOf(e, client, job);
+  return h.team === true || h.held === true;
+}
+
+/** A line that names when the work will be ready, for every service: not
+ * said to a client who reads that we are held, and a time that passes
+ * without the work is followed by the delay lines. */
+export async function delayPromise(e: JobEnv, client: string,
+  matter: DelayMatter, until: string, say: () => Promise<unknown>) {
+  if (await delayHeldSaid(e, client, matter.job)) return;
+  await say();
+  await delayTimed(e, client, matter, until);
 }
 
 const rk = (client: string, x: DelayMatter) =>
@@ -123,7 +139,7 @@ async function turnOf(e: JobEnv, client: string, job: string,
  * it went. */
 async function send(e: JobEnv, client: string, job: string, key: string,
   at: string, w: Words, is: { team?: true; promises?: boolean;
-    what?: Words | undefined } = {}) {
+    what?: Words | undefined; waits?: true | undefined } = {}) {
   const h = await heardOf(e, client, job);
   if (h.team || h.said.length >= MOST || h.said.includes(w.en)
     || h.last && Date.parse(at) - Date.parse(h.last) < DAY) return false;
@@ -132,7 +148,8 @@ async function send(e: JobEnv, client: string, job: string, key: string,
   await e.records.put(HEARD, `${client}/${job}`, { ...h,
     said: [...h.said, w.en], last: at, ...(is.team ? { team: true } : {}),
     ...(!h.what && is.what ? { what: is.what } : {}),
-    ...(is.promises ? { promised: true } : {}) });
+    ...(is.promises ? { promised: true } : {}),
+    ...(is.waits ? {} : { held: true }) });
   return true;
 }
 
@@ -165,7 +182,8 @@ const stillTrying = async (e: JobEnv, client: string, base: string,
 async function firstLine(e: JobEnv, client: string, base: string,
   t: Trouble, m: Kept) {
   if (await send(e, client, m.job, base, t.at,
-    t.first ?? named("delay.short", m), { promises: true, what: m.what })) {
+    t.first ?? named("delay.short", m), { promises: true, what: m.what,
+    waits: t.waits })) {
     m.told = true;
   }
 }

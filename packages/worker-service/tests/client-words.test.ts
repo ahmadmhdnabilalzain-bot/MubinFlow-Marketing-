@@ -3,7 +3,7 @@
 // says nothing to them.
 import { describe, expect, it } from "vitest";
 import { queuedMessages } from "../src/client-messages";
-import { delayed, delayMatter, delayWithTeam } from "../src/delay-lines";
+import { delayed, delayMatter, delayHeldSaid } from "../src/delay-lines";
 import { postWords } from "../src/delay-late";
 import { CLIENT_STEPS } from "../src/logo-order";
 import { logoWords } from "../src/logo-words";
@@ -61,12 +61,12 @@ describe("the client's lines as they read", () => {
 
   it("knows when the client already reads we are held", async () => {
     const r = env(), job = "website-order:o1";
-    expect(await delayWithTeam(r.e, C, job)).toBe(false);
+    expect(await delayHeldSaid(r.e, C, job)).toBe(false);
     await delayed(r.e, C, { matter: delayMatter(job, "build"), at: AT,
       quiet: true });
-    expect(await delayWithTeam(r.e, C, job)).toBe(false);
+    expect(await delayHeldSaid(r.e, C, job)).toBe(false);
     await delayed(r.e, C, { matter: delayMatter(job, "build"), at: AT,
       team: true });
-    expect(await delayWithTeam(r.e, C, job)).toBe(true);
+    expect(await delayHeldSaid(r.e, C, job)).toBe(true);
   });
 });
