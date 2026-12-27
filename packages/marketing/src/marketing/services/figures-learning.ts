@@ -308,7 +308,10 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
   }
   const unfit = a.forClient && marketingReasonUnfit(a.forClient);
   if (unfit) return { ok: false, why: unfit };
-  if (declared && a.reply === undefined && !(part && (goOn || settled))) {
+  // a client's words on an ads order: only a reply or "settled" decides
+  const wrote = subject.startsWith("ads-wrote ") && !settled;
+  if ((declared || wrote) && a.reply === undefined
+    && !(part && (goOn || settled))) {
     const w = await store.replace(client, "alarm", { ...got.record,
       noted: [...got.record.noted ?? [], { by, at, words: a.words }] },
     got.version);
