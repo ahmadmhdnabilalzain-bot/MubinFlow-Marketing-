@@ -1659,6 +1659,9 @@
   },
   "states": {
     "loading": "Loading your page",
+    "away": {
+      "line": "We can't show this right now. Please try again in a few minutes."
+    },
     "problem": {
       "title": "This page did not load",
       "lead": "Nothing is lost. Try again soon, or tell your manager.",

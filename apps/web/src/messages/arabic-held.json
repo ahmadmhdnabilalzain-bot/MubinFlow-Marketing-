@@ -43,6 +43,7 @@
   "app.job.motionLive3d",
   "app.job.motionFilm",
   "app.job.motionMade3d",
-  "app.job.motionNotOffered"
+  "app.job.motionNotOffered",
+  "states.away.line"
  ]
 }

@@ -22,8 +22,10 @@ export type MarketingSession = {
 
 /** Who is signed in. */
 export interface MarketingIdentity {
-  /** The signer of a session. */
-  current(session: string): R<MarketingSession>;
+  /** The signer of a session; "unreadable" where the sessions cannot
+   * be read, so that nobody knows. */
+  current(session: string): Promise<MarketingAnswer<MarketingSession,
+    MarketingIdentityCode | "unreadable">>;
   /** The signer of a session, if they may act for this client and
    * hold one of these roles. The operator may act for any client. */
   require(

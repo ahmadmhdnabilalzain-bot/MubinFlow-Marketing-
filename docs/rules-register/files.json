@@ -28111,11 +28111,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/memory/identity.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "logo-and-identity",
    "words": [
     "// refuses anything that is not a signer with a role. The ",
-    "port has"
+    "port has ⏎ // asked who is signed in, a store that fails ",
+    "says so: it never says"
    ],
    "check": "review",
    "reasonKey": "guidance",
