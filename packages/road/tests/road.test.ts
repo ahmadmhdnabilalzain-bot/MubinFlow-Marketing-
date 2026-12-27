@@ -18,6 +18,8 @@ import {
   clientAnswers, makeMedia, piecesWait, publishAtTheHours, silenceReleases,
   turnMetaOn,
 } from "../src/steps-pieces";
+import { standInViewer } from "../src/viewer-stand";
+import { ROAD_CONFIG } from "../src/world";
 import {
   answerAlarm, judgementsAndAlarms, learningNote, nextCalendar,
   nextInvoice, thirtyDays,
@@ -33,20 +35,30 @@ vi.mock("../../../org/prices.json", () =>
 vi.stubEnv("MARKETING_PRICES_FILE", path.resolve(import.meta.dirname,
   "../../engine/tests/marketing/frozen-prices.json"));
 
-let r: Road;
-beforeAll(async () => { r = await openRoad(); });
-afterAll(async () => {
-  // `ROAD_ACCOUNT=<file>` keeps the account; by default it is written
-  // beside the temporary files, never into the repository
-  const file = process.env["ROAD_ACCOUNT"]
-    ?? path.join(tmpdir(), "road-account", "ACCOUNT.md");
-  mkdirSync(path.dirname(file), { recursive: true });
-  writeFileSync(file, r.acct.page("The road of one client"));
-  await r.stop();
-});
+/** The road, walked twice: with a stand-in viewer who watches the films,
+ * and with none. */
+function road(name: string, viewer?: typeof standInViewer) {
+  describe(name, () => {
+    beforeAll(async () => { r = await openRoad(ROAD_CONFIG, viewer); });
+    afterAll(async () => {
+      // `ROAD_ACCOUNT=<file>` keeps the account; by default it is written
+      // beside the temporary files, never into the repository
+      const file = process.env["ROAD_ACCOUNT"]
+        ?? path.join(tmpdir(), "road-account", "ACCOUNT.md");
+      // one account: of the walk whose films are watched
+      if (viewer) {
+        mkdirSync(path.dirname(file), { recursive: true });
+        writeFileSync(file, r.acct.page("The road of one client"));
+      }
+      await r.stop();
+    });
+    steps();
+  });
+}
 
+let r: Road;
 const T = 480_000;
-describe("the road", () => {
+function steps() {
   it("1 signs up", () => signUp(r));
   it("2 sets the business up", () => setUp(r));
   it("3 links X and TikTok through their sign-in", async () => {
@@ -86,4 +98,7 @@ describe("the road", () => {
     expect(l.records.filter((x: any) => x.record.state !== "confirmed")
       .map((x: any) => [x.record.asker, x.record.state])).toEqual([]);
   });
-});
+}
+
+road("the road", standInViewer);
+road("the road, no film watched");
