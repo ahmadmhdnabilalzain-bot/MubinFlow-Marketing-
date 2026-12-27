@@ -33,6 +33,16 @@ const toldUp = async (e: JobEnv, client: string, alarm: string,
   }
 };
 
+const shown = (text: string, max: number) => text.length <= max ? text
+  : `${text.slice(0, max - 30)}… (+${text.length - max + 30} characters)`;
+
+/** A row's words; one that comes back quotes what was answered. */
+function figures(why: string, answered?: string): string {
+  const quote = answered === undefined ? ""
+    : ` Answered before: "${shown(answered, 90)}".`;
+  return shown(why, 400 - quote.length) + quote;
+}
+
 /** Raises one alarm a held row and notes them on the order's record. */
 export async function holdRun(e: JobEnv, client: string, order: string,
   rec: Pick<OrderRecord, "held">, r: HeldResult,
@@ -41,25 +51,28 @@ export async function holdRun(e: JobEnv, client: string, order: string,
   rec.held = [];
   for (const row of r.held) {
     const was = before.find((h) => h.matter === row.matter);
-    // "go on" used the alarm up: still held, it is told on a new one
-    const spent = was !== undefined && !was.stopped
-      && (await alarmOf(e, client, was.alarm))?.answer?.reply?.do === "go-on";
     // a row whose words changed since its alarm is told again
-    if (was && !spent && !(row.history && was.said !== row.at)) {
-      rec.held.push(note(was.alarm, row, at, was));
-      await toldUp(e, client, was.alarm, row, at);
+    const known = was && !(row.history && was.said !== row.at)
+      ? was.alarm : undefined;
+    const job = row.order ?? order;
+    const name = `run ${job} ${row.matter} `;
+    let subject = known ?? name + row.at;
+    const answer = (await alarmOf(e, client, subject))?.answer;
+    // a declared row whose answer settled nothing ("go on", or one
+    // carried before it was held again) comes back: one row a matter
+    const spent = answer !== undefined && !was?.stopped
+      && declaredRow(row.matter)
+      && (was === undefined || answer.reply?.do === "go-on");
+    if (known && !spent) {
+      rec.held.push(note(known, row, at, was));
+      await toldUp(e, client, known, row, at);
       continue;
     }
-    const job = row.order ?? order;
-    // the row's own time: an old answer releases no later hold, and the
-    // same row read twice raises one alarm
-    const name = `run ${job} ${row.matter} `;
-    const old = await e.host.ports.store.get(client, "alarm",
-      `talk-held/${name}${row.at}`);
-    // a row that outlived its answer is a new hold, never the old one
-    const subject = name + (old.ok && old.record.answer ? at : row.at);
+    // any other row that outlived its answer is a new hold
+    if (!known && answer !== undefined && !spent) subject = name + at;
     if (!await marketingHeldAlarm(e.host.ports.store, client, subject,
-      `job ${job}`, `job ${job}: ${row.why}`, row.at, "run")) {
+      `job ${job}`, figures(`job ${job}: ${row.why}`, spent
+        ? answer.words : undefined), spent ? at : row.at, "run")) {
       throw new Error(`no alarm could be raised on order ${order}`);
     }
     rec.held.push(note(subject, row, at, spent ? was : undefined));

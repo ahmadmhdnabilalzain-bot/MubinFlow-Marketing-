@@ -389,37 +389,41 @@ test('the alarm of a piece that then passed closes by itself', async () => {
   assert.equal((await x.alarms()).filter(open).length, 0);
 });
 
-test('a held change stays open, is asked again by the clock under one '
-  + 'row, and is made once it is read', async () => {
-  const x = await world(() => ({ text: KEPT }), 'senior');
-  let sorts = 0;
-  let reading = '{}';
-  let revised = 0;
+/** A comment on p1 whose reading is what `reading.text` says. */
+function sorter(x) {
+  const got = { sorts: 0, text: '{}', revised: 0 };
   const cp = commentPorts({ records: x.records, base: x.jobs,
     jobsRoot: x.jobs, jobOf: () => JOB, model: 'm', now: x.clock,
     briefOf: async () => ({ business: 'B', sector: 'food',
       goals: ['sales'], tone: 'plain' }),
-    ask: async () => { sorts += 1; return { text: reading }; } });
+    ask: async () => { got.sorts += 1; return { text: got.text }; } });
   x.socialOrders.revise = async (c, o, p) => {
     try { await cp.sort(c, o, 'warmer', { caption: 'x' }); } catch (e) {
       if (e.unread !== 'comment-sort') throw e;
       return { held: [e.held] };
     }
-    revised += 1;
+    got.revised += 1;
     return p;
   };
+  return got;
+}
+
+test('a held change stays open, is asked again by the clock under one '
+  + 'row, and is made once it is read', async () => {
+  const x = await world(() => ({ text: KEPT }), 'senior');
+  const got = sorter(x);
   await x.run(0);
   await x.run(15);
   act(x.k, { kind: 'comment', piece: 'p1', text: 'warmer' });
   await x.day(30, 30 * 60);
-  assert.ok(sorts > 3, `asked ${sorts}`);
+  assert.ok(got.sorts > 3, `asked ${got.sorts}`);
   assert.equal(x.rows().filter((r) => r.matter.startsWith(
     'comment-sort/')).length, 1);
   assert.equal((await x.alarms()).length, 1);
   assert.equal((await x.piece('p1'))?.status, 'revising');
-  reading = '{"changes_piece":false,"idea_refused":false}';
+  got.text = '{"changes_piece":false,"idea_refused":false}';
   await x.day(30 * 60 + 15, 60 * 60);
-  assert.equal(revised, 1);
+  assert.equal(got.revised, 1);
   assert.deepEqual(x.rows(), []);
   assert.equal((await x.alarms()).filter((a) => !a.closedAt).length, 0);
 });
@@ -444,4 +448,50 @@ test('a stop between the judge\'s pass and the make: nothing is paid',
     assert.notEqual((await x.piece('p1'))?.check, 'passed');
     assert.equal(x.rows().length, 1);
     assert.match(x.rows()[0].why, /go-on/);
+  });
+
+// "go on" while the judge stays silent settles nothing: the one row comes
+// back, quoting it, and is never a second row
+for (const road of ['make', 'senior']) {
+  test(`${road} road: go on that settles nothing reopens the one row`,
+    async () => {
+      const x = await world(() => ({ text: '{}' }), road);
+      await x.day(0, 30);
+      const [alarm] = await x.alarms();
+      for (const day of [1, 3]) {
+        assert.equal(await x.answer(alarm.subject, 'go on with it',
+          { do: 'go-on' }), true);
+        await x.day(day * 24 * 60, day * 24 * 60 + 8 * 60);
+        const [now, ...more] = await x.alarms();
+        assert.deepEqual(more, []);
+        assert.equal(now.subject, alarm.subject);
+        assert.equal(now.answer, undefined, 'open again');
+        assert.equal(open(now), true);
+        assert.match(now.figures, /Answered before: "go on with it"/);
+        assert.ok(now.history.some((h) => h.answer), 'the answer is kept');
+        // the world's clock is past the answer, the first row's is not ours
+        assert.notEqual(now.answerBy, alarm.answerBy, 'a new deadline');
+        assert.ok(now.answerBy > '2026-12-21T09:00:00', now.answerBy);
+      }
+    });
+}
+
+test('comment sorting: go on that settles nothing reopens the one row',
+  async () => {
+    const x = await world(() => ({ text: KEPT }), 'senior');
+    sorter(x);
+    await x.run(0);
+    await x.run(15);
+    act(x.k, { kind: 'comment', piece: 'p1', text: 'warmer' });
+    await x.day(30, 90);
+    const [alarm] = await x.alarms();
+    assert.equal(await x.answer(alarm.subject, 'go on with it',
+      { do: 'go-on' }), true);
+    await x.day(24 * 60, 32 * 60);
+    const [now, ...more] = await x.alarms();
+    assert.deepEqual(more, []);
+    assert.equal(now.subject, alarm.subject);
+    assert.equal(open(now), true);
+    assert.equal(now.answer, undefined);
+    assert.match(now.figures, /Answered before: "go on with it"/);
   });

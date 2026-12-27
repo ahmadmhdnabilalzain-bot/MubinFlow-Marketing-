@@ -1,12 +1,13 @@
-// "Go on" uses its alarm up: where the judge stays silent, the next hold
-// opens one alarm again, once. A stop keeps its own.
+// "Go on" that settles nothing: the same row comes back open, quoting it,
+// once. A stop keeps its answer.
 import { describe, expect, it } from "vitest";
 import { holdRun } from "../src/order-held";
 import type { OrderRecord } from "../src/order-kind";
 
 const row = { order: "o1", matter: "wish-judge/p1", why: "p1 is held",
   clock: true, at: "2026-12-21T08:00:00Z" };
-type Alarm = { subject: string; answer?: object; closedAt?: string };
+type Alarm = { subject: string; answer?: object; closedAt?: string;
+  figures?: string; history?: { answer?: object }[] };
 
 function world() {
   const kept = new Map<string, Alarm>();
@@ -14,7 +15,10 @@ function world() {
     kept.set(`talk-held/${rec.subject}`, rec);
     return { ok: true };
   };
-  const e = { host: { ports: { store: { create: put, replace: put,
+  const create = async (c: string, col: string, rec: Alarm) =>
+    kept.has(`talk-held/${rec.subject}`)
+      ? { ok: false, code: "exists" } : put(c, col, rec);
+  const e = { host: { ports: { store: { create, replace: put,
     get: async (_c: string, _col: string, id: string) => kept.has(id)
       ? { ok: true, version: 1, record: kept.get(id) }
       : { ok: false, code: "not-found" } } } } } as never;
@@ -33,7 +37,7 @@ function world() {
 
 describe("a hold after go-on", () => {
   it.each([undefined, "2026-12-21T08:30:00.000Z"])(
-    "opens one alarm again, once (closed before: %s)", async (closed) => {
+    "reopens the one row, once (closed before: %s)", async (closed) => {
       const w = world();
       await w.hold("2026-12-21T08:00:00.000Z");
       const first = w.rec.held![0]!;
@@ -41,7 +45,9 @@ describe("a hold after go-on", () => {
       await w.hold("2026-12-21T09:00:00.000Z");
       await w.hold("2026-12-21T15:00:00.000Z");
       expect(w.open()).toHaveLength(1);
-      expect(w.all.size).toBe(2);
+      expect(w.all.size).toBe(1);
+      expect(w.open()[0]!.figures).toContain('Answered before: "go-on"');
+      expect(w.open()[0]!.history!.some((h) => h.answer)).toBe(true);
       // the same clock: its first time and count stand
       expect(w.rec.held![0]).toMatchObject({ since: first.since,
         tries: first.tries });

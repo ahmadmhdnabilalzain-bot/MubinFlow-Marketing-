@@ -55,6 +55,13 @@ function broughtUp(was: MarketingAlarm, now: MarketingAlarm) {
       : {}, ...was.answer ? { answer: was.answer } : {} }];
   const { answer: _a, closedAt: _c, closedWhy: _w, waitsOn: _o,
     ...kept } = was;
+  // reopened, it has not been sent up: it rises on the clock again
+  if (!open) {
+    delete kept.escalatedAt;
+    delete kept.escalatedTo;
+  }
+  // after an answer, a deadline from now, not one long past
+  if (was.answer) kept.answerBy = now.answerBy;
   return { ...kept, figures: now.figures, clientWords: now.clientWords,
     ...history.length ? { history } : {},
     ...now.waitsOn ? { waitsOn: now.waitsOn } : {} };

@@ -204,6 +204,11 @@ export const MarketingAlarmReply = z.discriminatedUnion("do", [
 ]);
 export type MarketingAlarmReply = z.infer<typeof MarketingAlarmReply>;
 
+/** What a person answered; a row that comes back keeps it in history. */
+const AlarmAnswer = z.strictObject({ by: MarketingAgentId, at: Timestamp,
+  kind: z.enum(["action", "reason"]), words: marketingProse(600),
+  reply: MarketingAlarmReply.optional() });
+
 /** An alarm: one for each kind and subject, raised once. The account
  * manager answers within a business day with an action or a reason; an
  * unanswered one goes to the operations manager. Key: kind and subject. */
@@ -226,9 +231,7 @@ export const MarketingAlarm = z.strictObject({
   toldUp: z.array(z.strictObject({ to: MarketingAgentId,
     handUp: z.int().min(1), at: Timestamp })).optional(),
   task: MarketingId.optional(),
-  answer: z.strictObject({ by: MarketingAgentId, at: Timestamp,
-    kind: z.enum(["action", "reason"]), words: marketingProse(600),
-    reply: MarketingAlarmReply.optional() }).optional(),
+  answer: AlarmAnswer.optional(),
   /** Free words on a row that waits for a declared reply: filed as said,
    * they decide nothing. */
   noted: z.array(z.strictObject({ by: MarketingAgentId, at: Timestamp,
@@ -246,9 +249,7 @@ export const MarketingAlarm = z.strictObject({
    * answer kept here is never read as an answer to a later hold. */
   history: z.array(z.strictObject({ figures: text(1, 400),
     raisedAt: Timestamp, closedAt: Timestamp.optional(),
-    answer: z.strictObject({ by: MarketingAgentId, at: Timestamp,
-      kind: z.enum(["action", "reason"]), words: marketingProse(600) })
-      .optional() })).optional(),
+    answer: AlarmAnswer.optional() })).optional(),
 });
 export type MarketingAlarm = z.infer<typeof MarketingAlarm>;
 export const marketingAlarmKey = (a: { kind: string; subject: string }) =>
