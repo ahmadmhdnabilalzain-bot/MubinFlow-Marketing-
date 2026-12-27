@@ -1,5 +1,6 @@
 // Runs three real roads with one side of the talk never confirming the
 // ruling, which lets the work stand. The seats are stand-ins.
+import { FOUND } from './refused-testkit.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -153,7 +154,8 @@ function pictureSeats(have, seen) {
     let text = have(q) ?? had('I have it.');
     if (task.startsWith('Judge the ')) {
       const version = /^Version: (\w+)$/m.exec(task)[1];
-      text = `VERDICT: changes-asked\nVersion: ${version}\n- flat light`;
+      text = `VERDICT: changes-asked\nVersion: ${version}\n- flat light\n${
+        FOUND}`;
     } else if (task.startsWith('Rule on this talk')) {
       seen.ruled = true;
       text = ruled('the picture is used.', true);

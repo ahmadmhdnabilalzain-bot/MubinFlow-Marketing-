@@ -12,6 +12,9 @@ const count = (t, who, n) => {
   t.asks = n ? { ...rest, [who]: n } : rest;
 };
 
+/** An ask whose call broke: no other follows it before the clock. */
+export const BROKE = Symbol('the call broke');
+
 /** `read` of `who`'s answer to `ask()`. Each asking is counted on the talk
  * and filed by `save` before it is made, so a run that dies has used it;
  * a readable answer clears the count. `read` gives undefined for one that
@@ -27,6 +30,8 @@ export async function askUntil(t, who, ask, read, save) {
       await save?.();
       return LATER;
     }
+    // one ask a time on the clock: a broken call is not tried in a row
+    if (reply === BROKE) return undefined;
     const got = read(reply);
     if (got === undefined) continue;
     count(t, who, 0);

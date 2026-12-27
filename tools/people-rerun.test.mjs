@@ -1,5 +1,6 @@
 // After a ruled stop a rerun buys nothing: one more take needs a person's
 // release on record, and that take's writer is given the ruling's words.
+import { wordsOf } from './lib/refused-testkit.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -105,10 +106,10 @@ test('a take whose writer never had the ruling is not its act',
     const refused = (bytes) => talk.heard({ key: 'k', bytes, carried: null,
       verdict: { believed: false, words: `Verdict ${bytes}.` } });
     for (const b of ['a', 'b', 'c']) await refused(b);
-    assert.equal(talk.gate('k').order, ORDER);
-    assert.equal(await refused('d'), ORDER);
+    assert.equal(wordsOf(talk.gate('k').order), ORDER);
+    assert.equal(wordsOf(await refused('d')), ORDER);
     assert.equal(talksIn(dir)[0].acted, undefined);
-    await talk.heard({ key: 'k', bytes: 'e', carried: ORDER,
+    await talk.heard({ key: 'k', bytes: 'e', carried: talk.gate('k').order,
       verdict: { believed: true, words: 'Real.' } });
     assert.ok(talksIn(dir)[0].acted);
   });

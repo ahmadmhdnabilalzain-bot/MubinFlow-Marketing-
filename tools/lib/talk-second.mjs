@@ -134,3 +134,7 @@ export async function ruledOnQuestion(r, now, question, got, at, ask) {
   owe(now, question, got.words, at);
   return takeBack(r, now, takeBackOwed(now), at, ask);
 }
+
+/** The work the latest "does not stand" of `t` was given on, as filed. */
+export const ruledOnOf = (t) => t.turns.findLast((x) => x.kind === 'event'
+  && x.text.startsWith(RULED_ON))?.text.slice(RULED_ON.length);

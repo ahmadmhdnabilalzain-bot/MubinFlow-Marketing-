@@ -16,8 +16,10 @@ import { talkShelf } from './talk-shelf.mjs';
 import { afterRelease } from './held-join.mjs';
 import { heldList, writeList } from './held-list.mjs';
 import { held, reasked, reopen, silent } from './talk-ruling.mjs';
+import { superseded } from './talk-superseded.mjs';
 import { keepJson, readKept } from './talks.mjs';
 import { talkAt } from './team-rows.mjs';
+import { talkMatter } from './picture-client.mjs';
 
 const isTalk = (v) => typeof v.id === 'string' && Array.isArray(v.turns)
   && typeof v.state === 'string';
@@ -46,6 +48,11 @@ function released(value, how, done) {
     }
     if (value.readStopped !== undefined
       && value.id.split(':')[1] === how.matter) return heard(value, how, done);
+    // two works under one name: the release ends the older talk
+    if (value.unclear && how.wanted(value.id)) {
+      done.push(value.id);
+      return superseded(value, `the release of ${how.by}`);
+    }
     // a run that died while asking again left neither hold nor answer
     const shut = held(value) || value.turns.at(-1)?.reasked;
     if (!(shut || (how.matter && againstOwed(value)))
@@ -212,7 +219,7 @@ export async function releaseRow(orderFile, job, said, seats) {
   }
   if (!stillHeld) {
     for (const d of heldDirs(orderFile, job)) {
-      releaseHeld(d, words, by, matter, said.clock);
+      releaseHeld(d, words, by, talkMatter(matter), said.clock);
     }
   }
   const dirs = heldDirs(orderFile, job);

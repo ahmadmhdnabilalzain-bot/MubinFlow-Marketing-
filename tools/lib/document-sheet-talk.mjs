@@ -3,6 +3,7 @@
 // and the reader reads the mended sheet again. The sheet is not filed
 // until the reader says nothing is lost, or the manager above both has
 // ruled and both have it.
+import { Refused } from './talk-ruling.mjs';
 import { dataOf, seatSay, seatTalk } from './talk-say.mjs';
 import { alike, ruledWork } from './talk-baseline.mjs';
 import { talkProblems } from './talks.mjs';
@@ -47,6 +48,10 @@ async function checked(io, sheet) {
 const pointsOf = (c) => ({ lost: c.lost, wrong: c.wrong });
 const clean = (p) => p.lost.length === 0 && p.wrong.length === 0;
 
+/** The sheet as a reader has it: one line a fact, each whole. */
+const linesOf = (sheet) => sheet.map((x) => (typeof x === 'string' ? x
+  : JSON.stringify(x))).join('\n');
+
 /** `io`: { check(sheet) -> the reader's answer and its own `said`,
  * mend(sheet, asked) ->
  * the writer's lines, keep(raw) -> the facts code keeps, ask }. `held`:
@@ -71,7 +76,7 @@ export async function sheetTalk(held, id, name, io) {
     opener: SEATS.checker, answerer: SEATS.writer, event: 'opener',
     about: `What did the fact sheet of ${name} lose or get wrong?`,
     handed: `The sheet, ${held.sheet.length} lines.`, read,
-    say, rule, save: held.save, material: () => held.sheet.join('\n'),
+    say, rule, save: held.save, material: () => linesOf(held.sheet),
     // held.ruledOn: the sheet each ruling was made on, kept with the talk
     act: ruledWork({ before: () => held.ruledOn?.[id] ?? held.sheet,
       now: () => held.sheet, make: async (order) => {
@@ -86,6 +91,6 @@ export async function sheetTalk(held, id, name, io) {
       return { event: `The mended sheet, ${held.sheet.length} lines.` };
     } });
   const open = talkProblems(held.talks);
-  if (open.length) throw new Error(open.join('; '));
+  if (open.length) throw new Refused(open.join('; '));
   return held.sheet;
 }

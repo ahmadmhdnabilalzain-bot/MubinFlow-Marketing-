@@ -161,9 +161,12 @@ const ruled = (ctx, why, last = false) => (!last && !spent(ctx.file)
       || ruledYes(readOrder(ctx.file), 'build-match'))
   : buildRuled(ctx, 'build-match', `No further build will be made: ${why}.`));
 /** The builder's next repair of `entry`, the ruling's words with it. */
-const rebuild = (ctx, entry) => repair(ctx, withRuling(entry.note,
-  owedRuling(readOrder(ctx.file), 'build-match')), undefined,
-() => note(ctx.file, 'repair'));
+const rebuild = (ctx, entry) => {
+  const owed = owedRuling(readOrder(ctx.file), 'build-match');
+  // a ruled repair shows the builder the page that was refused
+  return repair(ctx, withRuling(entry.note, owed), owed ? true : undefined,
+    () => note(ctx.file, 'repair'));
+};
 /** True where the manager ruled that the build as it stands goes on. */
 const passed = (file) => ruledOn(readOrder(file), 'build-match',
   buildRecordOf(readOrder(file)).stamp,

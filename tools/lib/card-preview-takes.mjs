@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { AGAIN } from './strict-answer.mjs';
 import { askRead, Unreadable } from './unread-ask.mjs';
+import { withActions } from './actions.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { briefOf, cropOf, recordFaults, recordPath, writePrompt,
 } from './card-prompt-write.mjs';
@@ -22,10 +23,10 @@ async function readPicture(card, k, d, small) {
   const files = [small, ...named(k.sent)];
   const ask = async (again) => {
     const task = readerTask(k.facts, k.ids);
-    const r = await k.reader({ channel: 'picture-judge',
-      model: d.model, system: SYSTEM,
+    const r = await withActions({ pieceId: card.id }, () => k.reader({
+      channel: 'picture-judge', model: d.model, system: SYSTEM,
       task: again ? `${task}\n\n${AGAIN}` : task, files, step: 'review',
-      card: card.id });
+      card: card.id }));
     k.cost += r.costUsd ?? 0;
     k.said = r.text;
     const read = parseRead(r.text, k.ids);

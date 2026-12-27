@@ -8,7 +8,8 @@ import assert from 'node:assert/strict';
 import { recordProblems } from '../lib/gen-loop-record.mjs';
 import { mendRound } from '../lib/rule-reader.mjs';
 import { ruled } from '../lib/had-testkit.mjs';
-import { step } from './plant.mjs';
+import { makes, MARK, seesNew, step, walking }
+  from './plant.mjs';
 import { endsHeld } from './held-end.mjs';
 import { released } from './shelf.mjs';
 import { talkProblems } from '../lib/talks.mjs';
@@ -27,7 +28,11 @@ const fault = { file: 'a.md', line: 1, words: BAD, why: 'a mark',
 const ask = async (r) => {
   if (!r.system.startsWith('Rule read.')) {
     const words = 'The mark goes; the writer drops it.';
-    if (r.system.includes('"settled"')) {
+    if (`${r.system}${r.task}`.includes('"settled"')) {
+      // once ruled, the walk's reader takes only a draft with the change
+      if (walking() && r.task.includes(MARK) && !seesNew(r.task)) {
+        return opus({ settled: false, words: 'The change is not there.' });
+      }
       return opus({ settled: true, words: 'The mark is gone.' });
     }
     return opus(r.system.includes('"confirmed"')
@@ -69,13 +74,19 @@ export default async function probe() {
   // and handed nothing back, so the draft then carries none
   const at = folder();
   let kept;
+  const stays = async (d, found) => {
+    const mark = makes(found);
+    return mark ? d.replace(BAD, `ready${mark}`) : d;
+  };
   endsHeld({ stop: held([2, 1]), late: freed, quiet: freed },
     () => released());
   const never = await step(
-    async () => (kept = await got(run(async (d) => d, at))),
+    async () => (kept = await got(run(stays, at))),
     (r) => (r.status === 'blocked' ? `blocked: ${why(r)}` : ''),
-    // run again: the writer now does what was said to it
-    () => got(run(async (d) => d.replace(BAD, 'ready'), { ...at, drafts: [{
+    // run again: the writer now does what was said to it; under the walk
+    // only where it was told
+    () => got(run(walking() ? stays
+      : async (d) => d.replace(BAD, 'ready'), { ...at, drafts: [{
       id: 'c1',
       text: `Ours, ${BAD}.`, talks: kept?.talks }] })));
   // the record gate on the same read, its talk filed unfinished

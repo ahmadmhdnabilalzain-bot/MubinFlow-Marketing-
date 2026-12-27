@@ -1,13 +1,14 @@
 // The spend rule of a refused picture: one new picture and never a third;
 // nothing is delivered without the picture; the manager's yes counts only
 // where the director's no was a matter of taste (the real judge step).
+import { FOUND } from './lib/refused-testkit.mjs';
 import './lib/ts-load.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { rowGone } from './lib/held-file.mjs';
+import { fileHeld, rowGone } from './lib/held-file.mjs';
 import { judgeStep } from './lib/picture-judge.mjs';
 
 const STEP = 'website-visuals';
@@ -35,10 +36,15 @@ function world(t, seat) {
   delete process.env.MF_JUDGED_RUNS_FILE;
   const w = { file, makes: 0 };
   const answer = (task) => {
-    const version = /^Version: \w+$/m.exec(task)?.[0];
+    // the judging task itself: a talk's task may quote the review whole
+    const version = task.startsWith('Judge ')
+      ? /^Version: \w+$/m.exec(task)[0] : undefined;
     if (version) {
-      return `VERDICT: ${seat.verdict()}\n- The light is flat.\n{"taste":${
-        seat.taste}}\n${version}`;
+      // a finding of taste is listed as one; unlisted, nothing is lifted
+      const found = seat.taste ? 'Findings: {"findings":[{"finding":'
+        + '"The light is flat.","kind":"light"}]}\n' : '';
+      return `${found}VERDICT: ${seat.verdict()}\n- The light is flat.\n${
+        version}`;
     }
     if (task.includes('"confirmed"')) {
       return '{"confirmed":true,"words":"I have it."}';
@@ -155,4 +161,18 @@ test('the new picture is judged anew and signed', async (t) => {
   await times(w, 2);
   assert.equal(w.makes, 1);
   assert.ok(w.order().signed.includes(STEP));
+});
+
+// whatever road left them: a passed picture holds nothing of its own step
+test('approved: both picture rows of the step go, no other', async (t) => {
+  const w = world(t, { taste: false, stands: false,
+    verdict: () => 'approved' });
+  const other = 'website-concept/picture';
+  for (const matter of [TALK, REFUSED, other]) {
+    fileHeld(w.file, { order: 'J-1', matter, seat: 'generation-specialist',
+      why: `${matter} is held` });
+  }
+  await w.run();
+  assert.ok(w.order().signed.includes(STEP));
+  assert.deepEqual(matters(w), [other]);
 });

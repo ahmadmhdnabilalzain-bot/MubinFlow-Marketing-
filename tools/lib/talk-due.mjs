@@ -35,6 +35,8 @@ function silence(t, rerun) {
   // the manager's: also with no ruling yet, and on the new work
   if (managerOwes(t)) return now.findLast(quiet);
   if (askerOwes(t)) return now.findLast(quiet);
+  // a hold only a release lifts: no clock and no rerun wakes it
+  if (now.some((x) => x.stays)) return undefined;
   // ruled on and not acted on: the maker's try comes back the same way
   if (t.state === 'confirmed') return makerOwes(t);
   const open = now.slice(now.findLastIndex((x) => x.reasked) + 1)

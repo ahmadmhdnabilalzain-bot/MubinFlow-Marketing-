@@ -3,6 +3,7 @@
 // again, and only the judge's own reading of the new one confirms. One
 // still refused when its remakes are spent gets the writer's last answer,
 // and after three rounds the manager above both rules.
+import { acted, sameWork } from './talk-outcome.mjs';
 import { atHome } from './talk-home.mjs';
 import { ruledText } from './talk-state.mjs';
 import { createHash } from 'node:crypto';
@@ -76,13 +77,13 @@ export function previewTalk({ dir, job, concept, ask, orderFile, root: at,
       work?.());
     const words = said.text.trim();
     if (!words || t.turns.some((x) => x.text === words)) {
-      return { nothing: true };
+      return sameWork('');
     }
     const took = await askerCheck(t, judges, { ruling: order, words },
       store.save);
     // the talk ends saying so: nothing was drawn to the ruling
-    return took ? { event: 'No picture was made: no paid try is left. '
-      + 'The refused picture is used nowhere.', words } : { nothing: true };
+    return took ? acted({ event: 'No picture was made: no paid try is left. '
+      + 'The refused picture is used nowhere.', words }) : sameWork('');
   }, { counted: true });
   // the last picture read in this run; after a restart that is said
   let last = 'No picture was read in this run: the talk holds its verdicts.';

@@ -106,7 +106,7 @@ async function judgedPicture(k, what, name, { kind, prompt, entry,
   const look = async (n, make) => {
     const t = await turnTake({ turn: `${n}`, files, make, carried: had,
       failed: (e) => parts.talk?.unanswered?.(talk, `${name}#${n}`, e),
-      judge: (bytes) => parts.judge({ kind, bytes, entry }) });
+      judge: (bytes) => parts.judge({ kind, bytes, entry, name }) });
     had = await hearOnce(files, `${n}`, t, () => parts.talk?.heard({
       key: talk, verdict: t.verdict, bytes: t.bytes ?? `${name}#${n}`,
       carried: t.carried ?? null, prompt: t.prompt }), () => had) ?? null;

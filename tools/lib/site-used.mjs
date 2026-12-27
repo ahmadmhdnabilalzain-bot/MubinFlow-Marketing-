@@ -5,6 +5,7 @@
 // to its maker and back; a fact the client gave, a fault in its own
 // document and silence hold the work for the Account Manager.
 import { atHome } from './talk-home.mjs';
+import { later } from './talk-outcome.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
@@ -208,7 +209,8 @@ async function talked(ctx, agent, source, doubt) {
     { on: ctx.order, job: ctx.jobNumber });
   // a website document is made again by make (site-ruled.mjs); any
   // other source is rewritten by its maker here
-  const act = PRODUCER[source.artifact] ? async () => LATER
+  const act = PRODUCER[source.artifact]
+    ? async () => later('the next version is waited for')
     : sourceRemake(ctx, agent, source, (role, step, task) =>
       say(ctx, role, step, task));
   const id = idFor(talks, source, agent, doubt);
