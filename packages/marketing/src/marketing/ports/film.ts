@@ -16,6 +16,9 @@ export type MarketingFilmCode =
 export type MarketingFilmAsk = {
   site?: Uint8Array; url?: string;
   width: number; height: number; seconds: number; frames: number;
+  /** Whose page it is and how the team reads it, for the row of a film
+   * that may have been bought and cannot be looked up. */
+  client?: string; page?: string;
 };
 
 /** A film made: the webm, its stills and what drew it. `gpu` is false

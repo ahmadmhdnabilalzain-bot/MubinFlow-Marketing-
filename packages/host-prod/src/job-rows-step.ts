@@ -104,7 +104,7 @@ async function raise(h: ProdHost, client: string, subject: string,
 }
 
 type Release = (dir: string, job: string, said: { matter: string;
-  words: string; by: string }) => Promise<unknown>;
+  words: string; by: string; answer: string }) => Promise<unknown>;
 
 /** A person's answer on a row's alarm releases the row, once: the alarm
  * is closed with it, so no later pass releases (or buys) again. A "do
@@ -119,8 +119,9 @@ async function carry(h: ProdHost, client: string, subject: string,
   if (!answer || closedAt || no) return;
   const { releasePiece } = await import(path.join(REPO,
     "tools/lib/social-held.mjs")) as { releasePiece: Release };
+  // the answer's own time: it lets one paid send go, never a second
   await releasePiece(dir, job, { matter, words: answer.words,
-    by: answer.by });
+    by: answer.by, answer: answer.at });
   const w = await h.ports.store.replace(client, "alarm",
     { ...got.record, closedAt: h.time.iso() }, got.version);
   if (!w.ok) throw new Error(w.message);

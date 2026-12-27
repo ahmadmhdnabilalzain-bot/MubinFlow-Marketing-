@@ -270,7 +270,10 @@ export async function releaseRow(orderFile, job, said, seats) {
   if (!said.clock) wakeMet(orderFile, matter);
   // a paid send with no answer: the release lets one more go
   if (matter?.startsWith('paid:')) {
-    releasePaid(matter, paidDirFor(path.dirname(orderFile)));
+    const let_ = releasePaid(matter, paidDirFor(path.dirname(orderFile)),
+      said.answer);
+    // this answer has bought its one send: the row stays for the next
+    if (said.answer && !let_) return false;
   }
   const mine = openRows(orderFile, job).filter((r) => r.matter === matter);
   const verdicts = mine.filter((r) => r.verdict).map((r) => r.verdict);
@@ -325,4 +328,5 @@ export async function releaseRow(orderFile, job, said, seats) {
     if (stillHeld) return { ...r, at: new Date().toISOString() };
     return said.clock && r.open ? r : rowAfter(dirs, matter, r);
   });
+  return undefined;
 }

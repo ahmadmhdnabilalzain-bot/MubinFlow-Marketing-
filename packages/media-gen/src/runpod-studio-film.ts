@@ -10,8 +10,9 @@
 // environment. Costs are not computed here: the host's money check
 // runs before this is called.
 import { limited } from "./ask-limit";
+import { teamRow, watched, type FilmRow } from "./runpod-film-row";
 import {
-  claim, heldUnknown, inProgress, jobKey, mayHaveBeenTaken, paidJobsDir,
+  claim, inProgress, jobKey, mayHaveBeenTaken, paidJobsDir,
   PAID_KEEP_MS, savedPaid, savePaid,
   scope, unknownWords, type Claim,
 } from "../../../tools/lib/paid-jobs.mjs";
@@ -48,6 +49,8 @@ export type FilmDeps = {
   jobs?: string | undefined;
   /** Whose film it is: one client never collects another's. */
   client?: string;
+  /** Where the team's row goes for a send with no job id. */
+  row?: FilmRow | undefined;
 };
 
 /** RunPod keeps a finished job's answer for a short time only. */
@@ -253,26 +256,29 @@ Promise<FilmAnswer> {
   const secret = deps.key;
   const input = filmInput(ask);
   const key = jobKey("film", scope(deps.client), deps.endpointId, input);
-  const open = claim(jobs, key);
-  if (open.busy) return no("failed", inProgress("runpod film: this film"));
+  const taken = claim(jobs, key);
+  if (taken.busy) return no("failed", inProgress("runpod film: this film"));
+  const { open, lost } = watched(taken);
   // only a built page is known by its bytes (`record`: where it is kept)
   const record = ask.site && jobs ? `${jobs}/${key}` : "";
   try {
     const had = record ? storedFilm(record, open.rec) : undefined;
     if (had) return had;
-    if (heldUnknown(open.rec)) {
+    // held until a person's release, however long: never sent by itself
+    if (lost()) {
       return no("failed", `runpod film: ${unknownWords(jobs!, key)}`);
     }
     // a new film is asked twice at most for the order (ask-limit.ts)
     if (open.rec?.id) return await made(d, secret, base,
       { id: open.rec.id }, open, record);
     return await limited({ jobs, client: deps.client, url: base,
-      body: input }, async () => {
+      body: input, released: !!open.rec?.released }, async () => {
       const sent = await submit(d, secret, base, input, open);
       return "ok" in sent ? sent
         : made(d, secret, base, sent, open, record);
     }, (why) => no("refused", `runpod film: ${why}`));
   } finally {
+    if (lost()) teamRow(key, ask.width, d.row);
     open.done();
   }
 }
