@@ -25,7 +25,9 @@ const bare = (s) => levelled(s).replace(/[^\p{L}\p{N}]/gu, '');
 
 const EACH = 'The review\'s sentences are numbered below. Answer every number '
   + 'once, its quote that sentence alone, copied exactly, and under it EVERY '
-  + `fault of that sentence. kind is one of: ${KINDS.join(', ')}. Answer with `
+  + `fault of that sentence. kind is one of: ${KINDS.join(', ')}. A sentence `
+  + 'with no fault at all (praise, a greeting) takes "faults":"none"; leave '
+  + `no sentence out. Answer with `
   + 'the object alone: {"verdict":"fault","sentences":[{"n":1,"quote":"…",'
   + '"faults":[{"fault":"…","kind":"…"}]}]}';
 export const OWN_ASK = 'Below is a review you wrote, whole, and the work '
@@ -54,7 +56,9 @@ export function listOf(answer, review) {
     if (!at || typeof x.quote !== 'string' || bare(x.quote) !== bare(at)) {
       return undefined;
     }
-    return { n: x.n, faults: rowsOf(x.faults, 'faults', fault) };
+    // "none" is said on purpose; an empty list says nothing
+    return x.faults === 'none' ? { n: x.n, none: true, faults: [] }
+      : { n: x.n, faults: rowsOf(x.faults, 'faults', fault) };
   };
   try {
     const rows = rowsOf(got.value.sentences, 'sentences', row);
@@ -72,12 +76,16 @@ function judged(review, own, second) {
     .find((x) => !taste(x));
   if (hard) return `a finding is ${hard.kind}`;
   for (const [i, r] of own.entries()) {
-    if (!r.faults.length) return 'a sentence of the review is unlisted';
+    if (r.none && second[i].none) continue;
+    if (!r.faults.length || !second[i].faults.length) {
+      return 'a sentence of the review is unlisted, or one seat alone '
+        + 'finds no fault in it';
+    }
     if (second[i].faults.length !== r.faults.length) {
       return 'the two seats count a sentence\'s faults differently';
     }
   }
-  return '';
+  return own.every((r) => r.none) ? 'neither seat names a fault of taste' : '';
 }
 
 /** One answer of one seat, kept on the talk; asked again only on the

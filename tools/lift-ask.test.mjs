@@ -172,3 +172,35 @@ for (const [name, entry] of [
     assert.equal(got.waiting, true);
   });
 }
+
+const none = (n, quote) => ({ n, quote, faults: 'none' });
+for (const [lang, praise, flat] of [
+  ['EN', 'The hook works well', 'The light is flat'],
+  ['AR', 'الافتتاحية جميلة', 'الإضاءة باهتة']]) {
+  test(`${lang}: praise both seats mark none, with a taste fault`,
+    async () => {
+      const got = await both(`${praise}. ${flat}.`,
+        [none(1, praise), one(2, flat, 'light')]);
+      assert.equal(got.lifted, true, got.why);
+    });
+}
+
+for (const [lang, said] of [['EN', 'Lovely, though the price is wrong'],
+  ['AR', 'جميل، لكن السعر خطأ']]) {
+  test(`${lang}: praise that hides a hard matter is held`, async () => {
+    const got = await both(`${said}. The light is flat.`,
+      [none(1, said), one(2, 'The light is flat', 'light')]);
+    assert.equal(got.lifted, false);
+  });
+}
+
+test('none from one seat alone, or from both on all, is held', async () => {
+  const review = 'The hook works well. The light is flat.';
+  const clear = [none(1, 'The hook works well'),
+    one(2, 'The light is flat', 'light')];
+  const faulted = [one(1, 'The hook works well', 'mood'), clear[1]];
+  assert.equal((await both(review, clear, faulted)).lifted, false);
+  assert.equal((await both(review, faulted, clear)).lifted, false);
+  const all = [clear[0], none(2, 'The light is flat')];
+  assert.equal((await both(review, all)).lifted, false);
+});

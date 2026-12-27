@@ -48,6 +48,9 @@ export const seatsSay = { mode: undefined, asked: 0, walk: false };
 /** The two seats of a "stands" (lift-ask.mjs) as stand-ins: every sentence
  * of the review a finding of `kind`, its quote the sentence itself.
  * undefined for any other ask. */
+/** A sentence that finds no fault: a real seat marks it "none". */
+const PRAISE = /^(read|the hook works well|الافتتاحية جميلة)$/i;
+
 export function lifting(task, kind = 'mood') {
   if (!task.includes('--- the sentences ---')) return undefined;
   seatsSay.asked += 1;
@@ -57,7 +60,8 @@ export function lifting(task, kind = 'mood') {
     .split('\n--- the work ---')[0].split('\n');
   return JSON.stringify({ verdict: 'fault', sentences: listed.map((line) => {
     const [, n, quote] = /^(\d+)\. (.*)$/.exec(line);
-    return { n: Number(n), quote, faults: [{ fault: `point ${n}`, kind }] };
+    return { n: Number(n), quote, faults: PRAISE.test(quote) ? 'none'
+      : [{ fault: `point ${n}`, kind }] };
   }) });
 }
 
