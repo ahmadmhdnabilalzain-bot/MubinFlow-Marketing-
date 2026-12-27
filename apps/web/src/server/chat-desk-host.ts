@@ -53,7 +53,10 @@ async function team(client: string, talk: string, cause: string) {
   // the one held row of this chat, on the Account Manager's list
   if (!await marketingHeldAlarm(k.ports.store, client, `chat ${talk}`,
     "your chat with us",
-    `chat ${client}/${talk} keeps failing: ${cause}`.slice(0, 400), now,
+    // never a cut cause: whole on the row, or the row says where it is
+    cause.length <= 300 ? `chat ${client}/${talk} keeps failing: ${cause}`
+      : `chat ${client}/${talk} keeps failing; the whole cause is in the `
+        + "server log", now,
     "run")) console.error(`no held row for chat ${client}/${talk}`);
   const r = await k.ports.notify.put(client, { to: { kind: "operator" },
     kind: "to-read", refersTo: ["team-queue", "chat-turn"],
