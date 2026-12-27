@@ -51,7 +51,7 @@ async function broken(which = /^p1-voice-cast\.json$/, spoil = loop) {
   assert.ok(name, `no kept file like ${which}`);
   spoil(path.join(dir, name));
   log.length = 0;
-  return { seams, log, p: { ...p, ...made } };
+  return { seams, log, p: { ...p, ...made }, dir };
 }
 
 for (const [door, run] of [
@@ -114,4 +114,18 @@ test('a make over a half voice cast buys nothing either', async () => {
   const got = await seams.makeVideo('c', 'o1', p, p.script);
   assert.deepEqual(log.map((l) => l.name), []);
   assert.equal(got.film.unprepared, true);
+});
+
+test('a half piece record is one row, never a raw fault', async () => {
+  const { seams, log, p, dir } = await broken(/^p1\.json$/, half);
+  for (const run of [() => seams.revise('c', 'o1', p, 'another'),
+    () => seams.repair('c', 'o1', p, ['move it'])]) {
+    const got = await run().catch((e) => ({ threw: e.message }));
+    assert.doesNotMatch(got.threw ?? got.film.error, /^Unexpected|SyntaxErr/);
+    assert.match(got.threw ?? got.film.error, /unreadable: the kept /);
+  }
+  assert.deepEqual(log, []);
+  const rows = JSON.parse(fs.readFileSync(path.join(dir, 'held.json'),
+    'utf8'));
+  assert.equal((rows.approvals ?? rows).length, 1);
 });

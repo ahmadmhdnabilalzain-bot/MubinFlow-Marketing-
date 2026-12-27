@@ -87,7 +87,10 @@ function paperRow(dir, job, said, made) {
     fs.mkdirSync(dir, { recursive: true });
     writeAtomic(unreadAt(dir), `${JSON.stringify(now, null, 1)}\n`);
   } else fs.rmSync(unreadAt(dir), { force: true });
-  holdIn(dir, job, Object.values(now), PAPER);
+  const gone = Object.entries(now)
+    .filter(([, why]) => why.includes('(it is gone)')).map(([key]) => key);
+  holdIn(dir, job, Object.values(now), PAPER,
+    gone.length ? { gone } : {});
 }
 
 /** The make step: a held talk anywhere in the order's folder has its row

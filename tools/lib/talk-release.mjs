@@ -212,7 +212,7 @@ export async function releaseRow(orderFile, job, said, seats) {
   // a paid file released as gone may be bought once more
   if (!said.clock) {
     openRows(orderFile, job).filter((r) => r.matter === matter)
-      .forEach((r) => releasePaid(r.why ?? ''));
+      .forEach((r) => releasePaid(r.gone));
   }
   changeRows(orderFile, job, matter, (r) => {
     // a gate's row goes when the gate passes, never by words
