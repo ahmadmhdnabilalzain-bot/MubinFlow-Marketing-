@@ -29,9 +29,9 @@ export function recordRefusal(dir, entry) {
 /** The scene refused every way it was tried: the job's folder keeps a
  * mark and one held row. Open, nothing is shot; released (the row gone),
  * one new try is bought. */
-function stopped(dir, scene) {
+function stopped(dir, place) {
   if (!dir) return {};
-  const id = createHash('sha256').update(scene).digest('hex').slice(0, 12);
+  const id = createHash('sha256').update(place).digest('hex').slice(0, 12);
   const mark = path.join(dir, 'age', `stopped-${id}.json`);
   const matter = `age:${id}`;
   const row = () => fileHeldIn(dir, { order: path.basename(dir), matter,
@@ -46,19 +46,22 @@ function stopped(dir, scene) {
       .some((r) => r.kind === 'held' && r.matter === matter);
   });
   return { before: fs.existsSync(mark), open,
-    hold: () => { fs.mkdirSync(path.dirname(mark), { recursive: true });
-      writeAtomic(mark, '{}'); row(); },
+    // the row first: a mark says a row was there, so its absence is a
+    // release
+    hold: () => { row(); fs.mkdirSync(path.dirname(mark),
+      { recursive: true }); writeAtomic(mark, '{}'); },
     lift: () => fs.rmSync(mark, { force: true }) };
 }
 
 /** `shot(words, people)` makes the picture or throws AgeRefused. `people`
  * is whether the order shows its person in this scene at all. */
 export async function adultShot({ scene, people, read, rewrite, dir,
-  shot }) {
+  piece, shot }) {
   let words = scene;
   let shown = people;
-  const hold = stopped(dir, scene);
-  if (hold.before && hold.open()) {
+  // held by the piece, whatever words its scene is written in today
+  const hold = stopped(dir, piece ?? scene);
+  if (hold.open?.()) {
     throw new AgeRefused('held: the picture was refused for age every time');
   }
   // after a release, one try and no other way round

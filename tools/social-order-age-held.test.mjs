@@ -46,3 +46,23 @@ test('a cover refused every time: held, one row, no buy again', async () => {
   await run();
   assert.equal(buys, 5);
 });
+
+test('held by the piece: a scene worded anew buys nothing', async () => {
+  const { adultShot } = await import('./lib/adult-shot.mjs');
+  const { AgeRefused } = await import('./lib/people-age.mjs');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'age-piece-'));
+  let buys = 0;
+  const ask = (scene) => assert.rejects(adultShot({ scene, people: true,
+    dir, piece: 'p1 cover', read: async () => ({ under21: false }),
+    rewrite: async () => 'again',
+    shot: async () => { buys += 1; throw new AgeRefused('x'); } }));
+  await ask('a counter');
+  await ask('a counter in other words');
+  assert.equal(buys, 4);
+  // a run cut after the row and before its mark still buys nothing
+  for (const f of fs.readdirSync(path.join(dir, 'age'))) {
+    if (f.startsWith('stopped-')) fs.rmSync(path.join(dir, 'age', f));
+  }
+  await ask('a counter');
+  assert.equal(buys, 4);
+});
