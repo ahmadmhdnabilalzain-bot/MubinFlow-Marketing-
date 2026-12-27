@@ -122,3 +122,23 @@ test('a half-written card row is made again from what was paid',
     assert.equal(c.images(), 6, 'nothing is bought again');
     assert.equal(c.filed().length, 1, JSON.stringify(c.filed()));
   });
+
+test('a half-written row on a card with no try left does not throw',
+  async () => {
+    const c = await faulted('silent');
+    for (let n = 0; n < 2; n += 1) await c.step('card-preview');
+    const [row] = openRows(c.file, JOB);
+    await releaseRow(c.file, JOB, { matter: row.matter, words: WORDS,
+      by: 'account-manager' });
+    for (let n = 0; n < 2; n += 1) await c.step('card-preview');
+    const bought = c.images();
+    const dir = path.join(path.dirname(c.file), 'docs', 'card-preview');
+    for (const f of fs.readdirSync(dir, { recursive: true }).map(String)) {
+      if (!f.endsWith('check.json')) continue;
+      const half = fs.readFileSync(path.join(dir, f));
+      fs.writeFileSync(path.join(dir, f), half.subarray(0, half.length / 2));
+    }
+    for (let n = 0; n < 2; n += 1) await c.step('card-preview');
+    assert.equal(c.images(), bought, 'nothing is bought again');
+    assert.equal(c.filed().length, 1, JSON.stringify(c.filed()));
+  });

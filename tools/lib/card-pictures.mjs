@@ -57,7 +57,9 @@ async function oneCard(card, i, c) {
   // each release of the card, by either of its rows, opens one more try
   const tries = () => PICTURE_TRIES + given(i.out, card.id,
     [path.join(i.out, `talks-${card.id}.json`)]);
-  while ((triesOf(i.out)[card.id] ?? 0) < tries()) {
+  // with no row to show, the card is run once though its tries are spent:
+  // what was paid for is in its ledger, and nothing more is bought
+  while (!last || (triesOf(i.out)[card.id] ?? 0) < tries()) {
     const n = triesOf(i.out)[card.id] ?? 0;
     const dir = path.join(c.journal, `${card.id}-${n}`);
     const image = (q) => inSlot(c.file, `card:${card.id}`,
