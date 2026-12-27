@@ -25299,12 +25299,11 @@
   },
   {
    "id": "packages/engine/src/marketing/status-release.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
-    "/** Our own act, never the client's: what the document was ",
-    "built from ⏎ * from the lifecycle row, narrowed (never ",
-    "widened) by the facts. */"
+    "* never counts for the next. */ ⏎ /** Our own act, never ",
+    "the client's: what the document was built from"
    ],
    "check": "code",
    "evidence": [
@@ -28694,11 +28693,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/changes.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "// a part that could not be read is told by that name, ",
-    "never as taken"
+    "// one that failed never went out: its closed action is no ",
+    "bar ⏎ // a part that could not be read is told by that ",
+    "name, never as taken"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -28920,11 +28920,12 @@
     "look; and whether ⏎ * of a manager never says yes for the ",
     "client. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/sent-back-re",
+     "leased.test.ts"
+    ]
    ]
   },
   {
@@ -31155,18 +31156,19 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/queue-silence.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "/** The client's own setting: whole hours, \"never\", or ",
-    "absent for the ⏎ /** The date to keep for a screen shown ",
-    "at `now`: never earlier than"
+    "absent for the ⏎ /** What a held piece says in place of a ",
+    "silence date: silence never"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/hv-attention",
+     "-hold.test.ts"
+    ]
    ]
   },
   {
@@ -43606,11 +43608,22 @@
     "/** Once for each piece and reason, never at every tick. ",
     "*/"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/film-watch.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/approved-posts.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* platform's check refuses the send. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/review-social-languages.test.ts",
+    "packages/worker-service/tests/round2-posts-review.test.ts"
    ]
   },
   {

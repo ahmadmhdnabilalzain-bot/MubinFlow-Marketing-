@@ -31,7 +31,9 @@ describe("an approved piece", () => {
       state: "stored" }]);
     const post = MarketingPost.parse([...x.all["post"]!.values()][0]);
     expect(post).toMatchObject({ platform: "instagram",
-      kind: "short-video", dueAt: "2026-12-28T15:30:00.000Z",
+      // a film names its frame-rate class, or no platform takes it
+      kind: "short-video", rateClass: "film",
+      dueAt: "2026-12-28T15:30:00.000Z",
       words: "Fresh today.\n\nطازج اليوم." });
     const action = MarketingAction.parse(
       [...x.all["action"]!.values()][0]);
