@@ -1,0 +1,178 @@
+{
+ "/":
+  ["account-manager", "config"],
+ "/ads-preview/[order]/[plan]":
+  ["copywriter", "marketingCardRefusal"],
+ "/api/file/[client]/[...ref]":
+  ["account-manager", "fileHeld"],
+ "/api/pay/callback":
+  ["account-manager", "paymentsOn"],
+ "/api/shared/[token]":
+  ["account-manager", "sizeOfFile"],
+ "/api/v1/[...path]":
+  ["operations-manager", "handleApi"],
+ "/checkout/[client]":
+  ["account-manager", "signupWorld"],
+ "/checkout/hosted/[session]":
+  ["account-manager", "signupWorld"],
+ "/client":
+  ["account-manager", "marketingRequestRevision"],
+ "/client/account":
+  ["account-manager", "signOut"],
+ "/client/ads-figures":
+  ["marketing-analyst", "adsFiguresFor"],
+ "/client/brief":
+  ["client-onboarding", "runChat"],
+ "/client/chat":
+  ["client-onboarding", "runChat"],
+ "/client/commerce":
+  ["web-developer", "commerce"],
+ "/client/connect/[id]":
+  ["client-onboarding", "setupOf"],
+ "/client/connect/[id]/go":
+  ["client-onboarding", "setupOf"],
+ "/client/connect/[id]/return":
+  ["client-onboarding", "setupOf"],
+ "/client/connect/google-ads-account":
+  ["client-onboarding", "saveGoogleAds"],
+ "/client/connect/tiktok-ads-account":
+  ["client-onboarding", "advertiserNumber"],
+ "/client/connect/tiktok-ads-account/go":
+  ["client-onboarding", "config"],
+ "/client/connect/tiktok-ads-account/return":
+  ["client-onboarding", "kit"],
+ "/client/connect/zernio/return":
+  ["client-onboarding", "kit"],
+ "/client/documents":
+  ["account-manager", "approveDocs"],
+ "/client/figures":
+  ["marketing-analyst", "figuresOf"],
+ "/client/finish/[job]":
+  ["film-editor", "finishAdjust"],
+ "/client/job/[job]":
+  ["account-manager", "jobAct"],
+ "/client/job/[job]/concepts":
+  ["creative-director", "moreConcepts"],
+ "/client/job/[job]/concepts/image/[concept]":
+  ["creative-director", "conceptImage"],
+ "/client/learnt":
+  ["marketing-analyst", "changeLearntFor"],
+ "/client/logo/[order]":
+  ["account-manager", "logoDo"],
+ "/client/logo/[order]/idea/[id]":
+  ["logo-designer", "ideaPicture"],
+ "/client/messages":
+  ["account-manager", "messagesOf"],
+ "/client/messages/download/[job]/[version]":
+  ["web-developer", "zipOf"],
+ "/client/messages/piece/[order]/[piece]":
+  ["social-media-manager", "orderHeld"],
+ "/client/model/[job]":
+  ["generation-specialist", "kit"],
+ "/client/month/[order]":
+  ["social-media-manager", "actOn"],
+ "/client/orders":
+  ["account-manager", "orderNow"],
+ "/client/piece/[id]":
+  ["social-media-manager", "pieceShown"],
+ "/client/plan":
+  ["account-manager", "offeredTiers"],
+ "/client/preview/[job]":
+  ["web-developer", "jobHeld"],
+ "/client/preview/[job]/tile":
+  ["web-developer", "jobHeld"],
+ "/client/profile":
+  ["client-onboarding", "marketingCardRefusal"],
+ "/client/questions":
+  ["client-onboarding", ""],
+ "/client/setup":
+  ["client-onboarding", "saveChoices"],
+ "/client/study":
+  ["social-media-manager", "ordersOf"],
+ "/client/talk":
+  ["client-onboarding", "postFiles"],
+ "/client/tiktok":
+  ["social-media-manager", "saveTiktokChoice"],
+ "/client/tune/[job]":
+  ["graphic-designer", "jobHeld"],
+ "/client/upload":
+  ["client-onboarding", "giveTo"],
+ "/client/upload/[token]":
+  ["client-onboarding", "notGivenTo"],
+ "/client/upload/finish":
+  ["client-onboarding", "keepAdFile"],
+ "/client/waiting":
+  ["account-manager", "paymentsOn"],
+ "/decide/lessons":
+  ["operations-manager", "retireAsOwner"],
+ "/decide/support":
+  ["managing-director", "decideSupport"],
+ "/forms/[site]/[form]":
+  ["web-developer", "formDoor"],
+ "/gallery":
+  ["web-developer", ""],
+ "/health":
+  ["operations-manager", ""],
+ "/invoices/[client]":
+  ["account-manager", "signupWorld"],
+ "/invoices/[client]/[number]":
+  ["account-manager", "paymentsOn"],
+ "/owner":
+  ["operations-manager", ""],
+ "/owner/agents":
+  ["operations-manager", ""],
+ "/owner/clients":
+  ["account-manager", ""],
+ "/owner/clients/[client]":
+  ["account-manager", ""],
+ "/owner/costs":
+  ["operations-manager", ""],
+ "/owner/health":
+  ["operations-manager", ""],
+ "/owner/orders":
+  ["account-manager", ""],
+ "/owner/orders/[order]":
+  ["account-manager", ""],
+ "/owner/quality":
+  ["operations-manager", "lessonsToMend"],
+ "/owner/reports":
+  ["marketing-analyst", "loadFacts"],
+ "/owner/reports/file":
+  ["marketing-analyst", "loadFacts"],
+ "/owner/reports/schedule":
+  ["marketing-analyst", "queueJob"],
+ "/owner/rules":
+  ["operations-manager", ""],
+ "/owner/standing":
+  ["operations-manager", ""],
+ "/owner/support":
+  ["account-manager", ""],
+ "/sign-back":
+  ["managing-director", ""],
+ "/sign-in":
+  ["account-manager", "cleanEmail"],
+ "/sign-up":
+  ["account-manager", "signupWait"],
+ "/sign/orders":
+  ["managing-director", ""],
+ "/sign/orders/[id]":
+  ["managing-director", "signOrder"],
+ "/site/[client]/[...path]":
+  ["web-developer", "commerce"],
+ "/start":
+  ["account-manager", "currentSeat"],
+ "/start/ads":
+  ["client-onboarding", "closeOpenPage"],
+ "/start/seo":
+  ["client-onboarding", "fileSearchForm"],
+ "/start/social":
+  ["client-onboarding", "fileSocialForm"],
+ "/support":
+  ["account-manager", "fileSupport"],
+ "/team/queue":
+  ["operations-manager", "teamMove"],
+ "/team/queue/item":
+  ["operations-manager", "retryLaunch"],
+ "/unsubscribe/[id]":
+  ["account-manager", "stop"]
+}
