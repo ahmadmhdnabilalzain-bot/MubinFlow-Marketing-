@@ -11,7 +11,6 @@ import { marketingSlotKey } from "./piece-id";
 import { marketingHeldAlarm } from "./talks-held";
 import { marketingReturnPostDocument } from "./queue-document";
 import { marketingUnsentRow } from "./worker-finish";
-import { marketingWorkerTell, marketingWorkerWhom } from "./worker-tell";
 import {
   marketingOk, marketingRefuse, type MarketingPorts,
   type MarketingStore, type MarketingStoreOps,
@@ -43,7 +42,7 @@ async function standing(tx: MarketingStoreOps, client: string,
   const film = post.ok ? post.record.builtFrom.find((b) =>
     b.artifact === "video-deliverable") : undefined;
   if (!post.ok || film?.version !== p.version
-    || post.record.media[0] !== p.file) return null;
+    || !post.record.media.includes(p.file)) return null;
   const piece = marketingSlotKey(a.record.item.id);
   return await marketingFilmVersion(tx, client, piece) === p.version
     ? { action: a.record, at: a.version, piece } : null;
@@ -135,12 +134,13 @@ async function marketingFilmRow(tx: MarketingStoreOps, client: string,
  * in the same step. */
 export async function marketingFilmRounds(ports: Ports, client: string):
   Promise<void> {
-  const day = await ports.clock.localDate();
-  const now = await ports.clock.now();
   const rows = await ports.store.list(client, "alarm", (a) =>
     a.kind === "talk-held" && a.subject.startsWith("film ")
     && a.closedAt === undefined && (a.goOns ?? 0) > 0);
-  if (!day.ok || !now.ok || !rows.ok) return;
+  if (!rows.ok || rows.records.length === 0) return;
+  const day = await ports.clock.localDate();
+  const now = await ports.clock.now();
+  if (!day.ok || !now.ok) return;
   for (const { record } of rows.records) {
     await ports.store.transaction(client, async (tx) => {
       const got = await tx.get(client, "alarm",
@@ -177,9 +177,12 @@ export async function marketingFilmExpired(ports: Ports, client: string,
     `talk-held/send ${w.action}`);
   if (had.ok) return;
   const sw = await ports.store.get(client, "switch", client);
-  await marketingWorkerTell(ports as never, client,
-    sw.ok ? sw.record.changedBy.userId : "", { id: w.action }, "expired",
-    marketingWorkerWhom("expired"));
+  // keyed, so that a cut before the row never tells them twice
+  const told = sw.ok ? await ports.notify.put(client, { to: { kind: "user",
+    userId: sw.record.changedBy.userId, role: "client-owner" },
+  kind: "to-read", refersTo: [w.action, "expired"],
+  idempotencyKey: `film-expired-${w.action}` }) : { ok: false };
+  if (!told.ok) return;
   const a = { id: w.action, client } as MarketingAction;
   await marketingUnsentRow(ports.store, a, "expired", w.at);
 }

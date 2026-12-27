@@ -131,6 +131,43 @@ async function seenOf(r: Reads, client: string, item: Item):
     ? v.report.answers : undefined };
 }
 
+const FILM = /\.(mp4|mov|webm)$/i;
+
+/** What the viewer said of exactly this file; undefined: no report. */
+async function answersOf(r: Reads, client: string, file: string) {
+  const an = await r.list(client, "analysis", (a) => a.file === file);
+  const top = an.ok ? an.records.map((x) => x.record).sort((a, b) =>
+    b.analysedAt.localeCompare(a.analysedAt))[0] : undefined;
+  const v = top?.parts.viewerReport;
+  return v?.status === "present" ? v.report.answers : undefined;
+}
+
+/** A problem, a doubt below the floor or no report. */
+function doubted(answers: readonly Said[] | undefined, floor: number) {
+  return marketingAttentionHolds(answers, MARKETING_ATTENTION_QUESTIONS,
+    floor).length > 0 || marketingViewerFinds(answers, floor).length > 0;
+}
+
+/** The films a service film's post sends that nothing has passed: no
+ * clean viewer report of those bytes and no watch of them. Null where
+ * the post is not a service film's; "unreadable" where unknown. */
+export async function marketingUnpassedFilms(r: Reads, client: string,
+  post: string, piece: string):
+  Promise<string[] | "unreadable" | null> {
+  const got = await r.get(client, "post", post);
+  if (!got.ok) return got.code === "not-found" ? null : "unreadable";
+  const films = got.record.media.filter((f) => FILM.test(f));
+  if (films.length === 0 || !got.record.builtFrom.some((b) =>
+    b.artifact === "video-deliverable")) return null;
+  const floor = await marketingViewerFloorOf(r, client);
+  const out: string[] = [];
+  for (const file of films) {
+    if (!await marketingFilmWatched(r, client, piece, file)
+      && doubted(await answersOf(r, client, file), floor)) out.push(file);
+  }
+  return out;
+}
+
 /** Whether the viewer's report on the latest final of the piece an
  * item names holds it for a person: a problem found or a confidence
  * below the floor on any question, one of the three attention
@@ -138,10 +175,14 @@ async function seenOf(r: Reads, client: string, item: Item):
  * report is missing. A piece with no final rendered has nothing to
  * hold. Read from the stored jobs and analysis alone: what a signer
  * wrote of the viewer never lifts it, and a later final with a clear
- * report replaces it. Our team watching this file of this version
- * lifts it too (film-watch). */
+ * report replaces it. Where `post` names a service film's post, it is
+ * judged on the exact files that post sends instead. */
 export async function marketingAttentionHoldOf(r: Reads, client: string,
-  item: Item): Promise<boolean> {
+  item: Item, post?: string): Promise<boolean> {
+  if (post !== undefined && item?.type === "calendar-slot") {
+    const left = await marketingUnpassedFilms(r, client, post, item.id);
+    if (left !== null) return left === "unreadable" || left.length > 0;
+  }
   const seen = await seenOf(r, client, item);
   if (seen === null) return false;
   if (seen === "unreadable") return true;
@@ -149,10 +190,8 @@ export async function marketingAttentionHoldOf(r: Reads, client: string,
     && await marketingFilmWatched(r, client, item.id, seen.file)) {
     return false;
   }
-  const floor = await marketingViewerFloorOf(r, client);
-  return marketingAttentionHolds(seen.answers,
-    MARKETING_ATTENTION_QUESTIONS, floor).length > 0
-    || marketingViewerFinds(seen.answers, floor).length > 0;
+  return doubted(seen.answers,
+    await marketingViewerFloorOf(r, client));
 }
 
 /** What the person who decides is shown: what the viewer said of each

@@ -2,30 +2,30 @@
 // stands on the team's page, one item for each file of each version,
 // until it is answered. The client's own yes counts as watched.
 import {
-  marketingAttentionHoldOf, marketingFilmExpired, marketingFilmLapsed,
-  marketingFilmRounds, marketingFilmSeenByClient,
+  marketingFilmExpired, marketingFilmLapsed,
+  marketingFilmRounds, marketingFilmSeenByClient, marketingUnpassedFilms,
   type MarketingStoreOps,
 } from "@payroll/marketing/marketing";
 import type { JobEnv } from "./jobs";
 
 const OPEN = ["stored", "held", "awaiting-holder"];
 const QUEUE = "senior-queue";
-type Item = { status: string };
+type Item = { status: string; again?: string };
+const DAY = 86_400_000;
 type Act = Parameters<typeof marketingFilmLapsed>[0];
 
-/** The film the action's post would send: its version and file. */
+/** The version of the film the action's post sends, and its files. */
 async function filmOf(s: MarketingStoreOps, client: string, a: Act) {
   const p = await s.get(client, "post", a.payload.ref);
   const v = p.ok ? p.record.builtFrom.find((b) =>
     b.artifact === "video-deliverable") : undefined;
-  return p.ok && v && p.record.media[0] !== undefined
-    ? { version: v.version, file: p.record.media[0] } : null;
+  return p.ok && v ? { version: v.version, files: p.record.media } : null;
 }
 
-/** Closes each open item of the action but the one that still stands. */
-async function closeOthers(e: JobEnv, prefix: string, keep?: string) {
+/** Closes each open item of the action but those that still stand. */
+async function closeOthers(e: JobEnv, prefix: string, keep: Set<string>) {
   for (const { key } of await e.records.list(QUEUE, prefix)) {
-    if (key === keep) continue;
+    if (keep.has(key)) continue;
     const was = await e.records.get<Item>(QUEUE, key);
     if (was?.status === "open") {
       await e.records.put(QUEUE, key, { ...was, status: "released" });
@@ -33,34 +33,55 @@ async function closeOthers(e: JobEnv, prefix: string, keep?: string) {
   }
 }
 
+/** The item of one unpassed film: opened, opened again if it was away,
+ * and marked once the day before its date, which tells the team again. */
+async function stands(e: JobEnv, key: string, a: Act, at: string,
+  film: { version: number; file: string }) {
+  const near = Date.parse(at) >= Date.parse(a.dueAt) - DAY
+    ? { again: at } : {};
+  const was = await e.records.get<Item>(QUEUE, key);
+  if (!was) {
+    await e.records.put(QUEUE, key, { client: a.client, piece: a.id,
+      ...film, seat: "account-manager", kind: "film-unwatched",
+      status: "open", at, ...near,
+      reasons: ["nobody has watched this film yet"],
+      by: { kind: "system", id: "piece-post" } });
+  } else if (was.status !== "open" || (!was.again && near.again)) {
+    await e.records.put(QUEUE, key,
+      { ...near, ...was, status: "open" });
+  }
+}
+
+/** The films the action's post sends that still wait for someone. */
+async function waiting(s: MarketingStoreOps, client: string, a: Act,
+  live: ReadonlySet<string>) {
+  // lapsed unanswered, and no later asking of the same post took over
+  const open = a.allowedBy.by === "awaiting" && (OPEN.includes(a.state)
+    || (marketingFilmLapsed(a) && !live.has(a.payload.ref)));
+  if (!open || a.item?.type !== "calendar-slot") return [];
+  const left = await marketingUnpassedFilms(s, client, a.payload.ref,
+    a.item.id);
+  if (left === "unreadable") throw new Error("the films cannot be read");
+  return left ?? [];
+}
+
 async function one(e: JobEnv, s: MarketingStoreOps, client: string,
   a: Act, at: string, live: ReadonlySet<string>) {
   const prefix = `${client}/film/${a.id}/`;
   const film = await filmOf(s, client, a);
-  // lapsed unanswered, and no later asking of the same post took over
-  const waits = a.allowedBy.by === "awaiting" && (OPEN.includes(a.state)
-    || (marketingFilmLapsed(a) && !live.has(a.payload.ref)));
   if (film && a.allowedBy.by === "person" && a.item) {
-    await marketingFilmSeenByClient(s, client, { action: a.id,
-      piece: a.item.id, at, ...film });
-  }
-  const held = waits && film !== null
-    && await marketingAttentionHoldOf(s, client, a.item);
-  const key = held ? `${prefix}${film.version}/${film.file}` : undefined;
-  await closeOthers(e, prefix, key);
-  if (!key) return;
-  // one that was away comes back: a held film is never without its item
-  const was = await e.records.get<Item>(QUEUE, key);
-  if (was) {
-    if (was.status !== "open") {
-      await e.records.put(QUEUE, key, { ...was, status: "open" });
+    for (const file of film.files) {
+      await marketingFilmSeenByClient(s, client, { action: a.id,
+        piece: a.item.id, at, version: film.version, file });
     }
-    return;
   }
-  await e.records.put(QUEUE, key, { client, piece: a.id, ...film,
-    seat: "account-manager", kind: "film-unwatched", status: "open", at,
-    reasons: ["nobody has watched this film yet"],
-    by: { kind: "system", id: "piece-post" } });
+  const files = film ? await waiting(s, client, a, live) : [];
+  const keys = new Map(files.map((f) =>
+    [`${prefix}${film!.version}/${f}`, f]));
+  await closeOthers(e, prefix, new Set(keys.keys()));
+  for (const [key, file] of keys) {
+    await stands(e, key, a, at, { version: film!.version, file });
+  }
 }
 
 /** What a crash after an answer left to do, and a bought round. */

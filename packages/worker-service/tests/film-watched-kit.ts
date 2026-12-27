@@ -1,6 +1,9 @@
 // The real store, silence sweep and sender, with one service-made reel:
 // released calendar, film and copy, and a final nobody has judged.
 import {
+  MarketingAnalysis, MarketingViewerQuestionId,
+} from "@payroll/contract";
+import {
   marketingAnswerFilm, marketingPieceIdOf, marketingSilenceSweep,
   marketingStampShown, marketingWorker,
 } from "@payroll/marketing/marketing";
@@ -20,7 +23,8 @@ export const DUE = "2026-12-12T15:30:00.000Z";
 export const hashOf = (n: number) => String(n).repeat(64);
 export const WHO = { userId: "operator-u1", name: "u1" };
 
-export async function filmWorld() {
+/** `set`: a story set of two films, hashes 1 and 2. */
+export async function filmWorld(set = false) {
   const h = await workerHost();
   const { host, client, s } = h;
   const records = memoryRecords();
@@ -40,13 +44,19 @@ export async function filmWorld() {
   const cal: any = document("content-calendar", client);
   await put("content-calendar", signed, undefined, {
     postSlots: cal.body.postSlots.map((r: any) =>
-      r.id === "rim_202702_002" ? { ...r, slot: SLOT } : r) });
+      r.id === "rim_202702_002" ? { ...r, slot: SLOT } : r),
+    postContent: cal.body.postContent.map((r: any) => set
+      && r.id === "rim_202702_002" ? { ...r, contentType: "story-set" }
+      : r) });
   const made: any = document("video-deliverable", client);
   const film = (v: number) => put("video-deliverable",
     { ...signed, version: v, signOff: { by: "creative-director",
       date: "2026-12-05" } }, KEY,
-    { files: made.body.files.map((r: any) =>
-      ({ ...r, fileHash: hashOf(v) })) });
+    { files: made.body.files.map((r: any, i: number) => ({ ...r,
+      fileHash: hashOf(set ? v + Math.min(i, 1) : v),
+      ...(set ? { fileName: r.fileName.replace("_ar_", "_en_")
+        .replace("_vid_", `_story${i}_`) } : {}),
+    })) });
   const final = async (v: number) => {
     const w = await s.create(client, "media-job", job(v, client, {
       piece: marketingPieceIdOf(client, KEY, "slot"),
@@ -64,6 +74,7 @@ export async function filmWorld() {
       words: "Grind one step coarser." }] }, ...cp.body.assets.slice(1)],
   });
   await final(1);
+  if (set) await final(2);
   const e = { host: { ports: host.ports }, records } as never;
   const post = () => approvedPieces(e, client, clock.peek(), []);
   const actions = async () => {
@@ -121,6 +132,24 @@ export async function filmWorld() {
     const l = await s.list(client, c);
     return l.ok ? l.records.map((x) => x.record as any) : [];
   };
+  const fileOf = (n: number) =>
+    `${client}/media/${hashOf(n).slice(0, 24)}.mp4`;
+  /** The connected viewer answers every question, no problem. */
+  const cleanReport = async (n: number) => {
+    const file = fileOf(n);
+    const off = { status: "missing", why: "not run" };
+    const answers = MarketingViewerQuestionId.options.map((question) => ({
+      question, result: "answered", problemFound: false,
+      answerData: "fine", confidence: 0.99,
+      range: { startMs: 0, endMs: 100 } }));
+    const parts = Object.fromEntries(Object.keys(
+      MarketingAnalysis.shape.parts.shape).map((k) => [k, off]));
+    const w = await s.create(client, "analysis", { id: job(n + 700).id,
+      client, file, analysedAt: clock.peek(), parts: { ...parts,
+        viewerReport: { status: "present", report: { file, answers,
+          model: "viewer-a", cost: 0, reportedAt: clock.peek() } } } });
+    if (!w.ok) throw new Error(`analysis: ${w.message}`);
+  };
   /** The next version of the film, rendered and released. */
   const remake = async (v: number) => { await film(v); await final(v); };
   /** What the client's owner was told. */
@@ -130,7 +159,7 @@ export async function filmWorld() {
       userId: sw.record.changedBy.userId, role: "client-owner" });
     return l.items as { refersTo: string[] }[];
   };
-  return { told, restart, rows, remake, h, host, client, s, records, clock,
+  return { fileOf, cleanReport, told, restart, rows, remake, h, host, client, s, records, clock,
     post, pass, open, actions,
     items, shown, answer, sent, film, final, spelt };
 }

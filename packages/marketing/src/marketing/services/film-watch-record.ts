@@ -36,42 +36,26 @@ export const marketingFilmWatchKey = (w: { piece: string;
 
 type Reads = Pick<MarketingStoreOps, "get" | "list">;
 
-/** The newest released version of the piece's film, with its files'
- * hashes. */
-async function released(r: Reads, client: string, piece: string) {
+/** The newest released version of the piece's film, if any. */
+export async function marketingFilmVersion(r: Reads, client: string,
+  piece: string): Promise<number | "unread" | undefined> {
   const key = marketingSlotKey(piece);
   const l = await r.list(client, "document", (d) =>
     d.envelope.artifact === "video-deliverable"
     && d.envelope.status === "released"
     && d.key !== undefined && marketingSlotKey(d.key) === key);
-  if (!l.ok) return "unread" as const;
-  const top = l.records.map((x) => x.record)
-    .sort((a, b) => b.envelope.version - a.envelope.version)[0];
-  if (!top) return undefined;
-  const files = (top.body as { files?: { fileHash?: string }[] }).files;
-  return { version: top.envelope.version,
-    hashes: (files ?? []).flatMap((f) => f.fileHash
-      ? [f.fileHash.slice(0, 24)] : []) };
+  if (!l.ok) return "unread";
+  const all = l.records.map((x) => x.record.envelope.version);
+  return all.length === 0 ? undefined : Math.max(...all);
 }
 
-export async function marketingFilmVersion(r: Reads, client: string,
-  piece: string): Promise<number | "unread" | undefined> {
-  const top = await released(r, client, piece);
-  return typeof top === "object" ? top.version : top;
-}
-
-/** True where our team, or the client's own yes, passed the film of the
- * version that stands now. `latest` is the newest render: another file
- * of that version needs its own watch, a render no version holds is not
- * what goes out. Anything unread is unwatched. */
+/** True where our team, or the client's own yes, passed exactly this
+ * file of the version that stands now. Anything unread is unwatched. */
 export async function marketingFilmWatched(r: Reads, client: string,
-  piece: string, latest: string): Promise<boolean> {
-  const top = await released(r, client, piece);
-  if (typeof top !== "object") return false;
-  const l = await r.list(client, "film-watch", (w) =>
-    w.verdict === "goes-on" && w.version === top.version
-    && w.piece === marketingSlotKey(piece));
-  if (!l.ok || l.records.length === 0) return false;
-  return l.records.some((x) => x.record.file === latest)
-    || !top.hashes.some((h) => latest.includes(h));
+  piece: string, file: string): Promise<boolean> {
+  const version = await marketingFilmVersion(r, client, piece);
+  if (version === undefined || version === "unread") return false;
+  const got = await r.get(client, "film-watch",
+    marketingFilmWatchKey({ piece, version, file }));
+  return got.ok && got.record.verdict === "goes-on";
 }
