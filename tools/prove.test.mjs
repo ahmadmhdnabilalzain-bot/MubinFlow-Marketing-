@@ -166,3 +166,12 @@ test('a held media case passes only when one go-on finishes it', () => {
   assert.equal(one(block('cut', 23, 2, 3,
     'went on: 2 held rows, 2 lost\n')), false);
 });
+
+test('each one-yes road is its own part, with no default limit', () => {
+  const parts = toolParts(['tools/paid-yes-logo.test.mjs',
+    'tools/other.test.mjs'], { sixOrders: true });
+  const yes = parts.find((p) => p.name === 'paid-yes-logo');
+  assert.ok(yes.cmd.includes('--test-timeout=5000000'));
+  assert.ok(!parts.some((p) => p !== yes
+    && p.cmd?.includes('tools/paid-yes-logo.test.mjs')));
+});

@@ -102,6 +102,16 @@ run "$C" end
 run "$C" again
 report "seed $SEED cut five times" "$C" again
 
+# named moments: one cut at that write (MOMENTS="906 124")
+for at in ${MOMENTS:-}; do
+  W=$(new_order "at$at")
+  KILL_AT=$at run "$W" cut
+  run "$W" end
+  run "$W" again
+  report "cut at write $at" "$W" again
+done
+[ -n "${MOMENTS:-}" ] && exit 0
+
 for moment in status submit; do
   N=$(new_order "$moment")
   KILL_MOMENT=$moment run "$N" cut

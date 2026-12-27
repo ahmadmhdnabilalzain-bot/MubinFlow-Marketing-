@@ -52,6 +52,7 @@ export const NAMED = {
 };
 const KILL = /(^|[/-])kill(ed)?[-.]/;
 const SIX = /(^|\/)six-orders/;
+const YES = /(^|\/)paid-yes-[^/]*\.test\.mjs$/;
 
 const listPart = (name, cmd, limit) => part(name, cmd, limit,
   { list: true });
@@ -84,6 +85,8 @@ const proof = (name) => fileURLToPath(new URL(`./proof/${name}`,
 export const PROOFS = [
   part('proof-website-order', ['node', proof('website-order.mjs')], 120,
     { list: true }),
+  part('proof-random-pauses', ['node', proof('pauses.mjs')], 90,
+    { list: true }),
   part('proof-social-forty', ['node', proof('social-forty.mjs')], 60,
     { list: true }),
   // the media rig patches three seams into its own throwaway checkout
@@ -104,13 +107,17 @@ export function toolParts(files, { sixOrders }) {
     && (taken.add(f), true));
   const six = sixOrders ? [] : take(SIX);
   const kills = take(KILL);
+  // each road of the one-yes table is hours of cuts: its own part, and no
+  // test of it cancelled at the default limit
+  const yes = take(YES).map((f) => listPart(path.basename(f, '.test.mjs'),
+    [...NODE, '--test-timeout=5000000', f], 120));
   const named = Object.entries(NAMED).flatMap(([name, re]) => {
     const own = take(re);
     return [own.length ? listPart(name, [...NODE, ...own], 60)
       : part(name, null, 1, { why: `MISSING: no test file for ${name}` })];
   });
   const rest = files.filter((f) => !taken.has(f));
-  return [...named,
+  return [...named, ...yes,
     ...legs(kills, 10).map((own, i) => listPart(`kill-walks-${i + 1}`,
       own.length ? [...NODE, '--test-concurrency=1', ...own] : null, 90)),
     ...legs(rest, 8).map((own, i) => listPart(`tools-${i + 1}`,
