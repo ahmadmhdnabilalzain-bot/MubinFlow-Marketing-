@@ -6,10 +6,6 @@
    "What is your name, and what is the best number or email to ",
    "reach you on?"
   ],
-  "q.offer": [
-   "In one plain sentence, what do you sell and who is your ",
-   "ideal buyer?"
-  ],
   "q.goal": [
    "What should your social media do for the business first: ",
    "enquiries, bookings, sales, awareness or trust?"
@@ -47,10 +43,6 @@
   "stage.business-goal": "النشاط والهدف",
   "q.contact": [
    "ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟"
-  ],
-  "q.offer": [
-   "في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي ",
-   "لديك؟"
   ],
   "q.goal": [
    "ما الذي تريد من حساباتك على التواصل الاجتماعي أن تحققه ",

@@ -6,15 +6,6 @@
    "What is your name, and what is the best number or email to ",
    "reach you on?"
   ],
-  "q.offer": [
-   "In one plain sentence, what do you sell and who is your ",
-   "ideal buyer?"
-  ],
-  "q.action": [
-   "When someone lands on your site, what is the single most ",
-   "important action you want them to take (book a call, buy, ",
-   "request a quote, WhatsApp you)?"
-  ],
   "q.whyUs": [
    "Why do your best customers choose you over your top two ",
    "competitors?"
@@ -44,9 +35,6 @@
    "Where is your traffic coming from (ads, search, social, ",
    "word of mouth)?"
   ],
-  "q.maintainer": [
-   "Who will update text, prices or blog posts after launch?"
-  ],
   "q.launch": "By what date do you need the site live?",
   "q.enquiries": [
    "Where must form enquiries arrive (which email, WhatsApp ",
@@ -70,15 +58,6 @@
   "stage.business-goal": "النشاط وهدف التحويل",
   "q.contact": [
    "ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟"
-  ],
-  "q.offer": [
-   "في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي ",
-   "لديك؟"
-  ],
-  "q.action": [
-   "عندما يصل أحدهم إلى موقعك، ما الإجراء الأهم الذي تريده أن ",
-   "يتخذه (حجز مكالمة، الشراء، طلب عرض سعر، مراسلتك على ",
-   "WhatsApp)؟"
   ],
   "q.whyUs": [
    "لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟"
@@ -108,9 +87,6 @@
   "q.traffic": [
    "من أين يأتي زوّارك (إعلانات، محركات البحث، التواصل ",
    "الاجتماعي، التوصية الشفهية)؟"
-  ],
-  "q.maintainer": [
-   "من سيحدّث النصوص أو الأسعار أو المقالات بعد الإطلاق؟"
   ],
   "q.launch": [
    "في أي تاريخ تحتاج إلى أن يكون الموقع جاهزًا ومنشورًا؟"

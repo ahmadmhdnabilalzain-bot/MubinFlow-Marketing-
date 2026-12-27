@@ -6,10 +6,6 @@
    "Who is the one person who approves the logo, and what is ",
    "their name and best contact?"
   ],
-  "q.offer": [
-   "In one plain sentence, what do you sell and who is your ",
-   "ideal buyer?"
-  ],
   "q.goal": [
    "What must the mark do for the business: win trust, look ",
    "premium, stand out on a sign or work small on a phone?"
@@ -52,10 +48,6 @@
   "q.contact": [
    "من الشخص الوحيد الذي يعتمد الشعار، وما اسمه وأفضل وسيلة ",
    "للتواصل معه؟"
-  ],
-  "q.offer": [
-   "في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي ",
-   "لديك؟"
   ],
   "q.goal": [
    "ما الذي يجب أن يحققه الشعار للنشاط: كسب الثقة، إظهار ",
