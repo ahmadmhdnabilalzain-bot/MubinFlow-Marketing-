@@ -61,13 +61,21 @@ export function wakeMet(file, matter) {
   const order = readOrder(file);
   const wait = order.pageWaits;
   if (wait?.matter === matter) keepWait(file, { ...wait, woken: true });
-  // the row of a build that "cannot be said": one press, for that build
-  const build = /^page-review:.*:seen$/.test(matter) && buildRecordOf(order);
-  // by what its files hold: the maker builds into the same folder
-  if (build) {
-    keep(file, { pageGoOn: { print: folderSha(path.resolve(
-      path.dirname(file), build.rec.buildDir)) } });
+  // the row of a build that "cannot be said": one press, for the page as
+  // it was when the row was raised
+  if (/^page-review:.*:seen$/.test(matter)) {
+    const row = (order.approvals ?? []).find((r) => r.kind === 'held'
+      && r.matter === matter);
+    keep(file, { pageGoOn: { print: row?.print } });
   }
+}
+
+/** What the newest build's files hold, told by one print: the maker builds
+ * into the same folder, so the folder's name says nothing. */
+export function newestPrint(file, order) {
+  const build = buildRecordOf(order);
+  return build ? folderSha(path.resolve(path.dirname(file),
+    build.rec.buildDir)) : undefined;
 }
 
 const keep = (file, more) =>

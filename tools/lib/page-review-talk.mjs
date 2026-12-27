@@ -9,7 +9,7 @@ import { buildRecordOf, folderSha } from './build-folder.mjs';
 import path from 'node:path';
 import { folderWork } from './ruling-case.mjs';
 import { batchesOf, untriedNote } from './page-met-shown.mjs';
-import { answered, partSeen } from './page-met-wait.mjs';
+import { answered, newestPrint, partSeen } from './page-met-wait.mjs';
 import { codeOf, textParts } from './page-seen-code.mjs';
 import { seenDiff, seenOf } from './page-seen.mjs';
 import { buildSystem } from '../media-review.mjs';
@@ -144,10 +144,19 @@ export const seenAgain = ({ file, jobNumber }) =>
 
 /** Held, and the Account Manager told, where a build cannot be read. */
 export function pageCannot({ file, jobNumber }, why) {
-  const said = `cannot say what a visitor sees of the build: ${why}`;
+  const order = readOrder(file);
+  const print = newestPrint(file, order);
+  const matter = seenMatter(jobNumber);
+  // a row or a press of an earlier page says nothing of this one
+  const had = (order.approvals ?? []).find((r) => r.matter === matter)
+    ?? order.pageGoOn;
+  const rebuilt = Boolean(had?.print) && had.print !== print;
+  if (rebuilt) rowGone(file, matter);
+  const said = `${rebuilt ? 'the page was rebuilt since; it is looked at '
+    + 'again: ' : ''}cannot say what a visitor sees of the build: ${why}`;
   // the clock looks again (10 min, 1 h, then every 6 h); a look that can
   // say takes the row off (seenAgain)
-  fileHeld(file, { order: jobNumber, matter: seenMatter(jobNumber),
+  fileHeld(file, { order: jobNumber, matter, print,
     seat: MAKER, clock: true, open: true, why: `the page is held: ${said}` });
   return { ok: false, code: 'failed', told: true,
     message: `page review: held: ${said}` };
