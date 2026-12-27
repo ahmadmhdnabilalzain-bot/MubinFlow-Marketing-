@@ -111,6 +111,37 @@ test('a rebuild in the same folder is a new build: asked again', async () => {
   assert.equal(rows(file).length, 1);
 });
 
+test('rebuilt between the row and the press: the press is not used on it',
+  async () => {
+    const { file, asks, seats } = build('');
+    const step = async (blind) => {
+      const ctx = contextFor(file, 9, seats);
+      if (blind) ctx.deps.seen = async () => ({ cannot: 'it would not open' });
+      return pageReviewStep(ctx);
+    };
+    const release = () => releaseRow(file, 'C-1-J1', {
+      matter: rows(file)[0].matter, words: 'Go on.', by: 'account-manager' });
+    const rebuild = (words) => {
+      fs.appendFileSync(path.join(path.dirname(file), 'build', 'index.html'),
+        words);
+      const o = read(file);
+      o.records.push({ artifact: 'website-build', kind: 'make',
+        buildDir: 'build' });
+      fs.writeFileSync(file, JSON.stringify(o));
+    };
+    assert.equal((await step(true)).ok, false);
+    rebuild('<p>Rebuilt before the press.</p>');
+    await release();
+    assert.equal((await step(true)).ok, false, 'the old yes passed it');
+    assert.match(rows(file)[0].why, /rebuilt since; it is looked at again/);
+    assert.deepEqual(asks, []);
+    await release();
+    assert.deepEqual(await step(true), { ok: true });
+    rebuild('<p>Once more.</p>');
+    assert.equal((await step(false)).ok, true);
+    assert.ok(asks.length > 1, 'the new build was not reviewed');
+  });
+
 test('a drawing of the site in a frame that reacts is named', async () => {
   const { file, asks, seats } = build(
     '<iframe src="map.svg" width="200" height="80"></iframe>');
