@@ -127,14 +127,15 @@ export async function report(r: Run): Promise<void> {
   const { periodStart: start, periodDays: days } = r.cfg;
   const ends = Date.parse(`${start}T00:00:00+04:00`) + days * 864e5;
   const first = !r.s.reports.includes(start);
-  if (first) r.s.reportAt = new Date(ends + 48 * HOUR).toISOString();
   const late = first ? [] : Object.keys(r.s.sent).filter((id) =>
     r.s.reported !== undefined && !r.s.reported.includes(id));
   if (!first && late.length === 0) return;
   const last = Math.max(ends - 864e5, ...late.map((id) =>
     Date.parse(r.s.planned[id]!.publishAt)));
-  if (!r.s.baseline || Date.parse(r.at) < (first ? ends : last)
-    + 48 * HOUR) return;
+  const due = (first ? ends : last) + 48 * HOUR;
+  // the clock the net reads while the report is ahead
+  r.s.reportAt = new Date(due).toISOString();
+  if (!r.s.baseline || Date.parse(r.at) < due) return;
   const key = first ? start : `${start}/${late.join("-")}`;
   const range = periodRange(start,
     first ? days : Math.ceil((last - ends) / 864e5) + days);

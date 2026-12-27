@@ -1,6 +1,7 @@
 // What the desk asks of the tools' own files about a chat. They read the
 // repository's rules from disk, so Node loads this file as it is (see
 // `loadServer`); it is never bundled.
+import { untilFree } from "../../../../tools/lib/file-lock.mjs";
 import { chatFolder, clientFolders }
   from "../../../../tools/lib/chat-folder.mjs";
 import { markSent } from "../../../../tools/lib/chat-settle.mjs";
@@ -15,7 +16,7 @@ export async function markStored(client: string, job: string | undefined,
   if (!root) return;
   const dirs = job === undefined ? clientFolders(root, client)
     : [chatFolder({ root, job })];
-  for (const dir of dirs) if (dir) await markSent(dir, ids);
+  for (const dir of dirs) if (dir) await untilFree(() => markSent(dir, ids));
 }
 
 /** Whether the owner's hold on the review stands. */

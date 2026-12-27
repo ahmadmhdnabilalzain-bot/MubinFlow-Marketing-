@@ -97,3 +97,13 @@ it("no 4vl: hands out nothing that carries our invoice contact", () => {
     .toBe(true);
   delete process.env["MARKETING_INVOICE_CONTACT"];
 });
+
+describe("a piece on file with no day", () => {
+  it("is handed over all the same, its folder saying so", () => {
+    const got = contentZip({ paid: true, pieces: [{ ...piece("", "x"),
+      date: undefined as never }, piece("2026-12-20", "instagram")] });
+    expect(got.ok).toBe(true);
+    const files = read((got as unknown as { zip: Buffer }).zip);
+    expect([...files.keys()]).toContain("undated-x-01/caption.txt");
+  });
+});

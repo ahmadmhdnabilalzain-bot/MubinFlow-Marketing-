@@ -5,6 +5,7 @@
 // each step is taken by one of them (runner-lease), so no step runs twice.
 // A step that throws is noted and tried again at its next slot; one that
 // fails never stops the others.
+import { untilFree } from "../../../tools/lib/file-lock.mjs";
 import type { ProdHost } from "./build";
 import { idFrom, logError } from "./error-log";
 import { hostId } from "./host-id";
@@ -27,7 +28,7 @@ export async function runnerTick(h: ProdHost, steps: RunnerStep[],
       continue;
     }
     try {
-      await s.run();
+      await untilFree(() => s.run());
       await finish(h.db, s.id, slot, owner, h.time.iso(), "done");
       await stepRan(h, s.id).catch(() => undefined);
       out.push({ step: s.id, ran: true });

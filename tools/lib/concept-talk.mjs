@@ -3,7 +3,7 @@
 // the same seat's reading of the new version confirms.
 import { keptRefused } from './lift-gate.mjs';
 import { orderText } from './ruled-order.mjs';
-import { ruledText, unsettled, stillHolds }
+import { ruledText, sentBack, stillHolds, unsettled }
   from './talk-state.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { readOrderFile } from './hand-edit.mjs';
@@ -54,14 +54,18 @@ const door = (base, deps) => ({ agent, ...q }) => withUsage({
 /** Only the confirmation a ruled talk still misses is asked, before
  * anything is made or reviewed again and after the talk's own round. The
  * refusal where it stays missing; the helper files and removes its row. */
-export async function heldBefore(c, base, deps) {
+export async function heldBefore(c, base, deps, before = false) {
   const { rule, have, lift } = doorSeats(door(base, deps), RULING);
   try {
     for (const name of Object.keys(MATTERS)) {
+      const matter = `${base.job}/concept-${name}`;
       await unfinished({ talks: c.talks.talks, save: c.talks.save,
         order: c.order.jobNumber ?? base.job,
-        matter: `${base.job}/concept-${name}`, file: c.orderFile,
-        channel: 'concept-judge', rule, have, lift });
+        matter, file: c.orderFile, channel: 'concept-judge', rule, have,
+        // `before` the run's round, a released talk is left to it, which
+        // seats the maker; after it, one still unacted holds
+        of: (t) => t.channel === 'concept-judge' && !(before && sentBack(t))
+          && t.id.split(/[:#]/).includes(matter), lift });
     }
   } catch (e) {
     if (!e.held) throw e;

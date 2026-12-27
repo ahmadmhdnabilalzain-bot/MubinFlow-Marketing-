@@ -37,7 +37,9 @@ export function writeRecord(dir, record) {
 export function pieceProblems(p) {
   const out = FIELDS.filter((k) => typeof p?.[k] !== 'string'
     || p[k].trim() === '').map((k) => `piece: ${k} is empty`);
-  if (p?.date && !DAY.test(p.date)) out.push('piece: date is not YYYY-MM-DD');
+  if (p?.date && p.date !== 'undated' && !DAY.test(p.date)) {
+    out.push('piece: date is not YYYY-MM-DD');
+  }
   for (const x of p?.pictures ?? []) {
     if (!/^[0-9a-f]{16}$/.test(x?.hash ?? '')) {
       out.push(`piece: picture ${x?.name ?? '?'} has no 16-digit hash`);

@@ -35,7 +35,9 @@ const firstLine = (s) => String(s ?? '').split(/(?<=[.!?])\s|\n/)[0]
 export function socialPrint(order, w, id) {
   // an Arabic-only piece is remembered by its Arabic words
   const words = w.caption?.en ?? w.caption?.ar ?? '';
-  return { id: `${order}/${id}`, date: w.day, channel: w.platform,
+  // one on file with no day is filed all the same
+  return { id: `${order}/${id}`, date: w.day || 'undated',
+    channel: w.platform,
     format: w.kind, idea: w.idea ?? w.picture ?? '',
     hook: w.hook ?? firstLine(words), copy: words,
     ...(w.visualWorld ? { visualWorld: w.visualWorld } : {}),

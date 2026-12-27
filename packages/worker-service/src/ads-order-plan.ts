@@ -24,9 +24,24 @@ export class StrangerAccount extends Error {
 
 /** Ad accounts of the client's own; one link for each platform ticked
  * and not yet linked. The month before we start is read once. */
+/** Time our check was failing is none of the client's days: the count
+ * moves on by exactly that, and the day we asked stays what it was. */
+function notOurTime({ s, at }: AdsRun): void {
+  if (!s.linkDownAt) return;
+  if (s.linkAsked) {
+    s.linkAway = (s.linkAway ?? 0) + Date.parse(at)
+      - Date.parse(s.linkDownAt);
+  }
+  delete s.linkDownAt;
+}
+
 export async function link(r: AdsRun): Promise<AdsGo> {
   const all = await named("the client's ad accounts are not read",
-    r.p.accounts.linked(r.client, r.order));
+    r.p.accounts.linked(r.client, r.order)).catch((e: Error) => {
+    r.s.linkDownAt ??= r.at;
+    throw e;
+  });
+  notOurTime(r);
   const bad = all.find((a) => !a.owned);
   if (bad) throw new StrangerAccount(bad.platform);
   r.s.linked = all;
@@ -42,6 +57,8 @@ export async function link(r: AdsRun): Promise<AdsGo> {
     const links = await Promise.all(ask.map((m) =>
       r.p.accounts.connectUrl(r.client, r.order, m)));
     r.s.asked.push(...ask);
+    r.s.linkAsked = r.at;
+    delete r.s.linkAway;
     await tell(r, `link/${ask.join("-")}`, say.linkAccounts(links));
   }
   return "wait";

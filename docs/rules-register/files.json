@@ -14534,7 +14534,7 @@
   },
   {
    "id": "org/client-arabic/held.json",
-   "rules": 49,
+   "rules": 50,
    "kinds": "all",
    "words": [
     "\"store: group, then key. English only, never Arabic ",
@@ -27262,6 +27262,21 @@
    "words": [
     "// environment, stay in each process's memory and are ",
     "never written."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/serve.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// a process that answers here never sleeps long on a ",
+    "file's lock: its"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -43435,7 +43450,7 @@
   },
   {
    "id": "packages/worker-service/src/ads-core.ts",
-   "rules": 6,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "/** Spreading the month: the days a plan covers at most. ",
@@ -43444,8 +43459,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-cut.test.ts",
-    "packages/worker-service/tests/ads-dates-cut.test.ts"
+    "packages/worker-service/tests/ads-closing-asks.test.ts",
+    "packages/worker-service/tests/ads-cut.test.ts"
    ]
   },
   {
@@ -44360,8 +44375,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-decisions-replies.test.ts",
-    "packages/worker-service/tests/ads-forecast.test.ts"
+    "packages/worker-service/tests/ads-closing-asks.test.ts",
+    "packages/worker-service/tests/ads-decisions-replies.test.ts"
    ]
   },
   {
@@ -44459,7 +44474,7 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/audit-schedule.test.ts",
-    "packages/worker-service/tests/booked-day.test.ts"
+    "packages/worker-service/tests/booked-kit.ts"
    ]
   },
   {
@@ -44762,7 +44777,7 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/booked-day.test.ts",
+    "packages/worker-service/tests/booked-kit.ts",
     "packages/worker-service/tests/held-step-over.test.ts"
    ]
   },
@@ -44855,11 +44870,12 @@
   },
   {
    "id": "packages/worker-service/src/social-month.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "/** A stand-in never counts as made: it is neither shown ",
-    "nor told. */"
+    "* and the videos have had their 24 hours of making (4xa); ",
+    "never so late ⏎ /** A stand-in never counts as made: it is ",
+    "neither shown nor told. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -44982,7 +44998,7 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/booked-day.test.ts",
-    "packages/worker-service/tests/held-step-over.test.ts"
+    "packages/worker-service/tests/booked-kit.ts"
    ]
   },
   {

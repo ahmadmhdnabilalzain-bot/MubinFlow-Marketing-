@@ -8,6 +8,22 @@
   "store: group, then key. English only, never Arabic letters."
  ],
  "lines": {
+  "search-watch": {
+   "approve": "read your change set and approve it or send your comments",
+   "brief": "fill in the search form",
+   "fix": "say yes or no to the fixes we proposed",
+   "readback": "confirm what we read back to you"
+  },
+  "logo-watch": {
+   "facts": "send us these details for your logo files: {items}"
+  },
+  "order-notes": {
+   "closed": [
+    "We asked you to {owes} on {day} and have not heard back for ",
+    "30 days, so we have closed this order. As the terms say, there ",
+    "is no refund. To go ahead, please place a new order."
+   ]
+  },
   "support-entry": {
    "ackChat": [
     "We have your message and will reply here."
@@ -917,6 +933,21 @@
    ]
   },
   "social": {
+   "lines.video-follows": [
+    "Your video for {day} on {platform} follows after our own last ",
+    "look. You do not need to do anything."
+   ],
+   "lines.video-day": [
+    "Your video for {day} on {platform} is ready. It goes out on {to}."
+   ],
+   "lines.slot-waits": [
+    "Your post for {day} on {platform} waits for your yes. It goes out ",
+    "on the next free day after you answer."
+   ],
+   "lines.slot-script-waits": [
+    "Your video for {day} on {platform} waits for your yes to its ",
+    "script. It goes out on the next free day after you answer."
+   ],
    "lines.not-included": [
     "Not included in your content: {list}."
    ],
