@@ -42,9 +42,12 @@ async function told(o: MarketingApart, client: string,
   const file = (book: string) => marketingStandingRow(o.store, book,
     { subject: subjectOf(r), what: "a record can't be read",
       head: `${r.kind} ${r.id}:`, why }, o.now());
-  const first = await file(client).catch(() => "failed" as const);
-  if (first === "failed" && await file(o.holder) === "failed") {
-    throw new Error(`no row could be filed for ${r.kind} ${r.id}: ${why}`);
+  const tried = (book: string) =>
+    file(book).catch(() => "failed" as const);
+  // no book takes it (their own rows are unreadable): said aloud, filed
+  // again at the next pass, and nobody else is stopped for it
+  if (await tried(client) === "failed" && await tried(o.holder) === "failed") {
+    console.error(`no row could be filed for ${r.kind} ${r.id}: ${why}`);
   }
 }
 
@@ -84,6 +87,13 @@ export async function marketingApart(o: MarketingApart,
     await told(o, book, record, why);
     return false;
   }
-  await readAgain(o, book, record);
+  // closing the row reads rows of theirs too: unreadable, it is told the
+  // same way and nobody else is stopped
+  try {
+    await readAgain(o, book, record);
+  } catch (e) {
+    await storeUp(o, e);
+    console.warn(`cannot close ${record.kind} ${record.id}: ${String(e)}`);
+  }
   return true;
 }
