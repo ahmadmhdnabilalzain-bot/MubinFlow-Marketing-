@@ -103,6 +103,7 @@ function handRow({ file }) {
   const row = read(file).approvals
     .find((r) => r.matter === `${STEP}/picture-refused`);
   assert.ok(row.why.includes(MARK), 'the row lacks the ruling');
+  seen.reached += 1;
   assert.ok(row.why.includes(FREES), 'the row lacks the way in');
 }
 
@@ -122,8 +123,8 @@ function sendPhoto({ dir, file }, bytes = 'the shop') {
   fs.writeFileSync(photo, bytes);
   const intake = path.join(dir, 'intake.json');
   fs.writeFileSync(intake, JSON.stringify({ uploads: [{ name: 'shop.png',
-    ref: photo, look: { own: true, sharp: true, privateData: false,
-      shows: 'the shop' } }] }));
+    ref: photo, use: { allowed: true }, look: { own: true, sharp: true,
+      privateData: false, shows: 'the shop' } }] }));
   fs.writeFileSync(file, JSON.stringify({ ...read(file),
     intake: { kind: 'chat', file: intake } }));
 }
