@@ -19,7 +19,8 @@ export type Extra = { held?: string; regulated?: boolean;
   /** Hours between ticks. */
   step?: number;
   setup?: (s: ReturnType<typeof stub>) => void;
-  each?: (r: ReturnType<typeof rig>, day: number) => Promise<void>;
+  each?: (r: ReturnType<typeof rig> & { s: ReturnType<typeof stub> },
+    day: number) => Promise<void>;
   /** After the order and the scheduler, where the net looks. */
   after?: (r: ReturnType<typeof rig>) => Promise<void> };
 
@@ -30,7 +31,7 @@ export async function booked(oneByOne: boolean, slow: number, o: Extra = {}) {
   o.setup?.(s);
   const make = (i: number) => ({ ...piece(`p${i + 1}`), day: DAYS[i]! });
   s.ports.makeNext = async (_c, _o, n) => ({ ok: true, piece: make(n) });
-  const r = rig(s);
+  const r = Object.assign(rig(s), { s });
   await r.rec.put(ORDERS, `${C}/s1`, { profileId: "p1",
     platforms: ["instagram"], campaign: false, periodStart: "2026-12-01",
     periodDays: 30, contentOrder: "o1" });

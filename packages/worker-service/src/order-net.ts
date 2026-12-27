@@ -66,14 +66,21 @@ function shownFor(o: SocialRecord, shownAt: string | undefined,
 const social: Kind = { ...flow, held: (r, now) => {
   const o = r as unknown as SocialRecord;
   const out: Held = { stuck: [], client: null };
-  // passed and waiting its turn behind one the client has not answered
-  const asked = (o.pieces ?? []).some((p) => p.status === "waiting");
+  // passed and waiting its turn behind one with the client or changing
+  const asked = (o.pieces ?? []).some((p) => p.status === "waiting"
+    || p.status === "revising");
   for (const p of o.pieces ?? []) {
     if (p.status === "approved") continue;
     if (asked && p.status === "held" && p.check === "passed") continue;
     const script = p.check === "script" && o.scripts
       && Date.parse(o.scripts.deadline) > now;
     if (script) continue;
+    if (p.check === "script" && p.scripting?.status === "open"
+      && !o.scripts) {
+      out.client = [out.client, p.scripting.openedAt].filter(Boolean)
+        .sort()[0]!;
+      continue;
+    }
     const shown = p.status === "waiting"
       ? shownFor(o, p.shownAt, now) : null;
     if (shown === "waits") continue;

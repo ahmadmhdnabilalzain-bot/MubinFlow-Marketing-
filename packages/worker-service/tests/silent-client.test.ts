@@ -2,7 +2,7 @@
 // own time; one who must say yes reads one line per post and no new date;
 // a healthy one-at-a-time order raises no row.
 import { describe, expect, it } from "vitest";
-import { orderNet } from "../src/order-net";
+import { ORDER_KINDS, orderNet } from "../src/order-net";
 import { booked, C } from "./booked-kit";
 import { piece, rig } from "./schedule-kit";
 
@@ -87,5 +87,22 @@ describe("a film approved by silence that nobody watched", () => {
     expect(Object.keys(s!.sent)).toEqual([]);
     expect(Object.keys(s!.held)).toContain("s1");
     expect(told.filter((x) => /new time/.test(x))).toEqual([]);
+  });
+});
+
+describe("what the net waits for in a healthy order", () => {
+  const now = Date.parse("2026-12-24T23:19:00Z");
+  const held = (p: object, more: object[] = []) => ORDER_KINDS[
+    "social-order"]!.held({ step: "paid", answerHours: null, pieces: [
+    { id: "p3", status: "held", ...p }, ...more] } as never, now);
+  const script = (status: string, more = {}) => ({ check: "script",
+    scripting: { status, openedAt: "2026-12-24T23:00:00Z", ...more } });
+  it("a script with the client is the client's turn", () => {
+    expect(held(script("open"))).toEqual({ stuck: [],
+      client: "2026-12-24T23:00:00Z" });
+  });
+  it("a passed piece waits its turn behind a change being made", () => {
+    expect(held({ check: "passed" }, [{ id: "p2", status: "revising" }])
+      .stuck).not.toContain("p3");
   });
 });
