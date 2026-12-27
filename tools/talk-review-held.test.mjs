@@ -46,10 +46,11 @@ for (const how of ['dir', 'job and root']) {
     const got = await run();
     assert.ok(got.content, 'held though both now confirm');
     assert.deepEqual(rows(), []);
-    // no second ruling: what is asked at that step is the two seats of a
-    // "stands", once each
-    const atRule = calls.filter((c) => c.step === 'rule');
-    assert.deepEqual(atRule.filter((c) => !lifting(String(c.task))), []);
-    assert.equal(atRule.length, 2);
+    // no second ruling: the two seats of a "stands" are asked at their own
+    // step, once each
+    assert.deepEqual(calls.filter((c) => c.step === 'rule'), []);
+    const lifts = calls.filter((c) => c.step === 'lift');
+    assert.equal(lifts.length, 2);
+    assert.ok(lifts.every((c) => lifting(String(c.task))));
   });
 }
