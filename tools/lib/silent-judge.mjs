@@ -6,6 +6,7 @@
 import { fileHeld, rowGone } from './held-file.mjs';
 import { heldRow } from './held-row.mjs';
 import { openRows } from './held-rows.mjs';
+import { silentRow } from './silent-row.mjs';
 import { readOrderFile, writeOrderFile } from './hand-edit.mjs';
 import { dueAfter } from './talk-due.mjs';
 
@@ -64,8 +65,8 @@ export async function askJudge(q, ask) {
     keep(file, matter, { since, n: (state?.n ?? 0) + 1 });
     const why = `${what} is held: the seat gave no answer (${e.message}); `
       + 'the clock asks again, and the order goes on once it answers';
-    fileHeld(file, heldRow({ order: job, matter, seat, why, clock: true,
-      open: true, at: new Date().toISOString() }));
+    fileHeld(file, silentRow(heldRow({ order: job, matter, seat, why,
+      at: new Date().toISOString() })));
     return { silent: why };
   }
 }
