@@ -7,6 +7,7 @@ import path from 'node:path';
 import { test } from 'node:test';
 import './lib/ts-load.mjs';
 import { REPAIRS } from './lib/build-match-step.mjs';
+import { unseenIn } from './lib/seen-text.mjs';
 import { builder, page, put, read, run, seat, world }
   from './lib/build-match-testkit.mjs';
 
@@ -36,7 +37,7 @@ const rows = (w) => (read(w.file).approvals ?? [])
 test('a missing word is a finding the builder repairs, no hold', async () => {
   const w = approved();
   const told = [];
-  const r = await run(w, { ask: seat(['match']) },
+  const r = await run(w, { ask: seat(['match']), seen: unseenIn },
     saying(w, told, () => HEAD));
   assert.equal(r.ok, true, r.message);
   assert.equal(told.length, 1);
@@ -49,7 +50,7 @@ test('never repaired: held after the repairs, not on the first look',
   async () => {
     const w = approved();
     const told = [];
-    const r = await run(w, { ask: seat(['match']) },
+    const r = await run(w, { ask: seat(['match']), seen: unseenIn },
       saying(w, told, (n) => `Warm bread ${n}`));
     assert.equal(r.ok, false);
     assert.ok(told.length >= REPAIRS, `${told.length} repairs`);

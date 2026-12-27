@@ -88,15 +88,19 @@ export async function unseenIn(dir, wanted) {
   try {
     const browser = await scene.lockedBrowser({ allowLocal: true });
     try {
-      const blank = await browser.browser.newPage();
-      const out = new Set();
-      for (const [page, headlines] of Object.entries(wanted)) {
-        for (const size of ['desktop', 'phone']) {
-          for (const h of await missingAt(scene, browser, blank,
-            `${site.origin}/${page}`, size, headlines)) out.add(h);
+      // one load for each page and width, every headline of it read there;
+      // the two widths at once
+      const of = async (size) => {
+        const blank = await browser.browser.newPage();
+        const out = [];
+        for (const [page, headlines] of Object.entries(wanted)) {
+          out.push(...await missingAt(scene, browser, blank,
+            `${site.origin}/${page}`, size, headlines));
         }
-      }
-      return [...out];
+        return out;
+      };
+      const both = await Promise.all(['desktop', 'phone'].map(of));
+      return [...new Set(both.flat())];
     } finally { await browser.close(); }
   } finally { await site.close(); }
 }

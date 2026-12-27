@@ -8,6 +8,7 @@ import './lib/ts-load.mjs';
 import { put, read, run, seat, TIGHTER, world }
   from './lib/build-match-testkit.mjs';
 import { missingWords } from './lib/build-words.mjs';
+import { unseenIn } from './lib/seen-text.mjs';
 import { cardFiles, cardPickRecord } from './lib/card-pick.mjs';
 
 /** A world whose preview `c-1` was approved with `headline`. */
@@ -263,8 +264,8 @@ test('both seats call other words taste: "stands" lifts nothing, one row',
     const ask = seat(['differs'], [], true, TIGHTER);
     const still = { maker: async () => ({ ok: false, code: 'failed',
       message: 'refused' }), flow: {} };
-    assert.notEqual((await run(w, { ask }, still)).ok, true);
-    await run(w, { ask }, still);
+    assert.notEqual((await run(w, { ask, seen: unseenIn }, still)).ok, true);
+    await run(w, { ask, seen: unseenIn }, still);
     const held = (read(w.file).approvals ?? [])
       .filter((r) => r.kind === 'held');
     assert.equal(held.length, 1, JSON.stringify(held));

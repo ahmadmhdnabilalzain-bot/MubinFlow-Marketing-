@@ -9,6 +9,7 @@ import path from 'node:path';
 import './lib/ts-load.mjs';
 import './lib/open-hold-for-tests.mjs';
 import { buildMatchStep } from './lib/build-match-step.mjs';
+import { onFile, shown } from './lib/words-testkit.mjs';
 import { owedRuling, withRuling } from './lib/build-talk.mjs';
 import { fileSha } from './lib/build-folder.mjs';
 import { config, stepAsk } from './lib/gen-loop-testkit.mjs';
@@ -33,7 +34,8 @@ async function handed(off = []) {
   put(path.join(dir, 'build', 'index.html'), '<h1>build 1</h1>');
   const file = put(path.join(dir, 'order.json'), JSON.stringify({
     orderId: 'o-1', client: 'demo', records: [{ artifact: 'website-build',
-      buildDir: 'build', finished: 'a' }], keptPreviews: [{ concept: 'c-1',
+      buildDir: 'build', finished: 'a' },
+      onFile(dir)], keptPreviews: [{ concept: 'c-1',
       image, sha256: fileSha(image) }] }));
   const seen = [];
   let n = 1;
@@ -64,7 +66,7 @@ async function handed(off = []) {
   for (let i = 0; i < 4; i += 1) {
     await buildMatchStep({ file, jobNumber: 'J1', flow, maker,
       deps: { jobsRoot: dir, loop: config(false), ask,
-        capture: (_f, to) => put(to, 'shot') } });
+        seen: shown, capture: (_f, to) => put(to, 'shot') } });
     if (over) put(path.join(dir, 'build', 'index.html'), '<h1>other</h1>');
     over = false;
   }

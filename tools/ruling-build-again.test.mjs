@@ -7,6 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import './lib/open-hold-for-tests.mjs';
 import { buildMatchStep } from './lib/build-match-step.mjs';
+import { onFile, shown } from './lib/words-testkit.mjs';
 import { fileSha } from './lib/build-folder.mjs';
 import { config } from './lib/gen-loop-testkit.mjs';
 import { had, ruled } from './lib/had-testkit.mjs';
@@ -41,7 +42,8 @@ function world(plan, may = () => {}) {
   put(path.join(dir, 'build', 'index.html'), '<h1>build 1</h1>');
   const file = put(path.join(dir, 'order.json'), JSON.stringify({
     orderId: 'o-1', client: 'demo', records: [{ artifact: 'website-build',
-      buildDir: 'build', finished: 'a' }], keptPreviews: [{ concept: 'c-1',
+      buildDir: 'build', finished: 'a' },
+      onFile(dir)], keptPreviews: [{ concept: 'c-1',
       image: picture, sha256: fileSha(picture) }] }));
   const asked = [];
   const maker = async (q) => {
@@ -68,7 +70,7 @@ function world(plan, may = () => {}) {
         if (deciding()) ruledOnWork.push(ruledTask(q.task));
         return { model: 'claude-opus-5-6', costUsd: 0, text: said(q) };
       }, loop: config(false),
-      capture: (from, to) => put(to, 'shot') } });
+      seen: shown, capture: (from, to) => put(to, 'shot') } });
   const rows = () => (read(file).approvals ?? []).filter((r) =>
     r.kind === 'held');
   return { step, asked, rows, ruledOnWork };

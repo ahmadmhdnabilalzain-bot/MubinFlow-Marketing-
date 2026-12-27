@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { buildOf } from './build-folder.mjs';
+import { approvedPictures } from './build-match.mjs';
 import { cardFiles } from './card-pick.mjs';
 import { pickedIdOf } from './concept-set.mjs';
 import { headlinesOf, previewOf } from './preview-flow.mjs';
@@ -27,7 +28,7 @@ function cardWords(file, id) {
 }
 
 /** The headlines approved for `concept`: the picked card's, else those of
- * its preview, English and Arabic apart. None on file: none. */
+ * its preview, English and Arabic apart. */
 export function approvedWords(order, concept, file) {
   const card = pickedIdOf(order);
   if (card) return cardWords(file, card);
@@ -41,13 +42,17 @@ const ARABIC = /\p{Script=Arabic}/u;
 
 /** The first headline approved for `concept` that its home page (Arabic
  * words: the Arabic one, where the build has it) does not show at both
- * widths; undefined where all show, or none is approved. Throws where no
- * page can be read: that is no answer, and never a pass. */
+ * widths; undefined where all show, or no design is approved. Throws where
+ * no page can be read, or an approved design has no words on file: that is
+ * no answer, and never a pass. */
 export async function missingWords(order, file,
   { concept = list(order.buildMatch).at(-1)?.concept,
     read = unseenIn } = {}) {
   const words = approvedWords(order, concept, file);
-  if (!words.length) return undefined;
+  if (!words.length) {
+    if (!approvedPictures(order).length) return undefined;
+    throw new Error('no approved headline is on file for the approved design');
+  }
   const build = buildOf(order, file);
   if (!build) throw new Error('the order has no built page');
   const dir = path.resolve(path.dirname(file), build.dir);
