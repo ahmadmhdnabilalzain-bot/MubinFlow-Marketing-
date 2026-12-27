@@ -104,7 +104,7 @@ export async function world(jobOf = (o: string) =>
   };
   /** A row of any kind, raised and answered by the Account Manager. */
   const answerRow = async (kind: Kind, subject: string,
-    more: object = {}) => {
+    more: object = {}, goOn = true) => {
     const at = h.time.iso();
     const made = await h.ports.store.create(CLIENT, "alarm", { client: CLIENT,
       kind, subject, ...more, raisedAt: at, answerBy: at, figures: "x",
@@ -114,7 +114,8 @@ export async function world(jobOf = (o: string) =>
     const got = await marketingAnswerAlarm(h.ports.store, CLIENT, kind,
       subject, h.time.iso(), "account-manager",
       { kind: "action", words: "looked at it",
-        ...(subject.startsWith("list ") ? { goOn: true as const } : {}) });
+        ...(goOn && /^(list|run) /.test(subject)
+          ? { goOn: true as const } : {}) });
     if (!got.ok) throw new Error(got.why);
   };
   /** The number of a job opened for the order. */

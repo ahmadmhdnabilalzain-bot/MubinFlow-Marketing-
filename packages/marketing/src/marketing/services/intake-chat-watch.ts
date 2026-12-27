@@ -121,5 +121,6 @@ export function marketingSafeRoadRow(store: MarketingStore,
   const name = marketingChatRowName(st);
   return marketingHeldAlarm(store, st.client, name, "your chat with us",
     marketingShown(`${name}: a person has this chat. Why: ${road.reason}. `
-      + `The client wrote: ${said ?? ""}`, 400), road.at, "chat");
+      + `The client wrote: ${said ?? ""}`, 400), road.at, "chat", undefined,
+    undefined, undefined, undefined, st.order);
 }

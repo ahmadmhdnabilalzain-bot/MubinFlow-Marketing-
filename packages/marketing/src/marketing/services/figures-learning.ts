@@ -110,6 +110,33 @@ export const marketingDeclaredRow = (subject: string) =>
 /** A piece held for a part that was never made: goOn makes it again. */
 const partRow = (subject: string) => / part-missing\//.test(subject);
 
+/** Keeps `words` on an open row, by whom and when; nothing else moves. */
+export async function marketingNoteAlarm(store: MarketingStoreOps,
+  client: string, kind: MarketingAlarmKind, subject: string, at: string,
+  by: "account-manager" | "operations-manager", words: string):
+  Promise<{ ok: false; why: string; noted?: true }> {
+  const got = await store.get(client, "alarm",
+    marketingAlarmKey({ kind, subject }));
+  if (!got.ok || got.record.closedAt !== undefined) {
+    return { ok: false, why: "no open alarm" };
+  }
+  if (words.length > ANSWER_HELD) {
+    return { ok: false, why: `an answer is ${ANSWER_HELD} characters or `
+      + "less; nothing was recorded" };
+  }
+  const w = await store.replace(client, "alarm", { ...got.record,
+    noted: [...got.record.noted ?? [], { by, at, words }] }, got.version);
+  return w.ok ? { ok: false, why: NOT_BOUGHT, noted: true }
+    : { ok: false, why: "the alarm changed" };
+}
+
+/** A job folder's row holds work, and so does an order's row unless it is
+ * known to buy nothing: only `goOn` releases either. */
+export const marketingNeedsGoOn = (a: Pick<MarketingAlarm,
+  "subject" | "byWords">) => a.subject.startsWith("list ")
+  || (a.subject.startsWith("run ") && !marketingDeclaredRow(a.subject)
+    && !a.byWords);
+
 /** Records an answer on an alarm: once, but for a declared reply. */
 export async function marketingAnswerAlarm(store: MarketingStoreOps,
   client: string, kind: MarketingAlarmKind, subject: string, at: string,
@@ -117,7 +144,9 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
   a: { kind: "action" | "reason"; words: string;
     reply?: MarketingAlarmReply | undefined; settled?: true | undefined;
     goOn?: true | undefined }):
-  Promise<{ ok: true } | { ok: false; why: string }> {
+  /** `noted`: the words are kept on the open row and nothing else moved;
+   * a caller in a transaction commits, not refuses. */
+  Promise<{ ok: true } | { ok: false; why: string; noted?: true }> {
   const key = marketingAlarmKey({ kind, subject });
   const got = await store.get(client, "alarm", key);
   if (!got.ok) return { ok: false, why: "no such alarm" };
@@ -134,10 +163,7 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
   const { settled, goOn, ...answer } = a;
   const maker = got.record.subject.startsWith("maker ");
   const two = marketingHeldByTwo(got.record.subject);
-  // a job folder's row holds work too, and so does an order's row unless
-  // it is known to buy nothing: only `goOn` releases either
-  const listed = subject.startsWith("list ") || (subject.startsWith("run ")
-    && !declared && !got.record.byWords);
+  const listed = marketingNeedsGoOn(got.record);
   const part = partRow(got.record.subject);
   if (goOn && (!(two || listed || part) || settled)) {
     return { ok: false, why: "goOn is for a held row, and not with "
@@ -148,7 +174,8 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     const w = await store.replace(client, "alarm", { ...got.record,
       noted: [...got.record.noted ?? [], { by, at, words: a.words }] },
     got.version);
-    return { ok: false, why: w.ok ? NOT_BOUGHT : "the alarm changed" };
+    return w.ok ? { ok: false, why: NOT_BOUGHT, noted: true }
+      : { ok: false, why: "the alarm changed" };
   }
   // noted only would leave the work held with nothing to prompt anyone
   if (two && !goOn && !settled) {

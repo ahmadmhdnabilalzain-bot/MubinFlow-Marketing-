@@ -22,7 +22,7 @@ export async function tellNotStarted(h: ProdHost, client: string,
   const at = h.time.iso();
   const stood = await marketingStandingRow(h.ports.store, client, {
     subject, what: named, head: `${named} is PAID and not started:`,
-    why: words }, at);
+    why: words, order }, at);
   if (stood === "failed") throw new Error(`no row for ${named}`);
   if (stood === "rests") return;
   await h.ports.notify.put(client, { to: { kind: "operator" },

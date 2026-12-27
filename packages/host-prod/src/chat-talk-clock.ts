@@ -34,7 +34,8 @@ async function run(h: ProdHost, client: string, dir: string,
       // the row's name is the talk's id: a later note raises no second
       `run ${row.order} ${row.matter}${stuck ? ` held ${again}` : ""}`,
       `client ${client}`,
-      `client ${client}: ${row.why}`, row.at, "run");
+      `client ${client}: ${row.why}`, row.at, "run", undefined, undefined,
+      undefined, undefined, row.order);
   }
 }
 
