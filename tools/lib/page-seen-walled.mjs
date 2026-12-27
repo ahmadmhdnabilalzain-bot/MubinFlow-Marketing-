@@ -46,8 +46,10 @@ function source() {
     .join('\n');
 }
 
-// a frame on a page of the build, or one whose address was not let through
-const ownPage = (at) => /^(https?|chrome-error):/.test(at.documentURL ?? '');
+// a frame on a page of the build (looked at as that page), or one whose
+// address was not let through; a drawing or other file it shows is neither
+const ownPage = (at) => /^chrome-error:|^https?:[^?#]*(\/|\.html?)([?#]|$)/i
+  .test(at.documentURL ?? '');
 
 /** [{ kind, tag, source }] of what of the page cannot be tried. */
 export async function walled(page) {

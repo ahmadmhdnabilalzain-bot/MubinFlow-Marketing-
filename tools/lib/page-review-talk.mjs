@@ -5,7 +5,7 @@
 import { liftSeat } from './talk-seats.mjs';
 import { keptRefused } from './lift-gate.mjs';
 import { keepRefusal, refusedAgain } from './sent-back.mjs';
-import { buildRecordOf } from './build-folder.mjs';
+import { buildRecordOf, folderSha } from './build-folder.mjs';
 import path from 'node:path';
 import { folderWork } from './ruling-case.mjs';
 import { batchesOf, untriedNote } from './page-met-shown.mjs';
@@ -79,7 +79,7 @@ async function looked({ file, looks = new Map(), deps }, dir) {
   const seen = await looks.get(dir);
   if (!seen.cannot) return { ...seen, dir };
   // a person's go-on for this build: judged with what could be seen
-  if (readOrder(file).pageGoOn?.dir !== dir) {
+  if (readOrder(file).pageGoOn?.print !== folderSha(dir)) {
     throw new CannotSay(seen.cannot);
   }
   return { views: {}, unshown: [], ...seen, cannot: undefined,

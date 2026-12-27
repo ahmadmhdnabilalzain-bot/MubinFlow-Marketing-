@@ -6,7 +6,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { buildRecordOf } from './build-folder.mjs';
+import { buildRecordOf, folderSha } from './build-folder.mjs';
 import { fileHeld, rowGone } from './held-file.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
@@ -63,9 +63,10 @@ export function wakeMet(file, matter) {
   if (wait?.matter === matter) keepWait(file, { ...wait, woken: true });
   // the row of a build that "cannot be said": one press, for that build
   const build = /^page-review:.*:seen$/.test(matter) && buildRecordOf(order);
+  // by what its files hold: the maker builds into the same folder
   if (build) {
-    keep(file, { pageGoOn: { dir: path.resolve(path.dirname(file),
-      build.rec.buildDir) } });
+    keep(file, { pageGoOn: { print: folderSha(path.resolve(
+      path.dirname(file), build.rec.buildDir)) } });
   }
 }
 

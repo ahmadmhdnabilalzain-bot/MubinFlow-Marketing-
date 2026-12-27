@@ -88,3 +88,37 @@ test('held "cannot say": one press goes on, for that build only',
     assert.equal((await step()).ok, false, 'went on unasked');
     assert.equal(rows(file).length, 1);
   });
+
+test('a rebuild in the same folder is a new build: asked again', async () => {
+  const { file, seats } = build('');
+  const step = async () => {
+    const ctx = contextFor(file, 9, seats);
+    ctx.deps.seen = async () => ({ cannot: 'a page would not open' });
+    return pageReviewStep(ctx);
+  };
+  assert.equal((await step()).ok, false);
+  await releaseRow(file, 'C-1-J1', { matter: rows(file)[0].matter,
+    words: 'Go on.', by: 'account-manager' });
+  assert.deepEqual(await step(), { ok: true });
+  // the maker always builds into the same folder
+  fs.appendFileSync(path.join(path.dirname(file), 'build', 'index.html'),
+    '<p>Rebuilt.</p>');
+  const o = read(file);
+  o.records.push({ artifact: 'website-build', kind: 'make',
+    buildDir: 'build' });
+  fs.writeFileSync(file, JSON.stringify(o));
+  assert.equal((await step()).ok, false, 'went on unasked');
+  assert.equal(rows(file).length, 1);
+});
+
+test('a drawing of the site in a frame that reacts is named', async () => {
+  const { file, asks, seats } = build(
+    '<iframe src="map.svg" width="200" height="80"></iframe>');
+  fs.writeFileSync(path.join(path.dirname(file), 'build', 'map.svg'),
+    '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="80">'
+    + '<style>a:hover{fill:#fff}</style><a href="#x"><text y="20">Branch'
+    + '</text></a></svg>');
+  assert.deepEqual((await run(file, 9, seats)).done, { ok: true });
+  assert.match(tasks(asks), /were not tried by the tool/);
+  assert.match(tasks(asks), /a frame in [^\n]*iframe[\s\S]*Branch/);
+});
