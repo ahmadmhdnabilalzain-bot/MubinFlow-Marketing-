@@ -41,7 +41,9 @@ test('after a second read the maker says what it did', async () => {
 
 test('a maker who says nothing has not answered', async () => {
   const talks = [];
-  await assert.rejects(run({ talks,
-    ask: answering(seats({ [CD]: [back, ok] }), '') }), /gave no words/);
+  const got = await run({ talks,
+    ask: answering(seats({ [CD]: [back, ok] }), '') });
+  assert.equal(got.status, 'held');
+  assert.equal(got.records.filter((x) => x.kind === 'held').length, 1);
   assert.deepEqual(answers(talks, 'approval-return'), []);
 });
