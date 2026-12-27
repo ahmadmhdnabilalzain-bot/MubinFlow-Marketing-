@@ -9,6 +9,7 @@ import {
 import { rulesOf } from "./silence";
 import { isSocialClosed } from "./social-order-close";
 import { deliveryHold } from "./talk-hold";
+import { heldBack } from "./social-whole";
 import {
   answerOf, heardAt, keepStory, lineFor, previewOf, save, show, shownKey,
   slots, storyOf, tell, tellShown, type Ctx, type Kept,
@@ -234,6 +235,10 @@ async function deliverAll(c: Ctx): Promise<JobResult> {
     && deliveredFault(c.rec.pieces, c.rec.mix);
   if (other) return { ok: false, code: "failed",
     message: `the order is held for our team: ${other}` };
+  // the delivery door itself: a film never leaves without its video
+  const short = heldBack(c.rec.pieces);
+  if (short) return { ok: false, code: "failed",
+    message: `the order is held for our team: ${short}` };
   const r = await c.p.deliver(c.client, c.order,
     [...c.rec.pieces, ...c.rec.stories ?? []], c.at);
   if (!r.ok) return { ok: false, code: "failed", message: r.message };

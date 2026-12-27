@@ -17,6 +17,9 @@ const make = (id: string, kind: SocialPiece["kind"]): SocialPiece => ({
   caption: { en: `Fresh ${id}`, ar: `طازج ${id}` }, files: [`${id}.mp4`],
   // a reel is a motion film as the studio records one
   ...(kind === "reel" ? { film: { file: `${id}.mp4`, uses: {} } } : {}),
+  // a carousel records the frames drawn and has a file for each
+  ...(kind === "carousel" ? { design: { slides: 2 },
+    files: [`${id}.png`, `${id}-2.png`] } : {}),
   standIn: false });
 
 type Row = { id: string; kind: string; status: string;

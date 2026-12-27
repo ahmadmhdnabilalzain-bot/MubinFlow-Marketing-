@@ -1,7 +1,7 @@
 // Which launch step an order's built site is due for (W-GO-LIVE). Only
 // where the host has a staging account set; without it an order goes on
 // as before. Read from the order file alone.
-import { buildRecordOf } from './build-folder.mjs';
+import { approvalStands, buildRecordOf } from './build-folder.mjs';
 import { matchDue } from './build-match.mjs';
 
 export const STAGING = 'site-staging';
@@ -33,7 +33,9 @@ export function launchDue(order, orderFile, env = process.env) {
   // a switch stopped part way is settled whatever else has changed since
   if (unsettled(order)) return LIVE;
   const build = buildRecordOf(order);
-  if (!build || (!order.approved && matchDue(order, orderFile))) return null;
+  if (!build || (!approvalStands(order) && matchDue(order, orderFile))) {
+    return null;
+  }
   const at = order.siteLaunch ?? {};
   if (at.staging?.stamp !== build.stamp) return STAGING;
   // the host the client gave access to; without one, their Cloudflare
