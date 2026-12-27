@@ -29,7 +29,11 @@ const walked = (ask) => async (c) => {
 
 async function run(review, rule, { ctx, dir } = scratch(ends())) {
   const d = deps(entries(), { review, ...(rule ? { rule } : {}) });
-  d.ask = counted(walked(d.ask));
+  const stub = walked(d.ask);
+  d.ask = counted(async (q) => {
+    const two = lifting(q.task);
+    return two ? { text: two, costUsd: 0 } : stub(q);
+  });
   const got = await interactionStep(ctx, d);
   const doc = JSON.parse(fs.readFileSync(
     `${dir}/docs/interaction-plan.json`, 'utf8'));
