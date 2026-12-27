@@ -9,7 +9,8 @@ import { tempDir } from './lib/cards-test-kit.mjs';
 import { clearly } from './lib/approval-asks.mjs';
 import { openRows } from './lib/held-rows.mjs';
 import { answered, command } from './lib/paid-answers.mjs';
-import { heardFrom, isSilence, noAnswer } from './lib/seat-silence.mjs';
+import { accountFault, heardFrom, isSilence, noAnswer }
+  from './lib/seat-silence.mjs';
 import { askJudge, clockDue } from './lib/silent-judge.mjs';
 import { releaseRow } from './lib/talk-release.mjs';
 import { withUsage } from './lib/usage.mjs';
@@ -84,6 +85,52 @@ for (const [form, made] of Object.entries(FORMS)) {
     assert.equal(openRows(file, 'INT-s').length, e.held ? 0 : 1);
   });
 }
+
+/** A silence, then refusals, each asked when the order's clock says. */
+async function refusedAfter(file, times) {
+  await ask(file, noAnswer('nothing came'));
+  for (let i = 0; i < times; i += 1) {
+    clockDue(file, 'm:s');
+    await assert.rejects(ask(file, new Error('prompt is too long')));
+  }
+  return openRows(file, 'INT-s');
+}
+
+test('a refusal after a silence leaves the piece its one open row',
+  async () => {
+    const rows = await refusedAfter(order(), 1);
+    assert.equal(rows.length, 1);
+    assert.equal(rows[0].clock, true, 'two more tries are the clock\'s');
+  });
+
+test('the third refusal leaves the row to a person, who asks again',
+  async () => {
+    const file = order();
+    const rows = await refusedAfter(file, 3);
+    assert.equal(rows.length, 1);
+    assert.equal(rows[0].clock, undefined, 'no clock asks a refusal');
+    let asked = 0;
+    const count = () => askJudge({ file, job: 'INT-s', matter: 'm:s',
+      seat: 'web-developer', what: 'website-build' }, async () => {
+      asked += 1;
+      return 'made';
+    });
+    assert.ok((await count()).silent);
+    assert.equal(asked, 0, 'nothing is asked while a person holds it');
+    await releaseRow(file, 'INT-s', { matter: 'm:s', words: 'Go on.',
+      by: 'account-manager' });
+    assert.deepEqual(await count(), { got: 'made' });
+    assert.deepEqual(openRows(file, 'INT-s'), []);
+  });
+
+test('a refused key takes the row, so the job runner tells the team',
+  async () => {
+    const file = order();
+    await ask(file, noAnswer('nothing came'));
+    clockDue(file, 'm:s');
+    await assert.rejects(ask(file, accountFault('401')));
+    assert.deepEqual(openRows(file, 'INT-s'), []);
+  });
 
 test('the clock releases in a folder with no order file', async () => {
   const file = path.join(tempDir('silent-none-'), 'order.json');

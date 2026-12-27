@@ -320,6 +320,8 @@ function refsLost(order, file, deps) {
 /** No comparison came of the tries: held, and the Account Manager told. */
 function uncompared({ file, jobNumber }, stamp) {
   const why = `the build could not be compared in ${COMPARES} tries`;
+  // given up for good: that is the one row from here
+  rowGone(file, `${BAR}:silent:`);
   fileHeld(file, { order: jobNumber, matter: `${BAR}:compare:${stamp}`,
     seat: 'creative-director',
     why: `${BAR} is held: ${why}; a new build is compared anew` });
