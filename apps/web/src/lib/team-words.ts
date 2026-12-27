@@ -177,6 +177,7 @@ export const REFUSED: Record<string, L> = {
   refused: held("That answer is not taken for this row."),
   noted: held("Your words are noted. The row stays open."),
   "no-words": held("Write your reason first."),
+  "no-date": held("Choose the date first."),
   unfit: held("The line for the client holds a word of ours. Put it in "
     + "their words."),
   failed: l("That was not saved. Try again.", "لم يُحفظ. أعيدوا المحاولة."),

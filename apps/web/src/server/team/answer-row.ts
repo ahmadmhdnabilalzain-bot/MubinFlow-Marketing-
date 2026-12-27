@@ -19,7 +19,7 @@ export type RowPress = { client: string; subject: string; press: string;
   /** The row's round as it was shown. */
   round?: number };
 export type Answered = { is: "ok" | "noted" | "refused" | "moved"
-  | "no-words"
+  | "no-words" | "no-date"
   | "unfit" | "failed";
   /** The tool's own reason for a refusal. */
   why?: string };
@@ -28,6 +28,7 @@ export async function answerRow(seat: Seat, p: RowPress):
   Promise<Answered> {
   if (!isTeamSeat(seat)) return { is: "refused" };
   if (!p.words.trim()) return { is: "no-words" };
+  if (p.press === "date" && !p.date) return { is: "no-date" };
   const theirs = p.forClient?.trim() ?? "";
   // a word of ours never reaches a client
   if (theirs && marketingReasonUnfit(theirs)) return { is: "unfit" };

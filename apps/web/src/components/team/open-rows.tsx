@@ -5,6 +5,7 @@ import type { OpenRow } from "../../server/team/open-rows";
 import type { Refusal } from "../../server/team/refusal";
 import { answer } from "../../app/team/queue/actions";
 import { Button, Card, Input } from "../app";
+import { NoEnterForm } from "./no-enter-form";
 
 export function OpenRows({ all, lang, client, refusal }:
   { all: OpenRow[] | null; lang: Lang; client: string;
@@ -46,9 +47,9 @@ export function OpenRows({ all, lang, client, refusal }:
 function RowAnswer({ row, lang, typed }:
   { row: OpenRow; lang: Lang; typed: string }) {
   if (row.presses.length === 0) return null;
-  return <form action={answer} className="mt-3 flex flex-wrap gap-2">
-    {/* Enter presses a form's first button, and one here buys: a disabled
-        one first means Enter presses nothing */}
+  return <NoEnterForm action={answer} className="mt-3 flex flex-wrap gap-2">
+    {/* without scripts too: a disabled first button means Enter presses
+        nothing in a text field */}
     <button type="submit" disabled hidden aria-hidden />
     <input type="hidden" name="client" value={row.client} />
     <input type="hidden" name="subject" value={row.subject} />
@@ -72,5 +73,5 @@ function RowAnswer({ row, lang, typed }:
         : PRESSES[b.press], lang)}
       {b.paid ? ` (${say(WORDS.buysOnce, lang)})` : ""}
     </Button>)}
-  </form>;
+  </NoEnterForm>;
 }
