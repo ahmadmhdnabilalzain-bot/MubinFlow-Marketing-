@@ -28,7 +28,6 @@
  "card-preview-takes": "reads through card-preview-read",
  "card-preview-talk": "not fed: inline reading or no verdict",
  "card-prompt-write": "not fed: inline reading or no verdict",
- "cards-drop-talk": "not fed: inline reading or no verdict",
  "claude-ask": "passes a channel on; judges nothing",
  "client-flow-commands": "a translator: no verdict",
  "client-memory-hooks": "not fed: inline reading or no verdict",

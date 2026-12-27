@@ -5,12 +5,11 @@ export const TAKE_ASK = 'The manager ruled on your piece, and you follow '
   + '{"takes": true or false, "words": "what you are changing, or why you '
   + 'will not"}.';
 
+import { aloneOf } from './strict-answer.mjs';
 /** The maker's report on the ruled work; no readable one is no work. */
 export function workOf(reply) {
-  try {
-    const o = JSON.parse(/\{[\s\S]*\}/.exec(String(reply))[0]);
-    return { takes: o.takes === true, words: String(o.words ?? '').trim() };
-  } catch {
-    return { takes: false, words: String(reply ?? '').trim() };
-  }
+  const o = aloneOf(String(reply));
+  return o ? { takes: o.takes === true,
+    words: String(o.words ?? '').trim() }
+    : { takes: false, words: String(reply ?? '').trim() };
 }

@@ -8,6 +8,7 @@ import { orderAsk } from './order-context.mjs';
 import { assertSees, isVisual } from './seat-eyes.mjs';
 import { modelOfSeat } from './talk-say.mjs';
 import { RULE_ASK, HAVE_ASK } from './talks.mjs';
+import { aloneOf } from './strict-answer.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ['judge:strategy'];
@@ -80,10 +81,11 @@ export function taskOf(i, doc) {
     + `${seen || 'none'}${whom(i)}\n\n${form}`;
 }
 
+/** The seat's one object, said alone: an approval quoted is none. */
 export function parseAnswer(text) {
-  const m = /\{[\s\S]*\}/.exec(text);
-  if (!m) throw new Error('approval seat: no JSON in the answer');
-  return JSON.parse(m[0]);
+  const got = aloneOf(text);
+  if (!got) throw new Error('approval seat: no JSON object in the answer');
+  return got;
 }
 
 // a consult's moves are its own talk; the rest return to the maker

@@ -26,7 +26,7 @@
 // as it stands, holding the work, and a later run goes on. Where the
 // answer is itself a later act, `answer` is left out.
 import { asTalk, setKeepable } from './paid-held.mjs';
-import { objectOf, settledOf } from './strict-answer.mjs';
+import { aloneOf, objectOf, settledOf } from './strict-answer.mjs';
 import { fromList, homed, homeOf, atHome } from './talk-home.mjs';
 import { rowClosed, talkRow } from './talk-row.mjs';
 import fs from 'node:fs';
@@ -158,11 +158,7 @@ export function ruleOf(reply) {
  * the decision. null where the manager said nothing. */
 export function takeBackOf(reply) {
   let o = reply;
-  if (typeof reply === 'string') {
-    try { o = JSON.parse(/\{[\s\S]*\}/.exec(reply)[0]); } catch {
-      return null;
-    }
-  }
+  if (typeof reply === 'string') o = aloneOf(reply);
   return worded(o?.words)
     ? { takeBack: o.takeBack === true, words: o.words.trim() } : null;
 }

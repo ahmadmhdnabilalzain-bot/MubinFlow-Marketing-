@@ -7,7 +7,7 @@ import { goesOn, ruledText, waits } from './talk-state.mjs';
 import { orderText } from './ruled-order.mjs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
-import { settledOf } from './strict-answer.mjs';
+import { aloneOf, settledOf } from './strict-answer.mjs';
 import { meteredAsk } from './people-read.mjs';
 import { modelOfAgent } from './seat-model.mjs';
 import { agentSeat, askedTwice, doorSeats, filedAs, settleSoFar, spokeOf,
@@ -50,7 +50,7 @@ export const CLASS = `In the same object give "taste": ${TASTE_IS}`;
 const lookOf = (text) => {
   const v = verdictOf(text);
   return { believed: v.settled, words: v.words,
-    taste: JSON.parse(/\{[\s\S]*\}/.exec(text)[0]).taste === true };
+    taste: aloneOf(text)?.taste === true };
 };
 const refusal = (t) => t.turns.findLast((x) => x.kind === 'again'
   || x.kind === 'ask')?.text ?? t.question;

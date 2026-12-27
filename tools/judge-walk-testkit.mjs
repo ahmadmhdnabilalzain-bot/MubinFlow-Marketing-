@@ -15,6 +15,22 @@ const returns = (name, fn, ...rest) => thrown(async (text) => {
 });
 
 export const READ = {
+  // a seat's decision said among other words is none
+  'approval-seats': thrown(async (t) =>
+    (await lib('approval-seats')).parseAnswer(t).verdict === 'approve'),
+  'cards-drop-talk': thrown(async (t) =>
+    (await lib('cards-drop-talk')).agreeOf(t) === true),
+  'talk-take': thrown(async (t) =>
+    (await lib('talk-take')).workOf(t).takes),
+  'talks-take-back': thrown(async (t) =>
+    (await lib('talks')).takeBackOf(t)?.takeBack === true),
+  'card-talk-step': thrown(async (t) => {
+    const { talkReply } = await lib('card-talk-step');
+    const { TALK_FORM } = await lib('gen-loop-talk');
+    return talkReply({ task: TALK_FORM.rule }, t) === true;
+  }),
+  'set-marks': thrown(async (t) => (await lib('set-marks'))
+    .passedOf('--- draft p1 ---\nx\nPrompt: A loaf', t).length > 0),
   // an opener's "settled" ends a talk
   'settled-said': thrown(async (t) =>
     (await lib('strict-answer')).settledOf(t) !== null),
@@ -132,6 +148,12 @@ const BLIND = [
 export const QUOTED = [...BLIND, ...BLIND.map((q) => (g) => q(signed(g)))];
 
 export const GOOD = {
+  'approval-seats': say({ verdict: 'approve', reasons: ['Clear.'] }),
+  'cards-drop-talk': say({ agrees: true, words: 'I agree.' }),
+  'talk-take': say({ takes: true, words: 'Done.' }),
+  'talks-take-back': say({ takeBack: true, words: 'I take it back.' }),
+  'card-talk-step': say({ stands: true, words: 'It stands.' }),
+  'set-marks': say({ findings: [], notes: [] }),
   'settled-said': say({ settled: true, words: 'I go on.' }),
   'talks-keepable': say({ settled: true, words: 'I go on.' }),
   'change-picture': say({ asks: 'pictures', pictures: ['hero.png'] }),

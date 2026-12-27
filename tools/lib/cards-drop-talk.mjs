@@ -10,6 +10,7 @@ import { dataOf } from './talk-say.mjs';
 import { askerCheck, checked, receipt } from './talk-seat.mjs';
 import { doorSeats } from './talk-seats.mjs';
 import { HAVE_ASK, haveOf, LATER, settle } from './talks.mjs';
+import { aloneOf } from './strict-answer.mjs';
 import { withUsage } from './usage.mjs';
 import { holds } from './talk-say.mjs';
 
@@ -44,11 +45,9 @@ const readAsk = (answer, agrees) => `${agrees
 
 /** Whether the writer's own reply agrees; null where it does not say. */
 export function agreeOf(text) {
-  try {
-    const o = JSON.parse(/\{[\s\S]*\}/.exec(String(text))[0]);
-    return typeof o.agrees === 'boolean' && String(o.words ?? '').trim()
-      ? o.agrees : null;
-  } catch { return null; }
+  const o = aloneOf(String(text));
+  return typeof o?.agrees === 'boolean' && String(o.words ?? '').trim()
+    ? o.agrees : null;
 }
 
 const metered = (d) => (role, q) => withUsage({ job: d.job,
