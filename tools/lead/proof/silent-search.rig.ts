@@ -24,6 +24,8 @@ const SEAT = process.env["SEAT"] ?? "none";
 const HOW = process.env["HOW"] ?? "unreachable";
 const CLOSE = process.env["CLOSE"] ?? "nobody"; // goon | page
 const DAYS = Number(process.env["DAYS"] ?? 40);
+const RESTART = Number(process.env["RESTART"] ?? 0); // the day, or none
+const FINE = Boolean(process.env["FINE"]); // 10-minute runs, days 1 and 2
 const DARK = Number(process.env["DARK"] ?? 5); // days of silence
 const DAY = 86_400_000, H = 3_600_000;
 const out: string[] = [];
@@ -116,9 +118,12 @@ it("search order with one seat silent", async () => {
       .replace(/\s+/g, " ")}`);
     return answer(m);
   });
-  useSpawn((cmd: string, args: string[]) => mute
-    ? mutely(HOW, args[args.indexOf("--model") + 1]!)
-    : answering(cmd, args));
+  useSpawn((cmd: string, args: string[]) => {
+    if (!mute) return answering(cmd, args);
+    // what is really sent to a silent seat, and when
+    asked.push(Date.now());
+    return mutely(HOW, args[args.indexOf("--model") + 1]!);
+  });
   const { useQuietLimit } = await import(
     "../../../tools/lib/seat-silence.mjs");
   const jobs = fs.mkdtempSync(path.join(os.tmpdir(), "silent-jobs-"));
@@ -128,7 +133,9 @@ it("search order with one seat silent", async () => {
   // the model door waits by the machine's own time: it moves with ours
   vi.useFakeTimers({ toFake: ["Date"] });
   vi.setSystemTime(Date.UTC(2026, 11, 27, 8));
-  const h = await host(await freshDb(), { now: clock });
+  const db = await freshDb();
+  let h = await host(db, { now: clock });
+  const asked: number[] = [];
   const real = await askOf(env, { service: "seo-geo" });
   if (!real) throw new Error("the model door did not open");
   const silent = (role: string) => role === SEAT && day >= 1
@@ -155,11 +162,17 @@ it("search order with one seat silent", async () => {
     } finally { mute = false; }
   };
   const local = await site();
-  const w = await wiringOf(h, env);
-  w.search = { ...w.search!, ...searchWiring({ ask, rules: searchRules(),
-    store: h.ports.store, out: env.MARKETING_SEARCH_OUT!, gapMs: 0,
-    now: h.time.iso, allowLocal: true }) };
-  const records = pgRecords(h.db, h.time.iso);
+  /** The runner as a process starts it; nothing of it outlives a restart
+   * but the database and the files. */
+  const boot = async () => {
+    const w = await wiringOf(h, env);
+    w.search = { ...w.search!, ...searchWiring({ ask, rules: searchRules(),
+      store: h.ports.store, out: env.MARKETING_SEARCH_OUT!, gapMs: 0,
+      now: h.time.iso, allowLocal: true }) };
+    return { w, records: pgRecords(h.db, h.time.iso),
+      steps: runnerSteps(h, w, "runner") };
+  };
+  let { w, records, steps } = await boot();
   const id = "S-1";
   const at = h.time.iso();
   await h.ports.store.create("operator-own", "client-number", { client:
@@ -172,20 +185,26 @@ it("search order with one seat silent", async () => {
     ["payment", "evt-1"]] as const) {
     await recordSearchStep(records, CLIENT, id, step, proof);
   }
-  const steps = runnerSteps(h, w, "runner");
   const order = async () => (await records.get<any>("search-order",
     `${CLIENT}/${id}`))!;
   const faults = new Set<string>();
-  let delivered = 0, seen = 0;
+  let delivered = 0, seen = 0, items = 0;
   for (day = 1; day <= DAYS; day++) {
-    for (let t = 0; t < 3; t++) {
+    if (day === RESTART) {
+      h = await host(db, { now: clock });
+      ({ w, records, steps } = await boot());
+      say("  restarted");
+    }
+    const fine = FINE && day <= 2;
+    const [runs, gap] = fine ? [144, H / 6] : [3, H];
+    for (let t = 0; t < runs; t++) {
       for (const s of steps) {
         try { await s.run(); } catch (e) {
           faults.add(`${s.id}: ${String((e as Error).message).slice(0, 90)}`);
         }
       }
-      clock.add(H);
-      vi.setSystemTime(Date.now() + H);
+      clock.add(gap);
+      vi.setSystemTime(Date.now() + gap);
     }
     const now = await order();
     if (now.done.includes("preview") && !now.done.includes(
@@ -216,16 +235,21 @@ it("search order with one seat silent", async () => {
       + `paid-calls=${spawns} open-rows=${rows.length} `
       + rows.map((r: any) => r.kind).join(","));
     for (const l of lines) say(`  client: ${l}`);
+    items = Math.max(items, rows.filter((r: any) =>
+      !/client-not-told/.test(r.kind)).length);
     if (process.env["SHOW"]) {
       const o: any = await order();
       say(`  quiet=${JSON.stringify(o.quiet)} asking=${o.asking?.state} ${
         JSON.stringify(o.asking?.turns?.slice(-3))}`);
     }
-    clock.add(DAY - 3 * H);
-    vi.setSystemTime(Date.now() + DAY - 3 * H);
+    clock.add(DAY - runs * gap);
+    vi.setSystemTime(Date.now() + DAY - runs * gap);
   }
   say(`RESULT seat=${SEAT} how=${HOW} close=${CLOSE} delivered=${
     delivered || "never"} paid-calls=${spawns}`);
+  say(`ITEMS ${items}`);
+  say(`ASKS ${asked.slice(0, 9).map((t) => Math.round((t - asked[0]!)
+    / 60_000)).join(" ")}`);
   const end = await order();
   say(`DONE ${end.done.join(",")}`);
   say(`CLOSED ${Boolean(end.closed)} log: ${end.log.filter((l: string) =>

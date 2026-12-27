@@ -46,7 +46,10 @@ function read(text) {
     if (said) lines.push([day, said]);
   }
   const done = /^DONE (.*)$/m.exec(text)[1].split(',');
-  return { delivered: last[1], paid: Number(last[2]), rows, lines, done };
+  const items = Number(/^ITEMS (\d+)$/m.exec(text)[1]);
+  const asks = /^ASKS ?(.*)$/m.exec(text)[1];
+  return { delivered: last[1], paid: Number(last[2]), rows, lines, done,
+    items, asks };
 }
 
 /** "1x1 2x39": open rows, days running at each count. */
@@ -68,14 +71,15 @@ for (const [seat, returns] of SEATS) {
       const base = clean[returns];
       const lost = base.done.filter((s) => !r.done.includes(s));
       const bad = [r.delivered === 'never' ? 'not delivered' : '',
+        r.items > 1 ? `${r.items} items open at once` : '',
         lost.length ? `never done: ${lost.join(' ')}` : '',
         r.paid < base.paid ? `${base.paid - r.paid} answers never got` : '',
         r.paid > base.paid ? `bought ${r.paid - base.paid} more` : '']
         .filter(Boolean);
       failed += bad.length ? 1 : 0;
       table.push(`${seat} | ${how} | ${close} | day ${r.delivered} | ${
-        r.paid} (clean ${base.paid}) | ${runs(r.rows)} | ${
-        bad.join('; ') || 'ok'}`);
+        r.paid} (clean ${base.paid}) | items ${r.items} | asked at ${
+        r.asks} | ${bad.join('; ') || 'ok'}`);
       console.log(table.at(-1));
     }
   }
