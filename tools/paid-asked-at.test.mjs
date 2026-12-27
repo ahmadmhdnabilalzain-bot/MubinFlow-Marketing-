@@ -25,3 +25,20 @@ test('a record under its own label is found by the take that asked',
     assert.equal(askedAt('job:picture:2'), true);
     assert.equal(askedAt('job:picture:3'), false);
   });
+
+test('a place is matched whole: not a part of another name', async () => {
+  process.env.MARKETING_PAID_JOBS = fs.mkdtempSync(path.join(os.tmpdir(),
+    'asked-at-'));
+  await atPlace('j1:step:ab', () => ask('c3', 'x'));
+  await atPlace('j1:step:11', () => ask('d4', 'y'));
+  assert.equal(askedAt('j1:step:a'), false);
+  assert.equal(askedAt('j1:step:1'), false);
+  assert.equal(askedAt('j1:step:ab'), true);
+});
+
+test('a record that cannot be read is not "nothing": it stops', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'asked-at-'));
+  process.env.MARKETING_PAID_JOBS = dir;
+  fs.writeFileSync(path.join(dir, 'ee.json'), '{"at":');
+  assert.throws(() => askedAt('j1:step:1'), /cannot be read/);
+});
