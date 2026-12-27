@@ -12,6 +12,8 @@ import { writerGate } from './lib/arabic-talk.mjs';
 import { had, lifting, ruled } from './lib/had-testkit.mjs';
 import { handOverProblems, runHandOvers } from './lib/hand-over.mjs';
 import { openRows } from './lib/held-rows.mjs';
+import { confirmArabic } from './lib/site-arabic-confirm.mjs';
+import { confirmEdits } from './lib/site-legal-talk.mjs';
 import { releaseRow } from './lib/talk-release.mjs';
 import { directorSignOff } from './lib/visual-flow-records.mjs';
 
@@ -93,8 +95,76 @@ function gateRoad() {
   return road;
 }
 
+function siteRoad() {
+  const dir = temp();
+  const file = path.join(dir, 'order.json');
+  fs.writeFileSync(file, `{"orderId":"o1","jobNumber":"${JOB}"}\n`);
+  const road = { file, asked: [], made: [], clean: false, ar: 'عرض' };
+  const id = 'pages.0.text.ar.body';
+  const seat = async ({ step, task }) => {
+    road.asked.push(step);
+    if (step.startsWith('arabic-talk-mend')) road.made.push(task);
+    const lift = lifting(task, 'text-arabic');
+    if (lift) return lift;
+    if (step.startsWith('arabic-talk-confirm')) {
+      return JSON.stringify(road.clean
+        ? { settled: true, words: 'Meant.', open: [] }
+        : { settled: false, words: FINDING, open: [{ id, why: FINDING }] });
+    }
+    if (step.startsWith('arabic-talk-rule')) return ruled('Let it stand.');
+    if (step.startsWith('arabic-talk-have')) return had('I have it.');
+    if (step.startsWith('arabic-talk-mend')) {
+      return JSON.stringify({ lines: [{ id, ar: 'نص' }] });
+    }
+    return step.startsWith('gloss') ? JSON.stringify(
+      { glosses: [{ key: 'home', gloss: 'Offer' }] }) : '{}';
+  };
+  const ctx = { order: {}, seat, file, jobNumber: JOB,
+    pageGate: async (lines) => ({ approved: true, lines }),
+    cacheDir: path.join(dir, 'cache') };
+  road.run = () => confirmArabic(ctx, { languages: ['en', 'ar'] },
+    { pages: [{ path: '/', heading: 'Home',
+      text: { en: { body: 'Offer' }, ar: { body: road.ar } } }] })
+    .then(() => true, () => false);
+  road.change = () => { road.ar = 'عرض جديد'; road.clean = true; };
+  return road;
+}
+
+function legalRoad() {
+  const dir = temp();
+  const file = path.join(dir, 'order.json');
+  fs.writeFileSync(file, `{"orderId":"o1","jobNumber":"${JOB}"}\n`);
+  const road = { file, asked: [], made: [], clean: false,
+    to: 'يحفظ بياناتكم' };
+  const seat = async ({ step, task }) => {
+    road.asked.push(step);
+    const lift = lifting(task, 'law-platform');
+    if (lift) return lift;
+    if (step === 'talk-legal-read') {
+      return JSON.stringify({ verdicts: JSON.parse(task).map(({ id }) => ({
+        id, settled: road.clean, words: road.clean ? 'Taken.' : FINDING })) });
+    }
+    if (step === 'talk-rule') return ruled('Let it stand.');
+    if (step.startsWith('talk-have')) return had('I have it.');
+    road.made.push(task);
+    return JSON.stringify({ to: road.to });
+  };
+  const ctx = { seat, file, jobNumber: JOB, cacheDir: dir };
+  // the order as the step keeps it: read, used and written back
+  road.run = async () => {
+    ctx.order = read(file);
+    const out = await confirmEdits(ctx, {}, [{ page: 'terms', language: 'ar',
+      from: 'نص', to: road.to }], () => true).then(() => true, () => false);
+    fs.writeFileSync(file, JSON.stringify({ ...read(file), ...ctx.order }));
+    return out;
+  };
+  road.change = () => { road.to = 'يحفظ بياناتكم دائما'; road.clean = true; };
+  return road;
+}
+
 for (const [name, build] of [['hand-over of the copy', handOverRoad],
-  ['the Arabic gate', gateRoad]]) {
+  ['the Arabic gate', gateRoad], ['the site copy', siteRoad],
+  ['the legal edit', legalRoad]]) {
   test(`released for real: ${name}`, async () => {
     const road = build();
     assert.equal(await road.run(), false, 'held at first');
