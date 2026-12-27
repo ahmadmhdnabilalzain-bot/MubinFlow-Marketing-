@@ -33,6 +33,8 @@ export type MarketingView = {
   hold?: "no-plan" | "paused"; scope: MarketingServiceId[];
   /** The set-up records are not there yet: talks run, nothing planned. */
   setupMissing?: boolean;
+  /** With work on file, so a record of theirs is gone. */
+  setupLost?: boolean;
   /** True once the client has entered a budget: only then is the scope
    * the services bought, and an assessment of the rest is not made. */
   scopeKnown?: boolean;
@@ -192,16 +194,20 @@ async function preload(ops: MarketingStoreOps, client: string,
   return over;
 }
 
-/** Still in set-up: a client who signed up themselves, who has paid or
- * has never been worked for. Any other record not there was lost. */
-async function inSetUp(ops: MarketingStoreOps, client: string,
-  orders: readonly string[], documents: number): Promise<boolean> {
+/** Why records are not there: a client who signed up and was never worked
+ * for is in set-up; with work on file they were lost. False: neither. */
+async function without(ops: MarketingStoreOps, client: string,
+  orders: number, docs: readonly Doc[]):
+  Promise<"set-up" | "lost" | false> {
   const account = await ops.get(client, "signup-account", client);
-  if (!account.ok && orders.length === 0) return false;
-  if (orders.includes("paid")) return true;
+  if (!account.ok && orders === 0) return false;
   const tasks = await ops.list(client, "task");
-  return documents === 0 && tasks.ok && tasks.records.every((t) =>
-    ["consult", "escalation"].includes(t.record.artifact));
+  if (!tasks.ok) return false;
+  // the brief is the chat's own, filed before any set-up
+  const worked = docs.some((d) => d.envelope.artifact !== "client-brief")
+    || tasks.records.some((t) =>
+      !["consult", "escalation"].includes(t.record.artifact));
+  return worked ? "lost" : "set-up";
 }
 
 /** A client whose set-up is not done: no plan is made for them, and what
@@ -238,12 +244,15 @@ export async function marketingReadView(ports: MarketingFactsPorts,
   // the switch is the system's own: gone by itself, it was lost
   if ([st, pr, own[3]!].some((x) => !x.ok)
     && own.every((x) => x.ok || x.code === "not-found")
-    && standing.ok && docs.ok && book.ok
-    && await inSetUp(ops, client, book.records.map((x) => x.record.state),
-      docs.records.length)) {
-    return marketingOk({ view: bareView(client, period, day.date,
-      docs.records.map((r) => r.record), book.records.map((x) => x.record),
-      standing.records.map((r) => r.record)) });
+    && standing.ok && docs.ok && book.ok) {
+    const filed = docs.records.map((r) => r.record);
+    const why = await without(ops, client, book.records.length, filed);
+    if (why) {
+      return marketingOk({ view: { ...bareView(client, period, day.date,
+        filed, book.records.map((x) => x.record),
+        standing.records.map((r) => r.record)),
+      ...(why === "lost" ? { setupLost: true } : {}) } });
+    }
   }
   if (!sw.ok || !st.ok || !pr.ok || !standing.ok || !docs.ok) {
     return no("a record of the client");

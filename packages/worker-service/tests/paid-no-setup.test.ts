@@ -64,4 +64,30 @@ describe("paid, and no set-up", () => {
     expect(tick.walks).toBe(1);
     expect(tick.ran).toBeGreaterThan(0);
   });
+
+  it.each(["profile", "content-choice"])(
+    "says a worked client's %s is gone, and tells the team", async (kind) => {
+      const w = await world();
+      await addClient(w.p, NEW);
+      await w.put(NEW, "task" as never, {
+        ...marketingFixture("task" as never) as object, client: NEW,
+        state: "done" });
+      const store = w.p.ports.store;
+      const many = store.many, get = store.get.bind(store);
+      store.many = undefined as never;
+      store.get = ((c: string, k: never, key: string) => k === kind
+        ? Promise.resolve({ ok: false, code: "not-found", message: "gone" })
+        : get(c, k, key)) as never;
+      const told: (string | null)[] = [];
+      const s = createService({ records: memoryRecords(), host: {
+        ...pilotHost(w.p),
+        unreadable: async (c: string, why: string | null) => {
+          if (c === NEW) told.push(why);
+        } } });
+      await s.tick();
+      store.many = many;
+      store.get = get as never;
+      expect((await w.rows()).map((r) => r.subject)).toContain(`lost ${NEW}`);
+      expect(told).toContain("records of the client are gone");
+    });
 });

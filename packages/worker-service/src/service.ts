@@ -195,7 +195,9 @@ export function createService(o: ServiceOptions) {
     await host.collect?.(client, period);
     let r = await readWork(host.ports, client, period);
     // an alert that cannot be filed never stops the client's turn
-    await host.unreadable?.(client, r.ok ? null : r.message)
+    // a lost record is told to the team, though its talks go on
+    await host.unreadable?.(client, !r.ok ? r.message : r.work.view.setupLost
+      ? "records of the client are gone" : null)
       .catch((x) => log(`${client}: ${String(x)}`));
     if (!r.ok) {
       await reads.lost(client, r.message, now.at);

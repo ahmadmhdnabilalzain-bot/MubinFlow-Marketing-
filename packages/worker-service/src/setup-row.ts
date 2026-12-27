@@ -1,5 +1,5 @@
-// A client who paid and has not done the set-up: one row says exactly
-// that, and closes by itself once the records are there.
+// A client without their records: paid and not set up yet, or set up and
+// a record gone. One row says which, and closes by itself.
 import {
   marketingHeldAlarm, marketingHeldOver, type MarketingStore,
   type MarketingView,
@@ -7,12 +7,15 @@ import {
 
 export async function setupRow(store: MarketingStore, client: string,
   view: MarketingView, at: string): Promise<void> {
-  const subject = `setup ${client}`;
-  if (!view.setupMissing) {
-    await marketingHeldOver(store, client, subject, "the set-up is done", at);
-  } else if (view.orders.some((o) => o.paid)) {
-    await marketingHeldAlarm(store, client, subject, "your set-up",
-      "The set-up is missing: this client has paid, and no month is "
-      + "planned until it is done.", at, "run");
+  const rows = [[`setup ${client}`, "The set-up is missing: this client has "
+    + "paid, and no month is planned until it is done.",
+  !view.setupLost && !!view.setupMissing && view.orders.some((o) => o.paid)],
+  [`lost ${client}`, "Records of this client are gone: nothing is planned "
+    + "until they are restored.", !!view.setupLost]] as const;
+  for (const [subject, text, holds] of rows) {
+    if (holds) {
+      await marketingHeldAlarm(store, client, subject, "your set-up", text,
+        at, "run");
+    } else await marketingHeldOver(store, client, subject, "resolved", at);
   }
 }
