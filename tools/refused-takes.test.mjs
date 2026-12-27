@@ -7,38 +7,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { fakeFal, submits } from './lib/paid-kill-fal.mjs';
-import { seed } from './lib/paid-kill-roads.mjs';
-import { pictureOrStandIn } from './lib/social-pictures.mjs';
-import { refusingSeat } from './lib/refusing-seat-testkit.mjs';
-import { coverTalk, freeTalk } from './lib/social-talk-free.mjs';
-import { config } from './lib/gen-loop-testkit.mjs';
 import { openRows } from './lib/held-rows.mjs';
-import { jobDir } from './lib/usage.mjs';
-
-const JOB = 'INT-kill';
-
+import { JOB, orderAt } from './lib/refused-order-testkit.mjs';
 function order() {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'refused-'));
-  Object.assign(process.env, { FAL_KEY: 'stand-in', MF_JOBS_ROOT: root,
-    MARKETING_PAID_JOBS: path.join(root, 'paid'), ORDER_DIR: root });
-  seed(root, JOB);
-  const log = path.join(root, 'fal.log');
-  const seller = fakeFal(log);
-  globalThis.fetch = async (url, o = {}) => {
-    const g = await seller({ url: String(url), method: o.method ?? 'GET' });
-    return new Response(g.body, { status: g.status, headers: g.headers });
-  };
-  const dir = jobDir(root, JOB);
-  const seat = refusingSeat(root, JOB);
-  const make = (id) => pictureOrStandIn({ prompt: `A loaf for ${id}`,
-    job: JOB, piece: `${id} cover`, dir, ratio: '4:5',
-    ask: seat, config: config(false),
-    read: async () => ({ people: false, under21: false, why: '' }),
-    look: async () => ({ ok: true }) });
-  return { root, dir, make, sends: () => submits(log),
-    cover: (id) => coverTalk({ folder: dir, job: JOB, id }),
-    press: (id) => freeTalk({ folder: dir, job: JOB, id }) };
+  return orderAt(fs.mkdtempSync(path.join(os.tmpdir(), 'refused-')));
 }
 
 test('refused every time: two takes, one more a go-on', async () => {
