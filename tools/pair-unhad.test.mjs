@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { lifting } from './lib/had-testkit.mjs';
 import { pairTalk, stopIfRuled } from './lib/pair-talk.mjs';
 import { rowAfter, verdictProblems } from './lib/interface-beat.mjs';
 import { held2 } from './lib/logo-rows.mjs';
@@ -23,6 +24,9 @@ async function ruled(t, quiet) {
     : (process.env.MF_JOBS_ROOT = jobs)));
   fs.writeFileSync(file, '{}');
   const say = async (agent, c) => {
+    // the two seats of a "stands": both call each sentence taste
+    const marks = lifting(c.task);
+    if (marks) return marks;
     if (c.task.startsWith('Rule on')) {
       return '{"stands": true, "words": "It goes on as it stands."}';
     }

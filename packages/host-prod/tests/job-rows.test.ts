@@ -267,7 +267,8 @@ describe("a social piece's row, and the answer to it", () => {
     const said = await marketingAnswerAlarm(h.ports.store, CLIENT,
       "talk-held", alarm!.subject, h.time.iso(), "account-manager",
       { ...answer });
-    expect(said).toEqual({ ok: false, why: "Nothing was bought. The piece "
+    expect(said).toEqual({ ok: false, noted: true,
+      why: "Nothing was bought. The piece "
       + "is still waiting: release it, or change the work." });
     const [after] = await open(root, h);
     expect([after!.closedAt, after!.answer]).toEqual([undefined, undefined]);

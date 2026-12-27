@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { managerOf, readerOf, sayAs, talksOf } from './site-talk.mjs';
 import { askerCheck } from './talk-seat.mjs';
 import { replaced } from './talk-state.mjs';
+import { bare, holding } from './same-words.mjs';
 import { renewPlace } from './sent-back.mjs';
 import { onNewWork, Refused } from './talk-ruling.mjs';
 import { settle, talkProblems } from './talks.mjs';
@@ -61,10 +62,21 @@ function onRuling(ctx, f, c, id, check) {
   return onNewWork(now, async (order, t) => {
     const to = await redone(ctx, f, { ...c, to: now() },
       { words: order, turn: t.turns.length }, check);
-    if (to === now() || !await taken(ctx, f, t, to)) return undefined;
+    // the refused words respaced by their maker are no new work
+    if (bare(to) === bare(now()) || !await taken(ctx, f, t, to)) {
+      return undefined;
+    }
     made = to;
     return to;
   });
+}
+
+/** `c`, or, where it says a held wording again, that wording itself. */
+function asRefused(talks, c) {
+  const page = `website-copy:legal:${c.page}:`;
+  const held = talks.find((t) => t.id.startsWith(page) && holding([t])
+    && bare(lastAnswer(t)) === bare(c.to));
+  return held ? { ...c, to: lastAnswer(held) } : c;
 }
 
 /** `base`'s talk to run: a replaced one is never taken up again, so words
@@ -80,8 +92,9 @@ function latest(talks, base) {
  * is the rule the sentence is held to. */
 export async function confirmEdits(ctx, f, changes, check) {
   const talks = talksOf(ctx);
-  const rows = changes.map((c) => ({ c, id: c.language === 'ar' ? latest(talks,
-    `website-copy:legal:${c.page}:${hash(`${c.from}|${c.to}`)}`) : null }));
+  const rows = changes.map((x) => asRefused(talks, x)).map((c) => ({ c,
+    id: c.language === 'ar' ? latest(talks,
+      `website-copy:legal:${c.page}:${hash(`${c.from}|${c.to}`)}`) : null }));
   const ids = new Set(rows.map((r) => r.id).filter(Boolean));
   // the whole of each talk's settings: one taken up again may wait for
   // the ruling or for what the ruling asks
