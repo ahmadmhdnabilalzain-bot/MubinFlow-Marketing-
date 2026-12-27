@@ -77,14 +77,6 @@ export const NODES = [
   n('hosting', 'Client names the hosting provider', { step: 'hosting',
     codeAgents: ['step:hosting-answer', 'step:connection'],
     reqs: ['hosting-ask', 'hosting-connect'] }),
-  d('guide-have', 'Guide for this provider?', { col: 1,
-    codeAgents: ['step:guide'],
-    reqs: ['guide-have'] }),
-  n('guide-build', 'Guide built from the provider\'s help pages, ' +
-    'checked, kept', { beside: 'guide-have',
-    codeAgents: ['guide-drafter', 'guide-checker'], reqs: ['guide-build'] }),
-  n('host-guide', 'The provider\'s guide and its steps, with pictures, sent', {
-    col: 1, codeAgents: ['step:guide'], reqs: ['host-guide'] }),
   d('host-ok', 'Records and site right?', { col: 1,
     makers: ['website-launch'], reqs: ['host-verify'] }),
   n('host-check', 'Live check of the site', { artifacts: ['qa-report'],
@@ -163,15 +155,10 @@ export const EDGES = [
   e('shortlist', 'pick'), e('pick', 'motion-choice'),
   e('motion-choice', 'details'),
   e('details', 'build'), e('build', 'hosting'),
-  e('hosting', 'guide-have', 'next', { label: 'today: until then',
-    reqs: ['guide-have'] }),
-  e('guide-have', 'host-guide', 'yes', { label: 'yes: send it',
-    reqs: ['guide-have'] }),
-  e('guide-have', 'guide-build', 'no', { label: 'no guide yet',
-    reqs: ['guide-build'] }),
-  e('guide-build', 'host-guide', 'next'), e('host-guide', 'host-ok'),
-  e('host-ok', 'host-guide', 'loop', { label: 'wrong: the client is ' +
-    'told what to fix', reqs: ['verify-loop'] }),
+  // the client gets the files (5ei); "Done" then reads their domain
+  e('hosting', 'host-ok', 'next', { label: 'the zip, then \'Done\'' }),
+  e('host-ok', 'hosting', 'loop', { label: 'not live yet: the client ' +
+    'is told, and checks again', reqs: ['verify-loop'] }),
   e('host-ok', 'host-check', 'yes', { label: 'yes', reqs: ['host-verify'] }),
   // we hold no access to a client's host, so no grant follows (4rz)
   e('host-check', 'changes'),

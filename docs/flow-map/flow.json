@@ -2631,8 +2631,8 @@
       "order": 14,
       "id": "hosting",
       "title": "Where the site is hosted is asked and connected",
-      "inCode": false,
-      "status": "partial",
+      "inCode": true,
+      "status": "proven",
       "actors": [
         "client"
       ],
@@ -2694,122 +2694,6 @@
                 "connect-paths.test.ts"
               ],
               "label": "packages/site-deploy/src/connect.ts connectPath",
-              "problems": []
-            }
-          ]
-        },
-        {
-          "id": "guide-have",
-          "ledger": "4mb",
-          "text": [
-            "the provider is found from the domain's name",
-            "servers and the route and steps are chosen for",
-            "it"
-          ],
-          "proven": true,
-          "probes": [
-            {
-              "file": "packages/domain-connect/src/discover.ts",
-              "fn": "marketingDiscover",
-              "test": "packages/domain-connect/tests/discover.test.ts",
-              "label": [
-                "packages/domain-connect/src/discover.ts",
-                "marketingDiscover"
-              ],
-              "problems": []
-            },
-            {
-              "file": "packages/domain-connect/src/guide.ts",
-              "fn": "marketingGuideByNameServers",
-              "test": "packages/domain-connect/tests/guide.test.ts",
-              "label": [
-                "packages/domain-connect/src/guide.ts",
-                "marketingGuideByNameServers"
-              ],
-              "problems": []
-            },
-            {
-              "file": "packages/domain-connect/src/route.ts",
-              "fn": "marketingRoute",
-              "test": "packages/domain-connect/tests/route.test.ts",
-              "label": [
-                "packages/domain-connect/src/route.ts",
-                "marketingRoute"
-              ],
-              "problems": []
-            }
-          ]
-        },
-        {
-          "id": "guide-build",
-          "ledger": "4mb",
-          "text": [
-            "a provider with no guide gets one task to build",
-            "it from its help pages, checked, and the checked",
-            "guides are kept"
-          ],
-          "proven": false,
-          "probes": [
-            {
-              "file": "packages/domain-connect/src/guide-task.ts",
-              "fn": "marketingNeedGuide",
-              "test": [
-                "packages/domain-connect/tests/",
-                "guide-build.test.ts"
-              ],
-              "says": "opens one task",
-              "label": [
-                "packages/domain-connect/src/guide-task.ts",
-                "marketingNeedGuide"
-              ],
-              "problems": [
-                [
-                  "packages/domain-connect/src/guide-task.ts",
-                  "marketingNeedGuide: no code of the flow calls",
-                  "it, only tests"
-                ]
-              ]
-            },
-            {
-              "file": "packages/domain-connect/src/guide-task.ts",
-              "fn": "marketingKeptGuides",
-              "test": [
-                "packages/domain-connect/tests/",
-                "guide-build.test.ts"
-              ],
-              "label": [
-                "packages/domain-connect/src/guide-task.ts",
-                "marketingKeptGuides"
-              ],
-              "problems": []
-            }
-          ],
-          "gap": [
-            "a provider with no guide gets one task to build",
-            "it from its help pages, checked, and the checked",
-            "guides are kept: packages/domain-connect/src/",
-            "guide-task.ts marketingNeedGuide: no code of the",
-            "flow calls it, only tests"
-          ]
-        },
-        {
-          "id": "host-guide",
-          "ledger": "4mb",
-          "text": [
-            "until providers approve us, the client gets that",
-            "provider's guide (English and Arabic, their",
-            "exact records, a picture per step)"
-          ],
-          "proven": true,
-          "probes": [
-            {
-              "file": "packages/domain-connect/src/guide.ts",
-              "fn": "marketingSetupGuide",
-              "test": "packages/domain-connect/tests/guide.test.ts",
-              "label": [
-                "packages/domain-connect/src/guide.ts",
-                "marketingSetupGuide"
-              ],
               "problems": []
             }
           ]
@@ -4931,170 +4815,6 @@
         ]
       },
       {
-        "id": "guide-have",
-        "kind": "decision",
-        "label": "Guide for this provider?",
-        "col": 1,
-        "actors": [],
-        "artifacts": [],
-        "agents": [
-          {
-            "role": "web-developer",
-            "model": "claude-sonnet-5-6"
-          }
-        ],
-        "state": "proven",
-        "proof": [
-          {
-            "id": "guide-have",
-            "ledger": "4mb",
-            "text": [
-              "the provider is found from the domain's name",
-              "servers and the route and steps are chosen for",
-              "it"
-            ],
-            "proven": true,
-            "probes": [
-              {
-                "label": [
-                  "packages/domain-connect/src/discover.ts",
-                  "marketingDiscover"
-                ],
-                "test": "packages/domain-connect/tests/discover.test.ts",
-                "problems": []
-              },
-              {
-                "label": [
-                  "packages/domain-connect/src/guide.ts",
-                  "marketingGuideByNameServers"
-                ],
-                "test": "packages/domain-connect/tests/guide.test.ts",
-                "problems": []
-              },
-              {
-                "label": [
-                  "packages/domain-connect/src/route.ts",
-                  "marketingRoute"
-                ],
-                "test": "packages/domain-connect/tests/route.test.ts",
-                "problems": []
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "guide-build",
-        "kind": "step",
-        "label": [
-          "Guide built from the provider's help pages,",
-          "checked, kept"
-        ],
-        "beside": "guide-have",
-        "actors": [],
-        "artifacts": [],
-        "agents": [
-          {
-            "role": "quality-reviewer",
-            "model": "claude-opus-5-6"
-          },
-          {
-            "role": "web-developer",
-            "model": "claude-sonnet-5-6"
-          }
-        ],
-        "state": "missing",
-        "proof": [
-          {
-            "id": "guide-build",
-            "ledger": "4mb",
-            "text": [
-              "a provider with no guide gets one task to build",
-              "it from its help pages, checked, and the checked",
-              "guides are kept"
-            ],
-            "proven": false,
-            "probes": [
-              {
-                "label": [
-                  "packages/domain-connect/src/guide-task.ts",
-                  "marketingNeedGuide"
-                ],
-                "test": [
-                  "packages/domain-connect/tests/",
-                  "guide-build.test.ts"
-                ],
-                "problems": [
-                  [
-                    "packages/domain-connect/src/guide-task.ts",
-                    "marketingNeedGuide: no code of the flow calls",
-                    "it, only tests"
-                  ]
-                ]
-              },
-              {
-                "label": [
-                  "packages/domain-connect/src/guide-task.ts",
-                  "marketingKeptGuides"
-                ],
-                "test": [
-                  "packages/domain-connect/tests/",
-                  "guide-build.test.ts"
-                ],
-                "problems": []
-              }
-            ],
-            "gap": [
-              "a provider with no guide gets one task to build",
-              "it from its help pages, checked, and the checked",
-              "guides are kept: packages/domain-connect/src/",
-              "guide-task.ts marketingNeedGuide: no code of the",
-              "flow calls it, only tests"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "host-guide",
-        "kind": "step",
-        "label": [
-          "The provider's guide and its steps, with",
-          "pictures, sent"
-        ],
-        "col": 1,
-        "actors": [],
-        "artifacts": [],
-        "agents": [
-          {
-            "role": "web-developer",
-            "model": "claude-sonnet-5-6"
-          }
-        ],
-        "state": "proven",
-        "proof": [
-          {
-            "id": "host-guide",
-            "ledger": "4mb",
-            "text": [
-              "until providers approve us, the client gets that",
-              "provider's guide (English and Arabic, their",
-              "exact records, a picture per step)"
-            ],
-            "proven": true,
-            "probes": [
-              {
-                "label": [
-                  "packages/domain-connect/src/guide.ts",
-                  "marketingSetupGuide"
-                ],
-                "test": "packages/domain-connect/tests/guide.test.ts",
-                "problems": []
-              }
-            ]
-          }
-        ]
-      },
-      {
         "id": "host-ok",
         "kind": "decision",
         "label": "Records and site right?",
@@ -6385,178 +6105,20 @@
       },
       {
         "from": "hosting",
-        "to": "guide-have",
-        "kind": "next",
-        "label": "today: until then",
-        "reqs": [
-          "guide-have"
-        ],
-        "proof": [
-          {
-            "id": "guide-have",
-            "ledger": "4mb",
-            "text": [
-              "the provider is found from the domain's name",
-              "servers and the route and steps are chosen for",
-              "it"
-            ],
-            "proven": true,
-            "probes": [
-              {
-                "label": [
-                  "packages/domain-connect/src/discover.ts",
-                  "marketingDiscover"
-                ],
-                "test": "packages/domain-connect/tests/discover.test.ts",
-                "problems": []
-              },
-              {
-                "label": [
-                  "packages/domain-connect/src/guide.ts",
-                  "marketingGuideByNameServers"
-                ],
-                "test": "packages/domain-connect/tests/guide.test.ts",
-                "problems": []
-              },
-              {
-                "label": [
-                  "packages/domain-connect/src/route.ts",
-                  "marketingRoute"
-                ],
-                "test": "packages/domain-connect/tests/route.test.ts",
-                "problems": []
-              }
-            ]
-          }
-        ],
-        "state": "proven"
-      },
-      {
-        "from": "guide-have",
-        "to": "host-guide",
-        "kind": "yes",
-        "label": "yes: send it",
-        "reqs": [
-          "guide-have"
-        ],
-        "proof": [
-          {
-            "id": "guide-have",
-            "ledger": "4mb",
-            "text": [
-              "the provider is found from the domain's name",
-              "servers and the route and steps are chosen for",
-              "it"
-            ],
-            "proven": true,
-            "probes": [
-              {
-                "label": [
-                  "packages/domain-connect/src/discover.ts",
-                  "marketingDiscover"
-                ],
-                "test": "packages/domain-connect/tests/discover.test.ts",
-                "problems": []
-              },
-              {
-                "label": [
-                  "packages/domain-connect/src/guide.ts",
-                  "marketingGuideByNameServers"
-                ],
-                "test": "packages/domain-connect/tests/guide.test.ts",
-                "problems": []
-              },
-              {
-                "label": [
-                  "packages/domain-connect/src/route.ts",
-                  "marketingRoute"
-                ],
-                "test": "packages/domain-connect/tests/route.test.ts",
-                "problems": []
-              }
-            ]
-          }
-        ],
-        "state": "proven"
-      },
-      {
-        "from": "guide-have",
-        "to": "guide-build",
-        "kind": "no",
-        "label": "no guide yet",
-        "reqs": [
-          "guide-build"
-        ],
-        "proof": [
-          {
-            "id": "guide-build",
-            "ledger": "4mb",
-            "text": [
-              "a provider with no guide gets one task to build",
-              "it from its help pages, checked, and the checked",
-              "guides are kept"
-            ],
-            "proven": false,
-            "probes": [
-              {
-                "label": [
-                  "packages/domain-connect/src/guide-task.ts",
-                  "marketingNeedGuide"
-                ],
-                "test": [
-                  "packages/domain-connect/tests/",
-                  "guide-build.test.ts"
-                ],
-                "problems": [
-                  [
-                    "packages/domain-connect/src/guide-task.ts",
-                    "marketingNeedGuide: no code of the flow calls",
-                    "it, only tests"
-                  ]
-                ]
-              },
-              {
-                "label": [
-                  "packages/domain-connect/src/guide-task.ts",
-                  "marketingKeptGuides"
-                ],
-                "test": [
-                  "packages/domain-connect/tests/",
-                  "guide-build.test.ts"
-                ],
-                "problems": []
-              }
-            ],
-            "gap": [
-              "a provider with no guide gets one task to build",
-              "it from its help pages, checked, and the checked",
-              "guides are kept: packages/domain-connect/src/",
-              "guide-task.ts marketingNeedGuide: no code of the",
-              "flow calls it, only tests"
-            ]
-          }
-        ],
-        "state": "missing"
-      },
-      {
-        "from": "guide-build",
-        "to": "host-guide",
-        "kind": "next",
-        "proof": [],
-        "state": "proven"
-      },
-      {
-        "from": "host-guide",
         "to": "host-ok",
         "kind": "next",
+        "label": "the zip, then 'Done'",
         "proof": [],
         "state": "proven"
       },
       {
         "from": "host-ok",
-        "to": "host-guide",
+        "to": "hosting",
         "kind": "loop",
-        "label": "wrong: the client is told what to fix",
+        "label": [
+          "not live yet: the client is told, and checks",
+          "again"
+        ],
         "reqs": [
           "verify-loop"
         ],
@@ -6565,17 +6127,17 @@
             "id": "verify-loop",
             "ledger": "4mb",
             "text": [
-              "records or site wrong: the client is told what",
-              "is wrong and does the step again"
+              "the site not live yet: the client is told and",
+              "checks again"
             ],
             "proven": true,
             "probes": [
               {
                 "label": [
-                  "packages/domain-connect/src/plain.ts",
-                  "marketingPlainProblems"
+                  "apps/web/src/server/job-delivery.ts",
+                  "checkConnected"
                 ],
-                "test": "packages/domain-connect/tests/plain.test.ts",
+                "test": "apps/web/tests/job-delivery.test.ts",
                 "problems": []
               }
             ]
@@ -8609,18 +8171,6 @@
       "gap": [
         "tools/visual-flow.mjs does not run this step",
         "through the step loop; only static checks apply"
-      ]
-    },
-    {
-      "step": "hosting",
-      "requirement": "guide-build",
-      "ledger": "4mb",
-      "gap": [
-        "a provider with no guide gets one task to build",
-        "it from its help pages, checked, and the checked",
-        "guides are kept: packages/domain-connect/src/",
-        "guide-task.ts marketingNeedGuide: no code of the",
-        "flow calls it, only tests"
       ]
     },
     {

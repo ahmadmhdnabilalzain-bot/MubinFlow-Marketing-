@@ -244,24 +244,6 @@ export const REQS = {
       `${DC}tests/connect-paths.test.ts`), fn(
       'packages/site-deploy/src/connect.ts', 'connectPath',
       `${DC}tests/connect-paths.test.ts`)] },
-    { id: 'guide-have', ledger: '4mb', text: 'the provider is found from ' +
-      'the domain\'s name servers and the route and steps are chosen ' +
-      'for it', probes: [fn(`${DC}src/discover.ts`, 'marketingDiscover',
-      `${DC}tests/discover.test.ts`), fn(`${DC}src/guide.ts`,
-      'marketingGuideByNameServers', `${DC}tests/guide.test.ts`),
-    fn(`${DC}src/route.ts`, 'marketingRoute',
-      `${DC}tests/route.test.ts`)] },
-    { id: 'guide-build', ledger: '4mb', text: 'a provider with no guide ' +
-      'gets one task to build it from its help pages, checked, and the ' +
-      'checked guides are kept', probes: [{ ...fn(`${DC}src/guide-task.ts`,
-      'marketingNeedGuide', `${DC}tests/guide-build.test.ts`),
-    says: 'opens one task' }, fn(`${DC}src/guide-task.ts`,
-      'marketingKeptGuides', `${DC}tests/guide-build.test.ts`)] },
-    { id: 'host-guide', ledger: '4mb', text: 'until providers approve us, ' +
-      'the client gets that provider\'s guide (English and Arabic, ' +
-      'their exact records, a picture per step)', probes: [fn(
-      `${DC}src/guide.ts`, 'marketingSetupGuide',
-      `${DC}tests/guide.test.ts`)] },
     { id: 'host-verify', ledger: '4mb', text: 'the agent checks the DNS ' +
       'records and the live site and says what is wrong',
     probes: [fn('packages/site-deploy/src/resolve-check.ts',

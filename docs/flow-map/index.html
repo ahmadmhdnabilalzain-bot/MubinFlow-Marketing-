@@ -82,11 +82,11 @@ summary.bad{color:var(--bad)}
 <body>
 <main>
 <h1>Website job flow</h1>
-<p class="sub">LEDGER 4lm, 4lo, 4lu, 4ln. 15 of 16 steps proven by code and
+<p class="sub">LEDGER 4lm, 4lo, 4lu, 4ln. 16 of 16 steps proven by code and
 tests. Generated from flow.json; nothing here is written by hand.</p>
 <p class="key">Red and dashed: no proof (missing). Dotted back-arrows are
-loops; pills are approvals. 2 elements are red.</p>
-<svg class="chart" viewBox="0 0 1330 5507" role="img" aria-label="Flowchart of
+loops; pills are approvals. 0 elements are red.</p>
+<svg class="chart" viewBox="0 0 1174 5170" role="img" aria-label="Flowchart of
 the website job">
 <defs>
 <marker id="arrow-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7"
@@ -165,51 +165,44 @@ equal</text>
 <path class="edge next ok" d="M375,3834 V3894" marker-end="url(#arrow-ok)"/>
 <path class="edge next ok" d="M500,3937.5 H825 V4041"
 marker-end="url(#arrow-ok)"/>
-<text x="508" y="3931.5" class="l ok" text-anchor="start">today: until
-then</text>
-<path class="edge yes ok" d="M825,4184 V4244" marker-end="url(#arrow-ok)"/>
-<text x="833" y="4200" class="l ok" text-anchor="start">yes: send it</text>
-<path class="edge no bad" d="M950,4112.5 H1040" marker-end="url(#arrow-bad)"/>
-<text x="958" y="4106.5" class="l bad" text-anchor="start">no guide yet</text>
-<path class="edge next ok" d="M1165,4144 V4226 H825 V4244"
+<text x="508" y="3931.5" class="l ok" text-anchor="start">the zip, then
+'Done'</text>
+<path class="edge loop ok" d="M700,4112.5 H693 V3953.5 H500"
 marker-end="url(#arrow-ok)"/>
-<path class="edge next ok" d="M825,4318 V4378" marker-end="url(#arrow-ok)"/>
-<path class="edge loop ok" d="M700,4449.5 H674 V4281 H700"
+<text x="689" y="4021" class="l ok" text-anchor="end">not live yet: the</text>
+<text x="689" y="4033" class="l ok" text-anchor="end">client is told, and</text>
+<text x="689" y="4045" class="l ok" text-anchor="end">checks again</text>
+<path class="edge yes ok" d="M700,4112.5 H685 V4226 H375 V4244"
 marker-end="url(#arrow-ok)"/>
-<text x="666" y="4353.25" class="l ok" text-anchor="end">wrong: the client
-is</text>
-<text x="666" y="4365.25" class="l ok" text-anchor="end">told what to fix</text>
-<path class="edge yes ok" d="M700,4449.5 H685 V4563 H375 V4581"
+<text x="679" y="4106.5" class="l ok" text-anchor="end">yes</text>
+<path class="edge next ok" d="M375,4328 V4388" marker-end="url(#arrow-ok)"/>
+<path class="edge yes ok" d="M500,4459.5 H700" marker-end="url(#arrow-ok)"/>
+<text x="508" y="4453.5" class="l ok" text-anchor="start">yes</text>
+<path class="edge next ok" d="M825,4446 V4591" marker-end="url(#arrow-ok)"/>
+<path class="edge loop ok" d="M700,4662.5 H693 V4475.5 H500"
 marker-end="url(#arrow-ok)"/>
-<text x="679" y="4443.5" class="l ok" text-anchor="end">yes</text>
-<path class="edge next ok" d="M375,4665 V4725" marker-end="url(#arrow-ok)"/>
-<path class="edge yes ok" d="M500,4796.5 H700" marker-end="url(#arrow-ok)"/>
-<text x="508" y="4790.5" class="l ok" text-anchor="start">yes</text>
-<path class="edge next ok" d="M825,4783 V4928" marker-end="url(#arrow-ok)"/>
-<path class="edge loop ok" d="M700,4999.5 H693 V4812.5 H500"
-marker-end="url(#arrow-ok)"/>
-<text x="689" y="4900" class="l ok" text-anchor="end">round: fixed,
+<text x="689" y="4563" class="l ok" text-anchor="end">round: fixed,
 client</text>
-<text x="689" y="4912" class="l ok" text-anchor="end">looks again</text>
-<path class="edge no ok" d="M825,5071 V5212" marker-end="url(#arrow-ok)"/>
-<text x="833" y="5087" class="l ok" text-anchor="start">no: both rounds
+<text x="689" y="4575" class="l ok" text-anchor="end">looks again</text>
+<path class="edge no ok" d="M825,4734 V4875" marker-end="url(#arrow-ok)"/>
+<text x="833" y="4750" class="l ok" text-anchor="start">no: both rounds
 used</text>
-<path class="edge loop ok" d="M700,5249 H685 V4818.5 H500"
+<path class="edge loop ok" d="M700,4912 H685 V4481.5 H500"
 marker-end="url(#arrow-ok)"/>
-<text x="681" y="5033.75" class="l ok" text-anchor="end">client may ask
+<text x="681" y="4696.75" class="l ok" text-anchor="end">client may ask
 again</text>
-<path class="edge no ok" d="M375,4868 V4928" marker-end="url(#arrow-ok)"/>
-<text x="383" y="4884" class="l ok" text-anchor="start">no: final version
+<path class="edge no ok" d="M375,4531 V4591" marker-end="url(#arrow-ok)"/>
+<text x="383" y="4547" class="l ok" text-anchor="start">no: final version
 agreed</text>
-<path class="edge loop ok" d="M250,5040 H224 V3772.5 H250"
+<path class="edge loop ok" d="M250,4703 H224 V3772.5 H250"
 marker-end="url(#arrow-ok)"/>
-<text x="216" y="4394.25" class="l ok" text-anchor="end">below the floor:
+<text x="216" y="4225.75" class="l ok" text-anchor="end">below the floor:
 back</text>
-<text x="216" y="4406.25" class="l ok" text-anchor="end">to the build</text>
-<path class="edge yes ok" d="M375,5152 V5212" marker-end="url(#arrow-ok)"/>
-<text x="383" y="5168" class="l ok" text-anchor="start">yes: passing
+<text x="216" y="4237.75" class="l ok" text-anchor="end">to the build</text>
+<path class="edge yes ok" d="M375,4815 V4875" marker-end="url(#arrow-ok)"/>
+<text x="383" y="4831" class="l ok" text-anchor="start">yes: passing
 verdict</text>
-<path class="edge next ok" d="M375,5309 V5404" marker-end="url(#arrow-ok)"/>
+<path class="edge next ok" d="M375,4972 V5067" marker-end="url(#arrow-ok)"/>
 <path class="edge approval ok" d="M500,921.5 H507 V907 H514"
 marker-end="url(#arrow-ok)"/>
 <path class="edge approval ok" d="M500,542 H507 V521 H514"
@@ -226,9 +219,9 @@ marker-end="url(#arrow-ok)"/>
 marker-end="url(#arrow-ok)"/>
 <path class="edge approval ok" d="M500,3589.5 H507 V3557 H514"
 marker-end="url(#arrow-ok)"/>
-<path class="edge approval ok" d="M500,5260.5 H507 V5241 H514"
+<path class="edge approval ok" d="M500,4923.5 H507 V4904 H514"
 marker-end="url(#arrow-ok)"/>
-<path class="edge approval ok" d="M500,5260.5 H507 V5307 H514"
+<path class="edge approval ok" d="M500,4923.5 H507 V4970 H514"
 marker-end="url(#arrow-ok)"/>
 <g id="n-start">
 <rect class="shape ok" x="250" y="30" width="250" height="58" rx="8"/>
@@ -543,130 +536,98 @@ hosting</text>
 <text x="375" y="3973" class="p ok" text-anchor="middle">proof: 2 requirements
 proven</text>
 </g>
-<g id="n-guide-have">
+<g id="n-host-ok">
 <polygon class="shape ok" points="825,4041 950,4112.5 825,4184 700,4112.5"/>
-<text x="825" y="4088" class="t" text-anchor="middle">Guide for this</text>
-<text x="825" y="4104" class="t" text-anchor="middle">provider?</text>
-<text x="825" y="4118" class="s" text-anchor="middle">web-developer</text>
+<text x="825" y="4088" class="t" text-anchor="middle">Records and site</text>
+<text x="825" y="4104" class="t" text-anchor="middle">right?</text>
+<text x="825" y="4118" class="s" text-anchor="middle">project-manager</text>
 <text x="825" y="4131" class="s" text-anchor="middle">(sonnet-5-6)</text>
 <text x="825" y="4148" class="p ok" text-anchor="middle">proven (1)</text>
 </g>
-<g id="n-guide-build">
-<rect class="shape bad" x="1040" y="4041" width="250" height="103" rx="8"/>
-<text x="1165" y="4060" class="t" text-anchor="middle">Guide built from
-the</text>
-<text x="1165" y="4076" class="t" text-anchor="middle">provider's help
-pages,</text>
-<text x="1165" y="4092" class="t" text-anchor="middle">checked, kept</text>
-<text x="1165" y="4106" class="s" text-anchor="middle">quality-reviewer
-(opus-5-6), web-developer</text>
-<text x="1165" y="4119" class="s" text-anchor="middle">(sonnet-5-6)</text>
-<text x="1165" y="4136" class="p bad" text-anchor="middle">missing:
-guide-build</text>
-</g>
-<g id="n-host-guide">
-<rect class="shape ok" x="700" y="4244" width="250" height="74" rx="8"/>
-<text x="825" y="4263" class="t" text-anchor="middle">The provider's guide and
-its</text>
-<text x="825" y="4279" class="t" text-anchor="middle">steps, with pictures,
-sent</text>
-<text x="825" y="4293" class="s" text-anchor="middle">web-developer
-(sonnet-5-6)</text>
-<text x="825" y="4310" class="p ok" text-anchor="middle">proof: 1 requirement
-proven</text>
-</g>
-<g id="n-host-ok">
-<polygon class="shape ok" points="825,4378 950,4449.5 825,4521 700,4449.5"/>
-<text x="825" y="4425" class="t" text-anchor="middle">Records and site</text>
-<text x="825" y="4441" class="t" text-anchor="middle">right?</text>
-<text x="825" y="4455" class="s" text-anchor="middle">project-manager</text>
-<text x="825" y="4468" class="s" text-anchor="middle">(sonnet-5-6)</text>
-<text x="825" y="4485" class="p ok" text-anchor="middle">proven (1)</text>
-</g>
 <g id="n-host-check">
-<rect class="shape ok" x="250" y="4581" width="250" height="84" rx="8"/>
-<text x="375" y="4600" class="t" text-anchor="middle">Live check of the
+<rect class="shape ok" x="250" y="4244" width="250" height="84" rx="8"/>
+<text x="375" y="4263" class="t" text-anchor="middle">Live check of the
 site</text>
-<text x="375" y="4614" class="s" text-anchor="middle">operations-manager
+<text x="375" y="4277" class="s" text-anchor="middle">operations-manager
 (sonnet-5-6),</text>
-<text x="375" y="4627" class="s" text-anchor="middle">seo-specialist
+<text x="375" y="4290" class="s" text-anchor="middle">seo-specialist
 (sonnet-5-6), web-developer</text>
-<text x="375" y="4640" class="s" text-anchor="middle">(sonnet-5-6)</text>
-<text x="375" y="4657" class="p ok" text-anchor="middle">proof: 1 requirement
+<text x="375" y="4303" class="s" text-anchor="middle">(sonnet-5-6)</text>
+<text x="375" y="4320" class="p ok" text-anchor="middle">proof: 1 requirement
 proven</text>
 </g>
 <g id="n-changes">
-<polygon class="shape ok" points="375,4725 500,4796.5 375,4868 250,4796.5"/>
-<text x="375" y="4772" class="t" text-anchor="middle">Client wants</text>
-<text x="375" y="4788" class="t" text-anchor="middle">changes?</text>
-<text x="375" y="4802" class="s" text-anchor="middle">web-developer</text>
-<text x="375" y="4815" class="s" text-anchor="middle">(sonnet-5-6),
+<polygon class="shape ok" points="375,4388 500,4459.5 375,4531 250,4459.5"/>
+<text x="375" y="4435" class="t" text-anchor="middle">Client wants</text>
+<text x="375" y="4451" class="t" text-anchor="middle">changes?</text>
+<text x="375" y="4465" class="s" text-anchor="middle">web-developer</text>
+<text x="375" y="4478" class="s" text-anchor="middle">(sonnet-5-6),
 client</text>
-<text x="375" y="4832" class="p ok" text-anchor="middle">proven (1)</text>
+<text x="375" y="4495" class="p ok" text-anchor="middle">proven (1)</text>
 </g>
 <g id="n-free">
-<polygon class="shape ok" points="825,4928 950,4999.5 825,5071 700,4999.5"/>
-<text x="825" y="4975" class="t" text-anchor="middle">Revision round</text>
-<text x="825" y="4991" class="t" text-anchor="middle">left?</text>
-<text x="825" y="5005" class="s" text-anchor="middle">web-developer</text>
-<text x="825" y="5018" class="s" text-anchor="middle">(sonnet-5-6)</text>
-<text x="825" y="5035" class="p ok" text-anchor="middle">proven (1)</text>
+<polygon class="shape ok" points="825,4591 950,4662.5 825,4734 700,4662.5"/>
+<text x="825" y="4638" class="t" text-anchor="middle">Revision round</text>
+<text x="825" y="4654" class="t" text-anchor="middle">left?</text>
+<text x="825" y="4668" class="s" text-anchor="middle">web-developer</text>
+<text x="825" y="4681" class="s" text-anchor="middle">(sonnet-5-6)</text>
+<text x="825" y="4698" class="p ok" text-anchor="middle">proven (1)</text>
 </g>
 <g id="n-corder">
-<rect class="shape ok" x="700" y="5212" width="250" height="74" rx="8"/>
-<text x="825" y="5231" class="t" text-anchor="middle">Outside the order:
+<rect class="shape ok" x="700" y="4875" width="250" height="74" rx="8"/>
+<text x="825" y="4894" class="t" text-anchor="middle">Outside the order:
 refused,</text>
-<text x="825" y="5247" class="t" text-anchor="middle">may be a new order</text>
-<text x="825" y="5261" class="s" text-anchor="middle">web-developer
+<text x="825" y="4910" class="t" text-anchor="middle">may be a new order</text>
+<text x="825" y="4924" class="s" text-anchor="middle">web-developer
 (sonnet-5-6)</text>
-<text x="825" y="5278" class="p ok" text-anchor="middle">proof: 1 requirement
+<text x="825" y="4941" class="p ok" text-anchor="middle">proof: 1 requirement
 proven</text>
 </g>
 <g id="n-floor2">
-<polygon class="shape ok" points="375,4928 500,5040 375,5152 250,5040"/>
-<text x="375" y="4975" class="t" text-anchor="middle">Floor gate:</text>
-<text x="375" y="4991" class="t" text-anchor="middle">clearly above the</text>
-<text x="375" y="5007" class="t" text-anchor="middle">floor, not a copy?</text>
-<text x="375" y="5021" class="s" text-anchor="middle">council seat</text>
-<text x="375" y="5034" class="s" text-anchor="middle">creative-director</text>
-<text x="375" y="5047" class="s" text-anchor="middle">(opus-5-6), council
+<polygon class="shape ok" points="375,4591 500,4703 375,4815 250,4703"/>
+<text x="375" y="4638" class="t" text-anchor="middle">Floor gate:</text>
+<text x="375" y="4654" class="t" text-anchor="middle">clearly above the</text>
+<text x="375" y="4670" class="t" text-anchor="middle">floor, not a copy?</text>
+<text x="375" y="4684" class="s" text-anchor="middle">council seat</text>
+<text x="375" y="4697" class="s" text-anchor="middle">creative-director</text>
+<text x="375" y="4710" class="s" text-anchor="middle">(opus-5-6), council
 seat</text>
-<text x="375" y="5060" class="s"
+<text x="375" y="4723" class="s"
 text-anchor="middle">marketing-strategist</text>
-<text x="375" y="5073" class="s" text-anchor="middle">(opus-5-6), council
+<text x="375" y="4736" class="s" text-anchor="middle">(opus-5-6), council
 seat</text>
-<text x="375" y="5086" class="s" text-anchor="middle">web-developer</text>
-<text x="375" y="5099" class="s" text-anchor="middle">(sonnet-5-6)</text>
-<text x="375" y="5116" class="p ok" text-anchor="middle">proven (3)</text>
+<text x="375" y="4749" class="s" text-anchor="middle">web-developer</text>
+<text x="375" y="4762" class="s" text-anchor="middle">(sonnet-5-6)</text>
+<text x="375" y="4779" class="p ok" text-anchor="middle">proven (3)</text>
 </g>
 <g id="n-adjust">
-<rect class="shape ok" x="700" y="4725" width="250" height="58" rx="8"/>
-<text x="825" y="4744" class="t" text-anchor="middle">Adjustment through the
+<rect class="shape ok" x="700" y="4388" width="250" height="58" rx="8"/>
+<text x="825" y="4407" class="t" text-anchor="middle">Adjustment through the
 chat</text>
-<text x="825" y="4758" class="s" text-anchor="middle">web-developer
+<text x="825" y="4421" class="s" text-anchor="middle">web-developer
 (sonnet-5-6), client</text>
-<text x="825" y="4775" class="p ok" text-anchor="middle">proof: 2 requirements
+<text x="825" y="4438" class="p ok" text-anchor="middle">proof: 2 requirements
 proven</text>
 </g>
 <g id="n-live">
-<rect class="shape ok" x="250" y="5212" width="250" height="97" rx="8"/>
-<text x="375" y="5231" class="t" text-anchor="middle">QA, deploy live, live
+<rect class="shape ok" x="250" y="4875" width="250" height="97" rx="8"/>
+<text x="375" y="4894" class="t" text-anchor="middle">QA, deploy live, live
 check</text>
-<text x="375" y="5245" class="s" text-anchor="middle">operations-manager
+<text x="375" y="4908" class="s" text-anchor="middle">operations-manager
 (sonnet-5-6),</text>
-<text x="375" y="5258" class="s" text-anchor="middle">project-manager
+<text x="375" y="4921" class="s" text-anchor="middle">project-manager
 (sonnet-5-6),</text>
-<text x="375" y="5271" class="s" text-anchor="middle">seo-specialist
+<text x="375" y="4934" class="s" text-anchor="middle">seo-specialist
 (sonnet-5-6), web-developer</text>
-<text x="375" y="5284" class="s" text-anchor="middle">(sonnet-5-6),
+<text x="375" y="4947" class="s" text-anchor="middle">(sonnet-5-6),
 client</text>
-<text x="375" y="5301" class="p ok" text-anchor="middle">proof: 3 requirements
+<text x="375" y="4964" class="p ok" text-anchor="middle">proof: 3 requirements
 proven</text>
 </g>
 <g id="n-end">
-<rect class="shape ok" x="250" y="5404" width="250" height="43" rx="24"/>
-<text x="375" y="5423" class="t" text-anchor="middle">Delivered</text>
-<text x="375" y="5437" class="s" text-anchor="middle">
+<rect class="shape ok" x="250" y="5067" width="250" height="43" rx="24"/>
+<text x="375" y="5086" class="t" text-anchor="middle">Delivered</text>
+<text x="375" y="5100" class="s" text-anchor="middle">
 </text>
 </g>
 <g id="n-ok-brief">
@@ -723,16 +684,16 @@ copy</text>
 <text x="599" y="3561" class="p ok" text-anchor="middle">approval: client</text>
 </g>
 <g id="n-ok-final">
-<rect class="shape pill ok" x="514" y="5212" width="170" height="58" rx="25"/>
-<text x="599" y="5229" class="t small" text-anchor="middle">Client's final
+<rect class="shape pill ok" x="514" y="4875" width="170" height="58" rx="25"/>
+<text x="599" y="4892" class="t small" text-anchor="middle">Client's final
 approval</text>
-<text x="599" y="5245" class="p ok" text-anchor="middle">approval: client</text>
+<text x="599" y="4908" class="p ok" text-anchor="middle">approval: client</text>
 </g>
 <g id="n-ok-launch">
-<rect class="shape pill ok" x="514" y="5278" width="170" height="58" rx="25"/>
-<text x="599" y="5295" class="t small" text-anchor="middle">Launch
+<rect class="shape pill ok" x="514" y="4941" width="170" height="58" rx="25"/>
+<text x="599" y="4958" class="t small" text-anchor="middle">Launch
 sign-off</text>
-<text x="599" y="5311" class="p ok" text-anchor="middle">approval:
+<text x="599" y="4974" class="p ok" text-anchor="middle">approval:
 operations-manager</text>
 </g>
 </svg>
@@ -1444,68 +1405,6 @@ GoDaddy or other<br>
 </ul>
 </details>
 <details>
-<summary class="">decision: Guide for this provider? &mdash; proven</summary>
-<ul>
-<li class="ok">4mb: the provider is found from the domain's name servers and the
-route and steps are chosen for it<br>
-<code>packages/domain-connect/src/discover.ts</code>
-<br>
-<code>export: marketingDiscover</code>
-<br>
-<code>test: packages/domain-connect/tests/discover.test.ts</code>
-<br>
-<code>packages/domain-connect/src/guide.ts</code>
-<br>
-<code>export: marketingGuideByNameServers</code>
-<br>
-<code>test: packages/domain-connect/tests/guide.test.ts</code>
-<br>
-<code>packages/domain-connect/src/route.ts</code>
-<br>
-<code>export: marketingRoute</code>
-<br>
-<code>test: packages/domain-connect/tests/route.test.ts</code>
-</li>
-</ul>
-</details>
-<details>
-<summary class="bad">step: Guide built from the provider's help pages, checked,
-kept &mdash; missing</summary>
-<ul>
-<li class="no">4mb: a provider with no guide gets one task to build it from its
-help pages, checked, and the checked guides are kept &mdash; a provider with no
-guide gets one task to build it from its help pages, checked, and the checked
-guides are kept: packages/domain-connect/src/guide-task.ts marketingNeedGuide:
-no code of the flow calls it, only tests<br>
-<code>packages/domain-connect/src/guide-task.ts</code>
-<br>
-<code>export: marketingNeedGuide</code>
-<br>
-<code>test: packages/domain-connect/tests/guide-build.test.ts</code>
-<br>
-<code>packages/domain-connect/src/guide-task.ts</code>
-<br>
-<code>export: marketingKeptGuides</code>
-<br>
-<code>test: packages/domain-connect/tests/guide-build.test.ts</code>
-</li>
-</ul>
-</details>
-<details>
-<summary class="">step: The provider's guide and its steps, with pictures, sent
-&mdash; proven</summary>
-<ul>
-<li class="ok">4mb: until providers approve us, the client gets that provider's
-guide (English and Arabic, their exact records, a picture per step)<br>
-<code>packages/domain-connect/src/guide.ts</code>
-<br>
-<code>export: marketingSetupGuide</code>
-<br>
-<code>test: packages/domain-connect/tests/guide.test.ts</code>
-</li>
-</ul>
-</details>
-<details>
 <summary class="">decision: Records and site right? &mdash; proven</summary>
 <ul>
 <li class="ok">4mb: the agent checks the DNS records and the live site and says
@@ -2001,91 +1900,16 @@ and noticeably above the best on aesthetics, usability and originality<br>
 </ul>
 </details>
 <details>
-<summary class="">next: hosting to guide-have: today: until then &mdash;
-proven</summary>
+<summary class="">loop: host-ok to hosting: not live yet: the client is told,
+and checks,again &mdash; proven</summary>
 <ul>
-<li class="ok">4mb: the provider is found from the domain's name servers and the
-route and steps are chosen for it<br>
-<code>packages/domain-connect/src/discover.ts</code>
+<li class="ok">4mb: the site not live yet: the client is told and checks
+again<br>
+<code>apps/web/src/server/job-delivery.ts</code>
 <br>
-<code>export: marketingDiscover</code>
+<code>export: checkConnected</code>
 <br>
-<code>test: packages/domain-connect/tests/discover.test.ts</code>
-<br>
-<code>packages/domain-connect/src/guide.ts</code>
-<br>
-<code>export: marketingGuideByNameServers</code>
-<br>
-<code>test: packages/domain-connect/tests/guide.test.ts</code>
-<br>
-<code>packages/domain-connect/src/route.ts</code>
-<br>
-<code>export: marketingRoute</code>
-<br>
-<code>test: packages/domain-connect/tests/route.test.ts</code>
-</li>
-</ul>
-</details>
-<details>
-<summary class="">yes: guide-have to host-guide: yes: send it &mdash;
-proven</summary>
-<ul>
-<li class="ok">4mb: the provider is found from the domain's name servers and the
-route and steps are chosen for it<br>
-<code>packages/domain-connect/src/discover.ts</code>
-<br>
-<code>export: marketingDiscover</code>
-<br>
-<code>test: packages/domain-connect/tests/discover.test.ts</code>
-<br>
-<code>packages/domain-connect/src/guide.ts</code>
-<br>
-<code>export: marketingGuideByNameServers</code>
-<br>
-<code>test: packages/domain-connect/tests/guide.test.ts</code>
-<br>
-<code>packages/domain-connect/src/route.ts</code>
-<br>
-<code>export: marketingRoute</code>
-<br>
-<code>test: packages/domain-connect/tests/route.test.ts</code>
-</li>
-</ul>
-</details>
-<details>
-<summary class="bad">no: guide-have to guide-build: no guide yet &mdash;
-missing</summary>
-<ul>
-<li class="no">4mb: a provider with no guide gets one task to build it from its
-help pages, checked, and the checked guides are kept &mdash; a provider with no
-guide gets one task to build it from its help pages, checked, and the checked
-guides are kept: packages/domain-connect/src/guide-task.ts marketingNeedGuide:
-no code of the flow calls it, only tests<br>
-<code>packages/domain-connect/src/guide-task.ts</code>
-<br>
-<code>export: marketingNeedGuide</code>
-<br>
-<code>test: packages/domain-connect/tests/guide-build.test.ts</code>
-<br>
-<code>packages/domain-connect/src/guide-task.ts</code>
-<br>
-<code>export: marketingKeptGuides</code>
-<br>
-<code>test: packages/domain-connect/tests/guide-build.test.ts</code>
-</li>
-</ul>
-</details>
-<details>
-<summary class="">loop: host-ok to host-guide: wrong: the client is told what to
-fix &mdash; proven</summary>
-<ul>
-<li class="ok">4mb: records or site wrong: the client is told what is wrong and
-does the step again<br>
-<code>packages/domain-connect/src/plain.ts</code>
-<br>
-<code>export: marketingPlainProblems</code>
-<br>
-<code>test: packages/domain-connect/tests/plain.test.ts</code>
+<code>test: apps/web/tests/job-delivery.test.ts</code>
 </li>
 </ul>
 </details>
@@ -2890,10 +2714,10 @@ aria-hidden="true">
 <path d="M10 0v16M4 10l6 8 6-8" fill="none" stroke="currentColor"
 stroke-width="2"/>
 </svg>
-<section class="lane partial">
+<section class="lane proven">
 <h2>
 <span class="n">14</span>Where the site is hosted is asked and connected<span
-class="badge partial">partial</span>
+class="badge proven">proven</span>
 </h2>
 <div class="client">client: the hosting question</div>
 <div class="cols">
@@ -2909,21 +2733,6 @@ marketingRecordHosting</code>
 GoDaddy or other<br>
 <code>packages/domain-connect/src/hosting-next.ts marketingConnectNext</code>
 <code>packages/site-deploy/src/connect.ts connectPath</code>
-</li>
-<li class="ok">4mb: the provider is found from the domain's name servers and the
-route and steps are chosen for it<br>
-<code>packages/domain-connect/src/discover.ts marketingDiscover</code>
-<code>packages/domain-connect/src/guide.ts marketingGuideByNameServers</code>
-<code>packages/domain-connect/src/route.ts marketingRoute</code>
-</li>
-<li class="no">4mb: a provider with no guide gets one task to build it from its
-help pages, checked, and the checked guides are kept &mdash; a provider with no
-guide gets one task to build it from its help pages, checked, and the checked
-guides are kept: packages/domain-connect/src/guide-task.ts marketingNeedGuide:
-no code of the flow calls it, only tests</li>
-<li class="ok">4mb: until providers approve us, the client gets that provider's
-guide (English and Arabic, their exact records, a picture per step)<br>
-<code>packages/domain-connect/src/guide.ts marketingSetupGuide</code>
 </li>
 <li class="ok">4mb: the agent checks the DNS records and the live site and says
 what is wrong<br>
@@ -3041,7 +2850,7 @@ marketingFileLiveCheck</code>
 </details>
 </div>
 <section class="gaps">
-<h2>Gaps the code reports (36)</h2>
+<h2>Gaps the code reports (35)</h2>
 <ul>
 <li class="no">intake: tools/visual-flow.mjs does not run this step through the
 step loop; only static checks apply</li>
@@ -3055,10 +2864,6 @@ the step loop; only static checks apply</li>
 step loop; only static checks apply</li>
 <li class="no">build: tools/visual-flow.mjs does not run this step through the
 step loop; only static checks apply</li>
-<li class="no">hosting: a provider with no guide gets one task to build it from
-its help pages, checked, and the checked guides are kept:
-packages/domain-connect/src/guide-task.ts marketingNeedGuide: no code of the
-flow calls it, only tests</li>
 <li class="no">live-deploy: tools/visual-flow.mjs does not run this step through
 the step loop; only static checks apply</li>
 <li class="no">document-shapes: a role loads skills/document-shapes, which
