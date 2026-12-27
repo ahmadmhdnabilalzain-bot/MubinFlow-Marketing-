@@ -243,6 +243,10 @@ test("make with no arguments prints usage and exits 1", () => {
 const MAY_OPEN = {
   'tools/lib/judge-probe-job.mjs':
     'a stand-in probe: it makes nothing and calls no real model',
+  'tools/talk-probes/make-judge-take.mjs':
+    'a stand-in walk a test runs: scripted model, nothing paid',
+  'tools/lib/paid-kill-roads.mjs':
+    'the roads the paid-kill tests run: stand-in makers, nothing paid',
 };
 
 test('planted: only tests open the gate in code (4tr)', () => {
