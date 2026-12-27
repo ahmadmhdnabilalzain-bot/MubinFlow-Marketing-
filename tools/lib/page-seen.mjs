@@ -16,6 +16,7 @@ import { readPage } from './page-seen-read.mjs';
 import { codeOf, otherwise } from './page-seen-code.mjs';
 import { statesOf } from './page-seen-states.mjs';
 import { keepLook, keptLook } from './page-seen-shelf.mjs';
+import { whereDiffers } from './page-seen-where.mjs';
 
 const sha = (v) => crypto.createHash('sha256').update(v).digest('hex');
 export const SIZES = [{ width: 1440, height: 900 },
@@ -205,7 +206,10 @@ async function settledAlone(at, pages, { one, two }, taking) {
       one[k] = await taking(take, at(), name, size);
       two[k] = await taking(take, at(), name, size);
       const what = differs(one[k], two[k]);
-      if (what) return `two takes of the same build differ: ${k} (${what})`;
+      if (!what) continue;
+      const where = what === 'picture'
+        ? await whereDiffers(at().browser, one[k].shot, two[k].shot) : '';
+      return `two takes of the same build differ: ${k} (${what})${where}`;
     }
   }
   return undefined;
