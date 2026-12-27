@@ -36109,8 +36109,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/queue/tests/review-lost.test.ts",
-    "packages/queue/tests/untold-end.test.ts"
+    "packages/queue/tests/db-away.test.ts",
+    "packages/queue/tests/review-lost.test.ts"
    ]
   },
   {
@@ -36194,6 +36194,22 @@
    "words": [
     "* is asked for itself: a yes for one unit never frees ",
     "another. Says how"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/queue/src/settle.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// What a finished run leaves behind is never lost to a ",
+    "database that is ⏎ // transaction, so it is applied once ",
+    "and the unit is never run again."
    ],
    "check": "review",
    "reasonKey": "guidance",

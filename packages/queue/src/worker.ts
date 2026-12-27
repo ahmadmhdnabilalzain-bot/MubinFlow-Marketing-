@@ -63,7 +63,9 @@ async function fill(o: WorkerOptions, running: Running): Promise<number> {
   await renew(o, running);
   const units = await claimed(o, o.slots - running.size);
   for (const u of units) {
-    const one: Promise<void> = runUnit(o, u).catch(() => undefined)
+    const one: Promise<void> = runUnit(o, u)
+      .catch((e) => console.error(`[queue] unit ${u.id} (${u.kind}): ${
+        e instanceof Error ? e.message : String(e)}`))
       .finally(() => running.delete(one));
     running.set(one, { u, renewed: o.now() });
   }
