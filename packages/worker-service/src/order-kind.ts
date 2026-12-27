@@ -17,6 +17,8 @@ export type OrderRecord = {
   ahead?: string[];
   /** Who the order waits for, and why; absent while it works. */
   waiting?: Waiting;
+  /** A pick may still be changed until then (4rn): the order waits. */
+  until?: string;
   /** The alarm a held run waits on; absent: not held. */
   held?: { alarm: string; matter: string; clock?: boolean;
     since?: string; tries?: number; woken?: boolean; stopped?: boolean;
@@ -45,6 +47,10 @@ export const tell = (e: JobEnv, client: string, key: string, at: string,
   queueClientMessage(e, { client, key, kind, at, ...w,
     ...(link ? { link } : {}) });
 
+const paymentUnread = async (e: JobEnv, client: string) =>
+  (await e.records.list<{ status?: string }>("senior-queue",
+    `${client}/cannot-read/payment/`)).some((m) => m.value.status === "open");
+
 /** A paid step is held until the spend rule lets it through; `begin`
  * is called only when the step's run really starts. */
 export async function guarded(e: JobEnv, k: OrderKind, client: string,
@@ -60,7 +66,10 @@ export async function guarded(e: JobEnv, k: OrderKind, client: string,
       return { ok: false, code: "not-connected", message: m.reason };
     }
     if (!m.ok) {
-      await tell(e, client, `order/${order}/payment/${step}`, at, "stage",
+      // a payment record of theirs waits for a person: we say nothing of
+      // paid or not paid until it is looked at
+      if (!await paymentUnread(e, client)) await tell(e, client, `order/${
+        order}/payment/${step}`, at, "stage",
         (k.words ?? say).needsYou("payment", await timeLeft(e, [step])));
       return { ok: false, code: "not-connected", message: m.reason };
     }

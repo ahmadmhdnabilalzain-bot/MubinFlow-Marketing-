@@ -304,7 +304,11 @@ export async function makeApproved(c: Ctx, after: Made) {
         c.zone, async () => {
           const s = p.scripting!;
           const m = await c.p.makeVideo!(c.client, c.order,
-            { ...p, script: s.text }, s.text);
+            { ...p, script: s.text }, s.text).catch((e: unknown) => {
+            s.failed = c.at;
+            throw e;
+          });
+          delete s.failed;
           if ("held" in m) {
             await raiseHeld(c, p, m.held);
             await save(c);

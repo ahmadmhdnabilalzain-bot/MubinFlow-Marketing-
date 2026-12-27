@@ -1,10 +1,10 @@
 // An accepted post is not yet a published one: its state is read back
-// once its time has come. Only then is the client told "posted"; a
-// publish that failed is tried once more, then handed to the client.
+// once its time has come; a publish that failed is tried once more, then
+// handed to the client.
 import { externalIdOf } from "./schedule-post-once";
 import { handOver } from "./schedule-post-handover";
 import { clearMatter, fileMatter } from "./schedule-post-matter";
-import { gulf, spent, tell, type Run } from "./schedule-core";
+import { spent, tell, type Run } from "./schedule-core";
 import * as say from "./schedule-order-texts";
 
 export async function confirmPosts(r: Run): Promise<void> {
@@ -28,17 +28,16 @@ export async function confirmPosts(r: Run): Promise<void> {
     } else if (row?.status === "published" || row?.status === "partial") {
       sent.seen = true;
       await clearMatter(r.e, r.client, r.order, id, r.at);
-      await told(r, id, pl.publishAt, row);
+      await told(r, id, row);
     }
   }
 }
 
-async function told(r: Run, id: string, when: string, row: {
+/** A post that is out says nothing more: its time was told with the
+ * calendar. One that went only in part is named. */
+async function told(r: Run, id: string, row: {
   status?: string; platforms?: { platform: string; status?: string }[] }) {
-  if (row.status === "published") {
-    await tell(r, `posted/${id}`, say.posted(id, gulf(when)));
-    return;
-  }
+  if (row.status === "published") return;
   const named = (failed: boolean) => (row.platforms ?? []).filter((p) =>
     (p.status === "failed") === failed).map((p) => p.platform)
     .join(", ") || "-";

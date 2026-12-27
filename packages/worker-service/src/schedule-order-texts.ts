@@ -29,9 +29,6 @@ export const calendarReady = (n: number, first: string): Words =>
 
 export const silenceReminder = (id: string, by: string): Words =>
   say("silenceReminder", { id, by });
-export const posted = (id: string, when: string): Words =>
-  say("posted", { id, when });
-
 export const held = (id: string, why: string): Words =>
   say("held", { id, why });
 
