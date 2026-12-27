@@ -165,10 +165,17 @@ export async function settleWishes(piece, { check, mend, say, held = {},
     await held.save?.();
     return JSON.stringify(clientWords(cur));
   };
-  // a closed talk does not end it: the writer mends again, the breach told
+  // a closed talk is never taken up again: the same breach back is a new
+  // talk, so it is counted, held and told in its own row
+  const own = held.talks.filter((t) => t.id === id
+    || t.id.startsWith(`${id}#`));
+  const at = !own.length ? id
+    : open ? own.at(-1).id : `${id}#${own.length + 1}`;
   if (!open) await set(await mend(cur, [...why, ...ruledBefore(held.talks)]));
   await askAgain(held, id);
-  const talk = await seatTalk(held.talks, { id, channel: 'wish-check',
+  // the same words back are a finding again, never the work settled before
+  const talk = await seatTalk(held.talks, { id: at,
+    ...(!open && own.length && { found: true }), channel: 'wish-check',
     opener: WISH_SEATS.judge, answerer: WISH_SEATS.writer,
     event: 'answerer',
     about: `Standing wishes broken: ${why.join('; ')}`,

@@ -511,6 +511,22 @@ for (const [name, build] of [['the site copy', siteRoad],
   });
 }
 
+test('the refused wish piece back after a clean one: one row, no more buys',
+  async () => {
+    const road = wishRoad();
+    const rows = await releasedOnce(road);
+    await road.run();
+    road.change();
+    assert.equal(await road.run(), true);
+    road.caption = 'Come and see it';
+    road.clean = false;
+    assert.equal(await road.run(), false, 'never out');
+    const made = road.made.length;
+    for (let i = 0; i < 3; i += 1) assert.equal(await road.run(), false);
+    assert.equal(rows().length, 1, 'held with one row');
+    assert.equal(road.made.length, made, 'nothing more is bought');
+  });
+
 test('a refusal with no listed finding, released: held, one row', async () => {
   const road = pictureRoad();
   road.unlisted = true;
