@@ -5,10 +5,15 @@ import { MARK } from './really-changed.mjs';
 // quotes and brackets beside a figure are no part of it
 const ROUND = /[\p{Pi}\p{Pf}\p{Ps}\p{Pe}"']/gu;
 
-/** The words of a text: case, spaces and punctuation do not count. */
+// Arabic vowel marks and stretching; a hamza or madda on its letter is
+// composed with it (NFC) before they are taken off
+const UNSOUNDED = /[\u0640\u064B-\u065F\u0670]/g;
+
+/** The words of a text: case, spaces, punctuation and Arabic vowel marks
+ * do not count. */
 export const wordsOf = (text) => String(text).normalize('NFC').toLowerCase()
-  .replace(/\p{Cf}/gu, '').replace(ROUND, ' ').replace(MARK, ' ')
-  .split(/\s+/).filter(Boolean);
+  .replace(/\p{Cf}/gu, '').replace(UNSOUNDED, '').replace(ROUND, ' ')
+  .replace(MARK, ' ').split(/\s+/).filter(Boolean);
 
 const newLine = (a, b) => Math.abs((a.y + a.h / 2) - (b.y + b.h / 2))
   > Math.min(a.h, b.h) * 0.6;

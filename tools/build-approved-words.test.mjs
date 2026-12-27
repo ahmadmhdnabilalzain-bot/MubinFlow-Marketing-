@@ -274,3 +274,21 @@ test('both seats call other words taste: "stands" lifts nothing, one row',
       .filter((r) => r.kind === 'held');
     assert.equal(held.length, 1, JSON.stringify(held));
   });
+
+// Vowel marks and stretching are no words: a card without them is shown
+// by a page with them, and the other way round.
+test('Arabic vowel marks and stretching do not count', async () => {
+  const w = world();
+  const dir = path.join(w.dir, 'marks');
+  const html = (words) => `<!doctype html><meta charset="utf-8">`
+    + `<h1 dir="rtl">${words}</h1>`;
+  const plain = 'برنامج يدير شركتك';
+  const marked = 'بَرنامَج يُدير شَرِكَتـَك';
+  for (const [shows, approved] of [[marked, plain], [plain, marked]]) {
+    put(path.join(dir, 'index.html'), html(shows));
+    assert.deepEqual(await unseenIn(dir, { '': [approved] }), []);
+  }
+  // a hamza is a letter of the word, not a mark
+  put(path.join(dir, 'index.html'), html('أعمال'));
+  assert.deepEqual(await unseenIn(dir, { '': ['اعمال'] }), ['اعمال']);
+});
