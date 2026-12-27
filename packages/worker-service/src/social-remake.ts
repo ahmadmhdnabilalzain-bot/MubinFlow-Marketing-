@@ -10,6 +10,8 @@ import { leftOutLine } from "./social-order-lines";
 import type { PieceState, SocialPiece } from "./social-order-types";
 import type { HeldRow } from "./types";
 
+type Note = NonNullable<PieceState["talkHeld"]>[number];
+
 const MATTER = "part-missing/";
 
 export const partHeld = (p: PieceState, why: string, at: string):
@@ -52,6 +54,25 @@ async function closeOff(c: Ctx, p: PieceState,
     [{ form: formOf(p), day: p.day }]));
 }
 
+/** The film goes without the parts it lacks: judged as it is, and the
+ * client's list says what it goes without. */
+async function goWithout(c: Ctx, p: PieceState,
+  a: { words: string; by: string }, note: Note, again: Again) {
+  const parts = p.film!.missing!;
+  const gone = parts.map((part) => ({ id: p.id, part, form: formOf(p),
+    day: p.day, why: p.reasons?.[0] ?? "", reason: a.words, by: a.by,
+    at: c.at }));
+  c.rec.notMade = [...(c.rec.notMade ?? []), ...gone];
+  await closeRows(c.e, c.client, [note], "settled", c.at);
+  delete p.talkHeld;
+  p.film = { ...p.film, without: parts };
+  await tell(c, `${p.id}/not-included`, "stage",
+    leftOutLine("not-included", gone));
+  p.check = "todo";
+  await again.carry(c, p);
+  await videoJobOver(c, p.id);
+}
+
 /** Acts on what was answered on the piece's row, if anything. */
 export async function partAnswered(c: Ctx, p: PieceState, again: Again) {
   const note = partNote(p)!;
@@ -68,7 +89,10 @@ export async function partAnswered(c: Ctx, p: PieceState, again: Again) {
   if (settled) {
     // one matter, one row: the paid door's own goes with it
     await door("drop");
-    return closeOff(c, p, row.answer!);
+    // a film that lacks only parts goes without them; else it is left out
+    return p.film?.file && p.film.missing?.length
+      ? goWithout(c, p, row.answer!, note, again)
+      : closeOff(c, p, row.answer!);
   }
   // goOn on this row, or the door's own row answered: the same
   const go = row.goOns || reply === "go-on" || await door("released?");

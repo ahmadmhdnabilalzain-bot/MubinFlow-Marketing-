@@ -250,8 +250,9 @@ async function deliverAll(c: Ctx): Promise<JobResult> {
     client: c.client, order: c.order, name: `${c.order}-content.zip`,
     ref: r.ref, sha256: r.sha256, bytes: r.bytes ?? 0, at: c.at,
     // what was left out, never the manager's words: pages read this
-    ...(c.rec.notMade && { notMade: c.rec.notMade.map(({ id, form, day }) =>
-      ({ id, form, day })) }) });
+    ...(c.rec.notMade && { notMade: c.rec.notMade.map(
+      ({ id, form, day, part }) =>
+        ({ id, form, day, ...(part && { part }) })) }) });
   await tell(c, "delivery", "stage", c.rec.notMade
     ? leftOutLine("delivery-missing", c.rec.notMade)
     : socialLine("delivery"),

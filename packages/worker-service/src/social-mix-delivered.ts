@@ -29,5 +29,7 @@ export function deliveredFault(pieces: Made[], mix: Mix): string | null {
 }
 
 /** The mix bought, less what a manager closed off unmade. */
-export const lessNotMade = (mix: Mix, gone: { form: Form }[] = []): Mix =>
-  gone.reduce((m, g) => ({ ...m, [g.form]: m[g.form] - 1 }), mix);
+export const lessNotMade = (mix: Mix,
+  gone: { form: Form; part?: string | undefined }[] = []): Mix =>
+  gone.filter((g) => !g.part)
+    .reduce((m, g) => ({ ...m, [g.form]: m[g.form] - 1 }), mix);
