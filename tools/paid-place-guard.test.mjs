@@ -40,6 +40,9 @@ const PROVED = {
   'tools/lib/paid-queue-door.mjs': 'the queue shape of the door',
   'tools/lib/paid-sweep.mjs': 'looks only, never sends',
   'tools/lib/paid-pictures.mjs': 'the previews piece lock, never sends',
+  'tools/lib/paid-film-parts.mjs':
+    'releases or closes held records, never sends: '
+    + 'tools/social-remake-door.test.mjs',
   'tools/lib/asset-3d/photo-model.mjs': 'road model3d',
   'tools/lib/fal-scribe.mjs': 'road words',
   'packages/media-gen/src/queue-film.ts': 'roads of fal pictures and film',
