@@ -80,7 +80,8 @@ async function heldOf(store: MarketingStore,
   actions: readonly MarketingAction[]) {
   const out: Record<string, boolean> = {};
   for (const a of actions) {
-    out[a.id] = await marketingAttentionHoldOf(store, a.client, a.item);
+    out[a.id] = await marketingAttentionHoldOf(store, a.client, a.item,
+      a.payload.type === "post" ? a.payload.ref : undefined);
   }
   return out;
 }

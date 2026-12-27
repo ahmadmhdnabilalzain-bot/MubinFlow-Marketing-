@@ -12,7 +12,9 @@ export const NOTE_MAX = 500;
 /** A matter as a job filed it. */
 export type QueueSource = { client: string; order?: string;
   piece?: string; seat?: string; kind: string; status?: string;
-  reasons?: string[]; at: string };
+  reasons?: string[]; at: string;
+  /** A film nobody watched: the asking, its version and its file. */
+  version?: number; file?: string };
 export type Person = { id: string; name: string; owner?: boolean };
 export type WorkEntry = { at: string; by: string; name: string;
   act: "taken" | "given-back" | "done"; note?: string };
@@ -25,16 +27,23 @@ export type QueueItem = { id: string; client: string;
   at: string; reasons: string[];
   state: "open" | "taken" | "done" | "released";
   takenBy: Stamp | null; done: (Stamp & { note: string }) | null;
-  log: WorkEntry[] };
+  log: WorkEntry[];
+  /** Answered by watching it, never by marking it done. */
+  film: { action: string; version: number; file: string } | null };
 
 export type ActCode = "not-found" | "taken" | "done" | "note-needed"
-  | "note-long" | "changed";
+  | "note-long" | "changed" | "watch-it";
 export type Act = { ok: true } | { ok: false; code: ActCode };
 
 /** What was done on this filing of the matter. A later filing under
  * the same key starts untaken and keeps the history. */
 const current = (w: Work | undefined, of: string): Work =>
   w?.of === of ? w : { of, log: w?.log ?? [] };
+
+const FILM = "film-unwatched";
+const filmOf = (s: QueueSource): QueueItem["film"] =>
+  s.kind === FILM && s.piece && s.version && s.file
+    ? { action: s.piece, version: s.version, file: s.file } : null;
 
 function itemOf(id: string, s: QueueSource, kept?: Work): QueueItem {
   const w = current(kept, s.at);
@@ -44,7 +53,7 @@ function itemOf(id: string, s: QueueSource, kept?: Work): QueueItem {
   return { id, client: s.client, order: s.order ?? null,
     piece: s.piece ?? null, kind: s.kind, at: s.at,
     reasons: s.reasons ?? [], state, takenBy: w.takenBy ?? null,
-    done: w.done ?? null, log: w.log };
+    done: w.done ?? null, log: w.log, film: filmOf(s) };
 }
 
 /** Every matter, the longest waiting first. */
@@ -114,9 +123,19 @@ export async function finishItem(records: ServiceRecords, id: string,
   const said = note.trim();
   if (!said) return { ok: false, code: "note-needed" };
   if (said.length > NOTE_MAX) return { ok: false, code: "note-long" };
+  const src = await records.get<QueueSource>(TEAM_QUEUE, id);
+  if (src?.kind === FILM) return { ok: false, code: "watch-it" };
   return act(records, id, (w) => others(w, who) ? "taken"
     : { ...w, done: { ...stamp(who, at), note: said },
       log: [...w.log, entry(who, at, "done", said)] }, seen);
+}
+
+/** Closes a matter its own answer has settled. */
+export async function releaseItem(records: ServiceRecords, id: string) {
+  const src = await records.get<QueueSource>(TEAM_QUEUE, id);
+  if (src?.status === "open") {
+    await records.put(TEAM_QUEUE, id, { ...src, status: "released" });
+  }
 }
 
 export type PieceFacts = { kind: string; platform: string; day: string;

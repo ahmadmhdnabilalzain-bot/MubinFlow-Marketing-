@@ -23,7 +23,14 @@ export type WalkRequest = {
 };
 
 /** Where the service gets its work done. */
+/** Why a film cannot be posted on a platform, by the export's own checks
+ * of the finished file; null when it can. */
+export type FilmCheck = (client: string, file: string, platform: string,
+  kind: string) => Promise<string | null>;
+
 export interface ServiceHost {
+  /** Absent: no checker here (a stand-in host). */
+  filmCheck?: FilmCheck;
   /** The clock's pass over one client's due talks (the host's own). */
   wakeTalks?(client: string, clientAt?: string): Promise<void>;
   ports: ServicePorts;

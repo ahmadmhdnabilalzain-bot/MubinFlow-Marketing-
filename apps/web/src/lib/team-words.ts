@@ -1,5 +1,6 @@
 // The words of the team's queue, in both languages. Team screens only:
 // no client reads them.
+import { clientLine } from "../../../../org/client-arabic/lines";
 import { l, type Lang, type L } from "../owner/model";
 
 export const KINDS: Record<string, L> = {
@@ -94,10 +95,8 @@ export const KINDS: Record<string, L> = {
   "waits-for-yes": l("We did not make a change the client asked for, and "
     + "they have not approved the piece. Ask them",
     "لم نُجرِ تعديلاً طلبه العميل، ولم يعتمد القطعة بعد. اسألوه"),
-  "film-unwatched": l("Nobody has watched this film yet. Watch it, then "
-    + "ask the client to release it: it will not go out by itself",
-    "لم يشاهد أحد هذا الفيلم بعد. شاهدوه ثم اطلبوا من العميل اعتماده، "
-    + "فلن يُنشر من تلقاء نفسه"),
+  "film-unwatched": l("Nobody has watched this film yet",
+    "لم يشاهد أحد هذا الفيلم بعد"),
   "talk-holds-piece": l("A talk about this piece is not yet confirmed, so "
     + "it is held", "لم يُؤكد بعد نقاش حول هذه القطعة، فهي محجوزة"),
 };
@@ -157,6 +156,18 @@ export const REFUSED: Record<string, L> = {
     "ملاحظتكم تزيد على 500 حرف. اختصروها."),
   "not-found": WORDS.gone,
   failed: l("That was not saved. Try again.", "لم يُحفظ. أعيدوا المحاولة."),
+  moved: l("This row was answered or changed since the page was read; "
+    + "nothing more was done.", "أُجيب على هذا البند أو تغير منذ قراءة "
+    + "الصفحة؛ لم يُنفذ شيء إضافي."),
+  "watch-it": clientLine("team-film.watchIt"),
+  "film-no-words": clientLine("team-film.noWords"),
+};
+
+/** The film's own answers; their Arabic waits on the held list. */
+export const FILM = {
+  film: clientLine("team-film.film"), words: clientLine("team-film.words"),
+  goesOn: clientLine("team-film.goesOn"),
+  notGood: clientLine("team-film.notGood"),
 };
 
 /** How long ago, in whole days, hours or minutes. */
