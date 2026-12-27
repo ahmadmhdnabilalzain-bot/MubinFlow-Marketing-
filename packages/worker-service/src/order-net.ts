@@ -224,8 +224,43 @@ async function one(e: JobEnv, client: string, order: string,
     "run", undefined, "step-stuck");
 }
 
+const RECORDS = [...Object.keys(ORDER_KINDS), "logo-order-file"];
+
+/** A paid order no machine has begun an hour after its payment. */
+async function unbegun(e: JobEnv, client: string, at: string) {
+  const store = e.host.ports.store, now = Date.parse(at);
+  const paid = await store.list(client, "signup-order");
+  const jobs = await store.list(client, "job");
+  if (!paid.ok || !jobs.ok) return;
+  const states = await e.records.list<JobState>("job-state", `${client}/`);
+  for (const { record: o } of paid.records) {
+    if (o.state !== "paid" || !o.paidAt
+      || now - Date.parse(o.paidAt) < HOUR) continue;
+    let begun = states.some((s) => s.value.job.endsWith(`:${o.id}`));
+    for (const c of RECORDS) {
+      begun ||= await e.records.get(c, `${client}/${o.id}`) !== undefined;
+    }
+    if (begun) continue;
+    const got = await asked(e, client, o.id, now);
+    // a row that names the order by its job number asks of it too
+    let told = false;
+    for (const j of jobs.records.filter((x) => x.record.order === o.id)) {
+      told ||= (await asked(e, client, j.record.number, now))?.cared ?? true;
+    }
+    if (got === null || got.cared || told) continue;
+    const [row] = got.own;
+    if (row && !row.closedAt && !row.answer) continue;
+    await marketingHeldAlarm(store, client, rowOf(o.id), `order ${o.id}`,
+      marketingShown(`order ${o.id} stands still: paid ${
+        o.paidAt.slice(0, 10)}, and no machine has begun it.`, 400), at,
+      "run", undefined, "step-stuck");
+  }
+}
+
 /** Run at every tick, after the order machines had their turn. */
 export async function orderNet(e: JobEnv, client: string, at: string) {
+  await unbegun(e, client, at).catch((x: unknown) =>
+    logError(x, { client, job: "order-net", ts: at }));
   for (const collection of Object.keys(ORDER_KINDS)) {
     for (const { key, value } of await e.records.list<Rec>(collection,
       `${client}/`)) {

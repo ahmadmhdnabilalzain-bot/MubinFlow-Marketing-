@@ -248,5 +248,25 @@ describe("what counts as cared for", () => {
       expect((await r.rows())[0]!.clientWords).toBe(
         "We are waiting for your answer (order o1).");
     });
+
+  it("a paid order with no record has one row an hour after payment",
+    async () => {
+      const r = rig();
+      const order = { id: "o1", state: "paid", paidAt: at(0) };
+      const real = r.store.list.bind(r.store);
+      Object.assign(r.store, { list: async (c: string, kind: string,
+        f?: never) => kind === "signup-order" ? { ok: true,
+        records: [{ record: order, version: 1 }] }
+        : real(c, kind as never, f) });
+      await r.day(0.02);
+      expect(await r.rows()).toHaveLength(0);
+      for (let d = 1; d < 40; d += 1) await r.day(d);
+      expect(await r.open()).toHaveLength(1);
+      expect(await r.rows()).toHaveLength(1);
+      await r.put("website-order", { step: "website-build", since: at(40),
+        done: true });
+      await r.day(41);
+      expect(await r.open()).toHaveLength(0);
+    });
 });
 
