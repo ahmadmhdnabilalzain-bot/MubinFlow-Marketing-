@@ -125,7 +125,8 @@ them too; on main all of it is run.
 3. Merge your records branch into core. One file clashes,
    `docs/rules-register/lines.json`: it is generated, take either side and
    build it anew (`node tools/rules-register.mjs build`).
-   `npm run gen:text` twice: the second run must change nothing. The last commit must NOT carry `[skip ci]`.
+   `npm run gen:text` twice: the second run must change nothing.
+   The last commit must NOT carry `[skip ci]`.
    The records change ledger and list files, so GitHub's check runs anew.
 4. Before the push, on the worker's machine: every test that reads the
    source or a list (command in the proof file). Left out twice, it cost a
