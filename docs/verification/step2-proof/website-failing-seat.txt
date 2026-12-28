@@ -1,0 +1,17 @@
+Website order with one failing seat: last line of each run, 27 December
+The hour (UTC) tells the version: runs before 21:50 on V or W, from
+21:50 on W with the compare mend (26d2899fbf) or X. Read by the lead.
+'delivered=0' with close=none is the pass: held, one row, client told.
+
+20:29 case=none close=goon delivered=3 at=hosting
+20:37 case=none close=page delivered=3 at=hosting
+22:22 case=none close=none delivered=3 alarms=2 told=0 at=hosting
+21:30 case=builder close=none delivered=0 at=website-build
+21:43 case=builder close=goon delivered=11 at=hosting
+22:05 case=builder close=page delivered=9 alarms=2 told=3 at=hosting
+22:06 case=maker close=none delivered=0 alarms=3 told=3 at=website-visuals
+22:22 case=maker close=goon delivered=9 alarms=2 told=4 at=hosting
+23:37 case=maker close=page delivered=9 alarms=2 told=4 at=hosting
+22:04 case=judge close=none delivered=0 at=build-match
+21:53 case=judge close=goon delivered=11 at=hosting
+23:51 case=judge close=page delivered=9 alarms=2 told=3 at=hosting

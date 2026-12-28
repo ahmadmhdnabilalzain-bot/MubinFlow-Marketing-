@@ -73,18 +73,15 @@ Run host-prod alone: beside other work a few of its tests time out.
 
 ## 3. Tests to run before ANY push to the whole check
 
-`docs/verification/step2-core-state.md` on core has the list ("Push gate").
-In short, on core (some of these files are not on the lead's branch): all
-tests that read the source or a list, and the generated text twice:
+`docs/verification/step2-core-state.md` on core, "How to run", has ONE
+command that picks and runs them all (about 470 files, 25 minutes). Copy it
+from there. Then:
 
     npm run gen:text && npm run gen:text && git status --short
-    node tools/tmp.mjs --tsx node --test --test-concurrency=1 \
-      tools/{silent-row-clock,option-keep,kept-paid-guard,order-callers}\
-    .test.mjs tools/{endless-loops,words-whole,words-whole-tools}.test.mjs \
-      tools/{talk-channels,talk-entries,talk-guard,release-roads}.test.mjs \
-      tools/{pool-audit-door,door-split,regen-text}.test.mjs \
-      tools/{rules-register-sweep,ledger-map}.test.mjs
-    npm run check:a
+    npm run check:a && npm run gen:check
+
+`entry-point-form` is run alone: beside `endless-loops` it can fail by the
+other's temporary folder. That could also happen in GitHub's run.
 
 ## 4. GitHub's whole check
 

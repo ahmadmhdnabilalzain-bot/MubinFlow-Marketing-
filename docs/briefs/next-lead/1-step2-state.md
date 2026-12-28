@@ -87,7 +87,7 @@ it (ruling 20:12Z); on main the whole proof is run.
 | social orders with a silent or failing seat | V | red, mended in W |
 | the same | X | passed, 18 cases |
 | the real server: kills, outage, deploy | X | passed, 32 of 32 |
-| website with a failing seat, 12 cases | X | 8 run by hand, below |
+| website with a failing seat, all 12 cases | V to X | passed |
 | types of all packages | W | 0 errors |
 | web build | W | passed |
 | team page tests (apps/web) | X | 58 of 58 |
@@ -96,8 +96,10 @@ it (ruling 20:12Z); on main the whole proof is run.
 Website with a failing seat (days of the invented order at delivery):
 none failing: delivered day 3. Builder: page answered, day 9; go-on, day 11;
 nobody, held and the client told. Maker: go-on, day 9; nobody, held and told.
-Judge: go-on, day 11; nobody, held and told. Still to run: maker and judge
-with the page answered, and all twelve on Z2.
+Judge: page answered, day 9; go-on, day 11; nobody, held and told. All twelve
+passed, but not all on one version: the hours and versions stand in
+`website-failing-seat.txt` in the folder. None of them ran on Z2: run all
+twelve there, in pieces.
 
 GitHub on Y: 68 parts passed, 9 failed, 1 cut by its time limit. By part:
  `docs/verification/step2-proof/github-run-Y.txt`.
