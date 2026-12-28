@@ -88,8 +88,10 @@ it (ruling 20:12Z); on main the whole proof is run.
 | the same | X | passed, 18 cases |
 | the real server: kills, outage, deploy | X | passed, 32 of 32 |
 | website with a failing seat, all 12 cases | V to X | passed |
-| types of all packages | W | 0 errors |
-| web build | W | passed |
+| GitHub's whole check, 78 parts | Z2 | 78 of 78, run 52189576235 |
+| types of all packages | Z2 | 0 errors |
+| web build | Z2 | passed |
+| host-prod, the server's own tests | Z2 | 1338 passed, 4 skipped |
 | team page tests (apps/web) | X | 58 of 58 |
 | paid steps that fail for good | X | 14 of 14, by core's test |
 
@@ -104,24 +106,33 @@ twelve there, in pieces.
 GitHub on Y: 68 parts passed, 9 failed, 1 cut by its time limit. By part:
  `docs/verification/step2-proof/github-run-Y.txt`.
 
-NOT RUN on the last version: host-prod's own tests whole (stopped on X), the
-types and the web build on Z2, and the extra list in the proof file.
+NOT RUN on Z2: the parts of the proof that GitHub does not run (all passed on
+V to X, the table above) and the extra list in the proof file.
+
+What Z2 changed since X can reach: the website orders and the website with a
+failing seat (`site-used`, the comparisons), and the social orders (the
+film's still). Those three groups are run again on Z2. Kills at random
+moments, the media rig and the real server: judge by the difference, or run
+them too; on main all of it is run.
 
 ## The next steps, in this order
 
 1. Read CLAUDE.md, HANDOVER.md, the four files of this folder. Make your own
    branch from `claude/exciting-albattani-mxrvhs`.
-2. Read GitHub's run 52189576235 on Z2 (HANDOVER.md). A red there: brief ONE
-   worker (Sonnet, on `claude/w-closed-loop`), small commits, nothing else.
-   All green: go on with 3.
-3. Merge your records branch into core. `npm run gen:text` twice: the second
-   run must change nothing. The last commit must NOT carry `[skip ci]`.
+2. Run the three groups above on Z2 0ba5f9887d (`2-proof.md`), then the
+   extra list. A red there: brief ONE worker (Sonnet, on
+   `claude/w-closed-loop`), small commits, nothing else.
+3. Merge your records branch into core. One file clashes,
+   `docs/rules-register/lines.json`: it is generated, take either side and
+   build it anew (`node tools/rules-register.mjs build`).
+   `npm run gen:text` twice: the second run must change nothing. The last commit must NOT carry `[skip ci]`.
+   The records change ledger and list files, so GitHub's check runs anew.
 4. Before the push, on the worker's machine: every test that reads the
    source or a list (command in the proof file). Left out twice, it cost a
    whole round each time.
 5. Open the pull request `claude/w-closed-loop` to `main`. Its check is the
    whole check, 78 parts, 1 h 10 to 1 h 20. Push nothing while it runs: a
-   newer push cancels it. The merge into main had no conflict on Y.
+   newer push cancels it. Z2 merges into main without a conflict.
 6. Beside it, on your machine, the parts GitHub does not run (proof file).
    At most two heavy runs at once on 4 cores.
 7. All green and proven on that exact hash: merge.

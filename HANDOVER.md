@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-27T23:45Z (lead). The owner, 23:05Z: "save the results of
+Updated: 2026-12-28T01:26Z (lead). The owner, 23:05Z: "save the results of
 the test and update the handover. next week i will open another account of
 claude and continue this step and pending steps so make sure the handover is
 extremely detailed" (LEDGER 5ek).
@@ -63,10 +63,11 @@ December, in small merges; the clean-up; task 4.
   only its worker's state file.
 - What it holds, what is proven, what is red:
   `docs/briefs/next-lead/1-step2-state.md`.
-- GitHub's whole check on Z2 0ba5f9887d: run 52189576235, begun 23:41Z.
-  Read its result FIRST: `gh api repos/<owner>/<repo>/actions/runs/`
-  `52189576235/jobs?per_page=100`. The run before, on Y: 68 passed, 9
-  failed; each cause stands in the file above and is mended in Z2.
+- GitHub's whole check on Z2: run 52189576235, SUCCESS, 78 of 78 (one part
+  repeated once: a font download answered 503). Types, web build and
+  host-prod's 1338 tests: green on Z2, by the lead.
+- STILL MISSING before the merge: the long walks and the extra list on Z2,
+  and the pull request. Next steps: the file above.
 - Results: `docs/verification/step2-proof/`. The proof's tools:
   `claude/w-prove` a15e6052e4 with `proof-tools.patch` from that folder.
 - NEVER to core: what carries 9b9953d2 without its undoing; one-row-n
