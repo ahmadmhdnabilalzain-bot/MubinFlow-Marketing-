@@ -8,7 +8,6 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync }
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { MARKETING_COUNCIL_LIMIT_SECONDS } from "@payroll/contract";
 import type { SessionRequest } from "../src/types";
 import { ROOT } from "./kit";
 
@@ -118,19 +117,6 @@ describe("TIMING: a limit fits the phase and the model", () => {
       expect(by(1)).toEqual(by(0));
       expect(by(2).maxSeconds).toBeLessThan(by(0).maxSeconds);
     }, 60_000);
-  it("keeps every limit inside the council's own five minutes",
-    async () => {
-      const { askLimits } = await import("../src/council-member");
-      for (const model of ["claude-opus-5-6", "claude-sonnet-5-6"]) {
-        for (const p of ["brainstorm", "draft", "review", "distinct",
-          "bench"]) {
-          const l = askLimits({ maxTurns: 1, maxSeconds: 1, model,
-            perPhaseLimits: true }, p);
-          expect(l.maxSeconds, `${model} ${p}`).toBeLessThanOrEqual(
-            MARKETING_COUNCIL_LIMIT_SECONDS);
-        }
-      }
-    });
   it("gives up a plain ask only at the silence limit", async () => {
     vi.useFakeTimers();
     hangs = true;

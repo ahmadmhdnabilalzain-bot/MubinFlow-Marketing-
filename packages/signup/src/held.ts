@@ -65,7 +65,7 @@ export function heldWhy(owed: Owed | undefined): string {
       + `${owed.missing.join("; ")}.`;
   }
   return `${PAID} Work starts by itself once what your order still `
-    + "needs is in.";
+    + `needs is in. ${owed.message}`;
 }
 
 const note = (why: string) => why.length <= 300 ? why

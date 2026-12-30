@@ -257,7 +257,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: تذكير: هناك مادة بانتظارك. سجّل الدخول لاعتمادها أو إرسال ملاحظاتك. بعد
   {hours} ساعة من الصمت نعتمدها.
 
-### search (252 lines, gated)
+### search (254 lines, gated)
 
 - `search.title.home-unreachable`
   EN: The home page could not be read
@@ -1043,6 +1043,17 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Google Search Console, {from} to {to}: your site has not shown in any
   search yet.
   AR: ‏Google Search Console، من {from} إلى {to}: لم يظهر موقعك في أي بحث بعد.
+- `search.report.gsc.none`
+  EN: Google Search Console is not connected, so there are no clicks,
+  impressions or positions to show. Connect it in your account and next
+  month's report will include them.
+  AR: ‏Google Search Console غير مربوط بحسابك، لذلك لا توجد نقرات أو ظهور أو
+  ترتيب لعرضها. اربطه من حسابك وسيتضمنها تقرير الشهر القادم.
+- `search.report.gsc.failed`
+  EN: Google Search Console is connected but could not be read this month, so
+  no figures are shown. We will try again next month.
+  AR: ‏Google Search Console مربوط لكن تعذّرت قراءته هذا الشهر، لذلك لا نعرض
+  أي أرقام. سنحاول مرة أخرى الشهر القادم.
 - `search.report.ai.line`
   EN: We put {asked} of your agreed questions to a smart assistant; it named
   your business in {named}.
@@ -7130,7 +7141,7 @@ then add the group to `org/client-arabic/gated.json`.
 
 ## B. In the app messages (apps/web/src/messages/)
 
-104 lines sit in gated parts; 1484 lines sit in parts with no gate record at
+104 lines sit in gated parts; 1483 lines sit in parts with no gate record at
 all and are served as they are. Lines per part:
 
 - app: 63
@@ -7178,7 +7189,7 @@ all and are served as they are. Lines per part:
 - services: 2
 - shell: 9
 - signIn: 26
-- signup: 73
+- signup: 72
 - standing: 12
 - states: 9
 - support: 84

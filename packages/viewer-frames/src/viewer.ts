@@ -107,7 +107,8 @@ export function createFrameViewer(c: ViewerConfig): MarketingViewer {
     const end: SessionEnd = await c.session.run({
       system: still ? SYSTEM_STILL : SYSTEM, model: c.model,
       first: firstMessage(cuts.length, refs.length, earlyFrames(cuts),
-        still), tools: tools(still), native: [], limits, signal: new AbortController().signal,
+        still), tools: tools(still), native: [], limits,
+      signal: new AbortController().signal,
       emit: (e) => { if (e.kind === "message") t.said += `${e.text}\n`; },
       dispatch: async (name, input): Promise<ToolReply> => {
         calls.push({ name, input });
