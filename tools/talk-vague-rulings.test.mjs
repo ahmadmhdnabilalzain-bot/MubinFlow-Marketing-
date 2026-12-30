@@ -30,7 +30,8 @@ for (const vague of VAGUE) {
     const rulings = [], shown = [];
     const t = await settle(filed(), { id: 'J/x', channel: 'app-look',
       opener: 'creative-director', answerer: 'web-developer',
-      about: ABOUT, answer: 'It fits.', save: () => {}, material: () => 'the page',
+      about: ABOUT, answer: 'It fits.', save: () => {},
+      material: () => 'the page',
       read: async () => ({ settled: false, words: 'It is still cut.' }),
       again: async () => 'It still fits.',
       rule: async (x) => { rulings.push(x); return ruled(vague, false); },
