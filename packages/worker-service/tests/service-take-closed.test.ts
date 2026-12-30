@@ -3,6 +3,8 @@
 // closes saying nothing was bought. A step made once is still walked.
 import { marketingAnswerAlarm } from "@payroll/marketing/marketing";
 import { describe, expect, it } from "vitest";
+import { paidOrder } from
+  "../../marketing/tests/marketing/services/paid-kit";
 import { createService, memoryRecords, pilotHost } from "../src";
 import { addClient, fakeJobs, movingClock, open, scripted } from "./kit";
 
@@ -13,6 +15,9 @@ async function lostRun(artifact: string) {
   const m = movingClock("2026-12-06T06:00:00.000Z");
   const p = await open({ session: scripted(), clock: m.clock });
   await addClient(p, CLIENT);
+  // the month's steps are walked for a paid month (5dr)
+  await paidOrder({ client: CLIENT, host: { ports: p.ports } } as never,
+    { package: 1 });
   const ports = p.ports as any;
   const good = ports.store;
   const state = { cut: true, runs: [] as string[] };

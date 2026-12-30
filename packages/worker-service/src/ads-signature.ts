@@ -122,6 +122,11 @@ const seatsOf = (o: AdsSignRun, { files }: Seen): MarketingTalkSeats => {
       files);
       return { stands: r.yes, words: r.words };
     }),
+    takeBack: marketingRuling(async (t: MarketingTalk, q: string) => {
+      const r = await reading(o, t.ruler!, `${q} Say clear to take your `
+        + "ruling back, stop if not, and why.", history(t), files);
+      return { takeBack: r.yes, words: r.words };
+    }),
     have: async (who, t) => {
       const r = await reading(o, who, "The manager has ruled. Say clear if "
         + "you accept it, stop if not, and what you accept.", history(t),

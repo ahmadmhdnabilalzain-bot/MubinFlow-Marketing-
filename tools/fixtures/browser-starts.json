@@ -129,6 +129,13 @@
     "tools/social-study.mjs",
     "tools/web-blocks-live.mjs"
    ]
-  }
- ]
+  },
+    {
+      "why": "a starter copied into a site's own folder: it cannot import ours",
+      "files": [
+        "packages/site-workspace/starters/cap-perf-starter/tools/bake-env.mjs",
+        "packages/site-workspace/starters/spatial-starter/tools/browser.mjs"
+      ]
+    }
+  ]
 }

@@ -32,9 +32,9 @@ describe("the scheduler on a logo order", () => {
     async () => {
       const paid: LogoEvent[] = [{ kind: "intake" },
         { kind: "brief-confirmed" }, { kind: "paid" } as LogoEvent];
+      // the brief we write asks nothing of them: their yes approved it
       const asked = [[...paid, { kind: "facts-asked",
-        fact: "English name" } as never],
-      [...paid, { kind: "brief-written" } as never]];
+        fact: "English name" } as never]];
       for (const events of asked) {
         const records = memoryRecords();
         await records.put("logo-order", "c/L1", { step: "x", since: START });

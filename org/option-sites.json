@@ -401,18 +401,15 @@
   },
   {
    "dir": "packages/marketing/src/marketing/services",
-   "file": "orchestrator-order.ts",
-   "export": "marketingDropUnsoldSteps",
-   "why": "steps the order does not include; not options shown"
+   "file": "intake-chat-brief.ts",
+   "export": "marketingBriefShown",
+   "why": "every answer and the draft as shown back; no set to pick from"
   },
   {
    "dir": "packages/marketing/src/marketing/services",
-   "file": "plan-shown.ts",
-   "export": "MarketingPlanShown",
-   "why": [
-    "the hash of each document the plan screen showed; no set",
-    "to pick from"
-   ]
+   "file": "orchestrator-order.ts",
+   "export": "marketingDropUnsoldSteps",
+   "why": "steps the order does not include; not options shown"
   },
   {
    "dir": "packages/marketing/src/marketing/services",
