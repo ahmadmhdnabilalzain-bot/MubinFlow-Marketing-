@@ -85,6 +85,14 @@ describe("the client's yes after a restart", () => {
         expect(at).not.toContain(-1);
       }
     });
+  it("keeps the hash whatever order is noted, or none", async () => {
+    const { written } = await restarted();
+    for (const rowOrder of [undefined, { brief: ["Audience"],
+      form: ["amount", "zone"] }]) {
+      expect(marketingBriefHash({ ...written, rowOrder }))
+        .toBe(marketingBriefHash(written));
+    }
+  });
   it("gives another hash for a changed word", async () => {
     const { written, read } = await restarted();
     const changed = { ...read, brief: { ...read.brief,
