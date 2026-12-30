@@ -327,7 +327,10 @@ describe("ninety thousand characters in a chat", () => {
     const p = await call("POST", "/messages", token,
       { text: `api: ${long}` });
     expect(p.status, JSON.stringify(p.body)).toBe(200);
-    expect(await kept("api: ")).toBe(true);
+    // the upload above may still be answering: words sent meanwhile wait
+    // their turn beside the chat, and join it when that run ends
+    await vi.waitFor(async () =>
+      expect(await kept("api: ")).toBe(true), { timeout: 20_000 });
     // the file sent just before reached the adjust chat by name
     const g = await w.kit.ports.store.get(CLIENT, "adjust-chat", w.job);
     expect(g.ok && g.record.turns.some((t) =>
