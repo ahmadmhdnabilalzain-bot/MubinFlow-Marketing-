@@ -39521,9 +39521,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:511",
+   "id": "org/old-ways.json:529",
    "file": "org/old-ways.json",
-   "line": 511,
+   "line": 529,
    "words": [
     "\"do not hold the order\","
    ],
@@ -39536,9 +39536,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:527",
+   "id": "org/old-ways.json:545",
    "file": "org/old-ways.json",
-   "line": 527,
+   "line": 545,
    "words": [
     "\"text\": \"Do not hold the order on it.\""
    ],
@@ -39551,9 +39551,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:552",
+   "id": "org/old-ways.json:570",
    "file": "org/old-ways.json",
-   "line": 552,
+   "line": 570,
    "words": [
     "\"id\": \"5dp-refuse\","
    ],
@@ -39566,9 +39566,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:557",
+   "id": "org/old-ways.json:575",
    "file": "org/old-ways.json",
-   "line": 557,
+   "line": 575,
    "words": [
     "\"(may|can) (refuse|reject|overrule) (the )?(manager|\","
    ],
@@ -39581,9 +39581,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:573",
+   "id": "org/old-ways.json:591",
    "file": "org/old-ways.json",
-   "line": 573,
+   "line": 591,
    "words": [
     "\"text\": \"A maker may refuse the manager's decision.\""
    ],
@@ -39596,9 +39596,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:635",
+   "id": "org/old-ways.json:653",
    "file": "org/old-ways.json",
-   "line": 635,
+   "line": 653,
    "words": [
     "\"old\": \"a must the order goes on without, to be settled ",
     "later\","
@@ -39612,9 +39612,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:637",
+   "id": "org/old-ways.json:655",
    "file": "org/old-ways.json",
-   "line": 637,
+   "line": 655,
    "words": [
     "\"a detail of the later build[^.]{0,80}is not such a must\","
    ],
@@ -39627,9 +39627,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:638",
+   "id": "org/old-ways.json:656",
    "file": "org/old-ways.json",
-   "line": 638,
+   "line": 656,
    "words": [
     "\"must stays `?open`? only when no concept\""
    ],
@@ -39642,9 +39642,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:652",
+   "id": "org/old-ways.json:670",
    "file": "org/old-ways.json",
-   "line": 652,
+   "line": 670,
    "words": [
     "\"A must stays `open` only when no concept co\","
    ],
@@ -39657,9 +39657,9 @@
    ]
   },
   {
-   "id": "org/old-ways.json:743",
+   "id": "org/old-ways.json:761",
    "file": "org/old-ways.json",
-   "line": 743,
+   "line": 761,
    "words": [
     "\"old\": \"an intake that never asks for examples, or drops ",
     "one\","

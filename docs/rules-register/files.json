@@ -22359,7 +22359,7 @@
   },
   {
    "id": "packages/contract/src/marketing-consult.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// never replaces a review, a sign-off, a release or a ",
@@ -27920,11 +27920,13 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "* done: we never host or launch a client's site. */ ⏎ // ",
-    "the folder must still be the one approved (4qh)"
+    "* done: we never host or launch a client's site. A file a ",
+    "step holds is ⏎ // the folder must still be the one ",
+    "approved (4qh)"
    ],
    "check": "code",
    "evidence": [
+    "packages/host-prod/tests/delivery-busy.test.ts",
     "packages/host-prod/tests/review-today-locks.test.ts"
    ]
   },
@@ -28227,17 +28229,15 @@
   },
   {
    "id": "packages/host-prod/src/order-file-lock.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "/** Runs `fn` only if the file is free now; null when it ",
-    "is not. */"
+    "is not. */ ⏎ * the next pass, never waited for. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/delivery-busy.test.ts"
    ]
   },
   {
@@ -28378,11 +28378,9 @@
     "// wins, however many hosts share the database, and a slot ",
     "taken is never"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/runner-lanes.test.ts"
    ]
   },
   {
@@ -28468,7 +28466,7 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/review-runner-pace.test.ts",
-    "packages/host-prod/tests/six-orders.test.ts"
+    "packages/host-prod/tests/runner-lanes.test.ts"
    ]
   },
   {
@@ -28585,7 +28583,7 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/ads-missing-doors.test.ts",
-    "packages/host-prod/tests/film-check.test.ts"
+    "packages/host-prod/tests/delivery-busy.test.ts"
    ]
   },
   {
@@ -32352,11 +32350,12 @@
    "words": [
     "// unread is never \"nothing was sent back\": the post waits"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/action-roads",
+     ".test.ts"
+    ]
    ]
   },
   {
@@ -33104,7 +33103,7 @@
    "evidence": [
     "packages/marketing/tests/limits/allowed-cuts.json",
     [
-     "packages/marketing/tests/marketing/services/round2-spend",
+     "packages/marketing/tests/marketing/services/action-roads",
      ".test.ts"
     ]
    ]
@@ -33202,15 +33201,35 @@
    ]
   },
   {
-   "id": "packages/marketing/src/marketing/services/talk-seen.ts",
-   "rules": 1,
+   "id": "packages/marketing/src/marketing/services/talk-ruler-view.ts",
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "// none, this refuses aloud: nothing stands in for the ",
-    "client."
+    "// never wrote is said to have written nothing; a part ",
+    "that should be ⏎ * what a ruler reads is never cut. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/talk-seen.ts",
+   "rules": 4,
+   "kinds": "all",
+   "words": [
+    "// Where the store holds none, or cannot be read, this ",
+    "refuses aloud, with ⏎ * nothing is said to have, so no ",
+    "talk waits on words that never come. */"
    ],
    "check": "code",
    "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/talk-seen-st",
+     "ates.test.ts"
+    ],
     "packages/marketing/tests/marketing/services/talk-seen.test.ts"
    ]
   },
@@ -37923,7 +37942,7 @@
    "check": "code",
    "evidence": [
     "packages/runner/tests/chat-say.test.ts",
-    "packages/runner/tests/review-services-scope.test.ts"
+    "packages/runner/tests/intake-ruler-seen.test.ts"
    ]
   },
   {
@@ -46556,12 +46575,12 @@
   },
   {
    "id": "packages/worker-service/src/types.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
-    "* or null. A client never read is never walked, so it is ",
-    "alerted. */ ⏎ /** The operations mail: a record of a stop, ",
-    "never a question that"
+    "* up at a later tick, and never waits for it. */ ⏎ * or ",
+    "null. A client never read is never walked, so it is ",
+    "alerted. */"
    ],
    "check": "code",
    "evidence": [

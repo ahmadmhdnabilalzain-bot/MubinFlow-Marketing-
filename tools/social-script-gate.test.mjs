@@ -167,3 +167,17 @@ test('take the signature away and nothing more is made', async () => {
   }
   assert.deepEqual(paid, []);
 });
+
+test('the question of a brief leaves once the brief is signed', async () => {
+  let asked = 0;
+  const videoBrief = async (...a) => (asked++ === 0
+    ? { questions: ['Who may approve the price claim?'] }
+    : standInBriefSeats.videoBrief(...a));
+  const { seams, base, p } = await planned({ agents: { videoBrief } });
+  const rows = () => JSON.parse(fs.readFileSync(path.join(base, 'pieces',
+    'c', 'o1', 'held.json'), 'utf8')).map((r) => r.matter);
+  await assert.rejects(seams.makeVideo('c', 'o1', p, p.script), /price/);
+  assert.deepEqual(rows(), [`video-brief:${p.id}`]);
+  await seams.makeVideo('c', 'o1', p, p.script);
+  assert.deepEqual(rows(), []);
+});

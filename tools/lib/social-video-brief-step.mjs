@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { approve } from './approval-run.mjs';
+import { rowGoneIn } from './held-file.mjs';
 import { heldRow } from './held-row.mjs';
 import { talkProblems, talksAt } from './talks.mjs';
 import { writeAtomic } from './atomic-write.mjs';
@@ -72,5 +73,7 @@ export function briefStep(k) {
     }
     fileSignedBrief(at, p.id, script, { by: r.by,
       date: new Date().toISOString().slice(0, 10), body });
+    // signed: its question to the account manager is answered
+    rowGoneIn(at, `video-brief:${p.id}`);
   };
 }
