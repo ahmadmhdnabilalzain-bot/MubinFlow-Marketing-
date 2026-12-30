@@ -37,7 +37,6 @@ const TURN_ROWS: [string, string[]][] = [
     "packages/reader-panel/src/panel.ts",
     "packages/reader-panel/src/ruler.ts",
     "packages/runner/src/council-members.ts",
-    "packages/runner/src/floor-seats.ts",
     "packages/stranger-test/src/viewers.ts",
     "packages/viewer-frames/src/viewer.ts",
   ]],
