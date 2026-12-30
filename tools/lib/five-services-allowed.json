@@ -160,6 +160,11 @@
    ["guard","assert.equal(fileHits('a.md', 'we do email ",
     "marketing').length, 1);"]
   ],
+  "tools/lib/build-role.mjs": [
+   ["sense",
+    "+ ' live action, UGC and cinematic work; code tools make vector and",
+    " UI'"]
+  ],
   "tools/visual-evidence.test.mjs": [
    ["guard",
     "const looks = (a, id = 'digital-card-page') => a.matrices.brandM.r",
