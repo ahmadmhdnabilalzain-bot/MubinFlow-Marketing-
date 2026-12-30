@@ -70,17 +70,14 @@ export const SEAT_ROADS: Record<string, Road> = {
   "host-prod/src/worker.ts": { walks: [
     "consent reader, the worker's"] },
   "host-prod/src/logo-host.ts": { walks: [],
-    notWalked: "a whole order's own flow under tools/lib, which names its "
-      + "own order file and job; walked by the tools' tests, not "
-      + "through the door here " },
+    notWalked: "walked on its own in seat-order-flows.test.ts, the "
+      + "logo order" },
   "host-prod/src/runner-orders.ts": { walks: [],
-    notWalked: "a whole order's own flow under tools/lib, which names its "
-      + "own order file and job; walked by the tools' tests, not "
-      + "through the door here " },
+    notWalked: "walked on its own in seat-order-flows.test.ts, the "
+      + "website order" },
   "host-prod/src/website-makers.ts": { walks: [],
-    notWalked: "a whole order's own flow under tools/lib, which names its "
-      + "own order file and job; walked by the tools' tests, not "
-      + "through the door here " },
+    notWalked: "walked on its own in seat-order-flows.test.ts, the "
+      + "website order" },
   "worker-service/src/ads-asks.ts": { walks: [],
     notWalked: "no model call of its own: its askOf is the record of what "
       + "was asked " },
