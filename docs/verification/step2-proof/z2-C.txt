@@ -42,3 +42,9 @@ AFTER THE MEND, lead's head 4a1a7b41fc, real chat page, EN and AR
   page, 200. 7 of 7 steps pass.
   In Arabic the website button is Arabic; the content button is
   English, its key being on the held Arabic list.
+
+PARTS 2 and 3  every tools/paid-yes-*.test.mjs (35 files)
+  node --test --test-concurrency=2: 35 of 35 pass, 100 min.
+  One yes, the run killed at each write, one send (the tests'
+  own check against the stand-in seller's log): film, logo, 3D,
+  music, picture, website picture, restyle, speech, words.
