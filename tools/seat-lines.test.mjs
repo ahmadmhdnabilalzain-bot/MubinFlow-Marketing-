@@ -26,6 +26,7 @@ const door = (id, step, service) =>
 const missing = (text) => LINES.filter((re) => !re.test(text)).map(String);
 
 test('every agent file carries every seat line', () => {
+  assert.ok(agents.length > 20);
   for (const id of agents) assert.deepEqual(missing(role(id)), [], id);
 });
 
@@ -42,6 +43,7 @@ test('a talk reply is told where a complaint goes (4rt)', () => {
 });
 
 test('no agent is told the rules of our own site', () => {
+  assert.ok(agents.length > 20);
   for (const id of agents) {
     assert.deepEqual(OUR_SITE.filter((r) => new RegExp(`\\b${r}\\b`)
       .test(role(id))), [], id);
@@ -49,6 +51,7 @@ test('no agent is told the rules of our own site', () => {
 });
 
 test('our own brand\'s positioning is told to no agent', () => {
+  assert.ok(agents.length > 20);
   for (const id of agents) {
     assert.doesNotMatch(role(id), /brand site|Our own brand is all-in-one/, id);
   }

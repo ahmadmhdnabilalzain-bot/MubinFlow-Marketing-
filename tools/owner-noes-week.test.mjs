@@ -25,7 +25,9 @@ test('no 5dk: a Pinterest ad platform is named', async () => {
 });
 
 test('no 5dk: an agent is told of Pinterest', () => {
-  for (const id of readdirSync('agents')) {
+  const ids = readdirSync('agents');
+  assert.ok(ids.length > 20);
+  for (const id of ids) {
     const file = `agents/${id}/agent.md`;
     assert.doesNotMatch(readFileSync(file, 'utf8'), /pinterest/i, file);
   }
