@@ -33,3 +33,12 @@ ads, search, booked-day and order-net-silent: 76 files, 715 pass. A
 silence wrapped in another error is read as silence too.
 Support answers were on the same list: read, and they go on by their own
 clock after the row (support-reask.ts), so nothing was changed.
+
+7. A logo order that only waits for the client (its facts, its brief, its
+   review) was told to the team as standing still, and to the client as
+   late, from the first day: the watch read the website's list of client
+   steps. It reads the logo's own now. Test order-net-client-turn: 3 of 21
+   red before, 21 of 21 after; every client step of a website, a logo and
+   an ads order is walked for 40 days.
+8. Readers of a verdict that took one quoted by a seat that saw nothing:
+   mended in tools and packages; a test refuses a new one.

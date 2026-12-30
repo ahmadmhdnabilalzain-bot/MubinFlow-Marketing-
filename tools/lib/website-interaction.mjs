@@ -19,7 +19,7 @@ import { conceptOf } from './concept-of.mjs';
 import { loopConfig, LoopRefusal, loopModels, reviewHeld }
   from './gen-loop-config.mjs';
 import { claimGeneration } from './generation-lift.mjs';
-import { jsonOf, parseReview } from './gen-loop-record.mjs';
+import { parseReview, madeJson } from './gen-loop-record.mjs';
 import { judgeTalk, ruledStop, upSeats }
   from './judge-talk.mjs';
 import { heldPlan, ruledRework, ruledRun }
@@ -98,7 +98,7 @@ function caller(ctx, deps, record) {
 /** The answer read, and what is wrong with it. */
 function parsed(text, name, check) {
   try {
-    const out = jsonOf(text, `the ${name}`);
+    const out = madeJson(text, `the ${name}`);
     return { out, bad: check(out) };
   } catch (e) {
     if (!(e instanceof LoopRefusal)) throw e;

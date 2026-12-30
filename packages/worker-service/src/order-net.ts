@@ -64,6 +64,11 @@ const website: Kind = { ...flow, held: (r, now) => {
     ? client(o.since) : stuck(o.step);
 } };
 
+/** A logo has client steps of its own: its brief, its facts, its review. */
+const logo: Kind = { ...website, held: (r, now) =>
+  (CLIENT_STEPS as readonly string[]).includes(r.step ?? "")
+    ? client((r as { since?: string }).since) : website.held(r, now) };
+
 /** The review window of what was shown; past it, nothing wakes it. */
 function shownFor(o: SocialRecord, shownAt: string | undefined,
   now: number): Held | "waits" {
@@ -166,7 +171,7 @@ const schedule: Kind = { ...flow, unpaid: () => false, held: (r, now) => {
 
 /** Every order a client can buy. A logo order is kept as a website's. */
 export const ORDER_KINDS: Record<string, Kind> = { "social-order": social,
-  "website-order": website, "logo-order": website, "ads-order": ads,
+  "website-order": website, "logo-order": logo, "ads-order": ads,
   "search-order": search, [SCHEDULE]: schedule };
 
 const names = (text: string, order: string) =>

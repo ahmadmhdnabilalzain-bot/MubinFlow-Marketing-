@@ -321,3 +321,20 @@ export function aloneSaid(answer) {
  * one word quotes no form; anything longer stays beside the object. */
 export const unlabelled = (text) => String(text)
   .replace(/^\s*\p{L}+:?\s*(?=\{)/u, '');
+
+/** The object in an answer that is made content, words beside it allowed:
+ * a paid draft is never thrown away for its preamble. Never a verdict's
+ * reader (verdict-alone.test.mjs lists every caller). */
+export function madeOf(answer) {
+  const t = String(answer ?? '');
+  // the whole span first: a string inside may hold a code fence
+  const fenced = /```(?:json)?\s*([\s\S]*?)```/.exec(t)?.[1];
+  for (const body of [t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1),
+    fenced]) {
+    try {
+      const v = JSON.parse(body);
+      if (v && typeof v === 'object') return v;
+    } catch { /* the next form */ }
+  }
+  return null;
+}

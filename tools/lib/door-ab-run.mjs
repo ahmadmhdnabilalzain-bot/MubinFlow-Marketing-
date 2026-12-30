@@ -6,6 +6,7 @@
 // gates flag it, so rule faults are counted, not lost. Arm B swaps only
 // the door's text (the gateway still opens today's door for the call's
 // record and gates); its own prefix is measured here.
+import { aloneOf } from './strict-answer.mjs';
 import crypto from "node:crypto";
 import { runClaude } from "./claude-run.mjs";
 import { aliasOf } from "./claude-ask.mjs";
@@ -119,9 +120,8 @@ export function judgeTask(brief, answers) {
 
 /** The judge's JSON, read; maps the answer number back to the arm. */
 export function readJudge(text, id) {
-  const m = /\{[\s\S]*\}/.exec(text ?? "");
-  if (!m) throw new Error("the judge gave no JSON");
-  const j = JSON.parse(m[0]);
+  const j = aloneOf(text ?? "");
+  if (!j) throw new Error("the judge gave no JSON");
   if (![1, 2].includes(Number(j.stronger))) throw new Error(
     "the judge named no stronger answer");
   const arm = (n) => (n === 1) === (firstArm(id) === "A") ? "A" : "B";
