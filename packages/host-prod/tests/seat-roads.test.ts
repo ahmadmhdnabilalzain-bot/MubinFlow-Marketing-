@@ -13,7 +13,14 @@ import {
   runnerIntakeWatch, sdkAsk,
 } from "@payroll/marketing-runner";
 import { claudeSeatDrafter } from "@payroll/marketing-worker-service";
+import { marketingFixture, marketingGateActions }
+  from "@payroll/marketing/marketing";
+import { marketingTalkOpen, marketingTalkUnheard, marketingTalkWakeAt }
+  from "@payroll/engine/marketing";
+import { hostGate } from "../src/gate";
+import { gateTalksStep } from "../src/gate-talks-step";
 import { decideOf, readerOf } from "../src/model-ask";
+import { freshDb, hand, host, START } from "./kit";
 import { SEAT_ROADS } from "./seat-roads-list";
 import { SERVER_UNSET, standInClaude } from "./seat-stand-in";
 
@@ -89,6 +96,9 @@ const session = doorSession({ run: async (r: any) => {
 const cfg = () => ({ root: ROOT, session, limits: { maxTurns: 4,
   maxSeconds: 60, maxCostMicros: 150_000 } });
 
+const POST = "6c0b5c58-0a1d-4c1e-8f3a-222222222222";
+const ACT = "7d0b5c58-0a1d-4c1e-8f3a-333333333333";
+
 /** Each walked road, by its id in the list. */
 const WALKS: Record<string, () => Promise<void>> = {
   "support, no order, none bought": async () => {
@@ -145,6 +155,42 @@ const WALKS: Record<string, () => Promise<void>> = {
       service: "paid-social", decision: "click-cap" });
     await decide!({ role: "ppc-specialist", system: "Decide.", task: "a" });
     expect(asked()).toBeGreaterThan(before);
+  },
+  "release gate readers": async () => {
+    const h = await host(await freshDb(), { session: session as never });
+    await h.ports.store.create("walk-client", "post", { id: POST,
+      client: "walk-client", platform: "x", kind: "text", media: [],
+      builtFrom: [{ artifact: "client-brief", version: 1 }],
+      words: "مرحباً بكم", dueAt: START, state: "ready",
+      platformFields: {} } as never);
+    await h.ports.store.create("walk-client", "action", {
+      ...marketingFixture("action"), id: ACT, client: "walk-client",
+      carriesArabic: true, platform: "x",
+      payload: { type: "post", ref: POST, hash: "a".repeat(64) } } as never);
+    const before = ran;
+    await marketingGateActions(h.ports.store, "walk-client", [ACT],
+      hostGate({ session, model: "claude-sonnet-5-6",
+        store: h.ports.store }), START);
+    expect(ran).toBeGreaterThan(before);
+    await h.close();
+  },
+  "release gate talk, taken up": async () => {
+    const before = ran;
+    const clock = hand();
+    const h = await host(await freshDb(), { session: session as never,
+      now: clock });
+    let t = marketingTalkOpen({ id: "talk-quiet", client: "walk-client",
+      n: 1, channel: "reader-panel", opener: "arabic-editor",
+      to: "copywriter", askerTask: "a1", consultTask: "c1",
+      question: "Stiff?" }, START);
+    while (!marketingTalkWakeAt(t)) {
+      t = marketingTalkUnheard(t, "copywriter", START);
+    }
+    await h.ports.store.create("walk-client", "consult", t);
+    clock.add(31 * 60_000);
+    await gateTalksStep(h).run().catch(() => undefined);
+    await h.close();
+    expect(ran).toBeGreaterThan(before);
   },
   "intake file reader": async () => {
     const before = sdk.calls.length;

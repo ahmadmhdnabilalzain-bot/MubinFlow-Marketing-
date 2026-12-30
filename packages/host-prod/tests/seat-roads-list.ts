@@ -9,6 +9,7 @@ const MEDIA = "a maker's HTTP (fal, google, elevenlabs, runpod) with a "
   + "key from the vault: needs a whole host";
 const ADS = ["ads reader panel", "ads click cap"];
 
+
 export const SEAT_ROADS: Record<string, Road> = {
   "worker-service/src/support-draft.ts": { walks: SUPPORT,
     notWalked: "watch-after shares seatCall and is refused: its step is "
