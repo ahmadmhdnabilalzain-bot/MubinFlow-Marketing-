@@ -722,6 +722,37 @@
                     }
           },
           {
+           "id": "5dq-study-fee",
+           "order": "5dq",
+           "old": "a fee for studying the client's business",
+           "words": [
+                     "study[ ._-]?fee(?!d)",
+                     "رسوم الدراسة"
+                    ],
+           "only": [
+                    "^packages/[^/]+/src/",
+                    "^apps/[^/]+/src/",
+                    "^tools/(?!.*test)",
+                    "^skills/",
+                    "^agents/",
+                    "^evals/",
+                    "^org/"
+                   ],
+           "keep": [
+                    [
+                     [
+                      "apps/web/src/messages/arabic-records/messages_",
+                      "ar_signup.checkout.json"
+                     ],
+                     "judged record (4me): the next gate run replaces it"
+                    ]
+                   ],
+           "plant": {
+                     "file": "org/a.json",
+                     "text": "Credit for the study fee paid"
+                    }
+          },
+          {
            "id": "5dr",
            "order": "5dr",
            "old": "an order applied beside the old thing it replaces",
