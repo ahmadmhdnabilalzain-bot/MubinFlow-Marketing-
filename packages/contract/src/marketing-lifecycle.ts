@@ -1055,9 +1055,7 @@ export const MARKETING_LIFECYCLE = {
   },
   "rough-cut": {
     stage: "production",
-    needs: [
-      { artifact: "production-plan", status: "signed-off" },
-    ],
+    needs: [{ artifact: "production-plan", status: "signed-off" }],
     needsWhen: [
       {
         artifact: "generation-plan",

@@ -823,8 +823,7 @@ tools:
   - reviewed by: none
   - signed off by: `creative-director`
   - client approval: none
-  - needs first: `production-plan` (signed-off); `agency-recommendation`
-    (signed-off, client approved)
+  - needs first: `production-plan` (signed-off)
   - needs first when the piece is generated: `generation-plan` (signed-off)
   - hands off to: `quality-reviewer` (one Hand-off row for each, and no other;
     the signer and reviewers are reached by the sign-off route, not a Hand-off
