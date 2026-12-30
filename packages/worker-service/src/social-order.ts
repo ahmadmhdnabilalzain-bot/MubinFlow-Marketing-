@@ -18,7 +18,7 @@ import {
   answerOf, heardAt, keepStory, lineFor, previewOf, save, show, shownKey,
   slots, storyOf, tell, tellShown, type Ctx, type Kept,
 } from "./social-order-ctx";
-import { closeRows } from "./order-held";
+import { closeRows } from "./order-close";
 import { endedByStop, heldAnswered, piecePassed, raiseHeld }
   from "./social-order-held";
 import { waitForYes, yesGiven } from "./social-order-yes";

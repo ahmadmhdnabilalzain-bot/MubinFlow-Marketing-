@@ -2,7 +2,7 @@
 // answer on its row. goOn makes it once more by the piece's own road; a
 // stop or "settled" buys nothing and the piece stays held.
 import { noTry } from "../../../tools/lib/seat-silence.mjs";
-import { closeRows } from "./order-held";
+import { closeRows } from "./order-close";
 import { formOf } from "./social-calendar";
 import { endChange } from "./social-order-held";
 import { save, tell, type Ctx } from "./social-order-ctx";
