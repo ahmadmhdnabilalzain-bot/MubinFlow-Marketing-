@@ -25,7 +25,7 @@ export async function saveAnswersOf(seat: Seat, client: string,
     if (v.trim() === "") delete answers[field]; else answers[field] = v;
   }
   const notesData = composeNotes({ ...held, answers });
-  if (tooLong(notesData, "setupNotes")) {
+  if (tooLong(notesData)) {
     return { ok: false, code: "too-long", message: TOO_LONG };
   }
   return (await services()).intake.saveDetails({ session: seat.session,

@@ -1,7 +1,7 @@
 // Every talk of a client is one relationship (LEDGER 5bz): the agent
 // is told the earlier ones, only that client's own, never a reset.
 import { describe, expect, it } from "vitest";
-import { marketingEarlierTalks, marketingUseLineFinder }
+import { marketingEarlierTalks }
   from "../src/marketing/services/intake-chat-history";
 
 const chat = (client: string, order: string, turns: number,
@@ -25,13 +25,14 @@ describe("earlier talks", () => {
     expect(out).toContain("we open at nine 1");
   });
 
-  it("keeps a long talk as its brief and last words", async () => {
-    const out = await marketingEarlierTalks(store([chat("c1", "O-1", 40)]),
+  it("gives a long earlier talk whole, every message", async () => {
+    const out = await marketingEarlierTalks(store([chat("c1", "O-1", 400)]),
       now);
+    for (const i of [0, 5, 200, 399]) {
+      expect(out).toContain(`we open at nine ${i} ${"x".repeat(200)}`);
+    }
     expect(out).toContain("city: Ajman");
-    expect(out).toContain("28 earlier messages are kept");
-    expect(out).toContain("we open at nine 39");
-    expect(out).not.toContain("we open at nine 5 ");
+    expect(out).not.toContain("kept on file");
   });
 
   it("never carries another client's words or this chat", async () => {
@@ -39,15 +40,6 @@ describe("earlier talks", () => {
       chat("c2", "O-9", 1, "their secret"), chat("c1", "O-2", 1, "now")]),
     now);
     expect(out).toBe("");
-  });
-
-  it("gives the exact words of an old line when asked", async () => {
-    const long = chat("c1", "O-1", 40);
-    long.record.turns[3] = { from: "client",
-      text: "we deliver on Fridays only" };
-    const out = await marketingEarlierTalks(store([long]), now,
-      "what did I say about Fridays?");
-    expect(out).toContain("client: we deliver on Fridays only");
   });
 
   it("tells an order's own chat the other talks, not itself", async () => {
@@ -61,27 +53,4 @@ describe("earlier talks", () => {
     expect(out).toContain("we open at nine 0");
     expect(out).not.toContain("bigger logo");
   });
-
-  it("takes the old lines the finder picks by meaning", async () => {
-    const long = chat("c1", "O-1", 40);
-    long.record.turns[3] = { from: "client",
-      text: "vans go out every Friday" };
-    marketingUseLineFinder(async (_asked, lines) =>
-      lines.filter((l) => l.includes("vans")));
-    const out = await marketingEarlierTalks(store([long]), now,
-      "when do you deliver?");
-    marketingUseLineFinder(undefined);
-    expect(out).toContain("client: vans go out every Friday");
-  });
-
-  it("falls back to shared words when the finder fails", async () => {
-    const long = chat("c1", "O-1", 40);
-    long.record.turns[3] = { from: "client",
-      text: "we deliver on Fridays only" };
-    marketingUseLineFinder(async () => { throw new Error("down"); });
-    const out = await marketingEarlierTalks(store([long]), now, "Fridays?");
-    marketingUseLineFinder(undefined);
-    expect(out).toContain("we deliver on Fridays only");
-  });
 });
-
