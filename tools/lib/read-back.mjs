@@ -98,8 +98,8 @@ export function factDiff(brief, back) {
 }
 
 /** The client's one yes to the whole brief, given in the chat before
- * the link, is the order's read-back (LEDGER 5dw): nothing is asked of
- * them after payment. It stands only for the facts as they are now. */
+ * the link, is the order's read-back (LEDGER 5dw): no second one follows
+ * payment. It stands only for the facts as they are now. */
 export const briefYesReadBack = (order, yes) => ({ ...order,
   readBack: { status: 'confirmed', factsHash: hashOf(factsOf(order)),
     confirmedBy: yes.by, confirmedAt: yes.at, confirmedIn: 'chat',
@@ -199,7 +199,7 @@ export function taskOf(order) {
 /** The read-back: asks the seat, diffs, and returns the order with
  * `readBack` set (`held` on any mismatch or fault, else
  * `awaiting-client` with the page queued for the client), or
- * { problems } when the seat gave no usable answer. */
+ * { problems } when the seat's answer cannot be read. */
 export async function readBack(order, deps) {
   if (order.intake?.kind !== 'chat') {
     return { problems: ['only an order on a signed intake has a read-back'] };

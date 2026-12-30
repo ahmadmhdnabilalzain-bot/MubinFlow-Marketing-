@@ -8,14 +8,8 @@ import { arabicSample, brandLines, data, OWNER_BAR, screenText, shotFiles }
 import { keepHeld } from './carried.mjs';
 import { checkComp } from './comp-checks.mjs';
 import { shaderLines } from './library.mjs';
-<<<<<<< HEAD
 import { markOf } from '../really-changed.mjs';
-import { dirOf, fileRecord, guideFaults, load, sha } from './order.mjs';
-||||||| merged common ancestors
-import { dirOf, fileRecord, guideFaults, load, sha } from './order.mjs';
-=======
 import { dirOf, fileRecord, sha } from './order.mjs';
->>>>>>> origin/claude/w-fourth-join
 import { readOf } from './read.mjs';
 import { mendTalk, talksAt, wasRuled } from '../talk-seats.mjs';
 import { asked, owedOn, passed } from './held-talk.mjs';

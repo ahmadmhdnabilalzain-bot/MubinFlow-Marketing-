@@ -337,13 +337,6 @@ export const RULES = [
   M(['packages/contract/src/marketing-agent-words.ts',
     'tools/lib/brand-rules.mjs', 'tools/lib/social-claims.mjs',
     'tools/lib/social-piece-faults.mjs', 'tools/lib/people-age.mjs',
-<<<<<<< HEAD
-    'tools/lib/web-guide.mjs',
-||||||| merged common ancestors
-    'tools/lib/picture-again.mjs', 'tools/lib/web-guide.mjs',
-=======
-    'tools/lib/picture-again.mjs',
->>>>>>> origin/claude/w-fourth-join
     'packages/marketing/src/marketing/services/lesson-match.ts'],
   'words the checks look for; never shown'),
   M(['tools/lib/site-build/blocks/figures.mjs',

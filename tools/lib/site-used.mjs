@@ -18,17 +18,9 @@ import { fileSource, replaced, sourceRemake, unmade }
 import { rowOn, rowsOff } from './held-file.mjs';
 import { keyOf } from './site-seat.mjs';
 import { bossTalk, verdictOf } from './talk-seat.mjs';
-<<<<<<< HEAD
 import { against, AGREED, disowned, UNREAD } from './talk-ruling.mjs';
 import { LATER, settle } from './talks.mjs';
 import { holds } from './talk-say.mjs';
-||||||| merged common ancestors
-import { against, AGREED, UNREAD } from './talk-ruling.mjs';
-import { LATER, settle, TALK_CHARS } from './talks.mjs';
-=======
-import { against, AGREED, UNREAD } from './talk-ruling.mjs';
-import { LATER, settle } from './talks.mjs';
->>>>>>> origin/claude/w-fourth-join
 
 // the host's refusal names them; the real-host test ties the two
 // (tools/site-used-wrong.test.mjs)
@@ -36,7 +28,6 @@ const ASK = /own sentence for (.+?): what you took/;
 const PART = 100_000;
 const CLIENT_GIVEN = new Set(['client-brief']);
 
-<<<<<<< HEAD
 /** A source document whole; one over PART is given in numbered parts,
  * every part in the same task. */
 export const sourceText = (body) => {
@@ -46,16 +37,6 @@ export const sourceText = (body) => {
   return Array.from({ length: n }, (_, i) => `[part ${i + 1} of ${n}]\n${
     text.slice(i * PART, (i + 1) * PART)}`).join('\n');
 };
-||||||| merged common ancestors
-export const shown = (body) => {
-  const text = JSON.stringify(body);
-  return text.length <= TALK_CHARS ? text
-    : `${text.slice(0, TALK_CHARS)}\n[cut here: ${text.length} `
-      + `characters, the first ${TALK_CHARS} shown]`;
-};
-=======
-export const shown = (body) => JSON.stringify(body);
->>>>>>> origin/claude/w-fourth-join
 
 /** The stored document's next version, filed once. */
 async function keepVersion(w, found, artifact, version, body) {

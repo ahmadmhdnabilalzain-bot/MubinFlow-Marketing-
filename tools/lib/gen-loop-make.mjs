@@ -38,19 +38,11 @@ const underWay = (ctx, n) => askedAt([placeUnder(), placeOf(ctx, n)]
   .filter(Boolean).join("/"), ctx.ports.folder?.dir);
 /** Calls in a row the vendor never accepted before the run stops. */
 export const MOST_TRIES = 3;
-<<<<<<< HEAD
 /** Makes cut before their send, at one place, before it waits for a person. */
 const CUTS = 3;
 const CUT = "stopped three times before anything was bought";
-const ASK = "Judge the made thing below against the same segments and its "
-  + "approved sheet. An adjustment is a fault that needs it made again; "
-||||||| merged common ancestors
-const ASK = "Judge the made thing below against the same segments and its "
-  + "approved sheet. An adjustment is a fault that needs it made again; "
-=======
 const ASK = "Judge the made thing below against the segments above and "
   + "its approved sheet. An adjustment is a fault that needs it made again; "
->>>>>>> origin/claude/w-fourth-join
   + "none found needs a reason per segment.";
 
 export const sheetTask = (ctx, plan, made) => `${ASK}\n\n${ctx.job.task}\n\n`

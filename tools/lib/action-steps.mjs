@@ -75,27 +75,14 @@ function found(row, at, table) {
   judge: judged(row, at), add: !!row.add };
 }
 
-<<<<<<< HEAD
-// an answer to a review's findings, or to a ruling, opens a document's guides
-||||||| merged common ancestors
-// an answer to a review's findings on a document opens its guides
-=======
-// an answer to a review's findings on a document is that document's step;
-// null when the step is no document's
->>>>>>> origin/claude/w-fourth-join
+// an answer to a review's findings on a document, or to a ruling on it,
+// is that document's step; null when the step is no document's
 function docsOf(step, root) {
   const base = baseOf(step ?? "");
-<<<<<<< HEAD
-  const name = /^(?:answers|ruled)-(.+?)(-v\d+)?$/.exec(base)?.[1] ?? base;
-  return name ? documentActions(name, { root }) : [];
-||||||| merged common ancestors
-  const name = /^answers-(.+?)(-v\d+)?$/.exec(base)?.[1] ?? base;
-  return name ? documentActions(name, { root }) : [];
-=======
-  const name = /^answers-(.+?)(-v\d+)?$/.exec(base)?.[1] ?? base;
+  const name = /^(?:answers|ruled)-(.+?)(-v\d+)?$/.exec(base)?.[1]
+    ?? base;
   return name && isDocument(name, root)
     ? documentActions(name, { root }) : null;
->>>>>>> origin/claude/w-fourth-join
 }
 
 /** { actions, judge, add, gap? } of a call by its step, or null when

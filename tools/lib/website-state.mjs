@@ -36,13 +36,7 @@ export function buildRound(state, order) {
 
 /** Where an order stands: the flow's next step, with the client's
  * moves (pick, motion choice, payment, approval) named as steps. */
-<<<<<<< HEAD
-export function stateOf(order, orderFile, floorReady = true) {
-||||||| merged common ancestors
-export function stateOf(order, floorReady = true) {
-=======
-export function stateOf(order) {
->>>>>>> origin/claude/w-fourth-join
+export function stateOf(order, orderFile) {
   const doc = (f) => { const t = readText(f); return t && JSON.parse(t); };
   // staging and live are coded steps of the order (W-GO-LIVE); a new
   // build of a live site goes the same way
