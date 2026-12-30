@@ -81,3 +81,9 @@ The order net's row, closed only by the rule that filed it
   team row, never reopened
   unit, hourly for 40 days: sent up once, at a person from day 7
   worker-service 2100 passed 2 skipped; host-prod 1439 passed 4 skipped
+
+The ads seats on the one quiet clock (search-quiet.ts)
+  after days with no ticks: one asking, then 10 min, 1 h, then every 6 h
+  worker-service 2104 passed 2 skipped
+  host-prod 1438 of 1439 (4 skipped), the one red mended, then the 27 ads
+  test files 245 passed

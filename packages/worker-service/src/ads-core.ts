@@ -115,8 +115,8 @@ export type AdsState = { step: AdsStep; since: string;
    * often without an answer, and the answer. */
   bids?: Record<string, { key: string; mark: string; tries: number;
     at?: string;
-    /** Since when the seat has given no answer, and how often. */
-    silent?: { since: string; n: number };
+    /** The seat's clock while it gives no answer. */
+    silent?: Quiet;
     said?: { aed: number; why: string } }>;
   held: Record<string, string[]>;
   /** When each step was passed; only steps passed while watched. */

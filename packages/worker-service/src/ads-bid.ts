@@ -9,7 +9,8 @@ import type { AdsRun } from "./ads-core";
 import { changeMark } from "./stops";
 import { clearMatter, spendMark } from "./team-matter";
 import { triageKey, triageMatter } from "./triage";
-import { dueAfter } from "./order-held";
+import { noAnswer, noTry } from "../../../tools/lib/seat-silence.mjs";
+import { quietDue, quieted, unanswered } from "./search-quiet";
 
 /** The platforms whose writer takes a click cap. */
 export const BIDS_BY_CLICK: readonly string[] = ["youtube"];
@@ -47,16 +48,15 @@ export async function bidOf(r: AdsRun, line: AdsPlatformPlan,
   // a word from the client, or a new build, asks at once
   const silent = had?.key === key && had.mark === mark
     ? had.silent : undefined;
-  if (silent && Date.parse(r.at) - Date.parse(silent.since)
-    < dueAfter(silent.n - 1) * 60_000) {
-    throw new Error(SILENT);
-  }
+  if (silent && !quietDue(silent, r.at, false)) throw noAnswer(SILENT);
   const asked = bids[slot] = { key, mark, at: r.at, tries: tries + 1 };
-  const said = await r.p.bid(r.client, r.order, line, note).catch(() => {
-    // no answer is no try on the work: the order's clock asks again
-    bids[slot] = { key, mark, at: r.at, tries, silent: { since:
-      silent?.since ?? r.at, n: (silent?.n ?? 0) + 1 } };
-    throw new Error(SILENT);
+  const said = await r.p.bid(r.client, r.order, line, note).catch((x) => {
+    // neither a silence, a hold nor a refused key is a try on the work
+    if (!noTry(x)) throw x;
+    bids[slot] = { key, mark, at: r.at, tries,
+      ...unanswered(x) ? { silent: quieted(silent, step, r.at) } : {} };
+    if (!unanswered(x)) throw x;
+    throw noAnswer(SILENT);
   });
   if (!(said.aed > 0) || said.aed > line.dailyAed
     || !marketingSpoken(said.why)) {
