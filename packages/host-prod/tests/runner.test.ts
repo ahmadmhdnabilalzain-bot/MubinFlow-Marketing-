@@ -92,7 +92,8 @@ describe("three days of the clock's work, by two runners", () => {
       const stepsA = runnerSteps(w.a, w.wiring(w.a), "a");
       const stepsB = runnerSteps(w.b, w.wiring(w.b), "b");
       const sched = (ss: RunnerStep[]) => ss.map((s) => s.id);
-      expect(sched(stepsA)).toEqual(["scheduler", "paid", "jobs",
+      // the order rules after the order jobs: one reminder a day
+      expect(sched(stepsA)).toEqual(["paid", "jobs", "scheduler",
         "tool-wait",
         "lessons-export", "site-bar", "delivery", "mail-outbox",
         "commerce-release",
