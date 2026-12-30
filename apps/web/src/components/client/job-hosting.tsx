@@ -30,6 +30,12 @@ export async function JobHosting({ v, job, typed }: {
     h === "cpanel" ? "cPanel" : t(`host.${h}` as never);
   const site = typed?.hasWebsite ?? (was?.hasWebsite === undefined ? ""
     : was.hasWebsite ? "yes" : "no");
+  // a held line (4wa) is English: marked so, and read left to right
+  const mark = (k: Parameters<typeof a>[0]) =>
+    lang === "ar" && !/\p{Script=Arabic}/u.test(a(k))
+      ? { lang: "en", dir: "ltr" as const } : {};
+  const said = (k: Parameters<typeof a>[0]) =>
+    <span {...mark(k)}>{a(k)}</span>;
   return <Card data-testid="hosting">
     <CardHeader level={2} title={t("hosting.title")}
       hint={a("hostingLead")} action={<Badge tone="info">
@@ -38,7 +44,7 @@ export async function JobHosting({ v, job, typed }: {
       "app-t-small mb-3"}>{a("guideInZip", { name: v.delivery.name })}{" "}
       <a className="underline" data-testid="guide-pdf" href={withBase(
         `/client/job/${encodeURIComponent(job)}/guide?lang=${lang}`)}>
-        {a("guidePdf")}</a></p>
+        {said("guidePdf")}</a></p>
       : null}
     {v.hosting ? <p data-testid="hosting-done" className="app-t-body mb-3
       flex items-center gap-2"><Status tone="ok">{t("hosting.done",
@@ -59,15 +65,18 @@ export async function JobHosting({ v, job, typed }: {
           defaultValue={typed?.host ?? was?.host ?? "other"}>
           {HOSTS.map((h) => <option key={h} value={h}>
             {hostName(h)}</option>)}</Select></Field>
-      <Field id="hostedWith" label={a("hostedWith")}>
+      <Field id="hostedWith" label={said("hostedWith")}>
         <Input name="hostedWith" maxLength={120}
           defaultValue={typed?.hostedWith ?? was?.hostedWith ?? ""} />
       </Field>
-      <Field id="hasWebsite" label={a("siteNow")}>
+      <Field id="hasWebsite" label={said("siteNow")}>
         <Select name="hasWebsite" defaultValue={site}>
-          <option value="">{a("siteUnsaid")}</option>
-          <option value="yes">{a("siteYes")}</option>
-          <option value="no">{a("siteNo")}</option></Select></Field>
+          <option value="" {...mark("siteUnsaid")}>
+            {a("siteUnsaid")}</option>
+          <option value="yes" {...mark("siteYes")}>
+            {a("siteYes")}</option>
+          <option value="no" {...mark("siteNo")}>
+            {a("siteNo")}</option></Select></Field>
       <Field id="registrar" label={t("hosting.registrar")}>
         <Input name="registrar"
           defaultValue={typed?.registrar ?? was?.registrar ?? ""} /></Field>
