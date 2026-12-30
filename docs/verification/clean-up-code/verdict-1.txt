@@ -1,24 +1,29 @@
-# Part 1: the answer for each file named in read-1.txt.
+# Part 1: a verdict for each file named in read-1.txt.
+# GO: nothing needs it. KEEP: who needs it. UNWIRED: product code
+# of an owner order still in force that nothing calls (order named).
 # Read by header, exports, importers and the papers and registries
 # naming it; opened further where those did not settle it. A GO file
-# takes its index export and its tests with it.
-# GO: nothing needs it. KEEP: who needs it. "asked of lead": sent
-# to the lead as a question before anything is decided. Nothing is
-# deleted yet.
+# takes its index export and its tests with it. Nothing is deleted.
 
 ## packages/ai-visibility
 packages/ai-visibility/src/audit-sheet.ts
-  KEEP: agent guides and org/seo-matrix.json name this run: asked of lead
+  UNWIRED: 24ea answer engine optimisation (also org/seo-matrix.json rows): no
+  order step runs these
 packages/ai-visibility/src/port.ts
-  KEEP: agent guides and org/seo-matrix.json name this run: asked of lead
+  UNWIRED: 24ea answer engine optimisation (also org/seo-matrix.json rows): no
+  order step runs these
 packages/ai-visibility/src/read.ts
-  KEEP: agent guides and org/seo-matrix.json name this run: asked of lead
+  UNWIRED: 24ea answer engine optimisation (also org/seo-matrix.json rows): no
+  order step runs these
 packages/ai-visibility/src/sentiment.ts
-  KEEP: agent guides and org/seo-matrix.json name this run: asked of lead
+  UNWIRED: 24ea answer engine optimisation (also org/seo-matrix.json rows): no
+  order step runs these
 packages/ai-visibility/src/share.ts
-  KEEP: agent guides and org/seo-matrix.json name this run: asked of lead
+  UNWIRED: 24ea answer engine optimisation (also org/seo-matrix.json rows): no
+  order step runs these
 packages/ai-visibility/src/track.ts
-  KEEP: agent guides and org/seo-matrix.json name this run: asked of lead
+  UNWIRED: 24ea answer engine optimisation (also org/seo-matrix.json rows): no
+  order step runs these
 ## packages/asset-pipe
 packages/asset-pipe/src/fetch.ts
   GO: fetch and zip steps of the asset pipeline; no order or guide runs them
@@ -36,68 +41,62 @@ packages/asset-pipe/src/zip.ts
   (web-orders uses other parts; drop their lines in the package index)
 ## packages/audio-check
 packages/audio-check/py/separate.py
-  GO: Split a recording into voice and music stems. Why: voice and stem
-  splitting; no order, step or skill uses it (its README section goes too)
+  KEEP: voice isolation, named in docs/plan/concat-gap.md
 packages/audio-check/src/separate.ts
-  GO: Voice and music apart. Why: voice and stem splitting; no order, step or
-  skill uses it (its README section goes too)
+  KEEP: voice isolation, named in docs/plan/concat-gap.md
 packages/audio-check/src/stems.ts
   GO: Approved stems are frozen by their bytes, so a later version can be
-  shown to have left them alone. Why: voice and stem splitting; no order, step
-  or skill uses it (its README section goes too)
+  shown to have left them alone. Why: voice-free check and stem lock; no
+  order, step, skill or plan names them
 packages/audio-check/src/voicefree.ts
-  GO: Checks that a supplied track has no voice in it. Why: voice and stem
-  splitting; no order, step or skill uses it (its README section goes too)
+  GO: Checks that a supplied track has no voice in it. Why: voice-free check
+  and stem lock; no order, step, skill or plan names them
 ## packages/captions
 packages/captions/py/accuracy.py
-  KEEP: skills name these cues and formats; deploy runbook installs its py:
-  asked of lead
+  KEEP: skills name these cues and formats; deploy runbook installs its py
 packages/captions/src/cues.ts
-  KEEP: skills name these cues and formats; deploy runbook installs its py:
-  asked of lead
+  KEEP: skills name these cues and formats; deploy runbook installs its py
 packages/captions/src/cuts.ts
-  KEEP: skills name these cues and formats; deploy runbook installs its py:
-  asked of lead
+  KEEP: skills name these cues and formats; deploy runbook installs its py
 packages/captions/src/formats.ts
-  KEEP: skills name these cues and formats; deploy runbook installs its py:
-  asked of lead
+  KEEP: skills name these cues and formats; deploy runbook installs its py
 ## packages/copy-lint
 packages/copy-lint/src/cli.ts
-  KEEP: skills say a piece is done when copy-lint checks it: asked of lead
+  KEEP: skills say a piece is done when copy-lint passes
 packages/copy-lint/src/data/claims-promise.ts
-  KEEP: skills say a piece is done when copy-lint checks it: asked of lead
+  KEEP: skills say a piece is done when copy-lint passes
 packages/copy-lint/src/data/claims-trust.ts
-  KEEP: skills say a piece is done when copy-lint checks it: asked of lead
+  KEEP: skills say a piece is done when copy-lint passes
 packages/copy-lint/src/data/tells-a.ts
-  KEEP: skills say a piece is done when copy-lint checks it: asked of lead
+  KEEP: skills say a piece is done when copy-lint passes
 packages/copy-lint/src/data/tells-b.ts
-  KEEP: skills say a piece is done when copy-lint checks it: asked of lead
+  KEEP: skills say a piece is done when copy-lint passes
 packages/copy-lint/src/data/tells-c.ts
-  KEEP: skills say a piece is done when copy-lint checks it: asked of lead
+  KEEP: skills say a piece is done when copy-lint passes
 packages/copy-lint/src/index.ts
-  KEEP: skills say a piece is done when copy-lint checks it: asked of lead
+  KEEP: skills say a piece is done when copy-lint passes
 packages/copy-lint/src/lint.ts
-  KEEP: skills say a piece is done when copy-lint checks it: asked of lead
+  KEEP: skills say a piece is done when copy-lint passes
 packages/copy-lint/src/rules/doc-checks.ts
-  KEEP: skills say a piece is done when copy-lint checks it: asked of lead
+  KEEP: skills say a piece is done when copy-lint passes
 packages/copy-lint/src/rules/doc-rule.ts
-  KEEP: skills say a piece is done when copy-lint checks it: asked of lead
+  KEEP: skills say a piece is done when copy-lint passes
 packages/copy-lint/src/rules/index.ts
-  KEEP: skills say a piece is done when copy-lint checks it: asked of lead
+  KEEP: skills say a piece is done when copy-lint passes
 packages/copy-lint/src/rules/mic-drop.ts
-  KEEP: skills say a piece is done when copy-lint checks it: asked of lead
+  KEEP: skills say a piece is done when copy-lint passes
 packages/copy-lint/src/rules/pattern-rule.ts
-  KEEP: skills say a piece is done when copy-lint checks it: asked of lead
+  KEEP: skills say a piece is done when copy-lint passes
 packages/copy-lint/src/rules/voice-rule.ts
-  KEEP: skills say a piece is done when copy-lint checks it: asked of lead
+  KEEP: skills say a piece is done when copy-lint passes
 packages/copy-lint/src/types.ts
-  KEEP: skills say a piece is done when copy-lint checks it: asked of lead
+  KEEP: skills say a piece is done when copy-lint passes
 packages/copy-lint/src/verdict.ts
-  KEEP: skills say a piece is done when copy-lint checks it: asked of lead
+  KEEP: skills say a piece is done when copy-lint passes
 packages/copy-lint/src/voice.ts
-  KEEP: skills say a piece is done when copy-lint checks it: asked of lead
+  KEEP: skills say a piece is done when copy-lint passes
 packages/copy-lint/src/words.ts
-  KEEP: skills say a piece is done when copy-lint checks it: asked of lead
+  KEEP: skills say a piece is done when copy-lint passes
 ## packages/cursor-library
 packages/cursor-library/live/gallery.ts
   GO: A contact sheet for study. Why: hand-run picture script that no script,
@@ -110,23 +109,23 @@ packages/cursor-library/src/react.tsx
   exports it
 ## packages/edit-remote
 packages/edit-remote/src/collect.ts
-  KEEP: 4bv render on a rented machine, an order in force: asked of lead
+  UNWIRED: 4bv: edit on a rented machine; the app finishes films locally
 packages/edit-remote/src/gateway.ts
-  KEEP: 4bv render on a rented machine, an order in force: asked of lead
+  UNWIRED: 4bv: edit on a rented machine; the app finishes films locally
 packages/edit-remote/src/index.ts
-  KEEP: 4bv render on a rented machine, an order in force: asked of lead
+  UNWIRED: 4bv: edit on a rented machine; the app finishes films locally
 packages/edit-remote/src/kept.ts
-  KEEP: 4bv render on a rented machine, an order in force: asked of lead
+  UNWIRED: 4bv: edit on a rented machine; the app finishes films locally
 packages/edit-remote/src/open-pods.ts
-  KEEP: 4bv render on a rented machine, an order in force: asked of lead
+  UNWIRED: 4bv: edit on a rented machine; the app finishes films locally
 packages/edit-remote/src/remote.ts
-  KEEP: 4bv render on a rented machine, an order in force: asked of lead
+  UNWIRED: 4bv: edit on a rented machine; the app finishes films locally
 packages/edit-remote/src/results.ts
-  KEEP: 4bv render on a rented machine, an order in force: asked of lead
+  UNWIRED: 4bv: edit on a rented machine; the app finishes films locally
 packages/edit-remote/src/runpod.ts
-  KEEP: 4bv render on a rented machine, an order in force: asked of lead
+  UNWIRED: 4bv: edit on a rented machine; the app finishes films locally
 packages/edit-remote/src/stage.ts
-  KEEP: 4bv render on a rented machine, an order in force: asked of lead
+  UNWIRED: 4bv: edit on a rented machine; the app finishes films locally
 ## packages/eval-run
 packages/eval-run/src/agreement.ts
   KEEP: the pack exam tool (pnpm eval), named by docs/standards skill matrices
@@ -166,49 +165,49 @@ packages/eval-run/src/style.ts
   KEEP: the pack exam tool (pnpm eval), named by docs/standards skill matrices
 ## packages/host-pg
 packages/host-pg/src/folders.ts
-  KEEP: client and job folders from the database: asked of lead
+  UNWIRED: 4ki: client and job folders; no program calls this database form
 ## packages/ig-fetch
 packages/ig-fetch/src/index.ts
-  KEEP: the study downloader (4fa), open row SOC-18
+  UNWIRED: 4fa study of accounts; known open row SOC-18 in the gaps file
 packages/ig-fetch/src/store.ts
-  KEEP: the study downloader (4fa), open row SOC-18
+  UNWIRED: 4fa study of accounts; known open row SOC-18 in the gaps file
 ## packages/ig-study
 packages/ig-study/src/adapters.ts
-  KEEP: the profile study, open row SOC-18 in gaps file
+  UNWIRED: 4fa study of accounts; known open row SOC-18 in the gaps file
 packages/ig-study/src/beats.ts
-  KEEP: the profile study, open row SOC-18 in gaps file
+  UNWIRED: 4fa study of accounts; known open row SOC-18 in the gaps file
 packages/ig-study/src/compare.ts
-  KEEP: the profile study, open row SOC-18 in gaps file
+  UNWIRED: 4fa study of accounts; known open row SOC-18 in the gaps file
 packages/ig-study/src/direction.ts
-  KEEP: the profile study, open row SOC-18 in gaps file
+  UNWIRED: 4fa study of accounts; known open row SOC-18 in the gaps file
 packages/ig-study/src/dossier-parts.ts
-  KEEP: the profile study, open row SOC-18 in gaps file
+  UNWIRED: 4fa study of accounts; known open row SOC-18 in the gaps file
 packages/ig-study/src/dossier-types.ts
-  KEEP: the profile study, open row SOC-18 in gaps file
+  UNWIRED: 4fa study of accounts; known open row SOC-18 in the gaps file
 packages/ig-study/src/dossier-write.ts
-  KEEP: the profile study, open row SOC-18 in gaps file
+  UNWIRED: 4fa study of accounts; known open row SOC-18 in the gaps file
 packages/ig-study/src/dossier.ts
-  KEEP: the profile study, open row SOC-18 in gaps file
+  UNWIRED: 4fa study of accounts; known open row SOC-18 in the gaps file
 packages/ig-study/src/ff.ts
-  KEEP: the profile study, open row SOC-18 in gaps file
+  UNWIRED: 4fa study of accounts; known open row SOC-18 in the gaps file
 packages/ig-study/src/findings.ts
-  KEEP: the profile study, open row SOC-18 in gaps file
+  UNWIRED: 4fa study of accounts; known open row SOC-18 in the gaps file
 packages/ig-study/src/list.ts
-  KEEP: the profile study, open row SOC-18 in gaps file
+  UNWIRED: 4fa study of accounts; known open row SOC-18 in the gaps file
 packages/ig-study/src/piece.ts
-  KEEP: the profile study, open row SOC-18 in gaps file
+  UNWIRED: 4fa study of accounts; known open row SOC-18 in the gaps file
 packages/ig-study/src/pixels.ts
-  KEEP: the profile study, open row SOC-18 in gaps file
+  UNWIRED: 4fa study of accounts; known open row SOC-18 in the gaps file
 packages/ig-study/src/profile-report.ts
-  KEEP: the profile study, open row SOC-18 in gaps file
+  UNWIRED: 4fa study of accounts; known open row SOC-18 in the gaps file
 packages/ig-study/src/report.ts
-  KEEP: the profile study, open row SOC-18 in gaps file
+  UNWIRED: 4fa study of accounts; known open row SOC-18 in the gaps file
 packages/ig-study/src/scores.ts
-  KEEP: the profile study, open row SOC-18 in gaps file
+  UNWIRED: 4fa study of accounts; known open row SOC-18 in the gaps file
 packages/ig-study/src/study.ts
-  KEEP: the profile study, open row SOC-18 in gaps file
+  UNWIRED: 4fa study of accounts; known open row SOC-18 in the gaps file
 packages/ig-study/src/watch.ts
-  KEEP: the profile study, open row SOC-18 in gaps file
+  UNWIRED: 4fa study of accounts; known open row SOC-18 in the gaps file
 ## packages/logo-library
 packages/logo-library/live/pack-sheet.ts
   GO: A look at one pack's slides. Why: one-off sheet script that no script,
@@ -222,35 +221,50 @@ packages/logo-library/live/refsheet.ts
 packages/logo-library/live/sheet.ts
   KEEP: the logo pack (4oa): catalogue, README and tools/logo-beat run it
 packages/logo-library/src/export.ts
-  KEEP: the logo pack (4oa): catalogue, README and tools/logo-beat run it
+  UNWIRED: 4oa brand pack and logo exports: run by tools/pack-beat or tests,
+  by no order step
 packages/logo-library/src/mock-a.ts
-  KEEP: the logo pack (4oa): catalogue, README and tools/logo-beat run it
+  UNWIRED: 4oa brand pack and logo exports: run by tools/pack-beat or tests,
+  by no order step
 packages/logo-library/src/mock-b.ts
-  KEEP: the logo pack (4oa): catalogue, README and tools/logo-beat run it
+  UNWIRED: 4oa brand pack and logo exports: run by tools/pack-beat or tests,
+  by no order step
 packages/logo-library/src/mock-kit.ts
-  KEEP: the logo pack (4oa): catalogue, README and tools/logo-beat run it
+  UNWIRED: 4oa brand pack and logo exports: run by tools/pack-beat or tests,
+  by no order step
 packages/logo-library/src/pack-board.ts
-  KEEP: the logo pack (4oa): catalogue, README and tools/logo-beat run it
+  UNWIRED: 4oa brand pack and logo exports: run by tools/pack-beat or tests,
+  by no order step
 packages/logo-library/src/pack-brands.ts
-  KEEP: the logo pack (4oa): catalogue, README and tools/logo-beat run it
+  UNWIRED: 4oa brand pack and logo exports: run by tools/pack-beat or tests,
+  by no order step
 packages/logo-library/src/pack-docs.ts
-  KEEP: the logo pack (4oa): catalogue, README and tools/logo-beat run it
+  UNWIRED: 4oa brand pack and logo exports: run by tools/pack-beat or tests,
+  by no order step
 packages/logo-library/src/pack-logo.ts
-  KEEP: the logo pack (4oa): catalogue, README and tools/logo-beat run it
+  UNWIRED: 4oa brand pack and logo exports: run by tools/pack-beat or tests,
+  by no order step
 packages/logo-library/src/pack-slides.ts
-  KEEP: the logo pack (4oa): catalogue, README and tools/logo-beat run it
+  UNWIRED: 4oa brand pack and logo exports: run by tools/pack-beat or tests,
+  by no order step
 packages/logo-library/src/pack-types.ts
-  KEEP: the logo pack (4oa): catalogue, README and tools/logo-beat run it
+  UNWIRED: 4oa brand pack and logo exports: run by tools/pack-beat or tests,
+  by no order step
 packages/logo-library/src/pack.ts
-  KEEP: the logo pack (4oa): catalogue, README and tools/logo-beat run it
+  UNWIRED: 4oa brand pack and logo exports: run by tools/pack-beat or tests,
+  by no order step
 packages/logo-library/src/pptx.ts
-  KEEP: the logo pack (4oa): catalogue, README and tools/logo-beat run it
+  UNWIRED: 4oa brand pack and logo exports: run by tools/pack-beat or tests,
+  by no order step
 packages/logo-library/src/schema.ts
-  KEEP: the logo pack (4oa): catalogue, README and tools/logo-beat run it
+  UNWIRED: 4oa brand pack and logo exports: run by tools/pack-beat or tests,
+  by no order step
 packages/logo-library/src/slide-kit.ts
-  KEEP: the logo pack (4oa): catalogue, README and tools/logo-beat run it
+  UNWIRED: 4oa brand pack and logo exports: run by tools/pack-beat or tests,
+  by no order step
 packages/logo-library/src/zip.ts
-  KEEP: the logo pack (4oa): catalogue, README and tools/logo-beat run it
+  UNWIRED: 4oa brand pack and logo exports: run by tools/pack-beat or tests,
+  by no order step
 ## packages/lottie-kit
 packages/lottie-kit/live/check.ts
   GO: Reads the played frames back and reports facts. Why: hand checks not
@@ -296,44 +310,63 @@ packages/proof-scroll/checks/run.mjs
   KEEP: proof site; keep or remove is still the owner's decision
 ## packages/shop-read
 packages/shop-read/src/availability.ts
-  KEEP: reads a client shop; only social-chain calls it: asked of lead
+  GO: Words for stock, as shops write them, mapped to three states. Why: only
+  social-chain calls it and no order names reading a shop; goes with
+  social-chain
 packages/shop-read/src/brand.ts
-  KEEP: reads a client shop; only social-chain calls it: asked of lead
+  GO: Colours and type. Why: only social-chain calls it and no order names
+  reading a shop; goes with social-chain
 packages/shop-read/src/crawl.ts
-  KEEP: reads a client shop; only social-chain calls it: asked of lead
+  GO: Product pages when the shop has no API. Why: only social-chain calls it
+  and no order names reading a shop; goes with social-chain
 packages/shop-read/src/fetcher.ts
-  KEEP: reads a client shop; only social-chain calls it: asked of lead
+  GO: The live fetcher. Why: only social-chain calls it and no order names
+  reading a shop; goes with social-chain
 packages/shop-read/src/index.ts
-  KEEP: reads a client shop; only social-chain calls it: asked of lead
+  GO: only social-chain calls it and no order names reading a shop; goes with
+  social-chain
 packages/shop-read/src/jsonld.ts
-  KEEP: reads a client shop; only social-chain calls it: asked of lead
+  GO: Product facts from schema.org JSON-LD. Why: only social-chain calls it
+  and no order names reading a shop; goes with social-chain
 packages/shop-read/src/markdown.ts
-  KEEP: reads a client shop; only social-chain calls it: asked of lead
+  GO: The profile as markdown. Why: only social-chain calls it and no order
+  names reading a shop; goes with social-chain
 packages/shop-read/src/offers.ts
-  KEEP: reads a client shop; only social-chain calls it: asked of lead
+  GO: Offers the shop shows. Why: only social-chain calls it and no order
+  names reading a shop; goes with social-chain
 packages/shop-read/src/page.ts
-  KEEP: reads a client shop; only social-chain calls it: asked of lead
+  GO: One product page into a Product. Why: only social-chain calls it and no
+  order names reading a shop; goes with social-chain
 packages/shop-read/src/profile.ts
-  KEEP: reads a client shop; only social-chain calls it: asked of lead
+  GO: Counts, categories and price bands of a catalogue. Why: only
+  social-chain calls it and no order names reading a shop; goes with
+  social-chain
 packages/shop-read/src/read-shop.ts
-  KEEP: reads a client shop; only social-chain calls it: asked of lead
+  GO: readShop. Why: only social-chain calls it and no order names reading a
+  shop; goes with social-chain
 packages/shop-read/src/shopify.ts
-  KEEP: reads a client shop; only social-chain calls it: asked of lead
+  GO: A Shopify shop's whole catalogue from /products.json, paged to the end.
+  Why: only social-chain calls it and no order names reading a shop; goes with
+  social-chain
 packages/shop-read/src/social.ts
-  KEEP: reads a client shop; only social-chain calls it: asked of lead
+  GO: Social links of a page. Why: only social-chain calls it and no order
+  names reading a shop; goes with social-chain
 packages/shop-read/src/types.ts
-  KEEP: reads a client shop; only social-chain calls it: asked of lead
+  GO: What the shop reader gives back. Why: only social-chain calls it and no
+  order names reading a shop; goes with social-chain
 packages/shop-read/src/woo.ts
-  KEEP: reads a client shop; only social-chain calls it: asked of lead
+  GO: A WooCommerce shop's catalogue from its public Store API, paged to the
+  end (100 a page). Why: only social-chain calls it and no order names reading
+  a shop; goes with social-chain
 ## packages/site-blog
 packages/site-blog/scripts/proof.ts
   KEEP: live proof named by its README
 packages/site-blog/src/feed.ts
-  KEEP: blog plan, feed and publishing; no order step calls it: asked of lead
+  UNWIRED: 4sn rival rows (unit rv-site-blog): no order step publishes a blog
 packages/site-blog/src/plan.ts
-  KEEP: blog plan, feed and publishing; no order step calls it: asked of lead
+  UNWIRED: 4sn rival rows (unit rv-site-blog): no order step publishes a blog
 packages/site-blog/src/publish.ts
-  KEEP: blog plan, feed and publishing; no order step calls it: asked of lead
+  UNWIRED: 4sn rival rows (unit rv-site-blog): no order step publishes a blog
 ## packages/social-chain
 packages/social-chain/src/bars.ts
   GO: Step 6. Why: the 4ez one-call chain; sold social work runs through
@@ -367,56 +400,72 @@ packages/social-chain/tests/measure-run.mjs
   social-matrix first)
 ## packages/topics
 packages/topics/py/cluster.py
-  GO: Keyword and comment clustering on BERTopic, plus a topical map.""". Why:
-  topic and duplicate grouping; no order, guide or registry uses it
+  UNWIRED: 4ma keyword clustering of the search service; nothing calls the
+  package
 packages/topics/py/comments.py
-  GO: Monthly comment topics. Why: topic and duplicate grouping; no order,
-  guide or registry uses it
+  UNWIRED: 4ma keyword clustering of the search service; nothing calls the
+  package
 packages/topics/py/dupes.py
-  GO: Near-duplicate pages and cannibalised keywords on MinHash.""". Why:
-  topic and duplicate grouping; no order, guide or registry uses it
+  UNWIRED: 4ma keyword clustering of the search service; nothing calls the
+  package
 packages/topics/py/embed.py
-  GO: Embedders behind one small port. Why: topic and duplicate grouping; no
-  order, guide or registry uses it
+  UNWIRED: 4ma keyword clustering of the search service; nothing calls the
+  package
 packages/topics/py/topics_job.py
-  GO: Job entry. Why: topic and duplicate grouping; no order, guide or
-  registry uses it
+  UNWIRED: 4ma keyword clustering of the search service; nothing calls the
+  package
 packages/topics/src/index.ts
-  GO: topic and duplicate grouping; no order, guide or registry uses it
+  UNWIRED: 4ma keyword clustering of the search service; nothing calls the
+  package
 packages/topics/src/run.ts
-  GO: Run the Python job as a separate process and check what it says. Why:
-  topic and duplicate grouping; no order, guide or registry uses it
+  UNWIRED: 4ma keyword clustering of the search service; nothing calls the
+  package
 packages/topics/src/schema.ts
-  GO: topic and duplicate grouping; no order, guide or registry uses it
+  UNWIRED: 4ma keyword clustering of the search service; nothing calls the
+  package
 ## packages/viewer-av
 packages/viewer-av/src/claude.ts
-  KEEP: film notes and stills, checked by the 4ox rule; VIEWER_MODEL by test
+  UNWIRED: 4fa: the study's reader of a piece (SOC-18); 4ox checks read notes
+  and frames; compare.ts serves beat-gate/src/judge.ts
 packages/viewer-av/src/compare.ts
-  KEEP: used by beat-gate/src/judge.ts; goes only if that file goes
+  UNWIRED: 4fa: the study's reader of a piece (SOC-18); 4ox checks read notes
+  and frames; compare.ts serves beat-gate/src/judge.ts
 packages/viewer-av/src/describe-ask.ts
-  KEEP: the study's live reader of a piece (ig-study adapters, SOC-18)
+  UNWIRED: 4fa: the study's reader of a piece (SOC-18); 4ox checks read notes
+  and frames; compare.ts serves beat-gate/src/judge.ts
 packages/viewer-av/src/describe.ts
-  KEEP: the study's live reader of a piece (ig-study adapters, SOC-18)
+  UNWIRED: 4fa: the study's reader of a piece (SOC-18); 4ox checks read notes
+  and frames; compare.ts serves beat-gate/src/judge.ts
 packages/viewer-av/src/detail-ask.ts
-  KEEP: the study's live reader of a piece (ig-study adapters, SOC-18)
+  UNWIRED: 4fa: the study's reader of a piece (SOC-18); 4ox checks read notes
+  and frames; compare.ts serves beat-gate/src/judge.ts
 packages/viewer-av/src/frames.ts
-  KEEP: film notes and stills, checked by the 4ox rule; VIEWER_MODEL by test
+  UNWIRED: 4fa: the study's reader of a piece (SOC-18); 4ox checks read notes
+  and frames; compare.ts serves beat-gate/src/judge.ts
 packages/viewer-av/src/local-files.ts
-  KEEP: the study's live reader of a piece (ig-study adapters, SOC-18)
+  UNWIRED: 4fa: the study's reader of a piece (SOC-18); 4ox checks read notes
+  and frames; compare.ts serves beat-gate/src/judge.ts
 packages/viewer-av/src/notes.ts
-  KEEP: film notes and stills, checked by the 4ox rule; VIEWER_MODEL by test
+  UNWIRED: 4fa: the study's reader of a piece (SOC-18); 4ox checks read notes
+  and frames; compare.ts serves beat-gate/src/judge.ts
 packages/viewer-av/src/probe.ts
-  KEEP: the study's live reader of a piece (ig-study adapters, SOC-18)
+  UNWIRED: 4fa: the study's reader of a piece (SOC-18); 4ox checks read notes
+  and frames; compare.ts serves beat-gate/src/judge.ts
 packages/viewer-av/src/prompt.ts
-  KEEP: the study's live reader of a piece (ig-study adapters, SOC-18)
+  UNWIRED: 4fa: the study's reader of a piece (SOC-18); 4ox checks read notes
+  and frames; compare.ts serves beat-gate/src/judge.ts
 packages/viewer-av/src/report.ts
-  KEEP: the study's live reader of a piece (ig-study adapters, SOC-18)
+  UNWIRED: 4fa: the study's reader of a piece (SOC-18); 4ox checks read notes
+  and frames; compare.ts serves beat-gate/src/judge.ts
 packages/viewer-av/src/schema-ask.ts
-  KEEP: the study's live reader of a piece (ig-study adapters, SOC-18)
+  UNWIRED: 4fa: the study's reader of a piece (SOC-18); 4ox checks read notes
+  and frames; compare.ts serves beat-gate/src/judge.ts
 packages/viewer-av/src/schema-call.ts
-  KEEP: the study's live reader of a piece (ig-study adapters, SOC-18)
+  UNWIRED: 4fa: the study's reader of a piece (SOC-18); 4ox checks read notes
+  and frames; compare.ts serves beat-gate/src/judge.ts
 packages/viewer-av/src/times.ts
-  KEEP: the study's live reader of a piece (ig-study adapters, SOC-18)
+  UNWIRED: 4fa: the study's reader of a piece (SOC-18); 4ox checks read notes
+  and frames; compare.ts serves beat-gate/src/judge.ts
 ## tools/lib
 tools/lib/actions-scan.mjs
   KEEP: imported by lib/order-call-sites.mjs
@@ -507,8 +556,7 @@ tools/lib/asset-3d/viewer.html
 tools/lib/asset-3d/viewer.mjs
   KEEP: viewer page of the 3D prop builder
 tools/lib/assets-plan.mjs
-  KEEP: 4pj plan for assets a client lacks; only its test calls it: asked of
-  lead
+  UNWIRED: 4pj: the plan for assets a client lacks; only its test calls it
 tools/lib/bed-measure.mjs
   KEEP: rule check or test support, run by film-bed-measure.test.mjs
 tools/lib/before-projects.mjs
@@ -516,7 +564,8 @@ tools/lib/before-projects.mjs
 tools/lib/brand-rivals.mjs
   KEEP: rule check or test support, run by brand-rivals.test.mjs
 tools/lib/briefing-gate.mjs
-  KEEP: model-door gate named in org/model-door.json
+  KEEP: model-door gate (org/model-door.json); tools/social-briefing-run names
+  it
 tools/lib/browser-fn-probe.mjs
   KEEP: rule check or test support, run by browser-fn.test.mjs
 tools/lib/capacity-disk.mjs
@@ -548,8 +597,7 @@ tools/lib/clean-pool-sheets.mjs
 tools/lib/client-ai-word.mjs
   KEEP: imported by lib/arabic-scope.mjs
 tools/lib/client-docs.mjs
-  KEEP: 4zd check that briefs carry document facts; only its test calls it:
-  asked of lead
+  KEEP: rule check (4zd) that a brief carries document facts, run by its test
 tools/lib/client-words.mjs
   KEEP: rule check or test support, run by council-client-lines.test.ts
 tools/lib/comment-kit.mjs
@@ -732,11 +780,11 @@ tools/lib/lost-still-kit.mjs
 tools/lib/made-order.mjs
   KEEP: test support of apps/web/tests/made-brief.ts
 tools/lib/meaning-pick.d.mts
-  GO: index lines for picking earlier lines; no code calls it (its row in
-  org/talk-channels.json goes with it)
+  GO: left from the pool search 5dt removed (b3180484); no code calls it (its
+  row in org/talk-channels.json goes with it)
 tools/lib/meaning-pick.mjs
-  GO: Picking a client's earlier lines by meaning (LEDGER 5bz). Why: index
-  lines for picking earlier lines; no code calls it (its row in
+  GO: Picking a client's earlier lines by meaning (LEDGER 5bz). Why: left from
+  the pool search 5dt removed (b3180484); no code calls it (its row in
   org/talk-channels.json goes with it)
 tools/lib/mistakes-of-agents.mjs
   KEEP: imported by lib/rules-gates.mjs
