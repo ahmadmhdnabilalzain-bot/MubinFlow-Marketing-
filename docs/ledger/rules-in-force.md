@@ -1803,7 +1803,8 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   `Updated: <UTC time>` near its top; a check fails when the integration
   branch's newest commit is more than 30 minutes newer than that stamp. - Each
   update says what runs, which branch holds what, the audit counts and the next
-  step, so another account can resume from the repository alone.
+  step, so another account can resume from the repository alone. (Replaced in
+  part by 5en.)
 - 4ux: Before starting a unit the lead reads the machine's load: at or above one
   per core the unit runs as a full cloud sub-session, below that an in-session
   subagent is fine; a test timed out under load is re-run once on a quiet
@@ -2332,7 +2333,7 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   by one order only.
 - 4zr: every 30 minutes while work runs, the lead refreshes the chat record
   (tools/chat-record.mjs), brings HANDOVER.md and docs/briefs/lead-notes.md up
-  to date, and pushes.
+  to date, and pushes. (Replaced in part by 5en.)
 - 4zs: the film's work shown so far (key frames and script) is refused and
   stopped; none of it is reused, and no new film is made before its script is
   written from the pool's script guides and read by the owner (4xa).
@@ -2878,3 +2879,5 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
 - 5em: finished and checked sub-sessions are archived; as many workers as the
   work needs are opened; all five tasks are finished one after the other, each
   with its proof, without waiting for a new word in between.
+- 5en: while work runs, HANDOVER.md is brought up to date and pushed at least
+  every 2 hours; the check fails past 2 hours.

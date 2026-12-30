@@ -1,7 +1,9 @@
 # Handover
 
-Updated: 2026-12-30T11:35Z (lead). The owner, 07:35Z: "You are the lead ...
-and carry on" (LEDGER 5el). Step 2 is being finished now.
+Updated: 2026-12-30T11:35Z
+
+The owner, 07:35Z: "You are the lead ... and carry on" (LEDGER 5el). Step 2
+is being finished now. This file is renewed every 2 hours (5en).
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, `claude/adoring-rubin-ijyjx6`. It
 holds every earlier lead's branch whole, and core Z2 with its records: THIS
@@ -41,10 +43,12 @@ or in the files below.
   owner's noes to 5em (17 gaps, for tasks 3 to 5), missed clock times after
   a stop (D), a posting order that waits on its client (B), and the first
   roads from the server to a seat: support and the four intake calls.
+- Taken in at 11:27Z: silence is counted as failure nowhere the class was
+  read: social writer, script edits, ads reader, change round, website
+  studies and interaction (A); four more refused roads of the web app.
 - Being mended, each with a test:
-  - silence of the social writer and the ads reader is no longer counted as
-    failure (d5f24abc7e read, good; A, `claude/w-z2-proof-a`, still walks
-    the class: every catch on a road to a seat, the ads clocks);
+  - the catches in packages/marketing, runner and host-prod, and a guard
+    against a new one (A, `claude/w-z2-proof-a`);
   - the other roads to a seat: the watch after it, the release gate, agent
     runs, mail, comments, media (`claude/w-z2-seat-roads`, brief
     `day-30/7-seat-roads.md`, table in `step2-proof/seat-roads.txt`);

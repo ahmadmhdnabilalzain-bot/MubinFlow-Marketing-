@@ -43778,7 +43778,7 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/ads-preflight.test.ts",
-    "packages/worker-service/tests/ads-store-english.test.ts"
+    "packages/worker-service/tests/ads-reader-silent.test.ts"
    ]
   },
   {
@@ -45267,7 +45267,7 @@
   },
   {
    "id": "packages/worker-service/src/social-script.ts",
-   "rules": 8,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "// days, 72 is 3; never for \"never\" or a regulated trade), ",
