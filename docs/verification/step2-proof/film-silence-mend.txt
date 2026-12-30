@@ -18,3 +18,9 @@ Mend: packages/worker-service/src/order-net.ts: after a step's third
 silence its next try no longer counts as care, so the net files its one
 row, says since when, and closes it when the agent is back.
 After: 34 of 34 (order-net, order-net-silent); types clean.
+
+The button of a delivered content order said "Download your website"
+(proof C, in the real chat page, 2026-12-30). Each delivery now says
+whether it is the website or files; the page, the app's interface and its
+published description carry it. thread-download.test.tsx, social-view,
+thread-world, client-api 77 of 77, client-sdk 44 of 44.
