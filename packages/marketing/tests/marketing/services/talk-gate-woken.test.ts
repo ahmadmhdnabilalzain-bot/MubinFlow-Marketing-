@@ -24,7 +24,7 @@ describe("a gate talk the ruler was silent on", () => {
       channel: "reader-panel", opener: "arabic-editor", to: "copywriter",
       question: "The line reads badly." }, AT));
     await marketingTalkUp(t, { seen: () => SEEN,
-      rule: async () => ({ words: "" }),
+      rule: async () => ({ words: "" }) as never,
       have: async () => ({ confirmed: true, words: "Noted." }) },
     () => AT, async (x) => { t = x; }).catch(() => undefined);
     while (!marketingTalkWakeAt(t)) {
