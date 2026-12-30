@@ -23,6 +23,11 @@ const returns = (name, fn, ...rest) => thrown(async (text) => {
 
 export const READ = {
   'gen-loop-talk': returns('gen-loop-talk', 'verdict'),
+  // its three judges are read in contact-read: none may take silence
+  'contact-check': thrown(async (t) => {
+    const read = await lib('contact-read');
+    return [read.auditOf, read.signOf, read.saidOf].some((f) => f(t).got);
+  }),
   'floor-all': floorReads('floor-all-judge', 'marketingVisualParse', ['A']),
   'floor-match': floorReads('floor-match', 'marketingFloorMatches', true),
   'floor-pair': floorReads('floor-pair', 'marketingEffectPairParse'),
@@ -152,7 +157,7 @@ export const READ = {
 
 /** Readers the walk cannot call that other work mends, each by its branch;
  * the name leaves once the module reads through strict-answer.mjs. */
-export const WAITS_UNFED = { 'contact-check': 'claude/w-contact-check' };
+export const WAITS_UNFED = {};
 
 export const WAITS = {
 };
@@ -176,6 +181,7 @@ export const QUOTED = [...BLIND, ...BLIND.map((q) => (g) => q(signed(g)))];
 
 export const GOOD = {
   'gen-loop-talk': say({ settled: true, words: 'I go on.' }),
+  'contact-check': say({ sign: true }),
   'floor-all': say({ A: Object.fromEntries(['type', 'colour', 'layout',
     'imagery', 'clarity', 'navigation', 'originality']
     .map((c) => [c, 8])) }),
