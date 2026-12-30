@@ -324,7 +324,7 @@ export const unlabelled = (text) => String(text)
 
 /** The object in an answer that is made content, words beside it allowed:
  * a paid draft is never thrown away for its preamble. Never a verdict's
- * reader (verdict-alone.test.mjs lists every caller). */
+ * reader (host-prod's greedy-reader.test.ts lists every caller). */
 export function madeOf(answer) {
   const t = String(answer ?? '');
   // the whole span first: a string inside may hold a code fence

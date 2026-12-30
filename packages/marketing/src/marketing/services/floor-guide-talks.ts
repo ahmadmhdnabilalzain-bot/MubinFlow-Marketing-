@@ -291,14 +291,14 @@ function covers(want: string[], got: string[]): void {
   if (miss.length > 0) throw new Error(`no answer for ${miss.join(", ")}`);
 }
 
-const readVerdicts = (ids: string[]) => (text: string) => {
+export const readVerdicts = (ids: string[]) => (text: string) => {
   const v = parse(text, z.object({ verdicts: z.array(z.object({
     id: z.string(), ok: z.boolean(), why: z.string().min(1) })) })).verdicts
     .filter((x) => ids.includes(x.id.split("@")[0]!));
   covers(ids, v.map((x) => x.id.split("@")[0]!));
   return v;
 };
-const readRulings = (ids: string[]) => (text: string) => {
+export const readRulings = (ids: string[]) => (text: string) => {
   const r = parse(text, z.object({ rulings: z.array(z.object({
     id: z.string(), keep: z.boolean(),
     why: z.string().trim().min(1) })) }))
@@ -306,7 +306,7 @@ const readRulings = (ids: string[]) => (text: string) => {
   covers(ids, r.map((x) => x.id));
   return r;
 };
-const readHave = (ids: string[]) => (text: string) => {
+export const readHave = (ids: string[]) => (text: string) => {
   const h = parse(text, z.object({ have: z.array(z.object({
     id: z.string(), confirmed: z.boolean(),
     words: z.string().trim().min(1) })) })).have;

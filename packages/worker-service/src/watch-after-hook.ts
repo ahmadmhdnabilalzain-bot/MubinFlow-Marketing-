@@ -5,6 +5,8 @@ import {
   type MarketingWatchAfter,
 } from "@payroll/marketing/marketing";
 import { seatCall } from "./support-draft";
+import { aloneOf, madeOf }
+  from "../../../tools/lib/strict-answer.mjs";
 
 const WRITER = "You are the onboarding agent of a marketing agency for "
   + "businesses in the UAE. A manager ruled on a reply in the chat "
@@ -18,13 +20,6 @@ const WRITER = "You are the onboarding agent of a marketing agency for "
 const AS_JSON = ' Answer with one JSON object only: {"ok": true or false,'
   + ' "lost": true or false, "reason": "...", "words": "..."}.';
 
-const object = (text: string): Record<string, unknown> | null => {
-  try {
-    return JSON.parse(/\{[\s\S]*\}/.exec(text)?.[0] ?? "") as
-      Record<string, unknown>;
-  } catch { return null; }
-};
-
 /** The two seats over the metered command. */
 export function claudeWatchAfter(root: string, jobs: string,
   call = seatCall): MarketingWatchAfter {
@@ -34,7 +29,7 @@ export function claudeWatchAfter(root: string, jobs: string,
       const r = await call({ ...base, role: "account-manager",
         step: "intake-watch-after",
         system: MARKETING_WATCH_RULES + AS_JSON, task: input });
-      const j = r.ok ? object(r.text) : null;
+      const j = r.ok ? aloneOf(r.text) : null;
       if (!j || typeof j["ok"] !== "boolean") {
         throw new Error(r.ok ? "the watcher gave no reading" : r.message);
       }
@@ -49,7 +44,7 @@ export function claudeWatchAfter(root: string, jobs: string,
           refused: i.refused } });
       // no answer is no message: a failed call is tried at the next tick
       if (!r.ok) throw new Error(r.message);
-      const { en, ar } = object(r.text) ?? {};
+      const { en, ar } = madeOf(r.text) ?? {};
       return typeof en === "string" && typeof ar === "string"
         && en.trim() && /[\u0600-\u06FF]/.test(ar) ? { en, ar } : null;
     },
