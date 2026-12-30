@@ -4,6 +4,7 @@
 // the client to approve the money, and only then starts. Silence may
 // approve wording (after a reminder), never money. Each tick takes the
 // order as far as it goes; every outside door is a port (`ads-ports`).
+import { noteNudge, reminded } from "./silence-nudge";
 import { delayMatter, delayed, delayPassed } from "./delay-lines";
 import { recordStops } from "./stops";
 import { deliveryHold } from "./talk-hold";
@@ -104,13 +105,24 @@ async function creatives(r: AdsRun): Promise<AdsGo> {
       step: "client-approve", shownAt: heard?.since ?? r.at, now: r.at,
       window: heard?.window ?? "never", regulated: false });
     const age = Date.parse(r.at) - Date.parse(c.shownAt);
-    if (v.approved) approve(c, "silence");
-    else if (v.why === "not-yet" && age >= MARKETING_REMINDER_HOURS * HOUR
+    const end = Date.parse(c.shownAt) + win(r) * HOUR;
+    if (v.approved) {
+      if (await reminded(r.e, r.client, { base: key,
+        scope: `ads/${r.order}`, end, now: r.at })) approve(c, "silence");
+    } else if (v.why === "not-yet" && age >= MARKETING_REMINDER_HOURS * HOUR
       && !r.s.reminded.includes(r.s.plan!.id)) {
       r.s.reminded.push(r.s.plan!.id);
       await tell(r, `remind/${r.s.plan!.id}`, say.silenceReminder(
-        stamp(new Date(Date.parse(c.shownAt) + win(r) * HOUR))),
-      "reminder");
+        stamp(new Date(end))), "reminder");
+      // the one mail stands for every creative waiting with it
+      for (const x of open) if (x.told) {
+        await noteNudge(r.e.records, r.client, x.told, { at: r.at,
+          key: `ads/${r.order}/remind/${r.s.plan!.id}`,
+          until: new Date(end).toISOString() });
+      }
+    } else if (heard) {
+      await reminded(r.e, r.client, { base: key, scope: `ads/${r.order}`,
+        end: Date.parse(heard.since) + heard.window * HOUR, now: r.at });
     }
   }
   return open.every((c) => c.status === "approved") ? "next" : "wait";

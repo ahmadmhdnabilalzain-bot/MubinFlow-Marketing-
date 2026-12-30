@@ -75,10 +75,12 @@ describe("each new review of the logo kit has its own window", () => {
       await change(); // the first final review begins
       r.hours(40);
       await change(); // a second change, 40 hours later
+      r.hours(25);
+      await r.tick(); // its reminder
       r.hours(10);
       await r.tick();
       expect(logoState(r.events, r.now()).step).toBe("review");
-      r.hours(40); // 50 hours after the new kit: silence approves it
+      r.hours(15); // 50 hours after the new kit: silence approves it
       await r.tick();
       expect(r.events.some((e) => e.kind === "accepted")).toBe(true);
     });

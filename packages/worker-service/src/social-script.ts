@@ -8,6 +8,7 @@
 // approved, and no unchecked client text reaches a prompt. A video is
 // made only from its approved
 // script, never before. Statics and carousels have no script step.
+import { reminded } from "./silence-nudge";
 import { later } from "./answer-window";
 import { promised } from "./social-promise";
 import { plainProblems } from "./client-messages";
@@ -239,7 +240,11 @@ export async function watchScripts(c: Ctx) {
   let approved = 0;
   for (const p of open(c)) {
     const end = await closesAt(c, p);
-    if (end === null || Date.parse(c.at) < Date.parse(end)) continue;
+    // the reminder goes in the last day, and silence waits for it
+    if (end === null || !await reminded(c.e, c.client, { now: c.at,
+      base: `social/${c.order}/${p.id}/script/${p.scripting!.edits}`,
+      scope: `social/${c.order}`, end: Date.parse(end) })
+      || Date.parse(c.at) < Date.parse(end)) continue;
     approve(c, p, "silence");
     approved += 1;
   }

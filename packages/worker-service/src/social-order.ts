@@ -1,3 +1,4 @@
+import { noteNudge, reminded } from "./silence-nudge";
 import { deliveredFault } from "./social-mix-delivered";
 import { makerGaveUp, teamChanges } from "./social-team-change";
 import { roundsOf } from "@payroll/engine/marketing";
@@ -233,6 +234,13 @@ async function watchSilence(c: Ctx) {
     const heard = { ...p, shownAt: since };
     const v = silenceApproves(heard, c.regulated, c.at,
       held?.hours ?? "never");
+    const base = nudgeBase(c, p);
+    if (v && !await reminded(c.e, c.client, { base, now: c.at,
+      scope: `social/${c.order}`,
+      end: Date.parse(since) + v.window * 3_600_000 })) {
+      p.reminded = true;
+      continue;
+    }
     if (v && !await silenceMay(c, p)) continue;
     if (v) {
       const was = p.day;
@@ -248,10 +256,34 @@ async function watchSilence(c: Ctx) {
       p.reminded = true;
       if (month) {
         due.remind.push(p); due.since = since; due.hours = held?.hours;
-      } else await remindOne(c, p, since, held?.hours ?? null);
+      } else {
+        await remindOne(c, p, since, held?.hours ?? null);
+        await noteSocial(c, p, `${p.id}/reminder/${p.stage}`, since,
+          held?.hours);
+      }
+    } else if (held && !c.regulated) {
+      // reminded without a date, or before the window was chosen
+      await reminded(c.e, c.client, { base, now: c.at,
+        scope: `social/${c.order}`,
+        end: Date.parse(since) + held.hours * 3_600_000 });
     }
   }
   await monthSilence(c, due);
+  for (const p of due.remind) {
+    await noteSocial(c, p, "month/reminder", due.since, due.hours);
+  }
+}
+
+const nudgeBase = (c: Ctx, p: PieceState) =>
+  `social/${c.order}/${p.id}/${p.stage}/${roundsOf(p.revised)}`;
+
+/** The reminder counts the hours left, so they run from when it is read. */
+async function noteSocial(c: Ctx, p: PieceState, key: string,
+  since: string, hours: number | undefined) {
+  if (hours === undefined) return;
+  await noteNudge(c.e.records, c.client, nudgeBase(c, p), { at: c.at,
+    key: `social/${c.order}/${key}`, rel: true,
+    until: new Date(Date.parse(since) + hours * 3_600_000).toISOString() });
 }
 
 async function remindOne(c: Ctx, p: PieceState, since: string,

@@ -6,6 +6,7 @@
 // 4rz), and a monthly report when it was sold. Every step is the
 // client's or an agent seat's; none waits on a person of ours. The
 // machine is pure over its ports, so a test plants every fault.
+import type { Nudge } from "./silence-nudge";
 import type { MarketingStore } from "@payroll/marketing/marketing";
 import type { MarketingLang } from "@payroll/contract";
 import type { MarketingSeen } from "@payroll/engine/marketing";
@@ -175,6 +176,13 @@ export interface SearchPorts {
    * nothing. */
   heard?(order: SearchOrder, key: string, shownAt: string, now: string):
   Promise<{ window: number; since: string } | null>;
+  /** The reminder silence stands on (silence-nudge.ts); absent: silence
+   * approves nothing. */
+  nudge?: {
+    reminded(order: SearchOrder, base: string, end: number, now: string):
+    Promise<boolean>;
+    sent(order: SearchOrder, base: string, n: Nudge): Promise<unknown>;
+  };
   /** Writes the set again from the client's own request; absent: the set
    * is made again from the findings. */
   revise?(set: ChangeSet, notes: string[]): Promise<ChangeSet>;
