@@ -52,3 +52,19 @@ Reruns on version 4a1a7b41fc (same commands, same stand-ins)
    silence over day 33: DARK=43 DAYS=75 HOW=unreachable,late,hung,
    empty and DARK=63 DAYS=95 unreachable: 5 runs, report made the
    day after the seat answers again
+
+Website order, seat silent to the end, version 946d5d8ab2
+   website.sh <tree> (rig website-days of branch claude/w-z2-proof-a),
+   CASES=<seat> CLOSES=<way>, limit 7000 s a case, two at a time
+   seat     way    delivered  alarms  client lines  stops at
+   maker    none       0        3         3         website-visuals
+   maker    goon       0        2         3         website-visuals
+   maker    page       0        2         3         website-visuals
+   judge    none       0        3         2         build-match
+   judge    goon       0        3         2         build-match
+   judge    page       0        2         3         build-match
+   builder  none       0        3         2         website-build
+   builder  goon       0        3         2         website-build
+   builder  page       0        2         3         website-build
+   All 9 ended with the team alarmed and the client told. judge/page
+   took 104 minutes, the others 2 to 12.
