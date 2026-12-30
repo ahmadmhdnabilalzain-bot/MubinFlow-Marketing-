@@ -58,8 +58,8 @@ export function logoPairTask(files, kind = 'logo') {
   `Score each from 0 to 10 on: ${scale} and originality (how far it goes `
     + 'beyond what is common). Judge only what you see, and use the whole '
     + 'scale: a good one is 7, an award-winning one 9. Reply with one JSON '
-    + `object only: {"A": {${form}, "reason": "one or two sentences"}, `
-    + '"B": {...}, "verdict": "one sentence on which is better and why"}.',
+    + `object only: {"A": {${form}, "reason": "your whole reason"}, `
+    + '"B": {...}, "verdict": "which is better and why, in full"}.',
   ...(kind === 'logo' ? [clicheRubric()] : [])]
     .join('\n');
 }
