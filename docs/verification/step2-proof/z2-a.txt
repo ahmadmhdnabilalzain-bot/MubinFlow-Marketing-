@@ -68,3 +68,10 @@ host-prod change, ads-maker, ads-silent: 49 passed
 tools order, silent-door, interaction, studies, comment: 192 passed
 typecheck worker-service and host-prod: clean
 full `npm run typecheck`: not finished (10 minute limit)
+
+Client-waits, head 67af2773dd, 40 days, the client does nothing at the step
+  logo brief-approval, pick, review: team row from day 4, to day 31
+  search preview: team row from day 4, to day 40
+  ads link day 3, preview day 4, money day 5: to day 40
+  logo facts, search access: not measured by these rigs
+  website, social, intake: still running at the time of writing
