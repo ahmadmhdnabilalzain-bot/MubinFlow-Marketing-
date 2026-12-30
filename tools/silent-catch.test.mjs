@@ -39,6 +39,8 @@ const ALLOWED = {
   'runner/src/tools.ts {d.host.call}': 'our own tool host, no seat',
   'worker-service/src/ads-listen.ts {makeDigest}':
     'the week is tried again; no reader is joined in production',
+  'worker-service/src/order-close.ts {answeredRows}':
+    'reads our own rows, no seat; the debt is kept and tried again',
   'worker-service/src/stops.ts {askClient}':
     'our own message to the client, no seat',
   'host-prod/src/ads-doors.ts {askOf}': 'builds the door, asks nothing',
