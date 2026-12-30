@@ -10,8 +10,9 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import {
-  DATA, everyTask, faults, record, rosterOf, runtimeOf, said,
+  everyTask, faults, rosterOf, runtimeOf, said,
 } from './lib/every-task.mjs';
+import { INVENTORY, inventory, unlisted } from './lib/every-task-list.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
@@ -131,15 +132,11 @@ test('every kind of source is read', () => {
   const kinds = new Set(tasks.map((t) => t.kind));
   for (const k of ['document-make', 'website-step', 'clock-job', 'talk',
     'runner-step', 'queue-kind', 'order-machine', 'tool', 'seat-call',
-    'held-row', 'seat-matter', 'client-message', 'person-step',
-    'support-topic', 'web-action', 'web-route', 'billing', 'client-action']) {
+    'held-row', 'team-row', 'alarm', 'agent-task', 'queued-unit',
+    'tool-step', 'client-message', 'person-step', 'support-topic',
+    'web-action', 'web-route', 'billing', 'client-action']) {
     assert.ok(kinds.has(k), `no task of kind ${k}`);
   }
-});
-
-test(`${DATA} is the list as generated`, () => {
-  assert.equal(read(DATA), record(tasks),
-    'run: node tools/every-task.mjs --write');
 });
 
 test('every task has exactly one agent of the roster', () => {

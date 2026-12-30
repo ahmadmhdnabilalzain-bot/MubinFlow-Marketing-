@@ -1,0 +1,15 @@
+[
+ "marketing/marketing/services/asked-person.ts marketingAskBlocked",
+ "marketing/marketing/services/asked-person.ts stored",
+ "marketing/marketing/services/meeting-state.ts makeTasks",
+ "marketing/marketing/services/orchestrator-tasks.ts marketingEnsureTask",
+ "marketing/marketing/services/talks-acted.ts marketingActAsk",
+ "marketing/marketing/services/talks-acted.ts marketingActRead",
+ "marketing/marketing/services/talks-acted.ts redoAsk",
+ "marketing/marketing/services/talks-b.ts taskFor",
+ "marketing/marketing/services/talks-meeting-redo.ts marketingMeetingRedo",
+ "marketing/marketing/services/talks.ts marketingTalkMoveTask",
+ "marketing/marketing/services/toolhost-consult.ts make",
+ "marketing/marketing/services/toolhost-misc.ts toAgent",
+ "tools/lib/make-host.mjs taskOf"
+]

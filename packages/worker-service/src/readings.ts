@@ -4,6 +4,7 @@
 // reading tells no client; the same kind missed for a whole day is one
 // team matter.
 import type { JobEnv, JobState } from "./jobs";
+import { jobAgent } from "./jobs-table";
 import { clearMatter, fileMatter } from "./team-matter";
 
 const KINDS = new Set(["read-day", "read-post", "trend-watch",
@@ -45,6 +46,7 @@ export async function watchReading(e: JobEnv, now: JobState,
   await e.records.put("reading-missed", key, { since });
   if (Date.parse(at) - Date.parse(since) < DAY_MS) return;
   await fileMatter(e, key, { client: now.client, kind: "reading-missed",
-    at: since, reasons: [`${kindOf(now.job)} has not been read for a day: `
+    at: since, seat: jobAgent(now.job),
+    reasons: [`${kindOf(now.job)} has not been read for a day: `
       + `${now.lastError}. It is still being tried; mend the cause.`] });
 }

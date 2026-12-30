@@ -1,0 +1,18 @@
+[
+ "host-prod/order-machines.ts run",
+ "host-prod/order-retry.ts openLater",
+ "host-prod/read-back-order.ts one",
+ "host-prod/schedule-doors.ts scheduleWiringOf",
+ "host-prod/service-host.ts orchestrator",
+ "host-prod/service-host.ts serviceJobs",
+ "host-prod/service-host.ts serviceJobs #2",
+ "host-prod/signup.ts signupOf",
+ "host-prod/study.ts studyJobs",
+ "host-prod/threads-renew.ts renewPass",
+ "host-prod/worker.ts putPasses",
+ "host-prod/worker.ts putPasses #2",
+ "web/server/data/mine-concepts.ts startAtPick",
+ "web/server/data/social-form-write.ts startStudy",
+ "web/server/signup-world.ts now",
+ "worker-service/schedule-order.ts post"
+]

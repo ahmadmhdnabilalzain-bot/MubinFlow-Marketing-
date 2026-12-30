@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import { memoryRecords } from "../src";
 import { runJobs, runSlot, type JobEnv } from "../src/jobs";
 import { JOBS } from "../src/jobs-table";
+import { isReading } from "../src/readings";
 import { seatOf } from "../src/step-seats";
 import { rig as adsRig } from "./ads-kit";
 import { rig as scheduleRig } from "./schedule-kit";
@@ -14,7 +15,9 @@ const queue = async (e: JobEnv) => (await e.records.list<{ seat: string;
   .map((x) => x.value);
 
 /** A job that fails every time it is tried, run as the clock runs it. */
-async function broken(job: string, slot: string) {
+async function broken(job: string, slot: string, times = [
+  "2026-12-23T08:00:00.000Z", "2026-12-23T08:10:00.000Z",
+  "2026-12-23T08:20:00.000Z"]) {
   const yes = async () => ({ ok: true, lease: {} });
   const e = { records: memoryRecords(), owner: "o", ports: {},
     settings: { retryMinutes: [1, 1, 1], leaseSeconds: 60 },
@@ -24,12 +27,10 @@ async function broken(job: string, slot: string) {
       get: async () => ({ ok: false }),
       list: async () => ({ ok: true, records: [] }) } } },
   } as unknown as JobEnv;
-  for (const min of [0, 10, 20]) {
+  for (const at of times) {
     await runSlot(e, { id: job.split(":")[0], every: "order" } as never,
-      "cafe", slot, job,
-      `2026-12-23T08:${String(min).padStart(2, "0")}:00.000Z`,
-      "Asia/Dubai", async () => ({ ok: false, code: "failed",
-        message: "the maker broke" }));
+      "cafe", slot, job, at, "Asia/Dubai", async () => ({ ok: false,
+        code: "failed", message: "the maker broke" }));
   }
   return queue(e);
 }
@@ -79,8 +80,12 @@ describe("a broken step reaches its seat", () => {
 });
 
 describe("a broken clock job reaches its declared agent", () => {
+  // a reading is never given up: its row opens once a day is missed
+  const DAY_LATER = ["2026-12-23T08:00:00.000Z",
+    "2026-12-24T09:00:00.000Z"];
   it.each(JOBS.filter((j) => j.agent))("$id", async (j) => {
-    expect(await broken(j.id, "2026-12-23")).toMatchObject(
+    const times = isReading(j.id) ? DAY_LATER : undefined;
+    expect(await broken(j.id, "2026-12-23", times)).toMatchObject(
       [{ seat: j.agent, status: "open" }]);
   });
 

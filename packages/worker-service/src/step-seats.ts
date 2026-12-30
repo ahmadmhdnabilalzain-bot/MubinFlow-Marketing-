@@ -1,6 +1,6 @@
 // The one declaration of whose each step of an order is (owner's order,
 // task 4). A stopped or given-up step's matter on the team's queue is
-// filed for this seat, and the list of tasks (org/every-task.json) reads
+// filed for this seat, and the list of tasks (tools/every-task.mjs) reads
 // it too. A step that makes a document is its producer's, a search step
 // is the seat of its own row, a step step-agents.ts names is that agent's;
 // only the rest are written here.

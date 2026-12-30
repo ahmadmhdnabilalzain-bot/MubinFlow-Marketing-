@@ -9,7 +9,8 @@ const under = (file) => file.replace(/^.*\/src\/|^tools\/(lib\/)?/, '');
 const sources = (src) => [
   ...src.files('tools/lib', '.mjs').filter((f) => !f.includes('/every-task')),
   ...['host-prod', 'worker-service', 'marketing', 'arabic-gate']
-    .flatMap((p) => deep(src, `packages/${p}/src`))];
+    .flatMap((p) => deep(src, `packages/${p}/src`)),
+  ...src.files('apps/web/src/server', '.ts')];
 const deep = (src, dir) => [...src.files(dir, '.ts'),
   ...(dir.endsWith('marketing/src')
     ? src.files(`${dir}/marketing/services`, '.ts') : [])];
@@ -46,24 +47,6 @@ export function heldRows(src) {
       { asked: askedOf(blockAt(text, m.index + 'heldRow('.length), text),
         road: roadOf(text.slice(Math.max(0, m.index - 80), m.index)) }));
   });
-}
-
-/** Open matters filed with a `seat`, outside heldRow. */
-export function matters(src) {
-  return sources(src).filter((f) => f.startsWith('packages/'))
-    .flatMap((file) => {
-      const text = bare(src.read(file));
-      // a `seat:` with a `status` soon after is a filed matter
-      const re = new RegExp('(?<![\\w.])seat:\\s*(["\'][\\w-]+["\']|'
-        + '[A-Z_]+\\b)(?=[\\s\\S]{0,160}?status)', 'g');
-      return [...text.matchAll(re)].flatMap((m) => {
-        const set = /^["']/.test(m[1]) ? m[1].slice(1, -1) : new RegExp(
-          `\\b${m[1]}\\s*=\\s*["']([\\w-]+)["']`).exec(text)?.[1];
-        const line = lineAt(text, m.index);
-        return set ? [task('seat-matter', `${under(file)}:${line}`, file,
-          line, [set], 'seat of the filed matter')] : [];
-      });
-    });
 }
 
 /** Every file that calls a model (org/action-sites.json, whose own test

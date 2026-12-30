@@ -2,7 +2,7 @@
 // web's error hook is given. A door that reaches an order's step names the
 // step, and its agent is that step's (step-seats.ts); only a door that
 // reaches no step names a seat. Each route is listed by itself. The list
-// of tasks (org/every-task.json) reads this table too.
+// of tasks (tools/every-task.mjs) reads this table too.
 import { seatOf } from "@payroll/marketing-worker-service/step-seats";
 
 type Door = { step: readonly [kind: string, step: string] }

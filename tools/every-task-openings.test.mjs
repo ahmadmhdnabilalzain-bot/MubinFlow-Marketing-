@@ -1,0 +1,109 @@
+// Each road by which the code opens a task is planted once: the task
+// shows in the list, a fault of its agent is found, and the filed list
+// of openings goes stale.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+import {
+  everyTask, faultOf, rosterOf, runtimeOf,
+} from './lib/every-task.mjs';
+import { filedIn, inventory, unlisted } from './lib/every-task-list.mjs';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
+const roster = rosterOf(root);
+const runtime = await runtimeOf(root);
+const HOST = 'packages/worker-service/src/jobs.ts';
+const filed = () => filedIn(root);
+
+/** The list with `code` added to the end of the file `rel`, in a function
+ * named `planted`; and that function's tasks. */
+function opened(code, rel = HOST) {
+  const text = `${read(rel)}\nasync function planted(e) {\n  ${code}\n}\n`;
+  const tasks = everyTask(root, runtime, { [rel]: text });
+  return { tasks, mine: tasks.filter((t) => / planted( |$)/.test(t.name)) };
+}
+const why = (t) => faultOf(t, roster);
+
+const ROADS = [
+  ['team-row', 'await fileMatter(e, "k", { seat: "copywriter" });'],
+  ['team-row', 'await e.records.put("senior-queue", "k", '
+    + '{ client: "c", seat: "copywriter", status: "open" });'],
+  ['team-row', 'const DESK = "senior-queue";\n  await e.records.put(DESK, '
+    + '"k", { client: "c", seat: "copywriter", status: "open" });'],
+  ['alarm', 'await marketingHeldAlarm(e.s, "c", "x", "y", "z", e.at, '
+    + '"run", "copywriter");'],
+  ['agent-task', 'await e.tx.create("c", "task", '
+    + '{ id: "t", agent: "copywriter" });'],
+  ['queued-unit', 'await e.queue.enqueue({ client: "c", '
+    + 'kind: "daily-read" });'],
+  ['client-message', 'await queueClientMessage(e, { client: "c" });'],
+  ['held-row', "heldRow({ order: 'j', matter: 'm', seat: 'copywriter' });"],
+  ['tool-step', "ask({ step: 'planted-step', seat: 'copywriter' });"],
+];
+for (const [kind, code] of ROADS) {
+  test(`planted: a new ${kind} is listed, and the filed list lacks it`,
+    () => {
+      const { tasks, mine } = opened(code);
+      assert.ok(mine.some((t) => t.kind === kind), `no ${kind} listed`);
+      const gone = unlisted(filed(), tasks);
+      assert.ok(gone.some((n) => n.startsWith(`${kind} `)), String(gone));
+    });
+}
+
+test('planted: a team row with no agent is found', () => {
+  const { mine } = opened('await e.records.put("senior-queue", "k", '
+    + '{ client: "c", status: "open" });');
+  assert.deepEqual(mine.map(why), ['no agent']);
+});
+
+test('planted: an alarm for an agent outside the roster is found', () => {
+  const { mine } = opened('await marketingHeldAlarm(e.s, "c", "x", "y", '
+    + '"z", e.at, "run", "ghost-agent");');
+  assert.deepEqual(mine.map(why), ['unknown agent ghost-agent']);
+});
+
+test('planted: a task with two agents is found', () => {
+  const { mine } = opened('await e.tx.create("c", "task", { id: "t",\n'
+    + '    agent: e.lead ? "copywriter" : "web-developer" });');
+  assert.deepEqual(mine.map(why), ['two owners copywriter, web-developer']);
+});
+
+test('a row only brought up to date opens no task', () => {
+  const { mine } = opened('await e.records.put("senior-queue", "k", '
+    + '{ ...was, status: "closed" });');
+  assert.deepEqual(mine, []);
+});
+
+test('every row says where it starts, who checks it and where it ends',
+  () => {
+    for (const t of everyTask(root, runtime)) {
+      const at = `${t.kind} ${t.name}`;
+      assert.match(t.starts, /^[\w@./()[\]-]+:\d+$/, at);
+      assert.ok(t.checker?.length, `${at}: no checker column`);
+      assert.ok(t.ends?.length, `${at}: no end column`);
+      assert.ok(['agent', 'code', 'client'].includes(t.by), at);
+    }
+  });
+
+test('no two tasks share a kind and a name', () => {
+  const names = everyTask(root, runtime).map((t) => `${t.kind} ${t.name}`);
+  const twice = names.filter((n, i) => names.indexOf(n) !== i);
+  assert.deepEqual(twice, []);
+});
+
+test('the filed list of openings holds what the code opens', () => {
+  const tasks = everyTask(root, runtime);
+  const run = 'run: node tools/every-task.mjs --write';
+  assert.deepEqual(unlisted(filed(), tasks), [], run);
+  // and nothing filed that the code no longer opens
+  assert.deepEqual(filed(), inventory(tasks), run);
+});
+
+test('a comma inside a quoted line does not move the alarm\'s owner', () => {
+  const { mine } = opened('await marketingHeldAlarm(e.s, "c", "x", "y",\n'
+    + '    "no table, so none", e.at, "run");');
+  assert.deepEqual(mine.map((t) => t.owners), [['account-manager']]);
+});

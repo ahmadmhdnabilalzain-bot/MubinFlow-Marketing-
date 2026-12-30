@@ -6,13 +6,15 @@ import { sourceOf } from './every-task-text.mjs';
 import * as tables from './every-task-tables.mjs';
 import * as calls from './every-task-calls.mjs';
 import * as doors from './every-task-doors.mjs';
+import { columns } from './every-task-columns.mjs';
+import { openers } from './every-task-openers.mjs';
 import { served } from './every-task-served.mjs';
 import { TALKERS } from './every-task-talkers.mjs';
 
-export const DATA = 'org/every-task.json';
 const SOURCES = [...Object.entries(tables), ...Object.entries(calls),
   ...Object.entries(doors)]
-  .filter(([name]) => name !== 'namedIn').map(([, f]) => f);
+  .filter(([name]) => name !== 'namedIn').map(([, f]) => f)
+  .concat(openers);
 
 /** Which agents are handed each tool: the runner's own two calls, for
  * every agent, kind of step and document, and the intake chat's loop,
@@ -60,16 +62,7 @@ export async function runtimeOf(root) {
 
 export function everyTask(root, runtime, overlay) {
   const src = sourceOf(root, overlay);
-  const escalate = src.json('org/approvals.json').escalation;
-  const agents = src.json('org/org.json').agents;
-  const above = (id) => escalate[id]
-    ?? agents.find((a) => a.id === id)?.reportsTo ?? id;
-  const list = served(SOURCES.flatMap((f) => f(src, runtime)));
-  return list.map((t) => {
-    if (t.kind !== 'talk') return { ...t, held: 'account-manager' };
-    const who = t.owners.length ? t.owners : t.choices ?? [];
-    return { ...t, held: [...new Set(who.map(above))].sort() };
-  });
+  return columns(src, served(SOURCES.flatMap((f) => f(src, runtime))));
 }
 
 export const rosterOf = (root, overlay) => sourceOf(root, overlay)
@@ -93,12 +86,3 @@ export const faults = (tasks, roster) => tasks.flatMap((t) => {
 
 export const said = (f) =>
   `${f.why}: ${f.kind} ${f.name} (${f.file}:${f.line})`;
-
-/** A long text is filed as pieces to be joined with nothing. */
-const cut = (_, v) => (typeof v === 'string' && v.length > 64
-  ? v.match(/.{1,60}/g) : v);
-
-export function record(tasks) {
-  const note = 'Generated: node tools/every-task.mjs --write';
-  return `${JSON.stringify({ note, tasks }, cut, 1)}\n`;
-}

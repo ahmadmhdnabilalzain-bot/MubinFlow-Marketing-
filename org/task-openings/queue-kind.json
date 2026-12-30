@@ -1,0 +1,14 @@
+[
+ "agent-run",
+ "alarm-pass",
+ "alert-pass",
+ "daily-read",
+ "due-action",
+ "finish-act",
+ "grant-renewal",
+ "payment-callback",
+ "post-read",
+ "profile-study",
+ "social-post",
+ "website-order-start"
+]
