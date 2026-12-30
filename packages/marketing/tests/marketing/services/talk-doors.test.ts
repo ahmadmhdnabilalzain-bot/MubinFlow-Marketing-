@@ -9,6 +9,7 @@ import {
 import { C, world } from "../zip-kit";
 import { fx, rig, uid } from "./kit";
 import { peopleRig, storePlanDocs, storePost } from "./people-kit";
+import { PERIOD, paidOrder, topUpInput } from "./paid-kit";
 import { postAction, release, stored, workerHost, QUOTA }
   from "./worker-kit";
 
@@ -125,20 +126,16 @@ describe("the client's release of a document", () => {
 describe("a charge", () => {
   it("is not made while a talk of its order is open", async () => {
     const r = await rig();
-    const card: any = await r.host.ports.payments.saveCard(r.client,
-      { providerRef: "pm_demo_t1" });
+    await paidOrder(r);
     await talk(r.host.ports.store, r.client,
-      { ref: { artifact: "budget-allocation", version: 1 } });
-    const input = { session: r.owner, client: r.client, id: uid(1),
-      period: "2026-12-01-31d", cardRef: card.cardRef,
-      documents: [{ artifact: "budget-allocation", version: 1 }],
-      standingReleases: [] };
-    expect(await r.billing.approvePlan(input))
+      { jobNumber: `${r.client}-${PERIOD}` });
+    const input = topUpInput(r, await r.card(), uid(1));
+    expect(await r.billing.topUp(input))
       .toMatchObject({ ok: false, code: "talk-open" });
     expect(r.host.test.payments.effects()).toBe(0);
     await confirm(r.host.ports.store, r.client);
-    expect(await r.billing.approvePlan(input))
-      .toMatchObject({ ok: true, charged: true });
+    expect(await r.billing.topUp(input))
+      .toMatchObject({ ok: true, already: false });
     expect(r.host.test.payments.effects()).toBe(1);
   });
 });

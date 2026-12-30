@@ -6,8 +6,8 @@ import {
 } from "../../../src/marketing";
 import { t9Rig } from "./t9-kit";
 import {
-  BRAND_NONE, BRIEF, CLIENT, GUARD, LIKES, NEW_FLOOR, READBACK, scripted,
-  verdicts,
+  BRAND_NONE, BRIEF, CLIENT, GUARD, LIKES, NEW_FLOOR, READBACK, STORY,
+  opening, scripted, verdicts,
 } from "./intake-chat-kit";
 import { worldAnswers, worldPages } from "../site-world";
 
@@ -24,12 +24,12 @@ describe("an intake brief ruled not to stand", () => {
   it("hands the onboarding agent the ruling whole", async () => {
     const r = await t9Rig({ site: { world: worldAnswers(worldPages()) } });
     const s = scripted(() => fin);
-    const chat = marketingIntakeChat({ ports: r.ports, agent: s.agent,
+    const chat = marketingIntakeChat({ ports: r.ports, agent: opening(s.agent),
       reviewer: verdicts({ enough: false, gaps: ["no audience"],
         words: "No audience." }).reviewer, ruler: RULER });
     await chat.start({ client: CLIENT, order: "o-1", service: "website" });
     for (let n = 0; n < 4; n += 1) {
-      await chat.reply(CLIENT, `All of it, again ${n}. ${LIKES}`);
+      await chat.reply(CLIENT, `All of it, again ${n}. ${LIKES} ${STORY}`);
     }
     const notices = s.seen.map((i) => i.notice ?? "");
     expect(notices.at(-1)).toContain(RULED);

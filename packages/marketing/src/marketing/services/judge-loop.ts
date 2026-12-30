@@ -24,7 +24,6 @@ export type MarketingLoopVerdict = {
   falls?: readonly { criterion: string; ours: number; floor: number }[];
   aspectFalls?: readonly { aspect: string; ours: number;
     floor: number }[];
-  guidelines?: readonly { id: string; met: boolean; note?: string }[];
   reskin?: readonly { url: string; reason: string }[];
   /** The floor's notes, or the creative director's three. */
   notes?: readonly string[] | { concept?: string; copy?: string;
@@ -69,9 +68,8 @@ const oneLine = (s: string) => s.replace(/\s+/g, " ").trim();
 
 /** Every reason the judge gave, most important first: each aspect that
  * fell short (ours and the floor), the picture-fit failures, each
- * guideline not met, each re-skin, the notes and the creative
- * director's notes. A verdict that did not pass and names none says so;
- * it is never sent back silent. */
+ * re-skin, the notes and the creative director's notes. A verdict that
+ * did not pass and names none says so; it is never sent back silent. */
 export function marketingBackReasons(v: MarketingLoopVerdict,
   fit: readonly MarketingFitRow[] = []): string[] {
   const list = Array.isArray(v.notes);
