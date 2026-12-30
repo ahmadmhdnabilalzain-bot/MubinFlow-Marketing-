@@ -127,3 +127,30 @@ test('a task in an arrow with a parameter object takes its name', () => {
     && t.name.endsWith(' reader'));
   assert.equal(mine.length, 1);
 });
+
+test('a task that rests on a later gate or a named signer says so', () => {
+  const tasks = everyTask(root, runtime);
+  const of = (kind, name) => tasks.find((t) => t.kind === kind
+    && t.name === name).checker;
+  assert.equal(of('search-step', 'change-set'),
+    'performance-lead, approval step');
+  assert.equal(of('logo-step', 'routes'), 'client, pick step');
+  assert.equal(of('support-topic', 'payment'),
+    'account-manager, who reads and passes its words');
+  assert.equal(of('document-make', 'concept-cards'), 'client-pick');
+  assert.equal(of('search-step', 'handover'), 'none in the code');
+});
+
+test('every gate named is a later step of the same order', () => {
+  const tasks = everyTask(root, runtime);
+  let named = 0;
+  for (const t of tasks) {
+    const gate = /, ([\w-]+) step$/.exec(t.checker)?.[1];
+    if (!gate) continue;
+    const steps = tasks.filter((s) => s.kind === t.kind).map((s) => s.name);
+    assert.ok(steps.indexOf(gate) > steps.indexOf(t.name),
+      `${t.kind} ${t.name}: ${gate} is not after it`);
+    named += 1;
+  }
+  assert.ok(named > 10, String(named));
+});

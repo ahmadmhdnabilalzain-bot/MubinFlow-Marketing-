@@ -2,6 +2,7 @@
 // task starts, who does the work (agent, code or client), who checks it
 // and where it ends. Read from the org's data; where the code names no
 // check, the column says so.
+import { gateOf } from './every-task-gates.mjs';
 import { bare } from './every-task-text.mjs';
 
 const NONE = 'none in the code';
@@ -71,7 +72,7 @@ function closing(t, docs, talks) {
     const read = `read by ${(doc.consumers ?? []).join(', ')}`;
     const signs = [doc.signOff, ...doc.reviewers ?? []].filter(Boolean);
     if (t.kind === 'document-make') {
-      return [signs.join(', ') || NONE, `filed; ${read}`];
+      return [signs.join(', ') || doc.settledBy || NONE, `filed; ${read}`];
     }
     if (t.kind === 'document-review') {
       return [doc.signOff ?? NONE, 'the review filed on the version'];
@@ -97,7 +98,8 @@ export function columns(src, tasks) {
   const docs = byId('org/artifacts.json', 'artifacts');
   const talks = byId('org/talk-channels.json', 'channels');
   return renamed(src, tasks).map((t) => {
-    const [checker, ends] = closing(t, docs, talks);
+    const [found, ends] = closing(t, docs, talks);
+    const checker = found === NONE ? gateOf(src, t) ?? NONE : found;
     const by = t.kind === 'website-client-step' ? 'client'
       : CODE.includes(t.kind) ? 'code' : 'agent';
     return { ...t, starts: `${t.file}:${t.line}`, by, checker, ends };
