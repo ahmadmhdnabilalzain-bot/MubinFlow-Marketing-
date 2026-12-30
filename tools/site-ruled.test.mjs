@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { against, held } from './lib/talk-ruling.mjs';
 import { forStep } from './lib/action-steps.mjs';
+import { isDocument } from './lib/actions.mjs';
 import { of, ruledOrder, run, RULING }
   from './lib/site-ruled-order-testkit.mjs';
 
@@ -63,8 +64,10 @@ test('a run that dies before the answer: the filed version is judged next',
     assert.ok(second.talk.acted, JSON.stringify(second.order.waits));
   });
 
-test('the writer under a ruling is given the document\'s own guides', () => {
+test('the writer under a ruling gets the document step\'s actions', () => {
   const at = { step: 'ruled-arabic-brand-sheet-v1', role: 'arabic-editor',
     order: {} };
-  assert.ok(forStep(at).actions.includes('doc-arabic-brand-sheet'));
+  // no guide of its own since 5dt: the sheet's row is found, Arabic added
+  assert.ok(isDocument('arabic-brand-sheet'));
+  assert.deepEqual(forStep(at).actions, ['arabic-wording', 'web-arabic']);
 });

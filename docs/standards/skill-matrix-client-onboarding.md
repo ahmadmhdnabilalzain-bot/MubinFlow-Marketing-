@@ -63,15 +63,12 @@ Built: 3 rows. Partly built: 9. Not built: 0. Rows: 12.
   not seven, with choices as boxes, and facts it can read are not asked.
 - Proof task: build the question set for a new client from their
   website and uploaded files.
-- Measured by: engine brief-routes tests; engine assumed-path tests.
+- Measured by: engine brief-routes tests.
 - Pass line: all named tests pass, and: open fields found; one question asked,
-  the rest boxes; a field already known is not asked; assumed fields carry
-  basis, source and date.
+  the rest boxes; a field already known is not asked.
 - State: built
 - Backed by: packages/engine/src/marketing/brief-routes.ts,
-  packages/engine/src/marketing/brief-assumed.ts,
   packages/engine/tests/marketing/brief-routes.test.ts,
-  packages/engine/tests/marketing/assumed-path.test.ts,
   skills/client-onboarding/frameworks/question-design.md
 - Taught in: fewest-questions design in `question-design.md`; sector
   and service banks in `question-banks.md`; ask-once or assume in

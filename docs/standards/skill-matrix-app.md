@@ -46,15 +46,15 @@ Built: 6 rows. Partly built: 15. Not built: 7. Rows: 28.
 
 - Mastery: a stranger signs up in one sitting and sees at once what happens
   next; the study's progress shows with no fee.
-- Proof task: sign up as a made-up business with and without a study fee, in
-  English, and read the first screen.
-- Measured by: the browser tests for sign-up and the study fee.
+- Proof task: sign up as a made-up business, in English, and read the
+  first screen.
+- Measured by: the browser tests for sign-up and the study.
 - Pass line: every step of both journeys passes; the first screen after sign-up
   names the next action; zero errors on the page.
 - State: built
 - Backed by: apps/web/src/app/sign-up/page.tsx,
   apps/web/src/components/signup/study.tsx, apps/web/tests/e2e/signup.test.ts,
-  apps/web/tests/e2e/signup-fee.test.ts, apps/web/tests/study.test.ts,
+  apps/web/tests/study.test.ts,
   packages/signup/src/flow.ts
 - Gap: None for function. Ran 2026-12-11 (audit 49): apps/web 24 test files, 132
   tests pass, browser tests among them. Whether the page persuades is row A18.
