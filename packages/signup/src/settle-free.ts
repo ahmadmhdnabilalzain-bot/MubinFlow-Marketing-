@@ -1,19 +1,6 @@
-<<<<<<< HEAD:packages/signup/src/by-credit.ts
-// An order the study credit covers whole has nothing to pay: it opens
-// at once, the only path to paid besides the verified event (LEDGER
-// 4qx); no person can reach it. The money was taken with the study
-// fee, so the credit is its payment on record.
-import { servicesOf } from "./list-door";
-||||||| merged common ancestors:packages/signup/src/by-credit.ts
-// An order the study credit covers whole has nothing to pay: it opens
-// at once, the only path to paid besides the verified event (LEDGER
-// 4qx); no person can reach it. The money was taken with the study
-// fee, so the credit is its payment on record.
-=======
 // A practice order at 0 (5ca) has nothing to pay: it opens at once,
 // the only path to paid besides the verified event (LEDGER 4qx); no
 // person can reach it.
->>>>>>> origin/claude/w-fourth-join:packages/signup/src/settle-free.ts
 import { finishPaid } from "./callback";
 import type { Order } from "./book";
 import type { FlowDeps } from "./flow";

@@ -41,7 +41,7 @@ describe.each([...MARKETING_SIGNUP_SERVICES])("%s", (service) => {
     const call = { ...deps, owed: flow.owed };
     const c = w.pay.call({ id: "evt-1", kind: "paid",
       session: order.session!, client, period: id,
-      amount: order.grossFils - order.creditFils, currency: "AED" });
+      amount: order.grossFils, currency: "AED" });
     expect((await handleCallback(call, c.body, c.signature)).ok).toBe(true);
     expect((await w.book.order(client, id))!.held)
       .toMatchObject({ missing: true });
