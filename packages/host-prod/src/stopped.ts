@@ -4,13 +4,7 @@
 // are alerted to our team once, with the reason; and a client who waits
 // for the work reads that we are on it, never that it goes on.
 import { marketingPeriodAt } from "@payroll/marketing/marketing";
-<<<<<<< HEAD
-import { delayed, delayMatter, delayPassed }
-||||||| merged common ancestors
-import { queueClientMessage } from "@payroll/marketing-worker-service";
-=======
-import { fileMatter, queueClientMessage }
->>>>>>> origin/claude/w-fourth-join
+import { delayed, delayMatter, delayPassed, fileMatter, queueClientMessage }
   from "@payroll/marketing-worker-service";
 import type { Unit } from "@payroll/marketing-queue";
 import type { ProdHost } from "./build";

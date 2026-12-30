@@ -31,44 +31,12 @@ if (cmd !== "migrate") console.warn(settings.message);
 const noPay = cmd === "migrate" ? null
   : hostPayRefusal(config, process.env);
 if (noPay) { console.error(noPay); process.exit(2); }
-<<<<<<< HEAD
-// say once, at start, whether the knowledge reranker is on (W-RETRIEVAL)
-let search: { ok: boolean; note: string } | undefined;
 if (cmd !== "migrate") {
-  const { startupCheck } = await import(
-    "../../../tools/lib/rerank-client.mjs");
-  const { denseStartupCheck } = await import(
-    "../../../tools/lib/hybrid.mjs");
-  // the index is at the repository root, not where pnpm runs us
-  const root = fileURLToPath(new URL("../../../", import.meta.url));
-  await startupCheck(); denseStartupCheck({ root });
-  const { searchHealth } = await import(
-    "../../../tools/lib/search-health.mjs");
-  search = searchHealth(root);
-  if (!search.ok) console.warn(`[retrieval] ${search.note}`);
   const { adsGoingLive } = await import("./ads-missing-doors");
   const { ADS_WIRED_DOORS } = await import("./ads-accounts");
   const dark = adsGoingLive(ADS_WIRED_DOORS);
   if (dark) console.warn(dark);
 }
-||||||| merged common ancestors
-// say once, at start, whether the knowledge reranker is on (W-RETRIEVAL)
-let search: { ok: boolean; note: string } | undefined;
-if (cmd !== "migrate") {
-  const { startupCheck } = await import(
-    "../../../tools/lib/rerank-client.mjs");
-  const { denseStartupCheck } = await import(
-    "../../../tools/lib/hybrid.mjs");
-  // the index is at the repository root, not where pnpm runs us
-  const root = fileURLToPath(new URL("../../../", import.meta.url));
-  await startupCheck(); denseStartupCheck({ root });
-  const { searchHealth } = await import(
-    "../../../tools/lib/search-health.mjs");
-  search = searchHealth(root);
-  if (!search.ok) console.warn(`[retrieval] ${search.note}`);
-}
-=======
->>>>>>> origin/claude/w-fourth-join
 const stop = new AbortController();
 for (const sig of ["SIGINT", "SIGTERM"] as const) {
   process.on(sig, () => stop.abort());

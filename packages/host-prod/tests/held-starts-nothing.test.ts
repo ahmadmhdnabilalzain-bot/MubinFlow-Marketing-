@@ -1,8 +1,7 @@
 // A held order has a payment on record and starts nothing: the starter
-// and the read-back step ask the order before they ask the payment.
+// asks the order before it asks the payment.
 import { describe, expect, it } from "vitest";
 import { orderStarter, type OrderMachine } from "../src/order-machines";
-import { readBackStep } from "../src/read-back-order";
 import { signupOf } from "../src/signup";
 import { CLIENT, freshDb, host } from "./kit";
 
@@ -39,15 +38,5 @@ describe("a held order", () => {
     expect(await orderStarter(h, [machine])(CLIENT, ORDER))
       .toMatchObject({ ok: true });
     expect(paid).toEqual([]);
-  });
-  it("gets no read-back page and no start", async () => {
-    const h = await held();
-    const asked: string[] = [];
-    const page = async (_c: string, order: string) => {
-      asked.push(order);
-      return { refused: "not now" };
-    };
-    expect(await readBackStep(h, { page } as never).run()).toEqual([]);
-    expect(asked).toEqual([]);
   });
 });

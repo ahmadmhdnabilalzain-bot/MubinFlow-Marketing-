@@ -20,13 +20,8 @@ fs.copyFileSync(path.join(__dirname, "..", "..", "signup", "tests",
 
 /** A client with a sign-up order for the content package, its brief. */
 export async function world(opts: { brief?: boolean; pay?: boolean;
-<<<<<<< HEAD
-  unasked?: boolean; deps?: Parameters<typeof host>[1] } = {}) {
-||||||| merged common ancestors
-  unasked?: boolean } = {}) {
-=======
-  unasked?: boolean; noLogo?: boolean } = {}) {
->>>>>>> origin/claude/w-fourth-join
+  unasked?: boolean; noLogo?: boolean;
+  deps?: Parameters<typeof host>[1] } = {}) {
   process.env["MARKETING_PRICES_FILE"] = PRICES;
   process.env["MARKETING_PAYMENTS"] = "1";
   const h = await host(await freshDb(), opts.deps);

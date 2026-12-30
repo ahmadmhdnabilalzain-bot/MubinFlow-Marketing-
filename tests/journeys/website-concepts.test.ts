@@ -21,14 +21,8 @@ import { pgRecords } from "../../packages/host-prod/src/kv";
 import { queuedMessages }
   from "../../packages/worker-service/src/client-messages";
 import { ARABIC, isHeldLine, LANGS, signedPaid, type Lang } from "./kit";
-<<<<<<< HEAD
-import { answerList, confirmBrief, SECRET, signUp, world } from "./world";
-||||||| merged common ancestors
-import { confirmBrief, SECRET, signUp, world } from "./world";
-=======
 import { SECRET, signUp, world } from "./world";
 import { saidYes } from "./signed-intake";
->>>>>>> origin/claude/w-fourth-join
 
 describe.each(LANGS)("website concepts after payment (%s)", (lang: Lang) => {
   it("a signed paid event puts the payment on the order's file and the "
@@ -38,14 +32,7 @@ describe.each(LANGS)("website concepts after payment (%s)", (lang: Lang) => {
     if (!up.order) throw new Error(up.refused?.message ?? "no order");
     const { client, order, job } = up as Required<typeof up>;
     expect(order.id).not.toBe(client); // a real order id
-<<<<<<< HEAD
-    await confirmBrief(w, client, job);
-    await answerList(w, client, order.id);
-||||||| merged common ancestors
-    await confirmBrief(w, client, job);
-=======
     await saidYes(w, client, order);
->>>>>>> origin/claude/w-fourth-join
     const asked = await w.s.flow.pay(client, order.id,
       { success: "/ok", cancel: "/no" });
     if (!asked.ok) throw new Error(asked.message);

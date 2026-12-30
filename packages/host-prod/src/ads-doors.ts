@@ -8,7 +8,7 @@
 // An ads order without a form record is a named hold too.
 import { marketingTalkHeldAlarm, marketingTalkReleased }
   from "@payroll/marketing/marketing";
-import { fieldsOf } from "./ads-checkout";
+import { adsFieldsOf } from "./ads-checkout";
 import { adsUnread } from "./ads-missing-doors";
 import { holdOrders } from "./outside-tools";
 import { createHash } from "node:crypto";
@@ -54,17 +54,9 @@ import {
   adSigner, adsMaker, panelReadOver, preflightedMaker,
 } from "./ads-maker";
 import { pgRecords } from "./kv";
-<<<<<<< HEAD
-import { askOf, decideOf, readerOf } from "./model-ask";
-import { bidderOf, capSeatOf } from "./ads-bidder";
-||||||| merged common ancestors
-import { askOf, decideOf, readerOf } from "./model-ask";
-import { bidderOf } from "./ads-bidder";
-=======
 import { askOf, decideOf, filmWatchOf, readerOf } from "./model-ask";
 import { filmReports, type FilmWatch } from "./ads-film-report";
-import { bidderOf } from "./ads-bidder";
->>>>>>> origin/claude/w-fourth-join
+import { bidderOf, capSeatOf } from "./ads-bidder";
 import type { Ask } from "./search-doors";
 import { serviceHost } from "./service-host";
 import { briefOfBook } from "./social-ports";
@@ -298,18 +290,13 @@ Promise<CreativeMaker> {
   return preflightedMaker(e, adsMaker({ ask, brief, media: assets.media,
     film: assets.film,
     form: (o) => forms.read(o) }), read ? panelReadOver(read) : null,
-<<<<<<< HEAD
-  async (o) => { const f = await forms.read(o); return f && fieldsOf(f); },
-  h.time.iso, read ? (role, system, task) => read({ role, system, task })
-    : undefined);
-||||||| merged common ancestors
-  h.time.iso);
-=======
   adSigner(sign, brief, assets.bytes, filmReports({ records: e.records,
     bytes: assets.bytes, watch: s.film ?? filmWatchOf(process.env, {
       job: "INT-ads-films", capEnv: "MARKETING_ADS_FILM_CAP_USD",
-      service: "paid-social" }) })), h.time.iso);
->>>>>>> origin/claude/w-fourth-join
+      service: "paid-social" }) })),
+  async (o) => { const f = await forms.read(o); return f && adsFieldsOf(f); },
+  h.time.iso, read ? (role, system, task) => read({ role, system, task })
+    : undefined);
 }
 
 /** The client's signed-in lift of a comment alarm: written under the
@@ -428,22 +415,11 @@ async function build(h: ProdHost, s: AdsSeams): Promise<AdsDoors> {
   const jobs: AdsDoors["jobs"] = { adsOrders: ports,
     ...(s.listen ? { adsListen: s.listen } : {}),
     ...(s.commerce ? { adsCommerce: s.commerce } : {}),
-<<<<<<< HEAD
     adsCrisis: s.crisis ?? { ...crisisDoors(h, ports),
       blind: (on) => adsUnread(replyDoors, on) } };
-  const edit = editOver(h, rec, s.read);
+  const edit = editOver(h, rec, s.read, s.sign, undefined, s.film);
   return { ports, watch, env, step: repliesStep(h, ports,
     (on) => adsUnread(replyDoors, on)), jobs, edit };
-||||||| merged common ancestors
-    adsCrisis: s.crisis ?? crisisDoors(h, ports) };
-  const edit = editOver(h, rec, s.read);
-  return { ports, watch, env, step: repliesStep(h, ports), jobs, edit };
-=======
-    adsCrisis: s.crisis ?? crisisDoors(h, ports) };
-  const edit = editOver(h, rec, s.read, s.sign, undefined,
-    s.film);
-  return { ports, watch, env, step: repliesStep(h, ports), jobs, edit };
->>>>>>> origin/claude/w-fourth-join
 }
 
 const KEPT = new WeakMap<ProdHost, Promise<AdsDoors>>();
@@ -514,7 +490,6 @@ export async function viewOver(rec: AdsRecords, client: string,
   const s = await rec.get<AdsState>(ADS_ORDER_STATE, `${client}/${order}`);
   if (!s?.plan || s.plan.id !== plan) return null;
   const acts = await adsActsOf(rec, client, order);
-<<<<<<< HEAD
   // an ad whose words or bytes are no longer what was shown says so
   const gone = new Set<string>();
   // the bytes on the page now: its yes covers these
@@ -527,17 +502,10 @@ export async function viewOver(rec: AdsRecords, client: string,
       && c.print !== undefined && on !== c.print) gone.add(c.creative.id);
   }
   const all = Object.values(s.creatives);
-  return { plan: s.plan, creatives: Object.values(s.creatives).map((c) => ({
-    mark: adShown(c, now.get(c.creative.id) ?? c.print),
-||||||| merged common ancestors
-  return { plan: s.plan, creatives: Object.values(s.creatives).map((c) => ({
-    mark: adMark(c.creative, c.rounds),
-=======
   // an ad that waits for its film's report is not put to the client
-  const ready = Object.values(s.creatives).filter((c) => !c.creative.waiting);
+  const ready = all.filter((c) => !c.creative.waiting);
   return { plan: s.plan, creatives: ready.map((c) => ({
-    mark: adMark(c.creative, c.rounds),
->>>>>>> origin/claude/w-fourth-join
+    mark: adShown(c, now.get(c.creative.id) ?? c.print),
     changing: adChanging(s, acts, c.creative.id),
     id: c.creative.id, platform: c.creative.platform,
     text: c.creative.text,

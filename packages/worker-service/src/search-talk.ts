@@ -155,29 +155,17 @@ export async function seniorApproval(o: SearchOrder, p: SearchPorts,
       last = await verdictOfSeat(o, p, r.seat, t);
       return { settled: last.verdict === "approved", words: said(last) };
     },
-<<<<<<< HEAD
     again: async (open) => (await took(o, () => door(p.answer,
-      "answer the notes").call(p, set(), open))).words,
+      "answer the notes").call(p, set(), open, o.client))).words,
     seen: () => p.seen(o, JSON.stringify(set())),
     rule: marketingRuling(async (t, seen) => {
       const got = await took(o, () => door(p.rule, "rule")
-        .call(p, set(), t, seen!));
+        .call(p, set(), t, seen!, o.client));
       return { stands: got.stands, words: got.words };
     }),
-||||||| merged common ancestors
-    again: (open) => took(o, MAKER, () => door(p.answer, "answer the notes")
-      .call(p, set(), open)),
-    rule: (t) => took(o, t.ruler!, () => door(p.rule, "rule")
-      .call(p, set(), t)),
-=======
-    again: (open) => took(o, MAKER, () => door(p.answer, "answer the notes")
-      .call(p, set(), open, o.client)),
-    rule: (t) => took(o, t.ruler!, () => door(p.rule, "rule")
-      .call(p, set(), t, o.client)),
->>>>>>> origin/claude/w-fourth-join
     have: (who, t) => door(p.have, "confirm a ruling").call(p, who, t),
     ...(p.takeBack ? { takeBack: (t: MarketingTalk, q: string) =>
-      p.takeBack!(set(), t, q) } : {}),
+      p.takeBack!(set(), t, q, o.client) } : {}),
   }, () => at);
   // a set ruled against is approved by the senior alone, on reading it
   const read = marketingTalkDue(talk)

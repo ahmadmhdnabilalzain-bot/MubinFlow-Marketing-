@@ -150,24 +150,17 @@ export interface SearchPorts {
    * takes out. Absent: a returned set stays held. */
   answer?(set: ChangeSet, open: string, client?: string): Promise<Reply>;
   /** The ruling after three returns, and each side having it. */
-<<<<<<< HEAD
-  rule?(set: ChangeSet, talk: MarketingTalk, seen: MarketingSeen):
-    Promise<Reply & { stands: boolean }>;
+  rule?(set: ChangeSet, talk: MarketingTalk, seen: MarketingSeen,
+    client?: string): Promise<Reply & { stands: boolean }>;
   /** Where a first approval that is not answered is told and released;
    * the service passes its own. */
   talkStore?: MarketingStore | undefined;
   /** What the ruler is shown of the client's job besides the talk. */
   seen(order: SearchOrder, work: string): Promise<MarketingSeen>;
-||||||| merged common ancestors
-  rule?(set: ChangeSet, talk: MarketingTalk): Promise<Reply>;
-=======
-  rule?(set: ChangeSet, talk: MarketingTalk,
-    client?: string): Promise<Reply>;
->>>>>>> origin/claude/w-fourth-join
   have?(who: string, talk: MarketingTalk): Promise<TalkReceipt>;
   /** The manager's raw reply to the take-back question. */
-  takeBack?(set: ChangeSet, talk: MarketingTalk, question: string):
-    Promise<unknown>;
+  takeBack?(set: ChangeSet, talk: MarketingTalk, question: string,
+    client?: string): Promise<unknown>;
   store(order: SearchOrder, files: Record<string, string>): Promise<void>;
   /** Keeps the delivery zip and its set-up guide where the client can
    * download it, and answers its reference. */

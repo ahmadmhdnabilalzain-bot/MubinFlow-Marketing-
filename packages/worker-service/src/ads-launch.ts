@@ -5,7 +5,10 @@
 import { MARKETING_TALK_ASKS } from "@payroll/contract";
 import { fileHandOver } from "./client-memory";
 import { fullDays } from "./ads-dates";
-import { COLL, gulfDate, tell, type AdsRun } from "./ads-core";
+import {
+  COLL, gulfDate, tell, type AdsRun, type AdsState,
+} from "./ads-core";
+import { waitsOn } from "./ads-order-films";
 import * as say from "./ads-order-texts";
 import type { AdsBuilt, AdsPlatform } from "./ads-ports";
 import type { AdsGo } from "./ads-order-plan";
@@ -124,7 +127,19 @@ export async function launch(r: AdsRun): Promise<AdsGo> {
   // what the start rests on is stored before anything that can spend
   await r.e.records.put(COLL, `${r.client}/${r.order}`, r.s);
   let all = true, there = false;
+  const behind = [...r.s.late ?? []];
   for (const pp of p.platforms) {
+    if (waitsOn(r.s, pp.platform)) {
+      if (!r.s.late?.includes(pp.platform)) (r.s.late ??= [])
+        .push(pp.platform);
+      continue;
+    }
+    // catching up: what already runs is left as it is
+    if (r.s.late?.length && r.s.launched[pp.platform]
+      && !r.s.late.includes(pp.platform)) continue;
+    const caught = () => {
+      if (r.s.late) r.s.late = r.s.late.filter((x) => x !== pp.platform);
+    };
     const built = r.s.built[pp.platform]!;
     // "launched" may only mean a start was tried: the platform's own
     // answer says whether the days are already running
@@ -152,10 +167,12 @@ export async function launch(r: AdsRun): Promise<AdsGo> {
       r.s.launched[pp.platform] ??= { at: s.ran ?? r.at };
     }
     // paused in the account, or its days run: the switch has said so
-    if (s?.outside || (s && over(s))) { there = true; continue; }
+    if (s?.outside || (s && over(s))) {
+      there = true; caught(); continue;
+    }
     startTried(r, pp.platform, s);
     await askUnknown(r, built, s);
-    if (s?.observed === "live") continue;
+    if (s?.observed === "live") { caught(); continue; }
     all = false;
     r.s.held[pp.platform] = [s?.refused?.why ?? "not started yet"];
     if (s?.refused?.mend === "ended" && !s.ran) {
@@ -172,10 +189,23 @@ export async function launch(r: AdsRun): Promise<AdsGo> {
       idea: wordsKept(c.creative.text),
       hook: wordsKept(c.creative.text)
         .split(/(?<=[.!?\u061F])\s/)[0]! })));
-  if (!there) await tell(r, `launched/${p.id}`, say.launched(p.totalAed));
+  if (!there) await sayStarted(r, p, behind);
   await clearMatter(r.e, stuck(r));
   r.s.step = "running";
   return "next";
+}
+
+/** What the client hears at the start: the ads that started, naming
+ * one still being checked; that one's own start has its own mail. */
+async function sayStarted(r: AdsRun, p: NonNullable<AdsState["plan"]>,
+  behind: readonly AdsPlatform[]) {
+  const late = r.s.late ?? [];
+  for (const x of behind.filter((b) => !late.includes(b))) {
+    await tell(r, `launched-late/${p.id}/${x}`,
+      say.launchedLate(x, p.totalAed));
+  }
+  await tell(r, `launched/${p.id}`, late.length
+    ? say.launchedRest(p.totalAed, late) : say.launched(p.totalAed));
 }
 
 /** The ad's words as memory keeps them: the English, else the Arabic

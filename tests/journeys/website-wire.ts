@@ -14,7 +14,7 @@ import { opening, yesReviewer } from
   "../../packages/marketing/tests/marketing/services/intake-chat-kit";
 import { wholeTurn } from
 "../../packages/marketing/tests/marketing/services/intake-positioning-fixture";
-import { allOf, holding }
+import { holding }
   from "../../packages/marketing/tests/marketing/services/intake-chat-kit";
 
 const SECTOR = { words: "A home bakery selling custom cakes.",
@@ -32,15 +32,9 @@ const own = (lang: Lang) => [
   { field: "feel", value: "warm, trustworthy and approachable" },
   { field: "pages", value: "Home, shop, about, contact" },
   { field: "tools", value: "WhatsApp" },
-<<<<<<< HEAD
-  { field: "domain", value: "None yet: we buy mimi.ae before launch" },
-||||||| merged common ancestors
-  { field: "domain", value: "Not yet" },
-=======
   // the walk's design is live 3D, so that is what they chose
   { field: "motion", value: "live-3d" },
   { field: "domain", value: "None yet: we will buy demobakery.ae" },
->>>>>>> origin/claude/w-fourth-join
   { field: "launch", value: "Sunday 3 January" },
   { field: "enquiries", value: "WhatsApp, answered by Noor" },
   { field: "licence", value: "Trade licence number shown as given" }];
@@ -78,35 +72,18 @@ export async function briefChat(w: World, client: string, order: string,
   const brand = { ...BRAND, colours: colours.map((hex) => ({ hex,
     from: "client-upload" })) };
   const turns = [{ say: "What do you do, and who is it for?" },
-<<<<<<< HEAD
-    { say: "Pages, the goal and the language?", sector: SECTOR,
-      floor: allOf("website", floor(lang)), brief: BRIEF },
-||||||| merged common ancestors
-    { say: "Pages, the goal and the language?", sector: SECTOR,
-      floor: floor(lang), brief: BRIEF },
-=======
     { say: "Pages, the goal and the language?", sector: SECTOR },
->>>>>>> origin/claude/w-fourth-join
     { say: `We deliver: ${LIST.join(", ")}. Shall I send?`, ready: true,
       floor: floor(lang), brief: BRIEF, brandSource: brand, ...GUARD,
       sector: SECTOR, actions: [{ action: "Order a cake on WhatsApp",
         target: "WhatsApp 0501234567" }] }];
   let n = 0;
   const chat = marketingIntakeChat({ ports: w.h.ports as never,
-<<<<<<< HEAD
-    // consent lines stand as ones the client agreed earlier
-    agent: holding(async () => wholeTurn(
-      turns[Math.min(n++, turns.length - 1)] as never)),
-    reviewer: async () => ({ enough: true, gaps: [] }) });
-||||||| merged common ancestors
-    agent: async () => wholeTurn(
-      turns[Math.min(n++, turns.length - 1)] as never),
-    reviewer: async () => ({ enough: true, gaps: [] }) });
-=======
-    agent: opening(async () => wholeTurn(
-      turns[Math.min(n++, turns.length - 1)] as never)),
+    // consent lines stand as ones the client agreed earlier, and each
+    // example is opened before it is recorded
+    agent: opening(holding(async () => wholeTurn(
+      turns[Math.min(n++, turns.length - 1)] as never))),
     reviewer: yesReviewer });
->>>>>>> origin/claude/w-fourth-join
   const started = await chat.start({ client, order, service: "website" });
   const said: { ok: boolean }[] = [started];
   // the whole list is said in the message it is recorded from

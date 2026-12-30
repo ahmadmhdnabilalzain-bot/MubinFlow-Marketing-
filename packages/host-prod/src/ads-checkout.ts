@@ -28,14 +28,9 @@ export const CHOOSE_PACKAGE = "Choose your package on your ads form, "
   + "save it, then pay.";
 
 /** A saved form as the fields that would save it again. */
-<<<<<<< HEAD
-/** The form as its client filled it. */
-export const fieldsOf = (f: MarketingAdsForm) => ({ platforms: f.platforms,
-||||||| merged common ancestors
-const fieldsOf = (f: MarketingAdsForm) => ({ platforms: f.platforms,
-=======
+/** The form as its client filled it: the fields that would save it
+ * again. */
 export const adsFieldsOf = (f: MarketingAdsForm) => ({ platforms: f.platforms,
->>>>>>> origin/claude/w-fourth-join
   goal: f.goal, emirates: f.emirates, languages: f.languages,
   monthlyAdBudgetAed: f.adBudget.monthlyAed, tier: f.package.tier,
   destination: f.destination ?? null,
@@ -61,7 +56,8 @@ export async function adsPayFault(h: ProdHost, client: string,
     ?? adsOffRefusal(on, await adsBuildable(h))
     ?? adsSiteRefusal(on, f.goal, own.site)
     ?? adsNameRefusal(on, own.name)
-    ?? adsMediaRefusal(on, await clientAssets(h).files(client));
+    ?? adsMediaRefusal(on, await clientAssets(h).files(client))
+    ?? (f.package.tier === null ? CHOOSE_PACKAGE : undefined);
 }
 
 /** True where saving `now` over `was` must close an open payment page:
@@ -83,32 +79,7 @@ export function adsFormGate(h: ProdHost) {
       if (o.service !== ADS_SERVICE) return undefined;
       const f = await forms.read(o.id);
       if (f?.client !== client) return FILL_THE_FORM;
-<<<<<<< HEAD
       return adsPayFault(h, client, f);
-||||||| merged common ancestors
-      // a form saved before a rule is not paid for either
-      const on = f.platforms.map((p) => p.platform);
-      const own = await clientAssets(h).business(client);
-      return adsGoalRefusal(f.goal, on)
-        ?? adsNeedsRefusal(on, f.accounts)
-        ?? adsBudgetRefusal(f.adBudget.monthlyAed, on)
-        ?? adsOffRefusal(on, await adsBuildable(h))
-        ?? adsSiteRefusal(on, f.goal, own.site)
-        ?? adsNameRefusal(on, own.name)
-        ?? adsMediaRefusal(on, await clientAssets(h).files(client));
-=======
-      // a form saved before a rule is not paid for either
-      const on = f.platforms.map((p) => p.platform);
-      const own = await clientAssets(h).business(client);
-      return adsGoalRefusal(f.goal, on)
-        ?? adsNeedsRefusal(on, f.accounts)
-        ?? adsBudgetRefusal(f.adBudget.monthlyAed, on)
-        ?? adsOffRefusal(on, await adsBuildable(h))
-        ?? adsSiteRefusal(on, f.goal, own.site)
-        ?? adsNameRefusal(on, own.name)
-        ?? adsMediaRefusal(on, await clientAssets(h).files(client))
-        ?? (f.package.tier === null ? CHOOSE_PACKAGE : undefined);
->>>>>>> origin/claude/w-fourth-join
     },
     opened: async (client: string, o: Opened): Promise<void> => {
       if (o.service !== ADS_SERVICE || await forms.read(o.id)) return;
