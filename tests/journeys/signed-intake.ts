@@ -182,17 +182,25 @@ async function agentStep(task: Task, tools: Tools,
   const known = [...(first.message ?? "").matchAll(
     /snapshot\.(\w+): the client's own notes already answer/g)]
     .map((m) => m[1]!);
-  return known.length === 0 ? first : submit(answered(body, known));
+  // an ads client's budget on the form is theirs: the sum they gave
+  const spend = /budget\.mediaMonthly: the client's own notes already/
+    .test(first.message ?? "")
+    ? /AED\s?(\d+)/.exec(JSON.stringify(read.output))?.[1] : undefined;
+  return known.length === 0 && !spend ? first
+    : submit(answered(body, known, spend));
 }
 
 /** As the real agent does on that return: what the client has told is
  * written down, and not asked for again. */
-function answered(body: any, fields: string[]) {
+function answered(body: any, fields: string[], spend?: string) {
   const told = Object.fromEntries(fields.map((f) =>
     [f, "As the client gave it in the intake."]));
   const asked = body.questionsForClient.questions.filter((q: any) =>
-    !fields.includes(q.field.replace("snapshot.", "")));
+    !fields.includes(q.field.replace("snapshot.", ""))
+    && !(spend && q.field === "budget.mediaMonthly"));
   return { ...body, snapshot: { ...body.snapshot, ...told },
+    budget: spend ? { ...body.budget, mediaMonthly: `${spend}.00` }
+      : body.budget,
     questionsForClient: { ...body.questionsForClient, questions: asked } };
 }
 
@@ -252,6 +260,11 @@ export async function saidYes(w: World, client: string,
   if (!(await w.s.book.order(client, order.id))?.briefYes) {
     await signedChat(w, client, order.id, service, site);
   }
+  await briefApproved(w, client);
+}
+
+/** The brief is written from the signed chat and the client approves it. */
+export async function briefApproved(w: World, client: string) {
   await walkBrief(w, client);
   const briefs = await w.h.ports.store.list(client, "document",
     (d) => d.envelope.artifact === "client-brief"
