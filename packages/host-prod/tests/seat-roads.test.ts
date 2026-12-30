@@ -233,9 +233,11 @@ const WALKS: Record<string, () => Promise<void>> = {
   },
   "mail reader": async () => {
     const before = sdk.calls.length;
-    const h = await host(await freshDb(), { mailReader: undefined });
+    const h = await host(await freshDb(),
+      { mailReader: undefined });
     await checkClientMessage({ client: "walk-client", key: "delivery/m1",
-      en: "Your sales this month were AED 500.", ar: "إليكم ملخص مبيعاتكم لهذا الشهر." } as never)
+      en: "Your sales this month were AED 500.",
+      ar: "إليكم ملخص مبيعاتكم لهذا الشهر." } as never)
       .catch(() => undefined);
     expect(sdk.calls.length).toBeGreaterThan(before);
     await h.close();
