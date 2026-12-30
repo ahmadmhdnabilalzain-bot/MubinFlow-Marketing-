@@ -170,7 +170,9 @@ function counted() {
 function asksHave(v, given, asked) {
   const said = json(textOf(v)) ?? (typeof v === 'object' ? v : null);
   return typeof said?.confirmed === 'boolean'
-    && (asked || /confirmed|"have"/.test(given));
+    // the answer's quoted field, as a question names it: the word alone
+    // stands in agents' own instructions
+    && (asked || /"confirmed\\*"|"have"/.test(given));
 }
 
 const worded = async (fn, read) => {
@@ -339,9 +341,7 @@ export function plant(fn) {
       if (given.includes(MARK)) seen.ruledMade += 1;
     }
     const out = (v) => {
-      // the lift's two lists of faults ask no one to have a ruling
-      const listing = files.some((f) => f.file === 'tools/lib/lift-ask.mjs');
-      if (rerun && !listing && asksHave(v, given, asked)) seen.asks += 1;
+      if (rerun && asksHave(v, given, asked)) seen.asks += 1;
       const have = unhad() ? asksHave(v, given, asked)
         : asked && typeof json(textOf(v))?.confirmed === 'boolean';
       if (mode() === 'two' && !seen.refused && seen.ruled > 0

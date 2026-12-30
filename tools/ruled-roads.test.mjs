@@ -16,7 +16,6 @@ const ONE = /\b(orderText|orderOf|withRefused)\(/;
 
 /** Roads whose words go to a maker: each through the one function. */
 const MAKERS = ['brief-arabic-talk', 'build-talk', 'concept-talk',
-  'gap-handover',
   'interaction-trial', 'media-talk', 'opening-receipt', 'people-talk',
   'site-ruled',
   'social-ideas-first', 'study-talk', 'talk-ruling', 'talk-shelf',
