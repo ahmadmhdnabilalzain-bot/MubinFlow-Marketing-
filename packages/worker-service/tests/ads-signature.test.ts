@@ -59,18 +59,17 @@ describe("the creative director's signature", () => {
       "clear"]));
     expect(await r.get(ADS_SIGNED, adSignKey(C, O, ad!)))
       .toMatchObject({ by: "managing-director" });
-    // no all along: the ruling is asked again, and nothing is signed
-    const asked: string[] = [], held = store();
-    await expect(run(held, signer(Array(40).fill("stop"), asked)))
+    // refused, and the manager keeps the ruling: no signature
+    await expect(run(store(), signer(Array(20).fill("stop"))))
       .rejects.toThrow(/no signature/);
-    expect([...held.m.keys()].filter((k) => k.startsWith(ADS_SIGNED)))
-      .toEqual([]);
-  });
-  it("asks the manager to take back a ruling a side refused", async () => {
-    const asked: string[] = [];
-    await run(store(), signer(["stop", "stop", "stop", "stop", "stop",
-      "stop"], asked)).catch(() => undefined);
-    expect(asked.some((q) => q.includes("take it back"))).toBe(true);
+    // one side accepts: the manager is asked to take the decision back,
+    // and what then stands is signed
+    const back = store(), asked: string[] = [];
+    const [kept] = await run(back, signer(["stop", "stop", "stop", "stop",
+      "stop", "stop"], asked));
+    expect(asked.some((q) => q.includes("take your "))).toBe(true);
+    expect(await back.get(ADS_SIGNED, adSignKey(C, O, kept!)))
+      .toMatchObject({ by: "managing-director" });
   });
   it("is what approve-creative needs", async () => {
     const r = store();

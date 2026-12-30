@@ -122,11 +122,9 @@ const seatsOf = (o: AdsSignRun, { files }: Seen): MarketingTalkSeats => {
       files);
       return { stands: r.yes, words: r.words };
     }),
-    // both sides refused the ruling: the manager may take it back
-    takeBack: marketingRuling(async (t: MarketingTalk) => {
-      const r = await reading(o, t.ruler!, "Both sides have refused your "
-        + "ruling on this paid ad. Say clear if you take it back, stop if "
-        + "you keep it, and why.", history(t), files);
+    takeBack: marketingRuling(async (t: MarketingTalk, q: string) => {
+      const r = await reading(o, t.ruler!, `${q} Say clear to take your `
+        + "ruling back, stop if not, and why.", history(t), files);
       return { takeBack: r.yes, words: r.words };
     }),
     have: async (who, t) => {

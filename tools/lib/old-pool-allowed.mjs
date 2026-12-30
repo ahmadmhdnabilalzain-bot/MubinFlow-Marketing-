@@ -28,4 +28,6 @@ export const ALLOWED = Object.fromEntries([
   ['packages/studio/src/sound/synth.ts', 'its own sound packs'],
   ['packages/studio/src/sound/voice.ts', 'its own sound packs'],
   ['packages/library-mcp/README.md', 'the site library, not a seat tool'],
+  ['packages/contract/src/marketing-internals.ts',
+    'tool names a client is never shown'],
 ]);

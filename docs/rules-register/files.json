@@ -22515,7 +22515,7 @@
   },
   {
    "id": "packages/contract/src/marketing-fields.ts",
-   "rules": 8,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "// `<id>.patches.json`; the schema stays tight. A section ",
@@ -24942,21 +24942,6 @@
    "check": "code",
    "evidence": [
     "packages/engine/tests/marketing/admath-test.test.ts"
-   ]
-  },
-  {
-   "id": "packages/engine/src/marketing/agency-diff.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "* assumed value (never compared: it is not a figure that ",
-    "was kept). */"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -38008,6 +37993,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/runner/tests/sdk-tool-watch.test.ts",
     "packages/runner/tests/tool-guard.test.ts"
    ]
   },
