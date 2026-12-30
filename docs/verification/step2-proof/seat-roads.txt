@@ -41,3 +41,8 @@ arabic seats (arabic-gate) | - | called by a tool, not the server
 social order seats, website and logo makers (tools/lib, wired by
   host-prod) | the order's job | whole order on a whole host; the walk's
   file list does not see inside tools/lib
+
+WHEN THE DOOR REFUSES ON THE SERVER
+support: one team row and a line to the client after the third ask
+  (packages/host-prod/tests/seat-refused.test.ts).
+intake roads: not checked end to end; no new row or line was added.
