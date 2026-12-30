@@ -39772,7 +39772,7 @@
   },
   {
    "id": "packages/site-deploy/src/scheduler-orders.ts",
-   "rules": 3,
+   "rules": 2,
    "kinds": "website",
    "words": [
     "// before and after payment, never more than one in 24 ",
@@ -44789,7 +44789,7 @@
   },
   {
    "id": "packages/worker-service/src/ads-core.ts",
-   "rules": 9,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "/** Spreading the month: the days a plan covers at most. ",
