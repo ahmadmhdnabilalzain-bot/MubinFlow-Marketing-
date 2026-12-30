@@ -211,11 +211,6 @@
     "'Outside talent (UGC, photographers, shooters): book at ",
     "their own',"]
   ],
-  "tools/lib/build-role.mjs": [
-   ["technical",
-    "+ ' live action, UGC and cinematic work; code tools make",
-    " vector and UI'"]
-  ],
   "packages/marketing/tests/marketing/stored-retired.test.ts": [
    ["guard","const DOC = { artifact: \"account-plan\", version: 1 };"],
    ["guard","{ service: \"email-and-messaging\", reason: \"Not sold\" }),"],
