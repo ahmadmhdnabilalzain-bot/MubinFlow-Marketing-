@@ -47,6 +47,31 @@ SCN day 3: team page ["row-waits/open"]
 SCN day 4: team page ["row-waits/open"]
 SCN day 5: team page ["row-waits/open"]
 
+## 3. One job folder for every writer (w-job-dir)
+
+Run: a paid card order for job C-0012-J001 on the real runner and port,
+stand-ins for the model and the pictures. The second reading refuses each
+prompt, the team's rows are answered, the pictures are then bought.
+
+```
+held list: clients/C-0012/jobs/C-0012-J001-site/people/held.json
+row: run C-0012-J001 preview-makes:C-0012-J001/card-preview-card-b-1
+  2026-12-07T09:15:00.000Z
+row: run C-0012-J001 preview-makes:C-0012-J001/card-preview-card-b-2
+  2026-12-07T09:15:00.000Z
+row: run C-0012-J001 preview-makes:C-0012-J001/card-preview-card-p-2
+  2026-12-07T09:15:00.000Z
+row: run C-0012-J001 preview-makes:C-0012-J001/card-preview-card-p-4
+  2026-12-07T09:15:00.000Z
+row: run C-0012-J001 preview-makes:C-0012-J001/card-preview-card-s-2
+  2026-12-07T09:15:00.000Z
+pictures 0 held, 5 after go-on; open rows 0
+```
+
+The first run of this scenario on the join showed two rows a card (`run`
+and `list`): the job-rows step matched a job folder by its whole name.
+It now reads the job number from the folder's name.
+
 ## 4. What a ruling manager is shown (w-full-talks-b)
 
 Run: a talk with no ruler yet settled is sent up on a real order in the
