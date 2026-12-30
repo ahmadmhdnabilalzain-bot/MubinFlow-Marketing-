@@ -21,7 +21,7 @@ const holding = (records: Record<string, object>, list: object[] = []) => ({
     ({ record, version: 1 })) }) });
 
 const targets = (platform: string) => [{ period: "2026-12",
-  rows: [{ platform }] }];
+  rows: [{ platform }], noBasisYet: [] }];
 const lapse = "instagram/2026-12-12";
 
 describe("a lapse with no link", () => {
