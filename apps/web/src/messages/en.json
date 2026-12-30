@@ -899,12 +899,6 @@
         "other": "Other",
         "none-yet": "None yet"
       },
-      "steps": {
-        "pick-registrar": "Pick a registrar: a UAE one suits .ae.",
-        "buy-domain": "Buy the domain in your business's name; keep the login.",
-        "pick-host": "Pick the host: Cloudflare, your registrar's, or another.",
-        "send-details": "Tell us domain, host and DNS; we connect it."
-      },
       "changes": {
         "title": "Changes",
         "round": "Change {n}",
@@ -999,7 +993,6 @@
       "words": "Tell us in your own words",
       "send": "Send",
       "sent": "Thank you. We have your message and a person will answer.",
-      "assisted": "You can also ask us to connect it: see hosting.",
       "failed": "We could not send that. Please try again."
     },
     "agent": {
@@ -1813,7 +1806,13 @@
       "previewTrouble": "Preview blank? Open it in a new tab.",
       "heroKicker": "Your site now",
       "previewTitle": "Your site, as visitors will see it",
-      "approveAgain": "Your site changed. Please check and approve again."
+      "approveAgain": "Your site changed. Please check and approve again.",
+      "guidePdf": "Download your set-up guide (PDF).",
+      "hostedWith": "Who hosts your website? Any name. You may leave it empty.",
+      "siteNow": "Do you have a website now?",
+      "siteUnsaid": "Not said",
+      "siteYes": "Yes",
+      "siteNo": "No"
     },
     "auth": {
       "step": "Step {n} of {total}",
@@ -1923,8 +1922,7 @@
         "q": "Where will my website live?",
         "a1": "We deliver a zip file with plain instructions",
         "a2": "and set-up guides for common domain registrars",
-        "a3": "and hosts. We do not sell domains or host your site.",
-        "a4": "When you have a host, we help you link it up."
+        "a3": "and hosts. We do not sell domains or host your site."
       },
       "posts": {
         "q": "When is a social post approved?",

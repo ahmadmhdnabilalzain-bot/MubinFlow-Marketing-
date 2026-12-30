@@ -58,6 +58,12 @@
   "me.figures.alarms.by.account-manager",
   "me.figures.alarms.by.operations-manager",
   "states.away.line",
-  "me.messages.download"
+  "me.messages.download",
+  "app.job.guidePdf",
+  "app.job.hostedWith",
+  "app.job.siteNow",
+  "app.job.siteUnsaid",
+  "app.job.siteYes",
+  "app.job.siteNo"
  ]
 }

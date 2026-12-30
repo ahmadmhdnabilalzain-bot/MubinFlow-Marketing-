@@ -19,7 +19,8 @@ export function marketingZipReadme(name: string,
   const list = files.map((f) => `  ${f.path}`).join("\n");
   const english = [`${name}`, "", EN_LINE, "", line("inside").en,
     `  ${line("index").en}`, `  ${line("assets").en}`,
-    `  ${guide("readme_guide").en}`, `  ${line("readme").en}`, "", "Files:", list,
+    `  ${guide("readme_guide").en}`, `  ${line("readme").en}`, "",
+    "Files:", list,
     "",
     guide("readme_upload").en, ""];
   if (!marketingClientArabicShown("zip")) return english.join("\n");

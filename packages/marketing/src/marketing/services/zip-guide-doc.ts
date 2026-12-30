@@ -65,6 +65,9 @@ const p = (text: string, style = "") =>
 const heading = (text: string, size: number) =>
   `<p style="font-size:${size}px;font-weight:700;margin:18px 0 8px;`
   + `break-after:avoid">${inline(text)}</p>`;
+/** A label stays on the page of the lines it names. */
+const label = (text: string) =>
+  p(text, "font-weight:700;break-after:avoid");
 const rows = (items: readonly string[], mark: (i: number) => string) =>
   items.map((t, i) => "<div style=\"display:flex;flex-direction:row;"
     + "gap:7px;margin:0 0 5px;break-inside:avoid\">"
@@ -99,14 +102,15 @@ function sectionHtml(page: GuidePage, lang: Lang, o: GuideOptions): string {
     .map((k) => v.say(k));
   const notes = pick(/^n\d+$/);
   const sources = page.sources.length ? block(start,
-    p(start.say("sources_h", { date: `\`${GUIDE_READ_ON}\`` }),
-      "font-weight:700")) + block({ ...v, shown: false }, page.sources
+    label(start.say("sources_h",
+    { date: `\`${GUIDE_READ_ON}\`` }))) + block({ ...v, shown: false },
+    page.sources
     .map((u) => p(u, "word-break:break-all")).join(""),
   "font-size:9px;color:#555") : "";
   return block(v, heading(v.say("title"), 17) + p(v.say("intro")))
     + block(v, rows(pick(/^s\d+$/), (i) => `${i + 1}.`))
-    + (notes.length ? block(start, p(start.say("notes_h"),
-      "font-weight:700")) + block(v, rows(notes, () => "•")) : "")
+    + (notes.length ? block(start, label(start.say("notes_h")))
+      + block(v, rows(notes, () => "•")) : "")
     + sources;
 }
 
