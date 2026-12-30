@@ -1,0 +1,10 @@
+step: ads-form-saved
+step: readback-confirm
+step: payment-verified-event
+paid order demo-bakery-ecfaaa-2026-12-20-31d, budget AED 3000
+client's own budget yes on the order: AED 3000
+platform log after launch: build, start
+messages queued: ads-preview/demo-bakery-ecfaaa-2026-12-20-31d/demo-bakery-ecfaaa-2026-12-20-31d-plan1/shown, ads/demo-bakery-ecfaaa-2026-12-20-31d/launched/demo-bakery-ecfaaa-2026-12-20-31d-plan1, ads/demo-bakery-ecfaaa-2026-12-20-31d/money/demo-bakery-ecfaaa-2026-12-20-31d-plan1, order/demo-bakery-ecfaaa-2026-12-20-31d/received
+ads door, a client's act for AED 9000: recorded; the platform is asked for nothing more
+platform log after it: build, start
+worker, raise to AED 3001 released by the client: {"ok":true,"results":[{"client":"demo-bakery-ecfaaa","action":"00000000-0000-4000-8000-0000000d0002","outcome":"held","code":"over-client-budget"}]}

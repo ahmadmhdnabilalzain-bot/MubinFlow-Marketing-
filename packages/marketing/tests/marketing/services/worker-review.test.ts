@@ -3,8 +3,8 @@ import { marketingPayloadHash } from "@payroll/contract";
 import { marketingWorker } from "../../../src/marketing";
 import { fx, uid } from "../kit";
 import {
-  boostAction, postAction, publicPost, release, setBudget, standing,
-  stored, workerHost, DUE, levelTwo,
+  boostAction, postAction, publicPost, release, setBudget,
+  stored, workerHost, DUE, calendarPost, calendarRelease,
 } from "./worker-kit";
 
 const out = (r: any) => r.results.map((x: any) =>
@@ -84,35 +84,23 @@ describe("review focus: money", () => {
       expect(h.conn.callLog().filter((l: any) => l.op === "boost"))
         .toHaveLength(1);
     });
-  async function standingBoost(withUsage: boolean) {
+  async function standingPost(withUsage: boolean) {
     const h = await workerHost();
-    const post = await publicPost(h, 5);
-    await levelTwo(h);
-    await h.s.create(h.client, "standing-release",
-      standing("released-paid-plan", h.client, { level: 2 }));
-    if (withUsage) {
-      await h.s.create(h.client, "standing-usage", { record: "rec-1",
-        client: h.client, period: "2026-12-01-31d", amountSpent: "0.00",
-        actionsPerDay: [] });
-    }
-    const a = await boostAction(h, 1, post, "10.00", {
-      classId: "send-boost-brief", agent: "social-media-manager",
-      item: { type: "campaign", id: uid(77) },
-      allowedBy: { by: "standing", record: "rec-1" } });
-    return { h, a };
+    await calendarRelease(h, { perDay: 5 }, withUsage);
+    return { h, a: await calendarPost(h, 1) };
   }
   it("a missing usage record carries out nothing", async () => {
-    const { h } = await standingBoost(false);
+    const { h } = await standingPost(false);
     expect(out(await run(h))).toEqual(["held:record-limit"]);
-    expect(h.conn.callLog().filter((l: any) => l.op === "boost")).toEqual([]);
+    expect(h.conn.actedCount()).toBe(0);
   });
   it("writes the usage of a standing release before it goes on",
     async () => {
-      const { h, a } = await standingBoost(true);
+      const { h, a } = await standingPost(true);
       expect(out(await run(h))).toEqual(["done"]);
       const u = await h.s.get(h.client, "standing-usage",
         "rec-1/2026-12-01-31d") as any;
-      expect(u.record).toMatchObject({ amountSpent: "10.00",
+      expect(u.record).toMatchObject({
         actionsPerDay: [{ day: "2026-12-06", count: 1 }] });
       expect((await stored(h, a.id)).state).toBe("done");
     });

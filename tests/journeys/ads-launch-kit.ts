@@ -5,7 +5,7 @@
 import { expect } from "vitest";
 import { type AdsSeams } from "../../packages/host-prod/src";
 import {
-  marketingFixture, marketingIntakeChat, MARKETING_NO_LIST_SHOWN,
+  marketingIntakeChat, MARKETING_NO_LIST_SHOWN,
 } from "../../packages/marketing/src/marketing";
 import {
   queuedMessages, standInCreatives, type AdsPlatform, type JobEnv,
@@ -91,19 +91,6 @@ export function reads(lang: Lang, step: string, text: string | undefined) {
   expect(ARABIC.test(text!), `${lang} ${step}: wrong script`)
     .toBe(lang === "ar");
   note(lang, step, text!);
-}
-
-/** The plan's approval and its paid charge: the lifecycle's own step. */
-export async function approvePlan(w: World, client: string, order: string) {
-  const period = /\d{4}-\d{2}-\d{2}-\d+d$/.exec(order)![0];
-  const charge = "00000000-0000-4000-8000-00000000d002";
-  const made = await w.h.ports.store.create(client, "charge", {
-    ...marketingFixture("charge"), client, id: charge,
-    state: "succeeded" } as never);
-  const plan = await w.h.ports.store.create(client, "plan-approval", {
-    ...marketingFixture("plan-approval"), client, period, charge,
-    id: "00000000-0000-4000-8000-00000000d001", packageSize: 1 } as never);
-  if (!made.ok || !plan.ok) throw new Error("the plan could not be kept");
 }
 
 export const formOf = (lang: Lang) => ({ platforms: PLATFORMS.map(
