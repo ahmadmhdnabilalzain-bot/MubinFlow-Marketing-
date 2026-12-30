@@ -43,7 +43,10 @@ export function meteredWatch(root: string, jobs: string): WatchSeats {
       under(`${c.step}-${q.step}`), () => claudeAsk({ ...q,
         model: marketingModelNow(q.model) })),
     { folder: { job, root: jobs } });
-    if (r.held) throw new Error("review held (4ts): the line is not final");
+    if (r.held) {
+      throw Object.assign(new Error("review held (4ts): the line is not "
+        + "final"), { held: true, heldDraft: true });
+    }
     return r.content;
   };
 }

@@ -7,7 +7,8 @@ import { MAX_TRIES, tell, type AdsRun, type AdsState } from "./ads-core";
 import * as say from "./ads-order-texts";
 import { AdsSilent, type AdsAct } from "./ads-ports";
 import { adShown, approve, moneyShown } from "./ads-mark";
-import { quietDue, quieted, unanswered } from "./search-quiet";
+import { heldDraft, quietDue, quieted, unanswered }
+  from "./search-quiet";
 
 /** The client's acts, each taken once. An act of another client's
  * sign-in counts for nothing; money counts only when it was asked and
@@ -69,7 +70,8 @@ const silentRow = (r: AdsRun, key: string,
   c: AdsState["creatives"][string], why: string) =>
   fileMatter(r.e, key, { client: r.client, order: r.order,
     kind: "ads-held", at: r.at, reasons: [`The client asked for a change `
-      + `to an ad and its writer has not answered since ${
+      + `to an ad and ${c.quiet!.held ? "its draft is held by our review"
+        : "its writer has not answered"} since ${
         c.quiet!.since.slice(0, 16).replace("T", " ")} UTC: “${c.note}”. ${
         c.own ? `${OWN} ` : ""}${why} It is asked again by itself.`] });
 
@@ -93,9 +95,10 @@ const SILENT_TOLD = 3;
 /** The writer gave no answer: no try is counted and the clock asks again.
  * After the third silence the team has one row, closed when the change is
  * written, and the client is told once. */
-async function unwritten(r: AdsRun, id: string, key: string, why: string) {
-  const c = r.s.creatives[id]!;
+async function unwritten(r: AdsRun, id: string, key: string, e: unknown) {
+  const c = r.s.creatives[id]!, why = (e as Error).message;
   c.quiet = quieted(c.quiet, `rewrite/${c.rounds}`, r.at);
+  if (heldDraft(e)) c.quiet.held = true;
   if (c.quiet.tries < SILENT_TOLD) return;
   await tell(r, `rewrite-held/${id}/${c.rounds}`, say.held());
   await silentRow(r, key, c, why);
@@ -139,7 +142,7 @@ export async function rewrite(r: AdsRun) {
     } catch (e) {
       r.s.held[id] ??= ["the change asked for is not made yet"];
       if (e instanceof AdsSilent || unanswered(e)) {
-        await unwritten(r, id, key, (e as Error).message);
+        await unwritten(r, id, key, e);
         continue;
       }
       const tries = r.s.failures[n] = (r.s.failures[n] ?? 0) + 1;

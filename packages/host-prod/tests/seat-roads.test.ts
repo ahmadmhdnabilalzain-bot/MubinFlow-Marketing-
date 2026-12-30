@@ -89,8 +89,10 @@ const signBrief = (order: string) =>
 async function written(o: Parameters<typeof askOf>[1]) {
   const before = asked();
   const ask = await askOf(process.env, o);
-  await ask!({ role: "copywriter", system: "Write.", task: "A line." })
-    .catch(() => undefined);
+  // held today (4ts): no try on the caller's step, and it says so
+  await expect(ask!({ role: "copywriter", system: "Write.",
+    task: "A line." })).rejects.toMatchObject(
+    { held: true, heldDraft: true });
   expect(asked()).toBeGreaterThan(before);
 }
 
