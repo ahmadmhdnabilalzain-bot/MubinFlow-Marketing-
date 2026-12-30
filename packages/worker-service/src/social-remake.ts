@@ -1,7 +1,8 @@
 // The way out of a piece held for a missing part: the Account Manager's
 // answer on its row. goOn makes it once more by the piece's own road; a
 // stop or "settled" buys nothing and the piece stays held.
-import { closeRows } from "./order-held";
+import { noTry } from "../../../tools/lib/seat-silence.mjs";
+import { closeRows } from "./order-close";
 import { formOf } from "./social-calendar";
 import { endChange } from "./social-order-held";
 import { save, tell, type Ctx } from "./social-order-ctx";
@@ -98,7 +99,11 @@ async function byItself(c: Ctx, p: PieceState, again: Again) {
   if (!p.standIn || !c.p.remake || form === "motion"
     || form === "cinematic" || boughtOf(p) >= MOST_BOUGHT) return;
   if (hoursSince(p.checkedAt ?? c.at, c.at) < AGAIN_HOURS) return;
-  const made = await makeOne(c, p, again).catch(() => undefined);
+  // no answer, a refused key or a held draft: thrown on, nothing stamped
+  const made = await makeOne(c, p, again).catch((e: unknown) => {
+    if (noTry(e)) throw e;
+    return undefined;
+  });
   p.checkedAt = c.at;
   if (!made || made.standIn) return;
   await closeRows(c.e, c.client, [partNote(p)!], "made again", c.at);
@@ -147,8 +152,11 @@ export async function partAnswered(c: Ctx, p: PieceState, again: Again) {
   // the row stands until the making is done: a run that dies here comes
   // back to it, frees nothing twice and buys nothing twice
   await door("free");
-  const made = await makeOne(c, p, again).catch(
-    (e: unknown) => ({ film: { error: String((e as Error).message) } }));
+  // with no answer the row stays, so the next pass comes back to it
+  const made = await makeOne(c, p, again).catch((e: unknown) => {
+    if (noTry(e)) throw e;
+    return { film: { error: String((e as Error).message) } };
+  });
   await closeRows(c.e, c.client, [note], "made again", c.at);
   delete p.talkHeld;
   await landed(c, p, made, again);

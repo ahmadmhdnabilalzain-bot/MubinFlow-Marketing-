@@ -26,7 +26,9 @@ export type Plan = { needs: Need[]; costCeilingMicros: number };
 export type Outcome =
   | { ok: true; result?: unknown; costMicros?: number; used?: Want[] }
   | { ok: false; cause: string; retryable?: boolean; costMicros?: number;
-    slowDown?: { vendor: string; keyId: string; retryAfterSec?: number } };
+    slowDown?: { vendor: string; keyId: string; retryAfterSec?: number };
+    /** No answer was had: asked again after this, no attempt counted. */
+    notATry?: { waitMs: number } };
 
 /** What a handler is given besides the unit. */
 export type RunContext = {
@@ -161,6 +163,9 @@ async function finish(d: ExecDeps, u: Unit, h: Handler, plan: Plan,
       const w = out.slowDown;
       await slowDown(tx, d.now, w.vendor, w.keyId, w.retryAfterSec);
     }
+    if (!out.ok && out.notATry) {
+      return putBack(tx, u, d.now() + out.notATry.waitMs, out.cause);
+    }
     return out.ok ? complete(tx, d.now, u, out.result)
       : fail(tx, d.now, u, out.cause, out.retryable ?? false, s);
   });
@@ -181,9 +186,10 @@ async function settle(d: ExecDeps, u: Unit, h: Handler, out: Outcome,
     stop?.();
     if (!written) return;
     if (out.ok) how = "done";
+    else if (out.notATry) how = "put-back";
     else if (out.retryable && u.attempts <= s.retryMs.length) how = "retry";
     else how = "failed";
-    if (how !== "retry") await clear();
+    if (how !== "retry" && how !== "put-back") await clear();
     if (how === "failed" && !out.ok) await stopped(d, u, out.cause);
   });
   if (await end.attempt()) return how;

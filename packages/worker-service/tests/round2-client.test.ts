@@ -76,12 +76,15 @@ describe("the support drafter", () => {
     let done = false;
     const got = claudeSeatDrafter(root, root, bare, "INT-t")({ seat:
       "account-manager", matter: "other", topic: "other", lang: "en",
-      message: "hello", round: 1 } as never).finally(() => { done = true; });
+      message: "hello", round: 1 } as never)
+      .then(() => null, (e: unknown) => e)
+      .finally(() => { done = true; });
     await vi.advanceTimersByTimeAsync(quietMs() - 1_000);
     expect(done).toBe(false);
     await vi.advanceTimersByTimeAsync(2_000);
     vi.useRealTimers();
-    expect(await got).toMatchObject({ ok: false,
+    // a hung seat has given no answer: thrown on as silence
+    expect(await got).toMatchObject({ noAnswer: true,
       message: expect.stringContaining("no sign of life") });
   }, 8000);
 });

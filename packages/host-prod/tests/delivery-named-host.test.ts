@@ -11,6 +11,7 @@ import {
 import {
   agent, C, client, ready, reportsFor, RIGHTS, SITE, world,
 } from "../../marketing/tests/marketing/zip-kit";
+import type { Deliver } from "../src/deliver-due";
 import { heldRow } from "../src/held-row";
 import { deliverDue, type OrderDeps } from "../src/runner-orders";
 
@@ -50,7 +51,7 @@ async function due(named: string) {
     flow: null, jobNumberOf: () => w.job,
     port: () => ({ orders: async () => [C],
       state: async () => ({ step: "hosting" }) }) } as never } as OrderDeps;
-  const run = (other?: OrderDeps["deliver"]) => deliverDue(h as never, {
+  const run = (other?: Deliver) => deliverDue(h as never, {
     ...d, builds, deliver: other ?? (async (i) => {
       const r = await marketingDeliverZip(w.env, agent, { client: C,
         job: i.job, version: i.version, name: "Rimal Cafe", files: SITE,

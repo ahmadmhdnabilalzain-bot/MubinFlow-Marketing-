@@ -78,7 +78,7 @@ async function ask(p: Ports, tools: ReturnType<Deps["tools"]["forRun"]>,
   try {
     return await p.runner.run(task.client, { task, tools });
   } catch (e) {
-    return { ok: false as const, message: `the runner threw: ${
+    return { ok: false as const, cause: e, message: `the runner threw: ${
       e instanceof Error ? e.message : "unknown"}` };
   }
 }

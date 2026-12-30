@@ -5,7 +5,7 @@
 // silent or refusing seat is thrown on: that file waits, it was not
 // found unreadable.
 import { createHash } from "node:crypto";
-import { noTry } from "../../../tools/lib/seat-silence.mjs";
+import { chatNoTry } from "../../../tools/lib/seat-silence.mjs";
 import type { MarketingIntakeReader } from "@payroll/marketing/marketing";
 import { compose } from "./compose";
 import { kindOf, planOf } from "./plan";
@@ -38,7 +38,7 @@ export function createIntakeReader(o: ReaderOptions = {}) {
     try { reply = await run(i, rec, o.see, lim); }
     catch (e) {
       rec.outcome = "unreadable";
-      if (noTry(e)) fault = e;
+      if (chatNoTry(e)) fault = e;
     }
     rec.ms = now() - t0;
     try { o.sink?.file(rec); } catch { /* the record is not the file */ }

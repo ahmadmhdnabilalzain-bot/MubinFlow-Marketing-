@@ -74,13 +74,23 @@ describe("words filed and not taken", () => {
       await w.edit("Guaranteed bread", 1);
       for (const lang of ["en", "ar"] as const) {
         const said = note(await w.page(lang));
-        expect(said).toContain(line("editFailed", lang));
+        expect(said).toContain(line("editNotUsed", lang).split("{")[0]);
         expect(said).toContain(line("editClaim", lang));
       }
       expect(note(await w.page("en"), "cr-tiktok")).toBeUndefined();
       await w.edit("Warm bread", 2);
       expect(note(await w.page("en"))).toBeUndefined();
     });
+
+  it("are sent to the client too, once, with why", async () => {
+    const w = await world();
+    await w.edit("Guaranteed bread", 1);
+    await w.tick(1);
+    const sent = (await w.r.records.list<{ en: string }>("client-message"))
+      .map((x) => x.value.en).filter((t) => t.includes("could not be used"));
+    expect(sent).toEqual([line("editNotUsed", "en")
+      .replace("{why}", line("editClaim", "en"))]);
+  });
 
   it("stop being said when the ad is approved", async () => {
     const w = await world();
