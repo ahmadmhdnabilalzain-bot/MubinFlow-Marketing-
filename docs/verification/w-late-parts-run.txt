@@ -26,3 +26,23 @@ SCN +1.51s delivery pass reads demo-bakery
 SCN +1.51s delivery pass reads demo-florist
 SCN +1.52s long step holds demo-bakery
 (later passes repeat: both clients read, the long step takes and ends)
+
+## 2. w-road-documents 61a509eab4
+
+Kept: 541fa25b11. Its new test on the old source:
+  x closes that row once the task is placed (expected 2 to be 1)
+  with the source: 7 of 7 pass.
+
+Left out, already done by step 2:
+  d3c620ab46  host-prod/src/reply-wait-step.ts (row-waits), shown by
+              host-prod/src/team-queue.ts
+  90d93c4a5e  waits-for-yes words stand in apps/web/src/lib/team-words.ts;
+              its arabic-scope line is not needed (0 findings without)
+  61a509eab4  changes.ts uses marketingSlotKey (piece-id.ts)
+
+d3c620ab46's own case on the lead's machinery, real host and database:
+SCN day 1: team page []
+SCN day 2: team page ["row-waits/open"]
+SCN day 3: team page ["row-waits/open"]
+SCN day 4: team page ["row-waits/open"]
+SCN day 5: team page ["row-waits/open"]

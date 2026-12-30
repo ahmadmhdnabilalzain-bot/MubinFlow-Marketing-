@@ -358,6 +358,8 @@ export const RULES = [
     'made-up pages of the section tests and the live proof'),
   M('tools/lib/site-faq.mjs',
     'a phrase the writer is told never to use; never shown'),
+  M('packages/contract/src/marketing-internals.ts',
+    'the Arabic comma and question mark a reply is split by; never shown'),
   M('apps/web/src/lib/new-work.ts',
     'question and work words matched in a client\'s message; never shown'),
   M('packages/contract/src/marketing-arabic-variety.ts',
