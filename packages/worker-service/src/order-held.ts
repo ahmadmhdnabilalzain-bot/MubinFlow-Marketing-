@@ -181,6 +181,14 @@ const roundRow = (matter: string) =>
 const due = (h: Noted, at: string) => h.clock === true
   && Date.parse(at) - Date.parse(h.since!) >= dueAfter(h.tries!) * 60_000;
 
+/** The count after an asking at `at`: it takes in every time passed, so
+ * times missed while nothing ran are not made up one a tick. */
+const triesBy = (h: Noted, at: string) => {
+  let n = h.tries! + 1;
+  while (due({ ...h, tries: n }, at)) n += 1;
+  return n;
+};
+
 /** A row decided by a declared reply only: free words are filed on its
  * alarm and change nothing. */
 const declaredRow = (matter: string) =>
@@ -246,7 +254,7 @@ async function answered(e: JobEnv, client: string, held: Noted[],
  * reply that takes it back, an answer ends it. */
 function after(h: Noted, said: Said, at: string): Noted[] {
   const { stopped: _s, ...plain } = h;
-  if (said.clock) return [{ ...h, tries: h.tries! + 1, woken: true }];
+  if (said.clock) return [{ ...h, tries: triesBy(h, at), woken: true }];
   if (said.stop) return [{ ...h, stopped: true }];
   // the row stays, told once, and the step runs once
   if (said.goOns !== undefined) {
