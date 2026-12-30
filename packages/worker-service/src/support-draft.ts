@@ -9,10 +9,13 @@ import { spawn } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { marketingModelOf } from "@payroll/contract";
+import {
+  MARKETING_SIGNUP_SERVICES, marketingModelOf,
+} from "@payroll/contract";
 import { killDescendants } from "../../../tools/lib/kill-tree.mjs";
 import type {
-  MarketingSupportAsk, MarketingSupportDraft, MarketingSupportDrafter,
+  MarketingStore, MarketingSupportAsk, MarketingSupportDraft,
+  MarketingSupportDrafter,
 } from "@payroll/marketing/marketing";
 
 
@@ -95,7 +98,12 @@ const run = (root: string, args: string[], env: NodeJS.ProcessEnv,
 
 export type SeatCall = { root: string; jobs: string; job: string;
   role: string; step: string; system: string; task: object;
-  limitMs?: number | undefined };
+  limitMs?: number | undefined;
+  /** The services the call is paid under; with `noOrder` no order, and
+   * so no brief, stands behind it. */
+  services?: readonly string[]; noOrder?: boolean;
+  /** The order file of a call on a website order. */
+  orderFile?: string | undefined };
 
 /** One metered call for one seat over the repository's Claude command,
  * on the seat's own model; its answer as text. */
@@ -110,8 +118,12 @@ export async function seatCall(c: SeatCall): Promise<
       "--system", path.join(dir, "system.md"),
       "--task", path.join(dir, "task.md"),
       "--out", path.join(dir, "out.md"), "--job", c.job, "--step", c.step,
-      "--role", c.role, "--work", "reply"],
-    { ...process.env, MF_JOBS_ROOT: c.jobs }, c.limitMs ?? DRAFT_LIMIT_MS);
+      "--role", c.role, "--work", "reply",
+      ...(c.services ? ["--services", c.services.join(",")] : []),
+      ...(c.noOrder ? ["--no-order", "yes"] : [])],
+    { ...process.env, MF_JOBS_ROOT: c.jobs, ...(c.orderFile
+      ? { MF_ORDER_FILE: c.orderFile } : {}) },
+    c.limitMs ?? DRAFT_LIMIT_MS);
     if (r.code !== 0) return { ok: false, message: r.text.slice(-200),
       ...(/seat spend refused/.test(r.text)
         ? { code: "over-cap" as const } : {}) };
@@ -119,12 +131,37 @@ export async function seatCall(c: SeatCall): Promise<
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 
+type Order = { id: string; state: string; service?: string;
+  orderedServices?: string[] };
+
+/** What a support ask is paid under: the services of its own order, else
+ * all the client has bought, else all five of the agency. */
+async function underOf(store: Pick<MarketingStore, "list">,
+  a: MarketingSupportAsk) {
+  const l = await store.list(a.client, "signup-order");
+  if (!l.ok) throw new Error(l.message);
+  const orders = l.records.map((x) => x.record as Order);
+  const of = (o: Order) => [o.service, ...(o.orderedServices ?? [])]
+    .filter((s): s is string => !!s);
+  const own = orders.filter((o) => o.id === a.order).flatMap(of);
+  const bought = orders.filter((o) => o.state === "paid").flatMap(of);
+  const services = [...new Set(own.length ? own
+    : bought.length ? bought : MARKETING_SIGNUP_SERVICES)];
+  const dir = process.env["MARKETING_ORDERS_DIR"];
+  // the order file is a website order's: the door reads its sector there
+  const orderFile = a.order && dir && services.includes("website")
+    ? path.join(dir, a.client, "order.json") : undefined;
+  return { services, orderFile, noOrder: !a.order };
+}
+
 /** The drafter over that call. `jobs` is the folder the gateway keeps
- * its usage lines in. */
+ * its usage lines in; `store` says what the client bought. */
 export function claudeSeatDrafter(root: string, jobs: string,
-  job = "INT-support", limitMs = DRAFT_LIMIT_MS): MarketingSupportDrafter {
+  store: Pick<MarketingStore, "list">, job = "INT-support",
+  limitMs = DRAFT_LIMIT_MS): MarketingSupportDrafter {
   return async (a: MarketingSupportAsk) => {
     const r = await seatCall({ root, jobs, job, limitMs, role: a.seat,
+      ...await underOf(store, a),
       step: `support-${a.seat}-r${a.round}`,
       system: SUPPORT_SYSTEM(a.seat, a.matter, a.final === true),
       task: { topic: a.topic, language: a.lang, order: a.order ?? null,

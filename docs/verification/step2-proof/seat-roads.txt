@@ -1,0 +1,43 @@
+Roads from the server to a seat, 30 December 2026.
+Walk: packages/host-prod/tests/seat-roads.test.ts, real door, the
+server's own environment, the last program stood in. No model was called.
+JR = MF_JOBS_ROOT. Order file = MARKETING_ORDERS_DIR/<client>/order.json.
+
+WALKED, SEAT REACHED
+road | seat | job | service | order file | role from
+support reply (worker-service support-draft, claude-seat)
+  | the holder's seat | INT-support | the order's, else all bought,
+  else all five | a website order's | the entry's seat
+intake picture looker (runner) | onboarding | INT-intake-<client>
+  | the chat's, else all five | none (before brief) | named at the road
+intake chat watch (runner) | account manager | INT-intake-<client>
+  | the chat's | none | named at the road
+intake sorter (runner) | onboarding | INT-intake-<client> | all five
+  | none | named at the road
+intake file reader (intake-reader) | onboarding | INT-intake-<client>
+  | all five | none | named at the road
+ads reader panel (host-prod model-ask) | roster seat | INT-ads-readers
+  | paid-social | none | the caller
+ads click cap (host-prod model-ask) | ppc specialist | INT-ads-bids
+  | paid-social | none | the caller
+
+NOT WALKED
+road | job, service, role in production | why
+watch-after watcher and rewrite (worker-service) | INT-watch, none,
+  account manager and onboarding | refused: not mended (see report)
+search, ads copy (askOf) | INT-search-orders, INT-ads-creatives;
+  seo-geo, paid-social | the writing loop is held (4ts)
+team decide, read-back (readerOf) | INT-team-<client>,
+  INT-read-back-<client>; the order's service | held (4ts)
+release gate session and ruler (host-prod gate, build) | no job named
+  | needs a filed piece on a whole host
+agent runs (host-prod queue, runner) | the task's job | whole host
+mail reader | the mail's job and role | whole host
+comment reader | INT-comments-<order> | whole host
+media makers and metered model interface (vendors, film-part,
+  first-shot, note-source) | keys from the vault | whole host
+council and floor seats (runner) | - | no server caller found
+arabic seats (arabic-gate) | - | called by a tool, not the server
+social order seats, website and logo makers (tools/lib, wired by
+  host-prod) | the order's job | whole order on a whole host; the walk's
+  file list does not see inside tools/lib
