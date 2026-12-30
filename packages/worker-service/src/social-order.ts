@@ -63,16 +63,31 @@ async function busy(c: Ctx, a: ClientAct) {
     socialLine(line, slots(p)));
 }
 
-async function takeAct(c: Ctx, a: ClientAct) {
+/** The client's acts, oldest first: one still waiting keeps the later
+ * ones on its piece behind it. */
+async function takeActs(c: Ctx) {
+  const held = new Set<string>();
+  for (const a of await c.p.acts(c.client, c.order)) {
+    if (!held.has(a.piece) && !await takeAct(c, a)) held.add(a.piece);
+  }
+}
+
+/** Takes one act; false while it has to wait. */
+async function takeAct(c: Ctx, a: ClientAct): Promise<boolean> {
   if (a.kind === "script-approve" || a.kind === "script-edit") {
-    return await takeScriptAct(c, a) ? taken(c, a) : undefined;
+    return await takeScriptAct(c, a) && taken(c, a);
   }
   // a comment is read for what it teaches before anything is changed
   const read = a.kind === "comment"
     ? await noted(c, a, a.piece, a.text) : undefined;
   // a comment on a script still open revises it; it stays open
   const said = a.kind === "comment" ? await takeScriptComment(c, a) : null;
-  if (said !== null) return said ? taken(c, a) : undefined;
+  if (said !== null) return said && taken(c, a);
+  // said of a video not yet shown: it waits for the video, which alone
+  // can be changed
+  if (a.kind === "comment" && read?.changesPiece !== false
+    && c.rec.pieces.some((x) => x.id === a.piece && x.status === "held"
+      && x.scripting?.status === "approved")) return false;
   const p = c.rec.pieces.find((x) => x.id === a.piece
     && x.status === "waiting");
   if (!p) await busy(c, a);
@@ -97,7 +112,7 @@ async function takeAct(c: Ctx, a: ClientAct) {
         socialLine("revision-used"));
     }
   }
-  await taken(c, a);
+  return taken(c, a);
 }
 
 /** What the act did is kept before the act is marked as taken, so a
@@ -105,6 +120,7 @@ async function takeAct(c: Ctx, a: ClientAct) {
 async function taken(c: Ctx, a: ClientAct) {
   await save(c);
   await c.p.settle(c.client, c.order, a.id);
+  return true;
 }
 
 async function reviseOne(c: Ctx, p: PieceState) {
@@ -364,7 +380,7 @@ async function one(c: Ctx) {
   await checkMade(c, carry);
   await watchWindow(c);
   await showMonth(c);
-  for (const a of await c.p.acts(c.client, c.order)) await takeAct(c, a);
+  await takeActs(c);
   // a script nobody answered counts as approved at its deadline; a
   // video is made from its approved script, never before (4xa)
   await watchScripts(c);
@@ -384,7 +400,7 @@ async function oneByOne(c: Ctx, f: SocialFacts, was: boolean) {
   await releaseHeld(c, { carry: carryAndShow,
     change: async (p) => { await reviseOne(c, p); } });
   await checkMade(c);
-  for (const a of await c.p.acts(c.client, c.order)) await takeAct(c, a);
+  await takeActs(c);
   await makeScripted(c);
   await reviseDue(c);
   await makeNextPiece(c, f);
