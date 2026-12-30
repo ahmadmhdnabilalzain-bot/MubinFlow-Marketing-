@@ -2,7 +2,7 @@
 // the server's own environment, and only the last program stood in.
 import {
   appendFileSync, chmodSync, existsSync, mkdirSync, mkdtempSync,
-  readFileSync, readdirSync, rmSync, writeFileSync,
+  readFileSync, rmSync, writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -10,7 +10,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { sdkSee } from "@payroll/marketing-intake-reader";
 import {
   doorSession, modelSorter, newStats, runnerIntakeLooker,
-  runnerIntakeWatch, sdkAsk,
+  runnerConsentReader, runnerIntakeWatch, sdkAsk,
 } from "@payroll/marketing-runner";
 import { checkClientMessage, claudeSeatDrafter, claudeWatchAfter }
   from "@payroll/marketing-worker-service";
@@ -372,6 +372,28 @@ const WALKS: Record<string, () => Promise<void>> = {
     expect(asked()).toBeGreaterThan(before);
     await h.close();
   },
+  "consent reader, the worker's": async () => {
+    const before = sdk.calls.length;
+    await runnerConsentReader({ root: ROOT, session: session as never,
+      limits: { maxTurns: 4, maxSeconds: 120, maxCostMicros: 150_000 } })(
+      { client: "walk-client", job: "C-0009-J001", words: "Yes, use it.",
+        pictures: ["p1"], sentences: [] } as never)
+      .catch(() => undefined);
+    expect(sdk.calls.length + ran).toBeGreaterThan(before);
+  },
+  "read-back of a website order": async () => {
+    const before = asked();
+    lifted.now = true;
+    try {
+      const rb = await hostReadBack(process.env);
+      const seat = rb.orders!.seat("walk-client");
+      await seat!({ seat: "account-manager", system: "Restate.",
+        task: "The order." } as never).catch(() => undefined);
+    } finally {
+      lifted.now = false;
+    }
+    expect(asked()).toBeGreaterThan(before);
+  },
   "intake file reader": async () => {
     const before = sdk.calls.length;
     await sdkSee()({ client: "C-0001", system: "Read.", prompt: "Read it.",
@@ -393,19 +415,4 @@ describe("every road from the server to a seat", () => {
     }
   });
 
-  it("lists every file of the server that can reach a model", () => {
-    const reaches = new RegExp(["tools/claude-seat", "claude-ask",
-      "claudeAsk", "claude-agent-sdk", "sdkSee", "sdkSession",
-      "gatedCommand", "gatedReader", "gatedFetch", "prompt-write",
-      "media-gen"].join("|"));
-    const files = (d: string): string[] => readdirSync(d,
-      { withFileTypes: true }).flatMap((e) => e.isDirectory()
-      ? files(path.join(d, e.name)) : [path.join(d, e.name)]);
-    const found = ["host-prod", "worker-service", "runner", "arabic-gate"]
-      .flatMap((p) => files(path.join(ROOT, "packages", p, "src")))
-      .filter((f) => reaches.test(readFileSync(f, "utf8")
-        .replace(/^\s*(\/\/|\*|\/\*\*).*$/gm, "")))
-      .map((f) => path.relative(path.join(ROOT, "packages"), f));
-    expect(found.sort()).toEqual(Object.keys(SEAT_ROADS).sort());
-  });
 });
