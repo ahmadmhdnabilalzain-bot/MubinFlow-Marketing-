@@ -19,7 +19,7 @@ export const CALLERS = {
   'lib/change-asks.mjs': [1, OWN],
   'lib/change-owed.mjs': [1, OWN],
   'lib/change-round.mjs': [2, OWN],
-  'lib/client-flow-commands.mjs': [8, FLOW],
+  'lib/client-flow-commands.mjs': [7, FLOW],
   'lib/concept-flow-kit.mjs': [1, 'the flow handed in by a test or a live run'],
   'lib/compare-held.mjs': [3, 'read from the file in the same go'],
   'lib/contact-check.mjs': [2, OWN],

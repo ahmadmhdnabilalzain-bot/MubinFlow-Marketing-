@@ -334,7 +334,8 @@ test('4gl: the content hand-off is a fallback zip (packs, 4ul)', () => {
   // the shared rule was trimmed to fit: same two services, shorter words
   assert.match(rd('agents/social-media-manager/agent.md').replace(/\s+/g,
     ' '), new RegExp('Social: content \\(12 or 24 a month, each with a '
-    + 'story, via connected accounts\\) and ads management \\(no organic '
+    + 'story, via connected accounts\\) and Paid ads management '
+    + '\\(no organic '
     + 'posts\\)'));
   const chat = json('org/service-chats.json').services.find(
     (s) => s.id === 'social-content');
@@ -412,7 +413,7 @@ test('4je: a role pack names only tools its agent may call', () => {
 
 // 4gj, 4gk: each service is sold on its own, intake is a conversation
 // (4lq), property is served again with its permits (4hb).
-const OWNER_LINES = [/Intake is a conversation/,
+const OWNER_LINES = [/The whole list is a must before payment/,
   /\[4gi, 4qp, 4qz\]/, /\(4gh\)/, /\[4gk, 4hb\]/, /\[4uk, 4ul, 4un,\s4uo\]/,
   /Clinics, finance, food and education give one sector document/];
 export function ownerLineProblems(text) {
