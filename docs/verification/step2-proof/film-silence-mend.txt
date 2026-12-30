@@ -1,0 +1,11 @@
+A film's silent seat, 2026-12-30. Version before: 0ba5f9887d.
+
+Found by the silent-seat walk (tools of claude/w-silent-social-rig):
+  silent.mjs film.portrait@nobody film.compareBar@nobody
+  film.castVoice@nobody: the approved video was held for good after three
+  unanswered asks, though the seat came back.
+Test first (tests/booked-day.test.ts, "a video whose seat gives no
+answer"): red on 0ba5f9887d, 3 asks where 6 were due.
+Mend: packages/worker-service/src/social-script.ts, filmed(): no answer, a
+refused key or a hold is not counted as a failed make.
+After: 12 files of films and scripts, 102 tests, all pass; types clean.

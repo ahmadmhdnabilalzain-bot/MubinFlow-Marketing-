@@ -24,6 +24,7 @@ import { heldAnswered, raiseHeld } from "./social-order-held";
 import type {
   ClientAct, PieceState, SocialPiece,
 } from "./social-order-types";
+import { refused, unanswered } from "./search-quiet";
 import { addWorkingDays } from "./social-work-days";
 
 /** The default window on a script, in UAE working days (48 hours). */
@@ -301,9 +302,11 @@ async function filmed(c: Ctx, p: PieceState) {
     return m;
   } catch (e) {
     s.failed = c.at;
+    // no answer, a refused key or a hold is no throw of the maker:
+    // it is asked again on the clock for as long as the order is open
+    if (unanswered(e) || refused(e)) throw e;
     s.throws = (s.throws ?? 0) + 1;
-    // a hold with its own row is not a throw of the maker
-    if ((e as { held?: unknown }).held || s.throws < MOST_THROWS) throw e;
+    if (s.throws < MOST_THROWS) throw e;
     return { ...p, standIn: false,
       film: { error: String((e as Error).message) } };
   }
