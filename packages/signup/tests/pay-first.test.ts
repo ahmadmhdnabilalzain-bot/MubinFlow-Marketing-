@@ -33,7 +33,7 @@ describe("4re: payment is asked only on a full intake list", () => {
     const flow = createFlow({ book: w.book, proof: w.proof.port,
       pay: w.pay.port, supplier, texts: w.texts, now: w.now,
       tiers: storeTiers(w.host.ports.store, w.now), prices: PRICES,
-      studyFee: async () => null,
+
       listMissing: storeListMissing(w.host.ports.store) });
     const o = await flow.choose(client, "standard",
       { start: "2027-03-01", days: PERIOD.days }, "website");

@@ -23,7 +23,7 @@ describe.each([...MARKETING_SIGNUP_SERVICES])("%s", (service) => {
       onPaid: async (o: Order) => { started.push(o); } };
     const flow = createFlow({ ...deps, proof: w.proof.port,
       texts: w.texts, tiers: storeTiers(w.host.ports.store, w.now),
-      studyFee: async () => null, prices: PRICES,
+ prices: PRICES,
       listMissing: storeListMissing(w.host.ports.store) });
     const chosen = await flow.choose(client, "standard",
       { start: "2027-03-01", days: PERIOD.days }, service);
