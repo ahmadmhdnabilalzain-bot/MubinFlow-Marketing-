@@ -15,7 +15,9 @@ creatives: { id: string; platform: string; text: { en: string; ar: string };
   status: string; left: number; mark: string; changing: boolean;
   /** No longer what was approved. */
   moved?: true;
-  film?: string }[];
+  film?: string;
+  /** Why words the client filed for this ad were not taken. */
+  refused?: string }[];
 /** What the page shows of the ads, where one has media. */
 moneyMark?: string;
 moneyAsked: boolean;

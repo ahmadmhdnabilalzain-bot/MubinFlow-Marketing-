@@ -192,7 +192,7 @@ async function refused(r: AdsRun, c: AdsState["creatives"][string],
   await fileMatter(r.e, `${r.client}/${r.order}/edit-refused/${act}`, {
     client: r.client, order: r.order, kind: "ads-held", at: r.at,
     reasons: [`The client's own words for an ad were not taken: ${why}. `
-      + "No message tells them yet: tell them."] });
+      + "Their ads page says so."] });
 }
 
 /** The client's yes to the money was to ads that have since changed:
