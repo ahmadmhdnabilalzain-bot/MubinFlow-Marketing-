@@ -155,6 +155,12 @@ export default async function probe() {
     return released().then(() => run(() => false, kept));
   } : SAME);
   wordsOnRow(kept);
+  // the returned walk: a person's release buys the next make, and its
+  // maker is read at the seat
+  if (['whole', 'two'].includes(process.env.TALK_PLANT)) {
+    await released();
+    await run(() => false, kept).catch(() => {});
+  }
   const open = { ...good, talks: good.talks.map((x) =>
     ({ ...x, state: 'answered' })) };
   const rec = signRecord(open, good.records.at(-1),

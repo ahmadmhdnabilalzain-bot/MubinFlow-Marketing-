@@ -5,12 +5,6 @@
 
 export const WAITING = {
   'ruled-preview': 'claude/w-talks-release',
-  // no maker prompt is reached by the probe: not walked at the seat yet
-  // after two paid makes only a person's release buys a take; that act is
-  // written there, and these are walked at its take once it is in
-  'make-judge': 'claude/w-made-talk-silent',
-  'picture-judge': 'claude/w-made-talk-silent',
-  'people-judge': 'claude/w-one-row-n',
 };
 
 const road = (maker, ...work) => ({ maker, work });
@@ -89,4 +83,11 @@ export const ROADS = {
   'page-review': road(/"step":"website-build"/, '<h1>Words.</h1>'),
   'contact-check': road(/You check one thing only/, '"summary":"Read."'),
   'chat-reply': road(/Answer again, in the same form/, 'the answer'),
+  // after two paid makes a person's release buys the next: read there
+  'make-judge': road(/Apply every adjustment/, 'draft v2',
+    'the picture in the file x.png'),
+  'picture-judge': road(/"remake":/, 'VERDICT: changes-asked',
+    'the picture in the file'),
+  'people-judge': road(/You direct a short film/, 'A baker shapes bread',
+    'the skin is waxy'),
 };
