@@ -75,3 +75,9 @@ Client-waits, head 67af2773dd, 40 days, the client does nothing at the step
   ads link day 3, preview day 4, money day 5: to day 40
   logo facts, search access: not measured by these rigs
   website, social, intake: still running at the time of writing
+
+The order net's row, closed only by the rule that filed it
+  journey rigs, 40 days: logo held at pick and ads held at link keep one
+  team row, never reopened
+  unit, hourly for 40 days: sent up once, at a person from day 7
+  worker-service 2100 passed 2 skipped; host-prod 1439 passed 4 skipped
