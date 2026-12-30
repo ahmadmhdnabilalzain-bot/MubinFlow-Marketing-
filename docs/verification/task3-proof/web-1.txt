@@ -1,0 +1,33 @@
+Share WEB-1, run on 87fa3b8402 in a clean detached tree.
+No model call, no paid call (ANTHROPIC_BASE_URL at a dead port).
+
+apps/web, shard 1/2
+  files: 153 passed, 14 failed, of 167
+  tests: 1191 passed, 2 failed, 56 skipped, of 1249
+  12 of the 14 files fail before their tests run (hence the skips)
+packages/worker-service, whole
+  files: 325 passed, 3 failed, 1 skipped, of 329
+  tests: 2168 passed, 3 failed, 2 skipped, of 2173
+
+Every red below was run again alone and stayed red. The demo, chat,
+first-shot and three worker files were run on 998bfc1ea8: all pass.
+
+Mended after the run
+  worker tests/combo-order-live: the rig's free recommendation filed
+    a stray draft client brief, so two version 1 briefs awaited one
+    yes (packages/signup/tests/kit.ts). Now 2/2; signup suite 206/206.
+  web tests/chat-silent-walk: the concept was filed without what it
+    cites and the client's yes (the test now files both). Now 5/5.
+
+Still red
+  web tests/demo-seed, tests/first-shot and the e2e files sign-orders,
+    figures, ads-cause, launch-walk, journeys, search, ads-account,
+    team-rows, client, production, owner: the demo run stops; the
+    store refuses the study's documents, as they build on a client
+    brief the client has not said yes to.
+  worker tests/calendar-walk: the same refusal.
+  worker tests/service-take-closed: goes red at addc675861, the join
+    of the brief-yes rule; green at e556732e95. Not mended.
+
+Not run
+  The two suites whole again after the two mends.
