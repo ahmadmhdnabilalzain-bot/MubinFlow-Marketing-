@@ -4,7 +4,7 @@
 import { prerender } from "react-dom/static";
 import { describe, expect, it, vi } from "vitest";
 import { marketingClientLine } from "@payroll/contract";
-import { adsPreviewOver, type CreativeMaker }
+import { adsPreviewOver, adSignKey, ADS_SIGNED, type CreativeMaker }
   from "@payroll/marketing-worker-service";
 import { actOver, viewOver }
   from "../../../packages/host-prod/src/ads-doors";
@@ -83,8 +83,11 @@ describe("words filed and not taken", () => {
     const w = await world();
     await w.edit("Guaranteed bread", 1);
     expect(note(await w.page("en"))).toBeDefined();
-    await w.act({ kind: "approve-creative", creative: "cr-meta",
-      shown: (await w.ad()).mark }, 2);
+    // no signature, no approval (org/artifacts.json, copy-deliverable)
+    const signed = adSignKey("demo-bakery", ORDER, await w.ad() as never);
+    await w.r.records.put(ADS_SIGNED, signed, await w.ad());
+    expect(await w.act({ kind: "approve-creative", creative: "cr-meta",
+      shown: (await w.ad()).mark }, 2)).toEqual({ ok: true });
     await w.tick(2);
     expect(note(await w.page("en"))).toBeUndefined();
   });
