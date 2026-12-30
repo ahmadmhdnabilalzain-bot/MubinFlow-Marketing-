@@ -180,13 +180,13 @@ export class ArabicTalks {
     return ruler.ask(question);
   }
 
-  /** What the ruler reads beside the talk: this gate is handed a text
-   * and its English, and no client's message or form. */
+  /** What the ruler reads beside the talk. The gate is handed a text and
+   * its English; an order's tool puts its brief and words ahead. */
   private seen(lines: readonly MarketingArabicLine[]) {
     return { brief: JSON.stringify({ arabicFor: this.subject,
       english: lines.map((l) => ({ id: l.id, en: l.en })) }),
-    client: "This gate reads a text it is handed: no client's words "
-      + "reach it.",
+    client: "The gate is handed a text: an order's own brief and words, "
+      + "where it has one, stand ahead of this.",
     work: JSON.stringify(lines.map((l) => ({ id: l.id, ar: l.ar }))) };
   }
 
