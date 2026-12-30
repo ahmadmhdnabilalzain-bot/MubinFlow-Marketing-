@@ -233,10 +233,10 @@ test('planted: an answer that is not JSON is asked for again',
 test('an answer its reader did not take is not kept: the next run asks '
   + 'again', async (t) => {
   const { ctx } = scratch(t);
-  const bad = deps(list, { intent: () => ({ nothing: true }) });
+  const bad = deps({ intent: () => ({ nothing: true }) });
   assert.equal((await interactionStep(ctx, bad)).ok, false);
   assert.deepEqual(bad.calls.map((c) => c.name), ['intent', 'intent']);
-  const good = deps(list);
+  const good = deps();
   const got = await interactionStep(ctx, good);
   assert.equal(got.ok, true, got.message);
   assert.equal(good.calls[0].name, 'intent');
@@ -245,7 +245,7 @@ test('an answer its reader did not take is not kept: the next run asks '
 test('a ruler or side who gave nothing readable is asked again, never '
   + 'replayed', async (t) => {
   const { ctx } = scratch(t);
-  const mute = deps(list, { review: () => ({ score: 70, adjustments: [{
+  const mute = deps({ review: () => ({ score: 70, adjustments: [{
     what: 'x', where: 'y', rule: 'z' }] }), adjust: (calls) => ({
     ...planOf(), note: `take ${calls.length}` }), rule: () => ({}) });
   assert.equal((await interactionStep(ctx, mute)).ok, false);

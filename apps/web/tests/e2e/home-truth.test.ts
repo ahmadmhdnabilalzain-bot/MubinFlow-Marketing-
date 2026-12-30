@@ -17,6 +17,7 @@ import { marketingFileSiteBar, marketingFinalApproval,
 import { giveList } from
   "../../../../packages/signup/tests/list-kit";
 import { seedBrief, seedNeeds } from "../job-world";
+import { yesAsStored } from "./answer-kit";
 import { deliverSiteZip } from "../../src/server/zip-deliver";
 import { all, chromium, CLIENT, jobWorld, moveOn, save, walk,
   type World } from "./home-truth-kit";
@@ -127,6 +128,8 @@ describe("a walk of the order's states", () => {
     await answers([]);
     // the yes comes after the whole list (LEDGER 5dp)
     await moveOn((k) => seedBrief(k, world.job, world.orderId));
+    // and names the list as it reads back after a reload
+    await moveOn((k) => yesAsStored(k.ports.store, CLIENT, "website"));
     const { en } = await walk(browser, world.job, "unpaid", 3181, log);
     for (const n of ["home", "orders", "job", "waiting", "plan"]) {
       expect(en[n], n).toMatch(/Waiting for (your )?payment/i);

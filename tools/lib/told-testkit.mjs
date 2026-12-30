@@ -9,7 +9,6 @@ import { copyTalk } from './copy-review-talk.mjs';
 import { barTalk } from './film-bar-talk.mjs';
 import { openRows } from './held-rows.mjs';
 import { rowsAt } from './held-roads-testkit.mjs';
-import { entries } from './interaction-index.mjs';
 import { deps, scratch } from './interaction-testkit.mjs';
 import { reviewTalk } from './picture-talk.mjs';
 import { confirmArabic } from './site-arabic-confirm.mjs';
@@ -114,7 +113,7 @@ export function copyReviewRoad() {
 
 export function interactionRoad(t) {
   const { ctx } = scratch(t);
-  const d = deps(entries(), { review: () => ({ score: 70, adjustments: [
+  const d = deps({ review: () => ({ score: 70, adjustments: [
     { what: 'x', where: 'y', rule: 'z' }] }), rule: () => ({}) });
   return { job: 'INT-ix', calls: () => d.calls.length,
     rows: () => openRows(ctx.file), run: () => interactionStep(ctx, d) };

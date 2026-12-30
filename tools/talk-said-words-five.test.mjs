@@ -10,7 +10,6 @@ import './lib/ts-load.mjs';
 import { sheetOf } from './lib/document-sheet.mjs';
 import { loopConfig } from './lib/gen-loop-config.mjs';
 import { had } from './lib/had-testkit.mjs';
-import { entries } from './lib/interaction-index.mjs';
 import { deps, scratch } from './lib/interaction-testkit.mjs';
 import { trialOf } from './lib/interaction-trial.mjs';
 import { checkWithModules } from './lib/own-module-step.mjs';
@@ -71,7 +70,7 @@ test('the interaction plan reviewer', async (t) => {
     seat.asked += 1;
     return { score: 95, adjustments: [] };
   };
-  const run = () => interactionStep(kept.ctx, deps(entries(), { review }));
+  const run = () => interactionStep(kept.ctx, deps({ review }));
   assert.deepEqual(await reads(t, seat, run), WOKEN);
 });
 
