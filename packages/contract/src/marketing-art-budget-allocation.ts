@@ -6,9 +6,9 @@ import {
   MarketingPercent,
   MarketingPerson,
   MarketingQuantity,
-  marketingFigureValue,
+  marketingKnownValue,
   marketingKnown,
-  marketingKnownAskedAssumed,
+  marketingKnownAsked,
   marketingOptionalSection,
   marketingOrNotApplicable,
   marketingProse,
@@ -20,10 +20,10 @@ import { marketingRequireProvisional } from "./marketing-assumed-figures";
 
 const Ratio = z.number().min(0);
 
-/** An amount in dirhams: given, assumed (with its basis) or not known
+/** An amount in dirhams: given, or not known
  * (with who gives it). Never an invented figure. */
-const Amount = marketingKnownAskedAssumed(Money);
-const Quantity = marketingKnownAskedAssumed(MarketingQuantity);
+const Amount = marketingKnownAsked(Money);
+const Quantity = marketingKnownAsked(MarketingQuantity);
 type Amt = z.infer<typeof Amount>;
 
 const ClientDecision = z.strictObject({
@@ -43,10 +43,10 @@ const VerdictAsk = marketingSection({
 
 const UnitEconomics = marketingSection({
   priceBasis: z.enum(["ex-vat", "inclusive"]),
-  averageOrder: Amount,
+  averageOrder: marketingKnownAsked(Money),
   vatAdjustment: MarketingPercent.optional(),
   contributionPerOrder: z.strictObject({
-    amount: Amount,
+    amount: marketingKnownAsked(Money),
     arithmetic: marketingProse(1200),
   }),
   breakEvenRoas: Ratio,
@@ -57,7 +57,7 @@ const UnitEconomics = marketingSection({
     perMonth: MarketingMeasure,
     arithmetic: marketingProse(1200),
   }),
-  costCeiling: Amount,
+  costCeiling: marketingKnownAsked(Money),
   canTheBudgetBuyIt: z.strictObject({
     budgetBuys: MarketingMeasure,
     restComesFrom: marketingProse(800),
@@ -92,7 +92,7 @@ const ChannelLine = z.strictObject({
 const cents = (m: string) => Math.round(Number(m) * 100);
 /** Cents of an amount, or undefined when it is not known. */
 const known = (a: Amt): number | undefined => {
-  const v = marketingFigureValue<string>(a as never);
+  const v = marketingKnownValue<string>(a as never);
   return v === undefined ? undefined : cents(v);
 };
 /** The sum of amounts, or undefined when any of them is not known. */
@@ -146,7 +146,7 @@ function checkTotals(a: z.infer<typeof Allocation>, ctx: z.RefinementCtx) {
 }
 
 const Allocation = marketingSection({
-  envelope: Amount,
+  envelope: marketingKnownAsked(Money),
   channelLines: marketingTable(ChannelLine, { min: 1 }),
   ownedChannels: z.strictObject({
     spend: Amount,

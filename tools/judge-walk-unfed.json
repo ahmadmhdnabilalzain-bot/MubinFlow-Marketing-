@@ -37,9 +37,7 @@
  "copy-review-command": "not fed: reads kept files, no seat answer here",
  "copy-review-talk": "not fed: verdict read by a strict shared reader",
  "document-sheet": "reads through document-sheet-talk",
- "gap-handover": "not fed: verdict read by a strict shared reader",
  "gen-loop-session": "not fed: made content, judged afterwards",
- "guide-audit": "not fed: verdict read by a strict shared reader",
  "logo-ports-order": "not fed: reads kept files, no seat answer here",
  "make-concept-run": "not fed: verdict read by a strict shared reader",
  "open-talk": "not a verdict: whole-reply question or nothing",
@@ -47,7 +45,6 @@
  "opening-talk": "not fed: verdict read by a strict shared reader",
  "people-talk": "not fed: verdict read by a strict shared reader",
  "picture-judge": "not fed: verdict read by a strict shared reader",
- "pool-exam-run": "a stand-in exam runner: no verdict",
  "read-back": "not fed: reads kept files, no seat answer here",
  "rich-ask": "not fed: made content, judged afterwards",
  "rule-talks": "not fed: verdict read by a strict shared reader",
@@ -66,7 +63,5 @@
  "talk-seats": "reads through talk-say verdictOf, fed there",
  "talk-shelf": "verdicts through talks; inline it takes words only",
  "talk-unfinished": "reads through talks.haveOf, fed there",
- "usage": "passes a channel on; judges nothing",
- "web-guide": "not fed: made content, judged afterwards",
  "website-interaction": "not fed: verdict read by a strict shared reader"
 }

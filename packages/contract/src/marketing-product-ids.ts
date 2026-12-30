@@ -33,7 +33,7 @@ export function marketingKindsWithoutCatalogue(
 /** A platform the module reaches through its own connector. */
 export const MarketingPlatformId = z.enum([
   "instagram", "facebook", "tiktok", "x", "youtube", "linkedin",
-  "snapchat", "google-business-profile", "threads", "pinterest",
+  "snapchat", "google-business-profile", "threads",
   "meta-ads", "tiktok-ads",
   "google-ads", "linkedin-ads", "snapchat-ads", "x-ads", "reddit-ads",
   "google-analytics", "search-console", "tag-manager",

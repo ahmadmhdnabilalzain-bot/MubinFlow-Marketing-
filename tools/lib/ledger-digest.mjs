@@ -145,10 +145,10 @@ export function ruleInputs(root) {
 /** The generated text of docs/ledger/rules-in-force.md. */
 export function digestOf(text, inputs = {}) {
   const out = ["# Rules in force: the owner's ledger, one entry each", "",
-    "Generated from LEDGER.md by tools/build-pool.mjs; never edited by",
+    "Generated from LEDGER.md by tools/rules-digest.mjs; never edited by",
     "hand. Each entry: id, title, then the whole rule. What a later entry",
     "replaced is left out. The full entry is in LEDGER.md",
-    "(`node tools/pool.mjs read LEDGER.md`).", "",
+    "(search it for the id).", "",
     ...RULE_ORDER.flatMap((t) => wrap(t)), ""];
   for (const r of ledgerRows(text)) {
     const line = inForce(r, inputs);

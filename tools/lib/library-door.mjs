@@ -3,6 +3,7 @@
 // were generated, the creative director passed it and the owner said
 // yes. The counts of the day the door was built are the most that may
 // stand without such a record, so no hand-made design adds to them.
+import { jobHome } from './job-home.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -15,8 +16,10 @@ const REVIEWER = 'creative-director';
 
 /** The calls of a job by their id, from its own usage file. */
 export function callsOf(root, job) {
-  const f = path.join(root, 'jobs/internal', job, 'usage.jsonl');
-  if (!/^[\w-]+$/.test(job ?? '') || !fs.existsSync(f)) return new Map();
+  if (!/^[\w-]+$/.test(job ?? '')) return new Map();
+  const dir = jobHome(path.join(root, 'jobs'), job);
+  const f = path.join(dir, 'usage.jsonl');
+  if (!fs.existsSync(f)) return new Map();
   return new Map(fs.readFileSync(f, 'utf8').split('\n').filter(Boolean)
     .map((l) => JSON.parse(l)).map((r) => [r.callId, r]));
 }

@@ -5,15 +5,15 @@ Part 3 of 7.
 #### `run-ab-tests-in-test-reserve`
 Run A/B tests inside the test reserve
 Agent: ppc-specialist. Kind: paid. In product: yes.
-Cells: level 0 person, level 1 standing, level 2 standing.
-Standing release: budget-and-bid-limits.
+Cells: level 0 person, level 1 person, level 2 person.
+Standing release: none.
 Person: client.
 
 #### `launch-or-unpause-campaign`
 Launch or unpause a campaign
 Agent: ppc-specialist. Kind: paid. In product: yes.
-Cells: level 0 person, level 1 person, level 2 standing.
-Standing release: released-paid-plan.
+Cells: level 0 person, level 1 person, level 2 person.
+Standing release: none.
 Person: client.
 
 #### `auto-create-ads-or-targeting`
@@ -128,7 +128,7 @@ Person: client.
 ## Standing releases
 
 A standing release with no base document is created only by the named person's
-own grant, never by the plan screen.
+own grant or a setting.
 
 #### `released-content-calendar`
 Released content calendar.
@@ -148,26 +148,6 @@ Agent: social-media-manager. In product: yes.
 Based on: community-rules. From level 1.
 Must state: reply classes, moderation classes, platforms, limits, owner, end
 date.
-
-#### `budget-and-bid-limits`
-Budget and bid limits.
-Agent: ppc-specialist. In product: yes.
-Based on: budget-allocation. From level 1.
-Must state: budget limits, bid limits, test reserve, platforms, campaigns,
-owner, end date.
-
-#### `budget-move-limits`
-Budget move limits.
-Agent: performance-lead. In product: yes.
-Based on: budget-allocation. From level 1.
-Must state: channels, platforms, campaigns, step size, envelope, owner, end
-date.
-
-#### `released-paid-plan`
-Released paid plan.
-Agent: ppc-specialist. In product: yes.
-Based on: paid-media-plan. From level 2.
-Must state: platforms, campaigns, limits, owner, end date.
 
 #### `routine-client-updates`
 Routine client updates.
@@ -283,4 +263,24 @@ Person: no-one (the product never does it, whoever asks).
 
 #### `launch-edit-or-publish-by-strategist`
 Launch or edit campaigns, spend or publish (strategy role)
+Person: client.
+
+#### `message-customers-or-rivals`
+Message customers or rivals unreleased
+Person: client.
+
+#### `move-a-target-silently`
+Move a target silently
+Person: client.
+
+#### `publish-load-or-send-copy`
+Publish, load or send copy
+Person: client.
+
+#### `edit-a-live-site-itself`
+Edit a live site itself
+Person: client.
+
+#### `alter-a-post-after-sign-off`
+Alter a signed-off post in place, with no new signed version
 Person: client.

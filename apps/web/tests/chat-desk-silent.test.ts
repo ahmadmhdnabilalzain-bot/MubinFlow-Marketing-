@@ -57,8 +57,6 @@ async function world(fault: () => Error, single = false) {
     asks: () => asks, silent: (n: number) => { down = n; } };
 }
 
-const HELD = "agent Thank you, I hav";
-
 describe("a silent seat at the desk", () => {
   it("is asked on the quiet clock, never by the short tries",
     async () => {
@@ -87,7 +85,7 @@ describe("a silent seat at the desk", () => {
       await w.post("m1", "We sell cakes");
       await w.post("m2", "And bread");
       await w.after(10 * MIN);
-      expect(await w.said()).toEqual(["client We sell cakes", HELD,
+      expect(await w.said()).toEqual(["client We sell cakes",
         "client And bread", "agent real answer 2"]);
       expect(await w.view()).toMatchObject({ busy: false });
       expect(w.team).toEqual([]);
@@ -104,18 +102,20 @@ describe("a silent seat at the desk", () => {
     expect(await w.view()).toMatchObject({ busy: false });
   });
 
-  it("a client who writes again is shown a sign, each time", async () => {
+  it("shows each new message is in, and no retry does", async () => {
     const w = await world(() => noAnswer("quiet"));
-    w.silent(9);
+    w.silent(20);
+    const one = ["still-working"];
     await w.post("m1", "We sell cakes");
+    expect(await w.lines()).toEqual(one);
     for (const ms of [10, 50, 360]) await w.after(ms * MIN);
-    expect(await w.lines()).toEqual([]); // the chat's held line is there
+    expect(await w.lines()).toEqual(one);
     await w.post("m2", "Hello?");
-    expect(await w.lines()).toEqual(["still-working"]);
+    expect(await w.lines()).toEqual([...one, ...one]);
     await w.after(6 * 60 * MIN);
-    expect(await w.lines()).toEqual(["still-working"]);
+    expect(await w.lines()).toEqual([...one, ...one]);
     await w.post("m3", "Still there?");
-    expect(await w.lines()).toEqual(["still-working", "still-working"]);
+    expect(await w.lines()).toEqual([...one, ...one, ...one]);
   });
 
   it("one reply at a time: a sign, and no asking off the clock",
@@ -124,7 +124,8 @@ describe("a silent seat at the desk", () => {
       w.silent(9);
       await w.post("m1", "We sell cakes");
       await w.post("m2", "Hello?");
-      expect(await w.lines()).toEqual(["still-working"]);
+      expect(await w.lines()).toEqual(["still-working",
+        "still-working"]);
       const asked = w.asks();
       for (let i = 0; i < 4; i++) await w.after(5_000);
       expect(w.asks()).toBe(asked);

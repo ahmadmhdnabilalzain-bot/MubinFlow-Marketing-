@@ -48,7 +48,9 @@ describe("the manager's ruling on a click cap", () => {
       a: { flag: string; question: string }) => {
       on.push([a.flag, marketingModelNow("seat") !== "seat"]);
       return { yes: a.flag === "stands"
-        || a.question.startsWith("The manager"), words: "So be it." };
+        || a.question.startsWith("The manager"),
+      // a ruling is not a side's own words said back
+      words: a.flag === "stands" ? "It stands: go on." : "So be it." };
     };
     await confirmCaps({ client: C, order: ORDER, at: at(1), e: r.e,
       cfg: { form: { goal: "visits", emirates: [], languages: ["en"] } },

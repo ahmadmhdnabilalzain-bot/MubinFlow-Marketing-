@@ -62,7 +62,6 @@ const TOOLS: Record<string, [number, string]> = {
     [2, "drafted and mended prompts; the reading of the set"],
   "tools/lib/read-back-talk.mjs":
     [1, "the page of the brief; the account manager takes it"],
-  "tools/lib/recipe-check.mjs": [1, "no seat: source code"],
   "tools/lib/reference-consumers.mjs": [1, "no seat: source code"],
   "tools/lib/site-build/design.mjs":
     [1, "the design system; the site review judges it"],
@@ -87,11 +86,7 @@ const TOOLS: Record<string, [number, string]> = {
     [1, "where the screens are; the piece review"],
   "tools/lib/strategy-statements.mjs":
     [1, "statements; the statement gates and review"],
-  "tools/lib/studies-choice.mjs":
-    [1, "website studies; the studies gates and the director"],
   "tools/lib/ui-bans-css.mjs": [2, "no seat: a stylesheet"],
-  "tools/lib/web-guide.mjs":
-    [2, "a guide in fixed fields; code checks each field"],
   "tools/lib/website-interaction.mjs":
     [1, "the interaction build; its review seat"],
   "tools/lib/website-motion-film.mjs":
@@ -107,14 +102,11 @@ const MADE: Record<string, [number, string]> = {
   ...TOOLS,
   "packages/host-prod/src/ads-bidder.ts": [1, "the cap-seat colleague"],
   "packages/host-prod/src/ads-maker.ts": [1, "the blind panel reader"],
-  "packages/host-prod/src/read-back-talk.ts": [1, "the checker"],
   "packages/host-prod/src/search-doors.ts": [1, "the senior approver"],
   "packages/marketing/src/marketing/services/council-fields.ts":
     [1, "the round's review and the bench judge"],
   "packages/marketing/src/marketing/services/council-prompts.ts":
     [1, "the chair's review, the distinct judge and the bench"],
-  "packages/marketing/src/marketing/services/floor-guide-prompts.ts":
-    [1, "the guide checker"],
   "packages/viewer-av/src/report.ts": [1, "the beat gate reads the film"],
   "packages/worker-service/src/watch-after-hook.ts":
     [1, "the watching account manager"],
@@ -126,13 +118,10 @@ const MADE: Record<string, [number, string]> = {
 /** Calls of the named readers built on them, by file. */
 const CALLS: [string, string, number][] = [
   ["packages/host-prod/src/search-doors.ts", "replyOf", 1],
-  ["packages/host-prod/src/read-back-talk.ts", "pageOf", 1],
   ["packages/marketing/src/marketing/services/council-prompts.ts",
     "jsonOf", 2],
   ["packages/marketing/src/marketing/services/council-round.ts",
     "jsonOf", 2],
-  ["packages/marketing/src/marketing/services/floor-guide-prompts.ts",
-    "floorJson", 4],
   ["packages/viewer-av/src/describe.ts", "objectIn", 1],
 ];
 

@@ -21,6 +21,8 @@ import {
 import { marketingSupportLine } from "./support-asked";
 import { marketingHeldAlarm } from "./talks-held";
 import { marketingWatchSend } from "./intake-watch-sent";
+import { marketingRoadAgain, marketingRoadNote }
+  from "./intake-road-again";
 
 const PASSER = "account-manager";
 const WAITED = "The chat was handed to a person and the client still "
@@ -58,8 +60,9 @@ async function put(env: Env, c: Chat, road: Road, said?: string) {
 /** Two drafts and the client may be giving up: the chat's one row says
  * so and names the ways on. Said from what is stored, every pass. */
 async function givingUp(env: Env, client: string, name: string,
-  order: string) {
-  const figures = `${name}: the client may be giving up. Answer with words `
+  order: string, note = "") {
+  const figures = `${name}: the client may be giving up${note}. `
+    + 'Answer with words '
     + 'or reply {"do":"change"} for one new round; {"do":"own-reply"} with '
     + 'both languages to send your own; {"do":"no-answer-needed"} or '
     + '{"do":"do-not-send"} to end it';
@@ -177,7 +180,8 @@ async function step(env: Env, ports: MarketingWatchAfter, c: Chat,
     // a client who may be giving up is a refusal too
     await tried(env, c, true, false, !v.ok || v.lost, v.lost);
     if (v.lost && (c.st.safeRoad!.late?.noes ?? 0) >= 2) {
-      await givingUp(env, c.st.client, name, c.st.order);
+      await givingUp(env, c.st.client, name, c.st.order,
+        marketingRoadNote(c.st));
     }
     return false;
   }
@@ -218,7 +222,9 @@ export async function marketingWatchLate(env: Env,
     const late = st.safeRoad!.late;
     let said: string | undefined;
     if ((late?.noes ?? 0) >= 2) {
-      if (late!.lost) await givingUp(env, client, name, st.order);
+      if (late!.lost) {
+        await givingUp(env, client, name, st.order, marketingRoadNote(st));
+      }
       const since = late!.tries.at(-1)!;
       said = (await rowsOf(env, client, name)).flatMap((x) =>
         x.record.noted ?? []).filter((n) => n.at > since).at(-1)?.words;
@@ -229,7 +235,8 @@ export async function marketingWatchLate(env: Env,
       if (!opened.ok) { out.failed += 1; continue; }
     }
     const told = await row(env, client, name, name,
-      "a chat handed to a person still waits", st.order);
+      `a chat handed to a person still waits${marketingRoadNote(st)}`,
+      st.order);
     try {
       if (!told) throw new Error(`nobody was told of ${name}`);
       if (await step(env, ports, c, name, said)) out.acted += 1;
@@ -247,4 +254,5 @@ export async function marketingWatchLate(env: Env,
       await tried(env, c, false, true);
     }
   }
+  await marketingRoadAgain(env, client, out);
 }

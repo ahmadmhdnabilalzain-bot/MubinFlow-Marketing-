@@ -4,6 +4,8 @@
 // is not wired: a request said back is kept until the client confirms
 // it, a confirmed one is one of the order's two rounds, a request
 // outside the levers opens none, and an order with no scene is told so.
+import { createCited } from
+  "../../../packages/marketing/tests/marketing/services/inputs-kit";
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -28,7 +30,7 @@ beforeAll(async () => {
   // the delivered build the chat moves a scene of
   const f = loadFixture("website-build");
   const { release: _r, ...base } = f["envelope"] as { release?: unknown };
-  const put = await w.kit.ports.store.create(CLIENT, "document", {
+  const put = await createCited(w.kit.ports.store, CLIENT, {
     client: CLIENT, jobNumber: w.job, envelope: { ...base, client: CLIENT,
       version: 40, status: "signed-off", signOff: {
         by: "operations-manager", date: "2027-07-01" } },
@@ -60,6 +62,21 @@ const rounds = async () => {
 };
 
 describe("the scene chat on the job page", () => {
+  it("keeps words past the guard whole, in numbered parts", async () => {
+    const past = "slower ".repeat(20_000).trim();
+    // a question back opens no request, so no round is left open
+    const turn = { kind: "outside" as const,
+      say: "Which part feels busy to you?" };
+    script([turn, turn]);
+    const r = await say(past);
+    expect(r.ok, JSON.stringify(r)).toBe(true);
+    const g = await w.kit.ports.store.get(CLIENT, "scene-chat", w.job);
+    const mine = (g.ok ? g.record.turns : [])
+      .filter((t) => t.from === "client");
+    expect(mine[0]!.text).toMatch(/^\[part 1 of \d+\] /);
+    expect(mine.map((t) => t.text.replace(/^\[[^\]]*\] /, "")).join("")
+      .replace(/\s+/g, "")).toBe(past.replace(/\s+/g, ""));
+  });
   it("says a change back, keeps it, and records one round on confirm",
     async () => {
       script([{ kind: "scene", changes: { scrollRate: 0.4 },

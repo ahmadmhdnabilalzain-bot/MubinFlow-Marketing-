@@ -8,8 +8,6 @@ import { marketingModelNow } from "@payroll/contract/ruling";
 import { messageOf, runUnits, systemWith }
   from "../../../tools/lib/prompt-cache.mjs";
 import { gatedCommand } from "../../../tools/lib/usage.mjs";
-import { guideless } from "../../../tools/lib/guideless.mjs";
-import { barless } from "../../../tools/lib/sector-bar-door.mjs";
 import { leadCache } from "../../../tools/lib/cache-lead.mjs";
 import { OUTSIDER } from "../../../tools/lib/outsider-door.mjs";
 import { sdkSession } from "./sdk-session";
@@ -20,7 +18,7 @@ import type { ModelSession } from "./types";
  * the step's guides, the call's own system, then the pack list. */
 export const knowledgeSystem = (system: string,
   k: { prefix: string; tail: string; order?: string; guides?: string;
-    barBlock?: string; stepGuides?: boolean;
+    stepGuides?: boolean;
     passageBlock?: string }): string => systemWith(k, system);
 
 /** The call's own message with this task's passages in front. */
@@ -42,19 +40,13 @@ export function doorSession(inner: ModelSession,
       estimateUsd: priced(marketingModelNow(spec.model ?? r.model),
         spec.estimateUsd),
       actions: spec.actions }, async (k) => {
-      // the sector bar's point lines are taken off the messages (5af)
-      const said: string[] = [];
       const system = knowledgeSystem(r.system, k);
       const model = marketingModelNow(spec.model ?? r.model);
       end = await leadCache([k.prefix, system], model, (started) =>
-        barless(guideless(inner), said).run({ ...r, model, system, started,
+        inner.run({ ...r, model, system, started,
           first: knowledgeMessage(r.first, k) }));
       // `images`: the pictures the call carried (fix-seat-sees)
-      // `wrote`: a loop seat's work is in its tool inputs, not its answer
-      const { followed, wrote } = end as { followed?: string;
-        wrote?: string };
-      return { costUsd: end.costMicros / 1e6, followed, wrote,
-        barSaid: said.join("\n"),
+      return { costUsd: end.costMicros / 1e6,
         units: { ...runUnits(end.usage),
         images: r.firstImages?.length ?? 0 } };
     });

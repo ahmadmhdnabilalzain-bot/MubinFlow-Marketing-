@@ -41,7 +41,7 @@ function openOrder(name, change = {}, noRead = false) {
 /** A member that answers each round from its prompt, as a model would. */
 function member(id, vendor, bench = 'council') {
   const pick = (p, re) => [...p.matchAll(re)].map((m) => m[1]);
-  return { id, vendor, model: `${id}-model`, readsPacks: false,
+  return { id, vendor, model: `${id}-model`, 
     async ask(a) {
       const p = a.prompt;
       const logo = /logo file: (\S+)/.exec(p)?.[1];
@@ -53,7 +53,7 @@ function member(id, vendor, bench = 'council') {
       }
       if (a.phase === 'brainstorm') {
         return out({ sector: 's', attractive: 'a', extraValue: 'v',
-          core: /website knowledge core, id (\w{16})/.exec(p)?.[1] });
+          core: /owner's rules, id (\w{16})/.exec(p)?.[1] });
       }
       if (a.phase === 'draft') {
         return out({ concepts: [1, 2].map((n) => concept(id, n, logo,
@@ -84,7 +84,7 @@ const given = (p) => /in this\s+order: ([S0-9, ]+)\./.exec(p)?.[1]
   .split(', ') ?? [];
 
 function concept(id, n, logo, cols, statement, p) {
-  const ruleId = /### ([A-Z]\d+)\./.exec(p)?.[1] ?? 'L1';
+  const ruleId = /Item ids you may cite: ([^\s.]+)/.exec(p)?.[1];
   return { headline: `H ${id} ${n}`, message: `Msg ${id}${n}x ${id}${n}y`,
     leadBelief: `Bel ${id}${n}x ${id}${n}y`,
     centralIdea: `Ide ${id}${n}x ${id}${n}y`,

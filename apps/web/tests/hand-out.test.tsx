@@ -1,5 +1,7 @@
 // One door for kept files (server/release-ref.ts handOut): what an unpaid
 // order made leaves by no road, and no new road can read a file past it.
+import { createCited }
+  from "../../../packages/marketing/tests/marketing/services/inputs-kit";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
@@ -39,7 +41,8 @@ beforeAll(async () => {
   const cal = loadFixture("content-calendar");
   const { release: _r, ...env } = cal["envelope"] as { release?: unknown };
   const s = w.kit.ports.store;
-  await s.create(CLIENT, "document", { client: CLIENT, jobNumber: w.job,
+  await createCited(s, CLIENT,
+      { client: CLIENT, jobNumber: w.job,
     period: "2026-12-01-31d", envelope: { ...env, client: CLIENT,
       version: 2, status: "released", release: { level: 0,
         by: "operations-manager", date: "2027-07-02" } },

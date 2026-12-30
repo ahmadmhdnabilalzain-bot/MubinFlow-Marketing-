@@ -34,11 +34,6 @@ const node = () => loadServer<typeof Node>("social-view-node.ts");
 export const serviceMessages = async (client: string,
   records?: ServiceRecords) =>
   (await node()).serviceMessages(client, records);
-export const waitingReadBack = async (client: string,
-  records?: ServiceRecords) =>
-  (await node()).waitingReadBack(client, records);
-export const replyReadBack = async (...a: Parameters<
-  typeof Node.replyReadBack>) => (await node()).replyReadBack(...a);
 export const socialDelivery = async (client: string, order: string) =>
   (await node()).socialDelivery(client, order);
 export const logoDelivery = async (client: string, order: string) =>
@@ -174,8 +169,11 @@ export async function chooseDirection(seat: Seat, client: string,
   if (!r?.direction || r.direction.chosen) return no("not-waiting",
     "there is no idea waiting for you");
   if (!text.trim()) return no("empty", "say what you would rather");
+  if (tooLong(text)) {
+    return no("too-long", "shorten the words and send them again");
+  }
   await (await node()).fileAct(client, order, { piece: "direction",
-    kind: "direction", text: text.trim().slice(0, 300) },
+    kind: "direction", text: text.trim() },
   new Date().toISOString());
   return yes(true);
 }
@@ -206,16 +204,14 @@ export async function actOn(seat: Seat, client: string, order: string,
     return no("empty", "say what to change");
   }
   if (a.kind === "script-edit" && a.text.trim().length > SCRIPT_TEXT_MAX) {
-    return no("too-long", "the script is too long: shorten it and send it "
-      + "again");
+    return no("too-long", "the script is too long: send it as a file or "
+      + "in two messages");
   }
-  if (a.kind !== "script-edit" && "text" in a && tooLong(a.text, "other")) {
-    return no("too-long", "the words are too long: shorten them and send "
-      + "them again");
+  if (a.kind !== "script-edit" && "text" in a && tooLong(a.text)) {
+    return no("too-long", "the words are too long: send them as a file "
+      + "or in two messages");
   }
-  const text = !("text" in a) ? ""
-    : a.kind === "script-edit" ? a.text.trim()
-      : a.text.trim();
+  const text = "text" in a ? a.text.trim() : "";
   await (await node()).fileAct(client, order, "text" in a
     ? { piece, kind: a.kind, text } : { piece, kind: a.kind },
   new Date().toISOString());

@@ -19,7 +19,7 @@ const { marketingTalkJudged } = await import(
 
 async function taken() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'taken-'));
-  const dir = path.join(root, 'INT-x');
+  const dir = path.join(root, 'internal', 'INT-x');
   fs.mkdirSync(path.join(dir, 'verdicts'), { recursive: true });
   const out = path.join(dir, 'verdicts', 'verdict.json');
   fs.writeFileSync(out, JSON.stringify({ talk: { id: 'f1' },

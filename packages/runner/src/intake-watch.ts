@@ -88,21 +88,17 @@ function reading<I extends { client: string }>(
   };
   return async (input: I) => {
     const first = asData(what, JSON.stringify(input, null, 1));
-    const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(),
-      cfg.limits.maxSeconds * 1000);
-    try {
-      // the one tool hands the answer in, so the answer is kept
-      const got = await keptAnswer({ client: input.client, seat: "watch",
-        rules, first },
-        () => ask(first, ctl.signal),
-        (x) => Reading.safeParse(x).success);
-      const p = Reading.safeParse(got);
-      if (!p.success) {
-        stats.failed += 1;
-        throw new Error(`the watcher gave no reading (${why})`);
-      }
-      return p.data;
-    } finally { clearTimeout(timer); }
+    // the one tool hands the answer in, so the answer is kept; no time
+    // limit ends a talk, and silence is the session's to hear
+    const got = await keptAnswer({ client: input.client, seat: "watch",
+      rules, first },
+      () => ask(first, new AbortController().signal),
+      (x) => Reading.safeParse(x).success);
+    const p = Reading.safeParse(got);
+    if (!p.success) {
+      stats.failed += 1;
+      throw new Error(`the watcher gave no reading (${why})`);
+    }
+    return p.data;
   };
 }

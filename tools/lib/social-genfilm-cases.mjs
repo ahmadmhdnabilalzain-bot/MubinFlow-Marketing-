@@ -4,6 +4,8 @@
 // generated film: the writer's ask is vetted, the plate is made, the
 // film's door is called with the writer's props, the film record is on
 // the piece, the seat reads the measures, the zip carries the film.
+import { standInBriefSeats }
+  from './social-video-brief-standin.mjs';
 import { SEAT_YES } from './seat-yes.mjs';
 import { standInArabic } from './social-arabic.mjs';
 import fs from 'node:fs';
@@ -25,7 +27,7 @@ const brief = async () => ({ languages: ['en'], business: 'K',
 
 function rig(name, writes, fix) {
   const log = { calls: [], repairs: [], seat: [], picture: [] };
-  const agents = { write: async () => writes,
+  const agents = { ...standInBriefSeats, write: async () => writes,
     repair: async (_b, p, reasons) => { log.repairs.push(reasons);
       return fix ? fix(p) : p; },
     seat: async (_b, _p, _who, film) => { log.seat.push(film);
@@ -79,7 +81,8 @@ const AT = '2026-12-21T08:00:00Z';
 { // 4. a film that could not be made is recorded; the order goes on
   const bad = { genPorts: async () => ({ ...fakePorts([]),
     shot: async () => { throw new Error('fal refused the shot'); } }) };
-  const agents = { write: async () => [reel('2026-12-25', SPOKEN)],
+  const agents = { ...standInBriefSeats,
+    write: async () => [reel('2026-12-25', SPOKEN)],
     repair: async (_b, p) => p,
     seat: async () => SEAT_YES,
     revise: async (_b, p) => p };
@@ -118,7 +121,7 @@ const AT = '2026-12-21T08:00:00Z';
     height: 1920 }),
   face: async () => ({ verdict: n === 1 ? 'fail' : 'pass', shots: [] }) };
   const seams = socialSeams({ arabicGate: standInArabic,
-  agents: { write: async () => [reel(
+  agents: { ...standInBriefSeats, write: async () => [reel(
     '2026-12-25', { ...SPOKEN, retry: true })], repair: async (_b, p) => p,
   seat: async (_b, _p, _w, film) => { r.log.seat.push(film);
     return SEAT_YES; }, revise: async (_b, p) => p },
@@ -148,7 +151,7 @@ const AT = '2026-12-21T08:00:00Z';
     bytes: Buffer.from('mp3'), costUsd: 0.0025 }),
   mix: async () => {} };
   const seams = socialSeams({ arabicGate: standInArabic,
-  agents: { write: async () => [reel7],
+  agents: { ...standInBriefSeats, write: async () => [reel7],
     repair: async (_b, p) => p, seat: async (_b, _p, _w, film) => {
       r.log.seat.push(film); return SEAT_YES; },
     revise: async (_b, p) => p }, pictures: async () => ({ bytes:
@@ -170,7 +173,7 @@ const AT = '2026-12-21T08:00:00Z';
   const doors = { ...fakePorts(r.log.calls), madeRecord, readAt:
     '2026-12-18', secrets: () => ['K Bakery Private'] };
   const seams = socialSeams({ arabicGate: standInArabic,
-  agents: { write: async () => [reel(
+  agents: { ...standInBriefSeats, write: async () => [reel(
     '2026-12-25', SPOKEN)], repair: async (_b, p) => p,
     seat: async () => SEAT_YES,
     revise: async (_b, p) => p }, pictures: async () => ({
@@ -203,7 +206,7 @@ async function inZip(z) {
   const mg = await src('index.ts');
   const r = rig('look', [reel('2026-12-25', SPOKEN)]);
   r.seams = socialSeams({ arabicGate: standInArabic,
-  agents: { write: async () => [reel('2026-12-25',
+  agents: { ...standInBriefSeats, write: async () => [reel('2026-12-25',
     SPOKEN)], repair: async (_b, p) => p,
     seat: async () => SEAT_YES,
   revise: async (_b, p) => p }, pictures: async () => ({
@@ -283,7 +286,7 @@ async function inZip(z) {
   const secs = async (f) => (f.endsWith('-s1.mp4') ? 4 : f.endsWith(
     '-s2.mp4') ? 7 : 3);
   const seams = socialSeams({ arabicGate: standInArabic,
-  agents: { write: async () => [reel(
+  agents: { ...standInBriefSeats, write: async () => [reel(
     '2026-12-25', film)], repair: async (_b, p) => p,
     seat: async () => SEAT_YES,
     revise: async (_b, p) => p }, pictures: async () => ({

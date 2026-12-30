@@ -131,11 +131,7 @@ fs.writeFileSync(path.join(out, 'usage.jsonl'),
 const door = usage.find((u) => u.pool?.segments?.length);
 const segs = door?.pool.segments.map((g) => `${g.id}@${g.sha.slice(0, 8)}`)
   ?? [];
-const inRules = fs.readFileSync(path.join(repo, 'pool/social-content/rules'
-  + '/skills/social-design/SKILL.md'), 'utf8').includes(
-  '# Social design options');
-say(`door: the writer's call carried the segments ${segs.join(', ')}; the `
-  + `rules segment holds "Social design options": ${inRules}`);
+say(`door: the writer's call carried the segments ${segs.join(', ')}`);
 const total = usage.filter((u) => u.outcome === 'ok')
   .reduce((n, u) => n + Number(u.costUsd || 0), 0);
 say(`usage lines ${usage.length}; metered USD ${total.toFixed(4)}`);

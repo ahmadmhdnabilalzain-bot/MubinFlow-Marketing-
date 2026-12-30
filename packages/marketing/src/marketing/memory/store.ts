@@ -4,6 +4,7 @@
 // holds another's calls. A transaction has a time limit, a handle is
 // dead after its transaction, and a step that calls the outer store
 // is refused rather than left to wait on itself.
+import type { MarketingOrderYes } from "../ports/built-from-rule";
 import { AsyncLocalStorage } from "node:async_hooks";
 import { MarketingClientId } from "@payroll/contract";
 import {
@@ -24,6 +25,8 @@ export type MarketingStoreOptions = {
   /** True while a journal is played again: those writes were accepted
    * when they were made, so the rules on new talks do not judge them. */
   replaying?: () => boolean;
+  /** For an order given as a file: the yes to its brief, or null. */
+  orderYes?: () => MarketingOrderYes | null;
 };
 
 const systemClock: MarketingClock = {
@@ -59,7 +62,7 @@ export function marketingMemoryStore(
     return run;
   };
   const plain = marketingStoreOps(data, undefined, undefined,
-    options.replaying);
+    options.replaying, options.orderYes);
   const wrapped = Object.fromEntries(Object.entries(plain).map(
     ([name, op]) => [name, (client: unknown, ...a: unknown[]) =>
       locked(client, () => (op as (...x: unknown[]) => Promise<unknown>)(
@@ -78,7 +81,7 @@ export function marketingMemoryStore(
         const work: MarketingClientData = structuredClone(data(client));
         let open = true;
         const tx = marketingStoreOps(() => work, client, () => open,
-          options.replaying);
+          options.replaying, options.orderYes);
         const timer = { id: undefined as ReturnType<typeof setTimeout>
           | undefined };
         const clock = new Promise<typeof TIMED_OUT>((res) => {

@@ -80,7 +80,7 @@ const line = (description: string, kind = "content") => ({ kind,
 const order = { id: "o-1", tier: "standard",
   period: { start: "2026-12-20", end: "2027-02-02", days: 45 },
   state: "paid", lines: [line("picture post on instagram")],
-  netFils: 48_000, grossFils: 48_000, creditFils: 0 };
+  netFils: 48_000, grossFils: 48_000 };
 const tier = { tier: "standard", lines: [line("reel on tiktok, 15 seconds"),
   line("SEO and GEO", "service")], netFils: 96_000,
 grossFils: 96_000 };
@@ -213,7 +213,7 @@ const screens: Record<string, () => Promise<unknown>> = {
 };
 // brand names, money codes and the sample data the mocks hold
 const DATA = ["MubinFlow", "Cloudflare", "GoDaddy", "WhatsApp", "Instagram",
-  "TikTok", "YouTube", "Facebook", "LinkedIn", "Snapchat", "Pinterest",
+  "TikTok", "YouTube", "Facebook", "LinkedIn", "Snapchat",
   "Reddit",
   "Google", "WordPress", "Shopify", "Threads", "Zernio", "AED", "SEO",
   "GEO", "PDF", "Recommendation", "Three options.", "What do you sell?",

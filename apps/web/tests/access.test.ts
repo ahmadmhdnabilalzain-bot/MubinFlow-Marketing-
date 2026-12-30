@@ -1,5 +1,15 @@
 import { describe, expect, it } from "vitest";
+import { MarketingArtifactId } from "@payroll/contract";
 import { INTERNAL_ARTIFACTS, mayLook, mayRead } from "../src/server/access";
+
+const SHOWN_TO_A_CLIENT = [
+  "access-checklist", "agency-recommendation", "arabic-brand-sheet",
+  "brand-guidelines", "budget-allocation", "campaign-build", "client-brief",
+  "community-rules", "content-calendar", "copy-deliverable",
+  "creative-direction", "design-deliverable", "logo-routes",
+  "marketing-strategy", "onboarding-pack", "paid-media-plan",
+  "request-routing", "video-deliverable",
+];
 
 describe("who may read which document", () => {
   it("shows the operator everything", () => {
@@ -20,6 +30,11 @@ describe("who may read which document", () => {
     expect(mayRead("client", "client-brief")).toBe(true);
     expect(mayRead("client", "agency-recommendation")).toBe(true);
     expect(mayRead("client", "assessment-social")).toBe(false);
+  });
+  it("shows a client exactly these documents (LEDGER 5dw)", () => {
+    const seen = MarketingArtifactId.options
+      .filter((a) => mayRead("client", a)).sort();
+    expect(seen).toEqual(SHOWN_TO_A_CLIENT);
   });
   it("keeps a rival's page for the operator", () => {
     expect(mayLook("client", "Some Rival")).toBe(false);

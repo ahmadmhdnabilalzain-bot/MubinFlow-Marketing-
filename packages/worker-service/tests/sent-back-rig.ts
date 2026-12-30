@@ -1,6 +1,8 @@
 // A stand-in month run by the real service: the client's plan is waiting
 // for them, one post is asked of them, and every prompt given to a
 // model seat is kept.
+import { createCited }
+  from "../../marketing/tests/marketing/services/inputs-kit";
 import { randomUUID } from "node:crypto";
 import { marketingIsPieceDocument } from "@payroll/engine/marketing";
 import {
@@ -10,6 +12,8 @@ import {
 import { drive } from "@payroll/marketing-pilot";
 import { planned } from
   "../../marketing/tests/marketing/services/w1-kit";
+import { paidOrder } from
+  "../../marketing/tests/marketing/services/paid-kit";
 import {
   document, peopleRig,
 } from "../../marketing/tests/marketing/services/people-kit";
@@ -33,7 +37,8 @@ async function madePost() {
   const S = r.host.ports.store;
   const put = async (name: string, more: object, key?: string) => {
     const d: any = document(name, r.client, more);
-    await S.create(r.client, "document", { ...d, key: key ?? d.key });
+    await createCited(S, r.client,
+      { ...d, key: key ?? d.key } as never);
   };
   await put("content-calendar", { status: "released", clientApproval: {
     name: "Sam Owner", role: "founder", date: "2026-12-05",
@@ -98,6 +103,9 @@ export async function month(makers: Makers = { does: "submit" }) {
   const seeded = await seedClient(p, d([]));
   if (!seeded.ok) throw new Error(seeded.message);
   await planned({ ports: p.ports } as never);
+  // the rounds of changes come with the package of the paid order (5dr)
+  await paidOrder({ client: CLIENT, host: { ports: p.ports } } as never,
+    { package: 1 });
   let have: any = [];
   for (let i = 0; i < 14; i += 1) {
     const stop = await drive(p, d(have));

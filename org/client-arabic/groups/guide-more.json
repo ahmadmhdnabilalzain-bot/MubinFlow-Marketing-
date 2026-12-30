@@ -1,0 +1,90 @@
+{
+  "en": {
+    "yours_h": "Your host",
+    "yours": [
+      "You told us your website is hosted with {host}. Start with the ",
+      "section \"{section}\". Every other host is further down."
+    ],
+    "yours_unknown": [
+      "You told us your website is hosted with {host}. This guide has no ",
+      "section of its own for it, so start with \"{section}\"."
+    ],
+    "none_yet": [
+      "You told us you have no host yet. Choose one below. Each section ",
+      "says how to put your website on it."
+    ],
+    "has_site": [
+      "You have a website now. Before you replace it, read \"{section}\" and ",
+      "keep a copy of what is there."
+    ],
+    "no_site": [
+      "You do not have a website yet, so there is nothing to replace."
+    ],
+    "contents_h": "In this guide",
+    "write_h": "Who to write to",
+    "write": [
+      "Write to us in the chat on your order page. Say which section and ",
+      "step you reached and what you see on the screen."
+    ],
+    "write_safe": [
+      "You do the connecting yourself: we sign in to no account of yours. ",
+      "Never send us a password."
+    ],
+    "readme_guide": [
+      "guide/: a PDF that shows how to put your website online, step by ",
+      "step, with any host"
+    ],
+    "readme_upload": [
+      "To put it online, upload every file except the guide folder and this ",
+      "note to your host, keeping the folders as they are. Open the PDF in ",
+      "the guide folder first: it shows you how."
+    ],
+    "link_up": [
+      "Your zip holds a PDF guide in the guide folder. You buy your own ",
+      "domain name and hosting from the provider you choose, and the guide ",
+      "takes you through it step by step."
+    ]
+  },
+  "ar": {
+    "yours_h": "جهة الاستضافة لديك",
+    "yours": [
+      "أخبرتنا أن موقعك مستضاف لدى {host}. ابدأ بقسم «{section}». وتجد بقية ",
+      "جهات الاستضافة بعده."
+    ],
+    "yours_unknown": [
+      "أخبرتنا أن موقعك مستضاف لدى {host}. لا يتضمن هذا الدليل قسمًا خاصًا ",
+      "بها، فابدأ بقسم «{section}»."
+    ],
+    "none_yet": [
+      "أخبرتنا أنه ليس لديك استضافة بعد. اختر إحدى الجهات أدناه، ويبيّن كل ",
+      "قسم كيف تضع موقعك عليها."
+    ],
+    "has_site": [
+      "لديك موقع حاليًا. قبل أن تستبدله، اقرأ قسم «{section}» واحتفظ بنسخة ",
+      "مما هو موجود."
+    ],
+    "no_site": "ليس لديك موقع بعد، فلا يوجد ما تستبدله.",
+    "contents_h": "محتويات هذا الدليل",
+    "write_h": "إلى من تكتب",
+    "write": [
+      "اكتب إلينا في المحادثة على صفحة طلبك. اذكر القسم والخطوة التي وصلت ",
+      "إليها وما تراه على الشاشة."
+    ],
+    "write_safe": [
+      "الربط تقوم به أنت بنفسك؛ فنحن لا ندخل إلى أي حساب لك. ",
+      "لا ترسل إلينا أي كلمة مرور أبدًا."
+    ],
+    "readme_guide": [
+      "guide/: ملف PDF يبيّن كيف تنشر موقعك خطوة بخطوة لدى أي جهة استضافة"
+    ],
+    "readme_upload": [
+      "لنشر الموقع ارفع كل الملفات إلى استضافتك، باستثناء المجلد guide وهذه ",
+      "الملاحظة، مع الإبقاء على المجلدات كما هي. وافتح ملف PDF في المجلد ",
+      "guide أولًا؛ فهو يبيّن لك الطريقة."
+    ],
+    "link_up": [
+      "يتضمن ملفك المضغوط دليلًا بصيغة PDF في المجلد guide. تشتري أنت اسم ",
+      "نطاقك واستضافتك من الجهة التي تختارها، ويرشدك الدليل خطوة بعد خطوة."
+    ]
+  }
+}

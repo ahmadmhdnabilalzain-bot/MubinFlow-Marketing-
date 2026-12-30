@@ -28,6 +28,7 @@ export const FLOOR: Walk = {
   feel: line("feel"), legalName: line("legalName"),
   publicAddress: line("publicAddress"), publicPhone: line("publicPhone"),
   publicEmail: line("publicEmail"), services: line("services"),
+  logoFiles: line("logoFiles"), references: line("references"),
   names: logo("names"), website: logo("website"), about: logo("about"),
   aboutAr: logo("aboutAr"), servicesAr: logo("servicesAr"),
   addressAr: logo("addressAr"), authorityAr: logo("authorityAr"),
@@ -36,6 +37,7 @@ export const FLOOR: Walk = {
   site: { line: "site", in: ["website", ...SEARCH] },
   testimonials: { line: "testimonials", in: ["website"] },
   notReady: line("notReady"),
+  action: { line: "action", in: ["website"] },
 };
 
 /** The ad forms' needs, one platform question each. */
@@ -137,6 +139,7 @@ export const BRIEF: Walk = {
   "positioning.difference": line("whyUs"),
   "positioning.access": line("buyer"), "positioning.proof": line("proof"),
   "positioning.notYet": line("notReady"),
+  orderAnswers: mine("the order's signed lines, put by the code"),
   competitors: line("rivals"),
   "offerAndSalesProcess.pricePoints": paid("promote"),
   "offerAndSalesProcess.marginPercent": paid("promote"),

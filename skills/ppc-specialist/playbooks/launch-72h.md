@@ -11,9 +11,8 @@ stops, export access to platform reports.
 
 ## Steps
 
-1. Once the client has released the campaign on the campaign screen
-   (at level 2, the released paid plan names it), unpause at the
-   agreed time, on a working weekday morning so problems show in
+1. Once the client has released the campaign on the campaign screen,
+   unpause at the agreed time, on a working weekday morning so problems show in
    daytime. Done when each campaign shows eligible.
 1a. Meta: upload at least a working day earlier. Review usually takes up
    to 24 hours and can take longer; an ad set scheduled to start waits
@@ -78,8 +77,8 @@ in the change log.
 
 ## Spend guardrail
 
-Daily caps from the plan; budget changes in the first 72 hours stay inside
-the standing release "budget and bid limits"; above it the client releases.
+Daily caps from the plan; the client releases each budget change in the
+first 72 hours.
 
 ## Effort
 

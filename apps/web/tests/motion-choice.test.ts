@@ -127,11 +127,19 @@ describe("the client's choice of motion", () => {
       .toMatchObject({ ok: false });
     expect(read(o.file).motion).toBeUndefined();
   });
-  it("refuses before the pick and for another job's file", async () => {
+  it("takes the choice with no pick yet: asked before payment",
+    async () => {
+      const o = ordersDir(w.job, false);
+      const env = { MARKETING_ORDERS_DIR: o.dir };
+      expect(await motionCard(w.owner, CLIENT, w.job, env))
+        .toMatchObject({ ok: true, value: { open: true } });
+      expect(await chooseMotion(w.owner, CLIENT, w.job, "live-3d", env))
+        .toMatchObject({ ok: true });
+      expect(read(o.file).motion.motion).toBe("live-3d");
+    });
+  it("refuses for another job's file", async () => {
     const o = ordersDir(w.job, false);
     const env = { MARKETING_ORDERS_DIR: o.dir };
-    expect(await chooseMotion(w.owner, CLIENT, w.job, "live-3d", env))
-      .toMatchObject({ ok: false, code: "refused" });
     expect(await chooseMotion(w.owner, CLIENT, "C-9999-J009", "live-3d",
       env)).toMatchObject({ ok: false, code: "no-order" });
   });

@@ -8,7 +8,8 @@ import {
 } from "../../../src/marketing";
 import {
   BRAND_NONE, BRIEF, CLIENT, GUARD, NEW_FLOOR, NEEDS, READBACK, YES, LIKES,
-  chatRig, scripted, verdicts, type Script,
+  STORY,
+  chatRig, opening, scripted, verdicts, type Script,
 } from "./intake-chat-kit";
 import { t9Rig } from "./t9-kit";
 
@@ -29,7 +30,7 @@ async function withLook(steps: Script[], seen = look,
   second?: "yes" | "no" | "unclear") {
   const r = await t9Rig({});
   const chat = marketingIntakeChat({ ports: r.ports,
-    agent: scripted(...steps).agent, reviewer: verdicts(YES).reviewer,
+    agent: opening(scripted(...steps).agent), reviewer: verdicts(YES).reviewer,
     looker: async () => seen,
     ...(second ? { second: async () => [{ picture: "*", says: second,
       condition: false }] } : {}) });
@@ -72,6 +73,7 @@ describe("a way round", () => {
 });
 
 describe("real material", () => {
+  const WORDS = `here they are ${LIKES} ${STORY}`;
   const file = [{ name: "booking.png", bytes: new Uint8Array([1, 2]) }];
   const met = { ...SCREENS, status: "met" as const };
   const claim = { need: "screens", name: "booking.png" };
@@ -80,15 +82,16 @@ describe("real material", () => {
     async () => {
       const { chat } = await withLook([() => ({ say: "Hello." }),
         ready({ needs: [met], materials: [claim] })]);
-      const r = await chat.upload(CLIENT, file, `here they are ${LIKES}`);
-      expect(r.ok && r.state.materials?.[0], JSON.stringify(r)).toMatchObject({
+      const r = await chat.upload(CLIENT, file, WORDS);
+      if (!r.ok) throw new Error(r.message);
+      expect(r.state.materials?.[0], JSON.stringify(r)).toMatchObject({
         need: "screens", name: "booking.png", source: "client-upload" });
     });
 
   it("refuses a need marked met with no file behind it", async () => {
     const { chat } = await withLook([() => ({ say: "Hello." }),
       ready({ needs: [met] })]);
-    const r = await chat.upload(CLIENT, file, `here they are ${LIKES}`);
+    const r = await chat.upload(CLIENT, file, WORDS);
     expect(r.ok).toBe(false);
   });
 
@@ -98,7 +101,7 @@ describe("real material", () => {
     "refuses a %s picture", async (_n, seen) => {
       const { chat } = await withLook([() => ({ say: "Hello." }),
         ready({ needs: [met], materials: [claim] })], seen);
-      const r = await chat.upload(CLIENT, file, `here they are ${LIKES}`);
+      const r = await chat.upload(CLIENT, file, WORDS);
       expect(r.ok).toBe(false);
     });
 
@@ -109,18 +112,22 @@ describe("real material", () => {
     says: "yes" | "no" | "unclear" = "yes", quoted?: string) {
     const claimed = quoted ? { ...address, permission: quoted } : address;
     const { chat } = await withLook([() => ({ say: "Hello." }),
-      () => ({ say: "May we take screens from that page?",
+      // the answers are recorded with the message that tells the story
+      () => ({ say: "May we take screens from that page?", floor: NEW_FLOOR,
         ...(page ? { asks: { kind: "page" as const, of: page } } : {}) }),
       ready({ needs: [met], materials: [claimed],
         consent: [{ picture: PAGE, says },
           { picture: "*", says: "not_mentioned" }] })], look, says);
-    await chat.upload(CLIENT, file, `here they are ${LIKES}`);
+    await chat.upload(CLIENT, file, WORDS);
     const r = await chat.reply(CLIENT, answer);
     const held = await chat.state(CLIENT);
     return { r, materials: held.ok ? held.record.materials ?? [] : [] };
   }
 
-  it.each(["yes please", "نعم"])(
+  // a yes is never refused for its length
+  const LONG_YES = `yes please, ${"take them. ".repeat(181)}`.trim();
+
+  it.each(["yes please", "نعم", LONG_YES])(
     "captures a public page on the client's plain yes: %s", async (w) => {
       const c = await captured(w);
       expect(c.materials, JSON.stringify(c.r)).toMatchObject([{

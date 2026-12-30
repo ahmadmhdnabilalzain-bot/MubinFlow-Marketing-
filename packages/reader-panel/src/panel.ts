@@ -7,7 +7,6 @@ import type {
 import { join } from "node:path";
 import type { Ask } from "./ask";
 import { repoRoot } from "./repo-root";
-import { loadPack } from "./prompts";
 import { compare, readOne, type Where } from "./reader";
 import { riskHits } from "./risk";
 import type {
@@ -35,8 +34,6 @@ export type PanelOptions = {
   /** The model name kept on every record. */
   model: string;
   limits?: RunLimits;
-  /** The folder holding the packs; default is this repository's. */
-  skillsRoot?: string;
   /** The writer. Gets the findings back; returns the new lines.
    * Without it, a first failure is a refusal. */
   rewrite?: (piece: Piece, back: Returned) => Promise<Rewritten>;
@@ -55,7 +52,6 @@ export type PanelOptions = {
 const LIMITS: RunLimits = {
   maxTurns: 4, maxSeconds: 180, maxCostMicros: 2_000_000,
 };
-const defaultSkills = () => join(repoRoot(), "skills");
 
 const last = (rs: ReadingRecord[]) => rs[rs.length - 1]!;
 
@@ -65,10 +61,10 @@ type Round = {
   notes: string[]; risks: RiskHit[]; drift: boolean; mute: boolean;
 };
 
-async function oneRound(a: Ask, root: string, p: Piece, w: Where):
+async function oneRound(a: Ask, p: Piece, w: Where):
   Promise<Round> {
   const read = await Promise.all(READERS.map(async (id) =>
-    readOne(a, id, await loadPack(root, id), p, w)));
+    readOne(a, id, p, w)));
   const records = read.flat();
   const back = last(read[2]!);
   const cmp = back.ok && back.english
@@ -142,8 +138,7 @@ export async function readPanel(piece: Piece, o: PanelOptions):
     };
     const listed = riskHits(cur.lines);
     if (listed.length > 0) return end(done("refused-risky", listed));
-    const r = await oneRound(a, o.skillsRoot ?? defaultSkills(), cur,
-      { round, now });
+    const r = await oneRound(a, cur, { round, now });
     records.push(...r.records);
     findings = r.findings;
     await talks.read(r.final, r.drift, { writer: o.rewrite !== undefined,

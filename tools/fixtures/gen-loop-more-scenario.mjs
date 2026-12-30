@@ -1,10 +1,11 @@
 #!/usr/bin/env node
-// Live scenario of three more sites on the loop (LEDGER 4ty, 4kg, 4ua):
+// Live scenario of two more sites on the loop (LEDGER 4ty, 4kg, 4ua):
 // the talk to the client (liveAsk's chatAsk over the real claudeAsk, the
-// gateway and the door), a 3D model of a product and a floor-guidelines
-// loop record. The model command and the renders are fakes (USD 0). Part
+// gateway and the door) and a 3D model of a product. The model command
+// and the renders are fakes (USD 0). Part
 // A: the shipped hold. Part B: the hold open in a test config only.
 //   node --import tsx tools/fixtures/gen-loop-more-scenario.mjs
+import { jobHome } from "../lib/job-home.mjs";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -14,7 +15,6 @@ import { chatAsk } from "../lib/gen-loop-chat.mjs";
 import { loopConfig } from "../lib/gen-loop-config.mjs";
 import { fakeClaude } from "../lib/gen-loop-fake.mjs";
 import { unpausedGate } from "../lib/gen-loop-gate-testkit.mjs";
-import { floorLoopRecord } from "../lib/gen-loop-floor.mjs";
 import { makeModel3d } from "../lib/asset-3d/photo-model.mjs";
 import { withUsage, writeCap } from "../lib/usage.mjs";
 
@@ -30,7 +30,7 @@ const open = { ...loopConfig(), reviewHold: { held: false } };
 
 async function talk(title, config) {
   const job = `INT-more-${title}`;
-  writeCap(path.join(process.env.MF_JOBS_ROOT, "internal", job), 100);
+  writeCap(jobHome(process.env.MF_JOBS_ROOT, job), 100);
   const recs = [];
   const before = calls.length;
   const ask = chatAsk((a) => withUsage({ job, step: `client-talk-${a.step
@@ -49,8 +49,7 @@ async function talk(title, config) {
 
 async function model3d(title, config) {
   const log = [];
-  writeCap(path.join(process.env.MF_JOBS_ROOT, "internal",
-    `INT-more-3d-${title}`), 100);
+  writeCap(jobHome(process.env.MF_JOBS_ROOT, `INT-more-3d-${title}`), 100);
   const r = await makeModel3d("a baby cot", `J-3d-${title}`, {
     service: "website", config,
     folder: { dir: path.join(tmp, `3d-${title}`) },
@@ -79,10 +78,4 @@ for (const [t, c] of [["held", loopConfig()], ["open", open]]) {
   await model3d(t, c);
   say();
 }
-const rec = floorLoopRecord("INT-floor", { status: "accepted", files: [],
-  guidelines: { rounds: 1 } }, { writer: "claude-sonnet-5-6",
-  checker: "claude-opus-5-6" }, open);
-say(`FLOOR record: ${rec.status}, steps ${rec.steps.map((s) =>
-  `${s.name}:${s.status}`).join(" ")}, models ${rec.draftModel}/${
-  rec.reviewModel}`);
 useSpawn(null);

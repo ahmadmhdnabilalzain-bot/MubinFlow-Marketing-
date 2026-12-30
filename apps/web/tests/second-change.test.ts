@@ -1,5 +1,7 @@
 // A second change while one is open: the typed words stay in the field,
 // and once the first is delivered the client sends them as they are.
+import { createCited }
+  from "../../../packages/marketing/tests/marketing/services/inputs-kit";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { marketingAdjustmentMade, marketingAdjustmentReviewed }
   from "@payroll/marketing/marketing";
@@ -24,7 +26,8 @@ beforeAll(async () => {
   await payByEvent(w.w, CLIENT, w.orderId);
   const f = loadFixture("website-build");
   const { release: _r, ...base } = f["envelope"] as { release?: unknown };
-  const put = await w.kit.ports.store.create(CLIENT, "document", {
+  const put = await createCited(w.kit.ports.store, CLIENT,
+      {
     client: CLIENT, jobNumber: w.job, envelope: { ...base, client: CLIENT,
       version: 40, status: "signed-off", signOff: {
         by: "operations-manager", date: "2027-07-01" } },

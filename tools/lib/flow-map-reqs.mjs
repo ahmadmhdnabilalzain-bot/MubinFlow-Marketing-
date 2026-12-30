@@ -121,10 +121,10 @@ export const REQS = {
       `${MK}council-distinct.ts`, 'readPairs', `${MT}council.test.ts`),
     says: 'the judge of distinctness' }] },
     { id: 'council-knowledge', ledger: '4lp', text: 'every member ' +
-      'carries the shared website pack and the core do\'s and don\'ts',
-    probes: [{ pack: 'website-guide', test: 'tools/flow-map.test.mjs' },
-      fn('packages/runner/src/council-core.ts', 'marketingReadCouncilCore',
-        'packages/runner/tests/council-core.test.ts')] },
+      'carries the core do\'s and don\'ts',
+    probes: [fn('packages/runner/src/council-core.ts',
+      'marketingReadCouncilCore',
+      'packages/runner/tests/council-core.test.ts')] },
   ],
   concepts: [
     { id: 'concepts-five', ledger: '4lm 4', text: 'five distinct ' +
@@ -171,8 +171,8 @@ export const REQS = {
       fn(OW, 'designBuildProblems', OWT)] },
   ],
   'motion-choice': [
-    { id: 'motion-choice', ledger: '4lm 6, 4lo, 5bb', text: 'the client ' +
-      'picks live 3D, film or made 3D after the pick', probes: [
+    { id: 'motion-choice', ledger: '4lm 6, 4lo, 5bb, 5dq', text: 'the client ' +
+      'picks live 3D, film or made 3D before payment', probes: [
       fn(OW, 'motionChoiceProblems', OWT), fn('packages/contract/src/' +
       'marketing-art-website-motion-choice.ts',
       'MarketingWebsiteMotionChoice', 'packages/contract/tests/' +

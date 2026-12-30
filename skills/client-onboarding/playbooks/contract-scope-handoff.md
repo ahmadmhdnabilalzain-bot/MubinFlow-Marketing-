@@ -18,11 +18,9 @@ when); the brief draft; the budgets set at set-up.
 
 - Before payment and accepted terms: read the intake and draft the brief
   only. Ask for no access.
-- After payment, before the plan is approved: take
-  access through the link screen, read data, take the baseline. Change
-  nothing in a client's account, publish nothing, spend nothing.
-- After the client approves the plan on the plan screen: the plan's
-  work may start, inside its limits.
+- After payment: take access through the link screen, read data, take
+  the baseline, and start the order's work. Publish and spend only what
+  the client has released.
 
 ## Steps
 

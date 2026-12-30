@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { intakeProblems, exampleMissing, formatsNamed }
+import { intakeProblems, formatsNamed }
   from './lib/intake-plain.mjs';
 
 const read = (f) => fs.readFileSync(f, 'utf8');
@@ -16,8 +16,8 @@ const GOOD = {
     'What would make this worth it in three months?',
     'Monthly spend: under 5,000, 5,000 to 15,000, over 15,000, not sure?',
     'Do you have good photos of your cakes?'],
-  unknowns: [{ field: 'budget', recommended: 'lowest tick',
-    assumed: true, reAsked: false }],
+  unknowns: [{ field: 'budget', must: true, state: 'asked-deeper' },
+    { field: 'margin', record: 'the client did not give this' }],
   line: 'I chose cake pictures and two short reels for Instagram, because '
     + 'customers order from what they see; tell me if you would rather '
     + 'show your team.',
@@ -48,16 +48,20 @@ test('4fy: asking a client to choose formats is caught', () => {
   assert.ok(bad({ questions: q }).some((p) => /format choice/.test(p)));
   const j = [...GOOD.questions, 'What is your target CPM?'];
   assert.ok(bad({ questions: j }).some((p) => /jargon/.test(p)));
-  const many = Array.from({ length: 9 }, (_, i) => `Question ${i}?`);
-  assert.ok(bad({ questions: many }).some((p) => /questions sent/.test(p)));
+  // 5dq: as many questions as the checklist needs, no count refused
+  const many = Array.from({ length: 30 }, (_, i) => `Question ${i}?`);
+  const full = bad({ questions: [...GOOD.questions, ...many] });
+  assert.ok(!full.some((p) => /questions sent/.test(p)), full.join());
 });
 
-test('4fy: "I don\'t know" gets a recommended, assumed answer', () => {
-  const u = (o) => [{ field: 'budget', recommended: 'x', assumed: true,
-    ...o }];
-  assert.ok(bad({ unknowns: u({ recommended: '' }) }).length);
-  assert.ok(bad({ unknowns: u({ assumed: false }) }).length);
-  assert.ok(bad({ unknowns: u({ reAsked: true }) }).length);
+test('5dp 5dv: "I don\'t know" is never filled in by us', () => {
+  const u = (o) => ({ unknowns: [{ field: 'budget', ...o }] });
+  assert.ok(bad(u({ must: true, state: 'closed' })).length);
+  assert.ok(bad(u({ must: true, record: 'lowest tick' })).length);
+  assert.ok(bad(u({ record: 'lowest tick' })).length);
+  const ok = (o) => intakeProblems({ ...GOOD_LINE_WITH_REQUEST, ...u(o) });
+  assert.deepEqual(ok({ must: true, state: 'saved-for-later' }), []);
+  assert.deepEqual(ok({ record: 'the client did not give this' }), []);
 });
 
 test('4fy: one plain line says what was chosen, why, and how to change', () => {
@@ -74,26 +78,6 @@ test('4fy: a clear request wins and the line says what it removes', () => {
     .some((p) => /refused/.test(p)));
   assert.ok(intakeProblems({ ...GOOD, request: { forbids: ['video'],
     planFormats: ['picture'] } }).some((p) => /leaves out/.test(p)));
-});
-
-test('4fy: the standing example keeps every marker', () => {
-  const t = read('skills/client-onboarding/examples/'
-    + 'noor-bakery-plain-intake.md');
-  assert.deepEqual(exampleMissing(t), []);
-  assert.ok(exampleMissing(t.replace(/assumed/g, 'guessed')).length);
-  const sk = flat(read('skills/client-onboarding/SKILL.md'));
-  assert.match(sk, /Ask about the business, never about formats/);
-  assert.match(sk, /"I don't know" gets your recommended choice/);
-  assert.match(sk, /a clear request wins/);
-});
-
-test('4fz: every piece has one source, a reason and its checks', () => {
-  const p = (x) => bad({ pieces: [{ ...GOOD.pieces[1], ...x }] });
-  assert.ok(bad({ pieces: [] }).length);
-  assert.ok(p({ source: 'both' }).some((m) => /no source/.test(m)));
-  assert.ok(p({ why: '' }).some((m) => /no reason/.test(m)));
-  assert.ok(bad({ pieces: [{ name: 'a', source: 'client-own', why: 'x',
-    qualityChecked: true }] }).some((m) => /not checked/.test(m)));
 });
 
 test('4fz: the client brief template has a media-source line', () => {

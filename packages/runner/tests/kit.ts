@@ -7,7 +7,7 @@ import {
 } from "@payroll/marketing/marketing";
 import "../../../tools/lib/gen-loop-open-testkit.mjs";
 import { createRunner } from "../src";
-import { serviceIds } from "../src/pack-scope";
+import { serviceIds } from "../src/services";
 import type {
   ModelSession, RunEvent, SessionEnd, SessionRequest,
 } from "../src/types";
@@ -59,11 +59,12 @@ export const ALL_SERVICES = serviceIds(ROOT);
 
 export function make(session: ModelSession, limits = { maxTurns: 10,
   maxSeconds: 30, maxCostMicros: 5_000_000 },
-services: readonly string[] = ALL_SERVICES) {
+services: readonly string[] = ALL_SERVICES,
+extra: Partial<Parameters<typeof createRunner>[0]> = {}) {
   const events: RunEvent[] = [];
   let n = 0;
   const runner = createRunner({ root: ROOT, session, limits, clock, services,
-    sink: { event: (e) => { events.push(e); } },
+    sink: { event: (e) => { events.push(e); } }, ...extra,
     ids: () => `00000000-0000-4000-8000-${(n += 1).toString(16)
       .padStart(12, "0")}` });
   return { runner, events };

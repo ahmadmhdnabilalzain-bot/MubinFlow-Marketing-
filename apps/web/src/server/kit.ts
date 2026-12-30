@@ -24,7 +24,7 @@ export type ToolNote = {
 export type RunNote = {
   attempt: number; model: string; startedAt: string; endedAt?: string;
   state: string; reason: string; turns: number; seconds: number;
-  costMicros: number; packFilesRead: string[]; tools: ToolNote[];
+  costMicros: number; tools: ToolNote[];
 };
 
 /** A person the development form lists. */

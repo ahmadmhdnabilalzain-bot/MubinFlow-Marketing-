@@ -5,8 +5,10 @@
 import { mkdirSync } from "node:fs";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { chromium, mainText, makeRun, signInAs, startApp, type Server }
-  from "./kit";
+import {
+  addPaidOrders, chromium, mainText, makeRun, signInAs, startApp,
+  type Server,
+} from "./kit";
 
 const PORT = 3151;
 const SHOTS = process.env.SHOTS;
@@ -15,7 +17,8 @@ let browser: Awaited<ReturnType<typeof chromium.launch>>;
 
 beforeAll(async () => {
   if (SHOTS) mkdirSync(SHOTS, { recursive: true });
-  app = await startApp(makeRun(), PORT, { MARKETING_AUTH: "scripted",
+  const folder = addPaidOrders(makeRun());
+  app = await startApp(folder, PORT, { MARKETING_AUTH: "scripted",
     MARKETING_CONNECT: "scripted",
     APP_ORIGIN: `http://localhost:${PORT}` });
   browser = await chromium.launch();

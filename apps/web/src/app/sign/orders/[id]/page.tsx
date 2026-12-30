@@ -3,6 +3,7 @@ import { ShieldCheck } from "lucide-react";
 import { Button, Card, CardHeader, EmptyState, Field, Input, Status }
   from "../../../../components/app";
 import { Shell } from "../../../../components/shell";
+import { appLine } from "../../../../lib/app-lines";
 import { requireOwner } from "../../../../server/owner/access";
 import { ownerOrder } from "../../../../server/sign/orders";
 import { notFound } from "next/navigation";
@@ -22,12 +23,15 @@ export default async function SignOrder({ params, searchParams }: {
   const t = await getTranslations("orderConfirm");
   const arabicUi = (await getLocale()) === "ar";
   const r = await ownerOrder(seat, id);
+  if (!r.ok && r.code === "not-yours") {
+    return <Shell kit seat={seat} home="/sign/orders"><p role="alert"
+      data-testid="not-yours" className={"app-scope app-t-body mx-auto "
+      + "max-w-3xl px-4 pt-6 text-app-bad md:px-8"}>
+      {appLine("app-setup", "orderNotOurs", arabicUi ? "ar" : "en")}
+    </p></Shell>;
+  }
   if (!r.ok) notFound();
   const v = r.value;
-  const step = v.next === "sign-brief" ? "brief" as const
-    : v.next === "confirm-readback" ? "readback" as const : null;
-  const page = v.readBack ? (v.readBack.lang === "ar" ? v.readBack.ar
-    : v.readBack.en) : "";
   return <Shell kit seat={seat} home="/sign/orders"><div
     data-testid="order-confirm" className={"app-scope rise mx-auto "
     + "max-w-3xl px-4 pb-24 pt-6 md:px-8"}>
@@ -62,19 +66,15 @@ export default async function SignOrder({ params, searchParams }: {
         {v.brief.open.map((o) => <li key={o} dir="auto"
           className="app-t-small">{o}</li>)}</ul></> : null}
     </Card> : null}
-    {v.next === "confirm-readback" ? <Card className="mt-6">
-      <CardHeader title={t("pageTitle")} />
-      <div dir="auto" className="app-t-body whitespace-pre-line"
-        data-testid="readback-page">{page}</div></Card> : null}
-    {step === null ? <EmptyState className="mt-6"
+    {v.next === "none" ? <EmptyState className="mt-6"
       icon={<ShieldCheck size={20} />} title={t(`empty.${v.next}.title`)}
       body={t(`empty.${v.next}.body`)} /> : <form action={signStep
-        .bind(null, id, step)} className="mt-6 grid gap-3">
+        .bind(null, id)} className="mt-6 grid gap-3">
       <Field id="word" label={t("wordLabel")}>
         <Input name="word" required maxLength={80} autoComplete="off"
           data-testid="word" /></Field>
       <Button type="submit" size="lg" block data-testid="sign">
-        {t(step === "brief" ? "signBrief" : "confirmPage")}</Button>
+        {t("signBrief")}</Button>
     </form>}
   </div></Shell>;
 }

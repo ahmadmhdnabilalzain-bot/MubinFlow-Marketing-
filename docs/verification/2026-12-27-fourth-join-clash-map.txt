@@ -1,0 +1,1141 @@
+CLASH MAP: claude/w-fourth-join against core K (not a merge)
+ours c96d730765, K 7e6728b29f, common base 75bd4e8a55
+326 files clash, 41 of them modify/delete.
+
+ORDERS (quoted from LEDGER.md) AND THE BRANCHES THAT CARRY THEM
+5dt
+    order: "the old pool is gone totally"; "it's 100% no"
+    carried by: tiers-out, intake-list, client-refs, held-text-2, payment-door,
+    journeys-reds, paid-budget, intake-browser, agent-lines
+    clashing files whose commits name it: 100
+5dv
+    order: "providing a reference ... it's not mandatory ... the agent has to
+    ask it"
+    carried by: tiers-out, intake-list, client-refs, held-text-2, payment-door,
+    journeys-reds, paid-budget, intake-browser, agent-lines
+    clashing files whose commits name it: 14
+5dw
+    order: "the concepts won't be shared unless the client pays"
+    carried by: tiers-out
+    clashing files whose commits name it: 11
+5dq
+    order: "we cannot discover something new after we have taken the payment"
+    carried by: tiers-out, intake-list, client-refs, held-text-2, payment-door,
+    journeys-reds, paid-budget, intake-browser, agent-lines
+    clashing files whose commits name it: 18
+5dr
+    order: "whatever that is not aligning with what I'm saying has to be removed
+    totally"
+    carried by: tiers-out, intake-list, client-refs, held-text-2, payment-door,
+    journeys-reds, paid-budget, intake-browser, agent-lines
+    clashing files whose commits name it: 13
+5dp
+    order: "a staff cannot disagree with his manager"
+    carried by: intake-browser
+    clashing files whose commits name it: 10
+5br
+    order: "It has to be by meaning"
+    carried by: tiers-out, intake-list, client-refs, held-text-2, payment-door,
+    journeys-reds, paid-budget, intake-browser, agent-lines
+    clashing files whose commits name it: 1
+5dy
+    order: "You can keep them in the new pool"
+    carried by: client-refs, agent-lines
+    clashing files whose commits name it: 2
+
+VERDICTS
+    G = generated: take K's file, then run npm run gen after the sources are
+    joined.
+    J = both sides changed it: join both; where they contradict, the newer order
+    in LEDGER.md decides (named where ours commits name one). Not yet read line
+    by line, so no file is marked "K already does it".
+    D = modify/delete: who deleted, and with which commit.
+
+APPLY IN THIS ORDER (small merges, each with its tests)
+    A clashing file is listed once, under the first branch it clashes in. A
+    branch with no section adds no clashing file of its own; w-service-order
+    (aeebb102) merges without a clash.
+
+== tiers-out ad8fc320: 162 files first clash here
+J apps/web/src/app/checkout/[client]/page.tsx [5dq,5dr] ours 4, K 7
+    K: A signed-in client's pages open without an e-mail provider [skip ci]
+    ours: Payment: the paid event makes the period's budget; a failed card is
+    told [skip ci]
+J apps/web/src/app/client/chat/actions.ts [-] ours 2, K 2
+    K: A paid order's chat takes a message at any time, on every service [skip
+    ci]
+    ours: Payment: the read-back after payment goes; the one yes stands as it
+    [skip ci]
+J apps/web/src/app/client/chat/page.tsx [5dp] ours 4, K 5
+    K: The chat's answer is read there; two orders are both named [skip ci]
+    ours: Payment: nothing is asked of the client before the first made step
+J apps/web/src/components/client/job-cards.tsx [-] ours 3, K 7
+    K: A floor talk has one row; a stale approval can be given again in the app
+    [skip ci]
+    ours: A payment that waits says why, and links to the chat that mends it
+J apps/web/src/components/signup/pay-step.tsx [-] ours 3, K 7
+    K: (b) Held money: every screen says one sentence, never unpaid [skip ci]
+    ours: A payment that waits says why, and links to the chat that mends it
+J apps/web/src/messages/ar.json [5dq,5dr] ours 11, K 15
+    K: A client's figures hold no team row; one line for both readers [skip ci]
+    ours: Formal Arabic for the waiting order: no dialect word inside it
+J apps/web/src/messages/en.json [5dq,5dr] ours 10, K 15
+    K: A client's figures hold no team row; one line for both readers [skip ci]
+    ours: A payment that waits says why, and links to the chat that mends it
+J apps/web/src/server/chat-run.ts [5dp] ours 4, K 13
+    K: Chat desk: a message is matched by its id only [skip ci]
+    ours: One yes to the whole brief: shown in full, recorded with its hash,
+    files and hands over [skip ci]
+J apps/web/src/server/chat-standin.ts [-] ours 4, K 1
+    K: The walk's stand-in gives a consent as a real client does [skip ci]
+    ours: The launch walk tells its story and follows the one yes [skip ci]
+J apps/web/src/server/data/mine-thread.ts [-] ours 3, K 5
+    K: The chat's answer is read there; two orders are both named [skip ci]
+    ours: WIP: renewal notice tells the payer; billing tests off the old approve
+    (not run) [skip ci]
+J apps/web/src/server/data/order-truth.ts [-] ours 3, K 8
+    K: A signed-in client's pages open without an e-mail provider [skip ci]
+    ours: A payment that waits says why, and links to the chat that mends it
+J apps/web/src/server/open-question.ts [-] ours 2, K 1
+    K: Join: the chat is 041378c2a5; no-limits and old ways wait [skip ci]
+    ours: Payment: nothing is asked of the client before the first made step
+J apps/web/src/server/signup-world.ts [5dq,5dr] ours 3, K 3
+    K: A signed-in client's pages open without an e-mail provider [skip ci]
+    ours: A changed ads form closes the unpaid order's payment page [skip ci]
+J apps/web/tests/audit-standin.test.ts [-] ours 1, K 1
+    K: The walk's stand-in gives a consent as a real client does [skip ci]
+    ours: Visitor actions with targets; the chat stand-in opens pages and tells
+    a story [skip ci]
+J apps/web/tests/chat.test.ts [-] ours 3, K 3
+    K: Test what is read of uploads against the door [skip ci]
+    ours: Visitor actions are filed as ordered pairs and put on the order [skip
+    ci]
+J apps/web/tests/concepts.test.ts [-] ours 1, K 3
+    K: A pick needs the print shown; a stale campaign's state is read [skip ci]
+    ours: Long words from a client or an agent are neither refused nor cut [skip
+    ci]
+J apps/web/tests/e2e/client-documents.test.ts [5dq,5dr] ours 1, K 1
+    K: The documents test orders are paid, as made work needs [skip ci]
+    ours: payment: there is no study fee (5dq, 5dr) [skip ci]
+J apps/web/tests/e2e/journeys.test.ts [-] ours 1, K 2
+    K: Sign-up and journeys order real services, answered and paid [skip ci]
+    ours: Payment: no account is connected before the client pays [skip ci]
+J apps/web/tests/job-world.ts [-] ours 2, K 5
+    K: Made work of an unpaid order is shown nowhere; social form tests fixed
+    [skip ci]
+    ours: test: the intake list in a web test world is opt-in [skip ci]
+J apps/web/tests/pay-step.test.tsx [-] ours 4, K 5
+    K: Before payment: no made work, no dates, the service named, questions from
+    the checklist [skip ci]
+    ours: The payment step test names the hold that exists
+J apps/web/tests/search-chat.test.ts [-] ours 2, K 1
+    K: The walk over every reader; web fixtures declare what they show [skip ci]
+    ours: figures: a price table too old to read with is told and alarmed
+J apps/web/tests/service-flow.test.ts [-] ours 4, K 3
+    K: The walk over every reader; web fixtures declare what they show [skip ci]
+    ours: Order chats take files by name; practice pays by event; tests follow
+    [skip ci]
+J org/client-arabic/held-list.json [5dv] ours 13, K 14
+    K: The chat's answer is read there; two orders are both named [skip ci]
+    ours: Join signing: only the order's own client signs (b4c0cab73b) [skip ci]
+J packages/client-api/src/ports.ts [-] ours 1, K 3
+    K: A paid order's chat takes a message at any time, on every service [skip
+    ci]
+    ours: Payment: the read-back after payment goes; the one yes stands as it
+    [skip ci]
+J packages/client-api/src/schemas.ts [5dp] ours 2, K 5
+    K: The chat's answer is read there; two orders are both named [skip ci]
+    ours: Payment: the read-back after payment goes; the one yes stands as it
+    [skip ci]
+J packages/contract/src/marketing-product-signup.ts [5dq,5dr] ours 5, K 1
+    K: Payment page matches the order; money short of answers is held [skip ci]
+    ours: The ads budget is the figure the client said yes to [skip ci]
+J packages/host-prod/src/ads-checkout.ts [-] ours 2, K 2
+    K: The ads and search forms keep an open payment page unless they must
+    ours: The ads budget is the figure the client said yes to [skip ci]
+J packages/host-prod/src/ads-doors.ts [-] ours 7, K 9
+    K: A yes covers only what the page showed; a campaign matches it [skip ci]
+    ours: An ads budget with no yes is a missing answer, so no payment page
+    [skip ci]
+J packages/host-prod/src/ads-maker.ts [-] ours 6, K 3
+    K: Ads: a wordless reading is none; a kept one is tied to its rules [skip
+    ci]
+    ours: Agent lines: the ad reader answers in full [skip ci]
+J packages/host-prod/src/checkout-holds.ts [-] ours 4, K 4
+    K: Team queue: held money and a second payment are said in words [skip ci]
+    ours: Payment: the paid event makes the period's budget; a failed card is
+    told [skip ci]
+J packages/host-prod/src/logo-host.ts [-] ours 1, K 2
+    K: The whole order waits for a picture that made work may hold [skip ci]
+    ours: Examples reach every maker and judge step through the model door; a
+    test walks the code's step list [skip ci]
+J packages/host-prod/src/model-ask.ts [-] ours 3, K 3
+    K: Ads: a wordless reading is none; a kept one is tied to its rules [skip
+    ci]
+    ours: Ads: a client's own film is their file, confirmed, and never in org/
+    [skip ci]
+J packages/host-prod/src/order-machines.ts [-] ours 6, K 7
+    K: An answer rests an unstarted paid order's row one day, never for good
+    ours: Level 1 is set by the client's yes and the paid event, nothing else
+    [skip ci]
+J packages/host-prod/src/queue.ts [5dt] ours 3, K 4
+    K: A paid order's talk goes the whole way: answered, its maker goes on, with
+    that order's packs [skip ci]
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J packages/host-prod/src/search-doors.ts [-] ours 4, K 8
+    K: Does not stand is lifted only by the manager's own take-back [skip ci]
+    ours: WIP agent lines: mend them at their sources, regenerate [skip ci]
+J packages/host-prod/src/service-host.ts [-] ours 3, K 8
+    K: The service's film check has its own test [skip ci]
+    ours: A client fact is stated or not given; a guess is refused by name [skip
+    ci]
+J packages/host-prod/src/signup.ts [5dq,5dr] ours 3, K 1
+    K: Payment page matches the order; money short of answers is held [skip ci]
+    ours: A changed ads form closes the unpaid order's payment page [skip ci]
+J packages/host-prod/tests/social-world.ts [-] ours 2, K 1
+    K: A paid order's talk really runs: scope from what was bought, walked past
+    a missing scope, one row where held [skip ci]
+    ours: Service order: first two questions, the path told, and the logo wake
+    [skip ci]
+J packages/host-prod/tests/talk-share-p.test.ts [-] ours 1, K 3
+    K: Search and read-back rulings see brief, client's words and work
+    ours: Payment: the read-back after payment goes; the one yes stands as it
+    [skip ci]
+J packages/marketing/src/marketing/ports/collections.ts [-] ours 1, K 11
+    K: WIP film watch record [skip ci]
+    ours: WIP: take out the old plan approval act (not yet green) [skip ci]
+J packages/marketing/src/marketing/services/adjust-chat.ts [-] ours 1, K 9
+    K: A client's no is quoted as theirs; a change keeps their words [skip ci]
+    ours: No ceiling on the words of a client or an agent [skip ci]
+J packages/marketing/src/marketing/services/billing.ts [-] ours 3, K 3
+    K: A kept payment takes the same roads, so the list is asked again [skip ci]
+    ours: Readers of plan-approval move to the paid order; two minting roads go
+    [skip ci]
+J packages/marketing/src/marketing/services/combo-chat.ts [-] ours 1, K 8
+    K: Lines are saved before they are read, and all early ones are asked [skip
+    ci]
+    ours: No ceiling on the words of a client or an agent [skip ci]
+J packages/marketing/src/marketing/services/concept-chat.ts [-] ours 1, K 6
+    K: Lines are saved before they are read, and all early ones are asked [skip
+    ci]
+    ours: No ceiling on the words of a client or an agent [skip ci]
+J packages/marketing/src/marketing/services/figures-learning.ts [-] ours 1, K 37
+    K: Two things named round: the row-kind flag is roundRow [skip ci]
+    ours: Long words from a client or an agent are neither refused nor cut [skip
+    ci]
+J packages/marketing/src/marketing/services/index.ts [5dt] ours 15, K 24
+    K: A social order's film goes only when passed: its item, its send door, the
+    team's player [skip ci]
+    ours: One lookup of the paid order: client, service, period [skip ci]
+J packages/marketing/src/marketing/services/input.ts [-] ours 2, K 2
+    K: WIP: a kept payment is settled, read again, and can be withdrawn [skip
+    ci]
+    ours: Readers of plan-approval move to the paid order; two minting roads go
+    [skip ci]
+J packages/marketing/src/marketing/services/intake-chat-apply.ts [5dq,5dv] ours
+8, K 5
+    K: The answering agent declares; a yes only where it was asked [skip ci]
+    ours: Examples already given: not asked again; offered to another service
+    [skip ci]
+J packages/marketing/src/marketing/services/intake-chat-core.ts [5dq,5dv] ours
+8, K 19
+    K: A chat handed to a person has its row on the team's list [skip ci]
+    ours: The ads budget is the figure the client said yes to [skip ci]
+J packages/marketing/src/marketing/services/intake-chat-floor.ts [5dq,5dv] ours
+4, K 3
+    K: The answering agent declares; a yes only where it was asked [skip ci]
+    ours: Remove conflict markers left in the floor check [skip ci]
+J packages/marketing/src/marketing/services/intake-chat-profile.ts [-] ours 1, K
+1
+    K: Packages: no seat is cut or asked to be short, anywhere [skip ci]
+    ours: Long words from a client or an agent are neither refused nor cut [skip
+    ci]
+J packages/marketing/src/marketing/services/intake-chat-scope.ts [5dv] ours 3, K
+2
+    K: Intake: every gap and reference is kept; home-truth gives its list
+    ours: Examples already given: not asked again; offered to another service
+    [skip ci]
+J packages/marketing/src/marketing/services/intake-chat-types.ts [5dq,5dr,5dv]
+ours 5, K 7
+    K: Chat desk: a message is matched by its id only [skip ci]
+    ours: The chat fills and files the order's form; payment opens from the chat
+    alone [skip ci]
+J packages/marketing/src/marketing/services/intake-chat.ts [-] ours 8, K 9
+    K: Chat desk: a message is matched by its id only [skip ci]
+    ours: A form saved on the ads page changes the brief [skip ci]
+J packages/marketing/src/marketing/services/orchestrator-run.ts [-] ours 4, K 12
+    K: A paid order's talk really runs: scope from what was bought, walked past
+    a missing scope, one row where held [skip ci]
+    ours: Payment: the link needs the yes to the brief as it stands now [skip
+    ci]
+J packages/marketing/src/marketing/services/orchestrator-tasks.ts [-] ours 1, K
+17
+    K: WIP film watch record [skip ci]
+    ours: Signed intake: one brief per order, so payment is asked
+J packages/marketing/src/marketing/services/orchestrator-walk.ts [5dw] ours 2, K
+9
+    K: A paid order's talk goes the whole way: answered, its maker goes on, with
+    that order's packs [skip ci]
+    ours: No plan document is made or released before payment (5dw) [skip ci]
+J packages/marketing/src/marketing/services/pay-period.ts [-] ours 6, K 3
+    K: Our own order's client counts as set up and paid for its talks, under the
+    same release gates [skip ci]
+    ours: Readers of plan-approval move to the paid order; two minting roads go
+    [skip ci]
+J packages/marketing/src/marketing/services/queue-document.ts [-] ours 4, K 3
+    K: A sent-back, unpublished post's released parts go back to their makers
+    ours: Our plan documents are released by their signing manager [skip ci]
+J packages/marketing/src/marketing/services/revisions.ts [-] ours 2, K 7
+    K: Every asking of a client reaches the manager's one row [skip ci]
+    ours: Readers of plan-approval move to the paid order; two minting roads go
+    [skip ci]
+J packages/marketing/src/marketing/services/talks-unclosed.ts [-] ours 2, K 11
+    K: One row for one cause of a failing read [skip ci]
+    ours: A silent talk goes up the chart, alarms, and comes back by itself
+    [skip ci]
+J packages/marketing/src/marketing/services/toolhost-docs-submit.ts [-] ours 1,
+K 6
+    K: A returned post never stops: asked again, or back to the client [skip ci]
+    ours: Signed intake: one brief per order, so payment is asked
+J packages/marketing/src/marketing/services/toolhost-walk.ts [-] ours 1, K 5
+    K: Uploads and filed pictures pass the same door [skip ci]
+    ours: Long words from a client or an agent are neither refused nor cut [skip
+    ci]
+J packages/marketing/tests/limits/allowed-cuts.json [5dt] ours 4, K 2
+    K: A row's words are shortened aloud; the key's cut is listed [skip ci]
+    ours: Ads signature: its count and cuts listed, the reading probe signs
+    [skip ci]
+J packages/marketing/tests/limits/no-silent-cut.test.ts [-] ours 1, K 1
+    K: Long addresses and task names whole or refused; the cut helper is gone
+    ours: Long words from a client or an agent are neither refused nor cut [skip
+    ci]
+J packages/marketing/tests/marketing/services/intake-chat-kit.ts [5dq,5dv] ours
+6, K 7
+    K: Lines are saved before they are read, and all early ones are asked [skip
+    ci]
+    ours: Visitor actions are filed as ordered pairs and put on the order [skip
+    ci]
+J packages/marketing/tests/marketing/services/intake-chat-watch.test.ts [5dv]
+ours 4, K 1
+    K: Talk words: no fixed label beside a seat's words; tests want them whole
+    ours: A closing read before payment: each line judged whole against the
+    client's own words, a half answer reopens it [skip ci]
+J packages/marketing/tests/marketing/services/intake-needs.test.ts [5dv] ours 2,
+K 6
+    K: Tests made firm again: results asserted by value, no todo left [skip ci]
+    ours: Examples are asked and never a must; every other line is, closed by
+    the message that holds it (5dv part 1) [skip ci]
+J packages/marketing/tests/marketing/services/people-fuzz.test.ts [-] ours 2, K
+1
+    K: The fuzz walks the new billing method too [skip ci]
+    ours: The old plan approval goes; a paid order and one test kit replace it
+    [skip ci]
+J packages/marketing/tests/marketing/services/talk-q-probes.ts [-] ours 2, K 2
+    K: Join: test stand-ins give the new seen port and ads form [skip ci]
+    ours: Trial join: answer test helpers to the new ads signer and pay step
+    [skip ci]
+J packages/marketing/tests/marketing/services/talk-unclosed.test.ts [-] ours 2,
+K 1
+    K: Talk: a silent seat is told to the account manager [skip ci]
+    ours: A silent talk goes up the chart, alarms, and comes back by itself
+    [skip ci]
+J packages/marketing/tests/marketing/services/talk-walk.test.ts [-] ours 1, K 3
+    K: NOT FOR JOINING yet: a silent talk never leaves a dead task [skip ci]
+    ours: Three unclosed turns call the manager in, and hold no talk [skip ci]
+J packages/reader-panel/src/ask.ts [-] ours 1, K 4
+    K: One kept answer for every paid reading in the app; unreadable files set
+    aside
+    ours: A silent call is asked again from the kept turns, never from the start
+J packages/runner/src/index.ts [5dt] ours 2, K 7
+    K: Two seats read a client's words; both must say yes [skip ci]
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J packages/runner/src/intake-agents.ts [5dq,5dr,5dt,5dv] ours 13, K 11
+    K: Two seats read a client's words; both must say yes [skip ci]
+    ours: Four mends to what a client is told [skip ci]
+J packages/runner/src/intake-stages.ts [5dq,5dt,5dv] ours 9, K 7
+    K: One reading of a yes for consent lines too; reader's page cases [skip ci]
+    ours: Keep the not-sold sentence; 5dv mark follows the examples line [skip
+    ci]
+J packages/runner/src/intake-watch.ts [-] ours 1, K 6
+    K: One kept answer for every paid reading in the app; unreadable files set
+    aside
+    ours: A silent call is asked again from the kept turns, never from the start
+J packages/runner/src/runner.ts [5dt] ours 4, K 2
+    K: A ruled task is run with the words and refused work whole [skip ci]
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J packages/runner/src/sdk-session.ts [-] ours 3, K 2
+    K: Every reason, held record, notice and client text goes whole
+    ours: The host stores what each run has spent at every turn [skip ci]
+J packages/signup/src/callback.ts [5dq,5dr] ours 3, K 5
+    K: Only the current page opens an order; any other holds [skip ci]
+    ours: The period's budget is the sum of its paid events; ads orders too
+    [skip ci]
+J packages/signup/src/flow.ts [5dq,5dr] ours 2, K 5
+    K: Payment: every open page is closed by a change that leaves it behind
+    ours: A payment that waits says why, and links to the chat that mends it
+J packages/signup/tests/review-closed-page.test.ts [5dq,5dr] ours 1, K 1
+    K: Only the current page opens an order; any other holds [skip ci]
+    ours: payment: there is no study fee (5dq, 5dr) [skip ci]
+J packages/stranger-test/src/guide-run.ts [-] ours 1, K 0
+    ours: A silent call is asked again from the kept turns, never from the start
+J packages/stranger-test/src/viewers.ts [-] ours 1, K 0
+    ours: A silent call is asked again from the kept turns, never from the start
+J packages/task-visitor/src/visitor.ts [-] ours 1, K 0
+    ours: A silent call is asked again from the kept turns, never from the start
+J packages/viewer-frames/src/viewer.ts [-] ours 1, K 0
+    ours: A silent call is asked again from the kept turns, never from the start
+J packages/worker-service/src/ads-act-gate.ts [-] ours 1, K 1
+    K: A yes covers only what the page showed; a campaign matches it [skip ci]
+    ours: Ads: the creative director signs every ad before the client is asked
+    [skip ci]
+J packages/worker-service/src/ads-order-build.ts [-] ours 1, K 3
+    K: A silent ads maker or writer ends in one row, never a resend [skip ci]
+    ours: Ads: a film ad with no watcher's report waits alone [skip ci]
+J packages/worker-service/src/ads-order.ts [-] ours 2, K 12
+    K: A cut-off try reopens its row; our own fault closes no order [skip ci]
+    ours: Ads: a client's own film is their file, confirmed, and never in org/
+    [skip ci]
+J packages/worker-service/src/ads-preflight.ts [-] ours 4, K 5
+    K: Ads: a wordless reading is none; a kept one is tied to its rules [skip
+    ci]
+    ours: Ads: a client's own film is their file, confirmed, and never in org/
+    [skip ci]
+J packages/worker-service/src/index.ts [-] ours 4, K 14
+    K: One standing matter keeps one row; a third try goes to a person [skip ci]
+    ours: Payment: the read-back after payment goes; the one yes stands as it
+    [skip ci]
+J packages/worker-service/src/search-order.ts [-] ours 1, K 4
+    K: A first reading that throws is counted on the clock; kept reads stay
+    bought [skip ci]
+    ours: The search judges read the client's examples too [skip ci]
+J packages/worker-service/src/search-talk.ts [-] ours 1, K 8
+    K: A first reading that throws is counted on the clock; kept reads stay
+    bought [skip ci]
+    ours: The search judges read the client's examples too [skip ci]
+J packages/worker-service/tests/ads-preflight.test.ts [-] ours 1, K 3
+    K: The ads preflight fixture names its client [skip ci]
+    ours: Ads: the creative director signs every ad before the client is asked
+    [skip ci]
+J packages/worker-service/tests/ads-talk.test.ts [-] ours 1, K 10
+    K: Types in the talk tests; take-back: hard rule and no work while open
+    [skip ci]
+    ours: Ads: the creative director signs every ad before the client is asked
+    [skip ci]
+J packages/worker-service/tests/combo-order-live.test.ts [5dv] ours 4, K 5
+    K: Pasted tabs are taken; a dead reading is our silence; test helpers [skip
+    ci]
+    ours: Payment: nothing is asked of the client before the first made step
+J tests/journeys/logo-launch.test.ts [-] ours 3, K 3
+    K: Pasted tabs are taken; a dead reading is our silence; test helpers [skip
+    ci]
+    ours: WIP: logo and website walks answer the whole list [skip ci]
+J tests/journeys/seo-geo.test.ts [-] ours 1, K 2
+    K: Journeys: reviewer reasons, search form and the chat's remaining lines
+    ours: Journeys take the new road; nothing is asked of who buys after payment
+    [skip ci]
+J tests/journeys/seo-report-revise.test.ts [-] ours 2, K 2
+    K: Journeys: reviewer reasons, search form and the chat's remaining lines
+    ours: A service bought again gets its own yes; the old brief helper goes
+    [skip ci]
+J tests/journeys/social-wire.ts [-] ours 1, K 2
+    K: Pasted tabs are taken; a dead reading is our silence; test helpers [skip
+    ci]
+    ours: Journeys take the new road; nothing is asked of who buys after payment
+    [skip ci]
+J tests/journeys/social-writer.ts [-] ours 1, K 1
+    K: Journeys: reviewer reasons, search form and the chat's remaining lines
+    ours: Journeys take the new road; nothing is asked of who buys after payment
+    [skip ci]
+J tests/journeys/website-concepts.test.ts [-] ours 1, K 1
+    K: Journeys and test intake: the stand-in client answers every line (5dp,
+    5dq)
+    ours: A service bought again gets its own yes; the old brief helper goes
+    [skip ci]
+J tests/journeys/website-wire.ts [-] ours 3, K 3
+    K: Pasted tabs are taken; a dead reading is our silence; test helpers [skip
+    ci]
+    ours: Logo and website journeys follow the intake and brief rules
+J tests/journeys/website.test.ts [-] ours 1, K 2
+    K: The website journey hands its chat over, as the file is opened from it
+    [skip ci]
+    ours: A service bought again gets its own yes; the old brief helper goes
+    [skip ci]
+J tests/journeys/world.ts [-] ours 4, K 3
+    K: One stand-in intake list for journeys and the road (5dp)
+    ours: A service bought again gets its own yes; the old brief helper goes
+    [skip ci]
+J tools/five-services.test.mjs [-] ours 1, K 1
+    K: Five services: list the client's own downloads; shared intakes aside
+    ours: intake: tools checks read the shared lines; held keys pinned; wording
+    [skip ci]
+J tools/fixtures/word-checks.json [5br] ours 3, K 19
+    K: Word checks: the page look reads the browser's own error words [skip ci]
+    ours: tools: list and class the lines two old checks now meet
+J tools/intake-language.test.mjs [-] ours 1, K 1
+    K: Two stale readers: field lists and the language line are composed
+    ours: intake: tools checks read the shared lines; held keys pinned; wording
+    [skip ci]
+J tools/intake-stages.test.mjs [5dv] ours 3, K 2
+    K: Take the shared stand-in client; the unconfirmed-brief test
+    ours: Examples are asked and never a must; every other line is, closed by
+    the message that holds it (5dv part 1) [skip ci]
+J tools/launch-services.test.mjs [-] ours 1, K 1
+    K: Two stale readers: field lists and the language line are composed
+    ours: intake: tools checks read the shared lines; held keys pinned; wording
+    [skip ci]
+J tools/lib/five-services-allowed.json [5dt] ours 5, K 9
+    K: Checks: every paid call names its service; removed-thing lines listed
+    [skip ci]
+    ours: tools: list and class the lines two old checks now meet
+J tools/lib/intake-gate.mjs [5dv] ours 3, K 4
+    K: a typed intake name is taken only where it can be read from; a named
+    paper that is not there is thrown, never read as no answers [skip ci]
+    ours: One-off work has no term or calendar; a site asks what changes after
+    launch [skip ci]
+J tools/lib/intake-testkit.mjs [5dt] ours 3, K 2
+    K: Take the shared stand-in client; the unconfirmed-brief test
+    ours: Old pool cut: the test intake answers every website question, so
+    concept-judge and make-return run under the pool trap [skip ci]
+J tools/lib/motion-gemini.mjs [-] ours 2, K 5
+    K: Keep a paid answer only once its reader took it; a talk ask is declared
+    [skip ci]
+    ours: Ads: one-film-first counts every order; a new link voids the yes [skip
+    ci]
+J tools/lib/visual-flow-init.mjs [-] ours 1, K 4
+    K: init and reintake rewrite no intake name; a named intake that cannot be
+    read is thrown, never read as no answers [skip ci]
+    ours: intake: motion chosen before payment reaches the order; the order gate
+    reads the shared lines [skip ci]
+D packages/host-prod/src/read-back-order.ts
+    deleted by ours: 92db40b201 Payment: the read-back after payment goes; the
+    one yes stands as it [skip ci]
+D packages/host-prod/src/read-back-talk.ts
+    deleted by ours: 92db40b201 Payment: the read-back after payment goes; the
+    one yes stands as it [skip ci]
+D packages/host-prod/src/read-back-wiring.ts
+    deleted by ours: 92db40b201 Payment: the read-back after payment goes; the
+    one yes stands as it [skip ci]
+D packages/host-prod/tests/read-back-order.test.ts
+    deleted by ours: 92db40b201 Payment: the read-back after payment goes; the
+    one yes stands as it [skip ci]
+D packages/host-prod/tests/read-back-sector.test.ts
+    deleted by ours: 92db40b201 Payment: the read-back after payment goes; the
+    one yes stands as it [skip ci]
+D packages/host-prod/tests/review-today-page-once.test.ts
+    deleted by ours: 92db40b201 Payment: the read-back after payment goes; the
+    one yes stands as it [skip ci]
+D packages/host-prod/tests/review-today-read-back.test.ts
+    deleted by ours: 92db40b201 Payment: the read-back after payment goes; the
+    one yes stands as it [skip ci]
+D packages/marketing/src/marketing/services/plan-settle.ts
+    deleted by ours: 9fd90a9199 WIP: take out the old plan approval act (not yet
+    green) [skip ci]
+D packages/marketing/src/marketing/services/plan.ts
+    deleted by ours: 9fd90a9199 WIP: take out the old plan approval act (not yet
+    green) [skip ci]
+D packages/marketing/src/marketing/services/told-cut.ts
+    deleted by K: cac3c6bdbe Long addresses and task names whole or refused; the
+    cut helper is gone
+D packages/marketing/tests/limits/no-count-end.test.ts
+    deleted by K:
+D packages/marketing/tests/marketing/services/intake-replay-nothing.test.ts
+    deleted by K:
+D packages/runner/src/quiet.ts
+    deleted by K:
+D packages/runner/tests/no-cut.test.ts
+    deleted by K:
+G agents/account-manager/agent.md
+G agents/arabic-editor/agent.md
+G agents/client-onboarding/agent.md
+G agents/copywriter/agent.md
+G agents/creative-director/agent.md
+G agents/cro-specialist/agent.md
+G agents/film-editor/agent.md
+G agents/film-producer/agent.md
+G agents/generation-specialist/agent.md
+G agents/graphic-designer/agent.md
+G agents/gulf-reader/agent.md
+G agents/logo-designer/agent.md
+G agents/managing-director/agent.md
+G agents/marketing-analyst/agent.md
+G agents/marketing-strategist/agent.md
+G agents/operations-manager/agent.md
+G agents/performance-lead/agent.md
+G agents/ppc-specialist/agent.md
+G agents/project-manager/agent.md
+G agents/quality-reviewer/agent.md
+G agents/seo-specialist/agent.md
+G agents/social-media-manager/agent.md
+G agents/web-developer/agent.md
+G docs/api/client-v1.json
+G docs/pool-report/social-content.md
+G docs/pool-report/website.md
+G docs/rules-register/files.json
+G docs/rules-register/lines.json
+G org/knowledge-pool.json
+G org/monitor/tool-bytes.json
+G org/pool-ingests.json
+G packages/client-sdk/src/api-types.gen.ts
+G packages/contract/src/marketing-lifecycle.ts
+
+== intake-list 9aebb16c: 1 files first clash here
+J apps/web/tests/e2e/launch-walk.test.ts [-] ours 1, K 2
+    K: The walk's stand-in gives a consent as a real client does [skip ci]
+    ours: The launch walk tells its story and follows the one yes [skip ci]
+
+== client-refs 453d2da8: 110 files first clash here
+J .github/workflows/check.yml [5dt] ours 2, K 15
+    K: A failing journey prints its reason when it ends [skip ci]
+    ours: 5dt: the pull request check runs the gate tests; owner-rule tests
+    follow [skip ci]
+J apps/web/src/app/start/ads/actions.ts [-] ours 4, K 3
+    K: The ads and search forms keep an open payment page unless they must
+    ours: A changed ads form closes the unpaid order's payment page [skip ci]
+J docs/verification/join-combines.md [5dt] ours 3, K 28
+    K: Five silent kinds come back with nothing made twice; cards drop holds
+    silence [skip ci]
+    ours: Agent lines: conflict notes for the joiner [skip ci]
+J org/talk-channels.json [5dt] ours 4, K 66
+    K: Four scans after the lift join: lists, the picture talk's own yes, two
+    probes [skip ci]
+    ours: Payment: the read-back after payment goes; the one yes stands as it
+    [skip ci]
+J packages/contract/src/marketing-floor-verdict.ts [5dt] ours 1, K 5
+    K: The shared compare keeps the short name at its calls [skip ci]
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J packages/contract/src/marketing-tools.ts [5dt] ours 2, K 8
+    K: An answer to the client is signed only once the change is made [skip ci]
+    ours: WIP agent lines: mend them at their sources, regenerate [skip ci]
+J packages/eval-run/tests/kit.ts [5dt] ours 1, K 1
+    K: eval-run: load the knowledge pool once, before the timed tests
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J packages/marketing/src/marketing/services/council-round.ts [5dt] ours 2, K 2
+    K: One kept answer for every paid reading in the app; unreadable files set
+    aside
+    ours: Old pool cut: the picture judge is given all it judges by, and no
+    prompt names a paper it does not carry [skip ci]
+J packages/marketing/src/marketing/services/floor-judge.ts [5dt] ours 1, K 3
+    K: Every reason, held record, notice and client text goes whole
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J packages/marketing/src/marketing/services/floor-pair.ts [5dt] ours 1, K 5
+    K: Pair judge: the references check comes first [skip ci]
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J packages/marketing/tests/marketing/services/talk-share-d.test.ts [5dt] ours 1,
+K 3
+    K: Floor guidelines: a seat's no to a ruling is a no [skip ci]
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J packages/reader-panel/src/ruler.ts [5dt] ours 1, K 7
+    K: One kept answer for every paid reading in the app; unreadable files set
+    aside
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J packages/runner/src/door-session.ts [5dt] ours 2, K 1
+    K: A manager's ruling goes out on the ruling model, at every door
+    ours: 5dt: the old guide road is deleted with its two dead checks [skip ci]
+J tools/action-steps.test.mjs [5dt] ours 2, K 1
+    K: Talks: a ruled website document is remade by its writer and taken [skip
+    ci]
+    ours: 5dt: the old guide road is deleted with its two dead checks [skip ci]
+J tools/arabic-talks-bind.test.mjs [5dt] ours 1, K 9
+    K: Arabic writer's fault is hard: held with one row until new wording passes
+    [skip ci]
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J tools/claude-seat.mjs [5dt] ours 1, K 2
+    K: File every answer as it arrives; a refusal is never read back [skip ci]
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J tools/floor-all.mjs [5dt] ours 1, K 13
+    K: A build's refusal ends after the whole judging; the floor refuses bytes
+    too
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J tools/floor-gate.mjs [5dt] ours 1, K 9
+    K: A build's refusal ends after the whole judging; the floor refuses bytes
+    too
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J tools/gen-loop-talk.test.mjs [5dt] ours 2, K 4
+    K: Lift tests: a dropped card nobody could read stays held; lift asks save
+    [skip ci]
+    ours: 5dt: tests follow the cut; the lead's push script runs no pool job
+    [skip ci]
+J tools/judge-talk-words.test.mjs [5dt] ours 1, K 3
+    K: A confirmation is the seat's own words; an unchanged build asks nobody
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J tools/lib/action-steps.mjs [5dt] ours 2, K 1
+    K: Talks: a ruled website document is remade by its writer and taken [skip
+    ci]
+    ours: 5dt: the old guide road is deleted with its two dead checks [skip ci]
+J tools/lib/app-look/directions.mjs [5dt] ours 2, K 3
+    K: Talks: the app's screens and directions reviews hold when unconfirmed
+    [skip ci]
+    ours: 5dt: the old guide road is deleted with its two dead checks [skip ci]
+J tools/lib/app-look/standin.mjs [5dt] ours 1, K 2
+    K: app-look runs to the owner's yes on stand-ins: the demo order has its
+    answers, and the stand-in seats answer the sector bar [skip ci]
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J tools/lib/arabic-scope.mjs [5dt] ours 3, K 13
+    K: One rule for the split marks of marketing-internals, not two [skip ci]
+    ours: Payment: the read-back after payment goes; the one yes stands as it
+    [skip ci]
+J tools/lib/claude-ask.mjs [5dt] ours 1, K 8
+    K: A piece made from a file the loop never saw is not handed back [skip ci]
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J tools/lib/copy-review-command.mjs [5dt] ours 2, K 3
+    K: Ruled cases for the finished screens' review and the copy command [skip
+    ci]
+    ours: Old pool cut: the last lines that sent a seat to the pool, the
+    website's block list from code, and a trap test over every code file [skip
+    ci]
+J tools/lib/gen-loop-fake.mjs [5dt] ours 2, K 0
+    ours: Old pool cut: the picture judge is given all it judges by, and no
+    prompt names a paper it does not carry [skip ci]
+J tools/lib/gen-loop-talk.mjs [5dt] ours 1, K 11
+    K: Two seats' list has its own step; a probe keeps its own answer [skip ci]
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J tools/lib/hand-over.mjs [5dt] ours 1, K 28
+    K: hand-over: the same words stay held whatever the version; units kept
+    [skip ci]
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J tools/lib/interaction-testkit.mjs [5dt] ours 1, K 1
+    K: A confirmation is the seat's own words; an unchanged build asks nobody
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J tools/lib/limits-allow.mjs [5dt] ours 1, K 5
+    K: Sweep names its service; the file-header lengths are listed as what they
+    are [skip ci]
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J tools/lib/open-talk.mjs [5dt] ours 1, K 26
+    K: A replaced talk is cleared by any later confirmed talk on the changed
+    piece; it is replaced once and blocks no ask [skip ci]
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J tools/lib/opening-receipt.mjs [5dt] ours 1, K 11
+    K: Every road hands a maker the ruling through one function [skip ci]
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J tools/lib/opening-talk.mjs [5dt] ours 1, K 16
+    K: Opening talk: the seat's reply is handed to the talk as say [skip ci]
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J tools/lib/order-call-sites.mjs [5dt] ours 4, K 1
+    K: Mend the reds left at the join
+    ours: Join-chat with the cut: site-used listed, combines recorded [skip ci]
+J tools/lib/picture-judge.mjs [5dt] ours 2, K 24
+    K: Four scans after the lift join: lists, the picture talk's own yes, two
+    probes [skip ci]
+    ours: Old pool cut: the picture judge is given all it judges by, and no
+    prompt names a paper it does not carry [skip ci]
+J tools/lib/read-back-talk.mjs [5dt] ours 1, K 13
+    K: A replaced talk is its own end: unsettled, passes nothing, and only a
+    later settled talk on the piece clears it [skip ci]
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J tools/lib/sector-bar-door.mjs [5dt] ours 3, K 7
+    K: An unsaid sector point holds with one row; blind words are no verdict
+    [skip ci]
+    ours: Old pool cut: the pool exam's judging lift goes out with its tool
+    (lead's ruling); those runs are held [skip ci]
+J tools/lib/sector-bar-step.mjs [5dt] ours 1, K 17
+    K: Website: why our checks refused a build reaches the builder and the row
+    [skip ci]
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J tools/lib/social-film-script.mjs [5dt] ours 1, K 5
+    K: Callers on the shape rule: one re-ask at once, new lock, strict scores
+    [skip ci]
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J tools/lib/social-film-talk.mjs [5dt] ours 1, K 8
+    K: Talks: the film script's talk is placed by its own step; the probe uses
+    it [skip ci]
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J tools/lib/social-genfilm-people.mjs [5dt,5dy] ours 2, K 7
+    K: Keep a paid answer only once its reader took it; a talk ask is declared
+    [skip ci]
+    ours: 5dy: a film's judge reads the film model's guide [skip ci]
+J tools/lib/social-ideas-first.mjs [5dt] ours 2, K 8
+    K: Plain words keep their brackets; a one-answer reader still files [skip
+    ci]
+    ours: WIP agent lines: mend them at their sources, regenerate [skip ci]
+J tools/lib/social-order-judge.mjs [5dt] ours 1, K 10
+    K: A judging answer is read one way: no quoted form is a verdict [skip ci]
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J tools/lib/social-order-senior.mjs [5dt] ours 2, K 14
+    K: Two faces in a set: it waits under one row, remake or two people [skip
+    ci]
+    ours: 5dt: the old guide road is deleted with its two dead checks [skip ci]
+J tools/lib/study-talk.mjs [5dt] ours 1, K 7
+    K: Talks with no made piece: the ruling is the answer [skip ci]
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J tools/lib/talk-maker.mjs [5dt] ours 1, K 9
+    K: Talks: one remake road for a ruled source, filed and signed (WIP) [skip
+    ci]
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J tools/lib/talk-ruling.mjs [5dt] ours 1, K 61
+    K: a held picture talk spends no try with nothing new; the client's late
+    photo is read first [skip ci]
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J tools/lib/talk-seat.mjs [5dt] ours 1, K 33
+    K: Web build: the web app loads no seat chain and reads no org file at run
+    [skip ci]
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J tools/lib/talk-shelf.mjs [5dt] ours 1, K 26
+    K: A matter's talks are a line: its row and take-up follow the newest [skip
+    ci]
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J tools/lib/talks.mjs [5dt] ours 1, K 49
+    K: The row of a refused build says the new one is being judged, not the old
+    no [skip ci]
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J tools/lib/usage.mjs [5dt] ours 3, K 7
+    K: Stop looked for at the usage gate; the yes-wait reminds, ends on a change
+    [skip ci]
+    ours: 5dt: a website model call without its order is refused again [skip ci]
+J tools/lib/visual-flow-make.mjs [5dt] ours 2, K 12
+    K: Second read: its row is written with the order, not only held in memory
+    [skip ci]
+    ours: 5dt: the old guide road is deleted with its two dead checks [skip ci]
+J tools/lib/website-build-maker.mjs [5dt] ours 2, K 8
+    K: The site builder declares the refused files it shows its draft [skip ci]
+    ours: Old pool cut: the last lines that sent a seat to the pool, the
+    website's block list from code, and a trap test over every code file [skip
+    ci]
+J tools/lib/website-interaction.mjs [5dt] ours 1, K 10
+    K: Plain words keep their brackets; a one-answer reader still files [skip
+    ci]
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J tools/lib/website-makers.mjs [5dt] ours 2, K 6
+    K: A change asked of a built site is made, judged and closed by the clock
+    [skip ci]
+    ours: Old pool cut: the test table names the guard that goes red; two
+    comments stop naming the floor guidelines [skip ci]
+J tools/lib/website-state.mjs [5dt] ours 2, K 3
+    K: An approval is of one build: a rebuild goes back to review and the client
+    [skip ci]
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J tools/lib/website-steps.mjs [5dt] ours 1, K 6
+    K: Website: a repaired build is filed with its media plan [skip ci]
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J tools/media-review.mjs [5dt] ours 2, K 18
+    K: Media review: refused without --order; two ruled readers named again
+    [skip ci]
+    ours: 5dt: media-review loads under plain node again; client-arabic as it
+    was [skip ci]
+J tools/media-review.test.mjs [5dt] ours 2, K 1
+    K: Media talk: a piece by its order id, merged under the one lock [skip ci]
+    ours: 5dt: media-review loads under plain node again; client-arabic as it
+    was [skip ci]
+J tools/named-calls.test.mjs [5dt] ours 1, K 3
+    K: A confirmation is the seat's own words; an unchanged build asks nobody
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J tools/picture-judge.test.mjs [5dt] ours 2, K 7
+    K: The picture's files are looked for again right before a ruled act [skip
+    ci]
+    ours: Old pool cut: the picture judge is given all it judges by, and no
+    prompt names a paper it does not carry [skip ci]
+J tools/pre-make.test.mjs [5dt] ours 1, K 2
+    K: Old reds: stand-ins answer the bar as asked; two gate openers named [skip
+    ci]
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J tools/review-talks-legal.test.mjs [5dt] ours 1, K 2
+    K: Mend the reds of the outcomes: work a failed try filed stays, an
+    unconfirmed ruling is no refusal, list rows and fixtures [skip ci]
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J tools/rules-u11.test.mjs [5dt] ours 1, K 2
+    K: A send with no known end has a row however it is worded; a try is taken
+    back once; three kill walks green again [skip ci]
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J tools/second-read.test.mjs [5dt] ours 1, K 3
+    K: Red tests: lists, renamed payment proof, test stand-ins brought to the
+    rules, 'smart' in the client question [skip ci]
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J tools/sector-bar-step.test.mjs [5dt] ours 1, K 7
+    K: Sector bar: a build that cannot be compared is held with its row [skip
+    ci]
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J tools/talk-due-first.test.mjs [5dt] ours 1, K 10
+    K: The last reds: the sweep sees a talk waiting on a failed make; tests run
+    at the clock's time; two stand-ins answer what is now asked [skip ci]
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J tools/talk-fails-closed.test.mjs [5dt] ours 2, K 2
+    K: Talks: tests name the job their talks belong to (run pending)
+    ours: Old pool cut: two joined tests fit the cut: a website call is given
+    its order; two deleted callers leave seven [skip ci]
+J tools/talk-guard-allowed.json [5dt] ours 1, K 27
+    K: four reds after the join: typecheck, the planted kind names its channel,
+    one dead row, one row listed twice [skip ci]
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J tools/talk-handed-shape.test.mjs [5dt] ours 1, K 2
+    K: Full words: nothing cut, the manager sees all, a question is answered
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J tools/talk-holds.test.mjs [5dt] ours 1, K 5
+    K: After a ruling, the asker's no sends the work back
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J tools/talk-maker.test.mjs [5dt] ours 1, K 13
+    K: Tests read the ruling's words and the refused work after them [skip ci]
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J tools/talk-probes/film-seats.mjs [5dt] ours 1, K 8
+    K: Film script, direction, loop review and lettering pass only by the change
+    [skip ci]
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J tools/talk-probes/interaction-score.mjs [5dt] ours 1, K 7
+    K: Join mended: one findings list a reading; media takes its own talk [skip
+    ci]
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J tools/talk-probes/picture-judge.mjs [5dt] ours 2, K 15
+    K: The picture walk's stand-in answers the reviewer's own check [skip ci]
+    ours: Old pool cut: every seat keeps every owner rule id it held, from the
+    ledger's wording; rule-reach fails on a loss; rule-line tests back [skip ci]
+J tools/talk-probes/studies-choice.mjs [5dt] ours 1, K 10
+    K: Probes: the direction's maker rewrites its record on the ruling [skip ci]
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J tools/talk-received.test.mjs [5dt] ours 1, K 7
+    K: Tests read the ruling's words and the refused work after them [skip ci]
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J tools/talk-reopen.test.mjs [5dt] ours 1, K 8
+    K: Mend the reds of the outcomes: work a failed try filed stays, an
+    unconfirmed ruling is no refusal, list rows and fixtures [skip ci]
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J tools/talk-shelf-ruled.test.mjs [5dt] ours 1, K 5
+    K: A held judge talk comes back by itself
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J tools/website-interaction.test.mjs [5dt] ours 1, K 5
+    K: A confirmation is the seat's own words; an unchanged build asks nobody
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+J tools/website-talks.test.mjs [5dt] ours 1, K 3
+    K: Lift tests: stand-ins answer the two seats honestly [skip ci]
+    ours: 5dt: the cut test reads what the door adds [skip ci]
+D org/pack-script-gates.json
+    deleted by ours:
+D packages/marketing/src/marketing/services/floor-guide-guard.ts
+    deleted by ours:
+D packages/marketing/src/marketing/services/floor-guide-parts.ts
+    deleted by ours:
+D packages/marketing/src/marketing/services/floor-guide-prompts.ts
+    deleted by ours:
+D packages/marketing/src/marketing/services/floor-guide-talks.ts
+    deleted by ours:
+D packages/marketing/src/marketing/services/floor-guide.ts
+    deleted by ours:
+D packages/marketing/tests/marketing/floor-guide-kit.ts
+    deleted by ours:
+D packages/runner/src/floor-seats.ts
+    deleted by ours:
+D packages/runner/src/pack-scope.ts
+    deleted by ours:
+D packages/runner/src/packs.ts
+    deleted by ours:
+D packages/runner/tests/pack-scope.test.ts
+    deleted by ours:
+D tools/door-ab.mjs
+    deleted by ours:
+D tools/lib/action-gaps.mjs
+    deleted by ours:
+D tools/lib/gap-handover.mjs
+    deleted by ours:
+D tools/lib/guide-audit.mjs
+    deleted by ours:
+D tools/lib/pool-audit-owner.mjs
+    deleted by ours:
+D tools/lib/pool-exam-mark.mjs
+    deleted by ours:
+D tools/lib/rerank-client.mjs
+    deleted by ours:
+D tools/lib/search-health.mjs
+    deleted by ours:
+D tools/lib/sector-bar-standin.mjs
+    deleted by ours:
+D tools/lib/social-seat-guides-cases.mjs
+    deleted by ours: 65d4c1b33c 5dt: the action cut of the rule text goes with
+    the guides [skip ci]
+D tools/lib/studies-choice.mjs
+    deleted by ours:
+D tools/rule-step-flows.test.mjs
+    deleted by ours: 65d4c1b33c 5dt: the action cut of the rule text goes with
+    the guides [skip ci]
+D tools/social-receipt.test.mjs
+    deleted by ours: 4d0d7f1ba3 5dt: the old guide road is deleted with its two
+    dead checks [skip ci]
+D tools/talk-probes/guide-dropped.mjs
+    deleted by ours:
+D tools/talk-probes/guide-research.mjs
+    deleted by ours:
+G docs/flow-map/flow.json
+G org/monitor/line-caps.json
+
+== paid-budget 9fe6689b: 2 files first clash here
+J apps/web/src/lib/team-words.ts [-] ours 3, K 16
+    K: A refused film press keeps the line; a turned-down item says so and
+    offers no done [skip ci]
+    ours: An ads budget with no yes is a missing answer, so no payment page
+    [skip ci]
+J packages/signup/src/replace.ts [5dq,5dr] ours 2, K 2
+    K: Payment: every open page is closed by a change that leaves it behind
+    ours: A changed ads form closes the unpaid order's payment page [skip ci]
+
+== intake-browser ca033f80: 25 files first clash here
+J apps/web/src/components/client/direction-pick.tsx [-] ours 1, K 0
+    ours: Every client text box keeps long words; count rows say why [skip ci]
+J apps/web/src/components/client/profile-line.tsx [-] ours 1, K 0
+    ours: Every client text box keeps long words; count rows say why [skip ci]
+J apps/web/src/components/client/profile-view.tsx [-] ours 1, K 0
+    ours: Every client text box keeps long words; count rows say why [skip ci]
+J apps/web/src/components/client/talk-composer.tsx [5dp] ours 1, K 0
+    ours: chat: the main chat takes words of any length (5dp)
+J apps/web/src/components/client/talk-files.tsx [5dp] ours 1, K 0
+    ours: chat: the main chat takes words of any length (5dp)
+J apps/web/src/server/change-guard.ts [-] ours 1, K 1
+    K: Join: the chat is 041378c2a5; no-limits and old ways wait [skip ci]
+    ours: Past the guard the change chats keep words whole, numbered [skip ci]
+J apps/web/src/server/chat-desk-engine.ts [5dp] ours 2, K 6
+    K: Chat desk: a message is matched by its id only [skip ci]
+    ours: Order chats take files by name; practice pays by event; tests follow
+    [skip ci]
+J apps/web/src/server/chat-desk-post.ts [5dp] ours 1, K 0
+    ours: chat: the main chat takes words of any length (5dp)
+J apps/web/src/server/data/mine-concept-chat.ts [-] ours 1, K 0
+    ours: Past the guard the change chats keep words whole, numbered [skip ci]
+J apps/web/tests/audit-inputs.test.tsx [5dp] ours 2, K 2
+    K: Made work of an unpaid order is shown nowhere; social form tests fixed
+    [skip ci]
+    ours: Ads page inputs test stands the saving call the page now uses [skip
+    ci]
+J apps/web/tests/job-page-states.test.tsx [-] ours 1, K 2
+    K: test: the intake list in a web test world is opt-in [skip ci]
+    ours: A payment that waits says why, and links to the chat that mends it
+J apps/web/tests/order-truth-refused.test.ts [-] ours 3, K 2
+    K: test: the intake list in a web test world is opt-in [skip ci]
+    ours: A payment that waits says why, and links to the chat that mends it
+J apps/web/tests/review-words-doors.test.ts [-] ours 1, K 0
+    ours: Past the guard the change chats keep words whole, numbered [skip ci]
+J packages/contract/src/marketing-consult.ts [5dt] ours 3, K 19
+    K: A lift mark's kind has no ceiling of its own [skip ci]
+    ours: Payment: the read-back after payment goes; the one yes stands as it
+    [skip ci]
+J packages/contract/src/marketing-figures.ts [-] ours 1, K 41
+    K: A row closes as passed only when its own step passed [skip ci]
+    ours: figures: a price table too old to read with is told and alarmed
+J packages/engine/src/marketing/figures-alarms.ts [-] ours 1, K 2
+    K: A held reply's row: the seat sees the draft and must declare its answer
+    ours: figures: a price table too old to read with is told and alarmed
+J packages/host-prod/src/ads-bidder.ts [-] ours 2, K 3
+    K: Ruled maker gets the ruling and its old work: support, click cap, intake
+    [skip ci]
+    ours: WIP agent lines: mend them at their sources, regenerate [skip ci]
+J packages/marketing/src/marketing/services/talk-turns-run.ts [-] ours 1, K 2
+    K: Unread is counted in the store; its row closes and reopens [skip ci]
+    ours: A silent talk goes up the chart, alarms, and comes back by itself
+    [skip ci]
+J packages/marketing/src/marketing/services/talks-alarm.ts [-] ours 1, K 4
+    K: Held rows: a later hold keeps the first date; each rise is told [skip ci]
+    ours: figures: the stale price alarm holds no delivery or closing
+J packages/marketing/src/marketing/services/talks.ts [-] ours 1, K 19
+    K: Held rows: a reason table ends them; a reopened row keeps its deadline
+    [skip ci]
+    ours: figures: the stale price alarm holds no delivery or closing
+J packages/marketing/src/marketing/services/toolhost-public.ts [-] ours 1, K 1
+    K: Every reason, held record, notice and client text goes whole
+    ours: figures: a price table too old to read with is told and alarmed
+J packages/worker-service/src/ads-bid.ts [-] ours 1, K 6
+    K: A done mark frees once; an intake that holds no record is unreadable
+    ours: Two asks for a click cap, then the performance lead [skip ci]
+J packages/worker-service/src/ads-core.ts [-] ours 3, K 14
+    K: A cut-off try reopens its row; our own fault closes no order [skip ci]
+    ours: Ads: a client's own film is their file, confirmed, and never in org/
+    [skip ci]
+J packages/worker-service/src/ads-ports.ts [-] ours 3, K 6
+    K: A silent ads maker or writer ends in one row, never a resend [skip ci]
+    ours: Ads: a client's own film is their file, confirmed, and never in org/
+    [skip ci]
+D apps/web/tests/words-whole.test.ts
+    deleted by K:
+
+== agent-lines 8b495d20: 20 files first clash here
+J packages/arabic-gate/src/protocol.ts [-] ours 1, K 1
+    K: Talk path: a seat's words whole, asked in full [skip ci]
+    ours: WIP agent lines: mend them at their sources, regenerate [skip ci]
+J packages/contract/src/marketing-art-meeting-notes.ts [-] ours 1, K 1
+    K: Every record that holds a seat's words keeps its line breaks
+    ours: WIP agent lines: mend them at their sources, regenerate [skip ci]
+J packages/contract/src/marketing-meeting.ts [-] ours 1, K 1
+    K: Every record that holds a seat's words keeps its line breaks
+    ours: WIP agent lines: mend them at their sources, regenerate [skip ci]
+J packages/host-pg/src/store-ops.ts [-] ours 1, K 2
+    K: Talks: both stores keep what a ruled talk says; no paid re-reading [skip
+    ci]
+    ours: Removed values never stop the store: a removed value is read as gone
+    [skip ci]
+J packages/marketing/src/marketing/memory/store-ops.ts [-] ours 2, K 2
+    K: Talks: both stores keep what a ruled talk says; no paid re-reading [skip
+    ci]
+    ours: A store written by the old code opens, every kind of document [skip
+    ci]
+J packages/marketing/src/marketing/services/meeting-text.ts [-] ours 2, K 1
+    K: Packages: no seat is cut or asked to be short, anywhere [skip ci]
+    ours: Client names as the client writes them; our naming for our app only
+J packages/marketing/src/marketing/services/toolhost-meeting-close.ts [-] ours
+1, K 1
+    K: Meetings: a ruling against is acted on, never its own answer [skip ci]
+    ours: WIP agent lines: mend them at their sources, regenerate [skip ci]
+J packages/marketing/src/marketing/services/toolhost-recommend.ts [-] ours 1, K
+3
+    K: Unread holds in the tools; the maker's words are kept and filed [skip ci]
+    ours: A client fact is stated or not given; a guess is refused by name [skip
+    ci]
+J packages/runner/package.json [-] ours 1, K 5
+    K: A production install holds what each package's src/ loads [skip ci]
+    ours: Four mends to what a client is told [skip ci]
+J packages/runner/src/adjust-agent.ts [-] ours 2, K 2
+    K: Two seats read a client's words; both must say yes [skip ci]
+    ours: Four mends to what a client is told [skip ci]
+J skills/document-shapes/paid-media-plan.json [-] ours 1, K 1
+    K: Ads: app installs and customer-list audiences are gone [skip ci]
+    ours: WIP agent lines: mend them at their sources, regenerate [skip ci]
+J tools/brief-arabic.test.mjs [-] ours 1, K 9
+    K: Closed loops: the screens' and copy pages' roads get their cases; page
+    review's and the brief's probes meet the joined rules [skip ci]
+    ours: Join signing: only the order's own client signs (b4c0cab73b) [skip ci]
+J tools/cards-run.test.mjs [5dt] ours 2, K 3
+    K: Closed loops: the card writing rounds are one run's own [skip ci]
+    ours: Join signing: only the order's own client signs (b4c0cab73b) [skip ci]
+J tools/lib/approval-seats.mjs [-] ours 1, K 10
+    K: No dead end: every road asks the two seats; a road list and a taste/hard
+    walk [skip ci]
+    ours: WIP agent lines: mend them at their sources, regenerate [skip ci]
+J tools/lib/contact-talk.mjs [-] ours 1, K 24
+    K: Contact re-ruling asks for the take-back; only that lifts [skip ci]
+    ours: WIP agent lines: mend them at their sources, regenerate [skip ci]
+J tools/lib/owner-sign.mjs [-] ours 1, K 2
+    K: One question for all who decide on an order's papers; a file that cannot
+    be read has its row before it stops anything [skip ci]
+    ours: Join signing: only the order's own client signs (b4c0cab73b) [skip ci]
+J tools/lib/site-used.mjs [-] ours 1, K 23
+    K: Hand-over: neither settled nor open is asked again, then held with its
+    row [skip ci]
+    ours: WIP agent lines: mend them at their sources, regenerate [skip ci]
+J tools/make-hand-over.test.mjs [-] ours 1, K 1
+    K: No reader for the old stop event: the talk's stopped field says it
+    ours: Join signing: only the order's own client signs (b4c0cab73b) [skip ci]
+J tools/site-used-proofs.test.mjs [-] ours 1, K 5
+    K: Held rows: every caller names the order, as D's rule asks
+    ours: Agent lines: keep the owner-rule ids, show a long source whole [skip
+    ci]
+G knowledge-index/client-onboarding.json
+
+== join commits c96d730765: 6 files first clash here
+J apps/web/src/server/social-test-kit.ts [-] ours 1, K 1
+    K: web tests: social stand-ins read talks and say the mix sold [skip ci]
+    ours: Order chats take files by name; practice pays by event; tests follow
+    [skip ci]
+J apps/web/tests/brief-seed.ts [-] ours 2, K 3
+    K: The walk over every reader; web fixtures declare what they show [skip ci]
+    ours: Order chats take files by name; practice pays by event; tests follow
+    [skip ci]
+J apps/web/tests/logo-seat.test.ts [-] ours 2, K 1
+    K: Web tests follow the five services and the once-a-job quality report
+    ours: Order chats take files by name; practice pays by event; tests follow
+    [skip ci]
+J apps/web/tests/timeline-records.test.ts [-] ours 2, K 1
+    K: web tests: social stand-ins read talks and say the mix sold [skip ci]
+    ours: Order chats take files by name; practice pays by event; tests follow
+    [skip ci]
+J org/lifecycle/production.json [5dw] ours 1, K 1
+    K: Names: records are read up to the period; one order's document, or ask
+    [skip ci]
+    ours: Plan documents are released after payment in the source too (5dw)
+    [skip ci]
+J org/lifecycle/strategy.json [5dw] ours 1, K 1
+    K: Names: records are read up to the period; one order's document, or ask
+    [skip ci]
+    ours: Plan documents are released after payment in the source too (5dw)
+    [skip ci]

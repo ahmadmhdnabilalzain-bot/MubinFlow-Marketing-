@@ -11,7 +11,7 @@ import {
   marketingClientLineHeld,
 } from "@payroll/contract";
 import {
-  marketingIntakeFieldsOf, marketingIntakeSet, marketingIntakeSource,
+  marketingIntakeFieldsOf, marketingIntakeSet,
   marketingIntakeText,
 } from "../../../src/marketing";
 import { groupsOf } from "./intake-groups";
@@ -66,9 +66,10 @@ describe.each([...MARKETING_INTAKE_SERVICES])("the set of %s", (service) => {
       .filter((q) => q.askLast).map((q) => q.records);
     expect(last).toEqual(["deliverables"]);
   });
-  it("asks every question in English and in Arabic, and names the "
-    + "pack file it came from", () => {
+  it("asks every question in English and in Arabic, and points at "
+    + "no knowledge pack", () => {
     const ids = new Set<string>();
+    expect(set.stages.flatMap((s) => s.questions).length).toBeGreaterThan(0);
     for (const q of set.stages.flatMap((s) => s.questions)) {
       expect(ids.has(q.id)).toBe(false);
       ids.add(q.id);
@@ -79,12 +80,7 @@ describe.each([...MARKETING_INTAKE_SERVICES])("the set of %s", (service) => {
       expect(ARABIC.test(marketingIntakeText(q.ar))).toBe(shown);
       if (!shown) expect(q.ar).toEqual(q.en);
       expect(ARABIC.test(marketingIntakeText(q.en))).toBe(false);
-      expect(existsSync(new URL(`skills/${marketingIntakeSource(q)}`,
-        ROOT))).toBe(true);
-    }
-    expect(set.guardrails.directions).toHaveLength(3);
-    for (const d of set.guardrails.directions) {
-      expect(ARABIC.test(marketingIntakeText(d.ar))).toBe(arabicShown);
+      expect(JSON.stringify(q)).not.toMatch(/skills\/|\.md|"source"/);
     }
   });
 });

@@ -1,0 +1,17 @@
+{
+  "name": "blender-products-starter",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Lit, compressed Blender products on a studio floor",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "vite": "8.4.3"
+  }
+}

@@ -12,6 +12,7 @@ import { judgeStep } from './lib/picture-judge.mjs';
 import { reviewTalk } from './lib/picture-talk.mjs';
 import { releaseRow } from './lib/talk-release.mjs';
 import { doorSeats } from './lib/talk-seats.mjs';
+import { withBasis } from './lib/judge-basis-testkit.mjs';
 
 const STEP = 'website-visuals';
 const MODEL = 'claude-opus-5-6';
@@ -26,8 +27,9 @@ function world(t, verdict) {
   const file = path.join(dir, 'order.json');
   const made = { artifact: STEP, role: 'generation-specialist',
     kind: 'make', files: [png], orderFileVersion: 1 };
-  fs.writeFileSync(file, JSON.stringify({ client: 'c', orderVersion: 1,
-    jobNumber: 'J-1', signed: ['website-concept'], records: [made] }));
+  fs.writeFileSync(file, JSON.stringify(withBasis(dir, {
+    client: 'c', orderVersion: 1,
+    jobNumber: 'J-1', signed: ['website-concept'], records: [made] })));
   const hold = path.join(dir, 'hold.json');
   fs.writeFileSync(hold, '{"held":false,"needs":[]}');
   process.env.MF_JUDGING_HOLD_FILE = hold;

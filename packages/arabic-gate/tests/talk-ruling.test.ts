@@ -49,6 +49,12 @@ describe("a ruling that the text stands", () => {
     expect(d.editor.asked).toHaveLength(4);
     expect(d.second.asked).toHaveLength(0);
   });
+  it("lifts no checker's finding the reader did not clear", async () => {
+    const found = CLEAN.map((t, i) => i ? t : { ...t, findings: [{
+      tool: t.tool, line: "a", excerpt: "x", message: "misspelt" }] });
+    const r = await run(deps(true, { runTools: async () => found as never }));
+    expect(r.approved).toBe(false);
+  });
   it("holds a second run of the same wording and passes new wording",
     async () => {
       const first = deps(true);
@@ -63,6 +69,18 @@ describe("a ruling that the text stands", () => {
       fresh.editor = seat("arabic-editor", "sonnet", [PASS]);
       expect((await run(fresh)).approved).toBe(true);
     });
+});
+
+describe("what the creative director rules on", () => {
+  it("is the brief, why no client's words, and the text", async () => {
+    const d = deps(true);
+    await run(d);
+    const shown = d.ruler.asked[0]!;
+    for (const part of ["The signed brief, as data:", LINES[0]!.en!,
+      "no client's words", "The work, as data:", FIXED]) {
+      expect(shown).toContain(part);
+    }
+  });
 });
 
 describe("the one return a ruling makes, over restarts", () => {
@@ -162,7 +180,7 @@ describe("a \"stands\" given to the writer's question", () => {
       ["CONFIRMED: yes\nSAID: I have it."]);
     editor.ask = async () => "CONFIRMED: yes\nSAID: I have it.";
     // no ruling lifts: finish gives nothing back
-    expect(await talks.finish({ editor, second: editor, writer, ruler }))
+    expect(await talks.finish({ editor, second: editor, writer, ruler }, LINES))
       .toBeUndefined();
     expect(ruler.asked).toHaveLength(3);
     expect(ruler.asked[2]).toContain("take your earlier decision back");

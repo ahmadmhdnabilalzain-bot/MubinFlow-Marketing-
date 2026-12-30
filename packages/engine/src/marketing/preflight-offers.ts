@@ -22,7 +22,7 @@ import { MARKETING_OFFER_WORDS, MARKETING_WAS_WORDS,
   "./preflight-words-more";
 
 const SRC = "S12 Cabinet Decision 66 of 2023 (price display)";
-const PERIOD = "skills/compliance/free-delivery-and-dated-claims.md";
+const PERIOD = "house rule: dated claims";
 const Offer = z.strictObject({
   price: z.string().min(1).max(MARKETING_RUNAWAY_ITEMS).optional(),
   termsShown: z.boolean().optional(),

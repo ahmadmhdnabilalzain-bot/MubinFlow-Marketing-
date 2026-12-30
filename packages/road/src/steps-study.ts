@@ -1,7 +1,6 @@
 // Steps 4 to 7: the client is opened, studied, chooses a tier, pays,
 // and the owner answers what waits until the calendar is released.
 import { expect } from "vitest";
-import { marketingScreenOf } from "@payroll/engine/marketing";
 import { marketingFixture } from "@payroll/marketing/marketing";
 import { completeList } from "../../signup/tests/list-kit";
 import { decide } from "./decide";
@@ -25,41 +24,12 @@ export async function walk(r: Road, rounds = 40) {
 
 const name = (s: any) => `${s.kind} ${s.artifact} v${s.version}`;
 
-/** The plan screen's list for this period: the newest version of every
- * plan document, those approved in an earlier round included (the
- * pilot's helper would take the best of every period). */
-async function planDocuments(r: Road) {
-  const best = new Map<string, number>();
-  const take = (artifact: string, version: number) =>
-    best.set(artifact, Math.max(best.get(artifact) ?? 0, version));
-  const docs: any = await r.w.ports.store.list(r.client, "document",
-    (x: any) => x.period === r.period);
-  for (const { record } of docs.records) {
-    const e = record.envelope;
-    if (marketingScreenOf(e.artifact) !== "plan") continue;
-    if (["signed-off", "released"].includes(e.status)) {
-      take(e.artifact, e.version);
-    }
-  }
-  for (const y of r.waiting.filter((y) => y.screen === "plan")) {
-    take(y.artifact, y.version);
-  }
-  return [...best].map(([artifact, version]) => ({ artifact, version }));
-}
-
-/** What the client's owner decides for each step that waits. The plan
- * screen is approved once, when nothing else is still coming. */
+/** What the client's owner decides for each step that waits. */
 export async function answerOwner(r: Road) {
   const out: string[] = [];
   const d = { client: r.client, period: r.period };
-  const planOnly = r.waiting.every((x) => x.screen === "plan");
-  let planDone = false;
   for (const st of r.waiting) {
-    if (st.screen === "plan" && (!planOnly || planDone)) continue;
-    if (st.screen === "plan") planDone = true;
-    const x = st.screen === "plan" ? { kind: "plan", card: "pm_demo_a1",
-      documents: await planDocuments(r) }
-      : st.kind === "client-approve" ? { kind: "approve-document",
+    const x = st.kind === "client-approve" ? { kind: "approve-document",
         artifact: st.artifact, version: st.version,
         ...(st.key ? { key: st.key } : {}) }
         : st.kind === "release" ? { kind: "release-document",
@@ -154,8 +124,7 @@ export async function payOrder(r: Road) {
   if (!c.ok) throw new Error(`${c.code}: ${c.message}`);
   const o = c.order;
   // the client has answered every line of the services it buys (5dp):
-  // the order's own, and those each plan approval asks for, content and
-  // the boosting budget
+  // the order's own, content and the boosting budget
   for (const service of new Set([...o.orderedServices ?? [],
     "organic-social", "paid-social"])) {
     await completeList(w.h.ports.store, r.client, o.id, service);

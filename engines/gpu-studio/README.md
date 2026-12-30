@@ -165,7 +165,7 @@ tests/runpod-studio-film.test.ts` in `packages/media-gen`.
 
 ## Sources
 
-Ids are in `skills/web-developer/sources.md`: S39650 send requests,
+Ids: S39650 send requests,
 S39651 handler payload limits, S39652 Serverless pricing, S39653
 pricing page, S39654 network volumes, S39655 model card, S39656
 Blender 5.3.1.

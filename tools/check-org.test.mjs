@@ -71,8 +71,6 @@ const PRODUCT = {
   screens: {
     intake: shot(), recommendation: shot(),
     setup: shot(), terms: SIMPLE, strategy: shot(),
-    plan: shot({ charges: 'content-creating-budget', renews: true,
-      standing: ['reply-rules'] }),
     batch: shot({ actions: ['launch'] }),
     campaign: shot({ actions: ['launch'] }),
     queue: { person: 'named-on-class', gesture: 'Do.',

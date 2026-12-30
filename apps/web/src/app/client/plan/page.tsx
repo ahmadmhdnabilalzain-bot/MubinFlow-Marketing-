@@ -11,7 +11,7 @@ import { requireClientPerson } from "../../../server/seat";
 import { isLocale } from "../../../i18n/config";
 import { aedFils, day, range } from "../../../lib/format";
 import { uaeDayAt } from "../../../lib/uae-day";
-import { answersDue, heldWhy, orderServices, payableNow }
+import { answersDue, heldHref, heldWhy, orderServices, payableNow }
   from "../../../server/data/order-truth";
 import { Received } from "../../../components/signup/received";
 import { paymentsOn } from "../../../server/flags";
@@ -30,7 +30,7 @@ export default async function Plan() {
   if (!tiers.ok) return <Refusal code={tiers.code} message={tiers.message} />;
   if (!money.ok) return <Refusal code={money.code} message={money.message} />;
   const today = uaeDayAt();
-  const mine = money.value.orders.filter((o) => o.tier !== "study");
+  const mine = money.value.orders;
   const order = mine.find((o) => today >= o.period.start
     && today <= o.period.end) ?? mine[0];
   const o = await getTranslations("me.orders");
@@ -42,6 +42,7 @@ export default async function Plan() {
     ? await answersDue(seat, seat.client, order.id, order.state)
     : undefined;
   const held = order && await heldWhy(seat.client, order.id);
+  const mend = held ? await heldHref(seat.client, order.id) : null;
   const lang = locale === "ar" ? "ar" : "en";
   const name = (x: string) => n.has(x as never) ? n(x as never) : x;
   return <div className="rise">
@@ -58,7 +59,7 @@ export default async function Plan() {
             : "warn"}>{t(`orderState.${order.state}` as never)}</Badge>
             : null}
         </div>
-        {held ? <Received why={held} /> : null}
+        {held ? <Received why={held} href={mend} /> : null}
         {answers ? <div data-testid="answers-due">
           <Badge tone="warn">
             <AppHome id="answers-title" lang={lang} /></Badge>

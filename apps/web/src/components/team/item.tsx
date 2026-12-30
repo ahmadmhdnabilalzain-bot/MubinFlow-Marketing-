@@ -50,7 +50,7 @@ function Moves({ i, me, lang, from }: { i: QueueItem; me: TeamPerson;
       {say(WORDS.toRow, lang)}</Link> : null}
     {free && !noDone && !row
       ? <Field id={field} label={say(WORDS.note, lang)}>
-      <Textarea name="note" dir="auto" maxLength={500} /></Field> : null}
+      <Textarea name="note" dir="auto" /></Field> : null}
     <div className="flex flex-wrap gap-2">
       {!i.takenBy ? <Submit name="move" value="take">
         {say(WORDS.take, lang)}</Submit> : null}

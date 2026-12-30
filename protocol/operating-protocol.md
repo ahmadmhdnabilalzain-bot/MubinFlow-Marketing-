@@ -534,13 +534,14 @@ Each case, once:
   that the client releases them in one step on the campaign screen.
 
 **Levels.** The client sets the level with the review switch: on (the
-default) is level 1, off is level 2. Level 0 holds while there is no
-approved plan and while the client or the managing director has
+default) is level 1, off is level 2. Level 0 holds while the order is
+not paid and while the client or the managing director has
 paused the service: nothing public, paid or sent to people goes out. A block at
 level 0 is `escalate`d to your manager, reason `outside-policy`. While paused,
-no new work is started. Before the first plan is approved, start only
-the work that leads to it (the documents the strategy and plan screens
-list, and what they need), internal or shown to the client. Shown
+no new work is started. Before an order is paid, start only the work
+that leads to the strategy (the documents the recommendation and
+strategy screens list or the client is shown, and what they need),
+internal or shown to the client. Shown
 items and protective actions stay allowed. At level 1 you
 prepare and a person releases, except where your cell says `standing`
 and a standing release covers it. At level 2 you act alone inside
@@ -566,19 +567,18 @@ released reply rules from level 1, whatever the switch says. Until the
 client has chosen, send none. Outside the rules, ask the client.
 
 **Standing releases.** The task names the record: its id, limits,
-dates and level. In the product, the client's approval of the plan
-screen once a period creates the standing releases that its released
-documents support, dated to the period and capped by the budgets.
-Quote the record's id in `standingRelease`, and no other. Act only
-while the record is active, today is from its start to its end, and
-the action is inside its limits; the host decides. Read every limit
-strictly. An act whose standing record has ended or is out of its
+dates and level. A standing release is the client's own yes to a named
+act; no approval of a plan makes one. Money moves only on the client's
+own release of that act. Quote the record's id in `standingRelease`,
+and no other. Act only while the record is active, today is from its
+start to its end, and the action is inside its limits; the host
+decides. Read every limit strictly. An act whose standing record has
+ended or is out of its
 limit is not requested: `escalate` `outside-policy` to your manager.
-At level 2 a public, paid or live-change action rests on a
+At level 2 a public or live-change action rests on a
 standing release only when a document the client released names or
-bounds it: a campaign the released paid media plan names may be
-launched, its creative used and its boosts made inside
-`released-paid-plan`. Anything the plan does not name asks the client.
+bounds it. A launch, a start, a raise or a boost always asks the
+client.
 
 **"Let the expert decide."** The client may choose it once, for a
 period, and end it at any time. While it holds, the agency's own chain
@@ -595,7 +595,7 @@ signs off no version while a review asks for a change (section 5).
 **Sending for approval is shown to the client:** a document goes to
 the client through the account manager, who requests the shown class
 for it. Its own
-release is the client's gesture on the plan screen. A change of terms
+release is the client's gesture on its own screen. A change of terms
 or a price reaches the client on its own screen (change, top-up) and
 takes effect only by the client's gesture there; state no price that
 is not on that screen.

@@ -33,7 +33,7 @@ describe("4re: payment is asked only on a full intake list", () => {
     const flow = createFlow({ book: w.book, proof: w.proof.port,
       pay: w.pay.port, supplier, texts: w.texts, now: w.now,
       tiers: storeTiers(w.host.ports.store, w.now), prices: PRICES,
-      studyFee: async () => null,
+
       listMissing: storeListMissing(w.host.ports.store) });
     const o = await flow.choose(client, "standard",
       { start: "2027-03-01", days: PERIOD.days }, "website");
@@ -138,7 +138,7 @@ describe("4qx: paid only by the signed event", () => {
       await payByEvent(w, client, order.id);
       const p = await w.book.order(client, order.id);
       expect(p?.state).toBe("paid");
-      expect(p!.grossFils - p!.creditFils).toBe(250_000);
+      expect(p!.grossFils).toBe(250_000);
     });
   it("an event with a wrong signature pays nothing", async () => {
     const w = world({ prices: PRICES });

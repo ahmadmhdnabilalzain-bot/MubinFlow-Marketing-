@@ -138,7 +138,7 @@ export async function marketingExpertApprovals(
   const at = await marketingNow(p);
   for (const step of waiting) {
     if (!["client-approve", "release"].includes(step.kind)
-      || step.screen === "plan" || !at.ok || step.key === undefined
+      || !at.ok || step.key === undefined
       || !marketingIsPieceDocument(step.artifact)) continue;
     const tx = await marketingTx(p.store, v.client, (s) =>
       asked(s, v, step, v.today,

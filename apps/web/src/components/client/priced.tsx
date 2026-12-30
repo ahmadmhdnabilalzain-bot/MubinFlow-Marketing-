@@ -12,7 +12,7 @@ import { isLocale } from "../../i18n/config";
 import type { PricedLine } from "../../server/data/mine-money";
 
 type Sums = { lines: PricedLine[]; netFils: number;
-  grossFils: number; creditFils?: number; unpriced?: boolean };
+  grossFils: number; unpriced?: boolean };
 
 export async function PricedLines({ s }: { s: Sums }) {
   if (!paymentsOn()) return null;
@@ -27,7 +27,6 @@ export async function PricedLines({ s }: { s: Sums }) {
   const raw = await getLocale();
   const locale = isLocale(raw) ? raw : "en";
   const m = (fils: number) => aed(locale, fils / 100);
-  const credit = s.creditFils ?? 0;
   return <div data-testid="priced">
     <ul className="m-0 list-none p-0 app-t-small">
       {s.lines.map((l, i) => <li key={i} className={"py-2.5 "
@@ -48,12 +47,10 @@ export async function PricedLines({ s }: { s: Sums }) {
       </li>)}
     </ul>
     <dl className="app-t-small mt-2 grid grid-cols-[1fr_auto] gap-x-3 gap-y-1">
-      {credit > 0 ? <><dt>{t("credit")}</dt>
-        <dd dir="ltr">−{m(credit)}</dd></> : null}
       <dt className="font-semibold text-app-ink">{t("total")}</dt>
       <dd dir="ltr" data-testid="total"
         className="figure font-semibold text-app-ink">
-        {m(s.grossFils - credit)}</dd>
+        {m(s.grossFils)}</dd>
     </dl>
   </div>;
 }

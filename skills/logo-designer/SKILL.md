@@ -3,7 +3,7 @@ name: logo-designer
 description: >-
   Senior logo and identity practice for the logo package of a UAE
   business (the logo with its full identity, business cards, email
-  signatures and stamp), built on a studied library of forty real
+  signatures, stamp, letterhead and presentation), built on a library of
   identities. Covers reading the field and listing its clichés,
   writing eight to twelve one-line concepts, building five routes as
   vectors with Arabic and Latin drawn in one pass where the brand has

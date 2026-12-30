@@ -252,10 +252,7 @@ export function marketingSceneChat(d: MarketingSceneChatDeps) {
     const left = await marketingRoundsLeft(store, client, job, allowed);
     const now = settingsNow();
     const earlier = await marketingEarlierTalks(store,
-      { client: client, own: `scene, job ${job}` },
-      st.turns
-        .filter((x) => x.from === "client")
-        .at(-1)?.text);
+      { client: client, own: `scene, job ${job}` });
     return d.agent({ ...(earlier ? { earlier } : {}),
         pictures: await marketingPictureNames(d.ports, client),
         turns: st.turns.map((x) => ({ from: x.from,

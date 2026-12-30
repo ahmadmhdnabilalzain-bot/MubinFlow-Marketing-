@@ -15,10 +15,9 @@ const catalogue = json('org/services.json');
 const offered = () => ({ chats: json('org/service-chats.json'),
   prices: json('org/prices.json'), packages: json('org/packages.json'),
   intakes: fs.readdirSync(path.join(ROOT, 'org/intake'))
-    .map((f) => f.replace(/\.json$/, ''))
-    .filter((f) => !SHARED.includes(f)) });
-// the question files asked of every company and order, no service's own
-const SHARED = ['every-company', 'every-order'];
+    // every-* are lines the forms share, not a form
+    .filter((f) => !f.startsWith('every-'))
+    .map((f) => f.replace(/\.json$/, '')) });
 
 test('chats, prices, packages and intakes offer only the five', () => {
   assert.deepEqual(offeredProblems(offered()), []);
@@ -82,9 +81,18 @@ test('planted: a removed document, pack or name returns', () => {
   }
   assert.deepEqual(fileHits('skills/logo-designer/a.md',
     'the spread of round one; heads spread black'), []);
-  assert.equal(BANNED.length, 19);
+  assert.equal(BANNED.length, 20);
   assert.ok(!Object.keys(treeLines(ROOT)).some((f) =>
     f.startsWith('spend/')), 'a record of money paid is history');
+});
+
+test('planted: a new mention of Pinterest', () => {
+  for (const file of ['apps/a.ts', 'packages/a/src/b.ts', 'org/a.json',
+    'agents/a/agent.md', 'docs/standards/a.md']) {
+    assert.equal(fileHits(file, 'post it to Pinterest').length, 1, file);
+  }
+  assert.equal(fileHits('packages/connect-pinterest/a.ts', '').length, 1);
+  assert.deepEqual(fileHits('skills/a/b.md', 'Pinterest'), []);
 });
 
 test('planted: services counted as other than five', () => {

@@ -14,7 +14,7 @@ vi.mock("../src/server/flags", async (real) => ({
 vi.mock("../src/server/data/order-truth", async () => {
   const k = await import("./home-orders-kit");
   return { orderServices: async () => [],
-  answersDue: async () => undefined,
+  answersDue: async () => undefined, heldHref: async () => null,
   truthOf: k.truthOf, heldWhy: async (_c: string, o: string) =>
     k.state.held[o], payableNow: async (_c: string, o: string) =>
     k.state.payable[o] ?? false };
@@ -40,7 +40,7 @@ vi.mock("../src/server/data/mine-money", async () => {
   moneyOf: async () => ({ ok: true, value: { invoices: [],
     orders: (k.state.orders ?? []).map((o) => ({ ...o, lines: [],
       totals: { netFils: 0, vatFils: 0, grossFils: 0 },
-      netFils: 0, vatFils: 0, grossFils: 0, creditFils: 0 })) } }) };
+      netFils: 0, vatFils: 0, grossFils: 0 })) } }) };
 });
 vi.mock("../src/components/client/priced", () => ({
   PricedLines: () => null }));

@@ -88,7 +88,9 @@ const due = (item, owner = 'client') => ({ ...openItem(item, owner),
 
 /** What still waits for the client, when a signed brief was read. */
 const openOf = (f) => (!f.versions?.['client-brief'] ? [] : [
-  due('Default language English is our assumption: please confirm.'),
+  ...(chosenOf(f, NAMES).en && chosenOf(f, NAMES).ar
+    ? [due('Default language: should the site open in Arabic? It opens '
+      + 'in English until you say.')] : []),
   ...(list(f.products).some((p) => p.kind === 'app') && !f.host?.app
     ? [due('The client app address is not yet given.')] : []),
   ...(f.host?.inbox ? []
@@ -123,8 +125,7 @@ function languagesOf(f) {
   const languages = Object.values(chosenOf(f, NAMES));
   return { languages, defaultLanguage: languages[0],
     ...(languages.length > 1 ? { bothOn: 'Every page is published in '
-      + 'English and in Arabic, right to left. English as the default is '
-      + 'our assumption, to be confirmed.' } : {}) };
+      + 'English and in Arabic, right to left.' } : {}) };
 }
 
 export async function websiteBrief(order, f, ctx) {

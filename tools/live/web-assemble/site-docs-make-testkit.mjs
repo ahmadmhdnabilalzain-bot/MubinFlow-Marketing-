@@ -64,7 +64,7 @@ async function makeBriefs(flow, make, file, order) {
     await make('client-brief', scripted(unsaid(kit.briefInput),
       'client-brief'));
     await flow.main(['signoff', file, 'client-brief', '--typed',
-      'Confirmed']);
+      'Confirmed', '--client', order.client]);
   }
   if (!signedOn(file).includes('assessment-website')) {
     await make('assessment-website',
@@ -74,6 +74,36 @@ async function makeBriefs(flow, make, file, order) {
 
 const signedOn = (file) =>
   JSON.parse(fs.readFileSync(file, 'utf8')).signed;
+
+/** A concept document the store takes, led by the seed's concept. */
+async function conceptDoc(order, seeded) {
+  const { conceptInput } = await import('../../lib/concept-testkit.mjs');
+  const { keptOf } = await import('../../lib/concept-flow-kit.mjs');
+  const { body, envelope } = conceptInput(order, await keptOf(),
+    'website-concept-bench.json').document;
+  const [first, ...rest] = body.landingConcepts;
+  const { id, headline, centralIdea } = seeded.landingConcepts[0];
+  return { envelope, body: { ...body,
+    landingConcepts: [{ ...first, id, headline, centralIdea }, ...rest] } };
+}
+
+/** The concept the seed marks signed, filed in the store: the site
+ * documents cite it, and a citation must be on file. */
+async function fileConcept(file) {
+  const order = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const { openMakeHost, docOf } = await import('../../lib/make-host.mjs');
+  const w = await openMakeHost(file, order);
+  try {
+    if (await docOf(w, 'website-concept')) return;
+    const made = order.records.find((r) => r.artifact === 'website-concept');
+    const seeded = JSON.parse(fs.readFileSync(made.files[0], 'utf8')).body;
+    const put = await w.store.create(order.client, 'document',
+      { client: order.client, ...await conceptDoc(order, seeded) });
+    if (!put.ok) throw new Error(`concept not filed: ${put.message}`);
+  } finally {
+    await w.close();
+  }
+}
 
 async function makeSiteDocs(file, jobsRoot, jobNumber, wanted) {
   process.env.MF_JOBS_ROOT = jobsRoot;
@@ -88,6 +118,7 @@ async function makeSiteDocs(file, jobsRoot, jobNumber, wanted) {
   const make = maker(flow, makeDispatch, file,
     jobNumber ?? order.jobNumber);
   await makeBriefs(flow, make, file, order);
+  await fileConcept(file);
   const site = (artifact) => make(artifact, { seat: stand.standInSeat([]),
     pageGate: standInPageGate, loop: config(false),
     session: stand.reviewingSession(order.client,
@@ -100,7 +131,8 @@ async function makeSiteDocs(file, jobsRoot, jobNumber, wanted) {
   const alone = asked.length < DOCS.length;
   for (const a of alone ? asked : ['website-documents']) {
     if (signedOn(file).includes(a)) continue;
-    await flow.main(['signoff', file, a, '--typed', 'yes']);
+    await flow.main(['signoff', file, a, '--typed', 'yes',
+      '--client', order.client]);
   }
   const missed = asked.filter((a) => !signedOn(file).includes(a));
   if (missed.length > 0) throw new Error(`not signed: ${missed.join()}`);

@@ -22,7 +22,7 @@ describe("the truth of an order", () => {
     const t = await truth(w);
     expect(t.payable).toBe(true);
     expect(t.step).toMatchObject({ id: "payment", href: checkout(w) });
-    expect(await payNeed(w.owner, CLIENT, w.orderId)).toBeUndefined();
+    expect(await payNeed(CLIENT, w.orderId)).toBeUndefined();
   });
   it("refunded: no step", async () => {
     expect((await truth(w, "refunded")).step).toBeNull();

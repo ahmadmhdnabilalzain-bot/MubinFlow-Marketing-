@@ -1,14 +1,11 @@
 #!/bin/bash
-# push.sh: pushes the lead's branch only when the quick checks pass, so a
-# file that is not in the pool's map never reaches GitHub's run.
+# push.sh: pushes the lead's branch only when the quick checks pass.
 # The checks run side by side; one that fails is named, nothing is pushed.
 cd "$(dirname "$0")/../.." || exit 1
 # a commit made while regen.sh still writes carries half its files
 pgrep -f lead/regen.sh >/dev/null && { echo "REFUSED: regen runs"; exit 1; }
 T=$(mktemp -d)
 run() { "${@:2}" >"$T/$1.log" 2>&1; echo $? >"$T/$1.code"; }
-run pool npm run -s pool:chk &
-run ingests npm run -s pool:ing &
 run gentext npm run -s gen:text:chk &
 run lines node tools/check-lines.mjs &
 run names node tools/check-names.mjs &

@@ -3,7 +3,9 @@
 // headings; the code checks only the floor facts and the honesty of
 // the turn, and refuses with the reason when it must. A refused turn
 // changes nothing.
+import { MARKETING_SETTLE } from "./intake-chat-brief";
 import type { MarketingDeclared } from "@payroll/contract";
+import type { MarketingSaidYes } from "./intake-chat-examples";
 import { marketingSectorListShown } from "./intake-chat-shown";
 import {
   marketingArabicChatFaults,
@@ -27,7 +29,7 @@ import {
   marketingPositioningTaken, marketingPositioningUnshown,
 } from "./intake-chat-positioning";
 import {
-  marketingScopeAssets, marketingScopeBenchmarks, marketingScopeDirection,
+  marketingScopeAssets, marketingExamplesLine, marketingScopeBenchmarks,
   marketingScopeList, marketingScopeMissing, marketingScopeReadBack,
 } from "./intake-chat-scope";
 
@@ -36,11 +38,6 @@ import {
   marketingNeedsTaken, type MarketingMaterialClaim,
 } from "./intake-needs";
 import type { MarketingClaimsChecked } from "./intake-material-door";
-/** What the chat record holds of one field (the contract's ceilings):
- * a longer one is sent back to the agent, never cut. */
-const HEADING_HELD = 60;
-const SECTION_HELD = 2000;
-const SECTOR_HELD = 300;
 /** What one turn of the agent says and learns. */
 export type MarketingIntakeAgentTurn = {
   /** What the client reads: a question, a summary, anything. */
@@ -49,25 +46,38 @@ export type MarketingIntakeAgentTurn = {
   words?: string | undefined;
   /** Answers the client gave, each against its field in the service's
    * question set (contact, sector, site ...). */
+  /** The addresses the reply says were looked at, and those it only
+   * writes: every address in `say` is in one of the two. */
+  checked?: string[] | undefined;
+  mentioned?: string[] | undefined;
+  /** Lines filled from what was read, to be shown to the client. */
+  found?: { field: string; value: string; from: string[] }[]
+    | undefined;
   floor?: { field: string; value: string;
+    from?: number[] | undefined;
     answer?: "yes" | "no" | "unclear" | undefined;
-    question?: string | undefined }[] |
-    undefined;
+    question?: string | undefined }[] | undefined;
   /** What the client just said of their business, or what they will not
    * have, that no field holds: kept in their profile (4zq). */
   remember?: string[] | undefined;
   /** The reference sites the client named so far, with what they like
    * about each (the whole list; it replaces the last). */
   benchmarks?: { url?: string | undefined; handle?: string | undefined;
-    platform?: string | undefined; like: string }[] | undefined;
-  /** The style direction the client picked when it named no sites. */
-  directionPick?: string | undefined;
+    platform?: string | undefined; like: string;
+    named?: string | undefined; dislikes?: string | undefined;
+    saw?: string | undefined;
+    /** The client's words on the address shown, as the agent read them. */
+    confirm?: MarketingSaidYes | undefined }[] | undefined;
   /** Which of copy, photos and logo the client does not have. */
   assets?: MarketingAssetsMissing | undefined;
   /** The exact deliverable list, one line each; read back in `say`. */
   deliverables?: string[] | undefined;
   /** The draft brief: a heading and the agent's text under it. */
   brief?: { heading: string; text: string }[] | undefined;
+  /** Fields of the order's form, as the client has answered them. */
+  orderForm?: Record<string, unknown> | undefined;
+  /** The visitor's actions in the client's order, with targets. */
+  actions?: unknown;
   /** The business sector (LEDGER 4ph, 4pi), asked first: the client's
    * own words and the sector id the agent resolved them to. A sector
    * not on our list is a new one, added for this order. */
@@ -119,11 +129,7 @@ function briefOf(st: MarketingIntakeChatState,
     const h = marketingWords(b.heading);
     const x = marketingChatKeep(b.text);
     if (h === "" || x === "") continue;
-    if (h.length > HEADING_HELD) {
-      problems.push(tooLong("a heading of the brief", HEADING_HELD));
-    } else if (x.length > SECTION_HELD) {
-      problems.push(tooLong(`the brief's "${h}"`, SECTION_HELD));
-    } else if (brief[h] !== x) { brief[h] = x; changed = true; }
+    if (brief[h] !== x) { brief[h] = x; changed = true; }
   }
   return { brief, changed, problems };
 }
@@ -150,9 +156,6 @@ function sectorOf(st: MarketingIntakeChatState,
     + "speaks");
   if (words === "") problems.push("sector: the client's own words are "
     + "kept with it");
-  if (words.length > SECTOR_HELD) {
-    problems.push(tooLong("sector words", SECTOR_HELD));
-  }
   if (!id.success) problems.push("sector: a kebab-case id that is not "
     + "`general`; a business outside our list gets a new id");
   if (problems.length > 0 || !id.success) return { ...none, problems };
@@ -225,19 +228,19 @@ export function marketingChatApply(st: MarketingIntakeChatState,
     service: st.service });
   const none = scenario === "new";
   const answered = new Set((t.floor ?? []).map((x) => x.field));
-  const left = Object.fromEntries(Object.entries(st.prefilled ?? {})
+  const left = Object.fromEntries(Object.entries(f.prefilled)
     .filter(([k]) => !answered.has(k)));
   const listed = marketingLogoListed(st.service, s.deliverables, f.floor,
     sec.sector ?? st.sector);
-  const next: MarketingIntakeChatState = { ...st, floor: f.floor,
+  const next: MarketingIntakeChatState = { ...st,
+    floor: marketingExamplesLine(f.floor, s.benchmarks, at),
     ...(f.declined ? { declined: f.declined } : {}),
-    prefilled: left,
+    prefilled: left, readFrom: f.readFrom,
     brief: b.brief, scenario, ready: false,
     ...(sec.sector === undefined ? {} : { sector: sec.sector,
       sectorWords: sec.sectorWords ?? "",
       sectorNew: sec.sectorNew === true }),
     benchmarks: s.benchmarks,
-    ...(s.direction ? { directionPicked: s.direction } : {}),
     ...(s.assets ? { assetsMissing: s.assets } : {}),
     ...(listed ? { deliverables: listed } : {}),
     ...(bs.value ? { brandSource: bs.value } : {}),
@@ -280,9 +283,6 @@ function owedOf(st: MarketingIntakeChatState): string[] {
   const out = [...marketingChatMissing(st),
     ...Object.keys(st.prefilled ?? {}).map((k) => `${k} (to confirm)`)];
   if (st.assetsMissing === undefined) out.push("assets");
-  if (st.benchmarks.length === 0 && st.directionPicked === undefined) {
-    out.push("references");
-  }
   if (st.deliverables === undefined) out.push("deliverables");
   return [...new Set(out)];
 }
@@ -296,7 +296,7 @@ MarketingIntakeChatState {
     .filter(([h]) => !SETTLE.test(h)));
   const owed = owedOf(st);
   if (owed.length > 0 && Object.keys(brief).length > 0) {
-    brief["Still to settle"] = `Not yet answered: ${
+    brief[MARKETING_SETTLE] = `Not yet answered: ${
     owed.join(", ")}.`;
   }
   const same = JSON.stringify(brief) === JSON.stringify(st.brief);
@@ -307,12 +307,11 @@ MarketingIntakeChatState {
 function scopeOf(st: MarketingIntakeChatState,
   t: MarketingIntakeAgentTurn, said: boolean) {
   const bm = marketingScopeBenchmarks(st, t, said);
-  const dr = marketingScopeDirection(st, t, said);
   const as = marketingScopeAssets(st, t, said);
   const dl = marketingScopeList(st, t, said);
-  return { benchmarks: bm.value, direction: dr.value, assets: as.value,
+  return { benchmarks: bm.value, assets: as.value,
     deliverables: dl.value,
-    changed: bm.changed || dr.changed || as.changed || dl.changed,
-    problems: [...bm.problems, ...dr.problems, ...as.problems,
+    changed: bm.changed || as.changed || dl.changed,
+    problems: [...bm.problems, ...as.problems,
       ...dl.problems] };
 }

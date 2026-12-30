@@ -191,7 +191,7 @@ export type MarketingLearningNote = z.infer<typeof MarketingLearningNote>;
 export const MarketingAlarmKind = z.enum(["post-behind", "week-behind",
   "days-not-read", "grant-lapse", "spend-pace", "spend-daily-cap",
   "spend-lifetime-cap", "spend-cost-rise", "spend-no-conversions",
-  "talk-held"]);
+  "talk-held", "price-stale"]);
 export type MarketingAlarmKind = z.infer<typeof MarketingAlarmKind>;
 
 /** What an answer says of a held reply or piece, as a field of its own

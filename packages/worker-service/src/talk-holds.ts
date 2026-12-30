@@ -3,7 +3,7 @@
 // already asked for goes by itself once the talk is confirmed. The doors
 // ask; this never decides (no limit ends a talk, 5ds).
 import {
-  marketingScreenOf, type MarketingStep,
+  type MarketingStep,
 } from "@payroll/engine/marketing";
 import { marketingReleaseDocument }
   from "@payroll/marketing/marketing";
@@ -11,7 +11,6 @@ import { askedRows } from "./asked-rows";
 import type { ServiceRecords } from "./records";
 import { talkHeldRows, type TalkHeld } from "./talk-held-rows";
 import type { ServiceHost, ServicePorts } from "./types";
-import { unapprovedRows } from "./unapproved-rows";
 
 type Row = { status: string };
 
@@ -43,9 +42,7 @@ async function releaseKept(ports: ServicePorts, client: string,
     const tx = await ports.store.transaction(client, (t) =>
       marketingReleaseDocument(t, { client, signer: asked.signer, today,
         artifact, version, period: d.period, key: d.key,
-        proof: `release asked on ${asked.date}`,
-        ...(marketingScreenOf(artifact as never) === "plan"
-          ? { via: "plan" as const } : {}) }));
+        proof: `release asked on ${asked.date}` }));
     if (tx.ok && (tx as { status?: string }).status === "released") {
       gone.push(piece);
     } else if (!tx.ok) failed.set(piece, tx.message);
@@ -78,6 +75,5 @@ export async function talkHoldsStep(ports: ServicePorts,
   await talkHeldRows(ports, records, client, more.steps ?? [], failed,
     now);
   await askedRows(ports, records, client, now);
-  await unapprovedRows(ports, records, client, now);
   return gone;
 }

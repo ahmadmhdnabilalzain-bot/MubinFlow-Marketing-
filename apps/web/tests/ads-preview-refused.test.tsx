@@ -4,12 +4,14 @@
 import { prerender } from "react-dom/static";
 import { describe, expect, it, vi } from "vitest";
 import { marketingClientLine } from "@payroll/contract";
-import { adsPreviewOver, type CreativeMaker }
+import { adsPreviewOver, adSignKey, ADS_SIGNED, type CreativeMaker }
   from "@payroll/marketing-worker-service";
 import { actOver, viewOver }
   from "../../../packages/host-prod/src/ads-doors";
 import { at, C, ORDER, own, rig } from
   "../../../packages/worker-service/tests/ads-kit";
+import { signingMaker } from
+  "../../../packages/worker-service/tests/ads-sign-kit";
 
 const now = vi.hoisted(() => ({ lang: "en" as "en" | "ar",
   view: undefined as unknown }));
@@ -33,7 +35,8 @@ const words: CreativeMaker = async (_c, _o, plan) => plan.platforms.map(
 async function world() {
   const r = rig();
   let clock = at(0);
-  r.ports.preview = adsPreviewOver(r.e as never, words, () => clock);
+  r.ports.preview = adsPreviewOver(r.e as never,
+    signingMaker(r.records, words), () => clock);
   r.st.linked = [own("meta"), own("tiktok")];
   const tick = async (h: number) => { clock = at(h); await r.tick(clock); };
   await r.pay();
@@ -93,8 +96,11 @@ describe("words filed and not taken", () => {
     const w = await world();
     await w.edit("Guaranteed bread", 1);
     expect(note(await w.page("en"))).toBeDefined();
-    await w.act({ kind: "approve-creative", creative: "cr-meta",
-      shown: (await w.ad()).mark }, 2);
+    // no signature, no approval (org/artifacts.json, copy-deliverable)
+    const signed = adSignKey("demo-bakery", ORDER, await w.ad() as never);
+    await w.r.records.put(ADS_SIGNED, signed, await w.ad());
+    expect(await w.act({ kind: "approve-creative", creative: "cr-meta",
+      shown: (await w.ad()).mark }, 2)).toEqual({ ok: true });
     await w.tick(2);
     expect(note(await w.page("en"))).toBeUndefined();
   });

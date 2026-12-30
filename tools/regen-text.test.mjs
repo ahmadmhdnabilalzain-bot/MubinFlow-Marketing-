@@ -3,7 +3,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
-import { record } from './lib/regen-record.mjs';
 import { COMMAND, STEPS, line, regenerate, stale } from './regen-text.mjs';
 
 const steps = [{ name: 'a', make: ['A'], check: ['a'] },
@@ -24,7 +23,7 @@ test('a part that stays stale or fails is reported, never hidden', () => {
 });
 
 test('the command and the CI step are wired', () => {
-  assert.equal(STEPS.length, 5);
+  assert.equal(STEPS.length, 4);
   const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
   assert.equal(pkg.scripts['gen:text'], 'node tools/regen-text.mjs');
   assert.match(pkg.scripts['check:n1'], /gen:text:chk/);
@@ -34,13 +33,4 @@ test('the command and the CI step are wired', () => {
 
 test('the tree as it stands is current', { timeout: 120_000 }, () => {
   assert.equal(line(stale()), 'generated text is current');
-});
-
-test('the changed files are recorded by one batch; a refusal fails', () => {
-  const calls = [];
-  const run = (...a) => { calls.push(a[0]); return a[0] === 'ingest-changed'
-    ? 1 : 0; };
-  const file = { file: 'a.md', service: 'website', segment: 'craft' };
-  assert.equal(record('.', run, [file, { ...file, file: 'b.md' }]), 1);
-  assert.deepEqual(calls, ['ingest-generated', 'ingest-changed']);
 });

@@ -92,13 +92,6 @@
  },
  "closed": [
   {
-   "work": "pool-exam",
-   "reason": [
-    "an exam of the pool; its marks go to the record, no agent",
-    "takes the answer on"
-   ]
-  },
-  {
    "work": "bench",
    "reason": [
     "a measuring or A/B run of our own; the answer is scored, not",

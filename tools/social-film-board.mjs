@@ -3,6 +3,7 @@
 // any film clip: the owner approves the script before the film is made.
 //   node --import tsx tools/social-film-board.mjs <verb> <order> <piece>
 //   verbs: script | mend (take up the talk) | revise <notes> | board | page
+import { jobHome } from './lib/job-home.mjs';
 import 'tsx';
 import './lib/ts-load.mjs';
 import fs from 'node:fs';
@@ -30,7 +31,7 @@ const home = path.join(root, 'jobs', order);
 const dir = path.join(home, 'work', piece);
 const job = `INT-social-${order}`;
 process.env.MF_JOBS_ROOT ??= path.join(home, 'work', 'jobs');
-fs.mkdirSync(path.join(process.env.MF_JOBS_ROOT, 'internal', job),
+fs.mkdirSync(jobHome(process.env.MF_JOBS_ROOT, job),
   { recursive: true });
 const json = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const facts = () => { const d = path.join(home, 'records', 'social-facts');
@@ -52,7 +53,7 @@ async function writeScript(how) {
   const file = path.join(dir, 'script.json');
   const onFile = path.join(home, 'ideas-on-file.json');
   // an unread buyer's row lies in the job folder, where the sweep looks
-  const hold = { root: path.join(process.env.MF_JOBS_ROOT, job), order: job };
+  const hold = { root: jobHome(process.env.MF_JOBS_ROOT, job), order: job };
   const again = { ask, write, door, brief: facts(), hold };
   // `mend` takes up the talk on the filed script where it stopped
   // a script whose talk is still open is taken up, never written anew
@@ -157,8 +158,7 @@ async function page() {
  * check runs under this order, so the judging hold is asked, not passed
  * by: it opens only for an order the owner lifted. */
 export async function main() {
-  await metered('draft', 'copywriter', () => ensureReferences({
-    pack: ['copywriter', 'creative-director', 'generation-specialist'] }));
+  await metered('draft', 'copywriter', () => ensureReferences({}));
   if (verb === 'board') await board(rest.length && rest.map(Number));
   else if (verb === 'page') await page();
   else await writeScript(verb);

@@ -5,7 +5,7 @@
 import { expect } from "vitest";
 import { type AdsSeams } from "../../packages/host-prod/src";
 import {
-  marketingFixture, marketingIntakeChat, MARKETING_NO_LIST_SHOWN,
+  marketingIntakeChat, MARKETING_NO_LIST_SHOWN,
 } from "../../packages/marketing/src/marketing";
 import {
   queuedMessages, standInCreatives, type AdsPlatform, type JobEnv,
@@ -13,11 +13,13 @@ import {
 import type {
   preflightMaker,
 } from "../../packages/worker-service/src/ads-preflight";
+import { chatFormsPort } from
+  "../../packages/host-prod/src/chat-forms";
 import { ARABIC, type Lang } from "./kit";
 import type { World } from "./world";
 import { wholeTurn } from
 "../../packages/marketing/tests/marketing/services/intake-positioning-fixture";
-import { allOf, holding }
+import { allOf, holding, opening, yesReviewer }
   from "../../packages/marketing/tests/marketing/services/intake-chat-kit";
 
 export const PLATFORMS: AdsPlatform[] = ["meta", "tiktok", "google"];
@@ -91,25 +93,12 @@ export function reads(lang: Lang, step: string, text: string | undefined) {
   note(lang, step, text!);
 }
 
-/** The plan's approval and its paid charge: the lifecycle's own step. */
-export async function approvePlan(w: World, client: string, order: string) {
-  const period = /\d{4}-\d{2}-\d{2}-\d+d$/.exec(order)![0];
-  const charge = "00000000-0000-4000-8000-00000000d002";
-  const made = await w.h.ports.store.create(client, "charge", {
-    ...marketingFixture("charge"), client, id: charge,
-    state: "succeeded" } as never);
-  const plan = await w.h.ports.store.create(client, "plan-approval", {
-    ...marketingFixture("plan-approval"), client, period, charge,
-    id: "00000000-0000-4000-8000-00000000d001", packageSize: 1 } as never);
-  if (!made.ok || !plan.ok) throw new Error("the plan could not be kept");
-}
-
 export const formOf = (lang: Lang) => ({ platforms: PLATFORMS.map(
   (platform) => ({ platform, adAccount: null })), goal: "visits",
 emirates: ["dubai", "sharjah"],
 languages: lang === "en" ? ["english"]
   : ["modern-standard-arabic", "emirati-arabic"],
-monthlyAdBudgetAed: 18000, tier: null,
+monthlyAdBudgetAed: 18000, tier: "start",
 accounts: { "meta-page": "yes", "tiktok-identity": "yes" } });
 
 const FLOOR = [["contact", "Noor, 0500000001"], ["offer", "Custom cakes "
@@ -126,34 +115,41 @@ const DELIVER = ["3 platforms, your ad budget of AED 18000 a month, paid "
 /** The brief chat, for real, over the production store; the agent's
  * turns are recorded. Returns the chat's answers. */
 export async function briefChat(w: World, client: string, order: string,
-  kept: () => Promise<{ adBudget: { monthlyAed: number } } | undefined>) {
+  kept: () => Promise<{ adBudget: { monthlyAed: number } } | undefined>,
+  lang: Lang) {
   const sector = { words: "A home bakery selling custom cakes.",
     id: "food-drink" };
+  const floor = allOf("paid-social", FLOOR);
   const turns = [{ say: "What do you do?" }, { say: "Which platforms?",
     sector }, { say: `We deliver: ${DELIVER.join(", ")}. Shall I send?`,
-    floor: allOf("paid-social", FLOOR),
+    floor,
     brief: [{ heading: "The business", text: "A home "
       + "bakery in Dubai." }], deliverables: DELIVER, sector,
     benchmarks: [{ handle: "@flourandfig", platform: "instagram",
       like: "warm close photos" }], assets: { copy: false, photos: true,
-      logo: true }, ready: true }];
+      logo: true }, orderForm: formOf(lang), ready: true }];
   let n = 0;
   const chat = marketingIntakeChat({ ports: w.h.ports as never,
     form: async () => [`AED ${(await kept())!.adBudget.monthlyAed} a month`],
     // consent lines stand as ones the client agreed earlier
-    agent: holding(async () => wholeTurn(
-      turns[Math.min(n++, 2)] as never)),
-    reviewer: async () => ({ enough: true, gaps: [] }) });
+    agent: opening(holding(async () => wholeTurn(
+      turns[Math.min(n++, 2)] as never))),
+    // their yes to the list is also their yes to the budget on the form
+    reviewer: yesReviewer, forms: chatFormsPort(w.h) });
   const st = await chat.start({ client, order, service: "paid-social" });
   const ref = `${client}/paid-social`;
   await chat.reply(ref, "We bake cakes.");
+  // an answer is kept only where the client's own words hold it
   const a = await chat.reply(ref, "Meta, TikTok, Google. I like "
-    + "@flourandfig.");
+    + `@flourandfig. ${floor.map((f) => f.value).join(". ")}`);
   const b = await chat.reply(ref, "Yes, send it.");
   // the client's own yes to the list: the till waits for it (5dp)
   // no page here: the test declares that it shows no list
   const yes = await chat.confirm(ref, "yes", false,
     MARKETING_NO_LIST_SHOWN);
   if (!yes.ok) throw new Error(yes.message);
+  // as the app does: the signed intake is filed
+  const hand = await chat.handOver(ref);
+  if (!hand.ok) throw new Error(hand.message);
   return { st, a, b };
 }

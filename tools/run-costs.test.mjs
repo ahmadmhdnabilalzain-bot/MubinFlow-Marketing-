@@ -11,7 +11,7 @@ function run(dir, name, role, artifact, cost, ended = true) {
       + `artifact: ${artifact}\nversion: 1\n`, model: 'm', tools: [],
     skills: [], limits: {} };
   const end = { kind: 'end', at: 't', state: 'done', reason: 'x',
-    turns: 1, usage: {}, costMicros: cost, packFilesRead: [], seconds: 1 };
+    turns: 1, usage: {}, costMicros: cost, seconds: 1 };
   fs.writeFileSync(path.join(dir, name), [start, ...(ended ? [end] : [])]
     .map((e) => JSON.stringify(e)).join('\n') + '\n');
 }

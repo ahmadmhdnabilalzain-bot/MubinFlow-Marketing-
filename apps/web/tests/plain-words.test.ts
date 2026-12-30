@@ -20,10 +20,8 @@ describe("plan line names", () => {
     expect(lineName("reel on tiktok, 15 seconds")).toMatchObject({
       present: "reel", platform: "tiktok", seconds: 15 });
   });
-  it("knows boosting and the study, and leaves a service as written", () => {
+  it("knows boosting, and leaves a service as written", () => {
     expect(lineName("Boosting of published pieces").kind).toBe("boosting");
-    expect(lineName("Study of your business and its recommendation").kind)
-      .toBe("study");
     expect(lineName("SEO and GEO").kind).toBe("seo-geo");
     expect(lineName("Monthly site care").kind).toBe("plain");
   });

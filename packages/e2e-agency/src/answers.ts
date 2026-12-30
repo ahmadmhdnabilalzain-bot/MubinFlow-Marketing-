@@ -8,11 +8,12 @@ export function answerAll(waiting: readonly MarketingStep[],
   have: DecisionList): DecisionList {
   const out = [...have];
   for (const s of waiting) {
-    if (s.screen === "plan") {
-      if (!out.some((d) => d.kind === "plan")) out.push({ kind: "plan",
-        id: "plan-1", by: "owner", at: new Date().toISOString(),
-        card: "pm_demo_a1" });
-      continue;
+    // the owner pays once the recommendation is approved, as a client
+    // pays after their choice is confirmed (5dr)
+    if (s.artifact === "agency-recommendation"
+      && !out.some((d) => d.kind === "pay")) {
+      out.push({ kind: "pay", id: "pay-1", by: "owner",
+        at: new Date().toISOString() });
     }
     const kind = s.kind === "release" ? "release-document"
       : s.kind === "client-approve" ? "approve-document" : undefined;

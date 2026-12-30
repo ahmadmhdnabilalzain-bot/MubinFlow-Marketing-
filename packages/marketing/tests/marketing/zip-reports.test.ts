@@ -72,9 +72,9 @@ describe("WU-6: the reports in every website zip", () => {
     const l = [{ path: "assets/logo.svg", licence: " ", holder: "x" }];
     expect(marketingLicenceMissing(SITE, l)).toEqual(["assets/logo.svg"]);
   });
-  it("a site with a reports folder of its own is refused", () => {
-    expect(() => marketingBuildZip("X", [...SITE, { path: "reports/a.md",
-      bytes: Buffer.from("x") }])).toThrow(/reports/);
+  it("a site with a reports folder of its own is refused", async () => {
+    await expect(marketingBuildZip("X", [...SITE, { path: "reports/a.md",
+      bytes: Buffer.from("x") }])).rejects.toThrow(/reports/);
   });
 });
 

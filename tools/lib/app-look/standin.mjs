@@ -1,7 +1,7 @@
-// Scripted seats for the dry run: the same door, usage meter and guide
-// receipts as a real call, with a written answer in place of the model.
+// Scripted seats for the dry run: the same door and usage meter as a
+// real call, with a written answer in place of the model.
 // Nothing is sent and nothing is paid.
-import { withKnowledge, withPassages } from '../model-door.mjs';
+import { withKnowledge } from '../model-door.mjs';
 import { claudeUnits } from '../prompt-cache.mjs';
 import { gatedCommand } from '../usage.mjs';
 
@@ -11,24 +11,11 @@ export function scriptedAsk(answer) {
     actionText: `${system}\n${task}`,
     stepKind: step === 'review' ? 'review' : 'make', askStep: step,
     estimateUsd: 0 }, async (k) => {
-    // what a seat would have been sent: the door's rules and passages
-    const sent = `${withKnowledge(system, k)}\n${withPassages(task, k)}`;
-    return { text: `${answer({ task, step, sent })}${barSaid(sent)}`,
-      costUsd: 0, model,
+    // what a seat would have been sent: the door's rules
+    const sent = `${withKnowledge(system, k)}\n${task}`;
+    return { text: answer({ task, step, sent }), costUsd: 0, model,
       units: claudeUnits({ input_tokens: 0, output_tokens: 0 }) };
   });
-}
-
-/** Where the door sent the sector bar, one line a point, as a seat says it:
- * a judge's is a yes with what was seen. '' where none was sent. */
-function barSaid(sent) {
-  const at = sent.indexOf('### The points, by number');
-  if (at < 0) return '';
-  const lead = sent.includes('You judge:') ? 'yes - ' : '';
-  const ids = [...sent.slice(at).matchAll(/^- ([a-z0-9-]+-\d+):/gm)]
-    .map((m) => m[1]);
-  return `\n<bar>\n${ids.map((id) => `${id}: ${lead}as the stand-in `
-    + 'draws it').join('\n')}\n</bar>`;
 }
 
 const tokens = (bg, ink, mark) => `--bg:${bg};--ink:${ink};--mark:${mark}`;

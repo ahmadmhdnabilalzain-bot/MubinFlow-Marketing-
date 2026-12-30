@@ -9,7 +9,6 @@
 import {
   marketingBrandKept, MarketingCouncilRun,
   MARKETING_COUNCIL_BACKS, MARKETING_COUNCIL_FAILURES_MAX,
-  MARKETING_COUNCIL_PACK,
   MARKETING_COUNCIL_DRAFTS_MAX, MARKETING_COUNCIL_MEMBERS_MIN,
   MARKETING_COUNCIL_PICKS,
   MARKETING_COUNCIL_TARGET_MS, MARKETING_COUNCIL_MODELS_MIN,
@@ -22,11 +21,10 @@ import {
 } from "@payroll/contract";
 import { benchPrompt, benchResult, BENCH_SYSTEM, councilItems,
   readVerdict, referenceItems } from "./council-bench";
+import { councilGates } from "./council-concepts";
 import {
-  brandProblems, conceptProblems, councilConcepts,
-} from "./council-concepts";
-import {
-  DISTINCT_SYSTEM, distinctPrompt, judgeOf, readPairs, SCOPE_SYSTEM,
+  DISTINCT_SYSTEM, distinctPrompt, judgeOf, marketingCouncilDecides,
+  readPairs, SCOPE_SYSTEM,
 } from "./council-distinct";
 import { isFamily } from "./council-family";
 import { councilPreflight } from "./council-preflight";
@@ -41,7 +39,7 @@ import {
   readConcepts, readNote, reviewPrompt,
 } from "./council-prompts";
 import {
-  budgetSpent, each, elapsed, Hold, overLimit, startRun, type CouncilRun,
+  budgetSpent, each, elapsed, Hold, startRun, type CouncilRun,
 } from "./council-round";
 import type {
   MarketingCouncilAnswer, MarketingCouncilMember,
@@ -71,10 +69,8 @@ function stop(why: string): never {
   throw new Refused(why);
 }
 
-/** Stops the council when fewer than three members are still sitting
- * or the time is out. */
+/** Stops the council when fewer than three members are still sitting. */
 function quorum(r: CouncilRun, round: string): void {
-  if (overLimit(r)) stop(`past the limit of ${r.limitMs} ms in ${round}`);
   const left = [...r.seats.values()].filter((s) =>
     s.failures.length === 0);
   if (left.length < MARKETING_COUNCIL_MEMBERS_MIN) {
@@ -89,24 +85,12 @@ function quorum(r: CouncilRun, round: string): void {
 }
 
 /** A round-1 note, if its member carries the core: it says the core's
- * id back and, when it reaches packs by itself, has read the guide. */
+ * id back. */
 function carried(r: CouncilRun, i: MarketingCouncilInput,
   m: MarketingCouncilMember, a: MarketingCouncilAnswer) {
   const note = readNote(a.text);
   if (note.core !== coreId(i)) {
-    throw new Error("the answer does not carry the website knowledge core");
-  }
-  const files = [...(r.read.get(m.id) ?? [])];
-  if (m.readsPacks === true) {
-    if (!files.some((f) => f.startsWith(`${MARKETING_COUNCIL_PACK}/`))) {
-      throw new Error(`read no file of the ${MARKETING_COUNCIL_PACK} pack`);
-    }
-    const bare = (f: string) => f.replace(/^skills\//, "");
-    const lacks = i.core.files.filter((f) => !files.includes(bare(f)));
-    if (lacks.length > 0) {
-      throw new Error(`did not read the core's whole files: ${lacks
-        .join(", ")}`);
-    }
+    throw new Error("the answer does not carry the owner's rules");
   }
   r.acked.set(m.id, i.core.hash);
   return note;
@@ -115,7 +99,7 @@ function carried(r: CouncilRun, i: MarketingCouncilInput,
 async function brainstorm(r: CouncilRun, i: MarketingCouncilInput,
   kept: MarketingBrandKept, w: Work) {
   const got = await each(r, "brainstorm", COUNCIL_SYSTEM,
-    (m) => brainstormPrompt(i, kept, m.readsPacks === true),
+    () => brainstormPrompt(i, kept),
     (m, a) => carried(r, i, m, a));
   w.notes = got.map(({ member, value: { core: _c, ...n } }) =>
     ({ member: member.id, ...n }));
@@ -136,7 +120,7 @@ async function draft(r: CouncilRun, i: MarketingCouncilInput,
     return stop(e instanceof Error ? e.message : "no statements dealt");
   }
   const got = await each(r, "draft", COUNCIL_SYSTEM,
-    (m) => draftPrompt(i, kept, w.notes, m.readsPacks === true,
+    (m) => draftPrompt(i, kept, w.notes,
       dealt.get(m.id) ?? [], rooms.get(m.id) ?? []),
     (_m, a) => readConcepts(a.text, (c) => fillFacts(c, i, kept)));
   for (const { member, value } of got) {
@@ -163,12 +147,14 @@ function labelled(r: CouncilRun, drafts: MarketingCouncilDraft[]) {
   return order.map((draft, n) => ({ label: `D${n + 1}`, draft }));
 }
 
+/** The judge's rounds before the managing director is called in. */
 const DISTINCT_ROUNDS = 3;
 
 /** The five by the text gate, then cleared by the judge of
  * distinctness: a named pair drops its lower-ranked concept and the
- * five are taken again, up to three times. When the bans leave fewer
- * than five, a refill round asks for replacements (council-refill). */
+ * five are taken again; after three rounds the managing director
+ * decides. When the bans leave fewer than five, a refill round asks
+ * for replacements (council-refill). */
 async function distinctFive(r: CouncilRun, i: MarketingCouncilInput,
   kept: MarketingBrandKept, ranked: ReturnType<typeof tally>, w: Work,
   named?: string, ownerJudged = false) {
@@ -182,8 +168,10 @@ async function distinctFive(r: CouncilRun, i: MarketingCouncilInput,
   for (let n = 0; n < DISTINCT_ROUNDS; n += 1) {
     const five = await refilled({ r, i, kept, w, check: (x) =>
       quorum(r, x) }, ranked, banned);
-    if (five.length < MARKETING_COUNCIL_PICKS) stop("the backed drafts "
-      + "cannot make five that are totally different");
+    if (five.length < MARKETING_COUNCIL_PICKS) {
+      if (n === 0) stop("fewer than five drafts are backed");
+      break;
+    }
     const ids = five.map((f) => f.draft.id);
     const got = await each(r, "distinct", kin === undefined
       ? DISTINCT_SYSTEM : `${DISTINCT_SYSTEM} ${SCOPE_SYSTEM}`,
@@ -203,9 +191,12 @@ async function distinctFive(r: CouncilRun, i: MarketingCouncilInput,
     said.pairs.forEach(([, b]) => banned.add(ids[b] as string));
     off.forEach((x) => banned.add(x.pick));
   }
-  return stop("the judge of distinctness still names a pair that shares "
-    + "an idea, or a concept that does not hold for the whole family, "
-    + `after ${DISTINCT_ROUNDS} rounds`);
+  const of = (ids: string[]) =>
+    ids.map((id) => ranked.find((x) => x.draft.id === id)!);
+  const decided = await marketingCouncilDecides(r, judge.id, ranked, rounds,
+    (ids) => councilGates(of(ids), kept));
+  w.distinct = { judge: judge.id, rounds, decided };
+  return of(decided.picks);
 }
 
 async function review(r: CouncilRun, i: MarketingCouncilInput,
@@ -214,7 +205,7 @@ async function review(r: CouncilRun, i: MarketingCouncilInput,
   const labels = new Map(shown.map((s) => [s.label, s.draft.id]));
   const count = Math.min(MARKETING_COUNCIL_BACKS, shown.length);
   const got = await each(r, "review", COUNCIL_SYSTEM,
-    (m) => reviewPrompt(i, kept, shown, count, m.readsPacks === true),
+    () => reviewPrompt(i, kept, shown, count),
     (_m, a) => {
       const b = readBacks(a.text);
       if (b.backs.some((l) => !labels.has(l))
@@ -232,8 +223,7 @@ async function review(r: CouncilRun, i: MarketingCouncilInput,
   const five = await distinctFive(r, i, kept, ranked, w, o.judge,
     o.ownerJudged === true);
   w.picks = five.map((f) => ({ draft: f.draft, backers: f.backers }));
-  const bad = [...brandProblems(w.picks, kept),
-    ...conceptProblems(councilConcepts(w.picks))];
+  const bad = councilGates(five, kept);
   if (bad.length > 0) stop(`the concept contract refuses: ${bad[0]}`);
 }
 
@@ -254,9 +244,7 @@ async function judge(r: CouncilRun, i: MarketingCouncilInput, w: Work) {
 
 function seatsOf(r: CouncilRun, w: Work) {
   return [...r.seats.values()].map((s) => ({ ...s, ms: Math.round(s.ms),
-    core: { hash: r.acked.get(s.id) ?? "", filesRead: [...(r.read.get(s.id)
-      ?? [])], readsPacks: r.members.find((m) => m.id === s.id)
-      ?.readsPacks === true },
+    core: { hash: r.acked.get(s.id) ?? "" },
     cited: [...new Set(w.drafts.filter((d) => d.drafter === s.id)
       .flatMap((d) => d.cites))] }));
 }
@@ -276,21 +264,20 @@ function record(r: CouncilRun, i: MarketingCouncilInput, w: Work,
       MARKETING_COUNCIL_FAILURES_MAX, used: r.slips,
       held: budgetSpent(r) } }),
     elapsedMs: ms, targetMs: MARKETING_COUNCIL_TARGET_MS,
-    limitMs: r.limitMs, withinTarget: ms <= MARKETING_COUNCIL_TARGET_MS,
+    withinTarget: ms <= MARKETING_COUNCIL_TARGET_MS,
     phaseMs: Object.fromEntries(Object.entries(r.phaseMs).map(
       ([k, v]) => [k, Math.round(v)])),
     costUsd: seats.reduce((a, s) => a + s.costUsd, 0) });
 }
 
 /** Runs the council. Always returns a record: `accepted` with the
- * five, or `refused` with the reason (past five minutes, a member
+ * five, or `refused` with the reason (a member
  * lost, a gate broken, the bench lost). */
 export async function marketingRunCouncil(input: MarketingCouncilInput,
   members: MarketingCouncilMember[], options: MarketingCouncilOptions = {}):
   Promise<MarketingCouncilRun> {
   const r = startRun(members, options);
   r.arabic = hasArabic(JSON.stringify(input));
-  const timer = setTimeout(() => r.ctl.abort(), r.limitMs);
   const w: Work = { notes: [], drafts: [], refills: [], dropped: [],
     reviews: [], picks: [] };
   try {
@@ -316,7 +303,5 @@ export async function marketingRunCouncil(input: MarketingCouncilInput,
       return record(r, input, w, e.message);
     }
     throw e;
-  } finally {
-    clearTimeout(timer);
   }
 }

@@ -6,6 +6,9 @@ import { ArrowLeft } from "lucide-react";
 import { Button } from "../../../../components/ui/button";
 import { Card } from "../../../../components/ui/card";
 import { kit } from "../../../../server/host";
+import {
+  afterPayment, mayConnect,
+} from "../../../../server/paid-connect";
 import { requireClientPerson } from "../../../../server/seat";
 import { appLine } from "../../../../lib/app-lines";
 import { pageTitle } from "../../../../lib/page-title";
@@ -23,11 +26,18 @@ export default async function GoogleAdsAccount({ searchParams }:
   const t = await getTranslations("me.googleAds");
   const lang = await getLocale() === "ar" ? "ar" as const : "en" as const;
   const held = (id: string) => appLine("ads-app", id, lang);
-  const view = await (await kit()).connect.gads?.view(seat.client);
+  const paid = await mayConnect(seat, "google-ads");
+  const view = paid
+    ? await (await kit()).connect.gads?.view(seat.client) : undefined;
   const back = <Link href="/client/connect/google-ads" className={
     "mb-4 inline-flex min-h-11 items-center gap-1 text-sm text-ink-2"}>
     <ArrowLeft size={16} aria-hidden className="rtl:rotate-180" />
     {t("back")}</Link>;
+  if (!paid) return <div className="rise mx-auto max-w-md">{back}
+    <p role="status" data-testid="after-payment" className={
+      "rounded-2xl bg-warn-wash p-3 text-sm text-warn"}>
+      {afterPayment(lang)}</p>
+  </div>;
   if (!view?.ok || !view.accounts.length) return <div
     className="rise mx-auto max-w-md">{back}
     <p role="status" data-testid="gads-none" className={

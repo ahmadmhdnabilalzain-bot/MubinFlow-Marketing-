@@ -1,0 +1,19 @@
+:root { --bg: #e9edf4; --ink: #14161b; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+.hero { position: relative; height: 260svh; }
+.pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+/* Poster and canvas fill one fixed box: swapping cannot shift layout. */
+.stage-box { position: absolute; inset: 0; contain: strict; }
+.stage-box > * { position: absolute; inset: 0; width: 100%; height: 100%;
+  display: block; }
+.poster img { width: 100%; height: 100%; object-fit: cover; }
+canvas.stage { opacity: 0; transition: opacity .6s ease; }
+canvas.stage.on { opacity: 1; }
+.poster.off { opacity: 0; transition: opacity .6s ease .1s; }
+.copy { position: relative; z-index: 2; padding: 56px 24px;
+  max-width: 560px; transform: translate3d(0, calc(var(--p, 0) * -70px), 0);
+  opacity: calc(1 - var(--p, 0) * 1.7); }
+@media (prefers-reduced-motion: reduce) {
+  canvas.stage, .poster.off { transition: none; }
+}

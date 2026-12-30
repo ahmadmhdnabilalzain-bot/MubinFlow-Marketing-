@@ -22,7 +22,7 @@ const IDS = ["intake", "payment", "making",
   "words-being-read",
   "month-making-plan", "direction-choose", "direction-reminder",
   "direction-chosen", "direction-silence", "wish-noted",
-  "wish-replaced", "fact-check", "comment-noted", "buyer-ask",
+  "wish-replaced", "fact-check", "comment-noted",
   "preview-wait", "revised-wait", "reminder-wait", "month-ready-wait",
   "month-reminder-wait", "direction-choose-wait",
   "direction-reminder-wait", "window-changed",
@@ -32,7 +32,7 @@ const IDS = ["intake", "payment", "making",
 
 export const NAMES: Record<string, string> = { instagram: "Instagram",
   tiktok: "TikTok", facebook: "Facebook", linkedin: "LinkedIn",
-  x: "X", youtube: "YouTube", snapchat: "Snapchat", pinterest: "Pinterest",
+  x: "X", youtube: "YouTube", snapchat: "Snapchat",
   threads: "Threads" };
 
 /** A day as the reader says it: `28 Dec 2026`, and in Arabic words

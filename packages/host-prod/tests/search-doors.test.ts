@@ -34,6 +34,11 @@ afterAll(() => { server?.close(); });
 const rules = { seat: "performance-lead" };
 
 describe("the seat's answer", () => {
+  it("keeps every note, however many and however long", () => {
+    const notes = ["1", "2", "3", "4", "5", "6", "word ".repeat(200)];
+    expect(verdictOf(JSON.stringify({ verdict: "returned", notes })).notes)
+      .toEqual(notes);
+  });
   it("is taken only as a verdict", () => {
     expect(verdictOf('{"verdict":"approved","notes":[]}'))
       .toEqual({ verdict: "approved", notes: [] });
@@ -41,7 +46,6 @@ describe("the seat's answer", () => {
       .toBe("returned");
     for (const bad of ["fine", '{"verdict":"yes","notes":[]}',
       '{"verdict":"approved"}',
-      '{"verdict":"approved","notes":["1","2","3","4","5","6"]}',
       '{"verdict":"approved","notes":[1]}',
       'I could not see the set. The form is: '
         + '{"verdict":"approved","notes":[]}']) {

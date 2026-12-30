@@ -47,15 +47,15 @@ export type MarketingZipInput = { client: string; job: string;
    * stops the delivery; [] when the pages were measured and pass. */
   pageRate: (files: readonly ZipEntry[]) => Promise<string[]> };
 
-/** The zip of a built site: its files, the set-up guide every website
- * zip carries (LEDGER 4rx), the reports when given, and the README. A
+/** The zip of a built site: its files, the set-up guide PDFs every
+ * website zip carries (LEDGER 4rx, 5ei), the reports, and the README. A
  * README, guide or reports folder of the site's own is not overwritten:
  * it is refused. `guide` is for tests that write the Arabic pages
  * whatever the gate says. */
-export function marketingBuildZip(name: string,
+export async function marketingBuildZip(name: string,
   files: readonly ZipEntry[], guide: GuideOptions = {},
-  reports?: ZipReports): { bytes: Buffer;
-    listing: { path: string; bytes: number }[] } {
+  reports?: ZipReports): Promise<{ bytes: Buffer;
+    listing: { path: string; bytes: number }[] }> {
   if (files.some((f) => f.path === "README.txt")) {
     throw new Error("the site holds a README.txt of its own");
   }
@@ -66,7 +66,7 @@ export function marketingBuildZip(name: string,
     throw new Error("the site holds a reports folder of its own");
   }
   const size = (f: ZipEntry) => ({ path: f.path, bytes: f.bytes.length });
-  const guideFiles = marketingGuideFiles(guide);
+  const guideFiles = await marketingGuideFiles(guide);
   const reportFiles = reports
     ? marketingReportFiles(name, files, reports) : [];
   const readme = Buffer.from(marketingZipReadme(name,
@@ -116,13 +116,16 @@ export async function marketingDeliverZip(env: MarketingJobEnv,
     return marketingRefuse("reports-missing", "the zip is not sent "
       + `without its reports: ${bad.join("; ")}`);
   }
-  const { bytes, listing } = marketingBuildZip(i.name, i.files, {},
-    reports);
+  // where they said their site is puts that host first (5ei); with no
+  // answer the guide is made as it stands
+  const hosted = await env.store.get(i.client, "job-hosting", i.job);
+  const { bytes, listing } = await marketingBuildZip(i.name, i.files,
+    hosted.ok ? { answer: hosted.record } : {}, reports);
   const paths = listing.map((f) => f.path);
   const lacks = marketingGuideMissing(paths);
   if (lacks.length) {
     return marketingRefuse("guide-missing", "the zip lacks the set-up "
-      + `guide pages: ${lacks.join(", ")}`);
+      + `guide: ${lacks.join(", ")}`);
   }
   const noText = marketingFontTextsMissing(paths, got.fonts);
   if (noText.length) {
@@ -135,7 +138,6 @@ export async function marketingDeliverZip(env: MarketingJobEnv,
       + `reports: ${noReport.join(", ")}`);
   }
   const fileName = `${i.job}-v${i.version}.zip`;
-  const hosted = await env.store.get(i.client, "job-hosting", i.job);
   const at = env.now();
   const delivery: MarketingJobDelivery = { client: i.client,
     jobNumber: i.job, version: i.version, kind: "zip",

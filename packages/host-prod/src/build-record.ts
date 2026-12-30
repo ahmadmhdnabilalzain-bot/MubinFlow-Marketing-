@@ -7,6 +7,7 @@ import { marketingSaveVersion } from "@payroll/marketing/marketing";
 import type { ProdHost } from "./build";
 import { heldRow, rowOver } from "./held-row";
 import { publishSite } from "./site-publish";
+import { publicOf } from "./public-door";
 
 export type Doc = { envelope: object; body: object };
 
@@ -98,7 +99,8 @@ export async function syncBuild(h: ProdHost, s: Sync): Promise<void> {
   if (doc) {
     await rowOver(h, s.client, `build-filing ${s.job}`, "the build is filed");
   }
-  publishSite(s.builds, s.job, path.dirname(s.file));
+  publishSite(s.builds, s.job, path.dirname(s.file),
+    await publicOf(h.ports.store, s.client));
   await h.db.query("insert into host_kv values ('runner-built', $1, $2, "
     + "$3) on conflict (area, key) do update set value = excluded.value, "
     + "updated_at = excluded.updated_at", [key, built.stamp,

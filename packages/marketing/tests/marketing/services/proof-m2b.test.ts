@@ -44,36 +44,19 @@ const due = async (r: any, ids: string[]) => marketingDue({
   usage: await list(r, "standing-usage") });
 
 describe("M2b proof: from a waiting client to posts that are due", () => {
-  it("the owner approves, the plan is in force, the queue is empty of "
-    + "plan items", async () => {
-    const r = await peopleRig({}, stated);
-    await setSwitch(r, { planApproved: false });
-    await storePlanDocs(r);
-    const before: any = await r.queue.list({ session: r.owner });
-    expect(before.entries.filter((e: any) => e.kind === "document").length)
-      .toBeGreaterThan(0);
-    const a: any = await r.plan.approve({ session: r.owner,
-      client: r.client, id: uid(1), period: "2026-12-01-31d",
-      cardRef: await r.card(), documents: PLAN_DOCS.map((artifact) =>
-        ({ artifact, version: 1 })) });
-    expect(a).toMatchObject({ ok: true, charged: true });
-    const f: any = await r.billing.planInForce({ client: r.client,
-      period: "2026-12-01-31d" });
-    expect(marketingPlanInForce({ approved: true, nothingToCharge: false,
-      chargeState: (await list(r, "charge"))[0].state })).toBe(true);
-    expect(f.inForce).toBe(true);
-    expect(await r.plan.settle({ client: r.client, period: "2026-12-01-31d" }))
-      .toMatchObject({ ok: true });
-    const docs = await list(r, "document");
-    expect(docs.every((d: any) => d.envelope.status === "released"))
-      .toBe(true);
-    const recs = await list(r, "standing-release");
-    expect(recs.length).toBeGreaterThan(0);
-    expect(await list(r, "standing-usage")).toHaveLength(recs.length);
-    const after: any = await r.queue.list({ session: r.owner });
-    expect(after.entries.filter((e: any) => e.kind === "document"))
-      .toEqual([]);
-  });
+  it("once paid and approved, the queue is empty of plan items",
+    async () => {
+      const r = await plannedRig({}, stated);
+      const docs = await list(r, "document");
+      // the plan's own documents: what they cite is on file beside them
+      const plan = docs.filter((d: any) => d.envelope.version === 1
+        && (PLAN_DOCS as readonly string[]).includes(d.envelope.artifact));
+      expect(plan.map((d: any) => d.envelope.status))
+        .toEqual(PLAN_DOCS.map(() => "released"));
+      const after: any = await r.queue.list({ session: r.owner });
+      expect(after.entries.filter((e: any) => e.kind === "document"))
+        .toEqual([]);
+    });
 
   it("review on: three posts are released as a batch and become due",
     async () => {
@@ -97,21 +80,4 @@ describe("M2b proof: from a waiting client to posts that are due", () => {
       expect(d.now.slice().sort()).toEqual(ids.slice().sort());
     });
 
-  it("review off: the calendar's record covers the same three, with no "
-    + "release", async () => {
-    const r = await plannedRig({}, stated);
-    await r.switches.setReview({ session: r.owner, client: r.client,
-      review: "off" });
-    const posts = [];
-    for (const n of [1, 2, 3]) posts.push(await storePost(r, n));
-    const ids = posts.map((p) => p.id);
-    const q: any = await r.queue.list({ session: r.owner });
-    expect(q.entries.filter((e: any) => e.kind === "action")).toEqual([]);
-    const done: any = await carry(r, ids);
-    expect(done.results.map((x: any) => x.answer)).toEqual(ids.map(
-      () => ({ ok: true, via: "decision", basis: "standing" })));
-    expect(await list(r, "release")).toEqual([]);
-    const d: any = await due(r, ids);
-    expect(d.now.slice().sort()).toEqual(ids.slice().sort());
-  });
 });

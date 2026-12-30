@@ -15,7 +15,7 @@ const order = (client: string, start: string, end: string, days: number) =>
   ({ id: `${client}-${start}-${days}d`, client, tier: "standard",
     period: { start, end, days }, lines: [{ kind: "service", quantity: 1,
       description: "x", unitFils: 100, netFils: 100 }], netFils: 100,
-    grossFils: 100, creditFils: 0,
+    grossFils: 100, 
     state: "awaiting-payment", notices: [],
     createdAt: "2026-12-06T09:00:00Z" });
 
@@ -59,10 +59,6 @@ async function bare() {
   for (const x of l.records) {
     await r.store.remove(r.client, "period-budget", x.record.period,
       x.version);
-  }
-  const p = await r.store.list(r.client, "plan-approval");
-  for (const x of p.records) {
-    await r.store.remove(r.client, "plan-approval", x.record.id, x.version);
   }
   const sc = await r.store.list(r.client, "scope");
   for (const x of sc.records) {

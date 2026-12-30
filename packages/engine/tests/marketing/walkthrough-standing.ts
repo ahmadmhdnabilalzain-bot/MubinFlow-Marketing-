@@ -25,8 +25,8 @@ export function docOf(docs: readonly Doc[], artifact: string) {
 }
 
 const STATED: { [w: string]: string } = { platforms: "instagram, facebook",
-  slots: "slot-1", campaigns: "slot-1", "reply classes": "slot-1",
-  channels: "instagram", audience: "slot-1", sites: "slot-1",
+  slots: "slot-1", "reply classes": "slot-1",
+  audience: "slot-1", sites: "slot-1",
   "listed fixes": "slot-1" };
 
 /** A valid record of a kind, built on the document it is based on. */
@@ -48,9 +48,7 @@ export function recordOf(
     states, level: Math.max(1, kind.fromLevel),
     start: dayOf(day), end: dayOf(day + 90), releasedBy:
       { name: "Walk Person", role: "Owner" }, releasedOn: dayOf(day),
-    status: "active", ...(MARKETING_ACTION_CLASSES.some((c) =>
-      c.kind === "paid" && c.standing === kind.id)
-      ? { limits: { budgetCap: "1000.00" } } : {}), ...patch,
+    status: "active", ...patch,
   });
 }
 

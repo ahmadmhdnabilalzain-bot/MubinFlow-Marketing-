@@ -24,10 +24,11 @@ export function bidderOf(ask: Ask | null,
     // with no door no answer can come: a silence, not a try on the work
     if (!ask) throw noAnswer(NONE);
     if (!f) throw new Error(NONE);
-    const text = await ask({ role: "ppc-specialist", system: SYSTEM,
+    const text = await ask({ system: SYSTEM,
+      role: "ppc-specialist",
       task: `Platform: ${line.platform}\nGoal: ${f.goal}\nPlaces: `
         + `${f.emirates.join(", ")}\nLanguages: ${f.languages.join(", ")}`
-        + `\nDaily budget: AED ${line.dailyAed}\nDays: ${line.days}`
+      + `\nDaily budget: AED ${line.dailyAed}\nDays: ${line.days}`
         + (note ? (line.bid ? `\nYour last cap: AED ${line.bid.aed}, `
           + `because: ${line.bid.why}` : "")
           + `\nSaid against your last cap: ${note}` : "") });

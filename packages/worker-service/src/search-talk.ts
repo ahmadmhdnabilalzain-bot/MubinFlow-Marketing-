@@ -52,7 +52,8 @@ function door<T>(port: T | undefined, what: string): T {
 
 async function verdictOfSeat(o: SearchOrder, p: SearchPorts, seat: string,
   said?: MarketingTalk): Promise<Approval> {
-  const a = await p.approve(o.set as ChangeSet, seat, said);
+  const a = await p.approve(o.set as ChangeSet, seat, said,
+    o.client);
   if (a.seat !== seat) throw new Error(`approved by ${a.seat}, not ${seat}`);
   if (a.seat === MAKER) throw new Error("no self-approval");
   return a;
@@ -155,16 +156,16 @@ export async function seniorApproval(o: SearchOrder, p: SearchPorts,
       return { settled: last.verdict === "approved", words: said(last) };
     },
     again: async (open) => (await took(o, () => door(p.answer,
-      "answer the notes").call(p, set(), open))).words,
+      "answer the notes").call(p, set(), open, o.client))).words,
     seen: () => p.seen(o, JSON.stringify(set())),
     rule: marketingRuling(async (t, seen) => {
       const got = await took(o, () => door(p.rule, "rule")
-        .call(p, set(), t, seen!));
+        .call(p, set(), t, seen!, o.client));
       return { stands: got.stands, words: got.words };
     }),
     have: (who, t) => door(p.have, "confirm a ruling").call(p, who, t),
     ...(p.takeBack ? { takeBack: (t: MarketingTalk, q: string) =>
-      p.takeBack!(set(), t, q) } : {}),
+      p.takeBack!(set(), t, q, o.client) } : {}),
   }, () => at);
   // a set ruled against is approved by the senior alone, on reading it
   const read = marketingTalkDue(talk)

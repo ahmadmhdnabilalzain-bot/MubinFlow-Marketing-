@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import test from 'node:test';
-import { buildJson, buildPages, wrap } from './lib/web-blocks-gen.mjs';
+import { buildJson, wrap } from './lib/web-blocks-gen.mjs';
 
 const tsx = (file, ...args) => spawnSync('node',
   ['--import', 'tsx', file, ...args],
@@ -32,7 +32,7 @@ test('wrap keeps every line within the width', () => {
     + 'nine ten');
 });
 
-test('json and pages are stable for the same blocks', () => {
+test('the json is stable for the same blocks', () => {
   const d = {
     id: 'demo-block', package: '@x/demo', family: 'demo', kind: 'mount',
     mount: 'mountDemo', what: 'A demonstration block that does one thing '
@@ -46,10 +46,7 @@ test('json and pages are stable for the same blocks', () => {
   };
   const a = buildJson([d]), b = buildJson([d]);
   assert.equal(a, b);
-  assert.deepEqual(buildPages([d]), buildPages([d]));
-  for (const text of [a, ...Object.values(buildPages([d]))]) {
-    for (const l of text.split('\n')) assert.ok(l.length <= 80, l);
-  }
+  for (const l of a.split('\n')) assert.ok(l.length <= 80, l);
   const doc = JSON.parse(a);
   assert.equal(doc.count, 1);
   assert.equal(doc.blocks[0].what.join(' '), d.what);

@@ -16,7 +16,7 @@ const Fils = z.number().int().min(0).max(99_999_999_999);
  * product passes to a platform: its tax treatment is not decided by
  * the product, and the line says so (`taxNote`). */
 export const MarketingSignupLine = z.strictObject({
-  kind: z.enum(["content", "boosting", "service", "study"]),
+  kind: z.enum(["content", "boosting", "service"]),
   description: text(1, 250),
   quantity: z.number().int().min(1).max(100_000),
   unitFils: Fils,
@@ -57,15 +57,22 @@ const SignupOrderBase = z.strictObject({
   lines: z.array(MarketingSignupLine).min(1),
   netFils: Fils,
   grossFils: Fils,
-  /** The study fee already paid, taken off what this order asks. */
-  creditFils: Fils.default(0),
-  /** The study order whose payment is credited here, or, on a study
-   * order, the order it was credited to. */
-  creditFrom: text(1, 100).optional(),
   /** A tier's services, as the intake list knows them (LEDGER 5dq). */
   orderedServices: z.array(MarketingSignupService).optional(),
-  creditedTo: text(1, 100).optional(),
   state: z.enum(["awaiting-payment", "payment-failed", "paid"]),
+  /** The client's yes to the whole brief of this order, and the hash
+   * of the brief as shown (5dw). Gone when the brief is reopened. */
+  briefYes: z.strictObject({ at: Timestamp, by: text(1, 120),
+    hash: z.string().regex(/^[0-9a-f]{64}$/),
+    /** The platforms of the form the yes was given to: what this order
+     * may connect. Absent when the form was filed from a page. */
+    // bound: rule: the platforms of one form
+    platforms: z.array(text(1, 40)).max(20).optional() }).optional(),
+  /** The monthly ad budget of a paid ads order, as the client last said
+   * yes to it (4gr, 4hn). Kept when the brief is reopened. */
+  adYes: z.strictObject({ aed: z.number().int().positive(),
+    at: Timestamp, by: text(1, 120),
+    hash: z.string().regex(/^[0-9a-f]{64}$/) }).optional(),
   session: text(1, 200).optional(),
   paidAt: Timestamp.optional(),
   /** When the work the payment starts was handed to the host: empty on
@@ -94,7 +101,8 @@ const SignupOrderBase = z.strictObject({
     id: boundedText(1, 100, "id"), url: boundedText(1, MARKETING_URL_CHARS,
       "url").optional() }).optional(),
   notices: z.array(z.strictObject({
-    kind: z.enum(["paid", "payment-failed", "held"]), text: text(1, 300),
+    kind: z.enum(["paid", "payment-failed", "held", "card-declined"]),
+    text: text(1, 300),
     at: Timestamp })),
   createdAt: Timestamp,
 });
@@ -109,10 +117,6 @@ export const MarketingSignupOrder = z.preprocess(dropVat,
     ctx.addIssue({ code: "custom", path: ["grossFils"],
       message: "the gross is the net: nothing is added to the price" });
   }
-  if (o.creditFils > o.grossFils) {
-    ctx.addIssue({ code: "custom", path: ["creditFils"],
-      message: "the credit is not above the gross" });
-  }
 }));
 export type MarketingSignupOrder = z.infer<typeof MarketingSignupOrder>;
 
@@ -122,7 +126,7 @@ export const MarketingSignupPayment = z.strictObject({
   id: boundedText(1, 120, "id"),
   client: MarketingClientId,
   order: MarketingOrderId,
-  kind: z.enum(["paid", "failed", "expired"]),
+  kind: z.enum(["paid", "declined", "failed", "expired"]),
   amountFils: Fils,
   at: Timestamp,
 });
@@ -151,8 +155,6 @@ const SignupInvoiceBase = z.strictObject({
   lines: z.array(MarketingSignupLine).min(1),
   netFils: Fils,
   grossFils: Fils,
-  creditFils: Fils.default(0),
-  creditFrom: text(1, 60).optional(),
   currency: z.literal("AED"),
   title: z.literal("Invoice"),
 });

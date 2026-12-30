@@ -7,7 +7,7 @@ import path from "node:path";
 import { supersededFaults, mapFaults, loadSupersedes, isReplaced }
   from "./lib/ledger-supersedes.mjs";
 import { fixtureRoot } from "./lib/ledger-fixture.mjs";
-import { REPO } from "./lib/knowledge-pool.mjs";
+const REPO = path.resolve(import.meta.dirname, '..');
 
 const LEDGER = `# Project Ledger
 

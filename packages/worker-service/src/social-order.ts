@@ -24,7 +24,6 @@ import { endedByStop, heldAnswered, piecePassed, raiseHeld }
 import { waitForYes, yesGiven } from "./social-order-yes";
 import { resumeHeld, tellHold, carry, makeFirstSet, plain, releaseHeld, vetted }
   from "./social-order-make";
-import { buyerSettled } from "./social-order-buyer";
 import { directionSettled } from "./social-direction";
 import { noted, readLeftOver } from "./social-order-comments";
 import { clientSaidYes, silenceMay, tellNewDay, timedLine }
@@ -385,7 +384,6 @@ async function one(c: Ctx) {
   // dated only when it happens on this tick, never for the past
   const was = allApproved(c);
   await paidOn(c);
-  if (!await buyerSettled(c, f.away === true)) return save(c);
   if (!await directionSettled(c)) return save(c);
   if (!f.oneByOne) await noteChange(c);
   if (f.oneByOne) {

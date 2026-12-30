@@ -92,11 +92,8 @@ describe.each(LANGS)("social content journey (%s)", (lang: Lang) => {
     const tick = (hours: number) => runJobs(jobsEnv(w.h, w.wiring,
       "journey"), client, new Date(w.h.time.ms() + hours * HOUR)
       .toISOString());
-    // the profile does not say who buys: the client is asked once, and
-    // the order goes on after a day without an answer (4zd)
-    expect((await queuedMessages(rec, client)).filter((m) =>
-      m.key.endsWith("/buyer-ask"))).toHaveLength(1);
-    w.clock.add(25 * HOUR);
+    // nothing is asked after payment (5dw): who buys was asked in the
+    // chat, so the plan is made on the first run, with no day's wait
     await tick(0);
     await approveScripts(rec, client, order.id,
       new Date(w.h.time.ms()).toISOString(), () => tick(0));

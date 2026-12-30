@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { change } from "./change-parts";
 import type { z } from "zod";
 import { MARKETING_ACTION_CLASSES } from "../src/marketing-policy";
 import {
@@ -174,7 +175,7 @@ describe("review_record", () => {
     expect(at(MarketingReviewRecordInput, { ...good, verdict: "object" }))
       .toBe("note");
   });
-  const point = { id: "ops-1", text: "The figure has no basis.",
+  const point = { id: "ops-1", ...change("The figure has no basis."),
     rule: "a figure has a basis", kind: "blocking", ground: "figure" };
   it("takes points, closes and touches, and the verdict may follow", () => {
     const input = { client: "Test Clinic", ref, points: [point,
@@ -208,7 +209,8 @@ describe("review_record", () => {
 describe("signoff_decide", () => {
   const good = { client: "Test Clinic", ref, kind: "sign-off",
     decision: "pass", openItems: [] };
-  const item = { item: "Fix the ceiling", owner: "account-manager" };
+  const item = { item: "Fix the ceiling", owner: "account-manager",
+    change: change("Fix the ceiling") };
   it("accepts a pass with no items and a return with one", () => {
     expect(issues(MarketingSignoffDecideInput, good)).toEqual([]);
     expect(issues(MarketingSignoffDecideInput,

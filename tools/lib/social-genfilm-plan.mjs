@@ -10,7 +10,7 @@ import { wordOf } from './social-genfilm-shape.mjs';
 import { holdFault } from './film-holds.mjs';
 import { FILM_SIZES } from '../../org/film-sizes.mjs';
 import { sceneFaults } from './social-people.mjs';
-import { craftOf, camRefusal } from './craft-lines.mjs';
+import { craftOf } from './craft-lines.mjs';
 import { takesFaults } from './social-genfilm-takes.mjs';
 import { titleFaults } from './social-genfilm-title.mjs';
 import { scoreFaults } from './social-genfilm-finish.mjs';
@@ -99,7 +99,8 @@ export function filmRefusal(film) {
     || FILM_SIZES.names.includes(film.size);
   const out = [...(sized ? [] : ['size is 1080p or 720p only; nothing '
     + 'was spent']), ...speakerFaults(film.speaker, spoken),
-    ...camRefusal(film.craft),
+    ...(str(film.guest?.look) ? sceneFaults(film.guest.look)
+      .map((x) => `guest.look: ${x}`) : []),
     ...film.shots.flatMap((s, i) => shotFaults(s, i, lang)),
     ...refsFaults(film), ...extendFaults(film)];
   out.push(...takesFaults(film), ...scoreFaults(film),

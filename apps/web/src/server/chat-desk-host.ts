@@ -5,7 +5,6 @@ import { withAsides } from "../lib/thread";
 import { randomUUID } from "node:crypto";
 import {
   marketingHeldAlarm, marketingKeyedId, marketingShown,
-  marketingUseLineFinder,
 } from "@payroll/marketing/marketing";
 import { chatStandIn } from "./chat-standin";
 import { chatDesk, type ChatDesk } from "./chat-desk";
@@ -91,12 +90,6 @@ export async function deskRecords() {
 }
 
 async function make(): Promise<ChatDesk> {
-  // old lines are picked by meaning; a stand-in host has no model
-  if (!chatStandIn()) {
-    marketingUseLineFinder(async (asked, lines, client) => (await
-      loadServer<typeof import("./earlier-lines")>("earlier-lines.ts"))
-      .findLines(asked, lines, client));
-  }
   return chatDesk({ records: await deskRecords(), engine: await deskEngine(),
     id: `chat-${process.pid}-${randomUUID().slice(0, 8)}`,
     now: () => Date.now(), judge: (t) => judge(t, ""), team,
@@ -147,4 +140,14 @@ export function startChatDesk(): void {
 export async function placed<T extends { from: string; text: string }>(
   client: string, talk: string, turns: T[]): Promise<T[]> {
   return withAsides(turns, await (await desk()).asides(client, talk));
+}
+
+/** For a thread with no live panel beside it (the client API): what was
+ * asked on the side, and what still waits to reach the record, last. */
+export async function unrecorded(client: string, talk: string) {
+  const d = await desk();
+  const waiting = (await d.view(client, talk)).extras
+    .filter((e) => e.from === "client")
+    .map((e) => ({ base: Number.MAX_SAFE_INTEGER, text: e.text }));
+  return [...await d.asides(client, talk), ...waiting];
 }

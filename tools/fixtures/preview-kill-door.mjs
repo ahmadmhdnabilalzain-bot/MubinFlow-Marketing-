@@ -27,7 +27,7 @@ export function doorOf(dir) {
     for (const callId of [a.planId, 'stand-in-write', 'stand-in-review']) {
       fs.appendFileSync(path.join(job, 'usage.jsonl'), `${JSON.stringify({
         outcome: 'ok', delivered: true, step: STEP,
-        pool: { segments: [{ id: 'x' }] }, callId })}\n`);
+        rules: { version: 'r1' }, callId })}\n`);
     }
     return withUsage({ job: 'INT-test', step: STEP, root,
       service: 'social', role: 'generation-specialist' },

@@ -47,7 +47,7 @@ export type OrderView = { unpriced?: boolean; id: string;
   /** What it covers: that service, or those of its tier. */
   services: readonly string[];
   state: string; lines: PricedLine[]; netFils: number;
-  grossFils: number; creditFils: number; invoice?: string;
+  grossFils: number; invoice?: string;
   paidAt?: string; cardInvoiceUrl?: string };
 export type InvoiceView = { number: string; issuedOn: string;
   grossFils: number; order: string };
@@ -65,7 +65,7 @@ Promise<{ orders: OrderView[]; invoices: InvoiceView[] }> {
       ...(o.service ? { service: o.service } : {}), state: o.state,
       services: servicesOf(o),
       netFils: o.netFils,
-      grossFils: o.grossFils, creditFils: o.creditFils,
+      grossFils: o.grossFils,
       ...(marketingPriceShown(table, o) ? {} : { unpriced: true }),
       ...(o.invoice ? { invoice: o.invoice } : {}),
       ...(o.paidAt ? { paidAt: o.paidAt } : {}),

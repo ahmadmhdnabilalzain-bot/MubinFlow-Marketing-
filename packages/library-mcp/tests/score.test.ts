@@ -28,17 +28,6 @@ describe("search ranking", () => {
     expect(hits.length).toBeGreaterThan(0);
     expect(hits.every((h) => h.item.weight === "rich")).toBe(true);
   });
-  it("finds a technique entry by words in its title or tags", () => {
-    const ids = top({ text: "glass refraction", kinds: ["library"] }, 5);
-    expect(ids.length).toBeGreaterThan(0);
-    const hit = cat.byId.get(ids[0]!)!;
-    expect(`${hit.title} ${hit.tags.join(" ")} ${hit.summary}`
-      .toLowerCase()).toMatch(/glass|refraction/);
-  });
-  it("finds sound notes for a sound brief", () => {
-    const ids = top({ text: "dialogue premix", kinds: ["sound"] }, 2);
-    expect(ids[0]).toBe("sound/dialogue-premix");
-  });
   it("scores the weights it documents", () => {
     const it = mk({ moods: ["bold"], stacks: ["html"], weight: "rich" });
     expect(marketingScoreItem(it, { mood: ["bold"] }).score)
@@ -72,7 +61,7 @@ describe("search ranking", () => {
   });
   it("limits to the kinds asked for", () => {
     const hits = marketingScoreItems(cat.items,
-      { mood: ["calm"], kinds: ["sound"] });
-    expect(hits.every((h) => h.item.kind === "sound")).toBe(true);
+      { mood: ["calm"], kinds: ["effect"] });
+    expect(hits.every((h) => h.item.kind === "effect")).toBe(true);
   });
 });

@@ -2,42 +2,6 @@
 
 Part 5 of 7.
 
-#### `campaign-is-search`
-Row: paid-media-plan needs keyword-map (signed-off).
-When: the campaign is a search campaign.
-Holds when in scope: paid-search.
-
-#### `campaign-uses-media`
-Row: campaign-build needs design-deliverable (signed-off).
-When: the campaign uses image or video assets.
-Holds when in scope: the released plan says so.
-
-#### `campaign-is-search`
-Row: campaign-build needs keyword-map (signed-off).
-When: the campaign is a search campaign.
-Holds when in scope: paid-search.
-
-#### `win-plan-needed`
-Row: agency-recommendation needs win-plan (signed-off).
-When: the client bought more than social media.
-Holds when in scope: paid, paid-social, paid-search, search-optimisation,
-search-keywords, website.
-
-#### `assessment-search-sold`
-Row: agency-recommendation needs assessment-search (signed-off).
-When: the client bought search-optimisation.
-Holds when in scope: search-optimisation.
-
-#### `assessment-paid-sold`
-Row: agency-recommendation needs assessment-paid (signed-off).
-When: the client bought paid.
-Holds when in scope: paid, paid-social, paid-search.
-
-#### `assessment-website-sold`
-Row: agency-recommendation needs assessment-website (signed-off).
-When: the client bought website.
-Holds when in scope: website.
-
 #### `channel-runs-paid`
 Row: performance-report needs paid-report (signed-off).
 When: the client runs that channel.
@@ -283,3 +247,39 @@ Service: always. Cadence: once.
 Client approval: always. Release: yes, by client.
 Screen: intake.
 Needs: none.
+
+#### `access-checklist`
+Service: always. Cadence: once.
+Client approval: none. Release: yes, by agent (account-manager).
+Screen: setup.
+Needs: client-brief.
+
+#### `onboarding-pack`
+Service: always. Cadence: once.
+Client approval: none. Release: yes, by agent (account-manager).
+Screen: setup.
+Needs: client-brief, access-checklist.
+
+#### `arabic-brand-sheet`
+Service: always. Cadence: once.
+Client approval: always. Release: yes, by client.
+Screen: strategy.
+Needs: client-brief, marketing-strategy (logo-not-sold-alone).
+
+#### `assessment-social`
+Service: always. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: client-brief.
+
+#### `assessment-copy`
+Service: always. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: client-brief.
+
+#### `assessment-design`
+Service: always. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: client-brief.

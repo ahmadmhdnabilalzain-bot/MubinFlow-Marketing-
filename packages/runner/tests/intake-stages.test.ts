@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 // the service's set with what is answered, and the rules name the
 // stages and the guardrails. No model is called.
 import path from "node:path";
+import { MARKETING_INTAKE_SERVICES } from "@payroll/contract";
 import { describe, expect, it } from "vitest";
 import {
   newStats, runnerIntakeAgent, runnerIntakeReviewer, type ModelSession,
@@ -40,7 +41,7 @@ describe("the agent of a service", () => {
       await agent({ state: st("organic-social", { contact: { value: "x",
         at } }), floorMissing: ["offer"], prefilled: [],
         open: ["x"], sectors: [],
-        siteFacts: [], turnFiles: [] });
+        turnFiles: [] });
       const r = seen[0]!;
       const reply = r.tools.find((t) => t.name === "reply")!;
       const props = reply.inputSchema["properties"] as Record<string,
@@ -49,11 +50,11 @@ describe("the agent of a service", () => {
       expect(fields).toContain("cadence");
       expect(fields).not.toContain("enquiries");
       expect(Object.keys(props)).toEqual(expect.arrayContaining([
-        "benchmarks", "directionPick", "assets", "deliverables"]));
+        "benchmarks", "assets", "deliverables"]));
       expect(r.first).toMatch(/"questionSet"/);
       expect(r.first).toMatch(/Social media content creation/);
       expect(r.first).toMatch(/"answered": true/);
-      expect(r.system).toMatch(/stage order/);
+      expect(r.system).toMatch(/no fixed order and no scripted/);
       expect(r.system).not.toMatch(/ordered a website/);
     });
 });
@@ -66,7 +67,7 @@ describe("a handle in the reply", () => {
           benchmarks: [{ handle: "@a.b", platform: "instagram",
             like: "calm" }] }) }, newStats());
       const t = await agent({ state: st("organic-social"),
-        floorMissing: [], prefilled: [], open: [], siteFacts: [], turnFiles: [],
+        floorMissing: [], prefilled: [], open: [], turnFiles: [],
         sectors: [] });
       expect(t.benchmarks).toEqual([{ handle: "@a.b",
         platform: "instagram", like: "calm" }]);
@@ -74,11 +75,21 @@ describe("a handle in the reply", () => {
 });
 
 describe("the rules", () => {
-  it("name the stages, the three guardrails and the confirming word",
+  it("say plainly what we do not sell, in every service's chat", () => {
+    for (const s of MARKETING_INTAKE_SERVICES) {
+      expect(stagedChatRules(s).replace(/\s+/g, " "), s).toContain(
+        "a thing outside our five services (website, logo and identity, "
+        + "social content, search, paid ads) is said plainly to be one "
+        + "we do not do.");
+    }
+  });
+  it("set no order, and keep the guardrails and the confirming word",
     () => {
       const t = stagedChatRules("website");
-      expect(t).toMatch(/stage order/);
-      expect(t).toMatch(/directionPick/);
+      expect(t).toMatch(/no fixed order and no scripted question/);
+      expect(t).toMatch(/Never show the client the list of lines/);
+      expect(t).not.toMatch(/stage order|a stage at a time/);
+      expect(t).toMatch(/never a must/);
       expect(t).toMatch(/placeholder/);
       expect(t).toMatch(/read-back comes last/);
       expect(t).toMatch(/whether the client has a website/);
@@ -127,15 +138,16 @@ describe("the rules", () => {
         gaps: [] }) });
     await rv({ service: "logo-identity", scenario: "new", floor: {},
       brief: { A: "b" }, study: null, uploads: [], benchmarks: [],
-      directionPicked: undefined, assetsMissing: undefined,
+      assetsMissing: undefined,
       deliverables: ["a logo"] });
     expect(seen[0]!.system).toMatch(/Logo and identity/);
   });
   it("show the set with each question answered or not", () => {
     const d = stagedSetData(st("website", { contact: { value: "x", at } }));
-    const q = d.stages[0]!.questions;
+    expect(d).not.toHaveProperty("stages");
+    const q = d.lines;
     expect(q.find((x) => x.id === "contact")!.answered).toBe(true);
     expect(q.find((x) => x.id === "offer")!.answered).toBe(false);
-    expect(d.directions).toHaveLength(3);
+    expect(d).not.toHaveProperty("directions");
   });
 });

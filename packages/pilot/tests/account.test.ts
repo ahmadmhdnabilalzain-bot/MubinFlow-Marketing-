@@ -15,15 +15,11 @@ describe("the owner's account, and the standing choice", () => {
       const o = await openPilot({ folder, root: ROOT,
         session: scripted() });
       if (!o.ok) throw new Error(o.message);
-      const plan = { kind: "plan" as const, id: "plan-1", by: "owner", at,
-        card: "pm_demo_a1", authority: WORDS };
-      let on = false;
       for (let i = 0; i < 6; i += 1) {
-        const s = await drive(o.pilot, decisionsOf({
+        await drive(o.pilot, decisionsOf({
           standing: { by: "owner", at, words: WORDS,
             covers: ["approve-document", "release-document"] },
-          decisions: on ? [plan] : [] }));
-        if (s.waiting.some((w) => w.screen === "plan")) on = true;
+          decisions: [] }));
       }
       await o.pilot.close();
       const p = await buildPage(folder);

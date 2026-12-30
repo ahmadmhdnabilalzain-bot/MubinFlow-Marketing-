@@ -21,7 +21,7 @@ const TONE = { waiting: "mark", approved: "ok", revising: "info",
   held: "neutral" } as const;
 const NAMES: Record<string, string> = { instagram: "Instagram",
   tiktok: "TikTok", facebook: "Facebook", linkedin: "LinkedIn", x: "X",
-  youtube: "YouTube", snapchat: "Snapchat", pinterest: "Pinterest",
+  youtube: "YouTube", snapchat: "Snapchat",
   threads: "Threads" };
 const w = (l: L, k: string, v: Record<string, string | number> = {}) =>
   appLine("social", `month.${k}`, l, v);
@@ -125,7 +125,7 @@ function Post({ p, order, l, approve, comment, said }: { p: PieceState;
       <form action={comment} className="grid gap-2">{hidden}
         <label htmlFor={`c-${p.id}`} className="app-t-label">
           {w(l, "change")}</label>
-        <WordGuard kind="other">
+        <WordGuard>
           <Textarea id={`c-${p.id}`} name="text" dir="auto" required
             />
         </WordGuard>

@@ -10,6 +10,7 @@ import { fx, uid } from "../kit";
 import { CLIENT, said, storeDoc } from "./m2a-kit";
 import { ask, t9Rig } from "./t9-kit";
 import { standing } from "./worker-kit";
+import { paidOrder } from "./paid-kit";
 
 const SIGNER: Record<string, string> = { "brand-guidelines":
   "account-manager", "community-rules": "account-manager",
@@ -162,6 +163,29 @@ describe("reply_send and comment_moderate", () => {
     expect(ask(await host.call("comment_moderate", m)).output.replay)
       .toBe(true);
   });
+  // the level and the released rules never send by themselves: only the
+  // client's standing yes does, and only while it stands
+  const hide = (standingRelease?: string) => ({ client: CLIENT,
+    conversation: uid(70), message: uid(71), how: "hide",
+    rules: { artifact: "community-rules", version: 1 },
+    replyClass: "praise",
+    ...(standingRelease ? { standingRelease } : {}) });
+  it("sends nothing by itself with no yes of the client", async () => {
+    const { host } = await rig("community-rules", "social-media-manager",
+      { replies: true });
+    const a = ask(await host.call("comment_moderate", hide()));
+    expect([a.output?.state, a.output?.waitsFor])
+      .toEqual(["held", "a-person"]);
+  });
+  it("stops at once when the yes is withdrawn", async () => {
+    const { r, host } = await mk();
+    const held: any = await r.ports.store.get(CLIENT, "standing-release",
+      "rec-1");
+    await r.ports.store.replace(CLIENT, "standing-release",
+      { ...held.record, status: "ended" }, held.version);
+    const a = ask(await host.call("comment_moderate", hide("rec-1")));
+    expect(a.ok ? a.output.state : "refused").not.toBe("stored");
+  });
   it("refuses other roles, other clients, and while the client "
     + "handles replies", async () => {
     const o = await mk("account-manager");
@@ -184,8 +208,12 @@ describe("ad_build", () => {
   const build = (over = {}) => ({ client: CLIENT, total: "400.00",
     plan: { artifact: "paid-media-plan", version: 1 }, act: "build",
     spec: uid(77), ...over });
-  const mk = async (agent = "ppc-specialist") => {
+  const mk = async (agent = "ppc-specialist", adAed = 1000) => {
     const x = await rig("paid-media-plan", agent);
+    if (adAed) {
+      await paidOrder({ client: CLIENT, host: x.r } as never,
+        { service: "paid-social", id: "ads-order", adAed });
+    }
     await x.r.ports.store.create(CLIENT, "campaign-spec",
       fx("campaign-spec", CLIENT, { id: uid(77) }));
     return x;
@@ -216,6 +244,20 @@ describe("ad_build", () => {
     expect(act.ok && [act.record.classId, act.record.amount])
       .toEqual(["launch-or-unpause-campaign", "400.00"]);
   });
+  it("files nothing without the client's own yes, or above it",
+    async () => {
+      const none = await mk("ppc-specialist", 0);
+      expect(said(ask(await none.host.call("ad_build", build()))))
+        .toMatch(/no-client-budget-yes/);
+      const low = await mk("ppc-specialist", 300);
+      expect(said(ask(await low.host.call("ad_build", build()))))
+        .toMatch(/over-client-budget/);
+      for (const x of [none, low]) {
+        const l = await x.r.ports.store.list(CLIENT, "action");
+        expect(l.ok && l.records.filter((a) =>
+          a.record.payload.type === "campaign")).toEqual([]);
+      }
+    });
   it("refuses other roles and a shape that mixes the acts", async () => {
     const o = await mk("social-media-manager");
     expect(said(ask(await o.host.call("ad_build", build()))))

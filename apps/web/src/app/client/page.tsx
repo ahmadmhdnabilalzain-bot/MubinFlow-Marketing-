@@ -116,8 +116,8 @@ export default async function ClientHome() {
         orderTitle: a("orderTitle"), stages, open: ao("openJob"),
         emptyTitle: a("noOrderTitle"), emptyLead: a("noOrderLead"),
         emptyAction: tOrders("seePlan") }} />}
-    {rows.map((r) => truth.get(r.id)?.held).map((why, i) => why
-      ? <Received key={i} why={why} /> : null)}
+    {rows.map((r) => truth.get(r.id)).map((k, i) => k?.held
+      ? <Received key={i} why={k.held} href={k.heldHref} /> : null)}
     {unread && waiting === 0 && !docs ? null
       : <HomeStatus waiting={waiting} openQuestions={toAsk} docs={docs}
         owed={owed} one={one} client={seat.client} step={step}

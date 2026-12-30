@@ -15,6 +15,7 @@ import {
   type IntakeAgentStats,
 } from "./intake-agents";
 import { asData } from "./prompt";
+import { videoBriefAgents } from "./social-video-brief-agents";
 import { languagesOf, namesOf, type Lang }
   from "../../../tools/lib/social-languages.mjs";
 import type { SessionTool } from "./types";
@@ -28,7 +29,7 @@ export type SocialBrief = { business: string; sector: string;
   facts?: Record<string, { say: string; source: string }[]>;
   brandColours?: Record<string, string> };
 /** The motion of a reel or a story: one component of the generated
- * studio catalogue (skills/studio-catalogue), named with its family and
+ * studio components (packages/studio), named with its family and
  * its props. The picture of the piece is the plate it may use. */
 export type Motion = { family: string; component: string;
   props: Record<string, unknown> } & Partial<Record<"finish" | "then"
@@ -64,7 +65,7 @@ export type FilmAsk = { speaker?: { look: string;
 export type WrittenPiece = { kind: "post" | "carousel" | "story" | "reel";
   platform: string; day: string; picture: string;
   caption: { en?: string; ar?: string };
-  /** Hashtags from the pack: UAE, sector and brand (LEDGER 4wm). */
+  /** Hashtags: UAE, sector and brand (LEDGER 4wm). */
   hashtags?: string[] | undefined;
   motion?: Motion | undefined; film?: FilmAsk | undefined;
   campaign?: Record<string, unknown> | undefined;
@@ -363,9 +364,9 @@ const writerFor = (langs: Lang[]) => [
   + "slide's own `picture` unless the reasons ask for a change. "
   + MONITORS
   + "Each post "
-  + "carries `hashtags` from the hashtag method in your pack: one for "
+  + "carries `hashtags`: one for "
   + "the UAE, one or two for the sector, one for the brand, within the "
-  + "platform's limit (Instagram 5, Pinterest 10, Threads 1, LinkedIn "
+  + "platform's limit (Instagram 5, Threads 1, LinkedIn "
   + "and X 3); never a banned, follow-for-follow or unrelated tag. Days run "
   + "Monday to Friday except Friday afternoons; the UAE weekend is "
   + "Saturday and Sunday. A reel or a story is a video: besides its "
@@ -512,5 +513,5 @@ export function runnerSocialAgents(cfg: IntakeAgentsConfig,
       const { verdict, reasons, face } = r.value;
       return { ok: verdict === "approve", reasons,
         ...(verdict === "return" && face ? { face } : {}) };
-    }, stats };
+    }, ...videoBriefAgents(cfg, stats), stats };
 }

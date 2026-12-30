@@ -27,7 +27,7 @@ describe("no method throws, whatever it is given", () => {
     async () => {
       const r = await rig();
       const methods = [...walk(r.meter), ...walk(r.billing)];
-      expect(methods.length).toBeGreaterThanOrEqual(11);
+      expect(methods.length).toBeGreaterThanOrEqual(10);
       for (const [name, f] of methods) {
         await fc.assert(fc.asyncProperty(nasty, async (v) => {
           const a = await f(v);

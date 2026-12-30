@@ -77,8 +77,9 @@ function product(o) {
       `${k}; soft shadow under the plinth.`,
       'A cursor-less highlight steps along the fleet rows.', p(1)),
     C('Straight to the work: {product:2} typed into the first screen',
-      'Types out the name MubinFlow - Marketing beside the broker '
-      + 'screen, wordmark above.',
+      // a name typed in full, not by its slot: code fills the slot (5br)
+      `Types out the name ${slotTable(o).products.at(1)?.name} beside the `
+      + 'first screen, wordmark above.',
       'The platform for UAE business systems',
       'Built for UAE businesses: {product:1} and {product:2}.',
       `${k}.`, 'Slow fade.', p(0))];
@@ -180,12 +181,11 @@ const SETS = { 'product-led': (o) => fit(product(o)),
   'sector-led': (o) => fit(sector(o)), 'brand-led': (o) => fit(brand(o)) };
 
 /** A line of the pool's own study notes, quoted word for word. */
-const STUDY = 'Business and audience: buyers of electric trucks and SUVs';
 
 /** What each card says beside its seven fields. */
 const beside = (order, cards) => cards.map((c) => ({ ...c,
   reaches: 'A real model and a directed camera, as its sector leads do.',
-  studyLines: STUDY, phone: 'The same scene upright, moved by swipe.',
+  phone: 'The same scene upright, moved by swipe.',
   carries: '3D made in advance', ...(hasArabic(order) ? {
     headlineAr: named('\u0646\u0638\u0627\u0645 '
       + '\u0648\u0627\u062d\u062f', c.headline),

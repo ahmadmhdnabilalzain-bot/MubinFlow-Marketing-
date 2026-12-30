@@ -15,7 +15,6 @@ describe("the council's seats (LEDGER 4ly, 4db)", () => {
       ["web-developer", "anthropic", "claude-sonnet-5-6"]]);
   });
   it("all read the packs, and sit on two different models (4nb)", () => {
-    expect(seats.every((s) => s.readsPacks === true)).toBe(true);
     expect(new Set(seats.map((s) => s.model)).size).toBe(2);
   });
   it("take the director's model from org/runtime.json (4mk)", () => {

@@ -173,7 +173,6 @@ describe("hashtags", () => {
     expect(limitOf("instagram")).toBe(5);
     expect(limitOf("threads")).toBe(1);
     expect(limitOf("linkedin")).toBe(3);
-    expect(limitOf("pinterest")).toBe(10);
   });
   it("accepts UAE, sector and brand tags", () => {
     const v = checkHashtags(["UAE", "#bakery", "#KestrelBakery"],

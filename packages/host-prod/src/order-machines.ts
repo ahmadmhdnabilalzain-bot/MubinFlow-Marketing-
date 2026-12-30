@@ -14,15 +14,16 @@ import {
   openAdsOrder, type AdsPorts, type JobEnv,
 } from "@payroll/marketing-worker-service";
 import { paymentRecord } from "@payroll/marketing-signup";
-import { marketingRecordPlanPayment } from "@payroll/marketing/marketing";
+import { marketingRecordPaidYes } from "@payroll/marketing/marketing";
 import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
 import { tellReceived } from "./order-received";
-import { afterReadBack } from "./read-back-order";
 import { applyPayments, recordVerifiedPayment } from "./runner-orders";
 import type { RunnerWiring } from "./runner-steps";
 import { openLater } from "./order-retry";
 import { openedAtLast, tellUnopened } from "./paid-not-started";
+import { ownerSiteGate } from "./owner-site";
+import { lockedOut } from "./stopped";
 import {
   OTHER_ORDER, openWebsiteOrder, otherOrderStands, standingOrder,
   tellOtherOrder,
@@ -169,9 +170,6 @@ export async function machinesOf(h: ProdHost, w: RunnerWiring,
         await h.queue.enqueue({ client: p.client, kind: "profile-study",
           key: `study:${p.order}`, payload: { order: p.order } });
       }
-      // what the client chose and paid is the plan they approved: the
-      // run budget's gate reads it (once, named by the payment event)
-      await marketingRecordPlanPayment(h.ports.store, p);
       // the package includes scheduling (4ul): its record starts here,
       // over the order's own period (start and its days, 4uo)
       const so = await h.ports.store.get(p.client, "signup-order", p.order);
@@ -187,10 +185,7 @@ export async function machinesOf(h: ProdHost, w: RunnerWiring,
   // the ads management service (4un) has its own form and machine,
   // joined by the host's wiring (ads-doors.ts); it is asked first
   if (w.campaigns) out.unshift(w.campaigns);
-  // only the client's confirmation starts a paid order; the website's
-  // own steps are held by its read-back on the order file
-  return w.readBack ? out.map((m) => m.id === "website" ? m
-    : afterReadBack(h, m)) : out;
+  return out;
 }
 
 /** The production caller of `useStartOrder`: the unit's handler. Each
@@ -216,6 +211,15 @@ export function orderStarter(h: ProdHost, machines: OrderMachine[]) {
     const seen = new Set<string>();
     const events = (pays.ok ? pays.records : []).map((r) => r.record)
       .filter((e) => !seen.has(e.id) && !!seen.add(e.id));
+    // the launch lock (4cg): a paid order reaches no machine while it
+    // stands, and it is said
+    const lock = ownerSiteGate(client, h.launch);
+    if (events.length > 0 && !lock.ok) {
+      await lockedOut(h, client);
+      // nothing else starts it once the owner lifts the lock
+      return { ok: true, message: `${lock.message}; `
+        + await openLater(h, client, order, lock.message) };
+    }
     for (const m of machines) {
       if (!await m.owns(client, order, service)) continue;
       if (events.length === 0) return { ok: true, message: "no verified "
@@ -227,8 +231,11 @@ export function orderStarter(h: ProdHost, machines: OrderMachine[]) {
         return { ok: true, message: held.again ? `${held.why}; `
           + await openLater(h, client, order, held.why) : held.why };
       }
-      // said at payment, whatever the work or the read-back does next
+      // said at payment, whatever the work does next
       await tellReceived(h, client, order);
+      // paid and said yes to: level 1, before any work is run
+      await marketingRecordPaidYes(h.ports.store,
+        { client, order, at: h.time.iso() });
       let first: string | undefined, again = false;
       const said: string[] = [];
       for (const ev of events) {

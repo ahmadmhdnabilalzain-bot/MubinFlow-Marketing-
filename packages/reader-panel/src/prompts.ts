@@ -1,7 +1,5 @@
 // What each reader is told. A reader sees the piece, its audience and
 // its channel; never another reader's answer, never who wrote it.
-import { readFile } from "node:fs/promises";
-import path from "node:path";
 import type { Piece, ReaderId } from "./types";
 
 const COMMON = [
@@ -33,21 +31,15 @@ const ROLE: Record<ReaderId, string> = {
     + "meaning anything clear.",
 };
 
-const PACK: Partial<Record<ReaderId, string>> = {
+/** The pack's SKILL.md, for the readers that load one. */
+/** The roster seat a reader is, for the readers that are one. */
+const SEAT: Partial<Record<ReaderId, string>> = {
   editor: "arabic-editor", gulf: "gulf-reader",
 };
 
-/** The pack's SKILL.md, for the readers that load one. */
-export async function loadPack(root: string, id: ReaderId):
-  Promise<string> {
-  const name = PACK[id];
-  if (!name) return "";
-  const text = await readFile(path.join(root, name, "SKILL.md"), "utf8");
-  return `# Your pack (${name})\n\n${text}`;
-}
-
-export function systemFor(id: ReaderId, pack: string): string {
-  return [`Reader: ${id}`, ROLE[id], COMMON, pack]
+export function systemFor(id: ReaderId): string {
+  return [`Reader: ${id}`, SEAT[id] ? `Your seat: ${SEAT[id]}.` : "",
+    ROLE[id], COMMON]
     .filter((s) => s.length > 0).join("\n\n");
 }
 

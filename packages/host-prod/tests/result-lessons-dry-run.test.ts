@@ -127,7 +127,7 @@ it("the dry run through the host clock", async () => {
   say();
   say(`lessons kept for fixture-dates-one: ${(await recs.list(LESSONS,
     "fixture-dates-one/")).length}`);
-  say("nothing was written to any pack; only `pool.mjs ingest` can.");
+  say("nothing was written to any pack.");
   await h.close();
   if (process.env["RESULT_LESSONS_OUT"]) {
     writeFileSync(process.env["RESULT_LESSONS_OUT"], `${out.join("\n")}\n`);

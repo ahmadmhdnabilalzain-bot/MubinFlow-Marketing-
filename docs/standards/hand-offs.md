@@ -38,8 +38,7 @@ Use these words only in these senses, in every pack.
   users. A release is made by a person, unless a standing release
   covers it. A **standing release** is a rule set a person releases
   once, so that actions inside it need no further release: a calendar,
-  reply rules, budget and bid limits, a paid media
-  plan, a maintenance mandate. Anything outside the rule set goes to a
+  reply rules, a maintenance mandate. Anything outside the rule set goes to a
   person. It names its limits, its owner and its end date.
 
 Three consequences:
@@ -81,24 +80,24 @@ a website, a logo, a brief or a payment.
 
 Set per client by a person; the default is level 1. In the product the
 person is the client, with the review switch. On (the default) is level
-1; off is level 2. Level 0 holds while there is no approved plan, and
+1; off is level 2. Level 0 holds while the order is not paid, and
 while the client or the managing director has paused the service.
 
 - **Level 0**: agents draft only, and nothing public, paid or sent to
   people goes out. While the client or the managing director has paused the
-  service, no new work is started. Before the first plan is approved,
-  only the work that leads to that plan is started (the documents the
-  strategy and plan screens list, and what they need), all of it
-  internal or shown to the client. Shown items and protective actions
-  stay allowed: that is how a plan reaches the client for approval.
+  service, no new work is started. Before an order is paid, only the
+  work that leads to the strategy is started (the documents the
+  recommendation and strategy screens list or the client is shown, and
+  what they need), all of it internal or shown to the client. Shown
+  items and protective actions stay allowed.
 - **Level 1**: agents prepare; a person makes every release. Standing
   releases are allowed where the policy data says `standing` at level
-  1: calendars, reply rules, budget and bid limits and
-  budget-move limits.
+  1: calendars and reply rules.
 - **Level 2**: agents act alone inside standing releases with limits.
   A public, paid or live-change action may rest on a standing release
-  only when a document the client released names or bounds it, such as
-  a campaign the released paid media plan names. A maintenance mandate
+  only when a document the client released names or bounds it. Money
+  never does: a launch, start, raise or boost is the client's own
+  release of that act, inside their budget yes. A maintenance mandate
   rests on the SEO change set and a test programme on the landing page
   spec; a standing release with no base document is made only by the
   named person's own grant.
@@ -112,18 +111,16 @@ Comment and DM replies belong to the ads management service; the agency
 does not answer a client's WhatsApp chats.
 
 **The screens.** The strategy screen is approved first (a new client,
-or a major change), then the plan screen. **The plan approval:** once
-a period the client approves the plan screen. That one gesture is the
-client approval and the release of each document the screen lists for
-that client, and it creates the standing releases resting on them,
-dated to the period and capped by the budgets. `org/product.json`
-holds the screens, the documents each lists and the standing releases
-it creates; do not copy them.
+or a major change). The client is not asked to approve a plan of
+documents (`LEDGER.md` 5dw): the budget, direction, calendar, community
+rules and paid media plan are the agency's to release, and the client
+sees them. `org/product.json` holds the screens and what is shown; do
+not copy them.
 
 **Batches.** At level 1 the client releases finished posts in batches
 before they are scheduled: posts whose words and media were finished
 after the calendar's release. A batch covers the posts due in the next
-seven days by default. A post shown finished on the plan screen is
+seven days by default. A post shown finished with the calendar is
 covered by the calendar's release. The campaign screen releases one
 campaign's launch, its creative and its boost together, one campaign
 at a time, while review is on.

@@ -14,7 +14,7 @@ import {
   claudeWatchAfter, createService, spendGates, supportHook, watchAfterHook,
   type JobPorts,
 } from "@payroll/marketing-worker-service";
-import type { ProdHost } from "./build";
+import { READ_EXPECTED, type ProdHost } from "./build";
 import { heldDoors } from "./held-doors";
 import { hostId } from "./host-id";
 import { pgRecords } from "./kv";
@@ -79,8 +79,7 @@ export async function serveWorker(h: ProdHost, signal: AbortSignal,
     // a consent read that failed is read again by the clock
     second: runnerConsentReader({ root,
       session: doorSession(h.session, { estimateUsd: 0.12,
-        actions: ["client-message"] }), limits: { maxTurns: 4,
-        maxSeconds: 120, maxCostMicros: 150_000 } }),
+        actions: ["client-message"] }), limits: READ_EXPECTED }),
     support: supportHook(host, { root, jobs: jobsRoot,
       ...(o.draft ? { draft: o.draft } : {}) }),
     // the watch's ruled talks, the late line and a person's own answer

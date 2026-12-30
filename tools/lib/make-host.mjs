@@ -6,8 +6,6 @@
 // kept. Run under tsx; the packages' TypeScript loads on first use.
 import { isSilence, noAnswer } from './seat-silence.mjs';
 import { documentActions, judging } from './actions.mjs';
-import { guideless } from './guideless.mjs';
-import { barless } from './sector-bar-door.mjs';
 import { creditsOfIntake } from './maker-credit.mjs';
 import { intakeFile } from './need-sources.mjs';
 import { orderLanguages } from './scope-languages.mjs';
@@ -16,7 +14,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { randomUUID } from 'node:crypto';
-import { withKnowledge, withPassages } from './model-door.mjs';
+import { withKnowledge } from './model-door.mjs';
 import { gatedCommand, withUsage } from './usage.mjs';
 import { runUnits } from './prompt-cache.mjs';
 import { intakeRecordOf } from './make-text.mjs';
@@ -26,6 +24,7 @@ import { DEFAULT_LIMITS, estimateUsdOf } from './spend-rule.mjs';
 import { byLanguage } from './site-page-text.mjs';
 import { unrepeated } from './rule-binding.mjs';
 import { orderPictures } from './order-pictures.mjs';
+import { briefYesOf } from './file-order-yes.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..', '..');
 const pkg = (p) => new URL(`../../packages/${p}`, import.meta.url).href;
@@ -61,12 +60,14 @@ async function openJob(m, env, order, at) {
 /** Opens the order's product store and the host over it; opens the
  * order's job in it (once). `file`: the order file path. */
 export async function openMakeHost(file, order) {
+  briefYesOf(order);
   const m = await import(pkg('marketing/src/marketing/index.ts'));
   const h = await import(pkg('host-file/src/index.ts'));
   const e = await import(pkg('engine/src/marketing/index.ts'));
   const clock = realClock();
   const r = await h.openFileHost(`${path.resolve(file)}.store`,
-    { clock, allowInsideRepository: true });
+    { clock, allowInsideRepository: true,
+      orderYes: () => briefYesOf(order) ?? null });
   if (!r.ok) throw new Error(`product store: ${r.code}: ${r.message}`);
   const { host } = r;
   const client = order.client;
@@ -186,19 +187,13 @@ export function metered(inner, spec, deps, lc) {
   async () => {
     const model = deps.model ?? r.model;
     const got = await gatedCommand({ provider: 'anthropic', model,
-      query: String(r.first ?? ''), estimateUsd: estimateUsdOf(limits),
-      // judged by the sector bar only: the door's own review rules and
-      // the judging hold are `stepKind`'s
-      barJudge: barJudged(spec) },
+      query: String(r.first ?? ''), estimateUsd: estimateUsdOf(limits) },
     async (k) => {
-      const said = [];
-      const end = await barless(guideless(inner), said).run({ ...r, model,
+      const end = await inner.run({ ...r, model,
         ...sentOf(spec, r, k) });
       return { costUsd: end.costMicros == null ? null
         : end.costMicros / 1e6, units: unitsOf(end),
-        followed: end.followed,
-        requestId: randomUUID(), answer: end,
-        barSaid: said.join('\n') };
+        requestId: randomUUID(), answer: end };
     });
     return got.answer;
   }) };
@@ -209,7 +204,7 @@ export function metered(inner, spec, deps, lc) {
  * that stays the same between its calls, so the cache can serve it. */
 function sentOf(spec, r, k) {
   const system = withKnowledge(r.system, k);
-  const all = withPassages(r.first, k);
+  const all = r.first;
   if (spec.artifact !== 'website-concept' || barJudged(spec)) {
     return { system, first: all };
   }
@@ -274,8 +269,6 @@ export async function runStep(w, spec, deps = {}) {
   const session = heard.session;
   const runner = createRunner({ root, clock: w.clock, ids: w.host.ids,
     session,
-    // a real order, not a test's session: the search must be whole
-    strictSearch: !deps.session,
     limits: deps.limits ?? LIMITS, sink, services: SERVICES,
     ...(spec.shared ? { shared: spec.shared } : {}),
     liftStep: { jobNumber: spec.jobNumber, runsDir: spec.runsDir },

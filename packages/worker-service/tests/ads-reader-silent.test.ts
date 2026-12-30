@@ -8,6 +8,7 @@ import { GATE, preflightMaker, type PanelRead }
   from "../src/ads-preflight";
 import { adsPreviewOver } from "../src/ads-preview";
 import { at, C, own, rig } from "./ads-kit";
+import { yesSigner } from "./ads-sign-kit";
 
 async function run(back: number, after: number,
   mute: (question: string) => boolean = () => true) {
@@ -23,7 +24,7 @@ async function run(back: number, after: number,
       return plan.platforms.map(({ platform }) => ({ platform,
         id: `cr-${platform}`,
         text: { en: "Fresh bread.", ar: "خبز طازج" } })); },
-    read, async () => undefined, () => now), () => now);
+    read, yesSigner, async () => undefined, () => now), () => now);
   r.ports.preview.show = shows.show;
   await r.pay();
   r.st.linked = [own("meta"), own("tiktok")];

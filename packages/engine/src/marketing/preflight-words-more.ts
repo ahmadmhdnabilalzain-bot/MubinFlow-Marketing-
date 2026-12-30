@@ -6,7 +6,7 @@ import { MARKETING_STUDY_SECTORS } from "@payroll/contract";
 import type { MarketingPreflightTerm as T } from "./preflight-common";
 
 const S12 = "S12 Cabinet Decision 66 of 2023 (price display)";
-const FREE = "skills/compliance/free-delivery-and-dated-claims.md";
+const FREE = "house rule: dated claims";
 const A33 = "Executive Regulation Art. 33 item 7 (local-reads s8.2)";
 const A33_9 = "Executive Regulation Art. 33 item 9 (S73)";
 const A33_10 = "Executive Regulation Art. 33 item 10 (local-reads s8.2)";

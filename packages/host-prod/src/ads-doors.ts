@@ -8,7 +8,7 @@
 // An ads order without a form record is a named hold too.
 import { marketingTalkHeldAlarm, marketingTalkReleased }
   from "@payroll/marketing/marketing";
-import { fieldsOf } from "./ads-checkout";
+import { adsFieldsOf } from "./ads-checkout";
 import { adsUnread } from "./ads-missing-doors";
 import { holdOrders } from "./outside-tools";
 import { createHash } from "node:crypto";
@@ -42,6 +42,7 @@ import { zernioWriters } from "./ads-zernio-doors";
 import { clientAssets } from "./ads-assets";
 import { mediaPrintOf } from "./ads-print";
 import { editOver, type AdsEdit } from "./ads-edit";
+import { orderForm } from "./ads-agreed";
 import { adsFormStore } from "./ads-form";
 import {
   causesOver, causeViewOver, fileCauseOver, type CauseInput,
@@ -50,13 +51,17 @@ import { metaCampaignPort, type MetaAdsDeps } from "./ads-ports-meta";
 import {
   briefGated, regulated, replyFactsOf, repliesStep, type Step,
 } from "./ads-replies-door";
-import { adsMaker, panelReadOver, preflightedMaker } from "./ads-maker";
+import {
+  adSigner, adsMaker, panelReadOver, preflightedMaker,
+} from "./ads-maker";
 import { pgRecords } from "./kv";
-import { askOf, decideOf, readerOf } from "./model-ask";
+import { askOf, decideOf, filmWatchOf, readerOf } from "./model-ask";
+import { filmReports, type FilmWatch } from "./ads-film-report";
 import { bidderOf, capSeatOf } from "./ads-bidder";
 import type { Ask } from "./search-doors";
 import { serviceHost } from "./service-host";
 import { briefOfBook } from "./social-ports";
+import { publicOf } from "./public-door";
 
 /** What a host that joins a platform adds; none is set in production
  * before the owner opens the platforms (4uo, 4lh). */
@@ -69,6 +74,10 @@ export type AdsSeams = { http?: Http;
   /** The model doors of the creative maker and its blind readers; none
    * is a named hold (WLA-01), never canned text. */
   ask?: Ask | null; read?: Ask | null;
+  /** The creative director's door (the ad's signature). */
+  sign?: Ask | null;
+  /** The film watcher a film ad's report comes from. */
+  film?: FilmWatch;
   /** The weekly listening digest, the catalogue ads and the comment
    * crisis watch (WLA-03): each runs only with its door. */
   listen?: ListenDeps; commerce?: JobPorts["adsCommerce"];
@@ -100,6 +109,18 @@ async function periodOf(h: ProdHost, client: string, order: string,
     && p.days > 0 ? p.days : 30 };
 }
 
+/** A read that fails is thrown: the job's next pass reads again. So is
+ * a paid order with no agreed budget, which no payment page allows. */
+async function agreedAed(h: ProdHost, client: string, order: string) {
+  const r = await h.ports.store.get(client, "signup-order", order);
+  if (!r.ok && r.code !== "not-found") throw new Error(r.message);
+  if (!r.ok || r.record.state !== "paid") return undefined;
+  if (!r.record.adYes) {
+    throw new Error(`no agreed ad budget on the paid order ${order}`);
+  }
+  return r.record.adYes.aed;
+}
+
 /** The order list and settings: the orders opened at payment, each one
  * read with its form record, the client's rules and the order's period.
  * A form that is another client's is no form for this one. */
@@ -113,8 +134,18 @@ export function adsOrderPort(h: ProdHost): AdsOrderPort {
       const mine = await rec.get<{ paidAt: string; closed?: boolean }>(
         ADS_ORDERS, `${client}/${order}`);
       const f = await forms.read(order);
-      const form: MarketingAdsForm | undefined = f?.client === client
-        ? f : undefined;
+      const own = f?.client === client ? f : undefined;
+      // the budget is the figure the client said yes to for this order,
+      // once it is paid; one lowered on the page counts at once, a
+      // higher one only with a new yes
+      const agreed = own ? await agreedAed(h, client, order) : undefined;
+      // any other change waits for their yes too: the agreed form runs
+      const base = own && agreed !== undefined
+        ? await orderForm(h, own) : undefined;
+      const form: MarketingAdsForm | undefined = base
+        ? { ...base, adBudget: { ...base.adBudget, monthlyAed: Math.min(
+          agreed!, own!.adBudget.monthlyAed, base.adBudget.monthlyAed) } }
+        : undefined;
       const rules = await rulesOf(rec, client, h.ports);
       return { ...(form ? { form } : {}),
         regulated: await regulated(h, client),
@@ -185,7 +216,7 @@ Promise<string | undefined> {
 export function metaInputsOf(h: ProdHost): MetaAdsDeps["inputs"] {
   const forms = adsFormStore(h.db, h.time.iso), rec = records(h);
   return async (client, order, _p, creatives) => {
-    const f = await forms.read(order);
+    const f = await orderForm(h, await forms.read(order));
     if (!f || f.client !== client) return { ok: false,
       why: "no ads form on the order" };
     const posts = await rec.get<Record<string, string>>("ads-posts",
@@ -255,12 +286,23 @@ Promise<CreativeMaker> {
     { job: "INT-ads-readers", capEnv: "MARKETING_ADS_READ_CAP_USD",
       channel: "reader-panel", service: "paid-social" })
     .catch(() => null);
+  const sign = s.sign !== undefined ? s.sign : await readerOf(process.env,
+    { job: "INT-ads-readers", capEnv: "MARKETING_ADS_READ_CAP_USD",
+      channel: "return", service: "paid-social" }).catch(() => null);
   const forms = adsFormStore(h.db, h.time.iso);
   const assets = clientAssets(h);
-  return preflightedMaker(e, adsMaker({ ask, brief: briefOfBook(h),
-    media: assets.media,
-    form: (o) => forms.read(o) }), read ? panelReadOver(read) : null,
-  async (o) => { const f = await forms.read(o); return f && fieldsOf(f); },
+  const brief = briefOfBook(h);
+  return preflightedMaker(e, adsMaker({ ask, brief, media: assets.media,
+    allowed: (c) => publicOf(h.ports.store, c),
+    film: assets.film,
+    form: async (o) => orderForm(h, await forms.read(o)) }),
+  read ? panelReadOver(read) : null,
+  adSigner(sign, brief, assets.bytes, filmReports({ records: e.records,
+    bytes: assets.bytes, watch: s.film ?? filmWatchOf(process.env, {
+      job: "INT-ads-films", capEnv: "MARKETING_ADS_FILM_CAP_USD",
+      service: "paid-social" }) })),
+  async (o) => { const f = await orderForm(h, await forms.read(o));
+    return f && adsFieldsOf(f); },
   h.time.iso, read ? (role, system, task) => read({ role, system, task })
     : undefined);
 }
@@ -341,7 +383,8 @@ async function build(h: ProdHost, s: AdsSeams): Promise<AdsDoors> {
     doors: replyDoors,
     now: h.time.iso, model: s.model ?? recordedReplyModel,
     facts: async (c, o): Promise<ReplyFacts> => (await facts(c, o))
-      ?? { approved: [], never: [], regulated: true } }), facts), rec);
+      ?? { approved: [], never: [], regulated: true } }), facts,
+  (c) => publicOf(h.ports.store, c)), rec);
   const order = adsOrderPort(h);
   const decide = s.ask !== undefined ? s.ask : await decideOf(
     process.env, { job: "INT-ads-bids", capEnv: "MARKETING_ADS_CAP_USD",
@@ -383,7 +426,7 @@ async function build(h: ProdHost, s: AdsSeams): Promise<AdsDoors> {
     ...(s.commerce ? { adsCommerce: s.commerce } : {}),
     adsCrisis: s.crisis ?? { ...crisisDoors(h, ports),
       blind: (on) => adsUnread(replyDoors, on) } };
-  const edit = editOver(h, rec, s.read);
+  const edit = editOver(h, rec, s.read, s.sign, undefined, s.film);
   return { ports, watch, env, step: repliesStep(h, ports,
     (on) => adsUnread(replyDoors, on)), jobs, edit };
 }
@@ -468,7 +511,9 @@ export async function viewOver(rec: AdsRecords, client: string,
       && c.print !== undefined && on !== c.print) gone.add(c.creative.id);
   }
   const all = Object.values(s.creatives);
-  return { plan: s.plan, creatives: Object.values(s.creatives).map((c) => ({
+  // an ad that waits for its film's report is not put to the client
+  const ready = all.filter((c) => !c.creative.waiting);
+  return { plan: s.plan, creatives: ready.map((c) => ({
     mark: adShown(c, now.get(c.creative.id) ?? c.print),
     changing: adChanging(s, acts, c.creative.id),
     id: c.creative.id, platform: c.creative.platform,

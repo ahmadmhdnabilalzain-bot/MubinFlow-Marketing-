@@ -69,8 +69,8 @@
       "kind": "paid",
       "level0": "person",
       "level1": "person",
-      "level2": "standing",
-      "standing": "released-paid-plan",
+      "level2": "person",
+      "standing": null,
       "person": "client",
       "inProduct": true,
       "from": [

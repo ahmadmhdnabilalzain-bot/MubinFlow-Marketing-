@@ -3,13 +3,13 @@
 // `senior-queue-work`, so a job that writes its matter again never
 // writes over who has it. Taking and finishing are one compare-and-set
 // each: of two people at once, one gets it and the other is told.
+import { tooLong } from "../../client-api/src/limits";
 import {
   CLOSES_ITSELF, type ServiceRecords,
 } from "@payroll/marketing-worker-service";
 
 export const TEAM_QUEUE = "senior-queue";
 export const TEAM_WORK = "senior-queue-work";
-export const NOTE_MAX = 500;
 
 /** A matter as a job filed it. */
 export type QueueSource = { client: string; order?: string;
@@ -143,7 +143,7 @@ export async function finishItem(records: ServiceRecords, id: string,
   who: Person, note: string, at: string, seen?: string): Promise<Act> {
   const said = note.trim();
   if (!said) return { ok: false, code: "note-needed" };
-  if (said.length > NOTE_MAX) return { ok: false, code: "note-long" };
+  if (tooLong(said)) return { ok: false, code: "note-long" };
   const src = await records.get<QueueSource>(TEAM_QUEUE, id);
   if (src?.kind === FILM) return { ok: false, code: "watch-it" };
   if (src && CLOSES_ITSELF.has(src.kind)) {

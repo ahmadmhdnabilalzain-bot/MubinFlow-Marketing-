@@ -55,41 +55,7 @@ test('4ag: a planted request for a key in chat is found', () => {
     []);
 });
 
-// ---- 4aj: skills attached by data reach exactly the agents named, and
-// the trail has no hand door in shipped code.
-const ext = () => JSON.parse(read('org/external-skills.json')).skills;
-
-/** Faults: [agent, skill, 'missing'|'extra'] between data and files. */
-export function attachFaults(skills, agentText) {
-  const out = [];
-  for (const [agent, text] of Object.entries(agentText)) {
-    const held = new Set([...text.matchAll(/skills\/external\/([\w-]+)/g)]
-      .map((m) => m[1]));
-    for (const s of skills) {
-      const want = (s.agents ?? []).includes(agent);
-      if (want && !held.has(s.name)) out.push([agent, s.name, 'missing']);
-      if (!want && held.has(s.name)) out.push([agent, s.name, 'extra']);
-    }
-  }
-  return out;
-}
-
-test('4aj: every agent file holds the external skills of the data', () => {
-  const ids = fs.readdirSync('agents', { withFileTypes: true })
-    .filter((e) => e.isDirectory()).map((e) => e.name);
-  const text = Object.fromEntries(ids.map((a) => [a,
-    read(`agents/${a}/agent.md`)]));
-  assert.deepEqual(attachFaults(ext(), text), []);
-});
-
-test('4aj: a skill missing from, or extra in, an agent file is found', () => {
-  const s = [{ name: 'k', agents: ['a'] }];
-  assert.deepEqual(attachFaults(s, { a: 'x', b: 'x' }),
-    [['a', 'k', 'missing']]);
-  assert.deepEqual(attachFaults(s, { a: '../../skills/external/k',
-    b: '../../skills/external/k' }), [['b', 'k', 'extra']]);
-});
-
+// ---- 4aj: the memory trail has no hand door in shipped code.
 const DOORS = ['packages/host-pg/src/host.ts',
   'packages/marketing/src/marketing/memory/host.ts',
   'packages/marketing/src/marketing/memory/audit.ts'];

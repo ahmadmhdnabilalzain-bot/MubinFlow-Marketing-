@@ -5,7 +5,8 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./kept-answer": "./src/kept-answer.ts"
+    "./kept-answer": "./src/kept-answer.ts",
+    "./five-services": "./src/five-services.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",

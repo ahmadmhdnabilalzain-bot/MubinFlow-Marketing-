@@ -8,12 +8,12 @@
   "with no card takes its own `Rule:` line. `first` lists the ambition and",
   "quality rules a door shows before the rest (4rb). A new LEDGER id needs",
   "an entry here before it can be ingested (4uv).",
-  "`active` switches the doors to the cards: false until the",
-  "live A/B (tools/door-ab.mjs run --split) passes; then",
-  "node tools/door-split.mjs switch.",
   "`why` says, in one line, why a lead id reaches no door.",
   "`more` gives an id further cards (same form) for the sub-rules of a",
-  "long entry that one card cannot hold."
+  "long entry that one card cannot hold.",
+  "The chat and the Account Manager (packages/runner) read no card:",
+  "their rules stand in prompt lines and code, listed with each place",
+  "in org/chat-rules.json and held by tools/chat-rules.test.mjs."
  ],
  "active": true,
  "scope": {
@@ -370,7 +370,7 @@
    "social-campaigns",
    "pictures-and-video"
   ],
-  "4hm": "lead",
+  "4hm": "all",
   "4hn": [
    "social-campaigns"
   ],
@@ -765,7 +765,7 @@
   "4qs": "lead",
   "4qt": "all",
   "4qu": "lead",
-  "4qv": "lead",
+  "4qv": "all",
   "4qw": "lead",
   "4qx": "lead",
   "4qy": "all",
@@ -1306,7 +1306,7 @@
   "5dy": "lead",
   "5dx": "lead",
   "5dw": "lead",
-  "5dv": "lead",
+  "5dv": "all",
   "5ds": "lead",
   "5dj": [
    "social-content"
@@ -1352,6 +1352,14 @@
   ]
  },
  "card": {
+  "4hm": ["Be the best agency in the UAE: no service is simplified; each is",
+    "done at its full scope."],
+  "4qv": ["Visuals and user experience at the level of a big international",
+    "company: the standard is very high."],
+    "5dv": [
+      "In every service the agent always asks for examples the client likes",
+      "(sites, accounts, logos, ads; a name is enough)."
+    ],
   "5cw": [
    "Only chance: this talk. Keep asking, openly, until sure you hold",
    "enough for the whole work; then payment, no question after."
@@ -2515,6 +2523,39 @@
   ]
  },
  "more": {
+    "5dv": [
+      [
+        "No answer never holds the order: we make our own direction."
+      ],
+      [
+        "A given one is looked at, talked through with the client, and reaches",
+        "the makers and the judge: never copied, our work goes above it."
+      ],
+      [
+        "All your questions and checklists are a must."
+      ],
+      [
+        "If in advance they mentioned an answer for something in the",
+        "checklist, then it is already triggered."
+      ],
+      [
+        "If he gave a partial answer, then it goes deeper in the questions."
+      ],
+      [
+        "Every line that applies is closed before payment, whoever raised it",
+        "and whenever."
+      ]
+    ],
+    "4hm": [
+      {"services": ["seo-geo"], "text": [
+        "Search is monthly work that keeps climbing the client's rank and",
+        "covers being found in AI answers."
+      ]},
+      {"services": ["social-campaigns"], "text": [
+        "Watch paid ads daily, adjust after three or four days of testing,",
+        "and give every ad its own settings, targeting, placement and link."
+      ]}
+    ],
   "4nt": [
    [
     "Visual pieces (page, concept, logo, card, post, story, ad, report,",
@@ -3147,6 +3188,10 @@
    ]
   ],
   "4yh": [
+   [
+    "Turn each concept into its own picture prompt that shows exactly",
+    "it: five concepts, five Nano Banana 3 pictures, none built by code."
+   ],
    [
     "Code never composes a preview: it supplies exact facts; a reader",
     "checks names, licence, year, actions, Arabic with the records."
@@ -4003,7 +4048,6 @@
   "4qc": "our own app, site or brand; that order carries it",
   "4qd": "our own app, site or brand; that order carries it",
   "4qu": "our own app, site or brand; that order carries it",
-  "4qv": "our own app, site or brand; that order carries it",
   "4sa": "our own app, site or brand; that order carries it",
   "4sc": "our own app, site or brand; that order carries it",
   "4sr": "our own app, site or brand; that order carries it",
@@ -4108,7 +4152,7 @@
   "4hf": "tells the lead not to fix agent work in code",
   "4jj": "carded as 4db",
   "4jr": "replaced by 4yh",
-  "4qf": "replaced by 4yh",
+  "4qf": "carried in the further cards of 4yh",
   "4ni": "carded as 5ap",
   "4oa": "carded as 4yk",
   "4ol": "carded as 4vc",
@@ -4177,7 +4221,6 @@
   "4rs": "replaced by 5bf, whose card carries the language rule",
   "4zn": "its rule stands in the card of 4zt: every call opens its guides",
   "4ap": "the same bar stands in the card of 4qo, for every agent",
-  "4hm": "the same bar stands in the card of 4qo, for every agent",
   "4sh": "the patterns stand in the guidelines; the card of 4sd binds them",
   "5bp": "one order's pick and the check of its round",
   "5bt": "one order: the lead carries it to the own-site session",
@@ -4211,7 +4254,6 @@
   "5dy": "the lead checks the guides before the new pool takes them",
   "5dx": "how the lead spends time; no order's agent does it",
   "5dw": "the payment gate in code carries it, with a test per door",
-  "5dv": "the intake list and the makers' asks carry it, with a test",
   "5du": "how the lead takes in the owner's paper, line by line",
   "5dt": "the code that builds a seat carries it, with a test",
   "5ds": "how the lead reports; the list itself carries it",

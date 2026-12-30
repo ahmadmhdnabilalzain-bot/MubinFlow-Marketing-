@@ -66,5 +66,7 @@ test('a run that dies before the answer: the filed version is judged next',
 test('the writer under a ruling is given the document\'s own guides', () => {
   const at = { step: 'ruled-arabic-brand-sheet-v1', role: 'arabic-editor',
     order: {} };
-  assert.ok(forStep(at).actions.includes('doc-arabic-brand-sheet'));
+  const first = forStep({ ...at, step: 'arabic-brand-sheet-v1' }).actions;
+  assert.ok(first.includes('arabic-wording'));
+  assert.deepEqual(forStep(at).actions, first);
 });

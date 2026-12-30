@@ -30,7 +30,7 @@ const good = (o = {}) => ({ id: 'card-g-1', idea: 'Two systems on one '
 look: 'Ink #10151C; headline #F4F6F8 on #10151C; action #10151C on '
   + '#F7C948; fine grain.', motion: 'The two screens slide together.',
 sectorPattern: 'suite-first: the family at once',
-reaches: 'A real model and a directed camera.', studyLines: STUDY,
+reaches: 'A real model and a directed camera.',
 phone: 'The same scene upright.', carries: 'film',
 headlineAr: '\u0646\u0638\u0627\u0645',
 leadAr: '\u0646\u0638\u0627\u0645', ...o });

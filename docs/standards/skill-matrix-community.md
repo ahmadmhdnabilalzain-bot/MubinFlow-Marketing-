@@ -288,7 +288,7 @@ Built: 1 row. Partly built: 14. Not built: 1. Rows: 16.
   packages/connect-youtube/tests/comments.test.ts,
   packages/connect-linkedin/tests/comments.test.ts
 - Gap: fakes only; live tests skip without client credentials. No comment
-  reading found in connect-tiktok, connect-threads, connect-pinterest or
+  reading found in connect-tiktok, connect-threads or
   connect-snapchat. M.
 
 ### CM13. Language and script routing

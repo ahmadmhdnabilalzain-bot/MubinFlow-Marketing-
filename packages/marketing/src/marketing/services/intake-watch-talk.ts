@@ -1,8 +1,9 @@
 // The talk between the watch on a live conversation and the chat agent
 // (the `intake-watch` channel of org/talk-channels.json). A refused reply
 // opens it; the watch's pass on the rewrite confirms it. A second refusal
-// sends the client down the safe road at once, and the talk goes up: the
-// manager rules and both confirm, in their own tasks, not in the chat.
+// sends the talk up: the manager rules and both confirm, in their own
+// tasks, not in the chat. One matter is one talk: while it is not
+// confirmed no second one is opened.
 import {
   marketingDayPeriodKey, type MarketingIntakeChatState,
 } from "@payroll/contract";
@@ -31,8 +32,7 @@ async function pending(store: MarketingStore,
     c.channel === "intake-watch" && c.id.startsWith(mine(st.order)));
   if (!l.ok) return { n: 0 };
   const r = l.records.find((x) => x.record.state !== "confirmed"
-    && (x.record.service ?? st.service) === st.service
-    && x.record.ruler === undefined);
+    && (x.record.service ?? st.service) === st.service);
   return { n: l.records.length,
     ...(r ? { held: { talk: r.record, version: r.version } } : {}) };
 }
@@ -68,6 +68,8 @@ async function keep(store: MarketingStore,
   st: MarketingIntakeChatState, v: MarketingWatchVerdict, say: string,
   at: string, up: boolean): Promise<string | null> {
   const { held, n } = await pending(store, st);
+  // it is with the manager: the chat and the watch add nothing to it
+  if (held?.talk.ruler !== undefined) return null;
   let talk = moved(st, held, n, v, say, at);
   if (!talk) return null;
   const raised = up && talk.state !== "confirmed";
@@ -104,7 +106,8 @@ async function keep(store: MarketingStore,
 }
 
 /** What the chat does with the watch's verdict on the reply `say`, the
- * talk kept first. A second refusal takes the safe road at once. */
+ * talk kept first. A second refusal goes up to the account manager; the
+ * safe road is only for a client who is lost. */
 export async function marketingWatched(store: MarketingStore,
   r: { cur: MarketingIntakeChatState; notice?: string | undefined;
     refused: number }, v: MarketingWatchVerdict | Error, say: string,
@@ -113,8 +116,9 @@ export async function marketingWatched(store: MarketingStore,
     r.notice = `the watcher failed: ${v.message}`;
     return "stop";
   }
-  const safe = v.lost || (!v.ok && ++r.refused > 1);
-  const why = await keep(store, r.cur, v, say, at, safe);
+  const safe = v.lost;
+  const up = v.lost || (!v.ok && ++r.refused > 1);
+  const why = await keep(store, r.cur, v, say, at, up);
   if (why !== null) {
     r.notice = `the talk with the watcher was not kept: ${why}`;
     return "stop";

@@ -6,7 +6,7 @@ import { sayOf } from "./waiting";
 import type { RunData } from "./page-data";
 import { esc } from "./page-html";
 import {
-  callsOf, chainOf, docLink, docOf, makerOf, packsOf, readsOf, runLink,
+  callsOf, chainOf, docLink, docOf, makerOf, readsOf, runLink,
   slotOf,
 } from "./page-index";
 
@@ -117,8 +117,7 @@ export function pieces(d: RunData): string {
       || "no earlier "
       + "document is listed"}. In its run the writer opened: ${(t ? readsOf(
       d, t.id) : []).map((r) => esc(r.artifact)).join(", ") || "no "
-      + "document"} and read pack files: ${(t ? packsOf(d, t.id) : [])
-      .map(esc).join(", ") || "none"}.${checks(d, e)} The Arabic editor ${
+      + "document"}.${checks(d, e)} The Arabic editor ${
       arabic ? "reviewed it" : "is not among its reviewers"}.`
       + `${approver(e)}`;
   });

@@ -4,7 +4,6 @@ import { atHome } from './talk-home.mjs';
 import path from 'node:path';
 import { approve } from './approval-run.mjs';
 import { talkProblems, talksAt } from './talks.mjs';
-import { receiptFaults } from './social-receipt.mjs';
 import { jobDir } from './social-pictures.mjs';
 import { heldKeptFilm } from './social-film-kept.mjs';
 import { askedRowsOver, dropRows, heldAt, holdingRedraw, pieceRows,
@@ -24,7 +23,6 @@ import { piecePictures, usesLayout } from './social-layout-seam.mjs';
 import { bareCarousel, dropsSlides } from './social-order-picture.mjs';
 import { sameScript } from './social-order-script.mjs';
 import { SCRIPT_KEPT, DESIGNED, roundOf } from './social-order-kept.mjs';
-import { inRuleStep } from './rule-binding.mjs';
 import { STOPPED, withStopLook } from './stop-look.mjs';
 import { askFace, faceHeld } from './social-set-face.mjs';
 
@@ -35,9 +33,6 @@ export function seniorSeam(k) {
     langsOf, gated, lay, redesign, asWritten, keep, seenBy, designed,
     madeFilm, clientFiles, newFace, filmOf, picture,
   } = k;
-  // a post's review is part of its design; a film's is not (4vc)
-  const bounded = (c, o, p, fn) => inRuleStep(
-    isFilm(written(c, o, p.id)) ? 'film' : 'social-design', fn);
   const seams = {
     async senior(c, o, p, stopped) {
       const b = await briefOf(c, o);
@@ -172,11 +167,6 @@ export function seniorSeam(k) {
         rows: pieceRows(dir(c, o), jobOf(o), p.id, r.by, why.join('; ')) });
       if (r.why) return stop([r.why]);
       if (r.secondStop) reasons = [`make-second-stop: ${r.by}`, ...reasons];
-      // a piece whose calls opened no guide is not shown (4zt): it goes
-      // back to be made again through the flow
-      const bare = receiptFaults({ dir: jobDir(jobsRoot, jobOf(o)),
-        keepIn: dir(c, o), piece: p.id });
-      if (bare.length) return { ok: false, reasons: bare, ...held() };
       // a piece with a talk still open, a ruling unmet, is not handed on
       const open = talkProblems(talks);
       if (open.length) return stop(open);
@@ -198,8 +188,8 @@ export function seniorSeam(k) {
   // everything paid for under the seat looks for a stop first; one that
   // meets it hands the piece back, to be held by the look before it passes
   const judged = (c, o, p, stopped) => holdingRedraw(dir(c, o), jobOf(o),
-    p.id, () => withStopLook(stopped, () => bounded(
-      c, o, p, () => seams.senior(c, o, p, stopped)))).catch((e) => {
+    p.id, () => withStopLook(stopped,
+      () => seams.senior(c, o, p, stopped))).catch((e) => {
     if (String(e?.message).includes(STOPPED)) return { ok: true, piece: p };
     throw e;
   });

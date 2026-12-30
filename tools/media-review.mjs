@@ -6,18 +6,15 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 //     --job C-0001-J001 --step <artifact> --task task.md
 //     --maker <agent whose work this is> --piece <name of the piece>
 //     --order <the job's order file>
-//     [--kit route|picture|render|film|sound|web]
-//     [--business read.md] [--frameworks a.md,b.md] [--media f1 f2 ...]
+//     [--kit picture]
+//     [--business read.md] [--media f1 f2 ...]
 //     [--refs r1 r2 r3 ...] --out review.md
 // Kit picture also needs --refs: at least 3 reference hero shots of
 // high-end software products. Each picture in --media is judged side
 // by side with them and gets "premium" or "not premium"; "not
 // premium", or no verdict, returns the work (exit code 3).
-// The system text is the role's SKILL.md plus, in this order: the
-// business read (--business), the files of a kit (--kit; the lists
-// are in skills/<role>/review-kits.md, paths relative to skills/)
-// and the named framework files (a bare name is looked up in
-// skills/<role>/frameworks/). A kit or file that is missing refuses
+// The system text is the role's agent file plus the business read
+// (--business); no pack page is read (5dt). A missing file refuses
 // the call. The output file holds the answer verbatim, then the
 // files sent, the model, the token counts and the cost (a line over
 // 80 characters is broken at a space; no word changes). No key is
@@ -52,6 +49,11 @@ import { readHeld } from "./lib/references.mjs";
 import { lastRefusal, withUsage } from "./lib/usage.mjs";
 import { MODEL as REVIEW_MODEL } from "./lib/concept-bench.mjs";
 import { seatRecordHolds } from "./lib/past-seats.mjs";
+import "./lib/ts-load.mjs";
+// the runner's sources are TypeScript: lib/ts-load.mjs above lets plain
+// node load them, with no loader the web app's bundle cannot take
+const { readAgentFile } = await import("../packages/runner/src/definition.ts");
+const { buildSystemPrompt } = await import("../packages/runner/src/prompt.ts");
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ["judge:picture-person", "judge:film-shot"];
@@ -59,7 +61,7 @@ const ACTIONS = ["judge:picture-person", "judge:film-shot"];
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 export function parseArgs(argv) {
-  const a = { media: [], refs: [], frameworks: [] };
+  const a = { media: [], refs: [] };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
     if (k === "--media" || k === "--refs") {
@@ -67,8 +69,6 @@ export function parseArgs(argv) {
       while (i + 1 < argv.length && !argv[i + 1].startsWith("--")) {
         to.push(argv[++i]);
       }
-    } else if (k === "--frameworks") {
-      a.frameworks = (argv[++i] ?? "").split(",").filter(Boolean);
     } else if (["--role", "--task", "--out", "--kit", "--business",
       "--job", "--step", "--order", "--maker", "--piece"]
       .includes(k)) {
@@ -81,82 +81,28 @@ export function parseArgs(argv) {
   return a;
 }
 
-function frameworkPath(role, name) {
-  if (fs.existsSync(name)) return name;
-  const p = path.join(ROOT, "skills", role, "frameworks", name);
-  if (fs.existsSync(p)) return p;
-  throw new Error(`framework not found: ${name}`);
-}
+export const MADE_LOOK = "\n\n---\nWhen you judge a picture "
+  + `or a page, ask: ${GENERATED_QUESTION}`;
 
-/** The files of a kit, from skills/<role>/review-kits.md: the `- path`
- * lines under the `## <name>` heading. Paths are relative to skills/. */
-export function kitFiles(role, name, root = ROOT) {
-  const list = path.join(root, "skills", role, "review-kits.md");
-  if (!fs.existsSync(list)) throw new Error(`no review kits for ${role}`);
-  const kits = {};
-  let cur = null;
-  for (const line of fs.readFileSync(list, "utf8").split("\n")) {
-    const h = /^## (\S+)\s*$/.exec(line);
-    if (h) { cur = kits[h[1]] = []; continue; }
-    const f = /^- (\S+\.md)\s*$/.exec(line);
-    if (f && cur) cur.push(f[1]);
-  }
-  if (!kits[name]?.length) {
-    const known = Object.keys(kits).filter((k) => kits[k].length);
-    throw new Error(`unknown kit ${name} (known: ${known.join(", ")})`);
-  }
-  return kits[name];
-}
-
-export const MADE_LOOK = "\n\n---\nWhen you judge a picture or a page, "
-  + `ask: ${GENERATED_QUESTION}`;
-
-/** The system text and the list of files in it. The role's SKILL.md
- * comes first, then the business read, the kit and the frameworks;
- * a file named twice is sent once. */
-export function buildSystem(role,
-  { frameworks = [], kit, business, root = ROOT } = {}) {
-  const skill = path.join(root, "skills", role, "SKILL.md");
-  if (!fs.existsSync(skill)) throw new Error(`no pack for role ${role}`);
-  const items = [{ head: "", file: skill }];
-  if (business) {
-    if (!fs.existsSync(business)) {
-      throw new Error(`business read not found: ${business}`);
-    }
-    items.push({ head: "Business read", file: business });
-  }
-  for (const rel of kit ? kitFiles(role, kit, root) : []) {
-    const p = path.join(root, "skills", rel);
-    if (!fs.existsSync(p)) throw new Error(`kit file missing: ${rel}`);
-    items.push({ head: "File", file: p });
-  }
-  for (const f of frameworks) {
-    const file = frameworkPath(role, f);
-    items.push({ head: `Framework: ${path.basename(file)}`, file });
-  }
-  const seen = new Set();
-  const parts = [];
-  const sent = [];
-  for (const { head, file } of items) {
-    const abs = path.resolve(file);
-    if (seen.has(abs)) continue;
-    seen.add(abs);
-    const shown = path.relative(root, abs);
-    sent.push(shown);
-    const text = fs.readFileSync(abs, "utf8");
-    const title = head.startsWith("Framework") ? head
-      : `${head}: ${shown}`;
-    parts.push(head ? `\n\n# ${title}\n\n${text}` : text);
+/** The system text and the list of files in it: the seat's own agent
+ * file, made by the runner's prompt builder, then the business read
+ * (5dt: no pack page is read). */
+export function buildSystem(role, { business, root = ROOT } = {}) {
+  const own = `agents/${role}/agent.md`;
+  if (!fs.existsSync(path.join(root, own))) {
+    throw new Error(`no agent file for role ${role}`);
   }
   // the creative director judges pictures and pages: each one faces the
   // owner's question, whatever the task asks besides (LEDGER 4se D)
-  if (role === "creative-director") parts.push(MADE_LOOK);
-  return { text: parts.join(""), sent };
-}
-
-/** The role's SKILL.md and the frameworks, as one system text. */
-export function systemText(role, frameworks, extra = {}) {
-  return buildSystem(role, { frameworks, ...extra }).text;
+  const look = role === "creative-director" ? MADE_LOOK : "";
+  let text = buildSystemPrompt(readAgentFile(root, role));
+  if (!business) return { text: text + look, sent: [own] };
+  if (!fs.existsSync(business)) {
+    throw new Error(`business read not found: ${business}`);
+  }
+  text += `\n\n# Business read\n\n${fs.readFileSync(business, "utf8")}`;
+  return { text: text + look,
+    sent: [own, path.relative(root, path.resolve(business))] };
 }
 
 export const PREMIUM_MIN = 3;
@@ -323,8 +269,8 @@ export function sentNeeds(names, cwd = process.cwd()) {
 
 /** One paid judgement: its text, its verdict and its file's head. */
 async function bought(a, bar, ask) {
-  const { text: system, sent } = buildSystem(a.role, {
-    frameworks: a.frameworks, kit: a.kit, business: a.business });
+  const { text: system, sent } = buildSystem(a.role,
+    { business: a.business });
   console.log(`system text: ${sent.length} files, about `
     + `${Math.round(system.length / 4)} tokens (characters / 4)`);
   const task = fs.readFileSync(a.task, "utf8")
@@ -400,7 +346,7 @@ export async function main(argv = process.argv.slice(2), d = {}) {
     return;
   }
   const bar = checkPremium(a.kit, a.refs);
-  await ensureReferences({ pack: [a.role],
+  await ensureReferences({
     ...sentNeeds([...a.media, ...(bar ? a.refs : [])]) });
   // the order context goes with every call; `d.ask` stands in for tests
   const ask = d.ask ? orderAsk(d.ask, a.order)

@@ -85,8 +85,8 @@ All journeys: 22 open, 104 proven.
   - code:
     packages/marketing/src/marketing/services/zip-deliver.ts:marketingDeliverZ
     ip
-  - test: packages/marketing/tests/marketing/zip-guide-scenario.test.ts:4rx:
-    live scenario: the delivery zip of a no-host order holds the
+  - test: packages/marketing/tests/marketing/zip-guide-scenario.test.ts:5ei:
+    live scenario: the delivery zips hold the PDF guide
   - live: docs/verification/w-z-journeys.txt
 - **WEB-14** after-sale and support: proven, unit w-s-support
   - code:

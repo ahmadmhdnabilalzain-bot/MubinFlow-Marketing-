@@ -2,8 +2,8 @@
  "version": 1,
  "subject": "client:intake-search-optimisation",
  "textHash": [
-  "8e7ff853f421cbdcd14af111b205687f690fcca67cc0a3a56870",
-  "5020a6ab6a4a"
+  "085c319fdd7c6c33aaa49bfcb3a3e54cbc9051980c1a2226e9f6",
+  "02b2f155cb4a"
  ],
  "lines": [
   {
@@ -209,48 +209,6 @@
    ],
    "ar": "التفاصيل المحلية",
    "en": "Local details"
-  },
-  {
-   "id": [
-    "client.intake-search-optimisation.dir.local-visibili",
-    "ty-first"
-   ],
-   "ar": [
-    "الظهور المحلي أولًا: الخرائط والتقييمات وصفحات ",
-    "المناطق."
-   ],
-   "en": [
-    "Local visibility first: maps, reviews and area ",
-    "pages."
-   ]
-  },
-  {
-   "id": [
-    "client.intake-search-optimisation.dir.authority-and-",
-    "answers"
-   ],
-   "ar": [
-    "الموثوقية والإجابات: أدلة تستشهد بها محركات البحث ",
-    "والمساعدات الذكية."
-   ],
-   "en": [
-    "Authority and answers: guides that search and smart ",
-    "assistants cite."
-   ]
-  },
-  {
-   "id": [
-    "client.intake-search-optimisation.dir.service-pages-",
-    "first"
-   ],
-   "ar": [
-    "صفحات الخدمات أولًا: نحسّن الصفحات التي تجلب ",
-    "الاستفسارات."
-   ],
-   "en": [
-    "Service pages first: fix the pages that earn the ",
-    "enquiry."
-   ]
   }
  ],
  "date": "2026-12-21T05:13:09.898Z",
@@ -881,6 +839,15 @@
    },
    {
     "mark": "3124af628d24b20a"
+   },
+   {
+    "mark": "2ab2a62de0329393"
+   },
+   {
+    "mark": "ef615610905c1bd8"
+   },
+   {
+    "mark": "66202e501a0b916c"
    }
   ]
  }

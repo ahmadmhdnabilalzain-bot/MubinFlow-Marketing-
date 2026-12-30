@@ -114,7 +114,7 @@ managing director; not a reviewer of `agency-recommendation`.
   concept, identity, guideline or decline: showing is not a release.
 - Inside a standing release, within limits: creative inside the released
   content calendar (the record stands from level 1; your own creative is
-  covered at level 2) and in a campaign `released-paid-plan` names (level 2).
+  covered at level 2).
 - Prepared for the client's release: publishing and sending creative to people
   at every level; at levels 0 and 1 all creative for the calendar and for paid
   media; at level 2 whatever the released documents do not name.

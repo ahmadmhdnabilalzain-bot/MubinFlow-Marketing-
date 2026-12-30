@@ -16,12 +16,6 @@
    "competitors? Name them if you can."
   ],
   "stage.taste-references": "Taste and references",
-  "q.references": [
-   "Share two or three ads or campaigns you love, even outside ",
-   "your industry, and tell me in a few words what you like ",
-   "about each. No sites in mind? Say: show me three ",
-   "directions."
-  ],
   "q.feel": [
    "How should your ads feel to the people who see them?"
   ],
@@ -29,10 +23,6 @@
   "q.feel.c1": "bold, direct and offer-led",
   "q.feel.c2": "friendly, proof-led and reassuring",
   "stage.scope": "Scope",
-  "q.channels": [
-   "Which channels do you want considered: search, social, ",
-   "video, display, outdoor?"
-  ],
   "q.audience": [
    "Where are your buyers (which emirates), what languages do ",
    "they use, and who should we leave out?"
@@ -51,16 +41,7 @@
    "or a checkout, and is tracking already installed?"
   ],
   "q.launch": "By what date should the first ads run?",
-  "stage.local-details": "Local details",
-  "dir.search-led": [
-   "Search-led: catch people already looking, then widen."
-  ],
-  "dir.social-led": [
-   "Social-led: create demand with strong visuals and video."
-  ],
-  "dir.balanced-mix": [
-   "Balanced mix: search and social share the budget."
-  ]
+  "stage.local-details": "Local details"
  },
  "ar": {
   "name": "الإعلانات المدفوعة",
@@ -78,20 +59,11 @@
    "اذكرهما إن أمكن."
   ],
   "stage.taste-references": "الذوق والمراجع",
-  "q.references": [
-   "شاركنا إعلانين أو ثلاثة تعجبك، حتى من خارج مجالك، وأخبرنا ",
-   "بكلمات قليلة ما يعجبك في كل منها. ولا شيء في بالك؟ قل: ",
-   "اعرض عليّ ثلاثة اتجاهات."
-  ],
   "q.feel": "كيف تريد أن تبدو إعلاناتك لمن يشاهدها؟",
   "q.feel.c0": "راقية ومتحفظة",
   "q.feel.c1": "جريئة ومباشرة تركز على العرض",
   "q.feel.c2": "ودودة تعتمد على الإثباتات وتبعث الطمأنينة",
   "stage.scope": "النطاق",
-  "q.channels": [
-   "ما القنوات التي تريد دراستها: البحث، التواصل الاجتماعي، ",
-   "الفيديو، الإعلانات المصوّرة، الإعلانات الخارجية؟"
-  ],
   "q.audience": [
    "أين يوجد مشتروك (في أي إمارات)، وما اللغات التي ",
    "يستخدمونها، ومن الذين ينبغي استبعادهم؟"
@@ -110,15 +82,6 @@
    "وهل التتبع مثبّت بالفعل؟"
   ],
   "q.launch": "في أي تاريخ يجب أن تظهر أولى الإعلانات؟",
-  "stage.local-details": "التفاصيل المحلية",
-  "dir.search-led": [
-   "يقوده البحث: نصل إلى من يبحث بالفعل ثم نوسّع."
-  ],
-  "dir.social-led": [
-   "تقوده المنصات الاجتماعية: نصنع الطلب بصور وفيديو قويين."
-  ],
-  "dir.balanced-mix": [
-   "مزيج متوازن: يتقاسم البحث والتواصل الاجتماعي الميزانية."
-  ]
+  "stage.local-details": "التفاصيل المحلية"
  }
 }

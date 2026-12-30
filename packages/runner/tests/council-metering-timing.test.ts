@@ -1,13 +1,13 @@
 // Two faults of the paid council run of order mubinflow-ae-site: its
 // seats' calls never reached the order's usage log (LEDGER 4la), and
 // its Opus draft was stopped by a limit that did not fit the work.
+import { QUIET_MS } from "../../../tools/lib/seat-silence.mjs";
 import { barLines } from "./with-order";
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync }
   from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { MARKETING_COUNCIL_LIMIT_SECONDS } from "@payroll/contract";
 import type { SessionRequest } from "../src/types";
 import { ROOT } from "./kit";
 
@@ -117,20 +117,7 @@ describe("TIMING: a limit fits the phase and the model", () => {
       expect(by(1)).toEqual(by(0));
       expect(by(2).maxSeconds).toBeLessThan(by(0).maxSeconds);
     }, 60_000);
-  it("keeps every limit inside the council's own five minutes",
-    async () => {
-      const { askLimits } = await import("../src/council-member");
-      for (const model of ["claude-opus-5-6", "claude-sonnet-5-6"]) {
-        for (const p of ["brainstorm", "draft", "review", "distinct",
-          "bench"]) {
-          const l = askLimits({ maxTurns: 1, maxSeconds: 1, model,
-            perPhaseLimits: true }, p);
-          expect(l.maxSeconds, `${model} ${p}`).toBeLessThanOrEqual(
-            MARKETING_COUNCIL_LIMIT_SECONDS);
-        }
-      }
-    });
-  it("still stops a plain ask that hangs", async () => {
+  it("gives up a plain ask only at the silence limit", async () => {
     vi.useFakeTimers();
     hangs = true;
     const { marketingCouncilMembers } = await import(
@@ -138,13 +125,13 @@ describe("TIMING: a limit fits the phase and the model", () => {
     const [, sonnet] = marketingCouncilMembers(JOB, { root: ROOT,
       service: "website" });
     const done = sonnet!.ask(ask("bench")).catch((e: Error) => e.message);
-    await vi.advanceTimersByTimeAsync(61_000);
-    expect(await done).toMatch(/abort/);
+    await vi.advanceTimersByTimeAsync(QUIET_MS + 1_000);
+    expect(await done).toMatch(/abort|hung/);
   });
 });
 
-describe("DOOR: a sitting carries the pool of its service only (4tz)", () => {
-  it("files one service's pool, not all six, and is refused with none",
+describe("DOOR: a sitting carries the rules of its service only (4tz)", () => {
+  it("files one service's rules, not all six, and is refused with none",
     async () => {
       const { marketingCouncilMembers } = await import(
         "../src/council-members");
@@ -152,7 +139,7 @@ describe("DOOR: a sitting carries the pool of its service only (4tz)", () => {
         service: "social-content" });
       await seat!.ask(ask("draft"));
       const l = lines().find((x) => x.outcome === "ok");
-      expect(l.pool.services).toEqual(["social-content"]);
+      expect(l.rules.services).toEqual(["social-content"]);
       const [bare] = marketingCouncilMembers(JOB, { root: ROOT });
       await expect(bare!.ask(ask("draft"))).rejects.toThrow(/no service/);
     }, 60_000);

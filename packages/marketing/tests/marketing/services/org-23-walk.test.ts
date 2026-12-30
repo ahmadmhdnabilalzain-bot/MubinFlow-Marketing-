@@ -6,7 +6,6 @@ import { writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { MARKETING_ARTIFACTS } from "@payroll/contract";
-import { readAgentFile } from "../../../../runner/src/definition";
 import { afterAll, describe, expect, it, vi } from "vitest";
 import {
   CLIENT, docOf, m2aRig, runFor, said, scriptOf,
@@ -19,12 +18,9 @@ vi.mock("../../../../../org/prices.json", () =>
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   "../../../../..");
 const WALKS = [
-  { agent: "film-editor", artifact: "grade-pass", key: "k1",
-    packs: ["colour-grading", "sound-design", "compositing"] },
-  { agent: "social-media-manager", artifact: "community-rules",
-    packs: ["community", "trends"] },
-  { agent: "logo-designer", artifact: "business-kit",
-    packs: ["business-kit"] },
+  { agent: "film-editor", artifact: "grade-pass", key: "k1" },
+  { agent: "social-media-manager", artifact: "community-rules" },
+  { agent: "logo-designer", artifact: "business-kit" },
 ] as const;
 const log: string[] = [];
 const note = (s: string) => log.push(s);
@@ -38,7 +34,9 @@ async function act(r: Awaited<ReturnType<typeof m2aRig>>, by: string,
   kind: string, artifact: string, key?: string) {
   const { host, task } = await runFor(r, by, kind, artifact, 1,
     key ? { key } : {});
-  const calls = scriptOf(task).calls;
+  // this task is made by hand, naming no input: the sample's own
+  // citations stand, which `runFor` has filed
+  const calls = scriptOf(task, true).calls;
   expect(calls.length, `${kind} by ${by}`).toBeGreaterThan(0);
   const done = [];
   for (const c of calls) {
@@ -53,11 +51,7 @@ describe("an order for each agent that took over a seat", () => {
   it.each(WALKS)("$agent makes $artifact", async (w) => {
     const row = MARKETING_ARTIFACTS.find((a) => a.id === w.artifact)!;
     expect(row.producer).toBe(w.agent);
-    const file = readAgentFile(ROOT, w.agent);
-    const held = file.packs.map((p) => p.id);
-    for (const p of w.packs) expect(held, w.agent).toContain(p);
     note(`## ${w.agent}: ${w.artifact}`);
-    note(`  packs held: ${w.packs.join(", ")}`);
     const r = await m2aRig();
     const key = "key" in w ? w.key : undefined;
     const made = await act(r, w.agent, "start", w.artifact, key);

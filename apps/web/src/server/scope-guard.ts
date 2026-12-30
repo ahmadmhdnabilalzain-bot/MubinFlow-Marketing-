@@ -8,6 +8,7 @@ import { tooLong } from "@payroll/marketing-client-api/limits";
 import type {
   ScopeInput, ScopeReading,
 } from "@payroll/marketing-runner";
+import { NOT_OURS } from "@payroll/marketing-runner/five-services";
 import { logError } from "@payroll/marketing-worker-service/error-log";
 import { classifyChange } from "../lib/change-rules";
 import { chatOn } from "./chat-on";
@@ -41,7 +42,7 @@ const flat = (t: string) => t.replace(/\s+/gu, " ").trim();
 async function read(client: string, job: string,
   words: string): Promise<string> {
   // a card number and an overlong text never reach a model
-  if (!words || tooLong(words, "chat") || marketingCardRefusal(words)) {
+  if (!words || tooLong(words) || marketingCardRefusal(words)) {
     return words;
   }
   const judge = await judgeOf();
@@ -76,7 +77,7 @@ export async function withinScope<T extends Answer>(client: string,
   if (within === words) return act(words);
   if (!within) {
     return { ok: false as const, code: "not-offered",
-      message: "That is not something we do." };
+      message: NOT_OURS };
   }
   const r = await act(within);
   return r.ok ? { ...r, note: "not-offered" } : r;

@@ -25,8 +25,7 @@ export const STEP_KINDS = ["start", "submit", "review", "sign-off",
   "consult", "meeting-r1", "meeting-r2", "meeting-close"] as const;
 export type StepKind = (typeof STEP_KINDS)[number];
 
-/** The tools of every step, besides the local reads (read, glob, grep,
- * knowledge_search, which the agent's file and the runner give). */
+/** The tools of every step. */
 export const ALWAYS: readonly MarketingToolName[] = ["task_update"];
 
 /** One tool's rule. `kinds`: the steps it serves. `roles`, `artifacts`:

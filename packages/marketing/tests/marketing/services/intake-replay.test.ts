@@ -16,8 +16,13 @@ const SETS = {
   ads: ["paid", "paid-social", "paid-search"],
 } as const;
 
-/** An ad question only some ad sets must hold. */
-const ONLY: Record<string, string[]> = { P2: ["paid", "paid-social"],
+/** Term and monthly calendar: one-off work has neither. */
+const MONTHLY = ["organic-social", "search-optimisation", "paid",
+  "paid-social", "paid-search"];
+
+/** A question only some sets must hold. */
+const ONLY: Record<string, string[]> = { A13: MONTHLY, A14: MONTHLY,
+  P2: ["paid", "paid-social"],
   P5: ["paid", "paid-social"], P9: ["paid-search"] };
 
 /** Id: the patterns one line must all match. */

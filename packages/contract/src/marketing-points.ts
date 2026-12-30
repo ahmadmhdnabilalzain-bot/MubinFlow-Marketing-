@@ -4,7 +4,10 @@
 // with who closed it and how.
 import { z } from "zod";
 import { text } from "./primitives";
+import { marketingWhole } from "./marketing-fields";
 import { MarketingAgentId } from "./marketing-org";
+import { marketingSameWords, marketingSpoken }
+  from "./marketing-empty-words";
 
 /** A point's id: unique within one document's history. */
 export const MarketingPointId = z.string()
@@ -28,15 +31,51 @@ export type MarketingPointGround = z.infer<typeof MarketingPointGround>;
 export const MarketingSection = z.string()
   .regex(/^[A-Za-z][A-Za-z0-9_]{0,59}$/);
 
+const part = (holds: string) => marketingWhole().describe(holds);
+
+/** A change asked, in the parts of org/talk-content.json, kind
+ * "change": whoever gets it needs to ask nothing more. */
+export const MarketingChange = z.strictObject({
+  where: part("exactly where on the piece"),
+  wrong: part("what is wrong there, and against what"),
+  becomes: marketingWhole()
+    .refine((s) => marketingSpoken(s), "say what it becomes")
+    .describe("what it must become, so it can be seen or checked"),
+  how: part("how to do it"),
+  stays: part("what stays as it is"),
+});
+export type MarketingChange = z.infer<typeof MarketingChange>;
+
+/** A `becomes` that only says what is wrong, or where, says nothing. */
+export function marketingSaidBack(c: { where?: string | undefined;
+  wrong?: string | undefined; becomes?: string | undefined },
+ctx: z.RefinementCtx): void {
+  const { becomes } = c;
+  if (becomes !== undefined && [c.where, c.wrong].some((q) =>
+    q !== undefined && marketingSameWords(q, becomes))) {
+    ctx.addIssue({ code: "custom", path: ["becomes"],
+      message: "say what it becomes, not what is there now" });
+  }
+}
+
+/** A point's words: its parts; a point stored before them, its text. */
+export function marketingPointWords(p: { [K in keyof MarketingChange
+  | "text"]?: string | undefined }): string {
+  if (p.wrong === undefined) return p.text ?? "";
+  return `${p.wrong.replace(/[.\s]+$/, "")}. Where: ${p.where}. It must `
+    + `become: ${p.becomes}. How: ${p.how}. Keep: ${p.stays}.`;
+}
+
 /** A point as a reviewer raises it. */
 export const MarketingPoint = z.strictObject({
   id: MarketingPointId,
-  text: text(1, 300),
-  rule: text(1, 160),
+  ...MarketingChange.shape,
+  rule: marketingWhole(),
   kind: MarketingPointKind,
   ground: MarketingPointGround.optional(),
   section: MarketingSection.optional(),
 }).superRefine((p, ctx) => {
+  marketingSaidBack(p, ctx);
   if (p.kind === "blocking" && p.ground === undefined) {
     ctx.addIssue({ code: "custom", path: ["ground"],
       message: "a blocking point names its ground" });
@@ -47,6 +86,15 @@ export const MarketingPoint = z.strictObject({
   }
 });
 export type MarketingPoint = z.infer<typeof MarketingPoint>;
+
+/** A point as a filed review holds it. One filed before the parts has
+ * `text` alone: it is read, never rewritten and never written anew. */
+export const MarketingFiledPoint = z.strictObject({
+  ...MarketingPoint.shape,
+  text: text(1, 300).optional(),
+  ...MarketingChange.partial().shape,
+}).refine((p) => p.text !== undefined || p.wrong !== undefined,
+  { path: ["wrong"], message: "a point says what is wrong" });
 
 /** How a reviewer closes an earlier blocking point of its own. */
 export const MarketingPointClose = z.strictObject({
@@ -70,8 +118,10 @@ export const MarketingLedgerPoint = z.strictObject({
   id: MarketingPointId,
   by: MarketingAgentId,
   version: z.number().int().min(1),
-  text: text(1, 300),
-  rule: text(1, 160),
+  /** Only on a point stored before the parts: read, never written. */
+  text: text(1, 300).optional(),
+  ...MarketingChange.partial().shape,
+  rule: marketingWhole(),
   kind: MarketingPointKind,
   ground: MarketingPointGround.optional(),
   section: MarketingSection.optional(),
@@ -79,5 +129,6 @@ export const MarketingLedgerPoint = z.strictObject({
   closedBy: MarketingAgentId.optional(),
   closedIn: z.number().int().min(1).optional(),
   notFixed: z.number().int().min(0).optional(),
-});
+}).refine((p) => p.text !== undefined || p.wrong !== undefined,
+  { path: ["wrong"], message: "a point says what is wrong" });
 export type MarketingLedgerPoint = z.infer<typeof MarketingLedgerPoint>;

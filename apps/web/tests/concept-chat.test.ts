@@ -1,4 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { createCited } from
+  "../../../packages/marketing/tests/marketing/services/inputs-kit";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -50,7 +52,7 @@ beforeAll(async () => {
   const doc = { client: CLIENT, jobNumber: w.job, envelope: { ...base,
     client: CLIENT, version: 50, status: "signed-off" },
   body: f["body"] };
-  const r = await w.kit.ports.store.create(CLIENT, "document",
+  const r = await createCited(w.kit.ports.store, CLIENT,
     doc as never);
   if (!r.ok) throw new Error(r.message);
   setConceptAgent(agent);
@@ -76,6 +78,17 @@ describe("the concept chat for the client", () => {
     const view = await conceptChatOf(w.member, CLIENT, w.orderId);
     expect(view.ok && view.value.turns.map((t) => t.from))
       .toEqual(["client", "agent"]);
+  });
+  it("keeps words past the guard whole, in numbered parts", async () => {
+    const past = "softer ".repeat(20_000).trim();
+    const r = await say(past);
+    expect(r.ok, JSON.stringify(r).slice(0, 300)).toBe(true);
+    const g = await w.kit.ports.store.get(CLIENT, "concept-chat", w.job);
+    const mine = (g.ok ? g.record.turns : []).filter((t) =>
+      t.from === "client" && /^\[part \d+ of/.test(t.text));
+    expect(mine[0]!.text).toMatch(/^\[part 1 of \d+\] /);
+    expect(mine.map((t) => t.text.replace(/^\[[^\]]*\] /, "")).join("")
+      .replace(/\s+/g, "")).toBe(past.replace(/\s+/g, ""));
   });
   it("says one change back, and files it only after the yes", async () => {
     const a = await say("I want it warm");

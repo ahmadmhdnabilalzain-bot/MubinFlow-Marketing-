@@ -65,7 +65,7 @@ const WORKINGS = [
   'See jobs/C-0012-J001 for it.',
   'I ran artifact_submit for you.',
   'I used artifact_read first.',
-  'I ran knowledge_search first.',
+  'I ran read_page first.',
   'The mf_locale tool said so.',
   'Passed to client-onboarding.',
   'استخدمت artifact_submit لحفظها.',
@@ -77,7 +77,7 @@ const WORKINGS = [
   'It is _org/roster.json_.',
   'See [tools/lib/chat.mjs].',
   'Ran **artifact_submit**.',
-  'Ran _knowledge_search_ first.',
+  'Ran _read_page_ first.',
   'تفضل\n```\nالسعر\n```',
   '~~~json\n{"a":1}\n~~~',
   'I ran artifact_read for you.',
@@ -103,7 +103,7 @@ test('every tool name the runner defines counts', async () => {
   const found = execFileSync('git', ['grep', '-hoE',
     '\\{ name: "[a-z]+(_[a-z0-9]+)+"', '--', 'packages/runner/src'],
   { cwd: ROOT, encoding: 'utf8' }).match(/[a-z]+(_[a-z0-9]+)+/g) ?? [];
-  assert.ok(found.includes('knowledge_search'), found.join());
+  assert.ok(found.includes('read_page'), found.join());
   for (const name of new Set(found)) {
     assert.equal(await showsInternals(`I ran ${name}.`), true, name);
   }

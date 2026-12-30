@@ -3,7 +3,7 @@
 // backed each of the five, the five, and the clock. The envelope (the
 // client, the version, the sign-off) is the lifecycle's to give.
 import {
-  MarketingCouncilRecordBody, MARKETING_COUNCIL_LIMIT_SECONDS,
+  MarketingCouncilRecordBody,
   MARKETING_COUNCIL_TARGET_SECONDS, type MarketingCouncilRun,
 } from "@payroll/contract";
 
@@ -32,7 +32,6 @@ export function marketingCouncilRecordBody(run: MarketingCouncilRun):
     five: run.picks.map((_, n) => id(n)),
     timing: { seconds: Math.max(1, run.elapsedMs / 1000),
       targetSeconds: MARKETING_COUNCIL_TARGET_SECONDS,
-      limitSeconds: MARKETING_COUNCIL_LIMIT_SECONDS,
       thirdVendor: models.size >= 3 ? "different-vendor"
         : "another-model-same-vendor" } });
 }

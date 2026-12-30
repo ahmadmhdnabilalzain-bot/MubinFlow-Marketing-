@@ -12,7 +12,7 @@ import type {
   MarketingPreflightFinding, MarketingPreflightTerm as T,
 } from "./preflight-common";
 
-const SRC = "skills/compliance/consumer-protection.md (own terms)";
+const SRC = "house rule: the business's own terms";
 const AR = `${SRC}; Arabic pending the attested-usage check (4cx)`;
 const en = (term: string, topic: string): T =>
   ({ term, lang: "en", topic, source: SRC });

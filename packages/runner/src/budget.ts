@@ -27,6 +27,15 @@ export const OUT_TOKENS = 1500;
 export const priceOf = (model: string): Price =>
   PRICES.find(([re]) => re.test(model))?.[1] ?? TOP;
 
+/** The price of tokens used, in micro-dollars. Input counts what was
+ * written to the cache too, which is priced as a write. */
+export function costOf(p: Price, u: RunUsage): number {
+  const written = u.cacheWriteTokens ?? 0;
+  return Math.round(Math.max(0, u.inputTokens - written) * p.input
+    + written * p.cacheWrite + u.cachedTokens * p.cacheRead
+    + u.outputTokens * p.output);
+}
+
 const tokens = (chars: number) => Math.ceil(chars / CHARS_PER_TOKEN);
 
 /** Keeps the account of one run. */
@@ -57,11 +66,7 @@ export class Budget {
   }
 
   /** What the run has cost so far, in micro-dollars, from usage. */
-  spentMicros(): number {
-    const u = this.usage;
-    return Math.round(u.inputTokens * this.p.input
-      + u.cachedTokens * this.p.cacheRead + u.outputTokens * this.p.output);
-  }
+  spentMicros(): number { return costOf(this.p, this.usage); }
 
   /** What the next turn will cost at most, in micro-dollars. */
   nextMicros(): number {

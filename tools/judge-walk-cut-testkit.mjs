@@ -18,12 +18,8 @@ export const CUT_READ = {
   'gen-loop-record:jsonOf': thrown(async (t) =>
     typeof (await lib('gen-loop-record')).jsonOf(t, 'the answer')
       .judged === 'string'),
-  'action-gaps': thrown(async (t) =>
-    (await lib('action-gaps')).yesNo(t) !== undefined),
   'concept-bench': thrown(async (t) =>
     Boolean((await lib('concept-bench')).parseScores(t, ['A']))),
-  'door-ab-run': thrown(async (t) =>
-    Boolean((await lib('door-ab-run')).readJudge(t, 'x'))),
   'loop-record': async (t) =>
     (await lib('loop-record')).followedOf(t).length > 0,
   'talk-content': async (t) =>
@@ -40,10 +36,8 @@ export const CUT_READ = {
 
 export const CUT_GOOD = {
   'gen-loop-record:jsonOf': say({ judged: 'It holds.' }),
-  'action-gaps': 'YES',
   'concept-bench': say({ A: { idea: 8, suite: 8, distinct: 8,
     premium: 8 } }),
-  'door-ab-run': say({ stronger: 1, faults: {} }),
   'loop-record': say({ followed: ['Show the product.'] }),
   'talk-content': say(Object.fromEntries(pointsOf(KIND)
     .map((p) => [p.id, 'The hero photo is small on a phone.']))),

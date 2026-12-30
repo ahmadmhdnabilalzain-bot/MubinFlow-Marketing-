@@ -3217,32 +3217,6 @@
     "social-content"
    ],
    "why": "social-media-manager's action: its pack serves these only (4on)"
-  },
-  {
-   "file": "docs/standards/product-policy-3.md",
-   "item": "#### `budget-and-bid-limits`",
-   "services": [
-    "seo-geo",
-    "social-campaigns"
-   ],
-   "why": "ppc-specialist's action: its pack serves these only (4on)"
-  },
-  {
-   "file": "docs/standards/product-policy-3.md",
-   "item": "#### `budget-move-limits`",
-   "services": [
-    "social-campaigns"
-   ],
-   "why": "performance-lead's action: its pack serves these only (4on)"
-  },
-  {
-   "file": "docs/standards/product-policy-3.md",
-   "item": "#### `released-paid-plan`",
-   "services": [
-    "seo-geo",
-    "social-campaigns"
-   ],
-   "why": "ppc-specialist's action: its pack serves these only (4on)"
   }
  ],
  "leftOut": [
@@ -3335,10 +3309,6 @@
    "why": "a kept record of model comparisons: data the film gate reads"
   },
   {
-   "match": "org/research-sources.json",
-   "why": "addresses the research step may read"
-  },
-  {
    "match": "org/stock-words.json",
    "why": "the one list of worn-out words the copy gates read"
   },
@@ -3403,8 +3373,8 @@
    "why": "a gate or hold of the checker, not guidance for making"
   },
   {
-   "match": "org/pack-script-gates.json",
-   "why": "which gate runs each pack script: code data"
+   "match": "org/script-gates.json",
+   "why": "which gate runs each check script: code data"
   },
   {
    "match": "org/gate.json",
@@ -3473,6 +3443,10 @@
   {
    "match": "org/service-chats.json",
    "why": "service and pack scope: the map is built from it (4on, 5di)"
+  },
+  {
+   "match": "org/service-order.json",
+   "why": "service and pack scope: the order's table of what comes first"
   },
   {
    "match": "org/packs.json",

@@ -6,25 +6,11 @@
    "What is your name, and what is the best number or email to ",
    "reach you on?"
   ],
-  "q.offer": [
-   "In one plain sentence, what do you sell and who is your ",
-   "ideal buyer?"
-  ],
-  "q.action": [
-   "When someone lands on your site, what is the single most ",
-   "important action you want them to take (book a call, buy, ",
-   "request a quote, WhatsApp you)?"
-  ],
   "q.whyUs": [
    "Why do your best customers choose you over your top two ",
    "competitors?"
   ],
   "stage.taste-references": "Brand vibe and visual taste",
-  "q.references": [
-   "Share two or three websites you love, even outside your ",
-   "industry, and tell me in a few words what you like about ",
-   "each. No sites in mind? Say: show me three directions."
-  ],
   "q.feel": [
    "If your brand walked into a room, how would it feel?"
   ],
@@ -49,27 +35,12 @@
    "Where is your traffic coming from (ads, search, social, ",
    "word of mouth)?"
   ],
-  "q.maintainer": [
-   "Who will update text, prices or blog posts after launch?"
-  ],
   "q.launch": "By what date do you need the site live?",
   "q.enquiries": [
    "Where must form enquiries arrive (which email, WhatsApp ",
    "number or system), and who answers them?"
   ],
   "stage.local-details": "Local details",
-  "dir.dark-editorial-luxury": [
-   "Dark editorial luxury: deep tones, large type, slow ",
-   "reveals."
-  ],
-  "dir.clean-swiss-tech": [
-   "Clean Swiss tech: crisp grid, plain type, one sharp ",
-   "accent."
-  ],
-  "dir.warm-minimalist": [
-   "Warm minimalist: soft light tones, space and real ",
-   "photography."
-  ],
   "q.testimonials": [
    "Has a customer said something we may show? Send their exact ",
    "words in quotation marks, then their name, then (agreed) if they ",
@@ -88,24 +59,10 @@
   "q.contact": [
    "ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟"
   ],
-  "q.offer": [
-   "في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي ",
-   "لديك؟"
-  ],
-  "q.action": [
-   "عندما يصل أحدهم إلى موقعك، ما الإجراء الأهم الذي تريده أن ",
-   "يتخذه (حجز مكالمة، الشراء، طلب عرض سعر، مراسلتك على ",
-   "WhatsApp)؟"
-  ],
   "q.whyUs": [
    "لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟"
   ],
   "stage.taste-references": "هوية العلامة والذوق البصري",
-  "q.references": [
-   "شاركنا موقعين أو ثلاثة تعجبك، حتى من خارج مجالك، وأخبرنا ",
-   "بكلمات قليلة ما يعجبك في كل منها. ولا شيء في بالك؟ قل: ",
-   "اعرض عليّ ثلاثة اتجاهات."
-  ],
   "q.feel": [
    "لو دخلت علامتك التجارية إلى غرفة، فما الانطباع الذي ",
    "ستتركه؟"
@@ -131,9 +88,6 @@
    "من أين يأتي زوّارك (إعلانات، محركات البحث، التواصل ",
    "الاجتماعي، التوصية الشفهية)؟"
   ],
-  "q.maintainer": [
-   "من سيحدّث النصوص أو الأسعار أو المقالات بعد الإطلاق؟"
-  ],
   "q.launch": [
    "في أي تاريخ تحتاج إلى أن يكون الموقع جاهزًا ومنشورًا؟"
   ],
@@ -142,17 +96,6 @@
    "WhatsApp أو نظام)، ومن يردّ عليها؟"
   ],
   "stage.local-details": "التفاصيل المحلية",
-  "dir.dark-editorial-luxury": [
-   "فخامة تحريرية داكنة: ألوان عميقة وخطوط كبيرة وانتقالات ",
-   "هادئة."
-  ],
-  "dir.clean-swiss-tech": [
-   "تقنية سويسرية نظيفة: شبكة دقيقة وخطوط بسيطة ولون مميز ",
-   "واحد."
-  ],
-  "dir.warm-minimalist": [
-   "بساطة دافئة: ألوان فاتحة ناعمة ومساحات واسعة وصور حقيقية."
-  ],
   "q.testimonials": [
    "هل قال أحد العملاء كلامًا يمكننا عرضه؟ أرسل كلماته كما قالها ",
    "بين علامتي تنصيص، ثم اسمه، ثم (وافق) إذا وافق على نشرها، ",

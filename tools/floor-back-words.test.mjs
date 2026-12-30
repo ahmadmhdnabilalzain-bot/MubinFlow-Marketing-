@@ -18,7 +18,7 @@ test('no order: taken and nothing handed in keeps its one row', async () => {
 
 test('with an order: the same, and a sweep adds no second', async () => {
   const road = await ROADS.floor();
-  const dir = path.join(process.env.MF_JOBS_ROOT, 'J1');
+  const dir = path.join(process.env.MF_JOBS_ROOT, 'internal', 'J1');
   const order = path.join(dir, 'order.json');
   fs.writeFileSync(order, '{"jobNumber":"J1"}');
   await road.hold();

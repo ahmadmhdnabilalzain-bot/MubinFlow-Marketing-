@@ -8,6 +8,7 @@
 // generation loop (4ty; held while the review is held, 4ts); `'direct'`
 // is the sanctioned proof path (tools/fal-proof.mjs) and sends the
 // shot's own prompt. Run under tsx.
+import { filmNotes } from './social-video-brief.mjs';
 import { directDoor } from './social-genfilm-mend.mjs';
 import { barSayDoor, compareBarDoor } from './film-bar-door.mjs';
 import { titlePorts } from './social-genfilm-title-ports.mjs';
@@ -41,11 +42,11 @@ export const CHECKLIST = ['docs/standards/ui-bans.md',
 const NB3 = 'google/nano-banana-3';
 
 /** The id of the order's latest answered plan call that carried the
- * pool: what a render names (LEDGER 4tz). Undefined when none. */
+ * rules: what a render names (LEDGER 4tz). Undefined when none. */
 export function planIdOf(jobsRoot, job) {
   const lines = readUsage(jobDir(jobsRoot, job));
   const hit = lines.filter((l) => l.outcome === 'ok'
-    && l.delivered === true && l.pool?.segments?.length
+    && l.delivered === true && l.rules?.version
     && /^social-/.test(l.step ?? '')).pop();
   return hit?.callId;
 }
@@ -195,7 +196,8 @@ export async function genFilmPorts(o) {
       id: `${o.job}:${kind}`, kind,
       service: 'social', madeBy: 'gateway', ...more,
       task: 'Write the full prompt '
-        + `of one ${kind}. Answer with the prompt only.\n\n${prompt}` },
+        + `of one ${kind}. Answer with the prompt only.\n\n${prompt}`
+        + filmNotes(o.brief?.videoBrief) },
     ask, { config: o.config, render: ({ plan }) => build(plan),
       folder: { job: o.job, root: o.jobsRoot } });
     if (r.held) throw new Error('review held (4ts): the film is not made');

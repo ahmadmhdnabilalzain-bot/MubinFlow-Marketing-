@@ -107,7 +107,7 @@ describe("every way it can go differently", () => {
       expect(line("branches", s).required).toBe(true);
     }
   });
-  it("two services at once: a shared line is the same line in both",
+  it("two orders together: a common line is the same line in both",
     () => {
       const [a, b] = [fields("website"), fields("organic-social")];
       const other = new Map(b.map((q) => [q.field, q.answer]));
@@ -130,7 +130,7 @@ describe("every way it can go differently", () => {
     expect(r.ok).toBe(false);
   });
   it("'you decide' is never an answer, taste or fact", () => {
-    for (const q of fields("website")) {
+    for (const q of fields("website").filter((x) => !x.free)) {
       expect(marketingLineRefusal(q, "you can decide")).toBeDefined();
     }
   });
@@ -158,6 +158,13 @@ describe("every way it can go differently", () => {
       expect(marketingLineSkipped({ ...floor(none), sector: "health" },
         line("permits"))).toBe(false);
     });
+  it("the motion closes only on one of the three", () => {
+    const q = line("motion");
+    for (const v of ["whatever looks good", "film or live 3D"]) {
+      expect(marketingLineRefusal(q, v), v).toBeDefined();
+    }
+    expect(marketingLineRefusal(q, "Live 3D, please")).toBeUndefined();
+  });
   it("a password is not kept, and the client is told", () => {
     const x = marketingScrubbed("our password is Hunter2-secret!");
     expect(x.words).toContain(MARKETING_SECRET_MARK);
@@ -191,6 +198,16 @@ describe("every way it can go differently", () => {
       [{ field: first, value: "three" }]);
     expect(r.state.floor[touched]).toBeUndefined();
     expect(marketingIntakeOpen(r.state)).toContain(touched);
+  });
+  it("and what hangs on those lines in turn", () => {
+    const floor = Object.fromEntries(["rebrand", "tradeName", "names"]
+      .map((f) => [f, { value: "one", at: AT }]));
+    const r = after(chat("website",
+      { floor: { ...floor, site: { value: "none", at: AT } } }),
+    [{ field: "rebrand", value: "a new name" }]);
+    expect(r.state.floor["tradeName"]).toBeUndefined();
+    expect(r.state.floor["names"]).toBeUndefined();
+    expect(r.state.ready).toBe(false);
   });
   it("a client who goes quiet: kept, on hold, open where it stopped",
     () => {

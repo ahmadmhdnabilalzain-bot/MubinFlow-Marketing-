@@ -92,7 +92,7 @@ async function newClientWorld(platform: string, website?: string,
     ["linkedin-page", "107655573"], ["linkedin-admin", "yes"],
     ["reddit-pixel", "yes"], ["reddit-profile", "yes"], ["x-payment", "yes"],
     ["goal", goal], ["emirate", "dubai"], ["language", "english"],
-    ["budget", "9000"], ["tier", ""]] as const) f.append(k, v);
+    ["budget", "9000"], ["tier", "start"]] as const) f.append(k, v);
   const saved = await adsFormStore(h.db, h.time.iso).save(CLIENT,
     `o-${platform}-${goal}`, marketingAdsFormFields(f));
   expect(saved).toMatchObject({ ok: true });

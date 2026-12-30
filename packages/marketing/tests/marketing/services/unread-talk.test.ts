@@ -20,7 +20,7 @@ const SEAT = "generation-specialist";
 async function intake() {
   const r = await m2aRig();
   const c = { client: CLIENT, order: ORDER, at: AT, work: {} };
-  const first = await marketingIntakeJudged(r.ports.store, { ...c,
+  const first = await marketingIntakeJudged(r.ports.store, { draft: "{}", ...c,
     enough: false, gaps: ["No photos of the shop"], words: "Photos." });
   expect(first.held).not.toBeNull();
   return { r, c };
@@ -31,7 +31,7 @@ describe.each(TIMES)("the intake talk unread %s", (_n, times) => {
   it("keeps the gate shut", async () => {
     const { r, c } = await intake();
     const s = unreadable(r.ports.store, "consult", times, "refused", "get");
-    const j = await marketingIntakeJudged(s, { ...c, ...good });
+    const j = await marketingIntakeJudged(s, { draft: "{}", ...c, ...good });
     expect(j.enough).toBe(false);
     expect(j.held).toContain("could not be read");
   });

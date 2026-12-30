@@ -5,6 +5,9 @@ import {
   ADS_PLATFORMS, ADS_TIERS,
 } from "@payroll/contract";
 import { BASE_PATH } from "../../../lib/base-path";
+import { fill } from "../../../lib/fill";
+import { kit } from "../../../server/host";
+import { loadServer } from "../../../server/load";
 import { Submit } from "../../../components/client/submit";
 import { Card, Frame } from "../../../components/signup/frame";
 import { signedWords } from "../../../server/signed-words";
@@ -23,6 +26,20 @@ const en = {
     + "ad platforms yourself; our fee is a separate amount.",
   saved: "Saved. We have your ads form.",
   error: "The form could not be saved.",
+  standing: {
+    agreed: "Monthly ad budget agreed: AED {aed}. Nothing is spent "
+      + "before you pay.",
+    notAgreed: "AED {aed} a month is not agreed yet: say yes to your "
+      + "brief in your ads chat, then pay.",
+    inForce: "Monthly ad budget in force: AED {aed} a month.",
+    higher: "The budget in force stays AED {aed}. To spend AED {typed} "
+      + "a month, say yes to your updated brief in your ads chat.",
+    waits: "Your change waits for your yes. Until you say yes to your "
+      + "updated brief in your ads chat, your ads run as you agreed "
+      + "before, at no more than AED {aed} a month.",
+    none: "No ad budget is in force yet: nothing is spent until you say "
+      + "yes to your brief in your ads chat.",
+  },
   platforms: "Where should we advertise?",
   account: "Your ad account (leave empty if you have none)",
   goal: "What do you want most?",
@@ -49,6 +66,9 @@ const en = {
     + "them here.",
   filesAdd: "Add a picture or film",
   logoAdd: "Add your logo, for YouTube",
+  filmAdd: "Add the film file your YouTube link plays",
+  filmAgain: "Please answer again whether your film file and your "
+    + "YouTube link are the same film.",
   filesSending: "Sending {name}: {pct}%",
   filesDone: "{name} is added.",
   fileFor: Object.fromEntries(Object.entries(ADS_MEDIA).map(([p, r]) =>
@@ -59,7 +79,6 @@ const en = {
   needs: Object.fromEntries(ADS_NEEDS.map((n) =>
     [n.field, { ask: n.ask, help: n.help }])),
   tier: "Package",
-  tierOpen: "Decide later",
   save: "Save my ads form",
   platform: { meta: "Facebook and Instagram", tiktok: "TikTok",
     google: "Google Search", youtube: "YouTube", snapchat: "Snapchat",
@@ -78,6 +97,20 @@ const en = {
 const ar: typeof en = appArabic("app-start-ads", en);
 const WORDS = { en, ar };
 
+const ADS_PAGE = "../../../../packages/host-prod/src/ads-form-page.ts";
+
+type Say = keyof (typeof en)["standing"];
+/** The budget as the host holds it now, never read from the address. */
+async function standing(client: string, order: string) {
+  const prod = (await kit()).prod;
+  if (!prod) return undefined;
+  const m = await loadServer<{ adsBudgetStanding(h: unknown,
+    client: string, order: string):
+    Promise<{ say: Say; aed: number; typed: number } | undefined> }>(
+    ADS_PAGE);
+  return m.adsBudgetStanding(prod, client, order);
+}
+
 type Q = { order?: string; saved?: string; error?: string; why?: string }
   & Record<string, string | string[] | undefined>;
 const box = "flex items-center gap-2 app-t-small";
@@ -89,18 +122,23 @@ const input = "app-focus rounded-app-control bg-app-sunken px-3 py-2 "
  * (typed by them, paid to the platforms) and the package, unpriced. */
 export default async function AdsForm({ searchParams }:
   { searchParams: Promise<Q> }) {
-  await requireSeat();
+  const seat = await requireSeat();
   const ready = await adsBuilders();
   const soon = (await getTranslations("me.setup"))("soon");
   const q = await searchParams;
   const w = WORDS[(await getLocale()) === "ar" ? "ar" : "en"];
   const was = (k: string) => [q[k] ?? []].flat()[0] ?? "";
   const had = (k: string, v: string) => [q[k] ?? []].flat().includes(v);
+  const at = q.saved && seat.client && q.order
+    ? await standing(seat.client, q.order) : undefined;
   return <Frame title={w.title} lead={w.lead}>
-    {q.saved ? <p role="status" className="app-t-small">{w.saved}</p>
-      : null}
+    {q.saved ? <p role="status" className="app-t-small">{w.saved}{" "}
+      {at ? fill(w.standing[at.say], { aed: at.aed, typed: at.typed })
+        : null}</p> : null}
     {q.error ? <p role="alert" dir="auto" className="app-t-small">
       {w.error} {signedWords(was("why"), was("sig"))}</p> : null}
+    {was("again") === "film" ? <p role="alert" className="app-t-small">
+      {w.filmAgain}</p> : null}
     <Card><form action={saveAdsForm} className="flex flex-col gap-5">
       <input type="hidden" name="order" value={q.order ?? ""} />
       <AdFiles base={BASE_PATH} w={w} logo={ready.has("youtube")} />
@@ -156,8 +194,9 @@ export default async function AdsForm({ searchParams }:
               defaultValue={was(n)} /></label>)}
       </fieldset>
       <label className="grid gap-1">{w.tier}
-        <select name="tier" className={input} defaultValue={was("tier")}>
-          <option value="">{w.tierOpen}</option>
+        <select name="tier" required className={input}
+          defaultValue={was("tier")}>
+          <option value="">{w.choose}</option>
           {ADS_TIERS.map((t) => <option key={t} value={t}>{w.tiers[t]}
           </option>)}</select></label>
       <Submit size="lg" block>{w.save}</Submit>

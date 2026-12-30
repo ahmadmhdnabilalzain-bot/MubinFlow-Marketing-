@@ -8,8 +8,8 @@ import { z } from "zod";
 import { MARKETING_RUNAWAY_CHARS } from "./primitives";
 
 /** The platforms that give this shape. */
-export const AD_SPEND_PLATFORMS = ["tiktok", "linkedin", "snapchat",
-  "google", "meta"] as const;
+export const AD_SPEND_PLATFORMS = ["meta", "tiktok", "google",
+  "youtube", "snapchat", "linkedin", "x", "reddit"] as const;
 
 const Count = z.number().int().nonnegative().nullable();
 

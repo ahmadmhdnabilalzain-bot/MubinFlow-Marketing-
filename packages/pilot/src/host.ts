@@ -21,7 +21,7 @@ import { openFileHost } from "@payroll/marketing-host-file";
 import { openPgHost, type SqlRunner } from "@payroll/marketing-host-pg";
 import {
   createRunner, doorSession, modelSorter, sdkAsk, sdkSession,
-  storedServices,
+  storedServices, storedAnswers,
   type ModelSession, type RunLimits,
 } from "@payroll/marketing-runner";
 import { finishRunner } from "@payroll/marketing-finish";
@@ -175,10 +175,10 @@ function build(o: PilotOptions, host: Hosted, clock: MarketingClock,
   const base = host.ports;
   const runner: MarketingRunner = { run: (client, input) =>
     createRunner({ root: o.root, limits, clock, ids: host.ids,
-      strictSearch: !o.session,
       session: o.session ? o.session(input.task)
         : doorSession(sdkSession(o.claude), { estimateUsd: 0.12 }),
       services: storedServices(base.store), talks: base.store,
+      answers: storedAnswers(base.store),
       sink: taskSink(o.folder, input.task.id) }).run(client, input) };
   const vh: ViewerHost = { secrets: base.secrets,
     adapter: host.capabilities.adapter };
@@ -230,7 +230,6 @@ function build(o: PilotOptions, host: Hosted, clock: MarketingClock,
       parallel: o.parallel ?? PILOT_PARALLEL },
     intake: { reader: r.reader, allowedExtensions: READABLE,
       maxBytes: r.limits.maxBytes,
-      readerTimeoutMs: (r.limits.maxFileSeconds + 30) * 1000,
       sorter: o.sorter ?? modelSorter(sdkAsk(undefined, o.claude)),
       screen: o.screen ?? marketingScreenFromClassifier(classifier) } });
   return { host, ports, folder: o.folder, orchestrator: svc.orchestrator,
@@ -239,6 +238,6 @@ function build(o: PilotOptions, host: Hosted, clock: MarketingClock,
     mapsSource: src.mapsSource,
     /** The platforms linked for real, to be linked again each run. */
     real: src.real, tokenFor: src.tokenFor,
-    intake: svc.intake, plan: svc.plan, queue: svc.queue,
+    intake: svc.intake, queue: svc.queue,
     switches: svc.switches, close: () => host.close() };
 }

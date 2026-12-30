@@ -4,7 +4,6 @@
 // The page checks who may write before a word is kept.
 import { marketingChatKey,
   type MarketingIntakeService } from "@payroll/contract";
-import { tooLong } from "@payroll/marketing-client-api/limits";
 import { marketingSceneStateStore } from "@payroll/marketing/marketing";
 import { answeredIn, recordTurns, runChat } from "./chat";
 import type {
@@ -67,8 +66,16 @@ async function drop(k: HostKit, client: string, talk: string,
  * own copy; the first copy then goes. */
 async function upload(client: string, talk: string, text: string,
   files: Files, step: (s: Step) => void,
-  wanted: Wanted): Promise<DeskSaid> {
+  wanted: Wanted, by: string): Promise<DeskSaid> {
   const k: HostKit = await kit();
+  const n = talkName(talk);
+  // an order's own chat reads words, not files: the words go to it with
+  // the files' names, and the files stay kept for our team
+  if (n.kind !== "intake") {
+    const sent = `[files sent: ${files.map((f) => f.name).join(", ")}]`;
+    return orderChat(guardedKit(k, wanted), seatOf(client, by), n,
+      [text, sent].filter(Boolean).join("\n"), false);
+  }
   const read = [];
   for (const f of files) {
     const r = await k.ports.files.read(client, f.ref);
@@ -93,8 +100,6 @@ export async function deskEngine(): Promise<DeskEngine> {
     start: (client, talk, order, step, wanted) => runChat({ kind: "start",
       client, order, service: talk }, step, wanted),
     reply: async (client, talk, text, step, by, wanted) => {
-      if (tooLong(text, "chat")) return { ok: false, code: "too-long",
-        message: "shorten the words and send them again" };
       const n = talkName(talk);
       return n.kind === "intake"
         ? runChat({ kind: "reply", client, text, service: talk }, step,
