@@ -53,7 +53,8 @@ or in the files below.
   stops 10 roads, known host, talk table 60 kinds, 23 agents, ads silent.
   Running on the new head: social and search tables, logo, one social,
   search and ads seat silent, website silent then back with nobody acting.
-- Next for step 2: take in E, C and the noes; freeze; the pull request and its whole check;
+- Next for step 2: take in E, C and the noes; freeze; the pull request and its
+  whole check;
   the merge; the whole proof on main.
 - Task 3: joined on `claude/w-fourth-joined`; six area branches
   `claude/w-fourth-1` to `-6` are joined into it by the lead. Types clean;
