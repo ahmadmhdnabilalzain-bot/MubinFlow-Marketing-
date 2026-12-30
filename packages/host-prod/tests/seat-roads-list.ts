@@ -46,8 +46,8 @@ export const SEAT_ROADS: Record<string, Road> = {
     "ads click cap"] },
   "host-prod/src/ads-edit.ts": { walks: ["ads reader panel"] },
   "host-prod/src/chat-talk-clock.ts": { walks: [],
-    notWalked: "settles chat talks with seats handed in (w.chat); no code "
-      + "under src hands any in " },
+    notWalked: "walked on its own in seat-chat-clock.test.ts: it asks "
+      + "the tools' own claude" },
   "host-prod/src/gate.ts": { walks: ["release gate readers"] },
   "host-prod/src/gate-seat.ts": { walks: ["release gate readers"] },
   "host-prod/src/gate-talks-step.ts": { walks: [
@@ -70,17 +70,14 @@ export const SEAT_ROADS: Record<string, Road> = {
   "host-prod/src/worker.ts": { walks: [
     "consent reader, the worker's"] },
   "host-prod/src/logo-host.ts": { walks: [],
-    notWalked: "a whole order's own flow under tools/lib, which names its "
-      + "own order file and job; walked by the tools' tests, not "
-      + "through the door here " },
+    notWalked: "walked on its own in seat-order-flows.test.ts, the "
+      + "logo order" },
   "host-prod/src/runner-orders.ts": { walks: [],
-    notWalked: "a whole order's own flow under tools/lib, which names its "
-      + "own order file and job; walked by the tools' tests, not "
-      + "through the door here " },
+    notWalked: "walked on its own in seat-order-flows.test.ts, the "
+      + "website order" },
   "host-prod/src/website-makers.ts": { walks: [],
-    notWalked: "a whole order's own flow under tools/lib, which names its "
-      + "own order file and job; walked by the tools' tests, not "
-      + "through the door here " },
+    notWalked: "walked on its own in seat-order-flows.test.ts, the "
+      + "website order" },
   "worker-service/src/ads-asks.ts": { walks: [],
     notWalked: "no model call of its own: its askOf is the record of what "
       + "was asked " },
