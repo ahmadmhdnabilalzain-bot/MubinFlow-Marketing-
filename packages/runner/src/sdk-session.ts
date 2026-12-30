@@ -9,6 +9,7 @@ import path from "node:path";
 import {
   query, type Options, type SDKUserMessage,
 } from "@anthropic-ai/claude-agent-sdk";
+import { toolGuard } from "./quiet";
 import { heardFrom, isSilence }
   from "../../../tools/lib/seat-silence.mjs";
 import { onStop, turnBeat } from "../../../tools/lib/turn-stop.mjs";
@@ -211,13 +212,14 @@ export function sdkSession(exe?: string,
   extraEnv: Record<string, string> = {}): ModelSession {
   return { async run(r: SessionRequest): Promise<SessionEnd> {
     pinned(r.model);
+    const own = { ...r, dispatch: toolGuard(r.dispatch, r.limits) };
     const seen: string[] = [];
     const f = new Follow(r, seen);
     const home = mkdtempSync(path.join(tmpdir(), "runner-home-"));
     const env = cleanEnv(process.env, { HOME: home,
       CLAUDE_CONFIG_DIR: home, ...CACHE_ENV, ...extraEnv,
       ...PIN_ENV });
-    const o = options(r, seen);
+    const o = options(own, seen);
     const q = query({ prompt: promptOf(r), options: {
       ...o, env,
       ...(exe ? { pathToClaudeCodeExecutable: exe } : {}),
