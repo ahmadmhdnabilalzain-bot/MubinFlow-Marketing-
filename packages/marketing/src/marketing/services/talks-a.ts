@@ -18,7 +18,6 @@ import {
 import {
   marketingOk, marketingRefuse, type MarketingStore, type MarketingStoreOps,
 } from "../ports";
-import { marketingFitTodo } from "./orchestrator-todo";
 import { marketingTalkFollow } from "./talks";
 import { marketingHandOverTalkId } from "./talk-ids";
 import { marketingPickDoc } from "./doc-pick";
@@ -122,9 +121,10 @@ export async function marketingHandOverTodo(ops: MarketingStoreOps,
   if (used.length === 0) return task.todo;
   const list = used.map((u) => `${name(u.ref)} (talk "${
     talkId(task, u.doc)}")`).join(", ");
-  return marketingFitTodo("Your hand-in carries `used`: your own sentence "
+  return "Your hand-in carries `used`: your own sentence "
     + `for each of ${list}, on what you took from it, or \`wrong\` true `
-    + "and what is wrong, which goes to its maker. ", task.todo);
+    + "and what is wrong, which goes to its maker. "
+      + task.todo;
 }
 
 /** The run's task as stored; `none` for a run that holds no task, which

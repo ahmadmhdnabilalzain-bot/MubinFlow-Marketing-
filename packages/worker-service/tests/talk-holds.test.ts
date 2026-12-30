@@ -62,13 +62,12 @@ describe("what no door files a row for", () => {
       { client: r.client, key: "piece/client-brief", kind: "stage" });
     await records.put("client-message", `${r.client}/n2`,
       { client: r.client, key: "piece/client-brief", kind: "delay" });
-    await s.create(r.client, "held-payment", { client: r.client,
+    const paid = await s.create(r.client, "held-payment", { client: r.client,
       id: "00000000-0000-4000-8000-000000000001",
       period: "2026-12-01-31d", at: AT, cardRef: "card_demo_1",
       amount: "1.00", signer: { userId: "u-owner-1", name: "Sam Owner",
-        role: "client-owner" }, plan: { budgets: { contentCreating:
-        "1.00", boostingAndOthers: "0.00" }, standingReleases: [],
-        documents: [{ artifact: "client-brief", version: 1 }] } });
+        role: "client-owner" } });
+    expect(paid.ok, "the money record is kept").toBe(true);
     const step = () => talkHoldsStep(r.ports as never, records, r.client,
       "2026-12-06", AT, { steps: [{ artifact: "client-brief",
         version: 1, kind: "release", by: "account-manager" } as never] });
