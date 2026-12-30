@@ -23,3 +23,7 @@ Also kept: asset-pipe fracture (a website effect script imports it),
 pack and exports, vector-kit, asset-pipe (the rest), cursor comparison runs,
 the logo, interface and template comparison runs.
 # Said plainly: rival matrix rows lose the files that were their proof.
+
+Kept after the rehearsal, against the lines above: the parts of these
+groups that a ledger rule, a register row or a live test stands on
+(kept-as-proof.txt). Deleting them needs that rule or row settled.

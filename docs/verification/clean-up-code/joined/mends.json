@@ -136,9 +136,12 @@
     {
       "file": "tools/lib/order-call-sites.mjs",
       "find": [
-        "  ...['cursors-beat', 'effects-beat', 'interface-beat', 'logo-beat',\n",
-        "    'mockup-beat', 'pack-beat', 'shaders-beat', 'templates-beat',\n",
-        "    'props-judge', 'scenes-judge', 'effects-imagery-judge'].map"
+        "  ...['cursors-beat', 'effects-beat', ",
+        "'interface-beat', 'logo-beat',\n",
+        "    'mockup-beat', 'pack-beat', 'shaders-beat', ",
+        "'templates-beat',\n",
+        "    'props-judge', 'scenes-judge', ",
+        "'effects-imagery-judge'].map"
       ],
       "replace": [
         "  ...['effects-beat', 'interface-beat', 'templates-beat',\n",
