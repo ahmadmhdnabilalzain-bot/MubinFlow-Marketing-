@@ -23,7 +23,11 @@ async function payOrder(p: Pilot, d: Decisions, fils: number,
   if (!period || !owner) return { ok: false, why: "no period or no owner" };
   const id = `${d.client}-${d.period}`;
   const session = `practice-page-${id}`;
-  const w = await p.ports.store.create(d.client, "signup-order", {
+  const book = storeBook(p.ports.store, p.host.capabilities.billing);
+  const had = await book.order(d.client, id);
+  if (had?.state === "paid") return { ok: true };
+  // the door's own save records what the page was made for
+  if (!had) await book.saveOrder({
     id, client: d.client, period, tier: "standard",
     service: "organic-social",
     lines: [{ kind: "service", description: "Practice plan", quantity: 1,
@@ -31,9 +35,6 @@ async function payOrder(p: Pilot, d: Decisions, fils: number,
     netFils: fils, grossFils: fils, state: "awaiting-payment", session,
     briefYes: { at, by: owner.userId, hash: "0".repeat(64) },
     notices: [], createdAt: at });
-  if (!w.ok && w.code !== "exists") throw new Error(w.message);
-  const book = storeBook(p.ports.store, p.host.capabilities.billing);
-  if ((await book.order(d.client, id))?.state === "paid") return { ok: true };
   const done = await applyPayEvent({ book, pay: scriptedPay().port,
     supplier: supplierOf(process.env), now: () => new Date(at) },
   { id: `practice-${d.period}`, kind: "paid", session, client: d.client,
