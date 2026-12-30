@@ -1442,6 +1442,12 @@
   "org/old-ways.json": [
    ["guard","\"tools/no-email-marketing.test.mjs\""]
   ],
+  "org/owner-noes/week-work.json": [
+   ["owner","\"test\": \"planted: a sixth serv","ice or route\""],
+   ["owner","\"words\": [\"We dont do email market","ing\"],"],
+   ["owner","\"file\": \"tools/lib/no-email-marketing.mj","s\","],
+   ["owner","\"file\": \"tools/no-email-marketing.test.mj","s\","]
+  ],
   "org/owner-noes/client.json": [
    ["owner","\"We dont have that service: email market","ing campaigns\""],
    ["owner","\"file\": \"tools/lib/no-email-marketing.mj","s\","],
