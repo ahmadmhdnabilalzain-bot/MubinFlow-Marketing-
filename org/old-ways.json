@@ -368,12 +368,6 @@
                     }
           },
           {
-           "id": "5do",
-           "order": "5do",
-           "old": "old trials, their logs, pictures and his website order",
-           "held": ["tools/gone-by-owner.test.mjs"]
-          },
-          {
            "id": "5dp-short",
            "order": "5dp",
            "old": "words between agents asked to be short",
@@ -725,6 +719,119 @@
                     "tools/old-ways.test.mjs",
                     "tools/ledger-replaced.test.mjs"
                    ]
-          }
-         ]
+          },
+  {
+   "id": "5ds",
+   "order": "5ds",
+   "old": "the checklist of his orders",
+   "nothing": "an order of work: a checklist, kept and proved"},
+  {
+   "id": "5dt",
+   "order": "5dt",
+   "old": "the old knowledge pool read by an agent or a step",
+   "held": [
+    "tools/old-pool-cut.test.mjs",
+    "tools/old-pool-roads.test.mjs"]},
+  {
+   "id": "5du",
+   "order": "5du",
+   "old": "his paper on the positions",
+   "nothing": "an order of work: compare before any line goes in"},
+  {
+   "id": "5dv",
+   "order": "5dv",
+   "old": "an intake that never asks for examples, or drops one",
+   "held": [
+    "tools/client-examples-steps.test.mjs",
+    "packages/marketing/tests/marketing/services/intake-every-line.test.ts"]},
+  {
+   "id": "5dw",
+   "order": "5dw",
+   "old": "work that starts before the order is paid",
+   "held": [
+    "apps/web/tests/before-payment.test.ts",
+    "packages/host-prod/tests/unpaid-doors.test.ts"]},
+  {
+   "id": "5dx",
+   "order": "5dx",
+   "old": "cost figures",
+   "nothing": "an order of work: no cost work until he asks"},
+  {
+   "id": "5dy",
+   "order": "5dy",
+   "old": "the guides of the tools",
+   "nothing": "kept and moved later, none removed"},
+  {
+   "id": "5dz",
+   "order": "5dz",
+   "old": "the site study and the pool",
+   "nothing": "an order of work: later, after the five tasks"},
+  {
+   "id": "5ea",
+   "order": "5ea",
+   "old": "merge 2",
+   "nothing": "an order of work: it lands in two steps"},
+  {
+   "id": "5eb",
+   "order": "5eb",
+   "old": "the weekly allowance",
+   "nothing": "an order of work: no worker waits; ended by 5eh"},
+  {
+   "id": "5ec",
+   "order": "5ec",
+   "old": "the older paused work",
+   "nothing": "an order of work: it stays shut"},
+  {
+   "id": "5ed",
+   "order": "5ed",
+   "old": "workers of later steps",
+   "nothing": "an order of work: they stop; ended by 5eg"},
+  {
+   "id": "5ee",
+   "order": "5ee",
+   "old": "the clean-up",
+   "nothing": "an order of work: its reach; the clean-up does the removing"},
+  {
+   "id": "5ef",
+   "order": "5ef",
+   "old": "step 2",
+   "nothing": "an order of work: finish it, start nothing new"},
+  {
+   "id": "5eg",
+   "order": "5eg",
+   "old": "the five tasks",
+   "nothing": "an order of work: each confirmed before anything is added"},
+  {
+   "id": "5eh",
+   "order": "5eh",
+   "old": "the sub-sessions",
+   "nothing": "an order of work: wrap up; lifted by 5em"},
+  {
+   "id": "5ei",
+   "order": "5ei",
+   "old": "a client host that we connect to ourselves",
+   "held": [
+    "tools/flow-agent-code.test.mjs",
+    "packages/marketing/tests/marketing/zip-guide.test.ts"]},
+  {
+   "id": "5ej",
+   "order": "5ej",
+   "old": "step 2 and the hand-over",
+   "nothing": "an order of work: finish, hand over, stop"},
+  {
+   "id": "5ek",
+   "order": "5ek",
+   "old": "step 2 left open",
+   "nothing": "an order of work: save the state for the next account"},
+  {
+   "id": "5el",
+   "order": "5el",
+   "old": "the new lead",
+   "nothing": "an order of work: go on from the saved state"},
+  {
+   "id": "5em",
+   "order": "5em",
+   "old": "finished sub-sessions",
+   "nothing": "an order of work: archive them, open what is needed"}
+ ]
 }
