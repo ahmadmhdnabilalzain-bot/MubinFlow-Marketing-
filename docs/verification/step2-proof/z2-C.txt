@@ -1,0 +1,13 @@
+Proof of step 2, worker C. Version 0ba5f9887d, clean work tree.
+30 December 2026, times UTC. No model call, no paid call.
+
+PART 1  talk-table (by the proof runner, --only talk-table)
+  node tools/lead/prove.mjs 0ba5f9887d --jobs 2 --only talk-table
+  PASS, 60 kinds, no fault listed, 428 s (ended about 08:17).
+
+PART 2  extra list
+  23 agents and no removed seat named:
+    node tools/tmp.mjs --tsx node --test tools/org-23.test.mjs
+    7 of 7 pass, 56 s.
+  cd packages/marketing && npx vitest run org-23-walk
+    3 of 3 pass.
