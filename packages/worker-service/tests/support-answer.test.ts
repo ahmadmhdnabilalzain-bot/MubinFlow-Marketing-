@@ -15,6 +15,9 @@ import { claudeSeatDrafter, readDraft, SUPPORT_SYSTEM } from
   "../src/support-draft";
 import { addClient, fakeJobs, open } from "./kit";
 
+// a client who has bought nothing
+const bare = { list: async () => ({ ok: true, records: [] }) } as never;
+
 describe("support answers by the clock", () => {
   it("a tick answers an open entry and records the job state",
     async () => {
@@ -117,19 +120,20 @@ describe("the seat's drafter names a refusal for cost", () => {
     writeFileSync(path.join(root, "tools/claude-seat.mjs"), script);
     return root;
   };
-  const ask = { seat: "managing-director", round: 1, matter: "money-scope",
+  const ask = { client: "demo-bakery", seat: "managing-director",
+    round: 1, matter: "money-scope",
     topic: "payment", lang: "en" as const, email: "a@placeholder.example",
     message: "hello" };
   it("says over-cap when the gateway refused the reply for its spend",
     async () => {
       const root = rootWith('console.error("seat spend refused: this call '
         + 'may cost up to USD 0.40; the cap is USD 0.25");process.exit(1)');
-      const d = await claudeSeatDrafter(root, root)(ask);
+      const d = await claudeSeatDrafter(root, root, bare)(ask);
       expect(d).toMatchObject({ ok: false, code: "over-cap" });
     });
   it("says nothing special for any other failure", async () => {
     const root = rootWith('console.error("boom");process.exit(1)');
-    const d = await claudeSeatDrafter(root, root)(ask);
+    const d = await claudeSeatDrafter(root, root, bare)(ask);
     expect(d.ok).toBe(false);
     expect("code" in d).toBe(false);
   });

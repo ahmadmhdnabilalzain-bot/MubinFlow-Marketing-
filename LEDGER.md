@@ -5879,3 +5879,8 @@ The owner's words are in
   Rule: finished and checked sub-sessions are archived; as many workers as
   the work needs are opened; all five tasks are finished one after the other,
   each with its proof, without waiting for a new word in between.
+- **5en** (2026-12-30) Owner, at 11:30 UTC: "you don't need to update the
+  [handover] every half an hour. You can do it every 2 hours for now." It
+  replaces the 30 minutes of 4uw and 4zr; what an update holds stays.
+  Rule: while work runs, HANDOVER.md is brought up to date and pushed at
+  least every 2 hours; the check fails past 2 hours.

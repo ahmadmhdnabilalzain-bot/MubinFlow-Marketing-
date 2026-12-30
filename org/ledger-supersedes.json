@@ -1757,6 +1757,24 @@
     "higher standard holds, in visuals above all; his own decisions stand,",
     "and no no of his is loosened by it (5bc)."
    ]
+  },
+  "4uw": {
+   "by": [
+    "5en"
+   ],
+   "gone": [
+    "(every|than) 30\\s+minutes"
+   ],
+   "why": "the handover is updated every 2 hours"
+  },
+  "4zr": {
+   "by": [
+    "5en"
+   ],
+   "gone": [
+    "(every|than) 30\\s+minutes"
+   ],
+   "why": "the handover is updated every 2 hours"
   }
  },
  "noRule": {

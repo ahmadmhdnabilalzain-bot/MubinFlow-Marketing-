@@ -23,7 +23,8 @@ export type SupportHookOptions = {
 export function supportHook(host: { ports: { store: MarketingStore;
     notify?: MarketingNotify } },
   o: SupportHookOptions): (at: string) => Promise<unknown> {
-  const draft = o.draft ?? claudeSeatDrafter(o.root, o.jobs);
+  const draft = o.draft ?? claudeSeatDrafter(o.root, o.jobs,
+    host.ports.store);
   const days = Number(process.env["MARKETING_OWNER_REPLY_DAYS"]) || 0;
   return async (at) => {
     const env = { store: host.ports.store, now: () => at,

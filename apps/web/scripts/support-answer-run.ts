@@ -11,7 +11,7 @@ import { kit } from "../src/server/host";
 const root = path.resolve(import.meta.dirname, "../../..");
 const jobs = process.env["MF_JOBS_ROOT"]!;
 const k = await kit();
-const draft = claudeSeatDrafter(root, jobs);
+const draft = claudeSeatDrafter(root, jobs, k.ports.store);
 const logged: string[] = [];
 const r = await marketingAnswerSupport({ store: k.ports.store,
   now: () => new Date().toISOString() }, async (a) => {
