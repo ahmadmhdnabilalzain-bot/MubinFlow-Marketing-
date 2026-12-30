@@ -47,7 +47,6 @@ export function marketingIntake(
     maxFullText: options.maxFullText ?? Number.POSITIVE_INFINITY,
     partChars: Math.max(options.partChars ?? 4000, 100),
     maxJudgeChars: options.maxJudgeChars ?? Number.POSITIVE_INFINITY,
-    readerTimeoutMs: options.readerTimeoutMs ?? 30_000,
     tableTimeoutMs: options.tableTimeoutMs ?? 30_000,
     ...(options.sorter ? { sorter: options.sorter } : {}),
     ...(options.screen ? { screen: options.screen } : {}) };
