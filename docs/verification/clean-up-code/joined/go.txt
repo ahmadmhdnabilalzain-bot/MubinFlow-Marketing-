@@ -71,6 +71,7 @@ packages/asset-pipe/src/fetch.ts
 packages/asset-pipe/src/licences.ts
 packages/asset-pipe/src/paid.ts
 packages/asset-pipe/src/zip.ts
+packages/audio-check/py/requirements.txt
 packages/audio-check/py/separate.py
 packages/audio-check/py/test_separate.py
 packages/audio-check/src/separate.ts

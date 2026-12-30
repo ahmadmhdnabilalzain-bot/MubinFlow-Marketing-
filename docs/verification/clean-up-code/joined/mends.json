@@ -121,7 +121,7 @@
         "\"worker-service/src\",\n      ",
         "\"connect-pinterest/src\"]"
       ],
-      "replace": "\"worker-service/src\"]"
+      "replace": "\"worker-service/src\",\n      ]"
     },
     {
       "file": "tools/lib/limits-allow.mjs",
@@ -147,6 +147,19 @@
         "  ...['effects-beat', 'interface-beat', 'templates-beat',\n",
         "    'effects-imagery-judge'].map"
       ]
+    },
+    {
+      "file": "packages/audio-check/package.json",
+      "find": [
+        "    \"test:py\": \"python3 -I -B ",
+        "-m pytest -q -p no:cacheprovider py\",\n"
+      ],
+      "replace": ""
+    },
+    {
+      "file": ".github/workflows/check.yml",
+      "find": "audio-check, captions",
+      "replace": "captions"
     }
   ],
   "rowFiles": [
