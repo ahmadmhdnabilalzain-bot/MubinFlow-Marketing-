@@ -27,3 +27,18 @@ PART 4  opened by the client (a rig of this worker, not committed:
   host keeps app tokens in memory). Social zip was clicked in the
   chat thread and saved. Its bytes are a 15-byte stand-in.
   One finding told to the lead by message.
+  node --test tools/lift-walk.test.mjs, alone: 5 of 5, 348 s.
+  TALK_CLOCK=1 on the seven tools/talk-*silent*.test.mjs:
+    90 of 90 pass, 25 s.
+
+PART 5  tools/lines-scan.mjs (rig files of d1fa8e49e3 on the version)
+  Five modes, each exit 0. Delay lines per mode and service: at most
+  2; the healthy social run has none.
+
+AFTER THE MEND, lead's head 4a1a7b41fc, real chat page, EN and AR
+(the rig above plus a website delivery; screenshots kept here)
+  content card "Download your files", website card "Download your
+  website", both 200 and a zip; logo: its own page and the orders
+  page, 200. 7 of 7 steps pass.
+  In Arabic the website button is Arabic; the content button is
+  English, its key being on the held Arabic list.
