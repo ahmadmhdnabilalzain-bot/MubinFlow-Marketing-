@@ -5,6 +5,7 @@
 // packs, open public pages, and must submit its answer with one tool.
 // Nothing is scripted here beyond how the answer is handed back.
 import { replyBox } from "./reply-tool";
+import { endFault } from "../../../tools/lib/seat-silence.mjs";
 import { fiveServicesRule } from "./five-services";
 import { z } from "zod";
 import {
@@ -217,6 +218,9 @@ async function one<T>(cfg: IntakeAgentsConfig, stats: IntakeAgentStats,
       turns: end.turns, ...end.usage });
     for (const f of packs.filesRead()) stats.packFilesRead.add(f);
     for (const f of know.filesHit()) stats.knowledgeHits.add(f);
+    // a seat not reached is thrown on with its mark: no failed try
+    const fault = reply.value() === undefined ? endFault(end) : null;
+    if (fault) throw fault;
     // words a check refused are not handed on
     if (reply.speaks && end.reason === "error") {
       stats.failed += 1;

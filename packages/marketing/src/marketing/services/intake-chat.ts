@@ -11,6 +11,9 @@ const UPLOADS_HELD = 40;
 import { marketingHolding } from "./chat-once";
 import { marketingLogoHoldsOf } from "./intake-logo";
 import { marketingCardRefusal } from "./card-words";
+import { marketingChatHeard } from "./chat-silence";
+import { marketingKeepFile, marketingUnreadNote }
+  from "./intake-chat-file";
 import {
   MarketingIntakeChatState, marketingChatRef, marketingChatSplit,
   type MarketingIntakeService, type MarketingIntakeUpload,
@@ -133,14 +136,15 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       }
       const ups: MarketingIntakeUpload[] = [];
       d.step?.("reading-files");
+      let fault: unknown;
       for (const f of files) {
-        const up = await keepFile(d, client, f, at, held.record,
-          field);
+        const up = await marketingKeepFile(d, f, at, held.record, field);
         if (!up.ok) return up;
         ups.push(up.upload);
+        fault ??= up.fault;
       }
       const notes = ups.map((u) => `[the client uploaded ${u.name}: ${
-        u.read ? u.summary : unreadNote(u.name)}]`);
+        u.read ? u.summary : marketingUnreadNote(u)}]`);
       const safe = marketingScrubbed(words);
       const texts = [...marketingWordParts(safe.words),
         ...marketingPackNotes(notes)];
@@ -149,13 +153,20 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       return advance({ ...st, uploads: [...st.uploads, ...ups],
         turns: [...st.turns, ...marketingHolding(texts.map((text) =>
           ({ from: "client" as const, text, at })), d.saying?.())] }, st,
-      safe.seen);
+      safe.seen, fault);
     },
-    /** The agent tries again after it was refused. */
+    /** The agent tries again after it was refused or gave no answer,
+     * while the chat is open; a chat that is over closes its row. */
     async resume(client: string) {
-      const held = await load(client);
-      if (!held.ok) return marketingChatUnheld(held);
-      return advance(held.record, held.record);
+      const held = await open(client);
+      if (held.ok) return advance(held.record, held.record);
+      const was = await load(client);
+      const at = await stamp(d.ports);
+      if (was.ok && at) {
+        await marketingChatHeard(d.ports.store, was.record.client,
+          `intake/${was.record.service}`, was.record.silences, at);
+      }
+      return held;
     },
     state: (client: string) => load(client),
     /** The client confirms the list: one click on Approve (`click`),
@@ -272,65 +283,8 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
 export const MARKETING_NO_LIST_SHOWN = { noList: true } as const;
 export type MarketingShownList = string | typeof MARKETING_NO_LIST_SHOWN;
 
-/** A film is far larger than a logo (4wj): it is kept as one. */
-const FILM = /^(mp4|mov|m4v|webm)$/;
-
-const unreadNote = (name: string) =>
-  FILM.test(name.split(".").pop()!.toLowerCase())
-    ? "a film; you see none of its frames: ask for screenshots"
-    : "it could not be read";
-
-async function keepFile(d: MarketingIntakeChatDeps, client: string,
-  f: { name: string; bytes: Uint8Array }, at: string,
-  st: MarketingIntakeChatState, field?: MarketingIntakeUpload["field"]) {
-  const name = marketingChatClean(f.name) || "file";
-  const ext = (/\.([a-z0-9]{1,8})$/i.exec(name)?.[1] ?? "").toLowerCase();
-  const r = d.reader ? await d.reader({ client, bytes: f.bytes,
-    extension: ext,
-    purpose: "other" }).catch(() => null) : null;
-  if (r?.ok && marketingScrubbed(r.text).seen) {
-    return marketingRefuse("upload-refused", `${name} holds a password or `
-      + "secret, so it was not kept. Take it out and send it again.");
-  }
-  const put = await d.ports.files.put(client, {
-    purpose: FILM.test(ext) ? "media" : "other", bytes: f.bytes,
-    ...(ext ? { extension: ext } : {}) });
-  if (!put.ok) return marketingRefuse("upload-refused", put.message);
-  const look = d.looker && PICTURE.test(ext)
-    ? await d.looker({ client, service: st.service,
-      bytes: f.bytes, extension: ext, name,
-      needs: st.needs ?? [] }).catch(() => null) : null;
-  // the whole document becomes a fact sheet in the profile (4zq); a
-  // rival's logo is not a fact about the client
-  if (!field) {
-    await d.profile?.file?.(client, { name, bytes: f.bytes, ref: put.ref,
-      text: r?.ok ? r.text : "", order: st.order, service: st.service,
-      product: st.product });
-  }
-  const saw = look ? `${look.shows}${look.own ? "" : "; NOT the client's"}${
-    look.sharp ? "" : "; NOT sharp or large enough"}${look.privateData
-    ? "; SHOWS PRIVATE DATA" : ""}` : "";
-  const upload: MarketingIntakeUpload = { name, ref: put.ref,
-    read: r?.ok === true || look !== null, at,
-    summary: r?.ok ? summaryOf(r.text) : summaryOf(saw),
-    ...(field ? { field } : {}), ...(look ? { look } : {}) };
-  return marketingOk({ upload });
-}
-
-const PICTURE = /^(png|jpe?g|webp)$/;
-
-/** The contract's ceilings of a reason and of an upload's summary. */
+/** The contract's ceiling of a reason. */
 const REASON_HELD = 500;
-const SUMMARY_HELD = 1000;
-const IN_FILE = " [the rest is in the file]";
-
-/** The start of a read file, saying so where there is more. The file
- * itself is kept whole. */
-function summaryOf(text: string): string {
-  const [first = "", ...rest] = marketingWordParts(text,
-    SUMMARY_HELD - IN_FILE.length);
-  return rest.length === 0 ? first : `${first}${IN_FILE}`;
-}
 
 /** The chat service. */
 export type MarketingIntakeChat = ReturnType<typeof marketingIntakeChat>;

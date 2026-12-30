@@ -66,6 +66,10 @@ import {
 } from "./intake-chat-watch";
 import { marketingHeldLine } from "./intake-held-line";
 import { marketingStoredOnce } from "./chat-once";
+import {
+  marketingChatHeard, marketingChatSilent, marketingNoTry,
+} from "./chat-silence";
+import { marketingWaitingRead } from "./intake-chat-file";
 import { marketingWatched } from "./intake-watch-talk";
 
 type State = MarketingIntakeChatState;
@@ -80,6 +84,8 @@ type Run = { was: State; cur: State; notice: string | undefined;
   refused: number;
   /** The consent field was asked for once more. */
   consentAsked?: boolean;
+  /** A seat gave no answer: the turn is no try (chat-silence.ts). */
+  fault?: unknown;
   /** The watch, already reading beside the final review. */
   reading?: Promise<MarketingWatchVerdict | Error> | undefined };
 type Go = "again" | "stop" | "refuse" | "on";
@@ -166,13 +172,13 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
       v = await ask();
       if (mute()) return { error: "the reviewer gave no words" };
     }
-    if (v instanceof Error) return { error: v.message };
+    if (v instanceof Error) return { error: v.message, fault: v };
     // the reviewer's verdict moves its talk with the onboarding agent
     const j = await marketingIntakeJudged(d.ports.store, { ...talk,
       enough: v.enough, gaps: v.gaps, words: v.words, made: words, work },
     d.ruler)
       .catch(asError);
-    if (j instanceof Error) return { error: j.message };
+    if (j instanceof Error) return { error: j.message, fault: j };
     const r: MarketingIntakeReview = { enough: j.enough,
       gaps: v.gaps.map((g) => marketingChatClean(g)).filter(Boolean),
       later: (v.later ?? []).map((g) => marketingChatClean(g))
@@ -294,6 +300,7 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
       return "again";
     }
     if ("error" in v) { r.notice = `the reviewer failed: ${v.error}`;
+      if (marketingNoTry(v.fault)) r.fault = v.fault;
       return "stop"; }
     r.cur = v.state;
     if (!r.cur.ready) { r.notice = `the reviewer says not enough: ${
@@ -324,6 +331,7 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
       .map((x) => (answers?.length ? { ...x, answers } : x));
     const next = { ...r.cur, turns: [...kept, ...said] };
     delete (next as { notice?: string }).notice;
+    delete (next as { silences?: number }).silences;
     if (r.sa && r.sa !== before) {
       const w = await d.social!.write(r.cur.client, r.cur.order, r.sa);
       if (!w.ok) return marketingRefuse("store-failed", w.message);
@@ -332,9 +340,15 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     await marketingProfileRemember(d.profile, next,
       t.remember?.map((x) => marketingScrubbed(x).words));
     const kept2 = await keep(product ? { ...next, product } : next, base);
-    if (kept2.ok) await marketingAsked(d, next, t.asks, told2, at);
+    if (kept2.ok) {
+      await heard(r, at);
+      await marketingAsked(d, next, t.asks, told2, at);
+    }
     return kept2;
   }
+
+  const heard = (r: Run, at: string) => marketingChatHeard(d.ports.store,
+    r.cur.client, `intake/${r.cur.service}`, r.was.silences, at);
 
   const ask = (r: Run, t: Turn, st: State) => d.watch!.read(
     marketingWatchInput(st, t.say, r.refused > 0, sourcesOf(st, r.form)))
@@ -345,8 +359,10 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     Promise<Go | "safe"> {
     if (!d.watch) return "on";
     // read beside the review, on the guess that it says yes
-    return marketingWatched(d.ports.store, r, await (r.reading
-      && r.cur.ready ? r.reading : ask(r, t, r.cur)), t.say, at);
+    const v = await (r.reading && r.cur.ready ? r.reading
+      : ask(r, t, r.cur));
+    if (v instanceof Error && marketingNoTry(v)) r.fault = v;
+    return marketingWatched(d.ports.store, r, v, t.say, at);
   }
 
   /** The honest line instead of the reply; kept and told. */
@@ -359,15 +375,36 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
       return marketingRefuse("store-failed",
         "no one could be told of this chat; the message is tried again");
     }
-    return keep(st, base);
+    const { silences: _s, ...told } = st;
+    const kept = await keep(told, base);
+    if (kept.ok) await heard(r, at);
+    return kept;
+  }
+
+  /** The honest line under the client's last words, where none is. */
+  const heldTurns = (st: State, at: string | null) => {
+    const last = st.turns.at(-1);
+    return at && last?.from === "client" ? marketingWordTurns(
+      "agent" as const, marketingHeldLine(last.text), at) : [];
+  };
+
+  /** A seat gave no answer: the words and files stay, no try is counted
+   * and the agent is told nothing of it (chat-silence.ts). */
+  async function quiet(r: Run, base: State | null) {
+    const at = await stamp(d.ports);
+    if (!at) return marketingRefuse("no-clock", "no clock");
+    const s = await marketingChatSilent(d.ports.store, r.cur.client,
+      `intake/${r.cur.service}`, r.was.silences, r.fault, at);
+    const held: State = { ...r.cur, ready: false, silences: s.silences,
+      turns: [...r.cur.turns, ...heldTurns(r.cur, at)] };
+    const w = await save(held, base);
+    return w.ok ? s.refusal : failed(w);
   }
 
   /** No turn passed: the record is held, not ready, with the notice. */
   async function hold(r: Run, base: State | null) {
     const at = await stamp(d.ports);
-    const last = r.cur.turns.at(-1);
-    const line = at && last?.from === "client" ? marketingWordTurns(
-      "agent" as const, marketingHeldLine(last.text), at) : [];
+    const line = heldTurns(r.cur, at);
     const held = { ...r.cur, ready: false, notice: (r.notice
       ?? "the agent gave no turn"),
     turns: [...r.cur.turns, ...line] };
@@ -387,9 +424,21 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     return { base: now.ok ? now.record : base };
   }
 
+  /** Files still waiting are read first; `fault`: just asked, silent. */
+  async function read(r: Run, fault: unknown) {
+    const at = await stamp(d.ports);
+    if (fault || !at || !r.cur.uploads.some((u) => u.waiting)) {
+      r.fault = fault;
+      return;
+    }
+    const got = await marketingWaitingRead(d, r.cur, at);
+    r.cur = got.state;
+    if (got.fault) r.fault = got.fault;
+  }
+
   /** Runs the agent until a turn passes the gates, then keeps it. */
   async function advance(st0: State, was: State | null,
-    secret = false) {
+    secret = false, fault?: unknown) {
     const filed = was ? await onFile(st0, was) : { base: was };
     if ("refused" in filed) return filed.refused!;
     const base = filed.base;
@@ -401,7 +450,9 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     const r: Run = { was: st0, cur: st1, notice: st0.notice, sa: sw, wrong: 0,
       bad: [], refused: 0,
       form: await d.form?.(st1.client, st1.order) ?? [] };
-    const files = marketingTurnFiles(st0);
+    await read(r, fault);
+    if (r.fault) return quiet(r, base);
+    const files = marketingTurnFiles(r.cur);
     const known = [await marketingProfileShown(d.profile, st1),
       await marketingEarlierTalks(d.ports.store, st1,
           st1.turns.filter((x) => x.from === "client").at(-1)?.text),
@@ -418,19 +469,27 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
       input.pictures = await marketingPictureNames(d.ports, r.cur.client);
       const t = await d.agent(input).catch(asError);
       if (t instanceof Error) {
-        r.notice = `the agent failed: ${t.message}`;
+        if (marketingNoTry(t)) r.fault = t;
+        else r.notice = `the agent failed: ${t.message}`;
         break;
       }
-      const passed = await gates(r, t, at, files);
-      // the step is told first: the client sees it while the watch reads
-      if (passed === "on" && d.watch) d.step?.("checking-brief");
-      const go = passed === "on" ? await watched(r, t, at) : passed;
+      let go: Go | "safe";
+      try {
+        const passed = await gates(r, t, at, files);
+        // the step is told first: the client sees it while the watch reads
+        if (passed === "on" && d.watch) d.step?.("checking-brief");
+        go = passed === "on" ? await watched(r, t, at) : passed;
+      } catch (e) {
+        if (!marketingNoTry(e)) throw e;
+        r.fault = e;
+        break;
+      }
       if (go === "safe") return safely(r, at, base);
       if (go === "refuse") return refuseFacts(r.cur, r.bad, base);
       if (go === "stop") break;
       if (go === "on") return close(r, t, at, sw, base, secret);
     }
-    return hold(r, base);
+    return r.fault ? quiet(r, base) : hold(r, base);
   }
 
   /** Every gate in turn; the first that stops the turn says so. */
