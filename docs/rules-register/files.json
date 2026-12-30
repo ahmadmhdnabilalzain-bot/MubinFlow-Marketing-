@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 13,
+   "rules": 14,
    "kinds": "all",
    "words": [
     "branch goes to main. The owner is \"they\". Never ask again ",
@@ -15787,6 +15787,36 @@
    ]
   },
   {
+   "id": "org/owner-noes/week-talks.json",
+   "rules": 7,
+   "kinds": "all",
+   "words": [
+    "\"words\": [\"never, never, ever a chat gets refreshed or ",
+    "gone\"], ⏎ \"test\": \"refuses while the list is short\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/owner-noes/week-work.json",
+   "rules": 7,
+   "kinds": "all",
+   "words": [
+    "\"words\": [\"I don't want this to go by code straight ",
+    "away\"], ⏎ \"words\": [\"we don't do just pictures\"],"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/owner-noes/words.json",
    "rules": 9,
    "kinds": "all",
@@ -27247,7 +27277,7 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/audit-reach.test.ts",
-    "packages/host-prod/tests/talk-share-had.test.ts"
+    "packages/host-prod/tests/greedy-reader.test.ts"
    ]
   },
   {
@@ -27518,7 +27548,7 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/ads-missing-doors.test.ts",
-    "packages/host-prod/tests/team-acts.test.ts"
+    "packages/host-prod/tests/quoted-verdict.test.ts"
    ]
   },
   {
@@ -29214,7 +29244,7 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/council-prompts.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// shape, and refuses an answer that is not exactly the ",

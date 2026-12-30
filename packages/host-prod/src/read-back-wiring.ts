@@ -35,11 +35,6 @@ async function serviceOf(facts: unknown): Promise<string> {
   return d.servicesOf(order?.service)[0]!;
 }
 
-const json = (t: string) => {
-  const m = /\{[\s\S]*\}/.exec(t);
-  return m ? JSON.parse(m[0]) as { en?: unknown; ar?: unknown } : {};
-};
-
 export async function hostReadBack(env: Env): Promise<ReadBack> {
   const c = await import(pathToFileURL(path.join(REPO,
     "tools/lib/gen-loop-config.mjs")).href) as Config;

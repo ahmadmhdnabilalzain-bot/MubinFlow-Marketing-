@@ -3,6 +3,7 @@
 // is there or it is not: nothing is counted, cut or summed up.
 import list from "../../../org/talk-content.json";
 import { MARKETING_TALK_ASKS } from "./marketing-rounds";
+import { aloneOf } from "../../../tools/lib/strict-answer.mjs";
 
 type Point = { id: string; holds: string; as?: string };
 type Kind = { is: string; points: Point[];
@@ -59,11 +60,7 @@ const refusal = (kind: string, holds: string) => list.refusal
 
 function parsed(reply: unknown): MarketingMessage {
   if (typeof reply !== "string") return (reply ?? {}) as MarketingMessage;
-  try {
-    return JSON.parse(/\{[\s\S]*\}/.exec(reply)![0]) as MarketingMessage;
-  } catch {
-    return {};
-  }
+  return aloneOf(reply) ?? {};
 }
 
 /** The holes of the list `v`; an empty or missing list is one hole. */

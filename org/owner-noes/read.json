@@ -5,5 +5,11 @@
   "date (LEDGER 5bc)."
  ],
  "upTo": "5bg",
- "none": ["5bg"]
+ "none": [
+  "5bg", "5bh", "5bi", "5bj", "5bl", "5bn", "5bo", "5bp", "5bt", "5bv",
+  "5bw", "5bx", "5cd", "5cf", "5cg", "5ch", "5ci", "5cj", "5cl", "5cn",
+  "5cp", "5cq", "5cr", "5ct", "5cu", "5cy", "5cz", "5db", "5dc", "5dh",
+  "5dj", "5dn", "5do", "5dr", "5ds", "5du", "5dx", "5dy", "5dz", "5ea",
+  "5eb", "5ed", "5ef", "5eg", "5eh", "5ej", "5ek", "5el", "5em"
+ ]
 }
