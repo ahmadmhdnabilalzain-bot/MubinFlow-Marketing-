@@ -9,6 +9,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { marketingModelOf } from "@payroll/contract";
 import { killDescendants } from "../../../tools/lib/kill-tree.mjs";
+import { quietMs } from "../../../tools/lib/seat-silence.mjs";
 import type {
   MarketingSupportAsk, MarketingSupportDraft, MarketingSupportDrafter,
 } from "@payroll/marketing/marketing";
@@ -70,29 +71,34 @@ export function readDraft(text: string): MarketingSupportDraft | null {
   return null;
 }
 
-/** How long one reply may take before its process is ended. */
-export const DRAFT_LIMIT_MS = 180_000;
-
 const run = (root: string, args: string[], env: NodeJS.ProcessEnv,
-  limitMs: number) =>
+  quietFor: number) =>
   new Promise<{ code: number; text: string }>((done) => {
     // its own group, so the limit ends whatever it started too
     const p = spawn("node", [path.join(root, "tools/claude-seat.mjs"),
       ...args], { cwd: root, env, stdio: ["ignore", "pipe", "pipe"],
       detached: true });
     let t = "";
+    let timer: ReturnType<typeof setTimeout>;
     const end = (code: number, text: string) => {
       clearTimeout(timer);
       done({ code, text });
     };
-    const timer = setTimeout(() => {
-      // the seat's Claude command has a group of its own
-      killDescendants(p.pid!);
-      try { process.kill(-p.pid!, "SIGKILL"); } catch { p.kill("SIGKILL"); }
-      end(1, `the reply passed its time limit of ${limitMs} ms`);
-    }, limitMs);
-    p.stdout.on("data", (d) => (t += d));
-    p.stderr.on("data", (d) => (t += d));
+    // how long it takes ends nothing: only a silence that long does
+    const heard = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        // the seat's Claude command has a group of its own
+        killDescendants(p.pid!);
+        try { process.kill(-p.pid!, "SIGKILL"); } catch { p.kill("SIGKILL"); }
+        end(1, "the reply's process gave no sign of life within its quiet "
+          + `time limit of ${quietFor / 1000} seconds`);
+      }, quietFor);
+    };
+    heard();
+    const took = (d: unknown) => { heard(); t += d; };
+    p.stdout.on("data", took);
+    p.stderr.on("data", took);
     p.on("error", (e) => end(1, String(e)));
     p.on("close", (c) => end(c ?? 1, t));
   });
@@ -115,7 +121,7 @@ export async function seatCall(c: SeatCall): Promise<
       "--task", path.join(dir, "task.md"),
       "--out", path.join(dir, "out.md"), "--job", c.job, "--step", c.step,
       "--role", c.role, "--work", "reply"],
-    { ...process.env, MF_JOBS_ROOT: c.jobs }, c.limitMs ?? DRAFT_LIMIT_MS);
+    { ...process.env, MF_JOBS_ROOT: c.jobs }, c.limitMs ?? quietMs());
     if (r.code !== 0) return { ok: false, message: r.text.slice(-200),
       ...(/seat spend refused/.test(r.text)
         ? { code: "over-cap" as const } : {}) };
@@ -126,9 +132,9 @@ export async function seatCall(c: SeatCall): Promise<
 /** The drafter over that call. `jobs` is the folder the gateway keeps
  * its usage lines in. */
 export function claudeSeatDrafter(root: string, jobs: string,
-  job = "INT-support", limitMs = DRAFT_LIMIT_MS): MarketingSupportDrafter {
+  job = "INT-support"): MarketingSupportDrafter {
   return async (a: MarketingSupportAsk) => {
-    const r = await seatCall({ root, jobs, job, limitMs, role: a.seat,
+    const r = await seatCall({ root, jobs, job, role: a.seat,
       step: `support-${a.seat}-r${a.round}`,
       system: SUPPORT_SYSTEM(a.seat, a.matter, a.final === true),
       task: { topic: a.topic, language: a.lang, order: a.order ?? null,
