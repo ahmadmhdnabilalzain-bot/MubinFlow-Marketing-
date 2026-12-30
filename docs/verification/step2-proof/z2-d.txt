@@ -1,0 +1,12 @@
+Worker D, version 0ba5f9887d, 30 December 2026 (container clock, UTC)
+
+website rig, CASES=judge CLOSES="none page", 08:34 to 08:59, 25 min
+  END case=judge close=none delivered=0 alarms=3 told=2 at=build-match
+  END case=judge close=page delivered=9 alarms=2 told=3 at=hosting
+  result: both pass (held with the client told; delivered day 9)
+
+prove.mjs 0ba5f9887d --jobs 1 --only proof-real-server,
+  proof-social-forty,proof-rig-social
+  proof-real-server   PASS  32 cases, 0 failed, 668 s
+  proof-social-forty  PASS  10 cases, 0 failed, 333 s
+  proof-rig-social    still running
