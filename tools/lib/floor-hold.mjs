@@ -21,17 +21,13 @@ import { rowGoneIn } from './held-file.mjs';
 import { goesOn, unasked, unlifted, waits } from './talk-state.mjs';
 import { refusedWhy } from './lift-words.mjs';
 import { liftFiled } from './talks.mjs';
-import { jobDir } from './usage.mjs';
+import { jobHome } from './job-home.mjs';
 
 const shelfOf = (out) => talkShelf(path.dirname(path.resolve(out)));
 
 /** The job's people folder: in the job's own folder, where its order's
  * other rows are read, so that one talk never has two. */
-function peopleOf(root, job) {
-  const own = jobDir(root, job);
-  return path.join(own && fs.existsSync(own) ? own : path.join(root, job),
-    'people');
-}
+const peopleOf = (root, job) => path.join(jobHome(root, job), 'people');
 
 /** The held row of the job, filed once a talk. */
 export function standRow(a, t) {
@@ -143,10 +139,11 @@ export function holdRuled(a, talk, seats) {
 
 /** The order a judging is for: the one named, else the job's own. */
 export function orderFileOf(a) {
+  if (a.order) return path.resolve(a.order);
   const root = process.env.MF_JOBS_ROOT;
-  const job = root && a.job ? path.join(root, a.job, 'order.json') : '';
-  const file = a.order ?? (job && fs.existsSync(job) ? job
-    : process.env.MF_ORDER_FILE);
+  const own = root && a.job
+    ? path.join(jobHome(root, a.job), 'order.json') : '';
+  const file = own && fs.existsSync(own) ? own : process.env.MF_ORDER_FILE;
   return file ? path.resolve(file) : undefined;
 }
 

@@ -1,5 +1,6 @@
 // A post is put together only from files made for the versions it names:
 // an old slide never goes with a new design.
+import { createCited } from "./inputs-kit";
 import { describe, expect, it } from "vitest";
 import {
   marketingMakePosts, marketingPieceIdOf, marketingRecordAct,
@@ -14,8 +15,9 @@ async function world() {
   const S = r.host.ports.store;
   const put = async (name: string, more: object = {}, key = KEY) => {
     const d: any = document(name, r.client, more);
-    const w = await S.create(r.client, "document", { ...d,
-      key: name === "content-calendar" ? d.key : key });
+    const w = await createCited(S, r.client,
+    { ...d,
+      key: name === "content-calendar" ? d.key : key } as never);
     if (!w.ok) throw new Error(w.message);
   };
   await put("content-calendar", { status: "released", clientApproval: {

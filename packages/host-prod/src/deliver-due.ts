@@ -8,11 +8,10 @@ import { readBuildFilesOf } from "@payroll/marketing-site-deploy";
 import type { WebsiteOrderPorts } from "@payroll/marketing-worker-service";
 import { marketingRecordAsset } from "@payroll/marketing/marketing";
 import type { ProdHost } from "./build";
-import { eachClient } from "./each-client";
 import { heldRow, rowOver } from "./held-row";
 import { releaseHeld, tellHeld } from "./release-hold";
 import { websiteOrders, type OrderDeps, writeAtomic } from "./runner-orders";
-import { underOrderFile } from "./order-file-lock";
+import { eachFreeClient, ifOrderFileFree } from "./order-file-lock";
 import { fileSiteAssets } from "./site-assets";
 import { publishSite } from "./site-publish";
 import { linkCommerce } from "./commerce-site";
@@ -48,10 +47,11 @@ async function fileHeroAsset(h: ProdHost, client: string, job: string,
 }
 
 /** The order file says the files are with the client, so the order is
- * done: we never host or launch a client's site. */
+ * done: we never host or launch a client's site. A file a step holds is
+ * left as it is, and marked at a later pass. */
 export function markDelivered(h: ProdHost, client: string, file: string,
-  at: string): Promise<void> {
-  return underOrderFile(h.db, client, () => {
+  at: string): Promise<unknown> {
+  return ifOrderFileFree(h.db, client, async () => {
     const order = JSON.parse(fs.readFileSync(file, "utf8")) as object;
     writeAtomic(file, `${JSON.stringify({ ...order,
       delivered: { at } }, null, 2)}\n`);
@@ -83,6 +83,8 @@ async function deliverOne(h: ProdHost, d: Due, c: string, id: string,
   const seen = await h.db.query("select 1 from host_kv where area = "
     + "'runner-done' and key = $1", [key]);
   if (seen.rows.length > 0) {
+    // it went out: the order still waits to say so
+    await markDelivered(h, c, file, h.time.iso());
     await rowOver(h, c, `zip-refused ${job}`, "the zip went out");
     return null;
   }
@@ -129,7 +131,7 @@ export async function deliverDue(h: ProdHost, d: Due):
 Promise<string[]> {
   const out: string[] = [];
   const all = await h.ports.store.operatorViewClientIds();
-  await eachClient(all.ok ? all.clients : [], async (c) => {
+  await eachFreeClient(h.db, all.ok ? all.clients : [], async (c) => {
     const port = websiteOrders(h, d);
     for (const id of await port.orders(c)) {
       try {

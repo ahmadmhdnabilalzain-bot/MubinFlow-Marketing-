@@ -6,6 +6,7 @@ import type { Seat } from "../seat";
 import { OUTSIDE_ORDER } from "../../lib/outside-order";
 import { no, seatFor, yes, type Result } from "./common";
 import { payNeed, payableNow } from "./order-truth";
+import { jobHeld } from "../made-work";
 
 type Delivery = typeof import("../job-delivery");
 const delivery = () => loadServer<Delivery>("job-delivery.ts");
@@ -30,6 +31,18 @@ Promise<Result<JobView>> {
   const need = v.order && !v.paid && !payable
     ? await payNeed(client, v.order) : undefined;
   return yes({ ...v, payable, need });
+}
+
+/** The set-up guide of a delivered job, for its own client. */
+export async function guidePdf(seat: Seat, client: string, job: string,
+  lang: "en" | "ar") {
+  const s = await seatFor(seat, client, ["client-owner", "client-member"]);
+  if (!s.ok) return s;
+  const none = no("not-found", "there is no such download");
+  if (await jobHeld(seat, s.value.ports.store, client, job)) return none;
+  const g = await loadServer<typeof import("../job-guide")>("job-guide.ts");
+  const r = await g.guideOf(s.value, client, job, lang);
+  return r ? yes(r) : none;
 }
 
 type Act = "saveHosting" | "askChange" | "approveFinal"

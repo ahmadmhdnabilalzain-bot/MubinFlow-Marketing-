@@ -35,6 +35,12 @@ import gHttps from
   "../../../org/client-arabic/groups/guide-https.json";
 import gCheck from
   "../../../org/client-arabic/groups/guide-check.json";
+import gAny from
+  "../../../org/client-arabic/groups/guide-any.json";
+import gBack from
+  "../../../org/client-arabic/groups/guide-back.json";
+import gMore from
+  "../../../org/client-arabic/groups/guide-more.json";
 
 import gSocial from
   "../../../org/client-arabic/groups/social.json";
@@ -171,6 +177,9 @@ const FILES: Readonly<Record<string, File>> = {
   "guide-dns": gDns,
   "guide-https": gHttps,
   "guide-check": gCheck,
+  "guide-any": gAny,
+  "guide-back": gBack,
+  "guide-more": gMore,
   social: gSocial,
   "ads-order": gAdsOrder,
   "order-notes": gOrderNotes,

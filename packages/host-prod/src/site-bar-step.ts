@@ -11,7 +11,7 @@ import http from "node:http";
 import path from "node:path";
 import { marketingFileSiteBar } from "@payroll/marketing/marketing";
 import type { ProdHost } from "./build";
-import { eachClient } from "./each-client";
+import { eachFreeClient } from "./order-file-lock";
 import { websiteOrders } from "./runner-orders";
 import type { RunnerStep, RunnerWiring } from "./runner-steps";
 
@@ -93,7 +93,7 @@ export function siteBarStep(h: ProdHost, w: RunnerWiring): RunnerStep {
     const port = websiteOrders(h, d), out: string[] = [];
     const all = await h.ports.store.operatorViewClientIds();
     const bar = w.bar;
-    await eachClient(all.ok ? all.clients : [], async (c) => {
+    await eachFreeClient(h.db, all.ok ? all.clients : [], async (c) => {
       for (const id of await port.orders(c)) {
         const st = await port.state(c, id);
         if (st.step !== "hosting" && st.step !== "launch") continue;

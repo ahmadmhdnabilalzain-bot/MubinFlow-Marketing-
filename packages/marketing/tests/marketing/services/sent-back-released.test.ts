@@ -2,6 +2,7 @@
 // by this road, goes back to its maker. What stood is kept and stands
 // again if the maker changes nothing; a post already out refuses, and a
 // person has the client's words.
+import { createCited } from "./inputs-kit";
 import { describe, expect, it } from "vitest";
 import { marketingChanges } from "../../../src/marketing";
 import { marketingUnchanged }
@@ -32,7 +33,8 @@ async function rig(post: string) {
         attempts: 1, allowedBy: { by: "person", release: uid(700) } } : {}),
       ...(post === "failed" ? { state: "failed", attempts: 1,
         allowedBy: { by: "person", release: uid(700) } } : {}) });
-  const made = await r.host.ports.store.create(r.client, "document", {
+  const made = await createCited(r.host.ports.store, r.client,
+    {
     ...document("copy-deliverable", r.client, SIGNED),
     key: "rim-202612-002" } as never);
   expect(made).toMatchObject({ ok: true });
@@ -40,7 +42,9 @@ async function rig(post: string) {
     session: r.owner, client: r.client, id: uid(500),
     about: { type: "piece", action: act.id }, wordsData: WORDS });
   const env = async () => ((await r.host.ports.store.list(r.client,
-    "document")) as any).records[0].record.envelope;
+    "document")) as any).records.find((x: any) =>
+    x.record.envelope.artifact === "copy-deliverable"
+    && x.record.key === "rim-202612-002").record.envelope;
   const rows = async () => ((await r.host.ports.store.list(r.client,
     "alarm")) as any).records.map((x: any) => x.record);
   return { r, ask, env, rows };

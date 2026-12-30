@@ -2,6 +2,7 @@
 // fictional UAE coffee roastery) with a concept that asks for bake
 // blocks, and the order's own files: a short clip, a phone screen
 // recording and a fragment shader. Nothing here is a client's.
+import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';

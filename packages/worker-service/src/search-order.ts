@@ -312,7 +312,7 @@ async function run(o: SearchOrder, s: Step, p: SearchPorts, at: string,
     o.pack = inLanguages({ ...packFiles(o.set as ChangeSet, o.geo),
       ...placementFiles(places), ...themeFiles(o.themes, langs) }, langs);
     await p.store(o, o.pack);
-    const z = deliveryZip(o.pack, langs);
+    const z = await deliveryZip(o.pack, langs);
     const ref = await p.storeZip(o, z.name, z.bytes);
     o.zip = { name: z.name, paths: z.paths, ref };
     o.handedAt = at;

@@ -3,6 +3,8 @@
 // (4sm): the writer, the repair and the seat are scripted; the studio's
 // own refusal runs for real, the render and the picture are stand-ins
 // that write small files (the real render is the test's last case).
+import { standInBriefSeats }
+  from './social-video-brief-standin.mjs';
 import { SEAT_YES } from './seat-yes.mjs';
 import { standInArabic } from './social-arabic.mjs';
 import fs from 'node:fs';
@@ -28,7 +30,7 @@ const brief = async () => ({ languages: ['en'], business: 'K',
 function rig(name, { writes, fix, renderFails = false, failFirst = 0 }) {
   const log = { picture: [], render: [], repairs: [], seat: [], wrote: [],
     catalogue: [] };
-  const agents = {
+  const agents = { ...standInBriefSeats,
     write: async (_b, _d, _p, cat) => { log.catalogue.push(cat);
       return writes; },
     repair: async (_b, p, reasons) => { log.repairs.push(reasons);

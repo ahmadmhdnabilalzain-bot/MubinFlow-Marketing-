@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileHeldIn, rowGoneIn } from './held-file.mjs';
 import { ownRecord, parseJson } from './own-record.mjs';
 import { usageContext } from './usage.mjs';
+import { jobDir } from './job-name.mjs';
 
 const rowsOf = (dir) => ['held.json', 'order.json'].flatMap((n) => {
   try {
@@ -36,9 +37,7 @@ export function liftMended(dir) {
 /** Where the row of a paid record lies: the job's folder, else beside. */
 function homeOf(dir) {
   const c = usageContext();
-  const job = c.root && c.job ? path.resolve(c.root, c.job) : null;
-  const inside = job && !fs.existsSync(job) && c.root
-    ? path.resolve(c.root, 'internal', c.job) : job;
+  const inside = c.root && c.job ? jobDir(c.root, c.job) : null;
   return { job: c.job, home: inside && fs.existsSync(inside) ? inside : dir };
 }
 

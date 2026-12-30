@@ -11,6 +11,8 @@ import { openMakeHost } from '../lib/make-host.mjs';
 import { SIGNER } from '../lib/site-doc-frame.mjs';
 import { ARABIC_SETTLED, formSaid }
   from '../lib/site-testkit.mjs';
+import { createCited } from
+  '../../packages/marketing/tests/marketing/services/inputs-kit.ts';
 
 const AR = 'حدّثنا عن نشاطك التجاري';
 const words = (w, n) => Array(n).fill(w).join(' ');
@@ -67,8 +69,8 @@ export async function approvalOrder(client = 'demo-bakery') {
         signOff: { by: SIGNER[artifact],
           date: document.envelope.date } };
       const doc = { envelope, body: document.body };
-      const made = await w.store.create(client, 'document',
-        { client, jobNumber: w.job, ...doc });
+      const record = { client, jobNumber: w.job, ...doc };
+      const made = await createCited(w.store, client, record);
       if (!made.ok) throw new Error(made.message);
       const at = path.join(home, 'docs', `${artifact}.json`);
       fs.writeFileSync(at, JSON.stringify(doc));

@@ -21,6 +21,7 @@ import { motionWords, takes } from './social-script-words.mjs';
 import { passedTakes } from './social-genfilm-prepared.mjs';
 import { pieceMade } from './social-order-design.mjs';
 import { fileApproval } from './social-script-approval.mjs';
+import { assertBriefed } from './social-video-brief.mjs';
 import { claimFaults } from './social-positioning.mjs';
 
 const none = (x) => x === undefined || x === '' ? 'none' : x;
@@ -158,6 +159,9 @@ export function scriptSeams(k) {
       fileApproval(k.dir(c, o), p.id, w);
       const lost = heldKeptFilm(k.dir(c, o), k.jobOf(o), p.id);
       if (lost) return { ...p, film: lost };
+      // written and signed, or refused, before anything is bought
+      await k.brief(c, o, p, w);
+      assertBriefed(k.dir(c, o), p.id, w);
       const r = await k.stillOf(c, o, p.id, w);
       const m = await k.madeFilm(c, o, p.id, w, r.bytes);
       // a render that needed the plan changed is not the approved video

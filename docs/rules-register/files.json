@@ -14299,6 +14299,36 @@
    ]
   },
   {
+   "id": "org/client-arabic/groups/guide-any.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"Keep your host password to yourself. We never ask you for ",
+    "it.\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/groups/guide-back.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"If your email uses your domain name, do not remove or ",
+    "change the \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/client-arabic/groups/guide-check.json",
    "rules": 1,
    "kinds": "all",
@@ -14379,6 +14409,21 @@
    "words": [
     "\"Do not buy a certificate unless your host asks you to. ",
     "The hosts \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/groups/guide-more.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"You do not have a website yet, so there is nothing to ",
+    "replace.\" ⏎ \"Never send us a password.\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -22258,7 +22303,7 @@
   },
   {
    "id": "packages/contract/src/marketing-consult.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// never replaces a review, a sign-off, a release or a ",
@@ -27817,13 +27862,14 @@
    "rules": 3,
    "kinds": "all",
    "words": [
-    "* done: we never host or launch a client's site. */ ⏎ // ",
-    "the folder must still be the one approved (4qh)"
+    "* done: we never host or launch a client's site. A file a ",
+    "step holds is ⏎ // the folder must still be the one ",
+    "approved (4qh)"
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/delivery-named-host.test.ts",
-    "packages/host-prod/tests/review-today-locks.test.ts"
+    "packages/host-prod/tests/delivery-busy.test.ts",
+    "packages/host-prod/tests/delivery-named-host.test.ts"
    ]
   },
   {
@@ -28126,17 +28172,15 @@
   },
   {
    "id": "packages/host-prod/src/order-file-lock.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "/** Runs `fn` only if the file is free now; null when it ",
-    "is not. */"
+    "is not. */ ⏎ * the next pass, never waited for. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/delivery-busy.test.ts"
    ]
   },
   {
@@ -28277,11 +28321,9 @@
     "// wins, however many hosts share the database, and a slot ",
     "taken is never"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/runner-lanes.test.ts"
    ]
   },
   {
@@ -28367,7 +28409,7 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/review-runner-pace.test.ts",
-    "packages/host-prod/tests/seat-roads-list.ts"
+    "packages/host-prod/tests/runner-lanes.test.ts"
    ]
   },
   {
@@ -28484,7 +28526,7 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/ads-missing-doors.test.ts",
-    "packages/host-prod/tests/film-check.test.ts"
+    "packages/host-prod/tests/delivery-busy.test.ts"
    ]
   },
   {
@@ -32319,11 +32361,12 @@
    "words": [
     "// unread is never \"nothing was sent back\": the post waits"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/action-roads",
+     ".test.ts"
+    ]
    ]
   },
   {
@@ -33073,7 +33116,7 @@
    "evidence": [
     "packages/marketing/tests/limits/allowed-cuts.json",
     [
-     "packages/marketing/tests/marketing/services/round2-spend",
+     "packages/marketing/tests/marketing/services/action-roads",
      ".test.ts"
     ]
    ]
@@ -33171,15 +33214,35 @@
    ]
   },
   {
-   "id": "packages/marketing/src/marketing/services/talk-seen.ts",
-   "rules": 1,
+   "id": "packages/marketing/src/marketing/services/talk-ruler-view.ts",
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "// none, this refuses aloud: nothing stands in for the ",
-    "client."
+    "// never wrote is said to have written nothing; a part ",
+    "that should be ⏎ * what a ruler reads is never cut. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/talk-seen.ts",
+   "rules": 4,
+   "kinds": "all",
+   "words": [
+    "// Where the store holds none, or cannot be read, this ",
+    "refuses aloud, with ⏎ * nothing is said to have, so no ",
+    "talk waits on words that never come. */"
    ],
    "check": "code",
    "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/talk-seen-st",
+     "ates.test.ts"
+    ],
     "packages/marketing/tests/marketing/services/talk-seen.test.ts"
    ]
   },
@@ -34515,6 +34578,21 @@
     "// Delivery of a finished site (LEDGER 4qt): we never ",
     "host, so every ⏎ * licence lines are read from the asset ",
     "records, never given. A zip"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/zip-guide-pdf.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// text itself) and the registry's own font files, never ",
+    "system fonts."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -45103,6 +45181,32 @@
    ]
   },
   {
+   "id": "packages/worker-service/src/approved-posts.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* platform's check refuses the send. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/review-social-languages.test.ts",
+    "packages/worker-service/tests/round2-posts-review.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/approved-posts.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* platform's check refuses the send. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/review-social-languages.test.ts",
+    "packages/worker-service/tests/round2-posts-review.test.ts"
+   ]
+  },
+  {
    "id": "packages/worker-service/src/approved-words.ts",
    "rules": 2,
    "kinds": "all",
@@ -46536,12 +46640,12 @@
   },
   {
    "id": "packages/worker-service/src/types.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
-    "* or null. A client never read is never walked, so it is ",
-    "alerted. */ ⏎ /** The operations mail: a record of a stop, ",
-    "never a question that"
+    "* up at a later tick, and never waits for it. */ ⏎ * or ",
+    "null. A client never read is never walked, so it is ",
+    "alerted. */"
    ],
    "check": "code",
    "evidence": [
