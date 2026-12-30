@@ -23,16 +23,8 @@ measured.
 - Join: regenerated [skip ci]
 - Ledger 5dz: the study and the pool are for later [skip ci]
 
-<<<<<<< HEAD
 Ingest journal: 1248 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24, 2026-12-25, 2026-12-26.
-||||||| merged common ancestors
-Ingest journal: 1246 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
-2026-12-23, 2026-12-24, 2026-12-25.
-=======
-Ingest journal: 1247 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
-2026-12-23, 2026-12-24, 2026-12-25.
->>>>>>> origin/claude/w-fourth-join
 
 ## What it includes
 
@@ -41,7 +33,7 @@ Ingest journal: 1247 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 33 | 251 KB |
-| craft | 1499 | 9542 KB |
+| craft | 1499 | 9541 KB |
 | taste | 77 | 230 KB |
 | studies | 2373 | 11967 KB |
 | review-bar | 269 | 1423 KB |

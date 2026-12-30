@@ -1707,16 +1707,9 @@
                               "type": "string",
                               "enum": [
                                 "intake",
-<<<<<<< HEAD
                                 "adjust",
                                 "readback",
                                 "order"
-||||||| merged common ancestors
-                                "adjust",
-                                "readback"
-=======
-                                "adjust"
->>>>>>> origin/claude/w-fourth-join
                               ]
                             },
                             "job": {
@@ -1903,30 +1896,16 @@
                 "properties": {
                   "text": {
                     "type": "string",
-<<<<<<< HEAD
                     "minLength": 1,
                     "maxLength": 20000
-||||||| merged common ancestors
-                    "minLength": 1,
-                    "maxLength": 100000
-=======
-                    "minLength": 1
->>>>>>> origin/claude/w-fourth-join
                   },
                   "chat": {
                     "type": "string",
                     "enum": [
                       "intake",
-<<<<<<< HEAD
                       "adjust",
                       "readback",
                       "order"
-||||||| merged common ancestors
-                      "adjust",
-                      "readback"
-=======
-                      "adjust"
->>>>>>> origin/claude/w-fourth-join
                     ]
                   },
                   "job": {
@@ -2239,19 +2218,12 @@
                 "properties": {
                   "text": {
                     "type": "string",
-<<<<<<< HEAD
                     "minLength": 1,
                     "maxLength": 20000
                   },
                   "shown": {
                     "type": "string",
                     "maxLength": 64
-||||||| merged common ancestors
-                    "minLength": 1,
-                    "maxLength": 100000
-=======
-                    "minLength": 1
->>>>>>> origin/claude/w-fourth-join
                   }
                 },
                 "required": [
@@ -3361,15 +3333,8 @@
                 "properties": {
                   "text": {
                     "type": "string",
-<<<<<<< HEAD
                     "minLength": 1,
                     "maxLength": 20000
-||||||| merged common ancestors
-                    "minLength": 1,
-                    "maxLength": 100000
-=======
-                    "minLength": 1
->>>>>>> origin/claude/w-fourth-join
                   }
                 },
                 "required": [
