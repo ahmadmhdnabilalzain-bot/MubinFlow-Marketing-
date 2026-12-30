@@ -46,6 +46,8 @@ export const SERVICE_FROM_CALLER = {
   // loads the gateway and passes the caller's context on; every caller
   // of it is scanned by the same rule
   "apps/web/src/server/usage-context.ts": "passes the caller's context",
+  // the caller's own context stands; only a missing role is filled
+  "packages/runner/src/door-session.ts": "passes the caller's context",
 };
 
 /** SDK files whose callers wrap them (and where). */

@@ -4,6 +4,10 @@
 const stays = (why, at) => at.map(([file, has]) => ({ file, has, why }));
 
 export const ALLOW = [
+  ...stays('file format: a filed name over 80 characters a line is '
+    + 'split into parts and joined again, nothing is cut', [
+    ['every-task-list.mjs', 's.length > 72'],
+  ]),
   ...stays('the passage budget a call carries, as retrieve() holds it', [
     ['picked-pages.mjs', 'MAX_CHARS'],
   ]),

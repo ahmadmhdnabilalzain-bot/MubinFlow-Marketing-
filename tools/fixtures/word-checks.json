@@ -35,7 +35,9 @@
     "tools/lib/lift-seat.mjs: cuts whole lines of marks code asked a",
     "review to carry (verdict, version, taste). No word drops a fault.",
     "tools/lib/page-seen-retry.mjs: reads the browser's error words to",
-    "try a fresh browser; no word of a page or a person."
+    "try a fresh browser; no word of a page or a person.",
+    "every-task-tables and every-task-text (tools/lib): read this",
+    "repository's own code and tables to list tasks. No client text."
   ],
   "files": [
     "packages/marketing/src/marketing/services/figures-learning.ts",
@@ -303,6 +305,8 @@
     "tools/lib/clean-pool-rows.mjs",
     "packages/engine/src/marketing/figures-alarms.ts",
     "packages/marketing/src/marketing/services/consent-row.ts",
-    "packages/marketing/src/marketing/services/row-buttons.ts"
+    "packages/marketing/src/marketing/services/row-buttons.ts",
+    "tools/lib/every-task-tables.mjs",
+    "tools/lib/every-task-text.mjs"
   ]
 }

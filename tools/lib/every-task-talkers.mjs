@@ -32,7 +32,8 @@ export const TALKERS = {
   council: ['creative-director', 'marketing-strategist', 'web-developer']
     .map((id) => at('packages/runner/src/council-members.ts', `"${id}"`)),
   'team-queue': [at('packages/host-prod/src/team-decide.ts', 'SEATS')],
-  'open-talk': [lib('open-talk', 'talk.to', 'roster')],
+  // double-quoted: a source expression, not a file that holds talk
+  'open-talk': [lib('open-talk', "talk.to", 'roster')],
   'make-judge': [lib('made-talk', 'maker', 'producers')],
   'chat-reply': [lib('chat-talk', 'maker', 'roster')],
   'loop-review': [lib('gen-loop-talk', 'maker', 'roster')],
