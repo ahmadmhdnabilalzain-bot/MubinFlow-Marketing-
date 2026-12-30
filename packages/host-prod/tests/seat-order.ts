@@ -1,0 +1,38 @@
+// A paid website order with its job and, where asked, one signed
+// document of the job.
+import { expect } from "vitest";
+import { loadFixture } from
+  "../../contract/tests/marketing-fixture";
+import type { ProdHost } from "../src/build";
+
+type Order = { client: string; order: string; job: string;
+  doc?: "website-build" | "client-brief" | undefined };
+
+export async function paidOrder(h: ProdHost & { time: { iso(): string } },
+  o: Order) {
+  const s = h.ports.store;
+  const at = h.time.iso();
+  const put = async (kind: string, record: object) => {
+    const made = await s.create(o.client, kind as never, record as never);
+    expect(made.ok ? "" : made.message, kind).toBe("");
+  };
+  await put("signup-order", { id: o.order, client: o.client,
+    tier: "standard", service: "website",
+    period: { start: "2026-12-08", end: "2026-12-08", days: 1 },
+    lines: [{ kind: "service", description: "Work", quantity: 1,
+      unitFils: 1, netFils: 1 }],
+    netFils: 1, grossFils: 1, creditFils: 0, state: "paid",
+    session: "cs", notices: [], createdAt: at });
+  await put("client-file", { client: o.client, number: o.job.slice(0, 6),
+    strict: false, createdAt: at });
+  await put("job", { client: o.client, number: o.job, n: 1,
+    kind: "website", title: "Website", order: o.order,
+    openedBy: { kind: "client", id: "u1" }, openedAt: at });
+  if (!o.doc) return;
+  const doc = loadFixture(o.doc) as {
+    envelope: object; body: unknown };
+  await put("document", { client: o.client, jobNumber: o.job,
+    envelope: { ...doc.envelope, client: o.client, version: 40,
+      status: "signed-off" },
+    body: doc.body });
+}

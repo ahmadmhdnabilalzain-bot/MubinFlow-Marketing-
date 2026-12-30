@@ -3,13 +3,23 @@
 // job's order record is written to `order-file/cap.json`, where the
 // usage gateway reads it. A job with no cap refuses its paid calls at
 // the gateway; nothing here invents one.
+import { existsSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import {
   marketingJobFolder, marketingOk, marketingRefuse,
   type MarketingFolderFile, type MarketingRunner,
   type MarketingStoreOps,
 } from "@payroll/marketing/marketing";
+import { withOrderFile } from "../../../tools/lib/sector-bar-door.mjs";
+
+/** `work` with the client's website order file named where one stands:
+ * the sector guides of a website call are read from it (5af). */
+export function inOrderFile<T>(client: string, work: () => T): T {
+  const dir = process.env["MARKETING_ORDERS_DIR"];
+  const file = dir ? resolve(dir, client, "order.json") : "";
+  return file && existsSync(file) ? withOrderFile(file, work) : work();
+}
 
 /** The job's folder on disk, from the store's tree: the folders the
  * usage gateway and the flow's `make` look for, and the cap of the
@@ -39,20 +49,23 @@ async function writeCap(files: MarketingFolderFile[], jobsRoot: string) {
   }
 }
 
-/** The runner, after the cap of the task's job is in its folder. */
+/** The runner, after the cap of the task's job is in its folder and
+ * under the client's order file. */
 export function withJobCap(runner: MarketingRunner,
   store: MarketingStoreOps, jobsRoot: string): MarketingRunner {
+  const run: MarketingRunner["run"] = (client, ask) =>
+    inOrderFile(client, () => runner.run(client, ask));
   return { run: async (client, ask) => {
     const job = ask.task.jobNumber;
     // an internal job (INT-<name>) has no client folder to read
     if (job === undefined || job.startsWith("INT-")) {
-      return runner.run(client, ask);
+      return run(client, ask);
     }
     const tree = await marketingJobFolder(store, client, job);
     if (!tree.ok) {
       return marketingRefuse("unavailable", `job folder: ${tree.message}`);
     }
     await writeCap(tree.files, jobsRoot);
-    return runner.run(client, ask);
+    return run(client, ask);
   } };
 }

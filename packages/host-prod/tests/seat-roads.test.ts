@@ -12,17 +12,23 @@ import {
   doorSession, modelSorter, newStats, runnerIntakeLooker,
   runnerIntakeWatch, sdkAsk,
 } from "@payroll/marketing-runner";
-import { claudeSeatDrafter, claudeWatchAfter }
+import { checkClientMessage, claudeSeatDrafter, claudeWatchAfter }
   from "@payroll/marketing-worker-service";
 import { marketingFixture, marketingGateActions }
   from "@payroll/marketing/marketing";
 import { marketingTalkOpen, marketingTalkUnheard, marketingTalkWakeAt }
   from "@payroll/engine/marketing";
 import { hostServices } from "../src";
+import { commentsOf } from "../src/comment-wiring";
 import { hostGate } from "../src/gate";
+import { hostTeamSeat } from "../src/team-decide-step";
 import { gateTalksStep } from "../src/gate-talks-step";
-import { decideOf, readerOf } from "../src/model-ask";
-import { freshDb, hand, host, START } from "./kit";
+import { askOf, decideOf, readerOf } from "../src/model-ask";
+import { hostReadBack } from "../src/read-back-wiring";
+import { ENV, freshDb, FULL, hand, host, START } from "./kit";
+import { withUsage } from "../../../tools/lib/usage.mjs";
+import { ensureJobFolder, inOrderFile } from "../src/job-usage";
+import { paidOrder } from "./seat-order";
 import { SEAT_ROADS } from "./seat-roads-list";
 import { SERVER_UNSET, standInClaude } from "./seat-stand-in";
 
@@ -43,6 +49,13 @@ vi.mock(
   "../../intake-reader/node_modules/@anthropic-ai/claude-agent-sdk/sdk.mjs",
   () => sdk.module());
 
+const lifted = vi.hoisted(() => ({ now: false }));
+vi.mock("../../../tools/lib/gen-loop-config.mjs", async (original) => {
+  const real = await original<{ loopConfig: () => object }>();
+  return { ...real, loopConfig: (...a: []) => ({ ...real.loopConfig(...a),
+    ...(lifted.now ? { reviewHold: { held: false } } : {}) }) };
+});
+
 const ROOT = path.resolve(import.meta.dirname, "../../..");
 const box = mkdtempSync(path.join(tmpdir(), "seat-roads-"));
 const called = path.join(box, "called.log");
@@ -55,9 +68,11 @@ beforeAll(() => {
   writeFileSync(path.join(box, "bin", "claude"),
     standInClaude(called));
   chmodSync(path.join(box, "bin", "claude"), 0o755);
-  mkdirSync(path.join(ORDERS, "C-0001"), { recursive: true });
-  writeFileSync(path.join(ORDERS, "C-0001", "order.json"),
-    JSON.stringify({ sector: "restaurant" }));
+  for (const c of ["C-0001", "walk-client"]) {
+    mkdirSync(path.join(ORDERS, c), { recursive: true });
+    writeFileSync(path.join(ORDERS, c, "order.json"),
+      JSON.stringify({ sector: "restaurant" }));
+  }
   for (const k of SERVER_UNSET) delete process.env[k];
   Object.assign(process.env, { MF_JOBS_ROOT: path.join(box, "jobs"),
     MARKETING_ORDERS_DIR: ORDERS,
@@ -67,6 +82,24 @@ afterAll(() => {
   process.env = kept;
   rmSync(box, { recursive: true, force: true });
 });
+
+function signBrief(order: string) {
+  const docs = path.join(box, "jobs", order, "docs");
+  mkdirSync(docs, { recursive: true });
+  writeFileSync(path.join(docs, "client-brief.json"), JSON.stringify({
+    envelope: { status: "signed-off", version: 1,
+      signOff: { by: "operations-manager", date: "2026-12-01" },
+      clientApproval: { name: "Noor", date: "2026-12-01" } },
+    body: {} }));
+}
+
+async function written(o: Parameters<typeof askOf>[1]) {
+  const before = asked();
+  const ask = await askOf(process.env, o);
+  await ask!({ role: "copywriter", system: "Write.", task: "A line." })
+    .catch(() => undefined);
+  expect(asked()).toBeGreaterThan(before);
+}
 
 const asked = () => existsSync(called)
   ? readFileSync(called, "utf8").length : 0;
@@ -227,6 +260,116 @@ const WALKS: Record<string, () => Promise<void>> = {
       { session: who.session, client: "walk-client" });
     expect(r).toMatchObject({ ok: true });
     expect(sdk.calls.length).toBeGreaterThan(before);
+    await h.close();
+  },
+  "mail reader": async () => {
+    const before = sdk.calls.length;
+    const h = await host(await freshDb(),
+      { mailReader: undefined });
+    await checkClientMessage({ client: "walk-client", key: "delivery/m1",
+      en: "Your sales this month were AED 500.",
+      ar: "إليكم ملخص مبيعاتكم لهذا الشهر." } as never)
+      .catch(() => undefined);
+    expect(sdk.calls.length).toBeGreaterThan(before);
+    await h.close();
+  },
+  "agent run of a website order": async () => {
+    const before = sdk.calls.length;
+    const h = await host(await freshDb(), {},
+      { jobs: { root: path.join(box, "jobs") } });
+    const client = "walk-client", order = "walk-order";
+    await paidOrder(h, { client, order, job: "C-0002-J001",
+      doc: "client-brief" });
+    signBrief(order);
+    // the folder the host makes when it opens the order's job
+    await ensureJobFolder(h.ports.store, path.join(box, "jobs"), client,
+      "C-0002-J001");
+    const got = await h.queue.handlers["agent-run"]!.run({ client,
+      payload: { task: { client, jobNumber: "C-0002-J001",
+        id: "1c0b5c58-0a1d-4c1e-8f3a-444444444444",
+        agent: "web-developer", artifact: "website-build", step: "make",
+        todo: "Build the home page.", builtFrom: [], version: 1,
+        state: "queued", createdAt: h.time.iso(),
+        period: "2026-12-08-1d" } },
+    } as never);
+    expect(got).toMatchObject({ result: { run: { state: "done" } } });
+    expect(sdk.calls.length).toBeGreaterThan(before);
+    await h.close();
+  },
+  "comment reader": async () => {
+    const before = asked();
+    const h = await host(await freshDb());
+    await paidOrder(h, { client: "walk-client", order: "walk-order",
+      job: "C-0002-J001", doc: "client-brief" });
+    const comments = await commentsOf(h, process.env);
+    await comments!.file({ client: "walk-client", id: "m1",
+      order: "walk-order", service: "website", piece: "home",
+      words: "Please make the opening line shorter.", at: h.time.iso(),
+    } as never);
+    await comments!.readAll("walk-client");
+    expect(asked()).toBeGreaterThan(before);
+    await h.close();
+  },
+  // the writers of the ads and search copy, as the host asks for them;
+  // held (4ts) after the draft is asked for, so nothing is final
+  "ads creatives writer": () => written({ job: "INT-ads-creatives",
+    capEnv: "MARKETING_ADS_CAP_USD", service: "paid-social" }),
+  "search copy writer": () => written({ service: "seo-geo" }),
+  // the team's seat, as the host makes it once the review hold (4ts)
+  // is lifted; the hold itself stays in org/gen-loop.json
+  "team decide seat": async () => {
+    const before = asked();
+    lifted.now = true;
+    try {
+      const seat = await (await hostTeamSeat(process.env))("walk-client",
+        "website");
+      await seat!({ seat: "account-manager", system: "Decide.",
+        task: "The matter." } as never);
+    } finally {
+      lifted.now = false;
+    }
+    expect(asked()).toBeGreaterThan(before);
+  },
+  "read-back page, before payment": async () => {
+    const before = asked();
+    lifted.now = true;
+    try {
+      const rb = await hostReadBack(process.env);
+      await rb.page!({ client: "walk-client", facts: {
+        order: { service: "website" }, sector: "restaurant" } } as never)
+        .catch(() => undefined);
+    } finally {
+      lifted.now = false;
+    }
+    expect(asked()).toBeGreaterThan(before);
+  },
+  // a picture or film asked for inside an agent run: its prompt is
+  // written by a seat before the maker is sent anything
+  "media maker, the prompt's writer": async () => {
+    const h = await host(await freshDb(), { env: { ...ENV,
+      FAL_KEY: "fal-test-key-0001" }, http: { media: async () => {
+      throw new Error("nothing may be sent");
+    } } }, { secrets: { ...FULL.secrets, "fal-key": "FAL_KEY" },
+      vendors: { ...FULL.vendors, media: { fal: { on: true,
+        keySecret: "fal-key" } } } } as never);
+    const client = "walk-client", job = "C-0002-J001";
+    await paidOrder(h, { client, order: "walk-order", job });
+    signBrief("walk-order");
+    await ensureJobFolder(h.ports.store, path.join(box, "jobs"), client,
+      job);
+    const put = await h.ports.files.put(client, { purpose:
+      "request-sheet", extension: "json", bytes: new TextEncoder().encode(
+        JSON.stringify({ sheet: 1, kind: "image", prompt:
+          "A tray of warm date bread on a counter." })) }) as
+      { ref: string };
+    const before = asked();
+    await withUsage({ job, step: "website-build", role: "web-developer",
+      services: ["website"] }, () => inOrderFile(client, () =>
+      h.ports.media.generate(client, { requestSheet: put.ref,
+        kind: "image", provider: "fal", model: "nano_banana_3",
+        step: "generate", piece: "p1", stepId: "s1", component: "c1",
+        asked: { width: 1024, height: 1024, format: "png" } } as never)));
+    expect(asked()).toBeGreaterThan(before);
     await h.close();
   },
   "intake file reader": async () => {
