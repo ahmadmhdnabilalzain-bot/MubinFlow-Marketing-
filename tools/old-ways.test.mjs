@@ -36,6 +36,19 @@ test('planted: a row with no search and no reason is seen', () => {
     waits: { file: 'x', done: 'y' } }), ['x: nothing, yet searched']);
 });
 
+test('planted: an open order is red with no date or a passed one', () => {
+  const row = { id: 'x', order: '5zz', old: 'o' };
+  const at = (open, day) => rowFaults({ ...row, open }, ROOT, day);
+  const open = { due: '2027-01-01', words: 'what still stands' };
+  assert.deepEqual(at(open, '2027-01-01'), []);
+  assert.deepEqual(at(open, '2027-01-02'),
+    ['x: open until 2027-01-01, which has passed']);
+  assert.deepEqual(at({ words: 'w' }, '2026-12-30'),
+    ['x: open with no date']);
+  assert.deepEqual(at({ due: '2027-01-01' }, '2026-12-30'),
+    ['x: open with no words']);
+});
+
 test('every row that searches here catches its planted line', () => {
   for (const row of own.map(compile)) {
     const file = str(row.plant.file), text = str(row.plant.text);
