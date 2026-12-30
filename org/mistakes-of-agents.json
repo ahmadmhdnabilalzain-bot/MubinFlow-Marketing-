@@ -34,7 +34,7 @@
      "packages/marketing/tests/marketing/servi",
      "ces/intake-chat-facts.test.ts"
     ],
-    "name": "am-1: a second wrong reply is a coded refusal, never kept"
+    "name": "am-1: a reply that stays wrong is never kept"
    }
   },
   {

@@ -2,8 +2,8 @@
  "version": 1,
  "subject": "client:intake-organic-social",
  "textHash": [
-  "8ad8ddc743222aae5920dba15b3c5f86347390291560366d3caf",
-  "cd58fa87f00a"
+  "1c50a11cba23a6f1468b363229d3e661f657f58daa9bb86166f2",
+  "eae477826af8"
  ],
  "lines": [
   {
@@ -221,36 +221,6 @@
    "id": "client.intake-organic-social.stage.local-details",
    "ar": "التفاصيل المحلية",
    "en": "Local details"
-  },
-  {
-   "id": [
-    "client.intake-organic-social.dir.polished-premium-fe",
-    "ed"
-   ],
-   "ar": "حساب أنيق وراقٍ: شبكة هادئة وتصوير قوي وكلمات قليلة.",
-   "en": [
-    "Polished premium feed: a calm grid, strong ",
-    "photography, few words."
-   ]
-  },
-  {
-   "id": "client.intake-organic-social.dir.playful-short-video",
-   "ar": [
-    "فيديو قصير مرح أولًا: Reels ومواكبة للرائج ومقاطع ",
-    "سريعة."
-   ],
-   "en": [
-    "Playful short-video first: reels, trends and fast ",
-    "cuts."
-   ]
-  },
-  {
-   "id": "client.intake-organic-social.dir.warm-community",
-   "ar": "مجتمع دافئ: وجوه الناس وكواليس العمل والردود.",
-   "en": [
-    "Warm community: people, behind the scenes and ",
-    "replies."
-   ]
   }
  ],
  "date": "2026-12-21T05:04:38.581Z",
@@ -655,6 +625,15 @@
   "rows": [
    {
     "mark": "4aa0ab259c68da4d"
+   },
+   {
+    "mark": "c3cdbc2b33f670ca"
+   },
+   {
+    "mark": "1c4eecbd4917e94a"
+   },
+   {
+    "mark": "de5cb990fd95b9bf"
    }
   ]
  }

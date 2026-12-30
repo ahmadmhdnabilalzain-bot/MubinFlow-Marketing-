@@ -35,7 +35,6 @@ const TOLD = {
   'copy-review-talk.mjs': ['copy-review-talk.mjs', 'atHome'],
   'film-bar-talk.mjs': ['film-bar-talk.mjs', 'atHome'],
   'gen-loop-talk.mjs': ['gen-loop.mjs', 'atHome'],
-  'guide-audit.mjs': ['guide-audit.mjs', 'fileTalks'],
   'hand-over.mjs': ['hand-over.mjs', 'atHome'],
   'interaction-ruling.mjs': ['website-interaction.mjs', 'atHome'],
   'interaction-trial.mjs': ['interaction-trial.mjs', 'atHome'],
@@ -88,7 +87,6 @@ const WAITING = {
   'comment-reading.mjs': 'the wish-talk branch (comment reading rewritten)',
   'comment-take.mjs': 'the wish-talk branch (comment reading rewritten)',
   'document-sheet-talk.mjs': 'the door branch (documents with no sheet)',
-  'gap-handover.mjs': 'no live caller homes its list yet',
 };
 
 const read = (file) => fs.readFileSync(path.join(LIB, file), 'utf8')

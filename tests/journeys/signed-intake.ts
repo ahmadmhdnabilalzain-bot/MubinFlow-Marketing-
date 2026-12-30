@@ -35,9 +35,18 @@ export const odd = (field: string) => `zq${field.toLowerCase()}zq`;
 /** A client with a site of their own: search work needs one. */
 const SITE = "flourandfig.ae";
 
+/** What a logo's Arabic files print: the client's own Arabic words
+ * (nothing is translated for them), one service for each service. */
+const PRINTED: Record<string, string> = {
+  names: "Demo Bakery / مخبز ديمو", legalName: "Demo Bakery / مخبز ديمو",
+  services: "Custom cakes, Cupcakes", servicesAr: "كعك مخصص، كب كيك",
+  aboutAr: "مخبز منزلي للكعك المخصص", addressAr: "القوز، دبي" };
+
 /** What the client answers, line by line, in the words they say it. */
 export const answersOf = (s: MarketingIntakeService, site = SITE) =>
-  allOf(s, []).map((f) => f.field === "site"
+  allOf(s, []).map((f) => s === "logo-identity" && PRINTED[f.field]
+    ? { field: f.field, value: PRINTED[f.field]! }
+    : f.field === "site"
     ? { field: "site", value: s === "website" ? "none" : site }
     // the languages rule the order (5bf): named, never an odd word
     : f.field === "language"
@@ -155,11 +164,15 @@ async function agentStep(task: Task, tools: Tools,
   const f = loadFixture("client-brief") as any;
   const { release: _r, signOff: _s, approval: _a, clientApproval: _c,
     ledger: _l, returns: _t, changed: _h, ...envelope } = f.envelope;
-  // the fixture's sum is the agency's own assumption here: the gate
-  // refuses a sum stated as the client's that they never wrote
+  // the client never wrote the fixture's sum and a guess is refused: it
+  // is not given, and who is asked stands beside it
   const body = { ...f.body, budget: { ...f.body.budget, mediaMonthly: {
-    assumed: "25000.00", basis: "stand-in", source: "a test, 2026",
-    date: "2026-12-20" } } };
+    notKnown: "The client has not given it.", askedOf: "the client" } },
+    questionsForClient: { ...f.body.questionsForClient, questions: [
+      ...f.body.questionsForClient.questions, {
+        field: "budget.mediaMonthly", group: "money",
+        ask: "What can you spend on advertising in a month?",
+        why: "The plan is sized to it." }] } };
   const version = task.step === "start" ? task.version : task.version + 1;
   const submit = (b: unknown) => tools.call("artifact_submit", {
     as: "for-review", document: { envelope: { ...envelope,
@@ -192,7 +205,7 @@ export async function walkBrief(w: World, client: string,
     const r = await agentStep(task, tools, seen);
     if (!r.ok) problems.push(`${task.agent}: ${r.message}`);
     const at = w.h.time.iso();
-    return { ok: true as const, run: { id: `run-${task.id}`.slice(0, 60),
+    return { ok: true as const, run: { id: task.id,
       client, task: task.id, agent: task.agent, model: "stand-in",
       state: r.ok ? "done" as const : "failed" as const,
       usage: { inputTokens: 0, outputTokens: 0, cachedTokens: 0 },
@@ -223,7 +236,8 @@ export async function clientYes(w: World, client: string,
  * profile, the files an ads order starts from, the chat's list, the yes,
  * the brief signed and approved. Nothing is loosened for a test. */
 export async function saidYes(w: World, client: string,
-  order: { id: string; service?: string | undefined }, site?: string) {
+  order: { id: string; service?: string | undefined }, site?: string,
+  ownFiles = false) {
   const signed = storeBriefConfirmed(w.h.ports.store);
   if (await signed(client, order)) return;
   const service = (order.service ?? "website") as MarketingIntakeService;
@@ -231,7 +245,10 @@ export async function saidYes(w: World, client: string,
   if (!opened.ok) await openAsApp(w, client);
   await w.h.ports.store.create(client, "content-choice",
     { ...marketingFixture("content-choice"), client } as never);
-  if (service === "paid-social") await handInAdFiles(w, client, ["meta"]);
+  // a journey that proves the till without a file hands them in there
+  if (service === "paid-social" && !ownFiles) {
+    await handInAdFiles(w, client, ["meta"]);
+  }
   if (!(await w.s.book.order(client, order.id))?.briefYes) {
     await signedChat(w, client, order.id, service, site);
   }

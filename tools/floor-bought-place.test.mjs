@@ -53,5 +53,5 @@ test('every floor tool that asks a model names its paid place', () => {
       && !/paidPlace\(|floorPartsDir\(/.test(s);
   });
   assert.deepEqual(bad, []);
-  assert.ok(tools.length >= 4, tools.join());
+  assert.ok(tools.length >= 3, tools.join());
 });

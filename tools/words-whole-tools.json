@@ -23,10 +23,7 @@
       "lib/captions-loudness.mjs",
       "lib/captions-run.mjs",
       "lib/claude-ask.mjs",
-      "lib/door-ab-run.mjs",
-      "lib/floor-preflight.mjs",
       "lib/frame-measure.mjs",
-      "lib/guide-audit.mjs",
       "lib/preview-capture-probe.mjs",
       "lib/second-read.mjs",
       "lib/visit/agent/failed.mjs",
@@ -46,35 +43,9 @@
     ]
   },
   {
-    "who": ["the provider's maximum input; the reranking model"],
-    "files": [
-      "lib/rerank-client.mjs"
-    ]
-  },
-  {
     "who": ["page elements, not words; the layout probe"],
     "files": [
       "lib/probe-dom.mjs"
-    ]
-  },
-  {
-    "who": ["the provider's maximum input; the embedding model"],
-    "files": [
-      "lib/retrieval-corpus.mjs"
-    ]
-  },
-  {
-    "who": ["a one-line card of a file the seat then opens whole; the",
-      "seat choosing it"],
-    "files": [
-      "lib/interaction-index.mjs",
-      "lib/study-lines.mjs"
-    ]
-  },
-  {
-    "who": ["a list of search hits, not words; the pool audit"],
-    "files": [
-      "lib/pool-audit.mjs"
     ]
   },
   {
@@ -122,13 +93,6 @@
     ]
   },
   {
-    "who": ["the search query, not the ask itself; the retrieval",
-      "model"],
-    "files": [
-      "lib/picked-pages.mjs"
-    ]
-  },
-  {
     "who": ["the last folders of a path, not words; the fit report"],
     "files": [
       "lib/picture-fit.mjs"
@@ -159,13 +123,6 @@
     ]
   },
   {
-    "who": ["a verdict holds a reason of 300; the reviewer's points",
-      "stay whole beside it"],
-    "files": [
-      "lib/page-review-verdict.mjs"
-    ]
-  },
-  {
     "who": ["an Arabic tool finding holds a message of 300; the seat",
       "that holds the text"],
     "files": [
@@ -192,8 +149,7 @@
       "the exam"],
     "files": [
       "lib/leaders-parse.mjs",
-      "lib/leaders-study.mjs",
-      "lib/pool-exam-run.mjs"
+      "lib/leaders-study.mjs"
     ]
   },
   {

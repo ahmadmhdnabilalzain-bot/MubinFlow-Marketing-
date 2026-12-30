@@ -19,7 +19,9 @@ function shared(service) {
     ? ['every-company', 'every-order'] : [n]));
   const own = new Map(lines(service).map((q) => [q.id, q]));
   const all = names.flatMap(lines).map((q) => ({ ...q, ...own.get(q.id) }));
-  return all.filter((q) => q.field && !q.skipIf
+  // a service leaves out the shared lines it names in `without`
+  const left = raw(service).without ?? [];
+  return all.filter((q) => q.field && !q.skipIf && !left.includes(q.id)
     && (q.required || q.requiredFor?.includes('health')))
     .map((q) => q.field);
 }

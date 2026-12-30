@@ -1708,7 +1708,6 @@
                               "enum": [
                                 "intake",
                                 "adjust",
-                                "readback",
                                 "order"
                               ]
                             },
@@ -1896,15 +1895,13 @@
                 "properties": {
                   "text": {
                     "type": "string",
-                    "minLength": 1,
-                    "maxLength": 20000
+                    "minLength": 1
                   },
                   "chat": {
                     "type": "string",
                     "enum": [
                       "intake",
                       "adjust",
-                      "readback",
                       "order"
                     ]
                   },
@@ -2218,8 +2215,7 @@
                 "properties": {
                   "text": {
                     "type": "string",
-                    "minLength": 1,
-                    "maxLength": 20000
+                    "minLength": 1
                   },
                   "shown": {
                     "type": "string",
@@ -2681,7 +2677,7 @@
                   },
                   "comments": {
                     "type": "string",
-                    "maxLength": 600
+                    "maxLength": 100000
                   },
                   "print": {
                     "type": "string",
@@ -2918,7 +2914,7 @@
                 "properties": {
                   "why": {
                     "type": "string",
-                    "maxLength": 600
+                    "maxLength": 100000
                   }
                 },
                 "additionalProperties": false
@@ -3333,8 +3329,7 @@
                 "properties": {
                   "text": {
                     "type": "string",
-                    "minLength": 1,
-                    "maxLength": 20000
+                    "minLength": 1
                   }
                 },
                 "required": [
@@ -4078,7 +4073,7 @@
                   "message": {
                     "type": "string",
                     "minLength": 1,
-                    "maxLength": 2000
+                    "maxLength": 100000
                   },
                   "lang": {
                     "type": "string",

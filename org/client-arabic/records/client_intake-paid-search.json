@@ -2,8 +2,8 @@
  "version": 1,
  "subject": "client:intake-paid-search",
  "textHash": [
-  "d73c5ffe92a3d1c61ae7d7f69c623498e5fd11429dcafde0fcb8",
-  "612c2ec2dbb5"
+  "c71a34647501fc853b02ceeca1e178b1fbfc6b366aed5cf00957",
+  "7c8d69d41f57"
  ],
  "lines": [
   {
@@ -191,33 +191,6 @@
    "id": "client.intake-paid-search.stage.local-details",
    "ar": "التفاصيل المحلية",
    "en": "Local details"
-  },
-  {
-   "id": "client.intake-paid-search.dir.offer-first-copy",
-   "ar": "نص يبدأ بالعرض: الصفقة والإجراء في السطر الأول.",
-   "en": [
-    "Offer-first copy: the deal and the action in the ",
-    "first line."
-   ]
-  },
-  {
-   "id": "client.intake-paid-search.dir.trust-and-proof-copy",
-   "ar": [
-    "نص الثقة والإثبات: سنوات الخبرة والتقييمات وضمانات ",
-    "واضحة."
-   ],
-   "en": [
-    "Trust and proof copy: years, reviews and clear ",
-    "guarantees."
-   ]
-  },
-  {
-   "id": "client.intake-paid-search.dir.local-convenience-copy",
-   "ar": "نص الراحة المحلية: قريب منك ومفتوح الآن وحجز سريع.",
-   "en": [
-    "Local convenience copy: near you, open now, quick ",
-    "to book."
-   ]
   }
  ],
  "date": "2026-12-21T05:09:42.728Z",
@@ -560,6 +533,15 @@
    },
    {
     "mark": "d19ed538d6a397ca"
+   },
+   {
+    "mark": "dedff935c52ebd3b"
+   },
+   {
+    "mark": "c865f638603e85c4"
+   },
+   {
+    "mark": "3fe42d24c1c3cce2"
    }
   ]
  }
