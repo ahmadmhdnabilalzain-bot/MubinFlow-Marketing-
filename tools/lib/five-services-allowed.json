@@ -155,7 +155,10 @@
     "W7: [/careers|vacanc|brochure|download/],"],
    ["guard",
     "S9: [/giveaway|competition|influencer|paid partnership/],"]
-  ]
+  ],
+  "tools/old-ways.test.mjs": [
+   ["guard","assert.equal(fileHits('a.md', 'we do email ",
+    "marketing').length, 1);"]
   ],
   "tools/visual-evidence.test.mjs": [
    ["guard",
