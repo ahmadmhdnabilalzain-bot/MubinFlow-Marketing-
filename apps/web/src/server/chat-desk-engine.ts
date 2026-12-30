@@ -2,6 +2,8 @@
 // "website" or a service id is the intake chat; "adjust:<job>",
 // "scene:<job>" and "concept:<job>:<order>" are the order's own chats.
 // The page checks who may write before a word is kept.
+import { marketingChatKey,
+  type MarketingIntakeService } from "@payroll/contract";
 import { tooLong } from "@payroll/marketing-client-api/limits";
 import { marketingSceneStateStore } from "@payroll/marketing/marketing";
 import { answeredIn, recordTurns, runChat } from "./chat";
@@ -9,6 +11,7 @@ import type {
   DeskEngine, DeskSaid, DeskTurn, Step, Wanted,
 } from "./chat-desk";
 import { guardedKit } from "./chat-desk-guard";
+import { silent } from "./chat-desk-quiet";
 import { kit } from "./host";
 import type { HostKit } from "./kit";
 import type { Seat } from "./seat";
@@ -48,6 +51,18 @@ async function turns(client: string, talk: string): Promise<DeskTurn[]> {
 
 type Files = { name: string; ref: string }[];
 
+/** Drops the copies kept at once. A file is stored under its own bytes,
+ * so where the chat's copy is the same file, it stays. */
+async function drop(k: HostKit, client: string, talk: string,
+  files: Files) {
+  const g = await k.ports.store.get(client, "intake-chat",
+    marketingChatKey(client, talk as MarketingIntakeService));
+  const held = new Set(g.ok ? g.record.uploads.map((u) => u.ref) : []);
+  for (const f of files) {
+    if (!held.has(f.ref)) await k.ports.files.remove(client, f.ref);
+  }
+}
+
 /** The files kept at once are read back for the chat, which keeps its
  * own copy; the first copy then goes. */
 async function upload(client: string, talk: string, text: string,
@@ -63,8 +78,9 @@ async function upload(client: string, talk: string, text: string,
   }
   const said = await runChat({ kind: "upload", client, text,
     files: read, service: talk }, step, wanted);
-  if (said.ok || said.code === "upload-refused") {
-    for (const f of files) await k.ports.files.remove(client, f.ref);
+  // a silent seat: the chat already holds its own copy of each
+  if (said.ok || said.code === "upload-refused" || silent(said.code)) {
+    await drop(k, client, talk, files);
   }
   return said;
 }
