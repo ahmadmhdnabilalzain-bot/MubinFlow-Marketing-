@@ -86,7 +86,7 @@ async function view(svg: string, b: Brief, size: number, index: number,
   const d = desk(path), t0 = Date.now();
   const end = await o.session.run({ system: SYSTEM, model: o.model,
     limits: o.limits, first: "Look at the mark and give your reading.",
-    native: [], signal: AbortSignal.timeout(o.limits.maxSeconds * 1000),
+    native: [], signal: new AbortController().signal,
     emit: () => {}, tools: TOOLS, dispatch: d.dispatch })
     .catch(() => ({ costMicros: 0 }));
   return scored(d.reading(), b, size, index, o.model, t0,

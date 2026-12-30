@@ -90,16 +90,126 @@
    "an approved Arabic line, hidden until its set is judged again"
  },
  "files": {
+  "agents/web-developer/agent.md": [
+   ["sense",
+    "or kept in code (4pa, 4pc, 4zm). The two video models ar",
+    "e for live action, UGC"]
+  ],
+  "agents/social-media-manager/agent.md": [
+   ["sense",
+    "or kept in code (4pa, 4pc, 4zm). The two video models ar",
+    "e for live action, UGC"]
+  ],
+  "agents/seo-specialist/agent.md": [
+   ["sense",
+    "or kept in code (4pa, 4pc, 4zm). The two video models ar",
+    "e for live action, UGC"]
+  ],
+  "agents/quality-reviewer/agent.md": [
+   ["sense",
+    "or kept in code (4pa, 4pc, 4zm). The two video models ar",
+    "e for live action, UGC"]
+  ],
+  "agents/project-manager/agent.md": [
+   ["sense",
+    "or kept in code (4pa, 4pc, 4zm). The two video models ar",
+    "e for live action, UGC"]
+  ],
+  "agents/ppc-specialist/agent.md": [
+   ["sense",
+    "or kept in code (4pa, 4pc, 4zm). The two video models ar",
+    "e for live action, UGC"]
+  ],
+  "agents/performance-lead/agent.md": [
+   ["sense",
+    "or kept in code (4pa, 4pc, 4zm). The two video models ar",
+    "e for live action, UGC"]
+  ],
+  "agents/operations-manager/agent.md": [
+   ["sense",
+    "or kept in code (4pa, 4pc, 4zm). The two video models ar",
+    "e for live action, UGC"]
+  ],
+  "agents/marketing-strategist/agent.md": [
+   ["sense",
+    "or kept in code (4pa, 4pc, 4zm). The two video models ar",
+    "e for live action, UGC"]
+  ],
+  "agents/marketing-analyst/agent.md": [
+   ["sense",
+    "or kept in code (4pa, 4pc, 4zm). The two video models ar",
+    "e for live action, UGC"]
+  ],
+  "agents/managing-director/agent.md": [
+   ["sense",
+    "or kept in code (4pa, 4pc, 4zm). The two video models ar",
+    "e for live action, UGC"]
+  ],
+  "agents/logo-designer/agent.md": [
+   ["sense",
+    "or kept in code (4pa, 4pc, 4zm). The two video models ar",
+    "e for live action, UGC"]
+  ],
+  "agents/gulf-reader/agent.md": [
+   ["sense",
+    "or kept in code (4pa, 4pc, 4zm). The two video models ar",
+    "e for live action, UGC"]
+  ],
+  "agents/graphic-designer/agent.md": [
+   ["sense",
+    "or kept in code (4pa, 4pc, 4zm). The two video models ar",
+    "e for live action, UGC"]
+  ],
+  "agents/generation-specialist/agent.md": [
+   ["sense",
+    "or kept in code (4pa, 4pc, 4zm). The two video models ar",
+    "e for live action, UGC"]
+  ],
+  "agents/film-producer/agent.md": [
+   ["sense",
+    "or kept in code (4pa, 4pc, 4zm). The two video models ar",
+    "e for live action, UGC"]
+  ],
+  "agents/film-editor/agent.md": [
+   ["sense",
+    "or kept in code (4pa, 4pc, 4zm). The two video models ar",
+    "e for live action, UGC"]
+  ],
+  "agents/cro-specialist/agent.md": [
+   ["sense",
+    "or kept in code (4pa, 4pc, 4zm). The two video models ar",
+    "e for live action, UGC"]
+  ],
+  "agents/creative-director/agent.md": [
+   ["sense",
+    "or kept in code (4pa, 4pc, 4zm). The two video models ar",
+    "e for live action, UGC"]
+  ],
+  "agents/copywriter/agent.md": [
+   ["sense",
+    "or kept in code (4pa, 4pc, 4zm). The two video models ar",
+    "e for live action, UGC"]
+  ],
+  "agents/client-onboarding/agent.md": [
+   ["sense",
+    "or kept in code (4pa, 4pc, 4zm). The two video models ar",
+    "e for live action, UGC"]
+  ],
+  "agents/arabic-editor/agent.md": [
+   ["sense",
+    "or kept in code (4pa, 4pc, 4zm). The two video models ar",
+    "e for live action, UGC"]
+  ],
+  "agents/account-manager/agent.md": [
+   ["sense",
+    "or kept in code (4pa, 4pc, 4zm). The two video models ar",
+    "e for live action, UGC"]
+  ],
   "tools/owner-rules-in-roles.test.mjs": [
    ["proc","['4so', /Outside talent \\(UGC, photographers, shooters\\)","/],"],
    ["proc",
     "'Outside talent (UGC, photographers, shooters): book at ",
     "their own',"]
-  ],
-  "tools/lib/build-role.mjs": [
-   ["technical",
-    "+ ' live action, UGC and cinematic work; code tools make",
-    " vector and UI'"]
   ],
   "packages/marketing/tests/marketing/stored-retired.test.ts": [
    ["guard","const DOC = { artifact: \"account-plan\", version: 1 };"],

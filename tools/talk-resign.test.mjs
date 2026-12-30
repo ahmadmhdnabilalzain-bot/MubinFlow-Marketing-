@@ -10,6 +10,7 @@ import { signConcept } from './lib/concept-sign.mjs';
 import { handOverProblems } from './lib/hand-over.mjs';
 import { judgeStep } from './lib/picture-judge.mjs';
 import { directorSignOff } from './lib/visual-flow-records.mjs';
+import { withBasis } from './lib/judge-basis-testkit.mjs';
 
 const { filed } = await import('./visual-flow.mjs');
 const { doneProblems } = await import('./lib/step-loop.mjs');
@@ -43,9 +44,11 @@ function reworked(step) {
   const second = { ...made, round: 2, files: [put('a.r2.png', 'two')],
     reworked: 'hand-over/x' };
   const intake = { kind: 'stand-in', file: put('brief.md', '# Brief') };
-  const file = put('order.json', JSON.stringify({ client: 'c', intake,
-    orderVersion: 1, records: [made, signed, second],
-    signed: ['website-concept', step] }));
+  const order = { client: 'c', intake, orderVersion: 1,
+    records: [made, signed, second], signed: ['website-concept', step] };
+  // a picture step is judged by the signed concept and the brief
+  const file = put('order.json', JSON.stringify(step === 'website-concept'
+    ? order : withBasis(path.dirname(png), order)));
   fs.mkdirSync(path.join(path.dirname(file), 'docs'));
   return { file, order: () => JSON.parse(fs.readFileSync(file, 'utf8')) };
 }
