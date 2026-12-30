@@ -1,6 +1,7 @@
 // The old ways the owner's orders replaced (LEDGER 5dr): one row or more
 // an order in org/old-ways.json, searched over every tracked file. A row
-// either searches here (words, paths) or names the test that already does.
+// searches here (words, paths), names the test that already does, or says
+// why its order removed nothing.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -119,8 +120,10 @@ export function due(row, root = ROOT) {
 /** Why a row's search is not there to be run. */
 export function rowFaults(row, root = ROOT) {
   const own = row.words || row.paths;
-  const held = due(row, root) ? row.held ?? [] : [];
-  const out = own || row.held?.length ? [] : ['no search'];
+  const held = due(row, root) ? (row.held ?? []).map(str) : [];
+  // an order that removed nothing says why, and searches for nothing
+  const out = own || row.held?.length || row.nothing ? [] : ['no search'];
+  if (row.nothing && (own || row.held)) out.push('nothing, yet searched');
   if (own && !row.plant) out.push('no planted line');
   for (const test of held) {
     if (!fs.existsSync(path.join(root, test))) {

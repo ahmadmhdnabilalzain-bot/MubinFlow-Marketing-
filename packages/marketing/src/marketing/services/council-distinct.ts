@@ -121,7 +121,7 @@ function readDecision(text: string, ids: string[], gates: Gates) {
 
 /** The judge's rounds used up, the managing director decides the five
  * with everything said before them. The council never fails for the
- * count: with no usable answer the five last read stand. */
+ * count: when no answer comes the five last read stand. */
 export async function marketingCouncilDecides(r: CouncilRun, seat: string,
   ranked: Backed[], rounds: Round[], gates: Gates) {
   const ids = ranked.map((x) => x.draft.id);

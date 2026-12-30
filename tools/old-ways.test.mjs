@@ -28,6 +28,14 @@ test('every row has a search that is there to be run', () => {
   assert.equal(new Set(rows.map((r) => r.id)).size, rows.length);
 });
 
+test('planted: a row with no search and no reason is seen', () => {
+  const row = { id: 'x', order: '5zz', old: 'o' };
+  assert.deepEqual(rowFaults(row), ['x: no search']);
+  assert.deepEqual(rowFaults({ ...row, nothing: 'an order of work' }), []);
+  assert.deepEqual(rowFaults({ ...row, nothing: 'n', held: ['a'],
+    waits: { file: 'x', done: 'y' } }), ['x: nothing, yet searched']);
+});
+
 test('every row that searches here catches its planted line', () => {
   for (const row of own.map(compile)) {
     const file = str(row.plant.file), text = str(row.plant.text);

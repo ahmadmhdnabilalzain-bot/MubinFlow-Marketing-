@@ -4,8 +4,9 @@
 // session, no Anthropic key, no batch route), and the ranked preflight
 // (blind readers, `preflightMaker`) looks at them before the client
 // sees the preview. A paid order never receives canned text: with no
-// door, no signed brief, or no usable answer the maker throws, and the
-// machine holds the order under that reason and tries again.
+// door, no signed brief, or an answer that cannot be read the maker
+// throws, and the machine holds the order under that reason and tries
+// again.
 import { unlessSilent } from "../../../tools/lib/seat-silence.mjs";
 import { createHash } from "node:crypto";
 import { marketingSpoken } from "@payroll/contract";
