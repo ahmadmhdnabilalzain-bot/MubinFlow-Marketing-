@@ -34,7 +34,7 @@ import {
   changeSetOf, inLanguages, packFiles, setProblems, unwritten,
   type Approval, type ChangeSet, type FindingIn,
 } from "./search-set";
-import { quietDue, quieted, refused, unanswered, type Quiet }
+import { quietDue, quieted, refused, heldDraft, unanswered, type Quiet }
   from "./search-quiet";
 
 export type Who = "client" | "agent";
@@ -369,6 +369,7 @@ export async function tick(o: SearchOrder, p: SearchPorts, at: string,
     } catch (e) {
       if (unanswered(e)) {
         o.quiet = quieted(o.quiet, s.id, at);
+        if (heldDraft(e)) o.quiet.held = true;
         o.log.push(`${s.id}: no answer: ${(e as Error).message}`);
         break;
       }
