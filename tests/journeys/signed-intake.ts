@@ -39,6 +39,9 @@ const SITE = "flourandfig.ae";
 export const answersOf = (s: MarketingIntakeService, site = SITE) =>
   allOf(s, []).map((f) => f.field === "site"
     ? { field: "site", value: s === "website" ? "none" : site }
+    // the languages rule the order (5bf): named, never an odd word
+    : f.field === "language"
+      ? { field: "language", value: "English and Arabic" }
     : ["motion", "testimonials", "notReady"].includes(f.field) ? f
       : { field: f.field,
         value: inFull(s, f.field, `We say ${odd(f.field)} here`) });

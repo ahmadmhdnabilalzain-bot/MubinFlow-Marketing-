@@ -33,7 +33,7 @@ import { startSearchFromChat }
 import { Trail } from "./kit";
 import { signedPaid } from "./kit";
 import {
-  fillSearchForm, payAndStart, SECRET, signUp, world, type World,
+  payAndStart, SECRET, signUp, world, type World,
 } from "./world";
 import { saidYes } from "./signed-intake";
 
@@ -162,7 +162,6 @@ describe("seo-geo: report, revision, next month", () => {
     const { up, records } = await fileOrder(w, t, site.url, 1);
     const { client } = up;
     const id = up.order.id;
-    await fillSearchForm(w, client, id);
     await payAndStart(w, t, up);
     const get = () => records.get<SearchOrder>("search-order",
       `${client}/${id}`);
@@ -228,7 +227,6 @@ describe("seo-geo: report, revision, next month", () => {
       start: "2027-01-20" });
     const id2 = m2.up.order.id;
     expect(id2).not.toBe(id);
-    await fillSearchForm(w, client, id2);
     await payAgain(w, m2.up);
     const get2 = () => records.get<SearchOrder>("search-order",
       `${client}/${id2}`);
