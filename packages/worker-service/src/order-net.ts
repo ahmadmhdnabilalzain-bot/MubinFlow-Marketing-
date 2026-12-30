@@ -164,6 +164,12 @@ const schedule: Kind = { ...flow, unpaid: () => false, held: (r, now) => {
   // the client's yes is awaited by the content order: its row is the one
   if (posts.some(([id]) => !o.sent?.[id] && !o.approvals?.[id]
     && o.shownAt?.[id])) return clear;
+  // the client links their accounts; with nothing planned yet the content
+  // order's row is the one. A step that fails is ours until it passes
+  if (!o.failures?.[o.step]) {
+    if (o.step === "link") return client(o.since);
+    if (o.step === "calendar" && posts.length === 0) return clear;
+  }
   const report = o.reportAt && Date.parse(o.reportAt) > now
     && posts.every(([id]) => o.sent?.[id]);
   return report ? clear : stuck(o.step);

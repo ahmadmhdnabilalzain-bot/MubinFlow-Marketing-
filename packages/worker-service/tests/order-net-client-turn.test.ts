@@ -29,17 +29,32 @@ const TURNS: [string, string][] = [
     ["website-order", s] as [string, string]),
   ...["link", "creatives", "money"].filter((s) =>
     (ADS_STEPS as readonly string[]).includes(s))
-    .map((s) => ["ads-order", s] as [string, string])];
+    .map((s) => ["ads-order", s] as [string, string]),
+  // the client links their accounts; nothing is planned before that
+  ["schedule-order", "link"] as [string, string]];
 
 describe("an order that only waits for its client", () => {
   it.each(TURNS)("%s at %s is never said to stand still",
     async (kind, step) => {
       const state = { step, since: at(0), failures: {}, held: {},
-        creatives: {} };
+        creatives: {}, planned: {}, sent: {}, approvals: {} };
       expect(await told(kind, state, 1)).toEqual([]);
       for (const row of await told(kind, state, 40)) {
         expect(row).toContain("waiting for the client since");
       }
+    });
+  // the content order's own row speaks for content not yet made
+  it("a schedule with no content yet is not said to stand still",
+    async () => {
+      expect(await told("schedule-order", { step: "calendar",
+        since: at(0), failures: {}, planned: {}, sent: {},
+        approvals: {} }, 40)).toEqual([]);
+    });
+  it.each(["link", "calendar"])("a schedule whose %s fails is ours",
+    async (step) => {
+      const [row] = await told("schedule-order", { step, since: at(0),
+        failures: { [step]: 3 }, planned: {}, sent: {}, approvals: {} }, 2);
+      expect(row).toContain("stands still at");
     });
   it("a logo step of ours is still said to stand still", async () => {
     const [row] = await told("logo-order", { step: PAID_STEPS[1],
