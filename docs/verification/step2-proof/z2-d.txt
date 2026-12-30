@@ -33,3 +33,18 @@ client acts 5, 9, 10: tests red on the lead's head, green after
   host-prod logo, website, order-net           10 files, 66 passed
   journeys logo, website                        9 files, 30 passed
   typecheck of the three packages and line length passed
+
+rows a done step left open: 3 tests red, then green (15dbb205b7)
+  whole worker-service suite, before the lead merge: 320 files
+  passed, 1 skipped; 2143 tests passed, 2 skipped
+  journeys website, social-content, logo: 10 files, 37 passed
+
+FREEZE 8d18d3b410, no red
+  node tools/lead/prove.mjs 8d18d3b410 --jobs 1 --only
+  proof-real-server,proof-social-forty,proof-rig-social
+  real-server 32 cases, 0 failed (712 s)
+  social-forty 10 cases, 0 failed (291 s)
+  rig-social 18 cases, 0 failed (1255 s)
+  packages/queue: 25 files passed, 1 skipped; 95 tests, 2 skipped
+  packages/worker-service: 324 files passed, 1 skipped;
+  2161 tests passed, 2 skipped
