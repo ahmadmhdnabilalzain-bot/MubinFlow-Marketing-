@@ -28,6 +28,13 @@ describe("the Arabic gate's talk words", () => {
     expect(texts(t).slice(1)).toEqual(["I put that line right.",
       "I find no fault in these lines."]);
   });
+  it("carries what must change, where, and to what", async () => {
+    const { r } = await run([failing("a", FIXED), PASS],
+      [rewrite("a", FIXED)]);
+    const t = r.record.talks!.find((x) => x.id === "t:editor")!;
+    expect(t.turns![0]!.text).toContain(
+      `[a] the wording is wrong | Change to: ${FIXED}`);
+  });
   it("asks a reader with no words again, then holds the text", async () => {
     const { r, d } = await run(["VERDICT: pass"], []);
     expect(r.approved).toBe(false);
