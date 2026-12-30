@@ -3,6 +3,7 @@
 // manager and the onboarding agent each say they have the ruling.
 import { marketingRuling } from "@payroll/contract/ruling";
 import { z } from "zod";
+import { marketingSeenText } from "@payroll/engine/marketing";
 import type { MarketingIntakeRuler } from "@payroll/marketing/marketing";
 import { marketingRunnerOne, type IntakeAgentsConfig,
   type IntakeAgentStats } from "./intake-agents";
@@ -43,11 +44,15 @@ export function runnerIntakeRuler(cfg: IntakeAgentsConfig,
     return r.value;
   };
   return {
-    rule: marketingRuling((t) => ask("managing-director",
+    rule: marketingRuling((t: Parameters<MarketingIntakeRuler["rule"]>[0],
+      seen: Parameters<MarketingIntakeRuler["rule"]>[1]) =>
+      ask("managing-director",
       "Two agents did not agree "
       + "whether a client's draft brief is enough. You rule; your ruling "
-      + "is final.", RULING, Ruling, talk(t))),
-    takeBack: (t, question) => ask(t.ruler!, question, BACK, Back, talk(t)),
+      + "is final.", RULING, Ruling,
+      `${marketingSeenText(seen)}\n${talk(t)}`)),
+    takeBack: (t, question, seen) => ask(t.ruler!, question, BACK, Back,
+      `${seen ? `${marketingSeenText(seen)}\n` : ""}${talk(t)}`),
     have: (who, t) => ask(who, "A manager has ruled a talk of yours. The "
       + "ruling is final. Say whether you confirm it, in your own words.",
     HAVE, Have, talk(t)),

@@ -212,6 +212,13 @@ async function takeUp(ops: MarketingStore, client: string,
   await oldNames(ops, client, l.records.map((r) => r.record), now);
   await marketingWhichOrderAgain(ops, client, now);
   for (const { record: c } of l.records) {
+    if (c.unshown) {
+      const at = await whereAsked(ops as Tx, c, now);
+      if (at.period !== undefined
+        && await again(ops, client, c.id,
+          { now, period: at.period }) === true) taken += 1;
+      continue;
+    }
     for (const who of marketingTalkWaits(c)) {
       const t = await ops.get(client, "task", taskOf(c, who));
       // a channel that acts in its own code has no task to look for, and

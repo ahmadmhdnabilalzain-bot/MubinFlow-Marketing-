@@ -10,9 +10,11 @@ const KEY = "rim-202702-001";
 const SIGNED = { signOff: { by: "creative-director", date: "2026-12-05" } };
 const S = (r: R) => r.host.ports.store;
 
-async function put(r: R, name: string, more: object = {}, key?: string) {
+async function put(r: R, name: string, more: object = {}, key?: string,
+  jobNumber?: string) {
   const d: any = document(name, r.client, more);
-  const rec = { ...d, key: key ?? d.key };
+  const rec = { ...d, key: key ?? d.key,
+    ...(jobNumber ? { jobNumber } : {}) };
   const w = await S(r).create(r.client, "document", rec);
   if (!w.ok) throw new Error(`${name}: ${w.message}`);
 }
@@ -65,7 +67,12 @@ describe("a signed piece becomes a post", () => {
   it("stores the post and the held action once, with the platform's "
     + "files", async () => {
     const r = await rigged();
-    await put(r, "design-deliverable", {}, KEY);
+    const job = await S(r).create(r.client, "job", { client: r.client,
+      number: "C-0001-J001", n: 1, kind: "website", title: "Order",
+      openedBy: { kind: "system", id: "test" },
+      openedAt: "2026-12-01T00:00:00Z" });
+    expect(job.ok).toBe(true);
+    await put(r, "design-deliverable", {}, KEY, "C-0001-J001");
     await put(r, "copy-deliverable", SIGNED, KEY);
     await exported(r, 1, "instagram.carousel-item", `${r.client}/media/a1.jpg`);
     await exported(r, 2, "instagram.carousel-item", `${r.client}/media/a2.jpg`);
@@ -82,6 +89,7 @@ describe("a signed piece becomes a post", () => {
     expect(a).toMatchObject({ state: "held", allowedBy: { by: "awaiting",
       person: "client" }, platform: "instagram", item: { type:
       "calendar-slot", id: KEY } });
+    expect(a.jobNumber).toBe("C-0001-J001");
     // asked again: nothing is made twice
     await marketingMakePosts(S(r) as any, r.client);
     expect((await posts(r)).filter((x: any) => x.id === p.id)).toHaveLength(1);

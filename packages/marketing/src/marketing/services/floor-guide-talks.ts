@@ -14,7 +14,7 @@ import {
   type MarketingFloorGuideline,
 } from "@payroll/contract";
 import {
-  marketingSaid,
+  marketingSaid, marketingSeenText,
   marketingTalkActed, marketingTalkAgain,
   marketingTalkDue, marketingTalkAnswer, marketingTalkConfirm,
   marketingTalkOpen, marketingTalkRefused, marketingTalkRule,
@@ -56,6 +56,8 @@ export class FloorTalks {
   private readonly ruled = new Map<string, boolean>();
   /** What code itself found on a refusal: the ruler is told it. */
   private readonly found = new Map<string, string | undefined>();
+  /** The sector each guideline is for; "every sector" for a general one. */
+  private readonly sector = new Map<string, string>();
 
   /** The talks a stopped run left on file. */
   private readonly filed: Map<string, MarketingTalk>;
@@ -160,6 +162,9 @@ export class FloorTalks {
         FLOOR_TALK_CHECKER, marketingSaid(why), this.now(
           )));
     }
+    for (const s of draft.sectors) {
+      for (const g of s.guidelines) this.sector.set(g.id, s.sector);
+    }
     for (const [id, v] of bad) this.refuse(v, byId.get(id), last);
   }
 
@@ -210,6 +215,7 @@ export class FloorTalks {
         text: x.text })) }));
     const got = await marketingAsRuling(() => ask("ruler",
       `TALKS:\n${JSON.stringify(cases)}\n\n`
+      + `${marketingSeenText(this.seen(ids))}\n\n`
       + "Round 1: rule each: keep (the guideline stands as written) or "
       + `drop. Answer with JSON only: ${RULINGS}`, RULINGS,
     readRulings(ids)));
@@ -224,6 +230,19 @@ export class FloorTalks {
     await this.confirmRuled(ids, ask);
   }
 
+  /** What the manager rules on beside the talks. */
+  private seen(ids: string[]) {
+    return {
+      brief: JSON.stringify({ for: "the floor guidelines every website "
+        + "page is built to", each: ids.map((id) => ({ "floor guideline": id,
+        sector: this.sector.get(id) ?? "every sector",
+        "sites studied": this.stands.get(id)?.sites ?? [] })) }),
+      client: "A floor guideline holds for every website: it is for no "
+        + "one order, so no client's words come into it.",
+      work: JSON.stringify(ids.map((id) => ({ id,
+        guideline: this.stands.get(id) ?? "already dropped" }))) };
+  }
+
   /** A "keep" after a "drop" lifts it only on the ruler's own yes to
    * the take-back. */
   private async takeBacks(ids: string[], ask: FloorTalkAsk):
@@ -232,7 +251,8 @@ export class FloorTalks {
       const t = this.talks.get(id)!;
       if (!marketingTalkTakeBackOwed(t)) continue;
       const back = await marketingAsRuling(() => ask("ruler",
-        marketingTalkTakeBackQuestion(t), MARKETING_SAY_TAKE_BACK,
+        `${marketingTalkTakeBackQuestion(t)}\n\n`
+        + marketingSeenText(this.seen([id])), MARKETING_SAY_TAKE_BACK,
         (text) => {
           const got = marketingTakeBackRead(text);
           if (got === null) throw new Error("no takeBack true or false");

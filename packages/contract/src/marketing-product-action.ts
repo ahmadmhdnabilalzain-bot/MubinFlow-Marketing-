@@ -3,6 +3,7 @@
 import { z } from "zod";
 import { IsoDate, Money, Timestamp, text } from "./primitives";
 import { MarketingId } from "./marketing-id";
+import { MarketingJobNumber } from "./marketing-product-job";
 import { MarketingPeriod } from "./marketing-fields";
 import { MarketingRef } from "./marketing-fields";
 import { MarketingAgentId } from "./marketing-org";
@@ -138,6 +139,9 @@ function checkTarget(a: Target, ctx: Ctx) {
 export const MarketingAction = z.strictObject({
   id: MarketingId,
   client: MarketingClientId,
+  /** The order's job number, from the road that queued it; absent only
+   * where the action belongs to no order. */
+  jobNumber: MarketingJobNumber.optional(),
   classId: MarketingActionClassId,
   agent: MarketingAgentId,
   payload: MarketingActionPayload,

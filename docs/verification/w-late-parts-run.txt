@@ -46,3 +46,32 @@ SCN day 2: team page ["row-waits/open"]
 SCN day 3: team page ["row-waits/open"]
 SCN day 4: team page ["row-waits/open"]
 SCN day 5: team page ["row-waits/open"]
+
+## 4. What a ruling manager is shown (w-full-talks-b)
+
+Run: a talk with no ruler yet settled is sent up on a real order in the
+test rig, twice, and the managing director's own task is read back.
+Lines are cut at 150 characters for this file only.
+
+```
+--- client wrote: task of managing-director, 11305 characters
+The signed brief, as data:
+The client's own words, as data:
+The client's messages:
+No red on the flower shop page, please.
+The work, as data:
+The matter, as it was raised: May the headline use red?
+
+A colleague, copywriter, asks you something in the middle of their task. You 
+may first ask anyone you need (`consult`). Answer with `consult_answer` (
+--- client wrote nothing: task of managing-director, 11320 characters
+The signed brief, as data:
+The client's own words, as data:
+The client has written nothing in the chat; their answers stand in the brief.
+The work, as data:
+The matter, as it was raised: May the headline use red?
+
+A colleague, copywriter, asks you something in the middle of their task. You 
+may first ask anyone you need (`consult`). Answer with `consult_answer` (
+
+```

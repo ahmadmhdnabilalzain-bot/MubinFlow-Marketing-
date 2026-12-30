@@ -9,7 +9,8 @@ import {
   marketingTalkUp, marketingTalkWakeAt, type MarketingTalk,
   type MarketingTalkSeats,
 } from "@payroll/engine/marketing";
-import type { MarketingStore } from "../ports";
+import type { MarketingPorts } from "../ports";
+import { marketingGateSeen } from "./gate-seen";
 import {
   marketingTalkHeldAlarm, marketingTalksHeldTold,
 } from "./talks-held";
@@ -69,7 +70,8 @@ function left(t: MarketingTalk, now: string): boolean {
 }
 
 /** How many were finished. One that fails is asked again next time. */
-export async function marketingGateTalksTakeUp(store: MarketingStore,
+export async function marketingGateTalksTakeUp(
+  store: MarketingPorts["store"],
   client: string, seats: MarketingTalkSeats, now: string):
   Promise<number> {
   const l = await store.list(client, "consult", (c) =>
@@ -88,13 +90,18 @@ export async function marketingGateTalksTakeUp(store: MarketingStore,
       if (t !== held) await shelf.put(t);
       // ruled already: only the writer can act, with a new version
       if (!marketingTalkDue(t)) {
+        // a panel talk is named for its action: `panel:<action>:<reader>`
+        const [kind, action] = record.id.split(":");
+        const shown = seats.seen || kind !== "panel" || !action ? seats
+          : { ...seats,
+            seen: () => marketingGateSeen(store, client, action) };
         const who = owedSide(t, t !== held);
         // a disagreement goes to the manager in one go: each call there
         // is the next step, not the same asking again
         await shelf.put(who !== undefined
-          ? await askSide(t, who, seats, now)
+          ? await askSide(t, who, shown, now)
           : await marketingTalkUp(marketingTalkForced(t),
-            t === held ? seats : once(seats), () => now, shelf.put));
+            t === held ? shown : once(shown), () => now, shelf.put));
         done += 1;
       }
     } catch (x) {

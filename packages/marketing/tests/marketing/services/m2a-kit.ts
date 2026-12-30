@@ -197,13 +197,18 @@ export async function m2aRig(more: {
     pauses: [], level: 0 }, sw.version);
   const brief = read("client-brief");
   const { release: _r, ...env } = brief.envelope;
-  const put = await store.create(CLIENT, "document", { client: CLIENT,
+  const signed = { client: CLIENT,
     body: brief.body, envelope: { ...env, client: CLIENT, version: 1,
       status: "signed-off", date: DATE,
       signOff: { by: "account-manager", date: DATE },
       clientApproval: { name: "Faisal", role: "Operations manager",
-        date: DATE, proof: "Email" } } });
-  if (!put.ok) throw new Error(put.message);
+        date: DATE, proof: "Email" } } };
+  // the order of a job has its own signed brief: a ruling reads it
+  for (const of of [{}, ofJob()].slice(0, RIG.job === undefined ? 1 : 2)) {
+    const put = await store.create(CLIENT, "document",
+      { ...signed, ...of } as never);
+    if (!put.ok) throw new Error(put.message);
+  }
   const ports = host.ports;
   const settings = MarketingOperatorSettings.parse(
     marketingFixture("operator-settings"));

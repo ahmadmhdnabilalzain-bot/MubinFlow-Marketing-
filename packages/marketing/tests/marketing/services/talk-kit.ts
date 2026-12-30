@@ -51,4 +51,16 @@ export async function order(r: Rig, number: string) {
     openedBy: { kind: "system", id: "test" },
     openedAt: "2026-12-01T00:00:00Z" });
   expect(made.ok, made.ok ? "" : made.message).toBe(true);
+  await signedBrief(r, number);
+}
+
+/** The order's signed brief: a ruling about an order reads it. */
+export async function signedBrief(r: Rig, jobNumber: string) {
+  const l = await r.ports.store.list(CLIENT, "document", (d) =>
+    d.envelope.artifact === "client-brief");
+  const brief = l.ok ? l.records[0]?.record : undefined;
+  if (!brief) throw new Error("the rig has no client brief");
+  const w = await r.ports.store.create(CLIENT, "document",
+    { ...brief, jobNumber });
+  expect(w.ok, w.ok ? "" : w.message).toBe(true);
 }

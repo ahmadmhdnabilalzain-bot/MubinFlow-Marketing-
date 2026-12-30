@@ -57,10 +57,9 @@ describe("the maker's task after a ruling", () => {
     expect(todo).toContain(SHORT);
     expect(todo).toContain(old);
   });
-  it.each(KINDS)("%s: too long to fit, the talk is named", async (c, old) => {
+  it.each(KINDS)("%s: a long ruling is in the task whole", async (c, old) => {
     const todo = await placed(talk(c, LONG));
-    expect(todo.length).toBeLessThanOrEqual(2000);
-    expect(todo).toContain("`talk_read` (talk \"talk-1\")");
+    expect(todo).toContain(LONG);
     expect(todo).toContain(old);
   });
   it("a long refused work is named where it is, never cut", async () => {
