@@ -192,8 +192,8 @@ export const REFUSED: Record<string, L> = {
     + "read, or the order stops.", "يُغلق هذا البند تلقائياً عند إمكان "
     + "قراءة التعليقات أو توقف الطلب."),
   "note-needed": l("Write what you did first.", "اكتبوا ما فعلتم أولاً."),
-  "note-long": l("Your note is over 500 letters. Shorten it.",
-    "ملاحظتكم تزيد على 500 حرف. اختصروها."),
+  "note-long": l("Too long for one note. Send a file, or two notes.",
+    "أطول من ملاحظة واحدة. أرسلوها في ملف أو على ملاحظتين."),
   "not-found": WORDS.gone,
   moved: held("This row was answered or changed since the page was read; "
     + "nothing more was done."),

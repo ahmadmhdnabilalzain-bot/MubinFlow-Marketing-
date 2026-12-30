@@ -13,8 +13,6 @@ import {
 import { giveList } from "../../../packages/signup/tests/list-kit";
 import { loadFixture } from
   "../../../packages/contract/tests/marketing-fixture";
-import { giveList } from
-  "../../../packages/marketing/tests/marketing/services/list-kit";
 import { kit as hostKit } from "../src/server/host";
 import { world } from "../src/server/signup-world";
 import type { HostKit } from "../src/server/kit";

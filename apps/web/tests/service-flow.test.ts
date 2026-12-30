@@ -56,7 +56,7 @@ const peopleFor = (service: MarketingIntakeService): ChatPeople => {
       ready: true, floor: floorOf(service), needs: NEEDS,
       brief: [{ heading: "Business", text: "A home bakery in Dubai." }],
       brandSource: { kind: "none" }, ...GUARD(service) }) as
-    MarketingIntakeAgent)) };
+    MarketingIntakeAgent) };
 };
 
 describe("sign-up takes each of the five services", () => {

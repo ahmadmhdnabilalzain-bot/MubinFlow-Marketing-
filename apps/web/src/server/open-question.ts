@@ -54,7 +54,7 @@ export async function answerQuestion(seat: Seat, client: string,
   const q = await openQuestionFor(seat, client);
   if (!q || q.job !== job) return "not-open";
   if (!text.trim()) return "say-what";
-  if (tooLong(text, "other")) return "too-long";
+  if (tooLong(text)) return "too-long";
   if (marketingCardRefusal(text)) return "card";
   if (q.asked) return answerAgent(client, job, text);
   // outside the five services: said so, and nothing of it is kept
@@ -80,7 +80,7 @@ async function keepAnswer(seat: Seat, client: string, q: OpenQuestion,
   if (asksNewWork(text)) return "new-order";
   // the profile keeps the words whole or not at all (4za)
   const say = `${q.ask ?? "Asked for this order"}: ${text}`;
-  if (tooLong(say, "other")) return "too-long";
+  if (tooLong(say)) return "too-long";
   const kept = q.ask === null
     ? await logoDo(seat, client, job, { kind: "facts", text })
     : await saveAnswersOf(seat, client, { [job]: text })

@@ -33,7 +33,7 @@ export function DirectionPick({ d, order, l, pick }: {
     <form action={pick} className="grid gap-2">{hidden}
       <label htmlFor="other-idea" className="app-t-label">
         {w(l, "other")}</label>
-      <WordGuard kind="other">
+      <WordGuard>
         <Textarea id="other-idea" name="text" dir="auto" required />
       </WordGuard>
       <Button type="submit" variant="secondary" block

@@ -30,7 +30,7 @@ function Add({ product, l, acts }: { product: string | undefined; l: L;
         {MARKETING_DOSSIER_AREAS.map((a) => <option key={a} value={a}>
           {w(l, `area.${a}`)}</option>)}
       </select>
-      <WordGuard kind="other">
+      <WordGuard>
         <Textarea name="say" dir="auto" required rows={3}
           aria-label={w(l, "add")} className="min-h-20" />
       </WordGuard>

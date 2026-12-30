@@ -41,7 +41,7 @@ async function fact(k: HostKit, seat: Seat, client: string, job: string,
     .concat(words);
   const at = await k.ports.clock.now();
   // past what one request holds, numbered requests keep every word
-  const parts = tooLong(wordsData, "other")
+  const parts = tooLong(wordsData)
     ? marketingWordParts(wordsData, CLIENT_WORDS_MAX - 40)
       .map((p, i, all) => `[part ${i + 1} of ${all.length}] ${p}`)
     : [wordsData];
