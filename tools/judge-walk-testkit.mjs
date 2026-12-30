@@ -276,7 +276,7 @@ export const GOOD = {
       'icons', 'texture', 'forms'].map((p) => [p, scored])) } } }),
   'sector-bar-compare': say({ weakestFirst: ['A', 'B'],
     why: { A: [{ aspect: 'design', why: 'the headline is cut off' }] } }),
-  'second-read': say({ road: 'ask-client', words: 'w', ar: 'ع' }),
+  'second-read': say({ road: 'smaller-scope', words: 'w' }),
   'concept-distinct-judge': say({ difference: 8, reason: 'r' }),
   'fresh-eyes': say({ c: { sector: 'bakery', offer: 'bread' } }),
   'rule-answer': say({ findings: [], notes: [] }),

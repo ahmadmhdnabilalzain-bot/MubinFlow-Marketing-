@@ -14,7 +14,6 @@ import { ruledOn } from './site-ruled.mjs';
 import { reopenForRuling, ruledDocs, SITE_DOCS } from './site-stale.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
-import { answerFrom } from './second-read.mjs';
 import { freshReadSeats } from './second-read-wiring.mjs';
 import { readOrderFile, writeOrderFile } from './hand-edit.mjs';
 import { withUsage } from './usage.mjs';
@@ -176,15 +175,6 @@ export function websiteOrderPort(client, files, flow, dry = false,
       finish({ file: files[id] }, cr.round);
     }
   };
-  /** The answer to a question the senior seat asked joins the order. */
-  const takeWords = async (c, id) => {
-    if (!picks?.words) return;
-    // read as a writer reads: what is filed while we wait is kept
-    const order = readOrderFile(files[id]);
-    if (answerFrom(order, await picks.words(c))) {
-      writeOrderFile(files[id], order);
-    }
-  };
   /** The client's approval and hosting choice join the order file
    * (WL-10), once the build stands. */
   const takeActs = async (c, id) => {
@@ -218,7 +208,6 @@ export function websiteOrderPort(client, files, flow, dry = false,
       const waiting = await lockPick(c, id);
       await takeAdjusts(c, id);
       if (!dry) await takeChanges(c, id);
-      await takeWords(c, id);
       await takeActs(c, id);
       // a refusal another build has answered in full is closed by any tick
       if (readJson(files[id]).signed?.includes('website-build')) {
