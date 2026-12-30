@@ -51,7 +51,7 @@ async function writeCap(files: MarketingFolderFile[], jobsRoot: string) {
 }
 
 // our own door or gateway turning a call away, not the model failing
-const REFUSED =
+export const DOOR_REFUSED =
   /\b(usage|sector bar|generation loop|talk|rule)\b[^:]{0,20}refused/;
 
 /** A run our own door refused is one team row for the job's agent,
@@ -65,7 +65,7 @@ async function seatRow(store: MarketingStore, client: string,
   if (run.state === "done") {
     await marketingHeldOver(store, client, subject, "a run got through",
       at);
-  } else if (REFUSED.test(why)) {
+  } else if (DOOR_REFUSED.test(why)) {
     await marketingHeldAlarm(store, client, subject, "your work",
       `We refused our own call, so ${task.agent} has not run. ${why}`
         .slice(0, 400), at, "run");

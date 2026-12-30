@@ -8,7 +8,7 @@ import { dueAfter } from "./order-held";
 /** The step a seat has not answered: since when, how often asked, when
  * last and when next. */
 export type Quiet = { step: string; since: string; tries: number;
-  last: string; next: string };
+  last: string; next: string; held?: true };
 
 /** A talk's own wake this soon after an asking is that asking again. */
 const SAME_MS = 5 * 60_000;
@@ -18,6 +18,11 @@ const SAME_MS = 5 * 60_000;
  * (paid-row.mjs `later`, a held row on the fault). Neither is a try. */
 export const unanswered = (e: unknown): boolean => isSilence(e)
   || Boolean((e as { held?: unknown } | null)?.held);
+
+/** True where our own review holds the draft (4ts): no try either, and
+ * the team's row says so. */
+export const heldDraft = (e: unknown): boolean =>
+  (e as { heldDraft?: unknown } | null)?.heldDraft === true;
 
 /** True where our key or credit was refused (seat-silence.mjs
  * `accountFault`): no try is counted, the team is told at once. */
