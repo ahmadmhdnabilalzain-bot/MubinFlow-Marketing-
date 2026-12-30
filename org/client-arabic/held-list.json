@@ -108,6 +108,7 @@
   "app-client-job.change-first",
   "app-client-job.held-note",
   "app-client-job.held-step",
+  "app-client-job.last-check",
   "app-home.answers-go",
   "app-home.answers-lead",
   "app-home.answers-title",

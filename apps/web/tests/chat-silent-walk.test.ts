@@ -133,13 +133,15 @@ describe("a silent seat, end to end", () => {
         .quiet).toBe(true));
       down = false;
       await later(6 * 60);
+      const codes = (await viewOf("website")).extras.map((x) => x.code);
+      expect(codes).not.toContain("secret");
       const g = await w.kit.ports.store.get(CLIENT, "intake-chat",
         marketingChatKey(CLIENT, "website"));
+      expect(g.ok ? g.record.turns.filter((t) => t.from === "agent"
+        && t.text.startsWith("notes.txt was not kept, because")) : [])
+        .toHaveLength(1);
       const up = g.ok ? g.record.uploads.at(-1)! : undefined;
       expect(up?.summary).toContain("was not kept");
-      // named once, in the words of the held line
-      expect(g.ok && g.record.turns.filter((t) => t.from === "agent"
-        && t.text.includes("notes.txt was not kept"))).toHaveLength(1);
       expect((await w.kit.ports.files.read(CLIENT, up!.ref)).ok)
         .toBe(false);
     });
