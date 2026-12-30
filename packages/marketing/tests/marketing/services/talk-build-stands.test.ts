@@ -83,9 +83,11 @@ describe("the council's ruling", () => {
   const council = (rulings = [true], stands = false) => {
     let objections = 0, m = 0;
     const asked: string[] = [], other: string[] = [];
+    const prompts: string[] = [];
     const say: MarketingCouncilSay = async (id, _s, prompt, read) => {
       if (prompt.startsWith("Rule on")) {
         asked.push(id);
+        prompts.push(prompt);
         if (!rulings[m++]) return null;
         return read({ ruling: RULED, stands });
       }
@@ -95,14 +97,26 @@ describe("the council's ruling", () => {
       if (!prompt.startsWith("Confirm")) other.push(prompt);
       return read({ confirm: (objections += 1) > 3, words: "Noted." });
     };
-    return { asked, other, run: () => marketingCouncilTalk(
-      "C-0001-J001", "beta", "alpha", "The five stand.", say) };
+    return { asked, other, prompts, run: (none = false) =>
+      marketingCouncilTalk(
+      "C-0001-J001", "beta", "alpha", "The five stand.", say,
+      none ? undefined
+        : { brief: "THE BRIEF", client: "THE WORDS", work: "THE SIX" }) };
   };
 
   it("is asked of the director and, standing, ends the talk", async () => {
     const c = council([true], true);
     expect((await c.run()).state).toBe("confirmed");
     expect(c.asked).toEqual(["managing-director"]);
+  });
+  it("shows the director the whole case, or asks nothing", async () => {
+    const c = council([true], true);
+    await c.run();
+    for (const part of ["THE BRIEF", "THE WORDS", "THE SIX",
+      "The five stand."]) expect(c.prompts[0]).toContain(part);
+    const without = council([true], true);
+    expect((await without.run(true)).state).not.toBe("confirmed");
+    expect(without.asked).toEqual([]);
   });
   // the picks are not remade in the talk, so no words of the chair act
   it("that does not stand holds, and no replacement is asked", async () => {

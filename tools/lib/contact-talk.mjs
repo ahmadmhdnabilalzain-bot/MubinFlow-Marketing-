@@ -9,6 +9,7 @@
 // dead way, or a button that does not lead to the client's own action, is
 // a fact, and no ruling lets it through.
 import { keptRefused } from './lift-gate.mjs';
+import { asRuling } from './ruling-model.mjs';
 import { TAKE_BACK_SHAPE, tookBack } from './talk-second.mjs';
 import { RULE_FORM } from './judge-talk.mjs';
 import { changeTalk, talkList as store, talksIn }
@@ -78,14 +79,15 @@ export function openSign(file) {
 /** A stopped finding whose row a person released: the manager rules on
  * it again, and each side then says it has the ruling. Only an express
  * take-back lets the work stand (talk-second.mjs). */
-export async function ruleAgain({ file, say }) {
+export async function ruleAgain({ file, say, work }) {
   const asked = talksIn(file).filter((t) => stoppedWork(t)
     && t.turns.some((x) => x.released && x.at >= t.stopped));
   for (const t of asked) {
-    const reply = takeBackOf(await say(t.ruler, 'contact-rule', 'This work '
-      + 'was stopped and a person asks for your ruling on it again. You are '
-      + `the manager above both. ${DATA} ${RULE_ASK}${RULE_FORM}\n\n${
-        turnsOf(t)}\n\n${TAKE_BACK_SHAPE}`));
+    const reply = takeBackOf(await asRuling(() => say(t.ruler,
+      'contact-rule', 'This work was stopped and a person asks for your '
+      + `ruling on it again. You are the manager above both. ${DATA} ${
+        RULE_ASK}${RULE_FORM}\n\n${turnsOf(t)}\n\n${TAKE_BACK_SHAPE}`),
+    work()));
     if (!reply) {
       throw new Unread('rule', t.ruler, `${t.ruler} gave no ruling again`);
     }
