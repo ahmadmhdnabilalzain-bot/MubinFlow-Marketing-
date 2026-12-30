@@ -29930,11 +29930,11 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/gate-kept.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// shown; a piece that changed, or that a check then ",
-    "refuses, drops it"
+    "refuses, drops it ⏎ * never holds another's yes. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -44408,6 +44408,20 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/order-clock.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/order-close.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// cannot be closed are owed: the failure is logged, never ",
+    "thrown (the step ⏎ /** Is the order held by this row ",
+    "again? Such a row is never closed. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/one-row-a-matter.test.ts"
    ]
   },
   {
