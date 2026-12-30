@@ -1,11 +1,12 @@
 # Handover
 
-Updated: 2026-12-30T19:50Z
+Updated: 2026-12-30T21:40Z
 
 The owner, 07:35Z: "You are the lead ... and carry on" (LEDGER 5el). Step 2
-is on main since 19:49Z. This file is renewed every 2 hours (5en). The owner
-sleeps since 17:45Z (5eo): finish all five tasks, each tested, green, merged
-and proven on main; then save this file and wait for their next word.
+is on main since 19:49Z and proven there. This file is renewed every 2 hours
+(5en). The owner sleeps since 17:45Z (5eo): finish all five tasks, each
+tested, green, merged and proven on main; then save this file and wait for
+their next word.
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, `claude/adoring-rubin-ijyjx6`. It
 holds every earlier lead's branch whole, main, and task 3 joined: THIS branch
@@ -34,30 +35,36 @@ in the files below.
    needed, finish all five tasks today, archive the finished ones. 29 were
    archived at 07:58Z, every head checked on GitHub.
 
-## NOW, 30 DECEMBER, 20:00Z
+## NOW, 30 DECEMBER, 21:40Z
 
 - Briefs of today: `docs/briefs/day-30/`. Every worker is a sub-session of
   this one; its branch is named in its brief. Session ids: list_sessions.
-- STEP 2 IS ON MAIN: 97cef1d343, merged 19:49Z after its check (78 of 78
-  parts on 998bfc1ea8) and the shared proof were green (A, C, D in
-  `docs/verification/step2-proof/`). The whole proof runs AGAIN on
-  97cef1d343: main's own check (run 52827317121) and A, C, D by their
-  sessions (files main-A, main-C, main-D). Step 2 is called finished only
-  when these are green. Then the lines of `docs/owner-orders.md` and the
-  live page change.
+- STEP 2 IS DONE: 97cef1d343 on main, its own check green in every part
+  (run 52827317121; one midnight test was run again once), A, C and D green
+  again on main (`docs/verification/step2-proof/` main-A, -C, -D).
 - Owed to the owner: main before step 2 had the same website refusal (read
   in code, not run); the earlier walks missed it because their website
   agents were stand-ins behind the paid door.
 - After all builds are merged and green the lead lifts the judging hold in
   `org/gen-loop.json` (4vx), never a worker.
 - Run `npm run gen:text` after EVERY change of this file.
-- Task 3: JOINED on `claude/w-fourth-with-2` 87fa3b8402, every part in,
-  quick checks and typecheck green, and taken into this branch. A draft pull
-  request from here to main runs the whole suites on GitHub: PUSH NOTHING
-  while it runs. Two sessions read the owner's orders point by point in it
-  (`docs/briefs/day-30/11-points.md`). Mends go to the session "join 5". Few
-  sessions can run at once: use them for what GitHub cannot run. 5do stands
-  there as an open order, due 1 January, until the clean-up joins.
+- Task 3: joined, on this branch (`claude/w-fourth-with-2` is the same
+  head). A draft pull request to main runs GitHub's whole check on it: PUSH
+  NOTHING to this branch while it runs; save on `claude/w-closed-loop`.
+  OPEN BLOCKER, being built on `claude/w-review-3-chats`: the client's one
+  yes in the chat was never written on the signed brief, so a paid order's
+  documents were refused and a second yes was asked. The code now puts that
+  yes on the brief at sign-off, and nobody releases the brief. Until it is
+  in, the pilot, web, worker and e2e walks are red. Two smaller reds:
+  `claude/w-host-guide-pdf`.
+- Task 3, gaps found by reading the orders point by point (28 of sections 2
+  to 4 in `docs/verification/task3-proof/points-talks.md`; services and
+  first chat by `claude/w-points-2`), each its own branch, merged after or
+  with task 3: `claude/w-line-skips` (no checklist line skipped),
+  `claude/w-talk-holds` (no message with a part missing),
+  `claude/w-talk-noend` (no count ends a talk), `claude/w-ruler-case` (a
+  ruling sees the whole case, on Opus). The last three wait for a free
+  session: send each "Start your brief now.".
 - Task 4: `claude/w-every-task-2` a40a205c92: 905 tasks, each with one
   agent; takes task 3's version in, then its own pull request.
 - Task 5: `claude/w-clean-own-order`, `claude/w-clean-files` and
@@ -74,7 +81,8 @@ their word only. Nothing else is worked on, no service is tested, and
 nothing old is touched.
 
 - 1: DONE, on main, proven before and after.
-- 2: both steps on main; step 2's proof on main is running.
+- 2: both steps on main, proven before and after; the gaps found since are
+  mended with task 3.
 - 3: the five services are on main; the newer orders about the client's
   checklist and payment wait in the fourth merge.
 - 4: a list on a branch, not on main. 5: prepared, nothing deleted.
@@ -159,7 +167,7 @@ Prefix claude/w-, session prefix session_013JoX; each session is idle.
 - A ledger entry needs: org/ledger-scope.json scope, a map entry in
   org/ledger-map/4vi-launch-terms.json ({id, class, grade, evidence,
   why}) and, when partial, a debt entry in org/ledger-debt.json.
-- next ledger number: 5en. A push of notes alone: [skip ci].
+- next ledger number: 5ep. A push of notes alone: [skip ci].
 
 ## Rules that are easy to break
 

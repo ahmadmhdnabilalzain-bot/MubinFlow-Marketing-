@@ -2,8 +2,8 @@
  "version": 1,
  "subject": "client:invoice",
  "textHash": [
-  "b6f896053fa85e6051821f5558b323430e095e9ae9997c7965ee",
-  "fc4afa47643c"
+  "5f2fc13151308ad1dea1f4ee10fe9ce1b6cbda20297e8e6b57ec",
+  "cc4f87850089"
  ],
  "lines": [
   {
@@ -60,11 +60,6 @@
    "id": "client.invoice.total-aed",
    "ar": "الإجمالي بالدرهم",
    "en": "Total (AED)"
-  },
-  {
-   "id": "client.invoice.credit-for-the-study-fee-paid",
-   "ar": "رصيد رسوم الدراسة المدفوعة بالدرهم",
-   "en": "Credit for the study fee paid (AED)"
   },
   {
    "id": "client.invoice.amount-due-aed",
@@ -272,5 +267,16 @@
     }
    ]
   }
- ]
+ ],
+ "retired": {
+  "judgedTextHash": [
+   "b6f896053fa85e6051821f5558b323430e095e9ae9997c7965ee",
+   "fc4afa47643c"
+  ],
+  "rows": [
+   {
+    "mark": "0d1c900cc6cfd166"
+   }
+  ]
+ }
 }

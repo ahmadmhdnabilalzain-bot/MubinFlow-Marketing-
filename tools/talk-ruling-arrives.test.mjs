@@ -71,6 +71,10 @@ test('site-return: the writer has the ruling and the old copy', () => {
   make();
   const asked = fs.readFileSync(log, 'utf8').trim().split('\n')
     .map((l) => JSON.parse(l));
+  // every point reaches the writer in its words, never as nothing
+  assert.deepEqual(asked.filter((c) =>
+    /^[\w-]+: undefined$/m.test(c.task)).map((c) => c.step), [],
+  'a point reached the writer without its words');
   const RULING = 'Keep the line as the writer has it.';
   const handed = asked.filter((c) => c.role === 'copywriter'
     && !c.step.startsWith('talk-') && c.task.includes(RULING));

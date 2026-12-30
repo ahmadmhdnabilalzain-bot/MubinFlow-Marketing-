@@ -5,11 +5,13 @@ import { marketingAdjustmentAsked, marketingFinalApproval }
 import { loadFixture } from "../../../contract/tests/marketing-fixture";
 import { passRound } from "./adjust-kit";
 import { passFloor } from "./floor-kit";
+import { fileCited } from "./services/inputs-kit";
 import { C, client, V, world } from "./zip-kit";
 
 async function asked() {
   const w = await world();
   const b = loadFixture("website-build");
+  await fileCited(w.store, C, { ...b, jobNumber: w.job } as never);
   await w.store.create(C, "document", { client: C, jobNumber: w.job,
     envelope: { ...b["envelope"] as object, client: C, version: V },
     body: b["body"] } as never);

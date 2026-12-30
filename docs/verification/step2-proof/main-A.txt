@@ -1,0 +1,39 @@
+Proof on main, letter A: 97cef1d343a3, 30 December 2026 (UTC).
+Stand-in seats and seller only. No model call, no paid call, nothing sent.
+Each run on a throwaway tree of that commit, rigs outside the repository,
+ANTHROPIC_BASE_URL=http://127.0.0.1:9.
+
+Website order, one seat silent to day 6, the team page answering, walk to
+3 days after delivery (CASES=<seat> CLOSES=page)
+  seat     delivered  open rows  client told  approval asked
+  maker    day 8      1          2            after the judge's "match"
+  builder  day 8      1          3            after the judge's "match"
+  judge    day 8      1          3            after the judge's "match"
+  maker answered again at day 6.04, builder 6.04, judge 6.04 (the maker
+  also answered at day 0.00, before the silent days).
+  Days 2 to 5: held at website-visuals, website-build, build-match;
+  approval not asked and no verdict on file.
+  The open row in each: the client's consent words, filed at intake, which
+  waits for the client's yes.
+
+Social order, 40 days, seat silent days 1 to 4 (all cases; none, page,
+go-on): 18 of 18 ended as the rig's rule asks
+  clean: delivered day 3, sends 2, rows 0 (3 of 3)
+  writer, judge, seller down: delivered day 6, sends 2, rows 0 (9 of 9)
+  lost picture, none and page: held, rows open, client told, sends 2
+  lost picture, go-on: delivered day 8, sends 4, failed 2
+  lost answer, none and page: held, rows open, client told, sends 2
+  lost answer, go-on: delivered day 8, sends 3, failed 1
+
+Known-host website order (godaddy): 2 of 2 tests; deliveries 1, told 1,
+no "no host" line.
+
+Ads journey (TALK_CLOCK=1), 5 of 5 tests
+  reader back day 10, 20 days: 55 asks, preview link made
+  reader never back, 20 days: 84 asks, no link, held for the team
+  client waits at link, preview, money, 40 days: one team row each, first
+  on day 3, 4, 5; not reopened
+Intake journey, sign-up then nothing, 40 days, paid-social and
+logo-identity: 2 of 2 tests; 0 messages, 0 rows.
+
+Not run here: live model seats, a browser run.

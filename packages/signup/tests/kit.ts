@@ -100,7 +100,12 @@ export async function giveRecommendation(w: ReturnType<typeof world>,
     "agency-recommendation.json"), "utf8"))) as
     { envelope: object; body: object };
   edit?.(f.body);
-  // what it cites is on file first, as after a real study
+  // what it cites is on file first, as after a real study. A study is
+  // free and runs before any brief: no stray brief stands in for the one
+  // the paid job writes, which the client then says yes to.
+  const env = f.envelope as { builtFrom?: { artifact: string }[] };
+  env.builtFrom = (env.builtFrom ?? []).filter((x) =>
+    x.artifact !== "client-brief");
   const r = await createCited(w.host.ports.store, client, { client,
     envelope: { ...f.envelope, client }, body: f.body } as never);
   if (!r.ok) throw new Error(r.message);
