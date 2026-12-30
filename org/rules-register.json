@@ -21947,15 +21947,14 @@
     "the layout, colors combination, menus, animation,,etc\""
    ],
    "applies": [
-    "process"
+    "picture"
    ],
-   "check": "n/a",
-   "reasonKey": "fact",
-   "reason": [
-    "fact (ledger map): superseded by 5dt: studies and ",
-    "guidelines were pool text"
+   "check": "code",
+   "evidence": [
+    "packages/contract/tests/marketing-floor.test.ts",
+    "packages/marketing/tests/marketing/floor-judge.test.ts"
    ],
-   "kinds": "all"
+   "kinds": "social-content social-campaigns pictures-and-video"
   },
   {
    "id": "L-4mj",

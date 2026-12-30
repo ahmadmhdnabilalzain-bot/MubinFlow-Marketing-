@@ -4,7 +4,6 @@ import { describe, expect, it } from "vitest";
 import {
   MarketingCharge,
   MarketingInvoice,
-  MarketingPlanApproval,
   MarketingProviderFunding,
   MarketingTopUp,
 } from "../src/marketing-product-billing";
@@ -14,47 +13,6 @@ import { checkRecord, issuePath, product } from "./marketing-product-fixture";
 const OP = { userId: "u-op-1", name: "Olu", role: "operator" };
 const TAX = { number: "TRN100", rate: "5", amount: "75.00" };
 
-describe("plan approval (rule 10)", () => {
-  checkRecord("plan-approval", MarketingPlanApproval, [
-    ["no documents", "documents", []],
-    ["no budget allocation among them", "documents",
-      [{ artifact: "content-calendar", version: 2 }], "documents"],
-    ["a budget allocation with no version",
-      "documents.0.version", undefined],
-    ["approval by a client member", "approvedBy.role", "client-member"],
-    ["approval by the operator", "approvedBy.role", "operator"],
-    ["no charge", "charge", undefined],
-    ["a charge that is not an id", "charge", "c1"],
-    ["a content budget that is negative", "budgets.contentCreating",
-      "-1.00"],
-  ]);
-  checkRecord("plan-approval-boost-only", MarketingPlanApproval, [
-    ["a charge on a plan with no content budget", "charge",
-      "00000000-0000-4000-8000-000000000002"],
-    ["a content budget above zero and no charge", "budgets.contentCreating",
-      "1.00", "charge"],
-    ["no documents", "documents", []],
-    ["no budget allocation among them", "documents",
-      [{ artifact: "content-calendar", version: 2 }], "documents"],
-    ["approval by a client member", "approvedBy.role", "client-member"],
-  ]);
-  it("accepts a plan with a zero content budget and no charge", () => {
-    const p = product("plan-approval-boost-only");
-    expect(p.charge).toBeUndefined();
-    expect(p.budgets.contentCreating).toBe("0.00");
-    expect(issuePath(MarketingPlanApproval, p)).toBe(null);
-  });
-  it("accepts a plan with a content budget and its charge", () => {
-    const p = product("plan-approval");
-    expect(Number(p.budgets.contentCreating)).toBeGreaterThan(0);
-    expect(issuePath(MarketingPlanApproval, p)).toBe(null);
-  });
-  it("accepts a zero boosting budget when the content budget is paid", () => {
-    const p = withPath(product("plan-approval"),
-      "budgets.boostingAndOthers", "0.00");
-    expect(issuePath(MarketingPlanApproval, p)).toBe(null);
-  });
-});
 describe("invoice (rule 9)", () => {
   checkRecord("invoice", MarketingInvoice, [
     ["a gross that is not the net", "gross", "1600.00"],
@@ -90,7 +48,7 @@ describe("invoice (rule 9)", () => {
 });
 describe("charge (rule 9)", () => {
   checkRecord("charge", MarketingCharge, [
-    ["an amount other than the content budget", "amount", "1499.00",
+    ["an amount other than the top-up", "amount", "1499.00",
       "amount"],
     ["an amount of zero", "amount", "0.00"],
     ["a top-up charge for another amount", "for",
@@ -119,14 +77,6 @@ describe("charge (rule 9)", () => {
   });
 });
 describe("boosting money is never charged (4d)", () => {
-  const plan = () => product("plan-approval");
-  it("refuses a plan charge for the boosting budget", () => {
-    const boost = plan().budgets.boostingAndOthers;
-    expect(Number(boost)).toBeGreaterThan(0);
-    const c = withPath(withPath(product("charge"), "amount", boost),
-      "for.contentCreatingBudget", plan().budgets.contentCreating);
-    expect(issuePath(MarketingCharge, c)).toBe("amount");
-  });
   it("refuses a charge whose reason is ad spend", () => {
     for (const kind of ["boosting", "ad-spend", "boost"]) {
       const c = withPath(product("charge"), "for",
@@ -134,8 +84,8 @@ describe("boosting money is never charged (4d)", () => {
       expect(MarketingCharge.safeParse(c).success).toBe(false);
     }
   });
-  it("charges only for a plan, a top-up or a service order", () => {
-    const kinds = ["plan", "top-up", "service"];
+  it("charges only for a top-up or a service order", () => {
+    const kinds = ["top-up", "service"];
     const src = readFileSync(join(__dirname, "../src/" +
       "marketing-product-billing.ts"), "utf8");
     const block = /const ChargeFor[\s\S]*?\]\);/.exec(src)![0];

@@ -3,7 +3,7 @@
 import { OUTWARD } from './release.mjs';
 
 export const SCREEN_IDS = ['intake', 'recommendation', 'setup', 'terms',
-  'strategy', 'plan', 'batch', 'campaign', 'queue', 'grant', 'change',
+  'strategy', 'batch', 'campaign', 'queue', 'grant', 'change',
   'library', 'flagged', 'link', 'switch', 'order', 'concepts', 'handover'];
 // A read-only screen shows things; it asks for and creates nothing.
 const ACTS = ['documents', 'actions', 'standing', 'grants', 'verb',
@@ -11,7 +11,7 @@ const ACTS = ['documents', 'actions', 'standing', 'grants', 'verb',
 export const WHENS = ['always', 'in-scope', 'new-or-major',
   'first-or-changed', 'new-campaign'];
 export const VERBS = ['confirm', 'approve', 'release', 'choose'];
-const DOC_SCREENS = ['intake', 'recommendation', 'setup', 'strategy', 'plan',
+const DOC_SCREENS = ['intake', 'recommendation', 'setup', 'strategy',
   'batch', 'campaign', 'change', 'concepts', 'handover'];
 const ACTION_SCREENS = ['batch', 'campaign', 'handover'];
 const WHO = { flagged: 'named-on-item', queue: 'named-on-class',
@@ -69,32 +69,18 @@ function actionProblems(screen, ids, ctx) {
   return out;
 }
 
-function planProblems(plan, ctx) {
-  const named = new Set(list(plan.documents).map((d) => d.artifact));
-  const listed = new Set(list(plan.standing));
-  const out = [];
-  for (const id of listed) {
-    const s = ctx.standing.get(id);
-    if (!s) out.push(`plan: "${id}" is not a standing release`);
-    else if (s.inProduct !== true) {
-      out.push(`plan: "${id}" is not in the product`);
-    } else if (!named.has(s.basedOn)) {
-      out.push(`plan: "${id}" is based on a document not on the plan`);
-    }
-  }
-  for (const s of ctx.standing.values()) {
-    if (s.inProduct === true && named.has(s.basedOn) && !listed.has(s.id)) {
-      out.push(`plan: standing release "${s.id}" is missing`);
-    }
-  }
-  if (plan.charges !== 'content-creating-budget') {
-    out.push('plan: charges is not "content-creating-budget"');
-  }
-  if (plan.renews !== true) out.push('plan: renews is not true');
-  return out;
+// Documents the client sees that no step asks them to approve.
+function shownProblems(shown, ctx) {
+  if (shown === undefined) return [];
+  if (!Array.isArray(shown)) return ['shown: is not a list'];
+  return shown.flatMap((a) => {
+    if (!ctx.arts.has(a)) return [`shown: "${a}" is not an artifact`];
+    return ctx.arts.get(a) === true ? []
+      : [`shown: "${a}" is not in the product`];
+  });
 }
 
-function grantProblems(grant, ctx, planIds) {
+function grantProblems(grant, ctx, setIds) {
   const out = [];
   for (const g of list(grant.grants)) {
     const s = ctx.standing.get(g.standing);
@@ -102,8 +88,8 @@ function grantProblems(grant, ctx, planIds) {
     else if (s.inProduct !== true) {
       out.push(`grant: "${g.standing}" is not in the product`);
     }
-    if (planIds.has(g.standing)) {
-      out.push(`grant: "${g.standing}" is created by the plan`);
+    if (setIds.has(g.standing)) {
+      out.push(`grant: "${g.standing}" is created by a setting`);
     }
     for (const c of ctx.classes.values()) {
       if (c.standing === g.standing && c.inProduct && c.person !== g.person) {
@@ -151,7 +137,7 @@ function arabicProblems(a) {
   return out;
 }
 
-function settingsProblems(settings, planIds) {
+function settingsProblems(settings, ctx) {
   const r = settings?.replies;
   if (!r) return ['settings: replies is missing'];
   const out = arabicProblems(settings.arabicCheck);
@@ -159,8 +145,9 @@ function settingsProblems(settings, planIds) {
     out.push('settings: replies options are not client and agents');
   }
   if (r.default !== null) out.push('settings: replies default is not null');
-  if (!planIds.has(r.creates)) {
-    out.push(`settings: replies creates "${r.creates}", not on the plan`);
+  if (ctx.standing.get(r.creates)?.inProduct !== true) {
+    out.push(`settings: replies creates "${r.creates}", which is not a `
+      + 'standing release');
   }
   if (!list(r.options).includes(r.when)) {
     out.push(`settings: replies when "${r.when}" is not an option`);
@@ -189,7 +176,7 @@ function personProblems(screens) {
 // Every standing cell of a live kind rests on a release the client made;
 // every person cell of an outward class has a screen; every standing
 // release in the product has a way to be created.
-function reachProblems(screens, ctx, planIds) {
+function reachProblems(screens, ctx, setIds) {
   const grants = new Map(list(screens.grant?.grants)
     .map((g) => [g.standing, g.person]));
   const shown = new Set(ACTION_SCREENS.flatMap((k) =>
@@ -200,7 +187,7 @@ function reachProblems(screens, ctx, planIds) {
     if (!c.inProduct) continue;
     const cells = [c.level0, c.level1, c.level2];
     if (LIVE.includes(c.kind) && cells.includes('standing')
-      && !planIds.has(c.standing) && grants.get(c.standing) !== 'client') {
+      && !setIds.has(c.standing) && grants.get(c.standing) !== 'client') {
       out.push(`class ${c.id}: standing "${c.standing}" is not made by `
         + 'the client');
     }
@@ -210,7 +197,7 @@ function reachProblems(screens, ctx, planIds) {
     }
   }
   for (const s of ctx.standing.values()) {
-    if (s.inProduct === true && !planIds.has(s.id) && !grants.has(s.id)) {
+    if (s.inProduct === true && !setIds.has(s.id) && !grants.has(s.id)) {
       out.push(`standing release ${s.id}: no screen creates it`);
     }
   }
@@ -225,21 +212,19 @@ function context(arts, standing, classes, services, life) {
       list(s.artifacts).map((a) => [a, s.id]))), life: life ?? {} };
 }
 
-function screenProblems(screens, ctx) {
-  const planIds = new Set(list(screens.plan?.standing));
+function screenProblems(screens, ctx, setIds) {
   const out = [];
   for (const id of DOC_SCREENS.filter((x) => screens[x])) {
     out.push(...docProblems(id, screens[id], ctx));
   }
-  if (screens.plan) out.push(...planProblems(screens.plan, ctx));
   for (const id of ACTION_SCREENS.filter((x) => screens[x])) {
     out.push(...actionProblems(id, list(screens[id].actions), ctx));
   }
-  if (screens.grant) out.push(...grantProblems(screens.grant, ctx, planIds));
+  if (screens.grant) out.push(...grantProblems(screens.grant, ctx, setIds));
   if (screens.switch) out.push(...switchProblems(screens.switch));
   if (screens.order) out.push(...orderProblems(screens.order));
   if (screens.library) out.push(...libraryProblems(screens.library));
-  return [...out, ...reachProblems(screens, ctx, planIds)];
+  return [...out, ...reachProblems(screens, ctx, setIds)];
 }
 
 export function checkProduct(product, arts, standing, classes, services,
@@ -251,8 +236,10 @@ export function checkProduct(product, arts, standing, classes, services,
     if (!SCREEN_IDS.includes(s)) out.push(`screen ${s}: not a known screen`);
   }
   const ctx = context(arts, standing, classes, services, life);
-  const planIds = new Set(list(screens.plan?.standing));
-  return [...out, ...screenProblems(screens, ctx),
-    ...settingsProblems(product?.settings, planIds),
+  const made = product?.settings?.replies?.creates;
+  const setIds = new Set(made ? [made] : []);
+  return [...out, ...screenProblems(screens, ctx, setIds),
+    ...settingsProblems(product?.settings, ctx),
+    ...shownProblems(product?.shown, ctx),
     ...personProblems(screens)];
 }
