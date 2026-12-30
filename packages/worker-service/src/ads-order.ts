@@ -4,7 +4,8 @@
 // the client to approve the money, and only then starts. Silence may
 // approve wording (after a reminder), never money. Each tick takes the
 // order as far as it goes; every outside door is a port (`ads-ports`).
-import { heldDraft, unanswered } from "./search-quiet";
+import { heldDraft, unanswered, refused }
+  from "./search-quiet";
 import { noteNudge, reminded } from "./silence-nudge";
 import { delayMatter, delayed, delayPassed } from "./delay-lines";
 import { recordStops } from "./stops";
@@ -255,8 +256,14 @@ const theirs = (x: unknown) => x instanceof StrangerAccount
 async function failed(r: AdsRun, x: unknown): Promise<JobRan> {
   const { s } = r;
   // silence is no try on the step: nothing is counted, nothing gives up
-  if (unanswered(x)) {
+  if (unanswered(x) || refused(x)) {
     s.held[s.step] = [String((x as Error).message)];
+    if (refused(x) && !s.asks?.[s.step]?.row) {
+      await fileMatter(r.e, heldKey(r, s.step), { client: r.client,
+        order: r.order, kind: "ads-held", at: r.at, reasons: [`The ${
+          s.step} step waits: our key or credit was refused. ${
+          s.held[s.step]![0]}`] });
+    }
     if (heldDraft(x)) {
       await fileMatter(r.e, heldKey(r, s.step), { client: r.client,
         order: r.order, kind: "ads-held", at: r.at, reasons: [`The ${
