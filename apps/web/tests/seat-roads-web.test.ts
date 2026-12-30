@@ -22,6 +22,8 @@ import { SERVER_UNSET, standInClaude }
 import { ensureJobFolder }
   from "../../../packages/host-prod/src/job-usage";
 import { CLIENT, jobWorld, markPaid } from "./job-world";
+import { createCited }
+  from "../../../packages/marketing/tests/marketing/services/inputs-kit";
 
 const sdk = vi.hoisted(() => {
   const calls: string[] = [];
@@ -81,7 +83,8 @@ afterAll(async () => {
 async function delivered() {
   const f = loadFixture("website-build");
   const { release: _r, ...base } = f["envelope"] as { release?: unknown };
-  const put = await w.kit.ports.store.create(CLIENT, "document", {
+  // what it cites is filed first: nothing builds on an unfiled document
+  const put = await createCited(w.kit.ports.store, CLIENT, {
     client: CLIENT, jobNumber: w.job, envelope: { ...base,
       client: CLIENT, version: 40, status: "signed-off",
       signOff: { by: "operations-manager", date: "2027-07-01" } },
@@ -125,7 +128,8 @@ describe("every road of the web server to a seat", () => {
       "website", brief: {} } as never))
       .catch(() => undefined)));
   it("the intake chat's ruler", () => reaches(() => sdk.calls.length,
-    () => inChat(() => runnerChatPeople().ruler.rule(talk as never))
+    () => inChat(() => runnerChatPeople().ruler.rule(talk as never,
+      { brief: "No order is tied to this.", client: "", work: "Words." }))
       .catch(() => undefined)));
   it("the scope judge of a job page chat", () => reaches(
     () => sdk.calls.length,
