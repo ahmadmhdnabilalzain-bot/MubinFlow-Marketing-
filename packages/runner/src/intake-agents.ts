@@ -18,6 +18,7 @@ import type {
 } from "@payroll/marketing/marketing";
 import { marketingDistinctFiles } from "@payroll/marketing/marketing";
 import { priced } from "./model-cost";
+import { longRead } from "./long-read";
 import { readAgentFile, type AgentFile } from "./definition";
 import {
   stagedChatRules, stagedReplyProps, stagedReviewRules, stagedSetData,
