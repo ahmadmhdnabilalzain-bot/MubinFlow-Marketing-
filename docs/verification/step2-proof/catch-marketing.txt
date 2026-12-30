@@ -1,0 +1,114 @@
+Every catch on a road to a seat: packages/marketing/src and
+packages/runner/src (30 December). key = refused key.
+Paths are under packages/.
+
+MENDED marketing/services/combo-chat.ts:249
+       combo chat agent: counted, words kept; row at 3rd or at once
+RIGHT  marketing/services/concept-chat.ts:208
+       concept chat agent: noTry: chat-silence
+RIGHT  marketing/services/adjust-chat.ts:249
+       change chat agent: noTry: chat-silence
+RIGHT  marketing/services/scene-chat.ts:265
+       scene chat agent: noTry: chat-silence
+RIGHT  marketing/services/intake-chat-core.ts:165
+       brief reviewer: fault kept; chat-silence
+RIGHT  marketing/services/intake-chat-core.ts:180
+       reviewer talk: fault kept; chat-silence
+RIGHT  marketing/services/intake-chat-core.ts:355
+       watch: fault kept; chat-silence
+RIGHT  marketing/services/intake-chat-core.ts:472
+       intake agent: fault kept; chat-silence
+RIGHT  marketing/services/intake-chat-core.ts:484
+       all turn gates: fault kept; chat-silence
+RIGHT  marketing/services/intake-chat-file.ts:41
+       file reader, looker: noTry thrown on to the fault
+RIGHT  marketing/services/intake-chat-file.ts:44
+       file reader, looker: fault returned to the chat
+MENDED marketing/services/intake-chat-positioning.ts:56
+       researcher: was kept as failed for good; now thrown to the chat
+RIGHT  marketing/services/intake-chat-history.ts:40
+       line finder (local): falls back to word search; nothing counted
+RIGHT  marketing/services/intake-chat-watch.ts:100
+       no seat (notice): n/a
+RIGHT  marketing/services/intake-watch-after.ts:66
+       intake watch: pass counts failed, row by late-step; asked again
+RIGHT  marketing/services/intake-watch-late.ts:239
+       intake watch: asked again next pass
+MENDED marketing/services/talks-d.ts:115
+       team talk seats: silence: talk own count; hold: no try; key: row at once
+RIGHT  marketing/services/talks-n-judge.ts:61
+       judge talk seats: silenced manager: talk held for its clock
+RIGHT  marketing/services/talks-wake.ts:98
+       talk askers: listed as failed; next wake asks
+RIGHT  marketing/services/talks-gate-take-up.ts:106
+       gate talk: noted failed; other talks go on; asked again
+MENDED marketing/services/support-asked.ts:67
+       support seat: silence: counted by support clock; hold, key: thrown on
+MENDED marketing/services/support-answer.ts:96
+       support pass: hold, key: nothing counted; key row, closed by answer
+MENDED marketing/services/support-promise.ts:110
+       support seats: hold, key: no answer; client still gets the line
+MENDED marketing/services/orchestrator-run.ts:80
+       task agent: was a failed run; now no run, queued, row 3rd / at once
+RIGHT  marketing/services/orchestrator-run.ts:126
+       task agent (collect): unread: asked again next walk
+RIGHT  marketing/services/orchestrator-kept.ts:80
+       task agent (collect): unread: asked again next walk
+RIGHT  marketing/services/orchestrator-run.ts:138
+       task agents: first rejection thrown on as it was
+RIGHT  marketing/services/gate-queue.ts:38
+       release gate checks: piece held, gated again at next release; team row
+RIGHT  marketing/services/consent-look.ts:36
+       picture looker: nothing kept, work held, looked again
+RIGHT  marketing/services/consent-second.ts:49
+       second consent seat: nothing kept, asked again
+RIGHT  marketing/services/worker-flags.ts:36
+       no seat (store): n/a
+RIGHT  marketing/services/council-round.ts:151
+       council member: noTry thrown on
+RIGHT  marketing/services/council-round.ts:233
+       council member: noTry, Hold thrown on
+RIGHT  marketing/services/council-round.ts:292
+       council member: noTry, Hold thrown on
+RIGHT  marketing/services/council-round.ts:316
+       council member: noTry, Hold thrown on
+RIGHT  marketing/services/council-round.ts:264
+       council member: thrown on as it was
+RIGHT  marketing/services/council-round.ts:308
+       council members: rejections thrown on after all end
+RIGHT  marketing/services/council-run.ts:314
+       council: Refused, Hold recorded; all else thrown on
+RIGHT  marketing/services/floor-guide.ts:122
+       guide writer, checker: hold, key thrown on; else run failure budget (4mq)
+RIGHT  marketing/services/floor-guide.ts:214
+       guide writer: run held, talk unheard; nobody replaced
+RIGHT  marketing/services/floor-guide.ts:253
+       guide checker: run held, talk unheard
+RIGHT  marketing/services/floor-all-judge.ts:154
+       judge / guide seat: catches the shape of an answer only
+RIGHT  marketing/services/floor-pair.ts:148
+       judge / guide seat: catches the shape of an answer only
+RIGHT  marketing/services/floor-live-judge.ts:91
+       judge / guide seat: catches the shape of an answer only
+RIGHT  marketing/services/floor-judge.ts:295
+       judge / guide seat: catches the shape of an answer only
+RIGHT  marketing/services/floor-guide-parts.ts:86
+       judge / guide seat: catches the shape of an answer only
+RIGHT  marketing/services/toolhost-make-view.ts:98
+       viewer: said "not-available", never "passed"
+RIGHT  marketing/services/toolhost-render-final.ts:44
+       viewer: part "missing", never "passed"
+RIGHT  marketing/services/flagger-text.ts:63
+       classifier (scripted): no answer: flagged for a person
+RIGHT  marketing/services/intake-sort-screen.ts:29
+       classifier (scripted): words held for a person
+RIGHT  runner/sdk-session.ts:243
+       any agent: marks end silent / account
+MENDED runner/runner.ts:326
+       any agent: silent / key was a failed run; now thrown on
+RIGHT  runner/council-members.ts:52
+       council member: logged and thrown on
+RIGHT  runner/knowledge.ts:204
+       meaning reader (local): falls back to words, said on the record
+RIGHT  runner/tools.ts:91
+       tool of an agent: answer to the agent; no try counted here
