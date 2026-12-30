@@ -8,7 +8,7 @@
  "ads-preview/[order]/[plan]/actions.ts#tellCause",
  "auth-actions.ts#devSignIn",
  "auth-actions.ts#signOut",
- "checkout/[client]/actions.ts#chooseTier",
+ "checkout/[client]/actions.ts#orderService",
  "checkout/[client]/actions.ts#startPayment",
  "checkout/hosted/[session]/actions.ts#settle",
  "client/actions.ts#approvePiece",

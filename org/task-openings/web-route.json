@@ -14,6 +14,7 @@
  "client/connect/tiktok-ads-account/return#GET",
  "client/connect/zernio/return#GET",
  "client/job/[job]/concepts/image/[concept]#GET",
+ "client/job/[job]/guide#GET",
  "client/logo/[order]/idea/[id]#GET",
  "client/messages/download/[job]/[version]#GET",
  "client/messages/pack/[order]#GET",

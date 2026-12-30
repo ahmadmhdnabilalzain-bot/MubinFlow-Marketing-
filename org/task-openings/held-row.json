@@ -20,8 +20,10 @@
  "tools/lib/pick-lock.mjs sayStale",
  "tools/lib/picture-talk.mjs place",
  "tools/lib/rule-filed.mjs tellStuck",
+ "tools/lib/second-read.mjs tellGap",
  "tools/lib/sent-back.mjs refusedAgain",
  "tools/lib/silent-judge.mjs refile",
+ "tools/lib/social-video-brief-step.mjs ask",
  "tools/lib/talk-shelf.mjs waitFor",
  "tools/lib/talk-unfinished.mjs note",
  "tools/lib/talk-unfinished.mjs noteStuck"

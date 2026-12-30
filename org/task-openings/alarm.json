@@ -18,6 +18,7 @@
  "marketing/marketing/services/support-promise.ts row",
  "marketing/marketing/services/support-reask.ts row",
  "marketing/marketing/services/talk-seen.ts marketingClientWords",
+ "marketing/marketing/services/talk-seen.ts told",
  "marketing/marketing/services/talks-acted.ts marketingActHeld",
  "marketing/marketing/services/talks-acted.ts marketingDroppedTold",
  "marketing/marketing/services/talks-d.ts keyRefused",

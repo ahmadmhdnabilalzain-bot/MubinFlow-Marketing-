@@ -45,6 +45,7 @@ export const DOOR_SEATS: Readonly<Record<string, Door>> = {
   "/client/job/[job]/concepts": step("website", "website-concept"),
   "/client/job/[job]/concepts/image/[concept]":
     step("website", "website-concept"),
+  "/client/job/[job]/guide": seat("web-developer"),
   "/client/learnt": seat("marketing-analyst"),
   "/client/logo/[order]": step("logo", "pick"),
   "/client/logo/[order]/idea/[id]": step("logo", "routes"),

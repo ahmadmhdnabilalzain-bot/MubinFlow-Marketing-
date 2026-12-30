@@ -61,6 +61,8 @@
   ["creative-director", "moreConcepts"],
  "/client/job/[job]/concepts/image/[concept]":
   ["creative-director", "conceptImage"],
+ "/client/job/[job]/guide":
+  ["web-developer", "guidePdf"],
  "/client/learnt":
   ["marketing-analyst", "changeLearntFor"],
  "/client/logo/[order]":

@@ -39,6 +39,5 @@
  "worker-service/search-jobs.ts say",
  "worker-service/silence-nudge.ts reminded",
  "worker-service/social-order-comments.ts send",
- "worker-service/social-order-ctx.ts tell",
- "worker-service/stops.ts askClient"
+ "worker-service/social-order-ctx.ts tell"
 ]
