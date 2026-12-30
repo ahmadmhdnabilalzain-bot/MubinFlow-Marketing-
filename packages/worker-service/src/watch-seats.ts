@@ -34,9 +34,11 @@ export function meteredWatch(root: string, jobs: string): WatchSeats {
     const under = (step: string) => ({ job, step, role: c.role,
       root: jobs, services: [c.service], preBrief: true });
     if (c.kind === "read") {
-      return (await u.withUsage(under(c.step), () => claudeAsk({
-        channel: "intake-watch", system: c.system, task: c.task,
-        model: marketingModelNow(modelOfAgent(c.role)) }))).text;
+      // a judge's read is booked as a review
+      return (await u.withUsage({ ...under(c.step), stepKind: "review" },
+        () => claudeAsk({ channel: "intake-watch", system: c.system,
+          task: c.task,
+          model: marketingModelNow(modelOfAgent(c.role)) }))).text;
     }
     const { generateWith } =
       await load<{ generateWith: Loop }>("gen-loop-ports.mjs");
