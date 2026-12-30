@@ -122,7 +122,7 @@ import Waiting from "../src/app/client/waiting/page";
 import Setup from "../src/app/client/setup/page";
 import { marketingClientWordIn } from "@payroll/contract";
 import { marketingNamesCheck } from
-  "../../../packages/marketing/src/marketing/services/toolhost-prices";
+  "../../../packages/marketing/src/marketing/services/toolhost-client-words";
 
 const text = (html: string) => html.replace(/<[^>]*>/g, " ")
   .replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, "&")

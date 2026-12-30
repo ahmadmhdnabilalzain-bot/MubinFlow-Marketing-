@@ -1,21 +1,21 @@
 import { describe, expect, it } from "vitest";
 import {
-  MarketingAgencyRecommendation, MarketingGrowthTargets,
+  MarketingGrowthTargets,
   MarketingMeasurementPlan, MarketingPublishedFigures,
   marketingTargetRowsEqual,
 } from "../src";
 import { loadFixture, withPath } from "./marketing-fixture";
 
-const rec = loadFixture("agency-recommendation");
 const plan = loadFixture("measurement-plan");
-const row = rec.body.tiers[1].targets[0];
+const aims = plan.body.growthTargets;
+const row = aims.rows[0];
 const record = (edit: (r: any) => void = () => {}) => {
   const r: any = { client: "rimal-roastery", period: "2026-12-01-31d",
     version: 1, startsOn: "2026-12-07", chosen: "standard",
     computedAt: "2026-12-06T09:00:00.000Z",
-    tiers: rec.body.tiers.map((t: any) => ({ tier: t.tier,
-      rows: structuredClone(t.targets),
-      noBasisYet: structuredClone(t.noBasisYet) })) };
+    tiers: ["lean", "standard", "ambitious"].map((tier) => ({ tier,
+      rows: structuredClone(aims.rows),
+      noBasisYet: structuredClone(aims.noBasisYet) })) };
   edit(r);
   return MarketingGrowthTargets.safeParse(r).success;
 };
@@ -37,23 +37,18 @@ describe("the targets record", () => {
   });
 });
 
-describe("the recommendation and the plan carry rows", () => {
-  it("accepts the examples with their rows", () => {
-    expect(MarketingAgencyRecommendation.safeParse(rec).success).toBe(true);
+describe("the plan carries rows", () => {
+  const takes = (path: string, v: unknown) => MarketingMeasurementPlan
+    .safeParse(withPath(plan, path, v)).success;
+  it("accepts the example with its rows", () => {
     expect(MarketingMeasurementPlan.safeParse(plan).success).toBe(true);
   });
-  it("refuses a tier with no targets field", () => {
-    expect(MarketingAgencyRecommendation.safeParse(
-      withPath(rec, "body.tiers.0.targets", undefined)).success).toBe(false);
-  });
   it("refuses a plan with no growth targets", () => {
-    expect(MarketingMeasurementPlan.safeParse(
-      withPath(plan, "body.growthTargets", undefined)).success).toBe(false);
+    expect(takes("body.growthTargets", undefined)).toBe(false);
   });
-  it("refuses a row that guarantees, in a tier", () => {
-    expect(MarketingAgencyRecommendation.safeParse(withPath(rec,
-      "body.tiers.0.targets.0.basis", "We guarantee 30 days of this."))
-      .success).toBe(false);
+  it("refuses a row that guarantees", () => {
+    expect(takes("body.growthTargets.rows.0.basis",
+      "We guarantee 30 days of this.")).toBe(false);
   });
   it("compares rows whatever the order of their keys", () => {
     const flipped = Object.fromEntries(Object.entries(row).reverse());

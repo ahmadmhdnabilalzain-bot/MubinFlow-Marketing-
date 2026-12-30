@@ -7,7 +7,7 @@ import product from "../../../../org/product.json";
 /** The agency's own papers: never shown to a client, whatever else
  * names them. */
 export const INTERNAL_ARTIFACTS: readonly string[] = [
-  "research-dossier", "competitor-watch", "win-plan",
+  "research-dossier", "competitor-watch",
 ];
 
 type Screens = Record<string, { documents?: { artifact: string }[] }>;

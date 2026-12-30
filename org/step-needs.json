@@ -204,44 +204,12 @@
    "read-intake"
   ],
   "arabic-brand-sheet": [],
-  "assessment-social": [
-   "survey-site",
-   "read-web"
-  ],
-  "assessment-copy": [
-   "survey-site",
-   "read-web"
-  ],
-  "assessment-design": [
-   "survey-site",
-   "see-web",
-   "walk-app"
-  ],
-  "assessment-arabic": [
-   "survey-site",
-   "read-web"
-  ],
-  "assessment-search": [
-   "survey-site",
-   "read-web",
-   "see-web",
-   "speed"
-  ],
-  "assessment-paid": [
-   "survey-site",
-   "platform-figures"
-  ],
   "assessment-website": [
    "survey-site",
    "see-web",
    "check-site",
    "speed"
   ],
-  "win-plan": [
-   "read-web",
-   "see-web"
-  ],
-  "agency-recommendation": [],
   "research-dossier": [
    "read-web",
    "see-web",

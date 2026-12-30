@@ -11,12 +11,6 @@
         "access-checklist",
         "onboarding-pack",
         "arabic-brand-sheet",
-        "assessment-social",
-        "assessment-copy",
-        "assessment-design",
-        "assessment-arabic",
-        "agency-recommendation",
-        "win-plan",
         "research-dossier",
         "competitor-watch",
         "marketing-strategy",
@@ -72,7 +66,6 @@
       "name": "Paid ads management",
       "available": true,
       "artifacts": [
-        "assessment-paid",
         "paid-media-plan",
         "campaign-build",
         "paid-report",
@@ -122,7 +115,6 @@
       ],
       "available": true,
       "artifacts": [
-        "assessment-search",
         "seo-audit",
         "seo-change-set",
         "ranking-report"
@@ -217,10 +209,6 @@
       "skips": [
         "access-checklist",
         "onboarding-pack",
-        "assessment-social",
-        "assessment-copy",
-        "agency-recommendation",
-        "win-plan",
         "research-dossier",
         "competitor-watch",
         "marketing-strategy",
@@ -248,8 +236,6 @@
       ],
       "conditional": [
         "arabic-brand-sheet",
-        "assessment-design",
-        "assessment-arabic",
         "creative-brief",
         "disclosure-record",
         "production-plan",
@@ -281,12 +267,6 @@
       ],
       "skips": [
         "onboarding-pack",
-        "assessment-social",
-        "assessment-copy",
-        "assessment-design",
-        "assessment-arabic",
-        "agency-recommendation",
-        "win-plan",
         "research-dossier",
         "competitor-watch",
         "marketing-strategy",

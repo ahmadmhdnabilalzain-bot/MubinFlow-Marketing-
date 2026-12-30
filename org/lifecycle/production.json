@@ -403,9 +403,7 @@
       "needs": [
         { "artifact": "creative-brief", "status": "draft" },
         { "artifact": "creative-direction", "status": "signed-off" },
-        { "artifact": "brand-guidelines", "status": "signed-off" },
-        { "artifact": "agency-recommendation", "status": "signed-off",
-          "clientApproved": true }
+        { "artifact": "brand-guidelines", "status": "signed-off" }
       ],
       "needsWhen": [
         {
@@ -497,9 +495,7 @@
     },
     "rough-cut": {
       "needs": [
-        { "artifact": "production-plan", "status": "signed-off" },
-        { "artifact": "agency-recommendation", "status": "signed-off",
-          "clientApproved": true }
+        { "artifact": "production-plan", "status": "signed-off" }
       ],
       "needsWhen": [
         {

@@ -94,20 +94,19 @@ export async function openAndStudy(r: Road) {
   expect(ran).toBeGreaterThan(15);
   const names = r.waiting.map(name);
   expect(names).toContain("client-approve client-brief v1");
-  // the study's own documents, and no plan and no recommendation is
-  // made before the money (5dw)
+  // the study's own documents, and nothing more is made before the
+  // money (5dw)
   const made: any = await r.w.ports.store.list(r.client, "document");
   expect(made.records.map((x: any) => x.record.envelope).map(
     (e: any) => `${e.artifact} ${e.status}`).sort()).toEqual([
-    "arabic-brand-sheet", "assessment-arabic", "assessment-copy",
-    "assessment-design", "assessment-social", "brand-guidelines",
+    "arabic-brand-sheet", "brand-guidelines",
     "client-brief", "content-pillars", "marketing-strategy",
     "research-dossier"].map((a) => `${a} signed-off`));
   const units = await r.w.h.db.query("select state, count(*)::int as n "
     + "from queue_units where kind = 'agent-run' group by state");
   r.acct.add("Study", `${ran} agent runs, each a unit of the queue, `
-    + "made the brief, the dossier, the assessments and the "
-    + "strategy; no plan or recommendation waits on the client.",
+    + "made the brief, the dossier and the strategy; nothing "
+    + "waits on the client but the brief.",
   { waiting: names, units: units.rows });
 }
 
