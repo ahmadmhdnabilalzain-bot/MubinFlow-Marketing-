@@ -50,6 +50,11 @@ function signOrder(fileName, order, artifact, who, typed, doc, said) {
     orderFileVersion: order.orderVersion ?? 1 });
   order.awaiting = order.awaiting.filter((a) => a.artifact !== artifact);
   order.signed = [...new Set([...order.signed, artifact])];
+  // the client's yes: who, when and to which version of the brief
+  if (artifact === 'client-brief') {
+    order.briefYes = { by: who.name, at: new Date().toISOString(),
+      version: mark.version ?? 1 };
+  }
 }
 
 /** Signing is by the seat's client id (`--client`), never a name. */

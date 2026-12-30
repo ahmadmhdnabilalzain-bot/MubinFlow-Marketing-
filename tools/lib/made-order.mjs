@@ -122,6 +122,7 @@ export async function madeAwaitingBrief(top) {
     readBack: { status: 'awaiting-client', seat: 'quality-reviewer',
       at: '2026-12-20T05:00:00.000Z' } };
   delete order.briefArabic;
+  delete order.briefYes;
   writeAtomic(made.file, `${JSON.stringify(order, null, 2)}\n`);
   await fileUnapproved(made.file, order, path.join(made.dir,
     'docs/client-brief.json'));

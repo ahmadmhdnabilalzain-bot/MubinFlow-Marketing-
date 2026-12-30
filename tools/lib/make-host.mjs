@@ -24,6 +24,7 @@ import { DEFAULT_LIMITS, estimateUsdOf } from './spend-rule.mjs';
 import { byLanguage } from './site-page-text.mjs';
 import { unrepeated } from './rule-binding.mjs';
 import { orderPictures } from './order-pictures.mjs';
+import { briefYesOf, underBriefYes } from './file-order-yes.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..', '..');
 const pkg = (p) => new URL(`../../packages/${p}`, import.meta.url).href;
@@ -59,6 +60,7 @@ async function openJob(m, env, order, at) {
 /** Opens the order's product store and the host over it; opens the
  * order's job in it (once). `file`: the order file path. */
 export async function openMakeHost(file, order) {
+  briefYesOf(order);
   const m = await import(pkg('marketing/src/marketing/index.ts'));
   const h = await import(pkg('host-file/src/index.ts'));
   const e = await import(pkg('engine/src/marketing/index.ts'));
@@ -68,7 +70,8 @@ export async function openMakeHost(file, order) {
   if (!r.ok) throw new Error(`product store: ${r.code}: ${r.message}`);
   const { host } = r;
   const client = order.client;
-  const env = { store: host.ports.store,
+  const store = underBriefYes(host.ports.store, order);
+  const env = { store,
     now: () => new Date().toISOString() };
   const at = env.now();
   const job = await openJob(m, env, order, at);
@@ -77,7 +80,7 @@ export async function openMakeHost(file, order) {
   await seedAccount(m, env.store, order, at);
   // the agents look at the client's own site through the site port
   const sl = await import(pkg('site-look/src/index.ts'));
-  const ports = { ...host.ports,
+  const ports = { ...host.ports, store,
     site: sl.createSiteLook({ files: host.ports.files }) };
   const flagger = m.marketingFlagger({ ...ports,
     classifier: m.marketingScriptedClassifier(() => undefined) });
