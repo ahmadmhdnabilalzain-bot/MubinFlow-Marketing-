@@ -14,6 +14,7 @@ import { doorSeats } from './lib/talk-seats.mjs';
 import { doneProblems } from './lib/step-loop.mjs';
 import { had, ruled } from './lib/had-testkit.mjs';
 import { FOUND } from './lib/refused-testkit.mjs';
+import { withBasis } from './lib/judge-basis-testkit.mjs';
 
 const STEP = 'website-visuals';
 const RULING = 'Change the light to warm evening sun.';
@@ -42,8 +43,9 @@ function world({ never = false } = {}) {
     returns: 0, decidedBy: null, done: true, talks: [],
     orderFileVersion: 1 };
   fs.mkdirSync(path.join(dir, 'docs'));
-  fs.writeFileSync(w.file, JSON.stringify({ client: 'c', orderVersion: 1,
-    jobNumber: 'J-1', records: [made], signed: ['website-concept'] }));
+  fs.writeFileSync(w.file, JSON.stringify(withBasis(dir, {
+    client: 'c', orderVersion: 1,
+    jobNumber: 'J-1', records: [made], signed: ['website-concept'] })));
   const ask = async ({ task, model, files = [] }) => {
     let text = had('I have it.');
     if (task.startsWith('Judge the ')) {
