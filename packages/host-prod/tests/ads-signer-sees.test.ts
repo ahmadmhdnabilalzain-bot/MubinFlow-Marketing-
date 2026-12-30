@@ -7,7 +7,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { describe, expect, it } from "vitest";
 import {
-  adActRefusal, adMark, signAsWritten, type AdsCreative,
+  adActRefusal, adShown, signAsWritten, type AdsCreative,
 } from "@payroll/marketing-worker-service";
 import { adSigner } from "../src/ads-maker";
 import { ADS_FILM_REPORTS, filmReports } from "../src/ads-film-report";
@@ -60,7 +60,8 @@ function world(lifted = true) {
     await records.put("ads-order", "c/o", { built: {}, creatives: {
       "cr-meta": { creative: c, rounds: 0, status: "shown" } } });
     return adActRefusal(records as never, "c", "o", { creative: "cr-meta",
-      kind: "approve-creative", shown: adMark(c, 0) });
+      kind: "approve-creative",
+      shown: adShown({ creative: c, rounds: 0 } as never) });
   };
   return { sign, approve, seen, watched, records };
 }

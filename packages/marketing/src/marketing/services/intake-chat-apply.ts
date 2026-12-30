@@ -3,6 +3,7 @@
 // headings; the code checks only the floor facts and the honesty of
 // the turn, and refuses with the reason when it must. A refused turn
 // changes nothing.
+import { MARKETING_SETTLE } from "./intake-chat-brief";
 import type { MarketingDeclared } from "@payroll/contract";
 import type { MarketingSaidYes } from "./intake-chat-examples";
 import { marketingSectorListShown } from "./intake-chat-shown";
@@ -295,7 +296,7 @@ MarketingIntakeChatState {
     .filter(([h]) => !SETTLE.test(h)));
   const owed = owedOf(st);
   if (owed.length > 0 && Object.keys(brief).length > 0) {
-    brief["Still to settle"] = `Not yet answered: ${
+    brief[MARKETING_SETTLE] = `Not yet answered: ${
     owed.join(", ")}.`;
   }
   const same = JSON.stringify(brief) === JSON.stringify(st.brief);

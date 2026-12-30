@@ -1,12 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { getUnit, workRound } from "@payroll/marketing-queue";
-import { marketingFixture } from "@payroll/marketing/marketing";
+import { paidOrder } from
+  "../../marketing/tests/marketing/services/paid-kit";
 import { spendGates } from "@payroll/marketing-worker-service";
 import { putPasses } from "../src";
 import { CLIENT, freshDb, hand, host } from "./kit";
-
-const ID = "00000000-0000-4000-8000-00000000d001";
-const CH = "00000000-0000-4000-8000-00000000d002";
 
 describe("a unit held for payment", () => {
   it("waits unpaid, and runs by itself once the month is paid",
@@ -29,15 +27,9 @@ describe("a unit held for payment", () => {
       expect(held.state).toBe("held");
       expect(held.heldReason).toMatch(/^payment:/);
       expect(ran).toEqual([]);
-      // the plan is approved and its charge paid
-      const c = await h.ports.store.create(CLIENT, "charge", {
-        ...marketingFixture("charge"), client: CLIENT, id: CH,
-        state: "succeeded" } as any);
-      expect(c.ok).toBe(true);
-      const a = await h.ports.store.create(CLIENT, "plan-approval", {
-        ...marketingFixture("plan-approval"), client: CLIENT, id: ID,
-        period: "2026-12-01-31d", charge: CH, packageSize: 9 } as any);
-      expect(a.ok).toBe(true);
+      // the client's one yes, then the paid order (5dw, 5dr)
+      await paidOrder({ client: CLIENT, host: { ports: h.ports } } as never,
+        { package: 1 });
       await putPasses(h);
       expect((await getUnit(db, u.id))!.state).toBe("queued");
       await round();

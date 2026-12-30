@@ -64,12 +64,14 @@ describe("a website-only client, walked with no model", () => {
         .startsWith("assessment-")).map((x) => x.envelope.artifact).sort())
         .toEqual(["assessment-arabic", "assessment-copy",
           "assessment-design", "assessment-paid", "assessment-social"]);
-      // the recommendation is signed, with tiers and its assumption
+      // the recommendation is signed, with tiers and no guess in it: the
+      // media budget is the sum the client entered at set-up
       const rec = of("agency-recommendation");
       expect(rec?.envelope.status).toBe("signed-off");
       expect((rec?.body as any).tiers).toHaveLength(3);
-      expect((rec?.body as any).assumed.assumptions[0].field)
-        .toBe("budget.mediaMonthly");
+      expect(rec?.body).not.toHaveProperty("assumed");
+      expect((of("client-brief")?.body as any).budget.mediaMonthly)
+        .toBe("800.00");
       // nobody is asked to chase a missing answer
       expect(tasks.ok && tasks.records.filter((t) =>
         t.record.artifact === "escalation")).toHaveLength(0);

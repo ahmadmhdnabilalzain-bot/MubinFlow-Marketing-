@@ -9,6 +9,7 @@ import {
 } from "@payroll/marketing-worker-service";
 import { queuedMessages }
   from "../../worker-service/src/client-messages";
+import { agreedYes } from "./ads-agreed";
 import { adsFormStore } from "../src/ads-form";
 import { pgRecords } from "../src/kv";
 import { writeSearchForm } from "../src/search-form";
@@ -83,11 +84,13 @@ const ads = async (w: Paying) => {
   const saved = await adsFormStore(w.h.db, w.h.time.iso)
     .save(CLIENT, w.order, { platforms: [{ platform: "meta",
       adAccount: null }], goal: "enquiries", emirates: ["dubai"],
-    languages: ["english"], monthlyAdBudgetAed: 3000, tier: null,
+    languages: ["english"], monthlyAdBudgetAed: 3000, tier: "start",
     accounts: { "meta-page": "yes" },
     destination: { kind: "instant-form", pageId: "100200300",
       formId: "400500600", link: "https://demo.example/enquire" } });
   expect(saved).toMatchObject({ ok: true });
+  // the client's yes to the budget, or no payment page is opened
+  await agreedYes(w.h, w.order, 3000);
 };
 
 export const BEFORE: Record<string, (w: Paying) => Promise<unknown>> = {

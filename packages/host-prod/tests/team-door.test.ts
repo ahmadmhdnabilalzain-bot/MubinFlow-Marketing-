@@ -1,4 +1,4 @@
-// The team queue's and the read-back's seats at the real knowledge door:
+// The team queue's seats at the real knowledge door:
 // each call names a seat of the roster and the pool of its order's
 // service. The model command stands in.
 import fs from "node:fs";
@@ -9,10 +9,6 @@ import { useSpawn } from "../../../tools/lib/claude-spawn.mjs";
 import { fakeSeat } from "../../../tools/lib/door-ab-fake.mjs";
 import { readerOf } from "../src/model-ask";
 import { teamDecideStep } from "../src/team-decide-step";
-// @ts-expect-error plain module of the tools
-import { barFor } from "../../../tools/lib/sector-bar.mjs";
-// @ts-expect-error plain module of the tools
-import { withSectorBar } from "../../../tools/lib/sector-bar-door.mjs";
 
 // the review hold lifted for this file only; the real one stays
 vi.mock("../../../tools/lib/gen-loop-config.mjs", async (real) => {
@@ -20,23 +16,19 @@ vi.mock("../../../tools/lib/gen-loop-config.mjs", async (real) => {
   return { ...lib, loopConfig: (at?: string) =>
     ({ ...lib.loopConfig(at), reviewHold: { held: false, lifts: [] } }) };
 });
-const SECTOR = { sector: "auto", sectorWords: "car workshop" };
-const BAR = ["<bar>", ...barFor(SECTOR).points.map((p: { id: string }) =>
-  `${p.id}: yes - seen`), "</bar>"].join("\n");
-
 const root = fs.mkdtempSync(path.join(os.tmpdir(), "team-door-"));
-beforeAll(() => useSpawn(fakeSeat(() => `clear\n${BAR}`)));
+beforeAll(() => useSpawn(fakeSeat(() => "clear")));
 afterAll(() => useSpawn(null));
 
-type Line = { agent?: string; packs?: unknown[] };
+type Line = { agent?: string; rules?: unknown };
 const agents = (job: string) => fs.readFileSync(path.join(root,
   "internal", job, "usage.jsonl"), "utf8").trim().split("\n")
-  .map((l) => JSON.parse(l) as Line).filter((l) => l.packs)
+  .map((l) => JSON.parse(l) as Line).filter((l) => l.rules)
   .map((l) => l.agent);
 const seats = (job: string) => [...new Set(agents(job))];
 const env = { MF_JOBS_ROOT: root };
 
-describe("the queue and read-back seats at the knowledge door", () => {
+describe("the queue seats at the knowledge door", () => {
   it("opens the team seat in the service asked for", async () => {
     const read = await readerOf(env, { job: "INT-team-c", capEnv: "X",
       channel: "team-queue", service: "paid-social" });
