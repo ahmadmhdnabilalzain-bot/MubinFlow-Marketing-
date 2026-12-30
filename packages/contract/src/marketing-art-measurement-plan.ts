@@ -64,10 +64,9 @@ const Kpi = z.strictObject({
   }),
 });
 
-/** The growth targets of the tier the client chose: the machine's
+/** The growth targets: the machine's
  * rows, shown as they are (the host refuses rows that differ). */
 const GrowthTargets = marketingSection({
-  tier: z.enum(["lean", "standard", "ambitious"]),
   rows: marketingTable(MarketingTargetRow),
   noBasisYet: marketingTable(MarketingTargetOpen),
 });

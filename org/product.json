@@ -40,12 +40,6 @@
         }
       ]
     },
-    "recommendation": {
-      "person": "client",
-      "verb": "choose",
-      "gesture": "Choose a package.",
-      "documents": []
-    },
     "setup": {
       "person": "client",
       "verb": "confirm",

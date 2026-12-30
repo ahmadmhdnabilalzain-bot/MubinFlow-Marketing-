@@ -52,12 +52,12 @@ describe("payment, then the study, then the first paid step", () => {
     async () => {
       const r = await m2aRig({ paid: false });
       expect(await walkGated(r)).toEqual([]);
-      expect(await has(r, "agency-recommendation")).toBe(false);
+      expect(await has(r, "research-dossier")).toBe(false);
       const runs = await r.ports.store.list(CLIENT, "agent-run");
       expect(runs.ok && runs.records).toEqual([]);
       await pay(r);
       const paid = await walkGated(r);
-      expect(await has(r, "agency-recommendation")).toBe(true);
+      expect(await has(r, "research-dossier")).toBe(true);
       expect(paid).toContain("access-checklist");
       expect(await walkGated(r, NEXT)).toEqual([]);
     }, 120_000);
@@ -67,8 +67,8 @@ describe("the charge of the plan and the rivals watch", () => {
   it("does not watch rivals before payment either", async () => {
     const r = await m2aRig({ paid: false });
     const gate = marketingSpendGate(r.ports.store as never);
-    for (const artifact of ["competitor-watch", "agency-recommendation",
-      "win-plan"]) {
+    for (const artifact of ["competitor-watch", "research-dossier",
+      "marketing-strategy"]) {
       expect((await marketingStepGate(r.ports.store as never, gate,
         { client: CLIENT, period: PERIOD, artifact })).ok, artifact)
         .toBe(false);

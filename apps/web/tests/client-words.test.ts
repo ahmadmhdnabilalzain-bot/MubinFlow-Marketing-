@@ -65,27 +65,20 @@ const order = { id: "o-1", tier: "standard",
   period: { start: "2026-12-20", end: "2027-02-02", days: 45 },
   state: "paid", lines: [line("picture post on instagram")],
   netFils: 48_000, grossFils: 48_000 };
-const tier = { tier: "standard", lines: [line("reel on tiktok, 15 seconds"),
-  line("SEO and GEO", "service")], netFils: 96_000,
-grossFils: 96_000 };
 const ok = <T>(value: T) => ({ ok: true as const, value });
 
 vi.mock("../src/server/data/mine-money", () => ({
   moneyOf: async () => ok({ orders: [order],
     invoices: [{ number: "INV-2026-0001", issuedOn: "2026-12-01",
       grossFils: 48_000, order: "o-1" }] }),
-  offeredTiers: async () => ok({ version: 1, tiers: [tier] }),
-  priced: async () => [tier],
 }));
 vi.mock("../src/server/data/mine-ask", () => ({
   asksOf: async () => ok([
     { type: "piece", action: "a-1", hash: "h", why: "", post: piece },
     { type: "other", action: "a-2", hash: "h", what: "x", why: "" },
-    { type: "document", id: "d-1", artifact: "agency-recommendation",
-      name: "Recommendation", version: 1, move: "approve", tier: true,
-      date: "2026-12-10", why: "", body: { summary: "Three options.",
-        tiers: [{ tier: "standard", contentForPeriod: "960.00",
-          boostingForPeriod: "0.00", plan: [], leavesOut: [] }] } },
+    { type: "document", id: "d-1", artifact: "brand-guidelines",
+      name: "Recommendation", version: 1, move: "approve",
+      date: "2026-12-10", why: "", body: { summary: "Three options." } },
   ]),
   pieceShown: async () => ok({ post: piece, paid: true }),
 }));
@@ -193,17 +186,16 @@ describe("what every client screen says", () => {
         expect(marketingClientWordIn(t), `${name} ${lang}`).toBeNull();
       }
     });
-  it("shows a quotation as counts and a total price only", async () => {
+  it("shows an order as counts and its prices only", async () => {
     const t = await shown("plan");
     expect(t).toMatch(/960\.00/);
     expect(marketingClientWordIn(t)).toBeNull();
   });
   it("catches a screen that does say it", async () => {
     vi.doMock("../src/server/data/mine-money", () => ({
-      offeredTiers: async () => ok({ version: 1, tiers: [{ ...tier,
-        lines: [line("Seven agents worked on this reel")] }] }),
-      moneyOf: async () => ok({ orders: [], invoices: [] }),
-      priced: async () => [],
+      moneyOf: async () => ok({ orders: [{ ...order,
+        lines: [line("Seven agents worked on this reel")] }],
+      invoices: [] }),
     }));
     vi.resetModules();
     const Again = (await import("../src/app/client/plan/page")).default;

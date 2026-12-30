@@ -1,6 +1,5 @@
-// A measurement plan shows the machine's own rows: those of the tier
-// the client chose. Where the record holds no targets yet nothing is
-// enforced, as for the sizing.
+// A measurement plan shows the machine's own rows. Where the record
+// holds no targets yet nothing is enforced, as for the sizing.
 import {
   marketingTargetRowsEqual, type MarketingArtifactSubmitInput,
   type MarketingGrowthTargets,
@@ -8,22 +7,16 @@ import {
 import type { MarketingStoreOps } from "../ports";
 import { marketingToolNo, type MarketingToolEnv } from "./toolhost-types";
 
-type Rows = { rows?: unknown[]; noBasisYet?: unknown[]; tier?: string };
+type Rows = { rows?: unknown[]; noBasisYet?: unknown[] };
 
 const said = (r: Rows) => ({ rows: r.rows, noBasisYet: r.noBasisYet });
 
 function planMismatch(rec: MarketingGrowthTargets, g: Rows):
   string | null {
-  const held = rec.tiers.find((x) => x.tier === g.tier);
-  if (rec.chosen !== undefined && g.tier !== rec.chosen) {
-    return `the client chose the ${rec.chosen} tier: the plan shows its rows`;
-  }
-  if (!held || !marketingTargetRowsEqual(said(g),
-    { rows: held.rows, noBasisYet: held.noBasisYet })) {
-    return "the plan's growth targets differ from the record's rows for "
-      + "their tier: show them unchanged";
-  }
-  return null;
+  return marketingTargetRowsEqual(said(g),
+    { rows: rec.rows, noBasisYet: rec.noBasisYet }) ? null
+    : "the plan's growth targets differ from the record's rows: show "
+      + "them unchanged";
 }
 
 /** The refusal for a document whose targets differ from the record's,

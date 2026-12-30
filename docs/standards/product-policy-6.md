@@ -245,7 +245,7 @@ Needs: paid-media-plan, copy-deliverable, usage-report, design-deliverable
 Service: paid. Cadence: weekly.
 Client approval: none. Release: yes, by show.
 Screen: shown to the client.
-Needs: measurement-plan.
+Needs: measurement-plan, paid-media-plan.
 
 #### `community-rules`
 Service: paid. Cadence: quarterly.

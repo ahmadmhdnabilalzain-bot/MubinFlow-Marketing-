@@ -447,11 +447,11 @@ export const MARKETING_TOOLS = {
       + "the strategist, the analyst, the social media manager and the "
       + "PPC specialist may." },
   targets_project: { input: MarketingTargetsProjectInput,
-    description: "Project the rows one tier aims at: unpaid and paid "
+    description: "Project the rows a plan aims at: unpaid and paid "
       + "reach and profile visits, as ranges with their arithmetic, from "
       + "the client's own readings, the leaders' median and the "
       + "operator's published figures. The host gathers the inputs; you "
-      + "name the tier's plan. A row with no basis says so and holds no "
+      + "name the plan. A row with no basis says so and holds no "
       + "number. Only the performance lead and the analyst may." },
   site_check: { input: MarketingSiteCheckInput,
     description: "Run the never-list and minimum-bar checks on your own "

@@ -16,7 +16,7 @@ import {
   CLIENT, PERIOD, m2aRig, runFor, said, storeDoc,
 } from "./m2a-kit";
 
-const ART = "agency-recommendation";
+const ART = "website-concept";
 const WHO = ["marketing-strategist"];
 const POINTS = 299;
 const REF = { artifact: ART, version: 1 };
@@ -30,15 +30,15 @@ const point = (by: string, i: number, section: string) => ({
   ground: "fact" as const, section, ...change(words(60, `p${i}`)),
   rule: "a checklist line", state: "open" as const });
 
-/** A recommendation in review: one review of 30 points (the most a
+/** A concept in review: one review of 30 points (the most a
  * review holds) and a ledger of 299 points (its cap less the signer's),
  * enough to pass 120,000 characters with one reviewer. */
 async function bigDoc() {
   const r = await m2aRig();
   const ledger = WHO.flatMap((w) => Array.from({ length: POINTS },
-    (_, i) => point(w, i, i % 2 === 0 ? "summary" : "ask")));
+    (_, i) => point(w, i, i % 2 === 0 ? "theIdea" : "business")));
   const reviews = WHO.map((by) => ({ by, verdict: "change", date: "2026-12-06",
-    note: `Position of ${by}.`, touches: ["summary"],
+    note: `Position of ${by}.`, touches: ["theIdea"],
     points: ledger.filter((p) => p.by === by).slice(0, 30)
       .map(({ by: _b, version: _v,
       state: _s, ...p }) => p) }));
@@ -64,7 +64,7 @@ describe("a long document is read in parts", () => {
       const decide = async () => ASK(await host.call("signoff_decide", {
         client: CLIENT, ref: REF, kind: "sign-off", decision: "return",
         openItems: changed([{ item: "Answer the points",
-          owner: "account-manager" }])
+          owner: "creative-director" }])
       }));
       expect(said(await decide())).toMatch(/^not-read: .*outline/);
       const top = await call({});
@@ -84,9 +84,9 @@ describe("a long document is read in parts", () => {
         }
       }
       expect(total).toBeGreaterThan(120_000);
-      expect(said(await decide())).toMatch(/section `ask`|section `summary`/);
+      expect(said(await decide())).toMatch(/section `theIdea`|section `business`/);
       const sec = await call({ part: { kind: "sections",
-        names: ["summary", "ask"] } });
+        names: ["theIdea", "business"] } });
       expect(sec.output.remaining).toBe(0);
       expect(said(await decide())).toBe("");
     }, 120_000);

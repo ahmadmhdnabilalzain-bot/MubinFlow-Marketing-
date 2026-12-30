@@ -1,7 +1,8 @@
 // A client reads no model, provider or tool, and nothing on how the
 // work was made or what it cost the agency.
 import {
-  MARKETING_LIFECYCLE, marketingClientWordIn,
+  MARKETING_LIFECYCLE, MARKETING_SCREENS, MARKETING_SHOWN,
+  marketingClientWordIn,
 } from "@payroll/contract";
 
 const strings = (v: unknown, out: string[] = []): string[] => {
@@ -13,12 +14,20 @@ const strings = (v: unknown, out: string[] = []): string[] => {
   return out;
 };
 
-/** The documents a client reads: those that wait for a client's
- * approval, always or unless a standing one covers them. */
+/** What the product's screens list or show: the client may open it. */
+const OPENED: ReadonlySet<string> = new Set([
+  ...Object.values(MARKETING_SCREENS as unknown as
+    Record<string, { documents?: readonly { artifact: string }[] }>)
+    .flatMap((s) => (s.documents ?? []).map((d) => d.artifact)),
+  ...MARKETING_SHOWN,
+]);
+
+/** The documents a client reads: the ones the client may open, and
+ * those that wait for a client's approval. */
 export const marketingClientDocument = (artifact: string): boolean => {
   const e = (MARKETING_LIFECYCLE as Record<string,
     { clientApproval?: string }>)[artifact];
-  return e?.clientApproval === "always"
+  return OPENED.has(artifact) || e?.clientApproval === "always"
     || e?.clientApproval === "unless-standing";
 };
 

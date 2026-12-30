@@ -117,19 +117,6 @@ function unsaid(body: any) {
 
 type Todo = { step: string; artifact: string; version: number };
 
-/** A recommendation says it saw only the assessments its task is built
- * from: an assessment of a service not sold was never made. */
-function sawOnly<T>(t: MarketingTask, given: T): T {
-  const s = given as { document: { envelope: { artifact?: string };
-    body: any } };
-  if (s.document.envelope.artifact !== "agency-recommendation") return given;
-  const have = new Set<string>(
-    (t.builtFrom ?? []).map((b) => String(b.artifact)));
-  s.document.body.whatWeSaw = s.document.body.whatWeSaw.filter(
-    (w: { discipline: string }) => have.has(`assessment-${w.discipline}`));
-  return given;
-}
-
 /** The one sample plans a video. Where no video-brief is on file the
  * piece is a still one, and its plan says so. */
 function asPicture(given: unknown, refs: MarketingTask["builtFrom"]) {
@@ -166,8 +153,8 @@ function callsFor(t: MarketingTask, todo: Todo, cites: typeof onFile) {
   const client = t.client;
   switch (todo.step) {
     case "start": return [{ tool: "artifact_submit" as const, input:
-      cites(t, todo.artifact, sawOnly(t, submission(todo.artifact,
-        todo.version, row?.signOff === null ? "draft" : "for-review"))) }];
+      cites(t, todo.artifact, submission(todo.artifact,
+        todo.version, row?.signOff === null ? "draft" : "for-review")) }];
     case "submit": return [{ tool: "artifact_submit" as const, input:
       cites(t, todo.artifact, submission(todo.artifact, todo.version + 1,
         "for-review", CLIENT, false, answersOf(t.todo))) }];
@@ -278,9 +265,7 @@ export async function approveAsClient(r: M2aRig,
     if (!g) throw new Error("no such document");
     const m = marketingApplyMove(g.record.envelope, { kind:
       "client-approve", name: "Faisal", role: "Operations manager",
-      date: DATE, proof: s.artifact === "agency-recommendation"
-        ? "Tier chosen: standard. The recommendation screen"
-        : "The strategy screen" }, { today: DATE,
+      date: DATE, proof: "The strategy screen" }, { today: DATE,
       major: v.view.major, newerSignedOff: false });
     if (!m.ok) throw new Error(m.message);
     const w = await r.ports.store.replace(CLIENT, "document", {

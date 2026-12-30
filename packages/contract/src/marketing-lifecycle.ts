@@ -1098,7 +1098,10 @@ export const MARKETING_LIFECYCLE = {
   },
   "paid-report": {
     stage: "reporting",
-    needs: [{ artifact: "measurement-plan", status: "signed-off" }],
+    needs: [
+      { artifact: "measurement-plan", status: "signed-off" },
+      { artifact: "paid-media-plan", status: "signed-off" },
+    ],
     cadence: "weekly",
     holds: "record",
     clientApproval: "none",

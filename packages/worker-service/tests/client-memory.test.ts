@@ -145,9 +145,9 @@ describe("the pacing watch writes the plan and tells the client", () => {
         now: async () => "2026-10-15T08:00:00.000Z" };
       const made = await store.create(C2, "targets", { client: C2,
         period: "2026-10-01-90d", startsOn: "2026-10-01",
-        chosen: "standard", version: 1,
+        version: 1,
         computedAt: "2026-09-30T06:00:00.000Z",
-        tiers: [{ tier: "standard", rows: [], noBasisYet: [] }] } as never);
+        rows: [], noBasisYet: [] } as never);
       expect(made.ok).toBe(true);
       const read = await pacingFor(d, C2, "2026-10-15");
       expect(read.records.length).toBeGreaterThan(0);

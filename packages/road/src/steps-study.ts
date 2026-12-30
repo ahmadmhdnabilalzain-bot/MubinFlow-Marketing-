@@ -211,7 +211,7 @@ export async function answerUntilCalendar(r: Road) {
     by.set(x.record.envelope.artifact, x.record.envelope.status);
   }
   expect(by.get("content-calendar")).toBe("released");
-  expect(by.get("marketing-strategy")).toBe("released");
+  expect(by.get("marketing-strategy")).toBe("signed-off");
   const sw: any = await r.w.ports.store.get(r.client, "switch", r.client);
   expect(sw.record).toMatchObject({ planApproved: true, level: 1 });
   r.acct.add("The plan and the calendar", `${rounds.flat().length} `

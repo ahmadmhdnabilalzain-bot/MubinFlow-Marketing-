@@ -23,23 +23,22 @@ const notRead: Check = async (store, a) => {
     : `no day of ${platform} has been read since ${start}`;
 };
 
-/** The rows of the chosen tier of the client's newest targets; null
- * where none is chosen, undefined where they cannot be read. */
-async function chosenTier(store: MarketingStoreOps, client: string) {
+/** The client's newest targets; null where there are none, undefined
+ * where they cannot be read. */
+async function newestTargets(store: MarketingStoreOps, client: string) {
   const l = await store.list(client, "targets");
   if (!l.ok) return undefined;
-  const t = l.records.map((r) => r.record).filter((g) => g.chosen)
-    .sort((a, b) => a.period < b.period ? 1 : -1)[0];
-  const tier = t?.tiers.find((x) => x.tier === t.chosen);
-  return t ? { rows: tier?.rows ?? [], startsOn: t.startsOn } : null;
+  return l.records.map((r) => r.record)
+    .sort((a, b) => a.period < b.period ? 1 : -1)[0] ?? null;
 }
 
 /** Whether the client's plan still has the platform; true where that
  * cannot be told. */
 async function planned(store: MarketingStoreOps, client: string,
   platform: string) {
-  const t = await chosenTier(store, client);
-  return !t || t.rows.some((r) => r.platform === platform);
+  const t = await newestTargets(store, client);
+  return !t || [...t.rows, ...t.noBasisYet]
+    .some((r) => r.platform === platform);
 }
 
 const lapse: Check = async (store, a, at) => {
@@ -73,7 +72,7 @@ const GULF_MS = 4 * 3_600_000;
 const week: Check = async (store, a, at) => {
   const [platform, measure, of] = a.subject.split("/");
   const still = (why: string) => `${measure} on ${platform}: ${why}`;
-  const plan = await chosenTier(store, a.client);
+  const plan = await newestTargets(store, a.client);
   const readings = await store.list(a.client, "daily-reading",
     (r) => r.platform === platform);
   if (plan === undefined || !readings.ok) return UNREAD;

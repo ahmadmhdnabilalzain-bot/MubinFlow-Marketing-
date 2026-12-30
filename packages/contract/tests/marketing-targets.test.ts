@@ -11,27 +11,23 @@ const aims = plan.body.growthTargets;
 const row = aims.rows[0];
 const record = (edit: (r: any) => void = () => {}) => {
   const r: any = { client: "rimal-roastery", period: "2026-12-01-31d",
-    version: 1, startsOn: "2026-12-07", chosen: "standard",
+    version: 1, startsOn: "2026-12-07",
     computedAt: "2026-12-06T09:00:00.000Z",
-    tiers: ["lean", "standard", "ambitious"].map((tier) => ({ tier,
-      rows: structuredClone(aims.rows),
-      noBasisYet: structuredClone(aims.noBasisYet) })) };
+    rows: structuredClone(aims.rows),
+    noBasisYet: structuredClone(aims.noBasisYet) };
   edit(r);
   return MarketingGrowthTargets.safeParse(r).success;
 };
 
 describe("the targets record", () => {
-  it("holds a set of rows for each tier", () => {
+  it("holds one set of rows", () => {
     expect(record()).toBe(true);
   });
   it.each([
-    ["a tier twice", (r: any) => { r.tiers[1].tier = "lean"; }],
-    ["a chosen tier with no rows", (r: any) => {
-      r.tiers.pop(); r.chosen = "ambitious"; }],
-    ["a measure twice in a tier", (r: any) => {
-      r.tiers[0].rows.push(r.tiers[0].rows[0]); }],
+    ["a tier", (r: any) => { r.tier = "lean"; }],
+    ["a measure twice", (r: any) => { r.rows.push(r.rows[0]); }],
     ["a row with low above high", (r: any) => {
-      r.tiers[0].rows[0].low.d30 = 9e9; }],
+      r.rows[0].low.d30 = 9e9; }],
   ])("refuses %s", (_n, edit) => {
     expect(record(edit)).toBe(false);
   });
