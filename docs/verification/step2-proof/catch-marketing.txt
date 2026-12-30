@@ -20,9 +20,9 @@ RIGHT  marketing/services/intake-chat-core.ts:472
        intake agent: fault kept; chat-silence
 RIGHT  marketing/services/intake-chat-core.ts:484
        all turn gates: fault kept; chat-silence
-RIGHT  marketing/services/intake-chat-file.ts:41
+RIGHT  marketing/services/intake-chat-file.ts:42
        file reader, looker: noTry thrown on to the fault
-RIGHT  marketing/services/intake-chat-file.ts:44
+RIGHT  marketing/services/intake-chat-file.ts:45
        file reader, looker: fault returned to the chat
 MENDED marketing/services/intake-chat-positioning.ts:56
        researcher: was kept as failed for good; now thrown to the chat
@@ -56,8 +56,8 @@ RIGHT  marketing/services/orchestrator-kept.ts:80
        task agent (collect): unread: asked again next walk
 RIGHT  marketing/services/orchestrator-run.ts:138
        task agents: first rejection thrown on as it was
-RIGHT  marketing/services/gate-queue.ts:38
-       release gate checks: piece held, gated again at next release; team row
+RIGHT  marketing/services/gate-queue.ts:43
+       release gate checks: team row; a yes is kept, gate asked by clock
 RIGHT  marketing/services/consent-look.ts:36
        picture looker: nothing kept, work held, looked again
 RIGHT  marketing/services/consent-second.ts:49
