@@ -3,7 +3,7 @@
 // order goes on to running. A report arriving later brings it in.
 import { describe, expect, it } from "vitest";
 import { adActRefusal } from "../src/ads-act-gate";
-import { adMark } from "../src/ads-mark";
+import { adShown } from "../src/ads-mark";
 import { preflightMaker } from "../src/ads-preflight";
 import { adsPreviewOver } from "../src/ads-preview";
 import { at, C, ORDER, own, rig, START } from "./ads-kit";
@@ -19,6 +19,8 @@ type State = { step: string; plan: { id: string; totalAed: number };
 
 function world() {
   const r = rig(), lift = { on: false }, seen: string[] = [];
+  // the client's film can be read: a yes to it is bound to its bytes
+  r.st.bytes = "film-1";
   const signer = { ...yesSigner,
     report: async () => lift.on
       ? { note: "REPORT", bytes: new Uint8Array([1]) } : { waits: HELD },
@@ -38,14 +40,14 @@ function world() {
   const approve = async (id: string, hour: number) => {
     const c = (await state()).creatives[id]!;
     r.act({ kind: "approve-creative", creative: id, at: at(hour),
-      shown: adMark(c.creative as never, c.rounds) });
+      shown: adShown(c as never) });
   };
   const toRunning = async () => {
     await r.pay(); r.st.linked = [own("meta"), own("tiktok")];
     await r.tick(START);
     await approve("cr-meta", 1); await r.tick(at(1));
-    r.act({ kind: "approve-money", plan: `${ORDER}-plan1`,
-      totalAed: (await state()).plan.totalAed, at: at(2) });
+    // as the page does: the yes says which ads were on it
+    await r.yesMoney(at(2));
     await r.tick(at(2)); await r.tick(at(3));
   };
   return { r, lift, seen, state, approve, toRunning };
@@ -67,7 +69,7 @@ describe("a film ad with no report", () => {
       expect(mail).toContain("except your TikTok ad, which we are still");
       expect(await adActRefusal(w.r.records as never, C, ORDER, {
         kind: "approve-creative", creative: "cr-tiktok",
-        shown: adMark(s.creatives["cr-tiktok"]!.creative as never, 0) }))
+        shown: adShown(s.creatives["cr-tiktok"] as never) }))
         .toBe("unsigned");
     });
   it("is signed, shown and started once its report is there",
