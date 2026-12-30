@@ -10,6 +10,11 @@ import { marketingFitTodo, marketingQuoted } from "./orchestrator-todo";
 
 export type MarketingSaid = { by: string; words: string };
 
+// a failed read is said, never passed off as "nobody said anything"
+const unread = (what: string): MarketingSaid => ({ by: "code",
+  words: `what was said on the ${what} could not be read: read it, or `
+    + "ask who said it, before you decide" });
+
 const POINTER = /\b(please\s+)?(read|see|check|open|look at)\s+(the\s+)?/
   .source + /(attached\s+)?(document|file|report|piece)\b[^.!]*[.!]?/.source;
 
@@ -36,7 +41,8 @@ export async function marketingOtherSides(ops: MarketingStoreOps,
     const l = await ops.list(client, "document", (d) =>
       d.envelope.artifact === ref.artifact
       && d.envelope.version === ref.version);
-    for (const { record: d } of l.ok ? l.records : []) {
+    if (!l.ok) out.push(unread("document"));
+    else for (const { record: d } of l.records) {
       for (const p of d.envelope.ledger ?? []) {
         if (p.state === "open") {
           out.push({ by: p.by, words: marketingPointWords(p) });
@@ -49,7 +55,8 @@ export async function marketingOtherSides(ops: MarketingStoreOps,
   }
   const t = await ops.list(client, "consult", (c: MarketingTalk) =>
     c.askerTask === task || c.consultTask === task);
-  for (const { record: c } of t.ok ? t.records : []) {
+  if (!t.ok) out.push(unread("talks"));
+  else for (const { record: c } of t.records) {
     for (const x of c.turns) out.push({ by: x.by, words: x.text });
   }
   return out;
