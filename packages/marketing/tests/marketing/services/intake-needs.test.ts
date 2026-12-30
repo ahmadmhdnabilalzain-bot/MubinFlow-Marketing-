@@ -124,7 +124,10 @@ describe("real material", () => {
     return { r, materials: held.ok ? held.record.materials ?? [] : [] };
   }
 
-  it.each(["yes please", "نعم"])(
+  // a yes is never refused for its length
+  const LONG_YES = `yes please, ${"take them. ".repeat(181)}`.trim();
+
+  it.each(["yes please", "نعم", LONG_YES])(
     "captures a public page on the client's plain yes: %s", async (w) => {
       const c = await captured(w);
       expect(c.materials, JSON.stringify(c.r)).toMatchObject([{

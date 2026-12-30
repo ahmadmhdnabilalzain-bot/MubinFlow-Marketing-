@@ -169,12 +169,6 @@ const MAX_ROWS: [string, string[]][] = [
 /** A ceiling named HELD: what a record was said to hold. */
 const HELD = /^(?:export )?const (\w*_HELD|HELD) *= *\d/gm;
 const HELD_ROWS: [string, string[]][] = [
-  ["the task note's ceiling: being removed by its own unit", [
-    "packages/marketing/src/marketing/services/"
-      + "orchestrator-todo.ts:OWN_HELD",
-    "packages/marketing/src/marketing/services/"
-      + "orchestrator-todo.ts:TODO_HELD",
-  ]],
   ["split or listed past it, all kept and said", [
     "packages/marketing/src/marketing/services/intake-chat.ts:SUMMARY_HELD",
     "packages/marketing/src/marketing/services/intake-parts.ts:PARTS_HELD",
