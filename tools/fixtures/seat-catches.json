@@ -21,10 +21,6 @@
    1,
    "a client chat turn: the client is told, no step counts a try"
   ],
-  "packages/marketing/src/marketing/services/floor-guide.ts": [
-   1,
-   "open: a guide note to the budget; the mark is lost here"
-  ],
   "packages/marketing/src/marketing/services/talks-wake.ts": [
    1,
    "the wake of a filed talk: it is asked again at its next time"
