@@ -216,7 +216,9 @@ export function orderStarter(h: ProdHost, machines: OrderMachine[]) {
     const lock = ownerSiteGate(client, h.launch);
     if (events.length > 0 && !lock.ok) {
       await lockedOut(h, client);
-      return { ok: true, message: lock.message };
+      // nothing else starts it once the owner lifts the lock
+      return { ok: true, message: `${lock.message}; `
+        + await openLater(h, client, order, lock.message) };
     }
     for (const m of machines) {
       if (!await m.owns(client, order, service)) continue;

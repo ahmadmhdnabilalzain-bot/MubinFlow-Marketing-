@@ -39,6 +39,8 @@ describe("a silent check of an edited script", () => {
     expect(asked).toBeGreaterThan(15);
     expect(asked).toBeLessThan(30);
     expect(await matters()).toHaveLength(1);
+    expect((await r.keys()).filter((k) => k.includes("words-being-read")))
+      .toEqual(["p11/words-being-read/0"]);
     expect((await piece()).scripting!.status).toBe("open");
     expect(await r.keys()).not.toContain("p11/script-returned/e1");
     down = false;

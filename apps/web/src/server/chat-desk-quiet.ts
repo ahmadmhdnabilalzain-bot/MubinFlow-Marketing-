@@ -1,8 +1,9 @@
-// A seat that is silent, holds or refuses our key is no try of a turn:
+// A seat that is silent, holds or refuses our key, or a call our own
+// door refuses, is no try of a turn:
 // the words stay open and are asked again on the clock the orders keep
 // (10 min, 1 h, 6 h, then every 6 h), for as long as the talk is open.
 // The chat itself files the team's one row and closes it.
-import { noTry } from "../../../../tools/lib/seat-silence.mjs";
+import { chatNoTry } from "../../../../tools/lib/seat-silence.mjs";
 import {
   addLine, nextTryAt, PARK_AFTER, pending, type Talk,
 } from "./chat-desk-state";
@@ -12,9 +13,9 @@ const CODES = new Set(["agent-silent", "agent-account"]);
 export const silent = (code: string | undefined) => CODES.has(code ?? "");
 
 /** The code of a thrown fault that is no try; null for any other. */
-export const silentCode = (e: unknown) => !noTry(e) ? null
-  : (e as { account?: unknown }).account ? "agent-account"
-    : "agent-silent";
+export const silentCode = (e: unknown) => !chatNoTry(e) ? null
+  : (e as { account?: unknown }).account
+    || (e as { ours?: unknown }).ours ? "agent-account" : "agent-silent";
 
 /** The talk waiting on the quiet clock, counted from the first silence.
  * An early asking, woken by new words, moves no clock. Words the client

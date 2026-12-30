@@ -2,7 +2,8 @@
 // refused key is no verdict on the edit: it waits, is asked again on the
 // quiet clock and stands as one row for the team: a refused key at once,
 // a silence from the third.
-import type { Ctx } from "./social-order-ctx";
+import { slots, tell, type Ctx } from "./social-order-ctx";
+import { socialLine } from "./social-order-lines";
 import type { PieceState } from "./social-order-types";
 import { quietDue, quieted, refused, unanswered } from "./search-quiet";
 import { clearMatter, fileMatter, spendMark } from "./team-matter";
@@ -35,6 +36,9 @@ export async function checked(c: Ctx, p: PieceState, text: string) {
   } catch (e) {
     if (!unanswered(e) && !refused(e)) return unrun;
     s.quiet = quieted(s.quiet, "script-check", c.at);
+    // the client hears once that their words wait to be read
+    await tell(c, `${p.id}/words-being-read/${s.edits}`, "stage",
+      socialLine("words-being-read", slots(p)));
     // a refused key is the team's at once, a silence from the third
     if (refused(e) || s.quiet.tries >= SILENT_TOLD) {
       const since = s.quiet.since.slice(0, 16).replace("T", " ");

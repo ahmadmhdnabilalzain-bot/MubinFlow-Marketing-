@@ -6,8 +6,8 @@
 import { runSlot } from "./jobs";
 import { save, type Ctx, tellPromise } from "./social-order-ctx";
 import { makingLine, socialLine } from "./social-order-lines";
-import { closeRows, DONE }
-  from "./order-held";
+import { closeRows } from "./order-close";
+import { DONE } from "./order-held";
 import { heldAnswered, piecePassed, raiseHeld }
   from "./social-order-held";
 import { carry } from "./social-order-make";

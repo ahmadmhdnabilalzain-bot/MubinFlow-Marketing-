@@ -4,6 +4,10 @@
 // done. What was paid for is booked once, by the run's id, and is never
 // bought a second time.
 import type { MarketingAgentRun, MarketingTask } from "@payroll/contract";
+import { marketingNoTry } from "./chat-silence";
+import {
+  marketingSeatHeard, marketingSeatUnheard,
+} from "./orchestrator-unheard";
 import { marketingKeyedId } from "./common";
 import type {
   MarketingOrchestratorDeps, MarketingOrchestratorPorts,
@@ -70,17 +74,23 @@ async function talkKept(p: Ports, task: MarketingTask, kept: boolean,
   if (t.is !== "found") return;
   const at = await marketingRunInstant(p);
   const subject = marketingTalkHeldSubject(t.record);
+  const row = await p.store.get(task.client, "alarm",
+    `talk-held/${subject}`);
+  const ours = row.ok && [UNKEPT, UNPAID].some((x) =>
+    row.record.figures.startsWith(x));
   if (!kept) {
+    // another rule's open row already tells of this hold: it is that
+    // rule's to word and to close
+    if (row.ok && !ours && !row.record.closedAt && !row.record.answer) {
+      return;
+    }
     await marketingTalkHeldAlarm(p.store, task.client, t.record,
       unpaid ? `${UNPAID}: talk ${t.record.id} waits, ${unpaid}`
         : `${UNKEPT}: the run on talk ${t.record.id} could not be written; `
           + "it is tried again", at, undefined, "talk-open");
     return;
   }
-  const row = await p.store.get(task.client, "alarm",
-    `talk-held/${subject}`);
-  if (row.ok && [UNKEPT, UNPAID].some((x) =>
-    row.record.figures.startsWith(x))) {
+  if (ours) {
     await marketingHeldOver(p.store, task.client, subject,
       "the run is kept", at);
   }
@@ -236,6 +246,23 @@ export async function marketingKeepRun(p: Ports, d: Deps,
   const client = task.client;
   if (!r.ok && r.code === "pending") return "pending";
   const start = await marketingKept(p.store, client, "run-start", task.id);
+  // the guarded runner keeps what was thrown as the refusal's cause
+  const cause = r.ok ? undefined : (r as { cause?: unknown }).cause;
+  if (!r.ok && (marketingNoTry(r) || marketingNoTry(cause))) {
+    // no run was had: none is kept, so no retry is used up
+    if (start.is === "found") {
+      await p.store.remove(client, "run-start", task.id, start.version);
+    }
+    const at = await marketingRunInstant(p);
+    if (!await marketingSeatUnheard(p, task, cause ?? r, at)) {
+      await marketingSetTask(p.store, client, task.id, "queued");
+      console.error(`task ${task.id}: the unheard seat was not noted`);
+    }
+    return "not-started";
+  }
+  if (r.ok && task.silences) {
+    await marketingSeatHeard(p, task, await marketingRunInstant(p));
+  }
   if (!r.ok && r.code === "not-started") {
     // never began: no run is kept, so no retry is used up
     if (start.is === "found") {

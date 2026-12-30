@@ -33,10 +33,6 @@
    1,
    "open: the document session, mended by the second read worker"
   ],
-  "packages/runner/src/sorter.ts": [
-   1,
-   "open: the client chat sorter returns a code; the mark is lost"
-  ],
   "packages/viewer-av/src/schema-call.ts": [
    1,
    "open: the viewer returns why; the mark is lost here"

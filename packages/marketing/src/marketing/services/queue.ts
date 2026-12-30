@@ -14,8 +14,7 @@ import {
   MarketingQueueIn, MarketingReleaseIn, MarketingRequestIn,
   MarketingWithdrawIn,
 } from "./queue-input";
-import { marketingBatchOpenStep, marketingBatchReleaseStep }
-  from "./queue-batch";
+import { marketingBatchOpenStep } from "./queue-batch";
 import {
   marketingApproveDocument, marketingChooseDocument,
   marketingReleaseDocument,
@@ -23,8 +22,8 @@ import {
 import { marketingQueueList } from "./queue-reading";
 import { marketingGateActions, type MarketingGateConfig }
   from "./gate-queue";
-import { marketingReleaseStep } from "./queue-release";
 import { marketingShowReleased } from "./queue-show";
+import { marketingKeepYes, marketingPressStep } from "./gate-kept";
 import { marketingAuditSigner, marketingSeat, marketingTx,
 } from "./queue-seat";
 import {
@@ -71,7 +70,8 @@ export function marketingQueue(
 export type MarketingQueue = ReturnType<typeof marketingQueue>;
 
 async function release(p: Ports, input: unknown, g: MarketingGateConfig):
-  Promise<MarketingActAnswer<{ releases: string[]; already: boolean }>> {
+  Promise<MarketingActAnswer<{ releases: string[]; already: boolean;
+    received?: boolean }>> {
   const d = marketingDoor(MarketingReleaseIn, input);
   if (!d.ok) return d;
   const i = d.value;
@@ -80,9 +80,13 @@ async function release(p: Ports, input: unknown, g: MarketingGateConfig):
   const pairs = i.shown.map((x) => ({ action: x.action, hash: x.hash }));
   const gated = await marketingGateActions(p.store, i.client,
     pairs.map((x) => x.action), g, seat.now);
-  const tx = await marketingTx(p.store, i.client, (s) => marketingReleaseStep(
-    s, p, { client: i.client, signer: seat.signer, now: seat.now,
-      screen: "queue", pairs, gate: async () => gated }));
+  const press = { signer: seat.signer, screen: "queue" as const, pairs };
+  // our check did not run: the yes is kept, not asked for twice
+  if (!gated.ok && gated.unrun) {
+    return marketingKeepYes(p, i.client, press, seat.now, gated.unrun);
+  }
+  const tx = await marketingTx(p.store, i.client, (s) =>
+    marketingPressStep(s, p, i.client, press, seat.now, gated));
   if (!tx.ok) return tx as never;
   const ids = (tx as unknown as { releases: { id: string }[] }).releases
     .map((r) => r.id);
@@ -142,7 +146,8 @@ async function openBatch(p: Ports,
 async function releaseBatch(p: Ports,
   settings: () => Promise<MarketingOperatorSettings>, input: unknown,
   g: MarketingGateConfig):
-  Promise<MarketingActAnswer<{ releases: string[]; already: boolean }>> {
+  Promise<MarketingActAnswer<{ releases: string[]; already: boolean;
+    received?: boolean }>> {
   const d = marketingDoor(MarketingBatchReleaseIn, input);
   if (!d.ok) return d;
   const i = d.value;
@@ -151,10 +156,14 @@ async function releaseBatch(p: Ports,
   const max = (await settings()).batchMax;
   const gated = await marketingGateActions(p.store, i.client,
     i.shown.map((x) => x.action), g, seat.now);
+  const press = { signer: seat.signer, screen: "batch" as const, max,
+    batch: i.batch, pairs: i.shown.map((x) => ({ action: x.action,
+      hash: x.hash })) };
+  if (!gated.ok && gated.unrun) {
+    return marketingKeepYes(p, i.client, press, seat.now, gated.unrun);
+  }
   const tx = await marketingTx(p.store, i.client, (s) =>
-    marketingBatchReleaseStep(s, p, { client: i.client, batch: i.batch, max,
-      signer: seat.signer, now: seat.now, gate: async () => gated, shown:
-      i.shown.map((x) => ({ action: x.action, hash: x.hash })) }));
+    marketingPressStep(s, p, i.client, press, seat.now, gated));
   if (!tx.ok) return tx as never;
   const ids = (tx as unknown as { releases: string[] }).releases;
   await marketingShowReleased(p, i.client, ids);

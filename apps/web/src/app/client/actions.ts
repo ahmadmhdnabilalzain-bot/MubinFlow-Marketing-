@@ -23,7 +23,9 @@ import { kit } from "../../server/host";
 import { requireClientPerson } from "../../server/seat";
 import { services } from "../../server/services";
 
-type Said = { ok: boolean; code?: string; message?: string };
+type Said = { ok: boolean; code?: string; message?: string;
+  /** Their yes is kept while our own last check is finished. */
+  received?: boolean };
 const text = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 const list = (f: FormData, k: string) => f.getAll(k).map(String);
 
@@ -35,7 +37,7 @@ function back(to: string, said: Said): never {
   const u = new URL(to, "http://x");
   u.searchParams.delete("r"); u.searchParams.delete("e");
   u.searchParams.delete("m");
-  if (said.ok) u.searchParams.set("r", "ok");
+  if (said.ok) u.searchParams.set("r", said.received ? "checking" : "ok");
   else {
     u.searchParams.set("e", said.code ?? "other");
     // the service's own reason stays out of the address: the client
