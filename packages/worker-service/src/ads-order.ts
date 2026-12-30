@@ -248,10 +248,12 @@ async function failed(r: AdsRun, x: unknown,
   const { s } = r;
   // silence is no try on the step: nothing is counted, nothing gives up
   if (unanswered(x)) {
-    s.held[s.step] = [String((x as Error).message)];
+    const at = s.step;
+    s.held[at] = [String((x as Error).message)];
+    if (running) s.step = "running";
     await r.e.records.put(COLL, `${r.client}/${r.order}`, s);
-    return { job: `ads-order:${r.order}`, slot: s.step, state: "retrying",
-      why: s.held[s.step]![0]! };
+    return { job: `ads-order:${r.order}`, slot: at, state: "retrying",
+      why: s.held[at]![0]! };
   }
   const n = (s.failures[s.step] ?? 0) + 1;
   // a stranger's account is told at the first refusal: waiting for the
