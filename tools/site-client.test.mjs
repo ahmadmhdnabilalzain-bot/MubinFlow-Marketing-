@@ -105,7 +105,7 @@ test('under a new version the client reads what they signed, filed by '
   + 'the flow', async () => {
   const { file } = await approvalOrder();
   const r = await approveSiteDocs(file,
-    { typed: WORD, by, shown: shownOf(siteDocsView(file)) });
+    { typed: WORD, by, client, shown: shownOf(siteDocsView(file)) });
   assert.equal(r.ok, true);
   const order = orderOf(file);
   // the order's signed business read, which every make needs (4jz)
