@@ -478,6 +478,7 @@ export async function viewOver(rec: AdsRecords, client: string,
     ...(c.creative.search ? { search: c.creative.search } : {}),
     ...(c.creative.media ? { media: c.creative.media } : {}),
     ...(c.creative.film ? { film: c.creative.film } : {}),
+    ...(c.refused ? { refused: c.refused } : {}),
     left: Math.max(0, 2 - c.rounds) })),
   // the paused campaigns an earlier plan left: kept, never deleted
   retired: (s.retired ?? []).map((x) => ({ platform: x.platform,

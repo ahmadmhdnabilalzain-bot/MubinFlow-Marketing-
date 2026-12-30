@@ -15,3 +15,12 @@ tool tests importing the comment code, with client-act 3 and 4:
 # tests 194
 # pass 194
 # fail 0
+
+Own edits while a change waits, and edits not taken (real order
+jobs, preview and door; stand-in writers):
+worker-service social, order, ads, client-act:
+ Test Files  138 passed (138)
+      Tests  1162 passed (1162)
+host-prod ads:
+ Test Files  46 passed (46)
+      Tests  304 passed (304)

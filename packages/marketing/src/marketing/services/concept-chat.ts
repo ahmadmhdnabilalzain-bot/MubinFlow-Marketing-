@@ -19,6 +19,9 @@ import { marketingReadSaid, type MarketingSecondSeat }
 import type { MarketingDeclared } from "@payroll/contract";
 import { marketingEarlierTalks } from "./intake-chat-history";
 import { marketingCardRefusal } from "./card-words";
+import {
+  marketingChatHeard, marketingChatSilent, marketingNoTry,
+} from "./chat-silence";
 import { marketingUnread } from "./common";
 import {
   marketingSaidFor, marketingWords, marketingWordTurns,
@@ -204,6 +207,12 @@ export function marketingConceptChat(d: MarketingConceptChatDeps) {
       ...(ctx.lockedTo ? { lockedTo: ctx.lockedTo } : {}),
       notice }).catch((e: unknown) =>
         e instanceof Error ? e : new Error(String(e)));
+      if (t instanceof Error && marketingNoTry(t)) {
+        const s = await marketingChatSilent(store, st.client,
+          `concept/${st.jobNumber}`, st.silences, t, at);
+        const w = await save({ ...st, silences: s.silences }, version);
+        return w ?? s.refusal;
+      }
       if (t instanceof Error) {
         notice = `the agent failed: ${t.message}`;
         break;
@@ -240,7 +249,12 @@ export function marketingConceptChat(d: MarketingConceptChatDeps) {
       next.pending = { concept: t.request.concept, at,
         change: marketingChatClean(t.request.change) };
     }
-    const w = await save(next, version);
+    const { silences: _s, ...kept } = next;
+    const w = await save(kept, version);
+    if (!w) {
+      await marketingChatHeard(store, st.client,
+        `concept/${st.jobNumber}`, st.silences, at);
+    }
     return w ?? marketingOk({ say, ...(n ? { adjustment: n } : {}) });
   }
 

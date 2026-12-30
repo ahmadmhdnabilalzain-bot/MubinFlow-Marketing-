@@ -15,6 +15,9 @@ import { marketingReadSaid, type MarketingSecondSeat }
 import type { MarketingDeclared } from "@payroll/contract";
 import { marketingEarlierTalks } from "./intake-chat-history";
 import { marketingCardRefusal } from "./card-words";
+import {
+  marketingChatHeard, marketingChatSilent, marketingNoTry,
+} from "./chat-silence";
 import { marketingUnread } from "./common";
 import {
   MARKETING_ROUNDS_TEXT, marketingClientBoth, marketingRoundLine,
@@ -154,6 +157,19 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
     return w.ok ? null : marketingRefuse("store-failed", w.message);
   };
 
+  const heard = (client: string, job: string, had: number | undefined,
+    at: string) => marketingChatHeard(store, client, `adjust/${job}`, had,
+    at);
+
+  /** Keeps the reply, which ends any silence and closes its row. */
+  async function answered(st: MarketingAdjustChat,
+    next: MarketingAdjustChat, version: number | null, at: string) {
+    const { silences: _s, ...kept } = next;
+    const w = await save(kept, version);
+    if (!w) await heard(st.client, st.jobNumber, st.silences, at);
+    return w;
+  }
+
   /** The client says something; the agent answers. A confirmed
    * request is recorded here and nowhere else in the chat. */
   async function reply(client: string, job: string, words: string,
@@ -173,6 +189,8 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
     const no = mine ? null : await marketingAdjustmentRefusal(store,
       client, job, d.rounds);
     if (no && no.code !== "rounds-used") {
+      const g = await store.get(client, "adjust-chat", job);
+      await heard(client, job, g.ok ? g.record.silences : 0, at);
       return marketingRefuse(no.code, no.message);
     }
     const left = await marketingRoundsLeft(store, client, job,
@@ -208,7 +226,7 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
     const next: MarketingAdjustChat = { ...st,
       turns: [...st.turns, { from: "agent", text: say, at }] };
     delete (next as { pending?: unknown }).pending;
-    const w = await save(next, version);
+    const w = await answered(st, next, version, at);
     return w ?? marketingOk({ say });
   }
 
@@ -230,6 +248,12 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
       delivered: d.delivered ?? MARKETING_WEBSITE_PARTS,
       notice }).catch((e: unknown) =>
         e instanceof Error ? e : new Error(String(e)));
+      if (t instanceof Error && marketingNoTry(t)) {
+        const s = await marketingChatSilent(store, st.client,
+          `adjust/${st.jobNumber}`, st.silences, t, at);
+        const w = await save({ ...st, silences: s.silences }, version);
+        return w ?? s.refusal;
+      }
       if (t instanceof Error) {
         notice = `the agent failed: ${t.message}`;
         break;
@@ -294,7 +318,7 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
         ...(j?.reason ? { reason: j.reason } : {}),
         request: marketingChatClean(t.request) } };
     }
-    const w = await save(next, version);
+    const w = await answered(st, next, version, at);
     return w ?? marketingOk({ say, ...(round ? { round } : {}),
       ...(requestRouting ? { requestRouting } : {}) });
   }

@@ -8,3 +8,6 @@ export declare const QUIET_MS: number;
 export declare function useQuietLimit(ms?: number): void;
 export declare function heardFrom<T>(q: AsyncIterable<T>,
   abort: AbortController): AsyncGenerator<T>;
+export declare function endFault(end: { silent?: boolean | undefined;
+  account?: boolean | undefined; error?: string | undefined }): Error | null;
+export declare const noTry: (e: unknown) => boolean;

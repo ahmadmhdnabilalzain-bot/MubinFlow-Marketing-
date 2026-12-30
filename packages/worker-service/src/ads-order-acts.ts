@@ -32,6 +32,7 @@ export async function acts(r: AdsRun): Promise<void> {
       if (c.status !== "rewriting" && (a.shown === undefined
         ? !c.creative.media : a.shown === adShown(c))) {
         approve(c, "client-signed-in");
+        delete c.refused;
       }
     } else if (a.kind === "edit" && c) {
       await edit(r, a.creative, c, a);
@@ -56,6 +57,10 @@ export async function acts(r: AdsRun): Promise<void> {
   }
 }
 
+/** Told to the writer, and the team, beside the change asked for. */
+const OWN = "The words of the ad are the client's own and stay as they "
+  + "are. If nothing else is left to change, give the ad as it stands.";
+
 /** Where the team's row of one change is kept. */
 const matter = (r: AdsRun, id: string, c: AdsState["creatives"][string]) =>
   `${r.client}/${r.order}/ads-rewrite/${id}/${c.rounds}`;
@@ -68,13 +73,15 @@ const silentRow = (r: AdsRun, key: string,
       + `to an ad and ${c.quiet!.held ? "its draft is held by our review"
         : "its writer has not answered"} since ${
         c.quiet!.since.slice(0, 16).replace("T", " ")} UTC: “${c.note}”. ${
-        why} It is asked again by itself.`] });
+        c.own ? `${OWN} ` : ""}${why} It is asked again by itself.`] });
 
 /** Words sent before the first change was written go with it, oldest
  * first. They are new words, so the writer has its tries again. */
 async function added(r: AdsRun, id: string,
   c: AdsState["creatives"][string], note: string) {
   c.note = [c.note, note].filter(Boolean).join("\n");
+  // the newest words asked for come after the client's own edit
+  delete c.own;
   delete r.s.failures[`rewrite/${id}/${c.rounds}`];
   await clearMatter(r.e, `${matter(r, id, c)}/end`);
   if ((c.quiet?.tries ?? 0) >= SILENT_TOLD) {
@@ -121,8 +128,11 @@ export async function rewrite(r: AdsRun) {
     if (await resting(r, id, key)) continue;
     try {
       if (!r.p.preview.rewrite) throw new Error("no writer is joined");
-      c.creative = await r.p.preview.rewrite(r.client, r.order, c.creative,
-        c.note ?? "");
+      const made = await r.p.preview.rewrite(r.client, r.order, c.creative,
+        [c.note ?? "", ...(c.own ? [OWN] : [])].join("\n").trim());
+      c.creative = c.own ? { ...made, text: { en: c.own.en, ar: c.own.ar },
+        ...(c.own.search ? { search: c.own.search } : {}) } : made;
+      delete c.own;
       Object.assign(c, { status: "shown", shownAt: r.at });
       delete c.told; delete c.quiet;
       delete c.print;
@@ -151,26 +161,41 @@ export async function rewrite(r: AdsRun) {
   }
 }
 
+const MADE = "the campaign is already made, so its words cannot change";
+
 /** New words drop the approval of the old ones. Once a campaign is made
- * the words are at the platform and stay as they are. */
+ * the words are at the platform and stay as they are. While a change
+ * waits, the words stand and the change is still asked for. */
 async function edit(r: AdsRun, id: string,
   c: AdsState["creatives"][string],
   a: Extract<AdsAct, { kind: "edit" }>) {
-  const search = a.search ? { search: a.search } : {};
-  if (r.s.built[c.creative.platform] || r.s.money
-    || adWordsWhy({ en: a.en, ar: a.ar, ...search }, [],
-      marketingAdLanguages(r.cfg.form.languages), r.s.claims)) return;
-  c.creative = { ...c.creative, text: { en: a.en, ar: a.ar }, ...search };
-  // the client's own words answer a change still waiting for a writer
+  const words = { en: a.en, ar: a.ar,
+    ...(a.search ? { search: a.search } : {}) };
+  const why = r.s.built[c.creative.platform] || r.s.money ? MADE
+    : adWordsWhy(words, [], marketingAdLanguages(r.cfg.form.languages),
+      r.s.claims);
+  if (why) return refused(r, c, a.id, why);
+  delete c.refused;
+  c.creative = { ...c.creative, text: { en: a.en, ar: a.ar },
+    ...(a.search ? { search: a.search } : {}) };
   if (c.status === "rewriting") {
-    await clearMatter(r.e, matter(r, id, c));
-    await clearMatter(r.e, `${matter(r, id, c)}/end`);
-    delete r.s.failures[`rewrite/${id}/${c.rounds}`];
-    delete c.quiet; delete c.note; delete r.s.held[id];
+    c.own = words;
+    return;
   }
   Object.assign(c, { status: "shown", shownAt: a.at });
   delete c.how;
   delete c.told;
+}
+
+/** Words not taken are never dropped unsaid: the client's view carries
+ * the reason, and the team has a row. */
+async function refused(r: AdsRun, c: AdsState["creatives"][string],
+  act: string, why: string) {
+  c.refused = why;
+  await fileMatter(r.e, `${r.client}/${r.order}/edit-refused/${act}`, {
+    client: r.client, order: r.order, kind: "ads-held", at: r.at,
+    reasons: [`The client's own words for an ad were not taken: ${why}. `
+      + "No message tells them yet: tell them."] });
 }
 
 /** The client's yes to the money was to ads that have since changed:

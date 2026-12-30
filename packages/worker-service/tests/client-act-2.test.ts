@@ -3,10 +3,13 @@ import { expect, it } from "vitest";
 import { AdsSilent } from "../src/ads-ports";
 import { at, own, rig } from "./ads-kit";
 
-it("the client's own edit closes the rewrite row", async () => {
+it("the rewrite row stays through an own edit, and closes once the "
+  + "writer answers", async () => {
   const r = rig();
-  r.ports.preview.rewrite = async () => {
-    throw new AdsSilent("no answer came.");
+  let down = true;
+  r.ports.preview.rewrite = async (_c, _o, old) => {
+    if (down) throw new AdsSilent("no answer came.");
+    return old;
   };
   await r.pay();
   r.st.linked = [own("meta"), own("tiktok")];
@@ -19,6 +22,9 @@ it("the client's own edit closes the rewrite row", async () => {
   expect(await open()).toBe(1);
   r.act({ kind: "edit", creative: "cr-meta", en: "Warm bread",
     ar: "خبز دافئ", at: at(12) });
-  for (let h = 12; h < 40; h += 6) await r.tick(at(h));
+  await r.tick(at(12));
+  expect(await open()).toBe(1);
+  down = false;
+  for (let h = 18; h < 40; h += 6) await r.tick(at(h));
   expect(await open()).toBe(0);
 });
