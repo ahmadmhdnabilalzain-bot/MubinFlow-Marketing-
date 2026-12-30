@@ -128,3 +128,8 @@ export async function* heardFrom(q, abort) {
 /** What is no try on a step: a silent seat, a refused key or a held door.
  * It is thrown on as it was, and the step's clock asks again. */
 export const noTry = (e) => isSilence(e) || Boolean(e?.account || e?.held);
+
+/** A chat's test: also a call our own door refused (spend, knowledge),
+ * marked `ours` where it is made. Our fault: no try, and nothing is said
+ * against the client's words or file. */
+export const chatNoTry = (e) => noTry(e) || Boolean(e?.ours);

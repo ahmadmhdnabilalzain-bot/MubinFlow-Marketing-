@@ -1,12 +1,13 @@
-// A seat that is silent, refuses our key or is held, in a chat with a
-// client, is no try: the words stay on file, the desk asks again by the
-// quiet clock, and the team has one row for the talk (at the third
-// silence, at once for a refused key) that closes with the answer.
-import { noTry } from "../../../../../tools/lib/seat-silence.mjs";
+// A seat that is silent, refuses our key or is held, or a call our own
+// door refuses, in a chat with a client, is no try: the words stay on
+// file, the desk asks again by the quiet clock, and the team has one row
+// for the talk (at the third silence, at once where a person must act)
+// that closes with the answer.
+import { chatNoTry } from "../../../../../tools/lib/seat-silence.mjs";
 import { marketingRefuse, type MarketingStore } from "../ports";
 import { marketingHeldAlarm, marketingHeldOver } from "./talks-held";
 
-export { noTry as marketingNoTry };
+export { chatNoTry as marketingNoTry };
 export const MARKETING_CHAT_SILENT = "agent-silent";
 export const MARKETING_CHAT_KEY = "agent-account";
 const TOLD_AT = 3;
@@ -19,11 +20,14 @@ export async function marketingChatSilent(store: MarketingStore,
   client: string, chat: string, had: number | undefined, fault: unknown,
   at: string) {
   const silences = (had ?? 0) + 1;
-  const key = (fault as { account?: unknown } | null)?.account === true;
-  const code = key ? MARKETING_CHAT_KEY : MARKETING_CHAT_SILENT;
+  const f = fault as { account?: unknown; ours?: unknown } | null;
+  const key = f?.account === true, ours = Boolean(f?.ours);
+  const atOnce = key || ours;
+  const code = atOnce ? MARKETING_CHAT_KEY : MARKETING_CHAT_SILENT;
   const why = key ? "our key or credit was refused"
-    : `the agent has not answered ${silences} times`;
-  const filed = !key && silences < TOLD_AT ? true
+    : ours ? "our own system refused the call"
+      : `the agent has not answered ${silences} times`;
+  const filed = !atOnce && silences < TOLD_AT ? true
     : await marketingHeldAlarm(store, client, subjectOf(chat),
       "your chat with us", `chat ${client}/${chat}: ${why}. The client's `
       + "words are on file and are asked again by themselves.", at, "run");

@@ -51,7 +51,9 @@ async function seen(d: MarketingIntakeChatDeps, st: State, name: string,
 const secret = (got: Awaited<ReturnType<typeof seen>>) =>
   "r" in got && got.r?.ok === true && marketingScrubbed(got.r.text).seen;
 
-const SECRET = "holds a password or secret, so it was not kept";
+/** The summary of a file not kept for what it holds. */
+export const MARKETING_UPLOAD_SECRET =
+  "holds a password or secret, so it was not kept";
 
 /** The record of a file as read; the whole document becomes a fact sheet
  * in the profile (4zq); a rival's logo is not a fact about the client. */
@@ -84,7 +86,8 @@ export async function marketingKeepFile(d: MarketingIntakeChatDeps,
   const ext = extOf(name);
   const got = await seen(d, st, name, f.bytes);
   if (secret(got)) {
-    return marketingRefuse("upload-refused", `${name} ${SECRET}. Take it `
+    return marketingRefuse("upload-refused", `${name} `
+      + `${MARKETING_UPLOAD_SECRET}. Take it `
       + "out and send it again.");
   }
   const put = await d.ports.files.put(st.client, {
@@ -116,7 +119,7 @@ export async function marketingWaitingRead(d: MarketingIntakeChatDeps,
       at: u.at, read: false, summary: "" };
     if (f.ok && got && secret(got)) {
       await d.ports.files.remove(st.client, u.ref);
-      next = { ...next, summary: SECRET };
+      next = { ...next, summary: MARKETING_UPLOAD_SECRET };
     } else if (f.ok && got) {
       next = await recorded(d, now, { ...u, field: u.field }, f.bytes, got);
     }

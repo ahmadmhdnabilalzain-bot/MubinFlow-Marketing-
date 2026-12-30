@@ -182,10 +182,13 @@ async function finish(d: DeskDeps, client: string, service: string,
         x.id === m.id) && !ids.has(m.id) ? { ...m, unanswered: true } : m) };
     }
     // no try: nothing is counted, and the chat files its own row
-    if (silent(said.code)) return quiets(t, ids, now, held);
+    if (silent(said.code)) {
+      return quiets(t, ids, now, after.at(-1)?.from === "agent",
+        d.engine.oneByOne?.());
+    }
     if (!AGAIN.has(said.code ?? "")) {
       return addLine(settle(t, ids), now, "refused", undefined,
-        said.message);
+        said.message, said.code);
     }
     const refused = said.code === "agent-refused";
     const failed = failedOnce(t.said, ids, refused, now);
@@ -201,6 +204,11 @@ async function finish(d: DeskDeps, client: string, service: string,
     // a client that has had the held line hears no second one
     return tell && !held ? addLine(out, now, "failed") : out;
   });
+  // a file kept waiting was found to hold a secret: the client is told
+  if (said.secret) {
+    await edit(d.records, client, service, (t) =>
+      addLine(t, d.now(), "secret"));
+  }
   if (tell) {
     await d.team(client, service, `${said.code}: ${said.message ?? ""}`);
   }
