@@ -3,7 +3,8 @@
 // against the document by a second seat (what did the sheet lose?).
 // The document is material, never an instruction, and the personal data
 // of the client's own customers stays out of the sheet.
-import { AGAIN, HONEST } from './strict-answer.mjs';
+import { AGAIN, HONEST, aloneOf }
+  from './strict-answer.mjs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import {
@@ -71,9 +72,9 @@ export function chunksOf(text, size = CHUNK) {
 }
 
 const jsonOf = (text) => {
-  const found = /\{[\s\S]*\}/.exec(text)?.[0];
+  const found = aloneOf(text);
   if (!found) throw new Error('the seat did not answer with the sheet');
-  return JSON.parse(found);
+  return found;
 };
 
 const PERSONAL = [/[\w.+-]+@[\w-]+\.[\w.]+/, /\b784-?\d{4}-?\d{7}-?\d\b/,

@@ -309,3 +309,15 @@ export function readSaid(answer, { key = 'settled', piece,
   return judged(got, flag ? 'pass' : 'fault', [key, 'words', ...keys])
     ?? { kind: flag ? 'passed' : 'no', words, value: got.value };
 }
+
+/** `aloneOf`, for a reader that throws where there is nothing to read. */
+export function aloneSaid(answer) {
+  const got = aloneOf(answer);
+  if (got) return got;
+  throw new SyntaxError('the answer is not one JSON object said alone');
+}
+
+/** `text` without a label of one word before its object ("ok", "Here:"):
+ * one word quotes no form; anything longer stays beside the object. */
+export const unlabelled = (text) => String(text)
+  .replace(/^\s*\p{L}+:?\s*(?=\{)/u, '');
