@@ -33,9 +33,15 @@ export async function acts(r: AdsRun): Promise<void> {
         approve(c, "client-signed-in");
       }
     } else if (a.kind === "edit" && c) {
-      edit(r, c, a);
+      await edit(r, a.creative, c, a);
     } else if (a.kind === "revise" && c
       && !r.s.built[c.creative.platform]) {
+      // a change not yet written takes the next one in: one round
+      if (c.status === "rewriting") {
+        await added(r, a.creative, c, a.note);
+        r.s.lastRoundAt = a.at;
+        continue;
+      }
       const v = await r.p.preview.revise(r.client, r.order, a.creative,
         a.note, a.id);
       // held until the new words are made: silence never approves
@@ -46,6 +52,31 @@ export async function acts(r: AdsRun): Promise<void> {
       (r.s.changes ??= []).push({ creative: a.creative, at: a.at }); }
       else r.s.held[a.creative] = [v.why];
     } else if (a.kind === "approve-money") await money(r, a);
+  }
+}
+
+/** Where the team's row of one change is kept. */
+const matter = (r: AdsRun, id: string, c: AdsState["creatives"][string]) =>
+  `${r.client}/${r.order}/ads-rewrite/${id}/${c.rounds}`;
+
+/** The team's row of a silent writer, with all the client asked. */
+const silentRow = (r: AdsRun, key: string,
+  c: AdsState["creatives"][string], why: string) =>
+  fileMatter(r.e, key, { client: r.client, order: r.order,
+    kind: "ads-held", at: r.at, reasons: [`The client asked for a change `
+      + `to an ad and its writer has not answered since ${
+        c.quiet!.since.slice(0, 16).replace("T", " ")} UTC: “${c.note}”. ${
+        why} It is asked again by itself.`] });
+
+/** Words sent before the first change was written go with it, oldest
+ * first. They are new words, so the writer has its tries again. */
+async function added(r: AdsRun, id: string,
+  c: AdsState["creatives"][string], note: string) {
+  c.note = [c.note, note].filter(Boolean).join("\n");
+  delete r.s.failures[`rewrite/${id}/${c.rounds}`];
+  await clearMatter(r.e, `${matter(r, id, c)}/end`);
+  if ((c.quiet?.tries ?? 0) >= SILENT_TOLD) {
+    await silentRow(r, matter(r, id, c), c, "");
   }
 }
 
@@ -60,11 +91,7 @@ async function unwritten(r: AdsRun, id: string, key: string, why: string) {
   c.quiet = quieted(c.quiet, `rewrite/${c.rounds}`, r.at);
   if (c.quiet.tries < SILENT_TOLD) return;
   await tell(r, `rewrite-held/${id}/${c.rounds}`, say.held());
-  await fileMatter(r.e, key, { client: r.client, order: r.order,
-    kind: "ads-held", at: r.at, reasons: [`The client asked for a change `
-      + `to an ad and its writer has not answered since ${
-        c.quiet.since.slice(0, 16).replace("T", " ")} UTC: “${c.note}”. ${
-        why} It is asked again by itself.`] });
+  await silentRow(r, key, c, why);
 }
 
 /** True where the clock of a silent writer has not come to its next
@@ -84,7 +111,7 @@ export async function rewrite(r: AdsRun) {
     if (c.status !== "rewriting") continue;
     // each try is a paid model call: after a few, the team writes it
     const n = `rewrite/${id}/${c.rounds}`;
-    const key = `${r.client}/${r.order}/ads-rewrite/${id}/${c.rounds}`;
+    const key = matter(r, id, c);
     // after the last try, only the team's matter marked done buys one
     if ((r.s.failures[n] ?? 0) >= MAX_TRIES
       && !await spendMark(r.e, `${key}/end`, r.at)) continue;
@@ -123,13 +150,21 @@ export async function rewrite(r: AdsRun) {
 
 /** New words drop the approval of the old ones. Once a campaign is made
  * the words are at the platform and stay as they are. */
-function edit(r: AdsRun, c: AdsState["creatives"][string],
+async function edit(r: AdsRun, id: string,
+  c: AdsState["creatives"][string],
   a: Extract<AdsAct, { kind: "edit" }>) {
   const search = a.search ? { search: a.search } : {};
   if (r.s.built[c.creative.platform] || r.s.money
     || adWordsWhy({ en: a.en, ar: a.ar, ...search }, [],
       marketingAdLanguages(r.cfg.form.languages), r.s.claims)) return;
   c.creative = { ...c.creative, text: { en: a.en, ar: a.ar }, ...search };
+  // the client's own words answer a change still waiting for a writer
+  if (c.status === "rewriting") {
+    await clearMatter(r.e, matter(r, id, c));
+    await clearMatter(r.e, `${matter(r, id, c)}/end`);
+    delete r.s.failures[`rewrite/${id}/${c.rounds}`];
+    delete c.quiet; delete c.note; delete r.s.held[id];
+  }
   Object.assign(c, { status: "shown", shownAt: a.at });
   delete c.how;
   delete c.told;
