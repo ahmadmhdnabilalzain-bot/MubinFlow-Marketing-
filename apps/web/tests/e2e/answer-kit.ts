@@ -1,9 +1,7 @@
 // The made-up client's answers, filed while the app is down: the app
 // holds its records in memory, so a second writer is never heard.
 import path from "node:path";
-import { marketingChatKey } from "@payroll/contract";
-import { marketingBriefHash, marketingIntakeOpen }
-  from "@payroll/marketing/marketing";
+import { marketingIntakeOpen } from "@payroll/marketing/marketing";
 import { openFileHost } from "@payroll/marketing-host-file";
 import { giveList } from
   "../../../../packages/signup/tests/list-kit";
@@ -22,8 +20,7 @@ async function freed(folder: string) {
  * all but the first line of each. */
 export async function answerList(folder: string, client: string,
   short = false) {
-  const filed: string[] = [];
-  let host = await freed(folder);
+  const host = await freed(folder);
   try {
     const got = await host.ports.store.list(client, "signup-order");
     if (!got.ok) throw new Error(got.message);
@@ -39,31 +36,9 @@ export async function answerList(folder: string, client: string,
           "assets", "deliverables"].includes(f)).slice(0, 1);
         await giveList(host.ports.store, client, order.id, service,
           short ? first : []);
-        filed.push(service);
       }
     }
-    // a second open reads the records as the application will
-    await host.close();
-    host = await freed(folder);
-    for (const service of filed) {
-      await yesAsStored(host.ports.store, client, service);
-    }
   } finally { await host.close(); }
-}
-
-/** The one yes is to the brief as the store hands it back after a
- * reload: the yes names the text shown, in the order of its fields. */
-export async function yesAsStored(
-  store: Awaited<ReturnType<typeof freed>>["ports"]["store"],
-  client: string, service: string) {
-  const key = marketingChatKey(client, service);
-  const r = await store.get(client, "intake-chat", key);
-  if (!r.ok) throw new Error(r.message);
-  const briefYes = { ...r.record.briefYes!,
-    hash: marketingBriefHash(r.record) };
-  const put = await store.replace(client, "intake-chat",
-    { ...r.record, briefYes }, r.version);
-  if (!put.ok) throw new Error(put.message);
 }
 
 type Page = import("playwright").Page;
