@@ -169,6 +169,9 @@ export async function chooseDirection(seat: Seat, client: string,
   if (!r?.direction || r.direction.chosen) return no("not-waiting",
     "there is no idea waiting for you");
   if (!text.trim()) return no("empty", "say what you would rather");
+  if (tooLong(text)) {
+    return no("too-long", "shorten the words and send them again");
+  }
   await (await node()).fileAct(client, order, { piece: "direction",
     kind: "direction", text: text.trim() },
   new Date().toISOString());
