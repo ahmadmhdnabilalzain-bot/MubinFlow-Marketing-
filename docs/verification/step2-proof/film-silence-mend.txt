@@ -9,3 +9,12 @@ answer"): red on 0ba5f9887d, 3 asks where 6 were due.
 Mend: packages/worker-service/src/social-script.ts, filmed(): no answer, a
 refused key or a hold is not counted as a failed make.
 After: 12 files of films and scripts, 102 tests, all pass; types clean.
+
+A silent seat nobody is told of, 2026-12-30.
+Found by proof A on 0ba5f9887d: a logo seat silent for 30 days raised no
+row for the team; the client did get the delay lines.
+Test first (tests/order-net-silent.test.ts): 4 of 6 red before.
+Mend: packages/worker-service/src/order-net.ts: after a step's third
+silence its next try no longer counts as care, so the net files its one
+row, says since when, and closes it when the agent is back.
+After: 34 of 34 (order-net, order-net-silent); types clean.
