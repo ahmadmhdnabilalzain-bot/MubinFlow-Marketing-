@@ -3,7 +3,7 @@
 // order goes on to running. A report arriving later brings it in.
 import { describe, expect, it } from "vitest";
 import { adActRefusal } from "../src/ads-act-gate";
-import { adMark } from "../src/ads-mark";
+import { adShown, moneyShown } from "../src/ads-mark";
 import { preflightMaker } from "../src/ads-preflight";
 import { adsPreviewOver } from "../src/ads-preview";
 import { at, C, ORDER, own, rig, START } from "./ads-kit";
@@ -33,19 +33,23 @@ function world() {
   clear, signer, async () => undefined, () => START);
   r.ports.preview = { ...adsPreviewOver(r.e, make, () => START),
     acts: async () => r.st.acts };
+  // the film's bytes are read: a yes covers what the page showed
+  r.ports.mediaPrint = async () => "f".repeat(64);
   const state = async () => (await r.records.get<State>("ads-order",
     `${C}/${ORDER}`))!;
   const approve = async (id: string, hour: number) => {
     const c = (await state()).creatives[id]!;
     r.act({ kind: "approve-creative", creative: id, at: at(hour),
-      shown: adMark(c.creative as never, c.rounds) });
+      shown: adShown(c as never) });
   };
   const toRunning = async () => {
     await r.pay(); r.st.linked = [own("meta"), own("tiktok")];
     await r.tick(START);
     await approve("cr-meta", 1); await r.tick(at(1));
     r.act({ kind: "approve-money", plan: `${ORDER}-plan1`,
-      totalAed: (await state()).plan.totalAed, at: at(2) });
+      totalAed: (await state()).plan.totalAed, at: at(2),
+      // their yes covers the ads as the page showed them
+      shown: moneyShown(Object.values((await state()).creatives) as never) });
     await r.tick(at(2)); await r.tick(at(3));
   };
   return { r, lift, seen, state, approve, toRunning };
@@ -67,7 +71,7 @@ describe("a film ad with no report", () => {
       expect(mail).toContain("except your TikTok ad, which we are still");
       expect(await adActRefusal(w.r.records as never, C, ORDER, {
         kind: "approve-creative", creative: "cr-tiktok",
-        shown: adMark(s.creatives["cr-tiktok"]!.creative as never, 0) }))
+        shown: adShown(s.creatives["cr-tiktok"] as never) }))
         .toBe("unsigned");
     });
   it("is signed, shown and started once its report is there",
