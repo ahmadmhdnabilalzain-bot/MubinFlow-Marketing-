@@ -32,7 +32,7 @@ import { yesReviewer } from
   "../../packages/marketing/tests/marketing/services/intake-chat-kit";
 import { wholeTurn } from
 "../../packages/marketing/tests/marketing/services/intake-positioning-fixture";
-import { allOf, holding }
+import { holding, opening }
   from "../../packages/marketing/tests/marketing/services/intake-chat-kit";
 
 const APP = new URL("../../apps/web/src/app", import.meta.url).pathname;
@@ -43,17 +43,9 @@ const SAY: Record<Lang, string[]> = {
   ar: ["نخبز كعكًا مخصصًا.", "دافئ وودود ومرح قليلًا.",
     "لافتة المحل والعلب وإنستغرام.", "تم التأكيد"] };
 const OWN_ARABIC = { aboutAr: "مخبز منزلي للكعك المخصص",
-<<<<<<< HEAD
   servicesAr: "كعك مخصص، كب كيك", addressAr: "القوز، دبي",
   legalName: "مخبز ديمو ذ.م.م", authorityAr: "دائرة الاقتصاد في دبي" };
-const FLOOR = (l: Lang) => [
-||||||| merged common ancestors
-  servicesAr: "كعك مخصص، كب كيك", addressAr: "القوز، دبي" };
-const FLOOR = (l: Lang) => [
-=======
-  servicesAr: "كعك مخصص، كب كيك", addressAr: "القوز، دبي" };
 const SAID = (l: Lang) => [
->>>>>>> origin/claude/w-fourth-join
   { field: "contact", value: "Noor, 0500000001" },
   { field: "offer", value: l === "en" ? "Custom cakes for families in Dubai"
     : "كعك مخصص للعائلات في دبي" },
@@ -93,26 +85,18 @@ async function logoForm(w: World, client: string, order: string, l: Lang) {
   const turns = [{ say: "What do you do?" }, { say: "Which feelings?",
     sector: SECTOR }, { say: "Where will the logo be used?" },
   { say: `We deliver: ${LIST.join(", ")}. Shall I send?`,
-    floor: allOf("logo-identity", FLOOR(l)), brief: [{ heading: "The business",
+    floor: FLOOR(l),
+    brief: [{ heading: "The business",
       text: "A home bakery in Dubai." }], deliverables: LIST,
     benchmarks: [], assets: { copy: false, photos: false, logo: false },
     sector: SECTOR, ready: true }];
   let n = 0;
   const chat = marketingIntakeChat({ ports: w.h.ports as never,
-<<<<<<< HEAD
-    // consent lines stand as ones the client agreed earlier
-    agent: holding(async () => wholeTurn(
-      turns[Math.min(n++, turns.length - 1)] as never)),
-    reviewer: async () => ({ enough: true, gaps: [] }) });
-||||||| merged common ancestors
-    agent: async () => wholeTurn(
-      turns[Math.min(n++, turns.length - 1)] as never),
-    reviewer: async () => ({ enough: true, gaps: [] }) });
-=======
-    agent: async () => wholeTurn(
-      turns[Math.min(n++, turns.length - 1)] as never),
+    // consent lines stand as ones the client agreed earlier, and each
+    // example is opened before it is recorded
+    agent: opening(holding(async () => wholeTurn(
+      turns[Math.min(n++, turns.length - 1)] as never))),
     reviewer: yesReviewer });
->>>>>>> origin/claude/w-fourth-join
   const ref = `${client}/logo-identity`;
   expect((await chat.start({ client, order, service: "logo-identity" }))
     .ok).toBe(true);

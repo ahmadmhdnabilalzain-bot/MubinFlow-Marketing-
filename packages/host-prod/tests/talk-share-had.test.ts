@@ -1,5 +1,5 @@
-// A ruling in the read-back page and in the search change set: only
-// {"confirmed": true, words} closes it. A "no" is on file in the seat's
+// A ruling in the search change set: only {"confirmed": true, words}
+// closes it. A "no" is on file in the seat's
 // words and holds the work; the seat is asked again when it is taken up.
 import { HAVE_FORM } from "@payroll/marketing-worker-service";
 import fs from "node:fs";
@@ -9,7 +9,6 @@ import type { MarketingTalk } from "@payroll/engine/marketing";
 import { newSearchOrder, tickSearchOrder, type SearchOrder }
   from "@payroll/marketing-worker-service";
 import { describe, expect, it } from "vitest";
-import { checkedPage } from "../src/read-back-talk";
 import { searchDoors, type Ask } from "../src/search-doors";
 import { signed } from "./signed-store";
 
@@ -46,44 +45,7 @@ const after = (t: MarketingTalk) => {
 };
 
 const ROUND = ["again: I cannot work by this.", "confirm: I have it."];
-const page = (ask: Ask, talks: MarketingTalk[]) => {
-  let draft: unknown = null;
-  // as the host does: the page is kept, and a later run is given it
-  return () => checkedPage({ client: "c1", order: "O-1",
-    facts: {} as never, corrections: [], talks, draft,
-    said: async () => "please",
-    keep: async (p?: unknown) => void (draft = p ?? draft) } as never,
-  { write: ask, check: ask }, AT);
-};
-
 describe("a no to a ruling is filed, and the manager answers it", () => {
-  it("read-back page: asked again only on the new ruling", async () => {
-    const talks: MarketingTalk[] = [];
-    await expect(page(seats([NO]).ask, talks)())
-      .resolves.toMatchObject({ en: "Page" });
-    const all = talks[0]!.turns!;
-    expect(all.filter((x) => x.kind === "ruling")).toHaveLength(2);
-    expect(after(talks[0]!)).toContain("again: I cannot work by this.");
-    expect(talks[0]!.state).toBe("confirmed");
-  });
-  it("read-back page: the latest ruling is the one acted on", async () => {
-    const talks: MarketingTalk[] = [];
-    await expect(page(seats([NO], [true, false]).ask, talks)())
-      .resolves.toMatchObject({ refused: "Not sent: So." });
-  });
-  it("read-back page: held after its rounds, then no call", async () => {
-    const talks: MarketingTalk[] = [];
-    const { ask, calls } = never();
-    const run = page(ask, talks);
-    await expect(run()).rejects.toThrow("is not confirmed");
-    expect(talks[0]!.turns!.filter((x) => x.kind === "ruling"))
-      .toHaveLength(3);
-    const spent = calls.all;
-    for (let n = 0; n < 10; n += 1) {
-      await expect(run()).rejects.toThrow("is not confirmed");
-    }
-    expect(calls.all).toBe(spent);
-  });
   it("search change set: held after its rounds, then no call", async () => {
     const out = fs.mkdtempSync(path.join(os.tmpdir(), "tp-h-"));
     const { ask, calls } = never();

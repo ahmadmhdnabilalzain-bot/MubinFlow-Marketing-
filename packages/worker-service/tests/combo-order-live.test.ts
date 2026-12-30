@@ -5,23 +5,13 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-<<<<<<< HEAD
-import { holding }
-  from "../../marketing/tests/marketing/services/intake-chat-kit";
 import {
   marketingIntakeChat, marketingMemoryStore, MARKETING_NO_LIST_SHOWN,
 } from "../../marketing/src/marketing";
-||||||| merged common ancestors
-import { marketingIntakeChat } from "../../marketing/src/marketing";
-=======
-import { marketingIntakeChat } from "../../marketing/src/marketing";
-import { allOf, STORY } from
-  "../../marketing/tests/marketing/services/intake-chat-kit";
->>>>>>> origin/claude/w-fourth-join
 import {
   DIFFERENCE, NEEDS, POSITION_ANSWERS, POSITIONING,
 } from "../../marketing/tests/marketing/services/intake-positioning-fixture";
-import { allOf } from
+import { allOf, holding, STORY } from
   "../../marketing/tests/marketing/services/intake-chat-kit";
 import { pgRecords } from "../../host-prod/src/kv";
 import { jobsEnv } from "../../host-prod/src/runner-steps";
@@ -93,34 +83,18 @@ async function logoForm(w: World, client: string, order: string) {
     needs: NEEDS, ready: true }];
   let n = 0;
   const chat = marketingIntakeChat({ ports: w.h.ports as never,
-<<<<<<< HEAD
     // the form's consent lines stand as ones the client agreed earlier
     agent: holding(async () =>
       turns[Math.min(n++, turns.length - 1)] as never),
-    reviewer: async () => ({ enough: true, gaps: [] }) });
-||||||| merged common ancestors
-    agent: async () => turns[Math.min(n++, turns.length - 1)] as never,
-    reviewer: async () => ({ enough: true, gaps: [] }) });
-=======
-    agent: async () => turns[Math.min(n++, turns.length - 1)] as never,
     reviewer: async (i) => ({ enough: true, gaps: [], lines:
       (i.lines ?? []).map((l) => ({ field: l.field, whole: true })) }) });
->>>>>>> origin/claude/w-fourth-join
   const ref = `${client}/logo-identity`;
   await chat.start({ client, order, service: "logo-identity" });
   for (const x of ["We bake custom cakes.", "Warm, friendly, playful.",
-<<<<<<< HEAD
-    "Shop sign, boxes and Instagram.",
+    `Shop sign, boxes and Instagram. ${STORY}`,
     [NAME, ...Object.values(ARABIC)].join("\n")]) await chat.reply(ref, x);
   // no page here: the test declares that it shows no list
   await chat.confirm(ref, "Confirmed", false, MARKETING_NO_LIST_SHOWN);
-||||||| merged common ancestors
-    "Shop sign, boxes and Instagram."]) await chat.reply(ref, x);
-  await chat.confirm(ref, "Confirmed");
-=======
-    `Shop sign, boxes and Instagram. ${STORY}`]) await chat.reply(ref, x);
-  await chat.confirm(ref, "Confirmed");
->>>>>>> origin/claude/w-fourth-join
   const hand = await chat.handOver(ref);
   if (!hand.ok) throw new Error(JSON.stringify(hand));
 }

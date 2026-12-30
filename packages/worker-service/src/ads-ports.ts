@@ -273,7 +273,6 @@ export interface AdsPorts {
   run: AdsRunPort; replies: AdsRepliesPort;
   maySpend(client: string, order: string, step: string): Promise<AdsMoney>;
   /** The ads specialist's click cap for one line of a plan. */
-<<<<<<< HEAD
   bid?(client: string, order: string, line: AdsPlatformPlan,
     note?: string):
   Promise<AdsBid>;
@@ -288,15 +287,6 @@ export interface AdsPorts {
    * the manager's. `yes` is absent where it said neither. */
   capSeat?(client: string, order: string, ask: CapAsk):
     Promise<{ yes?: boolean; words: string }>;
-||||||| merged common ancestors
-  bid?(client: string, order: string, line: AdsPlatformPlan):
-  Promise<AdsBid>;
-=======
-  /** With `failed`, what went wrong before, the performance lead is
-   * asked in the specialist's place. */
-  bid?(client: string, order: string, line: AdsPlatformPlan,
-    failed?: string[]): Promise<AdsBid>;
->>>>>>> origin/claude/w-fourth-join
   /** Optional: a queue door, for units that enqueue work. */
   enqueue?(u: NewUnit): Promise<void>;
 }

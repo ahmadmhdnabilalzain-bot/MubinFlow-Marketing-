@@ -164,21 +164,11 @@ function agentOf(d: QueueDeps, inner: Inner): Handler {
   const made: MarketingRunner = createRunner({ root: d.root ?? ROOT,
     limits: { maxTurns: 60, maxSeconds: 900, maxCostMicros:
       d.config.queue.runCeilingMicros }, clock: d.ports.clock, ids: d.ids,
-<<<<<<< HEAD
-    session: d.session, sink: { event: () => undefined },
-    strictSearch: d.strictSearch === true,
-    services: servicesOrRow(d.ports.store, () => new Date(d.now())
-      .toISOString()), talks: d.ports.store,
-||||||| merged common ancestors
-    session: d.session, sink: { event: () => undefined },
-    strictSearch: d.strictSearch === true,
-    services: storedServices(d.ports.store),
-=======
     session: d.session,
     sink: runSpendSink(d.db, () => new Date(d.now()).toISOString()),
     onLong: (a) => { void longRunUp(d.ports, a); },
-    services: storedServices(d.ports.store),
->>>>>>> origin/claude/w-fourth-join
+    services: servicesOrRow(d.ports.store, () => new Date(d.now())
+      .toISOString()), talks: d.ports.store,
     ...(jobsRoot ? { jobsRoot } : {}) });
   const real = jobsRoot ? withJobCap(made, d.ports.store, jobsRoot) : made;
   const tools = (u: { payload: unknown }) => {

@@ -72,6 +72,7 @@ describe("the search judges read them too", () => {
   it("the approver, the answer and the ruler", async () => {
     const tasks: string[] = [];
     const ports = searchDoors({ out: "/tmp/x", now: () => "2026-12-25",
+      store: {} as never,
       profile: async (c) => `warm tone of ${c}`,
       ask: async (a) => { tasks.push(a.task); return "{}"; } });
     const set = { site: "https://example.com", items: [] } as never;
@@ -79,7 +80,8 @@ describe("the search judges read them too", () => {
     await ports.approve(set, "senior", undefined, CLIENT)
       .catch(() => undefined);
     await ports.answer!(set, "open", CLIENT).catch(() => undefined);
-    await ports.rule!(set, talk, CLIENT).catch(() => undefined);
+    const seen = { brief: "b", client: "c", work: "w" };
+    await ports.rule!(set, talk, seen, CLIENT).catch(() => undefined);
     expect(tasks).toHaveLength(3);
     for (const t of tasks) expect(t).toContain(`warm tone of ${CLIENT}`);
   });

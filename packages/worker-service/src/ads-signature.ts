@@ -151,6 +151,26 @@ export async function signAsWritten(o: AdsSignRun, c: AdsCreative):
   }
 }
 
+/** The signing talk's shelf: one run alone gets a claim. */
+const shelfOf = (o: AdsSignRun) => ({
+  get: (k: string) => o.records.get<MarketingTalk>(ADS_SIGN_TALKS, k),
+  put: (t: MarketingTalk) => o.records.put(ADS_SIGN_TALKS, t.id, t),
+  claim: async (k: string) => {
+    const key = `${o.client}/claim/${k}`;
+    if (!o.records.change) {
+      if (await o.records.get(ADS_SIGN_TALKS, key)) return false;
+      await o.records.put(ADS_SIGN_TALKS, key, { at: o.now() });
+      return true;
+    }
+    let mine = false;
+    await o.records.change<{ at: string }>(ADS_SIGN_TALKS, key, (had) => {
+      mine = had === undefined;
+      return mine ? { at: o.now() } : undefined;
+    });
+    return mine;
+  },
+});
+
 /** One ad to its signature, the writer mending what is refused. */
 async function signOne(o: AdsSignRun & { plan: AdsPlan;
   write: CreativeMaker }, made: AdsCreative): Promise<AdsCreative> {
@@ -159,9 +179,7 @@ async function signOne(o: AdsSignRun & { plan: AdsPlan;
   if (done) return done;
   const about = await o.signer.about(o.client, o.order);
   const id = `${o.order}/sign/${made.id}`.slice(-120);
-  const shelf = { get: (k: string) =>
-    o.records.get<MarketingTalk>(ADS_SIGN_TALKS, k),
-  put: (t: MarketingTalk) => o.records.put(ADS_SIGN_TALKS, t.id, t) };
+  const shelf = shelfOf(o);
   let ad = made, mended: string | undefined;
   for (;;) {
     const seen = await seenOf(o, ad);

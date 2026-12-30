@@ -26,35 +26,14 @@ const ticks = async (r: ReturnType<typeof rig>, from: number, n: number) => {
 describe("a click cap that cannot be read", () => {
   const unusable = async () => ({ aed: 9999, why: "x" });
   it.each([
-<<<<<<< HEAD
     // silence is no try: the clock asks (at once, 10 min, 1 h, 6 h)
     ["throws", async () => { throw new Error("no answer"); }, 4],
     ["is above the daily budget", unusable, 2],
   ])("%s: the order waits", async (_n, bid, times) => {
-||||||| merged common ancestors
-    ["throws", async () => { throw new Error("no answer"); }],
-    ["is above the daily budget", async () => ({ aed: 9999, why: "x" })],
-  ])("%s: asked twice, then the order waits", async (_n, bid) => {
-=======
-    ["throws", async () => { throw new Error("no answer"); }],
-    ["is above the daily budget", async () => ({ aed: 9999, why: "x" })],
-  ])("%s: asked twice, then the performance lead", async (_n, bid) => {
->>>>>>> origin/claude/w-fourth-join
     const { r, asked } = world(bid);
     await r.pay();
     await ticks(r, 0, 10);
-<<<<<<< HEAD
     expect(asked).toHaveBeenCalledTimes(times);
-||||||| merged common ancestors
-    expect(asked).toHaveBeenCalledTimes(2);
-=======
-    expect(asked).toHaveBeenCalledTimes(3);
-    const calls = asked.mock.calls as unknown as unknown[][];
-    expect(calls.slice(0, 2).map((c) => c[3])).toEqual(
-      [undefined, undefined]);
-    // the lead is given what went wrong both times
-    expect(calls[2]![3]).toHaveLength(2);
->>>>>>> origin/claude/w-fourth-join
     expect((await queuedMessages(r.e.records, C))
       .some((m) => m.key.includes("gave-up/"))).toBe(true);
   });
@@ -67,20 +46,7 @@ describe("a click cap that cannot be read", () => {
     await ticks(r, 0, 4);
     answered = "2";
     await ticks(r, 4, 6);
-    expect(asked).toHaveBeenCalledTimes(6);
-  });
-  it("goes on with the lead's cap", async () => {
-    let n = 0;
-    const { r, asked } = world(async () => {
-      n += 1;
-      if (n < 3) throw new Error("no answer");
-      return { aed: 1, why: "the lead set it" };
-    });
-    await r.pay();
-    await ticks(r, 0, 6);
-    expect(asked).toHaveBeenCalledTimes(3);
-    expect((await queuedMessages(r.e.records, C))
-      .some((m) => m.key.includes("gave-up/"))).toBe(false);
+    expect(asked).toHaveBeenCalledTimes(4);
   });
 });
 
