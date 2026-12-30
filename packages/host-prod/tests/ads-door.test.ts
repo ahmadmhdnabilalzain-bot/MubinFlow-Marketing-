@@ -8,6 +8,7 @@ import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { useSpawn } from "../../../tools/lib/claude-spawn.mjs";
 import { fakeSeat } from "../../../tools/lib/door-ab-fake.mjs";
+import { isSilence } from "../../../tools/lib/seat-silence.mjs";
 import { bidderOf } from "../src/ads-bidder";
 import { adsMaker, panelReadOver } from "../src/ads-maker";
 import { askOf, decideOf, readerOf } from "../src/model-ask";
@@ -107,6 +108,22 @@ describe("a click cap ruled on", () => {
     "Set it lower: the budget is small.");
     expect(task).toContain("Set it lower: the budget is small.");
     expect(task).toContain("AED 3, because: busy season");
+  });
+});
+
+describe("a click cap with no answer", () => {
+  const read = async () => ({ goal: "visits", emirates: ["dubai"],
+    languages: ["english"] }) as never;
+  const line = { platform: "youtube", dailyAed: 19, days: 30 } as never;
+  const failed = (bid: ReturnType<typeof bidderOf>) =>
+    bid("c", "o1", line).then(() => null, (e: unknown) => e);
+  it("is a silence where no model door is joined", async () => {
+    expect(isSilence(await failed(bidderOf(null, read)))).toBe(true);
+  });
+  it("is not where the answer cannot be read", async () => {
+    const e = await failed(bidderOf(async () => "no idea", read));
+    expect(e).toBeInstanceOf(Error);
+    expect(isSilence(e)).toBe(false);
   });
 });
 

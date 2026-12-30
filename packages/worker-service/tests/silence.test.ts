@@ -57,6 +57,23 @@ describe("silence approves a piece", () => {
       await p.close();
     }, 300_000);
 
+  it("the runner down past the window: reminds first, then 24 hours",
+    async () => {
+      const { p, c } = await atThePieces(false);
+      const { rec, s } = service(p);
+      await s.tick();
+      c.hours(200);
+      expect((await s.tick()).silence).toEqual([]);
+      const late = (await queuedMessages(rec, CLIENT)).filter((m) =>
+        m.key.includes("/reminder"));
+      expect(late.length).toBeGreaterThan(0);
+      c.hours(23);
+      expect((await s.tick()).silence).toEqual([]);
+      c.hours(1);
+      expect((await s.tick()).silence.length).toBeGreaterThan(0);
+      await p.close();
+    }, 300_000);
+
   it("a shorter choice never brings the told window forward",
     async () => {
       const { p, c } = await atThePieces(false);

@@ -13,6 +13,7 @@ import {
 import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
 import type { RunnerWiring } from "./runner-steps";
+import { unpaidWatch } from "./unpaid-watch";
 
 const line = (id: string) => {
   const { en, ar } = marketingClientLine(id);
@@ -102,5 +103,5 @@ export function allOrderWatch(h: ProdHost, w: RunnerWiring):
 OrderWatch | undefined {
   const list = [w.orders, socialWatch(h, w), searchWatch(h, w), logoWatch(h),
     ...(w.watches ?? [])].filter((x): x is OrderWatch => !!x);
-  return list.length > 0 ? combineWatches(list) : undefined;
+  return combineWatches(list, unpaidWatch(h, w));
 }

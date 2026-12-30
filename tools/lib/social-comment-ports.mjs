@@ -7,7 +7,7 @@ import path from 'node:path';
 import { heldRecord } from './paid-record.mjs';
 import { judgeNotes } from './app-lessons.mjs';
 import { briefWith, liveWishes, readBook } from './client-wishes.mjs';
-import { COMMENTS, fileComment, repliesOf, takeComment, unreadComments }
+import { COMMENTS, fileComment, repliesOf, takeComment, unreadComments, waits }
   from './comment-take.mjs';
 import { readComment } from './comment-reading.mjs';
 import { loopConfig, loopModels } from './gen-loop-config.mjs';
@@ -112,6 +112,9 @@ export function commentPorts({ records, profile = records, ask, briefOf,
             console.log(`HELD ${e.message}`);
           }
           if (read) out.push(read);
+          // one not yet read keeps the newer ones behind it
+          else if (waits(await records.get(COMMENTS,
+            `${client}/${row.id}`))) break;
         }
         return out;
       },

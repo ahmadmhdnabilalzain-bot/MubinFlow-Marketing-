@@ -8,7 +8,9 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { judgePresence } from "../src/server/chat-presence";
-import { runnerSheetAsk } from "../src/server/chat-people";
+import { underChat } from "../src/server/chat";
+import { runnerChatPeople, runnerSheetAsk }
+  from "../src/server/chat-people";
 import { withinScope } from "../src/server/scope-guard";
 import { intakeJob } from "../../../tools/lib/chat-intake-job.mjs";
 import { withUsage } from "../../../tools/lib/usage.mjs";
@@ -107,6 +109,24 @@ describe("every road of the web server to a seat", () => {
       step: "intake-chat", role: "client-onboarding", preBrief: true },
     () => runnerSheetAsk({ role: "client-onboarding", system: "Read.",
       task: "a price list" } as never))));
+  // the chat's own seats, under what runChat names for them (chat.ts)
+  const inChat = (turn: () => Promise<unknown>) =>
+    underChat({ client: "kestrel-bakery" }, turn);
+  const talk = { id: "t1", ruler: "managing-director", turns: [] };
+  it("the intake chat's agent", () => reaches(() => sdk.calls.length,
+    () => inChat(() => runnerChatPeople().agent({ state: {
+      floor: {}, turns: [], uploads: [], scenario: "new",
+      service: "website", benchmarks: [], needs: [], materials: [] },
+      sectors: [], turnFiles: [],
+    floorMissing: [], open: [], prefilled: [] } as never))
+      .catch(() => undefined)));
+  it("the intake chat's reviewer", () => reaches(() => sdk.calls.length,
+    () => inChat(() => runnerChatPeople().reviewer({ service:
+      "website", brief: {} } as never))
+      .catch(() => undefined)));
+  it("the intake chat's ruler", () => reaches(() => sdk.calls.length,
+    () => inChat(() => runnerChatPeople().ruler.rule(talk as never))
+      .catch(() => undefined)));
   it("the scope judge of a job page chat", () => reaches(
     () => sdk.calls.length,
     () => withinScope(CLIENT, w.job, "my phone number is new",

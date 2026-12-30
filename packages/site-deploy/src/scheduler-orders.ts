@@ -71,9 +71,20 @@ async function note(env: MarketingJobEnv, f: OrderFacts, client: string,
   });
 }
 
+/** When the order's own service last reminded the client of it, or 0: one
+ * wait has one reminder a day, whichever of the two went first. */
+async function ownRemindedAt(records: SchedulerRecords, client: string,
+  order: string) {
+  type Own = { client: string; kind: string; key: string; at: string };
+  const all = await records.list?.<Own>("client-message") ?? [];
+  return Math.max(0, ...all.map((x) => x.value).filter((m) =>
+    m.client === client && m.kind === "reminder"
+    && m.key.split("/").includes(order)).map((m) => ms(m.at)));
+}
+
 async function remind(env: MarketingJobEnv, f: OrderFacts, client: string,
-  s: OrderRuleState, at: string): Promise<OrderRuleState> {
-  const from = Math.max(ms(f.waitingSince), s.lastNudgeAt
+  s: OrderRuleState, at: string, own: number): Promise<OrderRuleState> {
+  const from = Math.max(ms(f.waitingSince), own, s.lastNudgeAt
     ? ms(s.lastNudgeAt) : 0);
   if (!f.waiting || ms(at) - from < REMIND_EVERY_MS) return s;
   const n = s.nudges + 1;
@@ -139,7 +150,8 @@ export async function runOrderRules(env: MarketingJobEnv, client: string,
       ?? { nudges: 0 };
     if (was.closedAt) continue;
     let s = await closeIfSilent(env, f, client, was, at, w, records);
-    if (!s.closedAt) s = await remind(env, f, client, s, at);
+    if (!s.closedAt) s = await remind(env, f, client, s, at,
+      await ownRemindedAt(records, client, f.order));
     if (!s.closedAt) s = await askIssue(env, f, client, s, at, records,
       w.supportLink);
     if (JSON.stringify(s) !== JSON.stringify(was)) {

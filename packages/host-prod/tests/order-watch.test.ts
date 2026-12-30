@@ -31,6 +31,17 @@ describe("the social order is watched", () => {
       waitingSince: AT });
     await x.h.close();
   });
+  // so the daily reminder never doubles the order's own for a piece or
+  // a month with the client
+  it("is not waiting for the daily rule once briefed and paid", async () => {
+    const x = await world({ social: social({ briefConfirmed: true,
+      paid: true }) });
+    await x.records.put("social-order", `${CLIENT}/s1`, { step: "approve",
+      since: AT, pieces: [{ id: "p1", status: "waiting", shownAt: AT }] });
+    expect((await x.watch()!.facts(CLIENT))[0]).toMatchObject({
+      order: "s1", waiting: false });
+    await x.h.close();
+  });
   it("lists nothing for a closed, a done or a never-ticked order",
     async () => {
       const x = await world({ social: social({ briefConfirmed: true,

@@ -39304,6 +39304,36 @@
    ]
   },
   {
+   "id": "org/ledger-supersedes.json:1771",
+   "file": "org/ledger-supersedes.json",
+   "line": 1771,
+   "words": [
+    "\"at least every 2 hours, and at once after a merge or an ",
+    "instruction of\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/ledger-replaced.test.mjs",
+    "tools/rules-in-force.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-supersedes.json:1788",
+   "file": "org/ledger-supersedes.json",
+   "line": 1788,
+   "words": [
+    "\"docs/briefs/lead-notes.md, at least every 2 hours while ",
+    "work runs.\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/ledger-replaced.test.mjs",
+    "tools/rules-in-force.test.mjs"
+   ]
+  },
+  {
    "id": "org/library-parity.json:6",
    "file": "org/library-parity.json",
    "line": 6,
@@ -40526,9 +40556,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1123",
+   "id": "org/talk-channels.json:1124",
    "file": "org/talk-channels.json",
-   "line": 1123,
+   "line": 1124,
    "words": [
     "\"confirm\": \"the director takes the edit, or says what must ",
     "go back\","
@@ -40544,9 +40574,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1162",
+   "id": "org/talk-channels.json:1163",
    "file": "org/talk-channels.json",
-   "line": 1162,
+   "line": 1163,
    "words": [
     "\"why\": \"the walk's planted kind that never ends; the walk ",
     "goes red\","
@@ -40562,9 +40592,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1176",
+   "id": "org/talk-channels.json:1177",
    "file": "org/talk-channels.json",
-   "line": 1176,
+   "line": 1177,
    "words": [
     "\"why\": \"the walks' stand-in for the model: it refuses or ",
     "passes a call\","
@@ -40580,9 +40610,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1189",
+   "id": "org/talk-channels.json:1190",
    "file": "org/talk-channels.json",
-   "line": 1189,
+   "line": 1190,
    "words": [
     "\"why\": \"what a message must hold; its caller's channel ",
     "does the asking\","

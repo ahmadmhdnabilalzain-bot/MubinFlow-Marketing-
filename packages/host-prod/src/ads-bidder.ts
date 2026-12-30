@@ -6,6 +6,7 @@ import type { AdsPorts } from "@payroll/marketing-worker-service";
 import type { Ask } from "./search-doors";
 import { aloneOf, madeOf }
   from "../../../tools/lib/strict-answer.mjs";
+import { noAnswer } from "../../../tools/lib/seat-silence.mjs";
 
 const SYSTEM = "You are the ads specialist. For one paid campaign that "
   + "bids for clicks, set the most one click may cost, in UAE dirhams, "
@@ -20,7 +21,9 @@ export function bidderOf(ask: Ask | null,
   NonNullable<AdsPorts["bid"]> {
   return async (client, order, line, note) => {
     const f = await form(order);
-    if (!ask || !f) throw new Error(NONE);
+    // with no door no answer can come: a silence, not a try on the work
+    if (!ask) throw noAnswer(NONE);
+    if (!f) throw new Error(NONE);
     const text = await ask({ system: SYSTEM,
       role: "ppc-specialist",
       task: `Platform: ${line.platform}\nGoal: ${f.goal}\nPlaces: `

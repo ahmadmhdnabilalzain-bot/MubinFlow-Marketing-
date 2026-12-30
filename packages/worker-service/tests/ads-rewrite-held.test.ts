@@ -79,3 +79,39 @@ describe("a change that cannot be written", () => {
     expect(await open()).toEqual([]);
   });
 });
+
+// 4ts: the host's writer drafts, files nothing and throws `held`
+const held = () => Object.assign(new Error(
+  "review held (4ts): the draft is not final"),
+{ held: true, heldDraft: true });
+const openRows = async (r: ReturnType<typeof rig>) =>
+  (await r.records.list<{ status: string; reasons: string[] }>(
+    "senior-queue")).filter((x) => x.value.status === "open");
+
+describe("a draft held by our review", () => {
+  it("of a change: no try, and one row that says it is held", async () => {
+    const r = rig();
+    r.ports.preview.rewrite = async () => { throw held(); };
+    await r.pay();
+    r.st.linked = [own("meta"), own("tiktok")];
+    await r.tick(at(0));
+    r.act({ kind: "revise", creative: "cr-meta", note: "warmer", at: at(1) });
+    for (let h = 1; h <= 5 * 24; h += 1) await r.tick(at(h));
+    expect((await r.state()).failures).toEqual({});
+    const rows = await openRows(r);
+    expect(rows).toHaveLength(1);
+    expect(rows[0]!.value.reasons.join()).toContain("is held");
+  });
+  it("of the first ads: no try, and one row that says it is held",
+    async () => {
+      const r = rig();
+      r.ports.preview.show = async () => { throw held(); };
+      await r.pay();
+      r.st.linked = [own("meta"), own("tiktok")];
+      for (let h = 0; h <= 5 * 24; h += 1) await r.tick(at(h));
+      expect((await r.state()).failures).toEqual({});
+      const rows = await openRows(r);
+      expect(rows).toHaveLength(1);
+      expect(rows[0]!.value.reasons.join()).toContain("is held");
+    });
+});

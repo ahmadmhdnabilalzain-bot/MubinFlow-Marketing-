@@ -20,7 +20,7 @@ import { receiveSite } from "./form-receiver";
 
 export type Deliver = (i: { client: string; job: string; version: number;
   name: string; files: { path: string; bytes: Uint8Array }[] }) =>
-  Promise<{ ok: boolean; message?: string }>;
+  Promise<{ ok: boolean; message?: string; code?: string }>;
 
 type Made = { artifact?: string; loop?: { job?: string;
   render?: { model?: string; route?: string } } };
@@ -110,6 +110,11 @@ async function deliverOne(h: ProdHost, d: Due, c: string, id: string,
   if (!sent.ok) return refused(sent.message);
   const r = await d.deliver({ client: c, job, version: 1,
     name: `${c}-site`, files: sent.files });
+  // no address yet: that wait is the client's, never a team row
+  if (!r.ok && r.code === "origin-unknown") {
+    await rowOver(h, c, `zip-refused ${job}`, "the address is the client's");
+    return null;
+  }
   if (!r.ok) return refused(r.message ?? "the delivery was refused");
   await h.db.query("insert into host_kv values ('runner-done', $1, "
     + "'1', $2) on conflict (area, key) do nothing", [key, h.time.iso()]);

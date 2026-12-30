@@ -29,6 +29,8 @@ export type Msg = { id: string; at: number; text: string;
   settled?: boolean; order?: string; secret?: boolean;
   /** Its turn was refused: an earlier line is not its answer. */
   unanswered?: boolean;
+  /** The client was shown that it is in, while we could not answer. */
+  signed?: boolean;
   /** Turns for it that failed. */
   tries?: number;
   /** Put aside after too many: since when, and when it is next tried. */
@@ -44,6 +46,8 @@ export type Talk = { client: string; service: string; said: Msg[];
   lines: Line[]; version: number; fails: number; nextTry: number;
   /** When the team was told: the shared clock counts from here. */
   since?: number | undefined;
+  /** A silent or refusing seat: the shared quiet clock, no try. */
+  quiet?: { since: number; next: number } | undefined;
   lease: { owner: string; until: number } | null;
   run: { since: number; step: Step;
     /** The turn's last sign of life. */
