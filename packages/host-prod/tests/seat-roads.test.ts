@@ -12,11 +12,13 @@ import {
   doorSession, modelSorter, newStats, runnerIntakeLooker,
   runnerIntakeWatch, sdkAsk,
 } from "@payroll/marketing-runner";
-import { claudeSeatDrafter } from "@payroll/marketing-worker-service";
+import { claudeSeatDrafter, claudeWatchAfter }
+  from "@payroll/marketing-worker-service";
 import { marketingFixture, marketingGateActions }
   from "@payroll/marketing/marketing";
 import { marketingTalkOpen, marketingTalkUnheard, marketingTalkWakeAt }
   from "@payroll/engine/marketing";
+import { hostServices } from "../src";
 import { hostGate } from "../src/gate";
 import { gateTalksStep } from "../src/gate-talks-step";
 import { decideOf, readerOf } from "../src/model-ask";
@@ -98,6 +100,10 @@ const cfg = () => ({ root: ROOT, session, limits: { maxTurns: 4,
 
 const POST = "6c0b5c58-0a1d-4c1e-8f3a-222222222222";
 const ACT = "7d0b5c58-0a1d-4c1e-8f3a-333333333333";
+
+const WATCHED = { client: "walk-client", service: "website", turns: [],
+  reply: "Hello.", brief: {}, deliverables: [], figures: [], ready: false,
+  again: false, sold: [], ruled: "Say no price is set." };
 
 /** Each walked road, by its id in the list. */
 const WALKS: Record<string, () => Promise<void>> = {
@@ -191,6 +197,37 @@ const WALKS: Record<string, () => Promise<void>> = {
     await gateTalksStep(h).run().catch(() => undefined);
     await h.close();
     expect(ran).toBeGreaterThan(before);
+  },
+  "watch-after watcher": async () => {
+    const before = asked();
+    await claudeWatchAfter(ROOT, path.join(box, "jobs"))
+      .watch(WATCHED as never).catch(() => undefined);
+    expect(asked()).toBeGreaterThan(before);
+  },
+  "watch-after rewrite": async () => {
+    const before = asked();
+    await claudeWatchAfter(ROOT, path.join(box, "jobs")).write({
+      input: WATCHED as never, ruled: "Say no price is set.", lang: "en",
+      refused: [] }).catch(() => undefined);
+    expect(asked()).toBeGreaterThan(before);
+  },
+  // as built: no session is handed in, the host makes its own. The
+  // screen is cleared by hand: with none set up every note is held
+  "intake sorter, through the built host": async () => {
+    const before = sdk.calls.length;
+    const h = await host(await freshDb());
+    await h.ports.store.create("walk-client", "intake", {
+      client: "walk-client", files: [], socialLinks: [],
+      notesData: "We sell bread.", submittedAt: h.time.iso() } as never);
+    const who = h.test.identity.signIn({ userId: "u1", name: "Noor",
+      role: "client-owner" } as never, "walk-client");
+    if (!who.ok) throw new Error(who.message);
+    const s = hostServices(h, { screen: async () => true });
+    const r = await s.intake.sortNotes(
+      { session: who.session, client: "walk-client" });
+    expect(r).toMatchObject({ ok: true });
+    expect(sdk.calls.length).toBeGreaterThan(before);
+    await h.close();
   },
   "intake file reader": async () => {
     const before = sdk.calls.length;

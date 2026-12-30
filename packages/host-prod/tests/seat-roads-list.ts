@@ -11,14 +11,14 @@ const ADS = ["ads reader panel", "ads click cap"];
 
 
 export const SEAT_ROADS: Record<string, Road> = {
-  "worker-service/src/support-draft.ts": { walks: SUPPORT,
-    notWalked: "watch-after shares seatCall and is refused: its step is "
-      + "no seat work and its watcher judges (held)" },
+  "worker-service/src/support-draft.ts": { walks: SUPPORT },
+  "worker-service/src/watch-seats.ts": { walks: ["watch-after watcher",
+    "watch-after rewrite"] },
   "host-prod/src/model-ask.ts": { walks: ADS,
     notWalked: "askOf writes through the loop, held by 4ts; team decide "
       + "and read-back are held by 4ts too" },
   "host-prod/src/services.ts": { walks: ["intake sorter",
-    "intake file reader"] },
+    "intake sorter, through the built host", "intake file reader"] },
   "host-prod/src/build.ts": { walks: ["intake picture looker"],
     notWalked: "agent runs and the mail reader need a job of a real "
       + "host" },

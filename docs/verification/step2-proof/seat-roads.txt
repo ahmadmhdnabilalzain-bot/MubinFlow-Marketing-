@@ -14,10 +14,19 @@ intake chat watch (runner) | account manager | INT-intake-<client>
   | the chat's | none | named at the road
 intake sorter (runner) | onboarding | INT-intake-<client> | all five
   | none | named at the road
+intake sorter also walked through the built host (hostServices), with
+  the screen cleared by hand
+the client's intake record holds no service: sorter and file reader
+  name all five
 intake file reader (intake-reader) | onboarding | INT-intake-<client>
   | all five | none | named at the road
 release gate readers and ruler (host-prod gate, gate-talks) | quality
   reviewer | INT-intake-<client> | all five | none | the host
+watch-after watcher (worker-service watch-seats) | account manager
+  | INT-intake-<client> | the chat's | none | the watch
+watch-after rewrite, a make step with its loop | onboarding |
+  INT-intake-<client> | the chat's | none | the watch; held by 4ts it
+  stops at the draft, sends nothing and tells the account manager
 ads reader panel (host-prod model-ask) | roster seat | INT-ads-readers
   | paid-social | none | the caller
 ads click cap (host-prod model-ask) | ppc specialist | INT-ads-bids
@@ -37,8 +46,6 @@ intake chat agent, reviewer, second consent seat | not walked here
 
 NOT WALKED
 road | job, service, role in production | why
-watch-after watcher and rewrite (worker-service) | INT-watch, none,
-  account manager and onboarding | refused: not mended (see report)
 search, ads copy (askOf) | INT-search-orders, INT-ads-creatives;
   seo-geo, paid-social | the writing loop is held (4ts)
 team decide, read-back (readerOf) | INT-team-<client>,
