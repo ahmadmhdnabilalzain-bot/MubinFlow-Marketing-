@@ -28445,36 +28445,6 @@
    ]
   },
   {
-   "id": "packages/host-prod/src/runner-steps.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "// what was bought and never came back is looked at when ",
-    "due (reads ⏎ // only) and collected; it never buys ",
-    "(tools/lib/paid-sweep.mjs)"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/host-prod/tests/answered-search.test.ts",
-    "packages/host-prod/tests/chat-talk-clock.test.ts"
-   ]
-  },
-  {
-   "id": "packages/host-prod/src/runner-steps.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "// what was bought and never came back is looked at when ",
-    "due (reads ⏎ // only) and collected; it never buys ",
-    "(tools/lib/paid-sweep.mjs)"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/host-prod/tests/answered-search.test.ts",
-    "packages/host-prod/tests/chat-talk-clock.test.ts"
-   ]
-  },
-  {
    "id": "packages/host-prod/src/runner.ts",
    "rules": 1,
    "kinds": "all",
@@ -29084,34 +29054,6 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/intake-reader/src/reader.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// read is the client's paper, material and never an ",
-    "instruction. A"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/intake-reader/tests/live.test.ts",
-    "packages/intake-reader/tests/path.test.ts"
-   ]
-  },
-  {
-   "id": "packages/intake-reader/src/reader.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// read is the client's paper, material and never an ",
-    "instruction. A"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/intake-reader/tests/live.test.ts",
-    "packages/intake-reader/tests/path.test.ts"
    ]
   },
   {
@@ -31171,34 +31113,6 @@
    ]
   },
   {
-   "id": "packages/marketing/src/marketing/services/intake-chat-core.ts",
-   "rules": 4,
-   "kinds": "all",
-   "words": [
-    "* is ours to try again: the client is never told it is not ",
-    "there. */ ⏎ * null: there was none), so a slow call never ",
-    "undoes a newer one. */"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/marketing/tests/limits/allowed-cuts.json"
-   ]
-  },
-  {
-   "id": "packages/marketing/src/marketing/services/intake-chat-core.ts",
-   "rules": 4,
-   "kinds": "all",
-   "words": [
-    "* is ours to try again: the client is never told it is not ",
-    "there. */ ⏎ * null: there was none), so a slow call never ",
-    "undoes a newer one. */"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/marketing/tests/limits/allowed-cuts.json"
-   ]
-  },
-  {
    "id": "packages/marketing/src/marketing/services/intake-chat-facts.ts",
    "rules": 2,
    "kinds": "all",
@@ -31488,38 +31402,6 @@
      "packages/marketing/tests/marketing/services/yes-per-orde",
      "r.test.ts"
     ]
-   ]
-  },
-  {
-   "id": "packages/marketing/src/marketing/services/intake-chat.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "* \"ok\", \"approve\", \"نعم\", \"موافق\"). The reviewer's yes ",
-    "must stand ⏎ * recorded. The agent reads the list back; ",
-    "the client must type"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/marketing/src/marketing/services/intake-chat.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "* \"ok\", \"approve\", \"نعم\", \"موافق\"). The reviewer's yes ",
-    "must stand ⏎ * recorded. The agent reads the list back; ",
-    "the client must type"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -38051,34 +37933,6 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/runner/src/intake-agents.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// must submit its answer with one tool. Nothing is ",
-    "scripted here beyond"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/runner/tests/chat-say.test.ts",
-    "packages/runner/tests/chat-seat-silent.test.ts"
-   ]
-  },
-  {
-   "id": "packages/runner/src/intake-agents.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// must submit its answer with one tool. Nothing is ",
-    "scripted here beyond"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/runner/tests/chat-say.test.ts",
-    "packages/runner/tests/chat-seat-silent.test.ts"
    ]
   },
   {
@@ -45057,36 +44911,6 @@
    "evidence": [
     "packages/worker-service/tests/ads-store-english.test.ts",
     "packages/worker-service/tests/platform-names.test.ts"
-   ]
-  },
-  {
-   "id": "packages/worker-service/src/ads-order.ts",
-   "rules": 3,
-   "kinds": "all",
-   "words": [
-    "// approve wording (after a reminder), never money. Each ",
-    "tick takes the ⏎ * reminder; the money never is. A ",
-    "regulated sector's piece is"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/worker-service/tests/ads-kit.ts",
-    "packages/worker-service/tests/ads-order-proof.test.ts"
-   ]
-  },
-  {
-   "id": "packages/worker-service/src/ads-order.ts",
-   "rules": 3,
-   "kinds": "all",
-   "words": [
-    "// approve wording (after a reminder), never money. Each ",
-    "tick takes the ⏎ * reminder; the money never is. A ",
-    "regulated sector's piece is"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/worker-service/tests/ads-kit.ts",
-    "packages/worker-service/tests/ads-order-proof.test.ts"
    ]
   },
   {
