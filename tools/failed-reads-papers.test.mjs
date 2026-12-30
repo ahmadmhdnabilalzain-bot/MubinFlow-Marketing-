@@ -34,7 +34,8 @@ function sound() {
   const dir = temp();
   const at = Object.fromEntries(PAPERS.map((n) => [n,
     put(path.join(dir, `${n}.json`), { features: {} })]));
-  const order = { jobNumber: 'J', orderId: 'o', records: [
+  const order = { jobNumber: 'J', orderId: 'o', client: 'c',
+    records: [
     { artifact: 'website-brief', files: [at.sheet] },
     { artifact: 'client-brief', files: [at.brief] }],
   intake: { file: at.intake }, productFeatures: { file: at.features } };
@@ -47,7 +48,7 @@ for (const [how, breakIt] of Object.entries(BROKEN)) {
       const w = sound();
       fs.rmSync(w.at[name]);
       breakIt(w.at[name]);
-      const said = await ownerSign(w.file, 'brief', { typed: 'x', by: 'y' });
+      const said = await ownerSign(w.file, { typed: 'x', by: 'y', client: 'c' });
       assert.equal(said.ok, false);
       assert.match(said.lines.join(), /cannot be read/);
       assert.equal(orderTalkProblems(w.order, undefined, w.file).length, 1);
