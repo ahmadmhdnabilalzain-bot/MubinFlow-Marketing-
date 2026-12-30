@@ -3,40 +3,23 @@
 import { describe, expect, it, vi } from "vitest";
 import { marketingTalkOpen } from "@payroll/engine/marketing";
 import { rig, uid } from "./kit";
-import { storePlanDocs } from "./people-kit";
-import { marketingDocumentHash }
-  from "../../../src/marketing/services/plan-shown";
+import { PERIOD, paidOrder, topUpInput } from "./paid-kit";
 
 vi.mock("../../../../../org/prices.json", () =>
   import("../../../../engine/tests/marketing/frozen-prices.json"));
 
 const AT = "2026-12-05T09:00:00Z";
-const PERIOD = "2026-12-01-31d";
 
-async function held(print = true) {
+async function held() {
   const r = await rig();
-  await storePlanDocs(r, ["budget-allocation"]);
+  await paidOrder(r);
   const store = r.host.ports.store;
   const t = { ...marketingTalkOpen({ id: "talk-pay", client: r.client, n: 1,
     channel: "consult", opener: "copywriter", to: "creative-director",
     askerTask: "a1", consultTask: "c1", question: "Which offer?" }, AT),
-  ref: { artifact: "budget-allocation", version: 1 } };
+  jobNumber: `${r.client}-${PERIOD}` };
   expect((await store.create(r.client, "consult", t)).ok).toBe(true);
-  const d: any = await store.list(r.client, "document",
-    (x) => x.envelope.artifact === "budget-allocation");
-  const shown = { client: r.client, approval: uid(1), period: PERIOD,
-    by: { userId: "u-owner-1", name: "Sam Owner", role: "client-owner" },
-    at: AT, documents: [{ artifact: "budget-allocation", version: 1,
-      hash: marketingDocumentHash(d.records[0].record) }] };
-  if (print) {
-    const made = await store.create(r.client, "plan-shown", shown as never);
-    expect(made.ok, JSON.stringify(made)).toBe(true);
-  }
-  const input = { session: r.owner, client: r.client, id: uid(1),
-    period: PERIOD, cardRef: await r.card(),
-    documents: [{ artifact: "budget-allocation", version: 1 }],
-    standingReleases: [] };
-  expect(await r.billing.approvePlan(input))
+  expect(await r.billing.topUp(topUpInput(r, await r.card(), uid(1))))
     .toMatchObject({ ok: false, code: "talk-open" });
   const confirm = async () => {
     const g: any = await store.get(r.client, "consult", "talk-pay");
@@ -94,29 +77,28 @@ describe("a charge a talk held", () => {
     expect(h.effects()).toBe(1);
   });
 
-  it("is dropped, and the client told, when what was shown changed",
-    async () => {
-      const h = await held();
-      await h.confirm();
-      const b: any = await h.store.get(h.r.client, "period-budget", PERIOD);
-      await h.store.replace(h.r.client, "period-budget", { ...b.record,
-        budgets: { ...b.record.budgets, contentCreating: "1.00" } },
-      b.version);
-      expect(await h.pay()).toMatchObject({ ok: true, paid: [] });
-      expect(h.effects()).toBe(0);
-      expect((await h.kept()).done).toBe("changed");
-    });
-
-  const setBudget = async (h: any, contentCreating: string) => {
-    const b: any = await h.store.get(h.r.client, "period-budget", PERIOD);
-    await h.store.replace(h.r.client, "period-budget", { ...b.record,
-      budgets: { ...b.record.budgets, contentCreating } }, b.version);
+  const reprice = async (h: any, amount: string) => {
+    const b: any = await h.store.get(h.r.client, "top-up", uid(1));
+    const w = await h.store.replace(h.r.client, "top-up",
+      { ...b.record, amount }, b.version);
+    expect(w.ok, JSON.stringify(w)).toBe(true);
   };
   const told = async (h: any) => ((await h.r.host.ports.notify.list(
     h.r.client, { kind: "user", userId: "u-owner-1",
       role: "client-owner" })) as any).items.map((x: any) => x.kind);
 
-  it("records money taken as taken, though the plan changed since",
+  it("is dropped, and the client told, when what was agreed changed",
+    async () => {
+      const h = await held();
+      await h.confirm();
+      await reprice(h, "1.00");
+      expect(await h.pay()).toMatchObject({ ok: true, paid: [] });
+      expect(h.effects()).toBe(0);
+      expect((await h.kept()).done).toBe("changed");
+      expect(await told(h)).toContain("failure-notice");
+    });
+
+  it("records money taken as taken, though the top-up changed since",
     async () => {
       const h = await held();
       await h.confirm();
@@ -127,7 +109,7 @@ describe("a charge a talk held", () => {
       };
       await h.pay();
       h.r.ports.payments.charge = real;
-      await setBudget(h, "1.00");
+      await reprice(h, "1.00");
       await h.pay();
       expect((await h.kept()).done).toBe("paid-changed");
       const l: any = await h.store.list(h.r.client, "charge");
@@ -136,32 +118,6 @@ describe("a charge a talk held", () => {
       expect(h.effects()).toBe(1);
       expect(await told(h)).not.toContain("failure-notice");
     });
-
-  it.each(["changes-requested", "draft", "in-review"])(
-    "is not charged when the plan was sent back to %s", async (status) => {
-      const h = await held();
-      await h.confirm();
-      const d: any = await h.store.list(h.r.client, "document",
-        (x: any) => x.envelope.artifact === "budget-allocation");
-      const { record, version } = d.records[0];
-      const { signOff, clientApproval, release, approval, ...early }
-        = record.envelope;
-      const w = await h.store.replace(h.r.client, "document",
-        { ...record, envelope: { ...early, status } } as never, version);
-      expect(w.ok, JSON.stringify(w)).toBe(true);
-      await h.pay();
-      expect(h.effects()).toBe(0);
-      expect((await h.kept()).done).toBe("changed");
-      expect(await told(h)).toContain("failure-notice");
-    });
-
-  it("is not charged with no print of what was shown", async () => {
-    const h = await held(false);
-    await h.confirm();
-    await h.pay();
-    expect(h.effects()).toBe(0);
-    expect((await h.kept()).done).toBe("changed");
-  });
 
   it("is cancelled by the client's withdrawal before it is taken",
     async () => {

@@ -29,8 +29,6 @@ const COUNTS: [string, string[]][] = [
   ["rounds and council: not yet ruled", [
       "packages/contract/src/marketing-floor-verdict.ts:"
       + "MARKETING_FLOOR_ROUNDS_MAX",
-    "packages/contract/src/marketing-floor-guidelines.ts:"
-      + "MARKETING_FLOOR_ROUNDS_BACK_MAX",
     "packages/contract/src/marketing-rounds.ts:MARKETING_TALK_ROUNDS",
     "packages/marketing/src/marketing/services/council-run.ts:DISTINCT_ROUNDS",
     "packages/marketing/src/marketing/services/council-worst.ts:JUDGE_ROUNDS",
@@ -40,12 +38,11 @@ const COUNTS: [string, string[]][] = [
   ["an order's count: not yet ruled", [
     "packages/host-prod/src/form-tidy.ts:ROUNDS",
     "packages/host-prod/src/runner-mail.ts:MAX_TRIES",
-    "packages/host-prod/src/read-back-order.ts:TRIES",
     "packages/host-prod/src/stopped.ts:STUCK_TRIES",
     "packages/host-prod/src/stopped.ts:STEP_TRIES",
     "packages/marketing/src/marketing/services/support-answer.ts:MAX_DEFERRALS",
     "packages/media-gen/src/narration-types.ts:MAX_TRIES",
-    "packages/worker-service/src/ads-commerce.ts:MAX_TRIES",
+    "packages/worker-service/src/ads-commerce-rest.ts:MAX_TRIES",
     "packages/worker-service/src/ads-replies.ts:SEND_TRIES",
     "packages/worker-service/src/ads-core.ts:MAX_TRIES",
     "packages/worker-service/src/ads-bid.ts:ASKS",
@@ -65,9 +62,6 @@ const COUNTS: [string, string[]][] = [
   ["a least number, not a ceiling", [
     "packages/contract/src/marketing-art-website-grade.ts:"
       + "MIN_PREMIUM_ROUNDS",
-  ]],
-  ["says so and ends nothing", [
-    "apps/web/src/server/chat-desk-state.ts:TOLD_AFTER_FAILS",
   ]],
   ["words wait for the running turn; client told", [
     "apps/web/src/server/chat-desk-state.ts:MAX_RESTARTS",

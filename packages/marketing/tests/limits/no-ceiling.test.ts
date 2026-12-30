@@ -73,26 +73,9 @@ const LENGTH_ROWS: [string, string[]][] = [
   ]],
   ["a long read is served in parts, all of it", [
     "packages/contract/src/marketing-tools.ts:MARKETING_ANSWER_CHARS",
-    "packages/marketing/src/marketing/services/floor-guide-check.ts:"
-      + "MARKETING_FLOOR_CHECK_BATCH_CHARS",
-    "packages/marketing/src/marketing/services/floor-guide-parts.ts:"
-      + "MARKETING_FLOOR_BATCH_CHARS",
-    "packages/marketing/src/marketing/services/floor-guide-parts.ts:"
-      + "MARKETING_FLOOR_ONE_CALL_CHARS",
-    "packages/marketing/src/marketing/services/floor-guide-write.ts:"
-      + "MARKETING_FLOOR_PAGE_LINES",
-  ]],
-  ["an aim in the schema, not a ceiling: the runaway guard is the max", [
-    "packages/contract/src/marketing-consult.ts:MARKETING_TALK_TURN_CHARS",
   ]],
   ["what is shown to a model or a cost estimate, the record is whole", [
     "packages/marketing/src/marketing/services/concept-pick.ts:MAX_LINES",
-    "packages/marketing/src/marketing/services/floor-guide-pre.ts:"
-      + "MAX_PROMPT_CHARS",
-    "packages/marketing/src/marketing/services/floor-guide-talk-cost.ts:"
-      + "CASE_CHARS",
-    "packages/marketing/src/marketing/services/floor-guide-talk-cost.ts:"
-      + "LINE_CHARS",
     "packages/marketing/src/marketing/services/toolhost-shape.ts:"
       + "MAX_ISSUE_CHARS",
   ]],
@@ -156,7 +139,6 @@ const MAX_ROWS: [string, string[]][] = [
       + "intake-sort.ts:MARKETING_SORT_MAX",
     "packages/marketing/src/marketing/services/toolhost-shape.ts:MAX_ISSUES",
     "packages/runner/src/packs.ts:MAX_HITS",
-    "packages/runner/src/preload.ts:MAX_SECTIONS",
     "packages/worker-service/src/search-placements.ts:MAX_TARGETS",
     "packages/host-prod/src/study-order.ts:MAX_RIVALS",
     "packages/host-prod/src/ads-zernio-find.ts:MAX_PAGES",
@@ -176,18 +158,10 @@ const MAX_ROWS: [string, string[]][] = [
     "packages/contract/src/marketing-landing-concepts.ts:MARKETING_SCREEN_MAX",
     "packages/contract/src/"
       + "marketing-floor-verdict.ts:MARKETING_FLOOR_ABSENT_MAX",
-    "packages/contract/src/"
-      + "marketing-floor-guidelines.ts:MARKETING_FLOOR_SITES_MAX",
-    "packages/contract/src/"
-      + "marketing-floor-guidelines.ts:MARKETING_FLOOR_GENERAL_MAX",
-    "packages/contract/src/"
-      + "marketing-floor-guidelines.ts:MARKETING_FLOOR_SECTOR_MAX",
     "packages/media-gen/src/takes-rate.ts:MAX_LINE_FACTOR",
     "packages/media-gen/src/take-check.ts:WER_MAX",
   ]],
   ["ends a paid lab run past it: waits for the lead's ruling", [
-    "packages/marketing/src/marketing/services/"
-      + "floor-guide-limits.ts:MARKETING_FLOOR_GATE_FIXES_MAX",
     "packages/contract/src/marketing-council.ts:MARKETING_COUNCIL_FAILURES_MAX",
     "packages/contract/src/marketing-council.ts:MARKETING_COUNCIL_REFILLS_MAX",
   ]],

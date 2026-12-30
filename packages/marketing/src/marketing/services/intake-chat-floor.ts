@@ -104,9 +104,11 @@ export function marketingFloorOf(st: MarketingIntakeChatState,
       problems.push(`"${f.field}": ${said} is not a message of the client`);
     } else if (!known) problems.push(`"${f.field}" is not a field of the `
       + "questions; write it in the brief");
-    // already in hand under its own message: said again, not asked again
+    // already in hand under its own message: said again, not asked
+    // again. A later no or doubt on a consent is no repeat: it is read
     else if (st.floor[f.field]?.value === v
-      && st.floor[f.field]?.said !== undefined) continue;
+      && st.floor[f.field]?.said !== undefined
+      && (f.answer ?? "yes") === "yes") continue;
     else if (v === "") problems.push(`"${f.field}" has no value`);
     else if (marketingIntakeLine(st.service, f.field)?.answer === "consent") {
       const c = consentOf(st, f);
