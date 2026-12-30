@@ -6,16 +6,17 @@
 import { describe, expect, it } from "vitest";
 import { MARKETING_SIGNUP_SERVICES } from "@payroll/contract";
 import {
-  marketingExamplesOf, marketingMemoryHost,
+  marketingExamplesOf, marketingMemoryHost, MARKETING_NO_LIST_SHOWN,
   type MarketingIntakeAgent, type MarketingIntakeAgentInput,
 } from "@payroll/marketing/marketing";
 import { chatAct, chatView } from "../src/server/chat-run";
 import { chatStandIn } from "../src/server/chat-standin";
+import { STORY } from
+  "../../../packages/marketing/tests/marketing/services/intake-chat-kit";
 
 const C = "demo-bakery";
-const WORDS = "We bake fresh cakes and bread every morning in Dubai for "
-  + "families nearby who want something made the same day, and we take "
-  + "their orders over the telephone or in the shop.";
+// the whole story, a typed address and a yes to each consent asked
+const WORDS = `${STORY} Yes to all of these. https://example.com/`;
 type Example = Record<string, string>;
 type Turn = Awaited<ReturnType<MarketingIntakeAgent>>;
 
@@ -45,7 +46,7 @@ async function talk(service: string, words: string, p:
   await chatAct(ports, p.who, { kind: "start", order: "o-1", ...at });
   await chatAct(ports, p.who, { kind: "reply", ...at, text: words });
   const confirmed = await chatAct(ports, p.who, { kind: "confirm", ...at,
-    text: "Confirmed" });
+    text: "Confirmed", shown: MARKETING_NO_LIST_SHOWN });
   return { ports, confirmed, view: await chatView(ports, C, service),
     block: await marketingExamplesOf(ports.store, C, { order: "o-1" }) };
 }
@@ -64,7 +65,8 @@ describe.each(MARKETING_SIGNUP_SERVICES)("%s: the examples line",
         expect(r.block).toMatch(/If you make[\s\S]*If you judge/);
       });
     it("is never a must: none goes through, and is said", async () => {
-      const r = await talk(service, `${WORDS} None.`, people([], "none"));
+      // no "None." typed: that word would leave a consent unclear
+      const r = await talk(service, WORDS, people([], "none"));
       expect(r.confirmed).toMatchObject({ ok: true });
       expect(r.block).toMatch(/named no example/);
     });
@@ -90,6 +92,15 @@ const brief = async (i: MarketingIntakeAgentInput) => {
   return { ...rest, floor: t.floor?.filter((f) => f.field
     !== "references") } as unknown as Turn;
 };
+/** A turn that also asks the consents, as the stand-in's greeting. */
+const asksConsent = (say: string, more: object) =>
+  async (i: MarketingIntakeAgentInput) => {
+    const { browse: _b, ...unbrowsed } = i;
+    const t = await chatStandIn({ MARKETING_CHAT_STANDIN: "1",
+      MARKETING_DEV_SIGNIN: "1" })!.agent({ ...unbrowsed,
+      state: { ...i.state, turns: [] } }) as Turn & { say: string };
+    return { say: `${say} ${t.say}`, ...more } as Turn;
+  };
 const NAMES = "I like Atlas Jewellers, the slow pictures.";
 const ATLAS = { named: "Atlas Jewellers", like: "the slow pictures" };
 
@@ -118,13 +129,14 @@ describe.each(MARKETING_SIGNUP_SERVICES)("%s: an example already given",
       const ports = world();
       const at = { client: C, service };
       const p = scripted(says("Tell me about your business."),
-        says("And what else?", { benchmarks: [ATLAS] }), brief);
+        asksConsent("And what else?", { benchmarks: [ATLAS] }), brief);
       await chatAct(ports, p.who, { kind: "start", order: "o-1", ...at });
       await chatAct(ports, p.who, { kind: "reply", ...at, text: NAMES });
       await chatAct(ports, p.who, { kind: "reply", ...at, text: WORDS });
       expect(p.seen[2]!.floorMissing).not.toContain("references");
       expect(await chatAct(ports, p.who, { kind: "confirm", ...at,
-        text: "Confirmed" })).toMatchObject({ ok: true });
+        text: "Confirmed", shown: MARKETING_NO_LIST_SHOWN }))
+        .toMatchObject({ ok: true });
       expect(await marketingExamplesOf(ports.store, C, { order: "o-1" }))
         .toMatch(/Atlas Jewellers.*the slow pictures/);
     });

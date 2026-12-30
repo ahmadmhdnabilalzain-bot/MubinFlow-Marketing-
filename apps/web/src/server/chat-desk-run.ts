@@ -5,7 +5,6 @@ import {
   addLine, edit, LEASE_MS, nextTryAt, pending, talkKey, PARK_AFTER,
   type Msg, type Step, type Talk,
 } from "./chat-desk-state";
-import { marketingIsHeldLine } from "@payroll/marketing/marketing";
 import { untilFree } from "../../../../tools/lib/file-lock.mjs";
 import { inTurn } from "../../../../tools/lib/turn-stop.mjs";
 import type {
@@ -16,9 +15,9 @@ import type {
 const AGAIN = new Set(["agent-refused", "store-failed", "changed",
   "no-clock", "unavailable", "thrown", "hung"]);
 
-/** The agent said something that answers: the held line does not. */
-const answered = (turns: DeskTurn[]) => turns.some((x) =>
-  x.from === "agent" && !marketingIsHeldLine(x.text));
+/** The agent said something: a refused turn writes nothing. */
+const answered = (turns: DeskTurn[]) =>
+  turns.some((x) => x.from === "agent");
 
 /** What may be taken now: the messages in order, and only where none
  * waits, those put aside whose clock is due. */
@@ -73,8 +72,8 @@ function recorded(key: string, m: Msg, after: DeskTurn[]) {
 
 /** What the agent is told when it is given a message put aside. */
 function retryNote(mine: Msg[], after: DeskTurn[]) {
-  const since = after.filter((x) => x.from === "agent"
-    && !marketingIsHeldLine(x.text)).map((x) => x.text).join(" | ");
+  const since = after.filter((x) => x.from === "agent")
+    .map((x) => x.text).join(" | ");
   return `--- an earlier message, not yet answered ---\nAnswer this one `
     + `now: ${mine.map((m) => m.text || m.files?.map((f) => f.name)
       .join(", ")).join(" | ")}\nIt came before what has been answered `
@@ -138,8 +137,7 @@ async function stands(d: DeskDeps, client: string, service: string,
   mine: Msg[], turn: Turn) {
   const had = new Set(await d.engine.answered?.(client, service));
   const turns = await d.engine.turns(client, service);
-  const fresh = turns.slice(turn.before ?? 0)
-    .some((x) => x.from === "agent" && !marketingIsHeldLine(x.text));
+  const fresh = answered(turns.slice(turn.before ?? 0));
   return mine.every((m) => m.kind === "start"
     || had.has(`${talkKey(client, service)}/${m.id}`)
     || (recorded(talkKey(client, service), m, turns.slice(m.base))
@@ -163,7 +161,7 @@ async function finish(d: DeskDeps, client: string, service: string,
     await d.engine.stored?.(client, service, [...ids].map((id) =>
       `${talkKey(client, service)}/${id}`));
   }
-  // did the refused turn leave the client a held line of its own?
+  // did the refused turn leave the client a line of its own?
   const after = said.ok ? []
     : (await d.engine.turns(client, service)).slice(mine[0]!.base);
   const heard = after.findIndex((x) => x.from === "client");
@@ -194,7 +192,7 @@ async function finish(d: DeskDeps, client: string, service: string,
     const out = { ...t, fails, lease: null, said: failed.said,
       nextTry: fails === 0 || (news && refused) ? 0
         : nextTryAt(fails, now, now) };
-    // a client that has had the held line hears no second one
+    // a client that has had such a line hears no second one
     return tell && !held ? addLine(out, now, "failed") : out;
   });
   if (tell) {
