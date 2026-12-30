@@ -54,6 +54,13 @@ async function writeCap(files: MarketingFolderFile[], jobsRoot: string) {
 export const DOOR_REFUSED =
   /\b(usage|sector bar|generation loop|talk|rule)\b[^:]{0,20}refused/;
 
+/** The order a job belongs to, so that an answer on its row wakes it. */
+async function orderOf(store: MarketingStore, client: string,
+  job: string | undefined) {
+  const got = job ? await store.get(client, "job", job) : null;
+  return got?.ok ? got.record.order : undefined;
+}
+
 /** A run our own door refused is one team row for the job's agent,
  * closed by the next run that gets through. */
 async function seatRow(store: MarketingStore, client: string,
@@ -71,7 +78,8 @@ async function seatRow(store: MarketingStore, client: string,
     const whole = `${said} ${why}`;
     await marketingHeldAlarm(store, client, subject, "your work",
       whole.length <= 400 ? whole : `${said} The run's record says why.`,
-      at, "run");
+      at, "run", undefined, undefined, undefined, undefined,
+      await orderOf(store, client, task.jobNumber));
   }
 }
 
