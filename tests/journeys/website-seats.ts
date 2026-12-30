@@ -326,7 +326,7 @@ export function seats(w: World, c: Ctx) {
       }
       const r = await w.h.ports.store.create(c.client, "document", {
         client: c.client, jobNumber: c.job, envelope: { ...redate(base,
-          w.h.time.iso().slice(0, 10)), client: c.client, version: 40,
+          w.h.time.day()), client: c.client, version: 40,
           status: "signed-off" },
         body: { fingerprint: conceptFingerprint(concepts()), costUsd: 0,
           previews: rows } } as never);

@@ -279,6 +279,10 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
   signoff_decide: reachable
 - design-deliverable sign-off: judge-made
   artifact_read: reachable
+- video-brief sign-off: read-docs
+  artifact_read: reachable
+- video-brief sign-off: verdict
+  signoff_decide: reachable
 - production-plan sign-off: read-docs
   artifact_read: reachable
 - production-plan sign-off: verdict
@@ -299,10 +303,6 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
   signoff_decide: reachable
 - video-deliverable sign-off: see-made
   media_make/site_look/site_check: cannot-reach (gap)
-- video-brief sign-off: read-docs
-  artifact_read: reachable
-- video-brief sign-off: verdict
-  signoff_decide: reachable
 - cro-audit sign-off: read-docs
   artifact_read: reachable
 - cro-audit sign-off: verdict
@@ -841,16 +841,16 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
   site_survey: reachable
 - assessment-social start: read-web
   web_read: reachable
+- video-brief start: read-docs
+  artifact_read: reachable
+- video-brief start: write-doc
+  artifact_submit: reachable
 - content-calendar start: read-docs
   artifact_read: reachable
 - content-calendar start: write-doc
   artifact_submit: reachable
 - content-calendar start: best-hour
   hour_to_post: reachable
-- video-brief start: read-docs
-  artifact_read: reachable
-- video-brief start: write-doc
-  artifact_submit: reachable
 - trend-watch start: read-docs
   artifact_read: reachable
 - trend-watch start: write-doc

@@ -37,7 +37,6 @@ const TURN_ROWS: [string, string[]][] = [
     "packages/reader-panel/src/panel.ts",
     "packages/reader-panel/src/ruler.ts",
     "packages/runner/src/council-members.ts",
-    "packages/runner/src/floor-seats.ts",
     "packages/stranger-test/src/viewers.ts",
     "packages/viewer-frames/src/viewer.ts",
   ]],
@@ -113,7 +112,6 @@ const MAX_ROWS: [string, string[]][] = [
     "packages/marketing/src/marketing/services/worker-answer.ts:MAX_ITEMS",
     "packages/marketing/src/marketing/services/worker-answer.ts:MAX_TEXT",
     "packages/marketing/src/marketing/services/worker-answer.ts:MAX_BYTES",
-    "packages/runner/src/packs.ts:MAX_BYTES",
     "packages/host-prod/src/threads-signin.ts:MAX_BYTES",
     "packages/intake-reader/src/zip.ts:MAX_ENTRIES",
     "packages/intake-reader/src/zip.ts:MAX_ENTRY",
@@ -138,10 +136,10 @@ const MAX_ROWS: [string, string[]][] = [
     "packages/marketing/src/marketing/services/"
       + "intake-sort.ts:MARKETING_SORT_MAX",
     "packages/marketing/src/marketing/services/toolhost-shape.ts:MAX_ISSUES",
-    "packages/runner/src/packs.ts:MAX_HITS",
     "packages/worker-service/src/search-placements.ts:MAX_TARGETS",
     "packages/host-prod/src/study-order.ts:MAX_RIVALS",
     "packages/host-prod/src/ads-zernio-find.ts:MAX_PAGES",
+    "packages/host-prod/src/ads-zernio-redate.ts:MAX_PAGES",
     "packages/engine/src/marketing/ai-answer-run.ts:MAX_RUNS",
     "packages/engine/src/marketing/utm-names.ts:MAX_CAMPAIGN",
     "packages/engine/src/marketing/regulated.ts:MAX_ACTIVITIES",
@@ -170,14 +168,9 @@ const MAX_ROWS: [string, string[]][] = [
 /** A ceiling named HELD: what a record was said to hold. */
 const HELD = /^(?:export )?const (\w*_HELD|HELD) *= *\d/gm;
 const HELD_ROWS: [string, string[]][] = [
-  ["the task note's ceiling: being removed by its own unit", [
-    "packages/marketing/src/marketing/services/"
-      + "orchestrator-todo.ts:OWN_HELD",
-    "packages/marketing/src/marketing/services/"
-      + "orchestrator-todo.ts:TODO_HELD",
-  ]],
   ["split or listed past it, all kept and said", [
-    "packages/marketing/src/marketing/services/intake-chat.ts:SUMMARY_HELD",
+    "packages/marketing/src/marketing/services/"
+      + "intake-chat-file.ts:SUMMARY_HELD",
     "packages/marketing/src/marketing/services/intake-parts.ts:PARTS_HELD",
   ]],
   ["past it the file or part is held or listed, and said", [

@@ -35,8 +35,11 @@ const NO = { myBusiness: true, clearInThree: true, coverShows: true,
 const YES = { ...NO, offerClear: true, wantsMore: true };
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'buy-'));
-function rig({ answer = YES, sort, write, pictures } = {}) {
-  const base = tmp(), calls = { ideas: [], buyer: 0, revise: 0, mend: 0 };
+function rig({ answer = YES, sort, write, pictures,
+  // the manager's own words: a ruling that says the question back is none
+  ruling = 'Publish no version until it names the price.' } = {}) {
+  const base = tmp(), calls = { ideas: [], buyer: 0, revise: 0, mend: 0,
+    rulings: 0 };
   const seams = socialSeams({ base, platform: 'instagram',
     jobsRoot: path.join(base, 'jobs'), job: (o) => `INT-social-${o}`,
     briefOf: async () => ({ languages: ['en'],
@@ -52,9 +55,15 @@ function rig({ answer = YES, sort, write, pictures } = {}) {
           : p.campaign, caption: { en: 'Baked this morning.' } })) },
     buyer: async () => (calls.buyer++, answer), stranger: async () => null,
     // a buyer who does not understand is no matter of taste
-    talkSeat: async (...a) => a.map((x) => typeof x === 'string'
-      && lifting(x, {})).find(Boolean) || toTalk(JSON.stringify(a)
-      .replaceAll('\\"', '"'), 'The best version goes on.'),
+    talkSeat: async (...a) => {
+      const lift = a.map((x) => typeof x === 'string' && lifting(x, {}))
+        .find(Boolean);
+      if (lift) return lift;
+      const asked = JSON.stringify(a).replaceAll('\\"', '"');
+      const rules = /"stands"/.test(asked);
+      if (rules) calls.rulings += 1;
+      return toTalk(asked, rules ? ruling : 'The best version goes on.');
+    },
     ideas: async (a) => { calls.ideas.push(a);
       const n = calls.ideas.length;
       a.onChoice?.({ idea: { line: `Line ${n}`,
@@ -112,6 +121,19 @@ test('a buyer who says no is heard, then it is held with one row', async () => {
   assert.deepEqual(got.held.map((x) => x.talk), [got.held[0].matter]);
   assert.equal(r.calls.buyer, 3);
   assert.equal(r.calls.ideas.length, 2, 'the idea changes after two noes');
+});
+
+test('a ruling that says the question back is counted, then held', async () => {
+  const r = rig({ answer: NO, ruling: 'The best version goes on.' });
+  const got = await r.seams.makeSet('c', 'o', 1, AT);
+  assert.equal(got.ok, false);
+  assert.match(got.message,
+    /managing-director was asked to rule and gave none/);
+  assert.equal(got.held.length, 1);
+  const bought = r.calls.rulings;
+  assert.ok(bought > 0 && bought <= 2, `asked ${bought} times`);
+  await r.seams.makeSet('c', 'o', 1, AT);
+  assert.equal(r.calls.rulings, bought, 'a rerun buys no more rulings');
 });
 
 test('a retry after a stop pays for nothing already filed', async () => {

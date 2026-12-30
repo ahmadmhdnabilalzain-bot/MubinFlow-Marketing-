@@ -27,10 +27,8 @@ import { world } from "./order-world";
 // the pre-make pause (LEDGER 4tr) holds every visual step; no variable
 // lifts it, so a test that makes with fakes opens the gate in code
 import "../../../tools/lib/gate-testkit.mjs";
-// @ts-expect-error plain module of the tools
 import { conceptFingerprint } from "../../../tools/lib/step-loop.mjs";
 import { hashOf, headlineLines }
-  // @ts-expect-error plain module of the tools
   from "../../../tools/lib/arabic-headlines.mjs";
 
 const OID = "00000000-0000-4000-8000-0000000000a1";
@@ -342,6 +340,8 @@ describe("a signed paid event reaches each order machine", () => {
       const file = await pgRecords(h.db, h.time.iso).get<{
         intake?: unknown }>("logo-order-file", `${CLIENT}/${OID}`);
       expect(file?.intake).toEqual({ name: "Demo Bakery",
+        // 5dq: the client's own answers travel with it, whole
+        clientAnswers: expect.stringContaining("warm, friendly"),
         sector: "food-drink", feelings: "warm, friendly",
         uses: "Shop sign, boxes",
         // 5dv: the examples block rides with it, here saying none

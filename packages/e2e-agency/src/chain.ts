@@ -53,7 +53,7 @@ export async function open(probes: Probe[], heard: Probed[]) {
     gate: runGate(() => store) });
   if (!o.ok) throw new Error(`the pilot did not open: ${o.message}`);
   store = o.pilot.ports.store;
-  // the client has answered both lists plan approval asks for (5dp)
+  // the client has answered both lists the order asks for (5dp)
   for (const s of ["organic-social", "paid-social"]) {
     await completeList(store, CLIENT, "nuqta-o1", s);
   }

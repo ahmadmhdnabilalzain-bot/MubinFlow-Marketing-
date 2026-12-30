@@ -16,7 +16,7 @@ bugs". Find every gap in every service's journey and prove each step.
 
 1. `org/workflow-gaps.json`: one row per step per journey. Journeys:
    website, logo (with cards, signatures, stamps), social content,
-   SEO/GEO, social campaigns and scheduling (the five launch
+   SEO/GEO, paid social and scheduling (the five launch
    services), plus support, the owner's dashboard and mubinflow.ae.
    Steps: sign-up, service chat, brief, read-back and the client's
    confirm, payment (Stripe, verified event), concepts at once after

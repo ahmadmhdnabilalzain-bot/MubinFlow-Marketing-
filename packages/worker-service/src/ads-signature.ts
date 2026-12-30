@@ -3,10 +3,15 @@
 // is asked. A refusal is a talk with the copywriter (the `return`
 // channel of org/talk-channels.json): three rounds, then the seat above.
 import { createHash } from "node:crypto";
+import { marketingRuling } from "@payroll/contract/ruling";
 import {
-  marketingTalkJudged, type MarketingTalk, type MarketingTalkSeats,
+  marketingSeenText, marketingTalkJudged, type MarketingSeen,
+  type MarketingTalk, type MarketingTalkSeats,
 } from "@payroll/engine/marketing";
+import { marketingJobSeen } from "@payroll/marketing/marketing";
+import type { AdsFilled } from "./ads-talk";
 import type { PanelRead } from "./ads-preflight";
+import { NO_FILE } from "./ads-waits";
 import type { AdsCreative, AdsPlan } from "./ads-ports";
 import type { CreativeMaker } from "./ads-preview";
 import type { JobEnv } from "./jobs";
@@ -49,7 +54,7 @@ export const adSignKey = (client: string, order: string,
 const QUESTION = "You sign this ad before the client sees it. Read all of "
   + "it against the brief, the client's words and the examples: never "
   + "copied, ours above it. Say clear to sign; stop or unsure when not, "
-  + "and in one sentence what to change.";
+  + "and in full what to change.";
 
 const material = (c: AdsCreative, about: string) => [about, "Ad:",
   c.platform, c.text.en, c.text.ar,
@@ -60,9 +65,6 @@ const material = (c: AdsCreative, about: string) => [about, "Ad:",
 
 export type AdsSignRun = { records: JobEnv["records"]; client: string;
   order: string; signer: AdsSigner; now: () => string };
-
-const NO_FILE = "the film file behind your link has not come, or is not "
-  + "confirmed as the same film: the ad is not placed until it is";
 
 const filmsOf = (c: AdsCreative): AdsFilm[] => {
   if (c.film && !c.filmFile) throw new AdsWaits(NO_FILE);
@@ -110,17 +112,29 @@ async function reading(o: AdsSignRun, seat: string, question: string,
   return { yes: r.verdict === "clear", words: r.why };
 }
 
-const seatsOf = (o: AdsSignRun, { files }: Seen): MarketingTalkSeats => {
+const seatsOf = (o: Signing, { files }: Seen,
+  work: string): MarketingTalkSeats => {
   const history = (t: MarketingTalk) => (t.turns ?? [])
     .map((x) => `${x.by} ${x.kind}: ${x.text}`).join("\n");
+  const cased = (t: MarketingTalk, seen?: MarketingSeen) =>
+    `${marketingSeenText(seen!)}\nThe talk:\n${history(t)}`;
   return {
-    rule: async (t) => {
+    seen: async () => marketingJobSeen(o.store, o.client, o.order, work,
+      undefined, await o.form(o.order)),
+    rule: marketingRuling(async (t: MarketingTalk,
+      seen?: MarketingSeen) => {
       const r = await reading(o, t.ruler!, "You are the manager above the "
         + "writer and the creative director of a paid ad. Say clear if it "
-        + "stands as last written, stop if not, and why.", history(t),
+        + "stands as last written, stop if not, and why.", cased(t, seen),
       files);
       return { stands: r.yes, words: r.words };
-    },
+    }),
+    takeBack: marketingRuling(async (t: MarketingTalk, q: string,
+      seen?: MarketingSeen) => {
+      const r = await reading(o, t.ruler!, `${q} Say clear to take your `
+        + "ruling back, stop if not, and why.", cased(t, seen), files);
+      return { takeBack: r.yes, words: r.words };
+    }),
     have: async (who, t) => {
       const r = await reading(o, who, "The manager has ruled. Say clear if "
         + "you accept it, stop if not, and what you accept.", history(t),
@@ -171,9 +185,13 @@ const shelfOf = (o: AdsSignRun) => ({
   },
 });
 
+/** A signing that can go up: `store` and `form` hold the manager's case. */
+type Signing = AdsSignRun & { plan: AdsPlan; write: CreativeMaker;
+  store: Parameters<typeof marketingJobSeen>[0]; form: AdsFilled };
+
 /** One ad to its signature, the writer mending what is refused. */
-async function signOne(o: AdsSignRun & { plan: AdsPlan;
-  write: CreativeMaker }, made: AdsCreative): Promise<AdsCreative> {
+async function signOne(o: Signing, made: AdsCreative):
+  Promise<AdsCreative> {
   const from = `${adSignKey(o.client, o.order, made)}/signed-as`;
   const done = await o.records.get<AdsCreative>(ADS_SIGNED, from);
   if (done) return done;
@@ -188,7 +206,7 @@ async function signOne(o: AdsSignRun & { plan: AdsPlan;
     const t = await marketingTalkJudged(shelf, { id, client: o.client,
       channel: "return", opener: SIGNER, answerer: WRITER, at: o.now(),
       open: r.yes ? null : r.words, words: r.words, mended },
-    seatsOf(o, seen));
+    seatsOf(o, seen, material(ad, about)));
     const ruled = !r.yes && t?.ruler !== undefined ? t : undefined;
     if (r.yes || ruled?.stands === true) {
       await file(o, ad, ruled?.ruler ?? SIGNER, ruled?.answer ?? r.words);
@@ -207,7 +225,6 @@ async function signOne(o: AdsSignRun & { plan: AdsPlan;
   }
 }
 
-type Signing = AdsSignRun & { plan: AdsPlan; write: CreativeMaker };
 
 /** One ad signed, or marked as waiting with the plain reason. */
 export async function signedAd(o: Signing, given: AdsCreative):

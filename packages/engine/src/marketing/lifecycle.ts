@@ -69,7 +69,7 @@ export type MarketingHaveDoc = MarketingHave & {
   returns?: number;
   /** The document waits for a source to read the leaders' figures. */
   waitsForSource?: boolean;
-  /** The assumed or not-known money figures still open in the body. */
+  /** The not-known money figures still open in the body. */
   figures?: readonly string[];
   /** The documents it is built from, as it names them. */
   builtFrom?: readonly { artifact: string; version: number }[];

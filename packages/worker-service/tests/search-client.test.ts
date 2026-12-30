@@ -4,6 +4,10 @@
 // with the set-up guide. Each rule fails when it is broken.
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
+import { marketingMemoryStore } from "@payroll/marketing/marketing";
+import { queuedMessages } from "../src/client-messages";
+import { memoryRecords } from "../src/records";
+import { noteNudge, reminded } from "../src/silence-nudge";
 import {
   clientApprove, clientComment, deliveryZip, searchPreviewLink,
   watchSilence,
@@ -29,6 +33,7 @@ function rig() {
   const said: Said[] = [];
   const zips: { name: string; bytes: Uint8Array }[] = [];
   const revised: string[][] = [];
+  const late: string[] = [];
   const p: SearchPorts = {
     seen: async (_o: unknown, work: string) =>
       ({ brief: "b", client: "c", work }),
@@ -48,7 +53,27 @@ function rig() {
     // the sender stands in: what was queued has gone
     heard: async (_o, key, shownAt) => said.some((m) => m.key === key)
       ? { window: 48, since: shownAt } : null };
-  return { said, zips, revised, p };
+  // the real reminder rule; the sender stands in at the tick's own time
+  const records = memoryRecords();
+  const env = { records, host: { ports: {
+    store: marketingMemoryStore() } } } as never;
+  const goes = (client: string, key: string, at: string) =>
+    records.put("client-message-sent", `${client}/${key}`, { at });
+  p.nudge = {
+    reminded: async (o, base, end, now) => {
+      const ok = await reminded(env, o.client,
+        { base, scope: `search/${o.id}`, end, now });
+      for (const m of await queuedMessages(records, o.client)) {
+        late.push(m.key);
+        await goes(o.client, m.key, m.at);
+      }
+      return ok;
+    },
+    sent: async (o, base, n) => {
+      await goes(o.client, n.key, n.at);
+      await noteNudge(records, o.client, base, n);
+    } };
+  return { said, zips, revised, p, late };
 }
 const paid = (): SearchOrder => {
   const o = newOrder("S-1", "c1", "https://client.example/", false, undefined,
@@ -112,9 +137,22 @@ describe("SEO-11: reminder and approval by silence", () => {
     async () => {
       const r = rig(); const o = paid();
       await tick(o, r.p, T0, rules);
+      await tick(o, r.p, after(25), rules);
       const t = await tick(o, r.p, after(49), rules);
       expect(t.waitingFor).toBeNull();
       expect(o.done).toContain("handover");
+      expect(o.approvedBy).toBe("silence");
+    });
+  it("runner down past the window: reminds first, then 24 hours",
+    async () => {
+      const r = rig(); const o = paid();
+      await tick(o, r.p, T0, rules);
+      await watchSilence(o, r.p, after(100), false);
+      expect(o.approvedBy).toBeUndefined();
+      expect(r.late).toEqual([`search/S-1/reminder-late/${after(124)}`]);
+      await watchSilence(o, r.p, after(123), false);
+      expect(o.approvedBy).toBeUndefined();
+      await watchSilence(o, r.p, after(124), false);
       expect(o.approvedBy).toBe("silence");
     });
 });
@@ -176,8 +214,8 @@ describe("SEO-13: the delivery zip with the set-up guide", () => {
     expect(o.log.join()).toMatch(/before the client approves/);
   });
   it("the zip builder keeps a guide folder out of the pack's own names",
-    () => {
-      const z = deliveryZip({ "README.md": "x" }, ["en", "ar"]);
+    async () => {
+      const z = await deliveryZip({ "README.md": "x" }, ["en", "ar"]);
       expect(z.paths).toContain("README.md");
       expect(z.paths.filter((p) => p.startsWith("guide/")).length)
         .toBeGreaterThan(0);

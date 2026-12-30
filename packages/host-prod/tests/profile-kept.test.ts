@@ -21,7 +21,8 @@ import type { ProdHost } from "../src/build";
 const nothing = async () => ({ ok: false as const });
 const host = { time: { iso: () => "2026-12-24T10:00:00.000Z" },
   db: { query: async () => { throw new Error("the wrong store"); } },
-  ports: { store: { get: nothing, list: nothing } },
+  ports: { store: { get: nothing,
+    list: async () => ({ ok: true as const, records: [] }) } },
 } as unknown as ProdHost;
 const tmp = () => mkdtempSync(path.join(tmpdir(), "kept-"));
 const PICKS = ["c1", "c2", "c3", "c4", "c5"];

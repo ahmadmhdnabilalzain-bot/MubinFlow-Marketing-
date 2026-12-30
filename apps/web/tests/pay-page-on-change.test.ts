@@ -9,6 +9,8 @@ import { giveList } from "../../../packages/signup/tests/list-kit";
 
 const s = vi.hoisted(() => ({ kit: undefined as unknown,
   world: undefined as unknown, stuck: false }));
+import { STORY } from
+  "../../../packages/marketing/tests/marketing/services/intake-chat-kit";
 vi.mock("../src/server/host", async (real) => ({
   ...await real<object>(), kit: async () => s.kit }));
 vi.mock("../src/server/signup", () => ({
@@ -39,7 +41,8 @@ afterAll(() => {
   vi.unstubAllEnvs();
 });
 
-const WHY = "another date, like https://example.com/";
+// a story line is counted in the client's own words (5dv)
+const WHY = `${STORY} another date, like https://example.com/`;
 
 async function paying() {
   s.stuck = false;
@@ -71,7 +74,8 @@ async function paying() {
     if (!had.ok) throw new Error(had.message);
     const put = await host.ports.store.replace(client, "intake-chat",
       { ...had.record, status: "open", turns: [{ from: "client",
-        text: "our site is https://example.com/",
+        // a story line is counted in the client's own words (5dv)
+        text: `${STORY} our site is https://example.com/`,
         at: "2026-12-07T09:00:00.000Z" }] }, had.version);
     if (!put.ok) throw new Error(put.message);
   };

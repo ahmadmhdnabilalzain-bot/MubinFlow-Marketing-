@@ -1,7 +1,7 @@
 // What the ruling manager reads of a client's job: the signed brief and
 // every word the client wrote, whole; nothing stands in for either.
 import { describe, expect, it } from "vitest";
-import { marketingClientWords, marketingSignedBrief }
+import { marketingClientWords, marketingRulerWords, marketingSignedBrief }
   from "../../../src/marketing/services/talk-seen";
 
 const long = `${"w".repeat(4000)} last word`;
@@ -43,6 +43,12 @@ describe("what the ruler reads of the client", () => {
     await expect(marketingClientWords(store, "other", {})).rejects
       .toThrow(/no form answers and no chat message.*account manager/);
   });
+  it("tells a talk's ruler that the client wrote nothing", async () => {
+    raised.length = 0;
+    expect(await marketingRulerWords(store, "nobody")).toBe("The client "
+      + "has written nothing in the chat; their answers stand in the brief.");
+    expect(raised).toEqual([]);
+  });
   it("tells the account manager where there are none", async () => {
     raised.length = 0;
     await expect(marketingClientWords(store, "nobody")).rejects.toThrow();
@@ -50,6 +56,23 @@ describe("what the ruler reads of the client", () => {
     expect(raised[0]).toMatchObject({ kind: "talk-held",
       owner: "account-manager", subject: "no words of client nobody" });
     expect(raised[0]!.figures).toContain("no form answers");
+  });
+  it("still reads a signed brief once it is released", async () => {
+    const doc = (status: string, clientApproval?: object) => ({ record: {
+      jobNumber: "J2", envelope: { artifact: "client-brief", status,
+        version: 1, ...(clientApproval ? { clientApproval } : {}) },
+      body: { goal: "released goal" } } });
+    chats["job"]!.push({ record: { number: "J2", order: "O-8" } });
+    const kept = chats["document"]!;
+    chats["document"] = [doc("released", {})];
+    expect(await marketingSignedBrief(store, "c1", "J2"))
+      .toBe(JSON.stringify({ goal: "released goal" }));
+    // released without the client's own yes is not signed by them
+    chats["document"] = [doc("released")];
+    await expect(marketingSignedBrief(store, "c1", "J2")).rejects
+      .toThrow(/no signed brief/);
+    chats["document"] = kept;
+    chats["job"]!.pop();
   });
   it("is the newest brief the client signed, whole", async () => {
     expect(await marketingSignedBrief(store, "c1", "J1"))

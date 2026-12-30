@@ -4,6 +4,8 @@
 // shown blind and in a random order. Ours wins only when code, not
 // the judge, finds no point and no summary short of the rival's. The
 // judge itself is a port: nothing here pays for a call.
+import { aloneOf }
+  from "../../../tools/lib/strict-answer.mjs";
 import { MARKETING_FLOOR_CRITERIA, marketingFloorCompare,
   type MarketingFloorScores } from "@payroll/contract";
 import {
@@ -63,9 +65,9 @@ export function marketingMockupTask(files: Record<"A" | "B", string[]>) {
 }
 
 export function marketingMockupParse(text: string): Answer {
-  const m = /\{[\s\S]*\}/.exec(text);
+  const m = aloneOf(text);
   if (!m) throw new Error("mockup judge: the answer had no scores");
-  const j = JSON.parse(m[0]) as Answer;
+  const j = m as unknown as Answer;
   for (const l of ["A", "B"] as const) {
     for (const p of [...MARKETING_MOCKUP_POINTS, "originality"] as const) {
       const v = j[l]?.[p];
@@ -140,6 +142,17 @@ export async function marketingMockupJudge(d: MarketingMockupDeps,
     at: d.now() };
 }
 
+/** What the manager reads beside the talk. The ruler is a text seat:
+ * the pictures are named, with what the judge found on them. */
+const seen = (i: MarketingMockupInput, falls: unknown[], verdict: string) =>
+  ({ brief: JSON.stringify({ mockup: i.mockup, "stands beside": i.rival,
+    "scored on": [...MARKETING_MOCKUP_POINTS, "originality"] }),
+  client: "The floor is the agency's own piece: no client's words come "
+    + "into it.",
+  work: JSON.stringify({ files: i.ours.map((x) => x.name), round: i.round,
+    "the maker's words": i.words, "falls short on": falls,
+    "the judge's verdict": verdict }) });
+
 /** Channel `floor-judge`: a loss opens the talk with the maker; the
  * next round's verdict on the mended piece confirms it or asks again. */
 async function talkOf(d: MarketingMockupDeps, i: MarketingMockupInput,
@@ -154,6 +167,7 @@ async function talkOf(d: MarketingMockupDeps, i: MarketingMockupInput,
       ? { event: `the mockup, round ${i.round}, was made` } : {}),
     open: falls.length === 0 ? null : words,
     ...(falls.length === 0 ? {} : { found: falls.map((f) =>
-      `${f.criterion} ${f.ours} under ${f.floor}`).join("; ") }) }, d.seats);
+      `${f.criterion} ${f.ours} under ${f.floor}`).join("; ") }) },
+  d.seats && { ...d.seats, seen: async () => seen(i, falls, words) });
   return talk ? { talk } : {};
 }

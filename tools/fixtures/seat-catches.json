@@ -21,10 +21,6 @@
    1,
    "a client chat turn: the client is told, no step counts a try"
   ],
-  "packages/marketing/src/marketing/services/floor-guide.ts": [
-   1,
-   "open: a guide note to the budget; the mark is lost here"
-  ],
   "packages/marketing/src/marketing/services/talks-wake.ts": [
    1,
    "the wake of a filed talk: it is asked again at its next time"
@@ -36,10 +32,6 @@
   "packages/runner/src/runner.ts": [
    1,
    "open: the document session, mended by the second read worker"
-  ],
-  "packages/runner/src/sorter.ts": [
-   1,
-   "open: the client chat sorter returns a code; the mark is lost"
   ],
   "packages/viewer-av/src/schema-call.ts": [
    1,

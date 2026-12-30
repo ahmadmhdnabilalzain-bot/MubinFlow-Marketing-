@@ -5,6 +5,7 @@
 // picked, a second agent scores it to 90 and it is adjusted. Nothing
 // here asks the client. Every call is metered under the order's spend
 // rule, its answer kept, and held by 4ts like any review.
+import { noTry } from './seat-silence.mjs';
 import { WORDS_AGAIN } from './said-words.mjs';
 import { Refused } from './talk-ruling.mjs';
 import { askRead } from './unread-ask.mjs';
@@ -18,7 +19,7 @@ import { conceptOf } from './concept-of.mjs';
 import { loopConfig, LoopRefusal, loopModels, reviewHeld }
   from './gen-loop-config.mjs';
 import { claimGeneration } from './generation-lift.mjs';
-import { jsonOf, parseReview } from './gen-loop-record.mjs';
+import { parseReview, madeJson } from './gen-loop-record.mjs';
 import { judgeTalk, ruledStop, upSeats }
   from './judge-talk.mjs';
 import { heldPlan, ruledRework, ruledRun }
@@ -94,7 +95,7 @@ function caller(ctx, deps, record) {
 /** The answer read, and what is wrong with it. */
 function parsed(text, name, check) {
   try {
-    const out = jsonOf(text, `the ${name}`);
+    const out = madeJson(text, `the ${name}`);
     return { out, bad: check(out) };
   } catch (e) {
     if (!(e instanceof LoopRefusal)) throw e;
@@ -303,6 +304,7 @@ export async function interactionStep(ctx, deps = {}) {
     return await withOrderFile(ctx.file, () => steps(ctx, deps, concept,
       file, record, { key, same }));
   } catch (e) {
+    if (noTry(e)) throw e;
     file({ status: 'refused', why: e.message });
     return fail('failed', e.message);
   }

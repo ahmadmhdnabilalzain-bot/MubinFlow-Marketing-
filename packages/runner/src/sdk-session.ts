@@ -9,6 +9,7 @@ import path from "node:path";
 import {
   query, type Options, type SDKUserMessage,
 } from "@anthropic-ai/claude-agent-sdk";
+import { toolGuard } from "./quiet";
 import { heardFrom, isSilence }
   from "../../../tools/lib/seat-silence.mjs";
 import { onStop, turnBeat } from "../../../tools/lib/turn-stop.mjs";
@@ -110,8 +111,7 @@ function options(r: SessionRequest, seen: string[]): Options {
   allowedTools: [...nat, ...r.tools.map((t) => `mcp__${SERVER}__${t.name}`)],
   permissionMode: "dontAsk", settingSources: [], persistSession: false,
   skills: [], agents: {}, settings: { disableBundledSkills: true },
-  maxTurns: r.limits.maxTurns,
-  // no money limit on a Claude run (LEDGER 4ui)
+  // no turn limit, and no money limit on a Claude run (LEDGER 4ui)
   abortController: ctl };
 }
 
@@ -198,9 +198,7 @@ export class Follow {
 
   result(msg: Msg): void {
     const sub = msg["subtype"] as string;
-    const reason = sub === "success" ? "finished"
-      : sub === "error_max_turns" ? "max-turns"
-        : "error";
+    const reason = sub === "success" ? "finished" : "error";
     this.end = { reason, turns: msg["num_turns"] ?? this.turns,
       costMicros: Math.round((msg["total_cost_usd"] ?? 0) * 1e6),
       usage: usageOf(msg["usage"]),
@@ -214,13 +212,14 @@ export function sdkSession(exe?: string,
   extraEnv: Record<string, string> = {}): ModelSession {
   return { async run(r: SessionRequest): Promise<SessionEnd> {
     pinned(r.model);
+    const own = { ...r, dispatch: toolGuard(r.dispatch, r.limits) };
     const seen: string[] = [];
     const f = new Follow(r, seen);
     const home = mkdtempSync(path.join(tmpdir(), "runner-home-"));
     const env = cleanEnv(process.env, { HOME: home,
       CLAUDE_CONFIG_DIR: home, ...CACHE_ENV, ...extraEnv,
       ...PIN_ENV });
-    const o = options(r, seen);
+    const o = options(own, seen);
     const q = query({ prompt: promptOf(r), options: {
       ...o, env,
       ...(exe ? { pathToClaudeCodeExecutable: exe } : {}),
@@ -243,7 +242,9 @@ export function sdkSession(exe?: string,
     } catch (e) {
       f.end = { ...f.end, reason: r.signal.aborted ? "aborted" : "error",
         error: e instanceof Error ? e.message : "failed",
-        ...(isSilence(e) ? { silent: true as const } : {}) };
+        ...(isSilence(e) ? { silent: true as const } : {}),
+        ...((e as { account?: unknown }).account === true
+          ? { account: true as const } : {}) };
     }
     for (const d of [home, o.cwd!]) {
       rmSync(d, { recursive: true, force: true });

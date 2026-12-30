@@ -28,8 +28,11 @@ describe("the client's figures", () => {
     for (const word of ["talk-held", "7d78a1b2", "Xk3", "sent back 91"]) {
       expect(seen).not.toContain(word);
     }
+    // two kinds are the team's own: a held talk and a price table too
+    // old to read with
     expect(view("client").alarms).toHaveLength(
-      MarketingAlarmKind.options.length - 1);
+      MarketingAlarmKind.options.length - 2);
+    expect(seen).not.toContain("price-stale");
   });
 
   it("the operator still reads every row", () => {

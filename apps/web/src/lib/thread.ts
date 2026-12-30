@@ -19,9 +19,12 @@ export type ThreadEntry = {
   /** A page to open for this entry (a post waiting to be answered). */
   link: string | null;
   download: { job: string; version: number; name: string; bytes: number;
-    sha256: string; url: string } | null;
+    sha256: string; url: string; of: Delivered } | null;
 };
 type Turn = { from: "agent" | "client"; text: string; at: string };
+/** What a delivery holds: the client's website, or files (posts, a logo
+ * kit). Its button names what is downloaded. */
+type Delivered = "website" | "files";
 export type ThreadInput = {
   intake: { status: string; turns: Turn[] } | null;
   adjust: { job: string; turns: Turn[]; open: boolean }[];
@@ -30,7 +33,7 @@ export type ThreadInput = {
     direction: "out" | "in"; read: boolean;
     link?: string | undefined }[];
   deliveries: { job: string; version: number; name: string;
-    bytes: number; sha256: string }[];
+    bytes: number; sha256: string; of: Delivered }[];
   notices: ({ id: string; at: string; read: boolean } & (
     { kind: "live" | "waiting"; job: string; domain: string }
     /** A paid month is about to end: confirm and pay the next one. */
@@ -110,7 +113,7 @@ function messageEntry(m: ThreadInput["messages"][number],
     from: m.direction === "in" ? "you" : "system", text: m.text,
     job: m.job ?? null, unread: !m.read, link: m.link ?? null,
     download: d ? { job: d.job, version: d.version, name: d.name,
-      bytes: d.bytes, sha256: d.sha256,
+      bytes: d.bytes, sha256: d.sha256, of: d.of,
       url: downloadUrl(d.job, d.version) } : null };
 }
 

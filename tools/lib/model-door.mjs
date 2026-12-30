@@ -24,7 +24,11 @@ const sha = (b) => crypto.createHash("sha256").update(b).digest("hex");
 /** A call that was not made because the agent's knowledge or rules
  * are not all there. */
 export class DoorRefusal extends Error {
-  constructor(message) { super(`door refused: ${message}`); }
+  constructor(message) {
+    super(`door refused: ${message}`);
+    /** Our own door, not the client's doing. */
+    this.ours = true;
+  }
 }
 /** An output that broke a rule it carried: send it back. */
 export class RuleBreach extends Error {
@@ -154,8 +158,10 @@ export function briefOf(order, jobsRoot, root = REPO) {
     throw new DoorRefusal(`order ${order}: the client brief (${env.date}) `
       + `is older than its latest amendment (${latest})`);
   }
+  // the client's own answers the host put on the order (5dq)
+  const answers = typeof ord.clientSaid === "string" ? ord.clientSaid : "";
   const body = `${raw}\n${JSON.stringify(amendments)}${sources}`;
-  return { sha256: sha(body), version: env.version ?? null,
+  return { sha256: sha(body), version: env.version ?? null, answers,
     amendments: amendments.length, examples: examplesOf(ord, raw),
     text: [`## The signed brief of order `
       + `${order} (version ${env.version}), with its amendments`, "",
@@ -218,9 +224,10 @@ export function assemble(role, root = REPO, opts = {}) {
         .flatMap((x) => [`### ${x.m.id}`, x.text, ""])].join("\n");
   // the order's brief comes after the role's own words, so the stable
   // part stays one cacheable prefix (4sk, W-CACHE)
-  // the client's examples ride with the brief (5dv); a blind read has none
-  const order = [brief?.text, opts.blind === true ? "" : brief?.examples]
-    .filter(Boolean).join("\n\n");
+  // the client's answers (5dq) and examples (5dv) ride with the brief;
+  // a blind read is of the work alone
+  const order = [brief?.text, ...(opts.blind === true ? []
+    : [brief?.answers, brief?.examples])].filter(Boolean).join("\n\n");
   return { agent, rules, prefix, tail: "", order, gate: opts.gate,
     text: `${prefix}${order ? `\n${order}` : ""}`,
     ...(brief ? { brief: brief.pending ? { pending: true }

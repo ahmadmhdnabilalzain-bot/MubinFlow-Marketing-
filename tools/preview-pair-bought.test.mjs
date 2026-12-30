@@ -31,7 +31,7 @@ test('two wanted are two bought; after a cut, the missing one only',
     fs.appendFileSync(path.join(jobDir(process.env.MF_JOBS_ROOT, JOB),
       'usage.jsonl'), `${JSON.stringify({ outcome: 'ok', delivered: true,
       callId: 'p1', step: 'website-preview',
-      pool: { segments: [{ id: 'x' }] } })}\n`);
+      rules: { version: 'r1' } })}\n`);
     const log = path.join(root, 'fal.log');
     // the take as the preview run names it: place by concept, same words
     const picture = (id) => withUsage({ job: JOB, step: 'website-preview',

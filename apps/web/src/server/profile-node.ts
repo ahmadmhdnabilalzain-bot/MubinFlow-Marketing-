@@ -20,6 +20,7 @@ import {
 import {
   changeDossier, readDossier, remember,
 } from "../../../../tools/lib/client-dossier.mjs";
+import { chatNoTry } from "../../../../tools/lib/seat-silence.mjs";
 import {
   fileOldUploads, storeOlder,
 } from "../../../../tools/lib/client-dossier-store.mjs";
@@ -61,10 +62,16 @@ export async function sheetOldUploads(h: ProfileHost, client: string) {
       const r = await h.ports.files.read(c, ref);
       return r.ok ? r.bytes : null;
     },
+    // a silent seat: nothing is filed, so it is read another time
     text: async (bytes, name) => {
-      const r = await reader({ client, bytes, purpose: "other",
-        extension: path.extname(name).slice(1).toLowerCase() });
-      return r.ok ? r.text : "";
+      try {
+        const r = await reader({ client, bytes, purpose: "other",
+          extension: path.extname(name).slice(1).toLowerCase() });
+        return r.ok ? r.text : "";
+      } catch (e) {
+        if (chatNoTry(e)) return null;
+        throw e;
+      }
     } });
 }
 

@@ -15,8 +15,6 @@
  "packages/connect-linkedin/src/http.ts":
   ["if (n > max) { await reader?.cancel()"],
  "packages/connect-meta/src/http.ts": ["if (n > max) { await reader?.cancel()"],
- "packages/connect-pinterest/src/http.ts":
-  ["if (n > max) { await reader?.cancel()"],
  "packages/connect-shopify/src/http.ts":
   ["if (n > max) { await reader?.cancel()"],
  "packages/connect-snapchat/src/http.ts":
@@ -43,8 +41,6 @@
  "packages/host-prod/src/queue-runner.ts":
   ["if (now() > until)", "if (!found) break", "++lost === 5)"],
  "packages/ig-study/src/list.ts": ["if (seenCursors.has(page.next))"],
- "packages/marketing/src/marketing/services/floor-guide.ts":
-  ["q.budget.take(", "slips > MARKETING_FLOOR_GATE_FIXES_MAX"],
  "packages/marketing/src/marketing/services/job.ts":
   ["r.records.length < 1000"],
  "packages/marketing/src/marketing/services/orchestrator-walk.ts":
@@ -76,6 +72,8 @@
   ["if (attempt >= 3) throw", "if (attempt >= 3) throw"],
  "packages/vector-kit/src/fonts.ts": ["if (left <= 0) throw"],
  "packages/web-capture/src/gpu.ts": [">= maxMs) break"],
+ "packages/worker-service/src/ads-signature.ts":
+  ["r.yes || ruled?.stands === true"],
  "packages/worker-service/src/records.ts": ["Date.now() - statSync(lock)"],
  "tools/app-judge/run.mjs": ["if (i >= tries ||"],
  "tools/clean-pool-pictures.mjs": ["if (clock() >= end)"],
@@ -106,7 +104,6 @@
  "tools/lib/social-order-terms.mjs": ["if (tries === TRIES) throw"],
  "tools/lib/social-order-vet.mjs":
   ["if (tries === 2) throw", "|| film.unprepared || tries === 2"],
- "tools/lib/usage.mjs": ["asks > 0) break"],
  "tools/lib/visit/agent/push.mjs": ["if (go >= 4 ||"],
  "tools/lib/visual-flow-make.mjs": ["runs.length >= limit"],
  "tools/social-briefing-ask.mjs":
@@ -118,5 +115,8 @@
  "tools/lib/preview-run.mjs":
   ["if (no || !mayBuy(k.paid, k.drawn, k.talks())) break;"],
   "tools/lib/page-seen-retry.mjs": ["if (n === TRIES)"],
-  "packages/site-look/src/quiet-build.mjs": ["if (n >= TRIES)"]
+  "packages/site-look/src/quiet-build.mjs": ["if (n >= TRIES)"],
+  "packages/marketing/src/marketing/services/talk-seen.ts": [
+    "if (!got.ok || !got.record.answer) return subject;"
+  ]
 }

@@ -8,6 +8,11 @@
   "store: group, then key. English only, never Arabic letters."
  ],
  "lines": {
+  "ads-core": {
+   "owesFilm": [
+    "add the film file your YouTube link plays"
+   ]
+  },
   "search-watch": {
    "approve": [
     "read your change set and approve it or send your comments"
@@ -129,6 +134,11 @@
    "filmAgain": [
     "Please answer again whether your film file and your YouTube ",
     "link are the same film."
+   ],
+   "standing.waits": [
+    "Your change waits for your yes. Until you say yes to your updated ",
+    "brief in your ads chat, your ads run as you agreed before, at no ",
+    "more than AED {aed} a month."
    ],
    "standing.agreed": [
     "Monthly ad budget agreed: AED {aed}. Nothing is spent before ",
@@ -1007,6 +1017,11 @@
    ]
   },
   "social": {
+   "lines.words-being-read": [
+    "We are reading your words for the script for {day} on ",
+    "{platform}. We will show you the script again before anything ",
+    "is made."
+   ],
    "lines.month-ready-some": [
     "Your month is ready: {count} posts, each with its caption, ",
     "hashtags, date and time. Sign in to approve them or tell us what ",
@@ -1398,6 +1413,10 @@
    "lines.window-changed": [
     "Your answer time has changed. Nothing waiting for you is ",
     "approved before {by}."
+   ],
+   "lines.reminder-late": [
+    "A reminder: something is still waiting for your answer. With no ",
+    "answer it is approved on {by}."
    ],
    "lines.window-changed-wait": [
     "Your answer time has changed. Nothing waiting for you is ",
@@ -2385,6 +2404,10 @@
    ]
   },
   "intake-paid": {
+   "q.campaigns": [
+    "For Google ads, which campaign types: search, shopping, ",
+    "performance max, video? Say none, or ask us to advise."
+   ],
    "q.buyer": [
     "Who buys from you, exactly: what kind of person or company, ",
     "and who decides? Tell me all you can; a voice note is fine."
@@ -2587,86 +2610,6 @@
     "is never a must."
    ]
   },
-  "intake-paid-search": {
-   "q.offer": [
-    "Tell me fully what you sell: each thing you offer, who it is ",
-    "for, what it costs or the range, and what sets you apart."
-   ],
-   "q.language": [
-    "Which language or languages should the ads be in: English, ",
-    "Arabic or both? Arabic is formal Arabic unless you want a ",
-    "dialect, and say which. UAE consumer law (Federal Law 15 of ",
-    "2020, article 26) asks for Arabic in adverts to consumers, ",
-    "with other languages beside it. This is not legal advice. ",
-    "The choice is yours."
-   ],
-   "q.buyer": [
-    "Who buys from you, exactly: what kind of person or company, ",
-    "and who decides? Tell me all you can; a voice note is fine."
-   ],
-   "q.today": [
-    "Before they come to you, what do those buyers use or do ",
-    "today?"
-   ],
-   "q.annoys": [
-    "What annoys them about doing it that way?"
-   ],
-   "q.proof": [
-    "What can you show for it? A review, a photo, a number or ",
-    "a finished job is enough."
-   ],
-   "q.notReady": [
-    "Is anything not ready yet that we must not talk about? ",
-    "Say nothing if all is ready."
-   ],
-   "q.assets": [
-    "Do you have ad copy already written? Send it, or say ",
-    "none."
-   ],
-   "q.references": [
-    "Are there ads or brands you like? A name is enough; say ",
-    "what you like in each, or say none. Only if you like: it ",
-    "is never a must."
-   ]
-  },
-  "intake-search-keywords": {
-   "q.offer": [
-    "Tell me fully what you sell: each thing you offer, who it is ",
-    "for, what it costs or the range, and what sets you apart."
-   ],
-   "q.buyer": [
-    "Who buys from you, exactly: what kind of person or company, ",
-    "and who decides? Tell me all you can; a voice note is fine."
-   ],
-   "q.today": [
-    "Before they come to you, what do those buyers use or do ",
-    "today?"
-   ],
-   "q.annoys": [
-    "What annoys them about doing it that way?"
-   ],
-   "q.proof": [
-    "What can you show for it? A review, a photo, a number or ",
-    "a finished job is enough."
-   ],
-   "q.notReady": [
-    "Is anything not ready yet that we must not talk about? ",
-    "Say nothing if all is ready."
-   ],
-   "q.assets": [
-    "Do you have a keyword list already? Send it, or say ",
-    "none."
-   ],
-   "q.references": [
-    "When you search for what you sell, which sites that come ",
-    "up do you like? Say what you like in each, or say none. ",
-    "Only if you like: it is never a must."
-   ],
-   "q.socialPages": [
-    "Send the links to your social media pages, such as ",
-    "Instagram, or say you have none."
-   ]
-  },
   "intake-search-optimisation": {
    "q.offer": [
     "Tell me fully what you sell: each thing you offer, who it is ",
@@ -2769,6 +2712,13 @@
    ]
   },
   "app-client-job": {
+   "last-check": [
+    "We have your approval. We are finishing our own last check."
+   ],
+   "change-first": [
+    "The change you asked for is being made first. You can ",
+    "approve after you have seen it."
+   ],
    "held-step": [
     "We are on it: this step is waiting on our side"
    ],
@@ -2778,6 +2728,10 @@
    ]
   },
   "app-client-chat": {
+   "file-secret": [
+    "{name} was not kept, because it holds a password or ",
+    "another secret. Please send it without."
+   ],
    "answers-in": [
     "Thank you. Your answers are in. We will tell you when work ",
     "on your order starts."
@@ -3103,6 +3057,10 @@
    ]
   },
   "ads-app": {
+   "editNotUsed": [
+    "The words you wrote for an ad could not be used, so the ad ",
+    "keeps its earlier words. Why: {why}"
+   ],
    "notPaused": [
     "Ads still run. Pause them in Google Ads, then disconnect."
    ],
@@ -3574,32 +3532,6 @@
    "card-failed": [
     "Your card payment did not go through, so no work has started; ",
     "you can try again with the same link."
-   ]
-  },
-  "payment": {
-   "held-changed": [
-    "We have your payment. Your order changed after the payment page ",
-    "opened, so our team is checking it before work starts."
-   ],
-   "held-no-service": [
-    "We have your payment. Your order names no service yet, so no ",
-    "work has started: our team will write to you."
-   ],
-   "held-missing": [
-    "We have your payment. Work starts by itself once we have: ",
-    "{missing}."
-   ],
-   "held-needed": [
-    "We have your payment. Work starts by itself once what your ",
-    "order still needs is in."
-   ],
-   "held-see-order": [
-    "We have your payment. Work starts by itself once your order has ",
-    "what it still needs: see your order."
-   ],
-   "second": [
-    "We received a second payment for this order. Our team will ",
-    "write to you about it."
    ]
   },
   "team-film": {

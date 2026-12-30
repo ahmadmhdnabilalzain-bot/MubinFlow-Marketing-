@@ -2,6 +2,7 @@
 // outline, then the points, the answers and the sections they name, each
 // paged; no answer is longer than the bound; a decision on a document
 // the seat has not read is refused.
+import { change, changed } from "../change-parts";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { MARKETING_ANSWER_CHARS } from "@payroll/contract";
@@ -26,7 +27,7 @@ const size = (a: unknown) => JSON.stringify(a).length;
 const words = (n: number, k: string) => `${k} `.repeat(n).slice(0, 280);
 const point = (by: string, i: number, section: string) => ({
   id: `${by.slice(0, 3)}-${i}`, by, version: 1, kind: "blocking" as const,
-  ground: "fact" as const, section, text: words(60, `p${i}`),
+  ground: "fact" as const, section, ...change(words(60, `p${i}`)),
   rule: "a checklist line", state: "open" as const });
 
 /** A recommendation in review: one review of 30 points (the most a
@@ -62,7 +63,8 @@ describe("a long document is read in parts", () => {
       };
       const decide = async () => ASK(await host.call("signoff_decide", {
         client: CLIENT, ref: REF, kind: "sign-off", decision: "return",
-        openItems: [{ item: "Answer the points", owner: "account-manager" }]
+        openItems: changed([{ item: "Answer the points",
+          owner: "account-manager" }])
       }));
       expect(said(await decide())).toMatch(/^not-read: .*outline/);
       const top = await call({});

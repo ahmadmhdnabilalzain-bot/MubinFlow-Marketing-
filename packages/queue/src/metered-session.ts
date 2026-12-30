@@ -27,6 +27,7 @@ import type {
 import type {
   ModelSession, RunUsage, SessionEnd, SessionRequest,
 } from "@payroll/marketing-runner";
+import { toolGuard } from "../../runner/src/quiet";
 import { batchRun, type BatchHttp, type BatchKeep }
   from "./batch-session";
 import { costOf, MODEL_MAX_OUTPUT, priceOf, type ModelPrice,
@@ -165,6 +166,7 @@ export function meteredSession(c: MeteredConfig): ModelSession {
     }
     const usage = zero();
     let cost = 0, turns = 0;
+    const own = { ...r, dispatch: toolGuard(r.dispatch, r.limits) };
     for (;;) {
       const stop = await before(c, r, turns, usage, cost);
       if (stop) return stop;
@@ -179,7 +181,7 @@ export function meteredSession(c: MeteredConfig): ModelSession {
       cost += tally(price, a.json.usage ?? {}, usage);
       r.emit({ kind: "turn", turns, costMicros: cost,
         usage: { ...usage } });
-      const next = await follow(r, a.json, msgs);
+      const next = await follow(own, a.json, msgs);
       if (next === "finished") return fin("finished", turns, usage, cost);
       if (next === "cut") return fin("error", turns, usage, cost,
         "the reply was cut at max_tokens");
@@ -193,8 +195,6 @@ export function meteredSession(c: MeteredConfig): ModelSession {
 async function before(c: MeteredConfig, r: SessionRequest, turns: number,
   usage: RunUsage, cost: number): Promise<SessionEnd | null> {
   if (r.signal.aborted) return fin("aborted", turns, usage, cost);
-  if (turns >= r.limits.maxTurns) return fin("max-turns", turns, usage,
-    cost);
   if (c.gate && !await c.gate(turns + 1)) return fin("error", turns,
     usage, cost, "limit: a vendor limit stops the run");
   return null;
@@ -202,7 +202,7 @@ async function before(c: MeteredConfig, r: SessionRequest, turns: number,
 
 /** Times a "slow down" answer is waited out: each wait at least the
  * provider's own and longer than the last, up to a minute; the run's
- * time limit still ends a stuck one. */
+ * watch for silence still ends a stuck one. */
 const SLOW_TRIES = 8;
 /** Times a passing fault of the provider is asked again. */
 const FAULT_TRIES = 3;

@@ -45,7 +45,9 @@ describe("silence and an open talk", () => {
       // now they are told, and only from now does their window run
       expect((await s.tick()).silence.map((x) => x.artifact))
         .not.toContain("design-deliverable");
-      c.hours(49);
+      c.hours(25);
+      await s.tick(); // the reminder
+      c.hours(24);
       expect((await s.tick()).silence.map((x) => x.artifact))
         .toContain("design-deliverable");
       await p.close();

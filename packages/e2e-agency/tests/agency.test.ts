@@ -24,12 +24,10 @@ describe("one invented client through the whole agency", () => {
     + "out (4gd)", async () => {
     const store = ev.c.p.ports.store;
     const queue = await store.list(CLIENT, "queue-item");
-    const plans = await store.list(CLIENT, "plan-approval");
-    expect(queue.ok && plans.ok).toBe(true);
+    expect(queue.ok).toBe(true);
     const items = queue.ok ? queue.records.map((r) => r.record) : [];
     expect(items.map((i) => i.state), "queue items").toEqual(
       items.map(() => "released"));
-    expect(plans.ok && plans.records.length).toBeGreaterThan(0);
     const open = ["stored", "held", "leased", "awaiting-holder"];
     const waiting = ev.actions.filter((a) => open.includes(a.state));
     expect(waiting.map((a) => `${a.classId} ${a.state}`)).toEqual([]);

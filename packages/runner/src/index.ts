@@ -1,4 +1,6 @@
-export { serviceIds, storedServices } from "./services";
+export { asIntake } from "./intake-usage";
+export { serviceIds, storedServices, storedAnswers,
+  answersFor } from "./services";
 export { createRunner, sessionFor, type RunnerConfig } from "./runner";
 export { longWatch, type LongRun } from "./long-run";
 export { readAgentFile, type AgentFile } from "./definition";
@@ -55,3 +57,4 @@ export {
   type SocialBrief, type WrittenPiece,
 } from "./social-agents";
 export { runnerConsentReader } from "./consent-reader";
+export { QUIET_SECONDS, toolGuard } from "./quiet";

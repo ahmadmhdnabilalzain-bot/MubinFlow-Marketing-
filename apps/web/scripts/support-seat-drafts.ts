@@ -13,7 +13,9 @@ const jobs = mkdtempSync(path.join(tmpdir(), "seat-drafts-"));
 const OUT = path.join(root, "docs/verification/w-s8-drafts.txt");
 const log: string[] = [];
 const say = (s: string) => { log.push(s); console.log(s); };
-const draft = claudeSeatDrafter(root, jobs);
+// a client who has bought nothing
+const draft = claudeSeatDrafter(root, jobs, { list: async () =>
+  ({ ok: true, records: [] }) } as never);
 const cases = [
   { seat: "account-manager", matter: "client-comms", topic: "complaint",
     message: "Please change the phone number on my site to 050 123 4567." },
@@ -23,7 +25,7 @@ const cases = [
     message: "I changed my mind about the site. I want my money back." },
 ];
 for (const c of cases) {
-  const d = await draft({ ...c, round: 1, lang: "en",
+  const d = await draft({ ...c, client: "C-0001", round: 1, lang: "en",
     email: "client@placeholder.example" });
   say(`== ${c.seat} (${c.topic}) ==`);
   say(d.ok ? `settled=${d.settled}\nEN: ${d.en}\nAR: ${d.ar}`

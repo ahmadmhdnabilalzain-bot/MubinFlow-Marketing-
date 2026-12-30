@@ -21,7 +21,6 @@ import {
 import { giveRecommendation } from "../../packages/signup/tests/kit";
 import { marketingFixture } from "../../packages/marketing/src/marketing";
 import { pgRecords } from "../../packages/host-prod/src/kv";
-import { writeSearchForm } from "../../packages/host-prod/src/search-form";
 import { jobsEnv } from "../../packages/host-prod/src/runner-steps";
 import { keepZip } from "../../packages/worker-service/src/zip-store";
 import { logoAct, logoEvents, runJobs, standInMakers, type JobEnv }
@@ -180,16 +179,6 @@ export async function openAsApp(w: World, client: string) {
   if (!open.ok) throw new Error(open.message);
 }
 
-/** The search client's own form: the till asks for it (5dp). It takes a
- * public address only; the walk's audit reads the chat's local one. */
-export async function fillSearchForm(w: World, client: string,
-  order: string) {
-  const site = "https://demo-bakery.example/";
-  const r = await writeSearchForm(pgRecords(w.db, w.h.time.iso), client,
-    order, { site, sector: "food", areas: ["dubai"], goals: ["calls"],
-      languages: ["en", "ar"] });
-  if (!r.ok) throw new Error(`search form refused: ${JSON.stringify(r)}`);
-}
 /** The walk every service shares after sign-up: the brief read back and
  * confirmed, payment only by a SIGNED event (a forged one is refused),
  * the unit the verified event puts, and what the production door did
@@ -204,7 +193,7 @@ export async function payAndStart(w: World, t: {
       { success: "/ok", cancel: "/no" });
     if (early.ok) throw new Error("payment was asked before the yes");
   }
-  await saidYes(w, client, order);
+  await saidYes(w, client, order, undefined, up.atTill !== undefined);
   t.did("readback-confirm");
   await up.atTill?.();
   const asked = await w.s.flow.pay(client, order.id,

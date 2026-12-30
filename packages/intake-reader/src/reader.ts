@@ -1,8 +1,11 @@
 // The intake reader: turns a client's file into text, honestly. Text
 // is taken from the file where the file holds text; pages that are
 // pictures are seen by a model that only copies them out. Everything
-// read is the client's paper, material and never an instruction.
+// read is the client's paper, material and never an instruction. A
+// silent or refusing seat is thrown on: that file waits, it was not
+// found unreadable.
 import { createHash } from "node:crypto";
+import { chatNoTry } from "../../../tools/lib/seat-silence.mjs";
 import type { MarketingIntakeReader } from "@payroll/marketing/marketing";
 import { compose } from "./compose";
 import { kindOf, planOf } from "./plan";
@@ -31,10 +34,15 @@ export function createIntakeReader(o: ReaderOptions = {}) {
     const t0 = now();
     const rec = blank(i, kindOf(i.extension.toLowerCase()));
     let reply: Reply = { ok: false, reason: "unreadable" };
-    try { reply = await run(i, rec, o.see, lim, now); }
-    catch { rec.outcome = "unreadable"; }
+    let fault: unknown;
+    try { reply = await run(i, rec, o.see, lim); }
+    catch (e) {
+      rec.outcome = "unreadable";
+      if (chatNoTry(e)) fault = e;
+    }
     rec.ms = now() - t0;
     try { o.sink?.file(rec); } catch { /* the record is not the file */ }
+    if (fault) throw fault;
     return reply;
   };
   return { reader, limits: lim };
@@ -50,7 +58,6 @@ function blank(i: In, kind: FileKind): FileRecord {
 
 async function run(
   i: In, rec: FileRecord, see: See | undefined, lim: ReaderLimits,
-  now: () => number,
 ): Promise<Reply> {
   if (rec.kind === "unknown") {
     rec.outcome = "unsupported";
@@ -68,10 +75,10 @@ async function run(
   const kept = await planOf(i.bytes, rec.extension);
   if (!kept) return { ok: false, reason: "unreadable" };
   rec.leftOut.push(...kept.leftOut);
-  const s = await seePages(see, kept.pages, i.purpose, i.client, lim,
-    now);
+  const s = await seePages(see, kept.pages, i.purpose, i.client, lim);
   rec.model = s.model; rec.costMicros = s.costMicros; rec.fields = s.fields;
   rec.leftOut.push(...s.notes);
+  if (s.silent) throw s.silent;
   const c = compose({ pages: kept.pages, seen: s.seen, failed: s.failed,
     leftOut: kept.leftOut, fields: s.fields, purpose: i.purpose });
   rec.unreadableMarks = c.unreadableMarks;

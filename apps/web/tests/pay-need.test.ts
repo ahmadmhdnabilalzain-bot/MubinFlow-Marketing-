@@ -24,7 +24,7 @@ describe("a payment that waits says why and where to mend it", () => {
       ["offer"]);
     expect(await payNeed(CLIENT, w.orderId)).toEqual({
       code: "list-not-complete",
-      href: "/client/chat?service=website" });
+      href: "/client/chat?service=website", short: 1 });
   });
   it.each(["list-not-complete", "order-waits"])(
     "has its own words for %s in both languages", (code) => {

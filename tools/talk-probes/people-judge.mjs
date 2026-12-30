@@ -14,6 +14,8 @@ import { had, ruled, tasteCase }
   from '../lib/had-testkit.mjs';
 import { makes, reading, seesNew, step, MARK, seen }
   from './plant.mjs';
+import { directDoor, lookedShots } from '../lib/social-genfilm-mend.mjs';
+import { refusals } from '../lib/social-genfilm-refused.mjs';
 
 /** `real(n)`: whether the judge believes take n. */
 async function run(real, takes, kept, from = 1) {
@@ -59,6 +61,48 @@ async function run(real, takes, kept, from = 1) {
   } finally { if (mine) fs.rmSync(dir, { recursive: true, force: true }); }
 }
 
+const SCENE = 'A baker shapes bread at the counter.';
+
+/** A person writes one release for each held row of `dir`. */
+function release(dir) {
+  const file = path.join(dir, 'held.json');
+  if (!fs.existsSync(file)) return;
+  const to = path.join(dir, 'people', 'releases.json');
+  const had = fs.existsSync(to) ? JSON.parse(fs.readFileSync(to, 'utf8'))
+    : [];
+  const rows = JSON.parse(fs.readFileSync(file, 'utf8'))
+    .filter((r) => r.kind === 'held').map((r) => ({ talk: r.matter,
+      by: 'A. Person', on: '2026-12-30' }));
+  fs.mkdirSync(path.dirname(to), { recursive: true });
+  fs.writeFileSync(to, JSON.stringify([...had, ...rows]));
+}
+
+/** The returned walk: the real mend step of the film road, from the first
+ * take to a person's release after the ruling. Its director is the maker
+ * of the next take, read at the seat. */
+async function mendOn() {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'talk-mend-'));
+  const ask = counted(async (c) => ({ text:
+    c.task.startsWith(TALK_FORM.rule) ? ruled('Use no person.')
+      : c.task.startsWith(TALK_FORM.have) ? had('I have it.')
+        : JSON.stringify({ why: 'matte',
+          scene: 'A baker shapes bread by the window.' }) }));
+  const d = { direct: directDoor({ ask, model: 'm' }),
+    looksReal: async () => ({ believed: false, change: 'the skin is waxy' }),
+    talk: peopleTalks({ job: 'J-1', dir, ask }),
+    refusals: refusals({ dir, id: 'f', entry: (k) => path.join(dir, k) }) };
+  const file = path.join(dir, 's1.mp4');
+  const shot = { id: 's1', scene: SCENE, seconds: 5,
+    model: 'muse_video_2_0' };
+  for (let n = 1; n <= 8; n += 1) {
+    await lookedShots({ plan: { shots: [{ ...shot }] }, dir, d,
+      film: { shots: [{ scene: SCENE }] }, make: async () => {
+        fs.writeFileSync(file, `mended take ${n}`);
+        return [{ ...shot, file }];
+      } }).catch(() => release(dir));
+  }
+}
+
 export default async function probe() {
   const good = await run((n) => n > 1, 2);
   const stuck = await run(() => false, 1);
@@ -74,6 +118,7 @@ export default async function probe() {
   const never = await step(() => run(() => false, 4, kept),
     (r) => r.open.join('; '),
     lifted ? mended : () => run(() => false, 4, kept, 4));
+  if (['whole', 'two'].includes(process.env.TALK_PLANT)) await mendOn();
   // no seat is called after the ruling: a take is bought only on a person's
   // release, and the words go back to the film road in its own sentence
   if (never.said.some((x) => String(x).includes(MARK))) seen.reached += 1;

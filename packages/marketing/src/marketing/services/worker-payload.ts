@@ -10,6 +10,7 @@ import {
   marketingAmountMatches, marketingClassMayCarry,
 } from "@payroll/engine/marketing";
 import type { MarketingStore } from "../ports";
+import { marketingAdsYes, type AdsYesRefusal } from "./ads-yes";
 import { marketingWorkerMorePayload } from "./worker-payload-more";
 
 /** What the connector is asked to do, once the payload is read. */
@@ -37,7 +38,8 @@ export type MarketingWorkerPayload =
 /** Why a payload was not read. */
 export type MarketingPayloadCode =
   | "payload-unreadable" | "payload-changed" | "payload-mismatch"
-  | "payload-not-carried" | "payload-not-for-class" | "amount-mismatch";
+  | "payload-not-carried" | "payload-not-for-class" | "amount-mismatch"
+  | AdsYesRefusal["code"];
 
 type Read = { ok: true; payload: MarketingWorkerPayload }
   | { ok: false; code: MarketingPayloadCode; message: string };
@@ -181,6 +183,26 @@ export function marketingWorkerAlready(p: MarketingWorkerPayload): boolean {
   return p.op === "pause" && p.campaign.state === "paused";
 }
 
+/** The client's own budget yes, asked before a campaign is created,
+ * switched on, changed or raised, or a post boosted. A pause spends
+ * nothing. */
+async function adsYes(store: MarketingStore, a: MarketingAction,
+  p: MarketingWorkerPayload) {
+  const client = a.client;
+  switch (p.op) {
+    case "createCampaign":
+      return marketingAdsYes(store, client, p.spec.common.total);
+    case "activate": case "updateCampaign":
+      return marketingAdsYes(store, client, p.campaign.total,
+        p.campaign.id);
+    case "raiseTotal":
+      return marketingAdsYes(store, client, p.total, p.campaign.id);
+    case "boost":
+      return marketingAdsYes(store, client, p.amount, a.id);
+    default: return undefined;
+  }
+}
+
 /** Reads what an action points at and checks it against its hash. */
 export async function marketingWorkerPayload(
   store: MarketingStore, a: MarketingAction,
@@ -193,6 +215,10 @@ export async function marketingWorkerPayload(
   if (hash !== a.payload.hash) {
     return no("payload-changed", "the payload is not the one released");
   }
-  return moneyTied(a, m.payload) ? { ok: true, payload: m.payload }
-    : no("amount-mismatch", "the amount is not the payload's money");
+  if (!moneyTied(a, m.payload)) {
+    return no("amount-mismatch", "the amount is not the payload's money");
+  }
+  const money = await adsYes(store, a, m.payload);
+  return money ? no(money.code, money.message)
+    : { ok: true, payload: m.payload };
 }

@@ -15,6 +15,8 @@ import { causeViewOver, fileCauseOver }
   from "../../../../packages/host-prod/src/ads-cause";
 import { at, own, rig, START }
   from "../../../../packages/worker-service/tests/ads-kit";
+import { signShown, signingMaker }
+  from "../../../../packages/worker-service/tests/ads-sign-kit";
 
 type Kept = { rows: Record<string, Record<string, unknown>>;
   log: string[]; hours: number; sent: Record<string, string[]> };
@@ -37,7 +39,9 @@ const world = (async () => {
           "Baked at dawn", "Demo Bakery"], descriptions: [
           "Bread baked daily.", "Come and see us."] } }))
     : standInCreatives;
-  r.ports.preview = adsPreviewOver(r.e as never, make, now);
+  // the creative director's stand-in: no ad is approved unsigned
+  r.ports.preview = adsPreviewOver(r.e as never,
+    signingMaker(r.records, make), now);
   // the words each campaign is built with: what a platform is sent
   for (const w of Object.values(r.ports.writers)) {
     const build = w.build;
@@ -50,7 +54,7 @@ const world = (async () => {
     const rows: Kept["rows"] = {};
     for (const c of ["ads-order-config", "ads-order", "ads-act-row",
       "ads-shown", "ads-pieces", "ads-rounds", "client-message",
-      "ads-hold", "ads-cause", "ads-crisis", "ads-lift"]) {
+      "ads-hold", "ads-cause", "ads-crisis", "ads-lift", "ads-signed"]) {
       rows[c] = Object.fromEntries((await r.records.list(c)).map((x) =>
         [x.key, x.value as unknown]));
     }
@@ -94,9 +98,19 @@ export async function actAds(_h: unknown, seat: { client: string;
 
 /** The client's own words, taken as the production door takes them. */
 export async function adsDoorsOf() {
-  return { edit: (seat: { client: string; name: string }, order: string,
-    creative: string, words: { en: string; ar: string }) => actAds(
-    undefined, seat, order, { kind: "edit", creative, ...words }) };
+  return { edit: async (seat: { client: string; name: string },
+    order: string, creative: string,
+    words: { en: string; ar: string }) => {
+    // as production does: their words are signed before they are kept
+    const w = await world;
+    const state = await w.r.records.get("ads-order",
+      `${seat.client}/${order}`) as { creatives: Record<string,
+      { creative: Parameters<typeof signShown>[3] }> };
+    await signShown(w.r.records, seat.client, order,
+      { ...state.creatives[creative]!.creative, text: words });
+    return actAds(undefined, seat, order,
+      { kind: "edit", creative, ...words });
+  } };
 }
 
 /** The cause form's doors, over the same records. */

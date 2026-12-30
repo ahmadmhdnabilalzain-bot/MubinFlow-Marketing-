@@ -29,10 +29,8 @@ describe("the service takes every client forward", () => {
       expect(h.tasks.length).toBeGreaterThan(3);
       // never a person's part: no approval, no release, no plan
       expect(h.approvals).toBe(0);
-      for (const col of ["release", "plan-approval"] as const) {
-        const l = await p.ports.store.list(c, col);
-        expect(l.ok && l.records.length).toBe(0);
-      }
+      const l = await p.ports.store.list(c, "release");
+      expect(l.ok && l.records.length).toBe(0);
     }
     expect(t.w.clientsPeak).toBe(2);
     expect(t.w.peak).toBeGreaterThanOrEqual(2);

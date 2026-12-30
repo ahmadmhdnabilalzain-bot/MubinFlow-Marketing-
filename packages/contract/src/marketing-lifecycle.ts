@@ -365,9 +365,8 @@ export const MARKETING_LIFECYCLE = {
       },
     ],
     cadence: "once",
-    clientApproval: "always",
-    release: true,
-    releasedBy: "client",
+    clientApproval: "none",
+    release: false,
     feeds: [],
   },
   "win-plan": {
@@ -382,6 +381,7 @@ export const MARKETING_LIFECYCLE = {
       { artifact: "assessment-paid", status: "signed-off" },
       { artifact: "assessment-website", status: "signed-off" },
     ],
+    cites: [{ artifact: "research-dossier", status: "signed-off" }],
     cadence: "once",
     clientApproval: "none",
     release: false,
@@ -652,6 +652,7 @@ export const MARKETING_LIFECYCLE = {
   "concept-preview": {
     stage: "production",
     needs: [{ artifact: "council-record", status: "signed-off" }],
+    cites: [{ artifact: "website-concept", status: "signed-off" }],
     needsPaid: true,
     cadence: "once",
     clientApproval: "none",
@@ -764,6 +765,7 @@ export const MARKETING_LIFECYCLE = {
         clientApproved: true,
       },
     ],
+    cites: [{ artifact: "website-visuals", status: "signed-off" }],
     onlyWhen: {
       when: "the client chose a film or made 3D",
       whenId: "motion-is-moving",
@@ -954,7 +956,7 @@ export const MARKETING_LIFECYCLE = {
     ],
     cadence: "per-campaign",
     clientApproval: "unless-standing",
-    waivedBy: ["released-content-calendar", "released-paid-plan"],
+    waivedBy: ["released-content-calendar"],
     release: true,
     releasedBy: "client",
     feeds: ["content-calendar", "video-brief", "paid-media-plan"],
@@ -965,11 +967,6 @@ export const MARKETING_LIFECYCLE = {
       { artifact: "creative-brief", status: "draft" },
       { artifact: "creative-direction", status: "signed-off" },
       { artifact: "brand-guidelines", status: "signed-off" },
-      {
-        artifact: "agency-recommendation",
-        status: "signed-off",
-        clientApproved: true,
-      },
     ],
     needsWhen: [
       {
@@ -1003,7 +1000,7 @@ export const MARKETING_LIFECYCLE = {
     ],
     cadence: "per-campaign",
     clientApproval: "unless-standing",
-    waivedBy: ["released-content-calendar", "released-paid-plan"],
+    waivedBy: ["released-content-calendar"],
     release: true,
     releasedBy: "client",
     feeds: ["video-brief"],
@@ -1027,6 +1024,7 @@ export const MARKETING_LIFECYCLE = {
         holdsWhen: "plan",
       },
     ],
+    cites: [{ artifact: "brand-guidelines", status: "signed-off" }],
     cadence: "per-campaign",
     clientApproval: "none",
     release: false,
@@ -1057,14 +1055,7 @@ export const MARKETING_LIFECYCLE = {
   },
   "rough-cut": {
     stage: "production",
-    needs: [
-      { artifact: "production-plan", status: "signed-off" },
-      {
-        artifact: "agency-recommendation",
-        status: "signed-off",
-        clientApproved: true,
-      },
-    ],
+    needs: [{ artifact: "production-plan", status: "signed-off" }],
     needsWhen: [
       {
         artifact: "generation-plan",
@@ -1106,6 +1097,7 @@ export const MARKETING_LIFECYCLE = {
   "video-deliverable": {
     stage: "production",
     needs: [
+      { artifact: "video-brief", status: "signed-off" },
       { artifact: "production-plan", status: "signed-off" },
       { artifact: "rough-cut", status: "signed-off" },
       { artifact: "grade-pass", status: "draft" },
@@ -1133,6 +1125,10 @@ export const MARKETING_LIFECYCLE = {
         whenId: "piece-carries-arabic",
         holdsWhen: "plan",
       },
+    ],
+    cites: [
+      { artifact: "brand-guidelines", status: "signed-off" },
+      { artifact: "creative-brief", status: "signed-off" },
     ],
     cadence: "per-campaign",
     clientApproval: "always",
@@ -1325,11 +1321,6 @@ export const MARKETING_LIFECYCLE = {
     needs: [
       { artifact: "client-brief", status: "signed-off" },
       { artifact: "access-checklist", status: "signed-off" },
-      {
-        artifact: "agency-recommendation",
-        status: "signed-off",
-        clientApproved: true,
-      },
     ],
     needsV2: [
       {

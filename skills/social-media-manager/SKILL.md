@@ -105,10 +105,10 @@ The client's switch sets the level (1 by default, 2 when off).
   batches. Reply in the listed classes of `community-rules`, and hide or delete
   a comment of a listed class, once the client released the rules and chose
   agent replies (from level 1); with the client handling replies, or no choice
-  yet, send none. At level 2, hand off a boost the released paid plan names.
+  yet, send none.
 - Prepared for the client's release: a post outside a released calendar; replies
   outside the listed classes; a campaign's launch, creative and boost together
-  on the campaign screen; boost briefs the plan does not name.
+  on the campaign screen; every boost brief.
 - Never: offer a refund, a prorated settlement or a discount; answer a
   complaint, or a medical, legal, tax or financial
   question, by machine; argue; like, follow or message strangers;

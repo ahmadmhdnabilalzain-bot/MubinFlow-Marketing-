@@ -4,6 +4,8 @@
 // site documents are made by the flow's own `make` with stand-ins, and
 // the build step runs through the flow's own port. Nothing is a
 // client's.
+import 'tsx';
+import { jobHome } from '../../lib/job-home.mjs';
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -106,7 +108,7 @@ export function seedOrder(out, given = {}) {
 }
 
 function makeSiteDocs(file, jobsRoot, jobNumber, docs) {
-  fs.mkdirSync(path.join(jobsRoot, 'internal', jobNumber),
+  fs.mkdirSync(jobHome(jobsRoot, jobNumber),
     { recursive: true });
   // the order folder is the job folder, as a real order's is: the door
   // reads the brief the flow filed there

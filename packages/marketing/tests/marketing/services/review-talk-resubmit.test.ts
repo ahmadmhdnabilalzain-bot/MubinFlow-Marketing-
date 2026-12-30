@@ -1,5 +1,6 @@
 // A returned document sent in again, as a draft first: it keeps its
 // ledger, and the talks on its points still end.
+import { change, changed } from "../change-parts";
 import { describe, expect, it } from "vitest";
 import { MARKETING_ARTIFACTS } from "@payroll/contract";
 import { marketingTalkHold } from "../../../src/marketing/services/talks";
@@ -32,7 +33,7 @@ describe("a returned document sent in again as a draft", () => {
     const r = await rig();
     const rev = await runFor(r, WHO!, "review", ART, 1);
     const point = { id: "p-b", kind: "blocking", section: "strengths",
-      text: "p-b: what was found", rule: "its checklist line",
+      ...change("p-b: what was found"), rule: "its checklist line",
       ground: "fact" };
     expect(said(ASK(await rev.host.call("review_record", {
       client: CLIENT, ref: ref(1), note: "Position.",
@@ -40,7 +41,7 @@ describe("a returned document sent in again as a draft", () => {
     const md = await runFor(r, "managing-director", "sign-off", ART, 1);
     expect(said(ASK(await md.host.call("signoff_decide", {
       client: CLIENT, ref: ref(1), kind: "sign-off", decision: "return",
-      openItems: [{ item: "Answer it", owner: ROW.producer }] }))))
+      openItems: changed([{ item: "Answer it", owner: ROW.producer }]) }))))
       .toBe("");
     const send = async (v: number, as: "draft" | "for-review") => {
       const x = await runFor(r, ROW.producer, "submit", ART, v);

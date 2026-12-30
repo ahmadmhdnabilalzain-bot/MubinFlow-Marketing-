@@ -33,11 +33,6 @@
         {
           "artifact": "access-checklist",
           "status": "signed-off"
-        },
-        {
-          "artifact": "agency-recommendation",
-          "status": "signed-off",
-          "clientApproved": true
         }
       ],
       "needsV2": [

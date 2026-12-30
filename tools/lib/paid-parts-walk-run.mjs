@@ -6,12 +6,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
 import { killAt, real, writes } from './paid-kill-fs.mjs';
+import { jobHome } from './job-home.mjs';
 
 const [mode, root, at] = process.argv.slice(2);
 export const JOB = 'walk-job';
 const work = path.join(root, 'work');
 const jobsRoot = path.join(work, 'jobs');
-const folder = path.join(jobsRoot, 'internal', JOB);
+const folder = jobHome(jobsRoot, JOB);
 const sends = path.join(root, 'sends.log');
 Object.assign(process.env, { MF_JOBS_ROOT: jobsRoot, MF_USAGE_JOB: JOB,
   MARKETING_PAID_JOBS: path.join(work, 'paid-jobs') });

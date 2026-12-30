@@ -1,4 +1,9 @@
 {
+  "briefYes": {
+    "by": "owner",
+    "at": "2026-12-24T14:20:44.870+04:00",
+    "version": 11
+  },
   "brand": {
     "kind": "existing",
     "logo": {

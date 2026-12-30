@@ -234,10 +234,6 @@ export async function makeDoc(w, artifact, first, base, deps) {
         // one remake and one reading by the same signer, at the same bar
         next = read.next;
       } else {
-        // the client is asked: a remake is still owed, nothing is ruled
-        if (read.why.startsWith('make-asks-client:')) {
-          return { runs, why: read.why };
-        }
         // our own rounds are spent: the open talks are ruled, and the
         // ruler of the signer's talk reads one more version, once; never
         // after a second stop, which is final

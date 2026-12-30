@@ -56,8 +56,6 @@ export type MarketingSilenceFacts = {
   window?: MarketingSilenceWindow;
   /** True when a person must release this client's public pieces. */
   regulated: boolean;
-  /** True for the plan's own screen (never by silence). */
-  planScreen?: boolean;
   /** The preview being answered; the first one when unset. */
   stage?: MarketingPreviewStage;
 };
@@ -110,7 +108,7 @@ export function marketingSilenceVerdict(f: MarketingSilenceFacts):
 }
 
 function verdict(f: MarketingSilenceFacts): MarketingSilenceVerdict {
-  if (f.planScreen === true || !(marketingIsPieceDocument(f.artifact)
+  if (!(marketingIsPieceDocument(f.artifact)
     || MARKETING_SILENCE_DOCUMENTS.includes(f.artifact))) {
     return no("not-a-piece");
   }

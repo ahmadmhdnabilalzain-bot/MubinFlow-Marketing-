@@ -338,5 +338,24 @@
   "skills/web-library/open-motion-libraries.md": [
     "on the § for transform"],
   "skills/web-library/open-motion-platform.md": [
-    "on the § zero java"]
+    "on the § zero java"],
+  "docs/verification/2026-12-26-old-values-store-run.txt": [
+    "colo~urist"],
+  "packages/marketing/src/marketing/ports/stored-retired.ts": [
+    "busi~ness ki~t desig~ner",
+    "colo~urist",
+    "commun~ity manager",
+    "compo~sitor",
+    "cost~ing analyst",
+    "cr~m em~ail speci~alist",
+    "sou~nd designer",
+    "tre~nd analyst"],
+  "packages/marketing/tests/marketing/stored-retired.test.ts": [
+    "commun~ity manager",
+    "colo~urist"],
+  "tools/lib/five-services-allowed.json": [
+    "sou~nd designer",
+    "compo~sitor",
+    "cost~ing analyst",
+    "cr~m em~ail speci~alist"]
 }

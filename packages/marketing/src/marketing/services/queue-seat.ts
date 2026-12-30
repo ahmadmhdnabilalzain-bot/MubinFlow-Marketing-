@@ -26,7 +26,7 @@ export async function marketingSeat(
   }
   if (who?.ok !== true || !SignerShape.safeParse(who.signer).success) {
     return marketingActRefuse("internal-error",
-      "identity gave no usable answer");
+      "identity's answer could not be read");
   }
   const now = await marketingNow(ports);
   return now.ok ? marketingOk({ signer: who.signer, now: now.instant })
@@ -60,5 +60,5 @@ export async function marketingTx(
     && (MARKETING_ACT_CODES as readonly string[]).includes(r.code);
   return marketingActRefuse(known ? r.code as never : "store-failed",
     typeof r?.message === "string" ? r.message
-      : "the store gave no usable answer");
+      : "the store's answer could not be read");
 }

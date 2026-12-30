@@ -6,6 +6,8 @@
 // sides confirm. A ruling that the text stands lifts that reader's
 // refusal; one that it does not is acted on by the writer, in its own
 // words with the new version. Code files no act.
+import { aloneSaid }
+  from "../../../tools/lib/strict-answer.mjs";
 import { MARKETING_ARABIC_RULER_ASKS } from "@payroll/contract";
 import { marketingRuling } from "@payroll/contract/ruling";
 import {
@@ -13,12 +15,13 @@ import {
   marketingTalkHeld, marketingTalkLine, marketingTalkNextId,
   marketingTalkMemory, marketingTalkMended, marketingTalkReleases,
   marketingTalkSilenced,
-  marketingTalkRetry,
+  marketingTalkRetry, marketingSeenText,
   marketingTalkUp, marketingTalkVerdict, type MarketingTalk,
   type MarketingTalkRuling, type MarketingTalkShelf,
 } from "@payroll/engine/marketing";
 import { createHash } from "node:crypto";
 import type { MarketingSeat } from "./approve";
+import type { MarketingArabicLine } from "./record";
 import { parseReceipt, receiptTask } from "./protocol";
 
 export const READER = "arabic-editor";
@@ -177,11 +180,22 @@ export class ArabicTalks {
     return ruler.ask(question);
   }
 
+  /** What the ruler reads beside the talk. The gate is handed a text and
+   * its English; an order's tool puts its brief and words ahead. */
+  private seen(lines: readonly MarketingArabicLine[]) {
+    return { brief: JSON.stringify({ arabicFor: this.subject,
+      english: lines.map((l) => ({ id: l.id, en: l.en })) }),
+    client: "The gate is handed a text: an order's own brief and words, "
+      + "where it has one, stand ahead of this.",
+    work: JSON.stringify(lines.map((l) => ({ id: l.id, ar: l.ar }))) };
+  }
+
   /** At the end of a text given up on: what is open goes up, is ruled
    * and both sides say they have it. Without the ruler's seat, the
    * talks stay open, by name. No ruling lifts a reader's fault. */
   async finish(seats: { editor: MarketingSeat; second: MarketingSeat;
-    writer: MarketingSeat; ruler?: MarketingSeat }): Promise<void> {
+    writer: MarketingSeat; ruler?: MarketingSeat },
+  lines: readonly MarketingArabicLine[]): Promise<void> {
     const { ruler } = seats;
     if (ruler === undefined) return;
     const second = await this.id("second");
@@ -191,11 +205,14 @@ export class ArabicTalks {
       let up: MarketingTalk;
       try {
         up = await marketingTalkUp(marketingTalkForced(t), {
-          rule: marketingRuling(async (u) => rulingOf(await this.put(ruler,
-          u, `${RULE}\n\nTheir talk, as data:\n${turnsOf(u)}`))),
-        takeBack: marketingRuling(async (u: MarketingTalk, q: string) =>
-          this.put(ruler, u,
-            `${q}\n\nTheir talk, as data:\n${turnsOf(u)}`)),
+          seen: async () => this.seen(lines),
+          rule: marketingRuling(async (u, seen) => rulingOf(await this.put(
+            ruler, u, `${RULE}\n\n${marketingSeenText(seen!)}\n\n`
+              + `Their talk, as data:\n${turnsOf(u)}`))),
+          takeBack: marketingRuling(async (u: MarketingTalk, q: string,
+            seen) => this.put(ruler, u, `${q}\n\n`
+            + `${seen ? `${marketingSeenText(seen)}\n\n` : ""}`
+            + `Their talk, as data:\n${turnsOf(u)}`)),
         have: async (who, u) => parseReceipt(await (who === WRITER
           ? seats.writer : seats[role]).ask(receiptTask(u.answer!))),
         }, this.now, (x) => this.shelf.put(x));
@@ -234,9 +251,9 @@ const RULE = "A reader and the writer did not agree on a text. Rule. "
 
 /** The ruling as the seat gave it. Without the flag the engine reads it
  * as no ruling, asks once more, and holds. */
-function rulingOf(text: string): MarketingTalkRuling {
+export function rulingOf(text: string): MarketingTalkRuling {
   try {
-    const j = JSON.parse(/\{[\s\S]*\}/.exec(text)![0]) as
+    const j = aloneSaid(text) as
       MarketingTalkRuling;
     return { stands: j.stands, words: String(j.words ?? "") };
   } catch {

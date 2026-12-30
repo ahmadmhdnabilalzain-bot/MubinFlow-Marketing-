@@ -24,10 +24,13 @@ export function decisionsMade(d: RunData): string {
     const key = `${e.artifact} version ${e.version}`;
     const ours = d.entered.filter((n) => n.result.includes(key));
     const plan = String(e.clientApproval?.proof ?? "").includes("plan ");
+    const intake = String(e.clientApproval?.proof ?? "")
+      .startsWith("yes to the brief ");
     const from = !e.clientApproval && !ours.length ? "no client approval "
       + "is recorded for it, and none is on file" : ours.length
       ? `entered from the decisions file as ${ours.map((n) =>
         `<a href="#dec-${esc(n.id)}">${esc(n.id)}</a>`).join(", ")}`
+      : intake ? "the client's one yes to the whole brief, at intake"
       : plan ? "through the plan approval a person "
       + "gave" : '<b class=bad>not matched to any decision on file</b>';
     return `${docLink(e.artifact, e.version)}: ${from}.${approver(e)}`;

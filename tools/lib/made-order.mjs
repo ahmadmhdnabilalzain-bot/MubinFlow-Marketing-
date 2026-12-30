@@ -3,6 +3,7 @@
 // tools/fixtures/made-order; each test takes its own copy of them.
 import fs from 'node:fs';
 import path from 'node:path';
+import { writeAtomic } from './atomic-write.mjs';
 import { ROOT, tempDir } from './cards-test-kit.mjs';
 import { keepOrderFile } from './order-profile.mjs';
 import { recordMade } from './picture-record.mjs';
@@ -71,10 +72,20 @@ export async function fileConcept(file, order) {
   sealCardLines(order, document.body);
   const w = await openMakeHost(file, order);
   try {
+    await fileSources(w, document.envelope.builtFrom);
     const made = await w.store.create(w.client, 'document',
       { client: w.client, ...document });
     if (!made.ok) throw new Error(JSON.stringify(made));
   } finally { await w.close(); }
+}
+
+/** What the stand-in concept cites is put on file: the store refuses a
+ * document built on a source that is not. */
+export async function fileSources(w, builtFrom) {
+  const kit = await import(
+    '../../packages/marketing/tests/marketing/services/inputs-kit.ts');
+  await kit.fileCited(w.store, w.client,
+    { jobNumber: w.job, envelope: { builtFrom } });
 }
 
 /** The made order as an agency's own site: its screens are a family and
@@ -87,7 +98,7 @@ async function fileUnapproved(file, order, doc) {
   const { envelope, body } = JSON.parse(fs.readFileSync(doc, 'utf8'));
   const { clientApproval, ...unapproved } = envelope;
   // the file says what the store says: nobody has approved it yet
-  fs.writeFileSync(doc, `${JSON.stringify({ envelope: unapproved, body },
+  writeAtomic(doc, `${JSON.stringify({ envelope: unapproved, body },
     null, 1)}\n`);
   const w = await openMakeHost(file, order);
   try {
@@ -121,7 +132,8 @@ export async function madeAwaitingBrief(top) {
     readBack: { status: 'awaiting-client', seat: 'quality-reviewer',
       at: '2026-12-20T05:00:00.000Z' } };
   delete order.briefArabic;
-  fs.writeFileSync(made.file, `${JSON.stringify(order, null, 2)}\n`);
+  delete order.briefYes;
+  writeAtomic(made.file, `${JSON.stringify(order, null, 2)}\n`);
   await fileUnapproved(made.file, order, path.join(made.dir,
     'docs/client-brief.json'));
   return { ...made, order };

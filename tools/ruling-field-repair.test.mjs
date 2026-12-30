@@ -17,6 +17,9 @@ const notSettled = (task) => JSON.stringify({ verdicts: JSON
   .parse(task.slice(task.indexOf('['), task.lastIndexOf(']') + 1))
   .map(({ id }) => ({ id, settled: false, words: 'Nothing new.' })) });
 
+// a ruling decides something: the question said back is refused
+const RULING = 'Name the report the buyer receives in the first line.';
+
 test('the same passage after a ruling is not filed', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-repair-'));
   const file = path.join(dir, 'order.json');
@@ -29,8 +32,8 @@ test('the same passage after a ruling is not filed', async () => {
   const seat = async ({ task, system = '' }) => {
     const t = `${system}${task}`;
     if (/"confirmed"/.test(t)) return had('I have it.');
-    if (/"stands"/.test(t)) return ruled('Say what the buyer gets.', false);
-    told ||= task.includes('Say what the buyer gets.');
+    if (/"stands"/.test(t)) return ruled(RULING, false);
+    told ||= task.includes(RULING);
     return /"verdicts"/.test(t) ? notSettled(task)
       : JSON.stringify({ ...good, words: 'I wrote the passage.' });
   };
@@ -68,7 +71,7 @@ test('a silent writer on the ruling leaves a row on the order', async () => {
   const seat = async ({ task, system = '' }) => {
     const t = `${system}${task}`;
     if (/"confirmed"/.test(t)) return '';
-    if (/"stands"/.test(t)) return ruled('Say what the buyer gets.', false);
+    if (/"stands"/.test(t)) return ruled(RULING, false);
     return /"verdicts"/.test(t) ? notSettled(task)
       : JSON.stringify({ ...good, words: 'I wrote the passage.' });
   };

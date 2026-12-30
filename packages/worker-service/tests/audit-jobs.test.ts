@@ -11,7 +11,7 @@ import type { JobPorts, WebsiteOrderPorts } from "../src/types";
 const AT = "2026-12-21T08:00:00Z";
 const host = { run: {}, ports: { notify: { put: async () => ({ ok: true }) },
   store: { get: async () => ({ ok: false }),
-    list: async () => ({ ok: false }),
+    list: async () => ({ ok: true, records: [] }),
     acquireRunLease: async () => ({ ok: true }),
     renewRunLease: async () => ({ ok: true }),
     releaseRunLease: async () => ({ ok: true }) } } };
@@ -49,7 +49,8 @@ describe("one failing piece of work never stops the rest", () => {
       const out = await runJobs(env({ logoOrders: l.ports,
         websiteOrders: website({ orders: async () => {
           throw new Error("down"); } }) }), "cafe", AT);
-      expect(l.ran).toEqual(["made"]);
+      // the brief, then the designs: their one yes approved it (5dw)
+      expect(l.ran).toEqual(["made", "made"]);
       expect(out.find((j) => j.job === "website-order")).toMatchObject({
         state: "retrying", why: "down" });
     });

@@ -172,6 +172,26 @@
                     "^evals/",
                     "^org/"
                    ],
+           "keep": [
+            [
+             "apps/web/src/lib/team-words.ts",
+             [
+              "the owner's button on a",
+              " support row, not a talk"
+             ],
+             "No answer needed"
+            ],
+            [
+             [
+              "packages/marketing/src/marketi",
+              "ng/services/support-promise.ts"
+             ],
+             [
+              "the owner's choice on a",
+              " support row, not a talk"
+             ]
+            ]
+           ],
            "plant": {
                      "file": "skills/a.md",
                      "text": "Send the note; no reply is needed."
@@ -258,28 +278,19 @@
                     "^org/"
                    ],
            "keep": [
+            [
+             [
+              "packages/marketing/src/marke",
+              "ting/ports/stored-retired.ts"
+             ],
+             [
+              "names a retired kind so ",
+              "old stored rows are read"
+             ]
+            ],
                     [
-                     "packages/delivery-profiles/src/data-pinterest.ts",
-                     "says that we run none",
-                     "we run no Pinterest ads"
-                    ],
-                    [
-                     "packages/delivery-profiles/src/copy-sources.ts",
-                     [
-                      "the name of the page an ordinary Pin title length w",
-                      "as read on"
-                     ],
-                     "pin-ad-specs"
-                    ],
-                    [
-                     "packages/delivery-profiles/src/copy-data.ts",
-                     "the source of an ordinary Pin title length",
-                     "pinterest.title"
-                    ],
-                    [
-                     "packages/delivery-profiles/src/copy-data.ts",
-                     "the source of an ordinary Pin title length",
-                     "pin-ad-specs"
+                     "tools/lib/five-services-allowed.json",
+                     "lists the lines that keep it out or record it"
                     ],
                     [
                      "org/settled/RULINGS.md",
@@ -341,7 +352,19 @@
            "id": "5do",
            "order": "5do",
            "old": "old trials, their logs, pictures and his website order",
-           "held": ["tools/gone-by-owner.test.mjs"]
+           "open": {
+            "due": "2027-01-01",
+            "words": [
+             "Still in the tree until claude/w-clean-files is joined: the ",
+             "website order's folders in jobs/mubinflow-ae-site/ and ",
+             "jobs/fixtures-own-site/, lab/w-site-mubinflow/; the trial ",
+             "orders in jobs/mubinflow-social-1/, jobs/mubinflow-app-look/, ",
+             "jobs/internal/, lab/w-flow-make/; screenshots and runs under ",
+             "lab/ and docs/briefs/site-v3-client/screens/marketing/. That ",
+             "branch takes them out and turns this row into one held by ",
+             "tools/gone-by-owner.test.mjs."
+            ]
+           }
           },
           {
            "id": "5dp-short",
@@ -369,6 +392,11 @@
                     "^tools/(?!.*test)"
                    ],
            "keep": [
+            [
+             "tools/words-whole-allowed.json",
+             "quotes a line of a client document",
+             "what the sum buys"
+            ],
                     [
                      [
                       "packages/contract/src/marketing-art-agency-recommen",
@@ -483,10 +511,31 @@
                      "no answer is taken as",
                      "we (will )?(choose|decide|assume) for them"
                     ],
+           "keep": [
+            [
+             [
+              "packages/runner/tests",
+              "/intake-stages.test.ts"
+             ],
+             "asserts that the guide does not say it",
+             "not.toMatch"
+            ]
+           ],
            "plant": {
                      "file": "skills/client-onboarding/a.md",
                      "text": "Do not hold the order on it."
                     }
+          },
+          {
+           "id": "5dp-answer-held",
+           "order": "5dp",
+           "old": "a test that holds a guide to filling in the answer",
+           "words": ["gets your recommended choice"],
+           "only": ["^tools/"],
+           "plant": {
+            "file": "tools/a.test.mjs",
+            "text": "I don't know gets your recommended choice"
+           }
           },
           {
            "id": "5dp-nothing",
@@ -558,6 +607,16 @@
                     "^evals/",
                     "^org/"
                    ],
+           "keep": [
+            [
+             [
+              "packages/worker-serv",
+              "ice/src/logo-store.ts"
+             ],
+             "says that no second yes is asked (5dw)",
+             "no second yes"
+            ]
+           ],
            "plant": {
                      "file": "skills/client-onboarding/a.md",
                      "text": "Ask them later."
@@ -619,6 +678,9 @@
                     "^evals/",
                     "^org/"
                    ],
+           "keep": [["skills/document-shapes/agency-recommendation.json",
+                     "the old pool: no agent reads it (5dt)",
+                     "What we assumed"]],
            "plant": {
                      "file": "skills/account-manager/a.md",
                      "text": "## What we assumed"
@@ -663,6 +725,37 @@
                     }
           },
           {
+           "id": "5dq-study-fee",
+           "order": "5dq",
+           "old": "a fee for studying the client's business",
+           "words": [
+                     "study[ ._-]?fee(?!d)",
+                     "رسوم الدراسة"
+                    ],
+           "only": [
+                    "^packages/[^/]+/src/",
+                    "^apps/[^/]+/src/",
+                    "^tools/(?!.*test)",
+                    "^skills/",
+                    "^agents/",
+                    "^evals/",
+                    "^org/"
+                   ],
+           "keep": [
+                    [
+                     [
+                      "apps/web/src/messages/arabic-records/messages_",
+                      "ar_signup.checkout.json"
+                     ],
+                     "judged record (4me): the next gate run replaces it"
+                    ]
+                   ],
+           "plant": {
+                     "file": "org/a.json",
+                     "text": "Credit for the study fee paid"
+                    }
+          },
+          {
            "id": "5dr",
            "order": "5dr",
            "old": "an order applied beside the old thing it replaces",
@@ -670,6 +763,131 @@
                     "tools/old-ways.test.mjs",
                     "tools/ledger-replaced.test.mjs"
                    ]
-          }
-         ]
+          },
+  {
+   "id": "5ds",
+   "order": "5ds",
+   "old": "the checklist of his orders",
+   "nothing": "an order of work: a checklist, kept and proved"},
+  {
+   "id": "5dt",
+   "order": "5dt",
+   "old": "the old knowledge pool read by an agent or a step",
+   "held": [
+    "tools/old-pool-cut.test.mjs",
+    "tools/old-pool-roads.test.mjs"]},
+  {
+   "id": "5du",
+   "order": "5du",
+   "old": "his paper on the positions",
+   "nothing": "an order of work: compare before any line goes in"},
+  {
+   "id": "5dv",
+   "order": "5dv",
+   "old": "an intake that never asks for examples, or drops one",
+   "held": [
+    "tools/client-examples-steps.test.mjs",
+    "packages/marketing/tests/marketing/services/intake-every-line.test.ts"]},
+  {
+   "id": "5dw",
+   "order": "5dw",
+   "old": "work that starts before the order is paid",
+   "held": [
+    "apps/web/tests/before-payment.test.ts",
+    "packages/host-prod/tests/unpaid-doors.test.ts"]},
+  {
+   "id": "5dx",
+   "order": "5dx",
+   "old": "cost figures",
+   "nothing": "an order of work: no cost work until he asks"},
+  {
+   "id": "5dy",
+   "order": "5dy",
+   "old": "the guides of the tools",
+   "nothing": "kept and moved later, none removed"},
+  {
+   "id": "5dz",
+   "order": "5dz",
+   "old": "the site study and the pool",
+   "nothing": "an order of work: later, after the five tasks"},
+  {
+   "id": "5ea",
+   "order": "5ea",
+   "old": "merge 2",
+   "nothing": "an order of work: it lands in two steps"},
+  {
+   "id": "5eb",
+   "order": "5eb",
+   "old": "the weekly allowance",
+   "nothing": "an order of work: no worker waits; ended by 5eh"},
+  {
+   "id": "5ec",
+   "order": "5ec",
+   "old": "the older paused work",
+   "nothing": "an order of work: it stays shut"},
+  {
+   "id": "5ed",
+   "order": "5ed",
+   "old": "workers of later steps",
+   "nothing": "an order of work: they stop; ended by 5eg"},
+  {
+   "id": "5ee",
+   "order": "5ee",
+   "old": "the clean-up",
+   "nothing": "an order of work: its reach; the clean-up does the removing"},
+  {
+   "id": "5ef",
+   "order": "5ef",
+   "old": "step 2",
+   "nothing": "an order of work: finish it, start nothing new"},
+  {
+   "id": "5eg",
+   "order": "5eg",
+   "old": "the five tasks",
+   "nothing": "an order of work: each confirmed before anything is added"},
+  {
+   "id": "5eh",
+   "order": "5eh",
+   "old": "the sub-sessions",
+   "nothing": "an order of work: wrap up; lifted by 5em"},
+  {
+   "id": "5ei",
+   "order": "5ei",
+   "old": "a client host that we connect to ourselves",
+   "held": [
+    "tools/flow-agent-code.test.mjs",
+    "packages/marketing/tests/marketing/zip-guide.test.ts"]},
+  {
+   "id": "5ej",
+   "order": "5ej",
+   "old": "step 2 and the hand-over",
+   "nothing": "an order of work: finish, hand over, stop"},
+  {
+   "id": "5ek",
+   "order": "5ek",
+   "old": "step 2 left open",
+   "nothing": "an order of work: save the state for the next account"},
+  {
+   "id": "5el",
+   "order": "5el",
+   "old": "the new lead",
+   "nothing": "an order of work: go on from the saved state"},
+  {
+   "id": "5em",
+   "order": "5em",
+   "old": "finished sub-sessions",
+   "nothing": "an order of work: archive them, open what is needed"},
+  {
+   "id": "5en",
+   "order": "5en",
+   "old": "the handover renewed every half hour",
+   "held": ["tools/check-handover-fresh.test.mjs"]
+  },
+  {
+   "id": "5eo",
+   "order": "5eo",
+   "old": "a word asked for between the tasks",
+   "nothing": "an order of work: finish task 5, hand over, wait"
+  }
+ ]
 }

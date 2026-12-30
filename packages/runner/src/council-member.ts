@@ -170,8 +170,7 @@ async function asked(c: MarketingClaudeMemberConfig,
   let cost = 0;
   let units = claudeUnits({});
   const ctl = abortOn(a.signal);
-  const hang = setTimeout(() => ctl.abort(),
-    askLimits(c, a.phase).maxSeconds * 1000);
+  // no clock over the answer: only a call with no sign of life ends
   try {
     const env = cleanEnv(process.env, { HOME: home, CLAUDE_CONFIG_DIR: home,
       ...CACHE_ENV, ...PIN_ENV });
@@ -195,7 +194,6 @@ async function asked(c: MarketingClaudeMemberConfig,
       }
     }
   } finally {
-    clearTimeout(hang);
     rmSync(home, { recursive: true, force: true });
   }
   if (text === "") throw new Error(`${c.id}: no answer`);

@@ -2,6 +2,8 @@
 // `confirmed` false is a refusal. The work is the file or record the talk
 // is about, changed; for a pure question, words the talk never held. Only
 // the one who asked passes either (LEDGER 5dp).
+import { aloneOf }
+  from './strict-answer.mjs';
 import { askerCheck, TalkHeld } from './talk-seat.mjs';
 import { onNewWork, Refused } from './talk-ruling.mjs';
 import { changed, markOf } from './really-changed.mjs';
@@ -23,8 +25,7 @@ const POINTS = 'Above are the ruling, the old answer and the new one. '
  * unread where it went through no points. */
 function pointed(reply) {
   let got;
-  try { got = JSON.parse(/\{[\s\S]*\}/.exec(reply)?.[0] ?? 'null'); }
-  catch { got = null; }
+  got = aloneOf(reply);
   if (!Array.isArray(got?.points) || !got.points.length) return '';
   const open = got.points.filter((p) => !String(p?.says ?? '').trim());
   // the point goes back in the asker's own words

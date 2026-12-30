@@ -151,7 +151,7 @@ async function rivalsOf(tx: MarketingStoreOps, client: string) {
 
 // Platforms and tools the product works with are never a rival here.
 const TOOLS = ["google", "meta", "instagram", "facebook", "tiktok",
-  "youtube", "linkedin", "snapchat", "whatsapp", "x", "pinterest",
+  "youtube", "linkedin", "snapchat", "whatsapp", "x",
   "threads"];
 const spoken = (id: string) => [id, id.replace(/-/g, " ")];
 const NOT_RIVALS = new Set([...TOOLS, ...MarketingPlatformId.options

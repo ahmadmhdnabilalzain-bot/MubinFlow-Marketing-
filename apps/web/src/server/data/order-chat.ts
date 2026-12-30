@@ -38,8 +38,7 @@ export async function ordersToAsk(k: HostKit, seat: Seat, client: string,
     // a paid order is never left without a chat: one with no service on
     // record takes words on every tab, and no service is guessed for it
     const named = o.services.length > 0;
-    if (!o.paidAt || (named ? !o.services.includes(service)
-      : o.tier === "study")) continue;
+    if (!o.paidAt || (named && !o.services.includes(service))) continue;
     const done = await deliveredAt(k, client, o.id);
     if (done === undefined || now - done <= CHAT_DAYS_AFTER * DAY) {
       open.push(o.id);

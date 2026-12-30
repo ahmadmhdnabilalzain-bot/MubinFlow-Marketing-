@@ -94,14 +94,14 @@ export async function kitFiles(r: ServiceRecords, c: string, o: string,
 
 /** The delivery zip: the kit, what each part is for, and the
  * registrar and host guides. */
-export function deliveryZip(files: Record<string, string>,
-  bin: Record<string, string> = {}): Delivery {
+export async function deliveryZip(files: Record<string, string>,
+  bin: Record<string, string> = {}): Promise<Delivery> {
   const own = [...Object.entries(files).map(([path, t]) => ({ path,
     bytes: Buffer.from(t, "utf8") })),
   ...Object.entries(bin).map(([path, b]) => ({ path,
     bytes: Buffer.from(b, "base64") })),
   { path: "README.txt", bytes: Buffer.from(logoKitReadme(), "utf8") }];
-  const all = [...own, ...marketingGuideFiles()];
+  const all = [...own, ...await marketingGuideFiles()];
   const bytes = marketingZip(all);
   return { name: "logo-kit.zip", bytes: bytes.length,
     sha256: createHash("sha256").update(bytes).digest("hex"),
@@ -193,7 +193,7 @@ export function standInMakers(r: ServiceRecords,
     async deliver(c, o) {
       const w = await workOf(r, c, o);
       if (!w.kit) return fail("no kit is made");
-      const z = deliveryZip(w.kit, w.kitBin);
+      const z = await deliveryZip(w.kit, w.kitBin);
       await keepWork(r, c, o, { ...w, zip: z });
       // the client's download reads this row of the logo-delivery area
       // (the zip kept as a file when the host keeps files, 4tr)

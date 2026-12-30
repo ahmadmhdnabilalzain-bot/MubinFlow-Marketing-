@@ -14,6 +14,7 @@ import {
 import { TEAM_QUEUE, TEAM_WORK, type QueueSource, type Work }
   from "./team-queue";
 import { openTeamTalk, runTeamTalks } from "./team-talk";
+import { aloneOf } from "../../../tools/lib/strict-answer.mjs";
 
 /** One senior seat's model call. */
 export type Seat = (a: { seat: string; system: string; task: string;
@@ -50,14 +51,7 @@ const system = (acts: string[]) => "A matter is waiting on the agency's "
 
 /** The seat's answer as a choice; null when it settles nothing. */
 export function choiceOf(text: string, acts: string[]): Choice | null {
-  const found = /\{[\s\S]*\}/.exec(text)?.[0];
-  let c: Partial<Choice>;
-  try {
-    c = JSON.parse(found ?? "null") ?? {};
-  } catch (x) {
-    console.warn(`a seat's answer could not be read: ${String(x)}`);
-    return null;
-  }
+  const c = (aloneOf(text) ?? {}) as Partial<Choice>;
   if (typeof c.words !== "string" || !c.words.trim()
     || !acts.includes(c.act ?? "")) return null;
   if (c.act === "owner") {

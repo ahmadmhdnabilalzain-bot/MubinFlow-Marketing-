@@ -15,6 +15,7 @@ import {
   type IntakeAgentStats,
 } from "./intake-agents";
 import { asData } from "./prompt";
+import { videoBriefAgents } from "./social-video-brief-agents";
 import { languagesOf, namesOf, type Lang }
   from "../../../tools/lib/social-languages.mjs";
 import type { SessionTool } from "./types";
@@ -365,7 +366,7 @@ const writerFor = (langs: Lang[]) => [
   + "Each post "
   + "carries `hashtags`: one for "
   + "the UAE, one or two for the sector, one for the brand, within the "
-  + "platform's limit (Instagram 5, Pinterest 10, Threads 1, LinkedIn "
+  + "platform's limit (Instagram 5, Threads 1, LinkedIn "
   + "and X 3); never a banned, follow-for-follow or unrelated tag. Days run "
   + "Monday to Friday except Friday afternoons; the UAE weekend is "
   + "Saturday and Sunday. A reel or a story is a video: besides its "
@@ -512,5 +513,5 @@ export function runnerSocialAgents(cfg: IntakeAgentsConfig,
       const { verdict, reasons, face } = r.value;
       return { ok: verdict === "approve", reasons,
         ...(verdict === "return" && face ? { face } : {}) };
-    }, stats };
+    }, ...videoBriefAgents(cfg, stats), stats };
 }

@@ -25,6 +25,7 @@ import { drawingDoors } from './social-order-draw.mjs';
 import { keepingDoors } from './social-order-keep.mjs';
 import { judgingDoors } from './social-order-judge.mjs';
 import { vettingDoors } from './social-order-vet.mjs';
+import { briefStep } from './social-video-brief-step.mjs';
 import { makingDoors } from './social-order-making.mjs';
 import { changeDoors } from './social-order-changes.mjs';
 import { heldMake, heldVideo, unlessLost } from './social-held.mjs';
@@ -87,6 +88,8 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   Object.assign(k, keepingDoors(k));
   Object.assign(k, judgingDoors(k));
   Object.assign(k, vettingDoors(k));
+  // the video-brief, written and signed before a film is planned
+  k.brief = briefStep(k);
   Object.assign(k, makingDoors(k));
   Object.assign(k, changeDoors(k));
   const { jobOf, script, writeMonth, next, forPiece, late } = k;

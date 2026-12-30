@@ -27,15 +27,18 @@ import { pictureSteps } from './social-order-picture.mjs';
 import { standInReading } from './prompt-write.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { jobDir, withUsage, writeCap } from './usage.mjs';
+import { jobHome } from './job-home.mjs';
 
 const JOB = 'INT-kill';
+/** The job's folder, under the walk's own work folder. */
+const HOME = jobHome('jobs', JOB);
 const LINE = 'Fresh from the oven at seven, come by.';
 
 // the line a real seat's call leaves, which a render names (4tz)
 function note(step) {
-  real.appendFileSync(path.join(process.env.MF_JOBS_ROOT, 'internal', JOB,
+  real.appendFileSync(path.join(jobHome(process.env.MF_JOBS_ROOT, JOB),
     'usage.jsonl'), `${JSON.stringify({ outcome: 'ok', delivered: true,
-    step: `social-picture-${step}`, pool: { segments: [{ id: 'x' }] },
+    step: `social-picture-${step}`, rules: { version: 'r1' },
     callId: `call-${step}` })}\n`);
 }
 
@@ -247,14 +250,14 @@ export const ROADS = { 'site-picture': sitePicture, parts, people,
   (got) => Buffer.from(got.heard ?? '')) };
 
 /** Where each road files its piece. */
-export const PIECE = { parts: `jobs/internal/${JOB}/p1-place-1.png`,
+export const PIECE = { parts: `${HOME}/p1-place-1.png`,
   'film-direct': 'film/piece.mp4',
   'film-loop': 'film/piece.mp4',
-  model3d: `jobs/internal/${JOB}/cot.glb`, restyle: 'film/piece.mp4',
-  logo: `jobs/internal/${JOB}/symbol.png`,
+  model3d: `${HOME}/cot.glb`, restyle: 'film/piece.mp4',
+  logo: `${HOME}/symbol.png`,
   speech: 'film/piece.mp4', music: 'film/piece.mp4',
   words: 'film/piece.mp4',
-  picture: `jobs/internal/${JOB}/p1.png`,
+  picture: `${HOME}/p1.png`,
   'site-picture': 'site/pictures/website-concept-pictures-c1.png' };
 
 /** What a run finds before it starts: the order's own answered writer
@@ -264,7 +267,7 @@ export function seed(work) {
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'usage.jsonl'), `${JSON.stringify({
     outcome: 'ok', delivered: true, step: 'social-film-draft',
-    pool: { segments: [{ id: 'x' }] }, callId: 'call-seed' })}\n`);
+    rules: { version: 'r1' }, callId: 'call-seed' })}\n`);
   writeCap(dir, 3);
   const film = path.join(work, 'film');
   fs.mkdirSync(film, { recursive: true });

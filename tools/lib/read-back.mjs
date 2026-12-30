@@ -103,7 +103,8 @@ export function factDiff(brief, back) {
 export const briefYesReadBack = (order, yes) => ({ ...order,
   readBack: { status: 'confirmed', factsHash: hashOf(factsOf(order)),
     confirmedBy: yes.by, confirmedAt: yes.at, confirmedIn: 'chat',
-    briefHash: yes.hash, talks: [] } });
+    briefHash: yes.hash,
+    talks: order.readBack?.talks ?? [] } });
 
 /** Faults of the page itself: one page, both languages, and the facts
  * it claims are on the page in words. */

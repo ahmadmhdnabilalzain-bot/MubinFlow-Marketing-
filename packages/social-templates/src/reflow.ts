@@ -19,7 +19,7 @@ import { assertPictureTag } from "./tag";
 import { MARKETING_SHAPES, type Lang, type Rendered, type SlideCopy,
   type SocialBrand } from "./types";
 
-export type ReflowShape = "1:1" | "4:5" | "1.91:1" | "2:3" | "16:9"
+export type ReflowShape = "1:1" | "4:5" | "1.91:1" | "16:9"
   | "4:3";
 
 /** Size in px and the delivery profiles the size is taken from. A
@@ -33,8 +33,6 @@ export const REFLOW_SHAPES: Record<ReflowShape,
   "1.91:1": { w: 1200, h: 628,
     profiles: ["linkedin-ads.single-image-landscape",
       "google-ads.pmax-landscape"] },
-  "2:3": { w: 1000, h: 1500,
-    profiles: ["pinterest.image-pin"] },
   "16:9": { w: 1920, h: 1080,
     profiles: ["youtube.thumbnail", "x.image"] },
   "4:3": { w: 1440, h: 1080, profiles: ["gbp.photo", "x.image"] },
@@ -51,8 +49,6 @@ export const REFLOW_PLACEMENTS: { platform: string; placement: string;
     shape: "1.91:1", profile: "linkedin-ads.single-image-landscape" },
   { platform: "X", placement: "image post", shape: "16:9",
     profile: "x.image" },
-  { platform: "Pinterest", placement: "image pin", shape: "2:3",
-    profile: "pinterest.image-pin" },
   { platform: "Google Business Profile", placement: "photo",
     shape: "4:3", profile: "gbp.photo" },
 ];
@@ -72,7 +68,7 @@ export interface ReflowRendered extends Rendered { shape: ReflowShape }
 
 /** Share of the height the picture takes when the words sit under it. */
 const PICTURE_SHARE: Record<ReflowShape, number> = { "1:1": 0.44,
-  "4:5": 0.5, "1.91:1": 1, "2:3": 0.54, "16:9": 1, "4:3": 0.44 };
+  "4:5": 0.5, "1.91:1": 1, "16:9": 1, "4:3": 0.44 };
 const SIDE = new Set<ReflowShape>(["1.91:1", "16:9"]);
 const SIDE_PANEL = 0.56;
 

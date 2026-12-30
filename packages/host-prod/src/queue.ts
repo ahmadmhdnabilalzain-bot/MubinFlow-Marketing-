@@ -28,7 +28,7 @@ import { type AnswerKeep,
 import type { SqlRunner } from "@payroll/marketing-host-pg";
 import { withPictures } from "@payroll/marketing-vision";
 import {
-  createRunner, type ModelSession,
+  createRunner, storedAnswers, type ModelSession,
 } from "@payroll/marketing-runner";
 import type { AlertBook, HealthPort, Notifier } from "@payroll/marketing-watch";
 import type { MarketingOperatorSettings } from "@payroll/contract";
@@ -36,7 +36,7 @@ import { DEFAULT_KINDS, lendMax, type HostConfig } from "./config";
 import { agentHandler, kindHandlers } from "./handlers";
 import { loggedAll } from "./error-log";
 import { PAIR } from "../../../tools/lib/claude-pair.mjs";
-import { withJobCap } from "./job-usage";
+import { withJobCap, unheardRow } from "./job-usage";
 import type { KindBounds } from "./health";
 import type { PartBook } from "./parts";
 import { servicesOrRow } from "./services-held";
@@ -169,6 +169,7 @@ function agentOf(d: QueueDeps, inner: Inner): Handler {
     onLong: (a) => { void longRunUp(d.ports, a); },
     services: servicesOrRow(d.ports.store, () => new Date(d.now())
       .toISOString()), talks: d.ports.store,
+    answers: storedAnswers(d.ports.store),
     ...(jobsRoot ? { jobsRoot } : {}) });
   const real = jobsRoot ? withJobCap(made, d.ports.store, jobsRoot) : made;
   const tools = (u: { payload: unknown }) => {
@@ -180,7 +181,8 @@ function agentOf(d: QueueDeps, inner: Inner): Handler {
     vendor: `anthropic:${modelOfAgent(d.config, u)}`, keyId: "default", want: {
       requests: RUN_PLAN.requests, "input-tokens": RUN_PLAN.inputTokens,
       "output-tokens": RUN_PLAN.outputTokens } }],
-  costCeilingMicros: d.config.queue.runCeilingMicros }));
+  costCeilingMicros: d.config.queue.runCeilingMicros }),
+  unheardRow(d.ports.store, () => new Date(d.now()).toISOString()));
   const answers = d.answers;
   if (!answers) return handler;
   return { ...handler, ended: async (u) => {

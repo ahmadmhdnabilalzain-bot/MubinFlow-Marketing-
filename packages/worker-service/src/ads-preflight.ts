@@ -201,18 +201,24 @@ export function preflightMaker(e: Env, inner: CreativeMaker,
     () => inner(client, order, plan, change));
     // the signature comes after the reader and before the client is asked
     const signed = await signedAds({ records: e.records, client, order,
-      plan, signer, now, write: inner }, made);
+      plan, signer, now, write: inner, store: e.host.ports.store, form },
+    made);
     const ready = signed.filter((c) => !c.waiting);
     const advice = { ...await preflight(read, ready, plan.id, now(), talks),
       costMicros: cost };
     await e.records.put(ADVICE, `${client}/${order}/${plan.id}`, advice);
-    await queueClientMessage(e, { client, kind: "stage", at: advice.at,
-      key: `ads-preview/${order}/${plan.id}/advice`, ...adviceWords(advice) });
+    // no advice on ads while there is none to see
+    if (ready.length) {
+      await queueClientMessage(e, { client, kind: "stage", at: advice.at,
+        key: `ads-preview/${order}/${plan.id}/advice`,
+        ...adviceWords(advice) });
+    }
     return [...inAdviceOrder(ready, advice),
       ...signed.filter((c) => c.waiting)];
   };
   make.sign = async (client, order, plan, ad) => signedAd({
-    records: e.records, client, order, plan, signer, now, write: inner },
+    records: e.records, client, order, plan, signer, now, write: inner,
+    store: e.host.ports.store, form },
   inner.fresh ? await inner.fresh(client, order, ad) : ad);
   return make;
 }

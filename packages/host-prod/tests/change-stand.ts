@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { noAnswer } from "../../../tools/lib/seat-silence.mjs";
 
 export type Stand = ReturnType<typeof stand>;
 
@@ -19,12 +20,16 @@ export function stand() {
   const n = { made: [] as string[], judged: 0, picked: 0,
     drawn: [] as string[], pictureJudged: 0 };
   const say = { pick: { asks: "words" } as object, picture: "approved",
-    maker: "ok" as "ok" | "silent" | "throws" | "refuses",
+    maker: "ok" as "ok" | "silent" | "hushed" | "throws" | "refuses",
     flow: "files" as "files" | "refuses",
     judge: "pass" as "pass" | "refuse" | "once" | "silent" };
   const maker = async (c: { file: string; differences: string }) => {
     n.made.push(c.differences);
     if (say.maker === "throws") throw new Error("the maker broke");
+    // as the production maker throws a silent seat (make-host.mjs)
+    if (say.maker === "hushed") {
+      throw noAnswer("web-developer: the seat gave no answer");
+    }
     if (say.maker === "refuses") {
       return { ok: false, code: "render-refused", message: "I cannot" };
     }

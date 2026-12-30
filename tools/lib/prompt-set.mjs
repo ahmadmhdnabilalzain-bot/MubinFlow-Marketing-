@@ -4,6 +4,7 @@
 // guides, by meaning, and only the faulty ones go back. Each prompt gets
 // its own record, which says how much the reading held. A record whose
 // quoted lines are refused is asked for again alone.
+import { aloneOf, madeOf } from './strict-answer.mjs';
 import { quoted, writerSystem } from './maker-write.mjs';
 import { buildRecord, fileRecord, recordFaults }
   from './prompt-record.mjs';
@@ -19,14 +20,7 @@ export const SET_LIMIT = 20;
 /** Tokens one prompt and its line numbers come to, held high. */
 const OUT_PER_PROMPT = 350;
 
-const json = (text) => {
-  const found = /\{[\s\S]*\}/.exec(String(text));
-  if (!found) return null;
-  try { return JSON.parse(found[0]); } catch (e) {
-    if (e instanceof SyntaxError) return null;
-    throw e;
-  }
-};
+const json = (text) => aloneOf(String(text));
 const rows = (answer, key) => new Map((Array.isArray(answer?.[key])
   ? answer[key] : []).map((r) => [r.id, r]));
 
@@ -76,7 +70,7 @@ const mender = (o, system) => async (text, found, id) => {
       `- ${f.why ?? f.answer}: ${f.fix ?? ''}`).join('\n')}\n\nMend it. `
       + 'Answer JSON only: {"prompt":""}' });
   o.costs.push(r.costUsd ?? 0);
-  const got = json(r.text)?.prompt;
+  const got = madeOf(r.text)?.prompt;
   if (typeof got !== 'string' || !got.trim()) return text;
   return `${text.slice(0, text.indexOf(MARK))}${MARK}${got.trim()}`;
 };
@@ -120,7 +114,7 @@ export async function writeSet({ ask, maker, jobs, brand = '',
     const first = await ask({ work: 'generation-plan', system, maker,
       task: writeTask(jobs, brand),
       set: jobs.map((j) => j.id) });
-    had = { drafts: [...rows(json(first.text), 'prompts')],
+    had = { drafts: [...rows(madeOf(first.text), 'prompts')],
       writerCallId: first.callId, costUsd: first.costUsd ?? 0 };
     written.keep({ ...had, costUsd: 0 });
   }

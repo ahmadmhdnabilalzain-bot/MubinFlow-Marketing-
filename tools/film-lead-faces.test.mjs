@@ -24,7 +24,7 @@ const note = (step) => {
   fs.appendFileSync(path.join(process.env.MF_JOBS_ROOT, 'internal', JOB,
     'usage.jsonl'), `${JSON.stringify({ outcome: 'ok', delivered: true,
     callId: `c${calls}`, step: `social-picture-${step}`,
-    pool: { segments: [{ id: 'x' }] } })}\n`);
+    rules: { version: 'r1' } })}\n`);
   return `c${calls}`;
 };
 // the writer words one task the same every time it is asked

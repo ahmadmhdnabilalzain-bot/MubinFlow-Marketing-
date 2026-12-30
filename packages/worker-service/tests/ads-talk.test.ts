@@ -333,12 +333,16 @@ describe("the manager's \"stands\" after \"does not stand\"", () => {
     const asked: string[] = [];
     const r = rig();
     const preview = adsPreviewOver(r.e as never, preflightMaker(r.e as never,
-      async () => [ad(BAD)], read, yesSigner, FORM, () => START, async (_role, q) => {
-        asked.push(q);
+      async () => [ad(BAD)], read, yesSigner, FORM, () => START,
+      async (_role, q, material) => {
+        asked.push(`${q}\n${material}`);
         return { takeBack: false, words: "Cut the claim." };
       }), () => START);
     await preview.show(C, ORDER, PLAN);
     expect(asked).toHaveLength(1);
+    // a take-back is a ruling: the whole case goes with it (5dp)
+    expect(asked[0]).toContain("sell more bread");
+    expect(asked[0]).toContain("keep it warm");
     const t = (await r.records.get<AdsTalks>(ADS_TALKS,
       `${C}/${ORDER}/${PLAN.id}`))!.talks[0]!;
     expect(t).toMatchObject({ stands: false, state: "confirmed" });

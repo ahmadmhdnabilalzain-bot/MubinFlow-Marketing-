@@ -46,7 +46,7 @@ queue (`queue`) and the worker (`worker-service`).
   `site-check`, `site-audit`, `site-judge`, `site-look`,
   `domain-connect`, `connect-wordpress`, `proof-*` demonstrations.
 - Connect: `connect-meta`, `-tiktok`, `-linkedin`, `-youtube`,
-  `-pinterest`, `-x`, `-threads`, `-snapchat`, `-gbp`, `-google`,
+  `-x`, `-threads`, `-snapchat`, `-gbp`, `-google`,
   `-whatsapp`, `-email`, `-crm`, `-shopify`; payments `pay-stripe`,
   `pay-telr`.
 - Read and measure: `web-read`, `web-capture`, `ig-study`,

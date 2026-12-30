@@ -2,7 +2,9 @@
 // the step stayed open after its run.
 import { marketingFilmWords } from "./film-watch";
 import type { MarketingStoreOps } from "../ports";
+import { marketingEventTodo } from "./hand-up";
 import {
+  marketingPointWords,
   marketingVisualKindOf,
   type MarketingAgentId,
   type MarketingTask,
@@ -81,7 +83,7 @@ function returned(s: MarketingStep, v: MarketingView):
   if (judges) {
     const own = (d.envelope.ledger ?? []).filter((p) => p.by === s.by
       && p.state === "open")
-      .map((p) => `${p.id}: ${p.text}`);
+      .map((p) => `${p.id}: ${marketingPointWords(p)}`);
     return own.length === 0 ? undefined : { status: d.envelope.status,
       by: [], notes: [], own };
   }
@@ -93,7 +95,8 @@ function returned(s: MarketingStep, v: MarketingView):
     .map((r) => `${r.by} said ${r.verdict}`
       + (r.note === undefined ? "" : `: ${r.note}`));
   const blocking = (d.envelope.ledger ?? []).filter((p) =>
-    p.state === "open").map((p) => `${p.id} (${p.by}): ${p.text}`);
+    p.state === "open").map((p) =>
+    `${p.id} (${p.by}): ${marketingPointWords(p)}`);
   return { status: d.envelope.status, by, notes, blocking };
 }
 
@@ -179,7 +182,8 @@ export async function marketingEnsureTask(store: MarketingStore,
         runs.records.filter((r) => r.record.startedAt >= since).length
         - given - which.records.length), retries + more, now);
     }
-    const figures = await marketingFigureTodo(tx, client, s);
+    const figures = await marketingFigureTodo(tx, client, s)
+      ?? await marketingEventTodo(tx, client, s);
     const sector = sectorOf(s, v);
     const built = builtFrom(s, v);
     const back = await withTheirs(tx, client, s,

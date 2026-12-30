@@ -7,6 +7,7 @@ import { marketingMayCarryOut } from "../../src/marketing/carry-out";
 import { marketingDue } from "../../src/marketing/due";
 import {
   action, classBy, operatorRelease, release, request, spendFacts, uid,
+  paidByPerson, publicStanding,
 } from "./outward-kit";
 import { marketingApplyMove } from "../../src/marketing/status";
 import type { MarketingMove } from "../../src/marketing/status";
@@ -104,10 +105,9 @@ describe("7. waivedBy from the data", () => {
 });
 
 describe("9. the usage of another period", () => {
-  const c = classBy((x) => x.kind === "paid" && x.level2 === "standing"
-    && x.standing === "released-paid-plan");
-  it("last month's usage does not let a 60.00 action through", () => {
-    const a = action(c, { amount: "60.00", dueAt: "2026-12-20T08:00:00Z",
+  const c = publicStanding();
+  it("last month's usage does not let an action through", () => {
+    const a = action(c, { dueAt: "2026-12-20T08:00:00Z",
       allowedBy: { by: "standing", record: "rec-1" } });
     const i = { now: "2026-12-20T10:00:00Z", today: "2026-12-20",
       actions: [a], lastServed: [], shared: [],
@@ -115,10 +115,10 @@ describe("9. the usage of another period", () => {
         state: "linked" }],
       daily: [{ client: "test-client", platform: "instagram", limit: 9,
         doneToday: 0 }],
-      records: [{ id: "rec-1", client: "test-client", budgetCap: "100.00" }],
-      spend: spendFacts() };
+      records: [{ id: "rec-1", client: "test-client", perDay: 1 }] };
     const u = (period: string) => [{ record: "rec-1", client:
-      "test-client", period, amountSpent: "50.00", actionsPerDay: [] }];
+      "test-client", period, amountSpent: "0.00",
+      actionsPerDay: [{ day: "2026-12-20", count: 1 }] }];
     const old = marketingDue({ ...i, usage: u("2026-11-01-31d") } as never);
     expect(old.ok && old.held[0]).toMatchObject({
       code: "usage-wrong-period" });
@@ -128,8 +128,7 @@ describe("9. the usage of another period", () => {
 });
 
 describe("12. pairs and triples of reasons against each release set", () => {
-  const c = classBy((x) => x.kind === "paid" && x.level1 === "person"
-    && x.standing === "released-paid-plan");
+  const c = paidByPerson();
   const cp = (c.person ?? "client") as "client" | "operator";
   const AT = "2026-12-20T07:00:00Z";
   const reasons = ["flagClient", "flagOperator", "hold", "arabic",

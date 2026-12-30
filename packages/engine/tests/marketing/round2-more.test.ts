@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { marketingDue } from "../../src/marketing/due";
 import type { MarketingDueInput } from "../../src/marketing/due";
 import {
-  action, classBy, spendFacts, uid, usage,
+  action, classBy, paidByPerson, publicStanding, spendFacts, uid, usage,
 } from "./outward-kit";
 
 const c = classBy((x) => x.kind === "public");
@@ -11,8 +11,7 @@ const at = (min: number) => new Date(Date.parse(NOW) + min * 60_000)
   .toISOString().replace(".000", "");
 const item = (n: number, client: string, min: number, extra: object = {}) =>
   action(c, { id: uid(n), client, dueAt: at(min), ...extra });
-const pd = classBy((x) => x.kind === "paid" && x.level2 === "standing"
-  && x.owner !== "all");
+const pd = paidByPerson();
 const money = (n: number, client: string, min: number, rec?: string) =>
   action(pd, { id: uid(n), client, dueAt: at(min), amount: "10.00",
     ...(rec ? { allowedBy: { by: "standing", record: rec } } : {}) });
@@ -67,14 +66,14 @@ describe("9. due", () => {
     expect(r.now.length).toBe(5);
     expect(r.held.every((h) => h.code === "above-budget")).toBe(true);
   });
-  it("keeps a running record usage: a cap and a daily limit", () => {
-    const rec = { id: "rec-1", client: "c-a", budgetCap: "30.00",
-      perDay: 2 };
-    const items = Array.from({ length: 5 }, (_, n) => money(n + 1, "c-a",
-      -30 + n, "rec-1"));
+  it("keeps a running record usage: a daily limit", () => {
+    const rec = { id: "rec-1", client: "c-a", perDay: 2 };
+    const p = publicStanding();
+    const items = Array.from({ length: 5 }, (_, n) => action(p, {
+      id: uid(n + 1), client: "c-a", dueAt: at(-30 + n),
+      allowedBy: { by: "standing", record: "rec-1" } }));
     const u = { ...usage({ id: "rec-1" }), client: "c-a" };
-    const r = go(base({ actions: items, records: [rec], usage: [u],
-      spend: spendFacts({ budget: "900.00" }) }));
+    const r = go(base({ actions: items, records: [rec], usage: [u] }));
     expect(r.now.length).toBe(2);
     expect(r.held.map((h) => h.code)).toEqual(Array(3).fill("record-limit"));
   });
@@ -83,8 +82,9 @@ describe("9. due", () => {
     expect(marketingDue(i).ok).toBe(false);
   });
   it("a standing action with no limits row is held", () => {
-    const i = base({ actions: [money(1, "c-a", -5, "rec-1")],
-      spend: spendFacts() });
+    const i = base({ actions: [action(publicStanding(), { id: uid(1),
+      client: "c-a", dueAt: at(-5),
+      allowedBy: { by: "standing", record: "rec-1" } })] });
     expect(go(i).held[0]).toMatchObject({ code: "record-limit" });
   });
 });

@@ -62,7 +62,6 @@ describe("piece reservation (rule 2)", () => {
     ["an actual cost past twice the estimate", "actualCost", 3600001],
     ["an estimate that is a float", "estimate", 1.5],
     ["a price that is a number", "reservedPrice", 19.84],
-    ["no plan approval", "planApproval", undefined],
     ["a bare id as the operator release", "operatorRelease",
       REL.release],
   ]);

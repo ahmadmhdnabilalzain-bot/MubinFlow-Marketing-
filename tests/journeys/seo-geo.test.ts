@@ -22,6 +22,8 @@ import {
 } from "../../packages/host-prod/src";
 import { pgRecords } from "../../packages/host-prod/src/kv";
 import { clientTold } from "../../packages/worker-service/src/client-told";
+import { noteNudge, reminded }
+  from "../../packages/worker-service/src/silence-nudge";
 import { queueClientMessage }
   from "../../packages/worker-service/src/client-messages";
 import { marketingChatKey } from "../../packages/contract/src";
@@ -31,7 +33,7 @@ import { startSearchFromChat }
   from "../../apps/web/src/server/search-start";
 import { stripePay } from "../../packages/pay-stripe/src";
 import { LANGS, signedPaid, Trail, type Lang } from "./kit";
-import { fillSearchForm, payAndStart, signUp, world } from "./world";
+import { payAndStart, signUp, world } from "./world";
 import { saidYes } from "./signed-intake";
 import { sendMail } from "./mail";
 
@@ -114,7 +116,6 @@ describe.each(LANGS)("seo-geo journey (%s)", (lang: Lang) => {
       maxPages: 4, gapMs: 0, allowLocal: true }) };
     w.h.useStartOrder(orderStarter(w.h, await machinesOf(w.h, wiring,
       "journey")));
-    await fillSearchForm(w, client, order.id);
     const unit = await payAndStart(w, t, up as Required<typeof up>);
     if (unit.includes("no order machine")) {
       t.stop("making", "SEO-07", `the paid unit ended with no machine: ${
@@ -215,7 +216,11 @@ describe("seo-geo client steps (SEO-10 to SEO-13)", () => {
           ...(link ? { link } : {}) });
       },
       heard: (o, key, shownAt, now) => clientTold(host.ports as never,
-        records, o.client, { base: key, keys: [key], shownAt, now }) };
+        records, o.client, { base: key, keys: [key], shownAt, now }),
+      nudge: {
+        reminded: (o, base, end, now) => reminded({ host, records } as never,
+          o.client, { base, scope: `search/${o.id}`, end, now }),
+        sent: (o, base, n) => noteNudge(records, o.client, base, n) } };
     const go = async (h: number, run: () => Promise<unknown>) => {
       w.clock.set(Date.parse(at(h)));
       await run();

@@ -2,6 +2,8 @@
 // of Arabic reads what an agent or its gate made of it, the Arabic seat
 // answers what is open, and the manager above both rules after three
 // rounds. No work goes on while the talk is not confirmed.
+import { aloneOf }
+  from './strict-answer.mjs';
 import { keptJson } from './needed-file.mjs';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
@@ -36,10 +38,7 @@ const MEND = 'The writer of these Arabic lines does not accept what was '
 const shaOf = (v) => createHash('sha256').update(JSON.stringify(v))
   .digest('hex').slice(0, 16);
 
-const parsed = (text) => {
-  try { return JSON.parse(/\{[\s\S]*\}/.exec(String(text))?.[0] ?? 'null'); }
-  catch { return null; }
-};
+const parsed = (text) => aloneOf(String(text));
 
 /** The talk of one piece of Arabic, for `settle`. `say(role, move, task)`
  * is the seat's own call; `mend(ruling)` changes the open lines. */

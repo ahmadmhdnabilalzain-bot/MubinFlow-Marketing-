@@ -9,8 +9,6 @@ import website from "../../../org/intake/website.json";
 import organicSocial from "../../../org/intake/organic-social.json";
 import paid from "../../../org/intake/paid.json";
 import paidSocial from "../../../org/intake/paid-social.json";
-import paidSearch from "../../../org/intake/paid-search.json";
-import searchKeywords from "../../../org/intake/search-keywords.json";
 import searchOptimisation
   from "../../../org/intake/search-optimisation.json";
 import logoIdentity from "../../../org/intake/logo-identity.json";
@@ -25,8 +23,7 @@ export type MarketingIntakeFile = { stages: MarketingIntakeRawStage[];
 const FILES: Record<string, unknown> = {
   "every-company": company, "every-order": order, "website": website,
   "organic-social": organicSocial, "paid": paid,
-  "paid-social": paidSocial, "paid-search": paidSearch,
-  "search-keywords": searchKeywords,
+  "paid-social": paidSocial,
   "search-optimisation": searchOptimisation,
   "logo-identity": logoIdentity,
 };

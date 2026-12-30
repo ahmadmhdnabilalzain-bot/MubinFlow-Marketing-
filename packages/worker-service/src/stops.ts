@@ -2,7 +2,6 @@
 // (LEDGER 4qp): nobody is asked. The stop is kept as a record with the
 // order, the step and why, and one operations mail says so. Nothing has
 // to be answered: the job tries again on its own after a pause.
-import { queueClientMessage } from "./client-messages";
 import { logError } from "./error-log";
 import { rowsOfOrder } from "./row-order";
 import type { JobEnv, JobRan } from "./jobs";
@@ -73,17 +72,6 @@ const mailOf = (client: string, s: Stop) => {
       : "For the record only: nothing waits for an answer.") };
 };
 
-/** The question only the client can answer, sent to them as the senior
- * seat wrote it, once. */
-async function askClient(e: JobEnv, client: string, key: string,
-  s: Stop): Promise<void> {
-  const asked = /make-asks-client: (\{.*?\})/.exec(s.why)?.[1];
-  if (!asked) return;
-  const q = JSON.parse(asked) as { en: string; ar: string };
-  await queueClientMessage(e, { client, key: `ask/${key}`, kind: "question",
-    at: s.at, en: q.en, ar: q.ar });
-}
-
 /** Keeps the stop once for `key` and queues the operations mail. */
 export async function recordStop(e: JobEnv, client: string, key: string,
   s: Stop): Promise<void> {
@@ -91,7 +79,6 @@ export async function recordStop(e: JobEnv, client: string, key: string,
   if (await e.records.get("gave-up-told", rk)) return;
   console.warn(`gave up: ${client} ${s.order} ${s.step}: ${s.why}`);
   try {
-    await askClient(e, client, key, s);
     await e.ports.tellOperations?.({ id: `stop/${rk}`,
       ...mailOf(client, s) });
   } catch (x) {

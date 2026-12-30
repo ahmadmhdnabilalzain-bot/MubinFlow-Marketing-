@@ -3,8 +3,8 @@
  "tier": "tools",
  "subject": "client:intake-paid-social",
  "textHash": [
-  "80c6dc6fd7affbb0a6205c940f0b54ad1a2e5387e5de0123410a",
-  "070fdc7e9b2e"
+  "5552a0543ba1f8786d8fb9ff041b0b162a6dc515367f894ed51f",
+  "cc76cf6993e6"
  ],
  "lines": [
   {
@@ -203,36 +203,6 @@
    "id": "client.intake-paid-social.stage.local-details",
    "ar": "التفاصيل المحلية",
    "en": "Local details"
-  },
-  {
-   "id": "client.intake-paid-social.dir.offer-led-creative",
-   "ar": [
-    "إعلانات تقودها العروض: السعر أو الصفقة أولًا وزر ",
-    "واضح."
-   ],
-   "en": [
-    "Offer-led creative: the price or deal first, a ",
-    "clear button."
-   ]
-  },
-  {
-   "id": "client.intake-paid-social.dir.story-led-video",
-   "ar": "فيديو تقوده القصة: حكايات قصيرة إنسانية قبل العرض.",
-   "en": [
-    "Story-led video: short, human stories before the ",
-    "offer."
-   ]
-  },
-  {
-   "id": "client.intake-paid-social.dir.clean-product-first",
-   "ar": [
-    "المنتج أولًا بنظافة: المنتج وخلفية بسيطة وكلمات ",
-    "قليلة."
-   ],
-   "en": [
-    "Clean product first: the product, plain background, ",
-    "few words."
-   ]
   }
  ],
  "date": "2026-12-21",
@@ -307,6 +277,15 @@
   "rows": [
    {
     "mark": "8f86bd83f5a54d91"
+   },
+   {
+    "mark": "597372d154281e0c"
+   },
+   {
+    "mark": "7f7eb4b2fd4ee1e2"
+   },
+   {
+    "mark": "c87cc16fe74e9ff2"
    }
   ]
  }

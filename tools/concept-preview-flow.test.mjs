@@ -191,7 +191,7 @@ test('4qf: one concept the judge fails twice is held and the other '
   assert.match(pv.out, /4 of 5 passed/);
   assert.equal(k.seen.image, 6, 'one remake of the held concept');
   const order = read(f.w.file);
-  assert.equal(nextStep(order, true, (x) => read(x)).step,
+  assert.equal(nextStep(order, (x) => read(x)).step,
     'website-concept');
   assert.deepEqual(signoffPreviewProblems(order, bodyOf(f.w.file)), []);
 });
@@ -204,7 +204,7 @@ test('4qf: no preview, no sign-off; every concept held still files '
   const made = await make(w, {}, inOrder(makerSession(versioned(good(w,
     kept)))), scriptedAsk().ask);
   assert.equal(made.code, 0, made.out);
-  assert.equal(nextStep(read(w.file), true, (x) => read(x)).step,
+  assert.equal(nextStep(read(w.file), (x) => read(x)).step,
     'concept-preview');
   assert.match(signoffPreviewProblems(read(w.file), bodyOf(w.file))[0],
     /no concept preview stands/);

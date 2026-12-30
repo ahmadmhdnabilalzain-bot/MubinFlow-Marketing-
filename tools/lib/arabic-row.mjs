@@ -4,10 +4,11 @@
 import path from 'node:path';
 import { closeGateRow, gateRow } from './gate-row.mjs';
 import { commandNow } from './hand-in.mjs';
+import { jobHome } from './job-home.mjs';
 
 function rowOf(subject, f) {
   const root = f['jobs-root'] ?? process.env.MF_JOBS_ROOT;
-  return { file: root && f.job && path.join(root, f.job, 'order.json'),
+  return { file: root && f.job && path.join(jobHome(root, f.job), 'order.json'),
     // by job: one list holds the rows of jobs that have no order
     job: f.job, matter: `arabic-approve/${f.job ?? 'none'}/${subject}` };
 }

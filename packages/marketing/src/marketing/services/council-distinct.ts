@@ -12,6 +12,7 @@ import { z } from "zod";
 import { jsonOf } from "./council-prompts";
 import { each, type CouncilRun } from "./council-round";
 import type { MarketingCouncilMember } from "./council-types";
+import { aloneOf } from "../../../../../tools/lib/strict-answer.mjs";
 
 export const DISTINCT_SYSTEM = [
   "You judge whether landing-page concepts are totally different.",
@@ -60,7 +61,7 @@ export function distinctPrompt(five: MarketingCouncilDraft[],
 export function readPairs(text: string, n: number, scoped = false):
   { pairs: [number, number][]; why: string;
     scope?: { n: number; holds: boolean; why: string }[] | undefined } {
-  const said = Said.parse(jsonOf(text));
+  const said = Said.parse(aloneOf(text));
   // a verdict with no words is no answer: nothing passes on it
   if (![said, ...said.scope ?? []].every((x) => marketingSpoken(x.why))) {
     throw new Error("the judge gave no words for its verdict");
@@ -121,7 +122,7 @@ function readDecision(text: string, ids: string[], gates: Gates) {
 
 /** The judge's rounds used up, the managing director decides the five
  * with everything said before them. The council never fails for the
- * count: with no usable answer the five last read stand. */
+ * count: when no answer comes the five last read stand. */
 export async function marketingCouncilDecides(r: CouncilRun, seat: string,
   ranked: Backed[], rounds: Round[], gates: Gates) {
   const ids = ranked.map((x) => x.draft.id);

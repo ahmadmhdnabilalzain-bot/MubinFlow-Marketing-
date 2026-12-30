@@ -25,9 +25,10 @@ const silent = (e) => e.noAnswer === true && /no output/.test(e.message);
 const alive = (pid) => {
   try { process.kill(pid, 0); } catch { return false; }
   // a killed child that waits to be collected is over
-  const stat = `/proc/${pid}/stat`;
-  return !fs.existsSync(stat)
-    || !/\) Z /.test(fs.readFileSync(stat, 'utf8'));
+  if (!fs.existsSync('/proc/self/stat')) return true;
+  try {
+    return !/\) Z /.test(fs.readFileSync(`/proc/${pid}/stat`, 'utf8'));
+  } catch { return false; } // collected since the look above
 };
 
 async function gone(files) {
@@ -134,10 +135,11 @@ test('the support draft\'s own limit ends the group its seat made',
   { timeout: 20_000 }, async () => {
     const dir = tempDir('spawn-limit-');
     seatCommand(dir, 'setInterval(() => {}, 1000);');
-    const r = await seatCall({ root: dir, jobs: dir, job: 'INT-silent',
+    // a hung seat has given no answer: thrown on as silence
+    await assert.rejects(seatCall({ root: dir, jobs: dir, job: 'INT-silent',
       role: 'copywriter', step: 'support', system: 's', task: {},
-      limitMs: 1500 });
-    assert.match(r.message, /time limit/);
+      limitMs: 1500 }),
+    (e) => e.noAnswer === true && /time limit/.test(e.message));
     await gone([`${dir}/node`, `${dir}/seat`, `${dir}/under`]);
   });
 

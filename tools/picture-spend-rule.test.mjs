@@ -11,6 +11,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileHeld, rowGone } from './lib/held-file.mjs';
 import { judgeStep } from './lib/picture-judge.mjs';
+import { withBasis } from './lib/judge-basis-testkit.mjs';
 
 const STEP = 'website-visuals';
 const MODEL = 'claude-opus-5-6';
@@ -29,8 +30,9 @@ function world(t, seat) {
   const file = path.join(dir, 'order.json');
   const made = { artifact: STEP, role: 'generation-specialist',
     kind: 'make', files: [png('one')], orderFileVersion: 1 };
-  fs.writeFileSync(file, JSON.stringify({ client: 'c', orderVersion: 1,
-    jobNumber: 'J-1', signed: ['website-concept'], records: [made] }));
+  fs.writeFileSync(file, JSON.stringify(withBasis(dir, {
+    client: 'c', orderVersion: 1,
+    jobNumber: 'J-1', signed: ['website-concept'], records: [made] })));
   const hold = path.join(dir, 'hold.json');
   fs.writeFileSync(hold, '{"held":false,"needs":[]}');
   process.env.MF_JUDGING_HOLD_FILE = hold;
@@ -156,7 +158,8 @@ test('held, then the client\'s photo arrives: on it goes, no make',
     const photo = path.join(dir, 'shop.png');
     fs.writeFileSync(photo, 'the shop');
     const intake = path.join(dir, 'intake.json');
-    fs.writeFileSync(intake, JSON.stringify({ uploads: [{ name: 'shop.png',
+    fs.writeFileSync(intake, JSON.stringify({ brief: 'the brief in the '
+      + 'client\'s own words', uploads: [{ name: 'shop.png',
       ref: photo, use: { allowed: true }, look: { own: true, sharp: true,
         privateData: false, shows: 'the shop' } }] }));
     fs.writeFileSync(w.file, JSON.stringify({ ...w.order(),

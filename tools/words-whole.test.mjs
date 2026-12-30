@@ -104,7 +104,7 @@ test('every ruling asked for is marked as a ruling', () =>
 
 // ...and every door a ruling can pass asks which model that call takes
 const DOORS = ['runner/src/sdk-session.ts', 'runner/src/door-session.ts',
-  'runner/src/council-member.ts', 'runner/src/floor-seats.ts',
+  'runner/src/council-member.ts',
   'host-prod/src/model-ask.ts'];
 
 test('every model door takes the ruling model for a ruling', () =>

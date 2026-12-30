@@ -2,12 +2,14 @@
 // Do not edit: run `pnpm gen` instead.
 export * from "./primitives";
 export * from "./marketing-ad-spend";
+export * from "./marketing-ads-edit";
 export * from "./marketing-ads-form";
 export * from "./marketing-ads-goals";
 export * from "./marketing-ads-media";
 export * from "./marketing-ads-needs";
 export * from "./marketing-agent-words";
 export * from "./marketing-alternatives";
+export * from "./marketing-answers";
 export * from "./marketing-arabic-variety";
 export * from "./marketing-art-access-checklist";
 export * from "./marketing-art-agency-recommendation";
@@ -228,7 +230,10 @@ export * from "./marketing-product-sitebar";
 export * from "./marketing-product-stored";
 export * from "./marketing-product-switch";
 export * from "./marketing-promises";
+export * from "./marketing-public";
 export * from "./marketing-public-figures";
+export * from "./marketing-public-known";
+export * from "./marketing-public-text";
 export * from "./marketing-reference-index";
 export * from "./marketing-registry";
 export * from "./marketing-rhythm";

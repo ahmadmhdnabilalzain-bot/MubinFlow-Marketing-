@@ -10,6 +10,7 @@ import path from 'node:path';
 import { judgeStep } from './lib/picture-judge.mjs';
 import { doneProblems } from './lib/step-loop.mjs';
 import { had, ruled } from './lib/had-testkit.mjs';
+import { withBasis } from './lib/judge-basis-testkit.mjs';
 
 const STEP = 'website-visuals';
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -32,8 +33,9 @@ async function road(stands, laterApproves) {
     orderFileVersion: 1 };
   const file = path.join(dir, 'order.json');
   fs.mkdirSync(path.join(dir, 'docs'));
-  fs.writeFileSync(file, JSON.stringify({ client: 'c', orderVersion: 1,
-    records: [made], signed: ['website-concept'] }));
+  fs.writeFileSync(file, JSON.stringify(withBasis(dir, {
+    client: 'c', orderVersion: 1,
+    records: [made], signed: ['website-concept'] })));
   const seen = { makes: 0, judged: 0, rules: 0, withheld: 0 };
   let approve = false;
   let pictures = 1;

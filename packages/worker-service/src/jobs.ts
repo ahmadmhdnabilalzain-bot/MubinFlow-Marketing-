@@ -5,7 +5,8 @@
 import { untilFree } from "../../../tools/lib/file-lock.mjs";
 import { delayMatter, wordsOf, delayed, delayHeld, delayPassed }
   from "./delay-lines";
-import { closeAnswered, dueAfter } from "./order-held";
+import { closeAnswered } from "./order-close";
+import { dueAfter } from "./order-held";
 import { randomUUID } from "node:crypto";
 import {
   changeMark, recordStops, restMinutes, talkAnswered, WEEK_AT,
@@ -37,7 +38,8 @@ import {
 import type { ServiceRecords } from "./records";
 import { rulesOf } from "./silence";
 import type { ServiceSettings } from "./settings";
-import type { JobPorts, JobResult, ServiceHost } from "./types";
+import type { HeldRow, JobPorts, JobResult, ServiceHost }
+  from "./types";
 
 /** One job's state for one client, as the console reads it. */
 export type JobState = {
@@ -63,6 +65,8 @@ export type JobRan = { job: string; slot: string;
 export type JobEnv = {
   host: ServiceHost; ports: JobPorts; records: ServiceRecords;
   settings: ServiceSettings; owner: string;
+  /** A client whose paid work reaches no machine yet (4cg). */
+  locked?: (client: string) => Promise<boolean>;
 };
 
 export const key = (client: string, slot: string) => `${client}/${slot}`;
@@ -102,8 +106,14 @@ async function attempt(e: JobEnv, row: JobRow, client: string,
   }
 }
 
-const failed = (x: unknown): JobResult => ({ ok: false, code: codeOf(x),
-  message: String((x as Error)?.message ?? x) });
+function failed(x: unknown): JobResult {
+  const message = String((x as Error)?.message ?? x);
+  // a held door is held wherever it is thrown; it carries its row
+  const held = (x as { held?: unknown } | undefined)?.held;
+  if (!held) return { ok: false, code: codeOf(x), message };
+  return { ok: false, code: "held", message,
+    held: typeof held === "object" ? [held as HeldRow] : [] };
+}
 
 async function pacingWatch(e: JobEnv, client: string, at: string,
   zone: string): Promise<JobResult> {
@@ -399,6 +409,7 @@ export async function runJobs(e: JobEnv, client: string, at: string):
 async function runRow(e: JobEnv, row: JobRow, client: string, at: string,
   zone: string, out: JobRan[]): Promise<void> {
   if (row.every === "order") {
+    if (await e.locked?.(client)) return;
     const run = row.id === "logo-order" ? logoJobs
       : row.id === "search-order" ? searchJobs
         : row.id === "social-order" ? socialOrderJobs

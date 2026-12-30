@@ -6,6 +6,7 @@
 // how the answer is handed back.
 import { chatTerms } from "./chat-terms";
 import { replyBox } from "./reply-tool";
+import { endFault } from "../../../tools/lib/seat-silence.mjs";
 import { fiveServicesRule } from "./five-services";
 import { z } from "zod";
 import {
@@ -18,6 +19,7 @@ import type {
 } from "@payroll/marketing/marketing";
 import { marketingDistinctFiles } from "@payroll/marketing/marketing";
 import { priced } from "./model-cost";
+import { longRead } from "./long-read";
 import { readAgentFile, type AgentFile } from "./definition";
 import {
   stagedChatRules, stagedReplyProps, stagedReviewRules, stagedSetData,
@@ -244,6 +246,9 @@ async function one<T>(cfg: IntakeAgentsConfig, stats: IntakeAgentStats,
   stats.maxCallMicros = Math.max(stats.maxCallMicros, end.costMicros);
   stats.perCall.push({ agent: id, costMicros: end.costMicros,
     turns: end.turns, ...end.usage });
+  // a seat not reached is thrown on with its mark: no failed try
+  const fault = reply.value() === undefined ? endFault(end) : null;
+  if (fault) throw fault;
   // words a check refused are not handed on
   if (reply.speaks && end.reason === "error") {
     stats.failed += 1;

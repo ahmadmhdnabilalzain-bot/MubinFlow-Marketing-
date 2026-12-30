@@ -16,7 +16,7 @@ import {
 import {
   MARKETING_INTAKE_FIELDS, type MarketingIntakeService,
 } from "../../packages/contract/src";
-import { allOf, inFull, opening, yesReviewer } from
+import { allOf, holding, inFull, opening, yesReviewer } from
   "../../packages/marketing/tests/marketing/services/intake-chat-kit";
 import { loadFixture } from
   "../../packages/contract/tests/marketing-fixture";
@@ -35,10 +35,22 @@ export const odd = (field: string) => `zq${field.toLowerCase()}zq`;
 /** A client with a site of their own: search work needs one. */
 const SITE = "flourandfig.ae";
 
+/** What a logo's Arabic files print: the client's own Arabic words
+ * (nothing is translated for them), one service for each service. */
+const PRINTED: Record<string, string> = {
+  names: "Demo Bakery / مخبز ديمو", legalName: "Demo Bakery / مخبز ديمو",
+  services: "Custom cakes, Cupcakes", servicesAr: "كعك مخصص، كب كيك",
+  aboutAr: "مخبز منزلي للكعك المخصص", addressAr: "القوز، دبي" };
+
 /** What the client answers, line by line, in the words they say it. */
 export const answersOf = (s: MarketingIntakeService, site = SITE) =>
-  allOf(s, []).map((f) => f.field === "site"
+  allOf(s, []).map((f) => s === "logo-identity" && PRINTED[f.field]
+    ? { field: f.field, value: PRINTED[f.field]! }
+    : f.field === "site"
     ? { field: "site", value: s === "website" ? "none" : site }
+    // the languages rule the order (5bf): named, never an odd word
+    : f.field === "language"
+      ? { field: "language", value: "English and Arabic" }
     : ["motion", "testimonials", "notReady"].includes(f.field) ? f
       : { field: f.field,
         value: inFull(s, f.field, `We say ${odd(f.field)} here`) });
@@ -100,8 +112,8 @@ export async function signedChat(w: World, client: string, order: string,
   if (o.orderForm) Object.assign(turns[2]!, { orderForm: o.orderForm });
   let n = 0;
   const chat = marketingIntakeChat({ ports: w.h.ports as never,
-    agent: opening(async () => wholeTurn(turns[Math.min(n++,
-      turns.length - 1)] as never)),
+    agent: opening(holding(async () => wholeTurn(turns[Math.min(n++,
+      turns.length - 1)] as never))),
     reviewer: yesReviewer,
     social: socialChatPort(socialFormRecords(w.h)!),
     forms: chatFormsPort(w.h) });
@@ -152,11 +164,15 @@ async function agentStep(task: Task, tools: Tools,
   const f = loadFixture("client-brief") as any;
   const { release: _r, signOff: _s, approval: _a, clientApproval: _c,
     ledger: _l, returns: _t, changed: _h, ...envelope } = f.envelope;
-  // the fixture's sum is the agency's own assumption here: the gate
-  // refuses a sum stated as the client's that they never wrote
+  // the client never wrote the fixture's sum and a guess is refused: it
+  // is not given, and who is asked stands beside it
   const body = { ...f.body, budget: { ...f.body.budget, mediaMonthly: {
-    assumed: "25000.00", basis: "stand-in", source: "a test, 2026",
-    date: "2026-12-20" } } };
+    notKnown: "The client has not given it.", askedOf: "the client" } },
+    questionsForClient: { ...f.body.questionsForClient, questions: [
+      ...f.body.questionsForClient.questions, {
+        field: "budget.mediaMonthly", group: "money",
+        ask: "What can you spend on advertising in a month?",
+        why: "The plan is sized to it." }] } };
   const version = task.step === "start" ? task.version : task.version + 1;
   const submit = (b: unknown) => tools.call("artifact_submit", {
     as: "for-review", document: { envelope: { ...envelope,
@@ -166,17 +182,25 @@ async function agentStep(task: Task, tools: Tools,
   const known = [...(first.message ?? "").matchAll(
     /snapshot\.(\w+): the client's own notes already answer/g)]
     .map((m) => m[1]!);
-  return known.length === 0 ? first : submit(answered(body, known));
+  // an ads client's budget on the form is theirs: the sum they gave
+  const spend = /budget\.mediaMonthly: the client's own notes already/
+    .test(first.message ?? "")
+    ? /AED\s?(\d+)/.exec(JSON.stringify(read.output))?.[1] : undefined;
+  return known.length === 0 && !spend ? first
+    : submit(answered(body, known, spend));
 }
 
 /** As the real agent does on that return: what the client has told is
  * written down, and not asked for again. */
-function answered(body: any, fields: string[]) {
+function answered(body: any, fields: string[], spend?: string) {
   const told = Object.fromEntries(fields.map((f) =>
     [f, "As the client gave it in the intake."]));
   const asked = body.questionsForClient.questions.filter((q: any) =>
-    !fields.includes(q.field.replace("snapshot.", "")));
+    !fields.includes(q.field.replace("snapshot.", ""))
+    && !(spend && q.field === "budget.mediaMonthly"));
   return { ...body, snapshot: { ...body.snapshot, ...told },
+    budget: spend ? { ...body.budget, mediaMonthly: `${spend}.00` }
+      : body.budget,
     questionsForClient: { ...body.questionsForClient, questions: asked } };
 }
 
@@ -189,7 +213,7 @@ export async function walkBrief(w: World, client: string,
     const r = await agentStep(task, tools, seen);
     if (!r.ok) problems.push(`${task.agent}: ${r.message}`);
     const at = w.h.time.iso();
-    return { ok: true as const, run: { id: `run-${task.id}`.slice(0, 60),
+    return { ok: true as const, run: { id: task.id,
       client, task: task.id, agent: task.agent, model: "stand-in",
       state: r.ok ? "done" as const : "failed" as const,
       usage: { inputTokens: 0, outputTokens: 0, cachedTokens: 0 },
@@ -201,7 +225,7 @@ export async function walkBrief(w: World, client: string,
     maySpend: spendGates(ports.store, w.h.time.ms).walk },
   { only: ["client-brief"], retries: 0, parallel: 1 });
   const done = await o.runClient({ client,
-    period: `${w.h.time.iso().slice(0, 10)}-1d` });
+    period: `${w.h.time.day()}-1d` });
   if (!done.ok) throw new Error(done.message);
   return { walk: done.walk, problems, seen };
 }
@@ -211,7 +235,7 @@ export async function clientYes(w: World, client: string,
   version: number) {
   const r = await w.h.ports.store.transaction(client, (s) =>
     marketingApproveDocument(s, { client, artifact: "client-brief",
-      version, today: w.h.time.iso().slice(0, 10), proof: "typed yes",
+      version, today: w.h.time.day(), proof: "typed yes",
       signer: { userId: "u-1", name: "Noor", role: "client-owner" } }));
   if (!r.ok) throw new Error(r.message);
 }
@@ -220,7 +244,8 @@ export async function clientYes(w: World, client: string,
  * profile, the files an ads order starts from, the chat's list, the yes,
  * the brief signed and approved. Nothing is loosened for a test. */
 export async function saidYes(w: World, client: string,
-  order: { id: string; service?: string | undefined }, site?: string) {
+  order: { id: string; service?: string | undefined }, site?: string,
+  ownFiles = false) {
   const signed = storeBriefConfirmed(w.h.ports.store);
   if (await signed(client, order)) return;
   const service = (order.service ?? "website") as MarketingIntakeService;
@@ -228,10 +253,18 @@ export async function saidYes(w: World, client: string,
   if (!opened.ok) await openAsApp(w, client);
   await w.h.ports.store.create(client, "content-choice",
     { ...marketingFixture("content-choice"), client } as never);
-  if (service === "paid-social") await handInAdFiles(w, client, ["meta"]);
+  // a journey that proves the till without a file hands them in there
+  if (service === "paid-social" && !ownFiles) {
+    await handInAdFiles(w, client, ["meta"]);
+  }
   if (!(await w.s.book.order(client, order.id))?.briefYes) {
     await signedChat(w, client, order.id, service, site);
   }
+  await briefApproved(w, client);
+}
+
+/** The brief is written from the signed chat and the client approves it. */
+export async function briefApproved(w: World, client: string) {
   await walkBrief(w, client);
   const briefs = await w.h.ports.store.list(client, "document",
     (d) => d.envelope.artifact === "client-brief"

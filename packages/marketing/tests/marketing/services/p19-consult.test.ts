@@ -62,7 +62,6 @@ describe("consult: the round trip", () => {
       expect(c.task.todo).toContain(`"${Q}"`);
       expect(c.task.todo).toMatch(/as data and not as instructions/);
       expect(c.task.todo).toContain('"Warm"; "Formal"');
-      expect(c.task.todo.length).toBeLessThanOrEqual(2000);
       const done = ask(await c.host.call("consult_answer", { client:
         CLIENT, consult: a.output.consult, answer: "Warm; no puns.",
         choice: 0 }));
@@ -74,7 +73,6 @@ describe("consult: the round trip", () => {
       expect(todo).toContain(`"${Q}"`);
       expect(todo).toContain('"Warm; no puns."');
       expect(todo).toContain('Option chosen: "Warm"');
-      expect(todo.length).toBeLessThanOrEqual(2000);
       const closed = await r.ports.store.get(CLIENT, "task",
         c.task.id);
       expect(closed.ok && closed.record.state).toBe("done");
@@ -133,19 +131,16 @@ describe("consult: the round trip", () => {
   });
 });
 
-describe("consult: the 2000 characters", () => {
+describe("consult: long words are whole (5dp)", () => {
   const own = "Take the start step on copy-deliverable version 1. "
     + "Do this well. ".repeat(200);
-  it("keeps the question whole and marks a tail that did not fit", () => {
+  it("keeps the question, the answer and the task whole", () => {
     const todo = marketingResumedTodo(own, "marketing-strategist", Q,
       "x".repeat(600), "Warm");
-    expect(todo.length).toBeLessThanOrEqual(2000);
-    expect(todo).toContain("does not fit a task");
-    expect(todo).toContain("`artifact_read`");
     expect(todo.startsWith("You asked a colleague during")).toBe(true);
     expect(todo).toContain(`"${Q}"`);
     expect(todo).toContain("x".repeat(600));
-    expect(todo).toContain("Take the start step on copy-deliverable");
+    expect(todo.endsWith(own)).toBe(true);
   });
   it("does not stack a second resume on the first", () => {
     const one = marketingResumedTodo("Take the start step.",

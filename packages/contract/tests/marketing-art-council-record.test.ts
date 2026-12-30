@@ -18,8 +18,6 @@ describe("council-record", () => {
     ["one model only", "body.members",
       members.map((m) => ({ ...m, model: "claude-sonnet-5-5" })),
       "body.members"],
-    ["a run over five minutes", "body.timing.seconds", 301,
-      "body.timing.seconds"],
     ["a third model claimed that is not there",
       "body.timing.thirdVendor", "different-vendor",
       "body.timing.thirdVendor"],
@@ -35,5 +33,9 @@ describe("council-record", () => {
       "envelope.builtFrom"],
   ] as [string, string, unknown, string][])("rejects %s", (_n, p, v, at) => {
     expect(path(p, v)).toBe(at);
+  });
+  // a council has no time limit (5dp): the record keeps a longer run
+  it("records a run longer than five minutes", () => {
+    expect(path("body.timing.seconds", 3_000)).toBe("");
   });
 });

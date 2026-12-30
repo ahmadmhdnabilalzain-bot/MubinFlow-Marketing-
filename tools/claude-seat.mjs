@@ -8,7 +8,7 @@
 //     --task t.md --out answer.md --job INT-w-arabic --step gate-x
 import 'tsx';
 import { LEAN } from "./lib/claude-spawn.mjs";
-import { runClaude, SILENT_EXIT } from "./lib/claude-run.mjs";
+import { ACCOUNT_EXIT, runClaude, SILENT_EXIT } from "./lib/claude-run.mjs";
 import { takenFrom } from "./lib/claude-pair.mjs";
 export { LEAN };
 import fs from "node:fs";
@@ -98,7 +98,10 @@ async function oneCall(a, { model, system, task, step, read }) {
   doorIn();
   const r = await withUsage({ actions: ACTIONS,
     job: a.job, step: step ?? a.step,
-    role: a.role ?? "arabic-editor", service: a.service }, () => gatedCommand({
+    role: a.role ?? "arabic-editor", service: a.service,
+    services: a.services?.split(","),
+    // the caller's word that no order stands, so no brief either
+    preBrief: a["no-order"] === "yes" || undefined }, () => gatedCommand({
     provider: "anthropic", model, query: task, answers,
     stepKind: step?.endsWith("-review") ? "review" : "make",
     // what the door packed decides it, so a run's budget is kept honest
@@ -145,8 +148,8 @@ function asked({ model, full, sent, step }) {
 async function generated(a, system, task, d = {}) {
   const cfg = loopConfig(d.root);
   // the work's own word ("support") is no service: the call names one
-  const service = a.service ?? process.env.MF_USAGE_SERVICE
-    ?? cfg.workServices?.[a.work];
+  const service = a.service ?? a.services?.split(",")[0]
+    ?? process.env.MF_USAGE_SERVICE ?? cfg.workServices?.[a.work];
   const r = await generateWith({ actions: ACTIONS,
     id: `${a.job}:${a.step}`, kind: "text",
     service, task }, (c) => oneCall(a, { ...c,
@@ -249,6 +252,7 @@ async function seat(a, d) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   main(process.argv.slice(2)).catch((e) => {
     console.error(e.message);
-    process.exit(isSilence(e) ? SILENT_EXIT : 1);
+    process.exit(isSilence(e) ? SILENT_EXIT
+      : e.account ? ACCOUNT_EXIT : 1);
   });
 }

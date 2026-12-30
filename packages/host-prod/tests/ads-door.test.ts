@@ -8,9 +8,12 @@ import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { useSpawn } from "../../../tools/lib/claude-spawn.mjs";
 import { fakeSeat } from "../../../tools/lib/door-ab-fake.mjs";
+import { isSilence } from "../../../tools/lib/seat-silence.mjs";
 import { bidderOf } from "../src/ads-bidder";
 import { adsMaker, panelReadOver } from "../src/ads-maker";
 import { askOf, decideOf, readerOf } from "../src/model-ask";
+import { marketingRuling } from "@payroll/contract/ruling";
+import runtime from "../../../org/runtime.json";
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), "ads-door-"));
 const env = { MF_JOBS_ROOT: root };
@@ -22,13 +25,16 @@ beforeAll(() => useSpawn(fakeSeat(() => { calls += 1;
 afterAll(() => useSpawn(null));
 
 type Line = { role?: string; model?: string; agent?: string;
-  packs?: { id: string }[];
-  pool?: { guides?: { opened?: { file: string }[] } } };
+  rules?: { services: string[]; modules: { id: string }[] } };
+/** The calls that carry the ledger's rules: no page of the old pool is
+ * read (5dt). */
 const usage = (job: string): Line[] => fs.readFileSync(path.join(root,
   "internal", job, "usage.jsonl"), "utf8").trim().split("\n")
-  .map((l) => JSON.parse(l) as Line).filter((l) => l.packs);
-const opened = (l: Line) => (l.pool?.guides?.opened ?? [])
-  .map((g) => g.file);
+  .map((l) => JSON.parse(l) as Line).filter((l) => l.rules);
+const ruled = (l: Line) => {
+  expect(l.rules!.services).toContain("social-campaigns");
+  expect(l.rules!.modules.length).toBeGreaterThan(0);
+};
 
 const form = { order: "o1", client: "c", goal: "visits",
   emirates: ["dubai"], languages: ["english"], accounts: {} } as never;
@@ -36,7 +42,7 @@ const line = { platform: "youtube", adAccountId: "a", dailyAed: 19,
   days: 30, totalAed: 570 } as const;
 
 describe("the ads seats at the knowledge door", () => {
-  it("asks the ads specialist once, from its bidding pages", async () => {
+  it("asks the ads specialist once, with the ads service's rules", async () => {
     calls = 0;
     const decide = await decideOf(env, { job: "INT-door-bid", capEnv: "X",
       service: "paid-social", decision: "click-cap" });
@@ -45,15 +51,18 @@ describe("the ads seats at the knowledge door", () => {
     expect(calls).toBe(1);
     const got = usage("INT-door-bid").at(-1)!;
     expect(got.agent).toBe("ppc-specialist");
-    expect(got.packs!.map((p) => p.id)).toContain("ppc-specialist");
-    expect(opened(got)).toEqual(expect.arrayContaining([
-      "skills/ppc-specialist/frameworks/bidding.md",
-      "skills/ppc-specialist/playbooks/small-budget.md"]));
-    expect(opened(got).filter((f) => f.includes("skills/copywriter")))
-      .toEqual([]);
+    ruled(got);
     expect(got.model).toBe("claude-sonnet-5-6");
   }, 120_000);
-  it("has the copywriter write, with the copywriter's pages", async () => {
+  it("sends a manager's ruling on the ruling model", async () => {
+    const decide = await decideOf(env, { job: "INT-door-ruled", capEnv: "X",
+      service: "paid-social", decision: "click-cap" });
+    await marketingRuling(() =>
+      bidderOf(decide, async () => form)("c", "o1", line))();
+    expect(usage("INT-door-ruled").at(-1)!.model)
+      .toBe(runtime.rulingModel);
+  }, 120_000);
+  it("has the copywriter write, with the ads service's rules", async () => {
     const ask = await askOf(env, { job: "INT-door-copy", capEnv: "X",
       service: "paid-social" });
     const make = adsMaker({ ask, form: async () => form,
@@ -64,9 +73,7 @@ describe("the ads seats at the knowledge door", () => {
       .rejects.toThrow(/review held/);
     const got = usage("INT-door-copy")[0]!;
     expect(got.agent).toBe("copywriter");
-    expect(got.packs!.map((p) => p.id)).toContain("copywriter");
-    expect(opened(got)).toContain(
-      "skills/copywriter/playbooks/paid-ad-copy.md");
+    ruled(got);
   }, 120_000);
   it("reads on the reader's own model from the roster", async () => {
     const read = await readerOf(env, { job: "INT-door-seat", capEnv: "X",
@@ -111,6 +118,22 @@ describe("a click cap ruled on", () => {
     "Set it lower: the budget is small.");
     expect(task).toContain("Set it lower: the budget is small.");
     expect(task).toContain("AED 3, because: busy season");
+  });
+});
+
+describe("a click cap with no answer", () => {
+  const read = async () => ({ goal: "visits", emirates: ["dubai"],
+    languages: ["english"] }) as never;
+  const line = { platform: "youtube", dailyAed: 19, days: 30 } as never;
+  const failed = (bid: ReturnType<typeof bidderOf>) =>
+    bid("c", "o1", line).then(() => null, (e: unknown) => e);
+  it("is a silence where no model door is joined", async () => {
+    expect(isSilence(await failed(bidderOf(null, read)))).toBe(true);
+  });
+  it("is not where the answer cannot be read", async () => {
+    const e = await failed(bidderOf(async () => "no idea", read));
+    expect(e).toBeInstanceOf(Error);
+    expect(isSilence(e)).toBe(false);
   });
 });
 

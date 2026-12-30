@@ -2,6 +2,7 @@
 // event opens the order and issues its invoice; a failed one holds
 // spending work and tells the client. The same event twice does
 // nothing the second time; a forged one does nothing at all.
+import { marketingClientLine } from "@payroll/contract";
 import type { Book, Order } from "./book";
 import { holding, isCurrent, NO_SERVICE, openPages, pageDiffers,
   secondsOf, twice, type Owed } from "./held";
@@ -179,8 +180,9 @@ export async function finishPaid(d: CallbackDeps, client: string,
 const paid = (o: Order, at: string, invoice?: PayEvent["invoice"]):
   Order => ({ ...o, state: "paid", paidAt: at,
   ...(invoice ? { providerInvoice: invoice } : {}),
-  notices: [...o.notices, { kind: "paid", at,
-    text: "Payment received. Your work has opened." }] });
+  // money in: the lines that said no work had started are not kept
+  notices: [...o.notices.filter((n) => n.kind === "paid"), { kind: "paid",
+    at, text: "Payment received. Your work has opened." }] });
 
 /** A declined card leaves its page open (`card-declined`); a page
  * that failed or ran out is over (`payment-failed`). */

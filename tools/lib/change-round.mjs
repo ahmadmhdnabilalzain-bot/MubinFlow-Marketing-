@@ -9,6 +9,7 @@ import { oneBuild } from './site-build/swap.mjs';
 import { jobDir, USAGE_FILE } from './usage.mjs';
 import { isOutage, mayHaveBilled } from './picture-outage.mjs';
 import { repair, REPAIRS } from './build-match-step.mjs';
+import { noTry } from './seat-silence.mjs';
 import { buildRecordOf } from './build-folder.mjs';
 import { checkRound } from './adjust-check.mjs';
 import { closeGateRow, gateRow } from './gate-row.mjs';
@@ -113,8 +114,13 @@ async function make(c, w, cr, request) {
       jobNumber: c.jobNumber }, noteOf(request, talk), talk?.stands === false);
     if (made.ok) return made;
     failed = { why: made.message, code: made.code };
-  } catch (e) { failed = { why: e.message }; }
-  if (noneSince(c, notes) && unsent(String(failed.why), failed.code)) {
+  } catch (e) {
+    // a silent seat, a refused key or a held door is no try, whatever
+    // it left filed
+    failed = { why: e.message, free: noTry(e) };
+  }
+  if (failed.free || (noneSince(c, notes)
+    && unsent(String(failed.why), failed.code))) {
     cr.makes -= 1;
     save(c, { makes: cr.makes });
   }

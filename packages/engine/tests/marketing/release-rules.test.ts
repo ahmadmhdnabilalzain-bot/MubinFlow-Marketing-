@@ -4,7 +4,8 @@ import type { MarketingNeverId } from "@payroll/contract";
 import { marketingDecideAction } from "../../src/marketing/release";
 import type { MarketingActionDecision } from "../../src/marketing/release";
 import {
-  classBy, classes, codeOf, record, request, TODAY, usage,
+  classBy, classes, codeOf, paidByPerson as paid, record, request,
+  TODAY, usage,
 } from "./outward-kit";
 import type { Class } from "./outward-kit";
 
@@ -16,8 +17,6 @@ const persons = (d: MarketingActionDecision) =>
   d.ok ? [] : d.persons;
 const pub = () => classBy((c) => c.kind === "public"
   && c.level2 === "standing" && !/reply/.test(c.id));
-const paid = () => classBy((c) => c.kind === "paid"
-  && c.level2 === "standing" && c.owner !== "all");
 const reply = () => classBy((c) => /reply/.test(c.id)
   && c.level2 === "standing");
 
@@ -145,7 +144,7 @@ describe("the attention hold", () => {
 });
 
 describe("the unenforced total", () => {
-  it("asks a person for a paid standing action", () => {
+  it("asks the client for a paid action", () => {
     const c = paid();
     for (const totalEnforced of [false, undefined]) {
       expect(codeOf(decide(c, { totalEnforced })))
@@ -188,7 +187,7 @@ describe("platform and item of the record", () => {
 });
 
 describe("limits and usage", () => {
-  const c = paid();
+  const c = pub();
   const rec = record(c);
   const go = (u: object, amount = "50.00", r = rec) => codeOf(decide(c,
     { record: r, amount, usage: usage(r, u) }));
@@ -207,10 +206,6 @@ describe("limits and usage", () => {
       { day: TODAY, count }, { day: "2026-12-19", count: 9 }] });
     expect(go(day(1), "10.00", r)).toBe("ok");
     expect(go(day(2), "10.00", r)).toBe("daily-limit");
-  });
-  it("refuses a paid class with no budget limit", () => {
-    const r = record(c, { limits: { perActionCap: "100.00" } });
-    expect(go({}, "10.00", r)).toBe("no-budget-limit");
   });
   it("refuses missing, foreign and stale usage", () => {
     const base = request(c);

@@ -69,8 +69,11 @@ describe("tool host: artifact_submit", () => {
     const r = await m2aRig();
     const { host } = await runFor(r, producerOf("work-request"), "start",
       "work-request", 1, { key: "k1" });
-    const a = ASK(await host.call("artifact_submit",
-      submission("work-request", 1, "draft")));
+    const given = submission("work-request", 1, "draft");
+    // the version the client said yes to
+    given.document.envelope.builtFrom = [{ artifact: "client-brief",
+      version: 1 }] as never;
+    const a = ASK(await host.call("artifact_submit", given));
     expect(a.ok).toBe(true);
     expect(a.output.status).toBe("draft");
   });

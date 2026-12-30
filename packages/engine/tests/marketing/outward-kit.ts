@@ -34,6 +34,14 @@ export function classBy(pred: (c: Class) => boolean): Class {
   return c;
 }
 
+/** A public class that a standing release covers, not a reply. */
+export const publicStanding = () => classBy((c) => c.kind === "public"
+  && c.level2 === "standing" && !/reply/.test(c.id));
+
+/** A paid class: money, so a person releases it at every level. */
+export const paidByPerson = () => classBy((c) => c.kind === "paid"
+  && c.level2 === "person" && c.owner !== "all");
+
 /** A well-formed id, numbered. */
 export const uid = (n: number) =>
   `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
@@ -43,7 +51,7 @@ export const kindOwner = (c: Class) => MARKETING_STANDING_RELEASES
 export const agentOf = (c: Class) =>
   (c.owner === "all" ? "copywriter" : c.owner) as MarketingAgentId;
 
-const PLATFORM_WORDS = ["platforms", "channels"];
+const PLATFORM_WORDS = ["platforms"];
 
 /** A valid record of a standing kind, with changes. */
 export function recordOf(kindId: string | null, over: object = {}):

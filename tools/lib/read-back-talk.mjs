@@ -3,6 +3,7 @@
 // or says why not and gets it again. The page goes nowhere until the
 // account manager has confirmed it, or the manager above both has ruled
 // and both have it.
+import { madeOf } from './strict-answer.mjs';
 import { atHome } from './talk-home.mjs';
 import { onNewWork } from './talk-ruling.mjs';
 import { dataOf, modelOfSeat, ruleAndHave, seatTalk }
@@ -17,12 +18,8 @@ const sayOf = (deps) => async (seat, system, task) =>
   (await deps.ask({ channel: 'read-back', actions: ['client-message'], seat,
     system, task, model: modelOfSeat(seat) })).text;
 
-const parse = (text) => {
-  try {
-    const m = /\{[\s\S]*\}/.exec(String(text));
-    return m ? JSON.parse(m[0]) : undefined;
-  } catch { return undefined; }
-};
+// the page is made; the account manager's take of it is the verdict
+const parse = (text) => madeOf(String(text)) ?? undefined;
 
 const askedAgain = (task, why) => (why ? `${task}\n${dataOf({
   theAccountManagerSays: why })}` : task);

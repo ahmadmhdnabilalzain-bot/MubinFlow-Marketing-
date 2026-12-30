@@ -21,7 +21,8 @@ test('4vc: every workServices value is a service in the pool map', () => {
 
 test('4vc: the work names map to their services', () => {
   const w = json('org/gen-loop.json').workServices;
-  assert.equal(w.reply, 'website');
+  // a reply names its own services (30 December): no one word does it
+  assert.equal(w.reply, undefined);
   assert.equal(w['logo-making'], 'logo-and-identity');
   assert.equal(w['logo-brief'], 'logo-and-identity');
   for (const k of ['picture-making', 'social-post', 'caption']) {

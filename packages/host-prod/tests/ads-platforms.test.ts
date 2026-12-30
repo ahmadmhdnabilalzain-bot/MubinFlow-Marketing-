@@ -55,11 +55,10 @@ describe("Pinterest ads are gone and stay gone", () => {
   });
   it("is named in no ads file", () => {
     const at = (p: string) => new URL(`../../${p}`, import.meta.url);
-    const files = ["host-prod/src", "worker-service/src",
-      "connect-pinterest/src"].flatMap((dir) => readdirSync(at(dir))
+    const files = ["host-prod/src", "worker-service/src"]
+      .flatMap((dir) => readdirSync(at(dir))
       .filter((f) => /^ads-.*\.ts$/.test(f)).map((f) => `${dir}/${f}`));
     expect(files.length).toBeGreaterThan(20);
-    expect(files.filter((f) => f.startsWith("connect-pinterest"))).toEqual([]);
     expect(files.filter((f) => /pinterest/i.test(readFileSync(at(f),
       "utf8")))).toEqual([]);
   });

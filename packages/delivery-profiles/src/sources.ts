@@ -100,9 +100,6 @@ export const SOURCES: Record<string, Source> = {
   "threads-posts": row("Threads posts: media specifications",
     "https://developers.facebook.com/documentation/threads/posts",
     "platform", "2026-12-10"),
-  "pin-specs": row("Review Pin specs",
-    "https://help.pinterest.com/en/article/review-pin-specs",
-    "platform", "2026-12-10"),
   "reddit-ad-types": row("Ad types and creative specs, Reddit for "
     + "Business", "https://www.business.reddit.com/advertise/ad-types",
     "platform", "2026-12-25"),

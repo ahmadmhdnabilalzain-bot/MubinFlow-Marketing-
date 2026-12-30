@@ -121,7 +121,8 @@ describe("an edited script is re-checked before it is approved", () => {
       expect(m.en).toMatch(/did not pass our checks/);
       expect(m.en).toMatch(/it names a price/);
       // left alone, the original script is what is made
-      r.hours(47); await r.tick();
+      r.hours(24); await r.tick(); // the reminder
+      r.hours(23); await r.tick();
       expect(r.calls.videoScripts["p10"]).toBe("Script p10");
       expect(r.calls.prompts.join(" ")).not.toMatch(/price/i);
     });
@@ -225,7 +226,8 @@ describe("the month is still shown for review, as today", () => {
   it("shown whole once every video has passed", async () => {
     const r = rig();
     await r.tick();
-    r.hours(48); await r.tick(); // silence approves; videos made
+    r.hours(25); await r.tick(); // the reminder
+    r.hours(23); await r.tick(); // silence approves; videos made
     const st = (await r.state())!;
     expect(st.pieces.every((p) => p.status === "waiting")).toBe(true);
     const mail = (await r.msgs()).filter((x) => x.kind === "preview");

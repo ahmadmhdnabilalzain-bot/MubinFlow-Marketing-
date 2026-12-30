@@ -42,6 +42,9 @@ describe("the till and our connections", () => {
     const { h, forms } = await world(true);
     await forms.save(CLIENT, "o-1", fields(["snapchat"]));
     await giveWebsite(h, CLIENT);
+    // the rig's time, never the machine's own
+    const intake = await h.ports.store.get(CLIENT, "intake", CLIENT);
+    expect(intake.ok && intake.record.submittedAt).toBe(h.time.iso());
     expect(await adsFormGate(h).readyToPay(CLIENT, ORDER))
       .toContain("Snapchat needs an upright 9:16");
     await giveAdFiles(h, CLIENT);

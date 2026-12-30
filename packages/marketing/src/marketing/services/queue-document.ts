@@ -5,7 +5,7 @@ import type {
   MarketingSigner, MarketingStandingRelease, MarketingVisualEvidence,
 } from "@payroll/contract";
 import {
-  marketingApplyMove, marketingLifecycleRow, marketingScreenOf,
+  marketingApplyMove, marketingLifecycleRow,
   marketingStandingCovers,
   type MarketingMove,
 } from "@payroll/engine/marketing";

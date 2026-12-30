@@ -56,7 +56,7 @@ async function symbolsOf(root: string, dir: string) {
   const ask = async (c: { step: string; task: string; model: string }) => {
     fs.appendFileSync(path.join(jobDir, "usage.jsonl"), `${JSON.stringify({
       outcome: "ok", delivered: true, step: `logo-symbol-${c.step}`,
-      pool: { segments: [{ id: "x" }] }, callId: `call-${c.step}` })}\n`);
+      rules: { version: "stand-in" }, callId: `call-${c.step}` })}\n`);
     const carried = (c as { carried?: unknown }).carried;
     const text = c.step === "review" && carried ? JSON.stringify({
       ...JSON.parse((await emptyReview(c)).text), followed: JSON.parse(

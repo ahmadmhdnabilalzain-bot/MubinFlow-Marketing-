@@ -115,6 +115,7 @@ function build(client: string, slot: Slot, cal: Doc, parts: Parts,
   const refs = [cal, ...parts.refs].map((d) => ({
     artifact: d.envelope.artifact, version: d.envelope.version }));
   const post = { id, client, platform: slot.platform, kind: parts.kind,
+    ...(cal.jobNumber ? { jobNumber: cal.jobNumber } : {}),
     builtFrom: refs, media: parts.media,
     ...(parts.words ? { words: parts.words } : {}), dueAt: gulf(slot.slot),
     ...(parts.rateClass ? { rateClass: parts.rateClass } : {}),
@@ -123,8 +124,10 @@ function build(client: string, slot: Slot, cal: Doc, parts: Parts,
     state: "ready", platformFields: {} } as unknown as MarketingPost;
   const { state: _s, ...body } = post;
   const due = post.dueAt;
+  const job = [...parts.refs, cal].find((d) => d.jobNumber)?.jobNumber;
   return { post, action: { id: marketingKeyedId("action", client, CLASS, id,
     slot.platform, due, version), client, classId: CLASS,
+  ...(job ? { jobNumber: job } : {}),
   agent: "social-media-manager", payload: { type: "post", ref: id,
     hash: marketingPayloadHash("post", body as never) },
   platform: slot.platform,

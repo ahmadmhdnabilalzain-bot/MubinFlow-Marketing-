@@ -37,11 +37,14 @@ export async function marketingPositionOf(
   const { client: c, period } = d.value;
   const { store } = p;
   const mine = <T extends { period: string }>(r: T) => r.period === period;
-  const [orders, tops, charges, pieces, sets, jobs, costs] =
-    await Promise.all([marketingPaidOrders(store, c, { period }),
-      store.list(c, "top-up", mine), store.list(c, "charge"),
-      store.list(c, "piece", mine), store.list(c, "piece-settlement", mine),
-      store.list(c, "media-job"), store.list(c, "cost-entry", mine)]);
+  // the async read is last: a store that throws at once must not leave
+  // it rejecting with no one waiting
+  const [tops, charges, pieces, sets, jobs, costs, orders] =
+    await Promise.all([store.list(c, "top-up", mine),
+      store.list(c, "charge"), store.list(c, "piece", mine),
+      store.list(c, "piece-settlement", mine), store.list(c, "media-job"),
+      store.list(c, "cost-entry", mine),
+      marketingPaidOrders(store, c, { period })]);
   if (orders === null || !tops.ok || !charges.ok || !pieces.ok || !sets.ok
     || !jobs.ok || !costs.ok) {
     return marketingRefuse("store-failed", "cannot read");

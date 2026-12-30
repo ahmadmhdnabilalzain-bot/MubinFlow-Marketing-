@@ -47,7 +47,9 @@ export async function intakeRound(r: Rig, enough: boolean, n: number,
   const j = await marketingIntakeJudged(r.ports.store, { ...c, enough,
     made: `I named the audience, version ${n}.`,
     words: enough ? "The audience is named now." : "Still no audience.",
-    gaps: enough ? [] : ["no audience is named"] }, ruler);
+    gaps: enough ? [] : ["no audience is named"],
+    draft: "the draft brief", form: ["The client typed: families"] },
+  ruler);
   return { ...j, open };
 }
 export async function intakeTalk(r: Rig) {

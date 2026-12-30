@@ -8,19 +8,19 @@ import { readBuildFilesOf } from "@payroll/marketing-site-deploy";
 import type { WebsiteOrderPorts } from "@payroll/marketing-worker-service";
 import { marketingRecordAsset } from "@payroll/marketing/marketing";
 import type { ProdHost } from "./build";
-import { eachClient } from "./each-client";
 import { heldRow, rowOver } from "./held-row";
 import { releaseHeld, tellHeld } from "./release-hold";
 import { websiteOrders, type OrderDeps, writeAtomic } from "./runner-orders";
-import { underOrderFile } from "./order-file-lock";
+import { eachFreeClient, ifOrderFileFree } from "./order-file-lock";
 import { fileSiteAssets } from "./site-assets";
 import { publishSite } from "./site-publish";
+import { publicOf } from "./public-door";
 import { linkCommerce } from "./commerce-site";
 import { receiveSite } from "./form-receiver";
 
 export type Deliver = (i: { client: string; job: string; version: number;
   name: string; files: { path: string; bytes: Uint8Array }[] }) =>
-  Promise<{ ok: boolean; message?: string }>;
+  Promise<{ ok: boolean; message?: string; code?: string }>;
 
 type Made = { artifact?: string; loop?: { job?: string;
   render?: { model?: string; route?: string } } };
@@ -48,10 +48,11 @@ async function fileHeroAsset(h: ProdHost, client: string, job: string,
 }
 
 /** The order file says the files are with the client, so the order is
- * done: we never host or launch a client's site. */
+ * done: we never host or launch a client's site. A file a step holds is
+ * left as it is, and marked at a later pass. */
 export function markDelivered(h: ProdHost, client: string, file: string,
-  at: string): Promise<void> {
-  return underOrderFile(h.db, client, () => {
+  at: string): Promise<unknown> {
+  return ifOrderFileFree(h.db, client, async () => {
     const order = JSON.parse(fs.readFileSync(file, "utf8")) as object;
     writeAtomic(file, `${JSON.stringify({ ...order,
       delivered: { at } }, null, 2)}\n`);
@@ -74,7 +75,8 @@ async function deliverOne(h: ProdHost, d: Due, c: string, id: string,
   const job = d.tools.jobNumberOf(file, id);
   const served = path.join(d.builds, job.toLowerCase());
   if (d.builds && !fs.existsSync(served)) {
-    publishSite(d.builds, job, path.dirname(file));
+    publishSite(d.builds, job, path.dirname(file),
+      await publicOf(h.ports.store, c));
   }
   const built = builtFiles(d.builds, job);
   // the whole folder goes in the zip: pictures and styles too
@@ -83,6 +85,8 @@ async function deliverOne(h: ProdHost, d: Due, c: string, id: string,
   const seen = await h.db.query("select 1 from host_kv where area = "
     + "'runner-done' and key = $1", [key]);
   if (seen.rows.length > 0) {
+    // it went out: the order still waits to say so
+    await markDelivered(h, c, file, h.time.iso());
     await rowOver(h, c, `zip-refused ${job}`, "the zip went out");
     return null;
   }
@@ -110,6 +114,11 @@ async function deliverOne(h: ProdHost, d: Due, c: string, id: string,
   if (!sent.ok) return refused(sent.message);
   const r = await d.deliver({ client: c, job, version: 1,
     name: `${c}-site`, files: sent.files });
+  // no address yet: that wait is the client's, never a team row
+  if (!r.ok && r.code === "origin-unknown") {
+    await rowOver(h, c, `zip-refused ${job}`, "the address is the client's");
+    return null;
+  }
   if (!r.ok) return refused(r.message ?? "the delivery was refused");
   await h.db.query("insert into host_kv values ('runner-done', $1, "
     + "'1', $2) on conflict (area, key) do nothing", [key, h.time.iso()]);
@@ -124,7 +133,7 @@ export async function deliverDue(h: ProdHost, d: Due):
 Promise<string[]> {
   const out: string[] = [];
   const all = await h.ports.store.operatorViewClientIds();
-  await eachClient(all.ok ? all.clients : [], async (c) => {
+  await eachFreeClient(h.db, all.ok ? all.clients : [], async (c) => {
     const port = websiteOrders(h, d);
     for (const id of await port.orders(c)) {
       try {

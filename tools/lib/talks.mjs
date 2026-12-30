@@ -41,6 +41,7 @@ import { spokenOf, unsaid } from './said-words.mjs';
 import { carryOut, confirmHad, failedTries, ruling, silentHeld }
   from './talk-ruling.mjs';
 import { due, woken } from './talk-due.mjs';
+import { rulerAsks } from './talk-manager.mjs';
 import { ruledText, unasked, unlifted, unsettled, waits, replaced,
   stillHolds } from './talk-state.mjs';
 
@@ -76,6 +77,11 @@ export const FULL = 'Give everything the other needs to do the work: each '
 
 export { unsettled };
 
+/** Who was asked to rule and gave none, where that is what holds it. */
+const noRuling = (t) => (t.ruler && rulerAsks(t) > 0
+  && !t.turns.some((x) => x.kind === 'ruling')
+  ? ` (${t.ruler} was asked to rule and gave none)` : '');
+
 const heldBy = (t) => {
   // another build is on its way through: that is what is waited for
   if (unlifted(t) && t.judging) return 'waiting: a new build is being judged';
@@ -83,7 +89,7 @@ const heldBy = (t) => {
   if (unasked(t)) return 'ruled "stands", not yet looked at';
   if (!waits(t)) {
     const why = silentHeld(t) ? ` (${t.turns.findLast((x) => x.refusal)
-      .text})` : '';
+      .text})` : noRuling(t);
     return `${t.state}, not confirmed${why}`;
   }
   if (onFile(t)) return `held: ${fileSaid(t)}`;
@@ -127,10 +133,12 @@ export function talksAt(file) {
 
 /** What every seat shown a ruling is asked, after the ruling. */
 export const HAVE_ASK = 'Reply with one JSON object only: {"confirmed": '
-  + 'true or false, "words": "what you now do, or your question about the '
-  + 'ruling"}. The ruling stands; you do not refuse it. "confirmed": false '
-  + 'means it is not clear to you yet: put your question in "words", and the '
-  + `manager answers it. ${FULL}`;
+  + 'true or false, "words": "exactly what you will change and how, in your '
+  + 'own words, or your question about the ruling"}. Ask yourself: can you '
+  + 'do this without guessing? The ruling stands; you do not refuse it. '
+  + '"confirmed": true only if you can. "confirmed": false means the ruling '
+  + 'does not tell you: put your question in "words", and the manager '
+  + `answers it in full. ${FULL}`;
 /** What the manager above both is asked, after what was said. */
 export const RULE_ASK = 'Reply with one JSON object only: {"stands": true or '
   + 'false, "words": "your ruling; where it does not stand, what the maker '

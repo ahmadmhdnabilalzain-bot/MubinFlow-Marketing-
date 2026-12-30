@@ -1,6 +1,8 @@
 // A card prompt the second reading refused twice, released on the team's
 // row, on the real runner and port: the writer is asked anew and the
 // picture bought; words that are no go-on buy nothing. Stand-ins only.
+import { briefOnFile, KIT_ORDER, orderOnFile }
+  from "./brief-on-file";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -48,9 +50,11 @@ async function rig() {
     client: "operator-own", n: 12, owner: C, at: h.time.iso() } as never);
   await h.ports.store.create(C, "client-file", { client: C,
     number: "C-0012", strict: false, createdAt: h.time.iso() } as never);
+  await orderOnFile(h.ports.store as never, C);
   await marketingOpenJob({ store: h.ports.store, now: h.time.iso } as never,
-    { client: C, kind: "website", title: "Site",
+    { client: C, kind: "website", title: "Site", order: KIT_ORDER,
       by: { kind: "agent", id: "creative-director" } });
+  await briefOnFile(h.ports.store as never, C, job);
   const order = { files: (c: string) => (c === C ? { [job]: file } : {}),
     tools: { port: websiteOrderPort, picks: () => null, jobNumberOf,
       flow: { main: async () => {} } },

@@ -305,7 +305,7 @@ describe("every platform the rivals list, on the client's own accounts",
     const NAMES: [string, string][] = [["instagram", "instagram"],
       ["facebook", "facebook"], ["tiktok", "tiktok"],
       ["linkedin", "linkedin"], ["youtube", "youtube"],
-      ["pinterest", "pinterest"], ["x", "twitter"],
+      ["x", "twitter"],
       ["google-business-profile", "googlebusiness"]];
     it("posts one piece to each, by Zernio's own name, never to ours",
       async () => {

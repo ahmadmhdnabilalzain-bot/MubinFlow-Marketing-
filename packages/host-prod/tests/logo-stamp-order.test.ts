@@ -27,7 +27,7 @@ const ANSWERS: Record<string, string> = {
   goal: "Look warm and premium.", whyUs: "Slow-roasted beans.",
   feel: "Warm, hand-made.", names: "Zaytoon Cafe / مقهى زيتون",
   usages: "cards, stamp",
-  pieces: "cards, stamp", language: "both English and Arabic",
+  pieces: "cards, stamp", language: "english, arabic",
   approver: "Salma only, within a day", files: "print and screen",
   launch: "1 February",
   legalName: "Zaytoon Cafe LLC / مقهى زيتون ذ.م.م",
@@ -170,7 +170,7 @@ describe("before payment", () => {
         .toContain("has not stated");
     });
 
-  it.each([["language", "Arabic only"], ["names", "مقهى زيتون"]])(
+  it.each([["language", "arabic"], ["names", "مقهى زيتون"]])(
     "holds an Arabic-only logo (%s)", async (field, value) => {
       const { held, yes } = await intake({ [field]: value });
       expect(held).toContain("name in English");
@@ -211,7 +211,7 @@ describe("the Arabic lines, before payment", () => {
   });
 
   it("asks nothing Arabic of an English order", async () => {
-    const { yes } = await intake({ language: "English only, no Arabic",
+    const { yes } = await intake({ language: "english",
       aboutAr: "", servicesAr: "", addressAr: "", authorityAr: "" });
     expect(yes.ok, JSON.stringify(yes)).toBe(true);
   });
@@ -271,8 +271,10 @@ describe("what the approved list may promise", () => {
   });
 
   it.each(["ثنائي اللغة", "العربية والإنكليزية"])(
-    "reads %s as both languages", async (language) => {
-      const { state, yes } = await intake({ language, stampYes: "yes" });
+    "reads %s as both languages", async (said) => {
+      expect(languagesAsked(said)).toEqual(["en", "ar"]);
+      // the line itself takes the names the agent records for it (5dq)
+      const { state, yes } = await intake({ stampYes: "yes" });
       expect(yes.ok, JSON.stringify(yes)).toBe(true);
       expect(state.deliverables?.list).toContain(WORDS);
     });

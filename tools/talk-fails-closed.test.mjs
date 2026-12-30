@@ -76,7 +76,7 @@ function calls() {
   const out = [];
   for (const file of sources(path.join(ROOT, 'tools'))) {
     const text = fs.readFileSync(file, 'utf8');
-    if (!/\breceived\b[^\n]*talk-seat\.mjs/.test(text)) continue;
+    if (!/\breceived\b[^;]*talk-seat\.mjs/.test(text)) continue;
     each(treeOf(text, file), (n, up) => {
       if (n.type !== 'CallExpression' || n.callee.name !== 'received') return;
       out.push({ at: `${path.relative(ROOT, file)}:${n.loc.start.line}`,

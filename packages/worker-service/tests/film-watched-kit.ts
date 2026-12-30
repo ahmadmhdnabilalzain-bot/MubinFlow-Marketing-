@@ -1,5 +1,7 @@
 // The real store, silence sweep and sender, with one service-made reel:
 // released calendar, film and copy, and a final nobody has judged.
+import { createCited }
+  from "../../marketing/tests/marketing/services/inputs-kit";
 import {
   MarketingAnalysis, MarketingViewerQuestionId,
 } from "@payroll/contract";
@@ -47,8 +49,9 @@ export async function filmWorld(set = false) {
   const put = async (name: string, more: object, key?: string,
     body?: object) => {
     const d: any = document(name, client, more);
-    const w = await s.create(client, "document", { ...d, period: PERIOD,
-      ...(key ? { key } : {}), body: { ...d.body, ...body } });
+    const w = await createCited(s, client,
+      { ...d, period: PERIOD,
+      ...(key ? { key } : {}), body: { ...d.body, ...body } } as never);
     if (!w.ok) throw new Error(`${name}: ${w.message}`);
   };
   const signed = { status: "released", clientApproval: {

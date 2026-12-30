@@ -93,7 +93,7 @@ export interface ScheduleDoors {
 /** The platforms the gate knows by our name. */
 const PLATFORMS = new Set(["instagram", "facebook", "threads", "tiktok",
   "youtube", "snapchat", "google-business-profile", "linkedin", "x",
-  "pinterest", "whatsapp-channel"]);
+  "whatsapp-channel"]);
 const TYPES: Record<string, string> = { jpg: "image/jpeg",
   jpeg: "image/jpeg", png: "image/png", webp: "image/webp",
   gif: "image/gif", mp4: "video/mp4", mov: "video/quicktime",

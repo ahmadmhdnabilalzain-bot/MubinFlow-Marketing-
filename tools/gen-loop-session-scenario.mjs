@@ -9,6 +9,7 @@
 // tool; (B) with the hold flipped in a test config only, draft, Opus
 // review, adjust, and one filing of the adjusted artefact.
 //   node --import tsx tools/gen-loop-session-scenario.mjs
+import { jobHome } from "./lib/job-home.mjs";
 import 'tsx';
 import { isRuleRead, ruleAnswer } from "./lib/rule-read-standin.mjs";
 import fs from "node:fs";
@@ -67,7 +68,7 @@ const review = (log) => async (a) => {
 
 async function run(title, config, jobName) {
   const log = { runs: [], reviews: [], host: [], events: [] };
-  writeCap(path.join(process.env.MF_JOBS_ROOT, "internal", jobName), 100);
+  writeCap(jobHome(process.env.MF_JOBS_ROOT, jobName), 100);
   const host = { call: async (name, input) => { log.host.push(
     `${name}${input?.text ? `:${input.text}` : ""}`);
   return { ok: true, value: { output: { fine: true } } }; } };

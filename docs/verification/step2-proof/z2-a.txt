@@ -1,0 +1,131 @@
+Proof of step 2, letter A, version 0ba5f9887d, 30 December 2026 (UTC).
+Runner: claude/w-prove a15e6052e4 with proof-tools.patch. 4 cores, 15 GB.
+No model call, no paid call.
+
+08:07Z started: website.sh CASES=maker CLOSES="goon none page"
+       and CASES=none CLOSES="goon none page", two trees, side by side.
+
+Part 1, website rig (08:07Z to 08:42Z), 0ba5f9887d, clean trees:
+  CASES=none  CLOSES="goon none page": delivered day 3 / 3 / 3.
+  CASES=maker CLOSES="goon none page": delivered day 9 / held, client
+  told (3 notices of delay or hold) / 9.
+  6 of 6 as the rig's rule asks. No tracked change left in the trees.
+  builder and judge: run by the lead, not by this letter.
+
+Part 2: node tools/lead/prove.mjs 0ba5f9887d --jobs 1 --only <part>
+  proof-rig-media (08:31Z-08:55Z): PASS, ORDER CASES 12, FAILED 0, 1366 s.
+  Its todo check against origin/main did not run (ref not yet fetched).
+  proof-random-pauses: started 08:58Z.
+
+Part 3, logo silent seat (08:55Z-09:10Z). Throwaway journey test over the
+  real logo makers, seats stood in; PLANT maker|judge|director, CLOSE
+  goon|none|page, BACK 5 (or 30), DAYS 30, vitest.journeys.config.ts.
+  13 cases run: clean delivered day 1; silent 5 days, 9 cases, delivered
+  day 6; never back, 3 cases, not delivered. Findings sent to the lead.
+  proof-random-pauses: PASS, 10 tests, 10 pass, 0 fail, 1329 s.
+
+Part 3, known-host website order (throwaway copy of the launch walk, host
+  godaddy, domain named, the delivery step run three more times):
+  2 of 2 tests; HOST END deliveries 1, told 1, noHost 0, host godaddy.
+
+Website rig, seat silent to the end (all 40 days), throwaway copy of the rig
+run: CASES="maker judge" (or builder) CLOSES="none goon page" website.sh
+case    close  delivered alarms told at
+maker   none   0         3      3    website-visuals
+maker   goon   0         2      3    website-visuals
+maker   page   0         2      3    website-visuals
+judge   none   0         3      2    build-match
+judge   goon   0         3      2    build-match
+builder none   0         3      2    website-build
+builder goon   0         3      2    website-build
+builder page   0         2      3    website-build
+8 of 9 cases ended; judge page still running at 10:01Z.
+
+Head dd76c8e234, silent seats on the real machines, seats stood in, 10:05Z on
+logo, 9 cases (maker, judge, director x never/none, never/page, back day 10):
+  never back: 1 team row, open days 2-30, not delivered (6 of 6)
+  back on day 10: delivered day 10, row closed (3 of 3)
+search judge: never 1 row, 30 days; back day 10: handover day 12
+social judge: never 1 row, 14 of 15 days; back day 10: delivered day 11
+social writer: back day 10: not delivered by day 30
+ads reader: that line was this rig's own clock error; see below
+controls: ads preview day 1; social delivered day 3
+Failures and causes went to the lead by message.
+
+After the mends, head 9e8fd30341 (30 Dec, stand-in seats, no model call)
+social rig, 30 days: writer never back: delivered 0, 1 row, failed 0
+  writer back day 10: delivered 11, sends 2, rows 0, failed 0
+  judge never back: delivered 0, sends 2, 1 row, failed 0
+  judge back day 10: delivered 11, sends 2, rows 0, failed 0
+ads rig, 20 days, talk clock on the rig's time (fixed):
+  reader never back: asks 88, 1 row, failures {}
+  reader back day 10: asks 59, row closed, preview link, failures {}
+  same rig on dd76c8e234, back day 10: asks 63, preview link,
+  failures {"creatives":60}, gave-up messages sent
+worker-service: ads 538, social 268, search 164 (1 skipped) passed
+worker-service talk, first-reading, order-net, jobs: 96 passed
+host-prod change, ads-maker, ads-silent: 49 passed
+tools order, silent-door, interaction, studies, comment: 192 passed
+typecheck worker-service and host-prod: clean
+full `npm run typecheck`: not finished (10 minute limit)
+
+Client-waits, head 67af2773dd, 40 days, the client does nothing at the step
+  logo brief-approval, pick, review: team row from day 4, to day 31
+  search preview: team row from day 4, to day 40
+  ads link day 3, preview day 4, money day 5: to day 40
+  logo facts, search access: not measured by these rigs
+  website, social, intake: still running at the time of writing
+
+The order net's row, closed only by the rule that filed it
+  journey rigs, 40 days: logo held at pick and ads held at link keep one
+  team row, never reopened
+  unit, hourly for 40 days: sent up once, at a person from day 7
+  worker-service 2100 passed 2 skipped; host-prod 1439 passed 4 skipped
+
+The ads seats on the one quiet clock (search-quiet.ts)
+  after days with no ticks: one asking, then 10 min, 1 h, then every 6 h
+  worker-service 2104 passed 2 skipped
+  host-prod 1438 of 1439 (4 skipped), the one red mended, then the 27 ads
+  test files 245 passed
+
+The council: a seat with no answer is handed on, not failed
+  7 new tests (silent, refused key, held door), marketing council 211,
+  runner council 54, visual flow and concept gates 130 passed
+  marketing suite 4944 of 4945; the one red is a file not touched here
+
+Frozen head 8d18d3b410 (30 Dec, stand-in seats, no model call)
+The website road is not quite unchanged since 147ad8188c: orderNet, which
+the walk runs each round, now also calls closeOwed (order-close.ts).
+jobs.ts changed an import only. Website maker/none run again on the frozen
+head: delivered 0, alarms 3, told 2, website-design, the same as before.
+Website rig on 147ad8188c, seat silent 40 days, no answer signal:
+  maker none, go-on, page: held at website-design, alarms 3, told 2
+  builder none: held at website-build, alarms 2, told 3
+  builder go-on: the seat first answered at day 40.04, after the silent
+  days; held at website-build until then, then asked for approval
+  builder page: same END line as go-on, not instrumented
+  judge none (147ad8188c): held at build-match, alarms 2, told 3
+  judge go-on and page (8720edb4ee): END at approve on day 40,
+  delivered 0, alarms 2, told 3; no log line says when the judge
+  answered in these two
+  known host: 1 delivery, 1 message, no "no host" line
+Social rig on 8d18d3b410, seat silent days 1 to 4:
+  writer and judge, each with none, page and tool: 6 of 6 delivered on
+  day 6, sends 2, alarms 0, failed 0
+Test walks on 8d18d3b410, all passed:
+  worker: social script 51, ads 543, support and order 179
+  marketing: support, chat and gate 204
+  web chat and gate 128; host silent, seat and go-on 113
+Not run again on the frozen head: the ads and intake journey rigs, the
+social rig's clean, picture, down and lost cases. Nothing here is a live
+run or a browser run.
+
+Why a silent judge's order can stand at approve (30 Dec)
+Judge page, silent to day 6, walk to day 8 (8720edb4ee): approval not
+asked and no verdict on days 2 to 5; the judge answered at day 6.04 with
+"match", approval not asked before it; asked after, verdict on file;
+delivered day 8. The END line still counted 2 open alarms; the rig stops
+at delivery, and no later round was run.
+Direct test, tools/build-match-silent-approve.test.mjs: with the judge
+silent, a person's answer on the row buys one asking and no verdict;
+approval stays shut until a verdict for that build is on file.

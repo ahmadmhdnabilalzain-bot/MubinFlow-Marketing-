@@ -1293,6 +1293,8 @@
   "5ek": "lead",
   "5el": "lead",
   "5em": "lead",
+  "5en": "lead",
+  "5eo": "lead",
   "5ej": "lead",
   "5ei": "lead",
   "5eh": "lead",
@@ -1355,8 +1357,8 @@
   "4qv": ["Visuals and user experience at the level of a big international",
     "company: the standard is very high."],
     "5dv": [
-      "Never copy an example the client likes: study it and make our own",
-      "work go above it."
+      "In every service the agent always asks for examples the client likes",
+      "(sites, accounts, logos, ads; a name is enough)."
     ],
   "5cw": [
    "Only chance: this talk. Keep asking, openly, until sure you hold",
@@ -2521,6 +2523,29 @@
   ]
  },
  "more": {
+    "5dv": [
+      [
+        "No answer never holds the order: we make our own direction."
+      ],
+      [
+        "A given one is looked at, talked through with the client, and reaches",
+        "the makers and the judge: never copied, our work goes above it."
+      ],
+      [
+        "All your questions and checklists are a must."
+      ],
+      [
+        "If in advance they mentioned an answer for something in the",
+        "checklist, then it is already triggered."
+      ],
+      [
+        "If he gave a partial answer, then it goes deeper in the questions."
+      ],
+      [
+        "Every line that applies is closed before payment, whoever raised it",
+        "and whenever."
+      ]
+    ],
     "4hm": [
       {"services": ["seo-geo"], "text": [
         "Search is monthly work that keeps climbing the client's rank and",
@@ -3754,6 +3779,8 @@
  "why": {
   "5ek": "when step 2 goes on and who does it; no order's agent acts on it",
   "5em": "how the lead finishes the five tasks; no order's agent acts on it",
+  "5en": "how often the lead updates its own handover; no agent acts on it",
+  "5eo": "what finished means and when the lead stops; no agent acts on it",
   "5el": "how the lead goes on with step 2; no order's agent acts on it",
   "5ej": "the order of the lead's work; no order's agent acts on it",
   "4wo": "server capacity and set-up; no seat makes or says anything by it",

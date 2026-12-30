@@ -270,6 +270,16 @@ function record(r: CouncilRun, i: MarketingCouncilInput, w: Work,
     costUsd: seats.reduce((a, s) => a + s.costUsd, 0) });
 }
 
+/** What a director who rules reads: the brief, the client's words and the
+ * drafts with the five. A client's job with no words on it has none. */
+function caseOf(i: MarketingCouncilInput, w: Work) {
+  const ours = i.job.startsWith("INT-");
+  const client = i.orderContext ?? (ours
+    ? "Our own job: no client's words come into it." : undefined);
+  return client === undefined ? undefined : { brief: i.brief, client,
+    work: JSON.stringify({ drafts: w.drafts, picks: w.picks }) };
+}
+
 /** Runs the council. Always returns a record: `accepted` with the
  * five, or `refused` with the reason (a member
  * lost, a gate broken, the bench lost). */
@@ -290,7 +300,7 @@ export async function marketingRunCouncil(input: MarketingCouncilInput,
     await review(r, input, kept, w, options);
     if (options.ownerJudged !== true) await judge(r, input, w);
     w.talks = await marketingCouncilConfirm(r, input.job, w,
-      options.judge, options.director);
+      options.judge, options.director, caseOf(input, w));
     const open = w.talks.filter((t) => t.state !== "confirmed");
     if (open.length > 0) {
       stop(`not confirmed by ${open.map((t) => t.seat).join(", ")}: the `

@@ -6,10 +6,12 @@ import { marketingSpoken } from "@payroll/contract";
 import {
   marketingTalkAgain, marketingTalkConfirm, marketingTalkDue,
   marketingTalkForced, marketingTalkMended, marketingTalkUnheard,
-  marketingTalkUp, marketingTalkWakeAt, type MarketingTalk,
+  marketingTalkUp, marketingTalkWakeAt, type MarketingSeen,
+  type MarketingTalk,
   type MarketingTalkSeats,
 } from "@payroll/engine/marketing";
-import type { MarketingStore } from "../ports";
+import type { MarketingPorts } from "../ports";
+import { marketingGateSeen } from "./gate-seen";
 import {
   marketingTalkHeldAlarm, marketingTalksHeldTold,
 } from "./talks-held";
@@ -32,7 +34,8 @@ function once(seats: MarketingTalkSeats): MarketingTalkSeats {
     return call();
   };
   return { ...seats,
-    rule: marketingRuling((t: MarketingTalk) => only(() => seats.rule(t))),
+    rule: marketingRuling((t: MarketingTalk, seen?: MarketingSeen) =>
+      only(() => seats.rule(t, seen))),
     have: (who, t) => only(() => seats.have(who, t)) };
 }
 
@@ -69,9 +72,11 @@ function left(t: MarketingTalk, now: string): boolean {
 }
 
 /** How many were finished. One that fails is asked again next time. */
-export async function marketingGateTalksTakeUp(store: MarketingStore,
-  client: string, seats: MarketingTalkSeats, now: string):
-  Promise<number> {
+export async function marketingGateTalksTakeUp(
+  store: MarketingPorts["store"],
+  client: string, seats: MarketingTalkSeats, now: string,
+  under: <T>(t: MarketingTalk, work: () => Promise<T>) => Promise<T>
+  = (_, work) => work()): Promise<number> {
   const l = await store.list(client, "consult", (c) =>
     GATE.includes(c.channel as string)
     && (c.state !== "confirmed" || marketingTalkDue(c as MarketingTalk))
@@ -81,22 +86,32 @@ export async function marketingGateTalksTakeUp(store: MarketingStore,
     () => new Date(now));
   let done = 0, failed = "";
   for (const { record } of l.records) {
-    try {
+    // each talk is taken up in the job of its own piece
+    const takeUp = async () => {
       const held = await shelf.get(record.id);
-      if (held === undefined) continue;
+      if (held === undefined) return false;
       const t = await marketingTalkWoken(store, client, held, now);
       if (t !== held) await shelf.put(t);
       // ruled already: only the writer can act, with a new version
       if (!marketingTalkDue(t)) {
+        // a panel talk is named for its action: `panel:<action>:<reader>`
+        const [kind, action] = record.id.split(":");
+        const shown = seats.seen || kind !== "panel" || !action ? seats
+          : { ...seats,
+            seen: () => marketingGateSeen(store, client, action) };
         const who = owedSide(t, t !== held);
         // a disagreement goes to the manager in one go: each call there
         // is the next step, not the same asking again
         await shelf.put(who !== undefined
-          ? await askSide(t, who, seats, now)
+          ? await askSide(t, who, shown, now)
           : await marketingTalkUp(marketingTalkForced(t),
-            t === held ? seats : once(seats), () => now, shelf.put));
+            t === held ? shown : once(shown), () => now, shelf.put));
         done += 1;
       }
+      return true;
+    };
+    try {
+      if (!await under(record as MarketingTalk, takeUp)) continue;
     } catch (x) {
       if (!(x instanceof Asked)) failed = `${record.id}: ${String(x)}`;
     }

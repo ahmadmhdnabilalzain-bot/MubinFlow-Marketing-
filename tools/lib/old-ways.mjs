@@ -1,6 +1,8 @@
 // The old ways the owner's orders replaced (LEDGER 5dr): one row or more
 // an order in org/old-ways.json, searched over every tracked file. A row
-// either searches here (words, paths) or names the test that already does.
+// searches here (words, paths), names the test that already does, says
+// why its order removed nothing, or is open until a date (`open`) while
+// the work that removes its things is not joined.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -116,11 +118,30 @@ export function due(row, root = ROOT) {
     && new RegExp(str(row.waits.done)).test(fs.readFileSync(at, 'utf8'));
 }
 
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
+
+/** An open order: dated, said in words, and red the day after. */
+function openFaults(row, today) {
+  if (!row.open) return [];
+  const { due: by, words } = row.open;
+  const out = row.words || row.paths || row.held || row.nothing
+    ? ['open, yet searched'] : [];
+  if (!DAY.test(by ?? '')) out.push('open with no date');
+  else if (by < today) out.push(`open until ${by}, which has passed`);
+  if (!str(words ?? '').trim()) out.push('open with no words');
+  return out;
+}
+
 /** Why a row's search is not there to be run. */
-export function rowFaults(row, root = ROOT) {
+export function rowFaults(row, root = ROOT,
+  today = new Date().toISOString().slice(0, 10)) {
   const own = row.words || row.paths;
-  const held = due(row, root) ? row.held ?? [] : [];
-  const out = own || row.held?.length ? [] : ['no search'];
+  const held = due(row, root) ? (row.held ?? []).map(str) : [];
+  // an order that removed nothing says why, and searches for nothing
+  const out = own || row.held?.length || row.nothing || row.open
+    ? [] : ['no search'];
+  out.push(...openFaults(row, today));
+  if (row.nothing && (own || row.held)) out.push('nothing, yet searched');
   if (own && !row.plant) out.push('no planted line');
   for (const test of held) {
     if (!fs.existsSync(path.join(root, test))) {

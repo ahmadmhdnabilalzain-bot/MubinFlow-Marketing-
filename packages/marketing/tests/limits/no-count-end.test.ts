@@ -69,6 +69,23 @@ const COUNTS: [string, string[]][] = [
   ["wrong sign-in words: security", [
     "apps/web/src/server/auth.ts:MAX_TRIES",
   ]],
+  ["ends at a person; nothing is taken as a yes", [
+    "packages/marketing/src/marketing/services/consent-asks.ts:ASKS",
+  ]],
+  ["it only tells the team", [
+    "packages/host-prod/src/reply-wait-step.ts:TRIES",
+    "packages/worker-service/src/order-net.ts:SILENT_ASKS",
+  ]],
+  ["last safety of a talk (5dp), goes up to the next manager", [
+    "packages/contract/src/marketing-rounds.ts:MARKETING_TALK_ASKS",
+    "packages/contract/src/marketing-rounds.ts:MARKETING_TALK_RULING_ASKS",
+    "packages/contract/src/marketing-rounds.ts:MARKETING_ARABIC_RULER_ASKS",
+    "packages/engine/src/marketing/talk-asked.ts:ASKS",
+  ]],
+  ["guard of the door / health sign, no talk", [
+    "apps/web/src/server/data/support.ts:CHAT_TRIES_TIMES",
+    "apps/web/src/server/desk-health.ts:HUNG_ROUNDS",
+  ]],
 ];
 const COUNTED = ["marketing", "runner", "queue", "worker-service",
   "host-prod", "engine", "contract", "media-gen", "pilot", "client-api",

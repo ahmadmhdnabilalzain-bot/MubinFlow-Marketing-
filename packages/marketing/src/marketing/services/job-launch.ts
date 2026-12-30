@@ -151,6 +151,9 @@ export function marketingDoneAdjustment(env: Env, by: MarketingJobBy,
   });
 }
 
+/** How the refusal for a change still open begins. */
+export const MARKETING_CHANGE_OPEN = "adjustment round ";
+
 /** The client's approval of the final version, written once. Only the
  * client gives it (4lo): an agent's record of it is refused. It is also
  * refused until the page has passed the floor beside the whole
@@ -163,6 +166,15 @@ export function marketingFinalApproval(env: Env, by: MarketingJobBy,
   }
   marketingEnsureReferences({ evidence: true });
   return onJob(env, a.client, a.jobNumber, async (tx) => {
+    // a change asked for is made and shown before anything is approved
+    const rounds = await tx.list(a.client, "job-adjustment", (x) =>
+      x.jobNumber === a.jobNumber);
+    if (!rounds.ok) return rounds;
+    const open = rounds.records.find((x) => !x.record.done);
+    if (open) {
+      return marketingRefuse("not-ready",
+        `${MARKETING_CHANGE_OPEN}${open.record.round} is not done`);
+    }
     const floor = env.ownerPassed === a.version ? []
       : await marketingVisualProblems(tx, a.client, { kind: "page",
         subject: a.jobNumber, version: `v${a.version}` }, env.evidence,

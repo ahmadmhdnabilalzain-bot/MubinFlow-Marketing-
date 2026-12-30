@@ -34,7 +34,7 @@ const { jobDir } = await import('./usage.mjs');
 
 const note = (dir, step) => fs.appendFileSync(path.join(dir, 'usage.jsonl'),
   `${JSON.stringify({ outcome: 'ok', delivered: true,
-    step: `social-picture-${step}`, pool: { segments: [{ id: 'x' }] },
+    step: `social-picture-${step}`, rules: { version: 'r1' },
     callId: `call-${step}-${process.pid}` })}\n`);
 
 /** The writer and reviewer: WORDS drafted, everything followed. */

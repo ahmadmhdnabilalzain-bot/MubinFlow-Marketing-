@@ -55,6 +55,25 @@ function buildDoc() {
   return f;
 }
 
+/** The store takes a build only when what it cites is on file: the
+ * sources are filed as the client's own, in the order's store. */
+function fileCited(doc) {
+  const r = spawnSync(process.execPath, ['--import', 'tsx', '-e', `
+    Promise.all([import('${root}/packages/host-file/src/index.ts'),
+      import('${root}/tools/lib/made-order.mjs'), import('node:fs')])
+    .then(async ([h, made, fs]) => {
+      const host = await h.openFileHost(${JSON.stringify(`${order}.store`)},
+        { allowInsideRepository: true });
+      if (!host.ok) throw new Error(host.message);
+      try {
+        await made.fileSources({ store: host.host.ports.store,
+          client: 'ownsite' }, JSON.parse(fs.readFileSync(
+          ${JSON.stringify(doc)}, 'utf8')).envelope.builtFrom);
+      } finally { await host.host.close(); }
+    })`], { cwd: root, encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+}
+
 test('our own site opens a job; launch lists every open record', () => {
   const brief = path.join(tmp, 'brief.md');
   fs.writeFileSync(brief, '# the lead\'s written brief');
@@ -66,7 +85,9 @@ test('our own site opens a job; launch lists every open record', () => {
   const rec = put('rec.json', { role: 'web-developer', kind: 'make',
     buildDir: path.relative(tmp, site),
     origin: 'https://example.test' });
-  assert.match(run(['build', order, rec, '--doc', buildDoc()]),
+  const doc = buildDoc();
+  fileCited(doc);
+  assert.match(run(['build', order, rec, '--doc', doc]),
     /FILED the build as .*website-build.*v2/);
   const out = run(['launch', order]);
   assert.match(out, /OPEN no hosting record/);
@@ -79,9 +100,9 @@ test('hosting: none yet shows the steps, a named host needs a domain', () => {
     { host: 'none-yet', registrar: '', dnsHolder: 'unknown' })]);
   assert.match(none, /RECORDED hosting none-yet/);
   // 4rz, 4qt: no host or domain is chosen or sold by us; the client is
-  // pointed to the guides in the zip.
-  assert.match(none, /STEP Your zip holds a guide folder: open guide\/index/);
-  assert.match(none, /GUIDE guide\/index\.html in the zip/);
+  // pointed to the PDF guide in the zip (5ei).
+  assert.match(none, /STEP Your zip holds a PDF guide in the guide folder/);
+  assert.match(none, /GUIDE guide\/website-guide-en\.pdf and -ar\.pdf/);
   assert.doesNotMatch(none, /Pick a registrar|we host|buy from us/i);
   assert.match(run(['hosting', order, put('h2.json', { host: 'cloudflare',
     registrar: 'Cloudflare', dnsHolder: 'cloudflare' })]),
@@ -90,8 +111,7 @@ test('hosting: none yet shows the steps, a named host needs a domain', () => {
   assert.match(run(['hosting', order, put('h3.json', { host: 'cloudflare',
     registrar: 'Cloudflare', domain: 'mubinflow.example',
     dnsHolder: 'cloudflare' })]),
-  new RegExp('RECORDED hosting cloudflare\\nGUIDE guide/cloudflare\\.html '
-    + 'in the zip'));
+  /RECORDED hosting cloudflare\nGUIDE guide\/website-guide-en\.pdf/);
   assert.doesNotMatch(run(['launch', order]), /no hosting|no domain/);
 });
 

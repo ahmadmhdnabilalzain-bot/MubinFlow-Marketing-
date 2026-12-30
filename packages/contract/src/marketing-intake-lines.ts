@@ -40,18 +40,19 @@ export const MARKETING_INTAKE_LINE = {
    * needed. */
   notNeeded: Words.optional(),
   /** The same reason as code checks it (5dq: the list's own condition,
-   * never the agent): the sector needs no permit, or a confirmed line
-   * says `none` or none of the `lacks` words. */
+   * never the agent): a listed sector needs no permit, or a confirmed
+   * line, in its canonical names, says `none` or none of the `lacks`
+   * names. */
   skipIf: z.union([
     z.strictObject({ sector: z.literal(true) }),
     // bound: id: a line id; left out once its answer does (true) or
     // does not (false) give a website of their own
     z.strictObject({ line: z.string().min(1).max(40),
       address: z.boolean() }),
-    // bound: id: a line id and words of its answer
+    // bound: id: a line id and names of its answer
     z.strictObject({ line: z.string().min(1).max(40),
       is: z.string().min(1).max(40).optional(),
-      // bound: id: words of an answer
+      // bound: id: names of an answer
       lacks: z.array(z.string().min(1).max(40)).optional() }),
   ]).optional(),
   /** The lines that open again when the client changes this one. */
