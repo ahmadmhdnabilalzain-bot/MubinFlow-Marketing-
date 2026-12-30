@@ -113,7 +113,6 @@ Settled by hand, both meanings kept:
   arrived; each with its cause is written above the test.
 - mail-reader-door: the stand-in reader gives the `words` of its own
   that the watcher now requires.
-<<<<<<< HEAD
 - talk-act-null: a row for contact-talk, stopped by letGo (only a
   ruling that stands lets a fault go).
 - floors-doc: a removed seat reads "removed seat", not a code.
@@ -314,8 +313,7 @@ whole card step and left no talk for the clock to take up.
 
 `tools/talk-probes/second-read.mjs` reads only what the talks still wait
 for. After the second stop (LEDGER 4er) the approval stays held by design.
-||||||| merged common ancestors
-=======
+
 ## Old-pool cut onto join-chat (5dt)
 - queue.ts: spend sink and long-run alarm kept; strict search gone.
 - council-round.ts: no time limit (join) and no files-read map (cut).
@@ -359,4 +357,3 @@ Against `claude/w-old-pool-cut` (`7fdd20d04e`):
 
 Red on this branch until `w-full-talks-b` joins: rows `5dp-line` and
 `5dp-toldcut`.
->>>>>>> origin/claude/w-fourth-join
