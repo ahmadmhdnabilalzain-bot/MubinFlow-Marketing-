@@ -9,7 +9,7 @@
 // again.
 import { aloneSaid, madeOf }
   from "../../../tools/lib/strict-answer.mjs";
-import { unlessSilent } from "../../../tools/lib/seat-silence.mjs";
+import { noTry } from "../../../tools/lib/seat-silence.mjs";
 import { createHash } from "node:crypto";
 import { marketingSpoken } from "@payroll/contract";
 import { ALWAYS_CAPPED, CAP, ONE_EACH } from "./ads-zernio-words";
@@ -195,8 +195,10 @@ export function panelReadOver(ask: Ask, seat = "gulf-reader",
         || a.verdict === "unsure") && marketingSpoken(why)
         ? { verdict: a.verdict, why, costMicros: 0 } : none;
     } catch (e) {
-      // silence is thrown on; any other loss is a failed reading
-      return { ...unlessSilent(none)(e), why: lost((e as Error).message) };
+      // a call that is no try is thrown on; any other loss is a failed
+      // reading
+      if (noTry(e)) throw e;
+      return { ...none, why: lost((e as Error).message) };
     }
   };
   // what a kept reading was made by: these instructions on this model

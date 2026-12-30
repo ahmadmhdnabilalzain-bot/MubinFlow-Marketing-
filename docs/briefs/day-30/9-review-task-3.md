@@ -10,9 +10,9 @@ folders. Branch `claude/w-review-3-<your part>`.
 What the owner ordered, and the code is held to, not a single line against:
 
 - Five services only: website; logo and identity; social media content, 12
-  or 24 pieces a month; search; ads management on social platforms, no
-  Pinterest. No e-mail marketing, no billboards, no sixth service, no old
-  name, question, price row or switch of one.
+  or 24 pieces a month; search; ads management on social platforms.
+  Nothing that `tools/five-services.test.mjs` lists as removed stands
+  anywhere, by name, question, price row or switch.
 - 23 agents, `org/org.json`; none of the eight removed.
 - No limit ends a conversation and no guess is made for a client: what is
   missing is asked (5dp, 5dq, 5ds in LEDGER.md; read them).

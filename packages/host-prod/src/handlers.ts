@@ -2,6 +2,7 @@
 // is data (config.ts); this file is only the handlers, one for each
 // kind. A handler that finds a part not connected ends the unit as
 // done with that note: a part that is off is a state, not a failure.
+import { noTry } from "../../../tools/lib/seat-silence.mjs";
 import { deliveryGate } from "./publish-gate";
 import {
   marketingWorker, type FinishJob, type FinishPayload,
@@ -143,16 +144,48 @@ export function kindHandlers(w: Work): Record<string, Handler> {
   };
 }
 
+const MINUTE = 60_000;
+/** 10 minutes, one hour, six hours, then every six hours. */
+const WAITS = [10, 60, 360];
+const SILENT_ROW = 3;
+const UNHEARD = /^unheard (\d+):/;
+
+type Fault = { account?: unknown; held?: unknown; message?: string };
+/** Tells the team of a run that cannot be had; null once it is. */
+export type TeamRow = (u: Unit, why: string | null) => Promise<void>;
+
+/** No answer, a refused key or a held door: no try; the clock asks again,
+ * and the count stands on the unit's own cause. */
+async function unheard(u: Unit, fault: Fault, team?: TeamRow):
+  Promise<Outcome> {
+  const n = Number(UNHEARD.exec(u.lastCause ?? "")?.[1] ?? 0) + 1;
+  const why = String(fault.message ?? "no answer");
+  if (fault.account || n >= SILENT_ROW) await team?.(u, why);
+  return { ok: false, retryable: true, cause: `unheard ${n}: ${why}`,
+    notATry: { waitMs: WAITS[Math.min(n, WAITS.length) - 1]! * MINUTE } };
+}
+
 /** The agent-run handler: the unit's payload is a task; the runner's
  * answer is kept whole as the unit's result, for the one who waits. */
 export function agentHandler(runner: MarketingRunner, tools: (u: Unit) =>
 Parameters<MarketingRunner["run"]>[1]["tools"], plan: (u: Unit) => {
   needs: { vendor: string; keyId: string; want: Record<string, number> }[];
-  costCeilingMicros: number }): Handler {
+  costCeilingMicros: number }, team?: TeamRow): Handler {
   return { plan,
     run: async (u): Promise<Outcome> => {
       const task = (u.payload as { task: MarketingTask }).task;
-      const r = await runner.run(u.client, { task, tools: tools(u) });
+      // a runner may throw the fault or carry it as the refusal's cause
+      const r = await runner.run(u.client, { task, tools: tools(u) })
+        .catch((e: unknown) => {
+          if (!noTry(e)) throw e;
+          return { ok: false as const, code: "unavailable" as const,
+            message: String((e as Error).message), cause: e };
+        });
+      const fault = (r as { cause?: unknown }).cause;
+      if (!r.ok && noTry(fault)) {
+        return unheard(u, fault as Fault, team);
+      }
+      if (r.ok && UNHEARD.test(u.lastCause ?? "")) await team?.(u, null);
       if (!r.ok) return { ok: false, cause: `${r.code}: ${r.message}`,
         retryable: r.code === "unavailable" };
       const run = r.run;

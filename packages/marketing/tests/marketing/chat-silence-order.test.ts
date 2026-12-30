@@ -1,5 +1,6 @@
 // A silent seat in the change, scene and concept chats: the words stay,
-// one row at the third silence, closed by the answer. Stand-ins only.
+// one row at the third silence, closed by the answer; a call our own
+// door refuses is one row at once. Stand-ins only.
 import { describe, expect, it } from "vitest";
 import {
   marketingAdjustChat, marketingConceptChat, type MarketingStore,
@@ -10,6 +11,7 @@ import {
 import { marketingEditorSchema } from "../../../site-editor/src/schema";
 import { loadFixture } from "../../../contract/tests/marketing-fixture";
 import { C, client, V, world } from "./zip-kit";
+import { UsageRefusal } from "../../../../tools/lib/usage.mjs";
 
 const silent = () => Object.assign(new Error("no answer"),
   { noAnswer: true });
@@ -88,5 +90,23 @@ describe("a silent seat in an order's chat", () => {
       (t) => chat.reply(C, w.job, t, client as never),
       async () => (await state.get(C, w.job))?.turns.map((x) => x.text)
         ?? []);
+  });
+});
+
+describe("our own door refuses in an order's chat", () => {
+  it("one row at once, and the words stay", async () => {
+    const { w, ports } = await setup();
+    const chat = marketingAdjustChat({ ports, agent: async () => {
+      throw new UsageRefusal("over the cap");
+    } });
+    for (const t of ["Remove the phone.", "Hello?"]) {
+      expect(await chat.reply(C, w.job, t, client as never))
+        .toMatchObject({ ok: false, code: "agent-account" });
+    }
+    const found = await rows(w.store, `chat adjust/${w.job} silent`);
+    expect(found).toHaveLength(1);
+    const g = await chat.state(C, w.job);
+    expect(g.ok && g.record.turns.map((x) => x.text))
+      .toEqual(["Remove the phone.", "Hello?"]);
   });
 });

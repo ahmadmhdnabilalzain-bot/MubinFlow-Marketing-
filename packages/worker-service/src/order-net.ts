@@ -6,6 +6,7 @@
 // client is left three days. In every other state, known or not, it has one
 // row for the account manager: the same row again, never a second, closed
 // once cared for.
+import { closeOwed } from "./order-close";
 import { filed, filer } from "./order-net-row";
 import { CLIENT_STEPS, logoState } from "./logo-order";
 import { logoEvents } from "./logo-store";
@@ -424,6 +425,8 @@ async function unmade(e: JobEnv, client: string, at: string) {
 
 /** Run at every tick, after the order machines had their turn. */
 export async function orderNet(e: JobEnv, client: string, at: string) {
+  await closeOwed(e, client, at, Object.keys(ORDER_KINDS)).catch((x: unknown) =>
+    logError(x, { client, job: "order-net", ts: at }));
   await unbegun(e, client, at).catch((x: unknown) =>
     logError(x, { client, job: "order-net", ts: at }));
   await unmade(e, client, at).catch((x: unknown) =>

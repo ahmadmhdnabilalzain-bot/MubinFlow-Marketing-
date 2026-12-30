@@ -4,11 +4,12 @@ import { clearMatter, fileMatter, spendMark } from "./team-matter";
 import { adWordsWhy } from "./ads-words-gate";
 import { marketingAdLanguages } from "@payroll/contract";
 import { MAX_TRIES, tell, type AdsRun, type AdsState } from "./ads-core";
+import { editNotUsed } from "./ads-lines";
 import * as say from "./ads-order-texts";
 import { AdsSilent, type AdsAct } from "./ads-ports";
 import { adShown, approve, moneyShown } from "./ads-mark";
-import { heldDraft, quietDue, quieted, unanswered }
-  from "./search-quiet";
+import { heldDraft, quietDue, quieted, unanswered,
+  refused as keyRefused } from "./search-quiet";
 
 /** The client's acts, each taken once. An act of another client's
  * sign-in counts for nothing; money counts only when it was asked and
@@ -99,8 +100,10 @@ async function unwritten(r: AdsRun, id: string, key: string, e: unknown) {
   const c = r.s.creatives[id]!, why = (e as Error).message;
   c.quiet = quieted(c.quiet, `rewrite/${c.rounds}`, r.at);
   if (heldDraft(e)) c.quiet.held = true;
-  if (c.quiet.tries < SILENT_TOLD) return;
-  await tell(r, `rewrite-held/${id}/${c.rounds}`, say.held());
+  // a refused key is the team's at once; the client hears of a delay only
+  if (c.quiet.tries >= SILENT_TOLD) {
+    await tell(r, `rewrite-held/${id}/${c.rounds}`, say.held());
+  } else if (!keyRefused(e)) return;
   await silentRow(r, key, c, why);
 }
 
@@ -141,7 +144,7 @@ export async function rewrite(r: AdsRun) {
       await clearMatter(r.e, `${key}/end`);
     } catch (e) {
       r.s.held[id] ??= ["the change asked for is not made yet"];
-      if (e instanceof AdsSilent || unanswered(e)) {
+      if (e instanceof AdsSilent || unanswered(e) || keyRefused(e)) {
         await unwritten(r, id, key, e);
         continue;
       }
@@ -192,6 +195,7 @@ async function edit(r: AdsRun, id: string,
 async function refused(r: AdsRun, c: AdsState["creatives"][string],
   act: string, why: string) {
   c.refused = why;
+  await tell(r, `edit-refused/${act}`, editNotUsed(why));
   await fileMatter(r.e, `${r.client}/${r.order}/edit-refused/${act}`, {
     client: r.client, order: r.order, kind: "ads-held", at: r.at,
     reasons: [`The client's own words for an ad were not taken: ${why}. `

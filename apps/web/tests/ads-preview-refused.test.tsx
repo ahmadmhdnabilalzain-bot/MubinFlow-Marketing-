@@ -10,6 +10,8 @@ import { actOver, viewOver }
   from "../../../packages/host-prod/src/ads-doors";
 import { at, C, ORDER, own, rig } from
   "../../../packages/worker-service/tests/ads-kit";
+import { signingMaker } from
+  "../../../packages/worker-service/tests/ads-sign-kit";
 
 const now = vi.hoisted(() => ({ lang: "en" as "en" | "ar",
   view: undefined as unknown }));
@@ -33,7 +35,8 @@ const words: CreativeMaker = async (_c, _o, plan) => plan.platforms.map(
 async function world() {
   const r = rig();
   let clock = at(0);
-  r.ports.preview = adsPreviewOver(r.e as never, words, () => clock);
+  r.ports.preview = adsPreviewOver(r.e as never,
+    signingMaker(r.records, words), () => clock);
   r.st.linked = [own("meta"), own("tiktok")];
   const tick = async (h: number) => { clock = at(h); await r.tick(clock); };
   await r.pay();
@@ -71,13 +74,23 @@ describe("words filed and not taken", () => {
       await w.edit("Guaranteed bread", 1);
       for (const lang of ["en", "ar"] as const) {
         const said = note(await w.page(lang));
-        expect(said).toContain(line("editFailed", lang));
+        expect(said).toContain(line("editNotUsed", lang).split("{")[0]);
         expect(said).toContain(line("editClaim", lang));
       }
       expect(note(await w.page("en"), "cr-tiktok")).toBeUndefined();
       await w.edit("Warm bread", 2);
       expect(note(await w.page("en"))).toBeUndefined();
     });
+
+  it("are sent to the client too, once, with why", async () => {
+    const w = await world();
+    await w.edit("Guaranteed bread", 1);
+    await w.tick(1);
+    const sent = (await w.r.records.list<{ en: string }>("client-message"))
+      .map((x) => x.value.en).filter((t) => t.includes("could not be used"));
+    expect(sent).toEqual([line("editNotUsed", "en")
+      .replace("{why}", line("editClaim", "en"))]);
+  });
 
   it("stop being said when the ad is approved", async () => {
     const w = await world();
