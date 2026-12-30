@@ -395,8 +395,10 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     if (!at) return marketingRefuse("no-clock", "no clock");
     const s = await marketingChatSilent(d.ports.store, r.cur.client,
       `intake/${r.cur.service}`, r.was.silences, r.fault, at);
+    // one held line a silent spell: the client has been told
     const held: State = { ...r.cur, ready: false, silences: s.silences,
-      turns: [...r.cur.turns, ...heldTurns(r.cur, at)] };
+      turns: r.was.silences ? r.cur.turns
+        : [...r.cur.turns, ...heldTurns(r.cur, at)] };
     const w = await save(held, base);
     return w.ok ? s.refusal : failed(w);
   }

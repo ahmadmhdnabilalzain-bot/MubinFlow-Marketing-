@@ -9,6 +9,7 @@ import type {
   DeskEngine, DeskSaid, DeskTurn, Step, Wanted,
 } from "./chat-desk";
 import { guardedKit } from "./chat-desk-guard";
+import { silent } from "./chat-desk-quiet";
 import { kit } from "./host";
 import type { HostKit } from "./kit";
 import type { Seat } from "./seat";
@@ -63,7 +64,8 @@ async function upload(client: string, talk: string, text: string,
   }
   const said = await runChat({ kind: "upload", client, text,
     files: read, service: talk }, step, wanted);
-  if (said.ok || said.code === "upload-refused") {
+  // a silent seat: the chat already holds its own copy of each
+  if (said.ok || said.code === "upload-refused" || silent(said.code)) {
     for (const f of files) await k.ports.files.remove(client, f.ref);
   }
   return said;

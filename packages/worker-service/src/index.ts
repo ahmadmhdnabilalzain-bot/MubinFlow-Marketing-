@@ -88,7 +88,8 @@ export { deliveryZip, searchPreviewLink } from "./search-client";
 export { keepSearchZip } from "./search-adapters";
 export { keepZip, readZip } from "./zip-store";
 export { keptFolder } from "./kept-folder";
-export { refused, unanswered } from "./search-quiet";
+export { quieted, refused, unanswered } from "./search-quiet";
+export type { Quiet } from "./search-quiet";
 export { arabicAloneReady } from "./search-set";
 export { runWeekly, startWeekly, weekRange, weeklyNote, weeksDue, WEEKS }
   from "./search-weekly";
