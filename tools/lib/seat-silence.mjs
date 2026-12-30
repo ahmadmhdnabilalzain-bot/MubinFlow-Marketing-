@@ -118,3 +118,7 @@ export async function* heardFrom(q, abort) {
   if (refused) throw trouble();
   if (!answered) throw noAnswer('the seat gave no answer');
 }
+
+/** What is no try on a step: a silent seat, a refused key or a held door.
+ * It is thrown on as it was, and the step's clock asks again. */
+export const noTry = (e) => isSilence(e) || Boolean(e?.account || e?.held);

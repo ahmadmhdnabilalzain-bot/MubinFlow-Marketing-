@@ -65,16 +65,14 @@ async function busy(c: Ctx, a: ClientAct) {
 
 async function takeAct(c: Ctx, a: ClientAct) {
   if (a.kind === "script-approve" || a.kind === "script-edit") {
-    await takeScriptAct(c, a);
-    return taken(c, a);
+    return await takeScriptAct(c, a) ? taken(c, a) : undefined;
   }
   // a comment is read for what it teaches before anything is changed
   const read = a.kind === "comment"
     ? await noted(c, a, a.piece, a.text) : undefined;
   // a comment on a script still open revises it; it stays open
-  if (a.kind === "comment" && await takeScriptComment(c, a)) {
-    return taken(c, a);
-  }
+  const said = a.kind === "comment" ? await takeScriptComment(c, a) : null;
+  if (said !== null) return said ? taken(c, a) : undefined;
   const p = c.rec.pieces.find((x) => x.id === a.piece
     && x.status === "waiting");
   if (!p) await busy(c, a);
