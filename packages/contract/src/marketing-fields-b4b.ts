@@ -5,7 +5,7 @@ import { text } from "./primitives";
 /** A social platform the content calendar and the briefs plan for. */
 export const MarketingPlatform = z.enum([
   "instagram", "tiktok", "facebook", "linkedin", "x", "youtube",
-  "snapchat", "threads", "pinterest", "whatsapp-channel",
+  "snapchat", "threads", "whatsapp-channel",
   "google-business-profile",
 ]);
 export type MarketingPlatform = z.infer<typeof MarketingPlatform>;
