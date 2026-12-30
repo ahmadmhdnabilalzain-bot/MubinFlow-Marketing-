@@ -307,6 +307,10 @@ Promise<ProdHost> {
   return host;
 }
 
+/** What one short read is expected to take; a longer one goes on. */
+export const READ_EXPECTED = { maxTurns: 4, maxSeconds: 120,
+  maxCostMicros: 150_000 };
+
 /** The finishing engines, the operator, the alerts and the queue. */
 async function core(config: HostConfig, d: Ctx, db: SqlRunner,
   pg: PgHost, ports: MarketingPorts, vault: Vault, parts: Parts,
@@ -320,7 +324,7 @@ async function core(config: HostConfig, d: Ctx, db: SqlRunner,
   marketingUseUnreadRows(unreadRows(pgRecords(db, d.time.iso), d.time.iso));
   marketingUseMailReader(d.mailReader ?? runnerMailReader({
     root: d.root ?? "", session: model.session,
-    limits: { maxTurns: 4, maxSeconds: 120, maxCostMicros: 150_000 } },
+    limits: READ_EXPECTED },
   newStats()));
   const finishing = buildEngines(config, parts, d.finishing);
   parts.on("brand-kit", "built by code from a signed identity");

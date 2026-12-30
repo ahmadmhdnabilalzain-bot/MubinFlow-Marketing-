@@ -28,10 +28,21 @@ import { payNeed } from "../src/server/data/order-truth";
 import { CLIENT, jobWorld } from "./job-world";
 
 let w: Awaited<ReturnType<typeof jobWorld>>;
-beforeAll(async () => { w = await jobWorld({ brief: false }); }, 120_000);
+beforeAll(async () => {
+  w = await jobWorld({ brief: false });
+  // the client has a logo and a site: no order here waits for one (4lu)
+  const store = w.kit.ports.store, key = `${CLIENT}/paid-search`;
+  await giveList(store, CLIENT, "earlier", "paid-search");
+  const r = await store.get(CLIENT, "intake-chat", key);
+  if (!r.ok) throw new Error(r.message);
+  const at = new Date().toISOString();
+  const put = await store.replace(CLIENT, "intake-chat", { ...r.record,
+    floor: { ...r.record.floor, logoFiles: { value: "logo.svg", at },
+      website: { value: "example.com", at } } }, r.version);
+  if (!put.ok) throw new Error(put.message);
+}, 120_000);
 afterAll(async () => { await w?.kit.close(); });
 
-const LINE = en.signup.checkoutHeld.listNotComplete;
 const FORMS: Record<string, [string, string]> = {
   "organic-social": [FORM_COLLECTION, "/start/social"],
   "search-optimisation": [SEARCH_FORM, "/start/seo"] };
@@ -46,7 +57,8 @@ async function told(order: string, job: string) {
   const page = await html(await Checkout({
     params: Promise.resolve({ client: CLIENT }),
     searchParams: Promise.resolve({ order }) }));
-  expect(words(card)).toContain(LINE);
+  expect(words(card)).toContain(en.payFirst[
+    need.code as "list-not-complete"]);
   for (const at of [card, page]) {
     expect(at).toContain(`href="${need.href!.replace(/&/g, "&amp;")}"`);
   }
