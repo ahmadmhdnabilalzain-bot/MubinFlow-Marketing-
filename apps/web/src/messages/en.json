@@ -1335,26 +1335,6 @@
         "website": "I want a website: after the tier, we open a chat about it"
       },
       "noTiers": "Your tiers are being prepared. They appear here when ready.",
-      "progress": {
-        "title": "Where the study stands",
-        "of": "{done} of {all} steps done",
-        "brief": "Brief",
-        "recommendation": "Recommendation",
-        "state": {
-          "waiting": "Waiting",
-          "in-progress": "In progress",
-          "done": "Done"
-        },
-        "discipline": {
-          "social": "Social media",
-          "copy": "Copywriting",
-          "design": "Design",
-          "arabic": "Arabic language",
-          "search": "Search",
-          "paid": "Paid ads management",
-          "website": "Website"
-        }
-      },
       "questions": {
         "title": "Waiting for you",
         "none": "Nothing waits for you now.",

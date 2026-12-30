@@ -9,7 +9,7 @@ import Link from "next/link";
 import {
   Card, Frame, Problem,
 } from "../../../components/signup/frame";
-import { Progress, Questions } from
+import { Questions } from
   "../../../components/signup/study";
 import { askLabel } from "../../../lib/ask-label";
 import { noticeLines } from "../../../lib/notice-lines";
@@ -61,7 +61,6 @@ export default async function Checkout({ params, searchParams }: {
   // no service on record: no price and no name until the chat asks (4tz)
   const unnamed = !!order && order.state !== "paid" && !order.held
     && !(order.service ?? order.orderedServices?.[0]);
-  const progress = await w.progress(client);
   const asks = await waitingFor(seat, client);
   const gate = await w.spend(client);
   const paying = order ? await w.flow.payState(client, order.id)
@@ -83,7 +82,6 @@ export default async function Checkout({ params, searchParams }: {
     {noticeLines((order?.notices ?? []).filter((n) => !(n.kind === "held"
       && n.at === order?.held?.at))).map((n) => <p key={n} role="status"
       className="rounded-xl bg-wash px-4 py-3 text-sm">{n}</p>)}
-    <Progress p={progress} />
     {asks.ok ? <Questions rows={asks.value.filter(
       (x) => x.for === "client").map((x) => askLabel(x))} /> : null}
     <Card><form action={orderService} className="flex flex-col gap-2">
