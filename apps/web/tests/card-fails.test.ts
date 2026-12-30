@@ -19,7 +19,7 @@ import { ENV, prodKit } from "./prod-kit";
 
 const h = vi.hoisted(() => ({ world: undefined as unknown }));
 vi.mock("../src/server/signup", () => ({
-  signupWorld: async () => h.world }));
+  signupWorld: async () => h.world, clientWorld: async () => h.world }));
 afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals();
   delete (globalThis as { __signup?: unknown }).__signup; });
 

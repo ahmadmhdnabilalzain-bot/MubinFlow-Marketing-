@@ -27,8 +27,6 @@ export async function PayStep({ client, order, waiting, missing, mend,
   action: (form: FormData) => void | Promise<void> }) {
   if (received) return <Received why={received} href={mend} />;
   const t = await getTranslations("payFirst");
-  // held in English until its Arabic passes the gate (4wa)
-  const held = await getTranslations("signup.checkoutHeld");
   const lang = await getLocale() === "ar" ? "ar" : "en";
   // the home page's own words for an order that waits for answers
   const same = (id: string) => <AppHome id={id} lang={lang} />;
@@ -47,9 +45,7 @@ export async function PayStep({ client, order, waiting, missing, mend,
         ? <p className="font-semibold">{same("answers-title")}</p> : null}
       <p className="text-sm text-ink-3" role="status"
         data-testid="pay-waiting" data-code={waiting}>
-        {owesAnswers(waiting)
-          ? (waiting === "list-not-complete" ? missing : undefined)
-            ?? held("listNotComplete")
+        {waiting === "list-not-complete" && missing ? missing
           : t.has(waiting as never) ? t(waiting as never)
             : t("payments-off")} {same("work-starts")}</p></>}
     {owesAnswers(waiting) && mend
