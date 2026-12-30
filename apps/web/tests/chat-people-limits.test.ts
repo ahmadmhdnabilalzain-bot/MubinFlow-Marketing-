@@ -15,6 +15,7 @@ describe("the chat's limits", () => {
     const src = readFileSync(path.resolve(import.meta.dirname, "..", "..",
       "..", "packages", "runner", "src", "sdk-session.ts"), "utf8");
     // the file that builds the model call, with no turn limit either
+    expect(src).toMatch(/query\(\{ prompt: promptOf\(r\), options:/);
     expect(src).not.toMatch(/maxTurns:/);
     expect(src).not.toMatch(/maxBudgetUsd/);
   });
