@@ -48,3 +48,18 @@ PARTS 2 and 3  every tools/paid-yes-*.test.mjs (35 files)
   One yes, the run killed at each write, one send (the tests'
   own check against the stand-in seller's log): film, logo, 3D,
   music, picture, website picture, restyle, speech, words.
+
+Verdict readers (a quoted form is not a verdict), 30 December
+On the real team queue with real records and a stand-in seat (no model):
+a stuck launch; the first seat answers that it saw nothing and quotes a
+form of an answer.
+head 0ba5f9887d (before)
+quoted  asked: account-manager | retried: cafe/J1 | matter: taken
+head afd1444b61 (after)
+quoted  asked: account-manager,managing-director | retried: nothing | open
+fenced  asked: account-manager | retried: cafe/J1 | matter: taken
+alone   asked: account-manager | retried: cafe/J1 | matter: taken
+Typecheck 8 of 8 packages touched. Whole suites on afd1444b61:
+arabic-gate 235 passed 1 skipped; contract 3815; engine 3039;
+marketing 4928; mockup-studio 176; viewer-av 36; all passed.
+worker-service and host-prod: running when this was written.
