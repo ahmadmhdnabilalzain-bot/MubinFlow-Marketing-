@@ -3,6 +3,7 @@
 // release of a document, and the client's requests. It holds no rule:
 // the engine decides who is asked, and the status machine moves a
 // document.
+import { marketingBriefProof } from "./orchestrator-brief-yes";
 import type { MarketingOperatorSettings } from "@payroll/contract";
 import { marketingOk } from "../ports";
 import {
@@ -190,10 +191,12 @@ async function document(p: Ports, input: unknown, releasing: boolean):
       : "only the recommendation takes a tier");
   }
   const said = i.proof ?? `signed in as ${seat.signer.userId}`;
+  const proof = i.artifact === "client-brief"
+    ? await marketingBriefProof(p, i.client, i.version, said) : said;
   const args = { client: i.client, signer: seat.signer, today: day.date,
     artifact: i.artifact, version: i.version, period: i.period,
     key: i.key, tier: i.tier, visualEvidence: p.visualEvidence,
-    proof: choosing ? `Tier chosen: ${i.tier}. ${said}` : said };
+    proof: choosing ? `Tier chosen: ${i.tier}. ${said}` : proof };
   const tx = await marketingTx(p.store, i.client, (s) => choosing
     ? marketingChooseDocument(s, args) : releasing
       ? marketingReleaseDocument(s, args) : marketingApproveDocument(s, args));
