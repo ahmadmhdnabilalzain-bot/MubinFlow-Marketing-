@@ -74,6 +74,7 @@ packages/asset-pipe/src/licences.ts
 packages/asset-pipe/src/paid.ts
 packages/asset-pipe/src/zip.ts
 packages/audio-check/py/separate.py
+packages/audio-check/py/test_separate.py
 packages/audio-check/src/separate.ts
 packages/audio-check/src/stems.ts
 packages/audio-check/src/voicefree.ts
@@ -106,7 +107,6 @@ packages/business-kit/src/idml/xml.ts
 packages/business-kit/src/idml/zipw.ts
 packages/business-kit/src/kashida.ts
 packages/business-kit/src/pdf-out.ts
-packages/captions/py/accuracy.py
 packages/captions/src/cues.ts
 packages/captions/src/cuts.ts
 packages/captions/src/formats.ts
@@ -328,7 +328,6 @@ packages/image-effects/live/run.mjs
 packages/image-effects/live/sources-map.mjs
 packages/image-effects/live/sources.mjs
 packages/image-effects/src/check.ts
-packages/image-effects/src/sample.ts
 packages/image-score/py/aesthetic.py
 packages/image-score/py/score.py
 packages/image-score/py/scorers.py
@@ -378,9 +377,6 @@ packages/package-plan/src/types.ts
 packages/page-templates/live/forms.ts
 packages/page-templates/live/site-blocks.ts
 packages/page-templates/live/vite-build.ts
-packages/page-templates/src/behave.ts
-packages/page-templates/src/export.ts
-packages/page-templates/src/jsx.ts
 packages/page-templates/src/needs.ts
 packages/piece-post/src/adapters.ts
 packages/piece-post/src/confirm.ts
@@ -406,7 +402,6 @@ packages/pilot/src/page-recommend.ts
 packages/pilot/src/page-runs.ts
 packages/pilot/src/page.ts
 packages/proof-gpu/checks/run.mjs
-packages/proof-gpu/scripts/chromium-gpu.sh
 packages/proof-gpu/scripts/judge.ts
 packages/proof-gpu/scripts/shots.ts
 packages/proof-gpu/scripts/throttle.ts
@@ -452,7 +447,6 @@ packages/scene-kit/src/textures/generate.ts
 packages/scene-kit/src/textures/index.ts
 packages/scene-kit/src/textures/media-port.ts
 packages/scene-kit/src/textures/pbr.ts
-packages/scene-kit/src/textures/png.ts
 packages/scene-kit/src/textures/proc/index.ts
 packages/scene-kit/src/textures/proc/mesh.ts
 packages/scene-kit/src/textures/proc/obj.ts
@@ -542,7 +536,6 @@ packages/site-runtime/scripts/proof-web-b-strands.ts
 packages/site-runtime/src/consent/banner.ts
 packages/site-runtime/src/consent/focus.ts
 packages/site-shop/scripts/live-run.ts
-packages/site-shop/src/recorded-door.ts
 packages/social-chain/src/bars.ts
 packages/social-chain/src/brief.ts
 packages/social-chain/src/chain.ts
@@ -590,7 +583,6 @@ packages/worker-service/scripts/w-instant-build-proof.ts
 packages/worker-service/scripts/w-script-first-proof.ts
 packages/worker-service/src/cli.ts
 packages/worker-service/src/figures-learn.ts
-packages/worker-service/src/pilot-host.ts
 tools/ad-script-check.mjs
 tools/app-art.mjs
 tools/app-judge.mjs

@@ -21,7 +21,10 @@ export function walk(node, visit, path = []) {
 }
 
 // a list member goes with its comma and, when alone, with its line
-function spanOf(text, { start, end }) {
+function spanOf(text, { start: at, end, leadingComments }) {
+  // a note to the type checker goes with the line it speaks about
+  const note = leadingComments?.find((c) => /@ts-/.test(c.value));
+  const start = note?.start ?? at;
   let to = end;
   const comma = /^[ \t]*[,;]/.exec(text.slice(to));
   if (comma) to += comma[0].length;

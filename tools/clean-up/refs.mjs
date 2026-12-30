@@ -19,8 +19,11 @@ export function openRefs(root) {
     }
   };
   const cache = new Map();
+  let edited = new Map();
   const js = (f) => {
-    if (!cache.has(f)) cache.set(f, JS.test(f) ? read(f) : null);
+    if (!cache.has(f)) {
+      cache.set(f, JS.test(f) ? read(f, edited.get(f)) : null);
+    }
     return cache.get(f);
   };
   // every file a name passes through on its way to who asks for it
@@ -62,5 +65,10 @@ export function openRefs(root) {
     return [clean, P.join(P.dirname(from), s), P.join(pkg, clean)]
       .some((p) => set.has(p));
   };
-  return { tree, res, js, reach, imports, points, chain };
+  // from here on the tree is read as it will be once rewritten
+  const use = (edits) => {
+    edited = edits;
+    cache.clear();
+  };
+  return { tree, res, js, reach, imports, points, chain, use };
 }

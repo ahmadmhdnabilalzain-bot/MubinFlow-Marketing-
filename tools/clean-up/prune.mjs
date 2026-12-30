@@ -22,6 +22,14 @@ function uses(node) {
   return out;
 }
 
+const assigned = (node) => {
+  const out = [];
+  walk(node, (n) => {
+    if (n.type === 'AssignmentExpression') out.push(...uses(n.left));
+  });
+  return out;
+};
+
 const declared = (s) => {
   const d = s.type === 'ExportNamedDeclaration' ? s.declaration : s;
   if (!d) return [];
@@ -71,6 +79,10 @@ function sweep(body, gone, dead, drop, names) {
     }
     drop.add(s);
     changed = true;
+    // cases that relied on a setup that went cannot run without it
+    if (/^(before|after)/.test(calleeName(call))) {
+      for (const n of assigned(s)) dead.add(n);
+    }
     if (CASE.test(calleeName(call))) {
       if (/^(test|it|describe)$/.test(calleeName(call))) {
         names.push(titleOf(call));
