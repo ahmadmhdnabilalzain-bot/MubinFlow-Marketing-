@@ -141,6 +141,13 @@ export const submits = (input) => session(async (r) => {
   r.emit({ kind: 'message', text: 'Submitted for review.' });
 });
 
+/** What a returning signer asks, in the five parts a change has. */
+const ASKED = { where: 'The first section of the document.',
+  wrong: 'Say who is asked: it names nobody, though a return must.',
+  becomes: 'The section names the person who is asked.',
+  how: 'Add one sentence that names that person.',
+  stays: 'Every other line stays as it is.' };
+
 /** A signer's session: reads the document to the end of every part
  * the host asks for, then passes (or returns) it. */
 export function signs(client, artifact, decision = 'pass', version = 1,
@@ -178,11 +185,6 @@ export function signs(client, artifact, decision = 'pass', version = 1,
           change: ASKED }] });
   });
 }
-
-// a return says where, what is wrong, what it becomes, how and what stays
-const ASKED = { where: 'the whole brief', wrong: 'nobody is named to ask',
-  becomes: 'the brief says who is asked', how: 'name the person',
-  stays: 'the rest' };
 
 /** The points the run's task names as the signer's own. */
 const named = (r) => {

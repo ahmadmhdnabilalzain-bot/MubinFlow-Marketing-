@@ -25,6 +25,11 @@ export const RULES = [
   M('packages/contract/src/marketing-internals.ts',
     'Arabic marks a word is cut by; never shown'),
   M('tools/lib/lift-ask.mjs', 'the marks a review is split by; never shown'),
+  M(['packages/contract/src/marketing-public.ts',
+    'packages/contract/src/marketing-public-known.ts',
+    'packages/contract/src/marketing-public-text.ts'],
+  'address words and "at"/"dot" a private contact is found by; never '
+    + 'shown'),
   S('tools/lib/had-testkit.mjs', 'made-up praise of the stand-in seats'),
   G('apps/web/src/messages/', 'the app messages and their records'),
   M('tools/lib/five-services-allowed.json',
