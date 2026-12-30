@@ -54,6 +54,9 @@ export type ServiceOptions = {
   support?: (at: string) => Promise<unknown>;
   /** The watch's ruled talks, once a tick, over every client. */
   watched?: (at: string) => Promise<unknown>;
+  /** The clients' kept approvals our gate check could not finish, asked
+   * again when due, once a tick (gate-kept.ts). */
+  kept?: () => Promise<unknown>;
 };
 
 /** What one tick did. */
@@ -304,6 +307,7 @@ export function createService(o: ServiceOptions) {
     await dueActions(now.at);
     await hooked("support-answer", o.support, now.at);
     await hooked("watch-after", o.watched, now.at);
+    await hooked("kept-approvals", o.kept, now.at);
     keep.hb.waiting = report.waiting.map((x) => ({ ...x, since: now.at }));
     await keep.beat(new Date().toISOString(), { state: "idle" });
     return report;

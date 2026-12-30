@@ -1,11 +1,11 @@
-// LEDGER 4uw: the handover is never more than 30 minutes behind the
+// LEDGER 4uw, 5en: the handover is never more than 2 hours behind the
 // newest commit. Exit 1 when the stamp is missing, badly formed or stale.
 import fs from 'node:fs';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const STAMP = /^Updated: (\d{4}-\d{2}-\d{2}T\d{2}:\d{2})Z$/;
-export const LIMIT_MIN = 30;
+export const LIMIT_MIN = 120;
 
 /** Pure check. commitIso may be null (stamp format only). */
 export function checkFresh(text, commitIso = null) {

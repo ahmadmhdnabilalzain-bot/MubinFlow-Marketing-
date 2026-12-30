@@ -5872,10 +5872,15 @@ The owner's words are in
   let's proceed." It lifts "Dont open new ones" (5eh) and the wait for their
   word before what follows step 2 (5ej, 5ek, 5el). The order of the five
   tasks and the proof before and after each merge stay.
-  Rule: finished and checked sub-sessions are archived; as many workers as
-  the work needs are opened; all five tasks are finished one after the other,
-  each with its proof, without waiting for a new word in between.
-  Then, about 08:15 UTC, on sub-sessions from before the five tasks: "if it
+  Then, about 08:00 UTC, on sub-sessions from before the five tasks: "if it
   contradicts with the stuff that we are doing ... definitely no changes in
   the plan. We have to finish step 2 now, then task 3, 4, 5, whatever is
   pending." It confirms 5ec: that older work is not used.
+  Rule: finished and checked sub-sessions are archived; as many workers as
+  the work needs are opened; all five tasks are finished one after the other,
+  each with its proof, without waiting for a new word in between.
+- **5en** (2026-12-30) Owner, at 11:30 UTC: "you don't need to update the
+  [handover] every half an hour. You can do it every 2 hours for now." It
+  replaces the 30 minutes of 4uw and 4zr; what an update holds stays.
+  Rule: while work runs, HANDOVER.md is brought up to date and pushed at
+  least every 2 hours; the check fails past 2 hours.

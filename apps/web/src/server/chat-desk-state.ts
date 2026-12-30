@@ -29,6 +29,8 @@ export type Msg = { id: string; at: number; text: string;
   settled?: boolean; order?: string; secret?: boolean;
   /** Its turn was refused: an earlier line is not its answer. */
   unanswered?: boolean;
+  /** The client was shown that it is in, while we could not answer. */
+  signed?: boolean;
   /** Turns for it that failed. */
   tries?: number;
   /** Put aside after too many: since when, and when it is next tried. */
@@ -39,11 +41,15 @@ export type Msg = { id: string; at: number; text: string;
 export type Line = { id: string; at: number; code: LineCode;
   step?: Step;
   /** The service's own plain line, when it refused for good. */
-  said?: string };
+  said?: string;
+  /** The refusal's own code. */
+  cause?: string };
 export type Talk = { client: string; service: string; said: Msg[];
   lines: Line[]; version: number; fails: number; nextTry: number;
   /** When the team was told: the shared clock counts from here. */
   since?: number | undefined;
+  /** A silent or refusing seat: the shared quiet clock, no try. */
+  quiet?: { since: number; next: number } | undefined;
   lease: { owner: string; until: number } | null;
   run: { since: number; step: Step;
     /** The turn's last sign of life. */
@@ -77,9 +83,10 @@ export function nextTryAt(fails: number, since: number, now: number) {
 }
 
 export function addLine(t: Talk, at: number, code: LineCode,
-  step?: Step, said?: string): Talk {
+  step?: Step, said?: string, cause?: string): Talk {
   const line = { id: `l${t.lines.length + 1}`, at, code,
-    ...(step ? { step } : {}), ...(said ? { said } : {}) };
+    ...(step ? { step } : {}), ...(said ? { said } : {}),
+    ...(cause ? { cause } : {}) };
   return { ...t, lines: [...t.lines, line] };
 }
 

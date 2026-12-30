@@ -256,7 +256,9 @@ export async function reviewed(ctx) {
   if (done.ok || !done.returns) return done;
   return sendBack(ctx, { why: `the reviewer refused the page: ${
     done.returns.join(' | ')}`, returns: done.returns.map((r) => ({
-    seat: BUILD_SEATS[0], why: r })) });
+    seat: BUILD_SEATS[0], why: r })),
+  // a repair on a manager's ruling is shown the page as it was built
+  ...(done.ruled && { refused: builtDir(ctx.file) }) });
 }
 
 /** Why the contact check may not ask now, or null. */

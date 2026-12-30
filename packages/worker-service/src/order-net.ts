@@ -1,12 +1,17 @@
 // The net below every single mend. A paid order that is not delivered and
 // not ended is cared for only by: an open row or matter nobody has answered,
 // a clock that ends within a day or on a date the order's plan set, or an
-// answer under an hour old, or a job running. A wait on the client is left
-// three days. In every other state, known or not, it has one row for the
-// account manager: the same row again, never a second, closed once cared for.
+// answer under an hour old, or a job running. A step whose agent was silent
+// three times is not cared for, though it is asked again. A wait on the
+// client is left three days. In every other state, known or not, it has one
+// row for the account manager: the same row again, never a second, closed
+// once cared for.
+import { closeOwed } from "./order-close";
+import { filed, filer } from "./order-net-row";
 import { CLIENT_STEPS, logoState } from "./logo-order";
 import { logoEvents } from "./logo-store";
-import { noticeLate } from "./delay-late";
+import { filmAwaited, oursHeld } from "./ads-waits";
+import { noticeLate, OUR_AD } from "./delay-late";
 import {
   marketingHeldAlarm, marketingHeldOver, marketingShown,
 } from "@payroll/marketing/marketing";
@@ -62,6 +67,11 @@ const website: Kind = { ...flow, held: (r, now) => {
     ? client(o.since) : stuck(o.step);
 } };
 
+/** A logo has client steps of its own: its brief, its facts, its review. */
+const logo: Kind = { ...website, held: (r, now) =>
+  (CLIENT_STEPS as readonly string[]).includes(r.step ?? "")
+    ? client((r as { since?: string }).since) : website.held(r, now) };
+
 /** The review window of what was shown; past it, nothing wakes it. */
 function shownFor(o: SocialRecord, shownAt: string | undefined,
   now: number): Held | "waits" {
@@ -78,8 +88,14 @@ const social: Kind = { ...flow, held: (r, now) => {
   // passed and waiting its turn behind one with the client or changing
   const asked = (o.pieces ?? []).some((p) => p.status === "waiting"
     || p.status === "revising");
+  // the month is shown a day after the scripts' window: while one is with
+  // the client, what is already made waits with it
+  const reading = !o.making?.shownAt && o.scripts
+    && Date.parse(o.scripts.deadline) + DAY > now
+    && (o.pieces ?? []).some((p) => pieceTurn(p) === "client-script");
   for (const p of o.pieces ?? []) {
     if (p.status === "approved") continue;
+    if (reading && p.status === "held" && p.check === "passed") continue;
     // our remade film asks the client; a film waiting for our own look
     // has its item on the team's page
     if (p.status === "waiting" && p.awaitsYes) {
@@ -91,8 +107,8 @@ const social: Kind = { ...flow, held: (r, now) => {
     if (asked && p.status === "held" && p.check === "passed") continue;
     const script = p.check === "script" && o.scripts
       && Date.parse(o.scripts.deadline) > now;
-    if (script) continue;
-    // a script still open past its window is the client's, not stuck
+    if (script && pieceTurn(p) !== "client-script") continue;
+    // within its window or past it, an open script is the client's
     if (pieceTurn(p) === "client-script") {
       out.client = [out.client, p.scripting!.openedAt].filter(Boolean)
         .sort()[0]!;
@@ -121,14 +137,23 @@ const social: Kind = { ...flow, held: (r, now) => {
 } };
 
 /** A running campaign is watched to the end of the days its plan covers. */
-const ads: Kind = { ...flow, unpaid: () => false, held: (r, now) => {
-  const o = r as unknown as AdsState;
+const adsStep = (o: AdsState, now: number): Held => {
   // a step of the client's that failed on our side is ours until it passes
   if (["link", "creatives", "money"].includes(o.step)
     && !o.failures?.[o.step]) return client(o.since);
   return o.step === "running" && o.plan
     && Date.parse(o.plan.startDate) + PLAN_DAYS * DAY > now
     ? clear : stuck(o.step);
+};
+
+/** An ad held on our side is late on us, whatever step the others are at;
+ * a film file awaited from the client raises no row. */
+const ads: Kind = { ...flow, unpaid: () => false, held: (r, now) => {
+  const o = r as unknown as AdsState;
+  const step = filmAwaited(o) && !o.failures?.[o.step] ? clear
+    : adsStep(o, now);
+  return oursHeld(o).length
+    ? { ...step, stuck: [...step.stuck, OUR_AD] } : step;
 } };
 
 const search: Kind = { ...flow,
@@ -157,6 +182,12 @@ const schedule: Kind = { ...flow, unpaid: () => false, held: (r, now) => {
   // the client's yes is awaited by the content order: its row is the one
   if (posts.some(([id]) => !o.sent?.[id] && !o.approvals?.[id]
     && o.shownAt?.[id])) return clear;
+  // the client links their accounts; with nothing planned yet the content
+  // order's row is the one. A step that fails is ours until it passes
+  if (!o.failures?.[o.step]) {
+    if (o.step === "link") return client(o.since);
+    if (o.step === "calendar" && posts.length === 0) return clear;
+  }
   const report = o.reportAt && Date.parse(o.reportAt) > now
     && posts.every(([id]) => o.sent?.[id]);
   return report ? clear : stuck(o.step);
@@ -164,7 +195,7 @@ const schedule: Kind = { ...flow, unpaid: () => false, held: (r, now) => {
 
 /** Every order a client can buy. A logo order is kept as a website's. */
 export const ORDER_KINDS: Record<string, Kind> = { "social-order": social,
-  "website-order": website, "logo-order": website, "ads-order": ads,
+  "website-order": website, "logo-order": logo, "ads-order": ads,
   "search-order": search, [SCHEDULE]: schedule };
 
 const names = (text: string, order: string) =>
@@ -205,13 +236,21 @@ async function asked(e: JobEnv, client: string, order: string, now: number) {
 const ofOrder = (job: string, order: string) =>
   job.split(":").includes(order);
 
-/** The order's own job runs again by itself within the day. */
+/** Silent asks of one step after which the team is told of it. */
+const SILENT_ASKS = 3;
+
+/** The order's own job runs again by itself within the day (`near`). A
+ * seat that stays silent is asked again too, and may be for ever: after
+ * its third silence it cares for nothing, and `mute` says since when. */
 async function retried(e: JobEnv, client: string, order: string,
   now: number) {
-  const jobs = await e.records.list<JobState>("job-state", `${client}/`);
-  return jobs.some(({ value: j }) => ofOrder(j.job, order)
-    && j.nextTryAt !== undefined && Date.parse(j.nextTryAt) > now
-    && Date.parse(j.nextTryAt) - now <= DAY);
+  const jobs = (await e.records.list<JobState>("job-state", `${client}/`))
+    .map((x) => x.value).filter((j) => ofOrder(j.job, order)
+      && j.nextTryAt !== undefined && Date.parse(j.nextTryAt) > now
+      && Date.parse(j.nextTryAt) - now <= DAY);
+  const mute = jobs.filter((j) => (j.silent ?? 0) >= SILENT_ASKS);
+  return { near: mute.length < jobs.length,
+    mute: mute.map((j) => j.silentSince ?? "").sort()[0] };
 }
 
 /** A job of this kind holds its lease: it is at work across this tick. */
@@ -236,6 +275,11 @@ async function awaited(e: JobEnv, client: string, order: string,
     : `waiting for the client since ${seen.slice(0, 10)}: remind them.`;
 }
 
+/** What the team reads of an agent that stays silent. */
+const mutes = (since: string) => `its agent has not answered since ${
+  since.slice(0, 16).replace("T", " ")} UTC. It is asked again by itself; `
+  + "find out why it is silent.";
+
 async function one(e: JobEnv, client: string, order: string,
   name: string, rec: Rec, at: string) {
   const store = e.host.ports.store, now = Date.parse(at);
@@ -251,17 +295,21 @@ async function one(e: JobEnv, client: string, order: string,
   }, at);
   const [row] = got.own;
   const open = row && !row.closedAt && !row.answer;
+  const again = await retried(e, client, order, now);
   const cared = kind.ended(rec) || kind.unpaid(rec) || got.cared
-    || await running(e, client, name)
-    || await retried(e, client, order, now);
+    || await running(e, client, name) || again.near;
   const held = cared ? clear : kind.held(rec, now);
   const why = held.stuck.length
-    ? `nothing wakes ${held.stuck.join(", ")}. Make what is missing or end `
-      + "the order."
+    ? again.mute !== undefined ? mutes(again.mute)
+      : `nothing wakes ${held.stuck.join(", ")}. Make what is missing or `
+        + "end the order."
     : held.client === null ? null
       : await awaited(e, client, order, held.client, at);
+  // another rule's row is its own to close and to word
+  const by = await filer(e, client, order);
+  const theirs = by !== undefined && by !== name;
   if (why === null) {
-    if (open) {
+    if (open && !theirs) {
       await marketingHeldOver(store, client, row.subject,
         "the order is cared for", at);
     }
@@ -269,9 +317,10 @@ async function one(e: JobEnv, client: string, order: string,
   }
   const said = `order ${order} stands still at ${rec.step ?? "its step"}: `
     + why;
-  if (open && row.figures.startsWith(said)) return;
+  if (open && (theirs || row.figures.startsWith(said))) return;
   // the same row, with how often it has been opened
   const times = row ? (row.history?.length ?? 0) + (open ? 1 : 2) : 1;
+  await filed(e, client, order, name);
   // the client's own line says whose turn it is
   await marketingHeldAlarm(store, client, rowOf(order),
     held.stuck.length ? `order ${order}` : `order ${order}${YOURS}`,
@@ -314,6 +363,9 @@ async function teamBegun(e: JobEnv, client: string, o: Order, at: string) {
     && worked(t, at)) : null;
 }
 
+/** The rule below, as the filer of its rows. */
+const BEFORE = "unbegun";
+
 /** A paid order no machine has begun an hour after its payment. */
 async function unbegun(e: JobEnv, client: string, at: string) {
   const store = e.host.ports.store, now = Date.parse(at);
@@ -322,8 +374,15 @@ async function unbegun(e: JobEnv, client: string, at: string) {
   if (!paid.ok || !jobs.ok) return;
   const states = await e.records.list<JobState>("job-state", `${client}/`);
   for (const { record: o } of paid.records) {
-    if (o.state !== "paid" || !o.paidAt
-      || now - Date.parse(o.paidAt) < HOUR) continue;
+    const mine = await filer(e, client, o.id) === BEFORE;
+    if (o.state !== "paid" || !o.paidAt) {
+      if (mine) {
+        await marketingHeldOver(store, client, rowOf(o.id),
+          "the order no longer waits to start", at);
+      }
+      continue;
+    }
+    if (now - Date.parse(o.paidAt) < HOUR) continue;
     const ids = orderIds(o.id, jobs.records);
     let begun = states.some((s) => ids.some((id) =>
       ofOrder(s.value.job, id)));
@@ -336,8 +395,10 @@ async function unbegun(e: JobEnv, client: string, at: string) {
     if (team === null) continue;
     if (begun || team) {
       // a row filed before its machine began is over
-      await marketingHeldOver(store, client, rowOf(o.id),
-        "its work has begun", at);
+      if (mine) {
+        await marketingHeldOver(store, client, rowOf(o.id),
+          "its work has begun", at);
+      }
       continue;
     }
     const got = await asked(e, client, o.id, now);
@@ -349,6 +410,7 @@ async function unbegun(e: JobEnv, client: string, at: string) {
     if (got === null || got.cared || told) continue;
     const [row] = got.own;
     if (row && !row.closedAt && !row.answer) continue;
+    await filed(e, client, o.id, BEFORE);
     await marketingHeldAlarm(store, client, rowOf(o.id), `order ${o.id}`,
       marketingShown(`order ${o.id} stands still: paid ${
         o.paidAt.slice(0, 10)}, and no machine has begun it.`, 400), at,
@@ -373,6 +435,8 @@ async function unmade(e: JobEnv, client: string, at: string) {
 
 /** Run at every tick, after the order machines had their turn. */
 export async function orderNet(e: JobEnv, client: string, at: string) {
+  await closeOwed(e, client, at, Object.keys(ORDER_KINDS)).catch((x: unknown) =>
+    logError(x, { client, job: "order-net", ts: at }));
   await unbegun(e, client, at).catch((x: unknown) =>
     logError(x, { client, job: "order-net", ts: at }));
   await unmade(e, client, at).catch((x: unknown) =>

@@ -7,6 +7,7 @@ import {
 import {
   marketingTalkTakeBackOwed, type MarketingTalk, type MarketingTalkMove,
 } from "./talks";
+import { aloneOf } from "../../../../tools/lib/strict-answer.mjs";
 
 export type MarketingTakeBack = { takeBack: boolean; words: string };
 
@@ -31,14 +32,7 @@ export const marketingTalkTakeBackQuestion = (t: MarketingTalk): string =>
  * or false with words of its own is no answer. */
 export function marketingTakeBackRead(reply: unknown):
   MarketingTakeBack | null {
-  let got = reply;
-  if (typeof got === "string") {
-    try {
-      got = JSON.parse(/\{[\s\S]*\}/.exec(got)?.[0] ?? "null");
-    } catch {
-      return null;
-    }
-  }
+  const got = typeof reply === "string" ? aloneOf(reply) : reply;
   const o = got as { takeBack?: unknown; words?: unknown } | null | undefined;
   return typeof o?.takeBack === "boolean" && typeof o.words === "string"
     && marketingSpoken(o.words)

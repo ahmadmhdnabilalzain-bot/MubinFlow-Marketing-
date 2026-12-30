@@ -22,7 +22,9 @@ import {
 } from "@payroll/engine/marketing";
 import { marketingOk, type MarketingStore } from "../ports";
 import { marketingKeyedId } from "./common";
-import { marketingTalkHeldAlarm } from "./talks-held";
+import {
+  marketingHeldAlarm, marketingHeldOver, marketingTalkHeldAlarm,
+} from "./talks-held";
 
 /** What the seats say, in their own words; null when a seat gave nothing
  * to act on. `fact` is what was done: filed as an event, never as a
@@ -90,7 +92,7 @@ async function decided(t: MarketingTalk, who: MarketingTalk["asker"],
  * could not be asked, "undone" when its decision failed to be done. */
 async function moveOf(t: MarketingTalk, who: MarketingTalk["asker"],
   seats: MarketingTeamSeats, now: string):
-  Promise<MarketingTalkMove | "undone" | "vague" | null> {
+  Promise<MarketingTalkMove | "undone" | "vague" | "held" | "key" | null> {
   try {
     if (marketingTalkTakeBackOwed(t) && who === t.ruler) {
       const back = marketingTakeBackRead(await seats.takeBack?.(t,
@@ -112,6 +114,9 @@ async function moveOf(t: MarketingTalk, who: MarketingTalk["asker"],
       : marketingTalkRefused)(t, who, marketingSaid(c.words, who), now);
   } catch (x) {
     console.error(`talk ${t.id}: ${who} was not moved: ${String(x)}`);
+    // a held call is no try; a refused key is ours, told at once
+    if ((x as { held?: unknown } | null)?.held) return "held";
+    if ((x as { account?: unknown } | null)?.account) return "key";
     return x instanceof MarketingTeamActFailed ? "undone" : null;
   }
 }
@@ -150,6 +155,19 @@ const held = (t: MarketingTalk) => marketingTalkDue(t)
   || (t.ruler !== undefined && marketingTalkUnclear(t, t.ruler))
   || (marketingTalkNoes(t).length > 0 && !marketingTalkNoDue(t));
 
+const keySubject = (t: MarketingTalk) => `key talk ${t.id}`;
+
+/** The team's one row for a refused key, closed by the answer. */
+async function keyRefused(store: MarketingStore, client: string,
+  t: MarketingTalk, seat: string, now: string) {
+  const subject = keySubject(t);
+  if (!await marketingHeldAlarm(store, client, { talk: t, subject },
+    subject, `our key or credit was refused asking ${seat} on talk `
+    + `${t.id}. It is asked again by itself.`, now)) {
+    throw new Error(`talk ${t.id}: the team was not told of the key`);
+  }
+}
+
 /** The open talks of the team queue for a client, moved as far as the
  * seats will go; each move is stored before the next is asked. */
 export async function marketingTeamTalkRun(store: MarketingStore,
@@ -174,6 +192,11 @@ export async function marketingTeamTalkRun(store: MarketingStore,
     for (let seat = next(t, asked); seat; seat = next(t, asked)) {
       const m = await moveOf(t, seat, seats, now);
       if (m === "undone") break;
+      if (m === "held" || m === "key") {
+        asked.add(seat);
+        if (m === "key") await keyRefused(store, client, t, seat, now);
+        continue;
+      }
       if (m === null || m === "vague") {
         asked.add(seat);
         const note = m === null ? marketingTalkUnheard : marketingTalkVague;
@@ -188,6 +211,10 @@ export async function marketingTeamTalkRun(store: MarketingStore,
         continue;
       }
       if (!await keep(actedOn(m.talk, now))) break;
+      if (!await marketingHeldOver(store, client, keySubject(t),
+        "the seat answered", now)) {
+        console.error(`talk ${t.id}: the key row was not closed`);
+      }
       // a new ruling is a new question for each side
       if (m.talk.turns.at(-1)?.kind === "ruling"
         || m.talk.turns.at(-2)?.kind === "ruling") asked.clear();

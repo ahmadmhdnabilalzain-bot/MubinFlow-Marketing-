@@ -9,6 +9,9 @@ import { claudeSeatDrafter } from "../src/support-draft";
 import { quietMs } from "../../../tools/lib/seat-silence.mjs";
 import { MIX1, monthRig } from "./social-month-kit";
 
+// a client who has bought nothing
+const bare = { list: async () => ({ ok: true, records: [] }) } as never;
+
 describe("a regulated client's script", () => {
   const rig = () => monthRig({ mix: MIX1, firstDay: "2026-12-28",
     plan: true, regulated: true });
@@ -71,14 +74,17 @@ describe("the support drafter", () => {
       + "setInterval(() => {}, 1000);\n");
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
     let done = false;
-    const got = claudeSeatDrafter(root, root, "INT-t")({ seat:
+    const got = claudeSeatDrafter(root, root, bare, "INT-t")({ seat:
       "account-manager", matter: "other", topic: "other", lang: "en",
-      message: "hello", round: 1 } as never).finally(() => { done = true; });
+      message: "hello", round: 1 } as never)
+      .then(() => null, (e: unknown) => e)
+      .finally(() => { done = true; });
     await vi.advanceTimersByTimeAsync(quietMs() - 1_000);
     expect(done).toBe(false);
     await vi.advanceTimersByTimeAsync(2_000);
     vi.useRealTimers();
-    expect(await got).toMatchObject({ ok: false,
+    // a hung seat has given no answer: thrown on as silence
+    expect(await got).toMatchObject({ noAnswer: true,
       message: expect.stringContaining("no sign of life") });
   }, 8000);
 });

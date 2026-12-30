@@ -77,8 +77,8 @@ async function reopen(kind: string, change: (body: any) => void) {
   const path = join(dir, "store", `${C}.jsonl`);
   const lines = (await readFile(path, "utf8")).trim().split("\n");
   // the document's own line, the cited ones stay as they are
-  const mine = lines.findLastIndex((l) =>
-    JSON.parse(l).ops[0].args[1].envelope?.artifact === kind);
+  const mine = lines.map((l) =>
+      JSON.parse(l).ops[0].args[1].envelope?.artifact).lastIndexOf(kind);
   const o = JSON.parse(lines[mine]!);
   delete o.sum;
   change(o.ops[0].args[1].body);

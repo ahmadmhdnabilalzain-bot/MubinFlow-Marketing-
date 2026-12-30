@@ -2,9 +2,9 @@
 // held row and the order rests. An answer to the alarm starts it again,
 // once; a silent talk's hold is also asked again by the clock. No other
 // hold is ever started by time.
-import { logError } from "./error-log";
+import { closeAnswered, closeDone, closeRows } from "./order-close";
 import {
-  marketingHeldAlarm, marketingHeldOver, marketingHeldToldUp,
+  marketingHeldAlarm, marketingHeldToldUp,
   marketingRowByWords,
   marketingRowStep,
 } from "@payroll/marketing/marketing";
@@ -14,7 +14,7 @@ import type { OrderKind, OrderRecord } from "./order-kind";
 import type { JobResult } from "./types";
 
 type HeldResult = Extract<JobResult, { code: "held" }>;
-type Noted = NonNullable<OrderRecord["held"]>[number];
+export type Noted = NonNullable<OrderRecord["held"]>[number];
 
 /** Minutes after a silent hold that its asking `n` (from 0) is due: 10,
  * 60, then every 360 (tools/lib/talk-unfinished.mjs keeps the same). */
@@ -181,6 +181,14 @@ const roundRow = (matter: string) =>
 const due = (h: Noted, at: string) => h.clock === true
   && Date.parse(at) - Date.parse(h.since!) >= dueAfter(h.tries!) * 60_000;
 
+/** The count after an asking at `at`: it takes in every time passed, so
+ * times missed while nothing ran are not made up one a tick. */
+const triesBy = (h: Noted, at: string) => {
+  let n = h.tries! + 1;
+  while (due({ ...h, tries: n }, at)) n += 1;
+  return n;
+};
+
 /** A row decided by a declared reply only: free words are filed on its
  * alarm and change nothing. */
 const declaredRow = (matter: string) =>
@@ -246,7 +254,7 @@ async function answered(e: JobEnv, client: string, held: Noted[],
  * reply that takes it back, an answer ends it. */
 function after(h: Noted, said: Said, at: string): Noted[] {
   const { stopped: _s, ...plain } = h;
-  if (said.clock) return [{ ...h, tries: h.tries! + 1, woken: true }];
+  if (said.clock) return [{ ...h, tries: triesBy(h, at), woken: true }];
   if (said.stop) return [{ ...h, stopped: true }];
   // the row stays, told once, and the step runs once
   if (said.goOns !== undefined) {
@@ -256,41 +264,11 @@ function after(h: Noted, said: Said, at: string): Noted[] {
     tries: h.tries ?? 0, released: true }] : [];
 }
 
-/** Closes the rows of notes that are over: each alarm by itself. */
-export async function closeRows(e: JobEnv, client: string,
-  held: readonly Noted[], why: string, at: string): Promise<void> {
-  for (const h of held) {
-    if (!await marketingHeldOver(e.host.ports.store, client, h.alarm, why,
-      at)) throw new Error(`talk-held/${h.alarm} could not be closed`);
-  }
-}
-
-/** A step of the order ran: a row of that step (or one that names none)
- * that a person ever answered is over, however often it was raised again,
- * so none stays open on work done. A failure leaves it for the next step
- * that runs; the step itself stands. */
-export async function closeAnswered(e: JobEnv, client: string,
-  order: string, at: string, step?: string): Promise<void> {
-  try {
-    const l = await e.host.ports.store.list(client, "alarm", (a) =>
-      a.order === order && a.subject.startsWith("run ")
-      && a.closedAt === undefined
-      && (a.answer !== undefined
-        || (a.history ?? []).some((h) => h.answer !== undefined))
-      && (a.step === undefined || a.step === step));
-    if (!l.ok) throw new Error(l.message);
-    await closeRows(e, client, l.records.map((x) =>
-      ({ alarm: x.record.subject }) as Noted), DONE, at);
-  } catch (x) {
-    logError(x, { client, job: "close-answered" });
-  }
-}
-
 /** The one place a step that ended well closes its own rows: those it was
  * held by, and those answered on the way. */
 export async function stepDone(e: JobEnv, client: string, order: string,
   rec: Pick<OrderRecord, "held">, at: string, step: string): Promise<void> {
-  await closeRows(e, client, rec.held ?? [], DONE, at);
+  await closeDone(e, client, order, rec.held ?? [], at);
   await closeAnswered(e, client, order, at, step);
   delete rec.held;
 }

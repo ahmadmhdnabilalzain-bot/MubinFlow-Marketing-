@@ -30,7 +30,7 @@ if (!f.ok) throw new Error(f.message);
 say(`entry ${f.entry.id}: payment, seat ${f.entry.seat}, `
   + `escalatesTo ${f.entry.escalatesTo}`);
 const r = await marketingAnswerSupport({ store, now },
-  claudeSeatDrafter(root, jobs));
+  claudeSeatDrafter(root, jobs, store));
 say(`pass: ${JSON.stringify(r)}`);
 const m = await store.list("operator-own", "client-message");
 for (const { record: x } of m.ok ? m.records : []) {

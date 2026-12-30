@@ -1,0 +1,19 @@
+Review w-review-3-chats, run 2026-12-30. No model, no paid call.
+
+Meeting tools, scripted through the real tool host:
+vitest run review-meeting-round and mt1 (packages/marketing)
+ Test Files  3 passed (3)
+      Tests  35 passed (35)
+
+Whole suites:
+marketing
+ Test Files  536 passed (536)
+      Tests  5012 passed (5012)
+runner
+ Test Files  55 passed (55)
+      Tests  310 passed | 1 skipped (311)
+intake-reader
+ Test Files  5 passed | 1 skipped (6)
+      Tests  23 passed | 1 skipped (24)
+
+tsc (marketing): exit 0. tools/check-lines.mjs: ok.

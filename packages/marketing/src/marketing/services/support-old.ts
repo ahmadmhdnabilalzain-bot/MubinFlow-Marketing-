@@ -30,6 +30,7 @@ Promise<void> {
   }
   if (!held) return;
   const d = await marketingSupportAsked(draft, { seat: e.seat, round: 1,
+    client: e.client,
     matter: e.matter, topic: e.topic, lang: e.lang, email: e.email,
     order: e.order, message: e.message, final: true });
   // no draft: the next pass asks again

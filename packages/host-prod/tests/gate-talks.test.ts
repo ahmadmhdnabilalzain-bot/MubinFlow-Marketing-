@@ -166,8 +166,11 @@ describe("the host's gate when the panel never agrees", () => {
       .toContain("act on the ruling");
     const alarms = await h.ports.store.list(CLIENT, "alarm",
       (a) => a.kind === "talk-held");
-    const subjects = alarms.ok
+    const all = alarms.ok
       ? alarms.records.map((r) => r.record.subject) : [];
+    // the ruler is silent: the gate did not run, one row says so
+    expect(all.filter((n) => n.startsWith("gate "))).toHaveLength(1);
+    const subjects = all.filter((n) => !n.startsWith("gate "));
     expect(subjects).toHaveLength((await talks(h)).length);
     expect(new Set(subjects).size).toBe(subjects.length);
     // each row carries its talk's own name, and answering it is taken

@@ -26,12 +26,15 @@ const copy = doc("copy-deliverable", "rim-202612-001", { assets: [
 
 describe("an approved piece", () => {
   it("becomes a post at its slot, held for the client", async () => {
-    const x = store([calendar, copy, film("rim-202612-001")]);
+    const x = store([calendar, copy,
+      { ...film("rim-202612-001"), jobNumber: "C-0001-J001" }]);
     const got = await storeApprovedPosts(x.s, "acme", AT);
     expect(got).toMatchObject([{ piece: "rim-202612-001",
       state: "stored" }]);
     const post = MarketingPost.parse([...x.all["post"]!.values()][0]);
+    // the job it was made in travels with it
     expect(post).toMatchObject({ platform: "instagram",
+      jobNumber: "C-0001-J001",
       // a film names its frame-rate class, or no platform takes it
       kind: "short-video", rateClass: "film",
       dueAt: "2026-12-28T15:30:00.000Z",

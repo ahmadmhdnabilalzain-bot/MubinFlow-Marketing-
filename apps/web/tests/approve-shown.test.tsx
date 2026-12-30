@@ -14,11 +14,13 @@ import { loadFixture } from
 import { passFloor } from
   "../../../packages/marketing/tests/marketing/floor-kit";
 import { JobApproval } from "../src/components/client/job-cards";
+import { Refusal } from "../src/components/refusal";
 import { jobAct, jobOf } from "../src/server/data/mine-job";
 import en from "../src/messages/en.json";
 import { CLIENT, jobWorld, dropSamplePictures } from "./job-world";
 
 vi.mock("next-intl/server", () => ({
+  getLocale: async () => "en",
   getTranslations: async (ns: string) => {
     const m = ns.split(".").reduce<unknown>((o, k) => (o as Record<string,
       unknown>)[k], en) as Record<string, string>;
@@ -139,4 +141,19 @@ describe("the approval binds to what the page showed", () => {
       expect(await card()).not.toContain("<form");
       expect(await click(shown)).toMatchObject({ code: "exists" });
     });
+});
+
+describe("an approval while a change is open", () => {
+  it("says the change comes first", async () => {
+    const put = await w.kit.ports.store.create(CLIENT, "job-adjustment", {
+      client: CLIENT, jobNumber: w.job, round: 1, request: "Bigger title",
+      askedAt: new Date().toISOString(), done: false });
+    if (!put.ok) throw new Error(put.message);
+    settings("fourth");
+    const r = await click((await view()).shown!);
+    expect(r).toMatchObject({ ok: false, code: "change-first" });
+    const html = new Response((await prerender(await Refusal(
+      { code: "change-first", message: "" }))).prelude);
+    expect(await html.text()).toContain("being made first");
+  });
 });

@@ -42,6 +42,7 @@ import { zernioWriters } from "./ads-zernio-doors";
 import { clientAssets } from "./ads-assets";
 import { mediaPrintOf } from "./ads-print";
 import { editOver, type AdsEdit } from "./ads-edit";
+import { orderForm } from "./ads-agreed";
 import { adsFormStore } from "./ads-form";
 import {
   causesOver, causeViewOver, fileCauseOver, type CauseInput,
@@ -137,9 +138,12 @@ export function adsOrderPort(h: ProdHost): AdsOrderPort {
       // once it is paid; one lowered on the page counts at once, a
       // higher one only with a new yes
       const agreed = own ? await agreedAed(h, client, order) : undefined;
-      const form: MarketingAdsForm | undefined = own && agreed !== undefined
-        ? { ...own, adBudget: { ...own.adBudget,
-          monthlyAed: Math.min(agreed, own.adBudget.monthlyAed) } }
+      // any other change waits for their yes too: the agreed form runs
+      const base = own && agreed !== undefined
+        ? await orderForm(h, own) : undefined;
+      const form: MarketingAdsForm | undefined = base
+        ? { ...base, adBudget: { ...base.adBudget, monthlyAed: Math.min(
+          agreed!, own!.adBudget.monthlyAed, base.adBudget.monthlyAed) } }
         : undefined;
       const rules = await rulesOf(rec, client, h.ports);
       return { ...(form ? { form } : {}),
@@ -211,7 +215,7 @@ Promise<string | undefined> {
 export function metaInputsOf(h: ProdHost): MetaAdsDeps["inputs"] {
   const forms = adsFormStore(h.db, h.time.iso), rec = records(h);
   return async (client, order, _p, creatives) => {
-    const f = await forms.read(order);
+    const f = await orderForm(h, await forms.read(order));
     if (!f || f.client !== client) return { ok: false,
       why: "no ads form on the order" };
     const posts = await rec.get<Record<string, string>>("ads-posts",
@@ -289,12 +293,14 @@ Promise<CreativeMaker> {
   const brief = briefOfBook(h);
   return preflightedMaker(e, adsMaker({ ask, brief, media: assets.media,
     film: assets.film,
-    form: (o) => forms.read(o) }), read ? panelReadOver(read) : null,
+    form: async (o) => orderForm(h, await forms.read(o)) }),
+  read ? panelReadOver(read) : null,
   adSigner(sign, brief, assets.bytes, filmReports({ records: e.records,
     bytes: assets.bytes, watch: s.film ?? filmWatchOf(process.env, {
       job: "INT-ads-films", capEnv: "MARKETING_ADS_FILM_CAP_USD",
       service: "paid-social" }) })),
-  async (o) => { const f = await forms.read(o); return f && adsFieldsOf(f); },
+  async (o) => { const f = await orderForm(h, await forms.read(o));
+    return f && adsFieldsOf(f); },
   h.time.iso, read ? (role, system, task) => read({ role, system, task })
     : undefined);
 }
@@ -514,6 +520,7 @@ export async function viewOver(rec: AdsRecords, client: string,
     ...(c.creative.search ? { search: c.creative.search } : {}),
     ...(c.creative.media ? { media: c.creative.media } : {}),
     ...(c.creative.film ? { film: c.creative.film } : {}),
+    ...(c.refused ? { refused: c.refused } : {}),
     left: Math.max(0, 2 - c.rounds) })),
   // the paused campaigns an earlier plan left: kept, never deleted
   retired: (s.retired ?? []).map((x) => ({ platform: x.platform,

@@ -10,6 +10,36 @@ import { had, ruled } from '../lib/had-testkit.mjs';
 import { counted } from './calls.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { makes, seesNew, step, walking } from './plant.mjs';
+import { released } from './shelf.mjs';
+import { previewOne } from '../lib/preview-run.mjs';
+import { concept, facts, PNG, prompt, seams, verdict }
+  from '../lib/preview-testkit.mjs';
+
+/** The returned walk: the real run of one concept, both paid takes spent
+ * and ruled, then a person's release; its writer is read at the seat. */
+async function releasedTake() {
+  const m = await import('../../packages/marketing/src/marketing/index.ts');
+  const docs = fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-take-'));
+  const wordmark = path.join(docs, 'wordmark.png');
+  fs.writeFileSync(wordmark, PNG);
+  const s = seams({ prompts: [prompt('take one'), prompt('take two')],
+    verdicts: [verdict('back')] });
+  const writer = counted(s.d.ask);
+  const talk = counted(async (q) => {
+    const asked = `${q.system ?? ''}${q.task}`;
+    const text = /"confirmed"/.test(asked) ? had('I have it.')
+      : /"stands"/.test(asked) ? ruled('Lose the cut hand.')
+        : 'The hand is cut off.';
+    return { text, costUsd: 0 };
+  });
+  const run = () => previewOne(concept(), facts({ orderId: 'o1' }, { m, docs,
+    wordmark, jobsRoot: path.join(docs, 'jobs') }),
+  { ...s.d, ask: writer, talkAsk: talk });
+  await run();
+  await run();
+  await released();
+  await run();
+}
 
 export default async function probe() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-preview-'));
@@ -64,5 +94,9 @@ export default async function probe() {
     await step(heard, (left) => left?.[0] ?? '',
       round === 4 ? heard : undefined).catch((e) => e);
   }
-  return { third: talks()[0] };
+  const third = talks()[0];
+  if (['whole', 'two'].includes(process.env.TALK_PLANT)) {
+    await releasedTake();
+  }
+  return { third };
 }

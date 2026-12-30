@@ -34,6 +34,9 @@ const en = {
     inForce: "Monthly ad budget in force: AED {aed} a month.",
     higher: "The budget in force stays AED {aed}. To spend AED {typed} "
       + "a month, say yes to your updated brief in your ads chat.",
+    waits: "Your change waits for your yes. Until you say yes to your "
+      + "updated brief in your ads chat, your ads run as you agreed "
+      + "before, at no more than AED {aed} a month.",
     none: "No ad budget is in force yet: nothing is spent until you say "
       + "yes to your brief in your ads chat.",
   },

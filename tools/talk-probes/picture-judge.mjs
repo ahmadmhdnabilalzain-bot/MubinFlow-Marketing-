@@ -125,7 +125,8 @@ function sendPhoto({ dir, file }, bytes = 'the shop') {
   const photo = path.join(dir, 'shop.png');
   fs.writeFileSync(photo, bytes);
   const intake = path.join(dir, 'intake.json');
-  fs.writeFileSync(intake, JSON.stringify({ uploads: [{ name: 'shop.png',
+  fs.writeFileSync(intake, JSON.stringify({ brief: 'the brief in the '
+    + 'client\'s own words', uploads: [{ name: 'shop.png',
     ref: photo, use: { allowed: true }, look: { own: true, sharp: true,
       privateData: false, shows: 'the shop' } }] }));
   fs.writeFileSync(file, JSON.stringify({ ...read(file),
@@ -156,6 +157,12 @@ export default async function probe() {
     return released().then(() => run(() => false, kept));
   } : SAME);
   wordsOnRow(kept);
+  // the returned walk: a person's release buys the next make, and its
+  // maker is read at the seat
+  if (['whole', 'two'].includes(process.env.TALK_PLANT)) {
+    await released();
+    await run(() => false, kept).catch(() => {});
+  }
   const open = { ...good, talks: good.talks.map((x) =>
     ({ ...x, state: 'answered' })) };
   const rec = signRecord(open, good.records.at(-1),

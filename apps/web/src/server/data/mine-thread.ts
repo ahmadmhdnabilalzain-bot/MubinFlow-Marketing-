@@ -157,10 +157,11 @@ async function gather(k: HostKit, seat: Seat, client: string,
   const input: ThreadInput = { intake: chat.ok ? { status:
     chat.record.status, turns: chat.record.turns } : null, adjust,
   messages: m.out, notices: n.out, deliveries: [...(dels.ok
-    ? dels.records.map((d) => ({ ...d.record, job: d.record.jobNumber }))
+    ? dels.records.map((d) => ({ ...d.record, job: d.record.jobNumber,
+      of: "website" as const }))
     : []), ...(await socialDeliveries(client)).map((d) => ({
     job: d.order, version: 1, name: d.name, bytes: d.bytes,
-    sha256: d.sha256 }))] };
+    sha256: d.sha256, of: "files" as const }))] };
   return { input, chat: chat.ok ? chat.record : null, numbers,
     marks: [...m.marks, ...n.marks] };
 }

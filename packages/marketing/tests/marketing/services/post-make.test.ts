@@ -14,8 +14,10 @@ const S = (r: R) => r.host.ports.store;
 async function put(r: R, name: string, more: object = {}, key?: string,
   jobNumber?: string) {
   const d: any = document(name, r.client, more);
+  const job = jobNumber
+    ?? (name === "content-calendar" ? "C-0001-J001" : undefined);
   const rec = { ...d, key: key ?? d.key,
-    ...(jobNumber ? { jobNumber } : {}) };
+    ...(job ? { jobNumber: job } : {}) };
   const w = await createCited(S(r), r.client, rec as never);
   if (!w.ok) throw new Error(`${name}: ${w.message}`);
 }
@@ -37,6 +39,15 @@ const actions = async (r: R) => ((await S(r).list(r.client, "action")) as any)
 
 async function rigged() {
   const r = await peopleRig();
+  for (const [kind, record] of [["client-file", { client: r.client,
+    number: "C-0001", strict: false, createdAt: "2026-12-01T09:00:00Z" }],
+  ["job", { client: r.client, number: "C-0001-J001", n: 1,
+    kind: "website", title: "Website",
+    openedBy: { kind: "client", id: "u1" },
+    openedAt: "2026-12-01T09:00:00Z" }]] as const) {
+    const made = await S(r).create(r.client, kind, record as never);
+    if (!made.ok && made.code !== "exists") throw new Error(made.message);
+  }
   await calendar(r);
   return r;
 }
@@ -68,11 +79,6 @@ describe("a signed piece becomes a post", () => {
   it("stores the post and the held action once, with the platform's "
     + "files", async () => {
     const r = await rigged();
-    const job = await S(r).create(r.client, "job", { client: r.client,
-      number: "C-0001-J001", n: 1, kind: "website", title: "Order",
-      openedBy: { kind: "system", id: "test" },
-      openedAt: "2026-12-01T00:00:00Z" });
-    expect(job.ok).toBe(true);
     await put(r, "design-deliverable", {}, KEY, "C-0001-J001");
     await put(r, "copy-deliverable", SIGNED, KEY);
     await exported(r, 1, "instagram.carousel-item", `${r.client}/media/a1.jpg`);
@@ -86,6 +92,10 @@ describe("a signed piece becomes a post", () => {
       state: "ready", kind: "carousel", dueAt: "2027-02-01T08:30:00.000Z",
       media: [`${r.client}/media/a1.jpg`, `${r.client}/media/a2.jpg`] });
     expect(p.words).toBeTruthy();
+    const cal = await S(r).list(r.client, "document", (d: any) =>
+      d.envelope.artifact === "content-calendar") as any;
+    expect(cal.records[0].record.jobNumber).toBe("C-0001-J001");
+    expect(p.jobNumber).toBe("C-0001-J001");
     const [a] = (await actions(r)).filter((x: any) => x.payload.ref === p.id);
     expect(a).toMatchObject({ state: "held", allowedBy: { by: "awaiting",
       person: "client" }, platform: "instagram", item: { type:

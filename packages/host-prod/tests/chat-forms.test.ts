@@ -74,4 +74,19 @@ describe("the forms the chat fills", () => {
       expect(await readSearchForm(searchFormRecords(h)!, "c", "o"))
         .toMatchObject({ site: "https://shop.ae/", areas: ["dubai"] });
     });
+  it("says a form the ads store refuses is refused", async () => {
+    const h = await prod();
+    const port = chatFormsPort(h);
+    const form = { platforms: [{ platform: "meta", adAccount: null }],
+      goal: "enquiries", emirates: ["dubai"], languages: ["english"],
+      monthlyAdBudgetAed: 3000, tier: "start",
+      accounts: { "meta-page": "yes" },
+      destination: { kind: "instant-form", pageId: "100200300",
+        formId: "400500600", link: "https://shop.ae/enquire" } };
+    expect(await port.file("c", "o", "paid-social", form))
+      .toEqual({ ok: true });
+    // another client's order: the store refuses it
+    expect(await port.file("d", "o", "paid-social", form)).toEqual(
+      { ok: false, message: "this order is another client's" });
+  });
 });

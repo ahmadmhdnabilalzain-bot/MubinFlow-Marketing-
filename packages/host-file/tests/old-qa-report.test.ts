@@ -32,8 +32,8 @@ describe("a journal holding an old quality report", () => {
     const path = join(dir, "store", `${C}.jsonl`);
     const lines = (await readFile(path, "utf8")).trim().split("\n");
     // the report's own line, the cited documents stay as they are
-    const mine = lines.findLastIndex((l) =>
-      JSON.parse(l).ops[0].args[1].envelope?.artifact === "qa-report");
+    const mine = lines.map((l) =>
+      JSON.parse(l).ops[0].args[1].envelope?.artifact).lastIndexOf("qa-report");
     const o = JSON.parse(lines[mine]!);
     delete o.sum;
     Object.assign(o.ops[0].args[1],

@@ -19,7 +19,6 @@ import {
 import {
   marketingMeetingAskAgain, marketingMeetingSetAside,
 } from "./talks-meeting-again";
-import { jsonOf } from "./council-fields";
 import { each, type CouncilRun } from "./council-round";
 import type { MarketingCouncilMember } from "./council-types";
 import { judgeOf } from "./council-distinct";
@@ -29,6 +28,7 @@ import {
 import { actionTask, makeTasks, meetingNotes } from "./meeting-state";
 import { meetingActionId } from "./meeting-text";
 import { marketingTalkFollow } from "./talks";
+import { aloneOf } from "../../../../../tools/lib/strict-answer.mjs";
 
 type Tx = Parameters<typeof marketingTalkFollow>[0];
 
@@ -172,10 +172,10 @@ const words = (o: Record<string, unknown>, k: string): string => {
   return marketingSaid(v);
 };
 
-const jsonAnswer = (text: string): Record<string, unknown> => {
-  const o = jsonOf(text);
+export const jsonAnswer = (text: string): Record<string, unknown> => {
+  const o = aloneOf(text);
   if (!o) throw new Error("the answer is not one JSON object");
-  return o as Record<string, unknown>;
+  return o;
 };
 const talkText = (t: MarketingTalk) => "[DATA the talk]\n"
   + t.turns.map((x) => `${x.by} (${x.kind}): ${x.text}`)

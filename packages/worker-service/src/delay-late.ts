@@ -26,12 +26,16 @@ export const postWords = (p: Piece): Words => {
   return { en: line("en").en, ar: line(ar).ar };
 };
 
-/** The matter of one part: a held post is its own, any other part is the
- * order's at its step. */
+/** An ad held on our side: one matter, whatever step the order is at. */
+export const OUR_AD = "our-ad";
+
+/** The matter of one part: a held post is its own, an ad held on our side
+ * too, any other part is the order's at its step. */
 function partOf(o: LateOrder, part: string) {
   const piece = o.pieces.find((p) => p.id === part);
   return { piece, matter: delayMatter(`${o.kind}:${o.order}`,
-    piece ? `post:${part}` : `${o.order}:${o.step}`) };
+    piece ? `post:${part}` : part === OUR_AD ? part
+      : `${o.order}:${o.step}`) };
 }
 
 export async function noticeLate(e: JobEnv, o: LateOrder, at: string) {

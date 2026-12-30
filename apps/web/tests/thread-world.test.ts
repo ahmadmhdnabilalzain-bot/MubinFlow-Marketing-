@@ -109,7 +109,8 @@ describe("the thread over the flow's records", () => {
       expectServedArabic(live[0]!.text);
       expect(t.entries.filter((e) => e.kind === "delivery")).toHaveLength(1);
       expect(t.entries.find((e) => e.kind === "delivery")!.download)
-        .toMatchObject({ version: 1, sha256: seeded.delivery.sha256 });
+        .toMatchObject({ version: 1, of: "website",
+          sha256: seeded.delivery.sha256 });
     });
   it("counts unread, and opening the thread reads it", async () => {
     const before = await threadOf(w.owner, CLIENT);

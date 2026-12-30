@@ -1797,13 +1797,10 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   call path, warm calls of a service read the stable part from the cache,
   measured live; a target of at least 90 per cent of a warm call's input tokens
   read from the cache, and a test fails on any break of the stable part.
-- 4uw: - While work runs, the lead commits and pushes `HANDOVER.md` at least
-  every 30 minutes: at every worker check (every 15 to 20 minutes, 4up) and at
-  once after any merge or owner instruction. - `HANDOVER.md` carries a line
-  `Updated: <UTC time>` near its top; a check fails when the integration
-  branch's newest commit is more than 30 minutes newer than that stamp. - Each
-  update says what runs, which branch holds what, the audit counts and the next
-  step, so another account can resume from the repository alone.
+- 4uw: While work runs, the lead brings HANDOVER.md up to date and pushes it at
+  least every 2 hours, and at once after a merge or an instruction of the owner;
+  it carries a line with its UTC time, and each update says what runs, which
+  branch holds what and the next step. (Replaced in part by 5en.)
 - 4ux: Before starting a unit the lead reads the machine's load: at or above one
   per core the unit runs as a full cloud sub-session, below that an in-session
   subagent is fine; a test timed out under load is re-run once on a quiet
@@ -2330,9 +2327,10 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   (documents, links, products, buyers, brand, answers, comments), is kept there
   once with its source, and every service reads it from there; it is never held
   by one order only.
-- 4zr: every 30 minutes while work runs, the lead refreshes the chat record
-  (tools/chat-record.mjs), brings HANDOVER.md and docs/briefs/lead-notes.md up
-  to date, and pushes.
+- 4zr: The update is detailed enough that another account of the owner can go on
+  without them repeating themselves: the lead refreshes the chat record
+  (tools/chat-record.mjs), HANDOVER.md and docs/briefs/lead-notes.md, at least
+  every 2 hours while work runs. (Replaced in part by 5en.)
 - 4zs: the film's work shown so far (key frames and script) is refused and
   stopped; none of it is reused, and no new film is made before its script is
   written from the pool's script guides and read by the owner (4xa).
@@ -2543,10 +2541,9 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   lines read, its fingerprint and the faults found; the audit is called done
   only when a check finds a row for every file. Until then he is told what share
   is read, never that the pool is audited.
-- 5bh: this is the order of work, each step finished before the next is called
-  done. Where two lines of the pool clash and no word of his settles it, the
+- 5bh: Where two lines of the pool clash and no word of his settles it, the
   higher standard holds, in visuals above all; his own decisions stand, and no
-  no of his is loosened by it (5bc).
+  no of his is loosened by it (5bc). (Replaced in part by 5cl.)
 - 5bi: mubinflow.ae shows three live products: MubinFlow - Insurance Brokers,
   MubinFlow - Marketing and MubinFlow - Projects (one live record of a building
   project, for developers, consultants and main contractors in the UAE). The
@@ -2872,23 +2869,12 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
 - 5ea: merge 2 lands in two steps; loops are done only after both.
 - 5eb: no worker waits for the weekly allowance.
 - 5ec: old paused work stays shut.
-- 5ed: only steps 1 and 2 have workers until the owner says otherwise.
 - 5ee: the clean-up covers all files, code lines and spent branches.
-- 5ef: nothing new is started in step 2.
 - 5eg: nothing is added until each of the five tasks is confirmed to them.
-- 5eh: no new sub-session is opened until the owner says so.
 - 5ei: every website client gets the files and a PDF guide that covers every
   common host, whatever host they name; we connect nothing.
-- 5ej: the lead finishes step 2 fully, starts nothing after it, then writes a
-  deep, detailed hand-over and stops.
-- 5ek: results and state are saved in the repository, step 2 stays open, and the
-  next account goes on from the hand-over.
-- 5el: step 2 goes on from the newest saved state; no new sub-session is opened,
-  and what follows step 2 waits for their word.
 - 5em: finished and checked sub-sessions are archived; as many workers as the
   work needs are opened; all five tasks are finished one after the other, each
-  with its proof, without waiting for a new word in between. Then, about 08:15
-  UTC, on sub-sessions from before the five tasks: "if it contradicts with the
-  stuff that we are doing ... definitely no changes in the plan. We have to
-  finish step 2 now, then task 3, 4, 5, whatever is pending." It confirms 5ec:
-  that older work is not used.
+  with its proof, without waiting for a new word in between.
+- 5en: while work runs, HANDOVER.md is brought up to date and pushed at least
+  every 2 hours; the check fails past 2 hours.

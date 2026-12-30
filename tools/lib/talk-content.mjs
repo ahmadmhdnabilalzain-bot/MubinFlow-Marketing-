@@ -2,6 +2,7 @@
 // data (org/talk-content.json); the ask, the shape and the door read them
 // there. Nothing is counted, cut or summed up: a point is there or not.
 // imported, not read: the web app bundles this file
+import { aloneOf } from './strict-answer.mjs';
 import DATA from '../../org/talk-content.json' with { type: 'json' };
 import { ASKINGS } from './talk-ruling.mjs';
 
@@ -136,9 +137,7 @@ export function linesAsk(kind) {
 
 const parsed = (reply) => {
   if (typeof reply !== 'string') return reply;
-  try { return JSON.parse(/\{[\s\S]*\}/.exec(reply)[0]); } catch {
-    return {};
-  }
+  return aloneOf(reply) ?? {};
 };
 
 /** The holes of the list `v`, whose entries are `kind`'s; an empty or

@@ -87,6 +87,7 @@ async function loop(e: MarketingWalkEnv, client: string, period: string,
     waiting: [], boundReached: false };
   const { ports, options } = e;
   const held = keep(e, client, holder);
+  const resting = new Set<string>();
   try {
     for (let batch = 1; ; batch += 1) {
       if (held.lost() || !await renew(e, client, holder)) {
@@ -152,7 +153,8 @@ async function loop(e: MarketingWalkEnv, client: string, period: string,
       if (mt === "went") continue;
       const todo = (options.order ?? ((x) => [...x]))(
         s.steps.filter((x) => isAgent(x) && inside(x)));
-      if (await marketingTakeBatch(e, v.view, todo, w, batch) !== "went") {
+      if (await marketingTakeBatch(e, v.view, todo, w, batch, resting)
+        !== "went") {
         return marketingOk({ walk: w });
       }
     }

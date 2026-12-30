@@ -546,6 +546,17 @@
                     }
           },
           {
+           "id": "5dp-answer-held",
+           "order": "5dp",
+           "old": "a test that holds a guide to filling in the answer",
+           "words": ["gets your recommended choice"],
+           "only": ["^tools/"],
+           "plant": {
+            "file": "tools/a.test.mjs",
+            "text": "I don't know gets your recommended choice"
+           }
+          },
+          {
            "id": "5dp-nothing",
            "order": "5dp",
            "old": "a stop named \"no usable answer\"",
@@ -850,6 +861,12 @@
    "id": "5em",
    "order": "5em",
    "old": "finished sub-sessions",
-   "nothing": "an order of work: archive them, open what is needed"}
+   "nothing": "an order of work: archive them, open what is needed"},
+  {
+   "id": "5en",
+   "order": "5en",
+   "old": "the handover renewed every half hour",
+   "held": ["tools/check-handover-fresh.test.mjs"]
+  }
  ]
 }

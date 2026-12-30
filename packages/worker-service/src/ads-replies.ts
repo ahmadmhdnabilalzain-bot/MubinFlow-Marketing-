@@ -6,6 +6,7 @@
 // again before they go. Meta's 24-hour message window is kept; a
 // platform with no reply door promises none; nothing is ever sent for
 // a held message.
+import { noTry } from "../../../tools/lib/seat-silence.mjs";
 import type {
   AdsInbound, AdsPlatform, AdsRepliesPort, AdsSent,
 } from "./ads-ports";
@@ -154,8 +155,11 @@ export async function runReplies(port: AdsRepliesPort,
       const key = `${client}/${order}/${platform}/${m.id}`;
       const seen = await rec.get<Seen>("ads-reply", key);
       if (seen) { await settle(rec, key, seen, now(), run); continue; }
-      const d = await port.draft(client, order, m)
-        .catch(() => undefined);
+      // no answer is thrown on: the window stays and m is read again
+      const d = await port.draft(client, order, m).catch((e: unknown) => {
+        if (noTry(e)) throw e;
+        return undefined;
+      });
       if (!d) continue;
       let why: string | undefined = d.hold;
       if (!why) {

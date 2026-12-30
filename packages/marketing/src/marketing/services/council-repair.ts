@@ -17,7 +17,8 @@ export const COUNCIL_PREFACE = [
   "Council task, not a client job. Read the packet: `artifact_read` of",
   "client-brief, page by page until it says it was the last page.",
   "Write and submit nothing. Your LAST message is the JSON object",
-  "itself, in full; never point to an earlier message.",
+  "itself, in full, and nothing else: no line before or after it;",
+  "never point to an earlier message.",
 ].join(" ");
 
 /** The index of the question's first character in `prompt`, or -1

@@ -1701,6 +1701,92 @@
     "and the one new home page made for the website is the first",
     "proposal of the new look. Website screens are retaken after it."
    ]
+  },
+  "5ed": {
+   "by": [
+    "5em"
+   ],
+   "gone": "all",
+   "why": "as many workers as the work needs, for all five tasks"
+  },
+  "5ef": {
+   "by": [
+    "5em"
+   ],
+   "gone": "all",
+   "why": "step 2 is finished today and what its proof finds is mended"
+  },
+  "5eh": {
+   "by": [
+    "5em"
+   ],
+   "gone": "all",
+   "why": "sub-sessions are opened as the work needs"
+  },
+  "5ej": {
+   "by": [
+    "5em"
+   ],
+   "gone": "all",
+   "why": "the hand-over was written; the five tasks go on without a stop"
+  },
+  "5ek": {
+   "by": [
+    "5em"
+   ],
+   "gone": "all",
+   "why": "the next account took step 2 on"
+  },
+  "5el": {
+   "by": [
+    "5em"
+   ],
+   "gone": "all",
+   "why": "the tasks follow one another without waiting for a new word"
+  },
+  "5bh": {
+   "by": [
+    "5cl"
+   ],
+   "gone": [
+    "this is the order of work"
+   ],
+   "why": "5cl gives the order of work and says it replaces 5bh's",
+   "stands": [
+    "Where two lines of the pool clash and no word of his settles it, the",
+    "higher standard holds, in visuals above all; his own decisions stand,",
+    "and no no of his is loosened by it (5bc)."
+   ]
+  },
+  "4uw": {
+   "by": [
+    "5en"
+   ],
+   "gone": [
+    "(every|than) 30\\s+minutes"
+   ],
+   "why": "the handover is updated every 2 hours",
+   "stands": [
+    "While work runs, the lead brings HANDOVER.md up to date and pushes it",
+    "at least every 2 hours, and at once after a merge or an instruction of",
+    "the owner; it carries a line with its UTC time, and each update says",
+    "what runs, which branch holds what and the next step."
+   ]
+  },
+  "4zr": {
+   "by": [
+    "5en"
+   ],
+   "gone": [
+    "(every|than) 30\\s+minutes"
+   ],
+   "why": "the handover is updated every 2 hours",
+   "stands": [
+    "The update is detailed enough that another account of the owner can go",
+    "on without them repeating themselves: the lead refreshes the chat",
+    "record (tools/chat-record.mjs), HANDOVER.md and",
+    "docs/briefs/lead-notes.md, at least every 2 hours while work runs."
+   ]
   }
  },
  "noRule": {

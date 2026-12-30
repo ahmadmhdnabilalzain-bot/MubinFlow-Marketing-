@@ -25,7 +25,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
 
 export type SignupOptions = { supplier?: Supplier; textsDir?: string;
   now?: () => Date; payHook?: string; pricesFile?: string;
-  paymentsOn?: () => boolean };
+  paymentsOn?: () => boolean;
+  /** False for a reader: the pay call-back stays as it is. */
+  listen?: boolean };
 
 /** The sign-up world over a host. */
 export async function signupOf(h: ProdHost, o: SignupOptions = {}) {
@@ -67,7 +69,7 @@ export async function signupOf(h: ProdHost, o: SignupOptions = {}) {
     onThirdFailure: cardFailedOf(h) };
   const callback = (body: string, sig: string) =>
     handleCallback(paidWorld, body, sig);
-  h.useCallback(callback);
+  if (o.listen !== false) h.useCallback(callback);
   return { flow, book, proof, texts, now, showAed, fromFils,
     provider: chosen.name, pending: scripted.pending,
     closePage: (client: string, id: string) =>

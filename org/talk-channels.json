@@ -577,7 +577,8 @@
     "tools/lib/card-preview-command.mjs",
     "tools/lib/social-genfilm-draw.mjs",
     "tools/lib/picture-remake.mjs",
-    "tools/lib/picture-talk.mjs"
+    "tools/lib/picture-talk.mjs",
+    "tools/talk-probes/ruled-preview.mjs"
    ]
   },
   {
@@ -1020,7 +1021,8 @@
    "sites": [
     "packages/marketing/src/marketing/services/intake-watch-talk.ts",
     "packages/marketing/src/marketing/services/intake-watch-after.ts",
-    "packages/marketing/src/marketing/services/intake-chat-core.ts"
+    "packages/marketing/src/marketing/services/intake-chat-core.ts",
+    "packages/worker-service/src/watch-seats.ts"
    ]
   },
   {
@@ -1168,7 +1170,8 @@
   {
     "why": "asks a judge again through the caller's own door",
     "files": ["tools/lib/unread-ask.mjs",
-      "tools/lib/social-order-judge.mjs", "tools/judge-walk-testkit.mjs"]
+      "tools/lib/social-order-judge.mjs", "tools/judge-walk-testkit.mjs",
+      "tools/judge-walk-cut-testkit.mjs"]
   },
   {
     "why": "the walks' stand-in for the model: it refuses or passes a call",

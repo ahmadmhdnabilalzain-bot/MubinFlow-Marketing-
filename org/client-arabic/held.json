@@ -130,6 +130,11 @@
     "Please answer again whether your film file and your YouTube ",
     "link are the same film."
    ],
+   "standing.waits": [
+    "Your change waits for your yes. Until you say yes to your updated ",
+    "brief in your ads chat, your ads run as you agreed before, at no ",
+    "more than AED {aed} a month."
+   ],
    "standing.agreed": [
     "Monthly ad budget agreed: AED {aed}. Nothing is spent before ",
     "you pay."
@@ -1007,6 +1012,11 @@
    ]
   },
   "social": {
+   "lines.words-being-read": [
+    "We are reading your words for the script for {day} on ",
+    "{platform}. We will show you the script again before anything ",
+    "is made."
+   ],
    "lines.month-ready-some": [
     "Your month is ready: {count} posts, each with its caption, ",
     "hashtags, date and time. Sign in to approve them or tell us what ",
@@ -1398,6 +1408,10 @@
    "lines.window-changed": [
     "Your answer time has changed. Nothing waiting for you is ",
     "approved before {by}."
+   ],
+   "lines.reminder-late": [
+    "A reminder: something is still waiting for your answer. With no ",
+    "answer it is approved on {by}."
    ],
    "lines.window-changed-wait": [
     "Your answer time has changed. Nothing waiting for you is ",
@@ -2769,6 +2783,13 @@
    ]
   },
   "app-client-job": {
+   "last-check": [
+    "We have your approval. We are finishing our own last check."
+   ],
+   "change-first": [
+    "The change you asked for is being made first. You can ",
+    "approve after you have seen it."
+   ],
    "held-step": [
     "We are on it: this step is waiting on our side"
    ],
@@ -2778,6 +2799,10 @@
    ]
   },
   "app-client-chat": {
+   "file-secret": [
+    "{name} was not kept, because it holds a password or ",
+    "another secret. Please send it without."
+   ],
    "answers-in": [
     "Thank you. Your answers are in. We will tell you when work ",
     "on your order starts."
@@ -3103,6 +3128,10 @@
    ]
   },
   "ads-app": {
+   "editNotUsed": [
+    "The words you wrote for an ad could not be used, so the ad ",
+    "keeps its earlier words. Why: {why}"
+   ],
    "notPaused": [
     "Ads still run. Pause them in Google Ads, then disconnect."
    ],

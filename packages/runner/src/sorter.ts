@@ -7,7 +7,8 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { query } from "@anthropic-ai/claude-agent-sdk";
-import { heardFrom } from "../../../tools/lib/seat-silence.mjs";
+import { asIntake } from "./intake-usage";
+import { chatNoTry, heardFrom } from "../../../tools/lib/seat-silence.mjs";
 import type {
   MarketingIntakeSorter, MarketingSorterAnswer,
 } from "@payroll/marketing/marketing";
@@ -74,13 +75,16 @@ export function modelSorter(ask: AskModel): MarketingIntakeSorter {
       try {
         const prompt = sorterPrompt(input.statements);
         const n = input.statements.length;
-        const kinds = readKinds(await keptAnswer(
-          { seat: "sorter", client, system: SYSTEM, prompt },
-          () => ask(SYSTEM, prompt), (t) => readKinds(t, n) !== null), n);
+        const kinds = readKinds(await asIntake({ client,
+          step: "intake-sort", role: "client-onboarding" }, () =>
+          keptAnswer({ seat: "sorter", client, system: SYSTEM, prompt },
+            () => ask(SYSTEM, prompt),
+            (t) => readKinds(t, n) !== null)), n);
         return kinds ? { ok: true, kinds, textHash: input.textHash }
           : { ok: false, code: "invalid-input",
             message: "the answer was not the asked shape" };
-      } catch {
+      } catch (e) {
+        if (chatNoTry(e)) throw e; // no answer: the caller's to ask again
         return { ok: false, code: "unavailable",
           message: "the model did not answer" };
       }

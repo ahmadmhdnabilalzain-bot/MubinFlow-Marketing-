@@ -21947,15 +21947,14 @@
     "the layout, colors combination, menus, animation,,etc\""
    ],
    "applies": [
-    "process"
+    "picture"
    ],
-   "check": "n/a",
-   "reasonKey": "fact",
-   "reason": [
-    "fact (ledger map): superseded by 5dt: studies and ",
-    "guidelines were pool text"
+   "check": "code",
+   "evidence": [
+    "packages/contract/tests/marketing-floor.test.ts",
+    "packages/marketing/tests/marketing/floor-judge.test.ts"
    ],
-   "kinds": "all"
+   "kinds": "social-content social-campaigns pictures-and-video"
   },
   {
    "id": "L-4mj",
@@ -32090,6 +32089,25 @@
     "Workers prepare the fourth merge, task 4 and the clean-up ",
     "beside the proof of step 2; each goes to main in its order ",
     "with its own proof."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5en",
+   "source": {
+    "ledger": "5en",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"you don't need to update the [handover] every half an ",
+    "hour. You can do it every 2 hours for now.\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/check-handover-fresh.test.mjs"
    ],
    "kinds": "all"
   },

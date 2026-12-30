@@ -113,7 +113,9 @@ describe("SOC-21: a story beside every piece", () => {
       const r = rig(1, ["post"]);
       await r.tick();
       expect(r.delivered).toHaveLength(0);
-      r.hours(49);
+      r.hours(25);
+      await r.tick(); // the reminder
+      r.hours(24);
       await r.tick();
       expect(r.delivered[0]!.map((p) => p.id)).toEqual(["p1", "p1-story"]);
     });

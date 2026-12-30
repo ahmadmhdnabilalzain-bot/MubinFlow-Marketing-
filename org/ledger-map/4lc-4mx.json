@@ -286,10 +286,13 @@
  },
  {
   "id": "4mi",
-  "class": "fact",
-  "grade": "n/a",
-  "evidence": [],
-  "why": "superseded by 5dt: studies and guidelines were pool text"
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/contract/tests/marketing-floor.test.ts: the ten points",
+   "packages/marketing/tests/marketing/floor-judge.test.ts: the judge"
+  ],
+  "fix": "None needed"
  },
  {
   "id": "4mm",

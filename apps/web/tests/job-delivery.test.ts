@@ -43,8 +43,8 @@ describe("payment releases the build of its own order", () => {
   it("is not released by another order's payment", async () => {
     const other = await w.w.book.order(CLIENT, w.orderId);
     if (!other) throw new Error("no order");
-    await w.w.book.saveOrder({ ...other, id: `${CLIENT}-study`,
-      tier: "study", state: "paid" });
+    await w.w.book.saveOrder({ ...other, id: `${CLIENT}-other`,
+      state: "paid" });
     expect((await view()).gate.ok).toBe(false);
   });
   it("is released when its own order is paid", async () => {

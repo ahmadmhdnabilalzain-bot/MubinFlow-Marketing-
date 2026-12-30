@@ -77,6 +77,8 @@ export class UsageRefusal extends Error {
   constructor(message) {
     super(`usage refused: ${message}`);
     this.name = "UsageRefusal";
+    /** Our own door, not the client's doing. */
+    this.ours = true;
   }
 }
 
