@@ -30,18 +30,10 @@ async function withLook(steps: Script[], seen = look,
   second?: "yes" | "no" | "unclear") {
   const r = await t9Rig({});
   const chat = marketingIntakeChat({ ports: r.ports,
-<<<<<<< HEAD
-    agent: scripted(...steps).agent, reviewer: verdicts(YES).reviewer,
+    agent: opening(scripted(...steps).agent), reviewer: verdicts(YES).reviewer,
     looker: async () => seen,
     ...(second ? { second: async () => [{ picture: "*", says: second,
       condition: false }] } : {}) });
-||||||| merged common ancestors
-    agent: scripted(...steps).agent, reviewer: verdicts(YES).reviewer,
-    looker: async () => seen });
-=======
-    agent: opening(scripted(...steps).agent), reviewer: verdicts(YES).reviewer,
-    looker: async () => seen });
->>>>>>> origin/claude/w-fourth-join
   await chat.start({ client: CLIENT, order: "o1", service: "website" });
   return { chat };
 }
@@ -90,17 +82,9 @@ describe("real material", () => {
     async () => {
       const { chat } = await withLook([() => ({ say: "Hello." }),
         ready({ needs: [met], materials: [claim] })]);
-<<<<<<< HEAD
-      const r = await chat.upload(CLIENT, file, `here they are ${LIKES}`);
-      expect(r.ok && r.state.materials?.[0], JSON.stringify(r)).toMatchObject({
-||||||| merged common ancestors
-      const r = await chat.upload(CLIENT, file, `here they are ${LIKES}`);
-      expect(r.ok && r.state.materials?.[0]).toMatchObject({
-=======
       const r = await chat.upload(CLIENT, file, WORDS);
       if (!r.ok) throw new Error(r.message);
-      expect(r.state.materials?.[0]).toMatchObject({
->>>>>>> origin/claude/w-fourth-join
+      expect(r.state.materials?.[0], JSON.stringify(r)).toMatchObject({
         need: "screens", name: "booking.png", source: "client-upload" });
     });
 

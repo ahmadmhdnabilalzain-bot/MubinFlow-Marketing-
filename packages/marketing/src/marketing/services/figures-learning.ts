@@ -80,7 +80,6 @@ export const marketingMayAnswer = (agent: string,
   escalated: boolean) => agent === "operations-manager"
   ? escalated : agent === "account-manager" && !escalated;
 
-<<<<<<< HEAD
 /** Why a row on an ad budget takes no such answer: it is another's, or
  * the "done" does not name the figure agreed now. Words end nothing
  * that a done would. */
@@ -116,13 +115,6 @@ const NOT_BOUGHT = "Nothing was bought. The piece is still waiting: "
 const STOPPED = "Nothing more is wanted; nothing is bought and it stays "
   + "held.";
 
-/** What an alarm's answer holds (the contract's ceiling). */
-const ANSWER_HELD = 600;
-||||||| merged common ancestors
-/** What an alarm's answer holds (the contract's ceiling). */
-const ANSWER_HELD = 600;
-=======
->>>>>>> origin/claude/w-fourth-join
 
 /** A row of a held piece or comment: only a declared reply decides it. */
 export const marketingDeclaredRow = (subject: string) =>
@@ -159,23 +151,6 @@ export async function marketingNoteAlarm(store: MarketingStoreOps,
     marketingAlarmKey({ kind, subject }));
   if (!got.ok || got.record.closedAt !== undefined) {
     return { ok: false, why: "no open alarm" };
-  }
-<<<<<<< HEAD
-  if (words.length > ANSWER_HELD) {
-    return { ok: false, why: `an answer is ${ANSWER_HELD} characters or `
-      + "less; nothing was recorded" };
-||||||| merged common ancestors
-  if (got.record.answer !== undefined) {
-    return { ok: false, why: "the alarm is already answered" };
-  }
-  if (a.words.length > ANSWER_HELD) {
-    return { ok: false, why: `an answer is ${ANSWER_HELD} characters or `
-      + "less; nothing was recorded" };
-  }
-=======
-  if (got.record.answer !== undefined) {
-    return { ok: false, why: "the alarm is already answered" };
->>>>>>> origin/claude/w-fourth-join
   }
   const w = await store.replace(client, "alarm", { ...got.record,
     noted: [...got.record.noted ?? [], { by, at, words }] }, got.version);
@@ -357,10 +332,6 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     && !stopped
     && !(declared && a.reply)) {
     return { ok: false, why: "the alarm is already answered" };
-  }
-  if (answer.words.length > ANSWER_HELD) {
-    return { ok: false, why: `an answer is ${ANSWER_HELD} characters or `
-      + "less; nothing was recorded" };
   }
   const unfit = a.forClient && marketingReasonUnfit(a.forClient);
   if (unfit) return { ok: false, why: unfit };

@@ -55,16 +55,10 @@ async function open(tx: Tx, a: MarketingAlarm, at: string) {
     to: "operations-manager",
     question: `${marketingAlarmKey(a)}: ${a.figures}`,
     jobNumber: a.jobNumber }, at);
-<<<<<<< HEAD
-  const w = await tx.create(a.client, "consult",
-    { ...t, ...(a.piece ? { piece: a.piece } : {}) });
-||||||| merged common ancestors
-  const w = await tx.create(a.client, "consult", t);
-=======
   // an old price list is ours to read again, and no client's wait
-  const w = await tx.create(a.client, "consult", a.kind === "price-stale"
-    ? { ...t, housekeeping: true as const } : t);
->>>>>>> origin/claude/w-fourth-join
+  const w = await tx.create(a.client, "consult", { ...t,
+    ...(a.piece ? { piece: a.piece } : {}),
+    ...(a.kind === "price-stale" ? { housekeeping: true as const } : {}) });
   return w.ok ? null : marketingRefuse("store-failed", w.message);
 }
 
