@@ -9,8 +9,8 @@ import { MarketingAgentId } from "@payroll/contract";
 import {
   marketingGulfDate, marketingRefuse,
 } from "../ports";
-<<<<<<< HEAD
-import { roundIn } from "./meeting-state";
+import { makeTasks, roundIn, roundTask } from "./meeting-state";
+import type { MarketingStoreOps } from "./meeting-types";
 import {
   marketingMeetingClosedOutput, marketingMeetingPropose,
   marketingMeetingRepropose,
@@ -18,16 +18,6 @@ import {
 import {
   marketingDecisionTalks, marketingRedoOwed,
 } from "./talks-meeting-redo";
-||||||| merged common ancestors
-import { roundIn } from "./meeting-state";
-import { marketingMeetingClosedOutput, marketingMeetingPropose }
-  from "./talks-c";
-=======
-import { makeTasks, roundIn, roundTask } from "./meeting-state";
-import type { MarketingStoreOps } from "./meeting-types";
-import { marketingMeetingClosedOutput, marketingMeetingPropose }
-  from "./talks-c";
->>>>>>> origin/claude/w-fourth-join
 import { refusal } from "./toolhost-refusal";
 import { marketingFiling,
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
@@ -93,18 +83,12 @@ export async function marketingToolMeetingClose(env: MarketingToolEnv,
     }
     const bad = badClose(i, marketingGulfDate(now.instant));
     if (bad !== null) return marketingRefuse("bad-input", bad);
-<<<<<<< HEAD
-    const put = redo ? marketingMeetingRepropose : marketingMeetingPropose;
-    return await put(tx, m, got.version,
-||||||| merged common ancestors
-    return await marketingMeetingPropose(tx, m, got.version,
-=======
     if (i.again !== undefined) {
       return await nextRound(tx, m, got.version, i.again, now.instant)
         ?? marketingClosedOk();
     }
-    return await marketingMeetingPropose(tx, m, got.version,
->>>>>>> origin/claude/w-fourth-join
+    const put = redo ? marketingMeetingRepropose : marketingMeetingPropose;
+    return await put(tx, m, got.version,
       { at: now.instant, decisions: i.decisions, actions: i.actions })
       ?? marketingClosedOk();
   });

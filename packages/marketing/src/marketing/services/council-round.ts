@@ -53,18 +53,10 @@ export type CouncilRun = {
 export function startRun(members: MarketingCouncilMember[],
   o: MarketingCouncilOptions): CouncilRun {
   const now = o.now ?? Date.now;
-<<<<<<< HEAD
   const limitMs = Math.min(o.limitMs ?? MARKETING_COUNCIL_LIMIT_MS,
     MARKETING_COUNCIL_LIMIT_MS);
-  return { members, now, acked: new Map(), read: new Map(),
-    rng: o.rng ?? Math.random, limitMs,
-||||||| merged common ancestors
-  return { members, now, acked: new Map(), read: new Map(),
-    rng: o.rng ?? Math.random,
-=======
   return { members, now, acked: new Map(),
-    rng: o.rng ?? Math.random,
->>>>>>> origin/claude/w-fourth-join
+    rng: o.rng ?? Math.random, limitMs,
     start: now(), ctl: new AbortController(), arabic: false,
     repair: o.repair !== false, slips: 0, seatSlips: new Map(),
     repairs: [], repaired: new Set(), renewed: new Set(),

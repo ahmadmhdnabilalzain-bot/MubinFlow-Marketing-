@@ -2,13 +2,9 @@
 // given and what they give back, and what the service is built from.
 // Split out of `intake-chat.ts` with no change; that file still exports
 // every name.
-<<<<<<< HEAD
 import type { MarketingSecondSeat } from "./consent-said";
-||||||| merged common ancestors
-=======
 import type { MarketingClosingAnswer, MarketingClosingLine }
   from "./intake-chat-read";
->>>>>>> origin/claude/w-fourth-join
 import type {
   MarketingBrowser, MarketingBrowserConfig,
 } from "./intake-chat-browse";

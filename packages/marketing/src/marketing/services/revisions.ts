@@ -6,14 +6,10 @@
 // piece and the reason. The kind is a field of the change record, and
 // the package size is the one of the period's paid order, so
 // the count is read from what was kept, never from memory.
-<<<<<<< HEAD
 import { MARKETING_PAST_ALLOWANCE_LINE } from "@payroll/contract";
 import { marketingPrint } from "./consent-record";
 import { marketingSentBackRow } from "./sent-back";
-||||||| merged common ancestors
-=======
 import packages from "../../../../../org/packages.json";
->>>>>>> origin/claude/w-fourth-join
 import { marketingCardRefusal } from "./card-words";
 import { marketingPeriodHas } from "@payroll/contract";
 import {
@@ -43,25 +39,17 @@ export async function marketingRevisionState(
   const changes = await store.list(client, "client-change",
     (c) => marketingPeriodHas(period, marketingGulfDay(c.at))
       && c.about.type === "piece");
-<<<<<<< HEAD
-  const plans = await store.list(client, "plan-approval",
-    (a) => a.period === period);
   const answers = await store.list(client, "post-answer",
     (x) => x.givenBack);
-  if (!posts.ok || !changes.ok || !plans.ok || !answers.ok) return null;
-  // a change that left every part as it was costs no round
-  const back = new Set(answers.records.map((r) => r.record.id));
-||||||| merged common ancestors
-  const plans = await store.list(client, "plan-approval",
-    (a) => a.period === period);
-  if (!posts.ok || !changes.ok || !plans.ok) return null;
-=======
   const order = await marketingPaidOrder(store, client,
     { period, service: "organic-social" });
   // no paid order, no allowance: never a count of posts
   const pieces = order?.package ? piecesOf(order.package) : undefined;
-  if (!posts.ok || !changes.ok || pieces === undefined) return null;
->>>>>>> origin/claude/w-fourth-join
+  if (!posts.ok || !changes.ok || !answers.ok || pieces === undefined) {
+    return null;
+  }
+  // a change that left every part as it was costs no round
+  const back = new Set(answers.records.map((r) => r.record.id));
   const used = changes.records.flatMap((r) => {
     const c = r.record;
     return c.revision !== undefined && c.about.type === "piece"

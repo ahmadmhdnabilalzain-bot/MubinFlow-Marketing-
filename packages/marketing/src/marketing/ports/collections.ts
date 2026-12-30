@@ -80,13 +80,7 @@ import {
   MarketingFollowUp, MarketingAssetRecord, marketingAssetKey,
 } from "@payroll/contract";
 import { MarketingGateRecord } from "../services/gate-record";
-<<<<<<< HEAD
-import { MarketingPlanShown } from "../services/plan-shown";
 import { MarketingHeldPayment } from "../services/billing-held";
-||||||| merged common ancestors
-import { MarketingPlanShown } from "../services/plan-shown";
-=======
->>>>>>> origin/claude/w-fourth-join
 import {
   MarketingShownOptions, marketingShownOptionsKey,
 } from "../services/shown-options";

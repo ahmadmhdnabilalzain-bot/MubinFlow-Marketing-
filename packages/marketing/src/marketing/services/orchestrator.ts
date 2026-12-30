@@ -19,9 +19,7 @@ import type { MarketingMeter } from "./meter";
 import {
   marketingCollect, marketingWalk, type MarketingWalkEnv,
 } from "./orchestrator-walk";
-import {
-  marketingTalkTurns, marketingTalkWake,
-} from "./talk-turns-run";
+import { marketingTalkTurns } from "./talk-turns-run";
 import type { MarketingToolHostFactory } from "./toolhost";
 
 /** Why the orchestrator refused. */
@@ -138,10 +136,8 @@ export function marketingOrchestrator(ports: MarketingOrchestratorPorts,
       return marketingSafely(async () => {
         const p = marketingDoor(In, input);
         if (!p.ok) return p;
-        const taken = await marketingCollect(env, p.value.client,
-          p.value.period);
-        await marketingTalkWake(env, p.value.client);
-        return marketingOk({ taken });
+        return marketingOk({ taken: await marketingCollect(env,
+          p.value.client, p.value.period) });
       }, marketingRefuseInternal);
     },
   };

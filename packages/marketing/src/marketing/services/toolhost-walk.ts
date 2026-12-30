@@ -101,19 +101,9 @@ async function trail(env: MarketingToolEnv, v: WalkView,
     { client: env.run.client, task: env.run.task.id,
       id: `${now.instant}-${String(sequence++).padStart(8, "0")}-${
         randomUUID().slice(0, 4)}`, at: now.instant,
-<<<<<<< HEAD
       move: i.do, what: line(what), why: i.why, status: v.status,
       note: v.why === null ? null : line(v.why),
       url: v.url, ref });
-||||||| merged common ancestors
-      move: i.do, what: line(what, 200), why: i.why, status: v.status,
-      note: v.why === null ? null : line(v.why, 300),
-      url: marketingToldCut(v.url, MARKETING_URL_CHARS), ref });
-=======
-      move: i.do, what: line(what, 200), why: i.why, status: v.status,
-      note: v.why === null ? null : line(v.why, 300),
-      url: v.url.slice(0, MARKETING_URL_CHARS), ref });
->>>>>>> origin/claude/w-fourth-join
   return made.ok ? null
     : marketingToolNo("store-failed", "the walk's trail was not kept");
 }

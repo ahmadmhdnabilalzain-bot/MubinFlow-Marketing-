@@ -173,34 +173,6 @@ const oursLetter = (order: Entry[]) => LABELS[order.findIndex((e) =>
 const floorSites = (order: Entry[]) => order.flatMap((e, i) =>
   e.who === "ours" ? [] : [{ letter: LABELS[i] as string, url: e.who }]);
 
-<<<<<<< HEAD
-/** The extra question: each guideline, for the one that is ours. */
-function marketingFloorGuidelineAsk(order: Entry[],
-  guidelines: { id: string; sentence: string }[]): string[] {
-  if (guidelines.length === 0) return [];
-  const at = LABELS[order.findIndex((e) => e.who === "ours")];
-  return [`Then, for candidate ${at} only, say whether each guideline is `
-    + "met, judging only what you see and the measures given. Add to the "
-    + 'same JSON object a key "guidelines": {"<id>": {"met": true or '
-    + 'false, "note": "why, in full"}, ...} for every id:',
-  ...guidelines.map((g) => `- ${g.id}: ${g.sentence}`)];
-}
-
-||||||| merged common ancestors
-/** The extra question: each guideline, for the one that is ours. */
-function marketingFloorGuidelineAsk(order: Entry[],
-  guidelines: { id: string; sentence: string }[]): string[] {
-  if (guidelines.length === 0) return [];
-  const at = LABELS[order.findIndex((e) => e.who === "ours")];
-  return [`Then, for candidate ${at} only, say whether each guideline is `
-    + "met, judging only what you see and the measures given. Add to the "
-    + 'same JSON object a key "guidelines": {"<id>": {"met": true or '
-    + 'false, "note": "one short reason"}, ...} for every id:',
-  ...guidelines.map((g) => `- ${g.id}: ${g.sentence}`)];
-}
-
-=======
->>>>>>> origin/claude/w-fourth-join
 type Judged = Record<string, Partial<Record<
   typeof MARKETING_FLOOR_JUDGED[number] | "originality", number | null>>
   & { absent?: Record<string, unknown> }>;
@@ -375,45 +347,3 @@ export async function marketingFloorJudge(d: MarketingFloorJudgeDeps,
     outcome, at, ...(talk ? { talk } : {}),
     ...(matches.length > 0 ? { matches } : {}) });
 }
-<<<<<<< HEAD
-
-/** The judge's mark on each guideline: every id, once; throws when one
- * is missing, unknown or not true or false. */
-export function marketingFloorMarks(answer: string,
-  want: { id: string }[]): { id: string; met: boolean; note?: string }[] {
-  if (want.length === 0) return [];
-  const m = /\{[\s\S]*\}/.exec(answer);
-  const got = (JSON.parse(m?.[0] ?? "{}") as { guidelines?: Record<string,
-    { met?: unknown; note?: unknown }> }).guidelines ?? {};
-  return want.map((g) => {
-    const x = got[g.id];
-    if (typeof x?.met !== "boolean") {
-      throw new Error(`floor judge: no met or not met for guideline ${g.id}`);
-    }
-    const note = typeof x.note === "string"
-      ? x.note.trim() : "";
-    return { id: g.id, met: x.met, ...(note === "" ? {} : { note }) };
-  });
-}
-||||||| merged common ancestors
-
-/** The judge's mark on each guideline: every id, once; throws when one
- * is missing, unknown or not true or false. */
-export function marketingFloorMarks(answer: string,
-  want: { id: string }[]): { id: string; met: boolean; note?: string }[] {
-  if (want.length === 0) return [];
-  const m = /\{[\s\S]*\}/.exec(answer);
-  const got = (JSON.parse(m?.[0] ?? "{}") as { guidelines?: Record<string,
-    { met?: unknown; note?: unknown }> }).guidelines ?? {};
-  return want.map((g) => {
-    const x = got[g.id];
-    if (typeof x?.met !== "boolean") {
-      throw new Error(`floor judge: no met or not met for guideline ${g.id}`);
-    }
-    const note = typeof x.note === "string"
-      ? marketingToldCut(x.note.trim(), 300) : "";
-    return { id: g.id, met: x.met, ...(note === "" ? {} : { note }) };
-  });
-}
-=======
->>>>>>> origin/claude/w-fourth-join

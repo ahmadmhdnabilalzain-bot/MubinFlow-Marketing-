@@ -170,18 +170,7 @@ function judgeChange(t: ComboAgentTurn, say: string,
     return "the change is a matter of taste or a fact: say which";
   }
   const text = marketingChatClean(ch.text);
-<<<<<<< HEAD
-  if (text === "" || text.length > MAX_CHANGE) {
-    return `the change is 1 to ${MAX_CHANGE} characters`;
-  }
-||||||| merged common ancestors
-  const text = marketingChatClean(ch.text, MAX_CHANGE + 1);
-  if (text === "" || text.length > MAX_CHANGE) {
-    return `the change is 1 to ${MAX_CHANGE} characters`;
-  }
-=======
   if (text === "") return "the change is empty";
->>>>>>> origin/claude/w-fourth-join
   if (i.left[ch.half] === undefined) {
     return `this order has no ${ch.half} service: say so in plain words`;
   }

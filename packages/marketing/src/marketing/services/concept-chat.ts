@@ -92,18 +92,7 @@ function judge(t: MarketingConceptAgentTurn,
   if (say === "") return "say is empty";
   if (t.request !== undefined) {
     const change = marketingChatClean(t.request.change);
-<<<<<<< HEAD
-    if (change === "" || change.length > MAX_CHANGE) {
-      return `the change is 1 to ${MAX_CHANGE} characters`;
-    }
-||||||| merged common ancestors
-    const change = marketingChatClean(t.request.change, MAX_CHANGE + 1);
-    if (change === "" || change.length > MAX_CHANGE) {
-      return `the change is 1 to ${MAX_CHANGE} characters`;
-    }
-=======
     if (change === "") return "the change is empty";
->>>>>>> origin/claude/w-fourth-join
     if (!shown.some((c) => c.id === t.request?.concept)) {
       return "name the concept by one of the ids shown: an adjustment "
         + "is of one concept the client has seen";

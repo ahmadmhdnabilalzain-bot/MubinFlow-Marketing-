@@ -3,16 +3,12 @@
 // files, the owner terms, the brief's own checks, the survey of the
 // client's site, the social topics and the reviewer's yes), then keeps
 // the turn. Split out of `intake-chat.ts` with no change.
-<<<<<<< HEAD
 import { marketingPictureNames } from "./consent-pictures";
 import { marketingPicturesMissed, marketingReadSaid }
   from "./consent-said";
-||||||| merged common ancestors
-=======
 import { marketingExampleFault, marketingExamplesFilled }
   from "./intake-chat-examples";
 import { marketingOrderNote } from "./service-order";
->>>>>>> origin/claude/w-fourth-join
 import {
   marketingIntakeAsked, marketingIntakeRuled, marketingIntakeJudged,
 } from "./talks-n";
@@ -70,18 +66,14 @@ import {
   marketingWatchInput,
   type MarketingWatchVerdict,
 } from "./intake-chat-watch";
-<<<<<<< HEAD
 import { marketingHeldLine } from "./intake-held-line";
 import { marketingStoredOnce } from "./chat-once";
-||||||| merged common ancestors
-=======
 import { marketingActionsFault, marketingActionsKept }
   from "./intake-chat-actions";
 import { marketingFormFault, marketingFormGuide }
   from "./intake-chat-order-form";
 import { marketingReadApply, marketingReadLines }
   from "./intake-chat-read";
->>>>>>> origin/claude/w-fourth-join
 import { marketingWatched } from "./intake-watch-talk";
 
 type State = MarketingIntakeChatState;
@@ -171,18 +163,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     if (asked.unread) return { error: asked.unread };
     const { open, silent } = asked;
     if (silent) return { silent: true as const };
-<<<<<<< HEAD
-    const input = { ...work, ...(open.length ? { open } : {}) };
-||||||| merged common ancestors
-    const input = { ...reviewInput(
-      await marketingWithoutRemoved(d.profile, st)),
-    ...(open.length ? { open } : {}) };
-=======
-    const input = { ...reviewInput(
-      await marketingWithoutRemoved(d.profile, st)),
-    ...(open.length ? { open } : {}),
-    lines: marketingReadLines(st) };
->>>>>>> origin/claude/w-fourth-join
+    const input = { ...work, ...(open.length ? { open } : {}),
+      lines: marketingReadLines(st) };
     const ask = () => d.reviewer(input).catch(asError);
     let v = await ask();
     // a verdict on open points carries the reviewer's own words, and a
@@ -434,19 +416,11 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     const now = await stamp(d.ports);
     const st2 = now ? await marketingPrefillFromProfile(d.profile, st0, now)
       : st0;
-<<<<<<< HEAD
-    const r: Run = { was: st0, cur: st1, notice: st0.notice, sa: sw, wrong: 0,
-      bad: [], refused: 0,
-||||||| merged common ancestors
-    const r: Run = { was: st0, cur: st1, notice: st0.notice, sa: sw,
-      refused: 0,
-=======
     const held = st2.orderForm ? undefined
       : await d.forms?.held?.(st2.client, st2.order, st2.service);
     const st1 = held ? { ...st2, orderForm: held } : st2;
-    const r: Run = { was: st0, cur: st1, notice: st0.notice, sa: sw,
-      refused: 0,
->>>>>>> origin/claude/w-fourth-join
+    const r: Run = { was: st0, cur: st1, notice: st0.notice, sa: sw, wrong: 0,
+      bad: [], refused: 0,
       form: await d.form?.(st1.client, st1.order) ?? [] };
     const files = marketingTurnFiles(st0);
     const known = [await marketingProfileShown(d.profile, st1),
@@ -459,22 +433,12 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
       const at = await stamp(d.ports);
       if (!at) return marketingRefuse("no-clock", "no clock");
       const input: MarketingIntakeAgentInput = { ...inputOf(
-<<<<<<< HEAD
         await marketingWithoutRemoved(d.profile, r.cur), r.notice, r.sa,
         known), browse: marketingChatBrowser(d, r.cur) };
-||||||| merged common ancestors
-        await marketingWithoutRemoved(d.profile, r.cur),
-        takenOver ? [...why].join("\n") : r.notice, r.sa, known),
-        browse: marketingChatBrowser(d, r.cur) };
-=======
-        await marketingWithoutRemoved(d.profile, r.cur),
-        takenOver ? [...why].join("\n") : r.notice, r.sa, known),
-        browse: marketingChatBrowser(d, r.cur) };
       const form = await marketingFormGuide(d.forms, r.cur);
       if (form) input.orderForm = form;
       const path = await marketingOrderNote(d.ports.store, r.cur);
       if (path) input.orderOfWork = path;
->>>>>>> origin/claude/w-fourth-join
       d.step?.("studying");
       input.pictures = await marketingPictureNames(d.ports, r.cur.client);
       const t = await d.agent(input).catch(asError);
@@ -499,20 +463,12 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     files: MarketingTurnFile[]): Promise<Go> {
     const f = faults(r, t, files);
     if (f !== "on") return f;
-<<<<<<< HEAD
-    const unseen = await marketingClaimFault(d, r.cur, t.say);
+    const unseen = await marketingTurnFault(d, r.cur, t);
     if (unseen) {
       if (++r.wrong > 1) { r.bad = [unseen]; return "refuse"; }
       r.notice = unseen;
       return "again";
     }
-||||||| merged common ancestors
-    const unseen = await marketingClaimFault(d, r.cur, t.say);
-    if (unseen) { r.notice = unseen; return "again"; }
-=======
-    const unseen = await marketingTurnFault(d, r.cur, t);
-    if (unseen) { r.notice = unseen; return "again"; }
->>>>>>> origin/claude/w-fourth-join
     const k = await taken(r, t, at);
     r.reading = k === "review" && d.watch
       ? ask(r, t, { ...r.cur, ready: true }) : undefined;
