@@ -104,29 +104,11 @@ test('blind: letters only, the same sheets of every walk, one call for '
   const asked = [];
   assert.deepEqual(await step(w, judge(2, asked)), { ok: true });
   // one blind call for each reference, never more than 20 pictures
-<<<<<<< HEAD
   const compared = asked.filter((q) => q.step !== 'talk');
-  const ranks = compared.slice(0, -1);
-  const check = compared.at(-1);
-||||||| merged common ancestors
-  const ranks = asked.slice(0, -1);
-  const check = asked.at(-1);
-  assert.ok(asked.length > 1);
-=======
-  const ranks = asked;
->>>>>>> origin/claude/w-fourth-join
+  const ranks = compared;
   assert.equal(ranks.length, STUDIES.length);
-<<<<<<< HEAD
-  assert.equal(compared.length, STUDIES.length + 1);
-  // then one word of the comparing seat's own for the builder
-  assert.equal(asked.length, compared.length + 1);
-  assert.ok(compared.every((q) => q.files.length <= 20));
-||||||| merged common ancestors
-  assert.equal(asked.length, STUDIES.length + 1);
-  assert.ok(asked.every((q) => q.files.length <= 20));
-=======
-  assert.ok(asked.length > 0 && asked.every((q) => q.files.length <= 20));
->>>>>>> origin/claude/w-fourth-join
+  assert.ok(compared.length > 0
+    && compared.every((q) => q.files.length <= 20));
   const [rank] = ranks;
   const sent = `${rank.task} ${rank.files.map((f) => f.name).join(' ')}`;
   for (const s of STUDIES) assert.doesNotMatch(sent, new RegExp(s.store));

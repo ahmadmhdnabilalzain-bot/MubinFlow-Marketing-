@@ -32,28 +32,19 @@ test('the whole step, free: each agent and its model',
 });
 
 test('planted: under 90 is adjusted and scored again', async (t) => {
-<<<<<<< HEAD
-  const d = deps(list, { review: (calls) => ({ score: calls.filter((c) =>
+  const d = deps({ review: (calls) => ({ score: calls.filter((c) =>
     c.name === 'review').length > 1 ? 92 : 60, words: 'My verdict.',
   adjustments: [{ what: 'x',
-||||||| merged common ancestors
-  const d = deps(list, { review: (calls) => ({ score: calls.filter((c) =>
-    c.name === 'review').length > 1 ? 92 : 60, adjustments: [{ what: 'x',
-=======
-  const d = deps({ review: (calls) => ({ score: calls.filter((c) =>
-    c.name === 'review').length > 1 ? 92 : 60, adjustments: [{ what: 'x',
->>>>>>> origin/claude/w-fourth-join
     where: 'press', rule: 'way back' }] }) });
   assert.equal((await interactionStep(scratch(t).ctx, d)).ok, true);
   assert.deepEqual(d.calls.map((c) => c.name).slice(2),
     ['review', 'adjust', 'review']);
 });
 
-<<<<<<< HEAD
 /** Never past 90 until `passAt` reviews; `changes` remakes the plan. */
 const under = (changes, passAt = 99) => {
   const count = (calls, n) => calls.filter((c) => c.name === n).length;
-  return deps(list, { review: (calls) => ({ score: count(calls, 'review')
+  return deps({ review: (calls) => ({ score: count(calls, 'review')
     >= passAt ? 92 : 70, words: 'My verdict.',
   adjustments: [{ what: 'x', where: 'y',
     rule: 'z' }] }), adjust: (calls) => ({ ...planOf(), ...(changes
@@ -66,26 +57,14 @@ test('planted: under 90 after the ruled rework: to our team', async (t) => {
   const d = under(true);
   const { ctx } = scratch(t);
   const got = await interactionStep(ctx, d);
-||||||| merged common ancestors
-test('planted: stays under 90: refused, to our team', async (t) => {
-  const d = deps(list, { review: () => ({ score: 70, adjustments: [{ what: 'x',
-    where: 'y', rule: 'z' }] }) });
-  const got = await interactionStep(scratch(t).ctx, d);
-=======
-test('planted: stays under 90: refused, to our team', async (t) => {
-  const d = deps({ review: () => ({ score: 70, adjustments: [{ what: 'x',
-    where: 'y', rule: 'z' }] }) });
-  const got = await interactionStep(scratch(t).ctx, d);
->>>>>>> origin/claude/w-fourth-join
   assert.equal(got.ok, false);
   assert.match(got.message, /stays under 90/);
-<<<<<<< HEAD
   const rows = JSON.parse(fs.readFileSync(ctx.file)).approvals;
   assert.deepEqual(rows.map((r) => [r.kind, r.to]),
     [['held', 'account-manager']]);
   // the reviewer's no sends the free rework back; after two noes the
   // manager answers once more, one rework follows, and no more
-  assert.deepEqual(d.calls.map((c) => c.name).slice(3), [...RULED,
+  assert.deepEqual(d.calls.map((c) => c.name).slice(2), [...RULED,
     'review', 'adjust', 'review', 'rule', 'have', 'have', 'adjust',
     'review']);
 });
@@ -106,7 +85,7 @@ const heldRows = (ctx) => (JSON.parse(fs.readFileSync(ctx.file)).approvals
 test('planted: a remake that fails on the ruling holds with a row',
   async (t) => {
     const count = (calls) => calls.filter((c) => c.name === 'adjust').length;
-    const d = deps(list, { review: () => ({ score: 70, adjustments: [{
+    const d = deps({ review: () => ({ score: 70, adjustments: [{
       what: 'x', where: 'y', rule: 'z' }] }), adjust: (calls) => {
       if (count(calls) > 2) throw new Error('interaction: the seat died');
       return { ...planOf(), note: `take ${count(calls)}` };
@@ -125,15 +104,8 @@ test('planted: no new plan on the ruling is held, not acted', async (t) => {
   assert.equal(got.ok, false);
   assert.match(got.message, /not acted on/);
   // both tries are used in this run
-  assert.deepEqual(d.calls.map((c) => c.name).slice(3),
+  assert.deepEqual(d.calls.map((c) => c.name).slice(2),
     [...RULED, 'adjust']);
-||||||| merged common ancestors
-  assert.deepEqual(d.calls.map((c) => c.name).slice(3), ['review', 'adjust',
-    'review', 'adjust', 'review', 'rule', 'have', 'have']);
-=======
-  assert.deepEqual(d.calls.map((c) => c.name).slice(2), ['review', 'adjust',
-    'review', 'adjust', 'review', 'rule', 'have', 'have']);
->>>>>>> origin/claude/w-fourth-join
 });
 
 test('planted: the owner\'s hold keeps the plan from being final',
@@ -172,15 +144,9 @@ test('planted: a picture drawn by code is stopped by the reading',
     made.plan.rest = LIQUID;
     assert.equal(faults(made), '', 'no word stops a plan by itself (5br)');
     const read = [];
-<<<<<<< HEAD
     let take = 0;
-    const d = deps(list, { plan: () => made,
+    const d = deps({ plan: () => made,
       adjust: () => ({ ...made, note: `take ${take += 1}` }),
-||||||| merged common ancestors
-    const d = deps(list, { plan: () => made, adjust: () => made,
-=======
-    const d = deps({ plan: () => made, adjust: () => made,
->>>>>>> origin/claude/w-fourth-join
       review: () => ({ score: 40, adjustments: [{ what: 'code draws the '
         + 'ground', where: 'rest', rule: 'code never makes it' }] }) });
     const { ask } = d;

@@ -157,25 +157,11 @@ test("the screen choice's own asker names its talk at the real door",
     const file = path.join(dir, 'order.json');
     fs.writeFileSync(file, JSON.stringify(order));
     const seen = [];
-<<<<<<< HEAD
     // a checking seat owes yes or no alone; the chooser gives its view
-    const met = `\n<bar>\n${barFor(order).points.map((p) =>
-      `${p.id}: yes - seen plainly on the screen`).join('\n')}\n</bar>`;
     useSpawn(fakeCommand((call) => (call.system.includes('Confirm or not.')
-      // the door wants its bar block beside it, so it says its verdict
-      ? JSON.stringify({ settled: true, words: 'ok', verdict: 'pass' }) + met
-      : JSON.stringify({ views: ['x'], says: 's', verdict: 'right' }) + met),
+      ? JSON.stringify({ settled: true, words: 'ok', verdict: 'pass' })
+      : JSON.stringify({ views: ['x'], says: 's', verdict: 'right' })),
     seen, 'choice'));
-||||||| merged common ancestors
-    // a checking seat owes yes or no, so this answer does for both
-    const met = `\n<bar>\n${barFor(order).points.map((p) =>
-      `${p.id}: yes - seen plainly on the screen`).join('\n')}\n</bar>`;
-    useSpawn(fakeCommand(() => JSON.stringify({ settled: true, words: 'ok',
-      views: ['x'], says: 's', verdict: 'right' }) + met, seen, 'choice'));
-=======
-    useSpawn(fakeCommand(() => JSON.stringify({ settled: true, words: 'ok',
-      views: ['x'], says: 's', verdict: 'right' }), seen, 'choice'));
->>>>>>> origin/claude/w-fourth-join
     const was = process.env.MF_JOBS_ROOT;
     process.env.MF_JOBS_ROOT = dir;
     try {

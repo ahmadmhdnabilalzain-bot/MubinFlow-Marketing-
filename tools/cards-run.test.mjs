@@ -9,15 +9,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { standInAsk } from './lib/cards-standin.mjs';
 import { preflight, runCards } from './lib/cards-run.mjs';
-<<<<<<< HEAD
-import { jobsRoot, MODELS, otherOrder, ownOrder, ROOT }
-  from './lib/cards-test-kit.mjs';
-||||||| merged common ancestors
-import { MODELS, otherOrder, ownOrder, ROOT } from './lib/cards-test-kit.mjs';
-=======
-import { MODELS, otherOrder, ROOT } from './lib/cards-test-kit.mjs';
+import { jobsRoot, MODELS, otherOrder, ROOT } from './lib/cards-test-kit.mjs';
 import { madeOrder } from './lib/made-order.mjs';
->>>>>>> origin/claude/w-fourth-join
 import { warnOver } from './lib/size-warn.mjs';
 
 const ownOrder = () => madeOrder().order;
@@ -127,29 +120,13 @@ test('preflight lists every call and a worst case of three rounds', () => {
     p.oneRoundUsd * 3e3));
 });
 
-// the command opens a store beside the order it is given: a copy's
-const filed = () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cr-order-'));
-  const file = path.join(dir, 'order.json');
-  fs.copyFileSync(path.join(ROOT, 'jobs/mubinflow-ae-site/order.json'), file);
-  return file;
-};
-
 const cli = (...a) => {
   try {
     return execFileSync(process.execPath, ['tools/visual-flow.mjs',
-<<<<<<< HEAD
-      'cards', filed(), ...a],
-    // a copy of our order is read; what the run files goes to a temp folder
+      'cards', ORDER_FILE, ...a],
+    // what the run files goes to a temp folder
     { cwd: ROOT, encoding: 'utf8', env: { ...process.env,
       MF_JOBS_ROOT: jobsRoot() } });
-||||||| merged common ancestors
-      'cards', 'jobs/mubinflow-ae-site/order.json', ...a],
-    { cwd: ROOT, encoding: 'utf8' });
-=======
-      'cards', ORDER_FILE, ...a],
-    { cwd: ROOT, encoding: 'utf8' });
->>>>>>> origin/claude/w-fourth-join
   } catch (e) { return String(e.stdout); }
 };
 

@@ -60,16 +60,8 @@ test('the plan writer\'s own line is its turn', async (t) => {
   const base = deps();
   const plan = JSON.parse((await base.ask({ name: 'adjust', task:
     'Apply every adjustment', system: '' })).text);
-<<<<<<< HEAD
-  const d = deps(entries(), { review: () => ((n += 1) > 1
-    ? { score: 95, adjustments: [], words: 'It holds up now.' }
-||||||| merged common ancestors
-  const d = deps(entries(), { review: () => ((n += 1) > 1
-    ? { score: 95, adjustments: [] }
-=======
   const d = deps({ review: () => ((n += 1) > 1
-    ? { score: 95, adjustments: [] }
->>>>>>> origin/claude/w-fourth-join
+    ? { score: 95, adjustments: [], words: 'It holds up now.' }
     : { score: 60, adjustments: [{ what: 'x', where: 'press',
       rule: 'way back' }] }),
   adjust: () => ({ ...plan, answer: 'I added a way back on press.' }) });

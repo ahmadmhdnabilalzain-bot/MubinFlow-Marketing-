@@ -25,8 +25,13 @@ export const withSectorBar = (read, fn) => store.run(read, fn);
 
 /** The same, over an order file; a website call in it is refused when
  * the file cannot be read. */
-export const withOrderFile = (file, fn) => withSectorBar(
-  () => readOrderAt(file), fn);
+export const withOrderFile = (file, fn) => orderFiles.run(file,
+  () => withSectorBar(() => readOrderAt(file), fn));
+
+const orderFiles = new AsyncLocalStorage();
+/** The file of the order in hand, where the caller named one. */
+export const orderFileInHand = () => orderFiles.getStore()
+  ?? process.env.MF_ORDER_FILE;
 
 function readOrderAt(file) {
   try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) {

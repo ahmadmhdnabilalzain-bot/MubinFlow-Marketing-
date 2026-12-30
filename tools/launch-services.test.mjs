@@ -38,15 +38,9 @@ function listOf(file, name) {
 
 const signup = listOf(CHAT, 'MARKETING_SIGNUP_SERVICES');
 const intake = listOf(STAGES, 'MARKETING_INTAKE_SERVICES');
-<<<<<<< HEAD
 // the contract composes the field sets: read the value it exports
 const fieldKeys = Object.keys(MARKETING_INTAKE_FIELDS)
   .filter((id) => MARKETING_INTAKE_FIELDS[id].required.length > 0);
-||||||| merged common ancestors
-const fieldKeys = [...read(STAGES).matchAll(/^ {2}"([a-z-]+)": \{/gm)]
-  .map((x) => x[1]);
-=======
->>>>>>> origin/claude/w-fourth-join
 
 test('the readers find the lists (the test is not vacuous)', () => {
   assert.ok(signup.includes('website'));
