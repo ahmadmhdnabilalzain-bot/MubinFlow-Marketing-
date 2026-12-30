@@ -1,0 +1,27 @@
+# UNWIRED: order, its words in short, what would carry it out.
+4sn  "isnt a thing that they can do and we cant": blog publishing, shop
+     refund rule, combined order chat and job. Register each in an order step.
+24ea "Integrations with shopify ... should be available": call the Shopify
+     connector from the website order.
+24ea search service "weekly rank and AI-answer analysis": run ai-visibility
+     in the search order's steps.
+4ma  batch and cache order, keyword clustering: call topics from the search
+     keyword step.
+4wx, 5ac  the app's look made by our agents, direction B: name tools/app-look
+     in docs/briefs/next-lead, or run it as an order.
+4sn, 4rf, film approval: script and storyboard shown before the film: an
+     order step before the film is made.
+search service page checks (case study, proof wall, site basics): run them in
+     the search order's gate.
+4ro  "exact cost of each": run the cost report when a service passes.
+4sm  owner-held steps run live when judging is lifted: name it in next-lead.
+4pj  set questions, placeholders for what a client lacks: call assets-plan
+     from the order chat.
+5ei  PDF guide for a client's own host: run the guide in the website hand-over
+     (task 3 of day 30 works on it).
+4wq  our own site as the judged run: run demo-capture in that order.
+4qn  leaders' first screens: a step of the website concept.
+4ih  strategy statements: a step of the website order.
+4rf  paid blind judge of concepts: a gate of the concept step.
+5dp  long message read in parts: call long-read in the intake agents.
+4wn, 4fx  package cost from the sheet: call spec-cost from the proposal step.

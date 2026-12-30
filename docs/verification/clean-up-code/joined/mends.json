@@ -1,0 +1,54 @@
+{
+ "mends": [
+  {
+   "file": "packages/site-runtime/scripts/build-demo.ts",
+   "find": "import { consentPages } from \"./consent-page\";\n",
+   "replace": ""
+  },
+  {
+   "file": "packages/site-runtime/scripts/build-demo.ts",
+   "find": ",\n      join(root, \"demo\", \"consent.ts\")]",
+   "replace": "\n    ]"
+  },
+  {
+   "file": "packages/site-runtime/scripts/build-demo.ts",
+   "find": ",\n    ...consentPages };",
+   "replace": " };"
+  },
+  {
+   "file": "packages/site-runtime/scripts/build-demo.ts",
+   "find": "  copyFileSync(createRequire(import.meta.url).resolve(\n    \"vanilla-cookieconsent/dist/cookieconsent.css\"),\n    join(OUT, \"cookieconsent.css\"));\n",
+   "replace": ""
+  },
+  {
+   "file": "packages/shader-library/live/update-catalogue.ts",
+   "find": "\n      sourceOf(look.tech), \"packages/shader-library/src/looks/export.ts\"]);",
+   "replace": "\n      sourceOf(look.tech)]);"
+  },
+  {
+   "file": ".github/workflows/check.yml",
+   "find": "      # image-score's tests run its Python ones too, with -I: the libraries\n      # must be the system's, not the runner user's\n      # only the shard that holds image-score pays for its libraries\n      - id: python\n        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}\n        run: |\n          units=$(node tools/package-suites.mjs ${{ matrix.shard }}/20 --list)\n          case \"$units\" in *marketing-image-score*)\n            echo \"needed=yes\" >> \"$GITHUB_OUTPUT\" ;;\n          esac\n      - if: ${{ !cancelled() && steps.python.outputs.needed == 'yes' }}\n        run: >-\n          sudo python3 -m pip install --break-system-packages\n          -r packages/image-score/py/requirements.txt\n",
+   "replace": ""
+  },
+  {
+   "file": "package.json",
+   "find": "    \"test:files\": \"node --test engines/files-gateway/*.test.mjs\",\n",
+   "replace": ""
+  },
+  {
+   "file": "package.json",
+   "find": "\"test:node\": \"npm run test:js && npm run test:files\",",
+   "replace": "\"test:node\": \"npm run test:js\","
+  }
+ ],
+ "rowFiles": [
+  "tools/fixtures/by-hand.mjs",
+  "tools/lib/arabic-scope.mjs",
+  "tools/lib/door-scan-pool.mjs",
+  "tools/lib/limits-allow.mjs",
+  "tools/lib/model-places.mjs",
+  "tools/lib/no-gemini-arabic.mjs",
+  "tools/lib/order-call-sites.mjs"
+ ],
+ "stays": []
+}

@@ -1,0 +1,11 @@
+# The four parts joined and cross-checked: files, lines.
+
+GO: 887 files, 69395 lines
+KEEP: 702 files, 53574 lines
+LATER: 103 files, 8069 lines
+LIBRARY: 177 files, 21659 lines
+UNWIRED: 74 files, 6413 lines
+
+All judged: 1943 files.
+Leaving with GO (tests, helpers, package files): 320 files, 20976 lines.
+Deleted in all by the dry run: 1207 files.
