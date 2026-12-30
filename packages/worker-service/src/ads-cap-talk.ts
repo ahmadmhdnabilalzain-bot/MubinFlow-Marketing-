@@ -12,9 +12,9 @@ import {
   marketingTalkEvent, marketingTalkNeedsPerson, marketingTalkNoes,
   marketingTalkOpen, marketingTalkSilent, marketingTalkUnheard,
   marketingTalkSides, marketingTalkUp, marketingTalkWaits, type MarketingTalk,
-  type MarketingTalkMove,
+  type MarketingTalkMove, marketingSeenText, type MarketingSeen,
 } from "@payroll/engine/marketing";
-import { marketingTalkRowsDone, marketingTalkWoken }
+import { marketingJobSeen, marketingTalkRowsDone, marketingTalkWoken }
   from "@payroll/marketing/marketing";
 import { ASKS as SPECIALIST_ASKS, bidOf } from "./ads-bid";
 import type { AdsRun } from "./ads-core";
@@ -123,17 +123,22 @@ async function again(o: Run, note: string) {
 /** The manager's ruling, then each side's own word on it. A cap ruled
  * not to stand is set once more before either side speaks. */
 async function ruled(o: Run) {
+  const cased = (t: MarketingTalk, seen?: MarketingSeen) =>
+    `${marketingSeenText(seen!)}\nThe talk:\n${history(t)}`;
   const next = await marketingTalkUp(o.kept.talk, {
-    rule: marketingRuling(async (t) => {
+    seen: () => marketingJobSeen(o.r.e.host.ports.store, o.r.client,
+      o.r.order, shown(o), undefined, o.r.cfg.form),
+    rule: marketingRuling(async (t, seen) => {
       const got = await seat(o, { role: t.ruler!, flag: "stands",
         question: "You are the manager above both. Does the click cap as "
           + "last set stand? Your ruling is final.",
-        material: `${history(t)}\n${shown(o)}` });
+        material: cased(t, seen) });
       return { stands: got.yes, words: got.words, points: got.points };
     }),
-    takeBack: marketingRuling(async (t: MarketingTalk, q: string) => {
+    takeBack: marketingRuling(async (t: MarketingTalk, q: string,
+      seen?: MarketingSeen) => {
       const got = await seat(o, { role: t.ruler!, flag: "takeBack",
-        question: q, material: `${history(t)}\n${shown(o)}` });
+        question: q, material: cased(t, seen) });
       return { takeBack: got.yes, words: got.words };
     }),
     have: async (who, t) => {

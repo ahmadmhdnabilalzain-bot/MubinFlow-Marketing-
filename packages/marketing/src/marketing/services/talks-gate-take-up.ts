@@ -6,7 +6,8 @@ import { marketingSpoken } from "@payroll/contract";
 import {
   marketingTalkAgain, marketingTalkConfirm, marketingTalkDue,
   marketingTalkForced, marketingTalkMended, marketingTalkUnheard,
-  marketingTalkUp, marketingTalkWakeAt, type MarketingTalk,
+  marketingTalkUp, marketingTalkWakeAt, type MarketingSeen,
+  type MarketingTalk,
   type MarketingTalkSeats,
 } from "@payroll/engine/marketing";
 import type { MarketingPorts } from "../ports";
@@ -33,7 +34,8 @@ function once(seats: MarketingTalkSeats): MarketingTalkSeats {
     return call();
   };
   return { ...seats,
-    rule: marketingRuling((t: MarketingTalk) => only(() => seats.rule(t))),
+    rule: marketingRuling((t: MarketingTalk, seen?: MarketingSeen) =>
+      only(() => seats.rule(t, seen))),
     have: (who, t) => only(() => seats.have(who, t)) };
 }
 

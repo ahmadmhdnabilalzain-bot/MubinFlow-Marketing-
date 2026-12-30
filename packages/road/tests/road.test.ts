@@ -68,6 +68,9 @@ function steps() {
   it("6 links X and TikTok through their sign-in", async () => {
     await linkBySignIn(r, "x");
     await linkBySignIn(r, "tiktok");
+    const c: any = await r.w.ports.store.list(r.client, "connection");
+    expect(c.records.filter((x: any) => x.record.state === "linked")
+      .map((x: any) => x.record.platform).sort()).toEqual(["tiktok", "x"]);
   });
   it("7 plan and calendar", () => answerUntilCalendar(r), T);
   it("7b the piece chain walks", () => pieceChain(r), T);

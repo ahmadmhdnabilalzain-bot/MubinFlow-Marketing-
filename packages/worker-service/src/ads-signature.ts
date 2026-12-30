@@ -5,8 +5,11 @@
 import { createHash } from "node:crypto";
 import { marketingRuling } from "@payroll/contract/ruling";
 import {
-  marketingTalkJudged, type MarketingTalk, type MarketingTalkSeats,
+  marketingSeenText, marketingTalkJudged, type MarketingSeen,
+  type MarketingTalk, type MarketingTalkSeats,
 } from "@payroll/engine/marketing";
+import { marketingJobSeen } from "@payroll/marketing/marketing";
+import type { AdsFilled } from "./ads-talk";
 import type { PanelRead } from "./ads-preflight";
 import { NO_FILE } from "./ads-waits";
 import type { AdsCreative, AdsPlan } from "./ads-ports";
@@ -109,20 +112,27 @@ async function reading(o: AdsSignRun, seat: string, question: string,
   return { yes: r.verdict === "clear", words: r.why, points: r.points };
 }
 
-const seatsOf = (o: AdsSignRun, { files }: Seen): MarketingTalkSeats => {
+const seatsOf = (o: Signing, { files }: Seen,
+  work: string): MarketingTalkSeats => {
   const history = (t: MarketingTalk) => (t.turns ?? [])
     .map((x) => `${x.by} ${x.kind}: ${x.text}`).join("\n");
+  const cased = (t: MarketingTalk, seen?: MarketingSeen) =>
+    `${marketingSeenText(seen!)}\nThe talk:\n${history(t)}`;
   return {
-    rule: marketingRuling(async (t: MarketingTalk) => {
+    seen: async () => marketingJobSeen(o.store, o.client, o.order, work,
+      undefined, await o.form(o.order)),
+    rule: marketingRuling(async (t: MarketingTalk,
+      seen?: MarketingSeen) => {
       const r = await reading(o, t.ruler!, "You are the manager above the "
         + "writer and the creative director of a paid ad. Say clear if it "
-        + "stands as last written, stop if not, and why.", history(t),
+        + "stands as last written, stop if not, and why.", cased(t, seen),
       files);
       return { stands: r.yes, words: r.words, points: r.points };
     }),
-    takeBack: marketingRuling(async (t: MarketingTalk, q: string) => {
+    takeBack: marketingRuling(async (t: MarketingTalk, q: string,
+      seen?: MarketingSeen) => {
       const r = await reading(o, t.ruler!, `${q} Say clear to take your `
-        + "ruling back, stop if not, and why.", history(t), files);
+        + "ruling back, stop if not, and why.", cased(t, seen), files);
       return { takeBack: r.yes, words: r.words };
     }),
     have: async (who, t) => {
@@ -175,9 +185,13 @@ const shelfOf = (o: AdsSignRun) => ({
   },
 });
 
+/** A signing that can go up: `store` and `form` hold the manager's case. */
+type Signing = AdsSignRun & { plan: AdsPlan; write: CreativeMaker;
+  store: Parameters<typeof marketingJobSeen>[0]; form: AdsFilled };
+
 /** One ad to its signature, the writer mending what is refused. */
-async function signOne(o: AdsSignRun & { plan: AdsPlan;
-  write: CreativeMaker }, made: AdsCreative): Promise<AdsCreative> {
+async function signOne(o: Signing, made: AdsCreative):
+  Promise<AdsCreative> {
   const from = `${adSignKey(o.client, o.order, made)}/signed-as`;
   const done = await o.records.get<AdsCreative>(ADS_SIGNED, from);
   if (done) return done;
@@ -192,7 +206,7 @@ async function signOne(o: AdsSignRun & { plan: AdsPlan;
     const t = await marketingTalkJudged(shelf, { id, client: o.client,
       channel: "return", opener: SIGNER, answerer: WRITER, at: o.now(),
       open: r.yes ? null : r.words, words: r.words, mended },
-    seatsOf(o, seen));
+    seatsOf(o, seen, material(ad, about)));
     const ruled = !r.yes && t?.ruler !== undefined ? t : undefined;
     if (r.yes || ruled?.stands === true) {
       await file(o, ad, ruled?.ruler ?? SIGNER, ruled?.answer ?? r.words);
@@ -211,7 +225,6 @@ async function signOne(o: AdsSignRun & { plan: AdsPlan;
   }
 }
 
-type Signing = AdsSignRun & { plan: AdsPlan; write: CreativeMaker };
 
 /** One ad signed, or marked as waiting with the plain reason. */
 export async function signedAd(o: Signing, given: AdsCreative):

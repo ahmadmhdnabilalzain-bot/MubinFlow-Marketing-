@@ -164,7 +164,7 @@ export interface SearchPorts {
   have?(who: string, talk: MarketingTalk): Promise<TalkReceipt>;
   /** The manager's raw reply to the take-back question. */
   takeBack?(set: ChangeSet, talk: MarketingTalk, question: string,
-    client?: string): Promise<unknown>;
+    seen: MarketingSeen, client?: string): Promise<unknown>;
   store(order: SearchOrder, files: Record<string, string>): Promise<void>;
   /** Keeps the delivery zip and its set-up guide where the client can
    * download it, and answers its reference. */

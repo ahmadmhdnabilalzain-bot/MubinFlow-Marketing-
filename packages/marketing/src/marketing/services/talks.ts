@@ -26,7 +26,7 @@ import {
   marketingActTask,
   marketingDroppedTold,
 } from "./talks-acted";
-import { marketingRulerTodo } from "./talk-ruler-view";
+import { MarketingUnshown, marketingRulerTodo } from "./talk-ruler-view";
 import { MarketingUnread } from "./talks-read";
 import { marketingTaskId, marketingResumedTodo, marketingTalkTodo }
   from "./orchestrator-todo";
@@ -132,13 +132,21 @@ export async function marketingTalkHold(ops: MarketingStoreOps,
         : `${r.record.asker} to ask it anew`)})`).join("; ");
 }
 
-/** The task for `who` to make its move of a talk, made once. */
+/** The task for `who` to make its move of a talk, made once. The ruler's
+ * is marked as a ruling and holds the whole case; where that cannot be
+ * read it throws `MarketingUnshown` and no task is made. */
 export async function marketingTalkMoveTask(tx: Tx, t: MarketingTalk,
   who: Agent, at: { now: string; period: string },
   todo: string, built: MarketingTask["builtFrom"]):
   Promise<string | null> {
   const held = await waitingTask(tx, t, who);
   if (held === null) return null;
+  const ruling = who === t.ruler;
+  if (ruling) {
+    todo = await marketingRulerTodo(tx, t, todo).catch((e: unknown) => {
+      throw new MarketingUnshown(e);
+    });
+  }
   if (held) return queuedAgain(tx, t, held, todo, built);
   const version = t.turns.length;
   const id = marketingTaskId(t.client, { kind: "start",
@@ -147,6 +155,7 @@ export async function marketingTalkMoveTask(tx: Tx, t: MarketingTalk,
     artifact: "consult", version, key: t.id, todo,
     step: marketingIntakeTalk(t) ? MARKETING_TALK_TURN_STEP : "start",
     builtFrom: built, period: at.period, state: "queued",
+    ...(ruling ? { ruling } : {}),
     ...(t.jobNumber === undefined ? {} : { jobNumber: t.jobNumber }),
     createdAt: at.now };
   const w = await tx.create(t.client, "task", task);
@@ -178,7 +187,9 @@ async function queuedAgain(tx: Tx, t: MarketingTalk,
   const { blockedReason: _r, blockedAt: _a, blockedNote: _n, ...rest }
     = held.record;
   const w = await tx.replace(t.client, "task", { ...rest, todo,
-    builtFrom: built, state: "queued" }, held.version);
+    builtFrom: built, state: "queued",
+    ...(rest.agent === t.ruler ? { ruling: true as const } : {}) },
+  held.version);
   return w.ok ? rest.id : null;
 }
 
@@ -310,22 +321,21 @@ export async function marketingTalkFollow(tx: Tx, talk: MarketingTalk,
     // the opener's own blocked task takes the answer and goes on
     if (opener && t.state === "answered" && (await moreOut(tx, t)
       || await resumeOpener(tx, t) || await atWork(tx, t))) continue;
-    let todo = marketingTalkTodo(t, who);
-    if (who === t.ruler) {
-      try {
-        todo = await marketingRulerTodo(tx, t, todo);
-      } catch (e) {
-        // not ruled unshown: told once, and taken up by a later pass
-        t.unshown = true;
-        if (!(e instanceof MarketingUnread)
-          && !await marketingTalkHeldAlarm(tx as unknown as MarketingStore,
-            t.client, t, (e as Error).message, at.now)) {
-          return marketingRefuse("store-failed", "nobody was told");
-        }
-        continue;
+    let id: string | null;
+    try {
+      id = await marketingTalkMoveTask(tx, t, who, at,
+        marketingTalkTodo(t, who), built);
+    } catch (e) {
+      if (!(e instanceof MarketingUnshown)) throw e;
+      // not ruled unshown: told once, and taken up by a later pass
+      t.unshown = true;
+      if (!(e.why instanceof MarketingUnread)
+        && !await marketingTalkHeldAlarm(tx as unknown as MarketingStore,
+          t.client, t, e.message, at.now)) {
+        return marketingRefuse("store-failed", "nobody was told");
       }
+      continue;
     }
-    const id = await marketingTalkMoveTask(tx, t, who, at, todo, built);
     if (id === null) return marketingRefuse("store-failed", "no task");
     if (opener) t.askedIn ??= t.askerTask;
     if (opener) t.askerTask = id;

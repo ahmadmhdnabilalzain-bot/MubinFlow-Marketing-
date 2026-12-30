@@ -12,7 +12,8 @@ import {
   marketingTalkConfirm,
   marketingTalkEvent,
   marketingTalkHanded, marketingTalkOpen, marketingTalkUp,
-  marketingTalkSides, marketingTalkWaits, type MarketingTalk,
+  marketingTalkSides, marketingTalkWaits, type MarketingSeen,
+  type MarketingTalk,
 } from "@payroll/engine/marketing";
 import { marketingTalkReleased, marketingTalkWoken, marketingJobSeen,
   marketingTalksHeldTold, marketingTalkRowsDone }
@@ -162,8 +163,8 @@ async function ruled(o: AdsTalkRun, state: AdsTalks, i: number,
       return { stands: got.clear, words: got.words, points: got.points };
     }),
     ...(o.takeBack ? { takeBack: marketingRuling(async (x: MarketingTalk,
-      q: string) => o.takeBack!(x.ruler!, q,
-      `The talk:\n${history(x)}`)) } : {}),
+      q: string, seen?: MarketingSeen) => o.takeBack!(x.ruler!, q,
+      `${marketingSeenText(seen!)}\nThe talk:\n${history(x)}`)) } : {}),
     have: async (who, x) => {
       const ruling = `${x.id}#${x.turns!.filter((y) =>
         y.kind === "ruling").length}`;

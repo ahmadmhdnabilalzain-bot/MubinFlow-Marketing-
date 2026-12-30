@@ -39,7 +39,8 @@ describe("sign-up to open work, on the scripted provider", () => {
     expect(inv!.title).toBe("Invoice");
     expect("vat" in inv!).toBe(false);
     expect(inv!.grossFils).toBe(inv!.netFils);
-    expect(inv!.lines.some((l) => l.taxNote)).toBe(true);
+    expect(inv!.lines.map((l) => l.description))
+      .toEqual(["Your website, full price"]);
     const pdf = buildPdf(invoiceRows(inv!));
     expect(new TextDecoder().decode(pdf.slice(0, 8))).toBe("%PDF-1.4");
     const paid = await w.book.order(client, p.id);
