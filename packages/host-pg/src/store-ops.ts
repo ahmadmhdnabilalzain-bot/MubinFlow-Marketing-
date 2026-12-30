@@ -5,13 +5,8 @@
 import {
   marketingCopy, marketingOk, marketingReadStored, marketingTalkNamed,
   MARKETING_TALK_UNHELD, marketingTalkEmpty, MARKETING_TALK_EMPTY,
-<<<<<<< HEAD
   marketingTalkDropped, MARKETING_TALK_KEPT,
   marketingUpgradeStored,
-||||||| merged common ancestors
-  marketingUpgradeStored,
-=======
->>>>>>> origin/claude/w-fourth-join
   type MarketingCollection,
   type MarketingStoreOps, marketingValidRange,
 } from "@payroll/marketing/marketing";

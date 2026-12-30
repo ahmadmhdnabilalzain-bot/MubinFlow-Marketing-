@@ -35,14 +35,8 @@ export async function ask<S extends z.ZodType>(a: Ask, system: string,
   first: string, tool: string, shape: S): Promise<Asked<z.infer<S>>> {
   let submitted: unknown;
   const t0 = Date.now();
-<<<<<<< HEAD
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), a.limits.maxSeconds * 1000);
-||||||| merged common ancestors
-  const ctl = new AbortController();
-  const quiet = quietWatch(a.limits, () => ctl.abort());
-=======
->>>>>>> origin/claude/w-fourth-join
   const done = (error: string, cost: number): Asked<z.infer<S>> => ({
     error, seconds: (Date.now() - t0) / 1000, costMicros: cost });
   const offered = [{ name: tool, description: "Submits the answer, once.",
@@ -50,22 +44,8 @@ export async function ask<S extends z.ZodType>(a: Ask, system: string,
   ...(a.pictures?.length ? [VIEW_TOOL] : [])];
   const pay = async () => {
     const end = await a.session.run({ system, first, model: a.model,
-<<<<<<< HEAD
       limits: a.limits, native: [], signal: ctl.signal, emit: () => {},
       tools: offered,
-||||||| merged common ancestors
-      limits: a.limits, native: [], signal: ctl.signal,
-      emit: () => quiet.heard(),
-      tools: [{ name: tool, description: "Submits the answer, once.",
-        inputSchema: z.toJSONSchema(shape) as Record<string, unknown> },
-      ...(a.pictures?.length ? [VIEW_TOOL] : [])],
-=======
-      limits: a.limits, native: [], signal: new AbortController().signal,
-      emit: () => {},
-      tools: [{ name: tool, description: "Submits the answer, once.",
-        inputSchema: z.toJSONSchema(shape) as Record<string, unknown> },
-      ...(a.pictures?.length ? [VIEW_TOOL] : [])],
->>>>>>> origin/claude/w-fourth-join
       dispatch: async (name, input) => {
         if (name === "view_picture") return view(a.pictures, input);
         if (name !== tool || submitted !== undefined) {
@@ -100,11 +80,6 @@ export async function ask<S extends z.ZodType>(a: Ask, system: string,
     }
     return { value: p.data, seconds: secs, costMicros: end.costMicros };
   } finally {
-<<<<<<< HEAD
     clearTimeout(timer);
-||||||| merged common ancestors
-    quiet.done();
-=======
->>>>>>> origin/claude/w-fourth-join
   }
 }
