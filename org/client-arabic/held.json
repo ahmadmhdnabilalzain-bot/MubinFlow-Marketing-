@@ -2611,6 +2611,9 @@
    ]
   },
   "app-client-job": {
+   "last-check": [
+    "We have your approval. We are finishing our own last check."
+   ],
    "change-first": [
     "The change you asked for is being made first. You can ",
     "approve after you have seen it."

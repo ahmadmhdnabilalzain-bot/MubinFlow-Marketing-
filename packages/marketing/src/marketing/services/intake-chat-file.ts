@@ -52,7 +52,9 @@ async function seen(d: MarketingIntakeChatDeps, st: State, name: string,
 const secret = (got: Awaited<ReturnType<typeof seen>>) =>
   "r" in got && got.r?.ok === true && marketingScrubbed(got.r.text).seen;
 
-const SECRET = "holds a password or secret, so it was not kept";
+/** The summary of a file not kept for what it holds. */
+const MARKETING_UPLOAD_SECRET =
+  "holds a password or secret, so it was not kept";
 /** What the client reads of such a file. */
 const secretSaid = (name: string) =>
   marketingClientLine("app-client-chat.file-secret", { name }).en;
@@ -119,7 +121,7 @@ export async function marketingWaitingRead(d: MarketingIntakeChatDeps,
       at: u.at, read: false, summary: "" };
     if (f.ok && got && secret(got)) {
       await d.ports.files.remove(st.client, u.ref);
-      next = { ...next, summary: SECRET };
+      next = { ...next, summary: MARKETING_UPLOAD_SECRET };
     } else if (f.ok && got) {
       next = await recorded(d, now, { ...u, field: u.field }, f.bytes, got);
     }
@@ -130,9 +132,10 @@ export async function marketingWaitingRead(d: MarketingIntakeChatDeps,
         ({ from: "client" as const, text, at }))] };
   }
   // a file dropped after its turn is said to the client, once
-  const unsaid = now.uploads.filter((u) => u.summary === SECRET)
-    .map((u) => secretSaid(u.name)).filter((line) =>
-      !now.turns.some((t) => t.text.includes(line)));
+  const unsaid = now.uploads
+    .filter((u) => u.summary === MARKETING_UPLOAD_SECRET)
+    .map((u) => secretSaid(u.name))
+    .filter((line) => !now.turns.some((t) => t.text.includes(line)));
   return { state: unsaid.length === 0 ? now : { ...now,
     turns: [...now.turns, ...unsaid.map((text) =>
       ({ from: "agent" as const, text, at }))] } };

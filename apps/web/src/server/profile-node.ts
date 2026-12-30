@@ -20,7 +20,7 @@ import {
 import {
   changeDossier, readDossier, remember,
 } from "../../../../tools/lib/client-dossier.mjs";
-import { noTry } from "../../../../tools/lib/seat-silence.mjs";
+import { chatNoTry } from "../../../../tools/lib/seat-silence.mjs";
 import {
   fileOldUploads, storeOlder,
 } from "../../../../tools/lib/client-dossier-store.mjs";
@@ -69,7 +69,7 @@ export async function sheetOldUploads(h: ProfileHost, client: string) {
           extension: path.extname(name).slice(1).toLowerCase() });
         return r.ok ? r.text : "";
       } catch (e) {
-        if (noTry(e)) return null;
+        if (chatNoTry(e)) return null;
         throw e;
       }
     } });

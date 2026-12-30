@@ -16,7 +16,7 @@ const KEY = "demo-bakery/website";
 const CLIENT = "demo-bakery";
 const MIN = 60_000;
 
-async function world(fault: () => Error) {
+async function world(fault: () => Error, single = false) {
   let down = 0, asks = 0;
   const team: string[] = [];
   const { r, chat } = await chatRig([(i) => {
@@ -34,7 +34,8 @@ async function world(fault: () => Error) {
   const engine: DeskEngine = { turns: async () => [...await turns()],
     reply: async (_c, _s, text) => await chat.reply(KEY, text) as never,
     resume: async () => await chat.resume(KEY) as never,
-    start: async () => ({ ok: true }), upload: async () => ({ ok: true }) };
+    start: async () => ({ ok: true }), upload: async () => ({ ok: true }),
+    oneByOne: () => single };
   const desk = chatDesk({ records: memoryRecords(), engine, id: "w",
     now: () => now, judge: async () => ({ check: false, more: false }),
     team: async (_c, _s, why) => { team.push(why); } });
@@ -102,4 +103,30 @@ describe("a silent seat at the desk", () => {
     expect((await w.rows())[0]!.closedAt).toBeDefined();
     expect(await w.view()).toMatchObject({ busy: false });
   });
+
+  it("a client who writes again is shown a sign, each time", async () => {
+    const w = await world(() => noAnswer("quiet"));
+    w.silent(9);
+    await w.post("m1", "We sell cakes");
+    for (const ms of [10, 50, 360]) await w.after(ms * MIN);
+    expect(await w.lines()).toEqual([]); // the chat's held line is there
+    await w.post("m2", "Hello?");
+    expect(await w.lines()).toEqual(["still-working"]);
+    await w.after(6 * 60 * MIN);
+    expect(await w.lines()).toEqual(["still-working"]);
+    await w.post("m3", "Still there?");
+    expect(await w.lines()).toEqual(["still-working", "still-working"]);
+  });
+
+  it("one reply at a time: a sign, and no asking off the clock",
+    async () => {
+      const w = await world(() => noAnswer("quiet"), true);
+      w.silent(9);
+      await w.post("m1", "We sell cakes");
+      await w.post("m2", "Hello?");
+      expect(await w.lines()).toEqual(["still-working"]);
+      const asked = w.asks();
+      for (let i = 0; i < 4; i++) await w.after(5_000);
+      expect(w.asks()).toBe(asked);
+    });
 });
