@@ -21,6 +21,7 @@ import {
 } from "./intake-chat-profile";
 import { marketingOk, marketingRefuse } from "../ports";
 import { marketingChatCore, marketingChatUnheld } from "./intake-chat-core";
+import { marketingDoorRow } from "./intake-door-row";
 import {
   marketingChatClean, marketingChatProblems, marketingChatReviewed,
   marketingChatScenario,
@@ -299,7 +300,10 @@ async function keepFile(d: MarketingIntakeChatDeps, client: string,
   const look = d.looker && PICTURE.test(ext)
     ? await d.looker({ client, service: st.service,
       bytes: f.bytes, extension: ext, name,
-      needs: st.needs ?? [] }).catch(() => null) : null;
+      needs: st.needs ?? [] }).catch(async (e) => {
+      await marketingDoorRow(d.ports.store, st, String(e?.message ?? e), at);
+      return null;
+    }) : null;
   // the whole document becomes a fact sheet in the profile (4zq); a
   // rival's logo is not a fact about the client
   if (!field) {
