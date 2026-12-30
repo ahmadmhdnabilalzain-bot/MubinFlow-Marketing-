@@ -78,6 +78,8 @@ async function seamsAt(base: string, jobs: string, film?:
   const { SEAT_YES } = await tool("seat-yes.mjs");
   const { standInTalk } = await tool("social-talk-standin.mjs");
   const { standInArabic } = await tool("social-arabic.mjs");
+  const { standInBriefSeats } =
+    await tool("social-video-brief-standin.mjs");
   const seat = await pictureSeat(() => jobs);
   const post = (day: string, i: number): SocialPiece => ({ kind: "post",
     platform: "instagram", day, hashtags: ["#bakery", "#Dubai",
@@ -97,8 +99,9 @@ async function seamsAt(base: string, jobs: string, film?:
   return socialSeams({ talkAsk: standInTalk, arabicGate: standInArabic,
     ...(film ? { describe: film.describe, genPorts: film.genPorts,
       catalogue: "CAT" } : {}),
-    agents: { write: film?.write ?? (async (_b: unknown, days: string[]) =>
-      days.map(post)),
+    agents: { ...standInBriefSeats,
+      write: film?.write ?? (async (_b: unknown, days: string[]) =>
+        days.map(post)),
       seat: judge, repair: mended,
       revise: async (_b: unknown, p: object) => p },
     base, platform: "instagram", jobsRoot: jobs, standIns: false,
