@@ -63,7 +63,8 @@ export type GatePorts = {
   talks?: MarketingTalkShelf;
   /** The host's name for the job these seats work in; without one the
    * door refuses a metered call. */
-  under?: <T>(client: string, work: () => T) => T;
+  under?: <T>(piece: Pick<GatePiece, "client" | "job" | "order">,
+    work: () => Promise<T>) => Promise<T>;
   /** The writer, given the findings once more. */
   rewrite?: (piece: Piece, back: Returned) => Promise<Rewritten>;
   /** The machine render check; the default is arabic-check's. */

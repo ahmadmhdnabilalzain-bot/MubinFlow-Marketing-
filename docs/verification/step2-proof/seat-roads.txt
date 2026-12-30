@@ -20,8 +20,12 @@ the client's intake record holds no service: sorter and file reader
   name all five
 intake file reader (intake-reader) | onboarding | INT-intake-<client>
   | all five | none | named at the road
-release gate readers and ruler (host-prod gate, gate-talks) | quality
-  reviewer | INT-intake-<client> | all five | none | the host
+release gate readers and ruler (host-prod gate-seat, gate-talks) |
+  quality reviewer | the piece's job, its order's services, order file
+  and signed brief (tests/gate-seat.test.ts); the client's intake job
+  only for a piece of no job and no order | the piece's records
+an intake seat reached inside a job of an order stays in that job, with
+  its brief (runner intake-usage.ts)
 watch-after watcher (worker-service watch-seats) | account manager
   | INT-intake-<client> | the chat's | none | the watch
 watch-after rewrite, a make step with its loop | onboarding |
