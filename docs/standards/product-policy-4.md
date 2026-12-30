@@ -131,8 +131,8 @@ Documents: marketing-strategy (new-or-major), brand-guidelines
 
 #### `plan`
 Performed by: the client.
-Gesture: approve.
-Once a period. Approve and release each document; create each release.
+Gesture: release.
+Once a period. Read each document; create each release.
 Documents: budget-allocation, creative-direction (new-campaign),
 content-calendar (in-scope), community-rules (in-scope), paid-media-plan
 (in-scope).

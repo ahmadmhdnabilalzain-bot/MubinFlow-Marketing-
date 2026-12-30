@@ -337,12 +337,12 @@ export const MARKETING_SCREENS = {
   },
   plan: {
     person: "client",
-    verb: "approve",
+    verb: "release",
     period: "once a period",
     charges: "content-creating-budget",
     renews: true,
     note: "A released, unchanged document continues; its release renews.",
-    gesture: "Approve and release each document; create each release.",
+    gesture: "Read each document; create each release.",
     documents: [
       { artifact: "budget-allocation", when: "always" },
       { artifact: "creative-direction", when: "new-campaign" },

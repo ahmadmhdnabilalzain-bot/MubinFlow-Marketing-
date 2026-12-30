@@ -62,6 +62,7 @@ describe("the council's happy path", () => {
     async () => {
       const m = three();
       await run(m);
+      expect(m).toHaveLength(3);
       for (const seat of m) {
         const [one, two, three3] = ["brainstorm", "draft", "review"]
           .map((ph) => seat.calls.find((c) => c.phase === ph)!.prompt);

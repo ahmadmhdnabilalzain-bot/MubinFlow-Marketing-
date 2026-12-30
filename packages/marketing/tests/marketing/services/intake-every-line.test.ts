@@ -62,6 +62,7 @@ it("takes an address it showed only once the client says yes", () => {
 describe("every line is a must", () => {
   it.each(MARKETING_INTAKE_SERVICES)("%s: every question is held by the "
     + "door", (service) => {
+    expect(questions(service).length).toBeGreaterThan(0);
     for (const q of questions(service)) {
       expect(["assets", "deliverables", q.field], q.id)
         .toContain(q.field ?? q.records);
