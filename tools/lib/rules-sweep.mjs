@@ -22,7 +22,7 @@ const LISTED = new RegExp(String.raw`docs/standards/(ui-bans|seo-geo-bans|`
   + String.raw`rules-register)|^LEDGER\.md$|package-lock|\.d\.ts$`);
 const NOISE = new RegExp(String.raw`^org/(mistakes-of|ui-bans-baseline|`
   + String.raw`visual-evidence|effects-verdicts|cursor-verdicts|`
-  + String.raw`floor-fingerprints|horizonx|element-library/)`);
+  + String.raw`floor-fingerprints|horizonx|element-library/|task-openings/)`);
 const PER_LINE = new RegExp(String.raw`^agents/|^docs/standards/|`
   + String.raw`^org/release-policy|^skills/(taste/library|judge-standards|`
   + String.raw`[^/]+/checklists)`);

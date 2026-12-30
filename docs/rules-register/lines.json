@@ -40026,11 +40026,11 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "packages/host-prod/tests/stopped-asked.test.ts",
     [
      "packages/marketing/tests/marketing/services/talk-roster.",
      "test.ts"
-    ],
-    "packages/marketing/tests/marketing/step-agents.test.ts"
+    ]
    ]
   },
   {

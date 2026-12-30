@@ -27940,7 +27940,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/delivery-named-host.test.ts"
+    "packages/host-prod/tests/delivery-named-host.test.ts",
+    "packages/host-prod/tests/held-roads-agent.test.ts"
    ]
   },
   {
@@ -45349,7 +45350,7 @@
   },
   {
    "id": "packages/worker-service/src/jobs.ts",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "* order's step (`again`) is never closed by giving up: it ",
@@ -45667,11 +45668,9 @@
     "on the slow ⏎ // replaced unread is recorded as not read, ",
     "never as a figure. One missed"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/step-seats.test.ts"
    ]
   },
   {
@@ -46573,6 +46572,19 @@
    "evidence": [
     "packages/worker-service/tests/ads-stop.test.ts",
     "packages/worker-service/tests/proof-ads-stop.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/triage.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// up to the manager, never back on the maker that failed ",
+    "(5dp)"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/team-matter.test.ts"
    ]
   },
   {
