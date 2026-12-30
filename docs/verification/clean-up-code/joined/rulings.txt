@@ -1,0 +1,38 @@
+# The lead's later rulings on the verdicts: "CLASS order path". A path
+# ending "/" covers every file below it. What a kept file imports stays
+# too (tools/clean-up-lists.mjs). Order: the LEDGER entry in force that
+# needs the file; "live" means running code calls it.
+
+# unwired or not: a ledger order, or a sold line, or a live caller
+KEEP live packages/runner/src/long-read.ts
+KEEP live packages/social-templates/
+KEEP live tools/clean-up/
+KEEP live tools/clean-up-delete.mjs
+KEEP live tools/clean-up-delete.test.mjs
+KEEP live tools/clean-up-lists.mjs
+
+# logo and business-kit rivals to beat (4nk), matrix rows (4sn)
+KEEP 4nk packages/vector-kit/src/wordmark.ts
+KEEP 4ej packages/vector-kit/tests/wordmark.test.ts
+KEEP 4nk packages/brand-kit/src/site-tokens.ts
+KEEP 4nk packages/brand-kit/src/capture-tokens.ts
+KEEP 4sn packages/copy-lint/src/index.ts
+KEEP 4sn packages/package-plan/src/mix.ts
+KEEP 4sn packages/lift/src/index.ts
+KEEP 4sn packages/lift/tests/
+
+# posting with posting-only scope
+KEEP 4gq packages/piece-post/
+
+# the whole-team loop with approvals answered; doubtful, lead to rule
+KEEP 4gd packages/e2e-agency/
+
+# the guide for a client's own host
+KEEP 5ei packages/domain-connect/
+KEEP 5ei tools/domain-connect.mjs
+KEEP 5ei tools/domain-connect.test.mjs
+
+# doubtful, kept for the lead to rule
+KEEP 4zz packages/image-effects/tests/round2-spend.test.ts
+KEEP 4zz packages/scene-kit/tests/round2-spend.test.ts
+KEEP plan-row packages/engine/src/marketing/health-score.ts

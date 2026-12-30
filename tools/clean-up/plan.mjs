@@ -96,7 +96,8 @@ function stillNeeded(refs, gone, edits, problems) {
   }
 }
 
-export function plan({ root, go, mends = [], rowFiles = [], stays = [] }) {
+export function plan({ root, go, mends = [], rowFiles = [], stays = [],
+  drops = [] }) {
   const refs = openRefs(root);
   const listed = go.filter((f) => refs.tree.set.has(f));
   const missing = go.filter((f) => !refs.tree.set.has(f));
@@ -118,7 +119,7 @@ export function plan({ root, go, mends = [], rowFiles = [], stays = [] }) {
   stillNeeded(refs, gone, out.edits, problems);
   pythonNeeds(refs, gone, problems);
   namesLost(refs, gone, out.edits, problems);
-  recordsLost(refs.tree, out.edits, problems);
+  recordsLost(refs.tree, out.edits, problems, drops);
   return { gone: [...gone].sort(), listed, missing, packages,
     edits: out.edits, cases: out.names, problems };
 }

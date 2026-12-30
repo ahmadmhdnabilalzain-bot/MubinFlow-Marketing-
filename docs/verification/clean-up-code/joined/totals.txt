@@ -1,10 +1,6 @@
-# The four parts joined and cross-checked: files, lines.
-
-GO: 768 files, 61513 lines
-KEEP: 850 files, 62856 lines
-LATER: 103 files, 8069 lines
-LIBRARY: 178 files, 21747 lines
-UNWIRED: 76 files, 6637 lines
-
-All judged: 1975 files.
-The dry run prints the files that leave with GO.
+# Written by tools/clean-up-lists.mjs
+GO: 774 files, 61302 lines
+KEEP: 999 files, 87562 lines
+LATER: 103 files, 8067 lines
+LIBRARY: 178 files, 21761 lines
+UNWIRED: 75 files, 6605 lines

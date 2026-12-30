@@ -45,9 +45,9 @@
         "  const dir = tmp();\n",
         "  const from = { en: '## Old\\n\\nThe screens show a calendar.",
         "',\n",
-        "    ar: '## \u0642\u062f\u064a\u0645\\n\\n\u062a\u0639\u0631\u0636",
-        " \u0627\u0644\u0634\u0627\u0634\u0627\u062a \u062a\u0642\u0648",
-        "\u064a\u0645\u064b\u0627.' };\n",
+        "    ar: '## قديم\\n\\nتعرض",
+        " الشاشات تقو",
+        "يمًا.' };\n",
         "  const copy = put(path.join(dir, 'docs', 'website-copy.json')",
         ",\n",
         "    { envelope: {}, body: { pages: [{ english: from.en,\n",
@@ -58,9 +58,9 @@
         "\n",
         "  const text = { en: `## Who plans\\n\\n${'word '.repeat(25).t",
         "rim()}`,\n",
-        "    ar: '## \u0645\u0646 \u064a\u062e\u0637\u0637\\n\\n\u0645\u062f",
-        "\u064a\u0631 \u062a\u0633\u0648\u064a\u0642 \u0648\u0627\u062d",
-        "\u062f \u0645\u0639 \u062a\u0637\u0628\u064a\u0642\u0646\u0627",
+        "    ar: '## من يخطط\\n\\nمد",
+        "ير تسويق واح",
+        "د مع تطبيقنا",
         ".' };\n",
         "  let takes = 0;\n",
         "  let accepts = false;\n",
@@ -116,14 +116,6 @@
       ]
     },
     {
-      "file": "packages/host-prod/tests/ads-platforms.test.ts",
-      "find": [
-        "\"worker-service/src\",\n      ",
-        "\"connect-pinterest/src\"]"
-      ],
-      "replace": "\"worker-service/src\",\n      ]"
-    },
-    {
       "file": "tools/lib/limits-allow.mjs",
       "find": "    ['logo-pair.mjs', 'w.slice(0, n)'],\n",
       "replace": ""
@@ -171,5 +163,9 @@
     "tools/lib/no-gemini-arabic.mjs",
     "tools/lib/order-call-sites.mjs"
   ],
-  "stays": []
+  "stays": [],
+  "drops": [
+    "org/talk-channels.json interface-beat",
+    "org/talk-channels.json templates-beat"
+  ]
 }

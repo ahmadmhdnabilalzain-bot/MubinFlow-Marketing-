@@ -15,13 +15,18 @@ function records(x, out = new Map()) {
   return out;
 }
 
-export function recordsLost(tree, edits, problems) {
+// `drops` names the records that only held a removed file.
+export function recordsLost(tree, edits, problems, drops = []) {
   for (const [f, text] of edits) {
     if (!/^org\/.*\.json$/.test(f)) continue;
     const after = records(JSON.parse(text));
     for (const [id, was] of records(JSON.parse(tree.read(f)))) {
       const now = after.get(id);
-      if (!now) problems.push(`${f}: record ${id} would vanish`);
+      if (!now) {
+        if (!drops.includes(`${f} ${id}`)) {
+          problems.push(`${f}: record ${id} would vanish`);
+        }
+      }
       else if (was.proof && !now.proof) {
         problems.push(`${f}: record ${id} would have no test left`);
       }
