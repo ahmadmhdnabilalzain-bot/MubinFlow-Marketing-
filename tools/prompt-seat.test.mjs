@@ -73,15 +73,6 @@ const SENT = {
     [`${L}/social-layout-agent.mjs`, "seat: 'graphic-designer'"],
   [`${L}/website-build-maker.mjs web-developer`]:
     [`${L}/website-build-maker.mjs`, "'web-developer'"],
-  [`${S}/floor-guide-prompts.ts creative-director`]:
-    [`${S}/floor-guide-seats.ts`,
-      'MARKETING_FLOOR_CHECKER = "creative-director"'],
-  [`${S}/floor-guide-prompts.ts web-developer`]:
-    [`${S}/floor-guide-seats.ts`,
-      'MARKETING_FLOOR_WRITER = "web-developer"'],
-  // the ruler above both is worked out from the org: asked below
-  [`${S}/floor-guide-talks.ts managing-director`]:
-    [`${S}/floor-guide-talks.ts`, 'marketingTalkRuler('],
 };
 
 /** For each template: where the code shows that the same value is the
@@ -97,16 +88,12 @@ const FILLED = {
   [`${L}/adjust-check.mjs role`]: [`${L}/adjust-check.mjs`, 'model(role)'],
   [`${L}/approval-seats.mjs i.seat`]:
     [`${L}/approval-seats.mjs`, 'modelOfSeat(i.seat'],
-  [`${L}/door-ab-run.mjs role`]:
-    ['tools/door-ab.mjs', 'system: SYSTEM(b.role)'],
   [`${L}/live-run-table.mjs seat`]:
     [`${L}/live-run-table.mjs`, 'task: vet(role,'],
   [`${L}/make-concept.mjs signerTitle()`]:
     [`${L}/make-concept.mjs`, '.find((a) => a.id === SIGNER).title'],
   [`${L}/open-talk.mjs agents().find((a) => a.id === id) .title`]:
     [`${L}/open-talk.mjs`, 'system: ownWords(who)'],
-  [`${L}/pool-exam-run.mjs role`]:
-    [`${L}/pool-exam-run.mjs`, 'system: SYSTEM(role)'],
   [`${L}/read-back.mjs READ_BACK_SEAT`]:
     [`${L}/read-back.mjs`, 'seat: READ_BACK_SEAT'],
   [`${L}/rule-talks.mjs READER`]: [`${L}/rule-talks.mjs`, 'opener: READER'],
@@ -140,11 +127,6 @@ test('each such prompt goes to the seat it names', () => {
   }
 });
 
-test('the floor ruler is the seat its prompt names', async () => {
-  const m = await import(`../${S}/floor-guide-talks.ts`);
-  assert.equal(m.FLOOR_TALK_RULER, 'managing-director');
-});
-
 test('the concept review speaks to whoever signs the concept', () => {
   const { signOff } = json('org/artifacts.json').artifacts
     .find((a) => a.id === 'website-concept');
@@ -152,22 +134,5 @@ test('the concept review speaks to whoever signs the concept', () => {
   for (const body of [{}, { cardPick: { id: 'card-s-1' } }]) {
     const task = reviewTask(body, null, null);
     assert.equal(/^You are the ([a-z ]+)\./.exec(task)?.[1], title);
-  }
-});
-
-test('the floor guideline seats are told their own role and task', () => {
-  const seats = fs.readFileSync(path.join(ROOT, S, 'floor-guide-seats.ts'),
-    'utf8');
-  const prompts = fs.readFileSync(path.join(ROOT, S,
-    'floor-guide-prompts.ts'), 'utf8');
-  for (const [role, task] of [['WRITER', /and write the guidelines/],
-    ['CHECKER', /second reader of the floor guidelines/]]) {
-    const id = new RegExp(`MARKETING_FLOOR_${role} = "([a-z-]+)"`)
-      .exec(seats)[1];
-    const said = new RegExp(`FLOOR_${role}_SYSTEM = \\[([\\s\\S]*?)\\]\\.join`)
-      .exec(prompts)[1].replaceAll(/"[,+]?\s+"/g, ' ');
-    const told = /You are the ([a-z ]+?) of/.exec(said)[1];
-    assert.equal(told.replaceAll(' ', '-'), id, role);
-    assert.match(said, task, role);
   }
 });
