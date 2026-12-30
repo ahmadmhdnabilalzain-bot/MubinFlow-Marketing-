@@ -48,8 +48,10 @@ test('4fy: asking a client to choose formats is caught', () => {
   assert.ok(bad({ questions: q }).some((p) => /format choice/.test(p)));
   const j = [...GOOD.questions, 'What is your target CPM?'];
   assert.ok(bad({ questions: j }).some((p) => /jargon/.test(p)));
-  const many = Array.from({ length: 9 }, (_, i) => `Question ${i}?`);
-  assert.ok(bad({ questions: many }).some((p) => /questions sent/.test(p)));
+  // 5dq: as many questions as the checklist needs, no count refused
+  const many = Array.from({ length: 30 }, (_, i) => `Question ${i}?`);
+  const full = bad({ questions: [...GOOD.questions, ...many] });
+  assert.ok(!full.some((p) => /questions sent/.test(p)), full.join());
 });
 
 test('5dp 5dv: "I don\'t know" is never filled in by us', () => {
