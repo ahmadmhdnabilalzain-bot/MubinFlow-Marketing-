@@ -5,7 +5,9 @@ import type { MarketingTask } from "@payroll/contract";
 import type { ModelSession } from "@payroll/marketing-runner";
 import { drive, type Stop } from "../src/driver";
 import { openPilot, type Pilot } from "../src/host";
-import { CLIENT, ROOT, answerAll, decisionsOf, pinnedClock, scripted } from "./kit";
+import {
+  CLIENT, ROOT, answerAll, decisionsOf, pinnedClock, scripted,
+} from "./kit";
 
 export type Watch = { now: number; peak: number; held: string[];
   twice: string[] };
@@ -49,9 +51,6 @@ export async function summary(p: Pilot) {
   return {
     documents: docs.ok ? docs.records.map((r) => stamp({
       ...r.record.envelope,
-      // which of two sources was filed first is chance side by side
-      builtFrom: (r.record.envelope.builtFrom ?? [])
-        .map((x) => stamp(x)).sort(),
       reviews: [...(r.record.envelope.reviews ?? [])]
         .map((x) => stamp(x)).sort() })).sort() : [],
     tasks: tasks.ok ? tasks.records.map((r) => `${r.record.id} ${

@@ -55,7 +55,8 @@ export async function marketingBriefYesGiven(p: Ports,
       const args = { client: v.client,
         artifact: "client-brief", version: e.version, period: d.period,
         key: d.key, today: v.today, visualEvidence: p.visualEvidence,
-        signer: { userId: yes?.by ?? who, name: who, role: "client-owner" as const },
+        signer: { userId: yes?.by ?? who,
+          name: who, role: "client-owner" as const },
         proof: had?.proof ?? `yes to the brief ${yes!.hash}` };
       // the yes is the approval; the release follows from it
       if (!had) {
