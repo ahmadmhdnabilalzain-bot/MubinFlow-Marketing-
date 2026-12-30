@@ -1,0 +1,1127 @@
+# verdicts for read-4.txt (437 files)
+GO packages/beat-gate/src/judge.ts: live model judge of the beat gate;
+  piece-make has its own recordedJudge (recorded-gate.ts:14); only beat-gate
+  index re-exports it (drop line 6-7).
+KEEP packages/connect-google/src/ga4-report.ts: "Backed by"
+  docs/standards/skill-matrix-cro-specialist.md:166.
+KEEP packages/connect-google/src/ga4-standard.ts: "Backed by"
+  docs/standards/skill-matrix-marketing-analyst.md:108.
+GO packages/connect-google/src/gads-print.ts: Google Ads dry-run text and
+  search-term waste report; index re-export and README only; no caller, no
+  order.
+GO packages/connect-google/src/gads-waste.ts: Google Ads dry-run text and
+  search-term waste report; index re-export and README only; no caller, no
+  order.
+KEEP packages/connect-google/src/gtm-read.ts: "Backed by"
+  docs/standards/skill-matrix-ppc-specialist.md:207.
+UNWIRED packages/connect-wordpress/src/apply.ts: search fix lane for WordPress
+  (LEDGER 4vy, 5di, 5dq): UI search-fix.tsx and host-prod search-doors.ts:175
+  wordpress? exist, but runner-wiring.ts:183 never passes it and nothing calls
+  createWordPressConnector; wire it there.
+UNWIRED packages/connect-wordpress/src/call.ts: search fix lane for WordPress
+  (LEDGER 4vy, 5di, 5dq): UI search-fix.tsx and host-prod search-doors.ts:175
+  wordpress? exist, but runner-wiring.ts:183 never passes it and nothing calls
+  createWordPressConnector; wire it there.
+UNWIRED packages/connect-wordpress/src/changes.ts: search fix lane for WordPress
+  (LEDGER 4vy, 5di, 5dq): UI search-fix.tsx and host-prod search-doors.ts:175
+  wordpress? exist, but runner-wiring.ts:183 never passes it and nothing calls
+  createWordPressConnector; wire it there.
+UNWIRED packages/connect-wordpress/src/ctx.ts: search fix lane for WordPress
+  (LEDGER 4vy, 5di, 5dq): UI search-fix.tsx and host-prod search-doors.ts:175
+  wordpress? exist, but runner-wiring.ts:183 never passes it and nothing calls
+  createWordPressConnector; wire it there.
+UNWIRED packages/connect-wordpress/src/edit.ts: search fix lane for WordPress
+  (LEDGER 4vy, 5di, 5dq): UI search-fix.tsx and host-prod search-doors.ts:175
+  wordpress? exist, but runner-wiring.ts:183 never passes it and nothing calls
+  createWordPressConnector; wire it there.
+UNWIRED packages/connect-wordpress/src/fields.ts: search fix lane for WordPress
+  (LEDGER 4vy, 5di, 5dq): UI search-fix.tsx and host-prod search-doors.ts:175
+  wordpress? exist, but runner-wiring.ts:183 never passes it and nothing calls
+  createWordPressConnector; wire it there.
+UNWIRED packages/connect-wordpress/src/http.ts: search fix lane for WordPress
+  (LEDGER 4vy, 5di, 5dq): UI search-fix.tsx and host-prod search-doors.ts:175
+  wordpress? exist, but runner-wiring.ts:183 never passes it and nothing calls
+  createWordPressConnector; wire it there.
+UNWIRED packages/connect-wordpress/src/index.ts: search fix lane for WordPress
+  (LEDGER 4vy, 5di, 5dq): UI search-fix.tsx and host-prod search-doors.ts:175
+  wordpress? exist, but runner-wiring.ts:183 never passes it and nothing calls
+  createWordPressConnector; wire it there.
+UNWIRED packages/connect-wordpress/src/lease.ts: search fix lane for WordPress
+  (LEDGER 4vy, 5di, 5dq): UI search-fix.tsx and host-prod search-doors.ts:175
+  wordpress? exist, but runner-wiring.ts:183 never passes it and nothing calls
+  createWordPressConnector; wire it there.
+UNWIRED packages/connect-wordpress/src/propose.ts: search fix lane for WordPress
+  (LEDGER 4vy, 5di, 5dq): UI search-fix.tsx and host-prod search-doors.ts:175
+  wordpress? exist, but runner-wiring.ts:183 never passes it and nothing calls
+  createWordPressConnector; wire it there.
+UNWIRED packages/connect-wordpress/src/read.ts: search fix lane for WordPress
+  (LEDGER 4vy, 5di, 5dq): UI search-fix.tsx and host-prod search-doors.ts:175
+  wordpress? exist, but runner-wiring.ts:183 never passes it and nothing calls
+  createWordPressConnector; wire it there.
+UNWIRED packages/connect-wordpress/src/redirect.ts: search fix lane for
+  WordPress (LEDGER 4vy, 5di, 5dq): UI search-fix.tsx and host-prod
+  search-doors.ts:175 wordpress? exist, but runner-wiring.ts:183 never passes it
+  and nothing calls createWordPressConnector; wire it there.
+UNWIRED packages/connect-wordpress/src/rollback.ts: search fix lane for
+  WordPress (LEDGER 4vy, 5di, 5dq): UI search-fix.tsx and host-prod
+  search-doors.ts:175 wordpress? exist, but runner-wiring.ts:183 never passes it
+  and nothing calls createWordPressConnector; wire it there.
+UNWIRED packages/connect-wordpress/src/seo.ts: search fix lane for WordPress
+  (LEDGER 4vy, 5di, 5dq): UI search-fix.tsx and host-prod search-doors.ts:175
+  wordpress? exist, but runner-wiring.ts:183 never passes it and nothing calls
+  createWordPressConnector; wire it there.
+UNWIRED packages/connect-wordpress/src/shape.ts: search fix lane for WordPress
+  (LEDGER 4vy, 5di, 5dq): UI search-fix.tsx and host-prod search-doors.ts:175
+  wordpress? exist, but runner-wiring.ts:183 never passes it and nothing calls
+  createWordPressConnector; wire it there.
+UNWIRED packages/connect-wordpress/src/write.ts: search fix lane for WordPress
+  (LEDGER 4vy, 5di, 5dq): UI search-fix.tsx and host-prod search-doors.ts:175
+  wordpress? exist, but runner-wiring.ts:183 never passes it and nothing calls
+  createWordPressConnector; wire it there.
+GO packages/conversions/src/ga4.ts: server-side event sender; the two use only
+  each other; worker-service takes check/ConversionEvent only.
+GO packages/conversions/src/send.ts: server-side event sender; the two use only
+  each other; worker-service takes check/ConversionEvent only.
+GO packages/depth-relight/src/flat.ts: flat fallback; only its test; drop the
+  index re-export.
+KEEP packages/depth-relight/src/index.ts: loaded by
+  tools/lib/web-bake-depth.mjs:61 and tools/gen-web-blocks.mjs.
+KEEP packages/depth-relight/src/order-light.ts: imported by
+  tools/lib/web-runtime/stage/relight.ts:9.
+GO packages/domain-connect/src/cli-guide.ts: connect-the-domain code; we connect
+  nothing (4rz, 4qt, 5ei). next-lead/3-left.md:97 keeps only what the PDF guide
+  uses: guide.ts imports none of these. Drop index lines, ledger-map 4mb
+  evidence (route.test) and the 4lo row flow-map-reqs.mjs:243 (hosting-next).
+GO packages/domain-connect/src/cli.ts: connect-the-domain code; we connect
+  nothing (4rz, 4qt, 5ei). next-lead/3-left.md:97 keeps only what the PDF guide
+  uses: guide.ts imports none of these. Drop index lines, ledger-map 4mb
+  evidence (route.test) and the 4lo row flow-map-reqs.mjs:243 (hosting-next).
+GO packages/domain-connect/src/discover.ts: connect-the-domain code; we connect
+  nothing (4rz, 4qt, 5ei). next-lead/3-left.md:97 keeps only what the PDF guide
+  uses: guide.ts imports none of these. Drop index lines, ledger-map 4mb
+  evidence (route.test) and the 4lo row flow-map-reqs.mjs:243 (hosting-next).
+GO packages/domain-connect/src/guide-build.ts: agent drafting of a guide for an
+  unknown provider; no caller (5ei: fixed PDF guide). Also drop
+  org/talk-channels.json rows.
+GO packages/domain-connect/src/guide-check.ts: agent drafting of a guide for an
+  unknown provider; no caller (5ei: fixed PDF guide). Also drop
+  org/talk-channels.json rows.
+GO packages/domain-connect/src/guide-draft.ts: agent drafting of a guide for an
+  unknown provider; no caller (5ei: fixed PDF guide). Also drop
+  org/talk-channels.json rows.
+GO packages/domain-connect/src/guide-pictures.ts: picture masking and
+  plain-words check; no caller in the zip guide (unsure: ledger-map 4ne/4nf rest
+  on their tests).
+GO packages/domain-connect/src/guide-plain-check.ts: picture masking and
+  plain-words check; no caller in the zip guide (unsure: ledger-map 4ne/4nf rest
+  on their tests).
+GO packages/domain-connect/src/guide-talk.ts: agent drafting of a guide for an
+  unknown provider; no caller (5ei: fixed PDF guide). Also drop
+  org/talk-channels.json rows.
+GO packages/domain-connect/src/guide-task.ts: agent drafting of a guide for an
+  unknown provider; no caller (5ei: fixed PDF guide). Also drop
+  org/talk-channels.json rows.
+GO packages/domain-connect/src/hosting-next.ts: connect-the-domain code; we
+  connect nothing (4rz, 4qt, 5ei). next-lead/3-left.md:97 keeps only what the
+  PDF guide uses: guide.ts imports none of these. Drop index lines, ledger-map
+  4mb evidence (route.test) and the 4lo row flow-map-reqs.mjs:243
+  (hosting-next).
+GO packages/domain-connect/src/http.ts: connect-the-domain code; we connect
+  nothing (4rz, 4qt, 5ei). next-lead/3-left.md:97 keeps only what the PDF guide
+  uses: guide.ts imports none of these. Drop index lines, ledger-map 4mb
+  evidence (route.test) and the 4lo row flow-map-reqs.mjs:243 (hosting-next).
+GO packages/domain-connect/src/link.ts: connect-the-domain code; we connect
+  nothing (4rz, 4qt, 5ei). next-lead/3-left.md:97 keeps only what the PDF guide
+  uses: guide.ts imports none of these. Drop index lines, ledger-map 4mb
+  evidence (route.test) and the 4lo row flow-map-reqs.mjs:243 (hosting-next).
+GO packages/domain-connect/src/offer.ts: connect-the-domain code; we connect
+  nothing (4rz, 4qt, 5ei). next-lead/3-left.md:97 keeps only what the PDF guide
+  uses: guide.ts imports none of these. Drop index lines, ledger-map 4mb
+  evidence (route.test) and the 4lo row flow-map-reqs.mjs:243 (hosting-next).
+GO packages/domain-connect/src/providers.ts: connect-the-domain code; we connect
+  nothing (4rz, 4qt, 5ei). next-lead/3-left.md:97 keeps only what the PDF guide
+  uses: guide.ts imports none of these. Drop index lines, ledger-map 4mb
+  evidence (route.test) and the 4lo row flow-map-reqs.mjs:243 (hosting-next).
+GO packages/domain-connect/src/route.ts: connect-the-domain code; we connect
+  nothing (4rz, 4qt, 5ei). next-lead/3-left.md:97 keeps only what the PDF guide
+  uses: guide.ts imports none of these. Drop index lines, ledger-map 4mb
+  evidence (route.test) and the 4lo row flow-map-reqs.mjs:243 (hosting-next).
+GO packages/domain-connect/src/sign.ts: connect-the-domain code; we connect
+  nothing (4rz, 4qt, 5ei). next-lead/3-left.md:97 keeps only what the PDF guide
+  uses: guide.ts imports none of these. Drop index lines, ledger-map 4mb
+  evidence (route.test) and the 4lo row flow-map-reqs.mjs:243 (hosting-next).
+GO packages/domain-connect/src/template.ts: connect-the-domain code; we connect
+  nothing (4rz, 4qt, 5ei). next-lead/3-left.md:97 keeps only what the PDF guide
+  uses: guide.ts imports none of these. Drop index lines, ledger-map 4mb
+  evidence (route.test) and the 4lo row flow-map-reqs.mjs:243 (hosting-next).
+GO packages/domain-connect/tests/cf-kit.ts: stand-ins for the connect tests
+  above; go with them.
+GO packages/domain-connect/tests/mock-provider.ts: stand-ins for the connect
+  tests above; go with them.
+GO packages/e2e-agency/src/answers.ts: first practice test chain and hand-run
+  rounds; social-chain replaced it; no current guide. ledger-map 4ez, 4gd cite
+  agency.test.
+GO packages/e2e-agency/src/arabic.ts: first practice test chain and hand-run
+  rounds; social-chain replaced it; no current guide. ledger-map 4ez, 4gd cite
+  agency.test.
+GO packages/e2e-agency/src/chain.ts: first practice test chain and hand-run
+  rounds; social-chain replaced it; no current guide. ledger-map 4ez, 4gd cite
+  agency.test.
+GO packages/e2e-agency/src/client.ts: first practice test chain and hand-run
+  rounds; social-chain replaced it; no current guide. ledger-map 4ez, 4gd cite
+  agency.test.
+GO packages/e2e-agency/src/clock.ts: first practice test chain and hand-run
+  rounds; social-chain replaced it; no current guide. ledger-map 4ez, 4gd cite
+  agency.test.
+GO packages/e2e-agency/src/decisions.ts: first practice test chain and hand-run
+  rounds; social-chain replaced it; no current guide. ledger-map 4ez, 4gd cite
+  agency.test.
+GO packages/e2e-agency/src/evidence.ts: first practice test chain and hand-run
+  rounds; social-chain replaced it; no current guide. ledger-map 4ez, 4gd cite
+  agency.test.
+GO packages/e2e-agency/src/findings.ts: first practice test chain and hand-run
+  rounds; social-chain replaced it; no current guide. ledger-map 4ez, 4gd cite
+  agency.test.
+GO packages/e2e-agency/src/gate.ts: first practice test chain and hand-run
+  rounds; social-chain replaced it; no current guide. ledger-map 4ez, 4gd cite
+  agency.test.
+GO packages/e2e-agency/src/later.ts: first practice test chain and hand-run
+  rounds; social-chain replaced it; no current guide. ledger-map 4ez, 4gd cite
+  agency.test.
+GO packages/e2e-agency/src/practice/ask.ts: first practice test chain and
+  hand-run rounds; social-chain replaced it; no current guide. ledger-map 4ez,
+  4gd cite agency.test.
+GO packages/e2e-agency/src/practice/client.ts: first practice test chain and
+  hand-run rounds; social-chain replaced it; no current guide. ledger-map 4ez,
+  4gd cite agency.test.
+GO packages/e2e-agency/src/practice/compare.ts: first practice test chain and
+  hand-run rounds; social-chain replaced it; no current guide. ledger-map 4ez,
+  4gd cite agency.test.
+GO packages/e2e-agency/src/practice/converse.ts: first practice test chain and
+  hand-run rounds; social-chain replaced it; no current guide. ledger-map 4ez,
+  4gd cite agency.test.
+GO packages/e2e-agency/src/practice/faults.ts: first practice test chain and
+  hand-run rounds; social-chain replaced it; no current guide. ledger-map 4ez,
+  4gd cite agency.test.
+GO packages/e2e-agency/src/practice/judge.ts: first practice test chain and
+  hand-run rounds; social-chain replaced it; no current guide. ledger-map 4ez,
+  4gd cite agency.test.
+GO packages/e2e-agency/src/practice/plain.ts: first practice test chain and
+  hand-run rounds; social-chain replaced it; no current guide. ledger-map 4ez,
+  4gd cite agency.test.
+GO packages/e2e-agency/src/practice/planted.ts: first practice test chain and
+  hand-run rounds; social-chain replaced it; no current guide. ledger-map 4ez,
+  4gd cite agency.test.
+GO packages/e2e-agency/src/practice/player.ts: first practice test chain and
+  hand-run rounds; social-chain replaced it; no current guide. ledger-map 4ez,
+  4gd cite agency.test.
+GO packages/e2e-agency/src/practice/rejudge.ts: first practice test chain and
+  hand-run rounds; social-chain replaced it; no current guide. ledger-map 4ez,
+  4gd cite agency.test.
+GO packages/e2e-agency/src/practice/round.ts: first practice test chain and
+  hand-run rounds; social-chain replaced it; no current guide. ledger-map 4ez,
+  4gd cite agency.test.
+GO packages/e2e-agency/src/practice/sessions.ts: first practice test chain and
+  hand-run rounds; social-chain replaced it; no current guide. ledger-map 4ez,
+  4gd cite agency.test.
+GO packages/e2e-agency/src/practice/today.ts: first practice test chain and
+  hand-run rounds; social-chain replaced it; no current guide. ledger-map 4ez,
+  4gd cite agency.test.
+GO packages/e2e-agency/src/practice/write-up.ts: first practice test chain and
+  hand-run rounds; social-chain replaced it; no current guide. ledger-map 4ez,
+  4gd cite agency.test.
+GO packages/e2e-agency/src/probes.ts: first practice test chain and hand-run
+  rounds; social-chain replaced it; no current guide. ledger-map 4ez, 4gd cite
+  agency.test.
+GO packages/e2e-agency/src/recorded.ts: first practice test chain and hand-run
+  rounds; social-chain replaced it; no current guide. ledger-map 4ez, 4gd cite
+  agency.test.
+GO packages/e2e-agency/src/run.ts: first practice test chain and hand-run
+  rounds; social-chain replaced it; no current guide. ledger-map 4ez, 4gd cite
+  agency.test.
+GO packages/e2e-agency/src/sheet.ts: first practice test chain and hand-run
+  rounds; social-chain replaced it; no current guide. ledger-map 4ez, 4gd cite
+  agency.test.
+GO packages/e2e-agency/src/trace.ts: first practice test chain and hand-run
+  rounds; social-chain replaced it; no current guide. ledger-map 4ez, 4gd cite
+  agency.test.
+KEEP packages/effects-stylise/src/blobs.ts: web blocks:
+  tools/lib/web-bake-blocks.mjs:75 and gen-web-blocks.mjs load the package
+  index.
+KEEP packages/effects-stylise/src/font.ts: web blocks:
+  tools/lib/web-bake-blocks.mjs:75 and gen-web-blocks.mjs load the package
+  index.
+KEEP packages/effects-stylise/src/grid.ts: web blocks:
+  tools/lib/web-bake-blocks.mjs:75 and gen-web-blocks.mjs load the package
+  index.
+KEEP packages/effects-stylise/src/guilloche.ts: web blocks:
+  tools/lib/web-bake-blocks.mjs:75 and gen-web-blocks.mjs load the package
+  index.
+KEEP packages/effects-stylise/src/index.ts: web blocks:
+  tools/lib/web-bake-blocks.mjs:75 and gen-web-blocks.mjs load the package
+  index.
+KEEP packages/effects-stylise/src/kit.ts: web blocks:
+  tools/lib/web-bake-blocks.mjs:75 and gen-web-blocks.mjs load the package
+  index.
+KEEP packages/effects-stylise/src/mondrian.ts: web blocks:
+  tools/lib/web-bake-blocks.mjs:75 and gen-web-blocks.mjs load the package
+  index.
+KEEP packages/effects-stylise/src/stretch.ts: web blocks:
+  tools/lib/web-bake-blocks.mjs:75 and gen-web-blocks.mjs load the package
+  index.
+KEEP packages/effects-stylise/src/tracking.ts: web blocks:
+  tools/lib/web-bake-blocks.mjs:75 and gen-web-blocks.mjs load the package
+  index.
+KEEP packages/effects-stylise/src/types.ts: web blocks:
+  tools/lib/web-bake-blocks.mjs:75 and gen-web-blocks.mjs load the package
+  index.
+KEEP packages/env-scenes/src/catalogue.ts: web blocks: tools/gen-web-blocks.mjs
+  loads the index of this package.
+KEEP packages/env-scenes/src/fallback.ts: web blocks: tools/gen-web-blocks.mjs
+  loads the index of this package.
+KEEP packages/env-scenes/src/index.ts: web blocks: tools/gen-web-blocks.mjs
+  loads the index of this package.
+KEEP packages/env-scenes/src/motifs.ts: web blocks: tools/gen-web-blocks.mjs
+  loads the index of this package.
+GO packages/feed-opt/src/banned.ts: product feed optimiser; product feeds are
+  none of the five services.
+GO packages/feed-opt/src/copylint.ts: product feed optimiser; product feeds are
+  none of the five services.
+GO packages/feed-opt/src/gate.ts: product feed optimiser; product feeds are none
+  of the five services.
+GO packages/feed-opt/src/index.ts: product feed optimiser; product feeds are
+  none of the five services.
+GO packages/feed-opt/src/lexicon.ts: product feed optimiser; product feeds are
+  none of the five services.
+GO packages/feed-opt/src/limits.ts: product feed optimiser; product feeds are
+  none of the five services.
+GO packages/feed-opt/src/output.ts: product feed optimiser; product feeds are
+  none of the five services.
+GO packages/feed-opt/src/port.ts: product feed optimiser; product feeds are none
+  of the five services.
+GO packages/feed-opt/src/rules.ts: product feed optimiser; product feeds are
+  none of the five services.
+GO packages/feed-opt/src/run.ts: product feed optimiser; product feeds are none
+  of the five services.
+GO packages/feed-opt/src/schema.ts: product feed optimiser; product feeds are
+  none of the five services.
+KEEP packages/finish/src/denoise-apply.ts: "Backed by"
+  docs/standards/skill-matrix-colour-grading.md:190.
+KEEP packages/finish/src/stabilise-apply.ts: "Backed by"
+  docs/standards/skill-matrix-colour-grading.md:191.
+KEEP packages/finish/src/stabilise-measure.ts: imported by stabilise-apply.ts.
+GO packages/lift/src/audience.ts: geo lift test maths; no program importer, no
+  order (cues.ts only mentions a seeded generator).
+GO packages/lift/src/index.ts: geo lift test maths; no program importer, no
+  order (cues.ts only mentions a seeded generator).
+GO packages/lift/src/placebo.ts: geo lift test maths; no program importer, no
+  order (cues.ts only mentions a seeded generator).
+GO packages/lift/src/power.ts: geo lift test maths; no program importer, no
+  order (cues.ts only mentions a seeded generator).
+GO packages/lift/src/readout.ts: geo lift test maths; no program importer, no
+  order (cues.ts only mentions a seeded generator).
+GO packages/lift/src/rng.ts: geo lift test maths; no program importer, no order
+  (cues.ts only mentions a seeded generator).
+KEEP packages/media-gen/scripts/fal-snapshot.mjs: writes src/fal-schemas.json,
+  read by the program (src/fal-ops.ts:4).
+KEEP packages/media-gen/scripts/fal-types.mjs: writes src/fal-types-*.ts (LEDGER
+  4pd); src/fal-types-muse.ts:1.
+KEEP packages/media-gen/scripts/matte/matte.py: run by src/matte-local.ts
+  (kept).
+GO packages/media-gen/src/captions.ts: cue/SRT helpers; only prompt-index
+  re-exports them; matrices name packages/edit captions, not this.
+GO packages/media-gen/src/catalogue-index.ts: barrel over catalogue files; index
+  re-export only.
+GO packages/media-gen/src/ceilings.ts: reads host limits for route-matte; no
+  caller.
+GO packages/media-gen/src/dialogue-check.ts: reads back a dialogue clip; test
+  only.
+KEEP packages/media-gen/src/eleven-call.ts: imported by eleven-dub.ts and
+  eleven-pron.ts.
+GO packages/media-gen/src/eleven-convert.ts: voice change, join and long speech;
+  only route-eleven and index.
+KEEP packages/media-gen/src/eleven-dub.ts: "Backed by"
+  docs/standards/skill-matrix-sound-design.md:231.
+KEEP packages/media-gen/src/eleven-formats.ts: imported by eleven-speak.ts.
+GO packages/media-gen/src/eleven-join.ts: voice change, join and long speech;
+  only route-eleven and index.
+GO packages/media-gen/src/eleven-long.ts: voice change, join and long speech;
+  only route-eleven and index.
+KEEP packages/media-gen/src/eleven-pron.ts: "Backed by"
+  docs/standards/skill-matrix-sound-design.md:93.
+KEEP packages/media-gen/src/eleven-settings.ts: imported by eleven-speak.ts.
+KEEP packages/media-gen/src/eleven-speak.ts: imported by eleven-pron.ts.
+GO packages/media-gen/src/gemini-door.ts: second speech reading by Gemini;
+  speechToText has no caller. Unsure: 4mn tests and GOOGLE_ROUTES
+  (no-gemini-arabic.mjs:184) name them.
+GO packages/media-gen/src/google-common.ts: second speech reading by Gemini;
+  speechToText has no caller. Unsure: 4mn tests and GOOGLE_ROUTES
+  (no-gemini-arabic.mjs:184) name them.
+GO packages/media-gen/src/lock-read.ts: model reader of a product lock; no host
+  passes it (unsure: lockGate is used, nothing ever locks an asset in src).
+KEEP packages/media-gen/src/matte-local.ts: imported by matte.ts.
+KEEP packages/media-gen/src/matte-policy.ts: "Backed by"
+  docs/standards/skill-matrix-compositing.md:388.
+KEEP packages/media-gen/src/matte-runpod.ts: "Backed by"
+  docs/standards/skill-matrix-compositing.md:389.
+KEEP packages/media-gen/src/matte-types.ts: imported by matte.ts.
+KEEP packages/media-gen/src/matte.ts: "Backed by"
+  docs/standards/skill-matrix-compositing.md:93.
+KEEP packages/media-gen/src/prompt-reverse-line.ts: part of prompt-reverse,
+  exported by prompt-index.ts.
+KEEP packages/media-gen/src/prompt-reverse-types.ts: part of prompt-reverse,
+  exported by prompt-index.ts.
+KEEP packages/media-gen/src/prompt-reverse-words.ts: "Backed by"
+  docs/standards/skill-matrix-generation-specialist.md:415.
+KEEP packages/media-gen/src/prompt-reverse.ts: "Backed by"
+  docs/standards/skill-matrix-generation-specialist.md:414.
+KEEP packages/media-gen/src/relay.ts: index.ts and types.ts (geminiRelay) use it
+  in live routes.
+GO packages/media-gen/src/retain-higgsfield.ts: Higgsfield delete call; no host
+  passes a deleter (unsure: ledger-map 4v cites retain.test); drop its barrel
+  lines.
+KEEP packages/media-gen/src/retain-index.ts: index.ts:280 re-exports live
+  retention through it (retain-run called at index.ts:232).
+GO packages/media-gen/src/route-context.ts: elevenTools/matteTools router; no
+  program caller; only tests.
+GO packages/media-gen/src/route-eleven.ts: elevenTools/matteTools router; no
+  program caller; only tests.
+GO packages/media-gen/src/route-matte.ts: elevenTools/matteTools router; no
+  program caller; only tests.
+GO packages/media-gen/src/route-store.ts: elevenTools/matteTools router; no
+  program caller; only tests.
+KEEP packages/media-gen/src/storyboard-export.ts: "Backed by"
+  docs/standards/skill-matrix-generation-specialist.md:437.
+GO packages/media-gen/src/storyboard-group.ts: multi-shot grouping; index
+  re-export only.
+GO packages/media-gen/src/stt-gemini.ts: second speech reading by Gemini;
+  speechToText has no caller. Unsure: 4mn tests and GOOGLE_ROUTES
+  (no-gemini-arabic.mjs:184) name them.
+GO packages/media-gen/src/stt-run.ts: second speech reading by Gemini;
+  speechToText has no caller. Unsure: 4mn tests and GOOGLE_ROUTES
+  (no-gemini-arabic.mjs:184) name them.
+KEEP packages/media-gen/src/stt-scribe.ts: "Backed by"
+  docs/standards/skill-matrix-sound-design.md:94.
+GO packages/media-gen/src/take-retry.ts: retry and log of takes; index re-export
+  only, no caller.
+GO packages/media-gen/src/takes-log.ts: retry and log of takes; index re-export
+  only, no caller.
+GO packages/page-templates/live/forms.ts: hand-run proofs of ready templates; no
+  current guide (4tj: no ready-made sites). Drop the live:site-blocks script.
+GO packages/page-templates/live/site-blocks.ts: hand-run proofs of ready
+  templates; no current guide (4tj: no ready-made sites). Drop the
+  live:site-blocks script.
+GO packages/page-templates/live/vite-build.ts: hand-run proofs of ready
+  templates; no current guide (4tj: no ready-made sites). Drop the
+  live:site-blocks script.
+GO packages/page-templates/src/behave.ts: React/Vite export of ready templates;
+  only live/vite-build and README (4tj).
+GO packages/page-templates/src/export.ts: React/Vite export of ready templates;
+  only live/vite-build and README (4tj).
+GO packages/page-templates/src/jsx.ts: React/Vite export of ready templates;
+  only live/vite-build and README (4tj).
+GO packages/page-templates/src/needs.ts: picks site blocks from a brief; no
+  caller outside live/ (unsure).
+KEEP packages/particle-form/src/index.ts: tools/lib/web-bake.mjs:23 and
+  gen-web-blocks.mjs load it.
+GO packages/proof-gpu/checks/run.mjs: round proof site and its hand checks;
+  matrices cite only PROOF.md (history). The whole package may go: rows in
+  browser-starts.json and DEMO lists.
+GO packages/proof-gpu/scripts/chromium-gpu.sh: round proof site and its hand
+  checks; matrices cite only PROOF.md (history). The whole package may go: rows
+  in browser-starts.json and DEMO lists.
+GO packages/proof-gpu/scripts/judge.ts: round proof site and its hand checks;
+  matrices cite only PROOF.md (history). The whole package may go: rows in
+  browser-starts.json and DEMO lists.
+GO packages/proof-gpu/scripts/shots.ts: round proof site and its hand checks;
+  matrices cite only PROOF.md (history). The whole package may go: rows in
+  browser-starts.json and DEMO lists.
+GO packages/proof-gpu/scripts/throttle.ts: round proof site and its hand checks;
+  matrices cite only PROOF.md (history). The whole package may go: rows in
+  browser-starts.json and DEMO lists.
+GO packages/proof-gpu/src/contrast.ts: round proof site and its hand checks;
+  matrices cite only PROOF.md (history). The whole package may go: rows in
+  browser-starts.json and DEMO lists.
+GO packages/reader-panel/src/blind.ts: blind yes/no reader; only lock-read uses
+  it, ads-maker.ts has its own panelReadOver (unsure: ledger-map 4cx, 4ar cite
+  blind.test).
+GO packages/runner/scripts/probe.ts: hand-run confinement probe (npm "probe");
+  no current guide.
+GO packages/runner/src/floor-seats.ts: floor-guidelines seats; step removed
+  (5dt); imports exports that no longer exist. Drop it from
+  limits/no-ceiling.test.ts:40 and words-whole.test.mjs:107.
+GO packages/runner/src/guide-agents.ts: agents drafting a provider set-up guide
+  (4mb, access grant gave way to 4rz); index re-export only.
+UNWIRED packages/runner/src/long-read.ts: LEDGER 5dp, long message read in
+  parts. intake-agents.ts:208 calls longRead() with no import (tsc TS2304), so
+  that agent run throws; add the import there.
+GO packages/runner/src/pack-scope.ts: old pack access; no agent opens pool packs
+  (5dt); they do not type-check; storedServices is in services.ts. Drop
+  tests/pack-scope.test.ts.
+GO packages/runner/src/packs.ts: old pack access; no agent opens pool packs
+  (5dt); they do not type-check; storedServices is in services.ts. Drop
+  tests/pack-scope.test.ts.
+GO packages/scene-kit/src/checks/gltf.ts: 3D file and reference checks; only
+  scene-kit index; no tool loads it.
+GO packages/scene-kit/src/checks/index.ts: 3D file and reference checks; only
+  scene-kit index; no tool loads it.
+KEEP packages/scene-kit/src/checks/model-check.ts: "Backed by"
+  docs/standards/skill-matrix-web.md:199.
+KEEP packages/scene-kit/src/checks/model-stats.ts: imported by model-check.ts.
+GO packages/scene-kit/src/checks/reference-check.ts: 3D file and reference
+  checks; only scene-kit index; no tool loads it.
+GO packages/scene-kit/src/checks/scene_stats.py: 3D file and reference checks;
+  only scene-kit index; no tool loads it.
+GO packages/scene-kit/src/index.ts: package entry nothing imports (tools load
+  render/index direct); change package.json exports when it goes.
+GO packages/scene-kit/src/render/sets.ts: turntable/packshot job sets; no user;
+  drop its render/index line.
+GO packages/scene-kit/src/terrain/drone.ts: map flyover (terrain, OSM, drone);
+  no service or order; only scene-kit index.
+GO packages/scene-kit/src/terrain/elevation.ts: map flyover (terrain, OSM,
+  drone); no service or order; only scene-kit index.
+GO packages/scene-kit/src/terrain/flyover.ts: map flyover (terrain, OSM, drone);
+  no service or order; only scene-kit index.
+GO packages/scene-kit/src/terrain/footprints.ts: map flyover (terrain, OSM,
+  drone); no service or order; only scene-kit index.
+GO packages/scene-kit/src/terrain/geo.ts: map flyover (terrain, OSM, drone); no
+  service or order; only scene-kit index.
+GO packages/scene-kit/src/terrain/ground.ts: map flyover (terrain, OSM, drone);
+  no service or order; only scene-kit index.
+GO packages/scene-kit/src/terrain/index.ts: map flyover (terrain, OSM, drone);
+  no service or order; only scene-kit index.
+GO packages/scene-kit/src/terrain/osm.ts: map flyover (terrain, OSM, drone); no
+  service or order; only scene-kit index.
+GO packages/scene-kit/src/terrain/place-spec.ts: map flyover (terrain, OSM,
+  drone); no service or order; only scene-kit index.
+GO packages/scene-kit/src/terrain/png.ts: map flyover (terrain, OSM, drone); no
+  service or order; only scene-kit index.
+GO packages/scene-kit/src/terrain/proof.ts: map flyover (terrain, OSM, drone);
+  no service or order; only scene-kit index.
+GO packages/scene-kit/src/terrain/raster.ts: map flyover (terrain, OSM, drone);
+  no service or order; only scene-kit index.
+GO packages/scene-kit/src/terrain/render.ts: map flyover (terrain, OSM, drone);
+  no service or order; only scene-kit index.
+GO packages/scene-kit/src/terrain/scene.ts: map flyover (terrain, OSM, drone);
+  no service or order; only scene-kit index.
+GO packages/scene-kit/src/terrain/sources.ts: map flyover (terrain, OSM, drone);
+  no service or order; only scene-kit index.
+GO packages/scene-kit/src/terrain/terrain_render.py: map flyover (terrain, OSM,
+  drone); no service or order; only scene-kit index.
+GO packages/scene-kit/src/textures/apply_textures.py: model texturing and
+  procedural models; only scene-kit index; render/ does not import it.
+  ledger-map 4zz cites round2-spend.test.
+GO packages/scene-kit/src/textures/blender.ts: model texturing and procedural
+  models; only scene-kit index; render/ does not import it. ledger-map 4zz cites
+  round2-spend.test.
+GO packages/scene-kit/src/textures/files.ts: model texturing and procedural
+  models; only scene-kit index; render/ does not import it. ledger-map 4zz cites
+  round2-spend.test.
+GO packages/scene-kit/src/textures/generate.ts: model texturing and procedural
+  models; only scene-kit index; render/ does not import it. ledger-map 4zz cites
+  round2-spend.test.
+GO packages/scene-kit/src/textures/index.ts: model texturing and procedural
+  models; only scene-kit index; render/ does not import it. ledger-map 4zz cites
+  round2-spend.test.
+GO packages/scene-kit/src/textures/media-port.ts: model texturing and procedural
+  models; only scene-kit index; render/ does not import it. ledger-map 4zz cites
+  round2-spend.test.
+GO packages/scene-kit/src/textures/pbr.ts: model texturing and procedural
+  models; only scene-kit index; render/ does not import it. ledger-map 4zz cites
+  round2-spend.test.
+GO packages/scene-kit/src/textures/png.ts: model texturing and procedural
+  models; only scene-kit index; render/ does not import it. ledger-map 4zz cites
+  round2-spend.test.
+GO packages/scene-kit/src/textures/proc/index.ts: model texturing and procedural
+  models; only scene-kit index; render/ does not import it. ledger-map 4zz cites
+  round2-spend.test.
+GO packages/scene-kit/src/textures/proc/mesh.ts: model texturing and procedural
+  models; only scene-kit index; render/ does not import it. ledger-map 4zz cites
+  round2-spend.test.
+GO packages/scene-kit/src/textures/proc/obj.ts: model texturing and procedural
+  models; only scene-kit index; render/ does not import it. ledger-map 4zz cites
+  round2-spend.test.
+GO packages/scene-kit/src/textures/proc/rng.ts: model texturing and procedural
+  models; only scene-kit index; render/ does not import it. ledger-map 4zz cites
+  round2-spend.test.
+GO packages/scene-kit/src/textures/proc/setpiece.ts: model texturing and
+  procedural models; only scene-kit index; render/ does not import it.
+  ledger-map 4zz cites round2-spend.test.
+GO packages/scene-kit/src/textures/proc/ship.ts: model texturing and procedural
+  models; only scene-kit index; render/ does not import it. ledger-map 4zz cites
+  round2-spend.test.
+GO packages/scene-kit/src/textures/proc/skyline.ts: model texturing and
+  procedural models; only scene-kit index; render/ does not import it.
+  ledger-map 4zz cites round2-spend.test.
+GO packages/scene-kit/src/textures/prompt.ts: model texturing and procedural
+  models; only scene-kit index; render/ does not import it. ledger-map 4zz cites
+  round2-spend.test.
+GO packages/scene-kit/src/textures/raster.ts: model texturing and procedural
+  models; only scene-kit index; render/ does not import it. ledger-map 4zz cites
+  round2-spend.test.
+GO packages/scene-kit/src/textures/seamless.ts: model texturing and procedural
+  models; only scene-kit index; render/ does not import it. ledger-map 4zz cites
+  round2-spend.test.
+GO packages/schema-ld/src/builders.ts: JSON-LD builders; only index; web uses
+  validate, which does not import it (unsure: SEO service).
+KEEP packages/shader-extra/src/index.ts: web blocks: gen-web-blocks.mjs loads
+  it.
+GO packages/shader-library/live/build-editor.ts: hand-run look and proof
+  scripts; no current guide. Drop their npm scripts and browser-starts.json row.
+KEEP packages/shader-library/live/classify.ts: generate src/looks/looks.json
+  that the program reads (npm "looks").
+KEEP packages/shader-library/live/gen-looks.ts: generate src/looks/looks.json
+  that the program reads (npm "looks").
+GO packages/shader-library/live/looks-preview.ts: hand-run look and proof
+  scripts; no current guide. Drop their npm scripts and browser-starts.json row.
+GO packages/shader-library/live/looks-side.ts: hand-run look and proof scripts;
+  no current guide. Drop their npm scripts and browser-starts.json row.
+GO packages/shader-library/live/looks-video.ts: hand-run look and proof scripts;
+  no current guide. Drop their npm scripts and browser-starts.json row.
+GO packages/shader-library/live/shader-frames.ts: hand-run look and proof
+  scripts; no current guide. Drop their npm scripts and browser-starts.json row.
+GO packages/shader-library/live/snap-all.ts: hand-run look and proof scripts; no
+  current guide. Drop their npm scripts and browser-starts.json row.
+GO packages/shader-library/live/snap-compare.ts: hand-run look and proof
+  scripts; no current guide. Drop their npm scripts and browser-starts.json row.
+KEEP packages/shader-library/live/sources.ts: generate src/looks/looks.json that
+  the program reads (npm "looks").
+KEEP packages/shader-library/live/update-catalogue.ts:
+  tools/verdict-void.test.mjs:36 (4op).
+GO packages/shader-library/live/variables-page.ts: hand-run look and proof
+  scripts; no current guide. Drop their npm scripts and browser-starts.json row.
+GO packages/shader-library/live/variables.ts: hand-run look and proof scripts;
+  no current guide. Drop their npm scripts and browser-starts.json row.
+GO packages/shader-library/src/look-catalogue.ts: look list, React wrapper,
+  scene variables; index re-export and proofs only.
+KEEP packages/shader-library/src/looks/bespoke.ts: imported by
+  live/gen-looks.ts.
+GO packages/shader-library/src/looks/editor.ts: look editor page and its export;
+  only live/build-editor.ts.
+GO packages/shader-library/src/looks/export.ts: look editor page and its export;
+  only live/build-editor.ts.
+KEEP packages/shader-library/src/looks/palettes.ts: imported by
+  live/gen-looks.ts.
+GO packages/shader-library/src/react.tsx: look list, React wrapper, scene
+  variables; index re-export and proofs only.
+GO packages/shader-library/src/variables-bind.ts: look list, React wrapper,
+  scene variables; index re-export and proofs only.
+GO packages/signup/scripts/live-period.ts: hand-run proof of the period model;
+  no current guide.
+KEEP packages/site-shaders/demo/beams.html: served by site-editor server.ts:22;
+  effects.test.ts:72 checks it is current; built by tools/effects-demos.mjs
+  (4ng).
+KEEP packages/site-shaders/demo/beams.measure.html: served by site-editor
+  server.ts:22; effects.test.ts:72 checks it is current; built by
+  tools/effects-demos.mjs (4ng).
+KEEP packages/site-shaders/demo/blob.html: served by site-editor server.ts:22;
+  effects.test.ts:72 checks it is current; built by tools/effects-demos.mjs
+  (4ng).
+KEEP packages/site-shaders/demo/blob.measure.html: served by site-editor
+  server.ts:22; effects.test.ts:72 checks it is current; built by
+  tools/effects-demos.mjs (4ng).
+KEEP packages/site-shaders/demo/carousel.html: served by site-editor
+  server.ts:22; effects.test.ts:72 checks it is current; built by
+  tools/effects-demos.mjs (4ng).
+KEEP packages/site-shaders/demo/carousel.measure.html: served by site-editor
+  server.ts:22; effects.test.ts:72 checks it is current; built by
+  tools/effects-demos.mjs (4ng).
+KEEP packages/site-shaders/demo/chroma.html: served by site-editor server.ts:22;
+  effects.test.ts:72 checks it is current; built by tools/effects-demos.mjs
+  (4ng).
+KEEP packages/site-shaders/demo/chroma.measure.html: served by site-editor
+  server.ts:22; effects.test.ts:72 checks it is current; built by
+  tools/effects-demos.mjs (4ng).
+KEEP packages/site-shaders/demo/film.html: served by site-editor server.ts:22;
+  effects.test.ts:72 checks it is current; built by tools/effects-demos.mjs
+  (4ng).
+KEEP packages/site-shaders/demo/film.measure.html: served by site-editor
+  server.ts:22; effects.test.ts:72 checks it is current; built by
+  tools/effects-demos.mjs (4ng).
+KEEP packages/site-shaders/demo/gallery.html: served by site-editor
+  server.ts:22; effects.test.ts:72 checks it is current; built by
+  tools/effects-demos.mjs (4ng).
+KEEP packages/site-shaders/demo/gallery.measure.html: served by site-editor
+  server.ts:22; effects.test.ts:72 checks it is current; built by
+  tools/effects-demos.mjs (4ng).
+KEEP packages/site-shaders/demo/glass.html: served by site-editor server.ts:22;
+  effects.test.ts:72 checks it is current; built by tools/effects-demos.mjs
+  (4ng).
+KEEP packages/site-shaders/demo/glass.measure.html: served by site-editor
+  server.ts:22; effects.test.ts:72 checks it is current; built by
+  tools/effects-demos.mjs (4ng).
+KEEP packages/site-shaders/demo/glow.html: served by site-editor server.ts:22;
+  effects.test.ts:72 checks it is current; built by tools/effects-demos.mjs
+  (4ng).
+KEEP packages/site-shaders/demo/glow.measure.html: served by site-editor
+  server.ts:22; effects.test.ts:72 checks it is current; built by
+  tools/effects-demos.mjs (4ng).
+KEEP packages/site-shaders/demo/helix.html: served by site-editor server.ts:22;
+  effects.test.ts:72 checks it is current; built by tools/effects-demos.mjs
+  (4ng).
+KEEP packages/site-shaders/demo/helix.measure.html: served by site-editor
+  server.ts:22; effects.test.ts:72 checks it is current; built by
+  tools/effects-demos.mjs (4ng).
+KEEP packages/site-shaders/demo/marquee.html: served by site-editor
+  server.ts:22; effects.test.ts:72 checks it is current; built by
+  tools/effects-demos.mjs (4ng).
+KEEP packages/site-shaders/demo/marquee.measure.html: served by site-editor
+  server.ts:22; effects.test.ts:72 checks it is current; built by
+  tools/effects-demos.mjs (4ng).
+KEEP packages/site-shaders/demo/orb.html: served by site-editor server.ts:22;
+  effects.test.ts:72 checks it is current; built by tools/effects-demos.mjs
+  (4ng).
+KEEP packages/site-shaders/demo/orb.measure.html: served by site-editor
+  server.ts:22; effects.test.ts:72 checks it is current; built by
+  tools/effects-demos.mjs (4ng).
+KEEP packages/site-shaders/demo/sculpt.html: served by site-editor server.ts:22;
+  effects.test.ts:72 checks it is current; built by tools/effects-demos.mjs
+  (4ng).
+KEEP packages/site-shaders/demo/sculpt.measure.html: served by site-editor
+  server.ts:22; effects.test.ts:72 checks it is current; built by
+  tools/effects-demos.mjs (4ng).
+KEEP packages/site-shaders/demo/star.html: served by site-editor server.ts:22;
+  effects.test.ts:72 checks it is current; built by tools/effects-demos.mjs
+  (4ng).
+KEEP packages/site-shaders/demo/star.measure.html: served by site-editor
+  server.ts:22; effects.test.ts:72 checks it is current; built by
+  tools/effects-demos.mjs (4ng).
+KEEP packages/site-shaders/demo/tilt.html: served by site-editor server.ts:22;
+  effects.test.ts:72 checks it is current; built by tools/effects-demos.mjs
+  (4ng).
+KEEP packages/site-shaders/demo/tilt.measure.html: served by site-editor
+  server.ts:22; effects.test.ts:72 checks it is current; built by
+  tools/effects-demos.mjs (4ng).
+KEEP packages/site-shaders/demo/tunnel.html: served by site-editor server.ts:22;
+  effects.test.ts:72 checks it is current; built by tools/effects-demos.mjs
+  (4ng).
+KEEP packages/site-shaders/demo/tunnel.measure.html: served by site-editor
+  server.ts:22; effects.test.ts:72 checks it is current; built by
+  tools/effects-demos.mjs (4ng).
+KEEP packages/site-shaders/demo/wobble.html: served by site-editor server.ts:22;
+  effects.test.ts:72 checks it is current; built by tools/effects-demos.mjs
+  (4ng).
+KEEP packages/site-shaders/demo/wobble.measure.html: served by site-editor
+  server.ts:22; effects.test.ts:72 checks it is current; built by
+  tools/effects-demos.mjs (4ng).
+GO packages/text-presets/scripts/prove.ts: hand-run clip proof; drop npm script
+  and the arabic-scope.mjs:296 row.
+KEEP packages/text-presets/src/ease.ts: web blocks: gen-web-blocks.mjs loads the
+  index; web-blocks.ts uses piece.
+KEEP packages/text-presets/src/emit.ts: web blocks: gen-web-blocks.mjs loads the
+  index; web-blocks.ts uses piece.
+KEEP packages/text-presets/src/index.ts: web blocks: gen-web-blocks.mjs loads
+  the index; web-blocks.ts uses piece.
+KEEP packages/text-presets/src/piece.ts: web blocks: gen-web-blocks.mjs loads
+  the index; web-blocks.ts uses piece.
+KEEP packages/text-presets/src/plan.ts: web blocks: gen-web-blocks.mjs loads the
+  index; web-blocks.ts uses piece.
+GO packages/video-tools/src/contact-sheet.ts: no caller: tools load the index
+  but use none of these; drop index lines.
+GO packages/video-tools/src/ease.ts: no caller: tools load the index but use
+  none of these; drop index lines.
+GO packages/video-tools/src/snap.ts: no caller: tools load the index but use
+  none of these; drop index lines.
+GO packages/video-tools/src/transitions.ts: no caller: tools load the index but
+  use none of these; drop index lines.
+KEEP tools/lead/finish.sh: HANDOVER.md:125 names it.
+GO tools/lead/fold.cjs: hand helpers named only in tools/lead/README.md
+  (unsure); their lead-*.test files and README lines go too.
+KEEP tools/lead/join.sh: HANDOVER.md:125 names it.
+GO tools/lead/made.mjs: hand helpers named only in tools/lead/README.md
+  (unsure); their lead-*.test files and README lines go too.
+GO tools/lead/offscreen.cjs: hand helpers named only in tools/lead/README.md
+  (unsure); their lead-*.test files and README lines go too.
+GO tools/lead/peek.sh: hand helpers named only in tools/lead/README.md (unsure);
+  their lead-*.test files and README lines go too.
+KEEP tools/lead/proof/silent-search.mjs: docs/briefs/next-lead/2-proof.md:114.
+KEEP tools/lead/proof/silent-search.rig.ts: run by silent-search.mjs and .sh.
+KEEP tools/lead/proof/silent-search.sh: run by silent-search.mjs and .sh.
+KEEP tools/lead/push.sh: tools/lead/README.md:44 "only way the lead pushes";
+  HANDOVER.md:125 sends the lead to that README (unsure).
+KEEP tools/lead/regen.sh: HANDOVER.md:132.
+GO tools/lead/replay.mjs: hand helpers named only in tools/lead/README.md
+  (unsure); their lead-*.test files and README lines go too.
+KEEP tools/lead/resolve.py: run by finish.sh.
+GO tools/lead/sheet.py: hand helpers named only in tools/lead/README.md
+  (unsure); their lead-*.test files and README lines go too.
+GO tools/lead/shot.cjs: hand helpers named only in tools/lead/README.md
+  (unsure); their lead-*.test files and README lines go too.
+KEEP tools/lead/types-reach.mjs: run by push.sh:20.
+GO tools/lead/vitals.mjs: hand helpers named only in tools/lead/README.md
+  (unsure); their lead-*.test files and README lines go too.
+GO tools/lead/weigh.cjs: hand helpers named only in tools/lead/README.md
+  (unsure); their lead-*.test files and README lines go too.
+GO tools/lead/wide.cjs: hand helpers named only in tools/lead/README.md
+  (unsure); their lead-*.test files and README lines go too.
+GO tools/live/code-backgrounds-proof.mjs: hand-run proof of a past unit; no
+  current guide. Drop its rows in tools/fixtures, org/*.json and
+  arabic-scope.mjs.
+GO tools/live/empty-dir.mjs: hand-run proof of a past unit; no current guide.
+  Drop its rows in tools/fixtures, org/*.json and arabic-scope.mjs.
+GO tools/live/frame-rate/existing.mjs: hand-run proof of a past unit; no current
+  guide. Drop its rows in tools/fixtures, org/*.json and arabic-scope.mjs.
+GO tools/live/frame-rate/pages.mjs: hand-run proof of a past unit; no current
+  guide. Drop its rows in tools/fixtures, org/*.json and arabic-scope.mjs.
+GO tools/live/frame-rate/proof.mjs: hand-run proof of a past unit; no current
+  guide. Drop its rows in tools/fixtures, org/*.json and arabic-scope.mjs.
+GO tools/live/limits-proof.mjs: hand-run proof of a past unit; no current guide.
+  Drop its rows in tools/fixtures, org/*.json and arabic-scope.mjs.
+GO tools/live/parity-cursor-block.mjs: hand-run proof of a past unit; no current
+  guide. Drop its rows in tools/fixtures, org/*.json and arabic-scope.mjs.
+GO tools/live/parity-fx-block.mjs: hand-run proof of a past unit; no current
+  guide. Drop its rows in tools/fixtures, org/*.json and arabic-scope.mjs.
+KEEP tools/live/parity-fx/kit.mjs: tests of product code import it:
+  tools/web-fx-piece.test.mjs:9.
+GO tools/live/parity-image-look.mjs: hand-run proof of a past unit; no current
+  guide. Drop its rows in tools/fixtures, org/*.json and arabic-scope.mjs.
+GO tools/live/parity-mark-3d.mjs: hand-run proof of a past unit; no current
+  guide. Drop its rows in tools/fixtures, org/*.json and arabic-scope.mjs.
+GO tools/live/parity-mockup-still.mjs: hand-run proof of a past unit; no current
+  guide. Drop its rows in tools/fixtures, org/*.json and arabic-scope.mjs.
+GO tools/live/parity-particle-path.mjs: hand-run proof of a past unit; no
+  current guide. Drop its rows in tools/fixtures, org/*.json and
+  arabic-scope.mjs.
+GO tools/live/parity-relight-order.mjs: hand-run proof of a past unit; no
+  current guide. Drop its rows in tools/fixtures, org/*.json and
+  arabic-scope.mjs.
+GO tools/live/parity-scene-bind.mjs: hand-run proof of a past unit; no current
+  guide. Drop its rows in tools/fixtures, org/*.json and arabic-scope.mjs.
+GO tools/live/parity-scroll-block.mjs: hand-run proof of a past unit; no current
+  guide. Drop its rows in tools/fixtures, org/*.json and arabic-scope.mjs.
+KEEP tools/live/parity-scroll/kit.mjs: tests of product code import it:
+  tools/web-page-words.test.mjs:10.
+GO tools/live/parity-shader-pointer.mjs: hand-run proof of a past unit; no
+  current guide. Drop its rows in tools/fixtures, org/*.json and
+  arabic-scope.mjs.
+GO tools/live/parity-video-fx-extra.mjs: hand-run proof of a past unit; no
+  current guide. Drop its rows in tools/fixtures, org/*.json and
+  arabic-scope.mjs.
+GO tools/live/rival-every-client/run.mjs: hand-run proof of a past unit; no
+  current guide. Drop its rows in tools/fixtures, org/*.json and
+  arabic-scope.mjs.
+GO tools/live/site-blocks-gates.mjs: hand-run proof of a past unit; no current
+  guide. Drop its rows in tools/fixtures, org/*.json and arabic-scope.mjs.
+GO tools/live/site-blocks-shoot.mjs: hand-run proof of a past unit; no current
+  guide. Drop its rows in tools/fixtures, org/*.json and arabic-scope.mjs.
+GO tools/live/web-adapters/markup-page.mjs: hand-run proof of a past unit; no
+  current guide. Drop its rows in tools/fixtures, org/*.json and
+  arabic-scope.mjs.
+GO tools/live/web-adapters/measure-markup.mjs: hand-run proof of a past unit; no
+  current guide. Drop its rows in tools/fixtures, org/*.json and
+  arabic-scope.mjs.
+GO tools/live/web-adapters/stack-proof.mjs: hand-run proof of a past unit; no
+  current guide. Drop its rows in tools/fixtures, org/*.json and
+  arabic-scope.mjs.
+GO tools/live/web-assemble/measure.mjs: hand-run proof of a past unit; no
+  current guide. Drop its rows in tools/fixtures, org/*.json and
+  arabic-scope.mjs.
+KEEP tools/live/web-assemble/seed.mjs: tests of product code import it:
+  tools/lib/site-ruled-order-testkit.mjs:9.
+GO tools/live/web-b-adapt/live.mjs: hand-run proof of a past unit; no current
+  guide. Drop its rows in tools/fixtures, org/*.json and arabic-scope.mjs.
+GO tools/live/web-b-adapt/prove.mjs: hand-run proof of a past unit; no current
+  guide. Drop its rows in tools/fixtures, org/*.json and arabic-scope.mjs.
+GO tools/live/web-b-reach/ink.mjs: hand-run proof of a past unit; no current
+  guide. Drop its rows in tools/fixtures, org/*.json and arabic-scope.mjs.
+GO tools/live/web-b-reach/order.mjs: hand-run proof of a past unit; no current
+  guide. Drop its rows in tools/fixtures, org/*.json and arabic-scope.mjs.
+GO tools/live/web-b-reach/prove.mjs: hand-run proof of a past unit; no current
+  guide. Drop its rows in tools/fixtures, org/*.json and arabic-scope.mjs.
+GO tools/live/web-blocks/adapters-web-a.ts: hand-run proof of a past unit; no
+  current guide. Drop its rows in tools/fixtures, org/*.json and
+  arabic-scope.mjs.
+GO tools/live/web-blocks/adapters-web-b.ts: hand-run proof of a past unit; no
+  current guide. Drop its rows in tools/fixtures, org/*.json and
+  arabic-scope.mjs.
+GO tools/live/web-blocks/bake.ts: hand-run proof of a past unit; no current
+  guide. Drop its rows in tools/fixtures, org/*.json and arabic-scope.mjs.
+GO tools/live/web-blocks/ctx.ts: hand-run proof of a past unit; no current
+  guide. Drop its rows in tools/fixtures, org/*.json and arabic-scope.mjs.
+GO tools/live/web-blocks/page.ts: hand-run proof of a past unit; no current
+  guide. Drop its rows in tools/fixtures, org/*.json and arabic-scope.mjs.
+GO tools/live/web-blocks/report.mjs: hand-run proof of a past unit; no current
+  guide. Drop its rows in tools/fixtures, org/*.json and arabic-scope.mjs.
+KEEP tools/live/web-capc-wire/browse.mjs: tests of product code import it:
+  tools/web-fx-browser.test.mjs:8.
+KEEP tools/live/web-capc-wire/mounts.mjs: tests of product code import it:
+  tools/web-assemble-fx.test.mjs:16.
+KEEP tools/live/web-capc-wire/unit.mjs: tests of product code import it:
+  tools/web-fx-behaviour.test.mjs:8.
+GO tools/live/web-depth-order/proof.mjs: hand-run proof of a past unit; no
+  current guide. Drop its rows in tools/fixtures, org/*.json and
+  arabic-scope.mjs.
+GO tools/live/web-gap-ban-fit-b/proof.mjs: hand-run proof of a past unit; no
+  current guide. Drop its rows in tools/fixtures, org/*.json and
+  arabic-scope.mjs.
+GO tools/live/web-gap-ban-fit-b/serve.mjs: hand-run proof of a past unit; no
+  current guide. Drop its rows in tools/fixtures, org/*.json and
+  arabic-scope.mjs.
+GO tools/live/web-gs-enums/prove.mjs: hand-run proof of a past unit; no current
+  guide. Drop its rows in tools/fixtures, org/*.json and arabic-scope.mjs.
+GO tools/live/web-media/live.mjs: hand-run proof of a past unit; no current
+  guide. Drop its rows in tools/fixtures, org/*.json and arabic-scope.mjs.
+GO tools/live/web-media/order.mjs: hand-run proof of a past unit; no current
+  guide. Drop its rows in tools/fixtures, org/*.json and arabic-scope.mjs.
+GO tools/live/web-media/prove.mjs: hand-run proof of a past unit; no current
+  guide. Drop its rows in tools/fixtures, org/*.json and arabic-scope.mjs.
+GO tools/live/web-media/smoke.mjs: hand-run proof of a past unit; no current
+  guide. Drop its rows in tools/fixtures, org/*.json and arabic-scope.mjs.
+GO tools/live/web-media/stand-in.mjs: hand-run proof of a past unit; no current
+  guide. Drop its rows in tools/fixtures, org/*.json and arabic-scope.mjs.
+GO tools/live/web-orders/files.mjs: hand-run proof of a past unit; no current
+  guide. Drop its rows in tools/fixtures, org/*.json and arabic-scope.mjs.
+KEEP tools/live/web-orders/sets.mjs: tests of product code import it:
+  tools/web-depth-relight.test.mjs:17.
+GO tools/live/web-parity-fx/prove.mjs: hand-run proof of a past unit; no current
+  guide. Drop its rows in tools/fixtures, org/*.json and arabic-scope.mjs.
+KEEP tools/live/web-presence/prove.mjs: tests of product code import it:
+  tools/web-presence-browser.test.mjs:7.
+GO tools/live/web-presence/run.mjs: hand-run proof of a past unit; no current
+  guide. Drop its rows in tools/fixtures, org/*.json and arabic-scope.mjs.
+GO tools/live/web-reach-bake/proof.mjs: hand-run proof of a past unit; no
+  current guide. Drop its rows in tools/fixtures, org/*.json and
+  arabic-scope.mjs.
+GO tools/live/web-reach-bake/seed.mjs: hand-run proof of a past unit; no current
+  guide. Drop its rows in tools/fixtures, org/*.json and arabic-scope.mjs.
+GO tools/live/web-reach-stage/proof.mjs: hand-run proof of a past unit; no
+  current guide. Drop its rows in tools/fixtures, org/*.json and
+  arabic-scope.mjs.
+KEEP tools/live/web-sections/kit.mjs: tests of product code import it:
+  tools/site-build-unseen-good.test.mjs:9.
+GO tools/live/web-sections/prove.mjs: hand-run proof of a past unit; no current
+  guide. Drop its rows in tools/fixtures, org/*.json and arabic-scope.mjs.
+KEEP tools/talk-probes/app-judging.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/app-look.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/approval-consult.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/approval-kit.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/approval-return.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/arabic-pass.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/build-compare-walk.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/build-compare.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/calls.d.mts: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/calls.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/card-preview.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/cards-drop.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/cards-review.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/chat-reply.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/comment-reading.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/concept-bar.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/concept-edit.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/concept-judge.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/contact-check.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/copy-pages-named.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/copy-review.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/direction.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/document-sheet.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/film-bar.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/film-seats.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/forever.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/hand-over.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/held-end.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/interaction-score.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/interaction-trial.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/interface-beat.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/lettering-judge.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/lift-road.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/loop-review.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/make-judge-take.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/make-judge.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/make-return.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/media-review.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/module-review.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/open-talk.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/opening-note.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/page-review.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/pair-judge.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/people-judge.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/picture-judge.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/plant-run.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/plant.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/read-back.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/renewed.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/rule-read.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/ruled-app-judging.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/ruled-approval-seats.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/ruled-arabic-gate.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/ruled-brief-arabic.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/ruled-carried.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/ruled-copy-command.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/ruled-field-repair.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/ruled-hand-over.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/ruled-ideas.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/ruled-preview.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/ruled-talk-shelf.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/ruled-used.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/screen-choice.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/second-read.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/shape.d.mts: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/shape.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/shelf.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/site-legal.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/site-return.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/stranger-buyer.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/studies-choice.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/study-sheet.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/talk-asks.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/templates-beat.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/under-door.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/version-kit.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/wish-check.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
+KEEP tools/talk-probes/writer.mjs: probe loaded by built name
+  (tools/lib/talk-channels.mjs:121 probeFile) or imported by those probes and
+  their tests.
