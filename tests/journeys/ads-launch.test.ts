@@ -78,7 +78,7 @@ async function form(c: C) {
 async function brief(c: C) {
   const { w, lang, client, order, env, up } = c;
   const chat = await briefChat(w, client, order,
-    () => c.forms.read(order));
+    () => c.forms.read(order), lang);
   expect([chat.st.ok, chat.a.ok, chat.b.ok], JSON.stringify(chat.b)
     .slice(0, 400)).toEqual([true, true, true]);
   const s = (chat.b as { state: { turns: unknown[]; ready: boolean } })

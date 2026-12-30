@@ -10,6 +10,8 @@ import {
 import { drive } from "@payroll/marketing-pilot";
 import { planned } from
   "../../marketing/tests/marketing/services/w1-kit";
+import { paidOrder } from
+  "../../marketing/tests/marketing/services/paid-kit";
 import {
   document, peopleRig,
 } from "../../marketing/tests/marketing/services/people-kit";
@@ -98,6 +100,9 @@ export async function month(makers: Makers = { does: "submit" }) {
   const seeded = await seedClient(p, d([]));
   if (!seeded.ok) throw new Error(seeded.message);
   await planned({ ports: p.ports } as never);
+  // the rounds of changes come with the package of the paid order (5dr)
+  await paidOrder({ client: CLIENT, host: { ports: p.ports } } as never,
+    { package: 1 });
   let have: any = [];
   for (let i = 0; i < 14; i += 1) {
     const stop = await drive(p, d(have));
