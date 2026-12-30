@@ -1,7 +1,10 @@
-# styles: 25
+# styles: 27
 # path | why it is useless | what was searched | size
 ## apps/web/src
 apps/web/src/app/globals.css#.brand-panel | style class no code names | class words and templates of all code | 1 rule
+## packages/site-workspace/starters
+packages/site-workspace/starters/micro-starter/src/controls.css#.btn--dark | style class no code names | class words and templates of all code | 1 rule
+packages/site-workspace/starters/micro-starter/src/page.css#.sr-legend | style class no code names | class words and templates of all code | 1 rule
 ## tools/lib/site-build
 tools/lib/site-build/pages/about.css#.ab-first | style class no code names | class words and templates of all code | 1 rule
 tools/lib/site-build/pages/about.css#.ab-rest | style class no code names | class words and templates of all code | 1 rule

@@ -1,14 +1,14 @@
-tracked files 45282, code files 14664
-files-nothing-reaches: 365 (29439 lines, 1355224 bytes)
-files-only-tests-reach: 1474 (116315 lines, 4854019 bytes)
-test-support: 145 (12163 lines, 559607 bytes)
-tests-of-those-files: 401 (26827 lines, 1116784 bytes)
-names: 4159
-dependencies: 40
-package-scripts: 38
-styles: 25
-messages: 69
+tracked files 45664, code files 14783
+files-nothing-reaches: 384 (30656 lines, 1392922 bytes)
+files-only-tests-reach: 1557 (128361 lines, 5415861 bytes)
+test-support: 144 (11791 lines, 542070 bytes)
+tests-of-those-files: 415 (28207 lines, 1173181 bytes)
+names: 4058
+dependencies: 41
+package-scripts: 45
+styles: 27
+messages: 67
 routes: 5
 settings: 4
 chart-rows: 8
-ledger-map: 20
+ledger-map: 21

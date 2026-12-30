@@ -1,4 +1,4 @@
-# package-scripts: 38
+# package-scripts: 45
 # path | why it is useless | what was searched | size
 ## .
 package.json#cache:live | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
@@ -52,6 +52,14 @@ packages/site-judge/package.json#judge | script that no script, workflow, guide 
 ## packages/site-runtime
 packages/site-runtime/package.json#build:demo | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
 packages/site-runtime/package.json#build:shaders | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
+## packages/site-workspace/starters
+packages/site-workspace/starters/cap-aiux-starter/package.json#preview | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
+packages/site-workspace/starters/cap-perf-starter/package.json#prebuild | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
+packages/site-workspace/starters/cap-perf-starter/package.json#predev | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
+packages/site-workspace/starters/micro-starter/package.json#preview | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
+packages/site-workspace/starters/spatial-starter/package.json#fps | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
+packages/site-workspace/starters/spatial-starter/package.json#preview | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
+packages/site-workspace/starters/spatial-starter/package.json#shots | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
 ## packages/task-visitor
 packages/task-visitor/package.json#visit | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
 ## packages/text-presets

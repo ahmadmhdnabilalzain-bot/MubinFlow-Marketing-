@@ -1,4 +1,4 @@
-# Unused code, half B: the first list (30 December 2026)
+# Unused code, half B: the list (30 December 2026, joined version)
 
 Made by one command, in about two minutes, on any version:
 
@@ -34,3 +34,5 @@ written as text. A file named only by a test is on the "only tests" list.
 On a half-merged version, files with clash marks are read by their first
 side and named in `counts.txt`. Check the list again after the clashes are
 settled.
+
+`read-1.txt` to `read-4.txt` are the two file lists cut for four readers.

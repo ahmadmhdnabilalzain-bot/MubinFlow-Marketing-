@@ -1,11 +1,10 @@
-# messages: 69
+# messages: 67
 # path | why it is useless | what was searched | size
 ## apps/web/src
 apps/web/src/messages/en.json#app.auth.goSignUp | message whose key no code holds | key, last word and templates in all code | 1 line each lang
 apps/web/src/messages/en.json#app.auth.needAccount | message whose key no code holds | key, last word and templates in all code | 1 line each lang
 apps/web/src/messages/en.json#app.job.heroKicker | message whose key no code holds | key, last word and templates in all code | 1 line each lang
 apps/web/src/messages/en.json#costs.clientsHint | message whose key no code holds | key, last word and templates in all code | 1 line each lang
-apps/web/src/messages/en.json#costs.feeNone | message whose key no code holds | key, last word and templates in all code | 1 line each lang
 apps/web/src/messages/en.json#costs.noClients | message whose key no code holds | key, last word and templates in all code | 1 line each lang
 apps/web/src/messages/en.json#costs.noMonths | message whose key no code holds | key, last word and templates in all code | 1 line each lang
 apps/web/src/messages/en.json#costs.noTable | message whose key no code holds | key, last word and templates in all code | 1 line each lang
@@ -69,4 +68,3 @@ apps/web/src/messages/en.json#operator.waitingClient | message whose key no code
 apps/web/src/messages/en.json#operator.waitingHint | message whose key no code holds | key, last word and templates in all code | 1 line each lang
 apps/web/src/messages/en.json#operator.waitingNow | message whose key no code holds | key, last word and templates in all code | 1 line each lang
 apps/web/src/messages/en.json#operator.waitingOperator | message whose key no code holds | key, last word and templates in all code | 1 line each lang
-apps/web/src/messages/en.json#signup.operator.studyFeeNone | message whose key no code holds | key, last word and templates in all code | 1 line each lang

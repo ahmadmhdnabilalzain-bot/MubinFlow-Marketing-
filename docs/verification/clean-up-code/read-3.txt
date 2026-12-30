@@ -1,0 +1,498 @@
+# part 3 of 4: 469 files, 39752 lines
+# path | why listed | notes
+## engines/files-gateway
+engines/files-gateway/worker.d.mts | only tests reach it, no program or command
+engines/files-gateway/worker.mjs | only tests reach it, no program or command
+## packages/arabic-gate
+packages/arabic-gate/src/vet.ts | only tests reach it, no program or command | also named in lab/w-arabic/vet/run.mjs
+## packages/arabic-nlp
+packages/arabic-nlp/py/analyse.py | only tests reach it, no program or command
+packages/arabic-nlp/py/backends.py | only tests reach it, no program or command
+packages/arabic-nlp/py/job.py | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does)
+packages/arabic-nlp/py/routes.py | only tests reach it, no program or command
+packages/arabic-nlp/py/tokenise.py | only tests reach it, no program or command
+packages/arabic-nlp/src/check.ts | only tests reach it, no program or command | also named in docs/assessment/code-coverage/cc2.md, docs/briefs/w-grant-wire.md and 3 more
+packages/arabic-nlp/src/index.ts | only tests reach it, no program or command | also named in docs/assessment/code-coverage/CC1-c.md, docs/benchmarks/makers/google-current-gaps.md and 206 more
+packages/arabic-nlp/src/run.ts | only tests reach it, no program or command | also named in docs/assessment/code-coverage/cc2-c.md, docs/briefs/fix-council-pages.md and 7 more
+packages/arabic-nlp/src/schema.ts | only tests reach it, no program or command | also named in docs/briefs/s3-f7-core-and-sound.md, docs/briefs/s3-p1-studio-plumbing.md and 8 more
+packages/arabic-nlp/src/words.ts | only tests reach it, no program or command | also named in docs/briefs/w-arabic-gate.md, docs/briefs/w-settled-code.md and 2 more
+## packages/brand-kit
+packages/brand-kit/scripts/mockups-proof.ts | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does)
+packages/brand-kit/src/capture-tokens.ts | only tests reach it, no program or command | also named in org/master-plan-map.json
+packages/brand-kit/src/letterforms-data.ts | only tests reach it, no program or command
+packages/brand-kit/src/letterforms.ts | only tests reach it, no program or command | also named in org/option-sites.json
+packages/brand-kit/src/print-cmyk.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-logo.md
+packages/brand-kit/src/print-ink.ts | only tests reach it, no program or command | also named in docs/benchmarks/logo-identity/README.md
+packages/brand-kit/src/print-preflight.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-business-kit.md, docs/standards/skill-matrix-graphic-designer.md and 1 more
+packages/brand-kit/src/safe-check.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/creative-director-matrix-part-2.md, docs/standards/skill-matrix-graphic-designer.md and 1 more
+packages/brand-kit/src/safe-contrast.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-graphic-designer.md, docs/standards/skill-matrix-quality-reviewer.md and 1 more
+packages/brand-kit/src/safe-types.ts | only tests reach it, no program or command
+packages/brand-kit/src/safe-zone.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-graphic-designer.md
+packages/brand-kit/src/shadows.ts | only tests reach it, no program or command
+packages/brand-kit/src/site-tokens.ts | only tests reach it, no program or command | also named in org/master-plan-map.json
+packages/brand-kit/src/tokens.ts | only tests reach it, no program or command | also named in docs/briefs/fix-followups-2.md, org/brand-matrix.json and 2 more
+## packages/business-kit
+packages/business-kit/scripts/measure.ts | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in a paper in force: docs/standards/skill-matrix-quality-reviewer.md, docs/assessment/code-coverage/cc3-site.md and 3 more
+packages/business-kit/src/idml/index.ts | only tests reach it, no program or command | also named in docs/briefs/ai-film.md, docs/briefs/attachments/ads-wire-notes.md and 34 more
+packages/business-kit/src/idml/model.ts | only tests reach it, no program or command
+packages/business-kit/src/idml/parts.ts | only tests reach it, no program or command | also named in docs/briefs/w-wave1.md, docs/plan/parity/web-b.md
+packages/business-kit/src/idml/pdf.ts | only tests reach it, no program or command | also named in docs/assessment/code-coverage/CC1-b.md, docs/benchmarks/business-kit/print-and-formats.md and 2 more
+packages/business-kit/src/idml/spread.ts | only tests reach it, no program or command
+packages/business-kit/src/idml/tpl-card.ts | only tests reach it, no program or command
+packages/business-kit/src/idml/tpl-common.ts | only tests reach it, no program or command | also named in org/settled/design.json
+packages/business-kit/src/idml/tpl-sheets.ts | only tests reach it, no program or command
+packages/business-kit/src/idml/writer.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-graphic-designer.md
+packages/business-kit/src/idml/xml.ts | only tests reach it, no program or command
+packages/business-kit/src/idml/zipw.ts | only tests reach it, no program or command
+packages/business-kit/src/kashida.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-business-kit.md, org/brand-matrix.json and 1 more
+packages/business-kit/src/pdf-out.ts | only tests reach it, no program or command | also named in docs/plan/launch-readiness.md
+## packages/connect-shopify
+packages/connect-shopify/src/call.ts | only tests reach it, no program or command | also named in packages/connect-crm/README.md, packages/connect-google/README.md and 2 more
+packages/connect-shopify/src/cart.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-web.md
+packages/connect-shopify/src/ctx.ts | only tests reach it, no program or command
+packages/connect-shopify/src/http.ts | only tests reach it, no program or command | also named in docs/briefs/code-build-1.md, docs/briefs/mastery-10.md and 6 more
+packages/connect-shopify/src/index.ts | only tests reach it, no program or command | also named in docs/assessment/code-coverage/CC1-c.md, docs/benchmarks/makers/google-current-gaps.md and 208 more
+packages/connect-shopify/src/market.ts | only tests reach it, no program or command
+packages/connect-shopify/src/price.ts | only tests reach it, no program or command
+packages/connect-shopify/src/queries.ts | only tests reach it, no program or command
+packages/connect-shopify/src/read.ts | only tests reach it, no program or command | also named in docs/briefs/fix-followups-1.md, docs/briefs/round-22.md and 3 more
+packages/connect-shopify/src/setup.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-web.md
+packages/connect-shopify/src/shape.ts | only tests reach it, no program or command | also named in docs/briefs/p1-join-and-use.md, docs/briefs/p1-market-intelligence.md
+## packages/connect-youtube
+packages/connect-youtube/src/quota.ts | only tests reach it, no program or command
+## packages/delivery-profiles
+packages/delivery-profiles/src/captions-check.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-arabic-editor.md, docs/standards/skill-matrix-film-editor.md
+packages/delivery-profiles/src/captions-plan.ts | only tests reach it, no program or command
+packages/delivery-profiles/src/captions-write.ts | only tests reach it, no program or command
+packages/delivery-profiles/src/copy-sources.ts | only tests reach it, no program or command | also named in org/old-ways.json
+packages/delivery-profiles/src/display-data.ts | only tests reach it, no program or command | also named in tools/lib/five-services-allowed.json
+packages/delivery-profiles/src/market-check.ts | only tests reach it, no program or command
+packages/delivery-profiles/src/market-core.ts | only tests reach it, no program or command
+packages/delivery-profiles/src/market-facts.ts | only tests reach it, no program or command
+packages/delivery-profiles/src/market-index.ts | only tests reach it, no program or command
+packages/delivery-profiles/src/not-found.ts | only tests reach it, no program or command
+## packages/edit
+packages/edit/engines/resolve/bridge.py | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in packages/edit/docs/finishing-resolve.md
+packages/edit/engines/resolve/stand-in/DaVinciResolveScript.py | only tests reach it, no program or command
+packages/edit/src/audiogram.ts | only tests reach it, no program or command | also named in docs/briefs/w-code-films.md, docs/briefs/w-time-tools.md and 3 more
+packages/edit/src/bench.ts | only tests reach it, no program or command | also named in packages/edit/README.md
+packages/edit/src/captions.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-film-editor.md, docs/benchmarks/routes/g05-captions.md and 3 more
+packages/edit/src/cut.ts | only tests reach it, no program or command | also named in docs/briefs/w-time-tools.md, docs/plan/concat-gap.md and 1 more
+packages/edit/src/dead-air.ts | only tests reach it, no program or command | KEPT? ledger rows 4jt; also named in docs/audit/ledger-enforcement-4gt-4lb.md, docs/briefs/w-time-tools.md and 2 more
+packages/edit/src/deinterlace.ts | only tests reach it, no program or command | KEPT? ledger rows 4jt; also named in docs/audit/ledger-enforcement-4gt-4lb.md, docs/briefs/w-picture-tools.md and 1 more
+packages/edit/src/edl.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-colour-grading.md, docs/standards/skill-matrix-film-editor.md and 1 more
+packages/edit/src/fcpxml.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-film-editor.md, docs/assessment/code-coverage/CC1-a.md and 1 more
+packages/edit/src/hls-pack.ts | only tests reach it, no program or command | also named in docs/plan/cap-map/web-b.md, docs/plan/parity/web-b.md and 2 more
+packages/edit/src/interchange.ts | only tests reach it, no program or command | also named in packages/edit/README.md
+packages/edit/src/joins.ts | only tests reach it, no program or command | also named in docs/plan/concat-gap.md
+packages/edit/src/overlays.ts | only tests reach it, no program or command
+packages/edit/src/plate-lock.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-compositing.md
+packages/edit/src/redact.ts | only tests reach it, no program or command | also named in docs/briefs/w-picture-tools.md
+packages/edit/src/refuse-route.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-compositing.md
+packages/edit/src/refuse.ts | only tests reach it, no program or command | also named in docs/briefs/w-code-films.md, docs/plan/cap-map/video-a.md and 3 more
+packages/edit/src/resolve-bridge.ts | only tests reach it, no program or command
+packages/edit/src/service.ts | only tests reach it, no program or command | also named in lab/w-no-operator/live.mjs, packages/edit/README.md and 1 more
+packages/edit/src/smart-cut.ts | only tests reach it, no program or command | also named in docs/briefs/w-time-tools.md, org/video-paths.json and 1 more
+packages/edit/src/sphere.ts | only tests reach it, no program or command | also named in docs/briefs/w-picture-tools.md
+packages/edit/src/straighten.ts | only tests reach it, no program or command | also named in docs/briefs/w-picture-tools.md
+packages/edit/src/takes.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-film-editor.md, docs/briefs/w-judge-loop.md and 2 more
+packages/edit/src/tools.ts | only tests reach it, no program or command | also named in docs/assessment/assess-f-production-1.md, docs/briefs/w-picture-tools.md and 3 more
+## packages/engine
+packages/engine/src/marketing/agency-diff.ts | only tests reach it, no program or command | also named in skills/project-manager/checklists/cross-document-gate.md
+packages/engine/src/marketing/agency-flow.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-operations-manager.md, docs/standards/skill-matrix-project-manager.md
+packages/engine/src/marketing/agency-items.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-project-manager.md
+packages/engine/src/marketing/agency-load.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-operations-manager.md
+packages/engine/src/marketing/agency-margin.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-costing.md, docs/standards/skill-matrix-managing-director.md and 8 more
+packages/engine/src/marketing/agency-stats.ts | only tests reach it, no program or command | also named in docs/briefs/exam1-fixes/U16b-engine-uae.md
+packages/engine/src/marketing/ai-answer-read.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-marketing-strategist.md
+packages/engine/src/marketing/ai-answer-run.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-marketing-strategist.md, docs/standards/skill-matrix-seo-specialist.md and 1 more
+packages/engine/src/marketing/ai-answer-set.ts | only tests reach it, no program or command
+packages/engine/src/marketing/ai-answer-trend.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-seo-specialist.md, org/master-plan-map.json
+packages/engine/src/marketing/ai-answer-types.ts | only tests reach it, no program or command
+packages/engine/src/marketing/arabic-copy-check.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-community.md, docs/standards/skill-matrix-copywriter.md and 2 more
+packages/engine/src/marketing/arabic-copy-numerals.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-arabic-editor.md
+packages/engine/src/marketing/arabic-copy-punct.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-arabic-editor.md
+packages/engine/src/marketing/arabic-copy.ts | only tests reach it, no program or command
+packages/engine/src/marketing/community-check.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-community.md
+packages/engine/src/marketing/feed-check.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-ppc-specialist.md, tools/fixtures/word-checks.json
+packages/engine/src/marketing/feed-read.ts | only tests reach it, no program or command
+packages/engine/src/marketing/feed-rules.ts | only tests reach it, no program or command
+packages/engine/src/marketing/figures-read.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-marketing-strategist.md, docs/assessment/code-coverage/cc2.md
+packages/engine/src/marketing/gulf-calendar-check-content.ts | only tests reach it, no program or command
+packages/engine/src/marketing/gulf-calendar-check-plan.ts | only tests reach it, no program or command
+packages/engine/src/marketing/gulf-calendar-check.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-account-manager.md, docs/standards/skill-matrix-copywriter.md and 5 more
+packages/engine/src/marketing/gulf-calendar-keys.ts | only tests reach it, no program or command
+packages/engine/src/marketing/health-score.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-account-manager.md, org/master-plan-map.json
+packages/engine/src/marketing/kpi-tree-input.ts | only tests reach it, no program or command
+packages/engine/src/marketing/kpi-tree.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-marketing-analyst.md, docs/standards/skill-matrix-marketing-strategist.md and 1 more
+packages/engine/src/marketing/lexicon-attest.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-gulf-reader.md
+packages/engine/src/marketing/lexicon-check.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-arabic-editor.md, docs/standards/skill-matrix-copywriter.md and 1 more
+packages/engine/src/marketing/lexicon-data.ts | only tests reach it, no program or command
+packages/engine/src/marketing/lexicon-match.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-gulf-reader.md
+packages/engine/src/marketing/lexicon-sensitive.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-arabic-editor.md, docs/standards/skill-matrix-copywriter.md and 1 more
+packages/engine/src/marketing/preflight-claim-match.ts | only tests reach it, no program or command
+packages/engine/src/marketing/preflight-claims.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/creative-director-matrix-part-2.md, docs/standards/skill-matrix-copywriter.md and 5 more
+packages/engine/src/marketing/preflight-consent.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-graphic-designer.md, docs/briefs/w-settled-code.md and 3 more
+packages/engine/src/marketing/preflight-disclosure.ts | only tests reach it, no program or command
+packages/engine/src/marketing/preflight-endorsement.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/creative-director-matrix-part-2.md, docs/standards/skill-matrix-graphic-designer.md
+packages/engine/src/marketing/preflight-read.ts | only tests reach it, no program or command
+packages/engine/src/marketing/preflight-words-child.ts | only tests reach it, no program or command | also named in docs/briefs/round-34.md
+packages/engine/src/marketing/preflight-words.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-copywriter.md, docs/standards/skill-matrix-gulf-reader.md and 2 more
+packages/engine/src/marketing/preflight.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-ppc-specialist.md, org/master-plan-map.json
+packages/engine/src/marketing/rates-table.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-costing.md
+packages/engine/src/marketing/rights-check.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-trends.md, org/master-plan-map.json
+packages/engine/src/marketing/rights-gate.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/creative-director-matrix-part-2.md, docs/standards/skill-matrix-operations-manager.md and 1 more
+packages/engine/src/marketing/schedule-back.ts | only tests reach it, no program or command
+packages/engine/src/marketing/schedule-check.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-project-manager.md, docs/standards/skill-matrix-social-media-manager.md
+packages/engine/src/marketing/schedule-core.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-project-manager.md, lab/w-j-campaigns/acceptance.md
+packages/engine/src/marketing/schedule-level.ts | only tests reach it, no program or command
+packages/engine/src/marketing/schedule-slip.ts | only tests reach it, no program or command
+packages/engine/src/marketing/taste-entries-ar.ts | only tests reach it, no program or command | also named in tools/lib/five-services-allowed.json
+packages/engine/src/marketing/taste-entries-en.ts | only tests reach it, no program or command | also named in org/settled/words.json
+packages/engine/src/marketing/taste-entries-gulf.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-creative-director.md, docs/standards/skill-matrix-gulf-reader.md
+packages/engine/src/marketing/taste-entry.ts | only tests reach it, no program or command
+packages/engine/src/marketing/taste-lint-structure.ts | only tests reach it, no program or command | also named in docs/briefs/w-settled-code.md, org/settled/words.json
+packages/engine/src/marketing/taste-lint.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-copywriter.md, docs/standards/skill-matrix-creative-director.md
+packages/engine/src/marketing/trend-call.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-trends.md
+packages/engine/src/marketing/trend-check.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-trends.md
+packages/engine/src/marketing/trend-rate.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-trends.md
+packages/engine/src/marketing/trend-read.ts | only tests reach it, no program or command | also named in skills/scrapecreators/adapter.md
+packages/engine/src/marketing/trend-rules.ts | only tests reach it, no program or command
+packages/engine/src/marketing/trend-screen-data.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-trends.md, docs/briefs/round-51.md
+packages/engine/src/marketing/trend-screen.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-social-media-manager.md, docs/standards/skill-matrix-trends.md and 1 more
+## packages/marketing
+packages/marketing/src/marketing/services/combo-chat.ts | only tests reach it, no program or command | also named in docs/briefs/w-no-limits.md, docs/plan/rival-units.md and 6 more
+## packages/motion-html
+packages/motion-html/src/gif.ts | only tests reach it, no program or command | also named in docs/briefs/w-code-films.md, docs/plan/cap-map/social-static.md and 2 more
+packages/motion-html/src/probe.ts | only tests reach it, no program or command | also named in docs/verification/cm-vb-lottie-in.txt, org/video-paths.json and 1 more
+packages/motion-html/src/templates/callouts.ts | only tests reach it, no program or command | also named in lab/w-ui-motion/planted-faults.mjs, lab/w-ui-motion/planted-faults.txt and 1 more
+packages/motion-html/src/templates/cursor-layer.ts | only tests reach it, no program or command | also named in lab/w-ui-motion/planted-faults.mjs, lab/w-ui-motion/planted-faults.txt and 1 more
+packages/motion-html/src/templates/device-frame.ts | only tests reach it, no program or command | also named in packages/motion-html/README.md
+packages/motion-html/src/templates/end-card.ts | only tests reach it, no program or command
+packages/motion-html/src/templates/logo-reveal.ts | only tests reach it, no program or command
+packages/motion-html/src/templates/lower-third.ts | only tests reach it, no program or command
+packages/motion-html/src/templates/screen-flow.ts | only tests reach it, no program or command | also named in lab/w-ui-motion/planted-faults.mjs, lab/w-ui-motion/planted-faults.txt and 1 more
+packages/motion-html/src/templates/walkthrough.ts | only tests reach it, no program or command | also named in lab/w-ui-motion/planted-faults.mjs, lab/w-ui-motion/planted-faults.txt and 1 more
+packages/motion-html/src/walkthrough/compile.ts | only tests reach it, no program or command | also named in docs/plan/cap-map/video-b-units.md, lab/w-ui-motion/planted-faults.mjs and 1 more
+packages/motion-html/src/walkthrough/geometry.ts | only tests reach it, no program or command | also named in lab/w-ui-motion/planted-faults.mjs, lab/w-ui-motion/planted-faults.txt
+packages/motion-html/src/walkthrough/image-size.ts | only tests reach it, no program or command
+packages/motion-html/src/walkthrough/mix.ts | only tests reach it, no program or command | also named in docs/briefs/p4-finishing-engine.md, docs/plan/cap-map/video-a.md and 7 more
+packages/motion-html/src/walkthrough/notes.ts | only tests reach it, no program or command | also named in lab/w-ui-motion/planted-faults.mjs, lab/w-ui-motion/planted-faults.txt
+packages/motion-html/src/walkthrough/plan.ts | only tests reach it, no program or command | also named in docs/verification/line-audit/10-faults.md, docs/verification/parity-stack-layers.txt and 4 more
+packages/motion-html/src/walkthrough/render.ts | only tests reach it, no program or command | also named in docs/briefs/p4-finishing-engine.md, docs/briefs/round-10.md and 13 more
+packages/motion-html/src/walkthrough/spec.ts | only tests reach it, no program or command | also named in lab/w-ui-motion/planted-faults.mjs, lab/w-ui-motion/planted-faults.txt and 3 more
+packages/motion-html/src/walkthrough/track.ts | only tests reach it, no program or command | also named in docs/research/s3-sound.md, docs/verification/review-cap-batch6.txt and 2 more
+## packages/pilot
+packages/pilot/src/cli.ts | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/proofs/three-video-sources/README.md, docs/verification/audit-finish-visuals-run.txt and 20 more
+packages/pilot/src/page-account.ts | only tests reach it, no program or command | also named in packages/marketing/tests/limits/allowed-cuts.json
+packages/pilot/src/page-account2.ts | only tests reach it, no program or command | also named in docs/briefs/round-19.md, packages/marketing/tests/limits/allowed-cuts.json
+packages/pilot/src/page-beside.ts | only tests reach it, no program or command
+packages/pilot/src/page-data.ts | only tests reach it, no program or command
+packages/pilot/src/page-docs.ts | only tests reach it, no program or command
+packages/pilot/src/page-html.ts | only tests reach it, no program or command
+packages/pilot/src/page-index.ts | only tests reach it, no program or command
+packages/pilot/src/page-intake.ts | only tests reach it, no program or command
+packages/pilot/src/page-more.ts | only tests reach it, no program or command
+packages/pilot/src/page-phase1.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-client-onboarding.md
+packages/pilot/src/page-recommend.ts | only tests reach it, no program or command
+packages/pilot/src/page-runs.ts | only tests reach it, no program or command
+packages/pilot/src/page.ts | only tests reach it, no program or command | also named in docs/assessment/code-coverage/cc2-c.md, docs/benchmarks/site-teardown/inventory.md and 12 more
+## packages/proof-clinic
+packages/proof-clinic/checks/run.mjs | only tests reach it, no program or command | also named in docs/briefs/fix-green.md, docs/verification/capc-electric.txt and 22 more
+packages/proof-clinic/scripts/measure.ts | no program, test or command reaches it | also named in a paper in force: docs/standards/skill-matrix-quality-reviewer.md, docs/assessment/code-coverage/cc3-site.md and 3 more
+## packages/proof-law
+packages/proof-law/checks/run.mjs | only tests reach it, no program or command | also named in docs/briefs/fix-green.md, docs/verification/capc-electric.txt and 22 more
+packages/proof-law/scripts/judge.ts | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in packages/proof-gpu/package.json, packages/proof-law/package.json
+packages/proof-law/scripts/perf.ts | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/plan/parity/other-services.md, tools/fixtures/browser-starts.json
+packages/proof-law/scripts/pin.ts | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/review-cap-batch6.txt, tools/fixtures/browser-starts.json
+packages/proof-law/scripts/shots.ts | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/assessment/code-coverage/CC1-a.md, docs/briefs/round-25.md and 5 more
+## packages/queue
+packages/queue/src/client-blobs.ts | only tests reach it, no program or command | also named in packages/queue/README.md
+packages/queue/src/run-handler.ts | only tests reach it, no program or command | also named in packages/queue/README.md
+## packages/scroll-kit
+packages/scroll-kit/live/address-bar.ts | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/attachments/audit-read/visuals.txt, docs/verification/audit-read/visuals.txt and 6 more
+packages/scroll-kit/live/baseline.ts | only tests reach it, no program or command | also named in docs/briefs/attachments/audit-read/visuals.txt, docs/verification/audit-read/visuals.txt and 1 more
+packages/scroll-kit/src/budget.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-web.md, docs/briefs/attachments/audit-read/visuals.txt and 10 more
+packages/scroll-kit/src/extract.ts | only tests reach it, no program or command | also named in docs/briefs/attachments/audit-read/visuals.txt, docs/verification/audit-read/visuals.txt and 1 more
+packages/scroll-kit/src/feature-story.ts | only tests reach it, no program or command | also named in docs/briefs/attachments/audit-read/visuals.txt, docs/verification/audit-read/visuals.txt
+packages/scroll-kit/src/index.ts | only tests reach it, no program or command | also named in docs/assessment/code-coverage/CC1-c.md, docs/benchmarks/makers/google-current-gaps.md and 210 more
+packages/scroll-kit/src/manifest.ts | only tests reach it, no program or command | also named in docs/briefs/attachments/audit-read/visuals.txt, docs/verification/audit-read/visuals.txt
+packages/scroll-kit/src/pacing.ts | only tests reach it, no program or command | also named in a paper in force: docs/standards/skill-matrix-web.md, docs/briefs/attachments/audit-read/visuals.txt and 1 more
+packages/scroll-kit/src/page.ts | only tests reach it, no program or command | also named in docs/assessment/code-coverage/cc2-c.md, docs/benchmarks/site-teardown/inventory.md and 14 more
+packages/scroll-kit/src/probe.ts | only tests reach it, no program or command | also named in docs/briefs/attachments/audit-read/visuals.txt, docs/verification/audit-read/visuals.txt and 2 more
+packages/scroll-kit/src/run.ts | only tests reach it, no program or command | also named in docs/assessment/code-coverage/cc2-c.md, docs/briefs/attachments/audit-read/visuals.txt and 9 more
+packages/scroll-kit/src/runtime.ts | only tests reach it, no program or command | also named in docs/briefs/attachments/audit-read/visuals.txt, docs/briefs/fix-studio-rendered.md and 12 more
+packages/scroll-kit/src/runtime/frames.cjs | only tests reach it, no program or command | also named in docs/briefs/attachments/audit-read/visuals.txt, docs/verification/audit-read/visuals.txt
+packages/scroll-kit/src/runtime/scrub.cjs | only tests reach it, no program or command | also named in docs/benchmarks/site-teardown/inventory.md, docs/briefs/attachments/audit-read/visuals.txt and 6 more
+packages/scroll-kit/src/seam.ts | only tests reach it, no program or command | also named in docs/briefs/attachments/audit-read/visuals.txt, docs/verification/audit-read/visuals.txt and 1 more
+packages/scroll-kit/src/site.ts | only tests reach it, no program or command | also named in docs/briefs/attachments/audit-read/visuals.txt, docs/briefs/s4-as-the-agency-recommends.md and 1 more
+packages/scroll-kit/src/types.ts | only tests reach it, no program or command | also named in docs/assessment/code-coverage/cc2.md, docs/briefs/attachments/audit-read/visuals.txt and 17 more
+## packages/sdf-solids
+packages/sdf-solids/src/index.ts | only tests reach it, no program or command | also named in docs/assessment/code-coverage/CC1-c.md, docs/benchmarks/makers/google-current-gaps.md and 206 more
+## packages/site-shop
+packages/site-shop/scripts/live-run.ts | only tests reach it, no program or command | also named in docs/verification/rv-site-shop.txt, lab/billing-jobs/live-run.md and 9 more
+packages/site-shop/src/recorded-door.ts | only tests reach it, no program or command | also named in packages/site-shop/README.md
+packages/site-shop/src/refund.ts | only tests reach it, no program or command | also named in packages/site-shop/README.md
+## packages/site-workspace
+packages/site-workspace/starters/blender-products-starter/blender/bake.py | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/pack-lane-web-1.txt, lab/cap-blender/README.md
+packages/site-workspace/starters/blender-products-starter/blender/bottle.py | no program, test or command reaches it | also named in docs/verification/pack-lane-web-1.txt
+packages/site-workspace/starters/blender-products-starter/blender/build.py | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/pack-lane-web-1.txt, lab/cap-blender/README.md
+packages/site-workspace/starters/blender-products-starter/blender/common.py | no program, test or command reaches it | also named in docs/verification/pack-lane-web-1.txt
+packages/site-workspace/starters/blender-products-starter/blender/export_baked.py | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/pack-lane-web-1.txt, lab/cap-blender/README.md
+packages/site-workspace/starters/blender-products-starter/blender/lantern.py | no program, test or command reaches it | also named in docs/verification/pack-lane-web-1.txt
+packages/site-workspace/starters/blender-products-starter/blender/phone.py | no program, test or command reaches it | also named in docs/verification/pack-lane-web-1.txt
+packages/site-workspace/starters/blender-products-starter/blender/stills.py | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/pack-lane-web-1.txt, lab/cap-blender/README.md
+packages/site-workspace/starters/blender-products-starter/blender/textures.py | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/pack-lane-web-1.txt, lab/cap-blender/LICENCE.txt and 1 more
+packages/site-workspace/starters/cap-aiux-starter/server/ai-sdk-route.example.js | no program, test or command reaches it | also named in docs/verification/pack-lane-web-1.txt, lab/cap-aiux/README.md and 2 more
+packages/site-workspace/starters/cap-perf-starter/copy-basis.mjs | no program, test or command reaches it | also named in docs/verification/pack-lane-web-1.txt, packages/site-workspace/starters/cap-perf-starter/package.json and 2 more
+packages/site-workspace/starters/cap-perf-starter/tools/bake-env.mjs | no program, test or command reaches it | also named in docs/verification/pack-lane-web-1.txt, skills/web-developer/templates/cap-perf-starter/README.md
+packages/site-workspace/starters/cap-perf-starter/tools/bake.html | no program, test or command reaches it | also named in docs/verification/pack-lane-web-1.txt
+packages/site-workspace/starters/cap-perf-starter/tools/bake.js | no program, test or command reaches it | also named in docs/verification/pack-lane-web-1.txt, skills/web-developer/templates/cap-perf-starter/README.md
+packages/site-workspace/starters/cap-physics-starter/src/lib/field.js | no program, test or command reaches it | also named in docs/verification/pack-lane-web-1.txt, skills/web-developer/library/craft/cap-aiux.md and 1 more
+packages/site-workspace/starters/cap-physics-starter/src/lib/grab.js | no program, test or command reaches it | also named in docs/verification/pack-lane-web-1.txt, skills/web-developer/library/craft/cap-physics.md
+packages/site-workspace/starters/cap-physics-starter/src/lib/items.js | no program, test or command reaches it | also named in docs/verification/pack-lane-web-1.txt
+packages/site-workspace/starters/cap-physics-starter/src/lib/motion.js | only tests reach it, no program or command | also named in docs/verification/pack-lane-web-1.txt, skills/web-developer/library/craft/cap-physics.md
+packages/site-workspace/starters/cap-physics-starter/src/lib/stage.js | no program, test or command reaches it | also named in docs/verification/pack-lane-web-1.txt, skills/web-developer/library/craft/cap-depth.md
+packages/site-workspace/starters/cap-physics-starter/src/lib/tier.js | no program, test or command reaches it | also named in docs/verification/pack-lane-web-1.txt, skills/web-developer/library/craft/3d-performance-tier.md and 4 more
+packages/site-workspace/starters/cap-physics-starter/src/pile-example.js | no program, test or command reaches it | also named in docs/verification/pack-lane-web-1.txt, skills/web-developer/templates/cap-physics-starter/README.md
+packages/site-workspace/starters/spatial-starter/src/materials/displace.ts | no program, test or command reaches it | also named in docs/verification/pack-lane-web-1.txt
+packages/site-workspace/starters/spatial-starter/src/materials/glass.tsx | no program, test or command reaches it | also named in docs/verification/pack-lane-web-1.txt, skills/web-developer/library/craft/spatial-starter.md
+packages/site-workspace/starters/spatial-starter/src/materials/metal.tsx | only tests reach it, no program or command | also named in docs/verification/pack-lane-web-1.txt
+packages/site-workspace/starters/spatial-starter/src/materials/noise.glsl.ts | no program, test or command reaches it | also named in docs/verification/pack-lane-web-1.txt
+packages/site-workspace/starters/spatial-starter/tools/browser.mjs | no program, test or command reaches it | also named in docs/verification/pack-lane-web-1.txt
+packages/site-workspace/starters/spatial-starter/tools/check-modes.mjs | no program, test or command reaches it | also named in docs/verification/pack-lane-web-1.txt, skills/web-developer/templates/spatial-starter/README.md
+packages/site-workspace/starters/spatial-starter/tools/fps.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/pack-lane-web-1.txt, packages/site-workspace/starters/spatial-starter/package.json and 1 more
+packages/site-workspace/starters/spatial-starter/tools/shoot.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/pack-lane-web-1.txt, lab/app-directions/a/sheets.mjs and 45 more
+## packages/social-templates
+packages/social-templates/src/reflow-css.ts | only tests reach it, no program or command | also named in docs/plan/cap-map/social-static.md, docs/plan/parity/social-static.md
+packages/social-templates/src/reflow.ts | only tests reach it, no program or command | also named in docs/plan/cap-map/social-static.md, docs/plan/parity/social-static.md
+## packages/spec-cost
+packages/spec-cost/src/mix.ts | only tests reach it, no program or command | also named in docs/briefs/p4-finishing-engine.md, docs/plan/cap-map/video-a.md and 5 more
+packages/spec-cost/src/quote.ts | only tests reach it, no program or command
+## packages/video-fx
+packages/video-fx/src/decode.ts | only tests reach it, no program or command
+packages/video-fx/src/encode.ts | only tests reach it, no program or command | also named in docs/research/s3-three-d.md
+packages/video-fx/src/history.ts | only tests reach it, no program or command
+packages/video-fx/src/index.ts | only tests reach it, no program or command | also named in docs/assessment/code-coverage/CC1-c.md, docs/benchmarks/makers/google-current-gaps.md and 207 more
+packages/video-fx/src/presets.ts | only tests reach it, no program or command | also named in docs/briefs/w-effects-fix.md, docs/briefs/w-effects-frameworks.md and 7 more
+packages/video-fx/src/run.ts | only tests reach it, no program or command | also named in docs/assessment/code-coverage/cc2-c.md, docs/briefs/fix-council-pages.md and 7 more
+packages/video-fx/src/temporal.ts | only tests reach it, no program or command | also named in docs/plan/parity/web-a.md, docs/verification/parity-video-fx-extra.txt
+packages/video-fx/src/tool.ts | only tests reach it, no program or command
+## packages/watch
+packages/watch/src/digest-pass.ts | only tests reach it, no program or command
+packages/watch/src/digest-rules.ts | only tests reach it, no program or command
+packages/watch/src/digest-scripted.ts | only tests reach it, no program or command
+packages/watch/src/view.ts | only tests reach it, no program or command | also named in docs/verification/capc-globe.txt, packages/watch/README.md
+## packages/worker-service
+packages/worker-service/scripts/search-weekly-proof.ts | no program, test or command reaches it | also named in docs/verification/parity-seo-weekly.txt
+packages/worker-service/scripts/w-instant-build-proof.ts | no program, test or command reaches it | also named in docs/verification/w-build-rehearsal.txt, docs/verification/w-instant-build.txt and 2 more
+packages/worker-service/scripts/w-script-first-proof.ts | no program, test or command reaches it | also named in docs/verification/w-script-first.txt
+packages/worker-service/src/cli.ts | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/proofs/three-video-sources/README.md, docs/verification/audit-finish-visuals-run.txt and 20 more
+packages/worker-service/src/combo-order.ts | only tests reach it, no program or command | also named in docs/plan/rival-units.md, docs/verification/review-combo-arabic.txt and 3 more
+packages/worker-service/src/figures-learn.ts | only tests reach it, no program or command
+packages/worker-service/src/pilot-host.ts | only tests reach it, no program or command
+## tools
+tools/ad-script-check.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/attachments/audit-read/social.txt, docs/briefs/w-settled-code.md and 8 more
+tools/app-art.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/w-app-design-6.md, docs/briefs/w-app-design-7.md and 10 more
+tools/app-judge.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in a paper in force: docs/standards/app-design-study.md, docs/standards/app-design.md and 2 more
+tools/app-look.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/w-app-screens.md, docs/verification/closed-loop-list-2.md and 4 more
+tools/approvals-live.mjs | only tests reach it, no program or command | also named in docs/flow-map/flow.json, docs/history/handover-archive.md and 4 more
+tools/arabic-extract-groups.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/review-combo-arabic.txt, docs/verification/w-arabic-gate.txt
+tools/arabic-queue.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/fix-followups-7.md, docs/briefs/fix-no-4k.md and 1 more
+tools/arabic-retire.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does)
+tools/asset-3d.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/w-3d-assets.md, docs/flow-map/flow.json and 5 more
+tools/audit-read.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/w-audit-finish.md, docs/ledger/rules-in-force.md and 2 more
+tools/bar-test.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/w-concept-wire.md
+tools/branch-delete.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/branch-delete.txt, docs/verification/round2-core.txt and 1 more
+tools/captions-live.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/captions.txt, docs/verification/review-logo.txt and 1 more
+tools/card-art.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/closed-loop-list.md, docs/verification/w-pool.txt and 5 more
+tools/card-bans-run.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/w-card2-surfaces.txt, docs/verification/w-n4-card-bans.txt
+tools/case-study.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in skills/seo-specialist/library/d21/case-study-evidence.md, skills/seo-specialist/library/d21/case-study-template.md
+tools/category-certificate.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does)
+tools/cd-judge.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/closed-loop-list.md, docs/verification/fix-seat-sees.txt and 7 more
+tools/chat-record.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/lead-notes.md, docs/ledger/rules-in-force.md and 1 more
+tools/check-handover-fresh.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | KEPT? ledger rows 4uw; also named in docs/briefs/w-fresh.md, org/ledger-map/4uw-fresh.json
+tools/check-negative-tests.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does)
+tools/check-seo-rivals.mjs | only tests reach it, no program or command
+tools/check-sources-opened.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in a paper in force: docs/standards/knowledge-pack.md, docs/verification/2026-12-24-sources-opened-run.txt
+tools/check-sources.py | only tests reach it, no program or command | also named in docs/history/handover-archive.md
+tools/clean-pool-finder.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/w-clean-pool-finder.md, docs/briefs/w-clean-pool-making.md and 1 more
+tools/clean-pool-pictures.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/w-clean-pool-cases.md, docs/briefs/w-clean-pool-door.md and 4 more
+tools/clean-pool-sheets.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/clean-pool/store.md, tools/fixtures/seat-catches.json
+tools/client-memory-dry-run.mjs | only tests reach it, no program or command | also named in docs/flow-map/flow.json
+tools/client-profile.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/closed-loop-list-2.md, org/talk-channels.json
+tools/client-wording.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/lead-notes.md
+tools/collect-talks.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does)
+tools/concept-distinct.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/flow-map/flow.json, lab/w-site-mubinflow/4rf-run.txt and 1 more
+tools/concept-gates.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/w-upload-kinds.md, docs/flow-map/flow.json and 6 more
+tools/contra-live.mjs | only tests reach it, no program or command
+tools/converge-replay.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/flow-map/flow.json, docs/plan/w-converge-spec.md and 6 more
+tools/cost-report.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/cost/sources.md, docs/plan/launch-readiness.md and 3 more
+tools/cost-watch.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/closed-loop-list-2.md, docs/verification/w-nocap-run.txt
+tools/count-talk-calls.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/closed-loop-calls.md, docs/verification/join-combines.md and 2 more
+tools/craft-cgi-vfx-dry-run.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does)
+tools/create-pass.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/w-concept-wire.md, docs/flow-map/flow.json and 2 more
+tools/cursors-beat.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/closed-loop-list.md, docs/verification/w-pool.txt and 5 more
+tools/cursors-rows.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in lab/w-void-verdicts/movers-after.txt, lab/w-void-verdicts/movers-before.txt and 1 more
+tools/domain-connect.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/w-domain-connect.md, docs/briefs/w-guide-pdf.md and 8 more
+tools/drop-concepts.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in lab/concept-breadth/run.mjs, lab/w-option-keep/run.mjs and 1 more
+tools/effects-beat.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/w-cd-judge.md, docs/briefs/w-effects-fix.md and 12 more
+tools/effects-demos.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/fix-followups-3b.txt, lab/w-effects-beat/README.md and 1 more
+tools/effects-imagery-judge.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/closed-loop-list.md, docs/verification/w-pool.txt and 5 more
+tools/effects-imagery-sheets.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in lab/w-effects-imagery/README.md
+tools/effects-imagery.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/closed-loop-list.md, docs/verification/w-pool.txt and 5 more
+tools/effects-measure.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in lab/w-effects-beat/README.md, lab/w-effects-lift/measure.mjs
+tools/element-library.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/w-lib-units.md, docs/plan/block-library.md and 3 more
+tools/exam-floors.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/exam-floors.md
+tools/export-review.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/plan/cinetic-adopt.md, docs/verification/cinetic-adopt.txt and 1 more
+tools/fal-proof.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/fix-proof-paths.md, docs/verification/cm-ss-overlay.txt and 4 more
+tools/film-long-proof.mjs | no program, test or command reaches it | also named in docs/verification/closed-loop-list-2.md, org/video-paths.json and 1 more
+tools/find-gone.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/join-combines.md, docs/verification/join-services-clashes.md
+tools/floor-all.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | KEPT? ledger rows 4nt; also named in docs/briefs/w-app-design.md, docs/briefs/w-cd-judge.md and 18 more
+tools/floor-social.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/w-cd-judge.md, docs/briefs/w-judge-scroll.md and 12 more
+tools/gap-lib-style-run.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/w-gap-lib-style.txt, org/acceptance/runs/reopen/gap-lib-style-live.txt
+tools/gateway-token.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/w-blender-runpod.md, docs/verification/round2-core.txt and 1 more
+tools/gen-loop-session-scenario.mjs | only tests reach it, no program or command | also named in docs/verification/closed-loop-list.md, docs/verification/w-loop-session.txt and 1 more
+tools/genfilm-assemble-proof.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/gs-film-finish.txt
+tools/genfilm-proof-b.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/closed-loop-list.md, docs/verification/f-finish.txt and 4 more
+tools/genfilm-sound-proof.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/w-film-bed-2.txt, docs/verification/w-film-bed.txt and 1 more
+tools/handover-scenario.mjs | no program, test or command reaches it | also named in docs/flow-map/flow.json, lab/w-settled-code/handover-run.txt
+tools/health-while-checking.mjs | only tests reach it, no program or command | also named in org/gen-loop-skip.json, tools/flag-loops.json
+tools/host-smoke.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in tools/words-whole-tools.json
+tools/hx-blank.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in lab/w-hx-recapture/README.md, lab/w-hx-recapture/make-jobs.mjs
+tools/intake-refile.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in a paper in force: docs/briefs/next-lead/3-left.md, org/action-sites.json and 1 more
+tools/interaction-review.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does)
+tools/interface-beat.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/closed-loop-list.md, docs/verification/w-pool.txt and 8 more
+tools/interface-rows.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in lab/w-void-verdicts/movers-after.txt, lab/w-void-verdicts/movers-before.txt and 1 more
+tools/journeys-run.mjs | only tests reach it, no program or command | also named in docs/briefs/w-e2e.md
+tools/launch-run.mjs | no program, test or command reaches it | also named in docs/plan/capacity.md, docs/verification/capacity.txt
+tools/lead-checks.sh | only tests reach it, no program or command | also named in docs/audit/ledger-enforcement-4cl-4gs.md, docs/briefs/fw1-common.md and 7 more
+tools/lead-edit-guard.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | KEPT? ledger rows 4bw; also named in docs/briefs/w-leftovers.md, lab/claude/w-leftovers/plants.txt and 1 more
+tools/leaders.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/w-concept-wire.md, docs/verification/round2-site-a-files.txt
+tools/lessons-export.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/audit/ledger-enforcement-4gt-4lb.md, docs/benchmarks/learning-loop/study-b.md and 5 more
+tools/line-audit.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | KEPT? ledger rows 5bg,5bh; also named in docs/briefs/w-line-audit.md, docs/history/handover-2026-12-24-0145.md and 5 more
+tools/live-run.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/w-live-harness.md, docs/history/handover-archive.md and 3 more
+tools/load-run.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/w-capacity.md, docs/plan/capacity.md and 1 more
+tools/logo-bans-run.mjs | no program, test or command reaches it | also named in docs/verification/w-n3-logo-bans.txt
+tools/logo-beat.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/plan/launch-readiness.md, docs/verification/closed-loop-list.md and 9 more
+tools/logo-kit-marks.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does)
+tools/logo-live-run.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/closed-loop-list.md, docs/verification/fix-exam-2.txt and 10 more
+tools/logo-remake.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/w-n2-logo-run.txt, docs/verification/w-n2-profile-run.txt
+tools/logo-rows.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in lab/w-void-verdicts/movers-after.txt, lab/w-void-verdicts/movers-before.txt and 2 more
+tools/meaning-check-scenario.mjs | no program, test or command reaches it | also named in docs/verification/meaning-check.md, org/talk-channels.json
+tools/mockup-beat.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/closed-loop-list.md, docs/verification/w-pool.txt and 5 more
+tools/nb3-request-sheets.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in org/gen-loop-skip.json
+tools/no-hosting-scan.mjs | only tests reach it, no program or command
+tools/order-callers.list.mjs | only tests reach it, no program or command | also named in docs/flow-map/flow.json, docs/verification/step2-core-state.md
+tools/order-margin.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/w-order-pay.md, docs/verification/audit-tools-core-b.txt and 3 more
+tools/order-timing.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/plan/rival-units.md, docs/verification/fix-exam-3.txt and 4 more
+tools/own-demo-screens.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in tools/fixtures/browser-starts.json
+tools/own-demo-story.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in tools/fixtures/browser-starts.json
+tools/owner-show.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | KEPT? ledger rows 4nt; also named in docs/briefs/w-floor-all.md, lab/w-floor-all/RUN.md and 3 more
+tools/pace-review.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/plan/cinetic-adopt.md, docs/verification/cinetic-adopt.txt and 1 more
+tools/pacing-store-dry-run.mjs | no program, test or command reaches it
+tools/pack-beat.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/closed-loop-list.md, docs/verification/join-combines.md and 8 more
+tools/pages-gone.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/pages-gone.md
+tools/period-model-allow.mjs | only tests reach it, no program or command
+tools/period-model-scan.mjs | only tests reach it, no program or command | also named in org/owner-noes/money.json
+tools/period-watch-dry-run.mjs | no program, test or command reaches it | also named in docs/verification/gates-reach.txt
+tools/pick-host.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | KEPT? ledger rows 4ux; also named in docs/briefs/w-ci-green.md, docs/verification/w-ci-green.txt and 2 more
+tools/prompt-door-make-scenario.mjs | only tests reach it, no program or command | also named in docs/verification/prompt-door.md, org/gen-loop-skip.json and 2 more
+tools/prompt-door-scenario.mjs | no program, test or command reaches it | also named in docs/verification/closed-loop-list.md, docs/verification/prompt-door.md and 3 more
+tools/prompt-pair-scenario.mjs | no program, test or command reaches it | also named in docs/verification/closed-loop-list.md, docs/verification/prompt-set.md and 3 more
+tools/prompt-set.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/w-picture-direction.md, docs/verification/prompt-set.md and 1 more
+tools/proof-wall.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in skills/seo-specialist/library/d21/reviews-capture-display.md
+tools/props-3d.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in lab/w-gap-props/README.md, lab/w-gap-props/live-run.md and 2 more
+tools/props-blend.py | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in lab/w-gap-props/README.md
+tools/props-judge.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/closed-loop-list.md, docs/verification/w-pool.txt and 7 more
+tools/props-rows.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in lab/w-gap-props/README.md, lab/w-void-verdicts/movers-after.txt and 2 more
+tools/props-spec.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in lab/w-gap-props/README.md
+tools/reframe-proof.mjs | no program, test or command reaches it | also named in docs/verification/reframe.txt
+tools/render-concepts-written.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/w-build-rehearsal.md, docs/verification/w-own-site-4.txt
+tools/render-tools-setup.sh | only tests reach it, no program or command
+tools/result-lessons-dry-run.mjs | no program, test or command reaches it | also named in docs/verification/closed-loop-list.md, org/talk-channels.json
+tools/rival-gaps-seed.mjs | no program, test or command reaches it | also named in docs/verification/round2-site-a-files.txt
+tools/rule-hunt-words-find.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/rule-hunt/words.md, tools/words-whole-tools.json
+tools/rule-net.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/rule-hunt/pictures-films-3d-sound.md
+tools/rule-reach.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/closed-loop-list.md, docs/verification/review-org23-tools.txt and 1 more
+tools/run-costs.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in a paper in force: docs/standards/skill-matrix-costing.md, docs/standards/skill-matrix-operations-manager.md and 5 more
+tools/run-probe.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does)
+tools/scenes-3d.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in lab/w-gap-props/README.md, lab/w-gap-props/live-run.md
+tools/scenes-judge.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/closed-loop-list.md, docs/verification/w-pool.txt and 6 more
+tools/scheduler-scenario.mjs | only tests reach it, no program or command | also named in docs/link/scheduler.md, docs/plan/launch-readiness.md and 3 more
+tools/scheduler-tick.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/link/scheduler.md, docs/verification/closed-loop-list.md
+tools/scope-alert-run.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in tools/words-whole-tools.json
+tools/seat-sees-social-live.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/closed-loop-list.md, docs/verification/fix-green-2.txt and 3 more
+tools/seat-sees-website-live.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/closed-loop-list.md, org/gen-loop-skip.json and 2 more
+tools/shaders-beat.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/closed-loop-list.md, docs/verification/w-pool.txt and 6 more
+tools/sheets-seen.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/attachments/site-study-list.md, docs/briefs/lead-notes.md and 4 more
+tools/site-bar-check.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/attachments/audit-read/site-tools.txt, docs/briefs/site-v3.md and 8 more
+tools/site-basics.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/attachments/audit-read/site-tools.txt, docs/verification/audit-read/site-tools.txt and 1 more
+tools/site-build-run.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/attachments/audit-read/site-tools.txt, docs/briefs/lead-notes.md and 6 more
+tools/site-field-repair.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/attachments/audit-read/site-tools.txt, docs/verification/audit-read/site-tools.txt and 4 more
+tools/site-launch-scenario.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/attachments/audit-read/site-tools.txt, docs/verification/audit-read/site-tools.txt and 3 more
+tools/site-launch.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/attachments/audit-read/site-tools.txt, docs/plan/site-build.md and 1 more
+tools/site-provenance-kit.mjs | only tests reach it, no program or command | also named in docs/briefs/attachments/audit-read/site-tools.txt, docs/verification/audit-read/site-tools.txt
+tools/site-study-pass.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/attachments/site-study-list.md, docs/briefs/w-study-close.md and 2 more
+tools/site-visit.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/lead-notes.md, docs/briefs/w-clean-pool-cases.md and 6 more
+tools/social-3d-live.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/attachments/audit-read/social.txt, docs/verification/audit-read/social.txt and 4 more
+tools/social-briefing-ask.mjs | only tests reach it, no program or command | also named in docs/briefs/attachments/audit-read/social.txt, docs/briefs/w-ci-green.md and 10 more
+tools/social-briefing-check.mjs | only tests reach it, no program or command | also named in docs/briefs/attachments/audit-read/social.txt, docs/verification/audit-read/social.txt and 1 more
+tools/social-briefing-file.mjs | only tests reach it, no program or command | also named in docs/briefs/attachments/audit-read/social.txt, docs/verification/audit-read/social.txt
+tools/social-briefing-grade.mjs | only tests reach it, no program or command | also named in docs/briefs/attachments/audit-read/social.txt, docs/verification/audit-read/social.txt
+tools/social-briefing-prompts.mjs | only tests reach it, no program or command | also named in docs/briefs/attachments/audit-read/social.txt, docs/briefs/w-language-kit-search.md and 5 more
+tools/social-briefing-run.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/attachments/audit-read/social.txt, docs/verification/audit-read/social.txt and 1 more
+tools/social-calendar-dry-run.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/attachments/audit-read/social.txt, docs/verification/audit-read/social.txt and 2 more
+tools/social-calendar-shots.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/attachments/audit-read/social.txt, docs/verification/audit-read/social.txt and 1 more
+tools/social-design-live.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/attachments/audit-read/social.txt, docs/verification/audit-read/social.txt and 5 more
+tools/social-doors-live.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/attachments/audit-read/social.txt, docs/verification/audit-read/social.txt and 2 more
+tools/social-film-board.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/attachments/audit-read/social.txt, docs/briefs/w-guides-bind.md and 10 more
+tools/social-film-live.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/attachments/audit-read/social.txt, docs/briefs/fix-film-describe.md and 11 more
+tools/social-order-live.mjs | only tests reach it, no program or command | also named in docs/briefs/attachments/audit-read/social.txt, docs/verification/audit-read/social.txt and 5 more
+tools/social-order-open.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/attachments/audit-read/social.txt, docs/verification/audit-read/social.txt
+tools/social-order-rehearsal.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/attachments/audit-read/social.txt, docs/verification/audit-finish-social/rehearsal.txt and 2 more
+tools/social-order-scenario.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/attachments/audit-read/social.txt, docs/briefs/fix-integ-1.md and 6 more
+tools/social-people-live.mjs | no program, test or command reaches it | also named in docs/briefs/attachments/audit-read/social.txt, docs/plan/parity/social-static.md and 4 more
+tools/social-seat-live.mjs | no program, test or command reaches it | also named in docs/briefs/attachments/audit-read/social.txt, docs/verification/audit-read/social.txt and 1 more
+tools/social-study-agree.mjs | only tests reach it, no program or command | also named in docs/briefs/attachments/audit-read/social.txt, docs/verification/audit-read/social.txt and 1 more
+tools/social-study-bakeoff.mjs | only tests reach it, no program or command | also named in docs/briefs/attachments/audit-read/social.txt, docs/verification/audit-read/social.txt
+tools/social-study-collect.mjs | only tests reach it, no program or command | also named in docs/briefs/attachments/audit-read/social.txt, docs/verification/audit-read/social.txt and 3 more
+tools/social-study-ig.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/attachments/audit-read/social.txt, docs/verification/audit-read/social.txt and 2 more
+tools/social-study-probe.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/attachments/audit-read/social.txt, docs/verification/audit-read/social.txt and 3 more
+tools/social-study-read.mjs | only tests reach it, no program or command | also named in docs/briefs/attachments/audit-read/social.txt, docs/briefs/fix-path.md and 6 more
+tools/social-study-tt.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/attachments/audit-read/social.txt, docs/verification/audit-read/social.txt and 2 more
+tools/social-study.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/attachments/audit-read/social.txt, docs/verification/audit-read/social.txt and 5 more
+tools/social-video-live.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/attachments/audit-read/social.txt, docs/verification/audit-read/social.txt and 7 more
+tools/sound-library.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/w-sound-library.md, docs/plan/element-library.md and 3 more
+tools/step-tools.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/step-tools.md, org/knowledge-map.json and 1 more
+tools/strategy-statements.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/join-combines.md, docs/verification/join-services-clashes.md and 1 more
+tools/talk-row.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/ruled-consult-c.txt, tools/flag-loops.json
+tools/talk-table.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does)
+tools/template-art.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/closed-loop-list.md, docs/verification/w-pool.txt and 6 more
+tools/templates-beat.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/closed-loop-list.md, docs/verification/w-pool.txt and 4 more
+tools/test-ts.mjs | no program, test or command reaches it | also named in docs/verification/review-org23.txt
+tools/texture-pack.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/w-texture-pack.md, lab/w-texture-pack/README.md and 1 more
+tools/usage-report.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/audit-tools-core-b.txt, docs/verification/w-pool.txt and 4 more
+tools/verdict-void-rows.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in lab/w-void-verdicts/README.md, lab/w-void-verdicts/movers-after.txt and 2 more
+tools/video-acting-proof.mjs | no program, test or command reaches it | also named in org/gen-loop-skip.json
+tools/viewed-answers.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/review-pack-gates.txt
+tools/visual-probe.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/briefs/w-motion-phone-judge.md, lab/w-capture-fixes/live-run.txt and 5 more
+tools/visual-recapture.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in tools/words-whole-tools.json
+tools/w-e2-scenario.mjs | only tests reach it, no program or command | also named in docs/plan/launch-readiness.md
+tools/w-e3-scenario.fixture.mjs | no program, test or command reaches it | also named in docs/link/scheduler.md
+tools/w-makers-live.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/flow-map/flow.json, lab/w-site-mubinflow/engine-run3/engine-run3.txt and 3 more
+tools/walk-live.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/proofs/order-pictures/public-recording/run.md, docs/proofs/order-pictures/store/run.md and 1 more
+tools/walkthrough.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in packages/motion-html/README.md
+tools/watermark.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/flow-map/flow.json, lab/visual-flow/README.md and 3 more
+tools/web-adapters-proof.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/review-reach-mm.txt, docs/verification/round2-site-a-files.txt and 1 more
+tools/web-ban-fit-live.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/gap-ban-fit-a.txt, docs/verification/round2-site-a-files.txt and 1 more
+tools/web-blocks-live.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/round2-site-a-files.txt, tools/fixtures/browser-starts.json and 1 more
+tools/web-blocks-probe.mjs | only tests reach it, no program or command | also named in docs/verification/round2-site-a-files.txt, docs/verification/w-capc-wire.txt
+tools/web-orders-live.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/flow-map/flow.json, docs/verification/closed-loop-list.md and 5 more
+tools/web-reach-bake-live.mjs | only tests reach it, no program or command; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/flow-map/flow.json, docs/verification/bake-exports.txt and 7 more
+tools/web-rebuild-lab.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/verification/round2-site-a-files.txt, docs/verification/w-web-fix-site.txt
+tools/website-tick.mjs | no program, test or command reaches it; has a command line, so a person may start it by hand (no script or CI does) | also named in docs/flow-map/flow.json, docs/plan/launch-readiness.md and 1 more
+## tools/app-judge
+tools/app-judge/lighthouse.mjs | no program, test or command reaches it | also named in lab/w-site-build/pages-lighthouse.mjs, tools/fixtures/browser-starts.json
+tools/app-judge/packet.mjs | only tests reach it, no program or command
+tools/app-judge/tokens.mjs | only tests reach it, no program or command | also named in a paper in force: docs/standards/app-design.md, lab/cap-a11y/tools/forced.mjs and 1 more

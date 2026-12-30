@@ -1,4 +1,4 @@
-# dependencies: 40
+# dependencies: 41
 # path | why it is useless | what was searched | size
 ## apps/web
 apps/web/package.json#@payroll/marketing-domain-connect | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
@@ -59,6 +59,8 @@ packages/site-check/package.json#tsx | dependency that no file of this package i
 packages/site-runtime/package.json#@webgpu/types | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
 ## packages/site-shaders
 packages/site-shaders/package.json#react-dom | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
+## packages/site-workspace/starters
+packages/site-workspace/starters/spatial-starter/package.json#typescript | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
 ## packages/vectorise
 packages/vectorise/package.json#tsx | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
 ## packages/viewer-av
