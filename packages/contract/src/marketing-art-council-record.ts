@@ -44,7 +44,8 @@ const Draft = z.strictObject({
 });
 
 const Timing = marketingSection({
-  seconds: z.number().min(1).max(MARKETING_COUNCIL_LIMIT_SECONDS),
+  // no time limit on a council (5dp): a longer run is recorded as it was
+  seconds: z.number().min(1),
   targetSeconds: z.literal(MARKETING_COUNCIL_TARGET_SECONDS),
   limitSeconds: z.literal(MARKETING_COUNCIL_LIMIT_SECONDS),
   thirdVendor: z.enum(["different-vendor", "another-model-same-vendor"]),

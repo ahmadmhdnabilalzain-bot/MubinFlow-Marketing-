@@ -9,8 +9,8 @@ vi.mock("next-intl/server", () => ({ getLocale: async () => "en",
   getTranslations: async (ns: string) => Object.assign(
     (k: string) => `${ns}.${k}`, { has: () => true }) }));
 vi.mock("../src/components/client/word-guard", () => ({
-  WordGuard: (p: { kind: string; children: React.ReactNode }) =>
-    <div data-guard={p.kind}>{p.children}</div> }));
+  WordGuard: (p: { children: React.ReactNode }) =>
+    <div data-guard="words">{p.children}</div> }));
 vi.mock("../src/app/client/job/[job]/actions", () => ({
   askChange: async () => undefined, saveHosting: async () => undefined,
   checkConnected: async () => undefined, sceneSay: async () => undefined,
@@ -62,7 +62,8 @@ describe("words for the team", () => {
     const v = { rounds: [] };
     const out = await html(await JobChanges({ v: v as never, job: "J",
       client: "c" } as never));
-    expect(out).toContain('data-guard="chat"');
+    // the one guard is the 100,000 abuse guard (5dp)
+    expect(out).toContain('data-guard="words"');
   });
   it("holds no scene message back: a chat takes any length", async () => {
     const { JobScene } = await import(

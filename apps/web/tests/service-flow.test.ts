@@ -44,8 +44,12 @@ const NEEDS = [{ id: "offer", what: "What is sold", step: "concept",
 const floorOf = (service: MarketingIntakeService) => {
   const f = MARKETING_INTAKE_FIELDS[service];
   const site = service === "search-optimisation" ? "example.ae" : "none";
-  return allOf(service, [...f.required, ...f.optional].includes("site")
-    ? [{ field: "site", value: site }] : []);
+  const all = [...f.required, ...f.optional];
+  // the search order is started in the language the client named (5bf)
+  return allOf(service, [
+    ...(all.includes("site") ? [{ field: "site", value: site }] : []),
+    ...(all.includes("language")
+      ? [{ field: "language", value: "English" }] : [])]);
 };
 const peopleFor = (service: MarketingIntakeService): ChatPeople => {
   let n = 0;

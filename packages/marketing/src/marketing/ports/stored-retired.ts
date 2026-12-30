@@ -62,7 +62,7 @@ function seated(v: unknown): unknown {
 
 /** Takes out the list entry that `path` leads to; false when the
  * value is part of what the record is. */
-function cut(root: unknown, path: Path): boolean {
+function takeOut(root: unknown, path: Path): boolean {
   for (let i = path.length - 1; i >= 0; i--) {
     const of = path.slice(0, i).reduce<unknown>(
       (v, k) => (v as Held)[k], root);
@@ -144,7 +144,7 @@ export function marketingReadRetired(collection: string,
       return removed(at.reduce<unknown>(
         (v, k) => (v as Held | undefined)?.[k], now), at);
     }).find((p) => p !== null);
-    if (!hit || !cut(now, hit)) break;
+    if (!hit || !takeOut(now, hit)) break;
   }
   return { hidden: true };
 }

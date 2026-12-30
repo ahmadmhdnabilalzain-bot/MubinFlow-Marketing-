@@ -220,6 +220,8 @@ export const NO_WORK: Record<string, string> = {
     "the client's own accounts and settings",
   "apps/web/src/app/client/connect/tiktok-ads-account/page.tsx":
     "the client's own accounts and settings",
+  "apps/web/src/app/client/connect/posting/return/route.ts":
+    "the client's own accounts and settings",
   "apps/web/src/app/client/connect/tiktok-ads-account/return/route.ts":
     "the client's own accounts and settings",
   "apps/web/src/app/client/connect/zernio/return/route.ts":
