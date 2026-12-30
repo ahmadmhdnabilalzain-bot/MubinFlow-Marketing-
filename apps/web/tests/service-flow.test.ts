@@ -1,7 +1,5 @@
 import { MARKETING_NO_LIST_SHOWN }
   from "@payroll/marketing/marketing";
-import { holding }
-  from "../../../packages/marketing/tests/marketing/services/intake-chat-kit";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import {
   MARKETING_INTAKE_FIELDS, MARKETING_SIGNUP_SERVICES,
@@ -18,7 +16,7 @@ import { SERVICE_HOOKS, startServiceOrder } from
   "../src/server/service-hooks";
 import { SERVICE_CHATS } from "../src/lib/service-chats";
 import { CLIENT, jobWorld } from "./job-world";
-import { allOf, opening, yesReviewer, STORY } from
+import { allOf, holding, opening, yesReviewer, STORY } from
   "../../../packages/marketing/tests/marketing/services/intake-chat-kit";
 import { DIFFERENCE, POSITIONING } from "./positioning-fixture";
 
@@ -44,43 +42,21 @@ const NEEDS = [{ id: "offer", what: "What is sold", step: "concept",
   why: "the page says it", without: "it is guessed", must: true,
   way: "known" as const, status: "met" as const }];
 const floorOf = (service: MarketingIntakeService) => {
-<<<<<<< HEAD
   const f = MARKETING_INTAKE_FIELDS[service];
-  return [...f.required, ...f.optional].map((field) => ({ field,
-    value: field === "site" ? (service === "search-optimisation"
-      ? "example.ae" : "none")
-      : field === "language" ? "English"
-      : field === "notReady" ? "nothing" : `answer for ${field}` }));
-||||||| merged common ancestors
-  const f = MARKETING_INTAKE_FIELDS[service];
-  return [...f.required, ...f.optional].map((field) => ({ field,
-    value: field === "site" ? "none"
-      : field === "notReady" ? "nothing" : `answer for ${field}` }));
-=======
-  return allOf(service, [{ field: "site", value: "none" }]
-    .filter(() => MARKETING_INTAKE_FIELDS[service].site));
->>>>>>> origin/claude/w-fourth-join
+  const site = service === "search-optimisation" ? "example.ae" : "none";
+  return allOf(service, [...f.required, ...f.optional].includes("site")
+    ? [{ field: "site", value: site }] : []);
 };
 const peopleFor = (service: MarketingIntakeService): ChatPeople => {
   let n = 0;
-<<<<<<< HEAD
-  return { reviewer: (async () => ({ enough: true, gaps: [] })) as
-    MarketingIntakeReviewer,
-  agent: holding((async () => n++ < 1 ? { say: "Tell me about it." }
-||||||| merged common ancestors
-  return { reviewer: (async () => ({ enough: true, gaps: [] })) as
-    MarketingIntakeReviewer,
-  agent: (async () => n++ < 1 ? { say: "Tell me about it." }
-=======
   return { reviewer: yesReviewer,
-  agent: opening(async () => n++ < 1 ? { say: "Tell me about it." }
->>>>>>> origin/claude/w-fourth-join
+  agent: holding(opening(async () => n++ < 1 ? { say: "Tell me about it." }
     : { say: `Send this? ${DIFFERENCE}. We deliver: Your ${service}, `
       + "as agreed.", positioning: POSITIONING,
       ready: true, floor: floorOf(service), needs: NEEDS,
       brief: [{ heading: "Business", text: "A home bakery in Dubai." }],
       brandSource: { kind: "none" }, ...GUARD(service) }) as
-    MarketingIntakeAgent) };
+    MarketingIntakeAgent)) };
 };
 
 describe("sign-up takes each of the five services", () => {
@@ -175,17 +151,9 @@ describe("the signed intake starts the order machine (5di)", () => {
       const st = await chatAct(ports, p, { kind: "start",
         client: CLIENT, order: job!.order ?? "o", service: s });
       const rp = await chatAct(ports, p, { kind: "reply",
-<<<<<<< HEAD
-        client: CLIENT, text: "all, I like example.com", service: s });
-      const cf = await chatAct(ports, p, { kind: "confirm", ...shownNone,
-||||||| merged common ancestors
-        client: CLIENT, text: "all, I like example.com", service: s });
-      const cf = await chatAct(ports, p, { kind: "confirm",
-=======
         client: CLIENT, service: s,
         text: `all, I like example.com. ${STORY}` });
-      const cf = await chatAct(ports, p, { kind: "confirm",
->>>>>>> origin/claude/w-fourth-join
+      const cf = await chatAct(ports, p, { kind: "confirm", ...shownNone,
         client: CLIENT, text: "Confirmed", service: s });
       expect([st.ok, rp.ok, cf.ok], JSON.stringify([st, rp, cf]))
         .toEqual([true, true, true]);

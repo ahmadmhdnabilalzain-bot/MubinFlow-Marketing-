@@ -69,16 +69,9 @@ const jobEnv = (ports: object) => ({ records: records(),
   settings: SERVICE_DEFAULTS, owner: "t", ports,
   host: { run: {}, ports: {
     notify: { put: async () => ({ ok: true }) },
-<<<<<<< HEAD
-    store: { list: async () => ({ ok: true, records: [] }),
-      get: async () => ({ ok: false }),
-||||||| merged common ancestors
-    store: { get: async () => ({ ok: false }),
-=======
     store: { get: async () => ({ ok: false }),
       list: async () => ({ ok: true, records: [] }),
       transaction: async () => ({ ok: false, code: "not-found" }),
->>>>>>> origin/claude/w-fourth-join
       acquireRunLease: async () => ({ ok: true }),
       releaseRunLease: async () => ({ ok: true }) } } } }) as never;
 /** The client's messages go out, as the sending job does: silence is

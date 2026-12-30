@@ -23,16 +23,10 @@ beforeAll(async () => {
 }, 120_000);
 afterAll(async () => { await w?.kit.close(); });
 
-<<<<<<< HEAD
-const say = { concept: "idea-3", comments: "The light and the colours",
-  print: shownPrint("idea-3") };
-||||||| merged common ancestors
-const say = { concept: "idea-3", comments: "The light and the colours" };
-=======
 // ninety thousand characters: kept whole with the pick
 const long = "The light and the colours. ".repeat(3_400).trim();
-const say = { concept: "idea-3", comments: long };
->>>>>>> origin/claude/w-fourth-join
+const say = { concept: "idea-3", comments: long,
+  print: shownPrint("idea-3") };
 
 describe("no concept before payment (LEDGER 4re)", () => {
   it("shows none, serves none and takes no pick while unpaid", async () => {

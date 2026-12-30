@@ -67,16 +67,8 @@ async function seedOne(kit: HostKit, job: string, a: string, i: number) {
 }
 
 /** The client confirms the brief: the signed client-brief with the
-<<<<<<< HEAD
  * client's own approval is put on the job (LEDGER 4re), and with it the
  * full intake list the payment door reads (5dp). */
-||||||| merged common ancestors
- * client's own approval is put on the job (LEDGER 4re). */
-export const seedBrief = (kit: HostKit, job: string) =>
-  seedOne(kit, job, "client-brief", 0);
-=======
- * client's own approval is put on the job (LEDGER 4re). */
->>>>>>> origin/claude/w-fourth-join
 export async function seedBrief(kit: HostKit, job: string,
   order: string) {
   await seedOne(kit, job, "client-brief", 0);
@@ -103,16 +95,10 @@ export const TEST_PRICE = "2500.00";
  * is set (LEDGER 4re, 4qq). With `list: true` the order's intake list is
  * filed too, one answer short while the brief is unconfirmed (5dp). */
 export async function jobWorld(o: { brief?: boolean;
-<<<<<<< HEAD
   price?: boolean; list?: boolean;
   /** Only what can really exist before payment: no work, no
    * document (LEDGER 5dw). */
   before?: boolean } = {}) {
-||||||| merged common ancestors
-  price?: boolean } = {}) {
-=======
-  price?: boolean; list?: boolean } = {}) {
->>>>>>> origin/claude/w-fourth-join
   process.env["MARKETING_SIGNUP_DEMO_TIERS"] = "1";
   const folder = mkdtempSync(path.join(tmpdir(), "web-delivery-"));
   mkdirSync(folder, { recursive: true });
@@ -151,13 +137,7 @@ export async function jobWorld(o: { brief?: boolean;
   // the pick opened the job, named by the order (LEDGER 4lm step 1)
   if (!chosen.job) throw new Error("the pick opened no job");
   const j = { job: { number: chosen.job } };
-<<<<<<< HEAD
   if (!o.before) await seedNeeds(kit, j.job.number, o.brief !== false);
-||||||| merged common ancestors
-  await seedNeeds(kit, j.job.number, o.brief !== false);
-=======
-  await seedNeeds(kit, j.job.number, o.brief !== false);
->>>>>>> origin/claude/w-fourth-join
   if (o.list) {
     await giveList(kit.ports.store, CLIENT, orderId, "website",
       o.brief === false ? ["goal"] : []);

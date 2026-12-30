@@ -23,14 +23,7 @@ describe("an order the checkout refuses", () => {
       const t = await truth();
       expect(t.payable).toBe(false);
       expect(t.step?.href ?? null).toBeNull();
-<<<<<<< HEAD
-      const need = await payNeed(w.owner, CLIENT, w.orderId);
-||||||| merged common ancestors
-      const need = await payNeed(w.owner, CLIENT, w.orderId);
-      expect(need?.code).toBe("brief-not-confirmed");
-=======
       const need = await payNeed(CLIENT, w.orderId);
->>>>>>> origin/claude/w-fourth-join
       expect(need?.code).toBe("list-not-complete");
       expect(need?.href).toMatch(/^\/client\/(brief|chat)/);
       const job = await jobOf(w.owner, CLIENT, w.job);
