@@ -45,7 +45,7 @@ const FULL_AR: SlideCopy = {
       }
     });
 
-    it("the four extra shapes are the ones the networks need", () => {
+    it("the three extra shapes are the ones the networks need", () => {
       expect(EXTRA.sort()).toEqual(["1.91:1", "16:9", "4:3"]);
     });
 
