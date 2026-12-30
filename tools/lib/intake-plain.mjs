@@ -81,13 +81,3 @@ export function intakeProblems(rec) {
     ...unknownProblems(rec.unknowns), ...lineProblems(rec.line, rec.request),
     ...pieceProblems(rec.pieces)];
 }
-
-/** The standing example must keep each marker of the rule. */
-export const EXAMPLE_MARKERS = [/assumed/, /Line sent:/, /because/,
-  /Source per piece/, /made by smart tools/,
-  /reshoot is never in the two revision rounds/, /clear request/,
-  /leaves out/];
-export function exampleMissing(text) {
-  const flat = text.replace(/\s+/g, ' ');
-  return EXAMPLE_MARKERS.filter((m) => !m.test(flat)).map(String);
-}

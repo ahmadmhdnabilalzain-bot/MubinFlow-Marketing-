@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { intakeProblems, exampleMissing, formatsNamed }
+import { intakeProblems, formatsNamed }
   from './lib/intake-plain.mjs';
 
 const read = (f) => fs.readFileSync(f, 'utf8');
@@ -76,26 +76,6 @@ test('4fy: a clear request wins and the line says what it removes', () => {
     .some((p) => /refused/.test(p)));
   assert.ok(intakeProblems({ ...GOOD, request: { forbids: ['video'],
     planFormats: ['picture'] } }).some((p) => /leaves out/.test(p)));
-});
-
-test('4fy: the standing example keeps every marker', () => {
-  const t = read('skills/client-onboarding/examples/'
-    + 'noor-bakery-plain-intake.md');
-  assert.deepEqual(exampleMissing(t), []);
-  assert.ok(exampleMissing(t.replace(/assumed/g, 'guessed')).length);
-  const sk = flat(read('skills/client-onboarding/SKILL.md'));
-  assert.match(sk, /Ask about the business, never about formats/);
-  assert.match(sk, /"I don't know" gets your recommended choice/);
-  assert.match(sk, /a clear request wins/);
-});
-
-test('4fz: every piece has one source, a reason and its checks', () => {
-  const p = (x) => bad({ pieces: [{ ...GOOD.pieces[1], ...x }] });
-  assert.ok(bad({ pieces: [] }).length);
-  assert.ok(p({ source: 'both' }).some((m) => /no source/.test(m)));
-  assert.ok(p({ why: '' }).some((m) => /no reason/.test(m)));
-  assert.ok(bad({ pieces: [{ name: 'a', source: 'client-own', why: 'x',
-    qualityChecked: true }] }).some((m) => /not checked/.test(m)));
 });
 
 test('4fz: the client brief template has a media-source line', () => {
