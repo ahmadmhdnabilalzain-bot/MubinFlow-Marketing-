@@ -13,14 +13,18 @@ export type Asked = "slots" | "posts";
 export async function socialStandIns(asked: Asked = "slots") {
   const { dryAgents } = await import(
     "../../tools/lib/social-calendar-dry-agents.mjs") as { dryAgents:
-    () => { agents: { write: Write } } };
+    () => { agents: object } };
   const { standIns } = await import(
     "../../tools/lib/social-rehearsal-standins.mjs") as { standIns:
     () => { designer: unknown; motion: unknown; film: unknown;
       describe: unknown } };
-  const { write } = dryAgents().agents;
+  const { write, videoBrief, briefSeat } = dryAgents().agents as
+    { write: Write; videoBrief: unknown; briefSeat: unknown };
   const fakes = standIns();
   const agents = {
+    // no film without its signed video-brief: the two seats that write
+    // and read it stand in like the rest
+    videoBrief, briefSeat,
     write: (async (b, days, p, c, n, forms) => (await write(b, days, p, c,
       n, asked === "slots" ? forms : [])).map((x) => ({ ...x,
       // the client's own accounts; the writer is told to add hashtags

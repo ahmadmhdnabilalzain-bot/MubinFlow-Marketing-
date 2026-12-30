@@ -21,7 +21,7 @@ describe("an address that is not their website", () => {
     ["website", "site", "instagram.com/demo.cakes"],
     ["organic-social", "site", "none, only instagram.com/demo.cakes"],
     ["search-optimisation", "site", "none, e-mail owner@demo.ae"],
-    ["paid", "site", "none yet, we will buy demo.ae"],
+    ["paid-social", "site", "none yet, we will buy demo.ae"],
     ["logo-identity", "website", "demo.ae, not live yet"],
   ])("%s keeps the stories after %s = %s", (service, field, value) => {
     expect(asksStory(service, field, value)).toBe(true);

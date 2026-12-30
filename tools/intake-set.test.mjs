@@ -5,8 +5,7 @@ import assert from 'node:assert/strict';
 import { intakeSet, requiredFields } from './lib/intake-set.mjs';
 
 const SERVICES = ['website', 'logo-identity', 'organic-social',
-  'search-optimisation', 'paid', 'paid-social', 'paid-search',
-  'search-keywords'];
+  'search-optimisation', 'paid-social'];
 
 test('the shared company lines are required at the door', () => {
   for (const s of SERVICES) {

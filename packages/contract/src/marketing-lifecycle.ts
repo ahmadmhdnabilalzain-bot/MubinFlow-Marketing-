@@ -365,9 +365,8 @@ export const MARKETING_LIFECYCLE = {
       },
     ],
     cadence: "once",
-    clientApproval: "always",
-    release: true,
-    releasedBy: "client",
+    clientApproval: "none",
+    release: false,
     feeds: [],
   },
   "win-plan": {
@@ -968,11 +967,6 @@ export const MARKETING_LIFECYCLE = {
       { artifact: "creative-brief", status: "draft" },
       { artifact: "creative-direction", status: "signed-off" },
       { artifact: "brand-guidelines", status: "signed-off" },
-      {
-        artifact: "agency-recommendation",
-        status: "signed-off",
-        clientApproved: true,
-      },
     ],
     needsWhen: [
       {
@@ -1061,14 +1055,7 @@ export const MARKETING_LIFECYCLE = {
   },
   "rough-cut": {
     stage: "production",
-    needs: [
-      { artifact: "production-plan", status: "signed-off" },
-      {
-        artifact: "agency-recommendation",
-        status: "signed-off",
-        clientApproved: true,
-      },
-    ],
+    needs: [{ artifact: "production-plan", status: "signed-off" }],
     needsWhen: [
       {
         artifact: "generation-plan",
@@ -1334,11 +1321,6 @@ export const MARKETING_LIFECYCLE = {
     needs: [
       { artifact: "client-brief", status: "signed-off" },
       { artifact: "access-checklist", status: "signed-off" },
-      {
-        artifact: "agency-recommendation",
-        status: "signed-off",
-        clientApproved: true,
-      },
     ],
     needsV2: [
       {

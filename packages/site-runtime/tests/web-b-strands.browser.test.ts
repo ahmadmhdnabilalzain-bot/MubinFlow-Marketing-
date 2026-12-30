@@ -82,6 +82,11 @@ describe("a strand field on a surface", () => {
     const a = await shot("field-1-pointer-mid.png");
     await page.mouse.move(b0.x + 520, b0.y + 240, { steps: 16 });
     const b = await shot("field-2-pointer-after.png");
+    // the strands answer over frames: a slow machine has drawn few so far
+    const drawn = await frames();
+    await page.waitForFunction((n) =>
+      (window as never as { __st: { frames: () => number } }).__st.frames()
+        > n, drawn + 20);
     const after = await call<number>("tipSum");
     proof["pointer"] = { before, after, aBytes: a.length, bBytes: b.length,
       differ: !a.equals(b), frames: await frames() };

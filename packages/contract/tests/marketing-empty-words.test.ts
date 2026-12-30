@@ -23,8 +23,8 @@ test.each([".", "?!", "— —", "none", "It names no offer.",
   });
 
 test.each(["make it pop", "better"])(
-  "leaves the meaning of %s to the maker", (becomes) => {
-    expect(refusedAt(becomes)).toEqual([]);
+  "refuses the bare wish %s", (becomes) => {
+    expect(refusedAt(becomes)).toEqual(["becomes"]);
   });
 
 test.each(["a fresh photo of the loaf", "nothing: remove the line",

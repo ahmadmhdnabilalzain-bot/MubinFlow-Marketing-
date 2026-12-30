@@ -2,6 +2,7 @@
 // a plain held row and is not put to the client, and the rest of the
 // order goes on to running. A report arriving later brings it in.
 import { describe, expect, it } from "vitest";
+import { noAnswer } from "../../../tools/lib/seat-silence.mjs";
 import { adActRefusal } from "../src/ads-act-gate";
 import { adShown, moneyShown } from "../src/ads-mark";
 import { preflightMaker } from "../src/ads-preflight";
@@ -18,11 +19,12 @@ type State = { step: string; plan: { id: string; totalAed: number };
     creative: { waiting?: string } }> };
 
 function world() {
-  const r = rig(), lift = { on: false }, seen: string[] = [];
+  const r = rig(), lift = { on: false, mute: false }, seen: string[] = [];
   const signer = { ...yesSigner,
     report: async () => lift.on
       ? { note: "REPORT", bytes: new Uint8Array([1]) } : { waits: HELD },
     read: () => async (q: { files?: readonly { note?: unknown }[] }) => {
+      if (lift.mute) throw noAnswer("the reader gave no answer");
       seen.push(...(q.files ?? []).map((f) => String(f.note)));
       return clear(); } };
   const make = preflightMaker(r.e, async (_c, _o, plan) =>
@@ -58,6 +60,23 @@ function world() {
 }
 
 describe("a film ad with no report", () => {
+  it("a silent signer spends no try: asked until it answers",
+    async () => {
+      const w = world();
+      await w.toRunning();
+      Object.assign(w.lift, { on: true, mute: true });
+      // far more runs than a refused ad is tried
+      for (let h = 4; h < 100; h += 1) await w.r.tick(at(h));
+      expect((await w.state()).held["cr-tiktok"]?.[0])
+        .toContain("no answer");
+      expect(await w.matter()).toMatchObject({ kind: "ads-held" });
+      w.lift.mute = false;
+      for (let h = 100; h < 110; h += 1) await w.r.tick(at(h));
+      const s = await w.state();
+      expect(s.held["cr-tiktok"]).toBeUndefined();
+      expect(s.creatives["cr-tiktok"]!.creative.waiting).toBeUndefined();
+    });
+
   it("waits alone; the other ad runs and the order is running",
     async () => {
       const w = world();

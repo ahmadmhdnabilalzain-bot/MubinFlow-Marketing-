@@ -225,7 +225,7 @@ export async function walkBrief(w: World, client: string,
     maySpend: spendGates(ports.store, w.h.time.ms).walk },
   { only: ["client-brief"], retries: 0, parallel: 1 });
   const done = await o.runClient({ client,
-    period: `${w.h.time.iso().slice(0, 10)}-1d` });
+    period: `${w.h.time.day()}-1d` });
   if (!done.ok) throw new Error(done.message);
   return { walk: done.walk, problems, seen };
 }
@@ -235,7 +235,7 @@ export async function clientYes(w: World, client: string,
   version: number) {
   const r = await w.h.ports.store.transaction(client, (s) =>
     marketingApproveDocument(s, { client, artifact: "client-brief",
-      version, today: w.h.time.iso().slice(0, 10), proof: "typed yes",
+      version, today: w.h.time.day(), proof: "typed yes",
       signer: { userId: "u-1", name: "Noor", role: "client-owner" } }));
   if (!r.ok) throw new Error(r.message);
 }

@@ -9,7 +9,8 @@ import {
 } from "@payroll/marketing/marketing";
 import type { Book, Order } from "./book";
 import {
-  atJobPrice, BUSINESS_NAME_MAX, normalMobile, serviceOf, slug,
+  atJobPrice, BUSINESS_NAME_MAX, normalMobile, serviceDraft, serviceOf,
+  slug,
 } from "./flow-parts";
 import type { EmailProof } from "./email-proof";
 import type { Supplier } from "./invoice";
@@ -17,7 +18,7 @@ import { buildOrder } from "./order";
 import { settleFree, startPaid, stillOwed } from "./settle-free";
 import { type ListMissing, tierServices } from "./list-door";
 import { changedOrder, replaceOrder, unclaim } from "./replace";
-import { marketingPayAsk } from "./pay-ask";
+import { marketingPayAsk, priceNow } from "./pay-ask";
 import { keyed, openPages, pageKey } from "./held";
 import { closePages } from "./close-page";
 import { stampPackage } from "./package";
@@ -25,7 +26,7 @@ import {
   isMonthly, periodOfChoice, uaeDay, type PeriodChoice,
 } from "./period";
 import {
-  MARKETING_PRICE_TABLE, marketingPriceOf, priceKeyOf, type PriceTable,
+  MARKETING_PRICE_TABLE, type PriceTable,
 } from "./prices";
 import type { PayPort } from "./pay";
 import { refuse, type R } from "./result";
@@ -210,21 +211,17 @@ export function createFlow(d: FlowDeps) {
       if (!(await d.book.account(client))) {
         return refuse("no-client", "No such client.");
       }
-      const t = (await d.tiers.of(client)).find((x) => x.tier === tier);
+      // a named service needs no study and no recommendation (5dw): it
+      // is one line at its own price, 0 until that price is known
+      const t = picked ? undefined
+        : (await d.tiers.of(client)).find((x) => x.tier === tier);
       const services = t && await d.tiers.prices(client,
         marketingPeriodKey(period), t);
-      const tiered = t && services
-        && buildOrder({ ...t, services }, period.days);
-      if (!tiered) return refuse("bad-tier",
+      const draft = picked ? serviceDraft(tier, picked,
+        priceNow(d.prices, picked))
+        : t && services && buildOrder({ ...t, services }, period.days);
+      if (!draft) return refuse("bad-tier",
         "That tier cannot be ordered.");
-      // a job is for its own price at every step, never the tier's
-      // lines (a content order is priced by its package, later)
-      const jobKey = priceKeyOf({ service: picked });
-      const jobNet = jobKey
-        && marketingPriceOf(d.prices ?? MARKETING_PRICE_TABLE, jobKey);
-      const draft = picked && jobNet
-        ? atJobPrice({ ...tiered, service: picked } as Order, jobNet)
-        : tiered;
       const id = marketingPeriodOrderId(client, period);
       const had = await d.book.order(client, id);
       if (had?.state === "paid" || had?.held) {
@@ -282,8 +279,9 @@ export function createFlow(d: FlowDeps) {
         throw e;
       });
       await d.opened?.(client, order);
-      // nothing starts while something of the client's is owed
-      const free = order.grossFils === 0
+      // nothing starts while something of the client's is owed; an
+      // order of a named service opens at payment, never here
+      const free = !picked && order.grossFils === 0
         && !(await stillOwed(d, order));
       if (free) await openFree(client, id);
       // the pick opens the matching job, named by this order (4lm)

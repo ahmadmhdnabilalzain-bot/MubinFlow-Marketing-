@@ -20,6 +20,7 @@ import { marketingPaidGate } from "./orchestrator-paid-gate";
 import {
   marketingIsSeatRelease, marketingSeatReleases,
 } from "./orchestrator-seat-release";
+import { marketingBriefYesGiven } from "./orchestrator-brief-yes";
 import { marketingConsultSteps } from "./orchestrator-consult";
 import { marketingAlarmTask, marketingFigureSteps }
   from "./orchestrator-figures";
@@ -136,6 +137,9 @@ async function loop(e: MarketingWalkEnv, client: string, period: string,
       if (only !== undefined) w.left = s.steps.filter((x) => !inside(x));
       w.waiting = s.steps.filter((x) => !isAgent(x)
         && !marketingIsSeatRelease(x) && inside(x));
+      // the client's yes in the chat stands on the brief: nothing more
+      // of theirs is waited for
+      if (await marketingBriefYesGiven(ports, v.view) > 0) continue;
       // a release the document's own seat makes is made by the walk
       const sr = await marketingSeatReleases(ports,
         v.view, s.steps.filter(marketingIsSeatRelease));

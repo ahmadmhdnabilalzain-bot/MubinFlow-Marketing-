@@ -304,7 +304,7 @@
      "what": "Who writes and checks Arabic", "usedBy": ["all/project-plan"],
      "readFrom": [], "inHand": "A name for each", "answer": "fact",
      "ownYes": true, "notNeeded": "Arabic is not chosen",
-     "skipIf": {"line": "language", "lacks": ["arabic", "\u0639\u0631\u0628"]}
+     "skipIf": {"line": "language", "lacks": ["arabic"]}
     },
     {
      "id": "dateAgreed", "field": "dateAgreed", "required": true,
