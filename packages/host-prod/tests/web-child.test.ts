@@ -9,9 +9,10 @@ const sleep = (ms: number) => new Promise((done) => setTimeout(done, ms));
 const alive = (pid: number) => {
   try { process.kill(pid, 0); } catch { return false; }
   // a dead process nobody has collected yet is dead
-  const stat = `/proc/${pid}/stat`;
-  return !fs.existsSync(stat)
-    || !/\) Z /.test(fs.readFileSync(stat, "utf8"));
+  if (!fs.existsSync("/proc/self/stat")) return true;
+  try {
+    return !/\) Z /.test(fs.readFileSync(`/proc/${pid}/stat`, "utf8"));
+  } catch { return false; } // collected since the look above
 };
 
 test("a crash of the host ends its web child, non-zero", async () => {
