@@ -64,7 +64,7 @@ export function heldKeptFilm(dir, job, id) {
   if (!lost.error) return null;
   const rows = openRows(path.join(dir, 'order.json'), job)
     .filter((r) => r.matter === matter)
-    .map(({ order, why, at, clock }) => ({ order, matter, why, at,
+    .map(({ order, why, at, clock, to }) => ({ order, matter, why, at, to,
       ...(clock && { clock }) }));
   return { ...lost, rows };
 }

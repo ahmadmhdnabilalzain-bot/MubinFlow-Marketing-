@@ -11,7 +11,7 @@ const { rig, stub, act } = await import(
 
 const WHY = 'unreadable: the kept film file /x/p1-voice-cast.json';
 const row = { order: 'J-1', matter: 'social-kept:p1', why: WHY,
-  at: '2026-12-21T08:00:00Z', clock: true };
+  at: '2026-12-21T08:00:00Z', clock: true, to: 'account-manager' };
 
 async function world() {
   const s = stub({}, { count: 1 });

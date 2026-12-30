@@ -32,7 +32,7 @@ const held = (rows) => ({ ok: false, code: 'held', message: rows[0].why,
       ...(talk && { talk }), ...(makes && { makes }),
       ...(gone && { gone }),
       ...(handUp && { handUp }),
-      ...(to === 'operations-manager' && { to }) })) });
+      to })) });
 
 /** `run`'s result, with what the flow said of it. A row still open holds
  * the run, whenever it was filed, so a restart loses none. */
