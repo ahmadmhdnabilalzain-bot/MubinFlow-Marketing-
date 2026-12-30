@@ -13,7 +13,8 @@ import type { Locale } from "../../i18n/config";
 export type ThreadLabels = { kind: Record<string, string>;
   /** The words of the link that opens a post waiting for the client. */
   open: string;
-  from: Record<string, string>; fresh: string; download: string;
+  from: Record<string, string>; fresh: string;
+  download: Record<"website" | "files", string>;
   meta: (name: string, size: string) => string;
   job: (job: string) => string };
 
@@ -66,7 +67,7 @@ function Notice({ e, lang, t }: { e: ThreadEntry; lang: Locale;
           <Button asChild variant="secondary" block>
             <a href={withBase(d.url)} download data-testid="download">
               <Download size={18} aria-hidden className="app-dir" />
-              {t.download}</a></Button>
+              {t.download[d.of]}</a></Button>
           <p className="app-t-caption" dir="auto">
             <bdi>{t.meta(d.name, sizeOf(lang, d.bytes))}</bdi>
           </p></div> : null}

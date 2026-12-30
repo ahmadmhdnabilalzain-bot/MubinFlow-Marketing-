@@ -807,7 +807,7 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "e9a18b02c97b82ae",
+   "d9d5caa049fa1dc0",
    "rules",
    340935
   ],
@@ -10897,7 +10897,7 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one entry each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "6a5a7d0b21bad76e",
+     "6e052f8d81d90ca6",
      "order-steps",
      32898
     ]

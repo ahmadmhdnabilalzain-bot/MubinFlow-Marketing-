@@ -21,6 +21,7 @@ import { bossTalk, verdictOf } from './talk-seat.mjs';
 import { against, AGREED, disowned, UNREAD } from './talk-ruling.mjs';
 import { LATER, settle } from './talks.mjs';
 import { holds } from './talk-say.mjs';
+import { aloneOf } from './strict-answer.mjs';
 
 // the host's refusal names them; the real-host test ties the two
 // (tools/site-used-wrong.test.mjs)
@@ -92,10 +93,8 @@ function hold(ctx, artifact, why, seat, matter = `used/${artifact}`,
 }
 
 /** The answer in its whole shape, or undefined. */
-function read(text, names) {
-  let got;
-  try { got = JSON.parse(/\{[\s\S]*\}/.exec(text)?.[0] ?? 'null'); }
-  catch { return undefined; }
+export function usedSaid(text, names) {
+  const got = aloneOf(String(text));
   const words = (x) => String(x?.words ?? '').trim();
   const own = got?.own;
   if (typeof own?.wrong !== 'boolean' || (own.wrong && !words(own))
@@ -111,7 +110,8 @@ function spoken(ctx, agent, artifact, names, task) {
   const file = path.join(ctx.cacheDir,
     `used-${artifact}-${keyOf(`${agent}\n${task}`)}.json`);
   return askedFor({ file, order: ctx.order, matter: `used/${artifact}` },
-    async () => read(await say(ctx, agent, `used-${artifact}`, task), names));
+    async () => usedSaid(
+      await say(ctx, agent, `used-${artifact}`, task), names));
 }
 
 const handOver = (source, agent) => `hand-over/${source.at}>${agent}`;
@@ -157,14 +157,17 @@ async function answerOf(ctx, source, t) {
       + `questions your document.\n\n${heard(source, t)}\n\nAnswer one `
       + 'JSON object: {"wrong":true|false (true: the point is right and '
       + 'your document must be corrected),"words":"your answer"}.');
-    let got;
-    try { got = JSON.parse(/\{[\s\S]*\}/.exec(text)?.[0] ?? 'null'); }
-    catch { got = null; }
-    const words = String(got?.words ?? '').trim();
-    if (typeof got?.wrong === 'boolean' && words) {
-      return { wrong: got.wrong, words };
-    }
+    const got = wrongSaid(text);
+    if (got) return got;
   }
+}
+
+/** A maker's answer to a doubt, said alone, else undefined. */
+export function wrongSaid(text) {
+  const got = aloneOf(String(text));
+  const words = String(got?.words ?? '').trim();
+  return typeof got?.wrong === 'boolean' && words
+    ? { wrong: got.wrong, words } : undefined;
 }
 
 /** The maker's turn: its own words. What code makes of its answer is an

@@ -1,6 +1,8 @@
 // The template beat check's pure parts (LEDGER 4oa, 4nt): the question
 // put to the judge, the answer read, the comparison, the filing. No
 // model is called here; tools/templates-beat.mjs does that.
+import { aloneOf, unlabelled }
+  from './strict-answer.mjs';
 export const CRITERIA = ['layout', 'type', 'colour', 'finish', 'phone',
   'originality'];
 
@@ -28,9 +30,9 @@ const inRange = (n) => typeof n === 'number' && n >= 0 && n <= 10;
 
 /** The answer, read; throws on a missing or out-of-range score. */
 export function beatParse(text) {
-  const m = /\{[\s\S]*\}/.exec(text);
+  const m = aloneOf(unlabelled(text));
   if (!m) throw new Error('the judge gave no JSON');
-  const a = JSON.parse(m[0]);
+  const a = m;
   for (const side of ['A', 'B']) {
     for (const c of CRITERIA) {
       if (!inRange(a?.[side]?.[c])) {

@@ -18,7 +18,7 @@ const DOOR = new RegExp(['step: [^,\\n}]*[\'"](review|judge|read)[\'"]',
   '[{,]\\s*channel\\s*[,}]'].join('|'));
 const ANSWER = new RegExp(['JSON\\.parse\\(', 'jsonOf\\(', 'jsonIn\\(',
   'parseDoc\\(', 'verdictOf\\(', 'readSaid\\(', 'readFault', 'ruleOf\\(',
-  'haveOf\\('].join('|'));
+  'haveOf\\(', 'aloneOf\\(', 'aloneSaid\\('].join('|'));
 const NOT = /testkit|standin|cases|fixture/;
 const UNFED = JSON.parse(fs.readFileSync(new URL('./judge-walk-unfed.json',
   import.meta.url), 'utf8'));

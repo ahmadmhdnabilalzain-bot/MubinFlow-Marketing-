@@ -5,6 +5,8 @@
 // refused, or the run's last round, takes it to the manager above both,
 // whose ruling is final and which both seats confirm. The set is not
 // written while a talk is open.
+import { aloneOf }
+  from "../../../../../tools/lib/strict-answer.mjs";
 import { marketingAsRuling } from "@payroll/contract/ruling";
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -281,7 +283,7 @@ const RULINGS = '{"rulings":[{"id":"...","keep":true,"why":"..."}]}';
 const HAVE = '{"have":[{"id":"...","confirmed":true,"words":"..."}]}';
 
 const parse = <T>(text: string, schema: z.ZodType<T>): T =>
-  schema.parse(JSON.parse(/\{[\s\S]*\}/.exec(text)?.[0] ?? "null"));
+  schema.parse(aloneOf(text));
 
 /** Every id asked about is answered, or the answer is refused. */
 function covers(want: string[], got: string[]): void {

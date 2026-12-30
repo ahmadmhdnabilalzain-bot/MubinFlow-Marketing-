@@ -16,6 +16,7 @@ import * as say from "./ads-order-texts";
 import { adsLine } from "./ads-lines";
 import { forecastPlan } from "./ads-forecast";
 import type { AdsAsk } from "./ads-asks";
+import type { Quiet } from "./search-quiet";
 
 export const ORDERS = "ads-order-config";
 export const COLL = "ads-order";
@@ -44,6 +45,8 @@ export type CreativeState = { creative: AdsCreative; shownAt: string;
   moved?: true;
   /** The change asked for, until the new words are made. */
   note?: string;
+  /** Its writer gives no answer: the clock that asks again. */
+  quiet?: Quiet;
   /** The mail that told the client of this version; unset for one
    * changed since, or filed before it was kept. */
   told?: string };
