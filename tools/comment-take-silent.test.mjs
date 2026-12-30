@@ -36,6 +36,12 @@ const good = async (q) => ({ text: /"settled"/.test(q.system)
   : JSON.stringify({ changes_piece: true,
     wishes: [{ say: 'Never use see.', ban: ['see'] }] }) });
 
+/** The talk rows in the team's list: none, the comment's row is the one. */
+const talkRows = () => {
+  const file = path.join(process.env.MF_JOBS_ROOT, 'held.json');
+  return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
+};
+
 /** `n` readings by a silent seat, the clock moved past each wait. */
 async function silences(t, r, n) {
   for (let i = 0; i < n; i += 1) {
@@ -57,6 +63,7 @@ test('silence counts no try, one team row, closed by an answer',
     await silences(t, r, MOST_TRIES + 2);
     const rows = await r.list('senior-queue');
     assert.equal(rows.length, 1);
+    assert.deepEqual(talkRows(), []);
     assert.equal(rows[0].value.status, 'open');
     t.mock.timers.setTime(Date.now() + 240 * 3_600_000);
     const [row] = await unreadComments(r, 'c');
@@ -84,6 +91,7 @@ test('a silent ruler gives no empty ruling and asks no person', async (t) => {
     []);
   assert.equal(filed.unruled, undefined);
   assert.equal((await r.list('senior-queue')).length, 0);
+  assert.deepEqual(talkRows(), []);
   t.mock.timers.setTime(Date.now() + 240 * 3_600_000);
   assert.equal((await unreadComments(r, 'c')).length, 1);
 });

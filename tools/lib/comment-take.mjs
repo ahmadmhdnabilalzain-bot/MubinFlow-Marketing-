@@ -11,6 +11,7 @@ import { ruleAndHave, seatSay } from './talk-say.mjs';
 import { settle, talkProblems, talkRules } from './talks.mjs';
 import { held as isHeld, PERSON_ASKS, reopen } from './talk-ruling.mjs';
 import { dueAfter } from './talk-due.mjs';
+import { atHome } from './talk-home.mjs';
 import { isSilence } from './seat-silence.mjs';
 
 export const COMMENTS = 'client-comments';
@@ -19,6 +20,10 @@ export const MOST_TRIES = 3;
 export const SILENT_TOLD = 3;
 
 const keyOf = (c, id) => `${c}/${id}`;
+
+/** One matter is one row, the comment's own (`comment-unread`): a talk
+ * about it files its rows nowhere else. */
+const ownRow = (talks) => atHome(talks, { on: { approvals: [] } });
 
 /** Files the comment as it was written. `id` names the act it came as,
  * so filing it twice keeps one. */
@@ -142,7 +147,7 @@ async function failed(records, was, e, ask) {
 async function giveUp(records, row, ask) {
   const key = keyOf(row.client, row.id);
   const held = await records.get(COMMENTS, key);
-  held.talks ??= [];
+  ownRow(held.talks ??= []);
   // taken up again only once a person marked it done (unreadComments)
   const again = Boolean(held.unruled);
   delete held.unruled;
@@ -204,7 +209,7 @@ export async function takeComment({ records, profile = records, ask, model,
   const lessons = (await openLessons(records, row.service))
     .map((r) => r.lesson);
   const key = keyOf(row.client, row.id);
-  const held = { ...row, talks: row.talks ?? [] };
+  const held = { ...row, talks: ownRow(row.talks ?? []) };
   const save = () => records.put(COMMENTS, key, held);
   const keep = { talks: held.talks, save, id: `${key}/reading`,
     reading: held.held, hold: (r) => { held.held = r; return save(); } };
