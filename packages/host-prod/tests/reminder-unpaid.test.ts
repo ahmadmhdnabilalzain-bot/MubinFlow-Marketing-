@@ -66,7 +66,7 @@ describe("an unpaid order", () => {
   }, 300_000);
 
   it("that can be paid now is asked to pay", async () => {
-    const x = await world({ tier: "study" });
+    const x = await world({});
     const sent = await threeDays(x, ON);
     oneADay(sent);
     expect(sent[0]!.en).toContain("complete your payment");
@@ -94,7 +94,7 @@ describe("an unpaid order", () => {
   }, 300_000);
 
   it("is not asked to pay while payments are off", async () => {
-    const x = await world({ tier: "study" });
+    const x = await world({});
     expect(await threeDays(x, { env: { MARKETING_PAYMENTS: "0" } }))
       .toEqual([]);
   }, 300_000);
