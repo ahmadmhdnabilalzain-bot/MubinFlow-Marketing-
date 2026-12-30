@@ -136,10 +136,11 @@ test('the support draft\'s own limit ends the group its seat made',
   { timeout: 20_000 }, async () => {
     const dir = tempDir('spawn-limit-');
     seatCommand(dir, 'setInterval(() => {}, 1000);');
-    const r = await seatCall({ root: dir, jobs: dir, job: 'INT-silent',
+    // a hung seat has given no answer: thrown on as silence
+    await assert.rejects(seatCall({ root: dir, jobs: dir, job: 'INT-silent',
       role: 'copywriter', step: 'support', system: 's', task: {},
-      limitMs: 1500 });
-    assert.match(r.message, /time limit/);
+      limitMs: 1500 }),
+    (e) => e.noAnswer === true && /time limit/.test(e.message));
     await gone([`${dir}/node`, `${dir}/seat`, `${dir}/under`]);
   });
 

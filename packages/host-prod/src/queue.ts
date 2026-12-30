@@ -30,7 +30,7 @@ import { DEFAULT_KINDS, lendMax, type HostConfig } from "./config";
 import { agentHandler, kindHandlers } from "./handlers";
 import { loggedAll } from "./error-log";
 import { PAIR } from "../../../tools/lib/claude-pair.mjs";
-import { withJobCap } from "./job-usage";
+import { withJobCap, unheardRow } from "./job-usage";
 import type { KindBounds } from "./health";
 import type { PartBook } from "./parts";
 import { servicesOrRow } from "./services-held";
@@ -159,7 +159,8 @@ function agentOf(d: QueueDeps, inner: Inner): Handler {
     vendor: `anthropic:${modelOfAgent(d.config, u)}`, keyId: "default", want: {
       requests: RUN_PLAN.requests, "input-tokens": RUN_PLAN.inputTokens,
       "output-tokens": RUN_PLAN.outputTokens } }],
-  costCeilingMicros: d.config.queue.runCeilingMicros }));
+  costCeilingMicros: d.config.queue.runCeilingMicros }),
+  unheardRow(d.ports.store, () => new Date(d.now()).toISOString()));
   const answers = d.answers;
   if (!answers) return handler;
   return { ...handler, ended: async (u) => {

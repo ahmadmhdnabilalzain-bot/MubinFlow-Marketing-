@@ -12,7 +12,11 @@ import path from "node:path";
 import {
   MARKETING_SIGNUP_SERVICES, marketingModelOf,
 } from "@payroll/contract";
+import { ACCOUNT_EXIT, SILENT_EXIT }
+  from "../../../tools/lib/claude-run.mjs";
 import { killDescendants } from "../../../tools/lib/kill-tree.mjs";
+import { accountFault, noAnswer }
+  from "../../../tools/lib/seat-silence.mjs";
 import type {
   MarketingStore, MarketingSupportAsk, MarketingSupportDraft,
   MarketingSupportDrafter,
@@ -88,7 +92,8 @@ const run = (root: string, args: string[], env: NodeJS.ProcessEnv,
       // the seat's Claude command has a group of its own
       killDescendants(p.pid!);
       try { process.kill(-p.pid!, "SIGKILL"); } catch { p.kill("SIGKILL"); }
-      end(1, `the reply passed its time limit of ${limitMs} ms`);
+      // a seat that hangs has given no answer
+      end(SILENT_EXIT, `the reply passed its time limit of ${limitMs} ms`);
     }, limitMs);
     p.stdout.on("data", (d) => (t += d));
     p.stderr.on("data", (d) => (t += d));
@@ -124,6 +129,9 @@ export async function seatCall(c: SeatCall): Promise<
     { ...process.env, MF_JOBS_ROOT: c.jobs, ...(c.orderFile
       ? { MF_ORDER_FILE: c.orderFile } : {}) },
     c.limitMs ?? DRAFT_LIMIT_MS);
+    // neither is an answer: thrown on to who keeps the clock
+    if (r.code === SILENT_EXIT) throw noAnswer(r.text.slice(-200));
+    if (r.code === ACCOUNT_EXIT) throw accountFault(r.text.slice(-200));
     if (r.code !== 0) return { ok: false, message: r.text.slice(-200),
       ...(/seat spend refused/.test(r.text)
         ? { code: "over-cap" as const } : {}) };
