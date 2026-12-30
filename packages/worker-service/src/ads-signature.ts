@@ -49,7 +49,7 @@ export const adSignKey = (client: string, order: string,
 const QUESTION = "You sign this ad before the client sees it. Read all of "
   + "it against the brief, the client's words and the examples: never "
   + "copied, ours above it. Say clear to sign; stop or unsure when not, "
-  + "and in one sentence what to change.";
+  + "and in full what to change.";
 
 const material = (c: AdsCreative, about: string) => [about, "Ad:",
   c.platform, c.text.en, c.text.ar,

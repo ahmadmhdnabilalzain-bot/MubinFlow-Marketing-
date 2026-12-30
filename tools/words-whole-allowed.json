@@ -87,6 +87,9 @@
     "has": "for (const part of [p.title, p.text.slice(0, 600)]) {",
     "why": "the start of a page matched to guess its kind; nothing is kept" }
 ], "asks": [
+  { "file": "marketing/src/marketing/services/council-core.ts",
+    "has": "Owner rules for website work, one line each (id, rule):",
+    "why": "names the layout of the list given, asks no seat to be short" },
   { "file": "contract/src/marketing-ads-needs.ts",
     "has": "shows a business name of at most",
     "why": "the ad platform's own limit: it refuses a longer name" },
@@ -95,9 +98,6 @@
     "why": "a limit or layout of the made thing, not seat words" },
   { "file": "contract/src/marketing-art-agency-recommendation.ts",
     "has": "say in one line what the sum buys",
-    "why": "a limit or layout of the made thing, not seat words" },
-  { "file": "contract/src/marketing-floor-guidelines.ts",
-    "has": "a guideline is one line",
     "why": "a limit or layout of the made thing, not seat words" },
   { "file": "contract/src/marketing-tools-media.ts",
     "has": "at most \u2026 characters in all",
