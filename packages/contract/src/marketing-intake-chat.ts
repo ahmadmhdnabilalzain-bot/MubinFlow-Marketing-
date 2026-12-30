@@ -169,6 +169,10 @@ export const MarketingIntakeChatState = z.strictObject({
   deliverables: MarketingDeliverables.optional(),
   /** The draft brief: the agent's own headings, its own words. */
   brief: z.record(marketingData(60), marketingData(2000)),
+  /** The order headings and form fields were first recorded in: a
+   * store may hand an object's keys back in another order. */
+  rowOrder: z.strictObject({ brief: z.array(marketingData(60)),
+    form: z.array(marketingData(40)) }).optional(),
   /** Rises each time the brief changes; a review is of one version. */
   briefVersion: z.number().int().min(0),
   uploads: z.array(MarketingIntakeUpload).max(MARKETING_RUNAWAY_ITEMS),
