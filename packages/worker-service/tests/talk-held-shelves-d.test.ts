@@ -6,6 +6,7 @@ import { adsPreviewOver } from "../src/ads-preview";
 import { ADS_TALKS, type AdsTalks } from "../src/ads-talk";
 import { answerAlarm } from "../src";
 import { C, ORDER, rig, START } from "./ads-kit";
+import { yesSigner } from "./ads-sign-kit";
 
 const PLAN = { id: `${ORDER}-plan1`, monthlyAed: 3001, totalAed: 3000,
   startDate: "2026-12-02", platforms: [{ platform: "meta" as const,
@@ -22,7 +23,7 @@ function door() {
   const preview = adsPreviewOver(r.e as never, preflightMaker(r.e as never,
     async () => [{ id: "cr-meta", platform: "meta" as const, text: { ar: "",
       en: versions++ ? "Fresh bread in Dubai." : "The best bread." } }],
-    read, async () => undefined, () => START),
+    read, yesSigner, async () => undefined, () => START),
     () => START);
   const store = (r.e as never as { host: { ports: { store: never } } })
     .host.ports.store;
