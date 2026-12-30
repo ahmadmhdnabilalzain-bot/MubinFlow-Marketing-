@@ -142,6 +142,16 @@ export const marketingSignedBrief = (store: Store, client: string,
     return brief;
   });
 
+export const MARKETING_NO_ORDER = "No order is tied to this.";
+
+/** The ruler's view of a matter that may have no order. */
+export async function marketingMatterSeen(store: Store, client: string,
+  of: string | undefined, work: string) {
+  return { brief: of === undefined ? MARKETING_NO_ORDER
+    : await marketingSignedBrief(store, client, of),
+  client: await marketingRulerWords(store, client), work };
+}
+
 /** The ruler's view of a job whose work is `work` (with its versions).
  * `held` is the confirmed brief where the order itself keeps it. */
 export async function marketingJobSeen(store: Store, client: string,

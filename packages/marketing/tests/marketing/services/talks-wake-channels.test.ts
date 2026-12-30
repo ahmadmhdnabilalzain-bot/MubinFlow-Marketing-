@@ -10,7 +10,7 @@ import { marketingTalkAskers } from
   "../../../src/marketing/services/talks-ask";
 import { marketingTalksWake } from
   "../../../src/marketing/services/talks-wake";
-import { CLIENT, m2aRig } from "./m2a-kit";
+import { ASKING, askingTask, CLIENT, m2aRig } from "./m2a-kit";
 
 const AT = "2026-12-06T09:00:00.000Z";
 const LATER = "2026-12-06T09:10:00.000Z";
@@ -43,7 +43,7 @@ function silent(channel: MarketingTalk["channel"],
   side: typeof SIDES[number]): MarketingTalk {
   let t = marketingTalkOpen({ id: "talk-1", client: CLIENT, n: 1,
     channel, opener: "copywriter", to: "creative-director",
-    askerTask: "a1", consultTask: "c1", question: "Which offer?" }, AT);
+    askerTask: ASKING, consultTask: "c1", question: "Which offer?" }, AT);
   if (side === "manager") {
     t = { ...t, ruler: marketingTalkRuler(t.asker, t.to) };
   }
@@ -81,6 +81,7 @@ describe("each app channel, one side silent", () => {
     it.each(SIDES)("asks the silent %s once and makes nothing",
       async (side) => {
         const r = await m2aRig(), store = r.ports.store;
+        await askingTask(store);
         expect(await store.create(CLIENT, "consult",
           silent(channel, side))).toMatchObject({ ok: true });
         const count = async (c: "agent-run" | "document") => {

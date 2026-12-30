@@ -11,7 +11,9 @@ import {
 import {
   MARKETING_TALK_TASK_CHANNELS, marketingWakeClient,
 } from "../../../src/marketing/services/talks-ask";
-import { CLIENT, m2aRig, PERIOD, scriptOf } from "./m2a-kit";
+import {
+  CLIENT, ASKING, askingTask, m2aRig, PERIOD, scriptOf,
+} from "./m2a-kit";
 
 // a day before the rig's clock, so the hold is long due
 const AT = "2026-12-01T09:00:00.000Z";
@@ -33,7 +35,7 @@ const meeting = { id: MEETING, client: CLIENT, kind: "ideas" as const,
 
 function silent(channel: Channel, side: Side): MarketingTalk {
   let t = marketingTalkOpen({ id: idOf(channel), client: CLIENT, n: 1,
-    channel, opener: ASKER, to: SEAT, askerTask: "a1",
+    channel, opener: ASKER, to: SEAT, askerTask: ASKING,
     consultTask: "c1", question: "Which offer?" }, AT);
   if (side === "manager") {
     t = { ...t, ruler: marketingTalkRuler(ASKER, SEAT) };
@@ -78,6 +80,7 @@ async function world(channel: Channel, side: Side,
     const made = await r.ports.store.create(CLIENT, "meeting", meeting);
     if (!made.ok) throw new Error(made.message);
   }
+  await askingTask(r.ports.store, ASKING, ASKER);
   await r.ports.store.create(CLIENT, "consult", talk);
   const env = { ports: r.ports, options: {}, owner: "wake",
     deps: { run: r.host.capabilities.run, tools: r.tools,
@@ -91,7 +94,13 @@ async function world(channel: Channel, side: Side,
       told: l.records.map((x) => x.record)
         .filter((c) => c.id !== idOf(channel)) };
   };
-  return { said, read, pass: () => marketingWakeClient(env, CLIENT) };
+  const tasks = async () => {
+    const l = await r.ports.store.list(CLIENT, "task");
+    if (!l.ok) throw new Error(l.message);
+    return l.records.map((x) => x.record);
+  };
+  return { said, read, tasks, store: r.ports.store,
+    pass: () => marketingWakeClient(env, CLIENT) };
 }
 
 describe.each(MARKETING_TALK_TASK_CHANNELS)("%s comes back", (channel) => {
@@ -141,4 +150,33 @@ describe.each(MARKETING_TALK_TASK_CHANNELS)("%s, a silent manager",
       expect(end.talk.state).toBe("confirmed");
       expect(end.told.map((c) => c.state)).toEqual(["confirmed"]);
     });
+});
+
+describe.each(["consult", "escalation"] as const)("%s, the ruler's case",
+  (channel) => {
+  const world2 = async (unread: boolean) => {
+    const w = await world(channel, "manager");
+    if (unread) {
+      const list = w.store.list.bind(w.store);
+      w.store.list = (async (c: string, of: string, ...more: never[]) =>
+        of === "intake-chat" ? { ok: false, message: "down" }
+          : (list as any)(c, of, ...more)) as never;
+    }
+    await w.pass().catch(() => undefined);
+    return w;
+  };
+  it("is a task marked as a ruling, the whole case on it", async () => {
+    const w = await world2(false);
+    const tasks = await w.tasks();
+    const mine = tasks.find((t) => t.ruling)!;
+    for (const part of ["The signed brief",
+      "client's own words", "The work", "Which offer?"]) {
+      expect(mine.todo).toContain(part);
+    }
+  });
+  it("is not asked while the client's words cannot be read", async () => {
+    const w = await world2(true);
+    expect((await w.tasks()).filter((t) => t.ruling)).toEqual([]);
+    expect(w.said).toEqual([]);
+  });
 });
