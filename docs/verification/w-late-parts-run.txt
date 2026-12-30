@@ -1,0 +1,28 @@
+Late parts joined on 30 December: scenario runs. No model, no paid call.
+
+## 1. w-two-lanes 54b4740ee6
+
+Real host and database, two lanes. A long step holds demo-bakery's order
+file; the real delivery pass goes on beside it.
+
+SCN +0.01s long step holds demo-bakery
+SCN +0.01s delivery pass reads demo-florist
+SCN +0.10s delivery pass reads demo-florist
+SCN +0.21s delivery pass reads demo-florist
+SCN +0.30s delivery pass reads demo-florist
+SCN +0.41s delivery pass reads demo-florist
+SCN +0.51s delivery pass reads demo-florist
+SCN +0.60s delivery pass reads demo-florist
+SCN +0.81s delivery pass reads demo-florist
+SCN +0.90s delivery pass reads demo-florist
+SCN +1.00s delivery pass reads demo-florist
+SCN +1.11s delivery pass reads demo-florist
+SCN +1.21s delivery pass reads demo-florist
+SCN +1.31s delivery pass reads demo-florist
+SCN +1.41s delivery pass reads demo-florist
+SCN +1.50s 14 delivery passes while the long step was at work
+SCN +1.50s long step ends
+SCN +1.51s delivery pass reads demo-bakery
+SCN +1.51s delivery pass reads demo-florist
+SCN +1.52s long step holds demo-bakery
+(later passes repeat: both clients read, the long step takes and ends)
