@@ -3,6 +3,7 @@
 // files, the owner terms, the brief's own checks, the survey of the
 // client's site, the social topics and the reviewer's yes), then keeps
 // the turn. Split out of `intake-chat.ts` with no change.
+import { marketingRowsKept } from "./intake-chat-brief";
 import { marketingPictureNames } from "./consent-pictures";
 import { marketingPicturesMissed, marketingReadSaid }
   from "./consent-said";
@@ -132,7 +133,7 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
         ? JSON.stringify(now.record) === JSON.stringify(base)
         : base === null;
       return same ? marketingKeepRecord(tx, st.client, "intake-chat",
-        marketingStoredOnce(st, base), key)
+        marketingRowsKept(marketingStoredOnce(st, base)), key)
         : marketingRefuse("changed", "the chat moved on meanwhile; "
           + "read it again and say it once more");
     });

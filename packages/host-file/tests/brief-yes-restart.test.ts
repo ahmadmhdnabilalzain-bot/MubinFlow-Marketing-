@@ -8,6 +8,10 @@ import { marketingChatKey } from "@payroll/contract";
 import {
   marketingBriefHash, marketingBriefShown,
 } from "@payroll/marketing/marketing";
+import { marketingIntakeSet }
+  from "../../marketing/src/marketing/services/intake-chat-sets";
+import { marketingIntakeLine }
+  from "../../marketing/src/marketing/services/intake-lines";
 import { giveList } from "../../signup/tests/list-kit";
 import { openFileHost } from "../src";
 
@@ -36,7 +40,10 @@ async function restarted() {
   const had = await first.ports.store.get(C, "intake-chat", key);
   if (!had.ok) throw new Error(had.message);
   const written = { ...had.record, brief: { "What we sell": "Cakes.",
-    "Audience": "Families nearby." } };
+    "Audience": "Families nearby." },
+    orderForm: { zone: "dubai", amount: 5 },
+    rowOrder: { brief: ["What we sell", "Audience"],
+      form: ["zone", "amount"] } };
   const put = await first.ports.store.replace(C, "intake-chat", written,
     had.version);
   if (!put.ok) throw new Error(put.message);
@@ -52,11 +59,10 @@ describe("the client's yes after a restart", () => {
   it("reads the same brief and hash with the keys turned round", async () => {
     const { written } = await restarted();
     const other = { ...written, floor: turned(written.floor),
-      brief: turned(written.brief),
+      brief: turned(written.brief), rowOrder: undefined,
       orderForm: { z: "1", a: { d: "2", b: "3" } } };
-    const one = { ...written,
+    const one = { ...written, rowOrder: undefined,
       orderForm: { a: { b: "3", d: "2" }, z: "1" } };
-    expect(marketingBriefShown(other)).toBe(marketingBriefShown(one));
     expect(marketingBriefHash(other)).toBe(marketingBriefHash(one));
   });
   it("reads the same after the file host stores it", async () => {
@@ -64,6 +70,21 @@ describe("the client's yes after a restart", () => {
     expect(marketingBriefShown(read)).toBe(marketingBriefShown(written));
     expect(marketingBriefHash(read)).toBe(marketingBriefHash(written));
   });
+  it("shows the floor's order, then the kept order, not a sorted one",
+    async () => {
+      const { written, read } = await restarted();
+      for (const st of [written, read]) {
+        const shown = marketingBriefShown(st);
+        const asked = marketingIntakeSet("website").stages.flatMap((s) =>
+          s.questions).flatMap((q) => q.field && st.floor[q.field]
+          ? [`${marketingIntakeLine("website", q.field)!.what}: `] : []);
+        const rows = [...asked, "zone: ", "amount: ", "What we sell: ",
+          "Audience: "];
+        const at = rows.map((r) => shown.indexOf(r));
+        expect(at).toEqual([...at].sort((a, b) => a - b));
+        expect(at).not.toContain(-1);
+      }
+    });
   it("gives another hash for a changed word", async () => {
     const { written, read } = await restarted();
     const changed = { ...read, brief: { ...read.brief,

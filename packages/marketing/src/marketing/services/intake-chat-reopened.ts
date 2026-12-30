@@ -1,6 +1,7 @@
 // A confirmed intake opened again: by the client's own reopen, or by
 // the ads form being changed on its page (4gr, 4hn), which needs their
 // new yes. An ad budget already agreed stays on the order until then.
+import { marketingRowsKept } from "./intake-chat-brief";
 import {
   marketingChatKey, type MarketingIntakeChatState,
 } from "@payroll/contract";
@@ -33,7 +34,7 @@ export async function marketingFormChanged(store: MarketingStore,
   const had = await store.get(p.client, "intake-chat", key);
   if (!had.ok && had.code !== "not-found") throw new Error(had.message);
   if (!had.ok || had.record.order !== p.order) return;
-  const st = { ...had.record, orderForm: p.fields };
+  const st = marketingRowsKept({ ...had.record, orderForm: p.fields });
   const next = st.status === "open" ? st : marketingReopenedState(st,
     "the ads form was changed", p.at, "[the client changed the ads form]");
   const w = await store.replace(p.client, "intake-chat", next,
