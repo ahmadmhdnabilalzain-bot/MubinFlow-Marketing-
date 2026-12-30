@@ -49,6 +49,6 @@ describe("4v: the library shows approved media with a preview", () => {
     const p = a.destinations[0]!.platform;
     expect(marketingLibrary([a], posts, { platform: p })).toHaveLength(1);
     expect(marketingLibrary([a], posts, {
-      platform: p === "pinterest" ? "x" : "pinterest" })).toEqual([]);
+      platform: "snapchat" })).toEqual([]);
   });
 });

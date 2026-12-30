@@ -2,6 +2,7 @@
 // 5bc). No paid call.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
 import { ts } from './lib/owner-noes-kit.mjs';
 import { pairRefusal, pinned } from './lib/claude-pair.mjs';
 import { GENERATED_QUESTION } from './lib/ui-bans.mjs';
@@ -21,6 +22,13 @@ test('no 5dk: a Pinterest ad platform is named', async () => {
   assert.equal(MarketingAdPlatformId.safeParse('pinterest-ads').success,
     false);
   assert.equal(MarketingAdPlatformId.safeParse('meta-ads').success, true);
+});
+
+test('no 5dk: an agent is told of Pinterest', () => {
+  for (const id of readdirSync('agents')) {
+    const file = `agents/${id}/agent.md`;
+    assert.doesNotMatch(readFileSync(file, 'utf8'), /pinterest/i, file);
+  }
 });
 
 test('no 4se: a judge of pictures and pages is not asked if AI made it',
