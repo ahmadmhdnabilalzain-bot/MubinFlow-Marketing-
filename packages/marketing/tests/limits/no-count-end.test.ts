@@ -74,6 +74,7 @@ const COUNTS: [string, string[]][] = [
   ]],
   ["it only tells the team", [
     "packages/host-prod/src/reply-wait-step.ts:TRIES",
+    "packages/worker-service/src/order-net.ts:SILENT_ASKS",
   ]],
   ["last safety of a talk (5dp), goes up to the next manager", [
     "packages/contract/src/marketing-rounds.ts:MARKETING_TALK_ASKS",

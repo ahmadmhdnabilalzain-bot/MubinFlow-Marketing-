@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
+import { readRanks } from './lib/bar-judge.mjs';
 import { openRows } from './lib/held-rows.mjs';
 import { withOutcome } from './lib/run-outcome.mjs';
 
@@ -70,4 +71,13 @@ test('a step that fails with no judge read is thrown as it was', async () => {
   await assert.rejects(withOutcome(order(), async () => {
     throw new Error('disk full');
   }, 'J-1'), /disk full/);
+});
+
+test('the judge\'s ranking is read only where said alone', () => {
+  const rank = { setRanks: ['X'], conceptRanks: ['X1'], reasons: {} };
+  const blind = [{ label: 'X', concepts: [{}] }];
+  const j = JSON.stringify(rank);
+  assert.deepEqual(readRanks(j, blind), rank);
+  assert.deepEqual(readRanks(`\`\`\`json\n${j}\n\`\`\``, blind), rank);
+  assert.throws(() => readRanks(`I see no sets. The form: ${j}`, blind));
 });
