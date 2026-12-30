@@ -32146,6 +32146,33 @@
    "kinds": "all"
   },
   {
+   "id": "L-5eo",
+   "source": {
+    "ledger": "5eo",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"you can open as many subsessions as you need ... I'm ",
+    "hoping that I'm gonna wake up and all these tasks are ",
+    "done. So as soon as you finish task 5, you can save a ",
+    "handover and wait for the next instruction. Of course, ",
+    "when I say you finish, I mean green, tested, merge, ",
+    "proven, everything.\""
+   ],
+   "applies": [
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Each task is merged with its proof on main; after task 5 ",
+    "the handover is saved and the lead waits for the owner's ",
+    "next word."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

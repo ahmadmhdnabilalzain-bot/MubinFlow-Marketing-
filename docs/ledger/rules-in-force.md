@@ -2878,3 +2878,6 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   with its proof, without waiting for a new word in between.
 - 5en: while work runs, HANDOVER.md is brought up to date and pushed at least
   every 2 hours; the check fails past 2 hours.
+- 5eo: a task is finished only when it is tested, green, merged and proven on
+  main; after task 5 the lead saves the handover and starts nothing more until
+  the owner's next word.

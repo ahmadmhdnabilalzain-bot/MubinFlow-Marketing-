@@ -1676,6 +1676,20 @@
   "added": "2026-12-30"
  },
  {
+  "id": "5eo",
+  "grade": "partial",
+  "unit": "lead",
+  "plan": [
+   "Each task is merged with its proof on main; after task 5 the handover",
+   "is saved and the lead waits for the owner's next word."
+  ],
+  "files": [
+   "HANDOVER.md"
+  ],
+  "due": "2027-01-01",
+  "added": "2026-12-30"
+ },
+ {
   "id": "5el",
   "grade": "partial",
   "unit": "lead",
