@@ -4,6 +4,7 @@
 import type { MarketingAdsForm } from "@payroll/contract";
 import type { AdsPorts } from "@payroll/marketing-worker-service";
 import type { Ask } from "./search-doors";
+import { aloneOf } from "../../../tools/lib/strict-answer.mjs";
 
 const SYSTEM = "You are the ads specialist. For one paid campaign that "
   + "bids for clicks, set the most one click may cost, in UAE dirhams, "
@@ -45,12 +46,10 @@ export function capSeatOf(ask: Ask): NonNullable<AdsPorts["capSeat"]> {
       + `colleague. Answer with one JSON object only: {"${a.flag}": true `
       + 'or false, "words": "your own words"}.',
     task: `${a.question}\n${a.material}` });
-    try {
-      const got = JSON.parse(/\{[\s\S]*\}/.exec(text)?.[0] ?? "") as
-        Record<string, unknown>;
-      const yes = got[a.flag];
-      return { ...(typeof yes === "boolean" ? { yes } : {}),
-        words: typeof got.words === "string" ? got.words : "" };
-    } catch { return { words: "" }; }
+    const got = aloneOf(text);
+    if (!got) return { words: "" };
+    const yes = got[a.flag];
+    return { ...(typeof yes === "boolean" ? { yes } : {}),
+      words: typeof got.words === "string" ? got.words : "" };
   };
 }

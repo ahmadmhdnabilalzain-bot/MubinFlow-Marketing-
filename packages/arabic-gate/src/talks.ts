@@ -20,6 +20,7 @@ import {
 import { createHash } from "node:crypto";
 import type { MarketingSeat } from "./approve";
 import { parseReceipt, receiptTask } from "./protocol";
+import { aloneOf } from "../../../tools/lib/strict-answer.mjs";
 
 export const READER = "arabic-editor";
 export const WRITER = "copywriter";
@@ -234,12 +235,8 @@ const RULE = "A reader and the writer did not agree on a text. Rule. "
 
 /** The ruling as the seat gave it. Without the flag the engine reads it
  * as no ruling, asks once more, and holds. */
-function rulingOf(text: string): MarketingTalkRuling {
-  try {
-    const j = JSON.parse(/\{[\s\S]*\}/.exec(text)![0]) as
-      MarketingTalkRuling;
-    return { stands: j.stands, words: String(j.words ?? "") };
-  } catch {
-    return { words: text } as MarketingTalkRuling;
-  }
+export function rulingOf(text: string): MarketingTalkRuling {
+  const j = aloneOf(text) as MarketingTalkRuling | null;
+  return j ? { stands: j.stands, words: String(j.words ?? "") }
+    : { words: text } as MarketingTalkRuling;
 }

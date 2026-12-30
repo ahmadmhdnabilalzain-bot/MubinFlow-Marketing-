@@ -5,6 +5,7 @@
 import type { MarketingViewerReport } from "@payroll/contract";
 import { QUESTIONS } from "@payroll/marketing-viewer-frames";
 import { timeMs, within } from "./times";
+import { aloneOf } from "../../../tools/lib/strict-answer.mjs";
 
 export type Answer = MarketingViewerReport["answers"][number];
 // eslint-disable-next-line no-control-regex
@@ -56,7 +57,7 @@ export function allNone(why: string): Answer[] {
 
 /** Every answer, in the contract's order. */
 export function buildAnswers(said: string, lengthMs: number): Answer[] {
-  const o = objectIn(said) as { answers?: unknown } | undefined;
+  const o = aloneOf(said) as { answers?: unknown } | null;
   const list = Array.isArray(o?.answers)
     ? (o.answers as Record<string, unknown>[]) : null;
   if (!list) return allNone("the model's reply was not in the asked shape");

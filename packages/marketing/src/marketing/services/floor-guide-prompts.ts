@@ -14,6 +14,7 @@ import { MARKETING_FLOOR_LIMITS } from "./floor-guide-limits";
 import type {
   MarketingFloorFile, MarketingFloorStudy,
 } from "./floor-guide-study";
+import { aloneOf } from "../../../../../tools/lib/strict-answer.mjs";
 
 export const FLOOR_WRITER_SYSTEM = [
   "You are the web developer of a UAE marketing agency. You study",
@@ -229,7 +230,7 @@ export type FloorVerdict = { id: string; ok: boolean; why: string;
  * unknown id is an error, and a refusal with no reason is too. */
 export function readFloorVerdicts(text: string,
   all: readonly { id: string }[]): FloorVerdict[] {
-  const j = floorJson(text) as { verdicts?: unknown };
+  const j = (aloneOf(text) ?? {}) as { verdicts?: unknown };
   if (!Array.isArray(j.verdicts)) throw new Error("no verdicts list");
   const out: FloorVerdict[] = [];
   for (const v of j.verdicts as Record<string, unknown>[]) {

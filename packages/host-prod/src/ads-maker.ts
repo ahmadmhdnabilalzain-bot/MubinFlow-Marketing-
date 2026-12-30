@@ -22,6 +22,7 @@ import {
 } from "@payroll/marketing-worker-service";
 import { seatModel } from "./model-ask";
 import type { Ask } from "./search-doors";
+import { aloneOf } from "../../../tools/lib/strict-answer.mjs";
 
 export type Brief = { business: string; sector: string; goals: string;
   tone: string; positioning?: MarketingPositioning;
@@ -164,8 +165,7 @@ export function panelReadOver(ask: Ask): PanelRead {
       const text = await ask({ role: "gulf-reader",
         system: `${READER}\n${q.role}`,
         task: `${q.question}\n\nAd:\n${q.material}` });
-      const a = JSON.parse(/\{[\s\S]*\}/.exec(text)?.[0] ?? "") as {
-        verdict?: string; why?: string };
+      const a = (aloneOf(text) ?? {}) as { verdict?: string; why?: string };
       const why = String(a.why ?? "");
       // a verdict with no reason is no reading
       return (a.verdict === "clear" || a.verdict === "stop"

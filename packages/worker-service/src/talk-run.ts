@@ -18,6 +18,7 @@ import {
   marketingTalkSides, marketingTalkUp, marketingTalkWaits, type MarketingTalk,
   type MarketingTalkHave, type MarketingTalkMove, type MarketingTalkRuling,
 } from "@payroll/engine/marketing";
+import { aloneOf } from "../../../tools/lib/strict-answer.mjs";
 
 export type TalkStart = { id: string; client: string;
   channel: MarketingTalkChannel; opener: string; to: string;
@@ -29,14 +30,10 @@ export type TalkReceipt = MarketingTalkHave;
 
 /** What a seat said to HAVE_FORM; unreadable is no answer. */
 export function receiptOf(said: string): TalkReceipt {
-  try {
-    const got = JSON.parse(/\{[\s\S]*\}/.exec(said)?.[0] ?? "null") as
-      { confirmed?: unknown; words?: unknown } | null;
-    return { confirmed: got?.confirmed === true,
-      words: typeof got?.words === "string" ? got.words : "" };
-  } catch {
-    return { confirmed: false, words: "" };
-  }
+  const got = aloneOf(said) as
+    { confirmed?: unknown; words?: unknown } | null;
+  return { confirmed: got?.confirmed === true,
+    words: typeof got?.words === "string" ? got.words : "" };
 }
 export const HAVE_FORM = MARKETING_SAY_RULING;
 

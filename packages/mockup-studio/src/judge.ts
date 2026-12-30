@@ -10,6 +10,7 @@ import {
   marketingTalkJudged, marketingTalkMemory, type MarketingTalk,
   type MarketingTalkSeats, type MarketingTalkShelf,
 } from "@payroll/engine/marketing";
+import { aloneOf } from "../../../tools/lib/strict-answer.mjs";
 
 export const MARKETING_MOCKUP_POINTS = ["colour", "layout", "imagery"] as
   const;
@@ -63,9 +64,8 @@ export function marketingMockupTask(files: Record<"A" | "B", string[]>) {
 }
 
 export function marketingMockupParse(text: string): Answer {
-  const m = /\{[\s\S]*\}/.exec(text);
-  if (!m) throw new Error("mockup judge: the answer had no scores");
-  const j = JSON.parse(m[0]) as Answer;
+  const j = aloneOf(text) as unknown as Answer | null;
+  if (!j) throw new Error("mockup judge: the answer had no scores");
   for (const l of ["A", "B"] as const) {
     for (const p of [...MARKETING_MOCKUP_POINTS, "originality"] as const) {
       const v = j[l]?.[p];

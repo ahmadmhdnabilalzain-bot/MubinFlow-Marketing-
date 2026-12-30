@@ -28,6 +28,7 @@ import {
 } from "../../worker-service/src/search-fixes";
 import type { FixDoors } from "../../worker-service/src/search-fix-step";
 import { proposeForOrder, type PageReader } from "./search-reach";
+import { aloneOf } from "../../../tools/lib/strict-answer.mjs";
 
 /** One model call by a seat, through the knowledge door. */
 export type Ask = (a: { role: string; system: string; task: string }) =>
@@ -109,10 +110,8 @@ const shown = (set: ChangeSet) => ({ site: set.site,
 const turnsOf = (t: MarketingTalk) =>
   (t.turns ?? []).map((x) => ({ by: x.by, kind: x.kind, text: x.text }));
 
-export function replyOf(text: string): { words: string; drop: string[] } {
-  const m = /\{[\s\S]*\}/.exec(text);
-  const j = m ? JSON.parse(m[0]) as { words?: unknown; drop?: unknown }
-    : null;
+function replyFrom(got: unknown): { words: string; drop: string[] } {
+  const j = got as { words?: unknown; drop?: unknown } | null;
   if (!j || typeof j.words !== "string" || !j.words.trim()
     || !Array.isArray(j.drop) || j.drop.some((d) => typeof d !== "string")) {
     throw new Error("the seat's answer is not a reply");
@@ -120,11 +119,16 @@ export function replyOf(text: string): { words: string; drop: string[] } {
   return { words: j.words, drop: j.drop as string[] };
 }
 
+export function replyOf(text: string) {
+  const m = /\{[\s\S]*\}/.exec(text);
+  return replyFrom(m ? JSON.parse(m[0]) : null);
+}
+
 /** The ruler's answer: a reply that says whether the set stands. */
-function rulingOf(text: string) {
-  const got = replyOf(text);
-  const { stands } = JSON.parse(/\{[\s\S]*\}/.exec(text)![0]) as
-    { stands?: unknown };
+export function rulingOf(text: string) {
+  const said = aloneOf(text);
+  const got = replyFrom(said);
+  const stands = said!["stands"];
   if (typeof stands !== "boolean") {
     throw new Error("the ruling does not say whether the set stands");
   }
@@ -147,9 +151,7 @@ const SYSTEM = "You are the senior seat that approves a change set for a "
 /** The seat's answer, or a refusal: nothing else is taken as a verdict. */
 export function verdictOf(text: string): { verdict: "approved" | "returned";
   notes: string[] } {
-  const m = /\{[\s\S]*\}/.exec(text);
-  const j = m ? JSON.parse(m[0]) as { verdict?: unknown; notes?: unknown }
-    : null;
+  const j = aloneOf(text) as { verdict?: unknown; notes?: unknown } | null;
   if (!j || (j.verdict !== "approved" && j.verdict !== "returned")
     || !Array.isArray(j.notes) || j.notes.length > 5
     || j.notes.some((n) => typeof n !== "string" || n.length > 300)) {

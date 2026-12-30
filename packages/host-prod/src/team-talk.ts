@@ -15,6 +15,7 @@ import {
 } from "./team-decide";
 import { waitingMessage } from "./team-tell";
 import type { QueueSource } from "./team-queue";
+import { aloneOf } from "../../../tools/lib/strict-answer.mjs";
 
 type Matter = { key: string; value: QueueSource };
 type Talk = Parameters<MarketingTeamSeats["decide"]>[0];
@@ -72,6 +73,14 @@ async function tell(d: DecideDeps, client: string, t: Pick<Talk, "id">,
   if (sent.ok) await d.records.put(TOLD, key, { at: d.at });
 }
 
+/** A seat's word on a talk: settled or not, with its words. */
+export function confirmationOf(text: string) {
+  const got = aloneOf(text) as
+    { settled?: unknown; words?: unknown } | null;
+  return typeof got?.settled === "boolean" && got.words
+    ? { settled: got.settled, words: String(got.words) } : null;
+}
+
 type Ask = NonNullable<Awaited<ReturnType<DecideDeps["seat"]>>>;
 
 function seats(d: DecideDeps, client: string, ask: Ask,
@@ -108,15 +117,7 @@ function seats(d: DecideDeps, client: string, ask: Ask,
     async confirm(t, seat) {
       const text = await say(seat, marketingTalkRuled(t) ? RULED : CONFIRM,
         t);
-      try {
-        const got = JSON.parse(/\{[\s\S]*\}/.exec(text)?.[0] ?? "null") as
-          { settled?: unknown; words?: unknown } | null;
-        return typeof got?.settled === "boolean" && got.words
-          ? { settled: got.settled, words: String(got.words) } : null;
-      } catch (x) {
-        console.warn(`a seat's confirmation could not be read: ${x}`);
-        return null;
-      }
+      return confirmationOf(text);
     },
   };
 }

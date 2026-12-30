@@ -5,6 +5,7 @@ import {
   type MarketingWatchAfter,
 } from "@payroll/marketing/marketing";
 import { seatCall } from "./support-draft";
+import { aloneOf } from "../../../tools/lib/strict-answer.mjs";
 
 const WRITER = "You are the onboarding agent of a marketing agency for "
   + "businesses in the UAE. A manager ruled on a reply in the chat "
@@ -34,7 +35,7 @@ export function claudeWatchAfter(root: string, jobs: string,
       const r = await call({ ...base, role: "account-manager",
         step: "intake-watch-after",
         system: MARKETING_WATCH_RULES + AS_JSON, task: input });
-      const j = r.ok ? object(r.text) : null;
+      const j = r.ok ? aloneOf(r.text) : null;
       if (!j || typeof j["ok"] !== "boolean") {
         throw new Error(r.ok ? "the watcher gave no reading" : r.message);
       }

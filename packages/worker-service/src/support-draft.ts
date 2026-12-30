@@ -12,6 +12,7 @@ import { killDescendants } from "../../../tools/lib/kill-tree.mjs";
 import type {
   MarketingSupportAsk, MarketingSupportDraft, MarketingSupportDrafter,
 } from "@payroll/marketing/marketing";
+import { aloneOf } from "../../../tools/lib/strict-answer.mjs";
 
 
 /** What every seat is told; the rules of the agency in short. */
@@ -57,17 +58,11 @@ export const SUPPORT_SYSTEM = (seat: string, matter: string,
 
 /** Reads the model's answer: the JSON object in it, or null. */
 export function readDraft(text: string): MarketingSupportDraft | null {
-  const m = /\{[\s\S]*\}/.exec(text);
-  if (!m) return null;
-  try {
-    const j = JSON.parse(m[0]) as Record<string, unknown>;
-    // empty words are an answer with nothing in it: counted as that
-    if (typeof j["en"] === "string" && typeof j["ar"] === "string"
-      && typeof j["settled"] === "boolean") {
-      return { ok: true, en: j["en"], ar: j["ar"], settled: j["settled"] };
-    }
-  } catch { /* not JSON */ }
-  return null;
+  const j = aloneOf(text);
+  // empty words are an answer with nothing in it: counted as that
+  return j && typeof j["en"] === "string" && typeof j["ar"] === "string"
+    && typeof j["settled"] === "boolean"
+    ? { ok: true, en: j["en"], ar: j["ar"], settled: j["settled"] } : null;
 }
 
 /** How long one reply may take before its process is ended. */

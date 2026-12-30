@@ -10,6 +10,7 @@ import {
 } from "@payroll/marketing-worker-service";
 import type { ReadBackAsk } from "./read-back-order";
 import type { Ask } from "./search-doors";
+import { aloneOf } from "../../../tools/lib/strict-answer.mjs";
 
 const CHECKER = "account-manager", WRITER = "client-onboarding";
 
@@ -33,9 +34,8 @@ function pageOf(text: string): PageDraft | null {
     ? { en: j.en, ar: j.ar } : null;
 }
 
-function ruling(text: string): string {
-  const m = /\{[\s\S]*\}/.exec(text);
-  const j = m ? JSON.parse(m[0]) as { send?: unknown; words?: unknown } : {};
+export function ruling(text: string): string {
+  const j = (aloneOf(text) ?? {}) as { send?: unknown; words?: unknown };
   if (typeof j.send !== "boolean" || typeof j.words !== "string") {
     throw new Error("the ruling says neither send nor hold");
   }
