@@ -4,6 +4,7 @@ import { clearMatter, fileMatter, spendMark } from "./team-matter";
 import { adWordsWhy } from "./ads-words-gate";
 import { marketingAdLanguages } from "@payroll/contract";
 import { MAX_TRIES, tell, type AdsRun, type AdsState } from "./ads-core";
+import { editNotUsed } from "./ads-lines";
 import * as say from "./ads-order-texts";
 import { AdsSilent, type AdsAct } from "./ads-ports";
 import { adShown, approve, moneyShown } from "./ads-mark";
@@ -192,7 +193,7 @@ async function edit(r: AdsRun, id: string,
 async function refused(r: AdsRun, c: AdsState["creatives"][string],
   act: string, why: string) {
   c.refused = why;
-  await tell(r, `edit-refused/${act}`, say.editNotUsed(why));
+  await tell(r, `edit-refused/${act}`, editNotUsed(why));
   await fileMatter(r.e, `${r.client}/${r.order}/edit-refused/${act}`, {
     client: r.client, order: r.order, kind: "ads-held", at: r.at,
     reasons: [`The client's own words for an ad were not taken: ${why}. `

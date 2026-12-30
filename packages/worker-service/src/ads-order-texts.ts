@@ -3,9 +3,6 @@
 // outbox refuses them). The money is always the client's own, paid to
 // the platforms; our fee is never named here (prices are held). The
 // lines live in the gated store (group `ads-order`; LEDGER 4me).
-import {
-  marketingAdEditLine, marketingAdEditReason,
-} from "@payroll/contract";
 import { adsLine, AR_COMMA } from "./ads-lines";
 import { PLATFORM_NAMES } from "./platform-names";
 
@@ -13,12 +10,6 @@ export type Words = { en: string; ar: string };
 
 const L = (k: string, v: Record<string, string | number> = {}): Words =>
   adsLine(`ads-order.${k}`, v);
-
-/** The client's own words for an ad were not taken, and why. */
-export const editNotUsed = (why: string): Words => {
-  const line = `ads-app.${marketingAdEditLine(marketingAdEditReason(why))}`;
-  return adsLine("ads-app.editNotUsed", { why: adsLine(line, {}).en });
-};
 
 export const paidAndStarting = (): Words => L("paidAndStarting");
 
