@@ -76,10 +76,14 @@ const rows = (items: readonly string[], mark: (i: number) => string) =>
 const BOX = "border:1px solid #c8a24a;background-color:#f4efe3;"
   + "padding:10px 14px;margin:12px 0;border-radius:6px";
 
-const nameOf = (page: GuidePage, lang: Lang, o: GuideOptions) => page.name
-  ?? (page.label
+/** An Arabic name keeps its own word order inside an English block
+ * (a section whose Arabic is shown, listed by one whose is held). */
+const ownWay = (t: string) =>
+  /\p{Script=Arabic}/u.test(t) ? `\u2067${t}\u2069` : t;
+const nameOf = (page: GuidePage, lang: Lang, o: GuideOptions) => ownWay(
+  page.name ?? (page.label
     ? marketingGuideVoice(GUIDE_START, lang, o).say(page.label)
-    : marketingGuideVoice(guideGroup(page.id), lang, o).say("title"));
+    : marketingGuideVoice(guideGroup(page.id), lang, o).say("title")));
 
 /** The client's own sections first; the rest keep their order: hosts,
  * then registrars, then connecting and checking. */

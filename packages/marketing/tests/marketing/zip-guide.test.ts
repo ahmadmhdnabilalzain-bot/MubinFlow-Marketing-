@@ -172,6 +172,10 @@ describe("4rx: the words of the guide", () => {
     expect(ar).toMatch(LETTERS);
     expect(marketingGuideHtml("en", { arabic: true })).not.toMatch(LETTERS);
   });
+  it("keeps an Arabic name's word order inside an English block", () => {
+    // the list's heading is held (English); DNS records are shown Arabic
+    expect(marketingGuideHtml("ar")).toMatch(/\u2067سجلات DNS\u2069/);
+  });
   it("shows English with a notice where the Arabic has no record", () => {
     const ar = marketingGuideHtml("ar", { arabic: false });
     expect(ar).toContain("still being checked");
