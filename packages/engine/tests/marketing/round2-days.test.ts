@@ -8,13 +8,12 @@ import {
   MARKETING_OTHER_WORDS,
   MARKETING_PLATFORM_WORDS,
 } from "../../src/marketing/standing-cover";
-import { action, classBy, record, request, spendFacts, uid, usage } from
+import { action, publicStanding, record, request, uid, usage } from
   "./outward-kit";
 
-const pd = classBy((x) => x.kind === "paid" && x.level2 === "standing"
-  && x.owner !== "all");
+const pd = publicStanding();
 const NOW = "2026-12-20T22:30:00Z";
-const mk = (n: number) => action(pd, { id: uid(n), amount: "10.00",
+const mk = (n: number) => action(pd, { id: uid(n),
   dueAt: "2026-12-20T20:00:00Z",
   allowedBy: { by: "standing", record: "rec-1" } });
 const due = (today: string, day: string, count: number): MarketingDueInput =>
@@ -26,8 +25,7 @@ const due = (today: string, day: string, count: number): MarketingDueInput =>
       doneToday: 0 }],
     records: [{ id: "rec-1", client: "test-client", perDay: 2 }],
     usage: [{ record: "rec-1", client: "test-client", period: "2026-12-01-31d",
-      amountSpent: "0.00", actionsPerDay: [{ day, count }] }],
-    spend: spendFacts() }) as never;
+      amountSpent: "0.00", actionsPerDay: [{ day, count }] }] }) as never;
 
 describe("14. the local day", () => {
   it("22:30 UTC is already the next day in the Gulf: the count is "
@@ -45,15 +43,15 @@ describe("14. the local day", () => {
     expect(marketingDue(i as never).ok).toBe(false);
   });
   it("the batch counts the action on the local day given", () => {
-    const rec = record(pd, { limits: { budgetCap: "900.00", perDay: 2 } });
+    const rec = record(pd, { limits: { perDay: 2 } });
     const item = (n: number) => { const a = request(pd, { level: 2,
       record: rec, today: "2026-12-21" });
     const { action: _a, agent: _g, client: _c, flags: _f, platform: _p,
-      item: _i, arabic: _r, amount: _m, usage: _u, spend: _s, ...facts } = a;
+      item: _i, arabic: _r, amount: _m, usage: _u, ...facts } = a;
     return { action: mk(n), facts, flags: [], releases: [] }; };
     const r = marketingMayCarryOutBatch({ items: [1, 2, 3].map(item),
       usage: [usage(rec, { period: "2026-12-01-31d", actionsPerDay: [
-        { day: "2026-12-20", count: 2 }] })], spend: spendFacts() });
+        { day: "2026-12-20", count: 2 }] })] });
     if (!r.ok) throw new Error(r.message);
     expect(r.results.filter((x) => x.answer.ok).length).toBe(2);
     expect(r.usage[0]!.actionsPerDay).toContainEqual(

@@ -3217,32 +3217,6 @@
     "social-content"
    ],
    "why": "social-media-manager's action: its pack serves these only (4on)"
-  },
-  {
-   "file": "docs/standards/product-policy-3.md",
-   "item": "#### `budget-and-bid-limits`",
-   "services": [
-    "seo-geo",
-    "social-campaigns"
-   ],
-   "why": "ppc-specialist's action: its pack serves these only (4on)"
-  },
-  {
-   "file": "docs/standards/product-policy-3.md",
-   "item": "#### `budget-move-limits`",
-   "services": [
-    "social-campaigns"
-   ],
-   "why": "performance-lead's action: its pack serves these only (4on)"
-  },
-  {
-   "file": "docs/standards/product-policy-3.md",
-   "item": "#### `released-paid-plan`",
-   "services": [
-    "seo-geo",
-    "social-campaigns"
-   ],
-   "why": "ppc-specialist's action: its pack serves these only (4on)"
   }
  ],
  "leftOut": [

@@ -1,18 +1,13 @@
-// Who is told of a client's account: the one named, else whoever
-// approved the last plan, else whoever signed the terms (a paid order
-// has no plan approval).
+// Who is told of a client's account: the one named, else whoever said
+// yes to the brief of a paid order, else whoever signed the terms.
 import { describe, expect, it } from "vitest";
 import { syncOwner } from "../../../src/marketing/services/sync-common";
 import { syncRig } from "./sync-kit";
 
 describe("the client's owner", () => {
-  it("is the signer of the terms when no plan was approved", async () => {
+  it("is the signer of the terms unless one is named", async () => {
     const r = await syncRig();
     const store = r.host.ports.store;
-    const plans = await store.list(r.client, "plan-approval");
-    for (const p of plans.ok ? plans.records : []) {
-      await store.remove(r.client, "plan-approval", p.record.id, p.version);
-    }
     const w = await store.create(r.client, "terms", { client: r.client,
       by: { userId: "u-signer", name: "Noor", role: "client-owner" },
       at: "2026-12-01T00:00:00Z", termsVersion: "1",

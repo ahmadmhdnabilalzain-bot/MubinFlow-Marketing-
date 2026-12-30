@@ -22882,38 +22882,6 @@
    ]
   },
   {
-   "id": "packages/contract/src/marketing-points.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "* `text` alone: it is read, never rewritten and never ",
-    "written anew. */ ⏎ /** Only on a point stored before the ",
-    "parts: read, never written. */"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/contract/src/marketing-points.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "* `text` alone: it is read, never rewritten and never ",
-    "written anew. */ ⏎ /** Only on a point stored before the ",
-    "parts: read, never written. */"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "packages/contract/src/marketing-policy.ts",
    "rules": 6,
    "kinds": "all",
@@ -23021,8 +22989,9 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "// provider's balance must hold. ⏎ /** What each ",
-    "provider's balance must hold: advice, never an order to"
+    "// Charges and invoices, top-ups, and what each provider's ",
+    "balance must ⏎ /** What each provider's balance must hold: ",
+    "advice, never an order to"
    ],
    "check": "code",
    "evidence": [
@@ -26409,7 +26378,7 @@
   },
   {
    "id": "packages/engine/src/marketing/silence.ts",
-   "rules": 7,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "// never approved by silence: the agency's recommendation, ",
@@ -27627,36 +27596,6 @@
    ]
   },
   {
-   "id": "packages/host-prod/src/ads-doors.ts",
-   "rules": 9,
-   "kinds": "all",
-   "words": [
-    "* is a named hold (WLA-01), never canned text. */ ⏎ /** ",
-    "The goals Meta is asked for; the form refuses the others ",
-    "on it. */"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/host-prod/tests/ads-approve-shown.test.ts",
-    "packages/host-prod/tests/ads-budget-kit.ts"
-   ]
-  },
-  {
-   "id": "packages/host-prod/src/ads-doors.ts",
-   "rules": 9,
-   "kinds": "all",
-   "words": [
-    "* is a named hold (WLA-01), never canned text. */ ⏎ /** ",
-    "The goals Meta is asked for; the form refuses the others ",
-    "on it. */"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/host-prod/tests/ads-approve-shown.test.ts",
-    "packages/host-prod/tests/ads-budget-kit.ts"
-   ]
-  },
-  {
    "id": "packages/host-prod/src/ads-film-report.ts",
    "rules": 2,
    "kinds": "all",
@@ -27697,36 +27636,6 @@
    "evidence": [
     "packages/host-prod/tests/ads-budget-below.test.ts",
     "packages/host-prod/tests/ads-budget-kit.ts"
-   ]
-  },
-  {
-   "id": "packages/host-prod/src/ads-maker.ts",
-   "rules": 4,
-   "kinds": "all",
-   "words": [
-    "// sees the preview. A paid order never receives canned ",
-    "text: with no ⏎ /** From the client's profile (4zq): what ",
-    "they gave, what they refuse. */"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/host-prod/tests/ads-door.test.ts",
-    "packages/host-prod/tests/ads-maker-silent.test.ts"
-   ]
-  },
-  {
-   "id": "packages/host-prod/src/ads-maker.ts",
-   "rules": 4,
-   "kinds": "all",
-   "words": [
-    "// sees the preview. A paid order never receives canned ",
-    "text: with no ⏎ /** From the client's profile (4zq): what ",
-    "they gave, what they refuse. */"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/host-prod/tests/ads-door.test.ts",
-    "packages/host-prod/tests/ads-maker-silent.test.ts"
    ]
   },
   {
@@ -31119,7 +31028,7 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/hand-up.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// a failed read is said, never passed off as \"nobody said ",
@@ -38242,30 +38151,6 @@
    "evidence": [
     "packages/runner/tests/sdk-tool-watch.test.ts",
     "packages/runner/tests/tool-guard.test.ts"
-   ]
-  },
-  {
-   "id": "packages/runner/src/runner.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "* included, is refused, never run on a guess. */"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/runner/tests/batchable.test.ts"
-   ]
-  },
-  {
-   "id": "packages/runner/src/runner.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "* included, is refused, never run on a guess. */"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/runner/tests/batchable.test.ts"
    ]
   },
   {
@@ -63474,97 +63359,7 @@
    ]
   },
   {
-   "id": "skills/document-shapes/access-checklist.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/access-checklist.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/document-shapes/agency-recommendation.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/agency-recommendation.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/agency-recommendation.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/arabic-brand-sheet.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/arabic-brand-sheet.json",
    "rules": 1,
    "kinds": "all",
    "words": [
@@ -63609,97 +63404,7 @@
    ]
   },
   {
-   "id": "skills/document-shapes/assessment-arabic.json",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "{\"heading\": \"Do not\", \"key\": \"doNot\"}, ⏎ \"description\": ",
-    "\"what it must become, so it can be seen or checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/assessment-arabic.json",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "{\"heading\": \"Do not\", \"key\": \"doNot\"}, ⏎ \"description\": ",
-    "\"what it must become, so it can be seen or checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/document-shapes/assessment-copy.json",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "{\"heading\": \"Do not\", \"key\": \"doNot\"}, ⏎ \"description\": ",
-    "\"what it must become, so it can be seen or checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/assessment-copy.json",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "{\"heading\": \"Do not\", \"key\": \"doNot\"}, ⏎ \"description\": ",
-    "\"what it must become, so it can be seen or checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/assessment-copy.json",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "{\"heading\": \"Do not\", \"key\": \"doNot\"}, ⏎ \"description\": ",
-    "\"what it must become, so it can be seen or checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/assessment-design.json",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "{\"heading\": \"Do not\", \"key\": \"doNot\"}, ⏎ \"description\": ",
-    "\"what it must become, so it can be seen or checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/assessment-design.json",
    "rules": 2,
    "kinds": "all",
    "words": [
@@ -63744,97 +63449,7 @@
    ]
   },
   {
-   "id": "skills/document-shapes/assessment-paid.json",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "{\"heading\": \"Do not\", \"key\": \"doNot\"}, ⏎ \"description\": ",
-    "\"what it must become, so it can be seen or checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/assessment-paid.json",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "{\"heading\": \"Do not\", \"key\": \"doNot\"}, ⏎ \"description\": ",
-    "\"what it must become, so it can be seen or checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/document-shapes/assessment-search.json",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "{\"heading\": \"Do not\", \"key\": \"doNot\"}, ⏎ \"description\": ",
-    "\"what it must become, so it can be seen or checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/assessment-search.json",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "{\"heading\": \"Do not\", \"key\": \"doNot\"}, ⏎ \"description\": ",
-    "\"what it must become, so it can be seen or checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/assessment-search.json",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "{\"heading\": \"Do not\", \"key\": \"doNot\"}, ⏎ \"description\": ",
-    "\"what it must become, so it can be seen or checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/assessment-social.json",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "{\"heading\": \"Do not\", \"key\": \"doNot\"}, ⏎ \"description\": ",
-    "\"what it must become, so it can be seen or checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/assessment-social.json",
    "rules": 2,
    "kinds": "all",
    "words": [
@@ -63879,97 +63494,7 @@
    ]
   },
   {
-   "id": "skills/document-shapes/assessment-website.json",
-   "rules": 2,
-   "kinds": "website",
-   "words": [
-    "{\"heading\": \"Do not\", \"key\": \"doNot\"}, ⏎ \"description\": ",
-    "\"what it must become, so it can be seen or checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/assessment-website.json",
-   "rules": 2,
-   "kinds": "website",
-   "words": [
-    "{\"heading\": \"Do not\", \"key\": \"doNot\"}, ⏎ \"description\": ",
-    "\"what it must become, so it can be seen or checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/document-shapes/brand-guidelines.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/brand-guidelines.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/brand-guidelines.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/budget-allocation.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/budget-allocation.json",
    "rules": 1,
    "kinds": "all",
    "words": [
@@ -64014,66 +63539,6 @@
    ]
   },
   {
-   "id": "skills/document-shapes/business-kit.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/business-kit.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/campaign-build.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/campaign-build.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/document-shapes/campaign-build.json",
    "rules": 1,
    "kinds": "all",
@@ -64104,97 +63569,7 @@
    ]
   },
   {
-   "id": "skills/document-shapes/card-preview.json",
-   "rules": 1,
-   "kinds": "logo-and-identity",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/card-preview.json",
-   "rules": 1,
-   "kinds": "logo-and-identity",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/document-shapes/client-brief.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/client-brief.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/client-brief.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/client-report.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/client-report.json",
    "rules": 1,
    "kinds": "all",
    "words": [
@@ -64239,64 +63614,6 @@
    ]
   },
   {
-   "id": "skills/document-shapes/client-update.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/client-update.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/community-rules.json",
-   "rules": 3,
-   "kinds": "all",
-   "words": [
-    "\"never\": { ⏎ \"never\","
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/community-rules.json",
-   "rules": 3,
-   "kinds": "all",
-   "words": [
-    "\"never\": { ⏎ \"never\","
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/document-shapes/community-rules.json",
    "rules": 3,
    "kinds": "all",
@@ -64314,66 +63631,6 @@
    "id": "skills/document-shapes/competitor-watch.json",
    "rules": 1,
    "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/competitor-watch.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/competitor-watch.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/composite-pass.json",
-   "rules": 1,
-   "kinds": "website",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/composite-pass.json",
-   "rules": 1,
-   "kinds": "website",
    "words": [
     "\"description\": \"what it must become, so it can be seen or ",
     "checked\""
@@ -64416,97 +63673,7 @@
    ]
   },
   {
-   "id": "skills/document-shapes/concept-cards.json",
-   "rules": 1,
-   "kinds": "logo-and-identity",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/concept-cards.json",
-   "rules": 1,
-   "kinds": "logo-and-identity",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/document-shapes/concept-preview.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/concept-preview.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/concept-preview.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/content-calendar.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/content-calendar.json",
    "rules": 1,
    "kinds": "all",
    "words": [
@@ -64551,97 +63718,7 @@
    ]
   },
   {
-   "id": "skills/document-shapes/content-pillars.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/content-pillars.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/document-shapes/copy-deliverable.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/copy-deliverable.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/copy-deliverable.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/council-record.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/council-record.json",
    "rules": 1,
    "kinds": "all",
    "words": [
@@ -64686,97 +63763,7 @@
    ]
   },
   {
-   "id": "skills/document-shapes/creative-brief.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/creative-brief.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/document-shapes/creative-direction.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/creative-direction.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/creative-direction.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/cro-audit.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/cro-audit.json",
    "rules": 1,
    "kinds": "all",
    "words": [
@@ -64821,97 +63808,7 @@
    ]
   },
   {
-   "id": "skills/document-shapes/design-deliverable.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/design-deliverable.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/document-shapes/disclosure-record.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/disclosure-record.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/disclosure-record.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/engagement-log.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/engagement-log.json",
    "rules": 1,
    "kinds": "all",
    "words": [
@@ -64956,97 +63853,7 @@
    ]
   },
   {
-   "id": "skills/document-shapes/escalation.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/escalation.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/document-shapes/generation-plan.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/generation-plan.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/generation-plan.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/grade-pass.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/grade-pass.json",
    "rules": 1,
    "kinds": "all",
    "words": [
@@ -65091,66 +63898,6 @@
    ]
   },
   {
-   "id": "skills/document-shapes/keyword-map.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/keyword-map.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/learning-log.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/learning-log.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/document-shapes/learning-log.json",
    "rules": 1,
    "kinds": "all",
@@ -65167,66 +63914,6 @@
   },
   {
    "id": "skills/document-shapes/logo-brief.json",
-   "rules": 1,
-   "kinds": "logo-and-identity",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/logo-brief.json",
-   "rules": 1,
-   "kinds": "logo-and-identity",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/logo-brief.json",
-   "rules": 1,
-   "kinds": "logo-and-identity",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/logo-routes.json",
-   "rules": 1,
-   "kinds": "logo-and-identity",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/logo-routes.json",
    "rules": 1,
    "kinds": "logo-and-identity",
    "words": [
@@ -65271,97 +63958,7 @@
    ]
   },
   {
-   "id": "skills/document-shapes/marketing-strategy.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/marketing-strategy.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/document-shapes/measurement-plan.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/measurement-plan.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/measurement-plan.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/meeting-notes.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/meeting-notes.json",
    "rules": 1,
    "kinds": "all",
    "words": [
@@ -65406,97 +64003,7 @@
    ]
   },
   {
-   "id": "skills/document-shapes/onboarding-pack.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/onboarding-pack.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/document-shapes/optimisation-plan.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/optimisation-plan.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/optimisation-plan.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/paid-media-plan.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/paid-media-plan.json",
    "rules": 1,
    "kinds": "all",
    "words": [
@@ -65541,97 +64048,7 @@
    ]
   },
   {
-   "id": "skills/document-shapes/paid-report.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/paid-report.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/document-shapes/performance-dashboard.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/performance-dashboard.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/performance-dashboard.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/performance-report.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/performance-report.json",
    "rules": 1,
    "kinds": "all",
    "words": [
@@ -65676,97 +64093,7 @@
    ]
   },
   {
-   "id": "skills/document-shapes/production-plan.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/production-plan.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/document-shapes/project-plan.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/project-plan.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/project-plan.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/publishing-log.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/publishing-log.json",
    "rules": 1,
    "kinds": "all",
    "words": [
@@ -65811,97 +64138,7 @@
    ]
   },
   {
-   "id": "skills/document-shapes/qa-report.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/qa-report.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/document-shapes/ranking-report.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/ranking-report.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/ranking-report.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/request-routing.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/request-routing.json",
    "rules": 1,
    "kinds": "all",
    "words": [
@@ -65946,97 +64183,7 @@
    ]
   },
   {
-   "id": "skills/document-shapes/research-dossier.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/research-dossier.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/document-shapes/review-decision.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/review-decision.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/review-decision.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/roadmap-90d.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/roadmap-90d.json",
    "rules": 1,
    "kinds": "all",
    "words": [
@@ -66081,66 +64228,6 @@
    ]
   },
   {
-   "id": "skills/document-shapes/rough-cut.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/rough-cut.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/seo-audit.json",
-   "rules": 1,
-   "kinds": "seo-geo",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/seo-audit.json",
-   "rules": 1,
-   "kinds": "seo-geo",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/document-shapes/seo-audit.json",
    "rules": 1,
    "kinds": "seo-geo",
@@ -66172,99 +64259,7 @@
    ]
   },
   {
-   "id": "skills/document-shapes/seo-change-set.json",
-   "rules": 2,
-   "kinds": "seo-geo",
-   "words": [
-    "{\"heading\": \"Do not touch\", \"key\": \"doNotTouch\"}, ⏎ ",
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/seo-change-set.json",
-   "rules": 2,
-   "kinds": "seo-geo",
-   "words": [
-    "{\"heading\": \"Do not touch\", \"key\": \"doNotTouch\"}, ⏎ ",
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/document-shapes/social-report.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/social-report.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/social-report.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/sop.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/sop.json",
    "rules": 1,
    "kinds": "all",
    "words": [
@@ -66309,97 +64304,7 @@
    ]
   },
   {
-   "id": "skills/document-shapes/sound-pass.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/sound-pass.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/document-shapes/status-report.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/status-report.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/status-report.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/task-log.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/task-log.json",
    "rules": 1,
    "kinds": "all",
    "words": [
@@ -66444,66 +64349,6 @@
    ]
   },
   {
-   "id": "skills/document-shapes/trend-watch.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/trend-watch.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/usage-report.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/usage-report.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/document-shapes/usage-report.json",
    "rules": 1,
    "kinds": "all",
@@ -66520,66 +64365,6 @@
   },
   {
    "id": "skills/document-shapes/video-brief.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/video-brief.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/video-brief.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/video-deliverable.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/video-deliverable.json",
    "rules": 1,
    "kinds": "all",
    "words": [
@@ -66625,99 +64410,7 @@
    ]
   },
   {
-   "id": "skills/document-shapes/website-brief.json",
-   "rules": 2,
-   "kinds": "website",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\" ⏎ \"priority\": {\"type\": \"string\", \"enum\": [\"must\", ",
-    "\"should\", \"later\"]},"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/website-brief.json",
-   "rules": 2,
-   "kinds": "website",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\" ⏎ \"priority\": {\"type\": \"string\", \"enum\": [\"must\", ",
-    "\"should\", \"later\"]},"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/document-shapes/website-build.json",
-   "rules": 1,
-   "kinds": "website",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/website-build.json",
-   "rules": 1,
-   "kinds": "website",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/website-build.json",
-   "rules": 1,
-   "kinds": "website",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/website-concept-pictures.json",
-   "rules": 1,
-   "kinds": "website",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/website-concept-pictures.json",
    "rules": 1,
    "kinds": "website",
    "words": [
@@ -66761,95 +64454,7 @@
    ]
   },
   {
-   "id": "skills/document-shapes/website-concept.json",
-   "rules": 3,
-   "kinds": "website",
-   "words": [
-    "\"never\": { ⏎ \"required\": [\"tone\", \"arabicNote\", \"never\"],"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/website-concept.json",
-   "rules": 3,
-   "kinds": "website",
-   "words": [
-    "\"never\": { ⏎ \"required\": [\"tone\", \"arabicNote\", \"never\"],"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/document-shapes/website-copy.json",
-   "rules": 1,
-   "kinds": "website",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/website-copy.json",
-   "rules": 1,
-   "kinds": "website",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/website-copy.json",
-   "rules": 1,
-   "kinds": "website",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/website-design.json",
-   "rules": 1,
-   "kinds": "website",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/website-design.json",
    "rules": 1,
    "kinds": "website",
    "words": [
@@ -66894,97 +64499,7 @@
    ]
   },
   {
-   "id": "skills/document-shapes/website-launch.json",
-   "rules": 1,
-   "kinds": "website",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/website-launch.json",
-   "rules": 1,
-   "kinds": "website",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/document-shapes/website-motion-choice.json",
-   "rules": 1,
-   "kinds": "website",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/website-motion-choice.json",
-   "rules": 1,
-   "kinds": "website",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/website-motion-choice.json",
-   "rules": 1,
-   "kinds": "website",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/website-motion.json",
-   "rules": 1,
-   "kinds": "website",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/website-motion.json",
    "rules": 1,
    "kinds": "website",
    "words": [
@@ -67029,97 +64544,7 @@
    ]
   },
   {
-   "id": "skills/document-shapes/website-visuals.json",
-   "rules": 1,
-   "kinds": "website",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/website-visuals.json",
-   "rules": 1,
-   "kinds": "website",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/document-shapes/win-plan.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/win-plan.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/win-plan.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/work-request.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"description\": \"what it must become, so it can be seen or ",
-    "checked\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/document-shapes/work-request.json",
    "rules": 1,
    "kinds": "all",
    "words": [
@@ -89025,7 +86450,7 @@
    "words": [
     "2. Never exceed the approved monthly budget or daily cap. ",
     "A daily ⏎ than once in 7 days, never above the plan total ",
-    "[judgment]. Inside"
+    "[judgment]. The"
    ],
    "check": "review",
    "reasonKey": "guidance",

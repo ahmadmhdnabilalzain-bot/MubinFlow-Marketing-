@@ -16,9 +16,6 @@ const CLIENT_LEVEL: Record<string, string> = {
   "worker-finish.ts": "a post's send: its action names no order",
   "talk-seen.ts": "no words of the client on record",
   "plan-held.ts": "the client is not priced, for every order",
-  "orchestrator-unheard.ts":
-    "one row for all the client's tasks; the clock asks each again",
-  "support-asked.ts": "our key, for every message; the clock asks again",
   "setup-row.ts": "a client's set-up or records, for every order",
 };
 

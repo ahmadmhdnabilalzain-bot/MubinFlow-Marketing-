@@ -9,7 +9,7 @@ async function bare() {
   const r = await peopleRig();
   const store = r.host.ports.store as any;
   for (const [c, key] of [["period-budget", "period"],
-    ["plan-approval", "id"], ["scope", "period"], ["task", "id"]]) {
+    ["scope", "period"], ["task", "id"]]) {
     const l = await store.list(r.client, c);
     for (const x of l.records) {
       await store.remove(r.client, c, x.record[key!], x.version);

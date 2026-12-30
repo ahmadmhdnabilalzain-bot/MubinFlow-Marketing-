@@ -1,13 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { MARKETING_SCREENS } from "@payroll/contract";
+import { MARKETING_SHOWN } from "@payroll/contract";
 import { marketingQueue } from "../../../src/marketing";
 import { action, uid } from "../kit";
 import {
   PLAN_DOCS, peopleRig, plannedRig, setSwitch, storePlanDocs, storePost,
 } from "./people-kit";
 
-const PLAN = (MARKETING_SCREENS.plan.documents as readonly
-  { artifact: string }[]).map((d) => d.artifact);
+const PLAN = MARKETING_SHOWN as readonly string[];
 const list = async (r: any, c: string) =>
   ((await r.host.ports.store.list(r.client, c)) as any).records
     .map((x: any) => x.record);
@@ -238,7 +237,6 @@ describe("9. the switches need no stored plan", () => {
     async () => {
       const r = await peopleRig();
       await setSwitch(r, { planApproved: true });
-      expect(await list(r, "plan-approval")).toHaveLength(0);
       expect(await r.switches.pause({ session: r.owner, client: r.client,
         reason: "check" })).toMatchObject({ ok: true, level: 0 });
       expect(await r.switches.setReview({ session: r.owner,

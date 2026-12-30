@@ -142,7 +142,7 @@ describe("the expert decides, on the orchestrator's walk", () => {
     await arabicOff(r, await choose(r));
     const b: any = await r.ports.store.get(CLIENT, "period-budget", PERIOD);
     const w0 = await r.ports.store.create(CLIENT, "piece-reservation", {
-      piece: U1, client: CLIENT, period: PERIOD, planApproval: U1,
+      piece: U1, client: CLIENT, period: PERIOD,
       estimate: 1000, actualCost: 1000, reservedAt: "2026-12-06T09:00:00Z",
       reservedPrice: `${Number(b.record.budgets.contentCreating) + 1}.00` });
     expect(w0.ok).toBe(true);

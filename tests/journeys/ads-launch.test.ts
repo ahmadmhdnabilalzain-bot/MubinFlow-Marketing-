@@ -21,7 +21,7 @@ import {
   preflightMaker,
 } from "../../packages/worker-service/src/ads-preflight";
 import {
-  approvePlan, briefChat, D0, DAY, formOf, maker, note, PLATFORMS,
+  briefChat, D0, DAY, formOf, maker, note, PLATFORMS,
   platforms, reader, reads, said, story,
 } from "./ads-launch-kit";
 import { shownMark } from "./ads-drive";
@@ -108,7 +108,6 @@ async function brief(c: C) {
   expect(f).toMatchObject({ paid: true });
   // the brief's own approval: the ads seats read the signed brief
   await briefApproved(w, client);
-  await approvePlan(w, client, order);
 }
 
 /** Accounts asked for, a stranger's account refused, then linked. */

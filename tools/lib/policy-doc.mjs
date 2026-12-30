@@ -94,12 +94,10 @@ function docs(list) {
 function screenBlock(id, s) {
   const lines = [`#### ${code(id)}`, `Performed by: ${WHO[s.person]}.`];
   if (s.verb) lines.push(`Gesture: ${s.verb}.`);
-  const does = `${s.period ? 'Once a period. ' : ''}${s.gesture ?? ''}`;
-  if (does) lines.push(...wrap(does));
+  if (s.gesture) lines.push(...wrap(s.gesture));
   const add = (label, v) => v && lines.push(...wrap(`${label}: ${v}.`));
   add('Documents', s.documents && docs(s.documents));
   add('Actions', s.actions?.join(', '));
-  add('Standing releases', s.standing?.join(', '));
   add('Grants', s.grants?.map((g) => `${g.standing} (${g.person})`)
     .join(', '));
   add('People', s.persons?.join(', '));
@@ -109,14 +107,9 @@ function screenBlock(id, s) {
   add('Shows', s.shows?.join(', '));
   add('Filters', s.filters?.join(', '));
   add('A piece leaves when', s.leaves);
-  if (s.renews) lines.push(...wrap(`Renews: ${s.note}`));
   if (s.on !== undefined) {
     lines.push(`On is level ${s.on}, off is level ${s.off}; `
       + `default ${s.default}.`, ...wrap(`Level 0: ${s.level0}`));
-  }
-  if (id === 'plan') {
-    lines.push(...wrap('A release is created only when its base document '
-      + 'is on the screen for that client.'));
   }
   return lines;
 }
@@ -127,14 +120,13 @@ function settingBlocks(settings) {
     return [`#### ${code(id)}`,
       ...wrap(`Options: ${r.options.join(', ')}. Default: ${dflt}.`),
       ...wrap(`${r.note} ${r.also ?? ''}`),
-      ...(r.creates ? wrap(`Creates ${r.creates} on the plan screen only `
-        + `when the setting is "${r.when}".`) : [])];
+      ...(r.creates ? wrap(`Creates ${r.creates} only when the setting `
+        + `is "${r.when}".`) : [])];
   });
 }
 
 const STANDING_NOTE = wrap('A standing release with no base document is '
-  + 'created only by the named person\'s own grant, never by the plan '
-  + 'screen.');
+  + 'created only by the named person\'s own grant or a setting.');
 
 function screensOf(id, screens) {
   return Object.entries(screens).filter(([, s]) =>
@@ -144,6 +136,7 @@ function screensOf(id, screens) {
 function whereBlock(id, row, d, svc) {
   const on = screensOf(id, d.product.screens);
   if (on.length) return on.join(', ');
+  if (d.product.shown?.includes(id)) return 'none; the client sees it';
   if (row.releasedBy === 'show') return 'shown to the client';
   return row.release ? 'queue, with the action it feeds' : 'none';
 }

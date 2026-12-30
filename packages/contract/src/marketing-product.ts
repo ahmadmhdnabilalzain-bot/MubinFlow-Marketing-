@@ -312,7 +312,7 @@ export const MARKETING_SCREENS = {
   recommendation: {
     person: "client",
     verb: "choose",
-    gesture: "Choose a package; it approves the plan behind it.",
+    gesture: "Choose a package.",
     documents: [{ artifact: "agency-recommendation", when: "always" }],
   },
   setup: {
@@ -333,29 +333,6 @@ export const MARKETING_SCREENS = {
       { artifact: "marketing-strategy", when: "new-or-major" },
       { artifact: "brand-guidelines", when: "first-or-changed" },
       { artifact: "arabic-brand-sheet", when: "always" },
-    ],
-  },
-  plan: {
-    person: "client",
-    verb: "release",
-    period: "once a period",
-    charges: "content-creating-budget",
-    renews: true,
-    note: "A released, unchanged document continues; its release renews.",
-    gesture: "Read each document; create each release.",
-    documents: [
-      { artifact: "budget-allocation", when: "always" },
-      { artifact: "creative-direction", when: "new-campaign" },
-      { artifact: "content-calendar", when: "in-scope" },
-      { artifact: "community-rules", when: "in-scope" },
-      { artifact: "paid-media-plan", when: "in-scope" },
-    ],
-    standing: [
-      "released-content-calendar",
-      "reply-rules",
-      "budget-and-bid-limits",
-      "budget-move-limits",
-      "released-paid-plan",
     ],
   },
   batch: {
@@ -389,8 +366,9 @@ export const MARKETING_SCREENS = {
   },
   grant: {
     person: "named-on-grant",
-    gesture: "Make a standing release no plan document creates.",
+    gesture: "Make a standing release.",
     grants: [
+      { standing: "released-content-calendar", person: "client" },
       { standing: "research-pull-rules", person: "client" },
       { standing: "template-reexport-rules", person: "client" },
       { standing: "ops-queue-rules", person: "operator" },
@@ -424,7 +402,7 @@ export const MARKETING_SCREENS = {
     on: 1,
     off: 2,
     default: "on",
-    level0: "No approved plan, or paused by the client or the company.",
+    level0: "No paid order, or paused by the client or the company.",
   },
   order: {
     person: "client",
@@ -450,6 +428,15 @@ export const MARKETING_SCREENS = {
     actions: ["hand-over-logo-files", "re-export-signed-off-logo"],
   },
 } as const;
+
+/** Documents a client may see that no screen asks about. */
+export const MARKETING_SHOWN = [
+  "budget-allocation",
+  "creative-direction",
+  "content-calendar",
+  "community-rules",
+  "paid-media-plan",
+] as const;
 
 /** Settings the client chooses; replies has no default, Arabic is on. */
 export const MARKETING_SETTINGS = {

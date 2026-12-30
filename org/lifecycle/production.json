@@ -389,8 +389,7 @@
       "perPiece": ["picture", "video"],
       "clientApproval": "unless-standing",
       "waivedBy": [
-        "released-content-calendar",
-        "released-paid-plan"
+        "released-content-calendar"
       ],
       "release": true,
       "releasedBy": "client",
@@ -441,7 +440,7 @@
       "cadence": "per-campaign",
       "perPiece": ["picture"],
       "clientApproval": "unless-standing",
-      "waivedBy": ["released-content-calendar", "released-paid-plan"],
+      "waivedBy": ["released-content-calendar"],
       "release": true,
       "releasedBy": "client",
       "feeds": ["video-brief"]

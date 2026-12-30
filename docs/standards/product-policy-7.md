@@ -2,43 +2,6 @@
 
 Part 7 of 7.
 
-#### `sop`
-Service: always. Cadence: on-event.
-Client approval: none. Release: no.
-Screen: none.
-Needs: none.
-
-#### `usage-report`
-Service: always. Cadence: on-event.
-Client approval: none. Release: no.
-Screen: none.
-Needs: none.
-
-#### `meeting-notes`
-Service: always. Cadence: on-event.
-Client approval: none. Release: no.
-Screen: none.
-Needs: none.
-
-#### `content-calendar`
-Service: organic-social. Cadence: monthly.
-Client approval: none. Release: yes, by agent (account-manager).
-Screen: plan.
-Needs: content-pillars, marketing-strategy, brand-guidelines, arabic-brand-sheet
-(piece-carries-arabic), arabic-brand-sheet (client-writes-arabic).
-
-#### `trend-watch`
-Service: organic-social. Cadence: weekly.
-Client approval: none. Release: no.
-Screen: none.
-Needs: research-dossier.
-
-#### `publishing-log`
-Service: organic-social. Cadence: on-event.
-Client approval: none. Release: no.
-Screen: none.
-Needs: content-calendar, copy-deliverable, design-deliverable.
-
 #### `social-report`
 Service: organic-social. Cadence: weekly.
 Client approval: none. Release: no.
@@ -54,7 +17,7 @@ Needs: client-brief.
 #### `paid-media-plan`
 Service: paid. Cadence: quarterly.
 Client approval: none. Release: yes, by agent (performance-lead).
-Screen: plan.
+Screen: none; the client sees it.
 Needs: budget-allocation, marketing-strategy, measurement-plan,
 research-dossier, keyword-map (campaign-is-search).
 
@@ -74,7 +37,7 @@ Needs: measurement-plan.
 #### `community-rules`
 Service: paid. Cadence: quarterly.
 Client approval: none. Release: yes, by agent (account-manager).
-Screen: plan.
+Screen: none; the client sees it.
 Needs: brand-guidelines, marketing-strategy, arabic-brand-sheet
 (piece-carries-arabic).
 

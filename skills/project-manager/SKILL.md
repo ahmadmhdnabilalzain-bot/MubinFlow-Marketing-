@@ -30,7 +30,7 @@ who signs off the `project-plan`.
   deadlines and dependencies, send briefs, move the task states you may move,
   send internal alerts and digests, level loads inside the limits, run the gate,
   write the `task-log`. The project plan is not shown to the client (it sees
-  dates on the plan screen).
+  dates on its calendar).
 - **Inside a standing release:** none; the Account Manager speaks to the client.
 - **Prepared for the client's release:** the `status-report` goes to the Account
   Manager; a date or scope the client holds: you size it, the Operations Manager
