@@ -106,6 +106,7 @@ function rig(order: object) {
       {}) },
     host: { run: {}, ports: { notify: { put: async () => ({ ok: true }) },
       store: { get: async () => ({ ok: false }),
+        list: async () => ({ ok: true, records: [] }),
         acquireRunLease: async () => ({ ok: true }),
         releaseRunLease: async () => ({ ok: true }) } } } };
   const row = { id: "website-order", every: "order", hour: 0, what: "" };
