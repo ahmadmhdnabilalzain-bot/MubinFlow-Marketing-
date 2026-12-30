@@ -145,3 +145,13 @@ test('a channel planted round the door is found', () => {
   assert.deepEqual(roundTheDoor(root, ['round.mjs']), ['round.mjs']);
   fs.rmSync(root, { recursive: true, force: true });
 });
+
+test('an answer asked as data is held to the points of an answer',
+  async () => {
+    const task = 'Answer {"words":"…"}.';
+    const reply = (points) => JSON.stringify({ words: WORDS, points });
+    const d = door([reply({}), reply(full('answer'))]);
+    const got = await d.send({ task });
+    assert.deepEqual(JSON.parse(got.text), { words: WORDS });
+    assert.equal(d.tasks.length, 2);
+  });

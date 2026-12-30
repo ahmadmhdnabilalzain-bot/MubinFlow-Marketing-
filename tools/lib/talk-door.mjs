@@ -24,7 +24,9 @@ const VERDICT = ['"settled":true|false', '"confirmed": true or false',
   '"stands":true|false'];
 const WORKED = 'You were asked to mend these points';
 const HOLDS = 'Your check of the work still finds the points';
-const PLAIN = [FULL, HOLDS, WORKED, '"SETTLED: "', 'In "words", each in'];
+const PLAIN = [FULL, HOLDS, WORKED, '"SETTLED: "'];
+// an answer that is itself asked as data, with no verdict in it
+const WORDED = ['In "words", each in', '{"words"'];
 
 /** How the turn asked for by `o` is answered, or nothing where `o` asks
  * for no turn: `json` with a verdict field, or plain words. */
@@ -32,6 +34,9 @@ export function turnAsked(o) {
   const asked = `${o.system ?? ''}\n${o.task}`;
   if (o.work) return undefined;
   if (VERDICT.some((m) => asked.includes(m))) return { json: true };
+  if (WORDED.some((m) => asked.includes(m))) {
+    return { json: true, kind: 'answer' };
+  }
   if (!PLAIN.some((m) => asked.includes(m))) return undefined;
   const kind = asked.includes(WORKED) ? 'work'
     : asked.includes(HOLDS) ? 'change'
@@ -66,6 +71,7 @@ export function pointsAsk({ json, kind }) {
   return 'Add a field "points" to the JSON object (to each entry, where '
     + 'it lists several), an object with each point as its own field. Your '
     + `words stay as long as they are. ${[...new Set(shapes)].join(' ')} `
+    + (kind ? `With no such field, "points" holds ${fields(kind)}. ` : '')
     + RULES;
 }
 
@@ -117,13 +123,13 @@ function readPlain(text, kind) {
 }
 
 /** The JSON reply without its points, and what is missing. */
-function readJson(text) {
+function readJson(text, kind = 'answer') {
   const got = objectOf(text);
   const value = got?.value;
   const listed = verdicts(value);
   const turns = (listed.length ? listed : [value]).map((v) => ({
     words: v?.words ?? value?.words, points: v?.points, v }));
-  const why = turns.flatMap(({ points, v }) => holes(kindOf(v) ?? 'answer',
+  const why = turns.flatMap(({ points, v }) => holes(kindOf(v) ?? kind,
     points && !Array.isArray(points) ? points : {}));
   if (why.length || !value) return { text, why, turns };
   for (const { v } of turns) if (v) delete v.points;
@@ -135,7 +141,7 @@ const asks = (text) => /^\s*(```(json)?\s*)?\{\s*"ask"/.test(text);
 
 /** `text` read as the reply to the turn `how` asked for. */
 export function readTurn(how, text) {
-  if (how.json) return readJson(text);
+  if (how.json) return readJson(text, how.kind);
   return readPlain(text, asks(text) ? 'question' : how.kind);
 }
 
