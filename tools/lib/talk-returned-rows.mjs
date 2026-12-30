@@ -3,9 +3,7 @@
 // what the stand-ins made and the ruling refused. A road of another branch
 // is named under WAITING, which is empty when step 2 ends.
 
-export const WAITING = {
-  'ruled-preview': 'claude/w-talks-release',
-};
+export const WAITING = {};
 
 const road = (maker, ...work) => ({ maker, work });
 const TAKE = /The manager ruled on your piece/;
@@ -88,6 +86,8 @@ export const ROADS = {
     'the picture in the file x.png'),
   'picture-judge': road(/"remake":/, 'VERDICT: changes-asked',
     'the picture in the file'),
+  'ruled-preview': road(/Your last prompt went back/, 'refused.png',
+    'glass 3D centrepiece. take two'),
   'people-judge': road(/You direct a short film/, 'A baker shapes bread',
     'the skin is waxy'),
 };
