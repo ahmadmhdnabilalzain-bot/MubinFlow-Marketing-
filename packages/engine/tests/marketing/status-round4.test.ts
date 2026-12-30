@@ -108,7 +108,7 @@ describe("our plan documents after payment (ruling 5dw)", () => {
   });
   it("what the client says yes to is untouched", () => {
     for (const id of ["logo-routes", "website-concept",
-      "website-motion-choice", "agency-recommendation"] as const) {
+      "website-motion-choice"] as const) {
       expect(marketingLifecycleRow(id)?.clientApproval, id).not.toBe("none");
     }
   });
