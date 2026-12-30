@@ -81,7 +81,10 @@ async function failed(env: Env, t: MarketingTalk, e: unknown) {
   const w = await env.store.replace(t.client, "consult",
     marketingWatchFailed(got.record, env.now()), got.version);
   if (!w.ok) throw new Error(w.message);
-  await hold(env, t, `a seat of the watch gave nothing (${
+  // a draft our own review holds (4ts) is said to be that
+  const held = (e as { heldDraft?: unknown } | null)?.heldDraft === true;
+  await hold(env, t, `${held ? "the line's draft is held by our review"
+    : "a seat of the watch gave nothing"} (${
     e instanceof Error ? e.message : String(e)}); it is asked again`);
 }
 

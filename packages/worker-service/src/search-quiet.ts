@@ -8,7 +8,7 @@ import { dueAfter } from "./order-held";
 /** The step a seat has not answered: since when, how often asked, when
  * last and when next. */
 export type Quiet = { step: string; since: string; tries: number;
-  last: string; next: string };
+  last: string; next: string; held?: true };
 
 /** A talk's own wake this soon after an asking is that asking again. */
 const SAME_MS = 5 * 60_000;
@@ -19,13 +19,19 @@ const SAME_MS = 5 * 60_000;
 export const unanswered = (e: unknown): boolean => isSilence(e)
   || Boolean((e as { held?: unknown } | null)?.held);
 
+/** True where our own review holds the draft (4ts): no try either, and
+ * the team's row says so. */
+export const heldDraft = (e: unknown): boolean =>
+  (e as { heldDraft?: unknown } | null)?.heldDraft === true;
+
 /** True where our key or credit was refused (seat-silence.mjs
  * `accountFault`): no try is counted, the team is told at once. */
 export const refused = (e: unknown): boolean =>
   (e as { account?: unknown } | null)?.account === true;
 
-/** Counted from the first silence; a late run makes no missed asking up
- * (the job runner's rule, jobs.ts). */
+/** Counted from the first silence. The next time is the first one of the
+ * clock still to come, so times missed in a gap are never made up;
+ * `tries` counts only the askings made. */
 export function quieted(was: Quiet | undefined, step: string,
   at: string): Quiet {
   const had = was?.step === step ? was : undefined;
@@ -33,9 +39,9 @@ export function quieted(was: Quiet | undefined, step: string,
   const tries = (had?.tries ?? 0) + 1;
   const after = (from: string, minutes: number) =>
     new Date(Date.parse(from) + minutes * 60_000).toISOString();
-  const due = after(since, dueAfter(tries - 1));
-  return { step, since, tries, last: at,
-    next: Date.parse(due) > Date.parse(at) ? due : after(at, dueAfter(0)) };
+  let n = tries - 1;
+  while (Date.parse(after(since, dueAfter(n))) <= Date.parse(at)) n += 1;
+  return { step, since, tries, last: at, next: after(since, dueAfter(n)) };
 }
 
 /** True where the seat is asked at `at`: the clock is due, or a talk or a

@@ -4,7 +4,8 @@
 // that has left. The store
 // runs it on every read. A record not of an old shape is untouched.
 import { marketingNoteUnplaced } from "./stored-money";
-import { MarketingAgentId } from "@payroll/contract";
+import { MarketingAgentId, MarketingPaidMediaPlanBody }
+  from "@payroll/contract";
 import { z } from "zod";
 import { marketingReadGuesses } from "./stored-guess";
 import { marketingReadRetired } from "./stored-retired";
@@ -68,24 +69,29 @@ function consult(r: unknown): unknown {
     ...(was.asker || was.to ? { was } : {}) };
 }
 
-/** Keys a later order took out of a document: by artifact, the section
- * of its body that held one. */
-const LEFT: Record<string, [section: string, key: string]> = {
+const Plan = MarketingPaidMediaPlanBody.shape.audiences;
+
+/** Sections a later order took a key out of: by artifact, the section
+ * and the keys it reads today. */
+const READ: Record<string, [section: string, keys: () => string[]]> = {
   // no council has a time limit (5dp)
-  "council-record": ["timing", "limitSeconds"],
-  // customer-list audiences are gone
-  "paid-media-plan": ["audiences", "customerLists"],
+  "council-record": ["timing", () =>
+    ["seconds", "targetSeconds", "thirdVendor"]],
+  // a media plan's audiences are those its schema names, no others
+  "paid-media-plan": ["audiences", () => Object.keys(Plan.shape)],
 };
 
 /** A document written before its key left is read without it. */
 function keyLeft(r: unknown): unknown {
-  const left = LEFT[String(held(held(r)["envelope"])["artifact"])];
-  if (!left) return r;
+  const read = READ[String(held(held(r)["envelope"])["artifact"])];
+  if (!read) return r;
+  const [at, keys] = read;
   const body = held(held(r)["body"]);
-  const section = held(body[left[0]]);
-  if (!Object.hasOwn(section, left[1])) return r;
-  const { [left[1]]: _, ...rest } = section;
-  return { ...held(r), body: { ...body, [left[0]]: rest } };
+  const had = Object.entries(held(body[at]));
+  const known = new Set(keys());
+  const kept = had.filter(([k]) => known.has(k));
+  return kept.length === had.length ? r : { ...held(r),
+    body: { ...body, [at]: Object.fromEntries(kept) } };
 }
 
 const STEPS: Record<string, (r: unknown) => unknown> = {

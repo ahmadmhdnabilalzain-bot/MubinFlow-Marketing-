@@ -15,6 +15,12 @@ const ACCOUNT = new Set(['authentication_failed', 'billing_error',
   'cloud_credential_error']);
 const PASSING = new Set(['rate_limit', 'overloaded', 'server_error']);
 
+/** A session's end that says the seat was not reached, as the error to
+ * throw on; null for every other end. */
+export const endFault = (end) => (end.silent
+  ? noAnswer(end.error ?? 'the seat gave no answer') : end.account
+    ? accountFault(end.error ?? 'the seat refused our key') : null);
+
 /** A seat's refusal as its error, by the typed fields alone (the HTTP
  * `status`, the error `type`), never by its words. Only trouble that
  * passes by itself is silence; unknown is a failure. */

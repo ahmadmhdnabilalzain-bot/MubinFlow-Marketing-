@@ -100,7 +100,8 @@
   },
   {
    "files": [
-    "packages/host-prod/src/model-ask.ts"
+    "packages/host-prod/src/model-ask.ts",
+    "packages/worker-service/src/watch-seats.ts"
    ],
    "kind": "text",
    "why": "search and ads seat text: askOf runs generateWith"

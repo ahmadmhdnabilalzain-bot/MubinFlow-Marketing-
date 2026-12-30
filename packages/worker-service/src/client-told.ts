@@ -45,7 +45,7 @@ export async function clientTold(ports: ServicePorts,
 
 type Kept = Told & { was?: number | null; n?: number };
 
-const stamp = (ms: number): string => new Intl.DateTimeFormat("en-GB", {
+export const stamp = (ms: number): string => new Intl.DateTimeFormat("en-GB", {
   timeZone: "Asia/Dubai", weekday: "long", day: "numeric", month: "short",
   hour: "2-digit", minute: "2-digit", hour12: false }).format(
   new Date(ms)).replace(/,? (\d\d:\d\d)$/, " at $1");

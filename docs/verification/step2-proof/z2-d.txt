@@ -20,4 +20,16 @@ silent 5 days, then back, nobody acts (294a787b81, seat marked silent)
 
 missed asks on the order's clock: test red, mended, tests/order-held-clock
   related tests 88 files, 807 passed; typecheck and line length passed
-  whole worker-service suite: still running at this commit
+  whole worker-service suite: 300 files passed, 1 skipped;
+  2064 tests passed, 2 skipped, 0 failed (44 min)
+
+client acts 5, 9, 10: tests red on the lead's head, green after
+  worker-service client-act, logo, order-net   17 files, 121 passed
+  marketing act-5, launch, zip, adjust,
+    approval, website, delivery                14 files, 114 passed
+  marketing client-act-5, both ways             2 passed
+  worker-service client-act-11                  1 passed
+  apps/web timeline                            12 files, 97 passed
+  host-prod logo, website, order-net           10 files, 66 passed
+  journeys logo, website                        9 files, 30 passed
+  typecheck of the three packages and line length passed

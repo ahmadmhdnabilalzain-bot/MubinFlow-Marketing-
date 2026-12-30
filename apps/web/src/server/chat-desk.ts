@@ -154,7 +154,8 @@ async function tick(d: DeskDeps, mine: Map<string, Held>,
     const last = Math.max(open[0]!.at, ...t.lines.map((l) => l.at));
     // nothing runs while a failed turn waits its time: nothing to say
     const waits = t.lease === null
-      && (t.fails > 0 || open.every((m) => m.parked));
+      && (t.fails > 0 || t.quiet !== undefined
+        || open.every((m) => m.parked));
     // a retry of a message put aside says nothing again
     const again = open.some((m) => m.state === "taken")
       && open.every((m) => m.state !== "taken" || m.parked);
@@ -190,7 +191,8 @@ async function view(d: DeskDeps, client: string,
   const busy = open;
   const running = busy && t.lease !== null;
   return { version: t.version, busy, extras,
-    quiet: busy && !running && pending(t).every((m) => m.parked),
+    quiet: busy && !running && (t.quiet !== undefined
+      || pending(t).every((m) => m.parked)),
     step: running && t.run && d.now() - t.run.since >= STEP_AFTER_MS
       ? t.run.step : null };
 }

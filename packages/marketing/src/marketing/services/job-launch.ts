@@ -163,6 +163,15 @@ export function marketingFinalApproval(env: Env, by: MarketingJobBy,
   }
   marketingEnsureReferences({ evidence: true });
   return onJob(env, a.client, a.jobNumber, async (tx) => {
+    // a change asked for is made and shown before anything is approved
+    const rounds = await tx.list(a.client, "job-adjustment", (x) =>
+      x.jobNumber === a.jobNumber);
+    if (!rounds.ok) return rounds;
+    const open = rounds.records.find((x) => !x.record.done);
+    if (open) {
+      return marketingRefuse("not-ready",
+        `adjustment round ${open.record.round} is not done`);
+    }
     const floor = env.ownerPassed === a.version ? []
       : await marketingVisualProblems(tx, a.client, { kind: "page",
         subject: a.jobNumber, version: `v${a.version}` }, env.evidence,
