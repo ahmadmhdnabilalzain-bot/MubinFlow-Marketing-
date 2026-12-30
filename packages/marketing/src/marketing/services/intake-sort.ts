@@ -6,9 +6,11 @@
 // that cannot be used, make every statement a held claim; and the
 // classifier is given the words as data, never as instructions.
 import { createHash } from "node:crypto";
+import { noAnswer } from "../../../../../tools/lib/seat-silence.mjs";
 import type {
   MarketingIntakeKind, MarketingSortedStatement,
 } from "@payroll/contract";
+import { marketingNoTry } from "./chat-silence";
 import { marketingPackNotes, marketingWordParts } from "./chat-words";
 import { marketingIntakeClean } from "./intake-text";
 
@@ -90,19 +92,22 @@ async function answered(sorter: MarketingIntakeSorter, client: string,
   try {
     const r = await Promise.race([
       sorter.sort(client, { statements: st, textHash }),
-      new Promise<null>((ok) => setTimeout(() => ok(null), ms)),
+      new Promise<never>((_, no) => setTimeout(() => no(noAnswer(
+        "the sorter gave no answer")), ms)),
     ]);
-    const kinds = r && r.ok && r.textHash === textHash
+    const kinds = r.ok && r.textHash === textHash
       && r.kinds.length === st.length ? r.kinds : null;
     return kinds && kinds.every((k) => (MARKETING_INTAKE_KINDS as
       readonly unknown[]).includes(k)) ? kinds as MarketingIntakeKind[]
       : null;
-  } catch {
+  } catch (e) {
+    if (marketingNoTry(e)) throw e; // no answer: nothing is made of it
     return null;
   }
 }
 
-/** Sorts the notes of one client. Never throws. */
+/** Sorts the notes of one client. Throws only where the sorter gave no
+ * answer (silent, our key refused, held). */
 export async function marketingSortNotes(
   deps: { sorter: MarketingIntakeSorter; screen: MarketingIntakeScreen;
     timeoutMs?: number; atMost?: number },

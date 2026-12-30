@@ -6,9 +6,15 @@ import {
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import type { RunContext } from "@payroll/marketing-queue";
 import { ensureJobFolder } from "../src/job-usage";
 import { freshDb, host } from "./kit";
 import { paidOrder, signBrief } from "./seat-order";
+
+/** No road here takes more from a vendor in the middle of its run. */
+const ctx: RunContext = { more: async () => {
+  throw new Error("nothing more is taken here");
+} };
 
 const sdk = vi.hoisted(() => ({ ran: 0 }));
 vi.mock("../../runner/node_modules/@anthropic-ai/claude-agent-sdk/sdk.mjs",
@@ -56,7 +62,7 @@ async function agentRun(service: string, agent: string, artifact: string,
   const out: unknown[] = [];
   for (let i = 0; i < times; i++) {
     out.push(await h.queue.handlers["agent-run"]!.run({ client: CLIENT,
-      payload: { task } } as never).catch((e: Error) => e.message));
+      payload: { task } } as never, ctx).catch((e: Error) => e.message));
   }
   const rows = await h.ports.store.list(CLIENT, "alarm");
   await h.close();

@@ -7,6 +7,7 @@ import {
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import type { RunContext } from "@payroll/marketing-queue";
 import { sdkSee } from "@payroll/marketing-intake-reader";
 import {
   doorSession, modelSorter, newStats, runnerIntakeLooker,
@@ -24,7 +25,6 @@ import { hostGate } from "../src/gate";
 import { hostTeamSeat } from "../src/team-decide-step";
 import { gateTalksStep } from "../src/gate-talks-step";
 import { askOf, decideOf, readerOf } from "../src/model-ask";
-import { hostReadBack } from "../src/read-back-wiring";
 import { ENV, freshDb, FULL, hand, host, START } from "./kit";
 import { withUsage } from "../../../tools/lib/usage.mjs";
 import { ensureJobFolder, inOrderFile } from "../src/job-usage";
@@ -82,6 +82,11 @@ afterAll(() => {
   process.env = kept;
   rmSync(box, { recursive: true, force: true });
 });
+
+/** No road here takes more from a vendor in the middle of its run. */
+const ctx: RunContext = { more: async () => {
+  throw new Error("nothing more is taken here");
+} };
 
 const signBrief = (order: string) =>
   signed(path.join(box, "jobs"), order);
@@ -260,7 +265,7 @@ const WALKS: Record<string, () => Promise<void>> = {
   "mail reader": async () => {
     const before = sdk.calls.length;
     const h = await host(await freshDb(),
-      { mailReader: undefined });
+      { mailReader: null });
     await checkClientMessage({ client: "walk-client", key: "delivery/m1",
       en: "Your sales this month were AED 500.",
       ar: "إليكم ملخص مبيعاتكم لهذا الشهر." } as never)
@@ -286,7 +291,7 @@ const WALKS: Record<string, () => Promise<void>> = {
         todo: "Build the home page.", builtFrom: [], version: 1,
         state: "queued", createdAt: h.time.iso(),
         period: "2026-12-08-1d" } },
-    } as never);
+    } as never, ctx);
     expect(got).toMatchObject({ result: { run: { state: "done" } } });
     expect(sdk.calls.length).toBeGreaterThan(before);
     await h.close();
@@ -320,19 +325,6 @@ const WALKS: Record<string, () => Promise<void>> = {
         "website");
       await seat!({ seat: "account-manager", system: "Decide.",
         task: "The matter." } as never);
-    } finally {
-      lifted.now = false;
-    }
-    expect(asked()).toBeGreaterThan(before);
-  },
-  "read-back page, before payment": async () => {
-    const before = asked();
-    lifted.now = true;
-    try {
-      const rb = await hostReadBack(process.env);
-      await rb.page!({ client: "walk-client", facts: {
-        order: { service: "website" }, sector: "restaurant" } } as never)
-        .catch(() => undefined);
     } finally {
       lifted.now = false;
     }
@@ -375,19 +367,6 @@ const WALKS: Record<string, () => Promise<void>> = {
         pictures: ["p1"], sentences: [] } as never)
       .catch(() => undefined);
     expect(sdk.calls.length + ran).toBeGreaterThan(before);
-  },
-  "read-back of a website order": async () => {
-    const before = asked();
-    lifted.now = true;
-    try {
-      const rb = await hostReadBack(process.env);
-      const seat = rb.orders!.seat("walk-client");
-      await seat!({ seat: "account-manager", system: "Restate.",
-        task: "The order." } as never).catch(() => undefined);
-    } finally {
-      lifted.now = false;
-    }
-    expect(asked()).toBeGreaterThan(before);
   },
   "intake file reader": async () => {
     const before = sdk.calls.length;

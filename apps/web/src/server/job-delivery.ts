@@ -8,7 +8,7 @@ import { tooLong } from "@payroll/marketing-client-api/limits";
 import {
   marketingAdjustmentAsked, marketingBuildFactsOf, marketingPeriodAt,
   marketingKeptAll, marketingUnreadTell,
-  marketingTicketsOf, marketingFinalApproval,
+  marketingTicketsOf, marketingFinalApproval, MARKETING_CHANGE_OPEN,
   marketingHostingAnswered, marketingMayBuild, marketingOrderFacts,
   MARKETING_NONE_YET_STEPS, MARKETING_HOST_CHOICES,
   type MarketingHostChoice, type MarketingJobEnv,
@@ -226,12 +226,14 @@ export async function approveFinal(k: HostKit, seat: Seat, client: string,
   }
   const gone = await voidedAt(client);
   const env = { ...envOf(k), ...(gone ? { voidedAt: gone } : {}) };
-  return marketingFinalApproval(env, byClient(seat), { client,
+  const done = await marketingFinalApproval(env, byClient(seat), { client,
     jobNumber: job, version, at: env.now(), approvedBy: {
       name: seat.signer.name, role: seat.signer.role },
     ...(now ? { fingerprint: now.fingerprint,
       ...(now.inbox ? { inbox: now.inbox } : {}) } : {}),
     proof: "the approve button on the job page" });
+  return !done.ok && done.message.startsWith(MARKETING_CHANGE_OPEN)
+    ? { ...done, code: "change-first" } : done;
 }
 
 type LiveDeps = Pick<AutoLiveDeps, "http">;

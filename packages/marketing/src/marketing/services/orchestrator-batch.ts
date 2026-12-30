@@ -24,6 +24,10 @@ export function marketingParallelOf(n: number | undefined): number {
 const identity = (s: MarketingStep) => s.kind === "review" ? undefined
   : `${s.key ?? "-"}|${s.artifact}`;
 
+/** A step's name among those resting: the same work by the same seat. */
+const restOf = (s: MarketingStep) =>
+  JSON.stringify([s.kind, s.key, s.artifact, s.by]);
+
 /** What a batch came to. */
 export type Taken = "went" | "none" | "bound";
 
@@ -31,14 +35,17 @@ export type Taken = "went" | "none" | "bound";
  * them together and waits for all. */
 export async function marketingTakeBatch(e: MarketingWalkEnv,
   view: MarketingView, todo: readonly MarketingStep[], w: MarketingWalk,
-  batch: number): Promise<Taken> {
+  batch: number, resting = new Set<string>()): Promise<Taken> {
   const most = marketingParallelOf(e.options.parallel);
   const limit = e.options.maxRuns ?? 100;
   const ready: MarketingReady[] = [];
   const seen = new Set<string>();
+  const taken: string[] = [];
   let bound = false;
   for (const step of todo) {
     if (ready.length >= most) break;
+    // not reached or not begun this walk: the next walk asks it again
+    if (resting.has(restOf(step))) continue;
     const id = identity(step);
     if (id !== undefined && seen.has(id)) continue;
     const r = await marketingPrepareStep(e.ports, e.deps, view, step, w,
@@ -49,12 +56,16 @@ export async function marketingTakeBatch(e: MarketingWalkEnv,
     if (r.paid && ready.some((x) => x.paid)) continue;
     if (id !== undefined) seen.add(id);
     ready.push(r);
+    taken.push(restOf(step));
   }
   if (bound) w.boundReached = true;
   const ended = await marketingAll(ready.map((r) => marketingExecuteStep(
     e.ports, e.deps, r, w, batch)));
   // runs only placed, none ended: nothing changed for another batch
   if (ready.length > 0 && !bound) {
+    ended.forEach((x, n) => {
+      if (x === "not-started") resting.add(taken[n]!);
+    });
     return ended.some((x) => x !== "pending") ? "went" : "none";
   }
   return bound ? "bound" : "none";

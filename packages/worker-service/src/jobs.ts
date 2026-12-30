@@ -5,7 +5,8 @@
 import { untilFree } from "../../../tools/lib/file-lock.mjs";
 import { delayMatter, wordsOf, delayed, delayHeld, delayPassed }
   from "./delay-lines";
-import { closeAnswered, dueAfter } from "./order-held";
+import { closeAnswered } from "./order-close";
+import { dueAfter } from "./order-held";
 import { randomUUID } from "node:crypto";
 import {
   changeMark, recordStops, restMinutes, talkAnswered, WEEK_AT,

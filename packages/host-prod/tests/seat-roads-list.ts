@@ -15,8 +15,7 @@ export const SEAT_ROADS: Record<string, Road> = {
   "worker-service/src/watch-seats.ts": { walks: ["watch-after watcher",
     "watch-after rewrite"] },
   "host-prod/src/model-ask.ts": { walks: [...ADS, "ads creatives writer",
-    "search copy writer", "team decide seat",
-    "read-back page, before payment"] },
+    "search copy writer", "team decide seat"] },
   "host-prod/src/services.ts": { walks: ["intake sorter",
     "intake sorter, through the built host", "intake file reader"] },
   "host-prod/src/build.ts": { walks: ["intake picture looker",
@@ -56,13 +55,14 @@ export const SEAT_ROADS: Record<string, Road> = {
     notWalked: "no model call of its own: releases held pieces " },
   "host-prod/src/release-hold.ts": { walks: [],
     notWalked: "no model call of its own: compares the built files " },
+  "host-prod/src/search-doors.ts": { walks: [],
+    notWalked: "no door of its own: asks through askOf of model-ask, "
+      + "handed to it by runner-wiring" },
+  "host-prod/src/website-open.ts": { walks: [],
+    notWalked: "no model call: records the client's yes on the order "
+      + "with a pure function of the read-back tool" },
   "host-prod/src/queue.ts": { walks: [
     "agent run of a website order"] },
-  "host-prod/src/read-back-website.ts": { walks: [
-    "read-back of a website order"] },
-  "host-prod/src/read-back-wiring.ts": { walks: [
-    "read-back page, before payment",
-    "read-back of a website order"] },
   "host-prod/src/runner-wiring.ts": { walks: ["search copy writer"] },
   "host-prod/src/team-decide-step.ts": { walks: ["team decide seat"] },
   "host-prod/src/support-promise-step.ts": { walks: [

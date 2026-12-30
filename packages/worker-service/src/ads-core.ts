@@ -213,8 +213,13 @@ function owedByClient(s: AdsState | undefined): boolean {
   }
   if (step === "money") return !!s!.moneyAsked && !s!.money;
   return step === "creatives" && !!s!.link && !s!.asks?.make
-    && Object.values(s!.creatives).some((c) => c.status === "shown");
+    && shownAds(s!).length > 0;
 }
+
+/** The ads put to the client and still open. One that waits for its
+ * film's report was never put to them: that wait is ours. */
+const shownAds = (s: AdsState) => Object.values(s.creatives)
+  .filter((c) => c.status === "shown" && !c.creative?.waiting);
 
 /** When the question the client is asked now was put to them: the 30 days
  * count from it, never from the payment or an earlier step (4rg). */
@@ -222,8 +227,7 @@ function askedAt(s: AdsState): string {
   const put = s.step === "link" ? s.linkAsked && new Date(
       Date.parse(s.linkAsked) + (s.linkAway ?? 0)).toISOString()
     : s.step === "money" ? s.moneyAsked
-    : Object.values(s.creatives).filter((c) => c.status === "shown")
-      .map((c) => c.shownAt).sort().at(-1);
+    : shownAds(s).map((c) => c.shownAt).sort().at(-1);
   return put ?? s.since;
 }
 
