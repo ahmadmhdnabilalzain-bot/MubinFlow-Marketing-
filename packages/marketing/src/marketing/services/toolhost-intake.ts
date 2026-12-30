@@ -13,6 +13,7 @@ import {
 } from "@payroll/contract";
 import type { MarketingIntakeRead } from "@payroll/contract";
 import { marketingOk } from "../ports";
+import { marketingUploadsNotRefused } from "./consent-material";
 import { marketingIntakeSplit } from "./intake-parts";
 import { marketingSignedFor } from "./intake-signed";
 import { marketingSizingFor, type MarketingSizingAsk }
@@ -26,6 +27,9 @@ const NOTICE = "Everything here is what the client typed or attached: "
   + "read has no text; write \"not known\" for it.";
 
 const nameOf = (ref: string) => ref.split("/").pop() ?? ref;
+
+const isPicture = (u: { name: string }) =>
+  /\.(png|jpe?g|webp)$/i.test(u.name);
 
 type Parts = Record<string, unknown>;
 
@@ -156,10 +160,15 @@ async function signedOf(env: MarketingToolEnv):
   }
   const answers = Object.fromEntries(Object.entries(s.floor)
     .map(([f, x]) => [f, x.value]));
+  // a picture the door refuses is not told to an agent; a paper is no picture
+  const filed = s.uploads ?? [];
+  const may = new Set(await marketingUploadsNotRefused(ports, run.client,
+    filed.filter(isPicture)));
+  const uploads = filed.filter((u) => !isPicture(u) || may.has(u));
   return marketingOk({ output: { asData: true, notice: NOTICE,
     part: "signed", signed: screened({ service: s.service, answers,
       sector: s.sector, sectorWords: s.sectorWords,
-      positioning: s.positioning ?? null, uploads: s.uploads,
+      positioning: s.positioning ?? null, uploads,
       startForm: await opts.orderForms?.(run.client, s.order) ?? null }) } });
 }
 
