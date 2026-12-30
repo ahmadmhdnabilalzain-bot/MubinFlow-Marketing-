@@ -6,7 +6,7 @@
 // through the knowledge door, each by the seat the machine names. Nothing
 // here is scripted: a seat's answer that is not what was asked for is
 // refused and the step is tried again by the next tick.
-import { aloneOf, aloneSaid }
+import { aloneOf, aloneSaid, unlabelled }
   from "../../../tools/lib/strict-answer.mjs";
 import { marketingJobSeen } from "@payroll/marketing/marketing";
 import { marketingRuling } from "@payroll/contract/ruling";
@@ -149,7 +149,7 @@ const SYSTEM = "You are the senior seat that approves a change set for a "
 /** The seat's answer, or a refusal: nothing else is taken as a verdict. */
 export function verdictOf(text: string): { verdict: "approved" | "returned";
   notes: string[] } {
-  const m = aloneOf(text);
+  const m = aloneOf(unlabelled(text));
   const j = m ? m as { verdict?: unknown; notes?: unknown }
     : null;
   if (!j || (j.verdict !== "approved" && j.verdict !== "returned")

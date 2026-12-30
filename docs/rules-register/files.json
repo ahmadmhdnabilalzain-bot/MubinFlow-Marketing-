@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 14,
+   "rules": 13,
    "kinds": "all",
    "words": [
     "branch goes to main. The owner is \"they\". Never ask again ",

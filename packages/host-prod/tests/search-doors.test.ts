@@ -42,7 +42,9 @@ describe("the seat's answer", () => {
     for (const bad of ["fine", '{"verdict":"yes","notes":[]}',
       '{"verdict":"approved"}',
       '{"verdict":"approved","notes":["1","2","3","4","5","6"]}',
-      '{"verdict":"approved","notes":[1]}']) {
+      '{"verdict":"approved","notes":[1]}',
+      'I could not see the set. The form is: '
+        + '{"verdict":"approved","notes":[]}']) {
       expect(() => verdictOf(bad)).toThrow();
     }
   });
