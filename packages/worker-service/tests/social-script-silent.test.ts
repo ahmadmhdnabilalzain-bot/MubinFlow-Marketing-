@@ -4,7 +4,18 @@
 // silence meanwhile, and is used once the writer answers.
 import { describe, expect, it } from "vitest";
 import { noAnswer } from "../../../tools/lib/seat-silence.mjs";
+import type { ClientAct } from "../src/social-order-types";
 import { monthRig, MIX1 } from "./social-month-kit";
+
+// the store keeps each act until it is taken, oldest first
+const stored = (r: ReturnType<typeof monthRig>) => {
+  const acts: (ClientAct & { settled?: boolean })[] = [];
+  r.ports.acts = async () => acts.filter((a) => !a.settled);
+  r.ports.settle = async (_c, _o, id) => {
+    acts.find((a) => a.id === id)!.settled = true;
+  };
+  return acts;
+};
 
 describe("a silent check of an edited script", () => {
   it("waits, one row, then the edit is used", async () => {
@@ -17,11 +28,8 @@ describe("a silent check of an edited script", () => {
       return real(...a);
     };
     await r.tick();
-    r.acts.push({ id: "e1", piece: "p11", kind: "script-edit",
-      text: "Warm bread at dawn", at: "" });
-    // the rig hands an act over once: the real store keeps it until taken
-    const pending = r.acts.splice(0);
-    r.ports.acts = async () => pending;
+    stored(r).push({ id: "e1", piece: "p11", kind: "script-edit",
+      text: "Warm bread at dawn", at: r.now() });
     const matters = async () => (await r.rec.list<{ status: string;
       reasons: string[] }>("senior-queue")).filter((x) =>
       x.value.status === "open" && /writer/.test(x.value.reasons.join()));
@@ -35,29 +43,72 @@ describe("a silent check of an edited script", () => {
     expect(await r.keys()).not.toContain("p11/script-returned/e1");
     down = false;
     for (let h = 0; h < 7; h++) { r.hours(1); await r.tick(); }
-    expect(r.calls.videoScripts["p11"]).toBe("Warm bread at dawn");
-    expect((await piece()).scripting).toMatchObject({ by: "edited",
+    // words that waited are shown again before anything is made
+    expect((await piece()).scripting).toMatchObject({ status: "open",
       edits: 1 });
+    expect(await r.keys()).toContain("p11/script-ready-1");
+    expect(r.calls.videoScripts["p11"]).toBeUndefined();
     expect(await matters()).toHaveLength(0);
   });
 
-  it("an approval while the edit waits ends its row", async () => {
+  it.each(["script-edit", "comment"] as const)(
+    "a %s that waited is not approved by an earlier yes", async (kind) => {
+      const r = monthRig({ mix: MIX1, firstDay: "2026-12-28", plan: true });
+      const real = r.ports.checkScript!;
+      let down = true;
+      r.ports.checkScript = async (...a) => {
+        if (down) throw noAnswer("no answer");
+        return real(...a);
+      };
+      const acts = stored(r);
+      await r.tick();
+      const piece = async () => (await r.state())!.pieces.find((x) =>
+        x.id === "p11")!;
+      const say = async (a: object) => {
+        acts.push({ piece: "p11", at: r.now(), ...a } as never);
+        r.hours(1);
+        await r.tick();
+      };
+      await say({ id: "w1", kind, text: "Warm bread at dawn" });
+      await say({ id: "a1", kind: "script-approve" });
+      expect(acts.filter((a) => !a.settled)).toHaveLength(2);
+      down = false;
+      for (let h = 0; h < 7; h++) { r.hours(1); await r.tick(); }
+      expect(acts.filter((a) => !a.settled)).toHaveLength(0);
+      expect((await piece()).scripting).toMatchObject({ status: "open",
+        edits: 1 });
+      expect(await r.keys()).toContain("p11/script-ready-1");
+      expect(r.calls.videoScripts["p11"]).toBeUndefined();
+      // a yes given once the new words were shown does approve them
+      await say({ id: "a2", kind: "script-approve" });
+      expect((await piece()).scripting).toMatchObject({
+        status: "approved", by: "client" });
+    });
+  it("an edit answered at once is approved as before", async () => {
     const r = monthRig({ mix: MIX1, firstDay: "2026-12-28", plan: true });
-    r.ports.checkScript = async () => { throw noAnswer("no answer"); };
+    const acts = stored(r);
     await r.tick();
-    const acts = [{ id: "e1", piece: "p11", kind: "script-edit" as const,
-      text: "Warm bread at dawn", at: "" }];
-    r.ports.acts = async () => acts as never;
-    const rows = async () => (await r.rec.list<{ status: string }>(
-      "senior-queue")).filter((x) => x.value.status === "open").length;
-    for (let h = 0; h < 12; h++) { r.hours(1); await r.tick(); }
-    expect(await rows()).toBe(1);
-    acts.splice(0, 1, { id: "a1", piece: "p11",
-      kind: "script-approve" as never, text: "", at: "" });
+    acts.push({ id: "e1", piece: "p11", kind: "script-edit",
+      text: "Warm bread at dawn", at: r.now() } as never);
     r.hours(1); await r.tick();
     const p = (await r.state())!.pieces.find((x) => x.id === "p11")!;
-    expect(p.scripting).toMatchObject({ status: "approved", by: "client" });
-    expect(p.scripting!.quiet).toBeUndefined();
-    expect(await rows()).toBe(0);
+    expect(p.scripting).toMatchObject({ status: "approved", by: "edited" });
+  });
+});
+
+describe("a refused key on the check of an edit", () => {
+  it("is the team's at once, as one row", async () => {
+    const r = monthRig({ mix: MIX1, firstDay: "2026-12-28", plan: true });
+    r.ports.checkScript = async () => {
+      throw Object.assign(new Error("refused"), { account: true });
+    };
+    await r.tick();
+    stored(r).push({ id: "e1", piece: "p11", kind: "script-edit",
+      text: "Warm bread at dawn", at: r.now() });
+    r.hours(1); await r.tick();
+    const rows = (await r.rec.list<{ status: string; reasons: string[] }>(
+      "senior-queue")).filter((x) => x.value.status === "open");
+    expect(rows.map((x) => x.value.reasons.join()))
+      .toEqual([expect.stringContaining("was refused")]);
   });
 });
