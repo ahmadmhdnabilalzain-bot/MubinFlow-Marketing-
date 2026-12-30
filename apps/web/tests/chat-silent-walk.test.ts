@@ -8,10 +8,15 @@ import { recordTurns, setChatPeople } from "../src/server/chat";
 import { noChatReviewer } from "../src/server/chat-run";
 import { threadSay } from "../src/server/data/mine-thread";
 import { setAdjustAgent } from "../src/server/job-change";
+import { setConceptAgent } from "../src/server/concept-say";
+import { sayConcepts } from "../src/server/data/mine-concept-chat";
 import { desk } from "../src/server/chat-desk-host";
 import { postFiles, postTalk } from "../src/server/chat-desk-post";
 import { noAnswer } from "../../../tools/lib/seat-silence.mjs";
+import { loadFixture } from
+  "../../../packages/contract/tests/marketing-fixture";
 import { CLIENT, jobWorld } from "./job-world";
+import { payOrder, seedPreviews } from "./concept-seed";
 import { seedThread } from "./thread-world";
 
 process.env["MARKETING_AUTH"] = "scripted";
@@ -32,10 +37,19 @@ beforeAll(async () => {
     quietly();
     return { shows: "a shop front", own: true, sharp: true,
       privateData: false };
+  }, reader: async ({ extension }: { extension: string }) => {
+    quietly();
+    return extension === "txt"
+      ? { ok: true as const, text: "password: Zx9!kq27pLm44" }
+      : { ok: false as const, reason: "unreadable" as const };
   }, reviewer: noChatReviewer, watch: { notify: async () => {},
     read: async () => ({ ok: true, lost: false, reason: "",
       words: "I have read it and it may go." }) } };
   setChatPeople(people);
+  setConceptAgent(async () => {
+    quietly();
+    return { say: "What is missing for you?" };
+  });
   setAdjustAgent(async () => {
     quietly();
     return { say: "I will make it larger. Shall I?" };
@@ -107,6 +121,50 @@ describe("a silent seat, end to end", () => {
       expect(g.ok && g.record.uploads.at(-1)).toMatchObject({ read: true,
         summary: "a shop front" });
     });
+  it("a held file found to hold a password: the client is told",
+    async () => {
+      down = true;
+      vi.useFakeTimers({ toFake: ["Date"] });
+      expect(await postFiles(owner(), "website", { id: "m-secret",
+        text: "Our notes" }, [{ name: "notes.txt",
+        bytes: new TextEncoder().encode("anything") }]))
+        .toEqual({ ok: true });
+      await vi.waitFor(async () => expect((await viewOf("website"))
+        .quiet).toBe(true));
+      down = false;
+      await later(6 * 60);
+      const codes = (await viewOf("website")).extras.map((x) => x.code);
+      expect(codes).toContain("secret");
+      const g = await w.kit.ports.store.get(CLIENT, "intake-chat",
+        marketingChatKey(CLIENT, "website"));
+      const up = g.ok ? g.record.uploads.at(-1)! : undefined;
+      expect(up?.summary).toContain("was not kept");
+      expect((await w.kit.ports.files.read(CLIENT, up!.ref)).ok)
+        .toBe(false);
+    });
+  it("the concept chat over the API waits the same way", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    await seedPreviews(w.kit, w.job);
+    const f = loadFixture("website-concept");
+    const made = await w.kit.ports.store.create(CLIENT, "document",
+      { client: CLIENT, jobNumber: w.job, envelope: {
+        ...(f["envelope"] as object), client: CLIENT, version: 50,
+        status: "signed-off" }, body: f["body"] } as never);
+    expect(made.ok).toBe(true);
+    await payOrder(w.kit, w.orderId);
+    down = true;
+    const talk = `concept:${w.job}:${w.orderId}`;
+    const r = await sayConcepts(owner(), CLIENT, w.orderId,
+      "Make it larger");
+    expect(r).toMatchObject({ ok: false, code: "agent-silent" });
+    expect(await viewOf(talk)).toMatchObject({ busy: true, quiet: true });
+    down = false;
+    await later(11);
+    expect(await viewOf(talk)).toMatchObject({ busy: false });
+    const g = await w.kit.ports.store.get(CLIENT, "concept-chat", w.job);
+    expect(g.ok && g.record.turns.map((t) => t.text))
+      .toEqual(["Make it larger", "What is missing for you?"]);
+  });
   it("the change chat", async () => {
     const talk = `adjust:${w.job}`;
     await walk(talk, async () => {

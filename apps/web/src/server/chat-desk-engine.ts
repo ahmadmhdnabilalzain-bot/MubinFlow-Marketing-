@@ -5,7 +5,8 @@
 import { marketingChatKey,
   type MarketingIntakeService } from "@payroll/contract";
 import { tooLong } from "@payroll/marketing-client-api/limits";
-import { marketingSceneStateStore } from "@payroll/marketing/marketing";
+import { marketingSceneStateStore, MARKETING_UPLOAD_SECRET }
+  from "@payroll/marketing/marketing";
 import { answeredIn, recordTurns, runChat } from "./chat";
 import type {
   DeskEngine, DeskSaid, DeskTurn, Step, Wanted,
@@ -85,6 +86,23 @@ async function upload(client: string, talk: string, text: string,
   return said;
 }
 
+/** Runs one act of an intake chat and says where a file that waited was
+ * found to hold a secret. */
+async function reading(client: string, talk: string,
+  act: () => Promise<DeskSaid>): Promise<DeskSaid> {
+  const uploads = async () => {
+    const g = await (await kit()).ports.store.get(client, "intake-chat",
+      marketingChatKey(client, talk as MarketingIntakeService));
+    return g.ok ? g.record.uploads : [];
+  };
+  const waited = new Set((await uploads()).filter((u) => u.waiting)
+    .map((u) => u.ref));
+  const said = await act();
+  const found = waited.size > 0 && (await uploads()).some((u) =>
+    waited.has(u.ref) && u.summary === MARKETING_UPLOAD_SECRET);
+  return found ? { ...said, secret: true } : said;
+}
+
 export async function deskEngine(): Promise<DeskEngine> {
   const marks = await loadServer<typeof import("./chat-desk-marks")>(
     "chat-desk-marks.ts");
@@ -97,23 +115,24 @@ export async function deskEngine(): Promise<DeskEngine> {
         message: "shorten the words and send them again" };
       const n = talkName(talk);
       return n.kind === "intake"
-        ? runChat({ kind: "reply", client, text, service: talk }, step,
-          wanted)
+        ? reading(client, talk, () => runChat({ kind: "reply", client,
+          text, service: talk }, step, wanted))
         : orderChat(guardedKit(await kit(), wanted), seatOf(client, by),
           n, text, false);
     },
     resume: async (client, talk, step, by, wanted, words) => {
       const n = talkName(talk);
       if (n.kind === "intake") {
-        return runChat({ kind: "resume", client, service: talk }, step,
-          wanted);
+        return reading(client, talk, () => runChat({ kind: "resume",
+          client, service: talk }, step, wanted));
       }
       const last = (await turns(client, talk)).filter((t) =>
         t.from === "client").at(-1);
       return orderChat(guardedKit(await kit(), wanted),
         seatOf(client, by), n, words ?? last?.text ?? "", true);
     },
-    upload,
+    upload: (client, talk, text, files, step, wanted) => reading(client,
+      talk, () => upload(client, talk, text, files, step, wanted)),
     stored: async (client, talk, ids) => {
       const n = talkName(talk);
       await marks.markStored(client, n.kind === "intake" ? undefined
