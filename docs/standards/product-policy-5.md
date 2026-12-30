@@ -219,7 +219,7 @@ search-optimisation, search-keywords, website.
 
 #### `client-brief`
 Service: always. Cadence: once.
-Client approval: always. Release: yes, by client.
+Client approval: always. Release: no.
 Screen: intake.
 Needs: none.
 
@@ -237,7 +237,7 @@ Needs: client-brief, access-checklist.
 
 #### `arabic-brand-sheet`
 Service: always. Cadence: once.
-Client approval: always. Release: yes, by client.
+Client approval: none. Release: no.
 Screen: strategy.
 Needs: client-brief, marketing-strategy (logo-not-sold-alone).
 
@@ -255,7 +255,7 @@ Needs: client-brief.
 
 #### `marketing-strategy`
 Service: always. Cadence: once.
-Client approval: always. Release: yes, by client.
+Client approval: none. Release: no.
 Screen: strategy.
 Needs: client-brief, research-dossier.
 

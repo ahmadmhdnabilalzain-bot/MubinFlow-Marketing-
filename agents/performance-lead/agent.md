@@ -822,7 +822,7 @@ tools:
   - reviewed by: none
   - signed off by: `managing-director`
   - client approval: none
-  - needs first: `marketing-strategy` (signed-off, client approved)
+  - needs first: `marketing-strategy` (signed-off)
   - hands off to: `ppc-specialist`, `seo-specialist`, `account-manager`,
     `marketing-analyst` (one Hand-off row for each, and no other; the signer and
     reviewers are reached by the sign-off route, not a Hand-off row)

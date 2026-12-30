@@ -837,18 +837,18 @@ tools:
   - stage planning; cadence on-event
   - reviewed by: none
   - signed off by: `managing-director`
-  - client approval: always
+  - client approval: none
   - needs first: `roadmap-90d` (signed-off); `work-request` (draft)
   - hands off to: `project-manager`, `operations-manager`, `managing-director`
     (one Hand-off row for each, and no other; the signer and reviewers are
     reached by the sign-off route, not a Hand-off row)
   - feeds: none
-  - released: yes, by the client's own release
+  - released: no, this kind of document is never released
 - `website-brief`: Website brief: goals, pages, audience, proof, limits
   - stage strategy; cadence once
   - reviewed by: `marketing-strategist`
   - signed off by: `operations-manager`
-  - client approval: always
+  - client approval: none
   - needs first: `assessment-website` (signed-off); `client-brief` (signed-off);
     `marketing-strategy` (signed-off)
   - hands off to: `marketing-strategist`, `creative-director`, `web-developer`,
@@ -856,7 +856,7 @@ tools:
     the signer and reviewers are reached by the sign-off route, not a Hand-off
     row)
   - feeds: none
-  - released: yes, by the client's own release
+  - released: no, this kind of document is never released
 - `website-motion-choice`: Website motion choice: live 3D, film or made 3D
   - stage production; cadence once
   - reviewed by: `creative-director`

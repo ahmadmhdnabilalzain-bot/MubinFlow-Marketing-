@@ -17,16 +17,14 @@
         }
       ],
       "cadence": "once",
-      "clientApproval": "always",
-      "release": true,
-      "releasedBy": "client"
+      "clientApproval": "none",
+      "release": false
     },
     "client-brief": {
       "needs": [],
       "cadence": "once",
       "clientApproval": "always",
-      "release": true,
-      "releasedBy": "client",
+      "release": false,
       "needsWhen": []
     },
     "access-checklist": {

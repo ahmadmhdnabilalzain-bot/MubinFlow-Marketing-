@@ -822,13 +822,13 @@ tools:
   - stage onboarding; cadence once
   - reviewed by: `arabic-editor`, `gulf-reader`
   - signed off by: `creative-director`
-  - client approval: always
+  - client approval: none
   - needs first: `client-brief` (signed-off)
   - hands off to: `creative-director`, `arabic-editor`, `graphic-designer` (one
     Hand-off row for each, and no other; the signer and reviewers are reached by
     the sign-off route, not a Hand-off row)
   - feeds: none
-  - released: yes, by the client's own release
+  - released: no, this kind of document is never released
 - `logo-routes`: Logo concept routes with size tests and mock-ups
   - stage production; cadence once
   - reviewed by: `arabic-editor`, `gulf-reader`, `quality-reviewer`

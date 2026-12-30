@@ -22,8 +22,8 @@ Needs: website-build.
 
 #### `website-brief`
 Service: website. Cadence: once.
-Client approval: always. Release: yes, by client.
-Screen: queue, with the action it feeds.
+Client approval: none. Release: no.
+Screen: none.
 Needs: assessment-website, client-brief, marketing-strategy.
 
 #### `website-concept`
@@ -110,8 +110,8 @@ Needs: website-build, qa-report, usage-report.
 
 #### `logo-brief`
 Service: logo-identity. Cadence: once.
-Client approval: always. Release: yes, by client.
-Screen: queue, with the action it feeds.
+Client approval: none. Release: no.
+Screen: none.
 Needs: client-brief.
 
 #### `logo-routes`

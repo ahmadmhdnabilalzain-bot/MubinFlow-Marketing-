@@ -824,8 +824,8 @@ tools:
   - signed off by: `account-manager`
   - client approval: none
   - needs first: `client-brief` (signed-off); `access-checklist` (signed-off)
-  - needs first for v2: `marketing-strategy` (signed-off, client approved);
-    `budget-allocation` (signed-off)
+  - needs first for v2: `marketing-strategy` (signed-off); `budget-allocation`
+    (signed-off)
   - hands off to: `web-developer`, `ppc-specialist`, `seo-specialist`,
     `marketing-strategist`, `performance-lead`, `social-media-manager` (one
     Hand-off row for each, and no other; the signer and reviewers are reached by

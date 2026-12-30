@@ -825,7 +825,7 @@ tools:
   - needs first: nothing
   - hands off to: every agent (one Hand-off row, `to` "all", and no other)
   - feeds: none
-  - released: yes, by the client's own release
+  - released: no, this kind of document is never released
 - `access-checklist`: Account access and asset checklist
   - stage onboarding; cadence once
   - reviewed by: none

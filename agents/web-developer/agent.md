@@ -862,8 +862,8 @@ tools:
   - client approval: none
   - needs first: `website-copy` (signed-off); `website-visuals` (signed-off);
     `website-design` (signed-off); `measurement-plan` (signed-off);
-    `website-brief` (signed-off, client approved); `website-motion-choice`
-    (signed-off, client approved)
+    `website-brief` (signed-off); `website-motion-choice` (signed-off, client
+    approved)
   - needs first when the client chose a film or made 3D: `website-motion`
     (signed-off)
   - hands off to: `project-manager`, `seo-specialist`, `cro-specialist`,

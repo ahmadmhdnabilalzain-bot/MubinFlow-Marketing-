@@ -822,9 +822,9 @@ tools:
   - reviewed by: none
   - signed off by: `operations-manager`
   - client approval: none
-  - needs first: `roadmap-90d` (signed-off); `marketing-strategy` (signed-off,
-    client approved); `client-brief` (signed-off); `onboarding-pack`
-    (signed-off); `content-pillars` (signed-off)
+  - needs first: `roadmap-90d` (signed-off); `marketing-strategy` (signed-off);
+    `client-brief` (signed-off); `onboarding-pack` (signed-off);
+    `content-pillars` (signed-off)
   - hands off to: every agent (one Hand-off row, `to` "all", and no other)
   - feeds: none
   - released: no, this kind of document is never released

@@ -10,7 +10,7 @@ export const MARKETING_LIFECYCLE = {
       { artifact: "website-visuals", status: "signed-off" },
       { artifact: "website-design", status: "signed-off" },
       { artifact: "measurement-plan", status: "signed-off" },
-      { artifact: "website-brief", status: "signed-off", clientApproved: true },
+      { artifact: "website-brief", status: "signed-off" },
       {
         artifact: "website-motion-choice",
         status: "signed-off",
@@ -222,9 +222,8 @@ export const MARKETING_LIFECYCLE = {
     stage: "onboarding",
     needs: [{ artifact: "client-brief", status: "signed-off" }],
     cadence: "once",
-    clientApproval: "always",
-    release: true,
-    releasedBy: "client",
+    clientApproval: "none",
+    release: false,
     feeds: [],
   },
   "client-brief": {
@@ -233,8 +232,7 @@ export const MARKETING_LIFECYCLE = {
     needsWhen: [],
     cadence: "once",
     clientApproval: "always",
-    release: true,
-    releasedBy: "client",
+    release: false,
     feeds: [],
   },
   "access-checklist": {
@@ -391,11 +389,7 @@ export const MARKETING_LIFECYCLE = {
     stage: "planning",
     needs: [
       { artifact: "roadmap-90d", status: "signed-off" },
-      {
-        artifact: "marketing-strategy",
-        status: "signed-off",
-        clientApproved: true,
-      },
+      { artifact: "marketing-strategy", status: "signed-off" },
       { artifact: "client-brief", status: "signed-off" },
       { artifact: "onboarding-pack", status: "signed-off" },
       { artifact: "content-pillars", status: "signed-off" },
@@ -445,9 +439,8 @@ export const MARKETING_LIFECYCLE = {
     ],
     needsWhen: [],
     cadence: "on-event",
-    clientApproval: "always",
-    release: true,
-    releasedBy: "client",
+    clientApproval: "none",
+    release: false,
     feeds: [],
   },
   "council-record": {
@@ -1192,9 +1185,8 @@ export const MARKETING_LIFECYCLE = {
       { artifact: "marketing-strategy", status: "signed-off" },
     ],
     cadence: "once",
-    clientApproval: "always",
-    release: true,
-    releasedBy: "client",
+    clientApproval: "none",
+    release: false,
     feeds: [],
   },
   "measurement-plan": {
@@ -1204,11 +1196,7 @@ export const MARKETING_LIFECYCLE = {
       { artifact: "access-checklist", status: "signed-off" },
     ],
     needsV2: [
-      {
-        artifact: "marketing-strategy",
-        status: "signed-off",
-        clientApproved: true,
-      },
+      { artifact: "marketing-strategy", status: "signed-off" },
       { artifact: "budget-allocation", status: "signed-off" },
     ],
     needsFields: [
@@ -1250,9 +1238,8 @@ export const MARKETING_LIFECYCLE = {
       "goalTargetCeilingLeadDefinition.targetDate",
     ],
     cadence: "once",
-    clientApproval: "always",
-    release: true,
-    releasedBy: "client",
+    clientApproval: "none",
+    release: false,
     feeds: [],
   },
   "arabic-brand-sheet": {
@@ -1276,20 +1263,13 @@ export const MARKETING_LIFECYCLE = {
       },
     ],
     cadence: "once",
-    clientApproval: "always",
-    release: true,
-    releasedBy: "client",
+    clientApproval: "none",
+    release: false,
     feeds: [],
   },
   "budget-allocation": {
     stage: "strategy",
-    needs: [
-      {
-        artifact: "marketing-strategy",
-        status: "signed-off",
-        clientApproved: true,
-      },
-    ],
+    needs: [{ artifact: "marketing-strategy", status: "signed-off" }],
     needsFields: ["budget.mediaMonthly"],
     cadence: "monthly",
     holds: "plan",
@@ -1302,11 +1282,7 @@ export const MARKETING_LIFECYCLE = {
   "roadmap-90d": {
     stage: "strategy",
     needs: [
-      {
-        artifact: "marketing-strategy",
-        status: "signed-off",
-        clientApproved: true,
-      },
+      { artifact: "marketing-strategy", status: "signed-off" },
       { artifact: "measurement-plan", status: "signed-off", version: "v2" },
     ],
     cadence: "quarterly",

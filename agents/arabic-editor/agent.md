@@ -819,7 +819,7 @@ tools:
   - stage strategy; cadence once
   - reviewed by: none
   - signed off by: `creative-director`
-  - client approval: always
+  - client approval: none
   - needs first: `client-brief` (signed-off)
   - needs first when the client did not buy a logo alone: `marketing-strategy`
     (signed-off)
@@ -829,7 +829,7 @@ tools:
     `marketing-analyst` (one Hand-off row for each, and no other; the signer and
     reviewers are reached by the sign-off route, not a Hand-off row)
   - feeds: none
-  - released: yes, by the client's own release
+  - released: no, this kind of document is never released
 
 ### What else you handle
 

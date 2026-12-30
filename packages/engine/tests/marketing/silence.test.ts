@@ -16,7 +16,7 @@ const base = (over: Partial<MarketingSilenceFacts> = {}):
   step: "client-approve", shownAt: at(0), now: at(30), regulated: false,
   ...over });
 const hours = fc.double({ min: 0, max: 2000, noNaN: true });
-const NOT_PIECES = ["agency-recommendation", "period-budget",
+const NOT_PIECES = ["period-budget",
   "budget-allocation", "marketing-strategy", "content-calendar"];
 
 describe("silence approves a piece", () => {

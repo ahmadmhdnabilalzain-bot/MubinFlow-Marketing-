@@ -847,7 +847,7 @@ tools:
   - reviewed by: `creative-director`
   - signed off by: `account-manager`
   - approved by: `managing-director` when major
-  - client approval: always
+  - client approval: none
   - needs first: `client-brief` (signed-off); `research-dossier` (signed-off)
   - hands off to: `project-manager`, `creative-director`, `performance-lead`,
     `social-media-manager`, `seo-specialist`, `ppc-specialist`,
@@ -855,14 +855,14 @@ tools:
     other; the signer and reviewers are reached by the sign-off route, not a
     Hand-off row)
   - feeds: none
-  - released: yes, by the client's own release
+  - released: no, this kind of document is never released
 - `roadmap-90d`: 90-day roadmap
   - stage strategy; cadence quarterly
   - reviewed by: none
   - signed off by: `account-manager`
   - client approval: none
-  - needs first: `marketing-strategy` (signed-off, client approved);
-    `measurement-plan` (signed-off, v2)
+  - needs first: `marketing-strategy` (signed-off); `measurement-plan`
+    (signed-off, v2)
   - hands off to: `project-manager`, `account-manager` (one Hand-off row for
     each, and no other; the signer and reviewers are reached by the sign-off
     route, not a Hand-off row)

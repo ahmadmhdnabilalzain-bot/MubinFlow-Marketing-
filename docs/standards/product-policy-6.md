@@ -29,7 +29,7 @@ Needs: client-brief, marketing-strategy.
 
 #### `request-routing`
 Service: always. Cadence: on-event.
-Client approval: always. Release: yes, by client.
+Client approval: none. Release: no.
 Screen: change.
 Needs: roadmap-90d, work-request.
 
