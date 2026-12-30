@@ -6,7 +6,8 @@
  ],
  "always": [
   "org/gone-by-owner.json", "tools/gone-by-owner.test.mjs",
-  "LEDGER.md", "HANDOVER.md"
+  "LEDGER.md", "HANDOVER.md",
+    "docs/verification/clean-up/files.txt"
  ],
  "things": [
   {
