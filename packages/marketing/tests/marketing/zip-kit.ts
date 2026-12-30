@@ -101,9 +101,15 @@ export async function ready(w: W, between?: () => Promise<unknown>,
 
 /** The entries of a zip, read back. */
 export function readZip(buf: Buffer): Map<string, string> {
+  return new Map([...readZipBytes(buf)].map(([k, v]) =>
+    [k, v.toString()]));
+}
+
+/** The same entries as bytes, for the PDFs. */
+export function readZipBytes(buf: Buffer): Map<string, Buffer> {
   let end = buf.length - 22;
   while (end >= 0 && buf.readUInt32LE(end) !== 0x06054b50) end--;
-  const out = new Map<string, string>();
+  const out = new Map<string, Buffer>();
   let at = buf.readUInt32LE(end + 16);
   for (let i = 0; i < buf.readUInt16LE(end + 10); i++) {
     const method = buf.readUInt16LE(at + 10), size = buf.readUInt32LE(at + 20);
@@ -112,7 +118,7 @@ export function readZip(buf: Buffer): Map<string, string> {
     const start = local + 30 + buf.readUInt16LE(local + 26)
       + buf.readUInt16LE(local + 28);
     const raw = buf.subarray(start, start + size);
-    out.set(name, (method === 0 ? raw : inflateRawSync(raw)).toString());
+    out.set(name, method === 0 ? raw : inflateRawSync(raw));
     at += 46 + n + buf.readUInt16LE(at + 30) + buf.readUInt16LE(at + 32);
   }
   return out;

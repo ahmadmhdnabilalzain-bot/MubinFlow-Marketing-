@@ -1,6 +1,7 @@
-// The HTML of the set-up guide pages (LEDGER 4rx): plain pages with
-// their style inline and no script, so they open offline from the
-// unzipped folder. Arabic pages are right to left.
+// Plain HTML pages with their style inline and no script, so they open
+// offline from an unzipped folder: the logo kit's usage guide
+// (tools/lib/logo-guide.mjs, LEDGER 4rs). Arabic pages are right to
+// left. The website guide is a PDF (zip-guide.ts) and shares `inline`.
 export type Dir = "ltr" | "rtl";
 export type Lang = "en" | "ar";
 
@@ -42,10 +43,6 @@ const list = (items: readonly string[], ordered = false) => {
 };
 export const section = (s: Section) => [`<h2>${esc(s.heading)}</h2>`,
   list(s.items, s.ordered)].join("\n");
-export const linkList = (heading: string, id: string,
-  links: readonly Link[]) => [`<h2 id="${id}">${esc(heading)}</h2>`,
-  list(links.map(a))].join("\n");
-
 /** One full page. */
 export function renderPage(p: PageIn, extra: string[] = []): string {
   const body = [

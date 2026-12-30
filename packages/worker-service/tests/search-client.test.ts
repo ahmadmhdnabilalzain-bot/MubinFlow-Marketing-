@@ -176,8 +176,8 @@ describe("SEO-13: the delivery zip with the set-up guide", () => {
     expect(o.log.join()).toMatch(/before the client approves/);
   });
   it("the zip builder keeps a guide folder out of the pack's own names",
-    () => {
-      const z = deliveryZip({ "README.md": "x" }, ["en", "ar"]);
+    async () => {
+      const z = await deliveryZip({ "README.md": "x" }, ["en", "ar"]);
       expect(z.paths).toContain("README.md");
       expect(z.paths.filter((p) => p.startsWith("guide/")).length)
         .toBeGreaterThan(0);

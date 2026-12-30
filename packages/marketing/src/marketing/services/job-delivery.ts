@@ -108,12 +108,12 @@ export type MarketingHostChoice = (typeof MARKETING_HOST_CHOICES)[number];
  * site; it comes as a zip, and the link-up comes when they have a host. */
 export const MARKETING_NONE_YET_STEPS = [
   { id: "zip", ...marketingClientLine("hosting.zip") },
-  { id: "link-up", ...marketingClientLine("hosting.link-up") },
+  { id: "link-up", ...marketingClientLine("guide-more.link_up") },
 ] as const;
 
 export type MarketingHostingAnswer = { host: MarketingHostChoice;
-  registrar: string; domain?: string; dnsHolder: MarketingJobHosting[
-    "dnsHolder"] };
+  registrar: string; domain?: string; hostedWith?: string;
+  hasWebsite?: boolean; dnsHolder: MarketingJobHosting["dnsHolder"] };
 
 /** Files the client's hosting answer on the job. With "none yet" it
  * files the domain when one is named (the handover waits for it) and
@@ -134,6 +134,8 @@ export async function marketingHostingAnswered(env: Env, client: string,
     // a client with no host may still name the domain the site will use:
     // the handover needs it (4tc), the host comes later
     ...(a.domain ? { domain: a.domain } : {}),
+    ...(a.hostedWith ? { hostedWith: a.hostedWith } : {}),
+    ...(a.hasWebsite === undefined ? {} : { hasWebsite: a.hasWebsite }),
     dnsHolder: a.dnsHolder, at: env.now(), by });
   return r.ok ? marketingOk({ steps: none ? MARKETING_NONE_YET_STEPS : [],
     receivedBy: marketingStepAgent("hosting-answer") }) : r;
