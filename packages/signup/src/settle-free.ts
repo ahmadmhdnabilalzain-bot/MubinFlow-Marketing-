@@ -4,6 +4,7 @@
 import { finishPaid } from "./callback";
 import type { Order } from "./book";
 import type { FlowDeps } from "./flow";
+import { servicesOf } from "./list-door";
 import { refuse, type R } from "./result";
 
 export const settleFree = (d: FlowDeps) =>

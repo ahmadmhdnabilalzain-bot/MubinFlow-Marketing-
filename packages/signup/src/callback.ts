@@ -2,6 +2,7 @@
 // event opens the order and issues its invoice; a failed one holds
 // spending work and tells the client. The same event twice does
 // nothing the second time; a forged one does nothing at all.
+import { marketingClientLine } from "@payroll/contract";
 import type { Book, Order } from "./book";
 import { holding, isCurrent, NO_SERVICE, openPages, pageDiffers,
   secondsOf, twice, type Owed } from "./held";
