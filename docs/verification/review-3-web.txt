@@ -1,0 +1,19 @@
+review 3-web: apps/web full suite, shard 1 of 2, no model, no paid call
+(ANTHROPIC_BASE_URL pointed at a closed local port)
+
+command: npx vitest run --shard=1/2        (in apps/web)
+head run: 6f77761b0 (w-fourth-with-2 93382743e plus this review's mends)
+first pass: 166 files: 149 passed, 17 failed
+            1237 tests: 1163 passed, 2 failed, 72 skipped
+  72 skipped and 1 failed: browser files; a server left by an earlier
+  run I had stopped held the folder, so none could start
+  1 failed: ads-preview-refused; its test mended (head 5721666b0)
+
+run again, with no server left over:
+  tests/e2e/journeys: 10 of 10 passed
+  12 more browser files: 58 of 58 passed
+  ads-account, ads-cause, services, home-truth-closed,
+  ads-preview-refused and every tests/review-*:
+  30 files, 133 of 133 passed
+
+shard 2 of 2: asked of another session; not in this file
