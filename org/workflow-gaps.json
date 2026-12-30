@@ -1890,10 +1890,10 @@
    "id": "SITE-01",
    "journey": "site",
    "step": "Marketing shows as Live (4sx)",
-   "code": "site-v2/src/content/products.js:PRODUCTS",
+   "code": "org/own-site/products.js:PRODUCTS",
    "test": [
-    "site-v2/tests/site.test.mjs:4ih/4ir: the eight ",
-    "products, live flags, no HR product"
+    "tools/own-site-source.test.mjs:4ih/4ir: ",
+    "the eight products, live flags, no HR product"
    ],
    "live": "docs/verification/w-z-journeys.txt",
    "unit": "w-site-mubinflow",
@@ -1904,10 +1904,10 @@
    "id": "SITE-02",
    "journey": "site",
    "step": "Start links to the client app, not Contact (4sx)",
-   "code": "site-v2/src/content/products.js:hrefFor",
+   "code": "org/own-site/products.js:hrefFor",
    "test": [
-    "site-v2/tests/site.test.mjs:4sx: Marketing is ",
-    "Live and its Start opens the client app"
+    "tools/own-site-source.test.mjs:4il/4is/4sx: ",
+    "Marketing leads to the app, others to contact"
    ],
    "live": "docs/verification/w-z-journeys.txt",
    "unit": "W-Z2",
@@ -1918,38 +1918,10 @@
    "id": "SITE-03",
    "journey": "site",
    "step": "other products offer Contact only (4sw)",
-   "code": "site-v2/src/content/products.js:hrefFor",
+   "code": "org/own-site/products.js:hrefFor",
    "test": [
-    "site-v2/tests/site.test.mjs:4is: a coming-soon ",
-    "card is name and mark only"
-   ],
-   "live": "docs/verification/w-z-journeys.txt",
-   "unit": "w-site-mubinflow",
-   "status": "proven",
-   "gap": []
-  },
-  {
-   "id": "SITE-04",
-   "journey": "site",
-   "step": "no price or VAT on the page (4io)",
-   "code": "site-v2/src/render/family.js:",
-   "test": [
-    "site-v2/tests/site.test.mjs:4io: no VAT line and ",
-    "no price on the page"
-   ],
-   "live": "docs/verification/w-z-journeys.txt",
-   "unit": "w-site-mubinflow",
-   "status": "proven",
-   "gap": []
-  },
-  {
-   "id": "SITE-05",
-   "journey": "site",
-   "step": "both languages on the home page",
-   "code": "site-v2/src/content/ar.js:",
-   "test": [
-    "site-v2/tests/site.test.mjs:4ih/4ir: the eight ",
-    "products, live flags, no HR product"
+    "tools/own-site-source.test.mjs:4il/4is/4sx: ",
+    "Marketing leads to the app, others to contact"
    ],
    "live": "docs/verification/w-z-journeys.txt",
    "unit": "w-site-mubinflow",
@@ -1960,11 +1932,8 @@
    "id": "SITE-07",
    "journey": "site",
    "step": "contact, terms and privacy pages exist in both languages",
-   "code": "site-v2/src/content/en.js:",
-   "test": [
-    "site-v2/tests/site.test.mjs:4kl: contact, terms, ",
-    "privacy pages exist in both languages"
-   ],
+   "code": null,
+   "test": [],
    "live": null,
    "unit": "mubinflow.ae site order (brief v7)",
    "status": "open",
@@ -1980,7 +1949,7 @@
    "id": "SITE-06",
    "journey": "site",
    "step": "the app's sign-up page reachable from the site",
-   "code": "site-v2/src/content/products.js:hrefFor",
+   "code": "org/own-site/products.js:hrefFor",
    "test": [
     "tests/journeys/site.test.ts:a visitor lands on ",
     "sign-up with the language kept"

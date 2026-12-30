@@ -247,19 +247,6 @@ jobs:
           echo "MARKETING_STUDIO_CHROMIUM=$(node -e "console.log(require('playwright').chromium.executablePath())")" >> "$GITHUB_ENV"
       - run: pnpm --filter @payroll/marketing-studio assets
       - run: pnpm --filter @payroll/marketing-studio test
-  site:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      # site-v2 keeps its own lock file, outside the pnpm workspace
-      - working-directory: site-v2
-        run: npm ci
-      - working-directory: site-v2
-        run: npm test
   python-suites:
     # one leg per package, side by side: each has its own pins, and the
     # model libraries are too large to share a runner

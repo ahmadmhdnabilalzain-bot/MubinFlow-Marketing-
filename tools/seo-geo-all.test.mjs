@@ -1,6 +1,6 @@
 // The all-sites SEO and GEO check (LEDGER 4tc): job builds must pass
-// every gate; mubinflow.ae may fail only the gates its open-gaps file
-// names, and a stale or missing name fails the check.
+// every gate but those their open-gaps file names, and a stale or missing
+// name fails the check.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -34,11 +34,10 @@ test('a job build is held to every gate, a good one passes', () => {
     false);
 });
 
-test('gaps may be a string or lines; the shipped file reads', () => {
+test('gaps may be a string or lines', () => {
   const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'g-')), 'g.json');
   fs.writeFileSync(f, JSON.stringify({ a: ['one', 'two'], b: 'three' }));
   assert.deepEqual(readGaps(f), { a: 'one two', b: 'three' });
-  assert.ok(Object.keys(readGaps()).length > 0);
 });
 
 test('a job build may fail only the gates named beside it', () => {
@@ -52,9 +51,7 @@ test('a job build may fail only the gates named beside it', () => {
 test('the repository check passes with its named gaps only', async () => {
   const log = console.log;
   const out = [];
-  console.log = (s) => out.push(s);
+  console.log = (t) => out.push(t);
   try { assert.equal(await main([]), 0); } finally { console.log = log; }
-  assert.match(out.join('\n'), /mubinflow\.ae build: \d+ problems/);
-  assert.match(out.join('\n'), /OPEN GAP org-complete/);
-  assert.match(out.join('\n'), /OPEN GAP glossary: item 39/);
+  assert.match(out.join('\n'), /GAP item 9/);
 });

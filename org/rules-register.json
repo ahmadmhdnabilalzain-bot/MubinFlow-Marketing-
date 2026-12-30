@@ -19890,7 +19890,7 @@
    ],
    "check": "code",
    "evidence": [
-    "site-v2/tests/site.test.mjs",
+    "tools/own-site-source.test.mjs",
     "tools/family-suite.test.mjs"
    ],
    "kinds": "all"
@@ -19909,7 +19909,7 @@
    ],
    "check": "code",
    "evidence": [
-    "site-v2/tests/site.test.mjs"
+    "tools/own-site-source.test.mjs"
    ],
    "kinds": "all"
   },
@@ -19953,7 +19953,7 @@
    ],
    "check": "code",
    "evidence": [
-    "site-v2/tests/site.test.mjs"
+    "tools/own-site-source.test.mjs"
    ],
    "kinds": "all"
   },
@@ -20036,7 +20036,7 @@
    "evidence": [
     "tools/services.test.mjs",
     "apps/web/tests/plain-words.test.ts",
-    "site-v2/tests/site.test.mjs"
+    "tools/own-site-source.test.mjs"
    ],
    "kinds": "seo-geo"
   },
@@ -20079,7 +20079,7 @@
    ],
    "check": "code",
    "evidence": [
-    "site-v2/tests/site.test.mjs",
+    "tools/own-site-source.test.mjs",
     "tools/family-suite.test.mjs"
    ],
    "kinds": "all"
@@ -20103,7 +20103,7 @@
    ],
    "check": "code",
    "evidence": [
-    "site-v2/tests/site.test.mjs",
+    "tools/own-site-source.test.mjs",
     "tools/family-suite.test.mjs"
    ],
    "kinds": "all"
@@ -21101,7 +21101,7 @@
    "evidence": [
     "tools/services.test.mjs",
     "apps/web/tests/plain-words.test.ts",
-    "site-v2/tests/site.test.mjs"
+    "tools/own-site-source.test.mjs"
    ],
    "kinds": "seo-geo"
   },
@@ -21307,7 +21307,7 @@
    "evidence": [
     "tools/services.test.mjs",
     "apps/web/tests/plain-words.test.ts",
-    "site-v2/tests/site.test.mjs"
+    "tools/own-site-source.test.mjs"
    ],
    "kinds": "all"
   },

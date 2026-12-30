@@ -672,7 +672,7 @@
    "id": "10.5",
    "title": "Internal company marketing",
    "status": "partial",
-   "where": ["site-v2", "docs/plan/stronger-than-any-agency.md"],
+   "where": ["org/own-site", "docs/plan/stronger-than-any-agency.md"],
    "gap": [
     "Own site and owner company proof exist. No autonomous",
     "calendar, newsletter or lead campaign for the agency itself."

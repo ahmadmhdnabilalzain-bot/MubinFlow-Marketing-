@@ -1,4 +1,4 @@
-// The fixed MubinFlow palette (site-v2/src/css/tokens.css, LEDGER 4if),
+// The fixed MubinFlow palette (org/own-site/tokens.css, LEDGER 4if),
 // converted from OKLCH to sRGB hex so models and renders carry it.
 
 function toLinear(l, c, h) {

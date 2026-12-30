@@ -1,5 +1,5 @@
 // Colour for the texture pack: OKLCH to linear sRGB, and the fixed
-// MubinFlow palette (site-v2 tokens, LEDGER 4if) as linear triples.
+// MubinFlow palette (org/own-site tokens, LEDGER 4if) as linear triples.
 // Maps are built in linear light and encoded to sRGB on the way out.
 
 const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
@@ -25,7 +25,7 @@ export function toSrgb8(v) {
   return Math.round(e * 255);
 }
 
-// The fixed palette, as in site-v2/src/css/tokens.css.
+// The fixed palette, as in org/own-site/tokens.css.
 export const PALETTE = {
   ink: oklch(0.194, 0.016, 256.8),
   ink2: oklch(0.286, 0.023, 256.4),

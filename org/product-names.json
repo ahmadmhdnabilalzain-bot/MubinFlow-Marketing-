@@ -38,12 +38,11 @@
   "apps/web/src/messages/*.json",
   "org/client-*/*.json",
   "org/*-client-lines.json",
-  "site-v2/src/content/*.js",
-  "site-v2/public/**/*.json",
+  "org/own-site/source.js",
   "skills/**/templates/**"
  ],
  "assetDirs": [
-  "site-v2/public",
+  "org/own-site/brand",
   "apps/web/public"
  ],
  "pending": [

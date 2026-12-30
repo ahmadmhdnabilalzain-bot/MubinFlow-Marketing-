@@ -474,10 +474,10 @@ node tools/check-seo-geo.mjs <site folder or https address>
   pre-launch check `seo-geo` passed; the caller runs
   `seoGeoPreLaunch(buildDir)` (`tools/lib/seo-geo-gates.mjs`).
 - `npm run check`: `tools/check-seo-geo-all.mjs` runs every gate over
-  each `jobs/<job>/build` folder (it must pass) and over the mubinflow.ae
-  build. Gates mubinflow.ae still fails are named with their reason in
-  `site-v2/seo-geo-open-gaps.json`; a failing gate not named there fails
-  the check, and so does a named gate that now passes.
+  each `jobs/<job>/build` folder. A gate a build still fails is named
+  with its reason in the `seo-geo-open-gaps.json` beside that folder; a
+  failing gate not named there fails the check, and so does a named gate
+  that now passes.
 
 ## Named gaps
 

@@ -229,7 +229,7 @@ test('4oa: licence is ours, CC0 style, and makes no compliance claim',
 
 test('4oa: the palette matches the site tokens', () => {
   const css = fs.readFileSync(path.join(ROOT,
-    'site-v2/src/css/tokens.css'), 'utf8');
+    'org/own-site/tokens.css'), 'utf8');
   for (const [name, key] of [['ink', 'ink'], ['paper', 'paper'],
     ['mark', 'mark'], ['ink-2', 'ink2']]) {
     const m = css.match(new RegExp(`--${name}: oklch\\(([^)]+)\\)`));
