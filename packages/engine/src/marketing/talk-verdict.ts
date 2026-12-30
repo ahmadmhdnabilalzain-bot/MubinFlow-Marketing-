@@ -12,6 +12,7 @@ import {
   marketingTalkConfirm,
   marketingTalkActStuck,
   marketingTalkDue, marketingTalkEvent, marketingTalkNoDue,
+  marketingTalkPaced,
   marketingTalkNoes, marketingTalkOpen, marketingTalkRefused,
   marketingTalkRule, marketingTalkRuled, marketingTalkSides, marketingTalkRuler,
   marketingTalkTakeBackOwed, marketingTalkSaysNothing,
@@ -256,8 +257,7 @@ export function marketingTalkNeedsPerson(t: MarketingTalk): boolean {
       && (marketingTalkSilent(t, t.to) || marketingTalkActStuck(t));
   }
   return marketingTalkSilenced(t).length > 0
-    || (t.ruler !== undefined && marketingTalkUnclear(t, t.ruler))
-    || (marketingTalkNoes(t).length > 0 && !marketingTalkNoDue(t));
+    || (t.ruler !== undefined && marketingTalkUnclear(t, t.ruler));
 }
 
 /** `who` asked until it gives words or the record holds every asking:
@@ -418,16 +418,18 @@ async function openersWord(t: MarketingTalk, v: MarketingTalkVerdict,
       + "the matter is closed", v.at, { silent: !heard });
 }
 
-/** A ruled talk no call can move any more, a side silent or still not
- * confirming, is held: its row is filed and a release opens it. */
+/** A ruled talk this pass can move no further, a side silent or its
+ * question waiting, is held: its row is filed. The clock comes back to a
+ * silence and to a question; a release opens it at once. */
 export function marketingTalkEnded(t: MarketingTalk,
   at: string): MarketingTalk {
   if (t.ruler === undefined || t.state === "confirmed" || stuck(t)
-    || !marketingTalkNeedsPerson(t)) return t;
+    || !(marketingTalkNeedsPerson(t) || marketingTalkPaced(t))) return t;
   const who = marketingTalkSilenced(t)[0] ?? marketingTalkNoes(t)[0];
   return who === undefined ? t
     : hold(t, who, `${who} did not confirm the ruling`, at,
-      { silent: marketingTalkNoes(t).length === 0 });
+      { silent: marketingTalkNoes(t).length === 0
+        || marketingTalkPaced(t) });
 }
 
 /** A manager that said nothing in every asking: held by silence, so the
