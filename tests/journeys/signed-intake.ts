@@ -35,9 +35,18 @@ export const odd = (field: string) => `zq${field.toLowerCase()}zq`;
 /** A client with a site of their own: search work needs one. */
 const SITE = "flourandfig.ae";
 
+/** What a logo's Arabic files print: the client's own Arabic words
+ * (nothing is translated for them), one service for each service. */
+const PRINTED: Record<string, string> = {
+  names: "Demo Bakery / مخبز ديمو", legalName: "Demo Bakery / مخبز ديمو",
+  services: "Custom cakes, Cupcakes", servicesAr: "كعك مخصص، كب كيك",
+  aboutAr: "مخبز منزلي للكعك المخصص", addressAr: "القوز، دبي" };
+
 /** What the client answers, line by line, in the words they say it. */
 export const answersOf = (s: MarketingIntakeService, site = SITE) =>
-  allOf(s, []).map((f) => f.field === "site"
+  allOf(s, []).map((f) => s === "logo-identity" && PRINTED[f.field]
+    ? { field: f.field, value: PRINTED[f.field]! }
+    : f.field === "site"
     ? { field: "site", value: s === "website" ? "none" : site }
     // the languages rule the order (5bf): named, never an odd word
     : f.field === "language"
