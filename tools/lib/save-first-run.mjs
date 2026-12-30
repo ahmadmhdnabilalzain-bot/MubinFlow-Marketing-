@@ -44,7 +44,8 @@ const image = async () => {
     'docs/benchmarks/makers/picture-nano-banana-3.md'];
   real.appendFileSync(path.join(dir, 'usage.jsonl'), `${JSON.stringify({
     outcome: 'ok', delivered: true, step: 'card-preview-draft',
-    callId: 'call-image', pool: { segments: [{ id: 'x' }],
+    callId: 'call-image', rules: { version: 'r1' },
+    pool: {
       guides: { opened: opened.map((file) => ({ file })) } } })}\n`);
   const { fileStandIn, standInCalls } = await import(
     './prompt-record-testkit.mjs');
