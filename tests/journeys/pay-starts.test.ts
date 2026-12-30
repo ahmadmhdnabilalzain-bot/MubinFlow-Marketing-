@@ -45,7 +45,7 @@ async function toTheLink(w: World, service: (typeof SERVICES)[number]) {
 async function pay(w: World, client: string, order: string) {
   const kept = (await w.s.book.order(client, order))!;
   const ev = signedPaid({ session: kept.session!, client, order,
-    amount: (kept.grossFils ?? kept.netFils) - (kept.creditFils ?? 0),
+    amount: kept.grossFils ?? kept.netFils,
     secret: SECRET, nowMs: w.h.time.ms(), id: `j-${order}` });
   expect((await w.s.callback(ev.body, ev.header)).ok).toBe(true);
 }
