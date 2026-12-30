@@ -41,4 +41,14 @@ Reruns on version 4a1a7b41fc (same commands, same stand-ins)
    search, the same 36 cases: running
    clock -20 days (part 4, on 0ba5f9887d): the order comes back by
    itself when the clock catches up
-   search on silent days, part 4: running
+   search on silent days, part 4, one seat per run, nobody acting,
+   two restarts (silent-search.sh, DARK/DAYS/JUMP):
+     10/45/0, 30/60/0, 5/60/+20, 5/60/-20, three seats and a clean
+     run each: 16 runs, all delivered
+     30 silent days: the monthly report falls after day 60; rerun of
+     the two affected seats with DAYS=75: report made
+   correction: marketing-analyst is first asked on day 33, so no run
+   above (the 36 cases included) had it silent. Rerun with the
+   silence over day 33: DARK=43 DAYS=75 HOW=unreachable,late,hung,
+   empty and DARK=63 DAYS=95 unreachable: 5 runs, report made the
+   day after the seat answers again
