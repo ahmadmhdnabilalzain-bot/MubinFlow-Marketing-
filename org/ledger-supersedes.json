@@ -1757,6 +1757,36 @@
     "higher standard holds, in visuals above all; his own decisions stand,",
     "and no no of his is loosened by it (5bc)."
    ]
+  },
+  "4uw": {
+   "by": [
+    "5en"
+   ],
+   "gone": [
+    "(every|than) 30\\s+minutes"
+   ],
+   "why": "the handover is updated every 2 hours",
+   "stands": [
+    "While work runs, the lead brings HANDOVER.md up to date and pushes it",
+    "at least every 2 hours, and at once after a merge or an instruction of",
+    "the owner; it carries a line with its UTC time, and each update says",
+    "what runs, which branch holds what and the next step."
+   ]
+  },
+  "4zr": {
+   "by": [
+    "5en"
+   ],
+   "gone": [
+    "(every|than) 30\\s+minutes"
+   ],
+   "why": "the handover is updated every 2 hours",
+   "stands": [
+    "The update is detailed enough that another account of the owner can go",
+    "on without them repeating themselves: the lead refreshes the chat",
+    "record (tools/chat-record.mjs), HANDOVER.md and",
+    "docs/briefs/lead-notes.md, at least every 2 hours while work runs."
+   ]
   }
  },
  "noRule": {

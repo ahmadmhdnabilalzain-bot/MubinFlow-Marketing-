@@ -1,0 +1,46 @@
+// A seat that is silent, refuses our key or is held, in a chat with a
+// client, is no try: the words stay on file, the desk asks again by the
+// quiet clock, and the team has one row for the talk (at the third
+// silence, at once for a refused key) that closes with the answer.
+import { noTry } from "../../../../../tools/lib/seat-silence.mjs";
+import { marketingRefuse, type MarketingStore } from "../ports";
+import { marketingHeldAlarm, marketingHeldOver } from "./talks-held";
+
+export { noTry as marketingNoTry };
+export const MARKETING_CHAT_SILENT = "agent-silent";
+export const MARKETING_CHAT_KEY = "agent-account";
+const TOLD_AT = 3;
+
+const subjectOf = (chat: string) => `chat ${chat} silent`;
+
+/** The count after one more; the row is filed where it is due. `chat` is
+ * `intake/<service>` or `<kind>/<job>`. */
+export async function marketingChatSilent(store: MarketingStore,
+  client: string, chat: string, had: number | undefined, fault: unknown,
+  at: string) {
+  const silences = (had ?? 0) + 1;
+  const key = (fault as { account?: unknown } | null)?.account === true;
+  const code = key ? MARKETING_CHAT_KEY : MARKETING_CHAT_SILENT;
+  const why = key ? "our key or credit was refused"
+    : `the agent has not answered ${silences} times`;
+  // a chat of one job names it; the first chat has no order yet
+  const order = chat.startsWith("intake/") ? undefined
+    : chat.slice(chat.indexOf("/") + 1);
+  const filed = !key && silences < TOLD_AT ? true
+    : await marketingHeldAlarm(store, client, subjectOf(chat),
+      "your chat with us", `chat ${client}/${chat}: ${why}. The client's `
+      + "words are on file and are asked again by themselves.", at, "run",
+      undefined, undefined, undefined, undefined, order);
+  if (!filed) console.error(`no held row for chat ${client}/${chat}`);
+  return { silences, refusal: marketingRefuse(code, why) };
+}
+
+/** The chat was answered, or is over: its row closes by itself. */
+export async function marketingChatHeard(store: MarketingStore,
+  client: string, chat: string, had: number | undefined, at: string) {
+  if (!had) return;
+  if (!await marketingHeldOver(store, client, subjectOf(chat),
+    "the chat was answered", at)) {
+    console.error(`the row of chat ${client}/${chat} was not closed`);
+  }
+}

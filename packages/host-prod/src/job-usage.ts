@@ -3,13 +3,24 @@
 // job's order record is written to `order-file/cap.json`, where the
 // usage gateway reads it. A job with no cap refuses its paid calls at
 // the gateway; nothing here invents one.
+import { existsSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import {
-  marketingJobFolder, marketingOk, marketingRefuse,
+  marketingHeldAlarm, marketingHeldOver, marketingJobFolder,
+  marketingOk, marketingRefuse, marketingShown,
   type MarketingFolderFile, type MarketingRunner,
-  type MarketingStoreOps,
+  type MarketingStore, type MarketingStoreOps,
 } from "@payroll/marketing/marketing";
+import { withOrderFile } from "../../../tools/lib/sector-bar-door.mjs";
+
+/** `work` with the client's website order file named where one stands:
+ * the sector guides of a website call are read from it (5af). */
+export function inOrderFile<T>(client: string, work: () => T): T {
+  const dir = process.env["MARKETING_ORDERS_DIR"];
+  const file = dir ? resolve(dir, client, "order.json") : "";
+  return file && existsSync(file) ? withOrderFile(file, work) : work();
+}
 
 /** The job's folder on disk, from the store's tree: the folders the
  * usage gateway and the flow's `make` look for, and the cap of the
@@ -39,20 +50,49 @@ async function writeCap(files: MarketingFolderFile[], jobsRoot: string) {
   }
 }
 
-/** The runner, after the cap of the task's job is in its folder. */
+// our own door or gateway turning a call away, not the model failing
+export const DOOR_REFUSED =
+  /\b(usage|sector bar|generation loop|talk|rule)\b[^:]{0,20}refused/;
+
+/** A run our own door refused is one team row for the job's agent,
+ * closed by the next run that gets through. */
+async function seatRow(store: MarketingStore, client: string,
+  task: { jobNumber?: string | undefined; agent: string },
+  run: { state: string; errorData?: unknown; endedAt?: unknown }) {
+  const subject = `seat ${task.jobNumber ?? "no job"} ${task.agent}`;
+  const at = String(run.endedAt ?? new Date().toISOString());
+  const why = String(run.errorData ?? "");
+  if (run.state === "done") {
+    await marketingHeldOver(store, client, subject, "a run got through",
+      at);
+  } else if (DOOR_REFUSED.test(why)) {
+    await marketingHeldAlarm(store, client, subject, "your work",
+      marketingShown(`We refused our own call, so ${task.agent} has not run. `
+        + why, 400), at, "run", undefined, undefined, undefined, undefined,
+      task.jobNumber ?? undefined);
+  }
+}
+
+/** The runner, after the cap of the task's job is in its folder and
+ * under the client's order file. */
 export function withJobCap(runner: MarketingRunner,
-  store: MarketingStoreOps, jobsRoot: string): MarketingRunner {
+  store: MarketingStore, jobsRoot: string): MarketingRunner {
+  const run: MarketingRunner["run"] = async (client, ask) => {
+    const out = await inOrderFile(client, () => runner.run(client, ask));
+    if (out.ok) await seatRow(store, client, ask.task, out.run);
+    return out;
+  };
   return { run: async (client, ask) => {
     const job = ask.task.jobNumber;
     // an internal job (INT-<name>) has no client folder to read
     if (job === undefined || job.startsWith("INT-")) {
-      return runner.run(client, ask);
+      return run(client, ask);
     }
     const tree = await marketingJobFolder(store, client, job);
     if (!tree.ok) {
       return marketingRefuse("unavailable", `job folder: ${tree.message}`);
     }
     await writeCap(tree.files, jobsRoot);
-    return runner.run(client, ask);
+    return run(client, ask);
   } };
 }

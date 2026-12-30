@@ -2,6 +2,7 @@
 // strings is not asked again whole. Each faulty field goes back alone,
 // with its rule, its limit and a safe length, and the answer is patched
 // in place. The council allows three repairs of a field.
+import { madeOf } from "../../../../../tools/lib/strict-answer.mjs";
 
 export const FIELD_TRIES = 3;
 export const FIELD_ROUNDS = 10;
@@ -23,8 +24,7 @@ export function fieldIssues(problem: string): FieldIssue[] {
 
 /** The JSON object in an answer, or null. */
 export function jsonOf(text: string): Record<string, unknown> | null {
-  const m = /\{[\s\S]*\}/.exec(text);
-  try { return m ? JSON.parse(m[0]) : null; } catch { return null; }
+  return madeOf(text);
 }
 
 const walk = (doc: unknown, path: string[]) => path.reduce<unknown>(

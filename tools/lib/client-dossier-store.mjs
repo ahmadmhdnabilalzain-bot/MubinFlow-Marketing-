@@ -66,19 +66,22 @@ export const storeOlder = (store) => Object.assign(async (client) => [
 
 /** Files of earlier chats that no document of the profile holds: each
  * is read again and given its sheet. `read(client, ref)` gives the
- * bytes, `text(bytes, name)` the whole read text. */
+ * bytes, `text(bytes, name)` the whole read text, or null where the
+ * reader gave no answer. A file that waits for its reading is left. */
 export async function fileOldUploads({ store, records, client, read,
   text, ask }) {
   const held = new Set((await readDossier(records, client)).documents
     .map((d) => d.ref));
   for (const { service, chat } of await chatsOf(store, client)) {
     for (const u of usableUploads(chat.uploads)
-      .filter((x) => !held.has(x.ref))) {
+      .filter((x) => !held.has(x.ref) && !x.waiting)) {
       held.add(u.ref);
       const bytes = await read(client, u.ref);
       if (!bytes) continue;
+      const got = await text(bytes, u.name);
+      if (got === null) continue;
       await fileDocument(records, client, { name: u.name, bytes,
-        ref: u.ref, text: await text(bytes, u.name), service,
+        ref: u.ref, text: got, service,
         order: chat.order, product: chat.product }, { ask });
     }
   }

@@ -1,7 +1,9 @@
 # Handover
 
-Updated: 2026-12-30T08:55Z (lead). The owner, 07:35Z: "You are the lead ...
-and carry on" (LEDGER 5el). Step 2 is being finished now.
+Updated: 2026-12-30T13:04Z
+
+The owner, 07:35Z: "You are the lead ... and carry on" (LEDGER 5el). Step 2
+is being finished now. This file is renewed every 2 hours (5en).
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, `claude/adoring-rubin-ijyjx6`. It
 holds every earlier lead's branch whole, and core Z2 with its records: THIS
@@ -23,49 +25,67 @@ or in the files below.
    December). They attach it to the first message. Never any part of it in
    git: this repository is public.
 7. The lead's rulings, in force: `docs/handover/2026-12-26-rulings.md`, -b,
-   -c, and `2026-12-27-rulings-d.md` to -g. LEDGER.md 5db to 5ek.
+   -c, and `2026-12-27-rulings-d.md` to -g. LEDGER.md 5db to 5en.
 8. In another account: merge this branch into your own, `pnpm install`,
    keys only by the secure form; this account's sessions cannot be reached.
 9. The owner, 30 December 07:50Z (LEDGER 5em): open as many sub-sessions as
    needed, finish all five tasks today, archive the finished ones. 29 were
    archived at 07:58Z, every head checked on GitHub.
 
-## NOW, 30 DECEMBER, 10:33Z
+## NOW, 30 DECEMBER, 13:04Z
 
 - Briefs of today: `docs/briefs/day-30/`. Every worker is a sub-session of
   this one; its branch is named in its brief. Session ids: list_sessions.
-- Step 2: THE VERSION FOR MAIN IS THIS BRANCH'S HEAD, no longer Z2. The
-  eight faults the proof found are listed, each with its test, in
-  `docs/verification/step2-proof/film-silence-mend.txt`; all mended here
-  but the rest of the eighth (readers in packages: worker C).
-- To take in, after their final reports: worker C
-  (`claude/w-z2-proof-c`, its one guard against a quoted verdict) and the
-  owner's noes (`claude/w-z2-noes`; its gaps go to tasks 3, 4 and 5).
-  Running: D counts paid calls while the website judge is silent; A walks
-  every client step of every service for a false row, then silent social,
-  search and ads seats; B the search table.
-- Trial of the whole check, run 52723377374 on cafe8480eb, seven reds: five
-  are mended here (generated text, a weak test, the rules list over its
-  size), one is the noes, one a clock test that passes alone.
-- Run `npm run gen:text` after EVERY change of this file: the sweep counts
-  its rule lines.
-- Green on Z2: website rigs 12 of 12, forty days 5 of 5, search table 36 of
-  36, two servers 32 of 32, social forty 10 of 10, social rig 18, random
-  stops 10 roads, known host, talk table 60 kinds, 23 agents, ads silent.
-  Running on the new head: social and search tables, logo, one social,
-  search and ads seat silent, website silent then back with nobody acting.
-- Next for step 2: take in E, C and the noes; freeze; the pull request and its
-  whole check;
-  the merge; the whole proof on main.
-- Task 3: joined on `claude/w-fourth-joined`; six area branches
-  `claude/w-fourth-1` to `-6` are joined into it by the lead. Types clean;
-  tests not all green yet. Then step 2's mends, `w-late-parts`,
-  `w-host-guide-pdf`, reviews, proof, pull request. To mend there: a client
-  is not told when a held post's date passes.
-- Task 4: `claude/w-every-task-2` (16 tasks found with no agent). Task 5:
-  `claude/w-clean-files`; the four readers' verdicts on every code file are
-  on `claude/w-clean-code` and `claude/w-clean-read-2` to `-4`; the lead
-  decides LIBRARY and UNWIRED; nothing deleted yet.
+- Step 2: THE VERSION FOR MAIN IS THIS BRANCH'S HEAD. Not merged, no pull
+  request yet. Results: `docs/verification/step2-proof/`.
+- Second trial of GitHub's whole check, run 52738105480 on a3f3bfc4c6:
+  finished, 76 of 78 green. The two reds were old lists in tests, both
+  corrected here since. The final head needs its own whole check.
+- Taken in since 11:35Z, each read and tested by the lead:
+  - every road from the server to an agent names its job, order and services
+    (website runs, watch after an order, release gate, first chat), with a
+    guard that goes red on a new road without a test (seat roads);
+  - an order's row to the team closes only by the rule that filed it: 865
+    reminders before, 1 now, and a person is reached from day 7 (A);
+  - one reminder a day, not two; no delay line while the client reads the
+    scripts or after delivery; the website silent to its end, 9 of 9 (B);
+  - no word of a client is lost: 7 of 10 faults mended, and a client's own
+    edit no longer drops a waiting change (C, D).
+- Being mended or proven, each with a test first:
+  - A, `claude/w-z2-proof-a`: rows two rules touch; the ads clock; the list
+    of 11:27Z; then the known host and the website silent, on the new head;
+  - `claude/w-z2-seat-roads`: the client's yes is kept when our own last
+    check was silent; the sorter, the clock of open chats, three whole order
+    flows through the real door, held drafts;
+  - B, `claude/w-z2-proof-b`: no approval by silence without a reminder
+    really sent; the website's client-wait walk;
+  - C, `claude/w-z2-proof-c`: the page shows a refused edit; on "FREEZE
+    <sha>" it runs the 8 whole suites;
+  - D, `claude/w-z2-proof-d`: stand-in stores without a list; the two
+    own-server proofs again after the freeze;
+  - `claude/w-z2-chat-silence`: a silent agent in the chats and the file
+    reader (the last 3 of the 10 faults);
+  - E: the whole tools suite, seven parts left.
+- Then: freeze; the last commit WITHOUT `[skip ci]`; a draft pull request
+  from this branch; push nothing while its check runs; merge when the check
+  and the shared proof are green; the whole proof on main; a short report.
+- Owed to the owner: main 030b8e90ab has the same website refusal (read in
+  code, not run); the earlier walks missed it because their website agents
+  were stand-ins behind the paid door. Client lines still missing: "the
+  change you asked for is being made first" and a word for a refused edit.
+- After all builds are merged and green the lead lifts the judging hold in
+  `org/gen-loop.json` (4vx), never a worker.
+- Run `npm run gen:text` after EVERY change of this file.
+- Task 3: joined on `claude/w-fourth-joined`; step 2's mends are being
+  merged into it on `claude/w-fourth-with-2`. Beside it `w-late-parts` and
+  `w-host-guide-pdf`. Then reviews, proof, pull request. To mend there: a
+  client is not told when a held post's date passes. 5do stands there as an
+  open order, due 1 January, until the clean-up joins.
+- Task 4: `claude/w-every-task-2` (899 tasks, 16 with no agent; one command,
+  `node tools/every-task.mjs`); the lead rules on the 16. Task 5:
+  `claude/w-clean-files`, `claude/w-clean-own-order` (the old site folder is
+  gone there) and `claude/w-clean-code`; the lead decides LIBRARY and
+  UNWIRED; nothing is deleted on main.
 
 ## THE FIVE TASKS, IN THEIR ORDER
 
@@ -91,21 +111,12 @@ December, in small merges; the clean-up; task 4.
 - Main's own check goes red by date from 27 December on (12 ledger rows
   dated 26 December). The merge of step 2 mends that; it is no new fault.
 
-## STEP 2, THE LAST STATE
+## STEP 2, WHAT NEVER GOES IN
 
-- All of it is on `claude/w-closed-loop` ("core"). THE VERSION FOR MAIN is
-  0ba5f9887d ("Z2"), read whole by the lead. A later commit there may hold
-  only its worker's state file.
-- What it holds, what is proven, what is red:
-  `docs/briefs/next-lead/1-step2-state.md`.
-- GitHub's whole check on Z2: run 52189576235, SUCCESS, 78 of 78 (one part
-  repeated once: a font download answered 503). Types, web build and
-  host-prod's 1338 tests: green on Z2, by the lead.
-- STILL MISSING before the merge: the long walks and the extra list on Z2
-  (begun 30 December, 07:44Z), the pull request from this branch with its
-  whole check, then the whole proof on main. Next steps: the file above.
-- Results: `docs/verification/step2-proof/`. The proof's tools:
-  `claude/w-prove` a15e6052e4 with `proof-tools.patch` from that folder.
+- What step 2 holds and how it was built:
+  `docs/briefs/next-lead/1-step2-state.md`. The proof's tools:
+  `claude/w-prove` a15e6052e4 with `proof-tools.patch` from
+  `docs/verification/step2-proof/`.
 - NEVER to core: what carries 9b9953d2 without its undoing; one-row-n
   80ecf4b7, a32916cb; page-fresh 70d3af48 alone; talks-d 081140ba. Never
   `w-talks-d` 8a7df82c alone, never talks-l9 e6a5ca43, never the tip of

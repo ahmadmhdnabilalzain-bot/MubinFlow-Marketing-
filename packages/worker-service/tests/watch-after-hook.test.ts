@@ -2,22 +2,24 @@
 // is made of an answer. The calls are stand-ins.
 import { describe, expect, it } from "vitest";
 import { claudeWatchAfter, watchAfterHook } from "../src/watch-after-hook";
-import type { SeatCall } from "../src/support-draft";
+import type { WatchCall } from "../src/watch-seats";
 
-const INPUT = { service: "website", turns: [], reply: "Hello.",
-  brief: {}, deliverables: [], figures: [], ready: false, again: false,
+const INPUT = { client: "demo-bakery", service: "website", turns: [],
+  reply: "Hello.", brief: {}, deliverables: [], figures: [],
+  ready: false, again: false,
   sold: [], ruled: "Say no price is set." } as const;
-const seats = (text: string, seen: SeatCall[] = []) => claudeWatchAfter(
-  ".", ".", async (c) => { seen.push(c); return { ok: true, text }; });
+const seats = (text: string, seen: WatchCall[] = []) =>
+  claudeWatchAfter(".", ".", async (c) => { seen.push(c); return text; });
 
 describe("the watch's seats", () => {
   it("give the watcher the ruling and read its answer", async () => {
-    const seen: SeatCall[] = [];
+    const seen: WatchCall[] = [];
     const v = await seats('{"ok":true,"lost":false,"reason":"",'
       + '"words":"Good."}', seen).watch(INPUT as never);
     expect(v).toEqual({ ok: true, lost: false, reason: "", words: "Good." });
     expect(seen[0]!.system).toContain("`ruled`");
-    expect(seen[0]!.task).toMatchObject({ ruled: "Say no price is set." });
+    expect(JSON.parse(seen[0]!.task)).toMatchObject(
+      { ruled: "Say no price is set." });
   });
   it("pass nothing on an unreadable answer", async () => {
     await expect(seats("yes").watch(INPUT as never)).rejects.toThrow();
@@ -25,7 +27,7 @@ describe("the watch's seats", () => {
   it("take the writer's one message, or none", async () => {
     const ask = { input: INPUT as never, ruled: "r", lang: "en" as const,
       refused: [] };
-    const seen: SeatCall[] = [];
+    const seen: WatchCall[] = [];
     expect(await seats('{"en":"No price yet.","ar":"لا سعر بعد."}', seen)
       .write(ask)).toEqual({ en: "No price yet.", ar: "لا سعر بعد." });
     expect(seen[0]!.role).toBe("client-onboarding");

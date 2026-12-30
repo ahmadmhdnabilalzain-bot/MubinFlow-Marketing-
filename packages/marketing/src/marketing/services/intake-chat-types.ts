@@ -26,7 +26,8 @@ import type { SurveyOptions } from "./survey";
 import type { MarketingWatch } from "./intake-chat-watch";
 
 /** An agent's eyes on one picture. */
-export type MarketingIntakeLooker = (i: { bytes: Uint8Array;
+export type MarketingIntakeLooker = (i: { client: string;
+  service?: string | undefined; bytes: Uint8Array;
   extension: string; name: string; needs: MarketingNeed[] }) =>
   Promise<MarketingUploadLook>;
 

@@ -289,8 +289,9 @@ const shortOf = (o: SearchOrder): string | null =>
 function standing(o: SearchOrder): string | null {
   if (o.stuck) return `search-order:${o.id} stopped: ${o.stuck}`;
   if (!o.quiet) return shortOf(o);
-  return `search-order:${o.id} waits at ${o.quiet.step}: the seat gave no `
-    + "answer; the clock asks again";
+  return `search-order:${o.id} waits at ${o.quiet.step}: ${o.quiet.held
+    ? "the draft is held by our review (4ts)" : "the seat gave no answer"}; `
+    + "the clock asks again";
 }
 
 /** The team's matter of an order that stands, cleared once it goes on. */

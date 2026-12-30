@@ -10,8 +10,10 @@ import {
 import type { IntakeAgentsConfig, IntakeAgentStats } from "./intake-agents";
 import { asData } from "./prompt";
 import { SONNET } from "../../../tools/lib/claude-pair.mjs";
+import { endFault } from "../../../tools/lib/seat-silence.mjs";
 import { keptAnswer } from "./kept-answer";
 import { withUsage } from "../../../tools/lib/usage.mjs";
+import { asIntake } from "./intake-usage";
 
 const Reading = z.object({ ok: z.boolean(), lost: z.boolean(),
   reason: z.string().max(MARKETING_RUNAWAY_CHARS),
@@ -21,7 +23,10 @@ export { MARKETING_WATCH_RULES };
 
 export function runnerIntakeWatch(cfg: IntakeAgentsConfig,
   stats: IntakeAgentStats): MarketingWatch["read"] {
-  return reading(cfg, stats, MARKETING_WATCH_RULES, "chat");
+  const read = reading<Parameters<MarketingWatch["read"]>[0]>(cfg, stats,
+    MARKETING_WATCH_RULES, "chat");
+  return (i) => asIntake({ client: i.client, step: "intake-watch",
+    role: "account-manager", service: i.service }, () => read(i));
 }
 
 export const MAIL_READER_RULES = [
@@ -77,6 +82,8 @@ function reading<I extends { client: string }>(
     stats.perCall.push({ agent: "watch", costMicros: end.costMicros,
       turns: end.turns, ...end.usage });
     why = `${end.reason}${end.error ? `: ${end.error}` : ""}`;
+    const fault = got === null ? endFault(end) : null;
+    if (fault) throw fault;
     return got;
   };
   return async (input: I) => {

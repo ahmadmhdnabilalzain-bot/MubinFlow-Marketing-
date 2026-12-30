@@ -62,7 +62,7 @@ const last = (rs: ReadingRecord[]) => rs[rs.length - 1]!;
 type Round = {
   final: ReadingRecord[];
   records: ReadingRecord[]; verdicts: Verdict[]; findings: Finding[];
-  notes: string[]; risks: RiskHit[]; drift: boolean;
+  notes: string[]; risks: RiskHit[]; drift: boolean; mute: boolean;
 };
 
 async function oneRound(a: Ask, root: string, p: Piece, w: Where):
@@ -88,7 +88,8 @@ async function oneRound(a: Ask, root: string, p: Piece, w: Where):
     }
   }
   const drift = cmp.length === 0 || last(cmp).drift !== false;
-  return { records, final, verdicts, risks, drift, notes,
+  const mute = records.some((r) => r.mute && final.includes(r));
+  return { records, final, verdicts, risks, drift, notes, mute,
     findings: final.flatMap((r) => r.findings) };
 }
 
@@ -147,7 +148,10 @@ export async function readPanel(piece: Piece, o: PanelOptions):
     findings = r.findings;
     await talks.read(r.final, r.drift, { writer: o.rewrite !== undefined,
       at: now().toISOString() });
-    const res = { ...done("refused", r.risks), rounds: round };
+    const faulted = r.final.some((x) => x.ok && x.verdict !== "passed");
+    const res = { ...done("refused", r.risks), rounds: round,
+      ...(r.mute && !faulted
+        ? { unread: r.notes.join("; ") } : {}) };
     if (r.risks.length > 0) return end({ ...res, status: "refused-risky" });
     if (r.verdicts.every((v) => v === "passed") && !r.drift) {
       return end({ ...res, status: "passed" });

@@ -240,3 +240,20 @@ describe("a silent seat on a search order", () => {
     expect(await open(r)).toHaveLength(1);
   });
 });
+
+// 4ts: the host's writer drafts, files nothing and throws `held`
+describe("a held draft on a search order", () => {
+  it("costs no try, and one team row says it is held", async () => {
+    const r = rig("approve", 40 * DAY, () => Object.assign(new Error(
+      "review held (4ts): the draft is not final"),
+    { held: true, heldDraft: true }));
+    await r.begin();
+    await r.run(0, 3 * DAY, 60 * MIN);
+    const o = await r.order();
+    expect(o.attempts["approval"]).toBeUndefined();
+    expect(o.stuck).toBeUndefined();
+    const rows = await open(r);
+    expect(rows).toHaveLength(1);
+    expect(JSON.stringify(rows[0])).toContain("is held");
+  });
+});

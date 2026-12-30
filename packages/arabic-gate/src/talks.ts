@@ -236,7 +236,7 @@ const RULE = "A reader and the writer did not agree on a text. Rule. "
 
 /** The ruling as the seat gave it. Without the flag the engine reads it
  * as no ruling, asks once more, and holds. */
-function rulingOf(text: string): MarketingTalkRuling {
+export function rulingOf(text: string): MarketingTalkRuling {
   try {
     const j = aloneSaid(text) as
       MarketingTalkRuling;

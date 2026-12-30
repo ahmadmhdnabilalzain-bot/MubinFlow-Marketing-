@@ -23,6 +23,7 @@ import { LoopRefusal, loopConfig, reviewHeld } from
   "./gen-loop-config.mjs";
 import { openPool } from "./gen-loop-pool.mjs";
 import { parseReview, sha } from "./gen-loop-record.mjs";
+import { endFault } from "./seat-silence.mjs";
 import { unsettled } from "./talk-state.mjs";
 import { rowed, showsInternals, stuck, unstuck } from "./chat-stuck.mjs";
 import { lastChecks, mustBeRead, reviewerReads }
@@ -84,8 +85,10 @@ async function held(inner, r, first, model, calls, again = false) {
   }, emit: (e) => {
     if (e.kind === "message") messages.push(e.text); else r.emit(e);
   } });
-  if (end.reason !== "finished") throw new Error(`the reply run ended: `
-    + `${end.reason}${end.error ? ` (${end.error})` : ""}`);
+  if (end.reason !== "finished") {
+    throw endFault(end) ?? new Error(`the reply run ended: `
+      + `${end.reason}${end.error ? ` (${end.error})` : ""}`);
+  }
   // one run, one reply: every message it wrote, so that all are read.
   // A seat that answers by its tool sends that `say`, never its prose
   const prose = messages.filter((m) => m.trim()).join("\n\n");

@@ -9,6 +9,7 @@ import path from 'node:path';
 import { forCall } from './actions.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { adjusted } from './website-interaction.mjs';
+import { noTry } from './seat-silence.mjs';
 import { claudeAsk } from './claude-ask.mjs';
 import { madeJson } from './gen-loop-record.mjs';
 import { entries } from './interaction-index.mjs';
@@ -229,6 +230,7 @@ export async function studiesFor(ctx, deps, seat) {
     return { note: noteOf(all[seat]),
       costUsd: calls.reduce((n, c) => n + c.costUsd, 0) };
   } catch (e) {
+    if (noTry(e)) throw e;
     return { refusal: { ok: false, code: 'failed',
       message: `website-studies (${seat}): ${e.message}` } };
   }
@@ -278,6 +280,7 @@ export async function momentsFor(ctx, deps, seat, plan = '') {
         .join('; '));
     }
   } catch (e) {
+    if (noTry(e)) throw e;
     return { refusal: { ok: false, code: 'failed',
       message: `website-moments (${seat}): ${e.message}` } };
   }

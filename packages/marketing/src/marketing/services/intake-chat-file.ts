@@ -1,0 +1,142 @@
+// One file a client hands over in the chat: kept, then read and looked
+// at. A seat that is silent leaves it waiting: it is never "could not be
+// read" for that, and it is read again when the chat is next taken up.
+import {
+  type MarketingIntakeChatState, type MarketingIntakeUpload,
+} from "@payroll/contract";
+import { marketingNoTry } from "./chat-silence";
+import { marketingPackNotes, marketingWordParts } from "./chat-words";
+import { marketingChatClean } from "./intake-chat-fields";
+import { marketingScrubbed } from "./intake-scrub";
+import { marketingOk, marketingRefuse } from "../ports";
+import type { MarketingIntakeChatDeps } from "./intake-chat-types";
+
+type State = MarketingIntakeChatState;
+type Field = MarketingIntakeUpload["field"];
+
+/** A film is far larger than a logo (4wj): it is kept as one. */
+const FILM = /^(mp4|mov|m4v|webm)$/;
+const PICTURE = /^(png|jpe?g|webp)$/;
+
+const extOf = (name: string) =>
+  (/\.([a-z0-9]{1,8})$/i.exec(name)?.[1] ?? "").toLowerCase();
+
+/** What the agent is told of a file with no reading. */
+export const marketingUnreadNote = (u: MarketingIntakeUpload) =>
+  u.waiting ? "it is kept; it is not looked at yet"
+    : FILM.test(extOf(u.name))
+      ? "a film; you see none of its frames: ask for screenshots"
+      : "it could not be read";
+
+/** The seats' reading of one file; `fault` where one gave no answer. */
+async function seen(d: MarketingIntakeChatDeps, st: State, name: string,
+  bytes: Uint8Array) {
+  const extension = extOf(name);
+  const none = (e: unknown) => {
+    if (marketingNoTry(e)) throw e;
+    return null;
+  };
+  try {
+    const r = d.reader ? await d.reader({ client: st.client, bytes,
+      extension, purpose: "other" }).catch(none) : null;
+    const look = d.looker && PICTURE.test(extension)
+      ? await d.looker({ client: st.client, service: st.service, bytes,
+        extension, name, needs: st.needs ?? [] }).catch(none) : null;
+    return { r, look };
+  } catch (fault) {
+    return { fault };
+  }
+}
+
+const secret = (got: Awaited<ReturnType<typeof seen>>) =>
+  "r" in got && got.r?.ok === true && marketingScrubbed(got.r.text).seen;
+
+const SECRET = "holds a password or secret, so it was not kept";
+
+/** The record of a file as read; the whole document becomes a fact sheet
+ * in the profile (4zq); a rival's logo is not a fact about the client. */
+async function recorded(d: MarketingIntakeChatDeps, st: State,
+  u: { name: string; ref: string; at: string; field: Field },
+  bytes: Uint8Array, got: { r?: Awaited<ReturnType<NonNullable<
+  MarketingIntakeChatDeps["reader"]>>> | null | undefined;
+  look?: MarketingIntakeUpload["look"] | null | undefined }) {
+  const { r, look } = got;
+  if (!u.field) {
+    await d.profile?.file?.(st.client, { name: u.name, bytes, ref: u.ref,
+      text: r?.ok ? r.text : "", order: st.order, service: st.service,
+      product: st.product });
+  }
+  const saw = look ? `${look.shows}${look.own ? "" : "; NOT the client's"}${
+    look.sharp ? "" : "; NOT sharp or large enough"}${look.privateData
+    ? "; SHOWS PRIVATE DATA" : ""}` : "";
+  return { name: u.name, ref: u.ref, at: u.at,
+    read: r?.ok === true || (look ?? null) !== null,
+    summary: r?.ok ? summaryOf(r.text) : summaryOf(saw),
+    ...(u.field ? { field: u.field } : {}),
+    ...(look ? { look } : {}) } satisfies MarketingIntakeUpload;
+}
+
+/** Keeps one new file and reads it; a silent seat marks it waiting. */
+export async function marketingKeepFile(d: MarketingIntakeChatDeps,
+  f: { name: string; bytes: Uint8Array }, at: string, st: State,
+  field?: Field) {
+  const name = marketingChatClean(f.name) || "file";
+  const ext = extOf(name);
+  const got = await seen(d, st, name, f.bytes);
+  if (secret(got)) {
+    return marketingRefuse("upload-refused", `${name} ${SECRET}. Take it `
+      + "out and send it again.");
+  }
+  const put = await d.ports.files.put(st.client, {
+    purpose: FILM.test(ext) ? "media" : "other", bytes: f.bytes,
+    ...(ext ? { extension: ext } : {}) });
+  if (!put.ok) return marketingRefuse("upload-refused", put.message);
+  const u = { name, ref: put.ref, at, field };
+  if ("fault" in got) {
+    const upload: MarketingIntakeUpload = { name, ref: put.ref, at,
+      read: false, summary: "", waiting: true,
+      ...(field ? { field } : {}) };
+    return marketingOk({ upload, fault: got.fault });
+  }
+  const upload = await recorded(d, st, u, f.bytes, got);
+  return marketingOk({ upload, fault: undefined });
+}
+
+/** The waiting files read again, each noted for the agent; `fault` where
+ * a seat is still silent. What was read stays read. */
+export async function marketingWaitingRead(d: MarketingIntakeChatDeps,
+  st: State, at: string): Promise<{ state: State; fault?: unknown }> {
+  let now = st;
+  for (const u of st.uploads.filter((x) => x.waiting)) {
+    const f = await d.ports.files.read(st.client, u.ref);
+    // a file that is not there any more waits for nothing
+    const got = f.ok ? await seen(d, now, u.name, f.bytes) : null;
+    if (got && "fault" in got) return { state: now, fault: got.fault };
+    let next: MarketingIntakeUpload = { name: u.name, ref: u.ref,
+      at: u.at, read: false, summary: "" };
+    if (f.ok && got && secret(got)) {
+      await d.ports.files.remove(st.client, u.ref);
+      next = { ...next, summary: SECRET };
+    } else if (f.ok && got) {
+      next = await recorded(d, now, { ...u, field: u.field }, f.bytes, got);
+    }
+    const note = `[the file ${u.name} was looked at: ${next.read
+      ? next.summary : next.summary || marketingUnreadNote(next)}]`;
+    now = { ...now, uploads: now.uploads.map((x) => x === u ? next : x),
+      turns: [...now.turns, ...marketingPackNotes([note]).map((text) =>
+        ({ from: "client" as const, text, at }))] };
+  }
+  return { state: now };
+}
+
+/** The contract's ceiling of an upload's summary. */
+const SUMMARY_HELD = 1000;
+const IN_FILE = " [the rest is in the file]";
+
+/** The start of a read file, saying so where there is more. The file
+ * itself is kept whole. */
+function summaryOf(text: string): string {
+  const [first = "", ...rest] = marketingWordParts(text,
+    SUMMARY_HELD - IN_FILE.length);
+  return rest.length === 0 ? first : `${first}${IN_FILE}`;
+}

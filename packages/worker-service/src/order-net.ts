@@ -6,6 +6,7 @@
 // client is left three days. In every other state, known or not, it has one
 // row for the account manager: the same row again, never a second, closed
 // once cared for.
+import { filed, filer } from "./order-net-row";
 import { CLIENT_STEPS, logoState } from "./logo-order";
 import { logoEvents } from "./logo-store";
 import { noticeLate } from "./delay-late";
@@ -293,8 +294,11 @@ async function one(e: JobEnv, client: string, order: string,
         + "end the order."
     : held.client === null ? null
       : await awaited(e, client, order, held.client, at);
+  // another rule's row is its own to close and to word
+  const by = await filer(e, client, order);
+  const theirs = by !== undefined && by !== name;
   if (why === null) {
-    if (open) {
+    if (open && !theirs) {
       await marketingHeldOver(store, client, row.subject,
         "the order is cared for", at);
     }
@@ -302,9 +306,10 @@ async function one(e: JobEnv, client: string, order: string,
   }
   const said = `order ${order} stands still at ${rec.step ?? "its step"}: `
     + why;
-  if (open && row.figures.startsWith(said)) return;
+  if (open && (theirs || row.figures.startsWith(said))) return;
   // the same row, with how often it has been opened
   const times = row ? (row.history?.length ?? 0) + (open ? 1 : 2) : 1;
+  await filed(e, client, order, name);
   // the client's own line says whose turn it is
   await marketingHeldAlarm(store, client, rowOf(order),
     held.stuck.length ? `order ${order}` : `order ${order}${YOURS}`,
@@ -347,6 +352,9 @@ async function teamBegun(e: JobEnv, client: string, o: Order, at: string) {
     && worked(t, at)) : null;
 }
 
+/** The rule below, as the filer of its rows. */
+const BEFORE = "unbegun";
+
 /** A paid order no machine has begun an hour after its payment. */
 async function unbegun(e: JobEnv, client: string, at: string) {
   const store = e.host.ports.store, now = Date.parse(at);
@@ -355,8 +363,15 @@ async function unbegun(e: JobEnv, client: string, at: string) {
   if (!paid.ok || !jobs.ok) return;
   const states = await e.records.list<JobState>("job-state", `${client}/`);
   for (const { record: o } of paid.records) {
-    if (o.state !== "paid" || !o.paidAt
-      || now - Date.parse(o.paidAt) < HOUR) continue;
+    const mine = await filer(e, client, o.id) === BEFORE;
+    if (o.state !== "paid" || !o.paidAt) {
+      if (mine) {
+        await marketingHeldOver(store, client, rowOf(o.id),
+          "the order no longer waits to start", at);
+      }
+      continue;
+    }
+    if (now - Date.parse(o.paidAt) < HOUR) continue;
     const ids = orderIds(o.id, jobs.records);
     let begun = states.some((s) => ids.some((id) =>
       ofOrder(s.value.job, id)));
@@ -369,8 +384,10 @@ async function unbegun(e: JobEnv, client: string, at: string) {
     if (team === null) continue;
     if (begun || team) {
       // a row filed before its machine began is over
-      await marketingHeldOver(store, client, rowOf(o.id),
-        "its work has begun", at);
+      if (mine) {
+        await marketingHeldOver(store, client, rowOf(o.id),
+          "its work has begun", at);
+      }
       continue;
     }
     const got = await asked(e, client, o.id, now);
@@ -382,6 +399,7 @@ async function unbegun(e: JobEnv, client: string, at: string) {
     if (got === null || got.cared || told) continue;
     const [row] = got.own;
     if (row && !row.closedAt && !row.answer) continue;
+    await filed(e, client, o.id, BEFORE);
     await marketingHeldAlarm(store, client, rowOf(o.id), `order ${o.id}`,
       marketingShown(`order ${o.id} stands still: paid ${
         o.paidAt.slice(0, 10)}, and no machine has begun it.`, 400), at,
