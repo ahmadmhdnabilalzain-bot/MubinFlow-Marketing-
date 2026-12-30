@@ -71,14 +71,21 @@ team decide, read-back | account manager | INT-team-<client>,
 media maker's prompt writer (vendors) | the caller's | the agent run's
   job | the run's | the order file
 
+WALKED ON THEIR OWN
+chat-talk clock (seat-chat-clock.test.ts) | quality reviewer with the
+  account manager | the talk's intake job | organic-social, website |
+  a website order's | the talk
+website order (seat-order-flows.test.ts) | creative director |
+  the order's job | website | the order's own | the runner's round
+logo order (seat-order-flows.test.ts) | the logo makers' seats |
+  the order's job | the order's | none | walked with the judging and
+  picture holds (4ts, 4tr) opened inside the test only
+
 NOT WALKED
-website and logo order flows (tools/lib, started by runner-orders,
-  website-makers, logo-host): a whole order's flow with its own job and
-  order file; covered by the tools' tests, not through this door walk
-social order seats (tools/lib): the same
+social order seats (tools/lib): a whole order's flow with its own job;
+  covered by the tools' tests, not through this door walk
 council and floor seats (runner): no server caller found
 arabic seats (arabic-gate): called by a tool, not by the server
-chat-talk clock: no code under src hands it any seats (w.chat)
 
 THE GUARD
 seat-roads-guard.test.ts follows tools/lib imports to the model call: a
@@ -86,11 +93,19 @@ server file that reaches one and is not in seat-roads-list.ts is red.
 It covers host-prod, worker-service, runner and arabic-gate; the web
 server has its own list in seat-roads-web.test.ts.
 
-WHEN THE DOOR REFUSES ON THE SERVER
+WHEN THE DOOR REFUSES, OR A SEAT IS SILENT, ON THE SERVER
 support: one team row and a line to the client after the third ask
-  (packages/host-prod/tests/seat-refused.test.ts).
-intake chat (agent, reviewer, a picture's look): one team row, and the
-  client who wrote is given the honest held line
-  (packages/marketing/tests/marketing/services/intake-door-row.test.ts).
+  (tests/seat-refused.test.ts).
+release gate: the piece stays held, one team row, closed when the gate
+  decides; the client's press asks again (tests/gate-seat.test.ts).
+agent run: one team row per job and agent, closed on a good run
+  (tests/seat-agent-run.test.ts).
+chat-talk clock: the talk's one row (tests/seat-chat-clock.test.ts).
+intake chats and uploads: not this unit's (claude/w-z2-chat-silence).
 Not given a row of their own: the sorter (notes are kept held), the file
 reader (the file is kept unread).
+
+A DRAFT HELD BY THE REVIEW (4ts, not lifted)
+ads copy, search copy and the watch's line: no try is counted and the
+team's row says the draft is held (worker-service ads-rewrite-held and
+search-silent tests, marketing intake-watch-held-draft test).
