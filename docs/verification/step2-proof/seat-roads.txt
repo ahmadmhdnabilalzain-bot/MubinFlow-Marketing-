@@ -46,26 +46,51 @@ scope judge, adjustment chat, scene chat | account manager | the
   client's order file | named at the road
 concept chat | account manager | the order's job | website | yes
   | not walked here
-intake chat agent, reviewer, second consent seat | not walked here
+intake chat agent, reviewer, ruler | onboarding, account manager |
+  INT-intake-<client> | the chat's, else all five (chat.ts underChat)
+  | none | named at the road
+second consent seat | account manager | the client's intake job or the
+  answering job | social-content | none | walked as the worker's
+  consent reader in the host walk
+
+FURTHER HOST ROADS (seat-roads.test.ts)
+consent reader (worker) | account manager | as above | social-content
+mail reader (worker-service client-messages) | account manager |
+  INT-mail-<client> | by the mail's key, else organic-social
+comment reader (comment-wiring, tools/lib) | account manager |
+  INT-comments-<order> | social-content | from the order's records
+agent run (queue, runner) | the task's agent | the task's job | the
+  job's services | the client's order file (job-usage withJobCap)
+ads creatives and search copy writers (askOf) | the caller's seat |
+  INT-ads-creatives, its own | paid-social, seo-geo | held by 4ts after
+  the draft: nothing is final
+team decide, read-back | account manager | INT-team-<client>,
+  INT-read-back-<client> | the matter's | the client's order file |
+  held by 4ts (read-back-wiring.ts, team-decide-step.ts read
+  org/gen-loop.json reviewHold); walked with the hold mocked open
+media maker's prompt writer (vendors) | the caller's | the agent run's
+  job | the run's | the order file
 
 NOT WALKED
-road | job, service, role in production | why
-search, ads copy (askOf) | INT-search-orders, INT-ads-creatives;
-  seo-geo, paid-social | the writing loop is held (4ts)
-team decide, read-back (readerOf) | INT-team-<client>,
-  INT-read-back-<client>; the order's service | held (4ts)
-agent runs (host-prod queue, runner) | the task's job | whole host
-mail reader | the mail's job and role | whole host
-comment reader | INT-comments-<order> | whole host
-media makers and metered model interface (vendors, film-part,
-  first-shot, note-source) | keys from the vault | whole host
-council and floor seats (runner) | - | no server caller found
-arabic seats (arabic-gate) | - | called by a tool, not the server
-social order seats, website and logo makers (tools/lib, wired by
-  host-prod) | the order's job | whole order on a whole host; the walk's
-  file list does not see inside tools/lib
+website and logo order flows (tools/lib, started by runner-orders,
+  website-makers, logo-host): a whole order's flow with its own job and
+  order file; covered by the tools' tests, not through this door walk
+social order seats (tools/lib): the same
+council and floor seats (runner): no server caller found
+arabic seats (arabic-gate): called by a tool, not by the server
+chat-talk clock: no code under src hands it any seats (w.chat)
+
+THE GUARD
+seat-roads-guard.test.ts follows tools/lib imports to the model call: a
+server file that reaches one and is not in seat-roads-list.ts is red.
+It covers host-prod, worker-service, runner and arabic-gate; the web
+server has its own list in seat-roads-web.test.ts.
 
 WHEN THE DOOR REFUSES ON THE SERVER
 support: one team row and a line to the client after the third ask
   (packages/host-prod/tests/seat-refused.test.ts).
-intake roads: not checked end to end; no new row or line was added.
+intake chat (agent, reviewer, a picture's look): one team row, and the
+  client who wrote is given the honest held line
+  (packages/marketing/tests/marketing/services/intake-door-row.test.ts).
+Not given a row of their own: the sorter (notes are kept held), the file
+reader (the file is kept unread).

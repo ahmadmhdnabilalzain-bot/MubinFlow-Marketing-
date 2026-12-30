@@ -32,22 +32,32 @@ async function bodyOf(s: Pick<MarketingStore, "get">,
   return own === "post" ? got.record : got.record?.body;
 }
 
-/** The job a post was made in, from the documents it names, and that
- * job's order; nothing where they name none, or more than one. */
+/** The job a post was made in: the one it names, else the one job that
+ * holds every document it names; with that job's order. A post two jobs
+ * could have made is unplaced; documents of no job place it nowhere. */
 async function madeIn(s: Pick<MarketingStore, "get" | "list">,
   client: string, body: unknown) {
-  const refs = (body as { builtFrom?: { artifact: string;
-    version: number }[] } | null)?.builtFrom ?? [];
-  if (refs.length === 0) return {};
-  const docs = await s.list(client, "document", (d) => refs.some((r) =>
-    d.envelope.artifact === r.artifact
-    && d.envelope.version === r.version));
-  const jobs = [...new Set((docs.ok ? docs.records : [])
-    .flatMap((d) => d.record.jobNumber ?? []))];
-  if (jobs.length !== 1) return {};
-  const job = await s.get(client, "job", jobs[0]!);
-  const order = job.ok ? job.record.order : undefined;
-  return { job: jobs[0]!, ...(order ? { order } : {}) };
+  const post = body as { jobNumber?: string; builtFrom?: {
+    artifact: string; version: number }[] } | null;
+  let job = post?.jobNumber;
+  if (!job) {
+    const refs = post?.builtFrom ?? [];
+    const docs = await s.list(client, "document", (d) => !!d.jobNumber);
+    const all = docs.ok ? docs.records.map((d) => d.record) : [];
+    const jobs = [...new Set(all.map((d) => d.jobNumber!))];
+    const held = (j: string, r: { artifact: string; version: number }) =>
+      all.some((d) => d.jobNumber === j && d.envelope.version === r.version
+        && d.envelope.artifact === r.artifact);
+    const any = jobs.filter((j) => refs.some((r) => held(j, r)));
+    const whole = any.filter((j) => refs.every((r) => held(j, r)));
+    const fits = whole.length ? whole : any;
+    if (fits.length > 1) return { unplaced: true as const };
+    job = fits[0];
+  }
+  if (!job) return {};
+  const got = await s.get(client, "job", job);
+  const order = got.ok ? got.record.order : undefined;
+  return { job, ...(order ? { order } : {}) };
 }
 
 /** Finds the piece an action carries: its words, who they are for and

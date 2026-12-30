@@ -115,6 +115,7 @@ function build(client: string, slot: Slot, cal: Doc, parts: Parts,
   const refs = [cal, ...parts.refs].map((d) => ({
     artifact: d.envelope.artifact, version: d.envelope.version }));
   const post = { id, client, platform: slot.platform, kind: parts.kind,
+    ...(cal.jobNumber ? { jobNumber: cal.jobNumber } : {}),
     builtFrom: refs, media: parts.media,
     ...(parts.words ? { words: parts.words } : {}), dueAt: gulf(slot.slot),
     ...(parts.rateClass ? { rateClass: parts.rateClass } : {}),
