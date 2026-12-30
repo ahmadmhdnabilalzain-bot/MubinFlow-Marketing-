@@ -66,9 +66,8 @@ export function world(opts: { strict?: boolean;
   return { flow, book, proof, pay, texts, supplier, now, host, brief };
 }
 
-/** A new client signed up and holding an order for its period. */
-export async function signedUp(w: ReturnType<typeof world>,
-  service?: string) {
+/** A new client signed up, with nothing else on file. */
+export async function newClient(w: ReturnType<typeof world>) {
   const s = await w.flow.start("Owner@Example.test");
   if (!s.ok) throw new Error(s.message);
   await w.flow.confirm(s.proof, w.proof.sent.at(-1)!.code);
@@ -78,6 +77,13 @@ export async function signedUp(w: ReturnType<typeof world>,
     business: "Rimal Cafe", terms: w.texts.terms.version,
     privacy: w.texts.privacy.version });
   if (!c.ok) throw new Error(c.message);
+  return c.client;
+}
+
+/** A new client signed up and holding an order for its period. */
+export async function signedUp(w: ReturnType<typeof world>,
+  service?: string) {
+  const c = { client: await newClient(w) };
   await giveRecommendation(w, c.client);
   const o = await w.flow.choose(c.client, "standard", PERIOD, service);
   if (!o.ok) throw new Error(o.message);
