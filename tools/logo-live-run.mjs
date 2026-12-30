@@ -164,9 +164,8 @@ export async function main() {
   say(`signed Stripe test event: ${JSON.stringify(verified)}`);
   if (!verified.paid) fail('the verified event did not pay the order');
   await add({ kind: 'paid' });
-  s = await tick('after payment: the logo brief');
-  if (s.step !== 'routes') fail(`expected routes, got ${s.step}`);
-  s = await tick('after payment: five routes');
+  // one tick takes the order as far as it goes: the brief, then the routes
+  s = await tick('after payment: the logo brief and five routes');
   if (s.step !== 'pick') fail(`expected pick, got ${s.step}`);
   const sets = st.get('sets.json');
   say(`routes: ${sets[0].routes.map((r) => r.name).join('; ')}`);
