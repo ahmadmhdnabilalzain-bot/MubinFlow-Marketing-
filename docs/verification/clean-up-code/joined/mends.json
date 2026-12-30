@@ -1,167 +1,159 @@
 {
- "mends": [
-  {
-   "file": "packages/site-runtime/scripts/build-demo.ts",
-   "find": "import { consentPages } from \"./consent-page\";\n",
-   "replace": ""
-  },
-  {
-   "file": "packages/site-runtime/scripts/build-demo.ts",
-   "find": ",\n      join(root, \"demo\", \"consent.ts\")]",
-   "replace": "\n    ]"
-  },
-  {
-   "file": "packages/site-runtime/scripts/build-demo.ts",
-   "find": ",\n    ...consentPages };",
-   "replace": " };"
-  },
-  {
-   "file": "packages/site-runtime/scripts/build-demo.ts",
-   "find": [
-    "  copyFileSync(createRequire(import.meta.url).resolve(\n",
-    "    \"vanilla-cookieconsent/dist/cookieconsent.css\"),\n",
-    "    join(OUT, \"cookieconsent.css\"));\n"
-   ],
-   "replace": ""
-  },
-  {
-   "file": "packages/shader-library/live/update-catalogue.ts",
-   "find": [
-    "\n",
-    "      sourceOf(look.tech), \"packages/shader-library/src/looks",
-    "/export.ts\"]);"
-   ],
-   "replace": "\n      sourceOf(look.tech)]);"
-  },
-  {
-   "file": ".github/workflows/check.yml",
-   "find": [
-    "      # image-score's tests run its Python ones too, with -I: ",
-    "the libraries\n",
-    "      # must be the system's, not the runner user's\n",
-    "      # only the shard that holds image-score pays for its lib",
-    "raries\n",
-    "      - id: python\n",
-    "        if: ${{ !cancelled() && steps.setup.outcome == 'succes",
-    "s' }}\n",
-    "        run: |\n",
-    "          units=$(node tools/package-suites.mjs ${{ matrix.sha",
-    "rd }}/20 --list)\n",
-    "          case \"$units\" in *marketing-image-score*)\n",
-    "            echo \"needed=yes\" >> \"$GITHUB_OUTPUT\" ;;\n",
-    "          esac\n",
-    "      - if: ${{ !cancelled() && steps.python.outputs.needed ==",
-    " 'yes' }}\n",
-    "        run: >-\n",
-    "          sudo python3 -m pip install --break-system-packages\n",
-    "          -r packages/image-score/py/requirements.txt\n"
-   ],
-   "replace": ""
-  },
-  {
-   "file": "package.json",
-   "find": [
-    "    \"test:files\": \"node --test engines/files-gateway/*.test",
-    ".mjs\",\n"
-   ],
-   "replace": ""
-  },
-  {
-   "file": "package.json",
-   "find": "\"test:node\": \"npm run test:js && npm run test:files\",",
-   "replace": "\"test:node\": \"npm run test:js\","
-  },
-  {
-   "file": "tools/lib/held-roads-testkit.mjs",
-   "find": "import { repairField } from '../site-field-repair.mjs';\n",
-   "replace": ""
-  },
-  {
-   "file": "tools/lib/held-roads-testkit.mjs",
-   "find": [
-    "function field() {\n",
-    "  const dir = tmp();\n",
-    "  const from = { en: '## Old\\n\\nThe screens show a calendar.",
-    "',\n",
-    "    ar: '## قديم\\n\\nتعرض",
-    " الشاشات تقو",
-    "يمًا.' };\n",
-    "  const copy = put(path.join(dir, 'docs', 'website-copy.json')",
-    ",\n",
-    "    { envelope: {}, body: { pages: [{ english: from.en,\n",
-    "      arabic: from.ar }] } });\n",
-    "  const file = put(path.join(dir, 'order.json'), { jobNumber: ",
-    "'J1',\n",
-    "    records: [{ artifact: 'website-copy', files: [copy] }] });",
-    "\n",
-    "  const text = { en: `## Who plans\\n\\n${'word '.repeat(25).t",
-    "rim()}`,\n",
-    "    ar: '## من يخطط\\n\\nمد",
-    "ير تسويق واح",
-    "د مع تطبيقنا",
-    ".' };\n",
-    "  let takes = 0;\n",
-    "  let accepts = false;\n",
-    "  const ctx = { order: {}, jobNumber: 'J1',\n",
-    "    cacheDir: path.join(dir, 'cache'),\n",
-    "    seat: async ({ step, task }) => {\n",
-    "      if (step.startsWith('talk-have')) return had('I have it.",
-    "');\n",
-    "      if (step === 'talk-rule') return ruled('Name who plans.'",
-    ", false);\n",
-    "      if (step !== 'talk-field') {\n",
-    "        return JSON.stringify({ ar: `${text.ar} ${takes}`,\n",
-    "          en: `${text.en} ${'more '.repeat(takes % 9)}`.trim()",
-    ",\n",
-    "          words: `Draft ${takes}.` });\n",
-    "      }\n",
-    "      const said = JSON.parse(settledSaid(task));\n",
-    "      if (!accepts) Object.assign(said.verdicts[0], { settled:",
-    " false,\n",
-    "        words: 'Say who plans.' });\n",
-    "      return JSON.stringify(said);\n",
-    "    } };\n",
-    "  const gate = async () => ({ approved: true, models: ['claude",
-    "-x'] });\n",
-    "  const run = (why) => repairField(file, { name: 'x', why, fro",
-    "m,\n",
-    "    never: ['screen'], by: 'gulf-reader', said: 'mend it' }, {",
-    " ctx, gate })\n",
-    "    .catch((e) => e);\n",
-    "  // one passage a hold, so no ruling is met; a new one at the",
-    " close\n",
-    "  return { hold: () => { accepts = false; takes += 1;\n",
-    "    return run(`hold ${takes}`); },\n",
-    "  close: () => { accepts = true; takes += 1;\n",
-    "    return run(`close ${takes}`); },\n",
-    "    rows: () => rowsAt(file) };\n",
-    "}\n",
-    "\n"
-   ],
-   "replace": ""
-  },
-  {
-   "file": "tools/lib/held-roads-testkit.mjs",
-   "find": [
-    "export const ROADS = { decision, floor, media, people, filmBar",
-    ", page, field,\n",
-    "  arabic };"
-   ],
-   "replace": [
-    "export const ROADS = { decision, floor, media, people, filmBar",
-    ", page,\n",
-    "  arabic };"
-   ]
-  }
- ],
- "rowFiles": [
-  "tools/fixtures/by-hand.mjs",
-  "tools/lib/arabic-scope.mjs",
-  "tools/lib/door-scan-pool.mjs",
-  "tools/lib/limits-allow.mjs",
-  "tools/lib/model-places.mjs",
-  "tools/lib/no-gemini-arabic.mjs",
-  "tools/lib/order-call-sites.mjs"
- ],
- "stays": []
+  "mends": [
+    {
+      "file": "packages/site-runtime/scripts/build-demo.ts",
+      "find": "import { consentPages } from \"./consent-page\";\n",
+      "replace": ""
+    },
+    {
+      "file": "packages/site-runtime/scripts/build-demo.ts",
+      "find": ",\n      join(root, \"demo\", \"consent.ts\")]",
+      "replace": "\n    ]"
+    },
+    {
+      "file": "packages/site-runtime/scripts/build-demo.ts",
+      "find": ",\n    ...consentPages };",
+      "replace": " };"
+    },
+    {
+      "file": "packages/site-runtime/scripts/build-demo.ts",
+      "find": [
+        "  copyFileSync(createRequire(import.meta.url).resolve(\n",
+        "    \"vanilla-cookieconsent/dist/cookieconsent.css\"),\n",
+        "    join(OUT, \"cookieconsent.css\"));\n"
+      ],
+      "replace": ""
+    },
+    {
+      "file": "packages/shader-library/live/update-catalogue.ts",
+      "find": [
+        "\n",
+        "      sourceOf(look.tech), \"packages/shader-library/src/looks",
+        "/export.ts\"]);"
+      ],
+      "replace": "\n      sourceOf(look.tech)]);"
+    },
+    {
+      "file": "tools/lib/held-roads-testkit.mjs",
+      "find": "import { repairField } from '../site-field-repair.mjs';\n",
+      "replace": ""
+    },
+    {
+      "file": "tools/lib/held-roads-testkit.mjs",
+      "find": [
+        "function field() {\n",
+        "  const dir = tmp();\n",
+        "  const from = { en: '## Old\\n\\nThe screens show a calendar.",
+        "',\n",
+        "    ar: '## \u0642\u062f\u064a\u0645\\n\\n\u062a\u0639\u0631\u0636",
+        " \u0627\u0644\u0634\u0627\u0634\u0627\u062a \u062a\u0642\u0648",
+        "\u064a\u0645\u064b\u0627.' };\n",
+        "  const copy = put(path.join(dir, 'docs', 'website-copy.json')",
+        ",\n",
+        "    { envelope: {}, body: { pages: [{ english: from.en,\n",
+        "      arabic: from.ar }] } });\n",
+        "  const file = put(path.join(dir, 'order.json'), { jobNumber: ",
+        "'J1',\n",
+        "    records: [{ artifact: 'website-copy', files: [copy] }] });",
+        "\n",
+        "  const text = { en: `## Who plans\\n\\n${'word '.repeat(25).t",
+        "rim()}`,\n",
+        "    ar: '## \u0645\u0646 \u064a\u062e\u0637\u0637\\n\\n\u0645\u062f",
+        "\u064a\u0631 \u062a\u0633\u0648\u064a\u0642 \u0648\u0627\u062d",
+        "\u062f \u0645\u0639 \u062a\u0637\u0628\u064a\u0642\u0646\u0627",
+        ".' };\n",
+        "  let takes = 0;\n",
+        "  let accepts = false;\n",
+        "  const ctx = { order: {}, jobNumber: 'J1',\n",
+        "    cacheDir: path.join(dir, 'cache'),\n",
+        "    seat: async ({ step, task }) => {\n",
+        "      if (step.startsWith('talk-have')) return had('I have it.",
+        "');\n",
+        "      if (step === 'talk-rule') return ruled('Name who plans.'",
+        ", false);\n",
+        "      if (step !== 'talk-field') {\n",
+        "        return JSON.stringify({ ar: `${text.ar} ${takes}`,\n",
+        "          en: `${text.en} ${'more '.repeat(takes % 9)}`.trim()",
+        ",\n",
+        "          words: `Draft ${takes}.` });\n",
+        "      }\n",
+        "      const said = JSON.parse(settledSaid(task));\n",
+        "      if (!accepts) Object.assign(said.verdicts[0], { settled:",
+        " false,\n",
+        "        words: 'Say who plans.' });\n",
+        "      return JSON.stringify(said);\n",
+        "    } };\n",
+        "  const gate = async () => ({ approved: true, models: ['claude",
+        "-x'] });\n",
+        "  const run = (why) => repairField(file, { name: 'x', why, fro",
+        "m,\n",
+        "    never: ['screen'], by: 'gulf-reader', said: 'mend it' }, {",
+        " ctx, gate })\n",
+        "    .catch((e) => e);\n",
+        "  // one passage a hold, so no ruling is met; a new one at the",
+        " close\n",
+        "  return { hold: () => { accepts = false; takes += 1;\n",
+        "    return run(`hold ${takes}`); },\n",
+        "  close: () => { accepts = true; takes += 1;\n",
+        "    return run(`close ${takes}`); },\n",
+        "    rows: () => rowsAt(file) };\n",
+        "}\n",
+        "\n"
+      ],
+      "replace": ""
+    },
+    {
+      "file": "tools/lib/held-roads-testkit.mjs",
+      "find": [
+        "export const ROADS = { decision, floor, media, people, filmBar",
+        ", page, field,\n",
+        "  arabic };"
+      ],
+      "replace": [
+        "export const ROADS = { decision, floor, media, people, filmBar",
+        ", page,\n",
+        "  arabic };"
+      ]
+    },
+    {
+      "file": "packages/host-prod/tests/ads-platforms.test.ts",
+      "find": [
+        "\"worker-service/src\",\n      ",
+        "\"connect-pinterest/src\"]"
+      ],
+      "replace": "\"worker-service/src\"]"
+    },
+    {
+      "file": "tools/lib/limits-allow.mjs",
+      "find": "    ['logo-pair.mjs', 'w.slice(0, n)'],\n",
+      "replace": ""
+    },
+    {
+      "file": "tools/lib/limits-allow.mjs",
+      "find": "    ['client-docs.mjs', 'wordsOf(l).length > 2'],\n",
+      "replace": ""
+    },
+    {
+      "file": "tools/lib/order-call-sites.mjs",
+      "find": [
+        "  ...['cursors-beat', 'effects-beat', 'interface-beat', 'logo-beat',\n",
+        "    'mockup-beat', 'pack-beat', 'shaders-beat', 'templates-beat',\n",
+        "    'props-judge', 'scenes-judge', 'effects-imagery-judge'].map"
+      ],
+      "replace": [
+        "  ...['effects-beat', 'interface-beat', 'templates-beat',\n",
+        "    'effects-imagery-judge'].map"
+      ]
+    }
+  ],
+  "rowFiles": [
+    "tools/fixtures/by-hand.mjs",
+    "tools/lib/arabic-scope.mjs",
+    "tools/lib/door-scan-pool.mjs",
+    "tools/lib/limits-allow.mjs",
+    "tools/lib/model-places.mjs",
+    "tools/lib/no-gemini-arabic.mjs",
+    "tools/lib/order-call-sites.mjs"
+  ],
+  "stays": []
 }

@@ -2,6 +2,7 @@
 // and every reason to refuse. Nothing is written here.
 import { JS, isFinder } from '../unused/tree.mjs';
 import { openRefs, testish } from './refs.mjs';
+import { recordsLost } from './records.mjs';
 import { leavingTests, leavingPackages } from './gone.mjs';
 import { editOf } from './edits.mjs';
 
@@ -117,6 +118,7 @@ export function plan({ root, go, mends = [], rowFiles = [], stays = [] }) {
   stillNeeded(refs, gone, out.edits, problems);
   pythonNeeds(refs, gone, problems);
   namesLost(refs, gone, out.edits, problems);
+  recordsLost(refs.tree, out.edits, problems);
   return { gone: [...gone].sort(), listed, missing, packages,
     edits: out.edits, cases: out.names, problems };
 }

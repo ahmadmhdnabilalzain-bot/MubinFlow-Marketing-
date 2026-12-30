@@ -1,10 +1,10 @@
 # The four parts joined and cross-checked: files, lines.
 
-GO: 880 files, 68930 lines
-KEEP: 711 files, 54035 lines
+GO: 767 files, 61511 lines
+KEEP: 850 files, 62856 lines
 LATER: 103 files, 8069 lines
 LIBRARY: 178 files, 21747 lines
-UNWIRED: 75 files, 6579 lines
+UNWIRED: 76 files, 6637 lines
 
-All judged: 1947 files.
+All judged: 1974 files.
 The dry run prints the files that leave with GO.

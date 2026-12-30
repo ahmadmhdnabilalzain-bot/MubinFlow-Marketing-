@@ -51,7 +51,8 @@ export function editOf(ctx, f, text) {
   if (/^docs\/standards\/.*\.md$/.test(f)) {
     return dropTableRows(text, [...ctx.gone]);
   }
-  if (/^(org|tools\/lib)\/.*\.json$/.test(f) || ctx.rowFiles.has(f)) {
+  if (/^(org|tools\/lib)\/.*\.json$/.test(f) || ctx.rowFiles.has(f)
+    || /^tests\/journeys\/times\.json$|\/alone\.json$/.test(f)) {
     return dropRows(f, text, (s) => ctx.points(f, s));
   }
   if (!JS.test(f)) return null;

@@ -74,3 +74,11 @@ test('a case that runs a removed script goes whole, never half', () => {
   apply(root, r);
   assert.doesNotMatch(read(root, 'tools/run.test.mjs'), /execFileSync\(/);
 });
+
+test('it refuses when a register record would be left without proof', () => {
+  const root = repo({ 'org/map.json': '{ "rules": [ { "id": "4aa",\n'
+    + '  "evidence": ["tools/gone.test.mjs", "notes.md"] } ] }\n' });
+  const r = plan({ root, go: ['tools/gone.mjs'] });
+  assert.deepEqual(r.problems,
+    ['org/map.json: record 4aa would have no test left']);
+});
