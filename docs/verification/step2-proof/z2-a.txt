@@ -92,3 +92,27 @@ The council: a seat with no answer is handed on, not failed
   7 new tests (silent, refused key, held door), marketing council 211,
   runner council 54, visual flow and concept gates 130 passed
   marketing suite 4944 of 4945; the one red is a file not touched here
+
+Frozen head 8d18d3b410 (30 Dec, stand-in seats, no model call)
+The website road is not quite unchanged since 147ad8188c: orderNet, which
+the walk runs each round, now also calls closeOwed (order-close.ts).
+jobs.ts changed an import only. Website maker/none run again on the frozen
+head: delivered 0, alarms 3, told 2, website-design, the same as before.
+Website rig on 147ad8188c, seat silent 40 days, no answer signal:
+  maker none, go-on, page: held at website-design, alarms 3, told 2
+  builder none: held at website-build, alarms 2, told 3
+  builder go-on: the seat first answered at day 40.04, after the silent
+  days; held at website-build until then, then asked for approval
+  builder page: same END line as go-on, not instrumented
+  judge: still running when this was written
+  known host: 1 delivery, 1 message, no "no host" line
+Social rig on 8d18d3b410, seat silent days 1 to 4:
+  writer and judge, each with none, page and tool: 6 of 6 delivered on
+  day 6, sends 2, alarms 0, failed 0
+Test walks on 8d18d3b410, all passed:
+  worker: social script 51, ads 543, support and order 179
+  marketing: support, chat and gate 204
+  web chat and gate 128; host silent, seat and go-on 113
+Not run again on the frozen head: the ads and intake journey rigs, the
+social rig's clean, picture, down and lost cases. Nothing here is a live
+run or a browser run.
