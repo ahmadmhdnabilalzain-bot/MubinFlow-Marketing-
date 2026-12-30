@@ -130,29 +130,50 @@ export function namedIn(text, agents) {
     all.includes(spoken(n)))).map((a) => a.id);
 }
 
+/** The ruling of a talk nobody settled: the engine's own rule over every
+ * pair of sides the channel can have. */
+function ruling(src, runtime, c, line, sides) {
+  const picks = [...new Set(sides.opener.flatMap((a) => sides.answerer
+    .map((b) => runtime.ruler(a, b))))];
+  const how = 'the lowest manager above the two sides '
+    + '(marketingTalkRuler)';
+  return task('talk-ruling', c.id, 'org/talk-channels.json', line,
+    picks.length === 1 ? picks : [], how,
+    picks.length > 1 ? { per: 'the two sides', choices: picks } : {});
+}
+
+/** The agents a side's text names; every agent where it names a role. */
+function sideOf(text, agents) {
+  const named = namedIn(text, agents);
+  return named.length ? named : agents.map((a) => a.id);
+}
+
 export function talkKinds(src, runtime) {
   const file = 'org/talk-channels.json';
   const text = src.read(file);
   const agents = src.json('org/org.json').agents;
-  return src.json(file).channels.map((c) => {
+  return src.json(file).channels.flatMap((c) => {
     const answerer = c.answerer ?? '';
     const named = namedIn(answerer, agents);
     const bareId = /^[a-z]+(-[a-z]+)+$/.test(answerer);
     const either = named.length > 1 && /\bor\b/.test(answerer);
     const byRole = !named.length && /^(the|each|its|any) /.test(answerer);
     const line = lineOf(text, `"id": "${c.id}"`);
+    const both = [ruling(src, runtime, c, line, {
+      opener: sideOf(c.opener ?? '', agents),
+      answerer: sideOf(answerer, agents) })];
     if (!either && !byRole) {
-      return task('talk', c.id, file, line, named.length ? named
-        : bareId ? [answerer] : [], 'answerer of the channel');
+      return [task('talk', c.id, file, line, named.length ? named
+        : bareId ? [answerer] : [], 'answerer of the channel'), ...both];
     }
     const who = either ? { values: named, open: [], lost: [] }
       : talkersOf(src, c.id, runtime.talkers);
     const sound = who.values.length && !who.lost.length;
-    return task('talk', c.id, file, line, [], !sound
+    return [task('talk', c.id, file, line, [], !sound
       ? `cannot be read: ${who.lost.join('; ') || answerer}` : who.open.length
         ? `any agent: ${who.open.join(', ')} takes every roster id`
         : 'every value the code can pass', sound
-      ? { per: answerer, choices: who.values } : {});
+      ? { per: answerer, choices: who.values } : {}), ...both];
   });
 }
 

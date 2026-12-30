@@ -154,3 +154,24 @@ test('every gate named is a later step of the same order', () => {
   }
   assert.ok(named > 10, String(named));
 });
+
+test('every talk has its ruling, by one manager the engine picks', () => {
+  const tasks = everyTask(root, runtime);
+  const of = (kind) => tasks.filter((t) => t.kind === kind);
+  const rulings = of('talk-ruling');
+  assert.deepEqual(rulings.map((t) => t.name).sort(),
+    of('talk').map((t) => t.name).sort());
+  for (const t of rulings) {
+    assert.ok(t.choices?.length || t.owners.length === 1, t.name);
+  }
+  const ruler = (name) => {
+    const t = rulings.find((r) => r.name === name);
+    return [...t.owners, ...t.choices ?? []];
+  };
+  assert.deepEqual(ruler('alarm-up'), ['managing-director']);
+  const managers = new Set(roster.flatMap((a) => roster.map((b) =>
+    runtime.ruler(a, b))));
+  for (const t of rulings) {
+    for (const r of ruler(t.name)) assert.ok(managers.has(r), r);
+  }
+});

@@ -82,7 +82,7 @@ function closing(t, docs, talks) {
     }
     return [doc.approval?.by ?? NONE, `signed, or back to ${doc.producer}`];
   }
-  const talk = t.kind === 'talk' && talks.get(t.name);
+  const talk = /^talk(-ruling)?$/.test(t.kind) && talks.get(t.name);
   if (talk) return [`confirmed by ${talk.confirm}`, 'the talk confirmed'];
   if (t.kind.endsWith('-step') && doc) {
     return [[doc.signOff, ...doc.reviewers ?? []].filter(Boolean).join(', ')
