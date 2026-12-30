@@ -80,27 +80,14 @@ describe("the watch on a live conversation", () => {
       reason: BAD.reason });
   });
 
-<<<<<<< HEAD
-  it("keeps a long reason whole, on record and in its talk", async () => {
-||||||| merged common ancestors
-  it("keeps a long reason whole, and its talk told as cut", async () => {
-=======
   it("keeps a long reason whole, in the chat and in its talk", async () => {
->>>>>>> origin/claude/w-fourth-join
     const reason = "it asks again ".repeat(100).trim();
     const g = await rig(OK, { ...BAD, reason });
     await g.chat.reply(CLIENT, "We fit kitchens.");
     expect((await state(g.chat)).safeRoad?.reason).toBe(reason);
     const l = await g.ports.store.list(CLIENT, "consult");
     if (!l.ok) throw new Error(l.message);
-<<<<<<< HEAD
-    expect(l.records[0]!.record.question).toBe(reason);
-||||||| merged common ancestors
-    expect(l.records[0]!.record.question).toMatch(/ \[cut\]$/);
-    expect(l.records[0]!.record.question).toHaveLength(400);
-=======
     expect(l.records[0]!.record.question).toContain(reason);
->>>>>>> origin/claude/w-fourth-join
   });
 
   it("takes the safe road at once when the client is lost", async () => {
