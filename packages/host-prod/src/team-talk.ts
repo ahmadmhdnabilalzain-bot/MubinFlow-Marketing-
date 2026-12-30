@@ -2,6 +2,8 @@
 // not decide it, so it confirms the decision, or says what is still open
 // and is answered again; the third round goes to the manager above both.
 // Matters nobody raised, or decided by their own seat, open no talk.
+import { aloneOf }
+  from "../../../tools/lib/strict-answer.mjs";
 import { marketingApart } from "@payroll/marketing/marketing";
 import { marketingRuling } from "@payroll/contract/ruling";
 import {
@@ -15,7 +17,6 @@ import {
 } from "./team-decide";
 import { waitingMessage } from "./team-tell";
 import type { QueueSource } from "./team-queue";
-import { aloneOf } from "../../../tools/lib/strict-answer.mjs";
 
 type Matter = { key: string; value: QueueSource };
 type Talk = Parameters<MarketingTeamSeats["decide"]>[0];

@@ -15,9 +15,7 @@ const DIGS = new RegExp([
 /** The digging readers that stand: how many digs, and who judges. */
 const MADE: Record<string, [number, string]> = {
   "host-prod/src/ads-bidder.ts": [1, "click cap: the cap-seat colleague"],
-  "host-prod/src/ads-maker.ts": [1, "ads: the blind panel reader"],
   "host-prod/src/read-back-talk.ts": [1, "page: the checker"],
-  "host-prod/src/search-doors.ts": [1, "reply: the senior approver"],
   "marketing/src/marketing/services/council-fields.ts":
     [1, "field repair: the round's review and bench"],
   "marketing/src/marketing/services/council-prompts.ts":
@@ -33,7 +31,6 @@ const MADE: Record<string, [number, string]> = {
 };
 /** Calls of those readers, by file. */
 const CALLS: [string, string, number][] = [
-  ["host-prod/src/search-doors.ts", "replyOf", 1],
   ["host-prod/src/read-back-talk.ts", "pageOf", 1],
   ["marketing/src/marketing/services/council-prompts.ts", "jsonOf", 2],
   ["marketing/src/marketing/services/council-round.ts", "jsonOf", 2],

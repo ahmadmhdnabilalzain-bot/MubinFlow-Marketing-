@@ -5,6 +5,8 @@
 // refused, or the run's last round, takes it to the manager above both,
 // whose ruling is final and which both seats confirm. The set is not
 // written while a talk is open.
+import { aloneOf }
+  from "../../../../../tools/lib/strict-answer.mjs";
 import { marketingAsRuling } from "@payroll/contract/ruling";
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -31,7 +33,6 @@ import {
 import {
   MARKETING_FLOOR_CHECKER, MARKETING_FLOOR_WRITER,
 } from "./floor-guide-seats";
-import { aloneOf } from "../../../../../tools/lib/strict-answer.mjs";
 
 export const FLOOR_TALK_CHECKER = MARKETING_FLOOR_CHECKER;
 export const FLOOR_TALK_WRITER = MARKETING_FLOOR_WRITER;

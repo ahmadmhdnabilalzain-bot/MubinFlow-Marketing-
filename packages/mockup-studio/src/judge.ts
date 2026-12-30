@@ -4,13 +4,14 @@
 // shown blind and in a random order. Ours wins only when code, not
 // the judge, finds no point and no summary short of the rival's. The
 // judge itself is a port: nothing here pays for a call.
+import { aloneOf }
+  from "../../../tools/lib/strict-answer.mjs";
 import { MARKETING_FLOOR_CRITERIA, marketingFloorCompare,
   type MarketingFloorScores } from "@payroll/contract";
 import {
   marketingTalkJudged, marketingTalkMemory, type MarketingTalk,
   type MarketingTalkSeats, type MarketingTalkShelf,
 } from "@payroll/engine/marketing";
-import { aloneOf } from "../../../tools/lib/strict-answer.mjs";
 
 export const MARKETING_MOCKUP_POINTS = ["colour", "layout", "imagery"] as
   const;
@@ -64,8 +65,9 @@ export function marketingMockupTask(files: Record<"A" | "B", string[]>) {
 }
 
 export function marketingMockupParse(text: string): Answer {
-  const j = aloneOf(text) as unknown as Answer | null;
-  if (!j) throw new Error("mockup judge: the answer had no scores");
+  const m = aloneOf(text);
+  if (!m) throw new Error("mockup judge: the answer had no scores");
+  const j = m as unknown as Answer;
   for (const l of ["A", "B"] as const) {
     for (const p of [...MARKETING_MOCKUP_POINTS, "originality"] as const) {
       const v = j[l]?.[p];

@@ -5,6 +5,8 @@
 // creative director's. The logo wins only when code, not the judge,
 // finds no point and no summary short of the rival's. Nothing here
 // calls a model: the judge is given in.
+import { aloneOf }
+  from './strict-answer.mjs';
 import { versionOf } from './pair-talk.mjs';
 import { clicheRubric } from './logo-ban-cliche.mjs';
 
@@ -66,9 +68,9 @@ export function logoPairTask(files, kind = 'logo') {
 
 /** The answer, read; throws on a missing or out-of-range score. */
 export function logoPairParse(text, kind = 'logo') {
-  const m = /\{[\s\S]*\}/.exec(text);
+  const m = aloneOf(text);
   if (!m) throw new Error('logo judge: the answer had no scores');
-  const j = JSON.parse(m[0]);
+  const j = m;
   for (const l of ['A', 'B']) {
     for (const p of [...POINTS[kind], 'originality']) {
       const v = j[l]?.[p];

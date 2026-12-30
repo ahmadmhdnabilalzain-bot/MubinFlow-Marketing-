@@ -7,6 +7,8 @@
 // capture's own measures, never from the model. Code compares (the
 // contract), so the verdict is the same whoever reads it. Everything
 // paid or live is a port: the capture and the judge are given in.
+import { aloneOf }
+  from "../../../../../tools/lib/strict-answer.mjs";
 import { EYE_QUESTION }
   from "../../../../../tools/lib/eye-question.mjs";
 import {
@@ -30,7 +32,6 @@ import {
   MARKETING_JUDGE_WORDS, marketingFloorTalk, marketingFloorTalkId,
   marketingJudgeWords, type MarketingJudgeTalkDeps,
 } from "./talks-n-judge";
-import { aloneOf } from "../../../../../tools/lib/strict-answer.mjs";
 
 export type MarketingFloorFile = { name: string; bytes: Uint8Array };
 /** A capture: its pictures (and film, where it has one) and measures. */
@@ -198,8 +199,9 @@ type Absent = Partial<Record<MarketingFloorCriterion, string>>;
 
 /** The judge's scores by letter; throws when one is missing or wrong. */
 export function marketingFloorParse(answer: string): Judged {
-  const j = aloneOf(answer) as Judged | null;
-  if (!j) throw new Error("floor judge: the answer had no scores");
+  const m = aloneOf(answer);
+  if (!m) throw new Error("floor judge: the answer had no scores");
+  const j = m as unknown as Judged;
   for (const l of LABELS) {
     for (const c of MARKETING_FLOOR_JUDGED) {
       const v = j[l]?.[c];
@@ -373,8 +375,9 @@ export async function marketingFloorJudge(d: MarketingFloorJudgeDeps,
 export function marketingFloorMarks(answer: string,
   want: { id: string }[]): { id: string; met: boolean; note?: string }[] {
   if (want.length === 0) return [];
-  const got = (aloneOf(answer) as { guidelines?: Record<string,
-    { met?: unknown; note?: unknown }> } | null)?.guidelines ?? {};
+  const m = aloneOf(answer);
+  const got = ((m ?? {}) as { guidelines?: Record<string,
+    { met?: unknown; note?: unknown }> }).guidelines ?? {};
   return want.map((g) => {
     const x = got[g.id];
     if (typeof x?.met !== "boolean") {

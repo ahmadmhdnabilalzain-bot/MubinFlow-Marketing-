@@ -6,6 +6,8 @@
 // sides confirm. A ruling that the text stands lifts that reader's
 // refusal; one that it does not is acted on by the writer, in its own
 // words with the new version. Code files no act.
+import { aloneSaid }
+  from "../../../tools/lib/strict-answer.mjs";
 import { MARKETING_ARABIC_RULER_ASKS } from "@payroll/contract";
 import { marketingRuling } from "@payroll/contract/ruling";
 import {
@@ -20,7 +22,6 @@ import {
 import { createHash } from "node:crypto";
 import type { MarketingSeat } from "./approve";
 import { parseReceipt, receiptTask } from "./protocol";
-import { aloneOf } from "../../../tools/lib/strict-answer.mjs";
 
 export const READER = "arabic-editor";
 export const WRITER = "copywriter";
@@ -236,7 +237,11 @@ const RULE = "A reader and the writer did not agree on a text. Rule. "
 /** The ruling as the seat gave it. Without the flag the engine reads it
  * as no ruling, asks once more, and holds. */
 export function rulingOf(text: string): MarketingTalkRuling {
-  const j = aloneOf(text) as MarketingTalkRuling | null;
-  return j ? { stands: j.stands, words: String(j.words ?? "") }
-    : { words: text } as MarketingTalkRuling;
+  try {
+    const j = aloneSaid(text) as
+      MarketingTalkRuling;
+    return { stands: j.stands, words: String(j.words ?? "") };
+  } catch {
+    return { words: text } as MarketingTalkRuling;
+  }
 }

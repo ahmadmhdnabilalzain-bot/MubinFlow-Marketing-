@@ -7,6 +7,8 @@
 // seat called). Every word is a seat's own call: an empty one is asked
 // for three times in all, on record, and nothing is filled in; a call
 // that fails leaves the talk holding, to be taken up again.
+import { aloneOf }
+  from "../../../tools/lib/strict-answer.mjs";
 import { mute } from "./own-words";
 import type { MarketingSeen } from "@payroll/engine/marketing";
 import { marketingRuling } from "@payroll/contract/ruling";
@@ -18,7 +20,6 @@ import {
   marketingTalkSides, marketingTalkUp, marketingTalkWaits, type MarketingTalk,
   type MarketingTalkHave, type MarketingTalkMove, type MarketingTalkRuling,
 } from "@payroll/engine/marketing";
-import { aloneOf } from "../../../tools/lib/strict-answer.mjs";
 
 export type TalkStart = { id: string; client: string;
   channel: MarketingTalkChannel; opener: string; to: string;
@@ -30,10 +31,14 @@ export type TalkReceipt = MarketingTalkHave;
 
 /** What a seat said to HAVE_FORM; unreadable is no answer. */
 export function receiptOf(said: string): TalkReceipt {
-  const got = aloneOf(said) as
-    { confirmed?: unknown; words?: unknown } | null;
-  return { confirmed: got?.confirmed === true,
-    words: typeof got?.words === "string" ? got.words : "" };
+  try {
+    const got = aloneOf(said) as
+      { confirmed?: unknown; words?: unknown } | null;
+    return { confirmed: got?.confirmed === true,
+      words: typeof got?.words === "string" ? got.words : "" };
+  } catch {
+    return { confirmed: false, words: "" };
+  }
 }
 export const HAVE_FORM = MARKETING_SAY_RULING;
 

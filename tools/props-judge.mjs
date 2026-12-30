@@ -11,6 +11,8 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // Theirs: the viewer of the capture, cut from the desktop shot held in
 // the references clone. The verdict goes to
 // lab/w-gap-props/verdicts/<id>--r<round>.json, the answers beside it.
+import { aloneOf }
+  from './lib/strict-answer.mjs';
 import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -64,9 +66,9 @@ export function judgeTask(names, subject, page = false) {
 
 /** The answer, read; throws on a missing or out-of-range score. */
 export function parseAnswer(text) {
-  const m = /\{[\s\S]*\}/.exec(text);
+  const m = aloneOf(text);
   if (!m) throw new Error('props judge: the answer had no scores');
-  const j = JSON.parse(m[0]);
+  const j = m;
   for (const l of ['A', 'B']) {
     for (const p of [...POINTS, 'originality']) {
       const v = j[l]?.[p];

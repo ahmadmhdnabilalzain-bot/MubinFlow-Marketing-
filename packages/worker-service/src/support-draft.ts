@@ -3,6 +3,8 @@
 // (tools/claude-seat.mjs) for the seat that holds the entry. The seat
 // answers in both languages and says whether it settles the matter; if
 // not, the entry goes up.
+import { aloneOf, unlabelled }
+  from "../../../tools/lib/strict-answer.mjs";
 import { spawn } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -12,7 +14,6 @@ import { killDescendants } from "../../../tools/lib/kill-tree.mjs";
 import type {
   MarketingSupportAsk, MarketingSupportDraft, MarketingSupportDrafter,
 } from "@payroll/marketing/marketing";
-import { aloneOf } from "../../../tools/lib/strict-answer.mjs";
 
 
 /** What every seat is told; the rules of the agency in short. */
@@ -56,9 +57,9 @@ export const SUPPORT_SYSTEM = (seat: string, matter: string,
   '"settled": true or false}. Give each text whole.',
 ].join(" ");
 
-/** Reads the model's answer: the JSON object in it, or null. */
+/** Reads the model's answer: its object said alone, or null. */
 export function readDraft(text: string): MarketingSupportDraft | null {
-  const j = aloneOf(text);
+  const j = aloneOf(unlabelled(text));
   // empty words are an answer with nothing in it: counted as that
   return j && typeof j["en"] === "string" && typeof j["ar"] === "string"
     && typeof j["settled"] === "boolean"

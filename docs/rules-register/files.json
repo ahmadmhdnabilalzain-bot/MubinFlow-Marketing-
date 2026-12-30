@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 13,
+   "rules": 14,
    "kinds": "all",
    "words": [
     "branch goes to main. The owner is \"they\". Never ask again ",
@@ -44358,9 +44358,9 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "// account manager: the same row again, never a second, ",
-    "closed once cared for. ⏎ /** Each piece by itself: a ready ",
-    "one never covers a stuck one, and its"
+    "// row for the account manager: the same row again, never ",
+    "a second, closed ⏎ /** Each piece by itself: a ready one ",
+    "never covers a stuck one, and its"
    ],
    "check": "code",
    "evidence": [
