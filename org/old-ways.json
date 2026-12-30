@@ -172,6 +172,26 @@
                     "^evals/",
                     "^org/"
                    ],
+           "keep": [
+            [
+             "apps/web/src/lib/team-words.ts",
+             [
+              "the owner's button on a",
+              " support row, not a talk"
+             ],
+             "No answer needed"
+            ],
+            [
+             [
+              "packages/marketing/src/marketi",
+              "ng/services/support-promise.ts"
+             ],
+             [
+              "the owner's choice on a",
+              " support row, not a talk"
+             ]
+            ]
+           ],
            "plant": {
                      "file": "skills/a.md",
                      "text": "Send the note; no reply is needed."
@@ -258,6 +278,16 @@
                     "^org/"
                    ],
            "keep": [
+            [
+             [
+              "packages/marketing/src/marke",
+              "ting/ports/stored-retired.ts"
+             ],
+             [
+              "names a retired kind so ",
+              "old stored rows are read"
+             ]
+            ],
                     [
                      "packages/delivery-profiles/src/data-pinterest.ts",
                      "says that we run none",
@@ -369,6 +399,11 @@
                     "^tools/(?!.*test)"
                    ],
            "keep": [
+            [
+             "tools/words-whole-allowed.json",
+             "quotes a line of a client document",
+             "what the sum buys"
+            ],
                     [
                      [
                       "packages/contract/src/marketing-art-agency-recommen",
@@ -483,6 +518,16 @@
                      "no answer is taken as",
                      "we (will )?(choose|decide|assume) for them"
                     ],
+           "keep": [
+            [
+             [
+              "packages/runner/tests",
+              "/intake-stages.test.ts"
+             ],
+             "asserts that the guide does not say it",
+             "not.toMatch"
+            ]
+           ],
            "plant": {
                      "file": "skills/client-onboarding/a.md",
                      "text": "Do not hold the order on it."
@@ -558,6 +603,16 @@
                     "^evals/",
                     "^org/"
                    ],
+           "keep": [
+            [
+             [
+              "packages/worker-serv",
+              "ice/src/logo-store.ts"
+             ],
+             "says that no second yes is asked (5dw)",
+             "no second yes"
+            ]
+           ],
            "plant": {
                      "file": "skills/client-onboarding/a.md",
                      "text": "Ask them later."

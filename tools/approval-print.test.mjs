@@ -8,6 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import { approveCommand } from './lib/approve-command.mjs';
+import { withBasis } from './lib/judge-basis-testkit.mjs';
 import { markOf } from './lib/make-util.mjs';
 import { judgeStep } from './lib/picture-judge.mjs';
 
@@ -94,9 +95,9 @@ function picture() {
     kind: 'make', round: 1, files: [png], findings: 0, points: [],
     returns: 0, decidedBy: null, done: true, orderFileVersion: 1 };
   const file = path.join(dir, 'order.json');
-  fs.writeFileSync(file, JSON.stringify({ client: 'c', orderVersion: 1,
-    records: [made], signed: ['website-concept',
-      'website-concept-pictures'] }));
+  fs.writeFileSync(file, JSON.stringify(withBasis(dir, { client: 'c',
+    orderVersion: 1, records: [made],
+    signed: ['website-concept', 'website-concept-pictures'] })));
   fs.mkdirSync(path.join(dir, 'docs'));
   let writes = 0;
   const signed = [];
