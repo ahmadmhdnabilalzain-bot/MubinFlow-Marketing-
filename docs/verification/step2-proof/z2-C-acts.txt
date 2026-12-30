@@ -24,3 +24,12 @@ worker-service social, order, ads, client-act:
 host-prod ads:
  Test Files  46 passed (46)
       Tests  304 passed (304)
+
+A refused own edit on the client's plan page (act filed, real order
+job and view, page rendered):
+PAGE en: Not saved: A claim we cannot make, or a word you told us never to use
+.
+PAGE ar: Not saved: A claim we cannot make, or a word you told us never to use
+.
+(ads-app.edit* are held lines: the Arabic page shows them in English,
+as the door's own refusal does.)
