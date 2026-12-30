@@ -11,7 +11,7 @@ marketingIntakeLine("paid-social", "youtubeFilmSame")!);
 
 describe("the same-film line", () => {
   it("is asked only when YouTube is chosen", () => {
-    expect(skipped("YouTube and Instagram")).toBe(false);
-    expect(skipped("Instagram only")).toBe(true);
+    expect(skipped("youtube, instagram")).toBe(false);
+    expect(skipped("instagram")).toBe(true);
   });
 });

@@ -195,7 +195,7 @@
      "usedBy": [
       "organic-social/content-calendar", "organic-social/project-plan"
      ],
-     "readFrom": [], "inHand": "The package and the pieces per platform",
+     "readFrom": [], "inHand": "12 or 24, and the pieces per platform",
      "answer": "fact", "ownYes": true, "touches": ["videoSplit", "cadence"]
     },
     {
