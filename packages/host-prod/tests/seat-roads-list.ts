@@ -18,7 +18,7 @@ export const SEAT_ROADS: Record<string, Road> = {
     notWalked: "askOf writes through the loop, held by 4ts; team decide "
       + "and read-back are held by 4ts too" },
   "host-prod/src/services.ts": { walks: ["intake sorter",
-    "intake file reader"] },
+    "intake sorter, through the built host", "intake file reader"] },
   "host-prod/src/build.ts": { walks: ["intake picture looker"],
     notWalked: "agent runs and the mail reader need a job of a real "
       + "host" },

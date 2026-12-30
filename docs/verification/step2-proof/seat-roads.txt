@@ -14,6 +14,10 @@ intake chat watch (runner) | account manager | INT-intake-<client>
   | the chat's | none | named at the road
 intake sorter (runner) | onboarding | INT-intake-<client> | all five
   | none | named at the road
+intake sorter also walked through the built host (hostServices), with
+  the screen cleared by hand
+the client's intake record holds no service: sorter and file reader
+  name all five
 intake file reader (intake-reader) | onboarding | INT-intake-<client>
   | all five | none | named at the road
 release gate readers and ruler (host-prod gate, gate-talks) | quality

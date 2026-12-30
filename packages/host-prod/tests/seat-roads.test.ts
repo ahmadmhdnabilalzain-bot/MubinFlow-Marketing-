@@ -18,6 +18,7 @@ import { marketingFixture, marketingGateActions }
   from "@payroll/marketing/marketing";
 import { marketingTalkOpen, marketingTalkUnheard, marketingTalkWakeAt }
   from "@payroll/engine/marketing";
+import { hostServices } from "../src";
 import { hostGate } from "../src/gate";
 import { gateTalksStep } from "../src/gate-talks-step";
 import { decideOf, readerOf } from "../src/model-ask";
@@ -209,6 +210,24 @@ const WALKS: Record<string, () => Promise<void>> = {
       input: WATCHED as never, ruled: "Say no price is set.", lang: "en",
       refused: [] }).catch(() => undefined);
     expect(asked()).toBeGreaterThan(before);
+  },
+  // as built: no session is handed in, the host makes its own. The
+  // screen is cleared by hand: with none set up every note is held
+  "intake sorter, through the built host": async () => {
+    const before = sdk.calls.length;
+    const h = await host(await freshDb());
+    await h.ports.store.create("walk-client", "intake", {
+      client: "walk-client", files: [], socialLinks: [],
+      notesData: "We sell bread.", submittedAt: h.time.iso() } as never);
+    const who = h.test.identity.signIn({ userId: "u1", name: "Noor",
+      role: "client-owner" } as never, "walk-client");
+    if (!who.ok) throw new Error(who.message);
+    const s = hostServices(h, { screen: async () => true });
+    const r = await s.intake.sortNotes(
+      { session: who.session, client: "walk-client" });
+    expect(r).toMatchObject({ ok: true });
+    expect(sdk.calls.length).toBeGreaterThan(before);
+    await h.close();
   },
   "intake file reader": async () => {
     const before = sdk.calls.length;
