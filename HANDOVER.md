@@ -38,7 +38,7 @@ or in the files below.
   seat is silent was held for good after three asks
   (`docs/verification/step2-proof/film-silence-mend.txt`). THE VERSION FOR
   MAIN IS NOW THIS BRANCH'S HEAD, no longer Z2. Green on Z2: website rigs
-  12 of 14, forty days 5 of 5, talk table 60 kinds, 23 agents, ads silent
+  10 of 12, forty days 5 of 5, talk table 60 kinds, 23 agents, ads silent
   seats, 4,350 source tests. Running: judge silent (none, page), logo,
   known host, search, social table again on the mend (branches
   `claude/w-z2-proof-a` to `-d`).
