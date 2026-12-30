@@ -30,7 +30,6 @@ export * from "./worker";
 export * from "./intake";
 export * from "./intake-ad-media";
 export * from "./intake-chat";
-export { MARKETING_UPLOAD_SECRET } from "./intake-chat-file";
 export * from "./intake-chat-history";
 export * from "./intake-held-line";
 export * from "./intake-chat-apply";

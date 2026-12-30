@@ -192,6 +192,7 @@ async function edit(r: AdsRun, id: string,
 async function refused(r: AdsRun, c: AdsState["creatives"][string],
   act: string, why: string) {
   c.refused = why;
+  await tell(r, `edit-refused/${act}`, say.editNotUsed(why));
   await fileMatter(r.e, `${r.client}/${r.order}/edit-refused/${act}`, {
     client: r.client, order: r.order, kind: "ads-held", at: r.at,
     reasons: [`The client's own words for an ad were not taken: ${why}. `

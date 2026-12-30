@@ -204,11 +204,6 @@ async function finish(d: DeskDeps, client: string, service: string,
     // a client that has had the held line hears no second one
     return tell && !held ? addLine(out, now, "failed") : out;
   });
-  // a file kept waiting was found to hold a secret: the client is told
-  if (said.secret) {
-    await edit(d.records, client, service, (t) =>
-      addLine(t, d.now(), "secret"));
-  }
   if (tell) {
     await d.team(client, service, `${said.code}: ${said.message ?? ""}`);
   }

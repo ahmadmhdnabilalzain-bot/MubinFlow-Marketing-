@@ -12,9 +12,7 @@ import { runTalk } from "./chat-desk-run";
 
 export type { LineCode, Step };
 export type DeskSaid = { ok: boolean; code?: string | undefined;
-  message?: string | undefined;
-  /** A file kept waiting was found to hold a secret: not kept. */
-  secret?: boolean };
+  message?: string | undefined };
 type OnStep = (s: Step) => void;
 /** False once the turn was stopped: it may then write nothing. */
 export type Wanted = () => boolean;
