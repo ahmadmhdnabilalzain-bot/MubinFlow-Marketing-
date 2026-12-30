@@ -1,5 +1,6 @@
 // The services of a job: the ids the product names, and the scope
 // stored for a client's period.
+import { marketingOrderPlanKey } from "@payroll/contract";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { MarketingTask } from "@payroll/contract";
@@ -12,23 +13,50 @@ export function serviceIds(root: string): string[] {
   return all.services.map((s) => s.id);
 }
 
+type Store = Pick<MarketingStoreOps, "get" | "list">;
+const TALK: readonly string[] = ["consult", "escalation"];
+
+/** The period of the work a task is about: a talk's asker's task, else
+ * its own. */
+async function workPeriod(store: Store, t: MarketingTask) {
+  if (!TALK.includes(t.artifact) || !t.key) return t.period;
+  const c = await store.get(t.client, "consult", t.key);
+  if (!c.ok) return t.period;
+  const w = await store.get(t.client, "task", c.record.askerTask);
+  return w.ok ? w.record.period ?? t.period : t.period;
+}
+
+/** What was bought for the work of `period`: the paid order of that very
+ * period; a talk walked before any work has one, its only paid order's.
+ * A talk before payment takes its intake chats'. */
+async function bought(store: Store, t: MarketingTask, period: string) {
+  const l = await store.list(t.client, "signup-order");
+  const paid = l.ok ? l.records.map((r) => r.record)
+    .filter((o) => o.state === "paid" && o.service !== undefined) : [];
+  const own = paid.filter((o) => marketingOrderPlanKey(o) === period);
+  const orders = own.length > 0 ? own
+    : TALK.includes(t.artifact) && paid.length === 1 ? paid : [];
+  if (orders.length > 0) {
+    return [...new Set(orders.map((o) => o.service as string))];
+  }
+  if (paid.length > 0 || t.step !== "loop-talk-turn") return [];
+  const chats = await store.list(t.client, "intake-chat");
+  return chats.ok
+    ? [...new Set(chats.records.map((c) => c.record.service))] : [];
+}
+
 /** The services of a task's job: the scope stored for its client and
- * period. A scope that is not stored is an error, not "all". One case:
- * an intake talk turn comes before any scope, and takes the services of
- * the client's own intake chats. */
-export function storedServices(
-  store: Pick<MarketingStoreOps, "get" | "list">):
+ * period, else what the paid order of its work bought, with no month
+ * planned. A scope that cannot be built is an error, not "all". */
+export function storedServices(store: Store):
   (t: MarketingTask) => Promise<readonly string[]> {
   return async (t) => {
-    const r = await store.get(t.client, "scope", t.period);
+    const period = await workPeriod(store, t);
+    const r = await store.get(t.client, "scope", period ?? t.period);
     if (r.ok) return r.record.inScope;
-    if (t.step === "loop-talk-turn") {
-      const chats = await store.list(t.client, "intake-chat");
-      const own = chats.ok
-        ? [...new Set(chats.records.map((c) => c.record.service))] : [];
-      if (own.length > 0) return own;
-    }
+    const own = await bought(store, t, period ?? t.period);
+    if (own.length > 0) return own;
     throw new Error(`no scope stored for ${t.client} `
-      + `${t.period}: ${r.message}`);
+      + `${period}: ${r.message}`);
   };
 }
