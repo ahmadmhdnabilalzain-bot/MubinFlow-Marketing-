@@ -3,6 +3,7 @@
 // watch and sent once. The state lies on the safe road itself, so no
 // talk holds the order; a seat that gives nothing, or words not passed,
 // waits the common clock.
+import { HELD_TO } from "../../../../../tools/lib/held-to.mjs";
 import {
   marketingSpoken, type MarketingIntakeChatState,
 } from "@payroll/contract";
@@ -111,7 +112,7 @@ async function fault(env: Env, client: string, name: string, raw: string,
 /** A row of this road: the chat shelf takes its answer. */
 const row = (env: Env, client: string, subject: string, name: string,
   figures: string, order: string) => marketingHeldAlarm(env.store, client,
-  subject, name, figures, env.now(), "chat", undefined, undefined,
+  subject, name, figures, env.now(), "chat", HELD_TO, undefined,
   undefined, undefined, order);
 
 const rowsOf = async (env: Env, client: string, name: string) => {

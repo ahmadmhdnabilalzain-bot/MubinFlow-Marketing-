@@ -108,7 +108,8 @@ export async function lockedOut(h: ProdHost, client: string) {
     (x) => x.kind === "paid");
   if (!paid.ok || paid.records.length === 0) return;
   await fileMatter({ records: pgRecords(h.db, h.time.iso) } as never,
-    `${client}/launch-lock`, { client, kind: "launch-lock",
+    `${client}/launch-lock`, { seat: "operations-manager",
+      client, kind: "launch-lock",
       at: h.time.iso(), reasons: ["a paid order waits: client work is "
         + "locked until the owner opens it (4cg)"] });
   await tellClient(h, client, "stopped-lock", `lock/${client}`);

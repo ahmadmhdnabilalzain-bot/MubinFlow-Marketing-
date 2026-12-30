@@ -71,24 +71,24 @@ function keyed(part, text) {
 const calls = (text, re) => [...text.matchAll(re)]
   .filter((m) => !DEF.test(text.slice(0, m.index)));
 
-/** `fileMatter` and `stoppedMatter`: a row naming no seat falls to the
- * one team-matter.ts writes. The schedule's own records name none. */
+/** `fileMatter` and `stoppedMatter`: each row names its own seat, or it
+ * has none. The schedule's records are written by one function. */
 function filed(src, file, text) {
-  const rule = 'packages/worker-service/src/team-matter.ts';
-  const fall = /m\.seat \?\? "([\w-]+)"/.exec(src.read(rule))?.[1];
-  const own = text.includes('"./schedule-post-matter"');
   if (file.endsWith('/schedule-post-matter.ts')) return [];
+  const own = text.includes('"./schedule-post-matter"');
   return calls(text, /(?<![\w.])(?:fileMatter|stoppedMatter)\(/g).map((m) => {
     const open = m.index + m[0].length - 1;
     const last = argsAt(text, open).at(-1) ?? '';
-    const who = own ? { owners: [] } : keyed(blockAt(text, open).all, text)
-      ?? (/^\{/.test(last) ? { owners: [fall].filter(Boolean) }
+    const who = own ? { owners: scheduled(src) }
+      : keyed(blockAt(text, open).all, text) ?? (/^\{/.test(last)
+        ? { owners: [] }
         : { owners: [], per: `the matter ${last} its caller passes` });
     return task('team-row', file, lineAt(text, m.index), own
-      ? 'schedule-hold record: it names no agent'
-      : 'seat of the matter', who);
+      ? 'seat of the schedule-hold record' : 'seat of the matter', who);
   });
 }
+const scheduled = (src) => literals(/\bseat:\s*"[\w-]+"/.exec(src.read(
+  'packages/worker-service/src/schedule-post-matter.ts'))?.[0] ?? '');
 
 /** A direct write on the team's queue, under any name the file gives it;
  * a write that only brings a row up to date (`...was`) opens nothing. */
@@ -108,15 +108,17 @@ function written(src, file, text) {
   });
 }
 
-/** The held alarm's owner is its eighth argument, else HELD_TO. */
+/** The held alarm's owner is its eighth argument: there is no default.
+ * HELD_TO is the one constant held rows and their alarms share. */
 function alarms(src, file, text) {
   const set = src.read('tools/lib/held-to.mjs');
   const to = /HELD_TO = '([\w-]+)'/.exec(set)?.[1];
   const held = calls(text, /(?<![\w.])marketingHeldAlarm\(/g).map((m) => {
     const owner = argsAt(text, m.index + m[0].length - 1)[7];
     return task('alarm', file, lineAt(text, m.index), 'owner of the alarm',
-      !owner || owner === 'undefined' ? { owners: [to].filter(Boolean) }
-        : named(owner, text));
+      !owner || owner === 'undefined' ? { owners: [] }
+        : owner === 'HELD_TO' ? { owners: [to].filter(Boolean) }
+          : named(owner, text));
   });
   if (file.endsWith('/talks-held.ts')) return held;
   return [...held, ...calls(text, /\bMarketingAlarm\.parse\(/g).map((m) => {

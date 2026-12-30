@@ -4,6 +4,7 @@
 // own waits, the clock's
 // and a read-back page (filed on the team's queue, team-matter.ts) are
 // told elsewhere. A held row has its own alarm (order-held.ts).
+import { HELD_TO } from "@payroll/marketing/marketing";
 import {
   marketingHeldAlarm, marketingHeldOver, marketingShown,
 } from "@payroll/marketing/marketing";
@@ -102,7 +103,7 @@ async function told(e: JobEnv, s: Stuck): Promise<void> {
 
 const raise = (e: JobEnv, s: Stuck, row: string, said: string) =>
   marketingHeldAlarm(e.host.ports.store, s.client, row,
-    `order ${s.order}`, said, s.at, "run", undefined, "step-stuck",
+    `order ${s.order}`, said, s.at, "run", HELD_TO, "step-stuck",
     undefined, undefined, s.order);
 
 const DAY_MS = 86_400_000;

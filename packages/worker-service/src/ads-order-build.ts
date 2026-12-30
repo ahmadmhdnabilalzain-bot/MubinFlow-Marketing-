@@ -94,7 +94,8 @@ async function askToMend(r: AdsRun, x: AdsPlatform, mend: AdsMend,
   why = "") {
   await tellMend(r, x, mend);
   await fileMatter(r.e, `${r.client}/${r.order}/ads-${x}/${mend}`,
-    { client: r.client, order: r.order, kind: "ads-held", at: r.at,
+    { seat: "ppc-specialist",
+      client: r.client, order: r.order, kind: "ads-held", at: r.at,
       reasons: [mendWords(x, mend).en, ...(why ? [why] : [])] });
 }
 
@@ -103,7 +104,8 @@ async function teamPlans(r: AdsRun, x: AdsPlatform) {
   const words = endedTeamWords(x);
   await tell(r, `mend/${r.s.plan!.id}/${x}/ended-team`, words);
   await fileMatter(r.e, `${r.client}/${r.order}/ads-${x}/ended`,
-    { client: r.client, order: r.order, kind: "ads-held", at: r.at,
+    { seat: "ppc-specialist",
+      client: r.client, order: r.order, kind: "ads-held", at: r.at,
       reasons: [words.en] });
 }
 
@@ -137,7 +139,8 @@ async function stale(r: AdsRun, x: AdsPlatform, id?: string) {
 
 const staleRow = (r: AdsRun, x: AdsPlatform, n: number, why: string) =>
   fileMatter(r.e, `${r.client}/${r.order}/ads-stale/${x}/${n}`, {
-    client: r.client, order: r.order, kind: "ads-held", at: r.at,
+    seat: "ppc-specialist",
+      client: r.client, order: r.order, kind: "ads-held", at: r.at,
     reasons: [why] });
 
 /** Asks for the pause and reads the platform's own state into the row. */
@@ -207,7 +210,8 @@ async function released(r: AdsRun): Promise<boolean> {
     c.creative.text.en, c.creative.text.ar,
     ...Object.values(c.creative.search ?? {}).flat()].filter(Boolean)
     .join(" | "));
-  await fileMatter(r.e, key, { client: r.client, order: r.order,
+  await fileMatter(r.e, key, { seat: "ppc-specialist",
+    client: r.client, order: r.order,
     kind: "ads-release", at: r.at, reasons: ["A regulated business: read "
       + "these ad words. Marking this done releases them.", ...shown] });
   return false;

@@ -36,8 +36,9 @@ export function heldRows(src) {
   // one constant, read by the row and by the alarm that tells of it
   const to = /HELD_TO = '([\w-]+)'/.exec(src.read(
     'tools/lib/held-to.mjs'))?.[1];
-  const reads = [rule, 'packages/marketing/src/marketing/services/'
-    + 'talks-held.ts'].every((f) => bare(src.read(f)).includes('HELD_TO,'));
+  const reads = bare(src.read(rule)).includes('to: HELD_TO,')
+    && bare(src.read('packages/worker-service/src/order-held.ts'))
+      .includes('row.to,');
   return sources(src).filter((f) => f !== rule).flatMap((file) => {
     const text = bare(src.read(file));
     return [...text.matchAll(/(?<![\w.])heldRow\(\{/g)].map((m) => task(

@@ -1,6 +1,7 @@
 // The chat desk on this host (LEDGER 5bz): its records, the chats it
 // drives, the small "are you there?" judge, the team's notice and the
 // ticker that keeps talks alive and takes up what a restart left.
+import { HELD_TO } from "@payroll/marketing/marketing";
 import { withAsides } from "../lib/thread";
 import { randomUUID } from "node:crypto";
 import {
@@ -58,7 +59,7 @@ async function heldRow(client: string, talk: string, cause: string,
     "your chat with us",
     marketingShown(`chat ${client}/${talk} keeps failing: ${cause}`, 400),
     now,
-    "run")) console.error(`no held row for chat ${client}/${talk}`);
+    "run", HELD_TO)) console.error(`no held row for chat ${client}/${talk}`);
 }
 
 async function team(client: string, talk: string, cause: string) {

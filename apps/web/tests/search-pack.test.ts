@@ -15,7 +15,7 @@ import { searchViewOf } from "../src/server/search-doors-node";
 
 const state = vi.hoisted(() => ({ seat: null as any,
   records: null as any }));
-vi.mock("../src/server/chat", () => ({
+vi.mock("../src/server/service-records", () => ({
   records: async () => state.records }));
 vi.mock("../src/server/api-v1", () => ({
   seatOfRequest: async () => state.seat }));

@@ -2,6 +2,7 @@
 // one is meant, in one row of that task. The answer names it, and the
 // task's next run works for that order. An answer that names no open
 // order of those is asked again, saying why.
+import { HELD_TO } from "../../../../../tools/lib/held-to.mjs";
 import type { MarketingAlarm } from "@payroll/contract";
 import type { MarketingStore } from "../ports";
 import { marketingLastJobEvent } from "./job";
@@ -53,7 +54,7 @@ const wordsOf = (artifact: string, orders: readonly string[],
 /** Files the question with the orders it asks about, in one write. */
 const raise = (store: MarketingStore, client: string, subject: string,
   words: string, orders: string[], at: string) => marketingHeldAlarm(store,
-  client, subject, "a run with no order", words, at, "run", undefined,
+  client, subject, "a run with no order", words, at, "run", HELD_TO,
   undefined, undefined, orders as MarketingAlarm["asked"]);
 
 /** The order answered for this task and document, or the question. */

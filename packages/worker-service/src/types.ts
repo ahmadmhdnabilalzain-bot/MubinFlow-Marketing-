@@ -63,7 +63,9 @@ export interface ServiceHost {
 /** The result of a job that came by the clock. */
 export type JobResult =
   | { ok: true; note?: string }
-  | { ok: false; code: "not-connected" | "failed"; message: string }
+  | { ok: false; code: "not-connected" | "failed"; message: string;
+    /** A fault sent back to its maker still stands. */
+    unmended?: true }
   /** A seat gave no answer: no try is counted, and the step is run again
    * by the order's clock for as long as the order is open. */
   | { ok: false; code: "no-answer"; message: string }
@@ -80,7 +82,7 @@ export type HeldRow = { order: string | null; matter: string; why: string;
   /** How often its matter went up past a silent manager. */
   handUp?: number;
   /** Where not the account manager: a manager with nobody above. */
-  to?: "operations-manager";
+  to: "operations-manager" | "account-manager";
   /** What the row said before it changed: a changed row is news. */
   history?: { why: string; at: string }[] };
 

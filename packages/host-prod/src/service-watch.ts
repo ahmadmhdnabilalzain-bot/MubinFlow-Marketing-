@@ -19,7 +19,8 @@ export async function watchService(records: ServiceRecords, at: string) {
     await clearMatter(env, KEY);
     return { lost: false };
   }
-  await fileMatter(env, KEY, { client: newest.running[0]?.client
+  await fileMatter(env, KEY, { seat: "operations-manager",
+    client: newest.running[0]?.client
     ?? OPERATOR, kind: "service-silent", at, grave: true,
   reasons: [`${newest.owner} has not been heard from since ${
     newest.at}: its work waits until it is restarted`] });

@@ -2,6 +2,7 @@
 // in whatever period it ran; a start with no result holds that step
 // alone, with one row, and is never bought again by itself. The row's
 // answer is a person's release: one more take.
+import { HELD_TO } from "../../../../../tools/lib/held-to.mjs";
 import type {
   MarketingRunStart, MarketingTask,
 } from "@payroll/contract";
@@ -43,7 +44,7 @@ async function lost(p: Ports, task: MarketingTask,
   if (!await marketingHeldAlarm(p.store, task.client,
     marketingRunSubject(task.id), what,
     `${what}; a person's press on the team's queue buys ONE new take`, at,
-    "run", undefined, undefined, undefined, undefined, task.jobNumber)) {
+    "run", HELD_TO, undefined, undefined, undefined, task.jobNumber)) {
     throw new Error(`nobody could be told that ${what}`);
   }
 }

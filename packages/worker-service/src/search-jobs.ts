@@ -3,6 +3,7 @@
 // the real adapters of the host, keeps the order in the service's own
 // records, and queues one plain message when the order reaches a client
 // step, starts work, or is whole. No step waits on a person of ours.
+import { seatOf } from "./step-seats";
 import { delayMatter, delayed, delayPassed } from "./delay-lines";
 import {
   marketingTalkReleased,
@@ -286,11 +287,15 @@ function standing(o: SearchOrder): string | null {
     + "answer; the clock asks again";
 }
 
+/** Tried out goes up; merely silent stays with the step's own agent. */
+const ownerOf = (o: SearchOrder): string => (o.stuck || !o.quiet ? undefined
+  : seatOf("search", o.quiet.step)) ?? "operations-manager";
+
 /** The team's matter of an order that stands, cleared once it goes on. */
 const matterOf = (e: JobEnv, o: SearchOrder, at: string) => {
   const why = standing(o);
   return why ? stoppedMatter(e, matterKey(o), { client: o.client,
-    order: o.id, kind: "triage", at, reasons: [why, FREES] })
+    order: o.id, kind: "triage", at, reasons: [why, FREES], seat: ownerOf(o) })
     : clearMatter(e, matterKey(o));
 };
 

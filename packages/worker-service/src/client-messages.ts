@@ -152,7 +152,8 @@ export async function tellMissed(e: Sending, client: string) {
     if (m.told) continue;
     // each by itself: one that fails gets a row and blocks no other
     await tell(e, key, m).catch((x) => fileMatter(e as never,
-      `${client}/notice-lost/${m.key}`, { client, order: "-",
+      `${client}/notice-lost/${m.key}`, {
+        seat: "operations-manager", client, order: "-",
         kind: "notice-lost", at: m.at, reasons: [`the notice of a message `
           + `could not be put: ${String((x as Error)?.message ?? x)}`] }));
   }

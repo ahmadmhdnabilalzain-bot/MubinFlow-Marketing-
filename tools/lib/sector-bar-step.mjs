@@ -193,7 +193,14 @@ async function inRound(ctx, told, why) {
 }
 
 /** The builder's reasons mend the build; { out } ends the step. */
-async function sendBack(ctx, entry) {
+/** A finding sent back to its maker that leaves the step failed is one
+ * nobody mended: its matter goes up, not to the maker (triage.ts). */
+const unmended = (r) => (r.ok || r.code !== 'failed' ? r
+  : { ...r, unmended: true });
+
+const sendBack = async (ctx, entry) => unmended(await sentBack(ctx, entry));
+
+async function sentBack(ctx, entry) {
   const mine = entry.returns.filter((r) => BUILD_SEATS.includes(r.seat));
   const why = entry.why ?? 'the site is below the middle of its '
     + `references or fails a point (${reasons(entry)})`;
@@ -282,7 +289,7 @@ async function contacted(ctx) {
   if (words.length) {
     if (!ctx.copy) return failed('the copy goes back to its writer');
     const revised = await ctx.copy(linesOf(words));
-    if (!revised.ok) return revised;
+    if (!revised.ok) return unmended(revised);
   }
   const returns = linesOf(done.findings).map((why) => ({
     seat: BUILD_SEATS[0], why }));

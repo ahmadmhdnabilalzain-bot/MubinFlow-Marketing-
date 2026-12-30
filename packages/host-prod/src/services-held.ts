@@ -1,6 +1,7 @@
 // The packs of a run cannot be built from what the client bought or
 // planned: one stored row at once, closed by the run that can, or by the
 // end of its task.
+import { HELD_TO } from "@payroll/marketing/marketing";
 import {
   marketingHeldAlarm, marketingHeldOver, type MarketingStore,
 } from "@payroll/marketing/marketing";
@@ -20,7 +21,7 @@ export function servicesOrRow(store: MarketingStore,
     } catch (e) {
       await marketingHeldAlarm(store, t.client, subject, "your work",
         `Task ${t.id} cannot run: ${String((e as Error).message ?? e)}`,
-        iso(), "run", undefined, undefined, undefined, undefined,
+        iso(), "run", HELD_TO, undefined, undefined, undefined,
         t.jobNumber);
       throw e;
     }

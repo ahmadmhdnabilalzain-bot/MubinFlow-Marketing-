@@ -280,7 +280,7 @@ async function alarm(o: Run, error: string) {
     return;
   }
   await fileMatter(r.e, `${r.client}/${r.order}/ads-click-cap/held`, {
-    client: r.client, order: r.order, kind: "ads-held",
+    seat: "ppc-specialist", client: r.client, order: r.order, kind: "ads-held",
     reasons: [`order ${o.kept.talk.jobNumber}: ${why}`],
     at: r.at });
 }

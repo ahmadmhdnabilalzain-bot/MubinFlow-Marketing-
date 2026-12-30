@@ -166,7 +166,8 @@ async function holdBack(r: AdsRun, old: AdsPlan, now: AdsPlan) {
     const words = heldBackWords(x.platform);
     await tell(r, `held-back/${old.id}/${x.platform}`, words);
     await fileMatter(r.e, `${r.client}/${r.order}/ads-${x.platform}/held`,
-      { client: r.client, order: r.order, kind: "ads-held", at: r.at,
+      { seat: "ppc-specialist",
+        client: r.client, order: r.order, kind: "ads-held", at: r.at,
         reasons: [words.en] });
   }
   r.s.plan = { ...old, platforms: old.platforms.filter((p) =>

@@ -12,7 +12,8 @@ export function supportPromiseStep(h: ProdHost): RunnerStep {
   const root = path.resolve(import.meta.dirname, "../../..");
   const draft = claudeSeatDrafter(root, process.env["MF_JOBS_ROOT"]
     ?? path.join(root, "jobs"), h.ports.store);
-  return { id: "support-promise", everyMs: 10 * 60_000, run: () =>
+  return { id: "support-promise", agent: "account-manager",
+    everyMs: 10 * 60_000, run: () =>
     marketingSupportPromises({ store: h.ports.store, now: h.time.iso },
       draft) };
 }

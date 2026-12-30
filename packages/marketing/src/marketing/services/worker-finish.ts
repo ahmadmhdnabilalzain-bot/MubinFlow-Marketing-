@@ -1,6 +1,7 @@
 // How an action's turn ends: stored in one step, then audited and the
 // right person told. One path for every ending, so none is forgotten.
 // An ending that cannot be audited says the entry is owed.
+import { HELD_TO } from "../../../../../tools/lib/held-to.mjs";
 import type { MarketingAction } from "@payroll/contract";
 import { marketingHeldAlarm } from "./talks-held";
 import { marketingWorkerAnswer } from "./worker-answer";
@@ -58,7 +59,7 @@ export async function marketingUnsentRow(
   if (!await marketingHeldAlarm(store, a.client, `send ${a.id}`,
     "a post of yours", `A post was not sent at its date (${code}). Take `
     + "it up: put right what stopped it, or agree a new date with the "
-    + "client.", at, "run")) {
+    + "client.", at, "run", HELD_TO)) {
     throw new Error(`action ${a.id}: not sent, and nobody was told`);
   }
 }

@@ -190,7 +190,8 @@ async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
   const taken = s.money !== undefined;
   const moved = await dropMoved(s, at, mediaOf(p, client));
   for (const id of moved) {
-    await fileMatter(e, `${key}/ad-moved/${id}`, { client, order,
+    await fileMatter(e, `${key}/ad-moved/${id}`, { seat: "ppc-specialist",
+      client, order,
       kind: "ads-held", at, reasons: [`ad ${id} is no longer what was `
         + "approved: it is shown to the client again"] });
   }

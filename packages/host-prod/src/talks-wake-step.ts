@@ -19,7 +19,8 @@ Promise<string | undefined> {
 }
 
 export function talksWakeStep(h: ProdHost): RunnerStep {
-  return { id: "talks-wake", everyMs: 60_000, run: async () => {
+  return { id: "talks-wake", agent: "project-manager",
+    everyMs: 60_000, run: async () => {
     const all = await h.ports.store.operatorViewClientIds();
     if (!all.ok) throw new Error(all.message);
     const host = serviceHost(h);

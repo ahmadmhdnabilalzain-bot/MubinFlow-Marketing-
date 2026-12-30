@@ -29,6 +29,6 @@ export async function noteStepTime(e: JobEnv, client: string,
     error: `slow: ${step} took ${Math.round(took)} minutes, `
       + `${expected} expected`, expectedMinutes: expected };
   await e.records.put("triage", `${client}/${order}/${step}/slow`, rec);
-  await fileMatter(e, key, { client,
+  await fileMatter(e, key, { seat: "operations-manager", client,
     order, kind: "triage", at, reasons: [rec.error!] });
 }

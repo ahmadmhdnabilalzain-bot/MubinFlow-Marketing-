@@ -3,6 +3,7 @@
 // with a chat talk still open is run when its seat is due, and its row
 // reaches the Account Manager's list. The settling and the sweep are the
 // tools' own: no second one.
+import { HELD_TO } from "@payroll/marketing/marketing";
 import fs from "node:fs";
 import path from "node:path";
 import { marketingHeldAlarm, marketingHeldOver }
@@ -46,7 +47,7 @@ async function run(h: ProdHost, client: string, dir: string,
     await marketingHeldAlarm(h.ports.store, client,
       `run ${row.order} ${row.matter}`, `client ${client}`,
       `client ${client}: ${row.why}${stuck && again
-        ? ` (held ${again * 6} hours)` : ""}`, row.at, "run", undefined,
+        ? ` (held ${again * 6} hours)` : ""}`, row.at, "run", HELD_TO,
       undefined, undefined, undefined, row.order, row.matter);
     await closeOld(h, client, `run ${row.order} ${row.matter} held `);
   }
@@ -55,7 +56,8 @@ async function run(h: ProdHost, client: string, dir: string,
 export function chatTalkStep(h: ProdHost,
   env: Record<string, string | undefined>, chat: ChatSeats | undefined,
   clients: () => Promise<string[]>) {
-  return { id: "chat-talks", everyMs: 60_000, run: async () => {
+  return { id: "chat-talks", agent: "account-manager",
+    everyMs: 60_000, run: async () => {
     const root = env["MF_JOBS_ROOT"];
     if (!root) return { open: 0 };
     let open = 0;

@@ -104,6 +104,26 @@ test('the filed list of openings holds what the code opens', () => {
 
 test('a comma inside a quoted line does not move the alarm\'s owner', () => {
   const { mine } = opened('await marketingHeldAlarm(e.s, "c", "x", "y",\n'
-    + '    "no table, so none", e.at, "run");');
-  assert.deepEqual(mine.map((t) => t.owners), [['account-manager']]);
+    + '    "no table, so none", e.at, "run", "copywriter");');
+  assert.deepEqual(mine.map((t) => t.owners), [['copywriter']]);
+});
+
+test('planted: an alarm that names no owner is a fault', () => {
+  const { mine } = opened('await marketingHeldAlarm(e.s, "c", "x", "y", '
+    + '"z", e.at, "run");');
+  assert.deepEqual(mine.map(why), ['no agent']);
+});
+
+test('planted: a filed matter that names no seat is a fault', () => {
+  const { mine } = opened('await fileMatter(e, "k", { client: "c" });');
+  assert.deepEqual(mine.map(why), ['no agent']);
+});
+
+test('a task in an arrow with a parameter object takes its name', () => {
+  const { tasks } = opened('await e.go();\n}\n'
+    + 'const reader = ({ job, call = e.raw }) => async (png) => {\n'
+    + "  ask({ step: 'arrow-step', seat: 'copywriter' });\n};\n{");
+  const mine = tasks.filter((t) => t.kind === 'tool-step'
+    && t.name.endsWith(' reader'));
+  assert.equal(mine.length, 1);
 });

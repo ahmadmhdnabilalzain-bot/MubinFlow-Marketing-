@@ -41,7 +41,8 @@ async function mayLaunch(r: AdsRun) {
 
 export async function fileStuck(r: AdsRun) {
   const held = r.s.held["launch"]?.[0] ?? "";
-  await fileMatter(r.e, stuck(r), { client: r.client, order: r.order,
+  await fileMatter(r.e, stuck(r), { seat: "ppc-specialist",
+    client: r.client, order: r.order,
     kind: "ads-held", at: r.at, reasons: [`The approved ads cannot be `
       + `started: ${held}. Mark this done for one more try.`] });
 }
@@ -81,7 +82,8 @@ async function askUnknown(r: AdsRun, built: AdsBuilt,
     return;
   }
   if (Date.parse(r.at) - Date.parse(s.sent!) < 864e5) return;
-  await fileMatter(r.e, key, { client: r.client, order: r.order,
+  await fileMatter(r.e, key, { seat: "ppc-specialist",
+    client: r.client, order: r.order,
     kind: "ads-held", at: r.at, reasons: [`A start of the ${x} campaign ${
       id} was sent at ${s.sent!.slice(0, 16)} and the platform does not say `
       + "whether it runs. Look it up in the ad account. Mark this done only "
@@ -119,7 +121,8 @@ export async function launch(r: AdsRun): Promise<AdsGo> {
   if (!ok.ok) {
     await tell(r, "pay", say.payFirst());
     // the order was paid for: a refusal here is ours to look at
-    await fileMatter(r.e, stuck(r), { client: r.client, order: r.order,
+    await fileMatter(r.e, stuck(r), { seat: "ppc-specialist",
+      client: r.client, order: r.order,
       kind: "ads-held", at: r.at, reasons: ["The approved ads are not "
         + `started: the spend gate says no (${ok.reason}).`] });
     return "wait";

@@ -30,7 +30,8 @@ async function tellTeam(d: GadsPortDeps, client: string, mark: string,
   reason: string, at: string) {
   await fileMatter({ records: d.records } as never,
     `${client}/google-ads/${mark}`,
-    { client, kind: "ads-held", reasons: [reason], at });
+    { seat: "ppc-specialist",
+      client, kind: "ads-held", reasons: [reason], at });
 }
 
 /** Said when we can no longer stop them. A held line (4wa). */

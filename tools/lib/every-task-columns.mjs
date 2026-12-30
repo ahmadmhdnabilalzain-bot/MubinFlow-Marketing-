@@ -5,8 +5,10 @@
 import { bare } from './every-task-text.mjs';
 
 const NONE = 'none in the code';
+// a parameter list may hold one level of objects or calls
+const PARAMS = '\\((?:[^;{}()]|\\{[^{}]*\\}|\\([^()]*\\))*\\)';
 const FN = new RegExp('(?:function\\s+(\\w+)|(?:const|let)\\s+(\\w+)\\s*=\\s*'
-  + '(?:async\\s*)?(?:\\([^;{}]*?\\)|\\w+)\\s*(?::[^=;{}]+)?=>)', 'g');
+  + `(?:async\\s*)?(?:${PARAMS}|\\w+)\\s*(?::[^=;{}]+)?=>)`, 'g');
 const short = (file) => file.replace(/^packages\/|^apps\//, '')
   .replace('/src/', '/');
 

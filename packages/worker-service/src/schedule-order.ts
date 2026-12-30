@@ -208,7 +208,8 @@ async function one(e: JobEnv, p: SchedulePorts, client: string,
     // a failed read of the order never stops the other jobs of the client
     await e.records.put("schedule-config-fault", `${client}/${order}`,
       { at, why: String((x as Error).message) });
-    await fileMatter(e, `${client}/${order}/config`, { client, order,
+    await fileMatter(e, `${client}/${order}/config`, {
+      seat: "operations-manager", client, order,
       kind: "schedule-config-fault", at, reasons: [
         String((x as Error).message)] });
     return { job, slot: "config", state: "retrying" };

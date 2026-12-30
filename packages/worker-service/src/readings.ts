@@ -46,7 +46,7 @@ export async function watchReading(e: JobEnv, now: JobState,
   await e.records.put("reading-missed", key, { since });
   if (Date.parse(at) - Date.parse(since) < DAY_MS) return;
   await fileMatter(e, key, { client: now.client, kind: "reading-missed",
-    at: since, seat: jobAgent(now.job),
+    at: since, seat: jobAgent(now.job)!,
     reasons: [`${kindOf(now.job)} has not been read for a day: `
       + `${now.lastError}. It is still being tried; mend the cause.`] });
 }

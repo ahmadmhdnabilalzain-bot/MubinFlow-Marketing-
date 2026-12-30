@@ -41,7 +41,8 @@ AdsFormStore {
       ?.monthlyAdBudgetAed;
     if (was?.client !== client || typeof asked !== "number"
       || asked >= was.adBudget.monthlyAed) return;
-    await fileMatter(team, `${client}/${order}/budget-below`, { client,
+    await fileMatter(team, `${client}/${order}/budget-below`, {
+      seat: "ppc-specialist", client,
       order, kind: "ads-held", at: now(), reasons: [`The client asked for `
         + `AED ${asked} a month and it is refused (${why}). AED ${
           was.adBudget.monthlyAed} still runs: talk with the client.`] });

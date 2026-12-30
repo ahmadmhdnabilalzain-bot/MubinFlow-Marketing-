@@ -14,7 +14,7 @@ export function unreadRows(records: ServiceRecords,
   const env = { records } as never;
   return {
     file: (client, r, why) => fileMatter(env, keyOf(client, r.kind, r.id), {
-      client, kind: "record-unreadable", at: now(),
+      seat: "operations-manager", client, kind: "record-unreadable", at: now(),
       reasons: [`a ${r.kind} record can't be read (${r.id}): ${why}`],
       ...r.kind === "payment" ? { grave: true } : {} }),
     clear: (client, r) => clearMatter(env, keyOf(client, r.kind, r.id)),

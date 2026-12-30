@@ -32,7 +32,8 @@ async function makeOne(c: Ctx, p: PieceState, again: Again) {
 }
 
 export const partHeld = (p: PieceState, why: string, at: string):
-  HeldRow => ({ order: null, matter: `${MATTER}${p.id}`, at,
+  HeldRow => ({ order: null, to: "account-manager", matter: `${MATTER}${p.id}`,
+    at,
   // the answers come first: a long reason is cut, never they
   why: `${p.id} is held. goOn makes it anew; stop buys nothing and keeps `
     + "this row; settled leaves it out and delivers the rest (your words "

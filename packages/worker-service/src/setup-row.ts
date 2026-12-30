@@ -1,5 +1,6 @@
 // A client without their records: paid and not set up yet, or set up and
 // a record gone. One row says which, and closes by itself.
+import { HELD_TO } from "@payroll/marketing/marketing";
 import {
   marketingHeldAlarm, marketingHeldOver, marketingHeldToldUp,
   type MarketingStore,
@@ -24,7 +25,7 @@ export async function setupRow(store: MarketingStore, client: string,
       continue;
     }
     await marketingHeldAlarm(store, client, subject, "your set-up", text,
-      at, "run");
+      at, "run", HELD_TO);
     const got = await store.get(client, "alarm", `talk-held/${subject}`);
     const row = got.ok ? got.record : undefined;
     // words on it are a note: only the set-up itself ends it

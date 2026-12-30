@@ -9,6 +9,7 @@
  "away#GET",
  "client/connect/[id]/go#GET",
  "client/connect/[id]/return#GET",
+ "client/connect/posting/return#GET",
  "client/connect/tiktok-ads-account/go#GET",
  "client/connect/tiktok-ads-account/return#GET",
  "client/connect/zernio/return#GET",

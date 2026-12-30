@@ -6,7 +6,6 @@
  "tools/lib/approval-run.mjs withRow",
  "tools/lib/card-talk-step.mjs fileCardRows",
  "tools/lib/chat-stuck.mjs stuck",
- "tools/lib/floor-guide-rows.mjs rowOf",
  "tools/lib/floor-hold.mjs fileRow",
  "tools/lib/held-file.mjs rowOf",
  "tools/lib/interaction-trial.mjs holdFor",

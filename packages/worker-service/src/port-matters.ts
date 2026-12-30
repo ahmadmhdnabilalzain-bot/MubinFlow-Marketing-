@@ -31,7 +31,8 @@ export async function portMatters(e: JobEnv, client: string, at: string):
       (j) => `${j} cannot run: no ${lacking.get(j)!.join(", ")} is joined`);
     const key = `${client}/no-port/${o.id}`;
     if (why.length === 0) { await clearMatter(e, key); continue; }
-    await fileMatter(e, key, { client, order: o.id, kind: "port-missing",
+    await fileMatter(e, key, {
+      seat: "operations-manager", client, order: o.id, kind: "port-missing",
       at, reasons: why });
     out.push({ job: `port:${o.id}`, slot: "no-port", state: "held",
       why: why.join("; ") });

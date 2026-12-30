@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { withBase } from "../../../../../lib/base-path";
 import { seatOfRequest } from "../../../../../server/api-v1";
-import { records } from "../../../../../server/chat";
+import { records } from "../../../../../server/service-records";
 import { loadServer } from "../../../../../server/load";
 
 const ORDER = /^[\w.-]{1,64}$/;

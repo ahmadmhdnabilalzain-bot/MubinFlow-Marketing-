@@ -1,5 +1,6 @@
 // Why a client's planned work cannot run now, or null. `talksWalk`: its
 // open talks are walked all the same (no set-up, or not priced).
+import { HELD_TO } from "@payroll/marketing/marketing";
 import {
   marketingHeldAlarm, marketingHeldOver, marketingReadView,
 } from "@payroll/marketing/marketing";
@@ -21,7 +22,7 @@ export async function planHeld(h: ProdHost, client: string,
     if (!sw.ok) return { why: open.message, talksWalk: false };
     await marketingHeldAlarm(h.ports.store, client, priced, "your work",
       "No planned work runs: the operator has set no cost table, so this "
-      + "client is not priced.", h.time.iso(), "run");
+      + "client is not priced.", h.time.iso(), "run", HELD_TO);
     return { why: open.message, talksWalk: true };
   }
   await marketingHeldOver(h.ports.store, client, priced,

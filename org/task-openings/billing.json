@@ -8,12 +8,8 @@
  "billing-held.ts#marketingWithdrawYes",
  "billing-held.ts#marketingYesStands",
  "billing-invoice.ts#marketingInvoiceFor",
- "billing-plan-bind.ts#marketingBindSavedPlan",
  "billing-price.ts#marketingPriceTopUp",
  "billing-renewal.ts#marketingRenewalNotice",
- "billing-take.ts#marketingPlanRecord",
- "billing-take.ts#marketingPlanTake",
- "billing-take.ts#marketingTopUpTake",
  "billing.ts#marketingBilling",
  "support-decide.ts#marketingDecide"
 ]

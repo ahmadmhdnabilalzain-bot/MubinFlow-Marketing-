@@ -51,6 +51,8 @@ export type JobState = {
   /** Since when the reading of this slot has failed (readings.ts). */
   failingSince?: string;
   state: "done" | "retrying" | "not-connected" | "gave-up" | "held";
+  /** A fault sent back to its maker still stands (triage.ts). */
+  unmended?: true;
 };
 
 /** What a pass over the jobs did, for the heartbeat. */
@@ -296,6 +298,7 @@ export async function runSlot(e: JobEnv, row: JobRow, client: string,
     const next = settle(e, again, { job: name, client, slot,
       failures: again?.failures ?? 0, lastRunAt: at, state: "retrying" },
     r, at, row.every === "order");
+    if (!r.ok && "unmended" in r) next.unmended = true;
     // the try an answer bought failed where it stood: the one row says so
     if (woken && next.state === "gave-up") {
       next.lastError = `the last answer did not help: ${next.lastError}`;

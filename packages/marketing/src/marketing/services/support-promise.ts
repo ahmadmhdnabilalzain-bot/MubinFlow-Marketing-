@@ -3,6 +3,7 @@
 // a person's row and tells the client one honest line naming no new day,
 // one a matter and one a day; after it only the team is reminded. An
 // answer, or a person's word on a row, ends it.
+import { HELD_TO } from "../../../../../tools/lib/held-to.mjs";
 import {
   marketingClientLine, type MarketingOwnerDecision,
   type MarketingSupportEntry,
@@ -49,7 +50,7 @@ async function row(env: Env, e: MarketingSupportEntry,
   if (!had.ok) {
     await marketingHeldAlarm(env.store, e.client, subject, "your message",
       `support entry ${e.id}: ${why}. Answer on /decide/support.`,
-      env.now(), "run", undefined, undefined,
+      env.now(), "run", HELD_TO, undefined,
       undefined, undefined, e.order);
   }
   await marketingHeldToldUp(env.store, e.client, subject, count, env.now());

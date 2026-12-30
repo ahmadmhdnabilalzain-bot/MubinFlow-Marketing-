@@ -3,6 +3,7 @@
 // back to the chat agent once, with the reason; refused again, or a
 // client that is lost or angry, takes the safe road: one honest line,
 // nothing sold, nothing charged, a record and a notice to our team.
+import { HELD_TO } from "../../../../../tools/lib/held-to.mjs";
 import { marketingWatchLang } from "./intake-watch-lang";
 import {
   MARKETING_SIGNUP_SERVICES,
@@ -124,6 +125,6 @@ export function marketingSafeRoadRow(store: MarketingStore,
     marketingShown(`${name}: a person has this chat.`
       + (marketingWatchLang(st) === "ar" ? " This client writes in Arabic."
         : "") + ` Why: ${road.reason}. The client wrote: ${said ?? ""}`, 400),
-    road.at, "chat", undefined,
+    road.at, "chat", HELD_TO,
     undefined, undefined, undefined, st.order);
 }

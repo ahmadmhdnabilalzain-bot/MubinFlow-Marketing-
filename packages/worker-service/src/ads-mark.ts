@@ -64,7 +64,8 @@ export async function tellUnread({ e, s, client, order, at }: AdsRun) {
     && c.status !== "approved" && c.print === undefined)
     .map((c) => c.creative.id);
   if (ids.length === 0) return clearMatter(e, key);
-  await fileMatter(e, key, { client, order, kind: "ads-held", at,
+  await fileMatter(e, key, { seat: "operations-manager",
+    client, order, kind: "ads-held", at,
     reasons: [`The picture or film of ad ${ids.join(", ")} cannot be read, `
       + "so no approval of it is taken. Put the file right."] });
 }

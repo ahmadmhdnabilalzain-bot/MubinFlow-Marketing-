@@ -265,7 +265,8 @@ async function said(e: JobEnv, s: Switch, goal: Want, at: string) {
     + "account and was not started again. Start it only if the client "
     + "asks." : `A campaign should be ${goal} and is ${s.observed}. ${
       s.refused?.why ?? ""}`.trim();
-  await fileMatter(e, key, { client: s.client, order: s.order,
+  await fileMatter(e, key, { seat: "ppc-specialist",
+    client: s.client, order: s.order,
     kind: "ads-held", at, reasons: [why] });
   // days that passed before anything ran: the machine says it itself,
   // as it plans new ones

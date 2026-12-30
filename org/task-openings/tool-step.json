@@ -1,4 +1,9 @@
 [
+ "host-prod/gate.ts pieceFinder",
+ "intake-reader/sdk-see.ts sdkSee",
+ "runner/intake-looker.ts runnerIntakeLooker",
+ "runner/intake-watch.ts runnerIntakeWatch",
+ "runner/sorter.ts modelSorter",
  "tools/app-art.mjs make",
  "tools/card-art.mjs make",
  "tools/cd-judge.mjs main",
@@ -19,8 +24,8 @@
  "tools/lib/concept-distinct-paid.mjs paidJudge",
  "tools/lib/ensure-references.mjs sectorVideoNotes",
  "tools/lib/interaction-trial.mjs asked",
- "tools/lib/logo-ports-order.mjs routeWriter",
- "tools/lib/make-concept-run.mjs five",
+ "tools/lib/logo-ports-order.mjs readBack",
+ "tools/lib/make-concept-run.mjs distinctJudge",
  "tools/lib/motion-model.mjs lines",
  "tools/lib/social-genfilm-parts-ports.mjs inOrderJob",
  "tools/lib/social-genfilm-people.mjs filmJudges",
@@ -37,7 +42,6 @@
  "web/server/chat-presence.ts judgePresence",
  "web/server/chat.ts runChat",
  "web/server/concept-say.ts conceptSay",
- "web/server/earlier-lines.ts ask",
  "web/server/job-change.ts adjust",
  "web/server/job-change.ts scene",
  "web/server/scope-guard.ts read"

@@ -2,6 +2,7 @@
 // tell anyone: the runner reads those folders' rows and raises the Account
 // Manager's alarm, once a row. A list it cannot read is an alarm of its
 // own, closed once the list reads again (LEDGER 5ef).
+import { HELD_TO } from "@payroll/marketing/marketing";
 import { apart } from "./each-record";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
@@ -115,7 +116,7 @@ const saying = (words: string, own: boolean) => own
 async function raise(h: ProdHost, client: string, subject: string,
   what: string, figures: string, at: string, order?: string) {
   if (!await marketingHeldAlarm(h.ports.store, client, subject, what,
-    figures, at, "run", undefined, undefined, undefined, undefined,
+    figures, at, "run", HELD_TO, undefined, undefined, undefined,
     order)) {
     throw new Error(`no alarm could be raised: ${figures}`);
   }

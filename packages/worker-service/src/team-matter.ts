@@ -7,11 +7,11 @@ export const TEAM_MATTERS = "senior-queue";
 
 export type Matter = { client: string; order?: string; kind: string;
   at: string; reasons: string[];
-  /** Who is told; none: the operations manager. */
-  seat?: string | undefined;
+  /** Who is told. No row has a default owner (LEDGER, task 4). */
+  seat: string;
   /** Worse than a wait: a team already told is told again. */
   grave?: boolean };
-type Filed = Matter & { seat: string; status: string };
+type Filed = Matter & { status: string };
 
 /** A matter marked done is left alone this long, to be mended. */
 const DONE_HOLDS_MS = 3_600_000;
@@ -41,7 +41,7 @@ export async function fileMatter(e: JobEnv, key: string, m: Matter):
     return;
   }
   await e.records.put(TEAM_MATTERS, key,
-    { ...m, seat: m.seat ?? "operations-manager", status: "open" });
+    { ...m, status: "open" });
 }
 
 const HELD_READ_BACK = "held-by-read-back";
@@ -53,7 +53,7 @@ export async function readBackMatter(e: JobEnv, now: JobState,
   was: JobState | undefined, at: string): Promise<void> {
   const key = `${now.client}/read-back/${now.job}`;
   if (now.lastError?.includes(HELD_READ_BACK)) {
-    await fileMatter(e, key, { client: now.client,
+    await fileMatter(e, key, { seat: "operations-manager", client: now.client,
       kind: "read-back-waiting", at, reasons: [now.lastError] });
   } else if (was?.lastError?.includes(HELD_READ_BACK)) {
     await clearMatter(e, key);
@@ -106,5 +106,5 @@ export async function stoppedMatter(e: JobEnv, key: string, m: Matter):
   const done = await doneAt(e, key);
   if (done === undefined || m.at <= done) return fileMatter(e, key, m);
   await e.records.put(TEAM_MATTERS, key,
-    { ...m, seat: m.seat ?? "operations-manager", status: "open" });
+    { ...m, status: "open" });
 }

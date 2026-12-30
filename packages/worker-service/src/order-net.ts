@@ -6,6 +6,7 @@
 // client is left three days. In every other state, known or not, it has one
 // row for the account manager: the same row again, never a second, closed
 // once cared for.
+import { HELD_TO } from "@payroll/marketing/marketing";
 import { CLIENT_STEPS, logoState } from "./logo-order";
 import { logoEvents } from "./logo-store";
 import { noticeLate } from "./delay-late";
@@ -303,7 +304,7 @@ async function one(e: JobEnv, client: string, order: string,
   await marketingHeldAlarm(store, client, rowOf(order),
     held.stuck.length ? `order ${order}` : `order ${order}${YOURS}`,
     marketingShown(times > 1 ? `${said} (time ${times})` : said, 400), at,
-    "run", undefined, "step-stuck");
+    "run", HELD_TO, "step-stuck");
 }
 
 const FILE = "logo-order-file";
@@ -379,7 +380,7 @@ async function unbegun(e: JobEnv, client: string, at: string) {
     await marketingHeldAlarm(store, client, rowOf(o.id), `order ${o.id}`,
       marketingShown(`order ${o.id} stands still: paid ${
         o.paidAt.slice(0, 10)}, and no machine has begun it.`, 400), at,
-      "run", undefined, "step-stuck");
+      "run", HELD_TO, "step-stuck");
   }
 }
 

@@ -171,7 +171,8 @@ async function canTake(e: JobEnv, p: NonNullable<JobPorts["logoOrders"]>,
     const why = await p.stuck?.(client, o);
     const key = `logo-brief/${client}/${o}`;
     if (!why) { await clearMatter(e, key); out.push(o); continue; }
-    await fileMatter(e, key, { client, order: o, kind: "logo-brief-maker",
+    await fileMatter(e, key, {
+      seat: "operations-manager", client, order: o, kind: "logo-brief-maker",
       at, reasons: [why] });
     held.push({ job: `logo-order:${o}`, slot: "brief", state: "held", why });
   }

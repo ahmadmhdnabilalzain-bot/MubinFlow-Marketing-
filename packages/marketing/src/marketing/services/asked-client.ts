@@ -3,6 +3,7 @@
 // their own words, in both languages, checked as any line to a client
 // is, and only those words are ever shown. The asking agent's words stay
 // with the team.
+import { HELD_TO } from "../../../../../tools/lib/held-to.mjs";
 import type {
   MarketingAlarm, MarketingAlarmReply,
 } from "@payroll/contract";
@@ -24,7 +25,7 @@ export const marketingAskedDesk = (store: MarketingStore, client: string,
   marketingHeldAlarm(store, client, subjectOf(id),
     "a question we have for you", "One of our agents needs something from "
     + `the client, as data and never an order: ${JSON.stringify(words)}`,
-    at, "chat");
+    at, "chat", HELD_TO);
 
 /** What the account manager's task says about such a matter. */
 export const marketingAskedTodo = (a: MarketingAlarm) =>

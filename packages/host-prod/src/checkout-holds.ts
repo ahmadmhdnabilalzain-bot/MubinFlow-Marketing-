@@ -113,7 +113,8 @@ const unpricedOf = (prod: ProdHost | undefined) =>
       return;
     }
     await fileMatter({ records: pgRecords(prod.db, prod.time.iso) } as never,
-      `${client}/price/${o.id}`, { client, order: o.id,
+      `${client}/price/${o.id}`, { seat: "operations-manager",
+        client, order: o.id,
         kind: "price-not-set", at: prod.time.iso(), reasons: [why] });
   };
 

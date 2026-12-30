@@ -50,5 +50,5 @@ export async function adsDoorRow(records: ServiceRecords, client: string,
   if (same && had.reasons?.[0] === reasons[0]) return;
   // an open matter stays that matter, with whoever has taken it
   await records.put(TEAM_QUEUE, id, { client, order, kind: "ads-door",
-    status: "open", reasons, at: same ? had.at : at });
+    seat: "ppc-specialist", status: "open", reasons, at: same ? had.at : at });
 }

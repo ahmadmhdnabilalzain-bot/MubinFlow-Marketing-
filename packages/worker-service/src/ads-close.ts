@@ -129,7 +129,8 @@ const names = (xs: AdsPlatform[]) =>
 type Closed = { client: string; order: string; at: string };
 
 const teamRow = (e: JobEnv, w: Closed, row: string, why: string) =>
-  fileMatter(e, row, { client: w.client, order: w.order, kind: "ads-held",
+  fileMatter(e, row, { seat: "ppc-specialist",
+    client: w.client, order: w.order, kind: "ads-held",
     at: w.at, reasons: [why] });
 
 /** Said plainly, once: which platforms' last figures are missing. */

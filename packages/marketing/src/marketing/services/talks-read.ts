@@ -4,6 +4,7 @@
 // clock. The count of failures is kept in the store, by client and by
 // what is read; at the third the account manager has one row, which
 // closes by itself at the next good read and reopens on a new outage.
+import { HELD_TO } from "../../../../../tools/lib/held-to.mjs";
 import type {
   MarketingCollection, MarketingRecordOf, MarketingStore,
   MarketingStoreOps,
@@ -100,7 +101,7 @@ async function row(store: MarketingStore, client: string, what: string,
   if (!await marketingHeldAlarm(store, client, subjectOf(client, what),
     sentence(what),
     `${sentence(what)}, again and again${began}; the work holds`, at,
-    "run")) {
+    "run", HELD_TO)) {
     throw new Error(`nobody could be told that ${sentence(what)}`);
   }
 }

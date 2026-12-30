@@ -57,13 +57,15 @@ async function ofClient(h: ProdHost, env: Env, client: string,
     const key = `${client}/${w.kind}/${of}${a.subject}`;
     waiting.add(key);
     // `at` is fixed for one opening, so each is told once
-    await fileMatter(env, key, { client, kind: w.kind, at: w.at,
+    await fileMatter(env, key, { seat: "operations-manager",
+      client, kind: w.kind, at: w.at,
       reasons: [`${w.why}: ${a.figures}`] });
   }
 }
 
 export function replyWaitStep(h: ProdHost): RunnerStep {
-  return { id: "reply-waits", everyMs: 10 * 60_000, run: async () => {
+  return { id: "reply-waits", agent: "operations-manager",
+    everyMs: 10 * 60_000, run: async () => {
     const env = { records: pgRecords(h.db, h.time.iso) } as unknown as Env;
     const all = await h.ports.store.operatorViewClientIds();
     if (!all.ok) throw new Error("the clients could not be listed");

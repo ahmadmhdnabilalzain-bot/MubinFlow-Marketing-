@@ -72,7 +72,8 @@ function gated(h: ProdHost, port: WebsiteOrderPorts,
     const list = await port.orders(c);
     await noteHeld(h, c, "logo", list.length > 0);
     if (list.length) {
-      await fileMatter(env, key, { client: c, kind: "maker-paused",
+      await fileMatter(env, key, { seat: "operations-manager",
+        client: c, kind: "maker-paused",
         at: h.time.iso(), reasons: [`logo: ${why.join("; ")}`] });
     }
     const id = `logo-held:${h.time.iso().slice(0, 10)}`;

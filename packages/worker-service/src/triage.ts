@@ -28,10 +28,13 @@ export const triageKey = (client: string, job: string, slot: string) =>
 
 /** The team's matter of a job that gave up. */
 export const triageMatter = (e: JobEnv, client: string,
-  s: Pick<JobState, "job" | "slot" | "lastError">,
+  s: Pick<JobState, "job" | "slot" | "lastError" | "unmended">,
   at: string) => stoppedMatter(e, triageKey(client, s.job, s.slot), {
   client, kind: "triage", at,
-  seat: seatOfSlot(s.job, s.slot) ?? jobAgent(s.job),
+  // merely stopped: the step's own agent; unmended after its rounds:
+  // up to the manager, never back on the maker that failed (5dp)
+  seat: s.unmended ? TRIAGE_SEAT
+    : (seatOfSlot(s.job, s.slot) ?? jobAgent(s.job))!,
   reasons: [`${s.job} gave up at ${s.slot}: `
     + String(s.lastError ?? "no error was recorded"), FREES] });
 

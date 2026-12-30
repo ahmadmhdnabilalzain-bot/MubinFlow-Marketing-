@@ -1,6 +1,7 @@
 // What the ruling manager reads of a client's job besides the talk and
 // the work (engine MarketingSeen), from the store. Where the store holds
 // none, this refuses aloud: nothing stands in for the client.
+import { HELD_TO } from "../../../../../tools/lib/held-to.mjs";
 import type { MarketingPorts } from "../ports";
 import { marketingHeldAlarm } from "./talks-held";
 
@@ -50,7 +51,7 @@ export async function marketingClientWords(store: Store, client: string,
     // the next pass reads the store again: this shelf keeps the answer
     if (!await marketingHeldAlarm(store, client, subject,
       `no words of client ${client}`, why, new Date().toISOString(),
-      "client-words")) {
+      "client-words", HELD_TO)) {
       throw new Error(`no alarm could be raised: ${why}`);
     }
     throw new Error(why);

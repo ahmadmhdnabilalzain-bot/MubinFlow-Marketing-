@@ -9,8 +9,12 @@
   ["account-manager", "paymentsOn"],
  "/api/shared/[token]":
   ["account-manager", "sizeOfFile"],
+ "/api/team-film":
+  ["film-producer", "itemFilm"],
  "/api/v1/[...path]":
   ["operations-manager", "handleApi"],
+ "/away":
+  ["operations-manager", "currentSeat"],
  "/checkout/[client]":
   ["account-manager", "signupWorld"],
  "/checkout/hosted/[session]":
@@ -35,6 +39,8 @@
   ["client-onboarding", "setupOf"],
  "/client/connect/google-ads-account":
   ["client-onboarding", "saveGoogleAds"],
+ "/client/connect/posting/return":
+  ["social-media-manager", "mayConnect"],
  "/client/connect/tiktok-ads-account":
   ["client-onboarding", "advertiserNumber"],
  "/client/connect/tiktok-ads-account/go":
@@ -65,8 +71,12 @@
   ["account-manager", "messagesOf"],
  "/client/messages/download/[job]/[version]":
   ["web-developer", "zipOf"],
+ "/client/messages/pack/[order]":
+  ["account-manager", "searchPack"],
  "/client/messages/piece/[order]/[piece]":
   ["social-media-manager", "orderHeld"],
+ "/client/messages/report/[order]":
+  ["account-manager", "searchViewOf"],
  "/client/model/[job]":
   ["generation-specialist", "kit"],
  "/client/month/[order]":
@@ -162,7 +172,7 @@
  "/start":
   ["account-manager", "currentSeat"],
  "/start/ads":
-  ["client-onboarding", "closeOpenPage"],
+  ["client-onboarding", "closePage"],
  "/start/seo":
   ["client-onboarding", "fileSearchForm"],
  "/start/social":

@@ -1,6 +1,7 @@
 // The acts of the intake chat page (LEDGER 4lm), over the ports and
 // an agent: no cookie, no redirect, so a test can run them. The page's
 // action file adds the signed-in person and the answer in the address.
+import { HELD_TO } from "@payroll/marketing/marketing";
 import { marketingHeldAlarm, marketingHeldOver }
   from "@payroll/marketing/marketing";
 
@@ -149,7 +150,7 @@ async function searchStarted(ports: ChatPorts, who: ChatPeople,
     const why = NOT_STARTED[o?.why ?? "no-records"] ?? o?.why ?? "";
     if (!await marketingHeldAlarm(ports.store, client, subject,
       "the search order", `no search order is started: ${why}`,
-      at.instant, "search")) {
+      at.instant, "search", HELD_TO)) {
       throw new Error("no alarm could be raised on the search order");
     }
     return false;

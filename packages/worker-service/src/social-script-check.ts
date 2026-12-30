@@ -35,7 +35,8 @@ export async function checked(c: Ctx, p: PieceState, text: string) {
     if (!unanswered(e) && !refused(e)) return unrun;
     s.quiet = quieted(s.quiet, "script-check", c.at);
     if (s.quiet.tries >= SILENT_TOLD) {
-      await fileMatter(c.e, key, { client: c.client, order: c.order,
+      await fileMatter(c.e, key, {
+        seat: "social-media-manager", client: c.client, order: c.order,
         kind: "social-held", at: c.at, reasons: [`The client edited the `
           + `script of ${p.id} and the writer has not answered its check `
           + `since ${s.quiet.since.slice(0, 16).replace("T", " ")} UTC. `

@@ -31,7 +31,8 @@ export const siteLaunchDoors = (h: ProdHost,
     h.config.database.secretsKeyEnv)?.for(job),
   matter: (client: string, job: string, why: string, grave?: boolean) =>
     fileMatter({ records: pgRecords(h.db, h.time.iso) } as never,
-      stuckKey(client, job), { client, order: job, kind: "launch-stuck",
+      stuckKey(client, job), { seat: "operations-manager",
+        client, order: job, kind: "launch-stuck",
         at: h.time.iso(), reasons: [why], ...(grave ? { grave } : {}) }),
   matterDone: (client: string, job: string) =>
     clearMatter({ records: pgRecords(h.db, h.time.iso) } as never,

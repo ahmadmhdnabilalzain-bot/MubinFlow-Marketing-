@@ -1,6 +1,7 @@
 // A row whose cause can last: an answer rests it one day, never for good.
 // Still so, or so again, it opens with the answer quoted and how long it
 // has stood; new words open it at once, for the answer was to the old.
+import { HELD_TO } from "../../../../../tools/lib/held-to.mjs";
 import { createHash } from "node:crypto";
 import type { MarketingStore } from "../ports";
 import { marketingHeldAlarm, marketingHeldOver } from "./talks-held";
@@ -58,7 +59,7 @@ export async function marketingStandingRow(store: MarketingStore,
     - Date.parse(row!.raisedAt)) / DAY_MS) : 0;
   const figures = figuresOf(s.head, s.why, days, said?.words);
   return await marketingHeldAlarm(store, client, s.subject, s.what,
-    figures, at, "run", undefined, "step-stuck", cause, undefined, s.order)
+    figures, at, "run", HELD_TO, "step-stuck", cause, undefined, s.order)
     ? "stands" : "failed";
 }
 

@@ -1,5 +1,6 @@
 // One row with the client's words, where a person must look; and whether
 // any picture of theirs is there at all.
+import { HELD_TO } from "../../../../../tools/lib/held-to.mjs";
 import { marketingMessageKey } from "./consent-state";
 import { marketingHeldAlarm } from "./talks-held";
 import {
@@ -31,7 +32,7 @@ export async function marketingClientRow(store: MarketingStore,
   if (asked && await marketingRowAsked(store, client, subject, full,
     asked)) return true;
   const told = await marketingHeldAlarm(store, client, subject, subject,
-    full, at, "client-words");
+    full, at, "client-words", HELD_TO);
   if (told && asked?.words) {
     await marketingRowWords(store, client, subject, asked.words);
   }

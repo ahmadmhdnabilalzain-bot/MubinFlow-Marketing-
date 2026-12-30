@@ -39,7 +39,7 @@ export async function watchUndelivered(c: Ctx) {
   if (await stillOpen(c)) return;
   const names = (c.rec.notMade ?? []).map((x) => x.id).join(", ");
   const holder = {} as { talkHeld?: Ctx["rec"]["stuck"] };
-  await raiseHeld(c, holder, [{ order: null, at: c.at,
+  await raiseHeld(c, holder, [{ order: null, to: "account-manager", at: c.at,
     matter: `undelivered/${c.order}`, why: c.rec.pieces.length === 0
       ? `nothing is left to deliver (not made: ${names})`
       : "the order is not delivered and nothing else asks about it" }]);

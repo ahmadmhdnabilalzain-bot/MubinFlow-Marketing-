@@ -60,7 +60,8 @@ async function unwritten(r: AdsRun, id: string, key: string, why: string) {
   c.quiet = quieted(c.quiet, `rewrite/${c.rounds}`, r.at);
   if (c.quiet.tries < SILENT_TOLD) return;
   await tell(r, `rewrite-held/${id}/${c.rounds}`, say.held());
-  await fileMatter(r.e, key, { client: r.client, order: r.order,
+  await fileMatter(r.e, key, { seat: "ppc-specialist",
+    client: r.client, order: r.order,
     kind: "ads-held", at: r.at, reasons: [`The client asked for a change `
       + `to an ad and its writer has not answered since ${
         c.quiet.since.slice(0, 16).replace("T", " ")} UTC: “${c.note}”. ${
@@ -112,7 +113,8 @@ export async function rewrite(r: AdsRun) {
       // a matter of its own: an open one keeps its first words
       // one row a stuck change: the last one takes the first's place
       if (end) await clearMatter(r.e, key);
-      await fileMatter(r.e, end ? `${key}/end` : key, { client: r.client,
+      await fileMatter(r.e, end ? `${key}/end` : key, { seat: "ppc-specialist",
+        client: r.client,
         order: r.order, kind: "ads-held", at: r.at,
         reasons: [`The client asked for a `
           + `change to an ad and it is not written: “${c.note}”. ${
@@ -143,7 +145,8 @@ export async function moneyAgain(r: AdsRun) {
   delete r.s.money;
   delete r.s.moneyAsked;
   await fileMatter(r.e, `${r.client}/${r.order}/money-again/${n}`, {
-    client: r.client, order: r.order, kind: "ads-held", at: r.at,
+    seat: "ppc-specialist",
+      client: r.client, order: r.order, kind: "ads-held", at: r.at,
     reasons: ["The client's yes to the money was for the ads as they "
       + "stood before a file changed. It is not taken: they are asked "
       + "again once the ads are approved."] });

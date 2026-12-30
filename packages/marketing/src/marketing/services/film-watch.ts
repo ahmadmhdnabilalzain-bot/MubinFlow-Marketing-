@@ -3,6 +3,7 @@
 // unsent. "Not good" takes the post off the client's screen and sends
 // the film back to its maker, once, with the team's words. The record,
 // the action and the document move in one transaction.
+import { HELD_TO } from "../../../../../tools/lib/held-to.mjs";
 import type { MarketingAction } from "@payroll/contract";
 import {
   marketingFilmVersion, marketingFilmWatchKey, type MarketingFilmWatch,
@@ -125,7 +126,7 @@ async function marketingFilmRow(tx: MarketingStoreOps, client: string,
     + "piece out; stop keeps it held.", at, "run",
     // a social order's film names its order, so an answer wakes it; a
     // monthly film is of no order
-    undefined, undefined, undefined, undefined, order)) return false;
+    HELD_TO, undefined, undefined, undefined, order)) return false;
   const got = await tx.get(client, "alarm", `talk-held/${subject}`);
   if (!got.ok) return false;
   const put = await tx.replace(client, "alarm",

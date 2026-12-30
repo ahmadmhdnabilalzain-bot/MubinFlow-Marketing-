@@ -2,6 +2,8 @@
 // manager is told: one alarm each time it is held. Answering that alarm
 // in words is the way out; no time and no silent closing releases it.
 import { HELD_TO } from "../../../../../tools/lib/held-to.mjs";
+
+export { HELD_TO };
 import { MarketingAlarm } from "@payroll/contract";
 import {
   marketingAlarmWords, marketingAnswerBy, marketingTalkNeedsPerson,
@@ -115,7 +117,7 @@ async function firstHold(store: MarketingStore, client: string,
 }
 
 type Held = [what: string, figures: string, at: string];
-type Rest = [owner?: MarketingAlarm["owner"] | undefined,
+type Rest = [owner: MarketingAlarm["owner"],
   waitsOn?: WaitsOn | undefined, cause?: string | undefined,
   asked?: MarketingAlarm["asked"], order?: string | undefined,
   matter?: string | undefined];
@@ -124,12 +126,12 @@ type Rest = [owner?: MarketingAlarm["owner"] | undefined,
  * own row it is. A call with neither does not typecheck. */
 export async function marketingHeldAlarm(store: MarketingStore,
   client: string, ...row:
-  | [own: MarketingTalkRow, ...held: Held, shelf?: Shelf | undefined,
+  | [own: MarketingTalkRow, ...held: Held, shelf: Shelf | undefined,
     ...rest: Rest]
   | [subject: string, ...held: Held, shelf: Shelf, ...rest: Rest]):
 Promise<boolean> {
   const [named, what, figures, at, shelf,
-    owner = HELD_TO, waitsOn, cause, asked, order, matter] = row;
+    owner, waitsOn, cause, asked, order, matter] = row;
   const subject = typeof named === "string" ? named : named.subject;
   const ofTalk = typeof named === "string" ? undefined : named.talk.id;
   const first = await firstHold(store, client, subject);

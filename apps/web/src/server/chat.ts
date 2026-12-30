@@ -8,6 +8,7 @@ import type {
 import { closeOpenPage } from "./pay-page";
 import { guardedKit } from "./chat-desk-guard";
 import { kit } from "./host";
+import { records } from "./service-records";
 import { chatStandIn } from "./chat-standin";
 import { chatSocialPort, SOCIAL_SERVICE }
   from "./data/social-form-write";
@@ -24,9 +25,10 @@ import { intakeJob } from "../../../../tools/lib/chat-intake-job.mjs";
 import { turnAnswers, turnSaying } from "../../../../tools/lib/turn-stop.mjs";
 import { chatOn } from "./chat-on";
 
-const slot = globalThis as unknown as { __mubinChat?: Partial<ChatPeople>;
-  __mubinRecords?: import("@payroll/marketing-worker-service")
-    .ServiceRecords };
+export { records };
+
+const slot = globalThis as unknown as
+  { __mubinChat?: Partial<ChatPeople> };
 
 /** The host sets who holds the chats. */
 export function setChatPeople(p: { agent: MarketingIntakeAgent;
@@ -58,17 +60,6 @@ async function tellSafeRoad(n: { client: string; order: string;
     idempotencyKey: marketingKeyedId("intake-safe-road", n.client,
       `${n.order}/${n.turn}`) });
   if (!r.ok) throw new Error(`safe-road notice not sent: ${r.message}`);
-}
-
-/** The service's records: the host's database on the production host,
- * else files when a folder is named. */
-export async function records() {
-  const held = (await kit()).records;
-  if (held) return held;
-  const w = await loadServer<typeof import("./search-start")>(
-    "search-start.ts");
-  return (slot.__mubinRecords ??= w.serviceRecords(
-    process.env.MARKETING_SERVICE_FOLDER));
 }
 
 /** The client's one profile for this host (4zq). */

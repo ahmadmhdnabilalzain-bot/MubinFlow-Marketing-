@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { readZip } from "@payroll/marketing-worker-service/zip-store";
 import { seatOfRequest } from "../../../../../server/api-v1";
-import { records } from "../../../../../server/chat";
+import { records } from "../../../../../server/service-records";
 import { loadServer } from "../../../../../server/load";
 import { releaseTool } from "../../../../../server/release-load";
 

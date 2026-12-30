@@ -2,7 +2,8 @@
 // which the health board lists until the cause is gone.
 import type { JobEnv } from "./jobs";
 
-type Matter = { why: string; since: string; cleared?: string };
+type Matter = { why: string; since: string; seat: string;
+  cleared?: string };
 const AREA = "schedule-hold";
 const keyOf = (client: string, order: string, piece: string) =>
   `${client}/${order}/post/${piece}`;
@@ -11,7 +12,7 @@ export async function fileMatter(e: JobEnv, client: string, order: string,
   piece: string, why: string, at: string): Promise<void> {
   const key = keyOf(client, order, piece);
   const had = await e.records.get<Matter>(AREA, key);
-  await e.records.put(AREA, key, { why,
+  await e.records.put(AREA, key, { why, seat: "social-media-manager",
     since: had && !had.cleared ? had.since : at });
 }
 
