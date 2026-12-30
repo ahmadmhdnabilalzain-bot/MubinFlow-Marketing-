@@ -104,7 +104,10 @@ Website rig on 147ad8188c, seat silent 40 days, no answer signal:
   builder go-on: the seat first answered at day 40.04, after the silent
   days; held at website-build until then, then asked for approval
   builder page: same END line as go-on, not instrumented
-  judge: still running when this was written
+  judge none (147ad8188c): held at build-match, alarms 2, told 3
+  judge go-on and page (8720edb4ee): END at approve on day 40,
+  delivered 0, alarms 2, told 3; no log line says when the judge
+  answered in these two
   known host: 1 delivery, 1 message, no "no host" line
 Social rig on 8d18d3b410, seat silent days 1 to 4:
   writer and judge, each with none, page and tool: 6 of 6 delivered on
@@ -116,3 +119,13 @@ Test walks on 8d18d3b410, all passed:
 Not run again on the frozen head: the ads and intake journey rigs, the
 social rig's clean, picture, down and lost cases. Nothing here is a live
 run or a browser run.
+
+Why a silent judge's order can stand at approve (30 Dec)
+Judge page, silent to day 6, walk to day 8 (8720edb4ee): approval not
+asked and no verdict on days 2 to 5; the judge answered at day 6.04 with
+"match", approval not asked before it; asked after, verdict on file;
+delivered day 8. The END line still counted 2 open alarms; the rig stops
+at delivery, and no later round was run.
+Direct test, tools/build-match-silent-approve.test.mjs: with the judge
+silent, a person's answer on the row buys one asking and no verdict;
+approval stays shut until a verdict for that build is on file.
