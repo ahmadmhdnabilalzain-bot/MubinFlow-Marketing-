@@ -1,0 +1,6 @@
+Proof of step 2, letter A, version 0ba5f9887d, 30 December 2026 (UTC).
+Runner: claude/w-prove a15e6052e4 with proof-tools.patch. 4 cores, 15 GB.
+No model call, no paid call.
+
+08:07Z started: website.sh CASES=maker CLOSES="goon none page"
+       and CASES=none CLOSES="goon none page", two trees, side by side.
