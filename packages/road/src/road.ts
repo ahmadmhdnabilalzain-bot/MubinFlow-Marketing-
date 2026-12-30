@@ -66,7 +66,7 @@ export async function openRoad(config: HostConfigInput = ROAD_CONFIG,
   const w = await openWorld({ db, start: START,
     config: { ...config, app: APP }, http: http(), viewer });
   const r = { db, w, s: await w.services.signup(), acct: accountBook(), clock,
-    x, stripe, tiktok, meta, period: PERIOD, client: "", owner: undefined as
+    x, stripe, tiktok, meta, period: PERIOD, client: "", order: "", owner: undefined as
       Person | undefined, session: "", waiting: [] as any[],
     pieces: [] as any[], answered: [] as string[], floored: [] as string[],
     refs: { picture: "", film: "" }, watched: viewer !== undefined,
