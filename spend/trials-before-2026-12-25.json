@@ -1,22 +1,31 @@
 {
  "note": [
-  "Paid calls of lab trials that no spend/<day>.jsonl line held, summed",
-  "when their files were deleted (LEDGER 5do). No total or cap reads",
-  "this file: spend/ is read by day files only. mark: real, or cannot",
-  "tell from the row whether a vendor was paid."
+  "Paid calls of lab trials that no spend/<day>.jsonl line held,",
+  "summed when their files were deleted (LEDGER 5do). No total or cap",
+  "reads this file: spend/ is read by day files only. trials: each call",
+  "is known by its id or its time and is in no day file; totalUsd sums",
+  "these only. mayRepeat: rows with neither, which may count a call",
+  "again; they are kept as found and are never summed. mark: real, or",
+  "cannot tell from the row whether a vendor was paid."
  ],
+ "totalUsd": 12.9877,
  "trials": [
   {
-   "name": "lab/w-arabic", "mark": "cannot tell",
+   "name": "lab/w-arabic",
+   "mark": "cannot tell",
    "first": "2026-12-17", "last": "2026-12-23",
    "calls": 518, "usd": 0.8229,
    "models": [
-    "claude-opus-5-5", "claude-opus-5-6", "claude-sonnet-5-5",
-    "claude-sonnet-5-6", "gemini-4-carbon"
+    "claude-opus-5-5",
+    "claude-opus-5-6",
+    "claude-sonnet-5-5",
+    "claude-sonnet-5-6",
+    "gemini-4-carbon"
    ]
   },
   {
-   "name": "lab/w-arabic", "mark": "real",
+   "name": "lab/w-arabic",
+   "mark": "real",
    "first": "2026-12-17", "last": "2026-12-17",
    "calls": 52, "usd": 1.6129,
    "models": [
@@ -24,31 +33,39 @@
    ]
   },
   {
-   "name": "lab/w-arabic-pending", "mark": "cannot tell",
+   "name": "lab/w-arabic-pending",
+   "mark": "cannot tell",
    "first": "2026-12-17", "last": "2026-12-17",
    "calls": 28, "usd": 0.0000,
    "models": [
-    "claude-opus-5-5", "claude-sonnet-5-5"
+    "claude-opus-5-5",
+    "claude-sonnet-5-5"
    ]
   },
   {
-   "name": "lab/w-guide-pdf", "mark": "cannot tell",
+   "name": "lab/w-guide-pdf",
+   "mark": "cannot tell",
    "first": "2026-12-17", "last": "2026-12-17",
    "calls": 53, "usd": 0.0000,
    "models": [
-    "claude-opus-5-5", "claude-sonnet-5-5"
+    "claude-opus-5-5",
+    "claude-sonnet-5-5"
    ]
   },
   {
-   "name": "lab/w-guide-pdf", "mark": "real",
+   "name": "lab/w-guide-pdf",
+   "mark": "real",
    "first": "2026-12-17", "last": "2026-12-17",
    "calls": 198, "usd": 3.3958,
    "models": [
-    "claude-haiku-5-5", "claude-opus-5-5", "claude-sonnet-5-5"
+    "claude-haiku-5-5",
+    "claude-opus-5-5",
+    "claude-sonnet-5-5"
    ]
   },
   {
-   "name": "lab/w-make-facts", "mark": "real",
+   "name": "lab/w-make-facts",
+   "mark": "real",
    "first": "2026-12-18", "last": "2026-12-18",
    "calls": 10, "usd": 1.9858,
    "models": [
@@ -56,7 +73,8 @@
    ]
   },
   {
-   "name": "docs/verification/pool-fix-web.txt", "mark": "real",
+   "name": "docs/verification/pool-fix-web.txt",
+   "mark": "real",
    "first": "2026-12-20", "last": "2026-12-20",
    "calls": 2, "usd": 0.6833,
    "models": [
@@ -64,59 +82,8 @@
    ]
   },
   {
-   "name": "docs/verification/w-briefs-logo-identity.txt", "mark": "cannot tell",
-   "first": null, "last": null,
-   "calls": 8, "usd": 1.1143,
-   "models": [
-    "claude-sonnet-5-5"
-   ]
-  },
-  {
-   "name": "docs/verification/w-briefs-organic-social.txt", "mark": "cannot tell",
-   "first": null, "last": null,
-   "calls": 8, "usd": 1.5992,
-   "models": [
-    "claude-sonnet-5-5"
-   ]
-  },
-  {
-   "name": "docs/verification/w-briefs-paid-social.txt", "mark": "cannot tell",
-   "first": null, "last": null,
-   "calls": 11, "usd": 1.2790,
-   "models": [
-    "claude-sonnet-5-5"
-   ]
-  },
-  {
-   "name": "docs/verification/w-briefs-reply-gate-search-optimisation.txt", "mark": "cannot tell",
-   "first": null, "last": null,
-   "calls": 24, "usd": 8.7836,
-   "models": [
-    "claude-sonnet-5-5"
-   ]
-  },
-  {
-   "name": "docs/verification/w-briefs-search-optimisation.txt", "mark": "cannot tell",
-   "first": null, "last": null,
-   "calls": 8, "usd": 1.2897,
-   "models": [
-    "claude-sonnet-5-5"
-   ]
-  },
-  {
-   "name": "docs/verification/w-c7-door-run.txt", "mark": "cannot tell",
-   "first": null, "last": null,
-   "calls": 11, "usd": 0.5085,
-   "models": []
-  },
-  {
-   "name": "docs/verification/w-c8-chat-run.txt", "mark": "cannot tell",
-   "first": null, "last": null,
-   "calls": 12, "usd": 0.7564,
-   "models": []
-  },
-  {
-   "name": "docs/verification/w-door", "mark": "real",
+   "name": "docs/verification/w-door",
+   "mark": "real",
    "first": "2026-12-20", "last": "2026-12-20",
    "calls": 1, "usd": 0.5710,
    "models": [
@@ -124,7 +91,106 @@
    ]
   },
   {
-   "name": "jobs/mubinflow-ae-site", "mark": "cannot tell",
+   "name": "lab/claude-w-social-templates",
+   "mark": "cannot tell",
+   "first": "2026-12-17", "last": "2026-12-17",
+   "calls": 9, "usd": 2.7347,
+   "models": []
+  },
+  {
+   "name": "lab/w-council-fix",
+   "mark": "cannot tell",
+   "first": "2026-12-18", "last": "2026-12-18",
+   "calls": 1, "usd": 0.0817,
+   "models": [
+    "claude-sonnet-5-5"
+   ]
+  },
+  {
+   "name": "lab/w-floor-gate",
+   "mark": "cannot tell",
+   "first": "2026-12-17", "last": "2026-12-17",
+   "calls": 5, "usd": 0.4304,
+   "models": []
+  },
+  {
+   "name": "lab/w-motion-email-visual",
+   "mark": "cannot tell",
+   "first": "2026-12-17", "last": "2026-12-17",
+   "calls": 2, "usd": 0.6692,
+   "models": []
+  }
+ ],
+ "mayRepeat": [
+  {
+   "name": "docs/verification/w-briefs-logo-identity.txt",
+   "mark": "cannot tell",
+   "first": null, "last": null,
+   "calls": 8, "usd": 1.1143,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "flag": "may repeat"
+  },
+  {
+   "name": "docs/verification/w-briefs-organic-social.txt",
+   "mark": "cannot tell",
+   "first": null, "last": null,
+   "calls": 8, "usd": 1.5992,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "flag": "may repeat"
+  },
+  {
+   "name": "docs/verification/w-briefs-paid-social.txt",
+   "mark": "cannot tell",
+   "first": null, "last": null,
+   "calls": 11, "usd": 1.2790,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "flag": "may repeat"
+  },
+  {
+   "name": "docs/verification/w-briefs-reply-gate-search-optimisation.txt",
+   "mark": "cannot tell",
+   "first": null, "last": null,
+   "calls": 24, "usd": 8.7836,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "flag": "may repeat"
+  },
+  {
+   "name": "docs/verification/w-briefs-search-optimisation.txt",
+   "mark": "cannot tell",
+   "first": null, "last": null,
+   "calls": 8, "usd": 1.2897,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "flag": "may repeat"
+  },
+  {
+   "name": "docs/verification/w-c7-door-run.txt",
+   "mark": "cannot tell",
+   "first": null, "last": null,
+   "calls": 11, "usd": 0.5085,
+   "models": [],
+   "flag": "may repeat"
+  },
+  {
+   "name": "docs/verification/w-c8-chat-run.txt",
+   "mark": "cannot tell",
+   "first": null, "last": null,
+   "calls": 12, "usd": 0.7564,
+   "models": [],
+   "flag": "may repeat"
+  },
+  {
+   "name": "jobs/mubinflow-ae-site",
+   "mark": "cannot tell",
    "first": null, "last": null,
    "calls": 33, "usd": 93.1517,
    "models": [
@@ -133,124 +199,133 @@
     "claude-opus-5-6",
     "claude-sonnet-5-5",
     "claude-sonnet-5-6"
-   ]
+   ],
+   "flag": "may repeat"
   },
   {
-   "name": "lab/claude-w-social-templates", "mark": "cannot tell",
-   "first": "2026-12-17", "last": "2026-12-17",
-   "calls": 30, "usd": 6.4409,
-   "models": []
+   "name": "lab/claude-w-social-templates",
+   "mark": "cannot tell",
+   "first": null, "last": null,
+   "calls": 21, "usd": 3.7062,
+   "models": [],
+   "flag": "may repeat"
   },
   {
-   "name": "lab/lead-family-council", "mark": "cannot tell",
+   "name": "lab/lead-family-council",
+   "mark": "cannot tell",
    "first": null, "last": null,
    "calls": 9, "usd": 1.9957,
    "models": [
     "claude-sonnet-5-5",
     "gemini-4-neon"
-   ]
+   ],
+   "flag": "may repeat"
   },
   {
-   "name": "lab/lead-family-council2", "mark": "cannot tell",
+   "name": "lab/lead-family-council2",
+   "mark": "cannot tell",
    "first": null, "last": null,
    "calls": 2, "usd": 0.1743,
-   "models": []
+   "models": [],
+   "flag": "may repeat"
   },
   {
-   "name": "lab/lead-floor-guide", "mark": "cannot tell",
+   "name": "lab/lead-floor-guide",
+   "mark": "cannot tell",
    "first": null, "last": null,
    "calls": 2, "usd": 5.6767,
-   "models": []
+   "models": [],
+   "flag": "may repeat"
   },
   {
-   "name": "lab/reach", "mark": "cannot tell",
+   "name": "lab/reach",
+   "mark": "cannot tell",
    "first": null, "last": null,
    "calls": 3, "usd": 0.9594,
    "models": [
     "claude-sonnet-5-5"
-   ]
+   ],
+   "flag": "may repeat"
   },
   {
-   "name": "lab/visual-flow", "mark": "cannot tell",
+   "name": "lab/visual-flow",
+   "mark": "cannot tell",
    "first": null, "last": null,
    "calls": 1, "usd": 0.1451,
-   "models": []
+   "models": [],
+   "flag": "may repeat"
   },
   {
-   "name": "lab/w-cd-judge", "mark": "cannot tell",
+   "name": "lab/w-cd-judge",
+   "mark": "cannot tell",
    "first": null, "last": null,
    "calls": 2, "usd": 1.4808,
-   "models": []
+   "models": [],
+   "flag": "may repeat"
   },
   {
-   "name": "lab/w-council-fix", "mark": "cannot tell",
-   "first": "2026-12-18", "last": "2026-12-18",
-   "calls": 1, "usd": 0.0817,
-   "models": [
-    "claude-sonnet-5-5"
-   ]
-  },
-  {
-   "name": "lab/w-family-fit", "mark": "cannot tell",
+   "name": "lab/w-family-fit",
+   "mark": "cannot tell",
    "first": null, "last": null,
    "calls": 14, "usd": 2.0840,
    "models": [
     "claude-sonnet-5-5",
     "gemini-4-carbon"
-   ]
+   ],
+   "flag": "may repeat"
   },
   {
-   "name": "lab/w-floor-converge", "mark": "cannot tell",
+   "name": "lab/w-floor-converge",
+   "mark": "cannot tell",
    "first": null, "last": null,
    "calls": 11, "usd": 15.3170,
-   "models": []
+   "models": [],
+   "flag": "may repeat"
   },
   {
-   "name": "lab/w-floor-gate", "mark": "cannot tell",
-   "first": "2026-12-17", "last": "2026-12-17",
-   "calls": 5, "usd": 0.4304,
-   "models": []
-  },
-  {
-   "name": "lab/w-flow-make", "mark": "cannot tell",
+   "name": "lab/w-flow-make",
+   "mark": "cannot tell",
    "first": null, "last": null,
    "calls": 1, "usd": 0.1084,
-   "models": []
+   "models": [],
+   "flag": "may repeat"
   },
   {
-   "name": "lab/w-intake-chat", "mark": "cannot tell",
+   "name": "lab/w-intake-chat",
+   "mark": "cannot tell",
    "first": null, "last": null,
    "calls": 1, "usd": 0.0768,
-   "models": []
+   "models": [],
+   "flag": "may repeat"
   },
   {
-   "name": "lab/w-motion-email-visual", "mark": "cannot tell",
-   "first": "2026-12-17", "last": "2026-12-17",
-   "calls": 2, "usd": 0.6692,
-   "models": []
-  },
-  {
-   "name": "lab/w-motion-phone-judge", "mark": "cannot tell",
+   "name": "lab/w-motion-phone-judge",
+   "mark": "cannot tell",
    "first": null, "last": null,
    "calls": 1, "usd": 0.0477,
    "models": [
     "claude-opus-5-5"
-   ]
+   ],
+   "flag": "may repeat"
   },
   {
-   "name": "lab/w-pool-use", "mark": "cannot tell",
+   "name": "lab/w-pool-use",
+   "mark": "cannot tell",
    "first": null, "last": null,
    "calls": 35, "usd": 6.0080,
-   "models": []
+   "models": [],
+   "flag": "may repeat"
   },
   {
-   "name": "lab/w-site-mubinflow", "mark": "cannot tell",
+   "name": "lab/w-site-mubinflow",
+   "mark": "cannot tell",
    "first": null, "last": null,
    "calls": 33, "usd": 30.7152,
    "models": [
     "claude-opus-5-5",
     "claude-sonnet-5-5"
-   ]
+   ],
+   "flag": "may repeat"
   }
  ]
 }
