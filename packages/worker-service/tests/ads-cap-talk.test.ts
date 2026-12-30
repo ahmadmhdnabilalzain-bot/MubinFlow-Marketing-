@@ -8,6 +8,8 @@ import { marketingTalkRetry, type MarketingTalk }
 import { probeFaults } from "../../../tools/talk-probes/shape.mjs";
 import type { CapAsk } from "../src/ads-ports";
 import { at, C, FORM, ORDER, own, rig } from "./ads-kit";
+import { pointedCap }
+  from "../../../tools/lib/points-testkit.mjs";
 
 const form = { ...FORM, goal: "visits" as const,
   emirates: [...FORM.emirates], platforms: [
@@ -28,10 +30,10 @@ function world(seat: (a: CapAsk, n: number) => Said) {
     return { aed: notes.length, why: `reason ${notes.length}` };
   });
   const asks: CapAsk[] = [];
-  r.ports.capSeat = async (_c, _o, a) => {
+  r.ports.capSeat = pointedCap(async (_c, _o, a) => {
     asks.push(a);
     return seat(a, asks.length);
-  };
+  });
   const run = async (n = 4, from = 0) => {
     for (let i = from; i < from + n; i += 1) await r.tick(at(i));
   };

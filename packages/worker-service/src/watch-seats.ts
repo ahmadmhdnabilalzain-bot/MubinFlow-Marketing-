@@ -4,6 +4,7 @@
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { marketingModelNow } from "@payroll/contract/ruling";
+import { marketingPointsNow } from "@payroll/contract/holding";
 import { marketingIntakeJob } from "@payroll/marketing/marketing";
 
 export type WatchCall = { kind: "read" | "write"; client: string;
@@ -32,7 +33,7 @@ export function meteredWatch(root: string, jobs: string): WatchSeats {
       // a judge's read is booked as a review
       return (await u.withUsage({ ...under(c.step), stepKind: "review" },
         () => claudeAsk({ channel: "intake-watch", system: c.system,
-          task: c.task,
+          task: marketingPointsNow(c.task),
           model: marketingModelNow(modelOfAgent(c.role)) }))).text;
     }
     const { generateWith } =
@@ -41,6 +42,7 @@ export function meteredWatch(root: string, jobs: string): WatchSeats {
       service: c.service, actions: ["client-message"],
       task: `${c.system}\n\n${c.task}` }, (q) => u.withUsage(
       under(`${c.step}-${q.step}`), () => claudeAsk({ ...q,
+        task: marketingPointsNow(q.task),
         model: marketingModelNow(q.model) })),
     { folder: { job, root: jobs } });
     if (r.held) {

@@ -2,6 +2,8 @@
 // who wrote nothing is ruled and said to have written nothing; words or
 // a brief that cannot be read refuse, raise one alarm, and are read
 // again by themselves.
+import { pointedSeats }
+  from "../../../../../tools/lib/points-testkit.mjs";
 import { describe, expect, it } from "vitest";
 import { marketingGateSeen } from
   "../../../src/marketing/services/gate-seen";
@@ -63,11 +65,12 @@ const DOORS: Record<string, (s: never) => Promise<string>> = {
     let shown = "";
     const c = { client: "demo", order: "o-1",
       at: "2026-12-05T08:00:00.000Z" };
-    const ruler = { have: async () => ({ confirmed: true, words: "Yes." }),
+    const ruler = pointedSeats({
+      have: async () => ({ confirmed: true, words: "Yes." }),
       rule: async (_t: unknown, seen: object) => {
         shown = Object.values(seen).join("\n");
         return { enough: true, words: "Go on." };
-      } };
+      } });
     for (let n = 1; n <= 4; n += 1) {
       await marketingIntakeAsked(s, { work: 1, ...c, words: `v${n}` });
       await marketingIntakeJudged(s, { work: 1, ...c, enough: false,

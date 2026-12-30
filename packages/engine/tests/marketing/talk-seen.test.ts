@@ -1,5 +1,7 @@
 // The manager who rules is shown the signed brief, the client's own words
 // and the work, with the whole talk.
+import { pointedSeats }
+  from "../../../../tools/lib/points-testkit.mjs";
 import { describe, expect, it } from "vitest";
 import {
   marketingSeenText, marketingTalkForced, marketingTalkOpen,
@@ -15,10 +17,10 @@ const talk = () => marketingTalkForced(marketingTalkOpen({ id: "t1",
 
 async function run(seen: () => MarketingSeen) {
   const got: MarketingTalk[] = [], shown: unknown[] = [];
-  await marketingTalkUp(talk(), { seen,
-    rule: async (t, s) => { got.push(t); shown.push(s);
+  await marketingTalkUp(talk(), pointedSeats({ seen,
+    rule: async (t: MarketingTalk, s?: unknown) => { got.push(t); shown.push(s);
       return { stands: true, words: "It stands." }; },
-    have: async () => ({ confirmed: true, words: "I have it." }) },
+    have: async () => ({ confirmed: true, words: "I have it." }) }),
   () => AT, () => {});
   return { got, shown };
 }

@@ -1,5 +1,7 @@
 // The ruler's answer decides what happens to a disputed piece: it
 // stands and goes on, or it goes back to the writer. Code files no act.
+import { pointedSeats }
+  from "../../../tools/lib/points-testkit.mjs";
 import {
   marketingTalkDue, marketingTalkMemory, type MarketingTalkSeats,
 } from "@payroll/engine/marketing";
@@ -12,7 +14,7 @@ const bad = { verdict: "failed", findings: [finding()],
   words: "Line one reads badly." };
 const stubborn: Script = (w) => w === "editor" ? bad
   : w === "back-translation" ? back() : w === "compare" ? same : pass;
-const ruler = (stands: boolean): MarketingTalkSeats => ({
+const ruler = (stands: boolean): MarketingTalkSeats => pointedSeats({
   rule: async () => ({ stands, words: stands ? "It reads well enough."
     : "Say it in plain words." }),
   have: async () => ({ confirmed: true, words: "I have it." }) });

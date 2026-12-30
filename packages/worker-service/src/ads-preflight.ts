@@ -28,7 +28,7 @@ type ReadCall = (q: { role: string; question: string;
   files?: readonly { name: string; bytes: Uint8Array;
     note?: unknown }[] }) =>
   Promise<{ verdict: "clear" | "stop" | "unsure"
-  | "failed"; why: string; costMicros: number }>;
+  | "failed"; why: string; costMicros: number; points?: unknown }>;
 /** One reading; `print` names the instructions and model that made it. */
 export type PanelRead = ReadCall & { print?: string | undefined };
 

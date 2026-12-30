@@ -148,7 +148,7 @@ async function ruled(o: AdsTalkRun, state: AdsTalks, i: number,
   const seat = async (role: string, question: string, material: string) => {
     const r = await o.read({ role, question, material });
     return { clear: r.verdict === "clear",
-      words: r.verdict === "failed" ? "" : r.why };
+      words: r.verdict === "failed" ? "" : r.why, points: r.points };
   };
   const next = await marketingTalkUp(t, {
     seen: async () => marketingJobSeen(o.env.host.ports.store, o.client,
@@ -159,7 +159,7 @@ async function ruled(o: AdsTalkRun, state: AdsTalks, i: number,
         + "written be shown to the client? Say clear to show it, stop to "
         + "hold it, and why, in full.",
       `${marketingSeenText(seen!)}\nThe talk:\n${history(x)}`);
-      return { stands: got.clear, words: got.words };
+      return { stands: got.clear, words: got.words, points: got.points };
     }),
     ...(o.takeBack ? { takeBack: marketingRuling(async (x: MarketingTalk,
       q: string) => o.takeBack!(x.ruler!, q,
@@ -182,7 +182,7 @@ async function ruled(o: AdsTalkRun, state: AdsTalks, i: number,
         : "The manager has ruled. Say clear if you have the ruling and "
         + "accept it, stop if not, and in full what you now accept.",
       `${history(x)}\nthe ad now: ${said(state.creatives[n]!)}`);
-      return { confirmed: got.clear, words: got.words };
+      return { confirmed: got.clear, words: got.words, points: got.points };
     },
   }, () => at, async (x) => {
     state.talks[i] = x;

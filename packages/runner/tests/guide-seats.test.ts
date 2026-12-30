@@ -25,7 +25,8 @@ describe("the seats of a guide's talk", () => {
   it("the ruling is the manager's own words over the talk", async () => {
     const { seen, seats } = seatsOf({ said: "Hold the guide." });
     expect(await seats.rule(TALK, { brief: "THE BRIEF",
-      client: "CLIENT WORDS", work: "THE WORK" })).toBe("Hold the guide.");
+      client: "CLIENT WORDS", work: "THE WORK" }))
+      .toEqual({ stands: null, words: "Hold the guide." });
     for (const part of ["THE BRIEF", "CLIENT WORDS", "THE WORK",
       "Step two is not on the page."]) {
       expect(seen[0]!.first).toContain(part);

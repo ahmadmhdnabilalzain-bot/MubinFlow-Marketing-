@@ -1,6 +1,8 @@
 // A seat's turn holds only words that seat said. Where it said none the
 // call is refused and nothing moves; what code measured is an event
 // beside the words, never the words themselves.
+import { pointedSeats }
+  from "../../../../../tools/lib/points-testkit.mjs";
 import { describe, expect, it } from "vitest";
 import {
   marketingAdjustmentReviewed, marketingIntakeAsked,
@@ -102,12 +104,12 @@ describe("the manager's ruling on a draft brief", () => {
     const r = await m2aRig();
     const store = r.ports.store;
     const shown: unknown[] = [];
-    const ruler = {
+    const ruler = pointedSeats({
       rule: async (_t: unknown, seen: unknown) => {
         shown.push(seen);
         return { enough, words: "Name who it is for." };
       },
-      have: async () => ({ confirmed: true, words: "Understood." }) };
+      have: async () => ({ confirmed: true, words: "Understood." }) });
     let j = { enough: false, held: null as string | null };
     for (let n = 1; n <= 4; n += 1) {
       await marketingIntakeAsked(store,

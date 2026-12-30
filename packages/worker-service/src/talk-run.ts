@@ -12,6 +12,7 @@ import { aloneOf }
 import { mute } from "./own-words";
 import type { MarketingSeen } from "@payroll/engine/marketing";
 import { marketingRuling } from "@payroll/contract/ruling";
+import { marketingPointsIn } from "@payroll/contract/holding";
 import { MARKETING_SAY_RULING, type MarketingTalkChannel }
   from "@payroll/contract";
 import {
@@ -35,7 +36,8 @@ export function receiptOf(said: string): TalkReceipt {
     const got = aloneOf(said) as
       { confirmed?: unknown; words?: unknown } | null;
     return { confirmed: got?.confirmed === true,
-      words: typeof got?.words === "string" ? got.words : "" };
+      words: typeof got?.words === "string" ? got.words : "",
+      points: marketingPointsIn(said) };
   } catch {
     return { confirmed: false, words: "" };
   }

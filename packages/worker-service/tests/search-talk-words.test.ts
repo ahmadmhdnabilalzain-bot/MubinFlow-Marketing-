@@ -3,6 +3,8 @@
 // wrote stands in for it.
 import { describe, expect, it } from "vitest";
 import { holdOldReturn, seniorApproval } from "../src/search-talk";
+import { pointedSeats }
+  from "../../../tools/lib/points-testkit.mjs";
 
 const SET = { items: [{ id: "a" }], arabicShown: false };
 const RULES = { seat: "senior-seat" };
@@ -69,7 +71,8 @@ describe("the search talk holds only a seat's own words", () => {
       arabicShown: false } });
     const asked: string[] = [];
     let n = 0;
-    const p = { approve: async (_s: unknown, seat: string) => ({ seat,
+    const p = pointedSeats({
+      approve: async (_s: unknown, seat: string) => ({ seat,
       at: "", ...(asked.at(-1) === "Name the price."
         ? { verdict: "approved", notes: ["The price is out."] }
         : { verdict: "returned", notes: [`mend ${(n += 1)}`] }) }),
@@ -82,7 +85,7 @@ describe("the search talk holds only a seat's own words", () => {
       stands: false }),
     seen: async (_o: unknown, work: string) =>
       ({ brief: "b", client: "c", work }),
-    have: async () => ({ confirmed: true, words: "I have it." }) };
+    have: async () => ({ confirmed: true, words: "I have it." }) });
     await run(o, p);
     expect(asked.at(-1)).toBe("Name the price.");
     expect(o.talks![0]!.turns!.at(-1)).toMatchObject({ kind: "answer",

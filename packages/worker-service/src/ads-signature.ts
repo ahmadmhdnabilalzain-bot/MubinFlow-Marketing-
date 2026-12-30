@@ -106,7 +106,7 @@ async function reading(o: AdsSignRun, seat: string, question: string,
     throw new Error(`${seat} gave no reading: the ad has no signature: `
       + r.why);
   }
-  return { yes: r.verdict === "clear", words: r.why };
+  return { yes: r.verdict === "clear", words: r.why, points: r.points };
 }
 
 const seatsOf = (o: AdsSignRun, { files }: Seen): MarketingTalkSeats => {
@@ -118,7 +118,7 @@ const seatsOf = (o: AdsSignRun, { files }: Seen): MarketingTalkSeats => {
         + "writer and the creative director of a paid ad. Say clear if it "
         + "stands as last written, stop if not, and why.", history(t),
       files);
-      return { stands: r.yes, words: r.words };
+      return { stands: r.yes, words: r.words, points: r.points };
     }),
     takeBack: marketingRuling(async (t: MarketingTalk, q: string) => {
       const r = await reading(o, t.ruler!, `${q} Say clear to take your `
@@ -129,7 +129,7 @@ const seatsOf = (o: AdsSignRun, { files }: Seen): MarketingTalkSeats => {
       const r = await reading(o, who, "The manager has ruled. Say clear if "
         + "you accept it, stop if not, and what you accept.", history(t),
       files);
-      return { confirmed: r.yes, words: r.words };
+      return { confirmed: r.yes, words: r.words, points: r.points };
     },
   };
 };

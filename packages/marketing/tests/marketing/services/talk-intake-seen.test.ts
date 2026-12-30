@@ -1,5 +1,7 @@
 // The manager who rules on a draft brief sees it, named as unsigned,
 // beside the client's own words.
+import { pointedSeats }
+  from "../../../../../tools/lib/points-testkit.mjs";
 import { describe, expect, it } from "vitest";
 import {
   marketingIntakeAsked, marketingIntakeJudged,
@@ -11,13 +13,13 @@ describe("the manager who rules on a draft brief", () => {
   it("sees the draft, not signed, and the client's words", async () => {
     const r = await m2aRig();
     const shown: unknown[] = [];
-    const ruler: MarketingIntakeRuler = {
+    const ruler: MarketingIntakeRuler = pointedSeats({
       rule: async (_t, seen) => {
         shown.push(seen);
         return { enough: true, words: "Go on as it is." };
       },
       have: async (who) => ({ confirmed: true, words: `${who} has it.` }),
-    };
+    });
     for (let n = 1; n <= 4; n += 1) {
       const c = { client: CLIENT, order: "ord-1",
         at: "2026-12-26T09:00:00.000Z" };
