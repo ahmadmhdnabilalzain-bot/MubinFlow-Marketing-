@@ -265,7 +265,7 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
   await chain;
   if (!lost) await end.recorded?.().catch(() => {});
   // a seat not reached is no run: the fault goes on to who keeps the clock
-  const unheard = stop ? null : endFault(end);
+  const unheard = endFault(end);
   if (unheard) throw unheard;
   return MarketingAgentRun.parse({ id: cfg.ids(), client: t.client,
     task: t.id, agent: t.agent, model: agent.model.slice(0, 80),
