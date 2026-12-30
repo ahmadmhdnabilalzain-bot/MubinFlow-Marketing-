@@ -5,7 +5,7 @@
 // are tools made over the real agents and files (tools/lib/logo-*.mjs);
 // tests stand in. A maker's refusal holds the step and says why.
 import { fileHandOver, openClientRecord } from "./client-memory";
-import {
+import { feedbackTaken,
   logoState, setsMade, revisionsPending, CLIENT_STEPS, PAID_STEPS,
   MAX_ROUNDS, type LogoEvent,
 } from "./logo-order";
@@ -80,13 +80,16 @@ const LEAVES: Record<string, LogoEvent["kind"]> = { adjust: "adjusted",
 
 /** The words the client wrote that no run has answered yet. */
 function said(list: LogoEvent[], of: "feedback" | "taste" | "fact") {
-  const asked = list.flatMap((e) => e.kind === "feedback"
-    && of === "feedback" && e.text
-    ? [e.concept ? `${e.concept}: ${e.text}` : e.text]
-    : e.kind === "revision-asked" && e.matter === of && e.text
-      ? [e.piece ? `${e.piece}: ${e.text}` : e.text] : []);
-  const done = of === "feedback" ? "adjusted"
-    : of === "taste" ? "revision-made" : "fixed";
+  // counted by the feedbacks read, one with no words among them
+  if (of === "feedback") {
+    return list.filter((e) => e.kind === "feedback")
+      .slice(feedbackTaken(list)).flatMap((e) => !e.text ? []
+        : [e.concept ? `${e.concept}: ${e.text}` : e.text]);
+  }
+  const asked = list.flatMap((e) => e.kind === "revision-asked"
+    && e.matter === of && e.text
+    ? [e.piece ? `${e.piece}: ${e.text}` : e.text] : []);
+  const done = of === "taste" ? "revision-made" : "fixed";
   return asked.slice(list.filter((e) => e.kind === done).length);
 }
 
@@ -125,7 +128,8 @@ function eventsAfter(step: string, list: LogoEvent[], at: string,
     case "routes":
     case "routes-more": return [{ kind: "routes", set: setsMade(list) + 1,
       routes: 5, at }];
-    case "adjust": return [{ kind: "adjusted", at }];
+    case "adjust": return [{ kind: "adjusted", at,
+      through: list.filter((e) => e.kind === "feedback").length }];
     // one run makes every change asked so far, so each ask is closed
     case "revise": return Array.from({ length: Math.max(1,
       revisionsPending(list, "taste")) }, () => ({
