@@ -32,7 +32,7 @@ async function pictureSeat(jobs: () => string) {
     fs.mkdirSync(dir, { recursive: true });
     fs.appendFileSync(path.join(dir, "usage.jsonl"), `${JSON.stringify({
       outcome: "ok", delivered: true, step: `social-picture-${c.step}`,
-      pool: { segments: [{ id: "x" }], guides: { opened: [{ file: "g" }] } },
+      rules: { version: "stand-in" },
       callId: `call-${c.step}` })}\n`);
     const text = c.step === "review" ? JSON.stringify({
       ...JSON.parse((await emptyReview(c)).text), followed: JSON.parse(
