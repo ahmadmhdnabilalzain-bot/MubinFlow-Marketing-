@@ -48,7 +48,8 @@ for (const [how, breakIt] of Object.entries(BROKEN)) {
       const w = sound();
       fs.rmSync(w.at[name]);
       breakIt(w.at[name]);
-      const said = await ownerSign(w.file, { typed: 'x', by: 'y', client: 'c' });
+      const said = await ownerSign(w.file,
+        { typed: 'x', by: 'y', client: 'c' });
       assert.equal(said.ok, false);
       assert.match(said.lines.join(), /cannot be read/);
       assert.equal(orderTalkProblems(w.order, undefined, w.file).length, 1);
