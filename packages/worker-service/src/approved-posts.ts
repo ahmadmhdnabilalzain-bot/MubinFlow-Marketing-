@@ -33,7 +33,7 @@ const filmClass = (kind: string) =>
     ? { rateClass: "film" as const } : {};
 
 type Body = Record<string, any>;
-type Doc = { period?: string; key?: string; body: Body;
+type Doc = { period?: string; key?: string; jobNumber?: string; body: Body;
   envelope: { artifact: string; version: number; status: string } };
 export type ApprovedPost = { piece: string; post: string;
   state: "stored" | "updated" } | { piece: string; state: "left";
@@ -90,7 +90,8 @@ const planned = (calendar: Doc, piece: string) => marketingPlanSlots([{
 
 type Made = { slot: Slot; media: string[]; words: string;
   language: { language?: string };
-  builtFrom: { artifact: string; version: number }[] };
+  builtFrom: { artifact: string; version: number }[];
+  job: { jobNumber?: string } };
 
 /** What the post of a released piece holds now, or why it cannot. */
 function madeOf(c: Ctx, d: Doc): Made | { why: string } {
@@ -114,6 +115,7 @@ function madeOf(c: Ctx, d: Doc): Made | { why: string } {
   return { slot, media: files.media, words: said.words,
     language: ["ar", "en", "both"].includes(lang)
       ? {} : { language: lang },
+    job: d.jobNumber ? { jobNumber: d.jobNumber } : {},
     builtFrom: [d, ...(copy ? [copy] : [])].map((x) => ({ artifact:
       x.envelope.artifact, version: x.envelope.version })) };
 }
@@ -154,7 +156,7 @@ const fresh = async (c: Ctx, d: Doc, m: Made, id: string) => {
   const post = { id, client: c.client, platform: m.slot.slot.platform,
     kind: KINDS[m.slot.content.contentType]!,
     ...filmClass(KINDS[m.slot.content.contentType]!), builtFrom: m.builtFrom,
-    media: m.media, words: m.words, ...m.language,
+    ...m.job, media: m.media, words: m.words, ...m.language,
     dueAt: dueOf(m.slot.slot.slot, c.at),
     state: "ready", platformFields: {} };
   const w = await c.s.create(c.client, "post", post as never);

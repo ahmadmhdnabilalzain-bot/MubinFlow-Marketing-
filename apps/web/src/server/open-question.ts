@@ -70,7 +70,7 @@ export async function answerQuestion(seat: Seat, client: string,
   if (q.asked) return answerAgent(client, job, text);
   // outside the five services: said so, and nothing of it is kept
   let code = "not-offered";
-  const r = await withinScope(job, text, async (words) => {
+  const r = await withinScope(client, job, text, async (words) => {
     code = await keepAnswer(seat, client, q, job, words);
     return { ok: code === "ok" };
   });

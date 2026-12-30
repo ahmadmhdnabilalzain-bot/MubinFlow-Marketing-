@@ -5,9 +5,11 @@
 import type { MarketingAction } from "@payroll/contract";
 import type { MarketingTalkShelf } from "@payroll/engine/marketing";
 import type { MarketingStore } from "../ports";
-import { marketingGate } from "./gate";
+import { GATE_NO_MODEL, marketingGate } from "./gate";
 import type { MarketingGateRecord } from "./gate-record";
 import type { GatePiece, GatePorts, GateResult } from "./gate-types";
+import { marketingShown } from "./standing-row";
+import { marketingHeldAlarm, marketingHeldOver } from "./talks-held";
 
 /** How the queue gates: the model ports, and how an action's piece
  * is found. Without a finder, an action carrying Arabic is held. */
@@ -26,11 +28,15 @@ async function resultOf(a: MarketingAction, g: MarketingGateConfig):
   Promise<GateResult | null> {
   const found = g.pieceOf ? await g.pieceOf(a) : null;
   const piece = found && { ...found, client: a.client };
+  const unrun = (why: string): GateResult => ({ piece: a.id,
+    status: "held", held: why, records: [], lines: [] });
   if (piece) {
     return marketingGate(piece, { ...g.ports,
       ...(g.talksOf ? { talks: g.talksOf(a.client, {
         ...(piece.job ? { jobNumber: piece.job } : {}),
-        ...(piece.order ? { order: piece.order } : {}) }) } : {}) });
+        ...(piece.order ? { order: piece.order } : {}) }) } : {}) })
+      .catch((e: unknown) => unrun("held: a check could not be run: "
+        + (e instanceof Error ? e.message : String(e))));
   }
   if (!a.carriesArabic) return null;
   return { piece: a.id, status: "held", held: GATE_NO_FINDER,
@@ -48,9 +54,23 @@ async function keep(s: Pick<MarketingStore, "get" | "create" | "replace">,
   else await s.create(client, "gate-result", rec);
 }
 
+/** A check that did not run is our fault: one team row for the piece,
+ * closed by itself once the gate decides it. */
+async function row(s: MarketingStore, client: string, id: string,
+  r: GateResult, at: string) {
+  const subject = `gate ${id}`;
+  if (r.status !== "held" || r.held === GATE_NO_MODEL) {
+    await marketingHeldOver(s, client, subject, "the gate decided", at);
+    return;
+  }
+  await marketingHeldAlarm(s, client, subject,
+    "your piece before it goes out", marketingShown(
+      `The release gate holds action ${id}. ${r.held}`, 400), at, "run");
+}
+
 /** Gates every action; returns the first reason one may not go. */
 export async function marketingGateActions(
-  s: Pick<MarketingStore, "get" | "create" | "replace">, client: string,
+  s: MarketingStore, client: string,
   ids: readonly string[], g: MarketingGateConfig, now: string,
 ): Promise<{ ok: true } | { ok: false; message: string }> {
   let why: string | null = null;
@@ -60,6 +80,7 @@ export async function marketingGateActions(
     const r = await resultOf(got.record, g);
     if (!r) continue;
     await keep(s, client, got.record, r, now);
+    await row(s, client, id, r, now);
     why ??= r.status === "released" ? null
       : r.status === "held" ? r.held! : r.clientNote!;
   }

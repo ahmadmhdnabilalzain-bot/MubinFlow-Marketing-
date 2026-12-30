@@ -18,7 +18,7 @@ import { sceneStandIn } from "./scene-standin";
 import { guardChange } from "./change-guard";
 import { withinChatScope } from "./scope-guard";
 import type { Seat } from "./seat";
-import { serviceOfJob, withUsage } from "../../../../tools/lib/usage.mjs";
+import { asJobCall } from "./job-call";
 import { chatOn } from "./chat-on";
 
 const byClient = (s: Seat) => ({ kind: "client" as const,
@@ -48,7 +48,7 @@ async function agentOf(): Promise<MarketingAdjustAgent> {
  * nothing is priced, quoted or paid. */
 export const adjustSay = (k: HostKit, seat: Seat, client: string,
   job: string, f: FormData, heard = false) =>
-  withinChatScope(job, text(f, "words"),
+  withinChatScope(client, job, text(f, "words"),
     (words) => adjust(k, seat, client, job, words, heard));
 
 async function adjust(k: HostKit, seat: Seat, client: string,
@@ -59,8 +59,8 @@ async function adjust(k: HostKit, seat: Seat, client: string,
     agent: await agentOf(), heard, answers: turnAnswers, saying: turnSaying,
     second: await secondSeat() });
   // the call names its job, step and role: the door (4sk) needs them
-  return withUsage({ job, step: "adjust-chat", role: "account-manager",
-    service: serviceOfJob(process.env["MF_JOBS_ROOT"], job) },
+  return asJobCall(client, job,
+    { step: "adjust-chat", role: "account-manager" },
     () => chat.reply(client, job, words, byClient(seat)));
 }
 
@@ -93,7 +93,7 @@ export const sceneReady = async () => (await sceneAgentOf()) !== null;
  * tuner schema (colour, speed, density); nothing is priced here. */
 export const sceneSay = (k: HostKit, seat: Seat, client: string,
   job: string, f: FormData, heard = false) =>
-  withinChatScope(job, text(f, "words"),
+  withinChatScope(client, job, text(f, "words"),
     (words) => scene(k, seat, client, job, words, heard));
 
 async function scene(k: HostKit, seat: Seat, client: string,
@@ -111,7 +111,7 @@ async function scene(k: HostKit, seat: Seat, client: string,
     state: marketingSceneStateStore(k.ports.store), heard,
     answers: turnAnswers, saying: turnSaying,
     second: await secondSeat() });
-  return withUsage({ job, step: "scene-chat", role: "account-manager",
-    service: serviceOfJob(process.env["MF_JOBS_ROOT"], job) },
-  () => chat.reply(client, job, words, byClient(seat)));
+  return asJobCall(client, job,
+    { step: "scene-chat", role: "account-manager" },
+    () => chat.reply(client, job, words, byClient(seat)));
 }

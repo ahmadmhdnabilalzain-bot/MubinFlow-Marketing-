@@ -68,6 +68,9 @@ export async function gateArabic(p: GatePiece, g: GatePorts):
   const talks = g.talks ?? marketingTalkMemory();
   let r = await panel(p, g, p.lines, g.rewrite, talks);
   records.push(panelRecord(r, at));
+  const unread = (): ArabicOut => ({ records, lines: r.lines,
+    verdict: "held", why: `held: a check could not be run: ${r.unread}` });
+  if (r.unread) return unread();
   if (r.status !== "passed" && g.rewrite) {
     const got = await g.rewrite(toPiece(p, r.lines),
       { findings: r.findings, notes: owed(r) });
@@ -75,6 +78,7 @@ export async function gateArabic(p: GatePiece, g: GatePorts):
     if (got.words.trim()) {
       r = await panel(p, g, got.lines, undefined, talks, got.words);
       records.push(panelRecord(r, at));
+      if (r.unread) return unread();
     }
   }
   if (r.status !== "passed") {

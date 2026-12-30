@@ -86,8 +86,14 @@ const social: Kind = { ...flow, held: (r, now) => {
   // passed and waiting its turn behind one with the client or changing
   const asked = (o.pieces ?? []).some((p) => p.status === "waiting"
     || p.status === "revising");
+  // the month is shown a day after the scripts' window: while one is with
+  // the client, what is already made waits with it
+  const reading = !o.making?.shownAt && o.scripts
+    && Date.parse(o.scripts.deadline) + DAY > now
+    && (o.pieces ?? []).some((p) => pieceTurn(p) === "client-script");
   for (const p of o.pieces ?? []) {
     if (p.status === "approved") continue;
+    if (reading && p.status === "held" && p.check === "passed") continue;
     // our remade film asks the client; a film waiting for our own look
     // has its item on the team's page
     if (p.status === "waiting" && p.awaitsYes) {
@@ -99,8 +105,8 @@ const social: Kind = { ...flow, held: (r, now) => {
     if (asked && p.status === "held" && p.check === "passed") continue;
     const script = p.check === "script" && o.scripts
       && Date.parse(o.scripts.deadline) > now;
-    if (script) continue;
-    // a script still open past its window is the client's, not stuck
+    if (script && pieceTurn(p) !== "client-script") continue;
+    // within its window or past it, an open script is the client's
     if (pieceTurn(p) === "client-script") {
       out.client = [out.client, p.scripting!.openedAt].filter(Boolean)
         .sort()[0]!;

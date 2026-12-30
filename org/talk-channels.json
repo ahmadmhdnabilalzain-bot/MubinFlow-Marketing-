@@ -1085,7 +1085,8 @@
    "sites": [
     "packages/marketing/src/marketing/services/intake-watch-talk.ts",
     "packages/marketing/src/marketing/services/intake-watch-after.ts",
-    "packages/marketing/src/marketing/services/intake-chat-core.ts"
+    "packages/marketing/src/marketing/services/intake-chat-core.ts",
+    "packages/worker-service/src/watch-seats.ts"
    ]
   },
   {
