@@ -22,3 +22,8 @@ Part 3, logo silent seat (08:55Z-09:10Z). Throwaway journey test over the
   goon|none|page, BACK 5 (or 30), DAYS 30, vitest.journeys.config.ts.
   13 cases run: clean delivered day 1; silent 5 days, 9 cases, delivered
   day 6; never back, 3 cases, not delivered. Findings sent to the lead.
+  proof-random-pauses: PASS, 10 tests, 10 pass, 0 fail, 1329 s.
+
+Part 3, known-host website order (throwaway copy of the launch walk, host
+  godaddy, domain named, the delivery step run three more times):
+  2 of 2 tests; HOST END deliveries 1, told 1, noHost 0, host godaddy.
