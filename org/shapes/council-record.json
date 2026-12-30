@@ -35,7 +35,7 @@
       "timing": {
         "type": "object",
         "properties": {
-          "seconds": {"type": "number", "minimum": 1, "maximum": 300},
+          "seconds": {"type": "number", "minimum": 1},
           "targetSeconds": {"type": "number", "const": 120},
           "limitSeconds": {"type": "number", "const": 300},
           "thirdVendor": {
