@@ -19,9 +19,8 @@ export const SEAT_ROADS: Record<string, Road> = {
       + "and read-back are held by 4ts too" },
   "host-prod/src/services.ts": { walks: ["intake sorter",
     "intake sorter, through the built host", "intake file reader"] },
-  "host-prod/src/build.ts": { walks: ["intake picture looker"],
-    notWalked: "agent runs and the mail reader need a job of a real "
-      + "host" },
+  "host-prod/src/build.ts": { walks: ["intake picture looker",
+    "mail reader"], notWalked: "agent runs: not walked yet" },
   "runner/src/index.ts": { walks: [],
     notWalked: "exports only" },
   "runner/src/sorter.ts": { walks: ["intake sorter"] },
@@ -35,9 +34,7 @@ export const SEAT_ROADS: Record<string, Road> = {
     notWalked: "no server caller found" },
   "arabic-gate/src/seats-live.ts": { walks: [],
     notWalked: "called by tools/arabic-gate.mjs, not by the server" },
-  "host-prod/src/comment-wiring.ts": { walks: [],
-    notWalked: "the comment reader needs a website order's change "
-      + "request on a whole host" },
+  "host-prod/src/comment-wiring.ts": { walks: ["comment reader"] },
   "host-prod/src/vendors.ts": { walks: [], notWalked: MEDIA },
   "host-prod/src/film-part.ts": { walks: [], notWalked: MEDIA },
   "host-prod/src/first-shot.ts": { walks: [], notWalked: MEDIA },

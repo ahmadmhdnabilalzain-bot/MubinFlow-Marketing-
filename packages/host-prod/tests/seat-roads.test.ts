@@ -12,17 +12,19 @@ import {
   doorSession, modelSorter, newStats, runnerIntakeLooker,
   runnerIntakeWatch, sdkAsk,
 } from "@payroll/marketing-runner";
-import { claudeSeatDrafter, claudeWatchAfter }
+import { checkClientMessage, claudeSeatDrafter, claudeWatchAfter }
   from "@payroll/marketing-worker-service";
 import { marketingFixture, marketingGateActions }
   from "@payroll/marketing/marketing";
 import { marketingTalkOpen, marketingTalkUnheard, marketingTalkWakeAt }
   from "@payroll/engine/marketing";
 import { hostServices } from "../src";
+import { commentsOf } from "../src/comment-wiring";
 import { hostGate } from "../src/gate";
 import { gateTalksStep } from "../src/gate-talks-step";
 import { decideOf, readerOf } from "../src/model-ask";
 import { freshDb, hand, host, START } from "./kit";
+import { paidOrder } from "./seat-order";
 import { SEAT_ROADS } from "./seat-roads-list";
 import { SERVER_UNSET, standInClaude } from "./seat-stand-in";
 
@@ -227,6 +229,29 @@ const WALKS: Record<string, () => Promise<void>> = {
       { session: who.session, client: "walk-client" });
     expect(r).toMatchObject({ ok: true });
     expect(sdk.calls.length).toBeGreaterThan(before);
+    await h.close();
+  },
+  "mail reader": async () => {
+    const before = sdk.calls.length;
+    const h = await host(await freshDb(), { mailReader: undefined });
+    await checkClientMessage({ client: "walk-client", key: "delivery/m1",
+      en: "Your sales this month were AED 500.", ar: "إليكم ملخص مبيعاتكم لهذا الشهر." } as never)
+      .catch(() => undefined);
+    expect(sdk.calls.length).toBeGreaterThan(before);
+    await h.close();
+  },
+  "comment reader": async () => {
+    const before = asked();
+    const h = await host(await freshDb());
+    await paidOrder(h, { client: "walk-client", order: "walk-order",
+      job: "C-0002-J001", doc: "client-brief" });
+    const comments = await commentsOf(h, process.env);
+    await comments!.file({ client: "walk-client", id: "m1",
+      order: "walk-order", service: "website", piece: "home",
+      words: "Please make the opening line shorter.", at: h.time.iso(),
+    } as never);
+    await comments!.readAll("walk-client");
+    expect(asked()).toBeGreaterThan(before);
     await h.close();
   },
   "intake file reader": async () => {

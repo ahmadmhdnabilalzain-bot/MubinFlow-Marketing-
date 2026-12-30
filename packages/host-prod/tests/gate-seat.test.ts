@@ -11,10 +11,9 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { marketingFixture, marketingGateActions }
   from "@payroll/marketing/marketing";
 import { doorSession } from "@payroll/marketing-runner";
-import { loadFixture } from
-  "../../contract/tests/marketing-fixture";
 import { hostGate } from "../src/gate";
 import { freshDb, host, CLIENT, START } from "./kit";
+import { paidOrder } from "./seat-order";
 
 const POST = "6c0b5c58-0a1d-4c1e-8f3a-222222222222";
 const ACT = "7d0b5c58-0a1d-4c1e-8f3a-333333333333";
@@ -67,28 +66,8 @@ async function gated(ofAnOrder: boolean, signed = false) {
   if (signed) signBrief();
   const h = await host(await freshDb(), { session: session as never });
   const s = h.ports.store;
-  const made = await s.create(CLIENT, "signup-order", { id: ORDER,
-    client: CLIENT, tier: "standard", service: "website",
-    period: { start: "2026-12-08", end: "2026-12-08", days: 1 },
-    lines: [{ kind: "service", description: "Work", quantity: 1,
-      unitFils: 1, netFils: 1 }],
-    netFils: 1, grossFils: 1, creditFils: 0, state: "paid",
-    session: "cs", notices: [], createdAt: h.time.iso() } as never);
-  expect(made.ok ? "" : made.message).toBe("");
-  await s.create(CLIENT, "client-file", { client: CLIENT,
-    number: "C-0001", strict: false, createdAt: h.time.iso() } as never);
-  const job = await s.create(CLIENT, "job", { client: CLIENT, number: JOB,
-    n: 1, kind: "website", title: "Website", order: ORDER,
-    openedBy: { kind: "client", id: "u1" }, openedAt: h.time.iso() } as never);
-  expect(job.ok ? "" : job.message).toBe("");
-  if (ofAnOrder) {
-    const doc = loadFixture("website-build") as {
-      envelope: object; body: unknown };
-    const put = await s.create(CLIENT, "document", { client: CLIENT,
-      jobNumber: JOB, envelope: { ...doc.envelope, client: CLIENT,
-        version: 40 }, body: doc.body } as never);
-    expect(put.ok ? "" : put.message).toBe("");
-  }
+  await paidOrder(h, { client: CLIENT, order: ORDER, job: JOB,
+    doc: ofAnOrder ? "website-build" : undefined });
   await s.create(CLIENT, "post", { id: POST, client: CLIENT, platform: "x",
     kind: "text", media: [], words: "مرحباً بكم", dueAt: START,
     builtFrom: [{ artifact: "website-build", version: 40 }],
