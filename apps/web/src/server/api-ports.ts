@@ -16,6 +16,7 @@ import { questionsOf } from "./data/mine-questions";
 import { setupOf } from "./data/mine-setup";
 import { runChat, viewChat } from "./chat";
 import { sayNow } from "./chat-desk-post";
+import { unrecorded } from "./chat-desk-host";
 import { fileSupport } from "./data/support";
 import { notifyApiPorts } from "./notify-api";
 import { markThreadRead, threadOf, threadSay }
@@ -69,7 +70,9 @@ export const apiPorts: ClientApiPorts = {
         message: "the agency's chat is not available just now" };
     }
   },
-  thread: w(threadOf), reply: w(threadSay),
+  // with what still waits its turn: the app has no live panel for it
+  thread: w((s, c, service?: string) => threadOf(s, c, service,
+    (talk) => unrecorded(c, talk))), reply: w(threadSay),
   markThreadRead: w(markThreadRead),
   notes: w(notesOf), concepts: w(conceptsOf), pickConcept: w(pickConcept),
   moreConcepts: w(moreConcepts),
