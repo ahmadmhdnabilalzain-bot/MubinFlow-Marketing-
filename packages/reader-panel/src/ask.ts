@@ -42,7 +42,8 @@ export async function ask<S extends z.ZodType>(a: Ask, system: string,
   ...(a.pictures?.length ? [VIEW_TOOL] : [])];
   const pay = async () => {
     const end = await a.session.run({ system, first, model: a.model,
-      limits: a.limits, native: [], signal: new AbortController().signal, emit: () => {},
+      limits: a.limits, native: [], signal: new AbortController().signal,
+      emit: () => {},
       tools: offered,
       dispatch: async (name, input) => {
         if (name === "view_picture") return view(a.pictures, input);
