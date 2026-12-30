@@ -38,7 +38,7 @@ export function marketingDeliveryText(name: string) {
     ar: marketingClientLine("zip.delivery", { name, line: AR_LINE }).ar };
 }
 
-/** A friendly reminder that offers help with the link-up. */
+/** A friendly reminder that points to the guide in the zip. */
 export function marketingReminderText(name: string, days: number) {
   return marketingClientLine("zip.reminder", { name, days });
 }

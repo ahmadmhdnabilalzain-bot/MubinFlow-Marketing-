@@ -14299,6 +14299,36 @@
    ]
   },
   {
+   "id": "org/client-arabic/groups/guide-any.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"Keep your host password to yourself. We never ask you for ",
+    "it.\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/groups/guide-back.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"If your email uses your domain name, do not remove or ",
+    "change the \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/client-arabic/groups/guide-check.json",
    "rules": 1,
    "kinds": "all",
@@ -14379,6 +14409,21 @@
    "words": [
     "\"Do not buy a certificate unless your host asks you to. ",
     "The hosts \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/groups/guide-more.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"You do not have a website yet, so there is nothing to ",
+    "replace.\" ⏎ \"Never send us a password.\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -33388,6 +33433,21 @@
     "// Delivery of a finished site (LEDGER 4qt): we never ",
     "host, so every ⏎ * licence lines are read from the asset ",
     "records, never given. A zip"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/zip-guide-pdf.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// text itself) and the registry's own font files, never ",
+    "system fonts."
    ],
    "check": "review",
    "reasonKey": "guidance",

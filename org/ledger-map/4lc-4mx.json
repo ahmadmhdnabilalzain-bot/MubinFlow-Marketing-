@@ -1681,7 +1681,7 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "packages/marketing/tests/marketing/zip-guide.test.ts: guide pages",
+   "packages/marketing/tests/marketing/zip-guide.test.ts: the words",
    "packages/marketing/tests/marketing/zip-guide-scenario.test.ts: live run",
    "tools/logo-zip.test.mjs: the logo zip's guide"
   ],
