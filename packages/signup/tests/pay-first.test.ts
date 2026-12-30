@@ -74,7 +74,7 @@ describe("4gg: the revision is on the agency", () => {
   it("an order carries no revision line", async () => {
     const w = world();
     const { order } = await signedUp(w);
-    expect(order.lines.length).toBeGreaterThan(1);
+    expect(order.lines).toHaveLength(1);
     expect(JSON.stringify(order.lines)).not.toMatch(/revision/i);
   });
 });
@@ -104,7 +104,7 @@ describe("4qq 4qs 4vf: only the two social packages have a price",
     }
   });
   it("waits at payment with no price, brief confirmed or not", async () => {
-    const w = world();
+    const w = world({ prices: {} });
     const { client, order } = await signedUp(w, "website");
     w.brief.confirmed = true;
     expect(await pay(w, client, order.id))

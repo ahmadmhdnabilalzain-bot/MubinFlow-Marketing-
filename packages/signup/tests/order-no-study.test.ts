@@ -37,7 +37,7 @@ describe("an order with no recommendation on file", () => {
       .toMatchObject({ state: "paid", grossFils: 800_000 });
   });
   it("opens nothing while no price is set", async () => {
-    const w = world({ paymentsOn: true });
+    const w = world({ prices: {}, paymentsOn: true });
     const client = await newClient(w);
     const o = await w.flow.choose(client, "",
       choiceFor("website", PERIOD.start, 30)!, "website");
