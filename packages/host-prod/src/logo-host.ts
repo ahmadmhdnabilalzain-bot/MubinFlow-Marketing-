@@ -8,12 +8,15 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { marketingUploadsNotRefused }
   from "@payroll/marketing/marketing";
-import { marketingChatKey, marketingClientLine }
+import {
+  marketingAnswersBlock, marketingChatKey, marketingClientLine,
+  marketingAllowedOf }
   from "@payroll/contract";
 import { logoEvents, openFact, queueClientMessage, type LogoMakers,
   type ServiceRecords } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
 import { logoSheet } from "./logo-sheet";
+import { publicDoor, wordsOf } from "./public-door";
 import { serviceHost } from "./service-host";
 
 const lib = (f: string) => import(pathToFileURL(path.resolve(
@@ -47,7 +50,7 @@ function withGiven(floor: Record<string, string>, given: Given) {
 }
 
 export async function sheetOfIntake(h: ProdHost, client: string,
-  given: Given = []) {
+  given: Given = [], order?: string) {
   const c = await h.ports.store.get(client, "intake-chat",
     marketingChatKey(client, "logo-identity"));
   const st = (c.ok ? c.record : {}) as unknown as Chat;
@@ -60,6 +63,11 @@ export async function sheetOfIntake(h: ProdHost, client: string,
       ? st.deliverables.list : [] },
   languagesAsked);
   if (!made.ok) return made;
+  const own = await h.ports.store.get(client, "signup-account", client);
+  publicDoor(wordsOf(made.sheet), marketingAllowedOf(c.ok
+    ? [{ status: "handed-over", floor: Object.fromEntries(Object.entries(
+      said.floor).map(([k, value]) => [k, { value }])) }] : [],
+  own.ok ? own.record as never : undefined));
   const theirs = await marketingUploadsNotRefused(h.ports, client,
     (st.uploads ?? []).filter((u) => u.field === "rivalLogos"));
   const rivals = await Promise.all(theirs.map(async (u) => {
@@ -69,10 +77,17 @@ export async function sheetOfIntake(h: ProdHost, client: string,
       }
       return { name: u.name, bytes: got.bytes };
     }));
+  // 5dq: the logo makers read every answer the client confirmed, whole
+  // only the answers of this order
+  const taken = c.ok ? (c.record as { order?: string }).order : undefined;
+  const ofOrder = c.ok && (order === undefined || taken === order);
+  const answers = ofOrder ? marketingAnswersBlock([{ turns: [],
+    ...c.record as object, service: "logo-identity" } as never], null) : "";
   // the examples they like travel with the design brief (5dv)
   return { ...made, rivals, brief: { ...made.brief,
     ...(st.benchmarks ? { clientExamples:
-      marketingExamplesBlock(st.benchmarks) } : {}) } };
+      marketingExamplesBlock(st.benchmarks) } : {}),
+    ...(answers ? { clientAnswers: answers } : {}) } };
 }
 
 /** Asks the client, on their message thread, for the next fact the kit
@@ -102,7 +117,7 @@ export async function hostLogoMakers(h: ProdHost, records: ServiceRecords,
     sheetOf: async (c: string, o: string) => {
       const given = (await events.list(c, o))
         .flatMap((e) => (e.kind === "facts-given" ? [e] : []));
-      const made = await sheetOfIntake(h, c, given);
+      const made = await sheetOfIntake(h, c, given, o);
       if (!made.ok) await askForFact(h, records, c, o, made.missing[0]!);
       return made;
     },

@@ -11,6 +11,7 @@ import {
 import {
   marketingOrderPlanKey, type MarketingPost,
 } from "@payroll/contract";
+import { publicDoor, publicOf, wordsOf } from "./public-door";
 import { isOwnOrder } from "@payroll/marketing-worker-service/own-order";
 
 const SILENCE_HOURS = 48;
@@ -82,6 +83,7 @@ export async function postFacts(store: MarketingStore, client: string,
 export function deliveryGate(inner: MarketingConnector,
   store: MarketingStore): MarketingConnector {
   const publish: MarketingConnector["publish"] = async (cap, client, i) => {
+    publicDoor(wordsOf(i), await publicOf(store, client));
     const f = await postFacts(store, client, i.post);
     const shut = await marketingTalkShut(store, client,
       await marketingAboutPost(store, client, i.post));
@@ -92,5 +94,10 @@ export function deliveryGate(inner: MarketingConnector,
       : { ok: false, code: "not-permitted", message: "the post goes out "
         + "once it is approved and its order is paid" } as never;
   };
-  return { ...inner, publish };
+  // a reply written in public passes the same door (5dq)
+  const reply: MarketingConnector["reply"] = async (cap, client, i) => {
+    publicDoor([i.words], await publicOf(store, client));
+    return inner.reply(cap, client, i);
+  };
+  return { ...inner, publish, reply };
 }

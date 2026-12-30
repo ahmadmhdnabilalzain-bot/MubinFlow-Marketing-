@@ -129,3 +129,22 @@ The order flow, stand-in seats (tools/social-script-gate.test.mjs):
 ✔ take the signature away and nothing more is made
 ℹ pass 13
 ℹ fail 0
+
+## 6. w-answers-reach-3: no private contact goes out; echo says nothing
+
+Real publishSite, contact question and talk rule, made-up client:
+page "Call us: 04 000 1111": published
+page "Call Sara: 050 000 2222": not published: it holds a phone number the 
+client did not call public; on disk: false
+page "Write: owner [at] nakhla [dot] example": not published: it holds an 
+e-mail address the client did not call public; on disk: false
+page "Unit 3 lessons": published
+    ## Contacts the client called private
+- e-mail address: owner@nakhla.example
+- phone number: 971500002222
+One question more: does the piece give away any of these, in any words or form 
+(digits spelt as words, split up, disguised or described)? If it does, that is 
+a blocking finding: say where, without repeating the contact.
+ruling "Which colour do we use?!": says nothing, refused
+ruling "none": says nothing, refused
+ruling "Use the green.": taken

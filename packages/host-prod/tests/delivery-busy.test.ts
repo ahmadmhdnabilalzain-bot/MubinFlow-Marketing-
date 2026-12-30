@@ -1,5 +1,8 @@
 // A client whose order file a step holds is left for the next pass: the
 // delivery never waits for it, and every other client's goes on.
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { deliverDue } from "../src/deliver-due";
 import { eachFreeClient, underOrderFile }
@@ -33,6 +36,50 @@ describe("delivery beside a held order file", () => {
     await step;
     await due();
     expect(asked).toEqual([OTHER, CLIENT, OTHER]);
+  });
+});
+
+describe("a file taken between the pass's look and its mark", () => {
+  it("is not written then, and the next pass marks it", async () => {
+    const h = await host(await freshDb());
+    vi.spyOn(h.ports.store, "operatorViewClientIds")
+      .mockResolvedValue({ ok: true, clients: [CLIENT] } as never);
+    const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "dl-")),
+      "order.json");
+    fs.writeFileSync(file, "{}");
+    const builds = path.join(path.dirname(file), "served");
+    fs.mkdirSync(path.join(builds, "j-1"), { recursive: true });
+    fs.writeFileSync(path.join(builds, "j-1", "index.html"), "<p>a</p>");
+    // the zip went out before: the order still waits to say so
+    await h.db.query("insert into host_kv values ('runner-done', "
+      + `'deliver:${CLIENT}:J-1', '1', '2026-12-07T09:00:00Z')`);
+    let free!: () => void, step: Promise<unknown> | undefined;
+    const shut = new Promise<void>((r) => { free = r; });
+    const tools = { picks: () => ({}), jobNumberOf: () => "J-1",
+      port: () => ({ orders: async () => ["o1"],
+        state: async () => ({ step: "hosting" }) }) };
+    // a step takes the file at the pass's last look before the mark
+    const db = { ...h.db, query: async (q: string, p?: unknown[]) => {
+      if (q.includes("'runner-done'") && step === undefined) {
+        await new Promise<void>((taken) => {
+          step = underOrderFile(h.db, CLIENT, () => {
+            taken();
+            return shut;
+          });
+        });
+      }
+      return h.db.query(q, p as never);
+    } };
+    const due = () => deliverDue({ ...h, db } as never, {
+      files: () => ({ o1: file }), flow: {}, tools: tools as never,
+      builds, deliver: async () => ({ ok: true }) });
+    await due();
+    expect(step, "the pass reached its mark").toBeDefined();
+    expect(fs.readFileSync(file, "utf8")).toBe("{}");
+    free();
+    await step;
+    await due();
+    expect(fs.readFileSync(file, "utf8")).toContain("delivered");
   });
 });
 
