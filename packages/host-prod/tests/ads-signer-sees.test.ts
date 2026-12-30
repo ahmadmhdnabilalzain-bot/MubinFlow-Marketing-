@@ -60,7 +60,8 @@ function world(lifted = true) {
     await records.put("ads-order", "c/o", { built: {}, creatives: {
       "cr-meta": { creative: c, rounds: 0, status: "shown" } } });
     return adActRefusal(records as never, "c", "o", { creative: "cr-meta",
-      kind: "approve-creative", shown: adShown({ creative: c, rounds: 0 } as never) });
+      kind: "approve-creative",
+      shown: adShown({ creative: c, rounds: 0 } as never) });
   };
   return { sign, approve, seen, watched, records };
 }
