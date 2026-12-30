@@ -6,7 +6,8 @@ import { loadFixture } from
 import type { ProdHost } from "../src/build";
 
 type Order = { client: string; order: string; job: string;
-  doc?: "website-build" | "client-brief" | undefined };
+  doc?: "website-build" | "client-brief" | undefined;
+  second?: boolean };
 
 export async function paidOrder(h: ProdHost & { time: { iso(): string } },
   o: Order) {
@@ -23,9 +24,12 @@ export async function paidOrder(h: ProdHost & { time: { iso(): string } },
       unitFils: 1, netFils: 1 }],
     netFils: 1, grossFils: 1, creditFils: 0, state: "paid",
     session: "cs", notices: [], createdAt: at });
-  await put("client-file", { client: o.client, number: o.job.slice(0, 6),
-    strict: false, createdAt: at });
-  await put("job", { client: o.client, number: o.job, n: 1,
+  if (!o.second) {
+    await put("client-file", { client: o.client,
+      number: o.job.slice(0, 6), strict: false, createdAt: at });
+  }
+  const n = Number(o.job.slice(-3));
+  await put("job", { client: o.client, number: o.job, n,
     kind: "website", title: "Website", order: o.order,
     openedBy: { kind: "client", id: "u1" }, openedAt: at });
   if (!o.doc) return;

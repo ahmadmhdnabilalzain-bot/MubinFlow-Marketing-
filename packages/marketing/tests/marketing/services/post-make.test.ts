@@ -78,6 +78,10 @@ describe("a signed piece becomes a post", () => {
       state: "ready", kind: "carousel", dueAt: "2027-02-01T08:30:00.000Z",
       media: [`${r.client}/media/a1.jpg`, `${r.client}/media/a2.jpg`] });
     expect(p.words).toBeTruthy();
+    const cal = await S(r).list(r.client, "document", (d: any) =>
+      d.envelope.artifact === "content-calendar") as any;
+    expect(cal.records[0].record.jobNumber).toBeTruthy();
+    expect(p.jobNumber).toBe(cal.records[0].record.jobNumber);
     const [a] = (await actions(r)).filter((x: any) => x.payload.ref === p.id);
     expect(a).toMatchObject({ state: "held", allowedBy: { by: "awaiting",
       person: "client" }, platform: "instagram", item: { type:
