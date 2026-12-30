@@ -5,11 +5,10 @@
 import type { MarketingAction } from "@payroll/contract";
 import type { MarketingSeen } from "@payroll/engine/marketing";
 import type { MarketingPorts } from "../ports";
-import { marketingRulerWords, marketingSignedBrief } from "./talk-seen";
+import { marketingMatterSeen } from "./talk-seen";
 
 type Store = MarketingPorts["store"];
 const ID = /^[A-Za-z0-9_.:-]+$/;
-export const MARKETING_NO_ORDER = "No order is tied to this.";
 
 /** The words of a stored body: a post's, a reply's, or none. */
 export function marketingWordsIn(body: unknown): string[] {
@@ -57,8 +56,6 @@ export async function marketingGateSeen(store: Store, client: string,
   const work = marketingWordsIn(await marketingActionBody(store, a))
     .join("\n");
   if (!work) throw new Error(`the piece of action ${id} has no words`);
-  const job = await marketingActionJob(store, a);
-  return { brief: job === undefined ? MARKETING_NO_ORDER
-    : await marketingSignedBrief(store, client, job),
-  client: await marketingRulerWords(store, client), work };
+  return marketingMatterSeen(store, client,
+    await marketingActionJob(store, a), work);
 }

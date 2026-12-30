@@ -234,7 +234,8 @@ async function step(ctx) {
   ctx = { ...ctx, of: stamp };
   const asleep = askWaits(ctx);
   if (asleep) return stop(asleep);
-  await ruleAgain({ file: ctx.file, say: sayOf(ctx) });
+  await ruleAgain({ file: ctx.file, say: sayOf(ctx),
+    work: () => JSON.stringify(builtPages(dirNow(ctx))) });
   await askAgain({ file: ctx.file, ctx }, () => builtPages(dirNow(ctx)));
   const waiting = await unended({ file: ctx.file, jobNumber: ctx.jobNumber,
     say: sayOf(ctx) });

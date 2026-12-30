@@ -30,6 +30,8 @@ export const MarketingTask = z.strictObject({
   artifact: z.union([MarketingArtifactId, z.literal("consult")]),
   step: z.string().regex(/^[a-z0-9][a-z0-9-]{0,59}$/),
   todo: marketingProse(2000),
+  /** A manager's ruling is asked: it runs on the ruling model (5dh). */
+  ruling: z.literal(true).optional(),
   /** Askings the seat left unanswered; none of them is a run. */
   silences: z.number().int().min(1).optional(),
   /** The floor sector of the client's business, set on a task for a
