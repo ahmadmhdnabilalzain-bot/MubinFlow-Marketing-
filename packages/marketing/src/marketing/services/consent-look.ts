@@ -30,7 +30,8 @@ async function lookOf(store: MarketingStore, i: MarketingLookAt,
   print: string): Promise<MarketingPictureLook | undefined> {
   const had = await store.get(i.client, "picture-look", print);
   if (had.ok) return had.record;
-  const said = full(i.seen) ?? full(await i.looker?.({ bytes: i.bytes,
+  const said = full(i.seen) ?? full(await i.looker?.({
+    client: i.client, bytes: i.bytes,
     extension: i.extension, name: i.name, needs: [] })
     .catch(() => undefined));
   if (!said) return undefined;

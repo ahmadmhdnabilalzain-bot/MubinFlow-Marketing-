@@ -22,7 +22,8 @@ async function passed(draft: MarketingSupportDrafter,
   e: MarketingSupportEntry) {
   const writer = e.escalatesTo ?? e.seat;
   const reader = writer === e.seat ? marketingSupportReader(e) : e.seat;
-  const base = { round: 2, matter: e.matter, topic: e.topic, lang: e.lang,
+  const base = { round: 2, client: e.client,
+    matter: e.matter, topic: e.topic, lang: e.lang,
     email: e.email, order: e.order, message: e.message, final: true };
   const d = await asked(draft, { ...base, seat: writer, from: e.seat,
     note: "The client still waits for management's decision. Answer only "
