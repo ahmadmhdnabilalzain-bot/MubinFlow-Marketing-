@@ -56,16 +56,8 @@ export const MarketingMeetingContributeInput = z.strictObject({
   used: MarketingUsedRows,
   client,
   meeting,
-<<<<<<< HEAD
-  text: marketingProse(MARKETING_MEETING_TEXT_CHARS),
-  ideas: z.array(said(1, MARKETING_MEETING_IDEA_CHARS)).optional(),
-||||||| merged common ancestors
-  text: marketingProse(MARKETING_MEETING_TEXT_CHARS),
-  ideas: z.array(text(1, MARKETING_MEETING_IDEA_CHARS)).optional(),
-=======
   text: marketingWhole(),
   ideas: z.array(marketingWhole()).optional(),
->>>>>>> origin/claude/w-fourth-join
 });
 export type MarketingMeetingContributeInput =
   z.infer<typeof MarketingMeetingContributeInput>;
@@ -73,13 +65,7 @@ export type MarketingMeetingContributeInput =
 /** One action the meeting agrees: a task for its owner. */
 export const MarketingMeetingAction = z.strictObject({
   owner: MarketingOwner,
-<<<<<<< HEAD
-  what: said(1, 300),
-||||||| merged common ancestors
-  what: text(1, 300),
-=======
   what: marketingWhole(),
->>>>>>> origin/claude/w-fourth-join
   due: IsoDate,
   ref: MarketingRef.optional(),
 });
@@ -88,13 +74,7 @@ export type MarketingMeetingAction = z.infer<typeof MarketingMeetingAction>;
 /** One attendee who disagreed, and why. */
 export const MarketingMeetingDissent = z.strictObject({
   attendee: MarketingAgentId,
-<<<<<<< HEAD
-  why: said(1, 300),
-||||||| merged common ancestors
-  why: text(1, 300),
-=======
   why: marketingWhole(),
->>>>>>> origin/claude/w-fourth-join
 });
 export type MarketingMeetingDissent =
   z.infer<typeof MarketingMeetingDissent>;
@@ -105,13 +85,7 @@ export const MarketingMeetingCloseInput = z.strictObject({
   used: MarketingUsedRows,
   client,
   meeting,
-<<<<<<< HEAD
-  decisions: z.array(said(1, 300)),
-||||||| merged common ancestors
-  decisions: z.array(text(1, 300)),
-=======
   decisions: z.array(marketingWhole()),
->>>>>>> origin/claude/w-fourth-join
   actions: z.array(MarketingMeetingAction),
   /** Not yet confirmed: another round opens and nothing is closed. */
   again: marketingWhole().optional(),
@@ -130,16 +104,8 @@ export type MarketingMeetingReadInput =
 export const MarketingMeetingContribution = z.strictObject({
   round: z.number().int().min(1),
   by: MarketingAgentId,
-<<<<<<< HEAD
-  text: marketingProse(MARKETING_MEETING_TEXT_CHARS),
-  ideas: z.array(said(1, MARKETING_MEETING_IDEA_CHARS)),
-||||||| merged common ancestors
-  text: marketingProse(MARKETING_MEETING_TEXT_CHARS),
-  ideas: z.array(text(1, MARKETING_MEETING_IDEA_CHARS)),
-=======
   text: marketingWhole(),
   ideas: z.array(marketingWhole()),
->>>>>>> origin/claude/w-fourth-join
   at: Timestamp,
 });
 export type MarketingMeetingContribution =
@@ -148,13 +114,7 @@ export type MarketingMeetingContribution =
 /** What the close left: the words, and the task of each action. */
 export const MarketingMeetingClosed = z.strictObject({
   at: Timestamp,
-<<<<<<< HEAD
-  decisions: z.array(said(1, 300)),
-||||||| merged common ancestors
-  decisions: z.array(text(1, 300)),
-=======
   decisions: z.array(marketingWhole()),
->>>>>>> origin/claude/w-fourth-join
   actions: z.array(MarketingMeetingAction.extend({
     task: MarketingId.optional() })),
   dissent: z.array(MarketingMeetingDissent),
@@ -165,13 +125,7 @@ export type MarketingMeetingClosed = z.infer<typeof MarketingMeetingClosed>;
  * the decisions or recorded dissent. */
 export const MarketingMeetingProposed = z.strictObject({
   at: Timestamp,
-<<<<<<< HEAD
-  decisions: z.array(said(1, 300)),
-||||||| merged common ancestors
-  decisions: z.array(text(1, 300)),
-=======
   decisions: z.array(marketingWhole()),
->>>>>>> origin/claude/w-fourth-join
   actions: z.array(MarketingMeetingAction),
 });
 export type MarketingMeetingProposed =

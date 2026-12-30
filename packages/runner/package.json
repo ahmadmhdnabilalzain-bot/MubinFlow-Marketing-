@@ -5,13 +5,8 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-<<<<<<< HEAD
-    "./kept-answer": "./src/kept-answer.ts"
-||||||| merged common ancestors
-    ".": "./src/index.ts"
-=======
+    "./kept-answer": "./src/kept-answer.ts",
     "./five-services": "./src/five-services.ts"
->>>>>>> origin/claude/w-fourth-join
   },
   "scripts": {
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",

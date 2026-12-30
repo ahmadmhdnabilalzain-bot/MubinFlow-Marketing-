@@ -929,14 +929,8 @@ export const MARKETING_LIFECYCLE = {
       },
     ],
     cadence: "monthly",
-<<<<<<< HEAD
     holds: "plan",
-    clientApproval: "always",
-||||||| merged common ancestors
-    clientApproval: "always",
-=======
     clientApproval: "none",
->>>>>>> origin/claude/w-fourth-join
     release: true,
     releasedBy: "agent",
     releaseSeat: "account-manager",
@@ -1188,14 +1182,8 @@ export const MARKETING_LIFECYCLE = {
     needsFields: ["people.approver"],
     notLive: true,
     cadence: "monthly",
-<<<<<<< HEAD
     holds: "plan",
-    clientApproval: "always",
-||||||| merged common ancestors
-    clientApproval: "always",
-=======
     clientApproval: "none",
->>>>>>> origin/claude/w-fourth-join
     release: true,
     releasedBy: "agent",
     releaseSeat: "account-manager",
@@ -1432,14 +1420,8 @@ export const MARKETING_LIFECYCLE = {
     ],
     needsFields: ["budget.mediaMonthly"],
     cadence: "monthly",
-<<<<<<< HEAD
     holds: "plan",
-    clientApproval: "always",
-||||||| merged common ancestors
-    clientApproval: "always",
-=======
     clientApproval: "none",
->>>>>>> origin/claude/w-fourth-join
     release: true,
     releasedBy: "agent",
     releaseSeat: "managing-director",

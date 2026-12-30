@@ -1,12 +1,6 @@
 export { serviceIds, storedServices } from "./services";
 export { createRunner, sessionFor, type RunnerConfig } from "./runner";
-<<<<<<< HEAD
-||||||| merged common ancestors
-export { quietWatch } from "./quiet";
-=======
-export { quietWatch } from "./quiet";
 export { longWatch, type LongRun } from "./long-run";
->>>>>>> origin/claude/w-fourth-join
 export { readAgentFile, type AgentFile } from "./definition";
 export { buildSystemPrompt, buildTaskMessage, asData } from "./prompt";
 export { sdkSession } from "./sdk-session";
