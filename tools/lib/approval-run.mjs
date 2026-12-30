@@ -3,6 +3,8 @@
 // that disagrees takes the document to the next senior seat; the final one
 // decides, and every decision is filed with its reasons. A seat is always
 // an agent (4qp); the model call is injected (`ask`).
+import { handInWhy } from './hand-in.mjs';
+import { atHome } from './talk-home.mjs';
 import { heldRow } from './held-row.mjs';
 import { asksClient, freshRead, roadLine } from './second-read.mjs';
 import { nextSeat, seatFor } from './approvals.mjs';
@@ -12,6 +14,8 @@ import { answered, answerOpen, finishTalks, handUp, heldTalks, judged,
   makerOf, actOn, openOf, raise, said, waiting, finishPiece, leftRuled }
   from './approval-talks.mjs';
 import { talkProblems } from './talks.mjs';
+import { meetHandedBack } from './approval-back.mjs';
+import { unsettled } from './talk-state.mjs';
 import { against, assertAgent, disagree, file, review }
   from './approval-review.mjs';
 import { askConsult, Unclear } from './approval-asks.mjs';
@@ -66,7 +70,8 @@ async function atSeat(run, seat) {
       return { up: escalate(run, seat, why) };
     }
     if (r.verdict === 'approve') {
-      file(run, { kind: 'approval', verdict: 'approve', ...base });
+      file(run, { kind: 'approval', verdict: 'approve', ...base,
+        ...(r.handed && { handed: r.handed }) });
       await passed(run, seat, said(base.reasons));
       return { signed: seat };
     }
@@ -104,10 +109,7 @@ async function afterHold(run, seat, opts) {
     reasons: why, root: opts.root, job: opts.job, ask: opts.secondRead });
   const end = (status, more) => ({ status, by: seat,
     records: run.records, ...more });
-  if (second) {
-    await finishTalks(run);
-    return end('held', { secondStop: true });
-  }
+  if (second) return secondStop(run, seat);
   if (choice.road === 'ask-client') {
     return end('ask-client', { why: asksClient(choice) });
   }
@@ -118,6 +120,45 @@ async function afterHold(run, seat, opts) {
   await remade(run, seat);
   run.consults = [];
   run.asked.clear();
+  return lastRead(run, seat);
+}
+
+const secondReadOf = (run) => run.talks.findLast((t) => t.channel
+  === 'second-read' && t.id.split(':')[1] === run.artifact);
+
+/** The second read ends in a stop, kept on its talk: how far it had got
+ * tells a later answer from the words already heard. */
+async function secondStop(run, seat) {
+  await finishTalks(run);
+  const t = secondReadOf(run);
+  if (t) t.readStopped = t.turns.length;
+  await run.save?.();
+  return { status: 'held', by: seat, records: run.records,
+    secondStop: true };
+}
+
+/** After a stop nothing is bought again: only an answer to its hold, filed
+ * on the talk, has the seat read once more. */
+async function readAgain(run, t) {
+  if (t.turns.slice(t.readStopped).some((x) => x.released)) {
+    return lastRead(run, t.asker);
+  }
+  return { status: 'held', by: t.asker, records: run.records,
+    secondStop: true };
+}
+
+/** A run that died on the road the second read picked goes on from there:
+ * the seats that returned the document are not asked again. */
+async function onRoad(run, t) {
+  if (t.state === 'open') {
+    await run.rework(run.artifact, [t.turns[0].text], t.asker);
+    await answerOpen(run, t);
+    await remade(run, t.asker);
+  }
+  return lastRead(run, t.asker);
+}
+
+async function lastRead(run, seat) {
   const r = await review(run, seat);
   if (r.stuck) return stuck(run, seat);
   const ok = r.verdict === 'approve';
@@ -127,8 +168,13 @@ async function afterHold(run, seat, opts) {
   file(run, { kind: ok ? 'approval' : 'return', seat,
     verdict: ok ? 'approve' : 'return', reasons: r.reasons ?? [],
     costUsd: r.costUsd ?? 0, consults: [] });
+  if (!ok) return secondStop(run, seat);
+  // the stop is over: a later piece gets the whole road again
+  const t = secondReadOf(run);
+  if (t) delete t.readStopped;
   await finishTalks(run);
-  return ok ? end('signed-off') : end('held', { secondStop: true });
+  await run.save?.();
+  return { status: 'signed-off', by: seat, records: run.records };
 }
 
 /** A talk left open by an earlier run is answered now by the seat it
@@ -158,6 +204,8 @@ export async function approve(opts) {
   const run = { artifact, matrix, ask, matter,
     agents: new Set(agents),
     rework: rework ?? (async () => {}), work: opts.work ?? (() => null),
+    // no maker here: a ruled piece waits for its maker to hand it in
+    handIn: !rework, files: opts.files,
     records: [], consults: [], asked: new Set(), closing: new Set(),
     stopOnReturn: opts.stopOnReturn === true,
     prior: opts.prior ?? (() => 0),
@@ -167,6 +215,7 @@ export async function approve(opts) {
     // where the talks' held rows are kept, where the caller has a place
     rows: opts.heldAt ?? { on: {} },
     open: (id) => run.talks.find((t) => t.id === id) };
+  if (opts.heldAt) atHome(run.talks, { ...opts.heldAt, job: opts.order });
   try {
     return await finished(run, opts, await climb(run, opts));
   } catch (e) {
@@ -199,15 +248,34 @@ async function talkHeld(run) {
 
 const heldBy = (run, by) => ({ status: 'held', by, records: run.records });
 
+/** The one row of each ruled piece the program cannot make: the maker, the
+ * ruling whole and the command that hands the new piece in, on the clock. */
+function handRows(run, opts) {
+  if (!run.handIn) return [];
+  const ruledOn = waiting(run).filter((t) => t.stands === false);
+  for (const t of ruledOn) {
+    if (run.records.some((x) => x.matter === t.id)) continue;
+    run.records.push(heldRow({ order: opts.order, matter: t.id,
+      seat: run.maker, at: run.now(), clock: true,
+      why: handInWhy(t, run.maker) }));
+  }
+  return ruledOn;
+}
+
 /** A ruled talk an earlier run left unfinished is taken up first, and
  * nothing else is bought until it is finished: the missing confirmation is
  * asked, then the maker acts. Where the run stops at a return it stops
  * here; else the talk holds the piece with its reason. */
 async function ruledBefore(run, opts) {
+  await meetHandedBack(run);
   const first = await talkHeld(run);
   if (first) return heldBy(run, first);
   const due = waiting(run);
   await actOnAll(run);
+  const owed = handRows(run, opts);
+  if (owed.length) return heldBy(run, run.maker);
+  // handed in: the same judge reads the new piece in this run
+  if (run.handIn && due.length) return undefined;
   const left = leftRuled(run);
   if (left) {
     const by = await talkHeld(run);
@@ -235,6 +303,7 @@ function withRow(run, opts, r) {
 /** Nothing is signed off while a talk on it is unfinished. */
 async function finished(run, opts, r) {
   const by = await talkHeld(run);
+  if (!by && handRows(run, opts).length) return heldBy(run, run.maker);
   const [left] = heldTalks(run.talks, run.artifact);
   const unread = against(run) > (run.read ?? 0);
   const signed = r.status === 'signed-off';
@@ -258,7 +327,13 @@ async function climb(run, opts) {
   const { artifact, matrix } = run;
   const back = await ruledBefore(run, opts);
   if (back) return back;
+  const road = secondReadOf(run);
+  if (road && road.readStopped === undefined && unsettled(road)) {
+    return onRoad(run, road);
+  }
   await takenUp(run);
+  const read = secondReadOf(run);
+  if (read?.readStopped !== undefined) return readAgain(run, read);
   let seat = seatFor(matrix, artifact);
   for (let hops = 0; seat !== null && hops < 8; hops++) {
     assertAgent(seat, run.agents);

@@ -8,7 +8,7 @@ import {
 } from "../../../server/data/search-form-write";
 import { appLine } from "../../../lib/app-lines";
 import { requireSeat } from "../../../server/seat";
-import { signupWorld } from "../../../server/signup";
+import { clientWorld } from "../../../server/signup";
 import { startPayment } from "../../checkout/[client]/actions";
 import { sendSearchForm } from "./actions";
 import { AREAS, GOALS, SECTORS, W, type Pair } from "./words";
@@ -49,7 +49,7 @@ export default async function SeoStart({ searchParams }:
   const order = asked && orders.includes(asked) ? asked : orders[0];
   const filed = order ? await filedSearchForm(seat, order) : null;
   const done = one(q["r"]) === "ok" || (filed?.ok && filed.value !== undefined);
-  const world = await signupWorld();
+  const world = await clientWorld();
   const payable = done && order && seat.client
     ? (await world.flow.payState(seat.client, order)).ok : false;
   const code = one(q["e"]);

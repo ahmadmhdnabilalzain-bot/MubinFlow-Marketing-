@@ -136,6 +136,7 @@ const ports = (): SearchPorts => ({
   approve: async (_s, seat): Promise<Approval> => ({ seat,
     verdict: "approved", at: "", notes: [] }),
   store: async () => undefined,
+    storeZip: async () => "zips/c1/stand-in.zip",
 });
 const rules = { seat: "performance-lead" };
 const paid = (brief = BRIEF): SearchOrder => {

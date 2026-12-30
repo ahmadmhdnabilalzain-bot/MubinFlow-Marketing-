@@ -3,6 +3,7 @@
 // from `nextStep` and the order file; a step is run by calling the
 // flow's `main` in this process (no shell, no copy of its logic). Paid
 // steps ask the order's spend rule. `dry: true` runs nothing at all.
+import { sweepHeld } from './held-sweep.mjs';
 import { withOutcome } from './run-outcome.mjs';
 import { releaseRow } from './talk-release.mjs';
 import { buildable, SITE_APPROVAL, SITE_APPROVED, readInSite,
@@ -14,17 +15,21 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { answerFrom } from './second-read.mjs';
 import { freshReadSeats } from './second-read-wiring.mjs';
-import { writeOrderFile } from './hand-edit.mjs';
+import { readOrderFile, writeOrderFile } from './hand-edit.mjs';
 import { withUsage } from './usage.mjs';
 import { stateOf } from './website-state.mjs';
 import { withOrderFile } from './sector-bar-door.mjs';
 import { allowance, BOUND, JUDGE, judgeStep, runBound }
   from './website-steps.mjs';
 import { takeClientActs, takeLockedPick } from './pick-lock.mjs';
+import { settleBuild } from './build-refusal.mjs';
 import { takeAdjustments } from './concept-adjust-bridge.mjs';
-import { takePictureAsks } from './picture-again.mjs';
+import { changeStep, meetChangeAsks } from './change-asks.mjs';
+import { changeRoundStep, finish } from './change-round.mjs';
+import { answerRound, ROUND_ROW } from './change-answer.mjs';
 import { isCardStep, runCardStep } from './card-steps.mjs';
 import { MATCH } from './build-match-key.mjs';
+export const CHANGE = 'change-round';
 import { buildMatchStep } from './build-match-step.mjs';
 import { returnCopy } from './contact-copy-road.mjs';
 import { BAR, barCompareStep } from './sector-bar-step.mjs';
@@ -82,13 +87,13 @@ function approvalNeed(order) {
 
 /** Where the order stands, with the documents the client's one approval
  * is due for, once all of them wait. */
-function standing(order) {
+function standing(order, file) {
   const { due, blocked } = siteApproval(order);
   // on our own site they are read in the finished site: nothing is due yet
   const documents = due.length > 0 && blocked.length === 0
     && !due.every((d) => readInSite(order, d.artifact))
     ? due.map((d) => `${d.artifact}=${d.version}`).join(',') : null;
-  return { ...stateOf(order), ...(documents ? { documents } : {}) };
+  return { ...stateOf(order, file), ...(documents ? { documents } : {}) };
 }
 
 /** What the step needs made, and before it every ruled document. */
@@ -153,19 +158,28 @@ export function websiteOrderPort(client, files, flow, dry = false,
   /** The client's agreed concept adjustments join the order through
    * `amend` (LEDGER 4rq); after the lock only the picked concept's. */
   const takeAdjusts = async (c, id) => {
-    if (picks?.changeAsks) {
-      takePictureAsks(files[id], await picks.changeAsks(c,
-        jobNumberOf(files[id], id)));
-    }
     if (!picks?.adjustments) return;
     const list = await picks.adjustments(c, jobNumberOf(files[id], id));
     const locked = readJson(files[id]).picks?.[0]?.pick ?? null;
     await takeAdjustments(files[id], list, locked);
   };
+  /** A change asked of the built site is met, or held. */
+  const takeChanges = async (c, id) => {
+    if (!picks?.changeAsks) return;
+    const job = jobNumberOf(files[id], id);
+    const rounds = await picks.changeAsks(c, job);
+    meetChangeAsks(files[id], job, rounds);
+    // a death between a round's close and the order file's is mended here
+    const cr = readJson(files[id]).changeRound;
+    if (cr && rounds?.some((r) => r.round === cr.round && r.done)) {
+      finish({ file: files[id] }, cr.round);
+    }
+  };
   /** The answer to a question the senior seat asked joins the order. */
   const takeWords = async (c, id) => {
     if (!picks?.words) return;
-    const order = readJson(files[id]);
+    // read as a writer reads: what is filed while we wait is kept
+    const order = readOrderFile(files[id]);
     if (answerFrom(order, await picks.words(c))) {
       writeOrderFile(files[id], order);
     }
@@ -175,8 +189,8 @@ export function websiteOrderPort(client, files, flow, dry = false,
   const takeActs = async (c, id) => {
     if (!picks?.acts || !readJson(files[id]).signed?.includes(
       'website-build')) return;
-    takeClientActs(files[id], await picks.acts(c,
-      jobNumberOf(files[id], id)));
+    const job = jobNumberOf(files[id], id);
+    takeClientActs(files[id], await picks.acts(c, job), job);
   };
   /** Where the domain stands goes back to the client's page. */
   const reportDomain = async (c, id) => {
@@ -185,24 +199,38 @@ export function websiteOrderPort(client, files, flow, dry = false,
   };
   const port = {
     orders: async () => Object.keys(files),
-    release: (c, id, said) => releaseRow(files[id],
-      jobNumberOf(files[id], id), said, makers.floorSeats),
+    release: (c, id, said) => (ROUND_ROW.test(said.matter)
+      && readJson(files[id]).changeRound
+      ? answerRound({ file: files[id], world: picks.world, client: c,
+        jobNumber: jobNumberOf(files[id], id) }, said)
+      : releaseRow(files[id], jobNumberOf(files[id], id), said,
+        makers.floorSeats)),
     state: async (c, id) => {
       // a ruling is met before the order goes on, wherever it stands
       if (!dry) reopenForRuling(files[id]);
       if (!dry) {
+        // every talk a dead run left open is found by this pass alone
+        sweepHeld(files[id], jobNumberOf(files[id], id));
         await clockHandOvers(files[id], jobNumberOf(files[id], id),
           makers['hand-overs']);
       }
       const waiting = await lockPick(c, id);
       await takeAdjusts(c, id);
+      if (!dry) await takeChanges(c, id);
       await takeWords(c, id);
       await takeActs(c, id);
+      // a refusal another build has answered in full is closed by any tick
+      if (readJson(files[id]).signed?.includes('website-build')) {
+        settleBuild(files[id], jobNumberOf(files[id], id));
+      }
       await watchLaunch({ file: files[id], deps: makers[LAUNCH],
         jobNumber: jobNumberOf(files[id], id) });
       await reportDomain(c, id);
-      return waiting ? { step: 'pick-lock', until: waiting }
-        : standing(readJson(files[id]));
+      const owed = readJson(files[id]).changeOwed;
+      const st = waiting ? { step: 'pick-lock', until: waiting }
+        : changeStep(readJson(files[id]))
+          ?? standing(readJson(files[id]), files[id]);
+      return owed ? { ...st, owed } : st;
     },
     maySpend: async (c, id, step) => allowance(readJson(files[id]), step),
     judge: async (c, id, step) => (dry
@@ -224,6 +252,12 @@ export function websiteOrderPort(client, files, flow, dry = false,
       if (isCardStep(readJson(files[id]), step)) {
         return runCardStep(step, { file: files[id], deps: makers[CARDS],
           jobNumber, flow });
+      }
+      if (step === 'change-round') {
+        return changeRoundStep({ file: files[id], jobNumber, client: c,
+          world: picks.world, flow,
+          maker: makers['website-build'], judge: makers[CHANGE],
+          pictures: { make: (s) => makers[s], judge: makers[JUDGE] } });
       }
       // the built pages against the approved picture (4qh)
       if (step === 'build-match') {
@@ -266,7 +300,8 @@ function barred(port, files) {
     root: process.env.MF_JOBS_ROOT },
   () => wrap(fn)(c, id, step));
   const told = (fn) => jobbed((c, id, step) => withOutcome(files[id],
-    () => fn(c, id, step), jobNumberOf(files[id], id)));
+    () => fn(c, id, step), jobNumberOf(files[id], id),
+    typeof step === 'string' ? step : undefined));
   return { ...port, state: wrap(port.state), judge: told(port.judge),
     run: told(port.run) };
 }

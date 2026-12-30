@@ -1,0 +1,13 @@
++0h open 3 {"seat":10,"repair":7,"answer":9,"second-read":1,"rule":3,"have":4,"lift":9} ["make done"]
++0.2h open 3 {"seat":10,"repair":7,"answer":9,"second-read":1,"rule":3,"have":4,"lift":15} []
++1.1h open 3 {"seat":10,"repair":7,"answer":9,"second-read":1,"rule":3,"have":4,"lift":21} []
++6.1h open 3 {"seat":10,"repair":7,"answer":9,"second-read":1,"rule":3,"have":4,"lift":27} []
++24h open 3 {"seat":10,"repair":7,"answer":9,"second-read":1,"rule":3,"have":4,"lift":27} []
++72h open 3 {"seat":10,"repair":7,"answer":9,"second-read":1,"rule":3,"have":4,"lift":27} []
++73h open 0 {"seat":11,"repair":10,"answer":12,"second-read":1,"rule":3,"have":4,"lift":27} []
++74h open 0 {"seat":11,"repair":10,"answer":12,"second-read":1,"rule":3,"have":4,"lift":27} []
++80h open 0 {"seat":11,"repair":10,"answer":12,"second-read":1,"rule":3,"have":4,"lift":27} []
++81h open 0 {"seat":11,"repair":10,"answer":12,"second-read":1,"rule":3,"have":4,"lift":27} ["deliver done"]
++82h open 0 {"seat":11,"repair":10,"answer":12,"second-read":1,"rule":3,"have":4,"lift":27} []
++100h open 0 {"seat":11,"repair":10,"answer":12,"second-read":1,"rule":3,"have":4,"lift":27} []
+delivered

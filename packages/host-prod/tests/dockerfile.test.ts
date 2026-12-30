@@ -2,7 +2,12 @@
 // the tools look for them: without them the website build's vitals gate
 // and the QA gate cannot run in production. The test reads the file; the
 // image is not built here.
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { existsSync, mkdtempSync, readdirSync, readFileSync,
+  writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 // @ts-expect-error plain module of the tools
 import { CHROMES } from "../../../tools/lib/build-machine.mjs";
@@ -117,6 +122,49 @@ describe("production start", () => {
   });
 });
 
+describe("production start and the jobs folder", () => {
+  const start = fileURLToPath(new URL("../deploy/start.sh",
+    import.meta.url));
+  // a stand-in `node` that says which jobs folder it was given
+  const run = (jobs: string) => {
+    const bin = mkdtempSync(path.join(tmpdir(), "start-"));
+    writeFileSync(path.join(bin, "node"),
+      '#!/bin/sh\necho "jobs=$MF_JOBS_ROOT"\n', { mode: 0o755 });
+    return spawnSync("sh", [start], { encoding: "utf8", env: {
+      PATH: `${bin}:${process.env["PATH"]}`, MF_JOBS_ROOT: jobs,
+      MARKETING_ZIPS_DIR: path.join(bin, "zips"),
+      MARKETING_BUILDS_DIR: path.join(bin, "builds") } });
+  };
+  it("makes the given folder and hands it to the host", () => {
+    const dir = path.join(mkdtempSync(path.join(tmpdir(), "jobs-")), "j");
+    const r = run(dir);
+    expect(r.status, r.stderr).toBe(0);
+    expect(r.stdout).toContain(`jobs=${dir}`);
+    expect(existsSync(dir)).toBe(true);
+  });
+  it("does not start on a folder it cannot make, and names it", () => {
+    const file = path.join(mkdtempSync(path.join(tmpdir(), "jobs-")), "f");
+    writeFileSync(file, "");
+    const r = run(path.join(file, "j"));
+    expect(r.status).not.toBe(0);
+    expect(r.stderr).toMatch(/MF_JOBS_ROOT.*not started/i);
+    expect(r.stdout).not.toContain("jobs=");
+  });
+  it("does not start on a relative folder, and says so", () => {
+    const r = run("jobs-here");
+    expect(r.status).not.toBe(0);
+    expect(r.stderr).toMatch(/MF_JOBS_ROOT.*absolute.*not started/i);
+    expect(r.stdout).not.toContain("jobs=");
+  });
+  it("defaults to a folder the image keeps on a disk", () => {
+    expect(readFileSync(start, "utf8"))
+      .toContain("${MF_JOBS_ROOT:=/var/lib/marketing/jobs}");
+    const image = readFileSync(new URL("../deploy/Dockerfile",
+      import.meta.url), "utf8");
+    expect(image).toMatch(/^VOLUME \[.*"\/var\/lib\/marketing\/jobs"/m);
+  });
+});
+
 describe("production Dockerfile, pinned and unprivileged", () => {
   const read = (f: string) => readFileSync(
     new URL(`../../../${f}`, import.meta.url), "utf8");
@@ -197,4 +245,29 @@ describe("GPU studio Dockerfile", () => {
       .filter((f) => !copied.includes(f));
     expect(missing).toEqual([]);
   });
+});
+
+describe("production start and the kept files", () => {
+  const start = fileURLToPath(new URL("../deploy/start.sh",
+    import.meta.url));
+  const run = (name: string, value: string) => {
+    const bin = mkdtempSync(path.join(tmpdir(), "start-"));
+    writeFileSync(path.join(bin, "node"),
+      `#!/bin/sh\necho "kept=$${name}"\n`, { mode: 0o755 });
+    return spawnSync("sh", [start], { encoding: "utf8", env: {
+      PATH: `${bin}:${process.env["PATH"]}`,
+      MF_JOBS_ROOT: path.join(bin, "jobs"),
+      MARKETING_ZIPS_DIR: path.join(bin, "zips"),
+      MARKETING_BUILDS_DIR: path.join(bin, "builds"), [name]: value } });
+  };
+  it.each(["MARKETING_ZIPS_DIR", "MARKETING_BUILDS_DIR"])(
+    "%s: handed on when absolute, refused when relative", (name) => {
+      const dir = path.join(mkdtempSync(path.join(tmpdir(), "kept-")), "k");
+      const ok = run(name, dir);
+      expect(ok.status, ok.stderr).toBe(0);
+      expect(ok.stdout).toContain(`kept=${dir}`);
+      const no = run(name, "kept-here");
+      expect(no.status).not.toBe(0);
+      expect(no.stderr).toMatch(new RegExp(`${name}.*absolute`));
+    });
 });

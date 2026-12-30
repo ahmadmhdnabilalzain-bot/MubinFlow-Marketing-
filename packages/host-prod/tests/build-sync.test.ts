@@ -8,6 +8,8 @@ import path from "node:path";
 const saved = vi.hoisted(() => [] as number[]);
 const docs = vi.hoisted(() => [] as object[]);
 vi.mock("@payroll/marketing/marketing", () => ({
+  marketingHeldOver: async () => true,
+  marketingStandingRow: async () => "stands",
   marketingSaveVersion: async (_e: unknown, _by: unknown,
     d: { envelope: { version: number } }) => {
     saved.push(d.envelope.version);
@@ -33,7 +35,8 @@ function world() {
       kv.set(p[0]!, p[1]!);
       return { rows: [] };
     } },
-    ports: { store: { list: async (_c: string, _k: string,
+    ports: { store: { get: async () => ({ ok: false, code: "not-found" }),
+      list: async (_c: string, _k: string,
       f: (d: object) => boolean) => ({ ok: true, records: docs.filter(
       (d) => f((d as { record: object }).record)) }) } } };
   const build = (n: number) => {

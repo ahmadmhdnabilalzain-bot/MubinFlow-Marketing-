@@ -3,6 +3,7 @@
 // post or ask a change (two rounds); approve or edit a video's script.
 // Each goes through the
 // seat's own client; the answer comes back to the same post.
+import { heard } from "../../../../server/heard";
 import { redirect } from "next/navigation";
 import { withoutBase } from "../../../../lib/base-path";
 import { actOn, chooseDirection } from "../../../../server/social-view";
@@ -28,13 +29,17 @@ export const approveScript = async (f: FormData) =>
   act(f, { kind: "script-approve" });
 export const editScript = async (f: FormData) =>
   act(f, { kind: "script-edit", text: text(f, "text") });
-export const commentMonthPiece = async (f: FormData) =>
-  act(f, { kind: "comment", text: text(f, "text") });
+export const commentMonthPiece = async (f: FormData) => {
+  await heard((await requireClientPerson()).client, "month",
+    text(f, "text"));
+  return act(f, { kind: "comment", text: text(f, "text") });
+};
 
 /** Picks one of the three campaign ideas, or says another. */
 export async function pickDirection(f: FormData) {
   const seat = await requireClientPerson();
   const order = text(f, "order");
+  await heard(seat.client, "direction", text(f, "text"));
   const r = await chooseDirection(seat, seat.client, order,
     text(f, "pick") || text(f, "text"));
   const u = new URL(`/client/month/${encodeURIComponent(order)}`,

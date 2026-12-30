@@ -9,6 +9,8 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import type { MarketingSeat } from "./approve";
+import { SILENT_EXIT } from "../../../tools/lib/claude-run.mjs";
+import { noAnswer } from "../../../tools/lib/seat-silence.mjs";
 
 export type SeatCall = { seat: string; model: string };
 export type SeatOptions = { repo: string; role: string; step: string;
@@ -50,8 +52,11 @@ Promise<void> {
     p.stdout.on("data", (d) => (out += d));
     p.stderr.on("data", (d) => (out += d));
     p.on("error", reject);
-    p.on("close", (c) => c === 0 ? resolve()
-      : reject(new Error(`seat exited ${c}: ${out.slice(-400)}`)));
+    p.on("close", (c) => {
+      if (c === 0) return resolve();
+      const why = `seat exited ${c}: ${out.slice(-400)}`;
+      reject(c === SILENT_EXIT ? noAnswer(why) : new Error(why));
+    });
   });
 }
 

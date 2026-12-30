@@ -1044,8 +1044,9 @@
   "files": [
    "org/services.json"
   ],
-  "due": "2026-12-26",
-  "added": "2026-12-24"
+  "due": "2027-01-15",
+  "added": "2026-12-24",
+  "redatedBy": "5ed"
  },
  {
   "id": "5bb",
@@ -1074,8 +1075,9 @@
    "org/owner-noes",
    "tools/check-owner-noes.mjs"
   ],
-  "due": "2026-12-26",
-  "added": "2026-12-24"
+  "due": "2027-01-15",
+  "added": "2026-12-24",
+  "redatedBy": "5ed"
  },
  {
   "id": "5bd",
@@ -1088,8 +1090,9 @@
   "files": [
    "tools/lib"
   ],
-  "due": "2026-12-26",
-  "added": "2026-12-24"
+  "due": "2027-01-15",
+  "added": "2026-12-24",
+  "redatedBy": "5ed"
  },
  {
   "id": "5be",
@@ -1117,8 +1120,9 @@
   "files": [
    "org/intake"
   ],
-  "due": "2026-12-26",
-  "added": "2026-12-24"
+  "due": "2027-01-15",
+  "added": "2026-12-24",
+  "redatedBy": "5ed"
  },
  {
   "id": "5bg",
@@ -1208,8 +1212,9 @@
    "tools/lib/action-gaps.mjs",
    "tools/model-ids.test.mjs"
   ],
-  "due": "2026-12-26",
-  "added": "2026-12-24"
+  "due": "2027-01-15",
+  "added": "2026-12-24",
+  "redatedBy": "5ed"
  },
  {
   "id": "5bo",
@@ -1327,8 +1332,9 @@
   "files": [
    "org/intake/website.json"
   ],
-  "due": "2026-12-26",
-  "added": "2026-12-24"
+  "due": "2027-01-15",
+  "added": "2026-12-24",
+  "redatedBy": "5ed"
  },
  {
   "id": "5bw",
@@ -1341,8 +1347,9 @@
   "files": [
    "packages/runner/src/tool-rules.ts"
   ],
-  "due": "2026-12-26",
-  "added": "2026-12-24"
+  "due": "2027-01-15",
+  "added": "2026-12-24",
+  "redatedBy": "5ed"
  },
  {
   "id": "5bx",
@@ -1370,8 +1377,9 @@
   "files": [
    "packages/runner/src/intake-agents.ts"
   ],
-  "due": "2026-12-26",
-  "added": "2026-12-24"
+  "due": "2027-01-15",
+  "added": "2026-12-24",
+  "redatedBy": "5ed"
  },
  {
   "id": "5bz",
@@ -1384,8 +1392,9 @@
   "files": [
    "packages/marketing/src/marketing/services/intake-chat.ts"
   ],
-  "due": "2026-12-26",
-  "added": "2026-12-24"
+  "due": "2027-01-15",
+  "added": "2026-12-24",
+  "redatedBy": "5ed"
  },
  {
   "id": "5ca",
@@ -1398,8 +1407,9 @@
   "files": [
    "org/prices.json"
   ],
-  "due": "2026-12-26",
-  "added": "2026-12-24"
+  "due": "2027-01-15",
+  "added": "2026-12-24",
+  "redatedBy": "5ed"
  },
  {
   "id": "5cb",
@@ -1577,8 +1587,9 @@
   "files": [
    "HANDOVER.md"
   ],
-  "due": "2026-12-27",
-  "added": "2026-12-25"
+  "due": "2027-01-15",
+  "added": "2026-12-25",
+  "redatedBy": "5ed"
  },
  {
   "id": "5dc",
@@ -1590,8 +1601,9 @@
   "files": [
    "HANDOVER.md"
   ],
-  "due": "2026-12-27",
-  "added": "2026-12-25"
+  "due": "2027-01-15",
+  "added": "2026-12-25",
+  "redatedBy": "5ed"
  },
  {
   "id": "5dd",
@@ -1603,61 +1615,9 @@
   "files": [
    "LEDGER.md"
   ],
-  "due": "2026-12-27",
-  "added": "2026-12-25"
- },
- {
-  "id": "5de",
-  "grade": "partial",
-  "unit": "w-org-23",
-  "plan": [
-   "The 23 agents everywhere, and the test over every file."
-  ],
-  "files": [
-   "tools/org-23.test.mjs",
-   "tools/find-gone.mjs"
-  ],
-  "due": "2026-12-27",
-  "added": "2026-12-25"
- },
- {
-  "id": "5di",
-  "grade": "partial",
-  "unit": "w-services",
-  "plan": [
-   "Only the five services left in the code, and the test for it."
-  ],
-  "files": [
-   "org/services.json"
-  ],
-  "due": "2026-12-27",
-  "added": "2026-12-25"
- },
- {
-  "id": "5dj",
-  "grade": "partial",
-  "unit": "w-services",
-  "plan": [
-   "The two packages at 12 and 24, everywhere they are read."
-  ],
-  "files": [
-   "org/packages.json"
-  ],
-  "due": "2026-12-27",
-  "added": "2026-12-25"
- },
- {
-  "id": "5dk",
-  "grade": "partial",
-  "unit": "w-services",
-  "plan": [
-   "The name, the platforms, a writer for each; no Pinterest."
-  ],
-  "files": [
-   "org/service-chats.json"
-  ],
-  "due": "2026-12-27",
-  "added": "2026-12-25"
+  "due": "2027-01-15",
+  "added": "2026-12-25",
+  "redatedBy": "5ed"
  },
  {
   "id": "5dy",
@@ -1669,8 +1629,9 @@
   "files": [
    "docs/verification/tool-guides-audit.md"
   ],
-  "due": "2026-12-27",
-  "added": "2026-12-25"
+  "due": "2027-01-15",
+  "added": "2026-12-25",
+  "redatedBy": "5ed"
  },
  {
   "id": "5ed",
@@ -1682,8 +1643,122 @@
   "files": [
    "HANDOVER.md"
   ],
-  "due": "2026-12-28",
-  "added": "2026-12-26"
+  "due": "2027-01-10",
+  "added": "2026-12-26",
+  "redatedBy": "5ek"
+ },
+ {
+  "id": "5eg",
+  "grade": "partial",
+  "unit": "lead",
+  "plan": [
+   "Merge and prove each of the five tasks; then confirm each to the owner."
+  ],
+  "files": [
+   "docs/owner-orders.md"
+  ],
+  "due": "2027-01-10",
+  "added": "2026-12-27",
+  "redatedBy": "5ek"
+ },
+ {
+  "id": "5em",
+  "grade": "partial",
+  "unit": "lead",
+  "plan": [
+   "Workers prepare the fourth merge, task 4 and the clean-up beside the",
+   "proof of step 2; each goes to main in its order with its own proof."
+  ],
+  "files": [
+   "HANDOVER.md"
+  ],
+  "due": "2027-01-01",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "5el",
+  "grade": "partial",
+  "unit": "lead",
+  "plan": [
+   "The lead proves step 2 on the joined version, merges it, proves main,",
+   "then reports and waits for their word on what follows."
+  ],
+  "files": [
+   "HANDOVER.md"
+  ],
+  "due": "2027-01-01",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "5ek",
+  "grade": "partial",
+  "unit": "lead",
+  "plan": [
+   "The next account finishes step 2 from the saved state, then the",
+   "fourth merge, task 4 and the clean-up, each on their word."
+  ],
+  "files": [
+   "HANDOVER.md"
+  ],
+  "due": "2027-01-10",
+  "added": "2026-12-27",
+  "redatedBy": "5ek"
+ },
+ {
+  "id": "5ej",
+  "grade": "partial",
+  "unit": "lead",
+  "plan": [
+   "Step 2 proven on main; then the deep hand-over; then stop."
+  ],
+  "files": [
+   "HANDOVER.md"
+  ],
+  "due": "2027-01-10",
+  "added": "2026-12-27",
+  "redatedBy": "5ek"
+ },
+ {
+  "id": "5ei",
+  "grade": "partial",
+  "unit": "w-site-live",
+  "plan": [
+   "The zip goes to every client; then the guide in it is also a PDF."
+  ],
+  "files": [
+   "packages/marketing/src/marketing/services/zip-guide.ts"
+  ],
+  "due": "2027-01-10",
+  "added": "2026-12-27",
+  "redatedBy": "5ek"
+ },
+ {
+  "id": "5eh",
+  "grade": "partial",
+  "unit": "lead",
+  "plan": [
+   "Close each running worker after its last report; open no new one."
+  ],
+  "files": [
+   "HANDOVER.md"
+  ],
+  "due": "2027-01-10",
+  "added": "2026-12-27",
+  "redatedBy": "5ek"
+ },
+ {
+  "id": "5ef",
+  "grade": "partial",
+  "unit": "lead",
+  "plan": [
+   "Close the named points, join, prove, merge step 2 to main; then stop."
+  ],
+  "files": [
+   "docs/owner-orders.md"
+  ],
+  "due": "2027-01-10",
+  "added": "2026-12-26",
+  "redatedBy": "5ek"
  },
  {
   "id": "5ee",
@@ -1695,8 +1770,9 @@
   "files": [
    "docs/owner-orders.md"
   ],
-  "due": "2026-12-28",
-  "added": "2026-12-26"
+  "due": "2027-01-10",
+  "added": "2026-12-26",
+  "redatedBy": "5ek"
  },
  {
   "id": "5eb",
@@ -1708,8 +1784,9 @@
   "files": [
    "HANDOVER.md"
   ],
-  "due": "2026-12-28",
-  "added": "2026-12-26"
+  "due": "2027-01-10",
+  "added": "2026-12-26",
+  "redatedBy": "5ek"
  },
  {
   "id": "5ea",
@@ -1721,8 +1798,9 @@
   "files": [
    "docs/owner-orders.md"
   ],
-  "due": "2026-12-28",
-  "added": "2026-12-26"
+  "due": "2027-01-10",
+  "added": "2026-12-26",
+  "redatedBy": "5ek"
  },
  {
   "id": "5dz",
@@ -1734,8 +1812,9 @@
   "files": [
    "docs/owner-orders.md"
   ],
-  "due": "2026-12-27",
-  "added": "2026-12-25"
+  "due": "2027-01-15",
+  "added": "2026-12-25",
+  "redatedBy": "5ed"
  },
  {
   "id": "5dx",
@@ -1747,8 +1826,9 @@
   "files": [
    "docs/owner-orders.md"
   ],
-  "due": "2026-12-27",
-  "added": "2026-12-25"
+  "due": "2027-01-15",
+  "added": "2026-12-25",
+  "redatedBy": "5ed"
  },
  {
   "id": "5dw",
@@ -1761,8 +1841,9 @@
   "files": [
    "tools/pay-first.test.mjs"
   ],
-  "due": "2026-12-27",
-  "added": "2026-12-25"
+  "due": "2027-01-15",
+  "added": "2026-12-25",
+  "redatedBy": "5ed"
  },
  {
   "id": "5dv",
@@ -1775,8 +1856,9 @@
   "files": [
    "docs/briefs/w-client-references.md"
   ],
-  "due": "2026-12-27",
-  "added": "2026-12-25"
+  "due": "2027-01-15",
+  "added": "2026-12-25",
+  "redatedBy": "5ed"
  },
  {
   "id": "5du",
@@ -1788,8 +1870,9 @@
   "files": [
    "docs/briefs/w-role-duties.md"
   ],
-  "due": "2026-12-27",
-  "added": "2026-12-25"
+  "due": "2027-01-15",
+  "added": "2026-12-25",
+  "redatedBy": "5ed"
  },
  {
   "id": "5dt",
@@ -1801,8 +1884,9 @@
   "files": [
    "docs/briefs/w-old-pool-cut.md"
   ],
-  "due": "2026-12-27",
-  "added": "2026-12-25"
+  "due": "2027-01-15",
+  "added": "2026-12-25",
+  "redatedBy": "5ed"
  },
  {
   "id": "5ds",
@@ -1814,8 +1898,9 @@
   "files": [
    "docs/owner-orders.md"
   ],
-  "due": "2026-12-27",
-  "added": "2026-12-25"
+  "due": "2027-01-15",
+  "added": "2026-12-25",
+  "redatedBy": "5ed"
  },
  {
   "id": "5dr",
@@ -1827,8 +1912,9 @@
   "files": [
    "docs/briefs/w-old-ways.md"
   ],
-  "due": "2026-12-27",
-  "added": "2026-12-25"
+  "due": "2027-01-15",
+  "added": "2026-12-25",
+  "redatedBy": "5ed"
  },
  {
   "id": "5dq",
@@ -1842,8 +1928,9 @@
   "files": [
    "docs/briefs/w-intake-study.md"
   ],
-  "due": "2026-12-27",
-  "added": "2026-12-25"
+  "due": "2027-01-15",
+  "added": "2026-12-25",
+  "redatedBy": "5ed"
  },
  {
   "id": "5dp",
@@ -1856,8 +1943,9 @@
   "files": [
    "docs/briefs/w-full-talks.md"
   ],
-  "due": "2026-12-27",
-  "added": "2026-12-25"
+  "due": "2027-01-15",
+  "added": "2026-12-25",
+  "redatedBy": "5ed"
  },
  {
   "id": "5do",
@@ -1870,8 +1958,9 @@
   "files": [
    "docs/briefs/w-clean-up.md"
   ],
-  "due": "2026-12-27",
-  "added": "2026-12-25"
+  "due": "2027-01-15",
+  "added": "2026-12-25",
+  "redatedBy": "5ed"
  },
  {
   "id": "5dn",
@@ -1884,8 +1973,9 @@
   "files": [
    "LEDGER.md"
   ],
-  "due": "2026-12-27",
-  "added": "2026-12-25"
+  "due": "2027-01-15",
+  "added": "2026-12-25",
+  "redatedBy": "5ed"
  },
  {
   "id": "5dm",
@@ -1898,8 +1988,9 @@
   "files": [
    "org/sector-bar.json"
   ],
-  "due": "2026-12-27",
-  "added": "2026-12-25"
+  "due": "2027-01-15",
+  "added": "2026-12-25",
+  "redatedBy": "5ed"
  },
  {
   "id": "5dl",
@@ -1911,21 +2002,9 @@
   "files": [
    "org/lifecycle/production.json"
   ],
-  "due": "2026-12-27",
-  "added": "2026-12-25"
- },
- {
-  "id": "5dh",
-  "grade": "partial",
-  "unit": "w-org-23",
-  "plan": [
-   "The two agents on Opus, and a test that holds the eight by name."
-  ],
-  "files": [
-   "org/runtime.json"
-  ],
-  "due": "2026-12-27",
-  "added": "2026-12-25"
+  "due": "2027-01-15",
+  "added": "2026-12-25",
+  "redatedBy": "5ed"
  },
  {
   "id": "5dg",
@@ -1937,8 +2016,9 @@
   "files": [
    "org/agent-talks.json"
   ],
-  "due": "2026-12-27",
-  "added": "2026-12-25"
+  "due": "2027-01-10",
+  "added": "2026-12-25",
+  "redatedBy": "5ek"
  },
  {
   "id": "5df",
@@ -1950,8 +2030,9 @@
   "files": [
    "org/agent-talks.json"
   ],
-  "due": "2026-12-27",
-  "added": "2026-12-25"
+  "due": "2027-01-10",
+  "added": "2026-12-25",
+  "redatedBy": "5ek"
  },
  {
   "id": "5da",
@@ -2008,8 +2089,9 @@
   "files": [
    "docs/briefs/w-clean-up.md"
   ],
-  "due": "2026-12-26",
-  "added": "2026-12-24"
+  "due": "2027-01-15",
+  "added": "2026-12-24",
+  "redatedBy": "5ed"
  },
  {
   "id": "5cw",
@@ -2022,8 +2104,9 @@
   "files": [
    "docs/briefs/w-open-talk.md"
   ],
-  "due": "2026-12-26",
-  "added": "2026-12-24"
+  "due": "2027-01-15",
+  "added": "2026-12-24",
+  "redatedBy": "5ed"
  },
  {
   "id": "5cv",

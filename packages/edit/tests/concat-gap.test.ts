@@ -36,7 +36,7 @@ const noisy = p("noisy.mp4");
 run(["-f", "lavfi", "-i", "color=c=gray:s=320x180:r=25:d=6",
   "-f", "lavfi", "-i", "aevalsrc=0.4*sin(2*PI*(220+60*sin(2*PI*3*t))*t)"
   + "*(0.6+0.4*sin(2*PI*4*t))*gte(mod(t\\,2)\\,1):s=48000:d=6",
-  "-f", "lavfi", "-i", "anoisesrc=d=6:c=white:a=0.05:r=48000",
+  "-f", "lavfi", "-i", "anoisesrc=d=6:c=white:a=0.05:r=48000:s=3",
   "-filter_complex", "[1][2]amix=inputs=2:normalize=0[a]",
 "-map", "0:v", "-map", "[a]", "-c:v", "libx264", "-pix_fmt", "yuv420p",
 "-c:a", "aac", noisy]);

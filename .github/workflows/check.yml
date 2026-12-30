@@ -77,14 +77,33 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        leg: [1, 2, 3, 4, 5, 6, 7, 8]
+        leg: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
       - uses: ./.github/actions/checks-setup
       - run: npm run pool
-      - run: node tools/test-leg.mjs ${{ matrix.leg }}/8
+      - run: node tools/test-leg.mjs ${{ matrix.leg }}/14
+        if: ${{ !cancelled() }}
+  # the kill walks, one file at a time on a machine of their own
+  kill-walks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        # the one number of kill legs: add here when a leg nears 30 min
+        walk: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/checks-setup
+      - run: npm run pool
+      - run: >-
+          node tools/test-leg.mjs
+          ${{ matrix.walk }}/${{ strategy.job-total }} --kills
         if: ${{ !cancelled() }}
   check-parts:
     runs-on: ubuntu-latest
@@ -184,7 +203,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16,
+          17, 18, 19, 20]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -216,7 +236,7 @@ jobs:
       - id: python
         if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         run: |
-          units=$(node tools/package-suites.mjs ${{ matrix.shard }}/15 --list)
+          units=$(node tools/package-suites.mjs ${{ matrix.shard }}/20 --list)
           case "$units" in *marketing-image-score*)
             echo "needed=yes" >> "$GITHUB_OUTPUT" ;;
           esac
@@ -238,7 +258,7 @@ jobs:
         timeout-minutes: 22
         run: >-
           node tools/tmp.mjs node tools/package-suites.mjs
-          ${{ matrix.shard }}/15
+          ${{ matrix.shard }}/20
   studio-tests:
     # the rendered studio suites run on the real media; a media or
     # browser gap fails here, it is never a skip
@@ -313,14 +333,15 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium webkit
       - run: node tools/device-run.mjs
-  # every journey, sharded by vitest so that none can be left out
+  # every journey, sharded by vitest so that none can be left out; the
+  # shards are even by measured time (tests/journeys/sequencer.ts)
   journeys:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4]
+        shard: [1, 2, 3, 4, 5, 6]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -329,7 +350,8 @@ jobs:
       - run: npm run pool
       - run: >-
           node tools/tmp.mjs npx vitest run -c vitest.journeys.config.ts
-          --shard=${{ matrix.shard }}/4 --reporter=default --reporter=json
+          --shard=${{ matrix.shard }}/6 --reporter=default --reporter=json
+          --reporter=./tests/journeys/at-once.ts
           --outputFile=.check/journeys.json
       - name: Every skipped journey test, with its reason
         if: ${{ !cancelled() }}

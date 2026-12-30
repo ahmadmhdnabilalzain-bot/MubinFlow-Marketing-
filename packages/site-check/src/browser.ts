@@ -6,6 +6,7 @@ import { chromium, type Browser, type BrowserContext, type Page }
 import { findChromium, lock, startDoor, watch, type Door }
   from "@payroll/marketing-site-look";
 import { makeGuard } from "../../site-look/src/guard";
+import { launchQuiet } from "../../site-look/src/quiet-build.mjs";
 import { CheckFailed, CheckRefused, type SiteCheckOptions }
   from "./types";
 
@@ -32,7 +33,7 @@ export async function lockedBrowser(o: SiteCheckOptions): Promise<Locked> {
     await door.close();
     throw new CheckFailed("no Chromium was found on this machine");
   }
-  const browser = await chromium.launch({ executablePath: exe,
+  const browser = await launchQuiet(chromium, { executablePath: exe,
     args: lock(door.address) }).catch(async (e) => {
     await door.close();
     throw e;

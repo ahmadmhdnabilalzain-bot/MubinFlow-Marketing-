@@ -23,6 +23,7 @@ const ports: SearchPorts = {
   approve: async (_s, seat) => ({ seat, verdict: "approved", at: "",
     notes: [] }),
   store: async () => undefined,
+    storeZip: async () => "zips/c1/stand-in.zip",
   seen: async (_o, work) => ({ brief: "b", client: "c", work }) };
 
 async function rig() {
@@ -70,6 +71,20 @@ describe("the preview", () => {
     expect((await searchViewOf(r.records, "c1", "S9", "en")).found)
       .toBe(false);
   });
+  it("shows the filed monthly report, to its own client only",
+    async () => {
+      const r = await rig();
+      const before = await searchViewOf(r.records, "c1", "S1", "en");
+      expect(before).not.toHaveProperty("report");
+      const o = (await get(r))!;
+      o.report = { text: "Month one.\n\nFigures.",
+        madeAt: "2027-01-20T08:00:00Z" };
+      await r.records.put("search-order", "c1/S1", o);
+      expect(await searchViewOf(r.records, "c1", "S1", "ar"))
+        .toMatchObject({ report: "Month one.\n\nFigures." });
+      expect(await searchViewOf(r.records, "c2", "S1", "en"))
+        .toEqual({ found: false });
+    });
   it("an order not yet shown shows no items", async () => {
     const r = await rig();
     const o = (await get(r))!;

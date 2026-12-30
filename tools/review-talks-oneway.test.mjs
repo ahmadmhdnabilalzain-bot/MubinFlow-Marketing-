@@ -11,7 +11,7 @@ import { generate } from "./lib/gen-loop.mjs";
 import { config, fakeModel, job } from "./lib/gen-loop-testkit.mjs";
 import { openGate } from "./lib/pre-make.mjs";
 import { unnamedProblem } from "./lib/call-name.mjs";
-import { had, ruled } from "./lib/had-testkit.mjs";
+import { had, ruled, ruleFolder, lifting } from './lib/had-testkit.mjs';
 import { upSeats } from "./lib/judge-talk.mjs";
 import { withUsage } from "./lib/usage.mjs";
 import { mendRound } from "./lib/rule-reader.mjs";
@@ -39,7 +39,9 @@ async function make(confirm, rule = () => STOP, log = []) {
   log);
   const run = generate(job({ kind: "picture", madeBy: "gateway",
     premakeConfig: openGate() }), { config: config(false), model,
-    part: { save: (p) => { part = structuredClone(p); }, done: () => {} },
+    part: { save: (p) => { part = structuredClone(p); },
+      done: () => {}, job: 'J-test',
+      rows: fs.mkdtempSync(path.join(os.tmpdir(), 'oneway-')) },
     render: async () => { renders.push(1); return { content: "made",
       model: "m", files: [{ name: "x.png", bytes: Buffer.from("x") }] }; } });
   return { run, renders, log, saved: () => part };
@@ -92,6 +94,8 @@ const out = (n) => `reply ${n}\n\`\`\`outcomes\n{"outcomes":[{"index":0,`
   + '"status":"applied","reason":"shortened"}]}\n```';
 const ADJ = [{ what: "shorter", where: "all", rule: "support/bar" }];
 
+const chatDir = () => fs.mkdtempSync(path.join(os.tmpdir(), "chat-"));
+
 /** A chat with the hold lifted; `reads` are the reviewer's verdicts. */
 async function chat(reads) {
   const log = { said: [], asks: [], rec: [] };
@@ -115,7 +119,8 @@ async function chat(reads) {
   };
   const s = chatSession(inner, { services: ["support"], ask,
     config: config(false), onRecord: (x) => log.rec.push(x) });
-  await withUsage({ job: "J", step: "chat", role: "account-manager" },
+  await withUsage({ job: "J", step: "chat", role: "account-manager",
+    dir: chatDir(), message: "m1" },
     () => s.run({ first: "hello", model: "x",
       emit: (e) => log.said.push(e.text) }));
   return { log, runs: n };
@@ -160,6 +165,7 @@ test("A: a single ask is confirmed the same way", async () => {
   };
   const rec = [];
   const r = await chatAsk(ask, { services: ["support"], ask,
+    usage: { dir: chatDir() },
     config: config(false), onRecord: (x) => rec.push(x) })({ task: "q" });
   assert.equal(r.text, "answer 2");
   assert.equal(rec[0].talks[0].state, "confirmed");
@@ -174,6 +180,7 @@ const talksIn = (f) => JSON.parse(fs.readFileSync(f, "utf8")).talks;
 const TOOK = '{"takes": true, "words": "I will mend it."}';
 const up = async (_, c) => {
   if (c.task.startsWith("The manager ruled")) return TOOK;
+  if (lifting(c.task)) return lifting(c.task);
   return c.task.startsWith("Rule on") ? STOP : had("I have it");
 };
 
@@ -262,7 +269,8 @@ test("G: once the judge confirms the change, a new fault is heard",
   });
 
 /** One chat ask on a job folder; `verdict` reads the changed answer. */
-async function filedAsk(dir, { adj, verdict, answers }) {
+async function filedAsk(dir, { adj, verdict, answers,
+  task = "same question" }) {
   const rec = [];
   const seen = [];
   let n = 0;
@@ -276,9 +284,10 @@ async function filedAsk(dir, { adj, verdict, answers }) {
     } else n += 1;
     return { text, model: a.model };
   };
-  await withUsage({ job: "INT-t", dir }, () => chatAsk(ask, { ask,
+  await withUsage({ job: "INT-t", dir, message: "m1" },
+    () => chatAsk(ask, { ask,
     services: ["support"], config: config(false),
-    onRecord: (x) => rec.push(x) })({ task: "same question" }));
+    onRecord: (x) => rec.push(x) })({ task }));
   return { rec: rec[0], seen };
 }
 
@@ -287,9 +296,12 @@ test("a rerun of a chat keeps the open talk on its record", async (t) => {
   const lost = () => { throw new Error("run died"); };
   await assert.rejects(filedAsk(dir, { adj: ADJ, verdict: lost,
     answers: ["one", "two"] }), /run died/);
-  const again = await filedAsk(dir, { adj: [], verdict: lost,
-    answers: ["three"] });
-  assert.deepEqual(again.rec.talks.map((x) => x.state), ["answered"]);
+  // no new review points, and still nothing goes out past the open talk
+  await assert.rejects(filedAsk(dir, { adj: [], verdict: lost,
+    answers: ["three"] }), /run died/);
+  const sent = await filedAsk(dir, { adj: [], verdict: () => yes,
+    answers: ["four"] });
+  assert.deepEqual(sent.rec.talks.map((x) => x.state), ["confirmed"]);
 });
 
 test("a changed reply is read though an earlier one was confirmed",
@@ -297,8 +309,9 @@ test("a changed reply is read though an earlier one was confirmed",
     const dir = path.dirname(tmp(t));
     await filedAsk(dir, { adj: ADJ, verdict: () => yes,
       answers: ["one", "two"] });
+    // the same request again is the delivered reply, so: new material
     const next = await filedAsk(dir, { adj: ADJ, verdict: () => yes,
-      answers: ["one", "another"] });
+      answers: ["one", "another"], task: "the question, with a new fact" });
     assert.equal(next.seen.length, 1);
     assert.deepEqual(next.rec.talks.map((x) => x.state),
       ["confirmed", "confirmed"]);
@@ -312,7 +325,7 @@ test("a new rule round keeps an open talk and lets the reader end it",
       askedAt: "2026-12-20T08:00:00.000Z", turns: [{ by:
         "quality-reviewer", kind: "ask", text: "a mark",
       at: "2026-12-20T08:00:00.000Z" }] };
-    const out = await mendRound({ role: "copywriter",
+    const out = await mendRound({ ...ruleFolder(), role: "copywriter",
       sections: [{ id: "s/rules", sha: "x", listed: ["a.md"], files: [{
         path: "a.md", sha: "y", lines: 1, text: "Rule A." }] }],
       ask: async (q) => ({ model: "claude-opus-5-6", text:

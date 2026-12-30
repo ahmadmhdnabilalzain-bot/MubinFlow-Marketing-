@@ -94,3 +94,24 @@ describe("after a ruling", () => {
       expect(next.asked).toHaveLength(1);
     });
 });
+
+describe("a \"stands\" given after \"does not stand\"", () => {
+  it.each([[false, false], [true, true]])(
+    "is put to the manager as a take-back (%s)", async (back, stands) => {
+      let rulings = 0, noes = 0;
+      const asked: string[] = [];
+      const talks: MarketingTalk[] = [];
+      const x = seats({
+        rule: async () => ({ stands: (rulings += 1) > 1,
+          words: rulings > 1 ? "It stands." : "Cut it." }),
+        have: async (who) => who === START.to && (noes += 1) === 1
+          ? { confirmed: false, words: "Which line?" }
+          : { confirmed: true, words: `${who} has it.` },
+        takeBack: async (_t, q) => { asked.push(q);
+          return `{"takeBack": ${back}, "words": "Said."}`; } });
+      const t = await run(talks, x.s);
+      expect(asked).toHaveLength(1);
+      expect(asked[0]).toContain("Cut it.");
+      expect(t).toMatchObject({ state: "confirmed", stands });
+    });
+});

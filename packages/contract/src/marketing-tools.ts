@@ -162,6 +162,9 @@ export const MarketingArtifactSubmitInput = z.strictObject({
     body: z.record(z.string(), z.unknown()),
   }),
   as: SubmitAs,
+  /** Only for a part of a post the client sent back: why their words
+   * are not about your part. The version on file then stands. */
+  unchanged: z.string().trim().min(1).optional(),
 }).superRefine(checkSubmit);
 export type MarketingArtifactSubmitInput =
   z.infer<typeof MarketingArtifactSubmitInput>;
@@ -236,6 +239,9 @@ export const MarketingSignoffDecideInput = z.strictObject({
   /** On a return: of each earlier reason of the signer's own, whether
    * it is settled. A pass says all of them are. */
   closes: z.array(MarketingPointClose).optional(),
+  /** Of a version made after the client sent one back: whether their
+   * change is made. A pass of such a version says true. */
+  changeMade: z.boolean().optional(),
 }).superRefine((v, ctx) => {
   if (v.decision === "return" && v.openItems.length === 0) {
     fail(ctx, ["openItems"], "a return lists at least one open item");
@@ -400,7 +406,8 @@ export const MARKETING_TOOLS = {
       + "task waits. Never in place of a review, sign-off or release." },
   consult_answer: { input: MarketingConsultAnswerInput,
     description: "Answer a colleague's consult; only the colleague "
-      + "asked may. A ruling adds stands: true or false." },
+      + "asked may. A ruling adds stands: true or false; "
+      + "the take-back question, takeBack: true or false." },
   talk_close: { input: MarketingTalkCloseInput,
     description: "End your talk: settled, or ask again." },
   talk_read: { input: MarketingTalkReadInput,
@@ -464,7 +471,9 @@ export const MARKETING_TOOLS = {
     description: "Answer an alarm about a client's figures with an "
       + "action or a reason, in plain words. Only the account manager "
       + "may; the operations manager may for an alarm that was sent up "
-      + "to them." },
+      + "to them. A row that shows a drafted reply is answered with "
+      + "`reply`: send-draft with that draft's print, do-not-send, "
+      + "own-reply, or change. Without it nothing is sent." },
   learning_note: { input: MarketingLearningNoteInput,
     description: "Have the learning note of a week written from the "
       + "72-hour judgements of its posts: findings that rest on named "

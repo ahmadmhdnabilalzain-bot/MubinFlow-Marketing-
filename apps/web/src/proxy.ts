@@ -55,13 +55,14 @@ const plain = (status: number, body: string, id: string) =>
     "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
     "Cache-Control": "private, no-store", "x-request-id": id } });
 
-/** With a cookie whose session may have died, the page is told which
- * chat was asked for; a caller's own header never passes. */
+/** With a cookie whose session may have died, or cannot be read, the
+ * page is told which of the client's paths was asked for; a caller's
+ * own header never passes. */
 function passBack(req: NextRequest, headers: Headers) {
   headers.delete("x-mf-back");
   const { pathname, search } = req.nextUrl;
   if (req.method === "GET" && req.cookies.has("mf_session")
-    && /^\/client\/(chat|job\/)/.test(pathname)) {
+    && /^\/client(\/|$)/.test(pathname)) {
     headers.set("x-mf-back", `${pathname}${search}`);
   }
 }

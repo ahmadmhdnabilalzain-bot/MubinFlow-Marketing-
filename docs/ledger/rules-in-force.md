@@ -2874,3 +2874,21 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
 - 5ec: old paused work stays shut.
 - 5ed: only steps 1 and 2 have workers until the owner says otherwise.
 - 5ee: the clean-up covers all files, code lines and spent branches.
+- 5ef: nothing new is started in step 2.
+- 5eg: nothing is added until each of the five tasks is confirmed to them.
+- 5eh: no new sub-session is opened until the owner says so.
+- 5ei: every website client gets the files and a PDF guide that covers every
+  common host, whatever host they name; we connect nothing.
+- 5ej: the lead finishes step 2 fully, starts nothing after it, then writes a
+  deep, detailed hand-over and stops.
+- 5ek: results and state are saved in the repository, step 2 stays open, and the
+  next account goes on from the hand-over.
+- 5el: step 2 goes on from the newest saved state; no new sub-session is opened,
+  and what follows step 2 waits for their word.
+- 5em: finished and checked sub-sessions are archived; as many workers as the
+  work needs are opened; all five tasks are finished one after the other, each
+  with its proof, without waiting for a new word in between. Then, about 08:00
+  UTC, on sub-sessions from before the five tasks: "if it contradicts with the
+  stuff that we are doing ... definitely no changes in the plan. We have to
+  finish step 2 now, then task 3, 4, 5, whatever is pending." It confirms 5ec:
+  that older work is not used.

@@ -39,7 +39,7 @@ describe("Gemini refuses Arabic", () => {
       expect(e).toMatchObject({ ok: false, code: "invalid-input" });
       expect(e.message).toContain("Arabic");
       const g: any = await a.generate({ http: bad, references: [],
-          planId: "plan-call-1" } as any,
+          planId: "plan-call-1", work: "piece" } as any,
         req, sheet);
       expect(g).toMatchObject({ ok: false, code: "invalid-input" });
       expect(g.message).toContain("Arabic");

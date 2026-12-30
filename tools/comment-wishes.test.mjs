@@ -7,9 +7,11 @@ import { bookFromFolder, briefWith, confirmFact, keepReading, liveFacts,
   liveWishes, readBook, removeLine, wishContext }
   from './lib/client-wishes.mjs';
 import { lessonContext } from './lib/lesson-context.mjs';
+import { readComment } from './lib/comment-reading.mjs';
 import { judgeWishes, refuseByWishes, wishFaults }
   from './lib/wish-checks.mjs';
 import { memory } from './lib/comment-kit.mjs';
+import { openRows } from './lib/held-rows.mjs';
 
 const META = { words: 'raw words', at: '2026-12-22T10:00:00Z',
   piece: 'p1', order: 'o1', service: 'social' };
@@ -107,7 +109,23 @@ test('the judge refuses a numbered breach and an empty answer', async () => {
   assert.match(found[0], /dancing key/);
   const none = await judgeWishes({ ask: ask('no idea'), wishes,
     piece: piece('x') });
-  assert.match(none[0], /not shown unchecked/);
+  assert.equal(none, undefined);
+});
+
+test('an empty answer: the piece is not shown, one row names it', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'wish-none-'));
+  const order = path.join(dir, 'order.json');
+  fs.writeFileSync(order, JSON.stringify({ jobNumber: 'J-1' }));
+  let shown;
+  await assert.rejects(async () => {
+    shown = await refuseByWishes({ ask: ask('no idea'),
+      wishes: [{ say: 'Nothing silly.' }], piece: piece('x'),
+      file: path.join(dir, 'people', 'wishes.json'), job: 'J-1', of: 'p1' });
+  });
+  // no list of breaches came back, so nothing may call the piece clear
+  assert.equal(shown, undefined);
+  assert.deepEqual(openRows(order, 'J-1').map((r) => [r.matter, r.seat,
+    r.to]), [['wish-judge/p1', 'creative-director', 'account-manager']]);
 });
 
 test('the judge is not paid for a piece code refuses', async () => {
@@ -131,4 +149,13 @@ test('a website order reads the open lessons of its service', () => {
   const line = lessonContext(root, 'website');
   assert.match(line, /\["Do often\.","Do once\."\]/);
   assert.equal(lessonContext(root, 'logo'), '');
+});
+
+test('a reader answer that says nothing is no reading', async () => {
+  for (const text of ['{}', '{"error":"I cannot"}',
+    '{"changes_piece":"false"}', '{"changes_piece":"no","wishes":"x"}']) {
+    await assert.rejects(readComment({ ask: ask(text), model: 'm',
+      comment: 'No more puns, please.', piece: {}, told: {} }),
+    /gave no answer/, text);
+  }
 });

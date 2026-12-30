@@ -6,6 +6,10 @@
 // (pieces/<client>/<order>/), so the client's screen can show them.
 // The parts live beside this file: context, draw, keep, judge, vet,
 // making, changes, senior and client (social-order-*.mjs).
+import { createHash } from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import { isFilm } from './social-film.mjs';
 import { withUsage } from './usage.mjs';
 import { REAL } from './social-film.mjs';
 import { pictureOrStandIn } from './social-pictures.mjs';
@@ -23,6 +27,7 @@ import { judgingDoors } from './social-order-judge.mjs';
 import { vettingDoors } from './social-order-vet.mjs';
 import { makingDoors } from './social-order-making.mjs';
 import { changeDoors } from './social-order-changes.mjs';
+import { heldMake, heldVideo, unlessLost } from './social-held.mjs';
 import { seniorSeam } from './social-order-senior.mjs';
 import { clientSeams } from './social-order-client.mjs';
 import { claimFolders } from './social-folder-owner.mjs';
@@ -84,21 +89,50 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   Object.assign(k, vettingDoors(k));
   Object.assign(k, makingDoors(k));
   Object.assign(k, changeDoors(k));
-  const { jobOf, script, writeMonth, next, forPiece } = k;
+  const { jobOf, script, writeMonth, next, forPiece, late } = k;
   // every seam runs as this order's job: a paid call anywhere inside
   // names the job's folder, service and order without being told
   const asJob = (seams) => Object.fromEntries(Object.entries(seams)
     .map(([name, f]) => [name, async (c, o, ...a) => {
       claimFolders(jobsRoot, jobOf(o), c, o);
-      return withUsage({ job: jobOf(o), order: o, service: 'social-content',
-        root: jobsRoot, spend }, () => f(c, o, ...a));
+      const run = () => withUsage({ job: jobOf(o), order: o,
+        service: 'social-content', root: jobsRoot, spend },
+      () => f(c, o, ...a));
+      if (name === 'makeSet' || name === 'makePlan') {
+        return heldMake(k.dir(c, o), jobOf(o), run);
+      }
+      if (name === 'makeNext') return unlessLost(k.dir(c, o), jobOf(o), run);
+      if (name === 'makeVideo') return heldVideo(k.dir(c, o), jobOf(o), run);
+      // a change whose comment cannot be read yet waits under its row
+      return name === 'revise' ? unlessLost(k.dir(c, o), jobOf(o), () =>
+        run().catch((e) => {
+          if (e.unread !== 'comment-sort') throw e;
+          return { held: [e.held] };
+        }), (held) => ({ held })) : run();
     }]));
+  const kept = clientSeams(k);
   return asJob(ofItsPiece({
     ...script,
     ...nextSeam(writeMonth, next, forPiece),
+    // a file of the order by its bytes, for the films door
+    fileSha: async (c, o, name) => {
+      const at = path.join(k.dir(c, o), path.basename(name));
+      try {
+        return createHash('sha256')
+          .update(fs.readFileSync(at)).digest('hex');
+      } catch (e) {
+        // missing: nobody let it go, so it waits
+        if (e.code === 'ENOENT') return undefined;
+        throw e;
+      }
+    },
     // the order form's door for a client's own file (pu-file-door)
     attachFile: (c, o, file) => attachFile(base, c, o, file),
     ...seniorSeam(k),
-    ...clientSeams(k),
+    ...kept,
+    // one made again (4ra): a picture its maker never delivered has no
+    // art to draw over, so it is asked of the maker afresh
+    remake: (c, o, p) => (p.standIn && !isFilm(p) ? late(c, o, p)
+      : kept.remake(c, o, p)),
   }, forPiece));
 }

@@ -24,19 +24,21 @@ const ticks = async (r: ReturnType<typeof rig>, from: number, n: number) => {
 };
 
 describe("a click cap that cannot be read", () => {
+  const unusable = async () => ({ aed: 9999, why: "x" });
   it.each([
-    ["throws", async () => { throw new Error("no answer"); }],
-    ["is above the daily budget", async () => ({ aed: 9999, why: "x" })],
-  ])("%s: asked twice, then the order waits", async (_n, bid) => {
+    // silence is no try: the clock asks (at once, 10 min, 1 h, 6 h)
+    ["throws", async () => { throw new Error("no answer"); }, 4],
+    ["is above the daily budget", unusable, 2],
+  ])("%s: the order waits", async (_n, bid, times) => {
     const { r, asked } = world(bid);
     await r.pay();
     await ticks(r, 0, 10);
-    expect(asked).toHaveBeenCalledTimes(2);
+    expect(asked).toHaveBeenCalledTimes(times);
     expect((await queuedMessages(r.e.records, C))
       .some((m) => m.key.includes("gave-up/"))).toBe(true);
   });
   it("is asked again when the client has since answered", async () => {
-    const { r, asked } = world(async () => { throw new Error("no"); });
+    const { r, asked } = world(unusable);
     let answered = "1";
     (r.e.ports as { clientAnswered?: unknown }).clientAnswered =
       async () => answered;

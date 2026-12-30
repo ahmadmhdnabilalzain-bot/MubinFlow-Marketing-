@@ -4,6 +4,7 @@
 // and only its pass confirms. Three rewrites not passed go up to the
 // lowest manager above both, whose ruling both act on. No ad reaches the
 // client while its talk is not confirmed.
+import { marketingSpoken } from "@payroll/contract";
 import { marketingRuling } from "@payroll/contract/ruling";
 import {
   marketingSaid, marketingSeenText,
@@ -11,15 +12,15 @@ import {
   marketingTalkConfirm,
   marketingTalkEvent,
   marketingTalkHanded, marketingTalkOpen, marketingTalkUp,
-  marketingTalkWaits, type MarketingTalk,
+  marketingTalkSides, marketingTalkWaits, type MarketingTalk,
 } from "@payroll/engine/marketing";
-import { marketingTalkReleased, marketingJobSeen,
-  marketingTalksHeldTold }
+import { marketingTalkReleased, marketingTalkWoken, marketingJobSeen,
+  marketingTalksHeldTold, marketingTalkRowsDone }
   from "@payroll/marketing/marketing";
 import {
   GATE, readCreative, type PanelRead, type Read,
 } from "./ads-preflight";
-import { ownWords } from "./own-words";
+import { firstAsk } from "./first-ask";
 import type { AdsCreative, AdsPlan } from "./ads-ports";
 import type { CreativeMaker } from "./ads-preview";
 import type { JobEnv } from "./jobs";
@@ -29,13 +30,19 @@ const READER = "quality-reviewer", WRITER = "copywriter";
 /** A turn holds 600; a longer one is told as cut. */
 export type AdsTalks = { creatives: AdsCreative[];
   talks: MarketingTalk[];
+  /** First readings still unanswered, by talk id. */
+  asking?: Record<string, MarketingTalk>;
   /** The rulings the ads are already redone to: talk#number. */
   redone?: string[];
   /** The ads each seat has been shown (core). */
   shown: string[] };
 export type AdsTalkRun = { env: Pick<JobEnv, "host" | "records">; key: string;
   client: string; order: string; plan: AdsPlan; write: CreativeMaker;
-  read: PanelRead; now: () => string; form: AdsFilled };
+  read: PanelRead; now: () => string; form: AdsFilled;
+  takeBack?: AdsTakeBack | undefined };
+/** The manager's raw reply to the take-back question. */
+export type AdsTakeBack = (role: string, question: string,
+  material: string) => Promise<unknown>;
 /** What the client typed in the order's ads form, question by answer. */
 export type AdsFilled = (order: string) => Promise<object | undefined>;
 
@@ -89,9 +96,17 @@ async function settle(o: AdsTalkRun, state: AdsTalks, i: number,
     const at = o.now();
     if (t.ruler !== undefined) await ruled(o, state, i, n, save);
     else if (t.state === "open") {
-      const c = await rewrite(o, state.creatives[n]!, noteOf(t));
+      const { talk, got: c } = await marketingTalkAsk(t, t.to,
+        () => rewrite(o, state.creatives[n]!, noteOf(t)), () => true,
+        o.now, async (x) => {
+          state.talks[i] = x;
+          await save();
+        });
+      if (c === null) {
+        throw new Error(`talk ${t.id} is held: the writer gave no new ad`);
+      }
       state.creatives[n] = c;
-      state.talks[i] = moved(marketingTalkHanded(t,
+      state.talks[i] = moved(marketingTalkHanded(talk,
         `the ad was rewritten: ${said(c)}`, at));
     } else {
       const asked = await marketingTalkAsk(t, t.asker, async () => {
@@ -146,6 +161,9 @@ async function ruled(o: AdsTalkRun, state: AdsTalks, i: number,
       `${marketingSeenText(seen!)}\nThe talk:\n${history(x)}`);
       return { stands: got.clear, words: got.words };
     }),
+    ...(o.takeBack ? { takeBack: marketingRuling(async (x: MarketingTalk,
+      q: string) => o.takeBack!(x.ruler!, q,
+      `The talk:\n${history(x)}`)) } : {}),
     have: async (who, x) => {
       const ruling = `${x.id}#${x.turns!.filter((y) =>
         y.kind === "ruling").length}`;
@@ -171,7 +189,7 @@ async function ruled(o: AdsTalkRun, state: AdsTalks, i: number,
     await save();
   });
   if (next.state !== "confirmed") {
-    const who = marketingTalkWaits(next)[0]!;
+    const who = marketingTalkSides(next)[0]!;
     throw new Error(`talk ${t.id} is not confirmed: ${who} has not accepted `
       + `the ruling: ${next.turns!.filter((x) => x.by === who).at(-1)?.text}`);
   }
@@ -197,8 +215,19 @@ export async function talkedAds(o: AdsTalkRun,
     const id = `${o.order}/ad/${c.id}`.slice(-120);
     let i = state.talks.findIndex((t) => t.id === id);
     if (i < 0) {
-      const first = await ownWords(() => readCreative(o.read, c),
-        (x) => open(x).length ? openWords(x) : "none", "the reader of the ad");
+      const first = await firstAsk({ store: o.env.host.ports.store,
+        client: o.client, order: o.order, id: `${id}/first`.slice(-120),
+        channel: "ad-reading", reader: READER, writer: WRITER,
+        shelf: "ads", what: "An ad", now: o.now, kept: state.asking?.[id],
+        keep: async (t) => {
+          const { [id]: _, ...rest } = state.asking ?? {};
+          state.asking = t ? { ...rest, [id]: t } : rest;
+          await save();
+        } }, () => readCreative(o.read, c),
+      // every point is read, and in words: a wordless clear is no pass
+      (x) => !open(x).length ? x.readings.every((y) =>
+        y.verdict !== "failed" && marketingSpoken(y.why))
+        : openWords(x) !== "");
       if (!open(first).length) continue;
       const talk = marketingTalkOpen({ id, client: o.client,
         channel: "ad-reading", opener: READER, to: WRITER,
@@ -210,12 +239,18 @@ export async function talkedAds(o: AdsTalkRun,
     }
     state.talks[i] = await marketingTalkReleased(
       o.env.host.ports.store, o.client, state.talks[i]!);
+    // a seat that fell silent is asked again at its slot
+    state.talks[i] = await marketingTalkWoken(o.env.host.ports.store,
+      o.client, state.talks[i]!, o.now());
     await save();
     await settle(o, state, i, n, save).catch(async (e: Error) => {
       await marketingTalksHeldTold(o.env.host.ports.store, o.client,
-        [state.talks[i]!], `order ${o.order}, one ad`, o.now(), "ads");
+        [state.talks[i]!], `order ${o.order}, one ad`, o.now(), "ads",
+        o.order);
       throw e;
     });
+    await marketingTalkRowsDone(o.env.host.ports.store, o.client,
+      [state.talks[i]!], o.now());
   }
   return state;
 }

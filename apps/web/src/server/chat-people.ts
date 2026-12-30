@@ -7,6 +7,7 @@ import { createIntakeReader, sdkSee } from "@payroll/marketing-intake-reader";
 import {
   runnerAdjustAgent, runnerConceptAgent, runnerIntakeSeats,
   runnerSceneAgent, runnerScopeAgent, runnerIntakeLooker,
+  runnerConsentReader,
   chatSession, doorSession, sdkSession,
 } from "@payroll/marketing-runner";
 import { claudeAsk } from "../../../../tools/lib/claude-ask.mjs";
@@ -39,6 +40,7 @@ export function runnerChatPeople(
     console.error(JSON.stringify({ event: "intake-safe-road", ...n }));
   } };
   return { ...seats, watch, looker: runnerIntakeLooker(cfg, seats.stats),
+    second: runnerSecondSeatOf(root, seats.stats),
     reader: createIntakeReader({ see: sdkSee() }).reader };
 }
 
@@ -49,12 +51,14 @@ const POOLS: [RegExp, string][] = [[/^logo/, "logo-and-identity"],
 
 /** The two seats of a document's fact sheet (4zq). */
 export const runnerSheetAsk: SheetAsk = async ({ role, system, task,
-  service: from }) => {
+  service: from, work }) => {
   const service = POOLS.find(([re]) => re.test(from ?? ""))?.[1]
     ?? "website";
-  return withUsage({ role, step: "fact-sheet", service }, () => claudeAsk({
-    work: 'client-brief',
-    model: modelOfAgent(role), system, task }));
+  // a question is named as one, so that a no is never kept as work
+  const asked = { model: modelOfAgent(role), system, task };
+  return withUsage({ role, step: "fact-sheet", service }, () => work
+    ? claudeAsk({ work, ...asked })
+    : claudeAsk({ channel: "document-sheet", ...asked }));
 };
 
 /** The account manager as the adjustment chat's agent. */
@@ -92,4 +96,14 @@ export function runnerConceptAgentOf(
     doorSession(sdkSession(), { estimateUsd: 0.12,
       actions: CONCEPT })),
     limits: CHAT_LIMITS });
+}
+
+/** The second seat of a client's consent: the words alone, read cold. */
+export function runnerSecondSeatOf(
+  root = path.resolve(process.cwd(), "..", ".."),
+  stats?: Parameters<typeof runnerConsentReader>[1]) {
+  // it never speaks to the client, so it is on no chat loop
+  return runnerConsentReader({ root, session: doorSession(sdkSession(),
+    { estimateUsd: 0.12, actions: ACTIONS }), limits: CHAT_LIMITS },
+  stats);
 }

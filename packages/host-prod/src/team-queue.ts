@@ -3,7 +3,9 @@
 // `senior-queue-work`, so a job that writes its matter again never
 // writes over who has it. Taking and finishing are one compare-and-set
 // each: of two people at once, one gets it and the other is told.
-import type { ServiceRecords } from "@payroll/marketing-worker-service";
+import {
+  CLOSES_ITSELF, type ServiceRecords,
+} from "@payroll/marketing-worker-service";
 
 export const TEAM_QUEUE = "senior-queue";
 export const TEAM_WORK = "senior-queue-work";
@@ -12,7 +14,13 @@ export const NOTE_MAX = 500;
 /** A matter as a job filed it. */
 export type QueueSource = { client: string; order?: string;
   piece?: string; seat?: string; kind: string; status?: string;
-  reasons?: string[]; at: string };
+  reasons?: string[]; at: string;
+  /** A film nobody watched: the asking, its version and its file. */
+  version?: number; file?: string;
+  /** A social order's film: `order` is the content order. */
+  film?: { name: string; sha: string };
+  /** Turned down: it waits for a new film and takes no answer. */
+  turned?: boolean };
 export type Person = { id: string; name: string; owner?: boolean };
 export type WorkEntry = { at: string; by: string; name: string;
   act: "taken" | "given-back" | "done"; note?: string };
@@ -25,16 +33,37 @@ export type QueueItem = { id: string; client: string;
   at: string; reasons: string[];
   state: "open" | "taken" | "done" | "released";
   takenBy: Stamp | null; done: (Stamp & { note: string }) | null;
-  log: WorkEntry[] };
+  log: WorkEntry[];
+  /** Answered by watching it, never by marking it done. */
+  film: QueueFilm | null;
+  /** A film turned down, waiting for the new one. */
+  turned: boolean;
+  closesItself: boolean };
+export type QueueFilm =
+  | { action: string; version: number; file: string }
+  | { order: string; piece: string; name: string; sha: string };
 
 export type ActCode = "not-found" | "taken" | "done" | "note-needed"
-  | "note-long" | "changed";
+  | "note-long" | "changed" | "watch-it" | "closes-itself"
+  | "answer-row";
 export type Act = { ok: true } | { ok: false; code: ActCode };
 
 /** What was done on this filing of the matter. A later filing under
  * the same key starts untaken and keeps the history. */
 const current = (w: Work | undefined, of: string): Work =>
   w?.of === of ? w : { of, log: w?.log ?? [] };
+
+const FILM = "film-unwatched";
+/** A row of an alarm: it leaves by itself once the row is answered. */
+const ROWS = ["row-waits", "reply-waits", "tried-three-times"];
+function filmOf(s: QueueSource): QueueFilm | null {
+  if (s.kind !== FILM || !s.piece || s.turned) return null;
+  if (s.film && s.order) {
+    return { order: s.order, piece: s.piece, ...s.film };
+  }
+  return s.version && s.file
+    ? { action: s.piece, version: s.version, file: s.file } : null;
+}
 
 function itemOf(id: string, s: QueueSource, kept?: Work): QueueItem {
   const w = current(kept, s.at);
@@ -44,7 +73,8 @@ function itemOf(id: string, s: QueueSource, kept?: Work): QueueItem {
   return { id, client: s.client, order: s.order ?? null,
     piece: s.piece ?? null, kind: s.kind, at: s.at,
     reasons: s.reasons ?? [], state, takenBy: w.takenBy ?? null,
-    done: w.done ?? null, log: w.log };
+    done: w.done ?? null, log: w.log, film: filmOf(s),
+    turned: s.turned === true, closesItself: CLOSES_ITSELF.has(s.kind) };
 }
 
 /** Every matter, the longest waiting first. */
@@ -114,9 +144,36 @@ export async function finishItem(records: ServiceRecords, id: string,
   const said = note.trim();
   if (!said) return { ok: false, code: "note-needed" };
   if (said.length > NOTE_MAX) return { ok: false, code: "note-long" };
+  const src = await records.get<QueueSource>(TEAM_QUEUE, id);
+  if (src?.kind === FILM) return { ok: false, code: "watch-it" };
+  if (src && CLOSES_ITSELF.has(src.kind)) {
+    return { ok: false, code: "closes-itself" };
+  }
+  // done here would leave its alarm open and told to nobody again
+  if (src && ROWS.includes(src.kind)) {
+    return { ok: false, code: "answer-row" };
+  }
   return act(records, id, (w) => others(w, who) ? "taken"
     : { ...w, done: { ...stamp(who, at), note: said },
       log: [...w.log, entry(who, at, "done", said)] }, seen);
+}
+
+/** Closes a matter its own answer has settled. */
+export async function releaseItem(records: ServiceRecords, id: string) {
+  const src = await records.get<QueueSource>(TEAM_QUEUE, id);
+  if (src?.status === "open") {
+    await records.put(TEAM_QUEUE, id, { ...src, status: "released" });
+  }
+}
+
+/** Says on an open matter what was found, for whoever reads it next. */
+export async function sayOnItem(records: ServiceRecords, id: string,
+  reason: string) {
+  const src = await records.get<QueueSource>(TEAM_QUEUE, id);
+  if (src) {
+    await records.put(TEAM_QUEUE, id,
+      { ...src, turned: true, reasons: [reason] });
+  }
 }
 
 export type PieceFacts = { kind: string; platform: string; day: string;

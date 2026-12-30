@@ -47,8 +47,7 @@ export default async function ClientHome() {
   const r = await readApi<Home>(homeOf, seat);
   if (!r.ok) return <Refusal code={r.code} message={r.message} />;
   const { waiting, targets } = r.value;
-  const open = r.value.openQuestions > 0
-    ? await answerable(seat, r.value.openQuestions) : 0;
+  const open = await answerable(seat, r.value.openQuestions);
   const done = r.value.setup.done;
   const n = (x: number) => count(locale, x);
   const first = r.value.firstName;

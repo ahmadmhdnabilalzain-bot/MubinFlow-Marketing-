@@ -4,10 +4,17 @@ import { MARKETING_CAMPAIGN_DOCUMENTS } from "@payroll/contract";
 import { marketingSlotKindOf } from "@payroll/engine/marketing";
 import type { MarketingStoreOps } from "../ports";
 import { marketingKeyedId } from "./common";
+import { marketingKeptAll } from "./talks-read";
 
 /** Where a piece's work came from: a client's request, a slot of a
  * released calendar, or a campaign of a released paid plan. */
 export type MarketingPieceOrigin = "request" | "slot" | "campaign";
+
+/** The one spelling of a calendar slot's key: with hyphens, as its
+ * documents and piece are filed. A calendar writes underscores, and so do
+ * actions already stored, so every reader passes through here too. */
+export const marketingSlotKey = (id: string): string =>
+  id.replace(/_/g, "-");
 
 /** The id of the piece's record: a request's own id; for a slot the id
  * made from the client and the slot's key; for a campaign the same with
@@ -17,7 +24,7 @@ export function marketingPieceIdOf(client: string, key: string,
   if (origin === "request") return key;
   return origin === "campaign"
     ? marketingKeyedId("piece", client, "campaign", key)
-    : marketingKeyedId("piece", client, key);
+    : marketingKeyedId("piece", client, marketingSlotKey(key));
 }
 
 /** The origin of the work on `artifact` for `key`: a request when the
@@ -43,10 +50,11 @@ export async function marketingPieceIdFor(ops: MarketingStoreOps,
  * content calendar of the client, or null when none names it. */
 export async function marketingSlotKindIn(ops: MarketingStoreOps,
   client: string, key: string): Promise<"video" | "picture" | null> {
-  const l = await ops.list(client, "document", (d) =>
+  const l = await marketingKeptAll(ops, client, "document", (d) =>
     d.envelope.artifact === "content-calendar"
     && d.envelope.status === "released");
-  if (!l.ok) return null;
+  // a wrong kind would name another piece: the step stops
+  if (l.is === "unread") throw new Error(l.why);
   for (const r of l.records) {
     const k = marketingSlotKindOf(r.record.body, key);
     if (k !== null) return k;

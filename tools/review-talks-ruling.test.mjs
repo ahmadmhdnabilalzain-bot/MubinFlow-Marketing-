@@ -6,12 +6,13 @@ import { test } from 'node:test';
 import { judgeTalk, ruledStop } from './lib/judge-talk.mjs';
 import { mediaTalk, reviewTalkFault } from './lib/media-talk.mjs';
 import { pageTalk } from './lib/page-review-talk.mjs';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, ruled, jobTalks } from './lib/had-testkit.mjs';
 
 test('a ruling to stop is not undone by judging again', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rev-ruling-'));
   const a = { out: path.join(dir, 'r.md'), job: 'INT-r', step: 's',
-    role: 'creative-director', maker: 'film-editor', media: ['a.png'] };
+    role: 'creative-director', maker: 'film-editor', media: ['a.png'],
+    piece: 'item-1' };
   const say = async (_agent, { task }) => (task.includes('"stands"')
     ? ruled('It goes to our team.', false) : had('I have it.'));
   const run = (returned) => mediaTalk({ a, returned, say,
@@ -32,7 +33,8 @@ test('a changed take meets the ruling once the asker says so', async () => {
   const media = path.join(dir, 'a.png');
   fs.writeFileSync(media, 'take one');
   const a = { out: path.join(dir, 'r.md'), job: 'INT-r', step: 's',
-    role: 'creative-director', maker: 'film-editor', media: [media] };
+    role: 'creative-director', maker: 'film-editor', media: [media],
+    piece: 'item-1' };
   let accepts = false;
   const say = async (_agent, { task }) => {
     if (task.includes('"stands"')) return ruled('Show the shopfront.', false);
@@ -42,7 +44,8 @@ test('a changed take meets the ruling once the asker says so', async () => {
     return had('I have it.');
   };
   const run = () => mediaTalk({ a, returned: true, say,
-    text: 'Judged.\nVerdict: returned' });
+    text: 'Judged.\nFindings: {"findings":[{"finding":"Tight.",'
+      + '"kind":"crop"}]}\nVerdict: returned' });
   let got;
   for (let i = 0; i < 6 && !got?.line.includes(' stopped'); i += 1) {
     got = await run();
@@ -64,7 +67,8 @@ async function ruledMedia(t, onYes = () => {}) {
   const media = path.join(dir, 'a.png');
   fs.writeFileSync(media, 'take one');
   const a = { out: path.join(dir, 'r.md'), job: 'INT-r', step: 's',
-    role: 'creative-director', maker: 'film-editor', media: [media] };
+    role: 'creative-director', maker: 'film-editor', media: [media],
+    piece: 'item-1' };
   const file = path.join(dir, 'INT-r-s.talks.json');
   const say = async (_agent, { task }) => {
     if (task.includes('"stands"')) return ruled('Show the shop.', false);
@@ -87,7 +91,8 @@ test('a no on the changed take holds the ruling for good', async (t) => {
   const media = path.join(dir, 'a.png');
   fs.writeFileSync(media, 'take one');
   const a = { out: path.join(dir, 'r.md'), job: 'INT-r', step: 's',
-    role: 'creative-director', maker: 'film-editor', media: [media] };
+    role: 'creative-director', maker: 'film-editor', media: [media],
+    piece: 'item-1' };
   let looks = 0;
   const say = async (_agent, { task }) => {
     if (task.includes('"stands"')) return ruled('Show the shop.', false);
@@ -118,7 +123,8 @@ test('the whole ruling stands in the review for the maker', async (t) => {
   const media = path.join(dir, 'a.png');
   fs.writeFileSync(media, 'take one');
   const a = { out: path.join(dir, 'r.md'), job: 'INT-r', step: 's',
-    role: 'creative-director', maker: 'film-editor', media: [media] };
+    role: 'creative-director', maker: 'film-editor', media: [media],
+    piece: 'item-1' };
   const text = `First line of the review.\n${'A note.\n'.repeat(9)
   }Verdict: returned`;
   const asked = [];
@@ -148,7 +154,8 @@ test('a held ruling: the step refuses, the account manager has a row',
     const order = path.join(dir, 'order.json');
     fs.writeFileSync(order, '{"approvals":[]}');
     const a = { out: path.join(dir, 'r.md'), job: 'INT-r', step: 's', order,
-      role: 'creative-director', maker: 'film-editor', media: [media] };
+      role: 'creative-director', maker: 'film-editor', media: [media],
+    piece: 'item-1' };
     const say = async (_agent, { task }) => (task.includes('"stands"')
       ? ruled('Show the shop.', false) : had('I have it.'));
     let got;
@@ -170,7 +177,8 @@ test('the maker gets the whole ruling once and writes the next ask',
     const media = path.join(dir, 'a.png');
     fs.writeFileSync(media, 'take one');
     const a = { out: path.join(dir, 'r.md'), job: 'INT-r', step: 's',
-      role: 'creative-director', maker: 'film-editor', media: [media] };
+      role: 'creative-director', maker: 'film-editor', media: [media],
+    piece: 'item-1' };
     const made = [];
     const channels = new Set();
     const say = async (agent, { task, channel }) => {
@@ -220,9 +228,10 @@ test('a run that dies on an accepted take still closes it', async (t) => {
 });
 
 test('no judged channel opens a new talk over a ruling to stop', async () => {
-  const talks = [];
+  const talks = jobTalks();
   // as upSeats gives them with no rework: the ruling is held
   const up = { act: async () => null,
+    material: () => 'the draft',
     rule: async () => ruled('It goes to our team.', false),
     have: async () => had('I have it.') };
   const run = (settled) => judgeTalk(talks, { base: 'INT-r/module/x',
@@ -258,7 +267,7 @@ test('a page talk files no words under a seat that did not say them',
     assert.deepEqual(said.map((x) => x.text),
       ['the first screen', 'The first screen is still weak.']);
     assert.ok(talk.turns.some((x) => x.kind === 'event'
-      && /^New \[build sha256:[0-9a-f]+\]\.$/.test(x.text)));
+      && /^New \[build sha256:[0-9a-f]+\+[0-9a-f]+\]\.$/.test(x.text)));
   });
 
 test('a second ruling on the step is not met by the take it was made on, '
@@ -268,7 +277,8 @@ test('a second ruling on the step is not met by the take it was made on, '
   const media = path.join(dir, 'a.png');
   fs.writeFileSync(media, 'take one');
   const a = { out: path.join(dir, 'r.md'), job: 'INT-r', step: 's',
-    role: 'creative-director', maker: 'film-editor', media: [media] };
+    role: 'creative-director', maker: 'film-editor', media: [media],
+    piece: 'item-1' };
   let words = 'Show the shop.';
   const say = async (_agent, { task }) => {
     if (task.includes('"stands"')) return ruled(words, false);

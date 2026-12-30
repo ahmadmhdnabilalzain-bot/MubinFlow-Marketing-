@@ -4,9 +4,12 @@
 // the reviewer confirms it in its own words and nothing is opened.
 import { clearly } from './approval-asks.mjs';
 import { openOf, said } from './approval-talks.mjs';
+import { otherWork } from './talk-second.mjs';
 
+// only rulings on the version that stands: a new one is read afresh
 const ruled = (run) => run.talks.filter((t) => t.ruler
-  && t.state === 'confirmed' && t.id.split(':')[1] === run.artifact);
+  && t.state === 'confirmed' && t.id.split(':')[1] === run.artifact
+  && !otherWork(t, run.work?.()));
 
 const shown = (t, n) => ({ seat: t.ruler, kind: `ruling ${n + 1}`,
   reasons: [t.turns.findLast((x) => x.kind === 'ruling').text] });

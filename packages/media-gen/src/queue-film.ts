@@ -4,15 +4,18 @@
 // only to the hosts the spec names, never to the film's address. One
 // submit; the status reads are not paid. A call that is not ready
 // when the time is up is cancelled, never submitted again.
+import { STOPPED, stoppedNow } from "../../../tools/lib/stop-look.mjs";
 import {
   errorWords, keyRefused, providerWords, scrub, unknownCharge,
 } from "./answer";
 import {
-  claim, heldUnknown, inProgress, jobKey, mayHaveBeenTaken, scope,
-  unknownWords, type Claim,
+  inProgress, jobKey, letGo, mayHaveBeenTaken, paidJobsDir, scope,
 } from "../../../tools/lib/paid-jobs.mjs";
+import { paidCall } from "../../../tools/lib/paid-call.mjs";
+import { marked, namedBy }
+  from "../../../tools/lib/paid-mark.mjs";
+import { nextSlot } from "../../../tools/lib/paid-place.mjs";
 import { bookEnd } from "../../../tools/lib/usage.mjs";
-import { limited } from "./ask-limit";
 import { makeRefusal } from "./make-gate";
 import type { Fault } from "./fault-types";
 import {
@@ -49,12 +52,16 @@ export type QueueSpec = {
 
 export type Queued = { bytes: Uint8Array; units?: string; id: string;
   more?: Uint8Array[];
+  /** The provider's address of the job. */
+  job?: PaidJob;
+  /** Tries of this work that were lost before this one was sent. */
+  after?: number;
+  /** The job's record (no ending): a caller files it beside the bytes
+   * and lets it go (`letGo`) once its own record holds them. */
+  record?: string;
   /** Call once the files are safely stored: only then is the job's
    * record let go, so a run killed before that collects it again. */
   stored?: () => void };
-
-/** How long fal keeps a job's result. */
-const KEPT_MS = 7 * 24 * 3_600_000;
 
 const json = (r: HttpResponse): Record<string, any> | null => {
   try { return JSON.parse(new TextDecoder().decode(r.body)); } catch {
@@ -67,61 +74,94 @@ const onHost = (u: string, hosts: string[]) => {
 };
 
 type Done = { ok: true; got: Queued } | Failure;
+/** Where a job stands, as the one paid order reads it (paid-call.mjs). */
+type Look = { state: "done"; files: Uint8Array[];
+  lengths?: (string | undefined)[]; units?: string }
+  | { state: "working" | "unknown" | "failed"; why: string; no: Failure };
+
+const kindOf = (noun = "film") => noun === "picture" ? "picture"
+  : /sound/.test(noun) ? "sound" : "film";
 
 /** Runs one queued call to its file. A job already accepted for the
- * same work, whose answer was lost, is collected: nothing is sent. */
+ * same work is collected, from the saved bytes first, and nothing is sent.
+ * A send that never got its job id is held until a person's release. */
 export async function runQueued(c: CallContext, s: QueueSpec, name: string,
   join: QueueJoin | undefined = c.join): Promise<Done> {
-  const key = c.jobs ? jobKey("queue", scope(c.client), c.work ?? "",
-    s.submitUrl, s.body) : "";
-  const open = claim(c.jobs, key);
-  if (open.busy) return providerWords(inProgress(`${name}: this work`));
-  try {
-    if (heldUnknown(open.rec)) {
-      return unknownCharge(`${name}: ${unknownWords(c.jobs!, key)}`);
-    }
-    const auth = { authorization: `Key ${c.key}` };
-    const had = open.rec?.job as PaidJob | undefined;
-    const got = had ? await resumeQueued(c, s, name, had, join)
-      : await submit(c, s, name, join, auth, open);
-    if (got.ok) {
-      return { ok: true, got: { ...got.got, stored: () => open.drop() } };
-    }
-    // ended at the provider: nothing is left to look up
-    if (!got.chargeUnknown) open.drop();
-    return got;
-  } finally {
-    open.done();
+  // named by its piece, place and take where the caller has one, never by
+  // words a seat may draft anew; else by the request itself
+  const slot = nextSlot();
+  // no caller is without a folder, so none is without the lock
+  const jobs = c.jobs ?? paidJobsDir();
+  const key = c.piece ? jobKey("piece", scope(c.client), c.piece,
+    s.submitUrl) : slot
+    ? jobKey("place", scope(c.client), c.work ?? "", slot, s.submitUrl)
+    : jobKey("queue", scope(c.client), c.work ?? "", s.submitUrl, s.body);
+  const auth = { authorization: `Key ${c.key}` };
+  const got = await paidCall({ jobs, key, kind: kindOf(s.noun),
+    piece: c.piece ?? slot ?? c.work, limit: c.timeoutMs,
+    placed: Boolean(c.piece),
+    // the whole request, words included: another's answer is never ours
+    asked: jobKey(s.submitUrl, s.body),
+    how: { by: "queue", kind: kindOf(s.noun), noun: s.noun ?? "film",
+      endpoint: new URL(s.submitUrl).pathname.slice(1), client: c.client },
+    send: () => submit(c, s, name, join, auth),
+    look: (job: PaidJob) => look(c, s, name, auth, job, join) });
+  if (got.state === "busy") {
+    return providerWords(inProgress(`${name}: this work`));
   }
+  if (got.state === "lost") {
+    return { ...unknownCharge(`${name}: ${got.why}`), state: "lost" };
+  }
+  if (got.state !== "done") return { ...got.no, state: got.state };
+  const [bytes, ...more] = got.files!;
+  const record = got.record;
+  return { ok: true, got: { bytes: bytes!, id: got.job?.id ?? "",
+    ...(more.length ? { more } : {}),
+    ...(got.units ? { units: got.units } : {}),
+    ...(got.after ? { after: got.after } : {}),
+    ...(record ? { record, stored: () => letGo([record]) } : {}) } };
 }
 
+/** The job an answer to the submit names, on the provider's own hosts;
+ * null where it names none. */
+function jobOf(s: QueueSpec, status: number, j: Record<string, any> | null) {
+  const a = status < 300 && j ? s.addresses(j) : null;
+  return a && [a.status, a.result, a.cancel].every((u) => onHost(u, s.hosts))
+    ? a : null;
+}
+
+/** The one send: the job's id, or what stopped it. */
 async function submit(c: CallContext, s: QueueSpec, name: string,
-  join: QueueJoin | undefined, auth: Record<string, string>,
-  open: Claim): Promise<Done> {
+  join: QueueJoin | undefined, auth: Record<string, string>):
+Promise<Sent> {
   const no = makeRefusal(c, s.noun, s.body);
   if (no) {
-    open.drop();
-    return { ok: false, code: "render-refused", message: no };
+    return { state: "unsent", no: { ok: false, code: "render-refused",
+      message: no } as Failure };
   }
-  // twice at most for one ask of an order, then held (ask-limit.ts)
-  return limited({ jobs: c.jobs, client: c.client, work: c.work,
-    url: s.submitUrl, body: s.body },
-  () => sent(c, s, name, join, auth, open), (why): Failure => {
-    open.drop();
-    return { ok: false, code: "render-refused", message: `${name}: ${why}` };
-  });
+  // a declared stop is looked for last, before the send is marked
+  if (await stoppedNow()) {
+    return { state: "unsent", no: providerWords(STOPPED) };
+  }
+  return once(c, s, name, join, auth);
 }
 
-async function sent(c: CallContext, s: QueueSpec, name: string,
-  join: QueueJoin | undefined, auth: Record<string, string>,
-  open: Claim): Promise<Done> {
-  // noted before it is sent: a run killed now does not buy it again
-  open.put({ unknown: true });
+type Sent = { job: PaidJob }
+  | { state: "unsent" | "refused" | "lost"; why?: string; no: Failure };
+
+async function once(c: CallContext, s: QueueSpec, name: string,
+  join: QueueJoin | undefined, auth: Record<string, string>):
+Promise<Sent> {
   // the error itself, before it is classified: it says if it ever left
   let thrown: unknown;
+  let answered: HttpResponse | undefined;
+  const out = marked(c.http);
   const http: typeof c.http = async (r) => {
-    try { return await c.http(r); } catch (e) { thrown = e; throw e; }
+    try { return (answered = await out(r)); } catch (e) {
+      thrown = e; throw e;
+    }
   };
+  namedBy((status, text) => jobOf(s, status, JSON.parse(text)));
   const put = await submitOnce({ ...c, http }, { method: "POST", url:
       s.submitUrl,
     headers: { ...s.headers, ...auth }, body: JSON.stringify(s.body),
@@ -129,26 +169,36 @@ async function sent(c: CallContext, s: QueueSpec, name: string,
   join);
   if (!put.ok) {
     if (thrown !== undefined && !mayHaveBeenTaken(thrown)) {
-      open.drop();
-      return providerWords(`${name}: nothing was sent (${
-        scrub(String((thrown as Error).message ?? thrown), c.key)})`);
+      return { state: "unsent", no: providerWords(`${name}: nothing was `
+        + `sent (${scrub(String((thrown as Error).message ?? thrown),
+          c.key)})`) };
     }
     const f = submitFailed(name, c.key, put.fault);
-    if (!f.chargeUnknown) open.drop();
-    return f;
+    const said = put.fault.status ?? 0;
+    const state = f.chargeUnknown ? "lost" : [401, 402, 403, 429].includes(said)
+      ? "unsent" : "refused";
+    // refused: told in the provider's own words
+    const no = state === "refused" && answered
+      ? providerWords(`${name} ${errorWords(answered, c.key)}`) : f;
+    return { state, why: no.message, no };
   }
   const sub = put.response;
-  if (sub.status < 500 && sub.status >= 300) open.drop();
+  // our key, or too many at once: nothing was taken
   if (sub.status === 401 || sub.status === 403) {
-    return keyRefused(name, "");
+    return { state: "unsent", no: keyRefused(name, "") };
   }
-  const sj = json(sub);
-  const a = sub.status < 300 && sj ? s.addresses(sj) : null;
-  if (!a || ![a.status, a.result, a.cancel].every((u) =>
-    onHost(u, s.hosts))) return providerWords(
-    `${name} ${errorWords(sub, c.key)}`);
-  open.put({ job: a, keepMs: KEPT_MS });
-  return waitFor(c, s, name, auth, a, join);
+  if (sub.status === 402 || sub.status === 429) {
+    return { state: "unsent",
+      no: providerWords(`${name} ${errorWords(sub, c.key)}`) };
+  }
+  const a = jobOf(s, sub.status, json(sub));
+  if (!a) {
+    const no = providerWords(`${name} ${errorWords(sub, c.key)}`);
+    // an answer with no id, or a fault of theirs: it may have been taken
+    const gone = sub.status >= 500 || sub.status < 300;
+    return { state: gone ? "lost" : "refused", why: no.message, no };
+  }
+  return { job: a };
 }
 
 /** What a refused or lost submit says; the charge is unknown when
@@ -164,23 +214,34 @@ function submitFailed(name: string, key: string, f: Fault): Failure {
 type Addr = PaidJob;
 
 /** The charge is unknown, and the provider's job can be asked again. */
-const lost = (a: Addr, message: string): Failure =>
-  ({ ...unknownCharge(message), job: a });
+const lost = (a: Addr, message: string): Look => ({ state: "unknown",
+  why: message, no: { ...unknownCharge(message), job: a } });
+const working = (a: Addr, message: string): Look => ({ state: "working",
+  why: message, no: { ...unknownCharge(message), job: a } });
+const failed = (why: string): Look => ({ state: "failed", why,
+  no: providerWords(why) });
 
 /** Looks up a job already accepted: reads only, nothing is submitted. */
 export async function resumeQueued(c: CallContext, s: QueueSpec,
   name: string, a: PaidJob, join: QueueJoin | undefined = c.join):
 Promise<{ ok: true; got: Queued } | Failure> {
+  const got = await look(c, s, name,
+    { authorization: `Key ${c.key}` }, a, join);
+  if (got.state !== "done") return got.no;
+  const [bytes, ...more] = got.files;
+  return { ok: true, got: { bytes: bytes!, id: a.id,
+    ...(more.length ? { more } : {}),
+    ...(got.units ? { units: got.units } : {}) } };
+}
+
+export async function look(c: CallContext, s: QueueSpec, name: string,
+  h: Record<string, string>, a: Addr, join?: QueueJoin,
+  o: { once?: boolean } = {}): Promise<Look> {
   if (![a.status, a.result, a.cancel].every((u) => onHost(u, s.hosts))) {
     return lost(a, `${name}: ${a.id} is not at the provider's address; `
       + "it is not looked up");
   }
-  return waitFor(c, s, name, { authorization: `Key ${c.key}` }, a, join);
-}
-
-async function waitFor(c: CallContext, s: QueueSpec, name: string,
-  h: Record<string, string>, a: Addr, join?: QueueJoin) {
-  const tries = Math.ceil(c.timeoutMs / s.pollMs);
+  const tries = o.once ? 1 : Math.ceil(c.timeoutMs / s.pollMs);
   const pending = `${name}: accepted as ${a.id}, charge not known`;
   for (let i = 0; i < tries; i++) {
     if (join?.settled?.(a.id)) {
@@ -188,13 +249,13 @@ async function waitFor(c: CallContext, s: QueueSpec, name: string,
     }
     const rd = await readStatus(c, name, { method: "GET", url: a.status,
       headers: h }, join);
-    if (!rd.ok) return lost(a, 
+    if (!rd.ok) return lost(a,
       `${pending} (${scrub(rd.fault.message, c.key)})`);
     const st = rd.response;
-    // the provider no longer has the job: it cannot be collected
-    if (st.status === 404) return providerWords(
-      `${pending}, and the provider no longer has it`);
-    if (st.status >= 400) return lost(a, 
+    // not there just now is not an end: it is asked for again
+    if (st.status === 404) return lost(a,
+      `${pending}, and the provider does not have it just now`);
+    if (st.status >= 400) return lost(a,
       `${pending} (${errorWords(st, c.key)})`);
     const j = json(st);
     const state = j ? s.state(j) : "waiting";
@@ -203,17 +264,18 @@ async function waitFor(c: CallContext, s: QueueSpec, name: string,
       const why = `${name}: ${a.id} ended without a ${s.noun ?? "film"}: ${
         scrub(state.failed, c.key)}; its pages say it is not charged`;
       bookEnd(a.id, { ok: false, costUsd: 0, reason: why });
-      return providerWords(why);
+      return failed(why);
     }
     await c.sleep(s.pollMs);
   }
+  // one look of the host's sweep leaves the job running
+  if (o.once) return working(a, `${pending}: not finished`);
   try { await c.http({ method: s.cancelMethod ?? "PUT", url: a.cancel,
     headers: h }); }
   catch { /* the cancel is best effort */ }
-  return lost(a, `${name}: ${a.id} was not ready in time and a `
+  return working(a, `${name}: ${a.id} was not ready in time and a `
     + "cancel was sent; whether money was taken is not known");
 }
-
 /** A read that costs nothing, tried three times: one dropped
  * connection must not throw away a film already paid for. */
 async function read(c: CallContext, url: string,
@@ -230,7 +292,7 @@ async function read(c: CallContext, url: string,
 }
 
 async function fetchResult(c: CallContext, s: QueueSpec, name: string,
-  h: Record<string, string>, a: Addr, join?: QueueJoin) {
+  h: Record<string, string>, a: Addr, join?: QueueJoin): Promise<Look> {
   let r: HttpResponse;
   try { r = await read(c, a.result, h); } catch {
     return lost(a, `${name}: ${a.id} done, result unread`);
@@ -242,7 +304,7 @@ async function fetchResult(c: CallContext, s: QueueSpec, name: string,
     const why = `${name}: ${a.id} ended without a ${noun}: ${
       errorWords(r, c.key)}`;
     bookEnd(a.id, { ok: false, reason: why });
-    return providerWords(why);
+    return failed(why);
   }
   const url = r.status === 200 && j ? s.fileUrl(j) : undefined;
   if (!url || !isHttps(url)) return lost(a, `${name} ${
@@ -255,6 +317,7 @@ async function fetchResult(c: CallContext, s: QueueSpec, name: string,
   if (f.status !== 200 || f.body.length === 0) return lost(a, 
     `${name}: ${a.id} made a ${noun} that could not be fetched`);
   const more: Uint8Array[] = [];
+  const lengths = [f.headers["content-length"]];
   for (const u of (j && s.moreUrls ? s.moreUrls(j) : [])) {
     let g: HttpResponse;
     const none = { status: 0, headers: {}, body: new Uint8Array() };
@@ -266,13 +329,14 @@ async function fetchResult(c: CallContext, s: QueueSpec, name: string,
         + "file that could not be fetched");
     }
     more.push(g.body);
+    lengths.push(g.headers["content-length"]);
   }
   await settleJob(join, { requestId: a.id, outcome: "done",
     status: "completed", fileUrl: url });
   const units = s.unitsHeader ? r.headers[s.unitsHeader.toLowerCase()]
     : undefined;
-  return { ok: true as const, got: { bytes: f.body, id: a.id,
-    ...(units ? { units } : {}), ...(more.length ? { more } : {}) } };
+  return { state: "done", files: [f.body, ...more], lengths,
+    ...(units ? { units } : {}) };
 }
 
 const isHttps = (u: string) => {

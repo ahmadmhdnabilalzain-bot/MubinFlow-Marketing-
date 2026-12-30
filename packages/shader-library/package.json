@@ -8,7 +8,7 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
-    "test": "vitest run --passWithNoTests",
+    "test": "node ../../tools/test-alone.mjs",
     "live": "tsx live/run.ts",
     "catalogue": "tsx live/catalogue.ts",
     "looks": "tsx live/gen-looks.ts",

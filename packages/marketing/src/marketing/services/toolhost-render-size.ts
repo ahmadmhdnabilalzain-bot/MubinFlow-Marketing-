@@ -13,14 +13,16 @@ import type {
 import type { MarketingStoreOps } from "../ports";
 import { marketingMeter, type MarketingMeter } from "./meter";
 import type { MarketingToolEnv } from "./toolhost-types";
+import { marketingKeptAll } from "./talks-read";
 
 /** The destinations of a piece key: from a released calendar's slot. */
 export async function marketingPieceDestinations(tx: MarketingStoreOps,
   client: string, key: string) {
-  const l = await tx.list(client, "document", (d) =>
+  const l = await marketingKeptAll(tx, client, "document", (d) =>
     d.envelope.artifact === "content-calendar"
     && d.envelope.status === "released");
-  if (!l.ok) return [];
+  // the sizes it is for are not known: nothing is rendered
+  if (l.is === "unread") throw new Error(l.why);
   for (const r of l.records) {
     const got = marketingSlotDestinationsOf(r.record.body, key);
     if (got.length) return got;

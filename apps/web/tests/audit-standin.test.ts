@@ -17,10 +17,15 @@ describe("the chat stand-in", () => {
       order: "o-1", service } as never);
     expect(start).toMatchObject({ ok: true });
     const reply = await chatAct(ports, who, { kind: "reply", client: C, service,
-      text: "A home bakery. https://example.com/ @walkcafe" } as never);
+      text: "A home bakery. Yes to all of these. https://example.com/ "
+        + "@walkcafe" } as never);
     expect(reply.message ?? "").toBe("");
     expect((await chatView(ports, C, service as never))?.ready).toBe(true);
+    // the client confirms the list they were shown, as their page sends it
+    const kept = await ports.store.list(C, "intake-chat");
+    const shown = kept.ok ? kept.records[0]?.record.deliverables?.sha256
+      : undefined;
     expect(await chatAct(ports, who, { kind: "confirm", client: C, service,
-      text: "Confirmed" } as never)).toMatchObject({ ok: true });
+      text: "Confirmed", shown } as never)).toMatchObject({ ok: true });
   });
 });

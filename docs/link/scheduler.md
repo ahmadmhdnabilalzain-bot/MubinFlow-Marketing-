@@ -35,7 +35,7 @@ avoid a duplicate live check, run it from one place at a time.
 
 ## Entry points
 
-- `tools/scheduler-tick.mjs <host folder> [--builds dir] [--host-ip ip]`
+- `tools/scheduler-tick.mjs <host folder> [--builds dir]`
   runs one pass and prints a JSON report. Call it from cron, a platform
   cron job or a systemd timer:
   `*/10 * * * * node --import tsx tools/scheduler-tick.mjs /srv/host`.
@@ -48,8 +48,8 @@ avoid a duplicate live check, run it from one place at a time.
 - The **host folder** (or the production store behind the same ports).
 - The **builds folder** (`MARKETING_BUILDS_DIR`, default `builds`): the
   delivered build each live check compares the live site against.
-- **Outbound HTTPS** to the clients' domains and DNS lookups.
-- The host's **A record** the site must point at (`--host-ip`).
+- **Outbound HTTPS** to the clients' domains. A site is live when its
+  pages there are the delivered ones: we never host it (LEDGER 4qt).
 - A **send channel**. The port is `MarketingSendChannel` (`send` is
   idempotent by message id). Provided: a test double
   (`marketingMemoryChannel`) and a development transport

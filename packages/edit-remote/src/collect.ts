@@ -30,6 +30,7 @@ export function workKey(t: Timeline, o: RemoteOptions, ctx: Ctx,
   const layers = Object.entries(o.layers ?? {})
     .map(([k, l]) => [k, { ...l, files: l.files.map(sumOf) }]);
   return jobKey(KIND, scope(o.client), bare, x, o.export ?? null, layers,
+    o.image ?? null,
     [...ctx.files.values()].map(sumOf));
 }
 
@@ -73,7 +74,7 @@ export async function collect(o: RemoteOptions, ro: RenderOptions,
   try {
     ran = await again(o, () => fetchResults(o.gateway, ro, rec.id!, stills,
       { ...rec.remote, collected: true,
-        ...(left ? { notEnded: left } : {}) }));
+        ...(left ? { notEnded: left } : {}) }, o.fetched));
   } catch (e) {
     // a result that is not there cannot be collected, ever
     if (/is missing/.test((e as Error).message) && !left) work.drop();

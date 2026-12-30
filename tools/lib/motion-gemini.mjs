@@ -5,6 +5,7 @@
 // call goes through the usage gateway (job INT-motion-notes, role
 // motion-notes); a note below the floor of 4os is asked for again, up
 // to three more times, then reported, never used.
+import { answeredMedia } from './paid-answers.mjs';
 import { claimAudit } from './film-watch-hold.mjs';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -155,12 +156,12 @@ export function bytesForGemini(file) {
 }
 
 /** One call: the answer's parts and the model that served it. */
-async function ask(bytes, mime, prompt, usage) {
+async function ask(bytes, mime, prompt, usage, reading) {
   const why = geminiRefusal({ role: MOTION_ROLE, use: MOTION_USE,
     provider: 'google',
     model: MOTION_MODEL, body: prompt });
   if (why) throw new Error(why);
-  return withUsage(usage, async () => {
+  const pay = async () => {
     const res = await geminiFetch(`${RELAY}${MOTION_MODEL}:generateContent`,
       { method: 'POST', headers: { 'content-type': 'application/json',
         'user-agent': 'mubinflow-marketing-review/1' },
@@ -170,7 +171,9 @@ async function ask(bytes, mime, prompt, usage) {
       throw new UnseenPiece('the answer states no input token count');
     }
     return out;
-  });
+  };
+  return withUsage(usage, () => answeredMedia({ model: MOTION_MODEL, mime,
+    prompt, film: bytes }, pay, reading));
 }
 
 /** Thrown when the answer stopped at the output limit: asked again,
@@ -179,7 +182,7 @@ export class OutputCut extends Error {}
 
 /** Why a relay status is not an answer, in plain words. */
 export function relayProblem(status, text) {
-  const said = String(text).replace(/\s+/g, ' ').trim().slice(0, 200);
+  const said = String(text).replace(/\s+/g, ' ').trim();
   if (status === 401 || status === 403) {
     return `the Gemini relay refused the call (HTTP ${status}, "${said}"): `
       + 'no Google key reaches it from here. The key is added by the '
@@ -197,7 +200,7 @@ export async function answered(res) {
   if (!res.ok) throw new Error(relayProblem(res.status, raw));
   let j;
   try { j = JSON.parse(raw); } catch {
-    throw new Error(`gemini answered, but not JSON: ${raw.slice(0, 120)}`);
+    throw new Error(`gemini answered, but not JSON: ${raw}`);
   }
   const cand = j.candidates?.[0];
   const text = cand?.content?.parts?.map((p) => p.text).join('') ?? '';
@@ -246,8 +249,15 @@ async function describePart({ sent, mime, facts, usage, asked, part }) {
   for (let n = 1; n <= REDOS + 1; n++) {
     let r;
     const prompt = promptFor(facts, problems, part);
+    const faultsOf = (a) => {
+      const note = assemble({ answer: a.answer, measured: facts,
+        sha256: '', model: a.model, date: '' });
+      const bad = noteProblems(note);
+      return bad.length ? bad : auditProblems(note);
+    };
     try {
-      r = await asked(sent, mime, prompt, usage);
+      r = await asked(sent, mime, prompt, usage,
+        (a) => faultsOf(a).length === 0);
     } catch (e) {
       if (e instanceof OutputCut) {
         problems = [`${e.message}; write every field in fewer words`];
@@ -264,10 +274,7 @@ async function describePart({ sent, mime, facts, usage, asked, part }) {
     assertSeen({ tokensIn: r.tokensIn, mediaTokens: r.mediaTokens,
       promptChars: prompt.length,
       piece: { kind: 'video', durationS: facts.durationS } });
-    const part1 = assemble({ answer: r.answer, measured: facts,
-      sha256: '', model: r.model, date: '' });
-    const bad = noteProblems(part1);
-    problems = bad.length ? bad : auditProblems(part1);
+    problems = faultsOf(r);
     if (problems.length === 0) return { r, asks: n, refused };
     refused.push(problems);
   }

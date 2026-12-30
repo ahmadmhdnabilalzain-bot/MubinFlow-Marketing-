@@ -1,4 +1,5 @@
 import { deliveredFault } from "./social-mix-delivered";
+import { makerGaveUp, teamChanges } from "./social-team-change";
 import { roundsOf } from "@payroll/engine/marketing";
 import { isOwnOrder } from "./own-order";
 import { jobFailed, runSlot, type JobEnv, type JobRan } from "./jobs";
@@ -9,27 +10,37 @@ import {
 import { rulesOf } from "./silence";
 import { isSocialClosed } from "./social-order-close";
 import { deliveryHold } from "./talk-hold";
+import { heldBack } from "./social-whole";
+import { watchUndelivered } from "./social-undelivered";
+import { lessNotMade } from "./social-mix-delivered";
 import {
   answerOf, heardAt, keepStory, lineFor, previewOf, save, show, shownKey,
   slots, storyOf, tell, tellShown, type Ctx, type Kept,
 } from "./social-order-ctx";
-import { raiseHeld } from "./social-order-held";
+import { closeRows } from "./order-held";
+import { endedByStop, heldAnswered, piecePassed, raiseHeld }
+  from "./social-order-held";
+import { waitForYes, yesGiven } from "./social-order-yes";
 import { resumeHeld, tellHold, carry, makeFirstSet, plain, releaseHeld, vetted }
   from "./social-order-make";
 import { buyerSettled } from "./social-order-buyer";
 import { directionSettled } from "./social-direction";
 import { noted, readLeftOver } from "./social-order-comments";
-import { checkMade, makeNextPiece, makeScripted } from "./social-one-by-one";
+import { clientSaidYes, silenceMay, tellNewDay, timedLine }
+  from "./social-film-watch";
+import { madeSoFar, unanswered } from "./social-turns";
+import { carryAndShow, checkMade, makeNextPiece, makeScripted }
+  from "./social-one-by-one";
 import {
   makeApproved, reopenScript, takeScriptAct, takeScriptComment, watchScripts,
   watchVideos,
 } from "./social-script";
 import { freeChange, hoursSince, reminderDue, silenceApproves }
   from "./social-order-rules";
-import { socialLine } from "./social-order-lines";
+import { leftOutLine, socialLine } from "./social-order-lines";
 import { noteChange, promised } from "./social-promise";
 import {
-  monthSilence, moveLate, showMonth, startMaking, watchWindow,
+  monthSilence, lateYes, tellWaiting, showMonth, startMaking, watchWindow,
 } from "./social-month";
 import type {
   ClientAct, PieceState, SocialFacts, SocialOrderPorts, SocialPiece,
@@ -68,14 +79,18 @@ async function takeAct(c: Ctx, a: ClientAct) {
     && x.status === "waiting");
   if (!p) await busy(c, a);
   if (p && a.kind === "approve") {
+    await clientSaidYes(c, p);
+    lateYes(c, p);
     p.status = "approved"; p.approvedBy = "client";
     p.approvedAt = c.at;
+    if (p.awaitsYes) await yesGiven(c, p);
   } else if (p && a.kind === "comment" && read?.changesPiece === false) {
     // a question only: answered in words, and no round is used
   } else if (p && a.kind === "comment") {
     const d = freeChange(c.rec.pieces, p, a.text);
     if (d.ok) {
-      p.status = "revising"; p.request = a.text;
+      p.before = structuredClone(p);
+      p.status = "revising"; p.request = a.text; p.asked = a.id;
       const n = roundsOf(p.revised);
       await tell(c, `${p.id}/revising${n > 0 ? `-${n + 1}` : ""}`, "stage",
         socialLine("revising", slots(p)));
@@ -95,9 +110,25 @@ async function taken(c: Ctx, a: ClientAct) {
 }
 
 async function reviseOne(c: Ctx, p: PieceState) {
-  const { rescript, ...next } = await c.p.revise(c.client, c.order, p,
-    p.request ?? "");
+  const changed = await c.p.revise(c.client, c.order, p, p.request ?? "");
+  // the comment could not be read yet: its row, and the change waits
+  if ("held" in changed) {
+    await raiseHeld(c, p, changed.held);
+    return changed.held;
+  }
+  // it was read: a row not filed again is over, with its alarm; one that
+  // comes back keeps its alarm, so a person's answer still reaches it
+  const over = async (still: { matter: string }[] = []) => {
+    const again = new Set([...(changed.film?.rows ?? []), ...still]
+      .map((r) => r.matter));
+    await closeRows(c.e, c.client, (p.talkHeld ?? [])
+      .filter((h) => !again.has(h.matter)), "the change was read", c.at);
+    p.talkHeld = p.talkHeld?.filter((h) => again.has(h.matter));
+    if (!p.talkHeld?.length) delete p.talkHeld;
+  };
+  const { rescript, ...next } = changed;
   if (rescript) {
+    await over();
     await reopenScript(c, Object.assign(p, next), rescript);
     return;
   }
@@ -108,6 +139,8 @@ async function reviseOne(c: Ctx, p: PieceState) {
     revised: roundsOf(p.revised) });
   // a change that waits for parts, a take or a talk is a hold, not a
   // failure: a retry would buy the change again
+  const waits = !("piece" in v) && (v.unprepared || v.held);
+  await over(waits ? v.rows : []);
   if (!("piece" in v) && (v.unprepared || v.held)) {
     Object.assign(p, next, { status: "held",
       check: v.unprepared ? "unprepared" : "returned",
@@ -119,25 +152,58 @@ async function reviseOne(c: Ctx, p: PieceState) {
   if (!("piece" in v)) throw new Error(`the change to ${p.id} did not `
     + `pass our own review: ${v.reasons.join("; ")}`);
   delete p.left;
+  delete p.talkHeld;
+  await piecePassed(c, p);
+  delete p.before;
+  // a change our team asked uses none of the client's rounds
+  const ours = p.ours;
+  const used = roundsOf(p.revised) + (ours ? 0 : 1);
   Object.assign(p, next, v.piece, { status: "waiting", stage: "final",
-    revised: roundsOf(p.revised) + 1 });
+    revised: used });
+  if (ours) {
+    delete p.request;
+    delete p.ours;
+  }
+  // the change landed: nothing waits on the one that was ended
+  delete p.awaitsYes;
+  if (ours) {
+    // a film we changed ourselves goes on the client's yes alone
+    p.awaitsYes = true;
+    // the one line that shows our new film, and it is true
+    await tell(c, `${p.id}/${p.asked}`, "stage",
+      socialLine("ours-changed"), previewOf(c, p));
+  }
   keepStory(c.rec, p);
-  await show(c, p);
+  // one at a time, a change released late waits its turn
+  if (c.oneByOne && c.rec.pieces.some((x) => x !== p && unanswered(x))) {
+    p.status = "held";
+    return;
+  }
+  await show(c, p, undefined, { quiet: ours === true });
 }
 
 /** A change is a paid job of its own: the comment is kept first, a
  * failure is tried again after a wait, and the third tells the client. */
 async function reviseDue(c: Ctx) {
   for (const p of c.rec.pieces.filter((x) => x.status === "revising")) {
+    const waits = p.talkHeld !== undefined
+      && !await heldAnswered(c, p, () => save(c));
+    if (await endedByStop(c, p)) continue;
+    if (waits) continue;
     await save(c);
-    const ran = await runSlot(c.e, c.row, c.client, `${c.order}:revise`,
-      `social-order:${c.order}:revise:${p.id}:${roundsOf(p.revised)}`, c.at,
+    const ran = await runSlot(c.e, c.row, c.client,
+      `${c.order}:revise:${p.asked ?? ""}`,
+      `social-order:${c.order}:revise:${p.id}:${roundsOf(p.revised)}${
+        p.ours ? `:${p.asked}` : ""}`, c.at,
       c.zone, async () => {
-        await reviseOne(c, p);
+        const held = await reviseOne(c, p);
         await save(c);
-        return { ok: true };
+        // held work is not done: its slot stays open for the next asking
+        return held ? { ok: false, code: "held", held,
+          message: held[0]!.why } : { ok: true };
       });
     if (ran) c.out.push(ran);
+    if (ran?.state === "gave-up" && p.ours) await makerGaveUp(c, p);
   }
 }
 
@@ -151,6 +217,11 @@ async function watchSilence(c: Ctx) {
     since: c.at, window: 0, hours: undefined as number | undefined };
   for (const p of c.rec.pieces) {
     if (p.status !== "waiting" || p.shownAt === undefined) continue;
+    // its change was ended: nothing but the client's yes approves it
+    if (p.awaitsYes) {
+      await waitForYes(c, p);
+      continue;
+    }
     const month = p.shownAt === at && p.stage === "first";
     const told = await heardAt(c, month ? "month/preview" : shownKey(p));
     if (told === null) {
@@ -162,7 +233,11 @@ async function watchSilence(c: Ctx) {
     const heard = { ...p, shownAt: since };
     const v = silenceApproves(heard, c.regulated, c.at,
       held?.hours ?? "never");
+    if (v && !await silenceMay(c, p)) continue;
     if (v) {
+      const was = p.day;
+      lateYes(c, p);
+      await tellNewDay(c, p, was);
       p.status = "approved"; p.approvedBy = "silence";
       p.approvedAt = c.at;
       if (month) {
@@ -183,9 +258,9 @@ async function remindOne(c: Ctx, p: PieceState, since: string,
   hours: number | null) {
   const left = hours === null ? 0
     : Math.max(1, Math.round(hours - hoursSince(since, c.at)));
-  await tell(c, `${p.id}/reminder/${p.stage}`, "reminder", hours === null
-    ? lineFor(null, "reminder", slots(p))
-    : socialLine("reminder", { ...slots(p), left }), previewOf(c, p));
+  await tell(c, `${p.id}/reminder/${p.stage}`, "reminder",
+    await timedLine(c, "reminder", [p], { ...slots(p), left }, hours),
+    previewOf(c, p));
 }
 
 async function deliverAll(c: Ctx): Promise<JobResult> {
@@ -193,17 +268,27 @@ async function deliverAll(c: Ctx): Promise<JobResult> {
   // the even share the month is made by
   const sold = (await c.p.facts(c.client, c.order)).perPeriod;
   const other = sold && c.rec.mix
-    && deliveredFault(c.rec.pieces, c.rec.mix);
+    && deliveredFault(c.rec.pieces, lessNotMade(c.rec.mix, c.rec.notMade));
   if (other) return { ok: false, code: "failed",
     message: `the order is held for our team: ${other}` };
+  // the delivery door itself: a film never leaves without its video
+  const short = heldBack(c.rec.pieces);
+  if (short) return { ok: false, code: "failed",
+    message: `the order is held for our team: ${short}` };
   const r = await c.p.deliver(c.client, c.order,
-    [...c.rec.pieces, ...c.rec.stories ?? []], c.at);
+    [...c.rec.pieces, ...c.rec.stories ?? []], c.at, c.rec.notMade);
   if (!r.ok) return { ok: false, code: "failed", message: r.message };
   c.rec.delivered = true; c.rec.done = true; c.rec.step = "done";
   await c.e.records.put("social-delivery", `${c.client}/${c.order}`, {
     client: c.client, order: c.order, name: `${c.order}-content.zip`,
-    ref: r.ref, sha256: r.sha256, bytes: r.bytes ?? 0, at: c.at });
-  await tell(c, "delivery", "stage", socialLine("delivery"),
+    ref: r.ref, sha256: r.sha256, bytes: r.bytes ?? 0, at: c.at,
+    // what was left out, never the manager's words: pages read this
+    ...(c.rec.notMade && { notMade: c.rec.notMade.map(
+      ({ id, form, day, part }) =>
+        ({ id, form, day, ...(part && { part }) })) }) });
+  await tell(c, "delivery", "stage", c.rec.notMade
+    ? leftOutLine("delivery-missing", c.rec.notMade)
+    : socialLine("delivery"),
     `/client/messages/download/${encodeURIComponent(c.order)}/1`);
   await tell(c, "done", "stage", socialLine("done"));
   await save(c);
@@ -242,6 +327,8 @@ async function one(c: Ctx) {
   c.unread = rules.unread === true;
   await noteUnread(c.e.records, c.client, c.unread, c.at);
   c.rec.answerHours = answerOf(c);
+  await teamChanges(c);
+  await letGo(c);
   if (c.rec.closed || c.rec.done
     || await isSocialClosed(c.e.records, c.client, c.order)) return;
   if (!f.briefConfirmed) return waitsOnClient(c, "intake");
@@ -259,17 +346,22 @@ async function one(c: Ctx) {
     // no silence on the owner's test order, so no message says so
     c.hours = null;
     c.rec.answerHours = null;
+    c.oneByOne = true;
     return oneByOne(c, f, was);
   }
   await startMaking(c, f);
   if (!c.rec.made) {
+    if (c.rec.talkHeld && !await heldAnswered(c, c.rec, () => save(c))) {
+      return save(c);
+    }
     const ran = await runSlot(c.e, c.row, c.client, `${c.order}:make`,
       `social-order:${c.order}`, c.at, c.zone,
       () => makeFirstSet(c, f));
     if (ran) c.out.push(ran);
     if (!c.rec.made) return;
   }
-  await releaseHeld(c);
+  await releaseHeld(c,
+    { change: async (p) => { await reviseOne(c, p); } });
   // a piece made whose check never ended is checked again
   await checkMade(c, carry);
   await watchWindow(c);
@@ -284,21 +376,23 @@ async function one(c: Ctx) {
   await showMonth(c);
   await reviseDue(c);
   await watchSilence(c);
-  await moveLate(c);
+  await tellWaiting(c);
   await finish(c, was, allApproved(c));
 }
 
 /** The owner's test order (4wr): one piece, then the owner's word.
- * No month window, no silence, no slot moves. */
+ * No month window and no silence; a yes after the slot moves it once. */
 async function oneByOne(c: Ctx, f: SocialFacts, was: boolean) {
-  await releaseHeld(c);
+  await releaseHeld(c, { carry: carryAndShow,
+    change: async (p) => { await reviseOne(c, p); } });
   await checkMade(c);
   for (const a of await c.p.acts(c.client, c.order)) await takeAct(c, a);
   await makeScripted(c);
   await reviseDue(c);
   await makeNextPiece(c, f);
+  await tellWaiting(c);
   await finish(c, was,
-    c.rec.pieces.length >= f.count && allApproved(c));
+    madeSoFar(c) >= f.count && allApproved(c));
 }
 
 /** Keeps the tick's work; delivers once every piece is approved. */
@@ -316,6 +410,15 @@ async function finish(c: Ctx, was: boolean, complete: boolean) {
       `social-order:${c.order}`, c.at, c.zone, () => deliverAll(c), true);
     if (ran) c.out.push(ran);
   }
+  await watchUndelivered(c);
+  await save(c);
+  await letGo(c);
+}
+
+/** A delivered order's left waits are ended, on each tick: a run that
+ * stopped after the delivery finishes it here, delivering nothing. */
+async function letGo(c: Ctx) {
+  if (c.rec.delivered) await c.p.over?.(c.client, c.order);
 }
 
 /** Takes each social order of a client forward as far as it goes. */

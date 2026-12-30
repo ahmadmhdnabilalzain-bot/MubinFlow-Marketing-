@@ -16,7 +16,7 @@ import { GET as picture } from
   "../src/app/client/messages/piece/[order]/[piece]/route";
 import { zipOf } from "../src/server/data/mine-thread";
 import { actOn } from "../src/server/social-view";
-import { keepZip } from "../src/server/zip-store";
+import { keepZip } from "@payroll/marketing-worker-service";
 import { readMark } from "../../../tools/lib/watermark.mjs";
 import { CLIENT, jobWorld } from "./job-world";
 import { asSold } from "./social-sold";

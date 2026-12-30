@@ -13,6 +13,7 @@ async function send(more: Record<string, unknown>) {
   const s = falQueue("image");
   const c: any = { client: CLIENT, key: "id:secret", http: s.http,
     timeoutMs: 60_000, filmDelivery: "inline", sleep: async () => {},
+    work: "piece",
     ceilings: {}, references: [], premake: live,
     checklist: live.requiredGuidelines, ...more };
   const out: any = await runQueued(c, falSpec("stand/in",
@@ -52,7 +53,8 @@ describe("the pre-make rules at the paid queue", () => {
   it("holds them on the media road, not only in runFalOp", async () => {
     const s = falQueue("image");
     const c: any = { client: CLIENT, key: "id:secret", http: s.http,
-      timeoutMs: 60_000, planId: "plan-call-1", filmDelivery: "inline",
+      timeoutMs: 60_000, planId: "plan-call-1",
+      work: "piece", filmDelivery: "inline",
       sleep: async () => {}, ceilings: {}, references: [],
       premake: { ...live, visualMaking: { paused: true } } };
     const out: any = await falAdapter.generate(c,

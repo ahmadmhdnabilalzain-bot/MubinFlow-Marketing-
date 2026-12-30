@@ -67,14 +67,13 @@ writeBuild({ root: builds, name: jobs['demo-florist'].toLowerCase() },
   [{ path: 'index.html', bytes: new TextEncoder().encode(PAGE) }]);
 
 const d = schedulerDeps({ host: o.host, folder: path.join(tmp, 'sched'),
-  builds, now, hostIp: '198.51.100.7',
+  builds, now,
   http: async (r) => {
     const res = await gatedFetch(`http://127.0.0.1:${port}${new URL(r.url)
       .pathname}`);
     return { status: res.status, headers: {},
       body: new Uint8Array(await res.arrayBuffer()) };
-  },
-  resolver: { a: async () => ['198.51.100.7'], cname: async () => [] } });
+  } });
 const outbox = path.join(tmp, 'sched', 'outbox');
 
 async function run(label) {

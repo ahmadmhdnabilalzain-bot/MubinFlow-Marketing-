@@ -140,14 +140,17 @@ test('R10: a dropped guide\'s writer hears why, answers, and is answered',
     assert.match(got.block, /gave no numbers/);
   });
 
-test('R16: a ruling to go on lets the step and the approval pass',
+test('R16: a ruling lifts no differing headline: held with one row',
   async () => {
     const w = world();
     const r = await run(w, { ask: seat(['differs'], [], true) });
-    assert.equal(r.ok, true, r.message);
-    assert.equal(matchDue(read(w.file)), false);
-    const problems = buildMatchProblems(read(w.file), 3, w.file);
-    assert.doesNotMatch(problems.join(), /differs from the approved/);
+    assert.equal(r.ok, false);
+    assert.equal(matchDue(read(w.file), w.file), true);
+    const rows = read(w.file).approvals.filter((x) => x.kind === 'held');
+    assert.equal(rows.length, 1, JSON.stringify(rows));
+    assert.equal(rows[0].talk, rows[0].matter);
+    assert.match(rows[0].why, /is ruled "stands", not lifted/);
+    assert.match(rows[0].why, /a finding is defect/);
   });
 
 test('R16: a ruling to stop keeps the build held', async () => {
@@ -155,7 +158,7 @@ test('R16: a ruling to stop keeps the build held', async () => {
   const r = await run(w, { ask: seat(['differs'], [], false) });
   assert.equal(r.ok, false);
   assert.match(r.message, /after 2 repairs/);
-  assert.equal(matchDue(read(w.file)), true);
+  assert.equal(matchDue(read(w.file), w.file), true);
   // nothing after it: no approval, so no payment for it, and no more calls
   assert.match(buildMatchProblems(read(w.file), 3, w.file).join(),
     /differs from the approved/);

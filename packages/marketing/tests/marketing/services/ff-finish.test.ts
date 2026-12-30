@@ -25,12 +25,14 @@ async function rig(runner?: FinishRunner, viewer = {}) {
   const tl = await ports.files.put(CLIENT, { purpose: "other",
     extension: "json", bytes: new TextEncoder().encode("{}") });
   if (!tl.ok) throw new Error(tl.message);
-  const run = async (agent: string, artifact: string) => {
-    const step = { kind: "start", artifact, version: 1, period: PERIOD,
+  const run = async (agent: string, artifact: string,
+    kind = "start", version = 1) => {
+    const step = { kind, artifact, version, period: PERIOD,
       by: agent, key: "k1" } as MarketingStep;
     const task = { id: marketingTaskId(CLIENT, step), client: CLIENT,
-      agent: agent as never, artifact: artifact as never, step: "start",
-      version: 1, key: "k1", todo: marketingTodoOf(step), builtFrom: [],
+      agent: agent as never, artifact: artifact as never,
+      step: kind as "start", version, key: "k1",
+      todo: marketingTodoOf(step), builtFrom: [],
       period: PERIOD, state: "running" as const,
       createdAt: "2026-12-06T09:00:00.000Z" };
     await ports.store.create(CLIENT, "task", task);
@@ -104,6 +106,30 @@ describe("film_finish", () => {
       expect(l.ok && l.records.map((x) => x.record.rateClass))
         .toEqual(["cinematic"]);
     });
+  it("stamps an export with the version its run makes", async () => {
+    const r = await rig(ok);
+    await storeDoc(r, "production-plan", 1, "signed-off", signed);
+    await storeDoc(r, "rough-cut", 1, "signed-off", signed);
+    await storeDoc(r, "grade-pass", 1, "draft");
+    await storeDoc(r, "sound-pass", 1, "draft");
+    // version 2 was sent back: this run makes version 3
+    const h = await r.run("film-editor", "video-deliverable", "submit", 2);
+    const a = await call(h, act(r.tl, "export", "key-export-1",
+      { profile: "instagram.reel" }));
+    await call(h, waitOn(a.output.job));
+    const l = await r.ports.store.list(CLIENT, "finishing-act", () => true);
+    expect(l.ok && l.records.map((x) => x.record.docVersion)).toEqual([3]);
+  });
+  it("exports only in the design's or video's own task", async () => {
+    const r = await rig(ok);
+    await storeDoc(r, "production-plan", 1, "signed-off", signed);
+    await storeDoc(r, "rough-cut", 1, "signed-off", signed);
+    await storeDoc(r, "grade-pass", 1, "draft");
+    await storeDoc(r, "sound-pass", 1, "draft");
+    const h = await r.run("film-editor", "grade-pass");
+    expect(said(await call(h, act(r.tl, "export", "key-export-1",
+      { profile: "instagram.reel" })))).toMatch(/own task/);
+  });
   it("keeps a refusal of the engine, with its words and no file",
     async () => {
       const no: FinishRunner = async () => ({ ok: false, code: "refused",

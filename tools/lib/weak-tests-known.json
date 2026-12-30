@@ -987,9 +987,7 @@
   "source-search:355d184cff"
  ],
  "tests/journeys/front-walk.test.ts": [
-  "every:d1ed021c8b",
-  "every:b834df0187",
-  "every:f8f9942f2f"
+  "every:b834df0187"
  ],
  "tests/journeys/logo.test.ts": [
   "no-assertion:33a0c717e6",
@@ -1328,9 +1326,6 @@
  ],
  "tools/review-image-branches.test.mjs": [
   "loop-only:3352b253c9"
- ],
- "tools/review-picture-models.test.mjs": [
-  "loop-only:6f08db7dac"
  ],
  "tools/review-site-docs.test.mjs": [
   "every:017939c958"

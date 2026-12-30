@@ -8,7 +8,7 @@
 // in its own words with the new version. Code files no act.
 import {
   marketingTalkActed, marketingTalkDue,
-  marketingTalkForced, marketingTalkHeld, marketingTalkLine,
+  marketingMarkOf, marketingTalkForced, marketingTalkHeld, marketingTalkLine,
   marketingTalkMended, marketingTalkNextId,
   marketingTalkUp, marketingTalkVerdict, type MarketingTalk,
   type MarketingTalkSeats, type MarketingTalkShelf,
@@ -16,6 +16,8 @@ import {
 import type { ReaderId, ReadingRecord } from "./types";
 
 const WRITER = "copywriter";
+const RULED = "Ruled on lines: ";
+const AGAIN = "Asked once more on the ruling.";
 /** The agent each reader is; the back translation is the editor's. */
 export const PANEL_READER_AGENT: Record<ReaderId, string> = {
   editor: "arabic-editor", gulf: "gulf-reader",
@@ -35,6 +37,19 @@ function openOf(id: ReaderId, r: ReadingRecord | undefined,
     found: r.findings.map((f) => `line ${f.line}: ${f.problem}`).join("; ")
       || (drift ? "the meaning drifted" : `verdict ${r.verdict}`) };
 }
+
+/** The shared mark, over lines with marks nobody sees taken out too. */
+const markOf = (lines: readonly string[]) => marketingMarkOf(lines.map((l) =>
+  l.normalize("NFKC").replace(/[\p{Cf}\u0640]/gu, "")));
+
+const note = (t: MarketingTalk, text: string, at: string): MarketingTalk =>
+  ({ ...t, turns: [...t.turns, { by: WRITER, kind: "event", text, at }] });
+
+/** A ruled change still owed on exactly the lines that were ruled on. */
+const unchanged = (t: MarketingTalk, lines: readonly string[]) =>
+  marketingTalkDue(t)
+  && t.turns.filter((x) => x.text.startsWith(RULED)).at(-1)?.text
+    === RULED + markOf(lines);
 
 export class PanelTalks {
   private readonly ids = new Set<string>();
@@ -56,10 +71,25 @@ export class PanelTalks {
     return marketingTalkHeld(await this.all());
   }
 
-  /** The writer's own words with its rewrite, to every open talk, and
-   * as its act on every ruling that waits for one. */
-  async answer(words: string, at: string) {
+  /** The rulings to put to the writer once more: it has answered them
+   * with the same lines, and was not yet asked again. */
+  async owedAgain(lines: readonly string[], at: string) {
+    const rulings: string[] = [];
     for (const t of await this.all()) {
+      if (!unchanged(t, lines)
+        || t.turns.some((x) => x.text === AGAIN)) continue;
+      await this.shelf.put(note(t, AGAIN, at));
+      rulings.push(t.answer!);
+    }
+    return [...new Set(rulings)];
+  }
+
+  /** The writer's own words with its rewrite, to every open talk, and
+   * as its act on every ruling that waits for one. The lines it was
+   * ruled on, sent back, are no act: the talk stays held. */
+  async answer(words: string, at: string, lines: readonly string[]) {
+    for (const t of await this.all()) {
+      if (unchanged(t, lines)) continue;
       if (marketingTalkDue(t)) {
         const m = marketingTalkActed(t, { words }, at);
         if (!m.ok) throw new Error(m.why);
@@ -96,14 +126,16 @@ export class PanelTalks {
   /** A piece given up on: what is open goes up and is ruled. Gives the
    * readers whose refusal the ruler says the piece stands against. */
   async finish(seats: MarketingTalkSeats | undefined,
-    now: () => string): Promise<Set<ReaderId>> {
+    now: () => string,
+    lines: readonly string[]): Promise<Set<ReaderId>> {
     const lifted = new Set<ReaderId>();
     if (seats === undefined) return lifted;
     for (const t of await this.all()) {
       if (t.state === "confirmed") continue;
       const up = await marketingTalkUp(marketingTalkForced(t), seats, now,
         (x) => this.shelf.put(x));
-      await this.shelf.put(up);
+      await this.shelf.put(marketingTalkDue(up)
+        ? note(up, RULED + markOf(lines), now()) : up);
       if (up.state !== "confirmed" || up.stands !== true) continue;
       for (const r of READING) {
         if (up.id.startsWith(this.id(r))) lifted.add(r);

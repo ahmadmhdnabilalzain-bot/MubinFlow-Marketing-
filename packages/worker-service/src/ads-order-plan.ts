@@ -12,7 +12,8 @@ import { type AdsPlan, type AdsPlatform, type AdsTotals } from "./ads-ports";
 import { want } from "./ads-switch";
 import { retire } from "./ads-order-build";
 
-export type AdsGo = "next" | "wait";
+/** `held`: our side waits, not the client. */
+export type AdsGo = "next" | "wait" | "held";
 
 /** An ad account that is not the client's own (WLA-07). */
 export class StrangerAccount extends Error {
@@ -23,15 +24,32 @@ export class StrangerAccount extends Error {
 
 /** Ad accounts of the client's own; one link for each platform ticked
  * and not yet linked. The month before we start is read once. */
+/** Time our check was failing is none of the client's days: the count
+ * moves on by exactly that, and the day we asked stays what it was. */
+function notOurTime({ s, at }: AdsRun): void {
+  if (!s.linkDownAt) return;
+  if (s.linkAsked) {
+    s.linkAway = (s.linkAway ?? 0) + Date.parse(at)
+      - Date.parse(s.linkDownAt);
+  }
+  delete s.linkDownAt;
+}
+
 export async function link(r: AdsRun): Promise<AdsGo> {
-  const all = await r.p.accounts.linked(r.client, r.order);
+  const all = await named("the client's ad accounts are not read",
+    r.p.accounts.linked(r.client, r.order)).catch((e: Error) => {
+    r.s.linkDownAt ??= r.at;
+    throw e;
+  });
+  notOurTime(r);
   const bad = all.find((a) => !a.owned);
   if (bad) throw new StrangerAccount(bad.platform);
   r.s.linked = all;
   const ticked = r.cfg.form.platforms.map((x) => x.platform);
   const missing = ticked.filter((x) => !all.some((a) => a.platform === x));
   if (missing.length === 0) {
-    r.s.baseline ??= await baseline(r, ticked);
+    r.s.baseline ??= await named("the past figures before the start are "
+      + "not read", baseline(r, ticked));
     return "next";
   }
   const ask = missing.filter((m) => !r.s.asked.includes(m));
@@ -39,10 +57,16 @@ export async function link(r: AdsRun): Promise<AdsGo> {
     const links = await Promise.all(ask.map((m) =>
       r.p.accounts.connectUrl(r.client, r.order, m)));
     r.s.asked.push(...ask);
+    r.s.linkAsked = r.at;
+    delete r.s.linkAway;
     await tell(r, `link/${ask.join("-")}`, say.linkAccounts(links));
   }
   return "wait";
 }
+
+/** A failed read says which one it was. */
+const named = <T>(what: string, read: Promise<T>): Promise<T> =>
+  read.catch((e: Error) => { throw new Error(`${what}: ${e.message}`); });
 
 async function baseline(r: AdsRun, platforms: AdsPlatform[]) {
   const to = addDays(r.cfg.periodStart, -1);

@@ -8,6 +8,66 @@
   "store: group, then key. English only, never Arabic letters."
  ],
  "lines": {
+  "search-watch": {
+   "approve": [
+    "read your change set and approve it or send your comments"
+   ],
+   "brief": [
+    "fill in the search form"
+   ],
+   "fix": [
+    "say yes or no to the fixes we proposed"
+   ],
+   "readback": [
+    "confirm what we read back to you"
+   ]
+  },
+  "logo-watch": {
+   "facts": [
+    "send us these details for your logo files: {items}"
+   ]
+  },
+  "order-notes": {
+   "closed": [
+    "We asked you to {owes} on {day} and have not heard back for ",
+    "30 days, so we have closed this order. As the terms say, there ",
+    "is no refund. To go ahead, please place a new order."
+   ]
+  },
+  "support-answer": {
+   "stillWorking": [
+    "We are still working on your message. We will write to you as soon ",
+    "as we have the answer."
+   ]
+  },
+  "support-entry": {
+   "ackChat": [
+    "We have your message and will reply here."
+   ]
+  },
+  "post": {
+   "dateToBeSet": [
+    "Date to be set"
+   ]
+  },
+  "team-matter": {
+   "rowWaits": [
+    "A matter is still unanswered a day after it went to the ",
+    "operations manager. Read it and answer it"
+   ],
+   "answerRow": [
+    "This cannot be marked done. Answer the row itself; it then ",
+    "leaves this page by itself"
+   ]
+  },
+  "request-routing": {
+   "pastAllowance": [
+    "Your changes are used up. Our team has your request."
+   ],
+   "asItWas": [
+    "We have not made this change, so it stays as it was."
+   ]
+  },
   "brand-guide": {
    "t045": [
     "Backgrounds and panels"
@@ -881,6 +941,12 @@
    ]
   },
   "logo": {
+   "ask.facts": [
+    "answer the question we asked about your business"
+   ],
+   "ask.brief-approval": [
+    "read your design brief and say yes, or tell us what to change"
+   ],
    "auto.kit": [
     "your logo, cards, signatures, stamp, letterhead and ",
     "presentation"
@@ -899,6 +965,46 @@
    ]
   },
   "social": {
+   "lines.month-ready-some": [
+    "Your month is ready: {count} posts, each with its caption, ",
+    "hashtags, date and time. Sign in to approve them or tell us what ",
+    "to change. Posts with no answer in {hours} hours are approved for ",
+    "you, except a video we have not yet looked at."
+   ],
+   "lines.month-reminder-some": [
+    "A reminder: some of your posts are still waiting for you. With no ",
+    "answer they are approved for you in {left} hours, except a video ",
+    "we have not yet looked at."
+   ],
+   "lines.video-late": [
+    "Your video for {day} on {platform} has not gone out: we have not ",
+    "finished our own last look. We will tell you its new day."
+   ],
+   "lines.video-follows": [
+    "Your video for {day} on {platform} follows after our own last ",
+    "look. You do not need to do anything."
+   ],
+   "lines.video-day": [
+    "Your video for {day} on {platform} is ready. It goes out on {to}."
+   ],
+   "lines.slot-waits": [
+    "Your post for {day} on {platform} waits for your yes. It goes out ",
+    "on the next free day after you answer."
+   ],
+   "lines.slot-script-waits": [
+    "Your video for {day} on {platform} waits for your yes to its ",
+    "script. It goes out on the next free day after you answer."
+   ],
+   "lines.not-included": [
+    "Not included in your content: {list}."
+   ],
+   "lines.delivery-missing": [
+    "Your content is ready to download. Not included: {list}."
+   ],
+   "lines.not-changed": [
+    "We did not make this change. Your piece is as it was. ",
+    "It goes out only when you approve it."
+   ],
    "month.learnt": [
     "What we have learnt about how you like things"
    ],
@@ -1014,10 +1120,17 @@
     "promised: {made} of {total} posts are ready. We are sorry. The ",
     "rest will follow as soon as they are made."
    ],
-   "lines.slot-moved": [
-    "Your post for {day} on {platform} was not ",
-    "approved in time, so it was not published. It moves to {to} at ",
-    "{time}."
+   "lines.month-reminder-one": [
+    "A reminder: one of your posts is still waiting for you. With no ",
+    "answer it is approved for you in {left} hours."
+   ],
+   "lines.month-silence-one": [
+    "You did not answer in {hours} hours, so one of your posts was ",
+    "approved as agreed."
+   ],
+   "lines.month-reminder-wait-one": [
+    "A reminder: one of your posts is still waiting for you. It stays ",
+    "waiting until you answer."
    ],
    "lines.first-day-moved": [
     "Your first publishing day is now {first}, so ",
@@ -1272,7 +1385,11 @@
    "guide.own": [
     "Once you approve a post, we schedule it on the accounts ",
     "you connect. Every post is yours to use as you wish."
-   ]
+   ],
+    "lines.ours-changed": [
+      "We changed one of your videos after our own check. ",
+      "Please look at the new one: it goes out only with your yes."
+    ]
   },
   "ads-order": {
    "belowMinimum": [
@@ -1432,6 +1549,9 @@
    ]
   },
   "order": {
+   "ask-in-chat": [
+    "You can ask us about it in your chat."
+   ],
    "read-back": [
     "Here is what we understood: {page} Tap conf",
     "irm if this is right, or tell us what is wro",
@@ -1516,26 +1636,46 @@
     "Your order is waiting on our side, so work on this step is ",
     "not under way yet. We are working on it and you do not need ",
     "to do anything. We will tell you when work starts."
-   ],
-   "looking-into-it": [
-    "Something on our side is holding your work. We are working on ",
-    "it and you do not need to do anything. We will tell you when ",
-    "it carries on."
    ]
   },
   "delay": {
    "still-trying": [
-    "We have not been able to finish {what} yet. We try again on our ",
-    "own, next in {time}. You do not need to do anything."
+    "We have not been able to finish {what} yet. We are still on it ",
+    "and will write to you tomorrow at the latest. You do not need to ",
+    "do anything."
    ],
-   "message-time": [
-    "There is a short delay with {what}. We are on it and ",
-    "expect to be back on track in {time}."
+   "team": [
+    "Something on our side is holding {what}. We are working on it and ",
+    "you do not need to do anything. We will tell you when it moves."
    ],
-   "picture-composed": [
-    "We made one part of your site from your brand, type and ",
-    "screens, without a picture. You can ask for another picture ",
-    "when you check your site."
+   "team-last": [
+    "Something on our side is holding {what}. We are working on it and ",
+    "you do not need to do anything."
+   ],
+   "moving": [
+    "Good news: {what} is moving again."
+   ],
+   "logo": [
+    "your logo"
+   ],
+   "ads": [
+    "your ads"
+   ],
+   "search": [
+    "your search work"
+   ],
+   "posts": [
+    "your posts"
+   ],
+   "schedule": [
+    "your posting schedule"
+   ],
+   "post": [
+    "your post for {day} on {platform}"
+   ],
+   "short": [
+    "There is a short delay with {what}. We are on it and will write ",
+    "to you tomorrow at the latest."
    ]
   },
   "documents": {
@@ -1852,6 +1992,9 @@
    ]
   },
   "search": {
+   "msg.report": [
+    "Your monthly report is ready. Open it on your order page."
+   ],
    "themes.title": [
     "Keyword themes and content briefs"
    ],
@@ -2766,6 +2909,20 @@
     "each campaign whose name starts “MubinFlow - Marketing” and ",
     "press Pause."
    ],
+   "lastUnread": [
+    "Your ads order is closed. The last figures from {name} could ",
+    "not be read, so they are not in what we showed you. Our team ",
+    "has been told."
+   ],
+   "endedTeam": [
+    "{name}: the days planned for these ads are over, so they did ",
+    "not start. Our team is planning new days and will be in ",
+    "touch."
+   ],
+   "stoppedNow": [
+    "Your ads are stopped: the platform has confirmed it. Nothing ",
+    "more is spent on them."
+   ],
    "daysOver": [
     "{name}: the days of this campaign are over, so we did not ",
     "start it again. Our team has been told."
@@ -2891,12 +3048,22 @@
    ]
   },
   "schedule-order": {
+   "postedOut": [
+    "Your post for {day} on {platform} is out."
+   ],
+   "partlyPost": [
+    "Only part of {post} went out. Published: {went}. Not published: ",
+    "{missed}. We are looking into it."
+   ],
+   "heldPost": [
+    "We did not send {post}: {why}. We are fixing it."
+   ],
    "postYourself": [
-    "The post \"{id}\" could not be published. Please post it ",
-    "yourself: the files and the caption are on your page."
+    "We could not publish {post}. Please post it yourself: the files ",
+    "and the caption are on your page."
    ],
    "slotMoved": [
-    "The post \"{id}\" has a new time: {when} (Gulf time)."
+    "We moved {post}: the new time is {when} (Gulf time)."
    ]
   },
   "platforms": {
@@ -3184,6 +3351,32 @@
     "We received a second payment for this order. Our team will ",
     "write to you about it."
    ]
+  },
+  "team-film": {
+    "film": [
+      "The film to watch"
+    ],
+    "words": [
+      "What is wrong with it (the client never sees this)"
+    ],
+    "goesOn": [
+      "Watched, goes on"
+    ],
+    "notGood": [
+      "Not good: send it back"
+    ],
+    "watchIt": [
+      "Watch the film and answer it here."
+    ],
+    "noWords": [
+      "Write what is wrong with it first."
+    ],
+    "wordsWithYes": [
+      "Clear the box to pass the film, or press Not good."
+    ],
+    "turned": [
+      "Turned down: waiting for the new film"
+    ]
   }
  }
 }

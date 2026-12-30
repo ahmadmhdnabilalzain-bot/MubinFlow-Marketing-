@@ -3,8 +3,9 @@
 // verdict closes the report call the analyst makes anyway; the report is
 // handed back only once that talk is confirmed.
 import path from 'node:path';
+import { orderText } from './ruled-order.mjs';
 import { cleared } from './talk-maker.mjs';
-import { onNewWork } from './talk-ruling.mjs';
+import { onNewWork, Refused } from './talk-ruling.mjs';
 import { settle } from './talks.mjs';
 import { askerCheck, bossTalk, fileTalks, nextTalkId, verdictOf }
   from './talk-seat.mjs';
@@ -60,18 +61,22 @@ export async function studyReport({ dir, sheets, task, stills, claude }) {
         return JSON.stringify(got.verdict);
       }, {}, save);
       if (!taken) {
-        throw new Error(`${t.asker} did not take the work on the ruling`);
+        const No = t.turns.at(-1).silent ? Error : Refused;
+        throw new No(`${t.asker} did not take the work on the ruling`);
       }
       report = got.report;
     }),
     ...bossTalk(async (role, step, said, channel) =>
-      (await claude({ task: said, role, channel })).text) });
+      (await claude({ task: said, role, channel })).text),
+    // no made piece: the ruling is the answer
+    lift: 'own' });
   cleared(talk);
   const ruled = talk.turns.some((x) => x.kind === 'ruling');
   // taken up after a stop, a ruled talk ends with no report call made:
   // the report is written under the ruling, which ends the matter
   report ??= await claude({ stills, task: `${task(parts)}\n\nThe ruling `
-    + `on the reel sheets, to be followed:\n${talk.answer}` });
+    + `on the reel sheets, to be followed:\n${orderText(talk,
+      material())}` });
   return ruled ? { ...report,
     text: `${report.text}\n\n## Ruling on the sheets\n${talk.answer}` }
     : report;

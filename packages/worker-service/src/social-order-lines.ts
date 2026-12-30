@@ -4,7 +4,9 @@
 // shown once the group has its gate record (4me); until then the client
 // reads the English. A missing line or an unfilled slot throws, so no
 // message leaves with a hole in it.
-import { marketingClientLine } from "@payroll/contract";
+import {
+  MARKETING_ASK_IN_CHAT, marketingClientLine,
+} from "@payroll/contract";
 
 export type Words = { en: string; ar: string };
 
@@ -12,7 +14,9 @@ const IDS = ["intake", "payment", "making",
   "making-one", "preview", "reminder",
   "silence", "revising", "revised", "revision-used", "delivery", "done",
   "hold", "busy-revising", "busy-approved", "month-making", "month-ready",
-  "month-reminder", "month-silence", "month-late", "slot-moved",
+  "month-reminder", "month-silence", "month-reminder-one",
+  "month-silence-one", "month-reminder-wait-one", "month-late",
+  "slot-waits", "slot-script-waits",
   "first-day-moved", "scripts-open", "scripts-closed", "script-returned",
   "script-approved", "script-settled", "script-ready",
   "month-making-plan", "direction-choose", "direction-reminder",
@@ -21,21 +25,41 @@ const IDS = ["intake", "payment", "making",
   "preview-wait", "revised-wait", "reminder-wait", "month-ready-wait",
   "month-reminder-wait", "direction-choose-wait",
   "direction-reminder-wait", "window-changed",
-  "window-changed-wait"] as const;
+  "window-changed-wait", "not-changed", "not-included",
+  "delivery-missing", "ours-changed", "video-follows", "video-day",
+  "month-ready-some", "month-reminder-some", "video-late"] as const;
 
-const NAMES: Record<string, string> = { instagram: "Instagram",
+export const NAMES: Record<string, string> = { instagram: "Instagram",
   tiktok: "TikTok", facebook: "Facebook", linkedin: "LinkedIn",
   x: "X", youtube: "YouTube", snapchat: "Snapchat", pinterest: "Pinterest",
   threads: "Threads" };
 
 /** A day as the reader says it: `28 Dec 2026`, and in Arabic words
  * with Western digits (the Gulf's habit in print). */
-function dayIn(iso: string, lang: "en" | "ar"): string {
+export function dayIn(iso: string, lang: "en" | "ar"): string {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso;
   return new Intl.DateTimeFormat(lang === "ar" ? "ar-AE-u-nu-latn"
     : "en-GB", { day: "numeric", month: "short", year: "numeric",
     timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
 }
+
+const NAMED: Record<string, string> = { static: "post",
+  carousel: "carousel", motion: "video", cinematic: "video" };
+
+type Gone = { form: string; day: string; part?: string | undefined };
+
+/** A line about pieces left out, ending with where to ask (4qp). */
+export function leftOutLine(id: "not-included" | "delivery-missing",
+  gone: Gone[]): Words {
+  const line = socialLine(id, { list: missingNames(gone) });
+  const ask = marketingClientLine(MARKETING_ASK_IN_CHAT);
+  return { en: `${line.en} ${ask.en}`, ar: `${line.ar} ${ask.ar}` };
+}
+
+/** The pieces left out, as the client knows them. */
+export const missingNames = (gone: Gone[]) => gone.map((g) =>
+  `${g.part ? `the ${g.part} of ` : ""}the ${NAMED[g.form] ?? "piece"} of ${
+    dayIn(g.day, "en")}`).join(", ");
 
 const word = (n: string, v: string | number, lang: "en" | "ar") =>
   ["day", "first", "to"].includes(n) ? dayIn(String(v), lang)
@@ -55,6 +79,10 @@ export function makingLine(f: object, count: number): Words {
 export function socialLine(id: string, vars: Vars = {}): Words {
   // the reader's own reply to a comment: its words, not a stored line
   if (id === "answer") return asWritten(vars["answer"]);
+  // one post is "was" and "is", never "were" and "are"
+  if (vars["count"] === 1 && (IDS as readonly string[])
+    .includes(`${id}-one`)) return socialLine(`${id}-one`,
+    { ...vars, count: "one" });
   if (!(IDS as readonly string[]).includes(id)) {
     throw new Error(`no social line ${id}`);
   }

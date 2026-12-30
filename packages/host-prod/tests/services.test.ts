@@ -62,6 +62,8 @@ describe("the product's services over the built host", () => {
       const before = await run();
       expect(before.lastCause).toContain("no sign-up service");
       const w = await hostServices(h).signup();
+      // the order's questions are answered, else the money is held
+      await giveList(h.ports.store, CLIENT, ORDER, "website");
       await w.book.saveOrder(awaiting(h.time.iso()));
       await giveList(h.ports.store, CLIENT, ORDER, "website");
       // a signature that is not the provider's pays for nothing

@@ -22,6 +22,10 @@ const F = (at, why) => ({ at, kind: 'fixed', why });
 
 export const RULES = [
   G('org/client-arabic/', 'the store client code reads (group files)'),
+  M('packages/contract/src/marketing-internals.ts',
+    'Arabic marks a word is cut by; never shown'),
+  M('tools/lib/lift-ask.mjs', 'the marks a review is split by; never shown'),
+  S('tools/lib/had-testkit.mjs', 'made-up praise of the stand-in seats'),
   G('apps/web/src/messages/', 'the app messages and their records'),
   M('tools/lib/five-services-allowed.json',
     'lines the five-services scan lets stand; never shown'),
@@ -73,9 +77,19 @@ export const RULES = [
     'briefing output check detectors'),
   S('tools/lib/concept-flow-kit.mjs', 'fixture builder'),
   S('tools/lib/readback-testkit.mjs', 'fixture builder'),
+  M('tools/lib/really-changed.mjs', 'the Arabic per cent sign, counted as '
+    + 'a word when two works are compared; never shown'),
   M('tools/lib/legal-text.mjs',
     'letters and marks that show a legal text is Arabic and whole'),
   S('tools/lib/site-testkit.mjs', 'fixture builder'),
+  S('tools/lib/held-roads-testkit.mjs', 'fixture builder'),
+  S('tools/lib/told-testkit.mjs', 'stand-in seats of a test'),
+  S(['tools/judge-walk-testkit.mjs', 'tools/talk-probes/renewed.mjs'],
+    'made-up words of a test'),
+  M('tools/lib/unjudged.mjs',
+    'words a judge writes to say it saw nothing; never shown'),
+  M(['tools/lib/hard-words.mjs', 'tools/lib/strict-answer.mjs'],
+    'words an agent\'s reply or finding is matched by; never shown'),
   M('tools/lib/concept-rivals.mjs',
     'Arabic joining words and commas cut from a search; never shown'),
   M('tools/lib/web-runtime/section/claims.mjs',
@@ -307,7 +321,7 @@ export const RULES = [
     'words that tell an age, matched in a picture brief; never shown'),
   M(['packages/contract/src/marketing-dossier-words.ts',
     'packages/marketing/src/marketing/services/lesson-match.ts',
-    'tools/lib/client-wording.mjs', 'tools/lib/picture-again.mjs',
+    'tools/lib/client-wording.mjs',
     'tools/lib/removed-words.mjs',
     'tools/lib/site-build/blocks/figures.mjs',
     'tools/lib/site-build/blocks/story.mjs',
@@ -326,7 +340,7 @@ export const RULES = [
   M(['packages/contract/src/marketing-agent-words.ts',
     'tools/lib/brand-rules.mjs', 'tools/lib/social-claims.mjs',
     'tools/lib/social-piece-faults.mjs', 'tools/lib/people-age.mjs',
-    'tools/lib/picture-again.mjs', 'tools/lib/web-guide.mjs',
+    'tools/lib/web-guide.mjs',
     'packages/marketing/src/marketing/services/lesson-match.ts'],
   'words the checks look for; never shown'),
   M(['tools/lib/site-build/blocks/figures.mjs',
@@ -353,6 +367,18 @@ export const RULES = [
   M(['tools/lib/social-genfilm-bed.mjs',
     'tools/lib/social-genfilm-finish.mjs'],
   'Ramadan words and "no music" matched in a client\'s words; never shown'),
+  M(['packages/marketing/src/marketing/services/consent-sentences.ts',
+    'tools/lib/media-withdrawal.mjs'],
+  'the Arabic question mark a text is split into sentences by; never '
+    + 'shown'),
+  M('packages/marketing/src/marketing/services/consent-words.ts',
+    'refusal and person words a client\'s message is read by; they only '
+    + 'hold a use for the second seat, never grant one; never shown'),
+  S(['tools/lib/page-seen-testkit.mjs', 'tools/lib/talk-returned-rows.mjs',
+    'tools/talk-probes/copy-pages-named.mjs',
+    'tools/talk-probes/ruled-brief-arabic.mjs',
+    'tools/talk-probes/site-legal.mjs'],
+  'made-up pages and stand-in seats of the tests; no client'),
 ];
 
 

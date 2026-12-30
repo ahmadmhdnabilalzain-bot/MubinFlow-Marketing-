@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
-import { changeRows } from './lib/held-rows.mjs';
+import { releaseAll } from './lib/card-release-testkit.mjs';
 import { MEND } from './lib/card-meaning.mjs';
 import { runCardStep } from './lib/card-steps.mjs';
 import { FRESH_SYSTEM } from './lib/fresh-eyes.mjs';
@@ -28,6 +28,11 @@ function scripted(spoil) {
   // a retry that carries the reasons is told apart from a first writing
   const first = [];
   deps.ask = async (q) => {
+    // the ranker's own word on a talk carried from the record
+    if (q.task?.startsWith('Confirm or not.')) {
+      return { costUsd: 0, model: q.model, text: JSON.stringify({
+        settled: true, words: 'It stands as scored.' }) };
+    }
     const r = await real(q);
     // the rule reader and the drop talk are not parts these tests spoil
     // or count
@@ -76,7 +81,7 @@ test('a ranking that scored too few holds; released, it is asked again,'
   // its cards' talks are not confirmed: held as filed, nothing bought
   assert.equal((await step(t.file, t.deps)).ok, false);
   assert.deepEqual(t.asked, []);
-  changeRows(t.file, 'job-1', 'concept-cards', () => null);
+  releaseAll(t.file);
   const r = await step(t.file, t.deps);
   assert.equal(r.ok, true, r.message);
   // one ranking for each writing, one after the review; no writer again

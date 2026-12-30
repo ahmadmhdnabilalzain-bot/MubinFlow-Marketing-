@@ -7,6 +7,7 @@ import { DESK, PHONE } from "../../contract/src/site-widths.mjs";
 import type { MarketingFiles } from "@payroll/marketing/marketing";
 import { chromium, type Browser, type Page } from "playwright-core";
 import { findChromium } from "./chromium";
+import { launchQuiet } from "./quiet-build.mjs";
 import { type GuardOptions } from "./guard";
 import { type Net } from "./net";
 import type { Door } from "./proxy";
@@ -26,6 +27,11 @@ export type SiteLookOptions = GuardOptions & {
   isPrivate?: (ip: string) => boolean;
 };
 
+const OFF = ["PrivateNetworkAccessChecks", "NetworkTimeServiceQuerying",
+  "OptimizationHints", "MediaRouter", "DialMediaRouteProvider", "Translate",
+  "AutofillServerCommunication", "InterestFeedContentSuggestions",
+  "HttpsUpgrades"];
+
 /** What the browser is started with: it can reach the door and
  * nothing else, resolves no name itself, and sends nothing in the
  * background. */
@@ -34,7 +40,13 @@ export const lock = (door: string) => ["--no-sandbox", "--hide-scrollbars",
   "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
   "--disable-quic", "--disable-background-networking", "--no-pings",
   "--disable-component-update", "--disable-sync",
-  "--disable-features=PrivateNetworkAccessChecks",
+  // background networking off still leaves the sign-in check
+  "--gaia-url=http://127.0.0.1:1",
+  "--no-first-run", "--disable-default-apps", "--disable-domain-reliability",
+  "--disable-client-side-phishing-detection",
+  // the last such switch is the only one read, so it replaces the driver's
+  // own list: every background caller is named here
+  `--disable-features=${OFF.join(",")}`,
   "--force-webrtc-ip-handling-policy",
   "--webrtc-ip-handling-policy=disable_non_proxied_udp"];
 
@@ -60,7 +72,7 @@ export async function window(browser: Browser, view: MarketingSiteView) {
 export async function launch(o: SiteLookOptions, door: Door) {
   const exe = o.chromium ?? findChromium();
   if (!exe) throw new Failed("no Chromium was found on this machine");
-  return chromium.launch({ executablePath: exe,
+  return launchQuiet(chromium, { executablePath: exe,
     args: lock(door.address) });
 }
 
@@ -82,6 +94,11 @@ export async function load(page: Page, url: string, net: Net, ms: number) {
     throw new Failed(`the page did not load: ${String(
       (e as Error).message).split("\n")[0]}`.slice(0, 300));
   }
+  // the door's own 403 comes back as a page in some builds: its reason is
+  // the answer, never "behind a sign-in"
+  const shut = status === 403
+    ? net.refused.get(new URL(page.url()).hostname.toLowerCase()) : undefined;
+  if (shut !== undefined) throw new Refused(shut);
   await page.waitForLoadState("networkidle", { timeout: 4000 })
     .catch(() => undefined);
   return status;

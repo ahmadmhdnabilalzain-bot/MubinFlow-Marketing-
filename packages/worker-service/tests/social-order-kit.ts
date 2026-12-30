@@ -6,6 +6,7 @@ import { SERVICE_DEFAULTS } from "../src/settings";
 import { memoryRecords } from "../src/records";
 import { queuedMessages } from "../src/client-messages";
 import { sending } from "./sender-kit";
+import { alarmStore } from "./social-alarm-store";
 import type { JobPorts } from "../src/types";
 import type {
   ClientAct, SocialFacts, SocialOrderPorts, SocialPiece,
@@ -71,11 +72,11 @@ export function rig(s: ReturnType<typeof stub>, h: Hooks = {}) {
     ports: { socialOrders: s.ports } as JobPorts,
     host: { run: {}, ports: {
       notify: { put: async () => ({ ok: true }) },
-      store: { get: async () => ({ ok: false }),
+      store: alarmStore({
         list: async () => ({ ok: true, records: [] }),
         acquireRunLease: async () => ({ ok: true }),
         renewRunLease: async () => ({ ok: true }),
-        releaseRunLease: async () => ({ ok: true }) } } } } as never;
+        releaseRunLease: async () => ({ ok: true }) }) } } } as never;
   const row = JOBS.find((j) => j.id === "social-order")!;
   return { rec, e,
     tick: () => socialOrderJobs(e, row, "demo-bakery",

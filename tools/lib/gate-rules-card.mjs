@@ -24,7 +24,7 @@ import { rivalNames } from './concept-rivals.mjs';
 import { withInkAndGround } from './brand-pair.mjs';
 import { brandKept } from './brand-source.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
-import fs from 'node:fs';
+import { featuresOf } from './needed-file.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 export const CARD_ART = 'concept-card';
@@ -50,10 +50,6 @@ const withCtx = (c) => ({ t: slotTable(c.order), order: c.order,
 const each = (c, fn) => {
   const x = withCtx(c);
   return cardsOf(c.body).flatMap((card, i) => fn(card, idOf(card, i), x));
-};
-const featuresOf = (order) => {
-  try { return JSON.parse(fs.readFileSync(order.productFeatures?.file,
-    'utf8')).features ?? {}; } catch { return {}; }
 };
 const namedRivals = (order, text) => rivalNames(order).filter((n) =>
   new RegExp(`(?<![\\w-])${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`
@@ -160,9 +156,12 @@ export const CARD_GATES = [
     checks: 'A card presents the whole offer: its headline and idea speak '
       + 'for the family, and a feature of one product is said of that '
       + 'product by its slot.',
-    run: (c) => each(c, (card, id, x) => (x.suite ? wholeOfferFaults(
-      asConcept(card, x.t, id), x.suite, featuresOf(x.order))
-      : [])) },
+    run: (c) => {
+      const { features, unread } = featuresOf(c.order);
+      return [...unread, ...each(c, (card, id, x) => (x.suite
+        ? wholeOfferFaults(asConcept(card, x.t, id), x.suite, features)
+        : []))];
+    } },
   { id: 'card-design', ledger: 'am-23', by: 'code',
     checks: 'Every text colour in `look` is written `#RRGGBB on #RRGGBB`, '
       + 'meets the contrast below, and every colour is one the client '

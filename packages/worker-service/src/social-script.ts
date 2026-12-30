@@ -19,9 +19,12 @@ import {
   heardAt, keepStory, save, slots, tell, type Ctx,
 } from "./social-order-ctx";
 import { socialLine } from "./social-order-lines";
+import { notWhole } from "./social-whole";
+import { heldAnswered, raiseHeld } from "./social-order-held";
 import type {
   ClientAct, PieceState, SocialPiece,
 } from "./social-order-types";
+import { refused, unanswered } from "./search-quiet";
 import { addWorkingDays } from "./social-work-days";
 
 /** The default window on a script, in UAE working days (48 hours). */
@@ -284,6 +287,31 @@ export async function reopenScript(c: Ctx, p: PieceState,
 
 type Made = (c: Ctx, p: PieceState) => Promise<void>;
 
+/** Throws of a video's make before its piece is held as any other. */
+const MOST_THROWS = 3;
+
+/** The maker's video. One that keeps throwing comes back as a film with
+ * its error: held with the same row and go on as any missing part. */
+async function filmed(c: Ctx, p: PieceState) {
+  const s = p.scripting!;
+  try {
+    const m = await c.p.makeVideo!(c.client, c.order,
+      { ...p, script: s.text }, s.text);
+    delete s.failed;
+    delete s.throws;
+    return m;
+  } catch (e) {
+    s.failed = c.at;
+    // no answer, a refused key or a hold is no throw of the maker:
+    // it is asked again on the clock for as long as the order is open
+    if (unanswered(e) || refused(e)) throw e;
+    s.throws = (s.throws ?? 0) + 1;
+    if (s.throws < MOST_THROWS) throw e;
+    return { ...p, standIn: false,
+      film: { error: String((e as Error).message) } };
+  }
+}
+
 /** Makes each video whose script is approved, once, in groups of four;
  * a video with its script still open is not touched. `after` takes a
  * made video on to the senior seat's check. */
@@ -293,13 +321,23 @@ export async function makeApproved(c: Ctx, after: Made) {
     === "approved" && !p.scripting.made);
   for (let i = 0; i < todo.length; i += 4) {
     await Promise.all(todo.slice(i, i + 4).map(async (p) => {
+      // held on a send: the row's answer first, then it is made
+      if (p.talkHeld?.some((h) => h.matter.startsWith("paid:"))
+        && !await heldAnswered(c, p, () => save(c))) return;
       const ran = await runSlot(c.e, c.row, c.client, `${c.order}:video`,
         `social-order:${c.order}:video:${p.id}:${p.scripting!.edits}`
           + `:${p.scripting!.resumed ?? 0}`, c.at,
         c.zone, async () => {
           const s = p.scripting!;
-          const m = await c.p.makeVideo!(c.client, c.order,
-            { ...p, script: s.text }, s.text);
+          const m = await filmed(c, p);
+          if ("held" in m) {
+            // held on our side: nothing waits for the client's word
+            s.failed = c.at;
+            await raiseHeld(c, p, m.held);
+            await save(c);
+            return { ok: false, code: "held", held: m.held,
+              message: m.held[0]!.why };
+          }
           Object.assign(p, { files: m.files, standIn: m.standIn,
             ...(m.film ? { film: m.film } : {}),
             ...(m.design ? { design: m.design } : {}),
@@ -307,10 +345,13 @@ export async function makeApproved(c: Ctx, after: Made) {
           s.made = true;
           // a film refused for unprepared parts is held with the parts
           // named (carry): no seat judges it and no writer is asked again
-          if (!p.film?.unprepared) keepStory(c.rec, p);
+          if (!p.film?.unprepared && !notWhole(p)) keepStory(c.rec, p);
           await save(c);
           await after(c, p);
-          return { ok: true };
+          // never done while the piece it made lacks its film
+          return p.status === "held" && notWhole(p) ? { ok: false,
+            code: "held", message: `${p.id}: ${notWhole(p)}`, held: [] }
+            : { ok: true };
         });
       if (ran) c.out.push(ran);
     }));

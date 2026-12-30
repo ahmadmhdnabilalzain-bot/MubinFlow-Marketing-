@@ -98,3 +98,20 @@ describe("a client's change that needs parts", () => {
     expect(p.reasons).toEqual([HELD.error]);
   });
 });
+
+describe("a film a shot of which looks made", () => {
+  it("is held with one team row, over three days of ticks", async () => {
+    const why = "shot s1 looks made: waxy skin (LEDGER 4zj)";
+    const o = await approved(() => ({ unprepared: true, error: why }));
+    for (let i = 0; i < 3; i++) { o.r.hours(25); await o.r.tick(); }
+    // no talk row came with it, so the clock makes nothing again
+    expect(o.made()).toBe(1);
+    expect((await o.piece()).status).toBe("held");
+    // one row, the film's own: it takes the answer and carries the reason
+    expect((await o.piece()).talkHeld).toHaveLength(1);
+    const row = await o.r.heldRow("p9");
+    expect(row.subject).toContain("part-missing/p9");
+    expect(row.figures).toContain(why);
+    expect(row.closedAt).toBeUndefined();
+  });
+});

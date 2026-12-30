@@ -9,13 +9,12 @@
 import { marketingJobSeen } from "@payroll/marketing/marketing";
 import { marketingRuling } from "@payroll/contract/ruling";
 import type { MarketingTalk } from "@payroll/engine/marketing";
-import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { languagesOf } from "../../../tools/lib/social-languages.mjs";
 import { audit } from "@payroll/marketing-site-audit";
 import { sectionOf } from "@payroll/marketing-site-audit";
 import { readiness } from "@payroll/marketing-ai-visibility";
-import { HAVE_FORM, receiptOf }
+import { folderStore, HAVE_FORM, keepSearchZip, receiptOf }
   from "@payroll/marketing-worker-service";
 import type {
   ChangeSet, SearchOrder, SearchPorts, SearchRules,
@@ -229,15 +228,13 @@ export function searchDoors(o: DoorOpts): SearchPorts {
       { role: talk.ruler!,
       system: RULING, task: JSON.stringify({ ...shown(set), seen,
         turns: turnsOf(talk) }) }))),
+    takeBack: marketingRuling(async (set, talk, question) => o.ask({
+      role: talk.ruler!, system: question,
+      task: JSON.stringify({ ...shown(set), turns: turnsOf(talk) }) })),
     have: async (who, talk) => receiptOf(await o.ask({ role: who,
       system: HAVE_FORM, task: talk.answer! })),
-    store: async (order: SearchOrder, files) => {
-      const d = path.join(o.out, "pack", order.client, order.id);
-      mkdirSync(d, { recursive: true });
-      for (const [n, t] of Object.entries(files)) {
-        writeFileSync(path.join(d, path.basename(n)), t);
-      }
-    },
+    store: folderStore(path.join(o.out, "pack")),
+    storeZip: keepSearchZip,
     facts: reportFacts({ ask: o.ask, now: o.now
       ?? (() => new Date().toISOString()),
     ...(o.gsc ? { gsc: o.gsc } : {}),

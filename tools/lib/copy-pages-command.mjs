@@ -4,12 +4,14 @@
 // kept where that step looks, so no page is paid for twice.
 import fs from 'node:fs';
 import path from 'node:path';
+import { keptJson } from './needed-file.mjs';
 import { factsOf, factsProblems } from './site-facts.mjs';
 import { copyFacts, writePage } from './site-copy-doc.mjs';
 import { editFiled } from './copy-edits.mjs';
 import { reviewNamed } from './copy-review-command.mjs';
 import { seatContext } from './make-site-docs.mjs';
 import { dirOf } from './make-util.mjs';
+import { writeAtomic } from './atomic-write.mjs';
 
 const USAGE = 'copy-pages <order> --pages "A,B" [--review] '
   + '--preflight|--paid --job-number <n> [--asks file], or copy-pages '
@@ -35,8 +37,9 @@ export function pageProblems(order, facts, names) {
  * and the pages not named stay as filed. */
 export async function writeInTurn(names, one, file) {
   const done = [];
-  const kept = fs.existsSync(file)
-    ? JSON.parse(fs.readFileSync(file, 'utf8')).pages : [];
+  // docs/ lies in the order's folder, where the row is filed
+  const kept = keptJson(file, 'filed copy pages',
+    { dir: path.dirname(path.dirname(file)) })?.pages ?? [];
   for (const name of names) {
     const page = await one(name);
     done.push(page);
@@ -52,7 +55,7 @@ export async function writeInTurn(names, one, file) {
 function applyEdits(orderFile, order, write) {
   const file = path.join(dirOf(orderFile), 'docs', 'website-copy-pages.json');
   const { pages } = JSON.parse(fs.readFileSync(file, 'utf8'));
-  fs.writeFileSync(file, `${JSON.stringify(
+  writeAtomic(file, `${JSON.stringify(
     { pages: editFiled(pages, order.textEdits) }, null, 2)}\n`);
   const day = new Date().toISOString().slice(0, 10);
   write(orderFile, { ...order, textEdits: (order.textEdits ?? [])

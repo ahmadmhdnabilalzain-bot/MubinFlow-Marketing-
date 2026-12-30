@@ -2,12 +2,17 @@
 // note on a card, the writer's adjustment, and only the ranker's own
 // score of the adjusted card confirms. One adjust run and one score serve
 // every card still open in a round.
+import { saidSettled } from './talk-said.mjs';
+import { saidWords } from './strict-answer.mjs';
+import path from 'node:path';
+import { keptRefused } from './lift-gate.mjs';
+import { atHome } from './talk-home.mjs';
 import { ruledText } from './talk-state.mjs';
 import { KEEP } from './concept-select.mjs';
-import { jsonOf } from './gen-loop-record.mjs';
 import { batched, doorSeats, settleSoFar, TalkWaits, wasRuled }
   from './talk-seats.mjs';
 import { onNewWork } from './talk-ruling.mjs';
+import { askerCheck, checked } from './talk-seat.mjs';
 import { withUsage } from './usage.mjs';
 import { holds } from './talk-say.mjs';
 
@@ -22,6 +27,9 @@ const GONE = (note) => 'You ranked a card and noted: ' + note + '\nIts '
 const door = (d) => ({ agent, ...q }) => withUsage({ job: d.job,
   step: 'concept-talk', role: agent, service: 'website',
   root: d.jobsRoot }, () => d.ask({ ...q, step: 'review' }));
+
+/** The seats of a card talk, for who takes one up again. */
+export const cardSeats = (d) => doorSeats(door(d), RULING);
 
 /** The cards as they stand, mended and scored together each round. */
 function table(state, { adjust, score }) {
@@ -68,9 +76,10 @@ function talkOn({ state, mend, d, talks }, id, note) {
     material: answer,
     read: async (t) => {
       if (state.gone.has(id)) {
-        return jsonOf((await door(d)({ agent: RANKER, model: d.models.cd,
+        return saidSettled(t, RANKER, async (why) => (await door(d)({
+          agent: RANKER, model: d.models.cd,
           system: 'You ranked concept cards. Answer JSON only.',
-          task: GONE(note) })).text, 'the ranker\'s word');
+          task: `${GONE(note)}${why}` })).text);
       }
       // no score is no reading: the talk waits, open, and holds the step
       if (scoreless(state, id)) {
@@ -84,7 +93,7 @@ function talkOn({ state, mend, d, talks }, id, note) {
       // its yes or no came with the scores; without words it is asked
       const own = passed(state).find((x) => x.card.id === id).scores
         ?.confirmation;
-      return typeof own?.confirmed === 'boolean' && own.words?.trim?.()
+      return typeof own?.confirmed === 'boolean' && saidWords(own.words)
         ? { settled: own.confirmed, words: own.words } : up.reread(t);
     },
     again: async (words) => {
@@ -92,12 +101,21 @@ function talkOn({ state, mend, d, talks }, id, note) {
       return { event: answer() };
     },
     ...up,
-    // ruled against: the writer reworks the card once under the ruling
-    act: onNewWork(() => [card(), state.gone.has(id)], async (order) => {
-      await mend([id, `Ruling to follow: ${order}`]);
-      return answer();
-    }, { free: true }) });
+    // ruled against: the writer reworks the card once under the ruling,
+    // and the ranker reads the reworked card itself
+    act: checked(onNewWork(() => [card(), state.gone.has(id)],
+      async (order) => {
+        await mend([id, `Ruling to follow: ${order}`]);
+        return answer();
+      }, { free: true }), (t, said) => askerCheck(t,
+      async (task) => (await door(d)({ agent: RANKER, model: d.models.cd,
+        system: 'You ranked concept cards. Answer JSON only.', task })).text,
+      { work: answer(), said })) });
 }
+
+/** The talks' rows go to the job's folder, where the run has one. */
+export const atJob = (talks, d) => (d.jobsRoot && d.job ? atHome(talks,
+  { file: path.join(d.jobsRoot, d.job, 'held.json'), job: d.job }) : talks);
 
 /** Talks over every noted card. `tools`: adjust(cards, notes) -> cards,
  * score(cards, prior) -> { kept, below }. `first`: the cards and score
@@ -110,6 +128,7 @@ export async function talkCards(ranked, notes, first, tools, d, talks) {
     if (now) state.card.set(c.id, now);
     else state.gone.add(c.id);
   }
+  atJob(talks, d);
   const at = { state, mend: table(state, tools), d, talks };
   await Promise.all([...notes].map(([id, note]) => talkOn(at, id, note)));
   const kept = [];
@@ -122,7 +141,9 @@ export async function talkCards(ranked, notes, first, tools, d, talks) {
     const faults = faultsOf(state, id);
     // a ruling settles the ranker's judgement: never a gate's refusal,
     // nor a card nobody scored
-    const accepted = !state.gone.has(id) && !scoreless(state, id)
+    const kept0 = faults.length && talk && keptRefused(talk,
+      { dir: d.jobsRoot && path.join(d.jobsRoot, d.job), job: d.job });
+    const accepted = !kept0 && !state.gone.has(id) && !scoreless(state, id)
       && (!ruling || talk.stands === true || Boolean(talk.acted))
       && (ruling && talk.stands === true || !faults.length);
     if (accepted) {

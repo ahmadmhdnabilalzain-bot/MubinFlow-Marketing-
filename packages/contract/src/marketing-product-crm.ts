@@ -4,6 +4,7 @@
 // raised by the flow. Each record here is written by the flow, never
 // typed: the delivery, every message to or from the client, and the
 // follow-up with its reminders.
+import { MarketingHostAnswer } from "./marketing-product-hosting";
 import { z } from "zod";
 import { Timestamp, text } from "./primitives";
 import { MarketingClientId } from "./marketing-product-ids";
@@ -21,8 +22,8 @@ export const MarketingJobDelivery = z.strictObject({
   jobNumber: MarketingJobNumber,
   version: z.number().int().min(1),
   kind: z.literal("zip"),
-  /** The host the client named; a zip is for a client with none yet. */
-  host: z.literal("none-yet"),
+  /** The host the client named, or "none-yet". */
+  host: MarketingHostAnswer,
   name: text(1, 120),
   stored: text(1, 300),
   sha256: Sha,

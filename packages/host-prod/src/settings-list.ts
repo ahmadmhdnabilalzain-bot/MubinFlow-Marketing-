@@ -17,6 +17,9 @@ const rows = (need: Need, list: Row[]): Setting[] => list.map(
 const ALWAYS = rows("always", [
   ["DATABASE_URL", "address of the PostgreSQL database (or the variable "
     + "the configuration's database.urlEnv names)", "nothing runs"],
+  ["MF_JOBS_ROOT", "folder of the jobs, where model calls are metered; "
+    + "the image's start script sets /var/lib/marketing/jobs",
+  "every chat turn is refused, and no maker or model door is connected"],
 ]);
 
 const PRODUCTION = rows("production", [
@@ -25,8 +28,6 @@ const PRODUCTION = rows("production", [
   ["MARKETING_ORDERS_DIR", "folder of the order files (absolute path); "
     + "with staging on, the web app needs it too",
     "no website order moves; no reminder or close runs"],
-  ["MF_JOBS_ROOT", "folder of the jobs, where model calls are metered",
-    "no website maker or model door is connected"],
 ]);
 
 const HOST = rows("optional", [
@@ -36,7 +37,12 @@ const HOST = rows("optional", [
     + "on", "the voice check is off"],
   ["MARKETING_HOST_CONFIG", "the host's configuration file (absolute)",
     "give the file as the command's argument instead"],
-  ["MARKETING_APP_COMMAND", "command that runs the web app as a child",
+  ["MF_LOCKS_SERVING", "set by the host itself once it answers /health, "
+    + "so no wait on a file's lock holds the process; not set by hand",
+  "a lock wait sleeps, as in a one-off command"],
+  ["MARKETING_APP_COMMAND", "command that runs the web app as a child; "
+    + "use exactly `cd ../../apps/web && NODE_OPTIONS=\"$NODE_OPTIONS "
+    + "--import=tsx\" exec node_modules/.bin/next start`",
     "no web pages are served, only /health and the clock"],
   ["MARKETING_RUNNER", "`off` keeps the runner out of `app`",
     "the runner runs"],
@@ -55,10 +61,11 @@ const HOST = rows("optional", [
   ["LANGUAGETOOL_PORT", "port of LanguageTool on this machine", "8081"],
   ["ARABIC_CAMEL_AT_ONCE", "Arabic word checks run at once", "1"],
   ["LANGUAGETOOL_HEAP_MB", "memory limit of LanguageTool", "768 MB"],
-  ["MARKETING_BUILDS_DIR", "folder of the built sites",
-    "no live check and no zip delivery"],
-  ["MARKETING_HOST_IP", "address a live site must point at",
-    "no live check"],
+  ["MARKETING_ZIPS_DIR", "folder of the delivery zips; the start script "
+    + "sets /var/lib/marketing/zips", "no delivery can be filed or read"],
+  ["MARKETING_BUILDS_DIR", "folder of the built sites; the start script "
+    + "sets /var/lib/marketing/builds",
+  "no live check and no zip delivery"],
   ["MARKETING_BRAND_DIR", "folder of the brand files for the makers",
     "the makers use each order's own"],
   ["MARKETING_MOTION_MAKER", "the motion maker to join",
@@ -83,8 +90,6 @@ const HOST = rows("optional", [
   ["MARKETING_WRITING_METHODS", "writing methods switched on",
     "the defaults"],
   ["MARKETING_VIDEO_INFLIGHT", "video renders at once", "the default"],
-  ["MARKETING_ZIPS_DIR", "folder of the delivery zips",
-    "under the run folder"],
   ["MARKETING_OWNER_REPLY_DAYS", "days the owner has to reply to support",
     "the default"],
   ["SUPPORT_FORWARD_TO", "where support entries are forwarded",

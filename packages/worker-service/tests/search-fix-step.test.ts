@@ -38,6 +38,7 @@ async function lane(connected = true) {
     approve: async (_s, seat): Promise<Approval> => ({ seat,
       verdict: "approved", at: "", notes: [] }),
     store: async () => undefined,
+    storeZip: async () => "zips/c1/stand-in.zip",
     tell: async (_o, key, _k, line) => { told.push({ key, en: line.en }); },
     ...(connected ? { fixes: async () => tools } : {}),
   };
@@ -61,6 +62,7 @@ describe("the fix lane", () => {
     const r = await toOffer(x);
     expect(x.o.done).toContain("handover");
     expect(x.o.fix?.status).toBe("offered");
+    expect(x.o.fix?.at).toBe(AT);
     expect(r.waitingFor).toBe("fix-approval");
     expect(x.writes()).toBe(0);
     expect(x.told.map((t) => t.key)).toContain("search/S-1/fix-offer");

@@ -4,7 +4,8 @@
 import type { z } from "zod";
 import { orderNow } from "./order-state";
 import {
-  Accounts, AnswerBody, Brief, ConceptChat, ConceptSaid, Concepts,
+  Accounts, AnswerBody, ApproveBody, Brief, ConceptChat, ConceptSaid,
+  Concepts, ConfirmBody,
   Done, Home, Marked, Me, MessageBody,
   Messages, MoreBody, Notes, Notifications, OrderDetail, Orders, PickBody,
   PushBody, PushKey, PushSaved, Questions, ReplyBody, Reports, SupportBody,
@@ -22,7 +23,7 @@ const STATUS: Record<string, number> = { "wrong-role": 403,
   "not-permitted": 403, "not-found": 404, "no-job": 404,
   "bad-input": 400, "already-picked": 409, "locked": 409,
   "not-shown": 400, "unpaid": 409,
-  "already-asked": 409, "nothing-to-refuse": 409,
+  "already-asked": 409, "nothing-to-refuse": 409, "changed": 409,
   "no-concepts": 409, "unavailable": 503 };
 const refuse = (r: { code: string; message: string }): Out =>
   fail(STATUS[r.code] ?? 403, r.code, r.message);
@@ -180,9 +181,11 @@ export const messages: H = (p, seat, input) => asClient(p, seat,
 /** One word to the intake chat: the same act the chat page runs. */
 export const say = (kind: "reply" | "confirm"): H =>
   (p, seat, input) => asClient(p, seat, async (s, c) => {
-    const b = MessageBody.safeParse(input.body);
+    const b = (kind === "confirm" ? ConfirmBody : MessageBody)
+      .safeParse(input.body);
     if (!b.success) return fail(400, "bad-input", "say something");
-    const r = await p.say(s, c, kind, b.data.text, input.service);
+    const r = await p.say(s, c, kind, b.data.text, input.service,
+      (b.data as { shown?: string }).shown);
     return r.ok ? give(Done, { ok: true }) : fail(409,
       r.code ?? "refused", r.message ?? "that was not accepted");
   });
@@ -269,7 +272,8 @@ export const pickConcept: H = (p, seat, input) => asClient(p, seat,
     const b = PickBody.safeParse(input.body);
     if (!b.success) return fail(400, "bad-input", "pick one concept");
     const r = await p.pickConcept(s, c, String(input.id ?? ""),
-      { concept: b.data.concept, comments: b.data.comments ?? "" });
+      { concept: b.data.concept, comments: b.data.comments ?? "",
+        ...(b.data.print ? { print: b.data.print } : {}) });
     return r.ok ? give(Done, { ok: true }) : refuse(r);
   });
 
@@ -282,7 +286,10 @@ export const brief: H = (p, seat, input) => asClient(p, seat,
 
 export const approveBrief: H = (p, seat, input) => asClient(p, seat,
   async (s, c) => {
-    const r = await p.say(s, c, "approve", "", input.service);
+    const b = ApproveBody.safeParse(input.body ?? {});
+    if (!b.success) return fail(400, "bad-input", "that was not accepted");
+    const r = await p.say(s, c, "approve", "", input.service,
+      b.data.shown);
     return r.ok ? give(Done, { ok: true }) : fail(409,
       r.code ?? "refused", r.message ?? "that was not accepted");
   });

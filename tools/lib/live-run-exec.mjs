@@ -21,7 +21,7 @@ export function standIn(state) {
     const p = new EventEmitter();
     p.stdout = new EventEmitter();
     p.stderr = new EventEmitter();
-    p.stdin = { end(sent) {
+    p.stdin = Object.assign(new EventEmitter(), { end(sent) {
       setImmediate(() => {
         p.stdout.emit("data", `${JSON.stringify({ type: "result",
           result: state.text + standInBar(sent),
@@ -30,7 +30,7 @@ export function standIn(state) {
           modelUsage: { [state.model]: {} } })}\n`);
         p.emit("close", 0);
       });
-    } };
+    } });
     return p;
   };
 }
@@ -84,7 +84,7 @@ export function proofText(row, calls, { dry, jobs, why, fail }) {
         + `${l.basis}` : "missing"}`,
       `  door: agent=${l?.agent ?? "none"} packs=`
         + `${l?.packs?.length ?? 0} delivered=${l?.delivered ?? false}`,
-      `  answer: ${c.text.replace(/\s+/g, " ").slice(0, 400)}`);
+      `  answer: ${c.text.replace(/\s+/g, " ")}`);
   }
   return `${out.join("\n")}\n`;
 }

@@ -1,4 +1,7 @@
-import { describe, expect, it } from "vitest";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { afterAll, describe, expect, it } from "vitest";
 import { storeOrderWatch } from "@payroll/marketing-site-deploy";
 import { doublePort, gulfHour, pgNotifyStore, subId, type WebSub }
   from "@payroll/marketing-notify";
@@ -11,6 +14,14 @@ import { CLIENT, freshDb, hand, host } from "./kit";
 const OP = "operator-own", H = 3_600_000, DAY = 24 * H;
 const START = Date.UTC(2026, 11, 7, 9); // 13:00 in the Gulf
 const OWNER = "owner@demobakery.example";
+
+// the runner reads the jobs' folders: a host with none named fails there
+const was = process.env["MF_JOBS_ROOT"];
+process.env["MF_JOBS_ROOT"] = fs.mkdtempSync(path.join(os.tmpdir(), "jobs-"));
+afterAll(() => {
+  if (was === undefined) delete process.env["MF_JOBS_ROOT"];
+  else process.env["MF_JOBS_ROOT"] = was;
+});
 
 async function world() {
   const db = await freshDb(), clock = hand(START);
@@ -85,7 +96,9 @@ describe("three days of the clock's work, by two runners", () => {
         "tool-wait",
         "lessons-export", "site-bar", "delivery", "mail-outbox",
         "commerce-release",
-        "renewal-notice", "payments", "gate-talks", "backup-sweep",
+        "renewal-notice", "payments", "gate-talks", "talks-wake",
+        "job-rows", "support-promise", "reply-waits", "chat-talks",
+        "backup-sweep", "paid-sweep",
         "service-watch",
         "notify-watch"]);
       let liveAt = 0;

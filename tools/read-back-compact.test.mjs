@@ -1,5 +1,8 @@
 // The read-back seat is told to keep every name within one page, and a
 // planted omission of a coming product is still a fault.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { summaryProblems, taskOf } from './lib/read-back.mjs';
@@ -10,7 +13,11 @@ const page = (extra) => `MubinFlow - Insurance is live. 10151C. ${extra} `
   + 'x'.repeat(60);
 
 test('the prompt asks for compact lines of names that fit the limit', () => {
-  const { system } = taskOf({ intake: { file: '/nonexistent' } });
+  // an intake that says no language; one that is gone would be said
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'compact-')),
+    'intake.json');
+  fs.writeFileSync(file, '{}');
+  const { system } = taskOf({ intake: { file } });
   assert.match(system, /one compact line of names only/);
   assert.match(system, /one short sentence/);
 });

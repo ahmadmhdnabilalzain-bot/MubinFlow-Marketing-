@@ -5,6 +5,7 @@ import './lib/open-hold-for-tests.mjs';
 import { barPassed } from './lib/sector-bar-testkit.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -13,7 +14,9 @@ import { fileURLToPath } from 'node:url';
 import {
   approvedPictures, buildMatchProblems, fileSha, keptFrom, releaseProblems,
 } from './lib/build-match.mjs';
+import { buildRecordOf } from './lib/build-folder.mjs';
 import { compareBuild } from './lib/build-match-compare.mjs';
+import { buildMatchCommand } from './lib/build-match-command.mjs';
 import { pictureFingerprint } from './lib/card-pick.mjs';
 import { ownerAnswerCommand } from './lib/owner-answer-command.mjs';
 
@@ -34,7 +37,11 @@ const orderFile = path.join(tmp, 'order.json');
 const built = { artifact: 'website-build', buildDir: 'build' };
 const doc = { body: { fingerprint: 'f1', previews: [{ concept: 'c-1',
   image: preview, prompt: 'prompt.txt', outcome: 'awaiting-owner' }] } };
-const owned = () => ({ judgeBy: 'owner', records: [built],
+// the approved headline, on file as a real order holds it
+const headlines = { artifact: 'concept-preview', files: [put('concepts.json',
+  JSON.stringify({ body: { previews: [{ concept: 'c-1',
+    headline: 'Built page' }] } }))] };
+const owned = () => ({ judgeBy: 'owner', records: [built, headlines],
   keptPreviews: keptFrom(doc, ['c-1']) });
 const ok = { version: '2', by: 'Owner', verdict: 'match' };
 const shot = (_dir, to) => {
@@ -209,7 +216,7 @@ test('4qh: once a concept is picked, no other preview can stand in',
 // shown the phone and the Arabic first screen.
 const recorded = (over = {}) => ({ judgeBy: 'owner',
   keptPreviews: keptFrom(doc, ['c-1']),
-  records: [{ ...built, finished: 't1', ...over }] });
+  records: [{ ...built, finished: 't1', ...over }, headlines] });
 
 test('4qh: --version is tied to the build record', async () => {
   await assert.rejects(compare(recorded({ version: 3 }), ok),
@@ -228,7 +235,8 @@ test('4qh: a release is refused once the folder is not the approved one',
   async () => {
     const order = recorded();
     order.buildMatch = [await compare(order, ok)];
-    order.approved = { version: 2 };
+    // an approval names the build it was given for
+    order.approved = { version: 2, stamp: buildRecordOf(order).stamp };
     assert.deepEqual(releaseProblems(passed(order), orderFile), []);
     put('build/extra.css', 'x');
     assert.match(releaseProblems(passed(order), orderFile).join(),
@@ -257,4 +265,51 @@ test('4qh: the judge sees phone and Arabic beside the approved picture',
     assert.match(sent.task, /desktop English only/);
     assert.match(m.seen.phone, /^sha256:/);
     assert.equal(m.seen.arabic, null);
+  });
+
+test('the build-match command compares one build once', async () => {
+  const file = put('again.json', JSON.stringify({ ...owned(),
+    judgeBy: undefined, client: 'ownsite', jobNumber: 'J-1',
+    languages: ['en'],
+    intake: { kind: 'stand-in', file: put('brief.md', '# brief') } }));
+  let compared = 0;
+  const deps = { capture: shot,
+    read: () => JSON.parse(fs.readFileSync(file, 'utf8')),
+    write: (_f, o) => fs.writeFileSync(file, JSON.stringify(o)),
+    ask: async (a) => {
+      if (a.files?.some((f) => f.name === 'approved.png')) compared += 1;
+      return { model: 'm', costUsd: 0,
+        text: '{"verdict":"match","note":"ok"}' };
+    } };
+  const run = () => buildMatchCommand(file,
+    { version: '1', 'job-number': 'J-1' }, deps);
+  await run();
+  await run();
+  assert.equal(compared, 1, `one build was compared ${compared} times`);
+  assert.equal(deps.read().buildMatch.length, 1);
+  // the owner keeps another picture: the same build is compared with it
+  const next = put('preview-2.png', 'another approved picture');
+  const now = deps.read();
+  Object.assign(now.keptPreviews[0], { image: next, sha256: fileSha(next) });
+  deps.write(file, now);
+  await run();
+  assert.equal(compared, 2, 'the new picture was never compared');
+});
+
+test('a shot rewritten during the ask is filed as the bytes shown',
+  async () => {
+    const phone = path.join(tmp, 'phone.png');
+    const capture = (dir, to) => {
+      shot(dir, to);
+      fs.writeFileSync(phone, 'phone as shown');
+      return { phone };
+    };
+    const ask = async () => {
+      fs.writeFileSync(phone, 'phone rewritten');
+      return { model: 'm', text: '{"verdict":"match","note":"n"}' };
+    };
+    const order = { ...owned(), judgeBy: undefined };
+    const got = await compare(order, { version: '2' }, { capture, ask });
+    assert.equal(got.seen.phone, `sha256:${crypto.createHash('sha256')
+      .update('phone as shown').digest('hex')}`);
   });

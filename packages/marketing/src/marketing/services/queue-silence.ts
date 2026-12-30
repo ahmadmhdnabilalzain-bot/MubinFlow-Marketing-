@@ -13,6 +13,7 @@ import {
 } from "@payroll/engine/marketing";
 import { marketingOk, type MarketingStoreOps } from "../ports";
 import { marketingKeyedId } from "./common";
+import { marketingAboutAction, marketingTalkShut } from "./talk-door";
 import { marketingAsked, marketingJudge } from "./queue-judge";
 import { marketingTx } from "./queue-seat";
 import {
@@ -60,6 +61,13 @@ export async function marketingRegulatedOf(r: Reads, client: string) {
 
 const kindOf = (a: MarketingAction) => MARKETING_ACTION_CLASSES
   .find((c) => c.id === a.classId)?.kind ?? "internal";
+
+/** What a held piece says in place of a silence date: silence never
+ * releases it, a person does. */
+export const marketingHeldFilmNote = (held: boolean) => held ? {
+  releases: false as const, why: "attention-hold",
+  message: "Nobody has watched this film: watch it, then release it. It "
+    + "will not go out by itself." } : undefined;
 
 /** The facts the engine judges an action's silence by. */
 export function marketingSilenceFacts(a: MarketingAction, p: {
@@ -163,6 +171,8 @@ async function one(ports: Ports, client: string, id: string,
     const v = marketingSilenceOnAction(marketingSilenceFacts(a,
       { persons: persons ?? [], now, regulated, window }));
     if (!v.approved) return marketingOk();
+    if (await marketingTalkShut(s, client,
+      await marketingAboutAction(s, a))) return marketingOk();
     const next: MarketingAction = { ...a,
       state: a.state === "held" ? "stored" : a.state, allowedBy: {
         by: "silence-rule", setting: "silenceApprovesAfterHours",

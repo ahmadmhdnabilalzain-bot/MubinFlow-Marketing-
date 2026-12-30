@@ -1,0 +1,41 @@
+items []
+client lines ["social/mubinflow-social-1/delivery","social/mubinflow-social-1/done","social/mubinflow-social-1/making","social/mubinflow-social-1/p1/preview/first","social/mubinflow-social-1/p1/revised/final","social/mubinflow-social-1/p1/revising","social/mubinflow-social-1/p2/preview/first","social/mubinflow-social-1/p2/script-approved","social/mubinflow-social-1/p2/script-ready","social/mubinflow-social-1/p3/preview/first","social/mubinflow-social-1/p3/script-approved","social/mubinflow-social-1/p3/script-ready"]
+line faults []
+clean PASS delivered=1 buys=3 openAlarms=0 triageDays=0
+items [["triage","2026-12-25T09:00:00.000Z"]]
+client lines ["delay/social-order:mubinflow-social-1/mubinflow-social-1:make","delay/social-order:mubinflow-social-1/mubinflow-social-1:make/still","delay/social-order:mubinflow-social-1/mubinflow-social-1:make/team","social/mubinflow-social-1/making"]
+line faults []
+writer PASS delivered=0 buys=0 openAlarms=0 triageDays=38
+items []
+client lines ["delay/social-order:mubinflow-social-1/mubinflow-social-1:make","delay/social-order:mubinflow-social-1/mubinflow-social-1:make/on","delay/social-order:mubinflow-social-1/mubinflow-social-1:make/still","delay/social-order:mubinflow-social-1/mubinflow-social-1:make/team","social/mubinflow-social-1/delivery","social/mubinflow-social-1/done","social/mubinflow-social-1/making","social/mubinflow-social-1/p1/preview/first","social/mubinflow-social-1/p1/revised/final","social/mubinflow-social-1/p1/revising","social/mubinflow-social-1/p2/preview/first","social/mubinflow-social-1/p2/script-approved","social/mubinflow-social-1/p2/script-ready","social/mubinflow-social-1/p3/preview/first","social/mubinflow-social-1/p3/script-approved","social/mubinflow-social-1/p3/script-ready"]
+line faults []
+writer-end PASS delivered=10 buys=3 openAlarms=0 triageDays=7
+items []
+client lines ["delay/social-order:mubinflow-social-1/mubinflow-social-1:make","delay/social-order:mubinflow-social-1/mubinflow-social-1:make/on","social/mubinflow-social-1/delivery","social/mubinflow-social-1/done","social/mubinflow-social-1/making","social/mubinflow-social-1/p1/preview/first","social/mubinflow-social-1/p1/revised/final","social/mubinflow-social-1/p1/revising","social/mubinflow-social-1/p2/preview/first","social/mubinflow-social-1/p2/script-approved","social/mubinflow-social-1/p2/script-ready","social/mubinflow-social-1/p3/preview/first","social/mubinflow-social-1/p3/script-approved","social/mubinflow-social-1/p3/script-ready"]
+line faults []
+writer-5 PASS delivered=5 buys=3 openAlarms=0 triageDays=2
+items [["triage","2026-12-27T12:01:00.000Z"]]
+client lines ["delay/social-order:mubinflow-social-1/mubinflow-social-1:check:p1","social/mubinflow-social-1/making","social/mubinflow-social-1/p2/script-approved","social/mubinflow-social-1/p2/script-ready"]
+line faults []
+seat PASS delivered=0 buys=2 openAlarms=0 triageDays=35
+items []
+client lines ["delay/social-order:mubinflow-social-1/mubinflow-social-1:check:p1","delay/social-order:mubinflow-social-1/mubinflow-social-1:check:p1/on","social/mubinflow-social-1/delivery","social/mubinflow-social-1/done","social/mubinflow-social-1/making","social/mubinflow-social-1/p1/preview/first","social/mubinflow-social-1/p1/revised/final","social/mubinflow-social-1/p1/revising","social/mubinflow-social-1/p2/preview/first","social/mubinflow-social-1/p2/script-approved","social/mubinflow-social-1/p2/script-ready","social/mubinflow-social-1/p3/preview/first","social/mubinflow-social-1/p3/script-approved","social/mubinflow-social-1/p3/script-ready"]
+line faults []
+seat-end PASS delivered=10 buys=3 openAlarms=0 triageDays=4
+items []
+client lines ["delay/social-order:mubinflow-social-1/mubinflow-social-1:check:p1","delay/social-order:mubinflow-social-1/mubinflow-social-1:check:p1/on","social/mubinflow-social-1/delivery","social/mubinflow-social-1/done","social/mubinflow-social-1/making","social/mubinflow-social-1/p1/preview/first","social/mubinflow-social-1/p1/revised/final","social/mubinflow-social-1/p1/revising","social/mubinflow-social-1/p2/preview/first","social/mubinflow-social-1/p2/script-approved","social/mubinflow-social-1/p2/script-ready","social/mubinflow-social-1/p3/preview/first","social/mubinflow-social-1/p3/script-approved","social/mubinflow-social-1/p3/script-ready"]
+line faults []
+seat-5 PASS delivered=5 buys=3 openAlarms=0 triageDays=0
+items []
+client lines ["delay/social-order:mubinflow-social-1/mubinflow-social-1:make","delay/social-order:mubinflow-social-1/mubinflow-social-1:make/on","social/mubinflow-social-1/delivery","social/mubinflow-social-1/done","social/mubinflow-social-1/making","social/mubinflow-social-1/p1/preview/first","social/mubinflow-social-1/p1/revised/final","social/mubinflow-social-1/p1/revising","social/mubinflow-social-1/p2/preview/first","social/mubinflow-social-1/p2/script-approved","social/mubinflow-social-1/p2/script-ready","social/mubinflow-social-1/p3/preview/first","social/mubinflow-social-1/p3/script-approved","social/mubinflow-social-1/p3/script-ready"]
+line faults []
+lost1 PASS delivered=5 buys=4 openAlarms=0 triageDays=2
+items []
+client lines ["delay/social-order:mubinflow-social-1/post:p3/on","delay/social-order:mubinflow-social-1/post:p3/team","social/mubinflow-social-1/delivery","social/mubinflow-social-1/done","social/mubinflow-social-1/making","social/mubinflow-social-1/p1/preview/first","social/mubinflow-social-1/p1/revised/final","social/mubinflow-social-1/p1/revising","social/mubinflow-social-1/p2/preview/first","social/mubinflow-social-1/p2/script-approved","social/mubinflow-social-1/p2/script-ready","social/mubinflow-social-1/p3/preview/first","social/mubinflow-social-1/p3/script-approved","social/mubinflow-social-1/p3/script-ready"]
+line faults []
+lost2 PASS delivered=4 buys=4 openAlarms=0 triageDays=0
+items []
+client lines ["delay/social-order:mubinflow-social-1/post:p3/on","delay/social-order:mubinflow-social-1/post:p3/team","social/mubinflow-social-1/delivery","social/mubinflow-social-1/done","social/mubinflow-social-1/making","social/mubinflow-social-1/p1/preview/first","social/mubinflow-social-1/p1/revised/final","social/mubinflow-social-1/p1/revising","social/mubinflow-social-1/p2/preview/first","social/mubinflow-social-1/p2/script-approved","social/mubinflow-social-1/p2/script-ready","social/mubinflow-social-1/p3/preview/first","social/mubinflow-social-1/p3/script-approved","social/mubinflow-social-1/p3/script-ready"]
+line faults []
+lost3 PASS delivered=4 buys=4 openAlarms=0 triageDays=0
+ORDER CASES 10, FAILED 0

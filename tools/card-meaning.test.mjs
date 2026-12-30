@@ -10,7 +10,7 @@ import { batchesOf, sectionsOf } from './lib/rule-sections.mjs';
 import { draftCards } from './lib/concept-cards.mjs';
 import { standInAsk } from './lib/cards-standin.mjs';
 import { slotTable } from './lib/concept-slots.mjs';
-import { ownOrder } from './lib/cards-test-kit.mjs';
+import { jobsRoot, ownOrder } from './lib/cards-test-kit.mjs';
 import { ruleSeat } from './lib/had-testkit.mjs';
 
 const MODELS = { cd: 'claude-opus-5-6', sonnet: 'claude-sonnet-5-6' };
@@ -33,7 +33,8 @@ const clear = (task) => answer(task, (_, notes) => ({ findings: [],
 
 async function one() {
   const o = ownOrder();
-  const d = { models: MODELS, job: 'J1', ask: standInAsk(o) };
+  const d = { models: MODELS, job: 'J1',
+    jobsRoot: jobsRoot(), ask: standInAsk(o) };
   const r = await draftCards(o, d);
   const card = r.cards.find((c) => c.id === 'card-b-1');
   return { o, d, card: { ...card, lead: `${card.lead} Smart modules.` } };
@@ -118,7 +119,8 @@ test('the ranking\'s faults go back to the writer before the picture',
       asked.push(q);
       return real(q);
     };
-    const r = await runCards(o, { models: MODELS, job: 'J1', ask });
+    const r = await runCards(o, { models: MODELS, job: 'J1',
+    jobsRoot: jobsRoot(), ask });
     const fixes = asked.filter((q) => MEND.test(q.task));
     assert.equal(fixes.length, r.adjusted.length);
     assert.ok(r.shown.every((id) => r.adjusted.some((a) => a.id === id)));
@@ -137,7 +139,8 @@ test('one read for all the cards, and it is the system text', async () => {
     if (/^Rule read/.test(q.system)) reads.push(q);
     return real(q);
   };
-  const d = { models: MODELS, job: 'J1', ask };
+  const d = { models: MODELS, job: 'J1',
+    jobsRoot: jobsRoot(), ask };
   const r = await draftCards(o, d);
   const got = await meaningRead(o, r.cards, d, SEAT);
   const batches = batchesOf(sectionsOf('website'));
@@ -167,6 +170,7 @@ const marking = (order, low) => {
 test('90 holds for what is shown: a card that falls is replaced', async () => {
   const o = ownOrder();
   const first = await runCards(o, { models: MODELS, job: 'J1',
+    jobsRoot: jobsRoot(),
     ask: standInAsk(o) });
   const victim = first.kept[0];
   const real = marking(o, victim.filled.headline);
@@ -176,7 +180,8 @@ test('90 holds for what is shown: a card that falls is replaced', async () => {
     if (/notes: stand-in score/.test(q.task)) adjusting = true;
     return adjusting ? real(q) : standInAsk(o)(q);
   };
-  const r = await runCards(o, { models: MODELS, job: 'J1', ask });
+  const r = await runCards(o, { models: MODELS, job: 'J1',
+    jobsRoot: jobsRoot(), ask });
   assert.ok(!r.shown.includes(victim.id), 'below after adjustment');
   assert.ok(r.judgeDropped.some((x) => x.id === victim.id));
   assert.ok(r.replaced.some((x) => x.out === victim.id));

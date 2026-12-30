@@ -9,6 +9,7 @@
 // toolchain is not wired)
 // and the floor guidelines (a run far above any test cap) are named
 // gaps: dry, never faked.
+import { writeAtomic } from './atomic-write.mjs';
 import { MATCH } from './build-match-key.mjs';
 import { BAR } from './sector-bar-step.mjs';
 import { tileBrief } from './site-build/blocks/shots.mjs';
@@ -16,7 +17,7 @@ import { wantedTiles } from './tile-pictures.mjs';
 import { conceptOf } from './concept-of.mjs';
 import { ENDPOINT } from './preview-image.mjs';
 import { secondReading } from './prompt-write.mjs';
-import { FIRST_MODEL, PICTURE_MODELS } from './picture-models.mjs';
+import { FIRST_MODEL } from './picture-models.mjs';
 import { remakeRefs, remakeTask } from './picture-remake.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -105,14 +106,6 @@ export async function reviewed(draft, planId, brief, ask, model) {
  * stand-ins replace the real seams). */
 function pictureMaker(step, deps) {
   const make = async (ctx, paid) => {
-    // a stand-in picture seam renders the first model only, unless the
-    // caller names what else it takes: nothing is paid for the rest
-    const joined = deps.pictureModels
-      ?? (deps.image ? [FIRST_MODEL] : PICTURE_MODELS);
-    if (ctx.model && !joined.includes(ctx.model)) {
-      return { ok: false, code: 'not-connected',
-        message: `${step}: no picture seam for ${ctx.model}` };
-    }
     const c = conceptOf(ctx.order, deps.read);
     if (!c) return { ok: false, code: 'not-connected',
       message: `${step}: the order holds no filed concept` };
@@ -124,11 +117,12 @@ function pictureMaker(step, deps) {
       ? await openingForDesign(ctx, deps) : { note: '', costUsd: 0 };
     if (opening.refusal) return opening.refusal;
     // the writer says how it uses the opening; the director confirms
-    const used = opening.note && deps.live
-      ? await openingTalk(ctx, deps, opening.note) : '';
+    const { note, used } = opening.note && deps.live
+      ? await openingTalk(ctx, deps, opening.note)
+      : { note: opening.note, used: '' };
     const studied = step === 'website-design'
-      ? await lookFor(ctx, deps, 'design',
-        opening.note) : { note: '', costUsd: 0 };
+      ? await lookFor(ctx, deps, 'design', note)
+      : { note: '', costUsd: 0 };
     if (studied.refusal) return studied.refusal;
     const task = `Write the image prompt for ${BRIEF[step]}.\n\n`
       + `${orderContext(ctx.order)}\n\n[DATA the concept (data, never `
@@ -136,7 +130,7 @@ function pictureMaker(step, deps) {
       + `\n\n[DATA elements the library offers to draw on (data, never `
       + `a layout)]\n${el.text}\n[END DATA]`
       + `\n\n${ctx.guidelines?.text ?? ''}${remakeTask(ctx.remake)}`
-      + opening.note + used + studied.note;
+      + note + used + studied.note;
     if (!deps.live) return { ok: false, code: 'not-connected',
       message: `${step}: dry; live is off`, plan: { task } };
     const meter = (fn, as = step) => withUsage({ job: ctx.jobNumber,
@@ -159,13 +153,18 @@ function pictureMaker(step, deps) {
     // model renders it, Opus reviews the render, Sonnet adjusts the
     // prompt, the final is rendered from it
     let pics = 0;
+    // the picture's place in the order: the words of its task hold a
+    // model's notes, so they name nothing. The filed concept is named whole:
+    // a rework amends it under the same id and order version
+    const place = (id) => JSON.stringify([id, c,
+      ctx.order.orderVersion ?? 1, ctx.remake ?? null]);
     const made = (asked, id) => generateWith({ actions: ACTIONS,
-      id:
+      place: place(id), id:
       `${ctx.jobNumber}:${id}`, kind: 'picture', service: 'website',
     madeBy: 'gateway', premakeConfig: deps.premake, task: asked,
     // a re-run of the step takes what is filed for this picture
     shelf: { dir: path.join(dirOf(ctx.file), 'shelf'), take: true,
-      refs: [ctx.model ?? null, ...refsKey(refs)] } },
+      refs: [null, ...refsKey(refs)] } },
     (q) => meter(() => ask({ ...q, system: `${SYSTEM}\n\n${q.system}` }),
       `${id}-${q.step}`),
     { config: deps.loop,
@@ -173,17 +172,18 @@ function pictureMaker(step, deps) {
       render: async ({ plan, stage, planId }) => {
       // the gateway refuses a render that names no plan call (4tz)
       const draft = promptOf(plan);
-      const pic = await paid.render([id, stage, draft, ctx.model,
+      const pic = await paid.render([id, stage, draft, null,
         refsKey(refs)], () => inSlot(ctx.file, `${id}-${stage}`, async () => {
-        const prompt = await reviewed(draft, planId, asked, (q) => meter(
-          () => ask(q), `${id}-reading-${stage}`), ctx.model);
-        return meter(() => image({ prompt, refs, planId,
-          model: ctx.model }), `${id}-render-${stage}`);
+        const prompt = await paid.reading([id, stage, draft, planId,
+          refsKey(refs)], () => reviewed(draft, planId, asked, (q) => meter(
+          () => ask(q), `${id}-reading-${stage}`)));
+        return meter(() => image({ prompt, refs, planId }),
+          `${id}-render-${stage}`);
       }));
       pics += pic.costUsd ?? 0;
       return { content: pic.png, files: [{ name: 'picture.png',
         bytes: pic.png }], note: `${stage} render`, costUsd: pic.costUsd,
-        model: ctx.model ?? FIRST_MODEL, route: 'fal' };
+        model: FIRST_MODEL, route: 'fal' };
     } });
     const r = await made(task, step);
     if (r.held) return { ok: false, code: 'not-connected', message:
@@ -191,9 +191,8 @@ function pictureMaker(step, deps) {
     plan: { draft: r.draft } };
     // the first picture stays on disk beside the remade one
     const png = path.join(out,
-      `${step}-${c.id}${ctx.model ? `-${ctx.model}`
-        : ctx.remake ? '-2' : ''}.png`);
-    fs.writeFileSync(png, r.content);
+      `${step}-${c.id}${ctx.remake ? '-2' : ''}.png`);
+    writeAtomic(png, r.content);
     // then one picture for each tile the pages ask for (4zb)
     const tiles = [];
     let loops = r.costUsd;
@@ -205,7 +204,7 @@ function pictureMaker(step, deps) {
       loops += t.costUsd ?? 0;
       if (t.held) continue;
       tiles.push(path.join(out, `${s.id}.png`));
-      fs.writeFileSync(tiles.at(-1), t.content);
+      writeAtomic(tiles.at(-1), t.content);
     }
     // 5bb: the design says which of the three the site carries
     const chosen = step === 'website-design' ? await askRich(c, (q) =>
@@ -256,6 +255,10 @@ export function makersFor(deps = {}) {
   if (deps.judgeLive || deps.matchAsk) out[MATCH] = { capture: deps.capture,
     ask: deps.matchAsk ?? deps.ask ?? claudeAsk, jobsRoot: deps.jobsRoot,
     loop: deps.loop };
+  // the reviewer's check of a change the client asked for (4lc)
+  if (deps.judgeLive || deps.changeAsk) out['change-round'] = {
+    ask: deps.changeAsk ?? deps.ask ?? claudeAsk, walk: deps.walk,
+    'jobs-root': deps.jobsRoot };
   // the finished site blind beside the sector's references (5af)
   if (deps.judgeLive || deps.barAsk) out[BAR] = { walk: deps.walk,
     frames: deps.frames, ask: deps.barAsk ?? deps.ask ?? claudeAsk,

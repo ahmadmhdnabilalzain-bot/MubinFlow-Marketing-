@@ -11,6 +11,7 @@ export * from "./isolation";
 export * from "./run-handler";
 export * from "./choose-session";
 export * from "./metered-session";
+export * from "./kept-answers";
 export * from "./batch-session";
 export * from "./vendor-data";
 export * from "./worker";

@@ -28,7 +28,7 @@ useSpawn(() => {
   const p = new EventEmitter();
   p.stdout = new EventEmitter();
   p.stderr = new EventEmitter();
-  p.stdin = { end: (line) => {
+  p.stdin = Object.assign(new EventEmitter(), { end: (line) => {
     sent = JSON.parse(line).message.content.at(-1).text;
     const judging = sent.includes('You judge:');
     const ids = [...sent.matchAll(/^- ([a-z0-9-]+-\d+):/gm)]
@@ -41,7 +41,7 @@ useSpawn(() => {
         modelUsage: { [MODEL]: {} }, total_cost_usd: 0 })}\n`);
       p.emit('close', 0);
     });
-  } };
+  } });
   return p;
 });
 

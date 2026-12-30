@@ -1,9 +1,11 @@
 // Fake doors of the parts maker: the whole list as the producer would
 // write it (no file names), pictures as 9:16 headers, verdicts that
 // pass. Every call is logged; nothing is sent.
+import { marking, sending } from './paid-mark.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { header, wholeList } from './genfilm-prepared-kit.mjs';
+import { lookingOnly } from './paid-place.mjs';
 
 /** The writer's text list: a whole list without any file or take. */
 export function textList(tmpDir, over = {}) {
@@ -34,8 +36,19 @@ export function partsDoors(log, { list, picture, judge, verdict, scene,
       return JSON.stringify(got);
     },
     async picture(a) {
-      note('picture', a);
-      return picture?.(a) ?? { bytes: header(90, 160), costUsd: price };
+      // a fake door keeps nothing: a take only looked for is not there
+      const look = lookingOnly();
+      if (look) {
+        look.none = true;
+        throw new Error('nothing is on file for this take');
+      }
+      // the send is marked as it leaves, as the real door marks it
+      const { got } = await marking(() => {}, async () => {
+        sending();
+        note('picture', a);
+        return picture?.(a) ?? { bytes: header(90, 160), costUsd: price };
+      });
+      return got;
     },
     async judge(a) {
       note('judge', a);

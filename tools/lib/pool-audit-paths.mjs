@@ -10,7 +10,7 @@ import { scanServiceDefaults, scanRenderPorts, unknownServices }
 import { resolveServices } from "./knowledge-pool.mjs";
 
 export const SITE = new RegExp("(?<![.\\w])(gatedCommand|doorSession|"
-  + "marketingMeteredSeat|spawnClaude|sdkSession)\\(", "g");
+  + "marketingMeteredSeat|spawnClaude|runClaude|sdkSession)\\(", "g");
 export const DIRS = ["tools", "packages", "engines", "apps"];
 
 /** What the gateway must do for every call it carries. */

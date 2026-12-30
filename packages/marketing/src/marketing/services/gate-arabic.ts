@@ -38,7 +38,8 @@ function panelRecord(r: PanelResult, at: string): GateRecord {
 async function panel(p: GatePiece, g: GatePorts, lines: string[],
   rewrite: GatePorts["rewrite"], talks: MarketingTalkShelf,
   rewritten?: string): Promise<PanelResult> {
-  return readPanel(toPiece(p, lines), { session: g.session!,
+  return readPanel(toPiece(p, lines), { client: p.client,
+    session: g.session!,
     model: g.model ?? "unset", talks, matter: p.id,
     ...(rewritten ? { rewritten } : {}),
     ...(g.ruler ? { ruler: g.ruler } : {}),

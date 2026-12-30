@@ -7,6 +7,7 @@
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { conceptFingerprint } from '../../lib/concept-fingerprint.mjs';
 import { createRequire } from 'node:module';
 
 export const STAND_IN = { client: 'stand-in-marsa', name: 'Marsa Roasters',
@@ -48,7 +49,8 @@ export const CONCEPT = { id: 'c1', name: 'Thursday roast',
 
 /** Writes the order folder; returns the order file's path. */
 export function seedOrder(out, given = {}) {
-  // a bare concept (the earlier calls) or { intake, concept, standIn }
+  // a bare concept (the earlier calls) or
+  // { intake, concept, standIn, docs }: the site documents to make
   const c = given.centralIdea ? { concept: given } : given;
   const INTAKE_ = c.intake ?? INTAKE, CONCEPT_ = c.concept ?? CONCEPT;
   const ME = c.standIn ?? STAND_IN;
@@ -69,6 +71,11 @@ export function seedOrder(out, given = {}) {
     + `\nName: ${b.businessName}\nGoal: ${b.goal}\n`
     + `Audience: ${b.audience}\n`);
   const doc = w('concept.json', { body: { landingConcepts: [CONCEPT_] } });
+  // the one preview made of the concept picked: the build takes its print
+  const picture = w('c1-preview.txt', 'the stand-in picture of c1');
+  const preview = w('preview.json', { body: {
+    fingerprint: conceptFingerprint([CONCEPT_]), previews: [
+      { concept: 'c1', image: picture, outcome: 'passed' }] } });
   const rec = (artifact, kind = 'make') => ({ artifact, kind, done: true,
     role: 'stand-in', orderFileVersion: 1 });
   // the council's record the concept stands on, then the steps already
@@ -90,14 +97,15 @@ export function seedOrder(out, given = {}) {
       signedBy: 'creative-director' },
     motion: { motion: 'live-3d' }, picks: [{ pick: 'c1' }], signed,
     records: [rec('council-record'),
-      { ...rec('website-concept'), files: [doc] }, rec('concept-preview'),
+      { ...rec('website-concept'), files: [doc] },
+      { ...rec('concept-preview'), files: [preview] },
       ...signed.slice(2).map((s) => rec(s))] };
   const file = w('order.json', order);
-  makeSiteDocs(file, path.join(out, 'jobs'), order.jobNumber);
+  makeSiteDocs(file, path.join(out, 'jobs'), order.jobNumber, c.docs);
   return file;
 }
 
-function makeSiteDocs(file, jobsRoot, jobNumber) {
+function makeSiteDocs(file, jobsRoot, jobNumber, docs) {
   fs.mkdirSync(path.join(jobsRoot, 'internal', jobNumber),
     { recursive: true });
   // the order folder is the job folder, as a real order's is: the door
@@ -106,7 +114,8 @@ function makeSiteDocs(file, jobsRoot, jobNumber) {
   fs.symlinkSync(path.dirname(file), path.join(jobsRoot, orderId));
   const kit = path.join(import.meta.dirname, 'site-docs-make-testkit.mjs');
   const run = spawnSync(process.execPath,
-    ['--import', 'tsx', kit, file, jobsRoot], { encoding: 'utf8' });
+    ['--import', 'tsx', kit, file, jobsRoot,
+      ...(docs ? [jobNumber, docs] : [])], { encoding: 'utf8' });
   if (run.status !== 0) {
     throw new Error(`site documents: ${run.stdout}${run.stderr.slice(-900)}`);
   }

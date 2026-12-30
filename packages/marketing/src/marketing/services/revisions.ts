@@ -6,6 +6,9 @@
 // piece and the reason. The kind is a field of the change record, and
 // the package size is the one stored on the period's approved plan, so
 // the count is read from what was kept, never from memory.
+import { MARKETING_PAST_ALLOWANCE_LINE } from "@payroll/contract";
+import { marketingPrint } from "./consent-record";
+import { marketingSentBackRow } from "./sent-back";
 import { marketingCardRefusal } from "./card-words";
 import { marketingPeriodHas } from "@payroll/contract";
 import {
@@ -31,10 +34,15 @@ export async function marketingRevisionState(
       && c.about.type === "piece");
   const plans = await store.list(client, "plan-approval",
     (a) => a.period === period);
-  if (!posts.ok || !changes.ok || !plans.ok) return null;
+  const answers = await store.list(client, "post-answer",
+    (x) => x.givenBack);
+  if (!posts.ok || !changes.ok || !plans.ok || !answers.ok) return null;
+  // a change that left every part as it was costs no round
+  const back = new Set(answers.records.map((r) => r.record.id));
   const used = changes.records.flatMap((r) => {
     const c = r.record;
     return c.revision !== undefined && c.about.type === "piece"
+      && !back.has(c.id)
       ? [{ piece: c.about.post, kind: c.revision }] : [];
   });
   const plan = plans.records.map((r) => r.record)
@@ -130,6 +138,17 @@ async function orderFor(d: Deps, a: RevisionAsk,
     reason: v.reason, reasonData: v.message,
     wordsData: a.words, state: "open",
     at: (d.now ?? (() => new Date().toISOString()))() });
+  // a change already taken on this very asking is that press again
+  const taken = await d.store.list(a.client, "client-change", (c) =>
+    c.about.type === "piece" && c.about.action === a.action);
+  if (w.ok && !(taken.ok && taken.records.length)) {
+    // one asking of one version is one row, however often pressed
+    const same = marketingPrint(Buffer.from(a.action));
+    await marketingSentBackRow(d.store, a.client, `past allowance ${same}`,
+      "The client asks a change past what the package includes.", a.words,
+      (d.now ?? (() => new Date().toISOString()))(),
+      MARKETING_PAST_ALLOWANCE_LINE.en, true);
+  }
   return w.ok || w.code === "exists" ? { ok: false, code: "request-routing",
     message: v.message, order: a.id,
     ...(v.offer ? { offer: v.offer } : {}) }

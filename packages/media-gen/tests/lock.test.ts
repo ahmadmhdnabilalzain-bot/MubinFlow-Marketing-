@@ -104,7 +104,8 @@ describe("the blind reader lock", () => {
   const look = { kind: "product" as const, state: "Date jar",
     pictures: ["/tmp/ref.png", "/tmp/made.png"] };
   const limits = { maxTurns: 3, maxSeconds: 5, maxCostMicros: 1000 };
-  const go = (answer: unknown) => readLock({ model: "blind-reader-1",
+  const go = (answer: unknown) => readLock({ client: "demo",
+      model: "blind-reader-1",
     limits, session: session(answer) as never }, look);
 
   it("locks a product when the reader says clear", async () => {
@@ -122,7 +123,7 @@ describe("the blind reader lock", () => {
     }
   });
   it("refuses a reading with no pictures and a name for a model", async () => {
-    await expect(readLock({ model: "m", limits,
+    await expect(readLock({ client: "demo", model: "m", limits,
       session: session(undefined) as never }, { ...look, pictures: [] }))
       .rejects.toThrow(/pictures/);
     const named = { ...person(true), model: "Reviewer A" };

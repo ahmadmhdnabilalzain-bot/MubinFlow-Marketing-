@@ -5,7 +5,7 @@
 import {
   marketingDemoConnector, marketingDemoPayments, marketingDemoRates,
   marketingFinanceOff, marketingMediaOff, marketingMemoryHost,
-  marketingMemoryIdentity, marketingMemoryNotify, marketingMemorySecrets,
+  marketingMemoryIdentity, marketingMemorySecrets,
   marketingOk, marketingPeopleOff, marketingPublicOff, marketingRefuse,
   marketingScriptedRunner,
   marketingSiteOff, marketingTestClock, marketingViewerOff,
@@ -19,6 +19,7 @@ import { dbBlobs } from "./blobs-db";
 import { pgFiles } from "./files";
 import { pgIds } from "./ids";
 import { migrate } from "./migrate";
+import { pgNotify } from "./notify";
 import type { SqlRunner } from "./sql";
 import { pgStore } from "./store";
 
@@ -68,12 +69,13 @@ Promise<MarketingAnswer<{ host: PgHost }, "unusable">> {
     ? {} : { transactionMs: options.transactionMs }) });
   const host = build(options, clock, hand, capabilities, ids, {
     store, audit: pgAudit(db), files: pgFiles(db,
-      options.blobs ?? dbBlobs(db), clock) });
+      options.blobs ?? dbBlobs(db), clock),
+    notify: pgNotify(db, clock, ids) });
   return marketingOk({ host: { ...host, migrated,
     close: async () => undefined } });
 }
 
-type Own = Pick<MarketingPorts, "store" | "audit" | "files">;
+type Own = Pick<MarketingPorts, "store" | "audit" | "files" | "notify">;
 
 function build(options: PgHostOptions, clock: MarketingClock,
   hand: ReturnType<typeof marketingTestClock>,
@@ -91,7 +93,7 @@ function build(options: PgHostOptions, clock: MarketingClock,
   const ports: MarketingPorts = {
     ...own, secrets, clock, rates: marketingDemoRates(),
     identity: identity.port,
-    notify: marketingMemoryNotify(clock, ids), payments: payments.port,
+    payments: payments.port,
     finance: marketingFinanceOff(), people: marketingPeopleOff(),
     runner: marketingScriptedRunner({ clock, ids, scriptFor }),
     connector: connector.port, media: marketingMediaOff(),

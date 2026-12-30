@@ -69,15 +69,24 @@ export class StartRefused extends Error {
 /** A start or a pause whose answer never came: the platform may or may
  * not have done it, so the retry carries the same key. */
 export class AnswerLost extends Error {}
+/** A seat gave no answer at all (hung, empty, overloaded, gone): no try
+ * on the work, asked again on the clock for as long as it takes. */
+export class AdsSilent extends Error {}
 export type AdsPlatformPlan = { platform: AdsPlatform; adAccountId: string;
   /** The plan's first day and the connection's own name for the ad
    * account, given to the writer at the build. */
   startDate?: string; accountRef?: string;
   dailyAed: number; days: number; totalAed: number;
+  /** How often this campaign is made again for other bytes: a writer
+   * makes a new one, never the old one found again. */
+  remake?: number;
   /** The most one click may cost, as the ads specialist set it for
    * this order, and why. Only a platform that bids by the click has
    * one, and it is not built without it. */
-  bid?: AdsBid };
+  bid?: AdsBid;
+  /** A person asked for one more try after an unanswered send: the
+   * writer looks first, and may then send again. */
+  goOn?: true };
 export type AdsBid = { aed: number; why: string };
 /** The proposed plan: the client's own monthly budget, split. The sum of
  * the platforms' totals never exceeds `monthlyAed`. */
@@ -105,6 +114,9 @@ export type AdsCreative = { id: string; platform: AdsPlatform;
   script?: AdScript;
   /** The client's own picture or film the ad is made with. */
   media?: { kind: "image" | "video"; file: string };
+  /** At a build: the sha256 of the media as approved; only those bytes
+   * may be sent. */
+  print?: string;
   /** A search ad's words: the client sees and approves every one. */
   search?: AdsSearchWords;
   /** A creative that names a shape MUST carry a script of that shape. */
@@ -123,7 +135,9 @@ export type AdsAct = { id: string; at: string; by: string;
   /** The client's own change to the words, already gated at the door. */
   | { kind: "edit"; creative: string; en: string; ar: string;
     search?: AdsSearchWords }
-  | { kind: "approve-money"; plan: string; totalAed: number });
+  | { kind: "approve-money"; plan: string; totalAed: number;
+    /** What the page showed of the ads (`moneyShown`). */
+    shown?: string });
 export type AdsRevision = { ok: true; round: number }
   | { ok: false; why: string };
 
@@ -152,8 +166,14 @@ export type AdsMoneyApproval = { plan: string; totalAed: number;
 /** A campaign as built: always paused; the limit it was built under. */
 export type AdsBuilt = { platform: AdsPlatform; campaignId: string;
   status: "paused"; dailyAed: number; totalAed: number;
+  /** The prints of the media it was built with. */
+  print?: string;
   /** The platform was given no total: only the daily run holds it. */
   dailyOnly?: true };
+export type AdsDates = { startDate: string; endDate: string };
+/** What the platform holds after the edit, or why it did not take it. */
+export type AdsRedated = { ok: true; read: AdsDates }
+  | { ok: false; why: string };
 export type AdsBuildAnswer = { ok: true; built: AdsBuilt }
   /** `retry`: nothing was sent, and the next pass may try again. */
   | { ok: false; why: string; mend?: AdsMend; retry?: boolean };
@@ -164,6 +184,20 @@ export type AdsSeen = "live" | "paused" | "ended" | "unknown";
 /** gu-ads-meta, and one writer for each other platform. A platform with
  * no writer is a named hold, never a failure. */
 export interface AdsCampaignPort {
+  /** `build` itself looks at the platform, by our own key or name, for
+   * what an unanswered send made, takes it, and sends nothing again
+   * unless it is known not there or `goOn` says so. A writer without it
+   * is never called again by itself after an unanswered send. */
+  looksFirst?: true;
+  /** A person set these days by hand: what the writer keeps of the
+   * campaign is brought to them. */
+  keepDates?(client: string, order: string, built: AdsBuilt,
+    dates: AdsDates): Promise<void>;
+  /** Moves a built, paused campaign's first and last day, on the same
+   * campaign, and reads them back from the platform. A writer without
+   * it leaves a late start to a person. */
+  redate?(client: string, order: string, built: AdsBuilt,
+    dates: AdsDates): Promise<AdsRedated>;
   /** Builds the platform's campaign (campaign, ad sets, creatives, ads)
    * PAUSED, within the plan's budget and the account's own limit; a plan
    * above either is refused with a reason, nothing is created. */
@@ -222,6 +256,9 @@ export interface AdsRepliesPort {
  * attach as their writers land. `maySpend` is the run budget's own
  * gate (`spendGates(...).unit`), asked before a start. */
 export interface AdsPorts {
+  /** The sha256 of a creative's media file as it is now; undefined where
+   * it cannot be read. Absent: media cannot be told, so none goes. */
+  mediaPrint?(client: string, file: string): Promise<string | undefined>;
   order: AdsOrderPort; accounts: AdsAccountsPort; preview: AdsPreviewPort;
   writers: Partial<Record<AdsPlatform, AdsCampaignPort>>;
   run: AdsRunPort; replies: AdsRepliesPort;
@@ -234,7 +271,7 @@ export interface AdsPorts {
    * the talk back opened anew once that alarm is answered. */
   capDoor?: {
     held(client: string, talk: MarketingTalk, figures: string,
-      at: string): Promise<boolean>;
+      at: string, order: string): Promise<boolean>;
     released(client: string, talk: MarketingTalk): Promise<MarketingTalk>;
   };
   /** A seat's answer on a click cap: the lead's, the specialist's or
@@ -247,4 +284,4 @@ export interface AdsPorts {
 
 /** One asking about a click cap; `flag` is the word the answer takes. */
 export type CapAsk = { role: string; question: string; material: string;
-  flag: "confirmed" | "stands" };
+  flag: "confirmed" | "stands" | "takeBack" };

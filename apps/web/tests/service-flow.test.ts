@@ -1,3 +1,7 @@
+import { MARKETING_NO_LIST_SHOWN }
+  from "@payroll/marketing/marketing";
+import { holding }
+  from "../../../packages/marketing/tests/marketing/services/intake-chat-kit";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import {
   MARKETING_INTAKE_FIELDS, MARKETING_SIGNUP_SERVICES,
@@ -7,6 +11,7 @@ import {
   marketingMemoryHost, type MarketingIntakeAgent,
   type MarketingIntakeReviewer,
 } from "@payroll/marketing/marketing";
+import { memoryRecords } from "@payroll/marketing-worker-service";
 import {
   chatAct, chatView, type ChatPeople,
 } from "../src/server/chat-run";
@@ -15,6 +20,9 @@ import { SERVICE_HOOKS, startServiceOrder } from
 import { SERVICE_CHATS } from "../src/lib/service-chats";
 import { CLIENT, jobWorld } from "./job-world";
 import { DIFFERENCE, POSITIONING } from "./positioning-fixture";
+
+// no page here: the test declares that it shows no list
+const shownNone = { shown: MARKETING_NO_LIST_SHOWN };
 
 // LEDGER 5di, 4rk, 4ri: the five services launch together, each with
 // its own chat and its own order machine started from the signed
@@ -37,20 +45,22 @@ const NEEDS = [{ id: "offer", what: "What is sold", step: "concept",
 const floorOf = (service: MarketingIntakeService) => {
   const f = MARKETING_INTAKE_FIELDS[service];
   return [...f.required, ...f.optional].map((field) => ({ field,
-    value: field === "site" ? "none"
+    value: field === "site" ? (service === "search-optimisation"
+      ? "example.ae" : "none")
+      : field === "language" ? "English"
       : field === "notReady" ? "nothing" : `answer for ${field}` }));
 };
 const peopleFor = (service: MarketingIntakeService): ChatPeople => {
   let n = 0;
   return { reviewer: (async () => ({ enough: true, gaps: [] })) as
     MarketingIntakeReviewer,
-  agent: (async () => n++ < 1 ? { say: "Tell me about it." }
+  agent: holding((async () => n++ < 1 ? { say: "Tell me about it." }
     : { say: `Send this? ${DIFFERENCE}. We deliver: Your ${service}, `
       + "as agreed.", positioning: POSITIONING,
       ready: true, floor: floorOf(service), needs: NEEDS,
       brief: [{ heading: "Business", text: "A home bakery in Dubai." }],
       brandSource: { kind: "none" }, ...GUARD(service) }) as
-    MarketingIntakeAgent };
+    MarketingIntakeAgent) };
 };
 
 describe("sign-up takes each of the five services", () => {
@@ -125,12 +135,12 @@ describe("the signed intake starts the order machine (5di)", () => {
         (j) => j.kind === s);
       const job = jobs.ok ? jobs.records[0]!.record : null;
       expect(job).not.toBeNull();
-      const p = peopleFor(s);
+      const p = { ...peopleFor(s), records: memoryRecords() };
       const st = await chatAct(ports, p, { kind: "start",
         client: CLIENT, order: job!.order ?? "o", service: s });
       const rp = await chatAct(ports, p, { kind: "reply",
         client: CLIENT, text: "all, I like example.com", service: s });
-      const cf = await chatAct(ports, p, { kind: "confirm",
+      const cf = await chatAct(ports, p, { kind: "confirm", ...shownNone,
         client: CLIENT, text: "Confirmed", service: s });
       expect([st.ok, rp.ok, cf.ok], JSON.stringify([st, rp, cf]))
         .toEqual([true, true, true]);

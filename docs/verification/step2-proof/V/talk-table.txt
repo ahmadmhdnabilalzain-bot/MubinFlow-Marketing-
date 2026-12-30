@@ -1,0 +1,482 @@
+[
+ {
+  "kind": "open-talk",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "make-judge",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "chat-reply",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "templates-beat",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "interface-beat",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "loop-review",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "rule-read",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "release orders more",
+  "faults": []
+ },
+ {
+  "kind": "approval-return",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "approval-consult",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "second-read",
+  "row": "none seen",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "page-review",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "copy-review",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "contact-check",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "site-return",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "arabic-pass",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "site-legal",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "concept-judge",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "cards-review",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "cards-drop",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "card-preview",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "picture-judge",
+  "row": "order",
+  "itself": "held by design",
+  "ends": "held by design",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "people-judge",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "app-look",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "film-seats",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "film-bar",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "stranger-buyer",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "direction",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "read-back",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "build-compare",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "screen-choice",
+  "row": "team list",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "wish-check",
+  "row": "team list",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "document-sheet",
+  "row": "team list",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "comment-reading",
+  "row": "team list",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "study-sheet",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "guide-dropped",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "guide-research",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "opening-note",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "interaction-score",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "module-review",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "interaction-trial",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "media-review",
+  "row": "order",
+  "itself": "held by design",
+  "ends": "held by design",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "pair-judge",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "lettering-judge",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "studies-choice",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "make-return",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "concept-bar",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "concept-edit",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "ruled-approval-seats",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "ruled-arabic-gate",
+  "row": "order",
+  "itself": "held by design",
+  "ends": "held by design",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "ruled-hand-over",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "ruled-talk-shelf",
+  "row": "order",
+  "itself": "needs the Manager",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "ruled-carried",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "ruled-brief-arabic",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "ruled-preview",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "ruled-field-repair",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "ruled-ideas",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "ruled-used",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "ruled-app-judging",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "ruled-copy-command",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ },
+ {
+  "kind": "hand-over",
+  "row": "order",
+  "itself": "yes",
+  "ends": "yes",
+  "buysOnce": "yes",
+  "faults": []
+ }
+]

@@ -80,3 +80,20 @@ test('words not in the text, or Arabic not approved, are refused',
       /did not approve.*a fault/);
     assert.equal(read(file).wording, undefined);
   });
+
+test('a change the Arabic talk stops on is held on the order\'s number, '
+  + 'and the row goes when new words for the passage pass', async () => {
+  const file = orderFile();
+  const held = path.join(path.dirname(file), 'docs', 'arabic-talk',
+    'held.json');
+  const gate = async (lines) => ({ approved: true, models: ['claude-x'],
+    lines: lines.map((l) => ({ ...l, ar: `${l.ar} نعم` })) });
+  gate.say = () => async () => { throw new Error('no answer'); };
+  await assert.rejects(fileWording(file, change, gate), /no answer/);
+  const [row] = read(held);
+  assert.equal(row.order, path.basename(path.dirname(file)));
+  assert.equal(row.piece, 'client-wording');
+  assert.ok((await fileWording(file, { ...change, to: { ...to,
+    ar: 'خبز اليوم.' } }, standInGate)).ok);
+  assert.deepEqual(read(held), []);
+});

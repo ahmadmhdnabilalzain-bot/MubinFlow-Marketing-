@@ -28,9 +28,13 @@ import { ARABIC_GATE, approveHeadlines, arabicHeadlineProblems, pickOf }
 import { conceptOf } from './website-makers.mjs';
 import { inStep, orderIdOf } from './generation-lift.mjs';
 import { onCardPath } from './card-path.mjs';
+import { writeAtomic } from './atomic-write.mjs';
+import { keepOrderFile } from './order-profile.mjs';
+import { pickedFaults } from './build-match.mjs';
 import { fillCardPictures } from './card-concept-pictures.mjs';
 import { forgetPaid } from './website-paid.mjs';
-import { writePlan } from './rich-media-record.mjs';
+import { designRich, writePlan } from './rich-media-record.mjs';
+import { askJudge } from './silent-judge.mjs';
 
 export const BOUND = ['floor-guidelines', 'website-concept-pictures',
   'website-visuals', 'website-design', 'website-motion', 'website-build'];
@@ -113,12 +117,22 @@ export async function runBound(step, ctx) {
   const may = allowance(order, step, { premake: ctx.premake,
     checklist: ctx.checklist });
   if (!may.ok) return fail('not-connected', may.reason);
-  const at = stateOf(order).step;
+  const at = stateOf(order, file).step;
   if (at !== step) return fail('failed',
     `${step} is out of sequence: the order stands at ${at}`);
   // never a second paid picture: the card's own is filed (4yg)
   if (step === 'website-concept-pictures' && onCardPath(order)) {
     return fillCardPictures(file);
+  }
+  // the build takes the picture the client picked, never a newer one
+  if (step === 'website-build') {
+    const unnoted = !order.picks?.at(-1)?.print;
+    const lost = pickedFaults(order, file);
+    if (lost.length > 0) return fail('not-connected', lost.join('; '));
+    if (unnoted && order.picks?.at(-1)?.print) {
+      writeAtomic(file, `${JSON.stringify(keepOrderFile(file, order),
+        null, 2)}\n`);
+    }
   }
   const held = await arabicHold(step, file, makers[ARABIC_GATE],
     jobNumber);
@@ -131,25 +145,21 @@ export async function runBound(step, ctx) {
   const early = flow?.earlyFaults?.(order, step) ?? [];
   if (early.length > 0) return fail('not-connected', early.join('; '));
   // the owner's lift of the review hold reaches this step's generations
-  const made = await inStep({ order: orderIdOf(order, file),
+  // a maker who gives nothing back is silent, not refused: the clock asks
+  // it again on one row, and the order goes on once it answers
+  const asked = await askJudge({ file, job: jobNumber,
+    matter: `${step}:silent`, seat: step === 'website-build'
+      ? 'web-developer' : 'generation-specialist', what: step },
+  () => inStep({ order: orderIdOf(order, file),
     artifact: step, runsDir: path.join(path.dirname(file), 'lifts') },
   () => make({ step, order, file, jobNumber, limits: limitsOf(order),
-    guidelines: guidelinesOf(ctx.premake ?? premakeConfig()) }));
+    guidelines: guidelinesOf(ctx.premake ?? premakeConfig()) })));
+  if (asked.silent) return fail('not-connected', asked.silent);
+  const made = asked.got;
   if (made?.ok === false) return made;
   if (made?.waits) return { ok: true, note: made.message };
   if (step === 'floor-guidelines') return made?.ok === false ? made
     : { ok: true };
-  // 5bb: the built folder's plan comes from the order's records, or the
-  // step is refused
-  const dir = step === 'website-build' && made.records?.find((r) =>
-    r.buildDir)?.buildDir;
-  if (dir) {
-    const bad = writePlan(order, path.resolve(path.dirname(file), dir));
-    if (bad.length) {
-      forgetPaid(file, step);
-      return fail('failed', bad.join('; '));
-    }
-  }
   const r = await fileMade(step, made, ctx);
   if (r.ok) passThrough(file, step);
   return r;
@@ -169,16 +179,31 @@ function keepBuildDoc(file, doc) {
 /** Files what a maker returned, record by record, stopping at the
  * first one the flow refuses. */
 export async function fileMade(step, made, ctx) {
+  // 5bb: a built folder's plan comes from the order's records, on a first
+  // build and on every repair, or the build is refused
+  const built = step === 'website-build' && made.records?.find((r) =>
+    r.buildDir)?.buildDir;
+  const order = built && JSON.parse(fs.readFileSync(ctx.file, 'utf8'));
+  // with no design recorded there is no plan to write: the flow's gate
+  // says so itself
+  if (order && designRich(order)) {
+    const bad = writePlan(order,
+      path.resolve(path.dirname(ctx.file), built));
+    if (bad.length) {
+      forgetPaid(ctx.file, step);
+      return fail('failed', bad.join('; '));
+    }
+  }
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bound-'));
   try {
     let n = 0;
     const docFile = made.doc ? path.join(dir, 'doc.json') : null;
-    if (docFile) fs.writeFileSync(docFile, JSON.stringify(made.doc));
+    if (docFile) writeAtomic(docFile, JSON.stringify(made.doc));
     if (docFile && step === 'website-build') keepBuildDoc(ctx.file,
       made.doc);
     for (const rec of made.records ?? []) {
       const recFile = path.join(dir, `rec-${n++}.json`);
-      fs.writeFileSync(recFile, JSON.stringify(rec));
+      writeAtomic(recFile, JSON.stringify(rec));
       // the built site is filed with --doc so the change chat sees it
       // as a website-build document (WL-11)
       const argv = step === 'website-build'

@@ -1,11 +1,13 @@
 // What the client does while the ads order waits for them: approving,
 // changing and writing the words, and approving the money.
-import { clearMatter, fileMatter } from "./team-matter";
+import { clearMatter, fileMatter, spendMark } from "./team-matter";
 import { adWordsWhy } from "./ads-words-gate";
 import { marketingAdLanguages } from "@payroll/contract";
-import { MAX_TRIES, type AdsRun, type AdsState } from "./ads-core";
-import { type AdsAct } from "./ads-ports";
-import { adMark } from "./ads-mark";
+import { MAX_TRIES, tell, type AdsRun, type AdsState } from "./ads-core";
+import * as say from "./ads-order-texts";
+import { AdsSilent, type AdsAct } from "./ads-ports";
+import { adShown, approve, moneyShown } from "./ads-mark";
+import { quietDue, quieted, unanswered } from "./search-quiet";
 
 /** The client's acts, each taken once. An act of another client's
  * sign-in counts for nothing; money counts only when it was asked and
@@ -27,8 +29,8 @@ export async function acts(r: AdsRun): Promise<void> {
     if (a.kind === "approve-creative" && c) {
       // never an ad being changed, nor a version no longer standing
       if (c.status !== "rewriting" && (a.shown === undefined
-        || a.shown === adMark(c.creative, c.rounds))) {
-        Object.assign(c, { status: "approved", how: "client-signed-in" });
+        ? !c.creative.media : a.shown === adShown(c))) {
+        approve(c, "client-signed-in");
       }
     } else if (a.kind === "edit" && c) {
       edit(r, c, a);
@@ -43,8 +45,36 @@ export async function acts(r: AdsRun): Promise<void> {
       r.s.lastRoundAt = a.at;
       (r.s.changes ??= []).push({ creative: a.creative, at: a.at }); }
       else r.s.held[a.creative] = [v.why];
-    } else if (a.kind === "approve-money") money(r, a);
+    } else if (a.kind === "approve-money") await money(r, a);
   }
+}
+
+/** Silences of one change after which the team and the client are told. */
+const SILENT_TOLD = 3;
+
+/** The writer gave no answer: no try is counted and the clock asks again.
+ * After the third silence the team has one row, closed when the change is
+ * written, and the client is told once. */
+async function unwritten(r: AdsRun, id: string, key: string, why: string) {
+  const c = r.s.creatives[id]!;
+  c.quiet = quieted(c.quiet, `rewrite/${c.rounds}`, r.at);
+  if (c.quiet.tries < SILENT_TOLD) return;
+  await tell(r, `rewrite-held/${id}/${c.rounds}`, say.held());
+  await fileMatter(r.e, key, { client: r.client, order: r.order,
+    kind: "ads-held", at: r.at, reasons: [`The client asked for a change `
+      + `to an ad and its writer has not answered since ${
+        c.quiet.since.slice(0, 16).replace("T", " ")} UTC: “${c.note}”. ${
+        why} It is asked again by itself.`] });
+}
+
+/** True where the clock of a silent writer has not come to its next
+ * asking, nor has a person marked the row done. */
+async function resting(r: AdsRun, id: string, key: string) {
+  const c = r.s.creatives[id]!;
+  if (c.quiet?.step !== `rewrite/${c.rounds}`) return false;
+  const woken = c.quiet.tries >= SILENT_TOLD
+    && await spendMark(r.e, key, r.at);
+  return !quietDue(c.quiet, r.at, woken);
 }
 
 /** Each ad the client asked to have changed is written again; while it
@@ -54,22 +84,34 @@ export async function rewrite(r: AdsRun) {
     if (c.status !== "rewriting") continue;
     // each try is a paid model call: after a few, the team writes it
     const n = `rewrite/${id}/${c.rounds}`;
-    if ((r.s.failures[n] ?? 0) >= MAX_TRIES) continue;
     const key = `${r.client}/${r.order}/ads-rewrite/${id}/${c.rounds}`;
+    // after the last try, only the team's matter marked done buys one
+    if ((r.s.failures[n] ?? 0) >= MAX_TRIES
+      && !await spendMark(r.e, `${key}/end`, r.at)) continue;
+    if (await resting(r, id, key)) continue;
     try {
       if (!r.p.preview.rewrite) throw new Error("no writer is joined");
       c.creative = await r.p.preview.rewrite(r.client, r.order, c.creative,
         c.note ?? "");
       Object.assign(c, { status: "shown", shownAt: r.at });
-      delete c.told;
+      delete c.told; delete c.quiet;
+      delete c.print;
       delete c.note; delete r.s.held[id];
       await clearMatter(r.e, key);
+      await clearMatter(r.e, `${key}/end`);
     } catch (e) {
       r.s.held[id] ??= ["the change asked for is not made yet"];
+      if (e instanceof AdsSilent || unanswered(e)) {
+        await unwritten(r, id, key, (e as Error).message);
+        continue;
+      }
       const tries = r.s.failures[n] = (r.s.failures[n] ?? 0) + 1;
-      const end = tries >= MAX_TRIES ? ` It failed ${tries} times and is `
-        + "not tried again: please write it." : "";
+      const end = tries >= MAX_TRIES ? " It is not tried again by itself: "
+        + "mark this done for one more try." : "";
+      if (end) await tell(r, `rewrite-held/${id}/${c.rounds}`, say.held());
       // a matter of its own: an open one keeps its first words
+      // one row a stuck change: the last one takes the first's place
+      if (end) await clearMatter(r.e, key);
       await fileMatter(r.e, end ? `${key}/end` : key, { client: r.client,
         order: r.order, kind: "ads-held", at: r.at,
         reasons: [`The client asked for a `
@@ -93,12 +135,30 @@ function edit(r: AdsRun, c: AdsState["creatives"][string],
   delete c.told;
 }
 
-function money(r: AdsRun, a: { by: string; at: string; plan: string;
-  totalAed: number }) {
+/** The client's yes to the money was to ads that have since changed:
+ * a person is told, and the money is asked once more, as the first time,
+ * when the ads are approved again. */
+export async function moneyAgain(r: AdsRun) {
+  const n = r.s.moneyAgain = (r.s.moneyAgain ?? 0) + 1;
+  delete r.s.money;
+  delete r.s.moneyAsked;
+  await fileMatter(r.e, `${r.client}/${r.order}/money-again/${n}`, {
+    client: r.client, order: r.order, kind: "ads-held", at: r.at,
+    reasons: ["The client's yes to the money was for the ads as they "
+      + "stood before a file changed. It is not taken: they are asked "
+      + "again once the ads are approved."] });
+}
+
+async function money(r: AdsRun, a: { by: string; at: string; plan: string;
+  totalAed: number; shown?: string }) {
   const p = r.s.plan;
   if (!p || a.plan !== p.id || a.totalAed !== p.totalAed) {
     r.s.held.money = ["the approval does not match the plan"];
     return;
+  }
+  const saw = moneyShown(Object.values(r.s.creatives));
+  if (saw !== undefined && a.shown !== saw) {
+    return moneyAgain(r);
   }
   delete r.s.held.money;
   r.s.money = { plan: p.id, totalAed: p.totalAed, by: a.by.trim() || "client",

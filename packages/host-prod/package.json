@@ -6,6 +6,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./team-queue": "./src/team-queue.ts",
+    "./social-files": "./src/social-files.ts",
     "./publish-gate": "./src/publish-gate.ts"
   },
   "bin": {
@@ -63,11 +64,11 @@
     "@payroll/marketing-vision": "workspace:*",
     "@payroll/marketing-watch": "workspace:*",
     "@payroll/marketing-worker-service": "workspace:*",
+    "tsx": "4.23.15",
     "zod": "4.6.7"
   },
   "devDependencies": {
     "@electric-sql/pglite": "0.6.1",
-    "@types/node": "22.20.7",
-    "tsx": "4.23.15"
+    "@types/node": "22.20.7"
   }
 }

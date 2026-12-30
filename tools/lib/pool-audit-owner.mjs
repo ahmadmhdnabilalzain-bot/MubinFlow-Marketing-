@@ -58,8 +58,7 @@ export function ownerItems(ctx) {
         if (only && !only.test(e.source)) continue;
         const read = strip ? strip(line, lines[i + 1]) : line;
         if (pat.test(read) && !NEG.test(line)) out.push(`${e.source}:`
-          + `${i + 1} | owner ${id} (${fixed}): ${line.trim()
-            .slice(0, 100)}`);
+          + `${i + 1} | owner ${id} (${fixed}): ${line.trim()}`);
       }
     });
   }

@@ -52,6 +52,9 @@ export const MarketingConsultAnswerInput = z.strictObject({
   /** On a manager's ruling, and only there: false, the work does not
    * stand and its maker acts on the ruling first. */
   stands: z.boolean().optional(),
+  /** Only on the take-back question, asked of the manager: whether the
+   * earlier "does not stand" is taken back. */
+  takeBack: z.boolean().optional(),
 });
 export type MarketingConsultAnswerInput =
   z.infer<typeof MarketingConsultAnswerInput>;
@@ -85,7 +88,8 @@ export const MARKETING_TALK_CHANNELS = ["consult", "escalation",
   "ad-reading", "intake-watch", "lesson", "build-review", "support",
   "contact-check", "click-cap"] as const;
 export type MarketingTalkChannel = (typeof MARKETING_TALK_CHANNELS)[number];
-export { MARKETING_SAY_FULL, MARKETING_SAY_RULING, MARKETING_TALK_ASKS,
+export { MARKETING_SAY_FULL, MARKETING_SAY_RULING,
+  MARKETING_SAY_TAKE_BACK, MARKETING_TALK_ASKS,
   MARKETING_TALK_ROUNDS, MARKETING_TALK_RULING_ASKS }
   from "./marketing-rounds";
 
@@ -101,8 +105,50 @@ const Turn = z.strictObject({
   refusal: z.boolean().optional(),
   /** A person released the hold here: asks and tries start again. */
   released: z.boolean().optional(),
+  /** A missing confirmation is asked again: askings new, tries kept. */
+  reasked: z.boolean().optional(),
+  /** A hold for saying nothing: waking the seat lifts it. */
+  silent: z.boolean().optional(),
+  /** A file of the ruled work is not as it was: held until put back. */
+  changed: z.literal(true).optional(),
 });
 export type MarketingTalkTurn = z.infer<typeof Turn>;
+
+/** One seat's marks on a "stands": its list, or how long it has been
+ * silent (tools/lib/lift-ask.mjs). */
+const Marks = z.strictObject({
+  rows: z.array(z.strictObject({ n: z.number().int().min(1),
+    none: z.literal(true).optional(),
+    faults: z.array(z.strictObject({ fault: said,
+      kind: said })) })).optional(),
+  seat: MarketingAgentId.optional(),
+  since: z.number().optional(),
+  asked: z.number().int().min(1).optional(),
+});
+
+/** What a floor or road talk keeps of whether its "stands" lifts anything,
+ * and of the piece it refused. */
+const lift = {
+  /** The two seats' answers, for the review and work of `print`. */
+  lifting: z.strictObject({ print: text(1, 80), own: Marks, second: Marks })
+    .optional(),
+  /** true, both marked it taste; false, the piece stays refused; "own",
+   * a road whose own judge alone takes a finding back. */
+  lifted: z.union([z.boolean(), z.literal("own")]).optional(),
+  /** Refused only until a silent seat answers. */
+  liftWaits: z.literal(true).optional(),
+  liftedBy: z.array(MarketingAgentId).optional(),
+  liftedWhat: z.array(said).optional(),
+  notLifted: said.optional(),
+  /** The bytes this "stands" refused, for ever. */
+  refused: z.array(text(1, 200)).optional(),
+  /** Another piece that passed since, by its print. */
+  answered: text(1, 200).optional(),
+  /** The refused bytes came back after `answered`. */
+  again: z.literal(true).optional(),
+  /** Released with nothing lifted: it waits for a changed piece. */
+  back: z.literal(true).optional(),
+};
 
 /** The record of a talk between two agents, from the question to the
  * opener's confirmation. `asker` opened it; only the asker confirms.
@@ -136,12 +182,23 @@ export const MarketingConsult = z.strictObject({
   /** The job of the task that opened it; a talk with neither this nor
    * `order` holds every order of the client. */
   jobNumber: text(1, 70).optional(),
+  /** The one piece it is about that is no document: a post, a comment,
+   * a reply. Given by whoever opens the talk. */
+  piece: text(1, 120).optional(),
   /** The order an intake chat is for, told before that has a job. */
   order: boundedText(1, 100, "id").optional(),
+  /** Which of that order's chats: one order has a chat a service. */
+  service: boundedText(1, 40, "id").optional(),
   /** The manager the talk went up to; its ruling cannot be refused. */
   ruler: MarketingAgentId.optional(),
   /** The ruling's outcome: false, the maker acts on it first. */
   stands: z.boolean().optional(),
+  ...lift,
+  /** Each file of the ruled work, as it was when the ruling was asked. */
+  prints: z.array(z.strictObject({ file: z.string(),
+    bytes: z.number().int().min(0).optional(), sha: z.string().optional(),
+    whole: z.boolean().optional(), none: z.string().optional() }))
+    .optional(),
   /** When the maker acted on a ruling that did not stand. */
   acted: Timestamp.optional(),
   /** When such a ruling stopped the work: nothing was acted. */

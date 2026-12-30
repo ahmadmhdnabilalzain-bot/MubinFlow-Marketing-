@@ -6,6 +6,7 @@
 // whether the work goes on, and both sides confirm having the ruling. A
 // ruling against the work goes to the maker: the caller's rework is the
 // `act` of upSeats. With none, the talk is held, never filed as acted.
+import { later } from './talk-outcome.mjs';
 import { agentSeat, upSeats as sharedSeats } from './talk-seats.mjs';
 import { stopped } from './talk-ruling.mjs';
 import { LATER, settle, unsettled } from './talks.mjs';
@@ -18,11 +19,15 @@ export const RULE_FORM = ' stands true: the work goes on as it stands; '
   + 'still not right then stops and goes to our own team.';
 /** A fact of code, filed as an event: nobody's words. */
 const AGAIN = 'The work was made again.';
+/** What a command says of work handed in again on an open talk. */
+export const SAME_WORK = 'same file as last time: the judge\'s points stand, '
+  + 'nothing was asked';
 
 /** The ruler's and the sides' moves. `say(agent, { model, system, task })`
  * is one call of that agent's seat and gives its words back. `act`: the
  * maker's rework on a ruling (onNewWork); without one nothing is done. */
-export function upSeats(say, act = async () => LATER) {
+export function upSeats(say,
+  act = async () => later('no maker is seated')) {
   const seats = sharedSeats(async (agent, task, channel) => say(agent,
     { ...await agentSeat(agent), task, channel }), RULE_FORM);
   return { ...seats, act };
@@ -66,7 +71,7 @@ function nextId(talks, base) {
  * { settled, words } is the opener's reading of the version that stands;
  * `up` is upSeats(). */
 export async function judgeTalk(talks, { base, look, remake, up, handed,
-  atOpen, reopen, ...spec }) {
+  atOpen, reopen, found, ...spec }) {
   const had = latestTalk(talks, base);
   // `reopen`: the caller holds points no ruling has seen
   if (!reopen && had && !unsettled(had) && ruledStop(had)
@@ -83,7 +88,7 @@ export async function judgeTalk(talks, { base, look, remake, up, handed,
   };
   // what is judged was handed over: the maker may hand over a new one
   const whole = { handedOver: true, ...spec, ...up, id, handed: atOpen,
-    read: look, again };
+    read: look, again, found: Boolean(reopen || found) };
   try { return await settle(talks, whole); } catch (e) {
     if (!(e instanceof TriesSpent)) throw e;
     return settle(talks, { ...whole, spent: true });

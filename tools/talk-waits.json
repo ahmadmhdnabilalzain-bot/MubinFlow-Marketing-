@@ -1,0 +1,5 @@
+[{"id": "make-judge",
+  "file": "tools/lib/gen-loop-make.mjs",
+  "line": "throw Object.assign(why, { made: at.made, record: ctx.record });",
+  "reason": "Both takes spent: only a person's release buys one more.",
+  "release": "tools/talk-make-judge-acted.test.mjs"}]

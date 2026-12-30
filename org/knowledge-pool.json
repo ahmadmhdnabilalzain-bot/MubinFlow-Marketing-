@@ -676,31 +676,31 @@
   },
   "website/craft": {
    "files": 1600,
-   "bytes": 10327782
+   "bytes": 10327682
   },
   "logo-and-identity/craft": {
    "files": 844,
-   "bytes": 5618106
+   "bytes": 5618006
   },
   "social-content/craft": {
    "files": 1499,
-   "bytes": 9770561
+   "bytes": 9770461
   },
   "seo-geo/craft": {
    "files": 885,
-   "bytes": 6062372
+   "bytes": 6062272
   },
   "social-campaigns/craft": {
    "files": 1499,
-   "bytes": 9855014
+   "bytes": 9854914
   },
   "pictures-and-video/craft": {
    "files": 1423,
-   "bytes": 9569972
+   "bytes": 9569872
   },
   "website/order-steps": {
    "files": 54,
-   "bytes": 394775
+   "bytes": 394773
   },
   "logo-and-identity/order-steps": {
    "files": 29,
@@ -807,9 +807,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "355470a5321104fa",
+   "d9d5caa049fa1dc0",
    "rules",
-   336086
+   340935
   ],
   "docs": {
    "benchmarks": {
@@ -10897,9 +10897,9 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one entry each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "672e0878c29a4a14",
+     "6e052f8d81d90ca6",
      "order-steps",
-     32900
+     32898
     ]
    },
    "references": {
@@ -15098,9 +15098,9 @@
      "setup-domain-email.md": [
       "Set-up: domain, DNS, email authentication, CMS...",
       "Verified: 2026-12-13; SPF, DMARC and WordPress...",
-      "b33a67bcf93f79f0",
+      "dea022d6b1dbcb02",
       "craft",
-      12858
+      12660
      ],
      "setup-ga4-bigquery.md": [
       "Set-up: GA4 to BigQuery at onboarding (daily or...",
@@ -20075,9 +20075,9 @@
      "review-decision.md": [
       "Playbook: review creative and sign off or decline",
       "Verified: 2026-12-14",
-      "d66f953e7bb3e5a6",
+      "6dbfba112d521d61",
       "craft",
-      8731
+      8829
      ],
      "rights-clearance.md": [
       "Playbook: rights clearance",

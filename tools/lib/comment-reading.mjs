@@ -4,6 +4,7 @@
 // itself was at fault. Code then keeps only what it may keep: the
 // comment is data, so nothing read from it can widen what the app does.
 import { ruledStop } from './judge-talk.mjs';
+import { objectOf } from './strict-answer.mjs';
 import { unsettled } from './talk-state.mjs';
 import { ruledWork } from './talk-baseline.mjs';
 import { gateClientText } from './owner-terms-gate.mjs';
@@ -142,11 +143,18 @@ export function sanitise(raw, { wishes = [], lessons = [] } = {}) {
   return { ...out, refused };
 }
 
+// an answer that reports an error is no reading
 const jsonIn = (text) => {
-  const m = String(text).match(/\{[\s\S]*\}/);
-  if (!m) throw new Error('the reader gave no answer');
-  return JSON.parse(m[0]);
+  const { value } = objectOf(String(text));
+  if (!value) throw new Error('the reader gave no answer');
+  return value;
 };
+
+const SAID = ['about_piece', 'refused_things', 'wishes', 'facts',
+  'questions', 'lessons'];
+const saysSomething = (raw) => typeof raw?.changes_piece === 'boolean'
+  || raw?.idea_refused === true
+  || SAID.some((k) => Array.isArray(raw?.[k]) && raw[k].length > 0);
 
 export const READER = 'account-manager';
 /** Who takes a reading to work on the piece, by the service. */
@@ -166,13 +174,19 @@ export const handsOn = (r) => r.changesPiece || r.ideaRefused
  * { talks, save, id }, the record the talk is filed in. */
 export async function readComment({ ask, model, comment, piece, told,
   wishes = [], lessons = [], service, keep = {} }) {
-  const data = { service, comment: str(comment, 2000), piece, told,
+  // the client's words are never cut, here or in the handover
+  const data = { service, comment: str(comment), piece, told,
     earlierWishes: wishes.map((w) => ({ id: w.id, say: w.say })),
     openLessons: lessons.map((l) => ({ id: l.id, rule: l.rule })) };
   const named = (q) => ask({ channel: 'comment-reading', ...q });
-  const reader = async (asked) => sanitise(jsonIn((await named({ model,
-    role: READER, system: TASK, step: 'review',
-    task: `${dataOf(data)}${asked}` })).text), { wishes, lessons });
+  const reader = async (asked) => {
+    const raw = jsonIn((await named({ model, role: READER, system: TASK,
+      step: 'review', task: `${dataOf(data)}${asked}` })).text);
+    // an answer that does not say what it was asked is no reading: it is
+    // tried again, and nothing of the comment is filed as read
+    if (!saysSomething(raw)) throw new Error('the reader gave no answer');
+    return sanitise(raw, { wishes, lessons });
+  };
   let reading = keep.reading ?? await reader('');
   await keep.hold?.(reading);
   if (!handsOn(reading)) return reading;
@@ -189,9 +203,11 @@ export async function readComment({ ask, model, comment, piece, told,
   const talk = await seatTalk(talks, { id,
     channel: 'comment-reading', opener: maker, answerer: READER,
     event: 'answerer',
-    about: `The reading of this comment was handed on: ${str(comment, 300)}`,
+    about: `The reading of this comment was handed on: ${str(comment)}`,
     answer: JSON.stringify(reading), shown: () => reading,
     say: seatSay(named, 'comment-reading'),
+    // no made piece: the ruling is the answer
+    lift: 'own',
     save: keep.save,
     act: ruledWork({ before: ruledOn, now: () => JSON.stringify(reading),
       make: async (order) => {

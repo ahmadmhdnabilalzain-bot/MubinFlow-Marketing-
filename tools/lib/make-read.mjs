@@ -1,5 +1,6 @@
 // The business read of an order (LEDGER 4jz): written by the strategist,
 // checked against the record (am-4, am-5), signed by the account manager.
+import { silentRow } from './silent-row.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
@@ -10,12 +11,44 @@ import { producedFaults } from './make-facts.mjs';
 import { carriedFaults } from './read-carry.mjs';
 import { readAmbitionFaults } from './ambition-gate.mjs';
 import { signedBriefVersion } from './read-brief.mjs';
+import { closeGateRow, gateRow } from './gate-row.mjs';
+import { commandNow } from './hand-in.mjs';
 import { makeTalks } from './make-talk.mjs';
+import { keepJson, readKept } from './talks.mjs';
 import {
   dirOf, logEvent, outOfStep, refuse, rel, runStep, specOf, sum,
 } from './make-util.mjs';
 import { MARKETING_TALK_ROUNDS as ROUNDS }
   from '../../packages/contract/src/marketing-rounds.ts';
+
+const rowOf = (file) => ({ file, matter: 'make-read/business-read' });
+
+/** `silent`: the seat gave no answer, so the order's clock asks again. */
+const tell = (fileName, base, seat, why, silent) => gateRow(
+  (silent ? silentRow : (r) => r)({ ...rowOf(fileName),
+    job: base.order.jobNumber, seat,
+    why: `the business read was not made: ${seat}: ${why}. Once it can `
+      + `run, make it again: ${commandNow()} #` }));
+
+/** A read the writer could not give right: said, and on the order's row. */
+function unusable(fileName, base, faults) {
+  tell(fileName, base, READ_WRITER, faults.join(' | '));
+  return refuse(faults);
+}
+
+/** `run`, a seat's call for the read: where it fails or throws, the order
+ * has one row that says so; what it gave, or threw, goes on as it is. */
+async function seatRun(fileName, base, seat, run) {
+  let r;
+  try {
+    r = await run();
+  } catch (e) {
+    tell(fileName, base, seat, e.message, true);
+    throw e;
+  }
+  if (!r.ok) tell(fileName, base, seat, r.why, true);
+  return r;
+}
 
 /** One run of the strategist on the read; with `fix`, the faults of
  * its last try and that try, as data, for its one revision. */
@@ -48,27 +81,30 @@ function readFaults(w, base, text) {
  * once with the faults stated, then refused. Returns the text, or
  * refuses. */
 async function writeRead(w, fileName, base, deps, back) {
-  let r = back ? await readRun(w, base, deps, ['the reviewer\'s words '
-    + 'above'], back.last, back.words, back.ruled)
-    : await readRun(w, base, deps);
+  const ask = (...more) => seatRun(fileName, base, READ_WRITER,
+    () => readRun(w, base, deps, ...more));
+  let r = back ? await ask(['the reviewer\'s words above'], back.last,
+    back.words, back.ruled) : await ask();
   if (!r.ok) return refuse([`make-run-failed: ${READ_WRITER}: ${r.why}`]);
   let bad = readFaults(w, base, r.text);
   if (bad.content.length + bad.shape.length > 0) {
     const first = r;
-    r = await readRun(w, base, deps, [...bad.content, ...bad.shape],
-      r.text.trim(), back?.words, back?.ruled);
+    r = await ask([...bad.content, ...bad.shape], r.text.trim(), back?.words,
+      back?.ruled);
     if (!r.ok) return refuse([`make-run-failed: ${READ_WRITER}: ${r.why}`]);
     r.costUsd = (r.costUsd ?? 0) + (first.costUsd ?? 0);
     bad = readFaults(w, base, r.text);
     if (bad.content.length > 0) {
-      return refuse([outOfStep(READ, bad.content, []).why]);
+      return unusable(fileName, base,
+        [outOfStep(READ, bad.content, []).why]);
     }
   }
   const text = r.text.trim();
   const draft = path.join(dirOf(fileName), 'docs', 'business-read.draft.md');
   fs.mkdirSync(path.dirname(draft), { recursive: true });
   fs.writeFileSync(draft, `${text}\n`);
-  return bad.shape.length > 0 ? refuse(bad.shape) : { run: r, text, draft };
+  return bad.shape.length > 0 ? unusable(fileName, base, bad.shape)
+    : { run: r, text, draft };
 }
 
 /** A read made again (am-7): the old read is kept in the order's
@@ -91,11 +127,12 @@ async function supersedeRead(w, fileName, order) {
 /** The account manager reads the read against the intake and signs it
  * or returns it (a verdict in its first line): `signed` with the run,
  * or `words` of the return, or a refusal already printed. */
-async function reviewRead(w, order, got, base, deps) {
-  const r = await runStep(w, specOf(w, base, { agent: READ_SIGNER,
-    kind: 'start', artifact: 'client-brief', name: 'business-read-review',
-    version: 1, shared: sharedOf(order, got.text, true),
-    extra: makeTodo('read-review') }), deps);
+async function reviewRead(w, fileName, order, got, base, deps) {
+  const r = await seatRun(fileName, base, READ_SIGNER, () => runStep(w,
+    specOf(w, base, { agent: READ_SIGNER, kind: 'start',
+      artifact: 'client-brief', name: 'business-read-review', version: 1,
+      shared: sharedOf(order, got.text, true),
+      extra: makeTodo('read-review') }), deps));
   if (!r.ok) return refuse([`make-run-failed: ${READ_SIGNER}: ${r.why}`]);
   if (verdictOf(r.text) === 'approved') return { signed: r };
   return { words: r.text.trim(), run: r };
@@ -113,6 +150,15 @@ const rewriteOn = (w, fileName, base, deps, at) => ({
     at.latest = at.redone = got;
   } });
 
+/** The read a held talk left, filed beside the order: it stays, and is
+ * not written again. */
+function heldRead(fileName) {
+  const file = path.join(dirOf(fileName), 'docs', 'business-read-held.json');
+  return { read: () => readKept(file, null),
+    keep: (v) => keepJson(file, v),
+    drop: () => fs.rmSync(file, { force: true }) };
+}
+
 /** Writer and reviewer in turn: a read the account manager returns is
  * revised by the strategist with the reviewer's words (am-8), for the
  * rounds two agents have (MARKETING_TALK_ROUNDS), one version each;
@@ -121,23 +167,46 @@ const rewriteOn = (w, fileName, base, deps, at) => ({
 async function readSigned(w, fileName, order, base, deps) {
   let back;
   let rounds = ROUNDS;
-  const at = { latest: null, redone: null, spent: [] };
+  const held = heldRead(fileName);
+  const had = held.read();
+  const at = { latest: had?.got ?? null, redone: had?.got ?? null,
+    spent: had?.spent ?? [] };
   const { spent } = at;
   const talk = makeTalks(w, READ, READ_WRITER, base, deps, 'client-brief');
   talk.remakes(rewriteOn(w, fileName, base, deps, at));
+  const unmet = await talk.finish();
+  if (unmet) return refuse([unmet]);
+  // signed before its talk was held: only what is still open is asked
+  if (had?.signed) {
+    talk.signedBy(READ_SIGNER, had.signed.text);
+    const why = await talk.end();
+    if (why) return refuse([why]);
+    held.drop();
+    return { got: had.got, review: had.signed, costUsd: sum(spent) };
+  }
+  held.drop();
   for (let version = 1; version <= rounds; version += 1) {
     const got = at.redone ?? await writeRead(w, fileName, base, deps, back);
     if (!got) return;
     at.latest = got;
     at.redone = null;
-    const review = await reviewRead(w, order, got, base, deps);
+    const review = await reviewRead(w, fileName, order, got, base, deps);
     if (!review) return;
+    // read and reviewed: a talk tells of what follows
+    closeGateRow({ ...rowOf(fileName), held: order });
+    if (base.order !== order) {
+      closeGateRow({ ...rowOf(fileName), held: base.order });
+    }
     if (!spent.includes(got.run)) spent.push(got.run);
     spent.push(review.signed ?? review.run);
     if (review.signed) talk.signedBy(READ_SIGNER, review.signed.text);
     const why = review.signed ? await talk.end()
       : await talk.returnedBy(READ_SIGNER, review.words);
-    if (why) return refuse([why]);
+    if (why) {
+      held.keep({ got: at.redone ?? got, spent,
+        signed: at.redone ? null : review.signed ?? null });
+      return refuse([why]);
+    }
     // a read made on a ruling is reviewed before it is taken
     if (at.redone) {
       rounds += 1;

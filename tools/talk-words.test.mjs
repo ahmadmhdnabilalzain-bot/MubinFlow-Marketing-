@@ -39,7 +39,8 @@ const idea = (n) => ({ line: `Line ${n}`, scene: `Scene ${n}`,
 
 test("the buyer's choice of idea is filed in its own reply", async () => {
   const none = JSON.stringify({ pick: 0, why: 'none stops me' });
-  const one = JSON.stringify({ pick: 1, why: 'this one' });
+  const one = JSON.stringify({ pick: 1, why: 'this one',
+    words: 'I take this line.' });
   let picks = 0;
   const talks = [];
   await ideaChooser(async (c) => ({ text: c.task.includes('<ideas>')
@@ -47,8 +48,9 @@ test("the buyer's choice of idea is filed in its own reply", async () => {
     : JSON.stringify({ ideas: [1, 2, 3, 4].map(idea) }) }))({ talks,
     brief: { positioning: P }, door: (_s, _r, fn) => fn() });
   opensAsFact(talks[0]);
-  assert.deepEqual(texts(talks[0], 'confirm'), [one]);
-  assert.deepEqual(texts(talks[0], 'again'), [none]);
+  // its words alone; a no has no need of them, its point is its words
+  assert.deepEqual(texts(talks[0], 'confirm'), ['I take this line.']);
+  assert.deepEqual(texts(talks[0], 'again'), ['none stops me']);
   assert.ok(JSON.parse(texts(talks[0], 'answer')[0]).length);
 });
 

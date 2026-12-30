@@ -3,6 +3,8 @@
 // send comments for a revision round. Each goes through the search
 // order's own rule (`recordSearchAct`); the answer comes back as a note
 // in the address, in the person's language.
+import { requireClientPerson } from "../../server/seat";
+import { heard } from "../../server/heard";
 import { tooLong } from "@payroll/marketing-client-api/limits";
 
 import { redirect } from "next/navigation";
@@ -38,6 +40,7 @@ export async function commentSearch(f: FormData) {
   const words = text(f, "comment");
   if (!words) back(id, false, "bad-input");
   if (tooLong(words, "other")) back(id, false, "too-long");
+  await heard((await requireClientPerson()).client, "search", words);
   const r = await actSearch(id, { kind: "comment", text: words });
   back(id, r.ok, r.ok ? undefined : failure(r.message));
 }

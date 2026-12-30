@@ -10,7 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const CALL = new RegExp("(?<![.\\w])(gatedCommand|gatedFetch|gatedHttp|"
-  + "doorSession|spawnClaude|sdkSession|runFalOp|elevenCall|"
+  + "doorSession|spawnClaude|runClaude|sdkSession|runFalOp|elevenCall|"
   + "assertPremake)\\(|queue\\.fal\\.run|claude-ask\\.mjs|"
   + "api\\.elevenlabs\\.io|packages/media-gen|claude-agent-sdk");
 const LOOP = new RegExp("gen-loop[\\w-]*\\.mjs|(?<![.\\w])(generate(With)?|"

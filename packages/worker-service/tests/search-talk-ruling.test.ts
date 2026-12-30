@@ -21,7 +21,8 @@ function ports(stands: boolean, acts = "Taken out as ruled.",
   drop = ["b"], reads: { verdict: string; notes: string[];
     coded?: boolean } = { verdict: "approved", notes: ["As ruled."] }) {
   const count = { acted: 0, read: 0, all: 0 }, shown: unknown[] = [];
-  return { count, shown,
+  const given: [string[], string][] = [];
+  return { count, shown, given,
     approve: async (_s: unknown, seat: string) => {
       count.all += 1;
       if (count.acted === 0) {
@@ -34,6 +35,8 @@ function ports(stands: boolean, acts = "Taken out as ruled.",
     },
     answer: async (_s: unknown, open: string) => {
       count.all += 1;
+      given.push([(_s as { items: { id: string }[] }).items.map((x) => x.id),
+        open]);
       if (open !== "Ruled.") return { words: "Kept as is.", drop: [] };
       count.acted += 1;
       return { words: acts, drop: acts.trim() ? drop : [] };
@@ -64,6 +67,8 @@ describe("a ruling on the search change set", () => {
   it("has the maker act first where the set does not stand", async () => {
     const o = order(), p = ports(false);
     await run(o, p);
+    // the maker is given the ruling whole beside the set as it stood
+    expect(p.given.at(-1)).toEqual([["a", "b"], "Ruled."]);
     expect(o.set.items.map((x) => x.id)).toEqual(["a"]);
     expect(o.talks![0]!.acted).toBe(AT);
     expect(o.set.approval).toMatchObject({ verdict: "approved",

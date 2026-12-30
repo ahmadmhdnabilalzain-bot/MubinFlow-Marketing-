@@ -4,7 +4,10 @@
 import { createHash } from 'node:crypto';
 import { managerOf, readerOf, sayAs, talksOf } from './site-talk.mjs';
 import { askerCheck } from './talk-seat.mjs';
-import { onNewWork } from './talk-ruling.mjs';
+import { replaced } from './talk-state.mjs';
+import { bare, holding } from './same-words.mjs';
+import { renewPlace } from './sent-back.mjs';
+import { onNewWork, Refused } from './talk-ruling.mjs';
 import { settle, talkProblems } from './talks.mjs';
 
 const OPENER = 'copywriter';
@@ -36,7 +39,7 @@ async function redone(ctx, f, c, { words, turn }, check) {
   ['to']);
   const to = said.to.trim();
   if (!check(c, to)) {
-    throw new Error(`legal edit: "${to}" breaks the rule of the proposal`);
+    throw new Refused(`legal edit: "${to}" breaks the rule of the proposal`);
   }
   return to;
 }
@@ -59,18 +62,39 @@ function onRuling(ctx, f, c, id, check) {
   return onNewWork(now, async (order, t) => {
     const to = await redone(ctx, f, { ...c, to: now() },
       { words: order, turn: t.turns.length }, check);
-    if (to === now() || !await taken(ctx, f, t, to)) return undefined;
+    // the refused words respaced by their maker are no new work
+    if (bare(to) === bare(now()) || !await taken(ctx, f, t, to)) {
+      return undefined;
+    }
     made = to;
     return to;
   });
+}
+
+/** `c`, or, where it says a held wording again, that wording itself. */
+function asRefused(talks, c) {
+  const page = `website-copy:legal:${c.page}:`;
+  const held = talks.find((t) => t.id.startsWith(page) && holding([t])
+    && bare(lastAnswer(t)) === bare(c.to));
+  return held ? { ...c, to: lastAnswer(held) } : c;
+}
+
+/** `base`'s talk to run: a replaced one is never taken up again, so words
+ * handed in again are judged by a newer talk. */
+function latest(talks, base) {
+  const own = talks.filter((t) => t.id === base || t.id.startsWith(`${base}#`));
+  const last = own.at(-1);
+  if (!last) return base;
+  return replaced(last) ? `${base}#${own.length + 1}` : last.id;
 }
 
 /** Each Arabic change as the writer confirmed it. `check(change, to)`
  * is the rule the sentence is held to. */
 export async function confirmEdits(ctx, f, changes, check) {
   const talks = talksOf(ctx);
-  const rows = changes.map((c) => ({ c, id: c.language === 'ar'
-    ? `website-copy:legal:${c.page}:${hash(`${c.from}|${c.to}`)}` : null }));
+  const rows = changes.map((x) => asRefused(talks, x)).map((c) => ({ c,
+    id: c.language === 'ar' ? latest(talks,
+      `website-copy:legal:${c.page}:${hash(`${c.from}|${c.to}`)}`) : null }));
   const ids = new Set(rows.map((r) => r.id).filter(Boolean));
   // the whole of each talk's settings: one taken up again may wait for
   // the ruling or for what the ruling asks
@@ -100,9 +124,21 @@ export async function confirmEdits(ctx, f, changes, check) {
     const t = await settle(talks, { id, read: ask, material: () => c.to,
       ...moves(c, id) });
     const open = talkProblems([t]);
-    if (open.length) throw new Error(`legal edit: ${open.join('; ')}`);
+    // one row a page: an older wording's held talk gives way to this one
+    const page = id.replace(/[^:]*$/, '');
+    if (open.length && renewPlace(talks, (x) => !ids.has(x.id)
+      && x.id.startsWith(page), id, ctx.file, ctx.order)) await ctx.save?.();
+    if (open.length) throw new Refused(`legal edit: ${open.join('; ')}`);
     out.push({ ...c, to: lastAnswer(t) });
   }
+  // every edit of a page passed: returned ones are replaced by them
+  let closed = false;
+  for (const id of ids) {
+    const page = id.replace(/[^:]*$/, '');
+    closed = renewPlace(talks, (t) => !ids.has(t.id)
+      && t.id.startsWith(page), id, ctx.file, ctx.order, true) || closed;
+  }
+  if (closed) await ctx.save?.();
   return out;
 }
 

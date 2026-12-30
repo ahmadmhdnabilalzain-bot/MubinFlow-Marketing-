@@ -1,6 +1,7 @@
 "use server";
 // The support form's act (LEDGER 4rm): signed in or not. The answer
 // comes back as a note in the address, like the client's other forms.
+import { heard } from "../../server/heard";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { getLocale } from "next-intl/server";
@@ -26,6 +27,7 @@ export async function sendSupport(_: Sent, f: FormData): Promise<Sent> {
   if (!allow(`support:${seat?.signer.userId ?? ip}`, 5, 10 * MIN)) {
     return { error: "too-many", values };
   }
+  await heard(seat?.client, "support", values.message);
   const r = values.message === ""
     ? { ok: false as const, code: "bad-input" }
     : await fileSupport(seat?.client ? seat : null, seat?.client ?? null,

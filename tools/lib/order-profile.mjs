@@ -5,6 +5,7 @@
 // step is missing.
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
   MarketingDossier, marketingEmptyDossier,
 } from '../../packages/contract/src/marketing-dossier.ts';
@@ -18,7 +19,9 @@ import { changeDossier } from './client-dossier.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { refusals, signedIntake } from './client-pictures.mjs';
 
-const ROOT = path.resolve(import.meta.dirname, '../..');
+// from the file's address: the app's bundle has no dirname
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
+  '../..');
 const AM = 'account-manager';
 const ONBOARDING = 'client-onboarding';
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -101,7 +104,7 @@ function uploadFacts(order) {
   const signed = signedIntake(order);
   const ref = `the signed intake of order ${jobOf(order)}`;
   return list(signed.uploads).filter((u) => u.look).map((u) => {
-    const why = refusals(u.look);
+    const why = refusals(u);
     const say = why.length ? `Their file ${u.name} may not be used: ${
       why.join(', ')}.` : `Their file ${u.name}: ${u.look.shows}. `
       + 'May be used.';
@@ -273,4 +276,4 @@ export function profileGaps(order) {
 
 /** Why a paid step of this order is refused; [] when it may run. */
 export const profileRefusals = (order) => profileGaps(order).map((x) =>
-  `the client's profile does not hold "${x.slice(0, 160)}" (4zq)`);
+  `the client's profile does not hold "${x}" (4zq)`);

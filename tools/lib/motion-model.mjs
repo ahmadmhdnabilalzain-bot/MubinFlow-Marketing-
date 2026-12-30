@@ -12,6 +12,7 @@ import { makeModel3d, MESH, PICTURE } from './asset-3d/photo-model.mjs';
 import { HELD_NOTE } from './gen-loop-ports.mjs';
 import { jobDir, readUsage, spentUsd, withUsage }
   from './usage.mjs';
+import { writeAtomic } from './atomic-write.mjs';
 
 export const MODEL_PATH = 'gateway-picture+image-to-3d+blender-clean';
 const CLEAN = new URL('./asset-3d/blender-clean.py', import.meta.url)
@@ -87,7 +88,7 @@ async function raw(o, at) {
   const meta = { prompt: got.prompt, loop: got.record.job,
     call: lines().findLast((l) => l.model === MESH && l.outcome === 'ok')
       ?.callId, costUsd: spentUsd(paid) };
-  fs.writeFileSync(at.raw, got.content);
+  writeAtomic(at.raw, got.content);
   fs.writeFileSync(at.meta, JSON.stringify(meta, null, 1));
   return meta;
 }
@@ -108,7 +109,7 @@ export async function fileModel({ clean, ...o }) {
   const bad = finishProblems(glb, { tris: report.trisAfter });
   if (bad.length) return { message: `the model fails: ${bad.join('; ')}` };
   const rights = JSON.parse(fs.readFileSync(RIGHTS, 'utf8')).routes.fal;
-  fs.writeFileSync(recordFile(file), JSON.stringify({ version: 1,
+  writeAtomic(recordFile(file), JSON.stringify({ version: 1,
     madeBy: MODEL_PATH, source: `a picture by ${PICTURE}, made 3D`,
     model: MESH, prompt: made.prompt, loop: made.loop, sha256: sha(glb),
     job: o.job, call: made.call,

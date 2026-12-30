@@ -3,6 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { marketingConsultSteps } from "../../../src/marketing";
 import { CLIENT, PERIOD } from "./m2a-kit";
+import { filedNo } from "./no-after-ruling";
 import {
   MAKER, REF, REVIEWER, SIGNER, block, decide, hold, moveOf, note, review,
   major, revise, rigB, seat, statusOf, talks,
@@ -82,10 +83,17 @@ describe("review point: the reviewer closes each point and note", () => {
       ok(await (await moveOf(r, t!.id, ruler)).call("consult_answer",
         { consult: t!.id, answer: "It stands as written.",
           stands: true }));
-      no(await (await moveOf(r, t!.id, REVIEWER)).call("talk_close",
-        { talk: t!.id, settled: false, words: "No." }), "ruling");
       for (const who of [REVIEWER, MAKER]) {
-        ok(await (await moveOf(r, t!.id, who)).call("talk_close",
+        let side = await moveOf(r, t!.id, who);
+        if (who === REVIEWER) {
+          await filedNo(r.ports.store, CLIENT, t!.id, who, "No.",
+            await side.call("talk_close",
+              { talk: t!.id, settled: false, words: "No." }));
+          ok(await (await moveOf(r, t!.id, ruler)).call("consult_answer",
+            { consult: t!.id, answer: "It stands.", stands: true }));
+          side = await moveOf(r, t!.id, who);
+        }
+        ok(await side.call("talk_close",
           { talk: t!.id, settled: true, words: "I have the ruling." }));
       }
       expect((await talks(r, "review-point"))[0]!.state).toBe("confirmed");

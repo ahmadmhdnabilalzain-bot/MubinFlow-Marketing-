@@ -173,14 +173,23 @@ async function readBackCmd(file, order, opts, deps) {
   const bad = needJob(opts, deps);
   if (bad.length > 0) return refuse(bad);
   // the talk is on the order file as it goes: a failed run takes it up
-  const r = await readBack(order, { ...withAsk(opts, deps),
-    hold: (readBackTalk) => deps.write(file, { ...order, readBackTalk }) });
+  let r;
+  try {
+    // the talk's held rows are on the file: a later write keeps them
+    const now = () => ({ ...order, approvals: deps.read(file).approvals });
+    r = await readBack(order, { ...withAsk(opts, deps), file,
+      hold: (readBackTalk) => deps.write(file, { ...now(), readBackTalk }) });
+  } catch (e) {
+    if (!e.held) throw e;
+    return refuse([e.message]);
+  }
   if (r.problems) return refuse(r.problems);
   await (deps.log ?? hostLog)(file, r.order, { kind: 'agent',
     id: r.readBack.seat }, 'read-back', `read-back-${r.readBack.status}`,
   `${r.readBack.seat} restated the signed brief: ${r.readBack.status}`
   + ` (${r.readBack.diff.length} fact(s) differ)`);
-  deps.write(file, r.order);
+  deps.write(file, { ...r.order,
+    approvals: deps.read(file).approvals });
   say(`READ-BACK ${r.readBack.status}: ${r.readBack.diff.length} fact(s) `
     + `differ, ${r.readBack.faults.length} fault(s)`);
   if (r.readBack.status === 'held') process.exitCode = 1;
@@ -198,14 +207,17 @@ async function briefArabicCmd(file, order, opts, deps) {
     'utf8'));
   const names = JSON.parse(readFileSync(new URL(
     '../../org/product-names.json', import.meta.url), 'utf8'));
+  // held rows are filed on the order meanwhile: a save keeps them
+  const keep = (o) => deps.write(file,
+    { ...o, approvals: deps.read(file).approvals });
   const r = await briefArabic(order, linesOfBody(doc.body),
-    wait.version ?? 1, { ...withAsk(opts, deps), names,
-      keep: (o) => deps.write(file, o) });
+    wait.version ?? 1, { ...withAsk(opts, deps), names, file, keep });
   if (r.problems) return refuse(r.problems);
+  if (r.already) return say('BRIEF-ARABIC already drafted and confirmed');
   await (deps.log ?? hostLog)(file, r.order, { kind: 'agent',
     id: r.briefArabic.seat }, 'brief-arabic', 'brief-arabic-drafted',
   'the Arabic draft of the brief is filed, awaiting the Arabic check');
-  deps.write(file, r.order);
+  keep(r.order);
   say('BRIEF-ARABIC drafted: awaiting-arabic-check (the gate is held)');
 }
 

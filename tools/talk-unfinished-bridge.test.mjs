@@ -6,7 +6,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import './lib/ts-load.mjs';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, lifting, ruled } from './lib/had-testkit.mjs';
+import { liftSeat } from './lib/talk-seats.mjs';
 import { LATER, settle, talksAt } from './lib/talks.mjs';
 import { unfinished } from './lib/talk-unfinished.mjs';
 
@@ -23,12 +24,16 @@ test('held talk, alarm, answer in words: the step runs again, asks only '
   await settle(talks, { id: 'copy-review:p1', channel: 'copy-review',
     opener: 'creative-director', answerer: 'copywriter', about: 'x',
     answer: 'y', spent: true, read: async () => LATER,
-    again: async () => LATER, rule: async () => ruled('Cut it.', true),
+    again: async () => LATER,
+    material: () => 'the page',
+    rule: async () => ruled('Cut it.', true),
     have: async () => LATER, save });
   w.step(async () => {
     const kept = talksAt(file);
     await unfinished({ talks: kept.talks, save: kept.save, order: 'WL-15',
       matter: 'p1', file: w.order, material: () => 'the page',
+      lift: liftSeat(async (_seat, task) => lifting(task)),
+      material: () => 'the page',
       rule: async () => ruled('Cut it.', true),
       have: async (who) => { asked.push(who); return says; } });
     made += 1;
@@ -38,10 +43,12 @@ test('held talk, alarm, answer in words: the step runs again, asks only '
   assert.deepEqual(w.rows().map((r) => r.matter), ['copy-review:p1']);
   const [alarm, ...more] = await w.alarms();
   assert.equal(more.length, 0);
-  // unanswered, nothing runs the step again
+  // unanswered, the clock runs it a day on: silent still, nothing made
   const runs = w.runs();
   assert.equal(await w.tick(1), 'held');
-  assert.equal(w.runs(), runs);
+  assert.equal(w.runs(), runs + 1);
+  assert.equal(made, 0);
+  assert.equal((await w.alarms()).length, 1);
   says = had('I have it.');
   asked.length = 0;
   await w.answer(alarm.subject);

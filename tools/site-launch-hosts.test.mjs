@@ -80,6 +80,7 @@ test('cPanel: stuck, live by one switch, and back', async () => {
   const { builtSite } = await import('./lib/build-folder.mjs');
   const built = builtSite(path.join(dir, 'b'));
   fs.writeFileSync(file, JSON.stringify({ ...order,
+    pageReviews: [{ record: at.stamp, outcome: 'pass' }],
     approved: { ...shown, stamp: at.stamp, at: '2026-12-23T09:00:00Z',
       version: 1 }, siteLaunch: { staging: { stamp: at.stamp,
       url: 'https://s.example', at: 't',
@@ -116,7 +117,8 @@ test('cPanel: stuck, live by one switch, and back', async () => {
     siteLaunch: { ...o.siteLaunch, rolledBack: undefined,
       place: 'cpanel|elsewhere', switch: { pending: 'mf-gone' } } }));
   const { launchDue } = await import('./lib/site-launch-due.mjs');
-  assert.equal(launchDue(read(), { MARKETING_SITE_STAGING_ACCOUNT_ID: 'o' }),
+  assert.equal(launchDue(read(), file,
+    { MARKETING_SITE_STAGING_ACCOUNT_ID: 'o' }),
     'site-live');
   const half = await live();
   assert.match(half.message, /another host or folder/);

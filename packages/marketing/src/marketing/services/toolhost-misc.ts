@@ -3,14 +3,15 @@
 import { marketingFirstPart, marketingNextPart, type MarketingPart }
   from "@payroll/contract";
 import type {
-  MarketingEscalateInput, MarketingPlatformReadInput,
+  MarketingEscalateInput, MarketingPlatformReadInput, MarketingTask,
   MarketingTaskUpdateInput,
 } from "@payroll/contract";
-import { marketingTalkOpen } from "@payroll/engine/marketing";
+import { marketingTalkDue, marketingTalkOpen } from "@payroll/engine/marketing";
 import { marketingBriefAsks } from "@payroll/engine/marketing";
 import {
   marketingOk, marketingRefuse, type MarketingStore,
 } from "../ports";
+import { marketingAskBlocked, marketingAskPerson } from "./asked-person";
 import { marketingAuditNow, marketingKeyedId } from "./common";
 import { marketingPlatformsOf } from "./toolhost-leaders";
 import { marketingEscalationTodo } from "./orchestrator-todo";
@@ -21,6 +22,7 @@ import { marketingFiling,
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
 } from "./toolhost-types";
 import { marketingTalkCancelled } from "./talks";
+import { marketingKeptAll } from "./talks-read";
 
 const STATE = { started: "running", blocked: "waiting-for-person",
   done: "done" } as const;
@@ -68,9 +70,24 @@ async function setOwn(env: MarketingToolEnv, tx: Tx,
   if (t.record.state === "cancelled") {
     return marketingRefuse("already-decided", GONE);
   }
-  const state = STATE[i.status as keyof typeof STATE];
-  const w = await tx.replace(run.client, "task",
-    { ...t.record, state }, t.version);
+  let state: MarketingTask["state"] =
+    STATE[i.status as keyof typeof STATE];
+  let next = t.record;
+  if (state === "waiting-for-person") {
+    const now = await env.ports.clock.now();
+    if (!now.ok) return marketingRefuse("store-failed", "no clock");
+    const b = await marketingAskBlocked(tx, t.record, i.note ?? "",
+      now.instant);
+    if (!b.ok) return b;
+    const said = (b as unknown as { goesOn: string | false }).goesOn;
+    if (said) {
+      const todo = `${t.record.todo} ${said}`;
+      next = todo.length > 2000 ? next : { ...next, todo };
+      state = "queued";
+    }
+  }
+  const w = await tx.replace(run.client, "task", { ...next, state },
+    t.version);
   return w.ok ? marketingOk({ state })
     : marketingRefuse("store-failed", w.message);
 }
@@ -122,24 +139,7 @@ async function tellOperator(env: MarketingToolEnv, ref: string) {
 }
 
 // engine: missing. Which agent a reason goes to, and which kind of
-// person, is the protocol's; no engine function says. A matter for a
-// person goes to the client owner when an input is missing, else to
-// the operator.
-async function toPerson(env: MarketingToolEnv, i: MarketingEscalateInput,
-  key: string) {
-  const { run, ports } = env;
-  const owner = await ports.store.get(run.client, "switch", run.client);
-  const client = i.reason === "missing-input" && owner.ok;
-  const to = client && owner.ok ? { kind: "user" as const,
-    userId: owner.record.changedBy.userId, role: "client-owner" as const }
-    : { kind: "operator" as const };
-  const r = await ports.notify.put(run.client, { to, kind: client
-    ? "to-read" : "operator-advice", refersTo: [key],
-  idempotencyKey: key });
-  return r.ok ? marketingOk({ output: { to: to.kind, item: r.item.id } })
-    : marketingToolNo("store-failed", r.message);
-}
-
+// person, is the protocol's; no engine function says.
 async function toAgent(env: MarketingToolEnv, i: MarketingEscalateInput,
   key: string) {
   const { run, ports } = env;
@@ -209,11 +209,13 @@ async function askedField(env: MarketingToolEnv, i: MarketingEscalateInput):
 export async function marketingBriefFieldIn(env: MarketingToolEnv,
   said: string): Promise<string | null> {
   const { run, ports } = env;
-  const l = await ports.store.list(run.client, "document", (d) =>
-    d.envelope.artifact === "client-brief"
+  const l = await marketingKeptAll(ports.store, run.client, "document",
+    (d) => d.envelope.artifact === "client-brief"
     && SIGNED.includes(d.envelope.status));
-  const top = l.ok ? l.records.map((r) => r.record).sort((a, b) =>
-    b.envelope.version - a.envelope.version)[0] : undefined;
+  // what the brief already asks is not known: nothing is raised
+  if (l.is === "unread") throw new Error(l.why);
+  const top = l.records.map((r) => r.record).sort((a, b) =>
+    b.envelope.version - a.envelope.version)[0];
   if (top === undefined) return null;
   const low = said.toLowerCase();
   const hit = marketingBriefAsks(top.body).find((a) => {
@@ -223,6 +225,19 @@ export async function marketingBriefFieldIn(env: MarketingToolEnv,
       || low.includes(last.toLowerCase());
   });
   return hit?.field ?? null;
+}
+
+/** The id the matter is under now: the first of its line whose talk has
+ * not ended. An ended talk is kept, never taken for a new escalation. */
+async function matterKey(env: MarketingToolEnv, matter: string[]) {
+  const { run, ports } = env;
+  for (let n = 1; ; n += 1) {
+    const key = marketingKeyedId("escalation", run.client, ...matter,
+      ...(n === 1 ? [] : [String(n)]));
+    const t = await ports.store.get(run.client, "consult", key);
+    if (!t.ok || t.record.state !== "confirmed"
+      || marketingTalkDue(t.record)) return key;
+  }
 }
 
 /** `escalate`: a task to an agent, or an inbox item to a person; never
@@ -249,10 +264,9 @@ export async function marketingToolEscalate(env: MarketingToolEnv,
       + '"figures not read: no source connected", add the open item, and '
       + "go on with the document");
   }
-  const key = marketingKeyedId("escalation", env.run.client,
-    env.run.task.id, String(i.to), i.reason,
-    i.ref ? `${i.ref.artifact}/${i.ref.version}` : "-");
-  return i.to === "person" ? toPerson(env, i, key)
+  const key = await matterKey(env, [env.run.task.id, String(i.to), i.reason,
+    i.ref ? `${i.ref.artifact}/${i.ref.version}` : "-"]);
+  return i.to === "person" ? marketingAskPerson(env, i)
     : toAgent(env, i, key);
 }
 

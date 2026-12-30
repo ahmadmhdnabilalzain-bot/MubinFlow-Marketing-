@@ -1,0 +1,38 @@
+results in /tmp/proof-rEDcZ0
+END case=clean close=none delivered=3 sends=2 alarms=0
+END case=clean close=page delivered=3 sends=2 alarms=0
+END case=clean close=tool delivered=3 sends=2 alarms=0
+END case=writer close=none delivered=6 sends=2 alarms=0
+END case=writer close=page delivered=6 sends=2 alarms=0
+END case=writer close=tool delivered=6 sends=2 alarms=0
+END case=judge close=none delivered=6 sends=2 alarms=0
+END case=judge close=page delivered=6 sends=2 alarms=0
+END case=judge close=tool delivered=6 sends=2 alarms=0
+END case=picture close=none delivered=0 sends=2 alarms=4
+END case=picture close=page delivered=0 sends=2 alarms=4
+END case=picture close=tool delivered=8 sends=4 alarms=0
+END case=down close=none delivered=6 sends=2 alarms=0
+END case=down close=page delivered=6 sends=2 alarms=0
+END case=down close=tool delivered=6 sends=2 alarms=0
+END case=lost close=none delivered=0 sends=2 alarms=2
+END case=lost close=page delivered=0 sends=2 alarms=2
+END case=lost close=tool delivered=8 sends=3 alarms=0
+ok 1 - clean, none: delivered day 3, 2 sends
+ok 2 - clean, page: delivered day 3, 2 sends
+ok 3 - clean, tool: delivered day 3, 2 sends
+ok 4 - writer, none: delivered day 6, 2 sends
+ok 5 - writer, page: delivered day 6, 2 sends
+ok 6 - writer, tool: delivered day 6, 2 sends
+ok 7 - judge, none: delivered day 6, 2 sends
+ok 8 - judge, page: delivered day 6, 2 sends
+ok 9 - judge, tool: delivered day 6, 2 sends
+not ok 10 - picture, none: delivered day 0, 2 sends
+not ok 11 - picture, page: delivered day 0, 2 sends
+not ok 12 - picture, tool: delivered day 8, 4 sends
+ok 13 - down, none: delivered day 6, 2 sends
+ok 14 - down, page: delivered day 6, 2 sends
+ok 15 - down, tool: delivered day 6, 2 sends
+not ok 16 - lost, none: delivered day 0, 2 sends
+not ok 17 - lost, page: delivered day 0, 2 sends
+ok 18 - lost, tool: delivered day 8, 3 sends
+ORDER CASES 18, FAILED 5

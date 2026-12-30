@@ -16,7 +16,9 @@ import { emiratiVoiceFault }
   from "../../../tools/lib/national-dress.mjs";
 import type { MarketingMediaRequest } from "@payroll/marketing/marketing";
 import { charged, refuse } from "./answer";
-import { postAudio } from "./eleven-common";
+import {
+  postAudio, paidAt,
+} from "./eleven-common";
 import { VOICE_MODELS, VOICE_REFUSED } from "./eleven-models";
 import { ELEVEN_PRICES } from "./prices-eleven";
 import { priceOf } from "./prices";
@@ -69,6 +71,6 @@ export const elevenVoice: MediaAdapter = {
     if (got.bytes.length === 0) return charged(
       "elevenlabs: the answer held no audio", cost, "by table");
     return { ok: true, made: { bytes: got.bytes, extension: "mp3",
-      model: r.model, cost, costBasis: "by table" } };
+      model: r.model, cost, costBasis: "by table", ...paidAt(got) } };
   },
 };

@@ -35,7 +35,7 @@ describe.skipIf(!LIVE)("live: the made-up licence picture", () => {
     const got: FileRecord[] = [];
     const { reader } = createIntakeReader({ see: sdkSee(),
       sink: { file: (r) => { got.push(r); } } });
-    const r = await reader({ bytes, extension: "png",
+    const r = await reader({ client: "demo", bytes, extension: "png",
       purpose: "licence" });
     writeFileSync(path.join(out, "result.json"),
       JSON.stringify({ r, record: got[0], truth: TRUTH }, null, 2));

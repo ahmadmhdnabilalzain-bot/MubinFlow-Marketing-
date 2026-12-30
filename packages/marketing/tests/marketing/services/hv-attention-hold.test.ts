@@ -8,6 +8,10 @@ import {
 import {
   marketingFoundQuestions, marketingHeldQuestions, marketingViewerWords,
 } from "../../../src/marketing/services/toolhost-render-final";
+import { marketingHeldFilmNote }
+  from "../../../src/marketing/services/queue-silence";
+import { marketingPieceIdOf }
+  from "../../../src/marketing/services/piece-id";
 
 const final = { mode: "final", times: undefined };
 const SLOT = { type: "calendar-slot", id: "k1" };
@@ -58,6 +62,37 @@ describe("the viewer holds the piece for a person", () => {
     delete o.viewer!.firstFrame;
     await render(r);
     expect(await held(r)).toBe(false);
+  });
+});
+
+// actions already stored write a calendar slot with underscores, the
+// piece and its films are filed with hyphens: the hold must see both
+describe("a held film, however its slot is written", () => {
+  it.each(["rim-202612-001", "rim_202612_001"])("holds %s", async (id) => {
+    const r = await t9Rig({ viewer: { firstFrame: "problem" } });
+    await render(r);
+    const store = r.ports.store as any;
+    const jobs = await store.list("demo-bakery", "media-job");
+    const piece = marketingPieceIdOf("demo-bakery", "rim-202612-001",
+      "slot");
+    for (const { record, version } of jobs.records) {
+      const w = await store.replace("demo-bakery", "media-job",
+        { ...record, piece }, version);
+      expect(w.ok).toBe(true);
+    }
+    expect(await held(r, { type: "calendar-slot", id })).toBe(true);
+  });
+});
+
+// the client's own queue says what is true of a held film: nobody has
+// watched it, and silence will not send it
+describe("a held film in the client's queue", () => {
+  it("asks them to watch it and names no silence date", () => {
+    const held = marketingHeldFilmNote(true);
+    expect(held).toEqual({ releases: false, why: "attention-hold",
+      message: "Nobody has watched this film: watch it, then release it. "
+        + "It will not go out by itself." });
+    expect(marketingHeldFilmNote(false)).toBeUndefined();
   });
 });
 

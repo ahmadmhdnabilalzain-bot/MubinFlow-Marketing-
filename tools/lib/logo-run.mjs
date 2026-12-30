@@ -28,6 +28,7 @@ import { arabicFaults, kitFileFaults } from './logo-open.mjs';
 import { colourRows, markColours, SUGGESTED } from './logo-pantone.mjs';
 import { folderTalkProblems } from './talk-gate.mjs';
 import { talkProblems } from './talks.mjs';
+import { writeAtomic } from './atomic-write.mjs';
 
 const ROOT = new URL('../..', import.meta.url).pathname;
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -46,9 +47,9 @@ export function writeSignedBrief(root, order, brief, name, date,
     signOff: { by, date },
     clientApproval: { name, role: 'client', date,
       proof: `typed ${said}` } };
-  fs.writeFileSync(path.join(dir, 'docs', 'client-brief.json'),
+  writeAtomic(path.join(dir, 'docs', 'client-brief.json'),
     JSON.stringify({ envelope: env, body: brief }));
-  fs.writeFileSync(path.join(dir, 'order.json'),
+  writeAtomic(path.join(dir, 'order.json'),
     JSON.stringify({ orderId: order, amendments: [] }));
 }
 
@@ -90,7 +91,7 @@ function pickedRoute(st) {
   return { ...base, ...(o[base.id] ?? {}) };
 }
 
-function currentRoute(st) {
+export function currentRoute(st) {
   const r = pickedRoute(st);
   return { ...r, svg: drawRoute(r, st.get('sheet.json').tradeName.en) };
 }
@@ -274,13 +275,16 @@ async function approveKit(st, seatAsk, order, rework) {
     ask: async (q) => seatAsk({ ...q, rubric: cardRubric(),
       files: await logoLook(path.join(st.dir, 'kit')) }, st),
     maker: 'logo-designer', rework, work: () => kitMark(st), talks,
+    heldAt: { dir: st.dir },
     save: () => st.put('talks.json', talks) });
   st.put('approval.json', r);
   // (b) no kit is passed on while a talk on it is open
   const open = talkProblems(talks);
   if (r.status !== 'signed-off' || open.length) {
     return { ok: false, code: 'failed',
-      message: open.join('; ') || `held at ${r.by}` };
+      message: open.join('; ') || `held at ${r.by}`,
+      ...(r.status === 'held'
+        ? { stopped: { matter: 'business-kit', seat: r.by } } : {}) };
   }
   return { ok: true };
 }

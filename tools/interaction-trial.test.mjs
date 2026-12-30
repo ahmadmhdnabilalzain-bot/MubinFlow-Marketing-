@@ -8,7 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { loopConfig } from './lib/gen-loop-config.mjs';
 import { AFTER, film, trialOf } from './lib/interaction-trial.mjs';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, ruled, lifting } from './lib/had-testkit.mjs';
 
 const PLAN = { picked: 'i1', ideas: [{ id: 'i1' }], plan: {},
   behaviours: [{ id: 'o', trigger: 'press', target: '#s' }] };
@@ -44,6 +44,9 @@ const seats = (proceed, looks) => ({ loop: config(), ask: async (c) => {
     looks.push(c.task);
     return { costUsd: 0, text: JSON.stringify(low) };
   }
+  // the two seats' answer to a ruling that would let the page through
+  const lift = lifting(c.task);
+  if (lift) return { costUsd: 0, text: lift };
   return { costUsd: 0, text: c.task.startsWith('Rule on')
     ? ruled('the ruling', proceed) : had('I have it.') };
 } });
@@ -179,10 +182,57 @@ test('a director who passes it leaves no fault', async (t) => {
   const { file } = built(t);
   const deps = { loop: config(), ask: async () => ({ costUsd: 0,
     text: JSON.stringify({ score: 95, adjustments: [{ what: 'x',
-      where: 'y', rule: 'z' }] }) }) };
+      where: 'y', rule: 'z' }], words: 'It reads and answers.' }) }) };
   assert.deepEqual(await trialOf({ jobNumber: 'j', order: {} }, deps,
     PLAN)(file), []);
   const [talk] = talksOf(path.dirname(path.dirname(file)));
   assert.equal(talk.state, 'confirmed');
   assert.equal(talk.turns.at(-1).by, 'creative-director');
 });
+
+test('ruled "stands" and unconfirmed: the trial does not go on, one row',
+  async (t) => {
+    const { dir, file } = built(t);
+    const order = {};
+    const deps = seats(true, []);
+    const { ask } = deps;
+    deps.ask = async (c) => (c.files || c.task.startsWith('Rule on')
+      ? ask(c) : { costUsd: 0, text:
+        '{"confirmed":false,"words":"I do not have it."}' });
+    const trial = trialOf({ jobNumber: 'INT-t', order }, deps, PLAN);
+    for (let n = 0; n < 3; n += 1) await trial(file);
+    assert.equal(await trial.close('3 pages were generated'), false);
+    assert.notEqual(talksOf(dir)[0].state, 'confirmed');
+    assert.deepEqual(order.approvals.map((a) => [a.kind, a.matter]),
+      [['held', talksOf(dir)[0].id]]);
+  });
+
+test('a page let through by a ruling is not looked at again', async (t) => {
+  const { file } = built(t);
+  const looks = [];
+  const deps = seats(true, looks);
+  const run = () => trialOf({ jobNumber: 'INT-t', order: {} }, deps,
+    PLAN)(file);
+  await run();
+  await run();
+  assert.deepEqual(await run(), [], 'the ruling lets it through');
+  const bought = looks.length;
+  assert.deepEqual(await run(), []);
+  assert.equal(looks.length, bought, 'the same page was looked at again');
+});
+
+test('a run killed after the answer reads it back, and pays nothing',
+  async (t) => {
+    const { dir, file } = built(t);
+    let asked = 0;
+    const deps = seats(false, []);
+    const { ask } = deps;
+    deps.ask = async (c) => { if (c.files) asked += 1; return ask(c); };
+    const check = () => trialOf({ jobNumber: 'INT-t', order: {} }, deps,
+      PLAN)(file);
+    await check();
+    const talks = path.join(dir, 'interaction-trial', 'talks.json');
+    fs.rmSync(talks, { force: true });
+    await check();
+    assert.equal(asked, 1);
+  });

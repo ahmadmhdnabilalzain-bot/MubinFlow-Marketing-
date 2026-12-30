@@ -7,6 +7,9 @@
 // the order as far as it goes: link, calendar, approve, post, campaign,
 // monitor, report. Everything outside is a port; tests and live runs on
 // fakes stand in for the real ones.
+import { heldLine, heldPost } from "./schedule-post-holds";
+import { postOf } from "./schedule-post-words";
+import { delayMatter, delayed, delayPassed } from "./delay-lines";
 import { deliveryHold } from "./talk-hold";
 import { withOrderLock } from "./order-lock";
 import { clearMatter, fileMatter } from "./team-matter";
@@ -16,6 +19,7 @@ import {
 import { marketingSchedulePrepublish } from "@payroll/marketing/marketing";
 import { postUnitOf, type PostPayload } from "@payroll/marketing-queue";
 import type { JobEnv, JobRan } from "./jobs";
+import { closeWhenOver } from "./schedule-close";
 import { campaign, monitor, report } from "./schedule-campaign";
 import {
   COLL, fresh, gateCtx, gateOf, gulf, HOUR, MAX_TRIES, POST_TRIES, spent,
@@ -27,6 +31,7 @@ import { syncPosts } from "./schedule-send";
 import { confirmPosts } from "./schedule-post-confirm";
 import { askTiktok } from "./schedule-post-tiktok";
 import { heldBeforeQueue } from "./schedule-post-holds";
+import { filmItems } from "./film-order";
 import * as say from "./schedule-order-texts";
 
 export * from "./schedule-core";
@@ -97,16 +102,20 @@ async function calendar(r: Run): Promise<"next" | "wait"> {
       ? new Date(x.publishAt) : undefined;
     const [t] = own ? [own]
       : freeInstants(STARTING_SLOTS, new Date(from), 1, taken);
-    if (!acc || !t) continue;
+    // a day shown that has passed: the client's yes gives the new one
+    const lapsed = x.publishAt !== undefined && !own && !x.approval;
+    if (!acc || !t || lapsed) continue;
     taken.push(t);
     r.s.planned[x.id] = { accountId: acc.accountId,
       publishAt: t.toISOString() };
     made++;
     const was = r.s.was?.[x.id];
-    if (was !== undefined && was !== t.toISOString()) {
+    // one we hold past its time is given the next without a word
+    if (was !== undefined && was !== t.toISOString()
+      && (own || !r.s.held[x.id])) {
       delete r.s.was![x.id];
       await tell(r, `moved/${x.id}/${t.toISOString()}`,
-        say.slotMoved(x.id, gulf(t.toISOString())));
+        say.slotMoved(postOf(r.s, x.id), gulf(t.toISOString())));
     }
   }
   if (made > 0) {
@@ -159,8 +168,9 @@ async function post(r: Run): Promise<"next" | "wait"> {
     const piece = chosen.find((y) => y.id === x.piece)!;
     if (!x.clear) {
       r.s.held[piece.id] = x.findings.map((f) => f.code);
-      await tell(r, `held/${piece.id}/${r.s.held[piece.id]!.join("-")}`,
-        say.held(piece.id, "it did not pass our checks"));
+      await heldLine(r, piece.id, r.s.held[piece.id]!,
+        heldPost(r, piece.id,
+        [...r.s.held[piece.id]!, "check-refused"]));
       continue;
     }
     if (await heldBeforeQueue(r, piece)) continue;
@@ -221,19 +231,28 @@ async function one(e: JobEnv, p: SchedulePorts, client: string,
     for (const [name, fn] of STEPS) {
       s.step = name;
       const got = await fn(r);
+      if (s.failures[name]) {
+        await delayPassed(e, client,
+          delayMatter(`schedule-order:${order}`, name), at);
+      }
       delete s.failures[name];
       if (got === "wait") {
         waiting ||= name;
         if (name === "link") break;
       }
     }
-    if (waiting !== "link") await report(r);
+    if (waiting !== "link") {
+      await report(r);
+      await closeWhenOver(r);
+    }
+    await filmItems(r);
   } catch (x) {
     s.failures[s.step] = (s.failures[s.step] ?? 0) + 1;
     s.held[s.step] = [String((x as Error).message)];
     if (s.failures[s.step]! === MAX_TRIES) {
-      await tell(r, `gave-up/${s.step}`, say.held(order,
-        "we could not finish this step"));
+      await delayed(e, client, {
+        matter: delayMatter(job, s.step), at,
+        key: `schedule/${order}/gave-up/${s.step}` });
     }
     await e.records.put(COLL, key, s);
     return { job, slot: s.step, state: s.failures[s.step]! >= MAX_TRIES

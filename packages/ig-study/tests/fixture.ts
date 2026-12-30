@@ -9,6 +9,14 @@ import type { Post } from "../src";
 const SIZE = "180x320";
 const ff = (...a: string[]) => execFileSync("ffmpeg",
   ["-v", "error", "-y", ...a]);
+/** ffmpeg's gradients take random colours unless both are given, and its
+ * seed does not fix them: each picture is given its own two. */
+const colours = (i: number) => {
+  const hex = (n: number) => (n % 256).toString(16).padStart(2, "0");
+  const rgb = (a: number) => `0x${hex(a)}${hex(a * 3 + 85)}${
+    hex(a * 7 + 170)}`;
+  return `:c0=${rgb(i * 67 + 20)}:c1=${rgb(i * 29 + 140)}`;
+};
 const tone = (f: number, extra = "") => ["-f", "lavfi", "-i",
   `sine=frequency=${f}:duration=4${extra}`];
 const enc = ["-pix_fmt", "yuv420p", "-shortest"];
@@ -36,10 +44,13 @@ export function makeVideos(dir: string): string[] {
     "-map", "[o]", "-map", "2:a", ...enc, path.join(dir, "v05.mp4"));
   // a cut at 2 s
   ff("-f", "lavfi", "-i", `smptebars=size=${SIZE}:rate=15:duration=2`,
-    "-f", "lavfi", "-i", `gradients=size=${SIZE}:rate=15:duration=2:seed=5`,
+    "-f", "lavfi", "-i",
+    `gradients=size=${SIZE}:rate=15:duration=2:seed=5${colours(6)}`,
     ...tone(260), "-filter_complex", "[0:v][1:v]concat=n=2:v=1[o]",
     "-map", "[o]", "-map", "2:a", ...enc, path.join(dir, "v06.mp4"));
-  video(dir, "v07.mp4", "gradients", tone(300));
+  ff("-f", "lavfi", "-i",
+    `gradients=size=${SIZE}:rate=15:duration=4${colours(7)}`, ...tone(300),
+    ...enc, path.join(dir, "v07.mp4"));
   video(dir, "v08.mp4", "rgbtestsrc", tone(280), "negate");
   video(dir, "v09.mp4", "testsrc2", tone(310), "hue=h=200");
   // clipped audio: a loud tone pushed past full scale
@@ -52,14 +63,21 @@ export function makeVideos(dir: string): string[] {
     `v${String(i).padStart(2, "0")}.mp4`);
 }
 
+/** The picture's number as six black or white bands, then one of each:
+ * a band is 7 of the hash's 64 cells, so no two pictures are within 6
+ * bits, whatever their colours. */
+const bands = (i: number) => [0, 1, 2, 3, 4, 5]
+  .map((k) => (i >> k) % 2).concat(0, 1)
+  .map((bit, row) => `drawbox=x=0:y=${row * 40}:w=280:h=40:color=${
+    bit ? "white" : "black"}:t=fill`).join(",");
+
 export function makeImages(dir: string, n: number): string[] {
   mkdirSync(dir, { recursive: true });
   return Array.from({ length: n }, (_, i) => {
     const f = `i${String(i).padStart(2, "0")}.jpg`;
     ff("-f", "lavfi", "-i", `gradients=size=320x320:seed=${i + 11}`
-      + ":duration=1:speed=0.01:type=linear", "-frames:v", "1",
-    "-vf", `drawbox=x=${(i * 13) % 200}:y=${(i * 29) % 200}:w=90:h=60`
-      + ":color=white:t=fill", path.join(dir, f));
+      + `:duration=1:speed=0.01:type=linear${colours(i)}`, "-frames:v", "1",
+    "-vf", bands(i), path.join(dir, f));
     return f;
   });
 }

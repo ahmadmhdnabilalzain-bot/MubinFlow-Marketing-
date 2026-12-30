@@ -16,7 +16,7 @@ import { PayStep } from "../../../components/signup/pay-step";
 import { SeoGeoNote } from "../../../components/client/seo-geo-note";
 import { lineNamer } from "../../../lib/line-text";
 import { waitingFor } from "../../../server/data/waiting";
-import { signupWorld } from "../../../server/signup";
+import { clientWorld } from "../../../server/signup";
 import { seatForClient } from "../../../server/signup-seat";
 import { chooseTier, startPayment } from "./actions";
 import { pageTitle } from "../../../lib/page-title";
@@ -43,7 +43,7 @@ export default async function Checkout({ params, searchParams }: {
   const { client } = await params;
   const seat = await seatForClient(client);
   const q = await searchParams;
-  const w = await signupWorld();
+  const w = await clientWorld();
   const t = await getTranslations("signup.checkout");
   // held in English until their Arabic passes the gate (4wa)
   const held = await getTranslations("signup.checkoutHeld");
@@ -108,7 +108,7 @@ export default async function Checkout({ params, searchParams }: {
         <legend>{held("servicePick")}</legend>
         {SERVICE_CHATS.filter((x) => x.launch && x.intake).map((x) =>
           <label key={x.id} className="flex min-h-11 items-center gap-2">
-            <input type="radio" name="service" value={x.intake!}
+            <input type="radio" name="service" value={x.intake!} required
               defaultChecked={x.intake === chosen} />
             {x.name[locale === "ar" ? "ar" : "en"]}</label>)}
       </fieldset>

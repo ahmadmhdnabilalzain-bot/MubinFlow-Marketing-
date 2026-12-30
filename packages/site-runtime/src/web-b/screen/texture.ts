@@ -114,11 +114,13 @@ export function createPlayback(v: VideoLike, onFail: (why: string) => void,
   const onShown = () => { loaded = true; settle(); };
   v.addEventListener("error", onError);
   v.addEventListener("loadeddata", onShown);
-  // a play() cut short by our own pause rejects too: not a failure
+  // a play() cut short by our own pause rejects too: not a failure.
+  // A file that cannot be played rejects play() as "NotSupportedError",
+  // before or after its "error" event: the file is at fault either way.
   const refused = (e: unknown) => {
-    if ((e as { name?: string } | null)?.name !== "AbortError") {
-      fail("play refused");
-    }
+    const name = (e as { name?: string } | null)?.name;
+    if (name === "NotSupportedError") fail("video error");
+    else if (name !== "AbortError") fail("play refused");
   };
   let gone = false;
   const start = () => {

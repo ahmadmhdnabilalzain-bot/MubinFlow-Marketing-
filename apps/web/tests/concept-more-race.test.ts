@@ -4,7 +4,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { moreConcepts, pickConcept } from
   "../src/server/data/mine-concepts";
 import { CLIENT, jobWorld } from "./job-world";
-import { payOrder, seedPreviews } from "./concept-seed";
+import { payOrder, seedPreviews, shownPrint } from "./concept-seed";
 
 type W = Awaited<ReturnType<typeof jobWorld>>;
 let w: W;
@@ -26,7 +26,8 @@ describe("one choice for one set of ideas", () => {
       const [more, pick] = await Promise.all([
         moreConcepts(w.owner, CLIENT, w.orderId, "x"),
         pickConcept(w.owner, CLIENT, w.orderId,
-          { concept: "idea-3", comments: "" })]);
+          { concept: "idea-3", comments: "",
+  print: shownPrint("idea-3") })]);
       expect([more.ok, pick.ok].filter(Boolean)).toHaveLength(1);
       expect(more.ok ? pick : more).toMatchObject(
         { code: more.ok ? "remaking" : "already-picked" });

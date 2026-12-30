@@ -62,6 +62,8 @@ export type CrisisDeps = {
   voice?(m: AdsInbound): SpikeVoice | undefined;
   /** The post or page a comment sits on: the cause key. */
   subject?(m: AdsInbound): string;
+  /** Platforms of `on` whose comments cannot be read at all. */
+  blind?(on: AdsPlatform[]): AdsPlatform[];
 };
 
 export type CrisisState = { alarms: SpikeAlarm[];
@@ -96,10 +98,6 @@ export function alertWords(subject: string, level: number,
   return { en: a.en + (level >= 3 ? m.en : "") + (sensitive ? s.en : ""),
     ar: a.ar + (level >= 3 ? m.ar : "") + (sensitive ? s.ar : "") };
 }
-
-const notPaused = (xs: AdsPlatform[]): Words => adsLine(
-  "ads-crisis.notPaused", { names: xs.map((x) => nameOf(x).en).join(", ") },
-  { names: xs.map((x) => nameOf(x).ar).join(AR_COMMA) });
 
 const liftedWords = (allClear: boolean): Words => adsLine(
   allClear ? "ads-crisis.liftedAll" : "ads-crisis.liftedOne");
@@ -258,8 +256,6 @@ async function raised(c: Ctx, found: SpikeAlarm[],
       ? alertNotStopped(nameOf(a.subject).en)
       : alertWords(a.subject, a.level, a.routeToAccountManager,
         /signals [^;]*volume/.test(a.figures)));
-    if (failed.length > 0) await tell(c, `${a.key}/pause-failed`,
-      notPaused(failed));
   }
 }
 
@@ -331,7 +327,12 @@ async function one(e: JobEnv, p: AdsPorts, d: CrisisDeps, client: string,
   if (order_s) await syncLaunched(e, client, order, order_s);
   const c: Ctx = { e, p, d, client, order, at, s,
     ...(order_s ? { order_s } : {}) };
-  return pass(c, cfg.form.platforms.map((x) => x.platform));
+  const on = cfg.form.platforms.map((x) => x.platform);
+  const ran = await pass(c, on);
+  const dark = d.blind?.(on) ?? [];
+  // an empty inbox nobody can read is never "nothing found"
+  return dark.length > 0 && ran.state === "done" ? { ...ran, state: "held",
+    why: `cannot see the comments on ${dark.join(", ")}` } : ran;
 }
 
 /** Watches every open ads order of a client for a comment crisis. */

@@ -5,7 +5,7 @@
 // Pages sent back are read again by the director (copy-review-talk).
 import fs from 'node:fs';
 import path from 'node:path';
-import { buildSystem, FORMAT_NOTE, reviewFile } from '../media-review.mjs';
+import { buildSystem, FORMAT_NOTE, writeReview } from '../media-review.mjs';
 import { askAgain } from './ask-again.mjs';
 import { claudeAsk } from './claude-ask.mjs';
 import { MODEL } from './concept-bench.mjs';
@@ -71,10 +71,10 @@ function director(ctx, f, order, base, { name = 'page-review',
       read1(t).map((s) => s.score)));
     const dir = jobDir(ctx.jobsRoot, ctx.jobNumber);
     fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(path.join(dir, `${name}.md`), reviewFile({
+    writeReview(path.join(dir, `${name}.md`), {
       text: r.text, inputTokens: r.units?.tokensIn ?? 0, outputTokens:
       r.units?.tokensOut ?? 0, thoughtTokens: 0 }, r.model ?? MODEL,
-    r.costUsd.toFixed(4), ['skills/creative-director/SKILL.md']));
+    r.costUsd.toFixed(4), ['skills/creative-director/SKILL.md']);
     put(kept, { of, text: r.text });
     return r.text;
   };
@@ -83,6 +83,12 @@ function director(ctx, f, order, base, { name = 'page-review',
 /** A side of the talk, or the manager above both, saying its words. */
 const seat = (ctx, order, role, move, task) => metered(ctx, order, role,
   { system: talkSystem(role, move), task }).then((r) => r.text);
+
+/** The manager's ruling and each side's word that it has it. */
+export const talkSeatsOf = (ctx, order) => ({
+  rule: (ruler, task) => seat(ctx, order, ruler, 'rule', task),
+  have: (who, task) => seat(ctx, order, who, 'have', task),
+});
 
 const read = (file, none) => (fs.existsSync(file)
   ? JSON.parse(fs.readFileSync(file, 'utf8')) : none);
@@ -123,6 +129,7 @@ export async function reviewNamed({ ctx, f, order, orderFile, names }) {
   const base = baselineFor(ctx, had, names);
   const got = await reviewPages(pages, had, {
     baseline: base,
+    home: { rows: orderFile, job: ctx.jobNumber },
     ask: director(ctx, f, order, base),
     // a rewrite is a run of one page: its knowledge is cached, so a
     // repair costs little
@@ -132,8 +139,7 @@ export async function reviewNamed({ ctx, f, order, orderFile, names }) {
     },
     confirm: (sent, faults, refused) => director(ctx, f, order, faults,
       { name: 'page-review-confirm', refused })(sent),
-    rule: (ruler, task) => seat(ctx, order, ruler, 'rule', task),
-    have: (who, task) => seat(ctx, order, who, 'have', task),
+    ...talkSeatsOf(ctx, order),
     save: (now, next) => {
       put(record, now);
       put(out, { pages: filed.map((p) => next.find((n) =>

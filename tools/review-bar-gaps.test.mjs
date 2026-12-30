@@ -117,7 +117,7 @@ test('the expected tokens and the estimate count the block', async () => {
     const p = new EventEmitter();
     p.stdout = new EventEmitter();
     p.stderr = new EventEmitter();
-    p.stdin = { end: (line) => {
+    p.stdin = Object.assign(new EventEmitter(), { end: (line) => {
       const sent = JSON.parse(line).message.content.at(-1).text;
       chars.push(sent.length);
       const lines = [...sent.matchAll(/^- ([a-z0-9-]+-\d+):/gm)]
@@ -128,7 +128,7 @@ test('the expected tokens and the estimate count the block', async () => {
           modelUsage: { 'claude-sonnet-5-6': {} } })}\n`);
         p.emit('close', 0);
       });
-    } };
+    } });
     return p;
   });
   // the same call without the bar (the brief's own) and with it

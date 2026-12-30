@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { mendRound } from './lib/rule-reader.mjs';
+import { ruleFolder } from './lib/had-testkit.mjs';
 
 const BAD = 'marked live';
 const RULED = 'Drop the mark from the first line and keep the rest.';
@@ -29,7 +30,7 @@ async function round(write, yes = true) {
     return opus({ confirmed: true, words: 'The writer drops it.' });
   };
   const given = [];
-  const got = await mendRound({ sections: SECTIONS, ask,
+  const got = await mendRound({ ...ruleFolder(), sections: SECTIONS, ask,
     role: 'copywriter', drafts: [{ id: 'c1', text: `Ours, ${BAD}.` }],
     write: async (text, found) => {
       given.push(JSON.stringify(found));
@@ -57,4 +58,25 @@ test('the reader can still say no to the changed draft', async () => {
   const r = await round((d) => d.replace(BAD, 'ready'), false);
   assert.equal(r.talk.acted, undefined);
   assert.equal(r.record.status, 'blocked');
+});
+
+test('"stands" lifts no rule: the draft stays blocked', async () => {
+  const fault0 = { ...fault };
+  const ask = async (r) => {
+    if (r.system.startsWith('Rule read.')) {
+      return opus({ findings: r.task.split('--- your')[0].includes(BAD)
+        ? [fault0] : [], notes: [], setAside: null });
+    }
+    if (r.task.includes('"settled"')) {
+      return opus({ settled: false, words: 'Not yet.' });
+    }
+    if (/ruling/i.test(r.system + r.task) && !r.task.includes('is final')) {
+      return opus({ stands: true, words: 'It reads fine.' });
+    }
+    return opus({ confirmed: true, words: 'I have it.' });
+  };
+  const got = await mendRound({ ...ruleFolder(), sections: SECTIONS, ask,
+    role: 'copywriter', drafts: [{ id: 'c1', text: `Ours, ${BAD}.` }],
+    write: async (text) => text });
+  assert.equal(got.get('c1').record.status, 'blocked');
 });

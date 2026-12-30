@@ -52,3 +52,9 @@ export function recordProblems(order, recs, agents) {
     businessVersion: order.businessRead?.version,
     cardPicked: Boolean(order.ownerPick?.card) }), ...doneProblems(r)]);
 }
+
+/** The yes of the one who asked for a ruled document's new version, as its
+ * sign-off (LEDGER 5dp): `by` read it and took it. */
+export const askerSignOff = (made, by) => ({ kind: 'sign-off',
+  verdict: 'approved', artifact: made.artifact, role: by,
+  version: made.round, round: made.round, files: made.files });

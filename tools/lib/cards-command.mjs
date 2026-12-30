@@ -10,6 +10,7 @@ import { claudeAsk } from './claude-ask.mjs';
 import { loopConfig, loopModels } from './gen-loop-config.mjs';
 import { standInAsk } from './cards-standin.mjs';
 import { preflight, runCards } from './cards-run.mjs';
+import { papersUnread } from './needed-file.mjs';
 
 const RUNTIME = JSON.parse(fs.readFileSync(new URL(
   '../../org/runtime.json', import.meta.url), 'utf8')).models;
@@ -65,8 +66,17 @@ export async function cardsCommand(orderFile, opts, io) {
     process.exitCode = 1;
     return;
   }
+  // nothing is asked for money on papers that cannot all be read
+  const unread = paid ? papersUnread(orderFile, opts['job-number']) : [];
+  if (unread.length) {
+    console.log(`REFUSED: ${unread.join('; ')}`);
+    process.exitCode = 1;
+    return;
+  }
   const d = { models, job: opts['job-number'] ?? 'rehearsal',
-    jobsRoot: process.env.MF_JOBS_ROOT,
+    // the rule read files its talks: without a jobs root, by the order
+    jobsRoot: process.env.MF_JOBS_ROOT
+      ?? path.join(path.dirname(orderFile), 'jobs'),
     ask: paid ? claudeAsk : standInAsk(order) };
   const rec = await runCards(order, d);
   file(opts.out, { mode: paid ? 'paid' : 'rehearsal', ...rec });

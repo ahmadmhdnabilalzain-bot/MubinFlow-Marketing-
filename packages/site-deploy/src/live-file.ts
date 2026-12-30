@@ -6,13 +6,12 @@ import {
 } from "@payroll/marketing/marketing";
 import type { Http } from "./http";
 import { liveCheck, type LiveInput } from "./live-check";
-import type { Resolver } from "./resolve-check";
 
 type By = Parameters<typeof marketingFileLiveCheck>[1];
 type Rec = Parameters<typeof marketingFileLiveCheck>[2];
 
-/** The version of the build to compare, the address and what the build
- * made: the live input without the time (the env's clock gives it). */
+/** The version of the build to compare and what the build made: the live
+ * input without the time (the env's clock gives it). */
 export type FileLiveInput = Omit<LiveInput, "at"> & { jobNumber: string };
 
 /** Checks the deployed site live and files the result on the job. The
@@ -20,13 +19,13 @@ export type FileLiveInput = Omit<LiveInput, "at"> & { jobNumber: string };
  * history and keeps the launch closed. */
 export async function marketingCheckLiveAndFile(
   env: MarketingJobEnv, client: string, by: By,
-  deps: { http: Http; resolver: Resolver }, i: FileLiveInput,
+  deps: { http: Http }, i: FileLiveInput,
 ) {
   const at = env.now();
-  const r = await liveCheck(deps.http, deps.resolver, { ...i, at });
+  const r = await liveCheck(deps.http, { ...i, at });
   const record: Rec = { client, jobNumber: i.jobNumber,
     domain: r.domain, version: r.version, at, https: r.https,
-    dnsPointsAtHost: r.dnsPointsAtHost, pages: r.pages, passed: r.passed };
+    pages: r.pages, passed: r.passed };
   const filed = await marketingFileLiveCheck(env, by, record);
   return { filed, result: r };
 }

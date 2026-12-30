@@ -6,6 +6,7 @@ import path from 'node:path';
 import { TAIL } from './social-pictures.mjs';
 import { characterOf, peoplePrompt } from './social-people.mjs';
 import { adultShot, wordsRead } from './adult-shot.mjs';
+import { atPlace } from './talk-piece.mjs';
 
 const KEEP = 'Keep the world of the reference picture: the same place, '
   + 'materials, colours, light and lens, and every object that appears '
@@ -80,13 +81,15 @@ function mainOf(w, base, doors) {
  * paid for; `doors` are `doorsOf` it. A slide with nobody goes the place
  * way, and one refused for age goes round (adult-shot.mjs). */
 export async function sceneSet({ w, cover, who, edit, keep, ratio = '4:5',
-  pin, doors = doorsOf({}) }) {
+  pin, piece, doors = doorsOf({}) }) {
   const asked = (w.design?.slides ?? []).map((s, i) => [i, s.picture])
     .filter(([, scene]) => scene?.trim());
   if (!asked.length) return {};
   const base = personOf(w, who);
   const main = mainOf(w, base, doors);
-  const made = await Promise.all(asked.map(async ([i, scene]) => {
+  // each slide is its own piece for the talks of its judges
+  const made = await Promise.all(asked.map(([i, scene]) => atPlace(
+    `scene-${i + 2}`, async () => {
     const slide = w.design.slides[i];
     const shot = async (words, people) => {
       const p = await slidePrompt({ words, i, slide, people, base, main,
@@ -95,6 +98,7 @@ export async function sceneSet({ w, cover, who, edit, keep, ratio = '4:5',
         `${w.picture} ${p.prompt}${more && ' monitors'}${
           n ? ` take ${n}` : ''}`,
         () => edit({ prompt: `${p.prompt}${more}`, ratio, scene: words,
+          piece: `${piece} slide-${i + 2}`,
           character: p.character, people: !!p.character,
           blankScreens: !!more, refs: [{ label: 'cover', bytes: cover }] }));
       // a slide whose monitors are planned has their screens pinned
@@ -102,7 +106,7 @@ export async function sceneSet({ w, cover, who, edit, keep, ratio = '4:5',
     };
     return [i, await adultShot({ ...doors, scene, shot,
       people: !!base })];
-  }));
+    })));
   return Object.fromEntries(made);
 }
 

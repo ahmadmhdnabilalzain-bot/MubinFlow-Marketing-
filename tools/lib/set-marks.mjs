@@ -4,7 +4,7 @@
 // render on it needs such a reading of the very words it sends.
 import crypto from 'node:crypto';
 import { ROOT } from './craft-handover.mjs';
-import { jsonOf } from './gen-loop-record.mjs';
+import { aloneOf } from './strict-answer.mjs';
 import { loadMap } from './pool-map.mjs';
 import { blockOf, sectionsOf } from './rule-sections.mjs';
 
@@ -41,7 +41,8 @@ export function rulesCarried(system) {
  * no note that says it breaks a rule. */
 export function passedOf(task, answer) {
   const read = promptsRead(task);
-  const got = jsonOf(answer, 'the rule read');
+  const got = aloneOf(answer);
+  if (!got) return [];
   const rowOf = (p) => (read.length === 1 && !got.drafts ? got
     : got.drafts?.find((x) => String(x?.id) === p.id));
   return read.filter((p) => {

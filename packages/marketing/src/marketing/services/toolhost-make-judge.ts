@@ -28,7 +28,17 @@ export async function marketingToolJudge(env: MarketingToolEnv,
       + "attempt names its cause: the paid output is waste and the "
       + "cause is logged (right first time)");
   }
-  if (a.state === to) return madeAnswer(a, rows, [], true);
+  // the verdict on the talk is filed first, then the decision: a retry
+  // that finds the decision filed still files a verdict that is missing
+  const verdict = () => marketingAttemptVerdict(env,
+    { ...a, state: to }, to === "accepted" ? null
+      // the input's shape holds a note on every refusal
+      : { cause: i.cause!, said: i.words?.trim() || i.note! }, i.words)
+    .then(() => null, (x: Error) => marketingToolNo("store-failed",
+      x.message));
+  if (a.state === to) {
+    return await verdict() ?? madeAnswer(a, rows, [], true);
+  }
   if (a.state !== "made") {
     return marketingToolNo("already-decided",
       `attempt ${a.attempt} is ${a.state}`);
@@ -40,6 +50,8 @@ export async function marketingToolJudge(env: MarketingToolEnv,
   // an acceptance that ends a talk carries the reviewer's own words
   const owes = to === "accepted" ? await marketingAttemptOwes(env, i) : null;
   if (owes) return marketingToolNo("bad-input", owes);
+  const unfiled = await verdict();
+  if (unfiled) return unfiled;
   const next = { ...a, state: to as "accepted" | "rejected",
     ...(i.note ? { note: i.note } : {}) };
   const w = await attempts.update(next);
@@ -48,8 +60,5 @@ export async function marketingToolJudge(env: MarketingToolEnv,
     to === "accepted" ? "used" : "waste", i.cause);
   await marketingAuditMove(env.ports, env.run.client, env.run.agent,
     ["judge", i.asset, String(i.attempt), to]);
-  // the input's shape holds a note on every refusal
-  await marketingAttemptVerdict(env, next, to === "accepted" ? null
-    : { cause: i.cause!, said: i.words?.trim() || i.note! }, i.words);
   return madeAnswer(next, rows.map((x) => x === a ? next : x), [], false);
 }

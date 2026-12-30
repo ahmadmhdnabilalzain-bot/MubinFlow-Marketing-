@@ -8,7 +8,8 @@ import path from 'node:path';
 import test from 'node:test';
 import { tempDir } from './lib/cards-test-kit.mjs';
 import { claudeAsk } from './lib/claude-ask.mjs';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, ruled, jobTalks }
+  from './lib/had-testkit.mjs';
 import { asRuling } from './lib/ruling-model.mjs';
 import { writeCap, withUsage } from './lib/usage.mjs';
 
@@ -61,10 +62,12 @@ const LONG = 'Open at seven, never six. '.repeat(700).trim();
 
 test('a ruling carries the signed brief and the client\'s words, whole',
   async () => {
+    // the intake the order names is there, under the name a reader opens
+    const intake = put('intake.json', '{}');
     const name = job('INT-full', { 'docs/client-brief.json': {
       envelope: { status: 'signed-off', signOff: {}, clientApproval: {},
         version: 2, date: '2026-12-01' }, body: { aim: 'THE BRIEF AIM' } },
-    'order.json': { intake: { kind: 'chat', file: 'intake.json' },
+    'order.json': { intake: { kind: 'chat', file: intake },
       amendments: [{ date: '2026-12-01', by: 'client', said: LONG,
         changes: [] }] } });
     const got = await sent(name, asRuling);
@@ -91,7 +94,8 @@ test('a ruling carries the work as it stands now, whatever the prompt',
     const file = put('piece.txt', 'x');
     let version = 'THE FIRST DRAFT';
     let got;
-    await settle([], { id: 'x/1', channel: 'direction', opener: 'copywriter',
+    await settle(jobTalks(), { id: 'x/1', channel: 'direction',
+      opener: 'copywriter',
       answerer: 'creative-director', about: 'Usable?', answer: 'Draft.',
       spent: true, work: () => ({ text: version, files: [file] }),
       rule: async () => {

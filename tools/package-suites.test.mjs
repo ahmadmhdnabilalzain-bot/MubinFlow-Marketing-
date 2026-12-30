@@ -14,7 +14,7 @@ import { SUITES } from './test-core.mjs';
 const yml = fs.readFileSync('.github/workflows/check.yml', 'utf8');
 const job = yml.split(/^ {2}package-suites:\n/m)[1]
   .split(/^ {2}[\w-]+:\n/m)[0];
-const COUNT = /shard: \[([\d, ]+)\]/.exec(job)[1].split(',').length;
+const COUNT = /shard: \[([\d,\s]+)\]/.exec(job)[1].split(',').length;
 const JOB = Number(/^ {4}timeout-minutes: (\d+)$/m.exec(job)[1]);
 // the tests' own limit, on the step that runs them
 const LIMIT = Number(/^ {8}timeout-minutes: (\d+)$/m.exec(job)[1]);

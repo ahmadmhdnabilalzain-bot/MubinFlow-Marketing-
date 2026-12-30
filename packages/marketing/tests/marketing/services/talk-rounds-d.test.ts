@@ -131,3 +131,39 @@ describe("team-queue: whether the ruled work stands", () => {
     expect(await alarms(s)).toEqual(["talk-held"]);
   });
 });
+
+describe("team-queue: a \"stands\" after \"does not stand\"", () => {
+  it.each([[false, false], [true, true]])(
+    "is put to the manager as a take-back (%s)", async (back, stands) => {
+      const s = await opened();
+      let rulings = 0, noes = 0;
+      const asked: string[] = [];
+      const of: MarketingTeamSeats = {
+        decide: async (t) => ({ words: "My ruling.",
+          ...t.ruler ? { stands: (rulings += 1) > 1 } : {} }),
+        confirm: async (t, seat) => ({ words: "As I see it.",
+          settled: seat === RAISER && t.ruler === undefined ? false
+            : !(seat === RAISER && (noes += 1) === 1) }),
+        takeBack: async (_t, q) => {
+          asked.push(q);
+          return { takeBack: back, words: "Said." };
+        } };
+      await turns(s, of, 12);
+      expect(asked).toHaveLength(1);
+      expect(await talk(s)).toMatchObject({ stands, state: "confirmed" });
+    });
+});
+
+describe("team-queue: words that are none", () => {
+  it.each(["-", "{}", "true", "null", "…"])(
+    "are an unanswered ask on the clock: %s", async (words) => {
+      const s = await opened();
+      const of: MarketingTeamSeats = {
+        decide: async () => ({ words }),
+        confirm: async () => ({ settled: true, words }) };
+      await turns(s, of, 10);
+      expect((await talk(s)).state).toBe("answered");
+      expect(await by(s, "confirm")).toEqual([]);
+      expect(await alarms(s)).toEqual(["talk-held"]);
+    });
+});

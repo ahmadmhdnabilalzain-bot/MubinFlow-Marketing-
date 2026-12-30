@@ -1,0 +1,61 @@
+
+ RUN  v5.1.2 /tmp/claude-0/s/308519991903/scratchpad/proofV/tree-2
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  19:28:03
+   Duration  689.81s (tests 95%, transform 4%, import 1%)
+
+ok 1 - website-launch.test.ts: matches at once
+
+ RUN  v5.1.2 /tmp/claude-0/s/308519991903/scratchpad/proofV/tree-2
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  19:39:33
+   Duration  871.02s (tests 97%, transform 3%, import 1%)
+
+ok 2 - website-launch.test.ts: refused once
+
+ RUN  v5.1.2 /tmp/claude-0/s/308519991903/scratchpad/proofV/tree-2
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  19:54:05
+   Duration  1462.12s (tests 99%, transform 1%)
+
+ok 3 - website-launch.test.ts: refused until released
+
+ RUN  v5.1.2 /tmp/claude-0/s/308519991903/scratchpad/proofV/tree-2
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  20:18:28
+   Duration  527.63s (tests 98%, transform 1%, import 1%)
+
+ok 4 - website-launch-ar.test.ts: matches at once
+
+ RUN  v5.1.2 /tmp/claude-0/s/308519991903/scratchpad/proofV/tree-2
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  20:27:17
+   Duration  657.59s (tests 99%, transform 1%, import 1%)
+
+ok 5 - website-launch-ar.test.ts: refused once
+
+ RUN  v5.1.2 /tmp/claude-0/s/308519991903/scratchpad/proofV/tree-2
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  20:38:15
+   Duration  1219.98s (tests 99%)
+
+ok 6 - website-launch-ar.test.ts: refused until released
+ORDER CASES 6, FAILED 0

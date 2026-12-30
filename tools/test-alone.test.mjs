@@ -8,7 +8,7 @@ import path from 'node:path';
 
 const BROWSER =
   /chromium|launch\(|playwright|from "(\.\/|\.\.\/)+(tests\/)?serve"/;
-const PACKAGES = ['site-runtime', 'site-shaders'];
+const PACKAGES = ['site-runtime', 'site-shaders', 'shader-library'];
 
 const testsOf = (dir) => execFileSync('git', ['ls-files', '--cached',
   '--others', '--exclude-standard', dir], { encoding: 'utf8' })

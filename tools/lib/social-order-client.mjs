@@ -1,21 +1,25 @@
 // What a client's word, or a person of our team, does to a kept piece:
 // repaired, reworded, directed, changed, drawn again and delivered.
+import { coverTalk, freeTalk } from './social-talk-free.mjs';
 import { folderTalkProblems } from './talk-gate.mjs';
 import { doorsOf, personOf } from './social-scenes.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { jobDir } from './social-pictures.mjs';
+import { heldKeptFilm } from './social-film-kept.mjs';
+import { filmParts } from './paid-film-parts.mjs';
 import { filesOf, isFilm, sameMotion } from './social-film.mjs';
 import { designerNotes } from './social-order-design.mjs';
 import { contentZip } from '../../apps/web/src/server/content-zip.ts';
-import { keepZip } from '../../apps/web/src/server/zip-store.ts';
+import { keepZip } from '../../packages/worker-service/src/zip-store.ts';
 import { lostCaptions, namesOf } from './social-languages.mjs';
 import { usesLayout } from './social-layout-seam.mjs';
 import { bareCarousel, dropsSlides } from './social-order-picture.mjs';
 import { directStep, reworded } from './social-direct.mjs';
 import { talkProblems } from './talks.mjs';
 import { lockStep } from './social-lock.mjs';
+import { pieceMade } from './social-order-design.mjs';
 import { sameScript, scriptOf } from './social-order-script.mjs';
 import {
   SCRIPT_KEPT, DESIGNED, roundOf, sameDesign
@@ -29,10 +33,38 @@ export function clientSeams(k) {
     jobsRoot, catalogue, directAsk, lockSeat, agents, jobOf, door, dir,
     written, mem, briefOf, brandFor, langsOf, gated, lay, tagged, whoOf,
     doorOf, pictured, redesign, keep, asPiece, buyerLook, designed, vetted,
-    madeFilm, rewritten, reviewed, talksOf, talkSay,
+    madeFilm, rewritten, reviewed, talksOf, talkSay, filmOf,
+    picture, artOf, designOf,
   } = k;
   return {
+    // what the paid door holds for this film goes by the piece's own row
+    async parts(c, o, id, how, answer) {
+      const at = { folder: jobDir(jobsRoot, jobOf(o)), job: jobOf(o), id };
+      // the row's go-on also reopens the judge's talk on this picture
+      if (how === 'free') await freeTalk(at);
+      if (how === 'covered') {
+        coverTalk(at);
+        return true;
+      }
+      return filmParts({ ...at, how, answer });
+    },
+    // a piece held for a missing part is made again as written: no writer
+    // is asked, and what is kept and paid for is used again
+    async remake(c, o, p) {
+      const w = written(c, o, p.id);
+      if (!isFilm(w)) {
+        // every slide is drawn again over the kept art: nothing bought
+        // a design that failed left no art: the kept take is laid again
+        const { got: r } = await pieceMade(() => picture(c, o, p.id, w,
+          p.design?.failed ? undefined : artOf(c, o, p.id, p)));
+        return r ? { ...p, files: r.files, design: designOf(w, r) } : p;
+      }
+      const film = await filmOf(c, o, p.id, w);
+      return { ...p, film, files: filesOf(p.id, film) };
+    },
     async repair(c, o, p, reasons) {
+      const lost = isFilm(p) && heldKeptFilm(dir(c, o), jobOf(o), p.id);
+      if (lost) return { ...p, film: lost };
       const old = written(c, o, p.id);
       const w = await tagged(c, o, await designed(c, o, await vetted(c, o,
         await gated(c, o, await door('social-repair', 'copywriter', c, o,
@@ -104,6 +136,8 @@ export function clientSeams(k) {
       return w;
     },
     async revise(c, o, p, request) {
+      const lost = isFilm(p) && heldKeptFilm(dir(c, o), jobOf(o), p.id);
+      if (lost) return { ...p, film: lost };
       const { old, w, resumed } = await rewritten(c, o, p, request);
       // what was asked reaches the designer, not only the writer
       if (lay && !resumed && DESIGNED.has(w.kind) && w.design) w.design = {
@@ -134,7 +168,7 @@ export function clientSeams(k) {
       if (!usesLayout(w)) throw new Error(`${p.id} has no kept design`);
       return { files: (await pictured(c, o, p.id, w)).files };
     },
-    async deliver(c, o, pieces) {
+    async deliver(c, o, pieces, _at, notMade) {
       const [main, second] = await langsOf(c, o);
       const lost = pieces.flatMap((p) => lostCaptions(p.caption,
         second ? [main, second] : [main]).map((l) =>
@@ -150,7 +184,7 @@ export function clientSeams(k) {
         arabic: p.caption.ar !== undefined,
         files: p.files.map((f) => ({ name: f,
           bytes: fs.readFileSync(path.join(dir(c, o), f)),
-          standIn: p.standIn })) })) });
+          standIn: p.standIn })) })), notMade });
       if (!z.ok) return { ok: false, message: z.reason };
       await mem.delivered(c, o, pieces);
       return { ok: true, ref: keepZip(c, z.zip), sha256: createHash(
