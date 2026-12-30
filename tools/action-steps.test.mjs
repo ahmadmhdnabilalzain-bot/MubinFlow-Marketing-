@@ -28,16 +28,8 @@ const FILM = /\bmetered\( *(['"`])((?:(?!\1).)+)\1/g;
 const TEMPLATED = /^x([-_]x)*([-_](en|ar|tx|repair(-x)?|review))?$/;
 // not the step of a model call
 const NOT = new Set(['spec', 'pick-lock', 'done', 'ready-to-judge',
-<<<<<<< HEAD
   'answers-x-vx', 'ruled-x-vx', // a document's own guides (docsOf)
-  'intake', 'logo-job', 'floor-guidelines',
-||||||| merged common ancestors
-  'answers-x-vx', // a document's own guides (action-steps docsOf)
-  'intake', 'logo-job', 'floor-guidelines',
-=======
-  'answers-x-vx', // a document's own guides (action-steps docsOf)
   'intake', 'logo-job',
->>>>>>> origin/claude/w-fourth-join
   'council-record', 'website-concept', 'documents-ready', 'generate',
   'documents-approved', 'documents-changed', 'site-icons', 'none', 'x',
   'optimise-pictures', 'draft', 'review', 'adjust', 'make', 'guide-audit',
