@@ -2,7 +2,8 @@
 // at. A seat that is silent leaves it waiting: it is never "could not be
 // read" for that, and it is read again when the chat is next taken up.
 import {
-  type MarketingIntakeChatState, type MarketingIntakeUpload,
+  marketingClientLine, type MarketingIntakeChatState,
+  type MarketingIntakeUpload,
 } from "@payroll/contract";
 import { marketingNoTry } from "./chat-silence";
 import { marketingPackNotes, marketingWordParts } from "./chat-words";
@@ -52,6 +53,9 @@ const secret = (got: Awaited<ReturnType<typeof seen>>) =>
   "r" in got && got.r?.ok === true && marketingScrubbed(got.r.text).seen;
 
 const SECRET = "holds a password or secret, so it was not kept";
+/** What the client reads of such a file. */
+const secretSaid = (name: string) =>
+  marketingClientLine("app-client-chat.file-secret", { name }).en;
 
 /** The record of a file as read; the whole document becomes a fact sheet
  * in the profile (4zq); a rival's logo is not a fact about the client. */
@@ -84,8 +88,7 @@ export async function marketingKeepFile(d: MarketingIntakeChatDeps,
   const ext = extOf(name);
   const got = await seen(d, st, name, f.bytes);
   if (secret(got)) {
-    return marketingRefuse("upload-refused", `${name} ${SECRET}. Take it `
-      + "out and send it again.");
+    return marketingRefuse("upload-refused", secretSaid(name));
   }
   const put = await d.ports.files.put(st.client, {
     purpose: FILM.test(ext) ? "media" : "other", bytes: f.bytes,
@@ -126,7 +129,13 @@ export async function marketingWaitingRead(d: MarketingIntakeChatDeps,
       turns: [...now.turns, ...marketingPackNotes([note]).map((text) =>
         ({ from: "client" as const, text, at }))] };
   }
-  return { state: now };
+  // a file dropped after its turn is said to the client, once
+  const unsaid = now.uploads.filter((u) => u.summary === SECRET)
+    .map((u) => secretSaid(u.name)).filter((line) =>
+      !now.turns.some((t) => t.text.includes(line)));
+  return { state: unsaid.length === 0 ? now : { ...now,
+    turns: [...now.turns, ...unsaid.map((text) =>
+      ({ from: "agent" as const, text, at }))] } };
 }
 
 /** The contract's ceiling of an upload's summary. */

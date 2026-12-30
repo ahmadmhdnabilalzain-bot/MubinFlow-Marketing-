@@ -1,5 +1,8 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
+import {
+  marketingAdEditLine as editLine, marketingAdEditReason as editReason,
+} from "@payroll/contract";
 import { Card } from "../../../../components/ui/card";
 import { Button } from "../../../../components/ui/button";
 import { Badge } from "../../../../components/ui/badge";
@@ -12,7 +15,6 @@ import { CauseForm } from "./cause-form";
 import { PauseCard } from "./pause-card";
 import { approveAd, approveBudget, changeAd } from "./actions";
 import { AdWords } from "./words";
-import { editLine, editReason } from "./reason";
 import { WordGuard }
   from "../../../../components/client/word-guard";
 
@@ -92,7 +94,8 @@ export default async function AdsPreview({ params, searchParams }: {
         open={!v.moneyAsked} />
       {c.refused ? <p role="alert" data-testid={`refused-${c.id}`}
         className={`mt-2 ${SM} rounded-xl border p-3`}>
-        {held("editFailed")}{" "}{held(editLine(editReason(c.refused)))}
+        {appLine("ads-app", "editNotUsed", lang, {
+          why: held(editLine(editReason(c.refused))) })}
       </p> : null}
       {c.changing ? <p className={`mt-2 ${SM}`}
         data-testid={`changing-${c.id}`}>{held("adChanging")}</p>

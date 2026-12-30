@@ -1,5 +1,9 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { ShieldAlert } from "lucide-react";
+import { appLine } from "../lib/app-lines";
+
+/** Codes whose line is held in English until its Arabic passes (4wa). */
+const HELD: Record<string, string> = { "change-first": "app-client-job" };
 
 /** A refusal in the person's language. A client reads only the plain
  * line of its code; the service's own reason and the code itself
@@ -7,7 +11,9 @@ import { ShieldAlert } from "lucide-react";
 export async function Refusal({ code, message, internal = false }:
   { code: string; message: string; internal?: boolean }) {
   const t = await getTranslations("refusal");
-  const title = t.has(code as never) ? t(code as never) : t("other");
+  const lang = await getLocale() === "ar" ? "ar" : "en";
+  const title = HELD[code] ? appLine(HELD[code], code, lang)
+    : t.has(code as never) ? t(code as never) : t("other");
   return <div role="alert" className={
     "flex gap-3 rounded-app-card bg-app-bad-wash p-4 text-app-bad "
     + "shadow-app-ring"
