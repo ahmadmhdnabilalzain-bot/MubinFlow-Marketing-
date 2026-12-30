@@ -7,7 +7,7 @@ import { openOrder } from "./ads-kit";
 import { prodKit } from "./prod-kit";
 
 const state = vi.hoisted(() => ({ kit: undefined as unknown }));
-vi.mock("../src/server/signup", () => ({ signupWorld: async () => {
+vi.mock("../src/server/signup", () => ({ clientWorld: async () => {
   const { world } = await import("../src/server/signup-world");
   return world(state.kit as never);
 } }));
