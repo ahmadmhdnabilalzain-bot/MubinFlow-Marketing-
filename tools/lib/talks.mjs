@@ -35,6 +35,8 @@ import { printOf } from './ask-print.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { fileSaid, onFile } from './work-print.mjs';
 import { readAs, writeRead } from './file-lock.mjs';
+import { FULL } from './talk-hollow.mjs';
+import { Unpointed, withPoints } from './talk-door.mjs';
 import { leaseTalk } from './talk-lease.mjs';
 import { parseJson } from './own-record.mjs';
 import { spokenOf, unsaid } from './said-words.mjs';
@@ -70,9 +72,7 @@ export function whole(text, who) {
   return text;
 }
 
-/** What every ask of a seat's words says. */
-export const FULL = 'Give everything the other needs to do the work: each '
-  + 'point, in full.';
+export { FULL };
 
 export { unsettled };
 
@@ -305,6 +305,7 @@ function handedOn(r, t, spec, at) {
 }
 
 async function kept(talks, i, spec) {
+  withPoints(talks[i]);
   if (spec.work) talks[i] = { ...talks[i], work: spec.work() };
   await spec.save?.();
 }
@@ -406,7 +407,10 @@ async function settled(talks, spec, at) {
     await kept(talks, i, spec);
   };
   try {
-    await moves();
+    try { await moves(); } catch (e) {
+      if (!(e instanceof Unpointed)) throw e;
+      await file(leftOut(talks[i], e, at()));
+    }
     // before the row is looked at: what a "stands" did not lift has one
     await liftOn(talks, i, spec, !before);
   } finally {
@@ -443,6 +447,12 @@ async function settled(talks, spec, at) {
     }
   }
 }
+
+/** The talk as it stands, with who left what out: held as for a silent
+ * seat. No round is spent and nothing closes. */
+const leftOut = (t, e, at) => ({ ...t, turns: [...t.turns, {
+  by: onRoster(e.seat) ? e.seat : t.asker, kind: 'event', text: e.message,
+  at, refusal: true, silent: true }] });
 
 function told(t, { nextRun }) {
   if (!unsettled(t)) return rowClosed(t);

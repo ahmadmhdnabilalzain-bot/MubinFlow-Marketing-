@@ -4,8 +4,7 @@
 // imported, not read: the web app bundles this file
 import { aloneOf } from './strict-answer.mjs';
 import DATA from '../../org/talk-content.json' with { type: 'json' };
-import { ASKINGS } from './talk-ruling.mjs';
-import { hollow, said } from './talk-hollow.mjs';
+import { ASKINGS, hollow } from './talk-hollow.mjs';
 
 export const CONTENT = DATA;
 
@@ -138,7 +137,7 @@ const parsed = (reply) => {
 function entryHoles(kind, v, none) {
   if (!Array.isArray(v) || !v.length) return [refusal(kind, none)];
   return v.flatMap((entry, i) => entryPoints(kind)
-    .filter((p) => !said(entry?.[p.id]))
+    .filter((p) => hollow(entry?.[p.id] ?? ''))
     .map((p) => `${refusal(kind, p)} (entry ${i + 1})`));
 }
 
@@ -154,7 +153,7 @@ export function holes(kind, message, opts = {}) {
     if (p.as) {
       return noneBecause(m[p.id]) ? [] : entryHoles(p.as, m[p.id], p);
     }
-    return said(m[p.id]) ? [] : [refusal(kind, p)];
+    return hollow(m[p.id] ?? '') ? [refusal(kind, p)] : [];
   });
   if (!each) return own;
   const listed = entryHoles(kind, m[each.field],

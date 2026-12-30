@@ -6,6 +6,7 @@
 import { stillHolds } from './talk-state.mjs';
 import { HONEST } from './strict-answer.mjs';
 import { liftSeat } from './lift-seat.mjs';
+import { withPoints } from './talk-door.mjs';
 import { talkRow } from './talk-row.mjs';
 import { atHome } from './talk-home.mjs';
 import { waitingAt } from './waiting-work.mjs';
@@ -86,6 +87,7 @@ export async function askerCheck(t, ask, work, save, by = t.asker) {
     v?.words ?? SILENT, { ...(v?.settled ? {}
       : { refusal: true, ...(v ? {} : { silent: true }) }),
     ...(by === t.asker ? {} : { by, takes: true }) }));
+  withPoints(t);
   return v?.settled === true;
 }
 
