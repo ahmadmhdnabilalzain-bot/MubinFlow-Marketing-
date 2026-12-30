@@ -15,7 +15,7 @@ const SHELVES = [
   ['talks.json'], ['app-directions-talks.json'], ['app-judging-talks.json'],
   ['brief-talks.json'], ['interaction-module-talks.json'],
   ['lettering-talks.json'], ['module-talks.json'], ['opening-talks.json'],
-  ['website-build-talks.json'], ['talks-card-1.json'], ['talks-p9.json'],
+  ['website-build-talks.json'], ['talks-card-1.json'], ['talks-p9.json'], ['talks-brief-p1.json'],
   ['docs/j1-step.talks.json'], ['docs/step-signoff-talks.json'],
   ['docs/j1-step.talks.json'], ['cache/talk-arabic-k1.json', 'object'],
   ['talks/talk-copy.json', 'one'],

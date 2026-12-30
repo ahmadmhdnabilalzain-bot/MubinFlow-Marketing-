@@ -174,9 +174,15 @@ export function signs(client, artifact, decision = 'pass', version = 1,
       openItems: decision === 'pass' ? held.map((point) => ({
         item: 'Carry on after the sign-off', owner: 'client-onboarding',
         point, due: today() }))
-        : [{ item: 'Say who is asked', owner: 'client-onboarding' }] });
+        : [{ item: 'Say who is asked', owner: 'client-onboarding',
+          change: ASKED }] });
   });
 }
+
+// a return says where, what is wrong, what it becomes, how and what stays
+const ASKED = { where: 'the whole brief', wrong: 'nobody is named to ask',
+  becomes: 'the brief says who is asked', how: 'name the person',
+  stays: 'the rest' };
 
 /** The points the run's task names as the signer's own. */
 const named = (r) => {

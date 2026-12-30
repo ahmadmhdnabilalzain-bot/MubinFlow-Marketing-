@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { approve } from './approval-run.mjs';
 import { heldRow } from './held-row.mjs';
+import { heldList } from './held-list.mjs';
 import { talkProblems, talksAt } from './talks.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { assertBriefed, fileSignedBrief } from './social-video-brief.mjs';
@@ -20,8 +21,8 @@ const briefed = (dir, id, w) => {
 /** The question, filed for the account manager, once per piece. */
 function ask(dir, order, id, why) {
   const file = path.join(dir, 'held.json');
-  const was = fs.existsSync(file)
-    ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
+  // a list that cannot be read is kept aside and told, never written over
+  const was = heldList(file, order) ?? [];
   const matter = `video-brief:${id}`;
   fs.mkdirSync(dir, { recursive: true });
   writeAtomic(file, `${JSON.stringify([...was.filter((r) =>

@@ -118,5 +118,8 @@
  "tools/lib/preview-run.mjs":
   ["if (no || !mayBuy(k.paid, k.drawn, k.talks())) break;"],
   "tools/lib/page-seen-retry.mjs": ["if (n === TRIES)"],
-  "packages/site-look/src/quiet-build.mjs": ["if (n >= TRIES)"]
+  "packages/site-look/src/quiet-build.mjs": ["if (n >= TRIES)"],
+  "packages/marketing/src/marketing/services/talk-seen.ts": [
+    "if (!got.ok || !got.record.answer) return subject;"
+  ]
 }

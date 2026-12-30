@@ -5,6 +5,7 @@
 // social-order-vet.mjs), and so does each road to a film.
 import fs from 'node:fs';
 import path from 'node:path';
+import { writeAtomic } from './atomic-write.mjs';
 import { assertApproved } from './social-script-approval.mjs';
 import { isFilm } from './social-film.mjs';
 import { scriptOf } from './social-order-script.mjs';
@@ -17,7 +18,7 @@ const fileOf = (dir, id) => path.join(dir, `${id}.video-brief.json`);
 /** Files the brief signed for the script `script` of piece `id`. */
 export function fileSignedBrief(dir, id, script, { by, date, body }) {
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(fileOf(dir, id), JSON.stringify({ envelope: {
+  writeAtomic(fileOf(dir, id), JSON.stringify({ envelope: {
     artifact: 'video-brief', status: 'signed-off',
     signOff: { by, date } }, script, body }, null, 1));
 }

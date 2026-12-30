@@ -29919,14 +29919,19 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/hand-up.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "/** The task's words. What to do stands first and is never ",
-    "cut. */"
+    "// a failed read is said, never passed off as \"nobody said ",
+    "anything\" ⏎ /** The task's words. What to do stands first ",
+    "and is never cut. */"
    ],
    "check": "code",
    "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/hand-up-unre",
+     "ad.test.ts"
+    ],
     "packages/marketing/tests/marketing/services/hand-up.test.ts"
    ]
   },
