@@ -31,3 +31,13 @@ Still red
 
 Not run
   The two suites whole again after the two mends.
+
+Second pass, after the brief-yes mends (on dad00c80d8 + 0e3621fedc)
+  packages/worker-service whole: 2171 passed, 2 skipped, of 2173
+  apps/web shard 1/2: 149 files passed; the 18 e2e files did not
+    start (a dev server left from a cut-off run held the folder);
+    run again after stopping it: 18 files, 77 tests, all passed
+  packages/marketing whole: 5186 passed, 5 failed on time limits;
+    the 3 files run alone with a longer limit: 36/36
+  packages/pilot whole: 70 passed, 1 failed (tests/par.test.ts)
+    par passes on 998bfc1ea8 and already fails on e556732e95
