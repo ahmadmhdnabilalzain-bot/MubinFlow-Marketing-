@@ -1,0 +1,1142 @@
+KEEP apps/web/scripts/add-figures.ts: test or app-look seed, run by
+  apps/web/tests/e2e/figures.test.ts:14
+KEEP apps/web/scripts/add-pieces.ts: test or app-look seed, run by
+  apps/web/tests/e2e/arabic-screens.test.ts:236
+KEEP apps/web/scripts/add-plan-chat.ts: test or app-look seed, run by
+  apps/web/tests/demo-seed.test.ts:23
+KEEP apps/web/scripts/add-returned.ts: test or app-look seed, run by
+  apps/web/scripts/app-look-worlds.ts:24 and apps/web/tests/e2e/owner.test.ts:23
+KEEP apps/web/scripts/add-rows.ts: test or app-look seed, run by
+  apps/web/tests/e2e/team-rows.test.ts:14
+KEEP apps/web/scripts/add-search-order.ts: test or app-look seed, run by
+  apps/web/tests/e2e/search.test.ts:20
+KEEP apps/web/scripts/app-look-worlds.ts: test or app-look seed, run by
+  tools/lib/app-look/read.mjs:35
+GO apps/web/scripts/arabic-screens-live-run.ts: one-off live run or demo seed;
+  no test, npm script, CI file or current guide runs it
+GO apps/web/scripts/decide-live-run.ts: one-off live run or demo seed; no test,
+  npm script, CI file or current guide runs it
+GO apps/web/scripts/decide-read.ts: one-off live run or demo seed; no test, npm
+  script, CI file or current guide runs it
+GO apps/web/scripts/deliver-search-order.ts: one-off live run or demo seed; no
+  test, npm script, CI file or current guide runs it
+GO apps/web/scripts/delivery-live-run.ts: one-off live run or demo seed; no
+  test, npm script, CI file or current guide runs it
+KEEP apps/web/scripts/figures-data.ts: test or app-look seed, run by
+  apps/web/scripts/add-figures.ts:2
+GO apps/web/scripts/handover-live-run.ts: one-off live run or demo seed; no
+  test, npm script, CI file or current guide runs it
+GO apps/web/scripts/launch-screens-world.ts: one-off live run or demo seed; no
+  test, npm script, CI file or current guide runs it
+GO apps/web/scripts/limit-store-live.ts: one-off live run or demo seed; no test,
+  npm script, CI file or current guide runs it
+GO apps/web/scripts/live-chat-desk-proof.ts: one-off live run or demo seed; no
+  test, npm script, CI file or current guide runs it
+GO apps/web/scripts/live-chat-hang.ts: one-off live run or demo seed; no test,
+  npm script, CI file or current guide runs it
+GO apps/web/scripts/live-chat-measure.ts: one-off live run or demo seed; no
+  test, npm script, CI file or current guide runs it
+GO apps/web/scripts/live-chat-offline.ts: one-off live run or demo seed; no
+  test, npm script, CI file or current guide runs it
+GO apps/web/scripts/live-chat-player.ts: one-off live run or demo seed; no test,
+  npm script, CI file or current guide runs it
+GO apps/web/scripts/live-chat-proof.ts: one-off live run or demo seed; no test,
+  npm script, CI file or current guide runs it
+GO apps/web/scripts/live-chat-walk.ts: one-off live run or demo seed; no test,
+  npm script, CI file or current guide runs it
+GO apps/web/scripts/live-security.ts: one-off live run or demo seed; no test,
+  npm script, CI file or current guide runs it
+KEEP apps/web/scripts/make-icons.ts: draws the committed app icons named at
+  apps/web/src/lib/pwa.ts:2
+GO apps/web/scripts/measure-picture-tokens.ts: one-off live run or demo seed; no
+  test, npm script, CI file or current guide runs it
+GO apps/web/scripts/notify-live-run.ts: one-off live run or demo seed; no test,
+  npm script, CI file or current guide runs it
+GO apps/web/scripts/owner-demo.ts: one-off live run or demo seed; no test, npm
+  script, CI file or current guide runs it
+GO apps/web/scripts/owner-live-run.ts: one-off live run or demo seed; no test,
+  npm script, CI file or current guide runs it
+KEEP apps/web/scripts/pay-demo-period.ts: test or app-look seed, run by
+  apps/web/scripts/add-pieces.ts:12
+GO apps/web/scripts/route-sweep.ts: one-off live run or demo seed; no test, npm
+  script, CI file or current guide runs it
+GO apps/web/scripts/scene-chat-live-run.ts: one-off live run or demo seed; no
+  test, npm script, CI file or current guide runs it
+GO apps/web/scripts/search-judge-run.ts: one-off live run or demo seed; no test,
+  npm script, CI file or current guide runs it
+GO apps/web/scripts/seed-api-demo.ts: one-off live run or demo seed; no test,
+  npm script, CI file or current guide runs it
+KEEP apps/web/scripts/seed-job-screens.ts: test or app-look seed, run by
+  apps/web/scripts/app-look-worlds.ts:26
+GO apps/web/scripts/shoot-client-job.ts: one-off live run or demo seed; no test,
+  npm script, CI file or current guide runs it
+GO apps/web/scripts/shoot-messages.ts: one-off live run or demo seed; no test,
+  npm script, CI file or current guide runs it
+GO apps/web/scripts/shoot-social-prices.ts: one-off live run or demo seed; no
+  test, npm script, CI file or current guide runs it
+GO apps/web/scripts/shoot-social.ts: one-off live run or demo seed; no test, npm
+  script, CI file or current guide runs it
+GO apps/web/scripts/shoot-tiktok-choices.ts: one-off live run or demo seed; no
+  test, npm script, CI file or current guide runs it
+GO apps/web/scripts/support-answer-run.ts: one-off live run or demo seed; no
+  test, npm script, CI file or current guide runs it
+GO apps/web/scripts/support-live-run.ts: one-off live run or demo seed; no test,
+  npm script, CI file or current guide runs it
+GO apps/web/scripts/support-live-run2.ts: one-off live run or demo seed; no
+  test, npm script, CI file or current guide runs it
+GO apps/web/scripts/support-read.ts: one-off live run or demo seed; no test, npm
+  script, CI file or current guide runs it
+GO apps/web/scripts/support-refund-draft.ts: one-off live run or demo seed; no
+  test, npm script, CI file or current guide runs it
+GO apps/web/scripts/support-seat-drafts.ts: one-off live run or demo seed; no
+  test, npm script, CI file or current guide runs it
+GO apps/web/scripts/u5-chat-run.ts: one-off live run or demo seed; no test, npm
+  script, CI file or current guide runs it
+GO apps/web/scripts/u5-guard.ts: one-off live run or demo seed; no test, npm
+  script, CI file or current guide runs it
+GO apps/web/scripts/u5-live-run.ts: one-off live run or demo seed; no test, npm
+  script, CI file or current guide runs it
+GO apps/web/scripts/u5-lock-run.ts: one-off live run or demo seed; no test, npm
+  script, CI file or current guide runs it
+GO apps/web/scripts/u5-read.ts: one-off live run or demo seed; no test, npm
+  script, CI file or current guide runs it
+GO apps/web/scripts/u5-services-run.ts: one-off live run or demo seed; no test,
+  npm script, CI file or current guide runs it
+GO apps/web/scripts/w-c7-door-run.ts: one-off live run or demo seed; no test,
+  npm script, CI file or current guide runs it
+GO apps/web/scripts/w-c8-chat-run.ts: one-off live run or demo seed; no test,
+  npm script, CI file or current guide runs it
+GO apps/web/scripts/w-c9-signed-in.ts: one-off live run or demo seed; no test,
+  npm script, CI file or current guide runs it
+GO apps/web/scripts/w-k-zip-reports-run.ts: one-off live run or demo seed; no
+  test, npm script, CI file or current guide runs it
+GO apps/web/scripts/wave1-launch-team-live.ts: one-off live run or demo seed; no
+  test, npm script, CI file or current guide runs it
+GO apps/web/scripts/wave1-screens-live.ts: one-off live run or demo seed; no
+  test, npm script, CI file or current guide runs it
+GO apps/web/src/app/client/job/[job]/backup-actions.ts: "host backup made" card;
+  no page renders HostBackup, and we connect nothing (LEDGER 4qt, 5ei)
+GO apps/web/src/components/client/copy-button.tsx: CopyButton component; nothing
+  imports it
+GO apps/web/src/components/client/host-backup.tsx: "host backup made" card; no
+  page renders HostBackup, and we connect nothing (LEDGER 4qt, 5ei)
+GO apps/web/src/components/client/launch-words.ts: words of the launch screens;
+  nothing imports it
+GO apps/web/src/lib/access-outcome.ts: outcome filter of the removed host access
+  card; only its test uses it; goes with it:
+  apps/web/tests/review-launch-outcome.test.ts
+GO apps/web/src/server/data/mine-backup.ts: "host backup made" card; no page
+  renders HostBackup, and we connect nothing (LEDGER 4qt, 5ei)
+GO apps/web/src/server/host-backup-node.ts: "host backup made" card; no page
+  renders HostBackup, and we connect nothing (LEDGER 4qt, 5ei); goes with it:
+  apps/web/tests/host-backup.test.ts (+1)
+GO apps/web/src/server/notify-hooks.ts: web copy of the notifier wiring; the
+  runner now uses the package itself
+  (packages/host-prod/src/runner-steps.ts:13); goes with it:
+  apps/web/tests/notify-hooks.test.ts
+GO apps/web/src/server/notify-port.ts: web copy of the notifier wiring; the
+  runner now uses the package itself
+  (packages/host-prod/src/runner-steps.ts:13); goes with it:
+  apps/web/tests/notify-api.test.ts (+2)
+GO apps/web/src/server/notify-run.ts: web copy of the notifier wiring; the
+  runner now uses the package itself (packages/host-prod/src/runner-steps.ts:13)
+KEEP engines/blender-image/folio.py: builds the walk-in model;
+  packages/site-runtime/src/walk-in/README.md:14
+KEEP library/shadcn/lib/utils.ts: shadcn base layer sites copy from (LEDGER
+  4ni); library/shadcn/README.md:3
+KEEP library/shadcn/ui/badge.tsx: shadcn base layer sites copy from (LEDGER
+  4ni); library/shadcn/README.md:3
+KEEP library/shadcn/ui/button.tsx: shadcn base layer sites copy from (LEDGER
+  4ni); library/shadcn/README.md:3
+KEEP library/shadcn/ui/card.tsx: shadcn base layer sites copy from (LEDGER 4ni);
+  library/shadcn/README.md:3
+KEEP library/shadcn/ui/input.tsx: shadcn base layer sites copy from (LEDGER
+  4ni); library/shadcn/README.md:3
+KEEP library/shadcn/ui/label.tsx: shadcn base layer sites copy from (LEDGER
+  4ni); library/shadcn/README.md:3
+KEEP library/shadcn/ui/separator.tsx: shadcn base layer sites copy from (LEDGER
+  4ni); library/shadcn/README.md:3
+GO packages/ad-report/src/map.ts: connector-to-DailySpend mappers; only the
+  barrel exports them, winners read raw rows; drop its export from
+  packages/ad-report/src/index.ts
+KEEP packages/client-sdk/scripts/live-run.ts: client SDK; keep-or-go is still
+  the owner's: docs/verification/clean-up-code/README.md:32
+KEEP packages/client-sdk/src/client.ts: client SDK; keep-or-go is still the
+  owner's: docs/verification/clean-up-code/README.md:32
+KEEP packages/client-sdk/src/drift.ts: client SDK; keep-or-go is still the
+  owner's: docs/verification/clean-up-code/README.md:32
+KEEP packages/client-sdk/src/http.ts: client SDK; keep-or-go is still the
+  owner's: docs/verification/clean-up-code/README.md:32
+KEEP packages/client-sdk/src/index.ts: client SDK; keep-or-go is still the
+  owner's: docs/verification/clean-up-code/README.md:32
+KEEP packages/client-sdk/src/result.ts: client SDK; keep-or-go is still the
+  owner's: docs/verification/clean-up-code/README.md:32
+KEEP packages/client-sdk/src/session.ts: client SDK; keep-or-go is still the
+  owner's: docs/verification/clean-up-code/README.md:32
+KEEP packages/client-sdk/src/store.ts: client SDK; keep-or-go is still the
+  owner's: docs/verification/clean-up-code/README.md:32
+KEEP packages/client-sdk/src/types.ts: client SDK; keep-or-go is still the
+  owner's: docs/verification/clean-up-code/README.md:32
+GO packages/connect-pinterest/src/boards.ts: Pinterest connector; no Pinterest
+  (LEDGER 5dk), Zernio publishes (4ws); only its tests import it
+GO packages/connect-pinterest/src/call.ts: Pinterest connector; no Pinterest
+  (LEDGER 5dk), Zernio publishes (4ws); only its tests import it
+GO packages/connect-pinterest/src/ctx.ts: Pinterest connector; no Pinterest
+  (LEDGER 5dk), Zernio publishes (4ws); only its tests import it; goes with it:
+  packages/connect-pinterest/tests/review-processes.test.ts
+GO packages/connect-pinterest/src/http.ts: Pinterest connector; no Pinterest
+  (LEDGER 5dk), Zernio publishes (4ws); only its tests import it
+GO packages/connect-pinterest/src/index.ts: Pinterest connector; no Pinterest
+  (LEDGER 5dk), Zernio publishes (4ws); only its tests import it; goes with it:
+  packages/connect-pinterest/tests/kit.ts (+3)
+GO packages/connect-pinterest/src/ledger.ts: Pinterest connector; no Pinterest
+  (LEDGER 5dk), Zernio publishes (4ws); only its tests import it; goes with it:
+  packages/connect-pinterest/tests/review-once.test.ts
+GO packages/connect-pinterest/src/link.ts: Pinterest connector; no Pinterest
+  (LEDGER 5dk), Zernio publishes (4ws); only its tests import it
+GO packages/connect-pinterest/src/media.ts: Pinterest connector; no Pinterest
+  (LEDGER 5dk), Zernio publishes (4ws); only its tests import it
+GO packages/connect-pinterest/src/pages.ts: Pinterest connector; no Pinterest
+  (LEDGER 5dk), Zernio publishes (4ws); only its tests import it
+GO packages/connect-pinterest/src/plan.ts: Pinterest connector; no Pinterest
+  (LEDGER 5dk), Zernio publishes (4ws); only its tests import it
+GO packages/connect-pinterest/src/publish.ts: Pinterest connector; no Pinterest
+  (LEDGER 5dk), Zernio publishes (4ws); only its tests import it
+GO packages/connect-pinterest/src/session.ts: Pinterest connector; no Pinterest
+  (LEDGER 5dk), Zernio publishes (4ws); only its tests import it
+GO packages/connect-pinterest/src/write.ts: Pinterest connector; no Pinterest
+  (LEDGER 5dk), Zernio publishes (4ws); only its tests import it
+GO packages/field-library/src/cli.ts: stored field-library CLI and writer; npm
+  "library" only, no guide runs it, host builds records live
+GO packages/field-library/src/store.ts: stored field-library CLI and writer; npm
+  "library" only, no guide runs it, host builds records live; drop its export
+  from packages/field-library/src/index.ts
+KEEP packages/fx-distort/src/maths.ts: CPU mirror the live shader test compares
+  against; packages/fx-distort/tests/browser.test.ts:8
+KEEP packages/fx-distort/src/shatter.ts: CPU mirror the live shader test
+  compares against; packages/fx-distort/tests/browser.test.ts:8
+GO packages/host-file/tests/live-job-folders.ts: one-off live run of the job
+  folders; no runner or guide starts it
+GO packages/host-prod/scripts/audit-host-run.ts: one-off live run of the runner;
+  no script, CI file or current guide starts it
+GO packages/host-prod/scripts/commerce-live.ts: one-off live run of the runner;
+  no script, CI file or current guide starts it
+KEEP packages/host-prod/scripts/host-smoke-seed.ts: seeds the host smoke run;
+  tools/lib/host-smoke-phases.mjs:51
+GO packages/host-prod/scripts/order-lease-proof.ts: one-off live run of the
+  runner; no script, CI file or current guide starts it
+KEEP packages/host-prod/scripts/scope-alert-seed.ts: seeds the no-scope run;
+  tools/scope-alert-run.mjs:79
+GO packages/host-prod/scripts/w-f2-orders-run.ts: one-off live run of the
+  runner; no script, CI file or current guide starts it
+GO packages/host-prod/scripts/w-f2-run.ts: one-off live run of the runner; no
+  script, CI file or current guide starts it
+GO packages/host-prod/scripts/w-mail-run.ts: one-off live run of the runner; no
+  script, CI file or current guide starts it
+KEEP packages/host-prod/src/settings-doc.ts: writes docs/deploy/settings.md;
+  packages/host-prod/tests/settings.test.ts:10
+UNWIRED packages/host-prod/src/study-ports.ts: profile study of the client's and
+  rivals' Instagram (LEDGER 4um); build.ts takes "study" but no host passes it:
+  call igStudyPorts in apps/web/src/server/host-prod.ts where it calls buildHost
+GO packages/image-effects/live/beat.mjs: judged live round of the effects, done;
+  no script or guide runs it; goes with it:
+  packages/image-effects/tests/round2-temp.test.ts
+GO packages/image-effects/live/image.mjs: judged live round of the effects,
+  done; no script or guide runs it
+KEEP packages/image-effects/live/rows.mjs: void-verdict rule is tested through
+  it; tools/verdict-void.test.mjs:31
+GO packages/image-effects/live/run.mjs: judged live round of the effects, done;
+  no script or guide runs it
+GO packages/image-effects/live/sources-map.mjs: judged live round of the
+  effects, done; no script or guide runs it
+GO packages/image-effects/live/sources.mjs: judged live round of the effects,
+  done; no script or guide runs it; goes with it:
+  packages/image-effects/tests/round2-spend.test.ts
+KEEP packages/image-effects/scripts/gen-font.py: writes the glyph table of
+  packages/image-effects/src/font.ts:3
+KEEP packages/image-effects/scripts/gen-looks.mjs: writes src/looks.json; npm
+  "looks", packages/image-effects/tests/looks.test.ts:36
+GO packages/image-effects/src/check.ts: self-check / test picture; only the
+  barrel exports it, no program calls it; drop its export from
+  packages/image-effects/src/index.ts
+GO packages/image-effects/src/sample.ts: self-check / test picture; only the
+  barrel exports it, no program calls it; drop its export from
+  packages/image-effects/src/index.ts
+GO packages/image-score/py/aesthetic.py: picture screening and scorers; no
+  program imports the package, only its tests (and the check.yml step that pays
+  for them)
+GO packages/image-score/py/score.py: picture screening and scorers; no program
+  imports the package, only its tests (and the check.yml step that pays for
+  them)
+GO packages/image-score/py/scorers.py: picture screening and scorers; no program
+  imports the package, only its tests (and the check.yml step that pays for
+  them)
+GO packages/image-score/src/index.ts: picture screening and scorers; no program
+  imports the package, only its tests (and the check.yml step that pays for
+  them); goes with it: packages/image-score/tests/aesthetic.test.ts (+1)
+GO packages/image-score/src/run.ts: picture screening and scorers; no program
+  imports the package, only its tests (and the check.yml step that pays for
+  them); goes with it: packages/image-score/tests/limit.test.ts
+GO packages/image-score/src/screen.ts: picture screening and scorers; no program
+  imports the package, only its tests (and the check.yml step that pays for
+  them)
+KEEP packages/package-plan/src/check.ts: sold package mix and beats;
+  packages/package-plan/src/index.ts:3
+KEEP packages/package-plan/src/index.ts: sold package mix and beats;
+  packages/social-chain/src/findings.ts:5
+KEEP packages/package-plan/src/mix.ts: sold package mix and beats;
+  packages/package-plan/src/index.ts:2
+KEEP packages/package-plan/src/plan.ts: sold package mix and beats;
+  packages/package-plan/src/index.ts:4
+KEEP packages/package-plan/src/refused.ts: sold package mix and beats;
+  packages/package-plan/src/plan.ts:2
+KEEP packages/package-plan/src/types.ts: sold package mix and beats;
+  packages/package-plan/src/check.ts:1
+GO packages/piece-post/src/adapters.ts: old post step; replaced by
+  packages/worker-service/src/approved-posts.ts, nothing imports the package
+GO packages/piece-post/src/confirm.ts: old post step; replaced by
+  packages/worker-service/src/approved-posts.ts, nothing imports the package
+GO packages/piece-post/src/fingerprint.ts: old post step; replaced by
+  packages/worker-service/src/approved-posts.ts, nothing imports the package
+GO packages/piece-post/src/gulf.ts: old post step; replaced by
+  packages/worker-service/src/approved-posts.ts, nothing imports the package
+GO packages/piece-post/src/index.ts: old post step; replaced by
+  packages/worker-service/src/approved-posts.ts, nothing imports the package;
+  goes with it: packages/piece-post/tests/audit-periods.test.ts (+4)
+GO packages/piece-post/src/period.ts: old post step; replaced by
+  packages/worker-service/src/approved-posts.ts, nothing imports the package;
+  goes with it: packages/piece-post/tests/spread.test.ts
+GO packages/piece-post/src/post.ts: old post step; replaced by
+  packages/worker-service/src/approved-posts.ts, nothing imports the package
+GO packages/piece-post/src/types.ts: old post step; replaced by
+  packages/worker-service/src/approved-posts.ts, nothing imports the package;
+  goes with it: packages/piece-post/tests/tags.test.ts
+GO packages/piece-post/src/words.ts: old post step; replaced by
+  packages/worker-service/src/approved-posts.ts, nothing imports the package;
+  goes with it: packages/piece-post/tests/post.test.ts (+1)
+KEEP packages/rival-find/src/find.ts: rival search of the social order;
+  packages/rival-find/src/index.ts:1
+KEEP packages/rival-find/src/index.ts: rival search of the social order;
+  packages/social-chain/src/brief.ts:3
+KEEP packages/rival-find/src/instagram.ts: rival search of the social order;
+  packages/rival-find/src/find.ts:2
+KEEP packages/rival-find/src/niche.ts: rival search of the social order;
+  packages/rival-find/src/find.ts:3
+KEEP packages/rival-find/src/queries.ts: rival search of the social order;
+  packages/rival-find/src/find.ts:1
+KEEP packages/rival-find/src/uae.ts: rival search of the social order;
+  packages/rival-find/src/find.ts:4
+GO packages/scene-sequence/live/run-4k120.ts: one-off 4K 120 fps proof
+GO packages/site-booking/live/run.ts: one-off booking live run
+KEEP packages/site-booking/src/recorded.ts: recorded calendar the booking tests
+  and live proof stand on; packages/site-booking/tests/kit.ts:2
+GO packages/site-deploy/proof/local.mjs: one-off local proof of the form server
+  or switch; no program, test or current guide runs it
+GO packages/site-deploy/proof/mail-standin.mjs: one-off local proof of the form
+  server or switch; no program, test or current guide runs it
+GO packages/site-deploy/proof/site-inbox.mjs: one-off local proof of the form
+  server or switch; no program, test or current guide runs it
+GO packages/site-deploy/proof/site-worker.mjs: one-off local proof of the form
+  server or switch; no program, test or current guide runs it
+GO packages/site-deploy/scripts/apache-proof.ts: one-off local proof of the form
+  server or switch; no program, test or current guide runs it
+KEEP packages/site-deploy/scripts/deploy-form.mjs: form deploy of the parked
+  publishing; packages/site-deploy/tests/deploy-script.test.ts:8
+GO packages/site-deploy/scripts/plant-faults.mjs: one-off local proof of the
+  form server or switch; no program, test or current guide runs it
+KEEP packages/site-deploy/src/adapters/cloudflare-site.ts: part of publishing a
+  client site, parked until the owner's word; HANDOVER.md:151
+KEEP packages/site-deploy/src/cloudflare-dns.ts: part of publishing a client
+  site, parked until the owner's word; HANDOVER.md:151
+KEEP packages/site-deploy/src/dns-access.ts: part of publishing a client site,
+  parked until the owner's word; HANDOVER.md:151
+KEEP packages/site-deploy/src/dns.ts: part of publishing a client site, parked
+  until the owner's word; HANDOVER.md:151
+KEEP packages/site-deploy/src/form.ts: part of publishing a client site, parked
+  until the owner's word; HANDOVER.md:151
+KEEP packages/site-deploy/src/godaddy-dns.ts: part of publishing a client site,
+  parked until the owner's word; HANDOVER.md:151
+KEEP packages/site-deploy/src/handover.ts: part of publishing a client site,
+  parked until the owner's word; HANDOVER.md:151
+KEEP packages/site-deploy/src/launch/access.ts: part of publishing a client
+  site, parked until the owner's word; HANDOVER.md:151
+KEEP packages/site-deploy/src/launch/host-check.ts: part of publishing a client
+  site, parked until the owner's word; HANDOVER.md:151
+KEEP packages/site-deploy/src/request.ts: part of publishing a client site,
+  parked until the owner's word; HANDOVER.md:151
+KEEP packages/site-deploy/src/site-count.ts: part of publishing a client site,
+  parked until the owner's word; HANDOVER.md:151
+GO packages/site-editor/live/run.ts: one-off live run of the editor
+GO packages/site-editor/src/index.ts: barrel of the site editor; nothing imports
+  the package
+KEEP packages/site-look/src/audit-findings.ts: part of the kept audit-run;
+  packages/site-look/src/audit-run.ts:8
+KEEP packages/site-look/src/audit-llms.ts: no program calls it, but a standard
+  names it as the evidence: docs/standards/skill-matrix-seo-specialist.md:328
+KEEP packages/site-look/src/audit-run.ts: no program calls it, but a standard
+  names it as the evidence: docs/standards/skill-matrix-copywriter.md:199
+KEEP packages/site-look/src/browse.ts: no program calls it, but a standard names
+  it as the evidence: docs/standards/skill-matrix-seo-specialist.md:343
+KEEP packages/site-look/src/tags-consent.ts: part of the kept tags-inspect;
+  packages/site-look/src/tags-inspect.ts:16
+KEEP packages/site-look/src/tags-inspect.ts: no program calls it, but a standard
+  names it as the evidence: docs/standards/skill-matrix-cro-specialist.md:167
+KEEP packages/site-look/src/tags-report.ts: part of the kept tags-inspect;
+  packages/site-look/src/tags-inspect.ts:18
+KEEP packages/site-look/src/tags-rules.ts: no program calls it, but a standard
+  names it as the evidence: docs/standards/skill-matrix-web.md:547
+GO packages/site-look/src/vitals.ts: page-visit web vitals; replaced by the
+  Lighthouse run in tools/lib/site-vitals.mjs, only the barrel and lab use it;
+  goes with it: packages/site-look/tests/vitals.test.ts; drop its export from
+  packages/site-look/src/index.ts
+KEEP packages/site-runtime/demo/consent.ts: demo page of the browser test;
+  packages/site-runtime/scripts/build-demo.ts:11
+KEEP packages/site-runtime/demo/interact.ts: demo page of the browser test;
+  packages/site-runtime/scripts/build-demo.ts:10
+KEEP packages/site-runtime/demo/scenes.ts: demo page of the browser test;
+  packages/site-runtime/scripts/build-demo.ts:9
+KEEP packages/site-runtime/demo/scroll.ts: demo page of the browser test;
+  packages/site-runtime/scripts/build-demo.ts:34
+KEEP packages/site-runtime/demo/shaders-main.ts: shader demo, npm
+  "build:shaders"; packages/site-runtime/scripts/build-shader-demo.ts:30
+KEEP packages/site-runtime/relay/node-server.mjs: self-hosted relay of live
+  cursors; tools/live/web-presence/prove.mjs:14
+KEEP packages/site-runtime/relay/presence-relay.mjs: built into client pages or
+  its proof; imported by packages/site-runtime/relay/node-server.mjs:10
+KEEP packages/site-runtime/scripts/build-demo.ts: test, demo or harness support
+  of kept blocks; packages/site-runtime/tests/browser.test.ts:192
+KEEP packages/site-runtime/scripts/build-shader-demo.ts: built into client pages
+  or its proof; imported by tools/live/frame-rate/pages.mjs:13
+KEEP packages/site-runtime/scripts/build-walk-in.ts: builds the filed walk-in
+  module (org/own-modules.json); packages/site-runtime/src/walk-in/README.md:11
+KEEP packages/site-runtime/scripts/consent-page.ts: test, demo or harness
+  support of kept blocks; packages/site-runtime/scripts/build-demo.ts:11
+KEEP packages/site-runtime/scripts/demo-pages.ts: test, demo or harness support
+  of kept blocks; packages/site-runtime/scripts/build-demo.ts:8
+KEEP packages/site-runtime/scripts/demo-scenes.ts: test, demo or harness support
+  of kept blocks; packages/site-runtime/scripts/build-demo.ts:9
+KEEP packages/site-runtime/scripts/gallery-fx-entry.ts: page script of the
+  gallery browser test; packages/site-runtime/scripts/gallery-fx-site.ts:9
+KEEP packages/site-runtime/scripts/gallery-fx-site.ts: test, demo or harness
+  support of kept blocks;
+  packages/site-runtime/src/fx/gallery-fx/gallery-fx.browser.test.ts:6
+KEEP packages/site-runtime/scripts/interact-page.ts: test, demo or harness
+  support of kept blocks; packages/site-runtime/scripts/build-demo.ts:10
+KEEP packages/site-runtime/scripts/make-clip-glb.ts: test, demo or harness
+  support of kept blocks;
+  packages/site-runtime/tests/web-b-clip.browser.test.ts:8
+KEEP packages/site-runtime/scripts/make-explode-glb.ts: test, demo or harness
+  support of kept blocks;
+  packages/site-runtime/tests/web-b-explode-hover.browser.test.ts:8
+KEEP packages/site-runtime/scripts/make-glb.ts: test, demo or harness support of
+  kept blocks; packages/site-runtime/tests/units.test.ts:12
+KEEP packages/site-runtime/scripts/make-phone-glb.ts: test, demo or harness
+  support of kept blocks;
+  packages/site-runtime/tests/web-b-screen.browser.test.ts:10
+KEEP packages/site-runtime/scripts/make-shatter-glb.ts: test, demo or harness
+  support of kept blocks;
+  packages/site-runtime/tests/web-b-shatter.browser.test.ts:8
+GO packages/site-runtime/scripts/proof-audit-live.ts: one-off proof run that
+  prints or files numbers; no script, CI file or guide runs it
+GO packages/site-runtime/scripts/proof-capc-gallery-fx.ts: one-off proof run
+  that prints or files numbers; no script, CI file or guide runs it
+GO packages/site-runtime/scripts/proof-capc-text-gl.ts: one-off proof run that
+  prints or files numbers; no script, CI file or guide runs it
+GO packages/site-runtime/scripts/proof-web-b-ar.ts: one-off proof run that
+  prints or files numbers; no script, CI file or guide runs it
+GO packages/site-runtime/scripts/proof-web-b-audio.ts: one-off proof run that
+  prints or files numbers; no script, CI file or guide runs it
+GO packages/site-runtime/scripts/proof-web-b-hls.ts: one-off proof run that
+  prints or files numbers; no script, CI file or guide runs it
+GO packages/site-runtime/scripts/proof-web-b-keys.ts: one-off proof run that
+  prints or files numbers; no script, CI file or guide runs it
+GO packages/site-runtime/scripts/proof-web-b-ktx2.ts: one-off proof run that
+  prints or files numbers; no script, CI file or guide runs it
+GO packages/site-runtime/scripts/proof-web-b-loader.ts: one-off proof run that
+  prints or files numbers; no script, CI file or guide runs it
+GO packages/site-runtime/scripts/proof-web-b-msdf.ts: one-off proof run that
+  prints or files numbers; no script, CI file or guide runs it
+GO packages/site-runtime/scripts/proof-web-b-portal.ts: one-off proof run that
+  prints or files numbers; no script, CI file or guide runs it
+GO packages/site-runtime/scripts/proof-web-b-screen.ts: one-off proof run that
+  prints or files numbers; no script, CI file or guide runs it
+GO packages/site-runtime/scripts/proof-web-b-strands.ts: one-off proof run that
+  prints or files numbers; no script, CI file or guide runs it
+KEEP packages/site-runtime/src/colour-ramp.ts: shared part an own module may
+  import ("./src/..."); tools/lib/own-module.mjs:27
+KEEP packages/site-runtime/src/consent/banner.ts: built into client pages or its
+  proof; imported by packages/site-runtime/src/consent/index.ts:9
+KEEP packages/site-runtime/src/consent/focus.ts: built into client pages or its
+  proof; imported by packages/site-runtime/src/consent/banner.ts:8
+KEEP packages/site-runtime/src/consent/texts.ts: built into client pages or its
+  proof; imported by packages/site-runtime/src/consent/index.ts:10
+KEEP packages/site-runtime/src/fx/bg-liquid/ferro.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/fx/bg-liquid/index.ts:9
+KEEP packages/site-runtime/src/fx/bg-liquid/gl.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/fx/bg-liquid/index.ts:10
+KEEP packages/site-runtime/src/fx/bg-liquid/index.ts: built into client pages or
+  its proof; imported by tools/lib/web-runtime/fx/backgrounds.ts:4
+KEEP packages/site-runtime/src/fx/bg-liquid/live.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/fx/bg-liquid/index.ts:11
+KEEP packages/site-runtime/src/fx/bg-liquid/metaballs.ts: built into client
+  pages or its proof; imported by
+  packages/site-runtime/src/fx/bg-liquid/index.ts:12
+KEEP packages/site-runtime/src/fx/bg-liquid/metal-paint.ts: built into client
+  pages or its proof; imported by
+  packages/site-runtime/src/fx/bg-liquid/index.ts:13
+KEEP packages/site-runtime/src/fx/bg-liquid/poster.ts: built into client pages
+  or its proof; imported by packages/site-runtime/src/fx/bg-liquid/index.ts:15
+KEEP packages/site-runtime/src/fx/bg-liquid/sim.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/fx/bg-liquid/ferro.ts:5
+KEEP packages/site-runtime/src/fx/bg-retro/common.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/fx/bg-retro/index.ts:14
+KEEP packages/site-runtime/src/fx/bg-retro/crt.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/fx/bg-retro/index.ts:15
+KEEP packages/site-runtime/src/fx/bg-retro/dither.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/fx/bg-retro/index.ts:16
+KEEP packages/site-runtime/src/fx/bg-retro/gl.ts: built into client pages or its
+  proof; imported by packages/site-runtime/src/fx/bg-retro/index.ts:18
+KEEP packages/site-runtime/src/fx/bg-retro/glyphs.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/fx/bg-retro/index.ts:17
+KEEP packages/site-runtime/src/fx/bg-retro/index.ts: built into client pages or
+  its proof; imported by tools/lib/web-runtime/fx/backgrounds.ts:5
+KEEP packages/site-runtime/src/fx/bg-retro/radar.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/fx/bg-retro/index.ts:19
+KEEP packages/site-runtime/src/fx/cursor-image/burn-mask.ts: built into client
+  pages or its proof; imported by
+  packages/site-runtime/src/fx/cursor-image/index.ts:15
+KEEP packages/site-runtime/src/fx/cursor-image/burn-through.ts: built into
+  client pages or its proof; imported by
+  packages/site-runtime/src/fx/cursor-image/index.ts:18
+KEEP packages/site-runtime/src/fx/cursor-image/client-images.ts: built into
+  client pages or its proof; imported by
+  packages/site-runtime/src/fx/cursor-image/burn-through.ts:10
+KEEP packages/site-runtime/src/fx/cursor-image/image-trail.ts: built into client
+  pages or its proof; imported by
+  packages/site-runtime/src/fx/cursor-image/index.ts:11
+KEEP packages/site-runtime/src/fx/cursor-image/index.ts: built into client pages
+  or its proof; imported by tools/lib/web-runtime/fx/cursor.ts:3
+KEEP packages/site-runtime/src/fx/cursor-image/pool.ts: built into client pages
+  or its proof; imported by
+  packages/site-runtime/src/fx/cursor-image/image-trail.ts:10
+KEEP packages/site-runtime/src/fx/cursor-image/veil.ts: built into client pages
+  or its proof; imported by
+  packages/site-runtime/src/fx/cursor-image/burn-through.ts:11
+KEEP packages/site-runtime/src/fx/electric/bolt.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/fx/electric/index.ts:8
+KEEP packages/site-runtime/src/fx/electric/border.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/fx/electric/index.ts:9
+KEEP packages/site-runtime/src/fx/electric/draw.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/fx/electric/index.ts:11
+KEEP packages/site-runtime/src/fx/electric/flash.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/fx/electric/index.ts:12
+KEEP packages/site-runtime/src/fx/electric/index.ts: built into client pages or
+  its proof; imported by tools/lib/web-runtime/fx/electric.ts:2
+KEEP packages/site-runtime/src/fx/electric/outline.ts: built into client pages
+  or its proof; imported by packages/site-runtime/src/fx/electric/border.ts:3
+KEEP packages/site-runtime/src/fx/gallery-fx/expand.ts: built into client pages
+  or its proof; imported by packages/site-runtime/src/fx/gallery-fx/index.ts:5
+KEEP packages/site-runtime/src/fx/gallery-fx/index.ts: built into client pages
+  or its proof; imported by tools/lib/web-runtime/fx/gallery.ts:3
+KEEP packages/site-runtime/src/fx/gallery-fx/masonry.ts: built into client pages
+  or its proof; imported by packages/site-runtime/src/fx/gallery-fx/index.ts:6
+KEEP packages/site-runtime/src/fx/gallery-fx/panels.ts: built into client pages
+  or its proof; imported by packages/site-runtime/src/fx/gallery-fx/index.ts:7
+KEEP packages/site-runtime/src/fx/gallery-fx/reserve.ts: built into client pages
+  or its proof; imported by packages/site-runtime/src/fx/gallery-fx/expand.ts:6
+KEEP packages/site-runtime/src/fx/globe/arcs.ts: built into client pages or its
+  proof; imported by packages/site-runtime/src/fx/globe/index.ts:6
+KEEP packages/site-runtime/src/fx/globe/dots.ts: built into client pages or its
+  proof; imported by packages/site-runtime/src/fx/globe/index.ts:10
+KEEP packages/site-runtime/src/fx/globe/geo.ts: built into client pages or its
+  proof; imported by packages/site-runtime/src/fx/globe/arcs.ts:4
+KEEP packages/site-runtime/src/fx/globe/globe.ts: built into client pages or its
+  proof; imported by packages/site-runtime/src/fx/globe/index.ts:14
+KEEP packages/site-runtime/src/fx/globe/index.ts: built into client pages or its
+  proof; imported by tools/lib/web-runtime/fx/globe.ts:2
+KEEP packages/site-runtime/src/fx/globe/labels.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/fx/globe/paint.ts:7
+KEEP packages/site-runtime/src/fx/globe/paint.ts: built into client pages or its
+  proof; imported by packages/site-runtime/src/fx/globe/globe.ts:11
+KEEP packages/site-runtime/src/fx/globe/uae-map.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/fx/globe/globe.ts:10
+KEEP packages/site-runtime/src/fx/globe/view.ts: built into client pages or its
+  proof; imported by packages/site-runtime/src/fx/globe/globe.ts:12
+KEEP packages/site-runtime/src/fx/glow-surfaces/border-beam.ts: built into
+  client pages or its proof; imported by
+  packages/site-runtime/src/fx/glow-surfaces/index.ts:6
+KEEP packages/site-runtime/src/fx/glow-surfaces/contrast.ts: built into client
+  pages or its proof; imported by
+  packages/site-runtime/src/fx/glow-surfaces/index.ts:4
+KEEP packages/site-runtime/src/fx/glow-surfaces/css.ts: built into client pages
+  or its proof; imported by
+  packages/site-runtime/src/fx/glow-surfaces/index.ts:8
+KEEP packages/site-runtime/src/fx/glow-surfaces/glare.ts: built into client
+  pages or its proof; imported by
+  packages/site-runtime/src/fx/glow-surfaces/index.ts:7
+KEEP packages/site-runtime/src/fx/glow-surfaces/index.ts: built into client
+  pages or its proof; imported by tools/lib/web-runtime/fx/glow.ts:3
+KEEP packages/site-runtime/src/fx/glow-surfaces/spotlight.ts: built into client
+  pages or its proof; imported by
+  packages/site-runtime/src/fx/glow-surfaces/border-beam.ts:8
+KEEP packages/site-runtime/src/fx/lanyard/badge.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/fx/lanyard/index.ts:12
+KEEP packages/site-runtime/src/fx/lanyard/index.ts: built into client pages or
+  its proof; imported by tools/lib/web-runtime/fx/lanyard.ts:5
+KEEP packages/site-runtime/src/fx/lanyard/wire.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/fx/lanyard/index.ts:13
+KEEP packages/site-runtime/src/fx/live-cursors/index.ts: built into client pages
+  or its proof; imported by tools/lib/web-runtime/fx/presence.ts:4
+KEEP packages/site-runtime/src/fx/live-cursors/mount.ts: built into client pages
+  or its proof; imported by
+  packages/site-runtime/src/fx/live-cursors/index.ts:13
+KEEP packages/site-runtime/src/fx/live-cursors/peers.ts: built into client pages
+  or its proof; imported by
+  packages/site-runtime/src/fx/live-cursors/index.ts:10
+KEEP packages/site-runtime/src/fx/live-cursors/protocol.ts: built into client
+  pages or its proof; imported by
+  packages/site-runtime/src/fx/live-cursors/index.ts:7
+KEEP packages/site-runtime/src/fx/live-cursors/talk.ts: built into client pages
+  or its proof; imported by
+  packages/site-runtime/src/fx/live-cursors/mount.ts:14
+KEEP packages/site-runtime/src/fx/micro-tactile/confetti.ts: built into client
+  pages or its proof; imported by
+  packages/site-runtime/src/fx/micro-tactile/index.ts:11
+KEEP packages/site-runtime/src/fx/micro-tactile/copy.ts: built into client pages
+  or its proof; imported by
+  packages/site-runtime/src/fx/micro-tactile/index.ts:5
+KEEP packages/site-runtime/src/fx/micro-tactile/hold.ts: built into client pages
+  or its proof; imported by
+  packages/site-runtime/src/fx/micro-tactile/index.ts:7
+KEEP packages/site-runtime/src/fx/micro-tactile/index.ts: built into client
+  pages or its proof; imported by tools/lib/web-runtime/fx/micro.ts:8
+KEEP packages/site-runtime/src/fx/micro-tactile/live.ts: built into client pages
+  or its proof; imported by
+  packages/site-runtime/src/fx/micro-tactile/hold.ts:10
+KEEP packages/site-runtime/src/fx/micro-tactile/scrub.ts: built into client
+  pages or its proof; imported by
+  packages/site-runtime/src/fx/micro-tactile/index.ts:10
+KEEP packages/site-runtime/src/fx/micro-tactile/slide.ts: built into client
+  pages or its proof; imported by
+  packages/site-runtime/src/fx/micro-tactile/index.ts:8
+KEEP packages/site-runtime/src/fx/micro-tactile/squish.ts: built into client
+  pages or its proof; imported by
+  packages/site-runtime/src/fx/micro-tactile/index.ts:9
+KEEP packages/site-runtime/src/fx/micro-tactile/style.ts: built into client
+  pages or its proof; imported by
+  packages/site-runtime/src/fx/micro-tactile/hold.ts:11
+KEEP packages/site-runtime/src/fx/nav-fx/common.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/fx/nav-fx/index.ts:13
+KEEP packages/site-runtime/src/fx/nav-fx/dock.ts: built into client pages or its
+  proof; imported by packages/site-runtime/src/fx/nav-fx/index.ts:4
+KEEP packages/site-runtime/src/fx/nav-fx/flowing.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/fx/nav-fx/index.ts:12
+KEEP packages/site-runtime/src/fx/nav-fx/gooey.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/fx/nav-fx/index.ts:8
+KEEP packages/site-runtime/src/fx/nav-fx/index.ts: built into client pages or
+  its proof; imported by tools/lib/web-runtime/fx/nav.ts:3
+KEEP packages/site-runtime/src/fx/paper-fx/events.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/fx/paper-fx/index.ts:6
+KEEP packages/site-runtime/src/fx/paper-fx/flap.ts: built into client pages or
+  its proof; imported by tools/lib/web-runtime/fx/cursor-piece.ts:8
+KEEP packages/site-runtime/src/fx/paper-fx/flip.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/fx/paper-fx/index.ts:10
+KEEP packages/site-runtime/src/fx/paper-fx/geometry.ts: built into client pages
+  or its proof; imported by packages/site-runtime/src/fx/paper-fx/flip.ts:7
+KEEP packages/site-runtime/src/fx/paper-fx/index.ts: built into client pages or
+  its proof; imported by tools/lib/web-runtime/fx/paper.ts:4
+KEEP packages/site-runtime/src/fx/paper-fx/lab-entry.ts: page of the paper
+  browser test;
+  packages/site-runtime/src/fx/paper-fx/paper-fx.browser.test.ts:28
+KEEP packages/site-runtime/src/fx/paper-fx/peel.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/fx/paper-fx/index.ts:7
+KEEP packages/site-runtime/src/fx/paper-fx/tear.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/fx/paper-fx/index.ts:9
+KEEP packages/site-runtime/src/fx/path-scrub/block.ts: built into client pages
+  or its proof; imported by packages/site-runtime/src/fx/path-scrub/index.ts:47
+KEEP packages/site-runtime/src/fx/path-scrub/draw.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/fx/path-scrub/index.ts:6
+KEEP packages/site-runtime/src/fx/path-scrub/drive.ts: built into client pages
+  or its proof; imported by packages/site-runtime/src/fx/path-scrub/draw.ts:3
+KEEP packages/site-runtime/src/fx/path-scrub/follow.ts: built into client pages
+  or its proof; imported by packages/site-runtime/src/fx/path-scrub/index.ts:7
+KEEP packages/site-runtime/src/fx/path-scrub/index.ts: built into client pages
+  or its proof; imported by tools/lib/web-runtime/fx/pathscrub.ts:4
+KEEP packages/site-runtime/src/fx/path-scrub/page-entry.ts: entry of the beam
+  browser test; packages/site-runtime/src/fx/path-scrub/beam.browser.test.ts:12
+KEEP packages/site-runtime/src/fx/path-scrub/spec.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/fx/path-scrub/block.ts:7
+KEEP packages/site-runtime/src/fx/review-capc-ui/entry.ts: test, demo or harness
+  support of kept blocks;
+  packages/site-runtime/src/fx/review-capc-ui/helper.ts:16
+KEEP packages/site-runtime/src/fx/review-capc-ui/helper.ts: test, demo or
+  harness support of kept blocks;
+  packages/site-runtime/src/fx/review-capc-ui/cam-cursor.browser.test.ts:2
+KEEP packages/site-runtime/src/fx/site-utils/hide.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/fx/site-utils/index.ts:3
+KEEP packages/site-runtime/src/fx/site-utils/index.ts: built into client pages
+  or its proof; imported by tools/lib/web-runtime/fx/utils.ts:7
+KEEP packages/site-runtime/src/fx/site-utils/keys.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/fx/site-utils/index.ts:7
+KEEP packages/site-runtime/src/fx/site-utils/page-entry.ts: test, demo or
+  harness support of kept blocks;
+  packages/site-runtime/src/fx/site-utils/site-utils.browser.test.ts:21
+KEEP packages/site-runtime/src/fx/site-utils/progress.ts: built into client
+  pages or its proof; imported by
+  packages/site-runtime/src/fx/site-utils/index.ts:2
+KEEP packages/site-runtime/src/fx/site-utils/share.ts: built into client pages
+  or its proof; imported by packages/site-runtime/src/fx/site-utils/index.ts:5
+KEEP packages/site-runtime/src/fx/site-utils/squircle.ts: built into client
+  pages or its proof; imported by
+  packages/site-runtime/src/fx/site-utils/index.ts:10
+KEEP packages/site-runtime/src/fx/text-cycle/clock.ts: built into client pages
+  or its proof; imported by
+  packages/site-runtime/src/fx/text-cycle/fake-clock.ts:2
+KEEP packages/site-runtime/src/fx/text-cycle/index.ts: built into client pages
+  or its proof; imported by tools/lib/web-runtime/fx/text.ts:2
+KEEP packages/site-runtime/src/fx/text-cycle/scramble.ts: built into client
+  pages or its proof; imported by
+  packages/site-runtime/src/fx/text-cycle/index.ts:6
+KEEP packages/site-runtime/src/fx/text-cycle/typewriter.ts: built into client
+  pages or its proof; imported by
+  packages/site-runtime/src/fx/text-cycle/index.ts:10
+KEEP packages/site-runtime/src/fx/text-cycle/units.ts: built into client pages
+  or its proof; imported by packages/site-runtime/src/fx/text-cycle/index.ts:15
+KEEP packages/site-runtime/src/fx/text-gl/ascii.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/fx/text-gl/index.ts:10
+KEEP packages/site-runtime/src/fx/text-gl/assemble.ts: built into client pages
+  or its proof; imported by packages/site-runtime/src/fx/text-gl/index.ts:12
+KEEP packages/site-runtime/src/fx/text-gl/index.ts: built into client pages or
+  its proof; imported by tools/lib/web-runtime/fx/text.ts:3
+KEEP packages/site-runtime/src/fx/text-gl/rasterise.ts: built into client pages
+  or its proof; imported by packages/site-runtime/src/fx/text-gl/index.ts:13
+KEEP packages/site-runtime/src/fx/text-gl/warp.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/fx/text-gl/index.ts:14
+KEEP packages/site-runtime/src/fx/text-glyph/glyph-entry.ts: test, demo or
+  harness support of kept blocks;
+  packages/site-runtime/src/fx/text-glyph/glyph.test.ts:19
+KEEP packages/site-runtime/src/fx/text-glyph/index.ts: built into client pages
+  or its proof; imported by tools/lib/web-runtime/fx/glyph.ts:2
+KEEP packages/site-runtime/src/fx/text-glyph/mount.ts: built into client pages
+  or its proof; imported by packages/site-runtime/src/fx/text-glyph/index.ts:6
+KEEP packages/site-runtime/src/fx/text-glyph/outline-fill.ts: built into client
+  pages or its proof; imported by
+  packages/site-runtime/src/fx/text-glyph/index.ts:5
+KEEP packages/site-runtime/src/fx/text-glyph/plan.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/fx/text-glyph/index.ts:3
+KEEP packages/site-runtime/src/fx/text-glyph/split.ts: built into client pages
+  or its proof; imported by packages/site-runtime/src/fx/text-glyph/index.ts:4
+KEEP packages/site-runtime/src/fx/text-marks/contrast.ts: built into client
+  pages or its proof; imported by
+  packages/site-runtime/src/fx/text-marks/index.ts:7
+KEEP packages/site-runtime/src/fx/text-marks/focus.ts: built into client pages
+  or its proof; imported by packages/site-runtime/src/fx/text-marks/index.ts:4
+KEEP packages/site-runtime/src/fx/text-marks/harness.ts: test, demo or harness
+  support of kept blocks;
+  packages/site-runtime/src/fx/text-marks/marks.test.ts:3
+KEEP packages/site-runtime/src/fx/text-marks/index.ts: built into client pages
+  or its proof; imported by tools/lib/web-runtime/fx/text.ts:4
+KEEP packages/site-runtime/src/fx/text-marks/lines.ts: built into client pages
+  or its proof; imported by packages/site-runtime/src/fx/text-marks/index.ts:5
+KEEP packages/site-runtime/src/fx/text-marks/marks.ts: built into client pages
+  or its proof; imported by packages/site-runtime/src/fx/text-marks/focus.ts:6
+KEEP packages/site-runtime/src/fx/text-swap/browser-entry.ts: test, demo or
+  harness support of kept blocks;
+  packages/site-runtime/src/fx/text-swap/text-swap.browser.test.ts:15
+KEEP packages/site-runtime/src/fx/text-swap/clock.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/fx/text-swap/index.ts:2
+KEEP packages/site-runtime/src/fx/text-swap/flap.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/fx/text-swap/index.ts:11
+KEEP packages/site-runtime/src/fx/text-swap/index.ts: built into client pages or
+  its proof; imported by tools/lib/web-runtime/fx/text.ts:5
+KEEP packages/site-runtime/src/fx/text-swap/live.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/fx/text-swap/flap.ts:8
+KEEP packages/site-runtime/src/fx/text-swap/rotate.ts: built into client pages
+  or its proof; imported by packages/site-runtime/src/fx/text-swap/index.ts:6
+KEEP packages/site-runtime/src/fx/text-swap/style.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/fx/text-swap/flap.ts:9
+KEEP packages/site-runtime/src/fx/webcam-grid/consent.ts: built into client
+  pages or its proof; imported by
+  packages/site-runtime/src/fx/webcam-grid/index.ts:10
+KEEP packages/site-runtime/src/fx/webcam-grid/css.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/fx/webcam-grid/index.ts:17
+KEEP packages/site-runtime/src/fx/webcam-grid/grid.ts: built into client pages
+  or its proof; imported by packages/site-runtime/src/fx/webcam-grid/index.ts:14
+KEEP packages/site-runtime/src/fx/webcam-grid/index.ts: built into client pages
+  or its proof; imported by tools/lib/web-runtime/fx/webcam.ts:4
+KEEP packages/site-runtime/src/fx/webcam-grid/page-entry.ts: test, demo or
+  harness support of kept blocks;
+  packages/site-runtime/src/fx/webcam-grid/index.browser.test.ts:59
+KEEP packages/site-runtime/src/fx/webcam-grid/still.ts: built into client pages
+  or its proof; imported by packages/site-runtime/src/fx/webcam-grid/index.ts:15
+KEEP packages/site-runtime/src/fx/webcam-grid/texts.ts: built into client pages
+  or its proof; imported by packages/site-runtime/src/fx/webcam-grid/index.ts:16
+KEEP packages/site-runtime/src/held.ts: built into client pages or its proof;
+  imported by tools/lib/web-runtime/scroll.ts:7
+KEEP packages/site-runtime/src/interact/budget.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/fx/bg-retro/index.ts:8
+KEEP packages/site-runtime/src/interact/cursor.ts: shared part an own module may
+  import ("./src/..."); tools/lib/own-module.mjs:27
+KEEP packages/site-runtime/src/interact/hover-distort.ts: shared part an own
+  module may import ("./src/..."); tools/lib/own-module.mjs:27
+KEEP packages/site-runtime/src/interact/math.ts: built into client pages or its
+  proof; imported by packages/site-runtime/src/fx/glow-surfaces/border-beam.ts:7
+KEEP packages/site-runtime/src/interact/motion.ts: built into client pages or
+  its proof; imported by
+  packages/site-runtime/src/fx/cursor-image/burn-through.ts:8
+KEEP packages/site-runtime/src/interact/sound.ts: shared part an own module may
+  import ("./src/..."); tools/lib/own-module.mjs:27
+KEEP packages/site-runtime/src/interact/tilt.ts: shared part an own module may
+  import ("./src/..."); tools/lib/own-module.mjs:27
+KEEP packages/site-runtime/src/scenes/camera-path.ts: shared part an own module
+  may import ("./src/..."); tools/lib/own-module.mjs:27
+KEEP packages/site-runtime/src/scenes/glass.ts: shared part an own module may
+  import ("./src/..."); tools/lib/own-module.mjs:27
+KEEP packages/site-runtime/src/scenes/grid.ts: shared part an own module may
+  import ("./src/..."); tools/lib/own-module.mjs:27
+KEEP packages/site-runtime/src/scenes/math.ts: built into client pages or its
+  proof; imported by tools/lib/web-runtime/media/layer.ts:5
+KEEP packages/site-runtime/src/scenes/particles.ts: shared part an own module
+  may import ("./src/..."); tools/lib/own-module.mjs:27
+KEEP packages/site-runtime/src/scenes/shapes.ts: shared part an own module may
+  import ("./src/..."); tools/lib/own-module.mjs:27
+KEEP packages/site-runtime/src/scenes/turntable.ts: built into client pages or
+  its proof; imported by tools/lib/web-runtime/media/layer.ts:6
+KEEP packages/site-runtime/src/shaders/distortion.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/shaders/index.ts:2
+KEEP packages/site-runtime/src/shaders/fallback.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/fx/bg-liquid/index.ts:8
+KEEP packages/site-runtime/src/shaders/film.ts: built into client pages or its
+  proof; imported by packages/site-runtime/src/shaders/index.ts:6
+KEEP packages/site-runtime/src/shaders/flow-field.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/shaders/index.ts:4
+KEEP packages/site-runtime/src/shaders/fluid-gradient.ts: built into client
+  pages or its proof; imported by
+  packages/site-runtime/src/web-b/fluid/index.ts:4
+KEEP packages/site-runtime/src/shaders/glsl.ts: built into client pages or its
+  proof; imported by packages/site-runtime/src/shaders/index.ts:24
+KEEP packages/site-runtime/src/shaders/index.ts: built into client pages or its
+  proof; imported by packages/site-runtime/scripts/build-shader-demo.ts:7
+KEEP packages/site-runtime/src/shaders/iridescent.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/shaders/index.ts:7
+KEEP packages/site-runtime/src/shaders/material.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/shaders/index.ts:27
+KEEP packages/site-runtime/src/shaders/pass.ts: built into client pages or its
+  proof; imported by packages/site-runtime/src/shaders/index.ts:26
+KEEP packages/site-runtime/src/shaders/post.ts: built into client pages or its
+  proof; imported by packages/site-runtime/src/shaders/index.ts:29
+KEEP packages/site-runtime/src/shaders/reveal-masks.ts: built into client pages
+  or its proof; imported by packages/site-runtime/src/shaders/index.ts:3
+KEEP packages/site-runtime/src/shaders/ripple.ts: built into client pages or its
+  proof; imported by packages/site-runtime/src/shaders/index.ts:8
+KEEP packages/site-runtime/src/shaders/types.ts: built into client pages or its
+  proof; imported by packages/site-runtime/src/shaders/fallback.ts:4
+KEEP packages/site-runtime/src/tokens.ts: shared part an own module may import
+  ("./src/..."); tools/lib/own-module.mjs:27
+KEEP packages/site-runtime/src/walk-in/checks.ts: proves the filed walk-in
+  module (LEDGER 5cb); packages/site-runtime/tests/walk-in.browser.test.ts:9
+KEEP packages/site-runtime/src/web-b/alpha/index.ts: built into client pages or
+  its proof; imported by tools/lib/web-runtime/media/film.ts:3
+KEEP packages/site-runtime/src/web-b/alpha/pick.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/web-b/alpha/index.ts:10
+KEEP packages/site-runtime/src/web-b/ar/bundled.ts: built into client pages or
+  its proof; imported by tools/lib/web-runtime/web-b/ar.ts:6
+KEEP packages/site-runtime/src/web-b/ar/button.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/web-b/ar/index.ts:12
+KEEP packages/site-runtime/src/web-b/ar/index.ts: built into client pages or its
+  proof; imported by tools/lib/web-runtime/web-b/ar.ts:5
+KEEP packages/site-runtime/src/web-b/atmos/fog.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/web-b/atmos/index.ts:15
+KEEP packages/site-runtime/src/web-b/atmos/index.ts: built into client pages or
+  its proof; imported by tools/lib/web-runtime/media/hero.ts:5
+KEEP packages/site-runtime/src/web-b/atmos/rays.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/web-b/atmos/index.ts:19
+KEEP packages/site-runtime/src/web-b/atmos/ribbons.ts: built into client pages
+  or its proof; imported by packages/site-runtime/src/web-b/atmos/index.ts:23
+KEEP packages/site-runtime/src/web-b/audio/cues.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/web-b/audio/index.ts:18
+KEEP packages/site-runtime/src/web-b/audio/index.ts: built into client pages or
+  its proof; imported by tools/lib/web-runtime/web-b/audio.ts:5
+KEEP packages/site-runtime/src/web-b/clip/index.ts: built into client pages or
+  its proof; imported by tools/lib/web-runtime/media/scene.ts:6
+KEEP packages/site-runtime/src/web-b/clip/mixer.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/web-b/clip/index.ts:15
+KEEP packages/site-runtime/src/web-b/clip/scrub.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/web-b/clip/index.ts:18
+KEEP packages/site-runtime/src/web-b/explode/hover.ts: built into client pages
+  or its proof; imported by packages/site-runtime/src/web-b/explode/index.ts:20
+KEEP packages/site-runtime/src/web-b/explode/index.ts: built into client pages
+  or its proof; imported by tools/lib/web-runtime/media/scene.ts:5
+KEEP packages/site-runtime/src/web-b/explode/outline.ts: built into client pages
+  or its proof; imported by packages/site-runtime/src/web-b/explode/index.ts:19
+KEEP packages/site-runtime/src/web-b/explode/parts.ts: built into client pages
+  or its proof; imported by packages/site-runtime/src/web-b/explode/hover.ts:11
+KEEP packages/site-runtime/src/web-b/fluid/glsl.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/web-b/fluid/index.ts:17
+KEEP packages/site-runtime/src/web-b/fluid/index.ts: built into client pages or
+  its proof; imported by tools/lib/web-runtime/fluid.ts:2
+KEEP packages/site-runtime/src/web-b/fluid/solver.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/web-b/fluid/index.ts:15
+KEEP packages/site-runtime/src/web-b/form/index.ts: built into client pages or
+  its proof; imported by tools/lib/web-runtime/markup/form.ts:3
+KEEP packages/site-runtime/src/web-b/form/send.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/web-b/form/index.ts:8
+KEEP packages/site-runtime/src/web-b/hls/index.ts: built into client pages or
+  its proof; imported by tools/lib/web-runtime/media/film.ts:4
+KEEP packages/site-runtime/src/web-b/hls/player.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/web-b/hls/index.ts:12
+KEEP packages/site-runtime/src/web-b/keys/group.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/web-b/keys/index.ts:12
+KEEP packages/site-runtime/src/web-b/keys/index.ts: built into client pages or
+  its proof; imported by tools/lib/web-runtime/web-b/keys.ts:6
+KEEP packages/site-runtime/src/web-b/ktx2/index.ts: built into client pages or
+  its proof; imported by tools/live/web-blocks/adapters-web-b.ts:16
+KEEP packages/site-runtime/src/web-b/loader/index.ts: built into client pages or
+  its proof; imported by tools/lib/web-runtime/web-b/loader.ts:5
+KEEP packages/site-runtime/src/web-b/loader/progress.ts: built into client pages
+  or its proof; imported by packages/site-runtime/src/web-b/loader/index.ts:14
+KEEP packages/site-runtime/src/web-b/loader/shell.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/web-b/loader/index.ts:15
+KEEP packages/site-runtime/src/web-b/msdf/index.ts: built into client pages or
+  its proof; imported by tools/lib/web-runtime/web-b/msdf.ts:14
+KEEP packages/site-runtime/src/web-b/msdf/shader.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/web-b/msdf/index.ts:13
+KEEP packages/site-runtime/src/web-b/portal/index.ts: built into client pages or
+  its proof; imported by tools/lib/web-runtime/media/layer.ts:4
+KEEP packages/site-runtime/src/web-b/portal/mask.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/web-b/portal/index.ts:21
+KEEP packages/site-runtime/src/web-b/portal/transition.ts: built into client
+  pages or its proof; imported by
+  packages/site-runtime/src/web-b/portal/index.ts:24
+KEEP packages/site-runtime/src/web-b/post/dither.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/fx/bg-retro/dither.ts:7
+KEEP packages/site-runtime/src/web-b/post/index.ts: built into client pages or
+  its proof; imported by tools/lib/web-runtime/media/hero.ts:4
+KEEP packages/site-runtime/src/web-b/post/lut.ts: built into client pages or its
+  proof; imported by packages/site-runtime/src/web-b/post/index.ts:17
+KEEP packages/site-runtime/src/web-b/post/reflect.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/web-b/post/index.ts:18
+KEEP packages/site-runtime/src/web-b/screen/index.ts: built into client pages or
+  its proof; imported by tools/lib/web-runtime/media/scene.ts:8
+KEEP packages/site-runtime/src/web-b/screen/texture.ts: built into client pages
+  or its proof; imported by packages/site-runtime/src/web-b/screen/index.ts:14
+KEEP packages/site-runtime/src/web-b/shatter/index.ts: built into client pages
+  or its proof; imported by tools/lib/web-runtime/media/scene.ts:7
+KEEP packages/site-runtime/src/web-b/shatter/shader.ts: built into client pages
+  or its proof; imported by packages/site-runtime/src/web-b/shatter/index.ts:16
+KEEP packages/site-runtime/src/web-b/strands/dome.ts: built into client pages or
+  its proof; imported by packages/site-runtime/src/web-b/strands/render.ts:11
+KEEP packages/site-runtime/src/web-b/strands/index.ts: built into client pages
+  or its proof; imported by tools/lib/web-runtime/media/strands.ts:4
+KEEP packages/site-runtime/src/web-b/strands/render.ts: built into client pages
+  or its proof; imported by packages/site-runtime/src/web-b/strands/index.ts:13
+KEEP packages/site-runtime/src/web-b/strands/verlet.ts: built into client pages
+  or its proof; imported by packages/site-runtime/src/web-b/strands/index.ts:15
+GO packages/studio/scripts/prove-families.ts: one-off live proof of the families
+GO packages/studio/src/core/sheets-more.ts: draws research pictures in
+  docs/research; hand-run once, no guide runs it
+GO packages/studio/src/core/sheets-svg.ts: draws research pictures in
+  docs/research; hand-run once, no guide runs it
+GO packages/studio/src/core/sheets.ts: draws research pictures in docs/research;
+  hand-run once, no guide runs it
+KEEP packages/studio/src/examples.ts: worked examples the family tests render;
+  packages/studio/tests/families/camera/moves.test.ts:12
+KEEP packages/studio/src/families/joins-fx/cases.ts: named cases of a live
+  family; packages/studio/src/families/joins-fx/index.ts:7
+KEEP packages/studio/src/families/stylise/cases.ts: named cases of a live
+  family; packages/studio/src/families/stylise/index.ts:11
+GO packages/studio/src/fonts.ts: font pair constant; only the barrel exports it;
+  drop its export from packages/studio/src/index.ts
+KEEP packages/studio/src/sound/doc.ts: no program calls it, but the sound
+  designer pack hands it to the agent: skills/sound-design/tools.md:76
+KEEP packages/studio/src/sound/fft.ts: no program calls it, but the sound
+  designer pack hands it to the agent: skills/sound-design/tools.md:76
+KEEP packages/studio/src/sound/finder.ts: no program calls it, but the sound
+  designer pack hands it to the agent: skills/sound-design/tools.md:76
+KEEP packages/studio/src/sound/grid.ts: no program calls it, but the sound
+  designer pack hands it to the agent: skills/sound-design/tools.md:76
+KEEP packages/studio/src/sound/index.ts: no program calls it, but the sound
+  designer pack hands it to the agent: skills/sound-design/tools.md:76
+KEEP packages/studio/src/sound/mix.ts: no program calls it, but the sound
+  designer pack hands it to the agent: skills/sound-design/tools.md:76
+KEEP packages/studio/src/sound/render.ts: no program calls it, but the sound
+  designer pack hands it to the agent: skills/sound-design/tools.md:76
+KEEP packages/studio/src/sound/speech.ts: no program calls it, but the sound
+  designer pack hands it to the agent: skills/sound-design/tools.md:76
+KEEP packages/studio/src/sound/track.ts: no program calls it, but the sound
+  designer pack hands it to the agent: skills/sound-design/tools.md:76
+GO packages/studio/src/titles/cli.ts: title CLI / barrel; the title job imports
+  make.ts and order.ts directly (tools/lib/title-job.mjs)
+GO packages/studio/src/titles/index.ts: title CLI / barrel; the title job
+  imports make.ts and order.ts directly (tools/lib/title-job.mjs); drop its
+  export from packages/studio/src/index.ts
+KEEP packages/studio/three-d/engines/three/ao.js: Three.js render engine page;
+  packages/studio/three-d/src/threejs.ts:18
+KEEP packages/studio/three-d/engines/three/main.js: Three.js render engine page;
+  packages/studio/three-d/src/threejs.ts:18
+KEEP packages/studio/three-d/engines/three/materials.js: Three.js render engine
+  page; packages/studio/three-d/src/threejs.ts:18
+KEEP packages/studio/three-d/engines/three/mirror.js: Three.js render engine
+  page; packages/studio/three-d/src/threejs.ts:18
+KEEP packages/studio/three-d/engines/three/post.js: Three.js render engine page;
+  packages/studio/three-d/src/threejs.ts:18
+KEEP packages/studio/three-d/engines/three/sampling.js: Three.js render engine
+  page; packages/studio/three-d/src/threejs.ts:18
+KEEP packages/studio/three-d/engines/three/scene.js: Three.js render engine
+  page; packages/studio/three-d/src/threejs.ts:18
+GO packages/studio/three-d/scripts/contact-check.ts: one-off engine measurement
+  or probe
+KEEP packages/studio/three-d/scripts/make-interface.cjs: draws committed assets;
+  packages/studio/three-d/GUIDE.md:149
+GO packages/studio/three-d/scripts/make-job.ts: one-off engine measurement or
+  probe
+KEEP packages/studio/three-d/scripts/make-label.cjs: draws committed assets;
+  packages/studio/three-d/GUIDE.md:50
+GO packages/studio/three-d/scripts/physics-compare.ts: one-off engine
+  measurement or probe
+GO packages/studio/three-d/scripts/sim-check.ts: one-off engine measurement or
+  probe
+KEEP packages/studio/three-d/src/frames.ts: frame reading for the 3D render
+  tests; packages/studio/three-d/src/index.ts:9
+GO packages/task-visitor/src/index.ts: barrel; nothing imports the package, its
+  cli imports the modules directly
+GO packages/ui-library/scripts/capture.ts: gallery pictures for lab; npm
+  "capture", no guide runs it
+GO packages/ui-library/scripts/shoot-family.ts: floor-judge pictures of one
+  unit, done; only its own test imports it; goes with it:
+  packages/ui-library/tests/cuts.test.ts
+KEEP packages/ui-library/src/elements/actions/records.ts: writes the element
+  records the maker reads; tools/lib/element-library.mjs:20
+KEEP packages/ui-library/src/elements/bank-control/records.ts: writes the
+  element records the maker reads; tools/lib/element-library.mjs:20
+KEEP packages/ui-library/src/elements/bank-motion/records.ts: writes the element
+  records the maker reads; tools/lib/element-library.mjs:20
+KEEP packages/ui-library/src/elements/bank-press/records.ts: writes the element
+  records the maker reads; tools/lib/element-library.mjs:20
+KEEP packages/ui-library/src/elements/bank-surface/records.ts: writes the
+  element records the maker reads; tools/lib/element-library.mjs:20
+KEEP packages/ui-library/src/elements/bank/css-scan.ts: style check of live
+  elements; packages/ui-library/src/elements/bank/bank.test.ts:8
+KEEP packages/ui-library/src/elements/charts/records.ts: writes the element
+  records the maker reads; tools/lib/element-library.mjs:20
+KEEP packages/ui-library/src/elements/check/sheet.ts: sheet helper of the
+  element checks; packages/ui-library/src/elements/check/index.ts:7
+KEEP packages/ui-library/src/elements/feedback/records.ts: writes the element
+  records the maker reads; tools/lib/element-library.mjs:20
+KEEP packages/ui-library/src/elements/forms/records.ts: writes the element
+  records the maker reads; tools/lib/element-library.mjs:20
+GO packages/ui-library/src/elements/forms/states.ts: picture sheet of elements,
+  hand-run once
+KEEP packages/ui-library/src/elements/index-views/index.ts: index-views element
+  and its test page;
+  packages/ui-library/src/elements/index-views/index-views.test.tsx:10
+KEEP packages/ui-library/src/elements/index-views/page-entry.tsx: index-views
+  element and its test page;
+  packages/ui-library/src/elements/index-views/index-views.test.tsx:10
+KEEP packages/ui-library/src/elements/index-views/page.ts: index-views element
+  and its test page;
+  packages/ui-library/src/elements/index-views/index-views.test.tsx:10
+KEEP packages/ui-library/src/elements/kit-records.ts: writes the element records
+  the maker reads; tools/lib/element-library.mjs:20
+GO packages/ui-library/src/elements/kit-sheet.ts: picture sheet of elements,
+  hand-run once
+KEEP packages/ui-library/src/elements/layout/records.ts: writes the element
+  records the maker reads; tools/lib/element-library.mjs:20
+KEEP packages/vector-kit/scripts/fetch-fonts.ts: fetches the fonts the kit
+  needs; npm "fonts" packages/vector-kit/package.json:10
+KEEP packages/vector-kit/src/blur.ts: the logo designer's vector kit;
+  skills/logo-designer/tools.md:62, docs/standards/skill-matrix-logo.md:19
+KEEP packages/vector-kit/src/contrast.ts: the logo designer's vector kit;
+  skills/logo-designer/tools.md:62, docs/standards/skill-matrix-logo.md:19
+KEEP packages/vector-kit/src/grid.ts: the logo designer's vector kit;
+  skills/logo-designer/tools.md:62, docs/standards/skill-matrix-logo.md:19
+KEEP packages/vector-kit/src/measure.ts: the logo designer's vector kit;
+  skills/logo-designer/tools.md:62, docs/standards/skill-matrix-logo.md:19
+KEEP packages/vector-kit/src/offset.ts: the logo designer's vector kit;
+  skills/logo-designer/tools.md:62, docs/standards/skill-matrix-logo.md:19
+KEEP packages/vector-kit/src/optical.ts: the logo designer's vector kit;
+  skills/logo-designer/tools.md:62, docs/standards/skill-matrix-logo.md:19
+KEEP packages/vector-kit/src/sheet.ts: the logo designer's vector kit;
+  skills/logo-designer/tools.md:62, docs/standards/skill-matrix-logo.md:19
+KEEP packages/vector-kit/src/small.ts: the logo designer's vector kit;
+  skills/logo-designer/tools.md:62, docs/standards/skill-matrix-logo.md:19
+KEEP packages/vector-kit/src/svg.ts: the logo designer's vector kit;
+  skills/logo-designer/tools.md:62, docs/standards/skill-matrix-logo.md:19
+KEEP packages/vector-kit/src/weight.ts: the logo designer's vector kit;
+  skills/logo-designer/tools.md:62, docs/standards/skill-matrix-logo.md:19
+KEEP packages/vector-kit/src/wordmark.ts: the logo designer's vector kit;
+  skills/logo-designer/tools.md:62, docs/standards/skill-matrix-logo.md:19
+GO packages/vectorise/src/kit.ts: hand-off to vector-kit; only its test calls
+  vectoriseForKit; goes with it: packages/vectorise/tests/vectorise.test.ts
+KEEP tests/journeys/at-once.ts: test reporter of the journeys;
+  .github/workflows/check.yml:319
+KEEP tools/fixtures/adults-lists.mjs: support of a test of live tools;
+  tools/people-adults.test.mjs:14
+KEEP tools/fixtures/answer-cut.mjs: support of a test of live tools;
+  tools/paid-answers-cut.test.mjs:11
+KEEP tools/fixtures/by-hand.mjs: support of a test of live tools;
+  tools/paid-by-hand.test.mjs:13
+KEEP tools/fixtures/captions-python-stub.sh: support of a test of live tools;
+  tools/lib/captions-wiring-cases.mjs:18
+KEEP tools/fixtures/cards-v30-five.mjs: support of a test of live tools;
+  tools/gate-rules-card.test.mjs:8
+KEEP tools/fixtures/gen-loop-chat-scenario.mjs: support of a test of live tools;
+  tools/gen-loop-flow-live.test.mjs:29
+KEEP tools/fixtures/gen-loop-flow-scenario.mjs: support of a test of live tools;
+  tools/gen-loop-flow-live.test.mjs:11
+KEEP tools/fixtures/gen-loop-lock-run.mjs: support of a test of live tools;
+  tools/gen-loop-tries.test.mjs:94
+KEEP tools/fixtures/gen-loop-maker-run.mjs: support of a test of live tools;
+  tools/gen-loop-one-maker.test.mjs:16
+KEEP tools/fixtures/gen-loop-more-scenario.mjs: support of a test of live tools;
+  tools/gen-loop-flow-live.test.mjs:42
+KEEP tools/fixtures/gen-loop-scenario.mjs: support of a test of live tools;
+  tools/gen-loop-live.test.mjs:11
+KEEP tools/fixtures/lock-counter.mjs: support of a test of live tools;
+  tools/file-lock-load.test.mjs:12
+KEEP tools/fixtures/lock-writer.mjs: support of a test of live tools;
+  tools/file-lock-proof.test.mjs:11
+GO tools/fixtures/make-host-pool-scenario.mjs: one-off scenario walk; no test or
+  runner starts it
+GO tools/fixtures/open-talk-scenario.mjs: one-off scenario walk; no test or
+  runner starts it
+KEEP tools/fixtures/picture-remake-order.mjs: support of a test of live tools;
+  tools/picture-remake.test.mjs:14
+KEEP tools/fixtures/premake-env.mjs: support of a test of live tools;
+  tools/pre-make.test.mjs:215
+KEEP tools/fixtures/preview-kill-card.mjs: support of a test of live tools;
+  tools/preview-gate-once.test.mjs:16
+KEEP tools/fixtures/preview-kill-concept.mjs: started by name by
+  tools/fixtures/preview-kill-run.mjs:41
+KEEP tools/fixtures/preview-kill-door.mjs: support of a test of live tools;
+  tools/fixtures/preview-kill-card.mjs:9
+KEEP tools/fixtures/preview-kill-run.mjs: support of a test of live tools;
+  tools/lib/preview-kill-kit.mjs:15
+KEEP tools/fixtures/rent-runner.mjs: support of a test of live tools;
+  tools/site-visit-rental.test.mjs:198
+KEEP tools/fixtures/site-approval-order.d.mts: types of site-approval-order.mjs
+  for apps/web/tests/made-unpaid.test.ts:13
+KEEP tools/fixtures/site-approval-order.mjs: support of a test of live tools;
+  apps/web/tests/client-docs.test.ts:7
+KEEP tools/fixtures/site-blocks-copy.mjs: support of a test of live tools;
+  tools/review-blocks.test.mjs:16
+KEEP tools/fixtures/site-blocks.mjs: support of a test of live tools;
+  tools/site-blocks.test.mjs:14
+KEEP tools/fixtures/site-client-approval.mjs: support of a test of live tools;
+  tools/site-build-preflight.test.mjs:4
+KEEP tools/fixtures/site-pages-copy.mjs: support of a test of live tools;
+  tools/site-build-pages-product.test.mjs:15
+GO tools/fixtures/socpack-live-checks.mjs: one-off paid live run data; no test
+  or runner starts it
+GO tools/fixtures/socpack-live.mjs: one-off paid live run data; no test or
+  runner starts it
+KEEP tools/fixtures/talk-crash-run.mjs: support of a test of live tools;
+  tools/talk-crash.test.mjs:16
+KEEP tools/fixtures/talk-probe-samples.mjs: support of a test of live tools;
+  tools/make-read-held.test.mjs:8
+KEEP tools/fixtures/unread-writer.mjs: support of a test of live tools;
+  tools/unread-ask.test.mjs:154
+GO tools/fixtures/w-briefs-answers.d.mts: one-off paid live run data; no test or
+  runner starts it
+GO tools/fixtures/w-briefs-answers.mjs: one-off paid live run data; no test or
+  runner starts it
