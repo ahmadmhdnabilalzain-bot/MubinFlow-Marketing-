@@ -1,6 +1,7 @@
 // The one step from a record's old stored shape to today's: orders that
 // sold one round (two now, 4ry ruling), request routings that still waited
-// on a quote (no quotes now) and documents holding a guess. The store
+// on a quote (no quotes now) and documents holding a guess or a key
+// that has left. The store
 // runs it on every read. A record not of an old shape is untouched.
 import { marketingNoteUnplaced } from "./stored-money";
 import { MarketingAgentId } from "@payroll/contract";
@@ -67,9 +68,29 @@ function consult(r: unknown): unknown {
     ...(was.asker || was.to ? { was } : {}) };
 }
 
+/** Keys a later order took out of a document: by artifact, the section
+ * of its body that held one. */
+const LEFT: Record<string, [section: string, key: string]> = {
+  // no council has a time limit (5dp)
+  "council-record": ["timing", "limitSeconds"],
+  // customer-list audiences are gone
+  "paid-media-plan": ["audiences", "customerLists"],
+};
+
+/** A document written before its key left is read without it. */
+function keyLeft(r: unknown): unknown {
+  const left = LEFT[String(held(held(r)["envelope"])["artifact"])];
+  if (!left) return r;
+  const body = held(held(r)["body"]);
+  const section = held(body[left[0]]);
+  if (!Object.hasOwn(section, left[1])) return r;
+  const { [left[1]]: _, ...rest } = section;
+  return { ...held(r), body: { ...body, [left[0]]: rest } };
+}
+
 const STEPS: Record<string, (r: unknown) => unknown> = {
   "service-order": order, "job-request-routing": routing,
-  consult, document: marketingReadGuesses,
+  consult, document: (r) => keyLeft(marketingReadGuesses(r)),
 };
 
 export const marketingUpgradeStored = (collection: string,
