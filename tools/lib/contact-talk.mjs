@@ -251,8 +251,8 @@ export async function closeFindings(at, stamp, pages) {
         task: 'You named these faults. Read the mended pages and say '
           + `whether each is put right. ${DATA} Answer one JSON object `
           + 'only: {"settled":true|false,"words":"in full: what you '
-          + `accept, or what is still open"}. ${holds('approval', 'change')} ${HONEST}\n\n${
-            turnsOf(t)}\n\n${JSON.stringify(pages)}` })),
+          + `accept, or what is still open"}. ${holds('approval', 'change')} `
+          + `${HONEST}\n\n${turnsOf(t)}\n\n${JSON.stringify(pages)}` })),
       // a ruling against is owed until a changed page meets it: the next
       // build is that run, and the rows of the wait are this check's
       nextRun: true, ...above(say, file), act: meetsRuling({ ...at, save }, who,
