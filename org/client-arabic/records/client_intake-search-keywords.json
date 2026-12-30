@@ -2,8 +2,8 @@
  "version": 1,
  "subject": "client:intake-search-keywords",
  "textHash": [
-  "c0f1b0b7967f7b5f10d02d12ee2b3552c5e487e70e232ed08b48",
-  "95582b31013e"
+  "7ef107524cf274fe9607af4a05ca1bfdfaaf50adca9ae1efdf4a",
+  "4d10b079745e"
  ],
  "lines": [
   {
@@ -183,36 +183,6 @@
     "several ways in Arabic or English? List the ones ",
     "you know."
    ]
-  },
-  {
-   "id": "client.intake-search-keywords.dir.buyer-intent-first",
-   "ar": "نية الشراء أولًا: عمليات بحث تنتهي بمكالمة أو بيع.",
-   "en": [
-    "Buyer-intent first: searches that end in a call or ",
-    "a sale."
-   ]
-  },
-  {
-   "id": [
-    "client.intake-search-keywords.dir.questions-and-topi",
-    "cs"
-   ],
-   "ar": [
-    "الأسئلة والموضوعات: ما يسأل عنه الناس قبل أن ",
-    "يختاروا."
-   ],
-   "en": [
-    "Questions and topics: what people ask before they ",
-    "choose."
-   ]
-  },
-  {
-   "id": "client.intake-search-keywords.dir.near-me-local",
-   "ar": [
-    "القريب مني والمحلي: أسماء المناطق وساعات العمل ",
-    "والخرائط."
-   ],
-   "en": "Near-me and local: area names, opening hours, maps."
   }
  ],
  "date": "2026-12-21T05:11:40.619Z",
@@ -697,6 +667,15 @@
    },
    {
     "mark": "2b3fbc6cc2f42a3a"
+   },
+   {
+    "mark": "2260f88c240d98bf"
+   },
+   {
+    "mark": "8142c4b874491327"
+   },
+   {
+    "mark": "0611a52384346f04"
    }
   ]
  }

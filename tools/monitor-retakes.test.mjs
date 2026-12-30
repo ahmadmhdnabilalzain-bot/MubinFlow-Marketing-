@@ -23,7 +23,7 @@ const seat = async (c) => {
   fs.appendFileSync(path.join(process.env.MF_JOBS_ROOT, 'internal', JOB,
     'usage.jsonl'), `${JSON.stringify({ outcome: 'ok', delivered: true,
     callId: `c${calls}`, step: `social-picture-${c.step}`,
-    pool: { segments: [{ id: 'x' }] } })}\n`);
+    rules: { version: 'r1' } })}\n`);
   if (c.step === 'review') {
     const got = JSON.parse((await emptyReview(c)).text);
     const { followed } = JSON.parse(standInReading(

@@ -40,7 +40,7 @@ const orderIn = (root, id, benchmarks) => {
   return id;
 };
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'steps-'));
-const planted = orderIn(root, 'with', [{ id: 'b1', name: NAME,
+const planted = orderIn(root, 'with', [{ id: 'b1', named: NAME,
   like: LIKE }]);
 const none = orderIn(root, 'without', []);
 const steps = Object.entries(stepTable().steps);
@@ -77,7 +77,7 @@ for (const service of SERVICES) {
 // the door, and its design calls through the job's order file
 test('the logo job: the signed brief and the order file carry them', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'logo-ex-'));
-  const block = marketingExamplesBlock([{ name: NAME, like: LIKE }]);
+  const block = marketingExamplesBlock([{ named: NAME, like: LIKE }]);
   orderPorts({ dir, job: 'o1', brief: { names: 'Demo',
     clientExamples: block }, sheet: { tradeName: { en: 'Demo' },
     about: { en: 'x' } }, signed: { text: 'the brief', name: 'x',

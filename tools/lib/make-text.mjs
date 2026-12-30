@@ -131,7 +131,8 @@ export function notesOf(order) {
   const rows = [...Object.entries(s.floor ?? {}).map(([k, a]) =>
     `${k}: ${flat(a?.value)}`),
   ...Object.entries(s.brief ?? {}).map(([k, v]) => `${k}: ${flat(v)}`),
-  ...(s.benchmarks ?? []).map((b) => `Reference ${b.url ?? b.handle}: `
+  ...(s.benchmarks ?? []).map((b) =>
+    `Reference ${b.url ?? b.handle ?? b.named}: `
     + `${b.like}`),
   `Deliverables the client confirmed: ${(s.deliverables?.list ?? [])
     .join('; ')}`];

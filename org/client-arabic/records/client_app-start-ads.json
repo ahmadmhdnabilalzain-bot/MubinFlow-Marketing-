@@ -2,8 +2,8 @@
  "version": 1,
  "subject": "client:app-start-ads",
  "textHash": [
-  "052ce98d8ef13e697cf4514578652d6dfd4d1821c1cbf03c64b2",
-  "b35005a81790"
+  "fcf6d774ee35e4eedb60110bbe835f64bb4537d20b90ee34a537",
+  "4487b86ec305"
  ],
  "lines": [
   {
@@ -114,11 +114,6 @@
    "id": "client.app-start-ads.tier",
    "ar": "الباقة",
    "en": "Package"
-  },
-  {
-   "id": "client.app-start-ads.tierOpen",
-   "ar": "أقرر لاحقًا",
-   "en": "Decide later"
   },
   {
    "id": "client.app-start-ads.save",
@@ -692,6 +687,9 @@
    },
    {
     "mark": "0d53ab2f959971a9"
+   },
+   {
+    "mark": "74e2bae0d560f513"
    }
   ]
  }
