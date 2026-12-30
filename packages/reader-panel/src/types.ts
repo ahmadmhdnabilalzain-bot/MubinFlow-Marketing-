@@ -62,6 +62,8 @@ export type ReadingRecord = {
   round: number; attempt: 1 | 2;
   model: string; at: string; seconds: number; costMicros: number;
   ok: boolean; error?: string;
+  /** Nothing came back: no judgement, not a bad answer. */
+  mute?: true;
   verdict?: Verdict; findings: Finding[]; words?: string;
   english?: string[]; drift?: boolean;
 };
@@ -78,6 +80,9 @@ export type PanelResult = {
   risks: RiskHit[];
   records: ReadingRecord[];
   costMicros: number;
+  /** A reading did not come back and none found a fault: nothing was
+   * judged, so the piece is neither passed nor turned down. */
+  unread?: string;
   /** The readers' talks with the writer, as they stand. */
   talks: MarketingTalk[];
 };

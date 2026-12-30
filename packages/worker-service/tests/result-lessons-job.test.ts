@@ -51,7 +51,8 @@ const AT = "2027-01-02T05:00:00.000Z";
 const withDoors = (r: ReturnType<typeof rig>, sector = "dates") => ({
   ...r.e, host: { run: {}, ports: { store: { get: async (_c: string,
     k: string) => k === "profile" ? { ok: true, record: { sector } }
-    : { ok: false }, acquireRunLease: async () => ({ ok: true }),
+    : { ok: false }, list: async () => ({ ok: true, records: [] }),
+    acquireRunLease: async () => ({ ok: true }),
     renewRunLease: async () => ({ ok: true }),
   releaseRunLease: async () => ({ ok: true }) } } } }) as never as typeof r.e;
 

@@ -3,6 +3,7 @@
 // the move on the document and tells the client. It never approves a
 // plan, a budget, a recommendation, a regulated client's piece, or
 // anything a person must release; the engine says so, not this file.
+import { reminded } from "./silence-nudge";
 import { MARKETING_SILENCE_DOCUMENTS } from "@payroll/contract";
 import {
   marketingApplyMove, marketingIsPieceDocument,
@@ -226,7 +227,13 @@ export async function approveBySilence(ports: ServicePorts,
       planScreen: s.screen === "plan",
       stage: (isFinalPreview(s, revised, pieceIds(w.client, s.key!))
         ? "final" : "first") as Stage });
-    if (!v.approved) continue;
+    if (!v.approved && !(v.why === "not-yet"
+      && s.kind === "client-approve")) continue;
+    const base = `piece/${s.artifact}/${s.version}/${s.key ?? "-"}`;
+    if (s.kind === "client-approve" && !await reminded(
+      { host: { ports }, records }, w.client, { base, scope: base, now,
+        end: Date.parse(since) + Number(window) * 3_600_000 })
+      || !v.approved) continue;
     // the silence yes is counted only when the piece could go
     const shut = await marketingTalkShut(ports.store, w.client,
       marketingAboutDocument(d.record));

@@ -267,7 +267,8 @@ describe("delivery", () => {
     async () => {
       const s = stub({ deliverFails: 1 });
       const r = rig(s);
-      await r.tick(); r.hours(49); await r.tick();
+      await r.tick(); r.hours(25); await r.tick();
+      r.hours(24); await r.tick();
       expect((await r.state())!.done).toBeUndefined();
       r.hours(24); await r.tick();
       expect(s.calls.deliver).toBe(2);
