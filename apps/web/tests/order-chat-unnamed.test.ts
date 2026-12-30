@@ -13,7 +13,7 @@ vi.mock("../src/server/data/waiting", () => ({
 vi.mock("next/navigation", async (real) => ({
   ...await real<object>(),
   redirect: (to: string) => { throw new Error(`to ${to}`); } }));
-import { chooseTier } from "../src/app/checkout/[client]/actions";
+import { orderService } from "../src/app/checkout/[client]/actions";
 import Checkout from "../src/app/checkout/[client]/page";
 import { threadOf, threadSay } from "../src/server/data/mine-thread";
 import { ordersToAsk } from "../src/server/data/order-chat";
@@ -73,7 +73,7 @@ it("checkout makes no order until a service is picked", async () => {
   const form = new FormData();
   for (const [k, v] of [["client", CLIENT], ["tier", "lean"],
     ["start", later(400)], ["days", "45"]]) form.set(k!, v!);
-  await expect(chooseTier(form)).rejects.toThrow(
+  await expect(orderService(form)).rejects.toThrow(
     `to /checkout/${CLIENT}?error=service-not-picked`);
   expect((await w.w.book.orders(CLIENT)).length).toBe(before);
   const page = await html(await Checkout({

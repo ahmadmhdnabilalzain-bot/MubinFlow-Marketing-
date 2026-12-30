@@ -17,11 +17,6 @@ const ALLOWED = {
     'no reading is "unanswered": the message is held for a person',
   [`${M}/intake-sort-screen.ts {classifier.classify}`]:
     'no reading is "not routine": the message goes to a person',
-  [`${M}/floor-guide.ts {q.m.ask}`]:
-    'throws on a refused key and a held call; else spends the budget',
-  [`${M}/floor-guide.ts {drafted}`]: 'the run is held with the reason',
-  [`${M}/floor-guide.ts {talks.answeredIds}`]:
-    'the run is held with the reason',
   [`${M}/intake-chat-core.ts {d.reviewer}`]:
     'the error is kept whole and handed back as `fault`',
   [`${M}/orchestrator-run.ts {p.runner.run}`]:
@@ -41,8 +36,6 @@ const ALLOWED = {
     'the week is tried again; no reader is joined in production',
   'worker-service/src/order-close.ts {answeredRows}':
     'reads our own rows, no seat; the debt is kept and tried again',
-  'worker-service/src/stops.ts {askClient}':
-    'our own message to the client, no seat',
   'host-prod/src/ads-doors.ts {askOf}': 'builds the door, asks nothing',
   'host-prod/src/ads-doors.ts {decideOf}': 'builds the door, asks nothing',
   'host-prod/src/runner-wiring.ts {askOf}': 'builds the door, asks nothing',

@@ -20,6 +20,9 @@ const NOT_WORK = {
   'api/team-film/route.ts': 'the team\'s own watch of a film',
   'owner/reports/file/route.ts': 'the owner\'s reports',
   'owner/reports/schedule/route.ts': 'the owner\'s reports',
+  // the client's own instructions, of a delivered job only: before that
+  // it answers 404 (job-guide.test.ts)
+  'client/job/[job]/guide/route.ts': 'the set-up guide after delivery',
   'client/model/[job]/route.ts': 'the client\'s own uploaded model',
   'client/upload/[token]/route.ts': 'receives a file, sends none',
   'sign-back/route.ts': 'a redirect to sign-in, with no body',

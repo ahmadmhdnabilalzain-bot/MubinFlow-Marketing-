@@ -10,11 +10,9 @@ import { boundedData } from "./marketing-product-ids";
 import { marketingIntakeComposed } from "./marketing-intake-files";
 import { MARKETING_INTAKE_LINE } from "./marketing-intake-lines";
 
-/** Every service that has an order conversation: the one a client may
- * order, and the social and paid services of org/services.json. */
+/** The sets a chat of org/service-chats.json starts, one a service. */
 export const MARKETING_INTAKE_SERVICES = ["website", "organic-social",
-  "paid", "paid-social", "paid-search", "search-keywords",
-  "search-optimisation", "logo-identity"] as const;
+  "paid-social", "search-optimisation", "logo-identity"] as const;
 export const MarketingIntakeService = z.enum(MARKETING_INTAKE_SERVICES);
 export type MarketingIntakeService = z.infer<typeof MarketingIntakeService>;
 

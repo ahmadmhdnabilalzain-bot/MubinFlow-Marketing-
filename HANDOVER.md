@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-30T21:40Z
+Updated: 2026-12-30T22:58Z
 
 The owner, 07:35Z: "You are the lead ... and carry on" (LEDGER 5el). Step 2
 is on main since 19:49Z and proven there. This file is renewed every 2 hours
@@ -35,7 +35,7 @@ in the files below.
    needed, finish all five tasks today, archive the finished ones. 29 were
    archived at 07:58Z, every head checked on GitHub.
 
-## NOW, 30 DECEMBER, 21:40Z
+## NOW, 30 DECEMBER, 23:00Z
 
 - Briefs of today: `docs/briefs/day-30/`. Every worker is a sub-session of
   this one; its branch is named in its brief. Session ids: list_sessions.
@@ -48,23 +48,32 @@ in the files below.
 - After all builds are merged and green the lead lifts the judging hold in
   `org/gen-loop.json` (4vx), never a worker.
 - Run `npm run gen:text` after EVERY change of this file.
-- Task 3: joined, on this branch (`claude/w-fourth-with-2` is the same
-  head). A draft pull request to main runs GitHub's whole check on it: PUSH
-  NOTHING to this branch while it runs; save on `claude/w-closed-loop`.
-  OPEN BLOCKER, being built on `claude/w-review-3-chats`: the client's one
-  yes in the chat was never written on the signed brief, so a paid order's
-  documents were refused and a second yes was asked. The code now puts that
-  yes on the brief at sign-off, and nobody releases the brief. Until it is
-  in, the pilot, web, worker and e2e walks are red. Two smaller reds:
-  `claude/w-host-guide-pdf`.
-- Task 3, gaps found by reading the orders point by point (verdict lists are
-  kept out of git, this repository is public: ask the lead's scratchpad),
-  each its own branch, merged after or
-  with task 3: `claude/w-line-skips` (no checklist line skipped),
-  `claude/w-talk-holds` (no message with a part missing),
-  `claude/w-talk-noend` (no count ends a talk), `claude/w-ruler-case` (a
-  ruling sees the whole case, on Opus). The last three wait for a free
-  session: send each "Start your brief now.".
+- Task 3, NOT merged: draft pull request 72, from this branch to main. Its
+  first whole check (run 52844591019) ended 22:56Z: 35 parts red, 41 green,
+  one stopped while installing. Every red has a cause and an owner; most
+  had one: a paid order's brief never got the client's yes. That is mended
+  and joined. Save on `claude/w-closed-loop` (the shared trunk of the
+  workers); push here only when no check runs, last commit WITHOUT
+  [skip ci].
+- FOUND TODAY, being mended: a new client could not order, because the
+  order page waited for the agency's old recommendation with its three
+  price tiers. An order of a named service now needs neither. Ruling: the
+  tiers, the recommendation document, the win plan and the assessments
+  nobody reads after payment leave the code whole; plans of ours are
+  approved and released by nobody; what the client sees or chooses of the
+  work stays theirs.
+- Task 3's branches still being built, joined as they come:
+  `claude/w-road-new-way` (order page and road tests without tiers),
+  `claude/w-points-3` (the documents above, growth targets, the brief's
+  yes, pilot par test), `claude/w-line-skips` (after payment no missing
+  fact is asked of the client: a team row "fault of our checklist"),
+  `claude/w-host-guide-pdf` then `claude/w-talk-noend` (no count ends a
+  talk), `claude/w-ruler-case` (a ruling sees the whole case),
+  `claude/w-holds-app` and `claude/w-holds-tools` (a message between agents
+  with a point missing goes back; text to a client is not covered).
+- Settled by the lead: a check that reads once and answers nobody is no
+  talk; a reviewer's "later" holds only what no step needs, all else is a
+  gap that stops payment.
 - Task 4: `claude/w-every-task-2` a40a205c92: 905 tasks, each with one
   agent; takes task 3's version in, then its own pull request.
 - Task 5: `claude/w-clean-own-order`, `claude/w-clean-files` and
@@ -84,7 +93,7 @@ nothing old is touched.
 - 2: both steps on main, proven before and after; the gaps found since are
   mended with task 3.
 - 3: the five services are on main; the newer orders about the client's
-  checklist and payment wait in the fourth merge.
+  checklist and payment wait in pull request 72.
 - 4: a list on a branch, not on main. 5: prepared, nothing deleted.
 
 Merges: first 75bd4e8a (23 agents), second 030b8e90 (step 1, pull request

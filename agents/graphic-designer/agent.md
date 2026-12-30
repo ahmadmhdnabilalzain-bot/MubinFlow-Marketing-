@@ -838,8 +838,7 @@ tools:
   - signed off by: `creative-director`
   - client approval: unless-standing
   - needs first: `creative-brief` (draft); `creative-direction` (signed-off);
-    `brand-guidelines` (signed-off); `agency-recommendation` (signed-off, client
-    approved)
+    `brand-guidelines` (signed-off)
   - needs first when the asset carries copy: `copy-deliverable` (draft)
   - needs first when the piece is generated: `generation-plan` (signed-off)
   - needs first when the piece carries Arabic: `arabic-brand-sheet` (signed-off)

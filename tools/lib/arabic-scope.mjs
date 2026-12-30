@@ -190,6 +190,7 @@ export const RULES = [
     'tools/logo-live-run.mjs'], 'made-up clients in live runs'),
   I('apps/web/src/owner/', 'the owner console: no client sees it'),
   I('org/rules-register.json', 'rule register quoting pack lines'),
+  I('org/old-ways.json', 'words of old ways searched for; never shown'),
   I(['tools/lib/ui-bans-rules-c.mjs', 'tools/lib/ui-bans-rules-d.mjs',
     'tools/lib/ui-bans-rules-e.mjs'], 'detector patterns, not copy'),
   S('tools/w-e2-scenario.mjs', 'a scenario script'),

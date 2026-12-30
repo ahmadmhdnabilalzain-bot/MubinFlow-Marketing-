@@ -14,10 +14,17 @@ const json = (f) => JSON.parse(
 const catalogue = json('org/services.json');
 const offered = () => ({ chats: json('org/service-chats.json'),
   prices: json('org/prices.json'), packages: json('org/packages.json'),
-  intakes: fs.readdirSync(path.join(ROOT, 'org/intake'))
-    // every-* are lines the forms share, not a form
-    .filter((f) => !f.startsWith('every-'))
-    .map((f) => f.replace(/\.json$/, '')) });
+  intakes: intakeSets() });
+
+/** The files of org/intake/ that are a set of their own: not lines a
+ * set holds under `with`, and not the every-* lines all sets share. */
+function intakeSets() {
+  const names = fs.readdirSync(path.join(ROOT, 'org/intake'))
+    .map((f) => f.replace(/\.json$/, ''));
+  const shared = new Set(names.flatMap(
+    (n) => json(`org/intake/${n}.json`).with ?? []));
+  return names.filter((n) => !n.startsWith('every-') && !shared.has(n));
+}
 
 test('chats, prices, packages and intakes offer only the five', () => {
   assert.deepEqual(offeredProblems(offered()), []);

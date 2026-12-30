@@ -106,10 +106,6 @@ import gIntakePaid from
   "../../../org/client-arabic/groups/intake-paid.json";
 import gIntakePaidSocial from
   "../../../org/client-arabic/groups/intake-paid-social.json";
-import gIntakePaidSearch from
-  "../../../org/client-arabic/groups/intake-paid-search.json";
-import gIntakeSearchKeywords from
-  "../../../org/client-arabic/groups/intake-search-keywords.json";
 import gIntakeSearchOptimisation from
   "../../../org/client-arabic/groups/intake-search-optimisation.json";
 import gIntakeLogoIdentity from
@@ -212,8 +208,6 @@ const FILES: Readonly<Record<string, File>> = {
   "intake-organic-social": gIntakeOrganicSocial,
   "intake-paid": gIntakePaid,
   "intake-paid-social": gIntakePaidSocial,
-  "intake-paid-search": gIntakePaidSearch,
-  "intake-search-keywords": gIntakeSearchKeywords,
   "intake-search-optimisation": gIntakeSearchOptimisation,
   "intake-logo-identity": gIntakeLogoIdentity,
   "service-chats": gServiceChats,

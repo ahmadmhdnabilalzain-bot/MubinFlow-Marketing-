@@ -322,7 +322,7 @@
      "usedBy": ["logo-identity/logo-kit"], "readFrom": ["site-text"],
      "inHand": "Number and authority as on the licence", "answer": "fact",
      "ownYes": true, "notNeeded": "cards and stamp show no licence",
-     "skipIf": {"line": "pieces", "lacks": ["card", "stamp"]}
+     "skipIf": {"line": "pieces", "lacks": ["cards", "stamp"]}
     },
     {
      "id": "aboutAr", "field": "aboutAr", "required": false,
@@ -334,7 +334,7 @@
      "usedBy": ["logo-identity/logo-kit"], "readFrom": ["site-text"],
      "inHand": "The Arabic text", "answer": "fact", "ownYes": true,
      "notNeeded": "Arabic is not chosen",
-     "skipIf": {"line": "language", "lacks": ["arabic", "\u0639\u0631\u0628"]}
+     "skipIf": {"line": "language", "lacks": ["arabic"]}
     },
     {
      "id": "servicesAr", "field": "servicesAr", "required": false,
@@ -346,7 +346,7 @@
      "usedBy": ["logo-identity/logo-kit"], "readFrom": ["site-text"],
      "inHand": "The Arabic list", "answer": "fact", "ownYes": true,
      "notNeeded": "Arabic is not chosen",
-     "skipIf": {"line": "language", "lacks": ["arabic", "\u0639\u0631\u0628"]}
+     "skipIf": {"line": "language", "lacks": ["arabic"]}
     },
     {
      "id": "addressAr", "field": "addressAr", "required": false,
@@ -355,7 +355,7 @@
      "readFrom": ["site-text", "google-listing"],
      "inHand": "The Arabic address", "answer": "fact", "ownYes": true,
      "notNeeded": "Arabic is not chosen",
-     "skipIf": {"line": "language", "lacks": ["arabic", "\u0639\u0631\u0628"]}
+     "skipIf": {"line": "language", "lacks": ["arabic"]}
     },
     {
      "id": "authorityAr", "field": "authorityAr", "required": false,
@@ -367,7 +367,7 @@
      "usedBy": ["logo-identity/logo-kit"], "readFrom": ["site-text"],
      "inHand": "As on the licence", "answer": "fact", "ownYes": true,
      "notNeeded": "Arabic is not chosen or no licence is shown",
-     "skipIf": {"line": "language", "lacks": ["arabic", "\u0639\u0631\u0628"]}
+     "skipIf": {"line": "language", "lacks": ["arabic"]}
     },
     {
      "id": "stampYes", "field": "stampYes", "required": false,
@@ -421,7 +421,7 @@
      "usedBy": ["logo-identity/logo-kit"], "readFrom": [],
      "inHand": "People, back, size, finish, quantity, specs, QR",
      "answer": "fact", "ownYes": true, "notNeeded": "no card is wanted",
-     "skipIf": {"line": "pieces", "lacks": ["card"]}
+     "skipIf": {"line": "pieces", "lacks": ["cards"]}
     },
     {
      "id": "emailSignature", "field": "emailSignature", "required": false,

@@ -3,7 +3,9 @@
 // nothing beyond it runs. Pure: the facts come in, a verdict goes out.
 // Whether the client owes anything first is the door's (settle-free).
 import type { Order } from "./book";
-import { marketingPriceOf, priceKeyOf, type PriceTable } from "./prices";
+import {
+  MARKETING_PRICE_TABLE, marketingPriceOf, priceKeyOf, type PriceTable,
+} from "./prices";
 import { refuse, type R } from "./result";
 
 export type PayAskCode = "payments-off" | "no-price";
@@ -31,3 +33,12 @@ export function marketingPayAsk(o: Pick<Order, "service" | "package">,
     "The price is not set yet. Your order waits at payment.");
   return { ok: true, netFils: net };
 }
+
+/** The price a service has as it is picked: a content order's comes
+ * with its package, and an unset one is 0 until payment asks. */
+export const priceNow = (prices: PriceTable | undefined,
+  service: string): number => {
+  const key = priceKeyOf({ service } as Order);
+  return (key && marketingPriceOf(prices ?? MARKETING_PRICE_TABLE, key))
+    || 0;
+};
