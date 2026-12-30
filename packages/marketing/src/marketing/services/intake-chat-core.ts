@@ -57,7 +57,6 @@ import {
 import type {
   MarketingIntakeAgentInput, MarketingIntakeChatDeps,
 } from "./intake-chat-types";
-import { marketingDoorRow } from "./intake-door-row";
 import { marketingKeepRecord } from "./survey-keep";
 import { marketingTheirs } from "./consent-unread";
 import {
@@ -373,9 +372,6 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
       ?? "the agent gave no turn"),
     turns: [...r.cur.turns, ...line] };
     const w = await save(held, base);
-    if (w.ok && at) {
-      await marketingDoorRow(d.ports.store, held, held.notice, at);
-    }
     return w.ok ? marketingRefuse("agent-refused", held.notice) : failed(w);
   }
 
