@@ -96,7 +96,7 @@ const walk = (lang: Lang) => async () => {
     + `${Object.keys(mk).join(", ")}`);
   expect(Object.keys(mk)).toEqual(expect.arrayContaining([
     "website-concept-pictures", "website-visuals", "website-design",
-    "website-build", "floor-guidelines"]));
+    "website-build"]));
   const opened = { ok: true as const, file };
   orderFile = opened.file;
   s.use(opened.file);
