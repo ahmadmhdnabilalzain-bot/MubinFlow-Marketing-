@@ -114,3 +114,15 @@ describe("an ad being changed", () => {
         .toBe("approved");
     });
 });
+
+describe("an own edit filed and then not taken", () => {
+  it("is said on the client's view", async () => {
+    const w = await world();
+    // filed past the door, as a yes or a build can land before the tick
+    await w.act({ kind: "edit", creative: "cr-meta",
+      en: "Guaranteed bread", ar: "خبز طازج" }, 1);
+    await w.tick(1);
+    expect(await w.ad("cr-meta")).toMatchObject({
+      refused: expect.stringContaining("a claim we do not make") });
+  });
+});
