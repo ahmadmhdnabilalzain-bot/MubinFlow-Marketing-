@@ -142,20 +142,20 @@ GO apps/web/src/server/notify-run.ts: web copy of the notifier wiring; the
   runner now uses the package itself (packages/host-prod/src/runner-steps.ts:13)
 KEEP engines/blender-image/folio.py: builds the walk-in model;
   packages/site-runtime/src/walk-in/README.md:14
-KEEP library/shadcn/lib/utils.ts: shadcn base layer sites copy from (LEDGER
-  4ni); library/shadcn/README.md:3
-KEEP library/shadcn/ui/badge.tsx: shadcn base layer sites copy from (LEDGER
-  4ni); library/shadcn/README.md:3
-KEEP library/shadcn/ui/button.tsx: shadcn base layer sites copy from (LEDGER
-  4ni); library/shadcn/README.md:3
-KEEP library/shadcn/ui/card.tsx: shadcn base layer sites copy from (LEDGER 4ni);
-  library/shadcn/README.md:3
-KEEP library/shadcn/ui/input.tsx: shadcn base layer sites copy from (LEDGER
-  4ni); library/shadcn/README.md:3
-KEEP library/shadcn/ui/label.tsx: shadcn base layer sites copy from (LEDGER
-  4ni); library/shadcn/README.md:3
-KEEP library/shadcn/ui/separator.tsx: shadcn base layer sites copy from (LEDGER
-  4ni); library/shadcn/README.md:3
+LIBRARY library/shadcn/lib/utils.ts: shadcn base layer (LEDGER 4ni); no order
+  step copies it
+LIBRARY library/shadcn/ui/badge.tsx: shadcn base layer (LEDGER 4ni); no order
+  step copies it
+LIBRARY library/shadcn/ui/button.tsx: shadcn base layer (LEDGER 4ni); no order
+  step copies it
+LIBRARY library/shadcn/ui/card.tsx: shadcn base layer (LEDGER 4ni); no order
+  step copies it
+LIBRARY library/shadcn/ui/input.tsx: shadcn base layer (LEDGER 4ni); no order
+  step copies it
+LIBRARY library/shadcn/ui/label.tsx: shadcn base layer (LEDGER 4ni); no order
+  step copies it
+LIBRARY library/shadcn/ui/separator.tsx: shadcn base layer (LEDGER 4ni); no
+  order step copies it
 GO packages/ad-report/src/map.ts: connector-to-DailySpend mappers; only the
   barrel exports them, winners read raw rows; drop its export from
   packages/ad-report/src/index.ts
@@ -235,16 +235,17 @@ GO packages/host-prod/scripts/w-mail-run.ts: one-off live run of the runner; no
   script, CI file or current guide starts it
 KEEP packages/host-prod/src/settings-doc.ts: writes docs/deploy/settings.md;
   packages/host-prod/tests/settings.test.ts:10
-UNWIRED packages/host-prod/src/study-ports.ts: profile study of the client's and
-  rivals' Instagram (LEDGER 4um); build.ts takes "study" but no host passes it:
-  call igStudyPorts in apps/web/src/server/host-prod.ts where it calls buildHost
+LATER packages/host-prod/src/study-ports.ts: ig-study ports for the profile
+  study (LEDGER 4um), for the new pool; today no host passes "study" (build.ts),
+  so the study step says so
 GO packages/image-effects/live/beat.mjs: judged live round of the effects, done;
   no script or guide runs it; goes with it:
   packages/image-effects/tests/round2-temp.test.ts
 GO packages/image-effects/live/image.mjs: judged live round of the effects,
   done; no script or guide runs it
-KEEP packages/image-effects/live/rows.mjs: void-verdict rule is tested through
-  it; tools/verdict-void.test.mjs:31
+GO packages/image-effects/live/rows.mjs: rows of the finished effects round;
+  goes with live/run.mjs; drop its case from tools/verdict-void.test.mjs; test:
+  tools/verdict-void.test.mjs
 GO packages/image-effects/live/run.mjs: judged live round of the effects, done;
   no script or guide runs it
 GO packages/image-effects/live/sources-map.mjs: judged live round of the
@@ -280,18 +281,32 @@ GO packages/image-score/src/run.ts: picture screening and scorers; no program
 GO packages/image-score/src/screen.ts: picture screening and scorers; no program
   imports the package, only its tests (and the check.yml step that pays for
   them)
-KEEP packages/package-plan/src/check.ts: sold package mix and beats;
-  packages/package-plan/src/index.ts:3
-KEEP packages/package-plan/src/index.ts: sold package mix and beats;
-  packages/social-chain/src/findings.ts:5
-KEEP packages/package-plan/src/mix.ts: sold package mix and beats;
-  packages/package-plan/src/index.ts:2
-KEEP packages/package-plan/src/plan.ts: sold package mix and beats;
-  packages/package-plan/src/index.ts:4
-KEEP packages/package-plan/src/refused.ts: sold package mix and beats;
-  packages/package-plan/src/plan.ts:2
-KEEP packages/package-plan/src/types.ts: sold package mix and beats;
-  packages/package-plan/src/check.ts:1
+GO packages/package-plan/src/check.ts: package mix for social-chain and
+  piece-post, both unused by the program; 12/24 are held by org/packages.json;
+  move its ledger-map evidence rows (1a-4ck, 4vi) first; type imports in
+  social-chain go with it
+GO packages/package-plan/src/index.ts: package mix for social-chain and
+  piece-post, both unused by the program; 12/24 are held by org/packages.json;
+  move its ledger-map evidence rows (1a-4ck, 4vi) first; type imports in
+  social-chain go with it; test: packages/package-plan/tests/plan.test.ts (+8)
+GO packages/package-plan/src/mix.ts: package mix for social-chain and
+  piece-post, both unused by the program; 12/24 are held by org/packages.json;
+  move its ledger-map evidence rows (1a-4ck, 4vi) first; type imports in
+  social-chain go with it; test:
+  packages/package-plan/tests/review-old-id.test.ts (+1)
+GO packages/package-plan/src/plan.ts: package mix for social-chain and
+  piece-post, both unused by the program; 12/24 are held by org/packages.json;
+  move its ledger-map evidence rows (1a-4ck, 4vi) first; type imports in
+  social-chain go with it
+GO packages/package-plan/src/refused.ts: package mix for social-chain and
+  piece-post, both unused by the program; 12/24 are held by org/packages.json;
+  move its ledger-map evidence rows (1a-4ck, 4vi) first; type imports in
+  social-chain go with it
+GO packages/package-plan/src/types.ts: package mix for social-chain and
+  piece-post, both unused by the program; 12/24 are held by org/packages.json;
+  move its ledger-map evidence rows (1a-4ck, 4vi) first; type imports in
+  social-chain go with it; test:
+  packages/package-plan/tests/review-old-id.test.ts
 GO packages/piece-post/src/adapters.ts: old post step; replaced by
   packages/worker-service/src/approved-posts.ts, nothing imports the package
 GO packages/piece-post/src/confirm.ts: old post step; replaced by
@@ -314,18 +329,30 @@ GO packages/piece-post/src/types.ts: old post step; replaced by
 GO packages/piece-post/src/words.ts: old post step; replaced by
   packages/worker-service/src/approved-posts.ts, nothing imports the package;
   goes with it: packages/piece-post/tests/post.test.ts (+1)
-KEEP packages/rival-find/src/find.ts: rival search of the social order;
-  packages/rival-find/src/index.ts:1
-KEEP packages/rival-find/src/index.ts: rival search of the social order;
-  packages/social-chain/src/brief.ts:3
-KEEP packages/rival-find/src/instagram.ts: rival search of the social order;
-  packages/rival-find/src/find.ts:2
-KEEP packages/rival-find/src/niche.ts: rival search of the social order;
-  packages/rival-find/src/find.ts:3
-KEEP packages/rival-find/src/queries.ts: rival search of the social order;
-  packages/rival-find/src/find.ts:1
-KEEP packages/rival-find/src/uae.ts: rival search of the social order;
-  packages/rival-find/src/find.ts:4
+GO packages/rival-find/src/find.ts: rival search of social-chain's
+  runSocialChain/studyAll, which no program calls; the live rival read is
+  rival-find/src/live.ts; social-chain files that import these (part 1) go or
+  are cut with them; test: packages/rival-find/tests/audit-own.test.ts
+GO packages/rival-find/src/index.ts: rival search of social-chain's
+  runSocialChain/studyAll, which no program calls; the live rival read is
+  rival-find/src/live.ts; social-chain files that import these (part 1) go or
+  are cut with them; test: packages/rival-find/tests/find.test.ts (+3)
+GO packages/rival-find/src/instagram.ts: rival search of social-chain's
+  runSocialChain/studyAll, which no program calls; the live rival read is
+  rival-find/src/live.ts; social-chain files that import these (part 1) go or
+  are cut with them; test: packages/rival-find/tests/audit-own.test.ts
+GO packages/rival-find/src/niche.ts: rival search of social-chain's
+  runSocialChain/studyAll, which no program calls; the live rival read is
+  rival-find/src/live.ts; social-chain files that import these (part 1) go or
+  are cut with them; test: packages/rival-find/tests/review-niche.test.ts
+GO packages/rival-find/src/queries.ts: rival search of social-chain's
+  runSocialChain/studyAll, which no program calls; the live rival read is
+  rival-find/src/live.ts; social-chain files that import these (part 1) go or
+  are cut with them
+GO packages/rival-find/src/uae.ts: rival search of social-chain's
+  runSocialChain/studyAll, which no program calls; the live rival read is
+  rival-find/src/live.ts; social-chain files that import these (part 1) go or
+  are cut with them
 GO packages/scene-sequence/live/run-4k120.ts: one-off 4K 120 fps proof
 GO packages/site-booking/live/run.ts: one-off booking live run
 KEEP packages/site-booking/src/recorded.ts: recorded calendar the booking tests
@@ -369,59 +396,77 @@ KEEP packages/site-deploy/src/site-count.ts: part of publishing a client site,
 GO packages/site-editor/live/run.ts: one-off live run of the editor
 GO packages/site-editor/src/index.ts: barrel of the site editor; nothing imports
   the package
-KEEP packages/site-look/src/audit-findings.ts: part of the kept audit-run;
-  packages/site-look/src/audit-run.ts:8
-KEEP packages/site-look/src/audit-llms.ts: no program calls it, but a standard
-  names it as the evidence: docs/standards/skill-matrix-seo-specialist.md:328
-KEEP packages/site-look/src/audit-run.ts: no program calls it, but a standard
-  names it as the evidence: docs/standards/skill-matrix-copywriter.md:199
-KEEP packages/site-look/src/browse.ts: no program calls it, but a standard names
-  it as the evidence: docs/standards/skill-matrix-seo-specialist.md:343
-KEEP packages/site-look/src/tags-consent.ts: part of the kept tags-inspect;
-  packages/site-look/src/tags-inspect.ts:16
-KEEP packages/site-look/src/tags-inspect.ts: no program calls it, but a standard
-  names it as the evidence: docs/standards/skill-matrix-cro-specialist.md:167
-KEEP packages/site-look/src/tags-report.ts: part of the kept tags-inspect;
-  packages/site-look/src/tags-inspect.ts:18
-KEEP packages/site-look/src/tags-rules.ts: no program calls it, but a standard
-  names it as the evidence: docs/standards/skill-matrix-web.md:547
+GO packages/site-look/src/audit-findings.ts: site audit and tag inspection no
+  program calls; the search order audits through packages/site-audit
+  (host-prod/src/search-doors.ts); only standards name it, so re-evidence those
+  rows; drop barrel exports; test: packages/site-look/tests/review-audit.test.ts
+GO packages/site-look/src/audit-llms.ts: site audit and tag inspection no
+  program calls; the search order audits through packages/site-audit
+  (host-prod/src/search-doors.ts); only standards name it, so re-evidence those
+  rows; drop barrel exports; test: packages/site-look/tests/audit-parse.test.ts
+GO packages/site-look/src/audit-run.ts: site audit and tag inspection no program
+  calls; the search order audits through packages/site-audit
+  (host-prod/src/search-doors.ts); only standards name it, so re-evidence those
+  rows; drop barrel exports; test: packages/site-look/tests/audit.test.ts (+1)
+GO packages/site-look/src/browse.ts: site audit and tag inspection no program
+  calls; the search order audits through packages/site-audit
+  (host-prod/src/search-doors.ts); only standards name it, so re-evidence those
+  rows; drop barrel exports
+GO packages/site-look/src/tags-consent.ts: site audit and tag inspection no
+  program calls; the search order audits through packages/site-audit
+  (host-prod/src/search-doors.ts); only standards name it, so re-evidence those
+  rows; drop barrel exports; test: packages/site-look/tests/tags-rules.test.ts
+GO packages/site-look/src/tags-inspect.ts: site audit and tag inspection no
+  program calls; the search order audits through packages/site-audit
+  (host-prod/src/search-doors.ts); only standards name it, so re-evidence those
+  rows; drop barrel exports; test: packages/site-look/tests/tags.test.ts
+GO packages/site-look/src/tags-report.ts: site audit and tag inspection no
+  program calls; the search order audits through packages/site-audit
+  (host-prod/src/search-doors.ts); only standards name it, so re-evidence those
+  rows; drop barrel exports; test: packages/site-look/tests/tags-rules.test.ts
+GO packages/site-look/src/tags-rules.ts: site audit and tag inspection no
+  program calls; the search order audits through packages/site-audit
+  (host-prod/src/search-doors.ts); only standards name it, so re-evidence those
+  rows; drop barrel exports; test: packages/site-look/tests/kit-tags.ts (+1)
 GO packages/site-look/src/vitals.ts: page-visit web vitals; replaced by the
   Lighthouse run in tools/lib/site-vitals.mjs, only the barrel and lab use it;
   goes with it: packages/site-look/tests/vitals.test.ts; drop its export from
   packages/site-look/src/index.ts
-KEEP packages/site-runtime/demo/consent.ts: demo page of the browser test;
-  packages/site-runtime/scripts/build-demo.ts:11
-KEEP packages/site-runtime/demo/interact.ts: demo page of the browser test;
-  packages/site-runtime/scripts/build-demo.ts:10
-KEEP packages/site-runtime/demo/scenes.ts: demo page of the browser test;
-  packages/site-runtime/scripts/build-demo.ts:9
+GO packages/site-runtime/demo/consent.ts: consent banner no order step or block
+  offers (only its demo page); I found no order for it; cut it from
+  consent/index.ts, build-demo.ts, browser test
+LIBRARY packages/site-runtime/demo/interact.ts: demo and test page of the
+  LIBRARY effect parts (LEDGER 5af); they move with those parts
+LIBRARY packages/site-runtime/demo/scenes.ts: demo and test page of the LIBRARY
+  effect parts (LEDGER 5af); they move with those parts
 KEEP packages/site-runtime/demo/scroll.ts: demo page of the browser test;
   packages/site-runtime/scripts/build-demo.ts:34
-KEEP packages/site-runtime/demo/shaders-main.ts: shader demo, npm
-  "build:shaders"; packages/site-runtime/scripts/build-shader-demo.ts:30
+LIBRARY packages/site-runtime/demo/shaders-main.ts: demo and test page of the
+  LIBRARY effect parts (LEDGER 5af); they move with those parts
 KEEP packages/site-runtime/relay/node-server.mjs: self-hosted relay of live
   cursors; tools/live/web-presence/prove.mjs:14
 KEEP packages/site-runtime/relay/presence-relay.mjs: built into client pages or
   its proof; imported by packages/site-runtime/relay/node-server.mjs:10
 KEEP packages/site-runtime/scripts/build-demo.ts: test, demo or harness support
   of kept blocks; packages/site-runtime/tests/browser.test.ts:192
-KEEP packages/site-runtime/scripts/build-shader-demo.ts: built into client pages
-  or its proof; imported by tools/live/frame-rate/pages.mjs:13
+LIBRARY packages/site-runtime/scripts/build-shader-demo.ts: demo and test page
+  of the LIBRARY effect parts (LEDGER 5af); they move with those parts
 KEEP packages/site-runtime/scripts/build-walk-in.ts: builds the filed walk-in
   module (org/own-modules.json); packages/site-runtime/src/walk-in/README.md:11
-KEEP packages/site-runtime/scripts/consent-page.ts: test, demo or harness
-  support of kept blocks; packages/site-runtime/scripts/build-demo.ts:11
+GO packages/site-runtime/scripts/consent-page.ts: consent banner no order step
+  or block offers (only its demo page); I found no order for it; cut it from
+  consent/index.ts, build-demo.ts, browser test
 KEEP packages/site-runtime/scripts/demo-pages.ts: test, demo or harness support
   of kept blocks; packages/site-runtime/scripts/build-demo.ts:8
-KEEP packages/site-runtime/scripts/demo-scenes.ts: test, demo or harness support
-  of kept blocks; packages/site-runtime/scripts/build-demo.ts:9
+LIBRARY packages/site-runtime/scripts/demo-scenes.ts: demo and test page of the
+  LIBRARY effect parts (LEDGER 5af); they move with those parts
 KEEP packages/site-runtime/scripts/gallery-fx-entry.ts: page script of the
   gallery browser test; packages/site-runtime/scripts/gallery-fx-site.ts:9
 KEEP packages/site-runtime/scripts/gallery-fx-site.ts: test, demo or harness
   support of kept blocks;
   packages/site-runtime/src/fx/gallery-fx/gallery-fx.browser.test.ts:6
-KEEP packages/site-runtime/scripts/interact-page.ts: test, demo or harness
-  support of kept blocks; packages/site-runtime/scripts/build-demo.ts:10
+LIBRARY packages/site-runtime/scripts/interact-page.ts: demo and test page of
+  the LIBRARY effect parts (LEDGER 5af); they move with those parts
 KEEP packages/site-runtime/scripts/make-clip-glb.ts: test, demo or harness
   support of kept blocks;
   packages/site-runtime/tests/web-b-clip.browser.test.ts:8
@@ -462,12 +507,15 @@ GO packages/site-runtime/scripts/proof-web-b-screen.ts: one-off proof run that
   prints or files numbers; no script, CI file or guide runs it
 GO packages/site-runtime/scripts/proof-web-b-strands.ts: one-off proof run that
   prints or files numbers; no script, CI file or guide runs it
-KEEP packages/site-runtime/src/colour-ramp.ts: shared part an own module may
-  import ("./src/..."); tools/lib/own-module.mjs:27
-KEEP packages/site-runtime/src/consent/banner.ts: built into client pages or its
-  proof; imported by packages/site-runtime/src/consent/index.ts:9
-KEEP packages/site-runtime/src/consent/focus.ts: built into client pages or its
-  proof; imported by packages/site-runtime/src/consent/banner.ts:8
+LIBRARY packages/site-runtime/src/colour-ramp.ts: website effect parts (LEDGER
+  5af); no block or step offers them (own-module only allows the import; its
+  task names interact/tilt alone)
+GO packages/site-runtime/src/consent/banner.ts: consent banner no order step or
+  block offers (only its demo page); I found no order for it; cut it from
+  consent/index.ts, build-demo.ts, browser test
+GO packages/site-runtime/src/consent/focus.ts: consent banner no order step or
+  block offers (only its demo page); I found no order for it; cut it from
+  consent/index.ts, build-demo.ts, browser test
 KEEP packages/site-runtime/src/consent/texts.ts: built into client pages or its
   proof; imported by packages/site-runtime/src/consent/index.ts:10
 KEEP packages/site-runtime/src/fx/bg-liquid/ferro.ts: built into client pages or
@@ -562,9 +610,9 @@ KEEP packages/site-runtime/src/fx/globe/uae-map.ts: built into client pages or
   its proof; imported by packages/site-runtime/src/fx/globe/globe.ts:10
 KEEP packages/site-runtime/src/fx/globe/view.ts: built into client pages or its
   proof; imported by packages/site-runtime/src/fx/globe/globe.ts:12
-KEEP packages/site-runtime/src/fx/glow-surfaces/border-beam.ts: built into
-  client pages or its proof; imported by
-  packages/site-runtime/src/fx/glow-surfaces/index.ts:6
+LIBRARY packages/site-runtime/src/fx/glow-surfaces/border-beam.ts: website
+  effect parts (LEDGER 5af); no block or step offers them (own-module only
+  allows the import; its task names interact/tilt alone)
 KEEP packages/site-runtime/src/fx/glow-surfaces/contrast.ts: built into client
   pages or its proof; imported by
   packages/site-runtime/src/fx/glow-surfaces/index.ts:4
@@ -599,9 +647,9 @@ KEEP packages/site-runtime/src/fx/live-cursors/protocol.ts: built into client
 KEEP packages/site-runtime/src/fx/live-cursors/talk.ts: built into client pages
   or its proof; imported by
   packages/site-runtime/src/fx/live-cursors/mount.ts:14
-KEEP packages/site-runtime/src/fx/micro-tactile/confetti.ts: built into client
-  pages or its proof; imported by
-  packages/site-runtime/src/fx/micro-tactile/index.ts:11
+LIBRARY packages/site-runtime/src/fx/micro-tactile/confetti.ts: website effect
+  parts (LEDGER 5af); no block or step offers them (own-module only allows the
+  import; its task names interact/tilt alone)
 KEEP packages/site-runtime/src/fx/micro-tactile/copy.ts: built into client pages
   or its proof; imported by
   packages/site-runtime/src/fx/micro-tactile/index.ts:5
@@ -775,64 +823,80 @@ KEEP packages/site-runtime/src/held.ts: built into client pages or its proof;
   imported by tools/lib/web-runtime/scroll.ts:7
 KEEP packages/site-runtime/src/interact/budget.ts: built into client pages or
   its proof; imported by packages/site-runtime/src/fx/bg-retro/index.ts:8
-KEEP packages/site-runtime/src/interact/cursor.ts: shared part an own module may
-  import ("./src/..."); tools/lib/own-module.mjs:27
-KEEP packages/site-runtime/src/interact/hover-distort.ts: shared part an own
-  module may import ("./src/..."); tools/lib/own-module.mjs:27
+LIBRARY packages/site-runtime/src/interact/cursor.ts: website effect parts
+  (LEDGER 5af); no block or step offers them (own-module only allows the import;
+  its task names interact/tilt alone)
+LIBRARY packages/site-runtime/src/interact/hover-distort.ts: website effect
+  parts (LEDGER 5af); no block or step offers them (own-module only allows the
+  import; its task names interact/tilt alone)
 KEEP packages/site-runtime/src/interact/math.ts: built into client pages or its
   proof; imported by packages/site-runtime/src/fx/glow-surfaces/border-beam.ts:7
 KEEP packages/site-runtime/src/interact/motion.ts: built into client pages or
   its proof; imported by
   packages/site-runtime/src/fx/cursor-image/burn-through.ts:8
-KEEP packages/site-runtime/src/interact/sound.ts: shared part an own module may
-  import ("./src/..."); tools/lib/own-module.mjs:27
+LIBRARY packages/site-runtime/src/interact/sound.ts: website effect parts
+  (LEDGER 5af); no block or step offers them (own-module only allows the import;
+  its task names interact/tilt alone)
 KEEP packages/site-runtime/src/interact/tilt.ts: shared part an own module may
   import ("./src/..."); tools/lib/own-module.mjs:27
-KEEP packages/site-runtime/src/scenes/camera-path.ts: shared part an own module
-  may import ("./src/..."); tools/lib/own-module.mjs:27
-KEEP packages/site-runtime/src/scenes/glass.ts: shared part an own module may
-  import ("./src/..."); tools/lib/own-module.mjs:27
-KEEP packages/site-runtime/src/scenes/grid.ts: shared part an own module may
-  import ("./src/..."); tools/lib/own-module.mjs:27
+LIBRARY packages/site-runtime/src/scenes/camera-path.ts: website effect parts
+  (LEDGER 5af); no block or step offers them (own-module only allows the import;
+  its task names interact/tilt alone)
+LIBRARY packages/site-runtime/src/scenes/glass.ts: website effect parts (LEDGER
+  5af); no block or step offers them (own-module only allows the import; its
+  task names interact/tilt alone)
+LIBRARY packages/site-runtime/src/scenes/grid.ts: website effect parts (LEDGER
+  5af); no block or step offers them (own-module only allows the import; its
+  task names interact/tilt alone)
 KEEP packages/site-runtime/src/scenes/math.ts: built into client pages or its
   proof; imported by tools/lib/web-runtime/media/layer.ts:5
-KEEP packages/site-runtime/src/scenes/particles.ts: shared part an own module
-  may import ("./src/..."); tools/lib/own-module.mjs:27
-KEEP packages/site-runtime/src/scenes/shapes.ts: shared part an own module may
-  import ("./src/..."); tools/lib/own-module.mjs:27
+LIBRARY packages/site-runtime/src/scenes/particles.ts: website effect parts
+  (LEDGER 5af); no block or step offers them (own-module only allows the import;
+  its task names interact/tilt alone)
+LIBRARY packages/site-runtime/src/scenes/shapes.ts: website effect parts (LEDGER
+  5af); no block or step offers them (own-module only allows the import; its
+  task names interact/tilt alone)
 KEEP packages/site-runtime/src/scenes/turntable.ts: built into client pages or
   its proof; imported by tools/lib/web-runtime/media/layer.ts:6
-KEEP packages/site-runtime/src/shaders/distortion.ts: built into client pages or
-  its proof; imported by packages/site-runtime/src/shaders/index.ts:2
+LIBRARY packages/site-runtime/src/shaders/distortion.ts: website effect parts
+  (LEDGER 5af); no block or step offers them (own-module only allows the import;
+  its task names interact/tilt alone)
 KEEP packages/site-runtime/src/shaders/fallback.ts: built into client pages or
   its proof; imported by packages/site-runtime/src/fx/bg-liquid/index.ts:8
-KEEP packages/site-runtime/src/shaders/film.ts: built into client pages or its
-  proof; imported by packages/site-runtime/src/shaders/index.ts:6
-KEEP packages/site-runtime/src/shaders/flow-field.ts: built into client pages or
-  its proof; imported by packages/site-runtime/src/shaders/index.ts:4
+LIBRARY packages/site-runtime/src/shaders/film.ts: website effect parts (LEDGER
+  5af); no block or step offers them (own-module only allows the import; its
+  task names interact/tilt alone)
+LIBRARY packages/site-runtime/src/shaders/flow-field.ts: website effect parts
+  (LEDGER 5af); no block or step offers them (own-module only allows the import;
+  its task names interact/tilt alone)
 KEEP packages/site-runtime/src/shaders/fluid-gradient.ts: built into client
   pages or its proof; imported by
   packages/site-runtime/src/web-b/fluid/index.ts:4
 KEEP packages/site-runtime/src/shaders/glsl.ts: built into client pages or its
   proof; imported by packages/site-runtime/src/shaders/index.ts:24
-KEEP packages/site-runtime/src/shaders/index.ts: built into client pages or its
-  proof; imported by packages/site-runtime/scripts/build-shader-demo.ts:7
-KEEP packages/site-runtime/src/shaders/iridescent.ts: built into client pages or
-  its proof; imported by packages/site-runtime/src/shaders/index.ts:7
+LIBRARY packages/site-runtime/src/shaders/index.ts: website effect parts (LEDGER
+  5af); no block or step offers them (own-module only allows the import; its
+  task names interact/tilt alone)
+LIBRARY packages/site-runtime/src/shaders/iridescent.ts: website effect parts
+  (LEDGER 5af); no block or step offers them (own-module only allows the import;
+  its task names interact/tilt alone)
 KEEP packages/site-runtime/src/shaders/material.ts: built into client pages or
   its proof; imported by packages/site-runtime/src/shaders/index.ts:27
 KEEP packages/site-runtime/src/shaders/pass.ts: built into client pages or its
   proof; imported by packages/site-runtime/src/shaders/index.ts:26
 KEEP packages/site-runtime/src/shaders/post.ts: built into client pages or its
   proof; imported by packages/site-runtime/src/shaders/index.ts:29
-KEEP packages/site-runtime/src/shaders/reveal-masks.ts: built into client pages
-  or its proof; imported by packages/site-runtime/src/shaders/index.ts:3
-KEEP packages/site-runtime/src/shaders/ripple.ts: built into client pages or its
-  proof; imported by packages/site-runtime/src/shaders/index.ts:8
+LIBRARY packages/site-runtime/src/shaders/reveal-masks.ts: website effect parts
+  (LEDGER 5af); no block or step offers them (own-module only allows the import;
+  its task names interact/tilt alone)
+LIBRARY packages/site-runtime/src/shaders/ripple.ts: website effect parts
+  (LEDGER 5af); no block or step offers them (own-module only allows the import;
+  its task names interact/tilt alone)
 KEEP packages/site-runtime/src/shaders/types.ts: built into client pages or its
   proof; imported by packages/site-runtime/src/shaders/fallback.ts:4
-KEEP packages/site-runtime/src/tokens.ts: shared part an own module may import
-  ("./src/..."); tools/lib/own-module.mjs:27
+LIBRARY packages/site-runtime/src/tokens.ts: website effect parts (LEDGER 5af);
+  no block or step offers them (own-module only allows the import; its task
+  names interact/tilt alone)
 KEEP packages/site-runtime/src/walk-in/checks.ts: proves the filed walk-in
   module (LEDGER 5cb); packages/site-runtime/tests/walk-in.browser.test.ts:9
 KEEP packages/site-runtime/src/web-b/alpha/index.ts: built into client pages or
@@ -889,8 +953,9 @@ KEEP packages/site-runtime/src/web-b/keys/group.ts: built into client pages or
   its proof; imported by packages/site-runtime/src/web-b/keys/index.ts:12
 KEEP packages/site-runtime/src/web-b/keys/index.ts: built into client pages or
   its proof; imported by tools/lib/web-runtime/web-b/keys.ts:6
-KEEP packages/site-runtime/src/web-b/ktx2/index.ts: built into client pages or
-  its proof; imported by tools/live/web-blocks/adapters-web-b.ts:16
+LIBRARY packages/site-runtime/src/web-b/ktx2/index.ts: website effect parts
+  (LEDGER 5af); no block or step offers them (own-module only allows the import;
+  its task names interact/tilt alone)
 KEEP packages/site-runtime/src/web-b/loader/index.ts: built into client pages or
   its proof; imported by tools/lib/web-runtime/web-b/loader.ts:5
 KEEP packages/site-runtime/src/web-b/loader/progress.ts: built into client pages
@@ -947,24 +1012,24 @@ KEEP packages/studio/src/families/stylise/cases.ts: named cases of a live
   family; packages/studio/src/families/stylise/index.ts:11
 GO packages/studio/src/fonts.ts: font pair constant; only the barrel exports it;
   drop its export from packages/studio/src/index.ts
-KEEP packages/studio/src/sound/doc.ts: no program calls it, but the sound
-  designer pack hands it to the agent: skills/sound-design/tools.md:76
-KEEP packages/studio/src/sound/fft.ts: no program calls it, but the sound
-  designer pack hands it to the agent: skills/sound-design/tools.md:76
-KEEP packages/studio/src/sound/finder.ts: no program calls it, but the sound
-  designer pack hands it to the agent: skills/sound-design/tools.md:76
-KEEP packages/studio/src/sound/grid.ts: no program calls it, but the sound
-  designer pack hands it to the agent: skills/sound-design/tools.md:76
-KEEP packages/studio/src/sound/index.ts: no program calls it, but the sound
-  designer pack hands it to the agent: skills/sound-design/tools.md:76
-KEEP packages/studio/src/sound/mix.ts: no program calls it, but the sound
-  designer pack hands it to the agent: skills/sound-design/tools.md:76
-KEEP packages/studio/src/sound/render.ts: no program calls it, but the sound
-  designer pack hands it to the agent: skills/sound-design/tools.md:76
-KEEP packages/studio/src/sound/speech.ts: no program calls it, but the sound
-  designer pack hands it to the agent: skills/sound-design/tools.md:76
-KEEP packages/studio/src/sound/track.ts: no program calls it, but the sound
-  designer pack hands it to the agent: skills/sound-design/tools.md:76
+LIBRARY packages/studio/src/sound/doc.ts: sound studio (LEDGER 4jv); no order
+  step calls it, only the sound-design skill pack, which no agent reads
+LIBRARY packages/studio/src/sound/fft.ts: sound studio (LEDGER 4jv); no order
+  step calls it, only the sound-design skill pack, which no agent reads
+LIBRARY packages/studio/src/sound/finder.ts: sound studio (LEDGER 4jv); no order
+  step calls it, only the sound-design skill pack, which no agent reads
+LIBRARY packages/studio/src/sound/grid.ts: sound studio (LEDGER 4jv); no order
+  step calls it, only the sound-design skill pack, which no agent reads
+LIBRARY packages/studio/src/sound/index.ts: sound studio (LEDGER 4jv); no order
+  step calls it, only the sound-design skill pack, which no agent reads
+LIBRARY packages/studio/src/sound/mix.ts: sound studio (LEDGER 4jv); no order
+  step calls it, only the sound-design skill pack, which no agent reads
+LIBRARY packages/studio/src/sound/render.ts: sound studio (LEDGER 4jv); no order
+  step calls it, only the sound-design skill pack, which no agent reads
+LIBRARY packages/studio/src/sound/speech.ts: sound studio (LEDGER 4jv); no order
+  step calls it, only the sound-design skill pack, which no agent reads
+LIBRARY packages/studio/src/sound/track.ts: sound studio (LEDGER 4jv); no order
+  step calls it, only the sound-design skill pack, which no agent reads
 GO packages/studio/src/titles/cli.ts: title CLI / barrel; the title job imports
   make.ts and order.ts directly (tools/lib/title-job.mjs)
 GO packages/studio/src/titles/index.ts: title CLI / barrel; the title job
@@ -1019,23 +1084,24 @@ KEEP packages/ui-library/src/elements/bank/css-scan.ts: style check of live
   elements; packages/ui-library/src/elements/bank/bank.test.ts:8
 KEEP packages/ui-library/src/elements/charts/records.ts: writes the element
   records the maker reads; tools/lib/element-library.mjs:20
-KEEP packages/ui-library/src/elements/check/sheet.ts: sheet helper of the
-  element checks; packages/ui-library/src/elements/check/index.ts:7
+GO packages/ui-library/src/elements/check/sheet.ts: picture sheet for hand
+  review; only the GO capture scripts take renderSheet; cut its export from
+  check/index.ts
 KEEP packages/ui-library/src/elements/feedback/records.ts: writes the element
   records the maker reads; tools/lib/element-library.mjs:20
 KEEP packages/ui-library/src/elements/forms/records.ts: writes the element
   records the maker reads; tools/lib/element-library.mjs:20
 GO packages/ui-library/src/elements/forms/states.ts: picture sheet of elements,
   hand-run once
-KEEP packages/ui-library/src/elements/index-views/index.ts: index-views element
-  and its test page;
-  packages/ui-library/src/elements/index-views/index-views.test.tsx:10
-KEEP packages/ui-library/src/elements/index-views/page-entry.tsx: index-views
-  element and its test page;
-  packages/ui-library/src/elements/index-views/index-views.test.tsx:10
-KEEP packages/ui-library/src/elements/index-views/page.ts: index-views element
-  and its test page;
-  packages/ui-library/src/elements/index-views/index-views.test.tsx:10
+LIBRARY packages/ui-library/src/elements/index-views/index.ts: index-views
+  element and test page (LEDGER 4ni UI library); no catalogue row or order step
+  offers it
+LIBRARY packages/ui-library/src/elements/index-views/page-entry.tsx: index-views
+  element and test page (LEDGER 4ni UI library); no catalogue row or order step
+  offers it
+LIBRARY packages/ui-library/src/elements/index-views/page.ts: index-views
+  element and test page (LEDGER 4ni UI library); no catalogue row or order step
+  offers it
 KEEP packages/ui-library/src/elements/kit-records.ts: writes the element records
   the maker reads; tools/lib/element-library.mjs:20
 GO packages/ui-library/src/elements/kit-sheet.ts: picture sheet of elements,
@@ -1044,28 +1110,28 @@ KEEP packages/ui-library/src/elements/layout/records.ts: writes the element
   records the maker reads; tools/lib/element-library.mjs:20
 KEEP packages/vector-kit/scripts/fetch-fonts.ts: fetches the fonts the kit
   needs; npm "fonts" packages/vector-kit/package.json:10
-KEEP packages/vector-kit/src/blur.ts: the logo designer's vector kit;
-  skills/logo-designer/tools.md:62, docs/standards/skill-matrix-logo.md:19
-KEEP packages/vector-kit/src/contrast.ts: the logo designer's vector kit;
-  skills/logo-designer/tools.md:62, docs/standards/skill-matrix-logo.md:19
+LIBRARY packages/vector-kit/src/blur.ts: logo vector kit (LEDGER 4en); no order
+  step offers it (lettering tools use only its fonts and measure)
+LIBRARY packages/vector-kit/src/contrast.ts: logo vector kit (LEDGER 4en); no
+  order step offers it (lettering tools use only its fonts and measure)
 KEEP packages/vector-kit/src/grid.ts: the logo designer's vector kit;
   skills/logo-designer/tools.md:62, docs/standards/skill-matrix-logo.md:19
 KEEP packages/vector-kit/src/measure.ts: the logo designer's vector kit;
   skills/logo-designer/tools.md:62, docs/standards/skill-matrix-logo.md:19
-KEEP packages/vector-kit/src/offset.ts: the logo designer's vector kit;
-  skills/logo-designer/tools.md:62, docs/standards/skill-matrix-logo.md:19
-KEEP packages/vector-kit/src/optical.ts: the logo designer's vector kit;
-  skills/logo-designer/tools.md:62, docs/standards/skill-matrix-logo.md:19
-KEEP packages/vector-kit/src/sheet.ts: the logo designer's vector kit;
-  skills/logo-designer/tools.md:62, docs/standards/skill-matrix-logo.md:19
-KEEP packages/vector-kit/src/small.ts: the logo designer's vector kit;
-  skills/logo-designer/tools.md:62, docs/standards/skill-matrix-logo.md:19
-KEEP packages/vector-kit/src/svg.ts: the logo designer's vector kit;
-  skills/logo-designer/tools.md:62, docs/standards/skill-matrix-logo.md:19
-KEEP packages/vector-kit/src/weight.ts: the logo designer's vector kit;
-  skills/logo-designer/tools.md:62, docs/standards/skill-matrix-logo.md:19
-KEEP packages/vector-kit/src/wordmark.ts: the logo designer's vector kit;
-  skills/logo-designer/tools.md:62, docs/standards/skill-matrix-logo.md:19
+LIBRARY packages/vector-kit/src/offset.ts: logo vector kit (LEDGER 4en); no
+  order step offers it (lettering tools use only its fonts and measure)
+LIBRARY packages/vector-kit/src/optical.ts: logo vector kit (LEDGER 4en); no
+  order step offers it (lettering tools use only its fonts and measure)
+LIBRARY packages/vector-kit/src/sheet.ts: logo vector kit (LEDGER 4en); no order
+  step offers it (lettering tools use only its fonts and measure)
+LIBRARY packages/vector-kit/src/small.ts: logo vector kit (LEDGER 4en); no order
+  step offers it (lettering tools use only its fonts and measure)
+LIBRARY packages/vector-kit/src/svg.ts: logo vector kit (LEDGER 4en); no order
+  step offers it (lettering tools use only its fonts and measure)
+LIBRARY packages/vector-kit/src/weight.ts: logo vector kit (LEDGER 4en); no
+  order step offers it (lettering tools use only its fonts and measure)
+LIBRARY packages/vector-kit/src/wordmark.ts: logo vector kit (LEDGER 4en); no
+  order step offers it (lettering tools use only its fonts and measure)
 GO packages/vectorise/src/kit.ts: hand-off to vector-kit; only its test calls
   vectoriseForKit; goes with it: packages/vectorise/tests/vectorise.test.ts
 KEEP tests/journeys/at-once.ts: test reporter of the journeys;
