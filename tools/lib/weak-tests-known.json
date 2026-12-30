@@ -177,7 +177,6 @@
   "every:832c8d604a"
  ],
  "packages/contract/tests/marketing-product.test.ts": [
-  "loop-only:c3f53a65dd",
   "loop-only:3451ff3960"
  ],
  "packages/contract/tests/marketing-registry.test.ts": [
