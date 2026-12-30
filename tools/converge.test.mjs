@@ -3,7 +3,6 @@
 // (tools/lib/gate-rules*.mjs): `make` runs that list, the agent's
 // `artifact_check` runs the same list on a draft, and the maker's and
 // the reviewer's task text is printed from it.
-import { LIVE } from './lib/website-order.mjs';
 import { barLines, withSector } from './lib/sector-bar-testkit.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -150,13 +149,13 @@ test('am-40: every list a gate checks is printed from the order',
 
 test('the CLI keeps the five as make keeps them', async () => {
   const { keptOf } = await import('./concept-gates.mjs');
-  const orderFile = `${LIVE}/order.json`;
+  const orderFile = 'jobs/mubinflow-ae-site/order.json';
   await inFixture(FIXTURE, async ({ order, kept }) => {
     const got = await keptOf(order, orderFile);
     assert.deepEqual(got.kept.map((c) => c.headline),
       kept.map((c) => c.headline));
     const wire = JSON.parse(fs.readFileSync(
-      `${LIVE}/docs/website-concept-wire.json`, 'utf8'));
+      'jobs/mubinflow-ae-site/docs/website-concept-wire.json', 'utf8'));
     assert.equal(got.kept[0].headline, wire.directions[0].headline);
   });
 });

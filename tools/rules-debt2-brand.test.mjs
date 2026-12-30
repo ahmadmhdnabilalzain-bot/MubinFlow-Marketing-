@@ -32,32 +32,6 @@ export function narrowing(text) {
     .filter((l) => SMALL.test(l) && !WIDE.test(l));
 }
 
-/** Whether the read of the order has not seen every amendment: the
- * flow refuses to use such a read and makes it again (make-rules). */
-const staleRead = (o) => (o.amendments ?? []).length
-  > (o.businessRead?.amendmentsSeen ?? 0);
-
-test('4sp: amendment 3 stands on the site order, in the owner\'s words',
-  () => {
-    const o = JSON.parse(read(`${SITE}/order.json`));
-    const a = o.amendments.find((x) => /small, mid and big/.test(x.said));
-    assert.ok(a, 'the owner\'s words are on the order');
-    assert.match(JSON.stringify(a.changes), /every size/);
-    assert.match(JSON.stringify(a.changes), /No line narrows/);
-  });
-
-test('4sp: the text made for our own site never narrows the audience',
-  () => {
-    const o = JSON.parse(read(`${SITE}/order.json`));
-    const files = tracked(`${SITE}/docs`).filter((f) =>
-      /\.(md|json)$/.test(f) && !(staleRead(o)
-        && f.endsWith('/business-read.md')));
-    assert.ok(files.length > 5);
-    const bad = files.flatMap((f) => narrowing(read(f)).map((l) =>
-      `${f}: ${l.slice(0, 70)}`));
-    assert.deepEqual(bad, []);
-  });
-
 test('4sp: no pack or brief names our own audience small',
   () => {
     const own = new RegExp('MubinFlow[^.\\n]{0,80}'

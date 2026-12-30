@@ -1,5 +1,6 @@
 // The money rules of the whole-site build (W-SITE-BUILD): a held review
 // is never paid for twice, and only what failed is asked again.
+import './lib/own-site-live.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

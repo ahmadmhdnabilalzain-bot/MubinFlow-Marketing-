@@ -1,6 +1,7 @@
 // A lost voice or shot on the real order (the owner's own, one piece at
 // a time): the piece has its one row from the start, the video job never
 // reads done, and either row's goOn buys that part once and delivers.
+import './lib/own-site-live.mjs';
 import './lib/ts-load.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';

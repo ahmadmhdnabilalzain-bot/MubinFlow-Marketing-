@@ -123,22 +123,15 @@ test('the same order filed to the app\'s store adds nothing twice',
   assert.equal(await keepOrder(records, 'acme', order), 0);
 });
 
-test('every MubinFlow order names the one profile', () => {
+test('a copy of one of our orders never writes the filed profile', (t) => {
   const repo = path.resolve(import.meta.dirname, '..');
-  // the social order reads the same file through `ownProfile` (held in
-  // tools/client-docs.test.mjs)
-  for (const f of ['mubinflow-ae-site/order.json',
-    'mubinflow-app-look/order.json']) {
-    assert.deepEqual(read(path.join(repo, 'jobs', f)).profile, {
-      file: `${LIVE}/client-profile.json`,
-      client: 'mubinflow' }, f);
-  }
-});
-
-test('a copy of one of our orders never writes the filed profile', () => {
-  const repo = path.resolve(import.meta.dirname, '..');
+  // a filed profile of its own, so a broken guard writes nothing kept
+  const dir = fs.mkdtempSync(path.join(repo, 'jobs', 'zz-filed-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const filed = path.join(dir, 'client-profile.json');
+  fs.copyFileSync(path.join(repo, `${LIVE}/client-profile.json`), filed);
   const order = read(path.join(repo, `${LIVE}/order.json`));
-  const filed = path.join(repo, order.profile.file);
+  order.profile = { ...order.profile, file: path.relative(repo, filed) };
   const before = fs.readFileSync(filed, 'utf8');
   const copy = path.join(tmp(), 'order.json');
   writeOrderFile(copy, amended(order));

@@ -1,5 +1,6 @@
 // A ruled repair of a whole site: the seats that plan and write it are
 // given the refused build and its pictures; the reviewer no picture.
+import './lib/own-site-live.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

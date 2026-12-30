@@ -117,7 +117,7 @@ export function oneProduct(read, name = OWN.business) {
 
 /** True where a test run would write a job filed in this checkout. */
 const filedUnderTest = (at) => Boolean(process.env.NODE_TEST_CONTEXT
-  || process.env.VITEST) && at.startsWith(path.join(root, 'jobs', path.sep));
+  || process.env.VITEST) && at.startsWith(path.join(root, path.sep));
 
 /** Our own client's one profile (4zq), as the order of one product reads
  * it: the file the signed website order names, under this order's client

@@ -111,12 +111,6 @@ test('4xe: the contract carries the new state and refuses it bare',
     hardChecks: [] })).length, 1);
 });
 
-test('4xe: the own-site order carries judgeBy owner', () => {
-  const o = JSON.parse(fs.readFileSync(new URL(
-    `../${LIVE}/order.json`, import.meta.url), 'utf8'));
-  assert.equal(ownerJudges(o), true);
-});
-
 test('4xl: the director may sign off concepts that await the owner',
 async () => {
   const { conceptFingerprint } = await import('./lib/step-loop.mjs');

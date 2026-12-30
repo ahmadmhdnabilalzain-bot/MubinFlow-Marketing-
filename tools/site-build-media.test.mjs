@@ -2,6 +2,7 @@
 // film, scroll frame set, live 3D model) on the home page and the pages
 // the design names, under the page's own words; a made medium on no
 // page, and a medium the order did not make, fail by name.
+import './lib/own-site-live.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

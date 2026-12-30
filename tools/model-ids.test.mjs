@@ -22,7 +22,9 @@ const EXEMPT = [/\.test\.[a-z]+$/, /\/tests\//,
   /^packages\/media-gen\/src\/prices-anthropic\.ts$/,
   /^tools\/lib\/usage-prices\.json$/,
   // the seats that made filed records
-  /^tools\/lib\/past-seats\.mjs$/];
+  /^tools\/lib\/past-seats\.mjs$/,
+  // filed records of one old order, names as they ran
+  /^tools\/fixtures\/website-order\//];
 
 export function oldModelLines(file, text) {
   return text.split('\n').flatMap((l, i) =>

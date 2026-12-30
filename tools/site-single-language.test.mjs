@@ -1,6 +1,7 @@
 // LEDGER 5bf: an order in one language builds pages in that language
 // only: addresses, front door, menu, switcher, direction, search data
 // and the 404 page follow the answer.
+import './lib/own-site-live.mjs';
 import { FROZEN } from './lib/website-order.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';

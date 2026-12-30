@@ -828,7 +828,8 @@
     ]
   },
   "productFeatures": {
-    "file": "jobs/mubinflow-ae-site/docs/product-features.json"
+    "file":
+      "tools/fixtures/website-order/live/docs/product-features.json"
   },
   "sectorPatterns": {
     "names": [

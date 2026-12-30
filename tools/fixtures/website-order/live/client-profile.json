@@ -941,7 +941,7 @@
    "say": "MubinFlow - Marketing is a complete system for a company's marketing work, from social posts and ads to logos, websites and search content. Built for UAE businesses of every size, the system works in Arabic and English. Its screens bring planned content and creative ideas into one place.",
    "source": {
     "kind": "brief",
-    "ref": "tools/fixtures/website-order/live/docs/website-copy.json, /marketing"
+    "ref": "jobs/mubinflow-ae-site/docs/website-copy.json, /marketing"
    },
    "at": "2026-12-22T20:14:07.582Z"
   },
@@ -952,7 +952,7 @@
    "say": "The MubinFlow - Marketing screens include a content calendar and a concepts view. The calendar sets out planned content, and the concepts view holds creative ideas for your company. Both sit in the same system, so planning and creative work stay together rather than in separate tools.",
    "source": {
     "kind": "brief",
-    "ref": "tools/fixtures/website-order/live/docs/website-copy.json, /marketing"
+    "ref": "jobs/mubinflow-ae-site/docs/website-copy.json, /marketing"
    },
    "at": "2026-12-22T20:14:07.582Z"
   },
@@ -963,7 +963,7 @@
    "say": "Our smart system prepares your social posts, ads, logos, websites and SEO and GEO content (being found on Google and named in smart assistants' answers). You approve every piece before it is used. You also see what was done and its cost. Press Start MubinFlow - Marketing to open the app and begin working on your company's marketing.",
    "source": {
     "kind": "brief",
-    "ref": "tools/fixtures/website-order/live/docs/website-copy.json, /marketing"
+    "ref": "jobs/mubinflow-ae-site/docs/website-copy.json, /marketing"
    },
    "at": "2026-12-22T20:14:07.582Z"
   },

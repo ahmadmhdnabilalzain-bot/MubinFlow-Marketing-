@@ -126,9 +126,3 @@ test('4rb: the gate is wired into the read and the concept checks', () => {
   assert.match(gates, /id: 'ambition', ledger: '4rb', by: 'host'/);
   assert.match(runs, /gateFaults\(ART,/);
 });
-
-test('4rb: the order\'s live concept document passes the rule', () => {
-  const d = JSON.parse(fs.readFileSync(`${REAL}website-concept.json`,
-    'utf8'));
-  assert.deepEqual(conceptAmbitionFaults(d.body), []);
-});

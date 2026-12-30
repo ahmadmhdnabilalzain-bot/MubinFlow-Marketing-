@@ -176,6 +176,7 @@ export const HISTORY = [
   ['org/acceptance/', 'acceptance records'],
   ['lab/', 'experiments'],
   ['jobs/', 'built jobs'],
+  ['tools/fixtures/website-order/', 'records of one old order'],
 ];
 
 /** History whose lines may name a removed thing but may not miscount the
