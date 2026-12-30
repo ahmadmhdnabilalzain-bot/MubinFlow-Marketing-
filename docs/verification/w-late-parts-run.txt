@@ -100,3 +100,32 @@ A colleague, copywriter, asks you something in the middle of their task. You
 may first ask anyone you need (`consult`). Answer with `consult_answer` (
 
 ```
+
+## 5. w-built-from: cite only what is filed; no film without its brief
+
+Tool host, artifact_submit, social-media-manager on community-rules:
+cites brand-guidelines v77 (never filed): refused: store-failed: the document 
+builds on brand-guidelines v77, which is not on file for this client and order: 
+find the filed document with artifact_read and cite that version; if none is 
+filed, say it is missing and escalate. Never leave a source out to get the 
+write through
+cites only what is filed 
+[{"artifact":"brand-guidelines","version":1},{"artifact":"marketing-strategy","v
+ersion":1}]: accepted
+
+The order flow, stand-in seats (tools/social-script-gate.test.mjs):
+✔ the month plan pays for nothing and gives the script
+✔ the whole set pays for nothing and gives the script
+✔ one piece at a time pays for nothing and gives the script
+✔ a comment redo of an unapproved video pays for nothing
+✔ a repair of an unapproved video pays for nothing
+✔ once approved the video is made, and its redo may be too
+✔ an approval holds for its own words only
+✔ a month of 12: each video gets its own signed brief
+✔ a month of 24: each video gets its own signed brief
+✔ no film with no writer of the brief
+✔ no film while the seat returns the brief
+✔ no film while a question waits
+✔ take the signature away and nothing more is made
+ℹ pass 13
+ℹ fail 0
