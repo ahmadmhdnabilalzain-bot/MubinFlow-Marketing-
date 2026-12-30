@@ -1,6 +1,8 @@
 // The services of a job: the ids the product names, and the scope
 // stored for a client's period.
 import { marketingOrderPlanKey } from "@payroll/contract";
+import { marketingOwnClient, marketingOwnServices }
+  from "@payroll/marketing/marketing";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { MarketingTask } from "@payroll/contract";
@@ -30,6 +32,8 @@ async function workPeriod(store: Store, t: MarketingTask) {
  * period; a talk walked before any work has one, its only paid order's.
  * A talk before payment takes its intake chats'. */
 async function bought(store: Store, t: MarketingTask, period: string) {
+  // our own order's client buys nothing: its orders name the service
+  if (marketingOwnClient(t.client)) return marketingOwnServices(t.client);
   const l = await store.list(t.client, "signup-order");
   const paid = l.ok ? l.records.map((r) => r.record)
     .filter((o) => o.state === "paid" && o.service !== undefined) : [];
