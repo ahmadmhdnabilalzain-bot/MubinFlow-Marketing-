@@ -72,9 +72,10 @@ describe("the support drafter", () => {
       + "spawn('sleep', ['30'], { stdio: 'inherit' });\n"
       + "setInterval(() => {}, 1000);\n");
     const draft = claudeSeatDrafter(root, root, bare, "INT-t", 500);
-    const got = await draft({ seat: "account-manager", matter: "other",
-      topic: "other", lang: "en", message: "hello", round: 1 } as never);
-    expect(got).toMatchObject({ ok: false,
-      message: expect.stringContaining("time limit") });
+    // a hung seat has given no answer: thrown on as silence
+    await expect(draft({ seat: "account-manager", matter: "other",
+      topic: "other", lang: "en", message: "hello", round: 1 } as never))
+      .rejects.toMatchObject({ noAnswer: true,
+        message: expect.stringContaining("time limit") });
   }, 8000);
 });

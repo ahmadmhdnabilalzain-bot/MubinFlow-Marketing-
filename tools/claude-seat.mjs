@@ -8,7 +8,7 @@
 //     --task t.md --out answer.md --job INT-w-arabic --step gate-x
 import 'tsx';
 import { LEAN } from "./lib/claude-spawn.mjs";
-import { runClaude, SILENT_EXIT } from "./lib/claude-run.mjs";
+import { ACCOUNT_EXIT, runClaude, SILENT_EXIT } from "./lib/claude-run.mjs";
 import { takenFrom } from "./lib/claude-pair.mjs";
 export { LEAN };
 import fs from "node:fs";
@@ -252,6 +252,7 @@ async function seat(a, d) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   main(process.argv.slice(2)).catch((e) => {
     console.error(e.message);
-    process.exit(isSilence(e) ? SILENT_EXIT : 1);
+    process.exit(isSilence(e) ? SILENT_EXIT
+      : e.account ? ACCOUNT_EXIT : 1);
   });
 }
