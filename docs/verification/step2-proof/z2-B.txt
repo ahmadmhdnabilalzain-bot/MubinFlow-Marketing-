@@ -35,3 +35,10 @@ committed; rigs were run in throwaway trees.
    restart and two servers: node tools/lead/prove.mjs 0ba5f9887d
    --jobs 1 --only proof-real-server: PASS, 32 cases, 616 s
    (proof-tools.patch from the lead's branch; prove tests 19/19)
+
+Reruns on version 4a1a7b41fc (same commands, same stand-ins)
+   social, the same 90 cases: 68 pass, 22 fail (was 56 / 34)
+   search, the same 36 cases: running
+   clock -20 days (part 4, on 0ba5f9887d): the order comes back by
+   itself when the clock catches up
+   search on silent days, part 4: running
