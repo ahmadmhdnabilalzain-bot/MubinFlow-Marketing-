@@ -193,7 +193,7 @@ export async function payAndStart(w: World, t: {
       { success: "/ok", cancel: "/no" });
     if (early.ok) throw new Error("payment was asked before the yes");
   }
-  await saidYes(w, client, order);
+  await saidYes(w, client, order, undefined, up.atTill !== undefined);
   t.did("readback-confirm");
   await up.atTill?.();
   const asked = await w.s.flow.pay(client, order.id,

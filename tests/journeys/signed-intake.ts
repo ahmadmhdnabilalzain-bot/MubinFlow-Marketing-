@@ -236,7 +236,8 @@ export async function clientYes(w: World, client: string,
  * profile, the files an ads order starts from, the chat's list, the yes,
  * the brief signed and approved. Nothing is loosened for a test. */
 export async function saidYes(w: World, client: string,
-  order: { id: string; service?: string | undefined }, site?: string) {
+  order: { id: string; service?: string | undefined }, site?: string,
+  ownFiles = false) {
   const signed = storeBriefConfirmed(w.h.ports.store);
   if (await signed(client, order)) return;
   const service = (order.service ?? "website") as MarketingIntakeService;
@@ -244,7 +245,10 @@ export async function saidYes(w: World, client: string,
   if (!opened.ok) await openAsApp(w, client);
   await w.h.ports.store.create(client, "content-choice",
     { ...marketingFixture("content-choice"), client } as never);
-  if (service === "paid-social") await handInAdFiles(w, client, ["meta"]);
+  // a journey that proves the till without a file hands them in there
+  if (service === "paid-social" && !ownFiles) {
+    await handInAdFiles(w, client, ["meta"]);
+  }
   if (!(await w.s.book.order(client, order.id))?.briefYes) {
     await signedChat(w, client, order.id, service, site);
   }
