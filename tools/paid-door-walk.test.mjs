@@ -43,7 +43,6 @@ const NAMED = {
   'lib/spend-fal.mjs': 'reads',
   'lib/social-layers.mjs': 'reads',
   // experiments: by hand, never by the program
-  'lib/door-ab-run.mjs': 'by hand',
   'social-briefing-ask.mjs': 'by hand',
   // pictures for our own screens, made by hand into the repository
   'app-art.mjs': 'by hand',
@@ -167,9 +166,8 @@ echo '{"type":"result","result":"a name","total_cost_usd":0.01,'\\
 });
 
 /** The hand tools that send by themselves, and all that may import them. */
-const BY_HAND = { 'door-ab-run.mjs': ['door-ab.mjs'],
-  'social-briefing-ask.mjs': ['social-briefing-run.mjs'],
-  'door-ab.mjs': [], 'social-briefing-run.mjs': [], 'app-art.mjs': [],
+const BY_HAND = { 'social-briefing-ask.mjs': ['social-briefing-run.mjs'],
+  'social-briefing-run.mjs': [], 'app-art.mjs': [],
   'card-art.mjs': [], 'effects-imagery.mjs': [], 'template-art.mjs': [] };
 
 test('no order or host road calls an experiment that sends by itself', () => {

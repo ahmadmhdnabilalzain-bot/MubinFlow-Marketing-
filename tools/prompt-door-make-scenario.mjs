@@ -21,7 +21,7 @@ const dir = jobDir(root, JOB);
 writeCap(dir, 100);
 fs.appendFileSync(path.join(dir, USAGE_FILE), `${JSON.stringify({
   callId: 'plan-call-1', outcome: 'ok', delivered: true,
-  pool: { segments: ['s1'] } })}\n`);
+  rules: { version: 'r1' } })}\n`);
 standInCalls(dir, ['draft', 'stand-in-review']);
 
 // fal's queue, stood in behind the platform's fetch
