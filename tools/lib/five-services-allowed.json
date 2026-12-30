@@ -1521,12 +1521,6 @@
    ["guard",
     "\"pinterest[ _-]?ads?\\\\b\","],
    ["guard",
-    "\"packages/delivery-profiles/src/data-pinterest.ts\","],
-   ["guard",
-    "\"we run no Pinterest ads\""],
-   ["guard",
-    "\"pinterest.title\""],
-   ["guard",
     "\"plant\": {\"file\":\"skills/a.md\",\"text\":\"Set up Pinterest ",
     "ads.\"}"],
    ["guard","\"tools/no-email-marketing.test.mjs\""]
