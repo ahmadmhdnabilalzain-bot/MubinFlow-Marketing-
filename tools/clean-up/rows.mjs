@@ -26,8 +26,16 @@ function entryOf(node, path, dead) {
   return prop ?? null;
 }
 
+// a script in an argument list is run: cutting it would pass unseen
+const RUNS = /^(exec|execFile|spawn|fork)(Sync)?$/;
+const isRun = (path) => {
+  const i = path.findLastIndex(isList);
+  const c = path[i - 1]?.callee;
+  return i > 0 && RUNS.test(c?.property?.name ?? c?.name ?? '');
+};
+
 // `names(string)` says whether a string points at a removed file
-export function dropRows(file, text, names) {
+export function dropRows(file, text, names, inTest) {
   const hits = [];
   walk(astOf(file, text), (n, path) => {
     const s = textOf(n);
@@ -36,7 +44,9 @@ export function dropRows(file, text, names) {
   const dead = new Set();
   const unhandled = [];
   for (const [node, path] of hits) {
-    const entry = entryOf(node, path, dead);
+    // in a test the whole case goes later, with its script
+    if (inTest && isRun(path)) continue;
+    const entry = isRun(path) ? null : entryOf(node, path, dead);
     if (entry) dead.add(entry);
     else unhandled.push(textOf(node));
   }

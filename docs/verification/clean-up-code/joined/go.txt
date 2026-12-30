@@ -846,7 +846,6 @@ tools/social-calendar-dry-run.mjs
 tools/social-calendar-shots.mjs
 tools/social-design-live.mjs
 tools/social-doors-live.mjs
-tools/social-film-board.mjs
 tools/social-film-live.mjs
 tools/social-order-live.mjs
 tools/social-order-open.mjs

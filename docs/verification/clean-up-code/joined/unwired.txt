@@ -25,3 +25,5 @@ search service page checks (case study, proof wall, site basics): run them in
 4rf  paid blind judge of concepts: a gate of the concept step.
 5dp  long message read in parts: call long-read in the intake agents.
 4wn, 4fx  package cost from the sheet: call spec-cost from the proposal step.
+tools/social-film-board.mjs: our social order, a board before a film.
+  Carried out by: a step of the social flow that runs it.

@@ -40,7 +40,7 @@ function test(ctx, f, text) {
   const gone = (spec, name) => ctx.reach(f, spec, name)
     .some((t) => ctx.gone.has(t)) || ctx.points(f, spec);
   const rows = dropRows(f, text, (s) => ctx.points(f, s)
-    && !ctx.reach(f, s).length);
+    && !ctx.reach(f, s).length, true);
   const out = pruneTest(f, rows.text, gone);
   return { ...out, unhandled: [] };
 }

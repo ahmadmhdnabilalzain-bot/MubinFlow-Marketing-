@@ -59,3 +59,18 @@ test('it refuses while a file that stays still imports one that goes', () => {
   assert.deepEqual(r.problems,
     ['KEPT tools/user.mjs still imports tools/gone.mjs']);
 });
+
+test('a case that runs a removed script goes whole, never half', () => {
+  const root = repo({ 'tools/run.test.mjs': [
+    "import test from 'node:test';",
+    "import { execFileSync } from 'node:child_process';",
+    "import { k } from './kept.mjs';",
+    "test('runs it', () => execFileSync('node',",
+    "  ['tools/gone.mjs', k]));",
+    "test('live case', () => k);", ''].join('\n') });
+  const r = plan({ root, go: ['tools/gone.mjs'] });
+  assert.deepEqual(r.problems, []);
+  assert.ok(r.cases.includes('tools/run.test.mjs: runs it'));
+  apply(root, r);
+  assert.doesNotMatch(read(root, 'tools/run.test.mjs'), /execFileSync\(/);
+});
