@@ -146,6 +146,8 @@ export type ScriptState = { text: Words;
   throws?: number;
   /** The window the client was told for it (promise.ts). */
   told?: number | null; from?: string | undefined;
+  /** When words the client has not said yes to were last shown. */
+  worded?: string;
   /** Why the last edit was returned, in words, until it is replaced. */
   returned?: string[];
   /** The writer is silent on the check of an edit. */

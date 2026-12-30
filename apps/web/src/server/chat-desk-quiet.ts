@@ -17,18 +17,24 @@ export const silentCode = (e: unknown) => !noTry(e) ? null
     : "agent-silent";
 
 /** The talk waiting on the quiet clock, counted from the first silence.
- * An early asking, woken by new words, moves no clock. `held`: the record
- * already told the client that its words are in. */
+ * An early asking, woken by new words, moves no clock. Words the client
+ * has had no sign for get one; `answeredLast`: the record already ends
+ * with our word to them.
+ * `single`: each message has its own turn, so newer words wait. */
 export function quiets(t: Talk, ids: Set<string>, now: number,
-  held: boolean): Talk {
+  answeredLast: boolean, single = false): Talk {
   const since = t.quiet?.since ?? now;
   const quiet = { since, next: nextTryAt(PARK_AFTER, since, now) };
+  const owed = pending(t).filter((m) => !m.signed);
   // words that came while this try ran are asked at once
-  const news = pending(t).some((m) => !ids.has(m.id)
-    && m.state === "waiting");
+  const news = !single
+    && owed.some((m) => !ids.has(m.id) && m.state === "waiting");
   const out = { ...t, quiet, lease: null, run: null,
     nextTry: news ? 0 : quiet.next,
-    said: t.said.map((m) => ids.has(m.id)
-      ? { ...m, unanswered: true } : m) };
-  return held || t.quiet ? out : addLine(out, now, "still-working");
+    said: t.said.map((m) => m.state !== "waiting" && m.state !== "taken"
+      ? m : { ...m, signed: true,
+        ...(ids.has(m.id) ? { unanswered: true } : {}) }) };
+  const covered = answeredLast && owed.every((m) => ids.has(m.id));
+  return owed.length === 0 || covered ? out
+    : addLine(out, now, "still-working");
 }

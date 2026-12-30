@@ -130,8 +130,11 @@ describe("ads management: sign-up to the first month's report", () => {
       expect(p.log).toEqual([]);
       const ask = (min: number, note: string) => c.act(min, {
         kind: "revise", creative: "cr-meta", note });
+      // changes that wait together are one round; these come one by one
       await ask(1, "make the colour warmer");
+      await c.tick(1);
       await ask(2, "a shorter line please");
+      await c.tick(2);
       await ask(3, "now make it blue");
       await c.tick(4);
       const k = await c.keys();

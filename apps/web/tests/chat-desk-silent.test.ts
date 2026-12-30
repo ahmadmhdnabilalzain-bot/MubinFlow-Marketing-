@@ -56,8 +56,6 @@ async function world(fault: () => Error) {
     asks: () => asks, silent: (n: number) => { down = n; } };
 }
 
-const HELD = "agent Thank you, I hav";
-
 describe("a silent seat at the desk", () => {
   it("is asked on the quiet clock, never by the short tries",
     async () => {
@@ -86,7 +84,7 @@ describe("a silent seat at the desk", () => {
       await w.post("m1", "We sell cakes");
       await w.post("m2", "And bread");
       await w.after(10 * MIN);
-      expect(await w.said()).toEqual(["client We sell cakes", HELD,
+      expect(await w.said()).toEqual(["client We sell cakes",
         "client And bread", "agent real answer 2"]);
       expect(await w.view()).toMatchObject({ busy: false });
       expect(w.team).toEqual([]);
@@ -101,5 +99,21 @@ describe("a silent seat at the desk", () => {
     await w.after(10 * MIN);
     expect((await w.rows())[0]!.closedAt).toBeDefined();
     expect(await w.view()).toMatchObject({ busy: false });
+  });
+
+  it("shows each new message is in, and no retry does", async () => {
+    const w = await world(() => noAnswer("quiet"));
+    w.silent(20);
+    const one = ["still-working"];
+    await w.post("m1", "We sell cakes");
+    expect(await w.lines()).toEqual(one);
+    for (const ms of [10, 50, 360]) await w.after(ms * MIN);
+    expect(await w.lines()).toEqual(one);
+    await w.post("m2", "Hello?");
+    expect(await w.lines()).toEqual([...one, ...one]);
+    await w.after(6 * 60 * MIN);
+    expect(await w.lines()).toEqual([...one, ...one]);
+    await w.post("m3", "Still there?");
+    expect(await w.lines()).toEqual([...one, ...one, ...one]);
   });
 });

@@ -29,6 +29,8 @@ export type Msg = { id: string; at: number; text: string;
   settled?: boolean; order?: string; secret?: boolean;
   /** Its turn was refused: an earlier line is not its answer. */
   unanswered?: boolean;
+  /** The client was shown that it is in, while we could not answer. */
+  signed?: boolean;
   /** Turns for it that failed. */
   tries?: number;
   /** Put aside after too many: since when, and when it is next tried. */

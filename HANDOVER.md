@@ -76,8 +76,8 @@ or in the files below.
 - After all builds are merged and green the lead lifts the judging hold in
   `org/gen-loop.json` (4vx), never a worker.
 - Run `npm run gen:text` after EVERY change of this file.
-- Task 3: joined on `claude/w-fourth-joined`; step 2's mends are being
-  merged into it on `claude/w-fourth-with-2`. Beside it `w-late-parts` and
+- Task 3: its areas stand on `claude/w-fourth-joined`; step 2's mends go
+  into it on `claude/w-fourth-with-2`, still open. Beside it `w-late-parts` and
   `w-host-guide-pdf`. Then reviews, proof, pull request. To mend there: a
   client is not told when a held post's date passes. 5do stands there as an
   open order, due 1 January, until the clean-up joins.

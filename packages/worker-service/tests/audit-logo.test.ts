@@ -37,6 +37,7 @@ function rig(start: LogoEvent[]) {
         // the approval wakes the orders that waited for the logo (4lu)
         transaction: async (_c: string, fn: (tx: unknown) => unknown) =>
           fn({ get: async () => ({ ok: false }) }),
+        list: async () => ({ ok: true, records: [] }),
         acquireRunLease: async () => ({ ok: true }),
         renewRunLease: async () => ({ ok: true }),
         releaseRunLease: async () => ({ ok: true }) } } } } as never;
