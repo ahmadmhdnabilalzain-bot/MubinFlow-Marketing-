@@ -1,6 +1,5 @@
 // The id of a task, and the words of its `todo`: one task for each
 // client, document identity, step and version.
-import { MARKETING_RUNAWAY_CHARS } from "@payroll/contract";
 import {
   marketingTalkBookkeeping, marketingTalkTakeBackOwed,
   marketingTalkTakeBackQuestion, type MarketingStep, type MarketingTalk,
