@@ -11615,3 +11615,17 @@ tools/w-briefs.test.mjs | old trial records and the tests that only read them go
 
 ## tools/fixtures (1)
 tools/fixtures/w-briefs-answers.mjs | the w-briefs trial script goes; held briefs stay exempt | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 9159 | 53c339d3e6101658
+
+## added after the proof test: jobs/mubinflow-social-1/lifts (12, 1756 bytes; not in the totals above)
+jobs/mubinflow-social-1/lifts/social-piece-p1-social-2-v1.lift.json | lift of a trial order the owner said goes (5do) | path, name in code and tests | 147 | a69cc90598eddf2f
+jobs/mubinflow-social-1/lifts/social-piece-p1-social-2-v2.lift.json | lift of a trial order the owner said goes (5do) | path, name in code and tests | 147 | df685219082ad474
+jobs/mubinflow-social-1/lifts/social-piece-p1-social-2-v3.lift.json | lift of a trial order the owner said goes (5do) | path, name in code and tests | 147 | 6d78420d758730d8
+jobs/mubinflow-social-1/lifts/social-piece-p1-social-2-v4.lift.json | lift of a trial order the owner said goes (5do) | path, name in code and tests | 147 | 77211a2e74cff1d5
+jobs/mubinflow-social-1/lifts/social-piece-p1-social-3-v1.lift.json | lift of a trial order the owner said goes (5do) | path, name in code and tests | 147 | 760959801d7d8414
+jobs/mubinflow-social-1/lifts/social-piece-p1-social-3-v2.lift.json | lift of a trial order the owner said goes (5do) | path, name in code and tests | 147 | fc1afb1893373681
+jobs/mubinflow-social-1/lifts/social-piece-p1-social-3-v3.lift.json | lift of a trial order the owner said goes (5do) | path, name in code and tests | 147 | f09ff5bf150de8fe
+jobs/mubinflow-social-1/lifts/social-piece-p1-social-3-v4.lift.json | lift of a trial order the owner said goes (5do) | path, name in code and tests | 147 | d6813107f8d323cd
+jobs/mubinflow-social-1/lifts/social-piece-p1-social-v6.lift.json | lift of a trial order the owner said goes (5do) | path, name in code and tests | 145 | 4f8662960588adbf
+jobs/mubinflow-social-1/lifts/social-piece-p1-social-v7.lift.json | lift of a trial order the owner said goes (5do) | path, name in code and tests | 145 | b54eca20bf229451
+jobs/mubinflow-social-1/lifts/social-piece-p1-social-v8.lift.json | lift of a trial order the owner said goes (5do) | path, name in code and tests | 145 | 72e3a75107f928b6
+jobs/mubinflow-social-1/lifts/social-piece-p1-social-v9.lift.json | lift of a trial order the owner said goes (5do) | path, name in code and tests | 145 | 31180c07c13388ae
