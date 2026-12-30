@@ -227,15 +227,14 @@ marketing-strategy, roadmap-90d, content-pillars, measurement-plan,
 budget-allocation, project-plan, status-report, task-log, work-request,
 request-routing, brand-guidelines, creative-direction, creative-brief,
 review-decision, disclosure-record, copy-deliverable, design-deliverable,
-production-plan, generation-plan, rough-cut, grade-pass, sound-pass,
-composite-pass, video-deliverable, optimisation-plan, learning-log,
+video-brief, production-plan, generation-plan, rough-cut, grade-pass,
+sound-pass, composite-pass, video-deliverable, optimisation-plan, learning-log,
 performance-dashboard, performance-report, client-report, client-update,
 escalation, sop, usage-report, meeting-notes.
 
 #### `organic-social`
 Social media content creation: available.
-Documents: content-calendar, video-brief, trend-watch, publishing-log,
-social-report.
+Documents: content-calendar, trend-watch, publishing-log, social-report.
 
 #### `paid`
 Paid ads management: available.

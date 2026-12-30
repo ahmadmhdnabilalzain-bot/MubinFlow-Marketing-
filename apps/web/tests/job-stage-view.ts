@@ -1,5 +1,7 @@
 // Seeds a website job's build round and its pre-launch check, from the
 // contract's own fixtures, so the page has something to show.
+import { createCited } from
+  "../../../packages/marketing/tests/marketing/services/inputs-kit";
 import { loadFixture } from
   "../../../packages/contract/tests/marketing-fixture";
 import type { HostKit } from "../src/server/kit";
@@ -21,7 +23,7 @@ export async function seedBuild(kit: HostKit, job: string,
     if (a === "qa-report" && opts.verdict) {
       body.result.verdict = opts.verdict;
     }
-    const r = await kit.ports.store.create(CLIENT, "document", { client:
+    const r = await createCited(kit.ports.store, CLIENT, { client:
       CLIENT, jobNumber: job, envelope: { ...base, client: CLIENT,
         version: v, status: draft ? "draft" : "signed-off",
         ...(draft ? {} : { signOff }) },

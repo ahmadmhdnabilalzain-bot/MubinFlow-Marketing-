@@ -18,6 +18,7 @@ import {
 import { marketingEditorSchema } from "../../../site-editor/src/schema";
 import { MARKETING_ROUNDS_TEXT } from "@payroll/contract";
 import { loadFixture } from "../../../contract/tests/marketing-fixture";
+import { createCited } from "./services/inputs-kit";
 
 const OP = "operator-own", C = "rimal-cafe";
 const op = { kind: "agent", id: "operations-manager" } as const;
@@ -40,7 +41,7 @@ async function world() {
   const job = j.ok ? j.job.number : "";
   const f = loadFixture("website-build");
   const { release: _r, ...base } = f["envelope"] as { release?: unknown };
-  await store.create(C, "document", { client: C, jobNumber: job,
+  await createCited(store, C, { client: C, jobNumber: job,
     envelope: { ...base, client: C, version: 40, status: "signed-off",
       signOff: { by: "operations-manager", date: "2027-07-01" } },
     body: f["body"] } as never);

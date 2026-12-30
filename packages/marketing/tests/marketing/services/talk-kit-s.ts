@@ -12,6 +12,8 @@ import {
 import { loadFixture } from "../../../../contract/tests/marketing-fixture";
 import { tryCounter } from "../try-counter-kit";
 import { approved, rig as lessonRig } from "./lesson-kit";
+import { createCited } from "./inputs-kit";
+import { KIT_ORDER } from "./yes-kit";
 import { CLIENT, m2aRig } from "./m2a-kit";
 import { answer, close, done, moveOf, talkOf, type Rig }
   from "./talk-kit";
@@ -67,13 +69,14 @@ export async function buildWorld() {
   await r.ports.store.create(CLIENT, "client-file", { client: CLIENT,
     number: "C-0007", strict: false, createdAt: now() });
   const j = await marketingOpenJob(env, { client: CLIENT, kind: "website",
-    title: "Site", by: { kind: "agent", id: "operations-manager" } });
+    title: "Site", order: KIT_ORDER,
+    by: { kind: "agent", id: "operations-manager" } });
   if (!j.ok) throw new Error(j.message);
   const job = j.job.number;
   await signedBrief(r, job);
   const f = loadFixture("website-build");
   const { release: _r, ...base } = f["envelope"] as { release?: unknown };
-  const d = await r.ports.store.create(CLIENT, "document", { client: CLIENT,
+  const d = await createCited(r.ports.store, CLIENT, { client: CLIENT,
     jobNumber: job, envelope: { ...base, client: CLIENT, version: 40,
       status: "signed-off", signOff: { by: "operations-manager",
         date: "2027-07-01" } }, body: f["body"] } as never);

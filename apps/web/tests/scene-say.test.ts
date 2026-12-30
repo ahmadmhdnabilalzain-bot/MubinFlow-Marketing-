@@ -4,6 +4,8 @@
 // is not wired: a request said back is kept until the client confirms
 // it, a confirmed one is one of the order's two rounds, a request
 // outside the levers opens none, and an order with no scene is told so.
+import { createCited } from
+  "../../../packages/marketing/tests/marketing/services/inputs-kit";
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -28,7 +30,7 @@ beforeAll(async () => {
   // the delivered build the chat moves a scene of
   const f = loadFixture("website-build");
   const { release: _r, ...base } = f["envelope"] as { release?: unknown };
-  const put = await w.kit.ports.store.create(CLIENT, "document", {
+  const put = await createCited(w.kit.ports.store, CLIENT, {
     client: CLIENT, jobNumber: w.job, envelope: { ...base, client: CLIENT,
       version: 40, status: "signed-off", signOff: {
         by: "operations-manager", date: "2027-07-01" } },

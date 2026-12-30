@@ -2,6 +2,12 @@
 
 Part 7 of 7.
 
+#### `sop`
+Service: always. Cadence: on-event.
+Client approval: none. Release: no.
+Screen: none.
+Needs: none.
+
 #### `usage-report`
 Service: always. Cadence: on-event.
 Client approval: none. Release: no.
@@ -20,13 +26,6 @@ Client approval: always. Release: yes, by client.
 Screen: plan.
 Needs: content-pillars, marketing-strategy, brand-guidelines, arabic-brand-sheet
 (piece-carries-arabic), arabic-brand-sheet (client-writes-arabic).
-
-#### `video-brief`
-Service: organic-social. Cadence: per-campaign.
-Client approval: none. Release: no.
-Screen: none.
-Needs: content-calendar, content-pillars, brand-guidelines, creative-brief,
-copy-deliverable, arabic-brand-sheet (piece-carries-arabic).
 
 #### `trend-watch`
 Service: organic-social. Cadence: weekly.

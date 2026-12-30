@@ -3,6 +3,7 @@ import {
   marketingMakePosts, marketingPieceIdOf, marketingRecordAct,
 } from "../../../src/marketing";
 import { document, peopleRig } from "./people-kit";
+import { createCited } from "./inputs-kit";
 
 type R = Awaited<ReturnType<typeof peopleRig>>;
 const SLOT = "rim_202702_001";
@@ -15,7 +16,7 @@ async function put(r: R, name: string, more: object = {}, key?: string,
   const d: any = document(name, r.client, more);
   const rec = { ...d, key: key ?? d.key,
     ...(jobNumber ? { jobNumber } : {}) };
-  const w = await S(r).create(r.client, "document", rec);
+  const w = await createCited(S(r), r.client, rec as never);
   if (!w.ok) throw new Error(`${name}: ${w.message}`);
 }
 const calendar = (r: R) => put(r, "content-calendar",

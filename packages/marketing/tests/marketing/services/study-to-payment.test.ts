@@ -10,6 +10,7 @@ import { fx } from "../kit";
 import {
   CLIENT, PERIOD, approveAsClient, m2aRig, type M2aRig,
 } from "./m2a-kit";
+import { createCited } from "./inputs-kit";
 
 const NEXT = "2027-01-01-31d";
 
@@ -87,7 +88,7 @@ describe("the charge of the plan and the rivals watch", () => {
     expect(await free(PERIOD)).toBe(true);
     const f = loadFixture("competitor-watch") as { envelope: object;
       body: unknown };
-    const w = await r.ports.store.create(CLIENT, "document", { client:
+    const w = await createCited(r.ports.store, CLIENT, { client:
       CLIENT, period: PERIOD, body: f.body, envelope: { ...f.envelope,
       client: CLIENT,
       status: "signed-off" } } as never);

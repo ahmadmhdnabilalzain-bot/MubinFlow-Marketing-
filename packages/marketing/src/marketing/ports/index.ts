@@ -9,6 +9,7 @@ export {
 export * from "./collections";
 export * from "./stored-upgrade";
 export * from "./job-rule";
+export * from "./built-from-rule";
 export * from "./talk-rule";
 export * from "./store";
 export * from "./identity";
