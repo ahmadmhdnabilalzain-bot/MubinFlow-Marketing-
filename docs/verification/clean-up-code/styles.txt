@@ -1,0 +1,29 @@
+# styles: 25
+# path | why it is useless | what was searched | size
+## apps/web/src
+apps/web/src/app/globals.css#.brand-panel | style class no code names | class words and templates of all code | 1 rule
+## tools/lib/site-build
+tools/lib/site-build/pages/about.css#.ab-first | style class no code names | class words and templates of all code | 1 rule
+tools/lib/site-build/pages/about.css#.ab-rest | style class no code names | class words and templates of all code | 1 rule
+tools/lib/site-build/scenes.css#.n4 | style class no code names | class words and templates of all code | 1 rule
+tools/lib/site-build/scenes.css#.n5 | style class no code names | class words and templates of all code | 1 rule
+tools/lib/site-build/scenes.css#.st-live | style class no code names | class words and templates of all code | 1 rule
+tools/lib/site-build/stage-flow.css#.st-act | style class no code names | class words and templates of all code | 1 rule
+tools/lib/site-build/stage-flow.css#.st-live | style class no code names | class words and templates of all code | 1 rule
+tools/lib/site-build/stage-flow.css#.st-paths | style class no code names | class words and templates of all code | 1 rule
+tools/lib/site-build/stage-flow.css#.st-places | style class no code names | class words and templates of all code | 1 rule
+tools/lib/site-build/stage-flow.css#.st-under-1 | style class no code names | class words and templates of all code | 1 rule
+tools/lib/site-build/stage-flow.css#.st-under-2 | style class no code names | class words and templates of all code | 1 rule
+tools/lib/site-build/stage-flow.css#.st-who-2 | style class no code names | class words and templates of all code | 1 rule
+tools/lib/site-build/stage.css#.st-a | style class no code names | class words and templates of all code | 1 rule
+tools/lib/site-build/stage.css#.st-b | style class no code names | class words and templates of all code | 1 rule
+tools/lib/site-build/stage.css#.st-live | style class no code names | class words and templates of all code | 1 rule
+tools/lib/site-build/story/story-parts.css#.p-claim | style class no code names | class words and templates of all code | 1 rule
+tools/lib/site-build/story/story-parts.css#.p-company | style class no code names | class words and templates of all code | 1 rule
+tools/lib/site-build/story/story-parts.css#.p-person | style class no code names | class words and templates of all code | 1 rule
+tools/lib/site-build/story/story-parts.css#.st-live | style class no code names | class words and templates of all code | 1 rule
+tools/lib/site-build/story/story-parts.css#.sty-mine | style class no code names | class words and templates of all code | 1 rule
+tools/lib/site-build/story/story-parts.css#.sty-wide | style class no code names | class words and templates of all code | 1 rule
+tools/lib/site-build/story/story-product.css#.sty-detail | style class no code names | class words and templates of all code | 1 rule
+tools/lib/site-build/story/story.css#.st-live | style class no code names | class words and templates of all code | 1 rule
+tools/lib/site-build/story/story.css#.sty-a | style class no code names | class words and templates of all code | 1 rule

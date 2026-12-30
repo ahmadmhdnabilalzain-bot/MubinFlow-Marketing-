@@ -1,0 +1,161 @@
+# test-support: 145
+# path | why it is useless | what was searched | size
+## apps/web/src
+apps/web/src/server/social-test-kit.ts | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 1175 B
+## packages/connect-zernio/src
+packages/connect-zernio/src/fake.ts | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 12226 B
+## packages/media-gen/scripts
+packages/media-gen/scripts/matte/make_standin.py | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 3130 B
+## packages/road/src
+packages/road/src/account.ts | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 1874 B
+packages/road/src/decide.ts | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 995 B
+packages/road/src/figures.ts | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 4316 B
+packages/road/src/floor-stand.ts | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 983 B
+packages/road/src/index.ts | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 289 B
+packages/road/src/media.ts | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 3169 B
+packages/road/src/open-client.ts | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 1083 B
+packages/road/src/pieces.ts | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 3213 B
+packages/road/src/road.ts | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 3899 B
+packages/road/src/scripts.ts | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 7684 B
+packages/road/src/steps-days.ts | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 10967 B
+packages/road/src/steps-finish.ts | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 5478 B
+packages/road/src/steps-piece-gap.ts | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 3625 B
+packages/road/src/steps-pieces.ts | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 11379 B
+packages/road/src/steps-silence.ts | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 3917 B
+packages/road/src/steps-start.ts | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 3595 B
+packages/road/src/steps-study.ts | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 9868 B
+packages/road/src/time.ts | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 805 B
+packages/road/src/vendors.ts | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 8130 B
+packages/road/src/viewer-stand.ts | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 864 B
+packages/road/src/world.ts | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 4655 B
+## packages/scene-kit/src
+packages/scene-kit/src/terrain/fixtures.ts | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 2292 B
+packages/scene-kit/src/terrain/stand-in.ts | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 1993 B
+## packages/site-runtime/src
+packages/site-runtime/src/fx/lanyard/rig-config.ts | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 1477 B
+packages/site-runtime/src/fx/lanyard/rig.ts | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 5751 B
+packages/site-runtime/src/fx/nav-fx/fixture.ts | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 806 B
+packages/site-runtime/src/fx/text-cycle/fake-clock.ts | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 537 B
+## packages/site-workspace/src
+packages/site-workspace/src/fake-runner.ts | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 1390 B
+## tools
+tools/judge-walk-testkit.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 12385 B
+## tools/fixtures
+tools/fixtures/call-name-walk.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 2980 B
+## tools/lib
+tools/lib/ad-script-fixtures.d.mts | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 503 B
+tools/lib/ad-script-fixtures.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 14939 B
+tools/lib/ad-script-step-cases.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 5050 B
+tools/lib/alpha-prores-cases.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 1809 B
+tools/lib/browser-fn-fixture.ts | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 425 B
+tools/lib/build-match-testkit.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 3536 B
+tools/lib/captions-wiring-cases.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 3756 B
+tools/lib/card-ban-fixture.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 3368 B
+tools/lib/card-release-testkit.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 305 B
+tools/lib/card-steps-testkit.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 4096 B
+tools/lib/client-fixture.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 1553 B
+tools/lib/client-memory-seams-cases.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 4642 B
+tools/lib/comment-door-cases.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 2041 B
+tools/lib/comment-reading-cases.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 6252 B
+tools/lib/contact-testkit.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 3576 B
+tools/lib/craft-lines-cases.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 1658 B
+tools/lib/door-ab-fake.d.mts | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 167 B
+tools/lib/door-ab-fake.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 1416 B
+tools/lib/drop-testkit.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 424 B
+tools/lib/floor-seats-testkit.mts | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 994 B
+tools/lib/floor-testkit.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 3794 B
+tools/lib/gen-loop-gate-testkit.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 291 B
+tools/lib/hand-over-later-testkit.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 602 B
+tools/lib/hand-over-silent-testkit.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 2300 B
+tools/lib/held-loops-testkit.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 3275 B
+tools/lib/held-roads-testkit.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 9213 B
+tools/lib/held-testkit.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 4417 B
+tools/lib/interaction-testkit.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 4403 B
+tools/lib/kill-writes-testkit.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 1287 B
+tools/lib/layout-testkit.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 2582 B
+tools/lib/ledger-fixture.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 1221 B
+tools/lib/logo-ban-fixture.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 3792 B
+tools/lib/lost-cut-testkit.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 3372 B
+tools/lib/open-talk-testkit.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 3383 B
+tools/lib/order-testkit.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 443 B
+tools/lib/own-site-fixture.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 140 B
+tools/lib/page-refused-testkit.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 2734 B
+tools/lib/page-review-testkit.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 3950 B
+tools/lib/page-seen-testkit.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 2917 B
+tools/lib/paid-kill-testkit.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 6915 B
+tools/lib/paid-parts-walk-run.mjs | written for tests: goes only when its tests go; has a command line, so a person may start it by hand (no script or CI does) | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 4248 B
+tools/lib/paid-reader-testkit.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 4210 B
+tools/lib/paid-rulings-testkit.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 4618 B
+tools/lib/paid-walk-kit.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 6494 B
+tools/lib/paid-yes-testkit.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 3936 B
+tools/lib/plan-trace-cases.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 9949 B
+tools/lib/pool-exam-cases.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 6611 B
+tools/lib/preview-testkit.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 3687 B
+tools/lib/prompt-record-testkit.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 1240 B
+tools/lib/refiled-testkit.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 1427 B
+tools/lib/reframe-cases.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 5758 B
+tools/lib/refused-kill-testkit.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 2937 B
+tools/lib/refused-order-testkit.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 2115 B
+tools/lib/refused-testkit.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 595 B
+tools/lib/refusing-seat-testkit.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 2115 B
+tools/lib/review-film-cases.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 3002 B
+tools/lib/review-scriptfirst-cases.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 621 B
+tools/lib/rich-media-fixture.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 1015 B
+tools/lib/sector-bar-ab-testkit.mjs | written for tests: goes only when its tests go; has a command line, so a person may start it by hand (no script or CI does) | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 4444 B
+tools/lib/sector-bar-seats-testkit.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 3095 B
+tools/lib/sector-bar-step-testkit.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 3935 B
+tools/lib/seo-geo-fixture-text.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 3695 B
+tools/lib/seo-geo-fixture.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 11119 B
+tools/lib/site-build-fixture.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 10186 B
+tools/lib/site-build-media-testkit.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 3010 B
+tools/lib/site-build-standin.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 5030 B
+tools/lib/site-fixture.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 2214 B
+tools/lib/site-return-road-testkit.mjs | written for tests: goes only when its tests go; has a command line, so a person may start it by hand (no script or CI does) | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 5511 B
+tools/lib/site-return-testkit.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 2601 B
+tools/lib/site-ruled-order-testkit.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 3469 B
+tools/lib/site-ruled-port-testkit.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 1036 B
+tools/lib/site-ruled-testkit.mjs | written for tests: goes only when its tests go; has a command line, so a person may start it by hand (no script or CI does) | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 3368 B
+tools/lib/site-standins-testkit.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 10752 B
+tools/lib/site-testkit.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 3830 B
+tools/lib/social-carousel-cases.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 2789 B
+tools/lib/social-carousel-path-cases.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 3160 B
+tools/lib/social-design-cases.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 7312 B
+tools/lib/social-film-cases.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 7115 B
+tools/lib/social-genfilm-assemble-cases.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 1266 B
+tools/lib/social-genfilm-cases.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 16750 B
+tools/lib/social-genfilm-finish-cases.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 916 B
+tools/lib/social-genfilm-long-cases.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 6652 B
+tools/lib/social-genfilm-record-cases.mjs | written for tests: goes only when its tests go; has a command line, so a person may start it by hand (no script or CI does) | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 2366 B
+tools/lib/social-lang-cases.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 2099 B
+tools/lib/social-layers-cases.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 6077 B
+tools/lib/social-layout-cases.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 2749 B
+tools/lib/social-layout-lift-cases.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 2249 B
+tools/lib/social-layout-standin.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 560 B
+tools/lib/social-motion-files-cases.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 4731 B
+tools/lib/social-motion-files-film-cases.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 6606 B
+tools/lib/social-motion-files-fixtures.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 3662 B
+tools/lib/social-motion-steps-cases.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 3991 B
+tools/lib/social-order-next-cases.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 3914 B
+tools/lib/social-order-pay-cases.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 932 B
+tools/lib/social-order-seams-cases.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 5065 B
+tools/lib/social-receipt-cases.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 2175 B
+tools/lib/social-return-cases.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 3349 B
+tools/lib/social-script-seams-cases.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 10403 B
+tools/lib/social-seat-guides-cases.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 8749 B
+tools/lib/social-talk-standin.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 330 B
+tools/lib/stand-in-ask.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 2056 B
+tools/lib/talk-bar-testkit.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 3654 B
+tools/lib/talk-silent-testkit.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 7348 B
+tools/lib/talk-walk-verdict.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 1787 B
+tools/lib/testkit.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 6121 B
+tools/lib/told-testkit.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 6461 B
+tools/lib/web-browser-testkit.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 692 B
+tools/lib/words-testkit.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 700 B
+## tools/lib/app-look
+tools/lib/app-look/standin.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 4378 B
+## tools/lib/visit
+tools/lib/visit/standin.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 2451 B
+## tools/live/web-assemble
+tools/live/web-assemble/site-docs-make-testkit.mjs | written for tests: goes only when its tests go; has a command line, so a person may start it by hand (no script or CI does) | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 4698 B
+## tools/live/web-blocks
+tools/live/web-blocks/fixtures.mjs | written for tests: goes only when its tests go | imports, paths written as text, package scripts, CI, Docker, CLAUDE.md, agents, app routes | 2950 B

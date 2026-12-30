@@ -1,0 +1,11 @@
+# chart-rows: 8
+# path | why it is useless | what was searched | size
+## tools/lib
+tools/lib/flow-map-reqs.mjs#adjust-record | names marketingAskAdjustment of packages/marketing/src/marketing/services/job-launch.ts, which no program calls | the chart rows against the program's imports | 1 row
+tools/lib/flow-map-reqs.mjs#hosting-connect | names marketingConnectNext of packages/domain-connect/src/hosting-next.ts, which no program calls | the chart rows against the program's imports | 1 row
+tools/lib/flow-map-reqs.mjs#hosting-connect | names connectPath of packages/site-deploy/src/connect.ts, which no program calls | the chart rows against the program's imports | 1 row
+tools/lib/flow-map-reqs.mjs#intake-brand | names signedIntakeProblems of tools/lib/intake-gate.mjs, which no program calls | the chart rows against the program's imports | 1 row
+tools/lib/flow-map-reqs.mjs#intake-reviewer | names signedIntakeProblems of tools/lib/intake-gate.mjs, which no program calls | the chart rows against the program's imports | 1 row
+tools/lib/flow-map-reqs.mjs#intake-upgrade-brand | names signedIntakeProblems of tools/lib/intake-gate.mjs, which no program calls | the chart rows against the program's imports | 1 row
+tools/lib/flow-map-reqs.mjs#pay-invoice | names sessionForm of packages/pay-stripe/src/index.ts, which no program calls | the chart rows against the program's imports | 1 row
+tools/lib/flow-map-reqs.mjs#pay-order | names orderUsage of tools/lib/order-usage.mjs, which no program calls | the chart rows against the program's imports | 1 row

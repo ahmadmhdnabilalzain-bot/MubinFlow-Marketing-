@@ -91,6 +91,7 @@
     "skips": "node tools/skip-line.mjs",
     "check:size": "npm run noes && node tools/check-large-files.mjs",
     "noes": "node tools/check-owner-noes.mjs",
+    "unused": "node tools/unused/find.mjs",
     "check:all": "npm run check:a2 && npm run check:b && npm run check:ts",
     "check": "npm run assets && npm run intake:check && npm run check:rest",
     "check:rest": "npm run check:all && npm run skips && npm run check:size",

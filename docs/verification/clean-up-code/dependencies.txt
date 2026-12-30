@@ -1,0 +1,69 @@
+# dependencies: 40
+# path | why it is useless | what was searched | size
+## apps/web
+apps/web/package.json#@payroll/marketing-domain-connect | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
+apps/web/package.json#@types/web-push | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
+apps/web/package.json#zod | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
+## packages/connect-gbp
+packages/connect-gbp/package.json#zod | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
+## packages/connect-pinterest
+packages/connect-pinterest/package.json#zod | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
+## packages/connect-threads
+packages/connect-threads/package.json#zod | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
+## packages/connect-youtube
+packages/connect-youtube/package.json#zod | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
+## packages/domain-connect
+packages/domain-connect/package.json#playwright-core | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
+## packages/edit
+packages/edit/package.json#tsx | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
+## packages/edit-remote
+packages/edit-remote/package.json#@payroll/marketing-edit | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
+packages/edit-remote/package.json#tsx | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
+## packages/effects-stylise
+packages/effects-stylise/package.json#tsx | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
+## packages/finish
+packages/finish/package.json#@payroll/contract | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
+packages/finish/package.json#tsx | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
+## packages/host-prod
+packages/host-prod/package.json#@payroll/marketing-domain-connect | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
+## packages/intake-reader
+packages/intake-reader/package.json#@payroll/contract | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
+packages/intake-reader/package.json#tsx | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
+## packages/logo-library
+packages/logo-library/package.json#@payroll/marketing-brand-kit | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
+packages/logo-library/package.json#playwright-core | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
+## packages/piece-make
+packages/piece-make/package.json#@payroll/marketing-media-gen | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
+## packages/proof-gpu
+packages/proof-gpu/package.json#@webgpu/types | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
+## packages/proof-law
+packages/proof-law/package.json#@payroll/marketing-site-judge | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
+## packages/road
+packages/road/package.json#@electric-sql/pglite | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
+packages/road/package.json#@payroll/marketing-pay-stripe | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
+packages/road/package.json#@payroll/marketing-signup | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
+packages/road/package.json#@payroll/marketing-watch | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
+packages/road/package.json#tsx | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
+packages/road/package.json#zod | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
+## packages/scene-sequence
+packages/scene-sequence/package.json#@payroll/marketing-shader-library | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
+packages/scene-sequence/package.json#esbuild | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
+packages/scene-sequence/package.json#playwright-core | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
+## packages/shop-read
+packages/shop-read/package.json#tsx | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
+## packages/site-booking
+packages/site-booking/package.json#tsx | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
+## packages/site-check
+packages/site-check/package.json#tsx | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
+## packages/site-runtime
+packages/site-runtime/package.json#@webgpu/types | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
+## packages/site-shaders
+packages/site-shaders/package.json#react-dom | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
+## packages/vectorise
+packages/vectorise/package.json#tsx | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
+## packages/viewer-av
+packages/viewer-av/package.json#tsx | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
+## packages/web-capture
+packages/web-capture/package.json#@payroll/marketing-site-look | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1
+## packages/web-read
+packages/web-read/package.json#tsx | dependency that no file of this package imports | imports, loads and strings of the package, its scripts | 1

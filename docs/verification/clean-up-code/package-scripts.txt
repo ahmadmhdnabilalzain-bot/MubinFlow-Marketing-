@@ -1,0 +1,68 @@
+# package-scripts: 39
+# path | why it is useless | what was searched | size
+## .
+package.json#cache:live | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
+package.json#handover:fresh | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
+package.json#journeys | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
+package.json#journeys:run | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
+package.json#pick-host | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
+package.json#ready | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
+package.json#unused | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
+## apps/web
+apps/web/package.json#demo | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
+## packages/asset-pipe
+packages/asset-pipe/package.json#samples | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
+## packages/copy-lint
+packages/copy-lint/package.json#lint | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
+## packages/eval-run
+packages/eval-run/package.json#eval | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
+## packages/field-library
+packages/field-library/package.json#library | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
+## packages/host-prod
+packages/host-prod/package.json#runner | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
+## packages/image-effects
+packages/image-effects/package.json#looks | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
+## packages/library-mcp
+packages/library-mcp/package.json#serve | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
+packages/library-mcp/package.json#serve:http | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
+## packages/logo-library
+packages/logo-library/package.json#sheet | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
+## packages/page-templates
+packages/page-templates/package.json#live:site-blocks | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
+## packages/pilot
+packages/pilot/package.json#pilot | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
+## packages/proof-cafe
+packages/proof-cafe/package.json#judge | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
+## packages/proof-clinic
+packages/proof-clinic/package.json#judge | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
+## packages/proof-gpu
+packages/proof-gpu/package.json#judge | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
+## packages/proof-law
+packages/proof-law/package.json#judge | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
+## packages/proof-scroll
+packages/proof-scroll/package.json#judge | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
+## packages/runner
+packages/runner/package.json#probe | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
+## packages/shader-library
+packages/shader-library/package.json#editor | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
+packages/shader-library/package.json#looks | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
+packages/shader-library/package.json#looks:check | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
+packages/shader-library/package.json#video | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
+## packages/site-judge
+packages/site-judge/package.json#judge | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
+## packages/site-runtime
+packages/site-runtime/package.json#build:demo | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
+packages/site-runtime/package.json#build:shaders | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
+## packages/task-visitor
+packages/task-visitor/package.json#visit | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
+## packages/text-presets
+packages/text-presets/package.json#prove | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
+## packages/ui-library
+packages/ui-library/package.json#capture | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
+packages/ui-library/package.json#docs:check | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
+## packages/vector-kit
+packages/vector-kit/package.json#fonts | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
+## packages/worker-service
+packages/worker-service/package.json#serve | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
+## site-v2
+site-v2/package.json#preview | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
