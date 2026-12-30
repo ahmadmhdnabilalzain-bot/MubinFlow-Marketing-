@@ -21,3 +21,11 @@ shard 2 of 2: asked of another session; not in this file
 shard 1 of 2 again, on claude/w-fourth-with-2 at fbf02212b9, run once
 to its end, browser files included:
   166 files: 166 passed; 1237 tests: 1237 passed, none skipped
+
+shard 1 of 2 on claude/w-fourth-with-2 at 3376a443da, to its end:
+  166 files: 166 passed; 1242 tests: 1242 passed, none skipped
+after the study tier went (head 4b139aab5), run by name:
+  6 web test files: 48 of 48; contract 3806 of 3806; signup 208 of 208
+  marketing paid-order and unpaid-steps: 7 of 7
+  host-prod reminder-unpaid: 7 passed, 4 failed, the same 4 as on
+  3376a443da without these changes
