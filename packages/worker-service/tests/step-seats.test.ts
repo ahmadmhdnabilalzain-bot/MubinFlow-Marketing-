@@ -39,7 +39,7 @@ describe("a broken step reaches its seat", () => {
   it.each([
     ["website-order:j1", "j1:website-copy", "copywriter"],
     ["website-order:j1", "j1:build-match", "creative-director"],
-    ["search-order:s1", "s1:audit-local", "arabic-editor"],
+    ["search-order:s1", "s1:audit-local", "seo-specialist"],
     ["logo-order:l1", "l1:routes", "logo-designer"],
     ["logo-order:l1", "l1:facts", "client-onboarding"],
   ])("%s at %s: %s", async (job, slot, seat) => {

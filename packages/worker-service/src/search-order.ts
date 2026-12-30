@@ -47,7 +47,7 @@ export const SEARCH_STEPS: readonly Step[] = [
   { id: "payment", who: "client" },
   { id: "audit-technical", who: "agent", seat: "seo-specialist" },
   { id: "audit-onpage", who: "agent", seat: "seo-specialist" },
-  { id: "audit-local", who: "agent", seat: "arabic-editor" },
+  { id: "audit-local", who: "agent", seat: "seo-specialist" },
   { id: "audit-geo", who: "agent", seat: "seo-specialist" },
   { id: "themes", who: "agent", seat: "seo-specialist" },
   { id: "change-set", who: "agent", seat: "seo-specialist" },
