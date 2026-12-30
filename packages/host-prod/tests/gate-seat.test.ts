@@ -13,7 +13,7 @@ import { marketingFixture, marketingGateActions }
 import { doorSession } from "@payroll/marketing-runner";
 import { hostGate } from "../src/gate";
 import { freshDb, host, CLIENT, START } from "./kit";
-import { paidOrder } from "./seat-order";
+import { paidOrder, signBrief } from "./seat-order";
 
 const POST = "6c0b5c58-0a1d-4c1e-8f3a-222222222222";
 const ACT = "7d0b5c58-0a1d-4c1e-8f3a-333333333333";
@@ -37,16 +37,6 @@ afterAll(() => {
   rmSync(box, { recursive: true, force: true });
 });
 
-function signBrief() {
-  const docs = path.join(jobs, ORDER, "docs");
-  mkdirSync(docs, { recursive: true });
-  writeFileSync(path.join(docs, "client-brief.json"), JSON.stringify({
-    envelope: { status: "signed-off", version: 1,
-      signOff: { by: "operations-manager", date: "2026-12-01" },
-      clientApproval: { name: "Noor", date: "2026-12-01" } },
-    body: {} }));
-}
-
 let ran = 0;
 let refused = "";
 let seatSays: string | undefined;
@@ -69,7 +59,7 @@ async function gated(ofAnOrder: boolean, signed = false, set: Set = {}) {
   ran = 0; refused = "";
   jobs = mkdtempSync(path.join(box, "jobs-"));
   process.env["MF_JOBS_ROOT"] = jobs;
-  if (signed) signBrief();
+  if (signed) signBrief(jobs, ORDER);
   seatSays = set.seat;
   const h = await host(await freshDb(), { session: session as never });
   const s = h.ports.store;

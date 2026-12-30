@@ -1,5 +1,7 @@
 // A paid website order with its job and, where asked, one signed
 // document of the job.
+import { mkdirSync, writeFileSync } from "node:fs";
+import path from "node:path";
 import { expect } from "vitest";
 import { loadFixture } from
   "../../contract/tests/marketing-fixture";
@@ -7,7 +9,8 @@ import type { ProdHost } from "../src/build";
 
 type Order = { client: string; order: string; job: string;
   doc?: "website-build" | "client-brief" | undefined;
-  second?: boolean };
+  second?: boolean;
+  service?: string };
 
 export async function paidOrder(h: ProdHost & { time: { iso(): string } },
   o: Order) {
@@ -18,7 +21,7 @@ export async function paidOrder(h: ProdHost & { time: { iso(): string } },
     expect(made.ok ? "" : made.message, kind).toBe("");
   };
   await put("signup-order", { id: o.order, client: o.client,
-    tier: "standard", service: "website",
+    tier: "standard", service: o.service ?? "website",
     period: { start: "2026-12-08", end: "2026-12-08", days: 1 },
     lines: [{ kind: "service", description: "Work", quantity: 1,
       unitFils: 1, netFils: 1 }],
@@ -30,7 +33,7 @@ export async function paidOrder(h: ProdHost & { time: { iso(): string } },
   }
   const n = Number(o.job.slice(-3));
   await put("job", { client: o.client, number: o.job, n,
-    kind: "website", title: "Website", order: o.order,
+    kind: o.service ?? "website", title: "Work", order: o.order,
     openedBy: { kind: "client", id: "u1" }, openedAt: at });
   if (!o.doc) return;
   const doc = loadFixture(o.doc) as {
@@ -39,4 +42,15 @@ export async function paidOrder(h: ProdHost & { time: { iso(): string } },
     envelope: { ...doc.envelope, client: o.client, version: 40,
       status: "signed-off" },
     body: doc.body });
+}
+
+/** The order's signed client brief, in its own folder under `jobs`. */
+export function signBrief(jobs: string, order: string) {
+  const docs = path.join(jobs, order, "docs");
+  mkdirSync(docs, { recursive: true });
+  writeFileSync(path.join(docs, "client-brief.json"), JSON.stringify({
+    envelope: { status: "signed-off", version: 1,
+      signOff: { by: "operations-manager", date: "2026-12-01" },
+      clientApproval: { name: "Noor", date: "2026-12-01" } },
+    body: {} }));
 }
