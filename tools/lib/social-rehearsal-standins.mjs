@@ -2,6 +2,7 @@
 // other: writer, senior seat, picture, studio render, the generated
 // film's doors, the film describer and the talk seat. Their words are
 // placeholders of the right shape, not copy to publish. Calls are logged.
+import { standInBriefSeats } from './social-video-brief-standin.mjs';
 import { SEAT_YES } from './seat-yes.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -55,7 +56,7 @@ function revised(p, request) {
 export function standIns() {
   const log = [];
   let n = 0;
-  const agents = {
+  const agents = { ...standInBriefSeats,
     write: async (brief, days, _p, _c, notes, forms) => {
       log.push({ call: 'write', form: forms?.[0], notes: notes.length,
         goals: brief.goals, forbidden: brief.mustNotSay?.length ?? 0 });
