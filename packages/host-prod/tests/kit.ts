@@ -85,11 +85,16 @@ export type Hand = ReturnType<typeof hand>;
 
 /** The host over `db`, on the one injected clock (a hand clock at a
  * fixed instant unless given); it is `h.time.ms`. */
-export async function host(db: SqlRunner, deps: HostDeps = {},
+export async function host(db: SqlRunner,
+  deps: Omit<HostDeps, "mailReader">
+    & { mailReader?: HostDeps["mailReader"] | null } = {},
   extra: Partial<HostConfigInput> = {}) {
-  // the scripted model reads no mail: a stand-in lets a sum go
+  // the scripted model reads no mail: a stand-in lets a sum go; null
+  // leaves the host's own reader
+  const { mailReader, ...rest } = deps;
   const r = await buildHost(config(extra), { db, env: ENV, now: hand(),
-    mailReader: async () => ({ ok: true, reason: "" }), ...deps });
+    ...(mailReader === null ? {} : { mailReader: mailReader
+      ?? (async () => ({ ok: true, reason: "" })) }), ...rest });
   if (!r.ok) throw new Error(r.message);
   return r.host;
 }

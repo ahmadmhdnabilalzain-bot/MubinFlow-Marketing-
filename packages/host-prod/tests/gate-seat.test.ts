@@ -53,7 +53,8 @@ const session = { run: (r: never) => door.run(r).catch((e: Error) => {
 }) };
 
 type Set = { two?: boolean; says?: string; seat?: string };
-let rows: { subject: string; closedAt?: string }[] = [];
+let rows: { subject: string;
+  closedAt?: string | undefined }[] = [];
 
 async function gated(ofAnOrder: boolean, signed = false, set: Set = {}) {
   ran = 0; refused = "";
