@@ -2,6 +2,7 @@
 // order holds that every agent of it shares, and the one line each
 // artifact adds to its task. The agents decide the content; these words
 // say what is asked and in which shape the code can take it.
+import { pointWords } from './point-words.mjs';
 import { usableUploads } from './client-pictures.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -156,7 +157,7 @@ export function intakeRecordOf(order, at) {
 export function ownOf(envelope, by) {
   const own = (envelope.ledger ?? [])
     .filter((p) => p.state === 'open' && p.by === by)
-    .map((p) => `${p.id}: ${p.text}`);
+    .map((p) => `${p.id}: ${pointWords(p)}`);
   return own.length === 0 ? undefined : { openItems: [], back: {
     status: envelope.status, by: [], notes: [], own } };
 }
@@ -172,5 +173,6 @@ export function returnedOf(envelope, signOff) {
     notes: envelope.reviews.filter((r) => r.verdict !== 'agree')
       .map((r) => `${r.by} said ${r.verdict}`
         + (r.note ? `: ${r.note}` : '')),
-    blocking: open.map((p) => `${p.id} (${p.by}): ${p.text}`) } };
+    blocking: open.map((p) =>
+      `${p.id} (${p.by}): ${pointWords(p)}`) } };
 }

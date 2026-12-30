@@ -2,6 +2,7 @@
 // website document and its writer answers each point. The reviewer's own
 // look at the new version confirms: it closes the point, or its review
 // agrees. Where it never looks again, one short call asks it.
+import { pointWords } from './point-words.mjs';
 import { later } from './talk-outcome.mjs';
 import { openBlocking } from './site-revise.mjs';
 import { PRODUCER } from './site-doc-frame.mjs';
@@ -42,7 +43,7 @@ export async function answerReturns(ctx, facts, { artifact, version,
     const id = had?.id ?? `${artifact}:${p.id}@v${version}`;
     kept.push(await settle(talks, { id,
       channel: CHANNEL, opener: p.by, answerer: PRODUCER[artifact],
-      about: p.text, answer, handed, read: async () => null,
+      about: pointWords(p), answer, handed, read: async () => null,
       material: () => `${artifact} ${handed}\n${answer}`,
       again: async (_w, t) => (versionOf(t) >= version ? null
         : { event: handed, words: answer }), ...managerOf(ctx, facts),
@@ -64,7 +65,7 @@ function seen(envelope, t) {
   if (review?.verdict === 'agree' && p?.kind === 'note') return 'ask';
   if (!WAITING.includes(envelope.status)) return 'ask';
   return review && p?.kind === 'blocking'
-    ? { settled: false, words: p.text } : null;
+    ? { settled: false, words: pointWords(p) } : null;
 }
 
 const ASK = 'You returned a website document with these points. For '
