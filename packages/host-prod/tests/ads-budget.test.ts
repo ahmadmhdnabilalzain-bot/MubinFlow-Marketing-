@@ -44,6 +44,24 @@ describe("a paid ads order's budget", () => {
       await w.h.close();
     }, 90_000);
 
+  it("is never made by the payment alone", async () => {
+    const w = await ads(6000);
+    const store = w.h.ports.store;
+    const one = await store.get(CLIENT, "signup-order", w.order);
+    if (!one.ok) throw new Error(one.message);
+    const { adYes: _a, ...bare } = one.record;
+    await store.replace(CLIENT, "signup-order", bare, one.version);
+    await w.pay();
+    // the money is on record and waits; it sets no budget and no yes
+    const money = await store.list(CLIENT, "signup-payment",
+      (x) => x.kind === "paid");
+    expect(money.ok && money.records.length).toBe(1);
+    expect((await w.onFile()).adYes).toBeUndefined();
+    expect(await w.budgets()).toEqual([]);
+    expect(await w.agreed()).toBeUndefined();
+    await w.h.close();
+  }, 90_000);
+
   it("is kept per order", async () => {
     const w = await ads(6000);
     await w.pay();
