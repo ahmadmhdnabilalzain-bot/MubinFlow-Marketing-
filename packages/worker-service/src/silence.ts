@@ -193,7 +193,7 @@ export async function approveBySilence(ports: ServicePorts,
   const docs = await ports.store.list(w.client, "document");
   const revised = await revisedPieces(ports, w.client);
   for (const s of w.waiting.filter((x) => PIECE_STEPS.includes(x.kind)
-    && x.key !== undefined && x.screen !== "plan")) {
+    && x.key !== undefined)) {
     const d = docs.ok ? docs.records.find((r) => r.record.key === s.key
       && r.record.envelope.artifact === s.artifact
       && r.record.envelope.version === s.version) : undefined;
@@ -224,7 +224,6 @@ export async function approveBySilence(ports: ServicePorts,
         d.record.envelope.clientApproval?.proof),
       shownAt: since, now, window,
       regulated: w.view.regulated,
-      planScreen: s.screen === "plan",
       stage: (isFinalPreview(s, revised, pieceIds(w.client, s.key!))
         ? "final" : "first") as Stage });
     if (!v.approved && !(v.why === "not-yet"

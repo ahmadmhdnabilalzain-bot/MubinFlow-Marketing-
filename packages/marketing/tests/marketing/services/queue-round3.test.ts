@@ -238,7 +238,6 @@ describe("9. the switches need no stored plan", () => {
     async () => {
       const r = await peopleRig();
       await setSwitch(r, { planApproved: true });
-      expect(await list(r, "plan-approval")).toHaveLength(0);
       expect(await r.switches.pause({ session: r.owner, client: r.client,
         reason: "check" })).toMatchObject({ ok: true, level: 0 });
       expect(await r.switches.setReview({ session: r.owner,

@@ -24,18 +24,12 @@ export async function walk(r: Road, rounds = 40) {
 
 const name = (s: any) => `${s.kind} ${s.artifact} v${s.version}`;
 
-/** What the client's owner decides for each step that waits. The plan
- * screen is paid once, when nothing else is still coming. */
+/** What the client's owner decides for each step that waits. */
 export async function answerOwner(r: Road) {
   const out: string[] = [];
   const d = { client: r.client, period: r.period };
-  const planOnly = r.waiting.every((x) => x.screen === "plan");
-  let planDone = false;
   for (const st of r.waiting) {
-    if (st.screen === "plan" && (!planOnly || planDone)) continue;
-    if (st.screen === "plan") planDone = true;
-    const x = st.screen === "plan" ? { kind: "pay" }
-      : st.kind === "client-approve" ? { kind: "approve-document",
+    const x = st.kind === "client-approve" ? { kind: "approve-document",
         artifact: st.artifact, version: st.version,
         ...(st.key ? { key: st.key } : {}) }
         : st.kind === "release" ? { kind: "release-document",
@@ -130,8 +124,7 @@ export async function payOrder(r: Road) {
   if (!c.ok) throw new Error(`${c.code}: ${c.message}`);
   const o = c.order;
   // the client has answered every line of the services it buys (5dp):
-  // the order's own, and those each plan approval asks for, content and
-  // the boosting budget
+  // the order's own, content and the boosting budget
   for (const service of new Set([...o.orderedServices ?? [],
     "organic-social", "paid-social"])) {
     await completeList(w.h.ports.store, r.client, o.id, service);

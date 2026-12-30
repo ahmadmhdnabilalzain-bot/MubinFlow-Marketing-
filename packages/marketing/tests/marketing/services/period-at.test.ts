@@ -60,10 +60,6 @@ async function bare() {
     await r.store.remove(r.client, "period-budget", x.record.period,
       x.version);
   }
-  const p = await r.store.list(r.client, "plan-approval");
-  for (const x of p.records) {
-    await r.store.remove(r.client, "plan-approval", x.record.id, x.version);
-  }
   const sc = await r.store.list(r.client, "scope");
   for (const x of sc.records) {
     await r.store.remove(r.client, "scope", x.record.period, x.version);

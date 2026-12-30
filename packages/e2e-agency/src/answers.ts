@@ -8,11 +8,6 @@ export function answerAll(waiting: readonly MarketingStep[],
   have: DecisionList): DecisionList {
   const out = [...have];
   for (const s of waiting) {
-    if (s.screen === "plan") {
-      if (!out.some((d) => d.kind === "pay")) out.push({ kind: "pay",
-        id: "pay-1", by: "owner", at: new Date().toISOString() });
-      continue;
-    }
     const kind = s.kind === "release" ? "release-document"
       : s.kind === "client-approve" ? "approve-document" : undefined;
     if (!kind) continue;

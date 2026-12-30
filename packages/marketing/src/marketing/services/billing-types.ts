@@ -49,12 +49,9 @@ export type MarketingBillingEnv = {
   dryOrders?: boolean | undefined;
 };
 
-/** What a charge is for: its plan approval, top-up, new order or
- * service order. */
+/** What a charge is for: its top-up, new order or service order. */
 export const marketingApprovalOf = (c: MarketingCharge): string =>
-  c.for.kind === "plan" ? c.for.planApproval
-    : c.for.kind === "top-up" ? c.for.topUp
-      : c.for.change ?? c.for.order;
+  c.for.kind === "top-up" ? c.for.topUp : c.for.change ?? c.for.order;
 
 /** A refusal of billing. */
 export const marketingBillingRefuse = (
