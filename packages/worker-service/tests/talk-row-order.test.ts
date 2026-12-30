@@ -9,6 +9,7 @@ import { GATE, preflightMaker, type PanelRead } from "../src/ads-preflight";
 import type { AdsPlan } from "../src/ads-ports";
 import { ADS_TALKS } from "../src/ads-talk";
 import { C, ORDER, rig, START } from "./ads-kit";
+import { yesSigner } from "./ads-sign-kit";
 
 /** Each raiser of a talk row, and how many arguments name its order. */
 const RAISERS: [RegExp, number][] = [
@@ -84,7 +85,8 @@ describe("an ad held on its reader's talk", () => {
         if (change) mended = true;
         return [{ id: "cr-meta", platform: "meta", text: {
           en: change ? "Fresh bread." : "The best bread.", ar: "" } }];
-      }, read, async () => ({ goal: "more walk-ins" }), () => START),
+      }, read, yesSigner,
+    async () => ({ goal: "more walk-ins" }), () => START),
     () => START);
     await expect(preview.show(C, ORDER, plan)).rejects.toThrow();
     const rows = await r.e.host.ports.store.list(C, "alarm",

@@ -69,14 +69,8 @@ export function rewriteTask(lines: readonly MarketingArabicLine[],
 export const receiptTask = (ruling: string): string =>
   `The ruling on the text is final:\n${ruling}\nAnswer only with these: `
   + "CONFIRMED: yes if you have it and accept it, else CONFIRMED: no; "
-<<<<<<< HEAD
   + "and SAID: <what you now do, or your question about the ruling: each "
   + "point, in full>.";
-||||||| merged common ancestors
-  + "and SAID: <one sentence in your words on what you now do>.";
-=======
-  + "and SAID: <in your words, in full, what you now do>.";
->>>>>>> origin/claude/w-fourth-join
 
 type Rec = { key: string; id: string; body: string };
 
@@ -117,15 +111,7 @@ function refsOf(id: string, body: string): string[] {
 
 /** The seat's own words in a reply, or null where it gave none. */
 export function seatWords(text: string): string | null {
-<<<<<<< HEAD
-  const got = records(text).find((r) => r.key === "SAID")?.body;
-  return got || null;
-||||||| merged common ancestors
-  const got = records(text, false).find((r) => r.key === "SAID")?.body;
-  return got ? got.slice(0, 300) : null;
-=======
   return records(text).find((r) => r.key === "SAID")?.body || null;
->>>>>>> origin/claude/w-fourth-join
 }
 
 /** A side's receipt of a ruling: only a plain yes confirms. */

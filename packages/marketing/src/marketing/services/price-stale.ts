@@ -5,7 +5,6 @@ import type { MarketingAlarm, MarketingPlatform } from "@payroll/contract";
 import { marketingAnswerBy } from "@payroll/engine/marketing";
 import type { MarketingPorts } from "../ports";
 import { marketingAlarmUp } from "./talks-alarm";
-import { marketingToldCut } from "./told-cut";
 
 /** What the agent is told beside any figures it could not get. */
 export const MARKETING_FIGURES_NOT_READ = "You did not read these "
@@ -24,7 +23,7 @@ export async function marketingPriceStale(
   const a: MarketingAlarm = { client, kind: "price-stale",
     subject: `${platform} ${day}`.trim(), raisedAt: at,
     answerBy: marketingAnswerBy(at),
-    figures: marketingToldCut(message, 400),
+    figures: message,
     clientWords: `We could not read the public ${platform} figures. `
       + "We will ask you for them.",
     owner: "operations-manager", escalatedAt: at,

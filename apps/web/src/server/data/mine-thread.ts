@@ -1,13 +1,9 @@
 // The client's message centre on the host: one thread read from the
 // records the flow keeps, the replies the client may make, and the
 // delivered zip. The seat's own client only; the Identity port decides.
-<<<<<<< HEAD
 import { jobHeld } from "../made-work";
-||||||| merged common ancestors
-=======
 import { marketingBriefHash, marketingBriefShown }
   from "@payroll/marketing/marketing";
->>>>>>> origin/claude/w-fourth-join
 import { createHash } from "node:crypto";
 import { marketingChatKey, type MarketingClientMessage }
   from "@payroll/contract";
@@ -45,20 +41,12 @@ export type ReplyTarget = { chat: "intake"; job: null }
   /** A paid order with no other chat open: the job is the order. */
   | { chat: "order"; job: string;
     // every open order
-    jobs: string[] }
-  /** The page that reads a paid order back waits for the client. */
-  ;
+    jobs: string[] };
 export type Thread = { entries: ThreadEntry[]; unread: number;
   reply: ReplyTarget | null; intake: { status: string; ready: boolean;
-<<<<<<< HEAD
-    notice: string | null; list: string | null } | null };
-||||||| merged common ancestors
-    notice: string | null } | null };
-=======
-    notice: string | null;
+    notice: string | null; list: string | null;
     /** The whole brief, shown for the client's one yes. */
     brief: { text: string; hash: string } | null } | null };
->>>>>>> origin/claude/w-fourth-join
 
 /** The person's own inbox address, and the owner's, where the live
  * check puts its notices (the same person for an owner). */
@@ -198,21 +186,13 @@ export async function threadOf(seat: Seat, client: string,
   const job = [...g.input.adjust].reverse().find((a) => a.open)?.job;
   const reply: ReplyTarget | null = g.chat?.status === "open"
     ? { chat: "intake", job: null }
-<<<<<<< HEAD
-    : page ? { chat: "readback", job: page }
-      : job ? { chat: "adjust", job }
-        : await replyToOrder(s.value, seat, client, service);
-||||||| merged common ancestors
-    : page ? { chat: "readback", job: page }
-      : job ? { chat: "adjust", job } : null;
-=======
-    : job ? { chat: "adjust", job } : null;
->>>>>>> origin/claude/w-fourth-join
+    : job ? { chat: "adjust", job }
+      : await replyToOrder(s.value, seat, client, service);
   return yes({ entries, unread: unreadOf(entries), reply,
     intake: g.chat ? { status: g.chat.status, ready: g.chat.ready,
-<<<<<<< HEAD
       notice: g.chat.notice ?? null,
-      list: g.chat.deliverables?.sha256 ?? null } : null });
+      list: g.chat.deliverables?.sha256 ?? null,
+      brief: shownBrief(g.chat) } : null });
 }
 
 export async function openingChat(seat: Seat, client: string):
@@ -229,11 +209,6 @@ export async function elsewhereChat(seat: Seat, client: string,
   not: string) {
   const s = await seatFor(seat, client, OWN);
   return s.ok ? elsewhereToAsk(s.value, seat, client, not) : null;
-||||||| merged common ancestors
-      notice: g.chat.notice ?? null } : null });
-=======
-      notice: g.chat.notice ?? null, brief: shownBrief(g.chat) } : null });
->>>>>>> origin/claude/w-fourth-join
 }
 
 /** The client has opened the thread: its notices and messages are read. */
@@ -265,13 +240,7 @@ export async function threadSay(seat: Seat, client: string,
   if (!r || r.chat !== to.chat || (r.chat === "order"
     ? !r.jobs.includes(to.job ?? "") : r.chat !== "intake"
     && r.job !== to.job)) return no("not-open", NOT_HERE);
-<<<<<<< HEAD
-  if (r.chat === "readback") return confirmPage(seat, client, text);
   if (r.chat === "order") return askOfOrder(seat, client, to.job!, text);
-||||||| merged common ancestors
-  if (r.chat === "readback") return confirmPage(seat, client, text);
-=======
->>>>>>> origin/claude/w-fourth-join
   const d = await sayNow({ ...seat, client }, r.chat === "intake"
     ? service : `adjust:${r.job}`, text);
   return d.ok ? yes(true) : no(d.code ?? "refused",

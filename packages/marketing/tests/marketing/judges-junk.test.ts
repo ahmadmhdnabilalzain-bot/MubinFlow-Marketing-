@@ -1,7 +1,7 @@
 // A judge's answer that says nothing, says it failed, or has the wrong
 // shape is never read as a pass.
 import { describe, expect, it } from "vitest";
-import { marketingFloorMarks, marketingFloorParse }
+import { marketingFloorParse }
   from "../../src/marketing/services/floor-judge";
 import { marketingVisualParse }
   from "../../src/marketing/services/floor-all-judge";
@@ -16,7 +16,6 @@ import { readVerdict } from "../../src/marketing/services/council-bench";
 
 const JUDGES: [string, (text: string) => unknown][] = [
   ["floor scores", (t) => marketingFloorParse(t)],
-  ["floor marks", (t) => marketingFloorMarks(t, [{ id: "g1" }])],
   ["floor match", (t) => marketingFloorMatches(t, true)],
   ["floor re-skin", (t) => marketingFloorReskins(t,
     [{ letter: "A", url: "https://a.example/" }])],

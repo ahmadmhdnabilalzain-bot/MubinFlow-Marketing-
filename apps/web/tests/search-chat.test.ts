@@ -1,14 +1,12 @@
 import { MARKETING_NO_LIST_SHOWN }
   from "@payroll/marketing/marketing";
-import { holding }
-  from "../../../packages/marketing/tests/marketing/services/intake-chat-kit";
 import { describe, expect, it } from "vitest";
 import { marketingMemoryHost } from "@payroll/marketing/marketing";
 import { memoryRecords, type SearchOrder }
   from "@payroll/marketing-worker-service";
 import { chatAct, noChatReviewer } from "../src/server/chat-run";
 import { siteOf, startSearchFromChat } from "../src/server/search-start";
-import { allOf, opening, yesReviewer, STORY } from
+import { allOf, holding, opening, yesReviewer, STORY } from
   "../../../packages/marketing/tests/marketing/services/intake-chat-kit";
 import { DIFFERENCE, POSITIONING } from "./positioning-fixture";
 
@@ -128,16 +126,8 @@ describe("from the chat to a started search order", () => {
             why: "the audit needs it", without: "it is guessed",
             must: true, way: "known", status: "met" }],
           sector: { words: "A home bakery.", id: "food-drink" } });
-<<<<<<< HEAD
-      const who = { agent: holding(turn as never), records,
-        reviewer: async () => ({ enough: true, gaps: [] }) };
-||||||| merged common ancestors
-      const who = { agent: turn as never, records,
-        reviewer: async () => ({ enough: true, gaps: [] }) };
-=======
-      const who = { agent: opening(turn as never), records,
+      const who = { agent: holding(opening(turn as never)), records,
         reviewer: yesReviewer };
->>>>>>> origin/claude/w-fourth-join
       const act = (a: Parameters<typeof chatAct>[2]) =>
         chatAct(ports, who, a);
       await act({ kind: "start", client: "c9", order: "o-9",

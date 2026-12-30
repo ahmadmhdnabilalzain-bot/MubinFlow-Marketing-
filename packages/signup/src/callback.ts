@@ -1,7 +1,6 @@
 // The provider's call-back: verified first, acted on once. A paid
 // event opens the order and issues its invoice; a failed one holds
-// spending work and tells the client, and the third card failure of
-// one order is told to the Account Manager. The same event twice does
+// spending work and tells the client. The same event twice does
 // nothing the second time; a forged one does nothing at all.
 import { marketingClientLine } from "@payroll/contract";
 import type { Book, Order } from "./book";
@@ -23,18 +22,14 @@ export type CallbackDeps = {
    * no `startedAt` (the first call threw), so it must keep one start
    * for one order. Never for a forged event or a failed payment. */
   onPaid?: (order: Order) => Promise<void>;
-<<<<<<< HEAD
   /** What the client still owes an order: asked as money arrives, and
    * again before held money starts the work. */
   owed?: (order: Order) => Promise<Owed | undefined>;
   /** Money was taken and is held: the team hears, once. */
   onHeld?: (order: Order) => Promise<void>;
-||||||| merged common ancestors
-=======
   /** Called at the third card failure of one order and at each after
    * it, so it must tell only once. */
   onThirdFailure?: (client: string, order: Order) => Promise<void>;
->>>>>>> origin/claude/w-fourth-join
 };
 
 /** What the client reads when their card fails: held in English. */
@@ -53,27 +48,10 @@ export async function handleCallback(d: CallbackDeps, body: string,
  * from the provider by the runner's own pass. */
 export async function applyPayEvent(d: CallbackDeps, e: PayEvent):
 Promise<R<{ applied: boolean }, CallbackCode>> {
-<<<<<<< HEAD
   const o = await orderOf(d.book, e);
   if (!o) return refuse("unknown-session", "No order for this event.");
   const mine = isCurrent(o, e.session);
-  if (e.currency !== "AED"
-    || (mine && e.amount !== o.grossFils - o.creditFils)) {
-||||||| merged common ancestors
-  const found = await orderOf(d.book, e);
-  if (!found) return refuse("unknown-session", "No order for this event.");
-  const { order: o, current } = found;
-  if (found.closed) return onClosedPage(d, o, e);
-  const due = o.grossFils - o.creditFils;
-  if (e.currency !== "AED" || (current && e.amount !== due)) {
-=======
-  const found = await orderOf(d.book, e);
-  if (!found) return refuse("unknown-session", "No order for this event.");
-  const { order: o, current } = found;
-  if (found.closed) return onClosedPage(d, o, e);
-  const due = o.grossFils;
-  if (e.currency !== "AED" || (current && e.amount !== due)) {
->>>>>>> origin/claude/w-fourth-join
+  if (e.currency !== "AED" || (mine && e.amount !== o.grossFils)) {
     return refuse("amount-mismatch", "The sum is not the one asked.");
   }
   const at = d.now().toISOString();
@@ -85,11 +63,13 @@ Promise<R<{ applied: boolean }, CallbackCode>> {
       return { ok: true, applied: false };
     }
     const first = await d.book.settle(payment, (now) =>
-      now.state === "paid" || now.held ? now : failed(now, at));
+      now.state === "paid" || now.held ? now : failed(now, e.kind, at));
+    if (e.kind === "declined" || e.kind === "failed") {
+      await thirdFailure(d, o.client, o.id);
+    }
     return { ok: true, applied: first };
   }
   // one page is one payment, however many events tell of it
-<<<<<<< HEAD
   if (taken(o, e.session)) {
     await finishPaid(d, o.client, o.id);
     return { ok: true, applied: false };
@@ -100,26 +80,9 @@ Promise<R<{ applied: boolean }, CallbackCode>> {
   const first = await d.book.settle(payment, (now) =>
     after(now, e, at, owed, shut));
   await follow(d, o, e.session, first);
-||||||| merged common ancestors
-  const again = e.kind === "paid" && taken(o, e.session);
-  const first = again ? false : await d.book.settle({ id: e.id,
-    client: e.client, order: o.id, kind: e.kind, amountFils: e.amount,
-    at }, (now) => nextOf(now, e, at));
-  if (e.kind === "paid") await finishPaid(d, o.client, o.id);
-=======
-  const again = e.kind === "paid" && taken(o, e.session);
-  const first = again ? false : await d.book.settle({ id: e.id,
-    client: e.client, order: o.id, kind: e.kind, amountFils: e.amount,
-    at }, (now) => nextOf(now, e, at));
-  if (e.kind === "paid") await finishPaid(d, o.client, o.id);
-  if (e.kind === "declined" || e.kind === "failed") {
-    await thirdFailure(d, o.client, o.id);
-  }
->>>>>>> origin/claude/w-fourth-join
   return { ok: true, applied: first };
 }
 
-<<<<<<< HEAD
 /** The one rule: only the current page opens the order. Money from any
  * other page is held; on top of money already here it is a second. */
 function after(now: Order, e: PayEvent, at: string,
@@ -134,21 +97,8 @@ function after(now: Order, e: PayEvent, at: string,
     mine || owed?.code === NO_SERVICE ? owed : undefined);
   return shut.length ? { ...held,
     closedPages: [...(held.closedPages ?? []), ...shut] } : held;
-||||||| merged common ancestors
-/** The order of an event: by its page, else (a page made before the
- * order was priced again) by the signed order id, for money only. */
-async function orderOf(book: Book, e: PayEvent):
-Promise<{ order: Order; current: boolean; closed?: boolean } | null> {
-  const all = await book.orders(e.client);
-  const onPage = all.find((x) => x.session === e.session);
-  if (onPage) return { order: onPage, current: true };
-  const named = all.find((x) => x.id === e.period);
-  if (named?.closedPages?.includes(e.session)) {
-    return { order: named, current: false, closed: true };
-  }
-  return named && e.kind === "paid"
-    ? { order: named, current: false } : null;
-=======
+}
+
 /** Asked again by a redelivery, so a telling that failed is made. */
 async function thirdFailure(d: CallbackDeps, client: string,
   id: string): Promise<void> {
@@ -158,24 +108,6 @@ async function thirdFailure(d: CallbackDeps, client: string,
   if (o.notices.filter((n) => n.text === card).length >= 3) {
     await d.onThirdFailure?.(client, o);
   }
-}
-
-/** The order of an event: by its page, else (a page made before the
- * order was priced again) by the signed order id, for money only. A
- * declined card names no page of ours, only the order. */
-async function orderOf(book: Book, e: PayEvent):
-Promise<{ order: Order; current: boolean; closed?: boolean } | null> {
-  const all = await book.orders(e.client);
-  const onPage = all.find((x) => x.session === e.session);
-  if (onPage) return { order: onPage, current: true };
-  const named = all.find((x) => x.id === e.period);
-  if (named?.closedPages?.includes(e.session)) {
-    return { order: named, current: false, closed: true };
-  }
-  return named && (e.kind === "paid"
-    || (e.kind === "declined" && !named.replacedBy))
-    ? { order: named, current: false } : null;
->>>>>>> origin/claude/w-fourth-join
 }
 
 /** Money is held: no other page of the order stays open to take more. */
@@ -196,37 +128,27 @@ async function follow(d: CallbackDeps, o: Order, session: string,
   if (first && (held || secondsOf(now).some((x) => x.session === session))) {
     await d.onHeld?.(now);
   }
-<<<<<<< HEAD
 }
 
 /** Money held for missing answers opens the order once they are in. */
 async function release(d: CallbackDeps, o: Order, at: string) {
   const h = o.held;
-  if (!h?.missing || h.amountFils !== o.grossFils - o.creditFils
+  if (!h?.missing || h.amountFils !== o.grossFils
     || pageDiffers(o, h.session) || await d.owed?.(o)) return;
   await d.book.amend(o.client, o.id, (now) => now.held ? paid(
     { ...now, held: undefined }, at) : {});
 }
 
 /** The order of an event: by its page, else by the signed order id, for
- * money and for a page we closed. */
+ * money, for a page we closed, and for a declined card, which names no
+ * page of ours, only the order. */
 async function orderOf(book: Book, e: PayEvent): Promise<Order | null> {
   const all = await book.orders(e.client);
   const named = all.find((x) => x.id === e.period);
   return all.find((x) => x.session === e.session)
     ?? (named && (e.kind === "paid"
+      || (e.kind === "declined" && !named.replacedBy)
       || named.closedPages?.includes(e.session)) ? named : null);
-||||||| merged common ancestors
-  await d.book.amend(o.client, o.id, (now) => taken(now, e.session) ? {}
-    : { differs: [...(now.differs ?? []), { session: e.session,
-      dueFils: now.grossFils - now.creditFils, paidFils: e.amount }] });
-  return { ok: true, applied: true };
-=======
-  await d.book.amend(o.client, o.id, (now) => taken(now, e.session) ? {}
-    : { differs: [...(now.differs ?? []), { session: e.session,
-      dueFils: now.grossFils, paidFils: e.amount }] });
-  return { ok: true, applied: true };
->>>>>>> origin/claude/w-fourth-join
 }
 
 /** Whether this page's payment is on the order already. */
@@ -235,58 +157,6 @@ const taken = (o: Order, session: string) =>
   || o.held?.session === session
   || (o.differs ?? []).some((x) => x.session === session);
 
-<<<<<<< HEAD
-||||||| merged common ancestors
-function nextOf(o: Order, e: PayEvent, at: string): Order {
-  if (e.kind !== "paid") return o.state === "paid" ? o : failed(o, at);
-  if (o.state !== "paid") return paid(atPageSum(o, e), at, e.invoice);
-  // paid already, and this is another page: a second payment
-  return o.session === e.session ? o : { ...o, differs: [
-    ...(o.differs ?? []), { session: e.session, dueFils: 0,
-      paidFils: e.amount }] };
-}
-
-/** An older page's sum is what the client saw and paid: the order takes
- * it, and the difference stays on record for our team. */
-function atPageSum(o: Order, e: PayEvent): Order {
-  const due = o.grossFils - o.creditFils;
-  const on = { ...o, session: e.session };
-  if (e.amount === due) return on;
-  const fils = e.amount + o.creditFils;
-  return { ...on, netFils: fils, grossFils: fils,
-    lines: [{ kind: "service", quantity: 1, unitFils: fils, netFils: fils,
-      description: `Your ${o.service ?? o.tier}, at the price paid` }],
-    differs: [...(o.differs ?? []), { session: e.session, dueFils: due,
-      paidFils: e.amount }] };
-}
-
-=======
-function nextOf(o: Order, e: PayEvent, at: string): Order {
-  if (e.kind !== "paid") {
-    return o.state === "paid" ? o : failed(o, e.kind, at);
-  }
-  if (o.state !== "paid") return paid(atPageSum(o, e), at, e.invoice);
-  // paid already, and this is another page: a second payment
-  return o.session === e.session ? o : { ...o, differs: [
-    ...(o.differs ?? []), { session: e.session, dueFils: 0,
-      paidFils: e.amount }] };
-}
-
-/** An older page's sum is what the client saw and paid: the order takes
- * it, and the difference stays on record for our team. */
-function atPageSum(o: Order, e: PayEvent): Order {
-  const due = o.grossFils;
-  const on = { ...o, session: e.session };
-  if (e.amount === due) return on;
-  const fils = e.amount;
-  return { ...on, netFils: fils, grossFils: fils,
-    lines: [{ kind: "service", quantity: 1, unitFils: fils, netFils: fils,
-      description: `Your ${o.service ?? o.tier}, at the price paid` }],
-    differs: [...(o.differs ?? []), { session: e.session, dueFils: due,
-      paidFils: e.amount }] };
-}
-
->>>>>>> origin/claude/w-fourth-join
 /** What follows a payment, safe to run again: the invoice, then the
  * hand-over of the work, marked once it has gone. */
 export async function finishPaid(d: CallbackDeps, client: string,
@@ -310,8 +180,7 @@ export async function finishPaid(d: CallbackDeps, client: string,
 const paid = (o: Order, at: string, invoice?: PayEvent["invoice"]):
   Order => ({ ...o, state: "paid", paidAt: at,
   ...(invoice ? { providerInvoice: invoice } : {}),
-  // money has landed: no line saying none did stays on the page
-  notices: [...o.notices.filter((n) => n.kind === "paid"), { kind: "paid", at,
+  notices: [...o.notices, { kind: "paid", at,
     text: "Payment received. Your work has opened." }] });
 
 /** A declined card leaves its page open (`card-declined`); a page

@@ -30,7 +30,7 @@ function world() {
       platform: x.platform, text: { en: "Fresh bread", ar: "" },
       ...(x.platform === "tiktok"
         ? { media: { kind: "video" as const, file: "c/f.mp4" } } : {}) })),
-  clear, signer, () => START);
+  clear, signer, async () => undefined, () => START);
   r.ports.preview = { ...adsPreviewOver(r.e, make, () => START),
     acts: async () => r.st.acts };
   const state = async () => (await r.records.get<State>("ads-order",

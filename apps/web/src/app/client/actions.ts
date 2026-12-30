@@ -80,7 +80,7 @@ export async function saveFiles(f: FormData) {
     if (!g.ok) back(to, { ok: false, code: "store-failed" });
     const held = parseNotes(g.record?.notesData ?? "");
     const composed = composeNotes({ ...held, notes });
-    if (tooLong(composed, "setupNotes")) back(to, TOO_LONG);
+    if (tooLong(composed)) back(to, TOO_LONG);
     const d = await s.intake.saveDetails({ ...base,
       ...(website ? { website } : {}),
       ...(notes || held.where || Object.keys(held.answers).length > 0
@@ -199,7 +199,7 @@ export async function sayNo(f: FormData) {
   const to = text(f, "to") || "/client/waiting";
   if (!words) back(to, { ok: false, code: "bad-input",
     message: "say what to put right" });
-  if (tooLong(words, "change")) back(to, TOO_LONG);
+  if (tooLong(words)) back(to, TOO_LONG);
   const about = text(f, "type") === "piece"
     ? { type: "piece", action: text(f, "action") }
     : { type: "document", artifact: text(f, "artifact"),
@@ -227,7 +227,7 @@ export async function askRevision(f: FormData) {
   const words = [quick, text(f, "comment")].filter(Boolean).join(" ");
   if (!words) back(to, { ok: false, code: "bad-input",
     message: "say what to change" });
-  if (tooLong(words, "change")) back(to, TOO_LONG);
+  if (tooLong(words)) back(to, TOO_LONG);
   await heard(seat.client, "revision", words);
   const k = await kit();
   const r = await marketingRequestRevision({ store: k.ports.store,

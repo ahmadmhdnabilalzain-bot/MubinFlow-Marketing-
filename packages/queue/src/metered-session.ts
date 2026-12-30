@@ -21,7 +21,6 @@
 // NOT FOUND on the pages: whether a long non-streamed request is
 // refused for its length; and the server tool type strings were read
 // from a summary of the page, so the live proof must confirm them.
-import { quietWatch, toolGuard } from "../../runner/src/quiet";
 import type {
   MarketingAdapterCapability, MarketingSecrets,
 } from "@payroll/marketing/marketing";
@@ -33,6 +32,7 @@ import { batchRun, type BatchHttp, type BatchKeep }
 import { costOf, MODEL_MAX_OUTPUT, priceOf, type ModelPrice,
   type PriceTable } from "./vendor-data";
 import { gatedFetch } from "../../../tools/lib/usage.mjs";
+import { quietMs } from "../../../tools/lib/seat-silence.mjs";
 import { UNREADABLE, type AnswerKeep } from "./kept-answers";
 
 export const API_URL = "https://api.anthropic.com/v1/messages";
@@ -142,9 +142,7 @@ function tally(price: ModelPrice, u: Json, usage: RunUsage): number {
 export function meteredSession(c: MeteredConfig): ModelSession {
   const http = c.http ?? fetchMetered;
   const sleep = c.sleep ?? ((ms) => new Promise((f) => setTimeout(f, ms)));
-  return { async run(asked: SessionRequest): Promise<SessionEnd> {
-    const r = { ...asked,
-      dispatch: toolGuard(asked.dispatch, asked.limits) };
+  return { async run(r: SessionRequest): Promise<SessionEnd> {
     const key = await openKey(c);
     if (!key) return fin("error", 0, zero(), 0,
       `not-connected: the secret "${c.key.name}" is missing`);
@@ -173,7 +171,10 @@ export function meteredSession(c: MeteredConfig): ModelSession {
       const a = await post(http, sleep, c, key, r, body(r, marked(msgs),
         c.maxTokens
           ?? price.maxOutput ?? MODEL_MAX_OUTPUT));
-      if ("error" in a) return fin("error", turns, usage, cost, a.error);
+      if ("error" in a) {
+        const end = fin("error", turns, usage, cost, a.error);
+        return a.silent ? { ...end, silent: true as const } : end;
+      }
       turns += 1;
       cost += tally(price, a.json.usage ?? {}, usage);
       r.emit({ kind: "turn", turns, costMicros: cost,
@@ -192,8 +193,6 @@ export function meteredSession(c: MeteredConfig): ModelSession {
 async function before(c: MeteredConfig, r: SessionRequest, turns: number,
   usage: RunUsage, cost: number): Promise<SessionEnd | null> {
   if (r.signal.aborted) return fin("aborted", turns, usage, cost);
-  if (turns >= r.limits.maxTurns) return fin("max-turns", turns, usage,
-    cost);
   if (c.gate && !await c.gate(turns + 1)) return fin("error", turns,
     usage, cost, "limit: a vendor limit stops the run");
   return null;
@@ -201,7 +200,7 @@ async function before(c: MeteredConfig, r: SessionRequest, turns: number,
 
 /** Times a "slow down" answer is waited out: each wait at least the
  * provider's own and longer than the last, up to a minute; the run's
- * time limit still ends a stuck one. */
+ * watch for silence still ends a stuck one. */
 const SLOW_TRIES = 8;
 /** Times a passing fault of the provider is asked again. */
 const FAULT_TRIES = 3;
@@ -214,7 +213,7 @@ const waitSec = (after: number, tries: number): number => Math.max(
 
 async function post(http: MeteredHttp, sleep: (ms: number) => Promise<void>,
   c: MeteredConfig, key: string, r: SessionRequest, payload: string):
-Promise<{ json: Json } | { error: string }> {
+Promise<{ json: Json } | { error: string; silent?: true }> {
   const keep = r.runKey ? c.answers : undefined;
   const had = await keep?.get(r.runKey!, payload);
   if (had === UNREADABLE) {
@@ -224,16 +223,18 @@ Promise<{ json: Json } | { error: string }> {
   if (had !== undefined) return { json: JSON.parse(had) as Json };
   for (let tries = 0, faults = 0; ; tries++) {
     let x;
-    const ctl = new AbortController();
-    let silent = false;
-    const quiet = quietWatch(r.limits, () => { silent = true; ctl.abort(); });
+    const quiet = AbortSignal.timeout(quietMs());
     try {
       x = await http({ url: API_URL, body: payload,
-        signal: AbortSignal.any([r.signal, ctl.signal]),
+        signal: AbortSignal.any([r.signal, quiet]),
         headers: { "x-api-key": key, "anthropic-version": API_VERSION,
           "content-type": "application/json" } });
     } catch (e) {
-<<<<<<< HEAD
+      // no answer at all is silence, as on every road to a seat: no
+      // failed try, asked again by the order's clock
+      if (quiet.aborted && !r.signal.aborted) {
+        return { error: "the seat gave no answer", silent: true };
+      }
       return { error: words(String((e as Error).message), key) };
     }
     if (x.status === 200) {
@@ -243,21 +244,6 @@ Promise<{ json: Json } | { error: string }> {
         console.error(`[model] an answer could not be kept: ${String(e)}`));
       return { json: JSON.parse(x.body) as Json };
     }
-||||||| merged common ancestors
-      return { error: words(String((e as Error).message), key) };
-    }
-    if (x.status === 200) return { json: JSON.parse(x.body) as Json };
-=======
-      if (!silent || r.signal.aborted) {
-        return { error: words(String((e as Error).message), key) };
-      }
-      // the same turns are asked again; nothing before them is redone
-      r.emit({ kind: "waiting" });
-      tries--;
-      continue;
-    } finally { quiet.done(); }
-    if (x.status === 200) return { json: JSON.parse(x.body) as Json };
->>>>>>> origin/claude/w-fourth-join
     if (FAULTS.has(x.status) && faults < FAULT_TRIES && !r.signal.aborted) {
       await sleep(waitSec(Number(x.headers["retry-after"]), faults++) * 1000);
       continue;

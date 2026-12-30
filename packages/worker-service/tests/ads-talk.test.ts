@@ -48,13 +48,7 @@ function door(versions: string[], read: PanelRead) {
         olds.push(change.old.text.en);
       }
       return [ad(versions[Math.min(notes.length, versions.length - 1)]!)];
-<<<<<<< HEAD
-    }, read, FORM, () => START), () => START);
-||||||| merged common ancestors
-    }, read, () => START), () => START);
-=======
-    }, read, yesSigner, () => START), () => START);
->>>>>>> origin/claude/w-fourth-join
+    }, read, yesSigner, FORM, () => START), () => START);
   const talks = async () => (await r.records.get<AdsTalks>(ADS_TALKS,
     `${C}/${ORDER}/${PLAN.id}`))?.talks ?? [];
   /** A person's "try again", put on the record. */
@@ -339,7 +333,8 @@ describe("the manager's \"stands\" after \"does not stand\"", () => {
     const asked: string[] = [];
     const r = rig();
     const preview = adsPreviewOver(r.e as never, preflightMaker(r.e as never,
-      async () => [ad(BAD)], read, FORM, () => START, async (_role, q) => {
+      async () => [ad(BAD)], read, yesSigner, FORM, () => START,
+      async (_role, q) => {
         asked.push(q);
         return { takeBack: false, words: "Cut the claim." };
       }), () => START);
@@ -369,7 +364,7 @@ describe("a hard rule under a take-back", () => {
       };
       const r = rig();
       const preview = adsPreviewOver(r.e as never, preflightMaker(
-        r.e as never, async () => [ad(BAD)], read, FORM, () => START,
+        r.e as never, async () => [ad(BAD)], read, yesSigner, FORM, () => START,
         async () => ({ takeBack: true, words: "Show it." })), () => START);
       await preview.show(C, ORDER, PLAN);
       const advice = await r.records.get<{

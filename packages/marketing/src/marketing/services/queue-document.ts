@@ -42,24 +42,8 @@ async function applied(s: MarketingStoreOps, a: MarketingDocumentArgs,
   make: (d: Made) => MarketingMove[], back = false):
   Promise<MarketingActAnswer<{ status: string }>> {
   const doc = await marketingFindDocument(s, a.client, a);
-<<<<<<< HEAD
-  if (a.via !== "plan" && marketingScreenOf(a.artifact as never)
-    === "plan") {
-    return marketingActRefuse("plan-only", `${a.artifact} is approved and `
-      + "released by the plan approval, once the plan is in force");
-  }
   // the floor bars putting a piece to the client, not their sending back
   const floor = back ? [] : await marketingVisualDocProblems(s, a.client, a,
-||||||| merged common ancestors
-  if (a.via !== "plan" && marketingScreenOf(a.artifact as never)
-    === "plan") {
-    return marketingActRefuse("plan-only", `${a.artifact} is approved and `
-      + "released by the plan approval, once the plan is in force");
-  }
-  const floor = await marketingVisualDocProblems(s, a.client, a,
-=======
-  const floor = await marketingVisualDocProblems(s, a.client, a,
->>>>>>> origin/claude/w-fourth-join
     a.visualEvidence);
   if (floor.length > 0) {
     return marketingActRefuse("rule-refused", floor.join("; "));
@@ -222,24 +206,13 @@ async function rescope(s: MarketingStoreOps, a: MarketingDocumentArgs,
     : marketingActRefuse("store-failed", w.message);
 }
 
-/** The client sends a document back to its maker, with the plan's own
- * documents included: sending back approves nothing, so the rule that
- * the plan alone approves them does not stand in its way. */
 /** Released work a sent-back, unpublished post was made from. */
 export const marketingReturnPostDocument = (
   s: MarketingStoreOps, a: MarketingDocumentArgs,
-) => applied(s, { ...a, via: "plan" }, () => [{ kind: "post-return",
+) => applied(s, a, () => [{ kind: "post-return",
   name: a.signer.name, role: a.signer.role, date: a.today }], true);
 
 export const marketingReturnDocument = (
   s: MarketingStoreOps, a: MarketingDocumentArgs,
-<<<<<<< HEAD
-) => applied(s, { ...a, via: "plan" }, () => [{ kind: "client-return",
-  name: a.signer.name, role: a.signer.role, date: a.today }], true);
-||||||| merged common ancestors
-) => applied(s, { ...a, via: "plan" }, () => [{ kind: "client-return",
-  name: a.signer.name, role: a.signer.role, date: a.today }]);
-=======
 ) => applied(s, a, () => [{ kind: "client-return",
-  name: a.signer.name, role: a.signer.role, date: a.today }]);
->>>>>>> origin/claude/w-fourth-join
+  name: a.signer.name, role: a.signer.role, date: a.today }], true);

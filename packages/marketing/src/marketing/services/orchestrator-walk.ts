@@ -120,20 +120,15 @@ async function loop(e: MarketingWalkEnv, client: string, period: string,
           period, at.instant));
       }
       s.steps.push(...await marketingConsultSteps(ports.store, client,
-<<<<<<< HEAD
         period, talksOnly));
+      s.steps = await marketingBriefSteps(ports.store, v.view, s.steps);
+      // before the paid gate: a step held for payment is not unmade
       if (at.ok) {
         await marketingUnmadeTold(ports.store, client, s.steps, at.instant);
       }
-||||||| merged common ancestors
-        period));
-=======
-        period));
-      s.steps = await marketingBriefSteps(ports.store, v.view, s.steps);
       const paid = await marketingPaidGate(ports.store, client, period,
         s.steps);
       s.steps = paid.steps;
->>>>>>> origin/claude/w-fourth-join
       const only = options.only;
       const inside = (x: { artifact: string }) =>
         only === undefined || only.includes(x.artifact);

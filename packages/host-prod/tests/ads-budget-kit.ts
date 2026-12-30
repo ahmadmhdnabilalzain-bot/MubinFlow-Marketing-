@@ -6,7 +6,8 @@ import os from "node:os";
 import path from "node:path";
 import { marketingChatKey } from "@payroll/contract";
 import { expect } from "vitest";
-import { marketingIntakeChat } from "@payroll/marketing/marketing";
+import { marketingIntakeChat, MARKETING_NO_LIST_SHOWN }
+  from "@payroll/marketing/marketing";
 import {
   allOf, scripted, STORY, yesReviewer,
 } from "../../marketing/tests/marketing/services/intake-chat-kit";
@@ -54,7 +55,7 @@ export async function chatYes(h: H, order: string,
   expect(open.ok ? "" : open.message).toBe("");
   const said = await chat.reply(ref, STORY);
   expect(said.ok ? said.state.notice ?? "" : said.message).toBe("");
-  const yes = await chat.confirm(ref, "yes");
+  const yes = await chat.confirm(ref, "yes", false, MARKETING_NO_LIST_SHOWN);
   expect(yes.ok ? "" : yes.message).toBe("");
   return chat;
 }

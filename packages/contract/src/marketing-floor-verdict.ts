@@ -263,17 +263,9 @@ export function marketingFloorFigureProblems(v: Shape): string[] {
   if (!same(c.falls, v.falls)) out.push("falls are not what falls short");
   if (!same(c.skipped, v.skipped)) out.push("skipped is not what was "
     + "not judged");
-<<<<<<< HEAD
   // the outcome comes from what was measured and nothing else: a hard
   // rule held by code stands above a manager's ruling on the floor talk
-  const unmet = v.guidelines.filter((g) => !g.met).length
-    + (v.matches ?? []).filter((x) => !x.met).length;
-||||||| merged common ancestors
-  const unmet = v.guidelines.filter((g) => !g.met).length
-    + (v.matches ?? []).filter((x) => !x.met).length;
-=======
   const unmet = (v.matches ?? []).filter((x) => !x.met).length;
->>>>>>> origin/claude/w-fourth-join
   if (v.outcome !== marketingFloorOutcome(c.falls, v.round, unmet,
     v.reskin.length)) {
     out.push("the outcome does not follow from the falls, the concept "

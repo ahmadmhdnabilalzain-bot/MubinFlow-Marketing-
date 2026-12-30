@@ -4,13 +4,7 @@
 // worker-service jobs table (website orders now, the rest as they are
 // joined: no special case), and the flow watcher with the held pushes.
 // Anything else that wants the clock is a step handed in by its owner.
-<<<<<<< HEAD
 import { paidUnread } from "./unread-rows";
-import { readBackStep, type ReadBack } from "./read-back-order";
-||||||| merged common ancestors
-import { readBackStep, type ReadBack } from "./read-back-order";
-=======
->>>>>>> origin/claude/w-fourth-join
 import { socialActRecords } from "./social-ports";
 import {
   readBuildOf, runScheduler, type OrderWatch,

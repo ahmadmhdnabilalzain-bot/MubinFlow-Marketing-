@@ -3,31 +3,23 @@
 // confirmed. It goes through `marketingTake`, whose claim in the Store
 // charges once however often it is tried.
 import {
-  MarketingArtifactId, MarketingClientId, MarketingId, MarketingPeriod,
-  MarketingPeriodBudget, MarketingSigner, MarketingStandingReleaseRecordId,
+  MarketingClientId, MarketingId, MarketingPeriod, MarketingSigner,
   Timestamp,
 } from "@payroll/contract";
 import { z } from "zod";
 import { marketingOk, type MarketingStoreOps } from "../ports";
 import { marketingTellUser } from "./common";
-import { marketingDocumentHash } from "./plan-shown";
 import {
   marketingApprovalOf, marketingBillingRefuse, type MarketingBillingAnswer,
   type MarketingBillingEnv,
 } from "./billing-types";
 
-/** The yes of a payment not yet taken. Key: the approval or top-up id. */
+/** The yes of a top-up not yet taken. Key: the top-up id. */
 export const MarketingHeldPayment = z.strictObject({
   client: MarketingClientId, id: MarketingId, period: MarketingPeriod,
   signer: MarketingSigner, at: Timestamp,
   cardRef: z.string().regex(/^[A-Za-z][A-Za-z0-9_-]{3,79}$/),
   amount: z.string(),
-  plan: z.strictObject({
-    budgets: MarketingPeriodBudget.shape.budgets,
-    documents: z.array(z.strictObject({ artifact: MarketingArtifactId,
-      version: z.number().int().min(1) })),
-    standingReleases: z.array(MarketingStandingReleaseRecordId),
-  }).optional(),
   /** Set once it needs no more tries. */
   done: z.enum(["paid", "paid-changed", "declined", "changed",
     "withdrawn"]).optional(),
@@ -38,11 +30,11 @@ export type MarketingHeldPayment = z.infer<typeof MarketingHeldPayment>;
 export async function marketingKeepYes(e: MarketingBillingEnv,
   i: { client: string; id: string; period: string; cardRef: string },
   w: { signer: MarketingHeldPayment["signer"]; now: string },
-  amount: string, plan?: MarketingHeldPayment["plan"]):
+  amount: string):
   Promise<MarketingBillingAnswer<object>> {
   const rec = MarketingHeldPayment.safeParse({ client: i.client, id: i.id,
     period: i.period, signer: w.signer, at: w.now, cardRef: i.cardRef,
-    amount, ...(plan ? { plan } : {}) });
+    amount });
   if (!rec.success) {
     return marketingBillingRefuse("bad-input", "the payment is not whole");
   }
@@ -57,39 +49,16 @@ export async function marketingKeepYes(e: MarketingBillingEnv,
 }
 
 type Reads = Pick<MarketingStoreOps, "get" | "list">;
-const APPROVED = ["signed-off", "released"];
 
-/** Whether the yes still counts: not taken back, the same amount and
- * period, and each document shown still approved, at that version, with
- * that print. No print kept: it cannot be told, so it does not. */
+/** Whether the yes still counts: not taken back, and the same amount
+ * and period. */
 export async function marketingYesStands(s: Reads,
   h: MarketingHeldPayment): Promise<boolean> {
   const own = await s.get(h.client, "held-payment", h.id);
   if (own.ok && own.record.done === "withdrawn") return false;
-  if (!h.plan) {
-    const up = await s.get(h.client, "top-up", h.id);
-    return up.ok && up.record.amount === h.amount
-      && up.record.period === h.period;
-  }
-  const budget = await s.get(h.client, "period-budget", h.period);
-  const shown = await s.get(h.client, "plan-shown", h.id);
-  if (!budget.ok || !shown.ok || shown.record.period !== h.period
-    || budget.record.budgets.contentCreating !== h.amount
-    || JSON.stringify(budget.record.budgets)
-      !== JSON.stringify(h.plan.budgets)) return false;
-  const docs = await s.list(h.client, "document",
-    (d) => d.envelope.status !== "superseded");
-  if (!docs.ok) return false;
-  return h.plan.documents.every((d) => {
-    const newest = docs.records.map((r) => r.record)
-      .filter((x) => x.envelope.artifact === d.artifact)
-      .sort((a, b) => b.envelope.version - a.envelope.version)[0];
-    const print = shown.record.documents.find(
-      (x) => x.artifact === d.artifact)?.hash;
-    return newest !== undefined && newest.envelope.version === d.version
-      && APPROVED.includes(newest.envelope.status)
-      && marketingDocumentHash(newest) === print;
-  });
+  const up = await s.get(h.client, "top-up", h.id);
+  return up.ok && up.record.amount === h.amount
+    && up.record.period === h.period;
 }
 
 /** Whether money was asked for, or taken, under this yes. */

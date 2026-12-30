@@ -86,15 +86,7 @@ async function view(svg: string, b: Brief, size: number, index: number,
   const d = desk(path), t0 = Date.now();
   const end = await o.session.run({ system: SYSTEM, model: o.model,
     limits: o.limits, first: "Look at the mark and give your reading.",
-<<<<<<< HEAD
     native: [], signal: AbortSignal.timeout(o.limits.maxSeconds * 1000),
-||||||| merged common ancestors
-    native: [], signal: ctl.signal,
-    emit: () => quiet.heard(), tools: TOOLS, dispatch: d.dispatch })
-    .catch(() => ({ costMicros: 0 })).finally(() => quiet.done());
-=======
-    native: [], signal: new AbortController().signal,
->>>>>>> origin/claude/w-fourth-join
     emit: () => {}, tools: TOOLS, dispatch: d.dispatch })
     .catch(() => ({ costMicros: 0 }));
   return scored(d.reading(), b, size, index, o.model, t0,

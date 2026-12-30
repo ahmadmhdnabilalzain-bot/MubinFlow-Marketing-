@@ -5,10 +5,10 @@
     "a word hit is a note to the rule reader, never a drop; only exact",
     "facts and actions refuse. docs/verification/meaning-check.md lists",
     "the checks still to move.",
-<<<<<<< HEAD
-    "To move by merge 3: intake-chat-guard.ts (browser unit) and",
-    "intake-lines.ts (intake list unit): a refusal in the chat goes by",
-    "meaning, by the agent, words only as a hint.",
+    "Still to move: intake-lines.ts (intake list): a refusal in the",
+    "chat goes by meaning, by the agent, words only as a hint.",
+    "intake-chat-guard.ts: guards what leaves in a search and the shape",
+    "of an address or file name, never what an answer means.",
     "tools/lib/talk-guard.mjs: a pattern check on code, not on meaning.",
     "tools/lib/strict-answer.mjs: the shape of a reply, not its meaning.",
     "tools/lib/hard-words.mjs: a hit holds a finding from a ruling.",
@@ -33,18 +33,9 @@
     "review to carry (verdict, version, taste). No word drops a fault.",
     "tools/lib/social-held.mjs: reads this code's own error lines (which",
     "paid file or kept record is not whole); no word of a person's.",
-    "tools/lib/lift-seat.mjs: cuts whole lines of marks code asked a",
-    "review to carry (verdict, version, taste). No word drops a fault.",
     "tools/lib/page-seen-retry.mjs: reads the browser's error words to",
-    "try a fresh browser; no word of a page or a person."
-||||||| merged common ancestors
-    "tools/lib/talk-guard.mjs: a pattern check on code, not on meaning."
-=======
-    "tools/lib/talk-guard.mjs: a pattern check on code, not on meaning.",
-    "intake-chat-guard.ts: guards what leaves in a search and the shape",
-    "of an address or file name, never what an answer means.",
+    "try a fresh browser; no word of a page or a person.",
     "tools/lib/old-ways.mjs: finds replaced orders in our own files."
->>>>>>> origin/claude/w-fourth-join
   ],
   "files": [
     "packages/marketing/src/marketing/services/figures-learning.ts",
@@ -305,7 +296,6 @@
     "tools/lib/web-rebuild.mjs",
     "tools/lib/web-runtime/section/checks.mjs",
     "tools/lib/website-build-maker.mjs",
-    "packages/marketing/src/marketing/services/intake-held-line.ts",
     "packages/marketing/src/marketing/services/intake-lines.ts",
     "tools/lib/drawn-lines.mjs",
     "tools/lib/page-review-words.mjs",

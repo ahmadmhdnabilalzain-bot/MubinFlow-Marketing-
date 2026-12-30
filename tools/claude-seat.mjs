@@ -107,17 +107,9 @@ async function oneCall(a, { model, system, task, step, read }) {
     expectTokensIn: (k) => estimateSeatTokens(withKnowledge(system, k),
       task) }, async (k) => {
     const full = withKnowledge(system, k);
-<<<<<<< HEAD
-    door = await asked({ model, full, sent: withPassages(task, k),
+    door = await asked({ model, full, sent: task,
       step: step ?? a.step });
     const j = door.got;
-||||||| merged common ancestors
-    const j = JSON.parse(await claude(model, full,
-      withPassages(task, k)));
-=======
-    const j = JSON.parse(await claude(model, full,
-      task));
->>>>>>> origin/claude/w-fourth-join
     if (j.is_error) throw new Error(`claude failed: ${j.result}`);
     markWarm(k.prefix, Date.now(), model);
     const served = Object.keys(j.modelUsage ?? {});

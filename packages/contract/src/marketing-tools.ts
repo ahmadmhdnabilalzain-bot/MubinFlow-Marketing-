@@ -456,16 +456,6 @@ export const MARKETING_TOOLS = {
       + "the quality reviewer may." },
   site_workspace: { input: MarketingWorkspaceInput,
     description: "Your task's workspace: write, read, list or remove "
-<<<<<<< HEAD
-      + "files; seed a starter of your skills; install allowlisted "
-      + "packages; build; preview, which gives a pv_ id to use as the "
-      + "address of site_look, web_capture, site_check or site_speed. "
-      + "A long file or log comes in parts: read it with `part`. "
-||||||| merged common ancestors
-      + "files; seed a starter of your skills; install allowlisted "
-      + "packages; build; preview, which gives a pv_ id to use as the "
-      + "address of site_look, web_capture, site_check or site_speed. "
-=======
       + "files; seed a starter site, `from` being `starters/<name>` with "
       + "one of: blender-products-starter, cap-aiux-starter, "
       + "cap-camera-starter, cap-depth-starter, cap-gpgpu-starter, "
@@ -474,8 +464,8 @@ export const MARKETING_TOOLS = {
       + "kinetic-starter, micro-starter, spatial-starter; install "
       + "allowlisted packages; build; preview, which gives a pv_ id to use "
       + "as the address of site_look, web_capture, site_check or "
-      + "site_speed. "
->>>>>>> origin/claude/w-fourth-join
+      + "site_speed. A long file or log comes in parts: read it with "
+      + "`part`. "
       + "Web developer only." },
   site_speed: { input: MarketingSiteSpeedInput,
     description: "Run the speed test on one page of the client's own "

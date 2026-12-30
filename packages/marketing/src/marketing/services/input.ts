@@ -79,18 +79,8 @@ export const MarketingRenewalIn = z.object({
   client, period, daysBefore: z.number().int().min(0).max(365),
   ownerUserId: userId.optional(),
 });
-<<<<<<< HEAD
-/** A plan to look up. Free: none. */
-export const MarketingPlanStateIn = z.object({ client, period });
 export const MarketingClientIn = z.object({ client });
 export const MarketingWithdrawIn = z.object({ session: token, client, id });
-
-||||||| merged common ancestors
-/** A plan to look up. Free: none. */
-export const MarketingPlanStateIn = z.object({ client, period });
-
-=======
->>>>>>> origin/claude/w-fourth-join
 /** A step to start: the check and the job in one write. Free:
  * job.component. */
 export const MarketingStartIn = z.object({

@@ -19,17 +19,8 @@ import {
   ENV, FULL, freshDb, hand, host,
 } from "../../packages/host-prod/tests/kit";
 import { giveRecommendation } from "../../packages/signup/tests/kit";
-<<<<<<< HEAD
-import { completeList } from "../../packages/signup/tests/list-kit";
-import { marketingChatKey } from "../../packages/contract/src";
-import { loadFixture } from "../../packages/contract/tests/marketing-fixture";
-||||||| merged common ancestors
-import { loadFixture } from "../../packages/contract/tests/marketing-fixture";
-=======
->>>>>>> origin/claude/w-fourth-join
 import { marketingFixture } from "../../packages/marketing/src/marketing";
 import { pgRecords } from "../../packages/host-prod/src/kv";
-import { writeSearchForm } from "../../packages/host-prod/src/search-form";
 import { jobsEnv } from "../../packages/host-prod/src/runner-steps";
 import { keepZip } from "../../packages/worker-service/src/zip-store";
 import { logoAct, logoEvents, runJobs, standInMakers, type JobEnv }
@@ -188,63 +179,6 @@ export async function openAsApp(w: World, client: string) {
   if (!open.ok) throw new Error(open.message);
 }
 
-<<<<<<< HEAD
-/** The client's confirmation of the read-back brief. */
-export async function confirmBrief(w: World, client: string, job: string) {
-  const f = loadFixture("client-brief");
-  const { release: _r, ...base } = f["envelope"] as { release?: unknown };
-  await w.h.ports.store.create(client, "document", { client,
-    jobNumber: job, envelope: { ...base, client, version: 1,
-      status: "signed-off", signOff: { by: "account-manager",
-        date: "2026-12-20" }, clientApproval: { name: "Noor",
-        role: "client-owner", date: "2026-12-20", proof: "chat" } },
-    body: f["body"] } as never);
-}
-
-/** The search client's own form: the till asks for it (5dp). It takes a
- * public address only; the walk's audit reads the chat's local one. */
-export async function fillSearchForm(w: World, client: string,
-  order: string) {
-  const site = "https://demo-bakery.example/";
-  const r = await writeSearchForm(pgRecords(w.db, w.h.time.iso), client,
-    order, { site, sector: "food", areas: ["dubai"], goals: ["calls"],
-      languages: ["en", "ar"] });
-  if (!r.ok) throw new Error(`search form refused: ${JSON.stringify(r)}`);
-}
-
-/** Whether the order's chat has had the client's yes. */
-async function listInHand(w: World, client: string, id: string) {
-  const o = (await w.s.book.order(client, id))!;
-  const got = await w.h.ports.store.get(client, "intake-chat",
-    marketingChatKey(client, o.service as "website"));
-  return got.ok && got.record.order === id && !!got.record.confirmedAt;
-}
-
-/** The stand-in client's answers to every line its order asks for, where
- * the journey's chat has not had the client's yes (LEDGER 5dp). What the
- * chat already holds for this order stays as it was said. */
-export async function answerList(w: World, client: string, id: string) {
-  const o = (await w.s.book.order(client, id))!;
-  for (const s of o.service ? [o.service] : o.orderedServices ?? []) {
-    await completeList(w.h.ports.store, client, id, s);
-  }
-}
-
-||||||| merged common ancestors
-/** The client's confirmation of the read-back brief. */
-export async function confirmBrief(w: World, client: string, job: string) {
-  const f = loadFixture("client-brief");
-  const { release: _r, ...base } = f["envelope"] as { release?: unknown };
-  await w.h.ports.store.create(client, "document", { client,
-    jobNumber: job, envelope: { ...base, client, version: 1,
-      status: "signed-off", signOff: { by: "account-manager",
-        date: "2026-12-20" }, clientApproval: { name: "Noor",
-        role: "client-owner", date: "2026-12-20", proof: "chat" } },
-    body: f["body"] } as never);
-}
-
-=======
->>>>>>> origin/claude/w-fourth-join
 /** The walk every service shares after sign-up: the brief read back and
  * confirmed, payment only by a SIGNED event (a forged one is refused),
  * the unit the verified event puts, and what the production door did
@@ -252,23 +186,6 @@ export async function confirmBrief(w: World, client: string, job: string) {
 export async function payAndStart(w: World, t: {
   did(step: string): void }, up: { client: string; order: { id: string };
   job: string; atTill?: () => Promise<void> }, secret = SECRET) {
-<<<<<<< HEAD
-  const { client, order, job } = up;
-  // while the service's list is not all in hand, no payment is taken
-  // (5dp); a journey that has held its chat has nothing left to refuse
-  if (!await listInHand(w, client, order.id)) {
-    const early = await w.s.flow.pay(client, order.id,
-      { success: "/ok", cancel: "/no" });
-    if (early.ok) throw new Error("payment was asked before the list");
-  }
-  await confirmBrief(w, client, job);
-||||||| merged common ancestors
-  const { client, order, job } = up;
-  const early = await w.s.flow.pay(client, order.id,
-    { success: "/ok", cancel: "/no" });
-  if (early.ok) throw new Error("payment was asked before the brief");
-  await confirmBrief(w, client, job);
-=======
   const { client, order } = up;
   // with no yes on the order yet, the door must be shut
   if (!(await w.s.book.order(client, order.id))?.briefYes) {
@@ -277,10 +194,8 @@ export async function payAndStart(w: World, t: {
     if (early.ok) throw new Error("payment was asked before the yes");
   }
   await saidYes(w, client, order);
->>>>>>> origin/claude/w-fourth-join
   t.did("readback-confirm");
   await up.atTill?.();
-  await answerList(w, client, order.id);
   const asked = await w.s.flow.pay(client, order.id,
     { success: "/ok", cancel: "/no" });
   if (!asked.ok) throw new Error(asked.message);

@@ -83,7 +83,6 @@ describe("a health address for each process", () => {
     await s.close(); await h.close();
   });
 });
-<<<<<<< HEAD
 
 describe("health with the database away", () => {
   it("is not ok, and says it is the database", async () => {
@@ -98,30 +97,3 @@ describe("health with the database away", () => {
     await s.close(); await h.close();
   });
 });
-
-describe("the knowledge search in the health answer", () => {
-  it("says degraded, with the reason, when the search is not whole",
-    async () => {
-      const book = partBook();
-      searchPart(book, { ok: false, note: "words only, no index" });
-      expect(book.find("knowledge-search")).toMatchObject({
-        state: "not-connected", note: "words only, no index" });
-      searchPart(book, { ok: true, note: "whole" });
-      expect(book.report("now").parts.at(-1)!.state).toBe("on");
-    });
-});
-||||||| merged common ancestors
-
-describe("the knowledge search in the health answer", () => {
-  it("says degraded, with the reason, when the search is not whole",
-    async () => {
-      const book = partBook();
-      searchPart(book, { ok: false, note: "words only, no index" });
-      expect(book.find("knowledge-search")).toMatchObject({
-        state: "not-connected", note: "words only, no index" });
-      searchPart(book, { ok: true, note: "whole" });
-      expect(book.report("now").parts.at(-1)!.state).toBe("on");
-    });
-});
-=======
->>>>>>> origin/claude/w-fourth-join

@@ -14,27 +14,13 @@ import { boundedText } from "./marketing-bounds";
 const Said = z.strictObject({
   round: z.number().int().min(1),
   by: MarketingAgentId,
-<<<<<<< HEAD
-  text: marketingProse(MARKETING_MEETING_TEXT_CHARS),
-  ideas: z.array(said(1, MARKETING_MEETING_IDEA_CHARS)),
-||||||| merged common ancestors
-  text: marketingProse(MARKETING_MEETING_TEXT_CHARS),
-  ideas: z.array(text(1, MARKETING_MEETING_IDEA_CHARS)),
-=======
   text: marketingWhole(),
   ideas: z.array(marketingWhole()),
->>>>>>> origin/claude/w-fourth-join
 });
 
 const Action = z.strictObject({
   owner: MarketingOwner,
-<<<<<<< HEAD
-  what: said(1, 300),
-||||||| merged common ancestors
-  what: text(1, 300),
-=======
   what: marketingWhole(),
->>>>>>> origin/claude/w-fourth-join
   due: IsoDate,
   ref: MarketingRef.optional(),
   /** The id of the task the host made for the action. */
@@ -43,13 +29,7 @@ const Action = z.strictObject({
 
 const Dissent = z.strictObject({
   attendee: MarketingAgentId,
-<<<<<<< HEAD
-  why: said(1, 300),
-||||||| merged common ancestors
-  why: text(1, 300),
-=======
   why: marketingWhole(),
->>>>>>> origin/claude/w-fourth-join
 });
 
 /** The body of the notes of an internal meeting, one key per section. */
@@ -63,13 +43,7 @@ export const MarketingMeetingNotesBody = z.strictObject({
     rounds: z.number().int().min(1),
   }),
   contributions: marketingTable(Said),
-<<<<<<< HEAD
-  decisions: z.array(said(1, 300)),
-||||||| merged common ancestors
-  decisions: z.array(text(1, 300)),
-=======
   decisions: z.array(marketingWhole()),
->>>>>>> origin/claude/w-fourth-join
   actions: marketingTable(Action),
   dissent: marketingTable(Dissent),
 }).superRefine((b, ctx) => {

@@ -10,13 +10,13 @@ import { socialChatPort, socialFormRecords } from
 import { FORM } from "./ads-drive";
 import {
   marketingIntakeChat, marketingMeter,
-  marketingOrchestrator, type MarketingPorts,
+  marketingOrchestrator, type MarketingPorts, MARKETING_NO_LIST_SHOWN,
   marketingFixture,
 } from "../../packages/marketing/src/marketing";
 import {
   MARKETING_INTAKE_FIELDS, type MarketingIntakeService,
 } from "../../packages/contract/src";
-import { allOf, inFull, opening, yesReviewer } from
+import { allOf, holding, inFull, opening, yesReviewer } from
   "../../packages/marketing/tests/marketing/services/intake-chat-kit";
 import { loadFixture } from
   "../../packages/contract/tests/marketing-fixture";
@@ -39,6 +39,9 @@ const SITE = "flourandfig.ae";
 export const answersOf = (s: MarketingIntakeService, site = SITE) =>
   allOf(s, []).map((f) => f.field === "site"
     ? { field: "site", value: s === "website" ? "none" : site }
+    // the languages rule the order (5bf): named, never an odd word
+    : f.field === "language"
+      ? { field: "language", value: "English and Arabic" }
     : ["motion", "testimonials", "notReady"].includes(f.field) ? f
       : { field: f.field,
         value: inFull(s, f.field, `We say ${odd(f.field)} here`) });
@@ -100,8 +103,8 @@ export async function signedChat(w: World, client: string, order: string,
   if (o.orderForm) Object.assign(turns[2]!, { orderForm: o.orderForm });
   let n = 0;
   const chat = marketingIntakeChat({ ports: w.h.ports as never,
-    agent: opening(async () => wholeTurn(turns[Math.min(n++,
-      turns.length - 1)] as never)),
+    agent: opening(holding(async () => wholeTurn(turns[Math.min(n++,
+      turns.length - 1)] as never))),
     reviewer: yesReviewer,
     social: socialChatPort(socialFormRecords(w.h)!),
     forms: chatFormsPort(w.h) });
@@ -120,7 +123,8 @@ export async function signedChat(w: World, client: string, order: string,
   // as the app does: the yes is put down to the signed-in owner
   const terms = await w.h.ports.store.list(client, "terms");
   const by = terms.ok ? terms.records[0]?.record.by.userId : undefined;
-  const yes = await chat.approve(ref, by ? { by } : {});
+  const yes = await chat.approve(ref, MARKETING_NO_LIST_SHOWN,
+    by ? { by } : {});
   if (!yes.ok) {
     const after = await chat.state(ref);
     throw new Error(`${yes.message} ${after.ok

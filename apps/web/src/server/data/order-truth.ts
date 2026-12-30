@@ -5,7 +5,8 @@ import { servicesOf } from "@payroll/marketing-signup";
 import { chatRouteOf, serviceChat, type ServiceChat }
   from "../../lib/service-chats";
 import { stepsToCome } from "../../lib/order-timeline-view";
-import { owesAnswers, payMend } from "../../lib/pay-mend";
+import { heldMend, owesAnswers, payMend }
+  from "../../lib/pay-mend";
 import { isClientStep, stepOffer, type StepFacts }
   from "../../lib/step-action";
 import type { Ended } from "../../lib/ended";
@@ -27,6 +28,8 @@ export type OrderTruth = { ended?: Ended | undefined; payable: boolean;
   answers?: Answers | undefined;
   /** The sentence of money held for this order. */
   held?: string | undefined;
+  /** The chat under that sentence, where the client can mend it. */
+  heldHref?: string | null | undefined;
   step: NextStep | null; timeline?: ClientTimeline };
 
 const CHAT_ID: Record<string, string> = { website: "website",
@@ -62,62 +65,39 @@ Promise<string | undefined> {
   return (await w.book.order(client, order))?.held?.why;
 }
 
+/** The chat that goes under the sentence of held money. */
+export async function heldHref(client: string, order: string):
+Promise<string | null> {
+  const o = await (await clientWorld()).book.order(client, order);
+  return o ? heldMend(o) : null;
+}
+
 /** Why the checkout refuses a payment now, and where the client mends
  * it; nothing when it would take one. */
-<<<<<<< HEAD
-export async function payNeed(seat: Seat, client: string,
-  order: string): Promise<{ code: string; href: string | null;
-  short?: number; why?: string } | undefined> {
-  const w = await clientWorld();
-||||||| merged common ancestors
-export async function payNeed(seat: Seat, client: string,
-  order: string): Promise<{ code: string; href: string | null } |
-  undefined> {
-  const w = await signupWorld();
-=======
 export async function payNeed(client: string, order: string):
-Promise<{ code: string; href: string | null;
+Promise<{ code: string; href: string | null; short?: number;
+  /** Money held: the sentence kept with it, and the chat under it. */
+  why?: string; mend?: string | null;
   /** The till's words and the service, for an order that waits. */
   words?: string; service?: string } | undefined> {
-  const w = await signupWorld();
->>>>>>> origin/claude/w-fourth-join
+  const w = await clientWorld();
   const r = await w.flow.payState(client, order);
   if (r.ok) return undefined;
-<<<<<<< HEAD
-  if (!owesAnswers(r.code)) {
-    return { code: r.code, href: null,
-      ...(r.code === "paid-waiting" ? { why: r.message } : {}) };
-||||||| merged common ancestors
-  if (r.code !== "brief-not-confirmed") {
-    return { code: r.code, href: null };
-=======
   const o = await w.book.order(client, order);
   const service = o?.service ?? o?.orderedServices?.[0];
   if (r.code === "order-waits" && service) {
     return { code: r.code, href: null, service,
       words: (r as { message?: string }).message ?? "" };
->>>>>>> origin/claude/w-fourth-join
   }
-<<<<<<< HEAD
-  const short = r.short ? { short: r.short } : {};
-  // no service named: the client chat, which asks which one (4tz)
-  const o = await w.book.order(client, order);
-  const service = o?.service ?? o?.orderedServices?.[0] ?? "";
-  const brief = service === "website" && r.code === "list-not-complete"
-    ? await briefOf(seat, client) : null;
-  return { code: r.code, ...short,
-    href: brief?.ok && brief.value.state === "ready" ? "/client/brief"
-      : payMend(r.code, service, order) };
-||||||| merged common ancestors
-  const brief = await briefOf(seat, client);
-  return { code: r.code,
-    href: brief.ok && brief.value.state === "ready" ? "/client/brief"
-      : chatOf("website") };
-=======
-  if (r.code !== "list-not-complete") return { code: r.code, href: null };
-  // the list is finished in the chat of the order's own service
-  return { code: r.code, href: service ? chatOf(service) : null };
->>>>>>> origin/claude/w-fourth-join
+  if (!owesAnswers(r.code)) {
+    return { code: r.code, href: null, ...(r.code === "paid-waiting"
+      ? { why: r.message, mend: o ? heldMend(o) : null } : {}) };
+  }
+  // the list is finished in the chat of the order's own service, where
+  // the whole brief is shown for the one yes; no service named: the
+  // client chat, which asks which one (4tz)
+  return { code: r.code, ...(r.short ? { short: r.short } : {}),
+    href: payMend(r.code, service ?? "", order) };
 }
 
 async function adsFacts(client: string, order: string) {
@@ -155,7 +135,8 @@ async function factsOf(seat: Seat, client: string, t: ClientTimeline,
 async function truthOfOne(seat: Seat, client: string, id: string,
   state: string, t: ClientTimeline | undefined): Promise<OrderTruth> {
   const why = await heldWhy(client, id);
-  const held = why ? { held: why } : {};
+  const held = why
+    ? { held: why, heldHref: await heldHref(client, id) } : {};
   const payable = await payableNow(client, id, state);
   if (!t || t.ended || state === "refunded") {
     return { ...held, ended: t?.ended, payable, step: null,
@@ -175,7 +156,7 @@ async function truthOfOne(seat: Seat, client: string, id: string,
 export async function answersDue(seat: Seat, client: string,
   order: string, state: string): Promise<Answers | undefined> {
   if (state === "paid" || state === "refunded" || !paymentsOn()) return;
-  const need = await payNeed(seat, client, order);
+  const need = await payNeed(client, order);
   return need?.href ? { count: need.short ?? 1, href: need.href }
     : undefined;
 }

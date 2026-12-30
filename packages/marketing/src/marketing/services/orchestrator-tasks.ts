@@ -125,7 +125,6 @@ function sectorOf(s: MarketingStep, v: MarketingView): string | null {
   return typeof sector === "string" ? sector : null;
 }
 
-<<<<<<< HEAD
 async function latestJob(tx: Parameters<Parameters<
   MarketingStore["transaction"]>[1]>[0], client: string) {
   const l = await tx.list(client, "job");
@@ -133,14 +132,11 @@ async function latestJob(tx: Parameters<Parameters<
     .sort((a, b) => b.n - a.n)[0]?.number : undefined;
   return n === undefined ? { noOrder: true as const } : { jobNumber: n };
 }
-||||||| merged common ancestors
-=======
 /** The words of an order's brief task: the signed chat comes first. */
 const signedLine = (s: MarketingStep) => s.job === undefined
   || (s.kind !== "start" && s.kind !== "submit") ? ""
   : ` Read intake_read part "signed" first: the order's signed chat `
     + "answers and start form. It is the client's own word.";
->>>>>>> origin/claude/w-fourth-join
 
 /** Makes the step's task if it is not there, in one transaction, and
  * says whether to run it. A task that ran and left its step open is
@@ -186,7 +182,6 @@ export async function marketingEnsureTask(store: MarketingStore,
     const figures = await marketingFigureTodo(tx, client, s);
     const sector = sectorOf(s, v);
     const built = builtFrom(s, v);
-<<<<<<< HEAD
     const back = await withTheirs(tx, client, s,
       await marketingFilmWords(tx, client, s, returned(s, v)));
     if (!await marketingWordsRead(tx, client, id, back !== "unread", now)) {
@@ -197,18 +192,9 @@ export async function marketingEnsureTask(store: MarketingStore,
         why: MARKETING_WORDS_UNREAD });
     }
     const todo = figures ?? marketingTodoOf(s, openItems(s, v), back,
-      marketingBriefLine(s, v) + (lessons?.() ?? ""));
-    const named = marketingOneJob(v.docs.filter((d) => built.some((b) =>
-||||||| merged common ancestors
-    const todo = figures ?? marketingTodoOf(s, openItems(s, v),
-      returned(s, v), marketingBriefLine(s, v) + (lessons?.() ?? ""));
-    const of = marketingOneJob(v.docs.filter((d) => built.some((b) =>
-=======
-    const todo = figures ?? marketingTodoOf(s, openItems(s, v),
-      returned(s, v), signedLine(s) + marketingBriefLine(s, v)
+      signedLine(s) + marketingBriefLine(s, v)
       + (lessons?.() ?? ""));
-    const of = marketingOneJob(v.docs.filter((d) => built.some((b) =>
->>>>>>> origin/claude/w-fourth-join
+    const named = marketingOneJob(v.docs.filter((d) => built.some((b) =>
       b.artifact === d.envelope.artifact
       && b.version === d.envelope.version)));
     // a row's step is built from no document: it takes the client's job

@@ -21,19 +21,13 @@ import { tellReceived } from "./order-received";
 import { applyPayments, recordVerifiedPayment } from "./runner-orders";
 import type { RunnerWiring } from "./runner-steps";
 import { openLater } from "./order-retry";
-<<<<<<< HEAD
 import { openedAtLast, tellUnopened } from "./paid-not-started";
+import { ownerSiteGate } from "./owner-site";
+import { lockedOut } from "./stopped";
 import {
   OTHER_ORDER, openWebsiteOrder, otherOrderStands, standingOrder,
   tellOtherOrder,
 } from "./website-open";
-||||||| merged common ancestors
-import { openWebsiteOrder } from "./website-open";
-=======
-import { ownerSiteGate } from "./owner-site";
-import { lockedOut } from "./stopped";
-import { openWebsiteOrder } from "./website-open";
->>>>>>> origin/claude/w-fourth-join
 import { readSocialForm } from "./social-form";
 import { socialBookPorts } from "./social-ports";
 import { jobsEnv } from "./runner-steps";
@@ -228,7 +222,6 @@ export function orderStarter(h: ProdHost, machines: OrderMachine[]) {
       if (!await m.owns(client, order, service)) continue;
       if (events.length === 0) return { ok: true, message: "no verified "
         + "payment event is on record for this order: nothing is paid" };
-<<<<<<< HEAD
       // an order that cannot start: nothing is applied or promised
       const held = await m.held?.(client, order);
       // queued again by the clock while nobody has acted
@@ -236,12 +229,7 @@ export function orderStarter(h: ProdHost, machines: OrderMachine[]) {
         return { ok: true, message: held.again ? `${held.why}; `
           + await openLater(h, client, order, held.why) : held.why };
       }
-      // said at payment, whatever the work or the read-back does next
-||||||| merged common ancestors
-      // said at payment, whatever the work or the read-back does next
-=======
       // said at payment, whatever the work does next
->>>>>>> origin/claude/w-fourth-join
       await tellReceived(h, client, order);
       // paid and said yes to: level 1, before any work is run
       await marketingRecordPaidYes(h.ports.store,

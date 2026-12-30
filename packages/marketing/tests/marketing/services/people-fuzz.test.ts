@@ -42,13 +42,7 @@ describe("no method throws, whatever it is given", () => {
     async () => {
       const r = await plannedRig();
       const methods = services(r);
-<<<<<<< HEAD
-      expect(methods.length).toBe(18);
-||||||| merged common ancestors
-      expect(methods.length).toBe(17);
-=======
       expect(methods.length).toBe(15);
->>>>>>> origin/claude/w-fourth-join
       for (const [name, f] of methods) {
         await fc.assert(fc.asyncProperty(nasty, async (v) => {
           const a = await f(v);

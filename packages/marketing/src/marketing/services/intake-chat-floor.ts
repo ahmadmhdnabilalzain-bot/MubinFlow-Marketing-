@@ -104,19 +104,18 @@ export function marketingFloorOf(st: MarketingIntakeChatState,
       problems.push(`"${f.field}": ${said} is not a message of the client`);
     } else if (!known) problems.push(`"${f.field}" is not a field of the `
       + "questions; write it in the brief");
-    // already in hand under its own message: said again, not asked again
+    // already in hand under its own message: said again, not asked
+    // again. A later no or doubt on a consent is no repeat: it is read
     else if (st.floor[f.field]?.value === v
-      && st.floor[f.field]?.said !== undefined) continue;
+      && st.floor[f.field]?.said !== undefined
+      && (f.answer ?? "yes") === "yes") continue;
     else if (v === "") problems.push(`"${f.field}" has no value`);
-<<<<<<< HEAD
-    else if (v.length > VALUE_HELD) problems.push(tooLong(f.field,
-      VALUE_HELD));
     else if (marketingIntakeLine(st.service, f.field)?.answer === "consent") {
       const c = consentOf(st, f);
       if (!c.ok) { problems.push(c.problem); continue; }
       const may = marketingIntakeLine(st.service, f.field)!.mayRefuse;
       const refusal = c.answer === "yes"
-        ? closeRefusal(st, f.field, v) : undefined;
+        ? closeRefusal(st, f.field, v, own) : undefined;
       if (refusal) problems.push(refusal);
       else if (c.answer === "yes") {
         floor[f.field] = { value: v, at, said };
@@ -130,17 +129,8 @@ export function marketingFloorOf(st: MarketingIntakeChatState,
           if (may === true) floor[f.field] = { value: "no", at, said };
         }
       }
-    } else if (closeRefusal(st, f.field, v)) {
-      problems.push(closeRefusal(st, f.field, v)!);
-||||||| merged common ancestors
-    else if (v.length > VALUE_HELD) problems.push(tooLong(f.field,
-      VALUE_HELD));
-    else if (closeRefusal(st, f.field, v)) {
-      problems.push(closeRefusal(st, f.field, v)!);
-=======
-    else if (closeRefusal(st, f.field, v, own)) {
+    } else if (closeRefusal(st, f.field, v, own)) {
       problems.push(closeRefusal(st, f.field, v, own)!);
->>>>>>> origin/claude/w-fourth-join
     } else if (f.field === "site" && siteKept) {
       const a = v.toLowerCase() === "none" ? "none"
         : marketingChatAddress(v);
@@ -155,16 +145,9 @@ export function marketingFloorOf(st: MarketingIntakeChatState,
   }
   const given = new Set((t.floor ?? []).map((x) => x.field));
   const re = marketingReopened(st.service, st.floor, floor, given);
-<<<<<<< HEAD
-  return { floor: re.floor, problems, site,
-    declined: Object.keys(declined).length > 0 || st.declined
-      ? declined : undefined };
-||||||| merged common ancestors
-  return { floor: re.floor, problems, site };
-=======
   const seen = marketingFoundTaken(st, t, re.floor, at);
   return { floor: seen.floor, prefilled: seen.prefilled,
     readFrom: seen.readFrom, problems: [...problems, ...seen.problems],
-    site };
->>>>>>> origin/claude/w-fourth-join
+    site, declined: Object.keys(declined).length > 0 || st.declined
+      ? declined : undefined };
 }

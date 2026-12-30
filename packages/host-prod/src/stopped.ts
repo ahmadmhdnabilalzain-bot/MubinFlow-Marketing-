@@ -4,13 +4,7 @@
 // are alerted to our team once, with the reason; and a client who waits
 // for the work reads that we are on it, never that it goes on.
 import { marketingPeriodAt } from "@payroll/marketing/marketing";
-<<<<<<< HEAD
-import { delayed, delayMatter, delayPassed }
-||||||| merged common ancestors
-import { queueClientMessage } from "@payroll/marketing-worker-service";
-=======
-import { fileMatter, queueClientMessage }
->>>>>>> origin/claude/w-fourth-join
+import { delayed, delayMatter, delayPassed, fileMatter, queueClientMessage }
   from "@payroll/marketing-worker-service";
 import type { Unit } from "@payroll/marketing-queue";
 import type { ProdHost } from "./build";
@@ -116,7 +110,7 @@ export async function lockedOut(h: ProdHost, client: string) {
     `${client}/launch-lock`, { client, kind: "launch-lock",
       at: h.time.iso(), reasons: ["a paid order waits: client work is "
         + "locked until the owner opens it (4cg)"] });
-  await tellClient(h, client, `lock/${client}`);
+  await tellClient(h, client, "stopped-lock", `lock/${client}`);
 }
 
 /** The kinds of work a client sits waiting for. */

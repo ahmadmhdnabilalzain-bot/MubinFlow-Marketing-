@@ -70,14 +70,8 @@ describe("words for the team", () => {
     const out = await html(<JobScene job="J" lang="en"
       card={{ open: true, canSay: true, left: 1,
         turns: [] } as never} />);
-<<<<<<< HEAD
-    expect(out).toContain('data-guard="chat"');
-||||||| merged common ancestors
-    expect(out).toContain('data-guard="words"');
-=======
     expect(out).toContain('id="scene-words"');
     expect(out).not.toContain('data-guard="words"');
->>>>>>> origin/claude/w-fourth-join
   });
 });
 

@@ -8,13 +8,7 @@ import { fileURLToPath } from "node:url";
 import type {
   ModelSession, SessionEnd, SessionRequest,
 } from "@payroll/marketing-runner";
-<<<<<<< HEAD
 import { runEval } from "../src/run";
-import { indexFiles } from "../../../tools/lib/knowledge-index.mjs";
-||||||| merged common ancestors
-import { indexFiles } from "../../../tools/lib/knowledge-index.mjs";
-=======
->>>>>>> origin/claude/w-fourth-join
 
 export const REAL = path.resolve(path.dirname(fileURLToPath(
   import.meta.url)), "../../..");

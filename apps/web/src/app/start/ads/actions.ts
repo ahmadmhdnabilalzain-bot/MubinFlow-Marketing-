@@ -1,28 +1,15 @@
 "use server";
-import { closeOpenPage } from "../../../server/pay-page";
 import { redirect } from "next/navigation";
 import { marketingAdsFormFields } from "@payroll/contract";
 import { kit } from "../../../server/host";
 import { loadServer } from "../../../server/load";
 import { signWords } from "../../../server/signed-words";
 import { requireSeat } from "../../../server/seat";
-import { signupWorld } from "../../../server/signup";
+import { clientWorld } from "../../../server/signup";
 import { moneyOf } from "../../../server/data/mine-money";
 
 type Saved = { ok: true } | { ok: false; code: string; why: string };
-<<<<<<< HEAD
-type Store = { save(client: string, order: string, fields: unknown,
-  beforeChange: (was: unknown, now: unknown) =>
-    Promise<{ code: string; why: string } | undefined>): Promise<Saved> };
-const ADS_FORM = "../../../../packages/host-prod/src/ads-form.ts";
-const ADS_TILL = "../../../../packages/host-prod/src/ads-checkout.ts";
-||||||| merged common ancestors
-type Store = { save(client: string, order: string, fields: unknown):
-  Promise<Saved> };
-const ADS_FORM = "../../../../packages/host-prod/src/ads-form.ts";
-=======
 const ADS_PAGE = "../../../../packages/host-prod/src/ads-form-page.ts";
->>>>>>> origin/claude/w-fourth-join
 
 /** The most characters of typed words an address carries safely. */
 const CARRIED = 6000;
@@ -73,40 +60,16 @@ export async function saveAdsForm(form: FormData) {
   const own = await prod.ports.store.get(seat.client, "signup-order", order);
   if (!own.ok) return back({ error: "not-yours",
     why: "this order is not one of yours" });
-  const session = (own.record as { session?: string } | undefined)?.session;
   // loaded by file address, as the host is: never bundled
-<<<<<<< HEAD
-  const m = await loadServer<{ adsFormStore(db: unknown,
-    now: () => string): Store }>(ADS_FORM);
-  const till = await loadServer<{ adsPageMustClose(h: unknown,
-    client: string, was: unknown, now: unknown): Promise<boolean> }>(ADS_TILL);
-  const client = seat.client;
-  const r = await m.adsFormStore(prod.db, prod.time.iso).save(client,
-    order, marketingAdsFormFields(form), async (was, now) => {
-      if (!session || !await till.adsPageMustClose(prod, client, was, now)) {
-        return undefined;
-      }
-      const open = await closeOpenPage(client, "paid-social");
-      return open && { code: open.code, why: open.message };
-    });
-  if (!r.ok) return back({ error: r.code, why: r.why }, true);
-||||||| merged common ancestors
-  const m = await loadServer<{ adsFormStore(db: unknown,
-    now: () => string): Store }>(ADS_FORM);
-  const r = await m.adsFormStore(prod.db, prod.time.iso).save(seat.client,
-    order, marketingAdsFormFields(form));
-  if (!r.ok) return back({ error: r.code, why: r.why }, true);
-=======
   const m = await loadServer<{ adsFormSaved(h: unknown, client: string,
     order: string, fields: unknown, close: (c: string, o: string) =>
     Promise<unknown>): Promise<Saved> }>(ADS_PAGE);
   const r = await m.adsFormSaved(prod, seat.client, order,
     marketingAdsFormFields(form),
-    async (c, o) => (await signupWorld()).closePage(c, o));
+    async (c, o) => (await clientWorld()).closePage(c, o));
   if (!r.ok) {
     return back({ error: r.code, why: r.why,
       ...(form.get("youtube-film-same") ? { again: "film" } : {}) }, true);
   }
->>>>>>> origin/claude/w-fourth-join
   return back({ saved: "1" });
 }

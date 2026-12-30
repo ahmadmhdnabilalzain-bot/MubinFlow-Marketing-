@@ -174,20 +174,8 @@ export async function floorVerdict(a, d = {}) {
     const v = await m.marketingFloorJudge(deps, { job: a.job, kind: a.kind,
       subject: a.subject, round, sector: a.sector, ours,
       ...(a.concept ? { concept: a.concept } : {}),
-<<<<<<< HEAD
-      ...(a.words ? { words: a.words } : {}),
-      guidelines: m.marketingFloorGuidelinesInUse(
-        (await import('../packages/contract/src/index.ts'))
-          .marketingFloorSectorOf(a.sector) ?? 'all', a.kind, root) });
-    return await askedIfStands(v, deps, piecePrint(a.ours));
-||||||| merged common ancestors
-      ...(a.words ? { words: a.words } : {}),
-      guidelines: m.marketingFloorGuidelinesInUse(
-        (await import('../packages/contract/src/index.ts'))
-          .marketingFloorSectorOf(a.sector) ?? 'all', a.kind, root) });
-=======
       ...(a.words ? { words: a.words } : {}) });
->>>>>>> origin/claude/w-fourth-join
+    return await askedIfStands(v, deps, piecePrint(a.ours));
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 }
 

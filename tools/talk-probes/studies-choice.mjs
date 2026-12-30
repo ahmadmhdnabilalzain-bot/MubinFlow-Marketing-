@@ -40,16 +40,8 @@ async function run(t, verdicts, dir = temp(t, 'opening-')) {
   };
   const got = await openingReceipt({ jobNumber: 'INT-p', order: {},
     file: path.join(dir, 'order.json') }, { ask: counted(ask), jobsRoot: dir },
-<<<<<<< HEAD
-  { actions: ['website-studies'], material: 'the concept and moments' });
-  return { got, dir, talks: read(path.join(dir, 'docs',
-||||||| merged common ancestors
-  { actions: ['website-studies'], material: 'the concept and moments' });
-  return { got, talks: read(path.join(dir, 'docs',
-=======
   { actions: ['opening-interaction'], material: 'the concept and moments' });
-  return { got, talks: read(path.join(dir, 'docs',
->>>>>>> origin/claude/w-fourth-join
+  return { got, dir, talks: read(path.join(dir, 'docs',
     'website-build-talks.json')) };
 }
 

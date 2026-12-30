@@ -14,18 +14,14 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { judgingHeld } from './lib/judging-hold.mjs';
-<<<<<<< HEAD
 import { withOutcome } from './lib/run-outcome.mjs';
 import { releaseRow } from './lib/talk-release.mjs';
 import { marketingMemoryStore }
   from '../packages/marketing/src/marketing/memory/store.ts';
 import { carried, holdRun }
   from '../packages/worker-service/src/order-held.ts';
-||||||| merged common ancestors
-=======
 import { pointsFor } from './lib/judge-basis.mjs';
 import { judgeText } from './lib/ui-bans.mjs';
->>>>>>> origin/claude/w-fourth-join
 import {
   approvedFor, heldWhy, judgeStep, reviewOf, signRecord, versionOf,
   withApproval,
@@ -170,7 +166,6 @@ test('an order off the judged-run list is not judged (4wq)', async () => {
   assert.match(r.message, /judged-run list/);
 });
 
-<<<<<<< HEAD
 test('the signer\'s model is the footer\'s, never a line of the body',
   async () => {
     const runs = process.env.MF_JUDGED_RUNS_FILE;
@@ -389,8 +384,8 @@ test('a picture removed after the ruling: the act buys nothing, one row '
   const rows = got.approvals.filter((r) => /a\.png is missing/.test(r.why));
   assert.equal(rows.length, 1);
   assert.ok(rows[0].clock);
-||||||| merged common ancestors
-=======
+});
+
 test('a judge with no concept or no brief is not asked', async () => {
   process.env.MF_JUDGING_HOLD_FILE = LIFTED;
   try {
@@ -406,5 +401,4 @@ test('a judge with no concept or no brief is not asked', async () => {
     assert.match(r.message, /the judge is not asked: .*brief/);
     assert.equal(asked, 0);
   } finally { process.env.MF_JUDGING_HOLD_FILE = HELD; }
->>>>>>> origin/claude/w-fourth-join
 });

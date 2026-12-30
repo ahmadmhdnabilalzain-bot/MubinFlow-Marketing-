@@ -165,14 +165,8 @@ test('4md: no tool sends a paid call except through the gateway', () => {
   const bad = files(['tools'], ['.mjs'])
     .filter((f) => f !== 'tools/lib/claude-spawn.mjs'
       && !UNPAID.includes(f) && !WRAPS.includes(f)
-<<<<<<< HEAD
-      && !PUBLIC.includes(f) && !STOOD_IN.includes(f)
+      && !STOOD_IN.includes(f)
       && !FAKE_FAL.includes(f) && !PAGE_TEXT.includes(f))
-||||||| merged common ancestors
-      && !PUBLIC.includes(f) && !STOOD_IN.includes(f))
-=======
-      && !STOOD_IN.includes(f))
->>>>>>> origin/claude/w-fourth-join
     .flatMap((f) => ungated(f, rd(f)));
   assert.deepEqual(bad, []);
   // only our machine's or a site's own address, never a paid host

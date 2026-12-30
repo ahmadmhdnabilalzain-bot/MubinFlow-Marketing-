@@ -13,33 +13,16 @@ import {
 import {
   chatAct, chatView, noChatAgent, noChatReviewer,
 } from "../src/server/chat-run";
-import { ACTIONS, allOf, opening, verdicts, STORY } from
+import { ACTIONS, allOf, holding, opening, verdicts, STORY } from
   "../../../packages/marketing/tests/marketing/services/intake-chat-kit";
 import { ASKED, DIFFERENCE, POSITIONING } from "./positioning-fixture";
-import { allOf, holding }
-  from "../../../packages/marketing/tests/marketing/services/intake-chat-kit";
 
 // no page here: the test declares that it shows no list
 const shownNone = { shown: MARKETING_NO_LIST_SHOWN };
 
 const C = "demo-bakery";
-<<<<<<< HEAD
-// the made-up client answers the whole website list
-const FLOOR = allOf("website", ["contact", "site", "offer", "action", "whyUs",
-  "feel", "pages", "tools", "language", "domain", "launch", "enquiries",
-  "licence"].map((field) => ({ field,
-  value: field === "site" ? "none" : `answer for ${field}` }))
-  .concat(ASKED));
-||||||| merged common ancestors
-const FLOOR = ["contact", "site", "offer", "action", "whyUs",
-  "feel", "pages", "tools", "language", "domain", "launch", "enquiries",
-  "licence"].map((field) => ({ field,
-  value: field === "site" ? "none" : `answer for ${field}` }))
-  .concat(ASKED);
-=======
 const FLOOR = allOf("website",
   [{ field: "site", value: "none" }, ...ASKED]);
->>>>>>> origin/claude/w-fourth-join
 const LIST = ["1 landing page", "WhatsApp link"];
 // what the real agent works out and sends (LEDGER 5bw)
 const NEEDS = [{ id: "offer", what: "What is sold", step: "concept",
@@ -58,13 +41,7 @@ const agentOf = (...turns: Awaited<ReturnType<MarketingIntakeAgent>>[]) => {
   let n = 0;
   const agent: MarketingIntakeAgent = async () =>
     turns[Math.min(n++, turns.length - 1)]!;
-<<<<<<< HEAD
-  return holding(agent);
-||||||| merged common ancestors
-  return agent;
-=======
-  return opening(agent);
->>>>>>> origin/claude/w-fourth-join
+  return holding(opening(agent));
 };
 const says = (enough: boolean): MarketingIntakeReviewer => (i) =>
   verdicts({ enough, gaps: enough ? [] : ["no photos"] }).reviewer(i);

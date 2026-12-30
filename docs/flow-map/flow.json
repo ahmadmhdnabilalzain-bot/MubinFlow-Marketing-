@@ -533,13 +533,7 @@
           ],
           "runners": [
             "tools/approvals-live.mjs",
-<<<<<<< HEAD
             "tools/order-callers.list.mjs",
-            "tools/retrieval-live.mjs",
-||||||| merged common ancestors
-            "tools/retrieval-live.mjs",
-=======
->>>>>>> origin/claude/w-fourth-join
             "tools/site-build-run.mjs",
             "tools/visual-flow.mjs",
             "tools/w-makers-live.mjs",
@@ -776,8 +770,8 @@
         "The brief is confirmed, then the client pays in",
         "full, before any concept"
       ],
-      "inCode": false,
-      "status": "partial",
+      "inCode": true,
+      "status": "proven",
       "actors": [
         "client"
       ],
@@ -818,7 +812,7 @@
             "off or no price the order waits at payment; only",
             "the signed Stripe event pays"
           ],
-          "proven": false,
+          "proven": true,
           "probes": [
             {
               "file": "tools/lib/pay-first.mjs",
@@ -833,27 +827,8 @@
               "test": "packages/signup/tests/pay-first.test.ts",
               "says": "refuses while the list is short",
               "label": "packages/signup/src/pay-ask.ts marketingPayAsk",
-              "problems": [
-                [
-                  "packages/signup/src/pay-ask.ts marketingPayAsk:",
-                  "test file",
-                  "packages/signup/tests/pay-first.test.ts does not",
-                  "assert \"refuses while the brief is not",
-                  "confirmed\""
-                ]
-              ]
+              "problems": []
             }
-          ],
-          "gap": [
-            "payment is asked only after the intake is",
-            "complete and the brief confirmed; with payments",
-            "off or no price the order waits at payment; only",
-            "the signed Stripe event pays:",
-            "packages/signup/src/pay-ask.ts marketingPayAsk:",
-            "test file",
-            "packages/signup/tests/pay-first.test.ts does not",
-            "assert \"refuses while the brief is not",
-            "confirmed\""
           ]
         },
         {
@@ -1530,13 +1505,7 @@
           ],
           "runners": [
             "tools/concept-distinct.mjs",
-<<<<<<< HEAD
             "tools/order-callers.list.mjs",
-            "tools/retrieval-live.mjs",
-||||||| merged common ancestors
-            "tools/retrieval-live.mjs",
-=======
->>>>>>> origin/claude/w-fourth-join
             "tools/visual-flow.mjs",
             "tools/w-makers-live.mjs"
           ]
@@ -1708,13 +1677,7 @@
           ],
           "runners": [
             "tools/approvals-live.mjs",
-<<<<<<< HEAD
             "tools/order-callers.list.mjs",
-            "tools/retrieval-live.mjs",
-||||||| merged common ancestors
-            "tools/retrieval-live.mjs",
-=======
->>>>>>> origin/claude/w-fourth-join
             "tools/site-build-run.mjs",
             "tools/visual-flow.mjs",
             "tools/w-makers-live.mjs",
@@ -1880,13 +1843,7 @@
           ],
           "runners": [
             "tools/approvals-live.mjs",
-<<<<<<< HEAD
             "tools/order-callers.list.mjs",
-            "tools/retrieval-live.mjs",
-||||||| merged common ancestors
-            "tools/retrieval-live.mjs",
-=======
->>>>>>> origin/claude/w-fourth-join
             "tools/site-build-run.mjs",
             "tools/visual-flow.mjs",
             "tools/w-makers-live.mjs",
@@ -1950,13 +1907,7 @@
             "tools/lib/visual-flow-send.mjs"
           ],
           "runners": [
-<<<<<<< HEAD
             "tools/order-callers.list.mjs",
-            "tools/retrieval-live.mjs",
-||||||| merged common ancestors
-            "tools/retrieval-live.mjs",
-=======
->>>>>>> origin/claude/w-fourth-join
             "tools/visual-flow.mjs",
             "tools/w-makers-live.mjs"
           ]
@@ -2058,7 +2009,7 @@
     {
       "order": 10,
       "id": "motion-choice",
-      "title": "Static, 3D or animated asked",
+      "title": "Live 3D, film or made 3D asked",
       "inCode": true,
       "status": "proven",
       "actors": [
@@ -2067,10 +2018,10 @@
       "requirements": [
         {
           "id": "motion-choice",
-          "ledger": "4lm 6, 4lo, 5bb",
+          "ledger": "4lm 6, 4lo, 5bb, 5dq",
           "text": [
-            "the client picks live 3D, film or made 3D after",
-            "the pick"
+            "the client picks live 3D, film or made 3D before",
+            "payment"
           ],
           "proven": true,
           "probes": [
@@ -2289,13 +2240,7 @@
           ],
           "runners": [
             "tools/approvals-live.mjs",
-<<<<<<< HEAD
             "tools/order-callers.list.mjs",
-            "tools/retrieval-live.mjs",
-||||||| merged common ancestors
-            "tools/retrieval-live.mjs",
-=======
->>>>>>> origin/claude/w-fourth-join
             "tools/site-build-run.mjs",
             "tools/visual-flow.mjs",
             "tools/w-makers-live.mjs",
@@ -2451,13 +2396,7 @@
           ],
           "runners": [
             "tools/approvals-live.mjs",
-<<<<<<< HEAD
             "tools/order-callers.list.mjs",
-            "tools/retrieval-live.mjs",
-||||||| merged common ancestors
-            "tools/retrieval-live.mjs",
-=======
->>>>>>> origin/claude/w-fourth-join
             "tools/site-build-run.mjs",
             "tools/visual-flow.mjs",
             "tools/w-makers-live.mjs",
@@ -2617,13 +2556,7 @@
           ],
           "runners": [
             "tools/approvals-live.mjs",
-<<<<<<< HEAD
             "tools/order-callers.list.mjs",
-            "tools/retrieval-live.mjs",
-||||||| merged common ancestors
-            "tools/retrieval-live.mjs",
-=======
->>>>>>> origin/claude/w-fourth-join
             "tools/site-build-run.mjs",
             "tools/visual-flow.mjs",
             "tools/w-makers-live.mjs",
@@ -2636,16 +2569,8 @@
           "fn": "doneProblems",
           "found": true,
           "calledBy": [
-<<<<<<< HEAD
             "tools/lib/talk-silent-testkit.mjs",
             "tools/lib/visual-flow-records.mjs",
-            "tools/retrieval-live.mjs",
-||||||| merged common ancestors
-            "tools/lib/visual-flow-make.mjs",
-            "tools/retrieval-live.mjs",
-=======
-            "tools/lib/visual-flow-make.mjs",
->>>>>>> origin/claude/w-fourth-join
             "tools/visual-flow.mjs"
           ],
           "runners": [
@@ -3070,13 +2995,7 @@
           ],
           "runners": [
             "tools/approvals-live.mjs",
-<<<<<<< HEAD
             "tools/order-callers.list.mjs",
-            "tools/retrieval-live.mjs",
-||||||| merged common ancestors
-            "tools/retrieval-live.mjs",
-=======
->>>>>>> origin/claude/w-fourth-join
             "tools/site-build-run.mjs",
             "tools/visual-flow.mjs",
             "tools/w-makers-live.mjs",
@@ -3089,16 +3008,8 @@
           "fn": "doneProblems",
           "found": true,
           "calledBy": [
-<<<<<<< HEAD
             "tools/lib/talk-silent-testkit.mjs",
             "tools/lib/visual-flow-records.mjs",
-            "tools/retrieval-live.mjs",
-||||||| merged common ancestors
-            "tools/lib/visual-flow-make.mjs",
-            "tools/retrieval-live.mjs",
-=======
-            "tools/lib/visual-flow-make.mjs",
->>>>>>> origin/claude/w-fourth-join
             "tools/visual-flow.mjs"
           ],
           "runners": [
@@ -3761,7 +3672,7 @@
             "model": "claude-sonnet-5-6"
           }
         ],
-        "state": "partial",
+        "state": "proven",
         "proof": [
           {
             "id": "floor-set",
@@ -3814,7 +3725,7 @@
               "off or no price the order waits at payment; only",
               "the signed Stripe event pays"
             ],
-            "proven": false,
+            "proven": true,
             "probes": [
               {
                 "label": "tools/lib/pay-first.mjs askProblems",
@@ -3824,27 +3735,8 @@
               {
                 "label": "packages/signup/src/pay-ask.ts marketingPayAsk",
                 "test": "packages/signup/tests/pay-first.test.ts",
-                "problems": [
-                  [
-                    "packages/signup/src/pay-ask.ts marketingPayAsk:",
-                    "test file",
-                    "packages/signup/tests/pay-first.test.ts does not",
-                    "assert \"refuses while the brief is not",
-                    "confirmed\""
-                  ]
-                ]
+                "problems": []
               }
-            ],
-            "gap": [
-              "payment is asked only after the intake is",
-              "complete and the brief confirmed; with payments",
-              "off or no price the order waits at payment; only",
-              "the signed Stripe event pays:",
-              "packages/signup/src/pay-ask.ts marketingPayAsk:",
-              "test file",
-              "packages/signup/tests/pay-first.test.ts does not",
-              "assert \"refuses while the brief is not",
-              "confirmed\""
             ]
           },
           {
@@ -4598,10 +4490,10 @@
         "proof": [
           {
             "id": "motion-choice",
-            "ledger": "4lm 6, 4lo, 5bb",
+            "ledger": "4lm 6, 4lo, 5bb, 5dq",
             "text": [
-              "the client picks live 3D, film or made 3D after",
-              "the pick"
+              "the client picks live 3D, film or made 3D before",
+              "payment"
             ],
             "proven": true,
             "probes": [
@@ -6618,22 +6510,6 @@
       "gap": [
         "tools/visual-flow.mjs does not run this step",
         "through the step loop; only static checks apply"
-      ]
-    },
-    {
-      "step": "payment",
-      "requirement": "pay-ask",
-      "ledger": "4re, 4qq, 4qx",
-      "gap": [
-        "payment is asked only after the intake is",
-        "complete and the brief confirmed; with payments",
-        "off or no price the order waits at payment; only",
-        "the signed Stripe event pays:",
-        "packages/signup/src/pay-ask.ts marketingPayAsk:",
-        "test file",
-        "packages/signup/tests/pay-first.test.ts does not",
-        "assert \"refuses while the brief is not",
-        "confirmed\""
       ]
     },
     {

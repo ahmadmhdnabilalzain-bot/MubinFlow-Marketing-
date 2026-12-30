@@ -101,22 +101,9 @@ describe("a run that ends without its answer", () => {
       .filter((t) => t.channel === "consult") : [];
     expect(open.length).toBeGreaterThan(0);
     const stopped = w.ok ? w.walk.stopped.map((x) => x.task) : [];
-<<<<<<< HEAD
     for (const t of open) expect(stopped).toContain(t.consultTask);
     // a held talk's row never begets a chain of further rows
     expect(w.ok && w.walk.boundReached).toBe(false);
-||||||| merged common ancestors
-    for (const t of open) expect(stopped).toContain(t.consultTask);
-=======
-    const l2 = await r.ports.store.list(CLIENT, "task");
-    const tasks = l2.ok ? l2.records.map((x) => x.record) : [];
-    // the manager was asked, gave nothing, and the wait is on their task
-    for (const t of open) {
-      const his = tasks.find((k) => k.id === t.consultTask)!;
-      expect(his.agent).toBe(t.ruler);
-      expect(stopped).toContain(his.id);
-    }
->>>>>>> origin/claude/w-fourth-join
   });
   it("ends in a wait where the alarm's own task asks the same seat",
     async () => {

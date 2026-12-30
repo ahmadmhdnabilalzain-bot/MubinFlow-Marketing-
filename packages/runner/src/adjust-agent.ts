@@ -2,13 +2,9 @@
 // the client's change request in the chat, says it back, and records it
 // only when the client confirms. Its words are its own; the host's
 // gates are in `marketingAdjustChat`.
-<<<<<<< HEAD
 import { MarketingDeclared } from "@payroll/contract";
 import { consentProp } from "./consent-prop";
-||||||| merged common ancestors
-=======
 import { chatTerms } from "./chat-terms";
->>>>>>> origin/claude/w-fourth-join
 import { fiveServicesRule } from "./five-services";
 import { z } from "zod";
 import type {

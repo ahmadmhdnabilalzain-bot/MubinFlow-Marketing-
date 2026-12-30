@@ -1,14 +1,8 @@
 // The acts of the intake chat page (LEDGER 4lm), over the ports and
 // an agent: no cookie, no redirect, so a test can run them. The page's
 // action file adds the signed-in person and the answer in the address.
-<<<<<<< HEAD
 import { marketingHeldAlarm, marketingHeldOver }
   from "@payroll/marketing/marketing";
-import { tooLong } from "@payroll/marketing-client-api/limits";
-||||||| merged common ancestors
-import { tooLong } from "@payroll/marketing-client-api/limits";
-=======
->>>>>>> origin/claude/w-fourth-join
 
 import type { ServiceRecords } from "@payroll/marketing-worker-service";
 import { loadServer } from "./load";
@@ -35,18 +29,11 @@ export type ChatAct =
   | ({ kind: "reply"; text: string } & Of)
   | ({ kind: "upload"; text: string;
     files: { name: string; bytes: Uint8Array }[] } & Of)
-<<<<<<< HEAD
   | ({ kind: "confirm"; text: string;
-    shown?: MarketingShownList | undefined } & Of)
+    shown?: MarketingShownList | undefined } & Yes & Of)
   /** `shown`: the print of the list the client's page showed. */
-  | ({ kind: "approve"; shown?: MarketingShownList | undefined } & Of)
-||||||| merged common ancestors
-  | ({ kind: "confirm"; text: string } & Of)
-  | ({ kind: "approve" } & Of)
-=======
-  | ({ kind: "confirm"; text: string } & Yes & Of)
-  | ({ kind: "approve" } & Yes & Of)
->>>>>>> origin/claude/w-fourth-join
+  | ({ kind: "approve"; shown?: MarketingShownList | undefined }
+    & Yes & Of)
   | ({ kind: "resume" } & Of)
   | ({ kind: "reopen"; text: string } & Of)
   | ({ kind: "hand-over" } & Of);
@@ -115,16 +102,9 @@ async function run(chat: ReturnType<typeof marketingIntakeChat>,
       service: chatServiceOf(a) as MarketingIntakeService });
     case "reply": return chat.reply(ref, a.text);
     case "upload": return chat.upload(ref, a.files, a.text);
-<<<<<<< HEAD
-    case "confirm": return chat.confirm(ref, a.text, false, a.shown);
-    case "approve": return chat.approve(ref, a.shown);
-||||||| merged common ancestors
-    case "confirm": return chat.confirm(ref, a.text);
-    case "approve": return chat.approve(ref);
-=======
-    case "confirm": return chat.confirm(ref, a.text, false, a);
-    case "approve": return chat.approve(ref, a);
->>>>>>> origin/claude/w-fourth-join
+    case "confirm":
+      return chat.confirm(ref, a.text, false, a.shown, a);
+    case "approve": return chat.approve(ref, a.shown, a);
     case "resume": return chat.resume(ref);
     case "reopen": return chat.reopen(ref, a.text);
     default: return chat.handOver(ref);
@@ -134,38 +114,18 @@ async function run(chat: ReturnType<typeof marketingIntakeChat>,
 /** Runs one act of the chat and says how it went. */
 export async function chatAct(ports: ChatPorts, who: ChatPeople,
   a: ChatAct): Promise<ChatSaid> {
-<<<<<<< HEAD
-  if ("text" in a && tooLong(a.text, "chat")) {
-    return { ok: false, code: "too-long",
-      message: "shorten the words and send them again" };
-  }
-||||||| merged common ancestors
-  if ("text" in a && tooLong(a.text)) {
-    return { ok: false, code: "too-long",
-      message: "shorten the words and send them again" };
-  }
-=======
->>>>>>> origin/claude/w-fourth-join
   const r = await run(marketingIntakeChat({ ports, ...who }), a);
   if (!r.ok) return { ok: false, code: r.code, message: r.message };
-<<<<<<< HEAD
-  if (a.kind !== "hand-over") return { ok: true };
-  const svc = chatServiceOf(a);
-  // "started" is written only when the order is on file
-  if (svc === "search-optimisation"
-    && !await searchStarted(ports, who, a.client)) return { ok: true };
-||||||| merged common ancestors
-  if (a.kind !== "hand-over") return { ok: true };
-  const svc = a.service ?? "website";
-=======
   if (a.kind === "confirm" || a.kind === "approve") {
     // the one yes files the brief and hands over at once
     const chat = marketingIntakeChat({ ports, ...who });
     const h = await chat.handOver(marketingChatRef(a.client, a.service));
     if (!h.ok) return { ok: false, code: h.code, message: h.message };
   } else if (a.kind !== "hand-over") return { ok: true };
-  const svc = a.service ?? "website";
->>>>>>> origin/claude/w-fourth-join
+  const svc = chatServiceOf(a);
+  // "started" is written only when the order is on file
+  if (svc === "search-optimisation"
+    && !await searchStarted(ports, who, a.client)) return { ok: true };
   const s = await startOf(ports, a.client, svc);
   // the order is on file even where no job is opened to write it on
   const machine = s?.machine

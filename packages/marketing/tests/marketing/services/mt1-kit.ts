@@ -71,8 +71,9 @@ export function speak(t: MarketingTask, o: Play = {}):
 
 /** A rig whose meeting tasks speak, and whose walk takes meetings only. */
 export const meetingRig = (maxRuns?: number, o: Play = {}) => {
-  const play = { ...o };
-  return m2aRig({ script: (t) => speak(t, play),
+  // a new rig counts its closes anew; the caller may still change `o`
+  closes.delete(o);
+  return m2aRig({ script: (t) => speak(t, o),
     orchestrator: { only: ["meeting-notes", "consult"],
       ...(maxRuns === undefined ? {} : { maxRuns }) } });
 };

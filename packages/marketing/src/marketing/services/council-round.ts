@@ -2,7 +2,7 @@
 // time limit, the cost and the failure of every call are written down
 // here, so no member's trouble is ever left out of the record.
 import {
-  MARKETING_COUNCIL_FAILURES_MAX, MARKETING_COUNCIL_LIMIT_MS,
+  MARKETING_COUNCIL_FAILURES_MAX,
   type MarketingCouncilPhase,
   type MarketingCouncilRepair,
   type MarketingCouncilSeat,
@@ -26,7 +26,7 @@ export class Hold extends Error {}
 
 export type CouncilRun = {
   members: MarketingCouncilMember[]; now: () => number;
-  rng: () => number; limitMs: number; start: number;
+  rng: () => number; start: number;
   ctl: AbortController;
   /** The input held Arabic script: a Gemini seat is told it is left out. */
   arabic: boolean;
@@ -49,22 +49,13 @@ export type CouncilRun = {
   phaseMs: Record<MarketingCouncilPhase, number>;
 };
 
-/** A run, with its clock and its limit of at most five minutes. */
+/** A run and its clock. It has no limit of time: each member's call is
+ * watched for silence, and the time taken is written on the record. */
 export function startRun(members: MarketingCouncilMember[],
   o: MarketingCouncilOptions): CouncilRun {
   const now = o.now ?? Date.now;
-<<<<<<< HEAD
-  const limitMs = Math.min(o.limitMs ?? MARKETING_COUNCIL_LIMIT_MS,
-    MARKETING_COUNCIL_LIMIT_MS);
-  return { members, now, acked: new Map(), read: new Map(),
-    rng: o.rng ?? Math.random, limitMs,
-||||||| merged common ancestors
-  return { members, now, acked: new Map(), read: new Map(),
-    rng: o.rng ?? Math.random,
-=======
   return { members, now, acked: new Map(),
     rng: o.rng ?? Math.random,
->>>>>>> origin/claude/w-fourth-join
     start: now(), ctl: new AbortController(), arabic: false,
     repair: o.repair !== false, slips: 0, seatSlips: new Map(),
     repairs: [], repaired: new Set(), renewed: new Set(),
@@ -74,8 +65,7 @@ export function startRun(members: MarketingCouncilMember[],
 }
 
 export const elapsed = (r: CouncilRun) => r.now() - r.start;
-export const overLimit = (r: CouncilRun) =>
-  r.ctl.signal.aborted || elapsed(r) > r.limitMs;
+
 
 /** Notes a call's cost and time against the member's seat. */
 export function spend(r: CouncilRun, id: string,

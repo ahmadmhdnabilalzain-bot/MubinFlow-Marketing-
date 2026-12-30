@@ -5,6 +5,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { madeAwaitingBrief } from './lib/made-order.mjs';
 import { ownerView } from './lib/owner-sign.mjs';
@@ -104,17 +105,9 @@ test('the command is in the flow and files the draft', async () => {
 });
 
 test('4ta talks: a lost reading keeps the draft; a writer never content'
-<<<<<<< HEAD
   + ' goes to the seat above', async (t) => {
   t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
-  const f = copyOrder();
-||||||| merged common ancestors
-  + ' goes to the seat above', async () => {
-  const f = copyOrder();
-=======
-  + ' goes to the seat above', async () => {
   const f = await copyOrder();
->>>>>>> origin/claude/w-fourth-join
   let order = JSON.parse(fs.readFileSync(f, 'utf8'));
   const lines = ['Scope: MubinFlow - Marketing is live', 'Next step'];
   const calls = [];

@@ -90,6 +90,79 @@
    "an approved Arabic line, hidden until its set is judged again"
  },
  "files": {
+  "tools/owner-rules-in-roles.test.mjs": [
+   ["proc","['4so', /Outside talent \\(UGC, photographers, shooters\\)","/],"],
+   ["proc",
+    "'Outside talent (UGC, photographers, shooters): book at ",
+    "their own',"]
+  ],
+  "tools/lib/build-role.mjs": [
+   ["technical",
+    "+ ' live action, UGC and cinematic work; code tools make",
+    " vector and UI'"]
+  ],
+  "packages/marketing/tests/marketing/stored-retired.test.ts": [
+   ["guard","const DOC = { artifact: \"account-plan\", version: 1 };"],
+   ["guard","{ service: \"email-and-messaging\", reason: \"Not sold\" }),"],
+   ["guard","\"email-and-messaging\"],"],
+   ["guard","(r) => r.builtFrom.push(DOC), \"account-plan\"],"],
+   ["guard","(r) => { r.cameBy = \"proposal\"; }, \"cameBy\"],"],
+   ["guard","(r) => { r.classId = \"send-creator-brief\"; }],"],
+   ["guard","(r) => { r.artifact = \"lifecycle-map\"; }],"],
+   ["guard","it.each([\"talent\", \"ugc-request\", \"ugc-strike\"])("]
+  ],
+  "packages/marketing/src/marketing/ports/stored-retired.ts": [
+   ["data",
+    "+ \"compositor costing-analyst crm-email-specialist sound",
+    "-designer \""],
+   ["data",
+    "const VALUES = words(\"account-plan agency-only agency-sc",
+    "orecard \""],
+   ["data",
+    "+ \"assessment-conversion assessment-lifecycle authorised",
+    " card-page \""],
+   ["data",
+    "+ \"conversion cost-model customer-content effectiveness-",
+    "case email \""],
+   ["data","+ \"email-and-messaging experiment-plan landing-page-buil","d \""],
+   ["data",
+    "+ \"landing-page-spec launch-test-outside-programme lifec",
+    "ycle-map \""],
+   ["data","+ \"lifecycle-report messaging ops-review out-of-home \""],
+   ["data",
+    "+ \"process-unsubscribes-and-suppression profile proposal",
+    " proposal-draft \""],
+   ["data",
+    "+ \"released resource-confirmation restart-stopped-test r",
+    "ounds-limit \""],
+   ["data","+ \"security-questionnaire-answers send-creator-brief \""],
+   ["data",
+    "+ \"send-monthly-scorecard-to-owner send-survey-or-messag",
+    "e service-plan \""],
+   ["data",
+    "+ \"service-update show-service-update signage spend-extr",
+    "a-for-tests \""],
+   ["data","const GONE = words(\"talent ugc-request ugc-strike\");"]
+  ],
+  "packages/host-file/tests/__snapshots__/old-store.test.ts.snap": [
+   ["data","\"account-plan\","],
+   ["data","\"agency-scorecard\","],
+   ["data","\"assessment-conversion\","],
+   ["data","\"assessment-lifecycle\","],
+   ["data","\"cost-model\","],
+   ["data","\"effectiveness-case\","],
+   ["data","\"experiment-plan\","],
+   ["data","\"landing-page-spec\","],
+   ["data","\"lifecycle-map\","],
+   ["data","\"lifecycle-report\","],
+   ["data","\"ops-review\","],
+   ["data","\"proposal\","],
+   ["data","\"proposal-draft\","],
+   ["data","\"resource-confirmation\","],
+   ["data","\"security-questionnaire-answers\","],
+   ["data","\"service-plan\","],
+   ["data","\"service-update\","]
+  ],
   "org/ledger-map/4vi-launch-terms.json": [
     ["fixture", "\"tools/no-email-", "marketing.test.mjs\""]],
   "tools/contact-reader.test.mjs": [
@@ -407,20 +480,6 @@
     "it(\"walks every method of the three services with arbitrary values",
     "\","]
   ],
-  "org/intake/website.json": [
-   ["client",
-    "\"and photos, or a menu or brochure to download? Send them",
-    "\","]
-  ],
-  "packages/marketing/tests/marketing/services/intake-ways.test.ts": [
-   ["subset",
-    "it(\"two services at once: a shared line is the same line in both",
-    "\","]
-  ],
-  "org/client-arabic/held.json": [
-   ["client",
-    "\"and photos, or a menu or brochure to download? Send them \","]
-  ],
   "packages/contract/src/marketing-product-service-order.ts": [
    ["subset","/** The two services sold alone. */"]
   ],
@@ -489,7 +548,7 @@
     "ched."]
   ],
   "packages/marketing/tests/stored-upgrade.test.ts": [
-   ["guard","const old = { ...profile, cameBy: \"proposal\" };"],
+   ["guard","for (const cameBy of [\"self-serve\", \"proposal\"]) {"],
    ["guard","for (const cameBy of [\"self-serve\", \"proposal\"]) {"]
   ],
   "packages/host-file/tests/retired-keys.test.ts": [

@@ -108,23 +108,12 @@ Promise<Ask | null> {
   const m = await metered(env, o);
   if (!m) return null;
   const { u, c, root, job } = m;
-<<<<<<< HEAD
-  return async ({ role, system, task }) => (await u.withUsage({
-    job, step: role, role, root, service: o.service }, () =>
-    c.claudeAsk({ channel: o.channel,
-      model: marketingModelNow(seatModel(role)), system, task }))).text;
-||||||| merged common ancestors
-  return async ({ role, system, task }) => (await u.withUsage({
-    job, step: role, role, root, service: o.service }, () =>
-    c.claudeAsk({ channel: o.channel, model: seatModel(role),
-      system, task }))).text;
-=======
   return async ({ role, system, task, files }) => {
     const notesRoot = await notesRootOf(files ?? []);
     try {
       return (await u.withUsage({ job, step: role, role, root,
         service: o.service }, () => c.claudeAsk({ channel: o.channel,
-        model: seatModel(role), system, task,
+        model: marketingModelNow(seatModel(role)), system, task,
         ...(files?.length ? { files } : {}),
         ...(notesRoot ? { notesRoot } : {}) }))).text;
     } finally {
@@ -174,7 +163,6 @@ export function filmWatchOf(env: Env, o: AskOpts) {
       } finally { fs.rmSync(dir, { recursive: true, force: true }); }
     },
   };
->>>>>>> origin/claude/w-fourth-join
 }
 
 /** A decision a specialist takes, not a text: one metered call on the

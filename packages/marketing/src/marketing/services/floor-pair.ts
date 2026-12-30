@@ -157,15 +157,9 @@ async function ask(d: MarketingEffectPairDeps, task: string,
 /** Judges one pair and returns the filed verdict. */
 export async function marketingEffectPairJudge(d: MarketingEffectPairDeps,
   i: MarketingEffectPairInput): Promise<MarketingEffectPairVerdict> {
-<<<<<<< HEAD
-  marketingEnsureReferences({ pack: ["creative-director"] });
+  marketingEnsureReferences({});
   // before anything is paid for
   const id = marketingPairTalkId(i.job, i.effect, i.rival.id);
-||||||| merged common ancestors
-  marketingEnsureReferences({ pack: ["creative-director"] });
-=======
-  marketingEnsureReferences({});
->>>>>>> origin/claude/w-fourth-join
   const order = d.shuffle<"ours" | "rival">(["ours", "rival"]);
   const by = { ours: i.ours, rival: i.theirs };
   const files = { A: by[order[0]!].map((f, n) => blind("A", n, f)),
