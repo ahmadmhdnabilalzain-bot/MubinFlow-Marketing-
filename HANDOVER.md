@@ -30,24 +30,25 @@ or in the files below.
    needed, finish all five tasks today, archive the finished ones. 29 were
    archived at 07:58Z, every head checked on GitHub.
 
-## NOW, 30 DECEMBER, 10:05Z
+## NOW, 30 DECEMBER, 10:33Z
 
 - Briefs of today: `docs/briefs/day-30/`. Every worker is a sub-session of
   this one; its branch is named in its brief. Session ids: list_sessions.
-- Step 2: THE VERSION FOR MAIN IS THIS BRANCH'S HEAD, no longer Z2. Faults
-  the proof found, all mended here, each test first
-  (`docs/verification/step2-proof/film-silence-mend.txt`): a silent film
-  held for good; a silent logo agent the team never heard of; a ruled page
-  repair not shown its page; the button of a content order; a silent writer
-  of a changed ad given up on; five readers that took a verdict quoted by a
-  seat that saw nothing.
-- Still open for step 2: that last class everywhere else (worker E: tools,
-  `claude/w-z2-proof-e`; worker C: packages, `claude/w-z2-proof-c`);
-  `comment-take.mjs` counts a silence (E); `npm run noes` red by date, 77
-  ledger entries not read for a no and 4se without a block (branch
-  `claude/w-z2-noes`). A trial of the whole check runs on
-  `claude/w-closed-loop` (run 52723377374): three reds, two mended here,
-  the third is the noes.
+- Step 2: THE VERSION FOR MAIN IS THIS BRANCH'S HEAD, no longer Z2. The
+  eight faults the proof found are listed, each with its test, in
+  `docs/verification/step2-proof/film-silence-mend.txt`; all mended here
+  but the rest of the eighth (readers in packages: worker C).
+- To take in, after their final reports: worker C
+  (`claude/w-z2-proof-c`, its one guard against a quoted verdict) and the
+  owner's noes (`claude/w-z2-noes`; its gaps go to tasks 3, 4 and 5).
+  Running: D counts paid calls while the website judge is silent; A walks
+  every client step of every service for a false row, then silent social,
+  search and ads seats; B the search table.
+- Trial of the whole check, run 52723377374 on cafe8480eb, seven reds: five
+  are mended here (generated text, a weak test, the rules list over its
+  size), one is the noes, one a clock test that passes alone.
+- Run `npm run gen:text` after EVERY change of this file: the sweep counts
+  its rule lines.
 - Green on Z2: website rigs 12 of 12, forty days 5 of 5, search table 36 of
   36, two servers 32 of 32, social forty 10 of 10, social rig 18, random
   stops 10 roads, known host, talk table 60 kinds, 23 agents, ads silent.
