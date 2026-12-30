@@ -17,3 +17,7 @@ run again, with no server left over:
   30 files, 133 of 133 passed
 
 shard 2 of 2: asked of another session; not in this file
+
+shard 1 of 2 again, on claude/w-fourth-with-2 at fbf02212b9, run once
+to its end, browser files included:
+  166 files: 166 passed; 1237 tests: 1237 passed, none skipped
