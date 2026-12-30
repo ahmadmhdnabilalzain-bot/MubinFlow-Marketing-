@@ -62,4 +62,10 @@ alone   asked: account-manager | retried: cafe/J1 | matter: taken
 Typecheck 8 of 8 packages touched. Whole suites on afd1444b61:
 arabic-gate 235 passed 1 skipped; contract 3815; engine 3039;
 marketing 4928; mockup-studio 176; viewer-av 36; all passed.
-worker-service and host-prod: running when this was written.
+(worker-service and host-prod were still running on that head.)
+Final, head a3f3bfc4c6, all 8 whole suites passed:
+arabic-gate 235 passed 1 skipped; contract 3815; engine 3039;
+host-prod 1425 passed 4 skipped; marketing 4928; mockup-studio 176;
+viewer-av 36; worker-service 2085 passed 2 skipped.
+The same team-queue run on that head: quoted stays open; fenced and
+alone retry the launch.
