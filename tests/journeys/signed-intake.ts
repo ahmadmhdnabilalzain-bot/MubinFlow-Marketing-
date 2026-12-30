@@ -164,11 +164,15 @@ async function agentStep(task: Task, tools: Tools,
   const f = loadFixture("client-brief") as any;
   const { release: _r, signOff: _s, approval: _a, clientApproval: _c,
     ledger: _l, returns: _t, changed: _h, ...envelope } = f.envelope;
-  // the fixture's sum is the agency's own assumption here: the gate
-  // refuses a sum stated as the client's that they never wrote
+  // the client never wrote the fixture's sum and a guess is refused: it
+  // is not given, and who is asked stands beside it
   const body = { ...f.body, budget: { ...f.body.budget, mediaMonthly: {
-    assumed: "25000.00", basis: "stand-in", source: "a test, 2026",
-    date: "2026-12-20" } } };
+    notKnown: "The client has not given it.", askedOf: "the client" } },
+    questionsForClient: { ...f.body.questionsForClient, questions: [
+      ...f.body.questionsForClient.questions, {
+        field: "budget.mediaMonthly", group: "money",
+        ask: "What can you spend on advertising in a month?",
+        why: "The plan is sized to it." }] } };
   const version = task.step === "start" ? task.version : task.version + 1;
   const submit = (b: unknown) => tools.call("artifact_submit", {
     as: "for-review", document: { envelope: { ...envelope,
@@ -201,7 +205,7 @@ export async function walkBrief(w: World, client: string,
     const r = await agentStep(task, tools, seen);
     if (!r.ok) problems.push(`${task.agent}: ${r.message}`);
     const at = w.h.time.iso();
-    return { ok: true as const, run: { id: `run-${task.id}`.slice(0, 60),
+    return { ok: true as const, run: { id: task.id,
       client, task: task.id, agent: task.agent, model: "stand-in",
       state: r.ok ? "done" as const : "failed" as const,
       usage: { inputTokens: 0, outputTokens: 0, cachedTokens: 0 },
