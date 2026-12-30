@@ -6,6 +6,7 @@
 // handle that is missing or cannot be read is said so, not guessed.
 // The ports are generic so this file needs no package beyond the
 // records; the host wires `ig-study` behind them.
+import { noTry } from "../../../tools/lib/seat-silence.mjs";
 import type { ServiceRecords } from "@payroll/marketing-worker-service";
 import { readSocialForm } from "./social-form";
 
@@ -47,7 +48,11 @@ const why = (e: unknown) => e instanceof Error ? e.message
 async function readOne<A>(ports: { read: StudyPorts<A, unknown>["read"] },
   handle: string, role: Role): Promise<Entry<A>> {
   try { return { handle, role, account: await ports.read(handle, role) }; }
-  catch (e) { return { handle, role, unreadable: why(e) }; }
+  catch (e) {
+    // a reader that says nothing is no page that cannot be read
+    if (noTry(e)) throw e;
+    return { handle, role, unreadable: why(e) };
+  }
 }
 
 /** The rivals to read: clean, once each, never the client's own page,
