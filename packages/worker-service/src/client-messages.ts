@@ -113,19 +113,7 @@ export async function checkClientMessage(m: Omit<ClientMessage, "queued">):
   }
 }
 
-/** One wait, one reminder a day: true where the daily reminder of every
- * service (`<order>/nudge-n`) went to this order within 24 hours. */
-async function remindedToday(e: Sending, m: Omit<ClientMessage, "queued">) {
-  const parts = m.key.split("/");
-  const got = await e.host.ports.store.list(m.client, "client-message",
-    (x) => x.reason === "client-reminder"
-      && parts.includes(x.id.split("/")[0]!)
-      && Date.parse(m.at) - Date.parse(x.at) < 86_400_000);
-  return got.ok && got.records.length > 0;
-}
-
-/** Queues a message once per key; false when it was queued already, or is
- * a reminder of an order already reminded today. */
+/** Queues a message once per key; false when it was queued already. */
 export async function queueClientMessage(
   e: { host: { ports: ServicePorts }; records: ServiceRecords }, m: Omit<
     ClientMessage, "queued">): Promise<boolean> {
@@ -136,7 +124,6 @@ export async function queueClientMessage(
     if (!had.told) await tell(e, key, had);
     return false;
   }
-  if (m.kind === "reminder" && await remindedToday(e, m)) return false;
   await checkClientMessage(m);
   await e.records.put(COLLECTION, key, { ...m, queued: true });
   await tell(e, key, { ...m, queued: true });

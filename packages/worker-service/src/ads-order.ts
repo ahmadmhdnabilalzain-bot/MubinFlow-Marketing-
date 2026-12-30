@@ -109,7 +109,8 @@ async function creatives(r: AdsRun): Promise<AdsGo> {
       && !r.s.reminded.includes(r.s.plan!.id)) {
       r.s.reminded.push(r.s.plan!.id);
       await tell(r, `remind/${r.s.plan!.id}`, say.silenceReminder(
-        stamp(new Date(Date.parse(c.shownAt) + win(r) * HOUR))));
+        stamp(new Date(Date.parse(c.shownAt) + win(r) * HOUR))),
+      "reminder");
     }
   }
   return open.every((c) => c.status === "approved") ? "next" : "wait";
