@@ -313,6 +313,7 @@ packages/feed-opt/src/run.ts
 packages/feed-opt/src/schema.ts
 packages/field-library/src/cli.ts
 packages/field-library/src/store.ts
+packages/field-library/tests/audit-finish-day.test.ts
 packages/host-file/tests/live-job-folders.ts
 packages/host-pg/src/folders.ts
 packages/host-prod/scripts/audit-host-run.ts
@@ -419,6 +420,8 @@ packages/runner/src/floor-seats.ts
 packages/runner/src/guide-agents.ts
 packages/runner/src/pack-scope.ts
 packages/runner/src/packs.ts
+packages/runner/tests/guide-seats.test.ts
+packages/runner/tests/pack-scope.test.ts
 packages/scene-kit/src/checks/index.ts
 packages/scene-kit/src/index.ts
 packages/scene-kit/src/render/sets.ts

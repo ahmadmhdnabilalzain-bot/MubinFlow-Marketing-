@@ -62,6 +62,15 @@ function deadImports(program, gone, dead, drop) {
   }
 }
 
+const hasCase = (node) => {
+  let hit = false;
+  walk(node, (n) => {
+    if (n.type === 'CallExpression'
+      && /^(test|it)$/.test(calleeName(n))) hit = true;
+  });
+  return hit;
+};
+
 // one block of statements; returns true when it took something out
 function sweep(body, gone, dead, drop, names) {
   let changed = false;
@@ -73,7 +82,8 @@ function sweep(body, gone, dead, drop, names) {
       && call.arguments.at(-1)?.body?.body;
     if (inner) {
       if (sweep(inner, gone, dead, drop, names)) changed = true;
-      if (!inner.every((x) => drop.has(x))) continue;
+      // a group with no case left is an error to the test runner
+      if (!changed || inner.some((x) => !drop.has(x) && hasCase(x))) continue;
     } else if (![...uses(s)].some((n) => dead.has(n)) && !loads(s, gone)) {
       continue;
     }
