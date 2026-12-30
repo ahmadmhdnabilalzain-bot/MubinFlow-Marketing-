@@ -16,7 +16,7 @@ import { marketingGuideFiles, marketingZip }
 import type { SearchOrder, SearchPorts } from "./search-order";
 
 /** What the client steps need of the doors: the outbox. */
-export type Outbox = Pick<SearchPorts, "tell" | "heard">;
+export type Outbox = Pick<SearchPorts, "tell" | "heard" | "nudge">;
 
 export const WINDOW_HOURS = MARKETING_FIRST_WINDOW_HOURS;
 /** The id-free path of the change set's preview (sign-in is needed). */
@@ -27,6 +27,7 @@ export const searchPreviewLink = (o: SearchOrder) =>
 export const searchReportLink = (o: SearchOrder) =>
   `/client/messages/report/${encodeURIComponent(o.id)}`;
 
+const HOUR = 3_600_000;
 const hoursSince = (from: string, now: string) =>
   (Date.parse(now) - Date.parse(from)) / 3_600_000;
 
@@ -103,15 +104,25 @@ export async function watchSilence(o: SearchOrder, p: Outbox,
   const v = heard && marketingSilenceVerdict({ artifact: "seo-change-set",
     step: "client-approve", shownAt: heard.since, now: at, regulated,
     window: heard.window, stage: o.stage });
+  const base = `search/${o.id}/${o.stage}${roundMark(o)}`;
   if (v?.approved) {
+    if (!await p.nudge?.reminded(o, base,
+      Date.parse(heard!.since) + heard!.window * HOUR, at)) return;
     o.approvedBy = "silence"; o.done.push("client-approval");
     await say(o, p, `silence/${o.stage}${roundMark(o)}`, "stage",
       "silence", at);
   } else if (!o.reminded && hoursSince(o.shownAt, at)
     >= MARKETING_REMINDER_HOURS) {
     o.reminded = true;
-    await say(o, p, `reminder/${o.stage}${roundMark(o)}`, "reminder",
-      "reminder", at, searchPreviewLink(o));
+    const key = `reminder/${o.stage}${roundMark(o)}`;
+    await say(o, p, key, "reminder", "reminder", at, searchPreviewLink(o));
+    const since = Date.parse(heard?.since ?? o.shownAt);
+    if (heard) await p.nudge?.sent(o, base, { key: `search/${o.id}/${key}`, at,
+      until: new Date(since + (heard?.window ?? WINDOW_HOURS) * HOUR)
+        .toISOString() });
+  } else if (heard && !regulated) {
+    await p.nudge?.reminded(o, base,
+      Date.parse(heard.since) + heard.window * HOUR, at);
   }
 }
 

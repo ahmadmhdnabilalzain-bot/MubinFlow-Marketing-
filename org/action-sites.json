@@ -66,6 +66,7 @@
    "judge:picture-place"
   ],
   "tools/lib/read-back.mjs": ["client-message"],
+  "packages/worker-service/src/watch-seats.ts": ["client-message"],
   "tools/lib/client-flow-commands.mjs": [
    "client-message",
    "client-question",

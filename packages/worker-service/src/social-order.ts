@@ -1,3 +1,4 @@
+import { noteNudge, reminded } from "./silence-nudge";
 import { deliveredFault } from "./social-mix-delivered";
 import { makerGaveUp, teamChanges } from "./social-team-change";
 import { roundsOf } from "@payroll/engine/marketing";
@@ -62,16 +63,31 @@ async function busy(c: Ctx, a: ClientAct) {
     socialLine(line, slots(p)));
 }
 
-async function takeAct(c: Ctx, a: ClientAct) {
+/** The client's acts, oldest first: one still waiting keeps the later
+ * ones on its piece behind it. */
+async function takeActs(c: Ctx) {
+  const held = new Set<string>();
+  for (const a of await c.p.acts(c.client, c.order)) {
+    if (!held.has(a.piece) && !await takeAct(c, a)) held.add(a.piece);
+  }
+}
+
+/** Takes one act; false while it has to wait. */
+async function takeAct(c: Ctx, a: ClientAct): Promise<boolean> {
   if (a.kind === "script-approve" || a.kind === "script-edit") {
-    return await takeScriptAct(c, a) ? taken(c, a) : undefined;
+    return await takeScriptAct(c, a) && taken(c, a);
   }
   // a comment is read for what it teaches before anything is changed
   const read = a.kind === "comment"
     ? await noted(c, a, a.piece, a.text) : undefined;
   // a comment on a script still open revises it; it stays open
   const said = a.kind === "comment" ? await takeScriptComment(c, a) : null;
-  if (said !== null) return said ? taken(c, a) : undefined;
+  if (said !== null) return said && taken(c, a);
+  // said of a video not yet shown: it waits for the video, which alone
+  // can be changed
+  if (a.kind === "comment" && read?.changesPiece !== false
+    && c.rec.pieces.some((x) => x.id === a.piece && x.status === "held"
+      && x.scripting?.status === "approved")) return false;
   const p = c.rec.pieces.find((x) => x.id === a.piece
     && x.status === "waiting");
   if (!p) await busy(c, a);
@@ -96,7 +112,7 @@ async function takeAct(c: Ctx, a: ClientAct) {
         socialLine("revision-used"));
     }
   }
-  await taken(c, a);
+  return taken(c, a);
 }
 
 /** What the act did is kept before the act is marked as taken, so a
@@ -104,6 +120,7 @@ async function takeAct(c: Ctx, a: ClientAct) {
 async function taken(c: Ctx, a: ClientAct) {
   await save(c);
   await c.p.settle(c.client, c.order, a.id);
+  return true;
 }
 
 async function reviseOne(c: Ctx, p: PieceState) {
@@ -230,6 +247,13 @@ async function watchSilence(c: Ctx) {
     const heard = { ...p, shownAt: since };
     const v = silenceApproves(heard, c.regulated, c.at,
       held?.hours ?? "never");
+    const base = nudgeBase(c, p);
+    if (v && !await reminded(c.e, c.client, { base, now: c.at,
+      scope: `social/${c.order}`,
+      end: Date.parse(since) + v.window * 3_600_000 })) {
+      p.reminded = true;
+      continue;
+    }
     if (v && !await silenceMay(c, p)) continue;
     if (v) {
       const was = p.day;
@@ -245,10 +269,34 @@ async function watchSilence(c: Ctx) {
       p.reminded = true;
       if (month) {
         due.remind.push(p); due.since = since; due.hours = held?.hours;
-      } else await remindOne(c, p, since, held?.hours ?? null);
+      } else {
+        await remindOne(c, p, since, held?.hours ?? null);
+        await noteSocial(c, p, `${p.id}/reminder/${p.stage}`, since,
+          held?.hours);
+      }
+    } else if (held && !c.regulated) {
+      // reminded without a date, or before the window was chosen
+      await reminded(c.e, c.client, { base, now: c.at,
+        scope: `social/${c.order}`,
+        end: Date.parse(since) + held.hours * 3_600_000 });
     }
   }
   await monthSilence(c, due);
+  for (const p of due.remind) {
+    await noteSocial(c, p, "month/reminder", due.since, due.hours);
+  }
+}
+
+const nudgeBase = (c: Ctx, p: PieceState) =>
+  `social/${c.order}/${p.id}/${p.stage}/${roundsOf(p.revised)}`;
+
+/** The reminder counts the hours left, so they run from when it is read. */
+async function noteSocial(c: Ctx, p: PieceState, key: string,
+  since: string, hours: number | undefined) {
+  if (hours === undefined) return;
+  await noteNudge(c.e.records, c.client, nudgeBase(c, p), { at: c.at,
+    key: `social/${c.order}/${key}`, rel: true,
+    until: new Date(Date.parse(since) + hours * 3_600_000).toISOString() });
 }
 
 async function remindOne(c: Ctx, p: PieceState, since: string,
@@ -362,7 +410,7 @@ async function one(c: Ctx) {
   await checkMade(c, carry);
   await watchWindow(c);
   await showMonth(c);
-  for (const a of await c.p.acts(c.client, c.order)) await takeAct(c, a);
+  await takeActs(c);
   // a script nobody answered counts as approved at its deadline; a
   // video is made from its approved script, never before (4xa)
   await watchScripts(c);
@@ -382,7 +430,7 @@ async function oneByOne(c: Ctx, f: SocialFacts, was: boolean) {
   await releaseHeld(c, { carry: carryAndShow,
     change: async (p) => { await reviseOne(c, p); } });
   await checkMade(c);
-  for (const a of await c.p.acts(c.client, c.order)) await takeAct(c, a);
+  await takeActs(c);
   await makeScripted(c);
   await reviseDue(c);
   await makeNextPiece(c, f);

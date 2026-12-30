@@ -4,9 +4,9 @@ import {
   MARKETING_WATCH_RULES, marketingWatchAfter, type MarketingStore,
   type MarketingWatchAfter,
 } from "@payroll/marketing/marketing";
-import { seatCall } from "./support-draft";
 import { aloneOf, madeOf }
   from "../../../tools/lib/strict-answer.mjs";
+import { meteredWatch } from "./watch-seats";
 
 const WRITER = "You are the onboarding agent of a marketing agency for "
   + "businesses in the UAE. A manager ruled on a reply in the chat "
@@ -22,29 +22,30 @@ const AS_JSON = ' Answer with one JSON object only: {"ok": true or false,'
 
 /** The two seats over the metered command. */
 export function claudeWatchAfter(root: string, jobs: string,
-  call = seatCall): MarketingWatchAfter {
-  const base = { root, jobs, job: "INT-watch" };
+  call = meteredWatch(root, jobs)): MarketingWatchAfter {
   return {
     watch: async (input) => {
-      const r = await call({ ...base, role: "account-manager",
+      const text = await call({ kind: "read", client: input.client,
+        service: input.service, role: "account-manager",
         step: "intake-watch-after",
-        system: MARKETING_WATCH_RULES + AS_JSON, task: input });
-      const j = r.ok ? aloneOf(r.text) : null;
+        system: MARKETING_WATCH_RULES + AS_JSON,
+        task: JSON.stringify(input) });
+      const j = aloneOf(text);
       if (!j || typeof j["ok"] !== "boolean") {
-        throw new Error(r.ok ? "the watcher gave no reading" : r.message);
+        throw new Error("the watcher gave no reading");
       }
       return { ok: j["ok"], lost: j["lost"] === true,
         reason: String(j["reason"] ?? ""), words: String(j["words"] ?? "") };
     },
     write: async (i) => {
       // the chat's own agent writes; its manager, above, passes
-      const r = await call({ ...base, role: "client-onboarding",
+      // a failed call throws: no message, and it is tried again
+      const text = await call({ kind: "write", client: i.input.client,
+        service: i.input.service, role: "client-onboarding",
         step: "intake-watch-rewrite", system: WRITER,
-        task: { chat: i.input.turns, ruled: i.ruled, lang: i.lang,
-          refused: i.refused } });
-      // no answer is no message: a failed call is tried at the next tick
-      if (!r.ok) throw new Error(r.message);
-      const { en, ar } = madeOf(r.text) ?? {};
+        task: JSON.stringify({ chat: i.input.turns, ruled: i.ruled,
+          lang: i.lang, refused: i.refused }) });
+      const { en, ar } = madeOf(text) ?? {};
       return typeof en === "string" && typeof ar === "string"
         && en.trim() && /[\u0600-\u06FF]/.test(ar) ? { en, ar } : null;
     },

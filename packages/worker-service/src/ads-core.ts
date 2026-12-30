@@ -3,6 +3,7 @@
 // and the small helpers. The collections named here are the contract
 // with the units that read them (the daily run, the month's report, the
 // replies): `ads-order` holds the state, `ads-order-config` the record.
+import type { AdWords } from "./ads-words-gate";
 import type { ClaimProof } from "./ads-words-gate";
 import type { MarketingAdsForm } from "@payroll/contract";
 import { queueClientMessage } from "./client-messages";
@@ -47,6 +48,11 @@ export type CreativeState = { creative: AdsCreative; shownAt: string;
   moved?: true;
   /** The change asked for, until the new words are made. */
   note?: string;
+  /** The client's own words, given while a change waits: they stand
+   * whatever the writer sends back. */
+  own?: AdWords;
+  /** Why the client's own words were not taken; the preview says it. */
+  refused?: string;
   /** Its writer gives no answer: the clock that asks again. */
   quiet?: Quiet;
   /** The mail that told the client of this version; unset for one
@@ -114,8 +120,8 @@ export type AdsState = {
    * often without an answer, and the answer. */
   bids?: Record<string, { key: string; mark: string; tries: number;
     at?: string;
-    /** Since when the seat has given no answer, and how often. */
-    silent?: { since: string; n: number };
+    /** The seat's clock while it gives no answer. */
+    silent?: Quiet;
     said?: { aed: number; why: string } }>;
   held: Record<string, string[]>;
   /** When each step was passed; only steps passed while watched. */
@@ -158,9 +164,10 @@ export function replanned(s: AdsState, at: string) {
   delete s.done.build;
 }
 
-export const tell = (r: AdsRun, key: string, w: say.Words) =>
+export const tell = (r: AdsRun, key: string, w: say.Words,
+  kind = "stage") =>
   queueClientMessage(r.e, { client: r.client, key:
-    `ads/${r.order}/${key}`, kind: "stage", at: r.at, ...w });
+    `ads/${r.order}/${key}`, kind, at: r.at, ...w });
 
 /** The Gulf day (UTC+4) of an instant, and a day moved by whole days. */
 export const gulfDate = (iso: string) => new Date(Date.parse(iso)

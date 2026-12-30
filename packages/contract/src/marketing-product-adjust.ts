@@ -31,6 +31,8 @@ export const MarketingAdjustChat = z.strictObject({
     route: z.enum(["revision", "request-routing"]).default("revision"),
     reason: text(1, 200).optional() }).optional(),
   notice: text(1, 1200).optional(),
+  /** Times in a row the seat gave no answer; absent once it has. */
+  silences: z.number().int().min(1).optional(),
 });
 export type MarketingAdjustChat = z.infer<typeof MarketingAdjustChat>;
 
@@ -45,6 +47,8 @@ export const MarketingSceneChat = z.strictObject({
     // bound: id: the changed field keys and values
     changes: z.record(z.string().max(60), z.union([z.string().max(60),
       z.number().finite(), z.boolean()])) }).optional(),
+  /** Times in a row the seat gave no answer; absent once it has. */
+  silences: z.number().int().min(1).optional(),
 });
 export type MarketingSceneChat = z.infer<typeof MarketingSceneChat>;
 

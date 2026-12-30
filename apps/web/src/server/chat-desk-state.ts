@@ -44,6 +44,8 @@ export type Talk = { client: string; service: string; said: Msg[];
   lines: Line[]; version: number; fails: number; nextTry: number;
   /** When the team was told: the shared clock counts from here. */
   since?: number | undefined;
+  /** A silent or refusing seat: the shared quiet clock, no try. */
+  quiet?: { since: number; next: number } | undefined;
   lease: { owner: string; until: number } | null;
   run: { since: number; step: Step;
     /** The turn's last sign of life. */
