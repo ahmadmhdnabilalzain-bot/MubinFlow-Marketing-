@@ -2,19 +2,12 @@
 // a tools talk. The reviewer asked for changes; after the maker's
 // answer the same reviewer reads the result and says it is settled, or
 // what is still open. The words are the seat's own each time.
-<<<<<<< HEAD
 import { settledOf } from './strict-answer.mjs';
 import { liftSeat } from './talk-seats.mjs';
 import fs from 'node:fs';
 import { rowsFor } from './gen-loop-part.mjs';
-||||||| merged common ancestors
-import fs from 'node:fs';
 import { jsonOf } from './gen-loop-record.mjs';
 import { readAnswer } from './gen-loop-answer.mjs';
-=======
-import { jsonOf } from './gen-loop-record.mjs';
-import { readAnswer } from './gen-loop-answer.mjs';
->>>>>>> origin/claude/w-fourth-join
 import { LoopRefusal } from './gen-loop-config.mjs';
 import { answerOrFile, lastPoints, mendOrHold, quiet, readable }
   from './talk-quiet.mjs';

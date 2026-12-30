@@ -12,15 +12,9 @@ import { documentMark, standing, trailOf }
   from './approval-gate.mjs';
 import { movedUnderAsk, movedWhy } from './handed-print.mjs';
 import { writeAtomic } from './atomic-write.mjs';
-<<<<<<< HEAD
-import { bodyOf, declared, modelOf, readRecord, systemText, writeRecord,
+import { bodyOf, buildSystem, declared, modelOf, readRecord, writeRecord,
   writeReview } from '../media-review.mjs';
 import { findingsOf, FINDINGS_NOTE } from './may-lift.mjs';
-||||||| merged common ancestors
-import { reviewFile, systemText } from '../media-review.mjs';
-=======
-import { buildSystem, reviewFile } from '../media-review.mjs';
->>>>>>> origin/claude/w-fourth-join
 import { stampTalk } from './media-talk.mjs';
 import { docsDir, readOrder } from './card-record.mjs';
 import { openRows } from './held-rows.mjs';
@@ -46,16 +40,9 @@ import { spokeOf, wasRuled } from './talk-seats.mjs';
 import { goesOn } from './talk-state.mjs';
 import { markOf, uae } from './make-util.mjs';
 import { withUsage } from './usage.mjs';
-<<<<<<< HEAD
 import { directorSignOff } from './visual-flow-records.mjs';
 import { conceptOf } from './website-makers.mjs';
-||||||| merged common ancestors
-import { directorSignOff } from './visual-flow-make.mjs';
-import { conceptOf } from './website-makers.mjs';
-=======
-import { directorSignOff } from './visual-flow-make.mjs';
 import { JudgeBasisMissing, judgeBasis } from './judge-basis.mjs';
->>>>>>> origin/claude/w-fourth-join
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ['judge:picture-person', 'judge:picture-place'];
@@ -227,7 +214,7 @@ async function listedAgain(answer, order, step, ctx) {
       step: `${step}-review`, role: SIGNER, service: 'website',
       root: ctx.deps.jobsRoot, spend: order.spend }, () => ctx.deps.ask({
       channel: 'picture-judge', model: MODEL, step: 'review',
-      system: systemText(SIGNER, []), files: [],
+      system: buildSystem(SIGNER).text, files: [],
       task: `${ASK_AGAIN}\n\nYour review:\n${answer}` }));
     return declared(findingsOf(said.text)).length
       ? findingsOf(said.text) : null;

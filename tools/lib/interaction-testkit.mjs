@@ -53,16 +53,8 @@ export function scratch(t, extra = {}) {
 export function deps(answers = {}, held = false) {
   const calls = [];
   const all = { intent: () => ({ feel: 'measured', do: ['try a frame'] }),
-<<<<<<< HEAD
-    select: () => selectionOf(list), plan: () => planOf(),
-    review: () => ({ score: 95, adjustments: [], words: 'It holds up.' }),
-||||||| merged common ancestors
-    select: () => selectionOf(list), plan: () => planOf(),
-    review: () => ({ score: 95, adjustments: [] }),
-=======
     plan: () => planOf(),
-    review: () => ({ score: 95, adjustments: [] }),
->>>>>>> origin/claude/w-fourth-join
+    review: () => ({ score: 95, adjustments: [], words: 'It holds up.' }),
     adjust: () => planOf(), have: () => ({ confirmed: true,
       words: 'I have it and follow it.' }),
     rule: () => ({ stands: false, words: 'not good enough to build' }),

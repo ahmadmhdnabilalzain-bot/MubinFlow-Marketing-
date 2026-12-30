@@ -12,15 +12,7 @@ export const ORDER_CALL_SITES = [
     needle: 'orderAsk(c.opts.ask ?? claudeAsk, c.file)' },
   { file: 'tools/lib/hand-over.mjs', call: 'hand-over confirmation',
     needle: 'orderAsk(claudeAsk, file)' },
-<<<<<<< HEAD
-  { file: 'tools/lib/site-used.mjs', call: 'source use and its talk',
-    needle: 'orderAsk(claudeAsk, ctx.file)' },
-  { file: 'tools/lib/studies-choice.mjs', call: 'studies chosen',
-||||||| merged common ancestors
-  { file: 'tools/lib/studies-choice.mjs', call: 'studies chosen',
-=======
   { file: 'tools/lib/opening-look.mjs', call: 'opening moments',
->>>>>>> origin/claude/w-fourth-join
     needle: 'orderContext(ctx.order)' },
   { file: 'tools/lib/site-used.mjs', call: 'source use and its talk',
     needle: 'orderAsk(claudeAsk, ctx.file)' },

@@ -55,16 +55,8 @@ import { paidOnce } from './website-paid.mjs';
 import { isolateLatin } from './site-build/html.mjs';
 import { closedTrial } from './interaction-trial.mjs';
 import { openingFor, withPlanCost } from './interaction-build.mjs';
-<<<<<<< HEAD
-import { lookFor } from './studies-choice.mjs';
-import { handed, openingReceipt } from './opening-receipt.mjs';
-||||||| merged common ancestors
-import { lookFor } from './studies-choice.mjs';
-import { openingReceipt } from './opening-receipt.mjs';
-=======
 import { momentsFor } from './opening-look.mjs';
-import { openingReceipt } from './opening-receipt.mjs';
->>>>>>> origin/claude/w-fourth-join
+import { handed, openingReceipt } from './opening-receipt.mjs';
 import { momentsCheck } from './moments-check.mjs';
 import { SONNET }
   from './claude-pair.mjs';

@@ -12,17 +12,8 @@ export function scriptedAsk(answer) {
     stepKind: step === 'review' ? 'review' : 'make', askStep: step,
     estimateUsd: 0 }, async (k) => {
     // what a seat would have been sent: the door's rules and passages
-<<<<<<< HEAD
-    const sent = `${withKnowledge(system, k)}\n${withPassages(task, k)}`;
-    return { text: `${answer({ task, step, sent })}${barSaid(sent)}`,
-      costUsd: 0, model,
-||||||| merged common ancestors
-    const sent = `${withKnowledge(system, k)}\n${withPassages(task, k)}`;
-    return { text: answer({ task, step, sent }), costUsd: 0, model,
-=======
     const sent = `${withKnowledge(system, k)}\n${task}`;
     return { text: answer({ task, step, sent }), costUsd: 0, model,
->>>>>>> origin/claude/w-fourth-join
       units: claudeUnits({ input_tokens: 0, output_tokens: 0 }) };
   });
 }

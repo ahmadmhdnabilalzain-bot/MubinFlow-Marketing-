@@ -6,16 +6,8 @@
 // and no Opus. Every call logs expected and actual cost; nothing is
 // capped (4ui), an overrun is flagged.
 import 'tsx';
-<<<<<<< HEAD
 import { runClaude } from "./lib/claude-run.mjs";
-import { withKnowledge, withPassages } from "./lib/model-door.mjs";
-||||||| merged common ancestors
-import { spawnClaude } from "./lib/claude-spawn.mjs";
-import { withKnowledge, withPassages } from "./lib/model-door.mjs";
-=======
-import { spawnClaude } from "./lib/claude-spawn.mjs";
 import { withKnowledge } from "./lib/model-door.mjs";
->>>>>>> origin/claude/w-fourth-join
 import { gatedCommand, withUsage } from "./lib/usage.mjs";
 import { modelOfAgent }
   from './lib/seat-model.mjs';

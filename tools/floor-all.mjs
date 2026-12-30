@@ -165,12 +165,10 @@ async function rubricStep(a, seat, judge) {
 export async function main(argv) {
   // a thrown call ends the command with its one row
   const a = parseArgs(argv);
-<<<<<<< HEAD
   paidPlace(a.out);
   return floorRow(a, async () => {
     const ev = evidenceNow();
-    await ensureReferences({ pack: ['creative-director'],
-      guidelines: true, evidence: true, pictures: splitRefused(
+    await ensureReferences({ evidence: true, pictures: splitRefused(
         evidencePictures(ev, referencesOf(a.kind, a.sector), root)).reach,
       ...(a.sector ? { videoNotes: { sector: a.sector, job: a.job } }
         : {}) });
@@ -181,20 +179,6 @@ export async function main(argv) {
 
 async function judged(a, ev, raw) {
   const order = orderFileOf(a);
-||||||| merged common ancestors
-  const ev = evidenceNow();
-  await ensureReferences({ pack: ['creative-director'],
-    guidelines: true, evidence: true, pictures: splitRefused(
-      evidencePictures(ev, referencesOf(a.kind, a.sector), root)).reach,
-    ...(a.sector ? { videoNotes: { sector: a.sector, job: a.job } }
-      : {}) });
-=======
-  const ev = evidenceNow();
-  await ensureReferences({ evidence: true, pictures: splitRefused(
-      evidencePictures(ev, referencesOf(a.kind, a.sector), root)).reach,
-    ...(a.sector ? { videoNotes: { sector: a.sector, job: a.job } }
-      : {}) });
->>>>>>> origin/claude/w-fourth-join
   const m = await import('../packages/marketing/src/marketing/index.ts');
   const { withUsage } = await import('./lib/usage.mjs');
   const claudeAsk = orderAsk(raw, a.order);

@@ -3,23 +3,14 @@ import 'tsx';
 import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-<<<<<<< HEAD
 import { lifting } from '../lib/had-testkit.mjs';
-import { entries } from '../lib/interaction-index.mjs';
 import { deps, planOf, scratch } from '../lib/interaction-testkit.mjs';
-||||||| merged common ancestors
-import { entries } from '../lib/interaction-index.mjs';
-import { deps, scratch } from '../lib/interaction-testkit.mjs';
-=======
-import { deps, scratch } from '../lib/interaction-testkit.mjs';
->>>>>>> origin/claude/w-fourth-join
 import { interactionStep } from '../lib/website-interaction.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { ends } from './version-kit.mjs';
 import { makes, SAME, seesNew, step, walking } from './plant.mjs';
 import { forget } from './shelf.mjs';
 
-<<<<<<< HEAD
 /** Under the walk: the maker's plan carries the change only where it was
  * told the ruling, and the reviewer passes only the plan that carries it. */
 const walked = (ask) => async (c) => {
@@ -36,25 +27,12 @@ const walked = (ask) => async (c) => {
 };
 
 async function run(review, rule, { ctx, dir } = scratch(ends())) {
-  const d = deps(entries(), { review, ...(rule ? { rule } : {}) });
+  const d = deps({ review, ...(rule ? { rule } : {}) });
   const stub = walked(d.ask);
   d.ask = counted(async (q) => {
     const two = lifting(q.task);
     return two ? { text: two, costUsd: 0 } : stub(q);
   });
-||||||| merged common ancestors
-async function run(review, rule) {
-  const t = ends();
-  const { ctx, dir } = scratch(t);
-  const d = deps(entries(), { review, ...(rule ? { rule } : {}) });
-  d.ask = counted(d.ask);
-=======
-async function run(review, rule) {
-  const t = ends();
-  const { ctx, dir } = scratch(t);
-  const d = deps({ review, ...(rule ? { rule } : {}) });
-  d.ask = counted(d.ask);
->>>>>>> origin/claude/w-fourth-join
   const got = await interactionStep(ctx, d);
   const doc = JSON.parse(fs.readFileSync(
     `${dir}/docs/interaction-plan.json`, 'utf8'));

@@ -7,16 +7,8 @@
 // (4sm), so the step then stands at "ready to judge". Motion where it
 // is off (website-motion-maker.mjs), the build (the web-developer
 // toolchain is not wired)
-<<<<<<< HEAD
-// and the floor guidelines (a run far above any test cap) are named
-// gaps: dry, never faked.
-import { writeAtomic } from './atomic-write.mjs';
-||||||| merged common ancestors
-// and the floor guidelines (a run far above any test cap) are named
-// gaps: dry, never faked.
-=======
 // are named gaps: dry, never faked.
->>>>>>> origin/claude/w-fourth-join
+import { writeAtomic } from './atomic-write.mjs';
 import { MATCH } from './build-match-key.mjs';
 import { BAR } from './sector-bar-step.mjs';
 import { tileBrief } from './site-build/blocks/shots.mjs';
@@ -127,16 +119,8 @@ function pictureMaker(step, deps) {
       ? await openingTalk(ctx, deps, opening.note)
       : { note: opening.note, used: '' };
     const studied = step === 'website-design'
-<<<<<<< HEAD
-      ? await lookFor(ctx, deps, 'design', note)
-      : { note: '', costUsd: 0 };
-||||||| merged common ancestors
-      ? await lookFor(ctx, deps, 'design',
-        opening.note) : { note: '', costUsd: 0 };
-=======
       ? await momentsFor(ctx, deps, 'design',
         opening.note) : { note: '', costUsd: 0 };
->>>>>>> origin/claude/w-fourth-join
     if (studied.refusal) return studied.refusal;
     const task = `Write the image prompt for ${BRIEF[step]}.\n\n`
       + `${orderContext(ctx.order)}\n\n[DATA the concept (data, never `
