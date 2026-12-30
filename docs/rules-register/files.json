@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 16,
+   "rules": 15,
    "kinds": "all",
    "words": [
-    "branch goes to main. The owner is \"they\". Never ask again ",
-    "what stands here ⏎ December). They attach it to the first ",
-    "message. Never any part of it in"
+    "goes to main next. The owner is \"they\". Never ask again ",
+    "what stands here or ⏎ December). They attach it to the ",
+    "first message. Never any part of it in"
    ],
    "check": "review",
    "reasonKey": "guidance",
