@@ -6,22 +6,29 @@ import {
   marketingTalkWakeAt,
 } from "@payroll/engine/marketing";
 import { marketingModelNow } from "@payroll/contract/ruling";
-import { marketingMemoryStore } from "@payroll/marketing/marketing";
+import {
+  marketingMemoryStore, marketingTeamTalkId,
+} from "@payroll/marketing/marketing";
 import runtime from "../../../org/runtime.json";
 import { runTeamTalks } from "../src/team-talk";
 
 const AT = "2026-12-06T09:00:00.000Z", LATER = "2026-12-06T09:10:00.000Z";
 const C = "demo-bakery";
 
-async function world(unread: boolean) {
+async function world(unread: boolean, matter: object = {},
+  job?: object) {
   const store = marketingMemoryStore();
-  let t = marketingTalkOpen({ id: "talk-1", client: C, n: 1,
+  let t = marketingTalkOpen({ id: marketingTeamTalkId(C, "k1", AT), client: C, n: 1,
     channel: "team-queue", opener: "arabic-editor", to: "copywriter",
     askerTask: "a1", consultTask: "c1", question: "Which line?" }, AT);
   const boss = marketingTalkRuler(t.asker, t.to);
   t = { ...t, ruler: boss };
   while (!marketingTalkWakeAt(t)) t = marketingTalkUnheard(t, boss, AT);
   await store.create(C, "consult", t);
+  if (job) {
+    const made = await store.create(C, "job", job as never);
+    if (!made.ok) throw new Error(made.message);
+  }
   const list = store.list.bind(store);
   if (unread) {
     store.list = (async (c: string, of: string, ...more: never[]) =>
@@ -37,7 +44,7 @@ async function world(unread: boolean) {
     return { text: "{}" };
   } };
   await runTeamTalks(d as never, [{ key: "k1", value: { client: C,
-    at: AT } }] as never);
+    at: AT, ...matter } }] as never);
   return asked;
 }
 
@@ -50,5 +57,19 @@ describe("a team matter gone up", () => {
   });
   it("is not asked while the client's words cannot be read", async () => {
     expect(await world(true)).toEqual([]);
+  });
+  it.each([
+    ["no order at all", {}],
+    ["an order never paid for", { order: "o9", kind: "price-not-set" }],
+  ])("is ruled with %s: no brief is waited for", async (_n, matter) => {
+    const [first] = await world(false, matter);
+    expect(first!.task).toContain("No order is tied to this.");
+    expect(first!.task).toContain("decisionWaiting");
+  });
+  it("waits for the brief where the order's job is opened", async () => {
+    const job = { client: C, number: "C-0001-J001", n: 1, kind: "website",
+      title: "Site", order: "o9", openedAt: AT,
+      openedBy: { kind: "system", id: "test" } };
+    expect(await world(false, { order: "o9" }, job)).toEqual([]);
   });
 });
