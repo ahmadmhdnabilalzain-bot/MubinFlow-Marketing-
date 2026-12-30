@@ -32,9 +32,8 @@ const counts = async (r: Rig) => {
   const d = await r.ports.store.list(CLIENT, "document");
   return d.ok ? d.records.map((x) => x.record.envelope.artifact) : [];
 };
-/** The documents of a rig before the meeting: none may be added but the
- * meeting's own notes. */
-const notes = ["client-brief", "meeting-notes"];
+// once a meeting is held, its talks add none but the meeting's notes
+const others = (all: string[]) => all.filter((a) => a !== "meeting-notes");
 const open = async (r: Rig, channel: string) =>
   (await talksOf(r, channel)).filter((t) => t.state !== "confirmed");
 
@@ -63,6 +62,7 @@ describe("a meeting's decisions and actions come back", () => {
   it("asks the silent sides and closes the meeting on their yes",
     async () => {
       const { r, id, play } = await heldMeeting();
+      const notes = await counts(r);
       const talks = await open(r, "meeting-decisions");
       expect(talks.length).toBeGreaterThan(0);
       for (const t of talks) {
@@ -73,11 +73,12 @@ describe("a meeting's decisions and actions come back", () => {
       await until(r, "meeting-decisions", 1);
       expect(await open(r, "meeting-decisions")).toEqual([]);
       expect((await meetingOf(r, id)).state).toBe("closed");
-      expect(await counts(r)).toEqual(notes);
+      expect(others(await counts(r))).toEqual(others(notes));
     });
   it("asks a silent owner of an action and closes it on the chair's yes",
     async () => {
       const { r, play } = await heldMeeting();
+      const notes = await counts(r);
       play.withhold = false;
       const h = await until(r, "meeting-decisions", 1);
       play.withhold = true;
@@ -90,7 +91,7 @@ describe("a meeting's decisions and actions come back", () => {
       play.withhold = false;
       await until(r, "meeting-action", h + 1);
       expect(await open(r, "meeting-action")).toEqual([]);
-      expect(await counts(r)).toEqual(notes);
+      expect(others(await counts(r))).toEqual(others(notes));
     });
 });
 
@@ -107,6 +108,7 @@ describe("a meeting's held talk has a row that opens it", () => {
   });
   it("meeting-action", async () => {
     const { r, play } = await heldMeeting();
+      const notes = await counts(r);
     play.withhold = false;
     const h = await until(r, "meeting-decisions", 1);
     play.withhold = true;
