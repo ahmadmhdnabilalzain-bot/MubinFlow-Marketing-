@@ -10,6 +10,7 @@ import { recordProblems } from '../lib/gen-loop-record.mjs';
 import { config, fakeModel } from '../lib/gen-loop-testkit.mjs';
 import { pictureJob } from '../lib/judge-probe-job.mjs';
 import { ruled } from '../lib/had-testkit.mjs';
+import { releaseHeld } from '../lib/talk-release.mjs';
 import { SAME, step } from './plant.mjs';
 
 const judged = (c) => c.task.includes('--- the made thing ---');
@@ -31,6 +32,18 @@ async function run(confirm, proceed, folder) {
   return { made: await made };
 }
 
+/** The returned walk: a person's release buys the next take, and its
+ * maker is read at the seat. */
+async function released(dir) {
+  if (!['whole', 'two'].includes(process.env.TALK_PLANT)) return;
+  const rows = JSON.parse(fs.readFileSync(path.join(dir, 'held.json'),
+    'utf8'));
+  for (const r of rows.filter((x) => x.kind === 'held')) {
+    releaseHeld(dir, 'Make it again.', 'person', r.matter);
+  }
+  await run(verdict(false), true, dir).catch(() => {});
+}
+
 export default async function probe() {
   const lost = () => { throw new Error('the judge run failed'); };
   // a judge whose call breaks has not answered: held, nothing delivered
@@ -38,7 +51,10 @@ export default async function probe() {
   const good = await run(verdict(true), true);
   const kept = fs.mkdtempSync(path.join(os.tmpdir(), 'judge-talk-'));
   const never = await step(() => run(verdict(false), true, kept), undefined,
-    SAME);
+    SAME).catch(async (e) => {
+    await released(kept);
+    throw e;
+  });
   const { record } = good.made;
   const open = { ...record, talks: record.talks.map((t) =>
     ({ ...t, state: 'answered' })) };
