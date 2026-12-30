@@ -110,7 +110,7 @@ export async function lockedOut(h: ProdHost, client: string) {
     `${client}/launch-lock`, { client, kind: "launch-lock",
       at: h.time.iso(), reasons: ["a paid order waits: client work is "
         + "locked until the owner opens it (4cg)"] });
-  await tellClient(h, client, `lock/${client}`);
+  await tellClient(h, client, "stopped-lock", `lock/${client}`);
 }
 
 /** The kinds of work a client sits waiting for. */

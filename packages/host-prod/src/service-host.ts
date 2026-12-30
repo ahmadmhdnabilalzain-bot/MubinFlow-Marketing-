@@ -5,7 +5,7 @@
 import type { FilmCheck } from "@payroll/marketing-worker-service";
 import { profileCheck } from "./check";
 import {
-  marketingBilling, marketingMeter, marketingOrchestrator, marketingPlan,
+  marketingBilling, marketingMeter, marketingOrchestrator,
 } from "@payroll/marketing/marketing";
 import {
   figuresJobs, spendGates, unjoinedJobs, type JobPorts, type ServiceHost,
@@ -48,12 +48,11 @@ export function serviceHost(h: ProdHost, site = h.launch):
     talksOnly });
   const billing = marketingBilling(h.ports, h.capabilities.billing,
     h.operator.read);
-  const plan = marketingPlan(h.ports, billing, h.capabilities.billing);
   return {
     ports: h.ports, run: h.capabilities.run,
     filmCheck: filmCheckOf(h),
     payHeld: async (client) => {
-      const r = await plan.payHeld(h.capabilities.billing, client);
+      const r = await billing.payHeld({ client });
       if (!r.ok) throw new Error(r.message);
       return r.paid;
     },

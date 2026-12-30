@@ -181,7 +181,7 @@ async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
   try {
     await clientWrote(r, rec.paidAt);
     await budgetCheck(r);
-  } catch (x) { return failed(r, x); }
+  } catch (x) { return failed(r, x, running); }
   if (running && !s.late?.length) {
     if (JSON.stringify(s) !== before) await e.records.put(COLL, key, s);
     return { job, slot: "running", state: "done" };
