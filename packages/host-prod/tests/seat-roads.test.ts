@@ -12,7 +12,8 @@ import {
   doorSession, modelSorter, newStats, runnerIntakeLooker,
   runnerIntakeWatch, sdkAsk,
 } from "@payroll/marketing-runner";
-import { claudeSeatDrafter } from "@payroll/marketing-worker-service";
+import { claudeSeatDrafter, claudeWatchAfter }
+  from "@payroll/marketing-worker-service";
 import { marketingFixture, marketingGateActions }
   from "@payroll/marketing/marketing";
 import { marketingTalkOpen, marketingTalkUnheard, marketingTalkWakeAt }
@@ -98,6 +99,10 @@ const cfg = () => ({ root: ROOT, session, limits: { maxTurns: 4,
 
 const POST = "6c0b5c58-0a1d-4c1e-8f3a-222222222222";
 const ACT = "7d0b5c58-0a1d-4c1e-8f3a-333333333333";
+
+const WATCHED = { client: "walk-client", service: "website", turns: [],
+  reply: "Hello.", brief: {}, deliverables: [], figures: [], ready: false,
+  again: false, sold: [], ruled: "Say no price is set." };
 
 /** Each walked road, by its id in the list. */
 const WALKS: Record<string, () => Promise<void>> = {
@@ -191,6 +196,19 @@ const WALKS: Record<string, () => Promise<void>> = {
     await gateTalksStep(h).run().catch(() => undefined);
     await h.close();
     expect(ran).toBeGreaterThan(before);
+  },
+  "watch-after watcher": async () => {
+    const before = asked();
+    await claudeWatchAfter(ROOT, path.join(box, "jobs"))
+      .watch(WATCHED as never).catch(() => undefined);
+    expect(asked()).toBeGreaterThan(before);
+  },
+  "watch-after rewrite": async () => {
+    const before = asked();
+    await claudeWatchAfter(ROOT, path.join(box, "jobs")).write({
+      input: WATCHED as never, ruled: "Say no price is set.", lang: "en",
+      refused: [] }).catch(() => undefined);
+    expect(asked()).toBeGreaterThan(before);
   },
   "intake file reader": async () => {
     const before = sdk.calls.length;
