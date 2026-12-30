@@ -31713,6 +31713,20 @@
    ]
   },
   {
+   "id": "org/kept-by-owner.json:4",
+   "file": "org/kept-by-owner.json",
+   "line": 4,
+   "words": [
+    "\"What the owner said is never deleted (25 December ",
+    "2026).\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/kept-by-owner.test.mjs"
+   ]
+  },
+  {
    "id": "org/knowledge-map.json:956",
    "file": "org/knowledge-map.json",
    "line": 956,
@@ -31742,12 +31756,12 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3479",
+   "id": "org/knowledge-map.json:3355",
    "file": "org/knowledge-map.json",
-   "line": 3479,
+   "line": 3355,
    "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
+    "\"why\": \"files the owner said are never deleted, not ",
+    "guidance\""
    ],
    "kinds": "all",
    "check": "code",
@@ -31790,6 +31804,21 @@
    "id": "org/knowledge-map.json:3491",
    "file": "org/knowledge-map.json",
    "line": 3491,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-map.json:3495",
+   "file": "org/knowledge-map.json",
+   "line": 3495,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -36716,8 +36745,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/sector-bar-studies.test.mjs",
-    "tools/site-study-pass.test.mjs"
+    "tools/kept-by-owner.test.mjs",
+    "tools/sector-bar-studies.test.mjs"
    ]
   },
   {
@@ -37109,8 +37138,8 @@
    "file": "org/ui-bans-fixtures.json",
    "line": 48,
    "words": [
-    "\"reason\": \"worker study of motion, email and visual ",
-    "checks; never shipped\""
+    "\"reason\": \"capability study of page transitions; never ",
+    "shipped\""
    ],
    "kinds": "all",
    "check": "review",
@@ -37125,7 +37154,7 @@
    "file": "org/ui-bans-fixtures.json",
    "line": 53,
    "words": [
-    "\"reason\": \"capability study of page transitions; never ",
+    "\"reason\": \"capability study of DOM and WebGL; never ",
     "shipped\""
    ],
    "kinds": "all",
@@ -37141,8 +37170,8 @@
    "file": "org/ui-bans-fixtures.json",
    "line": 58,
    "words": [
-    "\"reason\": \"capability study of DOM and WebGL; never ",
-    "shipped\""
+    "\"reason\": \"capability study of accessibility techniques; ",
+    "never shipped\""
    ],
    "kinds": "all",
    "check": "review",
@@ -37157,8 +37186,8 @@
    "file": "org/ui-bans-fixtures.json",
    "line": 63,
    "words": [
-    "\"reason\": \"capability study of accessibility techniques; ",
-    "never shipped\""
+    "\"reason\": \"capability study of physics motion; never ",
+    "shipped\""
    ],
    "kinds": "all",
    "check": "review",
@@ -37173,7 +37202,7 @@
    "file": "org/ui-bans-fixtures.json",
    "line": 68,
    "words": [
-    "\"reason\": \"capability study of physics motion; never ",
+    "\"reason\": \"capability study of camera moves; never ",
     "shipped\""
    ],
    "kinds": "all",
@@ -37189,7 +37218,7 @@
    "file": "org/ui-bans-fixtures.json",
    "line": 73,
    "words": [
-    "\"reason\": \"capability study of camera moves; never ",
+    "\"reason\": \"worker study of brand pictures and pages; never ",
     "shipped\""
    ],
    "kinds": "all",
@@ -37205,8 +37234,7 @@
    "file": "org/ui-bans-fixtures.json",
    "line": 78,
    "words": [
-    "\"reason\": \"worker study of brand pictures and pages; never ",
-    "shipped\""
+    "\"reason\": \"capability study of GPU compute; never shipped\""
    ],
    "kinds": "all",
    "check": "review",
@@ -37221,7 +37249,8 @@
    "file": "org/ui-bans-fixtures.json",
    "line": 83,
    "words": [
-    "\"reason\": \"capability study of GPU compute; never shipped\""
+    "\"reason\": \"capability study of scroll sequences; never ",
+    "shipped\""
    ],
    "kinds": "all",
    "check": "review",
@@ -37232,12 +37261,11 @@
    ]
   },
   {
-   "id": "org/ui-bans-fixtures.json:88",
+   "id": "org/ui-bans-fixtures.json:93",
    "file": "org/ui-bans-fixtures.json",
-   "line": 88,
+   "line": 93,
    "words": [
-    "\"reason\": \"capability study of scroll sequences; never ",
-    "shipped\""
+    "\"reason\": \"worker gap study of shaders; never shipped\""
    ],
    "kinds": "all",
    "check": "review",
@@ -37252,7 +37280,8 @@
    "file": "org/ui-bans-fixtures.json",
    "line": 98,
    "words": [
-    "\"reason\": \"worker gap study of shaders; never shipped\""
+    "\"reason\": \"capability study of smart-product patterns; ",
+    "never shipped\""
    ],
    "kinds": "all",
    "check": "review",
@@ -37267,8 +37296,8 @@
    "file": "org/ui-bans-fixtures.json",
    "line": 103,
    "words": [
-    "\"reason\": \"capability study of smart-product patterns; ",
-    "never shipped\""
+    "\"reason\": \"capability study of Blender output; never ",
+    "shipped\""
    ],
    "kinds": "all",
    "check": "review",
@@ -37283,7 +37312,7 @@
    "file": "org/ui-bans-fixtures.json",
    "line": 108,
    "words": [
-    "\"reason\": \"capability study of Blender output; never ",
+    "\"reason\": \"capability study of depth effects; never ",
     "shipped\""
    ],
    "kinds": "all",
@@ -37299,7 +37328,7 @@
    "file": "org/ui-bans-fixtures.json",
    "line": 113,
    "words": [
-    "\"reason\": \"capability study of depth effects; never ",
+    "\"reason\": \"capability study of performance budgets; never ",
     "shipped\""
    ],
    "kinds": "all",
@@ -37315,8 +37344,8 @@
    "file": "org/ui-bans-fixtures.json",
    "line": 118,
    "words": [
-    "\"reason\": \"capability study of performance budgets; never ",
-    "shipped\""
+    "\"reason\": \"worker study of domain connection screens; ",
+    "never shipped\""
    ],
    "kinds": "all",
    "check": "review",
@@ -37331,8 +37360,7 @@
    "file": "org/ui-bans-fixtures.json",
    "line": 123,
    "words": [
-    "\"reason\": \"worker study of domain connection screens; ",
-    "never shipped\""
+    "\"reason\": \"worker gap study of 3D props; never shipped\""
    ],
    "kinds": "all",
    "check": "review",
@@ -37347,21 +37375,6 @@
    "file": "org/ui-bans-fixtures.json",
    "line": 128,
    "words": [
-    "\"reason\": \"worker gap study of 3D props; never shipped\""
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/ui-bans-fixtures.json:133",
-   "file": "org/ui-bans-fixtures.json",
-   "line": 133,
-   "words": [
     "\"reason\": \"worker study of the editor; never shipped\""
    ],
    "kinds": "all",
@@ -37373,9 +37386,9 @@
    ]
   },
   {
-   "id": "org/ui-bans-fixtures.json:143",
+   "id": "org/ui-bans-fixtures.json:138",
    "file": "org/ui-bans-fixtures.json",
-   "line": 143,
+   "line": 138,
    "words": [
     "\"reason\": \"worker study of the adjust guide; never ",
     "shipped\""
@@ -37389,9 +37402,9 @@
    ]
   },
   {
-   "id": "org/ui-bans-fixtures.json:153",
+   "id": "org/ui-bans-fixtures.json:148",
    "file": "org/ui-bans-fixtures.json",
-   "line": 153,
+   "line": 148,
    "words": [
     "\"reason\": \"rival site captures and proof pages, never ",
     "client output\""
@@ -37405,9 +37418,9 @@
    ]
   },
   {
-   "id": "org/ui-bans-fixtures.json:158",
+   "id": "org/ui-bans-fixtures.json:153",
    "file": "org/ui-bans-fixtures.json",
-   "line": 158,
+   "line": 153,
    "words": [
     "\"reason\": \"proof pages of the web blocks: a study, never ",
     "client output\""

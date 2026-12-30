@@ -5,6 +5,8 @@
 # Before: 45253 files, 1951667162 bytes.
 # Listed: 9658 files, 1024352773 bytes.
 # After (if all go): 35595 files, 927314389 bytes.
+# Since: 6 docs/pool-report files taken off (a generator writes them, a
+# test reads them); 12 lifts added at the end. Totals above are before.
 # Script files in the list: 416 (1 test files), 67665 lines.
 # From the lists of 26 December: 8333. Found today: 1325.
 # Spend: new finds keep every usage file. The 26 December ones are summed
@@ -730,13 +732,6 @@ docs/plan/social-order-path.md | plan of finished or dropped work | path,name,fo
 docs/plan/parity/seo-checks.md | plan of finished or dropped work | path,name,folder in code, tests, data, kept papers | 5686 | 99d42ce46c60fee2
 docs/plan/parity/social-static.md | plan of finished or dropped work | path,name,folder in code, tests, data, kept papers | 9368 | 5b4a64907a3033a4
 
-## docs/pool-report (6)
-docs/pool-report/logo-and-identity.md | old report or draft | path,name,folder in code, tests, data, kept papers | 4537 | 31132cee11766858
-docs/pool-report/pictures-and-video.md | old report or draft | path,name,folder in code, tests, data, kept papers | 4548 | b1f0f8e0db7bdb72
-docs/pool-report/seo-geo.md | old report or draft | path,name,folder in code, tests, data, kept papers | 4907 | 3f8e1154814b6f37
-docs/pool-report/social-campaigns.md | old report or draft | path,name,folder in code, tests, data, kept papers | 4786 | c5dba562a85ea137
-docs/pool-report/social-content.md | old report or draft | path,name,folder in code, tests, data, kept papers | 4840 | 37653ce392bafc22
-docs/pool-report/website.md | old report or draft | path,name,folder in code, tests, data, kept papers | 4546 | dab271a4303fdb5f
 
 ## docs/proof (12)
 docs/proof/limits-tools-2026-12-22.txt | docs/proof files only documents named go | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 1106 | dff34459c07d7b1c
