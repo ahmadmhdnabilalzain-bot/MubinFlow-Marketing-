@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-30T08:06Z (lead). The owner, 07:35Z: "You are the lead ...
+Updated: 2026-12-30T08:55Z (lead). The owner, 07:35Z: "You are the lead ...
 and carry on" (LEDGER 5el). Step 2 is being finished now.
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, `claude/adoring-rubin-ijyjx6`. It
@@ -29,6 +29,28 @@ or in the files below.
 9. The owner, 30 December 07:50Z (LEDGER 5em): open as many sub-sessions as
    needed, finish all five tasks today, archive the finished ones. 29 were
    archived at 07:58Z, every head checked on GitHub.
+
+## NOW, 30 DECEMBER, 08:55Z
+
+- Briefs of today: `docs/briefs/day-30/`. Every worker is a sub-session of
+  this one; its branch is named in its brief. Session ids: list_sessions.
+- Step 2: the proof found ONE fault, mended here (0118aebfb0): a film whose
+  seat is silent was held for good after three asks
+  (`docs/verification/step2-proof/film-silence-mend.txt`). THE VERSION FOR
+  MAIN IS NOW THIS BRANCH'S HEAD, no longer Z2. Green on Z2: website rigs
+  12 of 14, forty days 5 of 5, talk table 60 kinds, 23 agents, ads silent
+  seats, 4,350 source tests. Running: judge silent (none, page), logo,
+  known host, search, social table again on the mend (branches
+  `claude/w-z2-proof-a` to `-d`).
+- Next for step 2: worker B's list of other counters of silence; mends;
+  then the pull request, its whole check, the merge, the proof on main.
+- Task 3: the newer orders and step 2 are joined on
+  `claude/w-fourth-joined`; six area branches `claude/w-fourth-1` to `-6`
+  are joined into it by the lead. Not green yet. Then `w-late-parts`,
+  `w-host-guide-pdf`, reviews, proof, pull request. To mend there: a client
+  is not told when a held post's date passes.
+- Task 4: `claude/w-every-task-2`. Task 5: `claude/w-clean-files` (list),
+  `claude/w-clean-code` (unused code); nothing deleted yet.
 
 ## THE FIVE TASKS, IN THEIR ORDER
 
