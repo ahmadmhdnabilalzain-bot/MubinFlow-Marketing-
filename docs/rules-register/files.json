@@ -23014,8 +23014,9 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "// provider's balance must hold. ⏎ /** What each ",
-    "provider's balance must hold: advice, never an order to"
+    "// Charges and invoices, top-ups, and what each provider's ",
+    "balance must ⏎ /** What each provider's balance must hold: ",
+    "advice, never an order to"
    ],
    "check": "code",
    "evidence": [
@@ -26389,7 +26390,7 @@
   },
   {
    "id": "packages/engine/src/marketing/silence.ts",
-   "rules": 7,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "// never approved by silence: the agency's recommendation, ",
@@ -86466,7 +86467,7 @@
    "words": [
     "2. Never exceed the approved monthly budget or daily cap. ",
     "A daily ⏎ than once in 7 days, never above the plan total ",
-    "[judgment]. Inside"
+    "[judgment]. The"
    ],
    "check": "review",
    "reasonKey": "guidance",

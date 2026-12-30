@@ -87,7 +87,7 @@ Account Manager is recorded in the decision log.
 ## Blending: the three rules [judgment]
 
 1. One calendar. Whatever the inside method, the client sees one set
-   of dates on the plan screen and one status report.
+   of dates on its calendar and one status report.
 2. One definition of done. The same gate for a sprint item and a
    stage-gate deliverable.
 3. One change route. Iteration changes the order of work inside the
