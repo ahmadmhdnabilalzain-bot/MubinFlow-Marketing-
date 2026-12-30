@@ -25,16 +25,7 @@ const unit = z.number().min(0).max(1);
  * `transcriptThresholds.fail` is the share of words, 0 to 1, that may
  * differ from the script before an unsure transcript counts as a failed
  * one; a transcript passes only when it is the script word for word. */
-/** A record written while there was a study fee still reads; the fee
- * is dropped (LEDGER 5dq). */
-const dropFee = (v: unknown) => {
-  if (!v || typeof v !== "object" || !("studyFee" in v)) return v;
-  const { studyFee: _gone, ...rest } = v as Record<string, unknown>;
-  return rest;
-};
-
-export const MarketingOperatorSettings = z.preprocess(dropFee,
-  z.strictObject({
+export const MarketingOperatorSettings = z.strictObject({
   attemptsPerStep: z.number().int().min(1).default(2),
   pieceCeilingFactor: z.number().int().min(1).default(2),
   masterKeptDays: z.number().int().min(1).default(30),
@@ -46,7 +37,7 @@ export const MarketingOperatorSettings = z.preprocess(dropFee,
   minViewerConfidence: unit,
   transcriptThresholds: z.strictObject({ fail: unit }),
   operatorClient: MarketingClientId,
-}));
+});
 export type MarketingOperatorSettings =
   z.infer<typeof MarketingOperatorSettings>;
 

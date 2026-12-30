@@ -106,17 +106,7 @@ const SignupOrderBase = z.strictObject({
     at: Timestamp })),
   createdAt: Timestamp,
 });
-/** The credit of the study fee that once was (LEDGER 5dq): a record
- * that holds it still reads, without it. */
-const dropOld = (v: unknown) => {
-  const read = dropVat(v);
-  if (!read || typeof read !== "object") return read;
-  const { creditFils: _a, creditFrom: _b, creditedTo: _c, ...rest } =
-    read as Record<string, unknown>;
-  return rest;
-};
-
-export const MarketingSignupOrder = z.preprocess(dropOld,
+export const MarketingSignupOrder = z.preprocess(dropVat,
   SignupOrderBase.superRefine((o, ctx) => {
   const net = o.lines.reduce((a, l) => a + l.netFils, 0);
   if (net !== o.netFils) {
@@ -168,7 +158,7 @@ const SignupInvoiceBase = z.strictObject({
   currency: z.literal("AED"),
   title: z.literal("Invoice"),
 });
-export const MarketingSignupInvoice = z.preprocess(dropOld,
+export const MarketingSignupInvoice = z.preprocess(dropVat,
   SignupInvoiceBase);
 export type MarketingSignupInvoice =
   z.infer<typeof MarketingSignupInvoice>;

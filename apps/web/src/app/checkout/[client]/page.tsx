@@ -52,10 +52,8 @@ export default async function Checkout({ params, searchParams }: {
   const a = await w.book.account(client);
   const every = await w.book.orders(client);
   // an order another one replaced is never offered for payment: a link
-  // to it shows the order that took its place; nor is a stored study
-  // fee, which is not sold (LEDGER 5dr)
-  const all = every.filter((o) => o.replacedBy === undefined
-    && o.tier !== "study");
+  // to it shows the order that took its place
+  const all = every.filter((o) => o.replacedBy === undefined);
   const asked = newestOf(every, q.order);
   // a job asks for payment of its own order by id (LEDGER 4lt)
   const order = all.find((o) => o.id === asked)

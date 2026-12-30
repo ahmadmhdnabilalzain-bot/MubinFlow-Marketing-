@@ -79,7 +79,7 @@ async function main() {
   if (!asked.ok) throw new Error(asked.message);
   const kept = (await s.book.order(up.client, up.order.id))!;
   const ev = signedPaid({ session: kept.session!, client: up.client,
-    order: kept.id, amount: kept.grossFils - kept.creditFils,
+    order: kept.id, amount: kept.grossFils,
     secret: ENV["HOOK"]!, nowMs: h.time.ms(), id: "proof1" });
   const done = await s.callback(ev.body, ev.header);
   if (!done.ok) throw new Error("the signed event was refused");
