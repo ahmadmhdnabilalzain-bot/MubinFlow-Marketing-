@@ -7,8 +7,7 @@
 import { fileHandOver, openClientRecord } from "./client-memory";
 import {
   feedbackTaken, logoState, setsMade, revisionsPending, CLIENT_STEPS,
-  PAID_STEPS,
-  MAX_ROUNDS, type LogoEvent,
+  PAID_STEPS, MAX_ROUNDS, type LogoEvent,
 } from "./logo-order";
 import type { JobEnv, JobRan } from "./jobs";
 import type { JobRow } from "./jobs-table";
@@ -83,12 +82,13 @@ const LEAVES: Record<string, LogoEvent["kind"]> = { adjust: "adjusted",
 function said(list: LogoEvent[], of: "feedback" | "taste" | "fact") {
   // counted by the asks read, one with no words among them
   if (of === "feedback") {
-    return list.filter((e) => e.kind === "feedback")
+    return list.flatMap((e) => e.kind === "feedback" ? [e] : [])
       .slice(feedbackTaken(list)).flatMap((e) => !e.text ? []
         : [e.concept ? `${e.concept}: ${e.text}` : e.text]);
   }
   const done = of === "taste" ? "revision-made" : "fixed";
-  return list.filter((e) => e.kind === "revision-asked" && e.matter === of)
+  return list.flatMap((e) => e.kind === "revision-asked"
+    && e.matter === of ? [e] : [])
     .slice(list.filter((e) => e.kind === done).length)
     .flatMap((e) => !e.text ? [] : [e.piece ? `${e.piece}: ${e.text}`
       : e.text]);
