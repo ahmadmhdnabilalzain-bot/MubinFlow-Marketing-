@@ -47,6 +47,11 @@ const folderOf = (file: string) => {
 const ordered = (file: string) =>
   fs.existsSync(path.join(folderOf(file), "order.json"));
 
+/** The job number a folder is named for: a client's job folder carries
+ * its kind after the number (`C-0001-J001-site`). */
+const jobOfFolder = (dir: string) =>
+  /^(C-\d{4}-J\d{3})-/.exec(path.basename(dir))?.[1] ?? path.basename(dir);
+
 /** Every held list under `root` that no order's run reads: not one
  * beside an order, nor one of a job an order of the host runs (`run`). */
 const lists = (root: string, run: ReadonlySet<string>): string[] =>
@@ -54,7 +59,7 @@ const lists = (root: string, run: ReadonlySet<string>): string[] =>
     ? fs.readdirSync(root, { recursive: true }).map(String)
       .filter((f) => path.basename(f) === "held.json")
       .filter((f) => !ordered(path.join(root, f))
-        && !run.has(path.basename(folderOf(path.join(root, f)))))
+        && !run.has(jobOfFolder(folderOf(path.join(root, f)))))
     : [];
 
 /** The job numbers the host's own order files run. */
