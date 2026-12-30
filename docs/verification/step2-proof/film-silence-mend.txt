@@ -24,3 +24,12 @@ The button of a delivered content order said "Download your website"
 whether it is the website or files; the page, the app's interface and its
 published description carry it. thread-download.test.tsx, social-view,
 thread-world, client-api 77 of 77, client-sdk 44 of 44.
+
+A silent writer of a changed ad (found by reading, proof B, 2026-12-30):
+three silences ended the asking until a person marked the row done. Now
+no try is counted: 10 minutes, 1 hour, then every 6 hours, one row after
+the third, closed when the change is written. ads-rewrite-held 2 of 2;
+ads, search, booked-day and order-net-silent: 76 files, 715 pass. A
+silence wrapped in another error is read as silence too.
+Support answers were on the same list: read, and they go on by their own
+clock after the row (support-reask.ts), so nothing was changed.

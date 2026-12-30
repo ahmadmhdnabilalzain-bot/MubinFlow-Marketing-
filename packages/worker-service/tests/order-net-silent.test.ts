@@ -6,6 +6,7 @@ import { marketingMemoryStore } from "@payroll/marketing/marketing";
 import { runSlot, type JobEnv } from "../src/jobs";
 import { orderNet } from "../src/order-net";
 import { memoryRecords } from "../src/records";
+import { unanswered } from "../src/search-quiet";
 
 const C = "demo";
 const START = Date.parse("2026-01-05T00:00:00.000Z");
@@ -74,3 +75,10 @@ describe.each(["logo-order", "website-order"])("a silent seat of a %s",
       expect(w.rows).toBe(0);
     });
   });
+
+it("a silence another error wraps is a silence, a failure is none", () => {
+  const inner = Object.assign(new Error("none"), { noAnswer: true });
+  expect(unanswered(new Error("the step", { cause: inner }))).toBe(true);
+  expect(unanswered(inner)).toBe(true);
+  expect(unanswered(new Error("the step"))).toBe(false);
+});

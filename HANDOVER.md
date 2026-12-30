@@ -30,27 +30,34 @@ or in the files below.
    needed, finish all five tasks today, archive the finished ones. 29 were
    archived at 07:58Z, every head checked on GitHub.
 
-## NOW, 30 DECEMBER, 08:55Z
+## NOW, 30 DECEMBER, 09:45Z
 
 - Briefs of today: `docs/briefs/day-30/`. Every worker is a sub-session of
   this one; its branch is named in its brief. Session ids: list_sessions.
-- Step 2: the proof found ONE fault, mended here (0118aebfb0): a film whose
-  seat is silent was held for good after three asks
-  (`docs/verification/step2-proof/film-silence-mend.txt`). THE VERSION FOR
-  MAIN IS NOW THIS BRANCH'S HEAD, no longer Z2. Green on Z2: website rigs
-  10 of 12, forty days 5 of 5, talk table 60 kinds, 23 agents, ads silent
-  seats, 4,350 source tests. Running: judge silent (none, page), logo,
-  known host, search, social table again on the mend (branches
-  `claude/w-z2-proof-a` to `-d`).
-- Next for step 2: worker B's list of other counters of silence; mends;
-  then the pull request, its whole check, the merge, the proof on main.
-- Task 3: the newer orders and step 2 are joined on
-  `claude/w-fourth-joined`; six area branches `claude/w-fourth-1` to `-6`
-  are joined into it by the lead. Not green yet. Then `w-late-parts`,
+- Step 2: THE VERSION FOR MAIN IS THIS BRANCH'S HEAD, no longer Z2. The
+  proof found five faults; all are mended here, each test first
+  (`docs/verification/step2-proof/film-silence-mend.txt`): a silent film
+  held for good; a silent logo agent the team never heard of; a ruled page
+  repair not shown its page; the button of a content order; a silent writer
+  of a changed ad given up on. The sixth is with worker E (branch
+  `claude/w-z2-proof-e`): three readers that take a verdict quoted by a
+  seat that saw nothing, and `comment-take.mjs`, which counts a silence.
+- Green on Z2: website rigs 12 of 12, forty days 5 of 5, search table 36 of
+  36, two servers 32 of 32, social forty 10 of 10, social rig 18, random
+  stops 10 roads, known host, talk table 60 kinds, 23 agents, ads silent.
+  Running on the new head: social and search tables, logo, one social,
+  search and ads seat silent, website silent then back with nobody acting.
+- Next for step 2: take in E; freeze; the pull request and its whole check;
+  the merge; the whole proof on main.
+- Task 3: joined on `claude/w-fourth-joined`; six area branches
+  `claude/w-fourth-1` to `-6` are joined into it by the lead. Types clean;
+  tests not all green yet. Then step 2's mends, `w-late-parts`,
   `w-host-guide-pdf`, reviews, proof, pull request. To mend there: a client
   is not told when a held post's date passes.
-- Task 4: `claude/w-every-task-2`. Task 5: `claude/w-clean-files` (list),
-  `claude/w-clean-code` (unused code); nothing deleted yet.
+- Task 4: `claude/w-every-task-2` (16 tasks found with no agent). Task 5:
+  `claude/w-clean-files`; the four readers' verdicts on every code file are
+  on `claude/w-clean-code` and `claude/w-clean-read-2` to `-4`; the lead
+  decides LIBRARY and UNWIRED; nothing deleted yet.
 
 ## THE FIVE TASKS, IN THEIR ORDER
 
