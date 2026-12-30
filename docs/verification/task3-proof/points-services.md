@@ -100,7 +100,8 @@ questions.
 - tools, five services and no email marketing: 72 passed.
 - tools, client examples: 11 passed.
 
-Every deliberate break was restored. The reading changed no product code. Mend (A) did; its runs:
+Every deliberate break was restored. The reading changed no product
+code. Mend (A) did; its runs:
 
 - `packages/contract` 3807 passed; `packages/runner` 339 passed.
 - `packages/marketing` 5136 passed, 4 failed (`chat-silence-order`,
