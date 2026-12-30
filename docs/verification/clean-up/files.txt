@@ -7,6 +7,7 @@
 # After (if all go): 35595 files, 927314389 bytes.
 # Since: 6 docs/pool-report files taken off (a generator writes them, a
 # test reads them); 12 lifts added at the end. Totals above are before.
+# Also off: lab/cap-imagery (rule 4iv asks its shots).
 # Script files in the list: 416 (1 test files), 67665 lines.
 # From the lists of 26 December: 8333. Found today: 1325.
 # Spend: new finds keep every usage file. The 26 December ones are summed
@@ -3966,19 +3967,7 @@ lab/arabic-gate/seat.sh | lab folders that nothing refers to | path,name,folder 
 lab/billing-jobs/live-run.md | lab folders that nothing refers to | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 2886 | 224bc404f4b5fc73
 lab/billing-jobs/live-run.ts | lab folders that nothing refers to | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 7395 | 6c805eba9f269880
 
-## lab/cap-imagery (2)
-lab/cap-imagery/.gitignore | lab folders that nothing refers to | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 14 | c2658d7d1b31848c
-lab/cap-imagery/README.md | lab folders that nothing refers to | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 225 | 8a80d234204bd046
 
-## lab/cap-imagery/shots (8)
-lab/cap-imagery/shots/1440-fold.jpg | lab folders that nothing refers to | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 224671 | 4958511d3ff55d9f
-lab/cap-imagery/shots/1440-full.jpg | lab folders that nothing refers to | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 433374 | b904ad5a44635bb6
-lab/cap-imagery/shots/375-fold.jpg | lab folders that nothing refers to | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 195417 | 21d872741cbfc322
-lab/cap-imagery/shots/375-full.jpg | lab folders that nothing refers to | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 526769 | f7d27249b8999bd1
-lab/cap-imagery/shots/rm-1440-fold.jpg | lab folders that nothing refers to | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 224671 | 4958511d3ff55d9f
-lab/cap-imagery/shots/rm-1440-full.jpg | lab folders that nothing refers to | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 433374 | b904ad5a44635bb6
-lab/cap-imagery/shots/rm-375-fold.jpg | lab folders that nothing refers to | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 195417 | 21d872741cbfc322
-lab/cap-imagery/shots/rm-375-full.jpg | lab folders that nothing refers to | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 526769 | f7d27249b8999bd1
 
 ## lab/cap-map/social-static (3)
 lab/cap-map/social-static/effects.mjs | lab/cap-map run outputs that nothing reads | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 1101 | 1b80d0d470ca2b69

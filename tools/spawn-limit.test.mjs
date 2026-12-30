@@ -188,7 +188,6 @@ const SPAWNERS = {
   'tools/lib/claude-spawn.mjs': 'the one start of the command',
   'tools/lib/claude-run.mjs': 'the plain seat run, under the quiet limit',
   'tools/lib/claude-ask.mjs': 'the seat with pictures, under the limit',
-  'lab/w-pool-use/run.mjs': 'a filed proof script, run by hand only',
 };
 
 test('no model process is started outside the shared ways', () => {
