@@ -52,7 +52,7 @@ Top 30 of filter + label, pairs cut to 128 tokens, 4 cores:
 Decision: LEFT OUT. The gain clears 5 points, the time does not clear
 300 ms with any margin, and it would add a Python and onnx runtime to
 every run. tools/rerank.py stays as an opt-in tool, pinned, not wired.
-Record: docs/verification/retrieval-rerank.json (a test holds it).
+Record: (removed record) (a test holds it).
 
 == Notes ==
 - The filter drops intruders only; it never changes a score. Most packs

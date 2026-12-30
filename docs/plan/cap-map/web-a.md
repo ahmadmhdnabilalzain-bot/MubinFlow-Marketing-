@@ -4,7 +4,7 @@ Group web-a: HorizonX (horizonx.so; the kickoff named horizonx.ai, which
 answers 403 behind a sale page and is not seen), Unicorn Studio
 (unicorn.studio) and Paper Shaders (shaders.paper.design, npm package
 `@paper-design/shaders` 0.0.84), read 20 December 2026. Brief:
-`docs/briefs/w-cap-map.md` (LEDGER 4vy). Capability first: this file judges
+(removed record) (LEDGER 4vy). Capability first: this file judges
 nothing (4tr).
 
 ## Method and limits
@@ -653,7 +653,7 @@ does not edit `org/rival-gaps`.
   and chromatic aberration as layer effects with controls.
 - Live proof: a chain on one photo; each effect changes pixels, none is blank;
   frame budget on a phone-size canvas; filed in
-  `docs/verification/cap-fx-blur-lens.txt`.
+  (removed record).
 - Needs: cap-layer-stack merged.
 
 ### cap-fx-distort (about 3 h)
@@ -664,7 +664,7 @@ does not edit `org/rival-gaps`.
 - Tests: liquify, shatter, stretch, polar, swirl, flow, feedback with a
   pointer brush, and a light trail; stable over 60 frames of feedback.
 - Live proof: a feedback clip of 3 s and a shatter still on one photo; filed
-  in `docs/verification/cap-fx-distort.txt`.
+  in (removed record).
 - Needs: cap-layer-stack merged.
 
 ### cap-layer-stack (about 3 h)
@@ -677,7 +677,7 @@ does not edit `org/rival-gaps`.
   sizing; one effect interface the later fx units plug into.
 - Live proof: three layers over a photo rendered in headless Chromium, frame
   differs from the source, still fallback without WebGL; filed in
-  `docs/verification/cap-layer-stack.txt`.
+  (removed record).
 - Needs: nothing.
 
 ### cap-mockup-screen (about 2.5 h)
@@ -688,7 +688,7 @@ does not edit `org/rival-gaps`.
 - Tests: a screen recording played on a phone, laptop or phone-in-hand model,
   posed and lit, exported to MP4.
 - Live proof: a 5 s clip of one real site capture on a phone, probed; filed in
-  `docs/verification/cap-mockup-screen.txt`.
+  (removed record).
 - Needs: nothing (rv-mockup-video owns video.ts).
 
 ### cap-particle-form (about 2 h)
@@ -737,7 +737,7 @@ does not edit `org/rival-gaps`.
   sources (page code, scroll value, audio level, clock).
 - Live proof: one look driven by three variants and an audio level in
   Chromium; manifest listed; filed in
-  `docs/verification/cap-scene-variables.txt`.
+  (removed record).
 - Needs: nothing.
 
 ### cap-sdf-solids (about 3 h)
@@ -749,7 +749,7 @@ does not edit `org/rival-gaps`.
   strip; clay, lacquer, metal, glass (refracts a backdrop) and matcap
   materials; twist, bend, taper.
 - Live proof: 7 shapes in 4 materials over a page background, one frame each,
-  phone budget measured; filed in `docs/verification/cap-sdf-solids.txt`.
+  phone budget measured; filed in (removed record).
 - Needs: nothing.
 
 ### cap-shader-author (about 3 h)
@@ -774,7 +774,7 @@ does not edit `org/rival-gaps`.
   reduced motion and loop; unique ids; no copied code.
 - Live proof: one real 12 s loop per family through the shader-library live
   path to MP4, probed with ffprobe; filed in
-  `docs/verification/cap-shader-extra.txt`.
+  (removed record).
 - Needs: nothing.
 
 ### cap-text-presets (about 2 h)
@@ -820,7 +820,7 @@ does not edit `org/rival-gaps`.
 - Tests: decode a clip to frames, run an image-effects preset per frame with a
   previous-frame buffer (slit scan, trace, VHS), encode H.264.
 - Live proof: a 4 s shop clip through three presets; frame count and duration
-  checked with ffprobe; filed in `docs/verification/cap-video-fx.txt`.
+  checked with ffprobe; filed in (removed record).
 - Needs: nothing.
 
 Total about 56 worker hours over 21 units. If slots are few, start with

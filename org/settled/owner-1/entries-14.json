@@ -113,7 +113,7 @@
   "yea the review step remains on hold till we ..",
   "-",
   17,
-  "apps/web/scripts/w-briefs-run.ts",
+  "tools/rules-debt2-pool.test.mjs",
   "test"
  ],
  ["4ub","2026-12-20","use more sub sessions","-",0,"","n/a"],
@@ -177,7 +177,7 @@
   "Don't put any cap on anything now. Anything ..",
   "-",
   16,
-  "apps/web/scripts/w-briefs-run.ts",
+  "tools/claude-uncapped.test.mjs",
   "test"
  ],
  [

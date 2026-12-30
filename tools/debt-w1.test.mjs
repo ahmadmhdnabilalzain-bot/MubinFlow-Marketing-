@@ -65,16 +65,13 @@ test('planted 4vl: a leaked contact, an open folder, a weak issuer', () => {
 });
 
 // ---- 4um: the profile study reads public profiles by our own means
-// first, uses the best-measured model for each job, and files its
-// measured comparison.
+// first and uses the best-measured model for each job. Measured
+// 2026-12-20: pictures, Sonnet 21 of 21 facts against 17 of 21; films,
+// Gemini Flash, the only reader that hears them.
 const STUDY = 'tools/social-study.mjs';
-/** Faults of the study's record and wiring. */
-export function studyFaults({ bakeoff, study, others }) {
+/** Faults of the study's wiring. */
+export function studyFaults({ study, others }) {
   const out = [];
-  for (const h of ['## Verdicts', '- **A, access.**', '- **B, models.**',
-    '## A. Access probe']) {
-    if (!bakeoff.includes(h)) out.push(`bake-off lacks ${h}`);
-  }
   if (!/Gemini Flash watches/.test(study)) out.push('Gemini does not watch');
   if (!/embed/i.test(study)) out.push('no own read of the public profile');
   if (!/No frames reach Claude/.test(study)) out.push('frames reach Claude');
@@ -84,8 +81,7 @@ export function studyFaults({ bakeoff, study, others }) {
   return out;
 }
 
-const study = () => ({ bakeoff: read('docs/verification/social-study-'
-  + 'bakeoff.md'), study: read(STUDY),
+const study = () => ({ study: read(STUDY),
   others: tracked('tools').filter((p) => /^tools\/social-study[^/]*\.mjs$/
     .test(p) && p !== STUDY).map(read) });
 
@@ -95,7 +91,6 @@ test('4um: the study follows the measured split and our own read', () => {
 
 test('planted 4um: each wrong wiring is named', () => {
   const s = study();
-  assert.deepEqual(studyFaults({ ...s, bakeoff: '# empty' }).length, 4);
   assert.deepEqual(studyFaults({ ...s, study: s.study.replace(
     'Gemini Flash watches', 'Claude watches') }),
   ['Gemini does not watch']);

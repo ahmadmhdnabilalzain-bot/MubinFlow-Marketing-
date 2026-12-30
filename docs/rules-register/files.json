@@ -31008,6 +31008,26 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/intake-chat-brief.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// The order of the rows is fixed here and never the ",
+    "record's: a store"
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/intake-brief",
+     "-yes.test.ts"
+    ],
+    [
+     "packages/marketing/tests/marketing/services/list-example",
+     "s-door.test.ts"
+    ]
+   ]
+  },
+  {
    "id": [
     "packages/marketing/src/marketing/services/intake-chat-br",
     "owse.ts"

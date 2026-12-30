@@ -32,7 +32,7 @@ rules in many files; an agent cannot hold them, and they clash.
    advise one with the reason; strategy and scenario before any picture;
    real material of the client first; the build equals the picked picture;
    language is asked; full HD, no 4K; speed is what a visitor feels.
-3. `docs/verification/clean-pool/websites-sources.md`: for every line, the
+3. (removed record): for every line, the
    ledger entries it rests on, quoted; and every ledger entry on websites
    you left out, with the reason (replaced by a later one, order of work,
    not for a maker). Nothing vanishes silently.

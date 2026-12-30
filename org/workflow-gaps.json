@@ -403,10 +403,10 @@
     "intake-chat.ts:marketingIntakeChat"
    ],
    "test": [
-    "tools/w-briefs.test.mjs:",
-    "brief passes the owner-terms gate"
+    "tools/owner-terms-gate.test.mjs:",
+    "gateClientText returns a clean text"
    ],
-   "live": "docs/verification/w-briefs-logo-identity.txt",
+   "live": "docs/verification/w-z-journeys.txt",
    "unit": "w-card-redesign",
    "status": "proven",
    "gap": []
@@ -1051,10 +1051,10 @@
     "intake-chat.ts:marketingIntakeChat"
    ],
    "test": [
-    "tools/w-briefs.test.mjs:",
-    "brief passes the owner-terms gate"
+    "tools/owner-terms-gate.test.mjs:",
+    "gateClientText returns a clean text"
    ],
-   "live": "docs/verification/w-briefs-search-optimisation.txt",
+   "live": "docs/verification/w-z-journeys.txt",
    "unit": "w-seo-beat",
    "status": "proven",
    "gap": []

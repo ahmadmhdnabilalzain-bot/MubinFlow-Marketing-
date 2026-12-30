@@ -20035,8 +20035,7 @@
    "check": "code",
    "evidence": [
     "tools/services.test.mjs",
-    "apps/web/tests/plain-words.test.ts",
-    "tools/own-site-source.test.mjs"
+    "apps/web/tests/plain-words.test.ts"
    ],
    "kinds": "seo-geo"
   },
@@ -21100,8 +21099,7 @@
    "check": "code",
    "evidence": [
     "tools/services.test.mjs",
-    "apps/web/tests/plain-words.test.ts",
-    "tools/own-site-source.test.mjs"
+    "apps/web/tests/plain-words.test.ts"
    ],
    "kinds": "seo-geo"
   },
@@ -21306,8 +21304,7 @@
    "check": "code",
    "evidence": [
     "tools/services.test.mjs",
-    "apps/web/tests/plain-words.test.ts",
-    "tools/own-site-source.test.mjs"
+    "apps/web/tests/plain-words.test.ts"
    ],
    "kinds": "all"
   },
@@ -27838,7 +27835,7 @@
     "\"brief is fine\""
    ],
    "applies": [
-    "flow"
+    "process"
    ],
    "check": "n/a",
    "reasonKey": "fact",

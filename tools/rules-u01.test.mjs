@@ -25,16 +25,9 @@ const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'u01-'));
 // 1a: a brief has the ROLE line at its top, a branch and a report
 // target. These older briefs fail and may only be removed from the list.
 const OLD_BRIEFS = new Set([
-  'README', 'account-manager', 'ai-search', 'build-in-code',
-  'client-onboarding', 'code-coverage', 'copywriter',
-  'corrections-2026-12-06', 'creative-director', 'ecommerce',
-  'final-round-2026-12-06', 'graphic-designer', 'industry-playbooks',
-  'managing-director', 'marketing-analyst', 'marketing-strategist',
-  'measurement', 'operations-manager', 'p-common', 'performance-lead',
-  'platform-specs', 'ppc-specialist', 'project-manager', 'qf-a2-packs',
-  'round-63', 'seo-specialist', 'u-depth-2', 'u-depth-4', 'u-depth-5',
-  'u-depth-6', 'u-fix-e2-agents', 'u-fix-e2', 'u-fix-e2r2-agents',
-  'u-fix-e2r2', 'uae-market', 'w-wire-delivery-2', 'web-developer',
+  'build-in-code', 'corrections-2026-12-06',
+  'measurement',
+  'u-depth-6', 'u-fix-e2-agents', 'u-fix-e2',
 ].map((n) => `${n}.md`));
 export function briefProblems(text) {
   const out = [];
@@ -52,7 +45,6 @@ export const briefFiles = (dir) => fs.readdirSync(dir, { withFileTypes: true })
   .filter((e) => e.isFile() && e.name.endsWith('.md')
     && e.name !== 'lead-notes.md').map((e) => e.name);
 const briefs = () => briefFiles(path.join(ROOT, 'docs/briefs'));
-
 test('1a: attachments are not briefs; a real brief missing a part fails',
   () => {
     const dir = tmp();
@@ -62,7 +54,8 @@ test('1a: attachments are not briefs; a real brief missing a part fails',
       'ROLE: WORKER\nBranch x. Report to lead.\n');
     fs.writeFileSync(path.join(dir, 'bad.md'),
       'ROLE: WORKER\nBranch x. Nothing else.\n');
-    assert.deepEqual(briefFiles(dir).sort(), ['bad.md', 'good.md']);
+    assert.deepEqual(briefFiles(dir).sort(), ['bad.md', 'good.md'
+]);
     const bad = briefFiles(dir).filter((n) => briefProblems(
       fs.readFileSync(path.join(dir, n), 'utf8')).length > 0);
     assert.deepEqual(bad, ['bad.md']);

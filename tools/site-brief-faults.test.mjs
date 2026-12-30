@@ -15,9 +15,11 @@ import { pageRows } from './lib/site-rows.mjs';
 import { websiteBrief } from './lib/site-brief-doc.mjs';
 import { revised } from './lib/site-revise.mjs';
 import { readinessFaults } from './lib/readiness-mark.mjs';
+import { plantScreens } from './lib/planted-screens.mjs';
 
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
-const order = () => read(`${FROZEN}/order.json`);
+const order = () =>
+  plantScreens(read(`${FROZEN}/order.json`));
 const V2 = read('lab/w-site-docs/test/website-brief-v2.json');
 const MARKETING = 'MubinFlow - Marketing';
 
