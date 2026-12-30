@@ -30,24 +30,30 @@ or in the files below.
    needed, finish all five tasks today, archive the finished ones. 29 were
    archived at 07:58Z, every head checked on GitHub.
 
-## NOW, 30 DECEMBER, 09:45Z
+## NOW, 30 DECEMBER, 10:05Z
 
 - Briefs of today: `docs/briefs/day-30/`. Every worker is a sub-session of
   this one; its branch is named in its brief. Session ids: list_sessions.
-- Step 2: THE VERSION FOR MAIN IS THIS BRANCH'S HEAD, no longer Z2. The
-  proof found five faults; all are mended here, each test first
+- Step 2: THE VERSION FOR MAIN IS THIS BRANCH'S HEAD, no longer Z2. Faults
+  the proof found, all mended here, each test first
   (`docs/verification/step2-proof/film-silence-mend.txt`): a silent film
   held for good; a silent logo agent the team never heard of; a ruled page
   repair not shown its page; the button of a content order; a silent writer
-  of a changed ad given up on. The sixth is with worker E (branch
-  `claude/w-z2-proof-e`): three readers that take a verdict quoted by a
-  seat that saw nothing, and `comment-take.mjs`, which counts a silence.
+  of a changed ad given up on; five readers that took a verdict quoted by a
+  seat that saw nothing.
+- Still open for step 2: that last class everywhere else (worker E: tools,
+  `claude/w-z2-proof-e`; worker C: packages, `claude/w-z2-proof-c`);
+  `comment-take.mjs` counts a silence (E); `npm run noes` red by date, 77
+  ledger entries not read for a no and 4se without a block (branch
+  `claude/w-z2-noes`). A trial of the whole check runs on
+  `claude/w-closed-loop` (run 52723377374): three reds, two mended here,
+  the third is the noes.
 - Green on Z2: website rigs 12 of 12, forty days 5 of 5, search table 36 of
   36, two servers 32 of 32, social forty 10 of 10, social rig 18, random
   stops 10 roads, known host, talk table 60 kinds, 23 agents, ads silent.
   Running on the new head: social and search tables, logo, one social,
   search and ads seat silent, website silent then back with nobody acting.
-- Next for step 2: take in E; freeze; the pull request and its whole check;
+- Next for step 2: take in E, C and the noes; freeze; the pull request and its whole check;
   the merge; the whole proof on main.
 - Task 3: joined on `claude/w-fourth-joined`; six area branches
   `claude/w-fourth-1` to `-6` are joined into it by the lead. Types clean;
