@@ -5,7 +5,8 @@ import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
-  marketingAnswerAlarm, marketingFigureSteps,
+  marketingAnswerAlarm, marketingFigureSteps, marketingUnreadNote,
+  marketingUnreadTell, marketingClientRow,
 } from "@payroll/marketing/marketing";
 import { workRound } from "@payroll/marketing-queue";
 import { putPasses } from "../src";
@@ -335,5 +336,26 @@ describe("a manager who says yes in words only", () => {
     expect(JSON.parse(fs.readFileSync(path.join(root,
       `pieces/${CLIENT}/o-9/held.json`), "utf8"))).toEqual([]);
     await h.close();
+  });
+});
+
+describe("a row another rule filed under an unread subject", () => {
+  it("is not closed by the held lists' pass", async () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "job-rows-"));
+    fs.mkdirSync(path.join(root, "clients"), { recursive: true });
+    const h = await host(await freshDb());
+    const at = h.time.iso();
+    // as the words-unread rule files it (words-unread.ts)
+    expect(await marketingClientRow(h.ports.store, CLIENT,
+      "unread work-1", "Work work-1 is held.", at)).toBe(true);
+    for (let n = 0; n < 3; n += 1) {
+      marketingUnreadNote(CLIENT, "the post records");
+    }
+    await marketingUnreadTell(h.ports.store, CLIENT, at);
+    const alarms = await open(root, h);
+    await h.close();
+    expect(alarms.map((a) => [a.subject, a.closedAt]).sort()).toEqual([
+      ["unread the post records", undefined],
+      ["unread work-1", undefined]]);
   });
 });

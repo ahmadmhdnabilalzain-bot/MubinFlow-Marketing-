@@ -34,7 +34,11 @@ const cache = new Map();
 /** A call that was not made because the agent's knowledge or rules
  * are not all there. */
 export class DoorRefusal extends Error {
-  constructor(message) { super(`door refused: ${message}`); }
+  constructor(message) {
+    super(`door refused: ${message}`);
+    /** Our own door, not the client's doing. */
+    this.ours = true;
+  }
 }
 /** An output that broke a rule it carried: send it back. */
 export class RuleBreach extends Error {

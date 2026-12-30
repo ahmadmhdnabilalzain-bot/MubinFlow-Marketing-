@@ -74,17 +74,23 @@ async function talkKept(p: Ports, task: MarketingTask, kept: boolean,
   if (t.is !== "found") return;
   const at = await marketingRunInstant(p);
   const subject = marketingTalkHeldSubject(t.record);
+  const row = await p.store.get(task.client, "alarm",
+    `talk-held/${subject}`);
+  const ours = row.ok && [UNKEPT, UNPAID].some((x) =>
+    row.record.figures.startsWith(x));
   if (!kept) {
+    // another rule's open row already tells of this hold: it is that
+    // rule's to word and to close
+    if (row.ok && !ours && !row.record.closedAt && !row.record.answer) {
+      return;
+    }
     await marketingTalkHeldAlarm(p.store, task.client, t.record,
       unpaid ? `${UNPAID}: talk ${t.record.id} waits, ${unpaid}`
         : `${UNKEPT}: the run on talk ${t.record.id} could not be written; `
           + "it is tried again", at, undefined, "talk-open");
     return;
   }
-  const row = await p.store.get(task.client, "alarm",
-    `talk-held/${subject}`);
-  if (row.ok && [UNKEPT, UNPAID].some((x) =>
-    row.record.figures.startsWith(x))) {
+  if (ours) {
     await marketingHeldOver(p.store, task.client, subject,
       "the run is kept", at);
   }
