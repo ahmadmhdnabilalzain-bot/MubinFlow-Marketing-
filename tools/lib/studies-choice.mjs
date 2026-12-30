@@ -10,7 +10,7 @@ import { forCall } from './actions.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { adjusted } from './website-interaction.mjs';
 import { claudeAsk } from './claude-ask.mjs';
-import { jsonOf } from './gen-loop-record.mjs';
+import { madeJson } from './gen-loop-record.mjs';
 import { entries } from './interaction-index.mjs';
 import { dirOf } from './make-util.mjs';
 import { intakeOf, orderContext } from './order-context.mjs';
@@ -161,7 +161,7 @@ export async function gated(ask, name, model, task, check) {
   for (const attempt of [name, `${name}-repair`]) {
     const text = await ask(attempt, model, sent);
     let out = null;
-    try { out = jsonOf(text, `the ${attempt}`); } catch (e) {
+    try { out = madeJson(text, `the ${attempt}`); } catch (e) {
       if (e.name !== 'LoopRefusal') throw e;
     }
     bad = out ? check(out) : ['the answer is not one JSON object'];

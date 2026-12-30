@@ -1,8 +1,7 @@
 // A take chosen by eye is kept (LEDGER 4zd): the cover is that very
 // picture, cropped, and the person in it becomes the cast person of every
 // later picture. Nothing is generated: a chosen picture is never redrawn.
-import { aloneSaid }
-  from './strict-answer.mjs';
+import { madeOf } from './strict-answer.mjs';
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -89,8 +88,8 @@ export async function lockStep({ w, dir, take, character, ask, model, say,
     const { text } = await ask({ channel: 'direction',
       step: 'lock-person', model,
       task: `${LOOK}${asked}`, files: [{ name: 'picture.png', bytes }] });
-    const got = aloneSaid(String(text));
-    if (!got.head || !got.person) throw new Error('the main person was '
+    const got = madeOf(String(text));
+    if (!got?.head || !got.person) throw new Error('the main person was '
       + 'not found in the take');
     return got;
   };

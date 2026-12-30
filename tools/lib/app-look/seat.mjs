@@ -10,7 +10,7 @@ import { keepable } from '../talks.mjs';
 import { claudeAsk } from '../claude-ask.mjs';
 import { generateWith } from '../gen-loop-ports.mjs';
 import { loopConfig } from '../gen-loop-config.mjs';
-import { jsonOf } from '../gen-loop-record.mjs';
+import { madeJson } from '../gen-loop-record.mjs';
 import { withUsage } from '../usage.mjs';
 import { withOrderFile } from '../sector-bar-door.mjs';
 import { dirOf, sha } from './order.mjs';
@@ -87,7 +87,7 @@ export async function askSeat(ctx, spec) {
 /** A JSON answer; `shape(value)` may refuse it. */
 export async function askJson(ctx, spec, shape) {
   const read = (text) => {
-    const v = jsonOf(text, `the answer of ${spec.step}`);
+    const v = madeJson(text, `the answer of ${spec.step}`);
     shape?.(v);
     return v;
   };

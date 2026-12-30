@@ -9,3 +9,5 @@ export function unlabelled(text: unknown): string;
 
 /** `value` trimmed where it is words, else undefined. */
 export function saidWords(value: unknown): string | undefined;
+
+export function madeOf(answer: unknown): Record<string, unknown> | null;
