@@ -187,10 +187,7 @@ export function marketingConceptChat(d: MarketingConceptChatDeps) {
     }
     let notice: string | undefined;
     const earlier = await marketingEarlierTalks(store,
-      { client: client, own: `concepts, job ${job}` },
-      st.turns
-        .filter((x) => x.from === "client")
-        .at(-1)?.text);
+      { client: client, own: `concepts, job ${job}` });
     for (let n = 0; n < (d.tries ?? 3); n++) {
       const t = await d.agent({ ...(earlier ? { earlier } : {}),
         pictures: await marketingPictureNames(d.ports, st.client),
