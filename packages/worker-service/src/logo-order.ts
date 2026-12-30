@@ -30,7 +30,8 @@ export type LogoEvent =
   | { kind: "brief-approved"; said: string; at: string }
   | { kind: "picked"; concept: string; at: string }
   | { kind: "feedback"; at: string; text?: string; concept?: string }
-  | { kind: "adjusted"; at: string }
+  /** `through`: how many feedbacks the making had read. */
+  | { kind: "adjusted"; at: string; through?: number }
   | { kind: "fixed"; at: string } | { kind: "accepted"; at: string }
   | { kind: "revision-asked"; matter: "taste" | "fact"; at: string;
     piece?: string; text?: string }
@@ -109,6 +110,10 @@ const idx = (ev: LogoEvent[], ...k: LogoEvent["kind"][]) =>
 const count = (ev: LogoEvent[], k: LogoEvent["kind"]) =>
   ev.filter((e) => e.kind === k).length;
 
+/** Feedbacks a making has read, in order: each is taken once. */
+export const feedbackTaken = (ev: LogoEvent[]) =>
+  all(ev, "adjusted").reduce((n, e) => e.through ?? n + 1, 0);
+
 /** Where the order stands: the next step, and the steps ahead of it.
  * The first unmet step wins, so a change after the kit sends the order
  * back to rebuild it, and the gates, approval and review run again. */
@@ -132,7 +137,7 @@ export function logoState(ev: LogoEvent[], now: string): OrderState {
     [sets === 0, "routes"],
     // a different name: the job never runs the same slot twice in a row
     [owed, "routes-more"],
-    [count(ev, "feedback") > count(ev, "adjusted"), "adjust"],
+    [count(ev, "feedback") > feedbackTaken(ev), "adjust"],
     // the window is a wait for the client's pick: no work starts on a
     // pick before its five minutes are over (4rn)
     [p.picked === null || p.open, "pick"],
