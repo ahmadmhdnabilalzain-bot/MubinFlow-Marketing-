@@ -249,10 +249,10 @@ export function searchDoors(o: DoorOpts): SearchPorts {
       await o.ask({ role: talk.ruler!, system: RULING,
         task: JSON.stringify({ ...shown(set), seen,
           turns: turnsOf(talk) }) + await knownOf(o, client) }))),
-    takeBack: marketingRuling(async (set, talk, question, client) => o.ask({
-      role: talk.ruler!, system: question,
-      task: JSON.stringify({ ...shown(set), turns: turnsOf(talk) })
-        + await knownOf(o, client) })),
+    takeBack: marketingRuling(async (set, talk, question, seen, client) =>
+      o.ask({ role: talk.ruler!, system: question,
+        task: JSON.stringify({ ...shown(set), seen, turns: turnsOf(talk) })
+          + await knownOf(o, client) })),
     have: async (who, talk) => receiptOf(await o.ask({ role: who,
       system: HAVE_FORM, task: talk.answer! })),
     store: async (order: SearchOrder, files) => {

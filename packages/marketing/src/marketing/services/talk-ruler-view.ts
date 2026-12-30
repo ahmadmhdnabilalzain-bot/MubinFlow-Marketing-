@@ -7,10 +7,10 @@ import {
   marketingSeenText, type MarketingTalk,
 } from "@payroll/engine/marketing";
 import type { MarketingStore, MarketingStoreOps } from "../ports";
-import { MARKETING_NO_ORDER } from "./gate-seen";
 import { marketingIntakeTalk } from "./talk-before-payment";
 import {
-  marketingBriefOnFile, marketingRulerWords, marketingSignedBrief,
+  MARKETING_NO_ORDER, marketingBriefOnFile, marketingRulerWords,
+  marketingSignedBrief,
 } from "./talk-seen";
 
 export const MARKETING_NO_BRIEF_YET = "No brief stands yet: the client's "
@@ -64,6 +64,14 @@ async function workOf(tx: MarketingStoreOps, t: MarketingTalk) {
       + task!.todo
     : docs.records.map(({ record: d }) => `${d.envelope.artifact}@`
       + `${d.envelope.version}: ${JSON.stringify(d.body)}`).join("\n");
+}
+
+/** The case could not be put together: nothing is ruled, and the talk
+ * waits to be asked again. */
+export class MarketingUnshown extends Error {
+  constructor(readonly why: unknown) {
+    super((why as Error).message);
+  }
 }
 
 /** `todo` with the ruler's view before it, whole. Throws past the guard:

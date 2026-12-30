@@ -171,8 +171,9 @@ export function filmWatchOf(env: Env, o: AskOpts) {
 }
 
 /** A decision a specialist takes, not a text: one metered call on the
- * seat's own model (org/runtime.json), with the pages its action opens
- * from that seat's packs. No writing loop. */
+ * seat's own model (org/runtime.json), or the ruling model where it is a
+ * ruling (5dh), with the pages its action opens from that seat's packs.
+ * No writing loop. */
 export async function decideOf(env: Env, o: AskOpts &
 { decision: keyof typeof DECISIONS }): Promise<Ask | null> {
   const m = await metered(env, o);
@@ -181,6 +182,7 @@ export async function decideOf(env: Env, o: AskOpts &
   return async ({ role, system, task }) => (await u.withUsage({ job,
     step: role, role, root, service: o.service }, () => c.claudeAsk({
     // the cap is what the lead confirms on that channel
-    channel: "click-cap", model: seatModel(role), system, task,
+    channel: "click-cap", model: marketingModelNow(seatModel(role)),
+    system, task,
     actions: DECISIONS[o.decision] }))).text;
 }

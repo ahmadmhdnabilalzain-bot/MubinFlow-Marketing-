@@ -18,6 +18,9 @@ import { lifecycleOf } from "../../../tools/lib/gen-loop-lifecycle.mjs";
 import { Budget, costFlag } from "./budget";
 import { readAgentFile, type AgentFile } from "./definition";
 import { asData, buildSystemPrompt } from "./prompt";
+import {
+  marketingAsRuling, marketingModelNow,
+} from "@payroll/contract/ruling";
 import { buildFirstMessage } from "./standards";
 import { scrub, scrubText } from "./scrub";
 import { toolNamesFor, loopOf } from "./subsets";
@@ -151,9 +154,13 @@ export function createRunner(cfg: RunnerConfig): MarketingRunner {
         return marketingRefuse("unavailable", "review held (4ua): the "
           + "document waits for its review, nothing is signed off");
       }
-      agent = { ...agent, model: lc.modelFor(agent.model) };
-      const run = await one({ ...cfg, preamble: lc.block }, stamp, agent, t,
-        tools, services);
+      // a task that asks a ruling goes out, whole, as a ruling (5dh)
+      const asked = <T>(work: () => T) => t.ruling
+        ? marketingAsRuling(work) : work();
+      agent = { ...agent,
+        model: asked(() => marketingModelNow(lc.modelFor(agent.model))) };
+      const run = await asked(() => one({ ...cfg, preamble: lc.block },
+        stamp, agent, t, tools, services));
       cfg.onLoop?.(lc.record({ ok: run.state === "done",
         model: run.model }));
       return marketingOk({ run });
