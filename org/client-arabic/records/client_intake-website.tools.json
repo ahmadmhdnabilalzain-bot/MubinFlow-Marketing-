@@ -3,8 +3,8 @@
  "tier": "tools",
  "subject": "client:intake-website",
  "textHash": [
-  "54fbc1e1e85e9a9213103e70ec7794d68102e8fa97a06878088f",
-  "393138ba84ab"
+  "b7595d6dc9077348fa03106d6627c4ce69f09dedce8e0f75a646",
+  "50e5a39e9d53"
  ],
  "lines": [
   {
@@ -232,39 +232,6 @@
    "id": "client.intake-website.stage.local-details",
    "ar": "التفاصيل المحلية",
    "en": "Local details"
-  },
-  {
-   "id": "client.intake-website.dir.dark-editorial-luxury",
-   "ar": [
-    "فخامة تحريرية داكنة: ألوان عميقة وخطوط كبيرة ",
-    "وانتقالات هادئة."
-   ],
-   "en": [
-    "Dark editorial luxury: deep tones, large type, slow ",
-    "reveals."
-   ]
-  },
-  {
-   "id": "client.intake-website.dir.clean-swiss-tech",
-   "ar": [
-    "تقنية سويسرية نظيفة: شبكة دقيقة وخطوط بسيطة ولون ",
-    "مميز واحد."
-   ],
-   "en": [
-    "Clean Swiss tech: crisp grid, plain type, one sharp ",
-    "accent."
-   ]
-  },
-  {
-   "id": "client.intake-website.dir.warm-minimalist",
-   "ar": [
-    "بساطة دافئة: ألوان فاتحة ناعمة ومساحات واسعة وصور ",
-    "حقيقية."
-   ],
-   "en": [
-    "Warm minimalist: soft light tones, space and real ",
-    "photography."
-   ]
   }
  ],
  "date": "2026-12-21",
@@ -393,6 +360,15 @@
   "rows": [
    {
     "mark": "9a37bf0777fcef7d"
+   },
+   {
+    "mark": "e15898819065a38a"
+   },
+   {
+    "mark": "1ccfcfcc522d0241"
+   },
+   {
+    "mark": "612decafe25f862c"
    }
   ]
  }
