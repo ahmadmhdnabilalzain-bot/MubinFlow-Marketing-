@@ -68,6 +68,10 @@ export const READ = {
     const read = await lib('site-used');
     return !!(read.usedSaid(t, []) || read.wrongSaid(t));
   }),
+  'people-read': async (t) =>
+    (await lib('people-read')).shape(t)?.under21 === false,
+  'social-genfilm-parts-ports': async (t) =>
+    (await lib('social-genfilm-parts-ports')).partsSaid(t).pass === true,
   'logo-adjust': thrown(async (t) =>
     !!(await lib('logo-adjust')).routeIn(t)),
   // a seat's decision said among other words is none
@@ -222,6 +226,8 @@ export const GOOD = {
   'screen-choice': say({ verdict: 'right', why: 'It does.' }),
   'site-used': say({ wrong: false, words: 'It holds.',
     own: { wrong: false, words: '' } }),
+  'people-read': say({ people: false, under21: false }),
+  'social-genfilm-parts-ports': say({ pass: true, judged: 'It holds.' }),
   'logo-adjust': say({ route: { name: 'a' } }),
   'approval-seats': say({ verdict: 'approve', reasons: ['Clear.'] }),
   'cards-drop-talk': say({ agrees: true, words: 'I agree.' }),
