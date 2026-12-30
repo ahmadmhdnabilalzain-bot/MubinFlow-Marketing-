@@ -27277,7 +27277,7 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/audit-reach.test.ts",
-    "packages/host-prod/tests/talk-share-had.test.ts"
+    "packages/host-prod/tests/greedy-reader.test.ts"
    ]
   },
   {
@@ -27548,7 +27548,7 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/ads-missing-doors.test.ts",
-    "packages/host-prod/tests/team-acts.test.ts"
+    "packages/host-prod/tests/quoted-verdict.test.ts"
    ]
   },
   {
@@ -29244,7 +29244,7 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/council-prompts.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// shape, and refuses an answer that is not exactly the ",

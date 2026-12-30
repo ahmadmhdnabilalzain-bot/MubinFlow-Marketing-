@@ -115,9 +115,18 @@ describe.each(CASES)("%s", (_name, verdict, read) => {
     expect(got).not.toBeNull();
     expect(await read("```json\n" + alone + "\n```")).toEqual(got);
   });
+  test("the closing line of a role file does not spoil it", async () => {
+    // build-role.mjs: "End the answer with one line"
+    const line = "\n\nOpened for this task: skills/a/SKILL.md, b.md";
+    expect(await read(alone + line)).toEqual(await read(alone));
+    expect(await read("```json\n" + alone + "\n```" + line))
+      .toEqual(await read(alone));
+  });
   test("a quoted form is unread", async () => {
     const unread = await read("I could not see the piece.");
     expect(await read(QUOTED + alone)).toEqual(unread);
+    expect(await read(`${QUOTED}${alone}\nOpened for this task: a.md`))
+      .toEqual(unread);
   });
 });
 
@@ -135,7 +144,6 @@ test("the council asks for the object alone, and reads that form", () => {
   for (const [vote, read] of votes) {
     const alone = JSON.stringify(vote);
     expect(read(alone)).toBeTruthy();
-    // the line a role file asks an agent to end with is not the form
-    expect(() => read(`${alone}\nOpened for this task: a.md`)).toThrow();
+    expect(() => read(`${alone}\nOpened: a.md`)).toThrow();
   }
 });

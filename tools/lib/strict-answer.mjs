@@ -125,8 +125,14 @@ function twice(text) {
 /** The tag pairs an answer may stand in; any other is something beside. */
 const TAGS = /^<(answer|verdict|result|output|json)>\s*([\s\S]*?)\s*<\/\1>$/i;
 
-/** `s` without the fence and the one pair of tags it may stand in. */
-const unwrapped = (s) => s.trim().replace(FENCE, '').trim()
+/** The one line every role file has an agent end its answer with
+ * (build-role.mjs): the files it opened, never words on the work. */
+const OPENED = /\n[ \t]*[*`]*Opened for this task:[^\n{}]*$/i;
+
+/** `s` without that line, the fence and the one pair of tags it may stand
+ * in. */
+const unwrapped = (s) => s.trim().replace(OPENED, '').trim()
+  .replace(FENCE, '').trim()
   .replace(TAGS, '$2')
   .replace(FENCE, '').trim();
 
