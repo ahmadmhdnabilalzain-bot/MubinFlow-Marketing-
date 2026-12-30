@@ -43,7 +43,7 @@ describe("a council seat that gives no answer", () => {
       const f = failing(0, fault);
       const want = fault();
       await expect(marketingRunCouncil(input, f.m)).rejects
-        .toMatchObject({ message: want.message, ...want });
+        .toMatchObject({ ...want, message: want.message });
       expect([f.asks(), f.fresh(), f.done()]).toEqual([1, 0, 2]);
     });
   it.each(FAULTS)("%s on the repair turn does the same",

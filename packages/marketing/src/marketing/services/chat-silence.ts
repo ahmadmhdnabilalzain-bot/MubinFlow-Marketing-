@@ -23,10 +23,14 @@ export async function marketingChatSilent(store: MarketingStore,
   const code = key ? MARKETING_CHAT_KEY : MARKETING_CHAT_SILENT;
   const why = key ? "our key or credit was refused"
     : `the agent has not answered ${silences} times`;
+  // a chat of one job names it; the first chat has no order yet
+  const order = chat.startsWith("intake/") ? undefined
+    : chat.slice(chat.indexOf("/") + 1);
   const filed = !key && silences < TOLD_AT ? true
     : await marketingHeldAlarm(store, client, subjectOf(chat),
       "your chat with us", `chat ${client}/${chat}: ${why}. The client's `
-      + "words are on file and are asked again by themselves.", at, "run");
+      + "words are on file and are asked again by themselves.", at, "run",
+      undefined, undefined, undefined, undefined, order);
   if (!filed) console.error(`no held row for chat ${client}/${chat}`);
   return { silences, refusal: marketingRefuse(code, why) };
 }

@@ -31,7 +31,8 @@ function limited<T>(ms: number, run: (s: AbortSignal) => Promise<T>) {
   const stop = new Promise<never>((_, no) => {
     timer = setTimeout(() => { ctl.abort(); no(new Error("time")); }, ms);
   });
-  return Promise.race([run(ctl.signal), stop]).finally(
+  // a door that throws at once must not leave the limit running alone
+  return Promise.race([(async () => run(ctl.signal))(), stop]).finally(
     () => clearTimeout(timer));
 }
 

@@ -68,7 +68,8 @@ async function seatRow(store: MarketingStore, client: string,
   } else if (DOOR_REFUSED.test(why)) {
     await marketingHeldAlarm(store, client, subject, "your work",
       marketingShown(`We refused our own call, so ${task.agent} has not run. `
-        + why, 400), at, "run");
+        + why, 400), at, "run", undefined, undefined, undefined, undefined,
+      task.jobNumber ?? undefined);
   }
 }
 

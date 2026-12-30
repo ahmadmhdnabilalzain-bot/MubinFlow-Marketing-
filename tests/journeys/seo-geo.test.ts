@@ -22,6 +22,8 @@ import {
 } from "../../packages/host-prod/src";
 import { pgRecords } from "../../packages/host-prod/src/kv";
 import { clientTold } from "../../packages/worker-service/src/client-told";
+import { noteNudge, reminded }
+  from "../../packages/worker-service/src/silence-nudge";
 import { queueClientMessage }
   from "../../packages/worker-service/src/client-messages";
 import { marketingChatKey } from "../../packages/contract/src";
@@ -225,7 +227,11 @@ describe("seo-geo client steps (SEO-10 to SEO-13)", () => {
           ...(link ? { link } : {}) });
       },
       heard: (o, key, shownAt, now) => clientTold(host.ports as never,
-        records, o.client, { base: key, keys: [key], shownAt, now }) };
+        records, o.client, { base: key, keys: [key], shownAt, now }),
+      nudge: {
+        reminded: (o, base, end, now) => reminded({ host, records } as never,
+          o.client, { base, scope: `search/${o.id}`, end, now }),
+        sent: (o, base, n) => noteNudge(records, o.client, base, n) } };
     const go = async (h: number, run: () => Promise<unknown>) => {
       w.clock.set(Date.parse(at(h)));
       await run();
