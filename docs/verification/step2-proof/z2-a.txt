@@ -16,3 +16,9 @@ Part 2: node tools/lead/prove.mjs 0ba5f9887d --jobs 1 --only <part>
   proof-rig-media (08:31Z-08:55Z): PASS, ORDER CASES 12, FAILED 0, 1366 s.
   Its todo check against origin/main did not run (ref not yet fetched).
   proof-random-pauses: started 08:58Z.
+
+Part 3, logo silent seat (08:55Z-09:10Z). Throwaway journey test over the
+  real logo makers, seats stood in; PLANT maker|judge|director, CLOSE
+  goon|none|page, BACK 5 (or 30), DAYS 30, vitest.journeys.config.ts.
+  13 cases run: clean delivered day 1; silent 5 days, 9 cases, delivered
+  day 6; never back, 3 cases, not delivered. Findings sent to the lead.
