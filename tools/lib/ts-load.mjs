@@ -4,12 +4,14 @@
 // a packages/*/src file. Needs node 22.15 or later (registerHooks).
 import { readFileSync } from 'node:fs';
 import { registerHooks, stripTypeScriptTypes } from 'node:module';
+import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 // the packages look for the repository from the working folder; a tool
 // may be run from any folder, so it names its own repository
+// (not a folder URL: `next build` cannot resolve one, web-imports.test)
 process.env.MARKETING_REPO_ROOT ||=
-  fileURLToPath(new URL('../..', import.meta.url));
+  path.resolve(fileURLToPath(import.meta.url), '../../..');
 
 const RELATIVE = /^\.{1,2}\//;
 const TRIES = ['.ts', '.tsx', '/index.ts', '/index.tsx'];
