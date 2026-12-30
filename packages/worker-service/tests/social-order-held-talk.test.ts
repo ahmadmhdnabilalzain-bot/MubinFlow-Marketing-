@@ -67,7 +67,7 @@ describe("a held talk buys no make", () => {
     s.ports.revise = async (...a) => {
       asked++;
       return ready ? real(...a) : { held: [{ order: "o1",
-        matter: "comment-sort/x", why: WHY, clock: true,
+        to: "account-manager", matter: "comment-sort/x", why: WHY, clock: true,
         at: "2026-12-21T08:00:00Z" }] } as never;
     };
     act(s, { kind: "comment", piece: "p1", text: "warmer" } as never);
@@ -102,7 +102,7 @@ describe("a held talk buys no make", () => {
     await r.tick();
     let ready = false;
     s.ports.revise = async (...a) => ready ? real(...a) : { held: [{
-      order: "o1", matter: "revise/x", why: WHY,
+      order: "o1", to: "account-manager", matter: "revise/x", why: WHY,
       at: "2026-12-21T08:00:00Z" }] } as never;
     act(s, { kind: "comment", piece: "p1", text: "warmer" } as never);
     await r.tick();

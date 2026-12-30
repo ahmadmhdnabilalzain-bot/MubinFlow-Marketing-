@@ -31,19 +31,22 @@ export const planted = async () => {
       "account-manager")]);
 };
 
+/** A shelf left out; the owner, which nothing forgives, named. */
+const BARE = [undefined, "account-manager"] as const;
+
 const PLANTED: [string, (s: ReturnType<typeof marketingMemoryStore>)
   => Promise<unknown>][] = [
   ["straight to the store", (s) => s.create(C, "alarm", row("order 1"))],
   ["a writer under another name", (s) =>
-    writer(s, C, "order 1", "o", "f", AT)],
+    writer(s, C, "order 1", "o", "f", AT, ...BARE)],
   ["the word run elsewhere in the call", (s) =>
-    writer(s, C, "order 1", "run", "run", AT)],
+    writer(s, C, "order 1", "run", "run", AT, ...BARE)],
   ["a neighbour in one Promise.all", (s) => Promise.all([
-    writer(s, C, "order 1", "o", "f", AT),
-    writer(s, C, "order 2", "o", "f", AT, "run")])],
+    writer(s, C, "order 1", "o", "f", AT, ...BARE),
+    writer(s, C, "order 2", "o", "f", AT, "run", "account-manager")])],
   ["a subject passed in as a parameter", (s) =>
-    (async (subject: string) => writer(s, C, subject, "o", "f", AT))(
-      "order 1")],
+    (async (subject: string) =>
+      writer(s, C, subject, "o", "f", AT, ...BARE))("order 1")],
   ["a caller with no types at all", (s) => s.create(C, "alarm",
     JSON.parse(JSON.stringify(row("order 1"))) as never)],
 ];
