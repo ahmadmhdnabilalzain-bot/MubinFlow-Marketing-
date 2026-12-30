@@ -11,7 +11,7 @@ import type { JobPorts, WebsiteOrderPorts } from "../src/types";
 const AT = "2026-12-21T08:00:00Z";
 const host = { run: {}, ports: { notify: { put: async () => ({ ok: true }) },
   store: { get: async () => ({ ok: false }),
-    list: async () => ({ ok: false }),
+    list: async () => ({ ok: true, records: [] }),
     acquireRunLease: async () => ({ ok: true }),
     renewRunLease: async () => ({ ok: true }),
     releaseRunLease: async () => ({ ok: true }) } } };

@@ -119,7 +119,12 @@ async function ask(q: Seat, prompt: string, limit?: number,
           : { maxCostUsd: usd }) });
       q.spend(a.costUsd);
       return a.text;
-    } catch (e) { q.budget.take(String((e as Error).message)); }
+    } catch (e) {
+      // a refused key or a held door answers the next call the same way
+      const shut = e as { account?: boolean; held?: unknown };
+      if (shut.account || shut.held) throw e;
+      q.budget.take(String((e as Error).message));
+    }
   }
 }
 
