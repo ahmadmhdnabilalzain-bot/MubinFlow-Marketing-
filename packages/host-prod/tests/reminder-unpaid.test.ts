@@ -111,7 +111,7 @@ describe("an unpaid order", () => {
   }, 300_000);
 
   it("is not asked to pay while payments are off", async () => {
-    const x = await world({ tier: "study" });
+    const x = await world({});
     expect(await threeDays(x, { env: { MARKETING_PAYMENTS: "0" } }))
       .toEqual([]);
   }, 300_000);

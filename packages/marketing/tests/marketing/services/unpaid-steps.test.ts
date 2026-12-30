@@ -18,10 +18,10 @@ const runsOf = async (r: Awaited<ReturnType<typeof m2aRig>>) => {
   return l.ok ? l.records.length : -1;
 };
 
-const oldStudy = (state: "paid") => ({
-  id: `${CLIENT}-study`, client: CLIENT, tier: "study",
+const signupOrder = (state: "paid") => ({
+  client: CLIENT, tier: "standard",
   period: { start: "2026-12-06", end: "2026-12-06", days: 1 },
-  lines: [{ kind: "study", quantity: 1, description: "Study",
+  lines: [{ kind: "service", quantity: 1, description: "Work",
     unitFils: 100, netFils: 100 }], netFils: 100, grossFils: 100,
   state, notices: [],
   createdAt: "2026-12-06T08:00:00.000Z" });
@@ -77,7 +77,7 @@ describe("no agent step runs for an unpaid period but the brief", () => {
     const r = await m2aRig({ paid: false });
     const gate = marketingSpendGate(r.ports.store as never);
     expect((await gate(CLIENT, PERIOD)).ok).toBe(false);
-    await order(r, { ...oldStudy("paid"), id: "o1", tier: "standard",
+    await order(r, { ...signupOrder("paid"), id: "o1",
       period: { start: "2026-12-01", end: "2026-12-31", days: 31 } });
     expect((await marketingPeriodPayment(r.ports.store as never, CLIENT,
       PERIOD)).paid).toBe(true);

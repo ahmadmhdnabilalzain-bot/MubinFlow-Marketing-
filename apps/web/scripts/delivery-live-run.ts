@@ -44,7 +44,7 @@ async function main() {
     ({ order: v.order, paid: v.paid, build: v.gate });
   log("1 order unpaid: the build is refused", gate(await view()));
   await w.w.book.saveOrder({ ...(await w.w.book.order(CLIENT, w.orderId))!,
-    id: `${CLIENT}-study`, tier: "study", state: "paid" });
+    id: `${CLIENT}-other`, state: "paid" });
   log("2 another order paid: still refused", gate(await view()));
   await payByEvent(w.w, CLIENT, w.orderId);
   log("3 its own order paid: the build may start", gate(await view()));

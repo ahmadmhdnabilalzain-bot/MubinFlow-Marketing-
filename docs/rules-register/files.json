@@ -23446,12 +23446,10 @@
   },
   {
    "id": "packages/contract/src/marketing-product-signup.ts",
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "// \"study\": on a record of the fee that once was; never ",
-    "written now ⏎ * read and never written (no record carries ",
-    "VAT). */"
+    "* read and never written (no record carries VAT). */"
    ],
    "check": "code",
    "evidence": [
@@ -39718,7 +39716,7 @@
   },
   {
    "id": "packages/site-deploy/src/scheduler-orders.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "website",
    "words": [
     "// before and after payment, never more than one in 24 ",
@@ -44735,7 +44733,7 @@
   },
   {
    "id": "packages/worker-service/src/ads-core.ts",
-   "rules": 8,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "/** Spreading the month: the days a plan covers at most. ",
@@ -45615,8 +45613,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/client-act-11.test.ts",
-    "packages/worker-service/tests/delay-late.test.ts"
+    "packages/worker-service/tests/ads-waits-kit.ts",
+    "packages/worker-service/tests/client-act-11.test.ts"
    ]
   },
   {
