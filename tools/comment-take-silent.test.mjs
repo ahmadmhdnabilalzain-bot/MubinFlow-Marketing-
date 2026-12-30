@@ -62,7 +62,7 @@ test('silence counts no try, one team row, closed by an answer',
     const [row] = await unreadComments(r, 'c');
     assert.equal(row.tries, 0);
     assert.ok(await takeComment({ records: r, ask: good, row }));
-    assert.equal((await r.list('senior-queue'))[0].value.status, 'closed');
+    assert.equal((await r.list('senior-queue'))[0].value.status, 'cleared');
   });
 
 test('a silent ruler gives no empty ruling and asks no person', async (t) => {

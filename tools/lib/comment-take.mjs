@@ -61,9 +61,6 @@ export async function unreadComments(records, client) {
   return out;
 }
 
-/** The team's one row of a silent seat on this comment. */
-const silentMatter = (c) => `${c.client}/${c.id}/silent`;
-
 /** A seat gave no answer: no try is counted, the clock asks again, and
  * from the third silence the team has one row, closed by an answer. */
 async function unanswered(records, row, e) {
@@ -73,17 +70,23 @@ async function unanswered(records, row, e) {
   await records.put(COMMENTS, keyOf(row.client, row.id), { ...row, quiet,
     error: String(e.message ?? e) });
   if (quiet.n < SILENT_TOLD) return;
-  await records.put('senior-queue', silentMatter(row), { client: row.client,
-    kind: 'comment-silent', seat: 'account-manager', status: 'open',
+  // one row a comment: a matter already open stays as it is
+  const was = await records.get('senior-queue', matterOf(row));
+  if (was?.status === 'open') return;
+  await records.put('senior-queue', matterOf(row), { client: row.client,
+    kind: 'comment-unread', silent: true, seat: 'account-manager',
+    status: 'open',
     reasons: ['the reading of a client comment has had no answer; it is '
       + 'asked again by itself'], at: quiet.since });
 }
 
 /** An answer came: the silent seat's row closes itself. */
 async function answered(records, row) {
-  const was = await records.get('senior-queue', silentMatter(row));
-  if (was?.status === 'open') await records.put('senior-queue',
-    silentMatter(row), { ...was, status: 'closed' });
+  const was = await records.get('senior-queue', matterOf(row));
+  if (was?.silent && was.status === 'open') {
+    await records.put('senior-queue', matterOf(row),
+      { ...was, status: 'cleared' });
+  }
 }
 
 /** The tries are spent: a talk still open goes to the seat above both,
