@@ -10,6 +10,8 @@ import { actOver, viewOver }
   from "../../../packages/host-prod/src/ads-doors";
 import { at, C, ORDER, own, rig } from
   "../../../packages/worker-service/tests/ads-kit";
+import { signingMaker } from
+  "../../../packages/worker-service/tests/ads-sign-kit";
 
 const now = vi.hoisted(() => ({ lang: "en" as "en" | "ar",
   view: undefined as unknown }));
@@ -33,7 +35,8 @@ const words: CreativeMaker = async (_c, _o, plan) => plan.platforms.map(
 async function world() {
   const r = rig();
   let clock = at(0);
-  r.ports.preview = adsPreviewOver(r.e as never, words, () => clock);
+  r.ports.preview = adsPreviewOver(r.e as never,
+    signingMaker(r.records, words), () => clock);
   r.st.linked = [own("meta"), own("tiktok")];
   const tick = async (h: number) => { clock = at(h); await r.tick(clock); };
   await r.pay();
