@@ -61,14 +61,7 @@ async function refused(env: MarketingToolEnv,
   message: string): Promise<MarketingToolAnswer> {
   await marketingPriceStale(env.ports, env.run.client, i.platform, message);
   return marketingToolNo(REASON[code] ?? "source-refused",
-<<<<<<< HEAD
-    `the source said (${code}): ${message}`);
-||||||| merged common ancestors
-    `the source said (${code}): ${message}`.slice(0, 400));
-=======
-    `the source said (${code}): ${message}. ${MARKETING_FIGURES_NOT_READ}`
-      .slice(0, 400));
->>>>>>> origin/claude/w-fourth-join
+    `the source said (${code}): ${message}. ${MARKETING_FIGURES_NOT_READ}`);
 }
 
 /** The figures a post list left out, by name, for the answer. */

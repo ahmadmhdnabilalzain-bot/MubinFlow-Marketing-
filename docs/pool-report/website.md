@@ -22,20 +22,12 @@ token is counted as four characters unless a line says it was measured.
 - Join: regenerated [skip ci]
 - Ledger 5dz: the study and the pool are for later [skip ci]
 
-<<<<<<< HEAD
 Ingest journal: 6616 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24, 2026-12-25, 2026-12-26, 2026-12-27.
-||||||| merged common ancestors
-Ingest journal: 6595 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
-2026-12-23, 2026-12-24, 2026-12-25.
-=======
-Ingest journal: 6601 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
-2026-12-23, 2026-12-24, 2026-12-25.
->>>>>>> origin/claude/w-fourth-join
 
 ## What it includes
 
-4689 sources, 26908 KB.
+4689 sources, 26907 KB.
 
 | segment | sources | size |
 | --- | --- | --- |

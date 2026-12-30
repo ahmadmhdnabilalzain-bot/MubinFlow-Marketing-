@@ -14,8 +14,8 @@ describe("the chat's limits", () => {
   it("reach no money stop: the model client is given no budget", () => {
     const src = readFileSync(path.resolve(import.meta.dirname, "..", "..",
       "..", "packages", "runner", "src", "sdk-session.ts"), "utf8");
-    // the file that builds the model call, with its other limit
-    expect(src).toContain("maxTurns: r.limits.maxTurns");
+    // the file that builds the model call, with no turn limit either
+    expect(src).not.toMatch(/maxTurns:/);
     expect(src).not.toMatch(/maxBudgetUsd/);
   });
 });

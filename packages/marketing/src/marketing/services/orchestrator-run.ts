@@ -21,7 +21,6 @@ import {
   marketingEnsureTask, marketingSetTask,
 } from "./orchestrator-tasks";
 import {
-<<<<<<< HEAD
   marketingKeepRun, marketingRunInstant, marketingRunStarted,
   marketingTalkUnpaid,
   marketingTellOnce as tellOnce,
@@ -33,16 +32,6 @@ import {
 import { marketingFinishKept } from "./orchestrator-kept";
 import { marketingKeptAll, marketingUnreadTell } from "./talks-read";
 import { marketingTalksOwed, marketingTellUnclosed } from "./talks-unclosed";
-||||||| merged common ancestors
-  marketingTalksOwed, marketingTalkTask, marketingTalkTurns,
-  marketingTellUnclosed, marketingUnclosedMark,
-} from "./talks-unclosed";
-=======
-  marketingTalkDueAt, marketingTalksOwed, marketingTalkTask,
-  marketingTalkTurns,
-  marketingTellUnclosed, marketingUnclosedMark,
-} from "./talks-unclosed";
->>>>>>> origin/claude/w-fourth-join
 
 type Ports = MarketingOrchestratorPorts;
 type Deps = MarketingOrchestratorDeps;
@@ -84,94 +73,6 @@ export async function countRuns(p: Ports, client: string, period: string):
   return r.records.filter((x) => ids.has(x.record.task)).length;
 }
 
-<<<<<<< HEAD
-||||||| merged common ancestors
-async function failedRun(p: Ports, task: MarketingTask, why: string):
-  Promise<void> {
-  const now = await p.clock.now();
-  const at = now.ok ? now.instant : "1970-01-01T00:00:00.000Z";
-  const n = await p.store.list(task.client, "agent-run",
-    (x) => x.task === task.id);
-  const run: MarketingAgentRun = { id: marketingKeyedId("run", task.id,
-    String(n.ok ? n.records.length : 0)), client: task.client,
-  task: task.id, agent: task.agent, model: "none", state: "failed",
-  usage: { inputTokens: 0, outputTokens: 0, cachedTokens: 0 },
-  actualCost: 0, startedAt: at, endedAt: at,
-  errorData: why.replace(/[^\x20-\x7e]/g, "?").slice(0, 400) || "failed" };
-  await p.store.create(task.client, "agent-run", run);
-}
-
-/** A task that asked a colleague stays blocked on the consult: its run
- * ending does not close it; the answer queues it again. */
-async function waitsForColleague(p: Ports, client: string, id: string) {
-  const t = await p.store.get(client, "task", id);
-  return t.ok && t.record.state === "blocked"
-    && t.record.blockedReason === "consult";
-}
-
-/** The talk is still this seat's to move: queued again, or, its turns
- * used up, held and told. */
-async function askAgain(p: Ports, task: MarketingTask) {
-  if (!(await marketingTalkTurns(p.store, task)).spent) {
-    await marketingSetTask(p.store, task.client, task.id, "queued");
-    return;
-  }
-  const now = await p.clock.now();
-  await marketingSetTask(p.store, task.client, task.id, "blocked", {
-    reason: "no-progress", note: "a talk is still open",
-    at: now.ok ? now.instant : "1970-01-01T00:00:00.000Z" });
-  await marketingTellUnclosed(p, task.client, task.id);
-}
-
-=======
-async function failedRun(p: Ports, task: MarketingTask, why: string):
-  Promise<void> {
-  const now = await p.clock.now();
-  const at = now.ok ? now.instant : "1970-01-01T00:00:00.000Z";
-  const n = await p.store.list(task.client, "agent-run",
-    (x) => x.task === task.id);
-  const run: MarketingAgentRun = { id: marketingKeyedId("run", task.id,
-    String(n.ok ? n.records.length : 0)), client: task.client,
-  task: task.id, agent: task.agent, model: "none", state: "failed",
-  usage: { inputTokens: 0, outputTokens: 0, cachedTokens: 0 },
-  actualCost: 0, startedAt: at, endedAt: at,
-  errorData: why.replace(/[^\x20-\x7e]/g, "?").slice(0, 400) || "failed" };
-  await p.store.create(task.client, "agent-run", run);
-}
-
-/** A task that asked a colleague stays blocked on the consult: its run
- * ending does not close it; the answer queues it again. */
-async function waitsForColleague(p: Ports, client: string, id: string) {
-  const t = await p.store.get(client, "task", id);
-  return t.ok && t.record.state === "blocked"
-    && t.record.blockedReason === "consult";
-}
-
-/** The talk is still this seat's to move: queued again, or, its turns
- * used up, the seat above is called in. With nobody left to call, the
- * task waits for the time it comes back. */
-async function askAgain(p: Ports, task: MarketingTask) {
-  const set = (state: MarketingTask["state"],
-    why?: Parameters<typeof marketingSetTask>[4]) =>
-    marketingSetTask(p.store, task.client, task.id, state, why);
-  if (!(await marketingTalkTurns(p.store, task)).spent) {
-    await set("queued");
-    return;
-  }
-  await marketingTellUnclosed(p, task.client, task.id);
-  if ((await marketingTalksOwed(p.store, task)).length === 0) {
-    // the carrier of the talk has nothing left to do
-    if (marketingTalkTask(task)) await set("done");
-    return;
-  }
-  const now = await p.clock.now();
-  const at = now.ok ? now.instant : "1970-01-01T00:00:00.000Z";
-  const due = await marketingTalkDueAt(p.store, task, at);
-  await set("blocked", { reason: "no-progress", at,
-    note: `a talk is still open; it comes back at ${due ?? at}` });
-}
-
->>>>>>> origin/claude/w-fourth-join
 async function ask(p: Ports, tools: ReturnType<Deps["tools"]["forRun"]>,
   task: MarketingTask) {
   try {

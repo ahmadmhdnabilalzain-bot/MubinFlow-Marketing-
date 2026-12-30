@@ -169,9 +169,9 @@ export async function main(argv) {
   return floorRow(a, async () => {
     const ev = evidenceNow();
     await ensureReferences({ evidence: true, pictures: splitRefused(
-        evidencePictures(ev, referencesOf(a.kind, a.sector), root)).reach,
-      ...(a.sector ? { videoNotes: { sector: a.sector, job: a.job } }
-        : {}) });
+      evidencePictures(ev, referencesOf(a.kind, a.sector), root)).reach,
+    ...(a.sector ? { videoNotes: { sector: a.sector, job: a.job } }
+      : {}) });
     const { claudeAsk } = await import('./lib/claude-ask.mjs');
     return judged(a, ev, claudeAsk);
   });

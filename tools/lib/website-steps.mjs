@@ -158,17 +158,6 @@ export async function runBound(step, ctx) {
   const made = asked.got;
   if (made?.ok === false) return made;
   if (made?.waits) return { ok: true, note: made.message };
-  // 5bb: the built folder's plan comes from the order's records, or the
-  // step is refused
-  const dir = step === 'website-build' && made.records?.find((r) =>
-    r.buildDir)?.buildDir;
-  if (dir) {
-    const bad = writePlan(order, path.resolve(path.dirname(file), dir));
-    if (bad.length) {
-      forgetPaid(file, step);
-      return fail('failed', bad.join('; '));
-    }
-  }
   const r = await fileMade(step, made, ctx);
   if (r.ok) passThrough(file, step);
   return r;

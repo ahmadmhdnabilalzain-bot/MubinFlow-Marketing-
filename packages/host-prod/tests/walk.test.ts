@@ -97,7 +97,7 @@ describe("a walk on the built host", () => {
       const period = await setUp(h);
       await priced(h);
       await h.openClient(C, OWNER);
-<<<<<<< HEAD
+      await paid(h);
       // the client was told of a stop: a walk that runs says it moves again
       const told = pgRecords(h.db, h.time.iso);
       await delayed({ host: serviceHost(h), records: told } as never, C, {
@@ -106,10 +106,6 @@ describe("a walk on the built host", () => {
       const moving = async () => (await queuedMessages(told, C))
         .filter((m) => /moving again/.test(m.en)).length;
       expect(await moving()).toBe(0);
-||||||| merged common ancestors
-=======
-      await paid(h);
->>>>>>> origin/claude/w-fourth-join
       const stop = new AbortController();
       const loop = (async () => {
         while (!stop.signal.aborted) {

@@ -3,12 +3,8 @@
 // headings; the code checks only the floor facts and the honesty of
 // the turn, and refuses with the reason when it must. A refused turn
 // changes nothing.
-<<<<<<< HEAD
 import type { MarketingDeclared } from "@payroll/contract";
-||||||| merged common ancestors
-=======
 import type { MarketingSaidYes } from "./intake-chat-examples";
->>>>>>> origin/claude/w-fourth-join
 import { marketingSectorListShown } from "./intake-chat-shown";
 import {
   marketingArabicChatFaults,
@@ -40,21 +36,7 @@ import { marketingWords } from "./chat-words";
 import {
   marketingNeedsTaken, type MarketingMaterialClaim,
 } from "./intake-needs";
-<<<<<<< HEAD
 import type { MarketingClaimsChecked } from "./intake-material-door";
-/** What the chat record holds of one field (the contract's ceilings):
- * a longer one is sent back to the agent, never cut. */
-const HEADING_HELD = 60;
-const SECTION_HELD = 2000;
-const SECTOR_HELD = 300;
-||||||| merged common ancestors
-/** What the chat record holds of one field (the contract's ceilings):
- * a longer one is sent back to the agent, never cut. */
-const HEADING_HELD = 60;
-const SECTION_HELD = 2000;
-const SECTOR_HELD = 300;
-=======
->>>>>>> origin/claude/w-fourth-join
 /** What one turn of the agent says and learns. */
 export type MarketingIntakeAgentTurn = {
   /** What the client reads: a question, a summary, anything. */
@@ -63,14 +45,6 @@ export type MarketingIntakeAgentTurn = {
   words?: string | undefined;
   /** Answers the client gave, each against its field in the service's
    * question set (contact, sector, site ...). */
-<<<<<<< HEAD
-  floor?: { field: string; value: string;
-    answer?: "yes" | "no" | "unclear" | undefined;
-    question?: string | undefined }[] |
-    undefined;
-||||||| merged common ancestors
-  floor?: { field: string; value: string }[] | undefined;
-=======
   /** The addresses the reply says were looked at, and those it only
    * writes: every address in `say` is in one of the two. */
   checked?: string[] | undefined;
@@ -79,8 +53,9 @@ export type MarketingIntakeAgentTurn = {
   found?: { field: string; value: string; from: string[] }[]
     | undefined;
   floor?: { field: string; value: string;
-    from?: number[] | undefined }[] | undefined;
->>>>>>> origin/claude/w-fourth-join
+    from?: number[] | undefined;
+    answer?: "yes" | "no" | "unclear" | undefined;
+    question?: string | undefined }[] | undefined;
   /** What the client just said of their business, or what they will not
    * have, that no field holds: kept in their profile (4zq). */
   remember?: string[] | undefined;
@@ -256,18 +231,10 @@ export function marketingChatApply(st: MarketingIntakeChatState,
     .filter(([k]) => !answered.has(k)));
   const listed = marketingLogoListed(st.service, s.deliverables, f.floor,
     sec.sector ?? st.sector);
-<<<<<<< HEAD
-  const next: MarketingIntakeChatState = { ...st, floor: f.floor,
-    ...(f.declined ? { declined: f.declined } : {}),
-    prefilled: left,
-||||||| merged common ancestors
-  const next: MarketingIntakeChatState = { ...st, floor: f.floor,
-    prefilled: left,
-=======
   const next: MarketingIntakeChatState = { ...st,
     floor: marketingExamplesLine(f.floor, s.benchmarks, at),
+    ...(f.declined ? { declined: f.declined } : {}),
     prefilled: left, readFrom: f.readFrom,
->>>>>>> origin/claude/w-fourth-join
     brief: b.brief, scenario, ready: false,
     ...(sec.sector === undefined ? {} : { sector: sec.sector,
       sectorWords: sec.sectorWords ?? "",

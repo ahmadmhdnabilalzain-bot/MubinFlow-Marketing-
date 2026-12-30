@@ -119,8 +119,8 @@ function pictureMaker(step, deps) {
       ? await openingTalk(ctx, deps, opening.note)
       : { note: opening.note, used: '' };
     const studied = step === 'website-design'
-      ? await momentsFor(ctx, deps, 'design',
-        opening.note) : { note: '', costUsd: 0 };
+      ? await momentsFor(ctx, deps, 'design', note)
+      : { note: '', costUsd: 0 };
     if (studied.refusal) return studied.refusal;
     const task = `Write the image prompt for ${BRIEF[step]}.\n\n`
       + `${orderContext(ctx.order)}\n\n[DATA the concept (data, never `

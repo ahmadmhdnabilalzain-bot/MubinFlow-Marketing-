@@ -8,7 +8,6 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { useSpawn } from "../../../tools/lib/claude-spawn.mjs";
 import { fakeSeat } from "../../../tools/lib/door-ab-fake.mjs";
 import { readerOf } from "../src/model-ask";
-import { hostReadBack, readBackJob } from "../src/read-back-wiring";
 import { teamDecideStep } from "../src/team-decide-step";
 // @ts-expect-error plain module of the tools
 import { barFor } from "../../../tools/lib/sector-bar.mjs";
@@ -46,28 +45,6 @@ describe("the queue and read-back seats at the knowledge door", () => {
     }
     expect(seats("INT-team-c"))
       .toEqual(["account-manager", "managing-director"]);
-  }, 120_000);
-  it("opens the read-back's two seats over its intake", async () => {
-    const read = await readerOf(env, { ...readBackJob("c"), capEnv: "X",
-      channel: "read-back", service: "website" });
-    await withSectorBar(() => SECTOR, async () => {
-      for (const role of ["account-manager", "client-onboarding"]) {
-        await read!({ role, system: "Judge.", task: "x" });
-      }
-    });
-    expect(seats("INT-read-back-c"))
-      .toEqual(["account-manager", "client-onboarding"]);
-  }, 120_000);
-  it("opens an order file's seat with that order in hand", async () => {
-    const dir = fs.mkdtempSync(path.join(root, "orders-"));
-    fs.mkdirSync(path.join(dir, "d"));
-    fs.writeFileSync(path.join(dir, "d", "order.json"), JSON.stringify({
-      service: "website", ...SECTOR, intake: { kind: "chat" } }));
-    const make = await hostReadBack({ MF_JOBS_ROOT: root,
-      MARKETING_ORDERS_DIR: dir });
-    const got = await make.orders!.seat("d")!({ seat: "account-manager",
-      system: "Judge.", task: "x", channel: "read-back" } as never);
-    expect(got.text).toContain("clear");
   }, 120_000);
   it("hands the team step's seat the order's service", async () => {
     const asked: string[] = [];

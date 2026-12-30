@@ -9,7 +9,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { standInAsk } from './lib/cards-standin.mjs';
 import { preflight, runCards } from './lib/cards-run.mjs';
-import { jobsRoot, MODELS, otherOrder, ROOT } from './lib/cards-test-kit.mjs';
+import { jobsRoot, MODELS, otherOrder, ROOT }
+  from './lib/cards-test-kit.mjs';
 import { madeOrder } from './lib/made-order.mjs';
 import { warnOver } from './lib/size-warn.mjs';
 

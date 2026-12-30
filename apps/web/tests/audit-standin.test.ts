@@ -19,15 +19,8 @@ describe("the chat stand-in", () => {
       order: "o-1", service } as never);
     expect(start).toMatchObject({ ok: true });
     const reply = await chatAct(ports, who, { kind: "reply", client: C, service,
-<<<<<<< HEAD
       text: "A home bakery. Yes to all of these. https://example.com/ "
-        + "@walkcafe" } as never);
-||||||| merged common ancestors
-      text: "A home bakery. https://example.com/ @walkcafe" } as never);
-=======
-      text: `A home bakery. https://example.com/ @walkcafe ${STORY}` } as
-      never);
->>>>>>> origin/claude/w-fourth-join
+        + `@walkcafe ${STORY}` } as never);
     expect(reply.message ?? "").toBe("");
     expect((await chatView(ports, C, service as never))?.ready).toBe(true);
     // the client confirms the list they were shown, as their page sends it

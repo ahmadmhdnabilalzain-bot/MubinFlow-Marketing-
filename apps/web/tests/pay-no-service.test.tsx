@@ -25,7 +25,7 @@ it("an order with no service on record shows nothing to pay", async () => {
   const id = chosen.order.id;
   await w.w.book.amend(CLIENT, id,
     { service: undefined, orderedServices: undefined } as never);
-  const need = await payNeed(w.owner, CLIENT, id);
+  const need = await payNeed(CLIENT, id);
   expect(need?.href ?? "/client/chat").toBe("/client/chat");
   const page = await html(await Checkout({
     params: Promise.resolve({ client: CLIENT }),

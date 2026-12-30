@@ -158,9 +158,12 @@ test("the screen choice's own asker names its talk at the real door",
     fs.writeFileSync(file, JSON.stringify(order));
     const seen = [];
     // a checking seat owes yes or no alone; the chooser gives its view
+    const met = `\n<bar>\n${barFor(order).points.map((p) =>
+      `${p.id}: yes - seen plainly on the screen`).join('\n')}\n</bar>`;
     useSpawn(fakeCommand((call) => (call.system.includes('Confirm or not.')
-      ? JSON.stringify({ settled: true, words: 'ok', verdict: 'pass' })
-      : JSON.stringify({ views: ['x'], says: 's', verdict: 'right' })),
+      // the door wants its bar block beside it, so it says its verdict
+      ? JSON.stringify({ settled: true, words: 'ok', verdict: 'pass' }) + met
+      : JSON.stringify({ views: ['x'], says: 's', verdict: 'right' }) + met),
     seen, 'choice'));
     const was = process.env.MF_JOBS_ROOT;
     process.env.MF_JOBS_ROOT = dir;

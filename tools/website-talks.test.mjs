@@ -7,7 +7,6 @@ import os from 'node:os';
 import path from 'node:path';
 import { matchDue, buildMatchProblems } from './lib/build-match.mjs';
 import { buildTalks, ranked } from './lib/build-talk.mjs';
-import { fileTalks } from './lib/talk-seat.mjs';
 import { deps, scratch } from './lib/interaction-testkit.mjs';
 import { builder, page, read, run, seat, world }
   from './lib/build-match-testkit.mjs';
@@ -96,7 +95,7 @@ test('g: with no repair left the talk goes to the manager', async () => {
   assert.deepEqual(read(w.file).talks.map(ruled), [true]);
 });
 
-test('R16: a ruling to go on lets the step and the approval pass',
+test('R16: a ruling lifts no differing headline: held with one row',
   async () => {
     const w = world();
     const r = await run(w, { ask: seat(['differs'], [], true) });

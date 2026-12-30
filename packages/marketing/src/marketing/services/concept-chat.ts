@@ -92,18 +92,7 @@ function judge(t: MarketingConceptAgentTurn,
   if (say === "") return "say is empty";
   if (t.request !== undefined) {
     const change = marketingChatClean(t.request.change);
-<<<<<<< HEAD
-    if (change === "" || change.length > MAX_CHANGE) {
-      return `the change is 1 to ${MAX_CHANGE} characters`;
-    }
-||||||| merged common ancestors
-    const change = marketingChatClean(t.request.change, MAX_CHANGE + 1);
-    if (change === "" || change.length > MAX_CHANGE) {
-      return `the change is 1 to ${MAX_CHANGE} characters`;
-    }
-=======
     if (change === "") return "the change is empty";
->>>>>>> origin/claude/w-fourth-join
     if (!shown.some((c) => c.id === t.request?.concept)) {
       return "name the concept by one of the ids shown: an adjustment "
         + "is of one concept the client has seen";
@@ -198,10 +187,7 @@ export function marketingConceptChat(d: MarketingConceptChatDeps) {
     }
     let notice: string | undefined;
     const earlier = await marketingEarlierTalks(store,
-      { client: client, own: `concepts, job ${job}` },
-      st.turns
-        .filter((x) => x.from === "client")
-        .at(-1)?.text);
+      { client: client, own: `concepts, job ${job}` });
     for (let n = 0; n < (d.tries ?? 3); n++) {
       const t = await d.agent({ ...(earlier ? { earlier } : {}),
         pictures: await marketingPictureNames(d.ports, st.client),

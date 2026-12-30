@@ -867,21 +867,9 @@
  {"dir":"library/discovery","files":[
   {"file":
    "index.md",
-<<<<<<< HEAD
    "hash":"h5eb95c9260",
-||||||| merged common ancestors
-   "hash":"hcf1522bc55",
-=======
-   "hash":"h03195d8e63",
->>>>>>> origin/claude/w-fourth-join
    "tags":[
-<<<<<<< HEAD
    "client","site","never","brief","questions","list","logo","words"
-||||||| merged common ancestors
-   "client","site","never","brief","questions","list","logo","read"
-=======
-   "client","site","never","brief","list","logo","questions","read"
->>>>>>> origin/claude/w-fourth-join
   ],"sections":[
    [1,1,"Website discovery: the meeting, held by you"],
    [14,2,"First question: what the business does"],
@@ -921,17 +909,11 @@
   ]},
   {"file":
    "staged-questions.md",
-<<<<<<< HEAD
    "hash":"h39bcdc159d",
-||||||| merged common ancestors
-   "hash":"hab3b1995c9",
-=======
-   "hash":"h0c3e9663e2",
->>>>>>> origin/claude/w-fourth-join
    "tags":[
-   "lines","client","list","never","open","record","closes","question"
+   "lines","client","list","record","never","open","questions","closes"
   ],"sections":[
-   [1,1,"The lines: the owner's set for each service"],
+   [1,1,"Staged questions: the owner's set for each service"],
    [11,2,"How a line closes"],
    [24,2,"How you ask"],
    [42,2,"Guardrails"],

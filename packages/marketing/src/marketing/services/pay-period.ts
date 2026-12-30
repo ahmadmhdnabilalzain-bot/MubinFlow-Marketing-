@@ -9,16 +9,9 @@ import { marketingPaidOrder } from "./paid-order";
 import { marketingFreeTalkTurn } from "./talk-before-payment";
 import { marketingOrderPlanKey } from "@payroll/contract";
 import type { MarketingStore } from "../ports";
-<<<<<<< HEAD
-import { marketingFreeBeforePayment } from "./pre-payment";
 import { marketingTalkTask } from "./talks-unclosed";
 import { marketingOwnClient } from "./own-order";
 import { marketingKeyedId } from "./common";
-||||||| merged common ancestors
-import { marketingFreeBeforePayment } from "./pre-payment";
-import { marketingKeyedId } from "./common";
-=======
->>>>>>> origin/claude/w-fourth-join
 
 /** The state of one client's period (its key): paid by a paid order of
  * it, and by nothing else. An unreadable store is unpaid, with why. */
@@ -72,31 +65,17 @@ export async function marketingStepGate(store: MarketingStore,
   s: { client: string; period: string; artifact: string;
     task?: string }):
   Promise<SpendVerdict> {
-<<<<<<< HEAD
   const period = s.task ? await marketingSubjectPeriod(store, s.client,
     s.task, s.period) : s.period;
+  if (s.artifact === "client-brief") return { ok: true };
   if ((await gate(s.client, period)).ok) return { ok: true };
   if (s.task && await marketingOwnTalk(store, s.client, s.task)) {
     return { ok: true };
   }
-||||||| merged common ancestors
-  if ((await gate(s.client, s.period)).ok) return { ok: true };
-=======
-  if (s.artifact === "client-brief") return { ok: true };
-  if ((await gate(s.client, s.period)).ok) return { ok: true };
->>>>>>> origin/claude/w-fourth-join
   if (s.task && await marketingFreeTalkTurn(store, s.client, s.task)) {
     return { ok: true };
   }
-<<<<<<< HEAD
-  if (await marketingFreeBeforePayment(store, s)) return { ok: true };
   return gate(s.client, period);
-||||||| merged common ancestors
-  if (await marketingFreeBeforePayment(store, s)) return { ok: true };
-  return gate(s.client, s.period);
-=======
-  return gate(s.client, s.period);
->>>>>>> origin/claude/w-fourth-join
 }
 
 /** The gate a walk or a queue worker holds: asks, then decides. */

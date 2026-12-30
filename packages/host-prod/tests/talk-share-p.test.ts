@@ -1,19 +1,7 @@
-<<<<<<< HEAD
-// Share P of the closed loop: the read-back page between the account
-// manager and the writer, and the search change set between the senior
-// seat and the maker. Both run for real (the runner's read-back step,
-// the search machine); only the model's words are stood in.
-import { HAVE_FORM } from "@payroll/marketing-worker-service";
-||||||| merged common ancestors
-// Share P of the closed loop: the read-back page between the account
-// manager and the writer, and the search change set between the senior
-// seat and the maker. Both run for real (the runner's read-back step,
-// the search machine); only the model's words are stood in.
-=======
 // Share P of the closed loop: the search change set between the senior
 // seat and the maker. The search machine runs for real; only the
 // model's words are stood in.
->>>>>>> origin/claude/w-fourth-join
+import { HAVE_FORM } from "@payroll/marketing-worker-service";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -21,7 +9,7 @@ import { describe, expect, it } from "vitest";
 import { newSearchOrder, tickSearchOrder, type SearchOrder } from
   "@payroll/marketing-worker-service";
 import { searchDoors, type Ask } from "../src/search-doors";
-import { chatted, signed } from "./signed-store";
+import { signed } from "./signed-store";
 import { counted } from "../../../tools/talk-probes/calls.mjs";
 import { probeFaults } from "../../../tools/talk-probes/shape.mjs";
 
@@ -59,55 +47,6 @@ const answering = (say: Say, calls: string[]): Ask => async (a) => {
     : { verdict: "returned", notes: [v] });
 };
 
-<<<<<<< HEAD
-/** A paid order in the real host, its page made by the two seats. */
-async function readBack(ask: Ask) {
-  const page = (o: ReadBackAsk) =>
-    checkedPage(o, { write: ask, check: ask }, AT);
-  const paid: string[] = [];
-  const w = await world("logo-identity", () => ({ readBack: { page },
-    logo: { id: "logo", owns: () => true, paid: async (p) => {
-      paid.push(p.order);
-      return { ok: true };
-    } } }));
-  await w.s.callback(w.ev.body, w.ev.signature);
-  await w.round();
-  chatted(w.h.ports.store, "Keep it short.");
-  const records = pgRecords(w.h.db, w.h.time.iso);
-  const step = readBackStep(w.h, { page });
-  const run = async () => { await step.run().catch(() => undefined); };
-  const record = async () => (await records.get<OrderReadBack>(
-    "order-read-back", `${CLIENT}/${w.order}`))!;
-  const told = async () => (await queuedMessages(records, CLIENT))
-    .map((m) => m.en).filter((t) => t.includes("Page "));
-  return { ...w, records, paid, run, record, told };
-}
-
-||||||| merged common ancestors
-/** A paid order in the real host, its page made by the two seats. */
-async function readBack(ask: Ask) {
-  const page = (o: ReadBackAsk) =>
-    checkedPage(o, { write: ask, check: ask }, AT);
-  const paid: string[] = [];
-  const w = await world("logo-identity", () => ({ readBack: { page },
-    logo: { id: "logo", owns: () => true, paid: async (p) => {
-      paid.push(p.order);
-      return { ok: true };
-    } } }));
-  await w.s.callback(w.ev.body, w.ev.signature);
-  await w.round();
-  const records = pgRecords(w.h.db, w.h.time.iso);
-  const step = readBackStep(w.h, { page });
-  const run = async () => { await step.run().catch(() => undefined); };
-  const record = async () => (await records.get<OrderReadBack>(
-    "order-read-back", `${CLIENT}/${w.order}`))!;
-  const told = async () => (await queuedMessages(records, CLIENT))
-    .map((m) => m.en).filter((t) => t.includes("Page "));
-  return { ...w, records, paid, run, record, told };
-}
-
-=======
->>>>>>> origin/claude/w-fourth-join
 /** A search order at its change set's approval, over the real doors. */
 async function searchRun(say: Say) {
   const calls: string[] = [];

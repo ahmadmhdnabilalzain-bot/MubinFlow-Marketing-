@@ -10,15 +10,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { marketingClientLine } from "../../packages/contract/src";
 import { LANGS, signedPaid, Trail, type Lang } from "./kit";
-<<<<<<< HEAD
-import { answerList, confirmBrief, SECRET, signUp, world } from "./world";
-import { briefChat } from "./website-wire";
-import { CARD_COLOURS } from "./website-cards";
-||||||| merged common ancestors
-import { confirmBrief, SECRET, signUp, world } from "./world";
-=======
 import { SECRET, signUp, world } from "./world";
->>>>>>> origin/claude/w-fourth-join
 
 describe.each(LANGS)("website journey (%s)", (lang: Lang) => {
   it("runs from sign-up to the concepts, or names the missing step",
@@ -34,24 +26,9 @@ describe.each(LANGS)("website journey (%s)", (lang: Lang) => {
       const early = await w.s.flow.pay(client, order.id,
         { success: "/ok", cancel: "/no" });
       expect(early).toMatchObject({ ok: false,
-<<<<<<< HEAD
-        code: "list-not-complete" });
-      await confirmBrief(w, client, job);
-      t.did("readback-confirm");
-      // the chat held and handed over: its signed intake opens the file
-      const chat = await briefChat(w, client, order.id, lang,
-        CARD_COLOURS);
-      if (!chat.handed.ok) throw new Error(chat.handed.message);
-      await answerList(w, client, order.id);
-||||||| merged common ancestors
-        code: "brief-not-confirmed" });
-      await confirmBrief(w, client, job);
-      t.did("readback-confirm");
-=======
         code: "order-waits" });
       await saidYes(w, client, order);
       t.did("brief-yes");
->>>>>>> origin/claude/w-fourth-join
       const asked = await w.s.flow.pay(client, order.id,
         { success: "/ok", cancel: "/no" });
       if (!asked.ok) throw new Error(asked.message);

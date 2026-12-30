@@ -142,13 +142,8 @@ async function open(k: HostKit) {
     /** The provider's call-back, verified and acted on once. */
     callback: (body: string, sig: string) => handleCallback({ book,
       pay: chosen.port, supplier: SUPPLIER, now, onPaid,
-<<<<<<< HEAD
-      owed: flow.owed, onHeld: holds.onHeld }, body, sig),
-||||||| merged common ancestors
-      pay: chosen.port, supplier: SUPPLIER, now, onPaid }, body, sig),
-=======
+      owed: flow.owed, onHeld: holds.onHeld,
       onThirdFailure: hooks.cardFailedOf(k.prod) }, body, sig),
->>>>>>> origin/claude/w-fourth-join
     /** An invoice as a PDF: asked of the book, never from the URL. */
     async pdf(client: string, number: string) {
       const v = await book.invoice(client, number);

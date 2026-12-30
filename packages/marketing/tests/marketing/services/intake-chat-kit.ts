@@ -78,20 +78,12 @@ export function scriptedWith(first: boolean, ...steps: Script[]) {
     const t = withPositioning(await s(i), i.state.floor,
       i.state.positioning !== undefined);
     const spoke = i.state.turns.some((x) => x.from === "client");
-<<<<<<< HEAD
-    const n2 = t.ready && !i.state.needs && t.needs === undefined
-      ? { ...t, needs: NEEDS } : t;
+    const n2 = filing(t.ready && !i.state.needs && t.needs === undefined
+      ? { ...t, needs: NEEDS } : t);
     const said = { consent: [{ picture: "*",
       says: "not_mentioned" as const }], ...n2 };
     const out = said.floor
       ? { ...said, floor: heldAlready(i, said.floor) } : said;
-||||||| merged common ancestors
-    const n2 = t.ready && !i.state.needs && t.needs === undefined
-      ? { ...t, needs: NEEDS } : t;
-=======
-    const n2 = filing(t.ready && !i.state.needs && t.needs === undefined
-      ? { ...t, needs: NEEDS } : t);
->>>>>>> origin/claude/w-fourth-join
     return first && spoke && i.state.sector === undefined
       && out.sector === undefined ? { ...out, sector: SECTOR } : out;
   };
@@ -125,22 +117,13 @@ export async function chatRig(steps: Script[],
     o.logos ?? {}) } });
   const s = scripted(...steps);
   const rv = verdicts(...v);
-<<<<<<< HEAD
-  const base = marketingIntakeChat({ ports: r.ports, agent: s.agent,
-    reviewer: rv.reviewer, saying: o.saying,
-||||||| merged common ancestors
-  const base = marketingIntakeChat({ ports: r.ports, agent: s.agent,
-    reviewer: rv.reviewer,
-=======
   const base = marketingIntakeChat({ ports: r.ports,
     agent: opening(s.agent),
-    reviewer: rv.reviewer,
->>>>>>> origin/claude/w-fourth-join
+    reviewer: rv.reviewer, saying: o.saying,
     ...(o.reader ? { reader: async ({ bytes }) => ({ ok: true as const,
       text: new TextDecoder().decode(bytes) }) } : {}) });
   /** The client always names its favourite page, so the references the
    * scripts record are ones the client typed (LEDGER 4pj). */
-<<<<<<< HEAD
   // a test with no page declares that it shows no list
   // `plain` sends only what is typed, as an answer to a question
   const chat = { ...base, plain: base.reply.bind(base),
@@ -150,14 +133,7 @@ export async function chatRig(steps: Script[],
     approve: (c: string,
       shown: MarketingShownList = MARKETING_NO_LIST_SHOWN) =>
       base.approve(c, shown),
-    reply: (c: string, w: string) => base.reply(c, `${w} ${LIKES}`) };
-||||||| merged common ancestors
-  const chat = { ...base,
-    reply: (c: string, w: string) => base.reply(c, `${w} ${LIKES}`) };
-=======
-  const chat = { ...base,
     reply: (c: string, w: string) => base.reply(c, `${w} ${LIKES} ${STORY}`) };
->>>>>>> origin/claude/w-fourth-join
   return { r, chat, seen: s.seen, reviews: rv.seen };
 }
 

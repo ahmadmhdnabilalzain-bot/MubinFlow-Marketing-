@@ -75,11 +75,12 @@ function found(row, at, table) {
   judge: judged(row, at), add: !!row.add };
 }
 
-// an answer to a review's findings on a document, or to a ruling on it, is
-// that document's step; null when the step is no document's
+// an answer to a review's findings on a document, or to a ruling on it,
+// is that document's step; null when the step is no document's
 function docsOf(step, root) {
   const base = baseOf(step ?? "");
-  const name = /^(?:answers|ruled)-(.+?)(-v\d+)?$/.exec(base)?.[1] ?? base;
+  const name = /^(?:answers|ruled)-(.+?)(-v\d+)?$/.exec(base)?.[1]
+    ?? base;
   return name && isDocument(name, root)
     ? documentActions(name, { root }) : null;
 }

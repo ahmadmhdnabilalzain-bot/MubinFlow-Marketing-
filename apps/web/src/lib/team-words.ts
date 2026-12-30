@@ -105,7 +105,6 @@ export const KINDS: Record<string, L> = {
   "client-not-told": l("A message to a client has not been sent, so "
     + "nothing is approved by silence", "لم تُرسل رسالة إلى العميل، فلا "
     + "يُعتمد شيء بالسكوت"),
-<<<<<<< HEAD
   // both lines are the queue's own lead, until its Arabic is checked
   "agent-asks": l("What is waiting for one of us", "ما ينتظر أحدنا"),
   "waits-for-yes": l("We did not make a change the client asked for, and "
@@ -115,13 +114,10 @@ export const KINDS: Record<string, L> = {
     "لم يشاهد أحد هذا الفيلم بعد"),
   "talk-holds-piece": l("A talk about this piece is not yet confirmed, so "
     + "it is held", "لم يُؤكد بعد نقاش حول هذه القطعة، فهي محجوزة"),
-||||||| merged common ancestors
-=======
   "card-failed-thrice": l("A client's card has failed three times on one "
     + "order. Nothing was charged and no work has started. Contact them",
     "تعذر الدفع ببطاقة العميل ثلاث مرات في طلب واحد. لم يُخصم أي مبلغ "
     + "ولم يبدأ العمل. تواصلوا معه"),
->>>>>>> origin/claude/w-fourth-join
 };
 export const kindWords = (kind: string, lang: Lang): string =>
   KINDS[kind]?.[lang] ?? kind;
@@ -196,8 +192,8 @@ export const REFUSED: Record<string, L> = {
     + "read, or the order stops.", "يُغلق هذا البند تلقائياً عند إمكان "
     + "قراءة التعليقات أو توقف الطلب."),
   "note-needed": l("Write what you did first.", "اكتبوا ما فعلتم أولاً."),
-  "note-long": l("Your note is over 500 letters. Shorten it.",
-    "ملاحظتكم تزيد على 500 حرف. اختصروها."),
+  "note-long": l("Too long for one note. Send a file, or two notes.",
+    "أطول من ملاحظة واحدة. أرسلوها في ملف أو على ملاحظتين."),
   "not-found": WORDS.gone,
   moved: held("This row was answered or changed since the page was read; "
     + "nothing more was done."),

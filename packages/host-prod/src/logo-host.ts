@@ -22,13 +22,7 @@ const lib = (f: string) => import(pathToFileURL(path.resolve(
 type Chat = { floor?: Record<string, { value: string }>; sector?: string;
   confirmedAt?: string; deliverables?: { list: string[];
     confirmedSha256?: string }; uploads?: { name: string; ref: string;
-<<<<<<< HEAD
-    at: string; field?: string }[] };
-||||||| merged common ancestors
-    field?: string }[] };
-=======
-    field?: string }[]; benchmarks?: MarketingExample[] };
->>>>>>> origin/claude/w-fourth-join
+    at: string; field?: string }[]; benchmarks?: MarketingExample[] };
 
 /** The client's own answers on their thread, by the fact asked. */
 export type Given = { fact: string; text: string }[];

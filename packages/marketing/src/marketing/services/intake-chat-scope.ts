@@ -71,13 +71,6 @@ export function marketingScopeBenchmarks(st: MarketingIntakeChatState,
     const like = marketingChatClean(b.like);
     if (like === "") problems.push("say what the client likes about "
       + "each reference");
-<<<<<<< HEAD
-    else if (b.handle !== undefined) {
-      const h = marketingChatClean(b.handle).toLowerCase();
-||||||| merged common ancestors
-    else if (b.handle !== undefined) {
-      const h = marketingChatClean(b.handle, 80).toLowerCase();
-=======
     else if (b.url === undefined && b.handle === undefined) {
       const named = marketingChatClean(b.named ?? "");
       // typed by them here, or shown to them and said yes to
@@ -89,24 +82,15 @@ export function marketingScopeBenchmarks(st: MarketingIntakeChatState,
         seen.add(named); value.push({ named, like });
       }
     } else if (b.handle !== undefined) {
-      const h = marketingChatClean(b.handle, 80).toLowerCase();
->>>>>>> origin/claude/w-fourth-join
+      const h = marketingChatClean(b.handle).toLowerCase();
       const plat = MARKETING_HANDLE_PLATFORMS.find((p) => p === b.platform);
-<<<<<<< HEAD
-      if (!/^@[\w.]{1,60}$/.test(h) || !said.includes(h)) problems.push(
-        `"${h}" is not a handle the client typed`);
-||||||| merged common ancestors
-      if (!/^@[\w.]{1,60}$/.test(h) || !said.includes(h)) problems.push(
-        `"${h.slice(0, 60)}" is not a handle the client typed`);
-=======
       const by = said.includes(h) ? undefined
         : heldYes(st, (x) => "handle" in x && x.handle === h)
           ?? marketingConfirmed(st, b.named, (x) => flat(x).includes(h),
             b.confirm);
       if (!/^@[\w.]{1,60}$/.test(h) || by === null) problems.push(
-        `"${h.slice(0, 60)}" is not a handle the client typed or `
+        `"${h}" is not a handle the client typed or `
         + "confirmed: show it and wait for their answer");
->>>>>>> origin/claude/w-fourth-join
       else if (!plat) problems.push(`${h}: the platform is one of ${
         MARKETING_HANDLE_PLATFORMS.join(", ")}`);
       else if (!seen.has(h)) {
@@ -115,18 +99,12 @@ export function marketingScopeBenchmarks(st: MarketingIntakeChatState,
       }
     } else {
       const url = marketingChatAddress(b.url ?? "");
-<<<<<<< HEAD
-      if (!url) problems.push(`"${String(b.url)}" is not a `
-||||||| merged common ancestors
-      if (!url) problems.push(`"${String(b.url).slice(0, 60)}" is not a `
-=======
       const form = marketingAddressForm(url ?? "");
       const by = !url || typedAsAddress(typed, bare(url)) ? undefined
         : heldYes(st, (x) => "url" in x && x.url === url)
           ?? marketingConfirmed(st, b.named, (x) =>
             marketingAddressesIn(x).includes(form!), b.confirm);
-      if (!url) problems.push(`"${String(b.url).slice(0, 60)}" is not a `
->>>>>>> origin/claude/w-fourth-join
+      if (!url) problems.push(`"${String(b.url)}" is not a `
         + "web address; an account handle goes in `handle` with its "
         + "platform and is never made into a web address");
       else if (by === null) problems.push(`${url} is not an address the `
@@ -140,41 +118,6 @@ export function marketingScopeBenchmarks(st: MarketingIntakeChatState,
   return { value, changed: !same, problems };
 }
 
-<<<<<<< HEAD
-/** The style direction picked: one of the set's three, by id. */
-export function marketingScopeDirection(st: MarketingIntakeChatState,
-  t: MarketingIntakeAgentTurn, spoke: boolean):
-Result<string | undefined> {
-  if (t.directionPick === undefined) {
-    return { value: st.directionPicked, changed: false, problems: [] };
-  }
-  const ids = marketingIntakeSet(st.service).guardrails.directions
-    .map((d) => d.id);
-  const pick = marketingChatClean(t.directionPick);
-  const problems = !spoke ? ["no direction is recorded before the "
-    + "client speaks"] : ids.includes(pick) ? []
-    : [`directionPick is one of: ${ids.join(", ")}`];
-  return { value: problems.length > 0 ? st.directionPicked : pick,
-    changed: problems.length === 0 && pick !== st.directionPicked,
-    problems };
-||||||| merged common ancestors
-/** The style direction picked: one of the set's three, by id. */
-export function marketingScopeDirection(st: MarketingIntakeChatState,
-  t: MarketingIntakeAgentTurn, spoke: boolean):
-Result<string | undefined> {
-  if (t.directionPick === undefined) {
-    return { value: st.directionPicked, changed: false, problems: [] };
-  }
-  const ids = marketingIntakeSet(st.service).guardrails.directions
-    .map((d) => d.id);
-  const pick = marketingChatClean(t.directionPick, 40);
-  const problems = !spoke ? ["no direction is recorded before the "
-    + "client speaks"] : ids.includes(pick) ? []
-    : [`directionPick is one of: ${ids.join(", ")}`];
-  return { value: problems.length > 0 ? st.directionPicked : pick,
-    changed: problems.length === 0 && pick !== st.directionPicked,
-    problems };
-=======
 /** An example recorded answers the `references` line, whenever it was
  * named: it is not asked for again (5dv). The agent's own answer to the
  * line, once given, stands. */
@@ -186,7 +129,6 @@ MarketingIntakeChatState["floor"] {
   const value = list.map((b) => `${"url" in b ? b.url
     : "handle" in b ? b.handle : b.named}: ${b.like}`).join("; ");
   return { ...floor, references: { value, at } };
->>>>>>> origin/claude/w-fourth-join
 }
 
 /** Which assets the client lacks: recorded when given, never guessed. */

@@ -146,14 +146,8 @@ function door(o: Parameters<typeof rig>[0] = {}) {
     return change?.old.id === "b" ? [{ ...A, id: "b" }] : [D, B, A];
   };
   const preview = adsPreviewOver(r.e as never, preflightMaker(
-<<<<<<< HEAD
-    r.e as never, inner, readWith(s), async () => undefined, () => START),
-    () => START);
-||||||| merged common ancestors
-    r.e as never, inner, readWith(s), () => START), () => START);
-=======
-    r.e as never, inner, readWith(s), yesSigner, () => START), () => START);
->>>>>>> origin/claude/w-fourth-join
+    r.e as never, inner, readWith(s), yesSigner, async () => undefined,
+    () => START), () => START);
   return { r, s, preview, made: () => made };
 }
 

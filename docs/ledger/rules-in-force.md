@@ -2887,4 +2887,8 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   and what follows step 2 waits for their word.
 - 5em: finished and checked sub-sessions are archived; as many workers as the
   work needs are opened; all five tasks are finished one after the other, each
-  with its proof, without waiting for a new word in between.
+  with its proof, without waiting for a new word in between. Then, about 08:15
+  UTC, on sub-sessions from before the five tasks: "if it contradicts with the
+  stuff that we are doing ... definitely no changes in the plan. We have to
+  finish step 2 now, then task 3, 4, 5, whatever is pending." It confirms 5ec:
+  that older work is not used.

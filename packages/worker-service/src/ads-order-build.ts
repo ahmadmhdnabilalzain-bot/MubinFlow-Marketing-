@@ -27,17 +27,11 @@ export async function build(r: AdsRun): Promise<AdsGo> {
   delete r.s.held.release;
   await dropAsks(r);
   for (const pp of r.s.plan!.platforms) {
-<<<<<<< HEAD
     const x = pp.platform, want = printOf(r.s, x), place = `build-${x}`;
     const had = r.s.built[x];
     if (had && want !== undefined && had.print !== want
       && !r.s.launched[x]) await stale(r, x, had.campaignId);
-    if (r.s.built[x]) continue;
-||||||| merged common ancestors
-    if (r.s.built[pp.platform]) continue;
-=======
-    if (r.s.built[pp.platform] || waitsOn(r.s, pp.platform)) continue;
->>>>>>> origin/claude/w-fourth-join
+    if (r.s.built[x] || waitsOn(r.s, x)) continue;
     // a share under the platform's own minimum is refused: nothing is
     // built, and the client is told once to raise the budget or drop it
     const f = r.s.plan!.forecast?.platforms.find((x) =>

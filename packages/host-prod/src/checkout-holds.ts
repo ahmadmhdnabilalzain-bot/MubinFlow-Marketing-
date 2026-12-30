@@ -2,18 +2,12 @@
 // forward: one set of hooks for the sign-up flow, used by the host and
 // by the app, so the two cannot differ (LEDGER 5bf, 4un).
 import { marketingChatKey } from "@payroll/contract";
-<<<<<<< HEAD
 import { heldReasons, secondReason, secondsOf }
   from "@payroll/marketing-signup";
-import { fileMatter } from "@payroll/marketing-worker-service";
-||||||| merged common ancestors
-import { fileMatter } from "@payroll/marketing-worker-service";
-=======
 import {
   marketingClientHas, marketingOrderAsk, marketingServiceWaits,
 } from "@payroll/marketing/marketing";
 import { fileMatter, logoEvents } from "@payroll/marketing-worker-service";
->>>>>>> origin/claude/w-fourth-join
 import { languagesAsked } from "../../../tools/lib/social-languages.mjs";
 import { adsFormGate } from "./ads-checkout";
 import type { ProdHost } from "./build";
@@ -123,7 +117,6 @@ const unpricedOf = (prod: ProdHost | undefined) =>
         kind: "price-not-set", at: prod.time.iso(), reasons: [why] });
   };
 
-<<<<<<< HEAD
 /** Money held, or paid twice: the account manager's matter, each filed
  * once. */
 const heldOf = (prod: ProdHost | undefined) =>
@@ -151,8 +144,8 @@ const heldOf = (prod: ProdHost | undefined) =>
       await records.put("senior-queue", twice,
         { kind: "payment-twice", ...matter([secondReason(o, x)]) });
     }
-||||||| merged common ancestors
-=======
+  };
+
 /** A third card failure on one order: the Account Manager has the
  * matter, once, however often it fails after. */
 export const cardFailedOf = (prod: ProdHost | undefined) =>
@@ -168,7 +161,6 @@ export const cardFailedOf = (prod: ProdHost | undefined) =>
       order: o.id, seat: "account-manager", kind: "card-failed-thrice",
       status: "open", at: prod.time.iso(), reasons: ["the card has "
         + "failed three times on this order: the client may need help"] });
->>>>>>> origin/claude/w-fourth-join
   };
 
 /** The hooks. The ads form lives in the production host's database, so

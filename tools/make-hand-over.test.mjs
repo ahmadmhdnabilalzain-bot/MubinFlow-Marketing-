@@ -7,7 +7,6 @@ import { run } from './lib/concept-flow-kit.mjs';
 import { assessInput, briefInput, inOrder, openOrder, read, says, session,
   readText, signs, submits, workdir, write, writesRead }
   from './lib/make-testkit.mjs';
-import { STOPPED } from './lib/talk-ruling.mjs';
 import { ownSeat } from './lib/own-seat-testkit.mjs';
 
 const NAME = { 'name-ar': 'مخبز الصباح' };

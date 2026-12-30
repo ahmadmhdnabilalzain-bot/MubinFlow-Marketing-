@@ -32,7 +32,6 @@ export * from "./intake-ad-media";
 export * from "./intake-chat";
 export * from "./intake-chat-reopened";
 export * from "./intake-chat-history";
-export * from "./intake-held-line";
 export * from "./intake-chat-apply";
 export * from "./intake-chat-facts";
 export * from "./intake-chat-fields";
@@ -218,7 +217,6 @@ export * from "./library";
 export * from "./result-lessons";
 export * from "./result-lessons-guards";
 export * from "./result-lessons-trait";
-<<<<<<< HEAD
 export * from "./orchestrator-orders";
 export * from "./consent-record";
 export * from "./consent-door";
@@ -238,8 +236,6 @@ export { marketingAskAnswer, marketingAskClose, marketingAskGoOn,
 export { marketingMessageKey } from "./consent-state";
 export * from "./consent-pictures";
 export * from "./record-apart";
-||||||| merged common ancestors
-=======
 export * from "./examples-of";
 export {
   marketingAgreedPlatforms, type MarketingAgreedForm,
@@ -250,4 +246,3 @@ export type { MarketingFormGuide, MarketingFormPort,
   MarketingOrderForm } from "./intake-chat-order-form";
 export * from "./paid-level";
 export * from "./paid-order";
->>>>>>> origin/claude/w-fourth-join

@@ -12,8 +12,8 @@ import { documentMark, standing, trailOf }
   from './approval-gate.mjs';
 import { movedUnderAsk, movedWhy } from './handed-print.mjs';
 import { writeAtomic } from './atomic-write.mjs';
-import { bodyOf, buildSystem, declared, modelOf, readRecord, writeRecord,
-  writeReview } from '../media-review.mjs';
+import { bodyOf, buildSystem, declared, modelOf, readRecord,
+  writeRecord, writeReview } from '../media-review.mjs';
 import { findingsOf, FINDINGS_NOTE } from './may-lift.mjs';
 import { stampTalk } from './media-talk.mjs';
 import { docsDir, readOrder } from './card-record.mjs';

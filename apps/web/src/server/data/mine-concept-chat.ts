@@ -80,16 +80,6 @@ export async function sayConcepts(seat: Seat, client: string,
   Promise<Result<{ say: string; adjustment?: number }>> {
   const k = await seatFor(seat, client, ["client-owner"]);
   if (!k.ok) return k;
-<<<<<<< HEAD
-  if (tooLong(words, "chat")) {
-    return no("too-long", "shorten the words and send them again");
-  }
-||||||| merged common ancestors
-  if (tooLong(words)) {
-    return no("too-long", "shorten the words and send them again");
-  }
-=======
->>>>>>> origin/claude/w-fourth-join
   const job = await orderOfJobId(seat, client, order);
   if (!job) return no("not-found", "there is no such order");
   const paid = await k.value.ports.store.get(client, "signup-order", order);

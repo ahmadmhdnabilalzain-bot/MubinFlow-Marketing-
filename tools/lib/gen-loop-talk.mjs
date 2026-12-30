@@ -4,10 +4,7 @@
 // what is still open. The words are the seat's own each time.
 import { settledOf } from './strict-answer.mjs';
 import { liftSeat } from './talk-seats.mjs';
-import fs from 'node:fs';
 import { rowsFor } from './gen-loop-part.mjs';
-import { jsonOf } from './gen-loop-record.mjs';
-import { readAnswer } from './gen-loop-answer.mjs';
 import { LoopRefusal } from './gen-loop-config.mjs';
 import { answerOrFile, lastPoints, mendOrHold, quiet, readable }
   from './talk-quiet.mjs';

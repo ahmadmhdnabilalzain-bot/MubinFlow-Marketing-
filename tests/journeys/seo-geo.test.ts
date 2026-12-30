@@ -31,14 +31,8 @@ import { startSearchFromChat }
   from "../../apps/web/src/server/search-start";
 import { stripePay } from "../../packages/pay-stripe/src";
 import { LANGS, signedPaid, Trail, type Lang } from "./kit";
-<<<<<<< HEAD
 import { fillSearchForm, payAndStart, signUp, world } from "./world";
-||||||| merged common ancestors
-import { payAndStart, signUp, world } from "./world";
-=======
-import { payAndStart, signUp, world } from "./world";
 import { saidYes } from "./signed-intake";
->>>>>>> origin/claude/w-fourth-join
 import { sendMail } from "./mail";
 
 const approvals = JSON.parse(readFileSync(new URL(

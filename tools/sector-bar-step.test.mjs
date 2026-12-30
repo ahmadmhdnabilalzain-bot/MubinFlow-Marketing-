@@ -107,6 +107,8 @@ test('blind: letters only, the same sheets of every walk, one call for '
   const compared = asked.filter((q) => q.step !== 'talk');
   const ranks = compared;
   assert.equal(ranks.length, STUDIES.length);
+  // then one word of the comparing seat's own for the builder
+  assert.equal(asked.length, compared.length + 1);
   assert.ok(compared.length > 0
     && compared.every((q) => q.files.length <= 20));
   const [rank] = ranks;

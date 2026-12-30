@@ -45,6 +45,7 @@ const fieldKeys = Object.keys(MARKETING_INTAKE_FIELDS)
 test('the readers find the lists (the test is not vacuous)', () => {
   assert.ok(signup.includes('website'));
   assert.ok(intake.includes('website') && intake.includes('logo-identity'));
+  assert.ok(fieldKeys.includes('website'));
 });
 
 test('the chat starts for the order service, not a fixed one', () => {
@@ -70,6 +71,7 @@ for (const s of LAUNCH) {
   test(`${s.name}: intake path`, () => {
     const id = of(intake);
     assert.ok(id, `none of ${s.ids.join(', ')} is an intake service`);
+    assert.ok(fieldKeys.includes(id), `${id} has no field set`);
     assert.ok(fs.existsSync(`${root}org/intake/${id}.json`),
       `org/intake/${id}.json is missing`);
   });

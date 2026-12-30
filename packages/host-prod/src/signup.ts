@@ -63,13 +63,8 @@ export async function signupOf(h: ProdHost, o: SignupOptions = {}) {
       payload: { order: order.id } });
   };
   const paidWorld = { book, pay: chosen.port, supplier, now, onPaid,
-<<<<<<< HEAD
-    owed: flow.owed, onHeld: holds.onHeld };
-||||||| merged common ancestors
-  const paidWorld = { book, pay: chosen.port, supplier, now, onPaid };
-=======
+    owed: flow.owed, onHeld: holds.onHeld,
     onThirdFailure: cardFailedOf(h) };
->>>>>>> origin/claude/w-fourth-join
   const callback = (body: string, sig: string) =>
     handleCallback(paidWorld, body, sig);
   h.useCallback(callback);

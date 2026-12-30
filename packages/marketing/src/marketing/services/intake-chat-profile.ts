@@ -84,44 +84,8 @@ export function marketingChatProduct(st: Pick<MarketingIntakeChatState,
   return named.length === 1 ? named[0] : marketingDossierProduct(d);
 }
 
-<<<<<<< HEAD
-/** One floor answer from the facts of its area, newest first; what
- * does not fit is counted, never cut unsaid. */
-function answerOf(says: string[]): string {
-  const kept: string[] = [];
-  for (const [i, say] of says.entries()) {
-    const more = says.length - i - 1;
-    const text = [...kept, say].join("; ");
-    if (kept.length && text.length > HELD - (more ? 40 : 0)) {
-      return `${kept.join("; ")} (and ${says.length - i} more lines in `
-        + "their profile)";
-    }
-    kept.push(say);
-  }
-  // one line longer than an answer holds is told as shortened
-  return marketingChatClean(kept.join("; "));
-}
-||||||| merged common ancestors
-/** One floor answer from the facts of its area, newest first; what
- * does not fit is counted, never cut unsaid. */
-function answerOf(says: string[]): string {
-  const kept: string[] = [];
-  for (const [i, say] of says.entries()) {
-    const more = says.length - i - 1;
-    const text = [...kept, say].join("; ");
-    if (kept.length && text.length > HELD - (more ? 40 : 0)) {
-      return `${kept.join("; ")} (and ${says.length - i} more lines in `
-        + "their profile)";
-    }
-    kept.push(say);
-  }
-  // one line longer than an answer holds is told as shortened
-  return marketingToldCut(marketingChatClean(kept.join("; ")), HELD);
-}
-=======
 /** One floor answer from the facts of its area, newest first, whole. */
 const answerOf = (says: string[]) => marketingChatClean(says.join("; "));
->>>>>>> origin/claude/w-fourth-join
 
 /** The floor answers the profile already holds for this service. */
 export function marketingProfileFloor(d: MarketingDossier,

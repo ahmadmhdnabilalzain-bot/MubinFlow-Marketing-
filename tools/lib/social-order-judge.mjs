@@ -21,8 +21,6 @@ import { DESIGNED } from './social-order-kept.mjs';
 import { withPiece } from './action-steps.mjs';
 import { isFilm } from './social-film.mjs';
 import { LATER, settle, talkProblems, unsettled } from './talks.mjs';
-import { readAnswer } from './gen-loop-answer.mjs';
-import { LoopRefusal } from './gen-loop-config.mjs';
 import { bossTalk, nextTalkId } from './talk-seat.mjs';
 import { askUntil } from './talk-ruling.mjs';
 import { realWork } from './talk-maker.mjs';
