@@ -5,17 +5,22 @@
 // order. A watch that cannot be read is skipped, never the others.
 import type { OrderFacts, OrderWatch } from "./scheduler-orders";
 
-/** One watch of many. A close reaches the watch that listed the order. */
-export function combineWatches(watches: readonly OrderWatch[]):
-OrderWatch {
+/** One watch of many. A close reaches the watch that listed the order.
+ * `rest` is asked last, and only for the orders no other one said. */
+export function combineWatches(watches: readonly OrderWatch[],
+  rest?: OrderWatch): OrderWatch {
   const owner = new Map<string, OrderWatch>();
   const link = watches.find((w) => w.supportLink)?.supportLink;
   return {
     async facts(client): Promise<OrderFacts[]> {
       const out: OrderFacts[] = [];
-      for (const w of watches) {
+      for (const w of [...watches, ...(rest ? [rest] : [])]) {
         let got: OrderFacts[] = [];
         try { got = await w.facts(client); } catch { continue; }
+        if (w === rest) {
+          const said = new Set(out.map((f) => f.order));
+          got = got.filter((f) => !said.has(f.order));
+        }
         for (const f of got) owner.set(`${client}/${f.order}`, w);
         out.push(...got);
       }

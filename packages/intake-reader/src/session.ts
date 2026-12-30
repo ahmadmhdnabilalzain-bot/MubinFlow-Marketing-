@@ -4,7 +4,7 @@
 // throws; what cannot be done is said, page by page, so the text can
 // say what was left out. A seat that gave no answer is also marked,
 // for the reader to say that the file waits.
-import { noTry } from "../../../tools/lib/seat-silence.mjs";
+import { chatNoTry } from "../../../tools/lib/seat-silence.mjs";
 import { questionOf, readAnswer, SYSTEM } from "./answer";
 import { keepFields } from "./fields";
 import type {
@@ -31,7 +31,8 @@ function limited<T>(ms: number, run: (s: AbortSignal) => Promise<T>) {
   const stop = new Promise<never>((_, no) => {
     timer = setTimeout(() => { ctl.abort(); no(new Error("time")); }, ms);
   });
-  return Promise.race([run(ctl.signal), stop]).finally(
+  // a door that throws at once must not leave the limit running alone
+  return Promise.race([(async () => run(ctl.signal))(), stop]).finally(
     () => clearTimeout(timer));
 }
 
@@ -85,7 +86,7 @@ async function call(
   } catch (e) {
     const why = (e as Error).message === "time" ? "time limit"
       : "the model did not answer";
-    if (noTry(e)) out.silent ??= e;
+    if (chatNoTry(e)) out.silent ??= e;
     fail(out, ask.send, why);
     out.notes.push(why);
     return null;

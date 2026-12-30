@@ -35824,6 +35824,36 @@
    ]
   },
   {
+   "id": "org/ledger-supersedes.json:1771",
+   "file": "org/ledger-supersedes.json",
+   "line": 1771,
+   "words": [
+    "\"at least every 2 hours, and at once after a merge or an ",
+    "instruction of\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/ledger-replaced.test.mjs",
+    "tools/pool-audit-full.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-supersedes.json:1788",
+   "file": "org/ledger-supersedes.json",
+   "line": 1788,
+   "words": [
+    "\"docs/briefs/lead-notes.md, at least every 2 hours while ",
+    "work runs.\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/ledger-replaced.test.mjs",
+    "tools/pool-audit-full.test.mjs"
+   ]
+  },
+  {
    "id": "org/library-parity.json:6",
    "file": "org/library-parity.json",
    "line": 6,

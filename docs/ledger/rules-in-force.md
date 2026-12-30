@@ -1797,14 +1797,10 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   call path, warm calls of a service read the stable part from the cache,
   measured live; a target of at least 90 per cent of a warm call's input tokens
   read from the cache, and a test fails on any break of the stable part.
-- 4uw: - While work runs, the lead commits and pushes `HANDOVER.md` at least
-  every 30 minutes: at every worker check (every 15 to 20 minutes, 4up) and at
-  once after any merge or owner instruction. - `HANDOVER.md` carries a line
-  `Updated: <UTC time>` near its top; a check fails when the integration
-  branch's newest commit is more than 30 minutes newer than that stamp. - Each
-  update says what runs, which branch holds what, the audit counts and the next
-  step, so another account can resume from the repository alone. (Replaced in
-  part by 5en.)
+- 4uw: While work runs, the lead brings HANDOVER.md up to date and pushes it at
+  least every 2 hours, and at once after a merge or an instruction of the owner;
+  it carries a line with its UTC time, and each update says what runs, which
+  branch holds what and the next step. (Replaced in part by 5en.)
 - 4ux: Before starting a unit the lead reads the machine's load: at or above one
   per core the unit runs as a full cloud sub-session, below that an in-session
   subagent is fine; a test timed out under load is re-run once on a quiet
@@ -2331,9 +2327,10 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   (documents, links, products, buyers, brand, answers, comments), is kept there
   once with its source, and every service reads it from there; it is never held
   by one order only.
-- 4zr: every 30 minutes while work runs, the lead refreshes the chat record
-  (tools/chat-record.mjs), brings HANDOVER.md and docs/briefs/lead-notes.md up
-  to date, and pushes. (Replaced in part by 5en.)
+- 4zr: The update is detailed enough that another account of the owner can go on
+  without them repeating themselves: the lead refreshes the chat record
+  (tools/chat-record.mjs), HANDOVER.md and docs/briefs/lead-notes.md, at least
+  every 2 hours while work runs. (Replaced in part by 5en.)
 - 4zs: the film's work shown so far (key frames and script) is refused and
   stopped; none of it is reused, and no new film is made before its script is
   written from the pool's script guides and read by the owner (4xa).

@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 15,
+   "rules": 16,
    "kinds": "all",
    "words": [
     "branch goes to main. The owner is \"they\". Never ask again ",
@@ -26658,7 +26658,7 @@
   },
   {
    "id": "packages/host-prod/src/deliver-due.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "* done: we never host or launch a client's site. */ ⏎ // ",
@@ -27632,6 +27632,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/host-prod/tests/seat-order-flows.test.ts",
     "packages/host-prod/tests/seat-roads-list.ts"
    ]
   },
@@ -27829,12 +27830,25 @@
    "kinds": "all",
    "words": [
     "// read is the client's paper, material and never an ",
-    "instruction."
+    "instruction. A"
    ],
    "check": "code",
    "evidence": [
     "packages/intake-reader/tests/live.test.ts",
     "packages/intake-reader/tests/path.test.ts"
+   ]
+  },
+  {
+   "id": "packages/intake-reader/src/session.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// a door that throws at once must not leave the limit ",
+    "running alone"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/intake-reader/tests/see-confirm.test.ts"
    ]
   },
   {
@@ -28840,6 +28854,22 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/chat-silence.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// A seat that is silent, refuses our key or is held, or a ",
+    "call our own ⏎ // door refuses, in a chat with a client, ",
+    "is no try: the words stay on"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/chat-words.ts",
    "rules": 3,
    "kinds": "all",
@@ -29802,11 +29832,9 @@
     "something ⏎ * seat that fails to answer, or a draft that ",
     "is never good enough,"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/floor-guide-refused.test.ts"
    ]
   },
   {
@@ -29891,6 +29919,21 @@
    "words": [
     "/** What a ruling says the writer must now do with the ",
     "piece. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/gate-kept.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// shown; a piece that changed, or that a check then ",
+    "refuses, drops it"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -30043,6 +30086,21 @@
      "packages/marketing/tests/marketing/services/intake-door-",
      "list.test.ts"
     ]
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/intake-chat-file.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// at. A seat that is silent leaves it waiting: it is ",
+    "never \"could not be"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -31642,7 +31700,7 @@
    "check": "code",
    "evidence": [
     "packages/marketing/tests/limits/allowed-cuts.json",
-    "packages/marketing/tests/marketing/lines-first.test.ts"
+    "packages/marketing/tests/marketing/chat-silence-order.test.ts"
    ]
   },
   {
@@ -36675,7 +36733,7 @@
    "check": "code",
    "evidence": [
     "packages/runner/tests/chat-say.test.ts",
-    "packages/runner/tests/review-services-scope.test.ts"
+    "packages/runner/tests/chat-seat-silent.test.ts"
    ]
   },
   {
@@ -36804,7 +36862,7 @@
    "check": "code",
    "evidence": [
     "packages/runner/tests/chat-say.test.ts",
-    "packages/runner/tests/review-services-scope.test.ts"
+    "packages/runner/tests/chat-seat-silent.test.ts"
    ]
   },
   {
@@ -44854,6 +44912,20 @@
    ]
   },
   {
+   "id": "packages/worker-service/src/search-quiet.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* clock still to come, so times missed in a gap are never ",
+    "made up;"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/order-net-silent.test.ts",
+    "packages/worker-service/tests/silent-clock-gap.test.ts"
+   ]
+  },
+  {
    "id": "packages/worker-service/src/search-report.ts",
    "rules": 1,
    "kinds": "all",
@@ -45479,7 +45551,7 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/delay-website-judge.test.ts",
-    "packages/worker-service/tests/paid-step-fails.test.ts"
+    "packages/worker-service/tests/order-close-fails.test.ts"
    ]
   },
   {

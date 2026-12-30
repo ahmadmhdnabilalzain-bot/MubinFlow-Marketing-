@@ -25,6 +25,7 @@ import { jobPorts } from "./job-ports";
 import { wiringOf } from "./runner-wiring";
 import type { RunnerWiring } from "./runner-steps";
 import { serviceHost } from "./service-host";
+import { hostServices } from "./services";
 import { MARKETING_OPERATOR_BOOKS } from "@payroll/marketing/marketing";
 import { unitStopped, unitStuck } from "./stopped";
 
@@ -68,6 +69,7 @@ export async function serveWorker(h: ProdHost, signal: AbortSignal,
   // the same ports as the runner's: one place joins them (job-ports.ts)
   const ports = jobPorts(h, o.wiring ?? await wiringOf(h));
   const jobsRoot = process.env["MF_JOBS_ROOT"] ?? path.join(root, "jobs");
+  const services = hostServices(h);
   const service = createService({ host,
     jobs: o.watch ? o.watch(ports) : ports, owner: id,
     single: oneAtATime(h, id),
@@ -82,6 +84,8 @@ export async function serveWorker(h: ProdHost, signal: AbortSignal,
     // the watch's ruled talks, the late line and a person's own answer
     watched: watchAfterHook(host,
       o.watchSeats ?? claudeWatchAfter(root, jobsRoot)),
+    // a client's yes our own gate check could not finish
+    kept: () => services.queue.keptApprovals(),
     ...(o.log ? { log: o.log } : {}) });
   const passes = (async () => {
     while (!signal.aborted) {
