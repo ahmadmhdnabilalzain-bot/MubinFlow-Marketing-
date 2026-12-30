@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-30T08:55Z (lead). The owner, 07:35Z: "You are the lead ...
+Updated: 2026-12-30T11:35Z (lead). The owner, 07:35Z: "You are the lead ...
 and carry on" (LEDGER 5el). Step 2 is being finished now.
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, `claude/adoring-rubin-ijyjx6`. It
@@ -30,28 +30,31 @@ or in the files below.
    needed, finish all five tasks today, archive the finished ones. 29 were
    archived at 07:58Z, every head checked on GitHub.
 
-## NOW, 30 DECEMBER, 10:55Z
+## NOW, 30 DECEMBER, 11:35Z
 
 - Briefs of today: `docs/briefs/day-30/`. Every worker is a sub-session of
   this one; its branch is named in its brief. Session ids: list_sessions.
-- Step 2: THE VERSION FOR MAIN IS THIS BRANCH'S HEAD, no longer Z2. Eight
-  faults found and mended; the list is
-  `docs/verification/step2-proof/film-silence-mend.txt`. Taken in since: the
-  made/verdict readers of tools
-  (worker E), the owner's noes to 5em (17 gaps, for tasks 3 to 5).
-- Found since, being mended, each with a test:
-  - silence of the social writer and the ads reader is counted as failure
-    (A, `claude/w-z2-proof-a`; also the class: every catch on a road to a
-    seat);
-  - roads from the server to a seat that the model door refuses because the
-    call names no service or job: support, intake, the watch after it
-    (`claude/w-z2-seat-roads`, brief `day-30/7-seat-roads.md`).
-- To take in after their reports: C (`claude/w-z2-proof-c`: readers of
-  verdicts in packages, one guard for tools too, the council's preface asks
-  for the JSON alone). B walks each step that waits on the client in every
-  service, then the website silent to its end (nine cases). D counts paid
-  calls while the website judge is silent. E runs the whole tools suite.
-- Trial of the whole check, run 52723377374 on cafe8480eb: 71 of 78 green,
+- Step 2: THE VERSION FOR MAIN IS THIS BRANCH'S HEAD, no longer Z2. The
+  faults found and mended:
+  `docs/verification/step2-proof/film-silence-mend.txt`. Taken in: the
+  made/verdict readers of tools and packages with one guard (C, E), the
+  owner's noes to 5em (17 gaps, for tasks 3 to 5), missed clock times after
+  a stop (D), a posting order that waits on its client (B), and the first
+  roads from the server to a seat: support and the four intake calls.
+- Being mended, each with a test:
+  - silence of the social writer and the ads reader is no longer counted as
+    failure (d5f24abc7e read, good; A, `claude/w-z2-proof-a`, still walks
+    the class: every catch on a road to a seat, the ads clocks);
+  - the other roads to a seat: the watch after it, the release gate, agent
+    runs, mail, comments, media (`claude/w-z2-seat-roads`, brief
+    `day-30/7-seat-roads.md`, table in `step2-proof/seat-roads.txt`);
+  - a search approval sends two reminders on its first day (B).
+- Still running: B walks each step that waits on the client (ads and search
+  done; social and website next) and the website silent to its end (7 of 9
+  ended right). C runs the 8 whole suites. D counts paid calls while the
+  website judge is silent. E runs the whole tools suite.
+- Second trial of the whole check: run 52738105480 on a3f3bfc4c6.
+- First trial, run 52723377374 on cafe8480eb: 71 of 78 green,
   seven reds, all read: six mended here, one a clock test that passes alone.
 - Run `npm run gen:text` after EVERY change of this file: the sweep counts
   its rule lines.
@@ -60,13 +63,15 @@ or in the files below.
   apart, 5 of 5), social 68 and 22 expected, two servers 32 of 32, social
   forty 10 of 10, a paid yes 35 of 35, talk table 60 kinds, logo silent 9 of
   9. After the freeze the silent runs are done again on that head.
-- Next for step 2: take in A, C, seat roads, B; freeze; the pull request and
+- Next for step 2: take in A, seat roads, B, C, D, E; freeze; the pull
+  request and
   its whole check; the merge; the whole proof on main.
 - Task 3: joined on `claude/w-fourth-joined`; six area branches
   `claude/w-fourth-1` to `-6` are joined into it by the lead. Then step 2's
   mends (9 clashes seen), `w-late-parts` (4 of 6), `w-host-guide-pdf`,
   reviews, proof, pull request. To mend there: a client is not told when a
-  held post's date passes; two reds held by area 1.
+  held post's date passes. 5do stands there as an open order, due 1
+  January, until the clean-up joins.
 - Task 4: `claude/w-every-task-2` (899 tasks, 16 with no agent; one command,
   `node tools/every-task.mjs`). Task 5: `claude/w-clean-files`; the four
   readers' verdicts on every code file are on `claude/w-clean-code` and
