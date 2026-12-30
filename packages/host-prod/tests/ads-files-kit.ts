@@ -22,11 +22,11 @@ export const adFileBytes = () => made ??= (() => {
 })();
 
 /** The website the ads send people to, kept in the client's intake. */
-export async function giveWebsite(h: Pick<ProdHost, "ports">,
+export async function giveWebsite(h: Pick<ProdHost, "ports" | "time">,
   client: string) {
   const held = await h.ports.store.get(client, "intake", client);
   const base = held.ok ? held.record : { client, files: [],
-    socialLinks: [], notesData: "", submittedAt: new Date().toISOString() };
+    socialLinks: [], notesData: "", submittedAt: h.time.iso() };
   const next = { ...base, website: "https://bakery.example" };
   const kept = held.ok
     ? await h.ports.store.replace(client, "intake", next, held.version)
@@ -36,7 +36,7 @@ export async function giveWebsite(h: Pick<ProdHost, "ports">,
 
 /** A tall film and a tall picture: every platform finds one it takes,
  * and the client has a website. */
-export async function giveAdFiles(h: Pick<ProdHost, "ports">,
+export async function giveAdFiles(h: Pick<ProdHost, "ports" | "time">,
   client: string) {
   for (const [extension, bytes] of [["mp4", adFileBytes().mp4],
     ["png", adFileBytes().png]] as const) {

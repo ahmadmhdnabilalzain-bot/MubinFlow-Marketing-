@@ -96,6 +96,8 @@ export type SessionEnd = {
   turns: number; usage: RunUsage; costMicros: number; error?: string;
   /** The seat gave nothing (tools/lib/seat-silence.mjs): no failed try. */
   silent?: true;
+  /** Our key or credit was refused: ours to mend, no failed try. */
+  account?: true;
   /** Tokens written to the prompt cache, where the session knows. */
   cacheWriteTokens?: number;
   /** The session sent the run through the batch endpoint. */

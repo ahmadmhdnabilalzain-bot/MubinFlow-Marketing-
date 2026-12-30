@@ -19,7 +19,8 @@ const queue = async (e: JobEnv) => (await e.records.list<{ kind: string;
 describe("the team's matters", () => {
   it("files one matter, whatever repeats", async () => {
     const { e } = env();
-    const m = { client: "cafe", kind: "schedule-config-fault", at: AT,
+    const m = { client: "cafe", seat: "operations-manager",
+      kind: "schedule-config-fault", at: AT,
       reasons: ["bad file"] };
     await fileMatter(e, "cafe/o1/config", m);
     await fileMatter(e, "cafe/o1/config", { ...m, at: "later" });
@@ -42,7 +43,8 @@ describe("the team's matters", () => {
   });
   it("opens again a matter marked done while the fault stands", async () => {
     const { e } = env();
-    const m = { client: "cafe", kind: "schedule-config-fault", at: AT,
+    const m = { client: "cafe", seat: "operations-manager",
+      kind: "schedule-config-fault", at: AT,
       reasons: ["x"] };
     await fileMatter(e, "k", m);
     await e.records.put("senior-queue-work", "k", { of: AT,
@@ -73,7 +75,8 @@ describe("the team's matters", () => {
   it("takes the newest reason, and opens anew when it got worse",
     async () => {
       const { e } = env();
-      const m = { client: "cafe", kind: "launch-stuck", at: AT,
+      const m = { client: "cafe", seat: "operations-manager",
+      kind: "launch-stuck", at: AT,
         reasons: ["the host did not answer"] };
       await fileMatter(e, "k", m);
       await fileMatter(e, "k", { ...m, at: "later", reasons: ["slow"] });

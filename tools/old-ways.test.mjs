@@ -50,6 +50,7 @@ test('planted: an open order is red with no date or a passed one', () => {
 });
 
 test('every row that searches here catches its planted line', () => {
+  assert.ok(own.length > 0);
   for (const row of own.map(compile)) {
     const file = str(row.plant.file), text = str(row.plant.text);
     assert.ok(!kept(file), `${row.id}: planted where nothing is read`);

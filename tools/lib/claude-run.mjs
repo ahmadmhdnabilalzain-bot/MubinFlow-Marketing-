@@ -10,6 +10,8 @@ import { killOnStop, turnBeat } from './turn-stop.mjs';
 /** The exit code of a command whose seat gave nothing back, so that the
  * process that started it knows silence from failure. */
 export const SILENT_EXIT = 75;
+/** The same for a refused key or credit: the team's to mend. */
+export const ACCOUNT_EXIT = 77;
 
 /** A child in its own group no longer hears the terminal's signal: end
  * the group with us, then let the signal do what it would have done. Put

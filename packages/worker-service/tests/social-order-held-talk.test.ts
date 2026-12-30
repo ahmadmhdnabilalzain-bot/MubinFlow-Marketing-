@@ -149,8 +149,8 @@ describe("a held talk buys no make", () => {
     const paid = { ...s.calls }, since = r.now();
     r.hours(1);
     await marketingHeldAlarm(store, "demo-bakery", "stuck o1 make",
-      "order o1", "another matter", r.now(), "run", undefined, undefined,
-      undefined, undefined, "o1");
+      "order o1", "another matter", r.now(), "run", "account-manager",
+      undefined, undefined, undefined, "o1");
     await marketingAnswerAlarm(store, "demo-bakery", "talk-held",
       "stuck o1 make", r.now(), "account-manager",
       { kind: "action", words: "Go again." });

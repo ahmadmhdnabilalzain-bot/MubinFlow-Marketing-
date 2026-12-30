@@ -301,8 +301,10 @@ function mailStep(h: ProdHost, w: RunnerWiring): RunnerStep {
 export function runnerSteps(h: ProdHost, w: RunnerWiring = {},
   owner = "runner"): RunnerStep[] {
   const nd = notifyDepsOf(h, w);
-  return [schedulerStep(h, w, nd), paidStep(h, w, owner),
-    jobsStep(h, w, owner), toolWaitStep(h, w, owner),
+  // the order rules run after the order jobs, so an order's own reminder
+  // is already kept when the daily one is judged: one wait, one a day
+  return [paidStep(h, w, owner), jobsStep(h, w, owner),
+    schedulerStep(h, w, nd), toolWaitStep(h, w, owner),
     ...(w.teamSeat ? [teamDecideStep(h, () => jobsEnv(h, w, owner),
       w.teamSeat)] : []),
     lessonsExportStep(h), siteBarStep(h, w),

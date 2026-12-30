@@ -27,7 +27,8 @@ export const planted = async () => {
   await marketingHeldAlarm(store, C, run, "run", "run", AT);
   // @ts-expect-error a neighbour's shelf is not this row's
   await Promise.all([marketingHeldAlarm(store, C, "a", "a", "f", AT),
-    marketingHeldAlarm(store, C, "b", "b", "f", AT, "run")]);
+    marketingHeldAlarm(store, C, "b", "b", "f", AT, "run",
+      "account-manager")]);
 };
 
 const PLANTED: [string, (s: ReturnType<typeof marketingMemoryStore>)

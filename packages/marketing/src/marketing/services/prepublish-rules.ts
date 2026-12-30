@@ -37,8 +37,6 @@ export const MARKETING_LABEL_RULES:
     readOn: "confirm" },
   x: { asks: "confirm", how: "none", page: "X rules",
     readOn: "confirm" },
-  pinterest: { asks: "confirm", how: "none", page: "Pinterest policy",
-    readOn: "confirm" },
   "whatsapp-channel": { asks: "confirm", how: "none",
     page: "WhatsApp Channels policy", readOn: "confirm" },
 };

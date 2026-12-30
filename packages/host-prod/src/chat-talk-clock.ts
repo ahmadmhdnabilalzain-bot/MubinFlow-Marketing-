@@ -15,6 +15,7 @@ import { openRows } from "../../../tools/lib/held-rows.mjs";
 import { sweepHeld } from "../../../tools/lib/held-sweep.mjs";
 import type { ProdHost } from "./build";
 import { eachClient } from "./each-client";
+import { inOrderFile } from "./job-usage";
 
 /** `{ ask, config }` as `settleChatTalks` takes them. */
 export type ChatSeats = { ask?: unknown; config?: unknown };
@@ -36,7 +37,11 @@ async function closeOld(h: ProdHost, client: string, start: string) {
 async function run(h: ProdHost, client: string, dir: string,
   chat: ChatSeats | undefined) {
   const file = path.join(dir, "order.json");
-  await settleChatTalks(dir, chat);
+  // a seat that is refused or says nothing still leaves its talk's row:
+  // the rows are swept first, and the failure is said after
+  let failed: unknown;
+  await inOrderFile(client, () => settleChatTalks(dir, chat))
+    .catch((e: unknown) => { failed = e; });
   sweepHeld(file, path.basename(dir));
   for (const row of openRows(file, path.basename(dir))) {
     // a hold no seat answers is told again every six hours it lasts
@@ -51,6 +56,7 @@ async function run(h: ProdHost, client: string, dir: string,
       undefined, undefined, undefined, row.order, row.matter);
     await closeOld(h, client, `run ${row.order} ${row.matter} held `);
   }
+  if (failed) throw failed;
 }
 
 export function chatTalkStep(h: ProdHost,

@@ -1,5 +1,5 @@
 [
- "host-prod/gate.ts pieceFinder",
+ "host-prod/gate-seat.ts top",
  "intake-reader/sdk-see.ts sdkSee",
  "runner/intake-looker.ts runnerIntakeLooker",
  "runner/intake-watch.ts runnerIntakeWatch",
@@ -40,7 +40,7 @@
  "tools/template-art.mjs make",
  "tools/templates-beat.mjs main",
  "web/server/chat-presence.ts judgePresence",
- "web/server/chat.ts runChat",
+ "web/server/chat.ts underChat",
  "web/server/concept-say.ts conceptSay",
  "web/server/job-change.ts adjust",
  "web/server/job-change.ts scene",

@@ -242,7 +242,9 @@ export function sdkSession(exe?: string,
     } catch (e) {
       f.end = { ...f.end, reason: r.signal.aborted ? "aborted" : "error",
         error: e instanceof Error ? e.message : "failed",
-        ...(isSilence(e) ? { silent: true as const } : {}) };
+        ...(isSilence(e) ? { silent: true as const } : {}),
+        ...((e as { account?: unknown }).account === true
+          ? { account: true as const } : {}) };
     }
     for (const d of [home, o.cwd!]) {
       rmSync(d, { recursive: true, force: true });

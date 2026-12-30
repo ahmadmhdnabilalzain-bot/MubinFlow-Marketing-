@@ -130,6 +130,8 @@ async function turnOf(e: JobEnv, client: string, job: string,
   // linking their own accounts is the client's, which the net counts
   // as a step that stands still
   if (kind === "schedule-order" && rec["step"] === "link") return "client";
+  // an ended order waits for no one and nothing of ours is late on it
+  if (rule!.ended(rec)) return "date";
   const held = rule!.held(rec, Date.parse(at));
   return held.stuck.length ? "ours"
     : held.client !== null ? "client" : "date";

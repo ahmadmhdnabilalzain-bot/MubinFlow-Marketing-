@@ -37,9 +37,13 @@
     "try a fresh browser; no word of a page or a person.",
     "every-task-openers, every-task-tables and -text (tools/lib): read this",
     "repository's own code and tables to list tasks. No client text.",
-    "tools/lib/old-ways.mjs: finds replaced orders in our own files."
+    "tools/lib/old-ways.mjs: finds replaced orders in our own files.",
+    "tools/lib/silent-catch.mjs: parses our own code to list catches.",
+    "packages/host-prod/src/job-usage.ts: reads our own door's refusal",
+    "to file a team row; no word of a text."
   ],
   "files": [
+    "packages/host-prod/src/job-usage.ts",
     "packages/marketing/src/marketing/services/figures-learning.ts",
     "packages/worker-service/src/order-held.ts",
     "tools/lib/page-review-talk.mjs",
@@ -204,6 +208,7 @@
     "tools/lib/no-email-marketing.mjs",
     "tools/lib/no-person-waits.mjs",
     "tools/lib/old-ways.mjs",
+    "tools/lib/silent-catch.mjs",
     "tools/lib/opening-guides.mjs",
     "tools/lib/option-sites.mjs",
     "tools/lib/own-module.mjs",

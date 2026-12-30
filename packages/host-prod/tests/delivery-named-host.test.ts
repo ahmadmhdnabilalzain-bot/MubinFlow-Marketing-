@@ -11,6 +11,7 @@ import {
 import {
   agent, C, client, ready, reportsFor, RIGHTS, SITE, world,
 } from "../../marketing/tests/marketing/zip-kit";
+import type { Deliver } from "../src/deliver-due";
 import { heldRow } from "../src/held-row";
 import { deliverDue, type OrderDeps } from "../src/runner-orders";
 
@@ -50,14 +51,14 @@ async function due(named: string) {
     flow: null, jobNumberOf: () => w.job,
     port: () => ({ orders: async () => [C],
       state: async () => ({ step: "hosting" }) }) } as never } as OrderDeps;
-  const run = () => deliverDue(h as never, { ...d, builds,
-    deliver: async (i) => {
+  const run = (other?: Deliver) => deliverDue(h as never, {
+    ...d, builds, deliver: other ?? (async (i) => {
       const r = await marketingDeliverZip(w.env, agent, { client: C,
         job: i.job, version: i.version, name: "Rimal Cafe", files: SITE,
         reports: reportsFor(), rights: RIGHTS, pageRate: async () => [],
         keep: (name) => { sent.push(name); return name; } });
       return r.ok ? { ok: true } : { ok: false, message: r.message };
-    } });
+    }) });
   const rows = async () => {
     const l = await w.store.list(C, "alarm");
     return l.ok ? l.records.map((x) => x.record).filter((a) =>
@@ -109,4 +110,20 @@ it("an order held before the update goes out by itself, its row "
   expect(await t.rows()).toHaveLength(1);
   expect(await t.run()).toEqual([t.w.job]);
   expect(await t.rows()).toHaveLength(0);
+});
+
+it("no team row while the address is the client's to name", async () => {
+  const t = await due("godaddy");
+  const answer = (code?: string) => async () => ({ ok: false,
+    message: "not handed over", ...(code ? { code } : {}) });
+  await t.run(answer());
+  expect(await t.rows()).toHaveLength(1);
+  // the address is not known: the wait is the client's, the row goes
+  await t.run(answer("origin-unknown"));
+  expect(await t.rows()).toHaveLength(0);
+  await t.run(answer("origin-unknown"));
+  expect(await t.rows()).toHaveLength(0);
+  // known, and the files still refused: that is ours again
+  await t.run(answer("qa-gate"));
+  expect(await t.rows()).toHaveLength(1);
 });

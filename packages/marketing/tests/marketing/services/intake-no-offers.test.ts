@@ -18,8 +18,10 @@ const NOT_SOLD = new RegExp([
 
 describe.each(MARKETING_INTAKE_SERVICES)("%s", (service) => {
   it("offers only what is sold, in either language", () => {
-    for (const q of marketingIntakeSet(service).stages
-      .flatMap((x) => x.questions)) {
+    const asked = marketingIntakeSet(service).stages
+      .flatMap((x) => x.questions);
+    expect(asked.length).toBeGreaterThan(0);
+    for (const q of asked) {
       for (const text of [q.en.join(" "), q.ar.join(" "), q.what ?? ""]) {
         expect(text, q.id).not.toMatch(NOT_SOLD);
       }

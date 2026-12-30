@@ -7,8 +7,9 @@ import type {
   GatePiece, MarketingGateConfig, MarketingStore,
 } from "@payroll/marketing/marketing";
 import { marketingStoreTalks } from "@payroll/marketing/marketing";
+import { gateSeat } from "./gate-seat";
 import { panelRuler } from "@payroll/marketing-reader-panel";
-import { asIntake, type ModelSession } from "@payroll/marketing-runner";
+import type { ModelSession } from "@payroll/marketing-runner";
 
 const ID = /^[A-Za-z0-9_.:-]+$/;
 
@@ -31,30 +32,56 @@ async function bodyOf(s: Pick<MarketingStore, "get">,
   return own === "post" ? got.record : got.record?.body;
 }
 
-/** Finds the piece an action carries: its words, and who they are
- * for. Null when no words are stored (the gate then holds Arabic). */
-export function pieceFinder(s: Pick<MarketingStore, "get">):
+/** The job a post was made in: the one it names, else the one job that
+ * holds every document it names; with that job's order. A post two jobs
+ * could have made is unplaced; documents of no job place it nowhere. */
+async function madeIn(s: Pick<MarketingStore, "get" | "list">,
+  client: string, body: unknown) {
+  const post = body as { jobNumber?: string; builtFrom?: {
+    artifact: string; version: number }[] } | null;
+  let job = post?.jobNumber;
+  if (!job) {
+    const refs = post?.builtFrom ?? [];
+    const docs = await s.list(client, "document", (d) => !!d.jobNumber);
+    const all = docs.ok ? docs.records.map((d) => d.record) : [];
+    const jobs = [...new Set(all.map((d) => d.jobNumber!))];
+    const held = (j: string, r: { artifact: string; version: number }) =>
+      all.some((d) => d.jobNumber === j && d.envelope.version === r.version
+        && d.envelope.artifact === r.artifact);
+    const any = jobs.filter((j) => refs.some((r) => held(j, r)));
+    const whole = any.filter((j) => refs.every((r) => held(j, r)));
+    const fits = whole.length ? whole : any;
+    if (fits.length > 1) return { unplaced: true as const };
+    job = fits[0];
+  }
+  if (!job) return {};
+  const got = await s.get(client, "job", job);
+  const order = got.ok ? got.record.order : undefined;
+  return { job, ...(order ? { order } : {}) };
+}
+
+/** Finds the piece an action carries: its words, who they are for and
+ * where they were made. Null when no words are stored (the gate then
+ * holds Arabic). */
+export function pieceFinder(s: Pick<MarketingStore, "get" | "list">):
 NonNullable<MarketingGateConfig["pieceOf"]> {
   return async (a): Promise<Omit<GatePiece, "client"> | null> => {
-    const lines = wordsOf(await bodyOf(s, a));
+    const body = await bodyOf(s, a);
+    const lines = wordsOf(body);
     if (lines.length === 0) return null;
     const channel = a.platform ?? a.classId;
     return { id: a.id, kind: "text", lines,
       audience: `the client's audience on ${channel}`, channel,
-      intent: `A ${a.classId} for the client to approve` };
+      intent: `A ${a.classId} for the client to approve`,
+      ...await madeIn(s, a.client, body) };
   };
 }
-
-/** The gate's seats read in the client's own intake job. */
-export const gateSeat = <T>(client: string, work: () => T): T =>
-  asIntake({ client, step: "release-gate", role: "quality-reviewer" },
-    work);
 
 /** The gate config of a host: its session, its model, its finder. */
 export function hostGate(o: { session: ModelSession; model: string;
   store: MarketingStore; now?: () => Date }): MarketingGateConfig {
   return { ports: { session: o.session, model: o.model,
-    ruler: panelRuler(o.session, o.model), under: gateSeat,
+    ruler: panelRuler(o.session, o.model), under: gateSeat(o.store),
     ...(o.now ? { now: o.now } : {}) },
   talksOf: (client, of) => marketingStoreTalks(o.store, client, of, o.now),
   pieceOf: pieceFinder(o.store) };

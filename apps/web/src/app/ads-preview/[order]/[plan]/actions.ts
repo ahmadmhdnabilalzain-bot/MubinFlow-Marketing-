@@ -6,6 +6,7 @@
 import { heard } from "../../../../server/heard";
 import { marketingCardRefusal } from "@payroll/marketing/marketing";
 import { tooLong } from "@payroll/marketing-client-api/limits";
+import { marketingAdEditReason } from "@payroll/contract";
 
 import { redirect } from "next/navigation";
 import { withoutBase } from "../../../../lib/base-path";
@@ -70,16 +71,6 @@ export async function approveBudget(f: FormData) {
     ...(f.has("shown") ? { shown: text(f, "shown") } : {}) }));
 }
 
-/** Which of our own sentences says why the words were not taken. */
-function editReason(why: string) {
-  if (/claim|never/.test(why)) return "claim";
-  if (/headlines|descriptions|keywords|long|characters/.test(why)) {
-    return "length";
-  }
-  if (/already made/.test(why)) return "made";
-  return /could not be checked/.test(why) ? "busy" : "other";
-}
-
 const lines = (f: FormData, k: string) => text(f, k).split(/\r?\n/)
   .map((x) => x.trim()).filter(Boolean);
 
@@ -102,7 +93,7 @@ export async function editAd(f: FormData) {
       descriptions: lines(f, "descriptions") } } : {}) })
     : { ok: false as const, why: "" };
   redirect(here + (r.ok ? "?r=edited"
-    : `?e=edit&why=${editReason(r.why)}`));
+    : `?e=edit&why=${marketingAdEditReason(r.why)}`));
 }
 
 /** What the client says happened: counted by the comment watch. */

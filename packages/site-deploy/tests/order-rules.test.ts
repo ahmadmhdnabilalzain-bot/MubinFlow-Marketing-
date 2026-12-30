@@ -42,6 +42,23 @@ describe("4rg: one reminder every 24 hours while the client owes us",
         for (let i = 0; i < 3; i++) { w.jump(DAY); await w.run(); }
         expect(ids(w, "nudge")).toHaveLength(1);
       });
+    it("an order's own reminder is that day's one", async () => {
+      const w = await orderWorld(true);
+      const own = (order: string, kind: string) => w.deps.records.put(
+        "client-message", `${C}/${order}/${kind}`, { client: C, kind,
+          key: `social/${order}/p1/${kind}`, at: w.env.now() });
+      w.jump(25 * H);
+      await own("another-order", "reminder");
+      await own(ORDER, "preview");
+      await own(ORDER, "reminder");
+      await w.run();
+      w.jump(23 * H);
+      await w.run();
+      expect(ids(w, "nudge")).toEqual([]);
+      w.jump(2 * H);
+      await w.run();
+      expect(ids(w, "nudge")).toHaveLength(1);
+    });
     it("silence before payment closes nothing: reminders go on for "
       + "60 days", async () => {
       const w = await orderWorld(false);
@@ -219,5 +236,15 @@ describe("4rg: a planted violation is caught", () => {
     }
     expect(at.length).toBeGreaterThan(1);
     expect(capProblems(at)).toEqual([]);
+  });
+});
+
+describe("an order kept open while it waits", () => {
+  it("is reminded daily and never closed for silence", async () => {
+    const w = await orderWorld(true);
+    w.keepOpen();
+    for (let i = 0; i < 40; i++) { w.jump(DAY + H); await w.run(); }
+    expect(ids(w, "nudge")).toHaveLength(40);
+    expect(ids(w, "closed")).toEqual([]);
   });
 });

@@ -64,7 +64,8 @@ export type NewMsg = { id: string; text: string;
 
 /** What a page adds to the record's turns. */
 export type Extra = { id: string; at: number; from: "client" | "agent";
-  text: string; code?: LineCode; step?: Step; said?: string };
+  text: string; code?: LineCode; step?: Step; said?: string;
+  cause?: string };
 export type DeskView = { version: number; busy: boolean;
   /** What is truly being done, once the wait is long. */
   step: Step | null; extras: Extra[];
@@ -81,7 +82,7 @@ async function post(d: DeskDeps, client: string, service: string,
     const msg: Msg = { ...m, kind: m.kind ?? "reply", at: d.now(),
       state: "waiting" };
     // a refused turn does not make new words wait out its clock
-    const due = msg.kind === "reply"
+    const due = msg.kind !== "start"
       && pending(t).some((x) => x.unanswered);
     if (due) others = false;
     const next = { ...t, said: [...t.said, msg],
@@ -154,7 +155,8 @@ async function tick(d: DeskDeps, mine: Map<string, Held>,
     const last = Math.max(open[0]!.at, ...t.lines.map((l) => l.at));
     // nothing runs while a failed turn waits its time: nothing to say
     const waits = t.lease === null
-      && (t.fails > 0 || open.every((m) => m.parked));
+      && (t.fails > 0 || t.quiet !== undefined
+        || open.every((m) => m.parked));
     // a retry of a message put aside says nothing again
     const again = open.some((m) => m.state === "taken")
       && open.every((m) => m.state !== "taken" || m.parked);
@@ -190,7 +192,8 @@ async function view(d: DeskDeps, client: string,
   const busy = open;
   const running = busy && t.lease !== null;
   return { version: t.version, busy, extras,
-    quiet: busy && !running && pending(t).every((m) => m.parked),
+    quiet: busy && !running && (t.quiet !== undefined
+      || pending(t).every((m) => m.parked)),
     step: running && t.run && d.now() - t.run.since >= STEP_AFTER_MS
       ? t.run.step : null };
 }

@@ -3,6 +3,8 @@
 // and the small helpers. The collections named here are the contract
 // with the units that read them (the daily run, the month's report, the
 // replies): `ads-order` holds the state, `ads-order-config` the record.
+import { filmAwaited } from "./ads-waits";
+import type { AdWords } from "./ads-words-gate";
 import type { ClaimProof } from "./ads-words-gate";
 import type { MarketingAdsForm } from "@payroll/contract";
 import { queueClientMessage } from "./client-messages";
@@ -47,6 +49,11 @@ export type CreativeState = { creative: AdsCreative; shownAt: string;
   moved?: true;
   /** The change asked for, until the new words are made. */
   note?: string;
+  /** The client's own words, given while a change waits: they stand
+   * whatever the writer sends back. */
+  own?: AdWords;
+  /** Why the client's own words were not taken; the preview says it. */
+  refused?: string;
   /** Its writer gives no answer: the clock that asks again. */
   quiet?: Quiet;
   /** The mail that told the client of this version; unset for one
@@ -114,8 +121,8 @@ export type AdsState = {
    * often without an answer, and the answer. */
   bids?: Record<string, { key: string; mark: string; tries: number;
     at?: string;
-    /** Since when the seat has given no answer, and how often. */
-    silent?: { since: string; n: number };
+    /** The seat's clock while it gives no answer. */
+    silent?: Quiet;
     said?: { aed: number; why: string } }>;
   held: Record<string, string[]>;
   /** When each step was passed; only steps passed while watched. */
@@ -158,9 +165,10 @@ export function replanned(s: AdsState, at: string) {
   delete s.done.build;
 }
 
-export const tell = (r: AdsRun, key: string, w: say.Words) =>
+export const tell = (r: AdsRun, key: string, w: say.Words,
+  kind = "stage") =>
   queueClientMessage(r.e, { client: r.client, key:
-    `ads/${r.order}/${key}`, kind: "stage", at: r.at, ...w });
+    `ads/${r.order}/${key}`, kind, at: r.at, ...w });
 
 /** The Gulf day (UTC+4) of an instant, and a day moved by whole days. */
 export const gulfDate = (iso: string) => new Date(Date.parse(iso)
@@ -206,8 +214,18 @@ function owedByClient(s: AdsState | undefined): boolean {
   }
   if (step === "money") return !!s!.moneyAsked && !s!.money;
   return step === "creatives" && !!s!.link && !s!.asks?.make
-    && Object.values(s!.creatives).some((c) => c.status === "shown");
+    && shownAds(s!).length > 0;
 }
+
+/** Their film file alone is waited for: reminded like any step, never
+ * closed for it, as no message of ours names the file yet. */
+const filmOnly = (s: AdsState | undefined) => !!s && !s.asks?.make
+  && filmAwaited(s);
+
+/** The ads put to the client and still open. One that waits for its
+ * film's report was never put to them: that wait is ours. */
+const shownAds = (s: AdsState) => Object.values(s.creatives)
+  .filter((c) => c.status === "shown" && !c.creative?.waiting);
 
 /** When the question the client is asked now was put to them: the 30 days
  * count from it, never from the payment or an earlier step (4rg). */
@@ -215,10 +233,14 @@ function askedAt(s: AdsState): string {
   const put = s.step === "link" ? s.linkAsked && new Date(
       Date.parse(s.linkAsked) + (s.linkAway ?? 0)).toISOString()
     : s.step === "money" ? s.moneyAsked
-    : Object.values(s.creatives).filter((c) => c.status === "shown")
-      .map((c) => c.shownAt).sort().at(-1);
+    : shownAds(s).map((c) => c.shownAt).sort().at(-1);
   return put ?? s.since;
 }
+
+type AdsFact = { order: string; paid: boolean; waiting: boolean;
+  owes?: say.Words; keepOpen?: boolean; waitingSince: string;
+  lastClientActionAt: string; askedAt?: string; approved: boolean;
+  lastRoundAt?: string; roundsUsed: number };
 
 /** What the scheduler's order rules read of an ads order (the shape of
  * `OrderFacts`): it waits on the client at the link, at ads shown and at
@@ -233,16 +255,18 @@ export function adsOrderWatch(records: ServiceRecords,
     money: adsLine("ads-core.owesMoney") };
   return {
     async facts(client: string) {
-      const out = [];
+      const out: AdsFact[] = [];
       for (const order of await orders(client)) {
         const key = `${client}/${order}`;
         const rec = await records.get<AdsOrderRecord>(ORDERS, key);
         if (!rec || rec.closed) continue;
         const s = await records.get<AdsState>(COLL, key);
-        const step = s?.step ?? "link", waits = owedByClient(s);
+        const step = s?.step ?? "link", film = filmOnly(s);
+        const waits = film || owedByClient(s);
         const since = s ? (waits ? askedAt(s) : s.since) : rec.paidAt;
         out.push({ order, paid: true, waiting: waits,
-          ...(waits ? { owes: OWES[step]! } : {}), waitingSince: since,
+          ...(film ? { keepOpen: true }
+            : waits ? { owes: OWES[step]! } : {}), waitingSince: since,
           lastClientActionAt: s?.lastClientAt ?? since,
           ...(waits && step === "link" && s?.linkAsked
             ? { askedAt: s.linkAsked } : {}),

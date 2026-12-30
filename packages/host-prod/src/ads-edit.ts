@@ -6,6 +6,7 @@ import {
   type AdsState,
 } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
+import { orderForm } from "./ads-agreed";
 import { adsFormStore } from "./ads-form";
 import { marketingAdLanguages } from "@payroll/contract";
 import { adSigner, panelReadOver } from "./ads-maker";
@@ -37,7 +38,8 @@ export function editOver(h: ProdHost, rec: AdsRecords,
       why: "not the words of this ad" };
     const brief = await briefs(seat.client, order)
       .catch(() => undefined);
-    const form = await adsFormStore(h.db, h.time.iso).read(order);
+    const form = await orderForm(h,
+      await adsFormStore(h.db, h.time.iso).read(order));
     if (!form || form.client !== seat.client) {
       return { ok: false, why: "no such ad" };
     }

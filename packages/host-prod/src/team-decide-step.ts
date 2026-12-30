@@ -4,6 +4,7 @@
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import type { ProdHost } from "./build";
+import { inOrderFile } from "./job-usage";
 import { askRetry } from "./launch-held";
 import { readerOf, REPO } from "./model-ask";
 import type { Seat } from "./team-decide";
@@ -25,8 +26,9 @@ export async function hostTeamSeat(env: Env): Promise<TeamSeat> {
     const read = await readerOf(env, { job: `INT-team-${client}`,
       channel: "team-queue", service });
     if (!read) return null;
-    const seat: Seat = async (a) => ({ text: await read({ role: a.seat,
-      system: a.system, task: a.task }) });
+    // a website matter's sector guide is opened from the client's order
+    const seat: Seat = async (a) => ({ text: await inOrderFile(client,
+      () => read({ role: a.seat, system: a.system, task: a.task })) });
     return seat;
   };
 }

@@ -3,6 +3,7 @@
 // reminder goes after 24 h, and the client's window approves it. The mail
 // is queued in the client-message outbox (a sender reads it; nothing
 // leaves from here). Websites are never mailed this way (4rm).
+import { noteNudge } from "./silence-nudge";
 import { marketingClientLine } from "@payroll/contract";
 import { MARKETING_REMINDER_HOURS } from "@payroll/engine/marketing";
 import type { MarketingStep } from "@payroll/engine/marketing";
@@ -41,7 +42,10 @@ export async function mailPiece(ports: ServicePorts,
     kind: "preview", link: previewLink(s),
     ...line("piece.preview") });
   if (waited < MARKETING_REMINDER_HOURS) return;
-  await queueClientMessage(e, { client, key: `${base}/reminder`, at: now,
-    kind: "reminder", link: previewLink(s),
-    ...line("piece.reminder") });
+  const queued = await queueClientMessage(e, { client,
+    key: `${base}/reminder`, at: now, kind: "reminder",
+    link: previewLink(s), ...line("piece.reminder") });
+  if (queued && window !== null) await noteNudge(records, client, base,
+    { key: `${base}/reminder`, at: now, until: new Date(Date.parse(now)
+      + (window - waited) * 3_600_000).toISOString() });
 }

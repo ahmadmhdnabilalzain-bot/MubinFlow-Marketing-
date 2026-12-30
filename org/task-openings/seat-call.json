@@ -57,5 +57,6 @@
  "tools/props-judge.mjs main",
  "tools/scenes-judge.mjs main",
  "tools/social-briefing-ask.mjs doorAsk",
- "web/server/chat-people.ts top"
+ "web/server/chat-people.ts top",
+ "worker-service/watch-seats.ts top"
 ]

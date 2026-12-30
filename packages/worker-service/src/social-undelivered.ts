@@ -1,6 +1,6 @@
 // No order waits undelivered without an open row, whatever held it up:
 // one check at the end of every tick, for kinds nobody thought of too.
-import { closeRows } from "./order-held";
+import { closeRows } from "./order-close";
 import { raiseHeld } from "./social-order-held";
 import type { Ctx } from "./social-order-ctx";
 import type { PieceState } from "./social-order-types";

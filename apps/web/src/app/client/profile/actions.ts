@@ -5,6 +5,7 @@ import { marketingCardRefusal } from "@payroll/marketing/marketing";
 import {
   MARKETING_DOSSIER_AREAS, type MarketingDossierArea,
 } from "@payroll/contract";
+import { tooLong } from "@payroll/marketing-client-api/limits";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { changeProfileFor } from "../../../server/profile-view";
@@ -14,11 +15,12 @@ import { requireClientPerson } from "../../../server/seat";
 const text = (f: FormData, name: string) =>
   String(f.get(name) ?? "").trim();
 
-
-function refuseCard(f: FormData) {
-  if (marketingCardRefusal(String(f.get("say") ?? ""))) {
+function refuseWords(f: FormData) {
+  const say = String(f.get("say") ?? "");
+  if (marketingCardRefusal(say)) {
     redirect("/client/profile?e=card-number-refused");
   }
+  if (tooLong(say)) redirect("/client/profile?e=too-long");
 }
 
 async function act(a: ProfileAct) {
@@ -38,13 +40,13 @@ export const removeDocument = async (f: FormData) =>
   byId("remove-document", f);
 
 export async function changeLine(f: FormData) {
-  refuseCard(f);
+  refuseWords(f);
   const say = text(f, "say");
   if (say) await act({ kind: "change", id: text(f, "id"), say });
 }
 
 export async function addLine(f: FormData) {
-  refuseCard(f);
+  refuseWords(f);
   const say = text(f, "say");
   const area = text(f, "area") as MarketingDossierArea;
   if (!say || !MARKETING_DOSSIER_AREAS.includes(area)) return;

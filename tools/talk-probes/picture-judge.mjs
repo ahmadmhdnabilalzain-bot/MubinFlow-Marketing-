@@ -125,7 +125,8 @@ function sendPhoto({ dir, file }, bytes = 'the shop') {
   const photo = path.join(dir, 'shop.png');
   fs.writeFileSync(photo, bytes);
   const intake = path.join(dir, 'intake.json');
-  fs.writeFileSync(intake, JSON.stringify({ uploads: [{ name: 'shop.png',
+  fs.writeFileSync(intake, JSON.stringify({ brief: 'the brief in the '
+    + 'client\'s own words', uploads: [{ name: 'shop.png',
     ref: photo, use: { allowed: true }, look: { own: true, sharp: true,
       privateData: false, shows: 'the shop' } }] }));
   fs.writeFileSync(file, JSON.stringify({ ...read(file),

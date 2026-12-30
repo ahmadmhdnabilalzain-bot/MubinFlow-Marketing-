@@ -6,6 +6,7 @@ import {
 } from "../../../src/marketing";
 import { marketingPayloadHash } from "@payroll/contract";
 import { fx, seededHost, uid } from "../kit";
+import { paidOrder } from "./paid-kit";
 
 /** The demo connector's hooks, wherever the host keeps them. */
 export const hooks = (host: MarketingMemoryHost) =>
@@ -16,7 +17,8 @@ export const QUOTA = { amount: 100, per: "day", heldBy: "account" };
 
 /** A seeded host with the worker built, and a day quota on every
  * capability (a platform with no stated limit is held). */
-export async function workerHost(options: { retry?: number[] } = {}) {
+export async function workerHost(options: { retry?: number[];
+  adsYes?: false } = {}) {
   const { host, client } = await seededHost();
   const s = host.ports.store;
   const caps = await s.list(client, "capability");
@@ -24,6 +26,11 @@ export async function workerHost(options: { retry?: number[] } = {}) {
   for (const c of caps.records) {
     await s.replace(client, "capability", { ...c.record, quota: QUOTA },
       c.version);
+  }
+  if (options.adsYes !== false) {
+    // a paid ads order with the client's own yes, far above any test
+    await paidOrder({ client, host } as never,
+      { service: "paid-social", id: "ads-order", adAed: 100_000 });
   }
   const worker = marketingWorker(host.ports, host.capabilities.worker,
     options.retry ? { retryMinutes: options.retry } : {});

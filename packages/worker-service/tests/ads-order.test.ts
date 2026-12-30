@@ -189,9 +189,14 @@ describe("silence may approve wording, with one reminder, not money",
     it("two revision rounds, then the rule says no", async () => {
       const r = rig();
       await r.pay(); linkBoth(r);
+      r.ports.preview.rewrite = async (_c, _o, old) => old;
       await r.tick(START);
-      for (let i = 0; i < 3; i++) r.act({ kind: "revise",
-        creative: "cr-meta", note: "warmer", at: at(1 + i) });
+      // each is written before the next: a round of its own
+      for (let i = 0; i < 3; i++) {
+        r.act({ kind: "revise", creative: "cr-meta", note: "warmer",
+          at: at(1 + i) });
+        await r.tick(at(1 + i));
+      }
       await r.tick(at(5));
       expect(r.st.rounds).toBe(2);
       expect(JSON.stringify((await state(r)).held)).toContain("two rounds");
@@ -221,8 +226,10 @@ describe("the scheduler's rules read the ads order's own watch", () => {
   it("asks the exact issue once, 7 days after the last round, and never "
     + "once the ads run", async () => {
     const r = rig(); const w = await world(r);
+    r.ports.preview.rewrite = async (_c, _o, old) => old;
     await r.pay(START); linkBoth(r); await r.tick(START);
     r.act({ kind: "revise", creative: "cr-meta", note: "a", at: at(1) });
+    await r.tick(at(1));
     r.act({ kind: "revise", creative: "cr-meta", note: "b", at: at(2) });
     await r.tick(at(3));
     w.jump(9 * DAY); await w.run(); await w.run();

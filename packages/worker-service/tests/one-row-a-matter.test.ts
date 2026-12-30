@@ -6,7 +6,8 @@ import {
   marketingAnswerAlarm, marketingHeldAlarm, marketingMemoryStore,
   marketingRound,
 } from "@payroll/marketing/marketing";
-import { carried, closeAnswered, holdRun } from "../src/order-held";
+import { closeAnswered } from "../src/order-close";
+import { carried, holdRun } from "../src/order-held";
 import type { OrderRecord } from "../src/order-kind";
 import type { JobEnv } from "../src/jobs";
 
@@ -20,7 +21,8 @@ function world() {
   const rec: Pick<OrderRecord, "held"> = {};
   const hold = (day: number, why: string) => holdRun(e, C, "o1", rec,
     { ok: false, code: "held", message: "", held: [{ order: "o1",
-      matter: "picture/hero", why, at: at(day) }] }, at(day));
+      matter: "picture/hero", to: "account-manager",
+      why, at: at(day) }] }, at(day));
   const rows = async () => {
     const l = await store.list(C, "alarm");
     return l.ok ? l.records.map((x) => x.record) : [];

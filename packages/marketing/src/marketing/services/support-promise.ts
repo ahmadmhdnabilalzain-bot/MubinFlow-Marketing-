@@ -5,6 +5,9 @@
 // answer, or a person's word on a row, ends it.
 import { HELD_TO } from "../../../../../tools/lib/held-to.mjs";
 import {
+  marketingSupportKeyed as keyed, marketingSupportNotAsked as notAsked,
+} from "./support-asked";
+import {
   marketingClientLine, type MarketingOwnerDecision,
   type MarketingSupportEntry,
 } from "@payroll/contract";
@@ -103,8 +106,9 @@ async function one(env: Env, draft: MarketingSupportDrafter,
   const from = Date.parse(od.at);
   const half = Date.parse(env.now()) >= from + (endOf(day.first) - from) / 2;
   if (!half) return;
+  // a seat never asked gives no answer: the client still gets the line
   const later = await marketingSupportLater(env, draft, e, od,
-    1 + day.passed);
+    1 + day.passed).catch((x) => { notAsked(x); return false; });
   if (later) {
     await marketingSupportSettled(env.store, e, env.now());
     return;
@@ -121,6 +125,7 @@ async function one(env: Env, draft: MarketingSupportDrafter,
  * other. */
 export async function marketingSupportPromises(env: Env,
   draft: MarketingSupportDrafter): Promise<void> {
+  const seat = keyed(env, draft);
   const all = await env.store.operatorViewClientIds();
   if (!all.ok) return;
   for (const client of all.clients) {
@@ -133,7 +138,7 @@ export async function marketingSupportPromises(env: Env,
         for (const { record } of open.records) {
           await marketingApart(apart, client,
             { kind: "owner-decision", id: record.id },
-            () => one(env, draft, record));
+            () => one(env, seat, record));
         }
       });
   }

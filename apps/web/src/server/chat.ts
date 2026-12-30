@@ -20,6 +20,7 @@ import {
   type ChatAct,
   type ChatPeople, chatServiceOf,
 } from "./chat-run";
+import { MARKETING_SIGNUP_SERVICES } from "@payroll/contract";
 import { withUsage } from "./usage-context";
 import { intakeJob } from "../../../../tools/lib/chat-intake-job.mjs";
 import { turnAnswers, turnSaying } from "../../../../tools/lib/turn-stop.mjs";
@@ -104,6 +105,16 @@ async function releaseGate() {
   return m.hostRelease();
 }
 
+/** The chat's calls name their job, step and role, and the service it
+ * is about: every one the client may ask for until one is known (4sk,
+ * 4su). */
+export function underChat<T>(a: { client: string;
+  service?: string | undefined }, turn: () => Promise<T>) {
+  const services = a.service ? [a.service] : [...MARKETING_SIGNUP_SERVICES];
+  return withUsage({ job: intakeJob(a.client), step: "intake-chat",
+    role: "client-onboarding", services, preBrief: true }, turn);
+}
+
 export async function runChat(a: ChatAct,
   step?: ChatPeople["step"], wanted?: () => boolean) {
   const p = await people();
@@ -111,12 +122,7 @@ export async function runChat(a: ChatAct,
   if (p.agent && !p.watch && !chatStandIn()) {
     throw new Error("the intake chat has no watch: no interview runs");
   }
-  // the call names its job, step and role: the door (4sk) needs them
-  const job = intakeJob(a.client);
-  return withUsage({ job, step: "intake-chat", role: "client-onboarding",
-      service: (a as { service?: string }).service,
-      preBrief: true },
-    async () => {
+  return underChat(a, async () => {
       const held = await kit();
       // a stopped turn may run on, but writes nothing
       const k = wanted ? guardedKit(held, wanted) : held;

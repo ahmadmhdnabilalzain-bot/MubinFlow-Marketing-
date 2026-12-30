@@ -85,17 +85,20 @@ export async function postTalk(seat: Client, talk: string,
  * are kept first and the turn runs on the desk, so a restart or a
  * failure is taken up like any other. Only a refusal for good is told. */
 export async function sayNow(seat: Client, talk: string,
-  text: string): Promise<Posted & { message?: string | undefined }> {
+  text: string): Promise<Posted & { message?: string | undefined;
+  /** The kept message, and a refusal's own code. */
+  id?: string; cause?: string | undefined }> {
   const d = await desk();
   const refusals = async () => (await d.view(seat.client, talk)).extras
     .filter((e) => e.code === "refused");
   const before = (await refusals()).length;
-  const kept = await keep(seat, talk, { id: randomUUID(), text });
+  const id = randomUUID();
+  const kept = await keep(seat, talk, { id, text });
   if (!kept.ok) return kept;
   await d.run(seat.client, talk);
   const no = (await refusals())[before];
-  return no ? { ok: false, code: "refused", message: no.said }
-    : { ok: true };
+  return no ? { ok: false, code: "refused", message: no.said,
+    cause: no.cause } : { ok: true, id };
 }
 
 /** The first turn of an order's intake chat. */
