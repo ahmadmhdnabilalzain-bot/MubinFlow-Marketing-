@@ -16,7 +16,6 @@ import {
 } from "../../packages/host-prod/src";
 import { jobsEnv } from "../../packages/host-prod/src/runner-steps";
 import { pgRecords } from "../../packages/host-prod/src/kv";
-import { marketingChatKey } from "../../packages/contract/src";
 import {
   queuedMessages, runJobs,
 } from "../../packages/worker-service/src";
@@ -26,8 +25,6 @@ import {
   from "../../packages/worker-service/src/search-jobs";
 import type { SearchOrder }
   from "../../packages/worker-service/src/search-order";
-import { chatAct, noChatReviewer }
-  from "../../apps/web/src/server/chat-run";
 import { startSearchFromChat }
   from "../../apps/web/src/server/search-start";
 import { Trail } from "./kit";
@@ -130,17 +127,10 @@ async function fileOrder(w: World, t: Trail, site: string, month: number,
     t.did(`month-${month}-filed`);
     return { up: up as Required<typeof up>, records };
   }
+  // the real chat, to its one yes: the site and the languages are
+  // the client's own answers
   const ports = w.h.ports as never;
-  await chatAct(ports, { agent: async () => ({ say: "Thank you." }),
-    reviewer: noChatReviewer }, { kind: "start", client, order: order.id,
-    service: "search-optimisation" });
-  const got = await w.h.ports.store.get(client, "intake-chat",
-    marketingChatKey(client, "search-optimisation"));
-  if (!got.ok) throw new Error("no chat");
-  await w.h.ports.store.replace(client, "intake-chat", { ...got.record,
-    status: "handed-over", floor: { ...got.record.floor,
-      site: { value: site, at: w.h.time.iso() },
-      language: { value: "both", at: w.h.time.iso() } } }, got.version);
+  await saidYes(w, client, order, site);
   expect(await startSearchFromChat(ports, records, client))
     .toMatchObject({ started: true });
   t.did(`month-${month}-filed`);
