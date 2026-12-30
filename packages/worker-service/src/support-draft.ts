@@ -3,6 +3,8 @@
 // (tools/claude-seat.mjs) for the seat that holds the entry. The seat
 // answers in both languages and says whether it settles the matter; if
 // not, the entry goes up.
+import { aloneOf, unlabelled }
+  from "../../../tools/lib/strict-answer.mjs";
 import { spawn } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -55,19 +57,13 @@ export const SUPPORT_SYSTEM = (seat: string, matter: string,
   '"settled": true or false}. Give each text whole.',
 ].join(" ");
 
-/** Reads the model's answer: the JSON object in it, or null. */
+/** Reads the model's answer: its object said alone, or null. */
 export function readDraft(text: string): MarketingSupportDraft | null {
-  const m = /\{[\s\S]*\}/.exec(text);
-  if (!m) return null;
-  try {
-    const j = JSON.parse(m[0]) as Record<string, unknown>;
-    // empty words are an answer with nothing in it: counted as that
-    if (typeof j["en"] === "string" && typeof j["ar"] === "string"
-      && typeof j["settled"] === "boolean") {
-      return { ok: true, en: j["en"], ar: j["ar"], settled: j["settled"] };
-    }
-  } catch { /* not JSON */ }
-  return null;
+  const j = aloneOf(unlabelled(text));
+  // empty words are an answer with nothing in it: counted as that
+  return j && typeof j["en"] === "string" && typeof j["ar"] === "string"
+    && typeof j["settled"] === "boolean"
+    ? { ok: true, en: j["en"], ar: j["ar"], settled: j["settled"] } : null;
 }
 
 /** How long one reply may take before its process is ended. */

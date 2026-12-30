@@ -57,8 +57,8 @@ describe.each(["logo-order", "website-order"])("a silent seat of a %s",
         // asked at once, after ten minutes, after an hour: then the row
         expect(first!.hour).toBeLessThanOrEqual(2);
         const after = w.seen.filter((s) => s.hour > first!.hour);
-        expect(after.length).toBeGreaterThan(100);
-        expect(after.every((s) => s.open.length === 1)).toBe(true);
+        expect(after.length).toBeGreaterThan(4000);
+        expect(after.filter((s) => s.open.length !== 1)).toEqual([]);
         expect(first!.open[0]).toContain("has not answered since "
           + "2026-01-05 00:00 UTC. It is asked again by itself");
         expect(w.asks).toBeGreaterThan(100);

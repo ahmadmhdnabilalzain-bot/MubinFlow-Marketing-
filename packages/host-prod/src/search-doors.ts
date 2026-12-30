@@ -6,6 +6,8 @@
 // through the knowledge door, each by the seat the machine names. Nothing
 // here is scripted: a seat's answer that is not what was asked for is
 // refused and the step is tried again by the next tick.
+import { aloneOf, aloneSaid, unlabelled }
+  from "../../../tools/lib/strict-answer.mjs";
 import { marketingJobSeen } from "@payroll/marketing/marketing";
 import { marketingRuling } from "@payroll/contract/ruling";
 import type { MarketingTalk } from "@payroll/engine/marketing";
@@ -110,8 +112,8 @@ const turnsOf = (t: MarketingTalk) =>
   (t.turns ?? []).map((x) => ({ by: x.by, kind: x.kind, text: x.text }));
 
 export function replyOf(text: string): { words: string; drop: string[] } {
-  const m = /\{[\s\S]*\}/.exec(text);
-  const j = m ? JSON.parse(m[0]) as { words?: unknown; drop?: unknown }
+  const m = aloneOf(text);
+  const j = m ? m as { words?: unknown; drop?: unknown }
     : null;
   if (!j || typeof j.words !== "string" || !j.words.trim()
     || !Array.isArray(j.drop) || j.drop.some((d) => typeof d !== "string")) {
@@ -123,7 +125,7 @@ export function replyOf(text: string): { words: string; drop: string[] } {
 /** The ruler's answer: a reply that says whether the set stands. */
 function rulingOf(text: string) {
   const got = replyOf(text);
-  const { stands } = JSON.parse(/\{[\s\S]*\}/.exec(text)![0]) as
+  const { stands } = aloneSaid(text) as
     { stands?: unknown };
   if (typeof stands !== "boolean") {
     throw new Error("the ruling does not say whether the set stands");
@@ -147,8 +149,8 @@ const SYSTEM = "You are the senior seat that approves a change set for a "
 /** The seat's answer, or a refusal: nothing else is taken as a verdict. */
 export function verdictOf(text: string): { verdict: "approved" | "returned";
   notes: string[] } {
-  const m = /\{[\s\S]*\}/.exec(text);
-  const j = m ? JSON.parse(m[0]) as { verdict?: unknown; notes?: unknown }
+  const m = aloneOf(unlabelled(text));
+  const j = m ? m as { verdict?: unknown; notes?: unknown }
     : null;
   if (!j || (j.verdict !== "approved" && j.verdict !== "returned")
     || !Array.isArray(j.notes) || j.notes.length > 5

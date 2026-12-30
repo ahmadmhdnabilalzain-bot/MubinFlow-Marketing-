@@ -3,6 +3,8 @@
 // Their maker answers; the judge lifts its narrowing or keeps it, and
 // after three rounds the managing director rules whether it stands. The
 // judge is the creative director's seat under its own instructions.
+import { aloneSaid }
+  from './strict-answer.mjs';
 import { keptRefused } from './lift-gate.mjs';
 import crypto from 'node:crypto';
 import { JUDGE_SEAT, JUDGE_SYSTEM, seatModel } from './bar-judge.mjs';
@@ -47,7 +49,7 @@ const reworkAsk = (order, concepts) => 'The manager ruled that these '
 /** The reworked concepts of a reply, one for each asked; else null. */
 function reworked(text, count) {
   try {
-    const got = JSON.parse(/\{[\s\S]*\}/.exec(String(text))[0]).concepts;
+    const got = aloneSaid(String(text)).concepts;
     return got.length === count && got.every((c) => c?.headline) ? got : null;
   } catch { return null; }
 }
