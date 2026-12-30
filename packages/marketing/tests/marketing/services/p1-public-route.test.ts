@@ -165,7 +165,7 @@ describe("the composed public figures port", () => {
   it("another platform is not offered", async () => {
     const port = marketingPublicRoute({ meta: scripted().port,
       provider: scripted().port, google: scripted().port });
-    expect(await asks(port, "pinterest" as never, "someone"))
+    expect(await asks(port, "whatsapp-channel" as never, "someone"))
       .toMatchObject({
         ok: false, code: "not-offered" });
   });
@@ -177,7 +177,7 @@ describe("the composed public figures port", () => {
       .toMatchObject({ ok: true, posts: [] });
     expect(await port.posts("c1", { ...who("instagram", "ig1"), ...q }))
       .toMatchObject({ ok: false, code: "not-connected" });
-    expect(await port.posts("c1", { ...who("pinterest" as never, "p1"),
+    expect(await port.posts("c1", { ...who("whatsapp-channel" as never, "p1"),
       ...q })).toMatchObject({ ok: false, code: "not-offered" });
   });
 });

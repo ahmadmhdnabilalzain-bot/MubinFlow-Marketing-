@@ -46,6 +46,8 @@ async function rehearse(file) {
   const concept = cardConcept(order, pickedCard(order), brand, rule);
   const w = await openMakeHost(s.file, order);
   const had = await docOf(w, ART);
+  const next0 = stand.submission(order, concept, brand, 1)();
+  await fileSources(w, order, next0.document.envelope.builtFrom);
   await w.close();
   const { sealCardLines } = await import('./concept-expand.mjs');
   const { refiled } = await import('./seal-version.mjs');
@@ -63,4 +65,20 @@ async function rehearse(file) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   await rehearse(process.argv[2]);
+}
+
+/** What the stand-in concept cites is put on file, with the yes to the
+ * brief on the order: the store refuses a document built on neither. */
+async function fileSources(w, order, builtFrom) {
+  const kit = await import(
+    '../../packages/marketing/tests/marketing/services/inputs-kit.ts');
+  const yes = await import(
+    '../../packages/marketing/tests/marketing/services/yes-kit.ts');
+  await kit.fileCited(w.store, w.client,
+    { jobNumber: w.job, envelope: { builtFrom } });
+  const id = order.orderId;
+  if (!id || (await w.store.get(w.client, 'signup-order', id)).ok) return;
+  await yes.fileOrderYes(w.store, w.client, id);
+  await yes.sayYes(w.store, w.client, id,
+    builtFrom.find((r) => r.artifact === 'client-brief').version);
 }

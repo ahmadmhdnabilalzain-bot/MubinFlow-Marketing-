@@ -1,7 +1,7 @@
 // What the ruling manager reads of a client's job: the signed brief and
 // every word the client wrote, whole; nothing stands in for either.
 import { describe, expect, it } from "vitest";
-import { marketingClientWords, marketingSignedBrief }
+import { marketingClientWords, marketingRulerWords, marketingSignedBrief }
   from "../../../src/marketing/services/talk-seen";
 
 const long = `${"w".repeat(4000)} last word`;
@@ -42,6 +42,12 @@ describe("what the ruler reads of the client", () => {
       .toContain("goal: more walk-ins");
     await expect(marketingClientWords(store, "other", {})).rejects
       .toThrow(/no form answers and no chat message.*account manager/);
+  });
+  it("tells a talk's ruler that the client wrote nothing", async () => {
+    raised.length = 0;
+    expect(await marketingRulerWords(store, "nobody")).toBe("The client "
+      + "has written nothing in the chat; their answers stand in the brief.");
+    expect(raised).toEqual([]);
   });
   it("tells the account manager where there are none", async () => {
     raised.length = 0;

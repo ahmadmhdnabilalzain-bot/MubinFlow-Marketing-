@@ -69,6 +69,7 @@ describe.each([...MARKETING_INTAKE_SERVICES])("the set of %s", (service) => {
   it("asks every question in English and in Arabic, and points at "
     + "no knowledge pack", () => {
     const ids = new Set<string>();
+    expect(set.stages.flatMap((s) => s.questions).length).toBeGreaterThan(0);
     for (const q of set.stages.flatMap((s) => s.questions)) {
       expect(ids.has(q.id)).toBe(false);
       ids.add(q.id);

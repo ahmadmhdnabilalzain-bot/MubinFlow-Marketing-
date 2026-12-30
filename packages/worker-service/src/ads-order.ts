@@ -38,7 +38,7 @@ import {
 } from "./ads-switch";
 import type { JobEnv, JobRan } from "./jobs";
 import { acts, rewrite, moneyAgain } from "./ads-order-acts";
-import { readyAds, signWaiting } from "./ads-order-films";
+import { readyAds, signWaiting, waitMatters } from "./ads-order-films";
 import { build, renew, staleStill } from "./ads-order-build";
 import { budgetCheck } from "./ads-budget-row";
 import { link, plan, StrangerAccount, type AdsGo }
@@ -94,6 +94,7 @@ async function creatives(r: AdsRun): Promise<AdsGo> {
   await acts(r);
   await rewrite(r);
   await signWaiting(r);
+  await waitMatters(r);
   await stampPrints(r.s, mediaOf(r.p, r.client));
   await tellUnread(r);
   const ready = readyAds(r.s);

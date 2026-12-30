@@ -1,0 +1,59 @@
+{
+  "en": {
+    "title": "How to go back",
+    "intro": [
+      "If something goes wrong you can put things back as they were. Do the ",
+      "first two steps before you change anything."
+    ],
+    "s1": [
+      "Before you upload, download a copy of every file that is in the ",
+      "folder now, or use the backup tool of your host."
+    ],
+    "s2": [
+      "Before you change any DNS record, take a picture of the screen that ",
+      "shows all of them."
+    ],
+    "s3": [
+      "To go back on the files: remove the new files and upload your copy ",
+      "again."
+    ],
+    "s4": [
+      "To go back on the domain name: put the old DNS records back exactly ",
+      "as your picture shows them."
+    ],
+    "s5": [
+      "Wait for the change to take effect, then check your domain name ",
+      "again."
+    ],
+    "n1": [
+      "If your email uses your domain name, do not remove or change the ",
+      "records marked `MX`: your email depends on them."
+    ]
+  },
+  "ar": {
+    "title": "كيف تعود إلى الوضع السابق",
+    "intro": [
+      "إذا حدث خلل يمكنك إعادة الأمور كما كانت. نفّذ الخطوتين الأوليين قبل ",
+      "أن تغيّر أي شيء."
+    ],
+    "s1": [
+      "قبل الرفع، نزّل نسخة من كل ملف موجود الآن في المجلد، أو استخدم أداة ",
+      "النسخ الاحتياطي لدى جهة الاستضافة."
+    ],
+    "s2": [
+      "قبل تغيير أي سجل من سجلات DNS، التقط صورة للشاشة التي تعرضها كلها."
+    ],
+    "s3": [
+      "للعودة في الملفات: أزل الملفات الجديدة ثم ارفع نسختك من جديد."
+    ],
+    "s4": [
+      "للعودة في اسم النطاق: أعد سجلات DNS القديمة تمامًا كما تظهر في ",
+      "صورتك."
+    ],
+    "s5": "انتظر حتى يسري التغيير، ثم تحقق من اسم نطاقك مرة أخرى.",
+    "n1": [
+      "إذا كان بريدك الإلكتروني يستخدم اسم نطاقك فلا تحذف السجلات من نوع ",
+      "`MX` ولا تغيّرها؛ فبريدك يعتمد عليها."
+    ]
+  }
+}

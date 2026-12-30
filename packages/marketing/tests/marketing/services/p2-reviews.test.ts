@@ -4,6 +4,7 @@
 // reviewer answers for its own earlier points; the maker answers every
 // point and note; the signer decides after three returns; reviewers who
 // agreed and whose part is untouched are not asked again.
+import { change, changed } from "../change-parts";
 import { describe, expect, it } from "vitest";
 import { MARKETING_ARTIFACTS } from "@payroll/contract";
 import { marketingReadView } from "../../../src/marketing";
@@ -29,7 +30,7 @@ const ref = (v: number) => ({ artifact: ART, version: v });
 
 const point = (id: string, kind: "blocking" | "note", section: string,
   ground?: string) => ({ id, kind, section,
-  text: `${id}: what the reviewer found`, rule: "its checklist line",
+  ...change(`${id}: what the reviewer found`), rule: "its checklist line",
   ...(ground === undefined ? {} : { ground }) });
 
 async function review(r: Rig, agent: string, v: number, input: object) {
@@ -41,7 +42,8 @@ async function decide(r: Rig, v: number, decision: string,
   openItems: unknown[] = [], settled: string[] = []) {
   const x = await runFor(r, "managing-director", "sign-off", ART, v);
   return ASK(await x.host.call("signoff_decide", { client: CLIENT,
-    ref: ref(v), kind: "sign-off", decision, openItems,
+    ref: ref(v), kind: "sign-off", decision, openItems: decision === "return"
+      ? changed(openItems as { item: string }[]) : openItems,
     ...(settled.length === 0 ? {} : { closes: settled.map((point) =>
       ({ point, how: "fixed", words: "Seen in this version." })) }) }));
 }
@@ -133,7 +135,7 @@ describe("three reviewers, one blocking point and two notes each", () => {
         && p.by !== "managing-director");
       expect(open.length).toBe(9);
       expect(said(await decide(r, 2, "pass"))).toMatch(/Record each open/);
-      const items = open.map((p) => ({ item: p.text, owner:
+      const items = open.map((p) => ({ item: p.wrong!, owner:
         MAKER, due: "2026-12-20", point: p.id }));
       // the signer's own reason of version 1 is closed in its words
       const got = await decide(r, 2, "pass", items, ["s1-1"]);

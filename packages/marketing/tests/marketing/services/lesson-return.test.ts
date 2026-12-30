@@ -1,6 +1,7 @@
 // The lessons loop and a return: a return files or adds to a proposal,
 // a repeat counts and escalates, a sign-off holds, and lessons are
 // ordered, marked as conflicting and listed by age.
+import { change } from "../change-parts";
 import { describe, expect, it } from "vitest";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import { marketingLessonTodo } from
@@ -19,7 +20,7 @@ describe("a return", () => {
     const h = await x.as("creative-director", "review", ART, CLIENT, n);
     return ASK(await h.call("review_record", { client: CLIENT,
       ref: { artifact: ART, version: n }, verdict: "change",
-      points: [{ id: `p${n}`, text: "The budget has no basis.",
+      points: [{ id: `p${n}`, ...change("The budget has no basis."),
         rule: "figures need a basis", kind: "blocking", ground: "figure" }],
       ...(lesson ? { lesson } : {}) } as never));
   }

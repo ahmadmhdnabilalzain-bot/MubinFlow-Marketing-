@@ -5,6 +5,7 @@
 import path from 'node:path';
 import { repoRoot } from './repo-root.mjs';
 import { jobDir } from './usage.mjs';
+import { jobHome } from './job-home.mjs';
 
 const jobsRoot = () => path.resolve(process.env.MF_JOBS_ROOT
   || path.join(repoRoot(), 'jobs'));
@@ -30,5 +31,5 @@ export function paidPlace(file) {
 export function floorPartsDir(job, trial) {
   const root = jobsRoot();
   return paidPlace(trial
-    ?? path.join(jobDir(root, job) ?? path.join(root, job), 'floor-parts'));
+    ?? path.join(jobHome(root, job), 'floor-parts'));
 }

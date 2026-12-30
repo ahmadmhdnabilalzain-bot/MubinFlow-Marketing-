@@ -49,9 +49,9 @@ import { readHeld } from "./lib/references.mjs";
 import { lastRefusal, withUsage } from "./lib/usage.mjs";
 import { MODEL as REVIEW_MODEL } from "./lib/concept-bench.mjs";
 import { seatRecordHolds } from "./lib/past-seats.mjs";
-// the runner's sources are TypeScript: they load under plain node too
-const { register } = await import("tsx/esm/api");
-register();
+import "./lib/ts-load.mjs";
+// the runner's sources are TypeScript: lib/ts-load.mjs above lets plain
+// node load them, with no loader the web app's bundle cannot take
 const { readAgentFile } = await import("../packages/runner/src/definition.ts");
 const { buildSystemPrompt } = await import("../packages/runner/src/prompt.ts");
 

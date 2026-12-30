@@ -73,7 +73,6 @@ const X_PHOTO = "https://help.x.com/en/using-x/posting-gifs-and-pictures";
 const SNAP = "https://help.snapchat.com/hc/en-us/articles/7012310003348";
 const GBP = "https://support.google.com/business/answer/6103862";
 const THREADS = "https://developers.facebook.com/docs/threads/posts/";
-const PIN = "https://help.pinterest.com/en/article/review-pin-specs";
 
 /** Each connector's ceilings by kind of output. */
 export const MARKETING_OUTPUT_CEILINGS = {
@@ -134,13 +133,6 @@ export const MARKETING_OUTPUT_CEILINGS = {
       source: GBP },
   },
   threads: all(un(THREADS)),
-  pinterest: {
-    image: { width: 1000, height: 1500, basis: "recommended", read: D,
-      says: "Image Pins: 2:3, 1000 x 1500 recommended.", source: PIN },
-    video: { width: 1080, height: 1920, basis: "recommended", read: D,
-      says: "Video Pins: full bleed 9:16 at 1080 x 1920.", source: PIN },
-    story: un(PIN), reel: un(PIN), cover: un(PIN),
-  },
 } as const satisfies Record<string, Record<MarketingOutputKind,
   MarketingOutputCeiling>>;
 

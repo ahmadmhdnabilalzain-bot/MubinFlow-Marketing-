@@ -106,4 +106,18 @@ describe("an approval our own check could not finish", () => {
     expect(w.seat.asked).toBe(0);
     expect(await w.releases()).toEqual([]);
   });
+  it("is not held up by another client's bad record", async () => {
+    const w = await world();
+    await w.press();
+    w.seat.silent = false;
+    const p = w.r.ports as any, list = p.store.list.bind(p.store);
+    p.store.operatorViewClientIds = async () =>
+      ({ ok: true, clients: ["a-bad-one", w.r.client] });
+    p.store.list = async (client: string, ...a: unknown[]) => {
+      if (client === "a-bad-one") throw new Error("a record is unreadable");
+      return list(client, ...a);
+    };
+    await w.later("2026-12-06T10:30:00.000Z");
+    expect(await w.releases()).toHaveLength(1);
+  });
 });

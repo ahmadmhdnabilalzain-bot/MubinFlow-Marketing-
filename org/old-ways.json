@@ -289,27 +289,8 @@
              ]
             ],
                     [
-                     "packages/delivery-profiles/src/data-pinterest.ts",
-                     "says that we run none",
-                     "we run no Pinterest ads"
-                    ],
-                    [
-                     "packages/delivery-profiles/src/copy-sources.ts",
-                     [
-                      "the name of the page an ordinary Pin title length w",
-                      "as read on"
-                     ],
-                     "pin-ad-specs"
-                    ],
-                    [
-                     "packages/delivery-profiles/src/copy-data.ts",
-                     "the source of an ordinary Pin title length",
-                     "pinterest.title"
-                    ],
-                    [
-                     "packages/delivery-profiles/src/copy-data.ts",
-                     "the source of an ordinary Pin title length",
-                     "pin-ad-specs"
+                     "tools/lib/five-services-allowed.json",
+                     "lists the lines that keep it out or record it"
                     ],
                     [
                      "org/settled/RULINGS.md",

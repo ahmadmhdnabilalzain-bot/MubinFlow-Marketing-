@@ -1,0 +1,24 @@
+Review of task 3 (scope w-3-late), run on 2026-12-30.
+No model call: the seats are stand-ins, the tools and stores are real.
+
+Mended after review, each with a test:
+- a signed video brief takes its question off the held list
+- a client who picks cPanel on the job page is accepted
+
+Mended after the joins (a rule of one branch met a test or a rig of
+another): the built-from rule in test set-ups and in the rehearsal of the
+concept expansion; the ruler's view in one web test.
+
+Live run 1: ask for a video brief, then answer
+first try: p1: the video-brief waits: for the video p1 we need: Who may approve the price claim?
+held after the question: ["video-brief:p1: For the video p1 we need: Who may approve the price claim?."]
+second try files: 2
+held after the signature: []
+
+Live run 2: file the host choice, build the guide
+answer: filed
+filed host: cpanel
+guide host: {"is":"named","name":"cpanel","known":true,"first":["cpanel"]}
+first section: cpanel
+guide/website-guide-en.pdf: 64187 bytes, %PDF-1.7
+guide/website-guide-ar.pdf: 248361 bytes, %PDF-1.7

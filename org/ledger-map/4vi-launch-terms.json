@@ -1824,6 +1824,15 @@
   "why": "the order of the lead's work; no code acts on it"
  },
  {
+  "id": "5eo",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "HANDOVER.md"
+  ],
+  "why": "the order of the lead's work; no code acts on it"
+ },
+ {
   "id": "5el",
   "class": "rule",
   "grade": "partial",

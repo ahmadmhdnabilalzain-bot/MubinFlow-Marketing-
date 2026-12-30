@@ -10,6 +10,7 @@ import { inPiece } from './generation-lift.mjs';
 import { withActions } from './actions.mjs';
 import { scriptPiece, scriptSeams } from './social-order-script.mjs';
 import { STOPPED, stoppedNow, withStopLook } from './stop-look.mjs';
+import { assertBriefed } from './social-video-brief.mjs';
 
 export function makingDoors(k) {
   const {
@@ -41,6 +42,7 @@ export function makingDoors(k) {
     await keep(c, o, id, w);
     const held = { ...asPiece(id, w, { standIn: false }), files: [] };
     if (w.unmade) return held;
+    assertBriefed(dir(c, o), id, w);
     const { got, failed } = await pieceMade(() => make(c, o, w, id, person,
       take));
     return failed ? { ...held, design: { failed } } : got;
@@ -100,7 +102,7 @@ export function makingDoors(k) {
     return passed;
   };
   const script = scriptSeams({ writeMonth, picture, stillOf, madeFilm,
-    keep, forPiece,
+    keep, forPiece, brief: k.brief,
     written, asPiece, door, agents, briefOf, catalogue, motion,
     samePicture, dir, clientFiles, jobOf });
   // one at a time, a video is its script until that is approved (4xa)

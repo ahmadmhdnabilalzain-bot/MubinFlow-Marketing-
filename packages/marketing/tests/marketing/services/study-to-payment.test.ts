@@ -7,6 +7,7 @@ import { fx } from "../kit";
 import {
   CLIENT, PERIOD, approveAsClient, m2aRig, type M2aRig,
 } from "./m2a-kit";
+import { createCited } from "./inputs-kit";
 
 const NEXT = "2027-01-01-31d";
 

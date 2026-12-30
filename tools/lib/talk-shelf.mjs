@@ -10,6 +10,7 @@ import { heldRow } from './held-row.mjs';
 import { NO_JOB } from './job-name.mjs';
 import { teamRoot } from './held-rows.mjs';
 import { unsettled } from './talk-state.mjs';
+import { jobHome } from './job-home.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { asTalk } from './paid-held.mjs';
@@ -124,7 +125,7 @@ export function talkShelf(dir) {
 export async function onGateShelf(jobsRoot, job, run) {
   const root = jobsRoot ?? process.env.MF_JOBS_ROOT;
   if (!root || !job) return run(undefined);
-  const dir = path.join(root, job, 'talks', 'arabic-gate');
+  const dir = path.join(jobHome(root, job), 'talks', 'arabic-gate');
   const result = await run(talkShelf(dir));
   if (fs.existsSync(dir)) await dropFreed(root, job, dir);
   return result;
@@ -133,7 +134,7 @@ export async function onGateShelf(jobsRoot, job, run) {
 async function dropFreed(root, job, dir) {
   const { orderRows, changeRows } = await import('./held-rows.mjs');
   const { keepsRow } = await import('./talk-ruling.mjs');
-  const file = path.join(root, job, 'order.json');
+  const file = path.join(jobHome(root, job), 'order.json');
   const talks = fs.readdirSync(dir)
     .map((name) => readKept(path.join(dir, name), undefined))
     .filter((t) => t?.turns);

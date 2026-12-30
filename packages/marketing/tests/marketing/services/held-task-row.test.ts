@@ -3,6 +3,7 @@
 import { describe, expect, it } from "vitest";
 import type { MarketingTask } from "@payroll/contract";
 import { marketingAnswerAlarm } from "../../../src/marketing";
+import { changed } from "../change-parts";
 import { CLIENT, m2aRig, scriptOf, walkAll } from "./m2a-kit";
 
 const ART = "access-checklist";
@@ -28,8 +29,8 @@ async function run(art: string, point: boolean) {
       sent = true;
       return { calls: [{ tool: "signoff_decide" as const, input: {
         client: CLIENT, ref: { artifact: art, version: 1 },
-        kind: "sign-off", decision: "return", openItems: [
-          { item: "Say who logs in", owner: "client-onboarding" }] } }] };
+        kind: "sign-off", decision: "return", openItems: changed([
+          { item: "Say who logs in", owner: "client-onboarding" }]) } }] };
     }
     return scriptOf(t);
   };

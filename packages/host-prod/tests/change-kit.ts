@@ -1,6 +1,8 @@
 // A built website waiting on its client, over the real host and the real
 // order port: the client asks for a change by the app's own function and
 // only the runner's ticks move it.
+import { createCited }
+  from "../../marketing/tests/marketing/services/inputs-kit";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -58,7 +60,7 @@ export async function changeWorld(makers: object = {}, flow?: unknown,
   const { loadFixture } = await import(
     "../../contract/tests/marketing-fixture");
   const f = loadFixture("website-build");
-  const put = await s.create(CLIENT, "document", { client: CLIENT,
+  const put = await createCited(s, CLIENT, { client: CLIENT,
     jobNumber: JOB, envelope: { ...f["envelope"] as object, client: CLIENT,
       version: 1, builtFrom: [{ artifact: "client-brief", version: 1 }] },
     body: f["body"] } as never);

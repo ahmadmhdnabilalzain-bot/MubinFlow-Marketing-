@@ -127,7 +127,7 @@ export async function marketingArabicApproved(
     } else if (n >= MARKETING_ARABIC_MAX_REWRITES) {
       // a checker's fault is held by code: no ruling is asked about it
       if (!returned && r.round.engineFaults.length === 0) {
-        await talks.finish(d);
+        await talks.finish(d, lines);
         order = await talks.owed();
       } else order = "";
       if (order === "") {
@@ -194,7 +194,7 @@ export async function marketingArabicApproved(
   }
   // an open talk nobody answered goes up: no word is made for anyone
   if (held !== undefined || await talks.held() !== null) {
-    await talks.finish(d);
+    await talks.finish(d, lines);
     // at the ceiling the clock is given nothing to wake
     if (!talks.capped) await talks.unheard(mute);
   }

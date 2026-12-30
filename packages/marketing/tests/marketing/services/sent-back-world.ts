@@ -1,4 +1,5 @@
 // A post sent back that no maker took, with the account manager's row.
+import { createCited } from "./inputs-kit";
 import {
   marketingAnswerAlarm, marketingMakePosts, marketingPieceIdOf,
   marketingRecordAct,
@@ -20,8 +21,9 @@ export async function world() {
   const C = r.client;
   const put = async (name: string, more: object = {}) => {
     const d: any = document(name, C, more);
-    await S.create(C, "document", { ...d,
-      key: name === "content-calendar" ? d.key : KEY });
+    await createCited(S, C,
+    { ...d,
+      key: name === "content-calendar" ? d.key : KEY } as never);
   };
   await put("content-calendar", { status: "released", clientApproval: {
     name: "Sam Owner", role: "founder", date: "2026-12-05",

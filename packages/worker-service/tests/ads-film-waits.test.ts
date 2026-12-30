@@ -52,7 +52,9 @@ function world() {
       shown: moneyShown(Object.values((await state()).creatives) as never)! });
     await r.tick(at(2)); await r.tick(at(3));
   };
-  return { r, lift, seen, state, approve, toRunning };
+  const matter = () => r.records.get("senior-queue",
+    `${C}/${ORDER}/ad-waits/cr-tiktok`);
+  return { r, lift, seen, state, approve, toRunning, matter };
 }
 
 describe("a film ad with no report", () => {
@@ -65,6 +67,9 @@ describe("a film ad with no report", () => {
       expect(w.r.log).toContain("start:meta");
       expect(w.r.log).not.toContain("build:tiktok");
       expect(s.step).toBe("running");
+      // held on our side: the team has it, named
+      expect(await w.matter()).toMatchObject({ status: "open",
+        reasons: [`the tiktok ad waits: ${HELD}`] });
       expect(w.seen.join()).not.toContain("REPORT");
       const mail = (await w.r.msgs()).map((m) => m.en).join();
       expect(mail).not.toContain("TikTok: ");
@@ -83,6 +88,7 @@ describe("a film ad with no report", () => {
       let s = await w.state();
       expect(s.creatives["cr-tiktok"]!.creative.waiting).toBeUndefined();
       expect(s.held["cr-tiktok"]).toBeUndefined();
+      expect(await w.matter()).toMatchObject({ status: "cleared" });
       expect(s.step).toBe("running");
       expect(w.seen.join()).toContain("REPORT");
       expect(w.r.log).not.toContain("build:tiktok");
