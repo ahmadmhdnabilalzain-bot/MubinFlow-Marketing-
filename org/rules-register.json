@@ -32100,6 +32100,33 @@
    "kinds": "all"
   },
   {
+   "id": "L-5em",
+   "source": {
+    "ledger": "5em",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"if whatever subsession that is related to this repo, and ",
+    "they are done and they committed their work and ",
+    "everything, then archive them ... unless they are not done ",
+    "or you didn't check them properly. Then after the cleanup, ",
+    "proceed. We need to finish all the tasks today\""
+   ],
+   "applies": [
+    "flow",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Workers prepare the fourth merge, task 4 and the clean-up ",
+    "beside the proof of step 2; each goes to main in its order ",
+    "with its own proof."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

@@ -1662,6 +1662,20 @@
   "redatedBy": "5ek"
  },
  {
+  "id": "5em",
+  "grade": "partial",
+  "unit": "lead",
+  "plan": [
+   "Workers prepare the fourth merge, task 4 and the clean-up beside the",
+   "proof of step 2; each goes to main in its order with its own proof."
+  ],
+  "files": [
+   "HANDOVER.md"
+  ],
+  "due": "2027-01-01",
+  "added": "2026-12-30"
+ },
+ {
   "id": "5el",
   "grade": "partial",
   "unit": "lead",

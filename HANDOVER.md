@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-30T07:46Z (lead). The owner, 07:35Z: "You are the lead ...
+Updated: 2026-12-30T08:06Z (lead). The owner, 07:35Z: "You are the lead ...
 and carry on" (LEDGER 5el). Step 2 is being finished now.
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, `claude/adoring-rubin-ijyjx6`. It
@@ -26,7 +26,9 @@ or in the files below.
    -c, and `2026-12-27-rulings-d.md` to -g. LEDGER.md 5db to 5ek.
 8. In another account: merge this branch into your own, `pnpm install`,
    keys only by the secure form; this account's sessions cannot be reached.
-9. No new sub-session (5eh) until they say so: the lead runs the proof.
+9. The owner, 30 December 07:50Z (LEDGER 5em): open as many sub-sessions as
+   needed, finish all five tasks today, archive the finished ones. 29 were
+   archived at 07:58Z, every head checked on GitHub.
 
 ## THE FIVE TASKS, IN THEIR ORDER
 
@@ -132,7 +134,7 @@ Prefix claude/w-, session prefix session_013JoX; each session is idle.
 - A ledger entry needs: org/ledger-scope.json scope, a map entry in
   org/ledger-map/4vi-launch-terms.json ({id, class, grade, evidence,
   why}) and, when partial, a debt entry in org/ledger-debt.json.
-- next ledger number: 5em. A push of notes alone: [skip ci].
+- next ledger number: 5en. A push of notes alone: [skip ci].
 
 ## Rules that are easy to break
 

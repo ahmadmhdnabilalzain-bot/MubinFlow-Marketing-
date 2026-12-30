@@ -1292,6 +1292,7 @@
   "5eg": "lead",
   "5ek": "lead",
   "5el": "lead",
+  "5em": "lead",
   "5ej": "lead",
   "5ei": "lead",
   "5eh": "lead",
@@ -3730,6 +3731,7 @@
  ],
  "why": {
   "5ek": "when step 2 goes on and who does it; no order's agent acts on it",
+  "5em": "how the lead finishes the five tasks; no order's agent acts on it",
   "5el": "how the lead goes on with step 2; no order's agent acts on it",
   "5ej": "the order of the lead's work; no order's agent acts on it",
   "4wo": "server capacity and set-up; no seat makes or says anything by it",

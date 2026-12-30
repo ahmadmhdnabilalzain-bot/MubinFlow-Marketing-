@@ -5864,3 +5864,14 @@ The owner's words are in
   (5eh) stands, so the lead runs the proof itself.
   Rule: step 2 goes on from the newest saved state; no new sub-session is
   opened, and what follows step 2 waits for their word.
+- **5em** (2026-12-30) Owner, at 07:50 UTC: "if whatever subsession that is
+  related to this repo, and they are done and they committed their work and
+  everything, then archive them ... unless they are not done or you didn't
+  check them properly. Then after the cleanup, proceed. We need to finish all
+  the tasks today"; then: "you can open as much subsessions as you want, and
+  let's proceed." It lifts "Dont open new ones" (5eh) and the wait for their
+  word before what follows step 2 (5ej, 5ek, 5el). The order of the five
+  tasks and the proof before and after each merge stay.
+  Rule: finished and checked sub-sessions are archived; as many workers as
+  the work needs are opened; all five tasks are finished one after the other,
+  each with its proof, without waiting for a new word in between.
