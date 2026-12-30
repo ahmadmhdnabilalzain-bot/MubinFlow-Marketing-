@@ -1,6 +1,8 @@
 // The intake and the client's one profile (LEDGER 4zq): a chat starts
 // from what the profile holds, shows it and asks if it still stands,
 // never asks it again, and files what the client gives back into it.
+import { marketingLineNames } from "./intake-canon";
+import { marketingIntakeLine } from "./intake-lines";
 import {
   marketingDossierArea,
   marketingDossierBlock, marketingDossierFor, marketingDossierOfIntake,
@@ -128,7 +130,11 @@ export async function marketingPrefillFromProfile<T extends
   }
   for (const [field, value] of Object.entries(
     marketingProfileFloor(d, st.service, product))) {
-    if (floor[field]) continue;
+    // a line a skip rule reads takes only its canonical names: asked else
+    const q = marketingIntakeLine(st.service, field);
+    if (floor[field] || (q?.ruled && !marketingLineNames(field, value))) {
+      continue;
+    }
     floor[field] = { at, value };
     prefilled[field] = "profile";
   }

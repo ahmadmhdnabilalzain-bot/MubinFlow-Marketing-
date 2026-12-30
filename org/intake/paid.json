@@ -446,7 +446,7 @@
      "what": "The Snapchat Public Profile ID", "usedBy": ["paid/ads-order"],
      "readFrom": [], "inHand": "The ID as shown", "answer": "fact",
      "ownYes": true, "notNeeded": "Snapchat is not chosen",
-     "skipIf": {"line": "channels", "lacks": ["snap"]}
+     "skipIf": {"line": "channels", "lacks": ["snapchat"]}
     },
     {
      "id": "linkedinPage", "field": "linkedinPage", "required": false,
@@ -502,7 +502,7 @@
      "usedBy": ["paid/ads-order"], "readFrom": [],
      "inHand": "That it is added", "answer": "fact", "ownYes": true,
      "notNeeded": "X is not chosen",
-     "skipIf": {"line": "channels", "lacks": ["x", " x", "twitter"]}
+     "skipIf": {"line": "channels", "lacks": ["x"]}
     },
     {
      "id": "redditSetup", "field": "redditSetup", "required": false,
