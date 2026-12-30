@@ -8,7 +8,6 @@ import path from 'node:path';
 import test from 'node:test';
 import { makersFor } from './lib/website-makers.mjs';
 import { buildMaker } from './lib/website-build-maker.mjs';
-import { handedOver } from './lib/gap-handover.mjs';
 import { config, stepAsk } from './lib/gen-loop-testkit.mjs';
 import { had, ruled } from './lib/had-testkit.mjs';
 import { scratch } from './lib/interaction-testkit.mjs';
@@ -91,22 +90,3 @@ test('opening note: the design reads the new note, not the old',
     assert.ok(prompt.includes(NEW), 'the design never read it');
     assert.ok(!prompt.includes(PLAN), 'the design still reads the old');
   });
-
-const GAP = { action: 'voice-over', is: 'a voice over', why: 'none' };
-for (const [kind, note, channel] of [['research notes', undefined,
-  'guide-research'], ['a dropped guide', 'web guide refused: no source',
-  'guide-dropped']]) {
-  test(`${kind}: the block holds the new record, not the old`, async () => {
-    const talks = [];
-    const say = async (_r, _s, task, ch) => (ch === channel
-      ? seat(task) ?? 'As before.' : '{"settled":true,"words":"Y"}');
-    const hand = () => handedOver([{ gap: GAP, note,
-      near: [{ file: 'n.md', body: 'The old study.' }] }],
-    { talks, maker: 'film-editor', say });
-    for (const block of [await hand(), await hand()]) {
-      assert.ok(block.includes(NEW), block);
-      assert.ok(!block.includes('The old study.'), 'the old is still read');
-    }
-    assert.ok(JSON.stringify(talks).includes('The old study.'), 'history');
-  });
-}

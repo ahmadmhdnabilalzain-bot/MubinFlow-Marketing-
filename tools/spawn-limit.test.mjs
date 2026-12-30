@@ -14,7 +14,6 @@ import { seatCall }
   from '../packages/worker-service/src/support-draft.ts';
 import { runClaude } from './lib/claude-run.mjs';
 import { useSpawn } from './lib/claude-spawn.mjs';
-import { runSeat } from './lib/door-ab-run.mjs';
 import { killDescendants } from './lib/kill-tree.mjs';
 import { askSenior } from './lib/second-read.mjs';
 import { useQuietLimit } from './lib/seat-silence.mjs';
@@ -62,7 +61,6 @@ async function hungUnder(call) {
 
 const ROADS = {
   'the shared run': () => runClaude(['-p', '--model', MODEL], 'task'),
-  'the door A/B seat': () => runSeat(MODEL, 'system', 'task'),
   'the briefing asks, both tries': () => plainAsk('client', 's', 't'),
 };
 for (const [name, call] of Object.entries(ROADS)) {
