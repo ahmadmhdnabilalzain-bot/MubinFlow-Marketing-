@@ -57,9 +57,9 @@ in the files below.
   yes on the brief at sign-off, and nobody releases the brief. Until it is
   in, the pilot, web, worker and e2e walks are red. Two smaller reds:
   `claude/w-host-guide-pdf`.
-- Task 3, gaps found by reading the orders point by point (28 of sections 2
-  to 4 in `docs/verification/task3-proof/points-talks.md`; services and
-  first chat by `claude/w-points-2`), each its own branch, merged after or
+- Task 3, gaps found by reading the orders point by point (verdict lists are
+  kept out of git, this repository is public: ask the lead's scratchpad),
+  each its own branch, merged after or
   with task 3: `claude/w-line-skips` (no checklist line skipped),
   `claude/w-talk-holds` (no message with a part missing),
   `claude/w-talk-noend` (no count ends a talk), `claude/w-ruler-case` (a
