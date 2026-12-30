@@ -1,0 +1,7 @@
+step 2 on main, 97cef1d343, proof D
+  node tools/lead/prove.mjs 97cef1d343 --jobs 1 --only
+  proof-real-server,proof-social-forty,proof-rig-social
+  proof-real-server   PASS  32 cases, 0 failed   641 s
+  proof-social-forty  PASS  10 cases, 0 failed   221 s
+  proof-rig-social    PASS  18 cases, 0 failed   907 s
+  runner: 8 parts passed (5 setup, 3 proofs), 0 failed, 0 not run
