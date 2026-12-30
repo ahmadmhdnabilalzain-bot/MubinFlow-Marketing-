@@ -9,18 +9,29 @@ export const STANCES = ['approve', 'return'];
 
 /** A seat that gave no reason in any asking. */
 export class Unclear extends Error {
-  constructor(seat, why = `gave no words of its own in ${ASKINGS} askings`) {
-    super(`${seat} ${why}`);
+  constructor(seat, why) {
+    super(`${seat} ${why ?? `gave no words of its own in ${ASKINGS} askings`}`);
     this.seat = seat;
+    // no words at all is silence; words that decide nothing are not
+    if (why === undefined) this.noAnswer = true;
   }
 }
 
 const said = (a) => Boolean((a.reasons ?? []).join('').trim());
 
 export async function clearly(run, input, clear) {
+  let why = {};
   for (let n = 1; n <= ASKINGS; n += 1) {
-    const a = await run.ask(n === 1 ? input : { ...input, unclear: true });
+    let a;
+    try {
+      a = await run.ask({ ...input, ...why });
+    } catch (e) {
+      if (!e.unusable) throw e;
+      why = { unclear: true, unreadable: true };
+      continue;
+    }
     if (clear(a)) return a;
+    why = { unclear: true };
   }
   throw new Unclear(input.seat);
 }

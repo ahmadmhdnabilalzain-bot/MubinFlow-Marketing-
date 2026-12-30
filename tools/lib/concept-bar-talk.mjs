@@ -3,6 +3,7 @@
 // Their maker answers; the judge lifts its narrowing or keeps it, and
 // after three rounds the managing director rules whether it stands. The
 // judge is the creative director's seat under its own instructions.
+import { keptRefused } from './lift-gate.mjs';
 import crypto from 'node:crypto';
 import { JUDGE_SEAT, JUDGE_SYSTEM, seatModel } from './bar-judge.mjs';
 import { TALK_FORM } from './gen-loop-talk.mjs';
@@ -10,8 +11,11 @@ import { cleared } from './talk-maker.mjs';
 import { agentSeat, upSeats, wasRuled } from './talk-seats.mjs';
 import { dataOf, verdictOf } from './talk-say.mjs';
 import { onNewWork } from './talk-ruling.mjs';
+import { unfinished } from './talk-unfinished.mjs';
+import { rowsAt } from './concept-edit-talk.mjs';
 import { askerCheck, checked } from './talk-seat.mjs';
-import { settle } from './talks.mjs';
+import { askOrSilent } from './talk-ask.mjs';
+import { LATER, settle } from './talks.mjs';
 import { holds } from './talk-say.mjs';
 
 export const JUDGE = 'creative-director';
@@ -48,6 +52,17 @@ function reworked(text, count) {
   } catch { return null; }
 }
 
+/** A silent judge is counted and holds: it is no broken answer. */
+const heard = (reply) => (String(reply ?? '').trim() ? reply : undefined);
+
+/** The bar's talk of `job` still on file, finished or held. */
+export const earlierBar = (job, file, call) => unfinished({
+  talks: file.talks, save: file.save, order: job, matter: 'concept-bar',
+  ...rowsAt(file),
+  of: (t) => t.id.startsWith(`${job}/concept-bar:`),
+  ...upSeats(async (who, task) => (await sayOf(call)(who, task)).text,
+    RULE) });
+
 /** The concept numbers still narrowed after the talk on them. */
 export async function answerBar({ job, directorLed }, dirs, narrow, v,
   file, call) {
@@ -78,8 +93,13 @@ export async function answerBar({ job, directorLed }, dirs, narrow, v,
     fact: `concepts ${narrow.join(', ')} ranked below the fresh set's best`,
     again: async (words) => (await say(maker,
       answerAsk(words, concepts))).text,
-    read: async (t, answer) => verdictOf((await say(JUDGE,
-      `${TALK_FORM.confirm}\n${dataOf({ concepts, answer })}`)).text),
+    read: async (t, answer) => {
+      const got = await askOrSilent(t, JUDGE, async () => (await say(JUDGE,
+        `${TALK_FORM.confirm}\n${dataOf({ concepts, answer })}`)).text,
+      heard, file.save);
+      return got === LATER ? LATER : verdictOf(got);
+    },
     ...upSeats(async (who, task) => (await say(who, task)).text, RULE) }));
-  return wasRuled(talk) && !talk.stands ? narrow : [];
+  const refused = keptRefused(talk, { dir: file.dir, job });
+  return refused || wasRuled(talk) && !talk.stands ? narrow : [];
 }

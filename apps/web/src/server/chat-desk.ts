@@ -6,7 +6,6 @@ import type { ServiceRecords } from "@payroll/marketing-worker-service";
 import {
   addLine, DESK, edit, fresh, HUNG_MS, LEASE_MS, MAX_RESTARTS, pending,
   STEP_AFTER_MS, talkKey,
-  TOLD_AFTER_FAILS,
   WORD_AFTER_MS, type LineCode, type Msg, type Step, type Talk,
 } from "./chat-desk-state";
 import { runTalk } from "./chat-desk-run";
@@ -23,7 +22,10 @@ export type Held = { stop?: ((why: Why) => void) | undefined };
 /** The client's words that the record does not hold, and where in it
  * they were said. */
 export type Aside = { base: number; text: string };
-export type DeskTurn = { from: "client" | "agent"; text: string };
+export type DeskTurn = { from: "client" | "agent"; text: string;
+  at?: string;
+  /** The client messages a client's turn holds. */
+  ids?: string[] | undefined };
 
 /** The chat itself: what the record holds and what moves it. */
 export type DeskEngine = {
@@ -33,8 +35,15 @@ export type DeskEngine = {
   reply(client: string, service: string, text: string,
     step: OnStep, by: string, wanted: Wanted): Promise<DeskSaid>;
   /** Answers the words the record already holds. */
-  resume(client: string, service: string,
-    step: OnStep, by: string, wanted: Wanted): Promise<DeskSaid>;
+  resume(client: string, service: string, step: OnStep, by: string,
+    wanted: Wanted, words?: string): Promise<DeskSaid>;
+  /** The messages the record already holds a reply to. */
+  answered?(client: string, service: string): Promise<string[]>;
+  /** While replies are not reviewed, each message has its own turn. */
+  oneByOne?(): boolean;
+  /** The replies to these messages are stored for the client: their
+   * held talks are marked sent. Safe to say again. */
+  stored?(client: string, service: string, ids: string[]): Promise<void>;
   upload(client: string, service: string, text: string,
     files: { name: string; ref: string }[],
     step: OnStep, wanted: Wanted): Promise<DeskSaid>;
@@ -71,7 +80,12 @@ async function post(d: DeskDeps, client: string, service: string,
     if (t.said.some((x) => x.id === m.id)) return;
     const msg: Msg = { ...m, kind: m.kind ?? "reply", at: d.now(),
       state: "waiting" };
-    const next = { ...t, said: [...t.said, msg] };
+    // a refused turn does not make new words wait out its clock
+    const due = msg.kind === "reply"
+      && pending(t).some((x) => x.unanswered);
+    if (due) others = false;
+    const next = { ...t, said: [...t.said, msg],
+      ...(due ? { nextTry: 0 } : {}) };
     return m.secret ? addLine(next, d.now(), "secret") : next;
   });
   if (others && (m.kind ?? "reply") === "reply") {
@@ -102,7 +116,10 @@ async function checkIn(d: DeskDeps, client: string, service: string,
     d.log?.(`chat check-in: ${String(e)}`);
     return { check: false, more: true };
   });
-  if (v.more) await restart(d, client, service, running);
+  // one at a time: newer words do not stop the turn under way
+  if (v.more && !d.engine.oneByOne?.()) {
+    await restart(d, client, service, running);
+  }
   if (!v.check) return;
   await edit(d.records, client, service, (t) => {
     const held = t.said.find((x) => x.id === m.id);
@@ -131,7 +148,13 @@ async function tick(d: DeskDeps, mine: Map<string, Held>,
       next = { ...t, lease: { owner: d.id, until: now + LEASE_MS } };
     }
     const last = Math.max(open[0]!.at, ...t.lines.map((l) => l.at));
-    if (now - last >= WORD_AFTER_MS) {
+    // nothing runs while a failed turn waits its time: nothing to say
+    const waits = t.lease === null
+      && (t.fails > 0 || open.every((m) => m.parked));
+    // a retry of a message put aside says nothing again
+    const again = open.some((m) => m.state === "taken")
+      && open.every((m) => m.state !== "taken" || m.parked);
+    if (!waits && !again && now - last >= WORD_AFTER_MS) {
       next = addLine(next ?? t, now, "still-working", t.run?.step);
     }
     return next;
@@ -163,7 +186,7 @@ async function view(d: DeskDeps, client: string,
   const busy = open;
   const running = busy && t.lease !== null;
   return { version: t.version, busy, extras,
-    quiet: busy && !running && t.fails >= TOLD_AFTER_FAILS,
+    quiet: busy && !running && pending(t).every((m) => m.parked),
     step: running && t.run && d.now() - t.run.since >= STEP_AFTER_MS
       ? t.run.step : null };
 }
@@ -180,6 +203,16 @@ async function asides(d: DeskDeps, client: string,
 
 export function chatDesk(d: DeskDeps) {
   const mine = new Map<string, Held>();
+  // the talks that throw, each told to the team once while it does
+  const broken = new Set<string>();
+  const said = async (client: string, service: string, e: unknown) => {
+    const key = talkKey(client, service);
+    d.log?.(`chat talk ${key}: ${String(e)}`);
+    if (broken.has(key)) return;
+    broken.add(key);
+    await d.team(client, service, String(e))
+      .catch(() => { broken.delete(key); });
+  };
   const run = async (client: string, service: string) => {
     const key = talkKey(client, service);
     if (mine.has(key)) return;
@@ -202,9 +235,14 @@ export function chatDesk(d: DeskDeps) {
     async sweep() {
       const all = await d.records.list<Talk>(DESK);
       const open = all.filter((r) => pending(r.value).length > 0);
+      // each talk by itself: one that throws stops nobody else
       await Promise.all(open.map(async ({ value: t }) => {
-        await tick(d, mine, t.client, t.service);
-        await run(t.client, t.service);
+        const key = talkKey(t.client, t.service);
+        try {
+          await tick(d, mine, t.client, t.service);
+          await run(t.client, t.service);
+          broken.delete(key);
+        } catch (e) { await said(t.client, t.service, e); }
       }));
     },
   };

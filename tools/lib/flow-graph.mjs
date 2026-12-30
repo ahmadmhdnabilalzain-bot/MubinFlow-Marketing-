@@ -57,7 +57,7 @@ function agentsFor(node, ctx) {
       if (r) roles.add(r);
     }
   }
-  const code = codeAgents(ctx.root, node.codeAgents ?? [], ctx.arts);
+  const code = codeAgents(ctx.root, node.codeAgents ?? []);
   for (const r of code.roles) roles.add(r);
   const seats = node.seats === true ? ctx.seats?.seats ?? [] : [];
   const actors = [...new Set([...(step?.actors ?? []), ...(node.actors

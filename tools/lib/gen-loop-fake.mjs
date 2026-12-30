@@ -86,8 +86,11 @@ export function fakeClaude(log) {
         : args[at + 1] ?? "";
       const step = stepOf(sys);
       log.push({ model, step });
+      // a bar is answered only where one was put: a seat asked for the
+      // object alone sends nothing beside it
+      const sent = `${sys}\n${task}`;
       const result = obeyed(step, task, ANSWER[step](task))
-        + standInBar(`${sys}\n${task}`);
+        + (sent.includes("The points, by number") ? standInBar(sent) : "");
       const body = { result, total_cost_usd: 0.01, session_id: "fake",
         modelUsage: { [model]: {} }, usage: { input_tokens: 10,
           output_tokens: 10 } };

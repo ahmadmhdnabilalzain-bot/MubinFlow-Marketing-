@@ -9,6 +9,7 @@ import type { AdsCampaignPort, AdsPlatform, ServiceRecords }
 import type { ProdHost } from "./build";
 import { adsFormStore } from "./ads-form";
 import { clientAssets } from "./ads-assets";
+import { mediaPrintOf } from "./ads-print";
 import { pgRecords } from "./kv";
 import {
   ZERNIO_WRITERS, zernioCampaignPort, type ZernioPortDeps,
@@ -51,7 +52,11 @@ Promise<Partial<Record<AdsPlatform, AdsCampaignPort>>> {
       const profile = await rec.get<string>("ads-profile", client);
       return profile ? accountOf(key, http, profile, ref) : undefined;
     },
-    address: async (client, file) => {
+    address: async (client, file, print) => {
+      // a file is kept under its own bytes' name, and the address is
+      // refused unless it still holds them
+      if (print !== undefined
+        && await mediaPrintOf(h)(client, file) !== print) return undefined;
       const r = await h.ports.files.publicAddress(client, file, 24 * 3600);
       return r.ok ? r.url : undefined;
     },

@@ -7,6 +7,7 @@ import { fileRecords } from "./records";
 import { createService } from "./service";
 import { pilotHost } from "./pilot-host";
 import { supportHook } from "./support-hook";
+import { claudeWatchAfter, watchAfterHook } from "./watch-after-hook";
 
 const folder = process.argv[2] ?? process.env["MARKETING_SERVICE_FOLDER"];
 if (!folder) {
@@ -25,7 +26,10 @@ if (!o.ok) {
 const host = pilotHost(o.pilot);
 const s = createService({ host,
   records: fileRecords(path.join(folder, "service")),
-  support: supportHook(host, { root, jobs: path.join(folder, "jobs") }),
+  support: supportHook(host, { root, jobs: path.join(folder, "jobs"),
+    promises: true }),
+  watched: watchAfterHook(host,
+    claudeWatchAfter(root, path.join(folder, "jobs"))),
   log: (l) => console.log(l) });
 const stop = new AbortController();
 for (const sig of ["SIGINT", "SIGTERM"] as const) {

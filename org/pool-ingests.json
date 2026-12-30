@@ -323261,6 +323261,153 @@
     "12": 0
    },
    "prefixChanged": []
+  },
+  {
+   "file": "skills/client-onboarding/frameworks/setup-domain-email.md",
+   "sha": "dea022d6b1dbcb02",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-26",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/client-onboarding/frameworks/setup-domain-email.md",
+   "sha": "dea022d6b1dbcb02",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-26",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "social-content",
+    "pictures-and-video"
+   ]
+  },
+  {
+   "file": "skills/creative-director/playbooks/review-decision.md",
+   "sha": "a11c93f47f8a547c",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-26",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/creative-director/playbooks/review-decision.md",
+   "sha": "6dbfba112d521d61",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-27",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 3,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 92,
+    "4": 0,
+    "5": 3,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
   }
  ]
 }

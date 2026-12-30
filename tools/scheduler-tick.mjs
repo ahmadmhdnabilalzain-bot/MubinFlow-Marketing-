@@ -4,7 +4,7 @@
 // channel. Run it from cron or a platform scheduler, every 10 minutes.
 // Idempotent: a second run right after sends and files nothing again.
 //   node --import tsx tools/scheduler-tick.mjs <host folder>
-//     [--builds dir] [--host-ip a.b.c.d] [--orders dir]
+//     [--builds dir] [--orders dir]
 // With --orders, <dir>/<client>/order.json is each client's website
 // order file (the flow's own); the order rules read it and share the
 // service's records (<host folder>/service).
@@ -27,7 +27,7 @@ const arg = (n) => { const i = process.argv.indexOf(n);
 const folder = process.argv[2];
 if (!folder || folder.startsWith('--')) {
   console.error('usage: scheduler-tick <host folder> [--builds dir] '
-    + '[--host-ip ip]');
+    + '[--orders dir]');
   process.exit(2);
 }
 const o = await openFileHost(path.resolve(folder));
@@ -36,7 +36,7 @@ const out = path.resolve(folder, '..', `${path.basename(folder)}-sched`);
 const records = fileRecords(path.join(path.resolve(folder), 'service'));
 const d = schedulerDeps({ host: o.host, folder: out, records,
   builds: path.resolve(arg('--builds') ?? 'builds'),
-  hostIp: arg('--host-ip'), now: () => new Date().toISOString() });
+  now: () => new Date().toISOString() });
 const orders = arg('--orders');
 if (orders) {
   const files = (c) => { const f = path.resolve(orders, c, 'order.json');

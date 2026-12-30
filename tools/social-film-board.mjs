@@ -51,27 +51,33 @@ async function writeScript(how) {
   const write = draftOf(ask);
   const file = path.join(dir, 'script.json');
   const onFile = path.join(home, 'ideas-on-file.json');
-  const again = { ask, write, door, brief: facts() };
+  // an unread buyer's row lies in the job folder, where the sweep looks
+  const hold = { root: path.join(process.env.MF_JOBS_ROOT, job), order: job };
+  const again = { ask, write, door, brief: facts(), hold };
   // `mend` takes up the talk on the filed script where it stopped
   // a script whose talk is still open is taken up, never written anew
   const open = fs.existsSync(file) && scriptHolds(json(file)).length > 0;
   const got = how === 'mend' || (how !== 'revise' && open) ? json(file)
     : how === 'revise' ? await reviseScript({ ...again, got: json(file),
       notes: fs.readFileSync(rest[0], 'utf8') })
-    : await writeFilmScript({ ask, write, door, brief: facts(),
+    : await writeFilmScript({ ask, write, door, brief: facts(), hold,
       kept: fileTalks(path.join(dir, 'talks.json')),
       onFile: fs.existsSync(onFile) ? json(onFile)[0]?.line : '' });
   const save = () => keepJson(file, got);
   save();
-  await settleScript({ ...again, got, save });
+  await settleScript({ ...again, got, save, file });
   console.log(JSON.stringify(got.script, null, 1), got.reading,
     got.mendRefused ?? '');
+  // a talk left open ends this step as it ends `board` and `page`
+  confirmed();
 }
 
 // no frame is paid for and no page is shown while a talk is open
 function confirmed() {
   const open = scriptHolds(json(path.join(dir, 'script.json')));
-  if (open.length) throw new Error(`${open.join('; ')}: run mend`);
+  if (open.length) {
+    throw new Error(`the script's talk is held: ${open.join('; ')}: run mend`);
+  }
 }
 
 async function board(only) {
@@ -105,7 +111,8 @@ async function board(only) {
   const make = async (x) => {
     try {
       const t = await piecewise(() => door.peopleShot(o,
-        { prompt: x.prompt, scene: x.still, character: c.id }));
+        { prompt: x.prompt, scene: x.still, character: c.id,
+          piece: `${piece} shot-${x.n}` }));
       fs.writeFileSync(path.join(dir, `shot-${x.n}.png`), t.bytes);
       console.log(x.n, t.faceless ? 'faceless' : 'accepted');
     } catch (e) { console.log(x.n, 'ERR', e.message.slice(0, 300)); }

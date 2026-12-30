@@ -59,8 +59,10 @@ const FILES = fs.readdirSync(path.join(root, 'tools')).filter((f) =>
 
 test('4px: every file that asks Claude is an order call site that '
   + 'builds its input from the order context, or says why not', () => {
-  const asks = FILES.filter((f) => /claude-ask|claudeAsk\(/.test(src(f))
-    && f !== 'tools/lib/claude-ask.mjs');
+  // a caller of the plain run asks Claude too
+  const asks = FILES.filter((f) => /claude-ask|claudeAsk\(|runClaude\(/
+    .test(src(f)) || /from ["'][./a-z]*claude-run\.mjs["']/.test(src(f)))
+    .filter((f) => f !== 'tools/lib/claude-ask.mjs');
   const known = [...ORDER_CALL_SITES.map((s) => s.file),
     ...NOT_ON_AN_ORDER.map((s) => s.file)];
   for (const f of asks) {

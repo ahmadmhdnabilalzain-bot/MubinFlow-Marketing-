@@ -4,7 +4,9 @@
 // changes, each round recorded. The final version needs the client's
 // recorded approval, and the job closes only once the site is live on
 // the client's own domain: handing over files alone does not close it.
+import { marketingData } from "./marketing-product-ids";
 import { z } from "zod";
+import { MarketingAnswersTo } from "./marketing-intake-chat";
 import { Timestamp, text } from "./primitives";
 import { MarketingClientId } from "./marketing-product-ids";
 import {
@@ -55,10 +57,14 @@ export const MarketingAdjustmentRound = z.strictObject({
   /** The rounds included, written with the round. */
   of: z.literal(MARKETING_REVISION_ROUNDS).optional(),
   request: text(1, 600),
+  /** What the client typed in asking it: theirs, never an order. */
+  said: marketingData(4000).optional(),
   askedAt: Timestamp,
   /** The paid new order this round was opened by (LEDGER 4ea); a
    * round with none is an included round. */
   paidBy: text(1, 100).optional(),
+  /** The client messages whose yes filed it: filed once for them. */
+  answers: MarketingAnswersTo,
   change: text(1, 600).optional(),
   done: z.boolean(),
   doneAt: Timestamp.optional(),
@@ -94,7 +100,7 @@ export const MarketingFinalApproval = z.strictObject({
 export type MarketingFinalApproval = z.infer<typeof MarketingFinalApproval>;
 
 /** The live check of the deployed site on the client's domain. Key:
- * job and time. Written once; `passed` is what the three checks give. */
+ * job and time. Written once; `passed` is what the checks give. */
 export const MarketingLiveCheck = z.strictObject({
   client: MarketingClientId,
   jobNumber: MarketingJobNumber,
@@ -103,19 +109,18 @@ export const MarketingLiveCheck = z.strictObject({
   version: z.number().int().min(1),
   at: Timestamp,
   https: z.boolean(),
-  dnsPointsAtHost: z.boolean(),
   pages: z.array(z.strictObject({ path: boundedText(1, MARKETING_PATH_CHARS,
     "path"),
     status: z.number().int().min(0).max(599),
     matchesBuild: z.boolean() })).max(MARKETING_RUNAWAY_ITEMS),
   passed: z.boolean(),
 }).superRefine((c, ctx) => {
-  const all = c.https && c.dnsPointsAtHost && c.pages.length > 0
+  const all = c.https && c.pages.length > 0
     && c.pages.every((p) => p.matchesBuild);
   if (c.passed !== all) {
     ctx.addIssue({ code: "custom", path: ["passed"],
-      message: "passed is true only when HTTPS answers, DNS points at "
-        + "the host and every built page is served as built" });
+      message: "passed is true only when HTTPS answers and every built "
+        + "page is served as built" });
   }
 });
 export type MarketingLiveCheck = z.infer<typeof MarketingLiveCheck>;

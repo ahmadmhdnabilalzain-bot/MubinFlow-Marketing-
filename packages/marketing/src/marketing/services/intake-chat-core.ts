@@ -3,14 +3,18 @@
 // files, the owner terms, the brief's own checks, the survey of the
 // client's site, the social topics and the reviewer's yes), then keeps
 // the turn. Split out of `intake-chat.ts` with no change.
+import { marketingPictureNames } from "./consent-pictures";
+import { marketingPicturesMissed, marketingReadSaid }
+  from "./consent-said";
 import {
-  marketingIntakeAsked, marketingIntakeJudged,
+  marketingIntakeAsked, marketingIntakeRuled, marketingIntakeJudged,
 } from "./talks-n";
 import {
   marketingChatKey, marketingChatSplit, type MarketingIntakeChatState,
   type MarketingIntakeReview, adsMediaNote, adsNeedsNote,
 } from "@payroll/contract";
 import { marketingOk, marketingRefuse } from "../ports";
+import { marketingAnswerLost } from "./intake-lines";
 import { marketingChatApply } from "./intake-chat-apply";
 import { marketingLogoUnsaid } from "./intake-logo";
 import {
@@ -42,6 +46,11 @@ import { marketingChatBrowser, marketingClaimFault }
 import {
   asError, inputOf, reviewInput, sourcesOf, stamp, termsOf, theirsOf,
 } from "./intake-chat-turn";
+import { marketingConsentSettle } from "./consent-record";
+import { marketingOrderPicturesRows } from "./consent-order";
+import { marketingClaimsChecked } from "./intake-material-door";
+import { marketingAsked, marketingAskRefusal }
+  from "./intake-chat-asked";
 import {
   MARKETING_SECRET_SAID, marketingLastBlanked, marketingScrubbed,
 } from "./intake-scrub";
@@ -49,11 +58,14 @@ import type {
   MarketingIntakeAgentInput, MarketingIntakeChatDeps,
 } from "./intake-chat-types";
 import { marketingKeepRecord } from "./survey-keep";
+import { marketingTheirs } from "./consent-unread";
 import {
-  MARKETING_SAFE_ROAD, marketingSafeRoad, marketingWatchInput,
+  MARKETING_SAFE_ROAD, marketingSafeRoad, marketingSafeRoadRow,
+  marketingWatchInput,
   type MarketingWatchVerdict,
 } from "./intake-chat-watch";
 import { marketingHeldLine } from "./intake-held-line";
+import { marketingStoredOnce } from "./chat-once";
 import { marketingWatched } from "./intake-watch-talk";
 
 type State = MarketingIntakeChatState;
@@ -66,6 +78,8 @@ type Run = { was: State; cur: State; notice: string | undefined;
   /** What the client typed into the order's forms. */
   form: string[];
   refused: number;
+  /** The consent field was asked for once more. */
+  consentAsked?: boolean;
   /** The watch, already reading beside the final review. */
   reading?: Promise<MarketingWatchVerdict | Error> | undefined };
 type Go = "again" | "stop" | "refuse" | "on";
@@ -83,6 +97,13 @@ function lastSaid(st: State): string {
   return parts.join(" ");
 }
 
+/** No chat is open only where there is none. One that could not be read
+ * is ours to try again: the client is never told it is not there. */
+export const marketingChatUnheld = (r: { code: string }) =>
+  r.code === "not-found"
+    ? marketingRefuse("no-chat", "no chat is open")
+    : marketingRefuse("store-failed", "the chat could not be read");
+
 export function marketingChatCore(d: MarketingIntakeChatDeps) {
   /** `ref` is a client, or `client/service` for a service's own chat. */
   const load = (ref: string) => {
@@ -92,19 +113,32 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
   };
   /** Writes the record only over the one this call read (`base`;
    * null: there was none), so a slow call never undoes a newer one. */
-  const save = (st: State, base: State | null) =>
-    d.ports.store.transaction(st.client, async (tx) => {
+  const save = async (st: State, base: State | null) => {
+    // an answer going missing closes the payment page first
+    const why = base && marketingAnswerLost(base, st)
+      ? await d.beforeChange?.() : undefined;
+    if (why) return marketingRefuse("payment-page-open", why);
+    const kept = await d.ports.store.transaction(st.client, async (tx) => {
       const key = marketingChatKey(st.client, st.service);
       const now = await tx.get(st.client, "intake-chat", key);
       const same = now.ok
         ? JSON.stringify(now.record) === JSON.stringify(base)
         : base === null;
-      return same ? marketingKeepRecord(tx, st.client, "intake-chat", st, key)
+      return same ? marketingKeepRecord(tx, st.client, "intake-chat",
+        marketingStoredOnce(st, base), key)
         : marketingRefuse("changed", "the chat moved on meanwhile; "
           + "read it again and say it once more");
     });
+    // what the client just wrote counts at once, a no above all
+    if (kept.ok) {
+      await marketingConsentSettle(d.ports.store, st.client);
+      await marketingOrderPicturesRows(d.ports.store, st.client);
+    }
+    return kept;
+  };
   const failed = (w: { code: string; message: string }) => marketingRefuse(
-    w.code === "changed" ? "changed" : "store-failed", w.message);
+    w.code === "changed" || w.code === "payment-page-open" ? w.code
+      : "store-failed", w.message);
   async function keep(st: State, base: State | null) {
     const w = await save(st, base);
     return w.ok ? marketingOk({ state: st, say: lastSaid(st) }) : failed(w);
@@ -114,12 +148,14 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
   async function review(st: State, at: string, words?: string) {
     d.step?.("checking-brief");
     const talk = { client: st.client, order: st.order, at };
-    const { open, silent } = await marketingIntakeAsked(d.ports.store,
-      { ...talk, words });
+    const work = reviewInput(
+      await marketingWithoutRemoved(d.profile, st));
+    const asked = await marketingIntakeAsked(d.ports.store,
+      { ...talk, words, work });
+    if (asked.unread) return { error: asked.unread };
+    const { open, silent } = asked;
     if (silent) return { silent: true as const };
-    const input = { ...reviewInput(
-      await marketingWithoutRemoved(d.profile, st)),
-    ...(open.length ? { open } : {}) };
+    const input = { ...work, ...(open.length ? { open } : {}) };
     const ask = () => d.reviewer(input).catch(asError);
     let v = await ask();
     // a verdict on open points carries the reviewer's own words, and a
@@ -133,7 +169,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     if (v instanceof Error) return { error: v.message };
     // the reviewer's verdict moves its talk with the onboarding agent
     const j = await marketingIntakeJudged(d.ports.store, { ...talk,
-      enough: v.enough, gaps: v.gaps, words: v.words }, d.ruler)
+      enough: v.enough, gaps: v.gaps, words: v.words, made: words, work },
+    d.ruler)
       .catch(asError);
     if (j instanceof Error) return { error: j.message };
     const r: MarketingIntakeReview = { enough: j.enough,
@@ -192,7 +229,32 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
   /** The turn applied to the record, the social topics, the survey. */
   async function taken(r: Run, t: Turn, at: string):
     Promise<Go | "review"> {
-    const a = marketingChatApply(r.cur, t, at);
+    // what the client's message said counts before anything is claimed
+    // every picture of theirs must be spoken for: asked once more
+    const missed = r.consentAsked ? [] : await marketingPicturesMissed(
+      d.ports, r.cur.client, t.consent);
+    const said = r.cur.turns.filter((x) => x.from === "client").at(-1);
+    // a long message is several turns: all of them are what was said
+    const whole = r.cur.turns.filter((x) => x.at === said?.at
+      && marketingTheirs(x)).map((x) => x.text).join("\n");
+    if (said && missed.length) {
+      r.consentAsked = true;
+      r.notice = `give \`consent\` for every picture of theirs, each `
+        + `yes, no, unclear or not_mentioned. Left out: ${
+          missed.join(", ")}`;
+      return "again";
+    }
+    if (said) {
+      await marketingReadSaid({ ...d.ports, second: d.second },
+        { client: r.cur.client, chat: `intake-chat/${r.cur.service}`,
+          at: said.at, words: whole || said.text, first: t.consent,
+          question: r.cur.turns.filter((x) => x.from === "agent").at(-1)
+            ?.text });
+    }
+    const spent = await marketingAskRefusal(d, r.cur, t.asks, at);
+    if (spent) { r.notice = spent; return "again"; }
+    const a = marketingChatApply(r.cur, t, at,
+      await marketingClaimsChecked(d, r.cur, t.materials ?? [], at));
     if (!a.ok) { r.notice = a.problems.join("; ");
       return "again"; }
     const so = r.sa ? marketingSocialCheck(r.sa, t, a.wantsReview) : null;
@@ -224,16 +286,19 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     if (g.length > 0) { r.notice = `not ready: ${g.join("; ")}`;
       return "again"; }
     const v = await review(r.cur, at, t.words);
+    const ruled = () => marketingIntakeRuled(d.ports.store, r.cur.client,
+      r.cur.order);
     if ("silent" in v) {
       r.notice = "the reviewer's points are still open: give `words`: all "
-        + "you changed for them";
+        + `you changed for them.${await ruled()}`;
       return "again";
     }
     if ("error" in v) { r.notice = `the reviewer failed: ${v.error}`;
       return "stop"; }
     r.cur = v.state;
     if (!r.cur.ready) { r.notice = `the reviewer says not enough: ${
-      r.cur.review!.gaps.join("; ") || v.held}`; return "again"; }
+      r.cur.review!.gaps.join("; ") || v.held}.${await ruled()}`;
+      return "again"; }
     return "on";
   }
 
@@ -253,9 +318,11 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
       ? marketingLogoUnsaid(t.say, r.cur.deliverables) : t.say;
     const told2 = secret || t.secretSeen
       ? `${MARKETING_SECRET_SAID} ${say}` : say;
-    const next = { ...r.cur, turns: [...kept,
-      ...marketingWordTurns("agent" as const, told2, at),
-      ...marketingWordTurns("agent" as const, back, at)] };
+    const answers = d.answers?.();
+    const said = [...marketingWordTurns("agent" as const, told2, at),
+      ...marketingWordTurns("agent" as const, back, at)]
+      .map((x) => (answers?.length ? { ...x, answers } : x));
+    const next = { ...r.cur, turns: [...kept, ...said] };
     delete (next as { notice?: string }).notice;
     if (r.sa && r.sa !== before) {
       const w = await d.social!.write(r.cur.client, r.cur.order, r.sa);
@@ -264,7 +331,9 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     const product = await marketingProfileKeep(d.profile, next, r.was);
     await marketingProfileRemember(d.profile, next,
       t.remember?.map((x) => marketingScrubbed(x).words));
-    return keep(product ? { ...next, product } : next, base);
+    const kept2 = await keep(product ? { ...next, product } : next, base);
+    if (kept2.ok) await marketingAsked(d, next, t.asks, told2, at);
+    return kept2;
   }
 
   const ask = (r: Run, t: Turn, st: State) => d.watch!.read(
@@ -285,6 +354,11 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     const why = r.notice ?? "";
     const st = await marketingSafeRoad(d.watch!, r.cur,
       why.replace(/^your reply was not sent: |\. Answer again\.$/g, ""), at);
+    // the line says a person has it: true only once the row is filed
+    if (!await marketingSafeRoadRow(d.ports.store, st)) {
+      return marketingRefuse("store-failed",
+        "no one could be told of this chat; the message is tried again");
+    }
     return keep(st, base);
   }
 
@@ -301,9 +375,24 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     return w.ok ? marketingRefuse("agent-refused", held.notice) : failed(w);
   }
 
+  /** The client's words and files go on file before anything reads
+   * them, so a run that dies leaves them there. */
+  async function onFile(st: State, base: State) {
+    if (st.turns.length <= base.turns.length) return { base };
+    const w = await save({ ...base, turns: st.turns,
+      uploads: st.uploads }, base);
+    if (!w.ok) return { refused: failed(w) };
+    const now = await d.ports.store.get(st.client, "intake-chat",
+      marketingChatKey(st.client, st.service));
+    return { base: now.ok ? now.record : base };
+  }
+
   /** Runs the agent until a turn passes the gates, then keeps it. */
-  async function advance(st0: State, base: State | null,
+  async function advance(st0: State, was: State | null,
     secret = false) {
+    const filed = was ? await onFile(st0, was) : { base: was };
+    if ("refused" in filed) return filed.refused!;
+    const base = filed.base;
     const sw = await socialOf(st0);
     // the product may only now be named: what is known of it goes in
     const now = await stamp(d.ports);
@@ -326,6 +415,7 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
         await marketingWithoutRemoved(d.profile, r.cur), r.notice, r.sa,
         known), browse: marketingChatBrowser(d, r.cur) };
       d.step?.("studying");
+      input.pictures = await marketingPictureNames(d.ports, r.cur.client);
       const t = await d.agent(input).catch(asError);
       if (t instanceof Error) {
         r.notice = `the agent failed: ${t.message}`;
@@ -363,7 +453,7 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
   /** The chat of a client that is still open. */
   async function open(client: string) {
     const held = await load(client);
-    if (!held.ok) return marketingRefuse("no-chat", "no chat is open");
+    if (!held.ok) return marketingChatUnheld(held);
     if (held.record.safeRoad) {
       return marketingRefuse("safe-road", MARKETING_SAFE_ROAD);
     }

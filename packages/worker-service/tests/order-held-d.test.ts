@@ -50,10 +50,24 @@ function world(result: () => JobResult = () => HELD) {
   const answer = async (subject: string) => marketingAnswerAlarm(store,
     "cafe", "talk-held", subject, "2026-12-22T08:00:00Z",
     "account-manager",
-    { kind: "action", words: "The brief is fixed; build it again." });
+    { kind: "action", words: "The brief is fixed; build it again.",
+      goOn: true });
   return { tick, alarms, answer, records, released, told,
     runs: () => runs };
 }
+
+describe("an answered row once the step has run", () => {
+  it("is closed, none left open on work done", async () => {
+    let held = true;
+    const w = world(() => (held ? HELD : { ok: true }) as JobResult);
+    await w.tick();
+    await w.answer((await w.alarms())[0]!.subject);
+    held = false;
+    for (let day = 1; day < 4; day += 1) await w.tick(day);
+    expect(w.runs()).toBeGreaterThan(1);
+    expect((await w.alarms()).filter((a) => !a.closedAt)).toEqual([]);
+  });
+});
 
 describe("a run that ends held", () => {
   it("raises one alarm with the job and the reason", async () => {
@@ -63,6 +77,13 @@ describe("a run that ends held", () => {
     expect(more).toEqual([]);
     expect(a).toMatchObject({ kind: "talk-held",
       owner: "account-manager", figures: `job WL-15: ${WHY}` });
+  });
+  it("tells the operations manager once where the row says", async () => {
+    const w = world(() => ({ ...HELD, held: [{ ...HELD.held[0]!,
+      to: "operations-manager" }] }) as JobResult);
+    for (let day = 0; day < 3; day += 1) await w.tick(day);
+    expect((await w.alarms()).map((x) => x.owner))
+      .toEqual(["operations-manager"]);
   });
   it("is not retried, triaged or told as a delay", async () => {
     const w = world();
@@ -77,7 +98,7 @@ describe("a run that ends held", () => {
     expect(JSON.stringify(w.told)).not.toContain("delay");
     expect((await w.tick(9))?.state).toBe("held");
   });
-  it("starts again once on the answer, and holds with a new alarm",
+  it("starts again once on the answer, and reopens the same row",
     async () => {
       const w = world();
       await w.tick();
@@ -85,7 +106,10 @@ describe("a run that ends held", () => {
       await w.tick(1);
       await w.tick(2);
       expect(w.runs()).toBe(2);
-      expect(await w.alarms()).toHaveLength(2);
+      const [row, ...more] = await w.alarms();
+      expect(more).toEqual([]);
+      expect([row!.answer, row!.closedAt]).toEqual([undefined, undefined]);
+      expect(row!.figures).toContain("Answered before:");
       expect(w.released).toEqual([["w1", "logo",
         "The brief is fixed; build it again.", "account-manager"]]);
     });

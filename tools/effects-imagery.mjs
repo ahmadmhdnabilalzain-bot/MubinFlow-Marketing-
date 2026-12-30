@@ -5,7 +5,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // INT-effects-imagery, capped at USD 5). Files go to
 // packages/site-shaders/demo/art-<set>/NN.jpg. Needs ffmpeg.
 //   node --import tsx tools/effects-imagery.mjs [--set cobalt|iris]
-//     [--only n] [--redo]
+//     [--only n] [--redo] --pay
 import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -156,7 +156,12 @@ export async function main(argv) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  main(process.argv.slice(2)).catch((e) => {
+  const argv = process.argv.slice(2);
+  // by hand, never by the program: nothing is bought without --pay
+  const run = argv.includes('--pay')
+    ? main(argv.filter((a) => a !== '--pay'))
+    : Promise.reject(new Error('this buys pictures, run by hand: add --pay'));
+  run.catch((e) => {
     console.error(e.message);
     process.exitCode = 1;
   });

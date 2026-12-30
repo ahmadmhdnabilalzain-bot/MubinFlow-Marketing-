@@ -5,6 +5,10 @@
 // (4ty). Every call is under the order's job and its usage gateway.
 // While judging or picture making is held the port refuses: nothing
 // answers in its place. `d` replaces the network seams (tests).
+import { aloneOf, askedWhole } from './strict-answer.mjs';
+import { writeAtomic } from './atomic-write.mjs';
+import { refileRecord } from './prompt-record.mjs';
+import { atPiece } from './paid-place.mjs';
 import './logo-tsx.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -13,12 +17,13 @@ import path from 'node:path';
 import { loopConfig } from './gen-loop-config.mjs';
 import { orderAsk } from './order-context.mjs';
 import { judgingOpenHere } from './judging-hold.mjs';
-import { paidJobsDir, keptThenLetGo } from './paid-jobs.mjs';
+import { paidJobsDir } from './paid-jobs.mjs';
 import { config, premake } from './pre-make.mjs';
 import { READER } from './people-read.mjs';
 import { sha } from './logo-symbol.mjs';
 import { roundMeter, ROUNDS } from './logo-rounds.mjs';
 import { letterName } from './lettering-pick.mjs';
+import { atHome } from './talk-home.mjs';
 import { talksAt, upSeats } from './judge-talk.mjs';
 import { keepJson, readKept } from './talks.mjs';
 
@@ -27,10 +32,10 @@ const src = (p) => new URL(`../../packages/${p}`, import.meta.url).href;
 const HELD = 'judging is held (4ts): no seat answers';
 
 /** The call under the job's meter. */
-async function metered({ job, dir }, step, role, fn) {
+async function metered({ job, dir }, step, role, fn, more = {}) {
   const { withUsage } = await import('./usage.mjs');
   return withUsage({ actions: ACTIONS, job, dir, root: dir, step, role,
-    service: 'logo-and-identity' }, fn);
+    service: 'logo-and-identity', ...more }, fn);
 }
 
 /** One metered seat call; `d.ask` stands in for the network. The order's
@@ -60,20 +65,20 @@ async function made(ctx, spec, step, role, ports = {}) {
   return r;
 }
 
-const jsonOf = (text) => {
-  try { return JSON.parse(/\{[\s\S]*\}/.exec(text)[0]); }
-  catch { return null; }
-};
+/** The judge's answer, where it gave one. */
+export const symbolSaid = (text) => aloneOf(text);
 
-/** A reply with no clear verdict is a refusal. */
+const VERDICT = (o) => (['approve', 'reject'].includes(o.verdict) ? o
+  : undefined);
+
+/** Only a whole verdict is one; else asked again, never a refusal. */
 export const judgePort = (ctx) => async ({ idea, rubric }) => {
-  const r = await seat(ctx, 'logo-symbol-idea', 'creative-director', {
-    model: loopConfig().models.review, step: 'review', system: rubric,
-    task: `The symbol idea:\n${JSON.stringify(idea)}\n\nReply with JSON `
-      + 'only: {"verdict":"approve"|"reject","reasons":["..."]}' });
-  const got = jsonOf(r.text);
-  return got?.verdict === 'approve' || got?.verdict === 'reject' ? got
-    : { verdict: 'reject', reasons: ['the judge gave no clear verdict'] };
+  const task = `The symbol idea:\n${JSON.stringify(idea)}\n\nReply with `
+    + 'JSON only: {"verdict":"approve"|"reject","reasons":["..."]}';
+  return (await askedWhole((why) => seat(ctx, 'logo-symbol-idea',
+    'creative-director', { model: loopConfig().models.review,
+      step: 'review', system: rubric, task: `${task}${why}` }),
+  VERDICT)).got;
 };
 
 /** The letters seen in a picture; an unclear reply is an error. */
@@ -84,7 +89,7 @@ export const readPort = (ctx) => async (png) => {
     task: 'Is any letter, digit or word of any script to be read in this '
       + 'mark? Reply with JSON only: {"letters":"<what is read, or empty>"}',
     files: [{ name: 'symbol.png', type: 'image/png', bytes: png }] });
-  const got = jsonOf(r.text);
+  const got = symbolSaid(r.text);
   if (typeof got?.letters !== 'string') {
     throw new Error('the letter reader gave no clear answer');
   }
@@ -160,8 +165,10 @@ export const letterPort = (ctx) => async (
   const files = symbol
     ? [await pictured('symbol.png', null, symbol)] : [];
   // the talk is kept in the order's folder, so a stopped run goes on
-  const kept = ctx.dir
-    ? talksAt(path.join(ctx.dir, 'order-file', 'lettering-talks.json')) : {};
+  const at = ctx.dir
+    && path.join(ctx.dir, 'order-file', 'lettering-talks.json');
+  const kept = at ? talksAt(at) : {};
+  if (at) atHome(kept.talks, { file: at, job: ctx.order });
   const up = upSeats(async (agent, c) => (await seat(ctx,
     'logo-lettering-talk', agent, { ...c, step: 'review' })).text);
   return letterName({ name, face, about, symbol, ...kept, up,
@@ -170,36 +177,47 @@ export const letterPort = (ctx) => async (
       id: `${ctx.job}:lettering:${face}:${n += 1}` }, 'logo-lettering-pick',
     'graphic-designer')).content,
     judge: async ({ svg, change, symbol: beside }) => {
-      const r = await seat(ctx, 'logo-lettering', 'creative-director', {
-        model: review, step: 'review', system,
-        task: `The name "${name}" drawn as lettering with one change: `
-          + `${change.what}. ${beside ? 'The symbol stands beside it: judge '
-            + 'the two as one drawing. ' : ''}Does it read at once, look `
-          + 'drawn with care and belong to the name? Reply with JSON only: '
-          + '{"verdict":'
-          + '"approve"|"reject","reasons":["..."]}. reasons: why, in your '
-          + 'own words, on either verdict.',
-        files: [await pictured('lettering.png', svg, beside)] });
-      const got = jsonOf(r.text);
-      return { ok: got?.verdict === 'approve',
-        reasons: got?.reasons ?? [], said: r.text.trim() };
+      const task = `The name "${name}" drawn as lettering with one change: `
+        + `${change.what}. ${beside ? 'The symbol stands beside it: judge '
+          + 'the two as one drawing. ' : ''}Does it read at once, look `
+        + 'drawn with care and belong to the name? Reply with JSON only: '
+        + '{"verdict":"approve"|"reject","reasons":["..."]}. reasons: why, '
+        + 'in your own words, on either verdict.';
+      const drawn = await pictured('lettering.png', svg, beside);
+      // unread is neither: the talk then holds on its row, as for silence
+      return askedWhole((why) => seat(ctx, 'logo-lettering',
+        'creative-director', { model: review, step: 'review', system,
+          task: `${task}${why}`, files: [drawn] }), VERDICT, 2)
+        .then(({ reply, got }) => ({ ok: got.verdict === 'approve',
+          reasons: got.reasons ?? [], said: reply.text.trim() }))
+        .catch((e) => {
+          if (!e.unusable) throw e;
+          return { unread: true };
+        });
     } });
 };
 
-async function falRun({ job, dir, maxUsd, op, planId, files }) {
+/** `call`: the loop's answered call that wrote the prompt, which the
+ * render names to the gate (4tz). */
+async function falRun({ job, dir, maxUsd, op, planId, files, call }) {
   const { writeCap, gatedHttp } = await import('./usage.mjs');
   writeCap(dir, maxUsd);
   const m = await import(src('media-gen/src/index.ts'));
   const c = { client: 'agency', key: 'x', http: gatedHttp,
     timeoutMs: 600_000, filmDelivery: 'inline', ceilings: {},
-    checklist: files, jobs: paidJobsDir(), references: [], planId,
+    checklist: files, jobs: paidJobsDir(), references: [],
+    planId: call ?? planId,
     sleep: (ms) => new Promise((r) => setTimeout(r, ms)) };
   const got = await metered({ job, dir }, 'logo-symbol-picture',
-    'generation-specialist', () => m.runFalOp(c, op));
-  if (got.ok === false) throw new Error(got.message);
+    'generation-specialist', () => m.runFalOp(c, op),
+    { planId: call, checklist: files });
+  if (got.ok === false) {
+    throw Object.assign(new Error(got.message), { state: got.state });
+  }
   if (!got.files?.[0]) throw new Error('no picture came back');
-  keptThenLetGo(dir, got);
-  return { bytes: Buffer.from(got.files[0]), costUsd: got.cost / 1e6 };
+  // the job is let go by whoever files the piece (gen-loop-make.mjs)
+  return { bytes: Buffer.from(got.files[0]), costUsd: got.cost / 1e6,
+    paidRecords: got.record ? [got.record] : [] };
 }
 
 /** One candidate: the loop writes the prompt from the built request,
@@ -209,6 +227,7 @@ export function picturePort({ job, dir, maxUsd, model, d = {} }) {
   let n = 0;
   // the loop writes one prompt for an idea; each candidate is drawn of it
   const passed = new Map();
+  const calls = new Map();
   return async (request) => {
     n += 1;
     const seed = n;
@@ -230,8 +249,19 @@ export function picturePort({ job, dir, maxUsd, model, d = {} }) {
     const check = await motionNoteCheck()('agency');
     if (!check) throw new Error('the reference notes are not on disk');
     const drawn = new Map();
+    // a send with no answer: no symbol is chosen without its picture
+    let lost;
+    // the jobs behind the drawings, let go once the loop files them
+    const paidRecords = [];
     let costUsd = 0;
-    const render = async ({ plan }) => {
+    // the words the loop drew, filed with its work: a rerun that takes it
+    // from file still knows what the next candidate is drawn of
+    let words;
+    // this candidate's own name: its paid asks, on a rerun too
+    const place = `logo/${job}/${request.id}/${seed}`;
+    const render = async ({ plan, planId: call }) => {
+      if (call) calls.set(request.id, call);
+      words = plan;
       if (!drawn.has(plan)) {
         gate(plan);
         roundMeter(dir)('pictures');
@@ -240,19 +270,23 @@ export function picturePort({ job, dir, maxUsd, model, d = {} }) {
         { check, uploads: [] });
         if (op.ok === false) throw new Error(`plan refused: ${op.message}`);
         const planId = sha(`${request.id}:${seed}:${plan}`).slice(0, 32);
-        const got = await (d.run ?? falRun)({ job, dir, maxUsd, op, planId,
-          files });
+        const got = await atPiece(place, () => (d.run ?? falRun)({ job, dir,
+          maxUsd, op, planId, files, call: calls.get(request.id) }))
+          .catch((e) => { if (e.state === 'lost') lost = e; throw e; });
+        paidRecords.push(...got.paidRecords ?? []);
         costUsd += got.costUsd;
         fs.mkdirSync(path.join(dir, 'symbols'), { recursive: true });
-        fs.writeFileSync(path.join(dir, 'symbols', `${planId}.png`),
+        writeAtomic(path.join(dir, 'symbols', `${planId}.png`),
           got.bytes);
         drawn.set(plan, got.bytes);
       }
       const bytes = drawn.get(plan);
       return { content: bytes, files: [{ name: 'symbol.png', bytes }],
-        note: 'the picture', model, route: 'fal' };
+        note: 'the picture', model, route: 'fal', paidRecords };
     };
     if (passed.has(request.id)) {
+      // an earlier run's words: their record is on file in the job folder
+      if (dir) refileRecord(dir, passed.get(request.id));
       const again = await render({ plan: passed.get(request.id) });
       return { bytes: again.content, costUsd };
     }
@@ -261,16 +295,24 @@ export function picturePort({ job, dir, maxUsd, model, d = {} }) {
       // each candidate is one seed of the one reviewed prompt
       draws: ROUNDS.candidates,
       premakeConfig: d.premake, model, task: request.body.prompt },
-    'logo-symbol-prompt', 'generation-specialist', { render });
-    passed.set(request.id, [...drawn.keys()].at(-1));
+    'logo-symbol-prompt', 'generation-specialist', { render,
+      // and the plan call that wrote them, which the render names
+      keep: () => ({ words, call: calls.get(request.id) }),
+      restore: (x) => {
+        words = x?.words;
+        if (x?.call) calls.set(request.id, x.call);
+      } });
+    if (lost) throw lost;
+    const last = [...drawn.keys()].at(-1) ?? words;
+    if (last) passed.set(request.id, last);
     return { bytes: r.content, costUsd };
   };
 }
 
 /** The ports a paid logo order runs the symbol road with. */
 export function symbolPorts({ job, dir, maxUsd = 2, model = 'nano_banana_3',
-  rivals = [], orderFile, d = {} }) {
-  const ctx = { job, orderFile, d, dir };
+  rivals = [], orderFile, order = job, d = {} }) {
+  const ctx = { job, orderFile, d, dir, order };
   return { model, maxUsd, rivals, judge: judgePort(ctx),
     read: readPort(ctx), letter: letterPort(ctx),
     picture: picturePort({ job, dir, maxUsd, model, d }) };

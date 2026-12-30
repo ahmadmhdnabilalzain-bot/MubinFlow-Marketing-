@@ -177,11 +177,15 @@ SocialOrderPorts {
     ...(seams.filmPassed ? { filmPassed: seams.filmPassed } : {}),
     ...(seams.checkScript ? { checkScript: seams.checkScript } : {}),
     ...(seams.makeNext ? { makeNext: seams.makeNext } : {}),
+    ...(seams.remake ? { remake: seams.remake } : {}),
+    ...(seams.parts ? { parts: seams.parts } : {}),
+    ...(seams.fileSha ? { fileSha: seams.fileSha } : {}),
     ...(seams.comments ? { comments: seams.comments } : {}),
     ...(seams.directions ? { directions: seams.directions } : {}),
     ...(seams.buyerGaps ? { buyerGaps: seams.buyerGaps } : {}),
     senior: seams.senior,
     ...(seams.release ? { release: seams.release } : {}),
+    ...(seams.over ? { over: seams.over } : {}),
     // what a caption is checked against: the order's signed-off brief
     captionRules: async (c, o) => await orderOf(c, o)
       ? captionRulesOf(await briefOfBook(h)(c, o))

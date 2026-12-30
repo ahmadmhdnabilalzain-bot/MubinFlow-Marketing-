@@ -2,9 +2,11 @@
 // library: CC0, licence filed per track). The film-editor seat picks one for
 // the script's mood, or none; code refuses a track that is not filed.
 // Generated music stays shut for clients (social-genfilm-rules). Free.
+import { wholeOutput } from './atomic-write.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { keptJson } from './needed-file.mjs';
 import { spokenAt } from './social-genfilm-assemble.mjs';
 
 const DIR = new URL('../assets/beds/library/', import.meta.url).pathname;
@@ -42,7 +44,8 @@ export function library(dir = DIR) {
 /** The seat's pick, held for the film so it is asked once. */
 async function cast({ film, id, dir, d, rows }) {
   const held = path.join(dir, `${id}-bed-cast.json`);
-  if (fs.existsSync(held)) return JSON.parse(fs.readFileSync(held, 'utf8'));
+  const had = keptJson(held, 'kept music pick', { dir });
+  if (had) return had;
   const got = await d.castBed({ film, rows });
   fs.writeFileSync(held, `${JSON.stringify(got, null, 1)}\n`);
   return got;
@@ -50,10 +53,22 @@ async function cast({ film, id, dir, d, rows }) {
 
 /** The track looped or cut to `seconds`. */
 function fitted(from, to, seconds) {
-  const r = spawnSync('ffmpeg', ['-y', '-v', 'error', '-stream_loop', '-1',
-    '-i', from, '-t', String(seconds), '-b:a', '128k', to],
-  { encoding: 'utf8' });
-  if (r.status !== 0) throw new Error(`ffmpeg: ${r.stderr.slice(0, 300)}`);
+  const r = wholeOutput(['-stream_loop', '-1', '-i', from, '-t',
+    String(seconds), '-b:a', '128k', to], (a) => spawnSync('ffmpeg',
+    ['-y', '-v', 'error', ...a], { encoding: 'utf8' }));
+  if (r.status !== 0) throw new Error(`ffmpeg: ${r.stderr}`);
+}
+
+/** The library, read before a bed is chosen. A film that asks for music
+ * never goes on without it because the library cannot be read. */
+function filed(dir = DIR) {
+  try {
+    return library(dir);
+  } catch (e) {
+    throw Object.assign(new Error(`unreadable: the music library ${
+      path.join(dir, 'index.json')} cannot be read (${e.message}): put it `
+      + 'back; the film waits until then'), { unprepared: true });
+  }
 }
 
 /** The bed for this film: { file, track, beats?, bpm?, confidence? },
@@ -62,8 +77,8 @@ export async function libraryBed({ film, seconds, id, dir, d }) {
   if (!d.castBed) return undefined;
   const none = (reason) => ({ verdict: 'none', reason });
   if (film.music === 'none') return none('the client asks for no music');
+  const all = filed(d.beds);
   try {
-    const all = library();
     const soft = RAMADAN.test(JSON.stringify(film));
     const rows = soft ? all.filter(calm) : all;
     if (!rows.length) return none('no track is calm enough for Ramadan');
@@ -80,6 +95,7 @@ export async function libraryBed({ film, seconds, id, dir, d }) {
     return g?.grid ? { ...base, beats: g.grid.beats, bpm: g.grid.bpm,
       confidence: g.grid.confidence } : base;
   } catch (e) {
+    if (e?.unreadable) throw e;
     return none(String(e?.message ?? e));
   }
 }

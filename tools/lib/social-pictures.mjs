@@ -7,8 +7,11 @@
 // piece says so (`standIn`), the zip names the file `-standin`, and
 // the refusal is returned so the run can file it. `--pictures` of
 // tools/social-order-scenario.mjs runs this step again on its own.
-import { keptThenLetGo, paidJobsDir }
-  from './paid-jobs.mjs';
+import { isSilence } from './seat-silence.mjs';
+import { neverSent } from './paid-pictures.mjs';
+import { asPiece, pieceAt } from './paid-piece.mjs';
+import { placeNow } from './paid-place.mjs';
+import { paidJobsDir } from './paid-jobs.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
@@ -92,15 +95,17 @@ async function render({ prompt: full, ratio, job, dir, planId,
     job, step: 'social-picture',
     role: 'generation-specialist', planId, checklist: files },
     () => m.runFalOp({ ...c, planId }, op));
-  if (got.ok === false) throw new Error(got.message);
+  if (got.ok === false) {
+    throw Object.assign(new Error(got.message), { state: got.state });
+  }
   if (!got.files?.[0]) throw new Error('no picture came back');
-  keptThenLetGo(dir, got);
   const made = Buffer.from(got.files[0]);
   const bytes = stage !== 'draft' && at.enlarge
     ? enlarge(made, at.enlarge) : made;
   return { content: bytes, files: [{ name: 'picture.png', bytes }],
     note: 'the picture', costUsd: got.cost / 1e6,
-    model, route: 'fal' };
+    model, route: 'fal', after: got.after,
+    paidRecords: got.record ? [got.record] : [] };
 }
 
 /** One picture, through the five-step loop (LEDGER 4ty): Sonnet writes
@@ -127,9 +132,17 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
   // a picture with people goes through the judged door (4zi); `render`
   // is a test's stand-in for the whole network
   if (d.people && !d.render) {
-    return peoplePicture({ prompt, ratio, job, dir, ...d });
+    return peoplePicture({ prompt, ratio, job, dir, ...d,
+      ...(d.take && { piece: `${d.piece} take ${d.take}` }) });
   }
   let tooYoung;
+  const piece = d.piece ?? placeNow();
+  // a retake is wanted on purpose, in the same words or not: its own
+  const retake = d.take ? [`take ${d.take}`] : [];
+  const open = [];
+  // told by the caller once its own file is on disk, never from here
+  const stored = () => open.forEach((p) => p.filed());
+  const refuse = () => open.splice(0).forEach((p) => p.refused());
   try {
     const { claudeAsk } = await import('./claude-ask.mjs');
     const { withUsage } = await import('./usage.mjs');
@@ -147,16 +160,26 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
       // render is paid for (W-PLAN-TRACE, plan-picture.mjs)
       const bad = d.planCheck?.(plan) ?? [];
       if (bad.length) throw new Error(bad.join('; '));
-      return (d.render ?? render)({ prompt: plan, stage, ratio, job, dir,
-        planId, people: d.people, read: d.read })
+      const buy = () => (d.render ?? render)({ prompt: plan, stage, ratio,
+        job, dir, planId, people: d.people, read: d.read })
         .catch((e) => { if (e.underAge) tooYoung = e; throw e; });
+      if (!(piece && dir)) return buy();
+      // one name for the piece and make until it is filed (paid-piece.mjs)
+      const at = pieceAt(dir, [`picture:${job}:${piece}:${ratio}:${
+        placeNow()?.split(':').at(-1)}`, ...retake].join(' '), prompt,
+      placeNow());
+      open.push(at);
+      return asPiece(at, buy);
     };
     const r = await generateWith({ actions: ACTIONS,
       id: `${job}:picture`, kind: 'picture',
+      ...(d.piece && { talkPiece: talkName(d.piece) }),
       service: 'social', madeBy: 'gateway', premakeConfig: d.premake,
       planCheck: d.planCheck,
       fixed: [d.people ? PEOPLE_TAIL : TAIL],
-      shelf: { dir, take: true, refs: [ratio, d.people ?? null] },
+      shelf: { dir, take: true,
+        refs: [ratio, d.people ?? null, ...retake] },
+      ...(d.take && { of: retake }),
       task: 'Write the full prompt of one picture for this art direction. '
         + `Answer with the prompt only.\n\n${prompt}` }, ask,
     { config: d.config, folder: dir && { dir, job },
@@ -169,18 +192,25 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
       record: r.record };
     // `asset(where)` is the made asset's record for the store
     // (marketingRecordAsset): model, route and this loop record's id
-    return { ok: true, bytes: r.content, costUsd: r.costUsd,
+    return { ok: true, bytes: r.content, costUsd: r.costUsd, stored,
       record: r.record, asset: (where) => assetRecordOf({
         content: r.content, record: r.record }, where) };
   } catch (e) {
+    if ((tooYoung ?? e).underAge) refuse();
+    if (isSilence(e)) throw e;
     return failed(tooYoung ?? e);
   }
 }
+
+/** A piece's name as a talk's id may hold it. */
+export const talkName = (piece) => piece.replace(/[^\w-]+/g, '-');
 
 /** Why no picture came. A held run is thrown on: no stand-in covers it. */
 const failed = (e) => {
   if (e?.held) throw e;
   return { ok: false, why: String(e?.message ?? e),
+    // surely never left: nothing was bought for this try
+    ...(neverSent(e) ? { unsent: true } : {}),
     ...(e?.underAge ? { underAge: true } : {}) };
 };
 
@@ -195,8 +225,10 @@ async function adultPicture({ job, dir, d, bytes }) {
  * accepted and kept, then the scene from their views; shown only when
  * the judge believes it was shot, else without faces, else stand-in. */
 async function peoplePicture({ prompt, ratio, job, dir, model, character,
-  order, refs = [], scene, ...d }) {
+  order, refs = [], scene, piece, ...d }) {
   try {
+    // asked before the person is cast, which is paid
+    if (!piece) throw new Error('a picture\'s key names its piece');
     const { falDoor, needOf: use } = await import('./people-door.mjs');
     const { assetRecordOf } = await import('./gen-loop.mjs');
     let ask = d.ask;
@@ -218,12 +250,13 @@ async function peoplePicture({ prompt, ratio, job, dir, model, character,
       sheet: 'Their own everyday clothes, modest cut.' };
     const person = await door.person(who, scene ?? prompt);
     const t = await door.edit({ prompt, ratio, refs, scene,
-      character: person.id });
+      character: person.id, piece });
     return { ok: true, bytes: t.bytes, costUsd: t.costUsd,
       record: t.loop, faceless: t.faceless, kept: t.record,
       asset: (where) => assetRecordOf({ content: t.bytes,
         record: t.loop }, where) };
   } catch (e) {
+    if (isSilence(e)) throw e;
     return failed(e);
   }
 }
@@ -231,8 +264,10 @@ async function peoplePicture({ prompt, ratio, job, dir, model, character,
 /** The picture, or a labelled stand-in and why. */
 export async function pictureOrStandIn(o) {
   const r = await makePicture(o);
-  return r.ok ? { bytes: r.bytes, standIn: false }
+  return r.ok ? { bytes: r.bytes, standIn: false,
+    ...(r.stored && { stored: r.stored }) }
     : { bytes: standInPng(), standIn: true, why: r.why,
+      ...(r.unsent ? { unsent: true } : {}),
       ...(r.underAge ? { underAge: true } : {}) };
 }
 

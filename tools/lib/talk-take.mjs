@@ -5,12 +5,20 @@ export const TAKE_ASK = 'The manager ruled on your piece, and you follow '
   + '{"takes": true or false, "words": "what you are changing, or why you '
   + 'will not"}.';
 
-/** The maker's report on the ruled work; no readable one is no work. */
+import { AGAIN, aloneOf } from './strict-answer.mjs';
+import { sinceRelease } from './talk-manager.mjs';
+
+/** What a later asking for the work adds: why it is asked again. The mark
+ * is the engine's note of each asking (talk-asked.ts). */
+export const takeWhy = (t) => (sinceRelease(t).filter((x) => x.by === t.to
+  && x.text === 'Asked for its work on the ruling.').length > 1
+  ? `\n\n${AGAIN}` : '');
+
+/** The maker's report on the ruled work: only a whole yes or no is one.
+ * Anything else is silence, which is asked again and never a refusal. */
 export function workOf(reply) {
-  try {
-    const o = JSON.parse(/\{[\s\S]*\}/.exec(String(reply))[0]);
-    return { takes: o.takes === true, words: String(o.words ?? '').trim() };
-  } catch {
-    return { takes: false, words: String(reply ?? '').trim() };
-  }
+  const o = aloneOf(String(reply));
+  return typeof o?.takes === 'boolean'
+    ? { takes: o.takes, words: String(o.words ?? '').trim() }
+    : { takes: false, words: '' };
 }

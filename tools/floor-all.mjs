@@ -29,7 +29,9 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 import 'tsx';
 import fs from 'node:fs';
 import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
-import { holdRuled, orderFileOf, underOrder }
+import { floorRow } from './lib/floor-row.mjs';
+import { askedIfStands, holdRuled, orderFileOf, piecePrint,
+  underOrder }
   from './lib/floor-hold.mjs';
 import { held } from './lib/talk-ruling.mjs';
 import { passes, waits } from './lib/talk-state.mjs';
@@ -52,6 +54,7 @@ import { misfits, pictureFit } from './lib/picture-fit.mjs';
 import rubric from '../org/cd-rubric.json' with { type: 'json' };
 import { orderAsk } from './lib/order-context.mjs';
 import { signedHeadlines } from './lib/signed-headlines.mjs';
+import { paidPlace } from './lib/bought-place.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ['judge:page-layout', 'judge:web-copy'];
@@ -160,17 +163,25 @@ async function rubricStep(a, seat, judge) {
 }
 
 export async function main(argv) {
+  // a thrown call ends the command with its one row
   const a = parseArgs(argv);
-  const ev = evidenceNow();
-  await ensureReferences({ pack: ['creative-director'],
-    guidelines: true, evidence: true, pictures: splitRefused(
-      evidencePictures(ev, referencesOf(a.kind, a.sector), root)).reach,
-    ...(a.sector ? { videoNotes: { sector: a.sector, job: a.job } }
-      : {}) });
+  paidPlace(a.out);
+  return floorRow(a, async () => {
+    const ev = evidenceNow();
+    await ensureReferences({ pack: ['creative-director'],
+      guidelines: true, evidence: true, pictures: splitRefused(
+        evidencePictures(ev, referencesOf(a.kind, a.sector), root)).reach,
+      ...(a.sector ? { videoNotes: { sector: a.sector, job: a.job } }
+        : {}) });
+    const { claudeAsk } = await import('./lib/claude-ask.mjs');
+    return judged(a, ev, claudeAsk);
+  });
+}
+
+async function judged(a, ev, raw) {
   const order = orderFileOf(a);
   const m = await import('../packages/marketing/src/marketing/index.ts');
   const { withUsage } = await import('./lib/usage.mjs');
-  const { claudeAsk: raw } = await import('./lib/claude-ask.mjs');
   const claudeAsk = orderAsk(raw, a.order);
   const { buildSystem } = await import('./media-review.mjs');
   const { text: system } = buildSystem('creative-director');
@@ -212,19 +223,22 @@ export async function main(argv) {
       film: a.film },
     aspects: c.marketingAspectsOf(a.kind).filter((x) =>
       c.MARKETING_LIVE_ASPECTS.includes(x)) });
-  const v = await underOrder(order, () => judgeRuns({ m, c, n:
+  const deps = { judge, now: () => new Date().toISOString(),
+    talks: talkShelf(path.dirname(path.resolve(a.out))),
+    seats: judgeSeats({ job: a.job }) };
+  const judged = await underOrder(order, () => judgeRuns({ m, c, n:
     Number(a.runs ?? 1), out: a.out,
-    deps: { judge, now: () => new Date().toISOString(),
-      talks: talkShelf(path.dirname(path.resolve(a.out))),
-      seats: judgeSeats({ job: a.job }) },
+    deps,
     shuffleFor: (i) => shuffler(a.seed === undefined
       ? undefined : Number(a.seed) + i),
-    input: { kind: a.kind, subject: a.subject,
+    input: { job: a.job, kind: a.kind, subject: a.subject,
       version: pictureVersion(a.ours[0]), ours: a.ours.map(file), pictures,
       evidence, live, unreachable: refusedIds,
       arabic: a.arabic === 'yes',
       ...(a.words ? { words: a.words } : {}),
       ...(cd ? { cd } : {}) } }));
+  const v = await underOrder(order, () => askedIfStands(judged, deps,
+    piecePrint(a.ours)));
   v.notes = [sectorNote(a.sector, v.references.length), ...v.notes]
     .slice(0, 12);
   v.jobNumber = a.job;
@@ -241,7 +255,7 @@ export async function main(argv) {
   if (v.cd) console.log(`  creative director: ${v.cd.pass ? 'pass'
     : 'FAIL'}, total ${v.cd.math.total}`);
   for (const n of v.notes) console.log(`  note: ${n}`);
-  if (v.talk && (waits(v.talk) || held(v.talk))) holdRuled(a, v.talk);
+  if (v.talk) holdRuled(a, v.talk);
   if (!passes(v)) process.exitCode = 3;
 }
 

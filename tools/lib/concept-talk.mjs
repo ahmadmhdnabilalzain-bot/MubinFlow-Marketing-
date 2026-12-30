@@ -1,9 +1,13 @@
 // The concept-judge talks (org/talk-channels.json): what the distinctness
 // judge or the creative director faulted, the maker makes again, and only
 // the same seat's reading of the new version confirms.
-import { ruledText } from './talk-state.mjs';
+import { keptRefused } from './lift-gate.mjs';
+import { orderText } from './ruled-order.mjs';
+import { ruledText, sentBack, stillHolds, unsettled }
+  from './talk-state.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { readOrderFile } from './hand-edit.mjs';
+import { fileHeld } from './held-file.mjs';
 import path from 'node:path';
 import { claudeAsk } from './claude-ask.mjs';
 import { stampTalk } from './media-talk.mjs';
@@ -50,14 +54,18 @@ const door = (base, deps) => ({ agent, ...q }) => withUsage({
 /** Only the confirmation a ruled talk still misses is asked, before
  * anything is made or reviewed again and after the talk's own round. The
  * refusal where it stays missing; the helper files and removes its row. */
-export async function heldBefore(c, base, deps) {
-  const { rule, have } = doorSeats(door(base, deps), RULING);
+export async function heldBefore(c, base, deps, before = false) {
+  const { rule, have, lift } = doorSeats(door(base, deps), RULING);
   try {
     for (const name of Object.keys(MATTERS)) {
+      const matter = `${base.job}/concept-${name}`;
       await unfinished({ talks: c.talks.talks, save: c.talks.save,
         order: c.order.jobNumber ?? base.job,
-        matter: `${base.job}/concept-${name}`, file: c.orderFile,
-        channel: 'concept-judge', rule, have });
+        matter, file: c.orderFile, channel: 'concept-judge', rule, have,
+        // `before` the run's round, a released talk is left to it, which
+        // seats the maker; after it, one still unacted holds
+        of: (t) => t.channel === 'concept-judge' && !(before && sentBack(t))
+          && t.id.split(/[:#]/).includes(matter), lift });
     }
   } catch (e) {
     if (!e.held) throw e;
@@ -66,6 +74,19 @@ export async function heldBefore(c, base, deps) {
     sameRows(c, `${base.job}/concept-`);
   }
   return undefined;
+}
+
+/** Held is never silent: a run the ruling refuses files the talk's row
+ * itself, at once. It goes by the talk's id, which is what a release
+ * reopens and what the helper keeps or takes away on the next run. */
+export function fileRuledOut(c, base) {
+  const t = c.talks.talks.findLast((x) => x.stands === false
+    && x.id.startsWith(`${base.job}/concept-`));
+  if (!t) return;
+  fileHeld(c.orderFile, { order: c.order.jobNumber ?? base.job,
+    matter: t.id, talk: t.id, owner: 'talk', seat: t.to,
+    why: `${t.id} is held: the ruling refuses this document` });
+  sameRows(c, `${base.job}/concept-`);
 }
 
 /** The order in memory takes these matters' held rows as the file now has
@@ -101,6 +122,8 @@ async function hearOne(c, j, name, base, deps) {
   return settleSoFar(c.talks.talks, { id, channel: 'concept-judge',
     opener: m.opener ?? c.seat, answerer: MAKER, save: c.talks.save,
     material: () => JSON.stringify(j),
+    // the manager is shown the verdict; the maker's work is the document
+    refused: () => JSON.stringify(c.doc.record.body),
     about: open ? undefined : said, fact: filedAs(version, file),
     // content: the words of the call that was read, else the seat is asked
     read: async (t) => {
@@ -125,7 +148,7 @@ export async function hearConcept(c, j, base, deps) {
     && path.relative(c.dir, path.resolve(review)).startsWith('..');
   if (review && !elsewhere) {
     stampTalk(review,
-      talks.find((t) => t.state !== 'confirmed') ?? talks.at(-1));
+      stillHolds(talks)[0] ?? talks.at(-1));
   }
   return up;
 }
@@ -138,7 +161,9 @@ async function hearMatters(c, j, base, deps) {
     // a ruling is on the version it was made on, not on a later one
     if (j.approved || !wasRuled(t) || t.state !== 'confirmed'
       || !spokeOf(t, version)) continue;
-    const ruling = ruledText(t);
+    const ruling = orderText(t);
+    if (keptRefused(t, { file: c.orderFile,
+      job: c.order.jobNumber ?? base.job })) return { reject: ruling };
     if (t.stands !== false) return { accept: true };
     return t.acted ? { remade: true } : { reject: ruling };
   }

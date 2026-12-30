@@ -3,6 +3,7 @@
 // our own synthesised library (./sound) and laid under the film's
 // sound. Free: nothing is bought or sent. It says where a sound starts
 // and how long it lasts, never how it sounds to a person.
+import { copyAtomic, wholeOutput } from './atomic-write.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -62,12 +63,13 @@ export async function mixEffects(film, cues) {
     const graph = [...cues.map((c, i) => chainOf(c, i, got[i].seconds)),
       `[0:a]${cues.map((_, i) => `[c${i}]`).join('')}amix=inputs=${
         cues.length + 1}:duration=first:normalize=0[a]`].join(';');
-    const r = spawnSync('ffmpeg', ['-y', '-v', 'error', '-i', film,
+    const r = wholeOutput(['-i', film,
       ...got.flatMap((g) => ['-i', g.file]), '-filter_complex', graph,
       '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a',
-      '192k', out], { encoding: 'utf8' });
-    if (r.status !== 0) throw new Error(`ffmpeg: ${r.stderr.slice(0, 300)}`);
-    fs.copyFileSync(out, film);
+      '192k', out], (a) => spawnSync('ffmpeg', ['-y', '-v', 'error', ...a],
+      { encoding: 'utf8' }));
+    if (r.status !== 0) throw new Error(`ffmpeg: ${r.stderr}`);
+    copyAtomic(out, film);
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
   return cues.map((c) => ({ kind: c.kind, at: c.frame / FPS,
     seconds: c.seconds }));

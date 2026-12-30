@@ -2,6 +2,7 @@
 // given and what they give back, and what the service is built from.
 // Split out of `intake-chat.ts` with no change; that file still exports
 // every name.
+import type { MarketingSecondSeat } from "./consent-said";
 import type {
   MarketingBrowser, MarketingBrowserConfig,
 } from "./intake-chat-browse";
@@ -31,6 +32,8 @@ export type MarketingIntakeLooker = (i: { bytes: Uint8Array;
 
 /** What the agent is given at each turn. */
 export type MarketingIntakeAgentInput = {
+  /** Pictures of theirs: `consent` speaks of every one. */
+  pictures?: string[] | undefined;
   state: MarketingIntakeChatState;
   /** Required answers still to be given. */
   floorMissing: string[];
@@ -110,6 +113,8 @@ export type MarketingIntakeChatDeps = { ports: ChatPorts;
   search?: MarketingBrowserConfig["search"];
   /** Looks at a picture the client hands over (runnerIntakeLooker). */
   looker?: MarketingIntakeLooker;
+  /** Reads the client's words alone, for consent. */
+  second?: MarketingSecondSeat | undefined;
   /** The social form record's answers; organic-social is gated by the
    * social topics only when it is given (the host wiring passes it). */
   social?: MarketingSocialPort;
@@ -123,11 +128,17 @@ export type MarketingIntakeChatDeps = { ports: ChatPorts;
   profile?: MarketingDossierPort | undefined;
   /** Told what the turn is truly doing now, as it starts (5bz). */
   step?: ((s: MarketingTurnStep) => void) | undefined;
+  /** The client messages the turn's words are, when the host names
+   * them: the client's turns are marked with them. */
+  saying?: (() => string[] | undefined) | undefined;
+  /** The client messages the turn's reply answers, when the host
+   * names them: the record stores a reply to them once. */
+  answers?: (() => string[] | undefined) | undefined;
   /** Reads every reply before the client does (see the watch file). */
   /** Refuses a paying client while no practice round stands. A host
    * that serves clients must give it. */
   release?: MarketingIntakeRelease | undefined;
-  /** Asked when an act is taken, before it writes anything: the open
+  /** Asked before a write that takes an answer in hand away: the open
    * payment page closes, or this says why the change is not taken. */
   beforeChange?: (() => Promise<string | undefined>) | undefined;
   watch?: MarketingWatch | undefined;

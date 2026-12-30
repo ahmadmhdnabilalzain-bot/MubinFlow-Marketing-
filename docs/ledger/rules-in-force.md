@@ -2883,3 +2883,5 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   deep, detailed hand-over and stops.
 - 5ek: results and state are saved in the repository, step 2 stays open, and the
   next account goes on from the hand-over.
+- 5el: step 2 goes on from the newest saved state; no new sub-session is opened,
+  and what follows step 2 waits for their word.

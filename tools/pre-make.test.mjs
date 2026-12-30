@@ -241,8 +241,16 @@ test("make with no arguments prints usage and exits 1", () => {
 
 /** Not a test by name, and allowed to open the gate: path, then why. */
 const MAY_OPEN = {
+  'tools/lib/lost-cut-run.mjs':
+    'the run the lost-cut walks kill: stand-in makers, nothing paid',
+  'tools/lib/save-first-run.mjs':
+    'the run the save-first tests watch: stand-in fetch, nothing paid',
   'tools/lib/judge-probe-job.mjs':
     'a stand-in probe: it makes nothing and calls no real model',
+  'tools/talk-probes/make-judge-take.mjs':
+    'a stand-in walk a test runs: scripted model, nothing paid',
+  'tools/lib/paid-kill-roads.mjs':
+    'the roads the paid-kill tests run: stand-in makers, nothing paid',
 };
 
 test('planted: only tests open the gate in code (4tr)', () => {

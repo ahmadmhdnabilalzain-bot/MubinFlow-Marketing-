@@ -198,10 +198,17 @@ async function stop(p: Pilot, d: Decisions, state: Stop["state"],
 async function stuckTasks(p: Pilot, d: Decisions): Promise<string[]> {
   const l = await p.ports.store.list(d.client, "task");
   if (!l.ok) return ["The tasks cannot be read."];
+  // a step cut off in its run has a row, and a person who answers it
+  const a = await p.ports.store.list(d.client, "alarm", (x) =>
+    x.subject.startsWith("run ") && !x.closedAt);
+  const rows = new Set(a.ok ? a.records.map((r) => r.record.subject) : []);
   return l.records.map((r) => r.record).filter((t) =>
     t.state === "blocked" || t.state === "failed"
     || t.state === "waiting-for-person").map((t) => `The ${t.agent}'s `
     + `task "${t.step} ${t.artifact} version ${t.version}" is ${t.state}`
-    + `${t.blockedReason ? `: ${t.blockedReason}` : ""}. Nobody on file `
-    + "can answer it; read the agent's run on the page.");
+    + `${t.blockedReason ? `: ${t.blockedReason}` : ""}. `
+    + (rows.has(`run ${t.id}`)
+      ? "It was cut off in its run and waits for the Account Manager's "
+        + "answer to its held row."
+      : "Nobody on file can answer it; read the agent's run on the page."));
 }

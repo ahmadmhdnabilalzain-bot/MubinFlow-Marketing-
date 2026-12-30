@@ -1,13 +1,12 @@
 # Handover
 
-Updated: 2026-12-28T01:26Z (lead). The owner, 23:05Z: "save the results of
-the test and update the handover. next week i will open another account of
-claude and continue this step and pending steps so make sure the handover is
-extremely detailed" (LEDGER 5ek).
+Updated: 2026-12-30T07:46Z (lead). The owner, 07:35Z: "You are the lead ...
+and carry on" (LEDGER 5el). Step 2 is being finished now.
 
-Work rests until then. Lead's branch: `claude/exciting-albattani-mxrvhs` (it
-holds every earlier lead's branch whole). The owner is "they". Never ask
-again what stands here or in the files below.
+Lead: session_013JoX2gufpA9B8Vif9hnGGA, `claude/adoring-rubin-ijyjx6`. It
+holds every earlier lead's branch whole, and core Z2 with its records: THIS
+branch goes to main. The owner is "they". Never ask again what stands here
+or in the files below.
 
 ## START HERE, in this order
 
@@ -25,12 +24,9 @@ again what stands here or in the files below.
    git: this repository is public.
 7. The lead's rulings, in force: `docs/handover/2026-12-26-rulings.md`, -b,
    -c, and `2026-12-27-rulings-d.md` to -g. LEDGER.md 5db to 5ek.
-8. Merge this branch into your own, `pnpm install`. Keys only by the secure
-   form. The former account's sessions cannot be reached.
-
-First message to the owner: two or three lines: what you read, that step 2
-goes on, and one question: may ONE worker be opened for it (their last word
-is "dont open new ones", 5eh)?
+8. In another account: merge this branch into your own, `pnpm install`,
+   keys only by the secure form; this account's sessions cannot be reached.
+9. No new sub-session (5eh) until they say so: the lead runs the proof.
 
 ## THE FIVE TASKS, IN THEIR ORDER
 
@@ -66,8 +62,9 @@ December, in small merges; the clean-up; task 4.
 - GitHub's whole check on Z2: run 52189576235, SUCCESS, 78 of 78 (one part
   repeated once: a font download answered 503). Types, web build and
   host-prod's 1338 tests: green on Z2, by the lead.
-- STILL MISSING before the merge: the long walks and the extra list on Z2,
-  and the pull request. Next steps: the file above.
+- STILL MISSING before the merge: the long walks and the extra list on Z2
+  (begun 30 December, 07:44Z), the pull request from this branch with its
+  whole check, then the whole proof on main. Next steps: the file above.
 - Results: `docs/verification/step2-proof/`. The proof's tools:
   `claude/w-prove` a15e6052e4 with `proof-tools.patch` from that folder.
 - NEVER to core: what carries 9b9953d2 without its undoing; one-row-n
@@ -135,7 +132,7 @@ Prefix claude/w-, session prefix session_013JoX; each session is idle.
 - A ledger entry needs: org/ledger-scope.json scope, a map entry in
   org/ledger-map/4vi-launch-terms.json ({id, class, grade, evidence,
   why}) and, when partial, a debt entry in org/ledger-debt.json.
-- next ledger number: 5el. A push of notes alone: [skip ci].
+- next ledger number: 5em. A push of notes alone: [skip ci].
 
 ## Rules that are easy to break
 
@@ -151,6 +148,7 @@ Prefix claude/w-, session prefix session_013JoX; each session is idle.
   the endpoint `gpu-studio`. Nothing in the store is deleted.
 - LATER, on their word: packages/site-deploy still publishes a client's
   site; we never host (4qt). Never join `claude/w-measured-costs`.
+- Ledger row 5el is due 1 January.
 - Ledger rows of step 2 (5df, 5dg, 5ea, 5eb, 5ed to 5ek) are due 10
   January 2027, moved by 5ek; paused work 15 January. The ledger's test
   goes red the day after: settle them, or ask the owner for a new day.
@@ -160,11 +158,10 @@ Prefix claude/w-, session prefix session_013JoX; each session is idle.
 - Render: staging web service srv-dckg603l550s739hvk20
   (mubinflow-marketing-staging, Standard plan, deploys the former
   integration branch; health /marketing/health, sign-in
-  /marketing/sign-in) and
-  Postgres dpg-dckg556q1p3s738v3fj0-a (basic_256mb). Env vars on the
-  service: SUPABASE_URL, SUPABASE_ANON_KEY, NODE_OPTIONS
-  --max-old-space-size=768. The new account's session needs Render
-  connected to read or deploy.
+  /marketing/sign-in) and Postgres dpg-dckg556q1p3s738v3fj0-a (basic_256mb).
+  Env vars on the service: SUPABASE_URL, SUPABASE_ANON_KEY, NODE_OPTIONS
+  --max-old-space-size=768. The new account's session needs Render connected
+  to read or deploy.
 - Supabase project "mubinflow-marketing": sign-in only; the owner set
   the staging URL in its URL configuration (4xv).
 - Keys are injected by the environment of the former account for:

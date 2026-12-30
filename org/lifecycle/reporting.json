@@ -12,6 +12,7 @@
     "paid-report": {
       "needs": [{ "artifact": "measurement-plan", "status": "signed-off" }],
       "cadence": "weekly",
+      "holds": "record",
       "clientApproval": "none",
       "release": true,
       "releasedBy": "show"
@@ -31,6 +32,7 @@
         }
       ],
       "cadence": "weekly",
+      "holds": "record",
       "clientApproval": "none",
       "release": false
     },
@@ -67,6 +69,7 @@
         }
       ],
       "cadence": "monthly",
+      "holds": "record",
       "clientApproval": "none",
       "release": true,
       "releasedBy": "show"
@@ -77,6 +80,7 @@
         { "artifact": "performance-report", "status": "draft" }
       ],
       "cadence": "weekly",
+      "holds": "record",
       "clientApproval": "none",
       "release": true,
       "releasedBy": "show"

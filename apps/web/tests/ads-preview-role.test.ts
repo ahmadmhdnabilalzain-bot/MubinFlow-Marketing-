@@ -1,7 +1,11 @@
 // Who may answer an ads preview (LEDGER 4un): the account's owner only.
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const h = vi.hoisted(() => ({ role: "client-owner", acts: [] as unknown[] }));
+const h = vi.hoisted(() => ({ role: "client-owner", acts: [] as unknown[],
+  heard: [] as unknown[] }));
+// words are also read for a refusal of a picture, which needs a host
+vi.mock("../src/server/heard", () => ({ heard: async (...a: unknown[]) => {
+  h.heard.push(a); } }));
 vi.mock("next/navigation", () => ({ redirect: (to: string) => {
   throw new Error(to); } }));
 vi.mock("../src/server/seat", () => ({ requireClientPerson: async () =>
@@ -21,7 +25,7 @@ const tap = async (name: "approveAd" | "changeAd" | "approveBudget") => {
 };
 const ALL = ["approveAd", "changeAd", "approveBudget"] as const;
 
-beforeEach(() => { h.acts.length = 0; });
+beforeEach(() => { h.acts.length = 0; h.heard.length = 0; });
 describe("an ads preview answer", () => {
   it("is refused to a member, and nothing is written", async () => {
     h.role = "client-member";
@@ -32,6 +36,7 @@ describe("an ads preview answer", () => {
     h.role = "client-owner";
     for (const n of ALL) expect(await tap(n), n).toContain("?r=");
     expect(h.acts).toHaveLength(3);
+    expect(h.heard).toEqual([["c1", "ad-change", "warmer"]]);
   });
 });
 
@@ -48,6 +53,8 @@ describe("the client's own words about a cause", () => {
     h.role = "client-owner";
     expect(await cause("a rumour about our bread")).toContain("?r=cause");
     expect(h.acts).toHaveLength(1);
+    expect(h.heard).toEqual([["c1", "ad-cause",
+      "a rumour about our bread"]]);
     expect(await cause("my card is 4242 4242 4242 4242"))
       .toContain("?e=card");
     expect(h.acts).toHaveLength(1);

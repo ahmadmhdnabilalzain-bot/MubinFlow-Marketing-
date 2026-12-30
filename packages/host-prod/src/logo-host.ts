@@ -4,6 +4,8 @@
 // records, where the client's screen reads it.
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { marketingUploadsNotRefused }
+  from "@payroll/marketing/marketing";
 import { marketingChatKey, marketingClientLine }
   from "@payroll/contract";
 import { logoEvents, openFact, queueClientMessage, type LogoMakers,
@@ -18,7 +20,7 @@ const lib = (f: string) => import(pathToFileURL(path.resolve(
 type Chat = { floor?: Record<string, { value: string }>; sector?: string;
   confirmedAt?: string; deliverables?: { list: string[];
     confirmedSha256?: string }; uploads?: { name: string; ref: string;
-    field?: string }[] };
+    at: string; field?: string }[] };
 
 /** The client's own answers on their thread, by the fact asked. */
 export type Given = { fact: string; text: string }[];
@@ -56,8 +58,9 @@ export async function sheetOfIntake(h: ProdHost, client: string,
       ? st.deliverables.list : [] },
   languagesAsked);
   if (!made.ok) return made;
-  const rivals = await Promise.all((st.uploads ?? [])
-    .filter((u) => u.field === "rivalLogos").map(async (u) => {
+  const theirs = await marketingUploadsNotRefused(h.ports, client,
+    (st.uploads ?? []).filter((u) => u.field === "rivalLogos"));
+  const rivals = await Promise.all(theirs.map(async (u) => {
       const got = await h.ports.files.read(client, u.ref);
       if (!got.ok) {
         throw new Error(`rival logo ${u.name}: ${got.message}`);
@@ -100,6 +103,7 @@ export async function hostLogoMakers(h: ProdHost, records: ServiceRecords,
     },
     ports: (dir: string, x: { brief: object; sheet: object;
       order: string; signed?: object }) => orderPorts({ dir,
-      job: `logo-${x.order}`, brief: x.brief, sheet: x.sheet,
+      job: `logo-${x.order}`, order: x.order, brief: x.brief,
+      sheet: x.sheet,
       signed: x.signed }) }) as LogoMakers;
 }

@@ -89,8 +89,8 @@ const noun = (model: string) => genModelOf("picture", model) ? "picture"
 export async function runFalOp(c: CallContext, op: FalOp):
 Promise<{ ok: true; files: Uint8Array[]; id: string; cost: number;
   uploads: UploadRecord[];
-  /** Call once the files are stored (see queue-film.ts). */
-  stored?: () => void }
+  /** The job's record, lost tries, and its letting go (queue-film.ts). */
+  record?: string; after?: number; stored?: () => void }
 | Failure> {
   const unplanned = noPlan(c.planId);
   if (unplanned) return unplanned;
@@ -103,6 +103,8 @@ Promise<{ ok: true; files: Uint8Array[]; id: string; cost: number;
   if (!got.ok) return got;
   return { ok: true, files: [got.got.bytes, ...(got.got.more ?? [])],
     id: got.got.id, cost: op.cost, uploads: op.uploads,
+    ...(got.got.record ? { record: got.got.record } : {}),
+    ...(got.got.after ? { after: got.got.after } : {}),
     ...(got.got.stored ? { stored: got.got.stored } : {}) };
 }
 

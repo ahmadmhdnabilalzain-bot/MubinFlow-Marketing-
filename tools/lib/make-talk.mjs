@@ -3,16 +3,23 @@
 // mended document. Where the seat above signed instead, the signer who
 // returned it reads it once and says settled or what is still open; after
 // three rounds the manager above both rules, and both confirm having it.
-import { createHash } from 'node:crypto';
+import { keptRefused } from './lift-gate.mjs';
 import { fileWork } from './ruling-case.mjs';
+import fs from 'node:fs';
 import path from 'node:path';
 import { jsonOf } from './gen-loop-record.mjs';
+import { isSilence } from './seat-silence.mjs';
+import { saidSettled } from './talk-said.mjs';
 import { TALK_FORM } from './gen-loop-talk.mjs';
-import { laid, onNewWork, stopped } from './talk-ruling.mjs';
+import { laid, markOf } from './really-changed.mjs';
+import { onNewWork, stopped, Refused } from './talk-ruling.mjs';
 import { askerCheck } from './talk-seat.mjs';
+import { unfinished } from './talk-unfinished.mjs';
 import { wasRuled, settleSoFar, talksAt, talksUnder, TalkWaits,
   upSeats } from './talk-seats.mjs';
-import { LATER, settle, unsettled } from './talks.mjs';
+import { goesOn } from './talk-state.mjs';
+import { keepJson, LATER, readKept, settle,
+  unsettled } from './talks.mjs';
 import { returnedOf } from './make-text.mjs';
 import { dirOf, docOf, runStep, specOf } from './make-util.mjs';
 
@@ -47,7 +54,6 @@ function mine(talks, c) {
 
 // filed before the maker's run, so a run that dies leaves what it began from
 const MARK = 'The work ruled on: ';
-const markOf = (work) => createHash('sha256').update(laid(work)).digest('hex');
 
 /** True where the work on file was made on the ruling and its asker has
  * not yet answered: it is asked about next, never made again. */
@@ -79,7 +85,8 @@ function actOf(c) {
     const ask = (task) => seatsOf({ ...c, signer: t.asker,
       shared: shownOf(work) })(t.asker, task);
     if (!await askerCheck(t, ask, { work }, c.file.save)) {
-      throw new Error(`${t.asker} did not take the work on the ruling`);
+      const No = t.turns.at(-1).silent ? Error : Refused;
+      throw new No(`${t.asker} did not take the work on the ruling`);
     }
     accepted = work;
   });
@@ -121,11 +128,8 @@ const askOpener = (c) => async (t) => {
   const by = t.asker === c.signedBy ? 'You have' : 'The seat above you has';
   const task = `${TALK_FORM.confirm}\n\n--- your points ---\n${t.question}`
     + `\n\n${by} since signed the document given above.`;
-  const j = jsonOf(await seatsOf(c)(t.asker, task), 'the confirmation');
-  if (typeof j.settled !== 'boolean' || !String(j.words ?? '').trim()) {
-    throw new Error('the confirmation says neither settled nor open');
-  }
-  return j;
+  return saidSettled(t, t.asker,
+    (why) => seatsOf(c)(t.asker, `${task}${why}`));
 };
 
 /** The document is signed: every talk about it is ended by its opener.
@@ -143,16 +147,24 @@ export async function signed(c) {
       again: async () => ({ event: signer === c.signer
         ? 'A mended version was handed over.'
         : 'The seat above signed the document as it stands.' }) });
+    // no answer that could be read is no sign-off: held on its row
+    if (ended.state !== 'confirmed' && !wasRuled(ended)) {
+      throw new Error(`make-held: ${signer} gave no answer that could be `
+        + `read on ${c.artifact}; it waits on its row`);
+    }
     if (rejected(ended)) bad ??= ended;
   }
   return bad ?? talks.find(rejected);
 }
 
-/** A ruling that says the document is not used. */
-export const rejected = (t) => waiting(t) || stopped(t);
+/** A ruled talk that does not let the document go on. */
+export const rejected = (t) => wasRuled(t) && (!goesOn(t)
+  || keptRefused(t));
 
 export const heldByRuling = (artifact, t) => `make-held: ${t.ruler} ruled `
-  + `${artifact} is not used (the talk with ${t.asker})`;
+  + (t.stands === false || keptRefused(t) ? `${artifact} is not used`
+    : `on ${artifact} and both sides have not confirmed it`)
+  + ` (the talk with ${t.asker})`;
 
 /** The sign-off talks, each on the order too as it is kept: an order
  * stopped with one open cannot close (lib/talk-gate.mjs). */
@@ -191,6 +203,37 @@ async function spent(c) {
 }
 
 
+/** A ruled sign-off talk of this document that a side has not confirmed:
+ * before a run is bought that side is asked; after the run's own talk (`had`
+ * later) nobody is asked twice. The helper files and removes its held row on
+ * the order. Why it is still held, or null. */
+async function finishing(c, had) {
+  const { base, deps, artifact, file } = c;
+  const rows = () => JSON.stringify(base.order.approvals ?? []);
+  const before = rows();
+  // only what still lacks a yes, or holds a row: a ruled talk both sides
+  // have is the flow's own to act on
+  // a row the talk door filed is the door's to lift, not a sign of ours
+  const rowed = new Set((base.order.approvals ?? [])
+    .filter((r) => !r.why?.startsWith(`Talk ${r.matter} is held: `))
+    .map((r) => r.matter));
+  const open = new Set(file.talks.filter((t) => t.id
+    .startsWith(`${artifact}/sign-off/`)
+    && (t.state !== 'confirmed' || rowed.has(t.id))).map((t) => t.id));
+  try {
+    await unfinished({ talks: file.talks, save: file.save, on: base.order,
+      order: base.order.jobNumber ?? base.order.orderId,
+      matter: artifact,
+      of: (t) => open.has(t.id),
+      ...upSeats(seatsOf(c), RULE), ...(had ? { have: had } : {}) });
+    return null;
+  } catch (e) {
+    return `make-talk: ${artifact}: ${e.message}`;
+  } finally {
+    if (rows() !== before) deps.write(deps.file, base.order);
+  }
+}
+
 /** The talk side of one `make` of one document. `returnedBy(seat)` after
  * a signer's return and `end()` once it is signed each answer why the
  * document may not be used (null when it may); `ruler()` is the seat a
@@ -212,9 +255,20 @@ export function makeTalks(w, artifact, maker, base, deps,
   };
   const safely = async (fn) => {
     try { return await fn(); } catch (e) {
+      // silence is the job runner's to ask again, never a said refusal
+      if (isSilence(e)) throw e;
       return `make-talk: ${artifact}: ${e.message}`;
     }
   };
+  /** Every exit of a talk call finishes what it left ruled. */
+  const then = async (said) => {
+    const why = await said;
+    const unmet = await finishing(ctx(), async () => LATER);
+    return why ?? unmet;
+  };
+  // the runs of a make its talk held, filed with the document later
+  const held = path.join(dirOf(deps.file), 'docs',
+    `${artifact}-held-runs.json`);
   const heard = (seat, said) => safely(async () => {
     const got = said ? { words: [said] } : await wordsOf(seat);
     const t = await returned({ ...ctx(seat, got.doc), words: got.words });
@@ -228,16 +282,23 @@ export function makeTalks(w, artifact, maker, base, deps,
     /** `work()` is what stands; `make(words)` is the maker's run on the
      * ruling's whole words. */
     remakes: (by) => { remake = by; },
-    returnedBy: heard,
+    finish: () => finishing(ctx()),
+    keepRuns: (runs) => keepJson(held, [...readKept(held, []), ...runs]),
+    takeRuns: () => {
+      const runs = readKept(held, []);
+      fs.rmSync(held, { force: true });
+      return runs;
+    },
+    returnedBy: (seat, said) => then(heard(seat, said)),
     signedBy: (seat, text) => { signer = seat; reply = text; },
     spent: async (seat, doc) => {
       try { return await spent(ctx(seat, doc)); } catch (e) {
         return { why: `make-talk: ${artifact}: ${e.message}` };
       }
     },
-    end: (doc) => safely(async () => {
+    end: (doc) => then(safely(async () => {
       const bad = await signed(ctx(signer, doc));
       return bad ? heldByRuling(artifact, bad) : null;
-    }),
+    })),
   };
 }

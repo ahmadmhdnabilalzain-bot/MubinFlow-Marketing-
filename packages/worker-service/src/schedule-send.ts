@@ -2,6 +2,8 @@
 // with a post unit, and how the order takes its result in. The send
 // writes only the post's own record, never the order's, so a tick and a
 // send cannot overwrite each other.
+import { postOf } from "./schedule-post-words";
+import { heldLine, heldPost } from "./schedule-post-holds";
 import {
   postTimeFault, zernioPlatform,
 } from "@payroll/marketing-connect-zernio";
@@ -12,7 +14,9 @@ import {
   type PostResult, type Run, type ScheduleState, type SchedulePorts,
 } from "./schedule-core";
 import type { JobEnv } from "./jobs";
-import { attach, tiktokReady, type Uploaded } from "./schedule-media";
+import {
+  attach, filmsOf, tiktokReady, type Uploaded,
+} from "./schedule-media";
 import { postHolds } from "./schedule-post-release";
 import { deliveryHold } from "./talk-hold";
 import { choiceOf, choiceRefused } from "./schedule-post-tiktok";
@@ -54,8 +58,8 @@ async function notSent(r: Run, id: string, got: PostResult) {
   // checks stopped is not
   if (spent(r.s, id) && why.some((w) => w === "send-failed"
     || w.startsWith("zernio-"))) return handOver(r, id);
-  await tell(r, `held/${id}/${held ? why.join("-") : r.s.attempts[id]}`,
-    say.held(id, heldWhy(why)));
+  await heldLine(r, id, held ? why : [String(r.s.attempts[id])],
+    heldPost(r, id, why));
 }
 
 /** A post that went out, whole or in part: its record, the store's, and
@@ -83,7 +87,8 @@ export async function recorded(e: JobEnv, p: SchedulePorts, client: string,
   await fileMatter(e, client, order, body.piece,
     `partial: not published: ${named(false)}`, at);
   await tell(r, `partly/${body.piece}`,
-    say.partly(body.piece, named(true), named(false)));
+    say.partly(postOf(s, body.piece, { at: when, platform: body.platform }),
+      named(true), named(false)));
   return "posted";
 }
 
@@ -127,7 +132,7 @@ export async function runPostUnit(e: JobEnv, p: SchedulePorts,
   if (!gate.clear) return refuse(gate.findings.map((f) => f.code));
   const holds = await postHolds(e, { client, order, piece: body.piece,
     platform: body.platform, words: x.caption, fingerprint: x.fingerprint,
-    how: s.approvals[body.piece]!.how, at });
+    how: s.approvals[body.piece]!.how, at, films: filmsOf(x.media, x.theirs) });
   if (holds.length) return refuse(holds, "held");
   const m = await attach(e.records, p.zernio, client, x.media ?? []);
   // the key names the order too: two orders may number a piece alike.

@@ -1,6 +1,8 @@
 // The open talk through the real orchestrator, the agents played by a
 // script: a talk of two, one of them asks on, that one asks back to the
 // first asker (a ring), and every talk ends confirmed with no hand.
+import { marketingAnswerAlarm } from
+  "../../../src/marketing/services/figures-learning";
 import { writeFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { marketingTalkHold } from "../../../src/marketing";
@@ -83,7 +85,10 @@ describe("open talk through the orchestrator", () => {
 describe("a run that ends without its answer", () => {
   it("shows the talk as stuck, by name, never lost", async () => {
     const r = await m2aRig({ script: (t) => {
-      if (t.artifact === "consult") return { calls: [] } as never;
+      // nor does the account manager consult from the alarm's own task
+      if (["consult", "escalation"].includes(t.artifact)) {
+        return { calls: [] } as never;
+      }
       return { calls: t.agent === "copywriter" ? [] : [run("consult",
         { to: "copywriter", question: "Warm?" })] } as never;
     } });
@@ -96,5 +101,43 @@ describe("a run that ends without its answer", () => {
     expect(open.length).toBeGreaterThan(0);
     const stopped = w.ok ? w.walk.stopped.map((x) => x.task) : [];
     for (const t of open) expect(stopped).toContain(t.consultTask);
+    // a held talk's row never begets a chain of further rows
+    expect(w.ok && w.walk.boundReached).toBe(false);
   });
+  it("ends in a wait where the alarm's own task asks the same seat",
+    async () => {
+      const r = await m2aRig({ script: (t) => {
+        return { calls: t.agent === "copywriter" ? [] : [run("consult",
+          { to: "copywriter", question: "Warm?" })] } as never;
+      } });
+      await askAsClient(r, "00000000-0000-4000-8000-0000000000a1");
+      const w = await r.make().runClient({ client: CLIENT,
+        period: "2026-12-01-31d" });
+      expect(w.ok && w.walk.boundReached).toBe(false);
+      const l = await r.ports.store.list(CLIENT, "consult");
+      const tasks = await r.ports.store.list(CLIENT, "task",
+        (x) => x.artifact === "escalation");
+      const alarmed = new Set(tasks.ok ? tasks.records
+        .map((x) => x.record.id) : []);
+      expect(alarmed.size).toBeGreaterThan(0);
+      expect(l.ok && l.records.filter((x) =>
+        alarmed.has(x.record.askerTask))).toEqual([]);
+      // answering the alarm gets the silent seat asked again
+      const asked = async () => {
+        const got = await r.ports.store.list(CLIENT, "agent-run",
+          (x) => x.agent === "copywriter");
+        return got.ok ? got.records.length : 0;
+      };
+      const before = await asked();
+      const open = await r.ports.store.list(CLIENT, "alarm",
+        (x) => x.kind === "talk-held");
+      const subject = open.ok ? open.records[0]!.record.subject : "";
+      const said = await marketingAnswerAlarm(r.ports.store, CLIENT,
+        "talk-held", subject, "2026-12-26T10:00:00.000Z",
+        "account-manager", { kind: "action", words: "Ask again." });
+      expect(said).toEqual({ ok: true });
+      await r.make().runClient({ client: CLIENT,
+        period: "2026-12-01-31d" });
+      expect(await asked()).toBeGreaterThan(before);
+    });
 });

@@ -1,6 +1,11 @@
 // The designer seat picks the one change that belongs to the name; code
 // performs it; the craft gate and then the judge must pass it. Anything
 // unclear fails: no lettering, no lockup.
+import { aloneOf } from './strict-answer.mjs';
+import { keptRefused, whyRefused } from './lift-gate.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { atHome } from './talk-home.mjs';
 import { FACES, draw, options } from './lettering-draw.mjs';
 import { letteringFaults } from './lettering-craft.mjs';
 import { ROUNDS } from './logo-rounds.mjs';
@@ -27,10 +32,8 @@ const taskOf = (name, about, offered, notes, symbol) => `The name `
   + 'Reply with JSON only: {"choice":"<id>","why":"..."}'
   + (notes.length ? `\nRefused so far:\n${notes.join('\n')}` : '');
 
-const jsonOf = (text) => {
-  try { return JSON.parse(/\{[\s\S]*\}/.exec(text)[0]); }
-  catch { return null; }
-};
+/** The designer's choice, said alone. */
+export const choiceSaid = (text) => aloneOf(text);
 
 class NoDrawing extends TriesSpent {}
 
@@ -39,8 +42,8 @@ class NoDrawing extends TriesSpent {}
 async function drawing(run) {
   const { name, face, about, symbol, ask, offered, notes } = run;
   while (run.bad < TRIES) {
-    const got = jsonOf(await ask(taskOf(name, about, offered, notes, symbol),
-      { symbol }));
+    const asked = taskOf(name, about, offered, notes, symbol);
+    const got = choiceSaid(await ask(asked, { symbol }));
     const pick = offered.find((o) => o.id === got?.choice);
     if (!pick || String(got.why ?? '').length < 12) {
       notes.push('that was not one of the ids with its reason');
@@ -67,7 +70,7 @@ const ruledDraw = ({ run, next, now, look, save }) => checked(
     await next();
     return now().change.why;
   }, { free: true }), (t) => askerCheck(t,
-    async () => JSON.stringify(await look()), { drawing: now().change }, save));
+    () => look(), { drawing: now().change }, save));
 
 /** A drawing is filed the moment it is made, waiting until a talk takes
  * it: a later run goes on with that drawing and draws nothing. `made` is
@@ -105,6 +108,8 @@ async function judged(run, { judge, talks, save, up, made }) {
   const look = async () => {
     const verdict = await judge({ name, svg: now.made.svg,
       change: now.change, symbol });
+    // no words: asked once more, then held on the talk's row
+    if (verdict?.unread) return { settled: false, words: '' };
     const settled = verdict?.ok === true;
     // the judge's reasons, else its whole reply: never a line of ours
     const why = (verdict?.reasons ?? []).join('; ') || verdict?.said;
@@ -130,14 +135,31 @@ async function judged(run, { judge, talks, save, up, made }) {
   return { talk, now, file };
 }
 
+/** The order's folder above `dir`, where the talk's own door files its
+ * row; `dir` itself where no order lies above. One matter, one row. */
+const orderFolder = (dir) => {
+  for (let at = dir, up = 0; up < 3; up += 1, at = path.dirname(at)) {
+    if (fs.existsSync(path.join(at, 'order.json'))) return at;
+  }
+  return dir;
+};
+
+/** A ruled talk with its drawing on file is carried on by judged(), which
+ * seats the maker: the early look, which seats none, stands aside. */
+const carriesOn = (talks, base, made) => latestTalk(talks, base)?.ruler
+  !== undefined && made?.get(base) !== undefined;
+
 /** The faults where a talk on the drawing still misses a confirmation,
  * asked for that alone; the helper files and removes its row in `dir`.
  * A run with no order folder keeps its rows nowhere. */
-async function stillHeld(base, { talks, save, up, job, dir }) {
+async function stillHeld(base, { talks, save, up, job, dir, made }) {
+  const rowsDir = dir && orderFolder(dir);
   try {
     await unfinished({ talks, save, order: job, matter: base,
-      ...(dir ? { dir } : { on: {} }), channel: 'lettering-judge',
-      rule: up?.rule, have: up?.have });
+      ...(dir ? { dir: rowsDir } : { on: {} }), channel: 'lettering-judge',
+      rule: up?.rule, have: up?.have, lift: up?.lift,
+      material: () => made?.get(base)?.made.svg
+        ?? 'No drawing was made in this run.' });
   } catch (e) {
     if (!e.held) throw e;
     return [e.message];
@@ -155,9 +177,11 @@ export async function letterName({ name, face, about, symbol, ask, judge,
   if (!offered.length) {
     return { ok: false, faults: [`no change fits "${name}" in ${face}`] };
   }
+  if (dir) atHome(talks, { file: path.join(dir, 'held.json'), job });
   const kept = () => stillHeld(`lettering/${face}/${name}`,
-    { talks, save, up, job, dir });
-  const stuck = await kept();
+    { talks, save, up, job, dir, made });
+  const base = `lettering/${face}/${name}`;
+  const stuck = carriesOn(talks, base, made) ? undefined : await kept();
   if (stuck) return { ok: false, faults: stuck };
   const notes = [];
   const run = { name, face, about, symbol, ask, offered, notes, bad: 0 };
@@ -173,8 +197,10 @@ export async function letterName({ name, face, about, symbol, ask, judge,
   const left = await kept();
   if (left) return { ok: false, faults: [...notes, ...left] };
   const open = talkProblems([talk]);
-  if (open.length || (ruledStop(talk) && !ruledMet(talk))) {
-    return { ok: false, faults: [...notes, ...open] };
+  const refused = keptRefused(talk, { dir, job });
+  if (refused || open.length || (ruledStop(talk) && !ruledMet(talk))) {
+    return { ok: false, faults: [...notes, ...open,
+      ...(refused ? [whyRefused(talk.id)] : [])] };
   }
   file.put(now, false);
   const { svg, ...lettering } = now.made;

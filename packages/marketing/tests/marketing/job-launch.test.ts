@@ -62,7 +62,7 @@ const approve = async (w: W, version: number) => {
 };
 const live = (w: W, version: number, ok = true) => marketingFileLiveCheck(
   w.env, agent, { client: C, jobNumber: w.job, domain: "rimal.example",
-    version, at: w.now(), https: ok, dnsPointsAtHost: true,
+    version, at: w.now(), https: ok,
     pages: [{ path: "/", status: ok ? 200 : 404, matchesBuild: ok }],
     passed: ok });
 const WIN = Array.from({ length: 21 }, (_, i) => [String(i + 1),
@@ -239,7 +239,7 @@ describe("what is recorded is checked", () => {
     const w = await world();
     const r = await marketingFileLiveCheck(w.env, agent, { client: C,
       jobNumber: w.job, domain: "rimal.example", version: V1, at: w.now(),
-      https: true, dnsPointsAtHost: true, passed: true,
+      https: true, passed: true,
       pages: [{ path: "/", status: 200, matchesBuild: false }] });
     expect(r).toMatchObject({ ok: false, code: "invalid-record" });
   });

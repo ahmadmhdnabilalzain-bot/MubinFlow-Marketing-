@@ -7,6 +7,7 @@
 // seat called). Every word is a seat's own call: an empty one is asked
 // for three times in all, on record, and nothing is filled in; a call
 // that fails leaves the talk holding, to be taken up again.
+import { mute } from "./own-words";
 import type { MarketingSeen } from "@payroll/engine/marketing";
 import { marketingRuling } from "@payroll/contract/ruling";
 import { MARKETING_SAY_RULING, type MarketingTalkChannel }
@@ -14,7 +15,7 @@ import { MARKETING_SAY_RULING, type MarketingTalkChannel }
 import {
   marketingTalkAgain, marketingTalkAnswer, marketingTalkAsk,
   marketingSaid, marketingTalkConfirm, marketingTalkDue, marketingTalkOpen,
-  marketingTalkUp, marketingTalkWaits, type MarketingTalk,
+  marketingTalkSides, marketingTalkUp, marketingTalkWaits, type MarketingTalk,
   type MarketingTalkHave, type MarketingTalkMove, type MarketingTalkRuling,
 } from "@payroll/engine/marketing";
 
@@ -50,6 +51,9 @@ export type TalkSeats = {
     Promise<string | MarketingTalkRuling>;
   /** What the ruler is shown besides the talk. */
   seen(): MarketingSeen | Promise<MarketingSeen>;
+  /** The manager's raw reply to the take-back question. */
+  takeBack?: ((t: MarketingTalk, question: string) => Promise<unknown>)
+    | undefined;
   /** One side, shown the ruling, confirms having it. */
   have(who: string, t: MarketingTalk): Promise<TalkReceipt>;
 };
@@ -67,7 +71,7 @@ export async function askedOf<T>(t: MarketingTalk, who: string,
   file: File): Promise<{ talk: MarketingTalk; got: T }> {
   const { talk, got } = await marketingTalkAsk(t, who, call,
     (x) => words(x).trim() !== "", at, file);
-  if (got === null) throw new Error(`${who} gave no words of its own`);
+  if (got === null) throw mute(who);
   return { talk, got };
 }
 
@@ -81,9 +85,11 @@ async function up(t: MarketingTalk, seats: TalkSeats, at: () => string,
       return typeof r === "string" ? marketingSaid(r, x.ruler!)
         : { ...r, words: marketingSaid(r.words, x.ruler!) };
     }),
+    ...(seats.takeBack
+      ? { takeBack: marketingRuling(seats.takeBack) } : {}),
     have: seats.have }, at, file);
   if (next.state === "confirmed") return;
-  const who = marketingTalkWaits(next)[0]!;
+  const who = marketingTalkSides(next)[0]!;
   const said = next.turns!.filter((x) => x.by === who).at(-1)?.text;
   throw new Error(`${who} has not confirmed the ruling: ${said}`);
 }
@@ -133,8 +139,12 @@ export async function runTalk(talks: MarketingTalk[], start: TalkStart,
       } else await up(t, seats, at, file);
     } catch (e) {
       const now = talks[i]!;
-      throw new Error(`talk ${now.id} is not confirmed, it waits for ${
-        marketingTalkWaits(now).join(" and ")}: ${(e as Error).message}`);
+      // what was wrong with the asking stays on the error: a silent
+      // seat is no failed try (search-quiet.ts)
+      const { noAnswer, held, account } = e as Record<string, unknown>;
+      throw Object.assign(new Error(`talk ${now.id} is not confirmed, `
+        + `it waits for ${marketingTalkWaits(now).join(" and ")}: ${
+          (e as Error).message}`), { noAnswer, held, account });
     }
   }
   return talks[i]!;

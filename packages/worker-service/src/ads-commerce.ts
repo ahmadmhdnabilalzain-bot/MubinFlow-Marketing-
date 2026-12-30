@@ -8,8 +8,12 @@
 // proofs use a recorded door, 4uo). The plan holds no price of ours:
 // the client's budget is paid to the platforms alone, and the shop's
 // own prices are checked here, never stored.
+import { delayMatter, delayed, delayPassed } from "./delay-lines";
 import { queueClientMessage } from "./client-messages";
 import { changeMark } from "./stops";
+import { CATALOGUES, clearRow, MAX_TRIES, rests, teamRow }
+  from "./ads-commerce-rest";
+export { CATALOGUES, MAX_TRIES };
 import { adsLine } from "./ads-lines";
 import {
   COLL, ORDERS, type AdsOrderRecord, type AdsState,
@@ -19,7 +23,6 @@ import type {
 } from "./ads-ports";
 import type { JobEnv, JobRan } from "./jobs";
 
-export const CATALOGUES = "ads-commerce";
 
 /** What the client hears: plain, both languages, the budget their own. */
 export const catalogueReady = (n: number, out: number, total: number,
@@ -35,7 +38,6 @@ export const CATALOGUE_PLATFORMS: AdsPlatform[] = ["meta", "tiktok",
 /** The share of a platform's approved allowance the catalogue takes, in
  * basis points; the rest stays with the platform's other ads. */
 export const SHARE_BP = 5000;
-export const MAX_TRIES = 3;
 
 export type ShopMoney = { amount: string; currency: string };
 /** What the catalogue needs of a shop product: the shape of the Shopify
@@ -75,7 +77,7 @@ export type CatalogueRecord = { planId: string;
       totalAed: number } }>>;
   left: Left[]; held: Record<string, string>; failures: number;
   /** What stood when it stopped: a change of it tries again. */
-  mark?: string };
+  mark?: string; stoppedAt?: string };
 
 const GOOD = /^\d{1,9}(\.\d{1,3})?$/;
 const priced = (m: ShopMoney | null | undefined): m is ShopMoney =>
@@ -201,6 +203,10 @@ async function commerce(e: JobEnv, d: CommerceDeps, client: string,
     await e.records.put(CATALOGUES, key, rec);
   }
   delete rec.held.error;
+  if (!refused && rec.failures) {
+    await delayPassed(e, client,
+      delayMatter(`ads-commerce:${order}`, plan.id), at);
+  }
   rec.failures = refused ? rec.failures + 1 : 0;
   await told(e, client, order, plan, rec, at);
   return rec;
@@ -217,9 +223,11 @@ async function recordOf(e: JobEnv, key: string,
 async function stop(e: JobEnv, client: string, order: string,
   rec: CatalogueRecord, at: string) {
   rec.mark = await changeMark(e, client);
-  await queueClientMessage(e, { client, key: `ads/${order}/commerce/`
-    + `${rec.planId}/stopped`, kind: "delay", at,
-  ...adsLine("ads-order.held") });
+  rec.stoppedAt = at;
+  await delayed(e, client, {
+    matter: delayMatter(`ads-commerce:${order}`, rec.planId), at,
+    first: adsLine("ads-order.held"),
+    key: `ads/${order}/commerce/${rec.planId}/stopped` });
 }
 
 const jobOf = (order: string, slot: string, state: JobRan["state"]):
@@ -239,11 +247,7 @@ async function one(e: JobEnv, d: CommerceDeps, client: string,
   const plan = approved(await e.records.get<AdsState>(COLL, key));
   if (typeof plan === "string") return jobOf(order, plan, "held");
   const was = await recordOf(e, key, plan);
-  if (was.failures >= MAX_TRIES && await changeMark(e, client)
-    === was.mark) return gaveUp(order, was);
-  if (was.failures >= MAX_TRIES) {
-    await e.records.put(CATALOGUES, key, { ...was, failures: 0 });
-  }
+  if (await rests(e, client, order, was, at)) return gaveUp(order, was);
   let out: CatalogueRecord;
   try { out = await commerce(e, d, client, order, plan, at); }
   catch (x) {
@@ -253,7 +257,11 @@ async function one(e: JobEnv, d: CommerceDeps, client: string,
   }
   if (out.failures >= MAX_TRIES) await stop(e, client, order, out, at);
   await e.records.put(CATALOGUES, key, out);
-  if (out.failures >= MAX_TRIES) return gaveUp(order, out);
+  if (out.failures >= MAX_TRIES) {
+    await teamRow(e, client, order, out);
+    return gaveUp(order, out);
+  }
+  if (out.failures === 0) await clearRow(e, client, order);
   if (out.held.error) {
     return { ...jobOf(order, "error", "retrying"), why: out.held.error };
   }

@@ -3,6 +3,7 @@
 // launch, so nothing is refused here; the count is shown instead).
 import fs from 'node:fs';
 import path from 'node:path';
+import { writeAtomic } from './atomic-write.mjs';
 import { shotUsd, voiceUsd } from './social-genfilm-price.mjs';
 import { MUSIC_MICROS } from './social-genfilm-plan.mjs';
 
@@ -18,7 +19,7 @@ export function countCall(dir, id, what, usd, changed = []) {
   const all = [...paidCalls(dir, id), { what,
     usd: usd === null ? null : Math.round(usd * 1000) / 1000,
     ...(changed.length ? { changed } : {}) }];
-  fs.writeFileSync(file(dir, id), `${JSON.stringify(all, null, 1)}\n`);
+  writeAtomic(file(dir, id), `${JSON.stringify(all, null, 1)}\n`);
 }
 
 /** One call of a paid door of the film, written down before it is made.

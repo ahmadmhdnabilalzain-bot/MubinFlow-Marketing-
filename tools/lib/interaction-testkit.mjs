@@ -69,7 +69,7 @@ export function deps(list, answers = {}, held = false) {
   const calls = [];
   const all = { intent: () => ({ feel: 'measured', do: ['try a frame'] }),
     select: () => selectionOf(list), plan: () => planOf(),
-    review: () => ({ score: 95, adjustments: [] }),
+    review: () => ({ score: 95, adjustments: [], words: 'It holds up.' }),
     adjust: () => planOf(), have: () => ({ confirmed: true,
       words: 'I have it and follow it.' }),
     rule: () => ({ stands: false, words: 'not good enough to build' }),

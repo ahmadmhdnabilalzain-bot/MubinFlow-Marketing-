@@ -31,6 +31,7 @@ import { splitRefused } from './lib/refused.mjs';
 import { misfits, pictureFit } from './lib/picture-fit.mjs';
 import { judgeCd, readBrief, readPiece } from './lib/cd-judge.mjs';
 import { orderAsk } from './lib/order-context.mjs';
+import { paidPlace } from './lib/bought-place.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ['judge:caption', 'judge:carousel'];
@@ -108,6 +109,7 @@ async function once(a, i, seat, claudeAsk) {
 
 export async function main(argv) {
   const a = parseArgs(argv);
+  paidPlace(a.out);
   const rel = (p) => path.relative(root, path.resolve(p))
     .split(path.sep).join('/');
   const pictures = [...new Set([

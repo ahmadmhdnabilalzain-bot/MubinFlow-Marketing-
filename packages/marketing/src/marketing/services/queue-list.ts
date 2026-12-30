@@ -27,12 +27,14 @@ import {
 } from "./queue-types";
 import { marketingAttentionShown } from "./toolhost-review";
 import {
-  marketingRegulatedOf, marketingSilenceNote, marketingSilenceSettingOf,
+  marketingHeldFilmNote, marketingRegulatedOf, marketingSilenceNote,
+  marketingSilenceSettingOf,
 } from "./queue-silence";
 import {
   marketingActionEntry, marketingDocumentEntry, marketingTaskEntry,
   type MarketingQueueEntry,
 } from "./queue-view";
+import { marketingKeptAll } from "./talks-read";
 
 type Reads = Pick<MarketingStoreOps, "get" | "list">;
 type Seat = { kind: "client" | "operator" | null; owner: boolean };
@@ -153,15 +155,19 @@ async function actionEntries(r: Reads, client: string, seat: Seat,
         g.facts.items.get(a.id)!.flags },
       ...(item.facts.attentionHold === true ? { attention:
         await marketingAttentionShown(r, client, a.item) } : {}),
-      silence: marketingSilenceNote(a, { ...sil,
-        persons: ans.persons ?? [] }) }));
+      silence: marketingHeldFilmNote(item.facts.attentionHold === true)
+        ?? marketingSilenceNote(a, { ...sil,
+          persons: ans.persons ?? [] }) }));
   }));
 }
 
 async function taskEntries(r: Reads, client: string, seat: Seat) {
-  const t = await r.list(client, "task", (x) => x.state === "blocked");
-  return t.ok ? t.records.map((x) => marketingTaskEntry(client, x.record,
-    seat.kind === "operator")) : [];
+  const t = await marketingKeptAll(r, client, "task",
+    (x) => x.state === "blocked");
+  // a queue without them would read as nothing blocked
+  if (t.is === "unread") throw new Error(t.why);
+  return t.records.map((x) => marketingTaskEntry(client, x.record,
+    seat.kind === "operator"));
 }
 
 /** Everything that waits in one client's queue, for one seat. */

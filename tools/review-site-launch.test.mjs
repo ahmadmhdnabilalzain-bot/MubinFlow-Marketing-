@@ -41,13 +41,28 @@ test('the watch reads the live form when a newer build has none', async () => {
 });
 
 test('an approval never binds a build finished after it', () => {
-  const { dir, file } = orderIn({ signed: ['website-build'],
+  // the order has its number: the row that asks the client again
+  // holds the order it names
+  const { dir, file } = orderIn({ orderId: 'J-1',
+    signed: ['website-build'],
     records: [record('2030-01-02T10:00:00+04:00')] });
   takeClientActs(file, { approval: { approvedBy: { name: 'N' },
     at: '2030-01-01T10:00:00+04:00', version: 1 } });
   const { approved } = JSON.parse(fs.readFileSync(file, 'utf8'));
   assert.strictEqual(approved.stamp, undefined);
   assert.strictEqual(approved.fingerprint, undefined);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test('the row that asks again names the job its caller knows', () => {
+  const stale = () => orderIn({ signed: ['website-build'],
+    records: [record('t2')], approved: { version: 1, at: 't1' } });
+  const { dir, file } = stale();
+  takeClientActs(file, {}, 'C-0001-J001');
+  const rows = JSON.parse(fs.readFileSync(file, 'utf8')).approvals;
+  assert.deepStrictEqual(rows.map((r) => r.order), ['C-0001-J001']);
+  // with no job anywhere it says so aloud: no row for nobody
+  assert.throws(() => takeClientActs(stale().file, {}), /names its job/);
   fs.rmSync(dir, { recursive: true, force: true });
 });
 

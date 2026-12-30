@@ -122,5 +122,10 @@ export function marketingMemoryIdentity(
       return marketingOk({ signer: structuredClone(x.signer) });
     },
   };
-  return { port: marketingGuard(port, "not-signed-in"), test };
+  // asked who is signed in, a store that fails says so: it never says
+  // that the person is signed out
+  const { current } = marketingGuard({ current: port.current },
+    "unreadable");
+  return { port: { ...marketingGuard(port, "not-signed-in"), current },
+    test };
 }

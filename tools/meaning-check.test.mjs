@@ -19,7 +19,8 @@ import { assertWhole, batchesOf, sectionsOf } from
 import { isRuleRead, ruleAnswer } from './lib/rule-read-standin.mjs';
 import { wordCheckFiles } from './lib/word-check-scan.mjs';
 import { wordNotes } from './lib/word-notes.mjs';
-import { ruleSeat } from './lib/had-testkit.mjs';
+import { ruleSeat, ruleFolder }
+  from './lib/had-testkit.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const HARMLESS = 'Live music where people live; watch it live.';
@@ -44,7 +45,8 @@ test('live in a harmless sense stands in every service', async () => {
   for (const service of SERVICES) {
     const notes = wordNotes(HARMLESS, [service]);
     assert.ok(notes.length >= 1, `${service}: the word is noted`);
-    const out = await mendRules({ draft: HARMLESS, services: [service],
+    const out = await mendRules({ ...ruleFolder(),
+      draft: HARMLESS, services: [service],
       notes, ask: async (r) => opus(ruleAnswer(r.task)),
       write: async () => assert.fail('nothing to mend') });
     assert.equal(out.record.status, 'clear', service);
@@ -57,7 +59,7 @@ test('live in a harmless sense stands in every service', async () => {
 });
 
 test('live as a readiness mark is returned, mended, read again', async () => {
-  const out = await mendRules({ draft: BADGE, sections: sec,
+  const out = await mendRules({ ...ruleFolder(), draft: BADGE, sections: sec,
     notes: wordNotes(BADGE, ['website']), ask: finder(), write: mend });
   assert.equal(out.record.status, 'clear');
   assert.equal(out.record.history[0].findings[0].line, 1);
@@ -66,7 +68,8 @@ test('live as a readiness mark is returned, mended, read again', async () => {
 });
 
 test('set aside only by the reader, with its reason on record', async () => {
-  const out = await mendRules({ draft: BADGE, sections: sec, notes: [],
+  const out = await mendRules({ ...ruleFolder(),
+    draft: BADGE, sections: sec, notes: [],
     ask: finder({ setAside: { reason: 'the piece is only the mark' } }),
     write: async () => assert.fail('set aside, not mended') });
   assert.equal(out.record.status, 'set-aside');
@@ -83,6 +86,7 @@ test('a finding still open blocks the piece in the loop', async () => {
   const talk = (c) => c.system.startsWith('Talk.')
     ? opus(ruleSeat(c, 'The mark is dropped.')) : fake(c);
   const ports = { config: config(false), sections: () => sec,
+    folder: { dir: ruleFolder().rows },
     model: async (c) => isRuleRead(c) ? finder()(c) : talk(c) };
   await assert.rejects(generate(job(), ports), (e) => {
     assert.ok(e instanceof PieceBlocked);
@@ -97,7 +101,7 @@ test('a finding still open blocks the piece in the loop', async () => {
 });
 
 test('a note the reader upholds is never dropped', async () => {
-  const out = await mendRules({ draft: HARMLESS, sections: sec,
+  const out = await mendRules({ ...ruleFolder(), draft: HARMLESS, sections: sec,
     notes: [{ word: 'live' }], write: mend,
     ask: async (r) => opus(r.system.startsWith('Talk.')
       ? ruleSeat(r, 'The draft is held.') : JSON.stringify({ findings: [],

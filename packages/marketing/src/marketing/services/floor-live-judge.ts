@@ -7,6 +7,7 @@
 // reference that cannot be judged on an aspect (no recording held, no
 // figures) is named a gap, and a gap fails the verdict; the evidence's
 // own "absent, with a reason" is the only excuse.
+import { aloneOf } from "../../../../../tools/lib/strict-answer.mjs";
 import {
   MARKETING_LIVE_ASPECTS, marketingAspectsOf,
   type MarketingLiveAspect, type MarketingVisualEvidence,
@@ -58,10 +59,11 @@ const ASK: Record<string, string> = {
 
 const ok = (v: unknown): v is number => typeof v === "number" && v >= 0
   && v <= 10;
-function parse(answer: string, letters: string[], a: string) {
-  const m = /\{[\s\S]*\}/.exec(answer);
-  if (!m) throw new Error("live judge: the answer had no scores");
-  const j = JSON.parse(m[0]) as Record<string, Record<string, unknown>>;
+export function marketingLiveParse(answer: string, letters: string[],
+  a: string) {
+  const got = aloneOf(answer);
+  if (!got) throw new Error("live judge: the answer had no scores");
+  const j = got as Record<string, Record<string, unknown>>;
   for (const l of letters) {
     if (!ok(j[l]?.[a])) throw new Error(`live judge: ${l}.${a} is missing `
       + "or not 0 to 10");
@@ -86,11 +88,11 @@ async function askBatch(d: MarketingLiveDeps, a: MarketingLiveAspect,
   const r = await d.judge({ task, files });
   let at: { text: string; costUsd: number; model: string } = r;
   let j: Record<string, Record<string, number>>;
-  try { j = parse(r.text, letters, a); } catch (e) {
+  try { j = marketingLiveParse(r.text, letters, a); } catch (e) {
     at = await d.judge({ files, task: `${task}\n\nYour last answer broke `
       + `the shape asked for: ${String((e as Error).message)
 }\nAnswer again with the whole JSON object only.` });
-    j = parse(at.text, letters, a);
+    j = marketingLiveParse(at.text, letters, a);
   }
   return { cost: r.costUsd + (at === r ? 0 : at.costUsd), model: at.model,
     scores: new Map(order.map((c, k) => [c.who,

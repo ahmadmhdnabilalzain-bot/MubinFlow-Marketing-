@@ -18,6 +18,9 @@ import { AppHome, ServiceNames }
   from "../../../components/client/app-home-line";
 import { orderServices, truthOf } from "../../../server/data/order-truth";
 import { Received } from "../../../components/signup/received";
+import { DownloadButton }
+  from "../../../components/client/download-button";
+import { orderDownload } from "../../../server/order-download";
 import { StepWords } from "../../../components/client/step-words";
 import { paymentsOn } from "../../../server/flags";
 import { appLine } from "../../../lib/app-lines";
@@ -64,6 +67,10 @@ export default async function Orders() {
   const name = (x: string) => n.has(x as never) ? n(x as never) : x;
   const titles = new Map(await Promise.all(orders.map(async (o) =>
     [o.id, await orderServices(seat.client, o.id)] as const)));
+  // files that cannot be read offer no button; the orders still show
+  const files = new Map(await Promise.all(orders.map(async (o) =>
+    [o.id, await orderDownload(seat, seat.client, o.id, o.job)
+      .catch(() => null)] as const)));
   return <div className="app-rise">
     <h1 className="app-t-h1">{t(pay ? "title" : "titleFree")}</h1>
     <p className="app-t-lead mt-2 max-w-prose">
@@ -144,6 +151,8 @@ export default async function Orders() {
               {locale === "ar" ? appLine("app-orders", "study", "ar")
                 : "Your page study"}
             </Link></Button> : null}
+          {files.get(o.id)
+            ? <DownloadButton href={files.get(o.id)!} /> : null}
           {o.job ? <Button asChild variant="secondary"
             className="mt-auto w-full sm:w-auto sm:self-start">
             <Link href={`/client/job/${o.job}`}>{a("openJob")}

@@ -2,6 +2,8 @@
 // not decide it, so it confirms the decision, or says what is still open
 // and is answered again; the third round goes to the manager above both.
 // Matters nobody raised, or decided by their own seat, open no talk.
+import { marketingApart } from "@payroll/marketing/marketing";
+import { marketingRuling } from "@payroll/contract/ruling";
 import {
   marketingKeyedId, marketingTeamTalkId, marketingTeamTalkOpen,
   marketingTeamTalkRun,
@@ -27,9 +29,9 @@ export async function openTeamTalk(d: DecideDeps, key: string,
       || "no reason recorded"}` });
   if (!ok) throw new Error(`the talk on ${key} could not be kept`);
   if (words !== undefined) return;
-  const t = await d.store.get(m.client, "consult",
-    marketingTeamTalkId(m.client, key, m.at));
-  if (t.ok) await tell(d, m.client, t.record, [decider]);
+  // the talk was just kept: telling needs its id and nothing read back
+  await tell(d, m.client,
+    { id: marketingTeamTalkId(m.client, key, m.at) }, [decider]);
 }
 
 const CONFIRM = "A senior seat has decided a matter of yours. Say whether "
@@ -59,7 +61,7 @@ const TOLD = "team-told";
 /** The host's notice to the team, once for each talk and seat waited
  * for; not sent, it is asked again at the next turn. The client is told
  * nothing. */
-async function tell(d: DecideDeps, client: string, t: Talk,
+async function tell(d: DecideDeps, client: string, t: Pick<Talk, "id">,
   waits: string[]): Promise<void> {
   const key = `talk/${t.id}/${waits.join("+")}`;
   if (await d.records.get(TOLD, key)) return;
@@ -78,6 +80,7 @@ function seats(d: DecideDeps, client: string, ask: Ask,
     (await ask({ seat, system, task: turns(t),
       actions: ["client-comms"] })).text;
   return {
+    takeBack: marketingRuling((t, question) => say(t.ruler!, question, t)),
     async decide(t, seat) {
       const found = byTalk.get(t.id);
       const rules = t.ruler !== undefined;
@@ -125,14 +128,13 @@ export async function runTeamTalks(d: DecideDeps, queue: Matter[]):
   const byTalk = new Map(queue.map((q) => [marketingTeamTalkId(
     q.value.client, q.key, q.value.at), q]));
   for (const client of new Set(queue.map((q) => q.value.client))) {
-    try {
+    await marketingApart({ store: d.store, now: () => d.at,
+      holder: client }, client, { kind: "talks", id: client }, async () => {
       const ask = await d.seat(client);
       if (ask) {
         await marketingTeamTalkRun(d.store, client,
           seats(d, client, ask, byTalk), d.at);
       }
-    } catch (x) {
-      console.error(`talks not moved: ${client}: ${String(x)}`);
-    }
+    });
   }
 }

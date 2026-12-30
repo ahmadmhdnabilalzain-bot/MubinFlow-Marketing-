@@ -1,0 +1,113 @@
+{
+ "note": [
+  "Catches around a seat ask that do not rethrow silence, by file:",
+  "how many, and why it may stay (tools/seat-catch.test.mjs). \"open\": the",
+  "mark is still lost there. A new one fails until it rethrows or is listed."
+ ],
+ "files": {
+  "packages/ai-visibility/src/port.ts": [
+   1,
+   "an outside answer engine, not one of our seats"
+  ],
+  "packages/arabic-gate/src/judge.ts": [
+   1,
+   "thrown after its tries as SeatDown, the error kept as cause"
+  ],
+  "packages/edit-remote/src/gateway.ts": [
+   1,
+   "storage, no seat is asked"
+  ],
+  "packages/intake-reader/src/session.ts": [
+   1,
+   "a client chat turn: the client is told, no step counts a try"
+  ],
+  "packages/marketing/src/marketing/services/floor-guide.ts": [
+   1,
+   "open: a guide note to the budget; the mark is lost here"
+  ],
+  "packages/marketing/src/marketing/services/talks-wake.ts": [
+   1,
+   "the wake of a filed talk: it is asked again at its next time"
+  ],
+  "packages/marketing/src/marketing/services/toolhost-film.ts": [
+   1,
+   "a media render, no seat is asked"
+  ],
+  "packages/runner/src/runner.ts": [
+   1,
+   "open: the document session, mended by the second read worker"
+  ],
+  "packages/runner/src/sorter.ts": [
+   1,
+   "open: the client chat sorter returns a code; the mark is lost"
+  ],
+  "packages/viewer-av/src/schema-call.ts": [
+   1,
+   "open: the viewer returns why; the mark is lost here"
+  ],
+  "packages/web-capture/src/extra-steps.ts": [
+   1,
+   "capture script note, no order step counts it"
+  ],
+  "packages/worker-service/src/social-script.ts": [
+   1,
+   "a client message, no seat is asked"
+  ],
+  "tools/clean-pool-sheets.mjs": [
+   1,
+   "storage, no seat is asked"
+  ],
+  "tools/lib/build-talk.mjs": [
+   1,
+   "a talk seat: no words is an unanswered ask, held on the clock"
+  ],
+  "tools/lib/chat-answered.mjs": [
+   1,
+   "a talk seat: no words is an unanswered ask, held on the clock"
+  ],
+  "tools/lib/make-read.mjs": [
+   1,
+   "queueing client questions after the read: never a failed step"
+  ],
+  "tools/lib/open-talk.mjs": [
+   1,
+   "parsing an answer that came, no seat is asked"
+  ],
+  "tools/lib/opening-receipt.mjs": [
+   1,
+   "the held row is filed with the silent mark, on the clock"
+  ],
+  "tools/lib/opening-talk.mjs": [
+   1,
+   "a talk seat: silence is noted on the talk and held on the clock"
+  ],
+  "tools/lib/page-met-wait.mjs": [
+   1,
+   "held: the reviewer has not answered, the clock asks again"
+  ],
+  "tools/lib/picture-judge.mjs": [
+   1,
+   "an unanswered ask: the clock asks it again"
+  ],
+  "tools/lib/preview-preflight.mjs": [
+   1,
+   "reads the judging hold, no seat is asked"
+  ],
+  "tools/lib/talk-ask.mjs": [
+   1,
+   "the talk counts an unanswered ask and holds it on the clock"
+  ],
+  "tools/prompt-pair-scenario.mjs": [
+   1,
+   "a scenario script run by hand"
+  ],
+  "tools/social-people-live.mjs": [
+   1,
+   "a live script run by hand"
+  ],
+  "tools/visual-flow.mjs": [
+   1,
+   "reads the order hold before a command, no seat is asked"
+  ]
+ }
+}

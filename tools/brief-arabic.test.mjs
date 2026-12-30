@@ -12,10 +12,11 @@ import {
   BRIEF_ARABIC_SEAT, BRIEF_ARABIC_STATUS, arabicDraftProblems,
   briefArabic, currentArabic, linesOfBody,
 } from './lib/brief-arabic.mjs';
-import { briefTalkProblems, briefWriter }
+import { briefTalkProblems, briefWriter, confirmBrief }
   from './lib/brief-arabic-talk.mjs';
 import { clientCommand } from './lib/client-flow-commands.mjs';
-import { toTalk } from './lib/had-testkit.mjs';
+import { had, ruled, toTalk } from './lib/had-testkit.mjs';
+import { atHome } from './lib/talk-home.mjs';
 
 const REAL = new URL('../jobs/fixtures/site-order-awaiting-brief/',
   import.meta.url)
@@ -115,16 +116,28 @@ test('the command is in the flow and files the draft', async () => {
 });
 
 test('4ta talks: a lost reading keeps the draft; a writer never content'
-  + ' goes to the seat above', async () => {
+  + ' goes to the seat above', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
   const f = copyOrder();
   let order = JSON.parse(fs.readFileSync(f, 'utf8'));
   const lines = ['Scope: MubinFlow - Marketing is live', 'Next step'];
   const calls = [];
   let down = true;
+  let takes = 0;
   const seat = async ({ seat: who, system, task }) => {
     calls.push(who);
     if (who === BRIEF_ARABIC_SEAT && task.startsWith('[')) {
-      return ask([])({ seat: who, task });
+      const got = await ask([])({ seat: who, task });
+      // only on the ruling is a new text written
+      takes += 1;
+      // each round brings a new text: the same one twice would hold
+      return { text: got.text.replaceAll(MARK,
+        system.includes('The ruling, which you follow') ? `${MARK}${MARK}`
+          : `${MARK}${'ا'.repeat(takes)} `) };
+    }
+    if (task.includes(`${MARK}${MARK}`)) {
+      return { text:
+        '{"settled":true,"putRight":true,"words":"I take it."}' };
     }
     if (who === briefWriter() && task.startsWith('[')) {
       if (down) throw new Error('the writer run failed');
@@ -137,11 +150,16 @@ test('4ta talks: a lost reading keeps the draft; a writer never content'
       'Say the next step as an offer.') };
   };
   const deps = { ask: seat, keep: (o) => { order = o; } };
-  await assert.rejects(briefArabic(order, lines, 1, deps), /run failed/);
+  // a reading that throws is no answer: asked again, then held
+  await assert.rejects(briefArabic(order, lines, 1, deps),
+    /gave no answer/);
+  assert.equal(calls.filter((c) => c === briefWriter()).length, 3);
   assert.match(briefTalkProblems(order)[0], /not confirmed/);
   assert.equal(currentArabic(order, lines), null);
   down = false;
   calls.length = 0;
+  // the clock asks again at 10 minutes
+  t.mock.timers.tick(11 * 60_000);
   const r = await briefArabic(order, lines, 1, deps);
   assert.equal(calls[0], briefWriter(), 'the draft is not bought again');
   const [talk] = r.order.talks;
@@ -150,4 +168,48 @@ test('4ta talks: a lost reading keeps the draft; a writer never content'
   assert.ok(talk.turns.some((t) => t.kind === 'ruling'));
   assert.equal(r.order.briefArabicDraft, undefined);
   assert.ok(currentArabic(r.order, lines));
+});
+
+test('after a no: the maker gets the refused text; writer checks', async () => {
+  const bad = `${MARK}refused line`;
+  const fresh = `${MARK}changed line`;
+  const notes = [];
+  const checks = [];
+  const run = (takes) => {
+    // filed in a job, as the order's road does: a held talk tells there
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'brief-job-'));
+    const kept = { talks: atHome([], { dir, job: 'INT-brief' }), open: [] };
+    const ar = [bad];
+    let last = bad;
+    const ask = async ({ system = '', task }) => {
+      const t = `${system}${task}`;
+      if (/"confirmed"|--- the ruling ---/.test(t)) return { text: had('OK.') };
+      if (/"stands"/.test(t)) {
+        return { text: ruled('Say the offer only.', false) };
+      }
+      if (t.includes(fresh)) {
+        checks.push(task);
+        return { text: JSON.stringify({ settled: takes, putRight: takes,
+          words: 'Read it.' }) };
+      }
+      return { text: JSON.stringify({ settled: false, words: 'Not meant.',
+        open: [{ id: 'line-1', why: 'says another thing' }] }) };
+    };
+    const translate = async (some, note) => {
+      notes.push(note);
+      // a new text each round; the last is what the ruling is on
+      last = `${bad} ${'ا'.repeat(notes.length)}`;
+      return { ar: [note.includes('Say the offer only.') ? fresh : last] };
+    };
+    return { kept, ar, done: confirmBrief({ id: 'x', lines: ['Offer'], ar,
+      kept, ask, translate, save: () => {}, seat: BRIEF_ARABIC_SEAT }) };
+  };
+  const yes = run(true);
+  assert.deepEqual(await yes.done, [fresh]);
+  const told = notes.at(-1);
+  assert.ok(told.includes('Say the offer only.'), 'the ruling, whole');
+  assert.ok(told.includes(`The refused text: ["${bad}`), 'refused text');
+  assert.equal(checks.length, 1, 'the writer checks the changed text');
+  const no = run(false);
+  await assert.rejects(no.done, /brief-arabic:/);
 });

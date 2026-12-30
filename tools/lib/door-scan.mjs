@@ -16,7 +16,7 @@ const RAW_FETCH = /(?<![.\w])fetch\(/;
 const DOOR = /gated(Fetch|Http)\b/;
 const CARRIES = /withKnowledge\(|knowledgeSystem\(|\bk\.text\b|\.\.\.k\b/;
 const CMD = /(?<![.\w])gatedCommand\(/;
-const SPAWN = /(?<![.\w])spawnClaude\(/;
+const SPAWN = /(?<![.\w])(spawnClaude|runClaude)\(/;
 
 /** Stand-ins that make no model call (and why). */
 export const NOT_CALLS = {
@@ -27,6 +27,7 @@ export const NOT_CALLS = {
   "tools/lib/prompt-pair-testkit.mjs": "scripted answers for tests",
   "tools/lib/usage.mjs": "the gateway itself",
   "tools/lib/claude-spawn.mjs": "starts the process; callers carry",
+  "tools/lib/claude-run.mjs": "runs the process; callers carry",
 };
 
 /** Door callers that send no task text to retrieve from (and why). */

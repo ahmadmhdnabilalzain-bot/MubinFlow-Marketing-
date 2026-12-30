@@ -1,3 +1,6 @@
+import { delayed, delayMatter, queuedMessages }
+  from "@payroll/marketing-worker-service";
+import { pgRecords } from "../src/kv";
 import { describe, expect, it } from "vitest";
 import { marketingFixture } from "@payroll/marketing/marketing";
 import { workRound } from "@payroll/marketing-queue";
@@ -83,6 +86,14 @@ describe("a walk on the built host", () => {
       const period = await setUp(h);
       await priced(h);
       await h.openClient(C, OWNER);
+      // the client was told of a stop: a walk that runs says it moves again
+      const told = pgRecords(h.db, h.time.iso);
+      await delayed({ host: serviceHost(h), records: told } as never, C, {
+        matter: delayMatter("stopped-scope", ""), at: h.time.iso(),
+        team: true });
+      const moving = async () => (await queuedMessages(told, C))
+        .filter((m) => /moving again/.test(m.en)).length;
+      expect(await moving()).toBe(0);
       const stop = new AbortController();
       const loop = (async () => {
         while (!stop.signal.aborted) {
@@ -102,6 +113,7 @@ describe("a walk on the built host", () => {
       expect((units.rows[0]!.payload as any).run.client).toBe(C);
       expect(seen[0]).not.toContain("the tool host failed");
       expect(w.ok).toBe(true);
+      expect(await moving()).toBe(1);
       await h.close();
     }, 60_000);
 });

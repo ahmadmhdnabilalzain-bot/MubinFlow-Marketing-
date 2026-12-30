@@ -1,5 +1,6 @@
 // The doors every part of the social order's seams goes through: the
 // metered model call under the order's job, the kept files and the brief.
+import { keptJson } from './needed-file.mjs';
 import { withScreens } from './social-layout-screens.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -11,6 +12,7 @@ import { byPieceAgents } from './action-steps.mjs';
 import { carryRetrieved } from './plan-trace-seams.mjs';
 import { defaultBrand } from './social-design-spec.mjs';
 import { socialMemory } from './social-order-memory.mjs';
+import { noTry } from './kept-try.mjs';
 import { inTerms } from './social-order-terms.mjs';
 import { signedWriter } from './social-writer-seat.mjs';
 import { keepsForm } from './social-month-forms.mjs';
@@ -24,8 +26,15 @@ import { orderTalks } from './talk-seat.mjs';
 export function contextDoors(k) {
   const {
     base, job, jobsRoot, catalogue, brandOf, hashtags, memory, filesGiven,
-    designer, given, plainBrief, talkSeat
+    designer, given, talkSeat
   } = k;
+  // a brief that cannot be read is said as that, never a bare fault
+  const plainBrief = async (c, o) => {
+    try { return await k.plainBrief(c, o); } catch (e) {
+      throw new Error(`unreadable: the client brief of order ${o} cannot `
+        + `be read (${e.message})`, { cause: e });
+    }
+  };
   const agents = keepsForm(signedWriter(byPieceAgents(inTerms(
     carryRetrieved(given)))));
   const jobOf = typeof job === 'function' ? job : () => job;
@@ -57,8 +66,13 @@ export function contextDoors(k) {
     fs.appendFileSync(path.join(dir(c, o), 'buyer-readings.jsonl'),
       `${JSON.stringify(v)}\n`);
   };
-  const written = (c, o, id) => JSON.parse(fs.readFileSync(
-    sidecar(c, o, id), 'utf8'));
+  // a piece's record that cannot be read is one row, never a raw fault
+  const written = (c, o, id) => {
+    const got = keptJson(sidecar(c, o, id), 'kept piece record',
+      { dir: dir(c, o), job: jobOf(o) });
+    if (got === null) throw new Error(`no piece ${id} is kept`);
+    return got;
+  };
   // client memory (rules 4vc, 4vy): the agents read the history
   const mem = socialMemory({ on: memory, base, dir, written });
   const remembered = mem.briefWith(plainBrief);
@@ -71,12 +85,15 @@ export function contextDoors(k) {
   const langsOf = async (c, o) => languagesOf(await briefOf(c, o));
   // every answer of the writer passes this: the order's languages only
   const gated = async (c, o, w) => gateCopy(w, await langsOf(c, o));
-  const lay = designer && layoutStep({ designer, door, briefOf, brandFor });
+  // the writer's kept words are not used up by a silent designer
+  const lay = designer && layoutStep({ designer, door, briefOf, brandFor,
+    silent: (c, o) => noTry(path.join(jobDir(jobsRoot, jobOf(o)),
+      'words')) });
   const tagged = makeTagged({ hashtags, agents, door, briefOf,
     catalogue });
   // the order's talks between our agents, kept with its work, and the
   // seat each side of one is asked by
-  const talksOf = (c, o) => orderTalks(base, c, o);
+  const talksOf = (c, o) => orderTalks(base, c, o, jobOf(o));
   const talkSay = (c, o) => (role, step, task, channel) => {
     if (!talkSeat) throw new Error('this order has no seat for its talks');
     return door(`social-talk-${step}`, role, c, o,

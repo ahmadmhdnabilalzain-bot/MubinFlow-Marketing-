@@ -1,6 +1,7 @@
 // The client's message centre on the host: one thread read from the
 // records the flow keeps, the replies the client may make, and the
 // delivered zip. The seat's own client only; the Identity port decides.
+import { jobHeld } from "../made-work";
 import { createHash } from "node:crypto";
 import { marketingChatKey, type MarketingClientMessage }
   from "@payroll/contract";
@@ -10,6 +11,10 @@ import {
 } from "@payroll/marketing/marketing";
 import { sayNow } from "../chat-desk-post";
 import { answerQuestion } from "../open-question";
+import {
+  askedOfOrders, askOfOrder, elsewhereToAsk, openingService,
+  replyToOrder,
+} from "./order-chat";
 import type { HostKit } from "../kit";
 import type { Seat } from "../seat";
 import { buildThread, unreadOf, withAsides, type ThreadEntry, type ThreadInput }
@@ -21,7 +26,7 @@ import {
   from "../social-view";
 import { releaseFacts, releaseTool } from "../release-load";
 import { orderOfJob } from "./mine-concepts";
-import { readZip } from "../zip-store";
+import { readZip } from "@payroll/marketing-worker-service/zip-store";
 import { releaseGate } from "../build-gate";
 import { no, seatFor, yes, type Result } from "./common";
 
@@ -31,11 +36,15 @@ type To = { kind: "user"; userId: string;
 type Mark = { to: To; id: string };
 export type ReplyTarget = { chat: "intake"; job: null }
   | { chat: "adjust"; job: string }
+  /** A paid order with no other chat open: the job is the order. */
+  | { chat: "order"; job: string;
+    // every open order
+    jobs: string[] }
   /** The page that reads a paid order back waits for the client. */
   | { chat: "readback"; job: string };
 export type Thread = { entries: ThreadEntry[]; unread: number;
   reply: ReplyTarget | null; intake: { status: string; ready: boolean;
-    notice: string | null } | null };
+    notice: string | null; list: string | null } | null };
 
 /** The person's own inbox address, and the owner's, where the live
  * check puts its notices (the same person for an owner). */
@@ -53,7 +62,7 @@ Promise<{ own: To; all: To[] }> {
 
 /** One inbox item for each message, made once (the key repeats), so a
  * message is unread until the client opens the thread. */
-type Said = Pick<MarketingClientMessage, "id" | "jobNumber" | "reason"
+export type Said = Pick<MarketingClientMessage, "id" | "jobNumber" | "reason"
   | "text" | "delivery" | "at" | "direction"> & { link?: string };
 
 async function messagesOf(k: HostKit, client: string, to: To,
@@ -113,6 +122,10 @@ async function gather(k: HostKit, seat: Seat, client: string,
     s.get(client, "intake-chat", marketingChatKey(client, service)),
     s.list(client, "job", (j) => j.kind === "website"),
     s.list(client, "client-message"), s.list(client, "job-delivery")]);
+  // an unreadable chat is not an empty thread: the page says it failed
+  if (!chat.ok && chat.code !== "not-found") {
+    throw new Error(`the chat could not be read: ${chat.message}`);
+  }
   const numbers = jobs.ok ? jobs.records.map((j) => j.record.number) : [];
   const adjust: ThreadInput["adjust"] = [];
   // the adjustment chat belongs to the website's jobs (LEDGER 4lo)
@@ -128,7 +141,10 @@ async function gather(k: HostKit, seat: Seat, client: string,
     ...(x.key.endsWith("/delivery") ? { delivery: `${x.key.split("/")[1]
       }/v1` } : {}) }));
   const m = await messagesOf(k, client, a.own, [...(msgs.ok
-    ? msgs.records.map((x) => x.record) : []), ...svc]);
+    // our own forwarded copy is not the client's
+    ? msgs.records.map((x) => x.record)
+      .filter((x) => x.reason !== "support-forward") : []), ...svc,
+  ...await askedOfOrders(k, client)]);
   const n = await noticesOf(k, client, a.all, numbers);
   const input: ThreadInput = { intake: chat.ok ? { status:
     chat.record.status, turns: chat.record.turns } : null, adjust,
@@ -160,10 +176,28 @@ export async function threadOf(seat: Seat, client: string,
   const reply: ReplyTarget | null = g.chat?.status === "open"
     ? { chat: "intake", job: null }
     : page ? { chat: "readback", job: page }
-      : job ? { chat: "adjust", job } : null;
+      : job ? { chat: "adjust", job }
+        : await replyToOrder(s.value, seat, client, service);
   return yes({ entries, unread: unreadOf(entries), reply,
     intake: g.chat ? { status: g.chat.status, ready: g.chat.ready,
-      notice: g.chat.notice ?? null } : null });
+      notice: g.chat.notice ?? null,
+      list: g.chat.deliverables?.sha256 ?? null } : null });
+}
+
+export async function openingChat(seat: Seat, client: string):
+Promise<string> {
+  const s = await seatFor(seat, client, OWN);
+  if (!s.ok) return "website";
+  const t = await threadOf(seat, client);
+  return openingService(s.value, seat, client,
+    t.ok && t.value.reply !== null);
+}
+
+/** Another order to write about. */
+export async function elsewhereChat(seat: Seat, client: string,
+  not: string) {
+  const s = await seatFor(seat, client, OWN);
+  return s.ok ? elsewhereToAsk(s.value, seat, client, not) : null;
 }
 
 /** The client has opened the thread: its notices and messages are read. */
@@ -206,9 +240,11 @@ export async function threadSay(seat: Seat, client: string,
   const t = await threadOf(seat, client, service);
   if (!t.ok) return t;
   const r = t.value.reply;
-  if (!r || r.chat !== to.chat || (r.chat !== "intake"
+  if (!r || r.chat !== to.chat || (r.chat === "order"
+    ? !r.jobs.includes(to.job ?? "") : r.chat !== "intake"
     && r.job !== to.job)) return no("not-open", NOT_HERE);
   if (r.chat === "readback") return confirmPage(seat, client, text);
+  if (r.chat === "order") return askOfOrder(seat, client, to.job!, text);
   const d = await sayNow({ ...seat, client }, r.chat === "intake"
     ? service : `adjust:${r.job}`, text);
   return d.ok ? yes(true) : no(d.code ?? "refused",
@@ -230,6 +266,9 @@ export async function zipOf(seat: Seat, client: string, job: string,
   version: number): Promise<Result<{ name: string; bytes: Uint8Array }>> {
   const s = await seatFor(seat, client, OWN);
   if (!s.ok) return s;
+  if (await jobHeld(seat, s.value.ports.store, client, job)) {
+    return no("not-found", "there is no such download");
+  }
   const d = await s.value.ports.store.get(client, "job-delivery",
     `${job}/v${version}`);
   const mine = d.ok ? { name: d.record.name, ref: d.record.stored,

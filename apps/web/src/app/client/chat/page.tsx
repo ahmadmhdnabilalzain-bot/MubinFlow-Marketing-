@@ -16,9 +16,11 @@ import { JobScene } from "../../../components/client/job-scene";
 import { sceneCard } from "../../../server/data/mine-scene";
 import { withBase } from "../../../lib/base-path";
 import { pageTitle } from "../../../lib/page-title";
-import { markThreadRead, threadOf } from "../../../server/data/mine-thread";
+import {
+  elsewhereChat, markThreadRead, openingChat, threadOf,
+} from "../../../server/data/mine-thread";
 import { requireClientPerson } from "../../../server/seat";
-import { signupWorld } from "../../../server/signup";
+import { clientWorld } from "../../../server/signup";
 import Link from "next/link";
 import { SERVICE_CHATS, serviceChat } from
   "../../../lib/service-chats";
@@ -42,7 +44,8 @@ export default async function Messages({ searchParams }: {
   searchParams: Promise<Record<string, string | undefined>> }) {
   const seat = await requireClientPerson();
   const q = await searchParams;
-  const asked = serviceChat(q["service"] ?? "website");
+  const asked = serviceChat(q["service"]
+    ?? await openingChat(seat, seat.client));
   // the intake set (and the order's service) this chat is for
   const sid = asked?.intake ?? "website";
   const t = await getTranslations("me.thread");
@@ -54,9 +57,12 @@ export default async function Messages({ searchParams }: {
     (talk) => chats.asides(seat.client, talk));
   const th = r.ok ? r.value : null;
   const teamQ = await openQuestionFor(seat, seat.client);
+  const asks = (lang === "ar" && teamQ?.askAr) || teamQ?.ask;
+  const other = th && !th.reply && !teamQ
+    ? await elsewhereChat(seat, seat.client, sid) : null;
   // what was unread is shown as new now, and is read from here on
   if (th && th.unread > 0) await markThreadRead(seat, seat.client);
-  const orders = await (await signupWorld()).book.orders(seat.client);
+  const orders = await (await clientWorld()).book.orders(seat.client);
   const website = orders
     .filter((o) => o.service === sid && !o.replacedBy).at(-1);
   // a content order files its form (SOC-17) before its chat opens
@@ -72,6 +78,9 @@ export default async function Messages({ searchParams }: {
   meta: (name: string, size: string) => t("downloadMeta", { name, size }),
   job: (job: string) => t("job", { job }) };
   const intake = th?.intake;
+  // the list the client reads: a yes counts for this one alone
+  const listField = <input type="hidden" name="list"
+    value={intake?.list ?? ""} />;
   const [order, pid] = (q["piece"] ?? "").split("/");
   const shown = order && pid ? await pieceOf(seat, seat.client, order,
     pid) : null;
@@ -140,8 +149,8 @@ export default async function Messages({ searchParams }: {
         <p lang="en" dir="auto" className="font-medium">
           {teamQ.brief ? appLine("app-logo", "brief-title", lang)
             : appLine("app-client-chat", "team-question", lang)}</p>
-        {teamQ.ask ? <p dir="auto" lang={ARABIC.test(teamQ.ask) ? "ar"
-          : "en"} className="whitespace-pre-line">{teamQ.ask}</p> : null}
+        {asks ? <p dir="auto" lang={ARABIC.test(asks) ? "ar" : "en"}
+          className="whitespace-pre-line">{asks}</p> : null}
         {teamQ.brief ? <p lang="en" dir="auto" className="app-t-small">
           {appLine("app-logo", "brief-yes", lang)}</p> : null}
         {q.e === "new-order" ? <p role="alert" data-testid="new-order"
@@ -168,7 +177,13 @@ export default async function Messages({ searchParams }: {
             : t("sendAdjust", { job: th.reply.job })} />
           : <form action={sendThread} className="grid gap-2">{svcField}
             <input type="hidden" name="chat" value={th.reply.chat} />
-            <input type="hidden" name="job" value={th.reply.job ?? ""} />
+            {th.reply.chat === "order" && th.reply.jobs.length > 1
+              ? <select name="job" data-testid="which-order"
+                className="app-focus min-h-11 rounded-md border">
+                {th.reply.jobs.map((j) => <option key={j} value={j}>
+                  {labels.job(j)}</option>)}</select>
+              : <input type="hidden" name="job"
+                value={th.reply.job ?? ""} />}
             <WordGuard kind="chat">
               <Textarea name="text" dir="auto" required
                 aria-label={t("say")} placeholder={t("say")} />
@@ -192,13 +207,18 @@ export default async function Messages({ searchParams }: {
         </details> : null}</Card>
         : th && th.entries.length > 0 && !teamQ ? <p className="app-t-small"
           data-testid="no-reply">{t("noReply")}</p> : null}
+      {other ? <Link href={other.service.route!} data-testid="write-there"
+        className="app-focus inline-flex min-h-11 items-center underline">
+        {shortName(other.service.name[lang])} · {labels.job(other.job)}
+      </Link> : null}
       {scene?.ok && sceneJob ? <JobScene job={sceneJob}
         card={{ ...scene.value, turns: sceneTurns }} lang={lang}
         live={sceneLive} /> : null}
       {intake?.status === "open" && intake.ready ? <>
-        <form action={approveChat}>{svcField}<Button type="submit"
+        <form action={approveChat}>{svcField}{listField}<Button type="submit"
           data-testid="approve">{c("approve")}</Button></form>
         <form action={confirmChat} className="grid gap-2">{svcField}
+          {listField}
           <p className="app-t-small" data-testid="rounds-included">
             {MARKETING_ROUNDS_TEXT.included[lang]}</p>
           <Input name="text" dir="auto" maxLength={40} required

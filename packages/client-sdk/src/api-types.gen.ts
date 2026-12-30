@@ -172,8 +172,9 @@ export interface Responses {
     unread: number;
     reply: 
       | {
-      chat: "intake" | "adjust" | "readback";
+      chat: "intake" | "adjust" | "readback" | "order";
       job: string | null;
+      jobs?: Array<string>;
     }
       | null;
     chat: 
@@ -210,6 +211,7 @@ export interface Responses {
         ar: string;
       };
       image: string;
+      print?: string;
     }>;
     pick: 
       | {
@@ -251,6 +253,7 @@ export interface Responses {
     languages: Array<string>;
     vision: string;
     approvedAt: string | null;
+    list: string;
   };
   "brief-approve": {
     ok: true;
@@ -336,21 +339,26 @@ export interface Bodies {
   };
   "say": {
     text: string;
-    chat?: "intake" | "adjust" | "readback";
+    chat?: "intake" | "adjust" | "readback" | "order";
     job?: string;
   };
   "confirm": {
     text: string;
+    shown?: string;
   };
   "pick": {
     concept: string;
     comments?: string;
+    print?: string;
   };
   "concepts-more": {
     why?: string;
   };
   "concepts-say": {
     text: string;
+  };
+  "brief-approve": {
+    shown?: string;
   };
   "support": {
     topic: "complaint" | "payment" | "delivery" | "account" | "other";

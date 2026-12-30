@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import { openRows } from './lib/held-rows.mjs';
 
 const { makeGenFilm } = await import('./lib/social-genfilm.mjs');
 const { peopleTalks } = await import('./lib/people-talk.mjs');
@@ -117,7 +118,8 @@ function release(dir) {
   const file = path.join(dir, 'people', 'releases.json');
   fs.writeFileSync(file, JSON.stringify([
     ...(fs.existsSync(file) ? read('releases.json') : []),
-    { talk: read('held.json').at(-1).matter, by: 'A. Person',
+    { talk: openRows(path.join(dir, 'order.json')).at(-1).matter,
+      by: 'A. Person',
       on: '2026-12-25' }]));
 }
 /** s3 has no other shot in its beat: two takes, then held. */
@@ -207,4 +209,35 @@ test('4zj: a remade take with the very same bytes still counts as the '
   for (let i = 0; i < 8; i++) await same();
   assert.equal(log.filter((l) => l.name === 'shot'
     && l.arg?.shot === 's2').length, 2);
+});
+
+test('a replaced shot whose talk is not confirmed holds the film', async () => {
+  const dir = tmp();
+  const unhad = peopleTalks({ job: 'J1', dir, ask: async (q) => ({
+    text: q.task.includes('"stands"') ? ruled(ORDER, true)
+      : '{"confirmed":false,"words":"I do not have it."}' }) });
+  const film = async () => {
+    const log = [], judged = [];
+    const got = await makeGenFilm({ w: { film: PLAIN },
+      plate: Buffer.from('p'), id: 'p1', dir, d: { ...doors(log, judged, []),
+        talk: unhad, direct: async () => ({}), looksReal: async (f) => (s2(f)
+          ? { believed: false, change: 'tell', words: 'It looks made.' }
+          : { believed: true, words: 'Real.' }) } })
+      .catch((e) => ({ error: e.message }));
+    return { got, bought: log.filter((l) => l.name === 'shot') };
+  };
+  await film();
+  for (const n of [2, 3]) {
+    const r = await film();
+    assert.match(r.got.error ?? '', /not confirmed/, `run ${n}`);
+  }
+  assert.deepEqual((await film()).bought, []);
+  const rows = openRows(path.join(dir, 'order.json'));
+  assert.equal(rows.length, 1);
+  const { matter } = rows[0];
+  assert.equal(rows[0].why, `Talk ${matter} is held: talk ${matter}: `
+    + 'quality-reviewer with generation-specialist is answered, not '
+    + 'confirmed (quality-reviewer still asks: I do not have it.). shot s2 is '
+    + 'left out, but its talk is not confirmed; a manager cannot lift this; '
+    + 'ways out: release one more take, or another person.');
 });

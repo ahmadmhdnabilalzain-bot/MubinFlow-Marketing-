@@ -2,6 +2,7 @@
 // says is true. Nothing is made up here.
 import fs from 'node:fs';
 import path from 'node:path';
+import { codeWords } from './page-code-words.mjs';
 import { orderContext } from './order-context.mjs';
 
 const clean = (s) => s.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&')
@@ -20,10 +21,11 @@ export function pageWords(dir, order) {
   return { piece: { headline,
     ctas: [...new Set(every(html,
       /<a[^>]*class="[^"]*(?:btn|button|cta)[^"]*"[^>]*>([\s\S]*?)<\/a>/g))],
-    copy: every(html, /<(?:h2|h3|p)[^>]*>([\s\S]*?)<\/(?:h2|h3|p)>/g) },
+    copy: [...every(html, /<(?:h2|h3|p)[^>]*>([\s\S]*?)<\/(?:h2|h3|p)>/g),
+      ...codeWords(dir)] },
   brief: { business: order.client ?? 'the client',
     // one fact a line, as the rubric takes them
     facts: orderContext(order).split(/[\u0000-\u001f\u007f-\u009f]+/)
-      .map((l) => l.trim().slice(0, 300)).filter(Boolean),
+      .map((l) => l.trim()).filter(Boolean),
     results: [] } };
 }

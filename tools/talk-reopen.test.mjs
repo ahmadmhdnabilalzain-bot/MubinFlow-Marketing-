@@ -1,6 +1,7 @@
 // A talk held on ruled work starts again by `reopen`, the answer to the
 // talk-held alarm: fresh tries under the same limits, the releaser's words
 // on the talk and in the maker's order, the asker asked anew.
+import { noteLine } from './lib/usage-watch.mjs';
 import 'tsx';
 import assert from 'node:assert/strict';
 import test from 'node:test';
@@ -17,11 +18,16 @@ function world({ asker, dead = false }) {
   w.run = () => settle(w.talks, { id: 'copy-review:1',
     channel: 'copy-review', opener: 'creative-director',
     answerer: 'copywriter', about: 'the heading', answer: 'the page',
+    material: () => 'the draft',
     spent: true, rule: async () => ruled('Say the hour.', false),
     have: async () => had('I have it.'),
     act: onNewWork(() => w.page, async (order, t) => {
       w.orders.push(order);
-      if (w.dead) throw new Error('OUTAGE 529');
+      if (w.dead) {
+        // a paid make sent and broken: each is one of the two tries
+        noteLine({ callId: `c${w.orders.length}`, provider: 'fal' });
+        throw new Error('OUTAGE 529');
+      }
       const was = w.page;
       w.page = `try ${w.orders.length}`;
       const yes = await askerCheck(t, async () => {
@@ -40,10 +46,12 @@ function world({ asker, dead = false }) {
 const YES = { settled: true, words: 'That is it.' };
 const NO = { settled: false, words: 'The hour is missing.' };
 
-for (const [name, how, tries, asks, why] of [
-  ['two outages', { asker: YES, dead: true }, 2, 0, /OUTAGE 529/],
-  ['a no', { asker: NO }, 2, 2, /hour is missing/],
-  ['silence', { asker: {} }, 1, 3, /no answer/]]) {
+// a release after both tries are used buys exactly one more; this maker's
+// try is a make, so an outage uses one
+for (const [name, how, tries, asks, why, after] of [
+  ['two outages', { asker: YES, dead: true }, 2, 0, /OUTAGE 529/, [3, 0]],
+  ['a no', { asker: NO }, 2, 2, /hour is missing/, [3, 3]],
+  ['silence', { asker: {} }, 1, 3, /no answer/, [2, 6]]]) {
   test(`held after ${name}: reopens, and holds at the same limits`,
     async () => {
       const w = world(how);
@@ -52,7 +60,7 @@ for (const [name, how, tries, asks, why] of [
       assert.match(talkProblems(w.talks)[0], why);
       w.release();
       await w.spend();
-      assert.deepEqual([w.orders.length, w.asks], [tries * 2, asks * 2]);
+      assert.deepEqual([w.orders.length, w.asks], after);
       assert.equal(talkProblems(w.talks).length, 1);
       assert.match(w.orders.at(-1), /Say the hour\./);
       assert.ok(w.orders.at(-1).includes(WORDS));

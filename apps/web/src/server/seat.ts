@@ -26,15 +26,30 @@ export async function currentSeat(): Promise<Seat | null> {
   if (!session) return null;
   const k = await kit();
   const r = await k.ports.identity.current(session);
+  if (!r.ok && r.code === "unreadable") throw new SeatUnreadable();
   if (!r.ok) return null;
   const { signer, client } = r;
   return { session, signer, client,
     reader: signer.role === "operator" ? "operator" : "client" };
 }
 
-/** Any signed-in person; others go to the sign-in page. */
+/** Whether a person is signed in cannot be read now. It is never taken
+ * for signed out, and nothing of theirs is shown on a guess. */
+export class SeatUnreadable extends Error {
+  constructor() { super("the sessions cannot be read"); }
+}
+
+/** Any signed-in person; others go to the sign-in page. While that
+ * cannot be told, the page that says so (503), with the session kept. */
 export async function requireSeat(): Promise<Seat> {
-  const s = await currentSeat();
+  const s = await currentSeat().catch((e) => {
+    if (e instanceof SeatUnreadable) return "unread" as const;
+    throw e;
+  });
+  if (s === "unread") {
+    const at = (await headers()).get("x-mf-back") ?? "/client";
+    redirect(`/away?to=${encodeURIComponent(at)}`);
+  }
   if (!s) {
     // a sign-in that ran out on a chat leads back to it (5bz)
     const to = (await headers()).get("x-mf-back");

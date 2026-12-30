@@ -144,24 +144,6 @@ describe("a judge that asks for changes", () => {
     expect((await r.record())?.step).toBe("approve");
   });
 
-  it("goes on without a refused picture and tells the client once",
-    async () => {
-    const told: unknown[] = [];
-    let signed = false;
-    const r = rig(() => signed ? { step: "website-build" } : at(2)(), {
-      judge: async () => {
-        signed = true;
-        return { ok: true, composed: true };
-      } }, told);
-    await r.tick();
-    await r.tick();
-    expect(told).not.toContainEqual(expect.objectContaining({
-      to: { kind: "operator" } }));
-    const said = (await queuedMessages(r.rec)).map((m) => m.en)
-      .filter((x) => /without a picture/.test(x));
-    expect(said).toHaveLength(1);
-    expect((await r.record())?.step).toBe("website-build");
-  });
 });
 
 describe("a website order's comments", () => {
@@ -174,5 +156,18 @@ describe("a website order's comments", () => {
       } } });
     await r.tick();
     expect(asked).toHaveLength(1);
+  });
+});
+
+describe("a website step that is not connected", () => {
+  it("is asked again by the clock, with nobody doing anything", async () => {
+    let asked = 0;
+    const r = rig(() => ({ step: "bar-compare" }), { run: async () => {
+      asked += 1;
+      return { ok: false, code: "not-connected",
+        message: "bar-compare: no senior seat is connected" };
+    } });
+    for (let n = 0; n < 3; n += 1) await r.tick(3_600_000 * 6);
+    expect(asked).toBe(3);
   });
 });

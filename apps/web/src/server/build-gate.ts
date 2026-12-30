@@ -3,6 +3,9 @@
 // build-match.mjs), read from the order's own record. The client is
 // told only that our checks are not finished; the reason is logged for
 // our team.
+import { keptFolder }
+  from "@payroll/marketing-worker-service/kept-folder";
+import { untilFree } from "../../../../tools/lib/file-lock.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -53,6 +56,19 @@ export async function shownLaunch(client: string, job: string) {
 export const standsNow = async (client: string, job: string) =>
   (await shownLaunch(client, job))?.fingerprint;
 
+/** Where the order's approval no longer counts for its newest build, the
+ * time it was given: one no later than that is to be given again. */
+export async function voidedAt(client: string) {
+  const { order } = orderOf(client);
+  const approved = (order as { approved?: { at?: string } }).approved;
+  if (!approved) return undefined;
+  const folder = await import(/* webpackIgnore: true */
+    /* turbopackIgnore: true */ pathToFileURL(path.join(repo(),
+      "tools/lib/build-folder.mjs")).href) as {
+    approvalStands(order: object): boolean };
+  return folder.approvalStands(order) ? undefined : approved.at;
+}
+
 export const HELD = { ok: false as const, code: "final-check",
   message: "our final checks are not finished" };
 
@@ -76,8 +92,7 @@ async function readFor(g: Gate, k: HostKit, client: string,
       + "compare the build with");
   }
   // the same folder the job page deploys from (job-delivery.ts)
-  const copy = g.deliveredCopy(job, process.env["MARKETING_BUILDS_DIR"]
-    ?? path.join(process.cwd(), "builds"));
+  const copy = g.deliveredCopy(job, keptFolder("MARKETING_BUILDS_DIR"));
   return { file, order, pictured, copy };
 }
 
@@ -116,8 +131,11 @@ export const buildGate = (k: HostKit, client: string, job: string,
 
 /** The refusal of the zip (made or downloaded), or null: the folder must
  * still be the approved one. A refusal is told to our team. */
-export async function releaseGate(k: HostKit, client: string,
-  job: string) {
+/** The gate, run again while a dead server's file lock stands. */
+export const releaseGate = (k: HostKit, client: string, job: string) =>
+  untilFree(() => releaseOnce(k, client, job));
+
+async function releaseOnce(k: HostKit, client: string, job: string) {
   const no = await held(k, client, job, "release", (g, r) =>
     g.releaseProblems(r.order, r.file, r))
     ?? await outdated(k, client, job);

@@ -158,9 +158,7 @@ specification, RFC 9989 (May 2026) [S31200].
   report: the web-developer pack's `dmarc-reports` framework.
 - The standard is now RFC 9989, a Standards Track RFC that replaces
   RFC 7489; the big mailbox providers' sender rules are what make it
-  binding in practice [S31200] [S5617]. Full rules, strict alignment
-  and the lookup limit: the CRM email pack's `email-authentication`
-  framework.
+  binding in practice [S31200] [S5617].
 Depart: a client with a shared sending system you do not control
 stays at `p=none` and logs why; do not jump to reject and lose a
 legitimate sender.
@@ -181,8 +179,7 @@ form tool all send as the domain; any one not signed vanishes.
   [S5621].
 - Outlook.com: over 5,000 a day, SPF and DKIM pass and DMARC at least
   `p=none`, aligned; non-compliant mail goes to Junk from 5 May 2025,
-  with rejection (550 5.7.515) announced [S31207]. Codes for all three
-  providers: the CRM email pack's `email-authentication` framework.
+  with rejection (550 5.7.515) announced [S31207].
 Choosing a sending domain: a subdomain (for example news.client.ae)
 fits a client that sends marketing in volume, so a spam problem cannot
 touch invoice and staff mail. The root domain fits a small business

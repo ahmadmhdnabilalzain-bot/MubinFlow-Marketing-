@@ -54,9 +54,8 @@ describe("the film rehearsal of a stored order", () => {
   it.each(PREPARED)("stops and names it without %s", async (part: string) => {
     const { r, dir, piece } = await order(part);
     expect(fs.existsSync(path.join(dir, "p9.mp4"))).toBe(false);
-    const q = await r.rec.get<{ reasons: string[] }>("senior-queue",
-      "demo-bakery/o1/p9/held");
     expect(piece.files).toEqual([]);
-    expect(q!.reasons.join(" ")).toContain(part);
+    expect(piece.reasons!.join(" ")).toContain(part);
+    expect((await r.heldRow("p9")).figures).toContain(part);
   });
 });

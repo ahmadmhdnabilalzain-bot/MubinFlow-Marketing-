@@ -2,9 +2,12 @@
 // refusals: a carousel is not pictured without its slides, and a
 // stand-in is not a piece; a picture already paid for is used
 // again when the same prompt is asked, so a retry does not pay twice.
+import { keeping } from './paid-piece.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
+import { crc32 } from 'node:zlib';
+import { boughtBytes, keepBought } from './needed-file.mjs';
 import { monitored } from './social-monitors.mjs';
 
 const BARE = 'the carousel was not made as slides';
@@ -18,16 +21,38 @@ export const bareCarousel = (w) => w.kind !== 'carousel'
 export const dropsSlides = (old, w) => bareCarousel(old) === ''
   && bareCarousel(w) !== '';
 
+const PNG = '89504e47';
+
+/** Each chunk up to IEND is there with its own check sum; what a maker
+ * puts after IEND is no part of the picture. */
+function wholePng(b) {
+  for (let at = 8; at + 12 <= b.length;) {
+    const end = at + 8 + b.readUInt32BE(at);
+    if (end + 4 > b.length
+      || crc32(b.subarray(at + 4, end)) !== b.readUInt32BE(end)) return false;
+    if (b.toString('latin1', at + 4, at + 8) === 'IEND') return true;
+    at = end + 4;
+  }
+  return false;
+}
+
+/** A PNG or a JPEG that was cut lacks its closing mark: a run killed
+ * before writes were whole may have left one. */
+const whole = (b) => (b.subarray(0, 4).toString('hex') === PNG
+  ? wholePng(b)
+  : b.subarray(0, 2).toString('hex') !== 'ffd8'
+    || b.subarray(-2).toString('hex') === 'ffd9');
+
 /** `paidFor(file, make)`: the real picture kept at `file`, else made and
  * kept; a stand-in is never kept. */
 async function paidFor(file, make) {
-  if (fs.existsSync(file)) {
-    return { bytes: fs.readFileSync(file), standIn: false };
-  }
-  const r = await make();
+  const had = boughtBytes(file, 'kept picture', null, whole);
+  if (had) return { bytes: had, standIn: false };
+  const r = await keeping(file, make);
   if (!r.standIn) {
-    fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, r.bytes);
+    keepBought(file, r.bytes);
+    // its own file is on disk: the paid piece is filed (paid-piece.mjs)
+    r.stored?.();
   }
   return r;
 }
@@ -40,21 +65,21 @@ function keptSeer(see, fileOf) {
   return see && (async (bytes, n, phone) => {
     const file = fileOf('screens', `${n} ${sha(bytes)}`)
       .replace(/png$/, 'json');
-    if (fs.existsSync(file)) return JSON.parse(fs.readFileSync(file));
+    const had = boughtBytes(file, 'kept screens record', null);
+    if (had) return JSON.parse(had);
     const found = await see(bytes, n, phone);
-    fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, JSON.stringify(found));
+    keepBought(file, JSON.stringify(found));
     return found;
   });
 }
 
-/** `make(c, o, w, words)` pays the picture maker; `finish(c, o, id, w, r)`
- * lays the picture out. `cover(c, o, w)`: a picture drawn from the client's
- * own screens, or nothing. `scenes(c, o, w, cover, keep, pin)`: the
- * pictures of the slides that carry their own. `monitors(c, o)`: { desktop,
- * see } of the screens laid on photographed monitors. `chosen(c, o, w)`:
- * the take locked as the cover, or null. `standIns`: may a
- * labelled stand-in pass as a piece? */
+/** `make(c, o, w, words, id, take)` pays the picture maker;
+ * `finish(c, o, id, w, r)` lays the picture out. `cover(c, o, w)`: a
+ * picture drawn from the client's own screens, or nothing.
+ * `scenes(c, o, w, cover, keep, pin)`: the pictures of the slides that
+ * carry their own. `monitors(c, o)`: { desktop, see } of the screens laid
+ * on photographed monitors. `chosen(c, o, w)`: the take locked as the
+ * cover, or null. `standIns`: may a labelled stand-in pass as a piece? */
 export function pictureSteps({ make, finish, dir, standIns, cover,
   scenes, monitors, chosen, own }) {
   const picture = async (c, o, id, w, pre) => {
@@ -71,7 +96,7 @@ export function pictureSteps({ make, finish, dir, standIns, cover,
       const r = await paidFor(fileOf('shot', `${w.kind} ${w.picture}${
         w.design?.base ? ` mend ${w.design.base}` : ''}${
         words && ' monitors'}${n ? ` take ${n}` : ''}`),
-      () => make(c, o, w, words));
+      () => make(c, o, w, words, id, n));
       return { ...r, blank: r.bytes };
     });
     // a cover of the client's own screens is drawn free, never bought
@@ -82,8 +107,8 @@ export function pictureSteps({ make, finish, dir, standIns, cover,
     // screens still blank, never from a stand-in
     const keep = (name, what, mk) => paidFor(fileOf(name, what), mk);
     const more = r.standIn ? {} : { ...await scenes?.(c, o, w,
-      r.blank ?? r.bytes, keep, pin),
-    ...await own?.(c, o, w, keep, pin, keptSeer(m?.see, fileOf)) };
+      r.blank ?? r.bytes, keep, pin, id),
+    ...await own?.(c, o, w, keep, pin, keptSeer(m?.see, fileOf), id) };
     const f = await finish(c, o, id, w, { ...r, scenes: more });
     return { ...r, ...f, bytes: r.bytes, scenes: more };
   };

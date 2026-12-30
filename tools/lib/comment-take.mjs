@@ -78,8 +78,9 @@ async function ruleOpenTalks(ask, talks, save, again) {
       // no reading came, so no maker can act: the senior gets the ruling
       opener: t.asker, answerer: t.to, save, act: null,
       material: () => `No reading of the comment was made: ${t.question}`,
-      rule, have: seats.have }).catch((e) => {
-      throw new Error(lost ? `${e.message} (${lost})` : e.message);
+      rule, have: seats.have, lift: seats.lift }).catch((e) => {
+      throw new Error(lost ? `${e.message} (${lost})` : e.message,
+        { cause: e });
     });
     ruled.push(...done.turns.filter((x) => x.kind === 'ruling')
       .map((x) => x.text));
@@ -92,7 +93,7 @@ async function failed(records, was, e, ask) {
   const row = await records.get(COMMENTS, keyOf(was.client, was.id)) ?? was;
   const tries = row.tries + 1;
   await records.put(COMMENTS, keyOf(row.client, row.id), { ...row, tries,
-    error: String(e.message ?? e).slice(0, 300) });
+    error: String(e.message ?? e) });
   if (tries >= MOST_TRIES) await giveUp(records, row, ask);
 }
 

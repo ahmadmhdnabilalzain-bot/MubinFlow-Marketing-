@@ -7,8 +7,12 @@
 // same checks and the same keep as the owner's pick (visual-flow-moves
 // `pick`), by the client; never before.
 import { signedWithSite } from './site-approval.mjs';
-import { buildOf, buildRecordOf, versionFaults } from './build-folder.mjs';
+import { approvalStands, buildOf, buildRecordOf, versionFaults }
+  from './build-folder.mjs';
 import fs from 'node:fs';
+import path from 'node:path';
+import { fileHeldIn, rowGoneIn } from './held-file.mjs';
+import { heldRow } from './held-row.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { keepShown } from './option-keep.mjs';
 import { pickProblems } from './step-loop.mjs';
@@ -25,7 +29,7 @@ export function lockedPick(rec, now) {
   if (!rec || !(Date.parse(now) >= Date.parse(rec.lockedAt))) return null;
   return { pick: rec.pick, order: rec.order, turnedDown: [],
     comments: rec.comments, by: { name: rec.by.name, role: 'client' },
-    at: rec.lockedAt };
+    at: rec.lockedAt, ...(rec.print ? { print: rec.print } : {}) };
 }
 
 /** On a card order the client's pick goes through the one card seam;
@@ -94,14 +98,39 @@ const newer = (a, was) => !was || a.version > was.version
 const takenBack = (order, a) => (order.remakes ?? []).some((r) =>
   r.artifact === 'website-build' && Date.parse(a.at) <= Date.parse(r.at));
 
+/** An approval that no longer counts is never a silent stop: one row. */
+function sayStale(file, job) {
+  const order = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const dir = path.dirname(file);
+  if (!order.approved || order.delivered || order.live === true
+    || approvalStands(order)) return rowGoneIn(dir, AGAIN);
+  const of = order.jobNumber ?? job ?? order.orderId;
+  if (!of) {
+    throw new Error(`${file}: a row on this order names its job`);
+  }
+  return fileHeldIn(dir, heldRow({ order: of, matter: AGAIN,
+    seat: 'account-manager', at: new Date().toISOString(),
+    why: 'the client\'s approval does not name the newest build: ask them '
+      + 'to approve this version again' }));
+}
+const AGAIN = 'approve-again';
+
 /** The client's final approval and hand-over choice reach the order
  * file (WL-10): `approved` from the job's approval record, `hosting`
  * from its hosting record unless it says "no host yet" (that order
  * waits at the hosting step and is handed over as a zip). Records the
  * file already carries are left as they are. */
-export function takeClientActs(file, acts) {
+export function takeClientActs(file, acts, job) {
+  const taken = takeActs(file, acts);
+  sayStale(file, job);
+  return taken;
+}
+
+function takeActs(file, acts) {
   const order = JSON.parse(fs.readFileSync(file, 'utf8'));
-  const fresh = acts.approval && newer(acts.approval, order.approved)
+  // one of an older build gives way to any later one
+  const fresh = acts.approval && (newer(acts.approval, order.approved)
+    || (!approvalStands(order) && acts.approval.at > order.approved.at))
     && !takenBack(order, acts.approval);
   const next = fresh ? { ...signedWithSite(order, acts.approval) }
     : { ...order };
@@ -138,6 +167,7 @@ async function keepDomain(store, client, record) {
  * the job's own. */
 export const storePicks = (store, now) => ({
   now,
+  world: { store, now },
   read: async (client, jobNumber) => {
     const g = await store.get(client, 'concept-pick', jobNumber);
     return g.ok ? g.record : null;
@@ -162,10 +192,15 @@ export const storePicks = (store, now) => ({
       && r.topic !== 'complaint' && r.topic !== 'payment');
     return l.ok ? l.records.map((x) => x.record) : [];
   },
+  // null: unread, never "none". The failed reads' one row tells it
   changeAsks: async (client, jobNumber) => {
-    const l = await store.list(client, 'job-adjustment',
+    const m = await import(new URL('../../packages/marketing/src/marketing/'
+      + 'index.ts', import.meta.url).href);
+    const l = await m.marketingKeptAll(store, client, 'job-adjustment',
       (r) => r.jobNumber === jobNumber);
-    return l.ok ? l.records.map((x) => x.record) : [];
+    await m.marketingUnreadTell(store, client, now(), (what) =>
+      what === 'the job-adjustment records');
+    return l.is === 'found' ? l.records.map((x) => x.record) : null;
   },
   adjustments: async (client, jobNumber) => {
     const l = await store.list(client, 'concept-adjustment',

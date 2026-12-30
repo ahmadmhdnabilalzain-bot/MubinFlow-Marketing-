@@ -1,5 +1,6 @@
 // What a built site holds, page by page: its words and every way a
 // visitor can contact or buy from it. Read from the files alone.
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -52,6 +53,18 @@ const htmlFiles = (dir, at = '') => fs.readdirSync(path.join(dir, at),
   return rel.endsWith('.html') && e.name !== '404.html' ? [rel] : [];
 });
 
+const bodyOf = (dir, file) => fs.readFileSync(path.join(dir, file), 'utf8')
+  .replace(/<(script|style)[\s\S]*?<\/\1>/gi, '');
+
+/** The print of what is judged on one page: all its words and every thing
+ * to click. '' where the build holds no such page. */
+export function printOf(dir, file) {
+  if (!fs.existsSync(path.join(dir, file))) return '';
+  const body = bodyOf(dir, file);
+  return createHash('sha256').update(JSON.stringify([clean(body),
+    waysOf(body), otherOf(body)])).digest('hex').slice(0, 24);
+}
+
 /** Every page of the build, in every language, sorted by file. A root
  * file that only forwards to a language holds no words and is left out. */
 export function builtPages(dir) {
@@ -59,7 +72,7 @@ export function builtPages(dir) {
     const html = fs.readFileSync(path.join(dir, file), 'utf8');
     if (/http-equiv="refresh"/i.test(html)) return [];
     const body = html.replace(/<(script|style)[\s\S]*?<\/\1>/gi, '');
-    return [{ page: file, text: clean(body).slice(0, 1500),
+    return [{ page: file, text: clean(body),
       ways: waysOf(body), other: otherOf(body) }];
   });
 }

@@ -3,8 +3,14 @@
 import 'tsx';
 import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { scriptHolds, settleScript } from '../lib/social-film-talk.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
+import { step, makes, seesNew, walkingRuled, PASSED }
+  from './plant.mjs';
+import { onDisk } from './shelf.mjs';
 
 const BRIEF = { business: 'Kestrel Bakery', offer: 'Bread for cafes',
   positioning: { buyer: { say: 'A cafe owner in Sharjah' },
@@ -27,12 +33,18 @@ const reading = (ok) => ({ myBusiness: true, clearInThree: true,
 
 // recorded stand-ins of the seats: the buyer's reading, one line for a
 // ruling; `lost` fails the second reading, as a run that dies would
-const run = ({ content, lost }) => {
+const run = ({ content, lost }, got = { script: SCRIPT, base: '',
+  reading: reading(false) }, file = path.join(
+  fs.mkdtempSync(path.join(os.tmpdir(), 'film-')), 'script.json')) => {
   let reads = 0;
-  const got = { script: SCRIPT, base: '', reading: reading(false) };
   const ask = async (c) => {
     if (c.task.includes('you have this ruling')) {
       return { text: had('I have the ruling.') };
+    }
+    // under the walk: the director takes only a script with the change
+    if (walkingRuled() && c.task.includes('Confirm or not')) {
+      return { text: seesNew(c.task) ? PASSED
+        : '{"settled":false,"words":"Not in the script."}' };
     }
     // the director is asked every reading, in its own words
     if (c.task.includes('Confirm or not')) {
@@ -52,9 +64,14 @@ const run = ({ content, lost }) => {
     if (lost && reads === 1) throw new Error('the reading run failed');
     return { text: JSON.stringify(reading(content)) };
   };
-  const write = async () => JSON.stringify(SCRIPT);
+  // under the walk: the script carries the change only where the writer was
+  // told the ruling
+  const write = async (task) => JSON.stringify(walkingRuled()
+    ? { ...SCRIPT, caption: `${SCRIPT.caption}${makes(task)}` } : SCRIPT);
+  // the board's own call: it names the script's file
   return { got, done: settleScript({ ask: counted(ask),
-    write: counted(write), brief: BRIEF, got }) };
+    write: counted(write), brief: BRIEF, got, file }),
+  again: () => run({ content, lost }, got, file).done };
 };
 
 export default async function probe() {
@@ -65,6 +82,11 @@ export default async function probe() {
   await good.done;
   assert.deepEqual(scriptHolds(good.got), []);
   const never = run({ content: false });
-  await never.done;
+  // the flow makes its own list: it is put on disk once it stands
+  await step(() => never.done, () => {
+    onDisk(never.got.talks);
+    return scriptHolds(never.got).join('; ');
+  },
+    never.again);
   return { block, confirmed: good.got.talks[0], third: never.got.talks[0] };
 }

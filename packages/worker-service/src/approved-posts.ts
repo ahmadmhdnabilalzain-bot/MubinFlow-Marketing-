@@ -5,12 +5,15 @@
 // come from the piece, so a second pass stores nothing twice. A newer
 // release moves a post nobody has answered; after an answer it needs a
 // new hold.
+import type { FilmCheck } from "./types";
 import { createHash } from "node:crypto";
 import {
   marketingPayloadHash, MARKETING_ACTION_CLASSES,
 } from "@payroll/contract";
 import { marketingPlanSlots } from "@payroll/engine/marketing";
-import type { MarketingStoreOps } from "@payroll/marketing/marketing";
+import {
+  marketingSlotKey, type MarketingStoreOps,
+} from "@payroll/marketing/marketing";
 import { filesOf, type Job } from "./approved-files";
 import { tooLong, wordsOf } from "./approved-words";
 
@@ -22,13 +25,20 @@ const KINDS: Record<string, string> = { reel: "short-video",
   video: "short-video", short: "short-video", carousel: "carousel",
   static: "image", "story-set": "story", text: "text" };
 
+/** The frame-rate class of a film posted as it is: the written rule's
+ * own for a reel, an ad or a talking piece (rule 5ai). Without one the
+ * platform's check refuses the send. */
+const filmClass = (kind: string) =>
+  kind === "short-video" || kind === "story"
+    ? { rateClass: "film" as const } : {};
+
 type Body = Record<string, any>;
 type Doc = { period?: string; key?: string; body: Body;
   envelope: { artifact: string; version: number; status: string } };
 export type ApprovedPost = { piece: string; post: string;
   state: "stored" | "updated" } | { piece: string; state: "left";
   why: string };
-type Ctx = { s: MarketingStoreOps; client: string; at: string;
+type Ctx = { film?: FilmCheck; s: MarketingStoreOps; client: string; at: string;
   docs: Doc[]; jobs: Job[]; rows: Body[]; actions: Body[] };
 
 const idOf = (...parts: string[]) => {
@@ -63,9 +73,9 @@ function dueOf(slot: string, at: string): string {
 type Slot = { slot: Body; content: Body; message: Body };
 
 function slotOf(calendar: Doc | undefined, piece: string): Slot | null {
-  const norm = (s: string) => s.replace(/_/g, "-");
   const row = (name: string) => (calendar?.body[name] as Body[]
-    | undefined)?.find((r) => norm(r.id) === norm(piece));
+    | undefined)?.find((r) =>
+    marketingSlotKey(r.id) === marketingSlotKey(piece));
   const slot = row("postSlots"), content = row("postContent");
   const message = row("postMessage");
   return slot && content && message ? { slot, content, message } : null;
@@ -119,7 +129,7 @@ async function hold(c: Ctx, post: Body, slot: Slot, id: string) {
   const w = await c.s.create(c.client, "action", { id, client: c.client,
     classId: CLASS, agent: "social-media-manager",
     platform: post.platform,
-    item: { type: "calendar-slot", id: slot.slot.id },
+    item: { type: "calendar-slot", id: marketingSlotKey(slot.slot.id) },
     carriesArabic: arabic(post.words),
     payload: { type: "post", ref: post.id, hash: hashOf(post) },
     dueAt: post.dueAt, notAfter: new Date(Date.parse(post.dueAt)
@@ -142,7 +152,8 @@ const fresh = async (c: Ctx, d: Doc, m: Made, id: string) => {
     return left(d, "its slot is long past");
   }
   const post = { id, client: c.client, platform: m.slot.slot.platform,
-    kind: KINDS[m.slot.content.contentType]!, builtFrom: m.builtFrom,
+    kind: KINDS[m.slot.content.contentType]!,
+    ...filmClass(KINDS[m.slot.content.contentType]!), builtFrom: m.builtFrom,
     media: m.media, words: m.words, ...m.language,
     dueAt: dueOf(m.slot.slot.slot, c.at),
     state: "ready", platformFields: {} };
@@ -176,7 +187,9 @@ Promise<ApprovedPost | null> {
     return { piece: d.key!, post: had.id, state: "stored" };
   }
   if (same && live.payload.hash === hashOf(had)) return null;
-  if (live.state !== "held" || live.allowedBy?.by !== "awaiting") {
+  // the sender's sweep leaves an unanswered one "stored": still unanswered
+  if (!["held", "stored"].includes(live.state)
+    || live.allowedBy?.by !== "awaiting") {
     return same ? null
       : left(d, "a newer version is released after the answer");
   }
@@ -186,12 +199,24 @@ Promise<ApprovedPost | null> {
   return { piece: d.key!, post: had.id, state: "updated" };
 }
 
+/** A new film is measured before anything is asked of the client: one
+ * that no platform would take is named now, not at its date. */
+async function unfit(c: Ctx, m: Made): Promise<string | null> {
+  const kind = KINDS[m.slot.content.contentType]!;
+  if (!c.film || !filmClass(kind).rateClass) return null;
+  const why = await c.film(c.client, m.media[0]!, m.slot.slot.platform,
+    kind);
+  return why === null ? null : `its film fails its check: ${why}`;
+}
+
 async function one(c: Ctx, d: Doc): Promise<ApprovedPost | null> {
   const id = idOf("post", c.client, d.period ?? "", d.key!);
   const had = await c.s.get(c.client, "post", id);
   const m = madeOf(c, d);
   if ("why" in m) return left(d, m.why);
-  return had.ok ? follow(c, d, m, had.record as Body) : fresh(c, d, m, id);
+  if (had.ok) return follow(c, d, m, had.record as Body);
+  const why = await unfit(c, m);
+  return why === null ? fresh(c, d, m, id) : left(d, why);
 }
 
 async function listed<T>(s: MarketingStoreOps, client: string,
@@ -204,13 +229,13 @@ async function listed<T>(s: MarketingStoreOps, client: string,
 /** Every approved piece of the client that is not yet a post, or has a
  * newer release. A piece that cannot be one is named with why. */
 export async function storeApprovedPosts(s: MarketingStoreOps,
-  client: string, at: string): Promise<ApprovedPost[]> {
+  client: string, at: string, film?: FilmCheck): Promise<ApprovedPost[]> {
   const docs = await listed<Doc>(s, client, "document");
   const pieces = [...newest(docs, (d) => d.envelope.status === "released"
     && !!d.key && /^(design|video)-deliverable$/.test(
     d.envelope.artifact)).values()];
   if (pieces.length === 0) return [];
-  const c: Ctx = { s, client, at, docs,
+  const c: Ctx = { s, client, at, docs, ...(film ? { film } : {}),
     jobs: await listed<Job>(s, client, "media-job"),
     rows: await listed<Body>(s, client, "capability"),
     actions: await listed<Body>(s, client, "action") };

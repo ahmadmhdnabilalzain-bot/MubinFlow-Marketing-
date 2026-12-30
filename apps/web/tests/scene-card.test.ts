@@ -14,13 +14,14 @@ import { sceneStandIn } from "../src/server/scene-standin";
 import { sceneWords } from "../src/lib/scene-words";
 import { loadFixture } from
   "../../../packages/contract/tests/marketing-fixture";
-import { CLIENT, jobWorld } from "./job-world";
+import { CLIENT, jobWorld, markPaid } from "./job-world";
 
 type W = Awaited<ReturnType<typeof jobWorld>>;
 let w: W;
 const slot = globalThis as unknown as { __mubinScene?: SceneAgent };
 beforeAll(async () => {
   w = await jobWorld();
+  await markPaid(w.kit, w.orderId);
   const folder = mkdtempSync(join(tmpdir(), "scene-card-"));
   mkdirSync(join(folder, CLIENT, w.job), { recursive: true });
   writeFileSync(join(folder, CLIENT, w.job, "tune.json"), JSON.stringify(

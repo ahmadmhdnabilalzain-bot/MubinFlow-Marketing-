@@ -1,6 +1,8 @@
 import { spawnSync } from "node:child_process";
 import path from "node:path";
-import type { MarketingClock } from "@payroll/marketing/marketing";
+import {
+  marketingAnswerAlarm, type MarketingClock,
+} from "@payroll/marketing/marketing";
 import { describe, expect, it } from "vitest";
 import { fileRecords } from "../src/records";
 import { pilotHost } from "../src/pilot-host";
@@ -37,7 +39,7 @@ async function serve(folder: string) {
 }
 
 describe("a service killed in the middle of a step", () => {
-  it("is replaced, and the step runs once more from its start",
+  it("is replaced; the step is held, and runs once on a person's answer",
     async () => {
       const base = await serve(tempRun());
       await tickUntilQuiet(base.s);
@@ -66,10 +68,31 @@ describe("a service killed in the middle of a step", () => {
           .ports, records: rec, settings: { leaseSeconds: LEASE,
             perClient: 4 } });
         await tickUntilQuiet(s);
+        // a start with no result is never bought again by itself
+        const rows = async () => {
+          const l = await p.ports.store.list(CLIENT, "alarm", (a) =>
+            a.subject.startsWith("run ") && !a.closedAt);
+          return l.ok ? l.records.map((r) => r.record.subject) : [];
+        };
+        const held1 = await rows();
+        expect(held1.map((x) => x.slice(4)).sort())
+          .toEqual([...open1].sort());
+        const before = await p.ports.store.list(CLIENT, "agent-run");
+        expect(before.ok && before.records.filter((r) =>
+          open1.includes(r.record.task))).toEqual([]);
+        const at1 = new Date(Date.parse("2027-01-01T00:00:00Z"))
+          .toISOString();
+        for (const subject of held1) {
+          await marketingAnswerAlarm(p.ports.store, CLIENT, "talk-held",
+            subject, at1, "account-manager",
+            { kind: "action", words: "Run it again.", goOn: true });
+        }
+        await tickUntilQuiet(s);
+        expect(await rows()).toEqual([]);
         const got = await held(p, CLIENT);
         expect(got.documents).toEqual(want.documents);
         expect(got.tasks).toEqual(want.tasks);
-        // each step that was inside its run ran again, once, from its start
+        // each step that was inside its run ran once more, on the answer
         const runs = await p.ports.store.list(CLIENT, "agent-run");
         for (const id of open1) {
           const mine = runs.ok ? runs.records.filter((r) =>

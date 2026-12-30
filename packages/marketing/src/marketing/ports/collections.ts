@@ -21,13 +21,15 @@ import {
   MarketingExpectation, MarketingMediaAsset,
   MarketingMediaJob, MarketingPeriodBudget, MarketingPiece,
   MarketingPieceReservation, MarketingPieceSettlement,
-  MarketingPlanApproval, MarketingRevisionOrder,
+  MarketingPlanApproval, MarketingPostAnswer, MarketingRevisionOrder,
   MarketingPlatformCampaign, MarketingPost,
   MarketingProcessedEvent, MarketingProviderFunding, MarketingQueueItem,
   MarketingRelease,
   MarketingScope, MarketingSiteCheckUse, MarketingSiteLook,
   MarketingSpendEntry, MarketingWebUse, MarketingWebMaterial,
-  MarketingWalkStep,
+  MarketingWalkStep, MarketingConsent, MarketingPictureLook,
+  MarketingPictureMarks, MarketingConsentSaid,
+  MarketingConsentRead, MarketingConsentAnswerKept,
   MarketingSitePage, MarketingSiteReading, MarketingSiteSurvey,
   MarketingIntakeChatState,
   MarketingLinkedAccount, MarketingProfileReading, marketingAddressKey,
@@ -50,12 +52,14 @@ import {
   MarketingGrowthTargets, MarketingPublishedFigures,
   MarketingDailyReading, marketingDailyKey, MarketingPostReading,
   MarketingPostJudgement, MarketingLearningNote, MarketingAlarm,
+  MarketingReadFault, MarketingRunStart,
   marketingAlarmKey, MarketingTargetStanding,
   MarketingSignupOrder, MarketingSignupPayment, MarketingSignupInvoice,
   MarketingSignupAccount, MarketingEffortRow, MarketingMeeting,
   MarketingClientNumberRow, MarketingClientFile, MarketingJob,
   MarketingJobEvent, MarketingConceptPick, marketingConceptPickKey,
-  MarketingConceptMore, MarketingConceptTurn, marketingConceptMoreKey,
+  MarketingArabicAsk, MarketingConceptMore, MarketingConceptTurn,
+  marketingConceptMoreKey,
   marketingConceptTurnKey, marketingChatKey,
   MarketingStepRecord, MarketingJobReview,
   MarketingJobTest, MarketingOrderFile, marketingJobEventKey,
@@ -77,9 +81,13 @@ import {
 } from "@payroll/contract";
 import { MarketingGateRecord } from "../services/gate-record";
 import { MarketingPlanShown } from "../services/plan-shown";
+import { MarketingHeldPayment } from "../services/billing-held";
 import {
   MarketingShownOptions, marketingShownOptionsKey,
 } from "../services/shown-options";
+import {
+  MarketingFilmWatch, marketingFilmWatchKey,
+} from "../services/film-watch-record";
 
 function def<S extends z.ZodType>(
   schema: S, key: (r: z.infer<S>) => string, createOnly = false,
@@ -106,6 +114,7 @@ export const MARKETING_COLLECTIONS = {
   "plan-approval": def(MarketingPlanApproval, (r) => r.id),
   "top-up": def(MarketingTopUp, (r) => r.id),
   charge: def(MarketingCharge, (r) => r.id),
+  "held-payment": def(MarketingHeldPayment, (r) => r.id),
   "processed-event": def(MarketingProcessedEvent, (r) => r.id, true),
   "provider-funding": def(MarketingProviderFunding, (r) => r.period),
   piece: def(MarketingPiece, (r) => r.id),
@@ -121,6 +130,7 @@ export const MARKETING_COLLECTIONS = {
   "client-request": def(MarketingClientRequest, (r) => r.id, true),
   "client-change": def(MarketingClientChange, (r) => r.id, true),
   "revision-order": def(MarketingRevisionOrder, (r) => r.id),
+  "post-answer": def(MarketingPostAnswer, (r) => r.id),
   release: def(MarketingRelease, (r) => r.id),
   "gate-result": def(MarketingGateRecord, (r) => r.id),
   batch: def(MarketingBatch, (r) => r.id),
@@ -170,6 +180,13 @@ export const MARKETING_COLLECTIONS = {
   "web-use": def(MarketingWebUse, (r) => `${r.task}/${r.n}`),
   // The pictures filed as the order's material.
   "web-material": def(MarketingWebMaterial, (r) => r.name),
+  "client-consent": def(MarketingConsent, (r) => r.id),
+  "consent-said": def(MarketingConsentSaid, (r) => r.id),
+  "consent-read": def(MarketingConsentRead, (r) => r.id),
+  "consent-answer": def(MarketingConsentAnswerKept, (r) => r.id),
+  "picture-look": def(MarketingPictureLook, (r) => r.print),
+  "picture-marks": def(MarketingPictureMarks,
+    (r) => `${r.order}/${r.service}`),
   "web-walk-step": def(MarketingWalkStep, (r) => `${r.task}/${r.id}`),
   "site-check-use": def(MarketingSiteCheckUse, (r) => `${r.task}/${r.n}`),
   // The survey of the client's own site (LEDGER 4bl): its pages, a
@@ -225,6 +242,8 @@ export const MARKETING_COLLECTIONS = {
   "post-judgement": def(MarketingPostJudgement, (r) => r.post, true),
   "learning-note": def(MarketingLearningNote, (r) => r.week, true),
   alarm: def(MarketingAlarm, marketingAlarmKey),
+  "read-fault": def(MarketingReadFault, (r) => r.id),
+  "run-start": def(MarketingRunStart, (r) => r.id),
   // A question from one agent to a colleague, and the answer.
   consult: def(MarketingConsult, (r) => r.id),
   standing: def(MarketingTargetStanding,
@@ -247,6 +266,8 @@ export const MARKETING_COLLECTIONS = {
   // One more set of five, once for each job (LEDGER 4rf).
   "concept-more": def(MarketingConceptMore, marketingConceptMoreKey, true),
   // Which of the two a set of ideas got: the pick or the ask.
+  // A claimed question to the manager on an Arabic text, written once.
+  "arabic-ask": def(MarketingArabicAsk, (r) => r.id, true),
   "concept-turn": def(MarketingConceptTurn, marketingConceptTurnKey, true),
   "job-review": def(MarketingJobReview,
     (r) => `${r.jobNumber}/${r.artifact}/${r.id}`, true),
@@ -301,9 +322,9 @@ export const MARKETING_COLLECTIONS = {
     (r) => `${r.jobNumber}/${r.providerId}`),
   "provider-guide": def(MarketingGuideDraft, (r) => r.id),
   // The help widget's tickets (LEDGER 4np), written once.
-  "help-ticket": def(MarketingHelpTicket, (r) => r.id, true),
+  "help-ticket": def(MarketingHelpTicket, (r) => r.id),
   // The support page's entries (LEDGER 4rm), written once.
-  "support-entry": def(MarketingSupportEntry, (r) => r.id, true),
+  "support-entry": def(MarketingSupportEntry, (r) => r.id),
   "support-reply": def(MarketingSupportReply, (r) => r.id, true),
   // What needs the owner's decision (refund, price, exception; 4td).
   "owner-decision": def(MarketingOwnerDecision, (r) => r.id, true),
@@ -319,6 +340,8 @@ export const MARKETING_COLLECTIONS = {
   // The options a step showed and the pick (LEDGER 4nz): only added to.
   "shown-options": def(MarketingShownOptions, marketingShownOptionsKey,
     true),
+  // What our team said of one film (its file and version): once.
+  "film-watch": def(MarketingFilmWatch, marketingFilmWatchKey, true),
 } as const;
 
 /** The name of a collection. */

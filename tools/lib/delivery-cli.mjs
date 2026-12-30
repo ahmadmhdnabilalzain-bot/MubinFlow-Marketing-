@@ -119,7 +119,7 @@ export async function deliveryCommand(cmd, file, arg, opts) {
   const w = await open(path.resolve(file), order);
   try {
     if (cmd === 'hosting') {
-      await hosting(w, JSON.parse(fs.readFileSync(arg, 'utf8')), opts);
+      await hosting(w, JSON.parse(fs.readFileSync(arg, 'utf8')));
     } else if (cmd === 'file-build') {
       const d = JSON.parse(fs.readFileSync(arg, 'utf8'));
       // a later build of the order is the next version, never version 1
@@ -149,7 +149,8 @@ export async function deliveryCommand(cmd, file, arg, opts) {
       await adjust(w, order, path.resolve(file), arg, opts);
     } else if (cmd === 'approve') {
       // a concept binds the build (4qh)
-      const unmatched = [...orderTalkProblems(order, opts['jobs-root']),
+      const unmatched = [...orderTalkProblems(order, opts['jobs-root'],
+        path.resolve(file)),
         ...buildMatchProblems(order, Number(opts.version),
           path.resolve(file), { copy: deliveredCopy(w.job) })];
       if (unmatched.length > 0) {
@@ -171,7 +172,8 @@ export async function deliveryCommand(cmd, file, arg, opts) {
       await liveCheck(w, opts);
     } else if (cmd === 'launch') {
       // go-live: the folder is still the approved one (4qh)
-      const p = [...orderTalkProblems(order, opts['jobs-root']),
+      const p = [...orderTalkProblems(order, opts['jobs-root'],
+        path.resolve(file)),
         ...releaseProblems(order, path.resolve(file),
           { copy: deliveredCopy(w.job) }),
       ...await w.m.marketingLaunchProblems(w.store, w.client, w.job,
@@ -194,35 +196,14 @@ const guideFor = (host) => `guide/${GUIDE_PAGE[host] ?? 'index'}.html in `
   + 'the zip shows, step by step, how to connect your own domain name '
   + 'and hosting; you buy them from the provider you choose';
 
-/** Records the hosting answer and says what to do next to connect it
- * (the provider's guide, the route); without --ip and --cname the
- * provider is not looked up and no guide can be filled. */
-async function hosting(w, h, o) {
-  const dc = await import(pkg('domain-connect/src/index.ts'));
-  const looked = o.ip && o.cname && h.domain && h.host !== 'none-yet';
-  const deps = looked ? { http: dc.marketingLiveHttp,
-    lookup: dc.dohLookup(dc.marketingLiveHttp), now: new Date(),
-    records: { ip: o.ip, cname: o.cname },
-    inviteTo: o.invite ?? 'operations@example.invalid',
-    redirectUri: o.redirect ?? 'https://app.mubinflow.ae/domain',
-    lang: o.lang === 'ar' ? 'ar' : 'en' } : null;
-  const r = deps ? await dc.marketingHostingNext(w.env, w.client, w.job,
-    own, h, deps) : await w.m.marketingHostingAnswered(w.env, w.client,
-    w.job, own, h);
+/** Records the hosting answer and says where the zip's guide is. No
+ * record of ours is given: we never host (4qt). */
+async function hosting(w, h) {
+  const r = await w.m.marketingHostingAnswered(w.env, w.client, w.job,
+    own, h);
   say(r, `RECORDED hosting ${h.host}`);
   for (const s of r.steps ?? []) console.log(`STEP ${s.en}`);
   if (r.ok) console.log(`GUIDE ${guideFor(h.host)}`);
-  const n = r.next;
-  if (n?.kind === 'connect') {
-    if (n.guide.ready) {
-      for (const g of n.guide.steps) console.log(`GUIDE ${g.n}. ${g.text}`);
-    } else console.log(`NEXT ${n.guide.text}`);
-    if (n.route?.url) console.log(`LINK ${n.route.url}`);
-    for (const s of n.route?.steps ?? []) console.log(`STEP ${s}`);
-  } else if (r.ok && !n && h.domain && h.host !== 'none-yet') {
-    console.log('NEXT to fill the provider guide with the site host\'s '
-      + 'records, give --ip and --cname');
-  }
 }
 
 async function liveCheck(w, o) {
@@ -230,9 +211,8 @@ async function liveCheck(w, o) {
   const pages = d.readBuild(path.resolve(o['pages-dir'] ?? '.'));
   const r = await d.marketingCheckLiveAndFile(w.env, w.client,
     { kind: 'system', id: 'live-check' },
-    { http: d.withTimeout(d.fetchHttp, 15000),
-      resolver: d.systemResolver }, { jobNumber: w.job, domain: o.domain,
-      pointsAt: { type: o.type ?? 'A', content: o['points-at'] },
+    { http: d.withTimeout(d.fetchHttp, 15000) },
+    { jobNumber: w.job, domain: o.domain,
       version: Number(o.version ?? 1), pages });
   console.log(`${r.result.passed ? 'LIVE' : 'NOT LIVE'} ${o.domain}`);
   for (const p of r.result.problems) console.log(`PROBLEM ${p}`);

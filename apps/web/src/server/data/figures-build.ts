@@ -6,6 +6,7 @@ import {
   marketingActualRate, marketingFigureOfMeasure, marketingStanding,
   marketingTargetPath, MARKETING_WEEK_MIN_DAYS,
 } from "@payroll/engine/marketing";
+import { marketingNeedsGoOn } from "@payroll/marketing/marketing";
 import {
   scrubForClient, type AlarmCard, type FiguresView, type PostCard,
   type ReadingRow, type Span, type Standing, type TargetCard,
@@ -93,16 +94,34 @@ function postsOf(l: Loaded, a: Audience, today: string,
   }).sort((x, y) => x.postedAt < y.postedAt ? 1 : -1);
 }
 
+/** The kinds of alarm a client may see: those about their own figures.
+ * Any other kind is the team's, a new one included until listed. */
+const CLIENT_KINDS = new Set(["post-behind", "week-behind",
+  "days-not-read", "grant-lapse", "spend-pace", "spend-daily-cap",
+  "spend-lifetime-cap", "spend-cost-rise", "spend-no-conversions"]);
+
+const needsOf = (m: MarketingAlarm) => m.shelf === "chat"
+  ? "chat" as const : marketingNeedsGoOn(m) ? "go-on" as const
+    : "declared" as const;
+
+const stillNeeded = (m: MarketingAlarm) => m.answer || !m.noted?.length
+  ? {} : { needs: needsOf(m), noted: m.noted };
+
 function alarmOf(m: MarketingAlarm, a: Audience, now: string,
   rivals: string[]): AlarmCard {
   const words = clean(a, m.clientWords, rivals) ?? "";
-  const ans = m.answer && clean(a, m.answer.words, rivals);
+  // a manager's words are the team's: a client reads only what was written
+  // for them
+  const theirs = a === "operator" ? m.answer?.words : m.answer?.forClient;
+  const ans = theirs && clean(a, theirs, rivals);
   return { kind: m.kind, subject: m.subject, raisedAt: m.raisedAt,
     answerBy: m.answerBy, words, open: !m.answer,
     escalated: m.escalatedAt !== undefined,
     ...(m.answer && ans ? { answer: { kind: m.answer.kind, words: ans,
       at: m.answer.at } } : {}),
-    ...(a === "operator" ? { figures: m.figures } : {}) };
+    ...(a === "operator" ? { figures: m.figures,
+      theirWords: [m.words, ...(m.askings ?? []).map((x) => x.words)]
+        .filter((x): x is string => !!x), ...stillNeeded(m) } : {}) };
 }
 
 function noteOf(l: Loaded, a: Audience) {
@@ -130,7 +149,9 @@ function readingRows(l: Loaded, today: string): ReadingRow[] {
 /** The whole figures view of one client for one audience. */
 export function buildFigures(l: Loaded, a: Audience, today: string,
   now: string, span: Span): FiguresView {
-  const alarms = l.alarms.map((m) => alarmOf(m, a, now, l.rivals))
+  const alarms = l.alarms
+    .filter((m) => a === "operator" || CLIENT_KINDS.has(m.kind))
+    .map((m) => alarmOf(m, a, now, l.rivals))
     .sort((x, y) => x.raisedAt < y.raisedAt ? 1 : -1);
   return { today, span, alarms,
     targets: l.rows.map((r) => targetCard(r, l, today, span)),

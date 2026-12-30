@@ -1,10 +1,11 @@
 // "Received and usable?" and every asker's check: three askings in all,
 // each on the talk's record before it is made, over restarts; then held
 // with the reason. One ruling buys one redo, and only new material.
+import { wordsOf } from './lib/refused-testkit.mjs';
 import 'tsx';
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, ruled, jobTalks } from './lib/had-testkit.mjs';
 import { reopen } from './lib/talk-ruling.mjs';
 import { askerCheck, received } from './lib/talk-seat.mjs';
 import { talkProblems } from './lib/talks.mjs';
@@ -14,7 +15,7 @@ const NO = '{"settled":false,"words":"The hour is missing."}';
 
 /** `reads`: what the maker replies to each asking, the last one for good. */
 function world({ reads, change = true }) {
-  const w = { reads, asks: 0, redos: [], talks: [], material: 'v1',
+  const w = { reads, asks: 0, redos: [], talks: jobTalks(), material: 'v1',
     filed: [], dead: undefined };
   const say = async (_role, step) => {
     if (step === 'rule') return ruled('Say the hour.', false);
@@ -60,7 +61,7 @@ test('runs that die at the ask are counted: three in all', async () => {
   const w = world({ reads: [new Error('OUTAGE')] });
   for (let n = 0; n < 3; n += 1) {
     await assert.rejects(w.run(), /OUTAGE/);
-    w.talks = structuredClone(w.dead);
+    w.talks = jobTalks(structuredClone(w.dead));
   }
   const talk = await w.run();
   assert.equal(w.asks, 3);
@@ -82,7 +83,8 @@ test('one ruling buys one redo, told that it is a ruling', async () => {
   const w = world({ reads: [NO] });
   await w.run();
   const ruledRedos = w.redos.filter(([, isRuling]) => isRuling);
-  assert.deepEqual(ruledRedos, [['Say the hour.', true]]);
+  assert.deepEqual(ruledRedos.map(([q, ruled]) => [wordsOf(q), ruled]),
+    [['Say the hour.', true]]);
   assert.deepEqual(talkProblems(w.talks), []);
 });
 

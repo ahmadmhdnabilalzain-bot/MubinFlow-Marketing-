@@ -3,7 +3,6 @@
 // reads (the code's own constants and the order's own fields, never a
 // copy), how its refusal begins, and the function that runs it. The
 // list is the step's only one: tools/lib/concept-gates.mjs runs it.
-import fs from 'node:fs';
 import { AMBITION_NOTE } from './ambition-gate.mjs';
 import { briefItemsOf, coverageFaults } from './brief-coverage.mjs';
 import { brandKept } from './brand-source.mjs';
@@ -16,6 +15,7 @@ import { conceptCopyProblems } from './concept-copy.mjs';
 import { cardExpandFaults, countsOf } from './concept-expand.mjs';
 import { cardPickOf } from './card-pick.mjs';
 import { benchOfFive } from './concept-set.mjs';
+import { featuresOf } from './needed-file.mjs';
 import { judgeProblems } from './concept-distinct-judge.mjs';
 import {
   DISTINCT_NOTE, distinctProblems, HERO_DEVICES,
@@ -77,14 +77,11 @@ export function conceptDistinctFaults(order, body, read = readText) {
 export function wholeOfferGate(order, body) {
   const suite = suiteRecordOf(order);
   if (!suite) return [];
-  let features = {};
-  try {
-    features = JSON.parse(fs.readFileSync(order.productFeatures?.file,
-      'utf8')).features ?? {};
-  } catch { /* none recorded: the other checks still run */ }
+  const { features, unread } = featuresOf(order);
   const ids = order.wholeOffer?.ids;
-  return approvedOf(body).filter((c) => !ids || ids.includes(c.id))
-    .flatMap((c) => wholeOfferFaults(c, suite, features));
+  return [...unread, ...approvedOf(body)
+    .filter((c) => !ids || ids.includes(c.id))
+    .flatMap((c) => wholeOfferFaults(c, suite, features))];
 }
 
 /** Brief coverage (4xs) on every approved concept: the items the signed

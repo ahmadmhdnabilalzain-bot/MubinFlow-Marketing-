@@ -1,8 +1,9 @@
 // What a film has in hand before its first paid shot: its parts made and
 // judged, the gate passed, every shot's made files bound, and the person
 // taken from the cast sheet.
+import { writeAtomic } from './atomic-write.mjs';
+import { keptOrWait } from './needed-file.mjs';
 import { shapeOfFilm } from './social-genfilm-shape.mjs';
-import fs from 'node:fs';
 import path from 'node:path';
 import { makeParts } from './social-genfilm-parts.mjs';
 import { madeFile, preparedGate, readMade }
@@ -18,8 +19,17 @@ export function castPicture(list, dir, n) {
   const cast = Array.isArray(list?.cast) ? list.cast : [];
   const lead = cast.find((c) => c.lead) ?? cast[0];
   const who = [lead, ...cast.filter((c) => c !== lead)][n];
-  return who?.sheet ? { bytes: fs.readFileSync(at(dir, who.sheet)),
+  return who?.sheet ? { bytes: face(at(dir, who.sheet)),
     costUsd: 0 } : undefined;
+}
+
+/** The cast picture at `file`; unreadable or gone, the film waits. */
+function face(file) {
+  const bytes = keptOrWait(file, 'cast picture');
+  if (bytes) return bytes;
+  throw Object.assign(new Error(`unreadable: the cast picture ${file} `
+    + 'cannot be read (it is gone): put it back; the film waits until then'),
+  { unprepared: true });
 }
 
 /** The plan with each shot's made files; throws before anything is paid
@@ -40,9 +50,9 @@ export async function speakerOf({ film, id, dir, d, list }) {
   // where a sheet is on file the person is that picture: no portrait
   const made = castPicture(list, dir, 0);
   const p = made ?? await d.portrait({ look: film.speaker.look,
-    shape: shapeOfFilm(film) });
+    shape: shapeOfFilm(film), piece: `${id} speaker` });
   const file = at(dir, `${id}-speaker.png`);
-  fs.writeFileSync(file, p.bytes);
+  writeAtomic(file, p.bytes);
   // before the voice is made or bound: a picture that is not one face
   // cannot hold a face from shot to shot (the face measure refuses it)
   const faces = await d.faces(file);

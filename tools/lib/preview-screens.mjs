@@ -7,6 +7,7 @@ import { refusedIds, usableUploads } from './client-pictures.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { intakeIn, mustRead } from './named-intake.mjs';
 
 const EXT = ['.png', '.jpg', '.jpeg', '.webp', '.gif'];
 const IMAGE = /\.(png|jpe?g|webp|gif|avif|svg|bmp|ico)(\?.*)?$/i;
@@ -27,11 +28,14 @@ export function screenFolders(order, opts = {}) {
 
 /** The uploads of the order's signed intake, with their `ref`. */
 function intakeUploads(order) {
+  mustRead(order);
   if (order?.intake?.kind !== 'chat') return [];
   try {
-    return usableUploads(JSON.parse(fs.readFileSync(path.resolve(
-      order.intake.file), 'utf8')).uploads);
-  } catch { return []; }
+    return usableUploads(intakeIn(order.intake.file).uploads);
+  } catch (e) {
+    mustRead(order, e);
+    return [];
+  }
 }
 
 /** The ids of the order's own screen pictures: registered ones and the

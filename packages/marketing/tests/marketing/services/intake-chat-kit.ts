@@ -5,11 +5,14 @@ import {
   MARKETING_INTAKE_FIELDS, type MarketingIntakeService,
 } from "@payroll/contract";
 import {
-  marketingIntakeChat, type MarketingIntakeAgent,
+  marketingIntakeChat, MARKETING_NO_LIST_SHOWN,
+  type MarketingShownList, type MarketingIntakeAgent,
   type MarketingIntakeAgentInput, type MarketingIntakeAgentTurn,
   type MarketingIntakeReviewer, type MarketingIntakeReviewerInput,
   type MarketingIntakeVerdict,
 } from "../../../src/marketing";
+import { marketingIntakeLine }
+  from "../../../src/marketing/services/intake-lines";
 import { t9Rig } from "./t9-kit";
 import { NEEDS, withPositioning } from "./intake-positioning-fixture";
 export { NEEDS };
@@ -27,6 +30,29 @@ export type Script = (i: MarketingIntakeAgentInput) =>
 export const SECTOR = { words: "A home bakery selling custom cakes.",
   id: "food-drink" };
 
+/** A consent line a script lists with no `answer` of its own stands
+ * for one the client agreed to earlier: it is put on the record as
+ * held. How such a line closes is tested in `intake-consent.test.ts`. */
+function heldAlready(i: MarketingIntakeAgentInput,
+  floor: NonNullable<MarketingIntakeAgentTurn["floor"]>) {
+  return floor.filter((f) => {
+    const line = marketingIntakeLine(i.state.service, f.field);
+    if (line?.answer !== "consent" || f.answer !== undefined) return true;
+    // a new object: the record the loop compares against is not touched
+    i.state.floor = { ...i.state.floor, [f.field]: { value: f.value,
+      at: "2026-12-06T09:00:00Z", said: "0" } };
+    return false;
+  });
+}
+
+/** `agent` with its unasked consent lines standing for ones the client
+ * agreed to earlier (see `heldAlready`). */
+export const holding = (agent: MarketingIntakeAgent): MarketingIntakeAgent =>
+  async (i) => {
+    const t = await agent(i);
+    return t.floor ? { ...t, floor: heldAlready(i, t.floor) } : t;
+  };
+
 /** An agent that answers each call from the next script entry. */
 export function scripted(...steps: Script[]) {
   return scriptedWith(true, ...steps);
@@ -40,13 +66,18 @@ export function scriptedWith(first: boolean, ...steps: Script[]) {
     seen.push(i);
     const s = steps[Math.min(n++, steps.length - 1)];
     if (!s) throw new Error("no script");
-    const t = withPositioning(s(i), i.state.floor,
+    // a script may answer slowly
+    const t = withPositioning(await s(i), i.state.floor,
       i.state.positioning !== undefined);
     const spoke = i.state.turns.some((x) => x.from === "client");
     const n2 = t.ready && !i.state.needs && t.needs === undefined
       ? { ...t, needs: NEEDS } : t;
+    const said = { consent: [{ picture: "*",
+      says: "not_mentioned" as const }], ...n2 };
+    const out = said.floor
+      ? { ...said, floor: heldAlready(i, said.floor) } : said;
     return first && spoke && i.state.sector === undefined
-      && n2.sector === undefined ? { ...n2, sector: SECTOR } : n2;
+      && out.sector === undefined ? { ...out, sector: SECTOR } : out;
   };
   return { agent, seen };
 }
@@ -68,18 +99,27 @@ export const YES: MarketingIntakeVerdict = { enough: true, gaps: [] };
 
 export async function chatRig(steps: Script[],
   v: (MarketingIntakeVerdict | Error)[] = [YES],
-  o: { reader?: boolean; logos?: Parameters<typeof worldAnswers>[1] } = {}) {
+  o: { reader?: boolean; logos?: Parameters<typeof worldAnswers>[1];
+    saying?: () => string[] | undefined } = {}) {
   const r = await t9Rig({ site: { world: worldAnswers(worldPages(),
     o.logos ?? {}) } });
   const s = scripted(...steps);
   const rv = verdicts(...v);
   const base = marketingIntakeChat({ ports: r.ports, agent: s.agent,
-    reviewer: rv.reviewer,
+    reviewer: rv.reviewer, saying: o.saying,
     ...(o.reader ? { reader: async ({ bytes }) => ({ ok: true as const,
       text: new TextDecoder().decode(bytes) }) } : {}) });
   /** The client always names its favourite page, so the references the
    * scripts record are ones the client typed (LEDGER 4pj). */
-  const chat = { ...base,
+  // a test with no page declares that it shows no list
+  // `plain` sends only what is typed, as an answer to a question
+  const chat = { ...base, plain: base.reply.bind(base),
+    confirm: (c: string, typed: string, click = false,
+      shown: MarketingShownList = MARKETING_NO_LIST_SHOWN) =>
+      base.confirm(c, typed, click, shown),
+    approve: (c: string,
+      shown: MarketingShownList = MARKETING_NO_LIST_SHOWN) =>
+      base.approve(c, shown),
     reply: (c: string, w: string) => base.reply(c, `${w} ${LIKES}`) };
   return { r, chat, seen: s.seen, reviews: rv.seen };
 }

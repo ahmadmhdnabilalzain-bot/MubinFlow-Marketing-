@@ -7,6 +7,7 @@ import { openPilot } from "../src/host";
 import { buildPage } from "../src/page";
 import { readEntered, readWalks } from "../src/ledger";
 import { readRuns } from "../src/sinks";
+import { answerHeld, ranOnce, running } from "./held-kit";
 import { CLIENT, ROOT, decisionsOf, scripted, tempRun } from "./kit";
 
 const names = async (folder: string) => {
@@ -42,7 +43,18 @@ describe("a run killed and started again", () => {
     const b = await openPilot({ folder: cut, root: ROOT,
       session: scripted() });
     if (!b.ok) throw new Error(b.message);
+    const were = await running(b.pilot);
+    const first = await drive(b.pilot, decisionsOf());
+    const held = await answerHeld(b.pilot, were);
+    // the operator is told who answers, not that nobody can
+    const said = first.lines.filter((l) => l.includes("is blocked"));
+    expect(said).toHaveLength(held.length);
+    for (const line of said) {
+      expect(line).toContain("waits for the Account Manager");
+      expect(line).not.toContain("Nobody on file can answer");
+    }
     const stop = await drive(b.pilot, decisionsOf());
+    await ranOnce(b.pilot, held);
     await b.pilot.close();
     expect(stop.state).toBe("waiting");
     const end = await names(cut);

@@ -7,6 +7,8 @@
 // stops a closed order's flow by marking its record `closed`. Every
 // change of stage queues one plain message. Paid steps ask the spend
 // rule first; a refusal holds the step and asks the client to pay.
+import { delayed, delayMatter, delayPromise } from "./delay-lines";
+import { loadTable, minutesFor } from "./step-times";
 import { readLeftOver } from "./social-order-comments";
 import { recordStops } from "./stops";
 import { jobFailed, runSlot, type JobEnv, type JobRan } from "./jobs";
@@ -23,8 +25,9 @@ import type { OrderState } from "./types";
 import {
   guarded, keep, tell, type OrderKind, type OrderRecord,
 } from "./order-kind";
-import { holdReleased, holdRun } from "./order-held";
-import { AFTER_TALK, waitLasts } from "./order-stuck";
+import { holdReleased, holdRun, stepDone }
+  from "./order-held";
+import { AFTER_TALK, unstuck, waitLasts } from "./order-stuck";
 export type { OrderKind, OrderRecord } from "./order-kind";
 
 /** An endless-loop guard, well above the real count of steps. */
@@ -62,13 +65,27 @@ async function announce(e: JobEnv, k: OrderKind, client: string,
 /** Said as the step's run begins, once: never while it only waits. */
 const begin = (e: JobEnv, k: OrderKind, client: string, order: string,
   st: OrderState, at: string) => async () => {
-  const time = await timeLeft(e, stretch([st.step, ...(st.ahead ?? [])]));
-  await tell(e, client, `order/${order}/${st.step}`, at, "stage",
-    (k.words ?? say).working(st.step, time));
+  const steps = stretch([st.step, ...(st.ahead ?? [])]);
+  const time = await timeLeft(e, steps);
+  const minutes = minutesFor(steps, await loadTable(e.records));
+  await delayPromise(e, client,
+    delayMatter(`${k.record}:${order}`, `${order}:${st.step}`),
+    new Date(Date.parse(at) + minutes * 60_000).toISOString(),
+    () => tell(e, client, `order/${order}/${st.step}`, at, "stage",
+      (k.words ?? say).working(st.step, time)));
 };
 
 /** Why a step did not start for a reason on our side. */
 const OUR_SIDE = /^(missing-tool|premake)/;
+
+/** The fixed lines the order still owes; the same key is one message. */
+async function tellOwed(e: JobEnv, client: string, order: string,
+  st: OrderState, at: string) {
+  for (const o of st.owed ?? []) {
+    await tell(e, client, `order/${order}/${o.key}`, at, "stage",
+      say[o.line]);
+  }
+}
 
 async function one(e: JobEnv, row: JobRow, k: OrderKind, client: string,
   order: string, at: string, zone: string, out: JobRan[]) {
@@ -76,8 +93,13 @@ async function one(e: JobEnv, row: JobRow, k: OrderKind, client: string,
   const rk = `${client}/${order}`;
   for (let n = 0; n < MAX_STEPS; n++) {
     const st = await p.state(client, order);
+    await tellOwed(e, client, order, st, at);
     let rec = await e.records.get<OrderRecord>(k.record, rk);
-    if (rec?.closed) return;
+    if (rec?.closed) return unstuck(e, client, order, at);
+    // another step than the one told: that wait is over
+    if (rec !== undefined && rec.step !== st.step) {
+      await unstuck(e, client, order, at);
+    }
     // handing the files over, or calling the order finished, is delivery
     if (st.done ? !rec?.done : st.step.split(":").at(-1) === "delivery") {
       const why = await deliveryHold(e, client, order);
@@ -96,7 +118,7 @@ async function one(e: JobEnv, row: JobRow, k: OrderKind, client: string,
       return;
     }
     if (rec?.held !== undefined && rec.step === st.step
-      && !await holdReleased(e, k, client, order, rk, rec)) {
+      && !await holdReleased(e, k, client, order, rk, rec, at)) {
       out.push({ job: `${k.record}:${order}`, slot: st.step,
         state: "held" });
       return;
@@ -113,6 +135,7 @@ async function one(e: JobEnv, row: JobRow, k: OrderKind, client: string,
         ahead: [...(st.ahead ?? [])] };
     }
     if (st.until !== undefined) {
+      rec = { ...rec, until: st.until };
       await keep(e, k, rk, rec, waitedFor(st));
       out.push({ job: `website-order:${order}`, slot: st.step,
         state: "waiting-time" });
@@ -139,14 +162,22 @@ async function one(e: JobEnv, row: JobRow, k: OrderKind, client: string,
         await e.records.put(k.record, rk, rec);
         const r = await guarded(e, k, client, order, st.step, at,
           begin(e, k, client, order, st, at));
-        if (!r.ok) why = r.message;
-        if (!r.ok && r.code === "held") {
-          await holdRun(e, client, order, rec, r, at);
+        if (r.ok) {
+          await stepDone(e, client, order, rec, at, st.step);
           await e.records.put(k.record, rk, rec);
         }
+        if (!r.ok) why = r.message;
+        if (!r.ok && r.code === "held") {
+          await holdRun(e, client, order, rec, r, at, st.step);
+          await e.records.put(k.record, rk, rec);
+          await tellOwed(e, client, order, await p.state(client, order), at);
+        }
         if (!r.ok && OUR_SIDE.test(r.message)) {
-          await tell(e, client, `order/${order}/waiting/${st.step}`, at,
-            "stage", say.waitingOnUs);
+          await delayed(e, client, {
+            matter: delayMatter(`website-order:${order}`,
+              `${order}:${st.step}`), at, promises: true, waits: true,
+            first: say.waitingOnUs,
+            key: `order/${order}/waiting/${st.step}` });
         }
         return r;
       }, !k.paid.includes(st.step));

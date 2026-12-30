@@ -13,6 +13,13 @@ import { standInAsk } from './cards-standin.mjs';
 import { otherOrder } from './cards-test-kit.mjs';
 import { PNG } from './preview-testkit.mjs';
 
+/** An order's intake that says nothing: the steps must be able to read it. */
+function intake(dir) {
+  const file = path.join(dir, 'intake.json');
+  fs.writeFileSync(file, '{}');
+  return file;
+}
+
 /** A made-up paid order on the card path; returns its file. */
 export function cardOrder(more = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'card-order-'));
@@ -32,7 +39,7 @@ export function cardOrder(more = {}) {
       'systems'] }, orderVersion: 1,
     orderId: 'acme-clinics', signed: ['client-brief'],
     payments: [{ order: 'acme-clinics', paid: true }],
-    intake: { file: path.join(dir, 'none.json') }, ...more }));
+    intake: { file: intake(dir) }, ...more }));
   return file;
 }
 
@@ -59,7 +66,7 @@ export function standInDeps(file, o = {}) {
       ...facts.products, ...facts.actions, ...facts.marks] }) };
   };
   const deps = { models: modelsOf(), readerModel: readerModel(),
-    brandDir: path.dirname(file),
+    brandDir: path.dirname(file), jobsRoot: path.dirname(file),
     ask: async (q) => {
       if (q.prompting) return standInWriter(q);
       calls.push('ask');

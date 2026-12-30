@@ -7,7 +7,8 @@ import { charge, chargeEnd, storage } from './money.mjs';
 import { stamped } from './agent/names.mjs';
 import { dropState, health, loadState, outDir, saveState } from
   './client.mjs';
-import { rentKeeper, VOLUME_GB } from './store.mjs';
+import { keeperName, rentKeeper, VOLUME_GB } from './store.mjs';
+import { backIn } from './rental.mjs';
 import { STORE } from './agent/keeper.mjs';
 import { end, terminate } from './rent.mjs';
 import { fetchKept, listKept, upload } from './kept.mjs';
@@ -36,16 +37,16 @@ export async function store(lane, d = { rentKeeper, health, sleep,
   try { have = loadState(slot(lane)); } catch { /* none yet */ }
   if (have && await answers(have, d, fresh)) return have;
   const token = randomBytes(32).toString('hex');
-  const got = { ...await d.rentKeeper({ lane, token,
-    replaceId: have?.id }), token };
-  if (have) await d.charge?.(have);
+  const got = { token, ...await d.rentKeeper({ lane, token,
+    replaceId: have?.id }) };
+  if (have && have.id !== got.id) await d.charge?.(have);
   saveState(slot(lane), got);
   d.storage?.(VOLUME_GB);
   for (const end = d.clock() + 8 * 60_000; d.clock() < end;) {
     if ((await d.health(got)).ready) return got;
     await d.sleep(5000);
   }
-  await d.terminate(got.id);
+  await backIn(keeperName(lane), () => d.terminate(got.id));
   await d.charge?.(got);
   dropState(slot(lane));
   throw new Error('the store machine was not ready in 8 minutes');
@@ -74,7 +75,7 @@ export async function keep(s, site, files, lane,
 export async function keepCommand(cmd, rest, lane, args, stopper = end) {
   if (cmd === 'kept' && rest[0] === 'stop') {
     const s = loadState(slot(lane));
-    await stopper(s.id);
+    await backIn(keeperName(lane), () => stopper(s.id));
     charge(s, {});
     dropState(slot(lane));
     return { ended: s.card, volume: 'stays' };

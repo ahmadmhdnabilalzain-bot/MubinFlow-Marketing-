@@ -155,12 +155,21 @@ const PUBLIC = ['tools/lib/search-index-keep.mjs'];
 // a scenario that puts a stand-in behind fetch before anything runs
 const STOOD_IN = ['tools/prompt-door-make-scenario.mjs'];
 
+// test runs of a paid road in their own process, a fake fal behind fetch
+const FAKE_FAL = ['fixtures/preview-kill-door', 'lib/paid-kill-run',
+  'lib/paid-reader-run', 'lib/paid-piece-run', 'lib/refused-order-testkit',
+  'lib/save-first-run', 'lib/lost-still-kit'].map((f) => `tools/${f}.mjs`);
+
+// its one fetch is text of the site it builds: a browser reads a local file
+const PAGE_TEXT = ['tools/lib/page-seen-testkit.mjs'];
+
 test('4md: no tool sends a paid call except through the gateway', () => {
   // claude-spawn.mjs only starts the process; its callers are checked
   const bad = files(['tools'], ['.mjs'])
     .filter((f) => f !== 'tools/lib/claude-spawn.mjs'
       && !UNPAID.includes(f) && !WRAPS.includes(f)
-      && !PUBLIC.includes(f) && !STOOD_IN.includes(f))
+      && !PUBLIC.includes(f) && !STOOD_IN.includes(f)
+      && !FAKE_FAL.includes(f) && !PAGE_TEXT.includes(f))
     .flatMap((f) => ungated(f, rd(f)));
   assert.deepEqual(bad, []);
   // only our machine's or a site's own address, never a paid host
@@ -176,6 +185,15 @@ test('4md: no tool sends a paid call except through the gateway', () => {
     // the real fetch is never kept, so no call can reach a vendor
     assert.match(rd(f), /^globalThis\.fetch = async/m, f);
     assert.doesNotMatch(rd(f), /=\s*globalThis\.fetch\b|=\s*fetch\b/, f);
+  }
+  for (const f of FAKE_FAL) {
+    assert.match(rd(f), /^\s*globalThis\.fetch = async/m, f);
+    assert.match(rd(f), /(fake|reader)Fal\(/, f);
+    assert.doesNotMatch(rd(f), /=\s*globalThis\.fetch\b|=\s*fetch\b/, f);
+  }
+  for (const f of PAGE_TEXT) {
+    assert.deepEqual(rd(f).match(/\bfetch\([^)]*\)/g),
+      ['fetch("data.json")'], f);
   }
   assert.deepEqual(ungated('tools/x.mjs', 'await fetch(url)'),
     ['tools/x.mjs']);

@@ -10,6 +10,15 @@
 // Either half can stand alone: a change for a service the order does
 // not hold is refused in plain words. The order's records are a plain
 // door (a record under a collection and a key), as the service keeps.
+import {
+  marketingAnsweringTurns, marketingFiledFor, marketingHolding,
+  marketingRepliedWith,
+  marketingUnfiled,
+}
+  from "./chat-once";
+import type { MarketingDeclared } from "@payroll/contract";
+import { marketingReadSaid, type MarketingSecondSeat }
+  from "./consent-said";
 import { marketingCardRefusal } from "./card-words";
 import {
   marketingSaidFor, marketingWords, marketingWordTurns,
@@ -28,7 +37,8 @@ export type ComboBy = { kind: "client"; id: string };
 export type ComboConcept = ComboShown & { said: string; by: ComboBy;
   at: string };
 export type ComboChange = { half: ComboHalf; matter: "taste" | "fact";
-  change: string; said: string; by: ComboBy; at: string };
+  change: string; said: string; by: ComboBy; at: string;
+  answers?: string[] };
 
 /** The combined order: the member order of each service it holds, the
  * one concept, and the changes asked (each belongs to one service). */
@@ -46,7 +56,8 @@ type Pending = { kind: "concept"; concept: string; headline: string;
   | { kind: "change"; half: ComboHalf; matter: "taste" | "fact";
     change: string; at: string };
 export type ComboChatState = { turns: { from: "client" | "agent";
-  text: string; at: string }[]; pending?: Pending; notice?: string };
+  text: string; at: string; answers?: string[] }[]; pending?: Pending;
+  notice?: string };
 
 export type ComboAgentInput = {
   turns: { from: "client" | "agent"; text: string }[];
@@ -58,15 +69,24 @@ export type ComboAgentInput = {
   left: Partial<Record<ComboHalf, number>>;
   notice?: string | undefined;
 };
-export type ComboAgentTurn = { say: string; concept?: string | undefined;
+export type ComboAgentTurn = {
+  /** What the client's message said of pictures or pages. */
+  consent?: MarketingDeclared | undefined;
+  say: string; concept?: string | undefined;
   change?: { half: ComboHalf; matter: "taste" | "fact"; text: string }
   | undefined; confirmed?: boolean | undefined;
   withdrawn?: boolean | undefined };
 export type ComboAgent = (i: ComboAgentInput) => Promise<ComboAgentTurn>;
 
 export type ComboChatDeps = { records: ComboRecords;
-  ports: Pick<MarketingPorts, "clock">; agent: ComboAgent;
-  tries?: number };
+  ports: Pick<MarketingPorts, "clock" | "store">; agent: ComboAgent;
+  tries?: number; second?: MarketingSecondSeat | undefined;
+  /** The client messages the turn's words are, when the host names
+   * them: the client's turns are marked with them. */
+  saying?: (() => string[] | undefined) | undefined;
+  /** The client messages the turn's reply answers: one reply to them is
+   * stored. */
+  answers?: (() => string[] | undefined) | undefined; };
 type Answer = MarketingAnswer<{ say: string; filed?: "concept" | "change" },
   string>;
 const MAX_CHANGE = 600;
@@ -201,8 +221,13 @@ export function marketingComboChat(d: ComboChatDeps) {
     if (!combo) return marketingRefuse("no-order", "no such order");
     const st = (await d.records.get<ComboChatState>("combo-chat",
       `${client}/${id}`)) ?? { turns: [] };
-    const turns = [...st.turns,
-      ...marketingWordTurns("client" as const, said, at)];
+    const given = marketingRepliedWith(st.turns, d.answers?.());
+    if (given) return marketingOk({ say: given });
+    const turns = [...st.turns, ...marketingHolding(marketingWordTurns(
+      "client" as const, said, at), d.saying?.())];
+    // on file before anything reads it
+    await d.records.put("combo-chat", `${client}/${id}`,
+      { ...st, turns });
     return turn({ combo, st: { ...st, turns }, by, at,
       said: marketingSaidFor(said), ctx });
   }
@@ -221,6 +246,11 @@ export function marketingComboChat(d: ComboChatDeps) {
       const t = await d.agent(input).catch((e: unknown) =>
         e instanceof Error ? e : new Error(String(e)));
       if (t instanceof Error) { notice = t.message; break; }
+      // a no said here counts like one said anywhere
+      await marketingReadSaid({ ...d.ports, second: d.second },
+        { client: combo.client, chat: `combo-chat/${combo.id}`, at: x.at,
+          words: st.turns.filter((l) => l.from === "client").at(-1)?.text
+            ?? "", first: t.consent });
       const j = judge(t, input);
       if (j !== null) { notice = j; continue; }
       return conclude({ ...x, t });
@@ -235,8 +265,9 @@ export function marketingComboChat(d: ComboChatDeps) {
     ctx: { concepts: readonly ComboShown[] } }): Promise<Answer> {
     const { combo, st, t, by, at, said } = x;
     const say = marketingWords(t.say);
-    const next: ComboChatState = { turns: [...st.turns,
-      ...marketingWordTurns("agent", say, at)] };
+    const next: ComboChatState = { turns: marketingAnsweringTurns([
+      ...st.turns, ...marketingWordTurns("agent", say, at)],
+    d.answers?.()) };
     const p = st.pending;
     let filed: "concept" | "change" | undefined;
     if (t.confirmed === true && p) {
@@ -255,9 +286,12 @@ export function marketingComboChat(d: ComboChatDeps) {
     if (p.kind === "concept") {
       combo.concept = { id: p.concept, headline: p.headline,
         idea: p.idea, said, by, at };
-    } else {
+    } else if (!marketingFiledFor(combo.changes, d.answers?.(),
+      (c) => c.change === p.change)) {
+      const answers = marketingUnfiled(combo.changes, d.answers?.());
       combo.changes.push({ half: p.half, matter: p.matter,
-        change: p.change, said, by, at });
+        change: p.change, said, by, at,
+        ...(answers?.length ? { answers } : {}) });
     }
     await d.records.put("combo-order", `${combo.client}/${combo.id}`,
       combo);

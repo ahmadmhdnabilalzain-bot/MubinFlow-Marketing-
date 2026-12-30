@@ -48,7 +48,7 @@ export const PAID_STEPS: readonly string[] = ["council-record",
   "concept-cards", "card-preview",
   "website-concept", "concept-preview", "website-concept-pictures",
   "website-visuals", "website-design", "website-motion", "website-build",
-  "build-match", "bar-compare"];
+  "change-round", "build-match", "bar-compare"];
 
 /** Steps nobody takes yet (4sm): the maker's work is filed and waits
  * for the judging the owner has held. No person, no client message. */

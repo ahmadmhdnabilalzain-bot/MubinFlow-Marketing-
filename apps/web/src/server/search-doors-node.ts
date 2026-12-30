@@ -20,7 +20,11 @@ export type SearchView =
     revised: number; arabicShown: boolean; hours: number;
     items: { id: string; section: string; level: string; owner: string;
       title: string; fix: string; where: string[] }[];
-    fix?: FixView };
+    fix?: FixView;
+    /** The delivered pack can be downloaded. */
+    pack?: true;
+    /** The filed monthly report, when it was sold. */
+    report?: string };
 
 /** The changes the client's own WordPress can make (LEDGER 4vy), as
  * they read them: now and as it will be, and the words of the buttons. */
@@ -31,6 +35,18 @@ export type FixView = { state: string; canAnswer: boolean;
   words: Record<string, string> };
 
 const COLLECTION = "search-order";
+
+/** The delivered zip of an order, where it may leave: delivered, approved
+ * by the client (or their silence) and paid (LEDGER 4kv). */
+export async function searchPack(records: ServiceRecords, client: string,
+  id: string): Promise<{ name: string; ref: string; approved: boolean;
+  paid: boolean } | null> {
+  const o = await records.get<SearchOrder>(COLLECTION, `${client}/${id}`);
+  if (!o || o.client !== client || !o.done.includes("handover")
+    || !o.zip?.ref) return null;
+  return { name: o.zip.name, ref: o.zip.ref, paid: o.paid,
+    approved: o.done.includes("client-approval") };
+}
 
 /** The order's own id from the piece parameter `search/<id>`. */
 export const searchIdOf = (piece: string | undefined): string | null => {
@@ -69,6 +85,7 @@ export async function searchViewOf(records: ServiceRecords,
   const o = await records.get<SearchOrder>(COLLECTION, `${client}/${id}`);
   if (!o || o.client !== client) return { found: false };
   const shown = o.done.includes("preview") && !!o.set;
+  const pack = await searchPack(records, client, id);
   const approved = o.done.includes("client-approval");
   const state = approved ? "approved" : shown ? "waiting" : "preparing";
   return { found: true, id: o.id, site: o.site, state,
@@ -81,7 +98,9 @@ export async function searchViewOf(records: ServiceRecords,
       id: i.id, section: i.section, level: i.level, owner: i.owner,
       title: i.title[lang], fix: i.fix[lang],
       where: i.evidence.map((e) => e.url).slice(0, 5) })),
-    ...(fixViewOf(o, lang) ? { fix: fixViewOf(o, lang)! } : {}) };
+    ...(fixViewOf(o, lang) ? { fix: fixViewOf(o, lang)! } : {}),
+    ...(pack?.approved && pack.paid ? { pack: true as const } : {}),
+    ...(o.report ? { report: o.report.text } : {}) };
 }
 
 export type SearchAct = { kind: "approve" }

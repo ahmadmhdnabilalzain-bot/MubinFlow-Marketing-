@@ -9,7 +9,7 @@ import path from 'node:path';
 import {
   keepOrderFile, profileGaps, keepOrder,
 } from './lib/order-profile.mjs';
-import { writeOrderFile } from './lib/hand-edit.mjs';
+import { readOrderFile, writeOrderFile } from './lib/hand-edit.mjs';
 import { runCommand } from './lib/visual-flow-commands.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'op-'));
@@ -50,7 +50,8 @@ test('writing an order files what the client said, once', () => {
     && f.say.includes('too dark')));
   assert.deepEqual(d.approved.map((x) => [x.kind, x.seat]),
     [['chosen', 'account-manager']]);
-  writeOrderFile(w.file, amended(w.order));
+  // a later writer reads the file first, as every writer does
+  writeOrderFile(w.file, amended(readOrderFile(w.file)));
   assert.deepEqual(read(w.profile), d);
 });
 
@@ -149,7 +150,8 @@ test('a copy of one of our orders never writes the filed profile', () => {
 test('a pick with no date never replaces a dated one', () => {
   const w = world();
   writeOrderFile(w.file, amended(w.order));
-  writeOrderFile(w.file, { ...w.order, picks: [{ pick: 'card-old' }] });
+  writeOrderFile(w.file,
+    { ...readOrderFile(w.file), picks: [{ pick: 'card-old' }] });
   const [held] = read(w.profile).approved;
   assert.match(held.say, /card-b-1/);
 });

@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { heldRoad, releaseLogo } from './logo-held.mjs';
 import { listKit, makers, orderStore } from './logo-run.mjs';
 import { drawRoute } from './logo-routes.mjs';
 
@@ -96,8 +97,8 @@ export function hostMakers({ records, root, events, sheetOf, ports,
     const { dir, st } = await open(c, o);
     const ready = await sheeted(st, c, o);
     if (!ready.ok) return ready;
-    return ports(dir, { brief: st.get('brief.json'),
-      sheet: st.get('sheet.json'), client: c, order: o }).brief();
+    return heldRoad(dir, o, () => ports(dir, { brief: st.get('brief.json'),
+      sheet: st.get('sheet.json'), client: c, order: o }).brief());
   };
 
   /** One step of the real makers, with the sheet made first. */
@@ -109,7 +110,7 @@ export function hostMakers({ records, root, events, sheetOf, ports,
       sheet: st.get('sheet.json'), client: c, order: o,
       signed: signedOf(await events(c, o),
         st.get('sheet.json').tradeName.en) }) });
-    const r = await m[name](c, o, arg);
+    const r = await heldRoad(dir, o, () => m[name](c, o, arg));
     if (r.ok && publish) await publish(st, c, o);
     return r;
   };
@@ -136,6 +137,7 @@ export function hostMakers({ records, root, events, sheetOf, ports,
     maySpend: async (c, o) => makers({ st: (await open(c, o)).st })
       .maySpend(c, o),
     brief,
+    release: async (c, o, said) => releaseLogo(dirOf(c, o), o, said),
     routes: step('routes', shown),
     adjust: step('adjust', shown),
     revise: step('revise', shown),

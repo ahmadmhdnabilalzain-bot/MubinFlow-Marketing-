@@ -10,8 +10,14 @@ const APP = 'apps/web/src/app';
 // Routes that send no agency work.
 const NOT_WORK = {
   'api/pay/callback/route.ts': 'a payment answer',
+  'client/messages/report/[order]/route.ts':
+    'a redirect to the client\'s own report, with no body',
+  'away/route.ts': 'a line saying the service is away, no file',
   'api/v1/[...path]/route.ts': 'data, no file bytes of its own',
   'invoices/[client]/[number]/route.ts': 'the invoice',
+  // shown before release so the team can judge it: a client's session
+  // gets 404, no session 401 (team-order-film.test.ts)
+  'api/team-film/route.ts': 'the team\'s own watch of a film',
   'owner/reports/file/route.ts': 'the owner\'s reports',
   'owner/reports/schedule/route.ts': 'the owner\'s reports',
   'client/model/[job]/route.ts': 'the client\'s own uploaded model',
@@ -27,7 +33,7 @@ const routes = (dir) => fs.readdirSync(dir, { withFileTypes: true })
     : e.name === 'route.ts' ? [path.join(dir, e.name)] : []));
 const SENDS = /new (Next)?Response\(|commerceDoor/;
 const GATED = new RegExp(
-  "\\b(release|conceptImage|copyOfRef|zipOf|mayGoClean)\\(");
+  "\\b(release|conceptImage|handOut|zipOf|mayGoClean)\\(");
 // read for a road that gates below its route file
 export const conceptsGated = () => /await release\(/.test(fs.readFileSync(
   path.join(ROOT, 'apps/web/src/server/data/mine-concepts.ts'), 'utf8'));

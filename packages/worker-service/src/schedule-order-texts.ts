@@ -4,7 +4,9 @@
 // The words are the `schedule-order` group of the client Arabic store
 // (org/client-arabic/): the Arabic is shown once the group has its gate
 // record (4me); until then the client reads the English.
-import { marketingClientLine } from "@payroll/contract";
+import { dayIn, NAMES } from "./social-order-lines";
+import { marketingClientLine, marketingClientLineHeld }
+  from "@payroll/contract";
 
 export type Words = { en: string; ar: string };
 
@@ -27,24 +29,33 @@ export const calendarReady = (n: number, first: string): Words =>
   say("calendarReady", { n, first });
 
 
-export const silenceReminder = (id: string, by: string): Words =>
-  say("silenceReminder", { id, by });
-export const posted = (id: string, when: string): Words =>
-  say("posted", { id, when });
+export const posted = (day: string, platform: string): Words => {
+  const line = (lang: "en" | "ar") => say("postedOut", {
+    day: dayIn(day, lang), platform: NAMES[platform] ?? platform });
+  const ar = marketingClientLineHeld("schedule-order.postedOut")
+    ? "en" : "ar";
+  return { en: line("en").en, ar: line(ar).ar };
+};
 
-export const held = (id: string, why: string): Words =>
-  say("held", { id, why });
+/** A line about one post, named in each language. */
+const ofPost = (id: string, post: Words,
+  vars: Record<string, string> = {}): Words => ({
+  en: marketingClientLine(id, { ...vars, post: post.en }).en,
+  ar: marketingClientLine(id, { ...vars, post: post.ar }).ar });
 
-export const postYourself = (id: string): Words =>
-  say("postYourself", { id });
-export const slotMoved = (id: string, when: string): Words =>
-  say("slotMoved", { id, when });
+export const held = (post: Words, why: string): Words =>
+  ofPost("schedule-order.heldPost", post, { why });
+export const postYourself = (post: Words): Words =>
+  ofPost("schedule-order.postYourself", post);
+export const slotMoved = (post: Words, when: string): Words =>
+  ofPost("schedule-order.slotMoved", post, { when });
 
 export const tiktokChoices = (account: string): Words =>
   marketingClientLine("tiktok-choices.ask", { account });
 
-export const partly = (id: string, went: string, missed: string): Words =>
-  marketingClientLine("tiktok-choices.partly", { id, went, missed });
+export const partly = (post: Words, went: string,
+  missed: string): Words =>
+  ofPost("schedule-order.partlyPost", post, { went, missed });
 
 export const campaignAsk = (aed: number, days: number): Words =>
   say("campaignAsk", { aed, days });

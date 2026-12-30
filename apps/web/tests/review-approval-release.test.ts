@@ -13,7 +13,9 @@ fs.mkdirSync(path.join(at, "build"), { recursive: true });
 fs.writeFileSync(path.join(at, "build", "index.html"), "<html></html>");
 fs.writeFileSync(path.join(at, "order.json"), JSON.stringify({
   jobNumber: "J-1",
-  records: [{ artifact: "website-build", buildDir: "build" }] }));
+  records: [{ artifact: "website-build", buildDir: "build" }],
+  // a build that may leave has passed its page review
+  pageReviews: [{ record: "1|build|", outcome: "pass" }] }));
 vi.spyOn(console, "error").mockImplementation(() => {});
 vi.stubEnv("MARKETING_ORDERS_DIR", dir);
 afterAll(() => {

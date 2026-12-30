@@ -40,7 +40,7 @@ test('the senior review of a post is in the design step, a film is not',
       assert.equal(await named(async (note) => {
         await seniorSeam({ briefOf: async () => ({}),
           written: () => ({ kind }), asWritten: async () => ({}),
-          dir: () => '/none',
+          dir: () => '/none', jobOf: (o) => o,
           wishFaults: async () => { note(); return ['stop']; } })
           .senior('c', 'o', { id: 'p1' });
       }), want, kind);
@@ -49,7 +49,7 @@ test('the senior review of a post is in the design step, a film is not',
 
 test('the design of a post is in the design step', async () => {
   assert.equal(await named(async (note) => {
-    const { designed } = judgingDoors({ dir: () => '/none',
+    const { designed } = judgingDoors({ dir: () => '/none', jobOf: () => 'J-1',
       talksOf: () => ({ save: () => {} }),
       sidecar: () => '/none/x', briefOf: async () => {
         note();

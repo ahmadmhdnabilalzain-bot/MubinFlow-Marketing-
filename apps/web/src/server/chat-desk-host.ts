@@ -4,17 +4,18 @@
 import { withAsides } from "../lib/thread";
 import { randomUUID } from "node:crypto";
 import {
-  marketingKeyedId, marketingUseLineFinder,
+  marketingHeldAlarm, marketingKeyedId, marketingShown,
+  marketingUseLineFinder,
 } from "@payroll/marketing/marketing";
 import { chatStandIn } from "./chat-standin";
 import { chatDesk, type ChatDesk } from "./chat-desk";
 import { deskEngine } from "./chat-desk-engine";
+import { deskIsDown, noteDesk, TICK_MS } from "./desk-health";
 import { kit } from "./host";
 import { talkStoreRefusal } from "./talk-store-start";
 import { loadServer } from "./load";
 import { records } from "./chat";
 
-const TICK_MS = 5_000;
 type Held = { desk?: Promise<ChatDesk>; timer?: NodeJS.Timeout };
 const slot = ((globalThis as unknown as { __mubinDesk?: Held })
   .__mubinDesk ??= {});
@@ -31,10 +32,42 @@ async function judge(text: string, client: string) {
   return m.judgePresence(text, client);
 }
 
+/** One alert for each `id` in the host's book, which our screens list and
+ * a restart keeps: the notices' own list lives in memory. A host that
+ * keeps files has no book: the log and the health address say it. */
+async function alert(id: string, subject: string, message: string) {
+  const book = (await kit()).prod?.alerts.book;
+  // one for one cause and day (Gulf time), across restarts
+  const day = new Date(Date.now() + 4 * 3_600_000).toISOString();
+  const key = `work-stopped:${id}:${day.slice(0, 10)}`;
+  if (!book || await book.get(key)) return;
+  await book.put({ id: key, rule: "work-stopped", severity: "critical",
+    client: null, subject, message, raisedAt: new Date().toISOString(),
+    sends: {} });
+}
+
+/** The held row of a chat on the Account Manager's list: none beside one
+ * still open; a new one once that is answered or closed. */
+async function heldRow(client: string, talk: string, cause: string,
+  now: string) {
+  const { store } = (await kit()).ports;
+  const open = await store.list(client, "alarm", (a) =>
+    a.kind === "talk-held" && a.subject.startsWith(`chat ${talk} @`)
+    && a.answer === undefined && a.closedAt === undefined);
+  if (open.ok && open.records.length > 0) return;
+  if (!await marketingHeldAlarm(store, client, `chat ${talk} @${now}`,
+    "your chat with us",
+    marketingShown(`chat ${client}/${talk} keeps failing: ${cause}`, 400),
+    now,
+    "run")) console.error(`no held row for chat ${client}/${talk}`);
+}
+
 async function team(client: string, talk: string, cause: string) {
-  const k = await kit();
   console.error(`chat ${client}/${talk} keeps failing: ${cause}`);
+  const k = await kit();
   const at = await k.ports.clock.now();
+  const now = at.ok ? at.instant : new Date().toISOString();
+  await heldRow(client, talk, cause, now);
   const r = await k.ports.notify.put(client, { to: { kind: "operator" },
     kind: "to-read", refersTo: ["team-queue", "chat-turn"],
     idempotencyKey: marketingKeyedId("chat-turn", client,
@@ -64,7 +97,7 @@ async function make(): Promise<ChatDesk> {
       loadServer<typeof import("./earlier-lines")>("earlier-lines.ts"))
       .findLines(asked, lines, client));
   }
-  return chatDesk({ records: await deskRecords(), engine: deskEngine(),
+  return chatDesk({ records: await deskRecords(), engine: await deskEngine(),
     id: `chat-${process.pid}-${randomUUID().slice(0, 8)}`,
     now: () => Date.now(), judge: (t) => judge(t, ""), team,
     log: (line) => console.error(line) });
@@ -79,12 +112,33 @@ export function desk(): Promise<ChatDesk> {
 }
 
 /** Keeps every open talk moving, from the server's start: a restart
- * takes up what was running. Safe to call again. */
+ * takes up what was running. Safe to call again. A desk that stops or
+ * hangs is told to the team once, until a tick ends well again. */
 export function startChatDesk(): void {
   if (slot.timer) return;
+  noteDesk(false);
+  let told = false;
+  let cause = "no tick has ended";
+  const say = () => {
+    if (told) return;
+    told = true;
+    console.error(`chat desk stopped: ${cause}`);
+    void alert("chat-desk", "chat desk stopped", "The chat desk "
+      + `cannot move talks, so held replies wait: ${cause}`).catch((e) => {
+      told = false;
+      console.error(`chat desk alert not sent: ${String(e)}`);
+    });
+  };
   slot.timer = setInterval(() => {
-    void desk().then((d) => d.sweep()).catch((e) =>
-      console.error(`chat desk: ${String(e)}`));
+    if (deskIsDown()) say();
+    void desk().then((d) => d.sweep()).then(() => {
+      noteDesk(false);
+      told = false;
+    }, (e) => {
+      cause = String(e);
+      noteDesk(true);
+      say();
+    });
   }, TICK_MS);
   slot.timer.unref();
 }

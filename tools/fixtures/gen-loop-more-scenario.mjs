@@ -60,7 +60,13 @@ async function model3d(title, config) {
     call: async (m) => { log.push(m.split("/")[1]);
       return /nano/.test(m) ? { images: [{ url: "https://x/p.png" }] }
         : { model_glb: { url: "https://x/m.glb" } }; },
-    get: async (u) => Buffer.from(u),
+    // a whole model file as far as its header says, ending in its name
+    get: async (u) => {
+      const head = Buffer.alloc(12);
+      head.write("glTF");
+      head.writeUInt32LE(12 + u.length, 8);
+      return Buffer.concat([head, Buffer.from(u)]);
+    },
     views: async () => [{ name: "f1.png", bytes: Buffer.from("v") }] });
   say(`3D ${title}: renders ${log.join(",")}; ${r.held ? "held: no "
     + "model is final" : `final model, record ${r.record.status}`}`);

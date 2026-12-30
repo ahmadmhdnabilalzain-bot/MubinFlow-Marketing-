@@ -30,7 +30,7 @@ describe("a job named with another client", () => {
       await marketingAskAdjustment(env, by, { ...x, request: "bigger" }),
       await marketingDoneAdjustment(env, by, { ...x, round: 1 }, "done"),
       await marketingFileLiveCheck(env, by, { ...x, domain: "a.example",
-        version: 1, at: AT, https: true, dnsPointsAtHost: true,
+        version: 1, at: AT, https: true,
         pages: [{ path: "/", status: 200, matchesBuild: true }],
         passed: true }),
       await marketingFileSiteBar(env, by, { ...x, version: 1, at: AT,

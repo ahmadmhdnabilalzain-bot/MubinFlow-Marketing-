@@ -2,6 +2,7 @@
 // 4rm, 4sy). The website's watch reads the flow's order files; the
 // social, search and logo orders keep their own records, read here;
 // any other machine adds its watch through `RunnerWiring.watches`.
+import { marketingClientLine } from "@payroll/contract";
 import {
   combineWatches, keptOrderWatch, type KeptOrder, type OrderWatch,
 } from "@payroll/marketing-site-deploy";
@@ -12,6 +13,17 @@ import {
 import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
 import type { RunnerWiring } from "./runner-steps";
+
+const line = (id: string) => {
+  const { en, ar } = marketingClientLine(id);
+  return { en, ar };
+};
+
+/** What a search order asks of its client at each of their steps. */
+const SEARCH_OWES: Record<string, string> = {
+  brief: "search-watch.brief", readback: "search-watch.readback",
+  payment: "logo-watch.payment", "client-approval": "search-watch.approve",
+  "fix-approval": "search-watch.fix" };
 
 /** The social orders of a client, as the rules read them. */
 export function socialWatch(h: ProdHost, w: RunnerWiring):
@@ -30,6 +42,8 @@ OrderWatch | null {
         if (await isSocialClosed(records, client, order)) continue;
         const f = await p.facts(client, order);
         out.push({ order, paid: f.paid, since: rec.since,
+          owes: line(f.briefConfirmed ? "logo-watch.payment"
+            : "order.step.intake"),
           waiting: !f.briefConfirmed || !f.paid,
           approved: rec.pieces.length > 0
             && rec.pieces.every((x) => x.status === "approved") });
@@ -56,8 +70,14 @@ OrderWatch | null {
           `${client}/${o.order}`);
         if (rec?.stuck || rec?.closed) continue;
         const next = rec ? nextSearchStep(rec) : null;
-        out.push({ order: o.order, paid: rec?.paid ?? false,
-          since: o.since, waiting: rec ? next?.who === "client" : true,
+        const owes = SEARCH_OWES[next?.id ?? "brief"];
+        // the client's wait begins when they were last shown something to
+        // answer: time we took before that is not theirs
+        const since = [o.since, rec?.shownAt, rec?.fix?.at]
+          .filter((x): x is string => Boolean(x)).sort().at(-1)!;
+        out.push({ order: o.order, paid: rec?.paid ?? false, since,
+          ...(owes ? { owes: line(owes) } : {}),
+          waiting: rec ? next?.who === "client" : true,
           approved: rec ? next === null : false });
       }
       return out;

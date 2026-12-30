@@ -7,6 +7,7 @@
 // Everything here is computed by code from the scores; a stored
 // verdict whose figures do not follow from its scores is refused, never
 // trusted (LEDGER 4lc).
+import { marketingSameValues as same } from "./marketing-same";
 import { z } from "zod";
 import { Timestamp, text } from "./primitives";
 import { MarketingClientId } from "./marketing-product-ids";
@@ -260,8 +261,6 @@ export function marketingFloorAbsentProblems(ours: MarketingFloorScores,
 export function marketingFloorFigureProblems(v: Shape): string[] {
   const c = marketingFloorCompare(v.ours, v.floor.map((f) => f.scores),
     { ours: v.oursOriginality, floor: v.floor.map((f) => f.originality) });
-  const same = (a: unknown, b: unknown) =>
-    JSON.stringify(a) === JSON.stringify(b);
   const out: string[] = [];
   if (!same(c.best, v.best)) out.push("best is not the highest");
   if (!same(c.summary, v.summary)) out.push("summary is not what the "
@@ -270,6 +269,8 @@ export function marketingFloorFigureProblems(v: Shape): string[] {
   if (!same(c.falls, v.falls)) out.push("falls are not what falls short");
   if (!same(c.skipped, v.skipped)) out.push("skipped is not what was "
     + "not judged");
+  // the outcome comes from what was measured and nothing else: a hard
+  // rule held by code stands above a manager's ruling on the floor talk
   const unmet = v.guidelines.filter((g) => !g.met).length
     + (v.matches ?? []).filter((x) => !x.met).length;
   if (v.outcome !== marketingFloorOutcome(c.falls, v.round, unmet,

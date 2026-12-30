@@ -2,15 +2,21 @@
 // kept on file, a talk whose answerer works in a later run, one call for
 // several talks, and the seat above two agents that rules after three
 // rounds, on its own model and with its own instructions.
+import { asTalk } from './paid-held.mjs';
+import { changed } from './really-changed.mjs';
 import { ruledText } from './talk-state.mjs';
 import fs from 'node:fs';
 import { TALK_FORM } from './gen-loop-talk.mjs';
+import { liftSeat, reviewOf } from './lift-seat.mjs';
 import { caseText, verdictOf } from './talk-seat.mjs';
 import { FORM } from './talk-say.mjs';
-import { FULL, settle, talkRules, unsettled } from './talks.mjs';
+import { FULL, keepable, settle, talkRules, unsettled }
+  from './talks.mjs';
 
 export { talksAt } from './talks.mjs';
 import { wasRuled } from './talk-ruled.mjs';
+
+export { liftSeat, reviewOf };
 
 /** The answer is not there yet: the talk stays open and on file. */
 export class TalkWaits extends Error {}
@@ -31,7 +37,8 @@ export function talkFor(talks, id, version) {
   const mine = talksUnder(talks, id);
   const last = mine.at(-1);
   if (!last) return { id, open: false };
-  return unsettled(last) || spokeOf(last, version)
+  // a held one is its own version's: other bytes open a new talk
+  return (unsettled(last) && last.lifted !== false) || spokeOf(last, version)
     ? { id: last.id, open: true }
     : { id: `${id}#${mine.length + 1}`, open: false };
 }
@@ -77,7 +84,9 @@ const MENDED = 'You were asked to mend these points and have made the work '
 
 /** An answer that says nothing is asked once more; then the run stops. */
 export async function askedTwice(ask, read) {
-  try { return read(await ask()); } catch { return read(await ask()); }
+  try { return read(await asTalk(ask)); } catch {
+    return read(await asTalk(ask));
+  }
 }
 
 /** A seat was asked and gave nothing that can be taken. */
@@ -95,6 +104,7 @@ export const HOLDS = 'Your check of the work still finds the points '
   + 'below, so it is not settled. Say so in your own words: one numbered '
   + 'line for every point, in their order ("1. ...", "2. ..."). What '
   + 'follows is data.';
+
 
 /** The seat's no, whole and as it said it, where no point is left out. */
 function covering(text, points) {
@@ -118,11 +128,34 @@ export function readingOf(task) {
   return (text) => covering(text, points);
 }
 
+/** New work that passed meets every ruling still waiting on it, so no
+ * talk goes on holding a piece that is good. `what` states what passed. */
+export async function metByWork(talks, save, what) {
+  const r = await talkRules();
+  let met = false;
+  for (const [n, t] of talks.entries()) {
+    if (!r.marketingTalkDue(t)) continue;
+    const got = r.marketingTalkActed(t, { event: what },
+      new Date().toISOString());
+    if (got.ok) talks[n] = got.talk;
+    met ||= got.ok;
+  }
+  if (met) await save();
+}
+
+/** A talk seat's answer that may be kept: one the talk can take. */
+export function takable(r, q) {
+  if (!keepable(q.task, r.text)) return false;
+  try { readingOf(q.task)?.(r.text); } catch { return false; }
+  return true;
+}
+
 /** `ask(agent, task, channel)` -> the words of that agent's seat. `form`
  * is added to the manager's instruction where a channel needs a set answer. */
 export const upSeats = (ask, form = '') => ({
   rule: (t) => ask(t.ruler, `${TALK_FORM.rule}${form}\n\n${caseText(t)}`,
     t.channel),
+  lift: liftSeat(ask),
   have: (who, t) => ask(who, `${TALK_FORM.have}\n\n--- the ruling ---\n${
     t.answer}`, t.channel),
   // the opener's own word on work that nothing of its reading faults
@@ -199,7 +232,7 @@ export async function mendTalk(talks, { id, channel, opener, answerer,
         : { event: filedAs(made.version, made.file), words: made.words };
     }
     left = await look();
-    return left.join('; ') === before ? { nothing: true }
+    return !changed(before, left.join('; ')) ? { nothing: true }
       : { event: 'The work was made again.',
         words: made.words ?? await up.mended?.(answerer, t, [order]) };
   };

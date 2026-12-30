@@ -10,7 +10,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { loadFixture } from
   "../../../../packages/contract/tests/marketing-fixture";
 import { chromium, signInAs, startApp, type Server } from "./kit";
-import { CLIENT, jobWorld } from "../job-world";
+import { CLIENT, jobWorld, markPaid } from "../job-world";
 
 let browser: Awaited<ReturnType<typeof chromium.launch>>;
 const TURNS = [
@@ -32,6 +32,9 @@ async function seed(): Promise<{ folder: string; tune: string }> {
   if (!second.ok || !second.job) throw new Error("no second order");
   jobs["en"] = w.job;
   jobs["ar"] = second.job;
+  // made work is shown only for a paid order (LEDGER 5dw)
+  await markPaid(w.kit, w.orderId);
+  await markPaid(w.kit, second.order.id);
   const tune = mkdtempSync(path.join(tmpdir(), "scene-e2e-"));
   writeFileSync(path.join(tune, "turns.json"), JSON.stringify(
     [...TURNS, ...TURNS]));

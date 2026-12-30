@@ -38,6 +38,10 @@ const { gated } = vi.hoisted(() => ({ gated: [] as string[] }));
 vi.mock("../../org/client-arabic/gated.json",
   () => ({ default: { gated } }));
 
+// the pack zip is kept where the client can download it
+process.env["MARKETING_ZIPS_DIR"] = fs.mkdtempSync(path.join(
+  os.tmpdir(), "seo-zips-"));
+
 const RULES = { seat: "performance-lead", escalateTo: "creative-director" };
 const loopback = (h: string) => h === "127.0.0.1";
 

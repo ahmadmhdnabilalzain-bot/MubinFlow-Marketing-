@@ -3,6 +3,8 @@
 // a test fails if a file asks Claude and is in neither list. `needle`:
 // the text that proves the site reads the context.
 export const ORDER_CALL_SITES = [
+  { file: 'tools/lib/change-picture.mjs', call: 'change picture pick',
+    needle: 'orderAsk(c.judge.ask ?? claudeAsk, c.file)' },
   { file: 'tools/lib/opening-talk.mjs', call: 'opening talk',
     needle: 'orderAsk(deps.ask ?? claudeAsk' },
   { file: 'tools/lib/adjust-check.mjs',
@@ -69,10 +71,19 @@ export const ORDER_CALL_SITES = [
     needle: 'orderContext(order)' },
   { file: 'tools/media-review.mjs', call: 'media review',
     needle: 'orderAsk(claudeAsk, a.order)' },
+  { file: 'tools/lib/second-read.mjs',
+    call: 'second read (the brief is the order\'s shared brief)',
+    needle: "brief: c.brief ?? ''" },
 ];
 
 const LIB = 'builds the library\'s own packs and pictures, not an order';
 export const NOT_ON_AN_ORDER = [
+  { file: 'tools/lib/claude-run.mjs',
+    why: 'the plain run itself; its callers bring the order' },
+  { file: 'tools/claude-seat.mjs',
+    why: 'the seat command: its caller writes the task, order and all' },
+  { file: 'tools/social-briefing-ask.mjs',
+    why: 'the briefing proof\'s own harness calls: no client order' },
   { file: 'tools/lib/open-talk-testkit.mjs',
     why: 'the stand-in for the model in the talk tests: no real call' },
   { file: 'tools/lib/talk-shelf.mjs',

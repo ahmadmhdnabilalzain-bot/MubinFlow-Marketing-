@@ -1,14 +1,18 @@
 // The ads order's campaigns: each built paused, what only the client
 // can mend, days that pass, and a regulated business's release.
 import { createHash } from "node:crypto";
-import { mendWords } from "./ads-mend-words";
+import { endedTeamWords, mendWords } from "./ads-mend-words";
 import { clearMatter, fileMatter, TEAM_MATTERS } from "./team-matter";
 import {
-  addDays, gulfDate, makePlan, MAX_TRIES, tell, type AdsRun,
+  addDays, COLL, gulfDate, makePlan, MAX_TRIES, tell, type AdsRetired,
+  type AdsRun,
 } from "./ads-core";
+import { printOf } from "./ads-mark";
 import * as say from "./ads-order-texts";
 import { type AdsMend, type AdsPlatform } from "./ads-ports";
-import { switchBuilt, want } from "./ads-switch";
+import { settle, switchBuilt, want } from "./ads-switch";
+import { heard } from "./ads-asks";
+import { dropAsks, sent } from "./ads-build-send";
 import type { AdsGo } from "./ads-order-plan";
 
 /** Every platform's campaign is built paused; a platform with no writer
@@ -20,8 +24,13 @@ export async function build(r: AdsRun): Promise<AdsGo> {
     return "wait";
   }
   delete r.s.held.release;
+  await dropAsks(r);
   for (const pp of r.s.plan!.platforms) {
-    if (r.s.built[pp.platform]) continue;
+    const x = pp.platform, want = printOf(r.s, x), place = `build-${x}`;
+    const had = r.s.built[x];
+    if (had && want !== undefined && had.print !== want
+      && !r.s.launched[x]) await stale(r, x, had.campaignId);
+    if (r.s.built[x]) continue;
     // a share under the platform's own minimum is refused: nothing is
     // built, and the client is told once to raise the budget or drop it
     const f = r.s.plan!.forecast?.platforms.find((x) =>
@@ -36,19 +45,25 @@ export async function build(r: AdsRun): Promise<AdsGo> {
     const w = r.p.writers[pp.platform];
     if (!w) { r.s.held[pp.platform] = ["no campaign writer for this "
       + "platform yet"]; waiting = true; continue; }
-    const a = await w.build(r.client, r.order, { ...pp,
-      startDate: r.s.plan!.startDate, accountRef: r.s.linked.find((l) =>
-        l.platform === pp.platform && l.accountId === pp.adAccountId)
-        ?.adAccountId ?? "" }, Object.values(
-      r.s.creatives).map((c) => c.creative).filter((c) =>
-      c.platform === pp.platform));
+    const cut = r.s.building?.[x];
+    if (cut !== undefined && cut !== want) await stale(r, x);
+    if (want !== undefined) (r.s.building ??= {})[x] = want;
+    const a = await sent(r, w, pp);
+    if (!a) {
+      r.s.held[x] = ["the campaign's build waits for an answer"];
+      waiting = true;
+      continue;
+    }
     if (!a.ok) {
       r.s.held[pp.platform] = [a.why]; waiting = true;
+      if (a.retry) delete r.s.building?.[x];
       if (a.mend === "ended") { await renew(r, pp.platform); break; }
       const n = `build-${pp.platform}`;
       const tries = r.s.failures[n] = (r.s.failures[n] ?? 0) + 1;
-      if (!a.retry || tries >= MAX_TRIES) await askToMend(r, pp.platform,
-        a.mend ?? "other", a.why);
+      if (a.mend === "unknown") await tellMend(r, x, "unknown");
+      else if (!a.retry || tries >= MAX_TRIES) {
+        await askToMend(r, pp.platform, a.mend ?? "other", a.why);
+      }
       continue;
     }
     const b = a.built;
@@ -58,11 +73,15 @@ export async function build(r: AdsRun): Promise<AdsGo> {
     delete r.s.held[pp.platform];
     delete r.s.failures[`build-${pp.platform}`];
     await clearBuild(r, pp.platform);
-    r.s.built[pp.platform] = b;
-    await switchBuilt(r.e, r.client, r.order, b);
+    delete r.s.building?.[x];
+    r.s.built[x] = { ...b, ...(want !== undefined ? { print: want } : {}) };
+    await switchBuilt(r.e, r.client, r.order, r.s.built[x]!);
   }
   return waiting ? "wait" : "next";
 }
+
+const tellMend = (r: AdsRun, x: AdsPlatform, mend: AdsMend) =>
+  tell(r, `mend/${r.s.plan!.id}/${x}/${mend}`, mendWords(x, mend));
 
 const MENDS: AdsMend[] = ["words", "uae", "currency", "timezone",
   "refused", "unknown", "goal", "media", "site", "long", "account",
@@ -72,17 +91,72 @@ const MENDS: AdsMend[] = ["words", "uae", "currency", "timezone",
  * words, and put on the team's queue. */
 async function askToMend(r: AdsRun, x: AdsPlatform, mend: AdsMend,
   why = "") {
-  await tell(r, `mend/${r.s.plan!.id}/${x}/${mend}`,
-    mendWords(x, mend));
+  await tellMend(r, x, mend);
   await fileMatter(r.e, `${r.client}/${r.order}/ads-${x}/${mend}`,
     { client: r.client, order: r.order, kind: "ads-held", at: r.at,
       reasons: [mendWords(x, mend).en, ...(why ? [why] : [])] });
+}
+
+/** The team plans these days anew: said once, with its row. */
+async function teamPlans(r: AdsRun, x: AdsPlatform) {
+  const words = endedTeamWords(x);
+  await tell(r, `mend/${r.s.plan!.id}/${x}/ended-team`, words);
+  await fileMatter(r.e, `${r.client}/${r.order}/ads-${x}/ended`,
+    { client: r.client, order: r.order, kind: "ads-held", at: r.at,
+      reasons: [words.en] });
 }
 
 /** A platform that is built has nothing left to mend. */
 async function clearBuild(r: AdsRun, x: AdsPlatform) {
   for (const m of MENDS) {
     await clearMatter(r.e, `${r.client}/${r.order}/ads-${x}/${m}`);
+  }
+}
+
+/** A campaign made with other bytes is never started. It is named for a
+ * person to remove (nothing on a platform is deleted here), and the next
+ * one is made as a new campaign. No id: the run died before it had one. */
+async function stale(r: AdsRun, x: AdsPlatform, id?: string) {
+  const n = (r.s.remakes ??= {})[x] = (r.s.remakes[x] ?? 0) + 1;
+  delete r.s.built[x];
+  delete r.s.building?.[x];
+  // other bytes make another campaign: the old one's asking is over
+  await heard(r, `build-${x}`);
+  if (id === undefined) {
+    return staleRow(r, x, n, `A paused ${x} campaign of order ${r.order} `
+      + "may have been made that holds an earlier picture or film. It is "
+      + "never started. Remove it in the ad account.");
+  }
+  const old = { platform: x, campaignId: id, plan: r.s.plan!.id,
+    replacedBy: r.s.plan!.id, at: r.at, stale: n };
+  (r.s.retired ??= []).push(old);
+  await retire(r, id);
+  await seenStale(r, old);
+}
+
+const staleRow = (r: AdsRun, x: AdsPlatform, n: number, why: string) =>
+  fileMatter(r.e, `${r.client}/${r.order}/ads-stale/${x}/${n}`, {
+    client: r.client, order: r.order, kind: "ads-held", at: r.at,
+    reasons: [why] });
+
+/** Asks for the pause and reads the platform's own state into the row. */
+async function seenStale(r: AdsRun, old: AdsRetired) {
+  await settle(r.e, r.p, r.client, r.order, old.campaignId, r.at);
+  const seen = await r.p.run.status?.(r.client, r.order, old.platform,
+    old.campaignId).catch(() => "unknown" as const) ?? "unknown";
+  if (seen === "paused" || seen === "ended") old.off = true;
+  await staleRow(r, old.platform, old.stale!, `The ${old.platform} `
+    + `campaign ${old.campaignId} holds an earlier picture or film. It is `
+    + `never started. ${old.off ? "It is paused at the platform."
+      : seen === "live" ? "It is still RUNNING: its pause is asked for."
+        : "Its state cannot be read: check that it is paused."} Remove it `
+    + "in the ad account.");
+}
+
+/** Each such campaign not yet seen off is asked about again. */
+export async function staleStill(r: AdsRun) {
+  for (const old of r.s.retired ?? []) {
+    if (old.stale !== undefined && !old.off) await seenStale(r, old);
   }
 }
 
@@ -93,8 +167,11 @@ export const retire = (r: AdsRun, campaignId: string) => want(r.e, r.client,
  * tomorrow, the campaigns made again and the sum asked for again. With a
  * platform already running, the team takes it up instead. */
 export async function renew(r: AdsRun, x: AdsPlatform) {
+  // another platform runs (this one may only have been tried): nothing
+  // here plans anew, so no ask is promised
+  if (Object.keys(r.s.launched).some((y) => y !== x)) return teamPlans(r, x);
+  if (r.s.launched[x]) return teamPlans(r, x);
   await askToMend(r, x, "ended");
-  if (Object.keys(r.s.launched).length > 0) return;
   const old = r.s.plan!, no = (r.s.planNo ?? 1) + 1;
   const next = makePlan(r.order, r.cfg.form, r.s.linked,
     addDays(gulfDate(r.at), 1), r.at, no);
@@ -104,7 +181,7 @@ export async function renew(r: AdsRun, x: AdsPlatform) {
     at: r.at });
     await retire(r, r.s.built[y]!.campaignId);
   }
-  Object.assign(r.s, { plan: next, planNo: no, built: {} });
+  Object.assign(r.s, { plan: next, planNo: no, built: {}, building: {} });
   delete r.s.money;
   delete r.s.moneyAsked;
   delete r.s.link;

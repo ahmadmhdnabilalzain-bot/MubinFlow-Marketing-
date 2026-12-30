@@ -9,10 +9,15 @@
 // passed it (gate: 'passed'); with none (or
 // one made for an older English brief) it says the translation is
 // being made, never the English as if it were final.
+import { withActions } from './actions.mjs';
+import { atHome } from './talk-home.mjs';
 import crypto from 'node:crypto';
 import { flatten } from './owner-sign.mjs';
 import { arabicNameFaults, listOf } from './product-names.mjs';
-import { briefTalkProblems, confirmBrief } from './brief-arabic-talk.mjs';
+import { isRefused } from './brief-arabic-print.mjs';
+import { briefTalkProblems, confirmBrief, takeOver }
+  from './brief-arabic-talk.mjs';
+import { changeRows } from './held-rows.mjs';
 
 export const BRIEF_ARABIC_SEAT = 'arabic-editor';
 export const BRIEF_ARABIC_STATUS = 'awaiting-arabic-check';
@@ -64,13 +69,16 @@ const SYSTEM = 'Translate each English line of a business brief into '
 
 /** Translates the brief's `lines` through `deps.ask` (the Arabic
  * editor's seat), in chunks that keep the order. */
-export async function translateLines(lines, deps, note = '') {
+export async function translateLines(lines, deps, note = '',
+  place = lines.map((_, i) => i)) {
   const out = [];
   for (let i = 0; i < lines.length; i += 60) {
     const chunk = lines.slice(i, i + 60);
-    const r = await deps.ask({ channel: 'arabic-pass',
-      seat: BRIEF_ARABIC_SEAT, system: note ? `${SYSTEM} ${note}` : SYSTEM,
-      task: JSON.stringify(chunk) });
+    // a call that writes names its work, so what was paid is kept
+    const r = await withActions({ pieceId: `brief-lines-${place[i]}` },
+      () => deps.ask({ work: 'client-brief', seat: BRIEF_ARABIC_SEAT,
+        system: note ? `${SYSTEM} ${note}` : SYSTEM,
+        task: JSON.stringify(chunk) }));
     const m = /\[[\s\S]*\]/.exec(r.text ?? '');
     let got = [];
     try { got = m ? JSON.parse(m[0]) : []; } catch { got = []; }
@@ -81,50 +89,61 @@ export async function translateLines(lines, deps, note = '') {
   return { ar: out };
 }
 
-/** The draft a waiting talk is about, else a new one. */
-async function draftOf(order, lines, sha, deps) {
-  const had = order.briefArabicDraft;
-  if (had?.sha === sha) return had;
-  const t = await translateLines(lines, deps);
-  return t.problems ? t : { sha, ar: t.ar, open: [] };
-}
-
 /** Files the Arabic draft of the brief `wait` on the order: queued for
  * the Arabic gate, marked awaiting the Arabic check. `lines` are the
  * English lines (from linesOfBody). `deps.keep(order)` saves the order
  * while the writer and the Arabic seat still talk. */
 export async function briefArabic(order, lines, version, deps) {
   const sha = shaOfLines(lines);
-  const draft = await draftOf(order, lines, sha, deps);
-  if (draft.problems) return draft;
+  // what is filed and confirmed for these lines is given back, not made
+  if (currentArabic(order, lines)) {
+    return { order, briefArabic: order.briefArabic, already: true };
+  }
+  const draft = order.briefArabicDraft?.sha === sha
+    ? order.briefArabicDraft : { ar: [], open: [] };
   const check = (ar) => arabicDraftProblems(lines, ar,
     deps.names ? listOf(deps.names) : undefined);
-  const faults = check(draft.ar);
-  if (faults.length > 0) return { problems: faults };
-  const kept = { talks: structuredClone(order.talks ?? []),
-    open: [...draft.open] };
+  const had = order.briefArabicTalk?.sha === sha ? order.briefArabicTalk : {};
+  const kept = { ...structuredClone(had),
+    refused: structuredClone(order.briefArabicRefused ?? []),
+    talks: structuredClone(order.talks ?? []), open: [...draft.open] };
+  const rows = { file: deps.file, order: order.jobNumber };
+  const gone = takeOver(kept.talks, sha);
+  if (deps.file) {
+    for (const id of gone) changeRows(deps.file, rows.order, id, () => null);
+  }
   const ar = [...draft.ar];
-  const held = () => ({ ...order, talks: kept.talks,
+  const marks = () => ({ briefArabicRefused: kept.refused,
+    briefArabicTalk: { sha, made: kept.made, yes: kept.yes,
+      fault: kept.fault, no: kept.no } });
+  const held = () => ({ ...order, talks: kept.talks, ...marks(),
     briefArabicDraft: { sha, ar, open: kept.open } });
+  atHome(kept.talks, { on: order });
+  if (gone.length) deps.keep?.(held());
   await confirmBrief({ id: sha, lines, ar, kept, ask: deps.ask,
-    seat: BRIEF_ARABIC_SEAT,
-    translate: (some, note) => translateLines(some, deps, note),
+    seat: BRIEF_ARABIC_SEAT, check, rows,
+    translate: (some, note, at) => translateLines(some, deps, note, at),
     save: () => deps.keep?.(held()) });
   const mended = check(ar);
   if (mended.length > 0) return { problems: mended };
+  if (isRefused(kept.refused, ar)) {
+    return { problems: ['this Arabic was refused before'] };
+  }
   const at = deps.now ?? new Date().toISOString();
   const rec = { status: BRIEF_ARABIC_STATUS, seat: BRIEF_ARABIC_SEAT, at,
     version, sha, ar: ar.join('\n'), gate: 'queued-held-4sm' };
-  const queue = order.arabicQueue ?? [];
+  // one entry for each English version
+  const was = order.arabicQueue ?? [];
+  const queue = was.some((q) => q.kind === 'brief-arabic' && q.sha === sha)
+    ? was : [...was, { id: `a${was.length + 1}`, kind: 'brief-arabic', sha,
+      version, at, status: 'queued' }];
   const { briefArabicDraft, ...rest } = order;
   return { order: { ...rest, talks: kept.talks, briefArabic: rec,
-    arabicQueue: [...queue, { id: `a${queue.length + 1}`,
-      kind: 'brief-arabic', version, at, status: 'queued' }] },
-  briefArabic: rec };
+    ...marks(), arabicQueue: queue }, briefArabic: rec };
 }
 
 /** The Arabic text that belongs to these English lines and whose talk
  * is confirmed, or null. */
 export const currentArabic = (order, lines) =>
-  order.briefArabic && order.briefArabic.sha === shaOfLines(lines)
-    && briefTalkProblems(order).length === 0 ? order.briefArabic : null;
+  (order.briefArabic?.sha === shaOfLines(lines)
+    && briefTalkProblems(order).length === 0 ? order.briefArabic : null);

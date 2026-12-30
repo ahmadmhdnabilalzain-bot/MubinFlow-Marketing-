@@ -14,12 +14,13 @@ export type LogoFacts = { order: string; paid: boolean; waiting: boolean;
   owes?: Words; waitingSince: string; lastClientActionAt: string;
   approved: boolean; roundsUsed: number; lastRoundAt?: string };
 
+// each reads after "we need you to" and "we asked you to"
 const ASK = (step: string, fact?: string): Words =>
-  step === "facts" ? marketingClientLine("order.need-facts", {
+  step === "facts" ? marketingClientLine("logo-watch.facts", {
     items: marketingClientLine(
       `order.fact.${fact!.toLowerCase().replaceAll(" ", "-")}`).en })
-    : step === "brief-approval" ? marketingClientLine("order.confirm-brief")
-    : marketingClientLine(`logo-watch.${step}`);
+    : marketingClientLine(`logo-watch.${step === "brief-approval"
+      ? "brief-confirm" : step}`);
 
 const stamp = (e: LogoEvent | undefined, fallback: string) =>
   e && "at" in e ? e.at : fallback;

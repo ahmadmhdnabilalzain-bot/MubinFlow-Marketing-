@@ -4,7 +4,8 @@ import { describe, expect, it } from "vitest";
 import { newStats, runnerIntakeWatch, type ModelSession }
   from "../src";
 
-const INPUT = { service: "website" as const, reply: "Where are you?",
+const INPUT = { client: "demo", service: "website" as const,
+    reply: "Where are you?",
   turns: [{ from: "client" as const, text: "We are in Ajman." }],
   brief: {}, deliverables: [], ready: false, sold: ["Website"],
   again: false, figures: [] };

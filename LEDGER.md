@@ -5857,3 +5857,10 @@ The owner's words are in
   days of 5df, 5dg, 5ea to 5eb and 5ed to 5ej to 10 January 2027.
   Rule: results and state are saved in the repository, step 2 stays open, and
   the next account goes on from the hand-over.
+- **5el** (2026-12-30) Owner, at 07:35 UTC: "You are the lead. Read
+  HANDOVER.md on branch claude/adoring-rubin-ijyjx6, then the attached
+  private file, and carry on." Read by the lead as: 5ek's pause ends and
+  step 2 is finished now, from the newest saved state. "Dont open new ones"
+  (5eh) stands, so the lead runs the proof itself.
+  Rule: step 2 goes on from the newest saved state; no new sub-session is
+  opened, and what follows step 2 waits for their word.

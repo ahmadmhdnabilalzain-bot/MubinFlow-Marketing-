@@ -233,7 +233,7 @@ export function conceptShared(kept, extra, review, brand, screens,
     + 'in a headline, `centralIdea`, `message` or `leadBelief` (4yb).';
 }
 
-const REVIEW_TASK = 'You are the creative director. Review the website '
+const REVIEW_TASK = 'Review the website '
   + 'concept document below, written for our own site. Judge whether the '
   + 'five approved concepts are whole page designs that differ from one '
   + 'another in big idea, story, structure and visual world (never only '
@@ -263,7 +263,7 @@ const REVIEW_TASK = 'You are the creative director. Review the website '
   + 'reasons.\n\n';
 
 /** The card path's review: one concept, the owner's pick (4yg). */
-const CARD_REVIEW_TASK = 'You are the creative director. Review the '
+const CARD_REVIEW_TASK = 'Review the '
   + 'website concept document below, written for our own site. It holds '
   + 'one concept, the card the owner picked: judge that one alone. Do not '
   + 'ask for further, rejected or differing concepts. Its headline, '
@@ -288,6 +288,15 @@ const CARD_REVIEW_TASK = 'You are the creative director. Review the '
   + 'mark for the concept (approval needs 90 or more); then your '
   + 'reasons.\n\n';
 
+const orgFile = (f) => JSON.parse(fs.readFileSync(new URL(
+  `../../org/${f}`, import.meta.url), 'utf8'));
+/** Who signs a website concept, and so reviews it (LEDGER 5de): named
+ * once, in the artifacts of the org. */
+export const SIGNER = orgFile('artifacts.json').artifacts
+  .find((a) => a.id === 'website-concept').signOff;
+const signerTitle = () => orgFile('org.json').agents
+  .find((a) => a.id === SIGNER).title.toLowerCase();
+
 /** The review's whole task: its instruction, the signed facts (the
  * order's suite record and kept brand), the order context and the
  * document. */
@@ -300,7 +309,8 @@ export function reviewTask(body, record, brand, tail = '', context = '',
   const round = earlier.length === 0 ? REVIEW_FIRST : REVIEW_LATER
     + changedBlock(changed);
   const ask = body?.cardPick ? CARD_REVIEW_TASK : REVIEW_TASK;
-  return `${ask}${round}${facts}${earlierBlock(earlier, body)}${
+  return `You are the ${signerTitle()}. ${ask}${round}${facts}${
+    earlierBlock(earlier, body)}${
     JSON.stringify(body)}${tail}`;
 }
 

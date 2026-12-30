@@ -4,12 +4,14 @@
 // as the signed intake the flow's `init` opens the order file from.
 import fs from "node:fs";
 import path from "node:path";
-import { marketingIntakeChat } from "../../packages/marketing/src/marketing";
+import {
+  marketingIntakeChat, MARKETING_NO_LIST_SHOWN,
+} from "../../packages/marketing/src/marketing";
 import type { Lang } from "./kit";
 import type { World } from "./world";
 import { wholeTurn } from
 "../../packages/marketing/tests/marketing/services/intake-positioning-fixture";
-import { allOf }
+import { allOf, holding }
   from "../../packages/marketing/tests/marketing/services/intake-chat-kit";
 
 const SECTOR = { words: "A home bakery selling custom cakes.",
@@ -65,8 +67,9 @@ export async function briefChat(w: World, client: string, order: string,
       brief: BRIEF, brandSource: brand, ...GUARD, sector: SECTOR }];
   let n = 0;
   const chat = marketingIntakeChat({ ports: w.h.ports as never,
-    agent: async () => wholeTurn(
-      turns[Math.min(n++, turns.length - 1)] as never),
+    // consent lines stand as ones the client agreed earlier
+    agent: holding(async () => wholeTurn(
+      turns[Math.min(n++, turns.length - 1)] as never)),
     reviewer: async () => ({ enough: true, gaps: [] }) });
   const started = await chat.start({ client, order, service: "website" });
   const said: { ok: boolean }[] = [started];
@@ -81,7 +84,9 @@ export async function briefChat(w: World, client: string, order: string,
   said.push(await chat.upload(client, [{ name: "logo.svg",
     bytes: new TextEncoder().encode(LOGO) }, { name: "product-shot.jpg",
     bytes: fs.readFileSync(SHOT) }], "Our logo and a product picture."));
-  const confirmed = await chat.confirm(client, "yes");
+  // no page here: the test declares that it shows no list
+  const confirmed = await chat.confirm(client, "yes", false,
+    MARKETING_NO_LIST_SHOWN);
   const handed = confirmed.ok ? await chat.handOver(client) : confirmed;
   return { said, confirmed, handed, chat };
 }

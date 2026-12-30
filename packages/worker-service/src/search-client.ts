@@ -23,11 +23,15 @@ export const WINDOW_HOURS = MARKETING_FIRST_WINDOW_HOURS;
 export const searchPreviewLink = (o: SearchOrder) =>
   `/client/messages?piece=${encodeURIComponent(`search/${o.id}`)}`;
 
+/** Where the client opens the month's report, on their own page. */
+export const searchReportLink = (o: SearchOrder) =>
+  `/client/messages/report/${encodeURIComponent(o.id)}`;
+
 const hoursSince = (from: string, now: string) =>
   (Date.parse(now) - Date.parse(from)) / 3_600_000;
 
 type Line = "preview" | "reminder" | "silence" | "revising"
-  | "revision-used" | "delivery";
+  | "revision-used" | "delivery" | "report";
 export const searchLine = (id: Line, vars = {}) =>
   marketingClientLine(`search.msg.${id}`, vars);
 

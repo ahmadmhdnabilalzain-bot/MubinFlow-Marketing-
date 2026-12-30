@@ -19,7 +19,7 @@ import { setAdjustAgent } from "../src/server/job-change";
 import { noChatReviewer } from "../src/server/chat-run";
 import { deskRecords } from "../src/server/chat-desk-host";
 import { DESK, talkKey, type Talk } from "../src/server/chat-desk-state";
-import { keepZip, readZip } from "../src/server/zip-store";
+import { keepZip, readZip } from "@payroll/marketing-worker-service";
 import { GET as download } from
   "../src/app/client/messages/download/[job]/[version]/route";
 import type { Seat } from "../src/server/seat";

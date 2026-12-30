@@ -2,10 +2,9 @@
 // (LEDGER 4qp): nobody is asked. The stop is kept as a record with the
 // order, the step and why, and one operations mail says so. Nothing has
 // to be answered: the job tries again on its own after a pause.
-import { marketingClientLine } from "@payroll/contract";
 import { queueClientMessage } from "./client-messages";
 import { logError } from "./error-log";
-import { timePhrase } from "./step-times";
+import { rowsOfOrder } from "./row-order";
 import type { JobEnv, JobRan } from "./jobs";
 
 /** Minutes of rest after the third, fourth, fifth and every later
@@ -19,7 +18,7 @@ export const restMinutes = (n: number): number =>
 
 /** The failures from which the rest is a week: from here a paid step is
  * tried again only when something changed. */
-const WEEK_AT = REST_MINUTES.length + 2;
+export const WEEK_AT = REST_MINUTES.length + 2;
 
 /** What can change under a stopped step: the code that runs it, and what
  * the client has said. Reading it costs nothing. */
@@ -33,14 +32,27 @@ export const unchanged = async (e: JobEnv, client: string,
   was: { failures: number; mark?: string }) => was.failures >= WEEK_AT
   && await changeMark(e, client) === was.mark;
 
-/** A held talk of the client was answered after `since`: whatever rests
- * on it is tried now. A read that fails leaves the rest standing. */
+const NO = ["stop", "do-not-send"];
+
+/** A person answered a row since `since`: what rests on it is tried now,
+ * once; an order only on a row of its own. A listed row counts from its
+ * release, not from the answer, so one answer is one try. A "stop" wakes
+ * nothing. A read that fails leaves the rest standing. */
 export async function talkAnswered(e: JobEnv, client: string,
-  since: string): Promise<boolean> {
+  since: string, order?: string): Promise<boolean> {
   try {
     const l = await e.host.ports.store.list(client, "alarm",
-      (a) => a.kind === "talk-held" && (a.answer?.at ?? "") > since);
-    return l.ok && l.records.length > 0;
+      (a) => a.answer !== undefined
+        && !NO.includes(a.answer.reply?.do ?? "")
+        && ((a.subject.startsWith("list ") ? a.closedAt : a.answer.at)
+          ?? "") > since);
+    if (!l.ok || !l.records.length) return false;
+    if (order === undefined) return true;
+    const mine = await rowsOfOrder(e, client, order);
+    for (const { record } of l.records) {
+      if (await mine(record)) return true;
+    }
+    return false;
   } catch (x) {
     logError(x, { client, job: "talk-answered" });
     return false;
@@ -103,19 +115,4 @@ export async function recordStops(e: JobEnv, client: string,
     await recordStop(e, client, `${r.job}/${day}`, { order, step,
       why: r.why ?? "no reason given", at });
   }
-}
-
-/** Tells the client once, in the store's own line, when we try again. */
-export async function tellDelay(e: JobEnv, client: string, key: string,
-  at: string, id: string, vars: Record<string, string> = {}) {
-  const w = marketingClientLine(id, vars);
-  await queueClientMessage(e, { client, key, kind: "delay", at,
-    en: w.en, ar: w.ar });
-}
-
-/** The first rest failed too: the client hears the truth, once. */
-export async function tellStillTrying(e: JobEnv, client: string,
-  key: string, at: string, what: string) {
-  await tellDelay(e, client, key, at, "delay.still-trying",
-    { what, time: timePhrase(REST_MINUTES[1]) });
 }

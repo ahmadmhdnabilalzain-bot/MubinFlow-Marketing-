@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { cardFacts, cardRefs } from './card-preview.mjs';
+import { holdFor, unreadFaults } from './needed-file.mjs';
 import { standInWriter, writerModel } from './card-prompt-write.mjs';
 import { jobLines, planOf } from './card-preview-plan.mjs';
 import { runCardPreviews, TRIES } from './card-preview-run.mjs';
@@ -129,7 +130,10 @@ function inputsOf(orderFile, opts, order) {
   const out = opts.out ?? (opts.paid ? path.join(docs, 'card-preview')
     : fs.mkdtempSync(path.join(os.tmpdir(), 'card-preview-')));
   fs.mkdirSync(out, { recursive: true });
-  return { cards, i: { order, opts, out, facts: cardFacts(order) } };
+  // a paid run's held rows lie with its order, whatever --out says
+  const home = opts.paid ? path.dirname(path.resolve(orderFile)) : undefined;
+  return { cards, i: { order, opts, out, home,
+    facts: cardFacts(order) } };
 }
 
 // the prompt's writer is a picture maker: its action's rules and guides
@@ -158,7 +162,10 @@ export async function cardsPreviewCommand(orderFile, opts, io) {
   if (paid && !opts['job-number']) {
     return refuse('REFUSED: a paid run needs --job-number (its spend line)');
   }
-  const { cards, i } = inputsOf(orderFile, opts, io.read(orderFile));
+  const order = io.read(orderFile);
+  const unread = holdFor(orderFile, opts['job-number'], unreadFaults(order));
+  if (unread.length) return refuse(`REFUSED: ${unread.join('; ')}`);
+  const { cards, i } = inputsOf(orderFile, opts, order);
   const model = readerModel();
   const concept = paid ? conceptOf(i.order) : null;
   if (concept && stillOnly(concept, i.order)

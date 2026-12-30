@@ -34,7 +34,9 @@ export default async function Piece({ params, searchParams }: {
       <h1 className="text-xl font-semibold tracking-tight">{t("title")}
       </h1>
       <Badge tone={ask ? "warn" : "neutral"}>
-        {ask ? t("asked") : t(`stateLabel.${post.state}` as never)}
+        {ask ? t("asked") : t(`stateLabel.${post.state
+          === "changes-requested" && !post.withMaker ? "with-team"
+          : post.state}` as never)}
       </Badge>
     </div>
     <Notice q={q} />

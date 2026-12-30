@@ -22,8 +22,9 @@ const said = (t) => t.turns.some((x) => x.text === WORDS);
 const toolTalk = async (w, id = 'copy-review:1') => {
   const file = path.join(w.dir, 'docs', `${id.replace(':', '-')}.json`);
   keepJson(file, { talks: [await heldTalk(id)] });
+  // a talk's own row names its talk (talk-row.mjs): words release it
   fileHeld(w.order, { order: 'WL-15', matter: id, seat: 'copywriter',
-    why: WHY });
+    why: WHY, talk: id });
   return () => readKept(file).talks[0];
 };
 
@@ -47,7 +48,10 @@ test('a tool talk: one alarm, released once, the step run again',
     assert.equal(w.rows().length, 0);
   });
 
-test('held again is a new alarm; two rows are two alarms', async () => {
+/** The newest reason the held row gives. */
+const WHY_NOW = (w) => w.rows().at(-1).why;
+
+test('held again reopens its own row; two rows are two', async () => {
   const w = world();
   w.step(async () => {
     await toolTalk(w);
@@ -63,7 +67,13 @@ test('held again is a new alarm; two rows are two alarms', async () => {
   w.step(async () => { await toolTalk(w); });
   assert.equal(await w.tick(2), 'held');
   assert.equal(w.runs(), 2);
-  assert.equal((await w.alarms()).length, 3);
+  // the first talk's one row is open again, counted, with the newest reason
+  const after = await w.alarms();
+  assert.equal(after.length, 2);
+  const open = after.filter((a) => !a.answer && !a.closedAt);
+  assert.deepEqual(open.map((a) => a.subject), [first[0].subject]);
+  assert.match(open[0].figures, /Answered before: /);
+  assert.ok(open[0].figures.includes(WHY_NOW(w)));
 });
 
 /** A floor piece held: the talk on its shelf, filed by the floor's own
@@ -96,7 +106,7 @@ test('a floor piece: released by its verdict, its maker asked',
     assert.equal(w.rows().length, 0);
   });
 
-test('a floor piece its maker still refuses raises a new alarm',
+test('a floor piece its maker still refuses reopens its row',
   async () => {
     const w = world({ take: async () => ({ takes: false,
       words: 'I will not draw it.' }) });
@@ -107,7 +117,11 @@ test('a floor piece its maker still refuses raises a new alarm',
     w.step(async () => {});
     assert.equal(await w.tick(1), 'held');
     assert.ok(held(talk()));
-    assert.equal((await w.alarms()).length, 2);
+    const [row, ...more] = await w.alarms();
+    assert.equal(more.length, 0);
+    assert.ok(!row.answer && !row.closedAt);
+    assert.match(row.figures, /Answered before: /);
+    assert.ok(row.figures.includes(WHY_NOW(w)));
   });
 
 test('a people picture held in the job folder', async () => {
@@ -122,7 +136,7 @@ test('a people picture held in the job folder', async () => {
       at: '2026-12-21T07:00:00Z' })]);
   });
   assert.equal(await w.tick(0), 'held');
-  await w.answer((await w.alarms())[0].subject);
+  await w.answer((await w.alarms())[0].subject, true);
   w.step(async () => {});
   await w.tick(1);
   const t = readKept(file).talks[0];

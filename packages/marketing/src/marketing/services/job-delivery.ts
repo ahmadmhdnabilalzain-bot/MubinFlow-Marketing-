@@ -3,6 +3,7 @@
 // itself asked of the engine, the hosting question, and the one place
 // where an adjustment is asked and its patch round opened. The web
 // app and the command line call these same functions.
+import { marketingFiledFor } from "./chat-once";
 import type { MarketingJobBy, MarketingJobHosting, MarketingStoredDocument }
   from "@payroll/contract";
 import {
@@ -21,6 +22,7 @@ import { marketingAskAdjustmentIn, marketingRecordHosting }
   from "./job-launch";
 import { marketingStepAgent, type MarketingStepAgent }
   from "./step-agents";
+import { marketingKeptAll } from "./talks-read";
 
 type Reads = Pick<MarketingStoreOps, "get" | "list">;
 type Env = MarketingJobEnv;
@@ -65,10 +67,13 @@ export async function marketingBuildFactsOf(s: Reads, client: string,
   job: string, period: string, extra: MarketingJobFacts = {}):
   Promise<MarketingBuildFacts> {
   const service = marketingServiceOf("website-build");
-  const docs = await s.list(client, "document", (d) => d.jobNumber === job
+  const docs = await marketingKeptAll(s, client, "document", (d) =>
+    d.jobNumber === job
     && d.envelope.artifact === "website-motion-choice");
-  const top = docs.ok ? docs.records.map((d) => d.record)
-    .sort((a, b) => b.envelope.version - a.envelope.version)[0] : undefined;
+  // a motion choice unread would ask for fewer documents: hold
+  if (docs.is === "unread") throw new Error(docs.why);
+  const top = docs.records.map((d) => d.record)
+    .sort((a, b) => b.envelope.version - a.envelope.version)[0];
   const motion = (top?.body as { choice?: { motion?: string } } | undefined)
     ?.choice?.motion;
   const held = marketingConditions({ inScope: service ? [service] : [],
@@ -83,9 +88,10 @@ export async function marketingBuildFactsOf(s: Reads, client: string,
  * the job's documents and the payment of its own order. */
 export async function marketingMayBuild(s: Reads, client: string,
   job: string, f: MarketingBuildFacts): Promise<MarketingStartResult> {
-  const docs = await s.list(client, "document",
+  const docs = await marketingKeptAll(s, client, "document",
     (d) => d.jobNumber === job);
-  const have = docs.ok ? docs.records.map((d) => haveOf(d.record)) : [];
+  if (docs.is === "unread") throw new Error(docs.why);
+  const have = docs.records.map((d) => haveOf(d.record));
   const pay = await marketingOrderFacts(s, client, job);
   return marketingCanStart("website-build", have, { scope: f.scope,
     period: f.period, conditions: f.conditions,
@@ -140,7 +146,13 @@ export async function marketingHostingAnswered(env: Env, client: string,
  * chat both come here. */
 export async function marketingAdjustmentAsked(env: Env, client: string,
   job: string, by: MarketingJobBy, request: string, allowed?: number,
-  paidBy?: string): A<{ round: number }> {
+  paidBy?: string, answers?: string[], said?: string): A<{ round: number }> {
+  const rounds = await env.store.list(client, "job-adjustment",
+    (x) => x.jobNumber === job);
+  if (!rounds.ok) return rounds;
+  const had = marketingFiledFor(rounds.records.map((x) => x.record),
+    answers, (r) => r.request === request);
+  if (had) return marketingOk({ round: had.round });
   const no = await marketingAdjustmentRefusal(env.store, client, job,
     allowed);
   if (no) return marketingRefuse(no.code, no.message);
@@ -151,7 +163,8 @@ export async function marketingAdjustmentAsked(env: Env, client: string,
       "no-job", "this client has no such job");
     const asked = await marketingAskAdjustmentIn(tx, env.now, by,
       { client, jobNumber: job, request,
-        ...(paidBy ? { paidBy } : {}) });
+        ...(paidBy ? { paidBy } : {}), ...(said ? { said } : {}),
+        ...(answers?.length ? { answers } : {}) });
     if (!asked.ok) return asked;
     const round = asked.round;
     const step = await marketingStartStepIn(tx, env.now, { client, job,

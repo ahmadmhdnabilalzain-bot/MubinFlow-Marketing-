@@ -3,10 +3,12 @@
 // words of a fault are kept under private/, never in the pushed order.
 import { heldError } from '../held-row.mjs';
 import { heldFor, releasesOf, tellHeld } from '../people-takes.mjs';
+import { AGAIN, HONEST, readFaultsById } from '../strict-answer.mjs';
 import { agentSeat, NoWords, readingOf, upSeats } from '../talk-seats.mjs';
 import { FORM } from '../talk-say.mjs';
+import { askRead, readable } from '../unread-ask.mjs';
 import { sha } from './order.mjs';
-import { askJson, askSeat, DIRECTOR } from './seat.mjs';
+import { askSeat, DIRECTOR } from './seat.mjs';
 import { OWNER_BAR } from './brief.mjs';
 
 export const ROUNDS = 2;
@@ -28,7 +30,10 @@ async function orHeld(ctx, t, seat, ask) {
     return await ask();
   } catch (e) {
     if (!(e instanceof NoWords)) throw e;
-    throw heldError(tellHeld(dir, matter, e.message, ctx.order.job, seat));
+    // a command a person runs: no clock would fire, so the row says so
+    throw heldError(tellHeld(dir, matter, `${e.message}. Answer this row, `
+      + 'then run it again: node --import tsx '
+      + 'tools/app-look.mjs run <order.json>', ctx.order.job, seat));
   }
 }
 
@@ -54,18 +59,25 @@ export function lookSeats(ctx, pictures) {
       () => up.mended(who, t, points)) };
 }
 
-/** { id: [fault] } for the parts named; an empty list passes. */
+/** { id: [fault] } for the parts named; an empty list passes. An answer
+ * that does not say so for every part is no verdict (unread-ask.mjs). */
 export async function directorReview(ctx, { step, what, ids, files, ask,
   describe }) {
-  const out = await askJson(ctx, { step, role: DIRECTOR, judging: true,
-    system: SYSTEM, files, task: `${what}\n\n${ask}\n\nThe owner's bar, in `
-    + `his words:\n${OWNER_BAR}\n\nName only faults that must be fixed `
-    + 'before the owner sees it: each one concrete, with its place. Answer '
+  const read = (answer) => readFaultsById(answer, ids,
+    { keys: describe ? ['shows'] : [] });
+  const spec = { step, role: DIRECTOR, judging: true, system: SYSTEM, files,
+    check: (answer) => { readable(read(answer)); },
+    task: `${what}\n\n${ask}\n\nThe owner's bar, in his words:\n${
+      OWNER_BAR}\n\nName only faults that must be fixed before the owner `
+    + 'sees it: each one concrete, with its place. Answer '
     + `{"faults": {${ids.map((i) => `"${i}": ["..."]`).join(', ')}}${describe
-      ? ', "shows": {"id": "..."}' : ''}}; an empty list passes that part.` });
-  const faults = Object.fromEntries(ids.map((id) => [id,
-    (out.faults?.[id] ?? []).map(String)]));
-  return describe ? { faults, shows: out.shows ?? {} } : faults;
+      ? ', "shows": {"id": "..."}' : ''}}; an empty list passes that part. `
+    + HONEST };
+  const { faults, value } = await askRead({ root: ctx.jobsRoot,
+    order: ctx.order.job, matter: `${ctx.order.job}/unread-${step}`,
+    seat: DIRECTOR, read, ask: (again) => askSeat(ctx, again
+      ? { ...spec, task: `${spec.task}\n\n${AGAIN}` } : spec) });
+  return describe ? { faults, shows: value.shows ?? {} } : faults;
 }
 
 /** The words the opener of `talk` confirmed with. */

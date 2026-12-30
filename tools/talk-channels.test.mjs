@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { listFaults, probeFile, talkSites, unbuilt }
+import { listFaults, probeFile, reaches, talkSites, unbuilt }
   from './lib/talk-channels.mjs';
 import { probeFaults } from './talk-probes/shape.mjs';
 
@@ -80,7 +80,10 @@ test('a row with no rounds says why', () => {
 
 test('only the named rows differ from three rounds, each by name', () => {
   assert.deepEqual(LIST.channels.filter((r) => r.rounds !== undefined)
-    .map((r) => [r.id, r.rounds]), [['override', 0], ['chat-reply', 2],
+    .map((r) => [r.id, r.rounds]), [
+    ['override', 0],
+    ['chat-reply', 2],
+    ['picture-judge', 1],
     ['intake-watch', 1]]);
 });
 
@@ -102,4 +105,28 @@ test('each built tools channel, run for real, blocks, confirms and goes up',
 
 test('a probe that shows nothing is refused', () => {
   assert.equal(probeFaults('x', {}).length, 5);
+});
+
+// the list names a file whole, so a stand-in on it is allowed only the
+// lines named here that reach an agent
+const STAND_INS = {
+  'tools/lib/told-testkit.mjs': ['deps: { ask, jobsRoot: dir }, '
+    + 'made: MADE };'],
+  'tools/talk-probes/forever.mjs': ['await ask({ step: \'rule\' });',
+    'await ask({ channel: \'open-talk\', step: \'have\','],
+};
+const reaching = (text) => text.split('\n')
+  .filter((l) => reaches(l)).map((l) => l.trim());
+
+test('a stand-in on the list reaches only by its named lines', () => {
+  for (const [f, lines] of Object.entries(STAND_INS)) {
+    const text = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    assert.deepEqual(reaching(text), lines, f);
+    for (const road of ["import { x } from './claude-ask.mjs';",
+      "await import('./model-door.mjs');", 'await claudeAsk({ model });',
+      'await deps.ask({ model });', 'await generateWith(seat, task);']) {
+      assert.deepEqual(reaching(`${text}\n${road}\n`), [...lines, road],
+        road);
+    }
+  }
 });

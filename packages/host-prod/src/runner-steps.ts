@@ -4,10 +4,11 @@
 // worker-service jobs table (website orders now, the rest as they are
 // joined: no special case), and the flow watcher with the held pushes.
 // Anything else that wants the clock is a step handed in by its owner.
+import { paidUnread } from "./unread-rows";
 import { readBackStep, type ReadBack } from "./read-back-order";
 import { socialActRecords } from "./social-ports";
 import {
-  readBuildOf, runScheduler, systemResolver, type OrderWatch,
+  readBuildOf, runScheduler, type OrderWatch,
 } from "@payroll/marketing-site-deploy";
 import {
   runNotifyWatch, offPort, pgNotifyStore, pushChannel, tellerOf,
@@ -27,7 +28,7 @@ import {
 } from "./runner-orders";
 import { pgRecords } from "./kv";
 import { teamDecideStep, type TeamSeat } from "./team-decide-step";
-import { tellTeam } from "./team-notice";
+import { tellRowsAtPerson, tellTeam } from "./team-notice";
 import { hostBackupStore } from "./sealed-backups";
 import { watchService } from "./service-watch";
 import { allOrderWatch } from "./order-watch";
@@ -41,7 +42,13 @@ import type { MailTransport } from "./mail-transport";
 import { paymentsStep } from "./runner-payments";
 import { renewalStep } from "./runner-renewal";
 import { gateTalksStep } from "./gate-talks-step";
+import { talksWakeStep } from "./talks-wake-step";
+import { jobRowsStep } from "./job-rows-step";
+import { replyWaitStep } from "./reply-wait-step";
+import { supportPromiseStep } from "./support-promise-step";
 import { siteBarStep, type BarPorts } from "./site-bar-step";
+import { chatTalkStep, type ChatSeats } from "./chat-talk-clock";
+import { sweepPaid } from "../../../tools/lib/paid-sweep.mjs";
 
 const MIN = 60_000;
 
@@ -52,7 +59,7 @@ export type RunnerStep = { id: string; everyMs: number;
 /** What the host that starts the runner adds: it is data, not code. */
 export type RunnerWiring = {
   /** Where the built sites are, to compare a live site with. */
-  builds?: string; hostIp?: string;
+  builds?: string;
   /** The orders that wait on the client (4rg, 4rm). */
   orders?: OrderWatch;
   /** Watches of the other machines' orders (LEDGER 4sy). */
@@ -84,6 +91,8 @@ export type RunnerWiring = {
   deliver?: Deliver;
   /** The app's base path, for the links in a push. */
   base?: string;
+  /** What a held chat talk is asked with (tests script it). */
+  chat?: ChatSeats;
   /** Replaces the keys' source (tests). */
   env?: Record<string, string | undefined>;
   /** Replaces the push sender (tests); else web push when keyed. */
@@ -131,8 +140,7 @@ function schedulerStep(h: ProdHost, w: RunnerWiring,
       try {
         const pages = readBuildOf({ root: builds, name: job.toLowerCase() });
         return pages.length === 0 ? null : { jobNumber: job, domain,
-          version: 1, pages, pointsAt: { type: "A", content: w.hostIp
-            ?? "" } };
+          version: 1, pages };
       } catch { return null; }
     },
     http: async (r) => {
@@ -140,7 +148,7 @@ function schedulerStep(h: ProdHost, w: RunnerWiring,
       return { status: res.status, headers: {},
         body: new Uint8Array(await res.arrayBuffer()) };
     },
-    resolver: systemResolver, ...orderWatchOf(h, w),
+    ...orderWatchOf(h, w),
   }) };
 }
 
@@ -217,7 +225,7 @@ RunnerStep {
   return { id: "paid", everyMs: MIN, run: async () => {
     if (!w.order) return [];
     const env = jobsEnv(h, w, owner), out: unknown[] = [];
-    await eachClient(await applyPayments(h.db, w.order.files),
+    await eachClient(await applyPayments(h, w.order.files),
       async (c) => {
         out.push(...await ranOrThrow(env, c, h.time.iso()));
       });
@@ -281,18 +289,28 @@ export function runnerSteps(h: ProdHost, w: RunnerWiring = {},
     deliveryStep(h, w),
     mailStep(h, w),
     { id: "commerce-release", everyMs: MIN, run: () => commerceSweep(h) },
-    renewalStep(h), paymentsStep(h), gateTalksStep(h),
+    renewalStep(h), paymentsStep(h), gateTalksStep(h), talksWakeStep(h),
+    jobRowsStep(h, process.env, w.order), supportPromiseStep(h),
+    replyWaitStep(h),
+    chatTalkStep(h, w.env ?? process.env, w.chat, clientsOf(h)),
     // kept copies past their 30 days are deleted; apart from the
     // notices, so that neither's fault silences the other
     { id: "backup-sweep", everyMs: 60 * MIN, run: async () =>
       hostBackupStore(h, process.env,
         h.config.database.secretsKeyEnv)?.sweep() },
+    // what was bought and never came back is looked at when due (reads
+    // only) and collected; it never buys (tools/lib/paid-sweep.mjs)
+    { id: "paid-sweep", everyMs: MIN, run: () =>
+      sweepPaid({ now: h.time.ms, told: paidUnread(h) }) },
     { id: "service-watch", everyMs: 5 * MIN, run: () =>
       watchService(pgRecords(h.db, h.time.iso), h.time.iso()) },
     { id: "notify-watch", everyMs: 5 * MIN, run: async () => {
       // the team hears of each new job matter on its queue, once
       await tellTeam(pgRecords(h.db, h.time.iso), h.ports.notify,
         h.time.iso());
+      // and of each row both managers were silent on
+      await tellRowsAtPerson(pgRecords(h.db, h.time.iso), h.ports.notify,
+        h.ports.store, clientsOf(h), h.time.iso());
       return runNotifyWatch({ ...nd, ops: h.ports.store,
         clients: clientsOf(h) });
     } },

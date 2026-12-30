@@ -132,26 +132,45 @@ describe("the 18-hour alert and an honest status", () => {
 });
 
 describe("a piece not approved by its slot moves", () => {
-  it("is not published; it moves to the next free slot and the client "
-    + "is told", async () => {
+  it("is not published; the client reads one line and no new date, and "
+    + "the yes moves it once", async () => {
     // a regulated client: silence never approves (4ry)
     const r = monthRig({ mix: MIX1, firstDay: "2026-12-28" });
     r.facts.regulated = true;
     await r.tick();
-    const first = (await r.state())!.pieces[0]!;
-    const was = first.publishAt!;
-    r.hours(200); await r.tick(); // past the first slot
+    const was = (await r.state())!.pieces[0]!.publishAt!;
+    for (let n = 0; n < 3; n++) { r.hours(200); await r.tick(); }
+    const waiting = (await r.state())!.pieces[0]!;
+    expect([waiting.status, waiting.publishAt, waiting.moved])
+      .toEqual(["waiting", was, undefined]);
+    expect((await r.keys()).filter((k) => k.startsWith("p1/waits")))
+      .toHaveLength(1);
+    expect((await r.keys()).filter((k) => k.includes("/moved/")))
+      .toEqual([]);
+    r.acts.push({ id: "a1", piece: "p1", kind: "approve", at: "" });
+    await r.tick();
     const now = (await r.state())!.pieces[0]!;
-    expect(now.status).toBe("waiting");
     expect(now.moved).toBe(1);
     expect(Date.parse(now.publishAt!)).toBeGreaterThan(Date.parse(r.now()));
-    expect(now.publishAt).not.toBe(was);
-    expect(await r.keys()).toContain("p1/moved/1");
-    const m = (await r.msgs()).find((x) => x.key.endsWith("p1/moved/1"))!;
-    expect(m.en).toMatch(/not approved in time, so it was not published/);
     // the story follows its piece
-    const story = (await r.state())!.stories!.find((s) => s.id === "p1-story")!;
+    const story = (await r.state())!.stories!.find((x) => x.id === "p1-story")!;
     expect(story.publishAt).toBe(now.storyAt);
+  });
+  it("gives a post held by us no new day until it is shown", async () => {
+    const r = monthRig({ mix: MIX1, firstDay: "2026-12-28" });
+    r.facts.regulated = true;
+    await r.tick();
+    const rec = (await r.state())!;
+    // the maker never delivered this one: it was never put to the client
+    Object.assign(rec.pieces[0]!, { status: "held", shownAt: undefined });
+    await r.rec.put("social-order", "demo-bakery/o1", rec);
+    const told = async () => (await r.keys())
+      .filter((k) => k.startsWith("p1/moved/"));
+    const was = rec.pieces[0]!.publishAt;
+    for (let n = 0; n < 8; n++) { r.hours(200); await r.tick(); }
+    const now = (await r.state())!.pieces[0]!;
+    expect([now.publishAt, now.moved]).toEqual([was, undefined]);
+    expect(await told()).toEqual([]);
   });
   it("an approved piece is left to its slot", async () => {
     const r = monthRig({ mix: MIX1, firstDay: "2026-12-28" });

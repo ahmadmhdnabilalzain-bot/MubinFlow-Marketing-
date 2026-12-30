@@ -29,9 +29,25 @@ test('the judge says yes only when it clearly does', async () => {
   const yes = await judgePort(says('{"verdict":"approve","reasons":[]}'))(
     { idea: {}, rubric: 'r' });
   assert.equal(yes.verdict, 'approve');
-  const unclear = await judgePort(says('looks fine'))({ idea: {},
-    rubric: 'r' });
-  assert.equal(unclear.verdict, 'reject');
+  const no = await judgePort(says('{"verdict":"reject","reasons":["x"]}'))(
+    { idea: {}, rubric: 'r' });
+  assert.equal(no.verdict, 'reject');
+});
+
+// unreadable is neither: asked again saying why, then the run stops
+test('an unreadable judge is asked again, never read as a no', async () => {
+  const replies = ['looks fine', 'Sure: {"verdict":"approve"}',
+    '{"verdict":"approve","reasons":[]}'];
+  const tasks = [];
+  const d = { ask: async (c) => {
+    tasks.push(c.task);
+    return { text: replies[tasks.length - 1] };
+  } };
+  assert.equal((await judgePort({ d })({ idea: {}, rubric: 'r' })).verdict,
+    'approve');
+  assert.match(tasks[1], /could not be read/);
+  await assert.rejects(judgePort(says('looks fine'))({ idea: {},
+    rubric: 'r' }), /no answer could be read/);
 });
 
 test('the reader sends the picture and refuses an unclear answer',
@@ -101,8 +117,10 @@ test('a lettering the judge does not clearly approve fails closed',
         ? '{"settled":false,"words":"It does not read."}'
       : `{"choice":"${/^([a-z]+-\d+):/m.exec(c.task)[1]}",`
         + '"why":"it suits the name well"}');
-    const got = await letterPort({ d: { ask: seats(ask, []),
-      loop: loop(false) } })({ name: 'Mira', face: 'poppins' });
+    // a paid order has its folder: its held talk files a row there
+    const got = await letterPort({ job: 'J1', dir: tmp(), d: {
+      ask: seats(ask, []), loop: loop(false) } })({ name: 'Mira',
+      face: 'poppins' });
     assert.equal(got.ok, false);
   });
 

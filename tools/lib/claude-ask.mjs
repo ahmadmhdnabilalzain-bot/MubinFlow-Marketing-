@@ -8,16 +8,19 @@
 // and measured figures (tools/lib/motion-notes.mjs); a film with no
 // valid note is a gap and the call is not made. The one picture a film
 // may add (4ox, 4na): a crop of each Arabic caption Gemini marked.
+import { noteHanded } from './handed-files.mjs';
 import path from "node:path";
 import { spawnClaude } from "./claude-spawn.mjs";
+import { faultOf, noAnswer, quietLimit } from "./seat-silence.mjs";
 import { killOnStop, turnBeat } from "./turn-stop.mjs";
 import { takenFrom } from "./claude-pair.mjs";
 import { arabicCrops, isFilmName } from "./motion-crops.mjs";
 import { judgeText, noteFor } from "./motion-notes.mjs";
 import { withKnowledge, withPassages } from "./model-door.mjs";
 import { asDecided } from "./ruling-case.mjs";
+import { accepts, answered, doorIn } from "./paid-answers.mjs";
 import { gatedCommand } from "./usage.mjs";
-import { openAsk } from "./open-talk.mjs";
+import { askedIn, openAsk } from "./open-talk.mjs";
 import { unnamedProblem } from "./call-name.mjs";
 import { findingsOnly, isBlindRead, isRuleRead } from "./rule-door.mjs";
 import { isWarm } from "./prefix-warmth.mjs";
@@ -92,24 +95,41 @@ function run(model, system, content, started = () => {}) {
       "--disable-slash-commands", "--strict-mcp-config",
       "--setting-sources", "local"];
     if (system) args.push("--system-prompt", system);
-    const p = spawnClaude(args);
+    // its own process group: a hung seat is killed with all it started
+    const p = spawnClaude(args, { group: true });
     killOnStop(p);
+    const limit = quietLimit(p, reject);
     const beat = turnBeat();
     let out = ""; let err = "";
     p.stdout.on("data", (d) => {
       out += d;
       beat();
+      limit.heard();
       if (out.includes('"type":"assistant"')) started();
     });
     p.stderr.on("data", (d) => (err += d));
-    p.on("error", reject);
-    p.on("close", (c) => {
-      const line = out.split("\n").filter((l) => l.includes('"result"'))
-        .map((l) => { try { return JSON.parse(l); } catch { return null; } })
-        .findLast((j) => j?.type === "result");
-      if (line) return resolve(line);
-      reject(new Error(`claude exited ${c}: ${(err || out).slice(-300)}`));
+    p.on("error", (e) => {
+      limit.off();
+      reject(e);
     });
+    p.on("close", (c) => {
+      limit.off();
+      const lines = out.split("\n").map((l) => {
+        try { return JSON.parse(l); } catch { return null; }
+      });
+      const line = lines.findLast((j) => j?.type === "result");
+      if (!line) {
+        return reject(new Error(
+          `claude exited ${c}: ${(err || out).slice(-300)}`));
+      }
+      if (!line.is_error) return resolve(line);
+      reject(faultOf(`claude failed: ${line.result}`, {
+        status: line.api_error_status,
+        type: lines.findLast((j) => j?.type === "assistant")?.error }));
+    });
+    // a seat that ended before reading leaves the pipe broken: its close
+    // says what happened, and nothing else here ends with it
+    p.stdin.on("error", () => {});
     p.stdin.end(`${JSON.stringify({ type: "user", message: { role: "user",
       content } })}\n`);
   });
@@ -123,7 +143,9 @@ function warmth(k, system, model) {
     : { prefix: k.prefix, warm: at(k.prefix) };
 }
 
-/** One seat call: { text, costUsd, model }. Throws when the model that
+/** One seat call: { text, costUsd, model }. `read(text)` is the caller's
+ * reading of the answer: the paid door files the answer only when it
+ * returns well (not false or nothing, no throw). Throws when the model that
  * answered is not the one asked for. Needs `withUsage` around it. The
  * seat may ask colleagues first (open-talk.mjs).
  * `guides`: repository files every call of this step reads whole; they
@@ -131,6 +153,7 @@ function warmth(k, system, model) {
  * after stable-mark.mjs's mark is cached the same way, and is not read
  * for the call's actions. */
 export function claudeAsk(o) {
+  noteHanded(o.files);
   const why = unnamedProblem(o);
   return why ? Promise.reject(new Error(why))
     : openAsk(asDecided(o), askOnce);
@@ -139,7 +162,8 @@ export function claudeAsk(o) {
 /** The one metered call; `invite` tells the seat it may ask. */
 async function askOnce({ model, system = "", task, files = [],
   step, actions, actionText, notesRoot, guides = [], maker, queries,
-  cardWrite, invite, channel, work }) {
+  cardWrite, invite, channel, work, read }) {
+  doorIn();
   const alias = aliasOf(model);
   // a rule read goes with its own rules only, a blind read with
   // nothing but its line (rule-door.mjs)
@@ -160,7 +184,11 @@ async function askOnce({ model, system = "", task, files = [],
   // a run of several pages reads one text for its actions, so each of
   // its calls is given the same guides and passages
   const acted = queries ? queries.join("\n") : task;
-  return gatedCommand({ provider: "anthropic", model, query: task, queries,
+  let accept = () => {};
+  let reject = () => {};
+  let returned = () => {};
+  const out = await gatedCommand({ provider: "anthropic", model,
+    query: task, queries,
     named: { channel, work },
     ...(cardWrite ? { cardWrite: { system, files, guides } } : {}),
     actions, actionText: actionText ?? `${unstable(system)}
@@ -177,15 +205,30 @@ ${acted}`,
     // estimate and a call over it is flagged
     const content = contentOf(passages(k), files,
       notesRoot);
-    const j = await leadCache([k.prefix, full], model, (started) =>
-      run(model, full, content, started));
-    if (j.is_error) throw new Error(`claude failed: ${j.result}`);
+    // the request is whole here: an accepted answer to it is not rebought
+    const door = await answered({ model, task, system: full, content,
+      channel, work, step }, () => leadCache([k.prefix, full], model,
+      (started) => run(model, full, content, started)),
+    (got) => Boolean(takenFrom(model, Object.keys(got.modelUsage ?? {}))));
+    const j = door.got;
+    ({ accept, reject, returned } = door);
     const served = Object.keys(j.modelUsage ?? {});
     const at = takenFrom(model, served);
+    // nothing but space is no answer
+    if (!String(j.result ?? "").trim()) {
+      throw noAnswer("claude gave an empty answer");
+    }
     const text = rules ? findingsOnly(j.result) : j.result;
     return { text, costUsd: j.total_cost_usd ?? null, model: at,
       requestId: j.session_id, units: { ...claudeUnits(j.usage),
         // the pictures the call carried, for the usage line (fix-seat-sees)
         images: content.filter((b) => b.type === 'image').length } };
   });
+  // filed only now: the door's own checks of the answer have passed too.
+  // A seat's question to a colleague is read by the open talk itself
+  if ((invite && askedIn(out.text))
+    || await accepts(read, out.text)) accept();
+  else if (read) reject();
+  returned();
+  return out;
 }

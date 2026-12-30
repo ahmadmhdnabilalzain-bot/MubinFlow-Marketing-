@@ -52,7 +52,8 @@ describe("a retried audit step does not repeat its findings", () => {
         if (reads === 1) throw new Error("page read failed");
         return { site: "https://x.example/", pages: [], findings: [] };
       }, approve: async () => { throw new Error("stop"); },
-      store: async () => {} } as unknown as SearchPorts;
+      store: async () => {},
+    storeZip: async () => "zips/c1/stand-in.zip" } as unknown as SearchPorts;
       await tick(o, p, NOW, RULES);
       await tick(o, p, NOW, RULES);
       const ids = o.findings.filter((f) => f.id === "ai-no-llms");

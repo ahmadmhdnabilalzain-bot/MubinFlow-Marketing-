@@ -26,7 +26,7 @@ async function four(http: any, wrap?: (put: any) => any) {
 
 describe("storing several pictures", () => {
   it("stores four pictures in order, one ref each, one cost", async () => {
-    const s = falQueue("image", (i) => new Uint8Array([137, 80, i]), 3);
+    const s = falQueue("image", (i) => Uint8Array.from([...PNG, i]), 3);
     const { r, out } = await four(s.http);
     expect(out.ok).toBe(true);
     expect(out.pictures.map((p: any) => p.mime)).toEqual(

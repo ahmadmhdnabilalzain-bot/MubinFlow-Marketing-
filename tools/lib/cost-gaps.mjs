@@ -76,8 +76,8 @@ export function claudeGaps(root) {
     .flatMap((abs) => {
       const text = fs.readFileSync(abs, "utf8");
       const rel = path.relative(root, abs);
-      if (rel.endsWith("claude-spawn.mjs") || GATE.test(text)) return [];
-      const at = text.split("\n").findIndex((t) => /\bspawnClaude\(/
+      if (/claude-(spawn|run)\.mjs$/.test(rel) || GATE.test(text)) return [];
+      const at = text.split("\n").findIndex((t) => /\b(spawnClaude|runClaude)\(/
         .test(t) && !/^\s*(\/\/|\*)/.test(t) && !/function/.test(t));
       return at < 0 ? [] : [{ file: rel, line: at + 1,
         vendor: "Anthropic", what: "Claude command line, not metered",

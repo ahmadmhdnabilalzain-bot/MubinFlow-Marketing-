@@ -31,11 +31,16 @@ Promise<Out<Pending[]>> {
   for (const client of all.clients) {
     const ds = await s.list(client, "owner-decision");
     const as = await s.list(client, "owner-answer");
+    const es = await s.list(client, "support-entry",
+      (e) => e.state === "closed");
     if (!ds.ok) continue;
+    const shut = new Set(es.ok ? es.records.map((e) => e.record.id) : []);
     const done = new Map((as.ok ? as.records : []).map((a) =>
       [a.record.decision, a.record]));
     for (const { record: d } of ds.records) {
       const a = done.get(d.id);
+      // closed by the agent's later answer: nothing is left to decide
+      if (!a && shut.has(d.entry)) continue;
       out.push({ client, id: d.id, entry: d.entry, topic: d.topic,
         at: d.at, promisedDays: d.promisedDays, message: d.message,
         draft: d.draft, answer: a ? { kind: a.kind, at: a.at } : null });

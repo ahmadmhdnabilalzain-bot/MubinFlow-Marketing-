@@ -39,13 +39,23 @@ function resolve(spec, from) {
 const COMMENTS = /^\s*\/\*[\s\S]*?\*\/|(^|\s)\/\/.*$/gm;
 const STATIC = new RegExp(String.raw`^\s*(?:import|export)\s+(?!type\s)`
   + String.raw`(?:[\w*{}\s,$]+?\s+from\s+)?['"]([^'"\n]+)['"]`, 'gm');
-const CALL = /(?<![\w.$'"`/])import\(\s*['"]([^'"\n]+)['"]/g;
+// `typeof import()` is a type: nothing of it is bundled
+const CALL = /(?<!typeof )(?<![\w.$'"`/])import\(\s*['"]([^'"\n]+)['"]/g;
 /** Loaders that compile as they run: a bundler cannot take them. A tool
  * that needs one loads it at its own entry, never in a shared file. */
 const LOADER = /^(tsx|jiti|ts-node|esbuild-register)(\/|$)/;
 /** The same names taken by a road a bundler cannot follow. */
 const HIDDEN = /createRequire|getBuiltinModule/;
 const NAMED = /['"`](?:tsx|jiti|ts-node|esbuild-register)(?:\/[\w/.-]*)?['"`]/;
+
+/** A tools module the bundle reaches has no folder of its own at load:
+ * `next build` fails on it. */
+const TOOL = /[\\/]tools[\\/].*\.mjs$/;
+const AT_LOAD = /^(?:export\s+)?const\s[^;{]*?import\.meta\.dirname/m;
+// a folder URL made into a path, wherever it stands: no folder resolves
+// (seen failing `next build`; `.pathname` of one builds)
+const FOLDER_URL = new RegExp(String.raw`fileURLToPath\(\s*new URL\(\s*['"]`
+  + String.raw`(?:[./]+|[^'"]*\/)['"]\s*,\s*import\.meta\.url`);
 
 function importsOf(f) {
   const text = fs.readFileSync(f, 'utf8').replace(COMMENTS, '$1');
@@ -55,10 +65,10 @@ function importsOf(f) {
   return specs;
 }
 
-function walkApp() {
-  const todo = fs.readdirSync(APP, { recursive: true })
+function walkApp(from = APP) {
+  const todo = fs.readdirSync(from, { recursive: true })
     .filter((f) => CODE.test(f) && !/\.test\./.test(f))
-    .map((f) => path.join(APP, f));
+    .map((f) => path.join(from, f));
   const via = new Map(todo.map((f) => [f, null]));
   const bad = [];
   const road = (f) => (via.get(f) ? [...road(via.get(f)), f] : [f])
@@ -75,11 +85,21 @@ function walkApp() {
       }
     }
   }
-  return { bad, seen: via.size };
+  const atLoad = [...via.keys()].filter((f) => {
+    if (!TOOL.test(f)) return false;
+    const text = fs.readFileSync(f, 'utf8').replace(COMMENTS, '$1');
+    return AT_LOAD.test(text) || FOLDER_URL.test(text);
+  }).map((f) => road(f).join(' > '));
+  return { bad, atLoad, seen: via.size };
 }
 
 test('the app\'s server graph holds no run-time loader', () => {
   const { bad, seen } = walkApp();
   assert.ok(seen > 300, `only ${seen} files were walked`);
   assert.deepEqual(bad, []);
+});
+
+test('no bundled tools module asks its folder as next build cannot', () => {
+  // from the routes: what is only loaded by file address is not bundled
+  assert.deepEqual(walkApp(path.join(APP, 'app')).atLoad, []);
 });

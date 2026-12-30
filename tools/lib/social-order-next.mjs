@@ -116,11 +116,12 @@ export const monthWriter = (k) => async (c, o, n, at, firstDay, mix,
       await k.vetted(c, o, await k.fresh(c, o,
         gateCopy(w0, languagesOf(brief)), `p${(one?.n ?? i) + 1}`)),
       undefined, `p${(one?.n ?? i) + 1}`,
-      lineOf(one?.n ?? i) ?? '')))));
+      lineOf(one?.n ?? i) ?? '')), `p${(one?.n ?? i) + 1}`)));
   const b = await k.briefOf(c, o);
   // one invented character across the posts that show a person
   // (one piece alone makes its own, from the same invented person)
-  const people = one ? {} : await peopleFrames({ ws: made, business: b.business,
+  const people = one ? {} : await peopleFrames({
+    ws: made, skip: (i) => !!made[i].unmade, business: b.business,
     order: o, job: k.jobOf(o), dir: jobDir(k.jobsRoot, k.jobOf(o)),
     door: k.peopleDoor });
   return { made, people, win };
@@ -137,7 +138,7 @@ export function kindFault(p) {
  * too: the owner's lift for that piece reaches what they make anew. */
 export const ofItsPiece = (seams, forPiece) => ({ ...seams,
   ...Object.fromEntries(['senior', 'repair', 'revise', 'draft',
-    'direct'].map((k) => [k,
+    'direct', 'remake'].map((k) => [k,
     (c, o, p, ...rest) => forPiece(o, p.id,
       () => seams[k](c, o, p, ...rest))])) });
 
@@ -148,13 +149,23 @@ export const nextSeam = (writeMonth, whole, forPiece) => ({
       return { ok: false, message: `${n}: not a piece of the month` };
     }
     try {
+      let unmade = false;
       const piece = await forPiece(o, `p${n + 1}`, async () => {
         const { made, people } = await writeMonth(c, o, month.count, at,
           month.firstDay, month.mix, { n, comments });
+        unmade = !!made[0].unmade;
         return whole(c, o, made[0], `p${n + 1}`, people[0]);
       });
-      const why = kindFault(piece);
+      // one held at the wish check is checked when it is made
+      // one whose design failed is handed back held, the next is asked
+      const why = unmade || piece.design?.failed ? '' : kindFault(piece);
       return why ? { ok: false, message: why } : { ok: true, piece };
-    } catch (e) { return { ok: false, message: String(e.message) }; }
+    } catch (e) {
+      // a silence is the order's clock's to run again: thrown on
+      if (e.noAnswer) throw e;
+      // a comment not read yet holds the piece: no failed make
+      return { ok: false, message: String(e.message),
+        ...(e.held && { code: 'held', held: [e.held] }) };
+    }
   },
 });
