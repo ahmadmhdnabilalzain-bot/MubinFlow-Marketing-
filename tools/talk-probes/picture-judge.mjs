@@ -63,6 +63,9 @@ async function run(passes, t = setUp()) {
         + `\nVersion: ${version}\n- the light is flat\n${FOUND}`;
     } else if (task.startsWith('The manager ruled that the picture')) {
       text = 'I will compose the step from the brand.';
+    } else if (/^(Below is a review|A reviewer returned)/.test(task)) {
+      // the findings asked again: none listed, and no yes to any ruling
+      text = '{"findings":[]}';
     } else if (task.startsWith('Rule on this talk')) {
       text = ruled('the step is made without it.', false);
     } else if (task.includes('"settled"')) {
@@ -125,9 +128,11 @@ function sendPhoto({ dir, file }, bytes = 'the shop') {
   const photo = path.join(dir, 'shop.png');
   fs.writeFileSync(photo, bytes);
   const intake = path.join(dir, 'intake.json');
-  fs.writeFileSync(intake, JSON.stringify({ uploads: [{ name: 'shop.png',
-    ref: photo, use: { allowed: true }, look: { own: true, sharp: true,
-      privateData: false, shows: 'the shop' } }] }));
+  // beside the brief already there: the judge holds it (5dt)
+  fs.writeFileSync(intake, JSON.stringify({
+    ...read(read(file).intake.file), uploads: [{ name: 'shop.png',
+      ref: photo, use: { allowed: true }, look: { own: true, sharp: true,
+        privateData: false, shows: 'the shop' } }] }));
   fs.writeFileSync(file, JSON.stringify({ ...read(file),
     intake: { kind: 'chat', file: intake } }));
 }
