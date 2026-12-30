@@ -16,7 +16,8 @@ const shownOf = (v) => Object.fromEntries(v.docs
   .map((d) => [d.artifact, d.token]));
 const yes = async (file) => {
   const r = await approveSiteDocs(file,
-    { typed: WORD, by: 'Sara', shown: shownOf(siteDocsView(file)) });
+    { typed: WORD, by: 'Sara', client: 'demo-bakery',
+      shown: shownOf(siteDocsView(file)) });
   assert.equal(r.ok, true, JSON.stringify(r));
 };
 
