@@ -20,7 +20,7 @@ const orderWith = (benchmarks) => {
   fs.writeFileSync(at, JSON.stringify(order));
   return { order, at };
 };
-const EXAMPLES = [{ name: 'a famous jeweller', url: 'https://example.com',
+const EXAMPLES = [{ named: 'a famous jeweller', url: 'https://example.com',
   like: 'the slow pictures' }, { handle: '@demo.shop',
   platform: 'instagram', like: 'the warm tone', dislikes: 'the pop-ups' }];
 
