@@ -724,7 +724,7 @@
   },
   "website/rules": {
    "files": 32,
-   "bytes": 275642
+   "bytes": 275647
   },
   "pictures-and-video/studies": {
    "files": 840,
@@ -736,15 +736,15 @@
   },
   "social-content/rules": {
    "files": 33,
-   "bytes": 256652
+   "bytes": 256657
   },
   "seo-geo/rules": {
    "files": 27,
-   "bytes": 204758
+   "bytes": 204763
   },
   "social-campaigns/rules": {
    "files": 29,
-   "bytes": 217250
+   "bytes": 217255
   },
   "website/review-bar": {
    "files": 275,
@@ -772,11 +772,11 @@
   },
   "logo-and-identity/rules": {
    "files": 29,
-   "bytes": 233321
+   "bytes": 233326
   },
   "pictures-and-video/rules": {
    "files": 27,
-   "bytes": 197513
+   "bytes": 197518
   },
   "website/taste": {
    "files": 91,
@@ -11694,7 +11694,7 @@
     "product-policy-4.md": [
      "The product policy map, part 4",
      "Message customers or rivals unreleased",
-     "50ebda6e67480025",
+     "7b659c051027b804",
      "rules",
      8286
     ],
@@ -11708,16 +11708,16 @@
     "product-policy-6.md": [
      "The product policy map, part 6",
      "Service: always. Cadence: once.",
-     "3f63b26e585a0024",
+     "4ed70963d27d6241",
      "rules",
-     8273
+     8422
     ],
     "product-policy-7.md": [
      "The product policy map, part 7",
      "Service: always. Cadence: on-event.",
-     "357be0b9d08fa9d3",
+     "2c30de4f3fa4b89c",
      "rules",
-     6967
+     6823
     ],
     "product-policy.md": [
      "The product policy map",

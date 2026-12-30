@@ -1,16 +1,16 @@
 # Handover
 
-Updated: 2026-12-30T17:37Z
+Updated: 2026-12-30T19:50Z
 
 The owner, 07:35Z: "You are the lead ... and carry on" (LEDGER 5el). Step 2
-is being finished now. This file is renewed every 2 hours (5en). The owner
+is on main since 19:49Z. This file is renewed every 2 hours (5en). The owner
 sleeps since 17:45Z (5eo): finish all five tasks, each tested, green, merged
 and proven on main; then save this file and wait for their next word.
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, `claude/adoring-rubin-ijyjx6`. It
-holds every earlier lead's branch whole, and core Z2 with its records: THIS
-branch goes to main. The owner is "they". Never ask again what stands here
-or in the files below.
+holds every earlier lead's branch whole, main, and task 3 joined: THIS branch
+goes to main next. The owner is "they". Never ask again what stands here or
+in the files below.
 
 ## START HERE, in this order
 
@@ -34,45 +34,35 @@ or in the files below.
    needed, finish all five tasks today, archive the finished ones. 29 were
    archived at 07:58Z, every head checked on GitHub.
 
-## NOW, 30 DECEMBER, 17:40Z
+## NOW, 30 DECEMBER, 20:00Z
 
 - Briefs of today: `docs/briefs/day-30/`. Every worker is a sub-session of
   this one; its branch is named in its brief. Session ids: list_sessions.
-- Step 2: THE VERSION FOR MAIN IS THIS BRANCH'S HEAD; its code was frozen at
-  8d18d3b410, only tests and records changed since. A draft pull request
-  from this branch to main is open (71) and its check is the last one: PUSH
-  NOTHING while it runs. Not merged. The run on 8720edb4ee had three reds,
-  each in a test file (a list, a list, a race in a helper), all mended in
-  this push; its other parts passed. A red is read to its cause, never
-  loosened.
-- Every fault found with a client's words, a silent agent and a team row is
-  mended here, each with a test seen red first. Results:
-  `docs/verification/step2-proof/`.
-- The shared proof on the frozen commit is green in C (8 whole suites; it
-  stands by to run them on main), D (two own-server proofs, queue, worker
-  service) and A (walks with a silent agent). Of the website judge silent
-  for 40 days, "none" passed; "page" and "goon" still run in A.
-- Merge when the check and the shared proof are both green; then the whole
-  proof on main; then a short report to the owner.
-- Owed to the owner: main 030b8e90ab has the same website refusal (read in
-  code, not run); the earlier walks missed it because their website agents
-  were stand-ins behind the paid door.
+- STEP 2 IS ON MAIN: 97cef1d343, merged 19:49Z after its check (78 of 78
+  parts on 998bfc1ea8) and the shared proof were green (A, C, D in
+  `docs/verification/step2-proof/`). The whole proof runs AGAIN on
+  97cef1d343: main's own check (run 52827317121) and A, C, D by their
+  sessions (files main-A, main-C, main-D). Step 2 is called finished only
+  when these are green. Then the lines of `docs/owner-orders.md` and the
+  live page change.
+- Owed to the owner: main before step 2 had the same website refusal (read
+  in code, not run); the earlier walks missed it because their website
+  agents were stand-ins behind the paid door.
 - After all builds are merged and green the lead lifts the judging hold in
   `org/gen-loop.json` (4vx), never a worker.
 - Run `npm run gen:text` after EVERY change of this file.
-- Task 3: `claude/w-fourth-with-2` 1eb4601ee8 (typecheck and quick checks
-  green) is the one joined branch; the session "join 5" takes the rest in:
-  `claude/w-fourth-2` 4dc117a7c0, `claude/w-review-3-web` 0a427fcaa5, the
-  Pinterest unit on `claude/w-review-3-chats`, `claude/w-review-3-late`
-  (late parts and the PDF guide), `claude/w-review-3-servers`, and
-  `claude/w-plan-step` (the plan approval goes; money keeps the client's own
-  yes). Then the whole suites once, proof and pull request. 5do stands there
-  as an open order, due 1 January, until the clean-up joins.
-- Task 4: `claude/w-every-task-2`: 891 tasks, each with one agent; being
-  joined to with-2. Task 5: `claude/w-clean-own-order`,
-  `claude/w-clean-files` and `claude/w-clean-code`. UNWIRED goes when it has
-  no live caller, no sold line and no order of the owner; nothing is deleted
-  on main.
+- Task 3: JOINED on `claude/w-fourth-with-2` 87fa3b8402, every part in,
+  quick checks and typecheck green, and taken into this branch. A draft pull
+  request from here to main runs the whole suites on GitHub: PUSH NOTHING
+  while it runs. Two sessions read the owner's orders point by point in it
+  (`docs/briefs/day-30/11-points.md`). Mends go to the session "join 5". Few
+  sessions can run at once: use them for what GitHub cannot run. 5do stands
+  there as an open order, due 1 January, until the clean-up joins.
+- Task 4: `claude/w-every-task-2` a40a205c92: 905 tasks, each with one
+  agent; takes task 3's version in, then its own pull request.
+- Task 5: `claude/w-clean-own-order`, `claude/w-clean-files` and
+  `claude/w-clean-code`, joined last. UNWIRED goes when it has no live
+  caller, no sold line and no order of the owner; nothing is deleted on main.
 
 ## THE FIVE TASKS, IN THEIR ORDER
 
@@ -84,14 +74,14 @@ their word only. Nothing else is worked on, no service is tested, and
 nothing old is touched.
 
 - 1: DONE, on main, proven before and after.
-- 2: step 1 on main and proven; step 2 built, NOT merged.
+- 2: both steps on main; step 2's proof on main is running.
 - 3: the five services are on main; the newer orders about the client's
   checklist and payment wait in the fourth merge.
 - 4: a list on a branch, not on main. 5: prepared, nothing deleted.
 
 Merges: first 75bd4e8a (23 agents), second 030b8e90 (step 1, pull request
-70). MAIN IS STILL 030b8e90ab. Third: step 2. Then the newer orders of 25
-December, in small merges; the clean-up; task 4.
+70), third 97cef1d343 (step 2, pull request 71). MAIN IS 97cef1d343. Then
+task 3, task 4, the clean-up.
 
 - DEPLOY NOTHING over an old store: records saved by older code do not open.
   The mend is in `w-agent-lines` 1f4ca134. No client exists yet.

@@ -55,7 +55,7 @@ async function open(tx: Tx, a: MarketingAlarm, at: string) {
     to: "operations-manager",
     question: `${marketingAlarmKey(a)}: ${a.figures} The client sees it `
       + `in these words: "${a.clientWords}"`,
-    jobNumber: a.jobNumber }, at);
+    event: "answerer", jobNumber: a.jobNumber }, at);
   // an old price list is ours to read again, and no client's wait
   const w = await tx.create(a.client, "consult", { ...t,
     ...(a.piece ? { piece: a.piece } : {}),

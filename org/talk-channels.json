@@ -356,7 +356,8 @@
     "tools/lib/logo-ports-order.mjs",
     "tools/lib/logo-run.mjs",
     "tools/lib/approval-gate.mjs",
-    "tools/lib/approval-talks.mjs"
+    "tools/lib/approval-talks.mjs",
+    "tools/lib/social-video-brief-step.mjs"
    ]
   },
   {

@@ -1,6 +1,8 @@
 // A change or a repair of a video whose kept film cannot be read buys
 // nothing: the piece waits, one row names the file, the others go on.
 import { SEAT_YES } from './lib/seat-yes.mjs';
+import { standInBriefSeats }
+  from './lib/social-video-brief-standin.mjs';
 import './lib/ts-load.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -36,7 +38,8 @@ async function broken(which = /^p1-voice-cast\.json$/, spoil = loop) {
   const seams = socialSeams({ arabicGate: standInArabic, base,
     platform: 'instagram', jobsRoot: path.join(base, 'jobs'), job: 'gate',
     genPorts: async () => fakePorts(log),
-    agents: { write: async () => [reel('A counter')], seat: async () =>
+    agents: { ...standInBriefSeats,
+      write: async () => [reel('A counter')], seat: async () =>
       SEAT_YES, repair: async () => asked(), revise: async () => asked() },
     pictures: async () => { log.push({ name: 'picture' });
       return { bytes: standInPng(), standIn: false }; },

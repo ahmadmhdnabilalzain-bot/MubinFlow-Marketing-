@@ -22,8 +22,8 @@ token is counted as four characters unless a line says it was measured.
 - Join: regenerated [skip ci]
 - Ledger 5dz: the study and the pool are for later [skip ci]
 
-Ingest journal: 6616 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
-2026-12-23, 2026-12-24, 2026-12-25, 2026-12-26, 2026-12-27.
+Ingest journal: 6622 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+2026-12-23, 2026-12-24, 2026-12-25, 2026-12-26, 2026-12-27, 2026-12-30.
 
 ## What it includes
 
@@ -68,11 +68,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 447 KB | 114367 |
-| review | 288 KB | 73816 |
-| plan | 249 KB | 63628 |
-| study | 583 KB | 149137 |
-| all | 242 KB | 61952 |
+| make | 447 KB | 114369 |
+| review | 288 KB | 73817 |
+| plan | 249 KB | 63629 |
+| study | 583 KB | 149138 |
+| all | 242 KB | 61954 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -103,7 +103,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 405828 | 101457 |
+| stable door prefix (cached) | 405833 | 101458 |
 | pack list after it | 429 | 107 |
 
 By size, 93.7 per cent of a call is the stable prefix, which a warm call reads

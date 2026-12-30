@@ -186,6 +186,11 @@ export function signs(client, artifact, decision = 'pass', version = 1,
   });
 }
 
+// a return says where, what is wrong, what it becomes, how and what stays
+const ASKED = { where: 'the whole brief', wrong: 'nobody is named to ask',
+  becomes: 'the brief says who is asked', how: 'name the person',
+  stays: 'the rest' };
+
 /** The points the run's task names as the signer's own. */
 const named = (r) => {
   const at = JSON.stringify(r.first ?? '')

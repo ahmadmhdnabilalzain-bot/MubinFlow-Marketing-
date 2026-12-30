@@ -50,11 +50,12 @@ test('every caller of the rule read files its round', () => {
  * `yes`. */
 const reader = (yes, seen, mark, file = 'a.md') => (r) => {
   seen.push(r.system.startsWith('Talk.') ? 'talk' : 'read');
-  const words = 'It stands as it is.';
+  // a ruling may not be a side's own words said back
+  const words = 'It stands as it is.', rules = 'Keep it, as ruled.';
   if (lifting(r.task)) return lifting(r.task);
   if (r.system.startsWith('Talk.')) {
     return JSON.stringify(r.system.includes('"confirmed"')
-      ? { confirmed: yes, words } : { stands: true, words });
+      ? { confirmed: yes, words } : { stands: true, words: rules });
   }
   return JSON.stringify({ findings: r.task.split('--- your')[0]
     .includes(mark) ? [{ file, line: 1, words: mark,

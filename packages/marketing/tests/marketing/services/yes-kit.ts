@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import type { MarketingStoreOps } from "../../../src/marketing";
 
 const YES = "a".repeat(64);
-const YES_AT = { at: "2026-12-06T09:00:00Z", by: "Sam", hash: YES };
+export const YES_AT = { at: "2026-12-06T09:00:00Z", by: "Sam", hash: YES };
 /** The approval proof that holds that yes. */
 export const YES_PROOF = `yes to the brief ${YES}`;
 /** The order the kits' jobs are opened under. */
@@ -105,13 +105,7 @@ export async function sayYes(store: MarketingStoreOps, client: string,
 /** For a rig whose agents write the documents themselves: the kit order
  * with its yes, filed for good. */
 export async function fileYes(store: MarketingStoreOps, client: string) {
-  await fileOrderYes(store, client, KIT_ORDER);
-}
-
-/** The same for an order of a given id. */
-export async function fileOrderYes(store: MarketingStoreOps, client: string,
-  id: string) {
   const put = await store.create(client, "signup-order", { ...fixture,
-    id, client, briefYes: YES_AT } as never);
+    id: KIT_ORDER, client, briefYes: YES_AT });
   if (!put.ok) throw new Error(`yes not filed: ${put.message}`);
 }

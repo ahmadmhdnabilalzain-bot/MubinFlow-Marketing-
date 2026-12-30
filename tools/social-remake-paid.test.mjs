@@ -1,6 +1,8 @@
 // A held film made again buys only what is missing, on the real making
 // road with paid doors that log each send: no writer is asked, and no
 // shot or voice already paid for is bought again.
+import { standInBriefSeats }
+  from './lib/social-video-brief-standin.mjs';
 import { SEAT_YES } from './lib/seat-yes.mjs';
 import './lib/ts-load.mjs';
 import assert from 'node:assert/strict';
@@ -42,7 +44,8 @@ async function remade(breaks) {
   const seams = socialSeams({ arabicGate: standInArabic, base,
     platform: 'instagram', jobsRoot: path.join(base, 'jobs'), job: 'gate',
     genPorts: async () => doors(),
-    agents: { write: async () => [reel()], seat: async () => SEAT_YES,
+    agents: { ...standInBriefSeats,
+      write: async () => [reel()], seat: async () => SEAT_YES,
       repair: async () => asked(), revise: async () => asked() },
     pictures: async () => ({ bytes: standInPng(), standIn: false }),
     motion: { refusal: async () => [], render: async () => ({ ok: false }) },
@@ -102,7 +105,8 @@ test('one slide of a carousel missing: drawn again, nothing bought',
     const seams = socialSeams({ arabicGate: standInArabic, base,
       platform: 'instagram', proof: true, standIns: false,
       jobsRoot: path.join(base, 'jobs'), job: 'INT-social-slides',
-      agents: { write: async () => [written], seat: async () => SEAT_YES,
+      agents: { ...standInBriefSeats,
+      write: async () => [written], seat: async () => SEAT_YES,
         repair: async () => { paid.push('writer'); return written; },
         revise: async () => written },
       briefOf: async () => ({ languages: ['en', 'ar'], business: 'Studio',

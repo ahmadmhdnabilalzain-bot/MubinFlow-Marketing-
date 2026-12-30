@@ -233,7 +233,10 @@ async function takeUp(ops: MarketingStore, client: string,
       // a task not found is asked for first: only where one is placed is
       // silence right, for a talk just opened or one about a held row
       const quiet = !t.ok && t.code === "not-found"
-        && (!c.turns.some((x) => x.by === who)
+        // the event that opens a talk is filed under the answerer and
+        // is nothing that seat said or was asked before
+        && (!c.turns.some((x, n) => x.by === who
+          && (n > 0 || x.kind !== "event"))
           && c.channel === "escalation"
           || await marketingAboutHeld(ops, c));
       const stays = t.ok ? t.record.agent !== who

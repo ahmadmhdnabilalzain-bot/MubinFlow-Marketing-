@@ -1,5 +1,6 @@
 // The Store's operations over one client's data: shared by the plain
 // store and by a transaction, which runs them on a copy.
+import type { MarketingOrderYes } from "../ports/built-from-rule";
 import {
   MarketingClientId, Timestamp, marketingLowerIdsOnly,
   type MarketingAction,
@@ -95,6 +96,7 @@ export function marketingStoreOps(
   data: (client: string) => MarketingClientData, only?: string,
   open: () => boolean = () => true,
   replaying: () => boolean = () => false,
+  orderYes?: () => MarketingOrderYes | null,
 ): MarketingStoreOps {
   const guard = (client: string) => {
     if (!open()) return no("transaction-closed", "the transaction ended");
@@ -137,9 +139,10 @@ export function marketingStoreOps(
     if (refs.length > 0) {
       const held = [...table(d, "document").values()].map((x) => x.record);
       const unheld = marketingBuiltFromRule(refs, k.record, held)
-        ?? (named === undefined ? null : marketingBriefYesRule(refs, held,
-          d.get("job")?.get(named)?.record as never,
-          [...table(d, "signup-order").values()].map((x) => x.record)));
+        ?? marketingBriefYesRule(refs, held, named === undefined
+          ? undefined : d.get("job")?.get(named)?.record as never,
+        [...table(d, "signup-order").values()].map((x) => x.record),
+        orderYes?.());
       if (unheld) return no("invalid-record", unheld);
     }
     if (version === null && at) return no("exists", "the key is taken");
