@@ -66,9 +66,12 @@ async function seatRow(store: MarketingStore, client: string,
     await marketingHeldOver(store, client, subject, "a run got through",
       at);
   } else if (DOOR_REFUSED.test(why)) {
+    const said = `We refused our own call, so ${task.agent} has not run.`;
+    // whole or not at all: a row holds 400, the run's record holds it all
+    const whole = `${said} ${why}`;
     await marketingHeldAlarm(store, client, subject, "your work",
-      `We refused our own call, so ${task.agent} has not run. ${why}`
-        .slice(0, 400), at, "run");
+      whole.length <= 400 ? whole : `${said} The run's record says why.`,
+      at, "run");
   }
 }
 
