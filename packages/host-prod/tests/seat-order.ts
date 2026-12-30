@@ -27,7 +27,7 @@ export async function paidOrder(h: ProdHost & { time: { iso(): string } },
     period: { start: "2026-12-08", end: "2026-12-08", days: 1 },
     lines: [{ kind: "service", description: "Work", quantity: 1,
       unitFils: 1, netFils: 1 }],
-    netFils: 1, grossFils: 1, creditFils: 0, state: "paid",
+    netFils: 1, grossFils: 1, state: "paid",
     session: "cs", notices: [], createdAt: at });
   if (!o.second) {
     await put("client-file", { client: o.client,
