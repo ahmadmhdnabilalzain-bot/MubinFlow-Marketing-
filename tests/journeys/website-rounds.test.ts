@@ -20,6 +20,8 @@ import {
 import { passFloor }
   from "../../packages/marketing/tests/marketing/floor-kit";
 import { loadFixture } from "../../packages/contract/tests/marketing-fixture";
+import { fileCited }
+  from "../../packages/marketing/tests/marketing/services/inputs-kit";
 import { jobAct, jobOf } from "../../apps/web/src/server/data/mine-job";
 import { CLIENT, jobWorld } from "../../apps/web/tests/job-world";
 import { payOrder } from "../../apps/web/tests/concept-seed";
@@ -109,11 +111,14 @@ describe("the website's revision rounds (WEB-12)", () => {
     + "the client", async () => {
     const f = loadFixture("website-build");
     const { release: _r, ...base } = f["envelope"] as { release?: unknown };
-    const put = await w.kit.ports.store.create(CLIENT, "document", {
-      client: CLIENT, jobNumber: w.job, envelope: { ...base,
-        client: CLIENT, version: 40, status: "signed-off",
-        signOff: { by: "operations-manager", date: "2027-07-01" } },
-      body: f["body"] } as never);
+    const build = { client: CLIENT, jobNumber: w.job, envelope: { ...base,
+      client: CLIENT, version: 40, status: "signed-off",
+      signOff: { by: "operations-manager", date: "2027-07-01" } },
+      body: f["body"] };
+    // what the build cites is filed first, as the store asks
+    await fileCited(w.kit.ports.store as never, CLIENT, build as never);
+    const put = await w.kit.ports.store.create(CLIENT, "document",
+      build as never);
     expect(put.ok ? "" : put.message).toBe("");
     await payOrder(w.kit, w.orderId);
     await round(1, "make the phone number larger", "header");
