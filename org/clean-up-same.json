@@ -40,11 +40,13 @@
  "jobs/fixtures-own-site/docs/website-concept.json",
  "jobs/fixtures-own-site/docs/website-copy.json",
  [
-  "jobs/fixtures-own-site/internal/INT-mubinflow-ae-site/door-refusals.js",
-  "onl"],
+  "jobs/fixtures-own-site/internal/INT-mubinflow-ae-site/door-refusals.",
+  "jsonl"
+ ],
  [
-  "jobs/fixtures-own-site/internal/INT-mubinflow-ae-site/order-file/order",
-  "-id.json"],
+  "jobs/fixtures-own-site/internal/INT-mubinflow-ae-site/order-file/",
+  "order-id.json"
+ ],
  "jobs/fixtures-own-site/lifts/website-build-website-2-v1.lift.json",
  "jobs/fixtures-own-site/lifts/website-build-website-2-v2.lift.json",
  "jobs/fixtures-own-site/lifts/website-build-website-2-v3.lift.json",
@@ -76,49 +78,62 @@
  "jobs/fixtures-own-site/order.json.store/format.json",
  [
   "jobs/fixtures-own-site/runs/arabic-brand-sheet-creative-director-sign-",
-  "off.jsonl"],
+  "off.jsonl"
+ ],
  [
   "jobs/fixtures-own-site/runs/arabic-brand-sheet-creative-director-sign-",
-  "off.loop.json"],
+  "off.loop.json"
+ ],
  [
-  "jobs/fixtures-own-site/runs/assessment-website-operations-manager-sign",
-  "-off.jsonl"],
+  "jobs/fixtures-own-site/runs/assessment-website-operations-manager-",
+  "sign-off.jsonl"
+ ],
  "jobs/fixtures-own-site/runs/assessment-website-web-developer-start.jsonl",
  "jobs/fixtures-own-site/runs/client-brief-account-manager-start.jsonl",
  "jobs/fixtures-own-site/runs/client-brief-client-onboarding-start.jsonl",
  [
   "jobs/fixtures-own-site/runs/client-brief-client-onboarding-start.loop.",
-  "json"],
+  "json"
+ ],
  [
-  "jobs/fixtures-own-site/runs/client-brief-marketing-strategist-start.js",
-  "onl"],
+  "jobs/fixtures-own-site/runs/client-brief-marketing-strategist-start.",
+  "jsonl"
+ ],
  [
   "jobs/fixtures-own-site/runs/measurement-plan-account-manager-sign-off.",
-  "jsonl"],
+  "jsonl"
+ ],
  [
   "jobs/fixtures-own-site/runs/measurement-plan-account-manager-sign-off.",
-  "loop.json"],
+  "loop.json"
+ ],
  [
   "jobs/fixtures-own-site/runs/website-brief-marketing-strategist-review.",
-  "jsonl"],
+  "jsonl"
+ ],
  [
   "jobs/fixtures-own-site/runs/website-brief-marketing-strategist-review.",
-  "loop.json"],
+  "loop.json"
+ ],
  [
   "jobs/fixtures-own-site/runs/website-brief-operations-manager-sign-off.",
-  "jsonl"],
+  "jsonl"
+ ],
  [
   "jobs/fixtures-own-site/runs/website-brief-operations-manager-sign-off.",
-  "loop.json"],
+  "loop.json"
+ ],
  "jobs/fixtures-own-site/runs/website-concept-refusal.txt",
  "jobs/fixtures-own-site/runs/website-copy-arabic-editor-review.jsonl",
  "jobs/fixtures-own-site/runs/website-copy-arabic-editor-review.loop.json",
  [
-  "jobs/fixtures-own-site/runs/website-copy-creative-director-sign-off.js",
-  "onl"],
+  "jobs/fixtures-own-site/runs/website-copy-creative-director-sign-off.",
+  "jsonl"
+ ],
  [
-  "jobs/fixtures-own-site/runs/website-copy-creative-director-sign-off.lo",
-  "op.json"],
+  "jobs/fixtures-own-site/runs/website-copy-creative-director-sign-off.",
+  "loop.json"
+ ],
  "jobs/fixtures-own-site/runs/website-copy-gulf-reader-review.jsonl",
  "jobs/fixtures-own-site/runs/website-copy-gulf-reader-review.loop.json",
  "jobs/fixtures/site-order-awaiting-brief/order.json.store/format.json",
@@ -161,27 +176,33 @@
  "lab/cap/web-orders/fx/order/build/fonts/OFL-IBM-Plex-Sans-Arabic.txt",
  "lab/cap/web-orders/fx/order/build/fonts/OFL-Inter.txt",
  [
-  "lab/cap/web-orders/fx/order/build/fonts/ibm-plex-sans-arabic-arabic-40",
-  "0.6010e7fd.woff2"],
+  "lab/cap/web-orders/fx/order/build/fonts/ibm-plex-sans-arabic-arabic-",
+  "400.6010e7fd.woff2"
+ ],
  [
-  "lab/cap/web-orders/fx/order/build/fonts/ibm-plex-sans-arabic-arabic-50",
-  "0.90aef64f.woff2"],
+  "lab/cap/web-orders/fx/order/build/fonts/ibm-plex-sans-arabic-arabic-",
+  "500.90aef64f.woff2"
+ ],
  [
-  "lab/cap/web-orders/fx/order/build/fonts/ibm-plex-sans-arabic-arabic-60",
-  "0.16734a5a.woff2"],
+  "lab/cap/web-orders/fx/order/build/fonts/ibm-plex-sans-arabic-arabic-",
+  "600.16734a5a.woff2"
+ ],
  "lab/cap/web-orders/fx/order/order.json.store/format.json",
  "lab/cap/web-orders/fx/order/order.json.store/ids.jsonl",
  "lab/cap/web-orders/hero/order/build/fonts/OFL-IBM-Plex-Sans-Arabic.txt",
  "lab/cap/web-orders/hero/order/build/fonts/OFL-Inter.txt",
  [
   "lab/cap/web-orders/hero/order/build/fonts/ibm-plex-sans-arabic-arabic-",
-  "400.6010e7fd.woff2"],
+  "400.6010e7fd.woff2"
+ ],
  [
   "lab/cap/web-orders/hero/order/build/fonts/ibm-plex-sans-arabic-arabic-",
-  "500.90aef64f.woff2"],
+  "500.90aef64f.woff2"
+ ],
  [
   "lab/cap/web-orders/hero/order/build/fonts/ibm-plex-sans-arabic-arabic-",
-  "600.16734a5a.woff2"],
+  "600.16734a5a.woff2"
+ ],
  "lab/cap/web-orders/hero/order/order.json.store/format.json",
  "lab/cap/web-orders/hero/order/order.json.store/ids.jsonl",
  "lab/cap/web-orders/ktx2/order/build/assets/tin-meshopt-model.glb",
@@ -189,13 +210,16 @@
  "lab/cap/web-orders/ktx2/order/build/fonts/OFL-Inter.txt",
  [
   "lab/cap/web-orders/ktx2/order/build/fonts/ibm-plex-sans-arabic-arabic-",
-  "400.6010e7fd.woff2"],
+  "400.6010e7fd.woff2"
+ ],
  [
   "lab/cap/web-orders/ktx2/order/build/fonts/ibm-plex-sans-arabic-arabic-",
-  "500.90aef64f.woff2"],
+  "500.90aef64f.woff2"
+ ],
  [
   "lab/cap/web-orders/ktx2/order/build/fonts/ibm-plex-sans-arabic-arabic-",
-  "600.16734a5a.woff2"],
+  "600.16734a5a.woff2"
+ ],
  "lab/cap/web-orders/ktx2/order/order.json.store/format.json",
  "lab/cap/web-orders/ktx2/order/order.json.store/ids.jsonl",
  "lab/cap/web-orders/ktx2/order/tin-meshopt-model.glb",
@@ -203,47 +227,57 @@
  "lab/cap/web-orders/media/order/build/fonts/OFL-IBM-Plex-Sans-Arabic.txt",
  "lab/cap/web-orders/media/order/build/fonts/OFL-Inter.txt",
  [
-  "lab/cap/web-orders/media/order/build/fonts/ibm-plex-sans-arabic-arabic",
-  "-400.6010e7fd.woff2"],
+  "lab/cap/web-orders/media/order/build/fonts/ibm-plex-sans-arabic-",
+  "arabic-400.6010e7fd.woff2"
+ ],
  [
-  "lab/cap/web-orders/media/order/build/fonts/ibm-plex-sans-arabic-arabic",
-  "-500.90aef64f.woff2"],
+  "lab/cap/web-orders/media/order/build/fonts/ibm-plex-sans-arabic-",
+  "arabic-500.90aef64f.woff2"
+ ],
  [
-  "lab/cap/web-orders/media/order/build/fonts/ibm-plex-sans-arabic-arabic",
-  "-600.16734a5a.woff2"],
+  "lab/cap/web-orders/media/order/build/fonts/ibm-plex-sans-arabic-",
+  "arabic-600.16734a5a.woff2"
+ ],
  "lab/cap/web-orders/media/order/order.json.store/format.json",
  "lab/cap/web-orders/media/order/order.json.store/ids.jsonl",
  "lab/cap/web-orders/media/order/shatter-model.glb",
  "lab/cap/web-orders/stage/order/build/fonts/OFL-IBM-Plex-Sans-Arabic.txt",
  "lab/cap/web-orders/stage/order/build/fonts/OFL-Inter.txt",
  [
-  "lab/cap/web-orders/stage/order/build/fonts/ibm-plex-sans-arabic-arabic",
-  "-400.6010e7fd.woff2"],
+  "lab/cap/web-orders/stage/order/build/fonts/ibm-plex-sans-arabic-",
+  "arabic-400.6010e7fd.woff2"
+ ],
  [
-  "lab/cap/web-orders/stage/order/build/fonts/ibm-plex-sans-arabic-arabic",
-  "-500.90aef64f.woff2"],
+  "lab/cap/web-orders/stage/order/build/fonts/ibm-plex-sans-arabic-",
+  "arabic-500.90aef64f.woff2"
+ ],
  [
-  "lab/cap/web-orders/stage/order/build/fonts/ibm-plex-sans-arabic-arabic",
-  "-600.16734a5a.woff2"],
+  "lab/cap/web-orders/stage/order/build/fonts/ibm-plex-sans-arabic-",
+  "arabic-600.16734a5a.woff2"
+ ],
  "lab/cap/web-orders/stage/order/order.json.store/format.json",
  "lab/cap/web-orders/stage/order/order.json.store/ids.jsonl",
  "lab/cap/web-orders/ui/order/build/fonts/OFL-IBM-Plex-Sans-Arabic.txt",
  "lab/cap/web-orders/ui/order/build/fonts/OFL-Inter.txt",
  [
-  "lab/cap/web-orders/ui/order/build/fonts/ibm-plex-sans-arabic-arabic-40",
-  "0.6010e7fd.woff2"],
+  "lab/cap/web-orders/ui/order/build/fonts/ibm-plex-sans-arabic-arabic-",
+  "400.6010e7fd.woff2"
+ ],
  [
-  "lab/cap/web-orders/ui/order/build/fonts/ibm-plex-sans-arabic-arabic-50",
-  "0.90aef64f.woff2"],
+  "lab/cap/web-orders/ui/order/build/fonts/ibm-plex-sans-arabic-arabic-",
+  "500.90aef64f.woff2"
+ ],
  [
-  "lab/cap/web-orders/ui/order/build/fonts/ibm-plex-sans-arabic-arabic-60",
-  "0.16734a5a.woff2"],
+  "lab/cap/web-orders/ui/order/build/fonts/ibm-plex-sans-arabic-arabic-",
+  "600.16734a5a.woff2"
+ ],
  "lab/cap/web-orders/ui/order/order.json.store/format.json",
  "lab/cap/web-orders/ui/order/order.json.store/ids.jsonl",
  "lab/claude/w-kit-visual/job-INT-kit-visual/order-file/cap.json",
  [
   "lab/claude/w-meter-interactions/jobs/internal/INT-meter-ix/order-file/",
-  "cap.json"],
+  "cap.json"
+ ],
  "lab/gaps/U03/business-read.md",
  "lab/gaps/U03/jobs/internal/INT-u03-flow-gates/order-file/cap.json",
  "lab/gaps/U03/task.md",
@@ -256,8 +290,9 @@
  "lab/w-converge/fixture/jobs/mubinflow-ae-site/docs/client-brief.json",
  "lab/w-converge/fixture/jobs/mubinflow-ae-site/docs/concept-preview.json",
  [
-  "lab/w-converge/fixture/jobs/mubinflow-ae-site/docs/website-concept-she",
-  "et.md"],
+  "lab/w-converge/fixture/jobs/mubinflow-ae-site/docs/website-concept-",
+  "sheet.md"
+ ],
  "lab/w-converge/fixture/jobs/mubinflow-ae-site/docs/website-concept.json",
  "lab/w-converge/fixture/lab/w-site-mubinflow/council12/council-run.json",
  "lab/w-counted-gate/order.json.store/format.json",
@@ -265,37 +300,46 @@
  "lab/w-effects-beat/pairs/chroma--horizonx--home-gallery--r7/ours-2.png",
  "lab/w-effects-beat/pairs/film--horizonx--home-gallery--r12/ours-2.png",
  [
-  "lab/w-effects-beat/pairs/film--unicorn-studio--hero-scenes--r12/ours-2",
-  ".png"],
+  "lab/w-effects-beat/pairs/film--unicorn-studio--hero-scenes--r12/ours-",
+  "2.png"
+ ],
  "lab/w-effects-beat/pairs/gallery--horizonx--home-gallery--r11/ours-2.png",
  [
-  "lab/w-effects-beat/pairs/gallery--horizonx--tools-spiral-flux--r11/our",
-  "s-2.png"],
+  "lab/w-effects-beat/pairs/gallery--horizonx--tools-spiral-flux--r11/",
+  "ours-2.png"
+ ],
  [
-  "lab/w-effects-beat/pairs/gallery--horizonx--tools-spiral-flux--r17/our",
-  "s-2.png"],
+  "lab/w-effects-beat/pairs/gallery--horizonx--tools-spiral-flux--r17/",
+  "ours-2.png"
+ ],
  "lab/w-effects-beat/pairs/orb--horizonx--tools-plasma-orb--r11/ours-2.png",
  "lab/w-effects-beat/pairs/orb--unicorn-studio--scene-star--r11/ours-2.png",
  [
   "lab/w-effects-beat/pairs/star--horizonx--tools-plasma-orb--r12/ours-2.",
-  "png"],
+  "png"
+ ],
  [
   "lab/w-effects-beat/pairs/star--unicorn-studio--scene-star--r12/ours-2.",
-  "png"],
+  "png"
+ ],
  [
-  "lab/w-effects-beat/pairs/tunnel--horizonx--tools-tunnel-fold--r11/ours",
-  "-2.png"],
+  "lab/w-effects-beat/pairs/tunnel--horizonx--tools-tunnel-fold--r11/",
+  "ours-2.png"
+ ],
  [
   "lab/w-effects-beat/pairs/tunnel--horizonx--tools-tunnel-fold--r8/ours-",
-  "2.png"],
+  "2.png"
+ ],
  "lab/w-floor-gate/jobs/internal/INT-floor-gate/order-file/cap.json",
  "lab/w-gap-templates/jobs/internal/INT-template-art/order-file/cap.json",
  [
   "lab/w-gemini-cache/probe/jobs/internal/INT-cache-probe/order-file/cap.",
-  "json"],
+  "json"
+ ],
  [
-  "lab/w-motion-notes/jobs-sector/internal/INT-motion-notes/order-file/ca",
-  "p.json"],
+  "lab/w-motion-notes/jobs-sector/internal/INT-motion-notes/order-file/",
+  "cap.json"
+ ],
  "lab/w-shader-library/covers/ink-marble.webp",
  "lab/w-shader-library/covers/lava-lamp.webp",
  "lab/w-shader-library/covers/mercury-pool.webp",

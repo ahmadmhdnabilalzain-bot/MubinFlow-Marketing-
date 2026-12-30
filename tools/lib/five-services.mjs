@@ -171,6 +171,8 @@ export const HISTORY = [
   ['docs/benchmarks/', 'studies as read'],
   ['spend/', 'record of money paid, never edited'],
   ['org/gone-by-owner.json', 'the list of deleted files, by path'],
+  ['org/clean-up-same.json', 'a list of files, by path'],
+  ['org/unused-files-allow.json', 'a list of files, by path'],
   ['internal/INT-seo-launch/usage.jsonl',
     'record of money paid, never edited'],
   ['docs/assessment/', 'assessments as made'],

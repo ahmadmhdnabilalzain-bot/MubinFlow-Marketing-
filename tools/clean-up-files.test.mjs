@@ -67,7 +67,7 @@ test('5ee: a planted unnamed file is caught', () => {
 });
 
 test('5ee: a long path is listed in pieces and read back whole', () => {
-  const paths = ['a', `docs/${'x'.repeat(200)}.md`];
+  const paths = ['a', `docs/${'word-'.repeat(40)}.md`];
   const text = inPieces(paths);
   assert.deepEqual(text.split('\n').filter((l) => l.length > 80), []);
   assert.deepEqual(listed(text), paths);

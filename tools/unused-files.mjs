@@ -50,7 +50,7 @@ function namesOf(area) {
   const dirs = new Map();
   for (const f of area) {
     const parts = f.split('/');
-    for (const n of [f, parts.slice(-2).join('/'), parts.at(-1)]) {
+    for (const n of [f, `${parts.at(-2)}/${parts.at(-1)}`, parts.at(-1)]) {
       add(names, n, f);
     }
     for (let i = 2; i < parts.length; i += 1) {
@@ -95,12 +95,17 @@ export function unnamed(files, read) {
   return [...area].filter((f) => !kept.has(f)).sort();
 }
 
+// after each separator, so a long path breaks between its words
+const BREAK = /(?<=[/._-])/;
+const lines = (path) => path.split(BREAK).reduce((out, word) => {
+  if (out.at(-1).length + word.length > 70) out.push(word);
+  else out[out.length - 1] += word;
+  return out;
+}, ['']).map((x) => `  ${JSON.stringify(x)}`).join(',\n');
+
 /** One path a line; a long one as pieces, so no line passes 80. */
-export const inPieces = (paths) => `[\n${paths.map((p) => {
-  if (p.length <= 72) return ` ${JSON.stringify(p)}`;
-  const parts = p.match(/.{1,70}/g).map((x) => `  ${JSON.stringify(x)}`);
-  return ` [\n${parts.join(',\n')}]`;
-}).join(',\n')}\n]\n`;
+export const inPieces = (paths) => `[\n${paths.map((p) => (p.length <= 72
+  ? ` ${JSON.stringify(p)}` : ` [\n${lines(p)}\n ]`)).join(',\n')}\n]\n`;
 
 export const tracked = (root) => execFileSync('git', ['ls-files', '-z'],
   { cwd: root, encoding: 'utf8', maxBuffer: 1e9 }).split('\0')
