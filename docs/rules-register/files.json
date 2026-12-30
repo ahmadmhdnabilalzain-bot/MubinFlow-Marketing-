@@ -31077,6 +31077,22 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/intake-canon.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// 5dq, 5dv): the agent records the client's meaning, and ",
+    "code never"
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/intake-line-",
+     "skips.test.ts"
+    ]
+   ]
+  },
+  {
    "id": [
     "packages/marketing/src/marketing/services/intake-chat-ac",
     "tions.ts"
@@ -31263,11 +31279,12 @@
     "back into it. ⏎ * is made and filed. Never throws the chat ",
     "over. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/intake-line-",
+     "skips.test.ts"
+    ]
    ]
   },
   {
@@ -31315,8 +31332,8 @@
      "-line.test.ts"
     ],
     [
-     "packages/marketing/tests/marketing/services/intake-no-of",
-     "fers.test.ts"
+     "packages/marketing/tests/marketing/services/intake-line-",
+     "skips.test.ts"
     ]
    ]
   },
@@ -31949,6 +31966,10 @@
    ],
    "check": "code",
    "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/intake-line-",
+     "walk.test.ts"
+    ],
     [
      "packages/marketing/tests/marketing/services/list-example",
      "s-door.test.ts"
