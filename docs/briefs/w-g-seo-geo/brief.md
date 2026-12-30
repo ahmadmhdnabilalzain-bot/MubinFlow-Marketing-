@@ -47,7 +47,7 @@ website makers and SEO units ship, our own mubinflow.ae included.
    and the held judges' rubric, each item named.
 5. Live run (4kg): build the mubinflow.ae order's site through the
    flow, run the checker on it, fix through the flow until it
-   passes; file docs/verification/w-g3-seo-geo.txt with the output.
+   passes; file (removed record) with the output.
 
 ## Rulings (the lead's)
 

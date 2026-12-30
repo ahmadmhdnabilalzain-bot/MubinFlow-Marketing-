@@ -11,6 +11,8 @@ import { factsOf } from './lib/site-facts.mjs';
 import { websiteBrief } from './lib/site-brief-doc.mjs';
 import { measurementPlan } from './lib/site-plan-doc.mjs';
 import { actionsOn, destinationOf } from './lib/site-cta.mjs';
+import { plantedDir, plantScreens }
+  from './lib/planted-screens.mjs';
 
 const ROWS = [
   { setting: 'SITE_FORM_INBOX', for: 'contact-inbox', given: true,
@@ -19,8 +21,9 @@ const ROWS = [
     on: '2026-12-21', ledger: '4xh' }];
 
 /** The order as filed, with or without the fact (memory only). */
-const order = (hostSettings) => ({ ...JSON.parse(fs.readFileSync(
-  'jobs/fixtures-own-site/order.json', 'utf8')), hostSettings });
+const order = (hostSettings) => ({ ...plantScreens(JSON.parse(
+  fs.readFileSync('jobs/fixtures-own-site/order.json', 'utf8'))),
+hostSettings });
 const ctx = () => ({ cacheDir: fs.mkdtempSync(path.join(os.tmpdir(), 'h-')),
   seat: async ({ task }) => JSON.stringify({
     text: `${task.split('\n').at(-1).slice(0, 100)}.` }) });
@@ -81,11 +84,13 @@ test('the client reads no folder path; the builder does', async () => {
   assert.doesNotMatch(proof, /docs\/|web-developer captures/);
   // the count is that of the order's own files, which grow as screens
   // are retaken: never a number written here
-  const taken = JSON.stringify(order(ROWS))
-    .match(/screens\/marketing\/[^"]+\.png/g);
+  const taken = order(ROWS).screenAssets
+    .filter((a) => a.product === 'MubinFlow - Marketing')
+    .map((a) => a.file);
+  assert.doesNotMatch(proof, /\.planted/);
   assert.match(proof, new RegExp(`${new Set(taken).size} screen captures `
     + 'made by the agency on 2026-12-21'));
-  assert.match(JSON.stringify(brief.envelope.handOff), /screens\/marketing/);
+  assert.ok(JSON.stringify(brief.envelope.handOff).includes(plantedDir()));
 });
 
 test('both audience needs are the visitor\'s', async () => {

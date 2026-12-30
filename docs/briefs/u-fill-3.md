@@ -6,7 +6,7 @@ Your kickoff message names your unit. Lead:
 `session_01CnH9wt6XhAcUhHV3HNiWX3`. Branch `claude/u-fill-<h..>`
 from `origin/claude/adoring-franklin-htqrwx`. Time limit 210 minutes.
 
-Follow `docs/briefs/u-fill-m3.md` exactly for everything except the
+Follow (removed record) exactly for everything except the
 unit list: its sections "Why", "Done when", "Rules", "Scope",
 "Checks" and "Report" apply to you word for word. Your unit's topics
 are in `docs/assessment/craft-map/M4-summary.md` (the numbered unit)

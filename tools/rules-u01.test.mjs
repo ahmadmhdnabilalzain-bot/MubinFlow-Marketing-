@@ -28,16 +28,9 @@ const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'u01-'));
 // 1a: a brief has the ROLE line at its top, a branch and a report
 // target. These older briefs fail and may only be removed from the list.
 const OLD_BRIEFS = new Set([
-  'README', 'account-manager', 'ai-search', 'build-in-code',
-  'client-onboarding', 'code-coverage', 'copywriter',
-  'corrections-2026-12-06', 'creative-director', 'ecommerce',
-  'final-round-2026-12-06', 'graphic-designer', 'industry-playbooks',
-  'managing-director', 'marketing-analyst', 'marketing-strategist',
-  'measurement', 'operations-manager', 'p-common', 'performance-lead',
-  'platform-specs', 'ppc-specialist', 'project-manager', 'qf-a2-packs',
-  'round-63', 'seo-specialist', 'u-depth-2', 'u-depth-4', 'u-depth-5',
-  'u-depth-6', 'u-fix-e2-agents', 'u-fix-e2', 'u-fix-e2r2-agents',
-  'u-fix-e2r2', 'uae-market', 'w-wire-delivery-2', 'web-developer',
+  'build-in-code', 'code-coverage', 'copywriter', 'corrections-2026-12-06',
+  'ecommerce', 'measurement', 'performance-lead', 'ppc-specialist',
+  'u-depth-6', 'u-fix-e2-agents', 'u-fix-e2',
 ].map((n) => `${n}.md`));
 export function briefProblems(text) {
   const out = [];

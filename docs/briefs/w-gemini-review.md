@@ -44,7 +44,7 @@ it, and prove it on real work.
 4. Proof, real calls, inside the cap:
    - re-run the site-v3 picture review: task = the brief of
      `docs/reviews/site-v3-picture-review.md` (what to judge, the kill
-     tests from `docs/reviews/site-v3-route-review.md` section 3),
+     tests from (removed record) section 3),
      frameworks `critique-method.md`, `idea-evaluation.md`, media
      `site-v3/concepts/r1.jpg` and `r2.jpg` (fetch branch
      `claude/site-v3`), plus the business read section of its

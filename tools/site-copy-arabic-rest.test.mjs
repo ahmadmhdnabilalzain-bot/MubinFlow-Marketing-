@@ -14,11 +14,12 @@ import { legalLines } from './lib/site-legal.mjs';
 import { cardConcept, pickedCard } from './lib/concept-expand.mjs';
 import { websiteCopy } from './lib/site-copy-doc.mjs';
 import { standInSeat } from './lib/site-standins-testkit.mjs';
+import { plantScreens } from './lib/planted-screens.mjs';
 import { MarketingWebsiteCopyBody } from
   '../packages/contract/src/marketing-art-website-copy.ts';
 
-const order = (codes) => ({ ...JSON.parse(fs.readFileSync(
-  'jobs/fixtures-own-site/order.json', 'utf8')),
+const order = (codes) => ({ ...plantScreens(JSON.parse(fs.readFileSync(
+  'jobs/fixtures-own-site/order.json', 'utf8'))),
 ...(codes ? { languages: codes } : {}) });
 const seats = (o) => {
   const log = [];

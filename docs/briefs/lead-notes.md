@@ -516,7 +516,7 @@ two approval lines, lines listed by w-comments and w-positioning.
   Remotion needs a paid licence above a company size; HyperFrames not.
 - His answer (5ap): the three are taken in now, for the pool, only what
   we lack and only what is free for commercial use. One worker:
-  docs/briefs/w-three-video-sources.md. The other ten are skipped.
+  (removed record). The other ten are skipped.
 
 ## 23 December, 21:55Z
 

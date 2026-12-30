@@ -9,8 +9,10 @@ import os from 'node:os';
 import path from 'node:path';
 import { assetFaults } from './lib/visual-flow-screens.mjs';
 import { screenAssetsOf } from './lib/preview-screens.mjs';
+import { plantedDir, plantOrderFile }
+  from './lib/planted-screens.mjs';
 
-const DIR = 'docs/briefs/site-v3-client/screens/marketing';
+const DIR = plantedDir();
 const LIVE = ['MubinFlow - Insurance Brokers', 'MubinFlow - Marketing'];
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const LIST = `${DIR}/assets.json`;
@@ -45,7 +47,7 @@ test('the filed list stands; each bad entry is refused by name', () => {
 test('the command records on the order, once, and spares the intake', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'screens-'));
   fs.cpSync('jobs/mubinflow-ae-site', dir, { recursive: true });
-  const file = path.join(dir, 'order.json');
+  const file = plantOrderFile(path.join(dir, 'order.json'));
   const intake = fs.readFileSync(read(file).intake.file, 'utf8');
   const { screenAssets: _, ...bare } = read(file);
   fs.writeFileSync(file, JSON.stringify(bare));
@@ -67,7 +69,7 @@ test('the command records on the order, once, and spares the intake', () => {
 test('agency captures are recorded with source, date and permission', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'captures-'));
   fs.cpSync('jobs/mubinflow-ae-site', dir, { recursive: true });
-  const file = path.join(dir, 'order.json');
+  const file = plantOrderFile(path.join(dir, 'order.json'));
   const run = (...more) => { try {
     return execFileSync('node', ['--import', 'tsx', 'tools/visual-flow.mjs',
       'screens', file, '--assets', LIST, ...more], { encoding: 'utf8' });

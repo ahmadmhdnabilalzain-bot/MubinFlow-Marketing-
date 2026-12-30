@@ -125,7 +125,7 @@ may be out by a factor of two. Get quotes before any decision.
 ## Method and limits
 
 Read: `CLAUDE.md`, `HANDOVER.md`, `LEDGER.md` (4o, 4bd to 4ck),
-`org/product.json`, `docs/assessment/breakdown/README.md`, every
+`org/product.json`, (removed record), every
 package README in `packages/`, `apps/web/src/server/` and the pages
 under `apps/web/src/app`, the adapter notes in `skills/`, and the
 compliance and client-assurance packs. No test suite was re-run; no

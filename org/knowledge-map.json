@@ -3351,6 +3351,10 @@
    "why": "which actions each step takes: code data"
   },
   {
+   "match": "org/kept-by-owner.json",
+   "why": "files the owner said are never deleted, not guidance"
+  },
+  {
    "match": "org/action-sites.json",
    "why": "which call sites declare which actions"
   },
@@ -3737,6 +3741,14 @@
   {
    "match": "org/gen-loop-skip.json",
    "why": "a gate's own data; the rule is in docs/standards"
+  },
+  {
+   "match": "org/kept-by-owner.json",
+   "why": "a gate's own data; the rule is in the ledger"
+  },
+  {
+   "match": "org/gone-by-owner.json",
+   "why": "a gate's own data; the rule is in the ledger"
   },
   {
    "match": "org/rejected-pieces.json",

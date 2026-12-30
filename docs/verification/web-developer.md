@@ -1,7 +1,7 @@
 # Verification note: web-developer pack
 
 Branch `claude/kb-web-developer`. Built to
-`docs/standards/knowledge-pack.md` and `docs/briefs/web-developer.md`.
+`docs/standards/knowledge-pack.md` and (removed record).
 
 ## What was built
 
