@@ -218,10 +218,10 @@ function bareView(client: string, period: string, today: string,
     hold: "no-plan", orders: orders.map((o) => ({ id: o.id,
       paid: o.state === "paid" })), scope: [], scopeKnown: false,
     conditions: [], major: majorOf(docs), standing, docs,
-    have: docs.map(haveOf), arabicCheck: true, replies: null,
+    have: docs.map(marketingHaveOf), arabicCheck: true, replies: null,
     regulated: true, paidAdvertising: "unknown",
     briefUnknown: marketingBriefUnknownOf(docs),
-    ...marketingAssumedFactsOf(docs) };
+    ...marketingStoredFactsOf(docs) };
 }
 
 /** Reads what the engine is asked about a client, for one period. The

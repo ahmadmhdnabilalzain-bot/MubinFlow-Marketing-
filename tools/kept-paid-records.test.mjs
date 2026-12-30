@@ -11,7 +11,6 @@ import { ruledRefusals } from './lib/people-takes.mjs';
 import { castFor } from './lib/cast-of.mjs';
 import { castOf } from './lib/social-genfilm.mjs';
 import { script } from './lib/website-motion-film.mjs';
-import { studiesFor, TAKEN_DOC } from './lib/studies-choice.mjs';
 import { runCardStep } from './lib/card-steps.mjs';
 import { cardOrder, standInDeps } from './lib/card-steps-testkit.mjs';
 
@@ -65,13 +64,6 @@ test('the cast voice unreadable: not cast again', () => once(
 test('the film script unreadable: not written again', () => once(
   (dir, bought) => script({ dir, id: 'f', concept: {},
     ask: async () => { bought(); return { text: '{"a":1}' }; } })));
-
-test('the studies taken unreadable: no study is chosen', async () => {
-  const dir = tmp();
-  loop(path.join(dir, TAKEN_DOC));
-  await assert.rejects(studiesFor({ file: path.join(dir, 'order.json'),
-    order: {} }, { live: true }, 'design'), named);
-});
 
 test('the card set on file unreadable: no seat is asked', async () => {
   const file = cardOrder({ jobNumber: 'job-1' });

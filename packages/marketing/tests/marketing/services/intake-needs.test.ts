@@ -112,12 +112,13 @@ describe("real material", () => {
     says: "yes" | "no" | "unclear" = "yes", quoted?: string) {
     const claimed = quoted ? { ...address, permission: quoted } : address;
     const { chat } = await withLook([() => ({ say: "Hello." }),
-      () => ({ say: "May we take screens from that page?",
+      // the answers are recorded with the message that tells the story
+      () => ({ say: "May we take screens from that page?", floor: NEW_FLOOR,
         ...(page ? { asks: { kind: "page" as const, of: page } } : {}) }),
       ready({ needs: [met], materials: [claimed],
         consent: [{ picture: PAGE, says },
           { picture: "*", says: "not_mentioned" }] })], look, says);
-    await chat.upload(CLIENT, file, `here they are ${LIKES}`);
+    await chat.upload(CLIENT, file, WORDS);
     const r = await chat.reply(CLIENT, answer);
     const held = await chat.state(CLIENT);
     return { r, materials: held.ok ? held.record.materials ?? [] : [] };

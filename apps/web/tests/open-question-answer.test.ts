@@ -81,9 +81,13 @@ describe("a question our work has for the client", () => {
         asked: true }, code: "ok",
       given: ["a1: The blue one."], saved: 0 });
   });
-  it("keeps no card number and no cut answer", async () => {
+  it("keeps no card number, and a long answer whole", async () => {
     expect((await ask("4111 1111 1111 1111")).code).toBe("card");
-    const long = await ask("b".repeat(1201));
-    expect(long).toMatchObject({ code: "too-long", given: [] });
+    const words = "b".repeat(5_000);
+    expect(await ask(words))
+      .toMatchObject({ code: "ok", given: [`a1: ${words}`] });
+    // only the one high guard refuses (LEDGER 5dp)
+    expect(await ask("b".repeat(100_001)))
+      .toMatchObject({ code: "too-long", given: [] });
   });
 });

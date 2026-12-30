@@ -15,24 +15,9 @@ import { pgKeyValue, pgRecords } from "./kv";
 export type AdsFormSaved = { ok: true; record: AdsForm }
 | { ok: false; code: string; why: string };
 
-/** Asked before changed answers replace kept ones; a refusal keeps the
- * kept ones. */
-export type AdsBeforeChange = (was: AdsForm, now: AdsForm) =>
-  Promise<{ code: string; why: string } | undefined>;
-
-/** True where `now` lacks an answer that `was` had in hand. */
-export const adsAnswerLost = (was: AdsForm, now: AdsForm): boolean =>
-  (was.destination !== undefined && now.destination === undefined)
-  || Object.keys(was.accounts ?? {})
-    .some((k) => now.accounts?.[k] === undefined);
-
-const answers = (f: AdsForm) =>
-  JSON.stringify({ ...f, savedAt: "", toldArabicLawAt: "" });
-
 export type AdsFormStore = {
   /** Checks the fields and keeps them as the order's one record. */
-  save(client: string, order: string, fields: unknown,
-    beforeChange?: AdsBeforeChange): Promise<AdsFormSaved>;
+  save(client: string, order: string, fields: unknown): Promise<AdsFormSaved>;
   /** The order's record as kept, or `undefined`. */
   read(order: string): Promise<AdsForm | undefined>;
   /** The orders that have a record. */
@@ -64,7 +49,7 @@ AdsFormStore {
   return {
     read,
     orders: () => kv.keys(""),
-    save: async (client, order, fields, beforeChange) => {
+    save: async (client, order, fields) => {
       const p = parseMarketingAdsForm(fields);
       if (!p.ok) {
         await belowLeast(client, order, await read(order), fields, p.why);
@@ -86,12 +71,6 @@ AdsFormStore {
         package: { tier: i.tier, price: null },
         ...(i.destination ? { destination: i.destination } : {}),
         ...(i.accounts ? { accounts: i.accounts } : {}) });
-      const was = await read(order);
-      if (beforeChange && was?.client === client
-        && answers(was) !== answers(record)) {
-        const no = await beforeChange(was, record);
-        if (no) return { ok: false, ...no };
-      }
       const body = JSON.stringify(record);
       // an order belongs to the client that opened it: the first save
       // claims it in one insert, so two clients cannot both open it

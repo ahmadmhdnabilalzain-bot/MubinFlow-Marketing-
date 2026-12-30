@@ -1,6 +1,7 @@
 // The client saves the ads form on its own page (4gr, 4hn): before
 // payment a change voids the yes; after it a lower figure binds at once
 // and a higher one waits for a new yes.
+import { MARKETING_NO_LIST_SHOWN } from "@payroll/marketing/marketing";
 import { describe, expect, it } from "vitest";
 import { adsFormStore } from "../src/ads-form";
 import { adsFormSaved } from "../src/ads-form-page";
@@ -32,7 +33,7 @@ describe("a form saved before payment", () => {
     expect(w.s.pending.get(open)).toBeUndefined();
     expect(await askPay(w)).toMatchObject({ ok: false });
     await page(w, 1000);
-    const yes = await chat.approve(REF);
+    const yes = await chat.approve(REF, MARKETING_NO_LIST_SHOWN);
     expect(yes.ok ? "" : yes.message).toBe("");
     expect((await w.onFile()).adYes?.aed).toBe(1000);
     expect(await askPay(w)).toMatchObject({ ok: true });
@@ -95,7 +96,7 @@ describe("a form saved after payment", () => {
     const chat = await ownChat(w.h, w.order, 6000);
     await page(w, 9000);
     expect(await w.agreed()).toBe(6000);
-    const yes = await chat.approve(REF);
+    const yes = await chat.approve(REF, MARKETING_NO_LIST_SHOWN);
     expect(yes.ok ? "" : yes.message).toBe("");
     expect(await w.agreed()).toBe(9000);
     await w.h.close();
@@ -109,7 +110,7 @@ describe("a form saved after payment", () => {
       await page(w, 9000);
       await page(w, 1000);
       expect(await w.agreed()).toBe(1000);
-      const yes = await chat.approve(REF);
+      const yes = await chat.approve(REF, MARKETING_NO_LIST_SHOWN);
       expect(yes.ok ? "" : yes.message).toBe("");
       expect((await w.onFile()).adYes?.aed).toBe(1000);
       await w.h.close();
@@ -121,7 +122,7 @@ describe("a form saved after payment", () => {
       await w.pay();
       const chat = await ownChat(w.h, w.order, 6000);
       await page(w, 1000);
-      const yes = await chat.approve(REF);
+      const yes = await chat.approve(REF, MARKETING_NO_LIST_SHOWN);
       expect(yes.ok ? "" : yes.message).toBe("");
       expect((await w.onFile()).adYes?.aed).toBe(1000);
       expect(await w.agreed()).toBe(1000);

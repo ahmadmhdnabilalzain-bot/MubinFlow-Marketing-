@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
+import { keptJson } from './needed-file.mjs';
 import { adjusted } from './website-interaction.mjs';
 import { claudeAsk } from './claude-ask.mjs';
 import { jsonOf } from './gen-loop-record.mjs';
@@ -68,8 +69,9 @@ export async function momentsFor(ctx, deps, seat, plan = '') {
   if (!deps.live || (deps.ask && !deps.momentsAsk)) {
     return { note: '', costUsd: 0 };
   }
-  const all = fs.existsSync(file)
-    ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
+  // a kept file that cannot be read stops the run before any paid ask
+  const all = keptJson(file, 'kept opening moments',
+    { dir: dirOf(ctx.file) }) ?? {};
   const calls = [];
   // the owner's own words for a moment are what moves there
   const owned = openingOf(ctx.order);

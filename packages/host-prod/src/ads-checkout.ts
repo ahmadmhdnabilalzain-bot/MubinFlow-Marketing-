@@ -14,7 +14,7 @@ import {
 import type { ProdHost } from "./build";
 import { adsDoorsOf } from "./ads-doors";
 import { clientAssets } from "./ads-assets";
-import { adsAnswerLost, adsFormStore } from "./ads-form";
+import { adsFormStore } from "./ads-form";
 
 export const ADS_SERVICE = "paid-social";
 
@@ -58,16 +58,6 @@ export async function adsPayFault(h: ProdHost, client: string,
     ?? adsNameRefusal(on, own.name)
     ?? adsMediaRefusal(on, await clientAssets(h).files(client))
     ?? (f.package.tier === null ? CHOOSE_PACKAGE : undefined);
-}
-
-/** True where saving `now` over `was` must close an open payment page:
- * an answer goes missing, or the change stops the form being payable. */
-export async function adsPageMustClose(h: ProdHost, client: string,
-  was: MarketingAdsForm, now: MarketingAdsForm): Promise<boolean> {
-  if (adsAnswerLost(was, now)) return true;
-  const fault = await adsPayFault(h, client, now);
-  return fault !== undefined
-    && fault !== await adsPayFault(h, client, was);
 }
 
 /** The sign-up flow's two hooks for the ads service. */

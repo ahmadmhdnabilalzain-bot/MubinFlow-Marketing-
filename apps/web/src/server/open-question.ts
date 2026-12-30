@@ -44,10 +44,6 @@ Promise<OpenQuestion | null> {
   return next ? { job: next.field, ask: next.ask } : null;
 }
 
-/** What a task's todo has room for, beside the question. */
-const ASKED_MAX = 1200;
-/** What one profile line holds (the dossier contract's `say`). */
-
 /** "ok", or the code of the refusal. */
 export async function answerQuestion(seat: Seat, client: string,
   job: string, text: string): Promise<string> {
@@ -69,7 +65,6 @@ export async function answerQuestion(seat: Seat, client: string,
 
 async function answerAgent(client: string, id: string,
   text: string): Promise<string> {
-  if (text.length > ASKED_MAX) return "too-long";
   return await marketingAskAnswer((await kit()).ports.store, client, id,
     text) ? "ok" : "not-open";
 }
