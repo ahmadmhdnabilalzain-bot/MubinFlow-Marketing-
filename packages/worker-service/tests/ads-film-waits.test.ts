@@ -49,7 +49,7 @@ function world() {
     r.act({ kind: "approve-money", plan: `${ORDER}-plan1`,
       totalAed: (await state()).plan.totalAed, at: at(2),
       // their yes covers the ads as the page showed them
-      shown: moneyShown(Object.values((await state()).creatives) as never) });
+      shown: moneyShown(Object.values((await state()).creatives) as never)! });
     await r.tick(at(2)); await r.tick(at(3));
   };
   return { r, lift, seen, state, approve, toRunning };
