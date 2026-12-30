@@ -5,7 +5,9 @@ import type { MarketingTask } from "@payroll/contract";
 import type { ModelSession } from "@payroll/marketing-runner";
 import { drive, type Stop } from "../src/driver";
 import { openPilot, type Pilot } from "../src/host";
-import { CLIENT, ROOT, answerAll, decisionsOf, scripted } from "./kit";
+import {
+  CLIENT, ROOT, answerAll, decisionsOf, pinnedClock, scripted,
+} from "./kit";
 
 export type Watch = { now: number; peak: number; held: string[];
   twice: string[] };
@@ -48,7 +50,8 @@ export async function summary(p: Pilot) {
     k) => ({ ...a, [k]: (a[k] ?? 0) + 1 }), {});
   return {
     documents: docs.ok ? docs.records.map((r) => stamp({
-      ...r.record.envelope, reviews: [...(r.record.envelope.reviews ?? [])]
+      ...r.record.envelope,
+      reviews: [...(r.record.envelope.reviews ?? [])]
         .map((x) => stamp(x)).sort() })).sort() : [],
     tasks: tasks.ok ? tasks.records.map((r) => `${r.record.id} ${
       r.record.state}`).sort() : [],
@@ -65,8 +68,9 @@ export async function summary(p: Pilot) {
 /** Drives a fresh folder to the end of what the owner's answers allow. */
 export async function wholeRun(folder: string, parallel: number,
   watch: Watch, untilPerson = false) {
+  // one clock for both runs: they are compared date for date
   const o = await openPilot({ folder, root: ROOT, parallel,
-    session: slowly(watch) });
+    session: slowly(watch), clock: pinnedClock() });
   if (!o.ok) throw new Error(o.message);
   let have = decisionsOf().decisions;
   let stop: Stop | undefined;
