@@ -27,7 +27,9 @@ const signer = (verdicts: ("clear" | "stop")[], asked: string[] = []):
   report: async () => ({ note: {}, bytes: new Uint8Array() }),
   read: (seat) => async (q) => {
     asked.push(`${seat}\n${q.question}\n${q.material}`);
-    return { verdict: verdicts.shift() ?? "clear", why: "because",
+    // each seat in its own words: a ruling that only says the question
+    // back is no ruling (5dq)
+    return { verdict: verdicts.shift() ?? "clear", why: `${seat} read it`,
       costMicros: 0 };
   } });
 const run = (records: ReturnType<typeof store>, s: AdsSigner) => {
