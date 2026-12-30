@@ -27,3 +27,16 @@ Part 3, logo silent seat (08:55Z-09:10Z). Throwaway journey test over the
 Part 3, known-host website order (throwaway copy of the launch walk, host
   godaddy, domain named, the delivery step run three more times):
   2 of 2 tests; HOST END deliveries 1, told 1, noHost 0, host godaddy.
+
+Website rig, seat silent to the end (all 40 days), throwaway copy of the rig
+run: CASES="maker judge" (or builder) CLOSES="none goon page" website.sh
+case    close  delivered alarms told at
+maker   none   0         3      3    website-visuals
+maker   goon   0         2      3    website-visuals
+maker   page   0         2      3    website-visuals
+judge   none   0         3      2    build-match
+judge   goon   0         3      2    build-match
+builder none   0         3      2    website-build
+builder goon   0         3      2    website-build
+builder page   0         2      3    website-build
+8 of 9 cases ended; judge page still running at 10:01Z.
