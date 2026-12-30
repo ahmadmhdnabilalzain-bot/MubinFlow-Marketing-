@@ -8,6 +8,7 @@ import { runWire } from './concept-wire.mjs';
 import { EDIT_SYSTEM } from './edit-pass.mjs';
 import { comparedWithBar, readBar } from './film-bar.mjs';
 import { judgeStep } from './picture-judge.mjs';
+import { withBasis } from './judge-basis-testkit.mjs';
 import { doneProblems } from './step-loop.mjs';
 import { agentSeat } from './talk-seats.mjs';
 import { had, ruled } from './had-testkit.mjs';
