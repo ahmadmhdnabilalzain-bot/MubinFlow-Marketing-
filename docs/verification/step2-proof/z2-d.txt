@@ -12,4 +12,4 @@ prove.mjs 0ba5f9887d --jobs 1 --only proof-real-server,
   proof-social-forty,proof-rig-social
   proof-real-server   PASS  32 cases, 0 failed, 668 s
   proof-social-forty  PASS  10 cases, 0 failed, 333 s
-  proof-rig-social    still running
+  proof-rig-social    PASS  18 cases, 0 failed, 1412 s
