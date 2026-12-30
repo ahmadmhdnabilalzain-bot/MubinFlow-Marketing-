@@ -172,13 +172,7 @@ export interface Responses {
     unread: number;
     reply: 
       | {
-<<<<<<< HEAD
-      chat: "intake" | "adjust" | "readback" | "order";
-||||||| merged common ancestors
-      chat: "intake" | "adjust" | "readback";
-=======
-      chat: "intake" | "adjust";
->>>>>>> origin/claude/w-fourth-join
+      chat: "intake" | "adjust" | "order";
       job: string | null;
       jobs?: Array<string>;
     }
@@ -345,13 +339,7 @@ export interface Bodies {
   };
   "say": {
     text: string;
-<<<<<<< HEAD
-    chat?: "intake" | "adjust" | "readback" | "order";
-||||||| merged common ancestors
-    chat?: "intake" | "adjust" | "readback";
-=======
-    chat?: "intake" | "adjust";
->>>>>>> origin/claude/w-fourth-join
+    chat?: "intake" | "adjust" | "order";
     job?: string;
   };
   "confirm": {

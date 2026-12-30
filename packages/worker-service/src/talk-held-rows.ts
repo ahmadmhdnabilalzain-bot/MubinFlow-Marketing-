@@ -87,8 +87,7 @@ async function charges(ports: ServicePorts, client: string):
   if (!l.ok) return held;
   for (const { record: h } of l.records) {
     const why = await marketingTalkShut(ports.store, client, {
-      order: { periods: [h.period] }, piece: null,
-      governedBy: h.plan?.documents.map((d) => d.artifact) });
+      order: { periods: [h.period] }, piece: null });
     if (why) held.set(h.id, why);
   }
   return held;

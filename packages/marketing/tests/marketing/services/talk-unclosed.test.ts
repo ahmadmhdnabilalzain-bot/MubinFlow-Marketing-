@@ -84,31 +84,14 @@ describe("an opener whose run ends without closing its talk", () => {
         k.agent === t.ruler && k.id === t.consultTask);
       expect(his.ok && his.records.length).toBe(1);
       const told = await x.told();
-<<<<<<< HEAD
       filed(`never closes: ${x.turns()} runs; talk ${t.state}; task `
         + `${(await x.task()).record.state}; told ${told.length} `
         + `[${told[0]?.owner}]`);
-||||||| merged common ancestors
-      filed(`never closes: ${x.turns()} runs; talk ${t.state}; task `
-        + `${(await x.task()).record.state}; told ${told.length} `
-        + `[${told[0]?.refersTo.slice(1).join(" ")}]`);
-=======
-      filed(`never closes: ${x.turns()} runs; talk ${t.state}; ruler `
-        + `${t.ruler}; task ${mine.state}; told ${told.length}`);
->>>>>>> origin/claude/w-fourth-join
       expect(told.length).toBe(1);
-<<<<<<< HEAD
       expect([told[0]!.owner, told[0]!.figures]).toEqual(["account-manager",
         expect.stringContaining(`${t.asker} with ${t.to}`)]);
       expect(await marketingTalkHold(x.r.ports.store, CLIENT))
         .toContain(t.id);
-||||||| merged common ancestors
-      expect(told[0]!.refersTo).toContain(`${t.asker}-with-${t.to}`);
-      expect(await marketingTalkHold(x.r.ports.store, CLIENT))
-        .toContain(t.id);
-=======
-      expect(told[0]!.refersTo).toContain(`${t.asker}-with-${t.to}`);
->>>>>>> origin/claude/w-fourth-join
     });
   it("ends when it closes on the second turn", async () => {
     const x = await rig((n, talk) => (n === 2 ? [settle(talk)] : []));

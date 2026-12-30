@@ -88,6 +88,8 @@ async function meant(ops: Reads, client: string, of: MarketingOrderRef):
 /** Whether talk `t` holds `a`: the only matching there is. */
 function holds(t: MarketingTalk, a: MarketingAbout,
   m: Meant | typeof MARKETING_ORDER_UNKNOWN): boolean {
+  // our own housekeeping (a stale price list) holds no client's order
+  if (t.housekeeping) return false;
   const refs = [...[...t.ref ? [t.ref] : [], ...t.refs ?? []]
     .map((r) => r.artifact), ...t.piece ? [t.piece] : []];
   // an order road keeps its order's id as the talk's job number

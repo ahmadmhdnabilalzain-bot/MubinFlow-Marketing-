@@ -979,18 +979,15 @@
    ]
   },
   "logo": {
-<<<<<<< HEAD
    "ask.facts": [
     "answer the question we asked about your business"
    ],
    "ask.brief-approval": [
     "read your design brief and say yes, or tell us what to change"
-||||||| merged common ancestors
-=======
+   ],
    "msg.wake": [
     "Your logo is approved. What was waiting for it can ",
     "start now: reply yes and we carry on."
->>>>>>> origin/claude/w-fourth-join
    ],
    "auto.kit": [
     "your logo, cards, signatures, stamp, letterhead and ",

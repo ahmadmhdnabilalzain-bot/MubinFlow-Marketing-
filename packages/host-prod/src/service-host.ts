@@ -5,24 +5,17 @@
 import type { FilmCheck } from "@payroll/marketing-worker-service";
 import { profileCheck } from "./check";
 import {
-  marketingBilling, marketingMeter, marketingOrchestrator, marketingPlan,
+  marketingBilling, marketingMeter, marketingOrchestrator,
 } from "@payroll/marketing/marketing";
 import {
   figuresJobs, spendGates, unjoinedJobs, type JobPorts, type ServiceHost,
   type SocialSeams,
 } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
-import { opened } from "./open-client";
 import { ownerSiteGate, type OwnerSiteFile } from "./owner-site";
 import { socialBookPorts } from "./social-ports";
 import { holdOrders } from "./outside-tools";
-<<<<<<< HEAD
-import { readBlocked, tellTeam, walkEnded } from "./stopped";
-||||||| merged common ancestors
-import { readBlocked, walkBlocked } from "./stopped";
-=======
-import { lockedOut, readBlocked, walkBlocked } from "./stopped";
->>>>>>> origin/claude/w-fourth-join
+import { lockedOut, readBlocked, tellTeam, walkEnded } from "./stopped";
 import { studyJobs } from "./study";
 import { planHeld } from "./plan-held";
 
@@ -55,12 +48,11 @@ export function serviceHost(h: ProdHost, site = h.launch):
     talksOnly });
   const billing = marketingBilling(h.ports, h.capabilities.billing,
     h.operator.read);
-  const plan = marketingPlan(h.ports, billing, h.capabilities.billing);
   return {
     ports: h.ports, run: h.capabilities.run,
     filmCheck: filmCheckOf(h),
     payHeld: async (client) => {
-      const r = await plan.payHeld(h.capabilities.billing, client);
+      const r = await billing.payHeld({ client });
       if (!r.ok) throw new Error(r.message);
       return r.paid;
     },
@@ -76,8 +68,10 @@ export function serviceHost(h: ProdHost, site = h.launch):
     },
     walk: async (r) => {
       const first = ownerSiteGate(r.client, site);
-<<<<<<< HEAD
-      if (!first.ok) return first;
+      if (!first.ok) {
+        await lockedOut(h, r.client);
+        return first;
+      }
       // planned work waits where it cannot run; the talks never do
       const held = await planHeld(h, r.client, r.period);
       if (held) {
@@ -87,32 +81,6 @@ export function serviceHost(h: ProdHost, site = h.launch):
         }
         await o.talkTurns(r.client);
         return { ok: false, message: held.why };
-||||||| merged common ancestors
-      if (!first.ok) return first;
-      const open = await opened(h, r.client);
-      if (!open.ok) return open;
-      // no scope stored: a run placed now could only fail
-      const stuck = await walkBlocked(h, r.client, r.period);
-      if (stuck) {
-        // an unpaid client's intake talk does not wait for a plan
-        await orchestrator(r.owner, r.maxRuns, r.parallel)
-          .talkTurns(r.client);
-        return { ok: false, message: stuck };
-=======
-      if (!first.ok) {
-        await lockedOut(h, r.client);
-        return first;
-      }
-      const open = await opened(h, r.client);
-      if (!open.ok) return open;
-      // no scope stored: a run placed now could only fail
-      const stuck = await walkBlocked(h, r.client, r.period);
-      if (stuck) {
-        // an unpaid client's intake talk does not wait for a plan
-        await orchestrator(r.owner, r.maxRuns, r.parallel)
-          .talkTurns(r.client);
-        return { ok: false, message: stuck };
->>>>>>> origin/claude/w-fourth-join
       }
       const o = orchestrator(r.owner, r.maxRuns, r.parallel);
       const { command } = await import(

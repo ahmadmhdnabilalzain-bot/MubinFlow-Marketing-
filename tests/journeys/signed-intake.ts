@@ -10,7 +10,7 @@ import { socialChatPort, socialFormRecords } from
 import { FORM } from "./ads-drive";
 import {
   marketingIntakeChat, marketingMeter,
-  marketingOrchestrator, type MarketingPorts,
+  marketingOrchestrator, type MarketingPorts, MARKETING_NO_LIST_SHOWN,
   marketingFixture,
 } from "../../packages/marketing/src/marketing";
 import {
@@ -120,7 +120,8 @@ export async function signedChat(w: World, client: string, order: string,
   // as the app does: the yes is put down to the signed-in owner
   const terms = await w.h.ports.store.list(client, "terms");
   const by = terms.ok ? terms.records[0]?.record.by.userId : undefined;
-  const yes = await chat.approve(ref, by ? { by } : {});
+  const yes = await chat.approve(ref, MARKETING_NO_LIST_SHOWN,
+    by ? { by } : {});
   if (!yes.ok) {
     const after = await chat.state(ref);
     throw new Error(`${yes.message} ${after.ok

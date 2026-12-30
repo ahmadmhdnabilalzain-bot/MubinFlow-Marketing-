@@ -127,10 +127,8 @@ function pendingClaim(t: MarketingTake, chargeId: string, at: string) {
     for: t.part, chargedAt: at });
 }
 
-/** The period a charge pays for: the approval's, or the top-up's. */
+/** The period a charge pays for: the top-up's. */
 async function periodOf(e: Env, t: MarketingTake) {
-  const own = (t.part as { approval?: { period?: string } }).approval;
-  if (own) return own.period;
   const up = await e.ports.store.get(t.client, "top-up", t.id);
   return up.ok ? up.record.period : undefined;
 }
@@ -164,9 +162,7 @@ export async function marketingTake(e: Env, t: MarketingTake):
   Promise<Taken> {
   // before any claim: nothing is charged while a talk about it is open
   const shut = await marketingTalkShut(e.ports.store, t.client,
-    { order: { periods: [await periodOf(e, t)] }, piece: null,
-      governedBy: (t.part as { approval?: { documents?: { artifact:
-        string }[] } }).approval?.documents?.map((d) => d.artifact) });
+    { order: { periods: [await periodOf(e, t)] }, piece: null });
   if (shut) return marketingBillingRefuse("talk-open", shut);
   const c = await claim(e, t);
   if (!c.ok) return c;

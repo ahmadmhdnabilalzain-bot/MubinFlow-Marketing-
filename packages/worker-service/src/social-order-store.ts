@@ -132,13 +132,7 @@ export type SocialSeams = Pick<SocialOrderPorts, "makeSet" | "senior"
   | "repair" | "revise" | "remake"
   | "parts" | "deliver" | "makePlan" | "makeVideo" | "filmPassed"
   | "checkScript" | "attachFile" | "makeNext" | "comments"
-<<<<<<< HEAD
-  | "directions" | "buyerGaps" | "captionRules" | "fileSha">;
-||||||| merged common ancestors
-  | "directions" | "buyerGaps" | "captionRules">;
-=======
-  | "directions" | "captionRules">;
->>>>>>> origin/claude/w-fourth-join
+  | "directions" | "captionRules" | "fileSha">;
 
 /** The ports of the job, over records, with the seams injected. */
 export function recordsPorts(r: ServiceRecords, s: SocialSeams):

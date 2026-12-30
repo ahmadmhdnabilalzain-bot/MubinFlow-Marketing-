@@ -4,20 +4,10 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // images, a film as a few stills; sound cannot be heard by Claude.
 //   node --import tsx tools/media-review.mjs --role creative-director
 //     --job C-0001-J001 --step <artifact> --task task.md
-<<<<<<< HEAD
 //     --maker <agent whose work this is> --piece <name of the piece>
 //     --order <the job's order file>
-//     [--kit route|picture|render|film|sound|web]
-//     [--business read.md] [--frameworks a.md,b.md] [--media f1 f2 ...]
-||||||| merged common ancestors
-//     --maker <agent whose work this is>
-//     [--kit route|picture|render|film|sound|web]
-//     [--business read.md] [--frameworks a.md,b.md] [--media f1 f2 ...]
-=======
-//     --maker <agent whose work this is>
 //     [--kit picture]
 //     [--business read.md] [--media f1 f2 ...]
->>>>>>> origin/claude/w-fourth-join
 //     [--refs r1 r2 r3 ...] --out review.md
 // Kit picture also needs --refs: at least 3 reference hero shots of
 // high-end software products. Each picture in --media is judged side
@@ -269,38 +259,10 @@ export function sentNeeds(names, cwd = process.cwd()) {
     path.resolve(cwd, f)) };
 }
 
-<<<<<<< HEAD
 /** One paid judgement: its text, its verdict and its file's head. */
 async function bought(a, bar, ask) {
-  const { text: system, sent } = buildSystem(a.role, {
-    frameworks: a.frameworks, kit: a.kit, business: a.business });
-||||||| merged common ancestors
-export async function main() {
-  // the talk's rules are TypeScript: without the loader, stop before the
-  // judgement is paid for (this file is imported by the app, so no tsx here)
-  await talkRules().catch((e) => {
-    throw new Error(`run it with node --import tsx: ${e.message}`);
-  });
-  const a = parseArgs(process.argv.slice(2));
-  const bar = checkPremium(a.kit, a.refs);
-  await ensureReferences({ pack: [a.role],
-    ...sentNeeds([...a.media, ...(bar ? a.refs : [])]) });
-  const { text: system, sent } = buildSystem(a.role, {
-    frameworks: a.frameworks, kit: a.kit, business: a.business });
-=======
-export async function main() {
-  // the talk's rules are TypeScript: without the loader, stop before the
-  // judgement is paid for (this file is imported by the app, so no tsx here)
-  await talkRules().catch((e) => {
-    throw new Error(`run it with node --import tsx: ${e.message}`);
-  });
-  const a = parseArgs(process.argv.slice(2));
-  const bar = checkPremium(a.kit, a.refs);
-  await ensureReferences({
-    ...sentNeeds([...a.media, ...(bar ? a.refs : [])]) });
   const { text: system, sent } = buildSystem(a.role,
     { business: a.business });
->>>>>>> origin/claude/w-fourth-join
   console.log(`system text: ${sent.length} files, about `
     + `${Math.round(system.length / 4)} tokens (characters / 4)`);
   const task = fs.readFileSync(a.task, "utf8")
@@ -376,7 +338,7 @@ export async function main(argv = process.argv.slice(2), d = {}) {
     return;
   }
   const bar = checkPremium(a.kit, a.refs);
-  await ensureReferences({ pack: [a.role],
+  await ensureReferences({
     ...sentNeeds([...a.media, ...(bar ? a.refs : [])]) });
   // the order context goes with every call; `d.ask` stands in for tests
   const ask = d.ask ? orderAsk(d.ask, a.order)

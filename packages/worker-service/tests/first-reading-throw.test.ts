@@ -6,6 +6,7 @@ import { preflightMaker, type PanelRead } from "../src/ads-preflight";
 import { adsPreviewOver } from "../src/ads-preview";
 import type { AdsPlan } from "../src/ads-ports";
 import { C, ORDER, rig, START } from "./ads-kit";
+import { yesSigner } from "./ads-sign-kit";
 
 const PLAN: AdsPlan = { id: `${ORDER}-plan1`, monthlyAed: 3001,
   totalAed: 3000, startDate: "2026-12-02", platforms: [
@@ -28,7 +29,7 @@ describe("the first reading of an ad that throws", () => {
     const preview = adsPreviewOver(r.e as never, preflightMaker(r.e as never,
       async () => [{ id: "cr-meta", platform: "meta",
         text: { en: "Fresh bread.", ar: "" } }], read,
-      async () => undefined, () => at), () => at);
+      yesSigner, async () => undefined, () => at), () => at);
     const run = (min: number) => {
       at = plus(min);
       return preview.show(C, ORDER, PLAN)
@@ -66,7 +67,7 @@ describe("a wordless or an older reading", () => {
     const preview = adsPreviewOver(r.e as never, preflightMaker(r.e as never,
       async () => [{ id: "cr-meta", platform: "meta",
         text: { en: "Fresh bread.", ar: "" } }], read,
-      async () => undefined, () => at), () => at);
+      yesSigner, async () => undefined, () => at), () => at);
     return { r, show: () => preview.show(C, ORDER, PLAN)
       .then(() => "shown", () => "held") };
   };
@@ -83,7 +84,7 @@ describe("a wordless or an older reading", () => {
     }, { print: "rules-1" });
     const make = preflightMaker(rig().e as never,
       async () => [{ id: "cr-meta", platform: "meta",
-        text: { en: "Fresh bread.", ar: "" } }], read,
+        text: { en: "Fresh bread.", ar: "" } }], read, yesSigner,
       async () => undefined, () => START);
     const show = () => make(C, ORDER, PLAN);
     await show();

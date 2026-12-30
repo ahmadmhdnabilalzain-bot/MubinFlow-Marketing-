@@ -9,14 +9,8 @@ import {
   marketingJobRule, marketingOk, marketingRefuse, marketingHoldsRemoved,
   marketingReadStored, marketingOnlySignerMoved,
   marketingTalkNamed, MARKETING_TALK_UNHELD, marketingTalkEmpty,
-<<<<<<< HEAD
   MARKETING_TALK_EMPTY, marketingUpgradeStored, marketingTalkDropped,
   MARKETING_TALK_KEPT,
-||||||| merged common ancestors
-  MARKETING_TALK_EMPTY, marketingUpgradeStored,
-=======
-  MARKETING_TALK_EMPTY,
->>>>>>> origin/claude/w-fourth-join
   type MarketingCollection, type MarketingStoreCode,
   type MarketingStoreOps, marketingValidRange,
 } from "../ports";

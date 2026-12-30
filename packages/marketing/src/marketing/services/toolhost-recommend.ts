@@ -42,39 +42,6 @@ async function unsigned(tx: MarketingStoreOps, client: string,
   return null;
 }
 
-<<<<<<< HEAD
-/** The refusal for a recommendation that leans on a field the signed
- * brief leaves "not known" and states no assumption for it. */
-async function unassumed(tx: MarketingStoreOps, client: string,
-  rows: readonly { field: string }[]): Promise<string | null> {
-  const l = await marketingKeptAll(tx, client, "document", (d) =>
-    d.envelope.artifact === "client-brief"
-    && SIGNED.includes(d.envelope.status));
-  if (l.is === "unread") return `${l.why}: hand in again`;
-  const top = l.records.map((r) => r.record).sort((a, b) =>
-    b.envelope.version - a.envelope.version)[0];
-  const gaps = top === undefined ? [] : marketingUnassumed(top.body, rows);
-  return gaps.length === 0 ? null : "the brief says not known at "
-    + gaps.join(", ") + ": state what the recommendation assumed there";
-}
-
-||||||| merged common ancestors
-/** The refusal for a recommendation that leans on a field the signed
- * brief leaves "not known" and states no assumption for it. */
-async function unassumed(tx: MarketingStoreOps, client: string,
-  rows: readonly { field: string }[]): Promise<string | null> {
-  const l = await tx.list(client, "document", (d) =>
-    d.envelope.artifact === "client-brief"
-    && SIGNED.includes(d.envelope.status));
-  const top = l.ok ? l.records.map((r) => r.record).sort((a, b) =>
-    b.envelope.version - a.envelope.version)[0] : undefined;
-  const gaps = top === undefined ? [] : marketingUnassumed(top.body, rows);
-  return gaps.length === 0 ? null : "the brief says not known at "
-    + gaps.join(", ") + ": state what the recommendation assumed there";
-}
-
-=======
->>>>>>> origin/claude/w-fourth-join
 /** Pieces a week by kind, summed over the platforms of a plan. */
 function weekly(plan: readonly Piece[]): Map<string, number> {
   const out = new Map<string, number>();

@@ -91,23 +91,11 @@ export function createFlow(d: FlowDeps) {
    * owed, and for its full price from the table (no deposit):
    * the order is rewritten to that one line. Other orders: as is. */
   async function priceOfJob(o: Order): Promise<R<{ order: Order }>> {
-<<<<<<< HEAD
-    if (o.tier !== STUDY) {
-      const owed = await stillOwed(d, o);
-      if (owed) {
-        return { ...refuse(owed.code, owed.message),
-          ...(owed.short ? { short: owed.short } : {}) };
-      }
-    }
-||||||| merged common ancestors
-    if (o.tier !== STUDY) {
-      const owed = await stillOwed(d, o);
-      if (owed) return refuse(owed.code, owed.message);
-    }
-=======
     const owed = await stillOwed(d, o);
-    if (owed) return refuse(owed.code, owed.message);
->>>>>>> origin/claude/w-fourth-join
+    if (owed) {
+      return { ...refuse(owed.code, owed.message),
+        ...(owed.short ? { short: owed.short } : {}) };
+    }
     if (o.service === undefined) return unsetTier(o);
     const ask = marketingPayAsk(o, {
       paymentsOn: d.paymentsOn?.() ?? true,
@@ -252,28 +240,15 @@ export function createFlow(d: FlowDeps) {
       }
       // a payment page already made for the same sum stays this order's:
       // a payment on it must still find the order
-<<<<<<< HEAD
-      const owed = draft.grossFils - creditFils;
       const carried = picked && picked === had?.service
         && had.package ? { package: had.package } : {};
       const next = { ...draft, ...carried, ...(picked
         ? { service: picked } : tierServices(t!)) } as Order;
       const samePage = had?.session
-        && had.grossFils - had.creditFils === owed
+        && had.grossFils === draft.grossFils
         && had.pages?.[had.session] === pageKey(next);
       // every page made for anything else, or for another sum, is closed
       // with the provider first, so that no old page takes money
-||||||| merged common ancestors
-      const owed = draft.grossFils - creditFils;
-      const sameSum = had?.session
-        && had.grossFils - had.creditFils === owed;
-      // a page open for another sum is closed with the provider first,
-      // so that the plan changes at once and no old page takes money
-=======
-      const sameSum = had?.session && had.grossFils === draft.grossFils;
-      // a page open for another sum is closed with the provider first,
-      // so that the plan changes at once and no old page takes money
->>>>>>> origin/claude/w-fourth-join
       let closed = had?.closedPages ?? [];
       const made = had ? keyed(had) : undefined;
       for (const page of made ? openPages(made) : []) {
@@ -285,21 +260,7 @@ export function createFlow(d: FlowDeps) {
         }
         closed = [...closed, page];
       }
-<<<<<<< HEAD
-      // the credit is taken before the order is written: of two orders
-      // chosen at once, one gets it and the other asks the full sum
-      if (creditFils > 0 && study
-        && !await d.book.claimCredit(client, study.id, id)) creditFils = 0;
       const open = had?.session && samePage
-||||||| merged common ancestors
-      // the credit is taken before the order is written: of two orders
-      // chosen at once, one gets it and the other asks the full sum
-      if (creditFils > 0 && study
-        && !await d.book.claimCredit(client, study.id, id)) creditFils = 0;
-      const open = had?.session && sameSum
-=======
-      const open = had?.session && sameSum
->>>>>>> origin/claude/w-fourth-join
         ? { session: had.session } : {};
       const order: Order = { ...draft, id, client, period, ...open,
         ...(picked ? { service: picked } : tierServices(t!)),
@@ -335,8 +296,7 @@ export function createFlow(d: FlowDeps) {
         ...(job ? { job } : {}), watchedBy: marketingStepAgent("payment") };
     },
     /** What the client still owes this order, for the call-back. */
-    owed: async (order: Order) => order.tier === STUDY
-      ? undefined : stillOwed(d, order),
+    owed: async (order: Order) => stillOwed(d, order),
     /** Called before a client's answer or form changes: the open page
      * of that service is closed, or the change is not taken. */
     closePage: (client: string, service?: string) =>
@@ -398,10 +358,9 @@ export function createFlow(d: FlowDeps) {
       if (!r.ok) return r;
       // only what paying owns is written: an order that changed while
       // the page was made never gets it, and that page is closed
-      const sum = (x: Order) => x.grossFils - x.creditFils;
+      const sum = (x: Order) => x.grossFils;
       let lost: "paid" | "replaced" | "changed" | undefined;
       await d.book.amend(client, id, (now) => {
-<<<<<<< HEAD
         lost = now.state === "paid" || now.held ? "paid"
           : now.replacedBy ? "replaced"
           : pageKey(now) !== pageKey(o) || sum(now) !== sum(o)
@@ -412,23 +371,8 @@ export function createFlow(d: FlowDeps) {
           r.session], ...(now.session === r.session
           ? { session: undefined } : {}) }
           : { lines: p.lines, netFils: p.netFils, grossFils: p.grossFils,
-            creditFils: p.creditFils, session: r.session, pages,
+            session: r.session, pages,
             state: "awaiting-payment" as const };
-||||||| merged common ancestors
-        lost = now.state === "paid" ? "paid"
-          : now.replacedBy ? "replaced" : undefined;
-        return lost ? { closedPages: [...(now.closedPages ?? []),
-          r.session] } : { lines: p.lines, netFils: p.netFils,
-          grossFils: p.grossFils, creditFils: p.creditFils,
-          session: r.session, state: "awaiting-payment" as const };
-=======
-        lost = now.state === "paid" ? "paid"
-          : now.replacedBy ? "replaced" : undefined;
-        return lost ? { closedPages: [...(now.closedPages ?? []),
-          r.session] } : { lines: p.lines, netFils: p.netFils,
-          grossFils: p.grossFils,
-          session: r.session, state: "awaiting-payment" as const };
->>>>>>> origin/claude/w-fourth-join
       });
       if (lost) {
         await d.pay.expire?.(r.session);

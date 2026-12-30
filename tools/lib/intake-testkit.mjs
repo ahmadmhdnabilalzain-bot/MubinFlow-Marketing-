@@ -1,26 +1,12 @@
-<<<<<<< HEAD
-import { intakeSet, listHash, requiredFields }
-  from './intake-gate.mjs';
-||||||| merged common ancestors
-import { listHash } from './intake-gate.mjs';
-=======
 import { intakeSet, listHash, requiredFields } from './intake-gate.mjs';
->>>>>>> origin/claude/w-fourth-join
 
 /** The answers of a website order, one for each required question: the
  * gate's own list, "None" where the stand-in has nothing to say. */
 export function websiteAnswers(at = '2026-12-16T09:00:00.000Z') {
   const f = (value) => ({ value, at });
-<<<<<<< HEAD
-  const asked = requiredFields(intakeSet('website'), 'food-drink');
-  return { ...Object.fromEntries(asked.map((x) => [x, f('None')])),
-||||||| merged common ancestors
-  return { contact: f('Mariam, 0501234567'), site: f('none'),
-=======
   const rest = requiredFields(intakeSet('website'), 'food-drink')
     .map((field) => [field, f(`${field} as the client said it`)]);
   return { ...Object.fromEntries(rest),
->>>>>>> origin/claude/w-fourth-join
     contact: f('Mariam, 0501234567'), site: f('none'),
     offer: f('Custom cakes for families in Dubai'),
     action: f('Order a cake on WhatsApp'),

@@ -13,17 +13,9 @@ import {
 
 test("parseArgs reads media until the next flag", () => {
   const a = parseArgs(["--role", "creative-director", "--task", "t.md",
-<<<<<<< HEAD
-    "--frameworks", "a.md,b.md", "--media", "x.jpg", "y.png",
+    "--media", "x.jpg", "y.png",
     "--out", "o.md", "--maker", "film-editor", "--piece",
     "item-1"]);
-||||||| merged common ancestors
-    "--frameworks", "a.md,b.md", "--media", "x.jpg", "y.png",
-    "--out", "o.md", "--maker", "film-editor"]);
-=======
-    "--media", "x.jpg", "y.png",
-    "--out", "o.md", "--maker", "film-editor"]);
->>>>>>> origin/claude/w-fourth-join
   assert.deepEqual(a.media, ["x.jpg", "y.png"]);
   assert.equal(a.out, "o.md");
 });

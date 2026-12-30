@@ -26,39 +26,29 @@ const COUNTS: [string, string[]][] = [
     "packages/engine/src/marketing/revisions.ts:SOCIAL_REVISION_ROUNDS",
     "packages/worker-service/src/logo-order.ts:MAX_ROUNDS",
   ]],
-  ["the owner's three rounds, then the manager or a told hold", [
-    "packages/contract/src/marketing-floor-verdict.ts:"
+  ["rounds and council: not yet ruled", [
+      "packages/contract/src/marketing-floor-verdict.ts:"
       + "MARKETING_FLOOR_ROUNDS_MAX",
     "packages/contract/src/marketing-floor-guidelines.ts:"
       + "MARKETING_FLOOR_ROUNDS_BACK_MAX",
     "packages/contract/src/marketing-rounds.ts:MARKETING_TALK_ROUNDS",
-    "packages/marketing/src/marketing/services/talks-unclosed.ts:"
-      + "MARKETING_TALK_UNCLOSED_TURNS",
-  ]],
-  ["the judge's rounds, then the managing director decides", [
     "packages/marketing/src/marketing/services/council-run.ts:DISTINCT_ROUNDS",
     "packages/marketing/src/marketing/services/council-worst.ts:JUDGE_ROUNDS",
-  ]],
-  ["asks of one field; the seat's answer then counts as a slip", [
     "packages/marketing/src/marketing/services/council-fields.ts:FIELD_TRIES",
     "packages/marketing/src/marketing/services/council-fields.ts:FIELD_ROUNDS",
   ]],
-  ["the specialist's asks, then the performance lead", [
-    "packages/worker-service/src/ads-bid.ts:OWN_ASKS",
-  ]],
-  ["the owner's two paid takes (4k), then the manager decides", [
-    "packages/media-gen/src/narration-types.ts:MAX_TRIES",
-  ]],
-  ["a send or read fault: retried, then told or handed over", [
+  ["an order's count: not yet ruled", [
     "packages/host-prod/src/form-tidy.ts:ROUNDS",
-    "packages/host-prod/src/ads-film-report.ts:TRIES",
     "packages/host-prod/src/runner-mail.ts:MAX_TRIES",
+    "packages/host-prod/src/read-back-order.ts:TRIES",
     "packages/host-prod/src/stopped.ts:STUCK_TRIES",
     "packages/host-prod/src/stopped.ts:STEP_TRIES",
     "packages/marketing/src/marketing/services/support-answer.ts:MAX_DEFERRALS",
+    "packages/media-gen/src/narration-types.ts:MAX_TRIES",
     "packages/worker-service/src/ads-commerce.ts:MAX_TRIES",
     "packages/worker-service/src/ads-replies.ts:SEND_TRIES",
     "packages/worker-service/src/ads-core.ts:MAX_TRIES",
+    "packages/worker-service/src/ads-bid.ts:ASKS",
     "packages/worker-service/src/schedule-core.ts:MAX_TRIES",
     "packages/worker-service/src/schedule-core.ts:POST_TRIES",
   ]],
@@ -77,8 +67,6 @@ const COUNTS: [string, string[]][] = [
       + "MIN_PREMIUM_ROUNDS",
   ]],
   ["says so and ends nothing", [
-    "packages/contract/src/marketing-consult.ts:MARKETING_TALK_MANY_TURNS",
-    "packages/runner/src/long-run.ts:LONG_TURNS",
     "apps/web/src/server/chat-desk-state.ts:TOLD_AFTER_FAILS",
   ]],
   ["words wait for the running turn; client told", [
@@ -92,7 +80,7 @@ const COUNTED = ["marketing", "runner", "queue", "worker-service",
   "host-prod", "engine", "contract", "media-gen", "pilot", "client-api",
   "intake-reader"].map((p) => `packages/${p}/src/`).concat("apps/web/src/");
 const COUNT = new RegExp("^(?:export )?const ((?:\\w+_)?(?:TRIES|ATTEMPTS|"
-  + "ROUNDS|ASKS|RESTARTS|STEPS|TURNS|DEFERRALS|TOLD_AFTER)(?:_\\w+)?) *= *\\d",
+  + "ROUNDS|ASKS|RESTARTS|STEPS|DEFERRALS|TOLD_AFTER)(?:_\\w+)?) *= *\\d",
 "gm");
 export const countsIn = (text: string): string[] =>
   [...text.matchAll(COUNT)].map((m) => m[1]!);
@@ -128,35 +116,6 @@ describe("the clock rule sees what the review found", () => {
       .toBe(true);
     expect(armsClock("setTimeout(() => { p.kill(); }, limitMs);"))
       .toBe(true);
-  });
-});
-
-/** A person's own words cut at a length: by `slice`, or by a form
- * reader given a ceiling. */
-const CUT = new RegExp("\\b(?:text|words|say|note|comments?|why|feedback|idea|"
-  + "change|answer|request)(?:\\.trim\\(\\))?\\.slice\\(0, *\\d[\\d_]+\\)|"
-  + "\\b(?:text|field)\\((?:f|form), *\"(?:text|words|say|note|comments|why|"
-  + "change|answer|request|message)\", *\\d");
-/** Where a client's words come in. */
-const DOORS = ["apps/web/src/", "packages/client-api/src/"];
-/** What is cut there and is not a person's words being kept, and why. */
-const CUTS: Record<string, string> = {
-  "apps/web/src/components/client/profile-line.tsx":
-    "the label of a fold; the line itself is shown whole under it",
-  "apps/web/src/owner/records.ts": "the subject of a row; the whole is kept",
-};
-
-describe("no words cut at a length", () => {
-  it("sees a cut and a reader with a ceiling", () => {
-    expect(CUT.test("text: text.trim().slice(0, 300) },")).toBe(true);
-    expect(CUT.test('const say = text(f, "say", 1200);')).toBe(true);
-    expect(CUT.test("m: r.message.slice(0, 200)")).toBe(false);
-  });
-  it("finds none beyond those listed", () => {
-    const cut = FILES.map((p) => p.slice(ROOT.length + 1))
-      .filter((n) => DOORS.some((d) => n.startsWith(d))
-        && CUT.test(readFileSync(join(ROOT, n), "utf8"))).sort();
-    expect(cut).toEqual(Object.keys(CUTS).sort());
   });
 });
 

@@ -270,40 +270,6 @@
             "minLength": 1,
             "maxLength": 100000,
             "aim": 200
-<<<<<<< HEAD
-||||||| merged common ancestors
-          },
-          "customerLists": {
-            "anyOf": [
-              {
-                "type": "object",
-                "properties": {
-                  "consentedCount": {"$ref": "#/$defs/__schema19"},
-                  "basis": {
-                    "type": "string",
-                    "minLength": 1,
-                    "maxLength": 100000,
-                    "aim": 300
-                  }
-                },
-                "required": ["consentedCount", "basis"],
-                "additionalProperties": false
-              },
-              {
-                "type": "object",
-                "properties": {
-                  "notApplicable": {
-                    "type": "string",
-                    "minLength": 1,
-                    "maxLength": 100000,
-                    "aim": 300
-                  }
-                },
-                "required": ["notApplicable"],
-                "additionalProperties": false
-              }
-            ]
-=======
           },
           "customerLists": {
             "anyOf": [
@@ -335,7 +301,6 @@
                 "additionalProperties": false
               }
             ]
->>>>>>> origin/claude/w-fourth-join
           }
         },
         "required": ["prospecting", "retargeting", "exclusions"],

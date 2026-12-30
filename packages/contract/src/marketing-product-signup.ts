@@ -102,14 +102,8 @@ const SignupOrderBase = z.strictObject({
     id: boundedText(1, 100, "id"), url: boundedText(1, MARKETING_URL_CHARS,
       "url").optional() }).optional(),
   notices: z.array(z.strictObject({
-<<<<<<< HEAD
-    kind: z.enum(["paid", "payment-failed", "held"]), text: text(1, 300),
-||||||| merged common ancestors
-    kind: z.enum(["paid", "payment-failed"]), text: text(1, 300),
-=======
-    kind: z.enum(["paid", "payment-failed", "card-declined"]),
+    kind: z.enum(["paid", "payment-failed", "held", "card-declined"]),
     text: text(1, 300),
->>>>>>> origin/claude/w-fourth-join
     at: Timestamp })),
   createdAt: Timestamp,
 });

@@ -35,14 +35,10 @@ import {
   marketingDeliverablesHash,
   marketingIntakeSet, marketingIsConfirmWord,
 } from "./intake-chat-sets";
-<<<<<<< HEAD
 import { marketingMarkUploads } from "./consent-mark";
-||||||| merged common ancestors
-=======
 import { marketingFormFiled } from "./intake-chat-order-form";
 import { marketingBriefHash } from "./intake-chat-brief";
 import { marketingSiteKept } from "./intake-chat-study";
->>>>>>> origin/claude/w-fourth-join
 import { marketingSocialOpen } from "./intake-chat-social";
 import { marketingSignIntake } from "./intake-chat-sign";
 import { marketingReopenedState } from "./intake-chat-reopened";
@@ -182,21 +178,14 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
      * or a yes in the set's confirming word or a short synonym ("yes",
      * "ok", "approve", "نعم", "موافق"). The reviewer's yes must stand
      * for this brief and the word is taken on the deliverable list as
-<<<<<<< HEAD
      * it now is. `shown` is the print of the list the client's page
      * showed: an answer to an older list confirms nothing, and a caller
-     * that shows no list says so. The turn
-     * keeps the exact words and the time. */
+     * that shows no list says so. `who` says who said yes and the print
+     * of the whole brief they saw. The turn keeps the exact words and
+     * the time. */
     async confirm(client: string, typed: string, click = false,
-      shown?: MarketingShownList) {
-||||||| merged common ancestors
-     * it now is. The turn keeps the exact words and the time. */
-    async confirm(client: string, typed: string, click = false) {
-=======
-     * it now is. The turn keeps the exact words and the time. */
-    async confirm(client: string, typed: string, click = false,
+      shown?: MarketingShownList,
       who: { by?: string | undefined; seen?: string | undefined } = {}) {
->>>>>>> origin/claude/w-fourth-join
       const held = await load(client);
       const at = await stamp(d.ports);
       if (!held.ok || !at) return marketingRefuse("no-chat", "no chat");
@@ -251,15 +240,9 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
         turns: [...st.turns, { from: "client", text: said, at }] }, st);
     },
     /** One click on Approve: the same as typing yes. */
-<<<<<<< HEAD
-    approve(client: string, shown?: MarketingShownList) {
-      return this.confirm(client, "", true, shown);
-||||||| merged common ancestors
-    approve(client: string) { return this.confirm(client, "", true); },
-=======
-    approve(client: string, who?: { by?: string; seen?: string }) {
-      return this.confirm(client, "", true, who);
->>>>>>> origin/claude/w-fourth-join
+    approve(client: string, shown?: MarketingShownList,
+      who?: { by?: string; seen?: string }) {
+      return this.confirm(client, "", true, shown, who);
     },
     /** The client changes the list after confirming: the chat opens
      * again, the confirmation and the review are cleared, a signed
@@ -279,35 +262,13 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       }
       const why = marketingWords(reason);
       if (why === "" || !at) return marketingRefuse("empty", "say why");
-<<<<<<< HEAD
       const refused = await notTaken();
       if (refused) return refused;
-      const { confirmedAt: _c, review: _r, signedRef: _s, ...rest } = st;
-      const list = st.deliverables;
-      return advance({ ...rest, status: "open", ready: false,
-        ...(list ? { deliverables: { list: list.list,
-          sha256: list.sha256 } } : {}),
-        reopenings: [...(st.reopenings ?? []), { at, reason: why,
-          ...(st.signedRef ? { supersededRef: st.signedRef } : {}) }],
-        turns: [...st.turns, { from: "client" as const, at,
-          text: `[the client reopened the confirmed intake: ${why}]` }] }, st);
-||||||| merged common ancestors
-      const { confirmedAt: _c, review: _r, signedRef: _s, ...rest } = st;
-      const list = st.deliverables;
-      return advance({ ...rest, status: "open", ready: false,
-        ...(list ? { deliverables: { list: list.list,
-          sha256: list.sha256 } } : {}),
-        reopenings: [...(st.reopenings ?? []), { at, reason: why,
-          ...(st.signedRef ? { supersededRef: st.signedRef } : {}) }],
-        turns: [...st.turns, { from: "client" as const, at,
-          text: `[the client reopened the confirmed intake: ${why}]` }] }, st);
-=======
       const { review: _r, ...open } = marketingReopenedState(st, why, at,
         `[the client reopened the confirmed intake: ${why}]`);
       if (!await marketingYesOnOrder(d.ports.store, st.client, st.order,
         null)) return marketingRefuse("store-failed", "not reopened");
       return advance({ ...open, ready: false }, st);
->>>>>>> origin/claude/w-fourth-join
     },
     /** Signs the intake of a confirmed chat and keeps it as a file. */
     async handOver(ref: string) {
@@ -333,16 +294,13 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
   };
 }
 
-<<<<<<< HEAD
 /** What the caller's page showed: the list's print, or that it shows
  * none. Left out, the list is asked again. */
 export const MARKETING_NO_LIST_SHOWN = { noList: true } as const;
 export type MarketingShownList = string | typeof MARKETING_NO_LIST_SHOWN;
-||||||| merged common ancestors
-=======
+
 const MARKETING_BRIEF_MOVED = "The brief has changed since this page "
   + "was opened. Read it again, then say yes.";
->>>>>>> origin/claude/w-fourth-join
 
 /** A film is far larger than a logo (4wj): it is kept as one. */
 const FILM = /^(mp4|mov|m4v|webm)$/;

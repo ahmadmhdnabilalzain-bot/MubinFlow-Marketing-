@@ -332,45 +332,6 @@
   "intake-every.q.feel.c1",
   "intake-every.q.feel.c2",
   "intake-every.q.goal",
-<<<<<<< HEAD
-  "intake-every.q.hours",
-  "intake-every.q.language",
-  "intake-every.q.launch",
-  "intake-every.q.legalName",
-  "intake-every.q.licence",
-  "intake-every.q.logoFiles",
-  "intake-every.q.measure",
-  "intake-every.q.nameSpelling",
-  "intake-every.q.never",
-  "intake-every.q.notReady",
-  "intake-every.q.offer",
-  "intake-every.q.ownerGoAhead",
-  "intake-every.q.people",
-  "intake-every.q.permits",
-  "intake-every.q.pictures",
-  "intake-every.q.priceVat",
-  "intake-every.q.proof",
-  "intake-every.q.proofRights",
-  "intake-every.q.publicAddress",
-  "intake-every.q.publicEmail",
-  "intake-every.q.publicPhone",
-  "intake-every.q.publicWhatsapp",
-  "intake-every.q.rebrand",
-  "intake-every.q.references",
-  "intake-every.q.reports",
-  "intake-every.q.rights",
-  "intake-every.q.rivals",
-  "intake-every.q.services",
-  "intake-every.q.since",
-  "intake-every.q.size",
-  "intake-every.q.term",
-  "intake-every.q.today",
-  "intake-every.q.tradeName",
-  "intake-every.q.tried",
-  "intake-every.q.whyUs",
-  "intake-every.q.worries",
-||||||| merged common ancestors
-=======
   "intake-every.q.guarantee",
   "intake-every.q.hours",
   "intake-every.q.language",
@@ -417,7 +378,6 @@
   "intake-every.q.whyUs",
   "intake-every.q.worries",
   "intake-every.q.yearAhead",
->>>>>>> origin/claude/w-fourth-join
   "intake-every.q.zone",
   "intake-logo-identity.health.stated",
   "intake-logo-identity.hold.arabic",
@@ -460,11 +420,7 @@
   "intake-logo-identity.q.rivalLogos",
   "intake-logo-identity.q.services",
   "intake-logo-identity.q.servicesAr",
-<<<<<<< HEAD
-||||||| merged common ancestors
-=======
   "intake-logo-identity.q.socialPages",
->>>>>>> origin/claude/w-fourth-join
   "intake-logo-identity.q.stamp",
   "intake-logo-identity.q.stampYes",
   "intake-logo-identity.q.today",
@@ -492,26 +448,16 @@
   "intake-organic-social.q.neverTouch",
   "intake-organic-social.q.notReady",
   "intake-organic-social.q.occasions",
-<<<<<<< HEAD
-||||||| merged common ancestors
-=======
   "intake-organic-social.q.offer",
->>>>>>> origin/claude/w-fourth-join
   "intake-organic-social.q.otherPoster",
   "intake-organic-social.q.package",
   "intake-organic-social.q.promotions",
   "intake-organic-social.q.proof",
   "intake-organic-social.q.publisher",
-<<<<<<< HEAD
-  "intake-organic-social.q.showProducts",
-  "intake-organic-social.q.signInCode",
-||||||| merged common ancestors
-=======
   "intake-organic-social.q.references",
   "intake-organic-social.q.showProducts",
   "intake-organic-social.q.signInCode",
   "intake-organic-social.q.site",
->>>>>>> origin/claude/w-fourth-join
   "intake-organic-social.q.subjects",
   "intake-organic-social.q.today",
   "intake-organic-social.q.videoSplit",
@@ -545,11 +491,7 @@
   "intake-paid.q.buyer",
   "intake-paid.q.capacity",
   "intake-paid.q.catalogue",
-<<<<<<< HEAD
-||||||| merged common ancestors
-=======
   "intake-paid.q.channels",
->>>>>>> origin/claude/w-fourth-join
   "intake-paid.q.destination",
   "intake-paid.q.emirates",
   "intake-paid.q.history",
@@ -566,14 +508,9 @@
   "intake-paid.q.promote",
   "intake-paid.q.proof",
   "intake-paid.q.redditSetup",
-<<<<<<< HEAD
-  "intake-paid.q.runDates",
-||||||| merged common ancestors
-=======
   "intake-paid.q.references",
   "intake-paid.q.runDates",
   "intake-paid.q.site",
->>>>>>> origin/claude/w-fourth-join
   "intake-paid.q.siteEditor",
   "intake-paid.q.snapchatProfile",
   "intake-paid.q.tier",
@@ -583,11 +520,7 @@
   "intake-paid.q.whatsappCheck",
   "intake-paid.q.xPayment",
   "intake-paid.q.youtubeFilm",
-<<<<<<< HEAD
-||||||| merged common ancestors
-=======
   "intake-paid.q.youtubeFilmSame",
->>>>>>> origin/claude/w-fourth-join
   "intake-search-keywords.q.annoys",
   "intake-search-keywords.q.assets",
   "intake-search-keywords.q.buyer",
@@ -610,31 +543,18 @@
   "intake-search-optimisation.q.locations",
   "intake-search-optimisation.q.noSite",
   "intake-search-optimisation.q.notReady",
-<<<<<<< HEAD
-||||||| merged common ancestors
-=======
   "intake-search-optimisation.q.offer",
->>>>>>> origin/claude/w-fourth-join
   "intake-search-optimisation.q.oldNames",
   "intake-search-optimisation.q.proof",
-<<<<<<< HEAD
-  "intake-search-optimisation.q.site",
-||||||| merged common ancestors
-=======
   "intake-search-optimisation.q.references",
   "intake-search-optimisation.q.site",
   "intake-search-optimisation.q.socialPages",
->>>>>>> origin/claude/w-fourth-join
   "intake-search-optimisation.q.today",
   "intake-search-optimisation.q.tools",
   "intake-search-optimisation.q.value",
   "intake-search-optimisation.q.volume",
   "intake-search-optimisation.q.words",
-<<<<<<< HEAD
-||||||| merged common ancestors
-=======
   "intake-website.q.action",
->>>>>>> origin/claude/w-fourth-join
   "intake-website.q.analytics",
   "intake-website.q.annoys",
   "intake-website.q.assets",
@@ -647,41 +567,23 @@
   "intake-website.q.forms",
   "intake-website.q.hosting",
   "intake-website.q.legalPages",
-<<<<<<< HEAD
-||||||| merged common ancestors
-=======
   "intake-website.q.maintainer",
->>>>>>> origin/claude/w-fourth-join
   "intake-website.q.mapPin",
   "intake-website.q.motion",
   "intake-website.q.notReady",
-<<<<<<< HEAD
-  "intake-website.q.oldAddresses",
-  "intake-website.q.pageWords",
-  "intake-website.q.pages",
-||||||| merged common ancestors
-=======
   "intake-website.q.offer",
   "intake-website.q.oldAddresses",
   "intake-website.q.pageWords",
   "intake-website.q.pages",
   "intake-website.q.pictures",
->>>>>>> origin/claude/w-fourth-join
   "intake-website.q.proof",
   "intake-website.q.realPictures",
-<<<<<<< HEAD
-  "intake-website.q.serviceDetail",
-  "intake-website.q.shop",
-  "intake-website.q.site",
-||||||| merged common ancestors
-=======
   "intake-website.q.references",
   "intake-website.q.serviceDetail",
   "intake-website.q.serviceStories",
   "intake-website.q.shop",
   "intake-website.q.site",
   "intake-website.q.socialPages",
->>>>>>> origin/claude/w-fourth-join
   "intake-website.q.today",
   "logo-guide.inside_7",
   "logo-guide.inside_8",
@@ -727,13 +629,7 @@
   "order.working-time",
   "payFirst.arabic-logo-not-ready",
   "payFirst.dialect-held",
-<<<<<<< HEAD
-||||||| merged common ancestors
-  "payFirst.form-not-filled",
-=======
-  "payFirst.form-not-filled",
   "payment.card-failed",
->>>>>>> origin/claude/w-fourth-join
   "payment.held-changed",
   "payment.held-missing",
   "payment.held-needed",
@@ -824,13 +720,9 @@
   "search.geo.no",
   "search.geo.pages",
   "search.geo.question",
-<<<<<<< HEAD
   "search.msg.report",
-||||||| merged common ancestors
-=======
   "search.report.gsc.failed",
   "search.report.gsc.none",
->>>>>>> origin/claude/w-fourth-join
   "search.themes.audit",
   "search.themes.basis",
   "search.themes.brief",

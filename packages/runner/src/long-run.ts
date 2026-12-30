@@ -12,6 +12,15 @@ export type LongRun = {
   last: string;
 };
 
+/** What a run that went past its expected figures says of itself. */
+export function past(turns: number, secs: number,
+  l: { maxTurns: number; maxSeconds: number }): string | undefined {
+  const over = [
+    ...(turns > l.maxTurns ? [`${l.maxTurns} turns`] : []),
+    ...(secs > l.maxSeconds ? [`${l.maxSeconds} seconds`] : [])];
+  return over.length ? `past ${over.join(" and ")}` : undefined;
+}
+
 type Who = Pick<LongRun, "client" | "run" | "jobNumber" | "agent">;
 
 export function longWatch(who: Who,

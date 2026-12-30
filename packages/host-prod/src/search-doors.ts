@@ -140,17 +140,9 @@ const SYSTEM = "You are the senior seat that approves a change set for a "
   + "words. Approve it only if every change is grounded in what the audit "
   + "found, is safe to make, and nothing the client needs is missing for "
   + "its level. Reply with one JSON object only, no other text: "
-<<<<<<< HEAD
-  + '{"verdict":"approved"|"returned","notes":["..."]}. At most five '
-  + "notes, each whole; a returned set says why. With "
-||||||| merged common ancestors
-  + '{"verdict":"approved"|"returned","notes":["..."]}. At most five '
-  + "notes, each under 200 characters; a returned set says why. With "
-=======
   + '{"verdict":"approved"|"returned","notes":["..."]}. Every note '
   + "in full: what, where, what it must become, none left out; "
   + "a returned set says why. With "
->>>>>>> origin/claude/w-fourth-join
   + "`said`, this is your talk about a set you returned: approved "
   + "confirms your points are settled, and says so in a note in your own "
   + "words; returned says what is still open. "
@@ -163,8 +155,8 @@ export function verdictOf(text: string): { verdict: "approved" | "returned";
   const j = m ? JSON.parse(m[0]) as { verdict?: unknown; notes?: unknown }
     : null;
   if (!j || (j.verdict !== "approved" && j.verdict !== "returned")
-    || !Array.isArray(j.notes) || j.notes.length > 5
-    || j.notes.some((n) => typeof n !== "string" || n.length > 300)) {
+    || !Array.isArray(j.notes)
+    || j.notes.some((n) => typeof n !== "string")) {
     throw new Error("the seat's answer is not a verdict");
   }
   return { verdict: j.verdict, notes: j.notes as string[] };
@@ -240,31 +232,19 @@ export function searchDoors(o: DoorOpts): SearchPorts {
     },
     answer: async (set, open, client) => replyOf(await o.ask({
       role: "seo-specialist", system: MAKER,
-<<<<<<< HEAD
-      task: JSON.stringify({ ...shown(set), open }) })),
+      task: JSON.stringify({ ...shown(set), open })
+        + await knownOf(o, client) })),
     seen: (order, work) =>
       marketingJobSeen(o.store, order.client, order.id, work, order.brief,
         order.brief),
-    rule: marketingRuling(async (set, talk, seen) => rulingOf(await o.ask(
-      { role: talk.ruler!,
-      system: RULING, task: JSON.stringify({ ...shown(set), seen,
-        turns: turnsOf(talk) }) }))),
-    takeBack: marketingRuling(async (set, talk, question) => o.ask({
+    rule: marketingRuling(async (set, talk, seen, client) => rulingOf(
+      await o.ask({ role: talk.ruler!, system: RULING,
+        task: JSON.stringify({ ...shown(set), seen,
+          turns: turnsOf(talk) }) + await knownOf(o, client) }))),
+    takeBack: marketingRuling(async (set, talk, question, client) => o.ask({
       role: talk.ruler!, system: question,
-      task: JSON.stringify({ ...shown(set), turns: turnsOf(talk) }) })),
-||||||| merged common ancestors
-      task: JSON.stringify({ ...shown(set), open }) })),
-    rule: async (set, talk) => replyOf(await o.ask({ role: talk.ruler!,
-      system: RULING, task: JSON.stringify({ ...shown(set),
-        turns: turnsOf(talk) }) })),
-=======
-      task: JSON.stringify({ ...shown(set), open })
-        + await knownOf(o, client) })),
-    rule: async (set, talk, client) => replyOf(await o.ask({
-      role: talk.ruler!, system: RULING,
       task: JSON.stringify({ ...shown(set), turns: turnsOf(talk) })
         + await knownOf(o, client) })),
->>>>>>> origin/claude/w-fourth-join
     have: async (who, talk) => receiptOf(await o.ask({ role: who,
       system: HAVE_FORM, task: talk.answer! })),
     store: folderStore(path.join(o.out, "pack")),

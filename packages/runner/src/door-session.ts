@@ -43,13 +43,7 @@ export function doorSession(inner: ModelSession,
       const system = knowledgeSystem(r.system, k);
       const model = marketingModelNow(spec.model ?? r.model);
       end = await leadCache([k.prefix, system], model, (started) =>
-<<<<<<< HEAD
-        barless(guideless(inner), said).run({ ...r, model, system, started,
-||||||| merged common ancestors
-        barless(guideless(inner), said).run({ ...r, system, started,
-=======
-        inner.run({ ...r, system, started,
->>>>>>> origin/claude/w-fourth-join
+        inner.run({ ...r, model, system, started,
           first: knowledgeMessage(r.first, k) }));
       // `images`: the pictures the call carried (fix-seat-sees)
       return { costUsd: end.costMicros / 1e6,
