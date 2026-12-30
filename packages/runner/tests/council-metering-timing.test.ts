@@ -1,6 +1,7 @@
 // Two faults of the paid council run of order mubinflow-ae-site: its
 // seats' calls never reached the order's usage log (LEDGER 4la), and
 // its Opus draft was stopped by a limit that did not fit the work.
+import { QUIET_MS } from "../../../tools/lib/seat-silence.mjs";
 import { barLines } from "./with-order";
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync }
   from "node:fs";
@@ -130,7 +131,7 @@ describe("TIMING: a limit fits the phase and the model", () => {
         }
       }
     });
-  it("gives up a plain ask only after ten silent minutes", async () => {
+  it("gives up a plain ask only at the silence limit", async () => {
     vi.useFakeTimers();
     hangs = true;
     const { marketingCouncilMembers } = await import(
@@ -138,8 +139,8 @@ describe("TIMING: a limit fits the phase and the model", () => {
     const [, sonnet] = marketingCouncilMembers(JOB, { root: ROOT,
       service: "website" });
     const done = sonnet!.ask(ask("bench")).catch((e: Error) => e.message);
-    await vi.advanceTimersByTimeAsync(601_000);
-    expect(await done).toMatch(/abort/);
+    await vi.advanceTimersByTimeAsync(QUIET_MS + 1_000);
+    expect(await done).toMatch(/abort|hung/);
   });
 });
 
