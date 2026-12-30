@@ -87,6 +87,26 @@ describe("support answers by the clock", () => {
     }, 120_000);
 });
 
+describe("the kept approvals by the clock", () => {
+  it("a tick asks for them and records the job, a failure too",
+    async () => {
+      const p = await open();
+      await addClient(p, "demo-bakery");
+      const records = memoryRecords();
+      let asked = 0;
+      const s = createService({ host: pilotHost(p), jobs: fakeJobs().ports,
+        records, kept: async () => { asked += 1;
+          if (asked > 1) throw new Error("store down"); } });
+      await s.tick();
+      expect(await records.get("job-state", "-/kept-approvals"))
+        .toMatchObject({ state: "done" });
+      await s.tick();
+      expect(await records.get("job-state", "-/kept-approvals"))
+        .toMatchObject({ state: "retrying", lastError: "store down" });
+      await p.close();
+    }, 120_000);
+});
+
 describe("the seat's draft", () => {
   it("reads the JSON object out of the answer", () => {
     expect(readDraft('Here: {"en":"Hi","ar":"مرحبا","settled":true}'))

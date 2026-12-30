@@ -4,6 +4,7 @@
 // screen or the sorter does not clear is held, which means every
 // statement in it counts as a claim until a person has looked.
 import type { MarketingIntakeRead as Record } from "@payroll/contract";
+import { marketingNoTry } from "./chat-silence";
 import { marketingSortNotes } from "./intake-sort";
 import type { MarketingIntakeRead } from "./intake-file";
 import type {
@@ -49,8 +50,15 @@ async function oneGoes(
   s: MarketingIntakeSettings, client: string, part: string,
 ): Promise<{ held: boolean; claims: string[] }> {
   if (!s.sorter) return { held: true, claims: [] };
+  // no answer on a paper: the part is held for a person to look, for
+  // no clock reads a kept paper again
   const sorted = await marketingSortNotes({ sorter: s.sorter,
-    screen: s.screen ?? (async () => false) }, client, part);
+    screen: s.screen ?? (async () => false) }, client, part)
+    .catch((e: unknown) => {
+      if (marketingNoTry(e)) return null;
+      throw e;
+    });
+  if (!sorted) return { held: true, claims: [] };
   const claims = sorted.filter((x) => x.kind === "claim")
     .map((x) => x.text);
   // More claims than a part's record holds: the part is held, so every

@@ -4,9 +4,8 @@
 // stored row for the account manager with the order's id. Only the answer
 // goOn buys one more try; stop or settled buys none. A call is counted
 // before it is made, so one a dead process never heard of still counts.
-import {
-  quietDue, quieted, unanswered, type Quiet,
-} from "./search-quiet";
+import { quietDue, quieted, unanswered, type Quiet, refused }
+  from "./search-quiet";
 import { createHash } from "node:crypto";
 import { MARKETING_TALK_ASKS } from "@payroll/contract";
 import {
@@ -197,14 +196,17 @@ async function held(r: AdsRun, place: string): Promise<boolean> {
 }
 
 /** One asking that brought no answer is no try on the work. One row by
- * the third; a row already there is made to say it goes on by itself. */
-async function silence(r: AdsRun, place: string, why: string) {
+ * the third, or `now` for a refused key; a row already there is made to
+ * say it goes on by itself. */
+async function silence(r: AdsRun, place: string, why: string,
+  now = false) {
   const a = askOf(r, place);
   a.quiet = quieted(a.quiet, place, r.at);
   a.n -= 1;
   // a talk that told the team already holds the one row of this silence
-  if (!a.row && await talkStands(r)) return;
-  if (a.row ? a.quiet.tries === 1 : a.quiet.tries >= MARKETING_TALK_ASKS) {
+  if (!a.row && !now && await talkStands(r)) return;
+  if (a.row ? a.quiet.tries === 1
+    : now || a.quiet.tries >= MARKETING_TALK_ASKS) {
     await noAnswer(r, place, why, true);
   }
 }
@@ -234,8 +236,8 @@ export async function asked<T>(r: AdsRun, place: string,
   } catch (x) {
     const a = askOf(r, place);
     delete a.open;
-    if (x instanceof AdsSilent || unanswered(x)) {
-      await silence(r, place, (x as Error).message);
+    if (x instanceof AdsSilent || unanswered(x) || refused(x)) {
+      await silence(r, place, (x as Error).message, refused(x));
     }
     else if (!theirs(x) && !await talkStands(r)) {
       await failed(r, place, String((x as Error).message));
@@ -260,7 +262,8 @@ export async function watched<T>(r: AdsRun, place: "link" | "plan",
       a.n += 1;
       // a row a person settled is no row: the check has just failed
       if (a.row && (await rowOf(r, place))?.closedAt) delete a.row;
-      if (!a.row && a.n >= MARKETING_TALK_ASKS) {
+      // a refused key is the team's at once
+      if (!a.row && (refused(x) || a.n >= MARKETING_TALK_ASKS)) {
         await noAnswer(r, place, String((x as Error).message), true);
       }
     }

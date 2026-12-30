@@ -185,7 +185,7 @@ async function finish(d: DeskDeps, client: string, service: string,
     }
     if (!AGAIN.has(said.code ?? "")) {
       return addLine(settle(t, ids), now, "refused", undefined,
-        said.message);
+        said.message, said.code);
     }
     const refused = said.code === "agent-refused";
     const failed = failedOnce(t.said, ids, refused, now);
