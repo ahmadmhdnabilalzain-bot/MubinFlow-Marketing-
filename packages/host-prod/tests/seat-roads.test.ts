@@ -13,8 +13,16 @@ import {
   runnerIntakeWatch, sdkAsk,
 } from "@payroll/marketing-runner";
 import { claudeSeatDrafter } from "@payroll/marketing-worker-service";
+import { marketingFixture, marketingGateActions }
+  from "@payroll/marketing/marketing";
+import { marketingTalkOpen, marketingTalkUnheard, marketingTalkWakeAt }
+  from "@payroll/engine/marketing";
+import { hostGate } from "../src/gate";
+import { gateTalksStep } from "../src/gate-talks-step";
 import { decideOf, readerOf } from "../src/model-ask";
+import { freshDb, hand, host, START } from "./kit";
 import { SEAT_ROADS } from "./seat-roads-list";
+import { SERVER_UNSET, standInClaude } from "./seat-stand-in";
 
 // the last program of the SDK roads; each package holds its own copy
 const sdk = vi.hoisted(() => {
@@ -38,34 +46,12 @@ const box = mkdtempSync(path.join(tmpdir(), "seat-roads-"));
 const called = path.join(box, "called.log");
 const ORDERS = path.join(box, "orders");
 
-/** `claude` on PATH: notes the call and answers, the bar's points too
- * where the system text lists them. */
-const CLAUDE = `#!/usr/bin/env node
-const fs = require("node:fs");
-const a = process.argv;
-const at = (f) => a[a.indexOf(f) + 1];
-const system = (a.includes("--system-prompt-file")
-  ? fs.readFileSync(at("--system-prompt-file"), "utf8")
-  : at("--system-prompt")) + "\\n" + fs.readFileSync(0, "utf8");
-fs.appendFileSync(${JSON.stringify(called)}, "called\\n");
-const ids = (system.split("### The points, by number\\n")[1] ?? "")
-  .split("\\n\\nAfter your answer")[0].match(/^- [a-z0-9-]+-\\d+:/gm) ?? [];
-const bar = ids.map((l) => l.slice(2) + " met by these words here");
-let out = JSON.stringify({ en: "We will look into it today.",
-  ar: "سننظر في الأمر اليوم.", settled: true });
-if (ids.length) out += "\\n<bar>\\n" + bar.join("\\n") + "\\n</bar>";
-console.log(JSON.stringify({ type: "result", result: out,
-  total_cost_usd: 0.001, usage: {}, session_id: "s",
-  modelUsage: { [at("--model")]: {} } }));
-`;
-
-const SERVER_UNSET = ["MF_USAGE_SERVICE", "MF_ORDER_FILE",
-  "MF_USAGE_ORDER", "MF_USAGE_JOB", "MF_USAGE_STEP", "MF_USAGE_ROLE"];
 const kept = { ...process.env };
 
 beforeAll(() => {
   mkdirSync(path.join(box, "bin"));
-  writeFileSync(path.join(box, "bin", "claude"), CLAUDE);
+  writeFileSync(path.join(box, "bin", "claude"),
+    standInClaude(called));
   chmodSync(path.join(box, "bin", "claude"), 0o755);
   mkdirSync(path.join(ORDERS, "C-0001"), { recursive: true });
   writeFileSync(path.join(ORDERS, "C-0001", "order.json"),
@@ -109,6 +95,9 @@ const session = doorSession({ run: async (r: any) => {
 } } as never, { estimateUsd: 0.1 });
 const cfg = () => ({ root: ROOT, session, limits: { maxTurns: 4,
   maxSeconds: 60, maxCostMicros: 150_000 } });
+
+const POST = "6c0b5c58-0a1d-4c1e-8f3a-222222222222";
+const ACT = "7d0b5c58-0a1d-4c1e-8f3a-333333333333";
 
 /** Each walked road, by its id in the list. */
 const WALKS: Record<string, () => Promise<void>> = {
@@ -166,6 +155,42 @@ const WALKS: Record<string, () => Promise<void>> = {
       service: "paid-social", decision: "click-cap" });
     await decide!({ role: "ppc-specialist", system: "Decide.", task: "a" });
     expect(asked()).toBeGreaterThan(before);
+  },
+  "release gate readers": async () => {
+    const h = await host(await freshDb(), { session: session as never });
+    await h.ports.store.create("walk-client", "post", { id: POST,
+      client: "walk-client", platform: "x", kind: "text", media: [],
+      builtFrom: [{ artifact: "client-brief", version: 1 }],
+      words: "مرحباً بكم", dueAt: START, state: "ready",
+      platformFields: {} } as never);
+    await h.ports.store.create("walk-client", "action", {
+      ...marketingFixture("action"), id: ACT, client: "walk-client",
+      carriesArabic: true, platform: "x",
+      payload: { type: "post", ref: POST, hash: "a".repeat(64) } } as never);
+    const before = ran;
+    await marketingGateActions(h.ports.store, "walk-client", [ACT],
+      hostGate({ session, model: "claude-sonnet-5-6",
+        store: h.ports.store }), START);
+    expect(ran).toBeGreaterThan(before);
+    await h.close();
+  },
+  "release gate talk, taken up": async () => {
+    const before = ran;
+    const clock = hand();
+    const h = await host(await freshDb(), { session: session as never,
+      now: clock });
+    let t = marketingTalkOpen({ id: "talk-quiet", client: "walk-client",
+      n: 1, channel: "reader-panel", opener: "arabic-editor",
+      to: "copywriter", askerTask: "a1", consultTask: "c1",
+      question: "Stiff?" }, START);
+    while (!marketingTalkWakeAt(t)) {
+      t = marketingTalkUnheard(t, "copywriter", START);
+    }
+    await h.ports.store.create("walk-client", "consult", t);
+    clock.add(31 * 60_000);
+    await gateTalksStep(h).run().catch(() => undefined);
+    await h.close();
+    expect(ran).toBeGreaterThan(before);
   },
   "intake file reader": async () => {
     const before = sdk.calls.length;

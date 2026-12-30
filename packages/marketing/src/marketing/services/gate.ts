@@ -12,9 +12,13 @@ const note = (what: string, why: string) =>
   `Left out: ${what}. ${why}. Checked by automated readers, not by a `
   + "person. Tell us what you want said and it will be made again.";
 
-/** Runs the checks this piece's kind calls for. */
+/** Runs the checks this piece's kind calls for, in the client's job. */
 export async function marketingGate(p: GatePiece, g: GatePorts):
   Promise<GateResult> {
+  return g.under ? g.under(p.client, () => judged(p, g)) : judged(p, g);
+}
+
+async function judged(p: GatePiece, g: GatePorts): Promise<GateResult> {
   const arabic = gateHasArabic(p), logo = p.kind === "logo";
   const base = { piece: p.id, records: [], lines: p.lines };
   if (!arabic && !logo) return { ...base, status: "released" };

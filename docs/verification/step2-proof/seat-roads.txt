@@ -16,10 +16,24 @@ intake sorter (runner) | onboarding | INT-intake-<client> | all five
   | none | named at the road
 intake file reader (intake-reader) | onboarding | INT-intake-<client>
   | all five | none | named at the road
+release gate readers and ruler (host-prod gate, gate-talks) | quality
+  reviewer | INT-intake-<client> | all five | none | the host
 ads reader panel (host-prod model-ask) | roster seat | INT-ads-readers
   | paid-social | none | the caller
 ads click cap (host-prod model-ask) | ppc specialist | INT-ads-bids
   | paid-social | none | the caller
+
+WEB APP SERVER (apps/web/tests/seat-roads-web.test.ts)
+presence, recall | onboarding | INT-presence-<client>,
+  INT-recall-<client> | website | none | named at the road
+document sheet, in the intake chat | the sheet's seat | the intake
+  job | the upload's pool, else all five | none | the caller
+scope judge, adjustment chat, scene chat | account manager | the
+  order's job | the job's record, else the sign-up order's | the
+  client's order file | named at the road
+concept chat | account manager | the order's job | website | yes
+  | not walked here
+intake chat agent, reviewer, second consent seat | not walked here
 
 NOT WALKED
 road | job, service, role in production | why
@@ -29,8 +43,6 @@ search, ads copy (askOf) | INT-search-orders, INT-ads-creatives;
   seo-geo, paid-social | the writing loop is held (4ts)
 team decide, read-back (readerOf) | INT-team-<client>,
   INT-read-back-<client>; the order's service | held (4ts)
-release gate session and ruler (host-prod gate, build) | no job named
-  | needs a filed piece on a whole host
 agent runs (host-prod queue, runner) | the task's job | whole host
 mail reader | the mail's job and role | whole host
 comment reader | INT-comments-<order> | whole host
