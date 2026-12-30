@@ -54,7 +54,15 @@ const world = vi.hoisted(() => ({ view: undefined as unknown,
 vi.mock("../src/app/ads-preview/[order]/[plan]/door", () => ({
   adsDoor: async () => ({ view: async () => world.view,
     causes: async () => world.causes }) }));
-vi.mock("../src/server/host", () => ({ kit: async () => ({ connect: {
+// an account connects only for a paid order that names its platform
+// (LEDGER 5dq, 5dw): the client here paid for Google ads
+vi.mock("../src/server/data/mine-money", () => ({ moneyOf: async () => ({
+  ok: true, value: { invoices: [], orders: [
+    { id: "o1", state: "paid", service: "paid-social" }] } }) }));
+vi.mock("../src/server/host", () => ({ kit: async () => ({ ports: {
+  store: { get: async (_c: string, kind: string) => kind === "signup-order"
+    ? { ok: true, record: { briefYes: { at: "2026-12-21T10:00:00.000Z",
+      platforms: ["google"] } } } : { ok: false } } }, connect: {
   why: () => null, unnamed: () => false, gads: { view: async () => ({
     ok: true, unread: now.unread, customer: "1", accounts: [{ id: "1",
       name: "Demo Bakery", currency: "AED" }] }) } } }) }));
