@@ -11,6 +11,7 @@ import { redirect } from "next/navigation";
 import { withoutBase } from "../../../../lib/base-path";
 import { requireClientPerson } from "../../../../server/seat";
 import { adsDoor, type AdsAct } from "./door";
+import { editReason } from "./reason";
 
 const place = (order: string, plan: string) => withoutBase(
   `/ads-preview/${encodeURIComponent(order)}/`
@@ -68,16 +69,6 @@ export async function approveBudget(f: FormData) {
   return act(f, "money", (plan) => ({ kind: "approve-money", plan,
     totalAed: Number(text(f, "total")),
     ...(f.has("shown") ? { shown: text(f, "shown") } : {}) }));
-}
-
-/** Which of our own sentences says why the words were not taken. */
-function editReason(why: string) {
-  if (/claim|never/.test(why)) return "claim";
-  if (/headlines|descriptions|keywords|long|characters/.test(why)) {
-    return "length";
-  }
-  if (/already made/.test(why)) return "made";
-  return /could not be checked/.test(why) ? "busy" : "other";
 }
 
 const lines = (f: FormData, k: string) => text(f, k).split(/\r?\n/)

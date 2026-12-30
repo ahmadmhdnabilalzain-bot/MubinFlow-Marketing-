@@ -1399,6 +1399,10 @@
     "Your answer time has changed. Nothing waiting for you is ",
     "approved before {by}."
    ],
+   "lines.reminder-late": [
+    "A reminder: something is still waiting for your answer. With no ",
+    "answer it is approved on {by}."
+   ],
    "lines.window-changed-wait": [
     "Your answer time has changed. Nothing waiting for you is ",
     "approved without your answer."

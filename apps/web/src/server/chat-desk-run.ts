@@ -5,6 +5,7 @@ import {
   addLine, edit, LEASE_MS, nextTryAt, pending, talkKey, PARK_AFTER,
   type Msg, type Step, type Talk,
 } from "./chat-desk-state";
+import { quiets, silent, silentCode } from "./chat-desk-quiet";
 import { untilFree } from "../../../../tools/lib/file-lock.mjs";
 import { inTurn } from "../../../../tools/lib/turn-stop.mjs";
 import type {
@@ -123,7 +124,7 @@ async function perform(d: DeskDeps, client: string, service: string,
 }
 
 const settle = (t: Talk, ids: Set<string>): Talk => ({ ...t, fails: 0,
-  since: undefined, nextTry: 0, lease: null, run: null,
+  since: undefined, quiet: undefined, nextTry: 0, lease: null, run: null,
   // the notice about a message still put aside stays
   cleared: pending(t).some((m) => m.parked && !ids.has(m.id))
     ? t.cleared : t.lines.length,
@@ -176,6 +177,11 @@ async function finish(d: DeskDeps, client: string, service: string,
       const next = settle(t, ids);
       return { ...next, said: next.said.map((m) => mine.some((x) =>
         x.id === m.id) && !ids.has(m.id) ? { ...m, unanswered: true } : m) };
+    }
+    // no try: nothing is counted, and the chat files its own row
+    if (silent(said.code)) {
+      return quiets(t, ids, now, after.at(-1)?.from === "agent",
+        d.engine.oneByOne?.());
     }
     if (!AGAIN.has(said.code ?? "")) {
       return addLine(settle(t, ids), now, "refused", undefined,
@@ -278,7 +284,8 @@ function attempt(d: DeskDeps, client: string, service: string,
     // a lock left by a killed server is waited out: no try is counted
     untilFree(async () => live ? perform(d, client, service, mine, step,
       () => live, turn) : { ok: false, code: "hung" })).catch(
-    (e: unknown): DeskSaid => ({ ok: false, code: "thrown",
+    (e: unknown): DeskSaid => ({ ok: false,
+      code: silentCode(e) ?? "thrown",
       message: e instanceof Error ? e.message : String(e) }));
   return Promise.race([done, stopped]);
 }

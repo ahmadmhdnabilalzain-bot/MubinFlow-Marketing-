@@ -8,6 +8,7 @@
 // approved, and no unchecked client text reaches a prompt. A video is
 // made only from its approved
 // script, never before. Statics and carousels have no script step.
+import { reminded } from "./silence-nudge";
 import { later } from "./answer-window";
 import { promised } from "./social-promise";
 import { plainProblems } from "./client-messages";
@@ -158,6 +159,7 @@ export async function takeScriptComment(c: Ctx,
   }
   if (r.ok) {
     s.text = r.script; s.edits += 1; delete s.returned;
+    s.worded = c.at;
     p.request = a.text;
     await tellScript(c, p);
   } else await returnEdit(c, p, a.id, r.reasons);
@@ -177,17 +179,25 @@ export async function takeScriptAct(c: Ctx, a: ClientAct) {
     await tell(c, `${p.id}/script-settled/${a.id}`, "stage",
       socialLine("script-settled", slots(p)));
   } else if (a.kind === "script-approve") {
+    // a yes given before these words were shown is no yes to them
+    if (s.worded && a.at < s.worded) return true;
     await checkOver(c, p);
     approve(c, p, "client");
     await tell(c, `${p.id}/script-approved`, "stage",
       socialLine("script-approved", slots(p)));
   } else if (a.kind === "script-edit") {
+    const waited = s.quiet !== undefined;
     const r = await checked(c, p, a.text);
     if (r === null) {
       await save(c);
       return false;
     }
-    if (r.ok) {
+    if (r.ok && waited) {
+      // words that waited are shown again before anything is made
+      s.text = r.script; s.edits += 1; delete s.returned;
+      s.worded = c.at;
+      await tellScript(c, p);
+    } else if (r.ok) {
       s.text = r.script; s.edits += 1; approve(c, p, "edited");
       await tell(c, `${p.id}/script-approved`, "stage",
         socialLine("script-approved", slots(p)));
@@ -243,7 +253,11 @@ export async function watchScripts(c: Ctx) {
   let approved = 0;
   for (const p of open(c).filter((x) => !x.scripting!.quiet)) {
     const end = await closesAt(c, p);
-    if (end === null || Date.parse(c.at) < Date.parse(end)) continue;
+    // the reminder goes in the last day, and silence waits for it
+    if (end === null || !await reminded(c.e, c.client, { now: c.at,
+      base: `social/${c.order}/${p.id}/script/${p.scripting!.edits}`,
+      scope: `social/${c.order}`, end: Date.parse(end) })
+      || Date.parse(c.at) < Date.parse(end)) continue;
     approve(c, p, "silence");
     approved += 1;
   }

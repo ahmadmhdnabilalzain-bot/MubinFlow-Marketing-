@@ -7,6 +7,7 @@ import {
   type MarketingCouncilRepair,
   type MarketingCouncilSeat,
 } from "@payroll/contract";
+import { noTry } from "../../../../../tools/lib/seat-silence.mjs";
 import { seenBy } from "./council-arabic";
 import {
   applyFieldAnswers, FIELD_ROUNDS, FIELD_TRIES, fieldIssues, fieldPrompt,
@@ -142,6 +143,8 @@ async function answered<T>(r: CouncilRun, member: MarketingCouncilMember,
     return a;
   };
   const a = await ask(text).catch((e: unknown) => {
+    // a silence, a hold or a refused key is no failure of the member
+    if (noTry(e)) throw e;
     // the door's refusal of a draft (a rule breach) is asked once more
     // with the exact sentence, before it counts as a member failure
     if (breached(e) && r.repair && !r.ctl.signal.aborted) {
@@ -222,6 +225,7 @@ async function refusedOnce(r: CouncilRun, member: MarketingCouncilMember,
       r.repairs.push({ ...note, fixed: true });
       return b;
     } catch (e) {
+      if (noTry(e)) throw e;
       err = e;
       if (!breached(e)) break;
     }
@@ -280,7 +284,7 @@ async function replaced<T>(r: CouncilRun, member: MarketingCouncilMember,
     r.repairs.push({ ...note, fixed: true });
     return { member: fresh, value };
   } catch (e) {
-    if (e instanceof Hold) throw e;
+    if (e instanceof Hold || noTry(e)) throw e;
     r.repairs.push({ ...note, fixed: false });
     return null;
   }
@@ -295,7 +299,7 @@ export async function each<T>(r: CouncilRun, phase: MarketingCouncilPhase,
   only?: string | readonly string[]):
   Promise<{ member: MarketingCouncilMember; value: T }[]> {
   const t0 = r.now();
-  const out = await Promise.all(r.members.filter((m) =>
+  const all = await Promise.allSettled(r.members.filter((m) =>
     r.seats.get(m.id)?.failures.length === 0
     && (only === undefined
       || [only].flat().includes(m.id))).map(async (member) => {
@@ -304,7 +308,7 @@ export async function each<T>(r: CouncilRun, phase: MarketingCouncilPhase,
       return { member, value: await answered(r, member, phase, system,
         prompt(member), read) };
     } catch (e) {
-      if (e instanceof Hold) throw e;
+      if (e instanceof Hold || noTry(e)) throw e;
       const why = e instanceof Error ? e.message : "no answer";
       const fresh = await replaced(r, member, phase, why, system, prompt,
         read);
@@ -317,5 +321,10 @@ export async function each<T>(r: CouncilRun, phase: MarketingCouncilPhase,
     }
   }));
   r.phaseMs[phase] += r.now() - t0;
+  // thrown only now, so that the other members' answers are in
+  const out = all.map((x) => {
+    if (x.status === "rejected") throw x.reason;
+    return x.value;
+  });
   return out.filter((x) => x !== null);
 }

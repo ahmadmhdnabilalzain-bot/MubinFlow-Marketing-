@@ -9,7 +9,7 @@ import {
 import { marketingOk, marketingRefuse } from "../ports";
 import { marketingKeyedId } from "./common";
 import { refusal } from "./toolhost-refusal";
-import { makeTasks, roundTask } from "./meeting-state";
+import { makeTasks, roundOfTask, roundTask } from "./meeting-state";
 import { MEETING_STEPS } from "./meeting-text";
 import { marketingFiling,
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
@@ -124,7 +124,9 @@ function checkSpeaker(env: MarketingToolEnv, m: MarketingMeeting) {
     return marketingRefuse("not-your-document", "you are not an attendee");
   }
   if (step === MEETING_STEPS[1]) return 1;
-  if (step === MEETING_STEPS[2] && m.rounds > 1) return m.rounds;
+  if (step === MEETING_STEPS[2] && m.rounds > 1) {
+    return roundOfTask(m, env.run.task.id, env.run.agent);
+  }
   return marketingRefuse("not-your-task", "this is not your task for "
     + "a round of the meeting");
 }
@@ -146,7 +148,8 @@ export async function marketingToolMeetingRead(env: MarketingToolEnv,
   if (!got.ok) return marketingToolNo("no-such-document", "no such meeting");
   const m = got.record;
   const upto = step === MEETING_STEPS[1] ? 0
-    : step === MEETING_STEPS[2] ? m.rounds - 1 : m.rounds;
+    : step === MEETING_STEPS[2]
+      ? roundOfTask(m, run.task.id, run.agent) - 1 : m.rounds;
   return marketingOk({ output: { asData: true, notice: NOTICE,
     kind: m.kind, chair: m.chair, attendees: m.attendees,
     agenda: m.agenda, refs: m.refs, rounds: m.rounds, state: m.state,
