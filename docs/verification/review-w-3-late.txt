@@ -22,3 +22,10 @@ guide host: {"is":"named","name":"cpanel","known":true,"first":["cpanel"]}
 first section: cpanel
 guide/website-guide-en.pdf: 64187 bytes, %PDF-1.7
 guide/website-guide-ar.pdf: 248361 bytes, %PDF-1.7
+
+Live run 3: a file order, its real product store and signoff, no model
+before the signature, no job: refused, no yes to its brief is on file
+before the signature, job named: refused, no yes to its brief is on file
+signoff ok: true; briefYes version 1
+after the signature, no job: kept
+after the signature, job named: kept
