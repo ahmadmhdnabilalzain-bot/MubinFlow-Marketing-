@@ -115,7 +115,6 @@ test('a source its maker owns to be wrong stays refused likewise',
     assert.match((await later(ctx)).hold, /agrees it is wrong/);
   });
 
-<<<<<<< HEAD
 test('the row goes once the document is handed in', async () => {
   const ctx = context(async () => FINE);
   ctx.order.approvals = [{ kind: 'held', matter: 'used/website-brief' },
@@ -128,13 +127,7 @@ test('the row goes once the document is handed in', async () => {
 test('a long source reaches the seat whole; a very long one in numbered '
   + 'parts, nothing left out', async () => {
   const long = `${'x'.repeat(90_000)}END-OF-SOURCE`;
-||||||| merged common ancestors
-test('a source cut short says so in the task', async () => {
-=======
-test('a long source is shown to the colleague whole', async () => {
->>>>>>> origin/claude/w-fourth-join
   let task = '';
-<<<<<<< HEAD
   await run(context(async (s) => { task = s.task; return FINE; }), long);
   assert.ok(task.includes(long));
   assert.doesNotMatch(task, /cut here|\[part /);
@@ -144,16 +137,6 @@ test('a long source is shown to the colleague whole', async () => {
   assert.match(task, /\[part 2 of 2\]/);
   const whole = task.replace(/\n?\[part \d of \d\]\n/g, '');
   assert.ok(whole.includes(longer));
-||||||| merged common ancestors
-  await run(context(async (s) => { task = s.task; return FINE; }),
-    'x'.repeat(9000));
-  assert.match(task, /cut here/);
-=======
-  await run(context(async (s) => { task = s.task; return FINE; }),
-    'x'.repeat(9000));
-  assert.ok(task.includes('x'.repeat(9000)));
-  assert.doesNotMatch(task, /cut here/);
->>>>>>> origin/claude/w-fourth-join
 });
 
 test('a fault in its own document stops the hand-in', async () => {

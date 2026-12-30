@@ -112,16 +112,8 @@ test('the graph has the split, loops and approvals of 4lx', () => {
   const ids = g.nodes.map((n) => n.id);
   for (const id of ['site', 'logo', 'enough', 'premium', 'changes',
     'council', 'pay', 'hosting', 'live', 'open', 'brand', 'gather',
-<<<<<<< HEAD
     'host-check',
-    'host-ok', 'distinct', 'floorg', 'floor1',
-||||||| merged common ancestors
-    'host-check', 'host-guide',
-    'host-ok', 'distinct', 'guide-have', 'guide-build', 'floorg', 'floor1',
-=======
-    'host-check', 'host-guide',
-    'host-ok', 'distinct', 'guide-have', 'guide-build', 'floor1',
->>>>>>> origin/claude/w-fourth-join
+    'host-ok', 'distinct', 'floor1',
     'floor2', 'free', 'corder']) {
     assert.ok(ids.includes(id), id);
   }
