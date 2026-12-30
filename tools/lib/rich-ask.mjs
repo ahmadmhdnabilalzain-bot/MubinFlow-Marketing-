@@ -1,6 +1,7 @@
 // The design step's choice of one of three (LEDGER 5bb): the writer seat
 // answers in JSON, and a choice that does not stand is refused at the
 // step.
+import { aloneOf } from './strict-answer.mjs';
 import { richProblems, KINDS } from './rich-media-record.mjs';
 import { conceptText } from './preview-prompt.mjs';
 import { heldAnswer, received } from './talk-seat.mjs';
@@ -54,12 +55,7 @@ export async function askRich(concept, ask, chosen, kinds = KINDS,
 }
 
 function judged(said, chosen, kinds) {
-  const json = /\{[\s\S]*\}/.exec(said.text ?? '')?.[0];
-  let richMedia = null;
-  try { richMedia = json ? JSON.parse(json) : null; } catch (e) {
-    return { refusal: `website-design: the choice is not JSON (${e
-      .message})` };
-  }
+  const richMedia = aloneOf(said.text ?? '');
   const bad = richProblems(richMedia);
   for (const r of bad.length ? [] : richMedia.routes) {
     if (!kinds.includes(r.kind)) {

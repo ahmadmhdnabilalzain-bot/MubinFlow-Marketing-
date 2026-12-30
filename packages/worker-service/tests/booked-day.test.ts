@@ -78,6 +78,33 @@ describe("by the month, an animated post that will not render", () => {
   });
 });
 
+describe("a video whose seat gives no answer", () => {
+  it.each(["noAnswer", "held", "account"])("is made when the seat is"
+    + " back, no person asked: %s", async (mark) => {
+    // a silence is no failed make: five of them hold nothing for good
+    let asks = 0;
+    const t = await booked(false, 0, { setup: (s) => {
+      const set = [1, 2, 3].map((i) => ({ ...piece(`p${i}`), ...(i === 2
+        ? { kind: "reel", form: "motion", script: { en: "a", ar: "ب" } }
+        : {}) }) as SocialPiece);
+      s.facts.perPeriod = { static: 2, motion: 1 };
+      s.ports.makePlan = async () => ({ ok: true, pieces: set });
+      s.ports.makeVideo = async () => {
+        asks += 1;
+        if (asks <= 5) {
+          throw Object.assign(new Error("did not answer"), { [mark]: true });
+        }
+        return { ...set[1]!, files: ["p2.mp4"],
+          film: { file: "p2.mp4", frames: 90 } };
+      };
+    } });
+    expect(asks).toBe(6);
+    const p2 = t.pieces.find((p: PieceState) => p.id === "p2");
+    expect([p2.status, p2.talkHeld ?? []]).toEqual(["approved", []]);
+    expect(t.sched!.reported?.sort()).toEqual(["p1", "p2", "p3"]);
+  });
+});
+
 describe("by the month, a first day before the making deadline", () => {
   it("the wait ends in time: the earliest goes out on its own day",
     async () => {

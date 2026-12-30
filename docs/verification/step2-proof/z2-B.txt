@@ -1,0 +1,54 @@
+Proof share B, 30 December 2026. Version 0ba5f9887d, stand-ins only.
+Before every run: ANTHROPIC_BASE_URL=http://127.0.0.1:9
+NO_PROXY=127.0.0.1,localhost. No model or paid call. No program code
+committed; rigs were run in throwaway trees.
+
+1. Forty days (tools/forty-day of f421deaf6b)
+   bash rig.sh <tree> <tag>, each with MONTH=1; all rc=0
+   alone            3 posted, 3 approved, delivered=1        45 s
+   SILENTAFTER=1    1 posted, 2 video-late, delivered=0      45 s
+   HELD=1           2 posted, 1 held, buys=6                105 s
+   FILMDAY=10 FILMNO=1   3 posted, delivered=1               42 s
+   CHANGEP2=1       3 posted, delivered=1                    33 s
+
+2. Silent seat to the end
+   search: CLOSES=nobody,goon,page HOWS=unreachable,hung,empty,late
+   FINE=1 RESTART=2 node tools/lead/proof/silent-search.mjs <out> 30 5
+   (rig of w-silent-rig): 36 cases, 0 failed
+   social: node tools/lead/proof/silent.mjs <cases>
+   (rig of w-silent-social-rig): 90 cases, 56 pass, 34 fail;
+   findings and causes sent to the lead
+   ads: vitest ads-silent, ads-maker-silent, ads-bid-silent 18/18;
+   host-prod ads-silent-runner, ads-maker-silent 8/8
+
+3. Ad writer silent right after a go-on
+   throwaway vitest rig on the ads order: 8 cases, 8 pass
+
+4. Silent days, restart, two servers, clocks
+   ads, silent maker 10 and 30 days, five clock setups: 10/10 pass
+   social, 11 seats, nobody acting:
+     10 silent days   11 cases, 10 pass
+     30 silent days   11 cases, 10 pass
+     clock +20 days   11 cases, 11 pass
+     clock -20 days   11 cases, 10 pass
+     findings sent to the lead
+   restart and two servers: node tools/lead/prove.mjs 0ba5f9887d
+   --jobs 1 --only proof-real-server: PASS, 32 cases, 616 s
+   (proof-tools.patch from the lead's branch; prove tests 19/19)
+
+Reruns on version 4a1a7b41fc (same commands, same stand-ins)
+   social, the same 90 cases: 68 pass, 22 fail (was 56 / 34)
+   search, the same 36 cases: 36 pass, 0 fail
+   clock -20 days (part 4, on 0ba5f9887d): the order comes back by
+   itself when the clock catches up
+   search on silent days, part 4, one seat per run, nobody acting,
+   two restarts (silent-search.sh, DARK/DAYS/JUMP):
+     10/45/0, 30/60/0, 5/60/+20, 5/60/-20, three seats and a clean
+     run each: 16 runs, all delivered
+     30 silent days: the monthly report falls after day 60; rerun of
+     the two affected seats with DAYS=75: report made
+   correction: marketing-analyst is first asked on day 33, so no run
+   above (the 36 cases included) had it silent. Rerun with the
+   silence over day 33: DARK=43 DAYS=75 HOW=unreachable,late,hung,
+   empty and DARK=63 DAYS=95 unreachable: 5 runs, report made the
+   day after the seat answers again

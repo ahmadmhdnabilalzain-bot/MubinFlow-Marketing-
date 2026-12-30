@@ -850,6 +850,12 @@
    "id": "5em",
    "order": "5em",
    "old": "finished sub-sessions",
-   "nothing": "an order of work: archive them, open what is needed"}
+   "nothing": "an order of work: archive them, open what is needed"},
+  {
+   "id": "5en",
+   "order": "5en",
+   "old": "the handover renewed every half hour",
+   "held": ["tools/check-handover-fresh.test.mjs"]
+  }
  ]
 }

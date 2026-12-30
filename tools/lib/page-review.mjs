@@ -224,6 +224,7 @@ async function reviewed(ctx, order) {
   if (seen.outcome === 'pass' && !pageOwed(readOrder(ctx.file))) {
     return { ok: true };
   }
-  return { ok: false, returns: [...(ruling ? [`ruling: ${ruling}`] : []),
-    ...list(seen.returns)] };
+  return { ok: false, ...(ruling && { ruled: true }),
+    returns: [...(ruling ? [`ruling: ${ruling}`] : []),
+      ...list(seen.returns)] };
 }

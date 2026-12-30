@@ -8,7 +8,7 @@ import type {
 } from "@payroll/marketing/marketing";
 import { marketingStoreTalks } from "@payroll/marketing/marketing";
 import { panelRuler } from "@payroll/marketing-reader-panel";
-import type { ModelSession } from "@payroll/marketing-runner";
+import { asIntake, type ModelSession } from "@payroll/marketing-runner";
 
 const ID = /^[A-Za-z0-9_.:-]+$/;
 
@@ -45,11 +45,16 @@ NonNullable<MarketingGateConfig["pieceOf"]> {
   };
 }
 
+/** The gate's seats read in the client's own intake job. */
+export const gateSeat = <T>(client: string, work: () => T): T =>
+  asIntake({ client, step: "release-gate", role: "quality-reviewer" },
+    work);
+
 /** The gate config of a host: its session, its model, its finder. */
 export function hostGate(o: { session: ModelSession; model: string;
   store: MarketingStore; now?: () => Date }): MarketingGateConfig {
   return { ports: { session: o.session, model: o.model,
-    ruler: panelRuler(o.session, o.model),
+    ruler: panelRuler(o.session, o.model), under: gateSeat,
     ...(o.now ? { now: o.now } : {}) },
   talksOf: (client, of) => marketingStoreTalks(o.store, client, of, o.now),
   pieceOf: pieceFinder(o.store) };

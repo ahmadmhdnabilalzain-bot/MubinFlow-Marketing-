@@ -1,7 +1,7 @@
 // The words of a chat reply's seats: what the maker is told and answers
 // with, and the owner-terms gate on what is said.
 import { clientTextFaults } from "./owner-terms-gate.mjs";
-import { jsonOf } from "./gen-loop-record.mjs";
+import { madeJson } from "./gen-loop-record.mjs";
 
 export const carried = (segs) => segs
   .map((s) => `## segment ${s.id}\n${s.text}`).join("\n\n");
@@ -12,7 +12,7 @@ export const NOTE = "\n\nAdjust your reply as told, say it again whole "
 export const OUT = /```outcomes\s*([\s\S]*?)```/;
 /** The outcomes of a reply; [] when the block cannot be read. */
 export const outcomesOf = (block) => {
-  try { return [].concat(jsonOf(block, "the outcomes").outcomes ?? []); }
+  try { return [].concat(madeJson(block, "the outcomes").outcomes ?? []); }
   catch { return []; }
 };
 

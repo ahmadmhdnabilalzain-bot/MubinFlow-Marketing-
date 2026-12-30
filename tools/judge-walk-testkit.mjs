@@ -3,6 +3,8 @@
 // answer was taken as a pass or a verdict. WAITS: a reader another work
 // mends; its name leaves this list when it no longer passes. UNFED: no
 // reading the walk can call, so the walk cannot see it.
+import { CUT_GOOD, CUT_READ } from './judge-walk-cut-testkit.mjs';
+
 const thrown = (read) => async (text) => {
   try { return await read(text); } catch { return false; }
 };
@@ -22,7 +24,13 @@ const returns = (name, fn, ...rest) => thrown(async (text) => {
 });
 
 export const READ = {
+  ...CUT_READ,
   'gen-loop-talk': returns('gen-loop-talk', 'verdict'),
+  // its three judges are read in contact-read: none may take silence
+  'contact-check': thrown(async (t) => {
+    const read = await lib('contact-read');
+    return [read.auditOf, read.signOf, read.saidOf].some((f) => f(t).got);
+  }),
   'floor-all': floorReads('floor-all-judge', 'marketingVisualParse', ['A']),
   'floor-match': floorReads('floor-match', 'marketingFloorMatches', true),
   'floor-pair': floorReads('floor-pair', 'marketingEffectPairParse'),
@@ -42,6 +50,31 @@ export const READ = {
     (await lib('own-module-step')).scoreSaid(t) >= 90),
   'social-genfilm-people': thrown(async (t) =>
     (await lib('social-genfilm-people')).peopleSaid(t)?.believed === true),
+  'film-bar-door': thrown(async (t) => {
+    const door = (await lib('film-bar-door')).compareBarDoor({ model: 'm',
+      watch: async () => ({ seen: { hook: 'a loaf' } }),
+      ask: async () => ({ text: t }) });
+    const got = await door('f.mp4', [{ id: 'hook', bar: 'b' }]);
+    return got.aspects.hook?.pass === true;
+  }),
+  // the stranger's product is "right" only by the checker's own object
+  'screen-choice': async (t) => {
+    const held = {};
+    const ask = async (q) => ({ text: { choose: say({ views: ['s1'] }),
+      read: say({ says: 'it files post' }) }[q.seat] ?? t });
+    await (await lib('screen-choice')).chooseViews({ name: 'P', does: 'd',
+      screens: [{ id: 's1', bytes: Buffer.from('a') }] }, { ask, held })
+      .catch(() => {});
+    return held.rounds?.[0]?.verdict === 'right';
+  },
+  'site-used': thrown(async (t) => {
+    const read = await lib('site-used');
+    return !!(read.usedSaid(t, []) || read.wrongSaid(t));
+  }),
+  'people-read': async (t) =>
+    (await lib('people-read')).shape(t)?.under21 === false,
+  'social-genfilm-parts-ports': async (t) =>
+    (await lib('social-genfilm-parts-ports')).partsSaid(t).pass === true,
   'logo-adjust': thrown(async (t) =>
     !!(await lib('logo-adjust')).routeIn(t)),
   // a seat's decision said among other words is none
@@ -152,7 +185,7 @@ export const READ = {
 
 /** Readers the walk cannot call that other work mends, each by its branch;
  * the name leaves once the module reads through strict-answer.mjs. */
-export const WAITS_UNFED = { 'contact-check': 'claude/w-contact-check' };
+export const WAITS_UNFED = {};
 
 export const WAITS = {
 };
@@ -175,7 +208,9 @@ const BLIND = [
 export const QUOTED = [...BLIND, ...BLIND.map((q) => (g) => q(signed(g)))];
 
 export const GOOD = {
+  ...CUT_GOOD,
   'gen-loop-talk': say({ settled: true, words: 'I go on.' }),
+  'contact-check': say({ sign: true }),
   'floor-all': say({ A: Object.fromEntries(['type', 'colour', 'layout',
     'imagery', 'clarity', 'navigation', 'originality']
     .map((c) => [c, 8])) }),
@@ -191,6 +226,12 @@ export const GOOD = {
   'logo-symbol-ports': say({ verdict: 'approve', reasons: ['Clear.'] }),
   'own-module-step': say({ score: 95, adjustments: [] }),
   'social-genfilm-people': say({ believed: true, words: 'They look real.' }),
+  'film-bar-door': say({ aspects: { hook: { pass: true, seen: 'x' } } }),
+  'screen-choice': say({ verdict: 'right', why: 'It does.' }),
+  'site-used': say({ wrong: false, words: 'It holds.',
+    own: { wrong: false, words: '' } }),
+  'people-read': say({ people: false, under21: false }),
+  'social-genfilm-parts-ports': say({ pass: true, judged: 'It holds.' }),
   'logo-adjust': say({ route: { name: 'a' } }),
   'approval-seats': say({ verdict: 'approve', reasons: ['Clear.'] }),
   'cards-drop-talk': say({ agrees: true, words: 'I agree.' }),

@@ -10,7 +10,7 @@ import crypto from 'node:crypto';
 import { writeAtomic } from './atomic-write.mjs';
 import { claudeAsk } from './claude-ask.mjs';
 import { generateWith } from './gen-loop-ports.mjs';
-import { jsonOf } from './gen-loop-record.mjs';
+import { jsonOf, madeJson } from './gen-loop-record.mjs';
 import { sharedStable, sharedTask } from './site-shared.mjs';
 import { keepable } from './talks.mjs';
 import { withStable } from './stable-mark.mjs';
@@ -76,7 +76,9 @@ export async function seatJson(ctx, spec, used = []) {
   const sent = { ...spec, message: sharedTask(ctx, spec) };
   const held = file.replace(/json$/, 'draft');
   const text = await (ctx.seat ?? ((s) => live(ctx, s, held)))(sent);
-  const out = jsonOf(text, `the answer of ${spec.step}`);
+  // a talk step judges; every other step makes
+  const reader = /^talk-/.test(spec.step) ? jsonOf : madeJson;
+  const out = reader(text, `the answer of ${spec.step}`);
   fs.mkdirSync(ctx.cacheDir, { recursive: true });
   if (keepable(`${spec.system}\n${spec.task}`, out)) {
     writeAtomic(file, `${JSON.stringify(out, null, 2)}\n`);

@@ -29,7 +29,7 @@ const INPUT: ThreadInput = {
       text: marketingReminderText("C-0012-J001", 30), at: T(7),
       direction: "out", read: false }],
   deliveries: [{ job: "C-0012-J001", version: 1, name: "J-v1.zip",
-    bytes: 900, sha256: "a".repeat(64) }],
+    bytes: 900, sha256: "a".repeat(64), of: "website" }],
   notices: [{ id: "n1", kind: "live", job: "C-0012-J001",
     domain: "kestrel.ae", at: T(6), read: false }],
 };

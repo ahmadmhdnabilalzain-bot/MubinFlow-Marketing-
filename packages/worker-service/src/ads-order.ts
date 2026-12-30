@@ -4,6 +4,7 @@
 // the client to approve the money, and only then starts. Silence may
 // approve wording (after a reminder), never money. Each tick takes the
 // order as far as it goes; every outside door is a port (`ads-ports`).
+import { unanswered } from "./search-quiet";
 import { delayMatter, delayed, delayPassed } from "./delay-lines";
 import { recordStops } from "./stops";
 import { deliveryHold } from "./talk-hold";
@@ -244,7 +245,15 @@ const theirs = (x: unknown) => x instanceof StrangerAccount
 
 async function failed(r: AdsRun, x: unknown,
   running: boolean): Promise<JobRan> {
-  const { s } = r, n = (s.failures[s.step] ?? 0) + 1;
+  const { s } = r;
+  // silence is no try on the step: nothing is counted, nothing gives up
+  if (unanswered(x)) {
+    s.held[s.step] = [String((x as Error).message)];
+    await r.e.records.put(COLL, `${r.client}/${r.order}`, s);
+    return { job: `ads-order:${r.order}`, slot: s.step, state: "retrying",
+      why: s.held[s.step]![0]! };
+  }
+  const n = (s.failures[s.step] ?? 0) + 1;
   // a stranger's account is told at the first refusal: waiting for the
   // third would leave the client without the one thing they can do
   if (x instanceof StrangerAccount) {

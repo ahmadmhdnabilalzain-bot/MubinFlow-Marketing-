@@ -2,6 +2,7 @@
 // designed (LEDGER 4zh): three truly different ideas in plain words,
 // each with one line on why it would catch their buyer, and the one we
 // would pick. The client taps one or says what they would rather.
+import { madeOf } from './strict-answer.mjs';
 import { sentBack } from './talk-state.mjs';
 import { keptRefused, whyRefused } from './lift-gate.mjs';
 import { gateClientText } from './owner-terms-gate.mjs';
@@ -34,7 +35,7 @@ export function tooAlike(a, b) {
 }
 
 export function parseDirections(text) {
-  const doc = JSON.parse(String(text).match(/\{[\s\S]*\}/)[0]);
+  const doc = madeOf(String(text));
   const options = (doc.options ?? []).map((o) => ({
     say: short(o?.say, 180), why: short(o?.why, 180) }));
   if (options.length !== 3 || options.some((o) => !o.say || !o.why)) {

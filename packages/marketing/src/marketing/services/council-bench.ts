@@ -7,7 +7,7 @@ import type {
 } from "@payroll/contract";
 import { marketingSpoken } from "@payroll/contract";
 import { z } from "zod";
-import { jsonOf } from "./council-prompts";
+import { aloneOf } from "../../../../../tools/lib/strict-answer.mjs";
 
 /** The owner's numbered items, as plain lines. Fewer than five is an
  * error: the reference is not the owner's five. */
@@ -55,7 +55,7 @@ export const BENCH_SYSTEM = SYSTEM;
 /** A member's verdict, mapped back to the sets: which one it chose. */
 export function readVerdict(text: string, flip: boolean):
   { verdict: "council" | "reference" | "tie"; why: string } {
-  const v = Verdict.parse(jsonOf(text));
+  const v = Verdict.parse(aloneOf(text));
   if (!marketingSpoken(v.why)) {
     throw new Error("the member gave no words for its verdict");
   }

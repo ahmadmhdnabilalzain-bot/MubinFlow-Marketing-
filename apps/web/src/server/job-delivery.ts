@@ -200,7 +200,7 @@ export async function askChange(k: HostKit, seat: Seat, client: string,
   job: string, f: FormData) {
   // the words are kept before anything is decided about them (4zh)
   await keepWords(client, job, text(f, "request").trim());
-  return withinScope(job, text(f, "request"), async (words) =>
+  return withinScope(client, job, text(f, "request"), async (words) =>
     await guardChange(k, seat, client, job, words)
       ?? marketingAdjustmentAsked(envOf(k), client, job, byClient(seat),
         words));
