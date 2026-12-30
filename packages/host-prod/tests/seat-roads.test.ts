@@ -21,10 +21,12 @@ import { marketingTalkOpen, marketingTalkUnheard, marketingTalkWakeAt }
 import { hostServices } from "../src";
 import { commentsOf } from "../src/comment-wiring";
 import { hostGate } from "../src/gate";
+import { hostTeamSeat } from "../src/team-decide-step";
 import { gateTalksStep } from "../src/gate-talks-step";
-import { decideOf, readerOf } from "../src/model-ask";
+import { askOf, decideOf, readerOf } from "../src/model-ask";
+import { hostReadBack } from "../src/read-back-wiring";
 import { freshDb, hand, host, START } from "./kit";
-import { ensureJobFolder } from "../src/job-usage";
+import { ensureJobFolder, inOrderFile } from "../src/job-usage";
 import { paidOrder } from "./seat-order";
 import { SEAT_ROADS } from "./seat-roads-list";
 import { SERVER_UNSET, standInClaude } from "./seat-stand-in";
@@ -45,6 +47,13 @@ vi.mock("../../runner/node_modules/@anthropic-ai/claude-agent-sdk/sdk.mjs",
 vi.mock(
   "../../intake-reader/node_modules/@anthropic-ai/claude-agent-sdk/sdk.mjs",
   () => sdk.module());
+
+const lifted = vi.hoisted(() => ({ now: false }));
+vi.mock("../../../tools/lib/gen-loop-config.mjs", async (original) => {
+  const real = await original<{ loopConfig: () => object }>();
+  return { ...real, loopConfig: (...a: []) => ({ ...real.loopConfig(...a),
+    ...(lifted.now ? { reviewHold: { held: false } } : {}) }) };
+});
 
 const ROOT = path.resolve(import.meta.dirname, "../../..");
 const box = mkdtempSync(path.join(tmpdir(), "seat-roads-"));
@@ -81,6 +90,14 @@ function signBrief(order: string) {
       signOff: { by: "operations-manager", date: "2026-12-01" },
       clientApproval: { name: "Noor", date: "2026-12-01" } },
     body: {} }));
+}
+
+async function written(o: Parameters<typeof askOf>[1]) {
+  const before = asked();
+  const ask = await askOf(process.env, o);
+  await ask!({ role: "copywriter", system: "Write.", task: "A line." })
+    .catch(() => undefined);
+  expect(asked()).toBeGreaterThan(before);
 }
 
 const asked = () => existsSync(called)
@@ -291,6 +308,39 @@ const WALKS: Record<string, () => Promise<void>> = {
     await comments!.readAll("walk-client");
     expect(asked()).toBeGreaterThan(before);
     await h.close();
+  },
+  // the writers of the ads and search copy, as the host asks for them;
+  // held (4ts) after the draft is asked for, so nothing is final
+  "ads creatives writer": () => written({ job: "INT-ads-creatives",
+    capEnv: "MARKETING_ADS_CAP_USD", service: "paid-social" }),
+  "search copy writer": () => written({ service: "seo-geo" }),
+  // the team's seat, as the host makes it once the review hold (4ts)
+  // is lifted; the hold itself stays in org/gen-loop.json
+  "team decide seat": async () => {
+    const before = asked();
+    lifted.now = true;
+    try {
+      const seat = await (await hostTeamSeat(process.env))("walk-client",
+        "website");
+      await seat!({ seat: "account-manager", system: "Decide.",
+        task: "The matter." } as never);
+    } finally {
+      lifted.now = false;
+    }
+    expect(asked()).toBeGreaterThan(before);
+  },
+  "read-back page, before payment": async () => {
+    const before = asked();
+    lifted.now = true;
+    try {
+      const rb = await hostReadBack(process.env);
+      await rb.page!({ client: "walk-client", facts: {
+        order: { service: "website" }, sector: "restaurant" } } as never)
+        .catch(() => undefined);
+    } finally {
+      lifted.now = false;
+    }
+    expect(asked()).toBeGreaterThan(before);
   },
   "intake file reader": async () => {
     const before = sdk.calls.length;
