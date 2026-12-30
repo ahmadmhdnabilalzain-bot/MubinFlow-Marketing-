@@ -40,3 +40,14 @@ builder none   0         3      2    website-build
 builder goon   0         3      2    website-build
 builder page   0         2      3    website-build
 8 of 9 cases ended; judge page still running at 10:01Z.
+
+Head dd76c8e234, silent seats on the real machines, seats stood in, 10:05Z on
+logo, 9 cases (maker, judge, director x never/none, never/page, back day 10):
+  never back: 1 team row, open days 2-30, not delivered (6 of 6)
+  back on day 10: delivered day 10, row closed (3 of 3)
+search judge: never 1 row, 30 days; back day 10: handover day 12
+social judge: never 1 row, 14 of 15 days; back day 10: delivered day 11
+social writer: back day 10: not delivered by day 30
+ads reader: back day 10: not asked again in 20 days
+controls: ads preview day 1; social delivered day 3
+Failures and causes went to the lead by message.
