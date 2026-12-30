@@ -12,4 +12,7 @@ Part 1, website rig (08:07Z to 08:42Z), 0ba5f9887d, clean trees:
   6 of 6 as the rig's rule asks. No tracked change left in the trees.
   builder and judge: run by the lead, not by this letter.
 
-Part 2: proof-rig-media started 08:31Z.
+Part 2: node tools/lead/prove.mjs 0ba5f9887d --jobs 1 --only <part>
+  proof-rig-media (08:31Z-08:55Z): PASS, ORDER CASES 12, FAILED 0, 1366 s.
+  Its todo check against origin/main did not run (ref not yet fetched).
+  proof-random-pauses: started 08:58Z.
