@@ -91,6 +91,29 @@ describe("filing an entry", () => {
         state: "queued", direction: "out" });
       expect(f?.text.en).toContain("My invoice is wrong");
     });
+  it("forwards a long message whole", async () => {
+    const e = { ...env(), forwardTo: "forward@placeholder.example" };
+    const long = "The invoice is wrong. ".repeat(4_200).trim();
+    const r = await marketingFileSupport(e, { ...base, client: null,
+      topic: "payment", message: long });
+    expect(r.ok && r.entry.message).toBe(long);
+    const m = await e.store.list("operator-own", "client-message");
+    const f = m.ok ? m.records.map((x) => x.record)
+      .find((x) => x.reason === "support-forward") : undefined;
+    expect(f?.text.en).toContain(long);
+  });
+  it("sends a message at the guard as two mails, nothing lost", async () => {
+    const e = { ...env(), forwardTo: "forward@placeholder.example" };
+    const long = "x".repeat(100_000);
+    await marketingFileSupport(e, { ...base, client: null,
+      topic: "payment", message: long });
+    const m = await e.store.list("operator-own", "client-message");
+    const all = m.ok ? m.records.map((x) => x.record)
+      .filter((x) => x.reason === "support-forward") : [];
+    expect(all.map((x) => x.id).sort()).toHaveLength(2);
+    expect(all.flatMap((x) => x.text.en.match(/x{2,}/g) ?? []).join(""))
+      .toBe(long);
+  });
   it("with no address set, files the entry and marks no address",
     async () => {
       const e = env();
