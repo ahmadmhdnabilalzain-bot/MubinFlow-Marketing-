@@ -204,8 +204,10 @@ export async function answerUntilCalendar(r: Road) {
   const rounds: string[][] = [];
   // the one yes stands on the brief: nothing about it is asked again
   await walk(r);
-  expect(r.waiting.map(name).filter((n) => n.includes("client-brief")))
-    .toEqual([]);
+  const asked = () => r.waiting.map(name).filter((n) =>
+    /^release (client-brief|marketing-strategy) /.test(n)
+    || n.includes(" client-brief "));
+  expect(asked()).toEqual([]);
   for (let i = 0; i < 12; i += 1) {
     const said = await answerOwner(r);
     rounds.push(said);
@@ -222,7 +224,10 @@ export async function answerUntilCalendar(r: Road) {
     expect(by.get(`assessment-${a}`), a).toBe("signed-off");
   }
   expect(by.get("content-calendar")).toBe("released");
-  expect(by.get("marketing-strategy")).toBe("released");
+  // the one yes is the client's: no plan paper is released (5dq)
+  expect(by.get("client-brief")).toBe("signed-off");
+  expect(by.get("marketing-strategy")).toBe("signed-off");
+  expect(asked()).toEqual([]);
   const sw: any = await r.w.ports.store.get(r.client, "switch", r.client);
   expect(sw.record).toMatchObject({ planApproved: true, level: 1 });
   r.acct.add("The plan and the calendar", `${rounds.flat().length} `
