@@ -3,6 +3,7 @@
 // is asked. A refusal is a talk with the copywriter (the `return`
 // channel of org/talk-channels.json): three rounds, then the seat above.
 import { createHash } from "node:crypto";
+import { marketingRuling } from "@payroll/contract/ruling";
 import {
   marketingTalkJudged, type MarketingTalk, type MarketingTalkSeats,
 } from "@payroll/engine/marketing";
@@ -49,7 +50,7 @@ export const adSignKey = (client: string, order: string,
 const QUESTION = "You sign this ad before the client sees it. Read all of "
   + "it against the brief, the client's words and the examples: never "
   + "copied, ours above it. Say clear to sign; stop or unsure when not, "
-  + "and in one sentence what to change.";
+  + "and in full what to change.";
 
 const material = (c: AdsCreative, about: string) => [about, "Ad:",
   c.platform, c.text.en, c.text.ar,
@@ -114,13 +115,13 @@ const seatsOf = (o: AdsSignRun, { files }: Seen): MarketingTalkSeats => {
   const history = (t: MarketingTalk) => (t.turns ?? [])
     .map((x) => `${x.by} ${x.kind}: ${x.text}`).join("\n");
   return {
-    rule: async (t) => {
+    rule: marketingRuling(async (t: MarketingTalk) => {
       const r = await reading(o, t.ruler!, "You are the manager above the "
         + "writer and the creative director of a paid ad. Say clear if it "
         + "stands as last written, stop if not, and why.", history(t),
       files);
       return { stands: r.yes, words: r.words };
-    },
+    }),
     have: async (who, t) => {
       const r = await reading(o, who, "The manager has ruled. Say clear if "
         + "you accept it, stop if not, and what you accept.", history(t),

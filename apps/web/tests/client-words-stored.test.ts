@@ -18,7 +18,12 @@ vi.mock("../src/server/load", () => ({ loadServer: async () => ({
     got.push(act);
   } }) }));
 vi.mock("../src/server/data/common", async (orig) => ({
-  ...(await orig<object>()), seatFor: async () => ({ ok: true }) }));
+  ...(await orig<object>()), seatFor: async () => ({ ok: true,
+    value: { ports: { store: {} } } }) }));
+// no talk is held here, and the record of what was heard is its own test
+vi.mock("../src/server/talk-shut", () => ({
+  jobTalkShut: async () => false, orderWaits: async () => false }));
+vi.mock("../src/server/heard", () => ({ heard: async () => {} }));
 
 const { chooseDirection } = await import("../src/server/social-view");
 const { addLine, changeLine } = await import(
