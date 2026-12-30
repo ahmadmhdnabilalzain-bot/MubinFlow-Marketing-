@@ -5,6 +5,7 @@
 // loop record. The model command and the renders are fakes (USD 0). Part
 // A: the shipped hold. Part B: the hold open in a test config only.
 //   node --import tsx tools/fixtures/gen-loop-more-scenario.mjs
+import { jobHome } from "../lib/job-home.mjs";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -30,7 +31,7 @@ const open = { ...loopConfig(), reviewHold: { held: false } };
 
 async function talk(title, config) {
   const job = `INT-more-${title}`;
-  writeCap(path.join(process.env.MF_JOBS_ROOT, "internal", job), 100);
+  writeCap(jobHome(process.env.MF_JOBS_ROOT, job), 100);
   const recs = [];
   const before = calls.length;
   const ask = chatAsk((a) => withUsage({ job, step: `client-talk-${a.step
@@ -49,8 +50,7 @@ async function talk(title, config) {
 
 async function model3d(title, config) {
   const log = [];
-  writeCap(path.join(process.env.MF_JOBS_ROOT, "internal",
-    `INT-more-3d-${title}`), 100);
+  writeCap(jobHome(process.env.MF_JOBS_ROOT, `INT-more-3d-${title}`), 100);
   const r = await makeModel3d("a baby cot", `J-3d-${title}`, {
     service: "website", config,
     folder: { dir: path.join(tmp, `3d-${title}`) },

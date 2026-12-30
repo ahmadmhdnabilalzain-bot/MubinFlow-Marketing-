@@ -5,6 +5,7 @@
 // once in the ads service (social-campaigns). Each answer is checked
 // against the rules; the cost of every call is recorded (no cap, 4ui).
 //   MF_JOBS_ROOT=<scratch> node tools/fixtures/socpack-live.mjs
+import { jobHome } from "../lib/job-home.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { claudeAsk } from "../lib/claude-ask.mjs";
@@ -19,7 +20,7 @@ const RULES = ROUND2 ? CHECKS_2 : CHECKS;
 
 const root = process.env.MF_JOBS_ROOT;
 const JOB = ROUND2 ? "INT-w-socpack-live-2" : "INT-w-socpack-live";
-const dir = path.join(root, "internal", JOB);
+const dir = jobHome(root, JOB);
 fs.mkdirSync(dir, { recursive: true });
 writeCap(dir, 1000);
 

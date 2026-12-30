@@ -11,16 +11,12 @@ import { runFloor } from './floor-preflight.mjs';
 import { heldList, writeList } from './held-list.mjs';
 import { heldRow } from './held-row.mjs';
 import { teamRoot } from './held-rows.mjs';
-import { jobDir } from './usage.mjs';
+import { jobHome } from './job-home.mjs';
 
 const MATTER = 'floor-guide/';
 
 /** The job's people folder, where its order's other rows are read. */
-function peopleOf(root, job) {
-  const own = jobDir(root, job);
-  return path.join(own && fs.existsSync(own) ? own : path.join(root, job),
-    'people');
-}
+const peopleOf = (root, job) => path.join(jobHome(root, job), 'people');
 
 /** The rows of `run` written over those of the run before. */
 export async function floorGuideRows(job, run) {

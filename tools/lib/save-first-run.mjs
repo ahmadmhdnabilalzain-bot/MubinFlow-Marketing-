@@ -8,6 +8,7 @@ import { standInRecords } from './guide-gate.mjs';
 import { injectGate, openGate } from './pre-make.mjs';
 import { killAt, real } from './paid-kill-fs.mjs';
 import { fakeFal } from './paid-kill-fal.mjs';
+import { jobHome } from './job-home.mjs';
 
 // stand-ins only: the pre-make gate is opened here by name (4tr)
 injectGate(openGate());
@@ -67,7 +68,7 @@ const image = async () => {
 if (kind.startsWith('film')) {
   const { fileStandIn, standInCalls } = await import(
     './prompt-record-testkit.mjs');
-  standInCalls(path.join(jobs, 'internal', 'INT-kill'));
+  standInCalls(jobHome(jobs, 'INT-kill'));
   fileStandIn('Flour on a marble counter', 'happy_wan');
 }
 killAt(work, Number(process.env.KILL_AT ?? 0));

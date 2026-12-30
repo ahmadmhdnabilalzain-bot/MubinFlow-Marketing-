@@ -5,6 +5,7 @@
 // meter's own price rows.
 //   MF_JOBS_ROOT=<scratch> node --import tsx tools/fixtures/w-cache-live.mjs
 //     <ask|sdk> <service> <calls> [order]
+import { jobHome } from "../lib/job-home.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { claudeAsk } from "../lib/claude-ask.mjs";
@@ -19,7 +20,7 @@ const ROLES = ["account-manager", "copywriter", "account-manager",
   "account-manager"];
 const MODEL = "claude-sonnet-5-6";
 const JOB = `INT-w-cache-${via}-${service}`;
-const dir = path.join(process.env.MF_JOBS_ROOT, "internal", JOB);
+const dir = jobHome(process.env.MF_JOBS_ROOT, JOB);
 fs.mkdirSync(dir, { recursive: true });
 writeCap(dir, 30);
 const k0 = assemble("account-manager", undefined, { service });
