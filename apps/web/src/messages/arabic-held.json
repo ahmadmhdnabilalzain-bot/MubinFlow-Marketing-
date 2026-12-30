@@ -58,6 +58,14 @@
   "me.figures.alarms.by.account-manager",
   "me.figures.alarms.by.operations-manager",
   "states.away.line",
-  "me.messages.download"
- ]
+  "me.messages.download",
+    "refusal.too-long",
+    "me.adsPreview.tooLong",
+    "payFirst.why",
+    "payFirst.ready",
+    "payFirst.list-not-complete",
+    "payFirst.order-waits",
+    "payFirst.finish",
+    "payFirst.form-not-filled"
+  ]
 }
