@@ -1,12 +1,14 @@
 # Clean-up, half A (files): the list, made before any deletion
-# Made from head 7d73abfa.
+# Made from head eb174a8d.
 # path | why it is useless | what was searched | bytes | fingerprint
 # fingerprint: first 16 characters of the git blob id.
-# Before: 45252 files, 1949773366 bytes.
-# Listed: 9662 files, 1024378772 bytes.
-# After (if all go): 35590 files, 925394594 bytes.
+# Before: 45253 files, 1951667162 bytes.
+# Listed: 9658 files, 1024352773 bytes.
+# After (if all go): 35595 files, 927314389 bytes.
 # Script files in the list: 416 (1 test files), 67665 lines.
-# From the lists of 26 December: 8333. Found today: 1329.
+# From the lists of 26 December: 8333. Found today: 1325.
+# Spend: new finds keep every usage file. The 26 December ones are summed
+# by spend/ and spend/trials-before-2026-12-25.json (comes with half A).
 
 ## docs/api (2)
 docs/api/live-run-2026-12-20.txt | docs/api files only documents named go | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 4650 | 71a910058309ba7f
@@ -2106,10 +2108,9 @@ docs/verification/w-composer-media/arabic-and-track.jpg | the Marketing app's sc
 docs/verification/w-composer-media/film-and-3d.jpg | the Marketing app's screenshots leave docs | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 82781 | dfc71e24719a525b
 docs/verification/w-composer-media/frame-set.jpg | the Marketing app's screenshots leave docs | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 113583 | c88c966fd612c0cf
 
-## docs/verification/w-door (3)
+## docs/verification/w-door (2)
 docs/verification/w-door/run.md | old run record or report | path,name,folder in code, tests, data, kept papers | 1072 | 97e5bff6c05d3614
 docs/verification/w-door/seat-answer.md | docs/verification files only documents named go | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 365 | d4f25abab2323c51
-docs/verification/w-door/usage-live.jsonl | old run record or report | path,name,folder in code, tests, data, kept papers | 9264 | 6697ea49f0d75d18
 
 ## docs/verification/w-film-remake (2)
 docs/verification/w-film-remake/run.txt | old run record or report | path,name,folder in code, tests, data, kept papers | 621 | 582ac36667a2e665
@@ -2170,12 +2171,6 @@ docs/verification/walk-in/folder/screens/marketing-concepts-phone.webp | the Mar
 docs/verification/walk-in/folder/screens/marketing-concepts.webp | the Marketing app's screenshots leave docs | path,name,folder in code, tests, data, kept papers (26 Dec, again today); still named in old records only | 98134 | ba816a89c7baa458
 docs/verification/walk-in/folder/screens/projects-project-home-phone.webp | the four walk-in copies go, the originals are kept | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 64016 | 3f7c58b211e585db
 docs/verification/walk-in/folder/screens/projects-project-home.webp | the four walk-in copies go, the originals are kept | path,name,folder in code, tests, data, kept papers (26 Dec, again today); still named in old records only | 164316 | fcd672b62a983575
-
-## internal/INT-a2-art (1)
-internal/INT-a2-art/usage.jsonl | old report or draft | path,name,folder in code, tests, data, kept papers | 9674 | 6b68cc539a2b2ee4
-
-## internal/INT-a2-art2 (1)
-internal/INT-a2-art2/usage.jsonl | old report or draft | path,name,folder in code, tests, data, kept papers | 5790 | af3e53741bfd25e2
 
 ## jobs/fixtures-own-site/internal/INT-mubinflow-ae-site (1)
 jobs/fixtures-own-site/internal/INT-mubinflow-ae-site/usage.jsonl | trial usage files gone, unsummed calls kept in spend/ | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 251595 | 1723a3eb841bd287
@@ -7550,12 +7545,11 @@ lab/intake-reader-svg/output.txt | lab folders that nothing refers to | path,nam
 ## lab/job-folders (1)
 lab/job-folders/live-run.md | lab folders that nothing refers to | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 5363 | bb7c61f5515ffe36
 
-## lab/landing-concepts (18)
+## lab/landing-concepts (17)
 lab/landing-concepts/CONCEPTS-draft.md | lab folders that nothing refers to | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 17349 | d4661a99e4ebb37e
 lab/landing-concepts/CONCEPTS.md | lab folders that nothing refers to | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 17887 | e9d68e9fe3902c13
 lab/landing-concepts/QA.md | lab folders that nothing refers to | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 7610 | b3ce552022ef13a1
 lab/landing-concepts/RANKING.md | lab folders that nothing refers to | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 7720 | 4cdb011ed04f111f
-lab/landing-concepts/SPEND.md | run output or script of a finished trial | path,name,folder in code, tests, data, kept papers | 1271 | 15c94d0debe02af5
 lab/landing-concepts/business-read.md | lab folders that nothing refers to | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 1319 | c1c82c332d40777a
 lab/landing-concepts/c1.jpg | lab folders that nothing refers to | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 541150 | 70ea357d9f2803f7
 lab/landing-concepts/c2.jpg | lab folders that nothing refers to | path,name,folder in code, tests, data, kept papers (26 Dec, again today) | 457114 | ce69ecec7e00fabd
