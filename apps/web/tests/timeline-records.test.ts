@@ -69,8 +69,9 @@ const jobEnv = (ports: object) => ({ records: records(),
   settings: SERVICE_DEFAULTS, owner: "t", ports,
   host: { run: {}, ports: {
     notify: { put: async () => ({ ok: true }) },
-    store: { list: async () => ({ ok: true, records: [] }),
-      get: async () => ({ ok: false }),
+    store: { get: async () => ({ ok: false }),
+      list: async () => ({ ok: true, records: [] }),
+      transaction: async () => ({ ok: false, code: "not-found" }),
       acquireRunLease: async () => ({ ok: true }),
       releaseRunLease: async () => ({ ok: true }) } } } }) as never;
 /** The client's messages go out, as the sending job does: silence is
@@ -90,7 +91,8 @@ describe("a social order's records", () => {
   it("date the brief, a silence approval and all approved", async () => {
     const r = records(), doors = stub();
     await openSocialOrder(r, { client: C, order: "o1", count: 3,
-      business: "Kestrel Bakery", regulated: false });
+      business: "Kestrel Bakery", regulated: false,
+      perPeriod: { static: 3, carousel: 0, motion: 0, cinematic: 0 } });
     await confirmSocialBrief(r, C, "o1", { business: "Kestrel Bakery",
       sector: "bakery", goals: "orders", tone: "warm", days: [] }, at(1));
     await markSocialPaid(r, C, "o1", { order: "o1", paid: true,
@@ -132,9 +134,6 @@ describe("a logo order's records", () => {
     const tick = async (h: number) => { now = at(h);
       await logoJobs(env, row("logo-order"), C, now, "Asia/Dubai"); };
     await tick(3);
-    // no design before the client says yes to the written brief
-    await logoAct(env, ev, C, "L1", { kind: "confirm-brief", text: "yes" },
-      at(3));
     await tick(3);
     await logoAct(env, ev, C, "L1", { kind: "pick", concept: "c1-1" },
       at(4));

@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { actionsFor } from './lib/action-steps.mjs';
-import { forCall, ROOT } from './lib/actions.mjs';
+import { ROOT } from './lib/actions.mjs';
 
 const FILES = {
   'mubinflow-ae-site': ['jobs/internal/INT-mubinflow-ae-site/usage.jsonl',
@@ -18,7 +18,7 @@ const FILES = {
 // the craft of each group of steps: the first row that matches
 const CRAFT = [
   [/^answers-website-copy|^website-copy|^field-/, ['web-copy']],
-  [/^answers-(\S+?)-v\d/, [/^doc-/]],
+  [/^answers-(\S+?)-v\d/, []],
   [/^(home|faq|turns|first-screen|contact-form|revise|route|edits)/,
     ['web-copy']],
   [/^legal-/, ['legal-page']],
@@ -35,7 +35,7 @@ const CRAFT = [
   [/^measurement-plan/, ['tracking-plan']],
   [/^website-brief/, ['strategy']],
   [/^(client-brief|business-read)/, [/client-question/]],
-  [/^assessment-/, [/^(judge:)?doc-/]],
+  [/^assessment-/, []],
   [/^(start|reply|upload|show|read-file|review|confirm|handover|reopen)$/,
     [/client-question/]],
   [/^client-talk/, ['client-message']],
@@ -73,9 +73,6 @@ export function fault(at) {
   const judgedBy = /-review$/.test(at.step) ? 'review' : 'make';
   const { actions, step } = actionsFor([], { ...at, stepKind: judgedBy });
   if (step?.gap) return `${at.step}|${at.role}: no row (nearest action)`;
-  const got = forCall({ declared: actions, only: ['arabic-wording'],
-    review: step?.judge, step: at.step });
-  if (!got.record.opened.length) return `${at.step}|${at.role}: no guide`;
   const want = CRAFT.find(([re]) => re.test(at.step))?.[1];
   if (!want) return `${at.step}|${at.role}: no craft listed for it`;
   const lack = want.filter((w) => !actions.some((a) => (typeof w === 'string'
@@ -91,7 +88,7 @@ test('both orders are read', () => {
   assert.ok(rows.length > 200, String(rows.length));
 });
 
-test('every recorded step opens the guides of its own work', () => {
+test('every recorded step takes the actions of its own work', () => {
   assert.deepEqual(recorded().map(fault).filter(Boolean), []);
 });
 

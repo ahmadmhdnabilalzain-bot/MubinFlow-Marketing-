@@ -313,3 +313,47 @@ whole card step and left no talk for the clock to take up.
 
 `tools/talk-probes/second-read.mjs` reads only what the talks still wait
 for. After the second stop (LEDGER 4er) the approval stays held by design.
+
+## Old-pool cut onto join-chat (5dt)
+- queue.ts: spend sink and long-run alarm kept; strict search gone.
+- council-round.ts: no time limit (join) and no files-read map (cut).
+- record.ts: end-event guard kept; no files-read list.
+- runner.ts: long-run watch kept; pack reading, strict search, timer gone.
+- intake-agents.ts: long first message read in parts kept; pack tools gone.
+- floor-guide-question.test.ts: deleted with the guard it tested.
+- Flow map and rules register rebuilt.
+Runner test files the cut deletes (packages/runner/tests), all pack reading:
+council-floor-guidelines, floor-seats, knowledge, pack-scope, packs,
+review-retrieval, search-strict.
+
+## Joining `claude/w-agent-lines` (agent lines, on `a8eccc1e9b`)
+
+Found by trial merges on 2026-12-26. Generated files (agents, document
+shapes, knowledge index, `org/monitor`): take either side, then
+`npm run gen`. Keep this branch's meaning in each file below.
+
+Against `claude/w-full-talks-b` (`bb6956144a`):
+
+- `packages/contract/src/marketing-meeting.ts`,
+  `marketing-art-meeting-notes.ts`: meetings are open-ended and texts are
+  `marketingWhole()`; no `said(1, N)`, no set rounds or head count.
+- `packages/marketing/src/marketing/services/meeting-text.ts`: the round
+  is in the task id from the third on; no length is asked.
+- `packages/arabic-gate/src/protocol.ts`, `tools/lib/approval-seats.mjs`,
+  `packages/host-prod/src/search-doors.ts`: answers are asked "in full".
+- `tools/lib/site-used.mjs`: keep this side. That branch shows only the
+  first 6000 characters; row `5dp-shown` fails on it.
+
+Against `claude/w-full-talks-c` (`d388c360ef`):
+
+- `tools/lib/approval-seats.mjs`, `site-used.mjs`: as above.
+- `tools/site-used-proofs.test.mjs`: a long source is shown whole.
+
+Against `claude/w-old-pool-cut` (`7fdd20d04e`):
+
+- `tools/lib/guide-audit.mjs`, `tools/social-briefing-prompts.mjs`: take
+  that branch's pool cut and this branch's words (answers in full; a
+  must-have is confirmed, never "defaulted").
+
+Red on this branch until `w-full-talks-b` joins: rows `5dp-line` and
+`5dp-toldcut`.

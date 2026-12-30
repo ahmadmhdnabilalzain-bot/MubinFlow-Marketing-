@@ -6,14 +6,13 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { agentOf, assemble as assembleRaw, checkOutput, DoorRefusal,
-  packIds, registry,
+  registry,
   withKnowledge,
   REPO, RuleBreach } from "./lib/model-door.mjs";
 // every call names a service (4tz); the website carries every module
 const assemble = (r, root, o) => assembleRaw(r, root,
   { service: 'website', ...o });
-import { open as openSegment, SERVICES } from "./lib/knowledge-pool.mjs";
-import { loadMap } from "./lib/pool-map.mjs";
+import { SERVICES } from "./lib/rules-kinds.mjs";
 import { fileProblems, scan } from "./lib/door-scan.mjs";
 import { gatedCommand, readUsageRaw, withUsage, writeCap } from
   "./lib/usage.mjs";
@@ -24,43 +23,21 @@ const roster = fs.readdirSync(path.join(REPO, "agents"));
 /** A copy of the door's inputs, so a fault can be planted in it. */
 function plant(fn) {
   const d = tempDir("door-");
-  for (const f of ["org/model-door.json", "org/mistakes-of-agents.json",
-    "docs/standards/ui-bans.md", "docs/standards/ui-bans-2.md",
-    "docs/standards/ui-bans-3.md", "docs/standards/logo-bans.md",
-    "docs/standards/card-bans.md", "docs/standards/seo-geo-bans.md",
-    "docs/standards/seo-geo-answer-blocks.md",
-    "skills/seo-specialist/checklists/seo-geo-rubric.md",
-    "docs/standards/ui-bans-judge.md",
-    "skills/creative-director/checklists/review-bar.md",
-    "tools/lib/ambition-gate.mjs", "org/knowledge-map.json",
-    "org/knowledge-pool.json",
-    ...openSegment("website", "rules").files.map((x) => x.path),
-    ...openSegment("website", "order-steps").files.filter((x) => x.inline)
-      .map((x) => x.path)]) {
-    fs.mkdirSync(path.dirname(path.join(d, f)), { recursive: true });
-    fs.copyFileSync(path.join(REPO, f), path.join(d, f));
+  for (const f of ["org", "docs", "agents", "LEDGER.md"]) {
+    fs.cpSync(path.join(REPO, f), path.join(d, f), { recursive: true });
   }
-  for (const a of ["copywriter", "creative-director"]) {
-    fs.mkdirSync(path.join(d, "agents", a), { recursive: true });
-    fs.copyFileSync(path.join(REPO, "agents", a, "agent.md"),
-      path.join(d, "agents", a, "agent.md"));
-  }
-  const ids = new Set(["copywriter", "creative-director"].flatMap((a) =>
-    packIds(REPO, a)));
-  for (const p of ids) {
-    fs.cpSync(path.join(REPO, "skills", p), path.join(d, "skills", p),
-      { recursive: true });
-  }
+  fs.mkdirSync(path.join(d, "tools", "lib"), { recursive: true });
   fn(d);
   return d;
 }
 
-test("every roster agent assembles its packs and rules", () => {
+
+test("every roster agent assembles its rules, and no pack", () => {
   assert.equal(roster.length, 23);
   for (const a of roster) {
     const k = assemble(a);
     assert.equal(k.agent, a);
-    assert.ok(k.packs.length > 0 && k.packs.every((p) => p.sha256));
+    assert.equal(k.packs, undefined);
     assert.ok(k.rules.version && k.rules.modules.length > 0);
   }
 });
@@ -74,21 +51,6 @@ test("a design agent carries the UI bans, whole", () => {
 test("a role that is not a roster agent is refused", () => {
   assert.throws(() => agentOf("nobody"), DoorRefusal);
   assert.throws(() => assemble(undefined), DoorRefusal);
-});
-
-test("planted: a missing pack refuses the call", () => {
-  const d = plant((r) => fs.rmSync(path.join(r, "skills", "compliance"),
-    { recursive: true, force: true }));
-  const only = fs.readFileSync(path.join(d, "agents/copywriter/agent.md"),
-    "utf8");
-  assert.match(only, /skills\/compliance/);
-  assert.throws(() => assemble("copywriter", d), /pack compliance/);
-});
-
-test("planted: an empty pack card refuses the call", () => {
-  const d = plant((r) => fs.writeFileSync(path.join(r,
-    "skills/copywriter/SKILL.md"), ""));
-  assert.throws(() => assemble("copywriter", d), DoorRefusal);
 });
 
 test("planted: an empty rules module refuses the call", () => {
@@ -135,7 +97,7 @@ function job(role, service) {
   return { dir, run: (fn) => withUsage(ctx, fn) };
 }
 
-test("a call files its agent, pack hashes and rules version", async () => {
+test("a call files its agent and rules version", async () => {
   const j = job("copywriter");
   let carried;
   await j.run(() => gatedCommand({ provider: "anthropic",
@@ -147,10 +109,10 @@ test("a call files its agent, pack hashes and rules version", async () => {
   assert.equal(lines.length, 2);
   for (const l of lines) {
     assert.equal(l.agent, "copywriter");
-    assert.ok(l.packs.length > 5 && l.packs[0].sha256.length === 16);
+    assert.equal(l.packs, undefined);
     assert.match(l.rules.version, /^[0-9a-f]{12}$/);
   }
-  assert.match(carried, /Your knowledge packs/);
+  assert.match(carried, /Rules that bind you/);
 });
 
 test("a call on an order files the brief's hash on its line", async () => {
@@ -400,18 +362,7 @@ test("the rules prefix is byte-identical for every agent and call", () => {
   assert.equal(assemble("copywriter").prefix, first);
 });
 
-test("the rules come in the registry's order, every call", () => {
-  const mine = new Set(loadMap(REPO).services.website.rules);
-  const ids = registry(REPO).modules.map((m) => m.id)
-    .filter((id) => mine.has(id));
-  const k = assemble("web-developer");
-  assert.deepEqual(k.rules.modules.map((m) => m.id), ids);
-  const at = ids.filter((i) => k.prefix.includes(`\n### ${i}\n`)).map((i) =>
-    k.prefix.indexOf(`\n### ${i}\n`));
-  assert.deepEqual(at, [...at].sort((a, b) => a - b));
-});
-
-test("the brief is the order's block after the pool and the packs", () => {
+test("the brief is the order's block after the rules", () => {
   const jobsRoot = withBrief();
   const a = assemble("copywriter", REPO, { order: "o-same", jobsRoot });
   const b = assemble("web-developer", REPO, { order: "o-same", jobsRoot });
@@ -419,7 +370,6 @@ test("the brief is the order's block after the pool and the packs", () => {
   assert.doesNotMatch(a.prefix, /The signed brief of order/);
   assert.match(a.order, /The signed brief of order o-same/);
   assert.equal(a.order, b.order);
-  assert.notEqual(a.tail, b.tail);
   assert.ok(a.text.endsWith(a.order));
 });
 
@@ -434,11 +384,10 @@ test("planted: a rules block that changes order between calls differs", () => {
     assemble("copywriter").prefix);
 });
 
-test("the system text puts the prefix first and the packs last", () => {
+test("the system text puts the rules first", () => {
   const k = assemble("copywriter");
   const s = withKnowledge("You write.", k);
   assert.ok(s.startsWith(k.prefix.trim()));
-  assert.ok(s.endsWith(k.tail));
   assert.ok(s.indexOf("You write.") > k.prefix.length - 5);
 });
 
@@ -460,17 +409,6 @@ test("a call with no service is refused before it runs", async () => {
     /no service/);
     assert.equal(ran, false);
   } finally { process.env.MF_USAGE_SERVICE = keep; }
-});
-
-test("the usage line carries the pool record: services, shas", async () => {
-  const j = job("account-manager", ["website", "seo-geo"]);
-  await call(j);
-  for (const l of readUsageRaw(j.dir)) {
-    assert.deepEqual(l.pool.services, ["website", "seo-geo"]);
-    assert.deepEqual(l.pool.segments.map((x) => x.id), ["website/rules",
-      "seo-geo/rules", "website/order-steps", "seo-geo/order-steps"]);
-    assert.match(l.pool.segments[0].sha, /^[0-9a-f]{16}$/);
-  }
 });
 
 test("planted: a usage context with no service is named by the scan", () => {

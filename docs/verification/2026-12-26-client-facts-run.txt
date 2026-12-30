@@ -1,0 +1,41 @@
+A client's own fact is stated or not given, never assumed. Run on
+2026-12-26 with the real store, submit tool and orchestrator, in-process
+storage and scripted agents: no model was called. It shows what the code
+refuses and accepts, not how a real model words "the client doesn't know".
+
+== read one old brief (Postgres): false the stored client-brief holds a guess 
+at budget.mediaMonthly, which is not read: ask the order again
+== list the client's documents: false the stored client-brief holds a guess 
+at budget.mediaMonthly, which is not read: ask the order again
+
+== writing a guessed budget to the store: fails its schema at 
+body.budget.mediaMonthly
+
+== client does not know the monthly budget
+walk ok: true documents: access-checklist@1 released, agency-recommendation@1 
+signed-off, arabic-brand-sheet@1 signed-off, assessment-arabic@1 signed-off, 
+assessment-copy@1 signed-off, assessment-design@1 signed-off, 
+assessment-paid@1 signed-off, assessment-social@1 signed-off, 
+brand-guidelines@1 signed-off, client-brief@1 signed-off, community-rules@1 
+signed-off, content-calendar@1 signed-off, content-pillars@1 signed-off, 
+creative-direction@1 signed-off, marketing-strategy@1 signed-off, 
+research-dossier@1 signed-off, win-plan@1 signed-off
+tasks made: access-checklist:done, assessment-paid:done, win-plan:done, 
+arabic-brand-sheet:done, win-plan:done, marketing-strategy:done, 
+assessment-copy:done, win-plan:done, community-rules:done, 
+assessment-arabic:done, brand-guidelines:done, content-calendar:done, 
+brand-guidelines:done, marketing-strategy:done, marketing-strategy:done, 
+assessment-copy:done, content-calendar:done, win-plan:done, 
+creative-direction:done, content-pillars:done, assessment-paid:done, 
+research-dossier:done, brand-guidelines:done, arabic-brand-sheet:done, 
+assessment-arabic:done, creative-direction:done, assessment-social:done, 
+agency-recommendation:done, assessment-social:done, assessment-design:done, 
+content-pillars:done, access-checklist:done, research-dossier:done, 
+marketing-strategy:done, content-calendar:done, win-plan:done, 
+community-rules:done, agency-recommendation:done, assessment-design:done, 
+agency-recommendation:done
+
+== agent submits a brief, budget = guess: bad-input: the input is not in its 
+shape: document.body.budget.mediaMonthly: Invalid input
+
+== agent submits a brief, budget = not known: accepted

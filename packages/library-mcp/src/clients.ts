@@ -152,8 +152,8 @@ const CAN_DO = ["Find a live effect by mood, stack and weight "
   + "(marketing_search, marketing_browse).", "Read an effect's "
   + "controls with their ranges (marketing_inspect).", "Export it in "
   + "brand colours as html, plus react or svelte when offered "
-  + "(marketing_export_effect).", "Read web technique notes, sound "
-  + "notes and design guides (marketing_read_entry).", "Write a "
+  + "(marketing_export_effect).", "Read a design item "
+  + "(marketing_read_entry).", "Write a "
   + "DESIGN.md from a signed brand identity (marketing_design_md).",
 "Hand a setup to another AI tool as a ready prompt "
   + "(marketing_copy_prompt)."];

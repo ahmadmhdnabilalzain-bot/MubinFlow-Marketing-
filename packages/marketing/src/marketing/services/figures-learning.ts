@@ -115,8 +115,6 @@ const NOT_BOUGHT = "Nothing was bought. The piece is still waiting: "
 const STOPPED = "Nothing more is wanted; nothing is bought and it stays "
   + "held.";
 
-/** What an alarm's answer holds (the contract's ceiling). */
-const ANSWER_HELD = 600;
 
 /** A row of a held piece or comment: only a declared reply decides it. */
 export const marketingDeclaredRow = (subject: string) =>
@@ -153,10 +151,6 @@ export async function marketingNoteAlarm(store: MarketingStoreOps,
     marketingAlarmKey({ kind, subject }));
   if (!got.ok || got.record.closedAt !== undefined) {
     return { ok: false, why: "no open alarm" };
-  }
-  if (words.length > ANSWER_HELD) {
-    return { ok: false, why: `an answer is ${ANSWER_HELD} characters or `
-      + "less; nothing was recorded" };
   }
   const w = await store.replace(client, "alarm", { ...got.record,
     noted: [...got.record.noted ?? [], { by, at, words }] }, got.version);
@@ -338,10 +332,6 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     && !stopped
     && !(declared && a.reply)) {
     return { ok: false, why: "the alarm is already answered" };
-  }
-  if (answer.words.length > ANSWER_HELD) {
-    return { ok: false, why: `an answer is ${ANSWER_HELD} characters or `
-      + "less; nothing was recorded" };
   }
   const unfit = a.forClient && marketingReasonUnfit(a.forClient);
   if (unfit) return { ok: false, why: unfit };

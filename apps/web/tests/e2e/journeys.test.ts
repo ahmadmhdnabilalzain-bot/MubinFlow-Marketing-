@@ -30,7 +30,7 @@ const up = () => startApp(folder, PORT, { MARKETING_AUTH: "scripted",
 
 beforeAll(async () => {
   folder = makeRun();
-  for (const s of ["add-pieces", "add-returned"]) {
+  for (const s of ["add-pieces", "add-returned", "add-paid-order"]) {
     const r = spawnSync("npx", ["tsx", `scripts/${s}.ts`, folder],
       { cwd: WEB, encoding: "utf8" });
     if (r.status !== 0) throw new Error(r.stderr || r.stdout);

@@ -69,7 +69,8 @@ if (cmd === 'concept') {
     acts.join(', ') || 'none'}`);
   fs.appendFileSync(seatsFile, `${seats.join('\n')}\n`);
 } else if (cmd === 'approve') {
-  await main(['signoff', file, artifact, '--typed', 'yes']);
+  await main(['signoff', file, artifact, '--typed', 'yes',
+    '--client', JSON.parse(fs.readFileSync(file, 'utf8')).client]);
 } else if (cmd === 'needs') {
   const order = read(file);
   for (const a of ['website-design', 'website-build']) {

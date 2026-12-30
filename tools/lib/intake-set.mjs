@@ -19,15 +19,11 @@ export function intakeSet(service) {
   return marketingIntakeComposed(service);
 }
 
-/** A line a rule leaves to the sectors it names. */
-const forOthers = (q, sector) => q.skipIf?.sector === true
-  && !q.requiredFor?.includes(sector);
-
 /** The answers a set requires: each required question's field and the
- * fields it also fills. */
+ * fields it also fills. A line its own rule may leave out is held by
+ * the chat, which reads the answers; here only its sector is read. */
 export function requiredFields(set, sector) {
-  return set.stages.flatMap((s) => s.questions).filter((q) =>
-    (q.required || q.requiredFor?.includes(sector)) && q.field
-    && !forOthers(q, sector))
+  return set.stages.flatMap((s) => s.questions).filter((q) => q.field
+    && (q.requiredFor?.includes(sector) || (q.required && !q.skipIf)))
     .flatMap((q) => [q.field, ...(q.alsoFills ?? [])]);
 }

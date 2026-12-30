@@ -27,7 +27,7 @@ busy). One run each: read them as sizes, not as guarantees.
 - The real `claude` command (the stand-in is a small node script). Each
   model call starts one; add its memory per concurrent call.
 - Chromium and Lighthouse (site build and QA steps), ffmpeg, captions and
-  video tools, the reranker and embedding models (no network here).
+  video tools (no network here).
 - The web app child (`MARKETING_APP_COMMAND`, not set in the image).
 
 ## What follows from it

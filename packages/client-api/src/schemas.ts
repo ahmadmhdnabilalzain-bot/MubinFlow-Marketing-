@@ -124,7 +124,7 @@ export const ThreadEntry = z.strictObject({
 });
 export type ThreadEntry = z.infer<typeof ThreadEntry>;
 export const ReplyTo = z.strictObject({
-  chat: z.enum(["intake", "adjust", "readback", "order"]),
+  chat: z.enum(["intake", "adjust", "order"]),
   job: z.string().nullable(), jobs: z.array(z.string()).optional() });
 export const Messages = z.strictObject({
   /** The one thread, oldest first. */
@@ -138,8 +138,9 @@ export const Messages = z.strictObject({
       text: z.string() })) })),
 });
 export type Messages = z.infer<typeof Messages>;
+/** A chat takes words of any length; long ones are kept in parts. */
 export const MessageBody = z.strictObject({
-  text: z.string().trim().min(1).max(WORDS_MAX.chat) });
+  text: z.string().trim().min(1) });
 /** `shown`: the brief's `list`; left out, the list is asked again. */
 export const ApproveBody = z.strictObject({
   shown: z.string().max(64).optional() });
@@ -147,7 +148,7 @@ export const ConfirmBody = MessageBody.extend(ApproveBody.shape);
 /** A reply: `chat` and `job` name the chat; when absent, the chat
  * that takes a reply now. */
 export const ReplyBody = MessageBody.extend({
-  chat: z.enum(["intake", "adjust", "readback", "order"]).optional(),
+  chat: z.enum(["intake", "adjust", "order"]).optional(),
   job: z.string().max(40).optional() });
 export const Marked = z.strictObject({ ok: z.literal(true),
   marked: z.number().int() });

@@ -23,7 +23,7 @@ RUN apt-get update -qq && apt-get install -y -qq --no-install-recommends \
 RUN pip install --no-cache-dir --ignore-installed cryptography
 RUN pip install --no-cache-dir "runpod>=1.7" "diffusers>=0.43" \
       transformers accelerate safetensors sentencepiece \
-      "huggingface_hub>=0.30" pillow
+      "huggingface_hub==2.8.0" pillow
 
 # The site-film job: Playwright for Python, pinned, and the Chromium
 # it drives with its system libraries. NOT built or run by the unit
@@ -31,14 +31,6 @@ RUN pip install --no-cache-dir "runpod>=1.7" "diffusers>=0.43" \
 RUN pip install --no-cache-dir "playwright==1.63.0" \
     && playwright install --with-deps chromium \
     && rm -rf /var/lib/apt/lists/*
-
-# The knowledge reranker (W-RETRIEVAL): pinned runtime, and the model
-# fetched now so a run never downloads it. NOT built by the unit that
-# wrote these lines: the lead builds the image.
-COPY tools/rerank-requirements.txt tools/rerank.py tools/model_pins.py \
-     /opt/rerank/
-RUN pip install --no-cache-dir -r /opt/rerank/rerank-requirements.txt \
-    && python3 /opt/rerank/rerank.py --prefetch
 
 WORKDIR /app
 COPY engines/gpu-studio/studio_jobs.py engines/gpu-studio/zimage.py \

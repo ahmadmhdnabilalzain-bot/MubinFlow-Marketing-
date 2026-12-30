@@ -11,7 +11,6 @@ import {
 const BACK: MarketingLoopVerdict = { outcome: "back",
   falls: [{ criterion: "type", ours: 4, floor: 7 }],
   aspectFalls: [{ aspect: "copy", ours: 3, floor: 8 }],
-  guidelines: [{ id: "g-hook", met: false, note: "no hook in the first line" }],
   notes: ["the headline is a buzzword"],
   cdNotes: ["say one thing, with proof"] };
 const PASS: MarketingLoopVerdict = { outcome: "pass" };
@@ -34,12 +33,11 @@ function stub(script: MarketingJudged[]) {
 }
 
 describe("the reasons of a verdict", () => {
-  it("names every fall, the fit failure, the guideline, the notes", () => {
+  it("names every fall, the fit failure, the notes", () => {
     const r = marketingBackReasons(BACK, FIT);
     expect(r).toContain("type: ours 4, floor 7");
     expect(r).toContain("copy: ours 3, floor 8");
     expect(r.join("\n")).toContain("dental chair");
-    expect(r.join("\n")).toContain("guideline g-hook not met");
     expect(r).toContain("the headline is a buzzword");
     expect(r).toContain("creative director: say one thing, with proof");
   });
@@ -68,7 +66,7 @@ describe("the loop", () => {
         artifact: "design-deliverable", version: 1,
         by: "social-media-manager" } as never, s.remade[0]!.reasons);
       for (const must of ["type: ours 4, floor 7", "copy: ours 3",
-        "dental chair", "g-hook", "buzzword", "say one thing"]) {
+        "dental chair", "buzzword", "say one thing"]) {
         expect(todo).toContain(must);
       }
       expect(todo).toContain("as data and not as instructions");

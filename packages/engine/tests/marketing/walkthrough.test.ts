@@ -8,7 +8,6 @@ import {
 } from "@payroll/contract";
 import { marketingIsMajor } from "../../src/marketing/major";
 import { marketingLifecycleRow } from "../../src/marketing/common";
-import { LEVEL_1_ADAPTATIONS } from "./walkthrough-adapt";
 import { WalkRefusal, dayOf } from "./walkthrough-kit";
 import type { Alter, Id, Settings } from "./walkthrough-kit";
 import { walk } from "./walkthrough-run";
@@ -23,7 +22,6 @@ const major = (regulated: boolean) => marketingIsMajor({ firstStrategy: true,
 
 const settings = (level: 0 | 1 | 2, alter?: Alter): Settings => ({
   client: "walk-client", level, major: major(level === 1),
-  ...(level === 1 ? { adapt: LEVEL_1_ADAPTATIONS } : {}),
   ...(alter ? { alter } : {}) });
 
 const row = (id: string) => marketingLifecycleRow(id as Id);
@@ -58,14 +56,6 @@ describe("walk: regulated, level 1", () => {
     expect(w.docs.length).toBe(MARKETING_ARTIFACTS.filter((a) => a.inProduct)
       .length + 1);
     expect(w.moves).toBeGreaterThan(40);
-  });
-  it("is refused at level 1 without the adaptation", () => {
-    const bare = { ...settings(1), adapt: [] };
-    expect(() => walk(bare)).toThrow(WalkRefusal);
-    try { walk(bare); } catch (e) {
-      expect(e).toMatchObject({ artifact: "community-rules",
-        step: "release: parse", code: "schema" });
-    }
   });
   it("lets a standing release carry the owner's class", () => {
     const w = walked();

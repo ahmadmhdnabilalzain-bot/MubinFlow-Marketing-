@@ -4,7 +4,7 @@
 import 'tsx';
 import { loopConfig } from "./lib/gen-loop-config.mjs";
 import { generate, PieceBlocked } from "./lib/gen-loop.mjs";
-import { SERVICES } from "./lib/knowledge-pool.mjs";
+import { SERVICES } from "./lib/rules-kinds.mjs";
 import { isRuleRead, ruleAnswer } from "./lib/rule-read-standin.mjs";
 
 const HARMLESS = "Live music where people live; watch it live.";

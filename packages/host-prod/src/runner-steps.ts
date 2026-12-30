@@ -5,7 +5,6 @@
 // joined: no special case), and the flow watcher with the held pushes.
 // Anything else that wants the clock is a step handed in by its owner.
 import { paidUnread } from "./unread-rows";
-import { readBackStep, type ReadBack } from "./read-back-order";
 import { socialActRecords } from "./social-ports";
 import {
   readBuildOf, runScheduler, type OrderWatch,
@@ -66,8 +65,6 @@ export type RunnerWiring = {
   watches?: OrderWatch[];
   /** The senior seats that decide the team's waiting matters. */
   teamSeat?: TeamSeat;
-  /** Writes each paid order's read-back page. */
-  readBack?: ReadBack;
   /** Parts of the jobs table the host has joined (website orders). */
   jobs?: Partial<JobPorts>;
   /** Steps that other work registers (a seat's replies, ...). */
@@ -208,8 +205,8 @@ RunnerStep {
 
 /** Once a month, the traits held by three clients of a sector and
  * channel are written as agency candidates for the lead to review
- * (LEDGER 4wl); nothing enters a pack from here, only `pool.mjs ingest`
- * after the lead's review. The step is cheap and writes once a month. */
+ * (LEDGER 4wl); nothing enters a pack from here. The step is cheap and
+ * writes once a month. */
 function lessonsExportStep(h: ProdHost): RunnerStep {
   return { id: "lessons-export", everyMs: 6 * 60 * MIN, run: async () => {
     const got = await exportMonthly(pgRecords(h.db, h.time.iso),
@@ -282,7 +279,6 @@ export function runnerSteps(h: ProdHost, w: RunnerWiring = {},
   const nd = notifyDepsOf(h, w);
   return [schedulerStep(h, w, nd), paidStep(h, w, owner),
     jobsStep(h, w, owner), toolWaitStep(h, w, owner),
-    ...(w.readBack ? [readBackStep(h, w.readBack)] : []),
     ...(w.teamSeat ? [teamDecideStep(h, () => jobsEnv(h, w, owner),
       w.teamSeat)] : []),
     lessonsExportStep(h), siteBarStep(h, w),

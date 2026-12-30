@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
   ACTIONS, CLIENT, actAs, ask, callIdeas, meetingOf, meetingRig, tasksOf,
-  walk,
+  setTask, walk,
 } from "./mt1-kit";
 import { runFor } from "./m2a-kit";
 
-describe("an ideas session, two rounds and a close", () => {
+describe("an ideas session, rounds until confirmed", () => {
   it("runs round 1 blind, round 2 on it, and the close last", async () => {
     const r = await meetingRig();
     const { a, id } = await callIdeas(r);
@@ -43,7 +43,9 @@ describe("an ideas session, two rounds and a close", () => {
       expect(order.filter((s) => s === "meeting-r1")).toHaveLength(3);
       expect(order.indexOf("meeting-r2")).toBeGreaterThan(
         order.lastIndexOf("meeting-r1"));
-      expect(order.indexOf("meeting-close")).toBeGreaterThan(
+      // the chair looks after each round: once between, once at the end
+      expect(order.filter((s) => s === "meeting-close")).toHaveLength(2);
+      expect(order.lastIndexOf("meeting-close")).toBeGreaterThan(
         order.lastIndexOf("meeting-r2"));
       const acts = await tasksOf(r, "meeting-action");
       expect(acts.map((t) => t.agent).sort()).toEqual(
@@ -52,11 +54,30 @@ describe("an ideas session, two rounds and a close", () => {
         .toBe(true);
     });
 
+  it("goes on for as many rounds as the chair needs", async () => {
+    const r = await meetingRig(undefined, { rounds: 4 });
+    const { id } = await callIdeas(r);
+    await walk(r);
+    const m = await meetingOf(r, id);
+    expect(m.state).toBe("closed");
+    expect(m.rounds).toBe(4);
+    for (const n of [1, 2, 3, 4]) {
+      expect(m.contributions.filter((c) => c.round === n)).toHaveLength(3);
+    }
+    const last = (await tasksOf(r, "meeting-r2")).at(-1)!;
+    expect(last.todo).toContain("The date is not set.");
+  });
+
   it("lets round 2 read round 1 as colleagues' words", async () => {
     const r = await meetingRig(3);
     const { id } = await callIdeas(r);
-    const w = await walk(r);
-    expect(w.ok && w.walk.boundReached).toBe(true);
+    for (const t of await tasksOf(r, "meeting-r1")) {
+      const one = await actAs(r, t.agent, "meeting-r1");
+      await one.call("meeting_contribute", { client: CLIENT, meeting: id,
+        text: `${t.agent} words` });
+      await setTask(r, t.id, "done");
+    }
+    await walk(r, { maxRuns: 1 });
     expect(await tasksOf(r, "meeting-r2")).toHaveLength(3);
     const two = await actAs(r, "social-media-manager", "meeting-r2");
     const seen = ask(await two.call("meeting_read", { client: CLIENT,
@@ -114,9 +135,9 @@ describe("an ideas session, two rounds and a close", () => {
 
   it("closes a meeting where nobody spoke, with the refs twice",
     async () => {
-      const r = await meetingRig();
+      const r = await meetingRig(undefined, { rounds: 1 });
       const ref = { artifact: "project-plan", version: 1 };
-      const { id } = await callIdeas(r, { rounds: 1, attendees:
+      const { id } = await callIdeas(r, { attendees:
         ["copywriter", "graphic-designer"], refs: [ref, ref] });
       for (const t of await tasksOf(r, "meeting-r1")) {
         const g = await r.ports.store.get(CLIENT, "task", t.id);
@@ -133,7 +154,7 @@ describe("an ideas session, two rounds and a close", () => {
     const r = await meetingRig();
     const { host } = await runFor(r, "creative-director", "start",
       "creative-brief");
-    const call = { client: CLIENT, kind: "ideas", rounds: 2,
+    const call = { client: CLIENT, kind: "ideas",
       attendees: ["copywriter", "graphic-designer"], agenda: "Names" };
     const one = ask(await host.call("meeting_call", call));
     const two = ask(await host.call("meeting_call", call));

@@ -10,15 +10,15 @@ import {
   adsDoorsOf, hostServices, machinesOf, orderStarter, scheduleWiringOf,
   wiringOf, type AdsSeams, type WiringSeams,
 } from "../../packages/host-prod/src";
+import { briefOfBook } from "../../packages/host-prod/src/social-ports";
+import { profileRecords }
+  from "../../packages/host-prod/src/client-profile";
 import { socialFiles } from "../../packages/host-prod/src/schedule-doors";
 import type { Http } from "../../packages/connect-zernio/src";
 import {
   ENV, FULL, freshDb, hand, host,
 } from "../../packages/host-prod/tests/kit";
 import { giveRecommendation } from "../../packages/signup/tests/kit";
-import { completeList } from "../../packages/signup/tests/list-kit";
-import { marketingChatKey } from "../../packages/contract/src";
-import { loadFixture } from "../../packages/contract/tests/marketing-fixture";
 import { marketingFixture } from "../../packages/marketing/src/marketing";
 import { pgRecords } from "../../packages/host-prod/src/kv";
 import { writeSearchForm } from "../../packages/host-prod/src/search-form";
@@ -29,8 +29,10 @@ import { logoAct, logoEvents, runJobs, standInMakers, type JobEnv }
 import { asMade } from "./made-logos";
 import { noPicture } from "./no-picture";
 import { socialStandIns } from "./social-writer";
-import { confirmPage } from "./read-back";
 import { signedPaid } from "./kit";
+import { saidYes } from "./signed-intake";
+import { signingMaker }
+  from "../../packages/worker-service/tests/ads-sign-kit";
 import { uaeDay } from "../../packages/signup/src";
 
 export const SECRET = "whsec_0001";
@@ -91,7 +93,12 @@ export async function world(o: { social?: boolean; ads?: AdsSeams;
   const s = await hostServices(h).signup();
   // the ads order's doors are made once for the host: the recorded
   // platform doors of a journey are joined here, before the wiring
-  if (o.ads) await adsDoorsOf(h, o.ads);
+  // the stand-in director signs what the stand-in maker makes: an
+  // unsigned ad cannot be approved by anyone
+  if (o.ads) {
+    await adsDoorsOf(h, { ...o.ads, creatives: signingMaker(
+      pgRecords(h.db, h.time.iso), o.ads.creatives!) });
+  }
   // the production door of a verified payment (the cli's own wiring)
   const ordersDir = fs.mkdtempSync(path.join(os.tmpdir(), "wo-"));
   const jobsRoot = fs.mkdtempSync(path.join(os.tmpdir(), "wj-jobs-"));
@@ -163,24 +170,14 @@ export async function signUp(w: World, service = "website") {
 export async function openAsApp(w: World, client: string) {
   const profile = await w.h.ports.store.create(client, "profile",
     { ...marketingFixture("client-profile"), client } as never);
-  if (!profile.ok) throw new Error(profile.message);
+  if (!profile.ok && profile.code !== "exists") {
+    throw new Error(profile.message);
+  }
   const terms = await w.h.ports.store.list(client, "terms");
   if (!terms.ok) throw new Error("no terms");
   const open = await w.h.openClient(client, {
     ...terms.records[0]!.record.by, role: "client-owner" });
   if (!open.ok) throw new Error(open.message);
-}
-
-/** The client's confirmation of the read-back brief. */
-export async function confirmBrief(w: World, client: string, job: string) {
-  const f = loadFixture("client-brief");
-  const { release: _r, ...base } = f["envelope"] as { release?: unknown };
-  await w.h.ports.store.create(client, "document", { client,
-    jobNumber: job, envelope: { ...base, client, version: 1,
-      status: "signed-off", signOff: { by: "account-manager",
-        date: "2026-12-20" }, clientApproval: { name: "Noor",
-        role: "client-owner", date: "2026-12-20", proof: "chat" } },
-    body: f["body"] } as never);
 }
 
 /** The search client's own form: the till asks for it (5dp). It takes a
@@ -193,25 +190,6 @@ export async function fillSearchForm(w: World, client: string,
       languages: ["en", "ar"] });
   if (!r.ok) throw new Error(`search form refused: ${JSON.stringify(r)}`);
 }
-
-/** Whether the order's chat has had the client's yes. */
-async function listInHand(w: World, client: string, id: string) {
-  const o = (await w.s.book.order(client, id))!;
-  const got = await w.h.ports.store.get(client, "intake-chat",
-    marketingChatKey(client, o.service as "website"));
-  return got.ok && got.record.order === id && !!got.record.confirmedAt;
-}
-
-/** The stand-in client's answers to every line its order asks for, where
- * the journey's chat has not had the client's yes (LEDGER 5dp). What the
- * chat already holds for this order stays as it was said. */
-export async function answerList(w: World, client: string, id: string) {
-  const o = (await w.s.book.order(client, id))!;
-  for (const s of o.service ? [o.service] : o.orderedServices ?? []) {
-    await completeList(w.h.ports.store, client, id, s);
-  }
-}
-
 /** The walk every service shares after sign-up: the brief read back and
  * confirmed, payment only by a SIGNED event (a forged one is refused),
  * the unit the verified event puts, and what the production door did
@@ -219,24 +197,22 @@ export async function answerList(w: World, client: string, id: string) {
 export async function payAndStart(w: World, t: {
   did(step: string): void }, up: { client: string; order: { id: string };
   job: string; atTill?: () => Promise<void> }, secret = SECRET) {
-  const { client, order, job } = up;
-  // while the service's list is not all in hand, no payment is taken
-  // (5dp); a journey that has held its chat has nothing left to refuse
-  if (!await listInHand(w, client, order.id)) {
+  const { client, order } = up;
+  // with no yes on the order yet, the door must be shut
+  if (!(await w.s.book.order(client, order.id))?.briefYes) {
     const early = await w.s.flow.pay(client, order.id,
       { success: "/ok", cancel: "/no" });
-    if (early.ok) throw new Error("payment was asked before the list");
+    if (early.ok) throw new Error("payment was asked before the yes");
   }
-  await confirmBrief(w, client, job);
+  await saidYes(w, client, order);
   t.did("readback-confirm");
   await up.atTill?.();
-  await answerList(w, client, order.id);
   const asked = await w.s.flow.pay(client, order.id,
     { success: "/ok", cancel: "/no" });
   if (!asked.ok) throw new Error(asked.message);
   const kept = (await w.s.book.order(client, order.id))!;
   const ev = signedPaid({ session: kept.session!, client, order: kept.id,
-    amount: kept.grossFils - kept.creditFils, secret,
+    amount: kept.grossFils, secret,
     nowMs: w.h.time.ms(), id: `j-${order.id}` });
   if ((await w.s.callback(ev.body, "t=1,v1=00")).ok) {
     throw new Error("a forged event was accepted");
@@ -249,7 +225,6 @@ export async function payAndStart(w: World, t: {
   }
   t.did("payment-verified-event");
   await w.round();
-  if (await confirmPage(w, client, order.id)) t.did("page-confirmed");
   const u = await w.db.query("select state, result from queue_units "
     + "where kind = $1 and payload->>$2 = $3", ["website-order-start", "order",
     order.id]);
@@ -267,18 +242,7 @@ async function socialWiring(h: Awaited<ReturnType<typeof host>>,
   // no picture or film model in a journey: stand-ins are files (4sm)
   return (await socialOrderWiring({ arabicGate: standInArabic,
   standIns: true, pictures: noPicture, records: pgRecords(h.db, h.time.iso),
+    briefOf: briefOfBook(h), profile: profileRecords(h),
     model: "claude-sonnet-5-6", base: path.join(dir, "social"),
     jobsRoot: path.join(dir, "jobs"), ...await socialStandIns() })).ports;
-}
-
-/** The client reads their logo brief and types yes: only then is any
- * design made. */
-export async function confirmLogoBrief(w: World, client: string,
-  order: string) {
-  const env = jobsEnv(w.h, w.wiring, "live") as unknown as JobEnv;
-  const ev = logoEvents(pgRecords(w.h.db, w.h.time.iso));
-  const r = await logoAct(env, ev, client, order,
-    { kind: "confirm-brief", text: "yes" }, w.h.time.iso());
-  if (!r.ok) throw new Error(`brief not confirmed: ${r.message}`);
-  await runJobs(env, client, w.h.time.iso());
 }

@@ -35,6 +35,8 @@ export const ADS_STEPS = ["link", "plan", "creatives", "build", "money",
 export type AdsStep = (typeof ADS_STEPS)[number];
 export type CreativeState = { creative: AdsCreative; shownAt: string;
   status: "shown" | "approved" | "rewriting";
+  /** It waited for its film's report: its mails are its own. */
+  late?: boolean;
   how?: "client-signed-in" | "silence"; rounds: number;
   /** The mark of the ad as it was approved. */
   approvedMark?: string;
@@ -54,7 +56,10 @@ export type AdsRetired = { platform: AdsPlatform; campaignId: string;
    * has said it is off. */
   stale?: number; off?: true };
 
-export type AdsState = { step: AdsStep; since: string;
+export type AdsState = {
+  /** Platforms whose ad waited when the others started: they catch up
+   * while the order runs. */
+  late?: AdsPlatform[]; step: AdsStep; since: string;
   /** The client's last act, for the scheduler's rules. */
   lastClientAt?: string; lastRoundAt?: string;
   linked: AdsLinked[]; asked: AdsPlatform[];

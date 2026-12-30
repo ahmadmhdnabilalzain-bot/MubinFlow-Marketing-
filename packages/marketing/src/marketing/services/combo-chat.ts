@@ -89,7 +89,6 @@ export type ComboChatDeps = { records: ComboRecords;
   answers?: (() => string[] | undefined) | undefined; };
 type Answer = MarketingAnswer<{ say: string; filed?: "concept" | "change" },
   string>;
-const MAX_CHANGE = 600;
 const ASKS = /[?؟]/;
 // money words and figures, English and Arabic: the chat never says one
 const PRICE = new RegExp("\\b(aed|dhs?|dirhams?|prices?|priced|pricing"
@@ -171,9 +170,7 @@ function judgeChange(t: ComboAgentTurn, say: string,
     return "the change is a matter of taste or a fact: say which";
   }
   const text = marketingChatClean(ch.text);
-  if (text === "" || text.length > MAX_CHANGE) {
-    return `the change is 1 to ${MAX_CHANGE} characters`;
-  }
+  if (text === "") return "the change is empty";
   if (i.left[ch.half] === undefined) {
     return `this order has no ${ch.half} service: say so in plain words`;
   }

@@ -1,15 +1,17 @@
 // A provider's "paid" for a charge that has no order we serve is refused
 // aloud and put before our team, never dropped (lead, 2026-12-25).
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { rig, uid } from "./kit";
+import { topUpInput } from "./paid-kit";
+
+// the figures here are a frozen table: the real one holds none (5ca)
+vi.mock("../../../../../org/prices.json", () =>
+  import("../../../../engine/tests/marketing/frozen-prices.json"));
 
 async function oldServiceCharge() {
   const r = await rig();
   r.say.charge = { state: "pending" };
-  await r.billing.approvePlan({ session: r.owner, client: r.client,
-    id: uid(1), period: "2026-12-01-31d", cardRef: await r.card(),
-    standingReleases: [],
-    documents: [{ artifact: "budget-allocation", version: 1 }] });
+  await r.billing.topUp(topUpInput(r, await r.card()));
   const all: any = await r.host.ports.store.list(r.client, "charge");
   const { record, version } = all.records[0];
   const w = await r.host.ports.store.replace(r.client, "charge", { ...record,

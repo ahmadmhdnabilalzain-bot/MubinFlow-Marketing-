@@ -36,7 +36,7 @@ import { forgetPaid } from './website-paid.mjs';
 import { designRich, writePlan } from './rich-media-record.mjs';
 import { askJudge } from './silent-judge.mjs';
 
-export const BOUND = ['floor-guidelines', 'website-concept-pictures',
+export const BOUND = ['website-concept-pictures',
   'website-visuals', 'website-design', 'website-motion', 'website-build'];
 
 /** The pre-make kind of each step that makes something to look at
@@ -158,8 +158,6 @@ export async function runBound(step, ctx) {
   const made = asked.got;
   if (made?.ok === false) return made;
   if (made?.waits) return { ok: true, note: made.message };
-  if (step === 'floor-guidelines') return made?.ok === false ? made
-    : { ok: true };
   const r = await fileMade(step, made, ctx);
   if (r.ok) passThrough(file, step);
   return r;

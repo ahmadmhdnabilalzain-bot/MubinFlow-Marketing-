@@ -24,8 +24,6 @@ export type LogoScreen = { step: string; done: boolean;
   canPick: boolean; canMore: boolean; canFeedback: boolean;
   canChange: boolean; canAccept: boolean; files: string[];
   zip: boolean;
-  /** The logo brief, while it waits for the client's yes. */
-  brief?: string;
   /** What the client asked for, in their own words, oldest first. */
   asked: string[] };
 
@@ -50,9 +48,7 @@ Promise<LogoScreen | null> {
   const made = list.some((e) => e.kind === "kit");
   const over = st.done === true
     || list.some((e) => e.kind === "accepted" && !made);
-  const brief = st.step === "brief-approval" ? list.flatMap((e) =>
-    (e.kind === "brief-written" ? [e.text] : [])).at(-1) : undefined;
-  return { ...(brief ? { brief } : {}),
+  return {
     step: st.step, done: st.done === true, ideas,
     picked: pick.picked, pickSecondsLeft: pick.secondsLeft,
     canPick: !over && !made && may("pick"),

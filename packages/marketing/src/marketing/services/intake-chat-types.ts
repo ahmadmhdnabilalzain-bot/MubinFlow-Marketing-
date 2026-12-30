@@ -3,13 +3,15 @@
 // Split out of `intake-chat.ts` with no change; that file still exports
 // every name.
 import type { MarketingSecondSeat } from "./consent-said";
+import type { MarketingClosingAnswer, MarketingClosingLine }
+  from "./intake-chat-read";
 import type {
   MarketingBrowser, MarketingBrowserConfig,
 } from "./intake-chat-browse";
 import type { MarketingIntakeRuler } from "./talks-n";
 import type {
   MarketingIntakeChatState, MarketingIntakeService, MarketingNeed,
-  MarketingSiteFinding, MarketingUploadLook,
+  MarketingUploadLook,
 } from "@payroll/contract";
 import type { MarketingPorts } from "../ports";
 import type { MarketingDossierPort } from "./intake-chat-profile";
@@ -18,6 +20,8 @@ import type { MarketingTurnFile } from "./intake-chat-facts";
 import type {
   MarketingSocialGuide, MarketingSocialPort, MarketingSocialTurn,
 } from "./intake-chat-social";
+import type { MarketingFormGuide, MarketingFormPort }
+  from "./intake-chat-order-form";
 import type { MarketingPositioningResearcher }
   from "./intake-chat-positioning";
 import type { MarketingIntakeReader } from "./intake-types";
@@ -40,13 +44,18 @@ export type MarketingIntakeAgentInput = {
   /** Answers already known (sign-up, the site study): ask the client
    * only to confirm or correct them, in one short line. */
   prefilled: { field: string; value: string; source: string }[];
+  /** The account manager's seat is taking this reply over. */
+  takenOver?: boolean;
   /** Everything that still stops the hand-over, in words. */
   open: string[];
   /** The sectors we hold, for the agent to resolve the client's words
    * to one. Never shown to the client (LEDGER 4pi). */
   sectors: readonly string[];
   /** Facts of the client's site from the survey (upgrade only). */
-  siteFacts: MarketingSiteFinding[];
+  /** Why the client's site could not be surveyed, if it could not. */
+  siteUnread?: string;
+  /** Whether the survey found a logo on the site. */
+  siteLogo?: "yes" | "no" | "unknown";
   /** The files of this turn, exactly as the record holds them (LEDGER
    * 4pt, am-1): the reply is checked against them. */
   turnFiles: MarketingTurnFile[];
@@ -58,8 +67,12 @@ export type MarketingIntakeAgentInput = {
   positioning?: MarketingIntakeChatState["positioning"];
   /** The social order's own topics (SOC-03); absent for others. */
   social?: MarketingSocialGuide;
+  /** The order's form, for services that have one. */
+  orderForm?: MarketingFormGuide;
   /** What the client's profile holds (4zq): never asked again. */
   profile?: string;
+  /** The order of work for this client (LEDGER 4lu). */
+  orderOfWork?: string;
   /** The agent's own browser over public pages (5dq). */
   browse?: MarketingBrowser;
 };
@@ -75,7 +88,6 @@ export type MarketingIntakeReviewerInput = {
   brief: Record<string, string>; study: MarketingIntakeChatState["study"];
   uploads: { name: string; summary: string }[];
   benchmarks: MarketingIntakeChatState["benchmarks"];
-  directionPicked: string | undefined;
   assetsMissing: MarketingIntakeChatState["assetsMissing"];
   deliverables: string[];
   needs?: MarketingNeed[];
@@ -83,13 +95,17 @@ export type MarketingIntakeReviewerInput = {
   positioning?: MarketingIntakeChatState["positioning"];
   /** The points this reviewer raised before: settled or open now? */
   open?: string[];
+  /** The closing read: each line to say whole or not. */
+  lines?: MarketingClosingLine[];
 };
 /** "Enough to write concepts and build: yes or no, and the gaps." */
 export type MarketingIntakeVerdict = { enough: boolean; gaps: string[];
   /** One sentence in the reviewer's words on this verdict: asked for
    * again where its earlier points are open and it gave none. */
   words?: string | undefined;
-  /** Nice to have; never blocks. */ later?: string[] | undefined };
+  /** Nice to have; never blocks. */ later?: string[] | undefined;
+  /** One answer for each of `lines`. */
+  lines?: MarketingClosingAnswer[] | undefined };
 export type MarketingIntakeReviewer =
   (i: MarketingIntakeReviewerInput) => Promise<MarketingIntakeVerdict>;
 
@@ -118,6 +134,8 @@ export type MarketingIntakeChatDeps = { ports: ChatPorts;
   /** The social form record's answers; organic-social is gated by the
    * social topics only when it is given (the host wiring passes it). */
   social?: MarketingSocialPort;
+  /** The order forms the chat fills and files. */
+  forms?: MarketingFormPort;
   /** What the client typed into the order's own forms, as sentences: a
    * sum found there is the client's (5ca). */
   form?: ((client: string, order: string) => Promise<string[]>) | undefined;

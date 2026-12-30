@@ -4,7 +4,6 @@
 // approves. They prove the wiring and the gates, not the writing.
 import { answered } from './make-testkit.mjs';
 import { cardPickOf } from './card-pick.mjs';
-import { barFor } from './sector-bar.mjs';
 import { reviewOf } from './make-concept.mjs';
 import { figureScreens } from './concept-expand.mjs';
 import { FRESH_SYSTEM } from './fresh-eyes.mjs';
@@ -23,9 +22,7 @@ const cite = (source) => ({ source, cited: `The ${source} was read.` });
 function standInLines(order) {
   return { depth: 'film', scenes: [{ subject: 'The product on its own screen',
     source: 'the screens on file', camera: 'eases closer as the page '
-      + 'scrolls', visitor: 'reads each screen and books a demo' }],
-  barPoints: barFor(order).points.map((p) => ({ point: p.id,
-    how: 'The first screen states the offer and the action.' })) };
+      + 'scrolls', visitor: 'reads each screen and books a demo' }] };
 }
 
 /** The fields the maker writes around the card, the fixes applied. */

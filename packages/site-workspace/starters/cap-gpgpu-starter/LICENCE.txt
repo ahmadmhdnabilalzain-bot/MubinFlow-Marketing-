@@ -1,0 +1,4 @@
+public/poster.jpg, public/poster-phone.jpg: self-made captures of this
+starter's own scene. public/grain.svg: self-made. Code: written for this
+pack; simplex noise in src/shaders/noise.glsl is by Ian McEwan, Ashima
+Arts, MIT licence.

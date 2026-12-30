@@ -167,15 +167,13 @@ export {
   marketingUseMailReader, plainProblems, checkClientMessage, queueClientMessage,
   type MarketingMailReader,
 } from "./client-messages";
-export { answerOpenReadBack, answerReadBack, openOrderReadBack,
-  ORDER_READ_BACK,
-  type OrderReadBack, type PageDraft } from "./order-read-back";
+
 export { HAVE_FORM, receiptOf, runTalk, unconfirmed,
   type TalkReceipt, type TalkSeats } from "./talk-run";
 export { rulesOf } from "./silence";
 export {
   adsOrderWatch, COLL as ADS_ORDER_STATE, makePlan as makeAdsPlan,
-  ORDERS as ADS_ORDERS, type AdsOrderRecord, type AdsState,
+  ORDERS as ADS_ORDERS, type AdsOrderRecord, type AdsState, MAX_TRIES,
 } from "./ads-core";
 export type * from "./ads-ports";
 export { applyLook, isLook, lookOnPng, lookPort } from "./social-look";
@@ -213,6 +211,10 @@ export type { AdsSearchWords, AdsSeen } from "./ads-ports";
 export { adWordsWhy } from "./ads-words-gate";
 export type { AdWords, ClaimProof } from "./ads-words-gate";
 export { GATE } from "./ads-preflight";
+export {
+  adSignKey, ADS_SIGNED, signAsWritten, type AdsSigner,
+  type AdsFilm, type AdsReport,
+} from "./ads-signature";
 export { fileMatter, clearMatter, spendMark, stoppedMatter, FREES,
   TEAM_MATTERS, type Matter }
   from "./team-matter";

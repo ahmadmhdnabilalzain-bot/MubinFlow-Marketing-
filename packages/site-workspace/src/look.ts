@@ -98,7 +98,7 @@ export function lookBeforeBuild(tree: WorkspaceTree, home: string) {
   if (lacks.length) faults.push(`the starter needs files that are not `
     + `there, supply each (a picture, film or model with a record): `
     + lacks.slice(0, NAMED).join(", ") + (lacks.length > NAMED
-      ? ` and ${lacks.length - NAMED} more, as the starter's README lists`
+      ? ` and ${lacks.length - NAMED} more`
       : ""));
   if (faults.length) {
     throw new WorkspaceRefusal("refused", faults.slice(0, 20).join("\n"));

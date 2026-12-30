@@ -43,12 +43,12 @@ export function seed(tree: WorkspaceTree, packs: PackSource, from: string,
   to?: string): Seeded {
   if (!FROM.test(from) || from.split("/").includes("..")) {
     throw new WorkspaceRefusal("bad-input", "from is `<skill>/<dir>`, "
-      + "such as web-developer/templates/spatial-starter");
+      + "such as starters/spatial-starter");
   }
   const found = packs.files(from);
   if (found === null || found.length === 0) {
-    throw new WorkspaceRefusal("not-found", `no files at ${from}: look `
-      + "for the starter with glob");
+    throw new WorkspaceRefusal("not-found", `no starter at ${from}: the `
+      + "starters are named in this tool's description");
   }
   const ok = (rel: string) => usable(rel) && !drawnFile(`${from}/${rel}`);
   const take = found.filter((f) => ok(f.rel));

@@ -1,0 +1,13 @@
+{
+ "note": "Features of one product only.",
+ "features": {
+  "Nakhla - Stock": [
+   "stock counts?",
+   "reorder lists?"
+  ],
+  "Nakhla - Bookings": [
+   "appointments?",
+   "reminders?"
+  ]
+ }
+}

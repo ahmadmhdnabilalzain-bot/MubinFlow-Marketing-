@@ -4,7 +4,6 @@
 // what is still open. The words are the seat's own each time.
 import { settledOf } from './strict-answer.mjs';
 import { liftSeat } from './talk-seats.mjs';
-import fs from 'node:fs';
 import { rowsFor } from './gen-loop-part.mjs';
 import { LoopRefusal } from './gen-loop-config.mjs';
 import { answerOrFile, lastPoints, mendOrHold, quiet, readable }
@@ -16,6 +15,7 @@ import { onNewWork, Refused } from './talk-ruling.mjs';
 import { askerCheck, checked } from './talk-seat.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { usageContext, withUsage } from './usage.mjs';
+import { roleWords } from './role-words.mjs';
 
 export const TALK_FORM = {
   confirm: 'Confirm or not. You raised these points; read what was done. '
@@ -46,12 +46,8 @@ export function seatsOf(ctx) {
   return { maker, reviewer: reviewers.find((r) => r !== maker) };
 }
 
-/** A seat's own instructions, as its pack states them. */
-const ownWords = (id) => fs.readFileSync(
-  new URL(`../../skills/${id}/SKILL.md`, import.meta.url), 'utf8');
-
 export const ruling = (id, body) => `--- you are ${id}, the manager above both `
-  + `---\n${ownWords(id)}\n\n${body}`;
+  + `---\n${roleWords(id)}\n\n${body}`;
 
 /** The talk `id` after the shared helper has filed its one held row, or
  * taken it away: in the job's folder, else on the record. */

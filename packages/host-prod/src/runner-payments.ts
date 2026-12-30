@@ -57,7 +57,7 @@ async function overOrders(h: ProdHost, w: SignupWorld, client: string) {
         await tell(h, client, o.id, still.held.session, `money held: `
           + `client ${client}, order ${o.id}, ${still.held.amountFils} fils `
           + `on page ${still.held.session}, the order asks `
-          + `${still.grossFils - still.creditFils}; nothing was opened`);
+          + `${still.grossFils}; nothing was opened`);
       }
     }
     if (secondsOf(o).length > 0) await w.onHeld(o);

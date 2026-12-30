@@ -11,11 +11,15 @@ import {
   MARKETING_METER_ACTOR, marketingAuditNow, marketingDoor,
   marketingKeyedId, marketingNow, marketingTellOperator,
 } from "./common";
+import { marketingPaidOrders } from "./paid-order";
 import { MarketingFundingIn, MarketingPositionIn } from "./input";
 import type {
   MarketingMeterAnswer, MarketingMeterCode, MarketingMeterPorts,
   MarketingSettingsReader,
 } from "./meter-types";
+
+const aed = (fils: number) =>
+  `${Math.floor(fils / 100)}.${String(fils % 100).padStart(2, "0")}`;
 
 /** The month's position, in dirhams to the fil. */
 export type MarketingPosition = {
@@ -33,24 +37,24 @@ export async function marketingPositionOf(
   const { client: c, period } = d.value;
   const { store } = p;
   const mine = <T extends { period: string }>(r: T) => r.period === period;
-  const [plans, tops, charges, pieces, sets, jobs, costs] =
-    await Promise.all([store.list(c, "plan-approval", mine),
+  const [orders, tops, charges, pieces, sets, jobs, costs] =
+    await Promise.all([marketingPaidOrders(store, c, { period }),
       store.list(c, "top-up", mine), store.list(c, "charge"),
       store.list(c, "piece", mine), store.list(c, "piece-settlement", mine),
       store.list(c, "media-job"), store.list(c, "cost-entry", mine)]);
-  if (!plans.ok || !tops.ok || !charges.ok || !pieces.ok || !sets.ok
+  if (orders === null || !tops.ok || !charges.ok || !pieces.ok || !sets.ok
     || !jobs.ok || !costs.ok) {
     return marketingRefuse("store-failed", "cannot read");
   }
-  const paid = new Set([...plans.records.map((r) => r.record.charge),
-    ...tops.records.flatMap((r) => r.record.charge ?? [])]);
+  const paid = new Set(tops.records.flatMap((r) => r.record.charge ?? []));
   const accepted = new Set(jobs.records.map((r) => r.record)
     .filter((j) => j.state === "accepted").map((j) => j.piece));
   const settled = new Set(sets.records.map((r) => r.record.piece));
   const view = marketingPeriodPosition({
-    charges: charges.records.map((r) => r.record)
+    charges: [...orders.map((o) => ({ amount: aed(o.grossFils),
+      state: "succeeded" as const })), ...charges.records.map((r) => r.record)
       .filter((x) => paid.has(x.id)).map((x) => ({ amount: x.amount,
-        state: x.state })),
+        state: x.state }))],
     ...classify(pieces.records.map((r) => r.record), settled, accepted) });
   if (!view.ok) return marketingRefuse("bad-amount", view.message);
   const cost = marketingSumMoney(costs.records.map((r) => r.record.costAed));

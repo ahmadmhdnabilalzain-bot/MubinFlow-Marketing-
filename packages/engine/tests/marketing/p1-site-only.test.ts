@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   marketingBriefReview, marketingBriefStanding, marketingNextSteps,
-  marketingQuestionsView, marketingUnassumed, marketingWaitsFor,
+  marketingQuestionsView, marketingWaitsFor,
   marketingWhatWaits,
 } from "../../src/marketing";
 import { docOf, facts } from "./e4-kit";
@@ -149,17 +149,6 @@ describe("what waits for the answer and what does not", () => {
     expect(r.blocked.some((b) => b.artifact === "measurement-plan"
       && b.fields !== undefined)).toBe(false);
     expect(marketingWaitsFor("measurement-plan", [])).toEqual([]);
-  });
-});
-
-describe("the recommendation states what it assumed", () => {
-  it("asks for an assumption at each field the brief leaves open", () => {
-    const b = brief();
-    expect(marketingUnassumed(b, [])).toEqual(expect.arrayContaining([
-      "budget.mediaMonthly", `${GOAL}.baselineValue`]));
-    expect(marketingUnassumed(b, [{ field: "budget.mediaMonthly" },
-      { field: `${GOAL}.baselineValue` }, { field: `${GOAL}.targetValue` }]))
-      .toEqual([]);
   });
 });
 

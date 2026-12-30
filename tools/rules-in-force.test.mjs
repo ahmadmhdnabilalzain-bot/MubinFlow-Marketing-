@@ -12,7 +12,7 @@ import { emptyOfInstruction, listFaults, listLines }
 import { loadSupersedes, mapFaults } from "./lib/ledger-supersedes.mjs";
 import { ledgerRows } from "./lib/ledger-digest.mjs";
 import { fixtureRoot } from "./lib/ledger-fixture.mjs";
-import { REPO } from "./lib/knowledge-pool.mjs";
+const REPO = path.resolve(import.meta.dirname, '..');
 
 const LONG = `keep ${"every word of this long rule ".repeat(20)}to the end.`;
 const LEDGER = `# Project Ledger

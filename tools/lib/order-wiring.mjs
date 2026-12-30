@@ -13,6 +13,14 @@ export const MOTIONS = ['live-3d', 'film', 'made-3d'];
  * "static" reads as not chosen, so the client is asked again. */
 export const motionOf = (order) => (MOTIONS.includes(order?.motion?.motion)
   ? order.motion.motion : undefined);
+/** The motion the client chose in the talk, before payment (5dq). */
+export function motionFromIntake(signed, job) {
+  const said = String(signed?.floor?.motion?.value ?? '').toLowerCase()
+    .replace(/\s+/g, '-');
+  const chosen = MOTIONS.filter((m) => said.includes(m));
+  return chosen.length === 1 ? { motion: { motion: chosen[0],
+    by: { role: job === 'client' ? 'client' : 'owner' } } } : {};
+}
 export const BUILT_ON_PICK = ['website-visuals', 'website-design',
   'website-motion'];
 
@@ -91,9 +99,6 @@ export function designBuildProblems(step, rec, order) {
 /** Why a recorded motion choice is refused. */
 export function motionChoiceProblems(choice, order) {
   const out = [];
-  if (!list(order?.picks).length) {
-    out.push('motion: the pick comes before the choice of motion');
-  }
   if (!MOTIONS.includes(choice?.motion)) {
     out.push(`motion: "${choice?.motion}" is not live-3d, film or made-3d`);
   }

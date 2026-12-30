@@ -210,7 +210,8 @@ describe("in the chat", () => {
   it("sends a reply back that says an unread page was checked",
     async () => {
       const { chat, seen } = await chatRig([
-        () => ({ say: "I checked dune-bakery.example and it is fine." }),
+        () => ({ say: "I checked dune-bakery.example and it is fine.",
+          checked: ["dune-bakery.example"] }),
         () => ({ say: "What is your business called?" })]);
       const o = await chat.start({ client: "demo-bakery", order: "o8",
         service: "website" });

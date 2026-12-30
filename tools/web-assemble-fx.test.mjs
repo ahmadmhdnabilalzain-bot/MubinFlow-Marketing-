@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { assemble, summaryOf } from './lib/web-assemble.mjs';
+import { blockSection } from './lib/web-block-list.mjs';
 import { ADAPTERS, FX_HELD_OUT, HINTS } from './lib/web-runtime/registry.mjs';
 import { catalogue, schemaTools } from './lib/web-mounts.mjs';
 import { FILES, IDS, MOUNTS, mountOf, pageOf }
@@ -153,16 +154,7 @@ test('what the bans and the size cap keep out never reaches a block list',
     const cat = catalogue(), list = summaryOf();
     const texts = [JSON.stringify([...cat.values()]),
       fs.readFileSync('org/web-blocks.json', 'utf8'),
-      ...fs.readdirSync('skills/web-blocks').map((f) =>
-        fs.readFileSync(`skills/web-blocks/${f}`, 'utf8')), list];
-    if (fs.existsSync('pool')) {
-      for (const f of fs.readdirSync('pool', { recursive: true })) {
-        const p = path.join('pool', f);
-        if (fs.statSync(p).isFile() && /web-blocks/.test(p)) {
-          texts.push(fs.readFileSync(p, 'utf8'));
-        }
-      }
-    }
+      blockSection(), list];
     for (const id of held) {
       assert.ok(!cat.has(id) && !ADAPTERS[id], `${id}: placeable`);
       const listed = new RegExp(`(^## ${id}$|"id": "${id}"|^- ${id}:`

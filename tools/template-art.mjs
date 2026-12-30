@@ -40,7 +40,7 @@ async function make(p, tail, io) {
 }
 
 export async function main(argv) {
-  await ensureReferences({ pack: ['media-generation'] });
+  await ensureReferences({});
   process.env.MF_JOBS_ROOT ??= path.join(root, 'lab/w-gap-templates/jobs');
   fs.mkdirSync(OUT, { recursive: true });
   const dir = path.join(process.env.MF_JOBS_ROOT, 'internal',

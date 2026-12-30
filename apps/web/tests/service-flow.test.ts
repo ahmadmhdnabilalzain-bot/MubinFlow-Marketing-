@@ -1,7 +1,5 @@
 import { MARKETING_NO_LIST_SHOWN }
   from "@payroll/marketing/marketing";
-import { holding }
-  from "../../../packages/marketing/tests/marketing/services/intake-chat-kit";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import {
   MARKETING_INTAKE_FIELDS, MARKETING_SIGNUP_SERVICES,
@@ -9,7 +7,6 @@ import {
 } from "@payroll/contract";
 import {
   marketingMemoryHost, type MarketingIntakeAgent,
-  type MarketingIntakeReviewer,
 } from "@payroll/marketing/marketing";
 import { memoryRecords } from "@payroll/marketing-worker-service";
 import {
@@ -19,6 +16,8 @@ import { SERVICE_HOOKS, startServiceOrder } from
   "../src/server/service-hooks";
 import { SERVICE_CHATS } from "../src/lib/service-chats";
 import { CLIENT, jobWorld } from "./job-world";
+import { allOf, holding, opening, yesReviewer, STORY } from
+  "../../../packages/marketing/tests/marketing/services/intake-chat-kit";
 import { DIFFERENCE, POSITIONING } from "./positioning-fixture";
 
 // no page here: the test declares that it shows no list
@@ -36,7 +35,7 @@ afterAll(async () => { await w?.kit.close(); });
 const LAUNCH = SERVICE_CHATS.filter((s) => s.launch);
 const GUARD = (service: MarketingIntakeService) => ({
   sector: { words: "A home bakery", id: "food-drink" },
-  benchmarks: [{ url: "https://example.com/", like: "calm" }],
+  benchmarks: [],
   assets: { copy: true, photos: false, logo: false },
   deliverables: [`Your ${service}, as agreed`] });
 const NEEDS = [{ id: "offer", what: "What is sold", step: "concept",
@@ -44,17 +43,14 @@ const NEEDS = [{ id: "offer", what: "What is sold", step: "concept",
   way: "known" as const, status: "met" as const }];
 const floorOf = (service: MarketingIntakeService) => {
   const f = MARKETING_INTAKE_FIELDS[service];
-  return [...f.required, ...f.optional].map((field) => ({ field,
-    value: field === "site" ? (service === "search-optimisation"
-      ? "example.ae" : "none")
-      : field === "language" ? "English"
-      : field === "notReady" ? "nothing" : `answer for ${field}` }));
+  const site = service === "search-optimisation" ? "example.ae" : "none";
+  return allOf(service, [...f.required, ...f.optional].includes("site")
+    ? [{ field: "site", value: site }] : []);
 };
 const peopleFor = (service: MarketingIntakeService): ChatPeople => {
   let n = 0;
-  return { reviewer: (async () => ({ enough: true, gaps: [] })) as
-    MarketingIntakeReviewer,
-  agent: holding((async () => n++ < 1 ? { say: "Tell me about it." }
+  return { reviewer: yesReviewer,
+  agent: holding(opening(async () => n++ < 1 ? { say: "Tell me about it." }
     : { say: `Send this? ${DIFFERENCE}. We deliver: Your ${service}, `
       + "as agreed.", positioning: POSITIONING,
       ready: true, floor: floorOf(service), needs: NEEDS,
@@ -109,15 +105,31 @@ describe("one chat for each service", () => {
       const v = await chatView(ports, "demo-bakery", s);
       expect(v).toMatchObject({ service: s, order: `o-${s}` });
     }
-    const again = await chatAct(ports, peopleFor("logo-identity"),
-      { kind: "start", client: "demo-bakery", order: "o-2",
-        service: "logo-identity" });
-    expect(again).toMatchObject({ ok: false, code: "exists" });
+    const start = (order: string) => chatAct(ports,
+      peopleFor("logo-identity"), { kind: "start", client: "demo-bakery",
+        order, service: "logo-identity" });
+    // the same order's chat is not opened twice
+    expect(await start("o-logo-identity"))
+      .toMatchObject({ ok: false, code: "exists" });
+    // the same service bought again opens for the new order: what was
+    // said stays, and no other service's chat moves
+    const before = await chatView(ports, "demo-bakery", "logo-identity");
+    expect(await start("o-2")).toMatchObject({ ok: true });
+    const next = await chatView(ports, "demo-bakery", "logo-identity");
+    expect(next).toMatchObject({ order: "o-2", status: "open" });
+    expect(next?.turns.slice(0, before?.turns.length))
+      .toEqual(before?.turns);
+    expect(await chatView(ports, "demo-bakery", "website"))
+      .toMatchObject({ order: "o-website" });
+    // a reply in one service's chat is heard there and nowhere else
+    const turns = async (s: string) =>
+      (await chatView(ports, "demo-bakery", s))!.turns.length;
+    const was = [await turns("organic-social"),
+      await turns("logo-identity")];
     await chatAct(ports, peopleFor("organic-social"), { kind: "reply",
       client: "demo-bakery", text: "hello", service: "organic-social" });
-    expect((await chatView(ports, "demo-bakery", "organic-social"))?.turns
-      .length).toBeGreaterThan(
-      (await chatView(ports, "demo-bakery", "logo-identity"))!.turns.length);
+    expect(await turns("organic-social")).toBeGreaterThan(was[0]!);
+    expect(await turns("logo-identity")).toBe(was[1]);
   });
 });
 
@@ -139,14 +151,16 @@ describe("the signed intake starts the order machine (5di)", () => {
       const st = await chatAct(ports, p, { kind: "start",
         client: CLIENT, order: job!.order ?? "o", service: s });
       const rp = await chatAct(ports, p, { kind: "reply",
-        client: CLIENT, text: "all, I like example.com", service: s });
+        client: CLIENT, service: s,
+        text: `all, I like example.com. ${STORY}` });
       const cf = await chatAct(ports, p, { kind: "confirm", ...shownNone,
         client: CLIENT, text: "Confirmed", service: s });
       expect([st.ok, rp.ok, cf.ok], JSON.stringify([st, rp, cf]))
         .toEqual([true, true, true]);
       const done = await chatAct(ports, p, { kind: "hand-over",
         client: CLIENT, service: s });
-      expect(done).toMatchObject({ ok: true, machine: "search-order" });
+      // the yes itself handed over and started it
+      expect(done).toMatchObject({ ok: true, machine: "already" });
       const h = await ports.store.list(CLIENT, "job-history",
         (e) => e.jobNumber === job!.number && e.step === "order-machine");
       expect(h.ok && h.records.map((x) => x.record.ref))

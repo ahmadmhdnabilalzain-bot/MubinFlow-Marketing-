@@ -30,7 +30,7 @@ describe("the hold is wired into each order type", () => {
     await w.book.saveOrder({ id: "s1", client: CLIENT, tier: "standard",
       service: "organic-social", lines: [{ kind: "service", description:
         "Posts", quantity: 1, unitFils: 5000, netFils: 5000 }],
-      netFils: 5000, grossFils: 5000, creditFils: 0, state: "paid",
+      netFils: 5000, grossFils: 5000, state: "paid",
       notices: [], createdAt: h.time.iso(),
       period: { start: "2026-12-08", end: "2026-12-08", days: 1 } });
     const port = serviceJobs(h).socialOrders!;

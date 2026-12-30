@@ -9,8 +9,8 @@ import { fileURLToPath } from "node:url";
 import {
   applyPayEvent, buildPdf, createFlow, ensureInvoice, finishPaid,
   fromFils, handleCallback,
-  invoiceRows, loadPriceTable, loadTexts, maySpendOn, mayStudy, scriptedPay,
-  scriptedProof, showAed, storeBook, storeListMissing, storeStudyFee,
+  closePayPage, invoiceRows, loadPriceTable, loadTexts, maySpendOn, scriptedPay,
+  scriptedProof, showAed, storeBook, storeListMissing,
   storeTiers, studyProgress, supplierOf, uaeDay,
   type PayEvent, type Supplier,
 } from "@payroll/marketing-signup";
@@ -18,7 +18,7 @@ import { livePayOnly } from "@payroll/marketing-pay-stripe";
 // one switch for the host and the web server
 import { paymentsOn } from "../../../apps/web/src/server/flags";
 import type { ProdHost } from "./build";
-import { checkoutHolds } from "./checkout-holds";
+import { cardFailedOf, checkoutHolds } from "./checkout-holds";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   "../../..");
@@ -36,14 +36,13 @@ export async function signupOf(h: ProdHost, o: SignupOptions = {}) {
   const chosen = livePayOnly(await h.vendors.pay(scripted.port),
     process.env);
   const book = storeBook(h.ports.store, h.capabilities.billing);
-  const studyFee = storeStudyFee(h.ports.store, supplier.issuer);
   const texts = loadTexts(o.textsDir ?? path.join(ROOT, "packages",
     "signup", "texts"));
   const prices = loadPriceTable(o.pricesFile ?? process.env[
     "MARKETING_PRICES_FILE"] ?? path.join(ROOT, "org", "prices.json"));
   const holds = checkoutHolds(h.ports.store, h);
   const flow = createFlow({ book, proof: proof.port, pay: chosen.port,
-    supplier, texts, now, studyFee, prices,
+    supplier, texts, now, prices,
     listMissing: storeListMissing(h.ports.store),
     planned: async (c) => {
       const l = await h.ports.store.list(c, "period-budget");
@@ -64,13 +63,16 @@ export async function signupOf(h: ProdHost, o: SignupOptions = {}) {
       payload: { order: order.id } });
   };
   const paidWorld = { book, pay: chosen.port, supplier, now, onPaid,
-    owed: flow.owed, onHeld: holds.onHeld };
+    owed: flow.owed, onHeld: holds.onHeld,
+    onThirdFailure: cardFailedOf(h) };
   const callback = (body: string, sig: string) =>
     handleCallback(paidWorld, body, sig);
   h.useCallback(callback);
   return { flow, book, proof, texts, now, showAed, fromFils,
     provider: chosen.name, pending: scripted.pending,
-    callPending: scripted.call, studyFee, callback,
+    closePage: (client: string, id: string) =>
+      closePayPage({ book, pay: chosen.port }, client, id),
+    callPending: scripted.call, callback,
     /** For the runner's pass: the provider's paid pages, one of them
      * taken as its call-back would be, and a hand-over not yet done. */
     paidSince: chosen.port.paidSince,
@@ -80,8 +82,6 @@ export async function signupOf(h: ProdHost, o: SignupOptions = {}) {
       finishPaid(paidWorld, client, id),
     spend: (client: string) => maySpendOn(book, h.ports.store, client,
       uaeDay(now())),
-    study: async (client: string) =>
-      mayStudy(book, client, await studyFee()),
     progress: (client: string) => studyProgress(h.ports.store, client),
     async pdf(client: string, number: string) {
       const v = await book.invoice(client, number);

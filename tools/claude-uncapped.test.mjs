@@ -77,11 +77,6 @@ test('no Claude call path passes a cost ceiling', () => {
   // the council seat: no SDK budget, no cost stop
   const seat = read('packages/runner/src/council-member.ts');
   assert.doesNotMatch(seat, /maxBudgetUsd/);
-  // the floor step: no maxCostUsd on a Claude call
-  const floor = read(
-    'packages/marketing/src/marketing/services/floor-guide.ts');
-  assert.match(floor,
-    /marketingUncapped\(q\.m\.vendor\) \? \{\}\s*: \{ maxCostUsd: usd \}/);
   // no SDK, runner, queue or reader code stops a run for its cost
   for (const f of ['packages/runner/src/sdk-session.ts',
     'packages/intake-reader/src/sdk-see.ts']) {

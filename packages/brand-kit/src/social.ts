@@ -20,7 +20,7 @@ export const AVATARS: Avatar[] = [
   { platform: "x", px: 400, note: "400 x 400 advised" },
   { platform: "google-business", px: 720, note: "720 x 720 advised" },
   { platform: "youtube", px: 196, note: "renders at 98; supplied at 2x" },
-  { platform: "instagram", px: 1080, note: "size not in the pack: " +
+  { platform: "instagram", px: 1080, note: "no stated size: " +
     "1080 with the subject in the central 60 percent, check the crop" },
 ];
 const SIDES: Variant[] = ["colour", "reversed"];

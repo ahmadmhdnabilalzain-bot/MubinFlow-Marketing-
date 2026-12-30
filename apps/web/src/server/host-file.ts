@@ -39,7 +39,7 @@ function noteOf(attempt: number, events: Ev[]): RunNote {
     state: end?.state ?? "cut-short", reason: end?.reason ?? "",
     turns: end?.turns ?? 0, seconds: end?.seconds ?? 0,
     costMicros: end?.costMicros ?? 0,
-    packFilesRead: end?.packFilesRead ?? [], tools };
+    tools };
 }
 
 function notesIn(folder: string, task: string): RunNote[] {

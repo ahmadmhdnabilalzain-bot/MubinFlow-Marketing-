@@ -59,7 +59,7 @@ async function folderOf(name: keyof typeof CASES) {
     id: order, client, service, period: { start: "2026-12-07",
       end: "2027-01-05", days: 30 }, tier: "start", lines: [{
       kind: "service", description: "Fixture", quantity: 1, unitFils: 100,
-      netFils: 100 }], netFils: 100, grossFils: 100, creditFils: 0,
+      netFils: 100 }], netFils: 100, grossFils: 100, 
     state: "awaiting-payment", notices: [], createdAt: at(1) });
   if (!made.ok) throw new Error(made.message);
   await h.host.close();

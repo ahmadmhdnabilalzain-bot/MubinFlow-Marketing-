@@ -4,6 +4,7 @@
 // with who closed it and how.
 import { z } from "zod";
 import { text } from "./primitives";
+import { marketingWhole } from "./marketing-fields";
 import { MarketingAgentId } from "./marketing-org";
 
 /** A point's id: unique within one document's history. */
@@ -31,8 +32,8 @@ export const MarketingSection = z.string()
 /** A point as a reviewer raises it. */
 export const MarketingPoint = z.strictObject({
   id: MarketingPointId,
-  text: text(1, 300),
-  rule: text(1, 160),
+  text: marketingWhole(),
+  rule: marketingWhole(),
   kind: MarketingPointKind,
   ground: MarketingPointGround.optional(),
   section: MarketingSection.optional(),
@@ -71,7 +72,7 @@ export const MarketingLedgerPoint = z.strictObject({
   by: MarketingAgentId,
   version: z.number().int().min(1),
   text: text(1, 300),
-  rule: text(1, 160),
+  rule: marketingWhole(),
   kind: MarketingPointKind,
   ground: MarketingPointGround.optional(),
   section: MarketingSection.optional(),

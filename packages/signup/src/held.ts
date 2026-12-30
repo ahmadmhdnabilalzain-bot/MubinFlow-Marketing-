@@ -28,7 +28,7 @@ export function changesBought(was: Order, to: Order): boolean {
   if (was.state !== "paid" && !was.held) return false;
   const bought = (o: Order) => JSON.stringify([pageKey({ ...o,
     package: was.package === undefined ? undefined : o.package }),
-  o.grossFils, o.creditFils]);
+  o.grossFils]);
   return bought(was) !== bought(to);
 }
 
@@ -88,7 +88,7 @@ export function holding(o: Order, e: PayEvent, at: string,
 const aed = (fils: number) => `AED ${(fils / 100).toFixed(2)}`;
 
 type Money = Pick<Order, "held" | "pages" | "service" | "tier"
-  | "orderedServices" | "grossFils" | "creditFils" | "differs">;
+  | "orderedServices" | "grossFils" | "differs">;
 
 /** Payments taken on top of the one the order stands on. */
 export const secondsOf = (o: Pick<Order, "differs">) =>
@@ -101,13 +101,13 @@ export function heldReasons(o: Money): string[] {
   const was = o.pages?.[o.held.session]?.split("|")[0];
   const now = o.service ?? (o.orderedServices ?? []).join("+");
   return [o.held.why, `${aed(o.held.amountFils)} was paid; the order now `
-    + `stands at ${aed(o.grossFils - o.creditFils)} for ${o.tier} ${now}.`
+    + `stands at ${aed(o.grossFils)} for ${o.tier} ${now}.`
     + (was && was !== now ? ` The page was made for ${was}.` : "")];
 }
 
 export const secondReason = (o: Money, x: { paidFils: number }) =>
   `A second payment: ${aed(o.held?.amountFils
-    ?? o.grossFils - o.creditFils)} paid for the order, then `
+    ?? o.grossFils)} paid for the order, then `
   + `${aed(x.paidFils)} more.`;
 
 export const SECOND = "We received a second payment for this order. Our "

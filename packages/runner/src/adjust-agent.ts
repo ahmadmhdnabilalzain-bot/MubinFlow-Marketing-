@@ -4,6 +4,7 @@
 // gates are in `marketingAdjustChat`.
 import { MarketingDeclared } from "@payroll/contract";
 import { consentProp } from "./consent-prop";
+import { chatTerms } from "./chat-terms";
 import { fiveServicesRule } from "./five-services";
 import { z } from "zod";
 import type {
@@ -79,7 +80,8 @@ export function runnerAdjustAgent(cfg: IntakeAgentsConfig,
       ...(i.notice ? { refusedBecause: i.notice } : {}) }, null, 1)),
     "Take your next turn."].join("\n\n");
     const r = await marketingRunnerOne(cfg, stats, "account-manager",
-      `${RULES}\n${fiveServicesRule(cfg.root)}`, REPLY, Turn, first);
+      [RULES, fiveServicesRule(cfg.root), chatTerms(cfg.root)].join("\n"),
+      REPLY, Turn, first);
     if (!r.value) throw new Error(r.error ?? "no turn");
     return r.value;
   };

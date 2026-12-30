@@ -19,7 +19,7 @@ const page = (r, lang) => fs.readFileSync(path.join(r.out, lang,
   'index.html'), 'utf8');
 const pictures = (html) => [...html.matchAll(
   /<span class="bk-(?:pic|shot)[^"]*"><img src="([^"]+)"/g)].map((m) => m[1]);
-const photo = new URL('../skills/web-developer/templates/'
+const photo = new URL('../packages/site-workspace/starters/'
   + 'blender-products-starter/public/posters/bottle.jpg', import.meta.url)
   .pathname;
 

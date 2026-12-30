@@ -1,0 +1,89 @@
+{
+ "not": [
+  {"why": [
+    "What the app does on its screens and between messages, not a thing",
+    "the talk says or asks."
+   ],
+   "ids": [
+    "4p", "4ft", "4gq", "4lm", "4qx", "4rg", "4rm", "4rp", "4rx", "4ry",
+    "4uj", "4uk", "4ul", "4vf", "4wj"
+   ]},
+  {"why": [
+    "About the words and pictures of our own website only."
+   ],
+   "ids": [
+    "4tm", "4to", "4xr", "4xt", "4yy"
+   ]},
+  {"why": [
+    "How we build, test, pay for and run the agency, or an order of the",
+    "owner to the lead or about our own website; no client talk turns on it."
+   ],
+   "ids": [
+    "1a", "1b", "4l", "4r", "4s", "4u", "4v", "4w", "4x", "4af", "4bk",
+    "4bs", "4bt", "4bu", "4bv", "4bw", "4bx", "4by", "4ca", "4cb", "4cc",
+    "4cd", "4ce", "4cf", "4cg", "4ch", "4cj", "4ck", "4cn", "4co", "4cs",
+    "4ct", "4cu", "4cv", "4cw", "4cy", "4cz", "4dd", "4de", "4dg", "4dh",
+    "4di", "4dl", "4dm", "4do", "4dp", "4ds", "4dt", "4du", "4dw", "4dy",
+    "4dz", "4ed", "4ee", "4ef", "4eg", "4eh", "4ei", "4ej", "4ek", "4el",
+    "4eq", "4et", "4eu", "4ev", "4ex", "4ez", "4fa", "4fb", "4fc", "4fd",
+    "4fe", "4fg", "4fh", "4fi", "4fj", "4fk", "4fl", "4fn", "4fr", "4fs",
+    "4fv", "4fw", "4fx", "4gd", "4ge", "4gf", "4gn", "4go", "4gp", "4gs",
+    "4gy", "4gz", "4ha", "4hc", "4hf", "4hg", "4hj", "4ib", "4ic", "4id",
+    "4if", "4ih", "4ii", "4il", "4im", "4iq", "4ir", "4is", "4it", "4iu",
+    "4iv", "4iy", "4jc", "4jd", "4je", "4jf", "4ji", "4jj", "4jl", "4jo",
+    "4jp", "4jr", "4jt", "4ju", "4jv", "4jy", "4ka", "4kb", "4kg", "4ki",
+    "4kj", "4kk", "4km", "4ko", "4kr", "4ks", "4kx", "4ky", "4la", "4lb",
+    "4lc", "4lf", "4lh", "4li", "4lk", "4ll", "4ln", "4lr", "4lt", "4lv",
+    "4lw", "4lx", "4ma", "4md", "4mf", "4mh", "4mj", "4ml", "4mm", "4mn",
+    "4mq", "4mr", "4mu", "4mv", "4mx", "4my", "4mz", "4na", "4nb", "4nc",
+    "4nd", "4ni", "4nn", "4np", "4nv", "4nw", "4nx", "4ny", "4nz", "4oa",
+    "4ob", "4of", "4ol", "4on", "4oo", "4op", "4oq", "4ot", "4ou", "4ow",
+    "4ox", "4pd", "4pe", "4pf", "4pl", "4pm", "4pn", "4po", "4pq", "4pr",
+    "4ps", "4pt", "4pv", "4pw", "4py", "4pz", "4qb", "4qc", "4qd", "4qf",
+    "4qi", "4qk", "4ql", "4qq", "4qu", "4qv", "4qz", "4ra", "4rc", "4rd",
+    "4ri", "4rj", "4rt", "4rv", "4sa", "4sg", "4sh", "4si", "4sj",
+    "4sk", "4sm", "4sr", "4sv", "4sw", "4sx", "4sy", "4sz", "4td", "4te",
+    "4tf", "4tg", "4th", "4ti", "4tk", "4tl", "4tn", "4tr", "4ts", "4ua",
+    "4ub", "4ud", "4ue", "4ug", "4uh", "4ui", "4up", "4uq", "4ur", "4us",
+    "4ut", "4uw", "4ux", "4uz", "4va", "4vb", "4vd", "4ve", "4vg", "4vh",
+    "4vj", "4vl", "4vm", "4vn", "4vo", "4vp", "4vq", "4vr", "4vs", "4vt",
+    "4vu", "4vx", "4wg", "4wo", "4wp", "4wq", "4wr", "4ws", "4wt", "4wu",
+    "4wv", "4ww", "4wx", "4xc", "4xe", "4xf", "4xg", "4xh", "4xi", "4xj",
+    "4xk", "4xl", "4xo", "4xu", "4xv", "4xx", "4xy", "4xz", "4ya", "4yb",
+    "4yd", "4yf", "4yi", "4yl", "4ym", "4yo", "4yp", "4yq", "4yr", "4ys",
+    "4yt", "4yu", "4yv", "4yw", "4yx", "4zc", "4zf", "4zg", "4zn", "4zr",
+    "4zs", "4zu", "4zw", "4zy", "4zz", "5aa", "5ab", "5ac", "5ae", "5aj",
+    "5ak", "5al", "5am", "5an", "5ao", "5aq", "5au", "5az", "5bg", "5bh",
+    "5bi", "5bj", "5bk", "5bl", "5bm", "5bn", "5bo", "5bp", "5bt", "5cc",
+    "5ce", "5cf", "5cg", "5ch", "5ci", "5cj", "5cl", "5cn", "5co", "5cp",
+    "5cq", "5cr", "5cs", "5ct", "5cx", "5cy", "5da", "5db", "5dc", "5dd",
+    "5de", "5df", "5dg", "5dh", "5dl", "5dm", "5dn", "5do", "5dr", "5ds",
+    "5dt", "5du", "5dx"
+   ]},
+  {"why": [
+    "How a piece is made, written, designed or judged: the seats that make",
+    "and judge it hold it; the talk neither promises nor decides it."
+   ],
+   "ids": [
+    "3g", "3h", "4e", "4i", "4k", "4n", "4t", "4ad", "4ae", "4ai", "4ao",
+    "4as", "4at", "4au", "4aw", "4ax", "4az", "4ba", "4bc", "4bl", "4cm",
+    "4cp", "4cq", "4cr", "4cx", "4da", "4db", "4dc", "4dk", "4dq", "4dr",
+    "4dv", "4dx", "4eb", "4en", "4eo", "4ep", "4er", "4ey", "4fq",
+    "4gt", "4gu", "4gv", "4gw", "4gx", "4hl", "4hm", "4hy", "4ik", "4in",
+    "4ip", "4iw", "4ix", "4iz", "4ja", "4jb", "4jg", "4jh", "4jn", "4jw",
+    "4jz", "4ke", "4kl", "4kp", "4kq", "4ku", "4kw", "4kz", "4ld",
+    "4lg", "4lj", "4lo", "4lp", "4me", "4mg", "4mi", "4ms", "4mt", "4mw",
+    "4ne", "4nf", "4ng", "4nh", "4nj", "4nk", "4nl", "4nm", "4ns",
+    "4nt", "4nu", "4og", "4oh", "4oi", "4or", "4os", "4oy", "4oz", "4pa",
+    "4pb", "4pc", "4pk", "4pu", "4px", "4qg", "4qj", "4qm", "4qn",
+    "4qo", "4rb", "4rf", "4sd", "4se", "4sf", "4sl", "4sn", "4sp",
+    "4sq", "4ss", "4st", "4su", "4ta", "4tb", "4tc", "4tj", "4tp", "4tq",
+    "4ty", "4uc", "4vc", "4vi", "4vy", "4wa", "4wh", "4wk", "4wl", "4xn",
+    "4xp", "4xq", "4xs", "4yg", "4yh", "4yj", "4yk", "4yn", "4za", "4zb",
+    "4zd", "4zi", "4zj", "4zk", "4zl", "4zm", "4zo", "4zt", "4zx", "5ad",
+    "5af", "5ag", "5ah", "5ai", "5ap", "5ar", "5as", "5at", "5av", "5aw",
+    "5ax", "5bb", "5bc", "5bd", "5be", "5bq", "5br", "5bs", "5cb",
+    "5cd", "5ck", "5cm", "5cu", "5cv", "5cz"
+   ]}
+ ]
+}

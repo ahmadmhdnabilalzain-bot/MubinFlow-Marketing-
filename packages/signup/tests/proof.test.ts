@@ -121,12 +121,11 @@ describe("nothing but the verified event opens the gate", () => {
   it("offers no flow call that marks an order paid", () => {
     expect("markPaid" in world().flow).toBe(false);
   });
-  it("stays shut for credit, notices, a session or a failed payment",
+  it("stays shut for notices, a session or a failed payment",
     async () => {
       const w = world();
       const { client } = await signedUp(w);
-      for (const flag of [{ creditFils: 100 }, { session: "cs_trial" },
-        { creditedTo: "x" }, { invoice: "INV-1" },
+      for (const flag of [{ session: "cs_trial" }, { invoice: "INV-1" },
         { state: "payment-failed" }]) {
         const r = await spendFor(w, client, flag);
         expect(r.ok, JSON.stringify(flag)).toBe(false);

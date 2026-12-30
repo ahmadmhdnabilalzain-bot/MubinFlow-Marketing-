@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const NEEDS = ['pack', 'guidelines', 'evidence', 'pictures', 'files'];
+const NEEDS = ['evidence', 'pictures', 'files'];
 const EXPANDS = { sentNeeds: ['pictures', 'files'],
   evidencePictures: ['pictures'] };
 const CALLS = ['ensureReferences', 'marketingEnsureReferences'];

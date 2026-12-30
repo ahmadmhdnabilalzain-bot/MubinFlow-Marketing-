@@ -20,7 +20,7 @@ const text = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 
 /** The door's reasons that have a sentence of their own. */
 const WHY: Record<string, string> = { changing: "changing",
-  changed: "changed", "already made": "made" };
+  changed: "changed", "already made": "made", unsigned: "changing" };
 
 async function act(f: FormData, said: string,
   a: (plan: string) => AdsAct | null) {
@@ -45,7 +45,7 @@ export async function approveAd(f: FormData) {
 }
 
 export async function changeAd(f: FormData) {
-  if (tooLong(text(f, "note"), "other")) {
+  if (tooLong(text(f, "note"))) {
     redirect(withoutBase(`/ads-preview/${encodeURIComponent(
       text(f, "order"))}/${encodeURIComponent(text(f, "plan"))}`)
       + "?e=too-long");
@@ -110,7 +110,7 @@ export async function tellCause(f: FormData) {
   const order = text(f, "order"), here = place(order, text(f, "plan"));
   const seat = await requireClientPerson();
   if (seat.signer.role !== "client-owner") redirect(`${here}?e=role`);
-  if (tooLong(text(f, "words"), "cause")) redirect(`${here}?e=too-long`);
+  if (tooLong(text(f, "words"))) redirect(`${here}?e=too-long`);
   if (marketingCardRefusal(text(f, "words"))) redirect(`${here}?e=card`);
   await heard(seat.client, "ad-cause", text(f, "words"));
   const door = await adsDoor();

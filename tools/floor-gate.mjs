@@ -133,8 +133,7 @@ export async function floorVerdict(a, d = {}) {
   if (a.judgeBy === 'owner') throw new Error(`floor judge: ${OWNER_ONLY}`);
   paidPlace(a.out);
   if (d.ensure) await d.ensure();
-  else await ensureReferences({ pack: ['creative-director'],
-    guidelines: true });
+  else await ensureReferences({});
   const m = await import('../packages/marketing/src/marketing/index.ts');
   const { withUsage } = await import('./lib/usage.mjs');
   const { claudeAsk } = await import('./lib/claude-ask.mjs');
@@ -175,10 +174,7 @@ export async function floorVerdict(a, d = {}) {
     const v = await m.marketingFloorJudge(deps, { job: a.job, kind: a.kind,
       subject: a.subject, round, sector: a.sector, ours,
       ...(a.concept ? { concept: a.concept } : {}),
-      ...(a.words ? { words: a.words } : {}),
-      guidelines: m.marketingFloorGuidelinesInUse(
-        (await import('../packages/contract/src/index.ts'))
-          .marketingFloorSectorOf(a.sector) ?? 'all', a.kind, root) });
+      ...(a.words ? { words: a.words } : {}) });
     return await askedIfStands(v, deps, piecePrint(a.ours));
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 }

@@ -2,6 +2,7 @@
 // made in advance through Blender, only where chosen, never else;
 // compressed for desktop and phone with a still; made once per site. No paid
 // call.
+import { withBasis } from './lib/judge-basis-testkit.mjs';
 import { test } from 'node:test';
 import { docsDir } from './lib/card-record.mjs';
 import { reviewOf } from './lib/picture-judge.mjs';
@@ -278,7 +279,7 @@ test('the film port asks the writer and uses the film road', async () => {
 test('the judge gets a film as its note, never as frames (4ox)', async () => {
   const dir = temp();
   const { file } = await film({ dir });
-  const order = orderOf('made-3d');
+  const order = withBasis(dir, orderOf('made-3d'));
   const card = path.join(dir, 'order.json');
   fs.mkdirSync(docsDir(card), { recursive: true });
   const noted = [];

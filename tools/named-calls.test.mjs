@@ -13,13 +13,11 @@ import { readComment } from './lib/comment-reading.mjs';
 import { metered } from './lib/copy-review-command.mjs';
 import { sheetAsk } from './lib/document-read.mjs';
 import { sheetOf } from './lib/document-sheet.mjs';
-import { entries } from './lib/interaction-index.mjs';
 import { deps, scratch } from './lib/interaction-testkit.mjs';
 import { fakeCommand } from './lib/open-talk-testkit.mjs';
 import { factsOf, readBack } from './lib/read-back.mjs';
 import { pageOf } from './lib/readback-testkit.mjs';
 import { screenChoiceCommand } from './lib/screen-choice-command.mjs';
-import { barFor } from './lib/sector-bar.mjs';
 import { withOrderFile } from './lib/sector-bar-door.mjs';
 import { ideaChooser } from './lib/social-ideas-first.mjs';
 import { withUsage } from './lib/usage.mjs';
@@ -129,7 +127,7 @@ test('the screen choice seats are named', async () => {
 
 test('the interaction step seats are named', async (t) => {
   const { ctx } = scratch(t);
-  const kit = deps(entries());
+  const kit = deps();
   const d = door((q) => kit.ask(q));
   const r = await interactionStep(ctx, { ...kit, ask: d.ask });
   assert.equal(r.ok, true, r.message);

@@ -98,7 +98,7 @@ Needs: client-brief, access-checklist, agency-recommendation.
 
 #### `budget-allocation`
 Service: always. Cadence: monthly.
-Client approval: always. Release: yes, by client.
+Client approval: none. Release: yes, by agent (managing-director).
 Screen: plan.
 Needs: marketing-strategy.
 
@@ -144,7 +144,7 @@ logo-routes (logo-sold-alone).
 
 #### `creative-direction`
 Service: always. Cadence: monthly.
-Client approval: always. Release: yes, by client.
+Client approval: none. Release: yes, by agent (account-manager).
 Screen: plan.
 Needs: marketing-strategy, content-pillars, research-dossier, brand-guidelines,
 work-request (work-from-request), arabic-brand-sheet (piece-carries-arabic),

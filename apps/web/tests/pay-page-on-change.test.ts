@@ -79,7 +79,7 @@ async function paying() {
   const paid = async (session: string) => {
     const o = await read();
     const c = w.callPending({ id: `evt-${session}`, kind: "paid", session,
-      client, period: order.id, amount: o.grossFils - o.creditFils,
+      client, period: order.id, amount: o.grossFils,
       currency: "AED" });
     return w.callback(c.body, c.signature);
   };

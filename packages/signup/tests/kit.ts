@@ -2,14 +2,14 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  marketingFixture, marketingMemoryHost,
+  marketingMemoryHost,
 } from "@payroll/marketing/marketing";
 import {
   marketingPeriodKey, type MarketingPlanPeriod,
 } from "@payroll/contract";
 import {
   createFlow, handleCallback, loadTexts, scriptedPay,
-  scriptedProof, storeBook, storeStudyFee, storeTiers, tierLinesFrom,
+  scriptedProof, storeBook, storeTiers, tierLinesFrom,
   type PriceTable, type Supplier,
 } from "../src";
 
@@ -35,7 +35,7 @@ export const PERIOD_KEY = "2026-12-20-45d";
 export const keyOf = (o: { period: MarketingPlanPeriod }) =>
   marketingPeriodKey(o.period);
 
-export function world(opts: { fee?: string; strict?: boolean;
+export function world(opts: { strict?: boolean;
   /** LEDGER 4re: what a job order's payment waits on. */
   brief?: { confirmed: boolean }; prices?: PriceTable;
   paymentsOn?: boolean;
@@ -52,7 +52,6 @@ export function world(opts: { fee?: string; strict?: boolean;
   const flow = createFlow({ book, proof: proof.port, pay: pay.port,
     supplier, texts, now,
     tiers: storeTiers(host.ports.store, now),
-    studyFee: storeStudyFee(host.ports.store, supplier.issuer),
     ...(opts.strict ? { strictJobs: true } : {}),
     // every order is paid for only on a full intake list and a price
     listMissing: async () => brief.confirmed ? [] : ["your brief"],
@@ -62,16 +61,7 @@ export function world(opts: { fee?: string; strict?: boolean;
       ? { unpriced: async (c: string) => opts.unpriced!(c) } : {}),
     ...(opts.paymentsOn === undefined ? {}
       : { paymentsOn: () => opts.paymentsOn! }) });
-  /** Sets the study fee the operator's record holds (none: unset). */
-  const setFee = async (fee: string) => {
-    const rec = marketingFixture("operator-settings-record");
-    const r = await host.ports.store.create(supplier.issuer,
-      "operator-settings", { ...rec, settings: {
-        ...(rec.settings as object), studyFee: fee } });
-    if (!r.ok) throw new Error(r.message);
-  };
-  return { flow, book, proof, pay, texts, supplier, now, host, setFee, brief,
-    ready: opts.fee ? setFee(opts.fee) : Promise.resolve() };
+  return { flow, book, proof, pay, texts, supplier, now, host, brief };
 }
 
 /** A new client signed up and holding an order for its period. */
@@ -122,7 +112,7 @@ export async function payByEvent(w: ReturnType<typeof world>,
   const p = (await w.book.order(client, id))!;
   const c = w.pay.call({ id: `evt-${id}`, kind: "paid",
     session: p.session!, client, period: p.id,
-    amount: p.grossFils - p.creditFils, currency: "AED" });
+    amount: p.grossFils, currency: "AED" });
   const done = await handleCallback({ book: w.book, pay: w.pay.port,
     supplier: w.supplier, now: w.now }, c.body, c.signature);
   if (!done.ok) throw new Error(done.code);

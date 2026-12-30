@@ -1,0 +1,81 @@
+{
+ "note": "Read by code only: reference recordings of each sector.",
+ "rows": {
+  "gaming-sports-entertainment": [
+    "landonorris",
+    "messenger-abeto",
+    "star-atlas",
+    "tracing-art",
+    "siena-film"
+  ],
+  "automotive-mobility": [
+    "forge",
+    "rivian",
+    "lightship",
+    "pebble",
+    "polestar"
+  ],
+  "real-estate-architecture-hospitality": [
+    "hubtown",
+    "bbf",
+    "explore-primland",
+    "springs",
+    "casa-momo"
+  ],
+  "luxury-fashion-watchmaking": [
+    "cartier-watches-and-wonders",
+    "cartier-le-choeur-des-pierres",
+    "gucci-dive",
+    "moncler-grenoble",
+    "dior",
+    "dior"
+  ],
+  "finance-commodities-web3": [
+    "montfort",
+    "zentry",
+    "igloo-inc",
+    "kpr",
+    "everswap"
+  ],
+  "tech-ai-saas": [
+    "oryzo",
+    "kriss-ai",
+    "terminal-industries",
+    "autopilot",
+    "navigate"
+  ],
+  "healthcare-biotech-wellness": [
+    "vibrant-wellness",
+    "m2-clinic",
+    "seed",
+    "google-cloud-healthcare",
+    "anima-wellness"
+  ],
+  "energy-industrial-engineering": [
+    "on-energy",
+    "zettajoule",
+    "hanwha-ocean",
+    "anduril",
+    "general-fusion"
+  ],
+  "food-beverage-culinary": [
+    "good-meat",
+    "santioni-spirits",
+    "chartogne-taillet",
+    "kombu",
+    "umami-land"
+  ],
+  "museums-culture-education": [
+    "pendereckis-garden",
+    "artis-milky-way",
+    "esa-eclipse-trio",
+    "bennos-light",
+    "monet-100"
+  ],
+  "climate-sustainability-non-profit": [
+    "sea-shepherd-no-fishing-net",
+    "rspca-animal-futures",
+    "floema"
+  ]
+ }
+}

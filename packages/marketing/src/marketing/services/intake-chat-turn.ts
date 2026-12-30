@@ -58,7 +58,8 @@ MarketingIntakeAgentInput => ({
   prefilled: Object.entries(st.prefilled ?? {}).map(([field, source]) =>
     ({ field, value: st.floor[field]?.value ?? "", source })),
   open: marketingChatProblems(st, true), sectors: MARKETING_SECTORS,
-  siteFacts: st.study?.findings ?? [],
+  ...(st.study?.read === false ? { siteUnread: st.study.why } : {}),
+  ...(st.study?.read === true ? { siteLogo: st.study.logoFound } : {}),
   ...(st.research ? { research: marketingResearchShown(st) } : {}),
   ...(st.positioning ? { positioning: st.positioning } : {}),
   turnFiles: marketingTurnFiles(st),
@@ -68,7 +69,7 @@ export function reviewInput(st: MarketingIntakeChatState):
 MarketingIntakeReviewerInput {
   return { service: st.service,
     scenario: marketingChatScenario(st) ?? "new",
-    benchmarks: st.benchmarks, directionPicked: st.directionPicked,
+    benchmarks: st.benchmarks,
     assetsMissing: st.assetsMissing,
     deliverables: st.deliverables?.list ?? [],
     ...(st.needs ? { needs: st.needs } : {}),

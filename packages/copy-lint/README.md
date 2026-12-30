@@ -17,7 +17,7 @@ the rule and the exact words; none is a score.
 - **Signs of machine-written copy** (warning, rules `ai-tell-1` to
   `ai-tell-11`, plus `ai-tell-6-format`, `ai-tell-10-numerals` and
   `ai-tell-11-mic-drop`): the eleven families in
-  `skills/taste/ai-tells.md`. Family 9 (words left in for whoever
+  the package's own rules. Family 9 (words left in for whoever
   asked) is an error; family 11 is always a warning.
 - **Client voice** (error, rule `voice`): a JSON file per client, see
   `tests/fixtures/voice-cafe.json`. It holds `avoid` words with a
@@ -30,7 +30,7 @@ taa marbuta variants, and allows one attached prefix letter.
 
 ## Verdict
 
-`lintCopy` returns the verdict from `skills/taste/ai-tells.md`:
+`lintCopy` returns a verdict:
 `fail`, `fix_and_pass` or `no_signs_found`, with the reasons. Its
 thresholds are ours, not a published standard. `pass` is true when no
 error finding is left and the verdict is not `fail`. `no_signs_found`
@@ -42,8 +42,7 @@ rival's page) is not answerable by a rule.
 Seen, in English and Arabic: signposting openers, stacked hedges,
 filler phrases, borrowed gravity, empty scenery, false ranges (plural
 noun to plural noun, or a stock pair such as sunrise to sunset) and
-upbeat endings. Arabic also has the empty intensifiers from
-`skills/arabic-editor/frameworks/machine-made-phrasing.md`. The
+upbeat endings. Arabic also has the empty intensifiers. The
 mic-drop check flags a closing paragraph of four words or fewer that
 follows a paragraph of eight or more. Each match is a prompt to
 rewrite from a fact, and a plain use ("open from Monday to Friday",

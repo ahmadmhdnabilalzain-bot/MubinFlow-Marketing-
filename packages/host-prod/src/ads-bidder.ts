@@ -19,10 +19,11 @@ export function bidderOf(ask: Ask | null,
   return async (client, order, line, note) => {
     const f = await form(order);
     if (!ask || !f) throw new Error(NONE);
-    const text = await ask({ role: "ppc-specialist", system: SYSTEM,
+    const text = await ask({ system: SYSTEM,
+      role: "ppc-specialist",
       task: `Platform: ${line.platform}\nGoal: ${f.goal}\nPlaces: `
         + `${f.emirates.join(", ")}\nLanguages: ${f.languages.join(", ")}`
-        + `\nDaily budget: AED ${line.dailyAed}\nDays: ${line.days}`
+      + `\nDaily budget: AED ${line.dailyAed}\nDays: ${line.days}`
         + (note ? (line.bid ? `\nYour last cap: AED ${line.bid.aed}, `
           + `because: ${line.bid.why}` : "")
           + `\nSaid against your last cap: ${note}` : "") });

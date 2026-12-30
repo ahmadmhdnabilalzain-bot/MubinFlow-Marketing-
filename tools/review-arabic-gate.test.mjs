@@ -25,7 +25,8 @@ function copyOf() {
 // Lines taken out since their group's gate run, awaiting the next one
 // (4wa: no paid run before launch). Every line still shown must be the
 // approved one, so any other difference fails.
-const AWAITING = ['client.order.step.hosting', 'client.piece.preview'];
+const AWAITING = ['client.order.step.hosting', 'client.piece.preview',
+  'client.order.auto.floor-guidelines'];
 
 async function awaitingProblems(dir, group) {
   const gate = await import('../packages/arabic-gate/src/index.ts');

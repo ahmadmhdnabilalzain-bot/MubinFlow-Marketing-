@@ -35,14 +35,6 @@ export function callsOf(d: RunData, taskId: string): Tool[] {
     .filter((e): e is Tool => e.kind === "tool");
 }
 
-/** The pack files an agent read in a task. */
-export function packsOf(d: RunData, taskId: string): string[] {
-  const t = d.tasks.find((x) => x.task.id === taskId);
-  const read = (t?.attempts ?? []).flatMap((a) => a.events).flatMap((e) =>
-    e.kind === "end" ? e.packFilesRead : []);
-  return [...new Set(read)];
-}
-
 /** The documents an agent opened in a task, as the tool was asked. */
 export function readsOf(d: RunData, taskId: string):
   { artifact: string; version?: number }[] {

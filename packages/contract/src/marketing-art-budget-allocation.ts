@@ -9,6 +9,7 @@ import {
   marketingFigureValue,
   marketingKnown,
   marketingKnownAskedAssumed,
+  marketingKnownAsked,
   marketingOptionalSection,
   marketingOrNotApplicable,
   marketingProse,
@@ -43,10 +44,10 @@ const VerdictAsk = marketingSection({
 
 const UnitEconomics = marketingSection({
   priceBasis: z.enum(["ex-vat", "inclusive"]),
-  averageOrder: Amount,
+  averageOrder: marketingKnownAsked(Money),
   vatAdjustment: MarketingPercent.optional(),
   contributionPerOrder: z.strictObject({
-    amount: Amount,
+    amount: marketingKnownAsked(Money),
     arithmetic: marketingProse(1200),
   }),
   breakEvenRoas: Ratio,
@@ -57,7 +58,7 @@ const UnitEconomics = marketingSection({
     perMonth: MarketingMeasure,
     arithmetic: marketingProse(1200),
   }),
-  costCeiling: Amount,
+  costCeiling: marketingKnownAsked(Money),
   canTheBudgetBuyIt: z.strictObject({
     budgetBuys: MarketingMeasure,
     restComesFrom: marketingProse(800),
@@ -146,7 +147,7 @@ function checkTotals(a: z.infer<typeof Allocation>, ctx: z.RefinementCtx) {
 }
 
 const Allocation = marketingSection({
-  envelope: Amount,
+  envelope: marketingKnownAsked(Money),
   channelLines: marketingTable(ChannelLine, { min: 1 }),
   ownedChannels: z.strictObject({
     spend: Amount,

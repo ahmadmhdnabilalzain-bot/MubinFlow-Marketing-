@@ -26,9 +26,9 @@ Readonly<Record<MarketingTalkChannel, MarketingTalkAct>> = {
   "attempt-judge": "attempt",
   "meeting-decisions": "meeting", "meeting-action": "meeting",
   lesson: "changed", "intake-watch": "own",
-  "intake-review": "own", "build-review": "own", "floor-guide": "own",
+  "intake-review": "own", "build-review": "own",
   "floor-judge": "own", "team-queue": "own", "arabic-approve": "own",
-  "reader-panel": "own", "read-back-page": "own",
+  "reader-panel": "own",
   "search-change-set": "own", "ad-reading": "own", "contact-check": "own",
   // a new reply, read by the passing seat, then sent
   support: "own",

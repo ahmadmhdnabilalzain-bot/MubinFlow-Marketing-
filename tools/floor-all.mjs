@@ -168,11 +168,10 @@ export async function main(argv) {
   paidPlace(a.out);
   return floorRow(a, async () => {
     const ev = evidenceNow();
-    await ensureReferences({ pack: ['creative-director'],
-      guidelines: true, evidence: true, pictures: splitRefused(
-        evidencePictures(ev, referencesOf(a.kind, a.sector), root)).reach,
-      ...(a.sector ? { videoNotes: { sector: a.sector, job: a.job } }
-        : {}) });
+    await ensureReferences({ evidence: true, pictures: splitRefused(
+      evidencePictures(ev, referencesOf(a.kind, a.sector), root)).reach,
+    ...(a.sector ? { videoNotes: { sector: a.sector, job: a.job } }
+      : {}) });
     const { claudeAsk } = await import('./lib/claude-ask.mjs');
     return judged(a, ev, claudeAsk);
   });

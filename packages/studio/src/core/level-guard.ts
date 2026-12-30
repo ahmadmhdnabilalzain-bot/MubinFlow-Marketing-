@@ -1,7 +1,7 @@
 // M7: holds motion to a declared level, 1 to 4. The numbers are in
 // level-table.ts; this file reads motion facts and returns refusals.
 import {
-  LEVEL_MIN, LEVEL_RULES, REST_FILE, type Level, type Rule,
+  LEVEL_MIN, LEVEL_RULES, type Level, type Rule,
 } from './level-table';
 
 export type { Level } from './level-table';
@@ -41,7 +41,6 @@ export interface Finding {
   readonly subject: string;
   readonly value: number;
   readonly limit: number;
-  readonly file: string;
   readonly sentence: string;
 }
 
@@ -114,15 +113,14 @@ const pct = (r: Rule, x: number): string => {
 
 function sentence(r: Rule, f: MotionFact, v: number, lim: number, l: Level) {
   if (r.id === 'squash' || r.id === 'full-rotation') {
-    return `${f.subject}: ${r.label} is not allowed at motion level ${l} `
-      + `(${r.file}).`;
+    return `${f.subject}: ${r.label} is not allowed at motion level ${l}.`;
   }
   if (r.id === 'stutter-hold') {
     return `${f.subject}: a hold of ${f.holdFrames} frames between moves `
-      + `reads as a stutter; use 0 or at least 4 (${r.file}).`;
+      + `reads as a stutter; use 0 or at least 4.`;
   }
   return `${f.subject}: ${r.label} is ${pct(r, v)}, over the limit of `
-    + `${pct(r, lim)} at motion level ${l} (${r.file}).`;
+    + `${pct(r, lim)} at motion level ${l}.`;
 }
 
 function restFinding(f: MotionFact, l: Level): Finding | null {
@@ -132,9 +130,8 @@ function restFinding(f: MotionFact, l: Level): Finding | null {
   }
   return {
     rule: 'rest-before-reading', subject: f.subject, value: v, limit: 0,
-    file: REST_FILE,
     sentence: `${f.subject}: still moving when its reading time begins `
-      + `(${-v} frames short of rest) at motion level ${l} (${REST_FILE}).`,
+      + `(${-v} frames short of rest) at motion level ${l}.`,
   };
 }
 
@@ -151,7 +148,7 @@ export function checkLevel(
       const lim = r.max[level];
       if (x === undefined || lim === null || x <= lim + 1e-9) continue;
       findings.push({
-        rule: r.id, subject: f.subject, value: x, limit: lim, file: r.file,
+        rule: r.id, subject: f.subject, value: x, limit: lim,
         sentence: sentence(r, f, x, lim, level),
       });
     }

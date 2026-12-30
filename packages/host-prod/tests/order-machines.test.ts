@@ -3,6 +3,7 @@
 // refused) puts the start unit; the unit's handler is the production
 // starter; it hands the verified payment to the machine of the order's
 // service, which marks the order paid and makes its first step.
+import { marketingExamplesBlock } from "@payroll/contract";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
@@ -139,7 +140,7 @@ describe("a signed paid event reaches each order machine", () => {
     fs.writeFileSync(file, JSON.stringify({ client: CLIENT, job: "client",
       jobNumber: "J-1", orderId: w.order, pictures: 5, shortlist: ["a",
         "b", "c", "d", "e"], brand: { kind: "existing" }, orderVersion: 1,
-      signed: ["floor-guidelines", "council-record"],
+      signed: ["council-record"],
       records: [{ artifact: "council-record" }] }));
     const { runJobs } = await import("@payroll/marketing-worker-service");
     const { jobsEnv } = await import("../src/runner-steps");
@@ -331,7 +332,6 @@ describe("a signed paid event reaches each order machine", () => {
         status: "handed-over", sector: "food-drink", scenario: null,
         turns: [], brief: {}, briefVersion: 1, uploads: [],
         study: null, ready: true, startedAt: at,
-        directionPicked: "refined-wordmark",
         floor: { names: { value: "Demo Bakery", at },
           feel: { value: "warm, friendly", at },
           usages: { value: "Shop sign, boxes", at } } } as never);
@@ -343,7 +343,9 @@ describe("a signed paid event reaches each order machine", () => {
         intake?: unknown }>("logo-order-file", `${CLIENT}/${OID}`);
       expect(file?.intake).toEqual({ name: "Demo Bakery",
         sector: "food-drink", feelings: "warm, friendly",
-        uses: "Shop sign, boxes", direction: "refined-wordmark",
+        uses: "Shop sign, boxes",
+        // 5dv: the examples block rides with it, here saying none
+        clientExamples: marketingExamplesBlock([]),
         // 4zq: the client's one profile travels with the intake
         facts: ["brand: warm, friendly", "business: Demo Bakery",
           "answer: Shop sign, boxes"] });
@@ -365,10 +367,11 @@ describe("a signed paid event reaches each order machine", () => {
     const records = pgRecords(h.db, h.time.iso);
     expect(await records.get("logo-order-events", `${CLIENT}/${OID}`))
       .toEqual([{ kind: "intake" }, { kind: "brief-confirmed" },
+        { kind: "brief-approved", said: "yes", at: expect.any(String) },
         { kind: "paid", at: expect.any(String) }]);
     await m.paid(p);
     expect((await records.get<unknown[]>("logo-order-events",
-      `${CLIENT}/${OID}`))!.length).toBe(3);
+      `${CLIENT}/${OID}`))!.length).toBe(4);
     await h.close();
   }, 60_000);
 });

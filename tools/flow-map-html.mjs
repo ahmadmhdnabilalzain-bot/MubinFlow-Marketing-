@@ -66,8 +66,8 @@ function lane(s) {
 }
 
 function gapList(map) {
-  const items = map.gaps.map((g) => `<li class="no">${esc(g.step ??
-    g.pack ?? g.role)}: ${esc(g.gap)}</li>`).join('');
+  const items = map.gaps.map((g) => `<li class="no">${
+    esc(g.step)}: ${esc(g.gap)}</li>`).join('');
   return `<section class="gaps"><h2>Gaps the code reports ` +
     `(${map.gaps.length})</h2><ul>${items}</ul></section>`;
 }

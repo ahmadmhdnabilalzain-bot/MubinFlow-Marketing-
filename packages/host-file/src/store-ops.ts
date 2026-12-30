@@ -5,7 +5,7 @@
 // same records, versions, leases and counters, because that Store is
 // the one that decided them the first time.
 import {
-  marketingStoredRefusal, marketingUpgradeStored,
+  marketingReadRetired, marketingUpgradeStored,
   type MarketingCapabilities, type MarketingStore,
 } from "@payroll/marketing/marketing";
 
@@ -45,8 +45,10 @@ export async function play(
   let args = o.args;
   if (o.cap === undefined && (o.op === "create" || o.op === "replace")) {
     const [collection, value, ...rest] = args as [string, unknown];
-    const why = marketingStoredRefusal(collection, value);
-    if (why) return Promise.resolve({ ok: false, message: why });
+    // a collection that is gone whole holds nothing anything reads
+    if ("hidden" in marketingReadRetired(collection, null)) {
+      return Promise.resolve({ ok: true });
+    }
     args = [collection, marketingUpgradeStored(collection, value), ...rest];
   }
   const m = mem as unknown as Record<string, (...a: unknown[]) =>

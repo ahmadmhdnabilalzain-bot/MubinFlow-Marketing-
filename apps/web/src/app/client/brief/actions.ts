@@ -8,7 +8,8 @@ export async function approveBrief(f: FormData) {
   const seat = await requireClientPerson();
   const r = await runChat({ kind: "approve", client: seat.client,
     // this page is the website's brief
-    shown: String(f.get("list") ?? ""), service: "website" });
+    shown: String(f.get("list") ?? ""), by: seat.signer.userId,
+    service: "website" });
   redirect(r.ok ? "/client/brief?r=ok" : "/client/brief?e=" + (r.code
     ?? "other"));
 }

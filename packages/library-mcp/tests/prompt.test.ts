@@ -30,7 +30,7 @@ describe("copy prompt", () => {
     expect(r.prompt).not.toContain("Put it where it fits");
   });
   it("wraps a text entry with its full text", () => {
-    const r = marketingCopyPrompt(cat, { id: "design/design-md-guide" });
+    const r = marketingCopyPrompt(cat, { id: "design/from-identity" });
     if (!r.ok) throw new Error(r.error.message);
     expect(r.prompt).toContain("Apply this guidance:");
     expect(r.prompt).toContain("```markdown");

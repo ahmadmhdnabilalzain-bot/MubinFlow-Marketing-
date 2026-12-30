@@ -4,7 +4,10 @@
 import { marketingChatKey } from "@payroll/contract";
 import { heldReasons, secondReason, secondsOf }
   from "@payroll/marketing-signup";
-import { fileMatter } from "@payroll/marketing-worker-service";
+import {
+  marketingClientHas, marketingOrderAsk, marketingServiceWaits,
+} from "@payroll/marketing/marketing";
+import { fileMatter, logoEvents } from "@payroll/marketing-worker-service";
 import { languagesAsked } from "../../../tools/lib/social-languages.mjs";
 import { adsFormGate } from "./ads-checkout";
 import type { ProdHost } from "./build";
@@ -30,6 +33,48 @@ async function arabicLogoWait(store: Store, client: string, o: Order) {
   const asked = languagesAsked(r.record.floor["language"]?.value);
   return asked && !asked.includes("en")
     ? { code: "arabic-logo-not-ready", message: ARABIC_LOGO } : undefined;
+}
+
+/** Our own logo counts once the client has approved it. */
+async function logoApproved(prod: ProdHost | undefined, client: string) {
+  if (!prod) return false;
+  const ev = logoEvents(pgRecords(prod.db, prod.time.iso));
+  for (const order of await ev.orders(client)) {
+    if ((await ev.list(client, order)).some((e) => e.kind === "accepted")) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/** The website chat recorded no brand: a logo answer in words is not a
+ * logo, and the paid order would stop to have one designed. */
+async function noBrand(store: Store, client: string, o: Order) {
+  if (o.service !== "website") return false;
+  const r = await store.get(client, "intake-chat",
+    marketingChatKey(client, "website"));
+  return r.ok && r.record.order === o.id
+    && r.record.brandSource?.kind === "none";
+}
+
+/** LEDGER 4lu, 5dq: no money for a service whose turn has not come. */
+async function orderWait(store: Store, prod: ProdHost | undefined,
+  client: string, o: Order) {
+  if (o.service === undefined) return undefined;
+  // the search form asks for the site: until it is filed, it speaks first
+  const search = o.service === "search-optimisation" && prod
+    ? await readSearchForm(searchFormRecords(prod)!, client, o.id)
+    : undefined;
+  if (o.service === "search-optimisation" && prod && !search) {
+    return undefined;
+  }
+  const approved = await logoApproved(prod, client);
+  const has = await marketingClientHas(store, client,
+    { logoApproved: approved, siteGiven: search !== undefined });
+  if (!approved && await noBrand(store, client, o)) has.logo = false;
+  if (!marketingServiceWaits(o.service, has).length) return undefined;
+  return { code: "order-waits",
+    message: marketingOrderAsk(o.service, has) };
 }
 
 const FILL = { "organic-social": "Your content order needs its form "
@@ -101,6 +146,23 @@ const heldOf = (prod: ProdHost | undefined) =>
     }
   };
 
+/** A third card failure on one order: the Account Manager has the
+ * matter, once, however often it fails after. */
+export const cardFailedOf = (prod: ProdHost | undefined) =>
+  async (client: string, o: Order) => {
+    if (!prod) {
+      console.error("card failed thrice, no host to tell", client, o.id);
+      return;
+    }
+    const records = pgRecords(prod.db, prod.time.iso);
+    const key = `${client}/card-failed/${o.id}`;
+    if (await records.get("senior-queue", key)) return;
+    await records.put("senior-queue", key, { client,
+      order: o.id, seat: "account-manager", kind: "card-failed-thrice",
+      status: "open", at: prod.time.iso(), reasons: ["the card has "
+        + "failed three times on this order: the client may need help"] });
+  };
+
 /** The hooks. The ads form lives in the production host's database, so
  * without a host there is no ads form to ask for. */
 export function checkoutHolds(store: Store, prod: ProdHost | undefined) {
@@ -111,7 +173,8 @@ export function checkoutHolds(store: Store, prod: ProdHost | undefined) {
     unpriced: unpricedOf(prod),
     onHeld: heldOf(prod),
     readyToPay: async (client: string, o: Order) =>
-      await ads?.readyToPay(client, o)
+      await orderWait(store, prod, client, o)
+      ?? await ads?.readyToPay(client, o)
       ?? await socialDialectWait(store, forms, client, o)
       ?? await arabicLogoWait(store, client, o)
       // last: a form cures none of the holds above

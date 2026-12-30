@@ -31,10 +31,8 @@ const Doc = { artifact: z.string().min(1).max(80),
 
 /** One decision of one person, entered when what it answers waits. */
 export const Decision = z.discriminatedUnion("kind", [
-  z.strictObject({ kind: z.literal("plan"), ...Who,
-    card: z.string().regex(/^[A-Za-z][A-Za-z0-9_-]{3,79}$/),
-    documents: z.array(z.strictObject({ artifact: z.string().min(1),
-      version: z.number().int().min(1) })).optional() }),
+  /** The owner pays the period. */
+  z.strictObject({ kind: z.literal("pay"), ...Who }),
   z.strictObject({ kind: z.literal("approve-document"), ...Who, ...Doc,
     /** The recommendation only: the tier chosen, or none. */
     tier: Tier.optional(),

@@ -6,13 +6,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { assemble, inject, withKnowledge, withPassages }
+import { assemble, inject, withKnowledge }
   from './lib/model-door.mjs';
 import { CACHE_BOUNDARY, firstDifference, stableOf }
   from './lib/prompt-cache.mjs';
-import { barBlock } from './lib/sector-bar-door.mjs';
-import { barFirst } from './lib/sector-bar-wins.mjs';
-import { barFor } from './lib/sector-bar.mjs';
 import { guidesText } from './lib/stable-guides.mjs';
 import { estimateSeatCalls } from './lib/seat-cost.mjs';
 import { leadCache } from './lib/cache-lead.mjs';
@@ -23,27 +20,19 @@ import { MODELS, ownOrder } from './lib/cards-test-kit.mjs';
 
 const order = JSON.parse(fs.readFileSync(new URL(
   '../jobs/mubinflow-ae-site/order.json', import.meta.url), 'utf8'));
-const call = (query) => barFirst(assemble('creative-director', undefined,
-  { service: 'website', step: 'concept-cards', query,
-    actions: ['web-concept'], byStep: { gap: null } }),
-  barBlock(barFor(order), { studied: true }));
+const call = () => assemble('creative-director', undefined,
+  { service: 'website', step: 'concept-cards' });
 const staticPart = (s) => s.slice(0, s.indexOf(CACHE_BOUNDARY));
 
-test('two calls of one step send the same cached text, rules then '
-  + 'sector guides then action guides then the role', () => {
-  const [a, b] = ['A desk at dawn.', 'A shop front at night.'].map(call);
+test('two calls of one step send the same cached text, rules then the '
+  + 'role', () => {
+  const [a, b] = [call(), call()];
   const [x, y] = [a, b].map((k) => withKnowledge('ROLE-WORDS', k));
   assert.equal(firstDifference(x, y), -1);
-  const at = [a.prefix.slice(0, 200), CACHE_BOUNDARY, a.barBlock,
-    a.guides.slice(0, 200), 'ROLE-WORDS', '## Your knowledge packs']
+  const at = [a.prefix.slice(0, 200), CACHE_BOUNDARY, 'ROLE-WORDS']
     .map((t) => x.indexOf(t));
   assert.ok(at.every((n) => n >= 0), String(at));
   assert.deepEqual(at, [...at].sort((p, q) => p - q));
-  // the guides are sent once, and not again in the message
-  const msg = withPassages('THE TASK', a);
-  assert.ok(!msg.includes('## The sector bar of this order'));
-  assert.ok(!msg.includes(a.guides.slice(0, 200)));
-  assert.ok(msg.endsWith('THE TASK'));
 });
 
 test('planted: a date or an id in the caller\'s stable part fails', () => {
@@ -65,15 +54,13 @@ test('a guide the call already carries whole is not sent again', () => {
   assert.ok(out.includes(`## Guide ${other}`));
 });
 
-test('the API body marks the rules, the guides and the last block', () => {
-  const k = call('One task.');
+test('the API body carries the rules in a marked system block', () => {
+  const k = call();
   const out = inject('anthropic', JSON.stringify({ model: 'claude-x',
     system: 'ROLE', messages: [{ role: 'user', content: 'go' }] }), k);
   const sys = JSON.parse(out.body).system;
-  assert.deepEqual(sys.map((b) => !!b.cache_control),
-    [true, true, false, true]);
   assert.equal(sys[0].text, k.prefix);
-  assert.ok(sys[1].text.includes(k.barBlock));
+  assert.ok(sys[0].cache_control);
   assert.equal(JSON.parse(out.body).messages[0].content, 'go');
 });
 
@@ -114,16 +101,17 @@ test('planted: a road that places the guides itself fails the scan', () => {
   assert.deepEqual(staticProblems(), []);
 });
 
-// filed: the concept-cards call of 24 Dec 2026, usage line at 14:26:07,
-// claude-opus-5-6: 254,739 tokens in (262,026 expected by the call road)
-const FILED = 254_739;
-
-test('planted: an estimate under half of the filed count fails; the '
-  + 'preflight of the card run is not', () => {
-  const under = (n) => n < FILED / 2;
+test('planted: the preflight counts what the door sends, not the '
+  + 'caller\'s words alone', () => {
   const p = preflight(ownOrder(), MODELS);
-  for (const c of p.calls) assert.ok(!under(c.tokens), `${c.call} ${c.tokens}`);
-  // what the old preflight counted: the caller's own words alone
-  assert.ok(under(estimateSeatCalls('opus', 'a'.repeat(30_000), '').tokens));
-  for (const c of p.calls) assert.ok(c.cachedUsd < c.usd / 2, c.call);
+  const door = assemble('creative-director', undefined,
+    { service: 'website', step: 'concept-cards' }).prefix;
+  const words = estimateSeatCalls('opus', 'a'.repeat(1_000), '').tokens;
+  const rules = estimateSeatCalls('opus', door, '').tokens;
+  for (const c of p.calls) {
+    // a rule read carries its own rules, not the door's
+    assert.ok(c.tokens > (/^rule read/.test(c.call) ? words : rules / 2),
+      `${c.call} ${c.tokens}`);
+    assert.ok(c.cachedUsd < c.usd, c.call);
+  }
 });

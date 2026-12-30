@@ -130,7 +130,7 @@ describe("TIMING: a limit fits the phase and the model", () => {
         }
       }
     });
-  it("still stops a plain ask that hangs", async () => {
+  it("gives up a plain ask only after ten silent minutes", async () => {
     vi.useFakeTimers();
     hangs = true;
     const { marketingCouncilMembers } = await import(
@@ -138,13 +138,13 @@ describe("TIMING: a limit fits the phase and the model", () => {
     const [, sonnet] = marketingCouncilMembers(JOB, { root: ROOT,
       service: "website" });
     const done = sonnet!.ask(ask("bench")).catch((e: Error) => e.message);
-    await vi.advanceTimersByTimeAsync(61_000);
+    await vi.advanceTimersByTimeAsync(601_000);
     expect(await done).toMatch(/abort/);
   });
 });
 
-describe("DOOR: a sitting carries the pool of its service only (4tz)", () => {
-  it("files one service's pool, not all six, and is refused with none",
+describe("DOOR: a sitting carries the rules of its service only (4tz)", () => {
+  it("files one service's rules, not all six, and is refused with none",
     async () => {
       const { marketingCouncilMembers } = await import(
         "../src/council-members");
@@ -152,7 +152,7 @@ describe("DOOR: a sitting carries the pool of its service only (4tz)", () => {
         service: "social-content" });
       await seat!.ask(ask("draft"));
       const l = lines().find((x) => x.outcome === "ok");
-      expect(l.pool.services).toEqual(["social-content"]);
+      expect(l.rules.services).toEqual(["social-content"]);
       const [bare] = marketingCouncilMembers(JOB, { root: ROOT });
       await expect(bare!.ask(ask("draft"))).rejects.toThrow(/no service/);
     }, 60_000);

@@ -42,6 +42,7 @@ type Out = { ok: boolean; code?: string };
 type Tools = {
   siteDocsView(file: string): SiteDocs;
   approveSiteDocs(file: string, a: { typed: string; by: string;
+    client?: string | null;
     shown: Record<string, string> }): Promise<Out>;
   askDocChange(file: string, artifact: string, a: { note: string;
     by: string; shown: Record<string, string> }): Promise<Out>;
@@ -139,7 +140,7 @@ export async function approveDocs(seat: Seat, client: string,
   if (!file) return { ok: false, code: "not-ready" };
   if (!typed.trim()) return { ok: false, code: "wrong-word" };
   return (await load()).approveSiteDocs(file,
-    { typed, by: seat.signer.name, shown });
+    { typed, by: seat.signer.name, client: seat.client, shown });
 }
 
 export async function askChange(seat: Seat, client: string,
@@ -147,7 +148,7 @@ export async function askChange(seat: Seat, client: string,
 Promise<Out> {
   const file = await owned(seat, client);
   if (!file) return { ok: false, code: "not-ready" };
-  if (tooLong(note, "docNote")) return { ok: false, code: "too-long" };
+  if (tooLong(note)) return { ok: false, code: "too-long" };
   const card = marketingCardRefusal(note);
   if (card) return { ok: false, code: card.code };
   if (note.trim()) await noteComment(client, { words: note.trim(),

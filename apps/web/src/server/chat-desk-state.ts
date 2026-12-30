@@ -27,7 +27,7 @@ export type Msg = { id: string; at: number; text: string;
   base?: number | undefined;
   /** An aside whose turn has been answered: the record places it. */
   settled?: boolean; order?: string; secret?: boolean;
-  /** Its turn was refused: the held line is not its answer. */
+  /** Its turn was refused: an earlier line is not its answer. */
   unanswered?: boolean;
   /** Turns for it that failed. */
   tries?: number;

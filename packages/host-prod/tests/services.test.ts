@@ -10,7 +10,7 @@ const awaiting = (at: string) => ({ id: ORDER, client: CLIENT,
   tier: "standard", service: "website" as const,
   lines: [{ kind: "service" as const, description: "Work", quantity: 1,
     unitFils: 5000, netFils: 5000 }],
-  netFils: 5000, grossFils: 5000, creditFils: 0,
+  netFils: 5000, grossFils: 5000, 
   state: "awaiting-payment" as const, session: "cs_1", notices: [],
   createdAt: at, period: { start: "2026-12-08", end: "2026-12-08",
     days: 1 } });
@@ -32,14 +32,13 @@ describe("the product's services over the built host", () => {
     async () => {
       const h = await host(await freshDb());
       const s = hostServices(h);
-      for (const k of ["queue", "plan", "billing", "setup", "intake",
+      for (const k of ["queue", "billing", "setup", "intake",
         "changes", "switches", "meter", "orchestrator", "figures",
         "signup", "tools", "openClient"] as const) {
         expect(s[k], k).toBeDefined();
       }
       const world = await s.signup();
       expect(world.provider).toBe("scripted"); // key only, no webhook secret
-      expect(await world.studyFee()).toBeNull();
       expect(await s.signup()).toBe(world);
       await h.close();
     });

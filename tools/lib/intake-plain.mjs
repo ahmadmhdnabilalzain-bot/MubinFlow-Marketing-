@@ -26,12 +26,19 @@ function questionProblems(qs) {
   return out;
 }
 
+// 5dp, 5dv: "I don't know" is never filled in by us
+export const NOT_GIVEN = 'the client did not give this';
+const OPEN = ['asked-deeper', 'saved-for-later'];
+
 function unknownProblems(list = []) {
   const out = [];
   for (const u of list) {
-    if (!u.recommended) out.push(`${u.field}: no recommended answer`);
-    if (u.assumed !== true) out.push(`${u.field}: not marked assumed`);
-    if (u.reAsked) out.push(`${u.field}: asked again`);
+    if (u.must && !OPEN.includes(u.state)) {
+      out.push(`${u.field}: a must left without asking deeper or saving`);
+    }
+    if (!u.must && u.record !== NOT_GIVEN) {
+      out.push(`${u.field}: does not read "${NOT_GIVEN}"`);
+    }
   }
   return out;
 }

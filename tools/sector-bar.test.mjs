@@ -1,13 +1,13 @@
 // The sector bar (LEDGER 5af, 5ag): a website order cannot pass without
 // its sector row, the concept's scene lines or the comparison. One
-// planted fault for each, against short stand-in guides.
+// planted fault for each.
 import './lib/gate-testkit.mjs';
-import { barLines, standInRoot } from './lib/sector-bar-testkit.mjs';
+import { barLines } from './lib/sector-bar-testkit.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { barFor, pointsOf, rowFor, useBarRoot } from './lib/sector-bar.mjs';
+import { barFor, rowFor, useBarRoot } from './lib/sector-bar.mjs';
 import { sectorBarFaults } from './lib/sector-bar-concept.mjs';
 import { CONCEPT_GATES } from './lib/gate-rules-concept.mjs';
 import { barCompareProblems, barDue } from './lib/sector-bar-compare.mjs';
@@ -18,10 +18,6 @@ const ORDER = { orderId: 'o-1', sector: 'software' };
 const concept = (order, change = (c) => c) => ({ landingConcepts: [change({
   id: 'c-1', status: 'approved', ...barLines(order) })] });
 const faults = (order, body) => sectorBarFaults(order, body).join(' | ');
-const withRoot = (change, fn) => {
-  const undo = useBarRoot(standInRoot(change));
-  try { return fn(); } finally { undo(); }
-};
 
 test('each order sector finds its row, a new one the nearest, recorded',
   () => {
@@ -33,58 +29,41 @@ test('each order sector finds its row, a new one the nearest, recorded',
     'healthcare-biotech-wellness');
     assert.equal(rowFor({ sector: 'pet-care',
       sectorWords: 'wellness for animals' }).how, 'nearest');
-    const floor = JSON.parse(fs.readFileSync('org/floor-guidelines.json'));
-    for (const s of floor.sectors) {
-      assert.ok(rowFor({ sector: s.sector }), `${s.sector} has a row`);
+    const study = JSON.parse(fs.readFileSync(
+      'org/rule-data/study-sectors.json'));
+    for (const sector of study.sectors) {
+      assert.ok(rowFor({ sector }), `${sector} has a row`);
     }
   });
 
-test('a full concept with its row and guides passes', () => {
+test('a full concept with its scenes and depth passes', () => {
   assert.equal(faults(ORDER, concept(ORDER)), '');
 });
 
 test('planted: no sector row', () => {
   const none = { orderId: 'o-1' };
   assert.equal(rowFor(none), null);
-  assert.match(faults(none, concept(ORDER)), /no sector row/);
+  assert.match(barFor(none).why, /no sector row/);
 });
 
-test('planted: the guide or any-site.md is missing or not studied', () => {
-  const dir = 'skills/taste/library/sector-bars';
-  const cases = [
-    [(d, root) => fs.rmSync(path.join(root, dir, 'any-site.md')),
-      /any-site\.md is missing/],
-    [(d, root) => fs.rmSync(path.join(root, dir, 'tech-ai-saas.md')),
-      /guide of tech-ai-saas is missing/],
-    [(d) => { d.sectors.find((s) => s.id === 'tech-ai-saas').guide = null; },
-      /has no guide/],
-    [(d) => { d.sectors.find((s) => s.id === 'tech-ai-saas')
-      .references[0].studied = null; }, /not marked as studied/],
-    [(d) => { d.anySite = { studied: false }; },
-      /any-site\.md is not marked/]];
-  for (const [change, why] of cases) {
-    withRoot(change, () => assert.match(faults(ORDER, concept(ORDER)), why));
-  }
-});
-
-test('planted: the real repository today, guides not yet filed', () => {
+test('a row gives its reference recordings and no page text', () => {
   const undo = useBarRoot(path.resolve('.'));
   try {
     const bar = barFor(ORDER);
-    if (!bar.ok) assert.match(bar.why, /missing|no guide|studied/);
+    assert.deepEqual(Object.keys(bar).sort(), ['ok', 'row', 'studies',
+      'why']);
+    assert.ok(bar.studies.length >= 3);
+    for (const s of bar.studies) assert.deepEqual(Object.keys(s), ['store']);
   } finally { undo(); }
 });
 
-test('planted: a concept without scene lines or a point', () => {
+test('planted: a concept without scene lines', () => {
   const cases = [
     [(c) => ({ ...c, scenes: [] }), /no `scenes`/],
     [(c) => ({ ...c, scenes: [{ ...c.scenes[0], camera: '' }] }),
       /scene 1 does not say its camera/],
     [(c) => ({ ...c, scenes: [{ ...c.scenes[0], visitor: undefined }] }),
-      /visitor/],
-    [(c) => ({ ...c, barPoints: c.barPoints.slice(1) }),
-      /does not say how it reaches: any-1/],
-    [(c) => ({ ...c, barPoints: [] }), /tech-ai-saas-2/]];
+      /visitor/]];
   for (const [change, why] of cases) {
     assert.match(faults(ORDER, concept(ORDER, change)), why);
   }
@@ -103,20 +82,9 @@ test('planted: a concept that records no depth, or a flat one (5bb)', () => {
 test('the concept step runs the gate', () => {
   const gate = CONCEPT_GATES.find((g) => g.id === 'sector-bar');
   assert.equal(gate.ledger, '5af');
-  assert.ok(gate.run({ order: {}, body: concept(ORDER) }).length > 0);
+  assert.ok(gate.run({ order: {}, body: concept(ORDER, (c) => ({ ...c,
+    depth: 'flat' })) }).length > 0);
 });
-
-test('a guide\'s points are its list of the least, not its weak versions',
-  () => {
-    const text = '# T\n\n## Must have\n\n1. One\n   wrapped\n2. Two\n\n'
-      + '## Weak versions\n\n- Bad\n';
-    assert.deepEqual(pointsOf(text), ['One wrapped', 'Two']);
-    // numbered checks under their own headings, the selling ones too
-    const split = '# T\n\n## Look\n\n1. One\n\n## It still sells\n\n'
-      + '2. Price?\n\n## Scene principles\n\n- idea\n\n'
-      + '## For a small business\n\nWords.\n';
-    assert.deepEqual(pointsOf(split), ['One', 'Price?']);
-  });
 
 test('the comparison stands between the build match and approval', () => {
   for (const seq of [SEQUENCE, CARD_SEQUENCE]) {

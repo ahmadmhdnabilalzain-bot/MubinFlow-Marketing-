@@ -34,3 +34,13 @@ describe("support limits", () => {
       .toMatchObject({ ok: false, code: "too-many" });
   });
 });
+
+describe("a support message of ninety thousand characters", () => {
+  it("is kept whole in the entry", async () => {
+    const long = "we bake sourdough. ".repeat(4_800).trim();
+    const r = await marketingFileSupport(env(tryCounter()), { client: null,
+      topic: "other", email: "a@b.example", visitor: "v1", message: long,
+      lang: "en" });
+    expect(r.ok && r.entry.message).toBe(long);
+  });
+});

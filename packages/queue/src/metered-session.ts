@@ -32,6 +32,7 @@ import { batchRun, type BatchHttp, type BatchKeep }
 import { costOf, MODEL_MAX_OUTPUT, priceOf, type ModelPrice,
   type PriceTable } from "./vendor-data";
 import { gatedFetch } from "../../../tools/lib/usage.mjs";
+import { quietMs } from "../../../tools/lib/seat-silence.mjs";
 import { UNREADABLE, type AnswerKeep } from "./kept-answers";
 
 export const API_URL = "https://api.anthropic.com/v1/messages";
@@ -170,7 +171,10 @@ export function meteredSession(c: MeteredConfig): ModelSession {
       const a = await post(http, sleep, c, key, r, body(r, marked(msgs),
         c.maxTokens
           ?? price.maxOutput ?? MODEL_MAX_OUTPUT));
-      if ("error" in a) return fin("error", turns, usage, cost, a.error);
+      if ("error" in a) {
+        const end = fin("error", turns, usage, cost, a.error);
+        return a.silent ? { ...end, silent: true as const } : end;
+      }
       turns += 1;
       cost += tally(price, a.json.usage ?? {}, usage);
       r.emit({ kind: "turn", turns, costMicros: cost,
@@ -211,7 +215,7 @@ const waitSec = (after: number, tries: number): number => Math.max(
 
 async function post(http: MeteredHttp, sleep: (ms: number) => Promise<void>,
   c: MeteredConfig, key: string, r: SessionRequest, payload: string):
-Promise<{ json: Json } | { error: string }> {
+Promise<{ json: Json } | { error: string; silent?: true }> {
   const keep = r.runKey ? c.answers : undefined;
   const had = await keep?.get(r.runKey!, payload);
   if (had === UNREADABLE) {
@@ -221,11 +225,18 @@ Promise<{ json: Json } | { error: string }> {
   if (had !== undefined) return { json: JSON.parse(had) as Json };
   for (let tries = 0, faults = 0; ; tries++) {
     let x;
+    const quiet = AbortSignal.timeout(quietMs());
     try {
-      x = await http({ url: API_URL, body: payload, signal: r.signal,
+      x = await http({ url: API_URL, body: payload,
+        signal: AbortSignal.any([r.signal, quiet]),
         headers: { "x-api-key": key, "anthropic-version": API_VERSION,
           "content-type": "application/json" } });
     } catch (e) {
+      // no answer at all is silence, as on every road to a seat: no
+      // failed try, asked again by the order's clock
+      if (quiet.aborted && !r.signal.aborted) {
+        return { error: "the seat gave no answer", silent: true };
+      }
       return { error: words(String((e as Error).message), key) };
     }
     if (x.status === 200) {

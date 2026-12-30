@@ -2,8 +2,6 @@ import { describe, expect, it } from "vitest";
 import { enqueue, setLimits, workRound } from "@payroll/marketing-queue";
 import { watchPass } from "@payroll/marketing-watch";
 import { startHealth } from "../src";
-import { partBook } from "../src/parts";
-import { searchPart } from "../src/search-part";
 import { CLIENT, freshDb, host } from "./kit";
 
 const HOUR = 3_600_000;
@@ -25,6 +23,18 @@ describe("health over the queue's tables", () => {
     expect(r.snapshot.runs.waiting).toBe(1);
     expect(r.snapshot.vendors[0]).toMatchObject({ vendor: "v:model",
       limitsReadAt: "2026-12-07" });
+    await h.close();
+  });
+  it("says since when its oldest run has been going", async () => {
+    const db = await freshDb();
+    const h = await host(db);
+    await enqueue(db, () => h.time.ms() - 2 * HOUR, { id: "u-long",
+      client: CLIENT, kind: "daily-read", notBeforeMs: h.time.ms() });
+    await db.query("update queue_units set state = 'running', "
+      + "started_ms = $1 where id = 'u-long'", [h.time.ms() - 3 * HOUR]);
+    const r = await h.alerts.port.read(h.time.iso());
+    expect(r.ok && r.snapshot.oldestRunningSince)
+      .toBe(new Date(h.time.ms() - 3 * HOUR).toISOString());
     await h.close();
   });
   it("raises a late unit once, however many processes look", async () => {
@@ -86,16 +96,4 @@ describe("health with the database away", () => {
       database: "not answering" });
     await s.close(); await h.close();
   });
-});
-
-describe("the knowledge search in the health answer", () => {
-  it("says degraded, with the reason, when the search is not whole",
-    async () => {
-      const book = partBook();
-      searchPart(book, { ok: false, note: "words only, no index" });
-      expect(book.find("knowledge-search")).toMatchObject({
-        state: "not-connected", note: "words only, no index" });
-      searchPart(book, { ok: true, note: "whole" });
-      expect(book.report("now").parts.at(-1)!.state).toBe("on");
-    });
 });

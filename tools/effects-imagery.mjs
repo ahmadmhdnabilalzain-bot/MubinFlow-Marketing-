@@ -127,7 +127,7 @@ async function makeEnv(name, d) {
 
 export async function main(argv) {
   const a = parseArgs(argv);
-  await ensureReferences({ pack: ['media-generation'] });
+  await ensureReferences({});
   process.env.MF_JOBS_ROOT ??= path.join(root, 'lab/w-effects-imagery/jobs');
   const usage = await import('./lib/usage.mjs');
   const dir = path.join(process.env.MF_JOBS_ROOT, 'internal',

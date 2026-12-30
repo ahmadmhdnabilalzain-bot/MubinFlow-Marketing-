@@ -1,6 +1,8 @@
 // LEDGER 4un, 5bf: the app's checkout holds what the host's holds. With
 // a production host, an ads order waits for its form; each hold has its
 // own line for the client.
+import { giveList } from
+  "../../../packages/marketing/tests/marketing/services/list-kit";
 import { marketingAdsFormFields } from "@payroll/contract";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { adsFormStore } from "../../../packages/host-prod/src/ads-form";
@@ -22,7 +24,7 @@ const ticked = () => {
   for (const [k, v] of Object.entries({ platform: "meta",
     "meta-page": "yes",
     goal: "awareness", emirate: "dubai", language: "english",
-    budget: "5000", tier: "" })) f.append(k, v);
+    budget: "5000", tier: "start" })) f.append(k, v);
   return f;
 };
 
@@ -39,6 +41,8 @@ describe("an ads order on the app", () => {
     const c = await app.flow.choose(CLIENT, "lean",
       { start: "2027-05-01", days: 30 }, "paid-social");
     if (!c.ok) throw new Error(c.message);
+    // the logo is on their list, so only the form is owed (4lu)
+    await giveList(w.kit.ports.store, CLIENT, c.order.id, "paid-social");
     expect(await app.flow.payState(CLIENT, c.order.id))
       .toMatchObject({ ok: false, code: "form-not-filled" });
     const saved = await adsFormStore(h.db, h.time.iso).save(CLIENT,

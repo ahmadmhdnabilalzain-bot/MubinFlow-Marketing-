@@ -65,6 +65,8 @@ export const MarketingFilePurpose = z.enum([
   "logo", "profile", "licence", "catalogue", "other",
   // the client's own picture or film for their paid ads
   "ad-media",
+  // their file of the film their YouTube link plays
+  "ad-film",
 ]);
 
 /** What a statement in the client's words is: a fact about the

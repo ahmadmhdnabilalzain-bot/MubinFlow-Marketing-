@@ -114,14 +114,6 @@ by the client: plain words. No result is guaranteed.
 ## What we advise against
 - <Thing>, because <reason>. Include claims the agency will not make.
 
-## What we assumed
-- <Brief field> was not known. We assumed <what>, because <why>. A
-  line for each field the brief leaves "not known" that this paper
-  leans on (the media budget, the baseline, the target, the cost
-  ceiling, the agency fee). With no budget the three tiers stand for
-  the missing budget and say so. When the brief is complete the section
-  says "Not applicable:" and why.
-
 ## Questions for you
 - <Question>. Why it matters: <one line>.
 

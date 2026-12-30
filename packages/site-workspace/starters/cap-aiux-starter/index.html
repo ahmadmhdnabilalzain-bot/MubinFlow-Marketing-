@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan the next quarter</title>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<canvas id="field" aria-hidden="true"></canvas>
+<header class="bar">
+  <span class="brand">Sample studio</span>
+  <p id="badge" class="badge"></p>
+  <button id="lang" class="link" type="button"></button>
+</header>
+<main id="page" class="page">
+  <section id="intro" class="intro">
+    <p id="eyebrow" class="eyebrow"></p>
+    <h1 id="h1"></h1>
+    <p id="lede" class="lede"></p>
+    <button id="begin" class="link big" type="button"></button>
+  </section>
+  <div id="log" class="log" role="log" aria-live="off" tabindex="-1"></div>
+</main>
+<p id="status" class="sr" role="status" aria-live="polite"></p>
+<form id="composer" class="composer" hidden>
+  <p id="heard" class="heard" aria-hidden="true"></p>
+  <p id="hint" class="hint" aria-live="polite"></p>
+  <div class="row">
+    <textarea id="input" rows="1" enterkeyhint="send"></textarea>
+    <button id="mic" class="link" type="button" aria-pressed="false">
+    </button>
+    <button id="send" class="link strong" type="submit"></button>
+  </div>
+</form>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
