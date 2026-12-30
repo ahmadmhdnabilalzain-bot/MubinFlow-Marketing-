@@ -28,7 +28,7 @@ const kept = { ...process.env };
 beforeAll(() => {
   for (const k of ["MF_USAGE_SERVICE", "MF_ORDER_FILE", "MF_USAGE_ORDER",
     "MF_USAGE_JOB"]) delete process.env[k];
-  Object.assign(process.env, { MARKETING_ORDERS_DIR: path.join(box, "orders") });
+  process.env["MARKETING_ORDERS_DIR"] = path.join(box, "orders");
   mkdirSync(path.join(box, "orders", CLIENT), { recursive: true });
   writeFileSync(path.join(box, "orders", CLIENT, "order.json"),
     JSON.stringify({ sector: "restaurant" }));
