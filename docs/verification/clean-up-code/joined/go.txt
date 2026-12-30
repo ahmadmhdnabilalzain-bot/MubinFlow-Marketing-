@@ -673,7 +673,6 @@ tools/lib/asset-3d/props/library-page.mjs
 tools/lib/asset-3d/render.mjs
 tools/lib/asset-3d/viewer.html
 tools/lib/asset-3d/viewer.mjs
-tools/lib/briefing-gate.mjs
 tools/lib/capacity-disk.mjs
 tools/lib/capacity-orders.mjs
 tools/lib/capacity-sweep.mjs
