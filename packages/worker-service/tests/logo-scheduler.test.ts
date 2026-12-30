@@ -28,22 +28,18 @@ async function world(paid: boolean) {
 }
 
 describe("the scheduler on a logo order", () => {
-  it("names what was asked as a thing to do, at every client step",
-    async () => {
-      const paid: LogoEvent[] = [{ kind: "intake" },
-        { kind: "brief-confirmed" }, { kind: "paid" } as LogoEvent];
-      // the brief we write asks nothing of them: their yes approved it
-      const asked = [[...paid, { kind: "facts-asked",
-        fact: "English name" } as never]];
-      for (const events of asked) {
-        const records = memoryRecords();
-        await records.put("logo-order", "c/L1", { step: "x", since: START });
-        const [f] = await logoOrderWatch({ orders: async () => ["L1"],
-          list: async () => events, add: async () => {} }, records,
-        () => START).facts("c");
-        // it reads after "We asked you to ..."
-        expect(f!.owes!.en).toMatch(/^(send|confirm) [^.]+$/);
-      }
+  // the two steps before payment that ask for a yes or the money
+  it.each([1, 2])("names what was asked as a thing to do (%i)",
+    async (n) => {
+      const events = [{ kind: "intake" }, { kind: "brief-confirmed" }]
+        .slice(0, n) as LogoEvent[];
+      const records = memoryRecords();
+      await records.put("logo-order", "c/L1", { step: "x", since: START });
+      const [f] = await logoOrderWatch({ orders: async () => ["L1"],
+        list: async () => events, add: async () => {} }, records,
+      () => START).facts("c");
+      // it reads after "We asked you to ..."
+      expect(f!.owes!.en).toMatch(/^(confirm|complete) [^.]+$/);
     });
 
   it("reminds once a day before payment, never twice in 24 hours",

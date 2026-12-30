@@ -4,6 +4,7 @@
 import {
   marketingChatKey, type MarketingSignupService,
 } from "@payroll/contract";
+import { marketingLogoLacks } from "./logo-lacks";
 import type { MarketingStore } from "../ports";
 import { marketingBriefHash } from "./intake-chat-brief";
 import { marketingIntakeLine, marketingIntakeOpen } from "./intake-lines";
@@ -42,6 +43,7 @@ export async function marketingListMissing(
       : `${[what].flat().join(" ")} (${
         marketingOrderAsk(service, { logo: false, site: false })})`;
   });
+  if (service === "logo-identity") out.push(...marketingLogoLacks(r.record));
   // the one yes: to the whole brief as it is now, and for this order
   const yes = r.record.briefYes;
   if (!r.record.confirmedAt) {
