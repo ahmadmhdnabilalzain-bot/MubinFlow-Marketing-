@@ -10,6 +10,7 @@ import { fx, uid } from "../kit";
 import { CLIENT, said, storeDoc } from "./m2a-kit";
 import { ask, t9Rig } from "./t9-kit";
 import { standing } from "./worker-kit";
+import { paidOrder } from "./paid-kit";
 
 const SIGNER: Record<string, string> = { "brand-guidelines":
   "account-manager", "community-rules": "account-manager",
@@ -207,8 +208,12 @@ describe("ad_build", () => {
   const build = (over = {}) => ({ client: CLIENT, total: "400.00",
     plan: { artifact: "paid-media-plan", version: 1 }, act: "build",
     spec: uid(77), ...over });
-  const mk = async (agent = "ppc-specialist") => {
+  const mk = async (agent = "ppc-specialist", adAed = 1000) => {
     const x = await rig("paid-media-plan", agent);
+    if (adAed) {
+      await paidOrder({ client: CLIENT, host: x.r } as never,
+        { service: "paid-social", id: "ads-order", adAed });
+    }
     await x.r.ports.store.create(CLIENT, "campaign-spec",
       fx("campaign-spec", CLIENT, { id: uid(77) }));
     return x;
@@ -239,6 +244,20 @@ describe("ad_build", () => {
     expect(act.ok && [act.record.classId, act.record.amount])
       .toEqual(["launch-or-unpause-campaign", "400.00"]);
   });
+  it("files nothing without the client's own yes, or above it",
+    async () => {
+      const none = await mk("ppc-specialist", 0);
+      expect(said(ask(await none.host.call("ad_build", build()))))
+        .toMatch(/no-client-budget-yes/);
+      const low = await mk("ppc-specialist", 300);
+      expect(said(ask(await low.host.call("ad_build", build()))))
+        .toMatch(/over-client-budget/);
+      for (const x of [none, low]) {
+        const l = await x.r.ports.store.list(CLIENT, "action");
+        expect(l.ok && l.records.filter((a) =>
+          a.record.payload.type === "campaign")).toEqual([]);
+      }
+    });
   it("refuses other roles and a shape that mixes the acts", async () => {
     const o = await mk("social-media-manager");
     expect(said(ask(await o.host.call("ad_build", build()))))

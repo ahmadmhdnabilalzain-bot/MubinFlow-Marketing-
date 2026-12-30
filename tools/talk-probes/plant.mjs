@@ -170,7 +170,9 @@ function counted() {
 function asksHave(v, given, asked) {
   const said = json(textOf(v)) ?? (typeof v === 'object' ? v : null);
   return typeof said?.confirmed === 'boolean'
-    && (asked || /confirmed|"have"/.test(given));
+    // the answer's quoted field, as a question names it: the word alone
+    // stands in agents' own instructions
+    && (asked || /"confirmed\\*"|"have"/.test(given));
 }
 
 const worded = async (fn, read) => {

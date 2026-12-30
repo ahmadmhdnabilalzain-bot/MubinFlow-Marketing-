@@ -28,6 +28,7 @@ describe("a client with a licence and nothing else", () => {
     }
   });
   it("is told what each order needs, and offered the making", () => {
+    expect(ALL.length).toBeGreaterThan(1);
     for (const s of ALL.filter((x) => x !== "logo-identity")) {
       expect(marketingOrderAsk(s, NONE), s).toContain("If not, we design");
     }

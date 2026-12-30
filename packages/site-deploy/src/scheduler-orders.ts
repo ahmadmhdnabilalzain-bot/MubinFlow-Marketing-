@@ -35,6 +35,9 @@ export type OrderFacts = { order: string; job?: string; paid: boolean;
   waitingSince: string; lastClientActionAt: string;
   /** The day the question was put, where the count starts later than it. */
   askedAt?: string;
+  /** Reminded like any other, but never closed for silence: a paid order
+   * whose other work runs, or one not yet told what is missing. */
+  keepOpen?: boolean;
   approved: boolean; roundsUsed: number; lastRoundAt?: string };
 
 export interface OrderWatch {
@@ -98,6 +101,7 @@ async function closeIfSilent(env: MarketingJobEnv, f: OrderFacts,
   client: string, s: OrderRuleState, at: string, w: OrderWatch,
   records: SchedulerRecords): Promise<OrderRuleState> {
   const since = Math.max(ms(f.waitingSince), ms(f.lastClientActionAt));
+  if (f.keepOpen) return s;
   if (!f.paid || !f.waiting || ms(at) - since < CLOSE_AFTER_MS) return s;
   // no order is closed while a talk between agents is not confirmed
   if (await marketingTalkHold(env.store, client, f.job) !== null) return s;

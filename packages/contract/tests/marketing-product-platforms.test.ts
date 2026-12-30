@@ -31,10 +31,10 @@ describe("platform kind", () => {
       expect(kindOf(id) === "advertising").toBe(id.endsWith("-ads"));
     }
   });
-  it("makes the ten posting places publishing", () => {
+  it("makes the nine posting places publishing", () => {
     const publishing = IDS.filter((i) => kindOf(i) === "publishing");
     expect(publishing.sort()).toEqual(["facebook", "google-business-profile",
-      "instagram", "linkedin", "pinterest", "snapchat", "threads", "tiktok",
+      "instagram", "linkedin", "snapchat", "threads", "tiktok",
       "x", "youtube"]);
   });
   it("makes the three measurement places measurement", () => {

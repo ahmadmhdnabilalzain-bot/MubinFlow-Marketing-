@@ -272,11 +272,6 @@
  "packages/engine/tests/marketing/standing-cover.test.ts": [
   "loop-only:781a8897e7"
  ],
- "packages/engine/tests/marketing/standing-plan.test.ts": [
-  "every:d4bedc8b98",
-  "every:2ac8b8f8cc",
-  "every:5fff99bcfd"
- ],
  "packages/engine/tests/marketing/triggers.test.ts": [
   "loop-only:07d904f3ce"
  ],
@@ -397,12 +392,8 @@
  "packages/marketing/tests/marketing/services/as1-recommendation.test.ts": [
   "every:3fb17a484a"
  ],
- "packages/marketing/tests/marketing/services/billing-claim.test.ts": [
-  "every:4f0f37b258"
- ],
  "packages/marketing/tests/marketing/services/billing.test.ts": [
   "every:f8b15468c1",
-  "every:239be85151",
   "every:1670c064b0"
  ],
  "packages/marketing/tests/marketing/services/effects-beat.test.ts": [
@@ -462,9 +453,6 @@
  "packages/marketing/tests/marketing/services/par-walk.test.ts": [
   "every:aea207ba25"
  ],
- "packages/marketing/tests/marketing/services/plan.test.ts": [
-  "every:bbbecc126f"
- ],
  "packages/marketing/tests/marketing/services/prepublish-schedule.test.ts": [
   "every:6b49e2501e"
  ],
@@ -472,7 +460,6 @@
   "every:c2b16e0258"
  ],
  "packages/marketing/tests/marketing/services/proof-m2b.test.ts": [
-  "every:246a7fcd46",
   "every:b13a929323"
  ],
  "packages/marketing/tests/marketing/services/queue-batch.test.ts": [
@@ -490,9 +477,6 @@
  ],
  "packages/marketing/tests/marketing/services/round4.test.ts": [
   "every:b0a7417b80"
- ],
- "packages/marketing/tests/marketing/services/round5.test.ts": [
-  "every:e93a7cd131"
  ],
  "packages/marketing/tests/marketing/services/survey.test.ts": [
   "every:d40a63ba14"
@@ -966,9 +950,6 @@
  "skills/ppc-specialist/scripts/check-meta-build.test.mjs": [
   "loop-only:9b4aa46855"
  ],
- "tools/gates/check-meta-build.test.mjs": [
-  "loop-only:9b4aa46855"
- ],
  "skills/web-developer/scripts/review-starter-form.test.mjs": [
   "source-search:355d184cff"
  ],
@@ -1100,6 +1081,9 @@
  "tools/flow-map.test.mjs": [
   "loop-only:a57f4bdd28",
   "every:8da51c7ae8"
+ ],
+ "tools/gates/check-meta-build.test.mjs": [
+  "loop-only:9b4aa46855"
  ],
  "tools/hand-edit.test.mjs": [
   "no-assertion:84efd14f3c"

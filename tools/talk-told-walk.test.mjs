@@ -37,7 +37,6 @@ const TOLD = {
   'copy-review-talk.mjs': ['copy-review-talk.mjs', 'atHome'],
   'document-sheet-talk.mjs': ['talk-say.mjs', 'atHome'],
   'film-bar-talk.mjs': ['film-bar-talk.mjs', 'atHome'],
-  'gap-handover.mjs': ['usage.mjs', 'fileTalks'],
   'gen-loop-talk.mjs': ['gen-loop.mjs', 'atHome'],
   'hand-over.mjs': ['hand-over.mjs', 'atHome'],
   'interaction-ruling.mjs': ['website-interaction.mjs', 'atHome'],

@@ -206,8 +206,12 @@ export function preflightMaker(e: Env, inner: CreativeMaker,
     const advice = { ...await preflight(read, ready, plan.id, now(), talks),
       costMicros: cost };
     await e.records.put(ADVICE, `${client}/${order}/${plan.id}`, advice);
-    await queueClientMessage(e, { client, kind: "stage", at: advice.at,
-      key: `ads-preview/${order}/${plan.id}/advice`, ...adviceWords(advice) });
+    // no advice on ads while there is none to see
+    if (ready.length) {
+      await queueClientMessage(e, { client, kind: "stage", at: advice.at,
+        key: `ads-preview/${order}/${plan.id}/advice`,
+        ...adviceWords(advice) });
+    }
     return [...inAdviceOrder(ready, advice),
       ...signed.filter((c) => c.waiting)];
   };

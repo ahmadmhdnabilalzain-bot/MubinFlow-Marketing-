@@ -56,6 +56,10 @@ export async function orderWorld(paid: boolean) {
   /** The client acts now: the order no longer waits. */
   const act = () => { said.v = { ...said.v, waiting: false,
     lastClientActionAt: now() }; };
+  /** The host says the order is not to be closed for silence. */
+  const keepOpen = () => { const real = deps.orders!;
+    deps.orders = { ...real, facts: async (c) => (await real.facts(c))
+      .map((f) => ({ ...f, keepOpen: true })) }; };
   /** A round asked and done by the agent, now. */
   const round = async () => {
     const a = await marketingAskAdjustment(env, sys, { client: C,
@@ -65,6 +69,6 @@ export async function orderWorld(paid: boolean) {
       { client: C, jobNumber: job,
       round: a.round }, "done");
   };
-  return { store, env, job, run, jump, act, round, channel, said, deps,
-    records, logIn: marketingLogIn };
+  return { store, env, job, run, jump, act, keepOpen, round, channel, said,
+    deps, records, logIn: marketingLogIn };
 }

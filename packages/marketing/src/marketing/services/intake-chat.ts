@@ -46,8 +46,10 @@ import { marketingSocialOpen } from "./intake-chat-social";
 import { marketingSignIntake } from "./intake-chat-sign";
 import { marketingReopenedState } from "./intake-chat-reopened";
 import {
-  marketingUnconfirmed, marketingYesOnOrder,
+  marketingYesOnOrder,
 } from "./intake-chat-yes";
+import { marketingRoadLeft, marketingRoadWaits }
+  from "./intake-road-again";
 import { MARKETING_NOT_RELEASED } from "./intake-release";
 import { MARKETING_SAFE_ROAD } from "./intake-chat-watch";
 import { stamp } from "./intake-chat-turn";
@@ -94,10 +96,13 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       // the same service bought again: what they said stays, and this
       // order gets its own yes (the earlier one keeps its own)
       if (held.ok) {
-        return advance({ ...marketingUnconfirmed(held.record),
-          order: i.order, turns: [...held.record.turns, { from: "client",
-            at, text: "[the client ordered this service again]" }] },
-        held.record);
+        const road = held.record.safeRoad;
+        if (road && !road.passed) {
+          return marketingRoadWaits(d.ports.store, save, held.record,
+            i.order, at, []);
+        }
+        return advance(marketingRoadLeft(held.record, i.order, at),
+          held.record);
       }
       const pre = await marketingPrefillAtStart(d.ports, i.client,
         i.service, at);
@@ -119,14 +124,22 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
     async reply(client: string, words: string) {
       const card = marketingCardRefusal(words);
       if (card) return card;
-      const held = await open(client);
+      const had = await load(client);
+      const road = had.ok ? had.record.safeRoad : undefined;
+      // a new order waits on the hand-over: the words are kept with it
+      const waits = road?.again && !road.passed ? road.again : undefined;
+      const held = waits && had.ok ? had : await open(client);
       const at = await stamp(d.ports);
       if (!held.ok) return held;
       const safe = marketingScrubbed(words);
       const said = at ? marketingHolding(marketingWordTurns(
         "client" as const, safe.words, at), d.saying?.()) : [];
-      if (said.length === 0) {
+      if (!at || said.length === 0) {
         return marketingRefuse("empty", "say something");
+      }
+      if (waits) {
+        return marketingRoadWaits(d.ports.store, save, held.record,
+          waits.order, at, said);
       }
       await marketingProfileLinks(d.profile, held.record, safe.words);
       return advance({ ...held.record,

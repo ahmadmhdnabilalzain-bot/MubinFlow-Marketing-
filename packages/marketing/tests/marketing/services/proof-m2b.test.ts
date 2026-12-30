@@ -48,6 +48,7 @@ describe("M2b proof: from a waiting client to posts that are due", () => {
     async () => {
       const r = await plannedRig({}, stated);
       const docs = await list(r, "document");
+      expect(docs.length).toBeGreaterThan(0);
       expect(docs.every((d: any) => d.envelope.status === "released"))
         .toBe(true);
       const after: any = await r.queue.list({ session: r.owner });

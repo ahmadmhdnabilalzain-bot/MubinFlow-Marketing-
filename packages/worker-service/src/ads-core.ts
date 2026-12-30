@@ -3,6 +3,7 @@
 // and the small helpers. The collections named here are the contract
 // with the units that read them (the daily run, the month's report, the
 // replies): `ads-order` holds the state, `ads-order-config` the record.
+import { filmAwaited } from "./ads-waits";
 import type { AdWords } from "./ads-words-gate";
 import type { ClaimProof } from "./ads-words-gate";
 import type { MarketingAdsForm } from "@payroll/contract";
@@ -216,6 +217,11 @@ function owedByClient(s: AdsState | undefined): boolean {
     && shownAds(s!).length > 0;
 }
 
+/** Their film file alone is waited for: reminded like any step, never
+ * closed for it, as no message of ours names the file yet. */
+const filmOnly = (s: AdsState | undefined) => !!s && !s.asks?.make
+  && filmAwaited(s);
+
 /** The ads put to the client and still open. One that waits for its
  * film's report was never put to them: that wait is ours. */
 const shownAds = (s: AdsState) => Object.values(s.creatives)
@@ -231,6 +237,11 @@ function askedAt(s: AdsState): string {
   return put ?? s.since;
 }
 
+type AdsFact = { order: string; paid: boolean; waiting: boolean;
+  owes?: say.Words; keepOpen?: boolean; waitingSince: string;
+  lastClientActionAt: string; askedAt?: string; approved: boolean;
+  lastRoundAt?: string; roundsUsed: number };
+
 /** What the scheduler's order rules read of an ads order (the shape of
  * `OrderFacts`): it waits on the client at the link, at ads shown and at
  * the money asked; `since` is when that question was put. The reminder
@@ -244,16 +255,18 @@ export function adsOrderWatch(records: ServiceRecords,
     money: adsLine("ads-core.owesMoney") };
   return {
     async facts(client: string) {
-      const out = [];
+      const out: AdsFact[] = [];
       for (const order of await orders(client)) {
         const key = `${client}/${order}`;
         const rec = await records.get<AdsOrderRecord>(ORDERS, key);
         if (!rec || rec.closed) continue;
         const s = await records.get<AdsState>(COLL, key);
-        const step = s?.step ?? "link", waits = owedByClient(s);
+        const step = s?.step ?? "link", film = filmOnly(s);
+        const waits = film || owedByClient(s);
         const since = s ? (waits ? askedAt(s) : s.since) : rec.paidAt;
         out.push({ order, paid: true, waiting: waits,
-          ...(waits ? { owes: OWES[step]! } : {}), waitingSince: since,
+          ...(film ? { keepOpen: true }
+            : waits ? { owes: OWES[step]! } : {}), waitingSince: since,
           lastClientActionAt: s?.lastClientAt ?? since,
           ...(waits && step === "link" && s?.linkAsked
             ? { askedAt: s.linkAsked } : {}),

@@ -238,3 +238,13 @@ describe("4rg: a planted violation is caught", () => {
     expect(capProblems(at)).toEqual([]);
   });
 });
+
+describe("an order kept open while it waits", () => {
+  it("is reminded daily and never closed for silence", async () => {
+    const w = await orderWorld(true);
+    w.keepOpen();
+    for (let i = 0; i < 40; i++) { w.jump(DAY + H); await w.run(); }
+    expect(ids(w, "nudge")).toHaveLength(40);
+    expect(ids(w, "closed")).toEqual([]);
+  });
+});

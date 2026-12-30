@@ -5,8 +5,10 @@
 // class that spends, with its amount; the worker carries them out,
 // once, through the connector.
 import type { MarketingAdBuildInput } from "@payroll/contract";
+import { marketingAdsYes } from "./ads-yes";
 import { PARTS_NOTICE, partsDoor, signedDoc } from "./toolhost-parts-gate";
 import { marketingToolRelease } from "./toolhost-release";
+import { marketingToolNo } from "./toolhost-types";
 import type { MarketingToolAnswer, MarketingToolEnv }
   from "./toolhost-types";
 
@@ -18,6 +20,12 @@ export async function marketingToolAd(env: MarketingToolEnv,
   const g = await signedDoc(env, i.plan);
   if ("no" in g) return g.no;
   const on = i.act === "switch-on";
+  const money = await marketingAdsYes(env.ports.store, i.client,
+    i.total, on ? i.campaign : undefined);
+  if (money) {
+    return marketingToolNo("action-refused",
+      `${money.code}: ${money.message}`);
+  }
   const r = await marketingToolRelease(env, { client: i.client,
     action: on ? "launch-or-unpause-campaign" : "build-campaign-paused",
     summary: on ? `Switch on campaign ${i.campaign} at a total of `

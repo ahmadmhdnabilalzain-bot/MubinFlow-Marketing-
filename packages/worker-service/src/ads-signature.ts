@@ -8,6 +8,7 @@ import {
   marketingTalkJudged, type MarketingTalk, type MarketingTalkSeats,
 } from "@payroll/engine/marketing";
 import type { PanelRead } from "./ads-preflight";
+import { NO_FILE } from "./ads-waits";
 import type { AdsCreative, AdsPlan } from "./ads-ports";
 import type { CreativeMaker } from "./ads-preview";
 import type { JobEnv } from "./jobs";
@@ -61,9 +62,6 @@ const material = (c: AdsCreative, about: string) => [about, "Ad:",
 
 export type AdsSignRun = { records: JobEnv["records"]; client: string;
   order: string; signer: AdsSigner; now: () => string };
-
-const NO_FILE = "the film file behind your link has not come, or is not "
-  + "confirmed as the same film: the ad is not placed until it is";
 
 const filmsOf = (c: AdsCreative): AdsFilm[] => {
   if (c.film && !c.filmFile) throw new AdsWaits(NO_FILE);
