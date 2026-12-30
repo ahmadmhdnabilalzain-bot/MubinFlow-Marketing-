@@ -13,7 +13,7 @@ const NOT_YET = { why: "its words are not approved yet" };
 const LIMIT: Record<string, string> = { instagram: "instagram.caption",
   tiktok: "tiktok.caption", facebook: "facebook.post", x: "x.post",
   linkedin: "linkedin.post", threads: "threads.post",
-  pinterest: "pinterest.description", youtube: "youtube.description" };
+  youtube: "youtube.description" };
 
 /** `copy` is the newest of the piece in any state; `planned` whether
  * the calendar starts a copy for it; else its hook stands in. */

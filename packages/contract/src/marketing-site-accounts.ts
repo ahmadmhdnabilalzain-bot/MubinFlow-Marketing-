@@ -14,7 +14,7 @@ const SOCIAL: [string, string][] = [["instagram.com", "instagram"],
   ["tiktok.com", "tiktok"], ["x.com", "x"], ["twitter.com", "x"],
   ["linkedin.com", "linkedin"], ["snapchat.com", "snapchat"],
   ["youtube.com", "youtube"], ["youtu.be", "youtube"],
-  ["threads.net", "threads"], ["pinterest.com", "pinterest"]];
+  ["threads.net", "threads"]];
 
 /** Path words that are not a profile. */
 const NOT_PROFILE = new Set(["share", "sharer", "sharer.php", "intent",

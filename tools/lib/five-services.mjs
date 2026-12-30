@@ -90,6 +90,13 @@ export function nameProblems(catalogue, { chats, packages }) {
 const words = (...alternatives) => new RegExp(alternatives.join('|'), 'i');
 const COUNT_RULE = 'a count of services other than five';
 const LOGO_PACKS = /^skills\/(business-kit|logo-designer)\//;
+/** The old pool and its copies: nothing of it changes before the owner
+ * says so. */
+const OLD_POOL = new RegExp('^(skills/|knowledge-index/|evals/'
+  + '|org/(knowledge-pool|pool-|settled/)|docs/rules-register/)');
+/** Whether a rule reads this file. */
+const reads = (b, file) => (!b.only || b.only.test(file))
+  && !b.except?.test(file);
 /** A removed document by its id, quoted or in code ticks where the id is
  * also a plain English word. */
 export const BANNED = [
@@ -155,6 +162,8 @@ export const BANNED = [
       '\\b(clinic|company|company\'s|UAE|first) profiles?\\b' +
         '(?![ -](picture|photo))',
       '\\b(one|loud|first|page) spreads?\\b') },
+  // the owner: no Pinterest, in ads or posting (LEDGER 5di, 5dk)
+  { name: 'Pinterest', except: OLD_POOL, re: words('pinterest') },
 ];
 
 /** Records of what was done, never edited to fit a later rule, and
@@ -200,7 +209,7 @@ export const GUARDS = new Set(['tools/lib/five-services.mjs',
 
 /** What one file holds of the removed services: [{ file, name, hit }]. */
 export function fileHits(file, text) {
-  return BANNED.filter((b) => !b.only || b.only.test(file)).flatMap((b) => {
+  return BANNED.filter((b) => reads(b, file)).flatMap((b) => {
     const hit = b.re.exec(file) ?? b.re.exec(text);
     return hit ? [{ file, name: b.name, hit: hit[0] }] : [];
   });
@@ -212,8 +221,7 @@ const trackedFiles = (root) => execFileSync('git', ['ls-files', '-z'],
 /** The lines, trimmed, of one file that name a removed thing; the file's
  * own path counts as a line when it does. */
 export function hitLines(file, text, rules = BANNED) {
-  const named = (t) => rules.some((b) =>
-    (!b.only || b.only.test(file)) && b.re.test(t));
+  const named = (t) => rules.some((b) => reads(b, file) && b.re.test(t));
   return [file, ...text.split('\n').map((l) => l.trim())]
     .filter((l) => named(l) && !ledgerQuote(file, l));
 }
