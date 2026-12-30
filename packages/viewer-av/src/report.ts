@@ -5,7 +5,8 @@
 import type { MarketingViewerReport } from "@payroll/contract";
 import { QUESTIONS } from "@payroll/marketing-viewer-frames";
 import { timeMs, within } from "./times";
-import { aloneOf } from "../../../tools/lib/strict-answer.mjs";
+import { aloneOf, madeOf }
+  from "../../../tools/lib/strict-answer.mjs";
 
 export type Answer = MarketingViewerReport["answers"][number];
 // eslint-disable-next-line no-control-regex
@@ -20,11 +21,7 @@ export function fit(v: unknown, max: number): string | null {
 
 /** The JSON object in a reply, or undefined. */
 export function objectIn(text: string): unknown {
-  const a = text.indexOf("{"); const b = text.lastIndexOf("}");
-  if (a < 0 || b <= a) return undefined;
-  try { return JSON.parse(text.slice(a, b + 1)); } catch {
-    return undefined;
-  }
+  return madeOf(text) ?? undefined;
 }
 
 function none(id: Answer["question"], why: string): Answer {

@@ -4,7 +4,8 @@
 import type { MarketingAdsForm } from "@payroll/contract";
 import type { AdsPorts } from "@payroll/marketing-worker-service";
 import type { Ask } from "./search-doors";
-import { aloneOf } from "../../../tools/lib/strict-answer.mjs";
+import { aloneOf, madeOf }
+  from "../../../tools/lib/strict-answer.mjs";
 
 const SYSTEM = "You are the ads specialist. For one paid campaign that "
   + "bids for clicks, set the most one click may cost, in UAE dirhams, "
@@ -28,7 +29,7 @@ export function bidderOf(ask: Ask | null,
           + `because: ${line.bid.why}` : "")
           + `\nSaid against your last cap: ${note}` : "") });
     try {
-      const a = JSON.parse(/\{[\s\S]*\}/.exec(text)?.[0] ?? "") as {
+      const a = (madeOf(text) ?? {}) as {
         cpcAed?: unknown; reason?: unknown };
       if (typeof a.cpcAed === "number" && typeof a.reason === "string") {
         return { aed: a.cpcAed, why: a.reason };

@@ -15,6 +15,8 @@ import { readPairs }
   from "../../marketing/src/marketing/services/council-distinct";
 import { readBacks, readVerdicts }
   from "../../marketing/src/marketing/services/council-prompts";
+import { COUNCIL_PREFACE }
+  from "../../marketing/src/marketing/services/council-repair";
 import { jsonAnswer }
   from "../../marketing/src/marketing/services/talks-c";
 import { readHave, readRulings, readVerdicts as guideVerdicts }
@@ -117,4 +119,23 @@ describe.each(CASES)("%s", (_name, verdict, read) => {
     const unread = await read("I could not see the piece.");
     expect(await read(QUOTED + alone)).toEqual(unread);
   });
+});
+
+test("the council asks for the object alone, and reads that form", () => {
+  expect(COUNCIL_PREFACE).toContain("the JSON object itself");
+  expect(COUNCIL_PREFACE).toContain("nothing else: no line before or after");
+  expect(COUNCIL_PREFACE).not.toContain("Then the files you opened");
+  const votes: [object, (t: string) => unknown][] = [
+    [{ verdicts: [{ label: "R1", backs: true, why: "good" }] },
+      (t) => readVerdicts(t, ["R1"])],
+    [{ backs: ["D1"], comment: "c" }, readBacks],
+    [{ better: "X", why: "bolder" }, (t) => readVerdict(t, false)],
+    [{ same: [], why: "all differ" }, (t) => readPairs(t, 5)],
+  ];
+  for (const [vote, read] of votes) {
+    const alone = JSON.stringify(vote);
+    expect(read(alone)).toBeTruthy();
+    // the line a role file asks an agent to end with is not the form
+    expect(() => read(`${alone}\nOpened for this task: a.md`)).toThrow();
+  }
 });

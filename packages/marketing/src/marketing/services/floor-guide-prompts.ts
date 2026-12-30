@@ -14,7 +14,8 @@ import { MARKETING_FLOOR_LIMITS } from "./floor-guide-limits";
 import type {
   MarketingFloorFile, MarketingFloorStudy,
 } from "./floor-guide-study";
-import { aloneOf } from "../../../../../tools/lib/strict-answer.mjs";
+import { aloneOf, madeOf }
+  from "../../../../../tools/lib/strict-answer.mjs";
 
 export const FLOOR_WRITER_SYSTEM = [
   "You are the web developer of a UAE marketing agency. You study",
@@ -185,14 +186,11 @@ export function floorCheckBatchPrompt(b: { items: { id: string;
     + "site does not back, or one below what the study shows.";
 }
 
-/** The first JSON object in a model's words, or throws. */
+/** The object in the writer's made content, or throws. */
 export function floorJson(text: string): unknown {
-  const at = text.indexOf("{");
-  for (let end = text.lastIndexOf("}"); at >= 0 && end > at;
-    end = text.lastIndexOf("}", end - 1)) {
-    try { return JSON.parse(text.slice(at, end + 1)); } catch { /* next */ }
-  }
-  throw new Error("the answer holds no JSON object");
+  const v = madeOf(text);
+  if (!v) throw new Error("the answer holds no JSON object");
+  return v;
 }
 
 /** An answer without the writer's own `words`, which is read apart. */

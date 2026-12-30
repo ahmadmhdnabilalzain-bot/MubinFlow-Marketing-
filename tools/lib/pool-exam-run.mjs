@@ -95,34 +95,12 @@ const judgeLine = (ctx, callId) => callId ? readUsage(jobDir(ctx.root,
 /** The planted fault: a judge asked for another service's pool. */
 const other = (s) => s === "seo-geo" ? "website" : "seo-geo";
 
-/** The first balanced JSON object of a reply, or null: the judge may
- * add words, or a second object, after its ranking. */
-export function firstJson(text) {
-  const t = String(text ?? "");
-  const from = t.indexOf("{");
-  let depth = 0;
-  let str = false;
-  for (let i = from; from >= 0 && i < t.length; i += 1) {
-    const ch = t[i];
-    if (str) { if (ch === "\\") i += 1; else if (ch === '"') str = false; }
-    else if (ch === '"') str = true;
-    else if (ch === "{") depth += 1;
-    else if (ch === "}" && (depth -= 1) === 0) return t.slice(from, i + 1);
-  }
-  return null;
-}
-
-/** The judge's call, its reply cut to the ranking it holds. */
-const judgeAsk = async (q) => {
-  const r = await claudeAsk(q);
-  return { ...r, text: firstJson(r.text) ?? r.text };
-};
-
 async function judgeAnswer(c, text, ctx) {
   // a dry run swaps only the process start (the judge goes through the
   // door too, so its usage line and pool prefix are real)
-  const d = ctx.dry ? { ensure: async () => {}, ask: judgeAsk }
-    : { ask: judgeAsk };
+  // the judge's reply goes to the ranking's strict reader whole
+  const d = ctx.dry ? { ensure: async () => {}, ask: claudeAsk }
+    : { ask: claudeAsk };
   try {
     const run = () => barJudge({ sets: { ours: [text],
       fresh: [decoyOf()] }, seed: seedOf(c.id), vision: taskOf(c),

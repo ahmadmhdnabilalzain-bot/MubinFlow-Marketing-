@@ -10,7 +10,8 @@ import {
 } from "@payroll/marketing-worker-service";
 import type { ReadBackAsk } from "./read-back-order";
 import type { Ask } from "./search-doors";
-import { aloneOf } from "../../../tools/lib/strict-answer.mjs";
+import { aloneOf, madeOf }
+  from "../../../tools/lib/strict-answer.mjs";
 
 const CHECKER = "account-manager", WRITER = "client-onboarding";
 
@@ -28,8 +29,7 @@ const RULE = "The checker refused the page three times. Rule on it; the "
 const HOLD = "Not sent: ";
 
 function pageOf(text: string): PageDraft | null {
-  const m = /\{[\s\S]*\}/.exec(text);
-  const j = m ? JSON.parse(m[0]) as { en?: unknown; ar?: unknown } : {};
+  const j = (madeOf(text) ?? {}) as { en?: unknown; ar?: unknown };
   return typeof j.en === "string" && typeof j.ar === "string"
     ? { en: j.en, ar: j.ar } : null;
 }

@@ -14,7 +14,8 @@ import { z } from "zod";
 import { coreItemsText, coreNeverText } from "./council-core";
 import { suiteRecord } from "./council-facts";
 import { conceptLimits } from "./council-limits";
-import { aloneOf } from "../../../../../tools/lib/strict-answer.mjs";
+import { aloneOf, madeOf }
+  from "../../../../../tools/lib/strict-answer.mjs";
 
 /** The fields code fills, so the seat does not write them. */
 const FILLED = (i: MarketingCouncilInput) => ["logo",
@@ -287,25 +288,12 @@ const Verdicts = z.object({ verdicts: z.array(z.object({ label: z.string(),
 const Backs = z.object({ backs: z.array(z.string())
   .max(MARKETING_COUNCIL_BACKS), comment: marketingData(1500) });
 
-/** The first JSON object in a model's text (it may add words after,
- * such as a line naming the files it opened). */
+/** The object in a seat's made content (a note, concepts), words
+ * beside it allowed. Never a verdict's reader. */
 export function jsonOf(text: string): unknown {
-  const t = text.replace(/```(?:json)?/g, "");
-  for (let at = t.indexOf("{"); at >= 0; at = t.indexOf("{", at + 1)) {
-    let depth = 0;
-    let quoted = false;
-    for (let i = at; i < t.length; i++) {
-      const c = t[i];
-      if (quoted) {
-        if (c === "\\") i += 1; else if (c === '"') quoted = false;
-      } else if (c === '"') quoted = true;
-      else if (c === "{") depth += 1;
-      else if (c === "}" && --depth === 0) {
-        try { return JSON.parse(t.slice(at, i + 1)); } catch { break; }
-      }
-    }
-  }
-  throw new Error("the answer holds no JSON object");
+  const v = madeOf(text);
+  if (!v) throw new Error("the answer holds no JSON object");
+  return v;
 }
 
 const fail = (e: z.ZodError) => new Error("the answer is not the asked "

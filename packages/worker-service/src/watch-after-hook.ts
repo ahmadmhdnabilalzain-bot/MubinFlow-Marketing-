@@ -5,7 +5,8 @@ import {
   type MarketingWatchAfter,
 } from "@payroll/marketing/marketing";
 import { seatCall } from "./support-draft";
-import { aloneOf } from "../../../tools/lib/strict-answer.mjs";
+import { aloneOf, madeOf }
+  from "../../../tools/lib/strict-answer.mjs";
 
 const WRITER = "You are the onboarding agent of a marketing agency for "
   + "businesses in the UAE. A manager ruled on a reply in the chat "
@@ -18,13 +19,6 @@ const WRITER = "You are the onboarding agent of a marketing agency for "
   + '"ar": "..."}.';
 const AS_JSON = ' Answer with one JSON object only: {"ok": true or false,'
   + ' "lost": true or false, "reason": "...", "words": "..."}.';
-
-const object = (text: string): Record<string, unknown> | null => {
-  try {
-    return JSON.parse(/\{[\s\S]*\}/.exec(text)?.[0] ?? "") as
-      Record<string, unknown>;
-  } catch { return null; }
-};
 
 /** The two seats over the metered command. */
 export function claudeWatchAfter(root: string, jobs: string,
@@ -50,7 +44,7 @@ export function claudeWatchAfter(root: string, jobs: string,
           refused: i.refused } });
       // no answer is no message: a failed call is tried at the next tick
       if (!r.ok) throw new Error(r.message);
-      const { en, ar } = object(r.text) ?? {};
+      const { en, ar } = madeOf(r.text) ?? {};
       return typeof en === "string" && typeof ar === "string"
         && en.trim() && /[\u0600-\u06FF]/.test(ar) ? { en, ar } : null;
     },
