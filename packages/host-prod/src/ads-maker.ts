@@ -8,7 +8,7 @@
 // machine holds the order under that reason and tries again.
 import { aloneSaid, madeOf }
   from "../../../tools/lib/strict-answer.mjs";
-import { unlessSilent } from "../../../tools/lib/seat-silence.mjs";
+import { noTry } from "../../../tools/lib/seat-silence.mjs";
 import { createHash } from "node:crypto";
 import { marketingSpoken } from "@payroll/contract";
 import { ALWAYS_CAPPED, CAP, ONE_EACH } from "./ads-zernio-words";
@@ -172,7 +172,10 @@ export function panelReadOver(ask: Ask): PanelRead {
       return (a.verdict === "clear" || a.verdict === "stop"
         || a.verdict === "unsure") && marketingSpoken(why)
         ? { verdict: a.verdict, why, costMicros: 0 } : none;
-    } catch (e) { return unlessSilent(none)(e); }
+    } catch (e) {
+      if (noTry(e)) throw e;
+      return none;
+    }
   };
   // what a kept reading was made by: these instructions on this model
   read.print = createHash("sha256")

@@ -1,0 +1,75 @@
+CATCH-HOSTS: catches on a road to a seat, worker-service and host-prod
+No model was called: the seat is stood in, the rest is the real code.
+
+file (packages/...)          seat          silence, refused key, held call
+-- mended, test failed first
+worker-service social-remake  picture maker thrown on; row and clock stand
+worker-service ads-replies    reply draft   thrown on; inbox window stays
+worker-service ads-asks       ad maker      refused: no try, row at once
+worker-service ads-order      each step     refused: no try on the step
+worker-service ads-order-acts ad writer     refused: no try, row at once
+host-prod ads-maker           reader panel  thrown on; no verdict made
+host-prod study-order         page reader   thrown on; no page "unreadable"
+-- right as they stood
+worker-service search-order, ads-bid, social-script*, talk-run, first-ask
+worker-service jobs (jobFailed: logged, tried again, nothing counted)
+host-prod search-facts, chat-talk-clock
+-- every other catch round a seat call, with its reason
+tools/silent-catch.test.mjs (ALLOWED); a new one is red until listed
+
+RUN: node --import tsx --test tools/silent-catch.test.mjs
+ok 1 - planted: a catch round a seat call in each package is seen
+ok 2 - planted: one that asks what was thrown is not
+ok 3 - no catch round a seat call stands unlisted
+ok 4 - no listed catch has gone
+# pass 4
+# fail 0
+
+RUN: one catch planted in each of the four packages
+ok 1 - planted: a catch round a seat call in each package is seen
+ok 2 - planted: one that asks what was thrown is not
+not ok 3 - no catch round a seat call stands unlisted
+    +   'marketing/src/zz-planted.ts {d.draft}',
+    +   'runner/src/zz-planted.ts {d.draft}',
+    +   'worker-service/src/zz-planted.ts {d.draft}',
+    +   'host-prod/src/zz-planted.ts {d.draft}'
+ok 4 - no listed catch has gone
+# pass 3
+# fail 1
+
+RUN: ads order, maker's key refused, up to 40 days (stand-ins)
+ ✓ tests/ads-refused.test.ts > a refused key on the ads maker > is one row at 
+once, and no try is counted
+ ✓ tests/ads-refused.test.ts > a refused key on the ads maker > 40 days: 
+still no try counted, one row
+ ✓ tests/ads-refused.test.ts > a refused key on the ads maker > works again 
+after 30 days: goes on, the row closes
+ ✓ tests/remake-silent.test.ts > a remade part and silence > by itself: 
+thrown on, nothing stamped
+ ✓ tests/remake-silent.test.ts > a remade part and silence > after goOn: 
+thrown on, the row stays
+ ✓ tests/remake-silent.test.ts > a remade part and a refused key > by itself: 
+thrown on, nothing stamped
+ ✓ tests/remake-silent.test.ts > a remade part and a refused key > after 
+goOn: thrown on, the row stays
+ ✓ tests/remake-silent.test.ts > a remade part and a held draft > by itself: 
+thrown on, nothing stamped
+ ✓ tests/remake-silent.test.ts > a remade part and a held draft > after goOn: 
+thrown on, the row stays
+ ✓ tests/replies-silent.test.ts > a reply's seat > is thrown on: Error: none
+ ✓ tests/replies-silent.test.ts > a reply's seat > is thrown on: Error: 
+refused
+ ✓ tests/replies-silent.test.ts > a reply's seat > an unusable answer still 
+skips that message alone
+ Test Files  3 passed (3)
+      Tests  12 passed (12)
+ ✓ tests/panel-silent.test.ts > silence > is no reading of an ad
+ ✓ tests/panel-silent.test.ts > silence > is no unreadable page of a study
+ ✓ tests/panel-silent.test.ts > a refused key > is no reading of an ad
+ ✓ tests/panel-silent.test.ts > a refused key > is no unreadable page of a 
+study
+ ✓ tests/panel-silent.test.ts > a held call > is no reading of an ad
+ ✓ tests/panel-silent.test.ts > a held call > is no unreadable page of a study
+ ✓ tests/panel-silent.test.ts > an unreadable answer is still a failed reading
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
