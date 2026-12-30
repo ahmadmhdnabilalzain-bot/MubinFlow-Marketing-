@@ -40,4 +40,24 @@ describe("a silent check of an edited script", () => {
       edits: 1 });
     expect(await matters()).toHaveLength(0);
   });
+
+  it("an approval while the edit waits ends its row", async () => {
+    const r = monthRig({ mix: MIX1, firstDay: "2026-12-28", plan: true });
+    r.ports.checkScript = async () => { throw noAnswer("no answer"); };
+    await r.tick();
+    const acts = [{ id: "e1", piece: "p11", kind: "script-edit" as const,
+      text: "Warm bread at dawn", at: "" }];
+    r.ports.acts = async () => acts as never;
+    const rows = async () => (await r.rec.list<{ status: string }>(
+      "senior-queue")).filter((x) => x.value.status === "open").length;
+    for (let h = 0; h < 12; h++) { r.hours(1); await r.tick(); }
+    expect(await rows()).toBe(1);
+    acts.splice(0, 1, { id: "a1", piece: "p11",
+      kind: "script-approve" as never, text: "", at: "" });
+    r.hours(1); await r.tick();
+    const p = (await r.state())!.pieces.find((x) => x.id === "p11")!;
+    expect(p.scripting).toMatchObject({ status: "approved", by: "client" });
+    expect(p.scripting!.quiet).toBeUndefined();
+    expect(await rows()).toBe(0);
+  });
 });

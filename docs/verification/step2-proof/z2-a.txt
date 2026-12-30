@@ -48,6 +48,23 @@ logo, 9 cases (maker, judge, director x never/none, never/page, back day 10):
 search judge: never 1 row, 30 days; back day 10: handover day 12
 social judge: never 1 row, 14 of 15 days; back day 10: delivered day 11
 social writer: back day 10: not delivered by day 30
-ads reader: back day 10: not asked again in 20 days
+ads reader: that line was this rig's own clock error; see below
 controls: ads preview day 1; social delivered day 3
 Failures and causes went to the lead by message.
+
+After the mends, head 9e8fd30341 (30 Dec, stand-in seats, no model call)
+social rig, 30 days: writer never back: delivered 0, 1 row, failed 0
+  writer back day 10: delivered 11, sends 2, rows 0, failed 0
+  judge never back: delivered 0, sends 2, 1 row, failed 0
+  judge back day 10: delivered 11, sends 2, rows 0, failed 0
+ads rig, 20 days, talk clock on the rig's time (fixed):
+  reader never back: asks 88, 1 row, failures {}
+  reader back day 10: asks 59, row closed, preview link, failures {}
+  same rig on dd76c8e234, back day 10: asks 63, preview link,
+  failures {"creatives":60}, gave-up messages sent
+worker-service: ads 538, social 268, search 164 (1 skipped) passed
+worker-service talk, first-reading, order-net, jobs: 96 passed
+host-prod change, ads-maker, ads-silent: 49 passed
+tools order, silent-door, interaction, studies, comment: 192 passed
+typecheck worker-service and host-prod: clean
+full `npm run typecheck`: not finished (10 minute limit)
