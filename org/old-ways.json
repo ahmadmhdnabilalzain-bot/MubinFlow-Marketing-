@@ -678,6 +678,9 @@
                     "^evals/",
                     "^org/"
                    ],
+           "keep": [["skills/document-shapes/agency-recommendation.json",
+                     "the old pool: no agent reads it (5dt)",
+                     "What we assumed"]],
            "plant": {
                      "file": "skills/account-manager/a.md",
                      "text": "## What we assumed"
@@ -879,6 +882,12 @@
    "order": "5en",
    "old": "the handover renewed every half hour",
    "held": ["tools/check-handover-fresh.test.mjs"]
+  },
+  {
+   "id": "5eo",
+   "order": "5eo",
+   "old": "a word asked for between the tasks",
+   "nothing": "an order of work: finish task 5, hand over, wait"
   }
  ]
 }
