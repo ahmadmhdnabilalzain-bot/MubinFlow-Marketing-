@@ -9,6 +9,7 @@ import { barData } from './lib/sector-bar.mjs';
 import { momentsFor, openFaults, ownStudies, SEATS, studiesFor, studyList,
   TAKEN_DOC,
   takenFaults } from './lib/studies-choice.mjs';
+import { noAnswer } from './lib/seat-silence.mjs';
 
 const list = studyList();
 const ids = list.map((e) => e.id.slice(6));
@@ -107,4 +108,13 @@ test('the owner\'s words for a moment are what moves there, and the rest '
   assert.equal(got.moments.arrival.by, undefined);
   assert.ok(tasks[0].includes(WORDS));
   assert.match(tasks[1], /the owner says the "on press" moment moves/);
+});
+
+test('a silent seat is thrown on by both studies steps', async (t) => {
+  const { ctx, deps } = run(t, [taken(a), taken(b)]);
+  const err = noAnswer('the seat gave no answer');
+  const silent = { ...deps, studiesAsk: async () => { throw err; } };
+  await assert.rejects(studiesFor(ctx, silent, 'design'), (e) => e === err);
+  await studiesFor(ctx, deps, 'build');
+  await assert.rejects(momentsFor(ctx, silent, 'build'), (e) => e === err);
 });

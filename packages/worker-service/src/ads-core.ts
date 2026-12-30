@@ -153,9 +153,10 @@ export function replanned(s: AdsState, at: string) {
   delete s.done.build;
 }
 
-export const tell = (r: AdsRun, key: string, w: say.Words) =>
+export const tell = (r: AdsRun, key: string, w: say.Words,
+  kind = "stage") =>
   queueClientMessage(r.e, { client: r.client, key:
-    `ads/${r.order}/${key}`, kind: "stage", at: r.at, ...w });
+    `ads/${r.order}/${key}`, kind, at: r.at, ...w });
 
 /** The Gulf day (UTC+4) of an instant, and a day moved by whole days. */
 export const gulfDate = (iso: string) => new Date(Date.parse(iso)

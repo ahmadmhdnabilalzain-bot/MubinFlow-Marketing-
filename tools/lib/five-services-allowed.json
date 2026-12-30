@@ -1280,6 +1280,12 @@
    ["owner","\"talent sign-up\""],
    ["owner","\"logo service: no names, strategy, packaging or digital cards\""]
   ],
+  "org/owner-noes/week-work.json": [
+   ["nosixth", "\"test\": \"planted: a sixth service or route\""],
+   ["ruling", "\"words\": [\"We dont do email marketing\"],"],
+   ["ruling", "\"file\": \"tools/lib/no-email-marketing.mjs\","],
+   ["ruling", "\"file\": \"tools/no-email-marketing.test.mjs\","]
+  ],
   "org/pool-baseline.json": [
    ["generated","\"uae-print-vendors.md\": \"005e4b99c583257","a\""],
    ["generated","\"digital-business-card.md\": \"ed4e7941a5eede2d\","]

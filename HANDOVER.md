@@ -1,7 +1,9 @@
 # Handover
 
-Updated: 2026-12-30T08:55Z (lead). The owner, 07:35Z: "You are the lead ...
-and carry on" (LEDGER 5el). Step 2 is being finished now.
+Updated: 2026-12-30T11:35Z
+
+The owner, 07:35Z: "You are the lead ... and carry on" (LEDGER 5el). Step 2
+is being finished now. This file is renewed every 2 hours (5en).
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, `claude/adoring-rubin-ijyjx6`. It
 holds every earlier lead's branch whole, and core Z2 with its records: THIS
@@ -30,42 +32,55 @@ or in the files below.
    needed, finish all five tasks today, archive the finished ones. 29 were
    archived at 07:58Z, every head checked on GitHub.
 
-## NOW, 30 DECEMBER, 10:33Z
+## NOW, 30 DECEMBER, 11:35Z
 
 - Briefs of today: `docs/briefs/day-30/`. Every worker is a sub-session of
   this one; its branch is named in its brief. Session ids: list_sessions.
 - Step 2: THE VERSION FOR MAIN IS THIS BRANCH'S HEAD, no longer Z2. The
-  eight faults the proof found are listed, each with its test, in
-  `docs/verification/step2-proof/film-silence-mend.txt`; all mended here
-  but the rest of the eighth (readers in packages: worker C).
-- To take in, after their final reports: worker C
-  (`claude/w-z2-proof-c`, its one guard against a quoted verdict) and the
-  owner's noes (`claude/w-z2-noes`; its gaps go to tasks 3, 4 and 5).
-  Running: D counts paid calls while the website judge is silent; A walks
-  every client step of every service for a false row, then silent social,
-  search and ads seats; B the search table.
-- Trial of the whole check, run 52723377374 on cafe8480eb, seven reds: five
-  are mended here (generated text, a weak test, the rules list over its
-  size), one is the noes, one a clock test that passes alone.
+  faults found and mended:
+  `docs/verification/step2-proof/film-silence-mend.txt`. Taken in: the
+  made/verdict readers of tools and packages with one guard (C, E), the
+  owner's noes to 5em (17 gaps, for tasks 3 to 5), missed clock times after
+  a stop (D), a posting order that waits on its client (B), and the first
+  roads from the server to a seat: support and the four intake calls.
+- Taken in at 11:27Z: silence is counted as failure nowhere the class was
+  read: social writer, script edits, ads reader, change round, website
+  studies and interaction (A); four more refused roads of the web app.
+- Being mended, each with a test:
+  - the catches in packages/marketing, runner and host-prod, and a guard
+    against a new one (A, `claude/w-z2-proof-a`);
+  - the other roads to a seat: the watch after it, the release gate, agent
+    runs, mail, comments, media (`claude/w-z2-seat-roads`, brief
+    `day-30/7-seat-roads.md`, table in `step2-proof/seat-roads.txt`);
+  - a search approval sends two reminders on its first day (B).
+- Still running: B walks each step that waits on the client (ads and search
+  done; social and website next) and the website silent to its end (7 of 9
+  ended right). C runs the 8 whole suites. D counts paid calls while the
+  website judge is silent. E runs the whole tools suite.
+- Second trial of the whole check: run 52738105480 on a3f3bfc4c6.
+- First trial, run 52723377374 on cafe8480eb: 71 of 78 green,
+  seven reds, all read: six mended here, one a clock test that passes alone.
 - Run `npm run gen:text` after EVERY change of this file: the sweep counts
   its rule lines.
-- Green on Z2: website rigs 12 of 12, forty days 5 of 5, search table 36 of
-  36, two servers 32 of 32, social forty 10 of 10, social rig 18, random
-  stops 10 roads, known host, talk table 60 kinds, 23 agents, ads silent.
-  Running on the new head: social and search tables, logo, one social,
-  search and ads seat silent, website silent then back with nobody acting.
-- Next for step 2: take in E, C and the noes; freeze; the pull request and its
-  whole check;
-  the merge; the whole proof on main.
+- Green on the newest heads: website rigs 12 of 12, known host 2 of 2,
+  forty days 5 of 5, search 36 of 36 (the analyst silent over day 33 run
+  apart, 5 of 5), social 68 and 22 expected, two servers 32 of 32, social
+  forty 10 of 10, a paid yes 35 of 35, talk table 60 kinds, logo silent 9 of
+  9. After the freeze the silent runs are done again on that head.
+- Next for step 2: take in A, seat roads, B, C, D, E; freeze; the pull
+  request and
+  its whole check; the merge; the whole proof on main.
 - Task 3: joined on `claude/w-fourth-joined`; six area branches
-  `claude/w-fourth-1` to `-6` are joined into it by the lead. Types clean;
-  tests not all green yet. Then step 2's mends, `w-late-parts`,
-  `w-host-guide-pdf`, reviews, proof, pull request. To mend there: a client
-  is not told when a held post's date passes.
-- Task 4: `claude/w-every-task-2` (16 tasks found with no agent). Task 5:
-  `claude/w-clean-files`; the four readers' verdicts on every code file are
-  on `claude/w-clean-code` and `claude/w-clean-read-2` to `-4`; the lead
-  decides LIBRARY and UNWIRED; nothing deleted yet.
+  `claude/w-fourth-1` to `-6` are joined into it by the lead. Then step 2's
+  mends (9 clashes seen), `w-late-parts` (4 of 6), `w-host-guide-pdf`,
+  reviews, proof, pull request. To mend there: a client is not told when a
+  held post's date passes. 5do stands there as an open order, due 1
+  January, until the clean-up joins.
+- Task 4: `claude/w-every-task-2` (899 tasks, 16 with no agent; one command,
+  `node tools/every-task.mjs`). Task 5: `claude/w-clean-files`; the four
+  readers' verdicts on every code file are on `claude/w-clean-code` and
+  `claude/w-clean-read-2` to `-4`; the lead decides LIBRARY and UNWIRED;
+  nothing deleted yet.
 
 ## THE FIVE TASKS, IN THEIR ORDER
 

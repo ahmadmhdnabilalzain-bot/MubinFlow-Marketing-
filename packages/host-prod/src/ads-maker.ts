@@ -6,7 +6,7 @@
 // sees the preview. A paid order never receives canned text: with no
 // door, no signed brief, or no usable answer the maker throws, and the
 // machine holds the order under that reason and tries again.
-import { aloneSaid }
+import { aloneSaid, madeOf }
   from "../../../tools/lib/strict-answer.mjs";
 import { unlessSilent } from "../../../tools/lib/seat-silence.mjs";
 import { createHash } from "node:crypto";
@@ -82,7 +82,7 @@ export function creativesFrom(text: string, plan: AdsPlan,
   never: readonly string[], chosen: readonly MarketingLang[]):
 { ok: true; creatives: AdsCreative[] } | { ok: false; why: string } {
   let ads: Record<string, unknown>[] = [];
-  try { ads = (aloneSaid(text) as { ads: typeof ads }).ads; }
+  try { ads = (madeOf(text) as { ads: typeof ads }).ads; }
   catch { return { ok: false, why: "the creative maker's answer was not "
     + "the ads asked for" }; }
   const out: AdsCreative[] = [];

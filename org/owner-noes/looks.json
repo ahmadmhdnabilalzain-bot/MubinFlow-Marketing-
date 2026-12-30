@@ -141,10 +141,14 @@
    "instead": [
     "made well"
    ],
-   "gap": [
-    "judge question, held (4oj)"
-   ],
-   "due": "2026-12-28"
+   "block": {
+    "file": "tools/media-review.mjs",
+    "fn": "buildSystem"
+   },
+   "attempt": {
+    "file": "tools/owner-noes-week.test.mjs",
+    "test": "no 4se:"
+   }
   },
   {
    "id": "4zj",

@@ -20,6 +20,7 @@ import {
 } from "./social-order-ctx";
 import { socialLine } from "./social-order-lines";
 import { notWhole } from "./social-whole";
+import { checked, checkOver } from "./social-script-check";
 import { heldAnswered, raiseHeld } from "./social-order-held";
 import type {
   ClientAct, PieceState, SocialPiece,
@@ -124,14 +125,6 @@ export async function tellScript(c: Ctx, p: PieceState) {
     && p.scripting) p.scripting.told = bySilence(c) ? c.hours : null;
 }
 
-/** The writer's checks on the client's words; never throws. */
-async function checked(c: Ctx, p: PieceState, text: string) {
-  const unrun = { ok: false as const,
-    reasons: ["the writer's checks could not be run"] };
-  return (c.p.checkScript?.(c.client, c.order, p, text)
-    ?? Promise.resolve(unrun)).catch(() => unrun);
-}
-
 /** An edit that failed the checks is returned in words and not used.
  * The checks' own words may name a rule or a tool: only plain words
  * reach the client, in the record and in the message. */
@@ -151,14 +144,18 @@ async function returnEdit(c: Ctx, p: PieceState, act: string,
 }
 
 /** A comment (not a full edited script) on a script still open: the
- * writer revises it, and it waits for the owner again. False when the
- * piece has no open script. */
+ * writer revises it, and it waits for the owner again. Null when the
+ * piece has no open script; false while the check waits. */
 export async function takeScriptComment(c: Ctx,
-  a: ClientAct & { kind: "comment" }): Promise<boolean> {
+  a: ClientAct & { kind: "comment" }): Promise<boolean | null> {
   const p = c.rec.pieces.find((x) => x.id === a.piece);
   const s = p?.scripting;
-  if (!p || s?.status !== "open") return false;
+  if (!p || s?.status !== "open") return null;
   const r = await checked(c, p, a.text);
+  if (r === null) {
+    await save(c);
+    return false;
+  }
   if (r.ok) {
     s.text = r.script; s.edits += 1; delete s.returned;
     p.request = a.text;
@@ -174,16 +171,22 @@ export async function takeScriptComment(c: Ctx,
 export async function takeScriptAct(c: Ctx, a: ClientAct) {
   const p = c.rec.pieces.find((x) => x.id === a.piece);
   const s = p?.scripting;
-  if (!p || !s) return;
+  if (!p || !s) return true;
   if (s.status !== "open") {
+    await checkOver(c, p);
     await tell(c, `${p.id}/script-settled/${a.id}`, "stage",
       socialLine("script-settled", slots(p)));
   } else if (a.kind === "script-approve") {
+    await checkOver(c, p);
     approve(c, p, "client");
     await tell(c, `${p.id}/script-approved`, "stage",
       socialLine("script-approved", slots(p)));
   } else if (a.kind === "script-edit") {
     const r = await checked(c, p, a.text);
+    if (r === null) {
+      await save(c);
+      return false;
+    }
     if (r.ok) {
       s.text = r.script; s.edits += 1; approve(c, p, "edited");
       await tell(c, `${p.id}/script-approved`, "stage",
@@ -191,6 +194,7 @@ export async function takeScriptAct(c: Ctx, a: ClientAct) {
     } else await returnEdit(c, p, a.id, r.reasons);
   }
   await save(c);
+  return true;
 }
 
 /** A regulated client's script waits for their own word: a day after
@@ -237,7 +241,7 @@ export async function watchScripts(c: Ctx) {
     return;
   }
   let approved = 0;
-  for (const p of open(c)) {
+  for (const p of open(c).filter((x) => !x.scripting!.quiet)) {
     const end = await closesAt(c, p);
     if (end === null || Date.parse(c.at) < Date.parse(end)) continue;
     approve(c, p, "silence");

@@ -1,0 +1,17 @@
+Client-act mends: comments through the real ports and seat call,
+stand-in claude command, no model.
+key refused: read [] rows [["no, use green","unread",0,0],["use blue","unread",0
+,1]] team open the key or the credit of the seat that r
+again at once: read [] rows [["no, use green","unread",0,0],["use blue","unread"
+,0,1]] team open the key or the credit of the seat that r
+key mended, marked done: read ["use blue","no, use green"] rows [["no, use green
+","read",0,0],["use blue","read",0,0]] team cleared the key or the credit of the
+ seat that r
+
+worker-service (social, order-net, ads, client-act 1 and 2):
+ Test Files  110 passed (110)
+      Tests  998 passed (998)
+tool tests importing the comment code, with client-act 3 and 4:
+# tests 194
+# pass 194
+# fail 0

@@ -5,6 +5,7 @@
 // planned and one picked, a second agent scores it to 90 and it is
 // adjusted. Nothing here asks the client. Every call is metered under the
 // order's spend rule, its answer kept, and held by 4ts like any review.
+import { noTry } from './seat-silence.mjs';
 import { WORDS_AGAIN } from './said-words.mjs';
 import { Refused } from './talk-ruling.mjs';
 import { askRead } from './unread-ask.mjs';
@@ -319,6 +320,7 @@ export async function interactionStep(ctx, deps = {}) {
     return await withOrderFile(ctx.file, () => steps(ctx, deps, concept,
       file, record, { key, same }));
   } catch (e) {
+    if (noTry(e)) throw e;
     file({ status: 'refused', why: e.message });
     return fail('failed', e.message);
   }

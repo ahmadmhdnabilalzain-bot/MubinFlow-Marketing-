@@ -11,10 +11,7 @@ export type WatchCall = { kind: "read" | "write"; client: string;
   task: string };
 export type WatchSeats = (c: WatchCall) => Promise<string>;
 
-type Usage = { withUsage: <T>(c: object, f: () => T) => T;
-  jobDir: (r: string, j: string) => string;
-  readCap: (d: string) => number | null;
-  writeCap: (d: string, c: number) => void };
+type Usage = { withUsage: <T>(c: object, f: () => T) => T };
 type Ask = (a: object) => Promise<{ text: string }>;
 type Loop = (j: object, a: (q: { step: string; model: string;
   system: string; task: string }) => Promise<unknown>,
@@ -29,8 +26,6 @@ export function meteredWatch(root: string, jobs: string): WatchSeats {
     const { modelOfAgent } = await load<{
       modelOfAgent: (r: string) => string }>("seat-model.mjs");
     const job = marketingIntakeJob(c.client);
-    const dir = u.jobDir(jobs, job);
-    if (u.readCap(dir) === null) u.writeCap(dir, 1);
     const under = (step: string) => ({ job, step, role: c.role,
       root: jobs, services: [c.service], preBrief: true });
     if (c.kind === "read") {

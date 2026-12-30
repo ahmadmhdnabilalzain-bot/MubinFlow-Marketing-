@@ -10,9 +10,9 @@ import path from "node:path";
 import { loadCases, REPO } from "./lib/pool-exam-cases.mjs";
 import { markCase, reviewVerdict, trapTaken, termUsed }
   from "./lib/pool-exam-mark.mjs";
-import { REVIEWER, seatModel, resent, reviewTask, passageText,
-  firstJson }
+import { REVIEWER, seatModel, resent, reviewTask, passageText }
   from "./lib/pool-exam-run.mjs";
+import { readRanks } from "./lib/bar-judge.mjs";
 import { resolveServices, PoolRefusal } from "./lib/knowledge-pool.mjs";
 
 const line = (service, c) => ({ callId: "x", pool: { services: [service],
@@ -142,12 +142,13 @@ test("the reviewer is handed the passages the maker was given", () => {
 });
 
 
-test("the judge's ranking is read from its first JSON object", () => {
-  const j = '{"setRanks":["A","B"],"reasons":{"A":"a {x} b"}}';
-  assert.equal(firstJson(`Here:\n${j}\nNote {not json}`), j);
-  assert.equal(firstJson(`${j}\n{"again":1}`), j);
-  assert.equal(firstJson("no json here"), null);
-  assert.equal(firstJson('{"a":"}"} tail'), '{"a":"}"}');
+test("the judge's ranking is read only where said alone", () => {
+  const rank = { setRanks: ["X"], conceptRanks: ["X1"], reasons: {} };
+  const blind = [{ label: "X", concepts: [{}] }];
+  const j = JSON.stringify(rank);
+  assert.deepEqual(readRanks(j, blind), rank);
+  assert.deepEqual(readRanks(`\`\`\`json\n${j}\n\`\`\``, blind), rank);
+  assert.throws(() => readRanks(`I see no sets. The form: ${j}`, blind));
 });
 
 test("a condition of truth is no taking of the plant (cam-10)", () => {

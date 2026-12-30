@@ -32127,6 +32127,25 @@
    "kinds": "all"
   },
   {
+   "id": "L-5en",
+   "source": {
+    "ledger": "5en",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"you don't need to update the [handover] every half an ",
+    "hour. You can do it every 2 hours for now.\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/check-handover-fresh.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

@@ -225,7 +225,12 @@ test('a silent talk holds the month: the clock asks again on the order\'s '
   assert.ok(asked > 0, 'the clock asked again');
   assert.equal(made, 0);
   assert.equal((await x.alarms()).length, 1);
-  assert.equal((await x.record()).talkHeld[0].tries, 1);
+  // a day passed in one go: its six clock times (10 min, 1 h, 6, 12, 18
+  // and 24 h) are one asking, and the same hour asks no second time
+  assert.equal((await x.record()).talkHeld[0].tries, 6);
+  const once = asked;
+  await x.tick(1);
+  assert.equal(asked, once);
   says = { confirmed: true, words: 'I have it.' };
   await x.tick(2);
   assert.equal(made, 1);

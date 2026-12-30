@@ -4,6 +4,8 @@ import {
   MARKETING_WATCH_RULES, marketingWatchAfter, type MarketingStore,
   type MarketingWatchAfter,
 } from "@payroll/marketing/marketing";
+import { aloneOf, madeOf }
+  from "../../../tools/lib/strict-answer.mjs";
 import { meteredWatch } from "./watch-seats";
 
 const WRITER = "You are the onboarding agent of a marketing agency for "
@@ -18,13 +20,6 @@ const WRITER = "You are the onboarding agent of a marketing agency for "
 const AS_JSON = ' Answer with one JSON object only: {"ok": true or false,'
   + ' "lost": true or false, "reason": "...", "words": "..."}.';
 
-const object = (text: string): Record<string, unknown> | null => {
-  try {
-    return JSON.parse(/\{[\s\S]*\}/.exec(text)?.[0] ?? "") as
-      Record<string, unknown>;
-  } catch { return null; }
-};
-
 /** The two seats over the metered command. */
 export function claudeWatchAfter(root: string, jobs: string,
   call = meteredWatch(root, jobs)): MarketingWatchAfter {
@@ -35,7 +30,7 @@ export function claudeWatchAfter(root: string, jobs: string,
         step: "intake-watch-after",
         system: MARKETING_WATCH_RULES + AS_JSON,
         task: JSON.stringify(input) });
-      const j = object(text);
+      const j = aloneOf(text);
       if (!j || typeof j["ok"] !== "boolean") {
         throw new Error("the watcher gave no reading");
       }
@@ -50,7 +45,7 @@ export function claudeWatchAfter(root: string, jobs: string,
         step: "intake-watch-rewrite", system: WRITER,
         task: JSON.stringify({ chat: i.input.turns, ruled: i.ruled,
           lang: i.lang, refused: i.refused }) });
-      const { en, ar } = object(text) ?? {};
+      const { en, ar } = madeOf(text) ?? {};
       return typeof en === "string" && typeof ar === "string"
         && en.trim() && /[\u0600-\u06FF]/.test(ar) ? { en, ar } : null;
     },
