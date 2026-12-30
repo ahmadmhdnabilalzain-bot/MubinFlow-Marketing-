@@ -18,10 +18,8 @@ export const STEPS = [
   { name: 'agents and knowledge index',
     make: node('tools/build-agents.mjs'),
     check: node('tools/build-agents.mjs', '--check') },
-  { name: 'knowledge pool', make: node('tools/build-pool.mjs'),
-    check: ['tools/regen-text.mjs', '--pool'] },
-  { name: 'pool record', make: node('tools/regen-text.mjs', '--record'),
-    check: node('tools/pool.mjs', 'ingest-check') },
+  { name: 'rules digest', make: node('tools/rules-digest.mjs'),
+    check: node('tools/rules-digest.mjs', '--check') },
   { name: 'rules register',
     make: node('tools/rules-register.mjs', 'build'),
     check: node('tools/rules-register.mjs', 'check') },
@@ -57,17 +55,6 @@ export function regenerate(steps = STEPS, exec = run) {
   return { ok: false, failed: left.join(', '), text: line(left) };
 }
 
-/** The pool's tracked files only: its copies are not tracked, and a
- * check writes nothing. */
-async function poolCurrent() {
-  const { everything } = await import('./build-pool.mjs');
-  const fs = await import('node:fs');
-  return everything().files.every((f) => {
-    const at = path.join(ROOT, f.file);
-    return fs.existsSync(at) && fs.readFileSync(at, 'utf8') === f.text;
-  });
-}
-
 async function sweepCurrent() {
   const R = await import('./rules-register.mjs');
   const { sweep, testTexts } = await import('./lib/rules-sweep.mjs');
@@ -80,11 +67,6 @@ async function sweepCurrent() {
 async function main() {
   if (process.argv.includes('--sweep')) {
     process.exitCode = (await sweepCurrent()) ? 0 : 1;
-  } else if (process.argv.includes('--pool')) {
-    process.exitCode = (await poolCurrent()) ? 0 : 1;
-  } else if (process.argv.includes('--record')) {
-    const { record } = await import('./lib/regen-record.mjs');
-    process.exitCode = record(ROOT);
   } else if (process.argv.includes('--check')) {
     const names = stale();
     console.log(line(names));

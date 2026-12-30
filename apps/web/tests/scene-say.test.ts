@@ -60,6 +60,21 @@ const rounds = async () => {
 };
 
 describe("the scene chat on the job page", () => {
+  it("keeps words past the guard whole, in numbered parts", async () => {
+    const past = "slower ".repeat(20_000).trim();
+    // a question back opens no request, so no round is left open
+    const turn = { kind: "outside" as const,
+      say: "Which part feels busy to you?" };
+    script([turn, turn]);
+    const r = await say(past);
+    expect(r.ok, JSON.stringify(r)).toBe(true);
+    const g = await w.kit.ports.store.get(CLIENT, "scene-chat", w.job);
+    const mine = (g.ok ? g.record.turns : [])
+      .filter((t) => t.from === "client");
+    expect(mine[0]!.text).toMatch(/^\[part 1 of \d+\] /);
+    expect(mine.map((t) => t.text.replace(/^\[[^\]]*\] /, "")).join("")
+      .replace(/\s+/g, "")).toBe(past.replace(/\s+/g, ""));
+  });
   it("says a change back, keeps it, and records one round on confirm",
     async () => {
       script([{ kind: "scene", changes: { scrollRate: 0.4 },

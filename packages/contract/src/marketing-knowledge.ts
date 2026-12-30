@@ -37,14 +37,12 @@ export const MARKETING_JUDGE_SEAT: string =
  * reviewer's own agent id, for its seat; the judge has the one seat. */
 export function marketingKnowledgeOf(kind: MarketingFloorPieceKind,
   role: MarketingKnowledgeRole, o: { agent?: string;
-    guidelines?: readonly { id: string; sentence: string }[];
     /** The judge's task, which is blind, leaves the references' names
      * out of the text; its knowledge of them is the same. */
     blind?: boolean } = {}):
   MarketingKnowledge {
   return { packs: [...MARKETING_JUDGED_PACKS],
     standards: marketingStandardsBlock({ kind,
-      ...(o.guidelines ? { guidelines: o.guidelines } : {}),
       ...(o.blind === true ? { blind: true } : {}) }),
     references: marketingReferencesOf(kind).map((r) => r.id),
     seat: role === "judge" ? MARKETING_JUDGE_SEAT

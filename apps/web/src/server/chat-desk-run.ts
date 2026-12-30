@@ -119,7 +119,7 @@ async function perform(d: DeskDeps, client: string, service: string,
   const text = missing.map((m) => m.text).filter(Boolean).join(" ");
   return first.kind === "upload"
     ? d.engine.upload(client, service, text, first.files ?? [], step,
-      wanted)
+      wanted, first.by ?? "")
     : d.engine.reply(client, service, text, step, first.by ?? "",
       wanted);
 }

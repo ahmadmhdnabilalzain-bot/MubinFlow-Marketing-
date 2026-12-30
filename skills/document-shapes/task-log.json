@@ -6,7 +6,7 @@
     "type": "object",
     "properties": {
       "rowsTo": {"$ref": "#/$defs/__schema2"},
-      "rows": {"$ref": "#/$defs/__schema17"}
+      "rows": {"$ref": "#/$defs/__schema18"}
     },
     "required": ["rowsTo", "rows"],
     "additionalProperties": false,
@@ -70,7 +70,7 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 100000,
-                  "aim": 500
+                  "description": "in full: what, where, what it must become"
                 },
                 "points": {
                   "type": "array",
@@ -277,7 +277,7 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 100000,
-                  "aim": 160
+                  "description": "in full: what, where, what it must become"
                 },
                 "kind": {"$ref": "#/$defs/__schema7"},
                 "ground": {"$ref": "#/$defs/__schema9"},
@@ -321,14 +321,13 @@
             "items": {"$ref": "#/$defs/__schema13"}
           },
           "provisional": {
-            "minItems": 1,
-            "type": "array",
-            "items": {"$ref": "#/$defs/__schema14"}
+            "description": "our open values; client facts are asked",
+            "$ref": "#/$defs/__schema14"
           },
           "conditions": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema15"}
+            "items": {"$ref": "#/$defs/__schema16"}
           },
           "changed": {"type": "array", "items": {"$ref": "#/$defs/__schema11"}}
         },
@@ -467,13 +466,13 @@
         "type": "string",
         "minLength": 1,
         "maxLength": 100000,
-        "aim": 300
+        "description": "in full: what, where, what it must become"
       },
       "__schema6": {
         "type": "string",
         "minLength": 1,
         "maxLength": 100000,
-        "aim": 160
+        "description": "in full: what, where, what it must become"
       },
       "__schema7": {"type": "string", "enum": ["blocking", "note"]},
       "__schema8": {"$ref": "#/$defs/__schema9"},
@@ -505,6 +504,11 @@
         "additionalProperties": false
       },
       "__schema14": {
+        "minItems": 1,
+        "type": "array",
+        "items": {"$ref": "#/$defs/__schema15"}
+      },
+      "__schema15": {
         "type": "object",
         "properties": {
           "field": {
@@ -517,36 +521,37 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 100000,
-            "aim": 300
-          }
+            "description": "in full: what, where, what it must become"
+          },
+          "owner": {"$ref": "#/$defs/__schema3"}
         },
-        "required": ["field", "basis"],
+        "required": ["field", "basis", "owner"],
         "additionalProperties": false
       },
-      "__schema15": {
+      "__schema16": {
         "type": "string",
         "minLength": 1,
         "maxLength": 100000,
         "aim": 300
       },
-      "__schema17": {
+      "__schema18": {
         "type": "object",
         "properties": {
           "moves": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema18"}
+            "items": {"$ref": "#/$defs/__schema19"}
           },
           "times": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema20"}
+            "items": {"$ref": "#/$defs/__schema21"}
           }
         },
         "required": ["moves", "times"],
         "additionalProperties": false
       },
-      "__schema18": {
+      "__schema19": {
         "type": "object",
         "properties": {
           "n": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
@@ -568,13 +573,13 @@
               {"type": "string", "const": "client"}
             ]
           },
-          "from": {"$ref": "#/$defs/__schema19"},
-          "to": {"$ref": "#/$defs/__schema19"}
+          "from": {"$ref": "#/$defs/__schema20"},
+          "to": {"$ref": "#/$defs/__schema20"}
         },
         "required": ["n", "taskId", "artifactId", "owner", "from", "to"],
         "additionalProperties": false
       },
-      "__schema19": {
+      "__schema20": {
         "type": "string",
         "enum": [
           "queued",
@@ -586,7 +591,7 @@
           "cancelled"
         ]
       },
-      "__schema20": {
+      "__schema21": {
         "type": "object",
         "properties": {
           "n": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},

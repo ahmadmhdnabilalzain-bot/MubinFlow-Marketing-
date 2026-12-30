@@ -24,8 +24,8 @@ One row per hop, in order.
 | Hop | Tool and version | What it did | Marks added | Marks kept | How known |
 Fill: the asset id; the tool's name as in the attempt record; the
 change in one phrase; credentials or watermark added; whether the
-export keeps those of its input; `read in file`, `read on page` or
-`assumed`.
+export keeps those of its input; `read in file`, `read on page` (the
+record of how the file was made) or `asked`.
 
 ## 2. Class
 | Asset | Class | Evidence |

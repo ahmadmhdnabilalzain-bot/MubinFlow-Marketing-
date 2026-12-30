@@ -234,7 +234,7 @@ export function noteFor(bytes, name = 'video', root = ROOT) {
   const note = readNote(hash, root);
   if (!note) {
     throw new MotionNoteGap(`${name} has no note ${NOTES_DIR}/${hash}.json`
-      + ' (node tools/motion-notes.mjs <video>)');
+      + ' (reference films: node tools/motion-notes.mjs)');
   }
   const bad = note.sha256 === hash ? noteProblems(note)
     : ['the note is for another video'];

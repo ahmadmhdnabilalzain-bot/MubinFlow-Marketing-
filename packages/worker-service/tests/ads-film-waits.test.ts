@@ -1,0 +1,98 @@
+// A film ad with no watcher's report is not signed: that ad waits under
+// a plain held row and is not put to the client, and the rest of the
+// order goes on to running. A report arriving later brings it in.
+import { describe, expect, it } from "vitest";
+import { adActRefusal } from "../src/ads-act-gate";
+import { adMark } from "../src/ads-mark";
+import { preflightMaker } from "../src/ads-preflight";
+import { adsPreviewOver } from "../src/ads-preview";
+import { at, C, ORDER, own, rig, START } from "./ads-kit";
+import { yesSigner } from "./ads-sign-kit";
+
+const HELD = "no yes is on record for watching films";
+const clear = async () => ({ verdict: "clear" as const, why: "good",
+  costMicros: 0 });
+type State = { step: string; plan: { id: string; totalAed: number };
+  held: Record<string, string[]>; built: object; launched: object;
+  creatives: Record<string, { status: string; rounds: number;
+    creative: { waiting?: string } }> };
+
+function world() {
+  const r = rig(), lift = { on: false }, seen: string[] = [];
+  const signer = { ...yesSigner,
+    report: async () => lift.on
+      ? { note: "REPORT", bytes: new Uint8Array([1]) } : { waits: HELD },
+    read: () => async (q: { files?: readonly { note?: unknown }[] }) => {
+      seen.push(...(q.files ?? []).map((f) => String(f.note)));
+      return clear(); } };
+  const make = preflightMaker(r.e, async (_c, _o, plan) =>
+    plan.platforms.map((x) => ({ id: `cr-${x.platform}`,
+      platform: x.platform, text: { en: "Fresh bread", ar: "" },
+      ...(x.platform === "tiktok"
+        ? { media: { kind: "video" as const, file: "c/f.mp4" } } : {}) })),
+  clear, signer, () => START);
+  r.ports.preview = { ...adsPreviewOver(r.e, make, () => START),
+    acts: async () => r.st.acts };
+  const state = async () => (await r.records.get<State>("ads-order",
+    `${C}/${ORDER}`))!;
+  const approve = async (id: string, hour: number) => {
+    const c = (await state()).creatives[id]!;
+    r.act({ kind: "approve-creative", creative: id, at: at(hour),
+      shown: adMark(c.creative as never, c.rounds) });
+  };
+  const toRunning = async () => {
+    await r.pay(); r.st.linked = [own("meta"), own("tiktok")];
+    await r.tick(START);
+    await approve("cr-meta", 1); await r.tick(at(1));
+    r.act({ kind: "approve-money", plan: `${ORDER}-plan1`,
+      totalAed: (await state()).plan.totalAed, at: at(2) });
+    await r.tick(at(2)); await r.tick(at(3));
+  };
+  return { r, lift, seen, state, approve, toRunning };
+}
+
+describe("a film ad with no report", () => {
+  it("waits alone; the other ad runs and the order is running",
+    async () => {
+      const w = world();
+      await w.toRunning();
+      const s = await w.state();
+      expect(s.held["cr-tiktok"]).toEqual([HELD]);
+      expect(w.r.log).toContain("start:meta");
+      expect(w.r.log).not.toContain("build:tiktok");
+      expect(s.step).toBe("running");
+      expect(w.seen.join()).not.toContain("REPORT");
+      const mail = (await w.r.msgs()).map((m) => m.en).join();
+      expect(mail).not.toContain("TikTok: ");
+      expect(mail).toContain("except your TikTok ad, which we are still");
+      expect(await adActRefusal(w.r.records as never, C, ORDER, {
+        kind: "approve-creative", creative: "cr-tiktok",
+        shown: adMark(s.creatives["cr-tiktok"]!.creative as never, 0) }))
+        .toBe("unsigned");
+    });
+  it("is signed, shown and started once its report is there",
+    async () => {
+      const w = world();
+      await w.toRunning();
+      w.lift.on = true;
+      await w.r.tick(at(4));
+      let s = await w.state();
+      expect(s.creatives["cr-tiktok"]!.creative.waiting).toBeUndefined();
+      expect(s.held["cr-tiktok"]).toBeUndefined();
+      expect(s.step).toBe("running");
+      expect(w.seen.join()).toContain("REPORT");
+      expect(w.r.log).not.toContain("build:tiktok");
+      const then = async () => (await w.r.msgs()).map((m) => m.en).join();
+      expect(await then()).toContain("We have now checked your TikTok ad");
+      expect(await then()).not.toContain("Your TikTok ad has now started");
+      await w.approve("cr-tiktok", 5);
+      await w.r.tick(at(5)); await w.r.tick(at(6));
+      s = await w.state();
+      expect(w.r.log).toContain("start:tiktok");
+      expect(w.r.log.filter((l) => l === "start:meta")).toHaveLength(1);
+      expect(s.step).toBe("running");
+      expect(await then()).toContain("Your TikTok ad has now started");
+      expect((await w.r.msgs()).filter((m) =>
+        m.en.startsWith("Your campaigns have started"))).toHaveLength(1);
+    });
+});

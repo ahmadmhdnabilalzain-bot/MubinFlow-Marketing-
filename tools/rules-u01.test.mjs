@@ -20,9 +20,6 @@ const mds = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap(
 const skills = () => mds(path.join(ROOT, 'skills')).map((f) => ({
   f: path.relative(ROOT, f), t: fs.readFileSync(f, 'utf8') }));
 const agentHead = (id) => rd(`agents/${id}/agent.md`).split('\n---\n')[0];
-const packsOf = (id) => [...agentHead(id)
-  .matchAll(/- "\.\.\/\.\.\/skills\/([\w-]+)"/g)].map((m) => m[1]);
-const holders = (pack) => ORG.filter((id) => packsOf(id).includes(pack));
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'u01-'));
 
 // 1a: a brief has the ROLE line at its top, a branch and a report
@@ -181,36 +178,6 @@ test('3m: the five words are defined once and not blurred', () => {
 });
 
 // 4e: video-editing is attached to the four named agents.
-test('4e: video-editing stays with the four content agents', () => {
-  const four = ['social-media-manager', 'graphic-designer',
-    'creative-director', 'copywriter'];
-  assert.deepEqual(four.filter((a) => !holders('video-editing')
-    .includes(a)), []);
-  assert.ok(json('org/packs.json').packs['video-editing']);
-});
-
-// 4ah: the generated studio catalogue is checked by check:all, and
-// every agent that holds motion-design also holds the catalogue.
-export function reaches(scripts, from, needle, seen = new Set()) {
-  if (seen.has(from) || !scripts[from]) return false;
-  seen.add(from);
-  const cmd = scripts[from];
-  if (cmd.includes(needle)) return true;
-  return [...cmd.matchAll(/npm run ([\w:-]+)/g)]
-    .some((m) => reaches(scripts, m[1], needle, seen));
-}
-
-test('4ah: check:all reaches the studio catalogue check', () => {
-  const s = json('package.json').scripts;
-  assert.ok(reaches(s, 'check:all', 'gen:studio -- --check'));
-  const cut = { ...s, 'gen:chks': 'npm run gen:chkp' };
-  assert.ok(!reaches(cut, 'check:all', 'gen:studio -- --check'));
-  const alone = holders('motion-design');
-  assert.ok(alone.length > 0);
-  assert.deepEqual(alone.filter((a) => !packsOf(a)
-    .includes('studio-catalogue')), []);
-});
-
 // 4aw: no tool or code reads a platform against its terms: no scraper
 // tool in an agent file, no scraping library in a package, and the
 // signed-out Instagram reader is used by nothing but its own package.
@@ -256,15 +223,13 @@ test('4aw: no platform scraper tool, library or live use', () => {
     /liveTransport\(o\.enabled === true\)/);
 });
 
-// 4bx: every provider with an adapter is either not cleared for client
-// work, or has a pack that an agent holds. Adapter files are named for
-// their provider, so an adapter for an unrecorded provider fails.
+// 4bx: every provider with an adapter has a clearance record. Adapter
+// files are named for their provider, so an adapter for an unrecorded
+// provider fails.
 const VENDOR_OF = { hf: 'higgsfield', higgsfield: 'higgsfield',
   eleven: 'elevenlabs', google: 'google', openai: 'openai', fal: 'fal',
   runpod: 'runpod', byteplus: 'byteplus', sync: 'sync' };
-const PACK_OF = { fal: 'media-generation', elevenlabs: 'elevenlabs',
-  google: 'gemini' };
-export function adapterProblems(files, clearance, held) {
+export function adapterProblems(files, clearance) {
   const seen = new Set(files.map((f) => VENDOR_OF[f.replace(
     /^adapter-/, '').split(/[-.]/)[0]]).filter(Boolean));
   const out = files.filter((f) => /^adapter-/.test(f) && !VENDOR_OF[
@@ -272,27 +237,18 @@ export function adapterProblems(files, clearance, held) {
   for (const v of seen) {
     const c = clearance[v];
     if (!c) out.push(`${v}: adapter with no clearance record`);
-    else if (c.cleared && !held.includes(PACK_OF[v])) {
-      out.push(`${v}: cleared for client work, no pack held`);
-    }
   }
   return out;
 }
 
-test('4bx: each cleared provider adapter has a pack an agent holds', () => {
+test('4bx: each provider adapter has a clearance record', () => {
   const files = fs.readdirSync(path.join(ROOT, 'packages/media-gen/src'));
   const clear = json('org/provider-clearance.json').providers;
-  const held = ORG.flatMap(packsOf);
-  assert.deepEqual(adapterProblems(files, clear, held), []);
-  assert.deepEqual(adapterProblems(files, clear, []).length > 0, true);
-  assert.deepEqual(adapterProblems(['adapter-newco.ts'], clear, held),
+  assert.deepEqual(adapterProblems(files, clear), []);
+  assert.deepEqual(adapterProblems(['adapter-newco.ts'], clear),
     ['adapter-newco.ts: unknown']);
-  assert.deepEqual(adapterProblems(['sync-x.ts'], {}, []),
+  assert.deepEqual(adapterProblems(['sync-x.ts'], {}),
     ['sync: adapter with no clearance record']);
-  for (const p of ['blender', 'elevenlabs', 'gemini',
-    'google-data', 'scrapecreators']) {
-    assert.ok(holders(p).length > 0, `${p} held by an agent`);
-  }
 });
 
 // 4gh: the licence is for the invoice; it never refuses a client.

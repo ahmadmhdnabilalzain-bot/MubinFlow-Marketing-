@@ -69,6 +69,5 @@ export type GatePorts = {
   /** Reads the logo's name back from pixels (stranger-test). */
   readBack?: Parameters<typeof import("@payroll/marketing-stranger-test")
     .strangerTest>[0]["readBack"];
-  skillsRoot?: string;
   now?: () => Date;
 };

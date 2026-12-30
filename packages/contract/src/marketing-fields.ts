@@ -21,6 +21,14 @@ export function marketingProse(aim: number) {
     .regex(PROSE).meta({ aim });
 }
 
+/** Words one agent says to another (LEDGER 5dp): whole, with no length
+ * to aim for. */
+export function marketingWhole() {
+  return z.string().trim().min(1).max(MARKETING_RUNAWAY_CHARS)
+    .regex(PROSE)
+    .describe("in full: what, where, what it must become");
+}
+
 /** A percentage from 0 to 100. */
 export const MarketingPercent = z.number().min(0).max(100);
 

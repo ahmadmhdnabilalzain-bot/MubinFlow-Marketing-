@@ -52,7 +52,7 @@ function rig(o: { post?: "refuse" | "down" } = {}) {
       ...(closed ? { closed: true } : {}) });
   const seed = async () => {
     await records.put(ORDERS, "demo-bakery/o1", { profileId: "p1",
-      platforms: ["instagram"], campaign: false,
+      campaign: false,
       periodStart: "2026-12-01", periodDays: 30, contentOrder: "s1" });
     await records.put("social-form", "demo-bakery/s1", { platforms: [
       { platform: "instagram", handle: "" }] });

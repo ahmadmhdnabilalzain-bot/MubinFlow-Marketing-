@@ -1,0 +1,15 @@
+A store written before services, seats and platforms left. Run on
+2026-12-26: the code of 4685e61cea~1 wrote five records of one client into
+a file store, which was then opened again. No model was called.
+
+Opened by head e92d682ac9:
+  OPEN FAILED: line 1: does not play again (the stored profile holds the
+  retired key "cameBy" as "proposal", which is not read)
+
+Opened by this change (run again on the final code, same output):
+  opens: ok
+  profile        cameBy dropped
+  content-choice ["image"]      (customer-content left out)
+  scope          ["always"]     (conversion left out)
+  service-price  none read      (an e-mail price is removed work)
+  task           "colourist"    (a seat that left, read as named)

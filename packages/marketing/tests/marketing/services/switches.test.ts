@@ -18,18 +18,14 @@ const audits = async (r: any, kind: string) =>
     .filter((e: any) => e.kind === kind);
 
 describe("the review switch", () => {
-  it("turns review off: level 2, the paid plan's record is issued",
+  it("turns review off: level 2, and no standing record comes of it",
     async () => {
       const r = await plannedRig();
-      expect(await kinds(r, "active")).not.toContain("released-paid-plan");
       expect(await review(r, "off")).toMatchObject({ ok: true, level: 2,
         already: false });
       expect(await sw(r)).toMatchObject({ review: "off", level: 2,
         changed: "review", changedBy: { role: "client-owner" } });
-      expect(await kinds(r, "active")).toContain("released-paid-plan");
-      const recs = await list(r, "standing-release");
-      const use = await list(r, "standing-usage");
-      expect(use).toHaveLength(recs.length);
+      expect(await list(r, "standing-release")).toEqual([]);
       expect((await audits(r, "switch"))).toHaveLength(1);
     });
   it("turning review off releases nothing that was waiting", async () => {
@@ -43,11 +39,10 @@ describe("the review switch", () => {
     expect(g.record.allowedBy).toEqual({ by: "awaiting",
       person: "client" });
   });
-  it("turns review on again: what was above level 1 ends", async () => {
+  it("turns review on again: level 1", async () => {
     const r = await plannedRig();
     await review(r, "off");
     await review(r, "on");
-    expect(await kinds(r, "ended")).toEqual(["released-paid-plan"]);
     expect(await sw(r)).toMatchObject({ review: "on", level: 1 });
   });
   it("is the client owner's alone", async () => {
@@ -68,8 +63,6 @@ describe("the review switch", () => {
     expect(outs.every((o) => o.ok)).toBe(true);
     expect(outs.filter((o) => !o.already)).toHaveLength(1);
     expect(await audits(r, "switch")).toHaveLength(1);
-    expect((await kinds(r, "active")).filter((k: string) =>
-      k === "released-paid-plan")).toHaveLength(1);
   });
   it("only changes the switch before a plan is approved", async () => {
     const r = await plannedRig();
@@ -103,7 +96,7 @@ describe("pause and resume", () => {
       const s = await sw(r);
       expect(s.pauses.at(-1)).toMatchObject({ by: { role: "client-owner" },
         endedAt: expect.any(String) });
-      expect((await kinds(r, "active")).length).toBeGreaterThan(0);
+      expect(await list(r, "standing-release")).toEqual([]);
     });
   it("an operator pause keeps the operator's name, and the client "
     + "cannot lift it", async () => {
@@ -151,20 +144,17 @@ describe("pause and resume", () => {
 describe("the two settings", () => {
   const replies = (r: any, v: string, session = r.owner) =>
     r.switches.setReplies({ session, client: r.client, replies: v });
-  it("the replies setting issues the reply rules, and ends them",
-    async () => {
-      const r = await plannedRig();
-      expect(await kinds(r, "active")).not.toContain("reply-rules");
-      expect(await replies(r, "agents")).toMatchObject({ ok: true,
-        already: false });
-      expect(await kinds(r, "active")).toContain("reply-rules");
-      expect(await replies(r, "client")).toMatchObject({ ok: true });
-      expect(await kinds(r, "active")).not.toContain("reply-rules");
-      const st: any = await r.host.ports.store.get(r.client, "settings",
-        r.client);
-      expect(st.record.replies).toBe("client");
-      expect(await audits(r, "setting")).toHaveLength(2);
-    });
+  it("replies to the agents make no standing rule", async () => {
+    const r = await plannedRig();
+    const set = (replies: string) => r.switches.setReplies({
+      session: r.owner, client: r.client, replies });
+    expect(await set("agents")).toMatchObject({ ok: true });
+    const s: any = await r.host.ports.store.get(r.client, "settings",
+      r.client);
+    expect(s.record.replies).toBe("agents");
+    expect(await list(r, "standing-release")).toEqual([]);
+    expect(await set("client")).toMatchObject({ ok: true });
+  });
   it("is the client owner's alone, and says when nothing changes",
     async () => {
       const r = await plannedRig();

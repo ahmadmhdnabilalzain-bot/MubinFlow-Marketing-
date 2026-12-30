@@ -5,7 +5,7 @@ import path from "node:path";
 import { parse } from "yaml";
 import { z } from "zod";
 
-const BUILT_IN = ["read", "glob", "grep", "web_search", "web_fetch"];
+const BUILT_IN = ["web_search", "web_fetch"];
 
 const Custom = z.object({
   type: z.literal("custom"), name: z.string().min(1),
@@ -19,20 +19,14 @@ const Toolset = z.object({
 });
 const Front = z.object({
   name: z.string().min(1), description: z.string(),
-  model: z.string().min(1), skills: z.array(z.string()).min(1),
+  model: z.string().min(1),
   tools: z.array(z.union([Toolset, Custom])),
 });
-
-/** A pack the agent lists: its id and where it lies. */
-export type AgentPack = { id: string; dir: string;
-  /** Files of the pack closed to this run (LEDGER 4on), by path
-   * inside the pack. */
-  hide?: (rel: string) => boolean };
 
 /** An agent's file, read. */
 export type AgentFile = {
   id: string; name: string; description: string; model: string;
-  packs: AgentPack[]; builtIn: string[];
+  builtIn: string[];
   custom: { name: string; description: string;
     inputSchema: Record<string, unknown> }[];
   body: string;
@@ -52,10 +46,6 @@ export function readAgentFile(root: string, id: string): AgentFile {
   const file = path.join(root, "agents", id, "agent.md");
   const { front, body } = splitFront(readFileSync(file, "utf8"));
   const f = Front.parse(parse(front));
-  const packs = f.skills.map((s) => {
-    const dir = path.resolve(path.dirname(file), s);
-    return { id: path.basename(dir), dir };
-  });
   const builtIn: string[] = [];
   const custom: AgentFile["custom"] = [];
   for (const t of f.tools) {
@@ -68,5 +58,5 @@ export function readAgentFile(root: string, id: string): AgentFile {
     }
   }
   return { id, name: f.name, description: f.description,
-    model: f.model, packs, builtIn, custom, body };
+    model: f.model, builtIn, custom, body };
 }

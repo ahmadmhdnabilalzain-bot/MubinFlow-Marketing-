@@ -8,8 +8,13 @@ import { fileURLToPath } from "node:url";
 import type {
   ModelSession, SessionEnd, SessionRequest,
 } from "@payroll/marketing-runner";
+<<<<<<< HEAD
 import { runEval } from "../src/run";
 import { indexFiles } from "../../../tools/lib/knowledge-index.mjs";
+||||||| merged common ancestors
+import { indexFiles } from "../../../tools/lib/knowledge-index.mjs";
+=======
+>>>>>>> origin/claude/w-fourth-join
 
 export const REAL = path.resolve(path.dirname(fileURLToPath(
   import.meta.url)), "../../..");
@@ -86,9 +91,6 @@ export function madeUpRoot(): string {
     "---\nname: test-pack\ndescription: A test pack.\n---\n# Pack\n");
   put("evals/copywriter/scenarios.md", SCENARIOS);
   put("evals/copywriter/rubric.md", RUBRIC);
-  // the runner reads each pack through its knowledge index (LEDGER 4lp)
-  for (const [rel, text] of Object.entries(indexFiles(root,
-    ["test-pack"]))) put(rel, text as string);
   cpSync(path.join(REAL, "org"), path.join(root, "org"),
     { recursive: true });
   // the made-up pack serves every service (LEDGER 4on)

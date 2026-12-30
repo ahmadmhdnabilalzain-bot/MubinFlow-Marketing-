@@ -9,7 +9,6 @@ type W = ReturnType<typeof world>;
 
 async function fresh() {
   const w = world();
-  await w.ready;
   return { w, ...await signedUp(w) };
 }
 
@@ -17,7 +16,7 @@ const event = async (w: W, client: string, id: string, evt: string,
   kind: PayEvent["kind"], onPaid?: () => Promise<void>) => {
   const o = (await w.book.order(client, id))!;
   const c = w.pay.call({ id: evt, kind, session: o.session!, client,
-    period: id, amount: o.grossFils - o.creditFils, currency: "AED" });
+    period: id, amount: o.grossFils, currency: "AED" });
   return handleCallback({ book: w.book, pay: w.pay.port,
     supplier: w.supplier, now: w.now,
     ...(onPaid ? { onPaid } : {}) }, c.body, c.signature);

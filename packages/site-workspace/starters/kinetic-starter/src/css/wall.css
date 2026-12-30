@@ -1,0 +1,55 @@
+/* Type wall: two identical stacks. The top one is inverted and clipped
+   to a circle that follows the pointer (clip-path, no layout). */
+.wall {
+  position: relative;
+  height: 100svh;
+  overflow: clip;
+}
+.layer {
+  position: absolute;
+  inset: 40px 0 0;
+  display: grid;
+  grid-template-rows: repeat(6, 1fr);
+}
+.layer.base {
+  background: var(--cream);
+  color: var(--tomato);
+  --line: var(--blue);
+}
+.layer.inv {
+  background: var(--ink);
+  color: var(--lime);
+  --line: var(--pink);
+  clip-path: circle(var(--r, 0px) at var(--cx, 50%) var(--cy, 50%));
+}
+.layer .row {
+  display: flex;
+  align-items: center;
+  overflow: clip;
+}
+.layer .track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 0.3em;
+  font: 900 min(15.5svh, 11vw) / 1 var(--serif);
+  font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  will-change: transform;
+}
+.layer .row:nth-child(even) .track {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--line);
+}
+.layer b {
+  font-weight: 400;
+  font-size: 0.6em;
+  color: var(--ink);
+  -webkit-text-stroke: 0;
+}
+.layer.inv b { color: var(--cream); }
+.layer .row:nth-child(even) b { color: var(--line); }
+@media (max-width: 600px) {
+  .layer .track { font-size: 15vw; }
+}

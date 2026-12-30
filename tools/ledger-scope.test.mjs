@@ -6,14 +6,13 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { REPO } from "./lib/knowledge-pool.mjs";
 import { ledgerIds, ledgerRows } from "./lib/ledger-digest.mjs";
 import { cardOf, cardsDigest, cardsFor, doorDigest, isActive, loadScope,
   moreOf,
   mapServices, scopeFaults, serviceDigest, CARD_MAX }
   from "./lib/ledger-scope.mjs";
-import { ledgerFaults } from "./lib/pool-ingest-check.mjs";
 import { digestOf } from "./lib/ledger-digest.mjs";
+const REPO = path.resolve(import.meta.dirname, '..');
 
 const SVC = ["website", "seo-geo", "social-content"];
 const LEDGER = [
@@ -142,27 +141,6 @@ test("the real doors: no lead rule, no other service's rule", () => {
   assert.ok(lead.length > 100);
   assert.ok(lead.some(([id]) => id === "4bw"), "sub-sessions rule is lead");
   assert.ok(cardsFor(REPO, "website").every((c) => c.id !== "4bw"));
-});
-
-test("the ingest gate asks for a scope of every new ledger id", () => {
-  const r = plant();
-  fs.writeFileSync(path.join(r, "org/knowledge-map.json"), JSON.stringify(
-    { services: Object.fromEntries(SVC.map((s) => [s, {}])) }));
-  fs.mkdirSync(path.join(r, "docs/ledger"), { recursive: true });
-  const dig = path.join(r, "docs/ledger/rules-in-force.md");
-  fs.writeFileSync(dig, digestOf(LEDGER));
-  assert.deepEqual(ledgerFaults(r), []);
-  const next = `${LEDGER}\n- **1ae** (2026-01-05) Owner: "x". Rule: do x.\n`;
-  fs.writeFileSync(path.join(r, "LEDGER.md"), next);
-  fs.writeFileSync(dig, digestOf(next));
-  const bad = ledgerFaults(r);
-  assert.equal(bad.length, 1);
-  assert.match(bad[0], /^LEDGER\.md: 1ae: no scope; add the id to org\/ledg/);
-  const sc = structuredClone(SCOPE);
-  sc.scope["1ae"] = "all";
-  fs.writeFileSync(path.join(r, "org/ledger-scope.json"),
-    JSON.stringify(sc));
-  assert.deepEqual(ledgerFaults(r), []);
 });
 
 test("a further card may name the services it goes to", () => {

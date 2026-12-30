@@ -98,12 +98,14 @@ describe("the council checks scope", () => {
       expect(second!.scope!.every((x) => x.holds)).toBe(true);
       expect(MarketingCouncilRun.safeParse(r).success).toBe(true);
     });
-  it("refuses when a one-product concept stays after three rounds",
+  it("gives a concept off scope after three rounds to the director",
     async () => {
       resetJudge();
       const r = await go(fam(), three({ outOfScope: () => [1] }));
-      expect(r.status).toBe("refused");
-      expect(r.refusedWhy).toMatch(/does not hold for the whole family|cannot/);
+      expect(r.status).toBe("accepted");
+      expect(r.distinct?.decided?.by).toBe("managing-director");
+      expect(r.distinct?.rounds.every((x) =>
+        x.scope?.some((v) => !v.holds))).toBe(true);
     });
   it("does not touch a single-product brief", async () => {
     resetJudge();

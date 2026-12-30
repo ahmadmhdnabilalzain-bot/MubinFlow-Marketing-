@@ -177,7 +177,7 @@ export function parseArgs(argv) {
 
 export async function main(argv) {
   const a = parseArgs(argv);
-  await ensureReferences({ pack: ['creative-director'] });
+  await ensureReferences({});
   process.env.MF_JOBS_ROOT ??= path.join(DIR, 'jobs');
   const usage = await import('./lib/usage.mjs');
   const jd = usage.jobDir(process.env.MF_JOBS_ROOT, JOB);

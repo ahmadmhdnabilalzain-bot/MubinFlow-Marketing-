@@ -171,7 +171,7 @@ test('the gateway refuses, before it pays, what has no record', async () => {
   // the plan call a render names, as the loop's writer leaves it (4tz)
   fs.appendFileSync(path.join(jobDir(root, 'INT-door-test'), USAGE_FILE),
     `${JSON.stringify({ callId: 'plan-1', outcome: 'ok', delivered: true,
-      pool: { segments: ['s1'] } })}\n`);
+      rules: { version: 'r1' } })}\n`);
   const real = globalThis.fetch;
   const sent = [];
   globalThis.fetch = async (url) => {

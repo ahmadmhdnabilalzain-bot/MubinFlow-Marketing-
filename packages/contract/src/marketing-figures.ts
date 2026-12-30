@@ -191,7 +191,13 @@ export type MarketingLearningNote = z.infer<typeof MarketingLearningNote>;
 export const MarketingAlarmKind = z.enum(["post-behind", "week-behind",
   "days-not-read", "grant-lapse", "spend-pace", "spend-daily-cap",
   "spend-lifetime-cap", "spend-cost-rise", "spend-no-conversions",
+<<<<<<< HEAD
   "talk-held"]);
+||||||| merged common ancestors
+  "spend-lifetime-cap", "spend-cost-rise", "spend-no-conversions"]);
+=======
+  "price-stale"]);
+>>>>>>> origin/claude/w-fourth-join
 export type MarketingAlarmKind = z.infer<typeof MarketingAlarmKind>;
 
 /** What an answer says of a held reply or piece, as a field of its own

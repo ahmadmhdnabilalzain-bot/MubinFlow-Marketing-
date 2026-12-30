@@ -7,7 +7,7 @@
 // two dated Gulf sources are on file. A list is never a ruling.
 import type { MarketingPreflightTerm as T } from "./preflight-common";
 
-const H = "house rule: skills/compliance/child-product-claims.md";
+const H = "house rule: child product claims";
 const S11 = "S11 misleading claims; " + H;
 const META = "Meta Health and wellness (local-reads s3); " + H;
 const AR = " [Arabic: 4cx attested-usage check pending]";

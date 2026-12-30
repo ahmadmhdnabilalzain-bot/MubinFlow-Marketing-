@@ -49,7 +49,7 @@ export async function main(argv) {
   for (const k of ['doc', 'job', 'out']) {
     if (!a[k]) throw new Error(`--${k} is required`);
   }
-  await ensureReferences({ pack: ['creative-director'],
+  await ensureReferences({
     files: [path.relative(ROOT, THEIRS)] });
   const doc = JSON.parse(fs.readFileSync(a.doc, 'utf8'));
   const { items, mapping } = blindSet(ourFive(doc),

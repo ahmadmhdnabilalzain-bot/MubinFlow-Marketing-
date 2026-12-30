@@ -20,7 +20,8 @@ const assumed = (v: unknown) => ({ assumed: v,
   source: "skills/media-planner/benchmarks.md", date: "2027-01-20" });
 const unknown = { notKnown: "the client's last year of sales",
   askedOf: "the owner" };
-const prov = [{ field: "budget", basis: "assumed until the owner confirms" }];
+const prov = [{ field: "budget", basis: "assumed until the owner confirms",
+  owner: "performance-lead" }];
 
 const budget = loadFixture("budget-allocation");
 const strategy = loadFixture("marketing-strategy");
@@ -41,8 +42,6 @@ describe("the budget allocation takes assumed and not known", () => {
       assumed("12000.00")],
     ["a ceiling", "body.allocation.channelLines.0.ceiling",
       assumed("2.00")],
-    ["an average order", "body.unitEconomics.averageOrder",
-      assumed("250.00")],
     ["a platform daily budget",
       "body.pacing.platformLimits.0.dailyBudget", assumed("100.00")],
     ["a forecast figure", "body.allocation.channelLines.0.forecast.low",
@@ -81,10 +80,30 @@ describe("the budget allocation takes assumed and not known", () => {
   });
 });
 
+describe("a client's own fact is stated or not given", () => {
+  const given = { notKnown: "the client does not know",
+    askedOf: "client-owner" };
+  it.each([
+    [MarketingBudgetAllocation, budget, "body.unitEconomics.averageOrder"],
+    [MarketingBudgetAllocation, budget, "body.unitEconomics.costCeiling"],
+    [MarketingBudgetAllocation, budget, "body.allocation.envelope"],
+    [MarketingStrategy, strategy,
+      "body.budgetAndForecast.contributionPerSale"],
+    [MarketingStrategy, strategy,
+      "body.budgetAndForecast.firstSaleContribution"],
+  ] as const)("refuses an assumed one and names it: %#", (s, d, p) => {
+    const bad = s.safeParse(asProvisional(withPath(d, p,
+      assumed("90.00"))));
+    expect(bad.success ? [] : bad.error.issues.map((i) =>
+      i.path.join("."))).toContain(p);
+    const open = s.safeParse(asProvisional(withPath(d, p, given)));
+    expect(open.success ? [] : open.error.issues.filter((i) =>
+      i.path.join(".") === p)).toEqual([]);
+  });
+});
+
 describe("the strategy forecast takes assumed and not known", () => {
   it.each([
-    ["a contribution per sale",
-      "body.budgetAndForecast.contributionPerSale", assumed("90.00")],
     ["a payback", "body.budgetAndForecast.paybackMonths", assumed(4)],
     ["a funnel rate", "body.budgetAndForecast.funnel.0.rate", unknown],
     ["a bridge amount", "body.budgetAndForecast.revenueBridge.0.amount",

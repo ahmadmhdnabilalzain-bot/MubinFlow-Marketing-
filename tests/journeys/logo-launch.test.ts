@@ -25,8 +25,11 @@ import {
 } from "../../packages/contract/src";
 import { readZip } from "../../packages/worker-service/src/zip-store";
 import { ARABIC, LANGS, Trail, appHasRoute, type Lang } from "./kit";
-import { confirmLogoBrief, payAndStart, signUp, world, type World }
+import { payAndStart, signUp, world, type World }
   from "./world";
+import { answersOf } from "./signed-intake";
+import { yesReviewer } from
+  "../../packages/marketing/tests/marketing/services/intake-chat-kit";
 import { wholeTurn } from
 "../../packages/marketing/tests/marketing/services/intake-positioning-fixture";
 import { allOf, holding }
@@ -40,9 +43,17 @@ const SAY: Record<Lang, string[]> = {
   ar: ["نخبز كعكًا مخصصًا.", "دافئ وودود ومرح قليلًا.",
     "لافتة المحل والعلب وإنستغرام.", "تم التأكيد"] };
 const OWN_ARABIC = { aboutAr: "مخبز منزلي للكعك المخصص",
+<<<<<<< HEAD
   servicesAr: "كعك مخصص، كب كيك", addressAr: "القوز، دبي",
   legalName: "مخبز ديمو ذ.م.م", authorityAr: "دائرة الاقتصاد في دبي" };
 const FLOOR = (l: Lang) => [
+||||||| merged common ancestors
+  servicesAr: "كعك مخصص، كب كيك", addressAr: "القوز، دبي" };
+const FLOOR = (l: Lang) => [
+=======
+  servicesAr: "كعك مخصص، كب كيك", addressAr: "القوز، دبي" };
+const SAID = (l: Lang) => [
+>>>>>>> origin/claude/w-fourth-join
   { field: "contact", value: "Noor, 0500000001" },
   { field: "offer", value: l === "en" ? "Custom cakes for families in Dubai"
     : "كعك مخصص للعائلات في دبي" },
@@ -53,6 +64,7 @@ const FLOOR = (l: Lang) => [
   { field: "feel", value: l === "en" ? "warm, friendly, a little playful"
     : "دافئ وودود ومرح قليلًا" },
   { field: "names", value: "Demo Bakery / مخبز ديمو" },
+  { field: "legalName", value: "Demo Bakery / مخبز ديمو" },
   { field: "usages", value: l === "en" ? "Shop sign, boxes, Instagram"
     : "لافتة المحل والعلب وإنستغرام" },
   { field: "language", value: "English and Arabic" },
@@ -64,6 +76,14 @@ const FLOOR = (l: Lang) => [
   { field: "services", value: "Custom cakes, Cupcakes" },
   ...Object.entries(OWN_ARABIC).map(([field, value]) =>
     ({ field, value }))];
+/** The whole list, the walk's own words over the stand-in's. */
+const FLOOR = (l: Lang) => {
+  const own = SAID(l);
+  return [...answersOf("logo-identity")
+    .filter((f) => !own.some((o) => o.field === f.field)), ...own];
+};
+const own = (l: Lang, field: string) =>
+  SAID(l).find((f) => f.field === field)!.value;
 const LIST = ["logo", "business cards", "email signature", "stamp"];
 
 /** The logo form: the staged intake chat, its answers kept as the
@@ -76,19 +96,30 @@ async function logoForm(w: World, client: string, order: string, l: Lang) {
     floor: allOf("logo-identity", FLOOR(l)), brief: [{ heading: "The business",
       text: "A home bakery in Dubai." }], deliverables: LIST,
     benchmarks: [], assets: { copy: false, photos: false, logo: false },
-    sector: SECTOR, directionPick: "refined-wordmark", ready: true }];
+    sector: SECTOR, ready: true }];
   let n = 0;
   const chat = marketingIntakeChat({ ports: w.h.ports as never,
+<<<<<<< HEAD
     // consent lines stand as ones the client agreed earlier
     agent: holding(async () => wholeTurn(
       turns[Math.min(n++, turns.length - 1)] as never)),
     reviewer: async () => ({ enough: true, gaps: [] }) });
+||||||| merged common ancestors
+    agent: async () => wholeTurn(
+      turns[Math.min(n++, turns.length - 1)] as never),
+    reviewer: async () => ({ enough: true, gaps: [] }) });
+=======
+    agent: async () => wholeTurn(
+      turns[Math.min(n++, turns.length - 1)] as never),
+    reviewer: yesReviewer });
+>>>>>>> origin/claude/w-fourth-join
   const ref = `${client}/logo-identity`;
   expect((await chat.start({ client, order, service: "logo-identity" }))
     .ok).toBe(true);
   // the client types the Arabic lines themselves, in their first answer
-  const said = SAY[l].slice(0, 3).map((x, i) => (i ? x
-    : [x, ...Object.values(OWN_ARABIC)].join("\n")));
+  // the whole list is said in the message the list is recorded from
+  const said = [[SAY[l][0]!, ...Object.values(OWN_ARABIC)].join("\n"),
+    SAY[l][1]!, [...FLOOR(l).map((f) => f.value), SAY[l][2]!].join(". ")];
   for (const x of said) {
     expect((await chat.reply(ref, x)).ok).toBe(true);
   }
@@ -139,15 +170,13 @@ const walk = (lang: Lang) => async () => {
   // 2. the logo form (name, sector, feelings, uses), signed
   const signed = await logoForm(w, client, order.id, lang);
   expect(signed.service).toBe("logo-identity");
-  expect(signed.floor["names"]!.value).toBe(FLOOR(lang)[5]!.value);
-  expect(signed.floor["feel"]!.value).toBe(FLOOR(lang)[4]!.value);
-  expect(signed.floor["usages"]!.value).toBe(FLOOR(lang)[6]!.value);
+  expect(signed.floor["names"]!.value).toBe(own(lang, "names"));
+  expect(signed.floor["feel"]!.value).toBe(own(lang, "feel"));
+  expect(signed.floor["usages"]!.value).toBe(own(lang, "usages"));
   expect(signed.sector).toBe("food-drink");
-  expect(signed.directionPicked).toBe("refined-wordmark");
   say(`logo form signed: name "${signed.floor["names"]!.value}", sector `
     + `${signed.sector}, feelings "${signed.floor["feel"]!.value}", uses `
-    + `"${signed.floor["usages"]!.value}", direction `
-    + signed.directionPicked);
+    + `"${signed.floor["usages"]!.value}"`);
   t.did("logo-form");
   // 3. the read-back brief confirmed, the signed Stripe event pays
   const before = order.grossFils;
@@ -160,8 +189,7 @@ const walk = (lang: Lang) => async () => {
   expect(orderFile?.intake).toMatchObject({
     name: signed.floor["names"]!.value, sector: "food-drink",
     feelings: signed.floor["feel"]!.value,
-    uses: signed.floor["usages"]!.value,
-    direction: "refined-wordmark" });
+    uses: signed.floor["usages"]!.value });
   say(`order total before the payment ask: ${w.s.showAed(before)} on `
     + `${order.lines.length} lines (${order.lines.map((l) =>
       l.description).join("; ")})`);
@@ -179,7 +207,6 @@ const walk = (lang: Lang) => async () => {
     say(`+${min} min ${label}: ${ran.map((r) => `${r.slot.split(":")
       .pop()}:${r.state}`).join(", ")}`);
   };
-  await confirmLogoBrief(w, client, order.id);
   say("the client confirmed the logo brief");
   // 4. the concepts shown, each mailed with its page
   const work = await logoWorkOf(rec, client, order.id);

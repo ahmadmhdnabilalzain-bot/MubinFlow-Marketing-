@@ -33,9 +33,16 @@ import { startSearchFromChat }
 import { Trail } from "./kit";
 import { signedPaid } from "./kit";
 import {
+<<<<<<< HEAD
   answerList, confirmBrief, fillSearchForm, payAndStart, SECRET, signUp,
   world, type World,
+||||||| merged common ancestors
+  confirmBrief, payAndStart, SECRET, signUp, world, type World,
+=======
+  payAndStart, SECRET, signUp, world, type World,
+>>>>>>> origin/claude/w-fourth-join
 } from "./world";
+import { saidYes } from "./signed-intake";
 
 // the pack zip is kept where the client can download it
 process.env["MARKETING_ZIPS_DIR"] = mkdtempSync(path.join(
@@ -92,7 +99,7 @@ async function orderAgain(w: World, client: string, start: string) {
 async function payAgain(w: World, up: { client: string;
   order: { id: string }; job: string }) {
   const { client, order, job } = up;
-  await confirmBrief(w, client, job);
+  await saidYes(w, client, order);
   const asked = await w.s.flow.pay(client, order.id,
     { success: "/ok", cancel: "/no" });
   if (!asked.ok) throw new Error(asked.message);
@@ -100,7 +107,7 @@ async function payAgain(w: World, up: { client: string;
   const session = `cs_month_${order.id}`;
   await w.s.book.saveOrder({ ...kept, session } as never);
   const ev = signedPaid({ session, client, order: kept.id,
-    amount: kept.grossFils - kept.creditFils, secret: SECRET,
+    amount: kept.grossFils, secret: SECRET,
     nowMs: w.h.time.ms(), id: `j-${order.id}` });
   if (!(await w.s.callback(ev.body, ev.header)).ok) {
     throw new Error("the signed event was refused");

@@ -39,6 +39,7 @@ import { iconSource } from './site-mark.mjs';
 import { hardenSite } from './site-harden.mjs';
 import { siteFileFaults } from './site-qa-files.mjs';
 import { labOf } from './build-lab.mjs';
+import { blockSection } from './web-block-list.mjs';
 import { assemble, assembledFaults, fileNotes }
   from './web-assemble.mjs';
 import { exportsOf } from './web-exports.mjs';
@@ -54,8 +55,16 @@ import { paidOnce } from './website-paid.mjs';
 import { isolateLatin } from './site-build/html.mjs';
 import { closedTrial } from './interaction-trial.mjs';
 import { openingFor, withPlanCost } from './interaction-build.mjs';
+<<<<<<< HEAD
 import { lookFor } from './studies-choice.mjs';
 import { handed, openingReceipt } from './opening-receipt.mjs';
+||||||| merged common ancestors
+import { lookFor } from './studies-choice.mjs';
+import { openingReceipt } from './opening-receipt.mjs';
+=======
+import { momentsFor } from './opening-look.mjs';
+import { openingReceipt } from './opening-receipt.mjs';
+>>>>>>> origin/claude/w-fourth-join
 import { momentsCheck } from './moments-check.mjs';
 import { SONNET }
   from './claude-pair.mjs';
@@ -250,7 +259,7 @@ export function buildMaker(deps = {}) {
     const opening = await openingFor(ctx, deps, ACTIONS);
     if (opening.refusal) return opening.refusal;
     // the studied moves reach the builder and, with it, its review
-    const studied = await lookFor(ctx, deps, 'build', opening.note);
+    const studied = await momentsFor(ctx, deps, 'build', opening.note);
     if (studied.refusal) return studied.refusal;
     const tried = withMoments(opening.check, studied.moments, deps);
     const { actions } = opening;
@@ -320,7 +329,7 @@ export function buildMaker(deps = {}) {
       step: `website-build-${c.step}`, role: ROLE, service: 'website',
       root: deps.jobsRoot,
       spend: ctx.order.spend }, () => (deps.ask ?? claudeAsk)({ ...c,
-      system: `${SYSTEM}\n\n${c.system}` }));
+      system: `${SYSTEM}\n\n${blockSection()}\n\n${c.system}` }));
     const asked = paid.ask(metered);
     let n = 0;
     // the Opus review sees the page at 390 and 1440 px (fix-seat-sees)

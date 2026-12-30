@@ -25,8 +25,8 @@ vi.mock("../src/server/host", () => ({ kit: async () => ({ prod: {
   ports: { store: { get: async () => ({ ok: true,
     record: {} }) } } } }) }));
 vi.mock("../src/server/load", () => ({ loadServer: async () => ({
-  adsFormStore: () => ({ save: async () =>
-    ({ ok: false, code: "bad-input", why: "budget" }) }) }) }));
+  adsFormSaved: async () =>
+    ({ ok: false, code: "bad-input", why: "budget" }) }) }));
 
 describe("where the site lives", () => {
   it("opens with what was recorded", async () => {
@@ -64,13 +64,20 @@ describe("words for the team", () => {
       client: "c" } as never));
     expect(out).toContain('data-guard="chat"');
   });
-  it("guards a scene request too", async () => {
+  it("holds no scene message back: a chat takes any length", async () => {
     const { JobScene } = await import(
       "../src/components/client/job-scene");
     const out = await html(<JobScene job="J" lang="en"
       card={{ open: true, canSay: true, left: 1,
         turns: [] } as never} />);
+<<<<<<< HEAD
     expect(out).toContain('data-guard="chat"');
+||||||| merged common ancestors
+    expect(out).toContain('data-guard="words"');
+=======
+    expect(out).toContain('id="scene-words"');
+    expect(out).not.toContain('data-guard="words"');
+>>>>>>> origin/claude/w-fourth-join
   });
 });
 

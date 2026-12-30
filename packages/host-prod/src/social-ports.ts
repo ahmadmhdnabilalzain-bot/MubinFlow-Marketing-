@@ -182,7 +182,6 @@ SocialOrderPorts {
     ...(seams.fileSha ? { fileSha: seams.fileSha } : {}),
     ...(seams.comments ? { comments: seams.comments } : {}),
     ...(seams.directions ? { directions: seams.directions } : {}),
-    ...(seams.buyerGaps ? { buyerGaps: seams.buyerGaps } : {}),
     senior: seams.senior,
     ...(seams.release ? { release: seams.release } : {}),
     ...(seams.over ? { over: seams.over } : {}),

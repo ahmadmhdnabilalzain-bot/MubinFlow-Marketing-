@@ -19,7 +19,6 @@ test('4vr: the hold file names the arabic-gate scope and stays held', () => {
 test('4vr: it opens inside withScope("arabic-gate") only', async () => {
   assert.equal(scopeOpen(), false);
   await withScope('arabic-gate', () => assert.equal(scopeOpen(), true));
-  await withScope('door-ab', () => assert.equal(scopeOpen(), true));
   assert.equal(scopeOpen(), false);
 });
 

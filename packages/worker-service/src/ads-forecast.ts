@@ -2,7 +2,7 @@
 // platform, a reach and click range read from the pack's rates, every
 // figure an estimate with its source line, never a promise (owner's
 // no-claim rule). A budget below a platform's own minimum is refused.
-// The sector is recorded; the pack holds no sector rate (it says so),
+// The sector is recorded; no sector rate is held (it says so),
 // so the market-wide median is used and the table says that.
 import {
   marketingRateReach, MarketingRateRow,
@@ -13,7 +13,7 @@ import type { AdsPlan, AdsPlatform, AdsPlatformPlan } from "./ads-ports";
 /** The dirham is pegged at 3.6725 to the dollar (costing pack,
  * currency-and-rounding.md, source S7). */
 export const USD_AED = 3.6725;
-const PEG = "skills/costing/sources.md#S7";
+const PEG = "https://centralbank.ae/en/forex-eibor/exchange-rates/";
 const aed = (usd: number) => Math.round(usd * USD_AED * 100) / 100;
 
 /** A figure range: always an estimate, never without a source. */
@@ -33,7 +33,6 @@ export type AdsForecast = { label: "estimate"; made: string;
 
 type Row = { cpm?: MarketingRate; cpc?: MarketingRate; min?: Minimum };
 
-const SOURCE = (pack: string, id: string) => `skills/${pack}/sources.md#${id}`;
 const meta = (id: string, metric: "cpm" | "cpc", lo: number, mid: number,
   hi: number, src: string) => MarketingRateRow.parse({ id, platform: "meta",
   metric, low: aed(lo), planning: aed(mid), high: aed(hi),
@@ -42,19 +41,29 @@ const min = (usd: number | null, nativeAed: number | null, src: string):
   Minimum => ({ dailyAed: nativeAed ?? aed(usd ?? 0), label: "estimate",
   sources: [src, PEG] });
 
-const S15 = SOURCE("costing", "S15");
-const S16 = SOURCE("costing", "S16");
-/** Rates the pack holds, by platform (read in the pack, never typed
+const YT =
+  "https://support.google.com/google-ads/answer/13695777";
+const TT =
+  "https://ads.tiktok.com/help/article/budget-and-bidding-faq";
+const SNAP =
+  "https://developers.snap.com/marketing-api/Ads-API/ad-squads";
+const IN = "https://business.linkedin.com/advertise/ads/"
+  + "best-practices/maximize-your-budget";
+const S15 = "https://www.superads.ai/facebook-ads-costs/cpm-cost-per-mille/"
+  + "united-arab-emirates";
+const S16 = "https://www.superads.ai/facebook-ads-costs/cpc-cost-per-click/"
+  + "united-arab-emirates";
+/** Rates held, by platform (each read on the page named, never typed
  * from memory): Meta UAE median CPM and CPC, December 2025 to November
  * 2026 (tier X, a vendor's model, so only a place-setting estimate);
  * the daily minimums the platforms' own pages give. */
 export const FORECAST_ROWS: Partial<Record<AdsPlatform, Row>> = {
   meta: { cpm: meta("meta-cpm", "cpm", 6.7, 10.5, 17.4, S15),
     cpc: meta("meta-cpc", "cpc", 0.52, 0.71, 0.98, S16) },
-  youtube: { min: min(5, null, SOURCE("ppc-specialist", "S30")) },
-  tiktok: { min: min(50, null, SOURCE("ppc-specialist", "S9136")) },
-  linkedin: { min: min(10, null, SOURCE("ppc-specialist", "S9135")) },
-  snapchat: { min: min(null, 5, SOURCE("ppc-specialist", "S4230")) },
+  youtube: { min: min(5, null, YT) },
+  tiktok: { min: min(50, null, TT) },
+  linkedin: { min: min(10, null, IN) },
+  snapchat: { min: min(null, 5, SNAP) },
 };
 
 const range = (r: MarketingRate, n: number, unit: string): Range | null => {
@@ -79,7 +88,7 @@ function one(pp: AdsPlatformPlan): ForecastPlatform {
   const clk = row.cpc && range(row.cpc, pp.totalAed, "clicks");
   if (imp) out.impressions = imp;
   if (clk) out.clicks = clk;
-  if (!imp && !clk) out.notes.push("the pack holds no sourced rate for "
+  if (!imp && !clk) out.notes.push("no sourced rate is held for "
     + "this platform, so no reach or click figure is shown");
   return out;
 }
@@ -94,8 +103,8 @@ export function forecastPlan(plan: Pick<AdsPlan, "platforms">,
         + "the high end of the range, the platform is paused and the "
         + "client is asked" },
     notes: ["every figure is an estimate from a published median, not a "
-      + "promise of results", sector ? `sector ${sector}: the pack holds `
-      + "no sector rate, so the market-wide median is used"
+      + "promise of results", sector ? `sector ${sector}: no sector rate `
+      + "is held, so the market-wide median is used"
       : "no sector was given: the market-wide median is used"] };
 }
 

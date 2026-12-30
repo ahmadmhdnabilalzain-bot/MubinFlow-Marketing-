@@ -1,6 +1,6 @@
 // The operator's own settings: what the service charges and allows.
 import { z } from "zod";
-import { Money, Timestamp, text } from "./primitives";
+import { Timestamp, text } from "./primitives";
 import {
   MarketingClientId,
   MarketingRatePercent,
@@ -25,7 +25,16 @@ const unit = z.number().min(0).max(1);
  * `transcriptThresholds.fail` is the share of words, 0 to 1, that may
  * differ from the script before an unsure transcript counts as a failed
  * one; a transcript passes only when it is the script word for word. */
-export const MarketingOperatorSettings = z.strictObject({
+/** A record written while there was a study fee still reads; the fee
+ * is dropped (LEDGER 5dq). */
+const dropFee = (v: unknown) => {
+  if (!v || typeof v !== "object" || !("studyFee" in v)) return v;
+  const { studyFee: _gone, ...rest } = v as Record<string, unknown>;
+  return rest;
+};
+
+export const MarketingOperatorSettings = z.preprocess(dropFee,
+  z.strictObject({
   attemptsPerStep: z.number().int().min(1).default(2),
   pieceCeilingFactor: z.number().int().min(1).default(2),
   masterKeptDays: z.number().int().min(1).default(30),
@@ -37,12 +46,7 @@ export const MarketingOperatorSettings = z.strictObject({
   minViewerConfidence: unit,
   transcriptThresholds: z.strictObject({ fail: unit }),
   operatorClient: MarketingClientId,
-  /** What sign-up takes (AED, plain price) before the study of a new
-   * client starts, credited to its first order. Absent: no fee, and
-   * the study starts at sign-up. The owner's decision. */
-  studyFee: Money.refine((v) => Number(v) > 0,
-    { message: "a fee above zero, or none" }).optional(),
-});
+}));
 export type MarketingOperatorSettings =
   z.infer<typeof MarketingOperatorSettings>;
 

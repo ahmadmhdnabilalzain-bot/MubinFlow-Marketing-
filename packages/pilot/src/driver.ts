@@ -1,6 +1,7 @@
 // The walk: the orchestrator again and again until every open step
 // waits for a person or a bound is reached; then the decisions on
 // file; then on. It never makes a decision of its own.
+import { pilotPaidOrder } from "./enter-pay";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import type { Decisions } from "./decisions";
 import {
@@ -114,6 +115,7 @@ export async function drive(p: Pilot, d: Decisions,
   const intake = await enterIntake(p, d, sessionOf);
   if (!intake.ok) return refused(`the intake did not go in: ${
     intake.message}`);
+  await pilotPaidOrder(p, d, new Date().toISOString());
   const owner = `pilot-${d.client}`;
   let waiting: MarketingStep[] = [];
   let held: Held[] = [];
@@ -133,9 +135,8 @@ export async function drive(p: Pilot, d: Decisions,
     for (const x of e.entered) log(`entered ${x.id}: ${x.result}`);
     if (e.entered.length === 0) {
       const notes = [...heldLines(held), ...leftLines(d, left),
-        ...e.pending.map((x) => x.early
-        ? `The decision "${x.id}" on file is early: ${x.message}.`
-        : `The decision "${x.id}" on file cannot go in now: ${x.message}`)];
+        ...e.pending.map((x) =>
+          `The decision "${x.id}" on file cannot go in now: ${x.message}`)];
       return await stop(p, d, "waiting", waiting, sessionOf, notes);
     }
   }

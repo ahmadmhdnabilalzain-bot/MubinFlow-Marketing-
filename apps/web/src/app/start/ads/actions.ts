@@ -6,14 +6,23 @@ import { kit } from "../../../server/host";
 import { loadServer } from "../../../server/load";
 import { signWords } from "../../../server/signed-words";
 import { requireSeat } from "../../../server/seat";
+import { signupWorld } from "../../../server/signup";
 import { moneyOf } from "../../../server/data/mine-money";
 
 type Saved = { ok: true } | { ok: false; code: string; why: string };
+<<<<<<< HEAD
 type Store = { save(client: string, order: string, fields: unknown,
   beforeChange: (was: unknown, now: unknown) =>
     Promise<{ code: string; why: string } | undefined>): Promise<Saved> };
 const ADS_FORM = "../../../../packages/host-prod/src/ads-form.ts";
 const ADS_TILL = "../../../../packages/host-prod/src/ads-checkout.ts";
+||||||| merged common ancestors
+type Store = { save(client: string, order: string, fields: unknown):
+  Promise<Saved> };
+const ADS_FORM = "../../../../packages/host-prod/src/ads-form.ts";
+=======
+const ADS_PAGE = "../../../../packages/host-prod/src/ads-form-page.ts";
+>>>>>>> origin/claude/w-fourth-join
 
 /** The most characters of typed words an address carries safely. */
 const CARRIED = 6000;
@@ -24,6 +33,9 @@ const CARRIED = 6000;
 function keepTyped(u: URLSearchParams, f: FormData) {
   let left = CARRIED;
   for (const [k, v] of f) {
+    // the word that film and video are the same is for the link it was
+    // given with: never carried back beside a link that may be changed
+    if (k === "youtube-film-same") continue;
     if (k === "order" || k.startsWith("$") || typeof v !== "string"
       || v === "") continue;
     const size = new URLSearchParams([[k, v]]).toString().length;
@@ -63,6 +75,7 @@ export async function saveAdsForm(form: FormData) {
     why: "this order is not one of yours" });
   const session = (own.record as { session?: string } | undefined)?.session;
   // loaded by file address, as the host is: never bundled
+<<<<<<< HEAD
   const m = await loadServer<{ adsFormStore(db: unknown,
     now: () => string): Store }>(ADS_FORM);
   const till = await loadServer<{ adsPageMustClose(h: unknown,
@@ -77,5 +90,23 @@ export async function saveAdsForm(form: FormData) {
       return open && { code: open.code, why: open.message };
     });
   if (!r.ok) return back({ error: r.code, why: r.why }, true);
+||||||| merged common ancestors
+  const m = await loadServer<{ adsFormStore(db: unknown,
+    now: () => string): Store }>(ADS_FORM);
+  const r = await m.adsFormStore(prod.db, prod.time.iso).save(seat.client,
+    order, marketingAdsFormFields(form));
+  if (!r.ok) return back({ error: r.code, why: r.why }, true);
+=======
+  const m = await loadServer<{ adsFormSaved(h: unknown, client: string,
+    order: string, fields: unknown, close: (c: string, o: string) =>
+    Promise<unknown>): Promise<Saved> }>(ADS_PAGE);
+  const r = await m.adsFormSaved(prod, seat.client, order,
+    marketingAdsFormFields(form),
+    async (c, o) => (await signupWorld()).closePage(c, o));
+  if (!r.ok) {
+    return back({ error: r.code, why: r.why,
+      ...(form.get("youtube-film-same") ? { again: "film" } : {}) }, true);
+  }
+>>>>>>> origin/claude/w-fourth-join
   return back({ saved: "1" });
 }

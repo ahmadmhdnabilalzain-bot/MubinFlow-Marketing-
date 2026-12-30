@@ -12,7 +12,7 @@ import { boundedText } from "./marketing-bounds";
 
 const Kind = z.enum(["picture", "film", "voice", "mixed"]);
 const Class = z.enum(["generated", "edited", "minor", "none"]);
-const Known = z.enum(["read in file", "read on page", "assumed"]);
+const Known = z.enum(["read in file", "read on page", "asked"]);
 const Mode = z.enum(["organic", "paid", "creator post"]);
 const StopCase = z.enum([
   "real person", "public figure", "national symbol", "minor",

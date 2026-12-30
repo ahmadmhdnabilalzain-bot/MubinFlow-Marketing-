@@ -9,12 +9,18 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+<<<<<<< HEAD
 import { roleText } from './lean-door.mjs';
 import { asDecided } from './ruling-case.mjs';
 import { actionContext } from './actions.mjs';
 import { rowGoneIn } from './held-file.mjs';
 import { clearJudged, stillOpen, takeUp, workMarks }
   from './open-talk-versions.mjs';
+||||||| merged common ancestors
+import { roleText } from './lean-door.mjs';
+=======
+import { roleWords } from './role-words.mjs';
+>>>>>>> origin/claude/w-fourth-join
 import { agentOf } from './model-door.mjs';
 import { bareQuestion } from './lift-ask.mjs';
 import { liftSeat } from './talk-seats.mjs';
@@ -129,9 +135,9 @@ async function turn(t, want, named) {
 
 const ownWords = (id) => `You are the ${agents().find((a) => a.id === id)
   .title} (${id}) of a UAE marketing agency.\n\n${
-  roleText(id, null).skill}`;
+  roleWords(id)}`;
 
-/** A colleague's call: its own model, instructions and pool, metered
+/** A colleague's call: its own model and instructions, metered
  * under the same job. It may ask others, unless it is already waiting
  * higher up this chain: then it answers, so no ring of questions locks. */
 async function colleague(t, who, task) {

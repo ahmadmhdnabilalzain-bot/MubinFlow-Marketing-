@@ -13,10 +13,6 @@ import { MARKETING_KINDS, marketingFault, type MarketingBrief,
 import { marketingDrawnReason, marketingEffectRefusal, type PresetName }
   from "@payroll/marketing-site-shaders";
 
-/** An item without its full text: what lists and searches return. */
-export const marketingPublic = (i: MarketingItem): Omit<MarketingItem,
-  "text"> => { const { text: _t, ...rest } = i; return rest; };
-
 const MAX_TEXT = 40_000;
 const HEX = /^#[0-9a-fA-F]{6}$/;
 
@@ -54,7 +50,7 @@ export function marketingBrowse(c: MarketingCatalogue,
   }
   const all = c.items.filter((i) => i.kind === a.kind);
   const offset = a.offset ?? 0, limit = a.limit ?? 25;
-  const items = all.slice(offset, offset + limit).map(marketingPublic);
+  const items = all.slice(offset, offset + limit);
   return { ok: true as const, kind: a.kind, total: all.length, offset,
     nextOffset: nextOffset(offset, items.length, all.length), items };
 }
@@ -121,12 +117,12 @@ function marketingControls(it: MarketingItem) {
 }
 
 export function marketingInspect(c: MarketingCatalogue, id: string):
-  MarketingResult<{ item: Omit<MarketingItem, "text">;
+  MarketingResult<{ item: MarketingItem;
     exportFormats?: MarketingFormat[]; controls?: unknown[];
     next: string }> {
   const it = c.byId.get(id);
   if (!it) return drawnFault(id) ?? unknown(c, id);
-  const base = { ok: true as const, item: marketingPublic(it) };
+  const base = { ok: true as const, item: it };
   return it.kind === "effect" ? { ...base,
     exportFormats: marketingOfferedFormats(),
     controls: marketingControls(it),
@@ -177,8 +173,7 @@ export function marketingReadEntry(c: MarketingCatalogue, id: string):
   if (!it) return drawnFault(id) ?? unknown(c, id);
   if (it.kind === "effect") return marketingFault("not_text",
     `${id} is an effect`, "use marketing_export_effect");
-  const full = it.text ?? readFileSync(path.join(c.root, it.source),
-    "utf8");
+  const full = readFileSync(path.join(c.root, it.source), "utf8");
   const truncated = full.length > MAX_TEXT;
   return { ok: true, id, title: it.title,
     text: truncated ? full.slice(0, MAX_TEXT) : full, truncated };

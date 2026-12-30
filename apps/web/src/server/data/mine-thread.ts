@@ -1,7 +1,13 @@
 // The client's message centre on the host: one thread read from the
 // records the flow keeps, the replies the client may make, and the
 // delivered zip. The seat's own client only; the Identity port decides.
+<<<<<<< HEAD
 import { jobHeld } from "../made-work";
+||||||| merged common ancestors
+=======
+import { marketingBriefHash, marketingBriefShown }
+  from "@payroll/marketing/marketing";
+>>>>>>> origin/claude/w-fourth-join
 import { createHash } from "node:crypto";
 import { marketingChatKey, type MarketingClientMessage }
   from "@payroll/contract";
@@ -20,8 +26,8 @@ import type { Seat } from "../seat";
 import { buildThread, unreadOf, withAsides, type ThreadEntry, type ThreadInput }
   from "../../lib/thread";
 import {
-  logoDelivery, replyReadBack, socialDeliveries, serviceMessages,
-  socialDelivery, waitingReadBack,
+  logoDelivery, socialDeliveries, serviceMessages,
+  socialDelivery,
 }
   from "../social-view";
 import { releaseFacts, releaseTool } from "../release-load";
@@ -41,10 +47,18 @@ export type ReplyTarget = { chat: "intake"; job: null }
     // every open order
     jobs: string[] }
   /** The page that reads a paid order back waits for the client. */
-  | { chat: "readback"; job: string };
+  ;
 export type Thread = { entries: ThreadEntry[]; unread: number;
   reply: ReplyTarget | null; intake: { status: string; ready: boolean;
+<<<<<<< HEAD
     notice: string | null; list: string | null } | null };
+||||||| merged common ancestors
+    notice: string | null } | null };
+=======
+    notice: string | null;
+    /** The whole brief, shown for the client's one yes. */
+    brief: { text: string; hash: string } | null } | null };
+>>>>>>> origin/claude/w-fourth-join
 
 /** The person's own inbox address, and the owner's, where the live
  * check puts its notices (the same person for an owner). */
@@ -93,7 +107,13 @@ async function noticesOf(k: HostKit, client: string, tos: To[],
   for (const to of tos) {
     const l = await k.ports.notify.list(client, to);
     for (const it of l.ok ? l.items : []) {
-      const [what, lower] = it.refersTo;
+      const [what, lower, , service] = it.refersTo;
+      if (it.kind === "to-read" && what === "month-ends" && lower) {
+        out.push({ id: it.id, kind: "month-ends", end: lower, at: it.at,
+          read: it.read, ...(service ? { service } : {}) });
+        if (!it.read) marks.push({ to, id: it.id });
+        continue;
+      }
       if (it.kind !== "to-read" || !lower
         || (what !== "site-live" && what !== "site-waiting")) continue;
       const job = jobs.find((j) => j.toLowerCase() === lower);
@@ -157,6 +177,10 @@ async function gather(k: HostKit, seat: Seat, client: string,
     marks: [...m.marks, ...n.marks] };
 }
 
+const shownBrief = (s: Parameters<typeof marketingBriefShown>[0]) =>
+  s.status === "open" && s.ready
+    ? { text: marketingBriefShown(s), hash: marketingBriefHash(s) } : null;
+
 /** The client's thread, newest last, with where a reply may go. */
 export async function threadOf(seat: Seat, client: string,
   service = "website", asidesOf: (talk: string) => Promise<{
@@ -172,14 +196,21 @@ export async function threadOf(seat: Seat, client: string,
     adjust: await Promise.all(g.input.adjust.map(async (a) => ({ ...a,
       turns: withAsides(a.turns, await asidesOf(`adjust:${a.job}`)) }))) });
   const job = [...g.input.adjust].reverse().find((a) => a.open)?.job;
-  const page = await waitingReadBack(client, s.value.records);
   const reply: ReplyTarget | null = g.chat?.status === "open"
     ? { chat: "intake", job: null }
+<<<<<<< HEAD
     : page ? { chat: "readback", job: page }
       : job ? { chat: "adjust", job }
         : await replyToOrder(s.value, seat, client, service);
+||||||| merged common ancestors
+    : page ? { chat: "readback", job: page }
+      : job ? { chat: "adjust", job } : null;
+=======
+    : job ? { chat: "adjust", job } : null;
+>>>>>>> origin/claude/w-fourth-join
   return yes({ entries, unread: unreadOf(entries), reply,
     intake: g.chat ? { status: g.chat.status, ready: g.chat.ready,
+<<<<<<< HEAD
       notice: g.chat.notice ?? null,
       list: g.chat.deliverables?.sha256 ?? null } : null });
 }
@@ -198,6 +229,11 @@ export async function elsewhereChat(seat: Seat, client: string,
   not: string) {
   const s = await seatFor(seat, client, OWN);
   return s.ok ? elsewhereToAsk(s.value, seat, client, not) : null;
+||||||| merged common ancestors
+      notice: g.chat.notice ?? null } : null });
+=======
+      notice: g.chat.notice ?? null, brief: shownBrief(g.chat) } : null });
+>>>>>>> origin/claude/w-fourth-join
 }
 
 /** The client has opened the thread: its notices and messages are read. */
@@ -212,20 +248,6 @@ Promise<Result<{ marked: number }>> {
 }
 
 const NOT_HERE = "that chat is not open to a reply now";
-
-/** The client's own reply to the read-back page: a confirming word
- * starts the order, anything else is kept as a correction. */
-async function confirmPage(seat: Seat, client: string,
-  text: string): Promise<Result<true>> {
-  const s = await seatFor(seat, client, OWN);
-  if (!s.ok) return s;
-  const set = marketingIntakeSet("website");
-  const said = await replyReadBack(client, { text,
-    by: seat.signer.userId, at: new Date().toISOString(),
-    isWord: (t) => marketingIsConfirmWord(set, t) }, s.value.ports,
-  s.value.records);
-  return said ? yes(true) : no("not-open", NOT_HERE);
-}
 
 /** The client answers in a chat where an answer is allowed. */
 export async function threadSay(seat: Seat, client: string,
@@ -243,8 +265,13 @@ export async function threadSay(seat: Seat, client: string,
   if (!r || r.chat !== to.chat || (r.chat === "order"
     ? !r.jobs.includes(to.job ?? "") : r.chat !== "intake"
     && r.job !== to.job)) return no("not-open", NOT_HERE);
+<<<<<<< HEAD
   if (r.chat === "readback") return confirmPage(seat, client, text);
   if (r.chat === "order") return askOfOrder(seat, client, to.job!, text);
+||||||| merged common ancestors
+  if (r.chat === "readback") return confirmPage(seat, client, text);
+=======
+>>>>>>> origin/claude/w-fourth-join
   const d = await sayNow({ ...seat, client }, r.chat === "intake"
     ? service : `adjust:${r.job}`, text);
   return d.ok ? yes(true) : no(d.code ?? "refused",

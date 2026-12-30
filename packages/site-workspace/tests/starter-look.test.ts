@@ -13,8 +13,8 @@ import { seed } from "../src/seed";
 import { WorkspaceTree } from "../src/tree";
 
 const SKILL = path.resolve(import.meta.dirname,
-  "../../../skills/web-developer");
-const packs = packSource([{ id: "web-developer", dir: SKILL }]);
+  "../starters");
+const packs = packSource([{ id: "starters", dir: SKILL }]);
 let home: string;
 let tree: WorkspaceTree;
 beforeEach(() => {
@@ -23,7 +23,7 @@ beforeEach(() => {
 });
 afterEach(() => rmSync(home, { recursive: true, force: true }));
 
-const STARTERS = readdirSync(path.join(SKILL, "templates"),
+const STARTERS = readdirSync(SKILL,
   { withFileTypes: true }).filter((e) => e.isDirectory())
   .map((e) => e.name);
 const STAND_IN = "public/models/stand-in.glb";
@@ -35,7 +35,7 @@ function supply(file: string) {
 
 /** Seeds as the service does, supplies what is lacking, and looks. */
 function look(name: string, keepStandIn = false): string {
-  const from = `web-developer/templates/${name}`;
+  const from = `starters/${name}`;
   const got = seed(tree, packs, from);
   record(home, got.copied.map((p) =>
     shaOf(readFileSync(path.join(tree.root, p)))), { from, to: "" });
@@ -64,7 +64,7 @@ describe("an unchanged starter at the build", () => {
 describe("a starter's modelling scripts", () => {
   it("copies no script that imports one left behind", () => {
     const got = seed(tree, packs,
-      "web-developer/templates/blender-products-starter");
+      "starters/blender-products-starter");
     const have = new Set(got.copied.map((f) => path.basename(f, ".py")));
     const gone = got.skipped.filter((f) => f.endsWith(".py"))
       .map((f) => path.basename(f, ".py"));
@@ -79,7 +79,7 @@ describe("a starter's modelling scripts", () => {
 describe("a starter's drawings", () => {
   it("its only SVG files are film grain", async () => {
     const { globSync } = await import("node:fs");
-    const found = globSync("templates/**/*.svg", { cwd: SKILL })
+    const found = globSync("**/*.svg", { cwd: SKILL })
       .filter((f) => !f.includes("node_modules"));
     expect(found.length).toBeGreaterThan(0);
     for (const f of found) {

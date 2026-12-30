@@ -7,8 +7,6 @@ import path from 'node:path';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { paidCalls } from './lib/social-genfilm-calls.mjs';
-import { forCall } from './lib/actions.mjs';
-import { craftFor } from './lib/craft-handover.mjs';
 import { fakePorts, SPOKEN } from './lib/genfilm-fakes.mjs';
 import { makeGenFilm } from './lib/social-genfilm.mjs';
 import { readRecord, unbacked }
@@ -205,26 +203,6 @@ test('the kept record holds only the one comparison really run', () => {
   const rec = readRecord();
   assert.deepEqual(rec.entries.map((e) => [e.id, e.moreReal, e.clips]),
     [['samurai-close-up', 'happy_wan', 1]]);
-});
-
-const METHOD = /## The prepared list/;
-for (const id of ['film-script', 'film-shot', 'talking-person',
-  'picture-person']) {
-  for (const review of [false, true]) {
-    test(`the method reaches the ${review ? 'judge' : 'writer'} of ${id}`,
-      () => {
-        const c = forCall({ declared: [id], review });
-        assert.match(c.block, METHOD);
-        assert.deepEqual(c.gaps.filter((g) => /film-method/.test(g.why)),
-          []);
-      });
-  }
-}
-
-test('the loop\'s film craft pages carry the method', () => {
-  for (const work of ['film-write', 'film-judge']) {
-    assert.match(craftFor({ work, people: true }).text, METHOD, work);
-  }
 });
 
 test('takes are made of three framings at most, and the count is shown',

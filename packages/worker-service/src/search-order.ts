@@ -144,12 +144,13 @@ export interface SearchPorts {
   geoRead?(site: string): Promise<GeoRead>;
   /** The senior seat's verdict; `said` is its talk with the maker, so
    * this verdict also settles what it raised. */
-  approve(set: ChangeSet, seat: string, said?: MarketingTalk):
-  Promise<Approval>;
+  approve(set: ChangeSet, seat: string, said?: MarketingTalk,
+    client?: string): Promise<Approval>;
   /** The maker answers the senior's notes, saying which changes it
    * takes out. Absent: a returned set stays held. */
-  answer?(set: ChangeSet, open: string): Promise<Reply>;
+  answer?(set: ChangeSet, open: string, client?: string): Promise<Reply>;
   /** The ruling after three returns, and each side having it. */
+<<<<<<< HEAD
   rule?(set: ChangeSet, talk: MarketingTalk, seen: MarketingSeen):
     Promise<Reply & { stands: boolean }>;
   /** Where a first approval that is not answered is told and released;
@@ -157,6 +158,12 @@ export interface SearchPorts {
   talkStore?: MarketingStore | undefined;
   /** What the ruler is shown of the client's job besides the talk. */
   seen(order: SearchOrder, work: string): Promise<MarketingSeen>;
+||||||| merged common ancestors
+  rule?(set: ChangeSet, talk: MarketingTalk): Promise<Reply>;
+=======
+  rule?(set: ChangeSet, talk: MarketingTalk,
+    client?: string): Promise<Reply>;
+>>>>>>> origin/claude/w-fourth-join
   have?(who: string, talk: MarketingTalk): Promise<TalkReceipt>;
   /** The manager's raw reply to the take-back question. */
   takeBack?(set: ChangeSet, talk: MarketingTalk, question: string):

@@ -40,7 +40,7 @@ export type LogoEvent =
 
 /** Steps only the client moves. */
 export const CLIENT_STEPS = ["intake", "brief-confirm", "payment",
-  "facts", "brief-approval", "pick", "review"] as const;
+  "facts", "pick", "review"] as const;
 /** Steps that spend on a paid call: held until the order is paid. */
 export const PAID_STEPS = ["brief", "routes", "routes-more", "adjust",
   "revise", "kit"] as const;
@@ -126,9 +126,8 @@ export function logoState(ev: LogoEvent[], now: string): OrderState {
     [!has(ev, "brief-confirmed"), "brief-confirm"],
     [!has(ev, "paid"), "payment"],
     [openFact(ev) !== undefined, "facts"],
-    // no design call before the signed brief the client approved
+    // no design call before the brief, which their yes approved (5dw)
     [sets === 0 && !has(ev, "brief-written"), "brief"],
-    [sets === 0 && !has(ev, "brief-approved"), "brief-approval"],
     [sets === 0, "routes"],
     // a different name: the job never runs the same slot twice in a row
     [owed, "routes-more"],

@@ -338,7 +338,8 @@ describe("handOff.to all", () => {
 
 describe("a provisional document", () => {
   const rest = [{ field: "budget.mediaMonthly",
-    basis: "Benchmark of the pack, dated 2026-12-01" }];
+    basis: "Benchmark of the pack, dated 2026-12-01",
+    owner: "performance-lead" }];
   it("carries the assumptions it rests on", () => {
     expect(issues(Strategy, doc({ provisional: rest }))).toEqual([]);
     expect(issues(Strategy, doc({ provisional: [{ field: "x" }] })))

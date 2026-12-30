@@ -147,7 +147,7 @@ test("planted: a role's words before the boundary are caught", () => {
     >= Buffer.byteLength(a.prefix));
 });
 
-test("marks, in order: pool, role, order; bytes before each match", () => {
+test("marks, in order: rules, role, order; bytes before each match", () => {
   const k1 = { ...door("account-manager", "website"), order: "ORDER ONE" };
   const k2 = { ...door("copywriter", "website"), order: "ORDER TWO" };
   const sys = (k, own) => JSON.parse(inject("anthropic", JSON.stringify({
@@ -155,10 +155,10 @@ test("marks, in order: pool, role, order; bytes before each match", () => {
     .system;
   const a = sys(k1, "role A words"); const b = sys(k2, "role B words");
   assert.deepEqual(a.map((x) => !!x.cache_control),
-    [true, true, false, true]);
-  assert.equal(a[0].text, b[0].text, "the pool differs between roles");
+    [true, true, true]);
+  assert.equal(a[0].text, b[0].text, "the rules differ between roles");
   assert.notEqual(a[1].text, b[1].text);
-  assert.equal(a[3].text, "ORDER ONE");
+  assert.equal(a[2].text, "ORDER ONE");
   assert.equal(a[0].cache_control.ttl, CACHE_TTL);
 });
 

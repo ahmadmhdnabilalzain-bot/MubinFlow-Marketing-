@@ -122,6 +122,9 @@ importers:
       '@payroll/marketing-site-shop':
         specifier: workspace:*
         version: link:../../packages/site-shop
+      '@payroll/marketing-vision':
+        specifier: workspace:*
+        version: link:../../packages/vision
       '@payroll/marketing-watch':
         specifier: workspace:*
         version: link:../../packages/watch
@@ -1856,6 +1859,9 @@ importers:
       '@payroll/marketing-runner':
         specifier: workspace:*
         version: link:../runner
+      '@payroll/marketing-signup':
+        specifier: workspace:*
+        version: link:../signup
       '@payroll/marketing-site-look':
         specifier: workspace:*
         version: link:../site-look

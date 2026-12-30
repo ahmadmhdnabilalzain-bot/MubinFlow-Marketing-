@@ -156,24 +156,7 @@ describe("failing closed", () => {
     });
 });
 
-describe("two approvals in one period", () => {
-  it("are refused, and the card is charged once", async () => {
-    const r = await peopleRig();
-    const { setSwitch, storePlanDocs, PLAN_DOCS } = await import(
-      "./people-kit");
-    await setSwitch(r, { planApproved: false });
-    await storePlanDocs(r);
-    const go = async (n: number) => r.plan.approve({ session: r.owner,
-      client: r.client, id: uid(n), period: "2026-12-01-31d",
-      cardRef: await r.card(), documents: PLAN_DOCS.map((artifact) =>
-        ({ artifact, version: 1 })) });
-    expect((await go(1) as any).ok).toBe(true);
-    expect(await go(1)).toMatchObject({ ok: true, already: true });
-    expect(await go(2)).toMatchObject({ ok: false });
-    expect(r.host.test.payments.effects()).toBe(1);
-    const p: any = await r.host.ports.store.list(r.client, "plan-approval");
-    expect(p.records).toHaveLength(1);
-  });
+describe("a paid plan", () => {
   it("leave a plan in force that a switch change does not undo",
     async () => {
       const r = await plannedRig();

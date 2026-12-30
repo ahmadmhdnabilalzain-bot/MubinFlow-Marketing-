@@ -1,7 +1,7 @@
 // What payment asks for (LEDGER 4re): the job's full price. The order
 // waits at "payment" while payments are off or no price is set (4qq);
 // nothing beyond it runs. Pure: the facts come in, a verdict goes out.
-// Whether the client owes anything first is the door's (by-credit).
+// Whether the client owes anything first is the door's (settle-free).
 import type { Order } from "./book";
 import { marketingPriceOf, priceKeyOf, type PriceTable } from "./prices";
 import { refuse, type R } from "./result";

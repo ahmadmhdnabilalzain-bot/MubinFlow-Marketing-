@@ -10,7 +10,7 @@ import { session } from './make-testkit.mjs';
 import { MODEL } from './concept-bench.mjs';
 import { gatedCommand } from './usage.mjs';
 import './open-hold-for-tests.mjs';
-import { barAnswer, barLines, withSector } from './sector-bar-testkit.mjs';
+import { barLines, withSector } from './sector-bar-testkit.mjs';
 
 const SUITE = { live: ['Marketing', 'Insurance Brokers'],
   coming: ['Projects', 'Legal', 'F&B', 'Event Management',
@@ -190,7 +190,7 @@ export function scriptedAsk(verdicts = ['approved'], behind = false,
       units: { tokensIn: 5, tokensOut: 5 } };
     o.systems.push(system);
     // the seat says how it met each point the door carried (5af)
-    const answered = (a) => ({ ...a, text: `${a.text}${barAnswer(k)}` });
+    const answered = (a) => ({ ...a, text: a.text });
     o.doors.push({ agent: k.agent, prefix: k.prefix, task });
     o.calls.push(/^Confirm or not\./.test(task) ? 'take'
       : /^\[THE CLIENT/.test(task) ? 'create'

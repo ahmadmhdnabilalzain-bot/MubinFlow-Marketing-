@@ -28,7 +28,7 @@ export const LOGO_SERVICE = "logo-identity";
 
 type Said = { value: string };
 type Chat = { floor?: Record<string, Said>; sector?: string;
-  directionPicked?: string; confirmedAt?: string };
+  confirmedAt?: string; order?: string };
 
 /** The signed intake's answers: the name, sector, feelings and uses
  * the client gave in the logo form, and when they confirmed them. */
@@ -42,12 +42,12 @@ Promise<{ intake: LogoIntake; confirmedAt?: string } | undefined> {
   // with the client's one profile in, and what they removed out (4zq)
   const { clientFacts, approvedBefore: _a, factsLeftOut: _l,
     mustNotSay, ...intake } = await profiled<LogoIntake
-  & { mustNotSay?: string[] }>(profileRecords(h), h.ports.store, client, {
+  & { mustNotSay?: string[]; clientExamples?: string }>(
+    profileRecords(h), h.ports.store, client, {
       name: f["names"]?.value ?? "", feelings: f["feel"]?.value ?? "",
       uses: f["usages"]?.value ?? "",
-      ...(st.sector ? { sector: st.sector } : {}),
-      ...(st.directionPicked ? { direction: st.directionPicked } : {}) },
-  undefined, "design");
+      ...(st.sector ? { sector: st.sector } : {}) },
+  st.order, "design");
   const facts = [...(clientFacts ?? []).map((x) => `${x.about}: ${x.say}`),
     ...(mustNotSay ?? []).map((x) => `never: ${x}`)];
   return { intake: { ...intake, ...(facts.length ? { facts } : {}) },

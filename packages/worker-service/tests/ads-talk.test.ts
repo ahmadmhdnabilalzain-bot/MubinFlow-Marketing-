@@ -2,6 +2,7 @@ import { marketingTalkRetry } from "@payroll/engine/marketing";
 // The ad-reading talk: a point the reader raises goes to the writer, and
 // only the reader's pass on the rewrite confirms it. Runs the real
 // preview door with stand-in seats; no paid call.
+import { yesSigner } from "./ads-sign-kit";
 import { describe, expect, it } from "vitest";
 import { GATE, preflightMaker, type PanelRead } from "../src/ads-preflight";
 import { ADS_TALKS, type AdsTalks } from "../src/ads-talk";
@@ -47,7 +48,13 @@ function door(versions: string[], read: PanelRead) {
         olds.push(change.old.text.en);
       }
       return [ad(versions[Math.min(notes.length, versions.length - 1)]!)];
+<<<<<<< HEAD
     }, read, FORM, () => START), () => START);
+||||||| merged common ancestors
+    }, read, () => START), () => START);
+=======
+    }, read, yesSigner, () => START), () => START);
+>>>>>>> origin/claude/w-fourth-join
   const talks = async () => (await r.records.get<AdsTalks>(ADS_TALKS,
     `${C}/${ORDER}/${PLAN.id}`))?.talks ?? [];
   /** A person's "try again", put on the record. */

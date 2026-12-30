@@ -1,0 +1,18 @@
+{
+ "ids": [
+  "card-p-1"
+ ],
+ "words": "Take the first",
+ "fixes": {
+  "menu": [
+   "Home"
+  ],
+  "banned": [
+   "Prices",
+   "Log in"
+  ],
+  "noFigures": [
+   "Nakhla - Stock"
+  ]
+ }
+}

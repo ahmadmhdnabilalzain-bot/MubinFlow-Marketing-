@@ -7,10 +7,10 @@
 import { loadServer } from "./load";
 import path from "node:path";
 import {
-  buildPdf, createFlow, ensureInvoice, fromFils, handleCallback,
+  buildPdf, closePayPage, createFlow, ensureInvoice, fromFils, handleCallback,
   invoiceRows, loadTexts, marketingPriceOf, marketingPriceShown, maySpendOn,
-  mayStudy, priceKeyOf, scriptedPay, scriptedProof, SOCIAL_CONTENT_SERVICE,
-  showAed, storeBook, storeListMissing, storeStudyFee, storeTiers,
+  priceKeyOf, scriptedPay, scriptedProof, SOCIAL_CONTENT_SERVICE,
+  showAed, storeBook, storeListMissing, storeTiers,
   studyProgress,
   tierLinesFrom, uaeDay, type Supplier, type Tiers,
 } from "@payroll/marketing-signup";
@@ -94,19 +94,18 @@ async function open(k: HostKit) {
   scripted.port), env);
   const SUPPLIER = supplierOf(env);
   const book = storeBook(k.ports.store, k.capabilities.billing);
-  const studyFee = storeStudyFee(k.ports.store, SUPPLIER.issuer);
   const texts = loadTexts(path.join(process.cwd(), "..", "..",
     "packages", "signup", "texts"));
   const now = () => new Date();
   // the owner's price table: a 0 is not set yet (LEDGER 4qq, 5ca)
   const prices = priceTable();
   // the holds and the carry-forward are the host's own (5bf, 4un)
-  const holds = (await loadServer<Holds>(
-    "../../../../packages/host-prod/src/checkout-holds.ts"))
-    .checkoutHolds(k.ports.store, k.prod);
+  const hooks = await loadServer<Holds>(
+    "../../../../packages/host-prod/src/checkout-holds.ts");
+  const holds = hooks.checkoutHolds(k.ports.store, k.prod);
   const flow = createFlow({ book, proof: proof.port, pay: chosen.port,
     supplier: SUPPLIER, texts, now,
-    tiers: tiersOf(k, now), studyFee, prices,
+    tiers: tiersOf(k, now), prices,
     listMissing: storeListMissing(k.ports.store),
     paymentsOn: () => paymentsOn(),
     ...holds });
@@ -132,21 +131,24 @@ async function open(k: HostKit) {
       marketingPriceShown(prices, o),
     /** Which provider takes the payment: said on the page. */
     provider: chosen.name, pending: scripted.pending,
+    closePage: (client: string, id: string) =>
+      closePayPage({ book, pay: chosen.port }, client, id),
     callPending: scripted.call,
     /** May this client's spending work start today: its period of the
      * day (its plan, budget or order) must be paid. */
     spend: (client: string) => maySpendOn(book, k.ports.store, client,
       uaeDay(now())),
-    /** The study fee in fils (null: none) and whether the study of
-     * a client may start. */
-    studyFee,
-    study: async (client: string) =>
-      mayStudy(book, client, await studyFee()),
     progress: (client: string) => studyProgress(k.ports.store, client),
     /** The provider's call-back, verified and acted on once. */
     callback: (body: string, sig: string) => handleCallback({ book,
       pay: chosen.port, supplier: SUPPLIER, now, onPaid,
+<<<<<<< HEAD
       owed: flow.owed, onHeld: holds.onHeld }, body, sig),
+||||||| merged common ancestors
+      pay: chosen.port, supplier: SUPPLIER, now, onPaid }, body, sig),
+=======
+      onThirdFailure: hooks.cardFailedOf(k.prod) }, body, sig),
+>>>>>>> origin/claude/w-fourth-join
     /** An invoice as a PDF: asked of the book, never from the URL. */
     async pdf(client: string, number: string) {
       const v = await book.invoice(client, number);

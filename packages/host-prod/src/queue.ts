@@ -2,6 +2,12 @@
 // gives the queue, the handler of each kind, `enqueue` as the one door
 // for work, and the runner port that turns every agent run into a unit
 // and waits for it. Several processes may serve one queue.
+import { runSpendSink } from "./run-spend";
+import { marketingDayPeriodKey } from "@payroll/contract";
+import {
+  marketingPeriodAt, marketingTalkStuck,
+} from "@payroll/marketing/marketing";
+import type { LongRun } from "@payroll/marketing-runner";
 import { randomUUID } from "node:crypto";
 import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -76,8 +82,6 @@ export type QueueDeps = { config: HostConfig; db: SqlRunner;
   /** The profile study step of a content order (see `Work.study`). */
   study?: (client: string, order: string) =>
   Promise<{ ok: boolean; message?: string }>;
-  /** A real host: a making or reviewing step needs the full search. */
-  strictSearch?: boolean;
   /** The real parts the tools reach: brand kit, senders, finishing,
    * the speed test. */
   tools?: Pick<Parameters<typeof marketingToolHost>[2], "parts" | "finish"
@@ -138,16 +142,43 @@ const noRun = { call: async () => ({ ok: false as const,
   code: "unavailable" as const, message: "the unit carries no run for "
   + "its tools" }) };
 
+/** A run past an hour or two hundred turns goes to the operations
+ * manager's seat once, while it goes on. */
+export async function longRunUp(ports: MarketingPorts, a: LongRun) {
+  const t = await ports.clock.now();
+  if (!t.ok) return false;
+  const day = t.instant.slice(0, 10);
+  return marketingTalkStuck(ports.store, a.client, `long-run/${a.run}`,
+    `run ${a.run} of ${a.agent}: ${a.turns} turns, ${a.seconds} s, USD `
+      + `${(a.costMicros / 1e6).toFixed(2)} so far, still going. Last `
+      + `words: ${a.last || "none"}`,
+    // a client with no period begun is told of all the same
+    { now: t.instant, jobNumber: a.jobNumber, period:
+      await marketingPeriodAt(ports.store, a.client, day)
+        ?? marketingDayPeriodKey(day) });
+}
+
 /** The handler of `agent-run`, over the real runner. */
 function agentOf(d: QueueDeps, inner: Inner): Handler {
   const jobsRoot = d.config.jobs?.root;
   const made: MarketingRunner = createRunner({ root: d.root ?? ROOT,
     limits: { maxTurns: 60, maxSeconds: 900, maxCostMicros:
       d.config.queue.runCeilingMicros }, clock: d.ports.clock, ids: d.ids,
+<<<<<<< HEAD
     session: d.session, sink: { event: () => undefined },
     strictSearch: d.strictSearch === true,
     services: servicesOrRow(d.ports.store, () => new Date(d.now())
       .toISOString()), talks: d.ports.store,
+||||||| merged common ancestors
+    session: d.session, sink: { event: () => undefined },
+    strictSearch: d.strictSearch === true,
+    services: storedServices(d.ports.store),
+=======
+    session: d.session,
+    sink: runSpendSink(d.db, () => new Date(d.now()).toISOString()),
+    onLong: (a) => { void longRunUp(d.ports, a); },
+    services: storedServices(d.ports.store),
+>>>>>>> origin/claude/w-fourth-join
     ...(jobsRoot ? { jobsRoot } : {}) });
   const real = jobsRoot ? withJobCap(made, d.ports.store, jobsRoot) : made;
   const tools = (u: { payload: unknown }) => {

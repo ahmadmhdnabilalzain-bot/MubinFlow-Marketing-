@@ -65,8 +65,6 @@ export const RULES = [
   'Arabic number and currency words a sum is read by; never shown'),
   M('apps/web/src/server/chat-desk-host.ts',
     'words a client asks "are you there" with; never shown'),
-  M('packages/worker-service/src/order-read-back.ts',
-    'Arabic digits and the comma read in the client answer; never shown'),
   S(/^tools\/lib\/seo-geo-(fixture|faults)/, 'fixture and planted faults'),
   M(/^tools\/lib\/seo-geo-(g-|util|page)/, 'SEO and GEO gate detectors'),
   M(['tools/lib/owner-terms-gate.mjs', 'tools/lib/client-ai-word.mjs',
@@ -94,7 +92,6 @@ export const RULES = [
     'Arabic joining words and commas cut from a search; never shown'),
   M('tools/lib/web-runtime/section/claims.mjs',
     'Arabic digits and currency words a claim is read by; never shown'),
-  S('tools/lib/social-receipt-cases.mjs', 'stand-in seats of a test'),
   S('tools/lib/social-layout-cases.mjs', 'layout cases of the tests'),
   I('tools/lib/social-loop.mjs',
     'an instruction to the writer that quotes Arabic forms; never shown'),
@@ -327,7 +324,7 @@ export const RULES = [
     'tools/lib/site-build/blocks/story.mjs',
     'tools/lib/site-build/pages/about.mjs',
     'tools/lib/site-build/stage-scenes.mjs', 'tools/lib/social-claims.mjs',
-    'tools/lib/social-piece-faults.mjs', 'tools/lib/web-guide.mjs'],
+    'tools/lib/social-piece-faults.mjs'],
   'sentence ends, figures, money and claim words the checks look for; '
     + 'never shown'),
   G('tools/lib/social-safe.mjs', 'the plain invitation line: it passes '
@@ -340,7 +337,13 @@ export const RULES = [
   M(['packages/contract/src/marketing-agent-words.ts',
     'tools/lib/brand-rules.mjs', 'tools/lib/social-claims.mjs',
     'tools/lib/social-piece-faults.mjs', 'tools/lib/people-age.mjs',
+<<<<<<< HEAD
     'tools/lib/web-guide.mjs',
+||||||| merged common ancestors
+    'tools/lib/picture-again.mjs', 'tools/lib/web-guide.mjs',
+=======
+    'tools/lib/picture-again.mjs',
+>>>>>>> origin/claude/w-fourth-join
     'packages/marketing/src/marketing/services/lesson-match.ts'],
   'words the checks look for; never shown'),
   M(['tools/lib/site-build/blocks/figures.mjs',

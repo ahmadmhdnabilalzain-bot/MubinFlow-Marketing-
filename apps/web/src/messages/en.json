@@ -45,7 +45,7 @@
     "soonLead": "Your set-up, what waits for you and your figures are here."
   },
   "refusal": {
-    "not-offered": "That is not something we do.",
+    "not-offered": "We only do websites, logos, social, search and paid ads.",
     "not-signed-in": "Please sign in again.",
     "not-this-client": "That account is not yours to open.",
     "wrong-role": "Your account cannot do this.",
@@ -783,7 +783,6 @@
     },
     "money": {
       "each": "{n} at {price} each",
-      "credit": "Study fee already paid",
       "total": "Total",
       "seoNote": "SEO: Ranking in",
       "seoMore": "Google search results.",
@@ -1344,13 +1343,6 @@
         "website": "I want a website: after the tier, we open a chat about it"
       },
       "noTiers": "Your tiers are being prepared. They appear here when ready.",
-      "study": {
-        "title": "Study of your business",
-        "fee": "The study starts when its fee ({fee}) is paid.",
-        "started": "The study has started.",
-        "paid": "Study fee paid.",
-        "credit": "The fee is credited to your first order."
-      },
       "progress": {
         "title": "Where the study stands",
         "of": "{done} of {all} steps done",
@@ -1403,8 +1395,6 @@
         "paid": "Paid"
       },
       "taxNote": "Passed on at cost: tax treatment to be confirmed.",
-      "studyFee": "Study fee: {fee} before the study starts.",
-      "studyFeeNone": "No study fee: the study starts at sign-up.",
       "margin": {
         "title": "Margin by order",
         "lead": "Each order's price, what it cost by kind, and what was left.",
@@ -1469,7 +1459,10 @@
       "days": "How many days it runs",
       "tierChange": "New order",
       "servicePick": "Which service is this order for?",
-      "priceLater": "The price is shown before you pay."
+      "priceLater": "The price is shown before you pay.",
+      "send": "Send it in the chat",
+      "designLogo": "Have us design it",
+      "buildSite": "Have us build it"
     }
   },
   "standing": {
@@ -1602,8 +1595,6 @@
     "clientsHint": "The study and each month, from the agents' runs.",
     "noClients": "No client yet.",
     "study": "Study cost",
-    "fee": "study fee setting: {fee}",
-    "feeNone": "no study fee set",
     "months": "Account work by month",
     "noMonths": "No month yet.",
     "spread": "The latest month, by each standard line's own cost",
@@ -1690,10 +1681,22 @@
   },
   "payFirst": {
     "title": "Payment opens the design work",
-    "why": "You pay the full amount once, after you confirm the brief.",
+    "why": "You pay the full amount once, after your answers are complete.",
     "opens": "No concept is made for you before it is paid.",
-    "ready": "Your brief is confirmed. Pay in full to open the work.",
+    "ready": "Your answers are complete. Pay in full to open the work.",
     "action": "Pay the full amount",
+<<<<<<< HEAD
+||||||| merged common ancestors
+    "waits": "Nothing after payment starts until it is paid.",
+    "brief-not-confirmed": "Confirm your brief first. Then we ask for payment.",
+    "form-not-filled": "Your ads order needs its form filled in first.",
+=======
+    "waits": "Nothing after payment starts until it is paid.",
+    "list-not-complete": "Some answers are missing. Finish them in the chat.",
+    "order-waits": "Saved, waiting its turn. Nothing to pay yet.",
+    "finish": "Finish your answers",
+    "form-not-filled": "Your ads order needs its form filled in first.",
+>>>>>>> origin/claude/w-fourth-join
     "arabic-logo-not-ready": "Arabic only logo kits are not ready yet.",
     "dialect-held": "Your dialect order waits: we check formal Arabic only.",
     "payments-off": "Payment is not open yet. Your order waits here.",
@@ -1963,33 +1966,21 @@
     "title": "Confirm what we will build",
     "lead": {
       "sign-brief": "Read the brief again, then type the confirming word.",
-      "confirm-readback": "This is the page we read back. Is it right?",
-      "readback-pending": "Your brief is signed. We are writing the page now.",
       "none": "Nothing is waiting for your word."
     },
     "briefTitle": "Your brief, version {version}",
     "briefBody": "Signing it says this is what you want built.",
-    "pageTitle": "What we will build",
     "wordLabel": "Your confirming word",
     "signBrief": "Sign the brief",
-    "confirmPage": "Confirm this page",
     "done": "Thank you. Your word is recorded.",
     "errWord": "That is not the confirming word. Nothing was signed.",
     "errNotReady": "That step is not ready for your word yet.",
     "empty": {
-      "readback-pending": {
-        "title": "We are writing the page",
-        "body": "It will appear here, ready for your word."
-      },
       "none": {
         "title": "Nothing to confirm",
         "body": "When something needs your word, it is here."
       },
       "sign-brief": {
-        "title": "-",
-        "body": "-"
-      },
-      "confirm-readback": {
         "title": "-",
         "body": "-"
       }
@@ -2000,8 +1991,6 @@
     "noOrders": "No orders found.",
     "state": {
       "sign-brief": "Sign the brief",
-      "confirm-readback": "Confirm the page",
-      "readback-pending": "We are writing the page",
       "none": "Nothing to do"
     },
     "fullBrief": "The whole brief",

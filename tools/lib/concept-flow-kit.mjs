@@ -11,6 +11,7 @@ import {
 import { conceptInput, councilRun } from './concept-testkit.mjs';
 import { SONNET }
   from './claude-pair.mjs';
+import { ownSeat } from './own-seat-testkit.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname),
   '..', '..');
@@ -51,7 +52,8 @@ export function prepare(name = 'one') {
     const order = read(file);
     await run('make', file, 'client-brief', o, { session: inOrder(
       submits(briefInput(order)), signs('demo-bakery', 'client-brief')) });
-    await run('signoff', file, 'client-brief', { typed: 'Confirmed' });
+    await run('signoff', file, 'client-brief', {
+      ...ownSeat(file), typed: 'Confirmed' });
     await run('make', file, 'assessment-website', o, { session: inOrder(
       submits(assessInput(order)), signs('demo-bakery',
         'assessment-website')) });

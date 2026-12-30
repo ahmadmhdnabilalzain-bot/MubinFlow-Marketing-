@@ -6,7 +6,6 @@ import {
   MarketingEvidence,
   MarketingMeasure,
   marketingKnownAsked,
-  marketingKnownAskedAssumed as KAA,
   marketingOptionalSection,
   marketingOrNotApplicable,
   marketingProse,
@@ -63,11 +62,11 @@ const BusinessGoal = marketingSection({
 
 const GoalTargetCeilingLeadDefinition = marketingSection({
   metric: text(1, 160),
-  baselineValue: KAA(z.number()),
+  baselineValue: KA(z.number()),
   baselineSource: text(1, 200),
-  targetValue: KAA(z.number()),
-  targetDate: KAA(IsoDate),
-  costCeiling: KAA(Money),
+  targetValue: KA(z.number()),
+  targetDate: KA(IsoDate),
+  costCeiling: KA(Money),
   resultDefinition: text(1, 160),
   leadDefinition: z.strictObject({
     counts: marketingProse(600),
@@ -83,9 +82,9 @@ const GoalTargetCeilingLeadDefinition = marketingSection({
 });
 
 const Budget = marketingSection({
-  mediaMonthly: KAA(Money),
+  mediaMonthly: KA(Money),
   vatBasis: marketingKnownAsked(z.enum(["included", "excluded"])),
-  agencyFee: KAA(Money),
+  agencyFee: KA(Money),
   platformPayer: KA(z.enum(["client-card", "agency-card", "invoiced"])),
   resultsBoughtAtCeiling: Reckoning,
   extraResultsNeeded: Reckoning,
@@ -248,6 +247,11 @@ export const MarketingClientBriefBody = z.strictObject({
   /** Who buys and why the client is stronger (LEDGER 4zd, 4ze); the
    * brief is refused at submit while it has a fault. */
   positioning: MarketingPositioning.optional(),
+  /** The order's own signed answers, by field, word for word: put by
+   * the code at submit, never written by an agent. */
+  // bound: id: a line's field and its saved answer, as signed
+  orderAnswers: z.record(z.string().max(40), z.string().max(600))
+    .optional(),
   competitors: marketingTable(Competitor),
   offerAndSalesProcess: OfferAndSalesProcess,
   brandAndAssets: BrandAndAssets,

@@ -358,10 +358,17 @@
         }
       ],
       "cadence": "monthly",
+<<<<<<< HEAD
       "holds": "plan",
       "clientApproval": "always",
+||||||| merged common ancestors
+      "clientApproval": "always",
+=======
+      "clientApproval": "none",
+>>>>>>> origin/claude/w-fourth-join
       "release": true,
-      "releasedBy": "client"
+      "releasedBy": "agent",
+      "releaseSeat": "account-manager"
     },
     "copy-deliverable": {
       "needs": [
@@ -609,10 +616,17 @@
       ],
       "notLive": true,
       "cadence": "monthly",
+<<<<<<< HEAD
       "holds": "plan",
       "clientApproval": "always",
+||||||| merged common ancestors
+      "clientApproval": "always",
+=======
+      "clientApproval": "none",
+>>>>>>> origin/claude/w-fourth-join
       "release": true,
-      "releasedBy": "client",
+      "releasedBy": "agent",
+      "releaseSeat": "account-manager",
       "feeds": ["social-report"]
     },
     "video-brief": {

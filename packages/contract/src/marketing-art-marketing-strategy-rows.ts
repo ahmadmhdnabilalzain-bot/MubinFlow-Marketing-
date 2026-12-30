@@ -5,6 +5,7 @@ import {
   MarketingOwner,
   marketingKnown,
   marketingKnownAskedAssumed as figure,
+  marketingKnownAsked,
   marketingProse,
   marketingSection,
   marketingTable,
@@ -137,8 +138,8 @@ export const MarketingStrategyForecast = marketingSection({
     source: text(1, 80),
     grade: Grade,
   }), { min: 1 }),
-  contributionPerSale: figure(Money),
-  firstSaleContribution: figure(Money),
+  contributionPerSale: marketingKnownAsked(Money),
+  firstSaleContribution: marketingKnownAsked(Money),
   breakEvenReturnOnAdSpend: z.strictObject({
     value: figure(MarketingMeasure),
     basis: text(1, 160),

@@ -1,8 +1,7 @@
-// The owner's two typed words on a website order, as functions the app
-// calls (LEDGER 4te): sign the client brief, and confirm the read-back.
-// They run the flow's own commands (signoffCommand, readback-confirm),
-// so the checks, the confirming word and the job's history are the
-// same as at the command line; the app never judges the word itself.
+// The typed word that signs a client brief, as functions the app calls
+// (LEDGER 4te). They run the flow's own signoff command, so the checks,
+// the confirming word and the job's history are the same as at the
+// command line; the app never judges the word itself.
 // `ownerView` is what the card shows. No word is ever typed here.
 import { waitFile } from './wait-file.mjs';
 import { parseJson } from './own-record.mjs';
@@ -11,7 +10,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFile } from 'node:child_process';
-import { clientLangOf } from './read-back.mjs';
 import { currentArabic, linesOfBody } from './brief-arabic.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
@@ -19,6 +17,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
 const read = (p) => parseJson(fs.readFileSync(p, 'utf8'));
 let busy = Promise.resolve();
 
+<<<<<<< HEAD
 /** The read-back page counts only when it was made after the client
  * brief was signed (an earlier page speaks for an older brief). */
 export function readBackCurrent(order) {
@@ -35,6 +34,27 @@ export function readBackCurrent(order) {
 
 /** The waiting brief: its document, or why it cannot be read. */
 function waiting(at) {
+||||||| merged common ancestors
+/** The read-back page counts only when it was made after the client
+ * brief was signed (an earlier page speaks for an older brief). */
+export function readBackCurrent(order) {
+  const rb = order.readBack;
+  if (rb?.status !== 'awaiting-client') return false;
+  if ((order.awaiting ?? []).some((a) => a.artifact === 'client-brief')) {
+    return false;
+  }
+  const signed = (order.records ?? []).filter((r) => r.artifact
+    === 'client-brief' && r.kind === 'sign-off' && r.typed)
+    .map((r) => Date.parse(r.at)).filter((t) => !Number.isNaN(t));
+  return signed.length === 0 || Date.parse(rb.at) >= Math.max(...signed);
+}
+
+/** The open items of the brief waiting for the word, as plain lines. */
+function briefOpenItems(at) {
+=======
+/** The open items of the brief waiting for the word, as plain lines. */
+function briefOpenItems(at) {
+>>>>>>> origin/claude/w-fourth-join
   try {
     const file = at();
     const why = unreadOf('waiting brief', file);
@@ -78,6 +98,7 @@ function arabicOf(order, d) {
   } catch { return null; }
 }
 
+<<<<<<< HEAD
 /** The brief as the card shows it. One that cannot be read says so where
  * its items and words would be, holds, and files the row. */
 function briefView(file, order, wait) {
@@ -98,18 +119,52 @@ function briefView(file, order, wait) {
 
 /** What the card shows: the brief waiting for the typed word, or the
  * read-back page, in the client's language and the other; else none. */
+||||||| merged common ancestors
+/** What the card shows: the brief waiting for the typed word, or the
+ * read-back page, in the client's language and the other; else none. */
+=======
+/** What the card shows: the brief waiting for the typed word, or
+ * none. */
+>>>>>>> origin/claude/w-fourth-join
 export function ownerView(file) {
   const order = read(file);
   const wait = (order.awaiting ?? []).find((a) => a.artifact
     === 'client-brief');
+<<<<<<< HEAD
   const rb = readBackCurrent(order) ? order.readBack : null;
   const next = wait ? 'sign-brief' : rb ? 'confirm-readback'
     : order.readBack?.status === 'awaiting-client' ? 'readback-pending'
       : 'none';
+||||||| merged common ancestors
+  const at = () => waitFile(file, order, wait.doc);
+  const rb = readBackCurrent(order) ? order.readBack : null;
+  const next = wait ? 'sign-brief' : rb ? 'confirm-readback'
+    : order.readBack?.status === 'awaiting-client' ? 'readback-pending'
+      : 'none';
+=======
+  const at = () => waitFile(file, order, wait.doc);
+  const next = wait ? 'sign-brief' : 'none';
+>>>>>>> origin/claude/w-fourth-join
   return { order: order.orderId ?? order.client, client: order.client,
+<<<<<<< HEAD
     next, brief: wait ? briefView(file, order, wait) : null,
     readBack: rb ? { status: rb.status, lang: clientLangOf(order),
       en: rb.summary?.en ?? '', ar: rb.summary?.ar ?? '' } : null };
+||||||| merged common ancestors
+    next, brief: wait ? { version: wait.version ?? 1, since: wait.since,
+      changes: (order.amendments ?? []).map((a, i) => ({ n: i + 1,
+        said: String(a.said ?? '') })),
+      open: briefOpenItems(at), text: briefText(at),
+      ar: arabicOf(order, at) } : null,
+    readBack: rb ? { status: rb.status, lang: clientLangOf(order),
+      en: rb.summary?.en ?? '', ar: rb.summary?.ar ?? '' } : null };
+=======
+    next, brief: wait ? { version: wait.version ?? 1, since: wait.since,
+      changes: (order.amendments ?? []).map((a, i) => ({ n: i + 1,
+        said: String(a.said ?? '') })),
+      open: briefOpenItems(at), text: briefText(at),
+      ar: arabicOf(order, at) } : null };
+>>>>>>> origin/claude/w-fourth-join
 }
 
 /** Runs the flow tool as a child process from the repository's root
@@ -133,6 +188,7 @@ export function viaFlow(args) {
   });
 }
 
+<<<<<<< HEAD
 /** The owner's typed word on `step` ('brief' or 'readback'). */
 export function ownerSign(file, step, { typed, by }) {
   // every paper of the order, not only the one being signed
@@ -148,12 +204,32 @@ export function ownerSign(file, step, { typed, by }) {
     return Promise.resolve({ ok: false, lines: ['REFUSED the read-back '
       + 'page is not ready for your word (it is made again after the '
       + 'brief is signed)'] });
+||||||| merged common ancestors
+/** The owner's typed word on `step` ('brief' or 'readback'). */
+export function ownerSign(file, step, { typed, by }) {
+  if (step === 'readback' && ownerView(file).next !== 'confirm-readback') {
+    return Promise.resolve({ ok: false, lines: ['REFUSED the read-back '
+      + 'page is not ready for your word (it is made again after the '
+      + 'brief is signed)'] });
+=======
+/** A client's act is signed by that client's own seat, known by its
+ * client id and never by a name. A seat with no client is the owner's
+ * signing page, which signs only an order whose client is ourselves. */
+export const NOT_YOURS = 'sign-not-your-order: only the order\'s own '
+  + 'client signs for it';
+
+export const maySign = (order, client) => client
+  ? client === order.client : order.ownSite === true;
+
+/** The typed word on the brief, from the seat that may sign it. */
+export function ownerSign(file, { typed, by, client }) {
+  if (!maySign(read(file), client)) {
+    return Promise.resolve({ ok: false, lines: [`REFUSED ${NOT_YOURS}`] });
+>>>>>>> origin/claude/w-fourth-join
   }
-  const who = ['--typed', String(typed), '--by', String(by)];
-  const args = step === 'brief'
-    ? ['signoff', file, 'client-brief', ...who]
-    : ['readback-confirm', file, ...who];
-  return serial(() => viaFlow(args));
+  const seat = client ? ['--client', client] : [];
+  return serial(() => viaFlow(['signoff', file, 'client-brief',
+    '--typed', String(typed), '--by', String(by), ...seat]));
 }
 
 /** One write to an order file at a time, in this process. */

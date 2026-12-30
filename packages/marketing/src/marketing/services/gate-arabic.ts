@@ -44,7 +44,6 @@ async function panel(p: GatePiece, g: GatePorts, lines: string[],
     ...(rewritten ? { rewritten } : {}),
     ...(g.ruler ? { ruler: g.ruler } : {}),
     ...(rewrite ? { rewrite } : {}),
-    ...(g.skillsRoot ? { skillsRoot: g.skillsRoot } : {}),
     ...(g.now ? { now: g.now } : {}) });
 }
 

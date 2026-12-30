@@ -93,8 +93,6 @@ export function marketingBackReasons(v: MarketingLoopVerdict,
     ...(v.critique ?? []).filter((c) => c.score !== null
       && c.score < WEAK).map((c) => `${c.aspect} ${c.score}/10: `
       + c.critique),
-    ...(v.guidelines ?? []).filter((g) => !g.met).map((g) =>
-      `guideline ${g.id} not met${g.note ? `: ${g.note}` : ""}`),
     ...(v.reskin ?? []).map((r) => `re-skin of ${r.url}: ${r.reason}`),
     ...own, ...cd.map((n) => `creative director: ${n}`)].map(oneLine);
   return out.length === 0 && !marketingVerdictPasses(v, fit)

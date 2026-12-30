@@ -1,7 +1,7 @@
 // Who buys and why the client is stronger, inside the intake chat
 // (LEDGER 4zd, 4ze): the research run once before the brief is written,
-// the one follow-up a vague answer gets, and the positioning the agent
-// writes, held to its sources and shown to the client before Approve.
+// and the positioning the agent writes, held to its sources and shown
+// to the client before Approve.
 import {
   MARKETING_POSITIONING_FIELDS, MarketingPositioning,
   marketingAnswerVague, marketingPositioningFaults,
@@ -14,14 +14,12 @@ type State = MarketingIntakeChatState;
 
 /** The limits of what is kept or sent back. */
 const DAY_CHARS = 10;
-const WHY_MAX = 400;
-const SOURCE_MAX = 700;
 const ISSUES_SHOWN = 3;
 
 /** What the research step is told about the client. */
 export type MarketingResearchInput = {
   service: State["service"]; sector: string; sectorWords: string;
-  answers: Record<string, string>; siteFacts: string[];
+  answers: Record<string, string>;
   siteAddress?: string | undefined };
 export type MarketingPositioningResearcher =
   (i: MarketingResearchInput) => Promise<MarketingPositioningResearch>;
@@ -38,7 +36,6 @@ MarketingResearchInput {
     sectorWords: st.sectorWords ?? "",
     answers: Object.fromEntries(Object.entries(st.floor)
       .map(([k, v]) => [k, v.value])),
-    siteFacts: (st.study?.findings ?? []).map((f) => f.fact),
     ...(site && site !== "none" ? { siteAddress: site } : {}) };
 }
 
@@ -66,24 +63,6 @@ export const marketingResearchShown = (st: State) =>
 
 const ASKED = new Set<string>(MARKETING_POSITIONING_FIELDS);
 
-/** The questions this turn answered vaguely and not yet followed up. */
-export function marketingVagueNew(st: State,
-  floor: { field: string; value: string }[] = []): string[] {
-  const done = new Set(st.followedUp ?? []);
-  return [...new Set(floor.filter((f) => ASKED.has(f.field)
-    && !done.has(f.field) && marketingAnswerVague(f.value))
-    .map((f) => f.field))];
-}
-
-/** What the agent is told to do about a vague answer, once. */
-export const marketingVagueNotice = (fields: string[]): string =>
-  `the answer to ${fields.join(", ")} is too general to write from. Ask `
-  + "ONE friendly follow-up in `say`, with two or three suggested answers "
-  + "for this trade taken from `research`, and say the client may simply "
-  + "pick one or say it in their own words. Never refuse, never insist. "
-  + "If they cannot say, you propose it from the research and they "
-  + "confirm it with the brief.";
-
 // names the question a line came from: matches "client:buyer", rejects
 // "client: we are new"
 const ASK_SOURCE = /^client:\s*(\w+)\s*$/;
@@ -98,7 +77,7 @@ function sourced(st: State, source: string, problems: string[]): string {
       + "not answered");
     return source;
   }
-  return `client: ${answer}`.slice(0, SOURCE_MAX);
+  return `client: ${answer}`;
 }
 
 const PARTS = ["today", "cost", "difference", "access", "proof",

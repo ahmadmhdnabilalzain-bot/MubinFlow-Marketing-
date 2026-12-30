@@ -2,7 +2,16 @@
 // review, through the status machine and the checks that guard it.
 import { marketingUnchanged } from "./changes-unchanged";
 import {
+<<<<<<< HEAD
   MARKETING_OLD_COPY, marketingIsOldCopy, MarketingJobNumber,
+||||||| merged common ancestors
+  MARKETING_OLD_COPY, marketingIsOldCopy,
+=======
+  marketingOrderAnswers, marketingSignedFor,
+} from "./intake-signed";
+import {
+  MARKETING_OLD_COPY, marketingIsOldCopy,
+>>>>>>> origin/claude/w-fourth-join
   MarketingArtifactSubmitInput, type MarketingArtifactCheckInput,
   type MarketingEnvelope,
 } from "@payroll/contract";
@@ -85,6 +94,7 @@ function identityOf(env: MarketingToolEnv) {
     ? { key: step.key } : {}) };
 }
 
+<<<<<<< HEAD
 /** The order a filed version carries: that of the version before it, so
  * a document keeps one name; else its task's, never a word of the
  * agent's. An internal run's number names no job folder. */
@@ -96,6 +106,22 @@ async function orderOf(env: MarketingToolEnv, tx: MarketingStoreOps,
   const n = MarketingJobNumber.safeParse(before ? before.record.jobNumber
     : env.run.task.jobNumber);
   return n.success ? { jobNumber: n.data } : {};
+||||||| merged common ancestors
+=======
+/** A brief's body with the order's own answers put beside it by the
+ * code, and the job it is for; whatever an agent wrote there goes. */
+async function ofOrder(env: MarketingToolEnv, tx: MarketingStoreOps,
+  body: Record<string, unknown>) {
+  const { jobNumber, artifact } = env.run.task;
+  if (artifact !== "client-brief") return { body };
+  const { orderAnswers: _agents, ...own } = body;
+  if (jobNumber === undefined) return { body: own };
+  const s = await marketingSignedFor({ store: tx, files: env.ports.files },
+    env.run.client, jobNumber);
+  const answers = s ? marketingOrderAnswers(s) : undefined;
+  return { jobNumber, body: { ...own,
+    ...(answers === undefined ? {} : { orderAnswers: answers }) } };
+>>>>>>> origin/claude/w-fourth-join
 }
 
 /** What a step's own gates say of a body (the host's code, given to
@@ -147,8 +173,16 @@ export async function marketingSubmitFaults(env: MarketingToolEnv,
   }
   const major = marketingMajorOf(view.view, i.document.envelope.artifact);
   const doc = { client: env.run.client,
+<<<<<<< HEAD
     ...await orderOf(env, tx, i.document.envelope), body: i.document.body,
     ...identityOf(env), ...(major === undefined ? {} : { major }),
+||||||| merged common ancestors
+  const doc = { client: env.run.client, body: i.document.body,
+    ...identityOf(env), ...(major === undefined ? {} : { major }),
+=======
+    ...await ofOrder(env, tx, i.document.body), ...identityOf(env),
+    ...(major === undefined ? {} : { major }),
+>>>>>>> origin/claude/w-fourth-join
     envelope: { ...i.document.envelope, status: "draft" as const } };
   const next = await marketingRevision(env, tx, i);
   if ("ok" in next) return { faults: [...faults, marketingFaultOf(next)] };

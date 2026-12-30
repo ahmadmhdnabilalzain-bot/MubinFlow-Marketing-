@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { scan, scanRaw, walk } from './lib/door-scan.mjs';
+import { fileProblems, scan, scanRaw, walk } from './lib/door-scan.mjs';
 
 const tree = () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'scan-'));
@@ -33,4 +33,17 @@ test('the skipped folders themselves stay skipped', () => {
     put(`src/${d}/x.ts`, 'x\n');
   }
   assert.deepEqual(walk(path.join(root, 'src')), []);
+});
+
+test('the scripted 3D kit is exempt only while tests alone use it', () => {
+  const root = new URL('..', import.meta.url).pathname;
+  const kit = 'tools/lib/motion-model-testkit.mjs';
+  assert.deepEqual(fileProblems(kit, fs.readFileSync(path.join(root, kit),
+    'utf8')), []);
+  const users = ['tools', 'packages', 'engines', 'apps']
+    .flatMap((d) => walk(path.join(root, d)))
+    .filter((f) => !/\.test\./.test(f)
+      && /from ['"][^'"]*motion-model-testkit/.test(fs.readFileSync(f,
+        'utf8')));
+  assert.deepEqual(users, []);
 });

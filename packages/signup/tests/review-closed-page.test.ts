@@ -8,7 +8,6 @@ const URLS = { success: "/ok", cancel: "/no" };
 
 async function changed() {
   const w = world();
-  await w.ready;
   const { client, order } = await signedUp(w);
   await w.flow.pay(client, order.id, URLS);
   const old = (await w.book.order(client, order.id))!;
@@ -41,25 +40,48 @@ describe("changing the plan after leaving the payment page", () => {
   });
   it("holds money paid on the closed page and asks no more", async () => {
     const t = await changed();
-    const due = t.old.grossFils - t.old.creditFils;
+    const due = t.old.grossFils;
     expect(await t.send(t.old.session!, due))
       .toEqual({ ok: true, applied: true });
     await t.send(t.old.session!, due, "paid", "evt-again");
     const o = await t.get();
     expect(o.state).toBe("awaiting-payment");
+<<<<<<< HEAD
     expect(o.held).toMatchObject({ session: t.old.session,
       amountFils: due });
     expect(o.differs).toBeUndefined();
+||||||| merged common ancestors
+    expect(o.differs).toEqual([{ session: t.old.session, paidFils: due,
+      dueFils: o.grossFils - o.creditFils }]);
+=======
+    expect(o.differs).toEqual([{ session: t.old.session, paidFils: due,
+      dueFils: o.grossFils }]);
+>>>>>>> origin/claude/w-fourth-join
     expect(await t.send(t.old.session!, due, "expired"))
       .toEqual({ ok: true, applied: false });
+<<<<<<< HEAD
     expect(await t.w.flow.pay(t.client, t.order.id, URLS))
       .toMatchObject({ ok: false, code: "paid-waiting" });
+||||||| merged common ancestors
+    await t.w.flow.pay(t.client, t.order.id, URLS);
+    const paid = await t.get();
+    await t.send(paid.session!, paid.grossFils - paid.creditFils);
+    const done = await t.get();
+    expect(done).toMatchObject({ state: "paid", tier: "ambitious" });
+    expect(done.differs).toHaveLength(1);
+=======
+    await t.w.flow.pay(t.client, t.order.id, URLS);
+    const paid = await t.get();
+    await t.send(paid.session!, paid.grossFils);
+    const done = await t.get();
+    expect(done).toMatchObject({ state: "paid", tier: "ambitious" });
+    expect(done.differs).toHaveLength(1);
+>>>>>>> origin/claude/w-fourth-join
     expect((await t.w.book.orders(t.client))
       .filter((x) => x.state === "paid")).toHaveLength(0);
   });
   it("keeps the page when the provider will not close it", async () => {
     const w = world();
-    await w.ready;
     const { client, order } = await signedUp(w);
     await w.flow.pay(client, order.id, URLS);
     w.pay.port.expire = async () => ({ ok: false, code: "timeout",

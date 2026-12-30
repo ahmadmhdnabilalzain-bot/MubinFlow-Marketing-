@@ -35,9 +35,20 @@ import {
   marketingDeliverablesHash,
   marketingIntakeSet, marketingIsConfirmWord,
 } from "./intake-chat-sets";
+<<<<<<< HEAD
 import { marketingMarkUploads } from "./consent-mark";
+||||||| merged common ancestors
+=======
+import { marketingFormFiled } from "./intake-chat-order-form";
+import { marketingBriefHash } from "./intake-chat-brief";
+import { marketingSiteKept } from "./intake-chat-study";
+>>>>>>> origin/claude/w-fourth-join
 import { marketingSocialOpen } from "./intake-chat-social";
 import { marketingSignIntake } from "./intake-chat-sign";
+import { marketingReopenedState } from "./intake-chat-reopened";
+import {
+  marketingUnconfirmed, marketingYesOnOrder,
+} from "./intake-chat-yes";
 import { MARKETING_NOT_RELEASED } from "./intake-release";
 import { MARKETING_SAFE_ROAD } from "./intake-chat-watch";
 import { stamp } from "./intake-chat-turn";
@@ -76,9 +87,18 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       }
       const at = await stamp(d.ports);
       if (!at) return marketingRefuse("no-clock", "no clock");
-      if ((await load(marketingChatRef(i.client, i.service))).ok) {
+      const held = await load(marketingChatRef(i.client, i.service));
+      if (held.ok && held.record.order === i.order) {
         return marketingRefuse("exists", "the chat of this service is "
           + "open");
+      }
+      // the same service bought again: what they said stays, and this
+      // order gets its own yes (the earlier one keeps its own)
+      if (held.ok) {
+        return advance({ ...marketingUnconfirmed(held.record),
+          order: i.order, turns: [...held.record.turns, { from: "client",
+            at, text: "[the client ordered this service again]" }] },
+        held.record);
       }
       const pre = await marketingPrefillAtStart(d.ports, i.client,
         i.service, at);
@@ -162,12 +182,21 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
      * or a yes in the set's confirming word or a short synonym ("yes",
      * "ok", "approve", "نعم", "موافق"). The reviewer's yes must stand
      * for this brief and the word is taken on the deliverable list as
+<<<<<<< HEAD
      * it now is. `shown` is the print of the list the client's page
      * showed: an answer to an older list confirms nothing, and a caller
      * that shows no list says so. The turn
      * keeps the exact words and the time. */
     async confirm(client: string, typed: string, click = false,
       shown?: MarketingShownList) {
+||||||| merged common ancestors
+     * it now is. The turn keeps the exact words and the time. */
+    async confirm(client: string, typed: string, click = false) {
+=======
+     * it now is. The turn keeps the exact words and the time. */
+    async confirm(client: string, typed: string, click = false,
+      who: { by?: string | undefined; seen?: string | undefined } = {}) {
+>>>>>>> origin/claude/w-fourth-join
       const held = await load(client);
       const at = await stamp(d.ports);
       if (!held.ok || !at) return marketingRefuse("no-chat", "no chat");
@@ -199,15 +228,38 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
         return marketingRefuse("not-ready", [MARKETING_NOT_YET,
           ...marketingLogoHoldsOf(st), ...owed].join(" "));
       }
+      // a page left open shows an older brief: its yes is not for this
+      const hash = marketingBriefHash(st);
+      if (who.seen && who.seen !== hash) {
+        return marketingRefuse("not-ready", MARKETING_BRIEF_MOVED);
+      }
+      const unfiled = await marketingFormFiled(d.forms, st);
+      if (unfiled) return marketingRefuse("not-ready", unfiled);
+      await marketingSiteKept(d.ports, st, at);
       const list = st.deliverables;
+      const yes = { at, by: who.by ?? client, hash };
+      const ad = st.service === "paid-social"
+        ? Number(st.orderForm?.["monthlyAdBudgetAed"]) : 0;
+      const agreed = ad > 0 && Number.isInteger(ad) ? ad : undefined;
+      if (!await marketingYesOnOrder(d.ports.store, st.client, st.order,
+        yes, st.orderForm, agreed)) return marketingRefuse("store-failed",
+        "your yes was not kept: say yes again");
       return keep({ ...st, status: "confirmed", confirmedAt: at,
+        briefYes: { order: st.order, ...yes },
         deliverables: { ...list, confirmedAt: at,
           confirmedSha256: marketingDeliverablesHash(list.list) },
         turns: [...st.turns, { from: "client", text: said, at }] }, st);
     },
     /** One click on Approve: the same as typing yes. */
+<<<<<<< HEAD
     approve(client: string, shown?: MarketingShownList) {
       return this.confirm(client, "", true, shown);
+||||||| merged common ancestors
+    approve(client: string) { return this.confirm(client, "", true); },
+=======
+    approve(client: string, who?: { by?: string; seen?: string }) {
+      return this.confirm(client, "", true, who);
+>>>>>>> origin/claude/w-fourth-join
     },
     /** The client changes the list after confirming: the chat opens
      * again, the confirmation and the review are cleared, a signed
@@ -226,11 +278,8 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
           + "confirmed: there is nothing to reopen");
       }
       const why = marketingWords(reason);
-      if (why.length > REASON_HELD) {
-        return marketingRefuse("too-long", `say why in ${REASON_HELD} `
-          + "characters or less; nothing was changed");
-      }
       if (why === "" || !at) return marketingRefuse("empty", "say why");
+<<<<<<< HEAD
       const refused = await notTaken();
       if (refused) return refused;
       const { confirmedAt: _c, review: _r, signedRef: _s, ...rest } = st;
@@ -242,6 +291,23 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
           ...(st.signedRef ? { supersededRef: st.signedRef } : {}) }],
         turns: [...st.turns, { from: "client" as const, at,
           text: `[the client reopened the confirmed intake: ${why}]` }] }, st);
+||||||| merged common ancestors
+      const { confirmedAt: _c, review: _r, signedRef: _s, ...rest } = st;
+      const list = st.deliverables;
+      return advance({ ...rest, status: "open", ready: false,
+        ...(list ? { deliverables: { list: list.list,
+          sha256: list.sha256 } } : {}),
+        reopenings: [...(st.reopenings ?? []), { at, reason: why,
+          ...(st.signedRef ? { supersededRef: st.signedRef } : {}) }],
+        turns: [...st.turns, { from: "client" as const, at,
+          text: `[the client reopened the confirmed intake: ${why}]` }] }, st);
+=======
+      const { review: _r, ...open } = marketingReopenedState(st, why, at,
+        `[the client reopened the confirmed intake: ${why}]`);
+      if (!await marketingYesOnOrder(d.ports.store, st.client, st.order,
+        null)) return marketingRefuse("store-failed", "not reopened");
+      return advance({ ...open, ready: false }, st);
+>>>>>>> origin/claude/w-fourth-join
     },
     /** Signs the intake of a confirmed chat and keeps it as a file. */
     async handOver(ref: string) {
@@ -267,10 +333,16 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
   };
 }
 
+<<<<<<< HEAD
 /** What the caller's page showed: the list's print, or that it shows
  * none. Left out, the list is asked again. */
 export const MARKETING_NO_LIST_SHOWN = { noList: true } as const;
 export type MarketingShownList = string | typeof MARKETING_NO_LIST_SHOWN;
+||||||| merged common ancestors
+=======
+const MARKETING_BRIEF_MOVED = "The brief has changed since this page "
+  + "was opened. Read it again, then say yes.";
+>>>>>>> origin/claude/w-fourth-join
 
 /** A film is far larger than a logo (4wj): it is kept as one. */
 const FILM = /^(mp4|mov|m4v|webm)$/;
@@ -318,8 +390,6 @@ async function keepFile(d: MarketingIntakeChatDeps, client: string,
 
 const PICTURE = /^(png|jpe?g|webp)$/;
 
-/** The contract's ceilings of a reason and of an upload's summary. */
-const REASON_HELD = 500;
 const SUMMARY_HELD = 1000;
 const IN_FILE = " [the rest is in the file]";
 

@@ -1,14 +1,15 @@
 import { readdirSync, readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { rig, uid } from "./kit";
+import { paidOrder, topUpInput } from "./paid-kit";
+
+// the figures here are a frozen table: the real one holds none (5ca)
+vi.mock("../../../../../org/prices.json", () =>
+  import("../../../../engine/tests/marketing/frozen-prices.json"));
 
 export async function paid(more: object = {}) {
   const r = await rig(more);
-  const cardRef = await r.card();
-  const a: any = await r.billing.approvePlan({ session: r.owner,
-    client: r.client, id: uid(1), period: "2026-12-01-31d", cardRef,
-    documents: [{ artifact: "budget-allocation", version: 1 }],
-    standingReleases: [] });
+  const a: any = await r.billing.topUp(topUpInput(r, await r.card()));
   return { r, charge: a.charge };
 }
 const stored = async (r: any, c: any) => ((await r.host.ports.store.get(
@@ -25,7 +26,7 @@ describe("billing: no refund, no credit (LEDGER 4no)", () => {
   it("records a provider's own reversal as a notice, not an act",
     async () => {
       const { r, charge } = await paid();
-      r.host.test.payments.providerReverses(charge.providerRef, "100.00");
+      r.host.test.payments.providerReverses(charge.providerRef, "10.00");
       const payload = JSON.stringify({ id: "evt_rev", kind: "charge.refunded",
         providerRef: charge.providerRef, at: "2026-12-06T09:00:00Z" });
       const a: any = await r.billing.event({ payload,
@@ -35,7 +36,7 @@ describe("billing: no refund, no credit (LEDGER 4no)", () => {
       expect((await stored(r, charge)).state).toBe("succeeded");
       const p: any = await r.meter.position({ client: r.client,
         period: "2026-12-01-31d" });
-      expect(p.position.charged).toBe("1500.00");
+      expect(p.position.charged).toBe("20.00");
     });
 });
 
@@ -102,7 +103,7 @@ describe("billing: provider events", () => {
       const a = await send(r, { ...ev(charge, "evt_9"), amount: "1.00" });
       expect(a).toMatchObject({ ok: false, code: "amount-mismatch" });
       expect(await advice(r)).toContain("amount-mismatch");
-      expect((await stored(r, charge)).amount).toBe("1500.00");
+      expect((await stored(r, charge)).amount).toBe("20.00");
       expect(await send(r, { ...ev(charge, "evt_9") })).toMatchObject(
         { ok: true, applied: false });
     });
@@ -119,7 +120,8 @@ describe("billing: provider events", () => {
 
 describe("billing: renewal", () => {
   it("notices at the stated days, once, and charges nothing", async () => {
-    const { r } = await paid();
+    const r = await rig();
+    await paidOrder(r);
     const ask = () => r.billing.renewal({ client: r.client,
       period: "2026-12-01-31d", daysBefore: 5 });
     expect(await ask()).toMatchObject({ ok: true, sent: false });
@@ -128,11 +130,11 @@ describe("billing: renewal", () => {
     expect(await ask()).toMatchObject({ ok: true, sent: false });
     const n: any = await r.host.ports.notify.list(r.client,
       { kind: "user", userId: "u-owner-1", role: "client-owner" });
-    expect(n.items.filter((x: any) => x.kind === "to-approve"))
+    expect(n.items.filter((x: any) => x.refersTo[0] === "month-ends"))
       .toHaveLength(1);
-    expect(r.host.test.payments.effects()).toBe(1);
+    expect(r.host.test.payments.effects()).toBe(0);
   });
-  it("has no one to tell before a first approval", async () => {
+  it("has no one to tell before a first payment", async () => {
     const r = await rig();
     r.host.test.clock.set("2026-12-30T09:00:00.000Z");
     expect(await r.billing.renewal({ client: r.client, period: "2026-12-01-31d",

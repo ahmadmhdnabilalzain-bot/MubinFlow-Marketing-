@@ -2,7 +2,6 @@
 // configuration file (the argument, or MARKETING_HOST_CONFIG). Nothing
 // here deploys anything.
 import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
 import { parseConfig } from "./config";
 import { hostPayOpenRefusal, hostPayRefusal } from "./pay-start-check";
 import { checkSettings } from "./settings-check";
@@ -32,6 +31,7 @@ if (cmd !== "migrate") console.warn(settings.message);
 const noPay = cmd === "migrate" ? null
   : hostPayRefusal(config, process.env);
 if (noPay) { console.error(noPay); process.exit(2); }
+<<<<<<< HEAD
 // say once, at start, whether the knowledge reranker is on (W-RETRIEVAL)
 let search: { ok: boolean; note: string } | undefined;
 if (cmd !== "migrate") {
@@ -51,6 +51,24 @@ if (cmd !== "migrate") {
   const dark = adsGoingLive(ADS_WIRED_DOORS);
   if (dark) console.warn(dark);
 }
+||||||| merged common ancestors
+// say once, at start, whether the knowledge reranker is on (W-RETRIEVAL)
+let search: { ok: boolean; note: string } | undefined;
+if (cmd !== "migrate") {
+  const { startupCheck } = await import(
+    "../../../tools/lib/rerank-client.mjs");
+  const { denseStartupCheck } = await import(
+    "../../../tools/lib/hybrid.mjs");
+  // the index is at the repository root, not where pnpm runs us
+  const root = fileURLToPath(new URL("../../../", import.meta.url));
+  await startupCheck(); denseStartupCheck({ root });
+  const { searchHealth } = await import(
+    "../../../tools/lib/search-health.mjs");
+  search = searchHealth(root);
+  if (!search.ok) console.warn(`[retrieval] ${search.note}`);
+}
+=======
+>>>>>>> origin/claude/w-fourth-join
 const stop = new AbortController();
 for (const sig of ["SIGINT", "SIGTERM"] as const) {
   process.on(sig, () => stop.abort());
@@ -80,8 +98,7 @@ const { startArabicTools, toolsHold, TOOL_SERVICES } = await import(
   "./outside-tools");
 // nothing is taken before LanguageTool answers
 const arabic = await startArabicTools();
-const built = await buildHost(config, { migrate: false, strictSearch: true,
-  ...(search ? { search } : {}) });
+const built = await buildHost(config, { migrate: false });
 if (!built.ok) { console.error(built.message); process.exit(1); }
 const host = built.host;
 const shut = await hostPayOpenRefusal(host, process.env);

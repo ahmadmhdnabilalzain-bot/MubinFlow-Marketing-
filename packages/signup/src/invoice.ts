@@ -50,8 +50,7 @@ export async function ensureInvoice(i: {
     customer: { name: a?.business ?? o.client,
       ...(a ? { contact: a.email } : {}) },
     lines: o.lines, netFils: o.netFils,
-    grossFils: o.grossFils, creditFils: o.creditFils,
-    ...(o.creditFrom ? { creditFrom: o.creditFrom } : {}),
+    grossFils: o.grossFils,
     currency: "AED",
     title: "Invoice" };
   await i.book.saveInvoice(inv);
@@ -95,13 +94,6 @@ export function invoiceRows(v: Invoice): Row[] {
   // LEDGER 4ru: no VAT line, rate or wording on an invoice
   rows.push({ en: "Total (AED)", ar: row("total-aed"),
     value: fromFils(v.grossFils) });
-  if (v.creditFils > 0) {
-    rows.push({ en: "Credit for the study fee paid (AED)",
-      ar: row("credit-for-the-study-fee-paid"),
-      value: fromFils(v.creditFils) },
-    { en: "Amount due (AED)", ar: row("amount-due-aed"),
-      value: fromFils(v.grossFils - v.creditFils) });
-  }
   // the placeholder flag is a record; it prints no line (LEDGER 4vk)
   return rows;
 }

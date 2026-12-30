@@ -76,8 +76,18 @@ async function attempt(s: ModelSession, model: string, limits: RunLimits,
   const pics = names(g, ls), d = desk(pics);
   const end = await s.run({ system: SYSTEM, model, limits, native: [],
     first: guidePrompt(g, ls, aspect), emit: () => {},
+<<<<<<< HEAD
     signal: AbortSignal.timeout(limits.maxSeconds * 1000),
     tools: TOOLS(pics), dispatch: d.dispatch }).catch(() => undefined);
+||||||| merged common ancestors
+    first: guidePrompt(g, ls, aspect), emit: () => quiet.heard(),
+    signal: ctl.signal, tools: TOOLS(pics), dispatch: d.dispatch })
+    .catch(() => undefined).finally(() => quiet.done());
+=======
+    signal: new AbortController().signal, tools: TOOLS(pics),
+      dispatch: d.dispatch })
+    .catch(() => undefined);
+>>>>>>> origin/claude/w-fourth-join
   const cost = end?.costMicros ?? 0;
   const p = Out.safeParse(d.sent());
   return p.success ? { placements: p.data.placements, cost }

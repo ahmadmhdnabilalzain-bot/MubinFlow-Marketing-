@@ -30,14 +30,35 @@ async function described(watch, file) {
   return got;
 }
 
+<<<<<<< HEAD
 /** The judge's answer, where it gave one. */
 export const peopleSaid = (text) => aloneOf(String(text)) ?? undefined;
 
 async function verdict(ask, model, seen) {
+||||||| merged common ancestors
+async function verdict(ask, model, seen) {
+=======
+async function verdict(ask, model, seen, renderModel) {
+>>>>>>> origin/claude/w-fourth-join
   const r = await ask({ channel: 'people-judge',
+<<<<<<< HEAD
     step: 'judge', model, task: TASK(seen), files: [] });
   const a = peopleSaid(r.text);
   if (!a) throw unread('the judge gave no answer to read');
+||||||| merged common ancestors
+    step: 'judge', model, task: TASK(seen), files: [] });
+  let a;
+  try { a = JSON.parse(/\{[\s\S]*\}/.exec(String(r.text))[0]); } catch {
+    throw unread('the judge gave no answer to read');
+  }
+=======
+    step: 'judge', model, task: TASK(seen), files: [],
+    ...(renderModel ? { renderModels: [renderModel] } : {}) });
+  let a;
+  try { a = JSON.parse(/\{[\s\S]*\}/.exec(String(r.text))[0]); } catch {
+    throw unread('the judge gave no answer to read');
+  }
+>>>>>>> origin/claude/w-fourth-join
   if (typeof a.believed !== 'boolean') throw unread('the judge gave no '
     + 'verdict');
   return a;
@@ -45,10 +66,12 @@ async function verdict(ask, model, seen) {
 
 /** The port: `{ believed, change }` of one shot. `watch(file)` is the
  * video viewer; `ask` the judge seat, on `model`. */
-export const looksRealDoor = ({ watch, ask, model }) => async (file) => {
+export const looksRealDoor = ({ watch, ask, model }) => async (
+  file, _seconds, renderModel) => {
   const got = await judged((f) => described(watch, f), file);
   if (got.youngest === 'nobody') return { believed: true };
-  const a = await judged((s) => verdict(ask, model, s), got.seen);
+  const a = await judged((s) => verdict(ask, model, s, renderModel),
+    got.seen);
   // `change` steers the remake; `words` are what a talk may quote
   const words = a.change || (a.tells ?? [])
     .map((t) => `${t.where}: ${t.tell}`).join('; ');
@@ -59,16 +82,22 @@ export const looksRealDoor = ({ watch, ask, model }) => async (file) => {
   return { believed: a.believed, change: words, words };
 };
 
-/** The real viewer and judge seat of an order. */
-export function filmJudges({ job, dir }) {
-  const seat = meteredAsk(job);
+/** The model a film's shots are made on when a call names none. */
+const FILM_MODEL = 'happy_wan';
+
+/** The real viewer and judge seat of an order; the judge reads the
+ * guide of each film model it judges (`send` replaces the model). */
+export function filmJudges({ job, dir, send }) {
+  const seat = meteredAsk(job, undefined, send);
   return { watch: (file, prompt) => watchPeople(file, { job, dir,
     step: 'social-film-people', role: 'film-editor', use: 'video-notes',
     service: 'social-content' }, prompt),
   async ask(call) {
     const { loopConfig, loopModels } = await import(
       './gen-loop-config.mjs');
-    return seat({ ...call, model: loopModels(loopConfig()).review });
+    return seat({ actions: ['judge:film-shot'],
+      renderModels: [FILM_MODEL], ...call,
+      model: loopModels(loopConfig()).review });
   } };
 }
 
@@ -80,12 +109,22 @@ export async function shotsLookMade(made, d, keep) {
   const ok = [], no = [], why = [];
   for (const [i, s] of made.entries()) {
     if (s.absorbed || d.refusals?.passed(s.file)) continue;
+<<<<<<< HEAD
     const had = d.refusals?.verdictOf(s.file, s.seconds);
     const v = had ?? await d.looksReal(s.file, s.seconds);
     // a no with its reason is on file; a yes is kept by `judged`
     if (!had && !v.believed && v.change) d.refusals?.saw(s.file, s.seconds, v);
     const ruled = await d.talk?.heard({ key: s.talk, verdict: v,
       bytes: fs.readFileSync(s.file), carried: s.carried });
+||||||| merged common ancestors
+    const v = await d.looksReal(s.file, s.seconds);
+    const ruled = await d.talk?.heard({ key: `film ${s.id}`, verdict: v,
+      bytes: fs.readFileSync(s.file) });
+=======
+    const v = await d.looksReal(s.file, s.seconds, s.model);
+    const ruled = await d.talk?.heard({ key: `film ${s.id}`, verdict: v,
+      bytes: fs.readFileSync(s.file) });
+>>>>>>> origin/claude/w-fourth-join
     if (v.believed) { ok.push(s); continue; }
     const also = s.holdsSource && made[i - 1] ? [made[i - 1], s] : [s];
     no.push(...also.map((x) => ({ id: x.id, scene: x.scene, talk: x.talk,

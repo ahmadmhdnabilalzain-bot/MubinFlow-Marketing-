@@ -1,9 +1,14 @@
 // The acts of the intake chat page (LEDGER 4lm), over the ports and
 // an agent: no cookie, no redirect, so a test can run them. The page's
 // action file adds the signed-in person and the answer in the address.
+<<<<<<< HEAD
 import { marketingHeldAlarm, marketingHeldOver }
   from "@payroll/marketing/marketing";
 import { tooLong } from "@payroll/marketing-client-api/limits";
+||||||| merged common ancestors
+import { tooLong } from "@payroll/marketing-client-api/limits";
+=======
+>>>>>>> origin/claude/w-fourth-join
 
 import type { ServiceRecords } from "@payroll/marketing-worker-service";
 import { loadServer } from "./load";
@@ -20,6 +25,8 @@ import {
 
 export type ChatPorts = Pick<MarketingPorts, "store" | "files" | "clock"
   | "site" | "publicFigures">;
+/** Who said yes, and the hash of the brief their page showed. */
+type Yes = { by?: string; seen?: string };
 /** Each act names the client and, for a service's own chat, the
  * service (LEDGER 5di, 4rk): the website's chat when it is absent. */
 type Of = { client: string; service?: string };
@@ -28,10 +35,18 @@ export type ChatAct =
   | ({ kind: "reply"; text: string } & Of)
   | ({ kind: "upload"; text: string;
     files: { name: string; bytes: Uint8Array }[] } & Of)
+<<<<<<< HEAD
   | ({ kind: "confirm"; text: string;
     shown?: MarketingShownList | undefined } & Of)
   /** `shown`: the print of the list the client's page showed. */
   | ({ kind: "approve"; shown?: MarketingShownList | undefined } & Of)
+||||||| merged common ancestors
+  | ({ kind: "confirm"; text: string } & Of)
+  | ({ kind: "approve" } & Of)
+=======
+  | ({ kind: "confirm"; text: string } & Yes & Of)
+  | ({ kind: "approve" } & Yes & Of)
+>>>>>>> origin/claude/w-fourth-join
   | ({ kind: "resume" } & Of)
   | ({ kind: "reopen"; text: string } & Of)
   | ({ kind: "hand-over" } & Of);
@@ -63,6 +78,8 @@ export type ChatPeople = { agent: MarketingIntakeAgent;
   /** The social form record's answers (the content order's chat is
    * gated by its topics only when the host gives this). */
   social?: NonNullable<MarketingIntakeChatDeps["social"]>;
+  /** The order forms the chat fills and files (5dp). */
+  forms?: NonNullable<MarketingIntakeChatDeps["forms"]>;
   /** Keeps a paying client out while no practice round stands. */
   release?: MarketingIntakeChatDeps["release"];
   /** Closes the order's open payment page before an answer is lost. */
@@ -73,6 +90,11 @@ export type ChatPeople = { agent: MarketingIntakeAgent;
   watch?: MarketingIntakeChatDeps["watch"];
   /** The client's one profile (4zq). */
   profile?: MarketingIntakeChatDeps["profile"];
+  /** What the agent's browser reaches: pictures of a look, the Google
+   * listing and a web search (5dq). */
+  pictures?: MarketingIntakeChatDeps["pictures"];
+  listing?: MarketingIntakeChatDeps["listing"];
+  search?: MarketingIntakeChatDeps["search"];
   /** Told what a turn is doing, as it starts. */
   step?: MarketingIntakeChatDeps["step"];
   /** The messages this turn's words are. */
@@ -93,8 +115,16 @@ async function run(chat: ReturnType<typeof marketingIntakeChat>,
       service: chatServiceOf(a) as MarketingIntakeService });
     case "reply": return chat.reply(ref, a.text);
     case "upload": return chat.upload(ref, a.files, a.text);
+<<<<<<< HEAD
     case "confirm": return chat.confirm(ref, a.text, false, a.shown);
     case "approve": return chat.approve(ref, a.shown);
+||||||| merged common ancestors
+    case "confirm": return chat.confirm(ref, a.text);
+    case "approve": return chat.approve(ref);
+=======
+    case "confirm": return chat.confirm(ref, a.text, false, a);
+    case "approve": return chat.approve(ref, a);
+>>>>>>> origin/claude/w-fourth-join
     case "resume": return chat.resume(ref);
     case "reopen": return chat.reopen(ref, a.text);
     default: return chat.handOver(ref);
@@ -104,17 +134,38 @@ async function run(chat: ReturnType<typeof marketingIntakeChat>,
 /** Runs one act of the chat and says how it went. */
 export async function chatAct(ports: ChatPorts, who: ChatPeople,
   a: ChatAct): Promise<ChatSaid> {
+<<<<<<< HEAD
   if ("text" in a && tooLong(a.text, "chat")) {
     return { ok: false, code: "too-long",
       message: "shorten the words and send them again" };
   }
+||||||| merged common ancestors
+  if ("text" in a && tooLong(a.text)) {
+    return { ok: false, code: "too-long",
+      message: "shorten the words and send them again" };
+  }
+=======
+>>>>>>> origin/claude/w-fourth-join
   const r = await run(marketingIntakeChat({ ports, ...who }), a);
   if (!r.ok) return { ok: false, code: r.code, message: r.message };
+<<<<<<< HEAD
   if (a.kind !== "hand-over") return { ok: true };
   const svc = chatServiceOf(a);
   // "started" is written only when the order is on file
   if (svc === "search-optimisation"
     && !await searchStarted(ports, who, a.client)) return { ok: true };
+||||||| merged common ancestors
+  if (a.kind !== "hand-over") return { ok: true };
+  const svc = a.service ?? "website";
+=======
+  if (a.kind === "confirm" || a.kind === "approve") {
+    // the one yes files the brief and hands over at once
+    const chat = marketingIntakeChat({ ports, ...who });
+    const h = await chat.handOver(marketingChatRef(a.client, a.service));
+    if (!h.ok) return { ok: false, code: h.code, message: h.message };
+  } else if (a.kind !== "hand-over") return { ok: true };
+  const svc = a.service ?? "website";
+>>>>>>> origin/claude/w-fourth-join
   const s = await startOf(ports, a.client, svc);
   // the order is on file even where no job is opened to write it on
   const machine = s?.machine

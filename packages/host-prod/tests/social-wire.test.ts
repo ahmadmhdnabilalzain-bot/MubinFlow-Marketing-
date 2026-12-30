@@ -60,10 +60,12 @@ describe("the briefing chat's port over the form record", () => {
       const r = pgRecords((await host(await freshDb())).db, () => "t");
       const port = socialChatPort(r);
       expect(await port.read("c", "o")).toBeUndefined();
-      expect(await port.write("c", "o", { material: [] })).toMatchObject(
-        { ok: false });
+      // no form yet: what the client says is kept until it is filed
+      expect(await port.write("c", "o", { material: [] })).toEqual(
+        { ok: true });
+      expect(await readSocialForm(r, "c", "o")).toBeUndefined();
       await writeSocialForm(r, "c", "o", input());
-      expect(await port.read("c", "o")).toEqual({});
+      expect(await port.read("c", "o")).toEqual({ material: [] });
       const a = { material: ["shop.jpg"], music: "calm" as const,
         voiceover: { voice: "female" as const, language: "Arabic",
           dialect: "Emirati Arabic" }, notes: "Halal only" };

@@ -4,7 +4,7 @@
 // on without it. A business outside our list gets a new sector id;
 // the order is never refused for it. `general` is not a sector.
 import { describe, expect, it } from "vitest";
-import {
+import { yesReviewer,
   BRAND_NONE, BRIEF, CLIENT, GUARD, NEW_FLOOR, READBACK, SECTOR, YES,
   chatRig, scriptedWith,
 } from "./intake-chat-kit";
@@ -21,7 +21,7 @@ async function rigRaw(...steps: Parameters<typeof scriptedWith>[1][]) {
   const r = await t9Rig({});
   const s = scriptedWith(false, ...steps);
   const chat = marketingIntakeChat({ ports: r.ports, agent: s.agent,
-    reviewer: async () => YES });
+    reviewer: yesReviewer });
   return { chat, seen: s.seen };
 }
 

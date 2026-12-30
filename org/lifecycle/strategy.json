@@ -148,10 +148,17 @@
       ],
       "needsFields": ["budget.mediaMonthly"],
       "cadence": "monthly",
+<<<<<<< HEAD
       "holds": "plan",
       "clientApproval": "always",
+||||||| merged common ancestors
+      "clientApproval": "always",
+=======
+      "clientApproval": "none",
+>>>>>>> origin/claude/w-fourth-join
       "release": true,
-      "releasedBy": "client",
+      "releasedBy": "agent",
+      "releaseSeat": "managing-director",
       "feeds": ["performance-report"]
     },
     "roadmap-90d": {

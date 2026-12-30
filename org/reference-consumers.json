@@ -5,9 +5,8 @@
  ],
  "note": [
   "Every entry point that judges or makes a visual piece, with",
-  "what it reaches before it acts. needs: pack (the agent's",
-  "skills/<id>/SKILL.md), guidelines (org/floor-guidelines.json,",
-  "study hash current), evidence (org/visual-evidence.json),",
+  "what it reaches before it acts. needs: evidence",
+  "(org/visual-evidence.json),",
   "pictures (held ones fetched by hash from the references clone),",
   "files (other repository files). `before` names what the call must",
   "come ahead of. tools/reference-consumers.test.mjs holds the list",
@@ -18,9 +17,7 @@
   {
    "path": "tools/social-film-board.mjs",
    "export": "main",
-   "needs": [
-    "pack"
-   ],
+   "needs": [],
    "call": "ensureReferences",
    "before": [
     "writeScript",
@@ -30,10 +27,7 @@
   {
    "path": "tools/floor-gate.mjs",
    "export": "floorVerdict",
-   "needs": [
-    "pack",
-    "guidelines"
-   ],
+   "needs": [],
    "call": "ensureReferences",
    "before": [
     "claudeAsk"
@@ -43,8 +37,6 @@
    "path": "tools/floor-social.mjs",
    "export": "main",
    "needs": [
-    "pack",
-    "guidelines",
     "evidence",
     "pictures"
    ],
@@ -57,8 +49,6 @@
    "path": "tools/floor-all.mjs",
    "export": "main",
    "needs": [
-    "pack",
-    "guidelines",
     "evidence",
     "pictures"
    ],
@@ -70,9 +60,7 @@
   {
    "path": "tools/effects-beat.mjs",
    "export": "main",
-   "needs": [
-    "pack"
-   ],
+   "needs": [],
    "call": "ensureReferences",
    "before": [
     "claudeAsk"
@@ -81,9 +69,7 @@
   {
    "path": "tools/cursors-beat.mjs",
    "export": "main",
-   "needs": [
-    "pack"
-   ],
+   "needs": [],
    "call": "ensureReferences",
    "before": [
     "claudeAsk"
@@ -92,9 +78,7 @@
   {
    "path": "tools/logo-live-run.mjs",
    "export": "main",
-   "needs": [
-    "pack"
-   ],
+   "needs": [],
    "call": "ensureReferences",
    "before": [
     "routeWriter",
@@ -105,7 +89,6 @@
    "path": "tools/media-review.mjs",
    "export": "main",
    "needs": [
-    "pack",
     "pictures",
     "files"
    ],
@@ -117,9 +100,7 @@
   {
    "path": "tools/app-art.mjs",
    "export": "main",
-   "needs": [
-    "pack"
-   ],
+   "needs": [],
    "call": "ensureReferences",
    "before": [
     "nb3Body"
@@ -128,9 +109,7 @@
   {
    "path": "tools/card-art.mjs",
    "export": "main",
-   "needs": [
-    "pack"
-   ],
+   "needs": [],
    "call": "ensureReferences",
    "before": [
     "nb3Body"
@@ -140,7 +119,6 @@
    "path": "tools/concept-bench.mjs",
    "export": "main",
    "needs": [
-    "pack",
     "files"
    ],
    "call": "ensureReferences",
@@ -163,8 +141,6 @@
    "path": "tools/visual-flow.mjs",
    "export": "main",
    "needs": [
-    "pack",
-    "guidelines",
     "evidence"
    ],
    "call": "ensureReferences",
@@ -186,10 +162,7 @@
   {
    "path": "packages/marketing/src/marketing/services/floor-judge.ts",
    "export": "marketingFloorJudge",
-   "needs": [
-    "pack",
-    "guidelines"
-   ],
+   "needs": [],
    "call": "marketingEnsureReferences",
    "before": [
     "captureThree"
@@ -199,8 +172,6 @@
    "path": "packages/marketing/src/marketing/services/floor-all-judge.ts",
    "export": "marketingVisualJudge",
    "needs": [
-    "pack",
-    "guidelines",
     "evidence"
    ],
    "call": "marketingEnsureReferences",
@@ -212,8 +183,6 @@
    "path": "packages/marketing/src/marketing/services/floor-live-judge.ts",
    "export": "marketingLiveJudge",
    "needs": [
-    "pack",
-    "guidelines",
     "evidence"
    ],
    "call": "marketingEnsureReferences",
@@ -224,9 +193,7 @@
   {
    "path": "packages/marketing/src/marketing/services/floor-pair.ts",
    "export": "marketingEffectPairJudge",
-   "needs": [
-    "pack"
-   ],
+   "needs": [],
    "call": "marketingEnsureReferences",
    "before": [
     "ask("
@@ -268,9 +235,7 @@
   {
    "path": "packages/marketing/src/marketing/services/toolhost-make-judge.ts",
    "export": "marketingToolJudge",
-   "needs": [
-    "pack"
-   ],
+   "needs": [],
    "call": "marketingEnsureReferences",
    "before": [
     "attempts.update"
@@ -290,9 +255,7 @@
   {
    "path": "tools/effects-imagery.mjs",
    "export": "main",
-   "needs": [
-    "pack"
-   ],
+   "needs": [],
    "call": "ensureReferences",
    "before": [
     "nb3Body"
@@ -301,9 +264,7 @@
   {
    "path": "tools/effects-imagery-judge.mjs",
    "export": "main",
-   "needs": [
-    "pack"
-   ],
+   "needs": [],
    "call": "ensureReferences",
    "before": [
     "claudeAsk"
@@ -312,9 +273,7 @@
   {
    "path": "tools/mockup-beat.mjs",
    "export": "main",
-   "needs": [
-    "pack"
-   ],
+   "needs": [],
    "call": "ensureReferences",
    "before": [
     "claudeAsk"
@@ -323,9 +282,7 @@
   {
    "path": "tools/templates-beat.mjs",
    "export": "main",
-   "needs": [
-    "pack"
-   ],
+   "needs": [],
    "call": "ensureReferences",
    "before": [
     "claudeAsk"
@@ -334,9 +291,7 @@
   {
    "path": "tools/props-judge.mjs",
    "export": "main",
-   "needs": [
-    "pack"
-   ],
+   "needs": [],
    "call": "ensureReferences",
    "before": [
     "claudeAsk"
@@ -345,9 +300,7 @@
   {
    "path": "tools/scenes-judge.mjs",
    "export": "main",
-   "needs": [
-    "pack"
-   ],
+   "needs": [],
    "call": "ensureReferences",
    "before": [
     "claudeAsk"
@@ -356,9 +309,7 @@
   {
    "path": "tools/logo-beat.mjs",
    "export": "main",
-   "needs": [
-    "pack"
-   ],
+   "needs": [],
    "call": "ensureReferences",
    "before": [
     "claudeAsk"
@@ -367,9 +318,7 @@
   {
    "path": "tools/pack-beat.mjs",
    "export": "main",
-   "needs": [
-    "pack"
-   ],
+   "needs": [],
    "call": "ensureReferences",
    "before": [
     "claudeAsk"
@@ -379,7 +328,6 @@
    "path": "tools/interface-beat.mjs",
    "export": "main",
    "needs": [
-    "pack",
     "pictures"
    ],
    "call": "ensureReferences",
@@ -390,9 +338,7 @@
   {
    "path": "tools/cd-judge.mjs",
    "export": "main",
-   "needs": [
-    "pack"
-   ],
+   "needs": [],
    "call": "ensureReferences",
    "before": [
     "claudeAsk"
@@ -401,9 +347,7 @@
   {
    "path": "tools/shaders-beat.mjs",
    "export": "main",
-   "needs": [
-    "pack"
-   ],
+   "needs": [],
    "call": "ensureReferences",
    "before": [
     "claudeAsk"
@@ -412,9 +356,7 @@
   {
    "path": "tools/template-art.mjs",
    "export": "main",
-   "needs": [
-    "pack"
-   ],
+   "needs": [],
    "call": "ensureReferences",
    "before": [
     "nb3Body"

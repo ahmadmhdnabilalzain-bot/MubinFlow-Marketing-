@@ -46,6 +46,14 @@ async function copyTables(h: ProdHost, client: string) {
   return null;
 }
 
+/** The client's settings as they start: replies not chosen, Arabic
+ * checked. Without the record no work of the client can be read. */
+async function firstSettings(h: ProdHost, client: string) {
+  const w = await h.ports.store.create(client, "settings", { client,
+    replies: null, arabicCheck: true, changedAt: h.time.iso() });
+  return w.ok || w.code === "exists" ? null : `settings: ${w.message}`;
+}
+
 /** Opens a client for the walk. `by` is the person the first switch is
  * put down to: the client's owner, from sign-up's completion. */
 export async function openClient(h: ProdHost, client: string,
@@ -54,12 +62,16 @@ export async function openClient(h: ProdHost, client: string,
   if (!who.success) return marketingRefuse("not-permitted",
     "a signer opens a client");
   const sw = await h.ports.store.get(client, "switch", client);
-  if (sw.ok) { await copyTables(h, client);
-    return marketingOk({ already: true }); }
+  if (sw.ok) {
+    await copyTables(h, client);
+    await firstSettings(h, client);
+    return marketingOk({ already: true });
+  }
   const profile = await h.ports.store.get(client, "profile", client);
   if (!profile.ok) return marketingRefuse("no-profile", "the profile is "
     + "not set up yet: set-up comes before opening");
-  const bad = await copyTables(h, client);
+  const bad = await copyTables(h, client)
+    ?? await firstSettings(h, client);
   if (bad) return marketingRefuse("unavailable", bad);
   const at = h.time.iso();
   const w = await h.ports.store.create(client, "switch", { client,

@@ -15,7 +15,7 @@ async function setup(service: string | undefined = SERVICE) {
   const flow = createFlow({ book: w.book, proof: w.proof.port,
     pay: w.pay.port, supplier, texts: w.texts, now: w.now,
     tiers: storeTiers(w.host.ports.store, w.now),
-    studyFee: async () => null, prices: { [SERVICE]: 100_000 },
+    prices: { [SERVICE]: 100_000 },
     listMissing: storeListMissing(w.host.ports.store) });
   const o = await flow.choose(client, "standard",
     { start: "2027-03-01", days: PERIOD.days }, service);

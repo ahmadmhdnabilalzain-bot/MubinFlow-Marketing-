@@ -1,0 +1,140 @@
+{
+ "orderId": "nakhla-site",
+ "client": "nakhla-site",
+ "job": "agency-only",
+ "scenario": "upgrade",
+ "judgeBy": "owner",
+ "orderVersion": 1,
+ "sector": "software",
+ "sectorWords": "We build booking and stock software in Sharjah.",
+ "languages": [
+  "en",
+  "ar"
+ ],
+ "names": {
+  "en": "Nakhla",
+  "ar": "Nakhla",
+  "arKept": true
+ },
+ "intake": {
+  "kind": "chat",
+  "file": "{dir}/signed-intake.json"
+ },
+ "brand": {
+  "kind": "existing",
+  "confirmedByClient": true,
+  "logo": {
+   "file": "nakhla-logo.svg",
+   "from": "client-upload"
+  },
+  "colours": [
+   {
+    "hex": "12302A",
+    "from": "client-upload"
+   },
+   {
+    "hex": "F3EEE2",
+    "from": "client-upload"
+   },
+   {
+    "hex": "C58B3C",
+    "from": "client-upload"
+   }
+  ],
+  "fonts": [],
+  "tone": [
+   {
+    "note": "Plain and warm, never loud.",
+    "from": "client-upload"
+   }
+  ]
+ },
+ "signed": [
+  "assessment-website",
+  "client-brief"
+ ],
+ "records": [
+  {
+   "artifact": "assessment-website",
+   "role": "web-developer",
+   "kind": "make",
+   "done": true,
+   "round": 1,
+   "files": [
+    "{dir}/docs/assessment-website.json"
+   ]
+  },
+  {
+   "artifact": "client-brief",
+   "role": "client-onboarding",
+   "kind": "make",
+   "done": true,
+   "round": 1,
+   "files": [
+    "{dir}/docs/client-brief.json"
+   ]
+  }
+ ],
+ "approvals": [],
+ "awaiting": [],
+ "amendments": [],
+ "payments": [],
+ "businessRead": {
+  "file": "{dir}/docs/business-read.md",
+  "version": 1,
+  "briefVersion": 1,
+  "amendmentsSeen": 0,
+  "writtenBy": "marketing-strategist",
+  "signedBy": "account-manager"
+ },
+ "productFeatures": {
+  "file": "{dir}/docs/product-features.json"
+ },
+ "profile": {
+  "file": "{dir}/client-profile.json",
+  "client": "nakhla-site"
+ },
+ "sectorPatterns": {
+  "names": [
+   "suite-first",
+   "proof-wall"
+  ]
+ },
+ "freshEyes": {
+  "sector": [
+   "software",
+   "technology"
+  ],
+  "offer": [
+   "system",
+   "software",
+   "platform"
+  ]
+ },
+ "screenAssets": [
+  {
+   "id": "stock-home",
+   "product": "Nakhla - Stock",
+   "demo": true,
+   "file": "{root}/tools/fixtures/made-order/screens/stock-home.png"
+  },
+  {
+   "id": "stock-list",
+   "product": "Nakhla - Stock",
+   "demo": true,
+   "file": "{root}/tools/fixtures/made-order/screens/stock-list.png"
+  },
+  {
+   "id": "bookings-day",
+   "product": "Nakhla - Bookings",
+   "demo": true,
+   "file": "{root}/tools/fixtures/made-order/screens/bookings-day.png"
+  },
+  {
+   "id": "bookings-form",
+   "product": "Nakhla - Bookings",
+   "demo": true,
+   "file": "{root}/tools/fixtures/made-order/screens/bookings-form.png"
+  }
+ ]
+}

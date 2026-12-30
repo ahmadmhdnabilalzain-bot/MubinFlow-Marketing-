@@ -19,6 +19,7 @@ import { Button } from "../../../components/ui/button";
 import { Card } from "../../../components/ui/card";
 import { saveChoices } from "../actions";
 import { setupOf } from "../../../server/data/mine-setup";
+import { afterPayment } from "../../../server/paid-connect";
 import { requireClientPerson } from "../../../server/seat";
 import { cn } from "../../../lib/cn";
 import { pageTitle } from "../../../lib/page-title";
@@ -82,6 +83,8 @@ export default async function Setup({ searchParams }: {
       <h2 className="text-lg font-semibold">{t(`step.${step}`)}</h2>
       <p className="mb-4 mt-1 text-sm text-ink-2">{t(`stepLead.${step}`)}</p>
       <Notice q={q} />
+      {q.w === "pay" ? <p role="status" className="mb-3 text-sm">
+        {afterPayment(lang)}</p> : null}
       {await body({ v })}
     </Card>
     <Card className="mt-5" data-testid="setup-choices">

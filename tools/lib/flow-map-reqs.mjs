@@ -121,10 +121,10 @@ export const REQS = {
       `${MK}council-distinct.ts`, 'readPairs', `${MT}council.test.ts`),
     says: 'the judge of distinctness' }] },
     { id: 'council-knowledge', ledger: '4lp', text: 'every member ' +
-      'carries the shared website pack and the core do\'s and don\'ts',
-    probes: [{ pack: 'website-guide', test: 'tools/flow-map.test.mjs' },
-      fn('packages/runner/src/council-core.ts', 'marketingReadCouncilCore',
-        'packages/runner/tests/council-core.test.ts')] },
+      'carries the core do\'s and don\'ts',
+    probes: [fn('packages/runner/src/council-core.ts',
+      'marketingReadCouncilCore',
+      'packages/runner/tests/council-core.test.ts')] },
   ],
   concepts: [
     { id: 'concepts-five', ledger: '4lm 4', text: 'five distinct ' +

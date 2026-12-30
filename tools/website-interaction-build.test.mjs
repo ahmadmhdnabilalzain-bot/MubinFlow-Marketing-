@@ -87,7 +87,7 @@ test('R8: the writer answers the opening and the director confirms before '
   });
   await makersFor({ live: true, read, premake: openGate(), ask, wordmark,
     loop: config(false), jobsRoot: dir, interaction: async () => planned,
-    lookFor: async () => ({ note: '', costUsd: 0 }),
+    momentsFor: async () => ({ note: '', costUsd: 0 }),
     image: async () => ({ png: Buffer.from([0x89, 0x50, 0x4e, 0x47]),
       costUsd: 0 }) })['website-design']({ ...ctx }).catch(() => {});
   const [talk] = JSON.parse(fs.readFileSync(path.join(dir, 'docs',

@@ -15,7 +15,7 @@ import type {
   MarketingPreflightRefusal,
 } from "./preflight-common";
 
-const EM = "skills/compliance/electronic-marketing.md";
+const EM = "house rule: electronic marketing";
 const TDRA = "S35 TDRA FAQs (SMS window)";
 const CALLS = "Cabinet Resolution 56 of 2024, art 5(3)";
 const Channel = z.enum(["email", "sms", "whatsapp", "push", "call",

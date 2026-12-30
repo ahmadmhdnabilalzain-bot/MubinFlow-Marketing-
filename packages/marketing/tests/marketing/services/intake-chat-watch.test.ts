@@ -9,7 +9,7 @@ import {
 import { t9Rig } from "./t9-kit";
 import {
   BRAND_NONE, BRIEF, CLIENT, GUARD, LIKES, NEW_FLOOR, READBACK, scripted,
-  scriptedWith, verdicts, YES,
+  scriptedWith, verdicts, YES, opening, STORY,
 } from "./intake-chat-kit";
 
 const OK: MarketingWatchVerdict = { ok: true, lost: false, reason: "",
@@ -29,7 +29,8 @@ async function rig(...seq: (MarketingWatchVerdict | Error)[]) {
   const read: string[] = [];
   const again: boolean[] = [];
   const told: MarketingWatchNotice[] = [];
-  const chat = marketingIntakeChat({ ports: r.ports, agent: s.agent,
+  const chat = marketingIntakeChat({ ports: r.ports,
+    agent: opening(s.agent),
     reviewer: verdicts(YES).reviewer,
     watch: { read: async (i) => {
       read.push(i.reply);
@@ -79,14 +80,27 @@ describe("the watch on a live conversation", () => {
       reason: BAD.reason });
   });
 
+<<<<<<< HEAD
   it("keeps a long reason whole, on record and in its talk", async () => {
+||||||| merged common ancestors
+  it("keeps a long reason whole, and its talk told as cut", async () => {
+=======
+  it("keeps a long reason whole, in the chat and in its talk", async () => {
+>>>>>>> origin/claude/w-fourth-join
     const reason = "it asks again ".repeat(100).trim();
     const g = await rig(OK, { ...BAD, reason });
     await g.chat.reply(CLIENT, "We fit kitchens.");
     expect((await state(g.chat)).safeRoad?.reason).toBe(reason);
     const l = await g.ports.store.list(CLIENT, "consult");
     if (!l.ok) throw new Error(l.message);
+<<<<<<< HEAD
     expect(l.records[0]!.record.question).toBe(reason);
+||||||| merged common ancestors
+    expect(l.records[0]!.record.question).toMatch(/ \[cut\]$/);
+    expect(l.records[0]!.record.question).toHaveLength(400);
+=======
+    expect(l.records[0]!.record.question).toContain(reason);
+>>>>>>> origin/claude/w-fourth-join
   });
 
   it("takes the safe road at once when the client is lost", async () => {
@@ -126,18 +140,19 @@ describe("the watch on a live conversation", () => {
       () => ({ say: `Done? ${READBACK}`, ready: true, floor: NEW_FLOOR,
         brief: BRIEF, brandSource: BRAND_NONE, ...GUARD }));
     const order: string[] = [];
-    const chat = marketingIntakeChat({ ports: r.ports, agent: s.agent,
-      reviewer: async () => {
+    const chat = marketingIntakeChat({ ports: r.ports,
+    agent: opening(s.agent),
+      reviewer: async (i) => {
         await new Promise((done) => setTimeout(done, 20));
         order.push("review done");
-        return YES;
+        return verdicts(YES).reviewer(i);
       },
       watch: { read: async (i) => {
         if (i.ready) order.push("watch asked");
         return OK;
       }, notify: async () => {} } });
     await chat.start({ client: CLIENT, order: "o1", service: "website" });
-    await chat.reply(CLIENT, `Here is everything. ${LIKES}`);
+    await chat.reply(CLIENT, `Here is everything. ${LIKES} ${STORY}`);
     expect((await state(chat)).ready).toBe(true);
     expect(order).toEqual(["watch asked", "review done"]);
   });

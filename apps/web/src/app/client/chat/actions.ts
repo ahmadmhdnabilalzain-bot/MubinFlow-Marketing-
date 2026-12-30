@@ -42,19 +42,35 @@ export async function startChat(f: FormData) {
   back(r.ok ? { ok: true } : { ok: false, code: r.code }, f);
 }
 
+const yes = (seat: { signer: { userId: string } }, f: FormData) => ({
+  by: seat.signer.userId,
+  ...(text(f, "seen") ? { seen: text(f, "seen") } : {}) });
+
 /** The client types the confirming word on the deliverable list. */
 export async function confirmChat(f: FormData) {
   const seat = await requireClientPerson();
   back(await runChat({ kind: "confirm", client: seat.client,
+<<<<<<< HEAD
     text: text(f, "text"), shown: text(f, "list") || undefined,
     ...svc(f) }), f);
+||||||| merged common ancestors
+    text: text(f, "text"), ...svc(f) }), f);
+=======
+    text: text(f, "text"), ...yes(seat, f), ...svc(f) }), f);
+>>>>>>> origin/claude/w-fourth-join
 }
 
 /** One click: the client approves the list above. */
 export async function approveChat(f: FormData) {
   const seat = await requireClientPerson();
   back(await runChat({ kind: "approve", client: seat.client,
+<<<<<<< HEAD
     shown: text(f, "list") || undefined, ...svc(f) }), f);
+||||||| merged common ancestors
+    ...svc(f) }), f);
+=======
+    ...yes(seat, f), ...svc(f) }), f);
+>>>>>>> origin/claude/w-fourth-join
 }
 
 export async function handOverChat(f: FormData) {
@@ -67,8 +83,15 @@ export async function handOverChat(f: FormData) {
 export async function sendThread(f: FormData) {
   const seat = await requireClientPerson();
   const said = text(f, "chat");
+<<<<<<< HEAD
   const chat = said === "adjust" || said === "facts"
     || said === "readback" || said === "order" ? said : "intake";
+||||||| merged common ancestors
+  const chat = said === "adjust" || said === "facts"
+    || said === "readback" ? said : "intake";
+=======
+  const chat = said === "adjust" || said === "facts" ? said : "intake";
+>>>>>>> origin/claude/w-fourth-join
   const job = text(f, "job");
   const r = await threadSay(seat, seat.client, { chat,
     ...(job ? { job } : {}) }, text(f, "text"),

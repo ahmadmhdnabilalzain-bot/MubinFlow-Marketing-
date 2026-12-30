@@ -16,7 +16,7 @@ vi.mock("../src/server/data/common", () => ({
   seatFor: async () => ({ ok: true }) }));
 vi.mock("../src/server/logo-view", () => ({ logoDo: vi.fn(),
   orderAskingFact: async () => null,
-  orderAwaitingBrief: async () => null }));
+}));
 vi.mock("../src/server/data/mine-questions", () => ({
   questionsOf: async () => ({ ok: true, value: { groups: [{ questions: [
     { field: "f1", ask: "What do you sell?", answer: "" }] }] } }) }));
@@ -41,14 +41,10 @@ const answer = async (text: string) => {
 
 describe("an answer filed in the client's profile", () => {
   const LINE = "What do you sell?: ";
-  it("keeps an answer whole, up to the line's ceiling", async () => {
-    const text = "b".repeat(4000 - LINE.length);
+  it("keeps an answer of ninety thousand characters whole", async () => {
+    const text = "b".repeat(90_000);
     expect(await answer(text))
       .toEqual({ code: "ok", saved: 1, filed: LINE + text });
-  });
-  it("refuses a longer answer and keeps nothing of it", async () => {
-    expect(await answer("b".repeat(4001 - LINE.length)))
-      .toEqual({ code: "too-long", saved: 0, filed: undefined });
   });
 });
 

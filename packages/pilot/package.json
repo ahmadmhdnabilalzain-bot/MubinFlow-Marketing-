@@ -24,6 +24,7 @@
     "@payroll/marketing-intake-reader": "workspace:*",
     "@payroll/marketing-media-studio": "workspace:*",
     "@payroll/marketing-public-provider": "workspace:*",
+    "@payroll/marketing-signup": "workspace:*",
     "@payroll/marketing-runner": "workspace:*",
     "@payroll/marketing-site-look": "workspace:*",
     "@payroll/marketing-viewer-frames": "workspace:*",

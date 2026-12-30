@@ -1,8 +1,7 @@
 // What a gate, judge or maker must reach before it acts (LEDGER 4ny,
-// 4nx): the knowledge pack of its agent, the floor guidelines (with a
-// study hash that is current), the visual evidence file and the
-// pictures, which are fetched by hash from the references clone when
-// they are not on this machine. Any gap throws "references missing:",
+// 4nx): the visual evidence file and the pictures, which are fetched by
+// hash from the references clone when they are not on this machine. Any
+// gap throws "references missing:",
 // naming each one. Nothing is skipped and no smaller set is used. The
 // twin of this is tools/lib/ensure-references.mjs.
 import { createHash } from "node:crypto";
@@ -12,13 +11,8 @@ import {
 } from "node:fs";
 import path from "node:path";
 import { repoRoot } from "../memory/repo-root";
-import { marketingLoadFloorGuidelines } from "./floor-guide-write";
 
 export type MarketingReferenceNeeds = {
-  /** Agent or shared pack ids: skills/<id>/SKILL.md must exist. */
-  pack?: readonly string[];
-  /** The written floor guidelines, current with the study. */
-  guidelines?: boolean;
   /** org/visual-evidence.json (or MF_VISUAL_EVIDENCE) must read. */
   evidence?: boolean;
   /** Repository paths of pictures; held ones are fetched by hash. */
@@ -83,20 +77,6 @@ function onePicture(p: string, root: string, refs: string,
   return null;
 }
 
-function packGaps(ids: readonly string[], root: string): string[] {
-  return ids.flatMap((id) => {
-    const f = path.join(root, "skills", id, "SKILL.md");
-    return existsSync(f) && statSync(f).size > 0 ? []
-      : [`pack ${id}: skills/${id}/SKILL.md is missing or empty`];
-  });
-}
-
-function guidelineGaps(root: string): string[] {
-  try { marketingLoadFloorGuidelines(root); return []; } catch (e) {
-    return [`guidelines: ${(e as Error).message}`];
-  }
-}
-
 function evidenceGaps(root: string,
   env: Record<string, string | undefined>): string[] {
   const f = env.MF_VISUAL_EVIDENCE
@@ -106,17 +86,15 @@ function evidenceGaps(root: string,
   }
 }
 
-/** Pulls any missing held picture, checks hashes, packs, guidelines and
- * evidence. Throws `references missing: ...` naming every gap. Returns
- * the paths fetched. */
+/** Pulls any missing held picture, checks hashes and evidence.
+ * Throws `references missing: ...` naming every gap. Returns the paths
+ * fetched. */
 export function marketingEnsureReferences(needs: MarketingReferenceNeeds,
   o: MarketingReferenceOptions = {}): string[] {
   const root = o.root ?? repoRoot();
   const env = o.env ?? process.env;
   const refs = env.MF_REFERENCES_DIR || DEFAULT_REFS;
-  const gaps = [...packGaps(needs.pack ?? [], root),
-    ...(needs.guidelines ? guidelineGaps(root) : []),
-    ...(needs.evidence ? evidenceGaps(root, env) : []),
+  const gaps = [...(needs.evidence ? evidenceGaps(root, env) : []),
     ...(needs.files ?? []).filter((f) => !existsSync(path.resolve(root, f))
       || statSync(path.resolve(root, f)).size === 0)
       .map((f) => `file ${f}: missing or empty`)];

@@ -82,13 +82,11 @@ describe("a month is taken in full in advance", () => {
         expect(o.order.period).toEqual(
           { start: "2026-12-20", end: "2027-01-19", days: 31 });
         expect(o.order.state).toBe("awaiting-payment");
-        expect(o.order.creditFils).toBe(0);
         if (service === "organic-social") await pick(w, o.order, 1);
         w.brief.confirmed = true;
         await payByEvent(w, client, o.order.id);
         const kept = await w.book.order(client, o.order.id);
         expect(kept?.state).toBe("paid");
-        expect(kept?.creditFils).toBe(0);
       });
   }
 });
@@ -112,7 +110,6 @@ describe("a renewal opens a new order (4no)", () => {
       expect(again.order.id).not.toBe(first.order.id);
       expect(keyOf(again.order)).toBe("2027-01-20-31d");
       expect(again.order.state).toBe("awaiting-payment");
-      expect(again.order.creditFils).toBe(0);
       // the renewal takes the package of the first month (4vf)
       expect(again.order.package).toBe(2);
       const left = (await w.book.order(client, first.order.id))!;

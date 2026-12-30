@@ -93,11 +93,51 @@ async function park(store: MarketingStore, task: MarketingTask):
     + "answer comes; end your run";
 }
 
+<<<<<<< HEAD
 /** The talks not confirmed that hold this job or order, as a sentence
  * that refuses delivery, or null: the doors' own rule (talk-door).
  * Without a job number, `of` names the order; with neither, every talk
  * of the client is asked about. A job that cannot be read is held by
  * every talk that names no job. */
+||||||| merged common ancestors
+/** Whether a talk holds the delivery of job `job`, which is order
+ * `order` (null: the job could not be read, so nothing is let by). */
+function holds(c: MarketingTalk & { order?: string | undefined },
+  job: string | undefined, order: string | null | undefined) {
+  // no job yet: a named order is let by another job's or order's talk;
+  // asked of the whole client, every talk counts
+  if (job === undefined) {
+    return !order || (c.jobNumber === undefined
+      && (c.order === undefined || c.order === order));
+  }
+  if (c.jobNumber !== undefined) return c.jobNumber === job;
+  return c.order === undefined || order === null || c.order === order;
+}
+
+/** The talks not confirmed that hold this order, as a sentence that
+ * refuses delivery, or null. A talk that tells no order holds every
+ * one. Without a job number, `of` names the order. */
+=======
+/** Whether a talk holds the delivery of job `job`, which is order
+ * `order` (null: the job could not be read, so nothing is let by). */
+function holds(c: MarketingTalk & { order?: string | undefined;
+  housekeeping?: true | undefined }, job: string | undefined,
+order: string | null | undefined) {
+  if (c.housekeeping) return false;
+  // no job yet: a named order is let by another job's or order's talk;
+  // asked of the whole client, every talk counts
+  if (job === undefined) {
+    return !order || (c.jobNumber === undefined
+      && (c.order === undefined || c.order === order));
+  }
+  if (c.jobNumber !== undefined) return c.jobNumber === job;
+  return c.order === undefined || order === null || c.order === order;
+}
+
+/** The talks not confirmed that hold this order, as a sentence that
+ * refuses delivery, or null. A talk that tells no order holds every
+ * one. Without a job number, `of` names the order. */
+>>>>>>> origin/claude/w-fourth-join
 export async function marketingTalkHold(ops: MarketingStoreOps,
   client: string, job?: string, of?: string): Promise<string | null> {
   const got = job === undefined ? undefined

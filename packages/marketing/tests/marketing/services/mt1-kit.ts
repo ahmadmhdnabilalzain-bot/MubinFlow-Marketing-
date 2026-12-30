@@ -18,7 +18,9 @@ export const ACTIONS = [
     due: "2026-12-12" },
 ];
 
-export type Play = { silentClose?: boolean; withhold?: boolean };
+/** `rounds`: how many the scripted chair opens before it closes. */
+export type Play = { silentClose?: boolean; withhold?: boolean;
+  rounds?: number };
 
 /** A move of a talk, as the script makes it: the task says which. */
 function talkMove(t: MarketingTask, o: Play):
@@ -31,6 +33,9 @@ function talkMove(t: MarketingTask, o: Play):
     : { tool: "consult_answer", input: { client: CLIENT, consult: id,
       answer: "Done as agreed." } };
 }
+
+/** The close tasks each scripted chair has answered. */
+const closes = new WeakMap<Play, Set<string>>();
 
 /** What each meeting task says, by step; the rest says nothing. */
 export function speak(t: MarketingTask, o: Play = {}):
@@ -51,19 +56,26 @@ export function speak(t: MarketingTask, o: Play = {}):
     return { usage, actualCost: 100, calls: move ? [move] : [] };
   }
   if (t.step === "meeting-close" && o.silentClose !== true) {
+    const seen = closes.get(o)?.add(t.id) ?? new Set([t.id]);
+    closes.set(o, seen);
+    const more = seen.size < (o.rounds ?? 2);
     return { usage, actualCost: 100, calls: [
       { tool: "meeting_read", input: { client: c, meeting } },
-      { tool: "meeting_close", input: { client: c, meeting,
-        decisions: ["Go with the second route"], actions: ACTIONS } }] };
+      { tool: "meeting_close", input: { client: c, meeting, ...(more
+        ? { decisions: [], actions: [], again: "The date is not set." }
+        : { decisions: ["Go with the second route"],
+          actions: ACTIONS }) } }] };
   }
   return { usage, actualCost: 100, calls: [] };
 }
 
 /** A rig whose meeting tasks speak, and whose walk takes meetings only. */
-export const meetingRig = (maxRuns?: number, o: Play = {}) =>
-  m2aRig({ script: (t) => speak(t, o),
+export const meetingRig = (maxRuns?: number, o: Play = {}) => {
+  const play = { ...o };
+  return m2aRig({ script: (t) => speak(t, play),
     orchestrator: { only: ["meeting-notes", "consult"],
       ...(maxRuns === undefined ? {} : { maxRuns }) } });
+};
 
 /** The chair calls an ideas session of three; the call's answer. */
 export async function callIdeas(r: Rig, o: Record<string, unknown> = {}) {
@@ -71,8 +83,7 @@ export async function callIdeas(r: Rig, o: Record<string, unknown> = {}) {
     "creative-brief");
   const a = ask(await host.call("meeting_call", { client: CLIENT,
     kind: "ideas", attendees: ["copywriter", "graphic-designer",
-      "social-media-manager"], agenda: "Ideas for the Eid launch",
-    rounds: 2, ...o }));
+      "social-media-manager"], agenda: "Ideas for the Eid launch", ...o }));
   return { a, id: a.ok ? String(a.output.meeting) : "" };
 }
 

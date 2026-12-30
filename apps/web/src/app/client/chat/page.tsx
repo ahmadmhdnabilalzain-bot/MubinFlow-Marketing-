@@ -35,8 +35,6 @@ import { LiveTalk } from "../../../components/client/live-talk";
 import { TalkFiles } from "../../../components/client/talk-files";
 import { TALK_WORDS } from "../../../lib/talk-words";
 import { desk, placed } from "../../../server/chat-desk-host";
-import { WordGuard }
-  from "../../../components/client/word-guard";
 
 export const generateMetadata = pageTitle("clientChat");
 
@@ -78,9 +76,15 @@ export default async function Messages({ searchParams }: {
   meta: (name: string, size: string) => t("downloadMeta", { name, size }),
   job: (job: string) => t("job", { job }) };
   const intake = th?.intake;
+<<<<<<< HEAD
   // the list the client reads: a yes counts for this one alone
   const listField = <input type="hidden" name="list"
     value={intake?.list ?? ""} />;
+||||||| merged common ancestors
+=======
+  const seenField = <input type="hidden" name="seen"
+    value={intake?.brief?.hash ?? ""} />;
+>>>>>>> origin/claude/w-fourth-join
   const [order, pid] = (q["piece"] ?? "").split("/");
   const shown = order && pid ? await pieceOf(seat, seat.client, order,
     pid) : null;
@@ -147,12 +151,25 @@ export default async function Messages({ searchParams }: {
       </Card> : null}
       {teamQ ? <Card className="grid gap-3 p-3" data-testid="question">
         <p lang="en" dir="auto" className="font-medium">
+<<<<<<< HEAD
           {teamQ.brief ? appLine("app-logo", "brief-title", lang)
             : appLine("app-client-chat", "team-question", lang)}</p>
         {asks ? <p dir="auto" lang={ARABIC.test(asks) ? "ar" : "en"}
           className="whitespace-pre-line">{asks}</p> : null}
         {teamQ.brief ? <p lang="en" dir="auto" className="app-t-small">
           {appLine("app-logo", "brief-yes", lang)}</p> : null}
+||||||| merged common ancestors
+          {teamQ.brief ? appLine("app-logo", "brief-title", lang)
+            : appLine("app-client-chat", "team-question", lang)}</p>
+        {teamQ.ask ? <p dir="auto" lang={ARABIC.test(teamQ.ask) ? "ar"
+          : "en"} className="whitespace-pre-line">{teamQ.ask}</p> : null}
+        {teamQ.brief ? <p lang="en" dir="auto" className="app-t-small">
+          {appLine("app-logo", "brief-yes", lang)}</p> : null}
+=======
+          {appLine("app-client-chat", "team-question", lang)}</p>
+        {teamQ.ask ? <p dir="auto" lang={ARABIC.test(teamQ.ask) ? "ar"
+          : "en"} className="whitespace-pre-line">{teamQ.ask}</p> : null}
+>>>>>>> origin/claude/w-fourth-join
         {q.e === "new-order" ? <p role="alert" data-testid="new-order"
           lang="en" dir="auto" className="text-app-bad">
           {appLine("app-client-chat", "new-order", lang)}{" "}
@@ -162,10 +179,20 @@ export default async function Messages({ searchParams }: {
         <form action={sendThread} className="grid gap-2">{svcField}
           <input type="hidden" name="chat" value="facts" />
           <input type="hidden" name="job" value={teamQ.job} />
+<<<<<<< HEAD
           <WordGuard kind="chat">
             <Textarea name="text" dir="auto" required
               aria-label={t("say")} placeholder={t("say")} />
           </WordGuard>
+||||||| merged common ancestors
+          <WordGuard>
+            <Textarea name="text" dir="auto" required
+              aria-label={t("say")} placeholder={t("say")} />
+          </WordGuard>
+=======
+          <Textarea name="text" dir="auto" required
+            aria-label={t("say")} placeholder={t("say")} />
+>>>>>>> origin/claude/w-fourth-join
           <Button type="submit">{t("sendIntake")}</Button>
         </form></Card> : null}
       {intake && talk !== sid ? <LiveTalk talk={sid} first={live}
@@ -177,6 +204,7 @@ export default async function Messages({ searchParams }: {
             : t("sendAdjust", { job: th.reply.job })} />
           : <form action={sendThread} className="grid gap-2">{svcField}
             <input type="hidden" name="chat" value={th.reply.chat} />
+<<<<<<< HEAD
             {th.reply.chat === "order" && th.reply.jobs.length > 1
               ? <select name="job" data-testid="which-order"
                 className="app-focus min-h-11 rounded-md border">
@@ -188,15 +216,19 @@ export default async function Messages({ searchParams }: {
               <Textarea name="text" dir="auto" required
                 aria-label={t("say")} placeholder={t("say")} />
             </WordGuard>
+||||||| merged common ancestors
+            <input type="hidden" name="job" value={th.reply.job ?? ""} />
+            <WordGuard>
+              <Textarea name="text" dir="auto" required
+                aria-label={t("say")} placeholder={t("say")} />
+            </WordGuard>
+=======
+            <input type="hidden" name="job" value={th.reply.job ?? ""} />
+            <Textarea name="text" dir="auto" required
+              aria-label={t("say")} placeholder={t("say")} />
+>>>>>>> origin/claude/w-fourth-join
             <Button type="submit">{t("sendIntake")}</Button>
           </form>}
-        {th.reply.chat === "readback" ? <form action={sendThread}>
-          {svcField}
-          <input type="hidden" name="chat" value="readback" />
-          <input type="hidden" name="job" value={th.reply.job} />
-          <input type="hidden" name="text" value="Confirmed" />
-          <Button type="submit">{t("confirmPage")}</Button>
-        </form> : null}
         {th.reply.chat === "intake" ? <details
           className="border-t border-app-line pt-3">
           <summary className={"flex min-h-11 cursor-pointer items-center "
@@ -214,11 +246,26 @@ export default async function Messages({ searchParams }: {
       {scene?.ok && sceneJob ? <JobScene job={sceneJob}
         card={{ ...scene.value, turns: sceneTurns }} lang={lang}
         live={sceneLive} /> : null}
+<<<<<<< HEAD
       {intake?.status === "open" && intake.ready ? <>
         <form action={approveChat}>{svcField}{listField}<Button type="submit"
+||||||| merged common ancestors
+      {intake?.status === "open" && intake.ready ? <>
+        <form action={approveChat}>{svcField}<Button type="submit"
+=======
+      {intake?.brief ? <>
+        <p className="app-t-small whitespace-pre-line" dir="auto"
+          data-testid="brief-shown">{intake.brief.text}</p>
+        <form action={approveChat}>{svcField}{seenField}<Button type="submit"
+>>>>>>> origin/claude/w-fourth-join
           data-testid="approve">{c("approve")}</Button></form>
         <form action={confirmChat} className="grid gap-2">{svcField}
+<<<<<<< HEAD
           {listField}
+||||||| merged common ancestors
+=======
+          {seenField}
+>>>>>>> origin/claude/w-fourth-join
           <p className="app-t-small" data-testid="rounds-included">
             {MARKETING_ROUNDS_TEXT.included[lang]}</p>
           <Input name="text" dir="auto" maxLength={40} required

@@ -7,7 +7,6 @@ const h = vi.hoisted(() => ({ kept: [] as string[] }));
 vi.mock("../src/server/data/common", () => ({
   seatFor: async () => ({ ok: true }) }));
 vi.mock("../src/server/logo-view", () => ({
-  orderAwaitingBrief: async () => null,
   orderAskingFact: async () => "order-1",
   logoDo: async (_s: unknown, _c: string, _j: string,
     a: { text: string }) => { h.kept.push(a.text); return "ok"; } }));

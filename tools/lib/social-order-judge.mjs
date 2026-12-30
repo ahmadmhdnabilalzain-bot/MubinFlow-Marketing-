@@ -19,9 +19,21 @@ import { languagesOf, strayArabic } from './social-languages.mjs';
 import { layoutReasons, leftToDesigner } from './social-layout-seam.mjs';
 import { DESIGNED } from './social-order-kept.mjs';
 import { withPiece } from './action-steps.mjs';
+<<<<<<< HEAD
 import { inRuleStep } from './rule-binding.mjs';
 import { isFilm } from './social-film.mjs';
 import { LATER, settle, talkProblems, unsettled } from './talks.mjs';
+||||||| merged common ancestors
+import { inRuleStep } from './rule-binding.mjs';
+import { isFilm } from './social-film.mjs';
+import { settle, talkProblems } from './talks.mjs';
+import { readAnswer } from './gen-loop-answer.mjs';
+import { LoopRefusal } from './gen-loop-config.mjs';
+=======
+import { settle, talkProblems } from './talks.mjs';
+import { readAnswer } from './gen-loop-answer.mjs';
+import { LoopRefusal } from './gen-loop-config.mjs';
+>>>>>>> origin/claude/w-fourth-join
 import { bossTalk, nextTalkId } from './talk-seat.mjs';
 import { askUntil } from './talk-ruling.mjs';
 import { realWork } from './talk-maker.mjs';
@@ -229,8 +241,6 @@ export function judgingDoors(k) {
       throw new Error(talkProblems([done]).join('; '));
     }
   };
-  // the designer and the readers of a post read one rule prefix (4vc)
-  const designed = (c, o, w0, ...rest) => inRuleStep(
-    isFilm(w0) ? 'film' : 'social-design', () => design(c, o, w0, ...rest));
-  return { look, coldLook, reading, buyerLook, seenBy, designed };
+  return { look, coldLook, reading, buyerLook, seenBy,
+    designed: design };
 }

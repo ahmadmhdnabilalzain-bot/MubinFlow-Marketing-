@@ -5,7 +5,8 @@
 // declaration always wins (the door asks here only without one).
 import fs from "node:fs";
 import path from "node:path";
-import { actionContext, documentActions, judging, ROOT, withActions }
+import { actionContext, documentActions, isDocument, judging, ROOT,
+  withActions }
   from "./actions.mjs";
 
 export const stepTable = (root = ROOT) => JSON.parse(fs.readFileSync(
@@ -74,11 +75,27 @@ function found(row, at, table) {
   judge: judged(row, at), add: !!row.add };
 }
 
+<<<<<<< HEAD
 // an answer to a review's findings, or to a ruling, opens a document's guides
+||||||| merged common ancestors
+// an answer to a review's findings on a document opens its guides
+=======
+// an answer to a review's findings on a document is that document's step;
+// null when the step is no document's
+>>>>>>> origin/claude/w-fourth-join
 function docsOf(step, root) {
   const base = baseOf(step ?? "");
+<<<<<<< HEAD
   const name = /^(?:answers|ruled)-(.+?)(-v\d+)?$/.exec(base)?.[1] ?? base;
   return name ? documentActions(name, { root }) : [];
+||||||| merged common ancestors
+  const name = /^answers-(.+?)(-v\d+)?$/.exec(base)?.[1] ?? base;
+  return name ? documentActions(name, { root }) : [];
+=======
+  const name = /^answers-(.+?)(-v\d+)?$/.exec(base)?.[1] ?? base;
+  return name && isDocument(name, root)
+    ? documentActions(name, { root }) : null;
+>>>>>>> origin/claude/w-fourth-join
 }
 
 /** { actions, judge, add, gap? } of a call by its step, or null when
@@ -92,10 +109,10 @@ export function forStep(at, root = ROOT) {
   const call = { ...at, step, pieces: at.pieces ?? ctx.pieces };
   const row = rowOf(step, table, at.role);
   if (row) return found(row, call, table);
-  const doc = step ? docsOf(step, root) : [];
-  if (doc.length) {
+  const doc = step ? docsOf(step, root) : null;
+  if (doc) {
     return { actions: [...doc, ...arabicOf(call, { web: true })],
-      judge: doc[0].startsWith("judge:") || at.stepKind === "review" };
+      judge: judging({ step }) || at.stepKind === "review" };
   }
   const asked = table.askSteps[at.askStep];
   if (asked) return found(asked, call, table);

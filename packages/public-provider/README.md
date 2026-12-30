@@ -1,8 +1,7 @@
 # @payroll/marketing-public-provider
 
 The public figures port (`MarketingPublicFigures`) for `tiktok`,
-`facebook` and `instagram` through ScrapeCreators' own API (the
-direct route in `skills/scrapecreators`). Off unless a key is
+`facebook` and `instagram` through ScrapeCreators' own API. Off unless a key is
 stored: with none, every call is refused `not-connected` and names
 the secret.
 

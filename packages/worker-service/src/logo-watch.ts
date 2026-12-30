@@ -19,8 +19,15 @@ const ASK = (step: string, fact?: string): Words =>
   step === "facts" ? marketingClientLine("logo-watch.facts", {
     items: marketingClientLine(
       `order.fact.${fact!.toLowerCase().replaceAll(" ", "-")}`).en })
+<<<<<<< HEAD
     : marketingClientLine(`logo-watch.${step === "brief-approval"
       ? "brief-confirm" : step}`);
+||||||| merged common ancestors
+    : step === "brief-approval" ? marketingClientLine("order.confirm-brief")
+    : marketingClientLine(`logo-watch.${step}`);
+=======
+    : marketingClientLine(`logo-watch.${step}`);
+>>>>>>> origin/claude/w-fourth-join
 
 const stamp = (e: LogoEvent | undefined, fallback: string) =>
   e && "at" in e ? e.at : fallback;

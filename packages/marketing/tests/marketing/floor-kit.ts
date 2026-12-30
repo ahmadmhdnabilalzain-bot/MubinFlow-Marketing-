@@ -30,7 +30,7 @@ export function verdictOf(o: { job: string; kind?: "pictures" | "page";
     { ours: o.ours, floor: floor.map((f) => f.originality) });
   return { jobNumber: o.job, kind, subject: o.subject, round,
     sector: "software", judge: "gemini-test", costUsd: 0.1,
-    guidelines: [], reskin: [], shown: ["ours", ...SITES], ours,
+    reskin: [], shown: ["ours", ...SITES], ours,
     oursOriginality: o.ours, floor, ...c, notes: [],
     outcome: marketingFloorOutcome(c.falls, round),
     at: o.at ?? FRESH };

@@ -3,7 +3,7 @@
 // catalogue artifacts each makes, which code gate refuses a skipped
 // step, and where the client is touched. What the code does is
 // stated by the requirements in flow-map-reqs.mjs and checked by
-// probes; every fact about roles, needs and packs is read from the
+// probes; every fact about roles and needs is read from the
 // code by tools/flow-map.mjs. No sentence here says "in code".
 const LOOP = 'tools/lib/step-loop.mjs';
 const GATES = 'tools/lib/step-gates.mjs';
@@ -95,11 +95,3 @@ export const STEPS = [
     clientSees: 'approves the launch',
     gates: [needs, sl('doneProblems'), life] },
 ];
-
-// Rules files by folder or name, counted per pack.
-export const RULE_FOLDERS = ['checklists', 'frameworks', 'playbooks'];
-export const RULE_NAME = /rule|ban|never|dont|do-/i;
-
-// The shared website pack every role on the path should carry
-// (LEDGER 4lp).
-export const WEBSITE_GUIDE = 'website-guide';

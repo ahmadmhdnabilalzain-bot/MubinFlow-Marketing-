@@ -67,16 +67,35 @@ export async function runVisitor(o: VisitorOptions):
       return { text: `${done.note}\n\n${describe(await look(page))}`,
         images: [{ path: shot, mediaType: "image/png" }] };
     };
+<<<<<<< HEAD
     const ctl = new AbortController();
     const timer = setTimeout(() => ctl.abort(), o.maxSeconds * 1000);
+||||||| merged common ancestors
+    const ctl = new AbortController();
+=======
+>>>>>>> origin/claude/w-fourth-join
     const limits: RunLimits = { maxTurns: o.maxSteps + 3,
       maxSeconds: o.maxSeconds, maxCostMicros: 2_000_000 };
     end = await o.session.run({ system: SYSTEM, model: o.model, limits,
       first: firstMessage(o.task.words, describe(await look(page))),
+<<<<<<< HEAD
       native: [], signal: ctl.signal, emit: () => {}, dispatch,
+||||||| merged common ancestors
+      native: [], signal: ctl.signal, emit: () => quiet.heard(), dispatch,
+=======
+      native: [], signal: new AbortController().signal,
+      emit: () => {}, dispatch,
+>>>>>>> origin/claude/w-fourth-join
       tools: [{ name: "act", inputSchema: ACT_SCHEMA,
+<<<<<<< HEAD
         description: "Takes one action on the page." }] })
       .finally(() => clearTimeout(timer));
+||||||| merged common ancestors
+        description: "Takes one action on the page." }] })
+      .finally(() => quiet.done());
+=======
+        description: "Takes one action on the page." }] });
+>>>>>>> origin/claude/w-fourth-join
   } catch (e) {
     ended = "error"; why = e instanceof Error ? e.message : "failed";
   }

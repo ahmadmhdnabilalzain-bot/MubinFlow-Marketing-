@@ -7,6 +7,7 @@ import {
 import { Plus } from "lucide-react";
 import { Button, Card, EmptyState, Textarea } from "../app";
 import { Documents } from "./profile-docs";
+import { WordGuard } from "./word-guard";
 import { Line, w, type Acts, type L } from "./profile-line";
 
 const select = "app-focus min-h-11 w-full rounded-app-control "
@@ -29,8 +30,18 @@ function Add({ product, l, acts }: { product: string | undefined; l: L;
         {MARKETING_DOSSIER_AREAS.map((a) => <option key={a} value={a}>
           {w(l, `area.${a}`)}</option>)}
       </select>
+<<<<<<< HEAD
       <Textarea name="say" dir="auto" required rows={3} maxLength={1200}
         aria-label={w(l, "add")} className="min-h-20" />
+||||||| merged common ancestors
+      <Textarea name="say" dir="auto" required rows={3}
+        aria-label={w(l, "add")} className="min-h-20" />
+=======
+      <WordGuard>
+        <Textarea name="say" dir="auto" required rows={3}
+          aria-label={w(l, "add")} className="min-h-20" />
+      </WordGuard>
+>>>>>>> origin/claude/w-fourth-join
       <Button type="submit" size="sm" className="justify-self-start">
         {w(l, "save")}</Button>
     </form>

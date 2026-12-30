@@ -12,7 +12,9 @@ const LAST_TURNS = 12;
 /** Older lines given word for word when they are asked about. */
 const ASKED_LINES = 20;
 const HEAD = "Earlier talks with this client, their own words. Do not ask "
-  + "again what they already told us; say so when you use it.";
+  + "again what they already told us; say so when you use it. An example "
+  + "they liked elsewhere is not this order's: offer it, and record it "
+  + "only on their yes.";
 
 type Turn = { from: string; text: string };
 /** Picks, by meaning, the old lines the client's words ask about. */

@@ -29,8 +29,16 @@ const up = () => startApp(folder, PORT, { MARKETING_AUTH: "scripted",
   APP_ORIGIN: `http://localhost:${PORT}` });
 
 beforeAll(async () => {
+<<<<<<< HEAD
   folder = makeRun();
   for (const s of ["add-pieces", "add-returned"]) {
+||||||| merged common ancestors
+  const folder = makeRun();
+  for (const s of ["add-pieces", "add-returned"]) {
+=======
+  const folder = makeRun();
+  for (const s of ["add-pieces", "add-returned", "add-paid-order"]) {
+>>>>>>> origin/claude/w-fourth-join
     const r = spawnSync("npx", ["tsx", `scripts/${s}.ts`, folder],
       { cwd: WEB, encoding: "utf8" });
     if (r.status !== 0) throw new Error(r.stderr || r.stdout);

@@ -7,6 +7,7 @@ export {
   type MarketingWorkerCapability,
 } from "./capability";
 export * from "./collections";
+export * from "./stored-retired";
 export * from "./stored-upgrade";
 export * from "./job-rule";
 export * from "./talk-rule";

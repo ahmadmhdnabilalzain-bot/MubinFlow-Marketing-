@@ -5,6 +5,8 @@ import {
 } from "../../../src/marketing";
 import { preflightMaker }
   from "../../../../worker-service/src/ads-preflight";
+import { yesSigner }
+  from "../../../../worker-service/tests/ads-sign-kit";
 import { adsPreviewOver }
   from "../../../../worker-service/src/ads-preview";
 import { ADS_TALKS } from "../../../../worker-service/src/ads-talk";
@@ -31,8 +33,14 @@ function adDoor(versions: string[], down = () => false) {
       // both accept a ruling they are shown; the history says "best"
       : q.question.startsWith("The manager has ruled") ? "clear"
         : q.material.includes("best") ? "stop" : "clear", why: "read",
+<<<<<<< HEAD
     costMicros: 0 }),
     async () => undefined, () => START), () => START);
+||||||| merged common ancestors
+    costMicros: 0 }), () => START), () => START);
+=======
+    costMicros: 0 }), yesSigner, () => START), () => START);
+>>>>>>> origin/claude/w-fourth-join
   const talk = async () => (await a.records.get<{ talks: unknown[] }>(
     ADS_TALKS, `${ADS_CLIENT}/${ORDER}/${PLAN.id}`))!.talks[0];
   return { show: () => preview.show(ADS_CLIENT, ORDER, PLAN), talk };

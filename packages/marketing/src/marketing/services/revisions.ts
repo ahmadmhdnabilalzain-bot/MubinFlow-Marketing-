@@ -4,11 +4,16 @@
 // is once per piece and within a quarter of the period's pieces. Past
 // that it is a new order, kept as an order for the operator with the
 // piece and the reason. The kind is a field of the change record, and
-// the package size is the one stored on the period's approved plan, so
+// the package size is the one of the period's paid order, so
 // the count is read from what was kept, never from memory.
+<<<<<<< HEAD
 import { MARKETING_PAST_ALLOWANCE_LINE } from "@payroll/contract";
 import { marketingPrint } from "./consent-record";
 import { marketingSentBackRow } from "./sent-back";
+||||||| merged common ancestors
+=======
+import packages from "../../../../../org/packages.json";
+>>>>>>> origin/claude/w-fourth-join
 import { marketingCardRefusal } from "./card-words";
 import { marketingPeriodHas } from "@payroll/contract";
 import {
@@ -18,10 +23,16 @@ import {
 } from "@payroll/engine/marketing";
 import type { MarketingStore, MarketingStoreOps } from "../ports";
 import type { MarketingChanges } from "./changes";
+import { marketingPaidOrder } from "./paid-order";
 import { marketingGulfDay } from "./period-at";
 
-/** The period's revisions as kept: pieces in the package (the size on
- * the approved plan; the posts of the period when the plan has none),
+/** The pieces of a package month (org/packages.json). */
+function piecesOf(n: 1 | 2): number | undefined {
+  const p = packages.packages.find((x) => x.id === `social-package-${n}`);
+  return p && Object.values(p.perPeriod).reduce((a, b) => a + b, 0);
+}
+
+/** The period's revisions as kept: pieces in the paid order's package,
  * and the revisions used so far (changes of a piece, by their kind). */
 export async function marketingRevisionState(
   store: Pick<MarketingStoreOps, "list">,
@@ -32,6 +43,7 @@ export async function marketingRevisionState(
   const changes = await store.list(client, "client-change",
     (c) => marketingPeriodHas(period, marketingGulfDay(c.at))
       && c.about.type === "piece");
+<<<<<<< HEAD
   const plans = await store.list(client, "plan-approval",
     (a) => a.period === period);
   const answers = await store.list(client, "post-answer",
@@ -39,15 +51,24 @@ export async function marketingRevisionState(
   if (!posts.ok || !changes.ok || !plans.ok || !answers.ok) return null;
   // a change that left every part as it was costs no round
   const back = new Set(answers.records.map((r) => r.record.id));
+||||||| merged common ancestors
+  const plans = await store.list(client, "plan-approval",
+    (a) => a.period === period);
+  if (!posts.ok || !changes.ok || !plans.ok) return null;
+=======
+  const order = await marketingPaidOrder(store, client,
+    { period, service: "organic-social" });
+  // no paid order, no allowance: never a count of posts
+  const pieces = order?.package ? piecesOf(order.package) : undefined;
+  if (!posts.ok || !changes.ok || pieces === undefined) return null;
+>>>>>>> origin/claude/w-fourth-join
   const used = changes.records.flatMap((r) => {
     const c = r.record;
     return c.revision !== undefined && c.about.type === "piece"
       && !back.has(c.id)
       ? [{ piece: c.about.post, kind: c.revision }] : [];
   });
-  const plan = plans.records.map((r) => r.record)
-    .sort((x, y) => y.approvedAt.localeCompare(x.approvedAt))[0];
-  return { pieces: plan?.packageSize ?? posts.records.length, used };
+  return { pieces, used };
 }
 
 /** What the client's page shows for one piece. */
@@ -77,19 +98,11 @@ export type RevisionAnswer =
   | { ok: false; code: "unreadable" | "refused" | "card-number-refused";
     message: string };
 
-/** What a change record holds of the client's words (the contract's
- * ceiling). A longer change is refused in words, never cut. */
-const CHANGE_HELD = 2000;
-
 /** Sorts, counts, and only then sends the piece back. */
 export async function marketingRequestRevision(
   d: Deps, a: RevisionAsk): Promise<RevisionAnswer> {
   const card = marketingCardRefusal(a.words);
   if (card) return card;
-  if (a.words.length > CHANGE_HELD) {
-    return { ok: false, code: "refused", message: `a change is `
-      + `${CHANGE_HELD} characters or less; nothing was recorded` };
-  }
   // the same request sent again is answered as it was, not counted anew
   const had = await d.store.get(a.client, "client-change", a.id);
   if (had.ok && had.record.revision !== undefined

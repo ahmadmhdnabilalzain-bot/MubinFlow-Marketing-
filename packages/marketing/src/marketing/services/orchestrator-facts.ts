@@ -16,8 +16,8 @@ import {
   type MarketingHaveDoc, type StockHold,
 } from "@payroll/engine/marketing";
 import {
-  marketingAssumedFactsOf, marketingProvisionalOf,
-} from "./assumed-facts";
+  marketingStoredFactsOf,
+} from "./stored-facts";
 import {
   marketingOk, marketingRefuse, type MarketingAnswer, type MarketingPorts,
   type MarketingCollection, type MarketingStoreOps,
@@ -45,8 +45,6 @@ export type MarketingView = {
   regulated: boolean; paidAdvertising: "allowed" | "prohibited" | "unknown";
   /** The fields of the signed client brief still "not known". */
   briefUnknown: string[];
-  /** The fields of the signed brief that hold an assumed value. */
-  briefAssumed: string[];
   /** Promoted products held back by the brief's stock record. */
   stockHolds: StockHold[];
   /** Whether a source can now read public accounts for the client;
@@ -105,7 +103,7 @@ async function sourceReadyOf(ports: MarketingFactsPorts,
   return ok.some(Boolean);
 }
 
-function haveOf(d: Doc): MarketingHaveDoc {
+export function marketingHaveOf(d: Doc): MarketingHaveDoc {
   const e = d.envelope;
   return { artifact: e.artifact, version: e.version, status: e.status,
     clientApproved: e.clientApproval !== undefined,
@@ -115,8 +113,6 @@ function haveOf(d: Doc): MarketingHaveDoc {
     ...(e.returns === undefined ? {} : { returns: e.returns }),
     carriesArabic: marketingCarriesArabic(JSON.stringify(d.body)),
     approved: e.approval !== undefined,
-    ...(marketingProvisionalOf(d).length === 0 ? {}
-      : { provisional: marketingProvisionalOf(d) }),
     ...(waitsOf(d) ? { waitsForSource: true } : {}) };
 }
 
@@ -281,12 +277,12 @@ export async function marketingReadView(ports: MarketingFactsPorts,
       o.reason === MARKETING_NO_BUDGET),
     conditions: held.held, major,
     standing: standing.records.map((r) => r.record), docs: stored,
-    have: stored.map(haveOf),
+    have: stored.map(marketingHaveOf),
     arabicCheck: st.record.arabicCheck, replies: st.record.replies,
     regulated: marketingMustReleasePublic(pr.record),
     paidAdvertising: marketingPaidOf(pr.record),
     briefUnknown: marketingBriefUnknownOf(stored),
-    ...marketingAssumedFactsOf(stored),
+    ...marketingStoredFactsOf(stored),
     ...(stored.some(waitsOf) ? { sourceReady: await sourceReadyOf(
       ports, ops, client) } : {}) } });
 }

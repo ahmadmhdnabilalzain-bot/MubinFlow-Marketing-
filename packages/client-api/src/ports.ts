@@ -80,13 +80,25 @@ export type ClientApiPorts = {
    * go, and the chat's own state. */
   thread(seat: ApiSeat, client: string, service?: string): Rd<{
     entries: ThreadRow[]; unread: number;
+<<<<<<< HEAD
     reply: { chat: "intake" | "adjust" | "readback" | "order";
+||||||| merged common ancestors
+    reply: { chat: "intake" | "adjust" | "readback";
+=======
+    reply: { chat: "intake" | "adjust";
+>>>>>>> origin/claude/w-fourth-join
       job: string | null } | null;
     intake: { status: string; ready: boolean;
       notice: string | null } | null }>;
   /** A reply to a chat that takes one now. */
   reply(seat: ApiSeat, client: string, to: {
+<<<<<<< HEAD
     chat: "intake" | "adjust" | "readback" | "order";
+||||||| merged common ancestors
+    chat: "intake" | "adjust" | "readback";
+=======
+    chat: "intake" | "adjust";
+>>>>>>> origin/claude/w-fourth-join
     job?: string | undefined }, text: string,
     service?: string): Rd<true>;
   /** The client opened the thread: its notices are read. */

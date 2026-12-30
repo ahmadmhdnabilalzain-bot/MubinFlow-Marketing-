@@ -13,6 +13,8 @@ import {
 import {
   chatAct, chatView, noChatAgent, noChatReviewer,
 } from "../src/server/chat-run";
+import { ACTIONS, allOf, opening, verdicts, STORY } from
+  "../../../packages/marketing/tests/marketing/services/intake-chat-kit";
 import { ASKED, DIFFERENCE, POSITIONING } from "./positioning-fixture";
 import { allOf, holding }
   from "../../../packages/marketing/tests/marketing/services/intake-chat-kit";
@@ -21,21 +23,32 @@ import { allOf, holding }
 const shownNone = { shown: MARKETING_NO_LIST_SHOWN };
 
 const C = "demo-bakery";
+<<<<<<< HEAD
 // the made-up client answers the whole website list
 const FLOOR = allOf("website", ["contact", "site", "offer", "action", "whyUs",
   "feel", "pages", "tools", "language", "domain", "launch", "enquiries",
   "licence"].map((field) => ({ field,
   value: field === "site" ? "none" : `answer for ${field}` }))
   .concat(ASKED));
+||||||| merged common ancestors
+const FLOOR = ["contact", "site", "offer", "action", "whyUs",
+  "feel", "pages", "tools", "language", "domain", "launch", "enquiries",
+  "licence"].map((field) => ({ field,
+  value: field === "site" ? "none" : `answer for ${field}` }))
+  .concat(ASKED);
+=======
+const FLOOR = allOf("website",
+  [{ field: "site", value: "none" }, ...ASKED]);
+>>>>>>> origin/claude/w-fourth-join
 const LIST = ["1 landing page", "WhatsApp link"];
 // what the real agent works out and sends (LEDGER 5bw)
 const NEEDS = [{ id: "offer", what: "What is sold", step: "concept",
   why: "the page says it", without: "it is guessed", must: true,
   way: "known", status: "met" }];
-const GUARD = { positioning: POSITIONING,
+const GUARD = { positioning: POSITIONING, actions: ACTIONS,
   needs: NEEDS, sector: { words: "A home bakery",
   id: "food-drink" },
-  benchmarks: [{ url: "https://example.com/", like: "calm" }],
+  benchmarks: [],
   assets: { copy: true, photos: false, logo: false }, deliverables: LIST };
 const READ = `${DIFFERENCE}. We deliver: ${LIST.join(", ")}.`;
 const BRAND = { kind: "none" };
@@ -45,10 +58,16 @@ const agentOf = (...turns: Awaited<ReturnType<MarketingIntakeAgent>>[]) => {
   let n = 0;
   const agent: MarketingIntakeAgent = async () =>
     turns[Math.min(n++, turns.length - 1)]!;
+<<<<<<< HEAD
   return holding(agent);
+||||||| merged common ancestors
+  return agent;
+=======
+  return opening(agent);
+>>>>>>> origin/claude/w-fourth-join
 };
-const says = (enough: boolean): MarketingIntakeReviewer => async () =>
-  ({ enough, gaps: enough ? [] : ["no photos"] });
+const says = (enough: boolean): MarketingIntakeReviewer => (i) =>
+  verdicts({ enough, gaps: enough ? [] : ["no photos"] }).reviewer(i);
 const world = () => marketingMemoryHost({ start: "2026-12-16T09:00:00.000Z" })
   .ports;
 const act = (p: ReturnType<typeof world>, who: Parameters<typeof chatAct>[1],
@@ -64,7 +83,7 @@ describe("the chat page's hand-over gate", () => {
         { say: "Do you have photos?" }) };
       await act(ports, who, { kind: "start", client: C, order: "o-1" });
       await act(ports, who, { kind: "reply", client: C,
-        text: "all, I like example.com" });
+        text: `all, I like example.com. ${STORY}` });
       const v = await chatView(ports, C);
       expect(v).toMatchObject({ status: "open", ready: false });
       expect(await act(ports, who, { kind: "confirm", ...shownNone, client: C,
@@ -82,7 +101,7 @@ describe("the chat page's hand-over gate", () => {
           ...GUARD }) };
       await act(ports, who, { kind: "start", client: C, order: "o-1" });
       await act(ports, who, { kind: "reply", client: C,
-        text: "all, I like example.com" });
+        text: `all, I like example.com. ${STORY}` });
       expect((await chatView(ports, C))?.ready).toBe(true);
       expect((await act(ports, who, { kind: "hand-over", client: C })).ok)
         .toBe(false);
@@ -103,7 +122,7 @@ describe("the chat page's hand-over gate", () => {
       text: "x" })).toMatchObject({ ok: false, code: "no-chat" });
     await act(ports, who, { kind: "start", client: C, order: "o-1" });
     await act(ports, who, { kind: "reply", client: C,
-      text: "all, I like example.com" });
+      text: `all, I like example.com. ${STORY}` });
     expect(await act(ports, who, { kind: "reopen", client: C,
       text: "x" })).toMatchObject({ ok: false, code: "not-confirmed" });
     await act(ports, who, { kind: "confirm", ...shownNone, client: C,
@@ -129,7 +148,7 @@ describe("the chat page's hand-over gate", () => {
       reviewer: noChatReviewer };
       await act(ports, who, { kind: "start", client: C, order: "o-1" });
       const r = await act(ports, who, { kind: "reply", client: C,
-        text: "all, I like example.com" });
+        text: `all, I like example.com. ${STORY}` });
       expect(r.message).toMatch(/reviewer failed.*not connected/);
     });
 });

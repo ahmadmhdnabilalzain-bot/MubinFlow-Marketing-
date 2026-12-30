@@ -35,12 +35,16 @@ async function runs(tx: Q, now: number) {
     + "group by state");
   const by = Object.fromEntries(s.rows.map((x) =>
     [String(x.state), n(x.c)]));
+  const old = await tx.query("select min(started_ms) o from queue_units "
+    + "where state = 'running'");
+  const since = old.rows[0]?.o;
   const h = await tx.query("select count(*) f, count(*) filter (where "
     + "state = 'failed') bad from queue_units where finished_ms >= $1",
   [now - HOUR]);
   return { runs: { waiting: by.queued ?? 0, running: by.running ?? 0,
     done: by.done ?? 0, failed: by.failed ?? 0, held: by.held ?? 0 },
-  lastHour: { finished: n(h.rows[0]?.f), failed: n(h.rows[0]?.bad) } };
+  lastHour: { finished: n(h.rows[0]?.f), failed: n(h.rows[0]?.bad) },
+  ...(since ? { oldestRunningSince: iso(since) } : {}) };
 }
 
 /** The scheduling orders held for a reason of their own (no social

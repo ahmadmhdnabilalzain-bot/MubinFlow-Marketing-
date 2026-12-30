@@ -82,29 +82,6 @@ describe("a fact asked on the thread", () => {
   });
 });
 
-describe("the logo brief on the thread", () => {
-  it("is read there and only the owner's yes approves it", async () => {
-    const events = logoEvents(serviceRecords()!);
-    const at = new Date().toISOString();
-    for (const e of [{ kind: "intake" }, { kind: "brief-confirmed" },
-      { kind: "paid" }, { kind: "brief-written", at,
-        text: "Demo Bakery bakes bread.", by: "account-manager" }] as const) {
-      await events.add(CLIENT, order, e);
-    }
-    expect(await openQuestionFor(w.owner, CLIENT)).toEqual({ job: order,
-      ask: "Demo Bakery bakes bread.", brief: true });
-    const say = (text: string, who = w.owner) => threadSay(who, CLIENT,
-      { chat: "facts", job: order }, text);
-    expect((await say("yes", w.member)).ok).toBe(false);
-    expect(await say("make it blue")).toMatchObject({ ok: false,
-      code: "not-a-yes" });
-    expect(await say("yes")).toMatchObject({ ok: true });
-    expect((await events.list(CLIENT, order)).at(-1)).toMatchObject({
-      kind: "brief-approved", said: "yes" });
-    expect((await openQuestionFor(w.owner, CLIENT))?.job).not.toBe(order);
-  });
-});
-
 describe("a question of the signed brief", () => {
   it("is answered on the thread and kept with its date", async () => {
     const q = await openQuestionFor(w.owner, CLIENT);
@@ -113,9 +90,15 @@ describe("a question of the signed brief", () => {
       { chat: "facts", job: q!.job }, text);
     expect(await say("Pay with 4111 1111 1111 1111"))
       .toMatchObject({ ok: false, code: "card" });
+<<<<<<< HEAD
     // more of what we make is a new order; what we do not make is said so
     expect(await say("Can you also design a business card?"))
       .toMatchObject({ ok: false, code: "new-order" });
+||||||| merged common ancestors
+    expect(await say("Can you also design a menu?"))
+      .toMatchObject({ ok: false, code: "new-order" });
+=======
+>>>>>>> origin/claude/w-fourth-join
     expect(await say("Can you also design a menu?"))
       .toMatchObject({ ok: false, code: "not-offered" });
     expect((await openQuestionFor(w.owner, CLIENT))?.job).toBe(q!.job);

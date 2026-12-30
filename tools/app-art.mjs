@@ -49,7 +49,7 @@ async function make(i, withUsage, nb3Body, nb3Images) {
 }
 
 export async function main(argv) {
-  await ensureReferences({ pack: ['media-generation'] });
+  await ensureReferences({});
   process.env.MF_JOBS_ROOT ??= path.join(root, 'lab/w-app-visual-2/jobs');
   fs.mkdirSync(OUT, { recursive: true });
   const dir = path.join(process.env.MF_JOBS_ROOT, 'internal',

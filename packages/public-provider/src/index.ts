@@ -10,7 +10,7 @@ import { openToken } from "./keys";
 import { addressOf, exactCount, isPrivate, mapAccount, mapPost, postTime }
   from "./map";
 import { readFeed } from "./page";
-import { caller, DEFAULTS, CALL_MS, plan, pos, type Caller,
+import { caller, DEFAULTS, CALL_MS, overLine, plan, pos, type Caller,
   type PublicRefusal } from "./run";
 import {
   MarketingPublicAccount, MarketingPublicPost,
@@ -59,19 +59,20 @@ PublicProvider {
   const http = o.http ?? fetchHttp;
   const b = o.bounds ?? {};
   let spent = 0;
+  const over = overLine(o);
   const ms = pos(b.timeoutMs, DEFAULTS.timeoutMs);
   const maxBytes = pos(b.maxBytes, DEFAULTS.maxBytes);
 
   /** Plans, reserves and opens the key; then runs `work`, which
    * returns what was really spent. */
   async function go<R extends { ok: boolean; micros: number }>(
-    p: Served, role: Role, n: number,
+    p: Served, role: Role, n: number, client: string,
     work: (c: Caller, readAt: string) => Promise<R>):
   Promise<Extract<R, { ok: true }> | PublicRefusal> {
     const t = await o.clock.now();
     if (!t.ok) return bad("provider-error", "the clock did not answer");
-    const pl = plan(p, role, n, b, t.instant,
-      pos(o.maxPriceAgeDays, DEFAULTS.maxPriceAgeDays), spent);
+    const age = pos(o.maxPriceAgeDays, DEFAULTS.maxPriceAgeDays);
+    const pl = plan(p, role, n, b, t.instant, age);
     if (!("pages" in pl)) return pl;
     // Reserved at once, before any await, so calls made together see
     // each other; settled to what the calls cost when they end.
@@ -82,6 +83,7 @@ PublicProvider {
       Math.min(CALL_MS, ms), maxBytes, o.cacheMaxAge);
     const r = await work(call, t.instant);
     spent += r.micros - pl.micros;
+    await over(client, spent);
     return r.ok ? r as Extract<R, { ok: true }>
       // A call that went out may be charged even when it is refused.
       : { ...bad((r as any).code, (r as any).message),
@@ -91,16 +93,17 @@ PublicProvider {
     // Where the provider's key is stored; nothing is called.
     can: async (_c: unknown, p: string) =>
       SERVED.has(p) && (await openToken(o.keys)).ok,
-    account: (_c: unknown, q: Who) => account(q),
-    posts: (_c: unknown, q: Who & { since: string; max: number }) =>
-      posts(q) } as PublicProvider;
+    account: (c: string, q: Who) => account(c, q),
+    posts: (c: string, q: Who & { since: string; max: number }) =>
+      posts(c, q) } as PublicProvider;
 
-  async function account(q: Who) {
+  async function account(client: string, q: Who) {
     const c = check(q);
     if ("ok" in c) return c;
     const eps = ENDPOINTS[c.platform].account;
     const key = { handle: c.handle };
-    const r = await go(c.platform, "account", 1, async (call, readAt) => {
+    const r = await go(c.platform, "account", 1, client, async (call,
+      readAt) => {
       const byUrl = c.platform === "facebook" || c.platform === "linkedin";
       const main = await call(eps[0]!, byUrl
         ? { url: addressOf(c.platform, c.handle) } : key);
@@ -125,7 +128,8 @@ PublicProvider {
         + "kept nothing");
   }
 
-  async function posts(q: Who & { since: string; max: number }) {
+  async function posts(client: string,
+    q: Who & { since: string; max: number }) {
     const c = check(q);
     if ("ok" in c) return c;
     const since = Date.parse(q.since);
@@ -135,7 +139,8 @@ PublicProvider {
     const feed = ENDPOINTS[c.platform].posts;
     if (!feed) return bad("not-offered",
       `${c.platform} posts are not offered by this provider`);
-    const r = await go(c.platform, "posts", q.max, async (call, readAt) => {
+    const r = await go(c.platform, "posts", q.max, client, async (call,
+      readAt) => {
       const n = Math.ceil(q.max / feed.pageSize);
       const f = await readFeed(call, c.platform, c.handle,
         addressOf(c.platform, c.handle), since, n, Date.now() + ms);

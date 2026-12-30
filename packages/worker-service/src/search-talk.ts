@@ -52,7 +52,8 @@ function door<T>(port: T | undefined, what: string): T {
 
 async function verdictOfSeat(o: SearchOrder, p: SearchPorts, seat: string,
   said?: MarketingTalk): Promise<Approval> {
-  const a = await p.approve(o.set as ChangeSet, seat, said);
+  const a = await p.approve(o.set as ChangeSet, seat, said,
+    o.client);
   if (a.seat !== seat) throw new Error(`approved by ${a.seat}, not ${seat}`);
   if (a.seat === MAKER) throw new Error("no self-approval");
   return a;
@@ -154,6 +155,7 @@ export async function seniorApproval(o: SearchOrder, p: SearchPorts,
       last = await verdictOfSeat(o, p, r.seat, t);
       return { settled: last.verdict === "approved", words: said(last) };
     },
+<<<<<<< HEAD
     again: async (open) => (await took(o, () => door(p.answer,
       "answer the notes").call(p, set(), open))).words,
     seen: () => p.seen(o, JSON.stringify(set())),
@@ -162,6 +164,17 @@ export async function seniorApproval(o: SearchOrder, p: SearchPorts,
         .call(p, set(), t, seen!));
       return { stands: got.stands, words: got.words };
     }),
+||||||| merged common ancestors
+    again: (open) => took(o, MAKER, () => door(p.answer, "answer the notes")
+      .call(p, set(), open)),
+    rule: (t) => took(o, t.ruler!, () => door(p.rule, "rule")
+      .call(p, set(), t)),
+=======
+    again: (open) => took(o, MAKER, () => door(p.answer, "answer the notes")
+      .call(p, set(), open, o.client)),
+    rule: (t) => took(o, t.ruler!, () => door(p.rule, "rule")
+      .call(p, set(), t, o.client)),
+>>>>>>> origin/claude/w-fourth-join
     have: (who, t) => door(p.have, "confirm a ruling").call(p, who, t),
     ...(p.takeBack ? { takeBack: (t: MarketingTalk, q: string) =>
       p.takeBack!(set(), t, q) } : {}),

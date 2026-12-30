@@ -162,6 +162,29 @@ describe("reply_send and comment_moderate", () => {
     expect(ask(await host.call("comment_moderate", m)).output.replay)
       .toBe(true);
   });
+  // the level and the released rules never send by themselves: only the
+  // client's standing yes does, and only while it stands
+  const hide = (standingRelease?: string) => ({ client: CLIENT,
+    conversation: uid(70), message: uid(71), how: "hide",
+    rules: { artifact: "community-rules", version: 1 },
+    replyClass: "praise",
+    ...(standingRelease ? { standingRelease } : {}) });
+  it("sends nothing by itself with no yes of the client", async () => {
+    const { host } = await rig("community-rules", "social-media-manager",
+      { replies: true });
+    const a = ask(await host.call("comment_moderate", hide()));
+    expect([a.output?.state, a.output?.waitsFor])
+      .toEqual(["held", "a-person"]);
+  });
+  it("stops at once when the yes is withdrawn", async () => {
+    const { r, host } = await mk();
+    const held: any = await r.ports.store.get(CLIENT, "standing-release",
+      "rec-1");
+    await r.ports.store.replace(CLIENT, "standing-release",
+      { ...held.record, status: "ended" }, held.version);
+    const a = ask(await host.call("comment_moderate", hide("rec-1")));
+    expect(a.ok ? a.output.state : "refused").not.toBe("stored");
+  });
   it("refuses other roles, other clients, and while the client "
     + "handles replies", async () => {
     const o = await mk("account-manager");

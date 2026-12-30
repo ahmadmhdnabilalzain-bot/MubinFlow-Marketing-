@@ -31,10 +31,11 @@ been made.
 
 ## How it works today
 
-- Bounds: 30 posts a run, USD 0.10 a run, 120 seconds, USD 2 total
-  per process, 5 MB per answer. A price table older than 45 days
-  refuses. A run is refused before it starts if its worst-case pages
-  would pass a bound. Key: from Secrets, sent in the `x-api-key`
+- Bounds: 30 posts a run, USD 0.10 a run, 120 seconds, 5 MB per
+  answer. A price table older than 45 days refuses. A run is refused
+  before it starts if its worst-case pages would pass a bound. Spend
+  past USD 2 in a process stops nothing: the operator is told once.
+  Key: from Secrets, sent in the `x-api-key`
   header, never in an address.
 - Data: `endpoints.ts` holds the endpoints, their credit costs and
   the day read; a credit is priced at USD 0.00188. Mapping: `map.ts`

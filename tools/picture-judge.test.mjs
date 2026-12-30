@@ -4,6 +4,7 @@
 // read here is a test file (MF_JUDGING_HOLD_FILE), held or lifted by
 // each test, so the suite says the same whatever the owner's file
 // says; verdicts are stand-ins at function level.
+import { withBasis } from './lib/judge-basis-testkit.mjs';
 import './lib/gate-testkit.mjs';
 import { had, ruled } from './lib/had-testkit.mjs';
 import { reviewTalk } from './lib/picture-talk.mjs';
@@ -13,12 +14,18 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { judgingHeld } from './lib/judging-hold.mjs';
+<<<<<<< HEAD
 import { withOutcome } from './lib/run-outcome.mjs';
 import { releaseRow } from './lib/talk-release.mjs';
 import { marketingMemoryStore }
   from '../packages/marketing/src/marketing/memory/store.ts';
 import { carried, holdRun }
   from '../packages/worker-service/src/order-held.ts';
+||||||| merged common ancestors
+=======
+import { pointsFor } from './lib/judge-basis.mjs';
+import { judgeText } from './lib/ui-bans.mjs';
+>>>>>>> origin/claude/w-fourth-join
 import {
   approvedFor, heldWhy, judgeStep, reviewOf, signRecord, versionOf,
   withApproval,
@@ -45,8 +52,8 @@ function order() {
   const made = { artifact: STEP, role: 'generation-specialist',
     kind: 'make', round: 1, files: [png], findings: 0, points: [],
     returns: 0, decidedBy: null, done: true, orderFileVersion: 1 };
-  const o = { client: 'c', orderVersion: 1, records: [made],
-    signed: ['website-concept', 'website-concept-pictures'] };
+  const o = withBasis(dir, { client: 'c', orderVersion: 1, records: [made],
+    signed: ['website-concept', 'website-concept-pictures'] });
   const file = path.join(dir, 'order.json');
   fs.writeFileSync(file, JSON.stringify(o));
   return { file, o, made, png };
@@ -133,7 +140,7 @@ test('the seat is asked for a review, with the signed concept', async () => {
   const doc = path.join(path.dirname(file), 'concept.json');
   fs.writeFileSync(doc, JSON.stringify({ body: { landingConcepts: [
     { id: 'c-1', name: 'Quiet harbour' }] } }));
-  o.records.unshift({ artifact: 'website-concept', files: [doc] });
+  o.records.push({ artifact: 'website-concept', files: [doc] });
   fs.mkdirSync(path.join(path.dirname(file), 'docs'));
   let asked;
   const ask = async (a) => {
@@ -143,6 +150,11 @@ test('the seat is asked for a review, with the signed concept', async () => {
   await reviewOf(o, STEP, made, file, { jobNumber: 'J-1', deps: { ask } });
   assert.equal(asked.step, 'review');
   assert.match(asked.task, /Quiet harbour/);
+  // all it judges by is in the task itself (5dt)
+  assert.match(asked.task, /brief in the client's own words/);
+  for (const p of pointsFor(made.files)) assert.ok(asked.task.includes(p), p);
+  assert.ok(asked.task.includes(judgeText(['picture'])));
+  assert.doesNotMatch(asked.task, /creative bar/);
   // an answer without the version line is not paid for a second time
   asked = null;
   await reviewOf(o, STEP, made, file, { jobNumber: 'J-1', deps: { ask } });
@@ -158,6 +170,7 @@ test('an order off the judged-run list is not judged (4wq)', async () => {
   assert.match(r.message, /judged-run list/);
 });
 
+<<<<<<< HEAD
 test('the signer\'s model is the footer\'s, never a line of the body',
   async () => {
     const runs = process.env.MF_JUDGED_RUNS_FILE;
@@ -376,4 +389,22 @@ test('a picture removed after the ruling: the act buys nothing, one row '
   const rows = got.approvals.filter((r) => /a\.png is missing/.test(r.why));
   assert.equal(rows.length, 1);
   assert.ok(rows[0].clock);
+||||||| merged common ancestors
+=======
+test('a judge with no concept or no brief is not asked', async () => {
+  process.env.MF_JUDGING_HOLD_FILE = LIFTED;
+  try {
+    delete process.env.MF_JUDGED_RUNS_FILE;
+    const { file, o } = order();
+    delete o.intake;
+    fs.writeFileSync(file, JSON.stringify(o));
+    let asked = 0;
+    const r = await judgeStep({ file, step: STEP, flow: {}, jobNumber: 'J-1',
+      deps: { ask: async () => { asked++; },
+        loopCfg: { reviewHold: { held: false } } } });
+    assert.equal(r.code, 'failed', r.message);
+    assert.match(r.message, /the judge is not asked: .*brief/);
+    assert.equal(asked, 0);
+  } finally { process.env.MF_JUDGING_HOLD_FILE = HELD; }
+>>>>>>> origin/claude/w-fourth-join
 });

@@ -10,7 +10,15 @@ import { readAs, writeRead } from './file-lock.mjs';
 import { lockRun, unlockRun } from './run-lock.mjs';
 import { claudeAsk } from './claude-ask.mjs';
 import { orderAsk } from './order-context.mjs';
+<<<<<<< HEAD
 import { roleText } from './lean-door.mjs';
+||||||| merged common ancestors
+import { roleText } from './lean-door.mjs';
+import { heldNeeds } from './order-wiring.mjs';
+=======
+import { roleWords } from './role-words.mjs';
+import { heldNeeds } from './order-wiring.mjs';
+>>>>>>> origin/claude/w-fourth-join
 import { withOrderFile } from './sector-bar-door.mjs';
 import { keptRefused } from './lift-gate.mjs';
 import { closeSentBack } from './sent-back.mjs';
@@ -62,9 +70,15 @@ export function seatCall(c, agent, task) {
     step: 'hand-over',
     role: agent, service: c.service }, () => withOrderFile(c.file,
     () => c.ask({ channel: 'hand-over', model, task,
+<<<<<<< HEAD
       system: roleText(agent, null).skill }))).then((r) => r.text);
   // a caller that keeps no answers of its own (site-used) just asks
   return c.used ? paid(c, [agent, model, task], call) : call();
+||||||| merged common ancestors
+      system: roleText(agent, null).skill }))).then((r) => r.text);
+=======
+      system: roleWords(agent) }))).then((r) => r.text);
+>>>>>>> origin/claude/w-fourth-join
 }
 
 const askAll = (c, reader, list) => seatCall(c, reader,

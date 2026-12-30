@@ -660,43 +660,103 @@
  "segments": {
   "website/studies": {
    "files": 2637,
+<<<<<<< HEAD
    "bytes": 14804331
+||||||| merged common ancestors
+   "bytes": 14803880
+=======
+   "bytes": 14804391
+>>>>>>> origin/claude/w-fourth-join
   },
   "logo-and-identity/studies": {
    "files": 2121,
+<<<<<<< HEAD
    "bytes": 10655068
+||||||| merged common ancestors
+   "bytes": 10654617
+=======
+   "bytes": 10655128
+>>>>>>> origin/claude/w-fourth-join
   },
   "social-content/studies": {
    "files": 2373,
+<<<<<<< HEAD
    "bytes": 12254220
+||||||| merged common ancestors
+   "bytes": 12253769
+=======
+   "bytes": 12254280
+>>>>>>> origin/claude/w-fourth-join
   },
   "social-campaigns/studies": {
    "files": 2468,
+<<<<<<< HEAD
    "bytes": 12753564
+||||||| merged common ancestors
+   "bytes": 12753113
+=======
+   "bytes": 12753624
+>>>>>>> origin/claude/w-fourth-join
   },
   "website/craft": {
    "files": 1600,
+<<<<<<< HEAD
    "bytes": 10327682
+||||||| merged common ancestors
+   "bytes": 10327785
+=======
+   "bytes": 10327946
+>>>>>>> origin/claude/w-fourth-join
   },
   "logo-and-identity/craft": {
    "files": 844,
+<<<<<<< HEAD
    "bytes": 5618006
+||||||| merged common ancestors
+   "bytes": 5618053
+=======
+   "bytes": 5618214
+>>>>>>> origin/claude/w-fourth-join
   },
   "social-content/craft": {
    "files": 1499,
+<<<<<<< HEAD
    "bytes": 9770461
+||||||| merged common ancestors
+   "bytes": 9770163
+=======
+   "bytes": 9770637
+>>>>>>> origin/claude/w-fourth-join
   },
   "seo-geo/craft": {
    "files": 885,
+<<<<<<< HEAD
    "bytes": 6062272
+||||||| merged common ancestors
+   "bytes": 6062238
+=======
+   "bytes": 6062399
+>>>>>>> origin/claude/w-fourth-join
   },
   "social-campaigns/craft": {
    "files": 1499,
+<<<<<<< HEAD
    "bytes": 9854914
+||||||| merged common ancestors
+   "bytes": 9854616
+=======
+   "bytes": 9855090
+>>>>>>> origin/claude/w-fourth-join
   },
   "pictures-and-video/craft": {
    "files": 1423,
+<<<<<<< HEAD
    "bytes": 9569872
+||||||| merged common ancestors
+   "bytes": 9569838
+=======
+   "bytes": 9569999
+>>>>>>> origin/claude/w-fourth-join
   },
   "website/order-steps": {
    "files": 54,
@@ -728,11 +788,23 @@
   },
   "pictures-and-video/studies": {
    "files": 840,
+<<<<<<< HEAD
    "bytes": 4904234
+||||||| merged common ancestors
+   "bytes": 4903783
+=======
+   "bytes": 4904294
+>>>>>>> origin/claude/w-fourth-join
   },
   "seo-geo/studies": {
    "files": 712,
+<<<<<<< HEAD
    "bytes": 4065132
+||||||| merged common ancestors
+   "bytes": 4064681
+=======
+   "bytes": 4065192
+>>>>>>> origin/claude/w-fourth-join
   },
   "social-content/rules": {
    "files": 33,
@@ -807,9 +879,33 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
+<<<<<<< HEAD
    "5febc214f8f28929",
+||||||| merged common ancestors
+<<<<<<<<< Temporary merge branch 1
+   "b3c9a5875aef0190",
+||||||||| 839795da13
+   "7d0ecffe19709790",
+=========
+   "30319fcd599659a3",
+>>>>>>>>> Temporary merge branch 2
+=======
+   "804f16b70835465d",
+>>>>>>> origin/claude/w-fourth-join
    "rules",
+<<<<<<< HEAD
    340652
+||||||| merged common ancestors
+<<<<<<<<< Temporary merge branch 1
+   319252
+||||||||| 839795da13
+   323874
+=========
+   337622
+>>>>>>>>> Temporary merge branch 2
+=======
+   333003
+>>>>>>> origin/claude/w-fourth-join
   ],
   "docs": {
    "benchmarks": {
@@ -10897,7 +10993,19 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one entry each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
+<<<<<<< HEAD
      "d6b17a7b3951fd06",
+||||||| merged common ancestors
+<<<<<<<<< Temporary merge branch 1
+     "b7644d02a6cd7583",
+||||||||| 839795da13
+     "1784b26c5fd3d758",
+=========
+     "9136ab073b2edc3a",
+>>>>>>>>> Temporary merge branch 2
+=======
+     "3a6f8e42f5bae4bd",
+>>>>>>> origin/claude/w-fourth-join
      "order-steps",
      32898
     ]
@@ -15035,9 +15143,21 @@
      "needs-method.md": [
       "What this order needs: the method",
       "Use this in every intake chat, for any business...",
+<<<<<<< HEAD
       "2502919634c518b0",
+||||||| merged common ancestors
+      "fe1aa6017620ca4a",
+=======
+      "55f8001ea63d86d1",
+>>>>>>> origin/claude/w-fourth-join
       "craft",
+<<<<<<< HEAD
       5536
+||||||| merged common ancestors
+      5532
+=======
+      5571
+>>>>>>> origin/claude/w-fourth-join
      ],
      "plain-word-intake.md": [
       "Plain-word intake: clients who are not marketers",
@@ -15157,9 +15277,21 @@
       "index.md": [
        "Website discovery: the meeting, held by you",
        "Verified: 2026-12-16",
+<<<<<<< HEAD
        "f4c14f66a6b75470",
+||||||| merged common ancestors
+       "02896c8ee964237a",
+=======
+       "c790006b1c1f31c9",
+>>>>>>> origin/claude/w-fourth-join
        "studies",
+<<<<<<< HEAD
        5188
+||||||| merged common ancestors
+       5444
+=======
+       5255
+>>>>>>> origin/claude/w-fourth-join
       ],
       "new-site.md": [
        "Discovery for a new site: the client has none",
@@ -15178,9 +15310,21 @@
       "staged-questions.md": [
        "Staged questions: the owner's set for each service",
        "Verified: 2026-12-18",
+<<<<<<< HEAD
        "667f596270f30489",
+||||||| merged common ancestors
+       "a7cc97c016af1f20",
+=======
+       "7fab81ad7771c6c3",
+>>>>>>> origin/claude/w-fourth-join
        "studies",
+<<<<<<< HEAD
        3351
+||||||| merged common ancestors
+       2644
+=======
+       3344
+>>>>>>> origin/claude/w-fourth-join
       ],
       "upgrade.md": [
        "Discovery for an upgrade: the client has a site",
@@ -15379,9 +15523,21 @@
      "lead-a-non-marketer.md": [
       "Playbook: lead a client who is not a marketer",
       "The intake is thin, vague or full of wrong or b...",
+<<<<<<< HEAD
       "6203bbf145b01468",
+||||||| merged common ancestors
+      "bcadde1fa36c10f0",
+=======
+      "25c419c558240224",
+>>>>>>> origin/claude/w-fourth-join
       "craft",
+<<<<<<< HEAD
       2365
+||||||| merged common ancestors
+      2241
+=======
+      2363
+>>>>>>> origin/claude/w-fourth-join
      ],
      "platform-setup-and-audit.md": [
       "Playbook: platform set-up and tracking audit, b...",
@@ -34104,9 +34260,22 @@
     "adapter.md": [
      "The product's adapter",
      "Verified: 2026-12-25 (against packages/public-p...",
+<<<<<<< HEAD
      "b69f108292d37df5",
+||||||| merged common ancestors
+     "Verified: 2026-12-14 (against packages/public-p...",
+     "5a4971a1ccf6ddd6",
+=======
+     "d8029fb90989c8ae",
+>>>>>>> origin/claude/w-fourth-join
      "craft",
+<<<<<<< HEAD
      6866
+||||||| merged common ancestors
+     6602
+=======
+     6915
+>>>>>>> origin/claude/w-fourth-join
     ],
     "bulk-and-pagination.md": [
      "Bulk and pagination",

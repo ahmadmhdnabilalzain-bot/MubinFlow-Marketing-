@@ -50,10 +50,21 @@ import { metaCampaignPort, type MetaAdsDeps } from "./ads-ports-meta";
 import {
   briefGated, regulated, replyFactsOf, repliesStep, type Step,
 } from "./ads-replies-door";
-import { adsMaker, panelReadOver, preflightedMaker } from "./ads-maker";
+import {
+  adSigner, adsMaker, panelReadOver, preflightedMaker,
+} from "./ads-maker";
 import { pgRecords } from "./kv";
+<<<<<<< HEAD
 import { askOf, decideOf, readerOf } from "./model-ask";
 import { bidderOf, capSeatOf } from "./ads-bidder";
+||||||| merged common ancestors
+import { askOf, decideOf, readerOf } from "./model-ask";
+import { bidderOf } from "./ads-bidder";
+=======
+import { askOf, decideOf, filmWatchOf, readerOf } from "./model-ask";
+import { filmReports, type FilmWatch } from "./ads-film-report";
+import { bidderOf } from "./ads-bidder";
+>>>>>>> origin/claude/w-fourth-join
 import type { Ask } from "./search-doors";
 import { serviceHost } from "./service-host";
 import { briefOfBook } from "./social-ports";
@@ -69,6 +80,10 @@ export type AdsSeams = { http?: Http;
   /** The model doors of the creative maker and its blind readers; none
    * is a named hold (WLA-01), never canned text. */
   ask?: Ask | null; read?: Ask | null;
+  /** The creative director's door (the ad's signature). */
+  sign?: Ask | null;
+  /** The film watcher a film ad's report comes from. */
+  film?: FilmWatch;
   /** The weekly listening digest, the catalogue ads and the comment
    * crisis watch (WLA-03): each runs only with its door. */
   listen?: ListenDeps; commerce?: JobPorts["adsCommerce"];
@@ -100,6 +115,18 @@ async function periodOf(h: ProdHost, client: string, order: string,
     && p.days > 0 ? p.days : 30 };
 }
 
+/** A read that fails is thrown: the job's next pass reads again. So is
+ * a paid order with no agreed budget, which no payment page allows. */
+async function agreedAed(h: ProdHost, client: string, order: string) {
+  const r = await h.ports.store.get(client, "signup-order", order);
+  if (!r.ok && r.code !== "not-found") throw new Error(r.message);
+  if (!r.ok || r.record.state !== "paid") return undefined;
+  if (!r.record.adYes) {
+    throw new Error(`no agreed ad budget on the paid order ${order}`);
+  }
+  return r.record.adYes.aed;
+}
+
 /** The order list and settings: the orders opened at payment, each one
  * read with its form record, the client's rules and the order's period.
  * A form that is another client's is no form for this one. */
@@ -113,8 +140,15 @@ export function adsOrderPort(h: ProdHost): AdsOrderPort {
       const mine = await rec.get<{ paidAt: string; closed?: boolean }>(
         ADS_ORDERS, `${client}/${order}`);
       const f = await forms.read(order);
-      const form: MarketingAdsForm | undefined = f?.client === client
-        ? f : undefined;
+      const own = f?.client === client ? f : undefined;
+      // the budget is the figure the client said yes to for this order,
+      // once it is paid; one lowered on the page counts at once, a
+      // higher one only with a new yes
+      const agreed = own ? await agreedAed(h, client, order) : undefined;
+      const form: MarketingAdsForm | undefined = own && agreed !== undefined
+        ? { ...own, adBudget: { ...own.adBudget,
+          monthlyAed: Math.min(agreed, own.adBudget.monthlyAed) } }
+        : undefined;
       const rules = await rulesOf(rec, client, h.ports);
       return { ...(form ? { form } : {}),
         regulated: await regulated(h, client),
@@ -255,14 +289,27 @@ Promise<CreativeMaker> {
     { job: "INT-ads-readers", capEnv: "MARKETING_ADS_READ_CAP_USD",
       channel: "reader-panel", service: "paid-social" })
     .catch(() => null);
+  const sign = s.sign !== undefined ? s.sign : await readerOf(process.env,
+    { job: "INT-ads-readers", capEnv: "MARKETING_ADS_READ_CAP_USD",
+      channel: "return", service: "paid-social" }).catch(() => null);
   const forms = adsFormStore(h.db, h.time.iso);
   const assets = clientAssets(h);
-  return preflightedMaker(e, adsMaker({ ask, brief: briefOfBook(h),
-    media: assets.media,
+  const brief = briefOfBook(h);
+  return preflightedMaker(e, adsMaker({ ask, brief, media: assets.media,
+    film: assets.film,
     form: (o) => forms.read(o) }), read ? panelReadOver(read) : null,
+<<<<<<< HEAD
   async (o) => { const f = await forms.read(o); return f && fieldsOf(f); },
   h.time.iso, read ? (role, system, task) => read({ role, system, task })
     : undefined);
+||||||| merged common ancestors
+  h.time.iso);
+=======
+  adSigner(sign, brief, assets.bytes, filmReports({ records: e.records,
+    bytes: assets.bytes, watch: s.film ?? filmWatchOf(process.env, {
+      job: "INT-ads-films", capEnv: "MARKETING_ADS_FILM_CAP_USD",
+      service: "paid-social" }) })), h.time.iso);
+>>>>>>> origin/claude/w-fourth-join
 }
 
 /** The client's signed-in lift of a comment alarm: written under the
@@ -381,11 +428,22 @@ async function build(h: ProdHost, s: AdsSeams): Promise<AdsDoors> {
   const jobs: AdsDoors["jobs"] = { adsOrders: ports,
     ...(s.listen ? { adsListen: s.listen } : {}),
     ...(s.commerce ? { adsCommerce: s.commerce } : {}),
+<<<<<<< HEAD
     adsCrisis: s.crisis ?? { ...crisisDoors(h, ports),
       blind: (on) => adsUnread(replyDoors, on) } };
   const edit = editOver(h, rec, s.read);
   return { ports, watch, env, step: repliesStep(h, ports,
     (on) => adsUnread(replyDoors, on)), jobs, edit };
+||||||| merged common ancestors
+    adsCrisis: s.crisis ?? crisisDoors(h, ports) };
+  const edit = editOver(h, rec, s.read);
+  return { ports, watch, env, step: repliesStep(h, ports), jobs, edit };
+=======
+    adsCrisis: s.crisis ?? crisisDoors(h, ports) };
+  const edit = editOver(h, rec, s.read, s.sign, undefined,
+    s.film);
+  return { ports, watch, env, step: repliesStep(h, ports), jobs, edit };
+>>>>>>> origin/claude/w-fourth-join
 }
 
 const KEPT = new WeakMap<ProdHost, Promise<AdsDoors>>();
@@ -456,6 +514,7 @@ export async function viewOver(rec: AdsRecords, client: string,
   const s = await rec.get<AdsState>(ADS_ORDER_STATE, `${client}/${order}`);
   if (!s?.plan || s.plan.id !== plan) return null;
   const acts = await adsActsOf(rec, client, order);
+<<<<<<< HEAD
   // an ad whose words or bytes are no longer what was shown says so
   const gone = new Set<string>();
   // the bytes on the page now: its yes covers these
@@ -470,6 +529,15 @@ export async function viewOver(rec: AdsRecords, client: string,
   const all = Object.values(s.creatives);
   return { plan: s.plan, creatives: Object.values(s.creatives).map((c) => ({
     mark: adShown(c, now.get(c.creative.id) ?? c.print),
+||||||| merged common ancestors
+  return { plan: s.plan, creatives: Object.values(s.creatives).map((c) => ({
+    mark: adMark(c.creative, c.rounds),
+=======
+  // an ad that waits for its film's report is not put to the client
+  const ready = Object.values(s.creatives).filter((c) => !c.creative.waiting);
+  return { plan: s.plan, creatives: ready.map((c) => ({
+    mark: adMark(c.creative, c.rounds),
+>>>>>>> origin/claude/w-fourth-join
     changing: adChanging(s, acts, c.creative.id),
     id: c.creative.id, platform: c.creative.platform,
     text: c.creative.text,

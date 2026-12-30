@@ -35,6 +35,8 @@ export const ADS_STEPS = ["link", "plan", "creatives", "build", "money",
 export type AdsStep = (typeof ADS_STEPS)[number];
 export type CreativeState = { creative: AdsCreative; shownAt: string;
   status: "shown" | "approved" | "rewriting";
+  /** It waited for its film's report: its mails are its own. */
+  late?: boolean;
   how?: "client-signed-in" | "silence"; rounds: number;
   /** The mark of the ad as it was approved. */
   approvedMark?: string;
@@ -54,7 +56,10 @@ export type AdsRetired = { platform: AdsPlatform; campaignId: string;
    * has said it is off. */
   stale?: number; off?: true };
 
-export type AdsState = { step: AdsStep; since: string;
+export type AdsState = {
+  /** Platforms whose ad waited when the others started: they catch up
+   * while the order runs. */
+  late?: AdsPlatform[]; step: AdsStep; since: string;
   /** The client's last act, for the scheduler's rules. */
   lastClientAt?: string; lastRoundAt?: string;
   linked: AdsLinked[]; asked: AdsPlatform[];
@@ -105,10 +110,16 @@ export type AdsState = { step: AdsStep; since: string;
   /** The click caps asked for, by platform: what was asked about, how
    * often without an answer, and the answer. */
   bids?: Record<string, { key: string; mark: string; tries: number;
+<<<<<<< HEAD
     at?: string;
     /** Since when the seat has given no answer, and how often. */
     silent?: { since: string; n: number };
     said?: { aed: number; why: string } }>;
+||||||| merged common ancestors
+    said?: { aed: number; why: string } }>;
+=======
+    failed?: string[]; said?: { aed: number; why: string } }>;
+>>>>>>> origin/claude/w-fourth-join
   held: Record<string, string[]>;
   /** When each step was passed; only steps passed while watched. */
   done?: Partial<Record<AdsStep, string>>;

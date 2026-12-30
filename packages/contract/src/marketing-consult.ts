@@ -82,9 +82,9 @@ export type MarketingTalkReadInput = z.infer<typeof MarketingTalkReadInput>;
 /** The channels on which the app holds talks between agents. */
 export const MARKETING_TALK_CHANNELS = ["consult", "escalation",
   "hand-over", "review-point", "override", "return",
-  "meeting-decisions", "meeting-action", "council", "floor-guide",
+  "meeting-decisions", "meeting-action", "council",
   "team-queue", "intake-review", "floor-judge", "arabic-approve",
-  "attempt-judge", "reader-panel", "read-back-page", "search-change-set",
+  "attempt-judge", "reader-panel", "search-change-set",
   "ad-reading", "intake-watch", "lesson", "build-review", "support",
   "contact-check", "click-cap"] as const;
 export type MarketingTalkChannel = (typeof MARKETING_TALK_CHANNELS)[number];
@@ -182,9 +182,15 @@ export const MarketingConsult = z.strictObject({
   /** The job of the task that opened it; a talk with neither this nor
    * `order` holds every order of the client. */
   jobNumber: text(1, 70).optional(),
+<<<<<<< HEAD
   /** The one piece it is about that is no document: a post, a comment,
    * a reply. Given by whoever opens the talk. */
   piece: text(1, 120).optional(),
+||||||| merged common ancestors
+=======
+  /** Our own housekeeping: it holds no delivery or closing. */
+  housekeeping: z.literal(true).optional(),
+>>>>>>> origin/claude/w-fourth-join
   /** The order an intake chat is for, told before that has a job. */
   order: boundedText(1, 100, "id").optional(),
   /** Which of that order's chats: one order has a chat a service. */

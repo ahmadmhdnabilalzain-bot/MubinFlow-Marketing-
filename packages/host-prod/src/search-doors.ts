@@ -30,7 +30,10 @@ import type { FixDoors } from "../../worker-service/src/search-fix-step";
 import { proposeForOrder, type PageReader } from "./search-reach";
 
 /** One model call by a seat, through the knowledge door. */
-export type Ask = (a: { role: string; system: string; task: string }) =>
+export type Ask = (a: { role: string; system: string; task: string;
+  /** Pictures and films the seat looks at (tools/lib/claude-ask.mjs). */
+  files?: readonly { name: string; bytes: Uint8Array;
+    note?: unknown }[] }) =>
   Promise<string>;
 
 type Level = "high" | "medium" | "low";
@@ -137,8 +140,17 @@ const SYSTEM = "You are the senior seat that approves a change set for a "
   + "words. Approve it only if every change is grounded in what the audit "
   + "found, is safe to make, and nothing the client needs is missing for "
   + "its level. Reply with one JSON object only, no other text: "
+<<<<<<< HEAD
   + '{"verdict":"approved"|"returned","notes":["..."]}. At most five '
   + "notes, each whole; a returned set says why. With "
+||||||| merged common ancestors
+  + '{"verdict":"approved"|"returned","notes":["..."]}. At most five '
+  + "notes, each under 200 characters; a returned set says why. With "
+=======
+  + '{"verdict":"approved"|"returned","notes":["..."]}. Every note '
+  + "in full: what, where, what it must become, none left out; "
+  + "a returned set says why. With "
+>>>>>>> origin/claude/w-fourth-join
   + "`said`, this is your talk about a set you returned: approved "
   + "confirms your points are settled, and says so in a note in your own "
   + "words; returned says what is still open. "
@@ -196,6 +208,13 @@ export function fixesOf(o: DoorOpts): FixDoors | undefined {
 }
 
 /** The ports of the search machine over the real audits and the door. */
+/** What is known of the client, after the task's own facts: their
+ * examples among it, so a judge reads what the writer read (5dv). */
+const knownOf = async (o: DoorOpts, client: string | undefined) => {
+  const known = client ? await o.profile?.(client) : undefined;
+  return known ? `\n${known}` : "";
+};
+
 export function searchDoors(o: DoorOpts): SearchPorts {
   const read = reader(o.out, o);
   const fixes = fixesOf(o);
@@ -212,14 +231,16 @@ export function searchDoors(o: DoorOpts): SearchPorts {
       }
       return geoFindings(site, a, o);
     },
-    approve: async (set, seat, said) => {
+    approve: async (set, seat, said, client) => {
       const text = await o.ask({ role: seat, system: SYSTEM,
         task: JSON.stringify({ ...shown(set),
-          ...(said ? { said: turnsOf(said) } : {}) }) });
+          ...(said ? { said: turnsOf(said) } : {}) })
+          + await knownOf(o, client) });
       return { seat, ...verdictOf(text), at: "" };
     },
-    answer: async (set, open) => replyOf(await o.ask({
+    answer: async (set, open, client) => replyOf(await o.ask({
       role: "seo-specialist", system: MAKER,
+<<<<<<< HEAD
       task: JSON.stringify({ ...shown(set), open }) })),
     seen: (order, work) =>
       marketingJobSeen(o.store, order.client, order.id, work, order.brief,
@@ -231,6 +252,19 @@ export function searchDoors(o: DoorOpts): SearchPorts {
     takeBack: marketingRuling(async (set, talk, question) => o.ask({
       role: talk.ruler!, system: question,
       task: JSON.stringify({ ...shown(set), turns: turnsOf(talk) }) })),
+||||||| merged common ancestors
+      task: JSON.stringify({ ...shown(set), open }) })),
+    rule: async (set, talk) => replyOf(await o.ask({ role: talk.ruler!,
+      system: RULING, task: JSON.stringify({ ...shown(set),
+        turns: turnsOf(talk) }) })),
+=======
+      task: JSON.stringify({ ...shown(set), open })
+        + await knownOf(o, client) })),
+    rule: async (set, talk, client) => replyOf(await o.ask({
+      role: talk.ruler!, system: RULING,
+      task: JSON.stringify({ ...shown(set), turns: turnsOf(talk) })
+        + await knownOf(o, client) })),
+>>>>>>> origin/claude/w-fourth-join
     have: async (who, talk) => receiptOf(await o.ask({ role: who,
       system: HAVE_FORM, task: talk.answer! })),
     store: folderStore(path.join(o.out, "pack")),

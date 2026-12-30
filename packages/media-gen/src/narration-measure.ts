@@ -1,5 +1,5 @@
 // Judge a measured voice take against its script, and decide what a
-// line does next: accepted, one more try, or stop and ask.
+// line does next: accepted, one more try, or the manager's choice.
 import { speechSeconds } from "./speech-timing";
 import {
   GOOD_WINDOW, MAX_TRIES, SOFT_WINDOW, type Line, type LineStatus,
@@ -18,7 +18,8 @@ export function judgeTake(line: Line, take: Take): TakeJudgement {
 }
 
 /** Where a line stands, from its takes in attempt order. A soft take
- * is accepted only when an earlier try exists; three tries then stop. */
+ * is accepted only when an earlier try exists; after the last paid take
+ * the manager decides. */
 export function lineStatus(line: Line, takes: Take[]): LineStatus {
   const mine = takes.filter((t) => t.line === line.id)
     .sort((a, b) => a.attempt - b.attempt);
@@ -37,8 +38,9 @@ export function lineStatus(line: Line, takes: Take[]): LineStatus {
       take: j, soft: true };
   }
   if (mine.length >= MAX_TRIES) {
-    return { state: "stop", why: `"${line.id}" missed its time in `
-      + `${MAX_TRIES} tries; stop and ask` };
+    return { state: "decide", takes: mine.map((t) => judgeTake(line, t)),
+      why: `"${line.id}" missed its time in ${MAX_TRIES} takes; the `
+        + "manager chooses one of them" };
   }
   return { state: "retry", next: mine.length + 1,
     why: "outside the window; try again at the same speed" };

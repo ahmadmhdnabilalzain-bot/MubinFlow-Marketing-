@@ -80,8 +80,8 @@ async function sentOf(e: BatchEnv, r: SessionRequest, key: string):
   const had = await e.keep.get(key);
   if (!had?.startsWith(INTENT)) return had;
   const got = await earlierBatch({ ...e, url: BATCH_URL }, r.signal,
-    customOf(key),
-    Number(had.slice(INTENT.length)));
+    customOf(key), Number(had.slice(INTENT.length)),
+    () => r.emit({ kind: "waiting" }));
   if (got === "none") return undefined;
   if (got === "unknown") return fail("batch: an earlier send cannot be "
     + "ruled out yet, so nothing was sent");
@@ -130,6 +130,7 @@ export async function batchRun(e: BatchEnv, r: SessionRequest,
       if (got === "live" || got.turns === 0) return got;
       return { ...got, recorded: () => e.keep.drop(key) };
     }
+    r.emit({ kind: "waiting" });
     await e.sleep(e.everyMs);
   }
   return fail(`batch ${id} did not end in time`);

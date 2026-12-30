@@ -76,9 +76,10 @@ export const MARKETING_LIFECYCLE = {
       },
     ],
     cadence: "quarterly",
-    clientApproval: "always",
+    clientApproval: "none",
     release: true,
-    releasedBy: "client",
+    releasedBy: "agent",
+    releaseSeat: "account-manager",
     feeds: [],
   },
   "engagement-log": {
@@ -160,9 +161,10 @@ export const MARKETING_LIFECYCLE = {
     ],
     needsFields: ["budget.mediaMonthly", "budget.platformPayer"],
     cadence: "quarterly",
-    clientApproval: "always",
+    clientApproval: "none",
     release: true,
-    releasedBy: "client",
+    releasedBy: "agent",
+    releaseSeat: "performance-lead",
     feeds: [],
   },
   "campaign-build": {
@@ -927,10 +929,17 @@ export const MARKETING_LIFECYCLE = {
       },
     ],
     cadence: "monthly",
+<<<<<<< HEAD
     holds: "plan",
     clientApproval: "always",
+||||||| merged common ancestors
+    clientApproval: "always",
+=======
+    clientApproval: "none",
+>>>>>>> origin/claude/w-fourth-join
     release: true,
-    releasedBy: "client",
+    releasedBy: "agent",
+    releaseSeat: "account-manager",
     feeds: [],
   },
   "copy-deliverable": {
@@ -1179,10 +1188,17 @@ export const MARKETING_LIFECYCLE = {
     needsFields: ["people.approver"],
     notLive: true,
     cadence: "monthly",
+<<<<<<< HEAD
     holds: "plan",
     clientApproval: "always",
+||||||| merged common ancestors
+    clientApproval: "always",
+=======
+    clientApproval: "none",
+>>>>>>> origin/claude/w-fourth-join
     release: true,
-    releasedBy: "client",
+    releasedBy: "agent",
+    releaseSeat: "account-manager",
     feeds: ["social-report"],
   },
   "video-brief": {
@@ -1416,10 +1432,17 @@ export const MARKETING_LIFECYCLE = {
     ],
     needsFields: ["budget.mediaMonthly"],
     cadence: "monthly",
+<<<<<<< HEAD
     holds: "plan",
     clientApproval: "always",
+||||||| merged common ancestors
+    clientApproval: "always",
+=======
+    clientApproval: "none",
+>>>>>>> origin/claude/w-fourth-join
     release: true,
-    releasedBy: "client",
+    releasedBy: "agent",
+    releaseSeat: "managing-director",
     feeds: ["performance-report"],
   },
   "roadmap-90d": {

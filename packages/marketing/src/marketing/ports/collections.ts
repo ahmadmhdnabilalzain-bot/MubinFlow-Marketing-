@@ -80,8 +80,13 @@ import {
   MarketingFollowUp, MarketingAssetRecord, marketingAssetKey,
 } from "@payroll/contract";
 import { MarketingGateRecord } from "../services/gate-record";
+<<<<<<< HEAD
 import { MarketingPlanShown } from "../services/plan-shown";
 import { MarketingHeldPayment } from "../services/billing-held";
+||||||| merged common ancestors
+import { MarketingPlanShown } from "../services/plan-shown";
+=======
+>>>>>>> origin/claude/w-fourth-join
 import {
   MarketingShownOptions, marketingShownOptionsKey,
 } from "../services/shown-options";
@@ -126,7 +131,6 @@ export const MARKETING_COLLECTIONS = {
   "queue-item": def(MarketingQueueItem, (r) => r.id),
   flag: def(MarketingFlag, (r) => r.id, true),
   classification: def(MarketingClassification, (r) => r.event, true),
-  "plan-shown": def(MarketingPlanShown, (r) => r.approval, true),
   "client-request": def(MarketingClientRequest, (r) => r.id, true),
   "client-change": def(MarketingClientChange, (r) => r.id, true),
   "revision-order": def(MarketingRevisionOrder, (r) => r.id),

@@ -74,7 +74,13 @@ function director(ctx, f, order, base, { name = 'page-review',
     writeReview(path.join(dir, `${name}.md`), {
       text: r.text, inputTokens: r.units?.tokensIn ?? 0, outputTokens:
       r.units?.tokensOut ?? 0, thoughtTokens: 0 }, r.model ?? MODEL,
+<<<<<<< HEAD
     r.costUsd.toFixed(4), ['skills/creative-director/SKILL.md']);
+||||||| merged common ancestors
+    r.costUsd.toFixed(4), ['skills/creative-director/SKILL.md']));
+=======
+    r.costUsd.toFixed(4)));
+>>>>>>> origin/claude/w-fourth-join
     put(kept, { of, text: r.text });
     return r.text;
   };

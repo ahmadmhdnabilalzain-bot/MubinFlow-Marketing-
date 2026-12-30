@@ -103,13 +103,33 @@ export function createFrameViewer(c: ViewerConfig): MarketingViewer {
   async function ask(cuts: Cut[], refs: Ref[], still: boolean) {
     const calls: { name: string; input: unknown }[] = [];
     const t = { said: "", submitted: undefined as unknown };
+<<<<<<< HEAD
     const ctl = new AbortController();
     const timer = setTimeout(() => ctl.abort(), limits.maxSeconds * 1000);
+||||||| merged common ancestors
+    const ctl = new AbortController();
+    const quiet = quietWatch(limits, () => ctl.abort());
+=======
+>>>>>>> origin/claude/w-fourth-join
     const end: SessionEnd = await c.session.run({
       system: still ? SYSTEM_STILL : SYSTEM, model: c.model,
       first: firstMessage(cuts.length, refs.length, earlyFrames(cuts),
+<<<<<<< HEAD
         still), tools: tools(still), native: [], limits, signal: ctl.signal,
       emit: (e) => { if (e.kind === "message") t.said += `${e.text}\n`; },
+||||||| merged common ancestors
+        still), tools: tools(still), native: [], limits, signal: ctl.signal,
+      emit: (e) => {
+        quiet.heard();
+        if (e.kind === "message") t.said += `${e.text}\n`;
+      },
+=======
+        still), tools: tools(still), native: [], limits,
+          signal: new AbortController().signal,
+      emit: (e) => {
+        if (e.kind === "message") t.said += `${e.text}\n`;
+      },
+>>>>>>> origin/claude/w-fourth-join
       dispatch: async (name, input): Promise<ToolReply> => {
         calls.push({ name, input });
         if (name === "show_frames") return frameReply(cuts, refs);
@@ -118,7 +138,13 @@ export function createFrameViewer(c: ViewerConfig): MarketingViewer {
           return { text: "Report received.", images: [] };
         }
         return { text: "Refused.", images: [] };
+<<<<<<< HEAD
       } }).finally(() => clearTimeout(timer));
+||||||| merged common ancestors
+      } }).finally(() => quiet.done());
+=======
+      } });
+>>>>>>> origin/claude/w-fourth-join
     return { end, calls, ...t };
   }
 

@@ -1,8 +1,14 @@
-export { serviceIds, storedServices } from "./pack-scope";
+export { serviceIds, storedServices } from "./services";
 export { createRunner, sessionFor, type RunnerConfig } from "./runner";
+<<<<<<< HEAD
+||||||| merged common ancestors
+export { quietWatch } from "./quiet";
+=======
+export { quietWatch } from "./quiet";
+export { longWatch, type LongRun } from "./long-run";
+>>>>>>> origin/claude/w-fourth-join
 export { readAgentFile, type AgentFile } from "./definition";
 export { buildSystemPrompt, buildTaskMessage, asData } from "./prompt";
-export { PackAccess } from "./packs";
 export { sdkSession } from "./sdk-session";
 export { keptAnswer, type Kept } from "./kept-answer";
 export {
@@ -31,9 +37,6 @@ export {
   marketingCouncilDirector, marketingCouncilMembers,
   type MarketingCouncilSeatsConfig,
 } from "./council-members";
-export {
-  marketingFloorSeats, type MarketingFloorSeatsConfig,
-} from "./floor-seats";
 export {
   chatSession, loopSession, type ChatSessionOptions, type LoopSessionOptions,
 } from "./loop-session";

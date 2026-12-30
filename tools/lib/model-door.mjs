@@ -1,35 +1,25 @@
-// The knowledge door (LEDGER 4sk). Every model call an agent makes
-// names a role. The door resolves it to a roster agent, loads the
-// agent's knowledge packs and the rule modules bound to the role
-// (org/model-door.json), and REFUSES the call when any is missing or
-// empty. It returns the text the call must carry and the record of
-// what it carried (pack ids with content hashes, the rules version),
-// which the usage gateway files with the call. A module with a
-// `check` also judges the agent's output (`checkOutput`) before it is
-// stored or shown. "The agent did not have or use the rule" is a
-// wiring fault, fixed here and proved by tools/model-door.test.mjs.
+// The model door (LEDGER 4sk). Every model call of an agent goes through
+// it: it adds the owner's rules of the call's service, the rule modules
+// (org/model-door.json) and the signed brief, and judges the output with
+// the modules' checks. No knowledge pack, pool page or guide is read
+// (LEDGER 5dt).
+import { marketingExamplesBlock }
+  from "../../packages/contract/src/marketing-examples.ts";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { materialsText } from "./order-materials.mjs";
-import { carriedOf } from "./door-carried.mjs";
-import { SKILL_REF, open as openSegment, poolRecord, mapAt, PoolRefusal,
-  SERVICES } from "./knowledge-pool.mjs";
-import { loadMap } from "./pool-map.mjs";
-import { packOf, retrieve, passageBlock } from "./pool-retrieve.mjs";
-import { isLean, leanRules, stepBlocks, stepKeeps }
-  from "./rule-binding.mjs";
+import { cardsFor } from "./ledger-scope.mjs";
+import { SEAT_LINES } from "./seat-lines.mjs";
+import { gateLines } from "./web-gate-rules.mjs";
 import { isTalk, talkPrefix } from "./talk-core.mjs";
-import { baseOf } from "./action-steps.mjs";
-import { forCall, judging, actionContext } from "./actions.mjs";
-import { cacheMark, cacheMarkProblems, messageOf, stableOf, systemWith }
+import { cacheMark, cacheMarkProblems, stableOf, systemWith }
   from "./prompt-cache.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const REPO = path.join(HERE, "..", "..");
 const sha = (b) => crypto.createHash("sha256").update(b).digest("hex");
-const cache = new Map();
 
 /** A call that was not made because the agent's knowledge or rules
  * are not all there. */
@@ -57,48 +47,6 @@ export function registry(root = REPO) {
   return JSON.parse(t);
 }
 
-/** The pack ids an agent lists in its frontmatter. */
-export function packIds(root, agent) {
-  const t = read(root, `agents/${agent}/agent.md`);
-  if (!t) throw new DoorRefusal(`agents/${agent}/agent.md is missing`);
-  const head = t.split("\n").slice(0, 80);
-  const at = head.findIndex((l) => /^skills:\s*$/.test(l));
-  if (at < 0) return [];
-  const ids = [];
-  for (const l of head.slice(at + 1)) {
-    const m = SKILL_REF.exec(l);
-    if (!m) break;
-    ids.push(m[1]);
-  }
-  return ids;
-}
-
-function walk(dir, out = []) {
-  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-    const p = path.join(dir, e.name);
-    if (e.isDirectory()) walk(p, out); else out.push(p);
-  }
-  return out.sort();
-}
-
-/** The content hash of a pack: every file's path and bytes. */
-export function packHash(root, id) {
-  const dir = path.join(root, "skills", id);
-  const card = path.join(dir, "SKILL.md");
-  if (!fs.existsSync(card) || fs.readFileSync(card, "utf8").trim()
-    .length < 20) throw new DoorRefusal(`pack ${id} is missing or `
-    + "its SKILL.md is empty");
-  const key = `${dir}:${fs.statSync(card).mtimeMs}`;
-  if (!cache.has(key)) {
-    const h = crypto.createHash("sha256");
-    for (const f of walk(dir)) {
-      h.update(path.relative(dir, f)).update(fs.readFileSync(f));
-    }
-    cache.set(key, h.digest("hex"));
-  }
-  return cache.get(key);
-}
-
 /** The roster agent a role names, or a refusal. */
 export function agentOf(role, root = REPO) {
   const id = role;
@@ -122,65 +70,45 @@ function wholeSet(reg) {
   return mods;
 }
 
-/** The services a call names, as roster ids in the map's order; a
+/** The names and rule modules of the services (org/door-services.json). */
+function serviceTable(root) {
+  const t = read(root, "org/door-services.json");
+  if (!t) throw new DoorRefusal("org/door-services.json is missing");
+  return JSON.parse(t);
+}
+
+/** The services a call names, as roster ids in the table's order; a
  * call with none (or an unknown one) is refused (4tz). */
 export function servicesOf(raw, root = REPO) {
-  const map = loadMap(root);
-  if (!map) throw new DoorRefusal("org/knowledge-map.json is missing");
+  const map = serviceTable(root);
   const list = [].concat(raw ?? []).filter((x) => x
     && !map.ignore?.includes(x));
-  if (list.length === 0) throw new DoorRefusal("the call names no service"
-    + ": every call opens the pool of its service first");
+  if (list.length === 0) {
+    throw new DoorRefusal("the call names no service");
+  }
   const ids = list.map((x) => map.aliases?.[x] ?? x);
   const bad = ids.find((x) => !map.services[x]);
-  if (bad) throw new DoorRefusal(`"${bad}" is not a service in the map`);
-  return SERVICES.filter((x) => ids.includes(x));
-}
-
-/** The map of the call's services, the same for every seat (a stable
- * cache prefix): each segment's entry, and how to open one. */
-export function poolNotice(services, root = REPO) {
-  const lines = ["## The knowledge pool: a map of what exists", "",
-    "Rules and order steps are above, whole. The segments below are what",
-    "else the pool holds for your service. The passages for this task",
-    "come after your packs. You work from what is given: if something",
-    "you need is not here, say what it is. A seat with a shell may open",
-    "a segment: node tools/pool.mjs open <service>/<segment>."];
-  for (const s of services) {
-    lines.push("", `### ${s}`);
-    for (const g of mapAt(s, root)) {
-      lines.push(`- ${g.id.split("/")[1]} (${g.files} files, `
-        + `${Math.round(g.bytes / 1024)} KB): ${g.holds}. ${g.when}.`);
-    }
-  }
-  return lines.join("\n");
-}
-
-/** What every call of these services carries whole: the rules, then
- * the order steps (routes, rounds, sequences); unique files, in the
- * services' order. An item that binds other services only is cut. */
-function ruleFiles(services, root) {
-  const seen = new Map();
-  for (const seg of ["rules", "order-steps"]) {
-    for (const s of services) {
-      for (const f of openSegment(s, seg, { root, text: true,
-        scope: services }).files) {
-        if (f.inline && !seen.has(f.path)) seen.set(f.path, f);
-      }
-    }
-  }
-  return [...seen.values()];
+  if (bad) throw new DoorRefusal(`"${bad}" is not a service`);
+  return Object.keys(map.services).filter((x) => ids.includes(x));
 }
 
 /** The modules the services map to, in registry order; a module the
- * registry lacks, or one no service maps, is a refusal. */
+ * registry lacks is a refusal. */
 function serviceModules(mods, services, root) {
-  const map = loadMap(root);
-  const ids = new Set(services.flatMap((s) => map.services[s].rules));
+  const map = serviceTable(root);
+  const ids = new Set(services.flatMap((s) => map.services[s]));
   const lacking = [...ids].filter((id) => !mods.some((m) => m.id === id));
   if (lacking.length) throw new DoorRefusal(`service rule ${lacking
     .join(", ")} is not a module of the door`);
   return mods.filter((m) => ids.has(m.id));
+}
+
+/** The owner's rules of the services, one line each (LEDGER cards). */
+function ownerRules(services, root) {
+  const cards = cardsFor(root, services);
+  if (!cards?.length) throw new DoorRefusal("no owner rules can be read "
+    + "for " + services.join(", "));
+  return cards.map((c) => `- ${c.id}: ${c.text}`).join("\n");
 }
 
 /** The brief of the call's order. Only a call that makes the brief
@@ -192,6 +120,12 @@ function briefFor(opts, root) {
     throw err;
   }
 }
+
+/** The order record's examples as words; none when the signed brief
+ * already holds them or the order keeps no list. */
+const examplesOf = (ord, raw) => Array.isArray(ord.benchmarks)
+  && !raw.includes("\"clientExamples\"")
+  ? marketingExamplesBlock(ord.benchmarks) : "";
 
 /** The signed brief of an order with its amendments, in full, or a
  * refusal: missing, unsigned, or older than its latest amendment. */
@@ -222,7 +156,8 @@ export function briefOf(order, jobsRoot, root = REPO) {
   }
   const body = `${raw}\n${JSON.stringify(amendments)}${sources}`;
   return { sha256: sha(body), version: env.version ?? null,
-    amendments: amendments.length, text: [`## The signed brief of order `
+    amendments: amendments.length, examples: examplesOf(ord, raw),
+    text: [`## The signed brief of order `
       + `${order} (version ${env.version}), with its amendments`, "",
     JSON.stringify(JSON.parse(raw)), "", "### Amendments",
     JSON.stringify(amendments),
@@ -245,95 +180,49 @@ function moduleText(root, m, agent) {
     text: m.inline === "whole" ? files.join("\n\n") : "" };
 }
 
+// every website call is told every gate its page must pass; by service,
+// never by agent, so the prefix stays one cacheable part
+function seatBlock(services) {
+  const gates = services.includes("website");
+  return ["### Lines that bind every seat",
+    ...SEAT_LINES.map((t) => `- ${t}`), "",
+    ...(gates ? ["### What the build checks on a website page",
+      ...gateLines(), ""] : [])];
+}
+
 /** Assembles what a call of `role` carries, or throws DoorRefusal. */
 export function assemble(role, root = REPO, opts = {}) {
   const reg = registry(root);
   const agent = agentOf(role, root);
-  const ids = packIds(root, agent);
-  if (ids.length === 0) throw new DoorRefusal(`agent ${agent} lists `
-    + "no knowledge packs");
-  const packs = ids.map((id) => ({ id,
-    sha256: packHash(root, id).slice(0, 16) }));
   const services = servicesOf(opts.service ?? opts.services, root);
-  const set = serviceModules(wholeSet(reg), services, root);
-  let files;
-  try { files = ruleFiles(services, root); } catch (e) {
-    if (e instanceof PoolRefusal) throw new DoorRefusal(e.message);
-    throw e;
-  }
-  const inSeg = new Set(files.map((f) => f.path));
-  const mods = set.map((m) => ({ m, ...moduleText(root, m, agent),
-    ...(m.files.every((f) => inSeg.has(f)) ? { dup: true } : {}) }));
+  const mods = serviceModules(wholeSet(reg), services, root)
+    .map((m) => ({ m, ...moduleText(root, m, agent) }));
   const brief = opts.order ? briefFor(opts, root) : null;
   if (!mods.some((x) => x.m.id === "mistakes-of-agents")) {
     throw new DoorRefusal("no rule module is bound to " + agent);
   }
+  const cards = ownerRules(services, root);
   const version = sha(`${reg.version}${mods.map((x) => x.hash)
-    .join("")}${files.map((f) => f.sha).join("")}`).slice(0, 12);
+    .join("")}${cards}`).slice(0, 12);
+  // a reply in a client talk carries a small core (talk-core.mjs)
+  const talk = isTalk(opts.step);
   const rules = { version, services,
     modules: mods.map((x) => ({ id: x.m.id,
       sha256: x.hash.slice(0, 12) })),
-    ...(isTalk(opts.step) ? { sent: "talk-core" } : {}) };
-  const pool = poolRecord(services, { root });
-  // The stable part first, so a call can cache it: the rules (the same
-  // for every agent, in the registry's order), then the order's brief
-  // (the same for every agent on the order); the agent's own pack list
-  // comes last (LEDGER 4sk, W-T6).
-  // a reply in a client talk carries a small core (talk-core.mjs)
-  const talk = isTalk(opts.step);
-  const act = talk ? { ids: [], block: "", gaps: [], record: {} }
-    : actionsOf(opts, root);
-  // a film or picture maker is sent the rules that bind its action; the
-  // reviewer and everything else get all of them (4zn)
-  const lean = !judging(opts) && isLean(act.ids, root);
-  const blocks = [...files.map((f) => [f.path, f.text]),
-    ...mods.filter((x) => x.text && !x.dup).map((x) => [x.m.id, x.text])];
-  const notice = poolNotice(services, root);
-  // a flow step with its own row (the concept) is sent that step's rules
-  const bound = stepBlocks(blocks, ruleStepOf(opts), root);
+    ...(talk ? { sent: "talk-core" } : {}) };
   const prefix = talk ? talkPrefix(root)
-    : lean ? leanRules(blocks, act.ids, opts.actionText
-    ?? opts.query ?? "", root)
     : ["## Rules that bind you on every call", "",
-      ...bound.flatMap(([name, body]) => [`### ${name}`, body, ""]),
-      notice, ""].join("\n");
-  // the order's brief comes after the role's own words (stable first:
-  // the service's pool, the role, the order, the message; W-CACHE)
-  const order = brief?.text ?? "";
-  // the passages of this task come after the stable prefix, so the
-  // prefix stays one cacheable block (4tz); their ids go on the record
-  // the guides of the call's actions (4zn); retrieval by words is only
-  // an addition, and never repeats a file the guides already carry
-  const had = new Set((act.record.opened ?? []).map((x) => x.file));
-  // what a task's passages are chosen for; other crafts' pages only
-  // when the call's actions open them
-  const wants = opts.query && !lean && !talk ? { services, role: agent,
-    kind: opts.stepKind, ...(had.size ? { opened: { actions: act.ids,
-      packs: new Set([...had].map(packOf)) } } : {}) } : undefined;
-  // `picked`: chosen by meaning before the door (lib/picked-pages.mjs)
-  // a run of several calls (`queries`) is given what any of them would
-  // retrieve, in one order, so every call carries the same passages
-  const found = () => (opts.queries ? [...new Map(opts.queries
-    .flatMap((query) => retrieve({ ...wants, query, root }))
-    .map((p) => [p.id, p])).values()]
-    : opts.picked ?? retrieve({ ...wants, query: opts.query, root }));
-  const passages = (wants ? found() : []).filter((p) => !had.has(p.path));
-  pool.guides = { ...act.record, ...(lean ? { lean: true } : {}) };
-  if (passages.length) pool.passages = passages.map((p) => ({ id: p.id,
-    sha: p.sha }));
-  pool.carried = carriedOf({ root, files, mods, lean, passages,
-    opened: act.record.opened });
-  // the system text (prefix, the call's own system, this tail) must be
-  // the same bytes on every call of a role, or the API's cache misses
-  // all of it: the per-call passages go in the MESSAGE (`withPassages`)
-  const tail = ["## Your knowledge packs", "", packs.map((p) =>
-    `- ${p.id} (${p.sha256})`).join("\n")].join("\n");
-  return { agent, packs, rules, pool, prefix, tail, order, passages, wants,
-    gate: opts.gate, guides: act.block, gaps: act.gaps,
-    ...(opts.byStep ? { stepGuides: true } : {}),
-    ...(opts.queries ? { shared: true } : {}),
-    passageBlock: passageBlock(passages),
-    text: `${prefix}\n${tail}${order ? `\n${order}` : ""}`,
+      `### Owner rules for ${services.join(" and ")} client work`, cards,
+      "", ...seatBlock(services),
+      ...mods.filter((x) => x.text)
+        .flatMap((x) => [`### ${x.m.id}`, x.text, ""])].join("\n");
+  // the order's brief comes after the role's own words, so the stable
+  // part stays one cacheable prefix (4sk, W-CACHE)
+  // the client's examples ride with the brief (5dv); a blind read has none
+  const order = [brief?.text, opts.blind === true ? "" : brief?.examples]
+    .filter(Boolean).join("\n\n");
+  return { agent, rules, prefix, tail: "", order, gate: opts.gate,
+    text: `${prefix}${order ? `\n${order}` : ""}`,
     ...(brief ? { brief: brief.pending ? { pending: true }
       : { sha256: brief.sha256, version: brief.version,
         amendments: brief.amendments } } : {}),
@@ -342,39 +231,14 @@ export function assemble(role, root = REPO, opts = {}) {
         || x.m.checkRoles.includes(agent))).map((x) => x.m.check) };
 }
 
-
-/** The step whose row bounds a call: the flow's, else the call's own. */
-const ruleStepOf = (opts) => actionContext().ruleStep
-  ?? baseOf(opts.step ?? "");
-
-function actionsOf(opts, root) {
-  // a planted test repository with no action list declares nothing
-  if (opts.filling || (!opts.actions?.length
-    && !fs.existsSync(path.join(root, "org", "actions.json")))) {
-    return { ids: [], block: "", gaps: [], record: {} };
-  }
-  const s = opts.byStep;
-  const got = forCall({ declared: opts.actions, kind: opts.kind,
-    text: opts.actionText ?? opts.query ?? "", model: opts.renderModel,
-    review: opts.stepKind === "review", root,
-    keep: stepKeeps(ruleStepOf(opts), root),
-    // a step row has already said whether it judges
-    ...(s ? { only: ["arabic-wording"] } : { step: opts.step }) });
-  return s?.gap ? { ...got, gaps: [s.gap, ...got.gaps] } : got;
-}
-
-/** What the usage line records of a call's knowledge. */
-export const recordOf = (k) => ({ agent: k.agent, packs: k.packs,
-  rules: k.rules, rulesVersion: k.rules.version, pool: k.pool,
-  briefHash: k.brief?.sha256 ?? null,
+/** What the usage line records of what a call carried. */
+export const recordOf = (k) => ({ agent: k.agent, rules: k.rules,
+  rulesVersion: k.rules.version, briefHash: k.brief?.sha256 ?? null,
+  ...(k.makerPages ? { makerPages: k.makerPages } : {}),
   ...(k.brief ? { brief: k.brief } : {}) });
 
-/** The message with this call's passages in front. The guides are in
- * the cached system text (`withKnowledge`), not here. */
-export const withPassages = (text, k) => messageOf(text, k);
-
 /** The system prompt with the door's text appended; `own` is the
- * caller's guides that are the same on every call of its step. */
+ * caller's own words that are the same on every call of its step. */
 export const withKnowledge = (system, k, own) => systemWith(k, system, own);
 
 /** Judges an output against the rules the call carried: the faults,
@@ -403,21 +267,11 @@ function anthropicSystem(params, k) {
   // four marks at most: with guides, the role's words take none
   const words = own.map((b, i) => !guides && i === own.length - 1
     ? mark(b) : b);
-  const rest = [...words, { type: "text", text: k.tail },
+  const rest = [...words,
     ...(k.order ? [{ type: "text", text: k.order }] : [])];
-  if (guides || k.order) rest.push(mark(rest.pop()));
+  if ((guides || k.order) && rest.length) rest.push(mark(rest.pop()));
   return [mark({ type: "text", text: k.prefix }),
     ...(guides ? [mark({ type: "text", text: guides })] : []), ...rest];
-}
-
-/** Guides picked from the task's words, once, in the first user
- * message: a later turn of a tool loop opens with its tool results. */
-function beforeTask(messages, key, block, k) {
-  const last = messages?.find?.((x) => (x.role ?? "user") === "user");
-  if (!k.guides || k.stepGuides || !last) return;
-  const own = typeof last[key] === "string" ? [block(last[key])]
-    : last[key] ?? [];
-  last[key] = [block(k.guides), ...own];
 }
 
 /** Puts the door's text into the system part of a model request body
@@ -429,11 +283,11 @@ function beforeTask(messages, key, block, k) {
  * other case has a `why`, and the gateway refuses the call. */
 export function inject(provider, body, k) {
   if (typeof body !== "string") return { body, delivered: false,
-    why: "the body is not text, so it cannot carry the pool" };
+    why: "the body is not text, so it cannot carry the rules" };
   let j;
   try { j = JSON.parse(body); } catch {
     return { body, delivered: false,
-      why: "the body is not JSON, so it cannot carry the pool" };
+      why: "the body is not JSON, so it cannot carry the rules" };
   }
   if (IMAGE_MODEL.test(String(j.model ?? ""))) {
     return { body, delivered: false, exempt: "image-model" };
@@ -444,14 +298,10 @@ export function inject(provider, body, k) {
         || typeof x.params !== "object");
       if (bad >= 0 || j.requests.length === 0) return { body,
         delivered: false, why: "a batch request has no params to carry "
-          + "the pool" };
+          + "the rules" };
       for (const x of j.requests) x.params.system = anthropicSystem(
         x.params, k);
     } else j.system = anthropicSystem(j, k);
-    for (const x of j.requests?.map((r) => r.params) ?? [j]) {
-      beforeTask(x.messages, "content", (t) => ({ type: "text", text: t }),
-        k);
-    }
     const bad = cacheMarkProblems(j);
     if (bad.length) return { body, delivered: false, why: bad[0] };
   } else if (provider === "google") {
@@ -462,26 +312,9 @@ export function inject(provider, body, k) {
       : cur?.parts ?? [];
     const guides = stableOf(k);
     j[key] = { parts: [{ text: k.prefix },
-      ...(guides ? [{ text: guides }] : []), ...own, { text: k.tail },
+      ...(guides ? [{ text: guides }] : []), ...own,
       ...(k.order ? [{ text: k.order }] : [])] };
-    beforeTask(j.contents, "parts", (t) => ({ text: t }), k);
   } else return { body, delivered: false,
-    why: `no way to carry the pool in a ${provider} request` };
+    why: `no way to carry the rules in a ${provider} request` };
   return { body: JSON.stringify(j), delivered: true };
-}
-
-/** What a call of these services must carry whole that its system
- * text does not: rule files and modules. [] when it has them all. */
-export function missingRules(services, text, root = REPO) {
-  const svc = servicesOf(services, root);
-  const miss = ruleFiles(svc, root).filter((f) => !text.includes(
-    `### ${f.path}`) || !text.includes(f.text)).map((f) => f.path);
-  const mods = serviceModules(wholeSet(registry(root)), svc, root);
-  for (const m of mods) {
-    const t = moduleText(root, m, "").text;
-    const have = m.files.every((f) => ruleFiles(svc, root)
-      .some((x) => x.path === f));
-    if (!have && t && !text.includes(t)) miss.push(m.id);
-  }
-  return miss;
 }

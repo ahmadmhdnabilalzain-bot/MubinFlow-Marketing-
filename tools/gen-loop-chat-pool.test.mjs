@@ -7,7 +7,7 @@ import { chatSession } from "./lib/gen-loop-chat.mjs";
 import { loopConfig } from "./lib/gen-loop-config.mjs";
 import { assemble } from "./lib/model-door.mjs";
 import { estimateSeatUsd } from "./lib/seat-cost.mjs";
-import { SERVICES } from "./lib/knowledge-pool.mjs";
+import { SERVICES } from "./lib/rules-kinds.mjs";
 
 const real = { ...loopConfig(), reviewHold: { held: true } };
 
@@ -30,7 +30,7 @@ test("a chat's first message does not carry the segments again", async () => {
     assert.ok(first.endsWith("Where is my zip?"));
     assert.ok(!first.includes("Banned UI"), s);
     const ids = end.loop.pool.segments.map((x) => x.id);
-    assert.deepEqual(ids, [`${s}/rules`, `${s}/order-steps`]);
+    assert.deepEqual(ids, [`${s}/rules`]);
   }
 });
 

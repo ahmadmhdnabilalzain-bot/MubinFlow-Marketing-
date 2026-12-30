@@ -2,7 +2,6 @@
 // the seat, the chat's own door, a card number (nothing kept) and a
 // password (kept blanked). Then it is stored and the turn started.
 import { randomUUID } from "node:crypto";
-import { tooLong } from "@payroll/marketing-client-api/limits";
 import {
   marketingCardRefusal, marketingScrubbed,
 } from "@payroll/marketing/marketing";
@@ -58,7 +57,12 @@ async function keep(seat: Client, talk: string,
   msg: { id: string; text: string }): Promise<Posted> {
   const text = msg.text.trim();
   if (!text) return no("empty");
+<<<<<<< HEAD
   if (tooLong(text, "chat")) return no("too-long");
+||||||| merged common ancestors
+  if (tooLong(text)) return no("too-long");
+=======
+>>>>>>> origin/claude/w-fourth-join
   const card = marketingCardRefusal(text);
   if (card && !card.ok) return no(card.code);
   const n = talkName(talk);
@@ -115,7 +119,12 @@ export async function postFiles(seat: Client, talk: string,
   msg: { id: string; text: string },
   files: { name: string; bytes: Uint8Array }[]): Promise<Posted> {
   if (files.length === 0) return no("empty");
+<<<<<<< HEAD
   if (tooLong(msg.text, "chat")) return no("too-long");
+||||||| merged common ancestors
+  if (tooLong(msg.text)) return no("too-long");
+=======
+>>>>>>> origin/claude/w-fourth-join
   const card = marketingCardRefusal(msg.text);
   if (card && !card.ok) return no(card.code);
   const door = await talkDoor(seat, talkName(talk), true);

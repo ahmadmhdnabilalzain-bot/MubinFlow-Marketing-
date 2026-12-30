@@ -68,7 +68,7 @@ const form = () => {
   for (const [k, v] of [["platform", "meta"], ["platform", "tiktok"],
     ["meta-page", "yes"], ["tiktok-identity", "yes"],
     ["goal", "awareness"], ["emirate", "dubai"], ["language", "english"],
-    ["budget", "12000"], ["tier", ""]] as const) f.append(k, v);
+    ["budget", "12000"], ["tier", "start"]] as const) f.append(k, v);
   return marketingAdsFormFields(f);
 };
 const order = { id: "o-media", service: "paid-social" };
@@ -91,6 +91,11 @@ describe("the ad's own file, end to end", () => {
     const film = await upload("b.mp4",
       made("b.mp4", "1080x1920", "-pix_fmt", "yuv420p"), ["tiktok"]);
     expect(film).toMatchObject({ ok: true, unfit: [] });
+    const open = form() as Record<string, unknown>;
+    await adsFormStore(h.db, h.time.iso).save(CLIENT, order.id,
+      { ...open, tier: null });
+    expect(await ready()).toContain("Choose your package");
+    await adsFormStore(h.db, h.time.iso).save(CLIENT, order.id, open);
     expect(await ready()).toBeUndefined();
     const kept = await h.ports.store.get(CLIENT, "intake", CLIENT);
     expect(kept.record.files.filter((f: any) => f.purpose === "ad-media"))
@@ -122,6 +127,21 @@ describe("the ad's own file, end to end", () => {
       expect(await found("youtube")).toBe("image");
       // the newest file is the logo: Meta keeps the film all the same
       expect(await found("meta")).toBe("video");
+    }, 100_000);
+
+  it("takes the film behind a link on its own road, a film alone",
+    async () => {
+      const still = await upload("c.png",
+        made("c.png", "512x512", "-frames:v", "1"), ["youtube"], "ad-film");
+      expect(still).toMatchObject({ ok: false });
+      expect(still.why).toContain("MP4");
+      const film = await upload("yt.mp4", made("yt.mp4", "1280x720",
+        "-pix_fmt", "yuv420p"), ["meta", "youtube"], "ad-film");
+      expect(film).toMatchObject({ ok: true, unfit: [] });
+      expect(await clientAssets(h).film(CLIENT)).toBe(film.ref);
+      // it is not one of the pictures and films the platforms run
+      expect((await clientAssets(h).files(CLIENT)).map((f) => f.ref))
+        .not.toContain(film.ref);
     }, 100_000);
 
   it("refuses a type no ad takes", async () => {
