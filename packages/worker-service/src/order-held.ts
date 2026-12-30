@@ -275,8 +275,9 @@ export async function closeRows(e: JobEnv, client: string,
 
 /** A step of the order ran: a row of that step (or one that names none)
  * that a person ever answered is over, however often it was raised again,
- * so none stays open on work done. A failure leaves it for the next step
- * that runs; the step itself stands. */
+ * so none stays open on work done. A failure is logged as an error and
+ * not thrown: the step stands, and a throw would run it, and pay for it,
+ * again. Its rows stay open, before a person. */
 export async function closeAnswered(e: JobEnv, client: string,
   order: string, at: string, step?: string): Promise<void> {
   try {
