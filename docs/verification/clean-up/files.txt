@@ -11613,3 +11613,28 @@ jobs/mubinflow-social-1/lifts/social-piece-p1-social-v6.lift.json | lift of a tr
 jobs/mubinflow-social-1/lifts/social-piece-p1-social-v7.lift.json | lift of a trial order the owner said goes (5do) | path, name in code and tests | 145 | b54eca20bf229451
 jobs/mubinflow-social-1/lifts/social-piece-p1-social-v8.lift.json | lift of a trial order the owner said goes (5do) | path, name in code and tests | 145 | 72e3a75107f928b6
 jobs/mubinflow-social-1/lifts/social-piece-p1-social-v9.lift.json | lift of a trial order the owner said goes (5do) | path, name in code and tests | 145 | 31180c07c13388ae
+
+## added after the unused check: docs/assessment/confirmation/tasks (23; not in the totals above)
+docs/assessment/confirmation/tasks/account-manager.md | task sheets of the old audit, whose answers go | path, name, folder in code, tests, data, kept papers | 4990 | 0ae6d7a0094870eb
+docs/assessment/confirmation/tasks/arabic-editor.md | task sheets of the old audit, whose answers go | path, name, folder in code, tests, data, kept papers | 3755 | 975856f18fef68a4
+docs/assessment/confirmation/tasks/client-onboarding.md | task sheets of the old audit, whose answers go | path, name, folder in code, tests, data, kept papers | 3997 | 91af54c8829ca34f
+docs/assessment/confirmation/tasks/colour-grading.md | task sheets of the old audit, whose answers go | path, name, folder in code, tests, data, kept papers | 4404 | e0c0dec3904d544d
+docs/assessment/confirmation/tasks/community.md | task sheets of the old audit, whose answers go | path, name, folder in code, tests, data, kept papers | 4321 | a2d47cd3af6d22ff
+docs/assessment/confirmation/tasks/compositing.md | task sheets of the old audit, whose answers go | path, name, folder in code, tests, data, kept papers | 4562 | 2551025e541bb151
+docs/assessment/confirmation/tasks/copywriter.md | task sheets of the old audit, whose answers go | path, name, folder in code, tests, data, kept papers | 4860 | 79bda91398d3eca5
+docs/assessment/confirmation/tasks/creative-director.md | task sheets of the old audit, whose answers go | path, name, folder in code, tests, data, kept papers | 4358 | 8326c69f5d572565
+docs/assessment/confirmation/tasks/film-editor.md | task sheets of the old audit, whose answers go | path, name, folder in code, tests, data, kept papers | 4801 | c0f9bd86e7f1ee04
+docs/assessment/confirmation/tasks/graphic-designer.md | task sheets of the old audit, whose answers go | path, name, folder in code, tests, data, kept papers | 7839 | 72adbc8c98887ff4
+docs/assessment/confirmation/tasks/gulf-reader.md | task sheets of the old audit, whose answers go | path, name, folder in code, tests, data, kept papers | 6721 | 5bc2314e7b27bfb4
+docs/assessment/confirmation/tasks/managing-director.md | task sheets of the old audit, whose answers go | path, name, folder in code, tests, data, kept papers | 4203 | 37a24270beee2858
+docs/assessment/confirmation/tasks/marketing-analyst.md | task sheets of the old audit, whose answers go | path, name, folder in code, tests, data, kept papers | 3729 | 1536dfefebaa6ba2
+docs/assessment/confirmation/tasks/marketing-strategist.md | task sheets of the old audit, whose answers go | path, name, folder in code, tests, data, kept papers | 4338 | 36599f938c7135ff
+docs/assessment/confirmation/tasks/performance-lead.md | task sheets of the old audit, whose answers go | path, name, folder in code, tests, data, kept papers | 8225 | a138b7b8ad4b22d9
+docs/assessment/confirmation/tasks/ppc-specialist.md | task sheets of the old audit, whose answers go | path, name, folder in code, tests, data, kept papers | 4653 | e301953be14219b0
+docs/assessment/confirmation/tasks/project-manager.md | task sheets of the old audit, whose answers go | path, name, folder in code, tests, data, kept papers | 5780 | 60c9aab82ce37925
+docs/assessment/confirmation/tasks/quality-reviewer.md | task sheets of the old audit, whose answers go | path, name, folder in code, tests, data, kept papers | 4869 | ae40ec10d786c106
+docs/assessment/confirmation/tasks/seo-specialist.md | task sheets of the old audit, whose answers go | path, name, folder in code, tests, data, kept papers | 8615 | 4007110827c293b7
+docs/assessment/confirmation/tasks/social-media-manager.md | task sheets of the old audit, whose answers go | path, name, folder in code, tests, data, kept papers | 6782 | bed8d671d69209a8
+docs/assessment/confirmation/tasks/sound-design.md | task sheets of the old audit, whose answers go | path, name, folder in code, tests, data, kept papers | 5148 | 353f1588e83ae359
+docs/assessment/confirmation/tasks/trends.md | task sheets of the old audit, whose answers go | path, name, folder in code, tests, data, kept papers | 3742 | 1d6e38a5204b0272
+docs/assessment/confirmation/tasks/web-developer.md | task sheets of the old audit, whose answers go | path, name, folder in code, tests, data, kept papers | 7509 | 9d247cc7826da1c6
