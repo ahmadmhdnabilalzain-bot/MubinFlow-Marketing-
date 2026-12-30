@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio name</title>
+<meta name="description" content="A marketing studio made of
+specialists, from the first brief to the monthly report, for UAE
+businesses.">
+<script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top">Studio name</a>
+  <nav class="nav" aria-label="Main">
+    <a href="#team" data-cursor="Go">Team</a>
+    <a href="#process" data-cursor="Go">Process</a>
+    <a href="#brief" data-cursor="Go">Brief</a>
+  </nav>
+</div></header>
+
+<main id="top">
+<div class="wrap hero">
+  <div>
+    <h1 data-enter>A marketing agency made of specialists.</h1>
+    <p class="lede" data-enter>One specialist for each discipline,
+    working from the first brief to the monthly report. Built for
+    businesses in the UAE.</p>
+    <div class="stack" data-enter>
+      <a class="btn" href="#brief" data-light data-cursor="Go">Send a
+      brief</a>
+      <a class="link" href="#team" data-cursor="Go">Meet the team</a>
+    </div>
+  </div>
+  <canvas class="field-canvas" id="field" data-enter role="img"
+    aria-label="A field of marks that turn to follow the pointer">
+  </canvas>
+</div>
+
+<section class="wrap team" id="team">
+  <div class="team__head">
+    <h2>The people behind the work.</h2>
+    <p>Every specialist hands to the next, so the client talks to one
+    account manager and gets the whole team.</p>
+  </div>
+  <div id="team-view"></div>
+</section>
+
+<section class="wrap process" id="process">
+  <h2>How a project runs.</h2>
+  <ol>
+    <li><span><strong>Onboarding.</strong> Access, brand material and
+      the rules for answering the audience.</span></li>
+    <li><span><strong>Strategy.</strong> Market, audience, positioning
+      and the figures that matter.</span></li>
+    <li><span><strong>Creative.</strong> The brief, the idea, the words
+      in English and Arabic.</span></li>
+    <li><span><strong>Production.</strong> Film, design, social and
+      web, delivered on a calendar.</span></li>
+    <li><span><strong>Reporting.</strong> What moved, what did not, and
+      what we change next.</span></li>
+  </ol>
+</section>
+
+<section class="band" id="brief">
+  <div class="wrap band__grid">
+    <div>
+      <h2>Tell us what you sell.</h2>
+      <p class="lede">A short brief is enough: what the business does,
+      who it sells to and by when you need it.</p>
+    </div>
+    <form class="form" id="brief-form" novalidate>
+      <label class="field">
+        <span class="field__label">Your email</span>
+        <span class="field__box"><input id="email" name="email"
+          type="email" autocomplete="email"
+          placeholder="name@company.ae"></span>
+      </label>
+      <label class="field" id="trn">
+        <span class="field__label">Tax registration number (optional)
+        </span>
+        <span class="field__box"><input name="trn" inputmode="numeric"
+          autocomplete="off" placeholder="100000000000003"
+          aria-describedby="trn-hint"><span class="field__icon"></span>
+        </span>
+        <span class="field__hint" id="trn-hint" aria-live="polite">15
+        digits, numbers only.</span>
+      </label>
+      <div>
+        <div class="row"><div><strong>Arabic and English</strong>
+          <p>Write and edit both languages.</p></div>
+          <button class="tog" type="button" role="switch"
+            aria-checked="true" aria-label="Arabic and English">
+            <span>Off</span><span>On</span><i></i></button></div>
+        <div class="row"><div><strong>Needed within two weeks</strong>
+          <p>We plan the calendar around it.</p></div>
+          <button class="tog" type="button" role="switch"
+            aria-checked="false" aria-label="Needed within two weeks">
+            <span>Off</span><span>On</span><i></i></button></div>
+        <div class="row"><div class="seg" id="scope" role="tablist"
+          aria-label="Type of work"><span class="seg__pill"></span>
+          <button type="button" role="tab" aria-selected="true"
+            data-value="project">One project</button>
+          <button type="button" role="tab" aria-selected="false"
+            data-value="monthly">Monthly</button>
+          <button type="button" role="tab" aria-selected="false"
+            data-value="campaign">Campaign</button></div></div>
+        <input type="hidden" id="scope-value" name="scope"
+          value="project">
+      </div>
+      <div><button class="btn" id="send" type="submit" data-light
+        data-label-idle="Send the brief" data-label-loading="Sending"
+        data-label-done="Brief sent" data-label-error="Try again"><span
+        class="btn__label" aria-live="polite">Send the brief</span>
+      </button></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="wrap foot">
+  <span>Studio name</span>
+  <span>Marketing for businesses in the UAE.</span>
+</footer>
+</body>
+</html>

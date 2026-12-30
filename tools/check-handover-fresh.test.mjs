@@ -1,6 +1,7 @@
-// LEDGER 4uw: injected times only, never the real clock.
+// LEDGER 4uw, 5en: injected times only, never the real clock.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { checkFresh } from './check-handover-fresh.mjs';
 
 const doc = (stamp) => `# Handover\n\n${stamp}\n\nbody\n`;
@@ -24,17 +25,20 @@ test('fresh passes', () => {
   assert.equal(r.ok, true);
   assert.equal(r.gap, 10);
 });
-test('stale by 31 minutes fails', () => {
-  const r = checkFresh(doc(OK), '2026-12-20T15:31:00Z');
+test('stale by 121 minutes fails', () => {
+  const r = checkFresh(doc(OK), '2026-12-20T17:01:00Z');
   assert.equal(r.ok, false);
-  assert.equal(r.gap, 31);
+  assert.equal(r.gap, 121);
 });
-test('exactly 30 minutes passes', () => {
-  assert.equal(checkFresh(doc(OK), '2026-12-20T15:30:00Z').ok, true);
+test('exactly 2 hours passes', () => {
+  assert.equal(checkFresh(doc(OK), '2026-12-20T17:00:00Z').ok, true);
 });
 test('timezone offsets are honoured', () => {
   assert.equal(checkFresh(doc(OK), '2026-12-20T19:20:00+04:00').ok, true);
 });
 test('no commit time checks the stamp only', () => {
   assert.equal(checkFresh(doc(OK)).ok, true);
+});
+test('the handover itself carries a stamp the check can read', () => {
+  assert.equal(checkFresh(fs.readFileSync('HANDOVER.md', 'utf8')).ok, true);
 });

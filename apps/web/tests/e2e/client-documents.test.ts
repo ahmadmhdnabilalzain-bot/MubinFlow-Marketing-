@@ -29,7 +29,7 @@ async function runFolder() {
     tier: "start", lines: [{ kind: "service", description: "Fixture",
       quantity: 1, unitFils: 100, netFils: 100 }], netFils: 100,
     // documents are made only for a paid order (LEDGER 5dw)
-    grossFils: 100, creditFils: 0, state: "paid",
+    grossFils: 100, state: "paid",
     paidAt: "2026-12-01T09:05:00.000Z",
     notices: [], createdAt: "2026-12-01T09:00:00.000Z" });
   if (!made.ok) throw new Error(made.message);

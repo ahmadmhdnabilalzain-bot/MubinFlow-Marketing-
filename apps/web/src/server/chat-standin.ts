@@ -15,11 +15,18 @@ import {
 type Env = Record<string, string | undefined>;
 
 const ANSWERS: Record<string, string> = { site: "none",
-  notReady: "nothing" };
+  notReady: "nothing", testimonials: "none" };
 
 const NEEDS = [{ id: "offer", what: "What is sold", step: "concept",
   why: "the page says it", without: "it is guessed", must: true,
   way: "known" as const, status: "met" as const }];
+
+/** A story line wants the whole story (LEDGER 5dq). */
+const told = (service: MarketingIntakeService, field: string) => {
+  const words = marketingIntakeLine(service, field)?.minWords ?? 0;
+  return Array.from({ length: 1 + Math.floor(words / 3) },
+    () => `answer for ${field}`).join(", ");
+};
 
 const fieldsOf = (service: MarketingIntakeService) => {
   const f = MARKETING_INTAKE_FIELDS[service];
@@ -61,7 +68,9 @@ const floorOf = (service: MarketingIntakeService, turns: Turn[]) => {
   return fieldsOf(service).flatMap((field) => {
     const question = asks.get(field);
     if (question === undefined) {
-      return [{ field, value: ANSWERS[field] ?? `answer for ${field}` }];
+      return [{ field, value: ANSWERS[field]
+        ?? (field === "motion" && service === "website"
+          ? "film" : told(service, field)) }];
     }
     return ours.includes(question)
       ? [{ field, value: "yes", answer, question }] : [];
@@ -102,25 +111,33 @@ function agent(seconds: number, hang: number): MarketingIntakeAgent {
       return { say: [open, ...consents(service).map((c) => c.ask)]
         .join(" ") };
     }
+    // as the real agent does, each example is opened first (5dv)
+    const page = await i.browse?.open(service === "organic-social"
+      ? "https://www.instagram.com/walkcafe" : "https://example.com/");
+    const seen = { like: "calm",
+      ...(page && !page.text.includes('"refused"')
+        ? { saw: "what the page shows", dislikes: "nothing" } : {}) };
     return { say: `Send this? ${DIFFERENCE}. We deliver: Your ${service}, `
       + "as agreed.", ready: true, floor: floorOf(service, i.state.turns),
       needs: NEEDS, positioning: POSITIONING,
+      ...(service === "website" ? { actions: [{ action: "Order a cake",
+        target: "WhatsApp 0501234567" }] } : {}),
       sector: { words: "A home bakery", id: "food-drink" },
       brief: [{ heading: "Business", text: "A home bakery in Dubai." }],
       brandSource: { kind: "none" },
       ...(service === "organic-social" ? { benchmarks: [{
-        handle: "@walkcafe", platform: "instagram", like: "calm" }],
+        handle: "@walkcafe", platform: "instagram", ...seen }],
       social: { material: ["shop photos"], music: "calm",
         voiceover: "none", nothingElse: true } }
-        : { benchmarks: [{ url: "https://example.com/",
-          like: "calm" }] }),
+        : { benchmarks: [{ url: "https://example.com/", ...seen }] }),
       assets: { copy: true, photos: false, logo: false },
       deliverables: [`Your ${service}, as agreed`] } as never;
   };
 }
 
-const reviewer: MarketingIntakeReviewer = async () =>
-  ({ enough: true, gaps: [] });
+const reviewer: MarketingIntakeReviewer = async (i) =>
+  ({ enough: true, gaps: [],
+    lines: (i.lines ?? []).map((l) => ({ field: l.field, whole: true })) });
 
 /** The stand-in people, or null when the walk is not asked for. */
 export function chatStandIn(env: Env = process.env):

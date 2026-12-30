@@ -59,6 +59,15 @@ describe("a campaign's days moved", () => {
     expect(await redate(p.door, "zad-1", "camp-9", TO))
       .toMatchObject({ ok: false });
   });
+  // the guard on pages is no silent stop: this word is the team's row
+  it("says so where the list of ad sets never ends", async () => {
+    let n = 0;
+    const http = async () => ({ status: 200, body: { data: [],
+      pagination: { nextCursor: `c${n += 1}`, hasMore: true } } });
+    expect(await redate({ key: "test-key", http }, "zad-1", "camp-9", TO))
+      .toEqual({ ok: false,
+        why: "The campaign's ad sets cannot be read." });
+  });
   it("is a door of Meta and TikTok only", () => {
     const has = (x: "meta" | "tiktok" | "snapchat" | "youtube" | "x") =>
       !!zernioCampaignPort({} as never, x).redate;

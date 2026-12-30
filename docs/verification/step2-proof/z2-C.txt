@@ -1,0 +1,71 @@
+Proof of step 2, worker C. Version 0ba5f9887d, clean work tree.
+30 December 2026, times UTC. No model call, no paid call.
+
+PART 1  talk-table (by the proof runner, --only talk-table)
+  node tools/lead/prove.mjs 0ba5f9887d --jobs 2 --only talk-table
+  PASS, 60 kinds, no fault listed, 428 s (ended about 08:17).
+
+PART 2  extra list
+  23 agents and no removed seat named:
+    node tools/tmp.mjs --tsx node --test tools/org-23.test.mjs
+    7 of 7 pass, 56 s.
+  cd packages/marketing && npx vitest run org-23-walk
+    3 of 3 pass.
+  Talk tests, *held*, loop-*, pay-first, judge-walk,
+  lift-released-roads, paid-door-walk (229 files, by
+  node --test --test-concurrency=2, 48 min):
+    1587 of 1587 pass, 0 skipped, 0 todo.
+  Lists the brief reads: told to the lead by message.
+
+PART 4  opened by the client (a rig of this worker, not committed:
+  the built-in logo walk with three more orders, real web app in dev,
+  records as files, stand-in pictures and words). 9 of 9 pass.
+  logo kit, social zip, search pack: owner gets 200 and a zip;
+  monthly report: read on its own page from its link (307).
+  Another client: 404 on all four. Signed out: 401 on all four.
+  After a restart: the same, both clients signed in again (this file
+  host keeps app tokens in memory). Social zip was clicked in the
+  chat thread and saved. Its bytes are a 15-byte stand-in.
+  One finding told to the lead by message.
+  node --test tools/lift-walk.test.mjs, alone: 5 of 5, 348 s.
+  TALK_CLOCK=1 on the seven tools/talk-*silent*.test.mjs:
+    90 of 90 pass, 25 s.
+
+PART 5  tools/lines-scan.mjs (rig files of d1fa8e49e3 on the version)
+  Five modes, each exit 0. Delay lines per mode and service: at most
+  2; the healthy social run has none.
+
+AFTER THE MEND, lead's head 4a1a7b41fc, real chat page, EN and AR
+(the rig above plus a website delivery; screenshots kept here)
+  content card "Download your files", website card "Download your
+  website", both 200 and a zip; logo: its own page and the orders
+  page, 200. 7 of 7 steps pass.
+  In Arabic the website button is Arabic; the content button is
+  English, its key being on the held Arabic list.
+
+PARTS 2 and 3  every tools/paid-yes-*.test.mjs (35 files)
+  node --test --test-concurrency=2: 35 of 35 pass, 100 min.
+  One yes, the run killed at each write, one send (the tests'
+  own check against the stand-in seller's log): film, logo, 3D,
+  music, picture, website picture, restyle, speech, words.
+
+Verdict readers (a quoted form is not a verdict), 30 December
+On the real team queue with real records and a stand-in seat (no model):
+a stuck launch; the first seat answers that it saw nothing and quotes a
+form of an answer.
+head 0ba5f9887d (before)
+quoted  asked: account-manager | retried: cafe/J1 | matter: taken
+head afd1444b61 (after)
+quoted  asked: account-manager,managing-director | retried: nothing | open
+fenced  asked: account-manager | retried: cafe/J1 | matter: taken
+alone   asked: account-manager | retried: cafe/J1 | matter: taken
+Typecheck 8 of 8 packages touched. Whole suites on afd1444b61:
+arabic-gate 235 passed 1 skipped; contract 3815; engine 3039;
+marketing 4928; mockup-studio 176; viewer-av 36; all passed.
+(worker-service and host-prod were still running on that head.)
+Final, head a3f3bfc4c6, all 8 whole suites passed:
+arabic-gate 235 passed 1 skipped; contract 3815; engine 3039;
+host-prod 1425 passed 4 skipped; marketing 4928; mockup-studio 176;
+viewer-av 36; worker-service 2085 passed 2 skipped.
+The same team-queue run on that head: quoted stays open; fenced and
+alone retry the launch.

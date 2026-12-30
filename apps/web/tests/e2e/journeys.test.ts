@@ -30,7 +30,7 @@ const up = () => startApp(folder, PORT, { MARKETING_AUTH: "scripted",
 
 beforeAll(async () => {
   folder = makeRun();
-  for (const s of ["add-pieces", "add-returned"]) {
+  for (const s of ["add-pieces", "add-returned", "add-paid-order"]) {
     const r = spawnSync("npx", ["tsx", `scripts/${s}.ts`, folder],
       { cwd: WEB, encoding: "utf8" });
     if (r.status !== 0) throw new Error(r.stderr || r.stdout);
@@ -315,11 +315,12 @@ describe("orders and invoices are the client's own", () => {
       expect(await fits(a.p)).toBe(true);
       await a.ctx.close();
       await b.ctx.close();
-      // the demonstration client has none of them
+      // the demonstration client has none of them: its own four orders
+      // (three of add-paid-order, one practice) and no invoice
       const d = await as("owner");
       await d.p.goto(`${app.url}/client/orders`);
-      expect(await d.p.locator("[data-testid=no-orders]").count())
-        .toBe(1);
+      expect(await d.p.locator("[data-testid=order]").count()).toBe(4);
+      expect(await d.p.locator("[data-testid=invoice]").count()).toBe(0);
       await d.ctx.close();
     }, 300_000);
 });

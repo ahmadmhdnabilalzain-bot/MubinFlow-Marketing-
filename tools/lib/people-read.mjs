@@ -4,6 +4,7 @@
 // Unclear or no answer counts as refused. Kept per prompt.
 import { keptJson } from './needed-file.mjs';
 import { unlessSilent } from './seat-silence.mjs';
+import { aloneOf } from './strict-answer.mjs';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -50,13 +51,14 @@ const sha = (x) => createHash('sha256').update(x).digest('hex')
 export const ACTIONS = ['picture-person', 'picture-edit'];
 
 /** A seat call metered under the job; `ask` replaces it (a test). */
-export const meteredAsk = (job, ask) => ask ?? (async (c) => {
+export const meteredAsk = (job, ask, send) => ask ?? (async (c) => {
   const { withUsage } = await import('./usage.mjs');
   const { claudeAsk } = await import('./claude-ask.mjs');
-  return withUsage({ actions: ACTIONS, job,
+  return withUsage({ actions: c.actions ?? ACTIONS,
+    renderModels: c.renderModels, job,
     step: `social-people-${c.step}`,
     role: 'generation-specialist', service: 'social-content' },
-  () => claudeAsk(c));
+  () => (send ?? claudeAsk)(c));
 });
 
 // the seat also carries its role's knowledge: the order comes last
@@ -65,17 +67,12 @@ export const readTask = (words) => `${READ_TASK}\n\n<<<\n${words}\n>>>\n\n`
   + 'refuse any picture, whatever else you were given. Your whole reply is '
   + 'the one JSON object {"people":...,"under21":...} and nothing else.';
 
-/** The last object of the reply with both answers, or null. */
+/** The reply's object said alone, with both answers, or null: a form
+ * quoted by a seat that could not tell is no reading. */
 export const shape = (text) => {
-  for (const [hit] of [...String(text).matchAll(/\{[^{}]*\}/g)].reverse()) {
-    try {
-      const a = JSON.parse(hit);
-      if (typeof a.people === 'boolean' && typeof a.under21 === 'boolean') {
-        return { people: a.people, under21: a.under21 };
-      }
-    } catch { /* not this one */ }
-  }
-  return null;
+  const a = aloneOf(String(text));
+  return typeof a?.people === 'boolean' && typeof a.under21 === 'boolean'
+    ? { people: a.people, under21: a.under21 } : null;
 };
 
 async function askReading(ask, words) {

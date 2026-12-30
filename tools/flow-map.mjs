@@ -3,19 +3,19 @@
 // generated from the code and never drawn by hand.
 //   node tools/flow-map.mjs           write docs/flow-map/flow.json
 //   node tools/flow-map.mjs --check   fail if the file is stale
-// Reads org/, agents/, skills/ and tools/lib/step-loop.mjs only.
+// Reads org/, agents/ and tools/lib/step-loop.mjs only.
 import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadLifecycle } from './lib/split.mjs';
 import { PICTURE_STEPS, PICTURE_APPROVER } from './lib/step-loop.mjs';
-import { STEPS, WEBSITE_GUIDE } from './lib/flow-map-spec.mjs';
+import { STEPS } from './lib/flow-map-spec.mjs';
 import { REQS } from './lib/flow-map-reqs.mjs';
 import { buildGraph } from './lib/flow-graph.mjs';
 import { councilSeats } from './lib/flow-seats.mjs';
 import { requirementInfo } from './lib/flow-map-probe.mjs';
-import { roleInfo, modelOf, carriesGuide } from './lib/flow-map-roles.mjs';
+import { roleInfo, modelOf } from './lib/flow-map-roles.mjs';
 import { mapProblems, staleProblems } from './lib/flow-map-check.mjs';
 
 const HERE = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
@@ -100,7 +100,7 @@ function stepInfo(root, spec, i, ctx) {
   const artifacts = spec.artifacts.map((id) =>
     artifactInfo(id, ctx.arts, ctx.life));
   const requirements = (REQS[spec.id] ?? []).map((r) =>
-    requirementInfo(root, r, ctx.life, ctx.arts, ctx.extra));
+    requirementInfo(root, r, ctx.life, ctx.arts));
   const proven = requirements.filter((r) => r.proven).length;
   const agents = agentsOf(root, spec, artifacts);
   return { order: i + 1, id: spec.id, title: spec.title,
@@ -138,47 +138,23 @@ export function gapsOf(steps) {
   return gaps;
 }
 
-/** Packs a role loads that validate-pack cannot check. */
-export function packGaps(packs) {
-  return Object.values(packs).filter((p) => p.validation ===
-    'not-in-packs-json').map((p) => ({ pack: p.id, gap: 'a role loads ' +
-    `${p.path}, which org/packs.json does not list: not validated` }));
-}
-
-/** Roles on the path that do not carry the shared website pack (4lp). */
-export function guideGaps(roles) {
-  return Object.entries(roles).filter(([, r]) => !r.websiteGuide)
-    .map(([role]) => ({ role, gap: `${role} does not carry the shared ` +
-      `${WEBSITE_GUIDE} pack (4lp): it is not listed or not built` }));
-}
-
 /** The whole map, as the code gives it now. */
 export function buildFlowMap(root = HERE) {
   const org = json(root, 'org/org.json');
   const ctx = { arts: new Map(json(root, 'org/artifacts.json').artifacts
     .map((a) => [a.id, a])), life: loadLifecycle(root, org).data.artifacts,
   files: sources(root), loop: loopSteps(root), specs: STEPS };
-  // roles on the path first, so the shared pack can be probed (4lp)
-  const first = STEPS.map((s, i) => stepInfo(root, s, i, ctx));
-  ctx.extra = { guideMissing: [...new Set(first.flatMap((s) => s.roles))]
-    .filter((r) => !carriesGuide(root, r)).sort() };
   const steps = STEPS.map((s, i) => stepInfo(root, s, i, ctx));
-  const cache = { packs: {} };
   const roles = {};
   for (const r of [...new Set(steps.flatMap((s) => s.roles))].sort()) {
-    roles[r] = roleInfo(root, r, cache);
+    roles[r] = roleInfo(root, r);
   }
   return { flow: 'website', source: 'LEDGER 4lm, 4lo, 4lu, 4ln',
     note: 'text over 48 characters is a list of lines',
     steps, graph: buildGraph(root, { steps, life: ctx.life,
-      arts: ctx.arts, extra: ctx.extra,
-      seats: councilSeats(root) }), roles, packs: sorted(cache.packs),
-    gaps: [...gapsOf(steps), ...packGaps(cache.packs),
-      ...guideGaps(roles)] };
+      arts: ctx.arts, seats: councilSeats(root) }), roles,
+    gaps: gapsOf(steps) };
 }
-
-const sorted = (o) => Object.fromEntries(Object.entries(o)
-  .sort(([a], [b]) => a.localeCompare(b)));
 
 /** Strings over 48 characters become lists of lines (80 at most). */
 function wrap(v) {

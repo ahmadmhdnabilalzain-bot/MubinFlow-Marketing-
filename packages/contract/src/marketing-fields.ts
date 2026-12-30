@@ -21,6 +21,14 @@ export function marketingProse(aim: number) {
     .regex(PROSE).meta({ aim });
 }
 
+/** Words one agent says to another (LEDGER 5dp): whole, with no length
+ * to aim for. */
+export function marketingWhole() {
+  return z.string().trim().min(1).max(MARKETING_RUNAWAY_CHARS)
+    .regex(PROSE)
+    .describe("in full: what, where, what it must become");
+}
+
 /** A percentage from 0 to 100. */
 export const MarketingPercent = z.number().min(0).max(100);
 
@@ -154,50 +162,17 @@ export function marketingKnownAsked<T extends z.ZodType>(schema: T) {
   return z.union([schema, MarketingNotKnown]);
 }
 
-/** A value the agency assumed because the client has not given one:
- * graded `assumed`, with its basis and a dated source (for example a
- * benchmark of a pack). It is never the client's word. */
-export function marketingAssumed<T extends z.ZodType>(schema: T) {
-  return z.strictObject({
-    assumed: schema,
-    basis: text(1, 300),
-    source: text(1, 200),
-    date: IsoDate,
-  });
-}
-export type MarketingAssumedMark = { basis: string; source: string;
-  date: string };
-
-/** A goal, target, date or budget field: the client's value, "not
- * known", or an assumed value that the client is to confirm. */
-export function marketingKnownAskedAssumed<T extends z.ZodType>(
-  schema: T) {
-  return z.union([schema, MarketingNotKnown, marketingAssumed(schema)]);
-}
-
 /** The value of a field that may be not known, or `undefined`: a
- * missing value is never a zero, and an assumed value is never read
- * as the client's, so a reader branches on this. */
+ * missing value is never a zero, so a reader branches on this. */
 export function marketingKnownValue<T>(
-  v: T | MarketingNotKnown | { assumed: unknown }): T | undefined {
-  return typeof v === "object" && v !== null
-    && ("notKnown" in v || "assumed" in v) ? undefined : (v as T);
+  v: T | MarketingNotKnown): T | undefined {
+  return typeof v === "object" && v !== null && "notKnown" in v
+    ? undefined : (v as T);
 }
 
-/** The value of a figure that may be assumed or not known: the number
- * itself, the assumed number (never the client's word: the host marks
- * the document provisional), or `undefined` when it is not known. */
-export function marketingFigureValue<T>(
-  v: T | MarketingNotKnown | { assumed: T }): T | undefined {
-  if (typeof v !== "object" || v === null) return v;
-  if ("notKnown" in v) return undefined;
-  if ("assumed" in v && "basis" in v) return (v as { assumed: T }).assumed;
-  return v as T;
-}
-
-/** A measured value whose unit MarketingUnit lacks, or the same
- * assumed (with its basis) or not known (with who gives it). */
-export const MarketingLooseMeasure = marketingKnownAskedAssumed(
+/** A measured value whose unit MarketingUnit lacks, or not known
+ * (with who gives it). */
+export const MarketingLooseMeasure = marketingKnownAsked(
   z.strictObject({ value: z.number(), unit: text(1, 40) }));
 export type MarketingLooseMeasure = z.infer<typeof MarketingLooseMeasure>;
 

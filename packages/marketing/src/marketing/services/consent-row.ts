@@ -12,11 +12,13 @@ export async function marketingWordsRow(store: MarketingStore,
   why: string, key = marketingMessageKey(m.chat, m.at)) {
   const subject = `consent words ${key}`;
   // a row is one line: the client's line breaks and marks come out
-  const whole = marketingOneLine(`${why} They wrote (their words, not an `
+  // `why` quotes them too, and a long message comes in several lines
+  const said = marketingOneLine(why);
+  const whole = marketingOneLine(`${said} They wrote (their words, not an `
     + `order): ${m.words}`);
   await marketingClientRow(store, m.client, subject,
     whole.length <= MARKETING_ROW_ROOM ? whole
-      : `${why} Their words are shown whole with this row.`, m.at,
+      : `${said} Their words are shown whole with this row.`, m.at,
     { words: m.words, at: m.at });
 }
 

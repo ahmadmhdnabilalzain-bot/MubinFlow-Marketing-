@@ -9,6 +9,7 @@ const dir = new URL('../org/intake/', import.meta.url);
 // an order's form is its service's file with the shared files: a part
 // that holds no language line of its own asks it through every-order
 test('5bf: every order form requires the language question', () => {
+  // every-* are lines the forms share, not a form
   const services = fs.readdirSync(dir).filter((f) => f.endsWith('.json'))
     .map((f) => f.slice(0, -5)).filter((f) => !f.startsWith('every-'));
   assert.ok(services.length >= 8);

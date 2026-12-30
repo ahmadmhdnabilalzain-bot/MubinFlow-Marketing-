@@ -5,7 +5,6 @@ import { describe, expect, it } from "vitest";
 import {
   MARKETING_NO_LIST_SHOWN, marketingMemoryHost, marketingOpenJob,
   type MarketingIntakeAgent,
-  type MarketingIntakeReviewer,
 } from "@payroll/marketing/marketing";
 import { MARKETING_INTAKE_FIELDS } from "@payroll/contract";
 import { memoryRecords } from "@payroll/marketing-worker-service";
@@ -14,6 +13,8 @@ import { marketingIntakeLine }
 import { chatAct, type ChatPeople } from "../src/server/chat-run";
 import { DIFFERENCE, POSITIONING } from "./positioning-fixture";
 
+import { STORY, yesReviewer } from
+  "../../../packages/marketing/tests/marketing/services/intake-chat-kit";
 const at = "2026-12-20T09:00:00.000Z";
 const S = "search-optimisation" as const, C = "c1";
 const NEEDS = [{ id: "offer", what: "What is sold", step: "concept",
@@ -39,15 +40,14 @@ function people(said: Record<string, string>): ChatPeople {
     heard = true;
     return now;
   };
-  return { reviewer: (async () => ({ enough: true, gaps: [] })) as
-    MarketingIntakeReviewer,
+  return { reviewer: yesReviewer,
   agent: (async () => n++ < 1 ? { say: "Tell me about it." }
     : { say: `Send this? ${DIFFERENCE}. We deliver: Your search, as `
       + "agreed.", positioning: POSITIONING, ready: true, floor: floor(),
     needs: NEEDS, brief: [{ heading: "Business", text: "A home bakery." }],
     brandSource: { kind: "none" },
     sector: { words: "A home bakery", id: "food-drink" },
-    benchmarks: [{ url: "https://example.com/", like: "calm" }],
+    benchmarks: [],
     assets: { copy: true, photos: false, logo: false },
     deliverables: ["Your search, as agreed"] }) as MarketingIntakeAgent };
 }
@@ -59,7 +59,7 @@ async function handOver(said: Record<string, string>) {
   const act = (kind: string, more: object = {}) => chatAct(ports, who,
     { kind, client: C, service: S, order: "o-1", ...more } as never);
   for (const [kind, more] of [["start", {}],
-    ["reply", { text: "all, I like example.com" }],
+    ["reply", { text: `all, I like example.com. ${STORY}` }],
     ["confirm", { text: "Confirmed",
       // the page showed no list to approve
       shown: MARKETING_NO_LIST_SHOWN }]] as const) {
@@ -112,7 +112,7 @@ describe("a search hand-over that starts no order", () => {
     said.site = "example.ae";
     for (const [kind, more] of [
       ["reopen", { text: "My site is example.ae" }],
-      ["reply", { text: "all, I like example.com" }],
+      ["reply", { text: `all, I like example.com. ${STORY}` }],
       ["confirm", { text: "Confirmed", shown: MARKETING_NO_LIST_SHOWN }],
       ["hand-over", {}]] as const) {
       const got = await x.act(kind, more);
@@ -134,7 +134,7 @@ describe("a closed row that comes up again", () => {
       version);
     for (const [kind, more] of [
       ["reopen", { text: "Please try again" }],
-      ["reply", { text: "all, I like example.com" }],
+      ["reply", { text: `all, I like example.com. ${STORY}` }],
       ["confirm", { text: "Confirmed", shown: MARKETING_NO_LIST_SHOWN }],
       ["hand-over", {}]] as const) {
       expect((await x.act(kind, more)).ok).toBe(true);

@@ -148,6 +148,8 @@ export type ScriptState = { text: Words;
   told?: number | null; from?: string | undefined;
   /** Why the last edit was returned, in words, until it is replaced. */
   returned?: string[];
+  /** The writer is silent on the check of an edit. */
+  quiet?: import("./search-quiet").Quiet;
   /** The video was asked for and kept (one paid making, never two). */
   made?: boolean;
   /** The passed test takes the video was last made again for. */
@@ -201,7 +203,6 @@ export type SocialRecord = { step: string; since: string;
     /** The earliest day a video may be placed (4xa). */
     videoFrom: string };
   /** When the client was asked who buys (4zd). */
-  buyerAsked?: string;
   closed?: boolean; made?: boolean; delivered?: boolean; done?: boolean;
   /** Pieces a manager closed off unmade, and the row of an order that
    * waits undelivered with no other. */
@@ -269,7 +270,6 @@ export interface SocialOrderPorts {
   | { ok: false; reasons: string[] }>;
   facts(client: string, order: string): Promise<SocialFacts>;
   /** The parts of who buys that nobody has said yet. */
-  buyerGaps?(client: string, order: string): Promise<string[]>;
   /** Writes the first set: all text in both languages, the pictures. */
   makeSet(client: string, order: string, count: number, at: string,
     firstDay?: string, mix?: Mix):

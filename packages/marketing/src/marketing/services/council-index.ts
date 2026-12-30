@@ -9,14 +9,13 @@ export type {
 } from "./council-types";
 export { buildCouncilCore as marketingBuildCouncilCore } from
   "./council-core";
-export type { MarketingCoreFile, MarketingCoreJob } from
-  "./council-core";
+export type { MarketingCoreCard } from "./council-core";
 export { buildCouncilFloor as marketingBuildCouncilFloor } from
   "./council-floor";
 export { packet as marketingCouncilPacket } from "./council-prompts";
 export {
   COUNCIL_PREFACE as MARKETING_COUNCIL_PREFACE,
-  COUNCIL_TASK_MAX as MARKETING_COUNCIL_TASK_MAX,
+  
   questionAt as marketingCouncilQuestionAt,
 } from "./council-repair";
 export { marketingCouncilRecordBody } from "./council-record";

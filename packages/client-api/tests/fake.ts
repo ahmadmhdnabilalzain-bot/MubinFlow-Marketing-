@@ -152,7 +152,7 @@ export const fakePorts = (): ClientApiPorts & { said: string[];
         job: `J-${c}`, unread: true, link: null, download: { job: `J-${c}`,
           version: 1, name: `J-${c}-v1.zip`, bytes: 10,
           sha256: "a".repeat(64),
-          url: `/client/messages/download/J-${c}/1` } }] })),
+          url: `/client/messages/download/J-${c}/1`, of: "website" } }] })),
     reply: async (s, c, to, text) => (said.push(`${to.chat}:${text}`),
       mine(s, c) ? ok(true as const) : deny),
     markThreadRead: guard(() => ({ marked: 2 })),

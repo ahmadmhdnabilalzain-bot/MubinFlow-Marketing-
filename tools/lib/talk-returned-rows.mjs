@@ -3,22 +3,7 @@
 // what the stand-ins made and the ruling refused. A road of another branch
 // is named under WAITING, which is empty when step 2 ends.
 
-export const WAITING = {
-  'brief-arabic': 'claude/w-talks-copy',
-  'ruled-brief-arabic': 'claude/w-talks-copy',
-  'card-preview': 'claude/w-talks-release',
-  'ruled-preview': 'claude/w-talks-release',
-  'build-compare': 'claude/w-talks-d',
-  'page-review': 'claude/w-talks-d',
-  'contact-check': 'claude/w-contact-check',
-  'chat-reply': 'claude/w-chat-reply',
-  // no maker prompt is reached by the probe: not walked at the seat yet
-  // after two paid makes only a person's release buys a take; that act is
-  // written there, and these are walked at its take once it is in
-  'make-judge': 'claude/w-made-talk-silent',
-  'picture-judge': 'claude/w-made-talk-silent',
-  'people-judge': 'claude/w-one-row-n',
-};
+export const WAITING = {};
 
 const road = (maker, ...work) => ({ maker, work });
 const TAKE = /The manager ruled on your piece/;
@@ -60,10 +45,6 @@ export const ROADS = {
   'direction': road(/You plan one campaign/,
     'Bread arrives before the first guest'),
   'film-seats': road(/Write the shooting script/, 'Bread comes out'),
-  'guide-dropped': road(/A manager ruled that what you wrote/,
-    'The page gave no numbers'),
-  'guide-research': road(/A manager ruled that what you wrote/,
-    'Use the pacing of the nearest guide'),
   'interaction-trial': road(/Make the page/, '<p>page 3</p>'),
   'interface-beat': road(TAKE,
     'Our piece, as published.'),
@@ -87,4 +68,22 @@ export const ROADS = {
     'which moment comes first'),
   'study-sheet': road(/The ruling on the reel sheets/, 'Reel 1 sheet'),
   'templates-beat': road(TAKE, 'weak type', 'ours-desktop.png'),
+  'ruled-brief-arabic': road(/These lines were not said as meant/,
+    'حدّثنا عن'),
+  'card-preview': road(/The manager ruled that the picture cannot stay/,
+    'placed exactly as supplied'),
+  'build-compare': road(/"step":"website-build"/,
+    'Build 3|build|r3 is ready to compare'),
+  'page-review': road(/"step":"website-build"/, '<h1>Words.</h1>'),
+  'contact-check': road(/You check one thing only/, '"summary":"Read."'),
+  'chat-reply': road(/Answer again, in the same form/, 'the answer'),
+  // after two paid makes a person's release buys the next: read there
+  'make-judge': road(/Apply every adjustment/, 'draft v2',
+    'the picture in the file x.png'),
+  'picture-judge': road(/"remake":/, 'VERDICT: changes-asked',
+    'the picture in the file'),
+  'ruled-preview': road(/Your last prompt went back/, 'refused.png',
+    'glass 3D centrepiece. take two'),
+  'people-judge': road(/You direct a short film/, 'A baker shapes bread',
+    'the skin is waxy'),
 };

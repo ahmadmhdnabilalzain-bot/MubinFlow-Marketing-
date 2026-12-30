@@ -28,14 +28,17 @@ const TOLD = {
   'cards-drop-talk.mjs': ['cards-talk.mjs', 'atHome'],
   'cards-talk.mjs': ['cards-talk.mjs', 'atHome'],
   'chat-talk.mjs': ['chat-talk.mjs', 'unfinished'],
+  'comment-reading.mjs': ['talk-say.mjs', 'atHome'],
+  'comment-take.mjs': ['comment-take.mjs', 'giveUp'],
   'concept-bar-talk.mjs': ['concept-bar-talk.mjs', 'unfinished'],
   'concept-edit-talk.mjs': ['concept-edit-talk.mjs', 'unfinished'],
   'concept-talk.mjs': ['concept-talk.mjs', 'unfinished'],
   'contact-talk.mjs': ['contact-talks-file.mjs', 'homed'],
   'copy-review-talk.mjs': ['copy-review-talk.mjs', 'atHome'],
+  'document-sheet-talk.mjs': ['talk-say.mjs', 'atHome'],
   'film-bar-talk.mjs': ['film-bar-talk.mjs', 'atHome'],
+  'gap-handover.mjs': ['usage.mjs', 'fileTalks'],
   'gen-loop-talk.mjs': ['gen-loop.mjs', 'atHome'],
-  'guide-audit.mjs': ['guide-audit.mjs', 'fileTalks'],
   'hand-over.mjs': ['hand-over.mjs', 'atHome'],
   'interaction-ruling.mjs': ['website-interaction.mjs', 'atHome'],
   'interaction-trial.mjs': ['interaction-trial.mjs', 'atHome'],
@@ -84,12 +87,7 @@ const HELPERS = new Set(['judge-talk.mjs', 'talk-maker.mjs', 'talk-seats.mjs',
 
 /** Not yet told, each with who is mending it. It ends empty: a module
  * that is told leaves this list. */
-const WAITING = {
-  'comment-reading.mjs': 'the wish-talk branch (comment reading rewritten)',
-  'comment-take.mjs': 'the wish-talk branch (comment reading rewritten)',
-  'document-sheet-talk.mjs': 'the door branch (documents with no sheet)',
-  'gap-handover.mjs': 'no live caller homes its list yet',
-};
+const WAITING = {};
 
 const read = (file) => fs.readFileSync(path.join(LIB, file), 'utf8')
   .replace(/^\s*(\/\/|\/?\*).*$/gm, '');

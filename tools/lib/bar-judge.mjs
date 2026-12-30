@@ -130,8 +130,7 @@ export async function barJudge(input, d = {}) {
   if (d.ensure) await d.ensure();
   else {
     const { ensureReferences } = await import('./ensure-references.mjs');
-    await ensureReferences({ pack: ['creative-director'],
-      guidelines: true });
+    await ensureReferences({});
   }
   const { blind, key } = blindSets(input.sets, input.seed,
     input.strip);

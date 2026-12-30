@@ -98,36 +98,19 @@ describe("client-brief", () => {
     });
   });
 
-  describe("an assumed value, graded and never the client's word", () => {
+  describe("a client's own fact is stated or not given", () => {
     const G = "body.goalTargetCeilingLeadDefinition";
-    const mark = { basis: "Benchmark for clinics, UAE, pack source",
-      source: "skills/measurement/benchmarks.md", date: "2026-12-01" };
-    const fields: [string, unknown][] = [
-      [`${G}.baselineValue`, 40], [`${G}.targetValue`, 60],
-      [`${G}.targetDate`, "2027-06-30"], [`${G}.costCeiling`, "90.00"],
-      ["body.budget.mediaMonthly", "9000.00"],
-      ["body.budget.agencyFee", "3000.00"],
-    ];
-    it.each(fields)("takes an assumed value at %s", (p, v) => {
-      expect(path(p, { assumed: v, ...mark })).toBe("");
-    });
-    it.each(fields)("refuses an assumption with no basis at %s", (p, v) => {
-      const bad = { assumed: v, source: mark.source, date: mark.date };
-      expect(path(p, bad).startsWith(p)).toBe(true);
-    });
-    it("refuses an assumption with no dated source", () => {
-      const p = "body.budget.mediaMonthly";
-      expect(path(p, { assumed: "9000.00", basis: mark.basis })
-        .startsWith(p)).toBe(true);
-    });
-    it("never reads an assumed value as known", () => {
-      expect(marketingKnownValue({ assumed: "9000.00", ...mark }))
-        .toBeUndefined();
-    });
-    it("does not take an assumed payer or approver", () => {
-      const v = { assumed: "client-card", ...mark };
-      expect(path("body.budget.platformPayer", v))
-        .toBe("body.budget.platformPayer");
+    const old = { assumed: "9000.00", basis: "A benchmark",
+      source: "a pack", date: "2026-12-01" };
+    const given = { notKnown: "the client does not know",
+      askedOf: "client-owner" };
+    it.each([
+      `${G}.baselineValue`, `${G}.targetValue`, `${G}.targetDate`,
+      `${G}.costCeiling`, "body.budget.mediaMonthly",
+      "body.budget.agencyFee",
+    ])("refuses an old assumed value and names %s", (p) => {
+      expect(path(p, old).startsWith(p)).toBe(true);
+      expect(path(p, given)).toBe("");
     });
   });
 

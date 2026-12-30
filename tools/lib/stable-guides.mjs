@@ -9,7 +9,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..",
   "..");
 
 export function guidesText(files, k, root = ROOT) {
-  const have = [k.prefix, k.barBlock, k.guides].filter(Boolean).join("\n");
+  const have = [k.prefix, k.guides].filter(Boolean).join("\n");
   return files.map((f) => ({ f,
     text: fs.readFileSync(path.join(root, f), "utf8").trim() }))
     .filter((g) => !have.includes(g.text))

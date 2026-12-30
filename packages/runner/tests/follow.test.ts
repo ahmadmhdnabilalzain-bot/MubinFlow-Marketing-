@@ -55,9 +55,9 @@ describe("following the client's messages", () => {
   });
   it("maps the result to a reason", () => {
     const { f } = rig();
-    f.result({ subtype: "error_max_turns", num_turns: 5,
+    f.result({ subtype: "error_during_execution", num_turns: 5,
       total_cost_usd: 0.5, usage: { input_tokens: 1 } });
-    expect(f.end).toMatchObject({ reason: "max-turns", turns: 5,
+    expect(f.end).toMatchObject({ reason: "error", turns: 5,
       costMicros: 500_000 });
   });
 });

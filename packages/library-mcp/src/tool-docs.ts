@@ -44,10 +44,9 @@ export const MARKETING_TOOL_DOCS: readonly MarketingToolDoc[] = [
     description: "Counts of what the library holds, the export formats "
       + "offered now, and quota: none, nothing counts against a limit." },
   { name: "marketing_browse", shape: { kind: kind.optional().describe(
-    "effect, library, sound or design. Omit to see every kind with "
-    + "its count."), ...page },
-  description: "List the library by kind (effect, library, sound, "
-      + "design). With no kind, shows the kinds and counts." },
+    "effect or design. Omit to see every kind with its count."), ...page },
+  description: "List the library by kind (effect, design). With no "
+      + "kind, shows the kinds and counts." },
   { name: "marketing_search", shape: {
     brand: z.string().optional().describe("Brand or sector words, for "
       + "example Dubai dental clinic."),
@@ -73,8 +72,7 @@ export const MARKETING_TOOL_DOCS: readonly MarketingToolDoc[] = [
       + "self-contained snippet: html, plus react or svelte when "
       + "offered." },
   { name: "marketing_read_entry", shape: { id },
-    description: "Full text of a web technique entry, a sound note or a "
-      + "design guide." },
+    description: "Full text of a design item." },
   { name: "marketing_design_md", shape: { identity: z.record(z.string(),
     z.unknown()).describe("The signed brand identity object of "
       + "packages/brand-kit (strict): name, slug, palette (2 or more "
@@ -139,8 +137,8 @@ export const marketingToolSignature = (t: MarketingToolDoc) =>
 
 /** What the server tells an agent when it connects (MCP instructions). */
 export const MARKETING_INSTRUCTIONS = [
-  "Marketing library: live effects, web technique notes, sound notes "
-    + "and DESIGN.md. Everything is free and read-only.",
+  "Marketing library: live effects and DESIGN.md. Everything is "
+    + "free and read-only.",
   "Work in this order: marketing_search (or marketing_browse) to find "
     + "ids such as effect/beams; marketing_inspect for an effect's controls "
     + "and the export formats offered now; marketing_export_effect with "

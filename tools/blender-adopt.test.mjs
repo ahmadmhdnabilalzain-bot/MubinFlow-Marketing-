@@ -84,19 +84,11 @@ test('only the runner starts a program, and only Blender', () => {
     ['skills/external/blender-core/scripts/run_in_blender.py']);
 });
 
-test('the bridge is our own text and is held with the skills', () => {
+test('the bridge is our own text and is held with the skills\' rows', () => {
   const bridge = row('_blender-bridge');
   assert.equal(bridge.own, true);
   for (const n of NAMES) {
     assert.deepEqual(row(n).agents, bridge.agents, `${n}: holders differ`);
-  }
-  for (const a of bridge.agents) {
-    const text = fs.readFileSync(path.join(ROOT, 'agents', a, 'agent.md'),
-      'utf8');
-    for (const n of ['_blender-bridge', ...NAMES]) {
-      assert.ok(text.includes(`skills/external/${n}"`),
-        `${a} does not hold ${n}: npm run gen`);
-    }
   }
 });
 

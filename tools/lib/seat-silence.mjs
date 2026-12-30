@@ -46,6 +46,8 @@ export const QUIET_MS = 2 * 1128_000;
 let quiet = QUIET_MS;
 /** For tests; with no value the real limit is back. */
 export function useQuietLimit(ms) { quiet = ms ?? QUIET_MS; }
+/** The limit in force, for a road that keeps its own timer. */
+export const quietMs = () => quiet;
 
 /** The child's whole process group, where it was started as its own. */
 function killGroup(child) {
@@ -118,3 +120,7 @@ export async function* heardFrom(q, abort) {
   if (refused) throw trouble();
   if (!answered) throw noAnswer('the seat gave no answer');
 }
+
+/** What is no try on a step: a silent seat, a refused key or a held door.
+ * It is thrown on as it was, and the step's clock asks again. */
+export const noTry = (e) => isSilence(e) || Boolean(e?.account || e?.held);

@@ -166,13 +166,14 @@ export interface Responses {
         bytes: number;
         sha256: string;
         url: string;
+        of: "website" | "files";
       }
         | null;
     }>;
     unread: number;
     reply: 
       | {
-      chat: "intake" | "adjust" | "readback" | "order";
+      chat: "intake" | "adjust" | "order";
       job: string | null;
       jobs?: Array<string>;
     }
@@ -339,7 +340,7 @@ export interface Bodies {
   };
   "say": {
     text: string;
-    chat?: "intake" | "adjust" | "readback" | "order";
+    chat?: "intake" | "adjust" | "order";
     job?: string;
   };
   "confirm": {

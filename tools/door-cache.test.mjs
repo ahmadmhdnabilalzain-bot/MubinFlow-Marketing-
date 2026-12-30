@@ -1,13 +1,12 @@
 // The prompt cache (LEDGER 4tz): the system text of a role's calls is
-// the same bytes every time, so the API reuses the 150 thousand tokens
-// of rules; what changes per call (the retrieved passages) rides in the
-// message, after the cached part.
+// the same bytes every time, so the API reuses it; what changes per call
+// rides in the message, after the cached part.
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { claudeAsk } from "./lib/claude-ask.mjs";
-import { assemble, withKnowledge, withPassages } from "./lib/model-door.mjs";
+import { assemble, withKnowledge } from "./lib/model-door.mjs";
 import { writeCap, withUsage } from "./lib/usage.mjs";
 import { tempDir } from "./lib/cards-test-kit.mjs";
 
@@ -57,22 +56,10 @@ test("planted: two calls of a role carry identical system bytes", async () => {
   await ask("logo-designer", "t2", "Show the revision rounds and the "
     + "colour plan for the same bakery logo, with a size test sheet.");
   const [a, b] = [read(0), read(1)];
-  assert.ok(a.sys.length > 100_000);
+  assert.ok(a.sys.length > 0);
   assert.equal(a.sys, b.sys);
   assert.ok(Buffer.from(a.sys).equals(Buffer.from(b.sys)));
   assert.notEqual(a.inp, b.inp);
-});
-
-test("the passages are in the message, never in the system text", async () => {
-  const [a, b] = [read(0), read(1)];
-  for (const x of [a, b]) {
-    assert.ok(x.inp.includes("## Passages of your service's pool"));
-    assert.ok(!x.sys.includes("## Passages of your service's pool"));
-  }
-  const ids = (s) => [...s.matchAll(/### (skills\/\S+#L\d+-\d+)/g)]
-    .map((m) => m[1]);
-  assert.ok(ids(a.inp).length > 0 && ids(b.inp).length > 0);
-  assert.notDeepEqual(ids(a.inp), ids(b.inp));
 });
 
 test("the usage line records the cache read and write tokens", () => {
@@ -84,21 +71,6 @@ test("the usage line records the cache read and write tokens", () => {
   assert.equal(lines[0].units.cacheRead, 0);
   assert.equal(lines[1].units.cacheRead, 150000);
   assert.equal(lines[1].units.cacheWrite, 0);
-});
-
-test("the door: only the passages differ between two queries", () => {
-  const base = { service: "logo-and-identity" };
-  const a = assemble("logo-designer", undefined, { ...base,
-    query: "five routes for a bakery logo sign wordmark" });
-  const b = assemble("logo-designer", undefined, { ...base,
-    query: "revision rounds colour plan size test sheet" });
-  assert.equal(withKnowledge("S", a), withKnowledge("S", b));
-  assert.equal(a.prefix, b.prefix);
-  assert.equal(a.tail, b.tail);
-  assert.notEqual(a.passageBlock, b.passageBlock);
-  assert.ok(withPassages("task", a).startsWith(a.passageBlock));
-  assert.equal(withPassages("task", assemble("logo-designer", undefined,
-    base)), "task");
 });
 
 test("the system text has no clock in it: same bytes on a later day", () => {

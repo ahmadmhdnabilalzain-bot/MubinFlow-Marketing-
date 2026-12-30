@@ -131,7 +131,6 @@
     "timing": {
       "seconds": 96,
       "targetSeconds": 120,
-      "limitSeconds": 300,
       "thirdVendor": "another-model-same-vendor"
     }
   }

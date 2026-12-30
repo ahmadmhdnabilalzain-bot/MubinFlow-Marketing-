@@ -16,6 +16,7 @@ import * as say from "./ads-order-texts";
 import { adsLine } from "./ads-lines";
 import { forecastPlan } from "./ads-forecast";
 import type { AdsAsk } from "./ads-asks";
+import type { Quiet } from "./search-quiet";
 
 export const ORDERS = "ads-order-config";
 export const COLL = "ads-order";
@@ -35,6 +36,8 @@ export const ADS_STEPS = ["link", "plan", "creatives", "build", "money",
 export type AdsStep = (typeof ADS_STEPS)[number];
 export type CreativeState = { creative: AdsCreative; shownAt: string;
   status: "shown" | "approved" | "rewriting";
+  /** It waited for its film's report: its mails are its own. */
+  late?: boolean;
   how?: "client-signed-in" | "silence"; rounds: number;
   /** The mark of the ad as it was approved. */
   approvedMark?: string;
@@ -44,6 +47,8 @@ export type CreativeState = { creative: AdsCreative; shownAt: string;
   moved?: true;
   /** The change asked for, until the new words are made. */
   note?: string;
+  /** Its writer gives no answer: the clock that asks again. */
+  quiet?: Quiet;
   /** The mail that told the client of this version; unset for one
    * changed since, or filed before it was kept. */
   told?: string };
@@ -54,7 +59,10 @@ export type AdsRetired = { platform: AdsPlatform; campaignId: string;
    * has said it is off. */
   stale?: number; off?: true };
 
-export type AdsState = { step: AdsStep; since: string;
+export type AdsState = {
+  /** Platforms whose ad waited when the others started: they catch up
+   * while the order runs. */
+  late?: AdsPlatform[]; step: AdsStep; since: string;
   /** The client's last act, for the scheduler's rules. */
   lastClientAt?: string; lastRoundAt?: string;
   linked: AdsLinked[]; asked: AdsPlatform[];

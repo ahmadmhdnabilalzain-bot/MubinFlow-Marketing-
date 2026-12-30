@@ -16,7 +16,7 @@ vi.mock("../src/server/data/common", () => ({
   seatFor: async () => ({ ok: true }) }));
 vi.mock("../src/server/logo-view", () => ({ logoDo: vi.fn(),
   orderAskingFact: async () => null,
-  orderAwaitingBrief: async () => null }));
+}));
 vi.mock("../src/server/data/mine-questions", () => ({
   questionsOf: async () => ({ ok: true, value: { groups: [{ questions: [
     { field: "f1", ask: "What do you sell?", answer: "" }] }] } }) }));
@@ -41,14 +41,10 @@ const answer = async (text: string) => {
 
 describe("an answer filed in the client's profile", () => {
   const LINE = "What do you sell?: ";
-  it("keeps an answer whole, up to the line's ceiling", async () => {
-    const text = "b".repeat(4000 - LINE.length);
+  it("keeps an answer of ninety thousand characters whole", async () => {
+    const text = "b".repeat(90_000);
     expect(await answer(text))
       .toEqual({ code: "ok", saved: 1, filed: LINE + text });
-  });
-  it("refuses a longer answer and keeps nothing of it", async () => {
-    expect(await answer("b".repeat(4001 - LINE.length)))
-      .toEqual({ code: "too-long", saved: 0, filed: undefined });
   });
 });
 
@@ -85,9 +81,13 @@ describe("a question our work has for the client", () => {
         asked: true }, code: "ok",
       given: ["a1: The blue one."], saved: 0 });
   });
-  it("keeps no card number and no cut answer", async () => {
+  it("keeps no card number, and a long answer whole", async () => {
     expect((await ask("4111 1111 1111 1111")).code).toBe("card");
-    const long = await ask("b".repeat(1201));
-    expect(long).toMatchObject({ code: "too-long", given: [] });
+    const words = "b".repeat(5_000);
+    expect(await ask(words))
+      .toMatchObject({ code: "ok", given: [`a1: ${words}`] });
+    // only the one high guard refuses (LEDGER 5dp)
+    expect(await ask("b".repeat(100_001)))
+      .toMatchObject({ code: "too-long", given: [] });
   });
 });

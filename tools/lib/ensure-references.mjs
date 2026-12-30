@@ -1,7 +1,6 @@
 // What a tool that judges or makes a piece must reach before it acts
-// (LEDGER 4ny, 4nx): the pack of its agent, the floor guidelines (study
-// hash current), the visual evidence and the pictures, fetched by hash
-// from the references clone when not on this machine. Any gap throws
+// (LEDGER 4ny, 4nx): the visual evidence and the pictures, fetched by
+// hash from the references clone when not on this machine. Any gap throws
 // "references missing: ...", naming each one; nothing is skipped and no
 // smaller set is used. With `videoNotes: { sector, job }` it also
 // describes the sector's reference videos that have no note (LEDGER
@@ -28,21 +27,6 @@ function heldHashes(root) {
       list: l });
   }
   return held;
-}
-
-function packGaps(ids, root) {
-  return ids.filter((id) => !nonEmpty(path.join(root, 'skills', id,
-    'SKILL.md'))).map((id) => `pack ${id}: skills/${id}/SKILL.md is `
-    + 'missing or empty');
-}
-
-async function guidelineGaps(root) {
-  try {
-    const m = await import('../../packages/marketing/src/marketing/'
-      + 'index.ts');
-    m.marketingLoadFloorGuidelines(root);
-    return [];
-  } catch (e) { return [`guidelines: ${e.message}`]; }
 }
 
 function evidenceGaps(root, env) {
@@ -90,7 +74,7 @@ async function sectorVideoNotes(n, o, env) {
     root: o.root, ...(o.sectorOpts ?? {}) });
 }
 
-/** Checks packs, guidelines, evidence, files and pictures; fetches held
+/** Checks evidence, files and pictures; fetches held
  * pictures by hash. Throws `references missing: ...` on any gap.
  * Returns the repository paths fetched. `o.seatWork` is set only by
  * tools/claude-seat.mjs, after tools/lib/seat-work.mjs named the step
@@ -100,9 +84,7 @@ export async function ensureReferences(needs, o = {}) {
   const root = o.root ?? ROOT;
   const env = o.env ?? process.env;
   const refDir = refsDir(env);
-  const gaps = [...packGaps(needs.pack ?? [], root),
-    ...(needs.guidelines ? await guidelineGaps(root) : []),
-    ...(needs.evidence ? evidenceGaps(root, env) : []),
+  const gaps = [...(needs.evidence ? evidenceGaps(root, env) : []),
     ...(needs.files ?? []).filter((f) => !nonEmpty(path.resolve(root, f)))
       .map((f) => `file ${f}: missing or empty`)];
   const pics = [...new Set(needs.pictures ?? [])];

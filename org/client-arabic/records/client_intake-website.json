@@ -2,8 +2,8 @@
  "version": 1,
  "subject": "client:intake-website",
  "textHash": [
-  "53a3606fae5e372474b1cf10cfa7353590b8fa9c13b73c299c89",
-  "d6c4862bf03d"
+  "0cfb42059423770b8173189b89d14c61b4564f985b31f4684a81",
+  "2bf458e43cd1"
  ],
  "lines": [
   {
@@ -233,39 +233,6 @@
    "en": "Local details"
   },
   {
-   "id": "client.intake-website.dir.dark-editorial-luxury",
-   "ar": [
-    "فخامة تحريرية داكنة: ألوان عميقة وخطوط كبيرة ",
-    "وانتقالات هادئة."
-   ],
-   "en": [
-    "Dark editorial luxury: deep tones, large type, slow ",
-    "reveals."
-   ]
-  },
-  {
-   "id": "client.intake-website.dir.clean-swiss-tech",
-   "ar": [
-    "تقنية سويسرية نظيفة: شبكة دقيقة وخطوط بسيطة ولون ",
-    "مميز واحد."
-   ],
-   "en": [
-    "Clean Swiss tech: crisp grid, plain type, one sharp ",
-    "accent."
-   ]
-  },
-  {
-   "id": "client.intake-website.dir.warm-minimalist",
-   "ar": [
-    "بساطة دافئة: ألوان فاتحة ناعمة ومساحات واسعة وصور ",
-    "حقيقية."
-   ],
-   "en": [
-    "Warm minimalist: soft light tones, space and real ",
-    "photography."
-   ]
-  },
-  {
    "id": "client.intake-website.q.exports",
    "ar": [
     "تودّ فيديو لمشهد متحرك بمجلد التسليم؟ حدّد الصيغة ",
@@ -349,6 +316,15 @@
   "rows": [
    {
     "mark": "9a37bf0777fcef7d"
+   },
+   {
+    "mark": "e15898819065a38a"
+   },
+   {
+    "mark": "1ccfcfcc522d0241"
+   },
+   {
+    "mark": "612decafe25f862c"
    }
   ]
  }

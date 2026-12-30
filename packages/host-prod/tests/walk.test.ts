@@ -35,6 +35,17 @@ async function setUp(h: Awaited<ReturnType<typeof host>>) {
   return rec.period;
 }
 
+/** The period's own order, paid: nothing runs before it (5dw). */
+async function paid(h: Awaited<ReturnType<typeof host>>) {
+  const w = await h.ports.store.create(C, "signup-order", { id: "o1",
+    client: C, tier: "standard", period: { start: "2026-12-01",
+      end: "2026-12-31", days: 31 }, lines: [{ kind: "service",
+      description: "Period", quantity: 1, unitFils: 100, netFils: 100 }],
+    netFils: 100, grossFils: 100, state: "paid", notices: [],
+    createdAt: "2026-12-06T08:00:00.000Z" } as never);
+  if (!w.ok) throw new Error(w.message);
+}
+
 describe("a walk on the built host", () => {
   it("is refused with a named reason while the client is not opened",
     async () => {
@@ -86,6 +97,7 @@ describe("a walk on the built host", () => {
       const period = await setUp(h);
       await priced(h);
       await h.openClient(C, OWNER);
+      await paid(h);
       // the client was told of a stop: a walk that runs says it moves again
       const told = pgRecords(h.db, h.time.iso);
       await delayed({ host: serviceHost(h), records: told } as never, C, {

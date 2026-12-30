@@ -1,16 +1,12 @@
-// What the needs method adds to the intake agents (LEDGER 5bw): the
-// method itself, carried whole; the later steps of the order, read from
+// What the needs list adds to the intake agents (LEDGER 5bw): the later
+// steps of the order, read from
 // org/services.json and the lifecycle, never a list kept here; the
 // reply fields; and the agent's eyes on a client's picture.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-const METHOD = "skills/client-onboarding/frameworks/needs-method.md";
 const STAGES = ["onboarding", "strategy", "planning", "production",
   "execution", "reporting", "optimisation", "operations"];
-
-export const needsMethod = (root: string): string =>
-  readFileSync(join(root, METHOD), "utf8");
 
 const read = (root: string, file: string) =>
   JSON.parse(readFileSync(join(root, file), "utf8")) as unknown;

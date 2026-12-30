@@ -2,7 +2,7 @@
 // anything beside it only through its own "verdict"; a pass is clean.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { faultWords, HONEST, objectOf, readFaultLists, readFaultsById,
+import { aloneOf, faultWords, HONEST, objectOf, readFaultLists, readFaultsById,
   readSaid, rowsOf, saidWords, scoreOf, wholeOf }
   from './lib/strict-answer.mjs';
 
@@ -157,4 +157,16 @@ test('only the named tags are unwrapped; a verdict in any case', () => {
     .kind, 'unreadable');
   assert.equal(lists({ ...CLEAN, verdict: 'PASS' }).kind, 'passed');
   assert.equal(lists({ ...CLEAN, verdict: 'passed' }).kind, 'unreadable');
+});
+
+test('the line every role file ends an answer with is taken off', () => {
+  const said = '{"settled":true,"words":"I take it."}';
+  const line = '\n\nOpened for this task: `skills/a/SKILL.md`, b.md';
+  assert.deepEqual(aloneOf(said + line), JSON.parse(said));
+  assert.deepEqual(aloneOf(`\`\`\`json\n${said}\n\`\`\`${line}`),
+    JSON.parse(said));
+  // it saves nothing else that stands beside the object
+  assert.equal(aloneOf(`The form is ${said}${line}`), null);
+  assert.equal(aloneOf(`${said}\nI saw nothing.${line}`), null);
+  assert.equal(aloneOf(`${said}\nOpened for this task: ${said}`), null);
 });

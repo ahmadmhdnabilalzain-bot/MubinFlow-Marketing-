@@ -6,10 +6,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { handedOver } from './lib/gap-handover.mjs';
 import { openTalkWorld } from './lib/open-talk-testkit.mjs';
 import { studyReport } from './lib/study-talk.mjs';
-import { had, ruled, jobTalks } from './lib/had-testkit.mjs';
+import { had, ruled } from './lib/had-testkit.mjs';
 
 const RULING = 'Move the named thing.';
 const NO = '{"settled":false,"words":"Not yet."}';
@@ -84,42 +83,6 @@ test('open talk: the same answer holds; a new one ends it', async () => {
   await assert.rejects(run(false, false, '  As\u200B  before. '), HELD);
   assert.equal((await run(true)).text, 'Built.');
   assert.equal((await run(true, true)).text, 'Built.');
-});
-
-test('handed over: the same answer on a rerun is still no act', async () => {
-  const talks = jobTalks();
-  const seat = seats({});
-  const go = () => handedOver(
-    [{ gap: { action: 'voice-over', is: 'a voice over', why: 'none' },
-      near: [{ file: 'n.md', body: 'Nearest.' }] }],
-    { talks, say: async (_r, _s, t) => seat(t),
-      maker: 'film-editor' });
-  await assert.rejects(go(), HELD);
-  await assert.rejects(go(), HELD);
-  assert.equal(talks.length, 1);
-  assert.ok(!talks[0].acted, 'the rerun closed on the old words');
-});
-
-test('a dropped guide still unconfirmed holds a second run', async () => {
-  const gap = { action: 'voice-over', is: 'a voice over', why: 'none' };
-  const talks = jobTalks();
-  const run = (note, guide) => handedOver([{ gap, near: [], note }], {
-    talks, maker: 'film-editor', say: async (_r, _s, t, channel) =>
-      (channel === 'guide-dropped' ? guide(t)
-        : '{"settled":true,"words":"Y"}') });
-  await assert.rejects(run('web guide refused: no source', seats({})), HELD);
-  // the next run's note differs; the talk on file is still owed
-  await assert.rejects(run('research failed lately', seats({})), HELD);
-  assert.equal(talks.filter((t) => t.channel === 'guide-dropped').length, 1);
-  // the seat away: asked again later, and words still are not the work
-  talks.length = 0;
-  const good = seats({ changes: true });
-  await assert.rejects(run('web guide refused: no source', (t) => {
-    if (t.includes('"confirmed"')) throw new Error('the seat is away');
-    return good(t);
-  }), /the seat is away/);
-  await assert.rejects(run('research failed lately', good), HELD);
-  assert.equal(talks.filter((t) => t.channel === 'guide-dropped').length, 1);
 });
 
 test('open talk: "Done." comes back with the open point; a full answer'

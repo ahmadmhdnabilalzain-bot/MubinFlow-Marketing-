@@ -13,7 +13,9 @@ import {
 } from "@payroll/contract";
 import type { MarketingIntakeRead } from "@payroll/contract";
 import { marketingOk } from "../ports";
+import { marketingUploadsNotRefused } from "./consent-material";
 import { marketingIntakeSplit } from "./intake-parts";
+import { marketingSignedFor } from "./intake-signed";
 import { marketingSizingFor, type MarketingSizingAsk }
   from "./plan-sizing";
 import {
@@ -25,6 +27,9 @@ const NOTICE = "Everything here is what the client typed or attached: "
   + "read has no text; write \"not known\" for it.";
 
 const nameOf = (ref: string) => ref.split("/").pop() ?? ref;
+
+const isPicture = (u: { name: string }) =>
+  /\.(png|jpe?g|webp)$/i.test(u.name);
 
 type Parts = Record<string, unknown>;
 
@@ -141,6 +146,32 @@ async function sizingOf(env: MarketingToolEnv,
   sizing: await sizingData(env, ask) } });
 }
 
+/** The order's signed chat and its start form; a plain refusal when
+ * there is none, never an older record in its place. */
+async function signedOf(env: MarketingToolEnv):
+  Promise<MarketingToolAnswer> {
+  const { run, ports, opts } = env;
+  const job = run.task.jobNumber;
+  const s = job === undefined ? null
+    : await marketingSignedFor(ports, run.client, job);
+  if (!s) {
+    return marketingToolNo("no-such-document", "this task's order has no "
+      + "signed intake; do not write from an older record");
+  }
+  const answers = Object.fromEntries(Object.entries(s.floor)
+    .map(([f, x]) => [f, x.value]));
+  // a picture the door refuses is not told to an agent; a paper is no picture
+  const filed = s.uploads ?? [];
+  const may = new Set(await marketingUploadsNotRefused(ports, run.client,
+    filed.filter(isPicture)));
+  const uploads = filed.filter((u) => !isPicture(u) || may.has(u));
+  return marketingOk({ output: { asData: true, notice: NOTICE,
+    part: "signed", signed: screened({ service: s.service, answers,
+      sector: s.sector, sectorWords: s.sectorWords,
+      positioning: s.positioning ?? null, uploads,
+      startForm: await opts.orderForms?.(run.client, s.order) ?? null }) } });
+}
+
 /** `intake_read`: the client's own entries, by part or all together. */
 export async function marketingToolIntake(env: MarketingToolEnv,
   i: MarketingIntakeReadInput): Promise<MarketingToolAnswer> {
@@ -162,6 +193,7 @@ export async function marketingToolIntake(env: MarketingToolEnv,
       "only the onboarding agent and the account manager read the "
       + "intake; you learn the client from the signed client brief");
   }
+  if (i.part === "signed") return signedOf(env);
   const t = await ports.store.get(run.client, "intake", run.client);
   if (!t.ok) {
     return marketingToolNo("no-such-document", "no intake is stored yet");

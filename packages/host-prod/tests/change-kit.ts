@@ -29,8 +29,16 @@ function orderFile(paid: boolean) {
   fs.mkdirSync(path.join(dir, "site"));
   fs.writeFileSync(path.join(dir, "site", "index.html"),
     "<h1>Demo Bakery</h1><p>Fresh bread.</p>");
+  // the judge scores only by the signed concept and the client's words
+  const concept = path.join(dir, "concept.json");
+  fs.writeFileSync(concept, JSON.stringify({ body: { landingConcepts:
+    [{ id: "a", layout: "bread first" }] } }));
+  const intake = path.join(dir, "intake.json");
+  fs.writeFileSync(intake, JSON.stringify({ brief: "Fresh bread daily." }));
   fs.writeFileSync(file, JSON.stringify({ client: CLIENT, orderId: "o-1",
-    jobNumber: JOB, records: [BUILD], signed: ["website-build"],
+    jobNumber: JOB, records: [{ artifact: "website-concept",
+      files: [concept] }, BUILD], signed: ["website-build"],
+    intake: { file: intake },
     payments: paid ? [{ order: "o-1", paid: true }] : [] }));
   return file;
 }

@@ -22,6 +22,9 @@ const now = vi.hoisted(() => ({ lang: "en" as "en" | "ar",
   unread: false, months: [] as unknown[] }));
 // the platforms' group has its Arabic and no gate record yet: read as
 // gated, as the other client screens' Arabic test does
+// a paid client (the unpaid one is unpaid-connect.test)
+vi.mock("../src/server/paid-connect", () => ({
+  mayConnect: async () => true }));
 vi.mock("../../../org/client-arabic/gated.json", async (orig) => {
   const o = (await orig()) as { default: { gated: string[] } };
   return { default: { ...o.default,

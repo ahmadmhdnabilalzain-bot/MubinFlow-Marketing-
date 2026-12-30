@@ -23,13 +23,18 @@ describe.each([...MARKETING_SIGNUP_SERVICES])("%s", (service) => {
       onPaid: async (o: Order) => { started.push(o); } };
     const flow = createFlow({ ...deps, proof: w.proof.port,
       texts: w.texts, tiers: storeTiers(w.host.ports.store, w.now),
-      studyFee: async () => null, prices: PRICES,
+ prices: PRICES,
       listMissing: storeListMissing(w.host.ports.store) });
     const chosen = await flow.choose(client, "standard",
       { start: "2027-03-01", days: PERIOD.days }, service);
     if (!chosen.ok) throw new Error(chosen.message);
     const id = chosen.order.id;
     await flow.stampPackage(client, id, 1);
+    // an ads order also owes the client's yes to its monthly budget
+    if (service === "paid-social") {
+      await w.book.amend(client, id, { adYes: { aed: 1000, by: client,
+        at: w.now().toISOString(), hash: "a".repeat(64) } });
+    }
     const give = (without: string[]) =>
       giveList(w.host.ports.store, client, id, service, without);
     await give([]);
@@ -41,7 +46,7 @@ describe.each([...MARKETING_SIGNUP_SERVICES])("%s", (service) => {
     const call = { ...deps, owed: flow.owed };
     const c = w.pay.call({ id: "evt-1", kind: "paid",
       session: order.session!, client, period: id,
-      amount: order.grossFils - order.creditFils, currency: "AED" });
+      amount: order.grossFils, currency: "AED" });
     expect((await handleCallback(call, c.body, c.signature)).ok).toBe(true);
     expect((await w.book.order(client, id))!.held)
       .toMatchObject({ missing: true });

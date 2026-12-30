@@ -2,8 +2,8 @@
 // a piece on, written once so that the maker, the reviewers and the
 // judge work from the same words. The block holds the aspects of the
 // piece's kind with their definitions (read from the aspects the
-// contract keeps, so a new aspect flows in by itself), the floor
-// guidelines it is marked on, the picture-fit rule (LEDGER 4og) and the
+// contract keeps, so a new aspect flows in by itself), the picture-fit
+// rule (LEDGER 4og) and the
 // names of the references it is judged beside.
 import {
   marketingAspectsOf, type MarketingFloorAspect,
@@ -63,34 +63,20 @@ function wrapLine(line: string): string[] {
 
 export type MarketingStandardsIn = {
   kind: MarketingFloorPieceKind;
-  /** The floor guidelines the piece is marked on, met or not met. */
-  guidelines?: readonly { id: string; sentence: string }[];
   /** For a judge, which is blind: the references are not named, or
    * its task would say whose each candidate is. The rest is the same. */
   blind?: boolean;
 };
-
-/** Floor checks that only a web page can meet or fail: a post, a logo
- * or an email is never marked on them. */
-const WEB_ONLY = new RegExp("^((nav|interact|speed|phone|layout|motion)-|"
-  + "(type-body-size|type-size-jump|colour-one-action|colour-pictures-carry|"
-  + "content-proof-near-offer|content-price-terms)$)");
-const WEB_KINDS: readonly string[] = ["page", "concept"];
 
 /** The one block of standards for a kind of piece. Maker, reviewer and
  * judge prompts all carry exactly this text. */
 export function marketingStandardsBlock(i: MarketingStandardsIn): string {
   const aspects = marketingAspectsOf(i.kind).map((a) =>
     `- ${a}: ${MARKETING_ASPECT_DEFINITIONS[a]}`);
-  const guides = (i.guidelines ?? []).filter((g) =>
-    WEB_KINDS.includes(i.kind) || !WEB_ONLY.test(g.id)).map((g) =>
-    `- ${g.id}: ${g.sentence}`);
   const refs = marketingReferencesOf(i.kind).map((r) => r.id);
   return [`STANDARDS for a piece of kind ${i.kind}: the judge scores it `
     + "on these; work to them from the start.",
   "Aspects, each scored against the best reference:", ...aspects,
-  ...(guides.length === 0 ? [] : ["Floor guidelines, each met or not "
-    + "met:", ...guides]),
   `Picture fit: ${MARKETING_PICTURE_FIT_RULE}`,
   ...(i.blind === true ? []
     : [`References it is judged beside: ${refs.join(", ")}.`])]

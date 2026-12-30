@@ -1,12 +1,16 @@
 // A regulated client's script, a logo's rounds for each piece, and the
-// time limit of the support drafter.
+// quiet limit of the support drafter.
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { mayAsk, type LogoEvent } from "../src/logo-order";
 import { claudeSeatDrafter } from "../src/support-draft";
+import { quietMs } from "../../../tools/lib/seat-silence.mjs";
 import { MIX1, monthRig } from "./social-month-kit";
+
+// a client who has bought nothing
+const bare = { list: async () => ({ ok: true, records: [] }) } as never;
 
 describe("a regulated client's script", () => {
   const rig = () => monthRig({ mix: MIX1, firstDay: "2026-12-28",
@@ -68,10 +72,16 @@ describe("the support drafter", () => {
       "import { spawn } from 'node:child_process';\n"
       + "spawn('sleep', ['30'], { stdio: 'inherit' });\n"
       + "setInterval(() => {}, 1000);\n");
-    const draft = claudeSeatDrafter(root, root, "INT-t", 500);
-    const got = await draft({ seat: "account-manager", matter: "other",
-      topic: "other", lang: "en", message: "hello", round: 1 } as never);
-    expect(got).toMatchObject({ ok: false,
-      message: expect.stringContaining("time limit") });
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    let done = false;
+    const got = claudeSeatDrafter(root, root, bare, "INT-t")({ seat:
+      "account-manager", matter: "other", topic: "other", lang: "en",
+      message: "hello", round: 1 } as never).finally(() => { done = true; });
+    await vi.advanceTimersByTimeAsync(quietMs() - 1_000);
+    expect(done).toBe(false);
+    await vi.advanceTimersByTimeAsync(2_000);
+    vi.useRealTimers();
+    expect(await got).toMatchObject({ ok: false,
+      message: expect.stringContaining("no sign of life") });
   }, 8000);
 });

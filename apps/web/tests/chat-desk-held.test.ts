@@ -1,7 +1,7 @@
 // A turn that failed is not an answer (LEDGER 5bz): the real desk over
-// the real intake chat, with only the agent scripted to fail. The held
-// line goes out once, the message stays open and is tried again at 5 s
-// and 30 s; then it is put aside on the shared clock, until a real reply.
+// the real intake chat, with only the agent scripted to fail. No stock
+// line is written, the message stays open and is tried again at 5 s and
+// 30 s; then it is put aside on the shared clock, until a real reply.
 import { describe, expect, it } from "vitest";
 import { memoryRecords } from "@payroll/marketing-worker-service";
 import { chatDesk, type DeskEngine } from "../src/server/chat-desk";
@@ -71,8 +71,6 @@ async function world(fails: number) {
     heard, named };
 }
 
-const HELD = "agent Thank you, I hav";
-
 describe("a turn that failed", () => {
   it("is tried again in 5 s, and answered once", async () => {
     const w = await world(1);
@@ -81,7 +79,7 @@ describe("a turn that failed", () => {
     await w.after(4_000);
     expect(w.tries()).toBe(1);
     await w.after(1_000);
-    expect(await w.said()).toEqual(["client We sell cakes", HELD,
+    expect(await w.said()).toEqual(["client We sell cakes",
       "agent real answer 1"]);
     expect((await w.view()).busy).toBe(false);
     expect(w.team).toEqual([]);
@@ -95,7 +93,7 @@ describe("a turn that failed", () => {
     expect(w.tries()).toBe(3);
     expect(w.team).toHaveLength(1);
     await w.after(10 * MIN);
-    expect(await w.said()).toEqual(["client We sell cakes", HELD,
+    expect(await w.said()).toEqual(["client We sell cakes",
       "agent real answer 1"]);
   });
 
@@ -116,9 +114,10 @@ describe("a turn that failed", () => {
       at = due;
     }
     expect(w.team).toHaveLength(1);
-    expect(await w.said()).toEqual(["client We sell cakes", HELD]);
+    expect(await w.said()).toEqual(["client We sell cakes"]);
+    // with no stock line in the record, the desk says it failed, once
     expect((await w.view()).extras.map((e) => e.code)
-      .filter((c) => c !== "secret")).toEqual([]);
+      .filter((c) => c !== "secret")).toEqual(["failed"]);
   });
 
   it("takes a newer message in and answers both at once", async () => {
@@ -127,7 +126,7 @@ describe("a turn that failed", () => {
     await w.post("m2", "And we deliver");
     expect(w.heard.at(-1)!.map((t) => t.split(" I like")[0]))
       .toEqual(["We sell cakes", "And we deliver"]);
-    expect(await w.said()).toEqual(["client We sell cakes", HELD,
+    expect(await w.said()).toEqual(["client We sell cakes",
       "client And we deliver", "agent real answer 2"]);
     expect((await w.view()).busy).toBe(false);
   });
@@ -137,7 +136,7 @@ describe("a turn that failed", () => {
     await w.post("m1", "We sell cakes");
     for (const ms of [5_000, 30_000]) await w.after(ms);
     await w.post("m2", "And we deliver");
-    expect(await w.said()).toEqual(["client We sell cakes", HELD,
+    expect(await w.said()).toEqual(["client We sell cakes",
       "client And we deliver", "agent real answer 2"]);
     await w.after(10 * MIN);
     expect(w.tries()).toBe(5);
@@ -153,12 +152,12 @@ describe("a turn that failed", () => {
     expect(w.named.at(-1)).toBe(`${KEY}/m2`);
   });
 
-  it("after a crash past the held line, still answers it", async () => {
+  it("after a crash at a refused turn, still answers it", async () => {
     const w = await world(1);
     await w.crash("m1", "We sell cakes");
-    expect(await w.said()).toEqual(["client We sell cakes", HELD]);
+    expect(await w.said()).toEqual(["client We sell cakes"]);
     await w.after(MIN + 1_000);
-    expect(await w.said()).toEqual(["client We sell cakes", HELD,
+    expect(await w.said()).toEqual(["client We sell cakes",
       "agent real answer 1"]);
     expect((await w.view()).busy).toBe(false);
   });

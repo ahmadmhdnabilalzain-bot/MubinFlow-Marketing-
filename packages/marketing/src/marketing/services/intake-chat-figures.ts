@@ -4,6 +4,9 @@
 // (LEDGER 5dq).
 import { MarketingPlatform, marketingLinkedOf } from "@payroll/contract";
 import type { MarketingPorts } from "../ports";
+import {
+  MARKETING_FIGURES_NOT_READ, marketingPriceStale,
+} from "./price-stale";
 
 /** A company as its Google listing gives it; reviewers unnamed. */
 export type MarketingListedPlace = {
@@ -29,7 +32,7 @@ export type MarketingCalls =
 export type MarketingTool = "web_read" | "web_capture" | "public_figures"
   | "places" | "search";
 type Extra = { micros?: number; refused?: string; answer?: string;
-  seen?: string[] };
+  seen?: string[]; pictures?: string[] };
 
 /** Posts asked of a profile, and how far back they are asked for. */
 const POSTS = 12;
@@ -81,7 +84,9 @@ async function asked(c: MarketingCalls, platform: MarketingPlatform,
   const who = { platform, handle };
   const a = await source.account(c.client, who);
   if (!a.ok) {
-    return { value: { refused: a.message }, spent: (a as Out).micros };
+    await marketingPriceStale(c.ports, c.client, platform, a.message);
+    return { value: { refused: a.message,
+      notRead: MARKETING_FIGURES_NOT_READ }, spent: (a as Out).micros };
   }
   let spent = (a as Out).micros ?? 0;
   const from = await since(c);

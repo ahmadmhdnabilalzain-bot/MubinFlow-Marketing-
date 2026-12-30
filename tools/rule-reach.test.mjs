@@ -2,7 +2,9 @@
 // hands that service's maker, writer and judge.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { PIECES, lineOf, missing, reach } from "./rule-reach.mjs";
+import fs from "node:fs";
+import { PIECES, lineOf, missing, reach, seatLosses, seatText, SEAT_IDS }
+  from "./rule-reach.mjs";
 
 test("a card the text does not hold is named, a cut one included", () => {
   const cards = [{ id: "1aa", text: "Stay plain." },
@@ -31,4 +33,20 @@ test("rules the owner named reach the seats they bind", () => {
   }
   assert.ok(has("website", "5af") && has("website", "4yj"));
   assert.ok(has("ad", "5bf") && has("carousel", "4zd"));
+});
+
+test("every seat keeps every rule id it held (5dt)", () => {
+  assert.deepEqual(seatLosses(), []);
+  const kept = JSON.parse(fs.readFileSync(SEAT_IDS, "utf8"));
+  assert.equal(Object.keys(kept.seats).length, 23);
+  assert.ok(kept.common.includes("4qs"));
+});
+
+test("a rule dropped from one seat is named", () => {
+  const got = seatLosses(undefined, (role, service, root) => {
+    const t = seatText(role, service, root);
+    return role === "copywriter" ? t.replaceAll("4qs", "") : t;
+  });
+  assert.ok(got.length > 0);
+  assert.ok(got.every((x) => / copywriter: 4qs$/.test(x)), got[0]);
 });

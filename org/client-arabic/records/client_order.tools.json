@@ -3,8 +3,8 @@
  "tier": "tools",
  "subject": "client:order",
  "textHash": [
-  "2ed1f8ca009b8a2a70303ec95a6901c865ce17aa5b21b4ad2ea3",
-  "4c20aef8c448"
+  "0aee03f26e649276b00ce9165fd883e1b16035ef015a2ac30464",
+  "344ec22a1bd1"
  ],
  "lines": [
   {
@@ -54,11 +54,6 @@
    "id": "client.order.step.launch",
    "ar": "يُرجى تأكيد موعد إطلاق الموقع",
    "en": "confirm the date you want the site to go live"
-  },
-  {
-   "id": "client.order.auto.floor-guidelines",
-   "ar": "أساس التصميم",
-   "en": "the design groundwork"
   },
   {
    "id": "client.order.auto.council-record",
@@ -212,5 +207,16 @@
    "fix": "خمسة",
    "clearedBecause": "correct: دقائق is feminine, so خمس is right"
   }
- ]
+ ],
+ "retired": {
+  "judgedTextHash": [
+   "2ed1f8ca009b8a2a70303ec95a6901c865ce17aa5b21b4ad2ea3",
+   "4c20aef8c448"
+  ],
+  "rows": [
+   {
+    "mark": "bd4c82c0c88a7b7a"
+   }
+  ]
+ }
 }

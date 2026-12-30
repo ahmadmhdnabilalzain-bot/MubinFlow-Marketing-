@@ -11,6 +11,8 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // Theirs: the viewer of the capture, cut from the desktop shot held in
 // the references clone. The verdict goes to
 // lab/w-gap-props/verdicts/<id>--r<round>.json, the answers beside it.
+import { aloneOf }
+  from './lib/strict-answer.mjs';
 import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -46,7 +48,7 @@ export function judgeTask(names, subject, page = false) {
     + 'whole is true when the screen is complete: not blank, not cropped, '
     + 'nothing covering it. '
     + `Reply with one JSON object only: {"A": {${form}, "reason": "one or `
-    + 'two sentences"}, "B": {...}, "verdict": "one sentence on which is '
+    + 'sentences you need"}, "B": {...}, "verdict": "which is '
     + 'better and why"}.'
     : 'Score each from 0 to 10 on: colour (the colour and material look: '
     + 'believable paint, wood, metal, wear), layout (the form: silhouette, '
@@ -58,15 +60,15 @@ export function judgeTask(names, subject, page = false) {
     + 'award-winning one 9. Reply with one JSON object only: '
     + 'whole is true only when the whole object is in the frame, uncropped '
     + 'and with nothing covering it. '
-    + `{"A": {${form}, "reason": "one or two sentences"}, "B": {...}, `
-    + '"verdict": "one sentence on which is better and why"}.'].join('\n');
+    + `{"A": {${form}, "reason": "your whole reason"}, "B": {...}, `
+    + '"verdict": "which is better and why, in full"}.'].join('\n');
 }
 
 /** The answer, read; throws on a missing or out-of-range score. */
 export function parseAnswer(text) {
-  const m = /\{[\s\S]*\}/.exec(text);
+  const m = aloneOf(text);
   if (!m) throw new Error('props judge: the answer had no scores');
-  const j = JSON.parse(m[0]);
+  const j = m;
   for (const l of ['A', 'B']) {
     for (const p of [...POINTS, 'originality']) {
       const v = j[l]?.[p];
@@ -177,7 +179,7 @@ export function parseArgs(argv) {
 
 export async function main(argv) {
   const a = parseArgs(argv);
-  await ensureReferences({ pack: ['creative-director'] });
+  await ensureReferences({});
   process.env.MF_JOBS_ROOT ??= path.join(DIR, 'jobs');
   const usage = await import('./lib/usage.mjs');
   const jd = usage.jobDir(process.env.MF_JOBS_ROOT, JOB);

@@ -24,6 +24,8 @@ import {
   platforms, reader, reads, said, story,
 } from "./ads-launch-kit";
 import { shownMark } from "./ads-drive";
+import { yesSigner }
+  from "../../packages/worker-service/tests/ads-sign-kit";
 import { handInAdFiles } from "./ad-files";
 import { ARABIC, LANGS, type Lang } from "./kit";
 import { payAndStart, signUp, world } from "./world";
@@ -43,7 +45,7 @@ async function start(lang: Lang, p: Door) {
   let env!: JobEnv;
   const w = await world({ freshSessions: true, ads: { ...p.seams,
     creatives: (c, o, pl) => preflightMaker(env, maker, reader,
-      w.h.time.iso)(c, o, pl) } });
+      yesSigner, async () => undefined, w.h.time.iso)(c, o, pl) } });
   env = jobsEnv(w.h, w.wiring, "journey") as unknown as JobEnv;
   const records = pgRecords(w.h.db, w.h.time.iso);
   const up = await signUp(w, "paid-social");
@@ -76,7 +78,7 @@ async function form(c: C) {
 async function brief(c: C) {
   const { w, lang, client, order, env, up } = c;
   const chat = await briefChat(w, client, order,
-    () => c.forms.read(order));
+    () => c.forms.read(order), lang);
   expect([chat.st.ok, chat.a.ok, chat.b.ok], JSON.stringify(chat.b)
     .slice(0, 400)).toEqual([true, true, true]);
   const s = (chat.b as { state: { turns: unknown[]; ready: boolean } })

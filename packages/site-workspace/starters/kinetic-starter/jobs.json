@@ -1,0 +1,16 @@
+[
+  {
+    "id": "work-lead",
+    "prompt": "REPLACE: art-directed photograph for the lead project",
+    "width": 1600,
+    "height": 1200,
+    "seed": 1101
+  },
+  {
+    "id": "work-two",
+    "prompt": "REPLACE: art-directed photograph for the second project",
+    "width": 1024,
+    "height": 1280,
+    "seed": 1102
+  }
+]

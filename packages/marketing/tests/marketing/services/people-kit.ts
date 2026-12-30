@@ -6,10 +6,18 @@ import { readFileSync } from "node:fs";
 import {
   MARKETING_ARTIFACTS, MARKETING_LIFECYCLE, marketingPayloadHash,
 } from "@payroll/contract";
-import { marketingPlan, marketingQueue, marketingSwitches } from
+import { marketingQueue, marketingSwitches } from
   "../../../src/marketing";
 import { action, uid } from "../kit";
 import { rig, type Rig } from "./kit";
+import {
+  marketingRecordPaidYes,
+} from "../../../src/marketing/services/paid-level";
+import { paidPlan } from "./paid-kit";
+import { marketingLifecycleRow } from "@payroll/engine/marketing";
+import {
+  marketingSeatReleases,
+} from "../../../src/marketing/services/orchestrator-seat-release";
 
 const DIR = new URL(
   "../../../../contract/tests/fixtures/marketing/", import.meta.url);
@@ -106,31 +114,38 @@ export async function peopleRig(more: object = {}, stated?: any) {
   const r = await rig(more);
   const ports = r.ports as any;
   const queue = marketingQueue(ports, r.settings);
-  const cap = r.host.capabilities.billing;
-  const raw = marketingPlan(ports, r.billing, cap,
-    stated ? { stated } : {});
-  const plan = { approve: raw.approve, raw,
-    settle: (i: unknown) => raw.settle(cap, i) };
   const switches = marketingSwitches(ports, stated ? { stated } : {});
   const other = r.sign({ userId: "u-owner-9", name: "Zed Owner",
     role: "client-owner" }, "other-shop");
-  return { ...r, queue, plan, switches, other };
+  return { ...r, queue, switches, other };
 }
 export type PeopleRig = Awaited<ReturnType<typeof peopleRig>>;
 
-/** A client whose plan is approved, paid and settled, at level 1. */
+/** A client who paid the period, so is at level 1 by their yes, with
+ * the plan's documents released by their managers. */
 export async function plannedRig(more: object = {}, stated?: any) {
   const r = await peopleRig(more, stated);
   await setSwitch(r, { planApproved: false });
   await storePlanDocs(r);
-  const a: any = await r.plan.approve({ session: r.owner, client: r.client,
-    id: uid(1), period: "2026-12-01-31d", cardRef: await r.card(),
-    documents: PLAN_DOCS.map((artifact) => ({ artifact, version: 1 })) });
-  if (!a.ok) throw new Error(a.message);
-  const s: any = await r.plan.settle({ client: r.client,
-    period: "2026-12-01-31d" });
-  if (!s.ok) throw new Error(s.message);
+  await paidPlan(r);
+  const yes = await marketingRecordPaidYes(r.host.ports.store as never,
+    { client: r.client, order: `${r.client}-2026-12-01-31d`,
+      at: "2026-12-01T09:00:00.000Z" });
+  if (!yes.ok) throw new Error(yes.why);
+  await managersRelease(r);
   return r;
+}
+
+/** Each plan document released by its signing manager, as the walk
+ * does it: the client only reads them. */
+export async function managersRelease(r: Rig) {
+  const steps = PLAN_DOCS.map((artifact) => ({ kind: "release" as const,
+    artifact, version: 1, period: "2026-12-01-31d",
+    by: marketingLifecycleRow(artifact as never)!.releaseSeat! }));
+  const out = await marketingSeatReleases(r.host.ports, { client: r.client,
+    period: "2026-12-01-31d", today: "2026-12-06", level: 1,
+    major: false } as never, steps as never);
+  if (out.refused.length) throw new Error(out.refused[0]!.why);
 }
 
 /** A stored document and its version, found by its artifact. */

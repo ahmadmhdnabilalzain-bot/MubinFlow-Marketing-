@@ -55,7 +55,7 @@ it("checkout says the one sentence, once, and asks nothing", async () => {
 
 it("the other screens are given the same sentence", async () => {
   expect(await heldWhy(CLIENT, id)).toBe(WHY);
-  expect(await payNeed(w.owner, CLIENT, id))
+  expect(await payNeed(CLIENT, id))
     .toMatchObject({ code: "paid-waiting", why: WHY, href: null });
   const o = await w.w.book.order(CLIENT, id);
   const truth = await truthOf(w.owner, CLIENT, [o!]);

@@ -1,7 +1,7 @@
 // A client who changes the dates of an order gets a new one; the old one
 // must not stay payable, or they could pay twice. It is claimed for the
 // new order first (so two changes at once cannot both have it), its page
-// is closed with the provider and its study credit given back.
+// is closed with the provider.
 import type { Book, Order } from "./book";
 import { shutPages } from "./close-page";
 import { openPages } from "./held";
@@ -14,12 +14,21 @@ export type ReplaceCode = "payment-page-open" | "order-replaced";
 export const changedOrder = (orders: readonly Order[],
   changes: string | undefined, id: string): Order | undefined =>
   orders.find((o) => o.id === changes && o.id !== id
-    && o.state !== "paid" && o.tier !== "study" && o.tier !== "change");
+    && o.state !== "paid" && o.tier !== "change");
 
 /** Gives the order back when the change did not go through. */
 export const unclaim = (book: Book, o: Order, id: string) =>
   book.amend(o.client, o.id, (now) => now.replacedBy === id
     ? { replacedBy: undefined } : {});
+
+/** Closes an order's open payment pages with the provider, so what it
+ * asked for can no longer be paid on them. */
+export async function closePayPage(d: { book: Book; pay: PayPort },
+  client: string, id: string):
+  Promise<R<object, "payment-page-open">> {
+  const o = await d.book.order(client, id);
+  return o ? shutPages(d, o, openPages(o)) : { ok: true };
+}
 
 export async function replaceOrder(d: { book: Book; pay: PayPort },
   old: Order, id: string): Promise<R<object, ReplaceCode>> {
@@ -39,13 +48,4 @@ export async function replaceOrder(d: { book: Book; pay: PayPort },
     return refuse("payment-page-open", shut.message);
   }
   return { ok: true };
-}
-
-/** Gives back the study credit the old order held. */
-export async function releaseCredit(book: Book, old: Order,
-  study: Order | null): Promise<void> {
-  if (!study || study.creditedTo !== old.id) return;
-  await book.claimCredit(old.client, study.id, old.id, true);
-  await book.amend(old.client, old.id, () => ({ creditFils: 0,
-    creditFrom: undefined }));
 }

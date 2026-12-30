@@ -110,7 +110,7 @@ describe("maker, reviewer and judge hold one knowledge (4vc)", () => {
 
 describe("the system the SDK gets, as a metered seat builds it", () => {
   /** What the SDK is given for a role's ask: door text round the
-   * council's system, then the agent's file (floor-seats, sit). */
+   * council's system, then the agent's file (metered-seat). */
   const sent = (role: string, council: string, file: string) => {
     const k = assemble(role, ROOT, { service: "website" });
     return sdkSystem(seatSystem(systemWith(k, council), file)) as string[];

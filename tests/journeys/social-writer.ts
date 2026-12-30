@@ -25,9 +25,10 @@ export async function socialStandIns(asked: Asked = "slots") {
       n, asked === "slots" ? forms : [])).map((x) => ({ ...x,
       // the client's own accounts; the writer is told to add hashtags
       platform: "instagram", hashtags: ["#UAE", "#Dubai"] }))) as Write,
-    // a real reviewer says why, on an approve too
+    // an approval holds only with the seat's own words
     seat: async () => ({ ok: true, reasons: ["The words match the brief "
-      + "and the platform, and both languages say the same thing."] }),
+      + "and the platform, and both languages say the same thing, read "
+      + "on its picture."] }),
     repair: async (_b: unknown, p: object) => p,
     revise: async (_b: unknown, p: { caption: { en: string; ar: string } },
       req: string) => ({ ...p, caption: {

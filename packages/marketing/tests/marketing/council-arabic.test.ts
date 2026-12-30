@@ -9,13 +9,12 @@ import {
 import {
   hasArabic, NO_ARABIC_NOTE, withoutArabic,
 } from "../../src/marketing/services/council-arabic";
-import { FILES, input, member, resetJudge } from "./council-kit";
+import { CARDS, input, member, resetJudge } from "./council-kit";
 
 const AR = "نحن نصنع مواقع جميلة للشركات في الإمارات";
 const AR_BRIEF = "هذا موجز العميل بالعربية";
-const core = marketingBuildCouncilCore(FILES.map((f) => f.path.endsWith(
-  "/anti-patterns.md") ? { ...f, text: `${f.text}\n${AR_BRIEF}\n` } : f),
-{ sector: "software", stage: "concept" });
+const core = marketingBuildCouncilCore([...CARDS,
+  { id: "4ar", text: AR_BRIEF }]);
 const withArabic = (over: Partial<MarketingCouncilInput> = {}):
   MarketingCouncilInput => ({ ...input, core, brief: `${input.brief}\n${AR}`,
   websiteStudy: `${AR}. The current site is one long page.`,

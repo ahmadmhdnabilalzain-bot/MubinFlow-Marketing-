@@ -18,5 +18,4 @@ A film becomes a scroll-driven page that needs no build step.
    visitor without script, or with reduced motion, gets the poster and
    the text in order; everyone gets a skip link.
 
-Where the rules come from: `skills/motion-design/repo-patterns.md`
-section 5. Tests make a small film with ffmpeg; no paid call.
+Tests make a small film with ffmpeg; no paid call.

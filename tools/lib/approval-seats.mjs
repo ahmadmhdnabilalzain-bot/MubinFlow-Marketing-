@@ -23,8 +23,8 @@ const SAME = 'Reply with JSON only: {"same":true|false,"which":<the number '
   + 'of the ruling, when same>,"words":"<your own words>"}.';
 const CONSULT = 'Reply with JSON only: {"stance":"approve"|"return",'
   + '"reasons":["..."]}. "reasons" is never empty: your own words.';
-const SAY = 'Reply with JSON only: {"words":"<one or two plain '
-  + 'sentences>"}.';
+const SAY = 'Reply with JSON only: {"words":"<in full: what, where, what it '
+  + 'must become>"}.';
 const REMADE = 'Reply with JSON only: {"words":"<the whole changed '
   + 'document>"}.';
 const CONFIRM = 'Reply with JSON only: {"settled":true|false,"words":'

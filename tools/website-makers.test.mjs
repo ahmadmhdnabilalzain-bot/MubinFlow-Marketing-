@@ -145,34 +145,6 @@ test('without a spend allowance the live maker never runs', async () => {
   assert.deepEqual(log, []);
 });
 
-const floorRun = (worst, calls) => async (args) => {
-  calls.push(args.join(' '));
-  return { code: 0, out: args.includes('--preflight')
-    ? `worst case USD ${worst} in all (writer and checker)\nPREFLIGHT` : '' };
-};
-
-test('floor-guidelines: a high worst case stops no live run (4ys)',
-  async () => {
-    const calls = [];
-    const m = makersFor({ live: true,
-      floorRun: floorRun('41.20', calls) })['floor-guidelines'];
-    assert.equal((await m({ jobNumber: 'j' })).ok, true);
-    assert.deepEqual(calls, ['--preflight --job j', '--job j']);
-  });
-
-test('floor-guidelines: dry runs nothing, live runs it',
-  async () => {
-    const calls = [];
-    const dry = makersFor({ live: false,
-      floorRun: floorRun('2.50', calls) })['floor-guidelines'];
-    assert.match((await dry({ jobNumber: 'j' })).message, /dry/);
-    assert.deepEqual(calls, ['--preflight --job j']);
-    const live = makersFor({ live: true,
-      floorRun: floorRun('2.50', calls) })['floor-guidelines'];
-    assert.equal((await live({ jobNumber: 'j' })).ok, true);
-    assert.deepEqual(calls.slice(1), ['--preflight --job j', '--job j']);
-  });
-
 const ANSWER = 'Mubin is a marketing studio in Dubai that serves businesses '
   + 'across the UAE. The team plans the work, makes each piece, and shows '
   + 'it to the client for approval before anything is published, with the '

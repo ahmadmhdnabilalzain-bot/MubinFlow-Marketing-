@@ -1,14 +1,12 @@
 // The agents of a node, read from the product's code (LEDGER 4lx):
-// the step-agent table in the marketing package and the floor seat.
+// the step-agent table in the marketing package.
 // A name that the code does not use is refused and the node is drawn
 // without it, so the chart cannot name an agent the code never calls.
 //   step:<id>      MARKETING_STEP_AGENTS[id], used by marketingStepAgent
-//   floor-seat     the creative director's seat in floor-run.mjs
 import fs from 'node:fs';
 import path from 'node:path';
 
 const TABLE = 'packages/marketing/src/marketing/services/step-agents.ts';
-const FLOOR = 'tools/lib/floor-run.mjs';
 
 const text = (root, f) => {
   const p = path.join(root, f);
@@ -60,11 +58,6 @@ const stepRole = (root, id, ctx) => {
   return { role: row.agent };
 };
 
-const floorRole = (root) => {
-  const m = /rt\.models\?\.\['([\w-]+)'\]/.exec(text(root, FLOOR));
-  return m ? { role: m[1] } : { problem: `${FLOOR} names no seat role` };
-};
-
 /** Roles and problems for a node's code references. */
 export function codeAgents(root, refs) {
   const ctx = { files: sourceFiles(root) };
@@ -72,8 +65,7 @@ export function codeAgents(root, refs) {
   const problems = [];
   for (const ref of refs) {
     const r = ref.startsWith('step:') ? stepRole(root, ref.slice(5), ctx)
-      : ref === 'floor-seat' ? floorRole(root)
-        : { problem: `unknown agent reference ${ref}` };
+      : { problem: `unknown agent reference ${ref}` };
     if (r.role) roles.push(r.role);
     else problems.push(r.problem);
   }

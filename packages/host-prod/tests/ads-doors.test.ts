@@ -4,6 +4,8 @@
 // without a writer; an order with no form record is a named hold; no
 // reply is made without a confirmed brief; the client's acts carry the
 // sign-in's own client. Recorded stand-ins only: no real ad account.
+import { signShown } from
+  "../../worker-service/tests/ads-sign-kit";
 import { describe, expect, it } from "vitest";
 import {
   ADS_ORDERS, memoryRecords, openAdsOrder, queuedMessages,
@@ -17,6 +19,7 @@ import { adsFormStore } from "../src/ads-form";
 import { adsAccountsPort } from "../src/ads-accounts";
 import { adsMachine } from "../src/order-machines";
 import { pgRecords } from "../src/kv";
+import { agreedYes } from "./ads-agreed";
 import { freshDb, host } from "./kit";
 
 const CLIENT = "demo-bakery", ORDER = "o1";
@@ -96,6 +99,7 @@ describe("an order without its form record", () => {
     async () => {
       const { h, ads } = await rig();
       await adsFormStore(h.db, h.time.iso).save(CLIENT, ORDER, FIELDS);
+      await agreedYes(h, ORDER, 3000);
       await openAdsOrder(ads.env(), { client: CLIENT, order: ORDER,
         at: h.time.iso(),
         event: { id: "evt-ads-1", amountFils: 90000 } }, false);
@@ -132,6 +136,8 @@ describe("the client's acts", () => {
       await records.put("ads-order", `${CLIENT}/${ORDER}`, { seenActs: [],
         built: {}, creatives: { "cr-meta": { rounds: 0, status: "shown",
           creative: { id: "cr-meta", platform: "meta", text } } } });
+      await signShown(records, CLIENT, ORDER,
+        { id: "cr-meta", platform: "meta", text });
       const a = { kind: "approve-creative" as const, creative: "cr-meta",
         shown: adMark({ id: "cr-meta", platform: "meta", text }, 0) };
       expect(await actAds(h, seat, ORDER, a)).toEqual({ ok: true });
@@ -206,7 +212,7 @@ describe("the return from the ads connect marks the account", () => {
         username: "bake", owned: true }];
       expect(await a.linked(CLIENT, ORDER)).toEqual(only);
       expect(await a.returned(CLIENT, { profileId: "prof-1",
-        accountId: "tt1" })).toBe(true);
+        accountId: "tt1" }, async () => true)).toBe(true);
       // marked by the return, the plain-named one still names no ads
       // platform of v2, so nothing is added
       expect(await a.linked(CLIENT, ORDER)).toEqual(only);
@@ -215,10 +221,15 @@ describe("the return from the ads connect marks the account", () => {
     const a = port();
     const before = await a.linked(CLIENT, ORDER);
     expect(await a.returned(CLIENT, { profileId: "prof-9",
-      accountId: "tt1" })).toBe(false);
+      accountId: "tt1" }, async () => true)).toBe(false);
     expect(await a.returned("another", { profileId: "prof-1",
-      accountId: "tt1" })).toBe(false);
+      accountId: "tt1" }, async () => true)).toBe(false);
     expect(await a.linked(CLIENT, ORDER)).toEqual(before);
+  });
+  it("marks nothing for an order that is not paid (5dq)", async () => {
+    const a = port();
+    expect(await a.returned(CLIENT, { profileId: "prof-1",
+      accountId: "tt1" }, async () => false)).toBe(false);
   });
 });
 
@@ -238,6 +249,8 @@ describe("the page's door over any records (the screens' walk)", () => {
     await records.put("ads-order", `${CLIENT}/${ORDER}`, { seenActs: [],
       built: {}, creatives: { "cr-meta": { rounds: 1, status: "shown",
         creative: { id: "cr-meta", platform: "meta", text } } } });
+    await signShown(records, CLIENT, ORDER,
+      { id: "cr-meta", platform: "meta", text });
     expect(await actOver(records, at, seat, ORDER, a)).toEqual({ ok: true });
     expect(await actOver(records, at, { client: "another", name: "X" },
       ORDER, a)).toEqual({ ok: false, why: "no such order" });

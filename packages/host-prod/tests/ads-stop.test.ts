@@ -72,7 +72,10 @@ describe("the client's own change to the words", () => {
       creatives: { "cr-meta": { creative: { platform: "meta" } } } } as
       unknown as AdsState);
     const edit = editOver(h, rec, async () => JSON.stringify({ verdict,
-      why: verdict === "stop" ? "a claim" : "plain" }));
+      why: verdict === "stop" ? "a claim" : "plain" }),
+    async () => JSON.stringify({ verdict: "clear", why: "signed" }),
+    async () => ({ business: "Demo", sector: "cafe", goals: "g",
+      tone: "warm" }) as never);
     const r = await edit({ client: CLIENT, name: "Sara" }, "o1", "cr-meta",
       { en: "Fresh bread daily", ar: "خبز طازج كل يوم" });
     return { r, acts: await rec.list("ads-act-row", `${CLIENT}/o1/`) };

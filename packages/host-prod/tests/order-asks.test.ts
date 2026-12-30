@@ -60,8 +60,7 @@ describe("every closing ask has its phrase", () => {
   });
   it("logo: each step the client takes has a line", () => {
     for (const step of LOGO_CLIENT_STEPS) {
-      const key = step === "brief-approval" ? "brief-confirm" : step;
-      names(marketingClientLine(`logo-watch.${key}`, { items: "names" }).en,
+      names(marketingClientLine(`logo-watch.${step}`, { items: "names" }).en,
         `logo ${step}`);
     }
   });

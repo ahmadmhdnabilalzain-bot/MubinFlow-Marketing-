@@ -121,7 +121,8 @@ export default async function Orders() {
             <summary className={"app-focus flex min-h-11 cursor-pointer "
               + "items-center app-t-label"}>{t("open")}</summary>
             <PricedLines s={o} /></details> : null}
-          {k?.held ? <Received why={k.held} /> : null}
+          {k?.held ? <Received why={k.held} href={k.heldHref} />
+            : null}
           {now.code === "answers-due" && k?.answers ? <>
             <p className="app-t-small m-0"><AppHome id="answers-lead"
               lang={lang} vars={{ n: k.answers.count }} /></p>

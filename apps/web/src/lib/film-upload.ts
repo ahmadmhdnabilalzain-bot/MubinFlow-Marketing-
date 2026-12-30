@@ -23,7 +23,8 @@ const text = (v: unknown, d: string) => typeof v === "string" && v ? v : d;
 /** Sends one file; `onProgress` is told how far it has gone. */
 export async function sendFilm(file: File, s: Seams,
   onProgress: (sent: number, total: number) => void = () => undefined,
-  as: { use?: "ad-media" | "ad-logo"; platforms?: string[] } = {}):
+  as: { use?: "ad-media" | "ad-logo" | "ad-film";
+    platforms?: string[] } = {}):
 Promise<Sent> {
   try {
     const a = await s.call("/client/upload", { name: file.name,

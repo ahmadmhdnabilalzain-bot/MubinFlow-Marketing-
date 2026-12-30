@@ -1,7 +1,7 @@
 // The five steps at the lifecycle level (LEDGER 4ty, the lead's ruling):
 // a runner step of a document is already draft -> review -> adjust ->
 // final, host-validated, so the loop wraps it, never buffers it:
-//   1 pool    the services' segments go before the maker's first message
+//   1 rules   the services' rules go before the maker's first message
 //   2 draft   the maker's `start`, filed for review, on Sonnet
 //   3 review  the signer's `sign-off`, on Opus
 //   4 adjust  the maker's `submit` after a return, on Sonnet
@@ -38,8 +38,8 @@ export function lifecycleOf(spec, deps, services) {
   const lift = sign && reviewHeld(cfg) ? liftFor(cfg, spec) : null;
   return { cfg, pool,
     held: sign && reviewHeld(cfg) && !lift,
-    /** The segments of the pool, to go before the first message. */
-    block: `[pool segments (4ty, 4tz)]\n${block}`,
+    /** The rules of the services, to go before the first message. */
+    block: `[owner rules of the services (4ty)]\n${block}`,
     /** A trial's own model wins, then the seat's rule; else a maker is
      * Sonnet, a signer Opus (4ty). */
     modelFor: (asked) => deps.model ?? seatRules(spec.agent) ?? (sign

@@ -46,7 +46,8 @@ import { marketingSupportTell as tell } from "./support-tell";
 
 /** What a seat is asked to settle. */
 export type MarketingSupportAsk = { seat: string; round: number;
-  matter: string; topic: string; lang: "en" | "ar"; email: string;
+  client: string; matter: string; topic: string; lang: "en" | "ar";
+  email: string;
   order?: string | undefined; message: string; from?: string;
   /** The last seat: nobody above it, so a matter it cannot settle goes
    * to the owner. */
@@ -150,7 +151,8 @@ async function settle(env: Env, draft: MarketingSupportDrafter,
   let seat: string | null = round === 1 ? e.seat : e.escalatesTo;
   while (seat !== null && round <= 2) {
     const last = round === 2 || e.escalatesTo === null;
-    const d = await asked(draft, { seat, round, matter: e.matter,
+    const d = await asked(draft, { seat, round, client: e.client,
+      matter: e.matter,
       topic: e.topic, lang: e.lang, email: e.email, order: e.order,
       message: e.message, ...(round > 1 ? { from: e.seat } : {}),
       ...(last ? { final: true } : {}) });

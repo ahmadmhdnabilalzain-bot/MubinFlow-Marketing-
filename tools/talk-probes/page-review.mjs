@@ -14,6 +14,7 @@ import { POINTS } from '../lib/page-review-verdict.mjs';
 import { config } from '../lib/gen-loop-testkit.mjs';
 import { had, lifting, ruled } from '../lib/had-testkit.mjs';
 import { reviewed } from '../lib/sector-bar-step.mjs';
+import { refusedPage } from '../lib/site-build/refused.mjs';
 import { makes, SAME, seesNew, step, walking } from './plant.mjs';
 
 const rubric = JSON.stringify({ scores: Object.fromEntries(
@@ -53,7 +54,11 @@ export function world({ stands = false } = {}) {
   const maker = async (q) => {
     builds.push(q.differences);
     if (!idle.on) {
-      fs.writeFileSync(path.join(dir, 'build', 'index.html'), await page(q));
+      // the refused page, read as the real maker reads it
+      const { note } = await refusedPage(q.refused,
+        { shots: async () => [] });
+      fs.writeFileSync(path.join(dir, 'build', 'index.html'),
+        await page({ ...q, note }));
     }
     return { records: [{ ...record, finished: `r${builds.length}` }],
       doc: { envelope: { version: 1 }, body: {} } };

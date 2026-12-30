@@ -1,13 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { MARKETING_SCREENS } from "@payroll/contract";
 import { marketingDue } from "../../src/marketing/due";
 import type { MarketingDueInput } from "../../src/marketing/due";
 import {
-  marketingOnSwitch,
-  marketingStandingFromPlan,
-} from "../../src/marketing/standing-plan";
-import {
-  action, classBy, CLIENT, spendFacts, uid, usage,
+  action, classBy, spendFacts, uid, usage,
 } from "./outward-kit";
 
 const c = classBy((x) => x.kind === "public");
@@ -91,86 +86,5 @@ describe("9. due", () => {
     const i = base({ actions: [money(1, "c-a", -5, "rec-1")],
       spend: spendFacts() });
     expect(go(i).held[0]).toMatchObject({ code: "record-limit" });
-  });
-});
-
-describe("7. standing releases and a switch", () => {
-  const docs = [...new Set(MARKETING_SCREENS.plan.standing)].length > 0
-    ? ["content-calendar", "community-rules",
-      "budget-allocation", "paid-media-plan"].map((artifact) =>
-      ({ artifact, version: 1 })) : [];
-  const approval = { id: uid(1), client: CLIENT, period: "2026-12-01-31d",
-    approvedBy: { userId: "u", name: "Faisal", role: "client-owner" },
-    approvedAt: "2026-12-03T08:00:00Z", budgets: { contentCreating:
-      "3000.00", boostingAndOthers: "1500.00" },
-    documents: docs, standingReleases: [], charge: uid(2) };
-  const plan = { approval: approval as never, replies: "agents" as const,
-    releasedOn: "2026-12-03" };
-  const made = (level: 1 | 2) => {
-    const r = marketingStandingFromPlan({ ...plan, level });
-    if (!r.ok) throw new Error(r.message);
-    return r.create;
-  };
-  const sw = (usages: object[], from: 1 | 2 = 2, to: 1 | 2 = 1) =>
-    marketingOnSwitch({ plan, from, to, today: "2026-12-10",
-      records: made(from), usage: usages as never });
-  const spent = (rs: ReturnType<typeof made>, over: object = {}) => rs
-    .filter((r) => r.limits?.budgetCap).map((r) => usage(r, over));
-  it("a re-issued record has a new id, never the ended one's", () => {
-    const old = made(2);
-    const r = sw(spent(old));
-    if (!r.ok) throw new Error(r.message);
-    expect(r.issue.length).toBeGreaterThan(0);
-    for (const n of r.issue) {
-      expect(old.map((o) => o.id)).not.toContain(n.id);
-      expect(n.id).toMatch(/-l1-\d+$/);
-    }
-    expect(new Set(r.issue.map((n) => n.id)).size).toBe(r.issue.length);
-  });
-  it("a second switch gets a further id", () => {
-    const first = made(2);
-    const r1 = sw(spent(first));
-    if (!r1.ok) throw new Error(r1.message);
-    const all = [...first, ...r1.issue];
-    const r2 = marketingOnSwitch({ plan, from: 1, to: 2,
-      today: "2026-12-11", records: all, usage: spent(all) });
-    if (!r2.ok) throw new Error(r2.message);
-    for (const n of r2.issue) {
-      expect(all.map((o) => o.id)).not.toContain(n.id);
-    }
-  });
-  it("usage of every ended paid record is required", () => {
-    const old = made(2);
-    const some = spent(old).slice(1);
-    expect(sw(some)).toMatchObject({ ok: false, code: "usage-missing" });
-    expect(sw([])).toMatchObject({ ok: false, code: "usage-missing" });
-    expect(marketingOnSwitch({ plan, from: 2, to: 0, today: "2026-12-10",
-      records: old, usage: [] })).toMatchObject({ ok: false,
-      code: "usage-missing" });
-  });
-  it("usage is matched on record, client and period", () => {
-    const old = made(2);
-    for (const over of [{ client: "other-client" },
-      { period: "2026-11-01-30d" },
-      { record: "another" }]) {
-      expect(sw(spent(old, over))).toMatchObject({ ok: false,
-        code: "usage-missing" });
-    }
-  });
-  it("what was spent is never reset by a switch", () => {
-    const old = made(2);
-    const r = sw(spent(old, { amountSpent: "400.00" }));
-    if (!r.ok) throw new Error(r.message);
-    for (const n of r.issue.filter((x) => x.limits?.budgetCap)) {
-      expect(n.limits?.budgetCap).toBe("1100.00");
-    }
-  });
-  it("a record that would not be valid has its own skip code", () => {
-    const r = marketingStandingFromPlan({ ...plan, level: 2,
-      stated: { "released-content-calendar": {
-        platforms: "x".repeat(100_001) } } });
-    if (!r.ok) throw new Error(r.message);
-    expect(r.skipped).toContainEqual(expect.objectContaining({
-      kind: "released-content-calendar", code: "record-invalid" }));
   });
 });

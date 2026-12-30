@@ -23,9 +23,7 @@
     "class": "rule",
     "grade": "partial",
     "evidence": [
-      "tools/pool-audit-full.test.mjs",
       "tools/cache-check.test.mjs",
-      "tools/pool-exam.test.mjs",
       "tools/model-door.test.mjs",
       "test: the rules prefix is byte-identical for every agent and call"
     ],
@@ -45,22 +43,16 @@
   },
   {
     "id": "4ut",
-    "class": "rule",
-    "grade": "enforced",
-    "evidence": [
-      "tools/pool-audit-full.test.mjs: planted: a knowledge file in no rule",
-      "tools/pool-audit-full.test.mjs: planted: a hand-edited copy",
-      "tools/pool-cache.test.mjs: a call carries the same bytes and hash cold",
-      "tools/knowledge-pool.test.mjs: planted: a changed source makes its"
-    ]
+    "class": "superseded",
+    "grade": "n/a",
+    "evidence": [],
+    "why": "superseded by 5dt: no agent is linked to the pool"
   },
   {
     "id": "4uv",
     "class": "rule",
     "grade": "enforced",
     "evidence": [
-      "tools/pool-ingest.test.mjs",
-      "tools/pool-ingest-generated.test.mjs",
       "tools/rules-debt2-pool.test.mjs",
       "test: the check: no baseline passes; outside change fails",
       "test: 4uv: the ingest check is a step of npm run check"

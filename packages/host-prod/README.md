@@ -67,9 +67,7 @@ pilot's and the application's kits take it, and:
   login's two secrets, else the report names the missing one.
   `vendors.firstShot` is the one gate of every paid call, given the
   rule table, the clients' asset locks (`vendors.locks`) and the best
-  route of each kind. Before each walk the host looks at the client's
-  brief; an answer that replaced an assumed field names, by
-  `marketingAssumptionReopens`, the documents to make again.
+  route of each kind.
 - `report()`: every part as `on`, `off` or `not-connected`, with why.
   The operator's health screen shows it as it is.
 
@@ -84,7 +82,7 @@ pilot's and the application's kits take it, and:
   never uses it and a deliverable asked of it is refused.
 - `host.operator` (`src/operator.ts`): the settings are read from the
   Store, the fixture being the first seed only; one service changes the
-  settings (study fee, ...), a client's daily budget, the
+  settings (tax, batch size, ...), a client's daily budget, the
   vendors' limits and the model cost rows. Only an operator may, and
   each change is an entry in the operator's audit trail.
 - `src/study.ts`: the weekly trend watch is one `agent-run` unit for the

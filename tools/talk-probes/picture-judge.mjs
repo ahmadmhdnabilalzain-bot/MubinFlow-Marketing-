@@ -18,6 +18,7 @@ import { FREES } from '../lib/picture-client.mjs';
 import { endsHeld } from './held-end.mjs';
 import { released } from './shelf.mjs';
 import { talkProblems } from '../lib/talks.mjs';
+import { withBasis } from '../lib/judge-basis-testkit.mjs';
 
 const STEP = 'website-visuals';
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -42,8 +43,8 @@ function setUp() {
     orderFileVersion: 1 };
   const file = path.join(dir, 'order.json');
   fs.mkdirSync(path.join(dir, 'docs'));
-  fs.writeFileSync(file, JSON.stringify({ client: 'c', orderVersion: 1,
-    records: [made], signed: ['website-concept'] }));
+  fs.writeFileSync(file, JSON.stringify(withBasis(dir, { client: 'c',
+    orderVersion: 1, records: [made], signed: ['website-concept'] })));
   return { dir, file, png, made };
 }
 
@@ -155,6 +156,12 @@ export default async function probe() {
     return released().then(() => run(() => false, kept));
   } : SAME);
   wordsOnRow(kept);
+  // the returned walk: a person's release buys the next make, and its
+  // maker is read at the seat
+  if (['whole', 'two'].includes(process.env.TALK_PLANT)) {
+    await released();
+    await run(() => false, kept).catch(() => {});
+  }
   const open = { ...good, talks: good.talks.map((x) =>
     ({ ...x, state: 'answered' })) };
   const rec = signRecord(open, good.records.at(-1),

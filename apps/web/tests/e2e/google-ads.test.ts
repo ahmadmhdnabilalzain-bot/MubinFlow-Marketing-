@@ -5,8 +5,10 @@
 import { mkdirSync } from "node:fs";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { chromium, mainText, makeRun, signInAs, startApp, type Server }
-  from "./kit";
+import {
+  addPaidOrders, chromium, mainText, makeRun, signInAs, startApp,
+  type Server,
+} from "./kit";
 
 const PORT = 3157;
 const SHOTS = process.env.SHOTS;
@@ -18,7 +20,7 @@ beforeAll(async () => {
   if (SHOTS) mkdirSync(SHOTS, { recursive: true });
   const env = (port: number) => ({ MARKETING_AUTH: "scripted",
     APP_ORIGIN: `http://localhost:${port}` });
-  app = await startApp(makeRun(), PORT, { ...env(PORT),
+  app = await startApp(addPaidOrders(makeRun()), PORT, { ...env(PORT),
     MARKETING_CONNECT: "scripted" });
   browser = await chromium.launch();
 }, 240_000);
@@ -68,7 +70,8 @@ describe.each(Object.entries(SIZES))("on a %s", (size, viewport) => {
 describe("a host with no platform sign-in", () => {
   beforeAll(async () => {
     app.stop();
-    off = await startApp(makeRun(), PORT + 1, { MARKETING_AUTH: "scripted",
+    off = await startApp(addPaidOrders(makeRun()), PORT + 1, {
+      MARKETING_AUTH: "scripted",
       APP_ORIGIN: `http://localhost:${PORT + 1}` });
   }, 240_000);
 
@@ -89,4 +92,30 @@ describe("a host with no platform sign-in", () => {
       await ctx.close();
     }, 200_000);
   });
+});
+
+// the same client with nothing paid: no sign-in to click, and why (5dq)
+describe("a client who has not paid", () => {
+  beforeAll(async () => {
+    off.stop();
+    off = await startApp(makeRun(), PORT + 2, { MARKETING_AUTH: "scripted",
+      MARKETING_CONNECT: "scripted",
+      APP_ORIGIN: `http://localhost:${PORT + 2}` });
+  }, 240_000);
+
+  it("reads why, and the sign-in address opens nothing", async () => {
+    const ctx = await browser.newContext({ viewport: SIZES.phone,
+      deviceScaleFactor: SHOTS ? 2 : 1 });
+    const p = await ctx.newPage();
+    await signInAs(p, off.url, "owner");
+    await p.goto(`${off.url}/client/setup?step=platforms`);
+    expect(await mainText(p)).toContain("once a paid order of yours");
+    expect(await p.locator("a[href*='/client/connect/']").count()).toBe(0);
+    await p.goto(`${off.url}/client/connect/google-ads/go`);
+    await p.locator("[data-testid=after-payment]").waitFor();
+    expect(await p.locator("[data-testid=agree]").count()).toBe(0);
+    if (SHOTS) await p.screenshot({ fullPage: true,
+      path: path.join(SHOTS, "phone-unpaid.png") });
+    await ctx.close();
+  }, 200_000);
 });

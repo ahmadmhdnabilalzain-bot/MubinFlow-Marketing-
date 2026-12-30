@@ -9,9 +9,13 @@ import os from 'node:os';
 import path from 'node:path';
 import { standInAsk } from './lib/cards-standin.mjs';
 import { preflight, runCards } from './lib/cards-run.mjs';
-import { jobsRoot, MODELS, otherOrder, ownOrder, ROOT }
+import { jobsRoot, MODELS, otherOrder, ROOT }
   from './lib/cards-test-kit.mjs';
+import { madeOrder } from './lib/made-order.mjs';
 import { warnOver } from './lib/size-warn.mjs';
+
+const ownOrder = () => madeOrder().order;
+const { file: ORDER_FILE } = madeOrder();
 
 const MOVES = 'Arrival: nothing, phone same. Pointer: nothing, phone same. '
   + 'Hover: nothing, phone same. Press: nothing, phone same.';
@@ -31,8 +35,8 @@ test('a run is ready: six kept, five shown, one spare, cost 0', async () => {
   assert.ok(r.spare && !r.shown.includes(r.spare));
   assert.equal(r.costUsd, 0);
   assert.equal(r.drafted, 16);
-  assert.ok(r.kept.every((k) => /MubinFlow - /.test(k.filled.idea)
-    || /MubinFlow - /.test(k.filled.lead)), 'facts filled by code');
+  assert.ok(r.kept.every((k) => /Nakhla - /.test(k.filled.idea)
+    || /Nakhla - /.test(k.filled.lead)), 'facts filled by code');
   assert.deepEqual(r.reasons, []);
 });
 
@@ -108,10 +112,8 @@ test('preflight lists every call and a worst case of three rounds', () => {
   assert.deepEqual(p.calls.slice(5).map((c) => c.call), [
     'rule read (all cards)', 'rule read (changed)',
     'rule read (last, whole)', 'corrections (writers)', 'score again']);
-  // sized as sent (call-cost): filed calls of this step carried 254,739
-  // tokens and cost 2.14 USD each, so a round is not under 2 USD
   for (const c of p.calls.slice(0, 5)) {
-    assert.ok(c.tokens > 127_000 && c.tokens < 382_000, `${c.call}`);
+    assert.ok(c.tokens > 20_000, `${c.call} ${c.tokens}`);
   }
   assert.ok(Math.abs(p.oneRoundUsd - p.calls.reduce((n, c) => n + c.usd, 0))
     < 1e-3);
@@ -119,19 +121,11 @@ test('preflight lists every call and a worst case of three rounds', () => {
     p.oneRoundUsd * 3e3));
 });
 
-// the command opens a store beside the order it is given: a copy's
-const filed = () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cr-order-'));
-  const file = path.join(dir, 'order.json');
-  fs.copyFileSync(path.join(ROOT, 'jobs/mubinflow-ae-site/order.json'), file);
-  return file;
-};
-
 const cli = (...a) => {
   try {
     return execFileSync(process.execPath, ['tools/visual-flow.mjs',
-      'cards', filed(), ...a],
-    // a copy of our order is read; what the run files goes to a temp folder
+      'cards', ORDER_FILE, ...a],
+    // what the run files goes to a temp folder
     { cwd: ROOT, encoding: 'utf8', env: { ...process.env,
       MF_JOBS_ROOT: jobsRoot() } });
   } catch (e) { return String(e.stdout); }

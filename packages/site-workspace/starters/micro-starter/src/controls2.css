@@ -1,0 +1,58 @@
+/* Typographic toggle, underline tabs, links. Transform-only motion. */
+
+/* Toggle: two words and a bar that slides under the chosen one. */
+.tog { --x: 0; position: relative; display: inline-grid;
+  grid-template-columns: 1fr 1fr; border: 0; background: none;
+  padding: 0 0 6px; cursor: pointer; font: 650 14px/1 inherit;
+  font-family: inherit; color: var(--ink-2); width: 112px;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.tog span { padding: 8px 0; text-align: center; position: relative;
+  z-index: 1; transition: color var(--t-hover) var(--ease-out); }
+.tog[aria-checked='true'] { --x: 1; }
+.tog[aria-checked='false'] span:first-child,
+.tog[aria-checked='true'] span:nth-child(2) { color: var(--ink); }
+.tog::before { content: ''; position: absolute; left: 0; right: 0;
+  bottom: 0; height: 1.5px; background: var(--line); }
+.tog i { position: absolute; left: 0; bottom: 0; width: 50%; height: 4px;
+  background: var(--accent); transform-origin: left;
+  translate: calc(var(--x) * 100%) 0;
+  transition: translate var(--t-state) var(--spring-snap),
+    scale var(--t-press) var(--ease-out); }
+.tog[aria-checked='true'] i { background: var(--ok); }
+.tog:active i { scale: 1 2; }
+@media (hover: hover) { .tog:hover span { color: var(--ink); } }
+@media (prefers-reduced-motion: reduce) { .tog i { transition: none; } }
+:root[data-motion='reduced'] .tog i { transition: none; }
+.row { display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; padding: 22px 0; border-top: 1.5px solid var(--ink); }
+.row p { color: var(--ink-2); font-size: 15px; }
+.row strong { font: 500 1.5rem/1.1 var(--serif); letter-spacing: -0.02em; }
+
+/* Tabs: equal columns, an underline that only translates. */
+.seg { --n: 3; position: relative; display: inline-grid;
+  grid-auto-flow: column; grid-auto-columns: minmax(96px, 1fr);
+  padding-bottom: 8px; }
+.seg::before { content: ''; position: absolute; left: 0; right: 0;
+  bottom: 0; height: 1.5px; background: var(--line); }
+.seg button { position: relative; z-index: 1; border: 0; background: 0;
+  padding: 10px 6px; font: 600 15px/1 inherit; font-family: inherit;
+  color: var(--ink-2); cursor: pointer; text-align: left;
+  transition: color var(--t-hover) var(--ease-out),
+    transform var(--t-press) var(--ease-out); }
+.seg button:active { transform: translateY(calc(2px * var(--move))); }
+.seg button[aria-selected='true'] { color: var(--ink); }
+@media (hover: hover) { .seg button:hover { color: var(--ink);
+  transform: translateY(calc(-2px * var(--move))); } }
+.seg__pill { position: absolute; z-index: 0; bottom: 0; left: 0;
+  height: 4px; width: calc(100% / var(--n)); background: var(--accent); }
+
+.stack { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+
+.link { position: relative; color: var(--ink); text-decoration: none;
+  padding-bottom: 3px; --ux: 0.35; --uy: 1; font-weight: 600; }
+.link::after { content: ''; position: absolute; left: 0; right: 0;
+  bottom: 0; height: 2px; background: var(--accent);
+  transform: scale(var(--ux), var(--uy)); transform-origin: left bottom;
+  transition: transform var(--t-hover) var(--ease-out); }
+@media (hover: hover) { .link:hover { --ux: 1; } }
+.link:active { --ux: 1; --uy: 2.5; }

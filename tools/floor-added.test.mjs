@@ -118,56 +118,6 @@ test('no picture of theirs is committed', () => {
   }
 });
 
-// LEDGER 4mi: the ten points are one set in the studies (the fields of
-// every sector file), the gate's criteria and the guidelines' points.
-const list = (file, name) => {
-  const src = read(path.join(ROOT, file));
-  const m = new RegExp(`${name} = \\[([^\\]]*)\\]`).exec(src);
-  assert.ok(m, `${name} not found in ${file}`);
-  return [...m[1].matchAll(/"([a-z]+)"/g)].map((x) => x[1]);
-};
-// the study field of each point, and the guideline word that differs
-const STUDY = { type: 'Type', colour: 'Colour', layout: 'Layout and grid',
-  navigation: 'Navigation and menus', imagery: 'Imagery and art',
-  motion: 'Motion', interaction: 'Interaction',
-  clarity: 'Content clarity and proof', speed: 'Speed', phone: 'Phone' };
-const SAME = { content: 'clarity' };
-
-/** Problems in how three lists of the ten points line up. */
-export function pointProblems(gate, guide, fields) {
-  const out = [];
-  if (gate.length !== 10) out.push(`the gate has ${gate.length} points`);
-  for (const g of gate) {
-    if (!fields.includes(STUDY[g])) out.push(`no study field for ${g}`);
-  }
-  for (const p of guide) {
-    if (!gate.includes(SAME[p] ?? p)) out.push(`guideline point ${p} is `
-      + 'not a criterion of the gate');
-  }
-  if (new Set(guide).size !== gate.length) out.push('the lists differ');
-  return out;
-}
-
-test('4mi: studies, guidelines and the gate use all ten points', () => {
-  const gate = list('packages/contract/src/marketing-floor-verdict.ts',
-    'MARKETING_FLOOR_CRITERIA');
-  const guide = list('packages/contract/src/marketing-floor-guidelines.ts',
-    'MARKETING_FLOOR_POINTS');
-  assert.deepEqual(pointProblems(gate, guide, FIELDS), []);
-  assert.match(pointProblems(gate.slice(1), guide, FIELDS).join(),
-    /gate has 9/);
-  assert.match(pointProblems(gate, guide, FIELDS.filter((f) =>
-    f !== 'Motion')).join(), /no study field for motion/);
-  assert.match(pointProblems(gate, [...guide.slice(1), 'sound'], FIELDS)
-    .join(), /guideline point sound/);
-  for (const s of SECTORS) {
-    const md = read(sectorFile(s));
-    for (const f of Object.values(STUDY)) {
-      assert.ok(md.includes(`- ${f}:`), `${s}: no ${f}`);
-    }
-  }
-});
-
 // LEDGER 4mh (partly): each missing sector has three kept sites, each
 // with a measured load on file. That each passes the floor gate against
 // the owner's median needs the paid judge seat on live captures and is

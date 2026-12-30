@@ -4,6 +4,8 @@
 // of the web developer's pack. A row moves to ours only on a verdict
 // file whose outcome is "ours". Pure parts live here; tools/
 // interface-beat.mjs runs the paid call.
+import { aloneOf, unlabelled }
+  from './strict-answer.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { flat, urlOf } from './horizonx-catalogue.mjs';
@@ -65,15 +67,15 @@ export function judgePrompt({ what, a, b }) {
     + 'with controls and inputs), accuracy, and ready-to-use steps.',
   'Answer with one JSON object and nothing else: {"winner":"A"|"B"|'
     + '"tie","scoreA":n,"scoreB":n,"missingInA":[strings],'
-    + '"missingInB":[strings],"reason":"one or two sentences"}.',
+    + '"missingInB":[strings],"reason":"your whole reason"}.',
   `=== A ===\n${a}`, `=== B ===\n${b}`].join('\n\n');
 }
 
 /** The judge's JSON, checked; throws on anything else. */
 export function parseJudgement(text) {
-  const m = /\{[\s\S]*\}/.exec(text);
+  const m = aloneOf(unlabelled(text));
   if (!m) throw new Error('the judge did not answer with JSON');
-  const j = JSON.parse(m[0]);
+  const j = m;
   const ok = (n) => Number.isFinite(n) && n >= 0 && n <= 10;
   if (!['A', 'B', 'tie'].includes(j.winner) || !ok(j.scoreA)
     || !ok(j.scoreB) || !Array.isArray(j.missingInA)

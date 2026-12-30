@@ -359,9 +359,10 @@
       ],
       "cadence": "monthly",
       "holds": "plan",
-      "clientApproval": "always",
+      "clientApproval": "none",
       "release": true,
-      "releasedBy": "client"
+      "releasedBy": "agent",
+      "releaseSeat": "account-manager"
     },
     "copy-deliverable": {
       "needs": [
@@ -610,9 +611,10 @@
       "notLive": true,
       "cadence": "monthly",
       "holds": "plan",
-      "clientApproval": "always",
+      "clientApproval": "none",
       "release": true,
-      "releasedBy": "client",
+      "releasedBy": "agent",
+      "releaseSeat": "account-manager",
       "feeds": ["social-report"]
     },
     "video-brief": {

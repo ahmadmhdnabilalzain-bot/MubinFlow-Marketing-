@@ -35,7 +35,8 @@ export const ADS_EMIRATES = ["abu-dhabi", "dubai", "sharjah", "ajman",
   "umm-al-quwain", "ras-al-khaimah", "fujairah"] as const;
 export const ADS_LANGUAGES = ["english", "modern-standard-arabic",
   "emirati-arabic"] as const;
-/** The package tiers are not decided: the slot may stay open. */
+/** The package tiers. A form may be saved without one; it is not
+ * paid for until one is chosen. */
 export const ADS_TIERS = ["start", "grow", "everywhere"] as const;
 
 const MetaId = z.string().trim().regex(/^\d{5,30}$/,
@@ -79,14 +80,16 @@ export const MarketingAdsFormInput = z.strictObject({
   /** Whole dirhams a month, typed by the client, paid by them to the
    * platforms. Never added to our fee, never taken by us. */
   monthlyAdBudgetAed: z.number().int().positive().max(10_000_000),
-  /** The tier asked for, or `null` to leave the choice open. */
+  /** The tier asked for, or `null` while none is chosen. */
   tier: z.enum(ADS_TIERS).nullable(),
   /** Where Meta sends people: needed when Meta is ticked and the goal
    * is enquiries or bookings; else left out. */
   destination: MarketingAdsDestination.nullable().optional(),
   /** The answers `ADS_NEEDS` asks for the ticked platforms. */
   accounts: z
-    .partialRecord(z.enum(ADS_NEEDS.map((n) => n.field)), z.string().trim()
+    .partialRecord(z.enum([...ADS_NEEDS.map((n) => n.field),
+      // the own film's file: "yes" it is the linked one, or "no-file"
+      "youtube-film-same"]), z.string().trim()
     // bound: answer: an id or a yes, far under this
     .max(MARKETING_RUNAWAY_CHARS)).optional(),
 }).superRefine((v, ctx) => {

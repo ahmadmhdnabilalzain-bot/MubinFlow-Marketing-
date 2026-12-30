@@ -23,7 +23,6 @@ import { endedByStop, heldAnswered, piecePassed, raiseHeld }
 import { waitForYes, yesGiven } from "./social-order-yes";
 import { resumeHeld, tellHold, carry, makeFirstSet, plain, releaseHeld, vetted }
   from "./social-order-make";
-import { buyerSettled } from "./social-order-buyer";
 import { directionSettled } from "./social-direction";
 import { noted, readLeftOver } from "./social-order-comments";
 import { clientSaidYes, silenceMay, tellNewDay, timedLine }
@@ -65,16 +64,14 @@ async function busy(c: Ctx, a: ClientAct) {
 
 async function takeAct(c: Ctx, a: ClientAct) {
   if (a.kind === "script-approve" || a.kind === "script-edit") {
-    await takeScriptAct(c, a);
-    return taken(c, a);
+    return await takeScriptAct(c, a) ? taken(c, a) : undefined;
   }
   // a comment is read for what it teaches before anything is changed
   const read = a.kind === "comment"
     ? await noted(c, a, a.piece, a.text) : undefined;
   // a comment on a script still open revises it; it stays open
-  if (a.kind === "comment" && await takeScriptComment(c, a)) {
-    return taken(c, a);
-  }
+  const said = a.kind === "comment" ? await takeScriptComment(c, a) : null;
+  if (said !== null) return said ? taken(c, a) : undefined;
   const p = c.rec.pieces.find((x) => x.id === a.piece
     && x.status === "waiting");
   if (!p) await busy(c, a);
@@ -339,7 +336,6 @@ async function one(c: Ctx) {
   // dated only when it happens on this tick, never for the past
   const was = allApproved(c);
   await paidOn(c);
-  if (!await buyerSettled(c, f.away === true)) return save(c);
   if (!await directionSettled(c)) return save(c);
   if (!f.oneByOne) await noteChange(c);
   if (f.oneByOne) {

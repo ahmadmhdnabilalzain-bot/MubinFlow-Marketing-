@@ -9,7 +9,8 @@ import path from 'node:path';
 import { init } from './lib/visual-flow-init.mjs';
 import { signedIntake } from './lib/intake-testkit.mjs';
 import { holdProblems } from './lib/order-holds.mjs';
-import { confirmReadBack, factsOf, recordReadBack }
+import { briefYesReadBack, confirmReadBack, factsOf, readBackHolds,
+  recordReadBack }
   from './lib/read-back.mjs';
 import { pageOf, TALKS } from './lib/readback-testkit.mjs';
 
@@ -70,3 +71,16 @@ test('a planted bypass is caught: no flag, forged record, stale brief',
       fact: 'colours' }], faults: [] };
     assert.match(held(said)[0], /disagrees with the brief/);
   });
+
+test('the one yes to the whole brief stands as the read-back', () => {
+  const order = { client: 'demo', intake: { kind: 'chat' },
+    readBackRequired: true, languages: ['en'] };
+  assert.match(readBackHolds(order, 'concepts')[0], /held-by-read-back/);
+  const yes = briefYesReadBack(order,
+    { by: 'u-1', at: '2026-12-20T09:00:00.000Z', hash: 'a'.repeat(64) });
+  assert.deepEqual(readBackHolds(yes, 'concepts'), []);
+  assert.equal(yes.readBack.confirmedBy, 'u-1');
+  // a brief that changes afterwards is held again
+  assert.match(readBackHolds({ ...yes, languages: ['en', 'ar'] },
+    'concepts')[0], /changed since/);
+});

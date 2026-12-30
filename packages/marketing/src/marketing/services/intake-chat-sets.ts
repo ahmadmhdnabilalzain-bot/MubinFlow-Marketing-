@@ -1,8 +1,8 @@
-// The staged questions of an order conversation (LEDGER 4pj): the
+// The lines of an order conversation (LEDGER 4pj, 5by): the
 // sets in org/intake/<service>.json, read and checked against the
 // contract's shape, and what the gates ask of them. Nothing here is
-// asked of the client in code: the agent reads the set, asks in stage
-// order in its own words, and records each answer against its field.
+// asked of the client in code: the agent reads the set, asks in its own
+// words and no fixed order, and records each answer against its field.
 import { createHash } from "node:crypto";
 import {
   MARKETING_INTAKE_FIELDS, MarketingIntakeSet, marketingClientArabicShown,
@@ -36,10 +36,8 @@ MarketingIntakeFile {
           ar: one(`q.${q.id}.c${i}`) })) }) })) }));
   const g = raw["guardrails"] as Row | undefined;
   if (g === undefined) return { ...raw, stages };
-  const directions = (g["directions"] as Row[]).map((d) => ({ ...d,
-    ar: lines(`dir.${String(d["id"])}`, d["en"]) }));
   return { ...raw, name: { ...(raw["name"] as Row), ar: one("name") },
-    stages, guardrails: { ...g, directions } };
+    stages, guardrails: g };
 }
 
 /** The question set of a service; throws when its file is not a set. */
@@ -60,10 +58,6 @@ MarketingIntakeSet {
 /** A text of lines, as one line of words. */
 export const marketingIntakeText = (lines: readonly string[]): string =>
   lines.join(" ");
-
-/** The pack file a question came from. */
-export const marketingIntakeSource = (q: MarketingIntakeQuestion):
-string => typeof q.source === "string" ? q.source : q.source.join("");
 
 /** The fields a set fills: the required ones (with the fields a
  * required question also fills) and the optional ones. */

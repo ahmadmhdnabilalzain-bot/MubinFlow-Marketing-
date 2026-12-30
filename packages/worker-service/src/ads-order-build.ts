@@ -14,6 +14,7 @@ import { settle, switchBuilt, want } from "./ads-switch";
 import { heard } from "./ads-asks";
 import { dropAsks, sent } from "./ads-build-send";
 import type { AdsGo } from "./ads-order-plan";
+import { waitsOn } from "./ads-order-films";
 
 /** Every platform's campaign is built paused; a platform with no writer
  * yet, or a refusal (a plan above the account's limit), is a named wait. */
@@ -30,7 +31,7 @@ export async function build(r: AdsRun): Promise<AdsGo> {
     const had = r.s.built[x];
     if (had && want !== undefined && had.print !== want
       && !r.s.launched[x]) await stale(r, x, had.campaignId);
-    if (r.s.built[x]) continue;
+    if (r.s.built[x] || waitsOn(r.s, x)) continue;
     // a share under the platform's own minimum is refused: nothing is
     // built, and the client is told once to raise the budget or drop it
     const f = r.s.plan!.forecast?.platforms.find((x) =>

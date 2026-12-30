@@ -6,6 +6,8 @@
 // through the knowledge door, each by the seat the machine names. Nothing
 // here is scripted: a seat's answer that is not what was asked for is
 // refused and the step is tried again by the next tick.
+import { aloneOf, aloneSaid, madeOf, unlabelled }
+  from "../../../tools/lib/strict-answer.mjs";
 import { marketingJobSeen } from "@payroll/marketing/marketing";
 import { marketingRuling } from "@payroll/contract/ruling";
 import type { MarketingTalk } from "@payroll/engine/marketing";
@@ -30,7 +32,10 @@ import type { FixDoors } from "../../worker-service/src/search-fix-step";
 import { proposeForOrder, type PageReader } from "./search-reach";
 
 /** One model call by a seat, through the knowledge door. */
-export type Ask = (a: { role: string; system: string; task: string }) =>
+export type Ask = (a: { role: string; system: string; task: string;
+  /** Pictures and films the seat looks at (tools/lib/claude-ask.mjs). */
+  files?: readonly { name: string; bytes: Uint8Array;
+    note?: unknown }[] }) =>
   Promise<string>;
 
 type Level = "high" | "medium" | "low";
@@ -109,10 +114,8 @@ const shown = (set: ChangeSet) => ({ site: set.site,
 const turnsOf = (t: MarketingTalk) =>
   (t.turns ?? []).map((x) => ({ by: x.by, kind: x.kind, text: x.text }));
 
-export function replyOf(text: string): { words: string; drop: string[] } {
-  const m = /\{[\s\S]*\}/.exec(text);
-  const j = m ? JSON.parse(m[0]) as { words?: unknown; drop?: unknown }
-    : null;
+function replyFrom(got: unknown): { words: string; drop: string[] } {
+  const j = got as { words?: unknown; drop?: unknown } | null;
   if (!j || typeof j.words !== "string" || !j.words.trim()
     || !Array.isArray(j.drop) || j.drop.some((d) => typeof d !== "string")) {
     throw new Error("the seat's answer is not a reply");
@@ -120,11 +123,14 @@ export function replyOf(text: string): { words: string; drop: string[] } {
   return { words: j.words, drop: j.drop as string[] };
 }
 
+/** The maker's reply: made content, which the approver judges next. */
+export const replyOf = (text: string) => replyFrom(madeOf(text));
+
 /** The ruler's answer: a reply that says whether the set stands. */
-function rulingOf(text: string) {
-  const got = replyOf(text);
-  const { stands } = JSON.parse(/\{[\s\S]*\}/.exec(text)![0]) as
-    { stands?: unknown };
+export function rulingOf(text: string) {
+  const said = aloneSaid(text);
+  const got = replyFrom(said);
+  const { stands } = said as { stands?: unknown };
   if (typeof stands !== "boolean") {
     throw new Error("the ruling does not say whether the set stands");
   }
@@ -137,8 +143,9 @@ const SYSTEM = "You are the senior seat that approves a change set for a "
   + "words. Approve it only if every change is grounded in what the audit "
   + "found, is safe to make, and nothing the client needs is missing for "
   + "its level. Reply with one JSON object only, no other text: "
-  + '{"verdict":"approved"|"returned","notes":["..."]}. At most five '
-  + "notes, each whole; a returned set says why. With "
+  + '{"verdict":"approved"|"returned","notes":["..."]}. Every note '
+  + "in full: what, where, what it must become, none left out; "
+  + "a returned set says why. With "
   + "`said`, this is your talk about a set you returned: approved "
   + "confirms your points are settled, and says so in a note in your own "
   + "words; returned says what is still open. "
@@ -147,12 +154,12 @@ const SYSTEM = "You are the senior seat that approves a change set for a "
 /** The seat's answer, or a refusal: nothing else is taken as a verdict. */
 export function verdictOf(text: string): { verdict: "approved" | "returned";
   notes: string[] } {
-  const m = /\{[\s\S]*\}/.exec(text);
-  const j = m ? JSON.parse(m[0]) as { verdict?: unknown; notes?: unknown }
+  const m = aloneOf(unlabelled(text));
+  const j = m ? m as { verdict?: unknown; notes?: unknown }
     : null;
   if (!j || (j.verdict !== "approved" && j.verdict !== "returned")
-    || !Array.isArray(j.notes) || j.notes.length > 5
-    || j.notes.some((n) => typeof n !== "string" || n.length > 300)) {
+    || !Array.isArray(j.notes)
+    || j.notes.some((n) => typeof n !== "string")) {
     throw new Error("the seat's answer is not a verdict");
   }
   return { verdict: j.verdict, notes: j.notes as string[] };
@@ -196,6 +203,13 @@ export function fixesOf(o: DoorOpts): FixDoors | undefined {
 }
 
 /** The ports of the search machine over the real audits and the door. */
+/** What is known of the client, after the task's own facts: their
+ * examples among it, so a judge reads what the writer read (5dv). */
+const knownOf = async (o: DoorOpts, client: string | undefined) => {
+  const known = client ? await o.profile?.(client) : undefined;
+  return known ? `\n${known}` : "";
+};
+
 export function searchDoors(o: DoorOpts): SearchPorts {
   const read = reader(o.out, o);
   const fixes = fixesOf(o);
@@ -212,25 +226,28 @@ export function searchDoors(o: DoorOpts): SearchPorts {
       }
       return geoFindings(site, a, o);
     },
-    approve: async (set, seat, said) => {
+    approve: async (set, seat, said, client) => {
       const text = await o.ask({ role: seat, system: SYSTEM,
         task: JSON.stringify({ ...shown(set),
-          ...(said ? { said: turnsOf(said) } : {}) }) });
+          ...(said ? { said: turnsOf(said) } : {}) })
+          + await knownOf(o, client) });
       return { seat, ...verdictOf(text), at: "" };
     },
-    answer: async (set, open) => replyOf(await o.ask({
+    answer: async (set, open, client) => replyOf(await o.ask({
       role: "seo-specialist", system: MAKER,
-      task: JSON.stringify({ ...shown(set), open }) })),
+      task: JSON.stringify({ ...shown(set), open })
+        + await knownOf(o, client) })),
     seen: (order, work) =>
       marketingJobSeen(o.store, order.client, order.id, work, order.brief,
         order.brief),
-    rule: marketingRuling(async (set, talk, seen) => rulingOf(await o.ask(
-      { role: talk.ruler!,
-      system: RULING, task: JSON.stringify({ ...shown(set), seen,
-        turns: turnsOf(talk) }) }))),
-    takeBack: marketingRuling(async (set, talk, question) => o.ask({
+    rule: marketingRuling(async (set, talk, seen, client) => rulingOf(
+      await o.ask({ role: talk.ruler!, system: RULING,
+        task: JSON.stringify({ ...shown(set), seen,
+          turns: turnsOf(talk) }) + await knownOf(o, client) }))),
+    takeBack: marketingRuling(async (set, talk, question, client) => o.ask({
       role: talk.ruler!, system: question,
-      task: JSON.stringify({ ...shown(set), turns: turnsOf(talk) }) })),
+      task: JSON.stringify({ ...shown(set), turns: turnsOf(talk) })
+        + await knownOf(o, client) })),
     have: async (who, talk) => receiptOf(await o.ask({ role: who,
       system: HAVE_FORM, task: talk.answer! })),
     store: folderStore(path.join(o.out, "pack")),

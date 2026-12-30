@@ -113,6 +113,7 @@ export async function marketingSupportReask(env: { store: MarketingStore;
   }
   const t = got.record, now = env.now(), { note } = w8;
   const d = await marketingSupportAsked(draft, { seat: t.to, round: 2,
+    client: e.client,
     matter: e.matter, topic: e.topic, lang: e.lang, email: e.email,
     order: e.order, message: e.message, from: t.asker, final: true,
     ...(note === undefined ? {} : { note }) });

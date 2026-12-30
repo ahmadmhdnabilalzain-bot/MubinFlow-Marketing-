@@ -6,7 +6,6 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { clientCommand } from './lib/client-flow-commands.mjs';
-import { handedOver } from './lib/gap-handover.mjs';
 import { loopConfig } from './lib/gen-loop-config.mjs';
 import { had, ruled, lifting, liftingText } from './lib/had-testkit.mjs';
 import { checkWithModules } from './lib/own-module-step.mjs';
@@ -146,20 +145,4 @@ test('a module held on its talk is not written again', async (t) => {
   assert.deepEqual(await run(), []);
   assert.equal(written, made);
   assert.deepEqual(rows(held), []);
-});
-
-test('a confirmed research talk is taken up, not opened again', async () => {
-  const gap = { action: 'voice-over', is: 'a voice over', why: 'none' };
-  const talks = [];
-  let reads = 0;
-  const run = (note) => handedOver([{ gap, near: [], note }], { talks,
-    maker: 'film-editor', say: async (_r, step) => {
-      if (step === 'read') reads += 1;
-      return '{"settled":true,"words":"Yes."}';
-    } });
-  const first = await run(null);
-  assert.equal(await run('research failed lately'), first);
-  assert.equal(await run('research failed lately'), first);
-  assert.equal(talks.length, 1);
-  assert.equal(reads, 1);
 });

@@ -11,7 +11,6 @@ describe("re-choosing a period after a payment page was made", () => {
   it("keeps the session, so a payment on the open page is still seen",
     async () => {
       const w = world();
-      await w.ready;
       const { client, order } = await signedUp(w);
       const made = await w.flow.pay(client, order.id, URLS);
       if (!made.ok) throw new Error(made.message);
@@ -23,7 +22,7 @@ describe("re-choosing a period after a payment page was made", () => {
       // the payment page that was already open is paid
       const c = w.pay.call({ id: "evt-late", kind: "paid",
         session: before.session!, client, period: order.id,
-        amount: before.grossFils - before.creditFils, currency: "AED" });
+        amount: before.grossFils, currency: "AED" });
       const done = await handleCallback({ book: w.book, pay: w.pay.port,
         supplier: w.supplier, now: w.now }, c.body, c.signature);
       expect(done).toMatchObject({ ok: true, applied: true });
@@ -37,7 +36,6 @@ describe("a change of sum while a payment page is open", () => {
     const w = world();
     w.pay.port.expire = async () => ({ ok: false, code: "timeout",
       message: "no answer" });
-    await w.ready;
     const { client, order } = await signedUp(w);
     await w.flow.pay(client, order.id, URLS);
     const before = (await w.book.order(client, order.id))!;
@@ -50,7 +48,6 @@ describe("a change of sum while a payment page is open", () => {
   it("lets the client choose again once the page has failed",
     async () => {
       const w = world();
-      await w.ready;
       const { client, order } = await signedUp(w);
       await w.flow.pay(client, order.id, URLS);
       const open = (await w.book.order(client, order.id))!;
@@ -68,7 +65,6 @@ describe("an order of nothing", () => {
   it("a tier priced at 0.00 is not an order, so it is never paid free",
     async () => {
       const w = world();
-      await w.ready;
       const s = await w.flow.start("zero@example.test");
       if (!s.ok) throw new Error(s.message);
       await w.flow.confirm(s.proof, w.proof.sent.at(-1)!.code);
@@ -87,7 +83,6 @@ describe("a social service is sold by the month at the gate (4uo)", () => {
   it("a day count sent for organic-social still orders the whole month",
     async () => {
       const w = world();
-      await w.ready;
       const { client } = await signedUp(w);
       // the checkout form sends a start and a number of days
       const o = await w.flow.choose(client, "standard",

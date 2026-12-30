@@ -1,0 +1,33 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`a store written by the old code > opens, and every kind still sold is read 1`] = `
+[
+  "account-plan",
+  "agency-recommendation",
+  "agency-scorecard",
+  "assessment-conversion",
+  "assessment-lifecycle",
+  "community-rules",
+  "cost-model",
+  "cro-audit",
+  "disclosure-record",
+  "effectiveness-case",
+  "experiment-plan",
+  "landing-page-build",
+  "landing-page-spec",
+  "lifecycle-map",
+  "lifecycle-report",
+  "ops-review",
+  "optimisation-plan",
+  "project-plan",
+  "proposal",
+  "proposal-draft",
+  "qa-report",
+  "resource-confirmation",
+  "security-questionnaire-answers",
+  "service-plan",
+  "service-update",
+  "task-log",
+  "win-plan",
+]
+`;

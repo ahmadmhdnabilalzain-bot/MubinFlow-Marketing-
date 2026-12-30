@@ -5,7 +5,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { tokensOf, fileTokens, TOKENIZER } from "./lib/token-count.mjs";
-import { REPO } from "./lib/knowledge-pool.mjs";
+const REPO = path.resolve(import.meta.dirname, '..');
 
 test("it counts tokens, not characters over four", () => {
   assert.equal(tokensOf(""), 0);

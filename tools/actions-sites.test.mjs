@@ -6,21 +6,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { actionMap, forCall, ROOT } from "./lib/actions.mjs";
+import { ROOT } from "./lib/actions.mjs";
 import { callSites } from "./lib/gen-loop-scan.mjs";
-import { siteProblems, unreadGuides } from "./lib/actions-scan.mjs";
+import { siteProblems } from "./lib/actions-scan.mjs";
 
 const json = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), "utf8"));
-
-test("every action and its judge has every guide", () => {
-  for (const id of Object.keys(actionMap().actions)) {
-    for (const review of [false, true]) {
-      const got = forCall({ declared: [id], review });
-      assert.deepEqual(got.gaps, [], id);
-      assert.ok(got.block.length > 500, id);
-    }
-  }
-});
 
 test("every call site declares its actions in code", () => {
   assert.deepEqual(siteProblems(ROOT, json("org/action-sites.json"),
@@ -39,14 +29,4 @@ test("planted: a site that declares none, or another, is found", () => {
     /"caption" is not declared/);
   assert.match(siteProblems(ROOT, { sites: {}, none: {}, byArtifact: {} },
     ["tools/x.mjs"], read(seat)).join(), /in no list/);
-});
-
-test("every guide of the pool is opened or listed with a reason", () => {
-  const unread = unreadGuides(ROOT);
-  assert.deepEqual(unread, [], `unread: ${unread.join(" ")}`);
-});
-
-test("planted: a new guide nothing opens is found", () => {
-  assert.deepEqual(unreadGuides(ROOT, ["skills/x/frameworks/new.md"]),
-    ["skills/x/frameworks/new.md"]);
 });

@@ -12,6 +12,7 @@ import { asData } from "./prompt";
 import { SONNET } from "../../../tools/lib/claude-pair.mjs";
 import { keptAnswer } from "./kept-answer";
 import { withUsage } from "../../../tools/lib/usage.mjs";
+import { asIntake } from "./intake-usage";
 
 const Reading = z.object({ ok: z.boolean(), lost: z.boolean(),
   reason: z.string().max(MARKETING_RUNAWAY_CHARS),
@@ -21,7 +22,10 @@ export { MARKETING_WATCH_RULES };
 
 export function runnerIntakeWatch(cfg: IntakeAgentsConfig,
   stats: IntakeAgentStats): MarketingWatch["read"] {
-  return reading(cfg, stats, MARKETING_WATCH_RULES, "chat");
+  const read = reading<Parameters<MarketingWatch["read"]>[0]>(cfg, stats,
+    MARKETING_WATCH_RULES, "chat");
+  return (i) => asIntake({ client: i.client, step: "intake-watch",
+    role: "account-manager", service: i.service }, () => read(i));
 }
 
 export const MAIL_READER_RULES = [
@@ -81,21 +85,17 @@ function reading<I extends { client: string }>(
   };
   return async (input: I) => {
     const first = asData(what, JSON.stringify(input, null, 1));
-    const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(),
-      cfg.limits.maxSeconds * 1000);
-    try {
-      // the one tool hands the answer in, so the answer is kept
-      const got = await keptAnswer({ client: input.client, seat: "watch",
-        rules, first },
-        () => ask(first, ctl.signal),
-        (x) => Reading.safeParse(x).success);
-      const p = Reading.safeParse(got);
-      if (!p.success) {
-        stats.failed += 1;
-        throw new Error(`the watcher gave no reading (${why})`);
-      }
-      return p.data;
-    } finally { clearTimeout(timer); }
+    // the one tool hands the answer in, so the answer is kept; no time
+    // limit ends a talk, and silence is the session's to hear
+    const got = await keptAnswer({ client: input.client, seat: "watch",
+      rules, first },
+      () => ask(first, new AbortController().signal),
+      (x) => Reading.safeParse(x).success);
+    const p = Reading.safeParse(got);
+    if (!p.success) {
+      stats.failed += 1;
+      throw new Error(`the watcher gave no reading (${why})`);
+    }
+    return p.data;
   };
 }

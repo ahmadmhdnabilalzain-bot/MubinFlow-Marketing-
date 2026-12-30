@@ -19,7 +19,7 @@ import { seatWorkProblem } from "./lib/seat-work.mjs";
 import { isWarm, markWarm } from "./lib/prefix-warmth.mjs";
 import { estimateSeatTokens, estimateSeatUsd } from
   "./lib/seat-cost.mjs";
-import { withKnowledge, withPassages } from "./lib/model-door.mjs";
+import { withKnowledge } from "./lib/model-door.mjs";
 import { gatedCommand, jobDir, withUsage } from "./lib/usage.mjs";
 import { accepts, answered, doorIn } from "./lib/paid-answers.mjs";
 import { choiceOf } from "./lib/second-read.mjs";
@@ -98,7 +98,10 @@ async function oneCall(a, { model, system, task, step, read }) {
   doorIn();
   const r = await withUsage({ actions: ACTIONS,
     job: a.job, step: step ?? a.step,
-    role: a.role ?? "arabic-editor", service: a.service }, () => gatedCommand({
+    role: a.role ?? "arabic-editor", service: a.service,
+    services: a.services?.split(","),
+    // the caller's word that no order stands, so no brief either
+    preBrief: a["no-order"] === "yes" || undefined }, () => gatedCommand({
     provider: "anthropic", model, query: task, answers,
     stepKind: step?.endsWith("-review") ? "review" : "make",
     // what the door packed decides it, so a run's budget is kept honest
@@ -107,7 +110,7 @@ async function oneCall(a, { model, system, task, step, read }) {
     expectTokensIn: (k) => estimateSeatTokens(withKnowledge(system, k),
       task) }, async (k) => {
     const full = withKnowledge(system, k);
-    door = await asked({ model, full, sent: withPassages(task, k),
+    door = await asked({ model, full, sent: task,
       step: step ?? a.step });
     const j = door.got;
     if (j.is_error) throw new Error(`claude failed: ${j.result}`);
@@ -145,8 +148,8 @@ function asked({ model, full, sent, step }) {
 async function generated(a, system, task, d = {}) {
   const cfg = loopConfig(d.root);
   // the work's own word ("support") is no service: the call names one
-  const service = a.service ?? process.env.MF_USAGE_SERVICE
-    ?? cfg.workServices?.[a.work];
+  const service = a.service ?? a.services?.split(",")[0]
+    ?? process.env.MF_USAGE_SERVICE ?? cfg.workServices?.[a.work];
   const r = await generateWith({ actions: ACTIONS,
     id: `${a.job}:${a.step}`, kind: "text",
     service, task }, (c) => oneCall(a, { ...c,

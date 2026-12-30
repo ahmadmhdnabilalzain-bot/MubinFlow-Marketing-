@@ -55,7 +55,7 @@ let built = await buildBlocks(dir, asked);
 // --photos: a filed picture for every tile, from the repository's own
 // product posters, to judge the layouts as they look with pictures
 const POSTERS = ['bottle', 'phone', 'lantern'].map((n) => new URL(
-  `../../skills/web-developer/templates/blender-products-starter/public/`
+  `../../packages/site-workspace/starters/blender-products-starter/public/`
   + `posters/${n}.jpg`, import.meta.url).pathname);
 if (built.ok && args.includes('--photos')) {
   const tiles = Object.fromEntries(built.shots.map((s, i) => [s.id,

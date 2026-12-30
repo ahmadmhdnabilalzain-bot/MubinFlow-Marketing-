@@ -1,7 +1,6 @@
 // The ads plan's forecast: sourced estimate ranges, never promises; a
 // platform's share under its own minimum is refused; the order carries
 // the forecast on the plan it shows (parity-ads-forecast, C05).
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   FORECAST_ROWS, forecastLines, forecastPlan, pauseCheck, refusals,
@@ -17,8 +16,6 @@ const pp = (platform: AdsPlatformPlan["platform"], dailyAed: number,
   days = 30): AdsPlatformPlan => ({ platform, adAccountId: "a", dailyAed,
   days, totalAed: dailyAed * days });
 const at = "2026-12-21T09:00:00.000Z";
-const ROOT = new URL("../../../", import.meta.url);
-
 /** Every object in a value that holds a planning figure. */
 function figures(v: unknown, out: Record<string, unknown>[] = []) {
   if (Array.isArray(v)) v.forEach((x) => figures(x, out));
@@ -42,14 +39,10 @@ describe("no number without a source line", () => {
       expect((x.sources as string[]).length).toBeGreaterThan(0);
     }
   });
-  it("each source line names a source of the pack that holds it", () => {
+  it("each source line is the publisher's page it was read on", () => {
     const seen = new Set(figures(f).flatMap((x) => x.sources as string[]));
     expect(seen.size).toBeGreaterThanOrEqual(5);
-    for (const s of seen) {
-      const [file, id] = s.split("#");
-      const text = readFileSync(new URL(file!, ROOT), "utf8");
-      expect(text, s).toMatch(new RegExp(`^## ${id}$`, "m"));
-    }
+    for (const s of seen) expect(s).toMatch(/^https:\/\/[\w.-]+\/\S+$/);
   });
   it("a platform the pack has no rate for shows no reach figure", () => {
     const t = f.platforms.find((p) => p.platform === "tiktok")!;
@@ -101,7 +94,7 @@ describe("ranges never read as promises", () => {
     expect(figured.length).toBeGreaterThanOrEqual(3);
     for (const l of figured) expect(l).toMatch(/estimate/);
     for (const l of figured.filter((x) => /impressions|clicks/.test(x))) {
-      expect(l).toMatch(/source skills\//);
+      expect(l).toMatch(/source https:\/\//);
     }
   });
   it("no line guarantees or forecasts a result", () => {
@@ -111,8 +104,8 @@ describe("ranges never read as promises", () => {
     expect(lines.join(" ")).toContain("not a promise");
   });
   it("records the sector and says the pack has no sector rate", () => {
-    expect(lines.join(" ")).toContain("sector cafe: the pack holds no "
-      + "sector rate");
+    expect(lines.join(" ")).toContain("sector cafe: no sector rate "
+      + "is held");
   });
 });
 

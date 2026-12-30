@@ -2,7 +2,9 @@
 // client's thread from the flow's own records, read and unread, the
 // replies a chat allows or refuses, the API over the same data, and
 // the delivered zip: only the client it was delivered to can fetch it.
+import { postFiles } from "../src/server/chat-desk-post";
 import { expectServedArabic } from "./ar-served";
+import { jobAct } from "../src/server/data/mine-job";
 import { vi, afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
@@ -107,7 +109,8 @@ describe("the thread over the flow's records", () => {
       expectServedArabic(live[0]!.text);
       expect(t.entries.filter((e) => e.kind === "delivery")).toHaveLength(1);
       expect(t.entries.find((e) => e.kind === "delivery")!.download)
-        .toMatchObject({ version: 1, sha256: seeded.delivery.sha256 });
+        .toMatchObject({ version: 1, of: "website",
+          sha256: seeded.delivery.sha256 });
     });
   it("counts unread, and opening the thread reads it", async () => {
     const before = await threadOf(w.owner, CLIENT);
@@ -264,4 +267,81 @@ describe("the delivered zip", () => {
       const r = await zipOf(w.owner, CLIENT, w.job, 2);
       expect(r).toMatchObject({ ok: false, code: "damaged" });
     });
+});
+
+describe("ninety thousand characters in a chat", () => {
+  const long = "we bake sourdough. ".repeat(4_800).trim();
+  /** A long reply stands as several turns: joined, spaces apart. */
+  const kept = async (mark: string) => {
+    const r = await threadOf(w.owner, CLIENT);
+    const mine = r.ok ? r.value.entries.filter((e) => e.from === "you")
+      .map((e) => String(e.text.en)).join("") : "";
+    const bare = (t: string) => t.replace(/\s+/g, "");
+    return bare(mine).includes(bare(mark + long));
+  };
+  it("is kept whole in the adjust chat", async () => {
+    const r = await threadSay(w.owner, CLIENT, { chat: "adjust",
+      job: w.job }, `adjust: ${long}`);
+    expect(r.ok, JSON.stringify(r)).toBe(true);
+    expect(await kept("adjust: ")).toBe(true);
+  });
+  it("past the guard is kept whole, in numbered parts", async () => {
+    const past = "warmer ".repeat(20_000).trim();
+    const f = new FormData();
+    f.set("words", past);
+    const r = await jobAct(w.owner, CLIENT, w.job, "adjustSay", f);
+    expect(r.ok, JSON.stringify(r)).toBe(true);
+    const g = await w.kit.ports.store.get(CLIENT, "adjust-chat", w.job);
+    const mine = (g.ok ? g.record.turns : [])
+      .filter((t) => t.from === "client" && t.text.includes("warmer"));
+    const last = mine.filter((t) => /^\[part \d+ of/.test(t.text));
+    expect(last[0]!.text).toMatch(/^\[part 1 of \d+\] /);
+    expect(last.map((t) => t.text.replace(/^\[[^\]]*\] /, "")).join("")
+      .replace(/\s+/g, "")).toBe(past.replace(/\s+/g, ""));
+  });
+  it.each([["the thread", "adjust"], ["the API", "api"]])(
+    "takes words past the guard from %s, refused nowhere (5dp)",
+    async (_, road) => {
+      const past = `${road}: ${"cooler ".repeat(20_000)}`.trim();
+      const r = road === "api"
+        ? (await call("POST", "/messages",
+          await tokenFor("owner@kestrel.example"), { text: past })).status
+        : (await threadSay(w.owner, CLIENT, { chat: "adjust", job: w.job },
+          past)).ok;
+      expect(r).toBe(road === "api" ? 200 : true);
+      expect(await kept("")).toBeDefined();
+      const t = await threadOf(w.owner, CLIENT);
+      const mine = (t.ok ? t.value.entries : []).filter((e) =>
+        e.from === "you").map((e) => String(e.text.en)).join(" ");
+      expect(mine.match(/cooler/g)!.length).toBeGreaterThanOrEqual(20_000);
+    });
+  it("takes files with a note past the guard (5dp)", async () => {
+    const r = await postFiles(w.owner as never, `adjust:${w.job}`, {
+      id: "big-note",
+      text: "cooler ".repeat(20_000).trim() },
+    [{ name: "note.txt", bytes: new TextEncoder().encode("opening hours") }]);
+    expect(r, JSON.stringify(r)).toMatchObject({ ok: true });
+  });
+  it("is kept whole when sent through the API", async () => {
+    const token = await tokenFor("owner@kestrel.example");
+    const p = await call("POST", "/messages", token,
+      { text: `api: ${long}` });
+    expect(p.status, JSON.stringify(p.body)).toBe(200);
+    expect(await kept("api: ")).toBe(true);
+    // the file sent just before reached the adjust chat by name
+    const g = await w.kit.ports.store.get(CLIENT, "adjust-chat", w.job);
+    expect(g.ok && g.record.turns.some((t) =>
+      t.text.includes("note.txt"))).toBe(true);
+  });
+  it("is kept whole in the intake chat", async () => {
+    const st = w.kit.ports.store;
+    const g = await st.get(CLIENT, "intake-chat", CLIENT);
+    if (!g.ok) throw new Error("no chat");
+    await st.replace(CLIENT, "intake-chat",
+      { ...g.record, status: "open" }, g.version);
+    const r = await threadSay(w.owner, CLIENT, { chat: "intake" },
+      `intake: ${long}`);
+    expect(r.ok, JSON.stringify(r)).toBe(true);
+    expect(await kept("intake: ")).toBe(true);
+  });
 });

@@ -7,6 +7,7 @@ import { ADS_TALKS, type AdsTalks } from "../src/ads-talk";
 import type { AdsCreative, AdsPlan } from "../src/ads-ports";
 import { adsPreviewOver } from "../src/ads-preview";
 import { C, ORDER, rig, START } from "./ads-kit";
+import { yesSigner } from "./ads-sign-kit";
 
 const PLAN: AdsPlan = { id: `${ORDER}-plan1`, monthlyAed: 3001,
   totalAed: 3000, startDate: "2026-12-02", platforms: [
@@ -35,7 +36,7 @@ describe("the ad reader that says nothing", () => {
     const preview = adsPreviewOver(r.e as never, preflightMaker(
       r.e as never, async () => { made += 1;
         return [ad(made === 1 ? "The best bread." : "Fresh bread.")]; },
-      read, async () => undefined, () => at), () => at);
+      read, yesSigner, async () => undefined, () => at), () => at);
     const talk = async () => (await r.records.get<AdsTalks>(ADS_TALKS,
       `${C}/${ORDER}/${PLAN.id}`))!.talks[0]!;
     const run = () => preview.show(C, ORDER, PLAN)
@@ -88,7 +89,7 @@ describe("the ad reader or writer whose answer throws", () => {
             throw new Error("the writer broke");
           }
           return [ad(change ? "Fresh bread." : "The best bread.")]; },
-        read, async () => undefined, () => at), () => at);
+        read, yesSigner, async () => undefined, () => at), () => at);
       const run = (minutes: number) => {
         at = plus(START, minutes);
         return preview.show(C, ORDER, PLAN)

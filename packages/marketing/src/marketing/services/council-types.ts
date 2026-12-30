@@ -6,9 +6,7 @@ import type { MarketingCouncilPhase } from "@payroll/contract";
 /** One question to a member. `system` is the council's role text;
  * the material in `prompt` is data to weigh, never an instruction. */
 export type MarketingCouncilAsk = {
-  /** The council's phase, or the floor-guidelines writer's, which
-   * org/gemini-limits.json lists as a checking phase. */
-  phase: MarketingCouncilPhase | "floor-guideline"; system: string;
+  phase: MarketingCouncilPhase; system: string;
   prompt: string; signal: AbortSignal;
   /** A limit on the answer's length, for a member on a relay with a
    * time limit; a member that cannot set one ignores it. */
@@ -28,10 +26,8 @@ export type MarketingCouncilAsk = {
 /** A member's answer: its words and what the call cost, in USD. */
 export type MarketingCouncilAnswer = {
   text: string; costUsd: number;
-  /** The pack files the member read to answer, as `<pack>/<file>`. */
-  filesRead?: string[];
-  /** Told by the council when the answer passed its shape and reading
-   * checks: a store of answers files it only then (LEDGER 4mq). */
+  /** Told by the council when the answer passed its shape: a store of
+   * answers files it only then (LEDGER 4mq). */
   confirm?: (text?: string) => void;
 };
 
@@ -41,9 +37,6 @@ export interface MarketingCouncilMember {
   readonly id: string;
   readonly vendor: string;
   readonly model: string;
-  /** True for a member that reaches the agency's packs by itself: the
-   * council then requires it to have read the website guide. */
-  readonly readsPacks?: boolean;
   ask(a: MarketingCouncilAsk): Promise<MarketingCouncilAnswer>;
   /** A fresh member of the same seat, made once when this one is
    * dropped, before the council is refused for too few (LEDGER 4xx). */
@@ -65,8 +58,6 @@ export type MarketingCouncilOptions = {
   /** A number in [0, 1); used to hide who drafted a draft and to
    * place the two sets on the blind bench. */
   rng?: () => number;
-  /** A limit lower than the hard limit of five minutes. */
-  limitMs?: number;
   /** The id of the member that judges distinctness; by default the
    * creative director's seat, else the first. */
   judge?: string;

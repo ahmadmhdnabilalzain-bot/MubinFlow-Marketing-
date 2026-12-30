@@ -67,7 +67,8 @@ beforeAll(async () => {
   olive = (await seatOfAccess(t.accessToken))!.seat;
   const rec = fileRecords(path.join(folder, "service"));
   await openSocialOrder(rec, { client: CLIENT, order: ORDER,
-    business: "Kestrel Bakery", count: 2, regulated: false });
+    business: "Kestrel Bakery", count: 2, regulated: false,
+      perPeriod: { static: 2, carousel: 0, motion: 0, cinematic: 0 } });
   await confirmSocialBrief(rec, CLIENT, ORDER, { business: "K",
     sector: "food", goals: "orders", tone: "warm", days: [] });
   await markSocialPaid(rec, CLIENT, ORDER, paymentRecord(ORDER,
@@ -141,7 +142,7 @@ describe("approve and ask a change", () => {
       const d = r.ok ? r.value.entries.find((e) => e.kind === "delivery")
         : undefined;
       expect(d?.download).toMatchObject({ job: ORDER, version: 1,
-        url: `/client/messages/download/${ORDER}/1` });
+        of: "files", url: `/client/messages/download/${ORDER}/1` });
       expect((await zipOf(w.owner, CLIENT, ORDER, 1)).ok).toBe(true);
       expect((await zipOf(olive, CLIENT, ORDER, 1)).ok).toBe(false);
       expect((await zipOf(olive, OLIVE, ORDER, 1)).ok).toBe(false);

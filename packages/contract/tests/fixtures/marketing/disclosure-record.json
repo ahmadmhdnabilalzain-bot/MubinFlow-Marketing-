@@ -82,24 +82,24 @@
           "toolAndVersion": "Editor export",
           "whatItDid": "Cut the film",
           "marksAdded": "none",
-          "marksKept": "assumed",
-          "howKnown": "assumed"
+          "marksKept": "not known",
+          "howKnown": "asked"
         },
         {
           "hop": "3",
           "toolAndVersion": "Colour pass",
           "whatItDid": "Graded the film",
           "marksAdded": "none",
-          "marksKept": "assumed",
-          "howKnown": "assumed"
+          "marksKept": "not known",
+          "howKnown": "asked"
         },
         {
           "hop": "4",
           "toolAndVersion": "Delivery encode",
           "whatItDid": "Encoded for upload",
           "marksAdded": "none",
-          "marksKept": "assumed",
-          "howKnown": "assumed"
+          "marksKept": "not known",
+          "howKnown": "asked"
         }
       ]
     },

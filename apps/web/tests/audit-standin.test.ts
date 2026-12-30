@@ -4,6 +4,8 @@ import { MARKETING_INTAKE_FIELDS } from "@payroll/contract";
 import { marketingMemoryHost } from "@payroll/marketing/marketing";
 import { chatAct, chatView } from "../src/server/chat-run";
 import { chatStandIn } from "../src/server/chat-standin";
+import { STORY } from
+  "../../../packages/marketing/tests/marketing/services/intake-chat-kit";
 
 const C = "demo-bakery";
 
@@ -18,7 +20,7 @@ describe("the chat stand-in", () => {
     expect(start).toMatchObject({ ok: true });
     const reply = await chatAct(ports, who, { kind: "reply", client: C, service,
       text: "A home bakery. Yes to all of these. https://example.com/ "
-        + "@walkcafe" } as never);
+        + `@walkcafe ${STORY}` } as never);
     expect(reply.message ?? "").toBe("");
     expect((await chatView(ports, C, service as never))?.ready).toBe(true);
     // the client confirms the list they were shown, as their page sends it

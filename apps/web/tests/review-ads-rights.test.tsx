@@ -6,6 +6,9 @@ import { ADS_PLATFORM_NAMES, ADS_PLATFORMS } from "@payroll/contract";
 import { REPLY_DOORS } from "@payroll/marketing-worker-service";
 
 const wired = vi.hoisted(() => ({ doors: {} as Record<string, object> }));
+// a paid client (the unpaid one is unpaid-connect.test)
+vi.mock("../src/server/paid-connect", () => ({
+  mayConnect: async () => true }));
 vi.mock("next-intl/server", () => ({ getLocale: async () => "en",
   getTranslations: async () => (k: string, v?: { p?: string }) =>
     `[${k}${v?.p ? `:${v.p}` : ""}]` }));

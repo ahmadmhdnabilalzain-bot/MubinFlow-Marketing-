@@ -35,7 +35,7 @@ const LINE = 'Fresh from the oven at seven, come by.';
 function note(step) {
   real.appendFileSync(path.join(process.env.MF_JOBS_ROOT, 'internal', JOB,
     'usage.jsonl'), `${JSON.stringify({ outcome: 'ok', delivered: true,
-    step: `social-picture-${step}`, pool: { segments: [{ id: 'x' }] },
+    step: `social-picture-${step}`, rules: { version: 'r1' },
     callId: `call-${step}` })}\n`);
 }
 
@@ -264,7 +264,7 @@ export function seed(work) {
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'usage.jsonl'), `${JSON.stringify({
     outcome: 'ok', delivered: true, step: 'social-film-draft',
-    pool: { segments: [{ id: 'x' }] }, callId: 'call-seed' })}\n`);
+    rules: { version: 'r1' }, callId: 'call-seed' })}\n`);
   writeCap(dir, 3);
   const film = path.join(work, 'film');
   fs.mkdirSync(film, { recursive: true });

@@ -22,14 +22,15 @@ export function meetingTask(m: MarketingMeeting, id: string,
 }
 
 /** The task of an attendee for a round. */
-export const roundTask = (m: MarketingMeeting, round: 1 | 2,
+export const roundTask = (m: MarketingMeeting, round: number,
   agent: string, now: string) => meetingTask(m,
-  meetingTaskId(m.id, MEETING_STEPS[round], agent), agent,
-  MEETING_STEPS[round], meetingRoundTodo(m, round, agent), now);
+  meetingTaskId(m.id, stepOf(round), agent, round), agent,
+  stepOf(round), meetingRoundTodo(m, round, agent), now);
 
 /** The closing task of the chair. */
 export const closeTask = (m: MarketingMeeting, now: string) =>
-  meetingTask(m, meetingTaskId(m.id, MEETING_STEPS.close, m.chair),
+  meetingTask(m,
+    meetingTaskId(m.id, MEETING_STEPS.close, m.chair, m.rounds),
     m.chair, MEETING_STEPS.close, meetingCloseTodo(m), now);
 
 /** The task of one action agreed. */
@@ -51,17 +52,19 @@ export async function makeTasks(tx: MarketingStoreOps,
   return null;
 }
 
-const STEP_OF = { 1: MEETING_STEPS[1], 2: MEETING_STEPS[2] } as const;
+/** The step of a round: the first is blind, the rest read the earlier. */
+const stepOf = (round: number) =>
+  MEETING_STEPS[round === 1 ? 1 : 2];
 
 /** Whether a round is in: each attendee has spoken, or their task for
  * it is blocked, done without a word, or failed past its retries. */
 export async function roundIn(tx: MarketingStoreOps, m: MarketingMeeting,
-  round: 1 | 2, retries = 1): Promise<boolean> {
+  round: number, retries = 1): Promise<boolean> {
   for (const a of m.attendees) {
     if (m.contributions.some((c) => c.round === round && c.by === a)) {
       continue;
     }
-    const id = meetingTaskId(m.id, STEP_OF[round], a);
+    const id = meetingTaskId(m.id, stepOf(round), a, round);
     const t = await tx.get(m.client, "task", id);
     if (!t.ok) return false;
     const s = t.record.state;

@@ -87,7 +87,7 @@
           "inputs": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema18"}
+            "items": {"$ref": "#/$defs/__schema19"}
           }
         },
         "required": ["trigger", "inputs"],
@@ -133,12 +133,12 @@
       "steps": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema19"}
+        "items": {"$ref": "#/$defs/__schema20"}
       },
       "decisionPoints": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema20"}
+        "items": {"$ref": "#/$defs/__schema21"}
       },
       "qualityGate": {
         "type": "object",
@@ -174,12 +174,12 @@
       "guardrails": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema21"}
+        "items": {"$ref": "#/$defs/__schema22"}
       },
       "failureModes": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema22"}
+        "items": {"$ref": "#/$defs/__schema23"}
       },
       "outputsAndRecords": {
         "type": "object",
@@ -214,17 +214,17 @@
       "timeAndServiceLevel": {
         "type": "object",
         "properties": {
-          "effortPerRun": {"$ref": "#/$defs/__schema23"},
-          "longestWait": {"$ref": "#/$defs/__schema23"},
+          "effortPerRun": {"$ref": "#/$defs/__schema24"},
+          "longestWait": {"$ref": "#/$defs/__schema24"},
           "countedIn": {
             "type": "object",
             "properties": {
-              "from": {"$ref": "#/$defs/__schema26"},
-              "to": {"$ref": "#/$defs/__schema26"},
+              "from": {"$ref": "#/$defs/__schema27"},
+              "to": {"$ref": "#/$defs/__schema27"},
               "days": {
                 "minItems": 1,
                 "type": "array",
-                "items": {"$ref": "#/$defs/__schema27"}
+                "items": {"$ref": "#/$defs/__schema28"}
               }
             },
             "required": ["from", "to", "days"],
@@ -237,7 +237,7 @@
       "changeLog": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema28"}
+        "items": {"$ref": "#/$defs/__schema29"}
       },
       "testRecord": {
         "type": "object",
@@ -338,7 +338,7 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 100000,
-                  "aim": 500
+                  "description": "in full: what, where, what it must become"
                 },
                 "points": {
                   "type": "array",
@@ -527,7 +527,7 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 100000,
-                  "aim": 160
+                  "description": "in full: what, where, what it must become"
                 },
                 "kind": {"$ref": "#/$defs/__schema7"},
                 "ground": {"$ref": "#/$defs/__schema9"},
@@ -571,14 +571,13 @@
             "items": {"$ref": "#/$defs/__schema14"}
           },
           "provisional": {
-            "minItems": 1,
-            "type": "array",
-            "items": {"$ref": "#/$defs/__schema15"}
+            "description": "our open values; client facts are asked",
+            "$ref": "#/$defs/__schema15"
           },
           "conditions": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema16"}
+            "items": {"$ref": "#/$defs/__schema17"}
           },
           "changed": {"type": "array", "items": {"$ref": "#/$defs/__schema11"}}
         },
@@ -717,13 +716,13 @@
         "type": "string",
         "minLength": 1,
         "maxLength": 100000,
-        "aim": 300
+        "description": "in full: what, where, what it must become"
       },
       "__schema6": {
         "type": "string",
         "minLength": 1,
         "maxLength": 100000,
-        "aim": 160
+        "description": "in full: what, where, what it must become"
       },
       "__schema7": {"type": "string", "enum": ["blocking", "note"]},
       "__schema8": {"$ref": "#/$defs/__schema9"},
@@ -774,6 +773,11 @@
         "additionalProperties": false
       },
       "__schema15": {
+        "minItems": 1,
+        "type": "array",
+        "items": {"$ref": "#/$defs/__schema16"}
+      },
+      "__schema16": {
         "type": "object",
         "properties": {
           "field": {
@@ -786,25 +790,26 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 100000,
-            "aim": 300
-          }
+            "description": "in full: what, where, what it must become"
+          },
+          "owner": {"$ref": "#/$defs/__schema3"}
         },
-        "required": ["field", "basis"],
+        "required": ["field", "basis", "owner"],
         "additionalProperties": false
       },
-      "__schema16": {
+      "__schema17": {
         "type": "string",
         "minLength": 1,
         "maxLength": 100000,
         "aim": 300
       },
-      "__schema18": {
+      "__schema19": {
         "anyOf": [
           {"$ref": "#/$defs/__schema1"},
           {"type": "string", "minLength": 1, "maxLength": 100000, "aim": 200}
         ]
       },
-      "__schema19": {
+      "__schema20": {
         "type": "object",
         "properties": {
           "action": {
@@ -823,35 +828,35 @@
         "required": ["action", "doneWhen"],
         "additionalProperties": false
       },
-      "__schema20": {
+      "__schema21": {
         "type": "string",
         "minLength": 1,
         "maxLength": 100000,
         "aim": 500
       },
-      "__schema21": {
+      "__schema22": {
         "type": "string",
         "minLength": 1,
         "maxLength": 100000,
         "aim": 300
       },
-      "__schema22": {
+      "__schema23": {
         "type": "string",
         "minLength": 1,
         "maxLength": 100000,
         "aim": 400
       },
-      "__schema23": {
+      "__schema24": {
         "type": "object",
         "properties": {
-          "value": {"$ref": "#/$defs/__schema24"},
-          "unit": {"$ref": "#/$defs/__schema25"}
+          "value": {"$ref": "#/$defs/__schema25"},
+          "unit": {"$ref": "#/$defs/__schema26"}
         },
         "required": ["value", "unit"],
         "additionalProperties": false
       },
-      "__schema24": {"type": "number"},
-      "__schema25": {
+      "__schema25": {"type": "number"},
+      "__schema26": {
         "type": "string",
         "enum": [
           "count",
@@ -870,11 +875,11 @@
           "points"
         ]
       },
-      "__schema26": {
+      "__schema27": {
         "type": "string",
         "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
       },
-      "__schema27": {
+      "__schema28": {
         "type": "string",
         "enum": [
           "monday",
@@ -886,7 +891,7 @@
           "sunday"
         ]
       },
-      "__schema28": {
+      "__schema29": {
         "type": "object",
         "properties": {
           "date": {"$ref": "#/$defs/__schema2"},

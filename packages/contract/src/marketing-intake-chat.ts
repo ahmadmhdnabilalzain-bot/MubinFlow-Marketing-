@@ -55,12 +55,8 @@ export type MarketingIntakeScenario = z.infer<typeof MarketingIntakeScenario>;
  * stands in, filed by code; an entry without it is not the client's. */
 const At = z.strictObject({ value: marketingData(600), at: Timestamp,
   // bound: id: a turn index
-  said: z.string().max(8).optional() });
+  said: z.string().max(60).optional() });
 
-/** A fact of the client's own site, from the survey. */
-export const MarketingSiteFinding = z.strictObject({
-  id: boundedData(40, "id"), fact: marketingData(400) });
-export type MarketingSiteFinding = z.infer<typeof MarketingSiteFinding>;
 
 /** What the survey of the client's own site gave, kept short. */
 export const MarketingWebsiteStudy = z.discriminatedUnion("read", [
@@ -79,11 +75,10 @@ export const MarketingWebsiteStudy = z.discriminatedUnion("read", [
      * `unknown` when it did not look or had only an og:image. */
     logoFound: z.enum(["yes", "no", "unknown"]).default("unknown"),
     /** The address of the logo found, the site copy for the brand. */
-    logoUrl: boundedData(400, "url").optional(),
-    findings: z.array(MarketingSiteFinding) }),
+    logoUrl: boundedData(400, "url").optional() }),
   z.strictObject({
     read: z.literal(false), address: marketingData(400), at: Timestamp,
-    why: marketingData(400), findings: z.array(MarketingSiteFinding) }),
+    why: marketingData(400) }),
 ]);
 export type MarketingWebsiteStudy = z.infer<typeof MarketingWebsiteStudy>;
 
@@ -125,8 +120,19 @@ export const MarketingIntakeReview = z.strictObject({
   /** Nice to have, never blocking. */
   later: z.array(marketingData(400)).default([]),
   by: z.literal("account-manager"), briefVersion: z.number().int().min(0),
-  scenario: MarketingIntakeScenario, at: Timestamp });
+  scenario: MarketingIntakeScenario, at: Timestamp,
+  /** The lines read whole, each with a mark of what it then held. */
+  // bound: id: a line's field and a sha256
+  whole: z.array(z.string().max(130)).optional() });
 export type MarketingIntakeReview = z.infer<typeof MarketingIntakeReview>;
+
+/** What a website visitor is to do, in the client's order, each with
+ * where it leads: the site's buttons are made from these alone. */
+// bound: guard: a page leads with a few actions, never a menu of them
+export const MarketingVisitorActions = z.array(z.strictObject({
+  action: marketingData(80), target: marketingData(300) })).min(1).max(8);
+export type MarketingVisitorActions =
+  z.infer<typeof MarketingVisitorActions>;
 
 /** The chat of one order. Key: the client. */
 export const MarketingIntakeChatState = z.strictObject({
@@ -146,19 +152,27 @@ export const MarketingIntakeChatState = z.strictObject({
    * still to be confirmed or corrected by the client: field -> where it
    * came from. A field leaves this list when the client answers it. */
   prefilled: z.record(marketingData(40), z.enum(["sign-up",
-    "site-study", "profile"])).optional(),
+    "site-study", "profile", "read"])).optional(),
+  /** Where and on which day a `read` answer was found (5dq). */
+  readFrom: z.record(marketingData(40), z.strictObject({
+    // bound: rule: a few addresses of one reading
+    from: z.array(marketingData(400)).max(6),
+    // bound: id: a date
+    day: z.string().max(10) })).optional(),
   /** The product of the client this order is for (4yy, 4zq). */
   product: marketingData(120).optional(),
   /** Reference sites the client named, with what they like (4pj). */
   benchmarks: z.array(MarketingBenchmark).default([]),
-  /** The style direction the client picked when it named no sites. */
-  directionPicked: marketingData(40).optional(),
   /** Which assets the client lacks; absent until recorded. */
   assetsMissing: MarketingAssetsMissing.optional(),
   /** The exact list of what will be delivered, and its confirmation. */
   deliverables: MarketingDeliverables.optional(),
   /** The draft brief: the agent's own headings, its own words. */
   brief: z.record(marketingData(60), marketingData(2000)),
+  /** The order headings and form fields were first recorded in: a
+   * store may hand an object's keys back in another order. */
+  rowOrder: z.strictObject({ brief: z.array(marketingData(60)),
+    form: z.array(marketingData(40)) }).optional(),
   /** Rises each time the brief changes; a review is of one version. */
   briefVersion: z.number().int().min(0),
   uploads: z.array(MarketingIntakeUpload).max(MARKETING_RUNAWAY_ITEMS),
@@ -179,9 +193,6 @@ export const MarketingIntakeChatState = z.strictObject({
   /** Who buys and why the client is stronger, as it will be written
    * from; each line with its client answer or source. */
   positioning: MarketingPositioning.optional(),
-  /** Questions already followed up once after a vague answer. */
-  followedUp: z.array(marketingData(40)).max(MARKETING_RUNAWAY_ITEMS)
-    .optional(),
   /** The needs of the order as last worked out (LEDGER 5bw). */
   needs: z.array(MarketingNeed).max(MARKETING_RUNAWAY_ITEMS).optional(),
   /** The files that meet them, with source and permission. */
@@ -213,6 +224,14 @@ export const MarketingIntakeChatState = z.strictObject({
     stuck: z.literal(true).optional() }).optional() }).optional(),
   /** Why the agent's last try was refused, for its next turn. */
   notice: marketingData(1200, 0).optional(),
+  /** The client's one yes to the whole brief, before the link: the pay
+   * door asks for it, for this order and this brief. */
+  briefYes: z.strictObject({ order: marketingData(100), at: Timestamp,
+    by: marketingData(200), hash: marketingData(64) }).optional(),
+  /** The order's form as the chat holds it, filed at the yes. */
+  // bound: id: a form field's name
+  orderForm: z.record(z.string().max(40), z.unknown()).optional(),
+  actions: MarketingVisitorActions.optional(),
   confirmedAt: Timestamp.optional(),
   /** The file of the signed intake, once handed over. */
   signedRef: boundedData(200, "id").optional(),
@@ -252,7 +271,6 @@ export const MarketingSignedIntake = z.strictObject({
   clientConfirmedAt: Timestamp,
   floor: z.record(marketingData(40), At),
   benchmarks: z.array(MarketingBenchmark),
-  directionPicked: marketingData(40).optional(),
   assetsMissing: MarketingAssetsMissing,
   deliverables: MarketingDeliverables.extend({
     confirmedSha256: MarketingDeliverables.shape.sha256,
@@ -274,6 +292,7 @@ export const MarketingSignedIntake = z.strictObject({
   /** An upgrade's change list against the current site (LEDGER 4py b). */
   changeList: z.array(MarketingChangeItem).optional(),
   review: MarketingIntakeReview.extend({ enough: z.literal(true) }),
+  actions: MarketingVisitorActions.optional(),
   transcript: z.strictObject({
     turns: z.number().int().min(1),
     sha256: z.string().regex(/^[0-9a-f]{64}$/) }),

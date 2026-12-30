@@ -2,6 +2,7 @@
 // stated with no source, an observation written as the client's word,
 // a question the intake already answers, a missing question, a question
 // about what the brief holds. An honest "not known" is never refused.
+import { marketingSignedFor } from "./intake-signed";
 import {
   marketingBriefReview, type BriefFault,
 } from "@payroll/engine/marketing";
@@ -54,8 +55,15 @@ export async function marketingBriefCheck(env: MarketingToolEnv,
   const entered = b.ok ? b.records.flatMap((r) => [
     `AED ${r.record.budgets.contentCreating}`,
     `AED ${r.record.budgets.boostingAndOthers}`]).join("\n") : "";
+  // the order's signed chat is the client's word too
+  const job = env.run.task.jobNumber;
+  const signed = job === undefined ? null
+    : await marketingSignedFor({ store: tx, files: env.ports.files },
+      env.run.client, job);
+  const stated = [t.ok ? t.record.notesData : "", ...Object.values(
+    signed?.floor ?? {}).map((x) => x.value)].filter(Boolean).join("\n");
   const r = marketingBriefReview({ body: i.document.body,
-    stated: t.ok ? t.record.notesData : "", observed: "", entered,
+    stated, observed: "", entered,
     recorded: recordedFrom(t.ok ? t.record : null, p.ok) });
   const own = [...(r.ok ? [] : r.faults.filter((f) => OWN.includes(f.code))
     .map(sentence)), ...positioningFaults(i.document.body)];

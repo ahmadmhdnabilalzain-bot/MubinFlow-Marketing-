@@ -1,6 +1,5 @@
-# The production host (app, worker, runner) with the knowledge reranker
-# in it, so the reranker is on in production and not a fallback
-# (W-RETRIEVAL). Build from the repository root:
+# The production host (app, worker, runner).
+# Build from the repository root:
 #   docker build -f packages/host-prod/deploy/Dockerfile .
 # NOT built or pushed by the unit that wrote it: the lead decides when.
 # Everything runs as the user `node` (uid 1000): a disk mounted for the
@@ -26,24 +25,6 @@ RUN apt-get update \
          poppler-utils \
     && rm -rf /var/lib/apt/lists/*
 
-# The search's pinned runtime in its own venv, and the models fetched
-# now (bge-reranker-base about 280 MB, MiniLM 23 MB as its fallback,
-# multilingual-e5-small 118 MB and bge-small 34 MB) so a start never
-# downloads them. Revision and file hashes: tools/model_pins.py. The cache
-# is under /opt so every user of the image reads the same copy.
-ENV RERANK_PYTHON=/opt/rerank/venv/bin/python HF_HOME=/opt/rerank/hf
-COPY tools/rerank-requirements.txt tools/rerank.py tools/embed.py \
-     tools/model_pins.py /opt/rerank/src/
-COPY packages/host-prod/deploy/rerank-constraints.txt /opt/rerank/src/
-RUN python3 -m venv /opt/rerank/venv \
-    && /opt/rerank/venv/bin/pip install --no-cache-dir \
-         -r /opt/rerank/src/rerank-requirements.txt \
-         -c /opt/rerank/src/rerank-constraints.txt \
-    && /opt/rerank/venv/bin/python /opt/rerank/src/rerank.py --prefetch \
-    && /opt/rerank/venv/bin/python /opt/rerank/src/rerank.py --check \
-    && /opt/rerank/venv/bin/python /opt/rerank/src/embed.py --prefetch \
-    && /opt/rerank/venv/bin/python /opt/rerank/src/embed.py --check
-
 # The Arabic checkers of the gate (LEDGER 4vq): hunspell, CAMeL Tools
 # and LanguageTool, pinned by the script itself. The host starts
 # LanguageTool on loopback and restarts it; a website order waits when
@@ -64,8 +45,7 @@ RUN npm install -g @anthropic-ai/claude-code@2.1.354 \
 # The host runs as the ordinary user `node`: what it writes is its own,
 # from the start, so no layer is copied again to hand it over.
 RUN corepack enable \
-    && install -d -o node -g node /app /opt/marketing-py \
-    && chown -R node:node /opt/rerank/hf
+    && install -d -o node -g node /app /opt/marketing-py
 WORKDIR /app
 USER node
 COPY --chown=node:node . .
@@ -91,12 +71,6 @@ RUN test -x "$CHROME_PATH" && "$CHROME_PATH" --version \
     && "$LIGHTHOUSE_BIN" --version \
     && node tools/build-machine-ready.mjs
 RUN node --import tsx tools/arabic-image-check.mjs
-# The meaning indexes, one for each embedding model, built once for every
-# section (about 30 minutes on four cores, 40 MB): lab/private/embeddings/
-# is generated, not committed. HF_HUB_OFFLINE: from here on the pinned
-# models in the image are the only ones read.
-ENV HF_HUB_OFFLINE=1
-RUN node tools/build-embeddings.mjs
 # The web app, built once; the base path is fixed here and at start.
 RUN pnpm --filter @payroll/marketing-web build
 

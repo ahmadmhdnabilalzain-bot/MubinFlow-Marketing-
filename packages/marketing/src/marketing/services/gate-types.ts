@@ -61,6 +61,9 @@ export type GatePorts = {
   ruler?: MarketingTalkSeats;
   /** Where the talks are kept; without it they end with the run. */
   talks?: MarketingTalkShelf;
+  /** The host's name for the job these seats work in; without one the
+   * door refuses a metered call. */
+  under?: <T>(client: string, work: () => T) => T;
   /** The writer, given the findings once more. */
   rewrite?: (piece: Piece, back: Returned) => Promise<Rewritten>;
   /** The machine render check; the default is arabic-check's. */
@@ -69,6 +72,5 @@ export type GatePorts = {
   /** Reads the logo's name back from pixels (stranger-test). */
   readBack?: Parameters<typeof import("@payroll/marketing-stranger-test")
     .strangerTest>[0]["readBack"];
-  skillsRoot?: string;
   now?: () => Date;
 };

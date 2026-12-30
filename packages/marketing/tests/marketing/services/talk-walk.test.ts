@@ -83,7 +83,8 @@ describe("open talk through the orchestrator", () => {
 });
 
 describe("a run that ends without its answer", () => {
-  it("shows the talk as stuck, by name, never lost", async () => {
+  it("takes the talk up to the manager, stuck by name, never lost",
+    async () => {
     const r = await m2aRig({ script: (t) => {
       // nor does the account manager consult from the alarm's own task
       if (["consult", "escalation"].includes(t.artifact)) {

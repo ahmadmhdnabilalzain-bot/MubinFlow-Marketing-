@@ -4,7 +4,7 @@
 // are alerted to our team once, with the reason; and a client who waits
 // for the work reads that we are on it, never that it goes on.
 import { marketingPeriodAt } from "@payroll/marketing/marketing";
-import { delayed, delayMatter, delayPassed, fileMatter }
+import { delayed, delayMatter, delayPassed, fileMatter, queueClientMessage }
   from "@payroll/marketing-worker-service";
 import type { Unit } from "@payroll/marketing-queue";
 import type { ProdHost } from "./build";
@@ -99,6 +99,19 @@ export async function walkBlocked(h: ProdHost, client: string,
       `stopped/no-scope/${t.since}`);
   }
   return why;
+}
+
+/** The launch lock (4cg) holds a paid client's walk: never in silence,
+ * the client is told once and the Operations Manager has the matter. */
+export async function lockedOut(h: ProdHost, client: string) {
+  const paid = await h.ports.store.list(client, "signup-payment",
+    (x) => x.kind === "paid");
+  if (!paid.ok || paid.records.length === 0) return;
+  await fileMatter({ records: pgRecords(h.db, h.time.iso) } as never,
+    `${client}/launch-lock`, { client, kind: "launch-lock",
+      at: h.time.iso(), reasons: ["a paid order waits: client work is "
+        + "locked until the owner opens it (4cg)"] });
+  await tellClient(h, client, "stopped-lock", `lock/${client}`);
 }
 
 /** The kinds of work a client sits waiting for. */

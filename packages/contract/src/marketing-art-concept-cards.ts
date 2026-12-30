@@ -24,7 +24,8 @@ const Kept = z.strictObject({
     firstScreen: Words, headline: text(1, 200), lead: Words, look: Words,
     motion: Words, sectorPattern: Words,
     /** Beside the seven fields (LEDGER 4qg, 5af, 5ag, 5bb). */
-    reaches: Words.optional(), studyLines: Words.optional(),
+    // studyLines: on filed records only, so they replay; none asked now
+  reaches: Words.optional(), studyLines: Words.optional(),
     phone: Words.optional(), carries: Words.optional(),
     /** How the card's own idea is best made (LEDGER 5bt). */
     suits: z.enum(["live-3d", "film", "made-3d"]).optional(),

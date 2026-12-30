@@ -1,0 +1,15 @@
+{
+  "name": "conversational-starter",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Editorial conversation: streaming, typographic UI, voice",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "8.4.3"
+  }
+}

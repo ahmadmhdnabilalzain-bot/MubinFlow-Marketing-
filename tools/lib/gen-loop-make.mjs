@@ -41,8 +41,8 @@ export const MOST_TRIES = 3;
 /** Makes cut before their send, at one place, before it waits for a person. */
 const CUTS = 3;
 const CUT = "stopped three times before anything was bought";
-const ASK = "Judge the made thing below against the same segments and its "
-  + "approved sheet. An adjustment is a fault that needs it made again; "
+const ASK = "Judge the made thing below against the segments above and "
+  + "its approved sheet. An adjustment is a fault that needs it made again; "
   + "none found needs a reason per segment.";
 
 export const sheetTask = (ctx, plan, made) => `${ASK}\n\n${ctx.job.task}\n\n`

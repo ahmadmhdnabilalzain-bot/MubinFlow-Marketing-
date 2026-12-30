@@ -4,7 +4,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import { pickedIdOf, repickFaults, withCardPick }
   from './lib/concept-set.mjs';
@@ -12,21 +11,22 @@ import { cardNext } from './lib/card-path.mjs';
 import { newConceptsCommand } from './lib/visual-flow-new-concepts.mjs';
 import { existsProblems } from './lib/make-rules.mjs';
 import { readOrderFile, writeOrderFile } from './lib/hand-edit.mjs';
+import { madeOrder } from './lib/made-order.mjs';
 
-const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'round-'));
-fs.cpSync('jobs/mubinflow-ae-site', dir, { recursive: true });
-const file = path.join(dir, 'order.json');
+const { dir, file } = madeOrder();
 const deps = { read: readOrderFile, write: writeOrderFile };
 const run = (opts) => newConceptsCommand(file, opts, deps);
 const NEW = ['council-record', 'website-concept'];
-// the live order moves on, so the copy is given an old round of its own
+// the order has no round yet: the copy is given an old one of its own
 const seed = readOrderFile(file);
 fs.writeFileSync(path.join(dir, 'old-concept.json'), '{"body":{}}');
-writeOrderFile(file, { ...seed, councilRun: { id: 'old' },
+// a new round is our own site's to ask for
+writeOrderFile(file, { ...seed, ownSite: true, councilRun: { id: 'old' },
   ownerPick: { ids: ['card-old'], by: 'owner' },
   signed: [...new Set([...seed.signed, 'website-concept'])],
   records: [...seed.records, ...NEW.map((artifact) => ({ artifact,
     version: 1, files: [path.join(dir, 'old-concept.json')] }))] });
+const before = readOrderFile(file);
 
 test('no words of the owner, no new round', async () => {
   const before = fs.readFileSync(file, 'utf8');
@@ -54,7 +54,6 @@ test('the signed round is set aside and can be made again', async () => {
 
 test('the signed brief stays signed through a new round', async () => {
   const now = readOrderFile(file);
-  const before = readOrderFile('jobs/mubinflow-ae-site/order.json');
   assert.equal(now.signed.includes('client-brief'),
     before.signed.includes('client-brief'));
   assert.deepEqual(now.records.filter((r) => r.artifact === 'client-brief'),

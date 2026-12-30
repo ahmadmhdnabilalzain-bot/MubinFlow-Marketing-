@@ -4,7 +4,6 @@
 // judge seat, and Blender through packages/scene-kit. Every model call is
 // metered under the order's job, whose cap the usage gate holds.
 import { REEL } from './social-genfilm-shape.mjs';
-import { forCall } from './actions.mjs';
 import { withUsage } from './usage.mjs';
 import { PRICE } from './social-genfilm-price.mjs';
 import { filmJudges } from './social-genfilm-people.mjs';
@@ -14,13 +13,15 @@ import { pictureModel } from './people-render.mjs';
 import { seatOf, takeOf } from './people-take.mjs';
 import { QUESTION } from './people-judge.mjs';
 import { renderBlocking } from './social-genfilm-block.mjs';
+import { aloneOf } from './strict-answer.mjs';
 
 const SHEET_QUESTION = 'This is one casting picture of one person on '
   + 'plain grey, the reference for later shots. ';
 const NONE = 'No national dress and no flag may be seen: answer no if one '
   + 'is. ';
 
-const json = (text) => JSON.parse(/\{[\s\S]*\}/.exec(String(text))[0]);
+/** A judge's object said alone, else empty: a quoted form is no verdict. */
+export const partsSaid = (text) => aloneOf(String(text)) ?? {};
 
 async function models() {
   const { loopConfig, loopModels } = await import('./gen-loop-config.mjs');
@@ -39,7 +40,7 @@ async function scene(seat, a) {
       + '{"position", "lookAt"}, "to": {"position", "lookAt"}, "seconds"}. '
       + `Metres, z up. Shot: ${a.action}. Camera: ${a.camera}. It must `
       + `show: ${a.clip}.` });
-  const got = await renderBlocking({ kit, move: json(r.text), dir: a.dir,
+  const got = await renderBlocking({ kit, move: partsSaid(r.text), dir: a.dir,
     name: `${a.id}-block-${a.shot}.mp4` });
   return { file: got.file };
 }
@@ -67,11 +68,9 @@ export function partsPorts(o, judges = filmJudges(o)) {
     price: PRICE.picture,
     talk: peopleTalks({ job: o.job, dir: o.dir, ask: o.ask }),
     async write(task) {
-      const block = forCall({ declared: ['film-prepare'] }).block;
       const r = await seat({ work: 'production-plan',
         step: 'film-prepare', model: (await models())
-        .draft, files: [], task: `${block}\n\nYou are the film producer. `
-        + task });
+        .draft, files: [], task: `You are the film producer. ${task}` });
       return r.text;
     },
     async picture({ kind, prompt, refs = [], shape = REEL,
@@ -98,7 +97,7 @@ export function partsPorts(o, judges = filmJudges(o)) {
           + 'from 0 in the order of the pictures.',
         files: pictures.map((bytes, i) => ({ name: `sheet-${i}.png`,
           bytes })) });
-      return json(r.text).pick;
+      return partsSaid(r.text).pick;
     },
     async verdict({ takes, refs, shot }) {
       const seen = [];
@@ -106,14 +105,15 @@ export function partsPorts(o, judges = filmJudges(o)) {
         seen: await judges.watch(t.file) });
       const names = JSON.stringify(takes.map((t) => t.model));
       const r = await judges.ask({ channel: 'people-judge', step: 'judge',
-        task: `${forCall({ declared: ['film-prepare'] }).block}\n\nJudge the `
-          + 'test take against the cast sheet and place in the pictures: '
-          + 'face, light and acting. A viewer wrote what each model\'s take '
+        renderModels: takes.map((t) => t.model),
+        task: 'Judge the test take against the cast sheet and place in the '
+          + 'pictures: face, light and acting. A viewer wrote what each '
+          + 'model\'s take '
           + `shows: ${JSON.stringify(seen)}. The shot: ${JSON.stringify(shot)}.`
           + ' Answer {"pass": true|false, "judged": why, "moreReal": one of '
           + `${names}} only.`,
         files: refs.map((bytes, i) => ({ name: `ref-${i}.png`, bytes })) });
-      return json(r.text);
+      return partsSaid(r.text);
     },
     scene: (a) => scene(seat, a),
   });

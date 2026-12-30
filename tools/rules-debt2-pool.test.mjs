@@ -28,12 +28,6 @@ export function reaches(all, name, seen = new Set()) {
   return seen;
 }
 
-test('4uv: the ingest check is a step of npm run check', () => {
-  const s = scripts();
-  assert.equal(s['pool:ing'], 'node tools/pool.mjs ingest-check');
-  assert.ok(reaches(s, 'check').has('pool:ing'));
-});
-
 test('4uv: planted: a check script that lost the ingest step is caught',
   () => {
     const s = { ...scripts(), 'check:b': 'npm run pool && npm run test:b' };

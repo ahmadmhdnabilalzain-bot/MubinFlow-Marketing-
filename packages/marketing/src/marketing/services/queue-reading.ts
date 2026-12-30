@@ -25,7 +25,7 @@ export async function marketingQueueList(
   }
   if (me?.ok !== true || typeof me.signer?.role !== "string") {
     return marketingActRefuse("internal-error",
-      "identity gave no usable answer");
+      "identity's answer could not be read");
   }
   const day = await p.clock.localDate();
   if (!day.ok) return marketingActRefuse("no-clock", day.message);

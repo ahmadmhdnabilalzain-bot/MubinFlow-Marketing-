@@ -63,6 +63,8 @@ export type JobRan = { job: string; slot: string;
 export type JobEnv = {
   host: ServiceHost; ports: JobPorts; records: ServiceRecords;
   settings: ServiceSettings; owner: string;
+  /** A client whose paid work reaches no machine yet (4cg). */
+  locked?: (client: string) => Promise<boolean>;
 };
 
 export const key = (client: string, slot: string) => `${client}/${slot}`;
@@ -417,6 +419,7 @@ export async function runJobs(e: JobEnv, client: string, at: string):
 async function runRow(e: JobEnv, row: JobRow, client: string, at: string,
   zone: string, out: JobRan[]): Promise<boolean> {
   if (row.every === "order") {
+    if (await e.locked?.(client)) return false;
     const run = row.id === "logo-order" ? logoJobs
       : row.id === "search-order" ? searchJobs
         : row.id === "social-order" ? socialOrderJobs

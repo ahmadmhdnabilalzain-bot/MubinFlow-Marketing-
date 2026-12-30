@@ -15,10 +15,9 @@ const catalogue = json('org/services.json');
 const offered = () => ({ chats: json('org/service-chats.json'),
   prices: json('org/prices.json'), packages: json('org/packages.json'),
   intakes: fs.readdirSync(path.join(ROOT, 'org/intake'))
-    .map((f) => f.replace(/\.json$/, ''))
-    .filter((f) => !SHARED.includes(f)) });
-// the question files asked of every company and order, no service's own
-const SHARED = ['every-company', 'every-order'];
+    // every-* are lines the forms share, not a form
+    .filter((f) => !f.startsWith('every-'))
+    .map((f) => f.replace(/\.json$/, '')) });
 
 test('chats, prices, packages and intakes offer only the five', () => {
   assert.deepEqual(offeredProblems(offered()), []);
