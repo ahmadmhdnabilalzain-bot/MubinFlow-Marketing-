@@ -72,7 +72,8 @@ export async function runVisitor(o: VisitorOptions):
       maxSeconds: o.maxSeconds, maxCostMicros: 2_000_000 };
     end = await o.session.run({ system: SYSTEM, model: o.model, limits,
       first: firstMessage(o.task.words, describe(await look(page))),
-      native: [], signal: new AbortController().signal, emit: () => {}, dispatch,
+      native: [], signal: new AbortController().signal,
+      emit: () => {}, dispatch,
       tools: [{ name: "act", inputSchema: ACT_SCHEMA,
         description: "Takes one action on the page." }] });
   } catch (e) {

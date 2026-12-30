@@ -35,7 +35,7 @@ export function refusingSeat(root, job) {
     fs.appendFileSync(path.join(root, 'internal', job, 'usage.jsonl'),
       `${JSON.stringify({ outcome: 'ok', delivered: true,
         step: `social-picture-${c.step}`, callId: `seat-${n}`,
-        pool: { segments: [{ id: 'x' }] } })}\n`);
+        rules: { version: 'r1' } })}\n`);
     const answer = (text) => ({ text, model: c.model, callId: `seat-${n}`,
       costUsd: 0 });
     if (TALK[c.step]) return answer(TALK[c.step]);

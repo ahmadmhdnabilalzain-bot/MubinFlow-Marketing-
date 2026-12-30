@@ -32176,12 +32176,11 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/orchestrator-todo.ts",
-   "rules": 4,
+   "rules": 1,
    "kinds": "all",
    "words": [
     "* id, so a second orchestrator makes the same task, never ",
-    "another. */ ⏎ /** A task's words. Where they do not fit ",
-    "the record, how to read comes"
+    "another. */"
    ],
    "check": "code",
    "evidence": [
@@ -33220,12 +33219,11 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/talks-acted.ts",
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
     "// document of their own on the matter, they file its next ",
-    "version, never ⏎ // the answer comes first, so the cut ",
-    "never reaches it"
+    "version, never"
    ],
    "check": "code",
    "evidence": [
@@ -38553,11 +38551,9 @@
     "* tier, package, sum) never changes again. A package not ",
     "yet named may"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/signup/tests/held-why.test.ts"
    ]
   },
   {
@@ -46511,18 +46507,6 @@
    "evidence": [
     "packages/worker-service/tests/audit-jobs.test.ts",
     "packages/worker-service/tests/audit-logo.test.ts"
-   ]
-  },
-  {
-   "id": "packages/worker-service/src/unapproved-rows.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// the money is never only a notice."
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/worker-service/tests/unapproved-rows.test.ts"
    ]
   },
   {
