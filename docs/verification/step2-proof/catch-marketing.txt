@@ -10,6 +10,12 @@ RIGHT  marketing/services/adjust-chat.ts:249
        change chat agent: noTry: chat-silence
 RIGHT  marketing/services/scene-chat.ts:265
        scene chat agent: noTry: chat-silence
+MENDED runner/sorter.ts:86
+       intake sorter: was "unavailable", stored as held; now thrown on
+MENDED marketing/services/intake-sort.ts:103
+       intake sorter: thrown on, slow too; notes left unsorted
+RIGHT  marketing/services/intake-parts.ts:57
+       intake sorter (paper): part held until a person has looked
 RIGHT  marketing/services/intake-chat-core.ts:165
        brief reviewer: fault kept; chat-silence
 RIGHT  marketing/services/intake-chat-core.ts:180
