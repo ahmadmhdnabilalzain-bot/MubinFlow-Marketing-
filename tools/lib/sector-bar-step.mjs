@@ -37,19 +37,9 @@ import { barFor } from './sector-bar.mjs';
 import { builtDepthProblems } from './sector-bar-depth.mjs';
 import { pageHeld } from './page-review-talk.mjs';
 import { pageReviewDue, pageReviewStep } from './page-review.mjs';
-<<<<<<< HEAD
 import { contactDue, contactStep, linesOf } from './contact-check.mjs';
-import { barDue, blindSet, combineDuels, compareTask, enough, oursAlone,
-  POINTS_TASK, readPoints, readRanking, verdictOf }
-||||||| merged common ancestors
-import { contactDue, contactStep, lineOf } from './contact-check.mjs';
-import { barDue, blindSet, combineDuels, compareTask, enough, oursAlone,
-  POINTS_TASK, readPoints, readRanking, verdictOf }
-=======
-import { contactDue, contactStep, lineOf } from './contact-check.mjs';
 import { barDue, blindSet, combineDuels, compareTask, enough,
   readRanking, verdictOf }
->>>>>>> origin/claude/w-fourth-join
   from './sector-bar-compare.mjs';
 import { walkSite } from './sector-bar-record.mjs';
 import { referenceSheets } from './sector-bar-sheets.mjs';

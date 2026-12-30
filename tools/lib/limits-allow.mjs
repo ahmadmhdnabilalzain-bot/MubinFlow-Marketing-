@@ -40,18 +40,8 @@ export const ALLOW = [
   ...stays('layout: wraps or cuts for the screen, nothing is lost', [
     ['site-harden.mjs', '78'], ['web-enums.mjs', 'next.length > 78'],
     ['web-enums.mjs', 'w.length > 78'], ['workflow-gaps.mjs', 'wrapText'],
-<<<<<<< HEAD
-    ['pool-report.mjs', '78'], ['rules-sweep.mjs', 'const wrap'],
+    ['rules-sweep.mjs', 'const wrap'],
     ['logo-pair.mjs', 'w.slice(0, n)'],
-||||||| merged common ancestors
-    ['pool-report.mjs', '78'], ['rules-sweep.mjs', 'const wrap'],
-    ['logo-pair.mjs', 'w.slice(0, n)'], ['logo-pair.mjs', 'at(\'ours\')'],
-    ['logo-pair.mjs', 'at(\'rival\')'],
-=======
-     ['rules-sweep.mjs', 'const wrap'],
-    ['logo-pair.mjs', 'w.slice(0, n)'], ['logo-pair.mjs', 'at(\'ours\')'],
-    ['logo-pair.mjs', 'at(\'rival\')'],
->>>>>>> origin/claude/w-fourth-join
     ['site-icons.mjs', 'name.length > 12'],
     ['captions-cues.mjs', 'words.slice(0, i)'],
   ]),
@@ -132,19 +122,7 @@ export const ALLOW = [
     ['rules-assets.mjs', 'b.length > 24'],
     ['rules-assets.mjs', 'b.length > 10'],
     ['rules-assets.mjs', 'b.length > 30'],
-<<<<<<< HEAD
-    ['pool-reach.mjs', 'l.length >= 30'], // a line long enough to know
     ['paid-bytes.mjs', 'b.length >= 12'], ['paid-bytes.mjs', 'b.length > 24'],
     ['paid-bytes.mjs', 'b.length > 10'],
-||||||| merged common ancestors
-    ['pool-reach.mjs', 'l.length >= 30'], // a line long enough to know
-  ]),
-  ...stays('the record\'s own field holds 300 (engine status-moves)', [
-    ['contact-copy-road.mjs', "asks.join(' | ').slice(0, 300)"],
-=======
-  ]),
-  ...stays('the record\'s own field holds 300 (engine status-moves)', [
-    ['contact-copy-road.mjs', "asks.join(' | ').slice(0, 300)"],
->>>>>>> origin/claude/w-fourth-join
   ]),
 ];

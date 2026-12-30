@@ -9,18 +9,12 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-<<<<<<< HEAD
-import { roleText } from './lean-door.mjs';
+import { roleWords } from './role-words.mjs';
 import { asDecided } from './ruling-case.mjs';
 import { actionContext } from './actions.mjs';
 import { rowGoneIn } from './held-file.mjs';
 import { clearJudged, stillOpen, takeUp, workMarks }
   from './open-talk-versions.mjs';
-||||||| merged common ancestors
-import { roleText } from './lean-door.mjs';
-=======
-import { roleWords } from './role-words.mjs';
->>>>>>> origin/claude/w-fourth-join
 import { agentOf } from './model-door.mjs';
 import { bareQuestion } from './lift-ask.mjs';
 import { liftSeat } from './talk-seats.mjs';

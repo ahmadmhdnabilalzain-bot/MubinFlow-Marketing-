@@ -244,39 +244,19 @@ export async function closeFindings(at, stamp, pages) {
     read.push(await settle(kept.talks, { id: open.id, save,
       again: async (_, t) => (t.turns.some((x) => x.text
         === madeAgain(stamp)) ? LATER : { event: madeAgain(stamp) }),
-<<<<<<< HEAD
       // a silent yes is asked again when the clock wakes the talk
       read: async (t) => (silentHeld(t) ? LATER : takeAnswer(at.ctx, {
         kind: `fix-${who}`, once: t.turns.some((x) => x.reasked),
         role: SPECIALIST, step: 'contact-confirm', read: saidOf,
         task: 'You named these faults. Read the mended pages and say '
           + `whether each is put right. ${DATA} Answer one JSON object `
-          + 'only: {"settled":true|false,"words":"what you accept, or what '
-          + `is still open"}. ${holds('approval', 'change')} ${HONEST}\n\n${
+          + 'only: {"settled":true|false,"words":"in full: what you '
+          + `accept, or what is still open"}. ${holds('approval', 'change')} ${HONEST}\n\n${
             turnsOf(t)}\n\n${JSON.stringify(pages)}` })),
       // a ruling against is owed until a changed page meets it: the next
       // build is that run, and the rows of the wait are this check's
       nextRun: true, ...above(say, file), act: meetsRuling({ ...at, save }, who,
         pages), material: () => JSON.stringify(pages) }));
-||||||| merged common ancestors
-      read: async (t) => verdictOf(await say(SPECIALIST, 'contact-confirm',
-        'You named these faults. Read the mended pages and say whether '
-        + `each is put right. ${DATA} Answer one JSON object only: `
-        + '{"settled":true|false,"words":"one line: what you accept, or '
-        + `what is still open"}.\n\n${turnsOf(t)}\n\n${
-          JSON.stringify(pages)}`)),
-      // a ruling against stops the work: the fault stays open
-      ...above(say), act: null }));
-=======
-      read: async (t) => verdictOf(await say(SPECIALIST, 'contact-confirm',
-        'You named these faults. Read the mended pages and say whether '
-        + `each is put right. ${DATA} Answer one JSON object only: `
-        + '{"settled":true|false,"words":"in full: what you accept, or '
-        + `what is still open"}.\n\n${turnsOf(t)}\n\n${
-          JSON.stringify(pages)}`)),
-      // a ruling against stops the work: the fault stays open
-      ...above(say), act: null }));
->>>>>>> origin/claude/w-fourth-join
   }
   return read;
 }

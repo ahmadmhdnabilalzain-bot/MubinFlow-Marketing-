@@ -4,16 +4,8 @@
 // render on it needs such a reading of the very words it sends.
 import crypto from 'node:crypto';
 import { ROOT } from './craft-handover.mjs';
-<<<<<<< HEAD
 import { aloneOf } from './strict-answer.mjs';
-import { loadMap } from './pool-map.mjs';
-||||||| merged common ancestors
-import { jsonOf } from './gen-loop-record.mjs';
-import { loadMap } from './pool-map.mjs';
-=======
-import { jsonOf } from './gen-loop-record.mjs';
 import { servicesOf } from './model-door.mjs';
->>>>>>> origin/claude/w-fourth-join
 import { blockOf, sectionsOf } from './rule-sections.mjs';
 
 export const textSha = (s) => crypto.createHash('sha256')

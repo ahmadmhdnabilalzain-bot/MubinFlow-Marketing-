@@ -1,28 +1,14 @@
 // The live-3D interaction step (the owner, 24 December: "it is purely the
 // agents working with each other"): after the pick and before anything is
-<<<<<<< HEAD
-// built, the creative director says what the visitor should feel, what to
-// read is chosen by meaning from the whole pool, three or more ideas are
-// planned and one picked, a second agent scores it to 90 and it is
-// adjusted. Nothing here asks the client. Every call is metered under the
-// order's spend rule, its answer kept, and held by 4ts like any review.
-import { WORDS_AGAIN } from './said-words.mjs';
-import { Refused } from './talk-ruling.mjs';
-import { askRead } from './unread-ask.mjs';
-import { AGAIN } from './strict-answer.mjs';
-||||||| merged common ancestors
-// built, the creative director says what the visitor should feel, what to
-// read is chosen by meaning from the whole pool, three or more ideas are
-// planned and one picked, a second agent scores it to 90 and it is
-// adjusted. Nothing here asks the client. Every call is metered under the
-// order's spend rule, its answer kept, and held by 4ts like any review.
-=======
 // built, the creative director says what the visitor should feel, three
 // or more ideas are planned from the ready parts and our modules and one
 // picked, a second agent scores it to 90 and it is adjusted. Nothing
 // here asks the client. Every call is metered under the order's spend
 // rule, its answer kept, and held by 4ts like any review.
->>>>>>> origin/claude/w-fourth-join
+import { WORDS_AGAIN } from './said-words.mjs';
+import { Refused } from './talk-ruling.mjs';
+import { askRead } from './unread-ask.mjs';
+import { AGAIN } from './strict-answer.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -48,17 +34,9 @@ import { withOrderFile } from './sector-bar-door.mjs';
 import { withUsage } from './usage.mjs';
 import { planNotes } from './interaction-notes.mjs';
 import * as P from './interaction-plan.mjs';
-<<<<<<< HEAD
-import { entries, indexText, opened, SELECT_LIMIT_NOTE, selectionFaults }
-  from './interaction-index.mjs';
+import { entries, indexText } from './interaction-index.mjs';
 import { rowGone } from './held-file.mjs';
 import { atHome } from './talk-home.mjs';
-||||||| merged common ancestors
-import { entries, indexText, opened, SELECT_LIMIT_NOTE, selectionFaults }
-  from './interaction-index.mjs';
-=======
-import { entries, indexText } from './interaction-index.mjs';
->>>>>>> origin/claude/w-fourth-join
 
 export const PLAN_DOC = path.join('docs', 'interaction-plan.json');
 const SYSTEM = 'You are a senior of a UAE marketing agency planning a '
