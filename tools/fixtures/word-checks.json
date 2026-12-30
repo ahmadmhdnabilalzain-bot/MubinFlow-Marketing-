@@ -35,9 +35,12 @@
     "tools/lib/lift-seat.mjs: cuts whole lines of marks code asked a",
     "review to carry (verdict, version, taste). No word drops a fault.",
     "tools/lib/page-seen-retry.mjs: reads the browser's error words to",
-    "try a fresh browser; no word of a page or a person."
+    "try a fresh browser; no word of a page or a person.",
+    "packages/host-prod/src/job-usage.ts: reads our own door's refusal",
+    "to file a team row; no word of a text."
   ],
   "files": [
+    "packages/host-prod/src/job-usage.ts",
     "packages/marketing/src/marketing/services/figures-learning.ts",
     "packages/worker-service/src/order-held.ts",
     "tools/lib/page-review-talk.mjs",

@@ -64,7 +64,8 @@ export type NewMsg = { id: string; text: string;
 
 /** What a page adds to the record's turns. */
 export type Extra = { id: string; at: number; from: "client" | "agent";
-  text: string; code?: LineCode; step?: Step; said?: string };
+  text: string; code?: LineCode; step?: Step; said?: string;
+  cause?: string };
 export type DeskView = { version: number; busy: boolean;
   /** What is truly being done, once the wait is long. */
   step: Step | null; extras: Extra[];
@@ -81,7 +82,7 @@ async function post(d: DeskDeps, client: string, service: string,
     const msg: Msg = { ...m, kind: m.kind ?? "reply", at: d.now(),
       state: "waiting" };
     // a refused turn does not make new words wait out its clock
-    const due = msg.kind === "reply"
+    const due = msg.kind !== "start"
       && pending(t).some((x) => x.unanswered);
     if (due) others = false;
     const next = { ...t, said: [...t.said, msg],

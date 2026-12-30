@@ -1,3 +1,4 @@
+export declare const chatNoTry: (e: unknown) => boolean;
 export declare const noAnswer: (message: string) => Error;
 export declare const accountFault: (message: string) => Error;
 export declare function faultOf(message: string,
