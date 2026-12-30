@@ -36,8 +36,6 @@ const ALLOWED = {
     'the week is tried again; no reader is joined in production',
   'worker-service/src/order-close.ts {answeredRows}':
     'reads our own rows, no seat; the debt is kept and tried again',
-  'worker-service/src/stops.ts {askClient}':
-    'our own message to the client, no seat',
   'host-prod/src/ads-doors.ts {askOf}': 'builds the door, asks nothing',
   'host-prod/src/ads-doors.ts {decideOf}': 'builds the door, asks nothing',
   'host-prod/src/runner-wiring.ts {askOf}': 'builds the door, asks nothing',
