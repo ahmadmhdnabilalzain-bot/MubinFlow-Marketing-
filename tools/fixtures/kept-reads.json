@@ -18,6 +18,7 @@
   "make-waits.mjs": 1,
   "media-take.mjs": 1,
   "media-talk.mjs": 1,
+  "opening-look.mjs": 1,
   "page-review-talk.mjs": 1,
   "paid-jobs.mjs": 2,
   "paid-reader-testkit.mjs": 1,
@@ -39,7 +40,6 @@
   "social-genfilm.mjs": 1,
   "social-order-context.mjs": 1,
   "social-order-vet.mjs": 1,
-  "studies-choice.mjs": 1,
   "web-shader-kept.mjs": 1,
   "website-motion-film.mjs": 1,
   "website-paid.mjs": 1

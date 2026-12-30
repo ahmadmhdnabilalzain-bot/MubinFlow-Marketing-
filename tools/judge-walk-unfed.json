@@ -13,7 +13,6 @@
  "../site-field-repair": "outside lib, not fed",
  "../social-film-board": "outside lib, not fed",
  "../templates-beat": "outside lib, not fed",
- "action-gaps": "not fed: inline reading or no verdict",
  "adjust-check": "not fed: inline reading or no verdict",
  "app-look/carried": "not fed: inline reading or no verdict",
  "app-look/directions": "not fed: inline reading or no verdict",
@@ -39,9 +38,7 @@
  "copy-review-talk": "not fed: inline reading or no verdict",
  "document-sheet": "reads through document-sheet-talk",
  "film-bar-door": "not fed: inline reading or no verdict",
- "gap-handover": "not fed: inline reading or no verdict",
  "gen-loop-session": "not fed: inline reading or no verdict",
- "guide-audit": "not fed: inline reading or no verdict",
  "logo-ports-order": "not fed: inline reading or no verdict",
  "make-concept-run": "not fed: inline reading or no verdict",
  "open-talk": "not fed: inline reading or no verdict",
@@ -50,7 +47,6 @@
  "people-read": "not fed: inline reading or no verdict",
  "people-talk": "not fed: inline reading or no verdict",
  "picture-judge": "not fed: inline reading or no verdict",
- "pool-exam-run": "a stand-in exam runner: no verdict",
  "read-back": "not fed: inline reading or no verdict",
  "read-back-talk": "not fed: inline reading or no verdict",
  "rich-ask": "not fed: inline reading or no verdict",
@@ -73,7 +69,5 @@
  "talk-seats": "reads through talk-say verdictOf, fed there",
  "talk-shelf": "verdicts through talks; inline it takes words only",
  "talk-unfinished": "reads through talks.haveOf, fed there",
- "usage": "passes a channel on; judges nothing",
- "web-guide": "not fed: inline reading or no verdict",
  "website-interaction": "not fed: inline reading or no verdict"
 }
