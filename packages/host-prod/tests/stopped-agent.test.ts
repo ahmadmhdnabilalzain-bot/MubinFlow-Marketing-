@@ -32,7 +32,9 @@ describe("a broken clock step reaches its declared agent", () => {
 
   it("each kind of unit out of tries", async () => {
     const h = await host(await freshDb());
-    for (const k of DEFAULT_KINDS.filter((x) => x.agent)) {
+    const agentKinds = DEFAULT_KINDS.filter((x) => x.agent);
+    expect(agentKinds.length).toBeGreaterThan(0);
+    for (const k of agentKinds) {
       await unitStopped(h)({ client: "walk-bakery", kind: k.kind }, "boom");
       expect(await row(h, `walk-bakery/stopped/${k.kind}`), k.kind)
         .toMatchObject({ seat: k.agent, status: "open" });

@@ -125,7 +125,8 @@ test('planted: a door with no agent is found', () => {
   const found = everyTask(root, { ...runtime, doorSeat })
     .filter((t) => t.name.startsWith('team/queue/actions.ts'));
   assert.ok(found.length);
-  assert.ok(faults(found, roster).every((f) => f.why === 'no agent'));
+  assert.deepEqual(faults(found, roster).map((f) => f.why),
+    found.map(() => 'no agent'));
 });
 
 test('every kind of source is read', () => {

@@ -79,7 +79,9 @@ test('a row only brought up to date opens no task', () => {
 
 test('every row says where it starts, who checks it and where it ends',
   () => {
-    for (const t of everyTask(root, runtime)) {
+    const all = everyTask(root, runtime);
+    assert.ok(all.length > 900, `only ${all.length} rows`);
+    for (const t of all) {
       const at = `${t.kind} ${t.name}`;
       assert.match(t.starts, /^[\w@./()[\]-]+:\d+$/, at);
       assert.ok(t.checker?.length, `${at}: no checker column`);
