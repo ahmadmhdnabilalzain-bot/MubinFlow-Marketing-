@@ -9,10 +9,8 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import { makeDispatch } from './lib/visual-flow-make.mjs';
 import { needsOf } from './visual-flow.mjs';
-import {
-  answerDue, answerFrom, choiceOf,
-} from './lib/second-read.mjs';
-import { amendmentsText } from './lib/visual-flow-amend.mjs';
+import fs from 'node:fs';
+import { choiceOf, ROADS } from './lib/second-read.mjs';
 import {
   briefInput, inOrder, openOrder, read, readText, says, session, signs,
   submits, workdir, write, writesRead,
@@ -154,21 +152,37 @@ test('a second stop goes its rounds to a ruling both confirm', async () => {
   assert.match(b.out, /make-second-stop/);
 });
 
-test('only the client knows: a plain question, in both languages',
+test('a fact never given: left out, the gap to our team, no client',
   async () => {
-    const b = await lastReturn('ask', { road: 'ask-client',
-      words: 'Which day are you closed?', ar: 'في أي يوم تغلقون؟' },
-    () => []);
-    assert.equal(b.code, 1);
-    assert.match(b.out, /make-asks-client: \{"en":"Which day are you/);
+    const b = await lastReturn('gap', { road: 'smaller-scope',
+      words: 'Leave the closing day out.', gap: 'the closing day' },
+    ({ make, pass }) => [make(5), pass(5), taken(), taken()],
+    () => {}, reading);
+    const rows = read(path.join(process.env.MF_JOBS_ROOT, 'held.json'));
+    const [row] = rows.filter((r) => r.matter === `checklist-gap:${BRIEF}`);
+    assert.match(row.why, /checklist.*the closing day/i);
+    assert.equal(row.to, 'account-manager');
+    assert.equal(row.order, b.order.jobNumber ?? b.order.orderId);
   });
+
+test('no road asks the client, and none comes back', () => {
+  assert.deepEqual(ROADS, ['another-road', 'smaller-scope']);
+  assert.throws(() => choiceOf('{"road":"ask-client","words":"x","ar":"y"}'),
+    /chose no road/);
+  const gone = new RegExp(['askClient', 'asksClient', 'make-asks-client',
+    'answerFrom', `['"]ask-client`].join('|'));
+  const dirs = ['tools/lib', 'packages/worker-service/src'];
+  const found = dirs.flatMap((d) => fs.readdirSync(path.join(root, d),
+    { recursive: true }).map((f) => path.join(d, String(f))))
+    .filter((f) => /\.(mjs|ts)$/.test(f)
+      && gone.test(fs.readFileSync(path.join(root, f), 'utf8')));
+  assert.deepEqual(found, []);
+});
 
 test('an answer that names no road is refused, never guessed', () => {
   assert.throws(() => choiceOf('I would lower the mark.'), /no JSON/);
   assert.throws(() => choiceOf('{"road":"ship-it","words":"x"}'),
     /chose no road/);
-  assert.throws(() => choiceOf('{"road":"ask-client","words":"x"}'),
-    /gave no "ar"/);
 });
 
 test('a maker that would repeat itself follows the road', async () => {
@@ -194,17 +208,3 @@ test('a maker that would repeat itself follows the road', async () => {
   assert.equal(followed, true);
 });
 
-test('the client\'s answer is taken once, into the amendments', () => {
-  const order = { approvals: [{ kind: 'second-read', artifact: BRIEF,
-    road: 'ask-client', words: 'Which day are you closed?',
-    at: '2026-12-24T10:00:00.000Z' }] };
-  const wrote = (at, message) => ({ at, message, email: 'a@b.example' });
-  assert.equal(answerFrom(order, [wrote('2026-12-23T10:00:00.000Z',
-    'an older message')]), false);
-  assert.equal(answerFrom(order, [wrote('2026-12-24T11:00:00.000Z',
-    'Sunday')]), true);
-  assert.match(amendmentsText(order), /closed\? Answer: Sunday/);
-  assert.equal(answerDue(order, BRIEF).answer, 'Sunday');
-  assert.equal(answerFrom(order, [wrote('2026-12-24T12:00:00.000Z',
-    'Friday')]), false);
-});

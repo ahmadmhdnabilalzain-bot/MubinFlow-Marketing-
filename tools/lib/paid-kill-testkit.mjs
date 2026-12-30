@@ -115,7 +115,9 @@ export async function each(n, fn) {
   return out;
 }
 
-export function killCases(road) {
+/** One road's cases. A road too long for one file is dealt over `of`
+ * files: each walks its share of the writes, the first also the rest. */
+export function killCases(road, part = 0, of = 1) {
   test(`${road}: a kill at every write, then clean reruns`, async () => {
     const root = fresh();
     const clean = await run(road, root);
@@ -126,11 +128,14 @@ export function killCases(road) {
     assert.equal(paid, ['model3d', 'logo'].includes(road) ? 2 : 1);
     assert.ok(clean.writes > 5);
     fs.rmSync(root, { recursive: true, force: true });
-    const bad = (await each(clean.writes, (at) => fault(road, at, paid)))
-      .filter(Boolean);
+    const mine = [...Array(clean.writes).keys()].map((n) => n + 1)
+      .filter((at) => (at - 1) % of === part);
+    const bad = (await each(mine.length, (n) => fault(road, mine[n - 1],
+      paid))).filter(Boolean);
     assert.deepEqual(bad, [], `${clean.writes} writes`);
   });
 
+  if (part > 0) return;
   test(`${road}: a lost answer is held, one row, until a release`,
     async () => {
       const root = fresh();
