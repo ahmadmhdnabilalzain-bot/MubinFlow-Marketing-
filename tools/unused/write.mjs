@@ -32,6 +32,12 @@ export function writeLists(dir, { total, lists }) {
     counts.push(`${name}: ${rows.length}`
       + (lines ? ` (${lines} lines, ${bytes} bytes)` : ''));
   }
+  for (const [what, files] of [['with clash marks, first side read',
+    total.clashed], ['not parsed, read as words only', total.unread]]) {
+    if (files.length) {
+      counts.push(`files ${what}: ${files.length}: ${files.join(' ')}`);
+    }
+  }
   fs.writeFileSync(path.join(dir, 'counts.txt'), `${counts.join('\n')}\n`);
   return counts;
 }

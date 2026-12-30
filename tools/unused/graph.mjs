@@ -9,7 +9,13 @@ export function makeReader(tree) {
   return (file) => {
     if (!seen.has(file)) {
       const text = tree.read(file);
-      const js = JS.test(file) ? parseJs(file, text) : null;
+      let js = null;
+      try {
+        js = JS.test(file) ? parseJs(file, text) : null;
+      } catch {
+        // read by its words only, and said so in the counts
+        tree.unread.add(file);
+      }
       const context = js ? { file, strings: js.strings,
         words: new Set([...js.ids.keys(), ...js.strings]) }
         : textContext(file, text);

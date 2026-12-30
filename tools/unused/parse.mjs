@@ -20,7 +20,7 @@ function walk(node, visit, parent) {
 const nameOf = (n) => n?.name ?? n?.value;
 
 // the text of a string-like node, `*` for every part made at run time
-export function patternOf(n) {
+function patternOf(n) {
   if (!n) return '*';
   if (n.type === 'StringLiteral') return n.value;
   if (n.type === 'TemplateLiteral') {

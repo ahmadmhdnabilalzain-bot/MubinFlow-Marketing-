@@ -91,7 +91,8 @@ export function listUnused(root) {
   const rowsOf = (files, why) => fileRows(tree, files, why, held, named);
   const web = webLists(tree, read);
   const gone = (x) => !dead.has(x.path.split('#')[0]);
-  return { total: { files: tree.files.length, code: code.length },
+  return { total: { files: tree.files.length, code: code.length,
+    clashed: [...tree.clashed], unread: [...tree.unread] },
     lists: {
       'files-nothing-reaches': rowsOf(nothing,
         'no program, test or command reaches it'),

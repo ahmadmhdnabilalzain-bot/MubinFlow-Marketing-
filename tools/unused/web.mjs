@@ -1,5 +1,6 @@
 // The web app's and the pages' own lists: styles, messages and routes.
-import { CODE, TEST, IN_TESTS } from './tree.mjs';
+import { CODE, TEST, IN_TESTS, isFinder }
+  from './tree.mjs';
 
 const OUTSIDE = /^(lab|jobs|docs|skills|site-v2)\//;
 const escape = (s) => s.replace(/[.+?^${}()|[\]\\]/g, '\\$&');
@@ -10,7 +11,8 @@ function wordsOf(tree, read) {
   const patterns = new Set();
   const tested = new Set();
   for (const f of tree.files) {
-    if (!CODE.test(f) || OUTSIDE.test(f) || /\.css$/.test(f)) continue;
+    if (!CODE.test(f) || OUTSIDE.test(f) || isFinder(f)
+      || /\.css$/.test(f)) continue;
     const { js } = read(f);
     const test = TEST.test(f) || IN_TESTS.test(f);
     const strings = js ? js.strings : [tree.read(f)];
@@ -29,7 +31,7 @@ const made = (patterns) => [...patterns].flatMap((p) => p.split(/\s+/))
   .filter((p) => p.includes('*') && /[A-Za-z]{2}/.test(p))
   .map((p) => new RegExp(`^${p.split('*').map(escape).join('[\\w-]*')}$`));
 
-export function unusedStyles(tree, read, { words, patterns }) {
+function unusedStyles(tree, read, { words, patterns }) {
   const out = [];
   const shapes = made(patterns);
   for (const f of tree.files.filter((x) => x.endsWith('.css')
@@ -54,7 +56,7 @@ export function unusedStyles(tree, read, { words, patterns }) {
 const leaves = (o, at = []) => Object.entries(o).flatMap(([k, v]) =>
   (v && typeof v === 'object' ? leaves(v, [...at, k]) : [[...at, k]]));
 
-export function unusedMessages(tree, { words, patterns }) {
+function unusedMessages(tree, { words, patterns }) {
   const out = [];
   const shapes = made(patterns);
   for (const f of tree.files.filter((x) => /\/messages\/en\.json$/.test(x)
@@ -86,7 +88,7 @@ function routeOf(file) {
     re: new RegExp(`(^|[*\\s"'=:])/${re}/?($|[?#\\s"'])`) };
 }
 
-export function unusedRoutes(tree, read, { words, patterns, tested }) {
+function unusedRoutes(tree, read, { words, patterns, tested }) {
   const out = [];
   const text = [...words, ...patterns].filter((s) => s.includes('/'));
   for (const f of tree.files) {

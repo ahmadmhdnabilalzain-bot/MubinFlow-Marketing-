@@ -1,11 +1,11 @@
-tracked files 45252, code files 14649
+tracked files 45282, code files 14664
 files-nothing-reaches: 365 (29439 lines, 1355224 bytes)
 files-only-tests-reach: 1474 (116315 lines, 4854019 bytes)
 test-support: 145 (12163 lines, 559607 bytes)
 tests-of-those-files: 401 (26827 lines, 1116784 bytes)
 names: 4159
 dependencies: 40
-package-scripts: 39
+package-scripts: 38
 styles: 25
 messages: 69
 routes: 5

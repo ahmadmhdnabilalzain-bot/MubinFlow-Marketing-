@@ -1,10 +1,11 @@
 // A thing started by name is used: paths written as text in a file.
 import path from 'node:path';
+import { isFinder } from './tree.mjs';
 
 const P = path.posix;
 const FILE = /[\w@.*\/\[\]-]*\.(tsx?|mts|cts|mjs|cjs|jsx?|py|sh|css|html)\b/g;
 // the most files one star may stand for with no name to pick by
-export const SWEEP = 40;
+const SWEEP = 40;
 // charts that name files as proof of a rule; naming is not starting
 const CHARTS = /^tools\/lib\/flow-(map|graph)-reqs[\w-]*\.mjs$/;
 const escape = (s) => s.replace(/[.+?^${}()|[\]\\]/g, '\\$&');
@@ -65,7 +66,7 @@ function joinedUp(tree, ctx) {
 // every file that the strings of `ctx` name
 export function refsOf(tree, resolver, ctx) {
   const out = new Set();
-  if (CHARTS.test(ctx.file)) return out;
+  if (CHARTS.test(ctx.file) || isFinder(ctx.file)) return out;
   for (const f of joinedUp(tree, ctx)) out.add(f);
   for (const s of ctx.strings) {
     if (s.length > 4000) continue;

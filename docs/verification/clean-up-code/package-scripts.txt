@@ -1,4 +1,4 @@
-# package-scripts: 39
+# package-scripts: 38
 # path | why it is useless | what was searched | size
 ## .
 package.json#cache:live | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
@@ -7,7 +7,6 @@ package.json#journeys | script that no script, workflow, guide or code calls | n
 package.json#journeys:run | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
 package.json#pick-host | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
 package.json#ready | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
-package.json#unused | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
 ## apps/web
 apps/web/package.json#demo | script that no script, workflow, guide or code calls | npm run and pnpm calls in scripts, CI, guides, code | 1 line
 ## packages/asset-pipe

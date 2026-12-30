@@ -30,3 +30,7 @@ written as text. A file named only by a test is on the "only tests" list.
 - Kept by the owner's rules but possibly listed: app screens of Insurance
   Brokers and Projects, anything a ledger rule names (marked `KEPT?`), and
   the client SDK and proof sites, whose keep-or-go is still the owner's.
+
+On a half-merged version, files with clash marks are read by their first
+side and named in `counts.txt`. Check the list again after the clashes are
+settled.
