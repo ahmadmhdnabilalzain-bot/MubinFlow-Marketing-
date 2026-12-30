@@ -76,8 +76,9 @@ describe("an unpaid order", () => {
     const x = await world({ service: "search-optimisation" });
     const since = x.h.time.iso();
     const search = { ...searchWiring({ ask: (async () => ({})) as never,
-      rules: [], store: x.h.ports.store, now: x.h.time.iso,
-      out: os.tmpdir(), gsc: {} as never, profile: async () => null }),
+      rules: { seat: "performance-lead" }, now: x.h.time.iso,
+      store: x.h.ports.store,
+      out: os.tmpdir(), gsc: {} as never, profile: async () => "" }),
     open: async () => [{ order: "o1", since }] };
     oneADay(await threeDays(x, { ...ON, search }));
   }, 300_000);

@@ -80,6 +80,27 @@ async function seatRow(store: MarketingStore, client: string,
   }
 }
 
+/** The same row for a queued run whose seat gave no answer or refused
+ * our key; null closes it. */
+export const unheardRow = (store: MarketingStore, at: () => string) =>
+  async (u: { client: string; payload: unknown }, why: string | null) => {
+    const { task } = u.payload as
+      { task: { jobNumber?: string; agent: string } };
+    const subject = `seat ${task.jobNumber ?? "no job"} ${task.agent}`;
+    if (why === null) {
+      await marketingHeldOver(store, u.client, subject, "a run got through",
+        at());
+      return;
+    }
+    if (!await marketingHeldAlarm(store, u.client, subject, "your work",
+      marketingShown(`${task.agent} has had no answer from its seat; it `
+        + `is asked again by the clock. ${why}`, 400), at(), "run",
+      undefined, undefined, undefined, undefined,
+      task.jobNumber ?? undefined)) {
+      throw new Error(`no row could be raised: ${subject}`);
+    }
+  };
+
 /** The runner, after the cap of the task's job is in its folder and
  * under the client's order file. */
 export function withJobCap(runner: MarketingRunner,

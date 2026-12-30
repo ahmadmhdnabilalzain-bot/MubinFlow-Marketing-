@@ -1,7 +1,8 @@
 // A social piece held on a talk goes the way every held step goes
 // (order-held.ts): a row, one alarm, and the answer to it, or the clock
 // for a silent talk, carried to the talk.
-import { carried, closeAnswered, closeRows, holdRun } from "./order-held";
+import { closeAnswered, closeRows } from "./order-close";
+import { carried, holdRun } from "./order-held";
 import type { OrderRecord } from "./order-kind";
 import { save, tell, type Ctx } from "./social-order-ctx";
 import { socialLine } from "./social-order-lines";

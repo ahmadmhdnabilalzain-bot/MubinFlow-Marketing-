@@ -11,6 +11,7 @@ import { judgeStep } from './picture-judge.mjs';
 import { doneProblems } from './step-loop.mjs';
 import { agentSeat } from './talk-seats.mjs';
 import { had, ruled } from './had-testkit.mjs';
+import { withBasis } from './judge-basis-testkit.mjs';
 
 const REFUSES = JSON.stringify({ confirmed: false, words: 'Which line?' });
 const temp = (name) => fs.mkdtempSync(path.join(os.tmpdir(), name));
@@ -143,8 +144,8 @@ function order() {
     orderFileVersion: 1 };
   const file = path.join(dir, 'order.json');
   fs.mkdirSync(path.join(dir, 'docs'));
-  fs.writeFileSync(file, JSON.stringify({ client: 'c', orderVersion: 1,
-    records: [made], signed: ['website-concept'] }));
+  fs.writeFileSync(file, JSON.stringify(withBasis(dir, { client: 'c',
+    orderVersion: 1, records: [made], signed: ['website-concept'] })));
   return { dir, file, png, made };
 }
 

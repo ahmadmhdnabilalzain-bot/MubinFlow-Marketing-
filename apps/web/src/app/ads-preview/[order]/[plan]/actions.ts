@@ -6,12 +6,12 @@
 import { heard } from "../../../../server/heard";
 import { marketingCardRefusal } from "@payroll/marketing/marketing";
 import { tooLong } from "@payroll/marketing-client-api/limits";
+import { marketingAdEditReason } from "@payroll/contract";
 
 import { redirect } from "next/navigation";
 import { withoutBase } from "../../../../lib/base-path";
 import { requireClientPerson } from "../../../../server/seat";
 import { adsDoor, type AdsAct } from "./door";
-import { editReason } from "./reason";
 
 const place = (order: string, plan: string) => withoutBase(
   `/ads-preview/${encodeURIComponent(order)}/`
@@ -93,7 +93,7 @@ export async function editAd(f: FormData) {
       descriptions: lines(f, "descriptions") } } : {}) })
     : { ok: false as const, why: "" };
   redirect(here + (r.ok ? "?r=edited"
-    : `?e=edit&why=${editReason(r.why)}`));
+    : `?e=edit&why=${marketingAdEditReason(r.why)}`));
 }
 
 /** What the client says happened: counted by the comment watch. */

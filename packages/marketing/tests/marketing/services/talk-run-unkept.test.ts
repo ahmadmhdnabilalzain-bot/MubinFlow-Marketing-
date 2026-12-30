@@ -2,6 +2,7 @@
 // failed keep on; the store back, the talk goes on and the row closes.
 import { marketingTalkOpen } from "@payroll/engine/marketing";
 import { describe, expect, it } from "vitest";
+import { marketingTalkHeldAlarm } from "../../../src/marketing";
 import { CLIENT, m2aRig, PERIOD } from "./m2a-kit";
 
 const K = "00000000-0000-4000-8000-00000000000a";
@@ -67,7 +68,13 @@ async function world(channel: string, opener: string, to: string,
   };
   const kept = async () => (await store.list(CLIENT, "agent-run",
     () => true)).records.length;
-  return { kept, walk, rows, runs: () => runs,
+  const hold = (words: string) => marketingTalkHeldAlarm(store, CLIENT,
+    talk, words, AT, undefined, "talk-open");
+  const figures = async () => (await store.list(CLIENT, "alarm",
+    (x: any) => x.closedAt === undefined
+      && x.subject === `talk ${K}`)).records.map((x: any) =>
+    x.record.figures);
+  return { kept, walk, rows, hold, figures, runs: () => runs,
     mute: (x: boolean) => { mute = x; }, up: () => { down = false; } };
 }
 
@@ -101,4 +108,19 @@ describe("a row the store would not take either", () => {
       await w.walk(1);
       expect(await w.rows()).toEqual([`talk ${K}`]);
     });
+});
+
+describe("a talk another rule already holds", () => {
+  it.each(["agent-run", "run-start"])("keeps that rule's row when its %s "
+    + "is not kept and then is", async (broken) => {
+    const w = await world("consult", "copywriter", "creative-director",
+      "consult", broken);
+    const held = "creative-director did not confirm; the order is held";
+    await w.hold(held);
+    await w.walk(2);
+    expect(await w.figures()).toEqual([held]);
+    w.up();
+    await w.walk(1);
+    expect(await w.figures()).toEqual([held]);
+  });
 });
