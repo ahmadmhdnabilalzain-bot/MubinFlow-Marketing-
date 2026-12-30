@@ -167,7 +167,6 @@ function agentOf(d: QueueDeps, inner: Inner): Handler {
     session: d.session,
     sink: runSpendSink(d.db, () => new Date(d.now()).toISOString()),
     onLong: (a) => { void longRunUp(d.ports, a); },
-    strictSearch: d.strictSearch === true,
     services: servicesOrRow(d.ports.store, () => new Date(d.now())
       .toISOString()), talks: d.ports.store,
     ...(jobsRoot ? { jobsRoot } : {}) });
