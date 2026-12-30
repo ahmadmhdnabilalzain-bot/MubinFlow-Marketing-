@@ -107,8 +107,9 @@ async function put(reach: Reach, guard: (c: unknown) => Refusal | null,
       const job = named === undefined ? undefined
         : (await db.run(S.recGet, "job", named)).rows[0];
       const unheld = marketingBuiltFromRule(refs, k.record, held)
-        ?? (job ? marketingBriefYesRule(refs, held,
-          asRecord(job.record) as never, await rows("signup-order")) : null);
+        ?? marketingBriefYesRule(refs, held,
+          job ? asRecord(job.record) as never : undefined,
+          await rows("signup-order"));
       if (unheld) return no("invalid-record", unheld);
     }
     // read first: the write below is pinned to the version read here

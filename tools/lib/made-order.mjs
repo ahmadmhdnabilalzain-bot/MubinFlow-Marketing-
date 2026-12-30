@@ -72,10 +72,20 @@ export async function fileConcept(file, order) {
   sealCardLines(order, document.body);
   const w = await openMakeHost(file, order);
   try {
+    await fileSources(w, document.envelope.builtFrom);
     const made = await w.store.create(w.client, 'document',
       { client: w.client, ...document });
     if (!made.ok) throw new Error(JSON.stringify(made));
   } finally { await w.close(); }
+}
+
+/** What the stand-in concept cites is put on file: the store refuses a
+ * document built on a source that is not. */
+export async function fileSources(w, builtFrom) {
+  const kit = await import(
+    '../../packages/marketing/tests/marketing/services/inputs-kit.ts');
+  await kit.fileCited(w.store, w.client,
+    { jobNumber: w.job, envelope: { builtFrom } });
 }
 
 /** The made order as an agency's own site: its screens are a family and

@@ -55,7 +55,10 @@ export async function approvalOrder(client = 'demo-bakery') {
   const order = { client, orderId: `${client}-site`, records: [],
     payments: [], signed: ['measurement-plan'], awaiting: [],
     names: { en: 'Demo Bakery', ar: '' },
-    intake: { kind: 'chat', file: intake } };
+    intake: { kind: 'chat', file: intake },
+    // the client's yes to the brief the documents are built on
+    briefYes: { by: 'Demo Bakery', at: '2026-12-20T09:00:00.000Z',
+      version: 1 } };
   const ctx = { cacheDir: path.join(home, 'cache'), seat,
     pageGate: async (lines) => ({ approved: true, lines }) };
   const built = [await websiteBrief(order, FACTS),

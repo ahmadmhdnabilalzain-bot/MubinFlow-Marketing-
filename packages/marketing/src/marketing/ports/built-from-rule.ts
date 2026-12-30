@@ -36,15 +36,38 @@ type Cited = { envelope?: { artifact?: string; version?: number;
 const OWN = "operator-own";
 const SOLD: readonly string[] = MARKETING_SIGNUP_SERVICES;
 
+/** The yes on an order given as a file: the brief version said yes to. */
+export type MarketingOrderYes = { version: number };
+
+function fileYesRule(refs: readonly Ref[], yes: MarketingOrderYes | null) {
+  const late = refs.find((r) => r.artifact === "client-brief"
+    && (yes === null || r.version > yes.version));
+  if (!late) return null;
+  return `the document builds on client-brief v${late.version}, and ${yes
+    ? `the client said yes to v${yes.version}, not to v${late.version}`
+    : "no yes to its brief is on file"}: ask the client to confirm the `
+    + "brief; never leave a source out to get the write through";
+}
+
 /** A paid order's documents cite the client-brief the client said yes
  * to: the brief's approval proof holds the hash of the order's yes. A
  * client's job for a sold service that carries no order can hold no yes,
- * and is refused; our own jobs and other kinds of job ask nothing. */
+ * and is refused; our own jobs and other kinds of job ask nothing. A
+ * client with orders cites no brief without naming the order's job.
+ * `file`: the store of an order given as a file answers from that
+ * order's own yes instead (null when it holds none). */
 export function marketingBriefYesRule(refs: readonly Ref[],
   held: readonly unknown[], job: Job,
-  orders: readonly unknown[]): string | null {
+  orders: readonly unknown[], file?: MarketingOrderYes | null):
+  string | null {
   const brief = refs.find((r) => r.artifact === "client-brief");
-  if (!brief || !job) return null;
+  if (!brief) return null;
+  if (file !== undefined) return fileYesRule(refs, file);
+  if (!job) {
+    return orders.length === 0 ? null : `the document builds on `
+      + `client-brief v${brief.version} and names no job, so no order's `
+      + `yes to it can be read${THEN}`;
+  }
   if (job.order === undefined) {
     if (job.client === OWN || !SOLD.includes(job.kind ?? "")) return null;
     return `the document builds on client-brief v${brief.version}, and ${

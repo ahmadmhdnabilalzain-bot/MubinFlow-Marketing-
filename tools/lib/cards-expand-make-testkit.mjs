@@ -47,6 +47,7 @@ async function rehearse(file) {
   const w = await openMakeHost(s.file, order);
   const had = await docOf(w, ART);
   const next0 = stand.submission(order, concept, brand, 1)();
+  const { fileSources } = await import('./made-order.mjs');
   await fileSources(w, next0.document.envelope.builtFrom);
   await w.close();
   const { sealCardLines } = await import('./concept-expand.mjs');
@@ -65,13 +66,4 @@ async function rehearse(file) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   await rehearse(process.argv[2]);
-}
-
-/** What the stand-in concept cites is put on file: the store refuses a
- * document built on a source that is not. */
-async function fileSources(w, builtFrom) {
-  const kit = await import(
-    '../../packages/marketing/tests/marketing/services/inputs-kit.ts');
-  await kit.fileCited(w.store, w.client,
-    { jobNumber: w.job, envelope: { builtFrom } });
 }
