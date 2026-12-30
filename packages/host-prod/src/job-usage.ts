@@ -8,7 +8,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import {
   marketingHeldAlarm, marketingHeldOver, marketingJobFolder,
-  marketingOk, marketingRefuse,
+  marketingOk, marketingRefuse, marketingShown,
   type MarketingFolderFile, type MarketingRunner,
   type MarketingStore, type MarketingStoreOps,
 } from "@payroll/marketing/marketing";
@@ -67,8 +67,8 @@ async function seatRow(store: MarketingStore, client: string,
       at);
   } else if (DOOR_REFUSED.test(why)) {
     await marketingHeldAlarm(store, client, subject, "your work",
-      `We refused our own call, so ${task.agent} has not run. ${why}`
-        .slice(0, 400), at, "run");
+      marketingShown(`We refused our own call, so ${task.agent} has not run. `
+        + why, 400), at, "run");
   }
 }
 
